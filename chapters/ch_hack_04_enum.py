@@ -254,7 +254,7 @@ grep "^$top " access.log | awk '{print $7}' | sort | uniq -c | sort -rn''',
             H3('4. Write the table'),
             P('''For each service, one row: port, product and version (with how you know), the finding, how serious it is, and the fix. Mark anything that depends on a banner you have not verified.''')),
     H2('Glossary and next steps', 'next'),
-    P('''Next: [Passwords, Hashes and Cracking](#hack-pass). Enumeration produced user names, login pages and services that accept passwords; the next chapter shows how passwords are stored, how they are broken offline and online, and why length and a slow hash decide the outcome.'''),
+    P('''Next: [SSH, Attack, Pivot and Defend](#hack-ssh). Enumeration found which hosts offer remote access and how they are configured; the next chapter is about that one channel in depth, from the handshake to the host key to what you can reach once you are in.'''),
 ]
 
 terms = [

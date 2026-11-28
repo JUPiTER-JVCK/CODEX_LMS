@@ -33,7 +33,7 @@ blocks = [
         ['What software do they run?', 'HTTP headers, job adverts, page source, internet scanners', '`curl -I`, Wappalyzer, Shodan, Censys', 'which known flaws to try; which defaults to check'],
         ['Who works there, and how are addresses formed?', 'company site, LinkedIn, conference talks, public email lists', 'theHarvester, Hunter, search engines', 'phishing targets, user names for password attacks'],
         ['What did they leave behind by accident?', 'code hosts, paste sites, search-engine caches, document metadata, backups', 'GitHub search, `gitleaks`, `trufflehog`, `exiftool`, Wayback Machine', 'passwords, API keys, internal names, usernames'],
-        ['Whose passwords are already out?', 'breach corpora', 'Have I Been Pwned (domain search for owners)', 'credential stuffing (see [Passwords](#hack-pass))'],
+        ['Whose credentials are already out?', 'breach corpora', 'Have I Been Pwned (domain search for owners)', 'credential stuffing against login forms and SSH (see [SSH](#hack-ssh))'],
         ['What do they trust?', 'DNS records, SaaS verification strings, supplier lists, status pages', '`dig TXT`, `dig MX`, page source', 'which third party to attack or impersonate'],
     ], 'Reconnaissance as questions'),
 

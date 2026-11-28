@@ -9924,8 +9924,72 @@
    ]
   },
   {
-   "id": "capstone",
+   "id": "hack-ssh",
    "num": 61,
+   "title": "Ethical Hacking 6: SSH, Attack, Pivot, Defend",
+   "sub": "Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist",
+   "part": "sec",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "recon",
+     "text": "What a scan of port 22 already tells you",
+     "level": 2
+    },
+    {
+     "id": "hostkey",
+     "text": "The host key: proving the server is who it says",
+     "level": 2
+    },
+    {
+     "id": "auth",
+     "text": "Authentication: what gets tried, and what the log sees",
+     "level": 2
+    },
+    {
+     "id": "keys",
+     "text": "Keys: the stronger method, with its own ways to fail",
+     "level": 2
+    },
+    {
+     "id": "pivot",
+     "text": "Pivoting: SSH as a tunnel",
+     "level": 2
+    },
+    {
+     "id": "defend",
+     "text": "Hardening and watching: the defender's half",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-ssh-add",
+     "name": "ssh-add",
+     "sum": "List, add or remove the keys held by your running SSH agent.",
+     "cat": "net-remote"
+    }
+   ],
+   "items": [
+    "hack-ssh-ex-classify",
+    "hack-ssh-ex-forward",
+    "hack-ssh-ex-config",
+    "hack-ssh-checkpoint",
+    "hack-ssh-pr-harden#0",
+    "hack-ssh-pr-harden#1",
+    "hack-ssh-pr-harden#2",
+    "hack-ssh-pr-harden#3"
+   ]
+  },
+  {
+   "id": "capstone",
+   "num": 62,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -10016,7 +10080,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 62,
+   "num": 63,
    "title": "Capstone: a LAN Dashboard, Front to Back",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -10093,7 +10157,7 @@
   },
   {
    "id": "next",
-   "num": 63,
+   "num": 64,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -10179,7 +10243,7 @@
   },
   {
    "id": "cheats",
-   "num": 64,
+   "num": 65,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -10287,7 +10351,7 @@
   },
   {
    "id": "cisco",
-   "num": 65,
+   "num": 66,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -10807,7 +10871,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 66,
+   "num": 67,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -10884,7 +10948,7 @@
   },
   {
    "id": "fixes",
-   "num": 67,
+   "num": 68,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",

@@ -2,11 +2,10 @@
 """Add the Ethical Hacking course's lab files and practice-terminal missions to data/book.json.
 
 The files go in ~/lab/sec/ (in the page's practice terminal and, through the Lab Kit, on the reader's Mac). They are plain text
-and deliberately not named *.log, so the older chapters' globs (`*.log`, `find -name '*.log'`) are unaffected. Every address, name and
-password in them is made up: addresses come from the documentation ranges (RFC 5737), names from the reserved .test domain, and the
-hashes are of the weak passwords the course teaches you to break.
+and deliberately not named *.log, so the older chapters' globs (`*.log`, `find -name '*.log'`) are unaffected. Every address and
+name in them is made up: addresses come from the documentation ranges (RFC 5737), names from the reserved .test domain.
 
-Running it twice changes nothing.
+Running it twice changes nothing, including removing a file or mission this script no longer writes (see REMOVE_FILES, REMOVE_MISSIONS).
 
 usage: python3 tools/add_hack_lab.py            (writes data/book.json)
        python3 tools/add_hack_lab.py --check    (exit 1 if anything would change)
@@ -95,18 +94,6 @@ lab.test.                    3600 IN SOA   ns1.lab.test. hostmaster.lab.test. 20
 '''
 
 
-# ---------------------------------------------------------------------------------------------------------------- hashes.txt
-HASH_USERS = [
-    ('alice', 'md5', 'summer2024'), ('bob', 'md5', 'letmein'), ('carol', 'md5', 'Password1'),
-    ('dave', 'sha1', 'qwerty123'), ('erin', 'sha1', 'P@ssw0rd'),
-    ('frank', 'sha256', 'dragon'), ('grace', 'sha256', 'Spring2026!'), ('heidi', 'sha256', 'x7!Qm2#vLp9$Zt4'),
-]
-
-
-def hashes_txt():
-    return ''.join('%s:%s\n' % (u, hashlib.new(a, p.encode()).hexdigest()) for u, a, p in HASH_USERS)
-
-
 # ---------------------------------------------------------------------------------------------------------------- suid
 SUID_BASE = ['/usr/bin/chfn', '/usr/bin/chsh', '/usr/bin/gpasswd', '/usr/bin/mount', '/usr/bin/newgrp', '/usr/bin/passwd', '/usr/bin/su',
              '/usr/bin/sudo', '/usr/bin/umount', '/usr/lib/dbus-1.0/dbus-daemon-launch-helper', '/usr/lib/openssh/ssh-keysign']
@@ -150,11 +137,10 @@ homeassistant.lan (192.168.1.90) at b8:27:eb:44:19:e0 on en0 ifscope [ethernet]
 README = '''Security lab (Ethical Hacking course)
 =====================================
 Everything here is made up. Addresses come from the documentation ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24),
-names from the reserved .test domain, and the passwords are the weak ones the course teaches you to break.
+and names from the reserved .test domain.
 
 auth.txt            sshd and sudo messages from a Debian web server, one morning (a brute force, a spray, a break-in)
 zone.txt            a full DNS zone transfer (dig axfr) of lab.test
-hashes.txt          user:hash for eight lab accounts (MD5, SHA-1 and SHA-256, unsalted)
 suid-baseline.txt   the set-user-ID programs on the server when it was built
 suid.txt            the same list today
 dns.txt             a simplified resolver query log: time, client, type, name
@@ -165,12 +151,16 @@ FILES = {
     'sec/README.txt': README,
     'sec/auth.txt': auth_txt(),
     'sec/zone.txt': ZONE,
-    'sec/hashes.txt': hashes_txt(),
     'sec/suid-baseline.txt': '\n'.join(SUID_BASE) + '\n',
     'sec/suid.txt': '\n'.join(SUID_NOW) + '\n',
     'sec/dns.txt': dns_txt(),
     'sec/arp.txt': ARP,
 }
+
+# Files and missions an earlier version of this script wrote that the course no longer carries (dropped password-hash
+# cracking content). Listed so that re-running this script cleans an already-written data/book.json, not just a fresh one.
+REMOVE_FILES = ['sec/hashes.txt']
+REMOVE_MISSIONS = ['hack-pass-lengths']
 
 # ---------------------------------------------------------------------------------------------------------------- missions
 MISSIONS = [
@@ -198,10 +188,6 @@ MISSIONS = [
          goal='In `sec/dns.txt`, print the length of the name in each query, longest first, with the name, and show only the top three.',
          hint='The name is the fourth field. `length($4)` is its length; sort numerically and reverse.',
          solution="awk '{print length($4), $4}' sec/dns.txt | sort -rn | head -3"),
-    dict(id='hack-pass-lengths', ch='hack-pass', title='What kind of hash is it?',
-         goal='In `sec/hashes.txt`, count how many hashes have each length (print the count and the length).',
-         hint='The hash is the second field when the separator is `:`. A hex digest of 32 characters is MD5, 40 is SHA-1 and 64 is SHA-256.',
-         solution="awk -F: '{print length($2)}' sec/hashes.txt | sort | uniq -c"),
     dict(id='hack-spoof-arp', ch='hack-spoof', title='Two addresses, one MAC',
          goal='Print the hardware address that appears more than once in `sec/arp.txt`.',
          hint='The MAC is the fourth field. `uniq -d` prints only lines that occur more than once in sorted input.',
@@ -226,6 +212,10 @@ def main():
         if files.get(k) != v:
             files[k] = v
             changed.append(k)
+    for k in REMOVE_FILES:
+        if k in files:
+            del files[k]
+            changed.append('- ' + k)
     ids = {m['id']: i for i, m in enumerate(book['missions'])}
     for m in MISSIONS:
         if m['id'] in ids:
@@ -235,6 +225,9 @@ def main():
         else:
             book['missions'].append(m)
             changed.append(m['id'])
+    if any(m['id'] in REMOVE_MISSIONS for m in book['missions']):
+        book['missions'] = [m for m in book['missions'] if m['id'] not in REMOVE_MISSIONS]
+        changed.extend('- ' + i for i in REMOVE_MISSIONS)
     for c in changed:
         print('+', c)
     print('%d change(s)' % len(changed) if changed else 'nothing to do')
