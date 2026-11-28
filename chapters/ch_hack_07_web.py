@@ -320,7 +320,7 @@ terms = [
     ('intercepting proxy', 'a tool (Burp Suite, OWASP ZAP, mitmproxy) that sits between your browser and a target so requests can be seen and replayed with changes'),
 ]
 
-CHAPTER = chapter('hack-web', 'Ethical Hacking 8: Web and API Attacks',
+CHAPTER = chapter('hack-web', 'Ethical Hacking 7: Web and API Attacks',
                   'SQL injection as text, not magic, a recap of XSS and CSRF from the attacker\'s side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses',
                   'hack-spoof', 110,
                   ['Explain SQL injection as a confusion between data and structure, and why parameterised queries remove it rather than filter it',

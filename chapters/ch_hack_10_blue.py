@@ -82,7 +82,7 @@ blocks = [
             return MATRIX[(impact, likelihood)]
 
         findings = [
-            ("Over-broad IAM policy (chapter 10)", "high", "medium"),
+            ("Over-broad IAM policy (chapter 9)", "high", "medium"),
             ("DNS tunnelling detected (chapter 3)", "high", "low"),
             ("Missing security headers (chapter 7)", "low", "high"),
         ]
@@ -165,8 +165,8 @@ blocks = [
             H3('2. Reconnaissance and enumeration'),
             P('''Collect what [OSINT](#hack-osint), [DNS](#hack-dns) and [Active Reconnaissance](#hack-enum) taught you to collect, even against a lab target: certificate names if any exist, open ports and services, directories and endpoints. Save every command's output.'''),
             H3('3. Pick two attack classes and follow them through'),
-            P('''Choose two different chapters' techniques (for example: a web/API weakness from [chapter 8](#hack-web), and either an access-control audit from [SSH](#hack-ssh) or [privilege escalation](#hack-priv) on a VM, or a cloud/container misconfiguration you deliberately introduced in
-            [chapter 10](#hack-modern)). For each, show the finding, your evidence, and what an attacker could actually do with it, not just that a flag was technically true.'''),
+            P('''Choose two different chapters' techniques (for example: a web/API weakness from [chapter 7](#hack-web), and either an access-control audit from [SSH](#hack-ssh) or [privilege escalation](#hack-priv) on a VM, or a cloud/container misconfiguration you deliberately introduced in
+            [chapter 9](#hack-modern)). For each, show the finding, your evidence, and what an attacker could actually do with it, not just that a flag was technically true.'''),
             H3('4. Detect your own attack'),
             P('''For at least one of your two findings, build or reuse a detector from this course (the SQLi pattern check, the IDOR finder, the IAM auditor, or one of your own) and show it firing on the evidence you just produced. This is the loop the whole course has been building toward: '''
               '''attack, then prove the defender could have noticed.'''),
@@ -197,7 +197,7 @@ terms = [
     ('capstone', 'a final project that applies a course\'s skills together, rather than one at a time'),
 ]
 
-CHAPTER = chapter('hack-blue', 'Ethical Hacking 11: Defence, Reporting and a Capstone',
+CHAPTER = chapter('hack-blue', 'Ethical Hacking 10: Defence, Reporting and a Capstone',
                   'A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end',
                   'hack-modern', 150,
                   ['Map a detection you built in this course to the ATT&CK technique it watches for, and say what data source it needs',

@@ -202,7 +202,7 @@ terms = [
     ('baseline', 'a saved, known-good snapshot of a configuration, used to spot what has changed'),
 ]
 
-CHAPTER = chapter('hack-priv', 'Ethical Hacking 9: Privilege Escalation and Post-Exploitation',
+CHAPTER = chapter('hack-priv', 'Ethical Hacking 8: Privilege Escalation and Post-Exploitation',
                   'A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope',
                   'hack-web', 100,
                   ['Tell horizontal and vertical privilege escalation apart and place a finding correctly',

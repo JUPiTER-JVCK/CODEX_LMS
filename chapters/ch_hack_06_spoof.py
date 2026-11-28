@@ -229,7 +229,7 @@ terms = [
     ('BCP 38', 'a best-practice standard: network operators drop outgoing packets whose source address could not be theirs'),
 ]
 
-CHAPTER = chapter('hack-spoof', 'Ethical Hacking 7: Spoofing and Man-in-the-Middle',
+CHAPTER = chapter('hack-spoof', 'Ethical Hacking 6: Spoofing and Man-in-the-Middle',
                   'ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses',
                   'hack-ssh', 90,
                   ['Explain why ARP, DHCP and old DNS all trust the first believable answer, and what that enables',
