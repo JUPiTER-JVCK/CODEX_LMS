@@ -10034,8 +10034,63 @@
    ]
   },
   {
-   "id": "capstone",
+   "id": "hack-web",
    "num": 63,
+   "title": "Ethical Hacking 8: Web and API Attacks",
+   "sub": "SQL injection as text, not magic, a recap of XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
+   "part": "sec",
+   "time": 110,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "sqli",
+     "text": "SQL injection: when input becomes code",
+     "level": 2
+    },
+    {
+     "id": "xss-csrf",
+     "text": "Cross-site scripting and forged requests: a quick recap from the other side",
+     "level": 2
+    },
+    {
+     "id": "bola",
+     "text": "Broken access control: the most common finding in real tests",
+     "level": 2
+    },
+    {
+     "id": "ssrf",
+     "text": "Server-side request forgery: making the server fetch for you",
+     "level": 2
+    },
+    {
+     "id": "api",
+     "text": "API-shaped weaknesses",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "hack-web-ex-sqli-detect",
+    "hack-web-ex-idor",
+    "hack-web-ex-ssrf",
+    "hack-web-ex-mass-assignment",
+    "hack-web-ex-headers",
+    "hack-web-checkpoint",
+    "hack-web-pr-assess#0",
+    "hack-web-pr-assess#1",
+    "hack-web-pr-assess#2",
+    "hack-web-pr-assess#3",
+    "hack-web-pr-assess#4"
+   ]
+  },
+  {
+   "id": "capstone",
+   "num": 64,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -10126,7 +10181,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 64,
+   "num": 65,
    "title": "Capstone: a LAN Dashboard, Front to Back",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -10203,7 +10258,7 @@
   },
   {
    "id": "next",
-   "num": 65,
+   "num": 66,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -10289,7 +10344,7 @@
   },
   {
    "id": "cheats",
-   "num": 66,
+   "num": 67,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -10397,7 +10452,7 @@
   },
   {
    "id": "cisco",
-   "num": 67,
+   "num": 68,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -10917,7 +10972,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 68,
+   "num": 69,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -10994,7 +11049,7 @@
   },
   {
    "id": "fixes",
-   "num": 69,
+   "num": 70,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",
