@@ -9988,8 +9988,54 @@
    ]
   },
   {
-   "id": "capstone",
+   "id": "hack-spoof",
    "num": 62,
+   "title": "Ethical Hacking 7: Spoofing and Man-in-the-Middle",
+   "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
+   "part": "sec",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "arp",
+     "text": "ARP: a question with no way to check the answer",
+     "level": 2
+    },
+    {
+     "id": "neighbours",
+     "text": "Two neighbours of ARP spoofing",
+     "level": 2
+    },
+    {
+     "id": "tls",
+     "text": "What being on the path actually buys today",
+     "level": 2
+    },
+    {
+     "id": "ipspoof",
+     "text": "A note on forged source addresses",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "hack-spoof-ex-identities",
+    "hack-spoof-ex-history",
+    "hack-spoof-checkpoint",
+    "hack-spoof-pr-watch#0",
+    "hack-spoof-pr-watch#1",
+    "hack-spoof-pr-watch#2",
+    "hack-spoof-pr-watch#3"
+   ]
+  },
+  {
+   "id": "capstone",
+   "num": 63,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -10080,7 +10126,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 63,
+   "num": 64,
    "title": "Capstone: a LAN Dashboard, Front to Back",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -10157,7 +10203,7 @@
   },
   {
    "id": "next",
-   "num": 64,
+   "num": 65,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -10243,7 +10289,7 @@
   },
   {
    "id": "cheats",
-   "num": 65,
+   "num": 66,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -10351,7 +10397,7 @@
   },
   {
    "id": "cisco",
-   "num": 66,
+   "num": 67,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -10871,7 +10917,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 67,
+   "num": 68,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -10948,7 +10994,7 @@
   },
   {
    "id": "fixes",
-   "num": 68,
+   "num": 69,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",

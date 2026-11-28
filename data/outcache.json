@@ -1,4 +1,5 @@
 {
+"01d76ef226825b60": "plain HTTP, no MITM          -> nothing extra exposed\nplain HTTP, attacker on path -> content fully readable and alterable\nHTTPS, attacker on path      -> metadata only (addresses, timing, SNI); content protected",
 "034fb17870aa5c7d": "A and B fit in 127 bits: True\nsame secret on both sides: True",
 "0ceefbaf929a221f": "GET /health -> 200 OK {\"status\": \"ok\"}\nPOST /health -> 405 Method Not Allowed {\"error\": \"use GET\"}\nGET /missing -> 404 Not Found {\"error\": \"no route for /missing\"}",
 "1228d8437c7bcc2a": "private address in a public zone: db1.lab.test 10.0.0.5\nalias to someone else's service: old-shop.lab.test -> shops.saasco.test",
@@ -33,6 +34,7 @@
 "9f57eba288d44bfb": "yes: SPF is not a hard fail and DMARC is p=none\nno: DMARC says reject\npartly: SPF fails closed, but DMARC is p=none, so receivers decide",
 "a1a767275d1a839a": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\nTraceback (most recent call last):\n  File \"<your code>\", line 3, in <module>\nAttributeError: module 'hashlib' has no attribute 'pbkdf2_hmac'",
 "bf8f4ef98a8aa446": "b60090e3052297ae\nFalse ['blake2b', 'blake2s', 'md5', 'sha1', 'sha224', 'sha256', 'sha384', 'sha3_224', 'sha3_256', 'sha3_384', 'sha3_512', 'sha512']\n[IPv4Network('10.0.0.0/24'), IPv4Network('10.0.1.0/24')]\n32\nok",
+"c7181baa83a26245": "dc:a6:32:7e:41:b8 answers for 2 identities: router.lan (192.168.1.1), pi.lan (192.168.1.50)",
 "cbcbe9d99063264b": "transaction ID only (fixed port)                     100.000000 % after 10,000 races of 200 forged replies\nID plus random source port                             0.046555 % after 10,000 races of 200 forged replies\nalso random upper/lower case (0x20), 10 letters        0.000045 % after 10,000 races of 200 forged replies",
 "cf6f4c4c9ce99e8d": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824\n200 6",
 "d15e77f70196d794": "public key: 32 bytes\nsignature:  64 bytes\ngenuine:   true\ntampered:  false",
