@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 7 of 10. Uses access.log mission: hack-web-scanners (already defined).
+# Ethical Hacking, chapter 9 of 12. Uses access.log mission: hack-web-scanners (already defined).
 # XSS and CSRF mechanics already have full treatment in the DOM and Cookies chapters; this chapter
 # cross-references them rather than repeating, and spends its weight on topics the book has not yet
 # covered: SQL injection, IDOR/BOLA, SSRF, and API-specific weaknesses. All code is detection/validation
@@ -212,7 +212,7 @@ blocks = [
     TABLE(['Weakness', 'What goes wrong', 'Defence'], [
         ['**Mass assignment**', 'an endpoint blindly applies every field in a JSON body to a database object, so a client can add `"isAdmin": true` or `"role": "owner"` to a request that was only meant to update a display name', 'an explicit allow-list of fields the endpoint accepts, applied on the server, never inferred from the request'],
         ['**Excessive data exposure**', 'an endpoint returns a whole internal object (with a password hash field, an internal cost price, another user\'s email) and relies on the client UI to only display some of it', 'shape the response server-side to exactly what the caller is entitled to see'],
-        ['**Lack of rate limiting**', 'a login, password-reset or search endpoint accepts unlimited requests, enabling the same brute force and spraying [chapter 5](#hack-ssh) covered for SSH, now against a web form', 'per-account and per-source limits, backed by the same kind of log analysis you already practised'],
+        ['**Lack of rate limiting**', 'a login, password-reset or search endpoint accepts unlimited requests, enabling the same brute force and spraying [chapter 7](#hack-ssh) covered for SSH, now against a web form', 'per-account and per-source limits, backed by the same kind of log analysis you already practised'],
         ['**Function-level access control**', 'an admin-only API route is reachable by any authenticated user because only the UI, not the server, hides the menu item', 'check role and permission on the server for every route, not only the sensitive-looking ones'],
     ], 'Common API weaknesses'),
     EX('hack-web-ex-mass-assignment', 'Only update what should be updatable', 'py',
@@ -320,7 +320,7 @@ terms = [
     ('intercepting proxy', 'a tool (Burp Suite, OWASP ZAP, mitmproxy) that sits between your browser and a target so requests can be seen and replayed with changes'),
 ]
 
-CHAPTER = chapter('hack-web', 'Ethical Hacking 7: Web and API Attacks',
+CHAPTER = chapter('hack-web', 'Ethical Hacking 9: Web and API Attacks',
                   'SQL injection as text, not magic, a recap of XSS and CSRF from the attacker\'s side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses',
                   'hack-spoof', 110,
                   ['Explain SQL injection as a confusion between data and structure, and why parameterised queries remove it rather than filter it',
@@ -328,4 +328,4 @@ CHAPTER = chapter('hack-web', 'Ethical Hacking 7: Web and API Attacks',
                    'Find IDOR/BOLA findings by comparing who is asking against who should be allowed, and state the server-side fix',
                    'Validate a fetch target against private, loopback and link-local ranges, and explain how DNS rebinding defeats a check-then-fetch design',
                    'Recognise mass assignment, excessive data exposure and missing rate limits as API-shaped versions of access-control and guessing problems already covered'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-07-web.gm')
+                  blocks, terms, level='intermediate', part='sec', file='43h-09-web.gm')

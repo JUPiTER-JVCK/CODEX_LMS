@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 8 of 10. Uses ~/lab/sec/suid*.txt mission: hack-priv-suid (already defined).
+# Ethical Hacking, chapter 10 of 12. Uses ~/lab/sec/suid*.txt mission: hack-priv-suid (already defined).
 
 blocks = [
     P('''Every earlier chapter answered some version of "how do I get in?" This one answers the question that follows it: once you are in, as some account, on some machine, what can you reach that you should not be able to, and what would let you stay? **Privilege escalation** is finding a path from
@@ -202,7 +202,7 @@ terms = [
     ('baseline', 'a saved, known-good snapshot of a configuration, used to spot what has changed'),
 ]
 
-CHAPTER = chapter('hack-priv', 'Ethical Hacking 8: Privilege Escalation and Post-Exploitation',
+CHAPTER = chapter('hack-priv', 'Ethical Hacking 10: Privilege Escalation and Post-Exploitation',
                   'A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope',
                   'hack-web', 100,
                   ['Tell horizontal and vertical privilege escalation apart and place a finding correctly',
@@ -210,4 +210,4 @@ CHAPTER = chapter('hack-priv', 'Ethical Hacking 8: Privilege Escalation and Post
                    'Explain why calling a command by bare name in a privileged script is a PATH-ordering risk, and find the hijack point in a given PATH',
                    'Recognise the Windows-specific versions of the same three weaknesses: unquoted paths, weak service permissions and stored credentials',
                    'Carry out credential hunting, lateral movement and persistence review only within an engagement\'s scope, and clean up afterward'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-08-priv.gm')
+                  blocks, terms, level='intermediate', part='sec', file='43h-10-priv.gm')

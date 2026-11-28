@@ -1,6 +1,7 @@
 {
 "01d76ef226825b60": "plain HTTP, no MITM          -> nothing extra exposed\nplain HTTP, attacker on path -> content fully readable and alterable\nHTTPS, attacker on path      -> metadata only (addresses, timing, SNI); content protected",
 "034fb17870aa5c7d": "A and B fit in 127 bits: True\nsame secret on both sides: True",
+"0c5c17bc821284b1": "High     Over-broad IAM policy (chapter 11)\nMedium   DNS tunnelling detected (chapter 3)\nMedium   Missing security headers (chapter 9)",
 "0ceefbaf929a221f": "GET /health -> 200 OK {\"status\": \"ok\"}\nPOST /health -> 405 Method Not Allowed {\"error\": \"use GET\"}\nGET /missing -> 404 Not Found {\"error\": \"no route for /missing\"}",
 "1228d8437c7bcc2a": "private address in a public zone: db1.lab.test 10.0.0.5\nalias to someone else's service: old-shop.lab.test -> shops.saasco.test",
 "169373e900012c89": "base64: aHVudGVyMg== -> hunter2\nsha256: f52fbd32b2b3b86ff88ef6c490628285f482af15ddcb29541f94bcf526a3f6c7\nsha256 of a 1 MB file is still 64 hex characters",
@@ -47,5 +48,6 @@
 "eb00bba1ebe2b84a": "2026-01-12  dev.lab.test  <-- look first\n2026-05-09  grafana.lab.test  <-- look first\n2026-02-20  hr-portal.lab.test  <-- look first\n2025-11-04  jenkins.lab.test  <-- look first\n2025-03-02  lab.test\n2025-03-02  mail.lab.test\n2024-11-30  old-shop.lab.test  <-- look first\n2026-01-12  staging.lab.test  <-- look first\n2025-09-30  vpn.lab.test  <-- look first\n2025-03-02  www.lab.test",
 "eca4dd8af6b689f3": "db_password=Corr3ct-H0rse;host=10.20.8.5",
 "f6c39b07e7932f27": "sha256=ec8a6c8e4f52dc3c4d2c347ebb1aa521167ab78388c7c2164b8f66c8bebf4f6f\ngenuine: True\nedited:  False\nforged:  False",
+"faffeb4b68823a6b": "legacy-reset     6 chars, ~ 15.5 bits total   A1B2C3\nmodern-reset    32 chars, ~158.0 bits total   7fQ2kR9mP4xN1vZ8wL6tC3jH5bD0sA7e\nsequential-id    6 chars, ~ 10.8 bits total   100045",
 "ff0af588f5b2effc": "plaintext  19 bytes\nciphertext 610bd57c0d6eb49fb3ed33e1f471c4a99b6cbd\ntag        e7ef675752f0784676176284d0f9f85f\ndecrypted: nas backup at 02:00\ntampered:  OperationError"
 }

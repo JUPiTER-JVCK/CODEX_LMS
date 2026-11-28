@@ -226,6 +226,20 @@ grep "^$top " access.log | awk '{print $7}' | sort | uniq -c | sort -rn''',
     CALLOUT('deep', 'Protocol lens: services that announce themselves',
             'Not all enumeration is asking. Bonjour (mDNS), UPnP/SSDP and NetBIOS were built so that a printer or laptop could be found without any setup, so they **broadcast**: names, models, services, sometimes the user\'s full name in the hostname ("Maria\'s MacBook Pro"). '
             'A tester who only listens on the network learns the inventory without sending a probe. Try `dns-sd -B _services._dns-sd._udp local` on your own network and read how much is announced, then decide which of those services should leave the building at all.'),
+
+    H2('Which door, and which chapter', 'doors'),
+    P('''Every row in this chapter\'s tables has been one answer to a single underlying question: **given a target, which door is actually open, and what does opening it take?** It is worth laying that question out explicitly before going further, because the rest of this course is organised around
+    exactly this map.'''),
+    TABLE(['You are looking at', 'Is it a...', 'The door is...', 'Covered in'], [
+        ['An address that answers on port 22, 80, 443...', 'service running on a **host**', 'a network credential or a flaw in that service', '[SSH](#hack-ssh), [Web and API](#hack-web)'],
+        ['An address that answers on port 23, 80 or SNMP\'s 161, and is a gateway or switch', 'service running on **network infrastructure**', 'the same as above, but compromising it can expose every host behind it', 'this chapter\'s SNMP row, [Spoofing](#hack-spoof)'],
+        ['A login prompt you can reach, but have no credential for', 'an **authentication boundary**', 'a weak or reused credential, a session flaw, or a recovery-flow gap, never a cracked hash in this course', '[User and Identity Security](#hack-identity)'],
+        ['A machine you can physically touch, or a USB port you can reach', 'not a network question at all', 'an unlocked session, an unrestricted port, or an unencrypted disk', '[Physical and Local Access](#hack-physical)'],
+        ['A foothold you already have, on one account or one host', 'a **post-access** question', 'a misconfigured permission, not a new door', '[Privilege Escalation](#hack-priv)'],
+    ], 'From "what answered" to "which chapter"'),
+    P('''That table is also the direct answer to a question worth stating once, plainly: a port being open on a *router* rather than a *server* changes what compromising it gets you (everything behind it, rather than one host), but it does not change *how* you reach it, which is still "find the
+    service, then find its weakness", exactly as this chapter has practised. Whether the next step after that is a shell over SSH, a browser hitting a web app, or a USB cable at the device itself depends entirely on which of the five rows above you are actually standing in front of, not on which
+    sounds more advanced.'''),
     CHECK('hack-enum-checkpoint', 'Enumeration checkpoint',
           Q('Why is a version in a banner a hypothesis rather than a fact?',
             [('Banners are encrypted', False), ('It can be hidden or faked, and distributions patch old versions without changing the number', True), ('Banners only show the operating system', False), ('Nmap cannot read them', False)],
@@ -254,7 +268,8 @@ grep "^$top " access.log | awk '{print $7}' | sort | uniq -c | sort -rn''',
             H3('4. Write the table'),
             P('''For each service, one row: port, product and version (with how you know), the finding, how serious it is, and the fix. Mark anything that depends on a banner you have not verified.''')),
     H2('Glossary and next steps', 'next'),
-    P('''Next: [SSH, Attack, Pivot and Defend](#hack-ssh). Enumeration found which hosts offer remote access and how they are configured; the next chapter is about that one channel in depth, from the handshake to the host key to what you can reach once you are in.'''),
+    P('''Next: the table above named three doors this course has not opened yet. [Physical and Local Access](#hack-physical) and [User and Identity Security](#hack-identity) cover the two that are not about a specific network protocol; after those, the course returns to the network vector in depth,
+    starting with [SSH, Attack, Pivot and Defend](#hack-ssh).'''),
 ]
 
 terms = [

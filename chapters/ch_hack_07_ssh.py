@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 5 of 10. Uses ~/lab/sec/auth.txt missions: hack-ssh-top-source, hack-ssh-who-got-in, hack-ssh-spray.
+# Ethical Hacking, chapter 7 of 12. Uses ~/lab/sec/auth.txt missions: hack-ssh-top-source, hack-ssh-who-got-in, hack-ssh-spray.
 
 blocks = [
     P('''[Remote Access with SSH](#ssh) showed how to set up and use SSH. This chapter looks at the same protocol from across the table: what an attacker sees when they reach an SSH service, which of its design decisions get abused, how an SSH connection becomes a path
@@ -325,12 +325,12 @@ terms = [
     ('pivoting', 'using access to one machine to reach others that were not directly exposed'),
 ]
 
-CHAPTER = chapter('hack-ssh', 'Ethical Hacking 5: SSH, Attack, Pivot, Defend',
+CHAPTER = chapter('hack-ssh', 'Ethical Hacking 7: SSH, Attack, Pivot, Defend',
                   'Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist',
-                  'hack-enum', 100,
+                  'hack-identity', 100,
                   ['Read what an SSH server offers before authenticating, and treat it as a hypothesis the way a banner is one',
                    'Explain the two trust questions SSH asks, and verify a changed host key instead of dismissing the warning',
                    'Tell brute force and password spraying apart in a log, and name the signal that catches both',
                    'Explain what agent forwarding does and does not expose, and when to prefer a certificate over a long-lived key',
                    'Trace a local, remote and dynamic forward to what each makes reachable from where, and harden sshd_config against the chapter\'s weaknesses'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-05-ssh.gm')
+                  blocks, terms, level='intermediate', part='sec', file='43h-07-ssh.gm')

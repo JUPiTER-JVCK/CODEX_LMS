@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 9 of 10. No lab fixtures or sim missions; every exercise audits given
+# Ethical Hacking, chapter 11 of 12. No lab fixtures or sim missions; every exercise audits given
 # configuration (an IAM policy, a container spec, an OAuth redirect list), never a live cloud account.
 
 blocks = [
@@ -61,7 +61,7 @@ blocks = [
        ''',
        hints=['`set(stmt["action"]) <= HARMLESS_WILDCARD_ACTIONS` is true only when every action in the statement is in the harmless set.', 'A `Deny` statement is never a privilege risk by itself, however broad it is: skip it before checking for wildcards.'],
        why='''`WideDeploy` is the finding most beginners miss: it names specific actions, not `*`, but a wildcard **resource** lets it start or terminate *any* instance in the account, which is exactly as broad in practice as `ec2:*` would be. Reading "no wildcard action" as "this is fine" is the IAM
-       equivalent of trusting a sudo rule because it only names one program, from [chapter 8](#hack-priv): the scope the privilege applies to matters exactly as much as the privilege itself.''',
+       equivalent of trusting a sudo rule because it only names one program, from [chapter 10](#hack-priv): the scope the privilege applies to matters exactly as much as the privilege itself.''',
        starter='''
        HARMLESS_WILDCARD_ACTIONS = {"s3:ListAllMyBuckets", "iam:ListUsers", "sts:GetCallerIdentity"}
 
@@ -86,9 +86,9 @@ blocks = [
        assert out.strip().split("\\n") == ["FullAdmin", "WideDeploy"], repr(out)
        '''),
     TABLE(['Cloud mistake', 'Analogue from an earlier chapter', 'Standard check'], [
-        ['Wildcard IAM policy', 'a general-purpose SUID binary ([chapter 8](#hack-priv))', 'AWS IAM Access Analyzer, Prowler, ScoutSuite'],
+        ['Wildcard IAM policy', 'a general-purpose SUID binary ([chapter 10](#hack-priv))', 'AWS IAM Access Analyzer, Prowler, ScoutSuite'],
         ['Public storage bucket/blob', 'a world-readable share ([SMB enumeration](#hack-enum))', 'provider console\'s own public-access warnings; S3 bucket names are also guessable from a company\'s naming convention, the same [OSINT](#hack-osint) habit that finds subdomains'],
-        ['Long-lived access keys on a laptop or in CI', 'a leaked SSH private key ([chapter 2](#hack-osint), [chapter 5](#hack-ssh))', 'short-lived credentials via OIDC federation instead of a stored key; secret scanning on every push'],
+        ['Long-lived access keys on a laptop or in CI', 'a leaked SSH private key ([chapter 2](#hack-osint), [chapter 7](#hack-ssh))', 'short-lived credentials via OIDC federation instead of a stored key; secret scanning on every push'],
         ['An exposed management API or dashboard with default credentials', 'the enumeration checklist in [chapter 4](#hack-enum)', 'authenticate every management surface; never expose it to the public Internet at all if a VPN or bastion will do'],
     ], 'Cloud weaknesses, read as familiar ideas at scale'),
 
@@ -288,7 +288,7 @@ terms = [
     ('OIDC federation', 'issuing a short-lived credential to a workload (such as a CI pipeline) based on a verified identity, instead of a long-lived stored key'),
 ]
 
-CHAPTER = chapter('hack-modern', 'Ethical Hacking 9: The Modern Attack Surface',
+CHAPTER = chapter('hack-modern', 'Ethical Hacking 11: The Modern Attack Surface',
                   'Cloud IAM read as the SUID binary of the cloud, container and Kubernetes misconfiguration, OAuth redirect validation and consent phishing, and supply-chain and CI/CD risk',
                   'hack-priv', 100,
                   ['Audit an IAM policy for over-broad grants, including a wildcard resource paired with named actions',
@@ -296,4 +296,4 @@ CHAPTER = chapter('hack-modern', 'Ethical Hacking 9: The Modern Attack Surface',
                    'Validate a redirect URI exactly rather than by prefix, and recognise consent phishing as an attack on the same handoff from the user\'s side',
                    'Name the supply-chain attack shapes behind a semver range or a trusted package suddenly being dangerous',
                    'Explain why short-lived, federated credentials reduce risk compared with long-lived stored keys, across SSH, cloud and CI/CD alike'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-09-modern.gm')
+                  blocks, terms, level='intermediate', part='sec', file='43h-11-modern.gm')

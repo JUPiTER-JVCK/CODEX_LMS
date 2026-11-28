@@ -2,12 +2,12 @@
 
 A hands-on, book-style course for learning on a Mac: how to write code at all (Python and JavaScript side by side, with a robot you can watch), macOS Terminal (zsh), networking (including VPNs and tunnels), Python, web development
 (HTML, CSS, JavaScript, DevTools, DOM, XML, cookies and tracking, Node.js), servers, APIs, encryption and cloud, and security
-(Wireshark packet analysis, nmap scanning, hardening, log triage and incident response, and a 10-chapter Ethical Hacking course). It is one
+(Wireshark packet analysis, nmap scanning, hardening, log triage and incident response, and a 12-chapter Ethical Hacking course). It is one
 self-contained web page with runnable Python and JavaScript, a simulated terminal, interactive labs, exercises
 with automatic checks, quizzes and projects.
 
-- 74 chapters in 11 parts, 882 command cards, 359 exercises
-- An **Ethical Hacking** part of the Security section, after Defending Your Mac and Servers: 10 chapters from scope and law through OSINT, DNS, enumeration, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below)
+- 76 chapters in 11 parts, 883 command cards, 366 exercises
+- An **Ethical Hacking** part of the Security section, after Defending Your Mac and Servers: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below)
 - A **Learn to Code** part right after Foundations, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
 - A Cookies, Tracking and Privacy chapter in the Web part (what a cookie is, `Set-Cookie` attributes, sessions and their attacks, third-party cookies, fingerprinting, profiles and prediction, browser defences, cookie forensics), with nine interactive labs whose rules are checked against a real Chromium
 - A VPNs and Tunnels chapter in the Networking part (WireGuard, IPsec/IKEv2, OpenVPN, MTU, leaks) and an Nmap chapter in the Security part (scan types, host discovery, version and OS detection, NSE, ndiff, the defender's view), each with interactive diagrams
@@ -140,25 +140,27 @@ The Cookies, Tracking and Privacy chapter (Web development, after the DOM; point
 
 ## Ethical Hacking course
 
-Ten chapters in the Security part, right after [Defending Your Mac and Servers](#defend) (`chapters/ch_hack_*.py`). Each chapter follows the same rhythm: how a protocol or tool is meant to work, what that design quietly trusts, how an attacker uses that trust in a small realistic scenario with real
-tools against your own lab, and what the defender can see and do about it. Nearly every chapter cross-references an earlier one on purpose, because the same handful of ideas (an unauthenticated first answer, a scope checked by prefix instead of exactly, a privilege granted a little too widely, a
-credential that outlives its usefulness) keep reappearing in new clothing.
+Twelve chapters in the Security part, right after [Defending Your Mac and Servers](#defend) (`chapters/ch_hack_*.py`). Each chapter follows the same rhythm: how a protocol, tool or system is meant to work, what that design quietly trusts, how an attacker uses that trust in a small realistic scenario
+with real tools against your own lab, and what the defender can see and do about it. Nearly every chapter cross-references an earlier one on purpose, because the same handful of ideas (an unauthenticated first answer, a scope checked by prefix instead of exactly, a privilege granted a little too
+widely, a credential that outlives its usefulness) keep reappearing in new clothing.
 
 | Chapter | Covers |
 |---|---|
 | 1. Rules, Law and Your Lab | authorisation, scope and proportion; the kill chain, MITRE ATT&CK and PTES; building an isolated lab (Docker, a hypervisor) and proving a vulnerable target is reachable only from it |
 | 2. OSINT and Passive Reconnaissance | WHOIS/RDAP and ASNs, Certificate Transparency logs, search operators and internet-wide scanners, leaked secrets (patterns and entropy) and metadata in photos and documents |
 | 3. DNS Through an Attacker's Eyes | what each record type gives away, zone transfers, subdomain enumeration and wildcard records, dangling records and subdomain takeover, DNS tunnelling, cache poisoning and DNSSEC, SPF/DKIM/DMARC |
-| 4. Active Reconnaissance and Enumeration | turning a scan into a plan, banners as hypotheses, web enumeration layers (headers to rate-limited fuzzing), SMB/SNMP/SMTP/NFS/LDAP one-line questions |
-| 5. SSH, Attack, Pivot, Defend | host keys and trust on first use, brute force vs. password spraying read from logs, agent forwarding and SSH certificates, local/remote/dynamic port forwarding as a pivot, an sshd_config checklist |
-| 6. Spoofing and Man-in-the-Middle | ARP spoofing read from a snapshot and a time series, MAC flooding and rogue DHCP, exactly what current TLS does and does not hide from an on-path attacker, UDP source-address forgery |
-| 7. Web and API Attacks | SQL injection as text, not magic; a recap of XSS/CSRF from the attacker's side; IDOR/BOLA; SSRF validation and DNS rebinding; mass assignment and other API weaknesses |
-| 8. Privilege Escalation and Post-Exploitation | a read-only Linux enumeration checklist (sudo, SUID/SGID, capabilities, cron, PATH), GTFOBins, Windows equivalents, credential hunting and lateral movement on your own scope |
-| 9. The Modern Attack Surface | cloud IAM audited like a SUID binary, container/Kubernetes misconfiguration, OAuth redirect-URI validation and consent phishing, supply-chain and CI/CD risk |
-| 10. Defence, Reporting and a Capstone | a detection inventory mapped to ATT&CK, a severity rubric, writing a finding anyone can act on, and a capstone that runs the whole course once end to end |
+| 4. Active Reconnaissance and Enumeration | turning a scan into a plan, banners as hypotheses, web enumeration layers (headers to rate-limited fuzzing), SMB/SNMP/SMTP/NFS/LDAP one-line questions, and a map of which door (host, network device, remote shell, or physical) leads to which later chapter |
+| 5. Physical and Local Access | remote vs. physical vectors, unlocked sessions, USB mass storage and HID injection, what a firmware password and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process |
+| 6. User and Identity Security | which MFA factor resists which attack, account-recovery weaknesses measured the same way a leaked secret is, session fixation, phishing read from the inbox, and least privilege at the account level |
+| 7. SSH, Attack, Pivot, Defend | host keys and trust on first use, brute force vs. password spraying read from logs, agent forwarding and SSH certificates, local/remote/dynamic port forwarding as a pivot, an sshd_config checklist |
+| 8. Spoofing and Man-in-the-Middle | ARP spoofing read from a snapshot and a time series, MAC flooding and rogue DHCP, exactly what current TLS does and does not hide from an on-path attacker, UDP source-address forgery |
+| 9. Web and API Attacks | SQL injection as text, not magic; a recap of XSS/CSRF from the attacker's side; IDOR/BOLA; SSRF validation and DNS rebinding; mass assignment and other API weaknesses |
+| 10. Privilege Escalation and Post-Exploitation | a read-only Linux enumeration checklist (sudo, SUID/SGID, capabilities, cron, PATH), GTFOBins, Windows equivalents, credential hunting and lateral movement on your own scope |
+| 11. The Modern Attack Surface | cloud IAM audited like a SUID binary, container/Kubernetes misconfiguration, OAuth redirect-URI validation and consent phishing, supply-chain and CI/CD risk |
+| 12. Defence, Reporting and a Capstone | a detection inventory mapped to ATT&CK, a severity rubric, writing a finding anyone can act on, and a capstone that runs the whole course once end to end |
 
-Every exercise is detection, validation or analysis of given data (a saved log, a snapshot, a policy document); none sends a live attack. `tools/add_hack_lab.py` adds the course's made-up lab files under `~/lab/sec/` in the practice terminal (an SSH auth log, a DNS zone transfer, an ARP table and more,
-named so the older chapters' `*.log` globs are unaffected) and ten practice-terminal missions; `test/hacklab.py` checks them in a real browser.
+Every exercise is detection, validation or classification of given data (a saved log, a snapshot, a policy document, a device's settings); none sends a live attack, guesses a real credential, or gives working intrusion code. `tools/add_hack_lab.py` adds the course's made-up lab files under `~/lab/sec/`
+in the practice terminal (an SSH auth log, a DNS zone transfer, an ARP table and more, named so the older chapters' `*.log` globs are unaffected) and ten practice-terminal missions; `test/hacklab.py` checks them in a real browser.
 
 ## Reference figures
 
@@ -276,7 +278,7 @@ and Node 20.19+ for the labs.
     python3 tools/build.py         # -> dist/index.html, dist/toc.json (and pub.html for the Claude artifact host)
     (cd dist && python3 -m http.server 8765 &)
     python3 test/blocks.py servers apis crypto cloud wireshark defend vpn nmap cookies \
-        hack-rules hack-osint hack-dns hack-enum hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue
+        hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue
     python3 test/labs.py           # every lab: placement, interaction, no console errors
     python3 test/hacklab.py        # the Ethical Hacking course's lab files and practice-terminal missions
     python3 test/netviz.py         # the VPN and nmap diagrams

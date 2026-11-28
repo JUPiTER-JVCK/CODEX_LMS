@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 6 of 10. Uses ~/lab/sec/arp.txt mission: hack-spoof-arp.
+# Ethical Hacking, chapter 8 of 12. Uses ~/lab/sec/arp.txt mission: hack-spoof-arp.
 # Detection and defence focused throughout: no working interception tooling, only protocol mechanics (as
 # inert example data), log/table analysis, and hardening. See chapters/ch_hack_05_ssh.py for the trust
 # questions this chapter explains the mechanism behind.
@@ -229,7 +229,7 @@ terms = [
     ('BCP 38', 'a best-practice standard: network operators drop outgoing packets whose source address could not be theirs'),
 ]
 
-CHAPTER = chapter('hack-spoof', 'Ethical Hacking 6: Spoofing and Man-in-the-Middle',
+CHAPTER = chapter('hack-spoof', 'Ethical Hacking 8: Spoofing and Man-in-the-Middle',
                   'ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses',
                   'hack-ssh', 90,
                   ['Explain why ARP, DHCP and old DNS all trust the first believable answer, and what that enables',
@@ -237,4 +237,4 @@ CHAPTER = chapter('hack-spoof', 'Ethical Hacking 6: Spoofing and Man-in-the-Midd
                    'Name the switch-level defences (port security, DHCP snooping, 802.1X) and which attack each one stops',
                    'State precisely what current TLS protects an on-path attacker from, and what it still exposes',
                    'Explain, without running one, why UDP source-address forgery enables reflection attacks and what fixes it at the network edge'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-06-spoof.gm')
+                  blocks, terms, level='intermediate', part='sec', file='43h-08-spoof.gm')
