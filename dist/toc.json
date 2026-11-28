@@ -10196,8 +10196,55 @@
    ]
   },
   {
-   "id": "capstone",
+   "id": "hack-blue",
    "num": 66,
+   "title": "Ethical Hacking 11: Defence, Reporting and a Capstone",
+   "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
+   "part": "sec",
+   "time": 150,
+   "level": "advanced",
+   "sections": [
+    {
+     "id": "detect",
+     "text": "From finding to detection: closing the loop",
+     "level": 2
+    },
+    {
+     "id": "severity",
+     "text": "How bad is this, really? A severity rubric",
+     "level": 2
+    },
+    {
+     "id": "report",
+     "text": "Writing it up: the report is the deliverable",
+     "level": 2
+    },
+    {
+     "id": "capstone",
+     "text": "The capstone: run the whole course once, end to end",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and where to go from here",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "hack-blue-ex-coverage",
+    "hack-blue-ex-report",
+    "hack-blue-pr-capstone#0",
+    "hack-blue-pr-capstone#1",
+    "hack-blue-pr-capstone#2",
+    "hack-blue-pr-capstone#3",
+    "hack-blue-pr-capstone#4",
+    "hack-blue-pr-capstone#5"
+   ]
+  },
+  {
+   "id": "capstone",
+   "num": 67,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -10288,7 +10335,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 67,
+   "num": 68,
    "title": "Capstone: a LAN Dashboard, Front to Back",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -10365,7 +10412,7 @@
   },
   {
    "id": "next",
-   "num": 68,
+   "num": 69,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -10451,7 +10498,7 @@
   },
   {
    "id": "cheats",
-   "num": 69,
+   "num": 70,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -10559,7 +10606,7 @@
   },
   {
    "id": "cisco",
-   "num": 70,
+   "num": 71,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -11079,7 +11126,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 71,
+   "num": 72,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -11156,7 +11203,7 @@
   },
   {
    "id": "fixes",
-   "num": 72,
+   "num": 73,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",
