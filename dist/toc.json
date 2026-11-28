@@ -10089,8 +10089,68 @@
    ]
   },
   {
-   "id": "capstone",
+   "id": "hack-priv",
    "num": 64,
+   "title": "Ethical Hacking 9: Privilege Escalation and Post-Exploitation",
+   "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope",
+   "part": "sec",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "enum",
+     "text": "Enumerate before you escalate",
+     "level": 2
+    },
+    {
+     "id": "path",
+     "text": "PATH: trusting a name instead of a place",
+     "level": 2
+    },
+    {
+     "id": "windows",
+     "text": "Windows, briefly",
+     "level": 2
+    },
+    {
+     "id": "post",
+     "text": "Once you are there: post-exploitation, on your own scope",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-sudo-l",
+     "name": "sudo -l",
+     "sum": "List what the current user is permitted to run with sudo, without running anything.",
+     "cat": "sec-audit"
+    },
+    {
+     "id": "cmd-find-perm",
+     "name": "find -perm",
+     "sum": "Find files by permission bits, the standard way to list every SUID or SGID binary on a system.",
+     "cat": "sec-audit"
+    }
+   ],
+   "items": [
+    "hack-priv-ex-suid-diff",
+    "hack-priv-ex-path",
+    "hack-priv-ex-enumerate",
+    "hack-priv-checkpoint",
+    "hack-priv-pr-escalate#0",
+    "hack-priv-pr-escalate#1",
+    "hack-priv-pr-escalate#2",
+    "hack-priv-pr-escalate#3"
+   ]
+  },
+  {
+   "id": "capstone",
+   "num": 65,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -10181,7 +10241,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 65,
+   "num": 66,
    "title": "Capstone: a LAN Dashboard, Front to Back",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -10258,7 +10318,7 @@
   },
   {
    "id": "next",
-   "num": 66,
+   "num": 67,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -10344,7 +10404,7 @@
   },
   {
    "id": "cheats",
-   "num": 67,
+   "num": 68,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -10452,7 +10512,7 @@
   },
   {
    "id": "cisco",
-   "num": 68,
+   "num": 69,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -10972,7 +11032,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 69,
+   "num": 70,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -11049,7 +11109,7 @@
   },
   {
    "id": "fixes",
-   "num": 70,
+   "num": 71,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",
