@@ -205,4 +205,4 @@ CHAPTER = chapter('hack-blue', 'Ethical Hacking 12: Defence, Reporting and a Cap
                    'Write a finding that states evidence, business impact and a specific fix, and order a report by severity',
                    'Run reconnaissance, at least two attack techniques, detection and reporting together on one scoped target',
                    'Name a concrete next step (a hosted range, a certification, a bug-bounty programme) for continuing past this course'],
-                  blocks, terms, level='advanced', part='sec', file='43h-12-blue.gm')
+                  blocks, terms, level='advanced', part='proj', file='45h-12-blue.gm', section='Ethical Hacking')

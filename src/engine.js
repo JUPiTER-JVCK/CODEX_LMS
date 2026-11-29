@@ -360,7 +360,8 @@
       var list = chapterList().filter(function (c) { return c.part === p[0]; });
       if (!list.length) return;
       o += '<div class="navgrp dom-' + p[0] + '" style="--dom:var(--c-' + ({ start: 'found', found: 'found', code: 'code', zsh: 'zsh', net: 'net', py: 'py', web: 'web', srv: 'srv', sec: 'sec', proj: 'found', ref: 'ref' })[p[0]] + ')">' + p[1] + '</div>';
-      list.forEach(function (c) { o += '<a class="navl dom-' + p[0] + '" data-nav="' + c.id + '" href="#' + c.id + '"><span class="n">' + (c.special ? '' : String(c.idx).padStart(2, '0')) + '</span><span>' + esc(c.title) + '</span><span class="ck"></span></a>'; });
+      var sec = '';
+      list.forEach(function (c) { if ((c.section || '') !== sec) { sec = c.section || ''; if (sec) o += '<div class="navsec dom-' + p[0] + '">' + esc(sec) + '</div>'; } o += '<a class="navl dom-' + p[0] + '" data-nav="' + c.id + '" href="#' + c.id + '"><span class="n">' + (c.special ? '' : String(c.idx).padStart(2, '0')) + '</span><span>' + esc(c.title) + '</span><span class="ck"></span></a>'; });
     });
     $('#side').innerHTML = o; updateProgress();
   }
@@ -383,7 +384,7 @@
     var html;
     if (c.special) html = specialPage(c);
     else {
-      var head = '<header class="chead dom-' + dom + '"><div class="eyebrow">' + esc((PARTS.filter(function (p) { return p[0] === c.part; })[0] || ['', ''])[1]) + (c.idx !== undefined ? ' · Chapter ' + c.idx : '') + '</div><h1 class="ct">' + inl(c.title) + '</h1>' + (c.sub ? '<p class="csub">' + inl(c.sub) + '</p>' : '') + '<div class="meta">' + (c.time ? '<span>' + c.time + ' min</span>' : '') + (c.level ? '<span>' + esc(c.level) + '</span>' : '') + '</div>' + (c.goals && c.goals.length ? '<div class="goals"><h4>After this chapter you can</h4><ul>' + c.goals.map(function (g) { return '<li>' + inl(g) + '</li>'; }).join('') + '</ul></div>' : '') + '</header>';
+      var head = '<header class="chead dom-' + dom + '"><div class="eyebrow">' + esc((PARTS.filter(function (p) { return p[0] === c.part; })[0] || ['', ''])[1] + (c.section ? ' · ' + c.section : '')) + (c.idx !== undefined ? ' · Chapter ' + c.idx : '') + '</div><h1 class="ct">' + inl(c.title) + '</h1>' + (c.sub ? '<p class="csub">' + inl(c.sub) + '</p>' : '') + '<div class="meta">' + (c.time ? '<span>' + c.time + ' min</span>' : '') + (c.level ? '<span>' + esc(c.level) + '</span>' : '') + '</div>' + (c.goals && c.goals.length ? '<div class="goals"><h4>After this chapter you can</h4><ul>' + c.goals.map(function (g) { return '<li>' + inl(g) + '</li>'; }).join('') + '</ul></div>' : '') + '</header>';
       var prev = CH[c.idx - 1], next = CH[c.idx + 1];
       html = head + renderBlocks(c.blocks, { ch: c.id }) + '<nav class="pnav">' + (prev ? '<a href="#' + prev.id + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#' + next.id + '"><small>Next</small>' + esc(next.title) + '</a>' : '<a class="nx" href="#atlas"><small>Keep going</small>Command Atlas</a>') + '</nav>';
     }

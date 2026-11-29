@@ -237,4 +237,4 @@ CHAPTER = chapter('hack-spoof', 'Ethical Hacking 8: Spoofing and Man-in-the-Midd
                    'Name the switch-level defences (port security, DHCP snooping, 802.1X) and which attack each one stops',
                    'State precisely what current TLS protects an on-path attacker from, and what it still exposes',
                    'Explain, without running one, why UDP source-address forgery enables reflection attacks and what fixes it at the network edge'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-08-spoof.gm')
+                  blocks, terms, level='intermediate', part='proj', file='45h-08-spoof.gm', section='Ethical Hacking')

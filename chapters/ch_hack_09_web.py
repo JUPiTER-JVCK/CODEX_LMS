@@ -328,4 +328,4 @@ CHAPTER = chapter('hack-web', 'Ethical Hacking 9: Web and API Attacks',
                    'Find IDOR/BOLA findings by comparing who is asking against who should be allowed, and state the server-side fix',
                    'Validate a fetch target against private, loopback and link-local ranges, and explain how DNS rebinding defeats a check-then-fetch design',
                    'Recognise mass assignment, excessive data exposure and missing rate limits as API-shaped versions of access-control and guessing problems already covered'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-09-web.gm')
+                  blocks, terms, level='intermediate', part='proj', file='45h-09-web.gm', section='Ethical Hacking')

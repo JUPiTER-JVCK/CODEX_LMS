@@ -296,4 +296,4 @@ CHAPTER = chapter('hack-modern', 'Ethical Hacking 11: The Modern Attack Surface'
                    'Validate a redirect URI exactly rather than by prefix, and recognise consent phishing as an attack on the same handoff from the user\'s side',
                    'Name the supply-chain attack shapes behind a semver range or a trusted package suddenly being dangerous',
                    'Explain why short-lived, federated credentials reduce risk compared with long-lived stored keys, across SSH, cloud and CI/CD alike'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-11-modern.gm')
+                  blocks, terms, level='intermediate', part='proj', file='45h-11-modern.gm', section='Ethical Hacking')

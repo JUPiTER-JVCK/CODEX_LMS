@@ -210,4 +210,4 @@ CHAPTER = chapter('hack-priv', 'Ethical Hacking 10: Privilege Escalation and Pos
                    'Explain why calling a command by bare name in a privileged script is a PATH-ordering risk, and find the hijack point in a given PATH',
                    'Recognise the Windows-specific versions of the same three weaknesses: unquoted paths, weak service permissions and stored credentials',
                    'Carry out credential hunting, lateral movement and persistence review only within an engagement\'s scope, and clean up afterward'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-10-priv.gm')
+                  blocks, terms, level='intermediate', part='proj', file='45h-10-priv.gm', section='Ethical Hacking')
