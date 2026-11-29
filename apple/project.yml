@@ -36,8 +36,11 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.codexlms.reader
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: CODEX_LMS
-        # The icon set only has macOS slots; iOS builds would fail with "no applicable content".
+        # The icon set only has macOS slots; an iOS build that selects it fails with
+        # "did not have any applicable content". XcodeGen defaults this to AppIcon for every
+        # SDK, so blank it for iOS explicitly.
         "ASSETCATALOG_COMPILER_APPICON_NAME[sdk=macosx*]": AppIcon
+        "ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphone*]": ""
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
