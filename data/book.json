@@ -454,13 +454,18 @@
       ],
       [
        "Security",
-       "Cryptography: [foundations](#crypto), [classical ciphers](#crypto-classical), [hashing and MACs](#crypto-hashing). Encryption: [symmetric](#crypto-symmetric), [asymmetric](#crypto-asymmetric). Trust: [signatures](#crypto-signatures), [certificates and PKI](#crypto-pki). Blockchain: [blockchain](#blockchain). Network security: [fundamentals](#netsec), [TLS](#tls), [IPsec](#ipsec), [Wireshark](#wireshark), [Nmap](#nmap). Host defence: [Defending your Mac and servers](#defend)",
-       "Tell plaintext, ciphertext and clear text apart, size keys and measure entropy, break classical and XOR ciphers, use hashes, AES-GCM, RSA, elliptic curves and signatures correctly, build a certificate authority and read a certificate chain, build a hash chain, a Merkle tree and a miner, read a TLS 1.3 handshake and an IPsec tunnel, write firewall rules, dissect captures and scans, and audit, harden and respond"
+       "Cryptography: [foundations](#crypto), [classical ciphers](#crypto-classical), [hashing and MACs](#crypto-hashing). Encryption: [symmetric](#crypto-symmetric), [asymmetric](#crypto-asymmetric). Trust and PKI: [signatures](#crypto-signatures), [certificates and PKI](#crypto-pki). Blockchain: [blockchain](#blockchain). Network security: [fundamentals](#netsec), [TLS](#tls), [IPsec](#ipsec)",
+       "Tell plaintext, ciphertext and clear text apart, size keys and measure entropy, break classical and XOR ciphers, use hashes, AES-GCM, RSA, elliptic curves and signatures correctly, build a certificate authority and read a certificate chain, build a hash chain, a Merkle tree and a miner, read a TLS 1.3 handshake and an IPsec tunnel, and write firewall rules"
+      ],
+      [
+       "Ethical Hacking",
+       "[Rules, law and your lab](#hack-rules) through [Defence, reporting and a capstone](#hack-blue)",
+       "Test systems the way an attacker would, with permission and in your own lab, then detect, fix and report what you find: reconnaissance, DNS, enumeration, physical and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern attack surface"
       ],
       [
        "Projects",
-       "[Capstone: netkit](#capstone), [Capstone: LAN dashboard](#web-capstone), [Ethical Hacking](#hack-rules) (12 chapters, from [rules and law](#hack-rules) to [defence and reporting](#hack-blue)), [What next](#next)",
-       "Combine everything into an installable command-line tool and a full-stack web app, work through the 12-chapter Ethical Hacking course in your own lab, and know where to go afterwards"
+       "[Wireshark](#wireshark), [Nmap](#nmap), [Defending your Mac and servers](#defend), [Capstone: netkit](#capstone), [Capstone: LAN dashboard](#web-capstone), [What next](#next)",
+       "Filter and dissect captures, scan your own network like an auditor, audit and harden a Mac and a Linux server, triage logs and respond to an incident, then combine everything into an installable command-line tool and a full-stack web app, and know where to go afterwards"
       ],
       [
        "Reference",
@@ -111275,7 +111280,7 @@
       [
        "CompTIA Security+",
        "Security fundamentals and operations",
-       "Track 1 above and the Security part of this book"
+       "Track 1 above and the Security, Ethical Hacking and Projects parts of this book"
       ],
       [
        "CompTIA CySA+, or the Wireshark Certified Analyst (WCA)",

@@ -1,6 +1,6 @@
 from lib import *
 
-# Security part, section "Network Security", chapter 3 of 5. IPsec in depth. The VPNs and Tunnels chapter (Networking part) introduces IPsec
+# Security part, section "Network Security", chapter 3 of 3. IPsec in depth. The VPNs and Tunnels chapter (Networking part) introduces IPsec
 # next to WireGuard and OpenVPN and has the vendor configuration; this chapter is the detailed reference: packet formats, SAs, IKEv2, replay protection and algorithm choice.
 
 blocks = [

@@ -723,7 +723,7 @@ blocks = [
     WIDGET('sim', cwd='~/lab', chapter='vpn'),
     H2('Glossary and next steps', 'next'),
     P('''Next: [Troubleshooting a Network](#troubleshoot) gives you a method for finding which layer is broken, including MTU and DNS faults, and the [Wireshark chapter](#wireshark) lets you see tunnels from the outside. To go further into scanning
-    what your tunnel exposes, see the [Nmap chapter](#nmap) in the Security part.'''),
+    what your tunnel exposes, see the [Nmap chapter](#nmap) in the Projects part.'''),
 ]
 
 terms = [

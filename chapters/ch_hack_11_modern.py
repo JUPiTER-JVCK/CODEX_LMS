@@ -288,7 +288,7 @@ terms = [
     ('OIDC federation', 'issuing a short-lived credential to a workload (such as a CI pipeline) based on a verified identity, instead of a long-lived stored key'),
 ]
 
-CHAPTER = chapter('hack-modern', 'Ethical Hacking 11: The Modern Attack Surface',
+CHAPTER = chapter('hack-modern', 'The Modern Attack Surface',
                   'Cloud IAM read as the SUID binary of the cloud, container and Kubernetes misconfiguration, OAuth redirect validation and consent phishing, and supply-chain and CI/CD risk',
                   'hack-priv', 100,
                   ['Audit an IAM policy for over-broad grants, including a wildcard resource paired with named actions',
@@ -296,4 +296,4 @@ CHAPTER = chapter('hack-modern', 'Ethical Hacking 11: The Modern Attack Surface'
                    'Validate a redirect URI exactly rather than by prefix, and recognise consent phishing as an attack on the same handoff from the user\'s side',
                    'Name the supply-chain attack shapes behind a semver range or a trusted package suddenly being dangerous',
                    'Explain why short-lived, federated credentials reduce risk compared with long-lived stored keys, across SSH, cloud and CI/CD alike'],
-                  blocks, terms, level='intermediate', part='proj', file='45h-11-modern.gm', section='Ethical Hacking')
+                  blocks, terms, level='intermediate', part='hack', file='43h-11-modern.gm')

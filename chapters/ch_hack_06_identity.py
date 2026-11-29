@@ -311,7 +311,7 @@ terms = [
     ('service account', 'an account used by an application or automation rather than a person, which should never support interactive login'),
 ]
 
-CHAPTER = chapter('hack-identity', 'Ethical Hacking 6: User and Identity Security',
+CHAPTER = chapter('hack-identity', 'User and Identity Security',
                   'Which MFA factor resists which attack, account-recovery weaknesses measured the same way a leaked secret is, session fixation, phishing read from the inbox, and least privilege at the account level',
                   'hack-physical', 90,
                   ['Match an authentication factor to the specific attacks it does and does not resist, and explain what makes a factor phishing-resistant',
@@ -319,4 +319,4 @@ CHAPTER = chapter('hack-identity', 'Ethical Hacking 6: User and Identity Securit
                    'Recognise session fixation as distinct from CSRF and XSS, and test whether an application rotates its session identifier at login',
                    'Apply the exact-match lesson from earlier chapters to a phishing message\'s sender and link',
                    'State the least-privilege principle at the level of a personal or service account, not only a file permission or a cloud policy'],
-                  blocks, terms, level='intermediate', part='proj', file='45h-06-identity.gm', section='Ethical Hacking')
+                  blocks, terms, level='intermediate', part='hack', file='43h-06-identity.gm')

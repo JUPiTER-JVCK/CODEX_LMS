@@ -424,7 +424,7 @@ terms = [
     ('sinkhole', 'a resolver or policy that answers known-bad names with a harmless address'),
 ]
 
-CHAPTER = chapter('hack-dns', 'Ethical Hacking 3: DNS Through an Attacker\'s Eyes',
+CHAPTER = chapter('hack-dns', 'DNS Through an Attacker\'s Eyes',
                   'What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email',
                   'hack-osint', 110,
                   ['Read what each DNS record type reveals and use it for reconnaissance',
@@ -432,4 +432,4 @@ CHAPTER = chapter('hack-dns', 'Ethical Hacking 3: DNS Through an Attacker\'s Eye
                    'Explain how DNS carries data out of a network and write a detector for it',
                    'Explain why cache poisoning became hard, what DNSSEC and encrypted DNS each protect, and what they do not',
                    'Judge from SPF and DMARC whether a domain can be impersonated in mail'],
-                  blocks, terms, level='intermediate', part='proj', file='45h-03-dns.gm', section='Ethical Hacking')
+                  blocks, terms, level='intermediate', part='hack', file='43h-03-dns.gm')

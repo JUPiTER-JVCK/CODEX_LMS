@@ -3,7 +3,7 @@
 :root{--c-sec:#e0877d}
 :root[data-theme="light"]{--c-sec:#a63d33}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--c-sec:#a63d33}}
-.dom-sec{--dom:var(--mute)}.card.cat-sec{--dom:var(--mute)}
+.dom-sec,.dom-hack{--dom:var(--mute)}.card.cat-sec{--dom:var(--mute)}
 .wg.sec{--dom:var(--mute)}
 .pk-sc{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin:2px 0 8px}
 .pk-sc button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:600 13px var(--font-ui);padding:7px 11px;cursor:pointer}

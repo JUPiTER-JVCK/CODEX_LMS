@@ -216,7 +216,7 @@ terms = [
     ('pretexting', 'inventing a plausible false reason or identity to gain physical or informational access'),
 ]
 
-CHAPTER = chapter('hack-physical', 'Ethical Hacking 5: Physical and Local Access',
+CHAPTER = chapter('hack-physical', 'Physical and Local Access',
                   'Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process',
                   'hack-enum', 80,
                   ['Place a given access vector on the remote-vs-physical and host-vs-infrastructure map from chapter 4, and name which later chapter covers it',
@@ -224,4 +224,4 @@ CHAPTER = chapter('hack-physical', 'Ethical Hacking 5: Physical and Local Access
                    'Detect a HID-injection-shaped device from connection timing in a given log',
                    'State precisely what a firmware password, Secure Boot and full-disk encryption each stop, and which one alone protects data once an alternate boot is reached',
                    'Audit a real device\'s physical-access posture and show, on a VM you own, what a missing protection actually costs'],
-                  blocks, terms, level='basics', part='proj', file='45h-05-physical.gm', section='Ethical Hacking')
+                  blocks, terms, level='basics', part='hack', file='43h-05-physical.gm')

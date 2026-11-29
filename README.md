@@ -1,18 +1,18 @@
 # CODEX_LMS
 
 A hands-on, book-style course for learning on a Mac: how to write code at all (Python and JavaScript side by side, with a robot you can watch), macOS Terminal (zsh), networking (including VPNs and tunnels), Python, web development
-(HTML, CSS, JavaScript, DevTools, DOM, XML, cookies and tracking, Node.js), servers, APIs and cloud, and security (a fourteen-chapter Security part:
-cryptography from plaintext and ciphers to PKI, blockchain, and network security from firewalls to TLS and IPsec, then Wireshark packet analysis, nmap scanning, hardening,
-log triage and incident response; plus a 12-chapter Ethical Hacking course in the Projects part). It is one
+(HTML, CSS, JavaScript, DevTools, DOM, XML, cookies and tracking, Node.js), servers, APIs and cloud, and security (an eleven-chapter Security part:
+cryptography from plaintext and ciphers to PKI, blockchain, and network security from firewalls to TLS and IPsec; an Ethical Hacking part; and, in Projects, Wireshark packet analysis, nmap scanning,
+hardening, log triage and incident response). It is one
 self-contained web page with runnable Python and JavaScript, a simulated terminal, interactive labs, exercises
 with automatic checks, quizzes and projects.
 
-- 86 chapters in 11 parts, 886 command cards, 396 exercises
-- An **Ethical Hacking** section of the Projects part, between the two capstones and *Where to Go From Here*: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below)
-- A **Security** part of fourteen chapters in six sections (Cryptography, Encryption, Trust and PKI, Blockchain, Network Security, Host Defence), with fifteen interactive labs placed inside the sections that teach them (see *The Security part* below)
+- 86 chapters in 12 parts, 886 command cards, 396 exercises
+- An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below)
+- A **Security** part of eleven chapters in five sections (Cryptography, Encryption, Trust and PKI, Blockchain, Network Security), with fifteen interactive labs placed inside the sections that teach them (see *The Security part* below)
 - A **Learn to Code** part right after Foundations, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
 - A Cookies, Tracking and Privacy chapter in the Web part (what a cookie is, `Set-Cookie` attributes, sessions and their attacks, third-party cookies, fingerprinting, profiles and prediction, browser defences, cookie forensics), with nine interactive labs whose rules are checked against a real Chromium
-- A VPNs and Tunnels chapter in the Networking part (WireGuard, IPsec/IKEv2, OpenVPN, MTU, leaks) and an Nmap chapter in the Security part (scan types, host discovery, version and OS detection, NSE, ndiff, the defender's view), each with interactive diagrams
+- A VPNs and Tunnels chapter in the Networking part (WireGuard, IPsec/IKEv2, OpenVPN, MTU, leaks) and an Nmap chapter in the Projects part (scan types, host discovery, version and OS detection, NSE, ndiff, the defender's view), each with interactive diagrams
 - A Cisco IOS cheat sheet in the Reference part: modes, help keys, output filters, 69 IOS command cards with examples, and a DHCP & DNS lab infographic
 - Python runs in the browser (Pyodide); JavaScript runs in a sandbox with a built-in practice REST API
 - Light, dark and system themes; works on phones
@@ -105,7 +105,7 @@ respect reduced-motion settings.
 
 ## VPN and nmap diagrams
 
-The VPNs and Tunnels chapter (Networking, after Remote Access with SSH) and the Nmap chapter (Security, after Wireshark) each carry five interactive diagrams, drawn as theme-aware SVG and HTML in `src/ws-9-vpn.js`
+The VPNs and Tunnels chapter (Networking, after Remote Access with SSH) and the Nmap chapter (Projects, after Wireshark) each carry five interactive diagrams, drawn as theme-aware SVG and HTML in `src/ws-9-vpn.js`
 and `src/ws-9-nmap.js`. Message sequences share one step-through component, `src/ws-9-seq.js`.
 
 | Diagram | Where you find it | What it shows |
@@ -142,8 +142,8 @@ The Cookies, Tracking and Privacy chapter (Web development, after the DOM; point
 
 ## The Security part
 
-Fourteen chapters in six sidebar sections (a chapter's `section=` argument makes the sidebar show the sub-heading), in an order that builds: every chapter uses tools the earlier ones introduced.
-Chapter ids that existed before (`crypto`, `wireshark`, `nmap`, `defend`) and the ids of every exercise and checkpoint that already existed are unchanged, so saved progress and links keep working.
+Eleven chapters in five sidebar sections (a chapter's `section=` argument makes the sidebar show the sub-heading), in an order that builds: every chapter uses tools the earlier ones introduced.
+The chapter id `crypto` and the ids of every exercise and checkpoint that already existed are unchanged, so saved progress and links keep working. Wireshark, Nmap and Defending Your Mac and Servers are in the Projects part, and Ethical Hacking has its own part.
 
 | Section | Chapter (id) | Covers |
 |---|---|---|
@@ -158,10 +158,8 @@ Chapter ids that existed before (`crypto`, `wireshark`, `nmap`, `defend`) and th
 | **Network Security** | Network Security Fundamentals (`netsec`) | defence in depth and the layer map, firewalls (stateless, stateful, NGFW, WAF), segmentation and DMZs, IDS/IPS, Wi-Fi security and 802.1X, zero trust, and a table of which control stops which attack |
 | | TLS (`tls`) | versions, the TLS 1.3 handshake, cipher suites, forward secrecy, resumption and 0-RTT, SNI/ECH/HSTS/mTLS, the attacks that shaped it, inspecting and configuring TLS |
 | | IPsec in Depth (`ipsec`) | AH, ESP and IKE, transport and tunnel mode, the ESP packet and overhead, security associations, IKEv2 and key derivation, the anti-replay window, NAT-T, MTU, strongSwan, troubleshooting, safe settings |
-| | Wireshark (`wireshark`), Nmap (`nmap`) | unchanged: packet analysis and scanning, now under Network Security |
-| **Host Defence** | Defending Your Mac and Servers (`defend`) | unchanged: macOS protections, auditing, hardening, log triage and incident response |
 
-The VPNs and Tunnels chapter stays in the Networking part (it compares IPsec with WireGuard and OpenVPN) and points at the IPsec chapter; the Ethical Hacking course stays in the Projects part.
+The VPNs and Tunnels chapter stays in the Networking part (it compares IPsec with WireGuard and OpenVPN) and points at the IPsec chapter; Wireshark and Nmap (Projects) are the tools that show what these controls look like on the wire, and the chapters link to them.
 
 Fifteen labs sit inside the sections they teach, in `src/ws-9-crypto-a.js` and `src/ws-9-crypto-b.js` (styles in `src/crypto.add.css`). Most use your browser's real Web Crypto, so the numbers are measured, not drawn.
 
@@ -190,7 +188,7 @@ Merkle and ESP-size code against independent calculations. `test/cryptoviz.py` d
 
 ## Ethical Hacking course
 
-Twelve chapters in their own **Ethical Hacking** section of the Projects part, after the two capstones (`chapters/ch_hack_*.py`; a chapter's `section=` argument makes the sidebar show the sub-heading). Each chapter follows the same rhythm: how a protocol, tool or system is meant to work, what that design quietly trusts, how an attacker uses that trust in a small realistic scenario
+Twelve chapters in their own **Ethical Hacking** part, between Security and Projects (`chapters/ch_hack_*.py`). Each chapter follows the same rhythm: how a protocol, tool or system is meant to work, what that design quietly trusts, how an attacker uses that trust in a small realistic scenario
 with real tools against your own lab, and what the defender can see and do about it. Nearly every chapter cross-references an earlier one on purpose, because the same handful of ideas (an unauthenticated first answer, a scope checked by prefix instead of exactly, a privilege granted a little too
 widely, a credential that outlives its usefulness) keep reappearing in new clothing.
 
@@ -261,8 +259,8 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | Path | What it is |
 |---|---|
 | `data/book.json` | chapters 00-37 and 44-46 plus reference pages, as parsed JSON |
-| `chapters/ch_*.py` | chapters 38-43 (Servers, APIs & Cloud, and the older Security chapters), written with the helpers in `chapters/lib.py` |
-| `chapters/ch_sec_01..11_*.py` | the eleven new Security chapters (`41.01-foundations.gm` to `42.03-ipsec.gm`, sections Cryptography, Encryption, Trust and PKI, Blockchain, Network Security); `ch_5_wireshark.py`, `ch_8_nmap.py` and `ch_6_defend.py` carry the other three |
+| `chapters/ch_*.py` | chapters 38-41 (Servers, APIs & Cloud), Encryption (Security) and Wireshark, Nmap and Defending (Projects), written with the helpers in `chapters/lib.py` |
+| `chapters/ch_sec_01..11_*.py` | the eleven Security chapters (`41.01-foundations.gm` to `42.03-ipsec.gm`, in the sections Cryptography, Encryption, Trust and PKI, Blockchain and Network Security) |
 | `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js`, `src/crypto.add.css` | the fifteen Security labs and their styles |
 | `test/cryptoviz.py` | every Security lab driven by clicks, in both themes and at phone width |
 | `data/outcache.json` | real outputs of every runnable block in chapters 38-43 |
@@ -270,11 +268,11 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `src/ws-1..4-*.js`, `src/srv.add.css` | labs for chapters 38-41 |
 | `src/ws-5-pcap.js`, `ws-6-pcapcols.js`, `ws-7-pktlab.js`, `ws-8-triage.js`, `src/sec.add.css` | the Wireshark packet lab and the log-triage drill for chapters 42-43; `ws-5-pcap.js` is the packet engine (encoder, dissector, display-filter engine) |
 | `src/ws-labs.js`, `src/labs.add.css` | the 19 newer labs (**generated** from `packages/labs`) and their styles |
-| `chapters/ch_8_vpn.py`, `chapters/ch_8_nmap.py` | the VPNs and Tunnels chapter (`18a-vpn.gm`, Networking) and the Nmap chapter (`42a-nmap.gm`, Security) |
+| `chapters/ch_8_vpn.py`, `chapters/ch_8_nmap.py` | the VPNs and Tunnels chapter (`18a-vpn.gm`, Networking) and the Nmap chapter (`43p-2-nmap.gm`, Projects) |
 | `src/ws-9-vpn.js`, `src/ws-9-nmap.js`, `src/ws-9-seq.js`, `src/vpn.add.css`, `src/nmap.add.css`, `src/seq.add.css` | their diagrams and labs; `ws-9-seq.js` is the shared step-through sequence diagram |
 | `chapters/ch_9_cookies.py` | the Cookies, Tracking and Privacy chapter (`35a-cookies.gm`, Web development) |
 | `src/ws-9-cookies-engine.js`, `src/ws-9-cookies.js`, `src/ws-9-cookies-track.js`, `src/cookies.add.css` | its rules engine (cookie parsing, which requests carry a cookie) and the nine labs |
-| `chapters/ch_hack_*.py` | the twelve-chapter Ethical Hacking course (`45h-01..12-*.gm`, Projects, section "Ethical Hacking") |
+| `chapters/ch_hack_*.py` | the twelve-chapter Ethical Hacking course (`43h-01..12-*.gm`, part `hack`) |
 | `tools/add_hack_lab.py` | adds the course's made-up lab files under `~/lab/sec/` and its practice-terminal missions to `data/book.json` (idempotent; also removes anything an earlier version wrote that the course no longer carries) |
 | `test/hacklab.py` | runs every Ethical Hacking mission in the real page's simulated shell, and checks the lab did not disturb the older chapters' `*.log` globs |
 | `chapters/ch_7_wsref.py`, `src/ws-9-wsref.js`, `src/wsref.add.css` | the Wireshark Cheat Sheet in the Reference part and its pictures (window, filter pipeline, layers, TCP conversation, flags byte), drawn as theme-aware SVG |

@@ -385,7 +385,7 @@ terms = [
     ('footprint', 'everything an outsider can learn about an organisation from public sources'),
 ]
 
-CHAPTER = chapter('hack-osint', 'Ethical Hacking 2: OSINT and Passive Reconnaissance',
+CHAPTER = chapter('hack-osint', 'OSINT and Passive Reconnaissance',
                   'Registry and routing data, certificate transparency, search engines and scanners, leaked secrets and metadata, and what a stranger already knows about you',
                   'hack-rules', 100,
                   ['Turn a target into a list of questions and answer them from public sources without touching the target',
@@ -393,4 +393,4 @@ CHAPTER = chapter('hack-osint', 'Ethical Hacking 2: OSINT and Passive Reconnaiss
                    'Find and measure leaked secrets with patterns and entropy, and know why history, not the current file, is what matters',
                    'Explain what metadata in photos and documents reveals, and remove it',
                    'Reduce your own footprint and set up alerts so that new exposure is noticed'],
-                  blocks, terms, level='intermediate', part='proj', file='45h-02-osint.gm', section='Ethical Hacking')
+                  blocks, terms, level='intermediate', part='hack', file='43h-02-osint.gm')
