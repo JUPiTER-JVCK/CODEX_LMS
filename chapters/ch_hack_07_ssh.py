@@ -325,7 +325,7 @@ terms = [
     ('pivoting', 'using access to one machine to reach others that were not directly exposed'),
 ]
 
-CHAPTER = chapter('hack-ssh', 'Ethical Hacking 7: SSH, Attack, Pivot, Defend',
+CHAPTER = chapter('hack-ssh', 'SSH, Attack, Pivot, Defend',
                   'Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist',
                   'hack-identity', 100,
                   ['Read what an SSH server offers before authenticating, and treat it as a hypothesis the way a banner is one',
@@ -333,4 +333,4 @@ CHAPTER = chapter('hack-ssh', 'Ethical Hacking 7: SSH, Attack, Pivot, Defend',
                    'Tell brute force and password spraying apart in a log, and name the signal that catches both',
                    'Explain what agent forwarding does and does not expose, and when to prefer a certificate over a long-lived key',
                    'Trace a local, remote and dynamic forward to what each makes reachable from where, and harden sshd_config against the chapter\'s weaknesses'],
-                  blocks, terms, level='intermediate', part='proj', file='45h-07-ssh.gm', section='Ethical Hacking')
+                  blocks, terms, level='intermediate', part='hack', file='43h-07-ssh.gm')

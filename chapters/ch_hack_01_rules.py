@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 1 of 12 (Projects part, "Ethical Hacking" section).
+# Ethical Hacking, chapter 1 of 12 (Ethical Hacking part, between Security and Projects).
 # Lab files used later in the course live in ~/lab/sec (tools/add_hack_lab.py).
 
 blocks = [
@@ -310,7 +310,7 @@ terms = [
     ('loopback', 'the 127.0.0.1 interface that only the local machine can reach'),
 ]
 
-CHAPTER = chapter('hack-rules', 'Ethical Hacking 1: Rules, Law and Your Lab',
+CHAPTER = chapter('hack-rules', 'Rules, Law and Your Lab',
                   'Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac',
                   'defend', 90,
                   ['Explain what makes testing ethical and lawful: authorisation, scope and proportion',
@@ -318,4 +318,4 @@ CHAPTER = chapter('hack-rules', 'Ethical Hacking 1: Rules, Law and Your Lab',
                    'Place attacker techniques on the kill chain, MITRE ATT&CK and PTES, and say which chapter of the course covers each',
                    'Build an isolated lab on a Mac and verify that a vulnerable target is reachable only from where you intend',
                    'Keep records that make a test reproducible and a report credible'],
-                  blocks, terms, level='basics', part='proj', file='45h-01-rules.gm', section='Ethical Hacking')
+                  blocks, terms, level='basics', part='hack', file='43h-01-rules.gm')

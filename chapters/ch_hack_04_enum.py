@@ -288,7 +288,7 @@ terms = [
     ('playbook', 'a standard list of first steps for each kind of service'),
 ]
 
-CHAPTER = chapter('hack-enum', 'Ethical Hacking 4: Active Reconnaissance and Enumeration',
+CHAPTER = chapter('hack-enum', 'Active Reconnaissance and Enumeration',
                   'Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender\'s logs',
                   'hack-dns', 100,
                   ['Turn scan results into a repeatable enumeration plan for each service',
@@ -296,4 +296,4 @@ CHAPTER = chapter('hack-enum', 'Ethical Hacking 4: Active Reconnaissance and Enu
                    'Enumerate web services in layers, from the quiet reading of headers to rate-limited fuzzing',
                    'Ask SMB, SNMP, SMTP, NFS, LDAP and Bonjour their one-line questions on your own devices and say what each answer means',
                    'Recognise enumeration in a server log and reduce what an outsider can learn'],
-                  blocks, terms, level='intermediate', part='proj', file='45h-04-enum.gm', section='Ethical Hacking')
+                  blocks, terms, level='intermediate', part='hack', file='43h-04-enum.gm')

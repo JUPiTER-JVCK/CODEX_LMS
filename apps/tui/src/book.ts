@@ -18,7 +18,7 @@ export interface Book {
 
 const DEFAULT_PARTS: [string, string][] = [
   ["start", "Start here"], ["found", "Foundations"], ["code", "Learn to Code"], ["zsh", "The shell (zsh)"], ["net", "Networking"], ["py", "Python"],
-  ["web", "Web development"], ["srv", "Servers, APIs & Cloud"], ["sec", "Security"], ["proj", "Projects"], ["ref", "Reference"],
+  ["web", "Web development"], ["srv", "Servers, APIs & Cloud"], ["sec", "Security"], ["hack", "Ethical Hacking"], ["proj", "Projects"], ["ref", "Reference"],
 ];
 
 export const slug = (s: string) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

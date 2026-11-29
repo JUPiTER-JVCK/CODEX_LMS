@@ -202,7 +202,7 @@ terms = [
     ('baseline', 'a saved, known-good snapshot of a configuration, used to spot what has changed'),
 ]
 
-CHAPTER = chapter('hack-priv', 'Ethical Hacking 10: Privilege Escalation and Post-Exploitation',
+CHAPTER = chapter('hack-priv', 'Privilege Escalation and Post-Exploitation',
                   'A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope',
                   'hack-web', 100,
                   ['Tell horizontal and vertical privilege escalation apart and place a finding correctly',
@@ -210,4 +210,4 @@ CHAPTER = chapter('hack-priv', 'Ethical Hacking 10: Privilege Escalation and Pos
                    'Explain why calling a command by bare name in a privileged script is a PATH-ordering risk, and find the hijack point in a given PATH',
                    'Recognise the Windows-specific versions of the same three weaknesses: unquoted paths, weak service permissions and stored credentials',
                    'Carry out credential hunting, lateral movement and persistence review only within an engagement\'s scope, and clean up afterward'],
-                  blocks, terms, level='intermediate', part='proj', file='45h-10-priv.gm', section='Ethical Hacking')
+                  blocks, terms, level='intermediate', part='hack', file='43h-10-priv.gm')

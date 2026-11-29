@@ -320,7 +320,7 @@ terms = [
     ('intercepting proxy', 'a tool (Burp Suite, OWASP ZAP, mitmproxy) that sits between your browser and a target so requests can be seen and replayed with changes'),
 ]
 
-CHAPTER = chapter('hack-web', 'Ethical Hacking 9: Web and API Attacks',
+CHAPTER = chapter('hack-web', 'Web and API Attacks',
                   'SQL injection as text, not magic, a recap of XSS and CSRF from the attacker\'s side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses',
                   'hack-spoof', 110,
                   ['Explain SQL injection as a confusion between data and structure, and why parameterised queries remove it rather than filter it',
@@ -328,4 +328,4 @@ CHAPTER = chapter('hack-web', 'Ethical Hacking 9: Web and API Attacks',
                    'Find IDOR/BOLA findings by comparing who is asking against who should be allowed, and state the server-side fix',
                    'Validate a fetch target against private, loopback and link-local ranges, and explain how DNS rebinding defeats a check-then-fetch design',
                    'Recognise mass assignment, excessive data exposure and missing rate limits as API-shaped versions of access-control and guessing problems already covered'],
-                  blocks, terms, level='intermediate', part='proj', file='45h-09-web.gm', section='Ethical Hacking')
+                  blocks, terms, level='intermediate', part='hack', file='43h-09-web.gm')

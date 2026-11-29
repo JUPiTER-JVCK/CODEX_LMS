@@ -38,6 +38,10 @@
    "title": "Security"
   },
   {
+   "id": "hack",
+   "title": "Ethical Hacking"
+  },
+  {
    "id": "proj",
    "title": "Projects"
   },
@@ -9311,11 +9315,723 @@
    ]
   },
   {
-   "id": "wireshark",
+   "id": "hack-rules",
    "num": 54,
+   "title": "Rules, Law and Your Lab",
+   "sub": "Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac",
+   "part": "hack",
+   "time": 90,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "law",
+     "text": "Where ethics and the law meet",
+     "level": 2
+    },
+    {
+     "id": "scope",
+     "text": "A few lines of code that can save your career",
+     "level": 2
+    },
+    {
+     "id": "maps",
+     "text": "How an attack unfolds: the maps testers share",
+     "level": 2
+    },
+    {
+     "id": "lab",
+     "text": "Build a lab you cannot hurt anyone with",
+     "level": 2
+    },
+    {
+     "id": "mindset",
+     "text": "What \"try harder\" really means",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-docker-run",
+     "name": "docker run",
+     "sum": "Start a container; the right way to run a deliberately vulnerable web app.",
+     "cat": "srv-ctr"
+    }
+   ],
+   "items": [
+    "hack-rules-ex-scope",
+    "hack-rules-ex-judgement",
+    "hack-rules-ex-engagement-folder",
+    "hack-rules-checkpoint",
+    "hack-rules-pr-lab#0",
+    "hack-rules-pr-lab#1",
+    "hack-rules-pr-lab#2",
+    "hack-rules-pr-lab#3",
+    "hack-rules-pr-lab#4"
+   ]
+  },
+  {
+   "id": "hack-osint",
+   "num": 55,
+   "title": "OSINT and Passive Reconnaissance",
+   "sub": "Registry and routing data, certificate transparency, search engines and scanners, leaked secrets and metadata, and what a stranger already knows about you",
+   "part": "hack",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "questions",
+     "text": "What an attacker wants to know",
+     "level": 2
+    },
+    {
+     "id": "whois",
+     "text": "Registration data: WHOIS, RDAP and routing",
+     "level": 2
+    },
+    {
+     "id": "ct",
+     "text": "Certificate transparency: the guest list of the Internet",
+     "level": 2
+    },
+    {
+     "id": "search",
+     "text": "Search engines, scanners and the Wayback Machine",
+     "level": 2
+    },
+    {
+     "id": "leaks",
+     "text": "Secrets that leak from code and documents",
+     "level": 2
+    },
+    {
+     "id": "people",
+     "text": "People, job adverts and the shape of an email address",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-whois",
+     "name": "whois",
+     "sum": "Ask a registry who holds a domain or an address block.",
+     "cat": "net-dns"
+    },
+    {
+     "id": "cmd-exiftool",
+     "name": "exiftool",
+     "sum": "Read and remove metadata in photos, PDFs and Office documents.",
+     "cat": "sec-audit"
+    }
+   ],
+   "items": [
+    "hack-osint-ex-ct",
+    "hack-osint-ex-secrets",
+    "hack-osint-ex-gps",
+    "hack-osint-ex-own-photo",
+    "hack-osint-checkpoint",
+    "hack-osint-pr-footprint#0",
+    "hack-osint-pr-footprint#1",
+    "hack-osint-pr-footprint#2",
+    "hack-osint-pr-footprint#3",
+    "hack-osint-pr-footprint#4"
+   ]
+  },
+  {
+   "id": "hack-dns",
+   "num": 56,
+   "title": "DNS Through an Attacker's Eyes",
+   "sub": "What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email",
+   "part": "hack",
+   "time": 110,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "records",
+     "text": "What the records give away",
+     "level": 2
+    },
+    {
+     "id": "axfr",
+     "text": "Zone transfers: asking for everything at once",
+     "level": 2
+    },
+    {
+     "id": "enum",
+     "text": "Finding names the zone will not tell you",
+     "level": 2
+    },
+    {
+     "id": "takeover",
+     "text": "Dangling records and subdomain takeover",
+     "level": 2
+    },
+    {
+     "id": "tunnel",
+     "text": "Tunnelling and exfiltration through DNS",
+     "level": 2
+    },
+    {
+     "id": "poison",
+     "text": "Forging answers: cache poisoning and why it got hard",
+     "level": 2
+    },
+    {
+     "id": "mail",
+     "text": "Mail and DNS: who may speak for a domain?",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-dig-axfr",
+     "name": "dig axfr",
+     "sum": "Ask a name server for a complete copy of a zone (a zone transfer).",
+     "cat": "net-dns"
+    },
+    {
+     "id": "cmd-gobuster-dns",
+     "name": "gobuster dns",
+     "sum": "Guess subdomains from a wordlist and keep the ones that resolve.",
+     "cat": "sec-scan"
+    },
+    {
+     "id": "cmd-nmap-sl",
+     "name": "nmap -sL",
+     "sum": "List the hosts in a range and their reverse DNS names without sending any probe to them.",
+     "cat": "sec-scan"
+    }
+   ],
+   "items": [
+    "hack-dns-ex-wildcard",
+    "hack-dns-ex-zone-audit",
+    "hack-dns-ex-tunnel",
+    "hack-dns-ex-terminal",
+    "hack-dns-checkpoint",
+    "hack-dns-pr-audit#0",
+    "hack-dns-pr-audit#1",
+    "hack-dns-pr-audit#2",
+    "hack-dns-pr-audit#3",
+    "hack-dns-pr-audit#4"
+   ]
+  },
+  {
+   "id": "hack-enum",
+   "num": 57,
+   "title": "Active Reconnaissance and Enumeration",
+   "sub": "Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender's logs",
+   "part": "hack",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "plan",
+     "text": "From an open port to a plan",
+     "level": 2
+    },
+    {
+     "id": "banners",
+     "text": "Banners: what a service says about itself",
+     "level": 2
+    },
+    {
+     "id": "http",
+     "text": "Web services: where most of the surface is",
+     "level": 2
+    },
+    {
+     "id": "services",
+     "text": "File shares, SNMP, mail and directories",
+     "level": 2
+    },
+    {
+     "id": "doors",
+     "text": "Which door, and which chapter",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-ffuf",
+     "name": "ffuf",
+     "sum": "Fast web fuzzer: request many variations of a URL and keep the answers that look interesting.",
+     "cat": "sec-scan"
+    },
+    {
+     "id": "cmd-smbclient-l",
+     "name": "smbclient -L",
+     "sum": "List the shares a Windows or Samba file server offers, with no password.",
+     "cat": "sec-scan"
+    },
+    {
+     "id": "cmd-snmpwalk",
+     "name": "snmpwalk",
+     "sum": "Read a device's management data over SNMP, using a community string as the \"password\".",
+     "cat": "sec-scan"
+    }
+   ],
+   "items": [
+    "hack-enum-ex-plan",
+    "hack-enum-ex-banners",
+    "hack-enum-ex-weblog",
+    "hack-enum-checkpoint",
+    "hack-enum-pr-lab#0",
+    "hack-enum-pr-lab#1",
+    "hack-enum-pr-lab#2",
+    "hack-enum-pr-lab#3"
+   ]
+  },
+  {
+   "id": "hack-physical",
+   "num": 58,
+   "title": "Physical and Local Access",
+   "sub": "Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process",
+   "part": "hack",
+   "time": 80,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "vectors",
+     "text": "Remote vs. physical: the same question from chapter 4, answered",
+     "level": 2
+    },
+    {
+     "id": "unlocked",
+     "text": "An unlocked session: the fastest door there is",
+     "level": 2
+    },
+    {
+     "id": "usb",
+     "text": "USB: a port that trusts whatever it is told",
+     "level": 2
+    },
+    {
+     "id": "boot",
+     "text": "Boot and firmware: the layer before the login prompt",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-pmset",
+     "name": "pmset",
+     "sum": "Read and set macOS power and lock-related settings from Terminal, including how fast the screen locks.",
+     "cat": "sec-mac"
+    }
+   ],
+   "items": [
+    "hack-physical-ex-usb-log",
+    "hack-physical-ex-posture",
+    "hack-physical-ex-audit",
+    "hack-physical-checkpoint",
+    "hack-physical-pr-posture#0",
+    "hack-physical-pr-posture#1",
+    "hack-physical-pr-posture#2",
+    "hack-physical-pr-posture#3"
+   ]
+  },
+  {
+   "id": "hack-identity",
+   "num": 59,
+   "title": "User and Identity Security",
+   "sub": "Which MFA factor resists which attack, account-recovery weaknesses measured the same way a leaked secret is, session fixation, phishing read from the inbox, and least privilege at the account level",
+   "part": "hack",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "mfa",
+     "text": "Multi-factor authentication: which factor resists which attack",
+     "level": 2
+    },
+    {
+     "id": "recovery",
+     "text": "Account recovery: the door built for when the main one fails",
+     "level": 2
+    },
+    {
+     "id": "fixation",
+     "text": "Session fixation: stealing a seat before it is taken",
+     "level": 2
+    },
+    {
+     "id": "phishing",
+     "text": "Phishing, read from the receiving end",
+     "level": 2
+    },
+    {
+     "id": "least-priv",
+     "text": "Least privilege, at the account level",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "hack-identity-ex-mfa",
+    "hack-identity-ex-tokens",
+    "hack-identity-ex-fixation",
+    "hack-identity-ex-phish",
+    "hack-identity-checkpoint",
+    "hack-identity-pr-review#0",
+    "hack-identity-pr-review#1",
+    "hack-identity-pr-review#2",
+    "hack-identity-pr-review#3"
+   ]
+  },
+  {
+   "id": "hack-ssh",
+   "num": 60,
+   "title": "SSH, Attack, Pivot, Defend",
+   "sub": "Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist",
+   "part": "hack",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "recon",
+     "text": "What a scan of port 22 already tells you",
+     "level": 2
+    },
+    {
+     "id": "hostkey",
+     "text": "The host key: proving the server is who it says",
+     "level": 2
+    },
+    {
+     "id": "auth",
+     "text": "Authentication: what gets tried, and what the log sees",
+     "level": 2
+    },
+    {
+     "id": "keys",
+     "text": "Keys: the stronger method, with its own ways to fail",
+     "level": 2
+    },
+    {
+     "id": "pivot",
+     "text": "Pivoting: SSH as a tunnel",
+     "level": 2
+    },
+    {
+     "id": "defend",
+     "text": "Hardening and watching: the defender's half",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-ssh-add",
+     "name": "ssh-add",
+     "sum": "List, add or remove the keys held by your running SSH agent.",
+     "cat": "net-remote"
+    }
+   ],
+   "items": [
+    "hack-ssh-ex-classify",
+    "hack-ssh-ex-forward",
+    "hack-ssh-ex-config",
+    "hack-ssh-checkpoint",
+    "hack-ssh-pr-harden#0",
+    "hack-ssh-pr-harden#1",
+    "hack-ssh-pr-harden#2",
+    "hack-ssh-pr-harden#3"
+   ]
+  },
+  {
+   "id": "hack-spoof",
+   "num": 61,
+   "title": "Spoofing and Man-in-the-Middle",
+   "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
+   "part": "hack",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "arp",
+     "text": "ARP: a question with no way to check the answer",
+     "level": 2
+    },
+    {
+     "id": "neighbours",
+     "text": "Two neighbours of ARP spoofing",
+     "level": 2
+    },
+    {
+     "id": "tls",
+     "text": "What being on the path actually buys today",
+     "level": 2
+    },
+    {
+     "id": "ipspoof",
+     "text": "A note on forged source addresses",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "hack-spoof-ex-identities",
+    "hack-spoof-ex-history",
+    "hack-spoof-checkpoint",
+    "hack-spoof-pr-watch#0",
+    "hack-spoof-pr-watch#1",
+    "hack-spoof-pr-watch#2",
+    "hack-spoof-pr-watch#3"
+   ]
+  },
+  {
+   "id": "hack-web",
+   "num": 62,
+   "title": "Web and API Attacks",
+   "sub": "SQL injection as text, not magic, a recap of XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
+   "part": "hack",
+   "time": 110,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "sqli",
+     "text": "SQL injection: when input becomes code",
+     "level": 2
+    },
+    {
+     "id": "xss-csrf",
+     "text": "Cross-site scripting and forged requests: a quick recap from the other side",
+     "level": 2
+    },
+    {
+     "id": "bola",
+     "text": "Broken access control: the most common finding in real tests",
+     "level": 2
+    },
+    {
+     "id": "ssrf",
+     "text": "Server-side request forgery: making the server fetch for you",
+     "level": 2
+    },
+    {
+     "id": "api",
+     "text": "API-shaped weaknesses",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "hack-web-ex-sqli-detect",
+    "hack-web-ex-idor",
+    "hack-web-ex-ssrf",
+    "hack-web-ex-mass-assignment",
+    "hack-web-ex-headers",
+    "hack-web-checkpoint",
+    "hack-web-pr-assess#0",
+    "hack-web-pr-assess#1",
+    "hack-web-pr-assess#2",
+    "hack-web-pr-assess#3",
+    "hack-web-pr-assess#4"
+   ]
+  },
+  {
+   "id": "hack-priv",
+   "num": 63,
+   "title": "Privilege Escalation and Post-Exploitation",
+   "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope",
+   "part": "hack",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "enum",
+     "text": "Enumerate before you escalate",
+     "level": 2
+    },
+    {
+     "id": "path",
+     "text": "PATH: trusting a name instead of a place",
+     "level": 2
+    },
+    {
+     "id": "windows",
+     "text": "Windows, briefly",
+     "level": 2
+    },
+    {
+     "id": "post",
+     "text": "Once you are there: post-exploitation, on your own scope",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-sudo-l",
+     "name": "sudo -l",
+     "sum": "List what the current user is permitted to run with sudo, without running anything.",
+     "cat": "sec-audit"
+    },
+    {
+     "id": "cmd-find-perm",
+     "name": "find -perm",
+     "sum": "Find files by permission bits, the standard way to list every SUID or SGID binary on a system.",
+     "cat": "sec-audit"
+    }
+   ],
+   "items": [
+    "hack-priv-ex-suid-diff",
+    "hack-priv-ex-path",
+    "hack-priv-ex-enumerate",
+    "hack-priv-checkpoint",
+    "hack-priv-pr-escalate#0",
+    "hack-priv-pr-escalate#1",
+    "hack-priv-pr-escalate#2",
+    "hack-priv-pr-escalate#3"
+   ]
+  },
+  {
+   "id": "hack-modern",
+   "num": 64,
+   "title": "The Modern Attack Surface",
+   "sub": "Cloud IAM read as the SUID binary of the cloud, container and Kubernetes misconfiguration, OAuth redirect validation and consent phishing, and supply-chain and CI/CD risk",
+   "part": "hack",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "iam",
+     "text": "Cloud IAM: the SUID binary of the cloud",
+     "level": 2
+    },
+    {
+     "id": "containers",
+     "text": "Containers: one misconfigured flag, the whole host",
+     "level": 2
+    },
+    {
+     "id": "oauth",
+     "text": "Identity, delegated: OAuth and SSO",
+     "level": 2
+    },
+    {
+     "id": "supply",
+     "text": "The software supply chain",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "hack-modern-ex-iam",
+    "hack-modern-ex-container",
+    "hack-modern-ex-redirect",
+    "hack-modern-checkpoint",
+    "hack-modern-pr-audit#0",
+    "hack-modern-pr-audit#1",
+    "hack-modern-pr-audit#2",
+    "hack-modern-pr-audit#3"
+   ]
+  },
+  {
+   "id": "hack-blue",
+   "num": 65,
+   "title": "Defence, Reporting and a Capstone",
+   "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
+   "part": "hack",
+   "time": 150,
+   "level": "advanced",
+   "sections": [
+    {
+     "id": "detect",
+     "text": "From finding to detection: closing the loop",
+     "level": 2
+    },
+    {
+     "id": "severity",
+     "text": "How bad is this, really? A severity rubric",
+     "level": 2
+    },
+    {
+     "id": "report",
+     "text": "Writing it up: the report is the deliverable",
+     "level": 2
+    },
+    {
+     "id": "capstone",
+     "text": "The capstone: run the whole course once, end to end",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and where to go from here",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "hack-blue-ex-coverage",
+    "hack-blue-ex-report",
+    "hack-blue-pr-capstone#0",
+    "hack-blue-pr-capstone#1",
+    "hack-blue-pr-capstone#2",
+    "hack-blue-pr-capstone#3",
+    "hack-blue-pr-capstone#4",
+    "hack-blue-pr-capstone#5"
+   ]
+  },
+  {
+   "id": "wireshark",
+   "num": 66,
    "title": "Wireshark: Packet Analysis for Security",
    "sub": "Master display filters, follow conversations, read statistics, and investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS",
-   "part": "sec",
+   "part": "proj",
    "time": 140,
    "level": "intermediate",
    "sections": [
@@ -9406,10 +10122,10 @@
   },
   {
    "id": "nmap",
-   "num": 55,
+   "num": 67,
    "title": "Nmap: Scanning Your Network Like an Auditor",
    "sub": "How scans work and what each reply means, host discovery, service and OS detection, NSE scripts, saving and comparing results, and how a scan looks to the defender",
-   "part": "sec",
+   "part": "proj",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -9548,10 +10264,10 @@
   },
   {
    "id": "defend",
-   "num": 56,
+   "num": 68,
    "title": "Defending Your Mac and Servers",
    "sub": "Think in threats, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
-   "part": "sec",
+   "part": "proj",
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -9644,7 +10360,7 @@
   },
   {
    "id": "capstone",
-   "num": 57,
+   "num": 69,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -9735,7 +10451,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 58,
+   "num": 70,
    "title": "Capstone: a LAN Dashboard, Front to Back",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -9808,730 +10524,6 @@
     "web-capstone-ex-prove-the-atomic-write",
     "web-capstone-ex-exposed-or-not",
     "web-capstone-ch-capstone-checkpoint"
-   ]
-  },
-  {
-   "id": "hack-rules",
-   "num": 59,
-   "title": "Ethical Hacking 1: Rules, Law and Your Lab",
-   "sub": "Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 90,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "law",
-     "text": "Where ethics and the law meet",
-     "level": 2
-    },
-    {
-     "id": "scope",
-     "text": "A few lines of code that can save your career",
-     "level": 2
-    },
-    {
-     "id": "maps",
-     "text": "How an attack unfolds: the maps testers share",
-     "level": 2
-    },
-    {
-     "id": "lab",
-     "text": "Build a lab you cannot hurt anyone with",
-     "level": 2
-    },
-    {
-     "id": "mindset",
-     "text": "What \"try harder\" really means",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [
-    {
-     "id": "cmd-docker-run",
-     "name": "docker run",
-     "sum": "Start a container; the right way to run a deliberately vulnerable web app.",
-     "cat": "srv-ctr"
-    }
-   ],
-   "items": [
-    "hack-rules-ex-scope",
-    "hack-rules-ex-judgement",
-    "hack-rules-ex-engagement-folder",
-    "hack-rules-checkpoint",
-    "hack-rules-pr-lab#0",
-    "hack-rules-pr-lab#1",
-    "hack-rules-pr-lab#2",
-    "hack-rules-pr-lab#3",
-    "hack-rules-pr-lab#4"
-   ]
-  },
-  {
-   "id": "hack-osint",
-   "num": 60,
-   "title": "Ethical Hacking 2: OSINT and Passive Reconnaissance",
-   "sub": "Registry and routing data, certificate transparency, search engines and scanners, leaked secrets and metadata, and what a stranger already knows about you",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 100,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "questions",
-     "text": "What an attacker wants to know",
-     "level": 2
-    },
-    {
-     "id": "whois",
-     "text": "Registration data: WHOIS, RDAP and routing",
-     "level": 2
-    },
-    {
-     "id": "ct",
-     "text": "Certificate transparency: the guest list of the Internet",
-     "level": 2
-    },
-    {
-     "id": "search",
-     "text": "Search engines, scanners and the Wayback Machine",
-     "level": 2
-    },
-    {
-     "id": "leaks",
-     "text": "Secrets that leak from code and documents",
-     "level": 2
-    },
-    {
-     "id": "people",
-     "text": "People, job adverts and the shape of an email address",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [
-    {
-     "id": "cmd-whois",
-     "name": "whois",
-     "sum": "Ask a registry who holds a domain or an address block.",
-     "cat": "net-dns"
-    },
-    {
-     "id": "cmd-exiftool",
-     "name": "exiftool",
-     "sum": "Read and remove metadata in photos, PDFs and Office documents.",
-     "cat": "sec-audit"
-    }
-   ],
-   "items": [
-    "hack-osint-ex-ct",
-    "hack-osint-ex-secrets",
-    "hack-osint-ex-gps",
-    "hack-osint-ex-own-photo",
-    "hack-osint-checkpoint",
-    "hack-osint-pr-footprint#0",
-    "hack-osint-pr-footprint#1",
-    "hack-osint-pr-footprint#2",
-    "hack-osint-pr-footprint#3",
-    "hack-osint-pr-footprint#4"
-   ]
-  },
-  {
-   "id": "hack-dns",
-   "num": 61,
-   "title": "Ethical Hacking 3: DNS Through an Attacker's Eyes",
-   "sub": "What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 110,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "records",
-     "text": "What the records give away",
-     "level": 2
-    },
-    {
-     "id": "axfr",
-     "text": "Zone transfers: asking for everything at once",
-     "level": 2
-    },
-    {
-     "id": "enum",
-     "text": "Finding names the zone will not tell you",
-     "level": 2
-    },
-    {
-     "id": "takeover",
-     "text": "Dangling records and subdomain takeover",
-     "level": 2
-    },
-    {
-     "id": "tunnel",
-     "text": "Tunnelling and exfiltration through DNS",
-     "level": 2
-    },
-    {
-     "id": "poison",
-     "text": "Forging answers: cache poisoning and why it got hard",
-     "level": 2
-    },
-    {
-     "id": "mail",
-     "text": "Mail and DNS: who may speak for a domain?",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [
-    {
-     "id": "cmd-dig-axfr",
-     "name": "dig axfr",
-     "sum": "Ask a name server for a complete copy of a zone (a zone transfer).",
-     "cat": "net-dns"
-    },
-    {
-     "id": "cmd-gobuster-dns",
-     "name": "gobuster dns",
-     "sum": "Guess subdomains from a wordlist and keep the ones that resolve.",
-     "cat": "sec-scan"
-    },
-    {
-     "id": "cmd-nmap-sl",
-     "name": "nmap -sL",
-     "sum": "List the hosts in a range and their reverse DNS names without sending any probe to them.",
-     "cat": "sec-scan"
-    }
-   ],
-   "items": [
-    "hack-dns-ex-wildcard",
-    "hack-dns-ex-zone-audit",
-    "hack-dns-ex-tunnel",
-    "hack-dns-ex-terminal",
-    "hack-dns-checkpoint",
-    "hack-dns-pr-audit#0",
-    "hack-dns-pr-audit#1",
-    "hack-dns-pr-audit#2",
-    "hack-dns-pr-audit#3",
-    "hack-dns-pr-audit#4"
-   ]
-  },
-  {
-   "id": "hack-enum",
-   "num": 62,
-   "title": "Ethical Hacking 4: Active Reconnaissance and Enumeration",
-   "sub": "Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender's logs",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 100,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "plan",
-     "text": "From an open port to a plan",
-     "level": 2
-    },
-    {
-     "id": "banners",
-     "text": "Banners: what a service says about itself",
-     "level": 2
-    },
-    {
-     "id": "http",
-     "text": "Web services: where most of the surface is",
-     "level": 2
-    },
-    {
-     "id": "services",
-     "text": "File shares, SNMP, mail and directories",
-     "level": 2
-    },
-    {
-     "id": "doors",
-     "text": "Which door, and which chapter",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [
-    {
-     "id": "cmd-ffuf",
-     "name": "ffuf",
-     "sum": "Fast web fuzzer: request many variations of a URL and keep the answers that look interesting.",
-     "cat": "sec-scan"
-    },
-    {
-     "id": "cmd-smbclient-l",
-     "name": "smbclient -L",
-     "sum": "List the shares a Windows or Samba file server offers, with no password.",
-     "cat": "sec-scan"
-    },
-    {
-     "id": "cmd-snmpwalk",
-     "name": "snmpwalk",
-     "sum": "Read a device's management data over SNMP, using a community string as the \"password\".",
-     "cat": "sec-scan"
-    }
-   ],
-   "items": [
-    "hack-enum-ex-plan",
-    "hack-enum-ex-banners",
-    "hack-enum-ex-weblog",
-    "hack-enum-checkpoint",
-    "hack-enum-pr-lab#0",
-    "hack-enum-pr-lab#1",
-    "hack-enum-pr-lab#2",
-    "hack-enum-pr-lab#3"
-   ]
-  },
-  {
-   "id": "hack-physical",
-   "num": 63,
-   "title": "Ethical Hacking 5: Physical and Local Access",
-   "sub": "Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 80,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "vectors",
-     "text": "Remote vs. physical: the same question from chapter 4, answered",
-     "level": 2
-    },
-    {
-     "id": "unlocked",
-     "text": "An unlocked session: the fastest door there is",
-     "level": 2
-    },
-    {
-     "id": "usb",
-     "text": "USB: a port that trusts whatever it is told",
-     "level": 2
-    },
-    {
-     "id": "boot",
-     "text": "Boot and firmware: the layer before the login prompt",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [
-    {
-     "id": "cmd-pmset",
-     "name": "pmset",
-     "sum": "Read and set macOS power and lock-related settings from Terminal, including how fast the screen locks.",
-     "cat": "sec-mac"
-    }
-   ],
-   "items": [
-    "hack-physical-ex-usb-log",
-    "hack-physical-ex-posture",
-    "hack-physical-ex-audit",
-    "hack-physical-checkpoint",
-    "hack-physical-pr-posture#0",
-    "hack-physical-pr-posture#1",
-    "hack-physical-pr-posture#2",
-    "hack-physical-pr-posture#3"
-   ]
-  },
-  {
-   "id": "hack-identity",
-   "num": 64,
-   "title": "Ethical Hacking 6: User and Identity Security",
-   "sub": "Which MFA factor resists which attack, account-recovery weaknesses measured the same way a leaked secret is, session fixation, phishing read from the inbox, and least privilege at the account level",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 90,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "mfa",
-     "text": "Multi-factor authentication: which factor resists which attack",
-     "level": 2
-    },
-    {
-     "id": "recovery",
-     "text": "Account recovery: the door built for when the main one fails",
-     "level": 2
-    },
-    {
-     "id": "fixation",
-     "text": "Session fixation: stealing a seat before it is taken",
-     "level": 2
-    },
-    {
-     "id": "phishing",
-     "text": "Phishing, read from the receiving end",
-     "level": 2
-    },
-    {
-     "id": "least-priv",
-     "text": "Least privilege, at the account level",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "hack-identity-ex-mfa",
-    "hack-identity-ex-tokens",
-    "hack-identity-ex-fixation",
-    "hack-identity-ex-phish",
-    "hack-identity-checkpoint",
-    "hack-identity-pr-review#0",
-    "hack-identity-pr-review#1",
-    "hack-identity-pr-review#2",
-    "hack-identity-pr-review#3"
-   ]
-  },
-  {
-   "id": "hack-ssh",
-   "num": 65,
-   "title": "Ethical Hacking 7: SSH, Attack, Pivot, Defend",
-   "sub": "Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 100,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "recon",
-     "text": "What a scan of port 22 already tells you",
-     "level": 2
-    },
-    {
-     "id": "hostkey",
-     "text": "The host key: proving the server is who it says",
-     "level": 2
-    },
-    {
-     "id": "auth",
-     "text": "Authentication: what gets tried, and what the log sees",
-     "level": 2
-    },
-    {
-     "id": "keys",
-     "text": "Keys: the stronger method, with its own ways to fail",
-     "level": 2
-    },
-    {
-     "id": "pivot",
-     "text": "Pivoting: SSH as a tunnel",
-     "level": 2
-    },
-    {
-     "id": "defend",
-     "text": "Hardening and watching: the defender's half",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [
-    {
-     "id": "cmd-ssh-add",
-     "name": "ssh-add",
-     "sum": "List, add or remove the keys held by your running SSH agent.",
-     "cat": "net-remote"
-    }
-   ],
-   "items": [
-    "hack-ssh-ex-classify",
-    "hack-ssh-ex-forward",
-    "hack-ssh-ex-config",
-    "hack-ssh-checkpoint",
-    "hack-ssh-pr-harden#0",
-    "hack-ssh-pr-harden#1",
-    "hack-ssh-pr-harden#2",
-    "hack-ssh-pr-harden#3"
-   ]
-  },
-  {
-   "id": "hack-spoof",
-   "num": 66,
-   "title": "Ethical Hacking 8: Spoofing and Man-in-the-Middle",
-   "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 90,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "arp",
-     "text": "ARP: a question with no way to check the answer",
-     "level": 2
-    },
-    {
-     "id": "neighbours",
-     "text": "Two neighbours of ARP spoofing",
-     "level": 2
-    },
-    {
-     "id": "tls",
-     "text": "What being on the path actually buys today",
-     "level": 2
-    },
-    {
-     "id": "ipspoof",
-     "text": "A note on forged source addresses",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "hack-spoof-ex-identities",
-    "hack-spoof-ex-history",
-    "hack-spoof-checkpoint",
-    "hack-spoof-pr-watch#0",
-    "hack-spoof-pr-watch#1",
-    "hack-spoof-pr-watch#2",
-    "hack-spoof-pr-watch#3"
-   ]
-  },
-  {
-   "id": "hack-web",
-   "num": 67,
-   "title": "Ethical Hacking 9: Web and API Attacks",
-   "sub": "SQL injection as text, not magic, a recap of XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 110,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "sqli",
-     "text": "SQL injection: when input becomes code",
-     "level": 2
-    },
-    {
-     "id": "xss-csrf",
-     "text": "Cross-site scripting and forged requests: a quick recap from the other side",
-     "level": 2
-    },
-    {
-     "id": "bola",
-     "text": "Broken access control: the most common finding in real tests",
-     "level": 2
-    },
-    {
-     "id": "ssrf",
-     "text": "Server-side request forgery: making the server fetch for you",
-     "level": 2
-    },
-    {
-     "id": "api",
-     "text": "API-shaped weaknesses",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "hack-web-ex-sqli-detect",
-    "hack-web-ex-idor",
-    "hack-web-ex-ssrf",
-    "hack-web-ex-mass-assignment",
-    "hack-web-ex-headers",
-    "hack-web-checkpoint",
-    "hack-web-pr-assess#0",
-    "hack-web-pr-assess#1",
-    "hack-web-pr-assess#2",
-    "hack-web-pr-assess#3",
-    "hack-web-pr-assess#4"
-   ]
-  },
-  {
-   "id": "hack-priv",
-   "num": 68,
-   "title": "Ethical Hacking 10: Privilege Escalation and Post-Exploitation",
-   "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 100,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "enum",
-     "text": "Enumerate before you escalate",
-     "level": 2
-    },
-    {
-     "id": "path",
-     "text": "PATH: trusting a name instead of a place",
-     "level": 2
-    },
-    {
-     "id": "windows",
-     "text": "Windows, briefly",
-     "level": 2
-    },
-    {
-     "id": "post",
-     "text": "Once you are there: post-exploitation, on your own scope",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [
-    {
-     "id": "cmd-sudo-l",
-     "name": "sudo -l",
-     "sum": "List what the current user is permitted to run with sudo, without running anything.",
-     "cat": "sec-audit"
-    },
-    {
-     "id": "cmd-find-perm",
-     "name": "find -perm",
-     "sum": "Find files by permission bits, the standard way to list every SUID or SGID binary on a system.",
-     "cat": "sec-audit"
-    }
-   ],
-   "items": [
-    "hack-priv-ex-suid-diff",
-    "hack-priv-ex-path",
-    "hack-priv-ex-enumerate",
-    "hack-priv-checkpoint",
-    "hack-priv-pr-escalate#0",
-    "hack-priv-pr-escalate#1",
-    "hack-priv-pr-escalate#2",
-    "hack-priv-pr-escalate#3"
-   ]
-  },
-  {
-   "id": "hack-modern",
-   "num": 69,
-   "title": "Ethical Hacking 11: The Modern Attack Surface",
-   "sub": "Cloud IAM read as the SUID binary of the cloud, container and Kubernetes misconfiguration, OAuth redirect validation and consent phishing, and supply-chain and CI/CD risk",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 100,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "iam",
-     "text": "Cloud IAM: the SUID binary of the cloud",
-     "level": 2
-    },
-    {
-     "id": "containers",
-     "text": "Containers: one misconfigured flag, the whole host",
-     "level": 2
-    },
-    {
-     "id": "oauth",
-     "text": "Identity, delegated: OAuth and SSO",
-     "level": 2
-    },
-    {
-     "id": "supply",
-     "text": "The software supply chain",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "hack-modern-ex-iam",
-    "hack-modern-ex-container",
-    "hack-modern-ex-redirect",
-    "hack-modern-checkpoint",
-    "hack-modern-pr-audit#0",
-    "hack-modern-pr-audit#1",
-    "hack-modern-pr-audit#2",
-    "hack-modern-pr-audit#3"
-   ]
-  },
-  {
-   "id": "hack-blue",
-   "num": 70,
-   "title": "Ethical Hacking 12: Defence, Reporting and a Capstone",
-   "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
-   "part": "proj",
-   "section": "Ethical Hacking",
-   "time": 150,
-   "level": "advanced",
-   "sections": [
-    {
-     "id": "detect",
-     "text": "From finding to detection: closing the loop",
-     "level": 2
-    },
-    {
-     "id": "severity",
-     "text": "How bad is this, really? A severity rubric",
-     "level": 2
-    },
-    {
-     "id": "report",
-     "text": "Writing it up: the report is the deliverable",
-     "level": 2
-    },
-    {
-     "id": "capstone",
-     "text": "The capstone: run the whole course once, end to end",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and where to go from here",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "hack-blue-ex-coverage",
-    "hack-blue-ex-report",
-    "hack-blue-pr-capstone#0",
-    "hack-blue-pr-capstone#1",
-    "hack-blue-pr-capstone#2",
-    "hack-blue-pr-capstone#3",
-    "hack-blue-pr-capstone#4",
-    "hack-blue-pr-capstone#5"
    ]
   },
   {
