@@ -282,9 +282,9 @@ blocks = [
 
     H2('Where this goes next', 'next'),
     P('''Boxes can hold values, but so far every instruction runs no matter what. [The next chapter](#code-decide) teaches Bit to look at what
-    is in a box (or in front of it) and **decide**. You will see variables again in the shell, where `export PATH=...` and `name=Bit`
-    are the same idea ([Shell Scripting](#scripting)), and in [Python Basics](#py-basics), which goes deeper into numbers, text and
-    their quirks.'''),
+    is in a box (or in front of it) and **decide**. You have already used variables in the shell, where `export PATH=...` and `name=Bit`
+    are the same idea ([Shell Scripting](#scripting)), and you will see them again in [Python Basics](#py-basics), which goes deeper into
+    numbers, text and their quirks.'''),
 ]
 
 terms = [
@@ -311,4 +311,4 @@ CHAPTER = chapter('code-vars', 'Boxes with Labels: Variables and Values',
                    'Do arithmetic and build sentences from the values in boxes',
                    'Choose clear names for boxes in the style each language expects',
                    'Read a program by tracking what each box holds after every line'],
-                  blocks, terms, level='basics', part='code', file='05.02-code-vars.gm')
+                  blocks, terms, level='basics', part='code', file='11.02-code-vars.gm')

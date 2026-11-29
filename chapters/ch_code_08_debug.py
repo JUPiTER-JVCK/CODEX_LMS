@@ -261,4 +261,4 @@ CHAPTER = chapter('code-debug', 'When Things Go Wrong: Errors and Debugging',
                    'Recognise and fix an off-by-one error',
                    'Use the debugging loop: reproduce, shrink, guess, look, fix',
                    'Write a small assert-based test that catches a bug'],
-                  blocks, terms, level='basics', part='code', file='05.08-code-debug.gm')
+                  blocks, terms, level='basics', part='code', file='11.08-code-debug.gm')

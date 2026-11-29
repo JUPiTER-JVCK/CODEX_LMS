@@ -33,10 +33,11 @@ XREFS = [
      'What a key pair is, why signing a challenge proves you hold the private key, and how a repeated nonce or a weak random number breaks it: [Asymmetric Cryptography](#crypto-asymmetric) and [Digital Signatures](#crypto-signatures). '
      'Why host keys are trusted on first use, and how certificates remove that step, is in [Digital Certificates and PKI](#crypto-pki).'),
     ('welcome', 'You do not need prior experience with the shell or with Python.', 'tip', 'New to programming?',
-     'If you have never written code, the **Learn to Code** part comes right after Foundations. [Meet Bit](#code-hello) starts with what a program is and takes you, in ten short chapters, to a small project, '
-     'with Python and JavaScript side by side and a robot you can watch. Do it before the shell chapters, or skip it if you already code.'),
+     'If you have never written code, the **Learn to Code** part comes right after the shell chapters, once you can drive the Mac from the command line. [Meet Bit](#code-hello) starts with what a program is and takes you, in ten short chapters, to a small project, '
+     'with Python and JavaScript side by side and a robot you can watch. Do it before the networking and Python parts, or skip it if you already code.'),
     ('scripting', 'A script is a text file of commands that the shell runs in order', 'tip', 'The ideas, from scratch',
-     'Variables, decisions, loops and functions are taught from the beginning, with pictures of the program running, in the [Learn to Code](#code-hello) part. If a shell construct here is new, it can help to meet the idea there first.'),
+     'Variables, decisions, loops and functions are the four ideas behind every script, and this chapter teaches each of them as it goes. If they are completely new, carry on here and meet them again, slowly and with pictures of the program running, '
+     'in Python and JavaScript in the [Learn to Code](#code-hello) part that comes right after the shell part.'),
     ('py-start', 'You already know how a shell turns text into processes. Python is the next layer up', 'tip', 'Already met Python?',
      'If you did the [Learn to Code](#code-hello) part you have already written Python: variables, decisions, loops, functions, lists, dictionaries and a class. This part starts with the interpreter and your tools and goes much deeper into each of those. '
      'If you skipped that part and the next chapters move quickly, its first few chapters are an easy way in.'),

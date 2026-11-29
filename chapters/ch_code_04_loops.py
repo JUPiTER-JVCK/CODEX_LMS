@@ -276,7 +276,7 @@ blocks = [
 
     H2('Where this goes next', 'next'),
     P('''Loops will show up in everything from here. They are how you go through the lines of a file, the packets in a capture and the devices on a network, and the
-    [Streams, Redirection and Pipes](#pipes) chapter and [Shell Scripting](#scripting) have `for` and `while` loops that read exactly like these. In the [next chapter](#code-funcs),
+    [Streams, Redirection and Pipes](#pipes) chapter and [Shell Scripting](#scripting) already have `for` and `while` loops that read exactly like these. In the [next chapter](#code-funcs),
     Bit learns to *name* a sequence of instructions, so a lap around the ring becomes a single word. Before long you will be reading a loop and a decision together: that is where most
     real programs live. If a particular loop in the Python part (`enumerate`, `zip`, comprehensions) looks odd, look at [Python Flow](#py-flow), which takes everything here further.'''),
 ]
@@ -302,4 +302,4 @@ CHAPTER = chapter('code-loops', 'Loops: Doing Something Again and Again',
                    'Use a counter and an accumulator to total, count and build results',
                    'Nest loops and say how many times the inner block runs',
                    'Stop early with break and write one program that covers any corridor length'],
-                  blocks, terms, level='basics', part='code', file='05.04-code-loops.gm')
+                  blocks, terms, level='basics', part='code', file='11.04-code-loops.gm')

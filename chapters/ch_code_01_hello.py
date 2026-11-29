@@ -8,6 +8,10 @@ blocks = [
     (code you can edit and run right here) and **why it exists** (the problem the idea was invented to solve). That last one matters
     most. Syntax is easy to look up; knowing *when* to reach for an idea is the skill.'''),
 
+    P('''You have already given the Mac instructions from the shell, and a shell script is a small program, so some of this will feel
+    familiar: variables, `if`, `for` and functions all appeared in [Shell Scripting](#scripting). Here each of those ideas gets a
+    chapter of its own, taken slowly, in two languages that work far beyond the command line.'''),
+
     CALLOUT('try', 'Two languages, one idea', '''Every example is shown in **Python** and in **JavaScript**, line for line. Use the switch at the top of any example:
     **Python**, **JavaScript** or **Both** side by side. Your choice is remembered and applies to every example in the book. If you are
     new, pick one and ignore the other; the ideas are the same, and the later Python and JavaScript chapters will feel familiar
@@ -238,11 +242,11 @@ blocks = [
     H2('Where this goes next', 'next'),
     P('''Bit needs a memory, so the [next chapter](#code-vars) is about boxes with labels. After that come decisions (`if`), repeats
     (loops), reusable skills (functions), lists, look-up tables, finding and fixing bugs, and building your own objects. The last chapter
-    is a project that uses all of it. When you finish the part you will be ready for the rest of the book: the [shell chapters](#zsh-basics)
-    use the same ideas to control the Mac, the [Python part](#py-start) goes much deeper into the language, and the [JavaScript
-    chapters](#js-basics) take you into the browser.'''),
-    P('''If you want a different angle on planning programs (pseudocode and flowcharts) before you go on, [Thinking Like a Programmer](#thinking)
-    is the chapter just before this part.'''),
+    is a project that uses all of it. When you finish the part you will be ready for the rest of the book: the [networking
+    chapters](#net-local) put your shell skills and these ideas to work on a real network, the [Python part](#py-start) goes much deeper
+    into the language, and the [JavaScript chapters](#js-basics) take you into the browser.'''),
+    P('''If you want a different angle on planning programs (pseudocode and flowcharts), [Thinking Like a Programmer](#thinking), at the
+    end of Foundations, covers them along with git.'''),
 ]
 
 terms = [
@@ -259,10 +263,10 @@ terms = [
 
 CHAPTER = chapter('code-hello', 'Meet Bit: Your First Programs',
                   'What code is for, how to read it, and how to make a robot do exactly what you say, in Python and in JavaScript',
-                  'thinking', 40,
+                  'system', 40,
                   ['Say what a program is and why a computer needs exact instructions',
                    'Run the same tiny program in Python and in JavaScript and read what it prints',
                    'Step through a program one line at a time and read the Memory and Screen panels',
                    'Control Bit with move and turn commands, and predict where a program leaves it',
                    'Explain what a bug is and fix a program that crashes Bit'],
-                  blocks, terms, level='basics', part='code', file='05.01-code-hello.gm')
+                  blocks, terms, level='basics', part='code', file='11.01-code-hello.gm')

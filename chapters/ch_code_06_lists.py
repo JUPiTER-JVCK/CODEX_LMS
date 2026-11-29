@@ -277,8 +277,8 @@ blocks = [
 
     H2('Where this goes next', 'next'),
     P('''A list finds things by **position**, and often that is not what you have. You know the name of a thing, and you want its details: the weight of the parcel labelled `A`, the address for a name. That is a
-    **look-up table**, the [next chapter](#code-dicts). Lists carry on in the Python part ([Python Data Structures](#py-data): slicing, comprehensions, sorting), in JavaScript
-    ([JavaScript in Depth](#js-deeper): `map`, `filter`, `reduce`) and in the shell, where a list of words is what `for f in *.log` loops over ([Shell Scripting](#scripting)).'''),
+    **look-up table**, the [next chapter](#code-dicts). Lists already appeared in the shell, where a list of words is what `for f in *.log` loops over ([Shell Scripting](#scripting)), and they carry on in the Python part
+    ([Python Data Structures](#py-data): slicing, comprehensions, sorting) and in JavaScript ([JavaScript in Depth](#js-deeper): `map`, `filter`, `reduce`).'''),
 ]
 
 terms = [
@@ -303,4 +303,4 @@ CHAPTER = chapter('code-lists', 'Lists: Many Values Under One Name',
                    'Go through a list with a loop to total, search and filter',
                    'Explain why two names can refer to the same list, and make a real copy',
                    'Drive a program from a list of instructions'],
-                  blocks, terms, level='basics', part='code', file='05.06-code-lists.gm')
+                  blocks, terms, level='basics', part='code', file='11.06-code-lists.gm')

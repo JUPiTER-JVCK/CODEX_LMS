@@ -287,4 +287,4 @@ CHAPTER = chapter('code-objects', 'Blueprints: Objects and Classes',
                    'Build several independent objects from one class',
                    'Say what self and this mean inside a method',
                    'Choose between a dictionary and a class'],
-                  blocks, terms, level='basics', part='code', file='05.09-code-objects.gm')
+                  blocks, terms, level='basics', part='code', file='11.09-code-objects.gm')

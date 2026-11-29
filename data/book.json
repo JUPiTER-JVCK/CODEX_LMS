@@ -34,7 +34,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "If you have never written code, the **Learn to Code** part comes right after Foundations. [Meet Bit](#code-hello) starts with what a program is and takes you, in ten short chapters, to a small project, with Python and JavaScript side by side and a robot you can watch. Do it before the shell chapters, or skip it if you already code.",
+       "text": "If you have never written code, the **Learn to Code** part comes right after the shell chapters, once you can drive the Mac from the command line. [Meet Bit](#code-hello) starts with what a program is and takes you, in ten short chapters, to a small project, with Python and JavaScript side by side and a robot you can watch. Do it before the networking and Python parts, or skip it if you already code.",
        "line": 1
       }
      ],
@@ -394,14 +394,14 @@
     },
     {
      "t": "p",
-     "text": "The book has nine parts that build on each other, then two capstones and two reference chapters. You can jump around, but the order is chosen so that each chapter only uses what came before it.",
+     "text": "The book has ten parts that build on each other, then two capstones and two reference chapters. You can jump around, but the order is chosen so that each chapter only uses what came before it.",
      "line": 137
     },
     {
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-05 ──▶ ⟪m:LEARN TO CODE⟫ 06-15 ──▶ ⟪y:ZSH⟫ 16-21 ──┐\n  tools, lab      bits, layers,         boxes to objects,       the command │\n                  subnets, logic        in two languages        line, pipes │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 22-30 ──▶ ⟪m:PYTHON⟫ 31-39 ──▶ ⟪r:WEB⟫ 40-50 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS, APIs & CLOUD⟫ 51-52 ──▶ ⟪r:SECURITY⟫ 53-56 ──▶ ⟪r:PROJECTS⟫ 57-59\n     services, logs,                 Wireshark, nmap,   netkit, LAN dashboard,\n     nginx, cloud                    hardening, triage  roadmap",
+     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-05 ──▶ ⟪y:ZSH⟫ 06-11 ──▶ ⟪m:LEARN TO CODE⟫ 12-21 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 22-30 ──▶ ⟪m:PYTHON⟫ 31-39 ──▶ ⟪r:WEB⟫ 40-50 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS, APIs & CLOUD⟫ 51-52 ──▶ ⟪r:SECURITY⟫ 53-63 ──┐\n     services, logs,                 ciphers to PKI,  │\n     nginx, cloud                    blockchain, TLS  │\n  ┌───────────────────────────────────────────────────┘\n  └▶ ⟪r:ETHICAL HACKING⟫ 64-75 ──▶ ⟪r:PROJECTS⟫ 76-81\n     attack your own lab,      Wireshark, nmap, hardening,\n     then detect and report    netkit, LAN dashboard, roadmap",
      "line": 139
     },
     {
@@ -423,14 +423,14 @@
        "Convert between binary, hex and decimal, name every layer a packet passes through, compute a subnet by hand, trace a program on paper and use git"
       ],
       [
-       "Learn to Code",
-       "[Meet Bit](#code-hello), [Boxes with labels](#code-vars), [Decisions](#code-decide), [Loops](#code-loops), [Functions](#code-funcs), [Lists](#code-lists), [Dictionaries](#code-dicts), [Debugging](#code-debug), [Objects](#code-objects), [Capstone: Bit’s delivery run](#code-capstone)",
-       "Write and debug small programs in Python and JavaScript, and say why each idea exists (optional if you already code)"
-      ],
-      [
        "zsh",
        "[zsh basics](#zsh-basics), [Files and permissions](#files), [Streams, redirection and pipes](#pipes), [Text-processing toolkit](#text), [Shell scripting](#scripting), [System and processes](#system)",
        "Move through the filesystem, chain commands into pipelines, reshape log data with `awk` and `sed`, and write scripts such as `netcheck.zsh`"
+      ],
+      [
+       "Learn to Code",
+       "[Meet Bit](#code-hello), [Boxes with labels](#code-vars), [Decisions](#code-decide), [Loops](#code-loops), [Functions](#code-funcs), [Lists](#code-lists), [Dictionaries](#code-dicts), [Debugging](#code-debug), [Objects](#code-objects), [Capstone: Bit’s delivery run](#code-capstone)",
+       "Write and debug small programs in Python and JavaScript, and say why each idea exists: the ideas behind your shell scripts, taught from scratch (optional if you already code)"
       ],
       [
        "Network",
@@ -12835,7 +12835,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [Meet Bit](#code-hello) starts the **Learn to Code** part, where you write real programs in Python and JavaScript with a robot you can watch, one idea at a time. If you already code, skip to [Your first zsh session](#zsh-basics), which starts the shell part of the book: how the shell reads a command line, finds programs and expands what you type.",
+     "text": "Next: [Your first zsh session](#zsh-basics) starts the shell part of the book: how the shell reads a command line, finds programs and expands what you type. After the shell comes the **Learn to Code** part, where you write real programs in Python and JavaScript with a robot you can watch, one idea at a time.",
      "line": 1215
     }
    ],
@@ -25668,7 +25668,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Variables, decisions, loops and functions are taught from the beginning, with pictures of the program running, in the [Learn to Code](#code-hello) part. If a shell construct here is new, it can help to meet the idea there first.",
+       "text": "Variables, decisions, loops and functions are the four ideas behind every script, and this chapter teaches each of them as it goes. If they are completely new, carry on here and meet them again, slowly and with pictures of the program running, in Python and JavaScript in the [Learn to Code](#code-hello) part that comes right after the shell part.",
        "line": 1
       }
      ],
@@ -32442,7 +32442,7 @@
     },
     {
      "t": "p",
-     "text": "**Next:** [See Your Own Network](#net-local) reads the interfaces, addresses, routes and DNS settings of your Mac, and starts the networking part of the book.",
+     "text": "**Next:** [Meet Bit](#code-hello) starts the **Learn to Code** part: you have been giving the Mac commands, and now you write the instructions yourself, in Python and JavaScript, with a robot you can watch, one idea at a time. If you already code, skip to [See Your Own Network](#net-local), which reads the interfaces, addresses, routes and DNS settings of your Mac and starts the networking part of the book.",
      "line": 1269
     }
    ],
