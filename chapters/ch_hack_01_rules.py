@@ -7,6 +7,7 @@ blocks = [
     P('''This is the first of twelve chapters on **ethical hacking**: finding weaknesses in systems the way an attacker would, with the owner\'s permission, so that they can be fixed before someone else finds them.
     The [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) chapters showed you what attacks look like from the defender\'s chair. This course turns the chair around for a while, and then turns it back,
     because the only reason to learn an attack is to understand what stops it and what reveals it.'''),
+    WIDGET('hkhero', ch='rules'),
     P('''Every chapter follows the same rhythm. You learn **how a protocol or tool is meant to work**, then **what that design quietly trusts**, then **how an attacker uses that trust** in a small realistic scenario with real tools on your own lab,
     and finally **what the defender can see and do**. Most weaknesses are not clever. They are a protocol doing exactly what it was designed to do, in a place where nobody checked whether the other party deserved to be believed.
     Looking for that is the skill this course teaches.'''),
@@ -77,8 +78,10 @@ blocks = [
     P('''`notlab.test` and `lab.test.evil.example` are somebody else\'s names that a careless check would accept. The same suffix mistake appears on the defender\'s side as the bug behind "log in only from `example.com`" checks that an attacker satisfies by registering
     `example.com.attacker.net`. You will see it again in the [web chapter](#hack-web).'''),
 
+    WIDGET('hkscope'),
     H2('How an attack unfolds: the maps testers share', 'maps'),
     P('''Attackers do not "hack" in one move. They work through stages, and each stage leaves different traces. Three public models describe the same story at different levels of detail, and you will meet all three in job descriptions, reports and detection rules.'''),
+    WIDGET('hkchain'),
     TABLE(['Model', 'Shape', 'Use it for'], [
         ['**Cyber Kill Chain** (Lockheed Martin)', 'seven stages: reconnaissance, weaponisation, delivery, exploitation, installation, command and control, actions on objectives', 'a simple story; "break the chain at any link"'],
         ['**MITRE ATT&CK**', 'a catalogue of tactics (the goals) and techniques (the methods) observed in real intrusions; 14 enterprise tactics from Reconnaissance to Impact', 'a shared vocabulary; mapping findings and detections to named techniques (`T1110` Brute Force, `T1021.004` SSH)'],
@@ -93,6 +96,7 @@ blocks = [
         ['The whole picture', 'where is the real exposure today: identity, cloud, supply chain?', '[Modern attack surface](#hack-modern)'],
         ['Detection, response, reporting', 'who noticed, what would have stopped it, and how do I tell the owner?', '[Defence and reporting](#hack-blue)'],
     ], 'The course in the order of a test'),
+    WIDGET('hkmap', cur='hack-rules'),
     CALLOUT('deep', 'Protocol lens: designed for a network everyone could trust',
             'Look for this box in every chapter. The Internet\'s core protocols date from the 1970s and 1980s, when the machines on a network were few, known and cooperative. ARP believes any reply, DNS answers are accepted from whoever answers first, '
             'SMTP will put any address in a `From` line, Telnet and FTP send passwords in plain text, and even TCP\'s sequence numbers were once the only thing proving who was speaking. Later layers (TLS, SSH, DNSSEC, DMARC) were added to repair that trust, and '
@@ -129,6 +133,7 @@ blocks = [
         '''),
     P('''The two details that matter most are in the picture. The lab network is **host-only** (or "isolated"), so a vulnerable VM cannot reach your router or be reached from it. And a web target is published on `127.0.0.1`, not `0.0.0.0`: the address a service
     listens on decides who can attack it, which you will check with `lsof` and `nmap` in a moment.'''),
+    WIDGET('hklab'),
     SH('''
         # a container runtime and a hypervisor
         brew install colima docker

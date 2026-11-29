@@ -50,6 +50,7 @@ jobs:
           python test/labs.py
           python test/hacklab.py
           python test/netviz.py
+          python test/hackviz.py
           python test/cookieviz.py
           python test/cryptoviz.py
           python test/codeviz.py

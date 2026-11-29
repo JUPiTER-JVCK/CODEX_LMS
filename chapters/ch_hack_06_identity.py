@@ -16,6 +16,7 @@ TOKENS = {
 blocks = [
     P('''[Physical Access](#hack-physical) closed the hardware half of "how do you get access". This chapter closes the human half: the account itself, independent of how it is reached. [Chapter 1](#hack-rules) asked you to drop password cracking from your toolkit on purpose, and that choice holds here
     too: nothing in this chapter guesses a real credential. Instead it asks a more useful question for both sides of a test: **once an account exists, what makes it hard to take over regardless of how strong its password is, and where does the design around it quietly weaken that?**'''),
+    WIDGET('hkhero', ch='identity'),
     CALLOUT('deep', 'Protocol lens: a session is a temporary password, and recovery is a backdoor by design',
             '[Cookies, Tracking and Privacy](#cookies) said it plainly: a stolen session cookie works like a password that skips the prompt. Carry that one step further: **every account also has a second way in**, a password reset or account-recovery flow, built specifically for the case where the '
             'primary credential is already lost. That is a deliberate, necessary backdoor, and precisely because it is designed to work when the normal path has failed, it is tested, phished and abused far less carefully than login itself. Nearly everything below is one of these two ideas examined closely: '
@@ -30,10 +31,12 @@ blocks = [
         ['Push notification ("approve this login?")', 'yes', 'yes', 'partly: a basic "tap to approve" can be approved by habit', 'no, unless it requires matching a number shown on the login screen'],
         ['FIDO2 / WebAuthn hardware key or passkey', 'yes', 'yes', 'yes: the cryptographic challenge is bound to the real site\'s exact origin', 'yes'],
     ], 'What each common factor actually resists'),
+    WIDGET('hkmfa'),
     P('''The last row is worth slowing down for, because it reuses a lesson from much earlier in this course. [Web and API Attacks](#hack-web) showed that an OAuth redirect URI must be checked by **exact match**, never by prefix, because a string that merely starts the same way can belong to an
     entirely different host. A FIDO2/WebAuthn credential enforces that same exact-match idea cryptographically, at the browser level, for every login: the credential is bound to one real origin, so a convincing look-alike domain simply cannot produce a valid signature, no matter how good the phishing
     page looks to a human. SMS and TOTP codes have no such binding; a human reads a code and types it anywhere, including into a phishing site relaying it to the real one in real time. That single structural difference, not "more factors is always better", is why phishing-resistant MFA is treated as
     a distinct, stronger category rather than just one more option on the list.'''),
+    WIDGET('hkrelay'),
     P('''"**MFA fatigue**" (or prompt bombing) is the attack that the fourth column names directly: an attacker who already has a valid password sends repeated push prompts, often at an inconvenient hour, until the account holder approves one out of habit or irritation rather than genuine consent.
     **Number matching** (the login page shows a number; the prompt is only approved by entering that same number on the phone) closes this, because approving requires reading something from the real session, not just tapping "yes".'''),
     EX('hack-identity-ex-mfa', 'Which factor would stop this login?', 'py',
@@ -88,6 +91,7 @@ blocks = [
         ['**Weak reset tokens**', 'a token that is short, predictable, or reused, instead of long, random and single-use', 'a high-entropy token generated fresh per request, invalidated after one use or a short expiry'],
         ['**Unverified recovery channel changes**', 'an attacker who briefly controls a session can add their own email or phone as a recovery method with no re-confirmation of the account owner\'s identity', 'require re-authentication, and a confirmation sent to the **old** channel, before adding a new one'],
     ], 'Recovery-flow weaknesses'),
+    WIDGET('hkrecovery'),
     P('''The second row reuses a tool you already have. [OSINT, chapter 2](#hack-osint) measured **entropy** to decide whether a string found in a code repository looked like a real secret or an ordinary word. The identical measurement answers a different, equally defensive question here: *if I were
     issuing this reset token, would it be guessable?*'''),
     RUN(RESET_TOKENS.strip() + '''
@@ -168,6 +172,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
     P('''If an application accepts a session ID supplied by the visitor (in a URL, or a cookie set before authentication) and, critically, **keeps that same ID after login succeeds**, an attacker can hand a victim a link carrying a session ID the attacker already knows, wait for the victim to log
     in through it, and then use that same, now-authenticated ID themselves. The defence is one rule, applied without exception: **issue a brand new session identifier at every change of privilege** (anonymous to logged-in, standard user to elevated), and reject any session ID presented by the client
     that the server did not itself issue moments before.'''),
+    WIDGET('hkfix'),
     EX('hack-identity-ex-fixation', 'Does this application rotate its session ID?', 'py',
        '''`FLOWS` is a list of dicts, each a full browser flow with `before_login` and `after_login` session-ID strings. Write `vulnerable(flow)`, returning `True` when the two IDs are identical (meaning the application never rotated the ID at login, which is the fixation weakness). Print each flow\'s
        label with its verdict.''',
@@ -210,6 +215,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
        '**The link text and the real destination disagree.** This is the same exact-match lesson again: a displayed `https://app.lab.test/reset` that actually points to `https://app.lab.test.attacker.example/reset` fails because the real host is not `app.lab.test`, it merely starts with text that looks like it.',
        '**Urgency and consequence are stacked together.** "Act within 2 hours or your account will be suspended" exists to make a careful second look feel too slow to afford.',
        '**The request is one a legitimate recovery flow would not need to make.** A real password reset never asks you to read a code back over the phone to a stranger who called you; that is the exact shape of a real-time MFA relay attack from earlier in this chapter, run against a human instead of a browser.'),
+    WIDGET('hkphish'),
     EX('hack-identity-ex-phish', 'Flag the mismatch, not the vibe', 'py',
        '''`MESSAGES` lists dicts with `display_name`, `from_domain`, `link_text` (a URL as shown) and `link_href` (where it really goes). Write `flags(msg)`, returning a sorted list of short strings: `"domain-mismatch"` when the host in `link_href` is not exactly the host shown in `link_text`
        (compare the host portion only, ignoring the path); `"display-name-mismatch"` when `display_name` contains a company or product word (`"Lab"`, `"Support"`, `"Bank"`) but `from_domain` is unrelated to `lab.test`. Use a simple helper `host_of(url)` that takes everything between `https://` and

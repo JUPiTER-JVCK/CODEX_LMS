@@ -2,8 +2,9 @@
    window.__netviz.seq(cfg) returns an element. cfg = {
      label: aria-label for the figure,
      actors: [{label, sub}],                       two or three columns
-     steps: [{f, t, label, kind, note, trace}],    f and t are actor indexes; kind is
-            req (blue), ok (green), bad (red), warn (amber), data (accent) or none (nothing came back)
+     steps: [{f, t, label, kind, note, trace, state}],    f and t are actor indexes; kind is
+            req (blue), ok (green), bad (red), warn (amber), data (accent) or none (nothing came back);
+            state (optional) is [[label, value, cls?]], shown as a small table under the note
      verdict: {cls: ok|bad|warn|mute, head, text}  shown when the last step is reached
    }
    Colours come from CSS classes in src/seq.add.css so every picture follows the light and dark themes. */
@@ -68,6 +69,12 @@
       bar.querySelector('[data-a=next]').disabled = cur === last;
       var s = cfg.steps[cur], html = '<p class="sq-text">' + K.inl(s.note || '') + '</p>';
       if (s.trace) html += '<pre class="sq-trace" aria-label="nmap --packet-trace line">' + esc(s.trace) + '</pre>';
+      // optional: what each side remembers after this step, as [label, value, cls] rows (cls: ok, bad, warn); used by the Ethical Hacking course
+      if (s.state && s.state.length) {
+        html += '<table class="sq-state" aria-label="State after this step"><tbody>' + s.state.map(function (r) {
+          return '<tr><th scope="row">' + esc(r[0]) + '</th><td' + (r[2] ? ' class="sq-s-' + r[2] + '"' : '') + '><code>' + esc(r[1]) + '</code></td></tr>';
+        }).join('') + '</tbody></table>';
+      }
       if (cur === last && cfg.verdict) {
         var v = cfg.verdict;
         html += '<div class="sq-verdict sq-v-' + (v.cls || 'mute') + '"><b>' + esc(v.head) + '</b><span>' + K.inl(v.text || '') + '</span></div>';

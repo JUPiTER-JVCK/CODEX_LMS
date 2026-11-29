@@ -8,7 +8,7 @@ self-contained web page with runnable Python and JavaScript, a simulated termina
 with automatic checks, quizzes and projects.
 
 - 86 chapters in 12 parts, 886 command cards, 396 exercises
-- An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below)
+- An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below); each opens with a picture of its central idea and carries 42 interactive models (kill chain, scope checker, ARP poisoning, attack-path graphs, a detection scatter plot built from the lab's own log and more)
 - A **Security** part of eleven chapters in five sections (Cryptography, Encryption, Trust and PKI, Blockchain, Network Security), with twenty interactive labs, seven step-through message sequences and a dozen diagrams placed inside the sections that teach them (see *The Security part* below)
 - A **Learn to Code** part right after Foundations, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
 - A Cookies, Tracking and Privacy chapter in the Web part (what a cookie is, `Set-Cookie` attributes, sessions and their attacks, third-party cookies, fingerprinting, profiles and prediction, browser defences, cookie forensics), with nine interactive labs whose rules are checked against a real Chromium
@@ -214,6 +214,27 @@ widely, a credential that outlives its usefulness) keep reappearing in new cloth
 | 11. The Modern Attack Surface | cloud IAM audited like a SUID binary, container/Kubernetes misconfiguration, OAuth redirect-URI validation and consent phishing, supply-chain and CI/CD risk |
 | 12. Defence, Reporting and a Capstone | a detection inventory mapped to ATT&CK, a severity rubric, writing a finding anyone can act on, and a capstone that runs the whole course once end to end |
 
+### Pictures and models in the Ethical Hacking course
+
+Each chapter opens with a line-art picture of its central idea (`hkhero`), and the processes it teaches are drawn and made playable where they are explained. Every picture takes the light and dark themes, scrolls sideways inside its frame on a phone, respects reduced motion and can be driven from the keyboard. They are models of the data the chapters give you: nothing sends a packet, forges a reply, guesses a credential or runs a query.
+
+| Chapter | Pictures and models |
+|---|---|
+| 1. Rules and lab | the kill chain, ATT&CK and PTES as one clickable ladder (what the attacker does, what a defender can see, where the chain breaks); a scope list drawn over two /24 blocks with the `/24`-for-`/26` mistake and "contains" against exact name matching; which network mode keeps a vulnerable VM isolated (the four questions of Lab 0); the whole course as a route with your own progress on each stop |
+| 2. OSINT | eight public sources joined to the five kinds of fact they yield, with a defender's mirror; what a certificate writes into the public log (public, wildcard, private CA); an entropy meter with the known key formats; what one photograph gives away, and how each decimal place of GPS narrows it |
+| 3. DNS | a record outliving its service in four states, from healthy to taken over to fixed; the lab's own `sec/dns.txt` as a scatter plot with thresholds you move to isolate the tunnel; the 32-bit lock on a DNS answer (source-port randomisation, DNSSEC, being on the path) with a time-to-forge gauge; SPF, DKIM and DMARC as three gates for four messages |
+| 4. Enumeration | the identify-ask-record-decide loop filled in for six services; web enumeration from quiet to loud with the log each layer leaves; "which door is open?" as a map into the course |
+| 5. Physical access | three routes to a laptop's data against firmware password, Secure Boot, full-disk encryption and an unlocked screen; the USB log as a timeline, with an alert threshold and an allow-list |
+| 6. Identity | which MFA factor resists which attack (a matrix with a reason in every cell); a real-time phishing relay against a password, a code and a passkey; two doors into one account; session fixation with and without a new ID at login; an email to inspect, with a web address read from the right |
+| 7. SSH | trust on first use in four situations, with `known_hosts` changing; brute force, spraying and stuffing as patterns against a lockout limit; the lab's own `sec/auth.txt` as one timeline in five phases; `-L`, `-R`, `-D` and `-J` as paths, and what `AllowTcpForwarding no` does to them |
+| 8. Spoofing | ARP poisoning with both ARP caches changing step by step, and two defences; one packet as nested layers (what an on-path observer reads under HTTP, HTTPS, encrypted DNS, ECH and a VPN); a forged source address as an amplifier, and BCP 38 |
+| 9. Web and API | a query tokenised to show where data became code (and why `O'Brien` breaks it); invoices and owners, and what each server check lets through; an SSRF validator against six URLs including DNS rebinding; mass assignment against a server that binds everything |
+| 10. Privilege escalation | an attack-path graph for a Linux box: tick a finding as fixed and see which routes to root remain, and the smallest set of fixes that closes them all; the lab's SUID baseline diff |
+| 11. Modern attack surface | the same graph for cloud IAM; one container and seven flags with a blast radius; the OAuth redirect handoff (a normal login, a prefix check, exact match, consent phishing); a build pipeline with five attack shapes and five controls |
+| 12. Defence and reporting | ATT&CK tactics against the detections the course built, with a switch for whether a log stands behind each; the severity matrix with findings you can move; one finding written badly and well against the reader's four questions; the course route again, as the capstone |
+
+`hkdnslog`, `hkauthlog` and `hkbaseline` read the practice terminal's own `sec/dns.txt`, `sec/auth.txt` and `sec/suid*.txt` from the book data, so the pictures and the files always agree. `hkpath` and `hkiam` are one engine (`window.__hk.pathgraph`) with two data sets. The step-through diagrams use the shared sequence widget (`src/ws-9-seq.js`), which gained an optional per-step `state` table for things like an ARP cache or `known_hosts`.
+
 Every exercise is detection, validation or classification of given data (a saved log, a snapshot, a policy document, a device's settings); none sends a live attack, guesses a real credential, or gives working intrusion code. `tools/add_hack_lab.py` adds the course's made-up lab files under `~/lab/sec/`
 in the practice terminal (an SSH auth log, a DNS zone transfer, an ARP table and more, named so the older chapters' `*.log` globs are unaffected) and ten practice-terminal missions; `test/hacklab.py` checks them in a real browser.
 
@@ -282,6 +303,9 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `chapters/ch_hack_*.py` | the twelve-chapter Ethical Hacking course (`43h-01..12-*.gm`, part `hack`) |
 | `tools/add_hack_lab.py` | adds the course's made-up lab files under `~/lab/sec/` and its practice-terminal missions to `data/book.json` (idempotent; also removes anything an earlier version wrote that the course no longer carries) |
 | `test/hacklab.py` | runs every Ethical Hacking mission in the real page's simulated shell, and checks the lab did not disturb the older chapters' `*.log` globs |
+| `src/ws-9-hack-a-core.js`, `src/ws-9-hack-b-hero.js` | the shared kit for the course's pictures (`window.__hk`: frame, chips, an SVG node/link/icon set, entropy and CIDR maths) and the twelve chapter pictures |
+| `src/ws-9-hack-c-*.js` to `src/ws-9-hack-h-*.js`, `src/hack.add.css` | the 42 interactive models, two chapters' worth per file, and their styles |
+| `test/hackviz.py` | drives every Ethical Hacking picture and model in its own chapter and checks its answers against independent maths, both themes, a phone-width overflow check and the console |
 | `chapters/ch_7_wsref.py`, `src/ws-9-wsref.js`, `src/wsref.add.css` | the Wireshark Cheat Sheet in the Reference part and its pictures (window, filter pipeline, layers, TCP conversation, flags byte), drawn as theme-aware SVG |
 | `tools/pcapgen.js`, `tools/pcapcols.py` | write the lab captures as real `.pcap` files, and bake Wireshark's own column text into `src/ws-6-pcapcols.js` |
 | `src/sim.js`, `src/sbsrc.js` | simulated zsh, and the sandbox injected into every JavaScript playground |
@@ -340,6 +364,7 @@ and Node 20.19+ for the labs.
         hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue
     python3 test/labs.py           # every lab: placement, interaction, no console errors
     python3 test/hacklab.py        # the Ethical Hacking course's lab files and practice-terminal missions
+    python3 test/hackviz.py        # the Ethical Hacking course's pictures and models
     python3 test/netviz.py         # the VPN and nmap diagrams
     python3 test/cookieviz.py      # the cookie labs
     python3 test/cryptoviz.py      # the Security part's cryptography, PKI, blockchain and network-security labs

@@ -19,6 +19,7 @@ mx1.lab.test.        300  IN A     192.0.2.20
 blocks = [
     P('''[DNS: Names, Records and Resolvers](#dns) showed how a name becomes an address. This chapter asks what else a name server tells a stranger, how its answers can be forged or abused, and how a defender uses the same protocol to catch an intruder. DNS deserves a chapter of its own
     because nearly every attack touches it: reconnaissance reads it, phishing impersonates through it, malware calls home over it and a stolen name is a stolen identity.'''),
+    WIDGET('hkhero', ch='dns'),
     CALLOUT('deep', 'Protocol lens: the one service every network allows out',
             'A firewall that blocks everything else still lets machines ask the name server a question, because without DNS nothing works. That makes DNS the best-connected, least-inspected channel in most networks, and it is why the same protocol appears below as a source of intelligence, '
             'a target for impersonation and a tunnel for stolen data. As you read, keep asking: *what does this record trust the reader, or the writer, to be?*'),
@@ -169,6 +170,7 @@ for name, rtype, data in parse(ZONE):
     This is a **subdomain takeover**. Nothing was hacked: a record outlived the thing it described.'''),
     P('''You test for it with two questions. Does the alias target still exist (`dig +short A target`: an `NXDOMAIN` means it does not), and does the provider show its "nothing here" page when you fetch it (each service has a fingerprint; the community project *can-i-take-over-xyz* tracks them)?
     The defence is process: **remove the DNS record before you cancel the service**, keep an inventory of records that point outside your zone, and re-check it on a schedule.'''),
+    WIDGET('hkzone'),
     CALLOUT('danger', 'Prove it without causing harm',
             'Claiming a dangling resource to demonstrate a takeover is only acceptable where the engagement or bug-bounty rules say so, and then only with a harmless page that names you and the programme. Otherwise the evidence is the DNS answer and the provider\'s error page; stop there, and report.'),
     EX('hack-dns-ex-zone-audit', 'Audit a zone', 'py',
@@ -249,6 +251,7 @@ for f in audit(ZONE):
           14 192.168.1.50
         '''),
     P('''Do not trust length alone: a benign cloud service also asks for long names, as one line of that log shows (`e2c4a0d4-...telemetry.vendor.test`). It repeats the *same* name, though, and it is made of hex and hyphens, not unique base32 chunks. A good rule needs two or three signals at once.'''),
+    WIDGET('hkdnslog'),
     EX('hack-dns-ex-tunnel', 'Catch the tunnel', 'py',
        '''`LOG` is a resolver log in the format `time client type name`. For each `(client, parent)` pair, where the parent is the last two labels of the name, flag the pair when it has **at least 6 queries**, **every name is different**, and the **average length of the part before the parent is over 25 characters**.
        Print `CLIENT PARENT COUNT` for each flagged pair, sorted. The ordinary lookups and the repeated telemetry name must not be flagged.''',
@@ -328,6 +331,7 @@ for f in audit(ZONE):
             chance = success(bits, 200, 10_000) * 100
             print(f"{label:50} {chance:12.6f} % after 10,000 races of 200 forged replies")
         '''),
+    WIDGET('hkpoison'),
     P('''Randomisation made forgery by a *remote* attacker impractical; it does nothing against an attacker **on the path** who sees the question and can answer it first. That case (and the spoofing of ARP and DHCP that puts an attacker on the path in the first place) is the topic of
     [Spoofing and Man-in-the-Middle](#hack-spoof). Two newer protections address different halves of the problem, and they are often confused:'''),
     TABLE(['Protection', 'Protects', 'Does not protect'], [
@@ -348,6 +352,7 @@ for f in audit(ZONE):
         ['**DKIM** (`selector._domainkey`)', 'the public key that verifies a signature on the message', 'no signing, or a short or shared key', 'nothing proves the content came from the domain'],
         ['**DMARC** (`_dmarc`)', 'what to do when SPF and DKIM do not **align with the visible `From` domain**', '`p=none` (report only)', 'receivers deliver forged mail and send you a report'],
     ], 'The three records that stop spoofed mail'),
+    WIDGET('hkmail'),
     RUN('''
         def spoofable(spf, dmarc):
             """Could a stranger send mail that claims this domain and have it delivered?"""

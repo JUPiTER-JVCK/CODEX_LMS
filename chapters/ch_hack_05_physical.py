@@ -8,6 +8,7 @@ from lib import *
 blocks = [
     P('''[Active Reconnaissance and Enumeration](#hack-enum) assumed you could only reach a target over a network: a port, a banner, a login prompt. That is one whole half of "how do you get access", and the next four chapters stay inside it. This chapter is the other half: what happens when the
     question is not *which port is open* but *can I touch the machine, or something plugged into it*. Physical and local access routinely beats every network control a target has, because most of those controls were never designed to stop someone standing in front of the device.'''),
+    WIDGET('hkhero', ch='physical'),
     CALLOUT('deep', 'A different kind of lens: the hardware is the trust boundary',
             'Every network chapter in this course asked what a protocol trusts. Here the question moves down a layer: what does the **machine itself** trust, before an operating system password even applies? Firmware trusts whatever boot device it is pointed at; a USB port trusts whatever class of device '
             'identifies itself, with no verification that the claim is true; a powered-on, unlocked session trusts whoever is sitting at the keyboard. Full-disk encryption, a firmware password and device-control policy exist specifically to move that trust boundary back up to something a password can protect.'),
@@ -57,6 +58,7 @@ blocks = [
     ], 'Defending the USB port'),
     P('''The signature a defender looks for is **timing**, not the device type: a real keyboard is attached once, for the length of a session, by a person who is still there. An injection device typically enumerates, types for a second or two, and is gone. A connection log, read the way
     [chapter 1](#hack-rules) and [chapter 3](#hack-dns) read theirs, makes that pattern visible.'''),
+    WIDGET('hkusb'),
     EX('hack-physical-ex-usb-log', 'Spot the device that typed and vanished', 'py',
        '''`EVENTS` is a list of `(time_seconds, device_class, action)` triples from a USB connection log, one machine, one afternoon. Write `suspicious(events)`, returning the sorted list of distinct devices (identify a device by its `device_class` string) whose **entire** attached period, from `attach`
        to the matching `detach`, was **under 5 seconds**, for class `"keyboard"` only. Assume attaches and detaches for the same class are not nested. Print each one.''',
@@ -115,6 +117,7 @@ blocks = [
         ['Full-disk encryption (FileVault, BitLocker)', 'reading the disk\'s contents at all without the unlock key, however it is booted', 'a session that is already unlocked when the machine is taken; it protects data at rest only, exactly as [Defending Your Mac and Servers](#defend) first said'],
     ], 'What stops an alternate boot, and what only encryption stops'),
     P('''That table has one conclusion worth stating plainly: **of the three, only full-disk encryption protects the data once someone controls the boot process.** A firmware password and Secure Boot raise the difficulty of getting there; encryption is what makes getting there not matter.'''),
+    WIDGET('hkboot'),
     EX('hack-physical-ex-posture', 'Classify what is actually exposed on a given device', 'py',
        '''`DEVICES` lists dicts with `name`, `locked` (bool, screen state right now), `fde` (bool, full-disk encryption on), `firmware_password` (bool) and `usb_policy` (one of `"open"`, `"allowlist"`, `"disabled"`). Write `exposure(d)`, returning a sorted list of the vectors that are **actually** viable
        against one device, from: `"unlocked session"` (if not `locked`), `"usb injection"` (if `usb_policy == "open"`), `"alternate boot reads disk"` (if not `fde`, regardless of the firmware password, since that only slows reaching the boot menu, not what an alternate boot can then read). Print each

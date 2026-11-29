@@ -351,7 +351,11 @@ function projectBlock(b: Block, w: number, ctx: LayoutCtx, B: Builder, key: stri
   for (const l of boxed(inner, w, "line", [txt("▣ Project", { fg: "an5", b: true }), txt("  " + b.title, { fg: "fg", b: true })], [txt(`${b.level} · ~${b.time} min`, { fg: "dim" })])) B.push(l);
 }
 
+// Widgets that are only a picture: the page draws them, a terminal has nothing to show, and a "lives in the page" card for each would be noise.
+const DECORATIVE = new Set(["hkhero"]);
+
 function widgetBlock(b: Block, w: number, ctx: LayoutCtx, B: Builder, key: string) {
+  if (DECORATIVE.has(b.name)) return;
   B.gap();
   const rows = ctx.labRows(key, b.name, b.args, w);
   if (rows !== undefined) {

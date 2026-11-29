@@ -6,6 +6,7 @@ blocks = [
     P('''Every earlier chapter answered some version of "how do I get in?" This one answers the question that follows it: once you are in, as some account, on some machine, what can you reach that you should not be able to, and what would let you stay? **Privilege escalation** is finding a path from
     the access you have to access you were not meant to have; **post-exploitation** is everything else you do once you are there, legitimately, under your test\'s scope. Both are overwhelmingly about **configuration**, not clever exploits: a permission granted a little too widely, a script that trusts
     something a lower-privileged user can change, a credential left lying around from an earlier session.'''),
+    WIDGET('hkhero', ch='priv'),
     CALLOUT('deep', 'A different kind of lens: the kernel enforces what you tell it to',
             'Every earlier chapter\'s "protocol lens" was about a network protocol trusting an unauthenticated message. This chapter\'s version is a permission model trusting a **configuration**: the kernel enforces UID, GID and file permissions with total reliability, so privilege escalation on a well-run '
             'system is almost never "breaking" that enforcement. It is finding the one place someone told the kernel to let a lower-privileged process act with higher privilege, for a reason that made sense once, and never revisited.'),
@@ -53,6 +54,7 @@ blocks = [
         see=['stat', 'getcap'], tags=['privesc', 'audit']),
     P('''The practice terminal\'s `sec/suid-baseline.txt` and `sec/suid.txt` (introduced in [chapter 1](#hack-rules)) are exactly this: the SUID inventory of a lab server when it was built, and the same inventory today.'''),
     WIDGET('sim', cwd='~/lab', chapter='hack-priv'),
+    WIDGET('hkbaseline'),
     EX('hack-priv-ex-suid-diff', 'The same question, as a set operation', 'py',
        '''`BASELINE` and `NOW` are the two SUID lists as Python sets. Print every path that is in `NOW` but not `BASELINE`, one per line, sorted.''',
        '''
@@ -132,6 +134,7 @@ blocks = [
             'Every item in this chapter\'s checklist has the identical fix, said three ways: **grant the narrowest privilege that works** (a sudo rule naming one exact script, not an interpreter; SUID removed from anything that does not strictly need it), **never trust an unqualified name** in a script that runs '
             'with elevated privilege (write `/usr/bin/tar`, not `tar`, and set `PATH` explicitly at the top of the script rather than inheriting whatever the caller had), and **compare against a baseline on a schedule**, which is the one habit from this chapter that catches a mistake you have not thought of yet.'),
 
+    WIDGET('hkpath'),
     H2('Windows, briefly', 'windows'),
     P('''This book, and this course, are Mac-first, but a real engagement often includes Windows hosts, and the same three ideas (narrow privilege, trust a path not a name, compare against a baseline) reappear in Windows-specific clothing.'''),
     TABLE(['Weakness', 'What goes wrong'], [
