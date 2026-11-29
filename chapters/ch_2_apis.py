@@ -242,6 +242,7 @@ blocks = [
         ['OAuth 2.0', 'a token obtained after the user approves access on the provider\'s site', '"Sign in with…", letting an app act for a user', 'use the authorization-code flow with PKCE, never the old implicit flow'],
         ['mTLS', 'a client certificate during the TLS handshake', 'machine-to-machine inside companies', 'certificate management'],
     ]),
+    CALLOUT('tip', 'The cryptography behind these', '''Signed tokens and webhook signatures are HMACs, built by hand in [Hashing, MACs and Password Storage](#crypto-hashing/hmac-inside). The JWT bug where a token chooses its own algorithm is in [Digital Signatures](#crypto-signatures/pitfalls), and mutual TLS and client certificates are in [Digital Certificates and PKI](#crypto-pki/types).'''),
     P('''A **JWT** (JSON Web Token, RFC 7519) is three base64url pieces joined by dots: a header, a JSON payload of **claims** and a
     signature. The payload is only *encoded*, not encrypted: anyone can read it. The signature is what stops anyone from *changing* it,
     and only a server that verifies it may trust the claims.'''),

@@ -281,6 +281,7 @@ blocks = [
     P('''**IPsec** is the oldest and most widely supported VPN family. It is not one protocol but a suite. **IKE** (Internet Key Exchange; version 2 is current) authenticates the two ends
     and agrees on keys. **ESP** (Encapsulating Security Payload, IP protocol 50) carries the encrypted packets. An older companion, **AH** (protocol 51), only authenticates and is rarely
     used. Because ESP is not TCP or UDP, a NAT cannot track it, so when a NAT is detected, IKE and ESP move into **UDP port 4500** (**NAT traversal**, or NAT-T).'''),
+    CALLOUT('tip', 'IPsec in depth', '''This section is the overview. [IPsec in Depth](#ipsec) takes every piece apart: transport and tunnel mode, the ESP packet and its overhead (with a lab), security associations, the IKEv2 exchange and key derivation, the replay window, a strongSwan configuration and troubleshooting. [TLS](#tls) covers the protocol behind the TLS-based VPNs below.'''),
     UL('**Tunnel mode** wraps the whole inner packet, with a new outer IP header. It is what VPNs and site-to-site links use.',
        '**Transport mode** keeps the original IP header and protects only the payload. It is used between two hosts, often together with another tunnel such as L2TP.',
        '**Traffic selectors** (in IKEv2) or the **crypto ACL** (on Cisco IKEv1 configurations) state which source and destination ranges the tunnel carries. If the two ends disagree, the tunnel comes up '

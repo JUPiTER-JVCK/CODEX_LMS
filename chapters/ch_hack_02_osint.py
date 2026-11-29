@@ -364,7 +364,7 @@ exiftool -gps:all /tmp/share.jpg; echo "exit: $?"''',
             P('''Choose the three cheapest fixes (for example publish `security.txt`, remove metadata from three PDFs, set up an alert for new certificates), do them, and repeat the relevant search to show the change. Write one paragraph on what you decided *not* to hide, and why.''')),
     H2('Glossary and next steps', 'next'),
     P('''Next: [DNS Through an Attacker\'s Eyes](#hack-dns) takes the names you have just collected and asks the name servers about them, which is the point where reconnaissance stops being passive. For the foundations of the protocol see [DNS: Names, Records and Resolvers](#dns); for what certificates are
-    and who signs them see [Encryption: Hashes, Keys, Signatures and TLS](#crypto).'''),
+    and who signs them see [Digital Certificates and PKI](#crypto-pki/transparency).'''),
 ]
 
 terms = [

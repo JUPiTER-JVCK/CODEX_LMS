@@ -449,13 +449,13 @@
       ],
       [
        "Servers, APIs & Cloud",
-       "[Server basics](#servers), [APIs](#apis), [Encryption](#crypto), [Cloud computing](#cloud)",
-       "Run and supervise services, put nginx in front of them, call and secure APIs, use hashes, keys and TLS correctly with your own CA, and plan a small cloud deployment"
+       "[Server basics](#servers), [APIs](#apis), [Cloud computing](#cloud)",
+       "Run and supervise services, put nginx in front of them, call and secure APIs, and plan a small cloud deployment"
       ],
       [
        "Security",
-       "[Wireshark](#wireshark), [Defending your Mac and servers](#defend)",
-       "Filter and dissect captures to find clear-text credentials, scans, ARP spoofing, DNS tunnels and TLS metadata, audit and baseline a Mac, harden a Linux server, triage logs and respond to an incident"
+       "Cryptography: [foundations](#crypto), [classical ciphers](#crypto-classical), [hashing and MACs](#crypto-hashing). Encryption: [symmetric](#crypto-symmetric), [asymmetric](#crypto-asymmetric). Trust: [signatures](#crypto-signatures), [certificates and PKI](#crypto-pki). Blockchain: [blockchain](#blockchain). Network security: [fundamentals](#netsec), [TLS](#tls), [IPsec](#ipsec), [Wireshark](#wireshark), [Nmap](#nmap). Host defence: [Defending your Mac and servers](#defend)",
+       "Tell plaintext, ciphertext and clear text apart, size keys and measure entropy, break classical and XOR ciphers, use hashes, AES-GCM, RSA, elliptic curves and signatures correctly, build a certificate authority and read a certificate chain, build a hash chain, a Merkle tree and a miner, read a TLS 1.3 handshake and an IPsec tunnel, write firewall rules, dissect captures and scans, and audit, harden and respond"
       ],
       [
        "Projects",
@@ -40370,6 +40370,19 @@
      "line": 611
     },
     {
+     "t": "callout",
+     "kind": "tip",
+     "title": "TLS and certificates in depth",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "This section is the practical minimum. [TLS: Encryption in Transit](#tls) walks through the handshake message by message, how to read a cipher suite, forward secrecy and the attacks that shaped the protocol, and [Digital Certificates and PKI](#crypto-pki) takes the certificate and the chain of trust apart and has you build your own certificate authority.",
+       "line": 1
+      }
+     ],
+     "line": 611
+    },
+    {
      "t": "code",
      "lang": "ascii",
      "attrs": {},
@@ -46711,6 +46724,19 @@
     {
      "t": "p",
      "text": "When you log in, the server sends a challenge, your client signs it with the private key, and the server verifies the signature with the public key stored in `~/.ssh/authorized_keys`. The private key is never transmitted, and a recorded login cannot be replayed because each challenge is unique.",
+     "line": 100
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "The cryptography behind keys",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "What a key pair is, why signing a challenge proves you hold the private key, and how a repeated nonce or a weak random number breaks it: [Asymmetric Cryptography](#crypto-asymmetric) and [Digital Signatures](#crypto-signatures). Why host keys are trusted on first use, and how certificates remove that step, is in [Digital Certificates and PKI](#crypto-pki).",
+       "line": 1
+      }
+     ],
      "line": 100
     },
     {
