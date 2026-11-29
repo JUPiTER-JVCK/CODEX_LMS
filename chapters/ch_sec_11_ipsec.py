@@ -158,6 +158,8 @@ blocks = [
       ⟪y:CREATE_CHILD_SA⟫ ──▶ …   ⟪d:later: a rekey, or another Child SA, optionally with a fresh DH (PFS)⟫
       ⟪y:INFORMATIONAL⟫   ──▶ …   ⟪d:liveness checks (DPD), deleting an SA, error notifications⟫
     '''),
+    P('''The same exchange step by step, with what each message carries and what an observer learns:'''),
+    WIDGET('cryptoseq', name='ikev2'),
     UL('**Proposals** are lists of algorithms the initiator will accept, each with an encryption cipher, an integrity algorithm (none for AEAD), a pseudo-random function (PRF) and a Diffie-Hellman group, in order of preference. The responder picks one it also supports, or answers **`NO_PROPOSAL_CHOSEN`**. The lab shows this negotiation.',
        '**Diffie-Hellman groups** are numbered: group 14 (2048-bit MODP), 19 (P-256), 20 (P-384), 21 (P-521), **31 (Curve25519)**. Groups 1, 2 and 5 (768, 1024 and 1536 bits) are broken or marginal (Logjam) and must be off. Prefer 19, 20 or 31, or 14 at the least.',
        '**PFS** (perfect forward secrecy) for Child SAs means running a *new* DH exchange when the data keys are renewed, so compromising one key does not expose the others.',

@@ -33,6 +33,20 @@ blocks = [
         ['**Signature**', 'the server signs the key-exchange parameters', 'the server signs the **entire transcript**'],
         ['**Renegotiation, compression**', 'present (and the source of attacks)', 'removed'],
     ], 'TLS 1.2 and TLS 1.3'),
+    P('''After the handshake, every byte of the application travels in **records**. This is what one record looks like on the wire, and why a packet capture shows only lengths:'''),
+    ASCII('''
+      ⟪b:HTTP request (plaintext)⟫       GET /account HTTP/1.1 ...
+            │   split into fragments of up to 16 KB
+            ▼
+      ⟪c:AEAD seal⟫  key from the handshake · nonce = IV ⊕ sequence number · authenticated header
+
+            ▼
+      ┌──────────────┬──────────────────────────────────────────────────┐
+      │ 17 03 03  len│ ⟪y:ciphertext ‖ 16-byte tag⟫                         │
+      └──────────────┴──────────────────────────────────────────────────┘
+       ⟪d:5-byte header⟫     ⟪d:the real content type is hidden inside; a sniffer sees only a length⟫
+       ⟪d:(always type 17)⟫  ⟪d:the sequence number is not sent: both ends count records⟫
+    '''),
 
     H2('Cipher suites: reading the alphabet soup', 'suites'),
     P('''A **cipher suite** is a name that bundles the algorithms a connection uses. In TLS 1.2 it lists four things in one string; in TLS 1.3 key exchange and authentication are negotiated separately (as *groups* and *signature algorithms*), so the suite shrinks to the cipher and a hash:'''),

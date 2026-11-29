@@ -134,7 +134,7 @@ def ANAT(title, tokens):
     return {'t': 'anatomy', 'title': title, 'tokens': [{'tok': a, 'exp': b} for a, b in tokens], 'line': _ln()}
 
 
-def WIDGET(name, **args):
+def WIDGET(name, /, **args):
     return {'t': 'widget', 'name': name, 'args': args, 'line': _ln()}
 
 

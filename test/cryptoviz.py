@@ -1,5 +1,5 @@
 """Browser tests for the Security part's cryptography, PKI, blockchain and network-security labs
-(src/ws-9-crypto-a.js, src/ws-9-crypto-b.js, and the cipher lab's tab filter in src/ws-2-crypto.js).
+(src/ws-9-crypto-a.js, src/ws-9-crypto-b.js, src/ws-9-crypto-c.js, and the cipher lab's tab filter in src/ws-2-crypto.js).
 
 Each lab is found in its chapter, driven with real clicks and typing, and its numbers are checked against facts that
 can be computed independently (a Caesar shift, a known RSA key, an ESP packet size, the first match of a firewall rule).
@@ -266,7 +266,142 @@ def ikeneg(pg):
     expect('NO_PROPOSAL_CHOSEN' in txt(l) and 'nothing in common' in txt(l), 'ikeneg: lists with nothing in common give NO_PROPOSAL_CHOSEN')
 
 
-CASES = [keylen, entropylab, cryptobench, cipherlab_caesar, classic, xorlab, cipherlab_aes, ecblab, rsalab, sigflow, pkichain, chainlab, merkle, fwlab, tlssuite, espbox, ikeneg]
+def aesstate(pg):
+    l = lab(pg, 'crypto-symmetric', 'aesstate')
+    # the official FIPS 197 Appendix B states for round 1 (plaintext 3243f6a8..., key 2b7e1516...)
+    want = ['193de3bea0f4e22b9ac68d2ae9f84808', 'd42711aee0bf98f1b8b45de51e415230', 'd4bf5d30e0b452aeb84111f11e2798e5',
+            '046681e5e0cb199a48f8d37a2806264c', 'a49c7ff2689f352b6b5bea43026a5049']
+    for i, name in enumerate(['Start of round', 'SubBytes', 'ShiftRows', 'MixColumns', 'AddRoundKey']):
+        l.locator('[data-s="%d"]' % i).click()
+        expect(txt(l.locator('[data-hex]')) == want[i], 'aesstate: round 1, %s matches FIPS 197 (%s)' % (name, want[i][:12]))
+    expect(l.locator('#grid .cx-cell8').count() == 16 and l.locator('#grid .cx-cell8.chg').count() > 0, 'aesstate: a 4x4 grid of 16 bytes, with changed bytes marked')
+    l.locator('#round').fill('10'); l.locator('#round').dispatch_event('input')
+    l.locator('[data-s="4"]').click()
+    expect(txt(l.locator('[data-hex]')) == '3925841d02dc09fbdc118597196a0b32', 'aesstate: after round 10 the state is the published ciphertext')
+    l.locator('[data-s="3"]').click()
+    expect('skipped' in txt(l.locator('#nt')), 'aesstate: round 10 says MixColumns is skipped')
+
+
+def modeviz(pg):
+    l = lab(pg, 'crypto-symmetric', 'modeviz')
+    st = lambda s: l.locator('[data-st="%s"]' % s).count()
+    expect(st('chg') == 3 and st('edit') == 1, 'modeviz: CBC, change P2 -> ciphertext blocks 2, 3 and 4 change (%d)' % st('chg'))
+    chip(l, 'ECB')
+    expect(st('chg') == 1, 'modeviz: ECB, change P2 -> only C2 changes')
+    chip(l, 'CTR')
+    expect(st('chg') == 1, 'modeviz: CTR, change P2 -> only C2 changes')
+    chip(l, 'GCM')
+    expect(st('chg') == 1 and st('tag') == 1 and 'tag' in txt(l.locator('#nt')), 'modeviz: GCM, change P2 -> C2 and the tag change')
+    chip(l, 'Damage a ciphertext block')
+    expect(st('rej') == 4 and 'does not verify' in txt(l.locator('[data-st="tag"]')), 'modeviz: GCM, damaged ciphertext -> all plaintext rejected, tag fails')
+    chip(l, 'CBC')
+    expect(st('garb') == 1 and st('flip') == 1, 'modeviz: CBC, damaged C2 -> P2 is garbage and P3 has the bit flipped')
+    chip(l, 'CTR')
+    expect(st('flip') == 1 and st('garb') == 0, 'modeviz: CTR, damaged C2 -> the same bit flips in P2, nothing else')
+    chip(l, 'ECB')
+    expect(st('garb') == 1 and st('flip') == 0, 'modeviz: ECB, damaged C2 -> only P2 is garbage')
+
+
+def eclab(pg):
+    l = lab(pg, 'crypto-asymmetric', 'eclab')
+    m = l.locator('[data-sum]').first
+    t = txt(m)
+    import re
+    nums = [float(x) for x in re.findall(r'-?\d+\.\d+', t)]
+    x, y = nums[0], nums[1]
+    expect(abs(y * y - (x ** 3 - 3 * x + 1)) < 0.02, 'eclab: P + Q = (%s, %s) lies on the curve y^2 = x^3 - 3x + 1' % (x, y))
+    l.locator('#dbl').check()
+    expect('tangent' in txt(l.locator('#nt')) and l.locator('#qc').is_disabled(), 'eclab: Q = P switches to the tangent rule and disables Q')
+    l.locator('#dbl').uncheck(); l.locator('#pc').select_option('oval')
+    expect('oval' == l.locator('#pc').input_value(), 'eclab: choosing the oval for P keeps the selection')
+    tab(l, 'Finite field (mod 17)')
+    l.locator('#k').fill('1'); l.locator('#k').dispatch_event('input')
+    expect(txt(l.locator('[data-kg]')).startswith('1·G = (5, 1)'), 'eclab: 1·G is the base point (5, 1) (%s)' % txt(l.locator('[data-kg]')))
+    l.locator('#k').fill('2'); l.locator('#k').dispatch_event('input')
+    expect('(6, 3)' in txt(l.locator('[data-kg]')), 'eclab: 2·G = (6, 3) on y^2 = x^3 + 2x + 2 mod 17')
+    l.locator('#k').fill('3'); l.locator('#k').dispatch_event('input')
+    expect('(10, 6)' in txt(l.locator('[data-kg]')), 'eclab: 3·G = (10, 6)')
+    l.locator('#k').fill('19'); l.locator('#k').dispatch_event('input')
+    expect('infinity' in txt(l.locator('[data-kg]')), 'eclab: 19·G is the point at infinity (G has order 19)')
+    l.locator('#a').select_option('3'); l.locator('#b').select_option('7')
+    expect('(6, 3)' in txt(l.locator('[data-shared]')), 'eclab: ECDH with a=3, b=7 gives (3*7)G = 21G = 2G = (6, 3)')
+    expect(l.locator('svg circle.cx-dot').count() == 18, 'eclab: the toy curve has 18 affine points (%d)' % l.locator('svg circle.cx-dot').count())
+
+
+def segmentlab(pg):
+    l = lab(pg, 'netsec', 'segmentlab')
+    reach = lambda: int(l.locator('[data-reach]').get_attribute('data-reach'))
+    expect(reach() == 9 and l.locator('.cx-bad-box').count() == 1, 'segmentlab: on a flat network the web server reaches all 9 other internal hosts, including the database')
+    expect(l.locator('[data-host="att"]').get_attribute('data-state') == 'out', 'segmentlab: the attacker host is shown outside the compromised set')
+    l.locator('[data-host="cam"]').click()
+    expect(reach() == 9, 'segmentlab: flat network: a compromised camera reaches all 9 other internal hosts (%d)' % reach())
+    chip(l, 'Perimeter firewall only')
+    expect(reach() == 9 and l.locator('.cx-bad-box').count() == 1, 'segmentlab: a perimeter firewall alone does not contain a compromised IoT device (%d)' % reach())
+    chip(l, 'Segmented')
+    expect(reach() == 2 and l.locator('[data-host="db"]').get_attribute('data-state') == 'safe', 'segmentlab: segmented: the camera reaches only the TV and printer in its own segment (%d)' % reach())
+    chip(l, 'Segmented + microsegmentation')
+    expect(reach() == 0, 'segmentlab: microsegmentation: the camera reaches nothing (%d)' % reach())
+    l.locator('#from').select_option('web')
+    expect(reach() == 1 and l.locator('.cx-ok-box').count() == 1, 'segmentlab: microsegmentation: the web server reaches only the app server, not the database')
+    l.locator('#lat').check()
+    expect(reach() == 3 and l.locator('.cx-bad-box').count() == 1, 'segmentlab: with lateral movement the chain web -> app -> database and backups is reached (%d)' % reach())
+    l.locator('#lat').uncheck()
+    chip(l, 'Segmented')
+    expect(reach() == 4 and l.locator('[data-host="l1"]').get_attribute('data-state') == 'safe', 'segmentlab: segmented: the web server reaches its DMZ peer and the server zone, but not the user laptops (%d)' % reach())
+
+
+def forklab(pg):
+    import math
+    def nakamoto(q, z):
+        p = 1 - q; lam = z * q / p
+        return 1 - sum(math.exp(-lam) * lam ** k / math.factorial(k) * (1 - (q / p) ** (z - k)) for k in range(z + 1))
+    l = lab(pg, 'blockchain', 'forklab')
+    want = nakamoto(0.30, 6) * 100
+    got = float(txt(l.locator('[data-prob]')).rstrip('%'))
+    expect(abs(got - want) < 0.06, 'forklab: 30%% hash power, 6 confirmations -> %.1f%% (Nakamoto whitepaper formula gives %.1f%%)' % (got, want))
+    l.locator('#z').fill('0'); l.locator('#z').dispatch_event('input')
+    expect(txt(l.locator('[data-prob]')) == '100%', 'forklab: with zero confirmations an attacker always "catches up"')
+    l.locator('#z').fill('12'); l.locator('#z').dispatch_event('input'); l.locator('#q').fill('10'); l.locator('#q').dispatch_event('input')
+    expect('far below' in txt(l.locator('#nt')), 'forklab: 10%% with 12 confirmations is far below any practical risk (%s)' % txt(l.locator('[data-prob]')))
+    l.locator('#q').fill('51'); l.locator('#q').dispatch_event('input')
+    expect(txt(l.locator('[data-prob]')) == '100%' and '51% attack' in txt(l.locator('#nt')), 'forklab: a majority wins eventually: the 51% attack')
+    expect(l.locator('svg path.cx-ln').count() == 6, 'forklab: five reference curves and the selected one')
+
+
+SEQS = [('crypto-hashing', 0, 'login', 7), ('crypto-asymmetric', 0, 'dh', 5), ('crypto-asymmetric', 1, 'mitm', 6), ('crypto-asymmetric', 2, 'hybrid', 5),
+        ('crypto-pki', 0, 'acme', 6), ('crypto-pki', 1, 'stapling', 5), ('ipsec', 0, 'ikev2', 6)]
+
+
+def cryptoseq(pg):
+    for chapter, nth, name, steps in SEQS:
+        l = lab(pg, chapter, 'cryptoseq', nth)
+        expect(l.locator('[data-seq="%s"]' % name).count() == 1 or l.get_attribute('data-w') == 'cryptoseq', 'cryptoseq %s: found in %s' % (name, chapter))
+        expect(('of %d' % steps) in txt(l.locator('.sq-ct')), 'cryptoseq %s: %d steps (%s)' % (name, steps, txt(l.locator('.sq-ct'))))
+        nxt = l.locator('[data-a="next"]')
+        for _ in range(steps - 1):
+            nxt.click()
+        expect(nxt.is_disabled() and l.locator('.sq-verdict').count() == 1, 'cryptoseq %s: the last step shows the verdict' % name)
+        t = l.locator('.sq-note').inner_text()
+        expect('<b>' not in t and '<code>' not in t and '<i>' not in t and '**' not in t, 'cryptoseq %s: notes show formatting, not markup' % name)
+        l.locator('[data-a="reset"]').click()
+        expect('Step 1' in txt(l.locator('.sq-ct')), 'cryptoseq %s: Reset returns to step 1' % name)
+
+
+DIAGRAMS = [('crypto', ['AT REST', 'RSA-2048', '13.3 bits']), ('crypto-classical', ['C  I  P  H  E  R']), ('crypto-hashing', ['ipad']),
+            ('crypto-symmetric', ['L(i)', 'CBC: each block', 'master key (KEK)']), ('crypto-signatures', ['Ed25519']), ('blockchain', ['BIP-39']),
+            ('netsec', ['Detection']), ('tls', ['split into fragments'])]
+
+
+def diagrams(pg):
+    for chapter, needles in DIAGRAMS:
+        pg.goto(BASE + chapter); pg.wait_for_timeout(500)
+        text = ' '.join(pg.locator('#page .cb.ascii').all_inner_texts())
+        for n in needles:
+            expect(n in text, 'diagrams: %s has the figure containing "%s"' % (chapter, n))
+
+
+CASES = [keylen, entropylab, cryptobench, cipherlab_caesar, classic, xorlab, cipherlab_aes, ecblab, rsalab, sigflow, pkichain, chainlab, merkle, fwlab, tlssuite, espbox, ikeneg,
+         aesstate, modeviz, eclab, segmentlab, forklab, cryptoseq, diagrams]
 
 
 def main():

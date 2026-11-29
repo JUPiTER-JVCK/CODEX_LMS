@@ -140,6 +140,8 @@ blocks = [
     '''),
     P('''Try different difficulties in the lab and see the measured hash rate and the time it takes. The economic argument follows from the numbers: to rewrite a block that is *k* blocks deep, an attacker must redo the work of those *k* blocks *and* outpace the honest network, so the more blocks that pile on top (**confirmations**), the more it would cost. If an attacker ever controls more than half of the computing power, they can out-run everyone: a **51% attack**, which has hit smaller proof-of-work chains (Ethereum Classic and Bitcoin Gold both suffered one).'''),
     WIDGET('chainlab', tab='mine'),
+    P('''Why does waiting for confirmations help? Because the attacker has to *outrun* the honest chain from behind. The chart is the probability that an attacker with a given share of the hash power ever catches up, for each number of confirmations. Slide the share toward 50% and watch the lines stop falling.'''),
+    WIDGET('forklab'),
     TABLE(['Consensus', 'How a block is agreed', 'Strengths', 'Weaknesses'], [
         ['**Proof of work** (Bitcoin)', 'the first to find a valid hash wins; the longest valid chain is the truth', 'simple, open to anyone, proven under attack', 'enormous energy use; slow; large miners dominate'],
         ['**Proof of stake** (Ethereum since 2022)', 'validators who locked up (staked) coins are chosen to propose and vote; cheating loses the stake (**slashing**)', 'about 99% less energy; faster finality', 'wealth concentrates; more complex; "nothing at stake" had to be solved'],
@@ -190,6 +192,19 @@ blocks = [
     print("brainwallet 'password123' gives the address:", address_from(weak)[1], " <- bots check these phrases all day")
     '''),
     P('''The private key *is* the money, and the only protection is its entropy and its secrecy. There is no bank, no reset, no refund: lose the key and the coins are gone; leak it and they are taken. That puts the foundations chapter's lessons at the centre. A key made from a guessable phrase (a **brainwallet**) is emptied within seconds by bots; a key from a weak random-number generator has lost real money more than once (Android's `SecureRandom` in 2013; the Profanity vanity-address tool in 2022). Several practices exist for exactly this reason:'''),
+    P('''All of a wallet's keys come from one random number, through two standard steps. This is why the seed phrase is the whole wallet:'''),
+    ASCII('''
+      ⟪y:128-256 bits of entropy⟫ ──▶ ⟪b:12-24 words⟫ (BIP-39) ──▶ ⟪b:512-bit seed⟫ ──▶ ⟪c:master key⟫ (BIP-32)
+                                                                               │
+                           ┌───────────────────────────────────────────────────┤
+                           ▼                              ▼                    ▼
+                     child key #0                   child key #1         child key #2     ⟪d:...⟫
+                           │                              │                    │
+                    public key ──▶ hash ──▶ ⟪g:address 0⟫   ⟪g:address 1⟫           ⟪g:address 2⟫
+
+      ⟪d:The words ARE the wallet: anyone who sees them can regenerate every key.⟫
+      ⟪d:Write them down, keep them offline, and never type them into a website.⟫
+    '''),
     UL('**Seed phrases (BIP-39).** A wallet generates 128 to 256 bits of entropy and encodes it as 12 to 24 words from a list of 2,048, with a checksum. Write the words down: they regenerate *every* key the wallet will ever make, through a tree derivation called an HD wallet (BIP-32). Whoever sees them owns everything, so never type them into a website.',
        '**Hardware wallets** keep the keys in a secure element that signs but never reveals them (the HSM idea from the PKI chapter, in your pocket).',
        '**Multisignature** wallets need *m* of *n* keys to spend (2 of 3, say), so no single stolen key is enough, and one lost key is survivable: dual control, applied to money.',

@@ -201,6 +201,8 @@ blocks = [
       ⟪b:5. renew⟫     before it expires, automatically, with a fresh request (and ideally a fresh key)
     '''),
     P('''Public CAs automate steps 3 to 5 with **ACME** (RFC 8555) through `certbot`, `acme.sh`, Caddy or your cloud's certificate manager, and the clock is accelerating.'''),
+    P('''The whole issuance, as a conversation between your server and the CA:'''),
+    WIDGET('cryptoseq', name='acme'),
     P('''Certificates are getting shorter-lived so that a stolen key or a mistake expires quickly. Under rules adopted by the CA/Browser
     Forum, publicly trusted certificates could be valid for at most 200 days from 15 March 2026; the limit drops to 100 days on 15 March 2027
     and 47 days on 15 March 2029. Let's Encrypt certificates already last 90 days. The practical consequence: renewal must be automatic
@@ -311,6 +313,8 @@ blocks = [
         ['**Short-lived certificates**', 'certificates that live for days or weeks and are simply not renewed; no revocation needed', 'requires fully automatic renewal; the direction the industry is moving'],
     ], 'Revocation mechanisms'),
     P('''The industry is moving away from OCSP. Let's Encrypt stopped adding OCSP URLs to new certificates in May 2025 and turned its responders off in August 2025, relying on CRLs, short lifetimes and pushed lists instead. The practical lesson: **revocation is a backstop, not a plan.** Design for shorter lifetimes and automated renewal, and for the case where a client never learns a certificate was revoked.'''),
+    P('''Stapling is the one revocation mechanism that fixes the privacy and latency problems, and it is easiest to understand as a picture of who talks to whom:'''),
+    WIDGET('cryptoseq', name='stapling'),
 
     H2('When trust fails, and the guardrails', 'transparency'),
     P('''Because any trusted CA can issue a certificate for any name, a single failure has global reach. History is a list of exactly that:'''),

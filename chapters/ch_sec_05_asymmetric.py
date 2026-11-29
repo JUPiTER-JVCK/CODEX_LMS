@@ -217,6 +217,7 @@ blocks = [
     '''),
     P('''Diffie-Hellman does *not* encrypt anything. It produces the same shared secret on two machines that have never met, which then becomes the key for a symmetric cipher. Alice and Bob agree on public numbers (a prime `p` and a base `g`) and each keeps one number secret. The code and lab above show the symmetry: both compute `g^(ab) mod p`.
     The second property to understand is what it does **not** give you: any idea *who* you are talking to.'''),
+    WIDGET('cryptoseq', name='dh'),
     RUN('''
     p, g = 2**127 - 1, 3
     a, b, m = 123456789, 987654321, 55555555                   # Alice's, Bob's and Mallory's secrets
@@ -232,6 +233,8 @@ blocks = [
     print("Alice and Bob share a key:    ", alice_key == bob_key)
     print("Mallory can read and re-encrypt everything in both directions.")
     '''),
+    P('''The same exchange with an attacker on the path, as a picture:'''),
+    WIDGET('cryptoseq', name='mitm'),
     P('''Unauthenticated Diffie-Hellman is defeated by a **man in the middle** who runs two exchanges, one with each side. The cure is to *sign* the exchange, or authenticate it with a certificate, so each side knows whose public value it received. That is exactly what TLS and IKE (IPsec) do. Three more properties are worth knowing:'''),
     UL('**Ephemeral keys give forward secrecy.** If both sides generate a *fresh* DH pair for every session (**DHE** or **ECDHE**) and delete it afterwards, then stealing a server\'s long-term key next year does not let anyone decrypt a session recorded today. TLS 1.3 requires this.',
        '**The group matters.** Classic DH works modulo a prime; 2048-bit is the minimum (RFC 3526 group 14, RFC 7919 `ffdhe2048`), and **Logjam** (2015) showed that 512-bit "export" groups can be broken in minutes and that the widely shared 1024-bit primes were within reach of a state with a large precomputation. Use a group of 2048 bits or larger, or an elliptic curve.',
@@ -241,6 +244,8 @@ blocks = [
     H2('Elliptic-curve cryptography', 'ecc'),
     P('''An **elliptic curve** over a prime field is the set of points `(x, y)` that satisfy `y² = x³ + ax + b (mod p)`, together with a "point at infinity". The remarkable fact is that you can **add** two points on the curve and land on another point on the curve, with the usual rules of arithmetic. Repeated addition gives **scalar multiplication**: `k·G = G + G + … + G` (k times). With the double-and-add method that takes about log₂(k) steps,
     so it is fast even for a 256-bit `k`. The reverse, finding `k` from `G` and `k·G` (the **elliptic-curve discrete logarithm problem**), has no known shortcut, which is the trapdoor. A private key is a random number `k`; the public key is the point `k·G`. Here is a toy curve small enough to list every point:'''),
+    P('''Before the code, see it. The first tab draws the real curve and the geometric rule for adding two points. The second shows the toy curve below, with its 18 points scattered over the grid and *k·G* hopping from point to point.'''),
+    WIDGET('eclab'),
     RUN('''
     p, a = 17, 2                                         # the curve y^2 = x^3 + 2x + 2 over the integers mod 17
     G = (5, 1)                                           # a base point
@@ -326,6 +331,7 @@ blocks = [
             └──▶ ⟪g:encrypt K to the recipient's PUBLIC key⟫ ──▶ ⟪y:wrapped key⟫ ───────┘
                                                                   recipient: ⟪g:PRIVATE key⟫ unwraps K, K decrypts the message
     '''),
+    WIDGET('cryptoseq', name='hybrid'),
     P('''The browser can do the key-agreement variant in a few lines: two parties each generate an ECDH key pair (P-256), exchange *only the public halves*, and each derives the same AES key. Alice encrypts a message for Bob; Bob decrypts it. Nothing secret was sent:'''),
     JSRUN('''
     const enc = new TextEncoder(), dec = new TextDecoder();

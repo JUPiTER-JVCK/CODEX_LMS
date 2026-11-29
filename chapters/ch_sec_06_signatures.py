@@ -94,6 +94,18 @@ blocks = [
         ['**ML-DSA** (FIPS 204)', 'lattices', '1,952 B (65)', '3,309 B', 'optional', 'post-quantum; the successor for general signing'],
         ['**SLH-DSA** (FIPS 205)', 'hash functions', '32 B', '7,856 B and up', 'optional', 'post-quantum; only needs a secure hash, conservative but large and slow'],
     ], 'Signature algorithms compared'),
+    P('''Signature sizes to scale. Elliptic-curve signatures are tiny; the post-quantum ones are tens of times larger, and every certificate chain and handshake carries several of them.'''),
+    ASCII('''
+      Ed25519                    ▍ 64 bytes
+      ECDSA P-256                ▍ 64 bytes
+      RSA-2048                   █▎ 256 bytes
+      ML-DSA-44 (post-quantum)   ████████████▏ 2420 bytes
+      ML-DSA-65                  ████████████████▌ 3309 bytes
+      SLH-DSA-128s               ███████████████████████████████████████▎ 7856 bytes
+
+      ⟪d:one block = 200 bytes.⟫
+      ⟪d:Every TLS handshake and certificate carries signatures: post-quantum sizes are a real cost.⟫
+    '''),
     P('''Two reasons the table matters. **Size**: a certificate chain carries several signatures and several public keys, so replacing 64-byte ECDSA with 3,309-byte ML-DSA adds kilobytes to every TLS handshake. **Speed**: RSA verification is very fast (small `e`) and RSA *signing* is slow; ECDSA and Ed25519 are the other way round for signing but fast enough on both sides; the lab shows the difference on your machine.
     Reading the signing code, you will notice one more thing: the hash is part of the scheme, and its strength limits the signature's. A signature over a hash with collisions (MD5, SHA-1) can be transplanted to a second, malicious document with the same hash.'''),
     P('''Signing is the RSA operation from the previous chapter in reverse: raise the hash to the *private* exponent, and let anyone undo it with the *public* one. Without the padding that real RSA signatures use, anyone can forge a "signature" on a message they did not choose:'''),

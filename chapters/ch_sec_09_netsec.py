@@ -193,6 +193,8 @@ blocks = [
        '**Microsegmentation** applies the same idea per workload, with host firewalls, cloud security groups and Kubernetes network policies, so even servers in one subnet talk only to what they need.',
        '**At home**, the three-network rule is the best return for the effort: trusted devices, a separate guest network, and a separate network for IoT gadgets that you never trust and cannot patch.',
        '**Verify it.** Scan from each segment to each other with Nmap, and compare the result to the policy you meant to write. Misconfigured segmentation is far more common than no segmentation.'),
+    P('''Try it. Pick a policy, take over a host, and see what the attacker can reach. Start with the flat network and click the camera; then try the segmented policies, and finally turn on lateral movement to see how a chain of compromises changes the answer.'''),
+    WIDGET('segmentlab'),
 
     H2('IDS and IPS: watching for the attack', 'ids'),
     P('''Firewalls enforce policy; **intrusion detection systems (IDS)** look for attacks inside the traffic that policy allowed. An **intrusion prevention system (IPS)** is an IDS placed in line, so it can also drop. A **network IDS** (Suricata, Snort, Zeek) watches a mirror of the traffic (a switch **SPAN port** or a network **tap**); a **host IDS** (OSSEC, Wazuh, auditd, file-integrity monitors) watches one machine's logs and files.'''),
@@ -201,6 +203,21 @@ blocks = [
         ['**Anomaly**', 'learns what is normal and flags deviations: traffic volume, a new destination, an odd DNS pattern', 'new and unusual behaviour', 'false positives; needs a good baseline'],
         ['**Metadata and fingerprints**', 'TLS client fingerprints (JA4), certificate details, flow records (NetFlow/IPFIX), DNS names', 'seeing malware in **encrypted** traffic, without decrypting', 'cannot see inside the payload'],
     ], 'How detection works'),
+    P('''Where the sensor sits decides what it can do. A passive IDS watches a copy of the traffic; an inline IPS sits on the path and can drop packets, at the price of being able to block real traffic:'''),
+    ASCII('''
+      ⟪b:Detection (a copy of the traffic)⟫
+
+       internet ──▶ [ firewall ] ──▶ [ core switch ] ──▶ servers
+                                          │
+                                          │  SPAN port / network tap: a COPY
+                                          ▼
+                                   ⟪c:[ IDS sensor ]⟫ ──▶ alerts ──▶ SIEM, on-call person
+
+      ⟪b:Prevention (in line)⟫
+
+       internet ──▶ [ firewall ] ──▶ ⟪r:[ IPS ]⟫ ──▶ [ core switch ] ──▶ servers
+                                      ⟪d:can drop a packet: a false positive blocks real traffic⟫
+    '''),
     P('''A signature is a short rule. This Suricata rule raises an alert when a single source makes five SSH connection attempts to your network in a minute. It is the network version of the `fail2ban` and log-triage exercises you did earlier:'''),
     FILE('local.rules (Suricata)', '''
     alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH brute force: 5 attempts in 60 seconds"; flow:to_server,established; \\

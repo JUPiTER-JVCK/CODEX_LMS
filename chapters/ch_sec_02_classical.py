@@ -76,6 +76,15 @@ blocks = [
     H2('Polyalphabetic ciphers: Vigenère', 'vigenere'),
     P('''If counts betray a one-to-one substitution, use more than one. The **Vigenère cipher** (16th century, long called *le chiffre indéchiffrable*, "the indecipherable cipher") repeats a key word under the message and shifts each letter by the matching
     key letter: with key `CIPHER`, the first letter is shifted by 2 (C), the second by 8 (I), the third by 15 (P), and after six letters the key repeats. The same plaintext letter now becomes *different* ciphertext letters depending on its position, so a single letter-frequency table no longer applies.'''),
+    P('''A worked example. The key `CIPHER` is written under the message and repeated; each plaintext letter is moved forward by the key letter beneath it:'''),
+    ASCII('''
+      ⟪b:plaintext⟫    T  H  E  S  E  C  U  R  I  T  Y        ⟪d:each letter is shifted by the key letter above it⟫
+      ⟪y:key⟫          C  I  P  H  E  R  C  I  P  H  E        ⟪d:C=2, I=8, P=15, H=7, E=4, R=17: the key repeats⟫
+      ⟪g:ciphertext⟫   V  P  T  Z  I  T  W  Z  X  A  C
+
+      ⟪d:the two Es of THE and SECURITY meet different key letters (P and E), so they become T and I:⟫
+      ⟪d:one plaintext letter, several ciphertext letters. That is what flattens the letter counts.⟫
+    '''),
     P('''It stood for about three centuries, and then fell to a simple idea: the key *repeats*. Two methods find the key length, after which the cipher is just several Caesar ciphers interleaved:'''),
     UL('**Kasiski examination** (1863): a repeated word in the plaintext (`the`, `tion`) lines up with the same part of the key every so often, so the *distances between repeats* in the ciphertext are multiples of the key length.',
        '**Index of coincidence** (Friedman, 1920s): the chance that two letters picked at random from a text are equal. English text scores about **0.066**, a perfectly random string about **0.038** (1/26). Split the ciphertext into *L* columns, one for each key letter; the right *L* makes every column a single Caesar-shifted piece of English, so the average index jumps back up to about 0.066.'),

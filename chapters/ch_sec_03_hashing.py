@@ -219,6 +219,8 @@ blocks = [
         ('$c29tZXNhbHRzYWx0MTIz', 'the **salt**, base64: random, unique per user, not secret'),
         ('$nJc3Nl7vQb2aXHq5mO5t0g…', 'the derived **hash** itself, base64. This is the only part an attacker has to guess against'),
     ]),
+    P('''Here is the whole life of a password, from sign-up to login. Step through it, and notice that the password itself is never written down: only the salted, slow hash is.'''),
+    WIDGET('cryptoseq', name='login'),
     P('''Two more habits matter as much as the algorithm. **Length beats complexity**: a long passphrase has more entropy than `P@ssw0rd!`, and the policy should allow at least 64 characters and block passwords found in breaches. A common way to check is the Have I Been Pwned *k-anonymity* API: send only the **first five hex characters of the password's SHA-1**,
     receive every leaked hash that starts that way, and compare the rest locally. The service never sees the password, or even its full hash. (SHA-1 is acceptable here because the goal is an index into a list, not security against collisions.)'''),
 
@@ -255,6 +257,18 @@ blocks = [
     H3('HMAC, built by hand', 'hmac-inside'),
     P('''HMAC is defined for any hash, with a block size *B* (64 bytes for SHA-256): `HMAC(K, m) = H((K′ ⊕ opad) ‖ H((K′ ⊕ ipad) ‖ m))`, where `K′` is the key padded with zeros to *B* bytes (or hashed first if it is longer) and `ipad`, `opad` are the bytes `0x36` and `0x5c` repeated. The nesting is the point:
     the outer hash covers the inner digest, so a length-extension attack has no exposed state to continue from. It fits in six lines, and matches the library:'''),
+    ASCII('''
+      message ────────────────────┐
+      K′ ⊕ ipad ────────────┐     │
+                            ▼     ▼
+                      ⟪c:H( K′⊕ipad ‖ message )⟫ ──▶ inner digest ──┐
+      K′ ⊕ opad ────────────────────────────────────────┐       │
+                                                        ▼       ▼
+                                                  ⟪c:H( K′⊕opad ‖ inner digest )⟫ ──▶ ⟪g:HMAC tag⟫
+
+      ⟪d:K′ is the key padded with zeros to the hash's block size.⟫
+      ⟪d:The nesting hides the inner state, so length extension has nothing to continue from.⟫
+    '''),
     RUN('''
     import hashlib, hmac
 

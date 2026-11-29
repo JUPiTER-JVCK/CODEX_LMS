@@ -155,6 +155,20 @@ blocks = [
         ['192 bits', 'AES-192', 'RSA-7680', 'P-384', 'SHA-384', 'high-assurance and government use'],
         ['256 bits', 'AES-256', 'RSA-15360', 'P-521', 'SHA-512', 'long-lived secrets; margin against quantum search'],
     ], 'Key sizes that give the same strength'),
+    P('''The same table as a picture. Elliptic-curve keys grow slowly as the strength rises; RSA keys grow so fast that the 256-bit row would need a 15,360-bit modulus.'''),
+    ASCII('''
+      112-bit strength   ECC-224   ▉ 224 bits
+                         RSA-2048  ████████ 2048 bits
+      128-bit strength   ECC-256   █ 256 bits
+                         RSA-3072  ████████████ 3072 bits
+      192-bit strength   ECC-384   █▌ 384 bits
+                         RSA-7680  ██████████████████████████████ 7680 bits
+      256-bit strength   ECC-521   ██ 521 bits
+                         RSA-15360 ████████████████████████████████████████████████████████████ 15360 bits
+
+      ⟪d:one block = 256 bits of key.⟫
+      ⟪d:For equal strength, RSA needs a modulus up to 30 times longer than an elliptic-curve key.⟫
+    '''),
     P('''Two different reasons make elliptic-curve keys shorter. The best attack on RSA and classic Diffie-Hellman is sub-exponential, so the numbers must be huge. The best attack on an elliptic
     curve (Pollard's rho) is fully exponential, so a 256-bit curve gives 128 bits of strength. The result: a 256-bit ECC key and a 3072-bit RSA key are meant to be equally hard to break, and the ECC key is 12 times shorter and much faster to use.'''),
     CALLOUT('gotcha', 'Length is only half the story', '''A key length is an upper bound. A 256-bit key chosen from a predictable source is only as strong as the source: a "256-bit" key derived from a four-digit PIN has under 14 bits of
@@ -202,6 +216,19 @@ blocks = [
     P('''Read the first block carefully. `abcdefghijkl` scores exactly the same Shannon entropy as `9fA3kQ7xLm2Z`, yet one of them is the start of the alphabet and the other might be a real random key. And
     `correcthorsebatterystaple` scores 84 "bits" as a string, while four words picked at random from a list of 7,776 have **51.7**: the strength comes from the picking, not from the 25 characters. The lab
     measures a string the way a *tool* would, and then lets you see what a *predictable* generator does to the same numbers.'''),
+    P('''Here are the bits of entropy of some common secrets, drawn to scale. Notice how a short random secret can beat a long human-chosen one, and how far a real key is above both.'''),
+    ASCII('''
+      4-digit PIN, random              █▋ 13.3 bits
+      8 random printable characters    ██████▌ 52.4 bits
+      4 random diceware words          ██████▌ 51.7 bits
+      12 random lowercase letters      ███████ 56.4 bits
+      "Tr0ub4dor&3" (a known pattern)  ███▌ 28 bits
+      16 random bytes (an API token)   ████████████████ 128 bits
+      AES-256 key                      ████████████████████████████████ 256 bits
+
+      ⟪d:one block = 8 bits of entropy.⟫
+      ⟪d:A long-looking password with a pattern can be weaker than a short random one.⟫
+    '''),
     WIDGET('entropylab'),
     H3('Sources of randomness: TRNG, PRNG and CSPRNG', 'rng'),
     TABLE(['Kind', 'How it works', 'Predictable?', 'Use for'], [
@@ -370,6 +397,16 @@ blocks = [
         ['**In transit**', 'data on the move: TLS, SSH, IPsec, WireGuard, Wi-Fi encryption', 'anyone on the path', 'an endpoint that is compromised or malicious'],
         ['**In use**', 'data while it is processed: hardware enclaves and confidential computing; **homomorphic encryption** computes on ciphertext but is still slow and niche', 'a hostile host or cloud operator', 'bugs in the enclave; side channels'],
     ], 'Levels of encryption'),
+    P('''Follow one piece of data from your laptop to a database and back. Each hop is protected by something different, and each protection ends where the next begins: a stolen laptop, a café network, a compromised server process and a leaked backup are four different attackers.'''),
+    ASCII('''
+          ⟪g:AT REST⟫                  ⟪y:IN TRANSIT⟫                 ⟪r:IN USE⟫                    ⟪g:AT REST⟫
+      ┌───────────────┐  Wi-Fi, TLS  ┌──────────────┐    TLS     ┌────────────────┐   SQL    ┌─────────────────┐
+      │ laptop disk   │ ════════════▶│ the path     │═══════════▶│ server memory  │═════════▶│ database, backup│
+      │ ⟪b:FileVault⟫     │              │ café, ISP    │            │ keys and data  │          │ ⟪b:TDE, field keys⟫ │
+      └───────────────┘              └──────────────┘            └────────────────┘          └─────────────────┘
+       ⟪d:stolen, powered-off⟫         ⟪d:anyone on the⟫               ⟪d:enclaves, or not⟫            ⟪d:stolen copies of⟫
+       ⟪d:laptops⟫                     ⟪d:path⟫                        ⟪d:at all⟫                      ⟪d:the files⟫
+    '''),
     H3('Hiding is not protecting: obfuscation, steganography, tokenization and masking', 'obfuscation'),
     P('''Several techniques *look* like encryption and are not. They have real uses, but the guarantee is different and weaker:'''),
     TABLE(['Technique', 'What it does', 'Real use', 'The catch'], [

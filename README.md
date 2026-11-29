@@ -9,7 +9,7 @@ with automatic checks, quizzes and projects.
 
 - 86 chapters in 12 parts, 886 command cards, 396 exercises
 - An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below)
-- A **Security** part of eleven chapters in five sections (Cryptography, Encryption, Trust and PKI, Blockchain, Network Security), with fifteen interactive labs placed inside the sections that teach them (see *The Security part* below)
+- A **Security** part of eleven chapters in five sections (Cryptography, Encryption, Trust and PKI, Blockchain, Network Security), with twenty interactive labs, seven step-through message sequences and a dozen diagrams placed inside the sections that teach them (see *The Security part* below)
 - A **Learn to Code** part right after Foundations, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
 - A Cookies, Tracking and Privacy chapter in the Web part (what a cookie is, `Set-Cookie` attributes, sessions and their attacks, third-party cookies, fingerprinting, profiles and prediction, browser defences, cookie forensics), with nine interactive labs whose rules are checked against a real Chromium
 - A VPNs and Tunnels chapter in the Networking part (WireGuard, IPsec/IKEv2, OpenVPN, MTU, leaks) and an Nmap chapter in the Projects part (scan types, host discovery, version and OS detection, NSE, ndiff, the defender's view), each with interactive diagrams
@@ -161,7 +161,7 @@ The chapter id `crypto` and the ids of every exercise and checkpoint that alread
 
 The VPNs and Tunnels chapter stays in the Networking part (it compares IPsec with WireGuard and OpenVPN) and points at the IPsec chapter; Wireshark and Nmap (Projects) are the tools that show what these controls look like on the wire, and the chapters link to them.
 
-Fifteen labs sit inside the sections they teach, in `src/ws-9-crypto-a.js` and `src/ws-9-crypto-b.js` (styles in `src/crypto.add.css`). Most use your browser's real Web Crypto, so the numbers are measured, not drawn.
+Twenty labs sit inside the sections they teach, in `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js` and `src/ws-9-crypto-c.js` (styles in `src/crypto.add.css`). The first fifteen use your browser's real Web Crypto, so the numbers are measured, not drawn; the last five are visual models whose arithmetic is checked against published values.
 
 | Lab | Where you find it | What it shows |
 |---|---|---|
@@ -171,17 +171,24 @@ Fifteen labs sit inside the sections they teach, in `src/ws-9-crypto-a.js` and `
 | Cipher lab (Caesar tab) | Classical ciphers | crack a Caesar cipher by letter counts |
 | Classical cipher workbench | Classical ciphers | solve a substitution by hand with letter counts; find a Vigenère key length with the index of coincidence; a rail fence |
 | XOR lab | Classical ciphers | XOR at the bit level; two messages under one key, and the crib that reveals both |
+| One AES round, byte by byte | Symmetric, AES | the 4 × 4 state through SubBytes, ShiftRows, MixColumns and AddRoundKey, for any of the ten rounds; the states are the FIPS 197 Appendix B values and round 10 ends on the published ciphertext |
+| What does one changed block touch? | Symmetric, modes | ECB, CBC, CTR and GCM side by side: change a plaintext block and see which ciphertext blocks change, or damage a ciphertext block and see garbage, a flipped bit, or a refusal |
 | ECB picture | Symmetric, modes | a 64 × 64 picture encrypted with real AES in ECB, CBC and CTR; the outline survives ECB |
 | Cipher lab (AES-GCM tab) | Symmetric, AEAD | encrypt, flip one bit, watch decryption refuse |
 | RSA lab | Asymmetric, RSA | a toy key, encryption, and the attacker factoring *n* with the time it would take at real sizes |
+| Elliptic curves: adding points | Asymmetric, elliptic curves | the chord-and-tangent rule on the real curve, then the same curve modulo 17 with *k·G* hopping across the grid and a worked ECDH |
 | Sign and verify | Signatures | Ed25519, ECDSA P-256 and RSA-PSS: key and signature sizes, timing, tampering, wrong key |
 | Is this chain valid? | PKI, validation | eight scenarios (missing intermediate, expired, wrong name, self-signed, untrusted root, revoked, not a CA), step by step, with the curl and browser errors |
 | Hash chain and proof of work | Blockchain | edit a block and watch the links break; mine to repair; difficulty against hashes |
 | Merkle tree | Blockchain | edit a leaf, select one, see its inclusion proof |
+| Can an attacker rewrite the last payment? | Blockchain, attacks | the probability that a minority of the hash power ever catches up, by confirmations (Nakamoto's formula, checked against the whitepaper's table) |
+| Blast radius | Network Security Fundamentals, segmentation | pick a policy (flat, perimeter only, segmented, microsegmented) and a compromised host, and see which of eleven hosts it reaches, with and without lateral movement |
 | Firewall rules | Network Security Fundamentals | first match wins; reorder rules; stateless against stateful |
 | Decode a TLS cipher suite | TLS | key exchange, authentication, cipher, mode, hash, forward secrecy and a verdict |
 | An ESP packet, to scale | IPsec | tunnel and transport mode, ciphers, padding, NAT-T and whether it fits the MTU |
 | IKEv2 proposal negotiation | IPsec | which proposal is chosen, `NO_PROPOSAL_CHOSEN`, and weak algorithms refused |
+
+Seven **message sequences**, which you step through with Next or by clicking a row, show the exchanges that are hard to hold in your head: password storage and login, Diffie-Hellman, the same exchange under a man in the middle, hybrid encryption, ACME certificate issuance, OCSP stapling and the IKEv2 exchange. Twelve **diagrams** in the book's text style (the data lifecycle, key sizes and entropy drawn to scale, a worked Vigenère, HMAC, a Feistel round, CBC and CTR data flow, envelope encryption, signature sizes, wallet key derivation, IDS and IPS placement, a TLS record) are checked for alignment by `tools/lint_ascii.py`.
 
 The Python and JavaScript in the chapters is real and tested: a pure-Python AES-128 is checked against the FIPS 197 vectors, HKDF against RFC 5869, secp256k1 against the published coordinates of 2G, and the blockchain,
 Merkle and ESP-size code against independent calculations. `test/cryptoviz.py` drives every lab, `test/blocks.py` runs every code block and exercise in a real browser, and `tools/lint_ascii.py` checks the diagrams.
@@ -261,7 +268,7 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `data/book.json` | chapters 00-37 and 44-46 plus reference pages, as parsed JSON |
 | `chapters/ch_*.py` | chapters 38-41 (Servers, APIs & Cloud), Encryption (Security) and Wireshark, Nmap and Defending (Projects), written with the helpers in `chapters/lib.py` |
 | `chapters/ch_sec_01..11_*.py` | the eleven Security chapters (`41.01-foundations.gm` to `42.03-ipsec.gm`, in the sections Cryptography, Encryption, Trust and PKI, Blockchain and Network Security) |
-| `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js`, `src/crypto.add.css` | the fifteen Security labs and their styles |
+| `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js`, `src/ws-9-crypto-c.js`, `src/crypto.add.css` | the Security labs, visual models and message sequences, and their styles |
 | `test/cryptoviz.py` | every Security lab driven by clicks, in both themes and at phone width |
 | `data/outcache.json` | real outputs of every runnable block in chapters 38-43 |
 | `src/engine.js` | page engine: rendering, navigation, search, progress, runners, earlier widgets |

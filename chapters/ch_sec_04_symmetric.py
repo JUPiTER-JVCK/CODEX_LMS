@@ -35,6 +35,19 @@ blocks = [
     ], 'The two families'),
     P('''Most block ciphers repeat a simple **round** many times. DES and many of its relatives use a **Feistel network**: split the block into a left and right half, and in each round replace the left with `left ⊕ F(right, round_key)` and swap. The remarkable property is that `F` does not have to be reversible: undoing the cipher is the same procedure with the round keys in
     reverse order. Here is a toy Feistel cipher with a hash as the round function, enough to see the shape of DES (a real one has 16 rounds and a hand-designed `F`):'''),
+    ASCII('''
+             ⟪b:L(i)⟫                     ⟪b:R(i)⟫
+              │                        │
+              │             ┌──────────┤
+              │             ▼          │
+              │       ⟪c:F( R(i), K(i) )⟫  │    ⟪d:F can be any function:⟫
+              ▼             │          │    ⟪d:it never has to be inverted⟫
+             (⊕) ◀──────────┘          │
+              │                        │
+              └────────────┐   ┌───────┘        ⟪d:swap the halves⟫
+                           ▼   ▼
+              L(i+1) = R(i)    R(i+1) = L(i) ⊕ F( R(i), K(i) )
+    '''),
     RUN('''
     import hashlib
 
@@ -71,6 +84,8 @@ blocks = [
       ⟪d:round 0 is only AddRoundKey, rounds 1 to 9 do all four steps, and the last round (10) leaves out MixColumns.⟫
       ⟪d:Two rounds are enough for every output byte to depend on every input byte.⟫
     '''),
+    P('''Now watch it happen to real bytes. This is the official FIPS 197 test vector: the plaintext `3243f6a8…`, key `2b7e1516…`. Step through the four operations of a round and watch which bytes change; pick any of the ten rounds, and the last one ends on the published ciphertext.'''),
+    WIDGET('aesstate'),
     P('''The round keys come from a **key schedule** that stretches the 16-byte key into eleven 16-byte round keys. The whole algorithm is under 50 lines of Python, short enough to read. This version builds the S-box instead of pasting a table, and checks itself against the official test vectors from FIPS 197 (it is for learning: it is slow, and table-driven code like this leaks through
     cache timing, which is why real AES uses hardware instructions):'''),
     RUN('''
@@ -145,6 +160,30 @@ blocks = [
         ['**CCM**', 'CTR plus CBC-MAC', 'a unique nonce', 'no', '**yes** (AEAD)', 'Wi-Fi (WPA2 CCMP), Bluetooth LE, IoT'],
         ['**XTS**', 'a tweakable mode where the block position is the tweak', 'the sector number', 'no', 'no (length-preserving)', 'disk encryption: FileVault, BitLocker, LUKS'],
     ], 'Modes of operation'),
+    P('''The difference between the modes is easiest to see as a question: *if one block changes, what else changes?* Try each mode, then switch to the decrypt side and damage a ciphertext block.'''),
+    WIDGET('modeviz'),
+    P('''The two chaining modes as data-flow pictures. In CBC each block depends on the one before it; in CTR the blocks are independent and the cipher only makes a keystream:'''),
+    ASCII('''
+      ⟪b:CBC⟫: each block is mixed with the previous ciphertext block before it is encrypted
+
+              P1                P2                P3
+                │                 │                 │
+        IV ───▶(⊕)       ┌──────▶(⊕)       ┌──────▶(⊕)
+                │        │        │        │        │
+           ⟪c:[  E(K)  ]⟫    │   ⟪c:[  E(K)  ]⟫    │   ⟪c:[  E(K)  ]⟫
+                │        │        │        │        │
+                ├────────┘        ├────────┘        │
+                ▼                 ▼                 ▼
+               C1                C2                C3
+
+      ⟪b:CTR⟫: the cipher makes a keystream from a counter, and the data is only XORed in
+
+       nonce ‖ 1             nonce ‖ 2             nonce ‖ 3
+           │                     │                     │
+      ⟪c:[  E(K)  ]⟫            ⟪c:[  E(K)  ]⟫            ⟪c:[  E(K)  ]⟫
+           │                     │                     │
+      P1 ─(⊕)──▶ C1         P2 ─(⊕)──▶ C2         P3 ─(⊕)──▶ C3
+    '''),
     P('''ECB is worth seeing once. Identical blocks of plaintext produce identical blocks of ciphertext, so the *structure* of the data survives: encrypt a picture and its outline is still plainly visible. The lab below encrypts a small picture with real AES in your browser, three ways. Look at ECB, then at CBC and CTR:'''),
     WIDGET('ecblab'),
     P('''The same thing in numbers. This runs real AES through the browser's Web Crypto API (which has no ECB, so each 16-byte block is encrypted separately with a zero IV, which is exactly ECB). The first three blocks of the message are identical:'''),
@@ -370,6 +409,16 @@ blocks = [
     '''),
     P('''Use one key for one purpose. Reusing the same key for encryption and for a MAC, for two directions, or for two different systems opens attacks that no single use would. And encrypt with a **key hierarchy**: a master or "key-encryption" key (kept in hardware or a KMS) wraps many "data" keys, so you can rotate or revoke by re-wrapping a small key and not by re-encrypting terabytes. This is
     **envelope encryption**, and every cloud storage service works this way.'''),
+    ASCII('''
+      ⟪y:master key (KEK)⟫  in an HSM, a cloud KMS or the Secure Enclave: it only wraps and unwraps
+            │
+            ├──▶ ⟪b:data key 1⟫ ── stored wrapped, next to the data ──▶ AES-GCM ──▶ file A
+            ├──▶ ⟪b:data key 2⟫ ── stored wrapped, next to the data ──▶ AES-GCM ──▶ file B
+            └──▶ ⟪b:data key 3⟫ ── stored wrapped, next to the data ──▶ AES-GCM ──▶ database pages
+
+      ⟪d:Rotate the master key: re-wrap three small keys, not terabytes of data.⟫
+      ⟪d:Revoke access: disable the master key, and every data key becomes useless.⟫
+    '''),
 
     H2('What symmetric encryption costs', 'overhead'),
     TABLE(['Choice', 'Bytes added per message', 'Speed and hardware', 'Remarks'], [
