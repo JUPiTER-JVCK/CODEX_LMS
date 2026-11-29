@@ -134,7 +134,7 @@ def ANAT(title, tokens):
     return {'t': 'anatomy', 'title': title, 'tokens': [{'tok': a, 'exp': b} for a, b in tokens], 'line': _ln()}
 
 
-def WIDGET(name, **args):
+def WIDGET(name, /, **args):
     return {'t': 'widget', 'name': name, 'args': args, 'line': _ln()}
 
 
@@ -280,6 +280,9 @@ def BITGRID(id, title, goal, grid, win, py, js, sol_py, sol_js, hint='', tools=N
     return {'t': 'widget', 'name': 'bitgrid', 'args': a, 'line': _ln()}
 
 
-def chapter(id, title, sub, after, time, goals, blocks, terms, level='intermediate', part='srv', file=None):
-    return {'id': id, 'title': title, 'sub': sub, 'part': part, 'num': '', 'time': time, 'level': level, 'goals': goals,
+def chapter(id, title, sub, after, time, goals, blocks, terms, level='intermediate', part='srv', file=None, section=None):
+    c = {'id': id, 'title': title, 'sub': sub, 'part': part, 'num': '', 'time': time, 'level': level, 'goals': goals,
             'file': file or (id + '.gm'), 'blocks': blocks, 'terms': [{'term': a, 'def': b, 'line': _ln()} for a, b in terms], 'after': after}
+    if section:
+        c['section'] = section   # sub-heading inside the part's sidebar list
+    return c

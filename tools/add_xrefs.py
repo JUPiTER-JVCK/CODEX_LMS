@@ -25,6 +25,13 @@ XREFS = [
      'The cookie columns you see here (Domain, Path, Expires, HttpOnly, Secure, SameSite) are explained in [Cookies, Tracking and Privacy](#cookies), '
      'which starts with a lab that follows one login cookie through your own browser.'),
     # Learn to Code part: the older chapters that go deeper point back at the gentle version
+    # Security part: the older networking chapters point at the chapters that go deeper into the cryptography
+    ('http', '**TLS** (Transport Layer Security) wraps a TCP connection', 'tip', 'TLS and certificates in depth',
+     'This section is the practical minimum. [TLS: Encryption in Transit](#tls) walks through the handshake message by message, how to read a cipher suite, forward secrecy and the attacks that shaped the protocol, '
+     'and [Digital Certificates and PKI](#crypto-pki) takes the certificate and the chain of trust apart and has you build your own certificate authority.'),
+    ('ssh', 'When you log in, the server sends a challenge, your client signs it with the private key', 'tip', 'The cryptography behind keys',
+     'What a key pair is, why signing a challenge proves you hold the private key, and how a repeated nonce or a weak random number breaks it: [Asymmetric Cryptography](#crypto-asymmetric) and [Digital Signatures](#crypto-signatures). '
+     'Why host keys are trusted on first use, and how certificates remove that step, is in [Digital Certificates and PKI](#crypto-pki).'),
     ('welcome', 'You do not need prior experience with the shell or with Python.', 'tip', 'New to programming?',
      'If you have never written code, the **Learn to Code** part comes right after the shell chapters, once you can drive the Mac from the command line. [Meet Bit](#code-hello) starts with what a program is and takes you, in ten short chapters, to a small project, '
      'with Python and JavaScript side by side and a robot you can watch. Do it before the networking and Python parts, or skip it if you already code.'),

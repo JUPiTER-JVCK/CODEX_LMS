@@ -189,6 +189,7 @@ blocks = [
     P('''Plain HTTP, FTP, Telnet, POP3 and IMAP without TLS send usernames and passwords as readable text, and anyone on the path can read
     them: the café Wi-Fi, a compromised router, a misconfigured mirror port. Open the **Cleartext login** tab. A search for the word
     `pass` anywhere in the frame finds both the login form (which contains the field *name*) and the POST that carries the *value*:'''),
+    CALLOUT('why', 'Clear text, plaintext and ciphertext', '''"Clear text" is data nobody protected, which is what you are looking at here. It is not the same as the *plaintext* of an encryption: see [Plaintext, ciphertext and clear text](#crypto/terms), and the [Encryption](#crypto-symmetric) chapters for what the fix looks like on the wire.'''),
     TERM('''
     $ tshark -r lab-login.pcap -Y 'frame contains "pass"'
         8   0.071400 198.51.100.30 → 192.168.1.23 HTTP 240 HTTP/1.1 200 OK  (text/html)
@@ -420,6 +421,7 @@ blocks = [
     What is still visible: IP addresses and ports, timing and sizes, and from the ClientHello the **server name** (SNI) and the **ALPN**
     protocol list, unless the site uses Encrypted Client Hello. The pattern of a ClientHello (versions, ciphers, extensions) also
     fingerprints the client software; defenders use fingerprints such as **JA4** to spot malware that claims to be a browser.'''),
+    CALLOUT('tip', 'TLS in depth', '''What you are looking at in a ClientHello and ServerHello is explained in [TLS: Encryption in Transit](#tls): how to read a cipher suite, what the handshake hides and what it does not, and why a recorded session stays private even if the server key leaks later (forward secrecy).'''),
     TERM('''
     $ tshark -r lab-browse.pcap -Y "tls.handshake.type == 1" -T fields -e ip.dst -e tls.handshake.extensions_server_name -e tls.handshake.extensions_alpn_str
     203.0.113.10	app.lab.example	h2,http/1.1
