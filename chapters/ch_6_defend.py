@@ -63,6 +63,7 @@ blocks = [
     H2('What macOS already does for you', 'macos'),
     P('''A current Mac ships with layered protections. Most are on by default; your job is to keep them on, understand what each one stops,
     and check them from Terminal rather than trusting a settings screen you have not opened in a year.'''),
+    CALLOUT('tip', 'How the encryption and the signing work', '''FileVault is AES-XTS, and Gatekeeper and notarization are digital signatures checked against a certificate chain. [Encrypting data on your Mac](#crypto-symmetric/mac) and [Where signatures protect you on a Mac](#crypto-signatures/real-world) explain what each is doing and what it does not protect against.'''),
     TABLE(['Protection', 'Stops', 'Check from Terminal', 'Healthy answer'], [
         ['**FileVault**', 'reading the disk of a lost or stolen Mac', '`fdesetup status`', '`FileVault is On.`'],
         ['**System Integrity Protection**', 'even root modifying system files and Apple processes', '`csrutil status`', '`System Integrity Protection status: enabled.`'],

@@ -18,7 +18,14 @@
   W.cipherlab = function (args) {
     var r = wg('Cipher lab', 'Three experiments, from broken to modern. <b>Caesar</b>: break a classical cipher with letter counts. <b>Avalanche</b>: change one bit and watch a hash change completely. <b>AES-GCM</b>: real authenticated encryption from your browser\'s Web Crypto API.');
     var b = addBody(r, '<div class="ac-tabs cl-tabs" role="tablist"><button role="tab" data-t="caesar">Caesar</button><button role="tab" data-t="aval">Avalanche</button><button role="tab" data-t="aes">AES-GCM</button></div><div id="pane"></div>');
-    var tab = (args && args.tab) || 'caesar', pane = $('#pane', b);
+    var only = args && args.tabs && args.tabs.length ? args.tabs : null;
+    if (only) {   // show just some of the experiments: the chapters use this to put each one in the section that teaches it
+      $$('.cl-tabs button', b).forEach(function (x) { if (only.indexOf(x.getAttribute('data-t')) < 0) x.style.display = 'none'; });
+      if (only.length === 1) $('.cl-tabs', b).style.display = 'none';
+      var SUBS = { caesar: 'Break a classical cipher with letter counts. Slide the shift yourself, or let the program try all 26 keys and keep the one whose letter frequencies look most like English.', aes: 'Real authenticated encryption from your browser\'s Web Crypto API. Encrypt with a password, change one bit of the result, and watch decryption refuse to return anything.' };
+      if (only.length === 1 && SUBS[only[0]]) $('.sub', r).innerHTML = SUBS[only[0]];
+    }
+    var tab = (args && args.tab) || (only ? only[0] : 'caesar'), pane = $('#pane', b);
     var PLAIN = 'Never send passwords across a network in plain text, because anyone who can see the path can read every byte of an unencrypted session.';
     var st = { ct: caesar(PLAIN, 7), k: 0, a: 'hello', bb: 'iello', pw: 'correct horse battery staple', msg: 'Meet at the NAS at 21:00', blob: '' };
     function caesarPane() {

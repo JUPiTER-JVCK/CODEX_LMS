@@ -9236,25 +9236,139 @@
   {
    "id": "crypto",
    "num": 53,
-   "title": "Encryption: Hashes, Keys, Signatures and TLS",
-   "sub": "Break a classical cipher, use hashes, MACs, AES-GCM and signatures correctly, build your own certificate authority and read a TLS 1.3 handshake",
+   "title": "Cryptography Foundations: Plaintext, Ciphertext, Keys and Entropy",
+   "sub": "What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable \"random\" numbers break everything, and what cryptography costs",
    "part": "sec",
-   "time": 120,
+   "section": "Cryptography",
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
-     "id": "vocab",
-     "text": "Four tools that are often confused",
+     "id": "goals",
+     "text": "What cryptography is for",
      "level": 2
     },
     {
-     "id": "classical",
-     "text": "Why classical ciphers fail",
+     "id": "terms",
+     "text": "Plaintext, ciphertext and clear text",
+     "level": 2
+    },
+    {
+     "id": "anatomy",
+     "text": "Anatomy of a cipher, and what an attacker does",
+     "level": 2
+    },
+    {
+     "id": "keylength",
+     "text": "Key length, key size and security strength",
+     "level": 2
+    },
+    {
+     "id": "entropy",
+     "text": "Entropy: where unpredictability comes from",
+     "level": 2
+    },
+    {
+     "id": "overhead",
+     "text": "The cost of cryptography: overhead and limits",
+     "level": 2
+    },
+    {
+     "id": "where",
+     "text": "Where cryptography is applied: at rest, in transit and in use",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "crypto-ex-classify-the-text",
+    "crypto-ex-entropy-bits",
+    "crypto-ex-predict-the-lcg",
+    "crypto-ex-constraints",
+    "crypto-ch-foundations-checkpoint"
+   ]
+  },
+  {
+   "id": "crypto-classical",
+   "num": 54,
+   "title": "Classical Ciphers: Substitution, Transposition and XOR",
+   "sub": "Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication",
+   "part": "sec",
+   "section": "Cryptography",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "moves",
+     "text": "Two moves: substitute and rearrange",
+     "level": 2
+    },
+    {
+     "id": "caesar",
+     "text": "Substitution: the Caesar cipher and its relatives",
+     "level": 2
+    },
+    {
+     "id": "mono",
+     "text": "General substitution and frequency analysis",
+     "level": 2
+    },
+    {
+     "id": "vigenere",
+     "text": "Polyalphabetic ciphers: Vigenère",
+     "level": 2
+    },
+    {
+     "id": "transposition",
+     "text": "Transposition: rearranging instead of replacing",
+     "level": 2
+    },
+    {
+     "id": "xor",
+     "text": "XOR: the operation under every modern cipher",
+     "level": 2
+    },
+    {
+     "id": "summary",
+     "text": "What the classical ciphers teach",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "crypto-ex-vigenere-key-length",
+    "crypto-ex-xor-known-plaintext",
+    "crypto-ex-flip-the-amount",
+    "crypto-ch-classical-checkpoint",
+    "crypto-pr-cipher-breaker#0",
+    "crypto-pr-cipher-breaker#1",
+    "crypto-pr-cipher-breaker#2",
+    "crypto-pr-cipher-breaker#3"
+   ]
+  },
+  {
+   "id": "crypto-hashing",
+   "num": 55,
+   "title": "Hashing, MACs and Password Storage",
+   "sub": "What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder",
+   "part": "sec",
+   "section": "Cryptography",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "properties",
+     "text": "What a hash function must do",
      "level": 2
     },
     {
      "id": "hashes",
      "text": "Hashes: fingerprints for data",
+     "level": 2
+    },
+    {
+     "id": "uses",
+     "text": "What hashes are used for",
      "level": 2
     },
     {
@@ -9266,20 +9380,257 @@
      "id": "macs",
      "text": "MACs: integrity with a shared key",
      "level": 2
-    },
+    }
+   ],
+   "cards": [
     {
-     "id": "aes",
-     "text": "Symmetric encryption: AES-GCM",
+     "id": "cmd-openssl-dgst",
+     "name": "openssl dgst",
+     "sum": "Hash a file or standard input with a chosen algorithm, or compute an HMAC.",
+     "cat": "sec-crypto"
+    }
+   ],
+   "items": [
+    "crypto-ex-sha256-in-the-browser",
+    "crypto-ex-verify-manifest",
+    "crypto-ex-webhook-signature",
+    "crypto-ch-hashing-checkpoint"
+   ]
+  },
+  {
+   "id": "crypto-symmetric",
+   "num": 56,
+   "title": "Symmetric Encryption: Block Ciphers, Stream Ciphers and AES",
+   "sub": "DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs",
+   "part": "sec",
+   "section": "Encryption",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "algorithms",
+     "text": "The symmetric algorithms",
      "level": 2
     },
     {
-     "id": "pubkey",
-     "text": "Public-key cryptography: key exchange and signatures",
+     "id": "block-stream",
+     "text": "Block ciphers and stream ciphers",
      "level": 2
     },
     {
-     "id": "tls",
-     "text": "Certificates and TLS",
+     "id": "aes-inside",
+     "text": "AES, round by round",
+     "level": 2
+    },
+    {
+     "id": "modes",
+     "text": "Modes of operation: how to encrypt more than one block",
+     "level": 2
+    },
+    {
+     "id": "aead",
+     "text": "Authenticated encryption: AES-GCM and ChaCha20-Poly1305",
+     "level": 2
+    },
+    {
+     "id": "keys",
+     "text": "Where symmetric keys come from",
+     "level": 2
+    },
+    {
+     "id": "overhead",
+     "text": "What symmetric encryption costs",
+     "level": 2
+    },
+    {
+     "id": "mac",
+     "text": "Encrypting data on your Mac",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "crypto-ex-detect-ecb",
+    "crypto-ex-pkcs7",
+    "crypto-ex-choose-the-mode",
+    "crypto-ch-encryption-checkpoint"
+   ]
+  },
+  {
+   "id": "crypto-asymmetric",
+   "num": 57,
+   "title": "Asymmetric Cryptography: RSA, Diffie-Hellman and Elliptic Curves",
+   "sub": "Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves, hybrid encryption and the post-quantum algorithms that replace them",
+   "part": "sec",
+   "section": "Encryption",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "idea",
+     "text": "The idea: two keys, one trapdoor",
+     "level": 2
+    },
+    {
+     "id": "rsa",
+     "text": "RSA from first principles",
+     "level": 2
+    },
+    {
+     "id": "dh",
+     "text": "Diffie-Hellman: agreeing on a secret in public",
+     "level": 2
+    },
+    {
+     "id": "ecc",
+     "text": "Elliptic-curve cryptography",
+     "level": 2
+    },
+    {
+     "id": "hybrid",
+     "text": "Hybrid encryption: the pattern behind every protocol",
+     "level": 2
+    },
+    {
+     "id": "pqc",
+     "text": "Quantum computers and post-quantum cryptography",
+     "level": 2
+    },
+    {
+     "id": "tools",
+     "text": "Generating and inspecting keys on your Mac",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-openssl-genpkey",
+     "name": "openssl genpkey",
+     "sum": "Generate a private key of any type: RSA, elliptic curve, Ed25519, X25519.",
+     "cat": "sec-crypto"
+    }
+   ],
+   "items": [
+    "crypto-ex-toy-rsa",
+    "crypto-ex-shared-prime",
+    "crypto-ex-ecdh-toy",
+    "crypto-ch-asymmetric-checkpoint"
+   ]
+  },
+  {
+   "id": "crypto-signatures",
+   "num": 58,
+   "title": "Digital Signatures: Integrity, Authenticity and Non-repudiation",
+   "sub": "What a signature proves and does not prove, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks private keys, signatures on a Mac, and the pitfalls of trusting the wrong key",
+   "part": "sec",
+   "section": "Trust and PKI",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "what",
+     "text": "What a signature proves",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Signing and verifying in practice",
+     "level": 2
+    },
+    {
+     "id": "algorithms",
+     "text": "The algorithms",
+     "level": 2
+    },
+    {
+     "id": "nonce",
+     "text": "ECDSA and the nonce that must never repeat",
+     "level": 2
+    },
+    {
+     "id": "real-world",
+     "text": "Where signatures protect you on a Mac",
+     "level": 2
+    },
+    {
+     "id": "pitfalls",
+     "text": "Pitfalls: signing the wrong thing, or trusting the wrong key",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-ssh-keygen-y",
+     "name": "ssh-keygen -Y",
+     "sum": "Sign files with an SSH key and verify those signatures, with no extra tools.",
+     "cat": "sec-crypto"
+    }
+   ],
+   "items": [
+    "crypto-ex-nonce-reuse",
+    "crypto-ex-sign-and-verify",
+    "crypto-ex-what-does-it-prove",
+    "crypto-ch-signatures-checkpoint"
+   ]
+  },
+  {
+   "id": "crypto-pki",
+   "num": 59,
+   "title": "Digital Certificates and PKI",
+   "sub": "Binding keys to names: the anatomy of an X.509 certificate, chains of trust, trust stores, issuing and revoking certificates, how the system has failed and how it is guarded, key storage in hardware, and a private CA of your own",
+   "part": "sec",
+   "section": "Trust and PKI",
+   "time": 130,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "trust",
+     "text": "The problem PKI solves: whose key is this?",
+     "level": 2
+    },
+    {
+     "id": "x509",
+     "text": "Anatomy of an X.509 certificate",
+     "level": 2
+    },
+    {
+     "id": "components",
+     "text": "The parts of a PKI",
+     "level": 2
+    },
+    {
+     "id": "validation",
+     "text": "How a client validates a certificate chain",
+     "level": 2
+    },
+    {
+     "id": "types",
+     "text": "Kinds of certificates",
+     "level": 2
+    },
+    {
+     "id": "lifecycle",
+     "text": "Getting, renewing and replacing certificates",
+     "level": 2
+    },
+    {
+     "id": "calab",
+     "text": "Lab: build your own certificate authority",
+     "level": 2
+    },
+    {
+     "id": "revocation",
+     "text": "Revocation: taking a certificate back",
+     "level": 2
+    },
+    {
+     "id": "transparency",
+     "text": "When trust fails, and the guardrails",
+     "level": 2
+    },
+    {
+     "id": "hardware",
+     "text": "Protecting the keys: TPM, HSM, Secure Enclave and smart cards",
      "level": 2
     },
     {
@@ -9293,20 +9644,19 @@
      "id": "cmd-openssl-req",
      "name": "openssl req",
      "sum": "Create keys, certificate signing requests and self-signed or CA-signed certificates.",
-     "cat": "srv-crypto"
+     "cat": "sec-crypto"
     },
     {
-     "id": "cmd-ssh-keygen-y",
-     "name": "ssh-keygen -Y",
-     "sum": "Sign files with an SSH key and verify those signatures, with no extra tools.",
-     "cat": "srv-crypto"
+     "id": "cmd-security",
+     "name": "security",
+     "sum": "Read and change the macOS keychain: certificates, trust settings and stored secrets.",
+     "cat": "sec-crypto"
     }
    ],
    "items": [
-    "crypto-ex-crack-caesar",
+    "crypto-ex-validate-chain",
     "crypto-ex-pick-the-primitive",
-    "crypto-ex-sha256-in-the-browser",
-    "crypto-ch-encryption-checkpoint",
+    "crypto-ch-pki-checkpoint",
     "crypto-pr-vault-an-encrypted-notes-file#0",
     "crypto-pr-vault-an-encrypted-notes-file#1",
     "crypto-pr-vault-an-encrypted-notes-file#2",
@@ -9315,8 +9665,268 @@
    ]
   },
   {
+   "id": "blockchain",
+   "num": 60,
+   "title": "Blockchain: Hash Chains, Proof of Work, Wallets and Signed Transactions",
+   "sub": "Build a hash chain, a Merkle tree and a miner; see how keys, addresses and signed transactions work; and learn how blockchains fail and when they are the right tool",
+   "part": "sec",
+   "section": "Blockchain",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "what",
+     "text": "What a blockchain is, and what it is made of",
+     "level": 2
+    },
+    {
+     "id": "chain",
+     "text": "Blocks linked by hashes",
+     "level": 2
+    },
+    {
+     "id": "merkle",
+     "text": "Merkle trees: one hash for many transactions",
+     "level": 2
+    },
+    {
+     "id": "pow",
+     "text": "Proof of work: making history expensive to rewrite",
+     "level": 2
+    },
+    {
+     "id": "keys",
+     "text": "Keys, addresses and wallets",
+     "level": 2
+    },
+    {
+     "id": "tx",
+     "text": "Transactions: signed, checked and ordered",
+     "level": 2
+    },
+    {
+     "id": "contracts",
+     "text": "Smart contracts and what they add",
+     "level": 2
+    },
+    {
+     "id": "attacks",
+     "text": "How blockchains fail",
+     "level": 2
+    },
+    {
+     "id": "fit",
+     "text": "When is a blockchain the right tool?",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "blockchain-ex-verify-chain",
+    "blockchain-ex-merkle-root",
+    "blockchain-ex-find-nonce",
+    "blockchain-ex-right-tool",
+    "blockchain-ch-blockchain-checkpoint",
+    "blockchain-pr-minichain#0",
+    "blockchain-pr-minichain#1",
+    "blockchain-pr-minichain#2",
+    "blockchain-pr-minichain#3"
+   ]
+  },
+  {
+   "id": "netsec",
+   "num": 61,
+   "title": "Network Security Fundamentals: Firewalls, Segmentation, IDS/IPS and Zero Trust",
+   "sub": "Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes",
+   "part": "sec",
+   "section": "Network Security",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "model",
+     "text": "Threats and the layers that stop them",
+     "level": 2
+    },
+    {
+     "id": "firewalls",
+     "text": "Firewalls",
+     "level": 2
+    },
+    {
+     "id": "segmentation",
+     "text": "Segmentation: limiting the blast radius",
+     "level": 2
+    },
+    {
+     "id": "ids",
+     "text": "IDS and IPS: watching for the attack",
+     "level": 2
+    },
+    {
+     "id": "access",
+     "text": "Who may join the network: Wi-Fi and 802.1X",
+     "level": 2
+    },
+    {
+     "id": "zerotrust",
+     "text": "Zero trust: no network is trusted",
+     "level": 2
+    },
+    {
+     "id": "others",
+     "text": "Other controls worth knowing",
+     "level": 2
+    },
+    {
+     "id": "matrix",
+     "text": "Which control stops which attack?",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "netsec-ex-firewall-rules",
+    "netsec-ex-match-controls",
+    "netsec-ch-network-security-checkpoint"
+   ]
+  },
+  {
+   "id": "tls",
+   "num": 62,
+   "title": "TLS: Encryption in Transit",
+   "sub": "The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac",
+   "part": "sec",
+   "section": "Network Security",
+   "time": 110,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "what",
+     "text": "What TLS provides, and its history",
+     "level": 2
+    },
+    {
+     "id": "handshake",
+     "text": "The TLS 1.3 handshake, message by message",
+     "level": 2
+    },
+    {
+     "id": "suites",
+     "text": "Cipher suites: reading the alphabet soup",
+     "level": 2
+    },
+    {
+     "id": "fs",
+     "text": "Forward secrecy, resumption and 0-RTT",
+     "level": 2
+    },
+    {
+     "id": "identity",
+     "text": "Identity, names and policy",
+     "level": 2
+    },
+    {
+     "id": "attacks",
+     "text": "How TLS has been attacked",
+     "level": 2
+    },
+    {
+     "id": "lab",
+     "text": "Lab: look at TLS from your Mac",
+     "level": 2
+    },
+    {
+     "id": "beyond",
+     "text": "Other ways data is protected in transit",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "tls-ex-parse-suite",
+    "tls-ex-read-the-error",
+    "tls-ch-tls-checkpoint"
+   ]
+  },
+  {
+   "id": "ipsec",
+   "num": 63,
+   "title": "IPsec in Depth: ESP, Security Associations and IKEv2",
+   "sub": "Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, strongSwan configuration and troubleshooting",
+   "part": "sec",
+   "section": "Network Security",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "where",
+     "text": "Where IPsec sits and what it is made of",
+     "level": 2
+    },
+    {
+     "id": "modes",
+     "text": "Transport mode and tunnel mode",
+     "level": 2
+    },
+    {
+     "id": "esp",
+     "text": "ESP, byte by byte",
+     "level": 2
+    },
+    {
+     "id": "sa",
+     "text": "Security associations: one-way agreements",
+     "level": 2
+    },
+    {
+     "id": "ike",
+     "text": "IKEv2: how the keys get there",
+     "level": 2
+    },
+    {
+     "id": "replay",
+     "text": "Anti-replay: sequence numbers and the sliding window",
+     "level": 2
+    },
+    {
+     "id": "auth",
+     "text": "Authentication choices and their traps",
+     "level": 2
+    },
+    {
+     "id": "nat",
+     "text": "NAT traversal, MTU and keepalives",
+     "level": 2
+    },
+    {
+     "id": "config",
+     "text": "Configuring and checking a tunnel",
+     "level": 2
+    },
+    {
+     "id": "trouble",
+     "text": "When a tunnel will not come up",
+     "level": 2
+    },
+    {
+     "id": "safe",
+     "text": "Choosing safe settings",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "ipsec-ex-esp-size",
+    "ipsec-ex-negotiate",
+    "ipsec-ex-replay-window",
+    "ipsec-ex-symptoms",
+    "ipsec-ch-ipsec-checkpoint"
+   ]
+  },
+  {
    "id": "hack-rules",
-   "num": 54,
+   "num": 64,
    "title": "Rules, Law and Your Lab",
    "sub": "Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac",
    "part": "hack",
@@ -9376,7 +9986,7 @@
   },
   {
    "id": "hack-osint",
-   "num": 55,
+   "num": 65,
    "title": "OSINT and Passive Reconnaissance",
    "sub": "Registry and routing data, certificate transparency, search engines and scanners, leaked secrets and metadata, and what a stranger already knows about you",
    "part": "hack",
@@ -9448,7 +10058,7 @@
   },
   {
    "id": "hack-dns",
-   "num": 56,
+   "num": 66,
    "title": "DNS Through an Attacker's Eyes",
    "sub": "What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email",
    "part": "hack",
@@ -9531,7 +10141,7 @@
   },
   {
    "id": "hack-enum",
-   "num": 57,
+   "num": 67,
    "title": "Active Reconnaissance and Enumeration",
    "sub": "Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender's logs",
    "part": "hack",
@@ -9602,7 +10212,7 @@
   },
   {
    "id": "hack-physical",
-   "num": 58,
+   "num": 68,
    "title": "Physical and Local Access",
    "sub": "Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process",
    "part": "hack",
@@ -9656,7 +10266,7 @@
   },
   {
    "id": "hack-identity",
-   "num": 59,
+   "num": 69,
    "title": "User and Identity Security",
    "sub": "Which MFA factor resists which attack, account-recovery weaknesses measured the same way a leaked secret is, session fixation, phishing read from the inbox, and least privilege at the account level",
    "part": "hack",
@@ -9709,7 +10319,7 @@
   },
   {
    "id": "hack-ssh",
-   "num": 60,
+   "num": 70,
    "title": "SSH, Attack, Pivot, Defend",
    "sub": "Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist",
    "part": "hack",
@@ -9773,7 +10383,7 @@
   },
   {
    "id": "hack-spoof",
-   "num": 61,
+   "num": 71,
    "title": "Spoofing and Man-in-the-Middle",
    "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
    "part": "hack",
@@ -9819,7 +10429,7 @@
   },
   {
    "id": "hack-web",
-   "num": 62,
+   "num": 72,
    "title": "Web and API Attacks",
    "sub": "SQL injection as text, not magic, a recap of XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
    "part": "hack",
@@ -9874,7 +10484,7 @@
   },
   {
    "id": "hack-priv",
-   "num": 63,
+   "num": 73,
    "title": "Privilege Escalation and Post-Exploitation",
    "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope",
    "part": "hack",
@@ -9934,7 +10544,7 @@
   },
   {
    "id": "hack-modern",
-   "num": 64,
+   "num": 74,
    "title": "The Modern Attack Surface",
    "sub": "Cloud IAM read as the SUID binary of the cloud, container and Kubernetes misconfiguration, OAuth redirect validation and consent phishing, and supply-chain and CI/CD risk",
    "part": "hack",
@@ -9981,7 +10591,7 @@
   },
   {
    "id": "hack-blue",
-   "num": 65,
+   "num": 75,
    "title": "Defence, Reporting and a Capstone",
    "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
    "part": "hack",
@@ -10028,7 +10638,7 @@
   },
   {
    "id": "wireshark",
-   "num": 66,
+   "num": 76,
    "title": "Wireshark: Packet Analysis for Security",
    "sub": "Master display filters, follow conversations, read statistics, and investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS",
    "part": "proj",
@@ -10122,7 +10732,7 @@
   },
   {
    "id": "nmap",
-   "num": 67,
+   "num": 77,
    "title": "Nmap: Scanning Your Network Like an Auditor",
    "sub": "How scans work and what each reply means, host discovery, service and OS detection, NSE scripts, saving and comparing results, and how a scan looks to the defender",
    "part": "proj",
@@ -10264,7 +10874,7 @@
   },
   {
    "id": "defend",
-   "num": 68,
+   "num": 78,
    "title": "Defending Your Mac and Servers",
    "sub": "Think in threats, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
    "part": "proj",
@@ -10360,7 +10970,7 @@
   },
   {
    "id": "capstone",
-   "num": 69,
+   "num": 79,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -10451,7 +11061,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 70,
+   "num": 80,
    "title": "Capstone: a LAN Dashboard, Front to Back",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -10528,7 +11138,7 @@
   },
   {
    "id": "next",
-   "num": 71,
+   "num": 81,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -10614,7 +11224,7 @@
   },
   {
    "id": "cheats",
-   "num": 72,
+   "num": 82,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -10722,7 +11332,7 @@
   },
   {
    "id": "cisco",
-   "num": 73,
+   "num": 83,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -11242,7 +11852,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 74,
+   "num": 84,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -11319,7 +11929,7 @@
   },
   {
    "id": "fixes",
-   "num": 75,
+   "num": 85,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",
