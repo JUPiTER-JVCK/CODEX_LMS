@@ -333,4 +333,4 @@ CHAPTER = chapter('hack-ssh', 'Ethical Hacking 7: SSH, Attack, Pivot, Defend',
                    'Tell brute force and password spraying apart in a log, and name the signal that catches both',
                    'Explain what agent forwarding does and does not expose, and when to prefer a certificate over a long-lived key',
                    'Trace a local, remote and dynamic forward to what each makes reachable from where, and harden sshd_config against the chapter\'s weaknesses'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-07-ssh.gm')
+                  blocks, terms, level='intermediate', part='proj', file='45h-07-ssh.gm', section='Ethical Hacking')

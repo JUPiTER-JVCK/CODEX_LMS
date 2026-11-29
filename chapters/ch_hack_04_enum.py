@@ -296,4 +296,4 @@ CHAPTER = chapter('hack-enum', 'Ethical Hacking 4: Active Reconnaissance and Enu
                    'Enumerate web services in layers, from the quiet reading of headers to rate-limited fuzzing',
                    'Ask SMB, SNMP, SMTP, NFS, LDAP and Bonjour their one-line questions on your own devices and say what each answer means',
                    'Recognise enumeration in a server log and reduce what an outsider can learn'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-04-enum.gm')
+                  blocks, terms, level='intermediate', part='proj', file='45h-04-enum.gm', section='Ethical Hacking')

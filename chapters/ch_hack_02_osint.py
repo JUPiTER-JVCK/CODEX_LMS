@@ -393,4 +393,4 @@ CHAPTER = chapter('hack-osint', 'Ethical Hacking 2: OSINT and Passive Reconnaiss
                    'Find and measure leaked secrets with patterns and entropy, and know why history, not the current file, is what matters',
                    'Explain what metadata in photos and documents reveals, and remove it',
                    'Reduce your own footprint and set up alerts so that new exposure is noticed'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-02-osint.gm')
+                  blocks, terms, level='intermediate', part='proj', file='45h-02-osint.gm', section='Ethical Hacking')

@@ -224,4 +224,4 @@ CHAPTER = chapter('hack-physical', 'Ethical Hacking 5: Physical and Local Access
                    'Detect a HID-injection-shaped device from connection timing in a given log',
                    'State precisely what a firmware password, Secure Boot and full-disk encryption each stop, and which one alone protects data once an alternate boot is reached',
                    'Audit a real device\'s physical-access posture and show, on a VM you own, what a missing protection actually costs'],
-                  blocks, terms, level='basics', part='sec', file='43h-05-physical.gm')
+                  blocks, terms, level='basics', part='proj', file='45h-05-physical.gm', section='Ethical Hacking')

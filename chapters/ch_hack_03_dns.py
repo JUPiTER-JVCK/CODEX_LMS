@@ -432,4 +432,4 @@ CHAPTER = chapter('hack-dns', 'Ethical Hacking 3: DNS Through an Attacker\'s Eye
                    'Explain how DNS carries data out of a network and write a detector for it',
                    'Explain why cache poisoning became hard, what DNSSEC and encrypted DNS each protect, and what they do not',
                    'Judge from SPF and DMARC whether a domain can be impersonated in mail'],
-                  blocks, terms, level='intermediate', part='sec', file='43h-03-dns.gm')
+                  blocks, terms, level='intermediate', part='proj', file='45h-03-dns.gm', section='Ethical Hacking')
