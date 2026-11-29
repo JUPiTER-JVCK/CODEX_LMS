@@ -27,6 +27,11 @@
 .sq-note{border:1px solid var(--line);border-radius:10px;background:var(--code-bg);padding:10px 13px;min-height:64px}
 .sq-text{margin:0;font-size:14px;line-height:1.55;color:var(--fg)}
 .sq-trace{margin:8px 0 0;padding:8px 10px;border-radius:7px;background:var(--panel);border:1px solid var(--line);font:11.5px/1.5 var(--font-mono);color:var(--mute);white-space:pre-wrap;word-break:break-all}
+.sq-state{margin:8px 0 0;border-collapse:collapse;width:100%;font-size:12.5px}
+.sq-state th,.sq-state td{border-top:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.sq-state th{font:600 12px var(--font-mono);color:var(--mute);white-space:nowrap;width:1%}
+.sq-state code{font:12px var(--font-mono);color:var(--fg);word-break:break-all}
+.sq-state .sq-s-ok code{color:var(--ok)}.sq-state .sq-s-bad code{color:var(--bad)}.sq-state .sq-s-warn code{color:var(--warn)}
 .sq-verdict{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:10px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);font-size:14px}
 .sq-verdict b{font:700 13px var(--font-mono);padding:2px 9px;border-radius:6px;background:var(--panel2)}
 .sq-v-ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 9%,transparent)}.sq-v-ok b{color:var(--ok)}

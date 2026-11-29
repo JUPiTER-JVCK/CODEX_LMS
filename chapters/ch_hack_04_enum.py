@@ -15,12 +15,14 @@ BANNERS = [
 blocks = [
     P('''Passive reconnaissance told you what exists. **Active reconnaissance** connects to it, and **enumeration** is the patient part that follows: for each service that answers, extract everything it will volunteer (its version, its users, its shares, its paths, its configuration)
     until you understand what it is and how it could go wrong. The [Nmap](#nmap) chapter found the open ports; this chapter is about what to do next with each one. It is where most real tests are won, and almost never with anything clever.'''),
+    WIDGET('hkhero', ch='enum'),
     CALLOUT('danger', 'This part touches the target',
             'Everything from here on sends packets to someone\'s machine. Do it only inside your written scope, in your agreed window, at a rate the target can bear. Run the commands in this chapter against your own lab (the `127.0.0.1` Juice Shop, your VMs, devices you own), not against a neighbour\'s printer or your employer\'s server.'),
 
     H2('From an open port to a plan', 'plan'),
     P('''A port number is a rumour, as the Nmap chapter said: a service on 8080 may be a web proxy, an admin console or a build server. Enumeration replaces rumours with facts, in a loop: **identify** the protocol, **ask** it politely for what it exposes, **record** the answer, and **decide** what to try next. The table is the starting
     checklist for the services you will meet most. Notice how few of the "attacks" are attacks at all: most are a normal question asked by someone who should not be allowed to.'''),
+    WIDGET('hkloop'),
     TABLE(['Port', 'Service', 'First questions to ask', 'Often found', 'Fix'], [
         ['21', 'FTP', 'banner; anonymous login; writable directories', 'anonymous access; plain-text passwords', 'SFTP instead; disable anonymous'],
         ['22', 'SSH', 'version; offered key exchange, ciphers and authentication methods (see [SSH](#hack-ssh))', 'password login enabled; old versions', 'keys only; patching'],
@@ -164,6 +166,7 @@ for b in BANNERS:
        '**Recognise the stack from small details.** Cookie names are fingerprints: `PHPSESSID` means PHP, `JSESSIONID` Java, `connect.sid` Express, `laravel_session` Laravel, `csrftoken` Django. Error pages, favicon hashes and default files do the same.',
        '**Check the usual mistakes by name.** `/.git/HEAD` (an exposed repository: the entire source), `/.env`, `/backup.zip`, `/server-status`, `/admin`, `/phpinfo.php` and the default paths of the framework you found.',
        '**Then guess.** A directory brute force requests thousands of paths from a wordlist and keeps the interesting answers (`200`, `301`, `401`, `403`). It is loud, which is exactly how a defender spots it.'),
+    WIDGET('hkweblayers'),
     CMD('ffuf', 'sec-scan', 'brew:ffuf', 'Fast web fuzzer: request many variations of a URL and keep the answers that look interesting.',
         'ffuf -u URL/FUZZ -w WORDLIST [-mc CODES] [-fc CODES] [-t N] [-rate N]',
         ['`ffuf` replaces the word `FUZZ` in a URL, header or body with each line of a wordlist and reports the responses that match your filters. Use it to find hidden directories and files (`/FUZZ`), virtual hosts (`-H "Host: FUZZ.lab.test"`) and parameters.',
@@ -230,6 +233,7 @@ grep "^$top " access.log | awk '{print $7}' | sort | uniq -c | sort -rn''',
     H2('Which door, and which chapter', 'doors'),
     P('''Every row in this chapter\'s tables has been one answer to a single underlying question: **given a target, which door is actually open, and what does opening it take?** It is worth laying that question out explicitly before going further, because the rest of this course is organised around
     exactly this map.'''),
+    WIDGET('hkdoors'),
     TABLE(['You are looking at', 'Is it a...', 'The door is...', 'Covered in'], [
         ['An address that answers on port 22, 80, 443...', 'service running on a **host**', 'a network credential or a flaw in that service', '[SSH](#hack-ssh), [Web and API](#hack-web)'],
         ['An address that answers on port 23, 80 or SNMP\'s 161, and is a gateway or switch', 'service running on **network infrastructure**', 'the same as above, but compromising it can expose every host behind it', 'this chapter\'s SNMP row, [Spoofing](#hack-spoof)'],

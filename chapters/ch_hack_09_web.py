@@ -9,6 +9,7 @@ from lib import *
 blocks = [
     P('''[Active Reconnaissance and Enumeration](#hack-enum) found the web services and the paths worth a closer look. This chapter is about what happens once you look: the handful of mistakes, repeated across almost every framework and every decade, that turn an ordinary request into
     unauthorised access. Web and API weaknesses are where most real breaches happen today, not because they are exotic, but because a web application has more places to make a small trust mistake than almost anything else you will test.'''),
+    WIDGET('hkhero', ch='web'),
     CALLOUT('deep', 'Protocol lens: the server\'s only job is to not trust the client',
             'HTTP was designed around a simple split: the client asks, the server decides. Every single thing a request carries, the URL, the query string, every header, every cookie, the JSON body, even a file\'s declared content type, is written by whoever sent the request, and a browser\'s address bar '
             'makes that feel safe in a way it is not. Nearly every attack in this chapter is the same sentence applied to a different field: *the server believed something only the client could have set.*'),
@@ -33,6 +34,7 @@ blocks = [
     P('''Read the first naive line for `alice' OR '1'='1`: the quote the attacker supplied closes the string early, and `OR '1'='1'` is now **query logic**, not data, which is always true, so the `WHERE` clause matches every row regardless of the name. The third input goes further and appends a
     second statement entirely. The parameterised version sends the text `SELECT * FROM users WHERE name = ? AND active = 1` to the database **once**, as fixed structure, with the value bound afterwards; the database never re-parses the value as part of the query, so there is no quote to close and
     no clause to inject, whatever the string contains.'''),
+    WIDGET('hksqli'),
     P('''A defender who cannot immediately fix every query still benefits from a second layer: input that *looks* like it is trying to break out of a string is worth flagging, even though, as the exercise below says plainly, that is a safety net and not the fix.'''),
     EX('hack-web-ex-sqli-detect', 'A safety net, not a fix', 'py',
        '''Write `looks_injected(text)`, returning `True` when `text` contains a single quote (`'`), a SQL comment marker (`--` or `/*`), a semicolon, or the word `union`, `or`, `drop` or `select` as a **whole word**, case-insensitive. Print each input in `INPUTS` with its verdict.''',
@@ -92,6 +94,7 @@ blocks = [
     P('''Authentication answers "who are you?"; **authorisation** answers "are you allowed to do this, to this specific thing?" A huge share of real findings are a server that checks the first question and quietly skips the second. The classic shape is an **insecure direct object reference
     (IDOR)**: a URL or API call names a resource by an ID (`/invoices/1042`, `?user_id=88`), and changing that ID returns somebody else\'s data because nothing on the server checked that the logged-in user owns `1042`. The OWASP API Security project calls the same bug **BOLA**, broken object-level
     authorisation, which is worth knowing because API documentation and automated scanners increasingly use that name.'''),
+    WIDGET('hkidor'),
     EX('hack-web-ex-idor', 'Find the IDOR attempts in a day of API logs', 'py',
        '''`REQUESTS` is a list of dicts with `user`, `path` and `owner` (who the requested resource actually belongs to). Write `suspicious(requests)` returning the sorted list of `(user, path)` pairs where `user != owner` **and** the path does not start with `/public/`. Print each one.''',
        '''
@@ -141,6 +144,7 @@ blocks = [
     temporary credentials for whatever role the server runs as. A handful of major breaches have started with exactly that one request.'''),
     P('''[Addressing & Subnetting](#addressing) already taught you the private and link-local ranges; this is where that knowledge becomes a security check rather than a networking fact. Reuse the pattern from [DNS, chapter 3](#hack-dns): resolve first, **then** judge the address, because judging the
     name alone tells you nothing about where it actually points.'''),
+    WIDGET('hkssrf'),
     EX('hack-web-ex-ssrf', 'Validate a fetch target the way a server should', 'py',
        '''Write `is_safe_target(host, resolve)`, where `resolve(host)` returns an IP address string. Reject (return `False` for) a loopback address, any RFC 1918 private address, any link-local address (`169.254.0.0/16`, which also covers the cloud metadata address) and any address `resolve` cannot
        resolve. Everything else is safe. Print the verdict for each name in `TARGETS`.''',
@@ -215,6 +219,7 @@ blocks = [
         ['**Lack of rate limiting**', 'a login, password-reset or search endpoint accepts unlimited requests, enabling the same brute force and spraying [chapter 7](#hack-ssh) covered for SSH, now against a web form', 'per-account and per-source limits, backed by the same kind of log analysis you already practised'],
         ['**Function-level access control**', 'an admin-only API route is reachable by any authenticated user because only the UI, not the server, hides the menu item', 'check role and permission on the server for every route, not only the sensitive-looking ones'],
     ], 'Common API weaknesses'),
+    WIDGET('hkapi'),
     EX('hack-web-ex-mass-assignment', 'Only update what should be updatable', 'py',
        '''Write `safe_update(current, patch, allowed_fields)`, returning a **new** dictionary: a copy of `current` with only the keys in `patch` that are also in `allowed_fields` applied. Any key in `patch` that is not in `allowed_fields` must be ignored, not merely warned about. Print the result for the
        example below.''',

@@ -21,6 +21,7 @@ blocks = [
     P('''A test begins long before the first scan. **Open-source intelligence (OSINT)** is everything you can learn from public sources: registries, search engines, certificate logs, code hosting, job adverts, documents and photographs. When it is done without sending
     the target a single packet it is called **passive reconnaissance**, and it matters for two opposite reasons. For an attacker it is cheap, quiet and legal-looking. For a defender it is the closest thing to an honest mirror: *this is what a stranger already knows about you
     before they have tried anything.*'''),
+    WIDGET('hkhero', ch='osint'),
     CALLOUT('danger', 'Organisations, not individuals',
             'OSINT techniques work equally well on people, and that is where harm happens: stalking, harassment and "doxxing" all start as "just public information". In this course, practise on **your own** domains, accounts and photographs, on organisations that have '
             'engaged you in writing, or on programmes that publish their scope. Do not profile private individuals, even ones in your own scope, beyond what the engagement requires, and never keep personal data longer than the report needs it. '
@@ -37,6 +38,7 @@ blocks = [
         ['What do they trust?', 'DNS records, SaaS verification strings, supplier lists, status pages', '`dig TXT`, `dig MX`, page source', 'which third party to attack or impersonate'],
     ], 'Reconnaissance as questions'),
 
+    WIDGET('hkosint'),
     H2('Registration data: WHOIS, RDAP and routing', 'whois'),
     P('''Every domain and every block of Internet addresses has a registered holder. The old **WHOIS** protocol (TCP port 43, a plain-text question and a plain-text answer) is being replaced by **RDAP**, which returns the same facts as JSON over HTTPS.
     Since the GDPR many registrars hide personal names behind a privacy service, but the facts that remain are still useful: the **registrar**, the **name servers** (which reveal the DNS or hosting provider), the dates (a domain created last week and used in an email is suspicious)
@@ -72,6 +74,7 @@ blocks = [
     P('''When a browser trusts a certificate it checks more than a signature: public certificate authorities must write every certificate they issue to **public, append-only Certificate Transparency (CT) logs**. The logs exist so that a mistaken or malicious certificate for your domain cannot stay secret.
     Anyone can search them. For a reconnaissance, they are a gift: a certificate lists the names it covers, so **every host that ever got a publicly trusted certificate appears, including `staging`, `vpn`, `jenkins` and `hr-portal` that were never linked from a web page**. The site
     crt.sh turns the logs into a search box with a JSON mode.'''),
+    WIDGET('hkct'),
     SH('''curl -s 'https://crt.sh/?q=%25.lab.test&output=json' | jq -r '.[].name_value' | sort -u'''),
     P('''The data below is shaped like that output (the `name_value` field puts several names in one string, separated by newlines). Turn it into a host list, and notice what an attacker sees that a visitor to the site does not.'''),
     RUN(CT.strip() + '''
@@ -148,9 +151,11 @@ for name in sorted(hosts):
         for s in ["changeme", "password123", "your-key-here", "9fT2kQ7vXb1LmZ8pRw4Yc6NdA3sHjE0u"]:
             print(f"{entropy(s):4.2f} bits per character   {s}")
         '''),
+    WIDGET('hkentropy'),
     P('''Entropy alone raises false alarms (a long identifier or a hash is also "random") and patterns alone miss custom keys, which is why real tools combine both and why **verifying** a finding (does the key still work?) matters. Try it in the exercise below.'''),
     P('''**Metadata** is the other accidental leak. A photograph from a phone carries the device model and, unless the setting is off, **GPS coordinates**; an Office document or PDF carries the author, the software, sometimes the folder path and the printer; a spreadsheet remembers deleted sheets.
     `exiftool` reads all of it, and `exiftool -all=` strips it.'''),
+    WIDGET('hkexif'),
     CMD('exiftool', 'sec-audit', 'brew:exiftool', 'Read and remove metadata in photos, PDFs and Office documents.',
         'exiftool [options] FILE...',
         ['`exiftool` prints every tag it can find. For a photo that usually includes the camera, the time and, if location services were on, the position. For documents it shows the author, the application and the creation and modification dates.',
