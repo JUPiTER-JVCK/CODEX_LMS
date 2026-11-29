@@ -138,7 +138,7 @@ blocks = [
           5: 'Yes, so add one to its count.', 7: 'No, so this is the first of its kind: start it at 1.',
           8: 'Three results were `ok`.'}),
     CALLOUT('why', 'This is how data analysis starts', '''Counting by category is the first step of nearly every question about data: how many web requests returned each status code, which words appear most in a text, how many packets each device sent.
-    You will do exactly this in the shell with `sort | uniq -c` ([The Text-Processing Toolkit](#text)), and again in Python ([Python Data Structures](#py-data) has the shortcut `Counter`). The dictionary version is what the shortcuts are doing underneath.'''),
+    You can already do exactly this in the shell with `sort | uniq -c` ([The Text-Processing Toolkit](#text)), and you will do it again in Python ([Python Data Structures](#py-data) has the shortcut `Counter`). The dictionary version is what the shortcuts are doing underneath.'''),
 
     H2('Data inside data', 'nested'),
     P('''Values can be anything, including lists and other dictionaries, so you can describe things as detailed as you like. The most common shape is a **list of dictionaries**: a list of things, each with the same labelled details,
@@ -316,4 +316,4 @@ CHAPTER = chapter('code-dicts', 'Look-up Tables: Dictionaries and Objects',
                    'Loop through a dictionary and count things with one',
                    'Combine lists and dictionaries into nested data, and recognise JSON',
                    'Choose between a list, a dictionary and a set'],
-                  blocks, terms, level='basics', part='code', file='05.07-code-dicts.gm')
+                  blocks, terms, level='basics', part='code', file='11.07-code-dicts.gm')

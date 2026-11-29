@@ -10,12 +10,12 @@
    "title": "Foundations"
   },
   {
-   "id": "code",
-   "title": "Learn to Code"
-  },
-  {
    "id": "zsh",
    "title": "The shell (zsh)"
+  },
+  {
+   "id": "code",
+   "title": "Learn to Code"
   },
   {
    "id": "net",
@@ -845,664 +845,8 @@
    ]
   },
   {
-   "id": "code-hello",
-   "num": 6,
-   "title": "Meet Bit: Your First Programs",
-   "sub": "What code is for, how to read it, and how to make a robot do exactly what you say, in Python and in JavaScript",
-   "part": "code",
-   "time": 40,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "code",
-     "text": "What code is, really",
-     "level": 2
-    },
-    {
-     "id": "bit",
-     "text": "Meet Bit",
-     "level": 2
-    },
-    {
-     "id": "first",
-     "text": "Your first program",
-     "level": 2
-    },
-    {
-     "id": "watch",
-     "text": "Watch a program run",
-     "level": 2
-    },
-    {
-     "id": "moves",
-     "text": "Bit’s first moves",
-     "level": 2
-    },
-    {
-     "id": "bugs",
-     "text": "Bugs happen",
-     "level": 2
-    },
-    {
-     "id": "two",
-     "text": "Two languages, one idea",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Where this goes next",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "code-1-ex-three-lines",
-    "code-1-ex-countdown",
-    "code-1-ex-recipe",
-    "code-1-ch-checkpoint"
-   ]
-  },
-  {
-   "id": "code-vars",
-   "num": 7,
-   "title": "Boxes with Labels: Variables and Values",
-   "sub": "Giving a program a memory: variables, the kinds of value, arithmetic, joining text and choosing good names",
-   "part": "code",
-   "time": 45,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "why",
-     "text": "Why programs need memory",
-     "level": 2
-    },
-    {
-     "id": "box",
-     "text": "A box with a label",
-     "level": 2
-    },
-    {
-     "id": "kinds",
-     "text": "Kinds of values",
-     "level": 2
-    },
-    {
-     "id": "use",
-     "text": "Using the boxes",
-     "level": 2
-    },
-    {
-     "id": "change",
-     "text": "Changing a box",
-     "level": 2
-    },
-    {
-     "id": "names",
-     "text": "Choosing good names",
-     "level": 2
-    },
-    {
-     "id": "bit",
-     "text": "Bit remembers",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Where this goes next",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "code-2-ex-swap",
-    "code-2-ex-sentence",
-    "code-2-ex-trace",
-    "code-2-ch-checkpoint"
-   ]
-  },
-  {
-   "id": "code-decide",
-   "num": 8,
-   "title": "Decisions: if, else and True/False",
-   "sub": "Making a program choose: comparisons, if, else, elif, and, or, not, and a robot that looks before it steps",
-   "part": "code",
-   "time": 45,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "why",
-     "text": "Programs that react",
-     "level": 2
-    },
-    {
-     "id": "questions",
-     "text": "Questions with yes/no answers",
-     "level": 2
-    },
-    {
-     "id": "if",
-     "text": "if: do it only when",
-     "level": 2
-    },
-    {
-     "id": "else",
-     "text": "else: two paths",
-     "level": 2
-    },
-    {
-     "id": "elif",
-     "text": "Several branches: elif",
-     "level": 2
-    },
-    {
-     "id": "logic",
-     "text": "And, or, not",
-     "level": 2
-    },
-    {
-     "id": "sensors",
-     "text": "Bit looks before it steps",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Where this goes next",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "code-3-ex-ladder",
-    "code-3-ex-can-deliver",
-    "code-3-ex-trace",
-    "code-3-ch-checkpoint"
-   ]
-  },
-  {
-   "id": "code-loops",
-   "num": 9,
-   "title": "Loops: Doing Something Again and Again",
-   "sub": "Repeating instructions with for and while, counting and adding up, nesting loops, stopping early, and making one short program cover any size of corridor",
-   "part": "code",
-   "time": 50,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "why",
-     "text": "Doing things again and again",
-     "level": 2
-    },
-    {
-     "id": "for",
-     "text": "Repeat a known number of times: for",
-     "level": 2
-    },
-    {
-     "id": "while",
-     "text": "Repeat while something is true: while",
-     "level": 2
-    },
-    {
-     "id": "total",
-     "text": "Adding things up",
-     "level": 2
-    },
-    {
-     "id": "nested",
-     "text": "Loops inside loops",
-     "level": 2
-    },
-    {
-     "id": "break",
-     "text": "Stopping early: break",
-     "level": 2
-    },
-    {
-     "id": "bit",
-     "text": "Bit runs loops",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Where this goes next",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "code-4-ex-countdown",
-    "code-4-ex-table",
-    "code-4-ex-sum",
-    "code-4-ex-trace",
-    "code-4-ch-checkpoint"
-   ]
-  },
-  {
-   "id": "code-funcs",
-   "num": 10,
-   "title": "Functions: Teaching Bit New Skills",
-   "sub": "Naming a group of instructions: defining and calling, parameters, return values, scope and the call stack, and why good programs are built from small named pieces",
-   "part": "code",
-   "time": 50,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "why",
-     "text": "Naming a sequence of steps",
-     "level": 2
-    },
-    {
-     "id": "define",
-     "text": "Define it, then call it",
-     "level": 2
-    },
-    {
-     "id": "params",
-     "text": "Inputs: parameters",
-     "level": 2
-    },
-    {
-     "id": "return",
-     "text": "Answers: return",
-     "level": 2
-    },
-    {
-     "id": "scope",
-     "text": "Where boxes live",
-     "level": 2
-    },
-    {
-     "id": "stack",
-     "text": "Functions that call functions",
-     "level": 2
-    },
-    {
-     "id": "bit",
-     "text": "Bit learns new skills",
-     "level": 2
-    },
-    {
-     "id": "good",
-     "text": "Writing good functions",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Where this goes next",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "code-5-ex-area",
-    "code-5-ex-grade",
-    "code-5-ex-even",
-    "code-5-ex-scope",
-    "code-5-ch-checkpoint"
-   ]
-  },
-  {
-   "id": "code-lists",
-   "num": 11,
-   "title": "Lists: Many Values Under One Name",
-   "sub": "Collections in code: indexes, adding and removing, going through every item, building new lists, why two names can share one list, and a robot driven by a list",
-   "part": "code",
-   "time": 50,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "why",
-     "text": "Many values, one name",
-     "level": 2
-    },
-    {
-     "id": "shelf",
-     "text": "A shelf of boxes",
-     "level": 2
-    },
-    {
-     "id": "change",
-     "text": "Changing a list",
-     "level": 2
-    },
-    {
-     "id": "each",
-     "text": "Doing something with every item",
-     "level": 2
-    },
-    {
-     "id": "filter",
-     "text": "Searching and filtering",
-     "level": 2
-    },
-    {
-     "id": "alias",
-     "text": "Two names, one list",
-     "level": 2
-    },
-    {
-     "id": "nested",
-     "text": "Lists of lists",
-     "level": 2
-    },
-    {
-     "id": "bit",
-     "text": "Bit follows a list",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Where this goes next",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "code-6-ex-total",
-    "code-6-ex-longest",
-    "code-6-ex-evens",
-    "code-6-ex-alias",
-    "code-6-ch-checkpoint"
-   ]
-  },
-  {
-   "id": "code-dicts",
-   "num": 12,
-   "title": "Look-up Tables: Dictionaries and Objects",
-   "sub": "Storing and finding data by name: dictionaries, counting, nested data, JSON and sets, and choosing the right collection",
-   "part": "code",
-   "time": 50,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "why",
-     "text": "Looking things up by name",
-     "level": 2
-    },
-    {
-     "id": "lookup",
-     "text": "Labels instead of positions",
-     "level": 2
-    },
-    {
-     "id": "change",
-     "text": "Adding, changing, removing",
-     "level": 2
-    },
-    {
-     "id": "loop",
-     "text": "Going through a dictionary",
-     "level": 2
-    },
-    {
-     "id": "count",
-     "text": "Counting with a dictionary",
-     "level": 2
-    },
-    {
-     "id": "nested",
-     "text": "Data inside data",
-     "level": 2
-    },
-    {
-     "id": "sets",
-     "text": "Sets: have I seen this?",
-     "level": 2
-    },
-    {
-     "id": "bit",
-     "text": "Bit keeps records",
-     "level": 2
-    },
-    {
-     "id": "choose",
-     "text": "List or dictionary?",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Where this goes next",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "code-7-ex-count-letters",
-    "code-7-ex-cheapest",
-    "code-7-ex-total",
-    "code-7-ex-choose",
-    "code-7-ch-checkpoint"
-   ]
-  },
-  {
-   "id": "code-debug",
-   "num": 13,
-   "title": "When Things Go Wrong: Errors and Debugging",
-   "sub": "The three kinds of problem, reading error messages, the off-by-one error, a method for finding bugs, and tests that catch them for you",
-   "part": "code",
-   "time": 50,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "why",
-     "text": "Why it is never \"the computer is wrong\"",
-     "level": 2
-    },
-    {
-     "id": "kinds",
-     "text": "Three kinds of problem",
-     "level": 2
-    },
-    {
-     "id": "read",
-     "text": "Reading an error message",
-     "level": 2
-    },
-    {
-     "id": "offbyone",
-     "text": "The off-by-one error",
-     "level": 2
-    },
-    {
-     "id": "loop",
-     "text": "The debugging loop",
-     "level": 2
-    },
-    {
-     "id": "tests",
-     "text": "Tests: make the computer check",
-     "level": 2
-    },
-    {
-     "id": "bit",
-     "text": "Bit hunts bugs",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Where this goes next",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "code-8-ex-largest",
-    "code-8-ex-one-to",
-    "code-8-ex-classify",
-    "code-8-ch-checkpoint"
-   ]
-  },
-  {
-   "id": "code-objects",
-   "num": 14,
-   "title": "Blueprints: Objects and Classes",
-   "sub": "Keeping data and actions together: classes and objects, attributes, methods, self and this, and when a class is better than a dictionary",
-   "part": "code",
-   "time": 50,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "why",
-     "text": "Data and actions that belong together",
-     "level": 2
-    },
-    {
-     "id": "problem",
-     "text": "The problem: things in pieces",
-     "level": 2
-    },
-    {
-     "id": "class",
-     "text": "A class is a blueprint; an object is the thing built",
-     "level": 2
-    },
-    {
-     "id": "methods",
-     "text": "Methods: actions that belong to the object",
-     "level": 2
-    },
-    {
-     "id": "many",
-     "text": "Many objects, one blueprint",
-     "level": 2
-    },
-    {
-     "id": "choose",
-     "text": "Dictionary or class?",
-     "level": 2
-    },
-    {
-     "id": "bit",
-     "text": "Bit’s fleet",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Where this goes next",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "code-9-ex-counter",
-    "code-9-ex-rectangle",
-    "code-9-ex-drain",
-    "code-9-ex-design",
-    "code-9-ch-checkpoint"
-   ]
-  },
-  {
-   "id": "code-capstone",
-   "num": 15,
-   "title": "Capstone: Bit’s Delivery Run",
-   "sub": "Use every idea from the part together: three delivery runs for Bit and a small project that builds a delivery report with a class, a list, a dictionary and tests",
-   "part": "code",
-   "time": 70,
-   "level": "basics",
-   "sections": [
-    {
-     "id": "job",
-     "text": "The job",
-     "level": 2
-    },
-    {
-     "id": "run1",
-     "text": "Run 1: one delivery",
-     "level": 2
-    },
-    {
-     "id": "run2",
-     "text": "Run 2: two parcels",
-     "level": 2
-    },
-    {
-     "id": "run3",
-     "text": "Run 3: round the ring",
-     "level": 2
-    },
-    {
-     "id": "project",
-     "text": "Project: the delivery log",
-     "level": 2
-    },
-    {
-     "id": "read",
-     "text": "What you can read now",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Where to go next",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "code-10-pr-delivery-log#0",
-    "code-10-pr-delivery-log#1",
-    "code-10-pr-delivery-log#2",
-    "code-10-pr-delivery-log#3",
-    "code-10-pr-delivery-log#4",
-    "code-10-pr-delivery-log#5",
-    "code-10-ex-fizzbuzz",
-    "code-10-ex-palindrome",
-    "code-10-ex-plan",
-    "code-10-ch-checkpoint"
-   ]
-  },
-  {
    "id": "zsh-basics",
-   "num": 16,
+   "num": 6,
    "title": "zsh Fundamentals",
    "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
    "part": "zsh",
@@ -1756,7 +1100,7 @@
   },
   {
    "id": "files",
-   "num": 17,
+   "num": 7,
    "title": "Files, Folders & Permissions",
    "sub": "Navigate the macOS filesystem, move and find things, archive and verify them, and control who can touch what",
    "part": "zsh",
@@ -2106,7 +1450,7 @@
   },
   {
    "id": "pipes",
-   "num": 18,
+   "num": 8,
    "title": "Streams, Redirection & Pipes",
    "sub": "How commands pass data to each other, and how you wire them together",
    "part": "zsh",
@@ -2232,7 +1576,7 @@
   },
   {
    "id": "text",
-   "num": 19,
+   "num": 9,
    "title": "The Text-Processing Toolkit",
    "sub": "grep, sort, sed, awk, jq and friends: reshape any text into the answer you need",
    "part": "zsh",
@@ -2457,7 +1801,7 @@
   },
   {
    "id": "scripting",
-   "num": 20,
+   "num": 10,
    "title": "Shell Scripting in zsh",
    "sub": "Variables, tests, loops, functions and options: turn one-liners into tools, and build netcheck.zsh",
    "part": "zsh",
@@ -2718,7 +2062,7 @@
   },
   {
    "id": "system",
-   "num": 21,
+   "num": 11,
    "title": "System, Processes & macOS Tools",
    "sub": "See what your Mac is running, stop it safely, and query hardware, disks, logs and settings from the shell",
    "part": "zsh",
@@ -3020,6 +2364,662 @@
     "system-pr-sysinfo-zsh-a-one-screen-mac-summary#0",
     "system-pr-sysinfo-zsh-a-one-screen-mac-summary#1",
     "system-pr-sysinfo-zsh-a-one-screen-mac-summary#2"
+   ]
+  },
+  {
+   "id": "code-hello",
+   "num": 12,
+   "title": "Meet Bit: Your First Programs",
+   "sub": "What code is for, how to read it, and how to make a robot do exactly what you say, in Python and in JavaScript",
+   "part": "code",
+   "time": 40,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "code",
+     "text": "What code is, really",
+     "level": 2
+    },
+    {
+     "id": "bit",
+     "text": "Meet Bit",
+     "level": 2
+    },
+    {
+     "id": "first",
+     "text": "Your first program",
+     "level": 2
+    },
+    {
+     "id": "watch",
+     "text": "Watch a program run",
+     "level": 2
+    },
+    {
+     "id": "moves",
+     "text": "Bit’s first moves",
+     "level": 2
+    },
+    {
+     "id": "bugs",
+     "text": "Bugs happen",
+     "level": 2
+    },
+    {
+     "id": "two",
+     "text": "Two languages, one idea",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Where this goes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "code-1-ex-three-lines",
+    "code-1-ex-countdown",
+    "code-1-ex-recipe",
+    "code-1-ch-checkpoint"
+   ]
+  },
+  {
+   "id": "code-vars",
+   "num": 13,
+   "title": "Boxes with Labels: Variables and Values",
+   "sub": "Giving a program a memory: variables, the kinds of value, arithmetic, joining text and choosing good names",
+   "part": "code",
+   "time": 45,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "why",
+     "text": "Why programs need memory",
+     "level": 2
+    },
+    {
+     "id": "box",
+     "text": "A box with a label",
+     "level": 2
+    },
+    {
+     "id": "kinds",
+     "text": "Kinds of values",
+     "level": 2
+    },
+    {
+     "id": "use",
+     "text": "Using the boxes",
+     "level": 2
+    },
+    {
+     "id": "change",
+     "text": "Changing a box",
+     "level": 2
+    },
+    {
+     "id": "names",
+     "text": "Choosing good names",
+     "level": 2
+    },
+    {
+     "id": "bit",
+     "text": "Bit remembers",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Where this goes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "code-2-ex-swap",
+    "code-2-ex-sentence",
+    "code-2-ex-trace",
+    "code-2-ch-checkpoint"
+   ]
+  },
+  {
+   "id": "code-decide",
+   "num": 14,
+   "title": "Decisions: if, else and True/False",
+   "sub": "Making a program choose: comparisons, if, else, elif, and, or, not, and a robot that looks before it steps",
+   "part": "code",
+   "time": 45,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "why",
+     "text": "Programs that react",
+     "level": 2
+    },
+    {
+     "id": "questions",
+     "text": "Questions with yes/no answers",
+     "level": 2
+    },
+    {
+     "id": "if",
+     "text": "if: do it only when",
+     "level": 2
+    },
+    {
+     "id": "else",
+     "text": "else: two paths",
+     "level": 2
+    },
+    {
+     "id": "elif",
+     "text": "Several branches: elif",
+     "level": 2
+    },
+    {
+     "id": "logic",
+     "text": "And, or, not",
+     "level": 2
+    },
+    {
+     "id": "sensors",
+     "text": "Bit looks before it steps",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Where this goes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "code-3-ex-ladder",
+    "code-3-ex-can-deliver",
+    "code-3-ex-trace",
+    "code-3-ch-checkpoint"
+   ]
+  },
+  {
+   "id": "code-loops",
+   "num": 15,
+   "title": "Loops: Doing Something Again and Again",
+   "sub": "Repeating instructions with for and while, counting and adding up, nesting loops, stopping early, and making one short program cover any size of corridor",
+   "part": "code",
+   "time": 50,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "why",
+     "text": "Doing things again and again",
+     "level": 2
+    },
+    {
+     "id": "for",
+     "text": "Repeat a known number of times: for",
+     "level": 2
+    },
+    {
+     "id": "while",
+     "text": "Repeat while something is true: while",
+     "level": 2
+    },
+    {
+     "id": "total",
+     "text": "Adding things up",
+     "level": 2
+    },
+    {
+     "id": "nested",
+     "text": "Loops inside loops",
+     "level": 2
+    },
+    {
+     "id": "break",
+     "text": "Stopping early: break",
+     "level": 2
+    },
+    {
+     "id": "bit",
+     "text": "Bit runs loops",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Where this goes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "code-4-ex-countdown",
+    "code-4-ex-table",
+    "code-4-ex-sum",
+    "code-4-ex-trace",
+    "code-4-ch-checkpoint"
+   ]
+  },
+  {
+   "id": "code-funcs",
+   "num": 16,
+   "title": "Functions: Teaching Bit New Skills",
+   "sub": "Naming a group of instructions: defining and calling, parameters, return values, scope and the call stack, and why good programs are built from small named pieces",
+   "part": "code",
+   "time": 50,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "why",
+     "text": "Naming a sequence of steps",
+     "level": 2
+    },
+    {
+     "id": "define",
+     "text": "Define it, then call it",
+     "level": 2
+    },
+    {
+     "id": "params",
+     "text": "Inputs: parameters",
+     "level": 2
+    },
+    {
+     "id": "return",
+     "text": "Answers: return",
+     "level": 2
+    },
+    {
+     "id": "scope",
+     "text": "Where boxes live",
+     "level": 2
+    },
+    {
+     "id": "stack",
+     "text": "Functions that call functions",
+     "level": 2
+    },
+    {
+     "id": "bit",
+     "text": "Bit learns new skills",
+     "level": 2
+    },
+    {
+     "id": "good",
+     "text": "Writing good functions",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Where this goes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "code-5-ex-area",
+    "code-5-ex-grade",
+    "code-5-ex-even",
+    "code-5-ex-scope",
+    "code-5-ch-checkpoint"
+   ]
+  },
+  {
+   "id": "code-lists",
+   "num": 17,
+   "title": "Lists: Many Values Under One Name",
+   "sub": "Collections in code: indexes, adding and removing, going through every item, building new lists, why two names can share one list, and a robot driven by a list",
+   "part": "code",
+   "time": 50,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "why",
+     "text": "Many values, one name",
+     "level": 2
+    },
+    {
+     "id": "shelf",
+     "text": "A shelf of boxes",
+     "level": 2
+    },
+    {
+     "id": "change",
+     "text": "Changing a list",
+     "level": 2
+    },
+    {
+     "id": "each",
+     "text": "Doing something with every item",
+     "level": 2
+    },
+    {
+     "id": "filter",
+     "text": "Searching and filtering",
+     "level": 2
+    },
+    {
+     "id": "alias",
+     "text": "Two names, one list",
+     "level": 2
+    },
+    {
+     "id": "nested",
+     "text": "Lists of lists",
+     "level": 2
+    },
+    {
+     "id": "bit",
+     "text": "Bit follows a list",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Where this goes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "code-6-ex-total",
+    "code-6-ex-longest",
+    "code-6-ex-evens",
+    "code-6-ex-alias",
+    "code-6-ch-checkpoint"
+   ]
+  },
+  {
+   "id": "code-dicts",
+   "num": 18,
+   "title": "Look-up Tables: Dictionaries and Objects",
+   "sub": "Storing and finding data by name: dictionaries, counting, nested data, JSON and sets, and choosing the right collection",
+   "part": "code",
+   "time": 50,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "why",
+     "text": "Looking things up by name",
+     "level": 2
+    },
+    {
+     "id": "lookup",
+     "text": "Labels instead of positions",
+     "level": 2
+    },
+    {
+     "id": "change",
+     "text": "Adding, changing, removing",
+     "level": 2
+    },
+    {
+     "id": "loop",
+     "text": "Going through a dictionary",
+     "level": 2
+    },
+    {
+     "id": "count",
+     "text": "Counting with a dictionary",
+     "level": 2
+    },
+    {
+     "id": "nested",
+     "text": "Data inside data",
+     "level": 2
+    },
+    {
+     "id": "sets",
+     "text": "Sets: have I seen this?",
+     "level": 2
+    },
+    {
+     "id": "bit",
+     "text": "Bit keeps records",
+     "level": 2
+    },
+    {
+     "id": "choose",
+     "text": "List or dictionary?",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Where this goes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "code-7-ex-count-letters",
+    "code-7-ex-cheapest",
+    "code-7-ex-total",
+    "code-7-ex-choose",
+    "code-7-ch-checkpoint"
+   ]
+  },
+  {
+   "id": "code-debug",
+   "num": 19,
+   "title": "When Things Go Wrong: Errors and Debugging",
+   "sub": "The three kinds of problem, reading error messages, the off-by-one error, a method for finding bugs, and tests that catch them for you",
+   "part": "code",
+   "time": 50,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "why",
+     "text": "Why it is never \"the computer is wrong\"",
+     "level": 2
+    },
+    {
+     "id": "kinds",
+     "text": "Three kinds of problem",
+     "level": 2
+    },
+    {
+     "id": "read",
+     "text": "Reading an error message",
+     "level": 2
+    },
+    {
+     "id": "offbyone",
+     "text": "The off-by-one error",
+     "level": 2
+    },
+    {
+     "id": "loop",
+     "text": "The debugging loop",
+     "level": 2
+    },
+    {
+     "id": "tests",
+     "text": "Tests: make the computer check",
+     "level": 2
+    },
+    {
+     "id": "bit",
+     "text": "Bit hunts bugs",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Where this goes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "code-8-ex-largest",
+    "code-8-ex-one-to",
+    "code-8-ex-classify",
+    "code-8-ch-checkpoint"
+   ]
+  },
+  {
+   "id": "code-objects",
+   "num": 20,
+   "title": "Blueprints: Objects and Classes",
+   "sub": "Keeping data and actions together: classes and objects, attributes, methods, self and this, and when a class is better than a dictionary",
+   "part": "code",
+   "time": 50,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "why",
+     "text": "Data and actions that belong together",
+     "level": 2
+    },
+    {
+     "id": "problem",
+     "text": "The problem: things in pieces",
+     "level": 2
+    },
+    {
+     "id": "class",
+     "text": "A class is a blueprint; an object is the thing built",
+     "level": 2
+    },
+    {
+     "id": "methods",
+     "text": "Methods: actions that belong to the object",
+     "level": 2
+    },
+    {
+     "id": "many",
+     "text": "Many objects, one blueprint",
+     "level": 2
+    },
+    {
+     "id": "choose",
+     "text": "Dictionary or class?",
+     "level": 2
+    },
+    {
+     "id": "bit",
+     "text": "Bit’s fleet",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Where this goes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "code-9-ex-counter",
+    "code-9-ex-rectangle",
+    "code-9-ex-drain",
+    "code-9-ex-design",
+    "code-9-ch-checkpoint"
+   ]
+  },
+  {
+   "id": "code-capstone",
+   "num": 21,
+   "title": "Capstone: Bit’s Delivery Run",
+   "sub": "Use every idea from the part together: three delivery runs for Bit and a small project that builds a delivery report with a class, a list, a dictionary and tests",
+   "part": "code",
+   "time": 70,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "job",
+     "text": "The job",
+     "level": 2
+    },
+    {
+     "id": "run1",
+     "text": "Run 1: one delivery",
+     "level": 2
+    },
+    {
+     "id": "run2",
+     "text": "Run 2: two parcels",
+     "level": 2
+    },
+    {
+     "id": "run3",
+     "text": "Run 3: round the ring",
+     "level": 2
+    },
+    {
+     "id": "project",
+     "text": "Project: the delivery log",
+     "level": 2
+    },
+    {
+     "id": "read",
+     "text": "What you can read now",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Where to go next",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "code-10-pr-delivery-log#0",
+    "code-10-pr-delivery-log#1",
+    "code-10-pr-delivery-log#2",
+    "code-10-pr-delivery-log#3",
+    "code-10-pr-delivery-log#4",
+    "code-10-pr-delivery-log#5",
+    "code-10-ex-fizzbuzz",
+    "code-10-ex-palindrome",
+    "code-10-ex-plan",
+    "code-10-ch-checkpoint"
    ]
   },
   {

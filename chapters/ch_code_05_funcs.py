@@ -284,7 +284,7 @@ blocks = [
 
     H2('Where this goes next', 'next'),
     P('''You can now write a program that remembers, decides, repeats and has its own named skills. What it still cannot do is deal with **many** things at once. Bit's route, a list of parcels, the
-    devices on a network. That is the [next chapter](#code-lists). Functions come back in the shell as well ([Shell Scripting](#scripting) uses `name() { ... }`) and get a much fuller treatment in
+    devices on a network. That is the [next chapter](#code-lists). Functions already appeared in the shell ([Shell Scripting](#scripting) uses `name() { ... }`) and get a much fuller treatment in
     [Python Flow](#py-flow) (default arguments, `*args`, keyword arguments) and in [JavaScript in Depth](#js-deeper) (arrow functions, closures, `async`).'''),
 ]
 
@@ -311,4 +311,4 @@ CHAPTER = chapter('code-funcs', 'Functions: Teaching Bit New Skills',
                    'Explain scope: why the boxes inside a function are private to the call',
                    'Read the call stack when one function calls another',
                    'Split a program into small, well-named functions'],
-                  blocks, terms, level='basics', part='code', file='05.05-code-funcs.gm')
+                  blocks, terms, level='basics', part='code', file='11.05-code-funcs.gm')

@@ -171,8 +171,8 @@ blocks = [
                'Write a function that returns the label of the *first* late delivery, or nothing if there are none.')),
 
     H2('What you can read now', 'read'),
-    P('''Everything in the rest of the book is built from the pieces you have just used. This table says where each idea comes back, so you can see the whole book as the same few ideas in different places.'''),
-    TABLE(['Idea', 'In the shell', 'In Python', 'In JavaScript and the web'], [
+    P('''Everything in the book is built from the pieces you have just used. This table says where each idea appears, in the shell you have already worked through and in the Python and JavaScript parts still to come, so you can see the whole book as the same few ideas in different places.'''),
+    TABLE(['Idea', 'In the shell (earlier)', 'In Python (later)', 'In JavaScript and the web (later)'], [
         ['Boxes and values', '[Shell variables](#zsh-basics)', '[Python Basics](#py-basics)', '[JavaScript Fundamentals](#js-basics)'],
         ['Decisions', '`if [[ ... ]]` in [Shell Scripting](#scripting)', '[Python Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
         ['Loops', '`for` and `while` in [Shell Scripting](#scripting)', '[Python Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
@@ -180,16 +180,16 @@ blocks = [
         ['Lists and dictionaries', 'arrays and associative arrays in [Shell Scripting](#scripting)', '[Python Data Structures](#py-data)', '[JavaScript in Depth](#js-deeper), JSON in [APIs](#apis)'],
         ['Debugging', '`set -x` and exit codes in [Shell Scripting](#scripting)', '[Errors, Debugging and Testing](#py-errors)', '[DevTools](#devtools)'],
         ['Objects', '(not in the shell)', '[Classes and Idiomatic Python](#py-oop)', '[The DOM](#dom): every element is an object'],
-    ], 'The same ideas, later in the book'),
+    ], 'The same ideas, in the shell and later in the book'),
 
     H2('Where to go next', 'next'),
     P('''You can now read and write small programs in two languages, and you know the ideas well enough to learn a third in a weekend. Where next depends on what you are after.'''),
     TABLE(['If you want to', 'Go to', 'Why'], [
-        ['carry on through the book in order', '[zsh Fundamentals](#zsh-basics)', 'the shell is the same ideas again, typed instead of written in a file, and everything after it (networks, servers, security) is driven from it'],
+        ['carry on through the book in order', '[See Your Own Network](#net-local)', 'you now have the shell and two languages, and networking is the first place you use them together; servers and security build on it'],
         ['go deeper in Python', '[Python Start](#py-start)', 'a full tour of the language, with the exercises that tell you whether you really have it'],
         ['build things for the browser', '[How the Web Works](#web-intro)', 'HTML and CSS give the JavaScript something to control'],
         ['understand what is behind a website', '[Server Basics](#servers) and [APIs](#apis)', 'servers are programs; APIs are functions called over a network'],
-        ['practise the planning side first', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts and git: the work around the code'],
+        ['revisit the planning side', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts and git: the work around the code'],
     ], 'A map for your next step'),
     P('''Keep a habit that costs nothing: when you meet a new idea in the rest of the book, say which of Bit's chapters it is a version of. Most of the time the answer is "loops, with a different word".'''),
 
@@ -246,6 +246,6 @@ CHAPTER = chapter('code-capstone', 'Capstone: Bit’s Delivery Run',
                   ['Break a job into pieces and map each piece to a tool you know',
                    'Combine loops, decisions, sensors and functions to solve a task that works on many maps',
                    'Build a small program with a class, a list of dictionaries, a counting dictionary and tests',
-                   'Say where each idea comes back later in the book',
+                   'Say where each idea appears in the shell, in Python and in JavaScript',
                    'Choose what to learn next'],
-                  blocks, terms, level='basics', part='code', file='05.10-code-capstone.gm')
+                  blocks, terms, level='basics', part='code', file='11.10-code-capstone.gm')

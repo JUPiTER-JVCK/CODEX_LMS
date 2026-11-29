@@ -1,6 +1,6 @@
 # CODEX_LMS
 
-A hands-on, book-style course for learning on a Mac: how to write code at all (Python and JavaScript side by side, with a robot you can watch), macOS Terminal (zsh), networking (including VPNs and tunnels), Python, web development
+A hands-on, book-style course for learning on a Mac: macOS Terminal (zsh), how to write code at all (Python and JavaScript side by side, with a robot you can watch), networking (including VPNs and tunnels), Python, web development
 (HTML, CSS, JavaScript, DevTools, DOM, XML, cookies and tracking, Node.js), servers, APIs, encryption and cloud, and security
 (Wireshark packet analysis, nmap scanning, hardening, log triage and incident response, and a 12-chapter Ethical Hacking course). It is one
 self-contained web page with runnable Python and JavaScript, a simulated terminal, interactive labs, exercises
@@ -8,7 +8,7 @@ with automatic checks, quizzes and projects.
 
 - 76 chapters in 12 parts, 883 command cards, 366 exercises
 - An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below)
-- A **Learn to Code** part right after Foundations, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
+- A **Learn to Code** part right after the shell, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
 - A Cookies, Tracking and Privacy chapter in the Web part (what a cookie is, `Set-Cookie` attributes, sessions and their attacks, third-party cookies, fingerprinting, profiles and prediction, browser defences, cookie forensics), with nine interactive labs whose rules are checked against a real Chromium
 - A VPNs and Tunnels chapter in the Networking part (WireGuard, IPsec/IKEv2, OpenVPN, MTU, leaks) and an Nmap chapter in the Projects part (scan types, host discovery, version and OS detection, NSE, ndiff, the defender's view), each with interactive diagrams
 - A Cisco IOS cheat sheet in the Reference part: modes, help keys, output filters, 69 IOS command cards with examples, and a DHCP & DNS lab infographic
@@ -42,7 +42,7 @@ in-page Python needs to be served over HTTP.
 
 ## Learn to Code
 
-A ten-chapter part between Foundations and the shell (`chapters/ch_code_*.py`). It follows one robot, **Bit**, who lives on a grid and does exactly what the program says. Every idea comes three ways: **see it**
+A ten-chapter part between the shell and Networking (`chapters/ch_code_*.py`). It follows one robot, **Bit**, who lives on a grid and does exactly what the program says. Every idea comes three ways: **see it**
 (a stepper that runs a short program one line at a time), **try it** (editable code in the page) and **why it exists** (the problem the idea was invented to solve). Every example is written in Python and in
 JavaScript, line for line; a switch at the top of each widget shows one language or both, and the choice is remembered.
 
