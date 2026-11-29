@@ -87,7 +87,6 @@ def toc(book):
     for i, c in enumerate(chs):
         out.append({
             'id': c['id'], 'num': i, 'title': c['title'], 'sub': c.get('sub', ''), 'part': c.get('part', 'found'),
-            **({'section': c['section']} if c.get('section') else {}),
             'time': c.get('time') or 0, 'level': c.get('level', ''),
             'sections': [{'id': b['id'], 'text': b['text'], 'level': b['level']}
                          for b in c['blocks'] if b['t'] == 'h' and b.get('level') == 2],

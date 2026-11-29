@@ -443,4 +443,3 @@ table{font:13.5px/1.45 var(--font-ui)}th{font-size:11px}th,td{padding:6px 11px}
 /* touch screens: iOS zooms the page into any text field under 16px, so give them 16px */
 @media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]),select,textarea{font-size:max(16px,1em)!important}}
 
-.navsec{margin:8px 0 2px;padding:0 8px 0 21px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600}

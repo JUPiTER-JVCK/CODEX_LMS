@@ -197,7 +197,7 @@ terms = [
     ('capstone', 'a final project that applies a course\'s skills together, rather than one at a time'),
 ]
 
-CHAPTER = chapter('hack-blue', 'Ethical Hacking 12: Defence, Reporting and a Capstone',
+CHAPTER = chapter('hack-blue', 'Defence, Reporting and a Capstone',
                   'A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end',
                   'hack-modern', 150,
                   ['Map a detection you built in this course to the ATT&CK technique it watches for, and say what data source it needs',
@@ -205,4 +205,4 @@ CHAPTER = chapter('hack-blue', 'Ethical Hacking 12: Defence, Reporting and a Cap
                    'Write a finding that states evidence, business impact and a specific fix, and order a report by severity',
                    'Run reconnaissance, at least two attack techniques, detection and reporting together on one scoped target',
                    'Name a concrete next step (a hosted range, a certification, a bug-bounty programme) for continuing past this course'],
-                  blocks, terms, level='advanced', part='proj', file='45h-12-blue.gm', section='Ethical Hacking')
+                  blocks, terms, level='advanced', part='hack', file='43h-12-blue.gm')
