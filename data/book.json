@@ -394,14 +394,14 @@
     },
     {
      "t": "p",
-     "text": "The book has nine parts that build on each other, then two capstones and two reference chapters. You can jump around, but the order is chosen so that each chapter only uses what came before it.",
+     "text": "The book has ten parts that build on each other, then two capstones and two reference chapters. You can jump around, but the order is chosen so that each chapter only uses what came before it.",
      "line": 137
     },
     {
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-05 ──▶ ⟪y:ZSH⟫ 06-11 ──▶ ⟪m:LEARN TO CODE⟫ 12-21 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 22-30 ──▶ ⟪m:PYTHON⟫ 31-39 ──▶ ⟪r:WEB⟫ 40-50 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS, APIs & CLOUD⟫ 51-52 ──▶ ⟪r:SECURITY⟫ 53-56 ──▶ ⟪r:PROJECTS⟫ 57-59\n     services, logs,                 Wireshark, nmap,   netkit, LAN dashboard,\n     nginx, cloud                    hardening, triage  roadmap",
+     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-05 ──▶ ⟪y:ZSH⟫ 06-11 ──▶ ⟪m:LEARN TO CODE⟫ 12-21 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 22-30 ──▶ ⟪m:PYTHON⟫ 31-39 ──▶ ⟪r:WEB⟫ 40-50 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS, APIs & CLOUD⟫ 51-52 ──▶ ⟪r:SECURITY⟫ 53-63 ──┐\n     services, logs,                 ciphers to PKI,  │\n     nginx, cloud                    blockchain, TLS  │\n  ┌───────────────────────────────────────────────────┘\n  └▶ ⟪r:ETHICAL HACKING⟫ 64-75 ──▶ ⟪r:PROJECTS⟫ 76-81\n     attack your own lab,      Wireshark, nmap, hardening,\n     then detect and report    netkit, LAN dashboard, roadmap",
      "line": 139
     },
     {
