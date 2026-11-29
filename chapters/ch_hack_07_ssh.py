@@ -5,6 +5,7 @@ from lib import *
 blocks = [
     P('''[Remote Access with SSH](#ssh) showed how to set up and use SSH. This chapter looks at the same protocol from across the table: what an attacker sees when they reach an SSH service, which of its design decisions get abused, how an SSH connection becomes a path
     further into a network, and what each of those leaves in a log. SSH is the right protocol to study closely, because it is both the most common way to administer a server and the most common thing a scanner finds already open.'''),
+    WIDGET('hkhero', ch='ssh'),
     CALLOUT('deep', 'Protocol lens: trust, placed twice',
             'Every SSH connection asks two separate trust questions, and they are easy to confuse. "Is this really the server I think it is?" is answered by the **host key**. "Is this really the user it claims to be?" is answered by **authentication** (a password, a key, or both). '
             'Almost every weakness in this chapter is one of those two questions being skipped, cached carelessly, or answered by a check that trusts the network more than it should.'),
@@ -48,6 +49,7 @@ blocks = [
     P('''That warning has an honest explanation most of the time: the server was reinstalled, or its key was rotated on purpose. It also has a dishonest one: something between you and the server is now answering in the server\'s place (see [Spoofing and Man-in-the-Middle](#hack-spoof)
     for how an attacker gets onto that path). The only way to tell them apart is to **verify the new fingerprint out of band**, by phone, by a signed note, or against a value you saved when you built the server, never by just answering "yes" because the prompt is in your way.
     `StrictHostKeyChecking=no` and `ssh -o UserKnownHostsFile=/dev/null`, both common in scripts and CI, turn this whole check off; use them only against disposable hosts whose identity does not matter.'''),
+    WIDGET('hktofu'),
     RUN('''
         import hashlib, base64
 
@@ -71,7 +73,9 @@ blocks = [
     P('''Two attack shapes look different in a log, and the difference matters for the response. **Brute force** is one account, many passwords, usually from one source: `MaxAuthTries` (default 6) caps attempts per connection, so the source reconnects repeatedly.
     **Password spraying** is many accounts, one or a few passwords each, often from one source and sometimes from many: it is built to stay under per-account lockout thresholds. The practice terminal\'s `sec/auth.txt` (introduced in [chapter 1](#hack-rules)) has an example of each,
     from the same two source addresses you have already met.'''),
+    WIDGET('hkspray'),
     WIDGET('sim', cwd='~/lab', chapter='hack-ssh'),
+    WIDGET('hkauthlog'),
     P('''Work out the classification in code, the way a detection rule would:'''),
     EX('hack-ssh-ex-classify', 'Brute force, spray, or neither?', 'py',
        '''`EVENTS` holds `(source, account, outcome)` triples for one window. Write `classify(events)` returning, per source, one of `"brute-force"` (every attempt is against the **same** account, and there are **5 or more** attempts), `"spray"` (**4 or more distinct accounts**, at most 2 attempts each on average)
@@ -186,6 +190,7 @@ blocks = [
         '''),
     P('''Read the local-forward picture against the remote-forward one: the first makes something *beyond* the server reachable from you; the second makes something *on you* reachable from anyone who can reach the server. A remote forward is the shape of a classic "phone home" tunnel:
     a foothold on one machine opens a port on a second machine that leads straight back to the attacker\'s own box, through a connection the attacker made outbound (so it crosses NAT and most firewalls without any inbound rule at all).'''),
+    WIDGET('hkpivot'),
     EX('hack-ssh-ex-forward', 'Which forward reaches what?', 'py',
        '''Write `reachable(forwards)`, where each forward is a dict with `kind` (`"L"` or `"R"`), `listen_port`, `dest_host` and `dest_port`. For an `"L"` forward, return a pair meaning *"a connection to `localhost:listen_port` on the client reaches `dest_host:dest_port` as the server sees it"*,
        as the string `f"client:{listen_port} -> (via server) -> {dest_host}:{dest_port}"`. For an `"R"` forward, reverse the direction: `f"server:{listen_port} -> (via client) -> {dest_host}:{dest_port}"`. Print one line per forward, in the order given.''',

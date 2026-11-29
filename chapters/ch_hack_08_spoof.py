@@ -18,6 +18,7 @@ ARP_TABLE = [
 blocks = [
     P('''[SSH](#hack-ssh) raised a question it could not answer: a forged host key only works if the attacker can get **onto the path** between you and the server in the first place. This chapter is about how that happens on a local network, what it lets an attacker see and change,
     and why it matters less today than it once did, without mattering not at all. Of everything in this course, spoofing is the clearest case of a protocol doing exactly what it was designed to do, for an audience that no longer deserves the trust it assumes.'''),
+    WIDGET('hkhero', ch='spoof'),
     CALLOUT('danger', 'Observe and detect in this chapter; nothing here sends a forged packet',
             'Every example below is inert data to read, not a tool run against a target: a saved ARP table, a time series, a packet\'s *shape* described in a diagram. Interception tools exist (ettercap, bettercap, arpspoof are the common names) and a real engagement sometimes needs them, '
             'under explicit written permission and inside a defined window, because intercepting traffic that is not yours is both a serious breach of trust and, almost everywhere, a crime. This chapter teaches you to recognise the attack and build the detection for it, which is the '
@@ -30,6 +31,7 @@ blocks = [
     P('''[How Networks Work](#networks) introduced ARP: a device that needs a neighbour\'s hardware address broadcasts "who has 192.168.1.1?" and the owner replies "that\'s me, at this MAC". Nothing in the protocol proves the reply came from the real owner, and most operating systems will even
     accept a reply that **nobody asked for** (a "gratuitous ARP") and update their cache on the strength of it alone. ARP spoofing exploits exactly that: send a victim an unsolicited reply claiming to be the router, and its outbound traffic now goes to you first. Do the same to the router, claiming to be
     the victim, and you can relay traffic in both directions, reading and optionally altering it before passing it on. That is the mechanism behind the term **man-in-the-middle**: not a single clever trick, but one cheap forgery that moves you onto a path you were never on.'''),
+    WIDGET('hkarp'),
     P('''The practice terminal\'s `sec/arp.txt` (from [chapter 1](#hack-rules)) is a Mac\'s ARP cache during exactly this. Read it the way [chapter 4](#hack-enum) read a resolver log: look for the one fact that should never be true.'''),
     WIDGET('sim', cwd='~/lab', chapter='hack-spoof'),
     P('''One MAC address answers for two different names and addresses: the router and the Pi. A device cannot be in two places on the network at once, so either an inventory label is wrong, or that MAC is impersonating both of them, which is precisely what poisoning each side\'s cache
@@ -151,6 +153,7 @@ for name in spoofed_identities(ARP_TABLE):
         ['The server name in the TLS handshake (SNI), unless Encrypted Client Hello is in use', 'Read cookies, tokens or form data sent over HTTPS'],
         ['Traffic volume, timing and rough size (enough for some traffic-analysis attacks)', 'Forge a certificate for a domain it does not control, without a compromised or coerced certificate authority'],
     ], 'What on-path position does and does not give an attacker'),
+    WIDGET('hktls'),
     P('''It can still cause real damage short of reading content. Replacing an **unencrypted** redirect or resource (an `http://` login page, or a software update fetched without integrity checking) is still fully live, which is what **SSL stripping** did at scale before **HSTS** (`Strict-Transport-Security`)
     and browser preload lists closed most of that gap by refusing to ever downgrade a known HTTPS site to plain HTTP. An on-path attacker can also simply **drop or delay** packets, which no amount of encryption prevents; that is a different class of harm (denial of service) and out of scope for a test unless
     your rules of engagement say otherwise.'''),
@@ -182,6 +185,7 @@ for name in spoofed_identities(ARP_TABLE):
     *forged* address with traffic many times the request\'s size, which is the mechanism behind a class of denial-of-service attack. This course does not cover running one; the only thing worth knowing as a defender is the single standard fix, **BCP 38 / source address validation**: an ISP or network operator
     configures its edge routers to drop any outgoing packet whose source address could not legitimately originate from that network. Second, and more directly testable in your own lab, a service that trusts a client\'s claimed IP address for anything (an allow-list, a "trusted internal network" check, a rate limit
     key) is trusting a field the client can set to whatever it likes unless something upstream has already validated it.'''),
+    WIDGET('hkreflect'),
     CHECK('hack-spoof-checkpoint', 'Spoofing checkpoint',
           Q('Why does an unsolicited ("gratuitous") ARP reply work at all?',
             [('ARP requires a signature that is easy to forge', False), ('Most systems accept and cache an ARP reply even when they never asked the question', True), ('It only works over Wi-Fi', False), ('ARP is encrypted but the key is public', False)],

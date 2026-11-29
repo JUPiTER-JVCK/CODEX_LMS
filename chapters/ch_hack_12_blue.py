@@ -7,6 +7,7 @@ blocks = [
     P('''Every chapter in this course has ended the same way: here is the attack, and here is what it leaves for the defender to see. This last chapter makes that habit explicit and permanent. First, a single table that turns nine chapters of exercises into a detection inventory, because scattered
     knowledge is not the same as a plan. Then the one skill nothing else in this course has taught: **writing it up**, since a finding nobody can act on changes nothing. Finally, a capstone that asks you to run a small version of the whole course, end to end, on your own lab, and report on it.'''),
 
+    WIDGET('hkhero', ch='blue'),
     H2('From finding to detection: closing the loop', 'detect'),
     P('''[Chapter 1](#hack-rules) introduced MITRE ATT&CK as a shared vocabulary for attacker techniques. Used well, it is also a planning tool for defence: for every technique your organisation (or your lab) is exposed to, there should be a named answer to "how would we notice?" Below is every
     detection this course actually built, read as exactly that kind of inventory. IDs are current as published; ATT&CK is revised over time, so treat a specific number as a pointer to look up, not an immutable fact.'''),
@@ -20,6 +21,7 @@ blocks = [
     ], 'This course\'s detections, as an inventory'),
     P('''Read the third column as a question, not a label: *does something in my own environment actually generate the log, metric or event this detector needs?* A detection you cannot run is a line in a slide deck, not a control. Every row above was built from data the course gave you directly
     (a saved log, a snapshot, a configuration); a real environment\'s version of the same row needs you to first confirm the underlying visibility exists at all.'''),
+    WIDGET('hkcov'),
     EX('hack-blue-ex-coverage', 'Which techniques have you actually covered?', 'py',
        '''`DETECTIONS` lists `(technique, has_data_source)` pairs: whether your own environment currently produces the log or event a detection needs. Write `gaps(detections)`, returning the sorted list of techniques where `has_data_source` is `False`. Print each one prefixed with `"GAP: "`.''',
        '''
@@ -89,6 +91,7 @@ blocks = [
         for title, impact, likelihood in findings:
             print(f"{severity(impact, likelihood):8} {title}")
         '''),
+    WIDGET('hkrisk'),
     P('''Apply this, honestly, to findings from your own course projects rather than to invent new ones: the next exercise formats exactly that kind of finding for a report.'''),
 
     H2('Writing it up: the report is the deliverable', 'report'),
@@ -102,6 +105,7 @@ blocks = [
     ], 'The shape of a report'),
     P('''Every finding entry earns its place by answering four questions a reader actually has: **what did you find**, **how do you know** (evidence, not assertion), **why does it matter to this specific organisation** (not a generic severity label alone), and **what exactly should change**. A fix
     that says "harden the server" is not a fix; "set `PasswordAuthentication no` in `/etc/ssh/sshd_config` on web01 and restart sshd" is.'''),
+    WIDGET('hkfinding'),
     EX('hack-blue-ex-report', 'Format and order a findings table', 'py',
        '''`FINDINGS` is a list of dicts with `title`, `severity` (one of `"Critical"`, `"High"`, `"Medium"`, `"Low"`), `evidence` and `fix`. Write `format_finding(f)`, returning a single string in the exact form
        `f"### {title} [{severity}]\\nEvidence: {evidence}\\nFix: {fix}"`. Write `report(findings)`, returning the formatted findings **joined with a blank line between them**, ordered most severe first (`Critical` > `High` > `Medium` > `Low`); findings of equal severity keep their original relative order.
@@ -156,6 +160,7 @@ blocks = [
             '**Write the fix you would actually accept**: a vague "improve input validation" tells an engineer nothing to do on Monday morning; the exact header, the exact config line, or the exact code change does.'),
 
     H2('The capstone: run the whole course once, end to end', 'capstone'),
+    WIDGET('hkmap', cur='hack-blue'),
     PROJECT('hack-blue-pr-capstone', 'A complete, reported engagement against your own lab', 'advanced', 180,
             ['scoping', 'reconnaissance', 'enumeration', 'at least one exploitation technique', 'detection', 'reporting'],
             P('''This is the course, run once from the beginning, on a scale small enough to finish and a scope narrow enough to be safe: the lab you built in [chapter 1](#hack-rules) (Juice Shop, and any VM you added since). Produce one deliverable: a written report, in the shape this chapter

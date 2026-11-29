@@ -7,6 +7,7 @@ blocks = [
     P('''Every chapter so far has been about one host, one protocol, one application. Most organisations today do not run a rack of servers you could point `nmap` at; they run identity providers, cloud consoles, container platforms and a supply chain of other people\'s code, stitched together by
     APIs and automation. The attack surface moved there with them, and so did real breaches: a leaked cloud key, an over-broad permission, a poisoned dependency and a stolen SSO session now cause more damage, more often, than a classic network exploit. This chapter is a map of that surface, built
     entirely from ideas the course has already given you, pointed at a bigger target.'''),
+    WIDGET('hkhero', ch='modern'),
     CALLOUT('deep', 'Protocol lens: delegation is new surface',
             'Single sign-on, OAuth and federated cloud identity all solve a real problem (one login instead of a hundred passwords) by **delegating trust**: a user authenticates once, and a token stands in for them everywhere they go next. [SSH\'s host keys and certificates](#hack-ssh) asked who proves identity '
             'and for how long; [Web and API Attacks](#hack-web) showed a token proves possession, not intent. Delegated identity multiplies both questions: a stolen token is not one door, it is every door the token was scoped to, and a validation mistake in the handoff (as you will see with OAuth redirects) '
@@ -92,6 +93,7 @@ blocks = [
         ['An exposed management API or dashboard with default credentials', 'the enumeration checklist in [chapter 4](#hack-enum)', 'authenticate every management surface; never expose it to the public Internet at all if a VPN or bastion will do'],
     ], 'Cloud weaknesses, read as familiar ideas at scale'),
 
+    WIDGET('hkiam'),
     H2('Containers: one misconfigured flag, the whole host', 'containers'),
     P('''[Chapter 1](#hack-rules) had you run a deliberately vulnerable container with `-p 127.0.0.1:3000:3000` specifically so it could not reach the rest of your network. The flags that make a container **safer by default** also have risky opposites, and they appear constantly in real manifests because
     they are also the flags that make something "just work" fastest during development.'''),
@@ -102,6 +104,7 @@ blocks = [
         ['Volume mounts', 'the Docker socket (`/var/run/docker.sock`) or `/` mounted in', 'a container with the Docker socket can create a new, privileged container and effectively control the whole host', 'mount only the specific paths a container needs, never the socket or the root filesystem'],
         ['Image tag', '`:latest`, or no tag', 'the exact code running is whatever `latest` happened to mean at pull time, which can silently change and cannot be reproduced for an audit', 'pin an exact version or, better, a content digest (`image@sha256:...`)'],
     ], 'Container configuration: safe default vs. risky value'),
+    WIDGET('hkcontainer'),
     EX('hack-modern-ex-container', 'Audit a set of container specs', 'py',
        '''`SPECS` is a list of dicts with `name`, `privileged` (bool), `capabilities` (list of strings), `host_network` (bool), `volumes` (list of host-path strings) and `image` (a string, possibly ending `:latest` or with no tag at all, i.e. no colon). Write `findings(spec)` returning a list of short
        strings for one spec, using these rules: `"privileged"` if `privileged` is true; `"capability: X"` for each capability in `{"SYS_ADMIN", "NET_ADMIN"}` that appears; `"host network"` if `host_network` is true; `"docker socket mounted"` if `/var/run/docker.sock` is among `volumes`; `"unpinned image"`
@@ -172,6 +175,7 @@ blocks = [
     protocol with a trust question, and it is where real, repeated vulnerabilities have been found: the **redirect URI**.'''),
     P('''An OAuth client registers, in advance, which URIs it is allowed to be sent back to after login. If the identity provider checks that URI loosely, an attacker can register or control a URI that merely **starts with** an allowed value, and have authorisation codes or tokens delivered to a
     server of their own instead. The fix is the same lesson [chapter 1\'s](#hack-rules) scope checker taught about domain names: match **exactly**, or against an explicit, closed set, never with `startswith`.'''),
+    WIDGET('hkoauth'),
     EX('hack-modern-ex-redirect', 'Validate an OAuth redirect URI correctly', 'py',
        '''Write `is_allowed(uri, registered)`, where `registered` is a set of exact redirect URIs. Return `True` only when `uri` is **exactly** one of `registered`. Then write `naive_is_allowed(uri, registered)`, which (incorrectly, for comparison) returns `True` when `uri` **starts with** any registered
        value. Print both verdicts for each URI in `ATTEMPTS`.''',
@@ -236,6 +240,7 @@ blocks = [
         ['**Compromised maintainer account or build pipeline**', 'a real, previously trustworthy package starts shipping malicious code in a routine update, because its publishing credentials or CI pipeline were taken over, not because the source code review failed', 'pin exact versions or digests for anything security-sensitive; review dependency updates, not just initial additions; the semver lesson applies in reverse: a wide range (`^1.0.0`) accepts this update automatically and silently'],
         ['**Unsigned or unverifiable releases**', 'there is no way to confirm a downloaded package matches what its source actually built', 'provenance and SBOM efforts (Sigstore, SLSA, a signed Software Bill of Materials) aim to make "this binary came from this exact source commit" checkable, the same ambition certificate transparency has for TLS'],
     ], 'Supply-chain attack shapes'),
+    WIDGET('hksupply'),
     P('''`npm audit`, GitHub\'s Dependabot and similar tools compare your lockfile against a database of known-vulnerable versions, which is a read-only check you should already be running; they do not, by themselves, catch a brand-new malicious release of a package that has no known vulnerability yet,
     which is exactly what the harder attacks above rely on.'''),
     P('''**CI/CD pipelines** deserve one closing note because they combine nearly every theme in this chapter: a pipeline typically holds long-lived cloud credentials (the leaked-key risk from the IAM section), runs containers to build and test code (the container risks above), and pulls dependencies
