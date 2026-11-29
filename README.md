@@ -1,13 +1,15 @@
 # CODEX_LMS
 
 A hands-on, book-style course for learning on a Mac: how to write code at all (Python and JavaScript side by side, with a robot you can watch), macOS Terminal (zsh), networking (including VPNs and tunnels), Python, web development
-(HTML, CSS, JavaScript, DevTools, DOM, XML, cookies and tracking, Node.js), servers, APIs, encryption and cloud, and security
-(Wireshark packet analysis, nmap scanning, hardening, log triage and incident response, and a 12-chapter Ethical Hacking course). It is one
+(HTML, CSS, JavaScript, DevTools, DOM, XML, cookies and tracking, Node.js), servers, APIs and cloud, and security (an eleven-chapter Security part:
+cryptography from plaintext and ciphers to PKI, blockchain, and network security from firewalls to TLS and IPsec; an Ethical Hacking part; and, in Projects, Wireshark packet analysis, nmap scanning,
+hardening, log triage and incident response). It is one
 self-contained web page with runnable Python and JavaScript, a simulated terminal, interactive labs, exercises
 with automatic checks, quizzes and projects.
 
-- 76 chapters in 12 parts, 883 command cards, 366 exercises
+- 86 chapters in 12 parts, 886 command cards, 396 exercises
 - An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below)
+- A **Security** part of eleven chapters in five sections (Cryptography, Encryption, Trust and PKI, Blockchain, Network Security), with twenty interactive labs, seven step-through message sequences and a dozen diagrams placed inside the sections that teach them (see *The Security part* below)
 - A **Learn to Code** part right after Foundations, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
 - A Cookies, Tracking and Privacy chapter in the Web part (what a cookie is, `Set-Cookie` attributes, sessions and their attacks, third-party cookies, fingerprinting, profiles and prediction, browser defences, cookie forensics), with nine interactive labs whose rules are checked against a real Chromium
 - A VPNs and Tunnels chapter in the Networking part (WireGuard, IPsec/IKEv2, OpenVPN, MTU, leaks) and an Nmap chapter in the Projects part (scan types, host discovery, version and OS detection, NSE, ndiff, the defender's view), each with interactive diagrams
@@ -97,8 +99,8 @@ respect reduced-motion settings.
 | TTL and traceroute | Reachability, Latency and Path | why each hop answers |
 | Take a packet apart | Packet Capture | hex dump of a TCP SYN and a DNS query, field by field |
 | TCP flags byte | Reference, Wireshark Cheat Sheet | click flag bits; the hex value, the `tcp.flags` filter and what the combination means |
-| Avalanche effect | Encryption, hashes | one changed character flips about half the SHA-256 bits |
-| How long to guess it? | Encryption, passwords | entropy vs fast and slow hashes |
+| Avalanche effect | Hashing, MACs and Password Storage, hashes | one changed character flips about half the SHA-256 bits |
+| How long to guess it? | Hashing, MACs and Password Storage, passwords | entropy vs fast and slow hashes |
 | Decode, forge, verify a JWT | APIs | the payload is readable; editing it breaks the signature |
 
 ## VPN and nmap diagrams
@@ -137,6 +139,59 @@ The Cookies, Tracking and Privacy chapter (Web development, after the DOM; point
 | The tracker's-eye view | Third-party cookies | one tracker on three sites under third-party cookies allowed, blocked (Safari) and partitioned (Firefox), with a hashed-email shortcut |
 | Does deleting cookies end tracking? | Tracking without cookies | six tracking methods against six things you can do, with the reason for each of 36 cells |
 | One browser in a crowd | the same section | a made-up population of 100,000 browsers narrowed by device, browser, screen, time zone, language, fonts and graphics; plus the details your own browser gives away |
+
+## The Security part
+
+Eleven chapters in five sidebar sections (a chapter's `section=` argument makes the sidebar show the sub-heading), in an order that builds: every chapter uses tools the earlier ones introduced.
+The chapter id `crypto` and the ids of every exercise and checkpoint that already existed are unchanged, so saved progress and links keep working. Wireshark, Nmap and Defending Your Mac and Servers are in the Projects part, and Ethical Hacking has its own part.
+
+| Section | Chapter (id) | Covers |
+|---|---|---|
+| **Cryptography** | Cryptography Foundations (`crypto`) | security goals; plaintext, ciphertext and clear text; Kerckhoffs's principle and how ciphers are attacked; key length, key space, block, digest and other sizes, security strength and NIST equivalences; entropy, TRNG/PRNG/CSPRNG and predictability (a Mersenne Twister clone, a cracked LCG, famous randomness failures); computational overhead, size, latency and longevity limits; levels of encryption; steganography, tokenization and masking |
+| | Classical Ciphers (`crypto-classical`) | substitution (Caesar, ROT13, affine, general), frequency analysis, Vigenère and the index of coincidence, transposition, the XOR cipher (single byte, repeating key, known plaintext), the one-time pad and the two-time pad, stream ciphers and malleability |
+| | Hashing, MACs and Password Storage (`crypto-hashing`) | the three hash resistances and the birthday bound (found live), MD5/SHA-1 and length extension, uses of hashes, salt, pepper and key stretching (Argon2id, scrypt, bcrypt, PBKDF2), HMAC built by hand, constant-time comparison |
+| **Encryption** | Symmetric Encryption (`crypto-symmetric`) | DES to AES to ChaCha20, block and stream ciphers, a Feistel network, AES round by round (a verified pure-Python AES-128), modes (ECB, CBC, CTR, GCM, XTS), padding oracles, AEAD, HKDF and envelope encryption, overhead, encrypting on a Mac |
+| | Asymmetric Cryptography (`crypto-asymmetric`) | trapdoor functions, RSA from scratch, why textbook RSA needs padding, Diffie-Hellman and its man in the middle, forward secrecy, elliptic curves on a toy curve and on secp256k1, hybrid encryption, post-quantum standards and sizes |
+| **Trust and PKI** | Digital Signatures (`crypto-signatures`) | what a signature proves, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks the key, signatures on a Mac, algorithm confusion, why trusting the key is a separate question |
+| | Digital Certificates and PKI (`crypto-pki`) | trust models, X.509 field by field, roots, intermediates and trust stores, chain validation, certificate types, ACME and lifetimes, a private CA, CRL/OCSP/stapling, Certificate Transparency and CA failures, TPM/HSM/Secure Enclave, key lifecycle, escrow and Shamir sharing, the vault project |
+| **Blockchain** | Blockchain (`blockchain`) | hash chains, Merkle trees and proofs, proof of work and consensus, keys, addresses and wallets, signed transactions, smart contracts, attacks, and when a blockchain is the right tool |
+| **Network Security** | Network Security Fundamentals (`netsec`) | defence in depth and the layer map, firewalls (stateless, stateful, NGFW, WAF), segmentation and DMZs, IDS/IPS, Wi-Fi security and 802.1X, zero trust, and a table of which control stops which attack |
+| | TLS (`tls`) | versions, the TLS 1.3 handshake, cipher suites, forward secrecy, resumption and 0-RTT, SNI/ECH/HSTS/mTLS, the attacks that shaped it, inspecting and configuring TLS |
+| | IPsec in Depth (`ipsec`) | AH, ESP and IKE, transport and tunnel mode, the ESP packet and overhead, security associations, IKEv2 and key derivation, the anti-replay window, NAT-T, MTU, strongSwan, troubleshooting, safe settings |
+
+The VPNs and Tunnels chapter stays in the Networking part (it compares IPsec with WireGuard and OpenVPN) and points at the IPsec chapter; Wireshark and Nmap (Projects) are the tools that show what these controls look like on the wire, and the chapters link to them.
+
+Twenty labs sit inside the sections they teach, in `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js` and `src/ws-9-crypto-c.js` (styles in `src/crypto.add.css`). The first fifteen use your browser's real Web Crypto, so the numbers are measured, not drawn; the last five are visual models whose arithmetic is checked against published values.
+
+| Lab | Where you find it | What it shows |
+|---|---|---|
+| How long to try every key? | Foundations, key length | key space against guesses per second, from DES to AES-256, in units of the age of the universe |
+| Entropy lab | Foundations, entropy | Shannon entropy against how a secret was generated; a weak generator predicted from three outputs, the OS generator not |
+| What does it cost on your device? | Foundations, overhead | hashing, AES-GCM, PBKDF2, ECDH, ECDSA, Ed25519 and RSA-2048 timed on your machine |
+| Cipher lab (Caesar tab) | Classical ciphers | crack a Caesar cipher by letter counts |
+| Classical cipher workbench | Classical ciphers | solve a substitution by hand with letter counts; find a Vigenère key length with the index of coincidence; a rail fence |
+| XOR lab | Classical ciphers | XOR at the bit level; two messages under one key, and the crib that reveals both |
+| One AES round, byte by byte | Symmetric, AES | the 4 × 4 state through SubBytes, ShiftRows, MixColumns and AddRoundKey, for any of the ten rounds; the states are the FIPS 197 Appendix B values and round 10 ends on the published ciphertext |
+| What does one changed block touch? | Symmetric, modes | ECB, CBC, CTR and GCM side by side: change a plaintext block and see which ciphertext blocks change, or damage a ciphertext block and see garbage, a flipped bit, or a refusal |
+| ECB picture | Symmetric, modes | a 64 × 64 picture encrypted with real AES in ECB, CBC and CTR; the outline survives ECB |
+| Cipher lab (AES-GCM tab) | Symmetric, AEAD | encrypt, flip one bit, watch decryption refuse |
+| RSA lab | Asymmetric, RSA | a toy key, encryption, and the attacker factoring *n* with the time it would take at real sizes |
+| Elliptic curves: adding points | Asymmetric, elliptic curves | the chord-and-tangent rule on the real curve, then the same curve modulo 17 with *k·G* hopping across the grid and a worked ECDH |
+| Sign and verify | Signatures | Ed25519, ECDSA P-256 and RSA-PSS: key and signature sizes, timing, tampering, wrong key |
+| Is this chain valid? | PKI, validation | eight scenarios (missing intermediate, expired, wrong name, self-signed, untrusted root, revoked, not a CA), step by step, with the curl and browser errors |
+| Hash chain and proof of work | Blockchain | edit a block and watch the links break; mine to repair; difficulty against hashes |
+| Merkle tree | Blockchain | edit a leaf, select one, see its inclusion proof |
+| Can an attacker rewrite the last payment? | Blockchain, attacks | the probability that a minority of the hash power ever catches up, by confirmations (Nakamoto's formula, checked against the whitepaper's table) |
+| Blast radius | Network Security Fundamentals, segmentation | pick a policy (flat, perimeter only, segmented, microsegmented) and a compromised host, and see which of eleven hosts it reaches, with and without lateral movement |
+| Firewall rules | Network Security Fundamentals | first match wins; reorder rules; stateless against stateful |
+| Decode a TLS cipher suite | TLS | key exchange, authentication, cipher, mode, hash, forward secrecy and a verdict |
+| An ESP packet, to scale | IPsec | tunnel and transport mode, ciphers, padding, NAT-T and whether it fits the MTU |
+| IKEv2 proposal negotiation | IPsec | which proposal is chosen, `NO_PROPOSAL_CHOSEN`, and weak algorithms refused |
+
+Seven **message sequences**, which you step through with Next or by clicking a row, show the exchanges that are hard to hold in your head: password storage and login, Diffie-Hellman, the same exchange under a man in the middle, hybrid encryption, ACME certificate issuance, OCSP stapling and the IKEv2 exchange. Twelve **diagrams** in the book's text style (the data lifecycle, key sizes and entropy drawn to scale, a worked Vigenère, HMAC, a Feistel round, CBC and CTR data flow, envelope encryption, signature sizes, wallet key derivation, IDS and IPS placement, a TLS record) are checked for alignment by `tools/lint_ascii.py`.
+
+The Python and JavaScript in the chapters is real and tested: a pure-Python AES-128 is checked against the FIPS 197 vectors, HKDF against RFC 5869, secp256k1 against the published coordinates of 2G, and the blockchain,
+Merkle and ESP-size code against independent calculations. `test/cryptoviz.py` drives every lab, `test/blocks.py` runs every code block and exercise in a real browser, and `tools/lint_ascii.py` checks the diagrams.
 
 ## Ethical Hacking course
 
@@ -212,6 +267,9 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 |---|---|
 | `data/book.json` | chapters 00-37 and 44-46 plus reference pages, as parsed JSON |
 | `chapters/ch_*.py` | chapters 38-41 (Servers, APIs & Cloud), Encryption (Security) and Wireshark, Nmap and Defending (Projects), written with the helpers in `chapters/lib.py` |
+| `chapters/ch_sec_01..11_*.py` | the eleven Security chapters (`41.01-foundations.gm` to `42.03-ipsec.gm`, in the sections Cryptography, Encryption, Trust and PKI, Blockchain and Network Security) |
+| `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js`, `src/ws-9-crypto-c.js`, `src/crypto.add.css` | the Security labs, visual models and message sequences, and their styles |
+| `test/cryptoviz.py` | every Security lab driven by clicks, in both themes and at phone width |
 | `data/outcache.json` | real outputs of every runnable block in chapters 38-43 |
 | `src/engine.js` | page engine: rendering, navigation, search, progress, runners, earlier widgets |
 | `src/ws-1..4-*.js`, `src/srv.add.css` | labs for chapters 38-41 |
@@ -277,12 +335,14 @@ and Node 20.19+ for the labs.
     python3 tools/chapters.py      # chapters/*.py -> data/new/*.json
     python3 tools/build.py         # -> dist/index.html, dist/toc.json (and pub.html for the Claude artifact host)
     (cd dist && python3 -m http.server 8765 &)
-    python3 test/blocks.py servers apis crypto cloud wireshark defend vpn nmap cookies \
+    python3 test/blocks.py servers apis crypto crypto-classical crypto-hashing crypto-symmetric crypto-asymmetric crypto-signatures crypto-pki blockchain \
+        netsec tls ipsec cloud wireshark defend vpn nmap cookies \
         hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue
     python3 test/labs.py           # every lab: placement, interaction, no console errors
     python3 test/hacklab.py        # the Ethical Hacking course's lab files and practice-terminal missions
     python3 test/netviz.py         # the VPN and nmap diagrams
     python3 test/cookieviz.py      # the cookie labs
+    python3 test/cryptoviz.py      # the Security part's cryptography, PKI, blockchain and network-security labs
     python3 test/ascii.py          # diagrams and command output on a monospace grid (--hinting mimics a Linux CI renderer)
     python3 test/theme.py          # System / Light / Dark button, persistence, live OS changes
     python3 test/offline.py        # the page makes no request outside itself; the bundled fonts load

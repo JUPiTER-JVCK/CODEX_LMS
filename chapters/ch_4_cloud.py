@@ -460,7 +460,7 @@ terms = [
 
 CHAPTER = chapter('cloud', 'Cloud Computing: Compute, Storage, Networks and IAM',
                   'Choose between VMs, containers and functions, plan a VPC, lock down access with IAM, describe it all as code and keep the bill under control',
-                  'crypto', 130,
+                  'apis', 130,
                   ['Explain IaaS, PaaS, SaaS and functions, and where the shared-responsibility line falls for each',
                    'Containerise a service and run it locally with the right port and bind address',
                    'Plan VPC address space and predict reachability from routes, public IPs and security groups',

@@ -46,11 +46,12 @@ jobs:
         run: |
           (cd dist && python -m http.server 8765 &)
           sleep 2
-          python test/blocks.py servers apis crypto cloud wireshark defend wireshark-ref vpn nmap cookies code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue
+          python test/blocks.py servers apis crypto crypto-classical crypto-hashing crypto-symmetric crypto-asymmetric crypto-signatures crypto-pki blockchain netsec tls ipsec cloud wireshark defend wireshark-ref vpn nmap cookies code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue
           python test/labs.py
           python test/hacklab.py
           python test/netviz.py
           python test/cookieviz.py
+          python test/cryptoviz.py
           python test/codeviz.py
           python test/ascii.py
           python test/theme.py

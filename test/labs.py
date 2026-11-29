@@ -159,7 +159,7 @@ TESTS = [
     ('scripting', 'cron', 0, t_cron), ('system', 'procsim', 0, t_proc), ('ssh', 'sshconfig', 0, t_ssh), ('html', 'domtree', 0, t_domtree),
     ('js-basics', 'jswat', 0, t_jswat), ('devtools', 'netwaterfall', 0, t_waterfall), ('node', 'semver', 0, t_semver),
     ('net-reach', 'ttltrace', 0, t_ttl), ('capture', 'dissect', 0, t_dissect),
-    ('crypto', 'avalanche', 0, t_avalanche), ('crypto', 'crackcalc', 0, t_crackcalc), ('apis', 'jwt', 0, t_jwt),
+    ('crypto-hashing', 'avalanche', 0, t_avalanche), ('crypto-hashing', 'crackcalc', 0, t_crackcalc), ('apis', 'jwt', 0, t_jwt),
 ]
 
 UNNAMED = '''(root) => [...root.querySelectorAll('button,input,select,textarea')].filter((e) => {
