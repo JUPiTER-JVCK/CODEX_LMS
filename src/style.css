@@ -366,7 +366,7 @@ code,kbd,pre,.mono,textarea,.ed,input,.term-ui,.an .line{letter-spacing:0;font-v
 .tb{padding:5px 11px;border-radius:var(--r-sm);font:500 12.5px/1.4 var(--font-ui)}
 #q{padding:6px 32px 6px 11px;border-radius:var(--r-sm);font:13.5px var(--font-ui);max-width:380px}
 #results{border-radius:var(--r);box-shadow:var(--shadow)}
-#page{max-width:760px;padding:24px 28px 80px}
+#page{max-width:856px;padding:24px 28px 80px}
 
 /* headings and text */
 .chead{padding-bottom:14px;margin-bottom:16px}
