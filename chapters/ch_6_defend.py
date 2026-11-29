@@ -404,4 +404,4 @@ CHAPTER = chapter('defend', 'Defending Your Mac and Servers',
                    'Audit a Mac for persistence, listening services and administrators, and detect changes against a baseline',
                    'Harden and watch an internet-facing Linux server with fail2ban, Lynis and its logs',
                    'Triage log lines quickly, and follow an incident-response routine without destroying evidence'],
-                  blocks, terms, part='sec', file='43-defend.gm')
+                  blocks, terms, part='proj', file='43p-3-defend.gm')

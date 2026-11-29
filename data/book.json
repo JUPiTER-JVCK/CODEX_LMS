@@ -449,13 +449,13 @@
       ],
       [
        "Servers, APIs & Cloud",
-       "[Server basics](#servers), [APIs](#apis), [Encryption](#crypto), [Cloud computing](#cloud)",
-       "Run and supervise services, put nginx in front of them, call and secure APIs, use hashes, keys and TLS correctly with your own CA, and plan a small cloud deployment"
+       "[Server basics](#servers), [APIs](#apis), [Cloud computing](#cloud)",
+       "Run and supervise services, put nginx in front of them, call and secure APIs, and plan a small cloud deployment"
       ],
       [
        "Security",
-       "[Wireshark](#wireshark), [Defending your Mac and servers](#defend)",
-       "Filter and dissect captures to find clear-text credentials, scans, ARP spoofing, DNS tunnels and TLS metadata, audit and baseline a Mac, harden a Linux server, triage logs and respond to an incident"
+       "[Encryption](#crypto)",
+       "Use hashes, keys and TLS correctly with your own CA"
       ],
       [
        "Ethical Hacking",
@@ -464,8 +464,8 @@
       ],
       [
        "Projects",
-       "[Capstone: netkit](#capstone), [Capstone: LAN dashboard](#web-capstone), [What next](#next)",
-       "Combine everything into an installable command-line tool and a full-stack web app, and know where to go afterwards"
+       "[Wireshark](#wireshark), [Nmap](#nmap), [Defending your Mac and servers](#defend), [Capstone: netkit](#capstone), [Capstone: LAN dashboard](#web-capstone), [What next](#next)",
+       "Filter and dissect captures, scan your own network like an auditor, audit and harden a Mac and a Linux server, triage logs and respond to an incident, then combine everything into an installable command-line tool and a full-stack web app, and know where to go afterwards"
       ],
       [
        "Reference",
@@ -111254,7 +111254,7 @@
       [
        "CompTIA Security+",
        "Security fundamentals and operations",
-       "Track 1 above and the Security part of this book"
+       "Track 1 above and the Security, Ethical Hacking and Projects parts of this book"
       ],
       [
        "CompTIA CySA+, or the Wireshark Certified Analyst (WCA)",

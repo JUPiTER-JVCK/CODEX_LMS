@@ -572,4 +572,4 @@ CHAPTER = chapter('wireshark', 'Wireshark: Packet Analysis for Security',
                    'Use Follow TCP Stream, Conversations, Endpoints, Protocol Hierarchy and Expert Information, in Wireshark and tshark',
                    'Recognise clear-text credentials, port scans, ARP spoofing and DNS exfiltration in a capture, and write detectors for them',
                    'Decrypt your own TLS traffic with a key log, and explain what remains visible when you cannot'],
-                  blocks, terms, part='sec', file='42-wireshark.gm')
+                  blocks, terms, part='proj', file='43p-1-wireshark.gm')

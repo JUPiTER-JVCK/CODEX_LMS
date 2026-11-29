@@ -1,6 +1,6 @@
 from lib import *
 
-# Security part, after the Wireshark chapter.
+# Projects part, after the Wireshark chapter.
 # Widgets (src/ws-9-nmap.js): nmexplain, nmdisc, nmscan, nmmatrix, nmnse.
 
 XML_SAMPLE = '''<nmaprun scanner="nmap" version="7.95">
@@ -710,4 +710,4 @@ CHAPTER = chapter('nmap', 'Nmap: Scanning Your Network Like an Auditor',
                    'Build nmap commands for ports, timing, service and OS detection and safe NSE scripts, and say what each will send',
                    'Keep results in every format, parse the XML and diff two scans to find change',
                    'Recognise a scan in a capture and in logs, and say what it tells the defender'],
-                  blocks, terms, level='intermediate', part='sec', file='42a-nmap.gm')
+                  blocks, terms, level='intermediate', part='proj', file='43p-2-nmap.gm')
