@@ -490,6 +490,289 @@ blocks = [
     Data size:           13 kB
     '''),
 
+    H2('Teaching Wireshark a new protocol: Lua dissectors', 'lua-dissector'),
+    P('''Every field name you have filtered on in this chapter, `tcp.flags.syn`, `dns.qry.name`, `http.request.method`, exists because a **dissector** told Wireshark where in the bytes that
+    value lives and what it means. The built-in dissectors are written in C and compiled into Wireshark. For a protocol Wireshark has never heard of (an in-house sensor protocol, a game, an
+    IoT gadget, a beacon you have taken apart while reversing malware) you do not recompile anything: you write a **Lua dissector**, a short script that Wireshark loads when it starts.
+    Afterwards the new protocol has its own name in the Protocol column, its own branch in the details tree and its own fields, and every one of those fields works in the display-filter
+    language you have just learned, in the app and in `tshark`.'''),
+    CALLOUT('why', 'Why a defender writes dissectors', '''An unknown protocol is a hex dump, and you cannot ask a hex dump questions. Once you know the layout (from documentation, from a vendor's
+    app, or from staring at bytes until the pattern shows) a dissector turns every capture of it into named values. Then filters, `tshark -T fields`, statistics and the detections you wrote
+    earlier all work on it. It is also the quickest way to find out whether you understood the layout: a script you can edit and reload in a second tells you at once when a field is wrong.'''),
+
+    H3('A protocol to practise on', 'lua-protocol'),
+    P('''**LABP** is a made-up sensor protocol (not a real standard, and port 9999 is arbitrary). A sensor sends a UDP datagram with a temperature reading, the collector acknowledges it, and a
+    sensor can raise an alarm. Like IP, TCP and UDP, it writes numbers **big-endian** ("network byte order"): the most significant byte first.'''),
+    TABLE(['Offset', 'Bytes', 'Field', 'Meaning'], [
+        ['0', '2', 'magic', 'always `0x4C42`, the letters `LB`; it tells a LABP datagram from anything else on the port'],
+        ['2', '1', 'version', '1'],
+        ['3', '1', 'type', '1 = REPORT, 2 = ACK, 3 = ALARM'],
+        ['4', '1', 'flags', 'bit `0x01` low battery, bit `0x02` retransmission'],
+        ['5', '2', 'sequence', 'unsigned; each sensor counts its own messages'],
+        ['7', '2', 'value', 'signed, in tenths of a degree Celsius: `215` is 21.5, `-182` is -18.2'],
+        ['9', '1', 'label length', 'n, the number of label bytes that follow'],
+        ['10', 'n', 'label', 'text naming the sensor, such as `kitchen`'],
+    ], 'The LABP layout'),
+    P('''Decode the first datagram by hand to check the table: `4c42 01 01 00 0001 00d7 07 6b69746368656e` is magic `LB`, version 1, type 1 (REPORT), no flags, sequence 1, value `0x00d7` = 215,
+    a 7-byte label, and the bytes of `kitchen`. The script below writes seven such datagrams into a capture file, using only Python's standard library, so you can follow along without any
+    device. Two of them are deliberately broken, and the dissector will have to cope with both.'''),
+    FILE('make_labp.py', '''
+    import struct
+
+    def ip_checksum(h):
+        s = sum(struct.unpack("!10H", h))
+        s = (s & 0xFFFF) + (s >> 16)
+        s = (s & 0xFFFF) + (s >> 16)
+        return ~s & 0xFFFF
+
+    def labp(ptype, flags, seq, value, label, magic=b"LB", claim=None):
+        n = len(label) if claim is None else claim          # the length byte can lie
+        return magic + struct.pack("!BBBHhB", 1, ptype, flags, seq, value, n) + label
+
+    def frame(src, sport, dst, dport, payload, t):
+        udp = struct.pack("!HHHH", sport, dport, 8 + len(payload), 0) + payload   # checksum 0: none
+        ip = struct.pack("!BBHHHBBH4s4s", 0x45, 0, 20 + len(udp), t, 0, 64, 17, 0,
+                         bytes(map(int, src.split("."))), bytes(map(int, dst.split("."))))
+        ip = ip[:10] + struct.pack("!H", ip_checksum(ip)) + ip[12:]
+        eth = bytes.fromhex("020000000005" "020000000021" "0800")             # to, from, type IPv4
+        return eth + ip + udp
+
+    REPORT, ACK, ALARM = 1, 2, 3
+    LOWBATT, RETRY = 0x01, 0x02
+    S1, S2, C = "10.0.0.21", "10.0.0.22", "10.0.0.5"
+    pk = [
+        frame(S1, 40000, C, 9999, labp(REPORT, 0, 1, 215, b"kitchen"), 1),
+        frame(C, 9999, S1, 40000, labp(ACK, 0, 1, 0, b""), 2),
+        frame(S1, 40000, C, 9999, labp(REPORT, 0, 2, 218, b"kitchen"), 3),
+        frame(S2, 40001, C, 9999, labp(REPORT, LOWBATT, 1, -182, b"freezer"), 4),
+        frame(S2, 40001, C, 9999, labp(ALARM, LOWBATT | RETRY, 2, -41, b"freezer"), 5),
+        frame(S2, 40001, C, 9999, labp(REPORT, 0, 3, -170, b"freezer", magic=b"XX"), 6),   # wrong magic
+        frame(S1, 40000, C, 9999, labp(REPORT, 0, 3, 220, b"pan", claim=40), 7),           # label cut short
+    ]
+    with open("labp.pcap", "wb") as f:
+        f.write(struct.pack("<IHHiIII", 0xA1B2C3D4, 2, 4, 0, 0, 65535, 1))
+        for i, p in enumerate(pk):
+            f.write(struct.pack("<IIII", 1700000000 + i, 0, len(p), len(p)) + p)
+    print("wrote labp.pcap:", len(pk), "packets")
+    '''),
+    TERM(sample=False, code='''
+    $ python3 make_labp.py
+    wrote labp.pcap: 7 packets
+    $ tshark -r labp.pcap | head -3
+        1   0.000000    10.0.0.21 → 10.0.0.5     UDP 59 40000 → 9999 Len=17
+        2   1.000000     10.0.0.5 → 10.0.0.21    UDP 52 9999 → 40000 Len=10
+        3   2.000000    10.0.0.21 → 10.0.0.5     UDP 59 40000 → 9999 Len=17
+    $ tshark -r labp.pcap -Y 'frame.number == 1' -T fields -e udp.payload
+    4c42010100000100d7076b69746368656e
+    '''),
+    P('''Without a dissector Wireshark knows only that this is UDP, so all it can show is the payload as hex. Everything else in this section is about replacing that hex with names.'''),
+
+    H3('The smallest dissector', 'lua-skeleton'),
+    P('''A Lua dissector has four parts: a **protocol object**, a **function** Wireshark calls with each packet's bytes, the work that function does on the packet list and details tree, and a
+    **registration** that says which traffic goes to it. This script is all four, and it still decodes nothing:'''),
+    FILE('skeleton.lua', '''
+    local labp = Proto("labp", "Lab Sensor Protocol")
+
+    function labp.dissector(buffer, pinfo, tree)
+        pinfo.cols.protocol = "LABP"
+        tree:add(labp, buffer(), "Lab Sensor Protocol, " .. buffer:len() .. " bytes")
+    end
+
+    DissectorTable.get("udp.port"):add(9999, labp)
+    '''),
+    ANAT('The four parts', [
+        ('Proto("labp", "Lab Sensor Protocol")', 'create the protocol: a short name that becomes the filter `labp`, and a long name for the details tree'),
+        ('function labp.dissector(buffer, pinfo, tree)', 'Wireshark calls this for every datagram handed to the protocol. `buffer` holds the bytes, `pinfo` is what is known about the packet (columns, addresses, ports) and `tree` is the details tree you add to'),
+        ('pinfo.cols.protocol = "LABP"', 'write into a column of the packet list'),
+        ('tree:add(labp, buffer(), "…")', 'add a branch to the details tree that covers these bytes; `buffer()` with no arguments means all of them'),
+        ('DissectorTable.get("udp.port"):add(9999, labp)', 'the registration: whenever a datagram uses UDP port 9999, hand its payload to `labp`. TCP uses the `tcp.port` table in the same way'),
+    ]),
+    TERM(sample=False, code='''
+    $ tshark -r labp.pcap -X lua_script:skeleton.lua | head -3
+        1   0.000000    10.0.0.21 → 10.0.0.5     LABP 59 40000 → 9999 Len=17
+        2   1.000000     10.0.0.5 → 10.0.0.21    LABP 52 9999 → 40000 Len=10
+        3   2.000000    10.0.0.21 → 10.0.0.5     LABP 59 40000 → 9999 Len=17
+    '''),
+    P('''The Protocol column now says LABP, for all seven datagrams, including the two broken ones. It is a start, but the details tree is still one line.'''),
+
+    H3('Fields: turning bytes into things you can filter', 'lua-fields'),
+    P('''A tree line with text in it is for people. To make a value **filterable**, declare it as a `ProtoField`: a typed value with a filter name. Here is one of them taken apart:'''),
+    ANAT('A protocol field', [
+        ('type = ProtoField.uint8(', 'the kind of value: one unsigned byte. Others are `uint16`, `int16`, `float`, `string`, `bool`, `bytes`, `ipv4` and more'),
+        ('"labp.type",', 'the filter name: what you type in the display-filter bar, and what `tshark -e` accepts'),
+        ('"Type",', 'the label shown in the details tree'),
+        ('base.DEC,', 'how to show the number; `base.HEX` suits the magic number'),
+        ('types)', 'a table that maps values to names, so the tree reads `ALARM (3)` and not just `3`'),
+    ]),
+    P('''Three more ideas finish the picture. **`buffer(offset, length)`** is a window onto some of the packet's bytes; `t:add(f.type, buffer(3, 1))` reads that byte as the field's type, adds it to
+    the tree and records which bytes it came from, which is what makes the bytes pane highlight when you click a field. **Flags** are declared with `ProtoField.bool("labp.flags.lowbatt", "Low
+    battery", 8, nil, 0x01)`: the field is 8 bits wide and the mask picks the bit, and Wireshark draws the `.... ...1` bit diagram for you. A **computed field** gives `add` a third argument,
+    `t:add(f.celsius, buffer(7, 2), raw / 10)`: the bytes are still highlighted, but the value shown, and filtered on, is the one you computed. The whole dissector:'''),
+    FILE('labp.lua', '''
+    local labp = Proto("labp", "Lab Sensor Protocol")
+
+    local types = { [1] = "REPORT", [2] = "ACK", [3] = "ALARM" }
+
+    local f = {
+        magic   = ProtoField.uint16("labp.magic", "Magic", base.HEX),
+        version = ProtoField.uint8("labp.version", "Version"),
+        type    = ProtoField.uint8("labp.type", "Type", base.DEC, types),
+        flags   = ProtoField.uint8("labp.flags", "Flags", base.HEX),
+        lowbatt = ProtoField.bool("labp.flags.lowbatt", "Low battery", 8, nil, 0x01),
+        retry   = ProtoField.bool("labp.flags.retry", "Retransmission", 8, nil, 0x02),
+        seq     = ProtoField.uint16("labp.seq", "Sequence"),
+        value   = ProtoField.int16("labp.value", "Raw value (tenths of a degree)"),
+        celsius = ProtoField.float("labp.celsius", "Temperature (Celsius)"),
+        len     = ProtoField.uint8("labp.len", "Label length"),
+        label   = ProtoField.string("labp.label", "Label"),
+    }
+    labp.fields = f
+
+    local HEADER = 10
+
+    function labp.dissector(buffer, pinfo, tree)
+        if buffer:len() < HEADER then return 0 end             -- too short to be ours
+        if buffer(0, 2):uint() ~= 0x4C42 then return 0 end     -- no "LB": let UDP show it
+
+        pinfo.cols.protocol = "LABP"
+        local t = tree:add(labp, buffer(), "Lab Sensor Protocol")
+        t:add(f.magic,   buffer(0, 2))
+        t:add(f.version, buffer(2, 1))
+        t:add(f.type,    buffer(3, 1))
+        local ft = t:add(f.flags, buffer(4, 1))
+        ft:add(f.lowbatt, buffer(4, 1))
+        ft:add(f.retry,   buffer(4, 1))
+        t:add(f.seq,     buffer(5, 2))
+        t:add(f.value,   buffer(7, 2))
+        t:add(f.celsius, buffer(7, 2), buffer(7, 2):int() / 10)
+
+        local n = buffer(9, 1):uint()
+        t:add(f.len, buffer(9, 1))
+        local have = buffer:len() - HEADER
+        if n > have then
+            t:add_expert_info(PI_MALFORMED, PI_ERROR,
+                "label length " .. n .. " but only " .. have .. " bytes follow")
+            n = have
+        end
+        if n > 0 then t:add(f.label, buffer(HEADER, n)) end
+
+        local kind = types[buffer(3, 1):uint()] or "type " .. buffer(3, 1):uint()
+        pinfo.cols.info = string.format("%s seq=%d %.1f C", kind, buffer(5, 2):uint(), buffer(7, 2):int() / 10)
+        return buffer:len()
+    end
+
+    DissectorTable.get("udp.port"):add(9999, labp)
+    '''),
+    UL('`return 0` means "these bytes are not mine". Wireshark carries on as if `labp` had never claimed the datagram, which is why the datagram with the wrong magic number stays plain UDP.',
+       '`labp.fields = f` is what registers the fields. Leave it out and `tshark -e labp.seq` answers "Some fields aren\'t valid".',
+       'Setting `pinfo.cols.info` writes the Info column, so the packet list reads like a sentence. Returning `buffer:len()` tells Wireshark how many bytes were used.'),
+    TERM(sample=False, code='''
+    $ tshark -r labp.pcap -X lua_script:labp.lua
+        1   0.000000    10.0.0.21 → 10.0.0.5     LABP 59 REPORT seq=1 21.5 C
+        2   1.000000     10.0.0.5 → 10.0.0.21    LABP 52 ACK seq=1 0.0 C
+        3   2.000000    10.0.0.21 → 10.0.0.5     LABP 59 REPORT seq=2 21.8 C
+        4   3.000000    10.0.0.22 → 10.0.0.5     LABP 59 REPORT seq=1 -18.2 C
+        5   4.000000    10.0.0.22 → 10.0.0.5     LABP 59 ALARM seq=2 -4.1 C
+        6   5.000000    10.0.0.22 → 10.0.0.5     UDP 59 40001 → 9999 Len=17
+        7   6.000000    10.0.0.21 → 10.0.0.5     LABP 55 REPORT seq=3 22.0 C
+    $ tshark -r labp.pcap -X lua_script:labp.lua -Y 'frame.number == 5' -O labp
+    Frame 5: 59 bytes on wire (472 bits), 59 bytes captured (472 bits)
+    Ethernet II, Src: 02:00:00:00:00:21 (02:00:00:00:00:21), Dst: 02:00:00:00:00:05 (02:00:00:00:00:05)
+    Internet Protocol Version 4, Src: 10.0.0.22, Dst: 10.0.0.5
+    User Datagram Protocol, Src Port: 40001, Dst Port: 9999
+    Lab Sensor Protocol
+        Magic: 0x4c42
+        Version: 1
+        Type: ALARM (3)
+        Flags: 0x03
+            .... ...1 = Low battery: True
+            .... ..1. = Retransmission: True
+        Sequence: 2
+        Raw value (tenths of a degree): -41
+        Temperature (Celsius): -4.1
+        Label length: 7
+        Label: freezer
+    '''),
+    P('''Packet 6 is the one with the wrong magic: the dissector declined it and it is still UDP. In the app, open `labp.pcap`, click a LABP packet and then each field, and watch the bytes pane
+    highlight the byte or bytes that field came from.'''),
+
+    H3('Filtering on your new fields', 'lua-filter'),
+    P('''Your protocol is now part of the display-filter language, so everything earlier in this chapter applies: comparisons, `&&`, `!`, and `tshark -T fields` to turn a capture into a table.'''),
+    TERM(sample=False, code='''
+    $ tshark -r labp.pcap -X lua_script:labp.lua -Y labp -T fields -E header=y -e frame.number -e labp.type -e labp.seq -e labp.celsius -e labp.label
+    frame.number	labp.type	labp.seq	labp.celsius	labp.label
+    1	1	1	21.5	kitchen
+    2	2	1	0
+    3	1	2	21.8	kitchen
+    4	1	1	-18.2	freezer
+    5	3	2	-4.1	freezer
+    7	1	3	22	pan
+    $ tshark -r labp.pcap -X lua_script:labp.lua -Y 'labp.flags.lowbatt == 1'
+        4   3.000000    10.0.0.22 → 10.0.0.5     LABP 59 REPORT seq=1 -18.2 C
+        5   4.000000    10.0.0.22 → 10.0.0.5     LABP 59 ALARM seq=2 -4.1 C
+    $ tshark -r labp.pcap -X lua_script:labp.lua -Y 'labp.celsius < 0 && labp.type == 3'
+        5   4.000000    10.0.0.22 → 10.0.0.5     LABP 59 ALARM seq=2 -4.1 C
+    $ tshark -r labp.pcap -X lua_script:labp.lua -Y 'udp.port == 9999 && !labp'
+        6   5.000000    10.0.0.22 → 10.0.0.5     UDP 59 40001 → 9999 Len=17
+    '''),
+    P('''The last filter is a detection. Anything on port 9999 that the dissector declined is not speaking LABP: a misbehaving sensor, a scanner, or something hiding on a port that you thought you
+    knew. A dissector that says "not mine" is a cheap way to find traffic that does not follow its protocol.'''),
+
+    H3('Distrust the bytes', 'lua-distrust'),
+    P('''A dissector parses bytes written by whoever is at the other end, so it must not believe them. Packet 7 has a label length of 40 but only 3 label bytes in the datagram. The dissector
+    compares the claim with `buffer:len() - HEADER` before using it, and reports the mismatch as **expert information**, the same list Wireshark's own dissectors use for malformed packets
+    and the one in the Expert Information window from earlier in this chapter. The malformed packet is then easy to find:'''),
+    TERM(sample=False, code='''
+    $ tshark -r labp.pcap -X lua_script:labp.lua -q -z expert
+
+    Errors (1)
+    =============
+       Frequency      Group           Protocol  Summary
+               1  Malformed               LABP  label length 40 but only 3 bytes follow
+    $ tshark -r labp.pcap -X lua_script:labp.lua -Y '_ws.expert.severity == "Error"'
+        7   6.000000    10.0.0.21 → 10.0.0.5     LABP 55 REPORT seq=3 22.0 C
+    '''),
+    P('''Take the check away and let the script read `buffer(HEADER, n)` anyway, and Lua does not read past the end of the packet: a read outside the buffer is an error, and Wireshark shows it
+    in the tree instead of crashing. That is a real advantage of writing a dissector in a language that checks bounds. The packet is still left half decoded, and its Info column falls back to
+    the plain UDP line, so check the lengths you were given before you use them. To see it yourself, copy `labp.lua` to `nocheck.lua` and replace everything from the line `local have` up to
+    (not including) the line `local kind` with the single line `t:add(f.label, buffer(HEADER, n))`.'''),
+    TERM(sample=False, code='''
+    $ tshark -r labp.pcap -X lua_script:nocheck.lua -Y 'frame.number == 7' -O labp | sed -n '/Label length/,$p'
+        Label length: 40
+    Lua Error: nocheck.lua:40: Range is out of bounds
+    Lua Traceback
+    '''),
+    CALLOUT('danger', 'A Lua script is a program, not a settings file', '''A script that Wireshark loads runs with your privileges and may call anything Lua can, including running commands: `io.popen("id")` is one
+    line. Load only scripts you wrote or have read, and treat a `.lua` file from a stranger the way you treat a shell script from one. The same reasoning is behind capturing as a normal user with
+    ChmodBPF, as the setup section at the top of this chapter explains. When we ran `tshark` as root it skipped the script without saying anything, so a dissector that appears to do nothing may just
+    mean you are running as root.'''),
+
+    H3('Loading it for good', 'lua-load'),
+    TABLE(['When', 'How', 'Notes'], [
+        ['Trying a script once', '`tshark -r FILE -X lua_script:labp.lua`, or `wireshark -X lua_script:labp.lua FILE`', 'nothing is installed; the flag has to be repeated'],
+        ['Every run', 'copy the file to the personal Lua plugin folder, `~/.local/lib/wireshark/plugins/` on a Mac or Linux', '`tshark -G folders` lists the folders in use; restart Wireshark after adding a file'],
+        ['While editing', 'Analyze, Reload Lua Plugins (Shift-Cmd-L)', 'reloads every script and re-dissects the open capture, so you can edit and look again'],
+        ['A port you did not register', 'Analyze, Decode As…, or `tshark -d udp.port==40001,labp`', 'a one-off choice; the registered port 9999 still works'],
+    ], 'Ways to load a dissector'),
+    CMD('tshark -X lua_script', 'sec-pcap', 'wireshark', 'Load a Lua script for one run: a custom dissector, a post-dissector or a tap.',
+        'tshark -r FILE -X lua_script:SCRIPT.lua [-X lua_script:OTHER.lua …] [-Y "DISPLAY FILTER"]',
+        ['`-X lua_script:FILE` makes Wireshark or `tshark` load FILE as a Lua script before it reads the capture. The script can register a dissector, so a protocol Wireshark does not know gets a name, a tree and filterable fields, or it can watch packets and print totals. The flag can be repeated to load several scripts.',
+         'Wireshark also loads every `.lua` file in its personal plugin folder at start-up, which is where a script you trust and use often belongs. Use the flag while you are still writing it.'],
+        flags=[('-X lua_script:FILE', 'load this Lua script (repeatable)'), ('-d udp.port==N,labp', 'decode this UDP port as the named protocol'),
+               ('-O labp', 'show the details of one protocol expanded in text output'), ('-G folders', 'print the folders Wireshark loads plugins from')],
+        examples=[('ex', 'Decode the capture with your dissector', 'tshark -r labp.pcap -X lua_script:labp.lua'),
+                  ('ex', 'Show the new protocol\'s tree for one packet', "tshark -r labp.pcap -X lua_script:labp.lua -Y 'frame.number == 5' -O labp"),
+                  ('pipe', 'Rank the sensors by how many readings they sent', "tshark -r labp.pcap -X lua_script:labp.lua -Y labp.type==1 -T fields -e labp.label | sort | uniq -c | sort -rn")],
+        gotchas=['Lua scripts do not run when Wireshark or `tshark` is started as root, and nothing says so: run it as your normal user.',
+                 'A script is a program with your privileges. Do not load one you have not read.'],
+        see=['tshark', 'tshark -T fields', 'dumpcap'], tags=['tshark', 'lua']),
+    P('''Lua can do more than add a protocol, and the same `-X` flag loads all of it:'''),
+    TABLE(['Hook', 'In the script', 'What it is for'], [
+        ['Heuristic dissector', '`labp:register_heuristic("udp", fn)`', 'try the bytes of every UDP datagram and accept those that look right, whatever the port; the function returns `false` to refuse'],
+        ['Post-dissector', '`register_postdissector(proto)`', 'runs after every other dissector; read other protocols\' fields with `Field.new("labp.celsius")` and add your own, for example a verdict that the packet list can show as a column'],
+        ['Tap (listener)', '`Listener.new("frame", "labp")`', 'sees every packet that passes a filter and can print totals when the capture ends, which is what the Statistics menu does'],
+    ], 'Other things a script can do'),
+
     EX('wireshark-ex-write-the-filters', 'Write the filters', 'think',
        '''Write a display filter for each question, then test them in the lab or in Wireshark: (a) every packet to or from the NAS
        `192.168.1.60` except ARP; (b) only DNS questions, never answers, for names containing `apple`; (c) TCP packets that carry data
@@ -514,6 +797,25 @@ tshark -r ~/lab/mydns.pcapng -Y "dns.flags.response == 0" -T fields -e dns.qry.n
        as many times as you like. Many of the names will be analytics, telemetry and content delivery networks that the sites you visited
        load in the background: a capture is the most honest privacy report there is.'''),
 
+    EX('wireshark-ex-lua-freezer-warning', 'Warn when the freezer warms up', 'think',
+       '''Extend `labp.lua` so that a packet whose label is `freezer` and whose temperature is above -10 C carries a **warning** in the expert information. Then write the `tshark` commands that
+       (a) list only the packets with a warning and (b) print the summary of every expert finding. Which packet of `labp.pcap` is flagged, and which packet carries the error that was already there?''',
+       '''Add this before the line that sets pinfo.cols.info:
+
+    local celsius = buffer(7, 2):int() / 10
+    if n > 0 and buffer(HEADER, n):string() == "freezer" and celsius > -10 then
+        t:add_expert_info(PI_PROTOCOL, PI_WARN, "freezer is warmer than -10 C")
+    end
+
+(a) tshark -r labp.pcap -X lua_script:labp.lua -Y '_ws.expert.severity == "Warning"'
+(b) tshark -r labp.pcap -X lua_script:labp.lua -q -z expert
+
+Packet 5 (an ALARM from the freezer at -4.1 C) gets the warning. Packet 7, whose label length claims 40 bytes, is the existing Error.''',
+       hints=['The label is `buffer(HEADER, n):string()` and the temperature is `buffer(7, 2):int() / 10`; place the code after `n` has been checked against the bytes that remain.',
+              'The expert-info call is `t:add_expert_info(PI_PROTOCOL, PI_WARN, "text")`, and the filter field is `_ws.expert.severity`.'],
+       why='''Detection logic can live in the dissector itself: the rule runs on every packet, in the app and in `tshark`, and its findings appear in the same Expert Information list Wireshark uses for its own.
+       The order matters, too. The label is read only after its length has been checked, so the new rule cannot be tricked by a packet that lies about its length.'''),
+
     CHECK('wireshark-ch-wireshark-checkpoint', 'Wireshark checkpoint',
           Q('Which statement about capture filters and display filters is true?', [('They use the same syntax', False), ('Capture filters (BPF) decide what is saved; display filters decide what is shown from what was saved', True), ('Display filters are faster during capture', False), ('Only tshark supports display filters', False)],
             'Two languages for two moments. A capture filter cannot be undone: packets it drops are never recorded.'),
@@ -526,7 +828,11 @@ tshark -r ~/lab/mydns.pcapng -Y "dns.flags.response == 0" -T fields -e dns.qry.n
           Q('You have a capture of your own HTTPS session and want to read it. What do you need?', [('The website\'s private key', False), ('The per-session secrets from SSLKEYLOGFILE', True), ('Nothing: Wireshark decrypts TLS automatically', False), ('A slower cipher', False)],
             'TLS 1.3 sessions use ephemeral keys, so even the server key would not help. The key log records each session\'s secrets.'),
           Q('Which detail of DNS queries is the strongest single sign of exfiltration?', [('Type A records', False), ('Many long, random-looking subdomains under one domain', True), ('Queries to the local router', False), ('Responses with a TTL of 300', False)],
-            'Data has to fit into the names, so they become long, varied and numerous. Volume to one domain plus randomness is the pattern.')),
+            'Data has to fit into the names, so they become long, varied and numerous. Volume to one domain plus randomness is the pattern.'),
+          Q('A Lua dissector reads a length byte from the packet and then calls `buffer(10, n)`. What should it do first?', [('Nothing: Lua always clips the range to the packet', False), ('Compare n with the bytes that actually remain, and report a malformed packet if it is larger', True), ('Reload the plugins', False), ('Register the field a second time', False)],
+            'The length came from whoever sent the packet, so it is a claim, not a fact. Without the check, a read past the end of the packet is an error and the packet is left half decoded.'),
+          Q('Which display filter finds traffic on UDP port 9999 that the `labp` dissector declined, because it is not LABP?', [('`labp && udp.port == 9999`', False), ('`udp.port == 9999 && !labp`', True), ('`!udp.port == 9999`', False), ('`labp.magic != 0x4c42`', False)],
+            'A dissector that returns 0 leaves the packet as plain UDP, so it has no `labp` layer. `!labp` is true for it, and the port test keeps the filter to the one port. The last choice cannot match: a packet with no LABP layer has no `labp.magic` field, and a comparison on an absent field is false.')),
 
     PROJECT('wireshark-pr-netwatch', 'netwatch: alerts from your own packets', 'intermediate', 60,
             ['dumpcap', 'tshark fields', 'Python', 'detection logic'],
@@ -563,15 +869,19 @@ terms = [
     ('SNI', 'Server Name Indication: the host name in the TLS ClientHello, visible to observers'),
     ('JA4', 'a fingerprint of a TLS client computed from its ClientHello, used to identify client software'),
     ('SSLKEYLOGFILE', 'environment variable that makes clients write TLS session secrets so Wireshark can decrypt their traffic'),
+    ('Lua dissector', 'a short script that teaches Wireshark a protocol: a name, a details tree and filterable fields, loaded at start-up or with -X lua_script'),
+    ('ProtoField', 'a typed, named value a dissector declares, such as labp.seq; its name is what display filters and tshark -e use'),
+    ('heuristic dissector', 'a dissector that inspects the bytes of any packet on a transport and claims it if it looks right, whatever the port'),
     ('expert information', 'Wireshark\'s list of anomalies it noticed while dissecting, by severity'),
 ]
 
 CHAPTER = chapter('wireshark', 'Wireshark: Packet Analysis for Security',
-                  'Master display filters, follow conversations, read statistics, and investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS',
-                  'cloud', 140,
+                  'Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector',
+                  'cloud', 170,
                   ['Capture safely on macOS without root, with ring buffers for long captures',
                    'Write precise display filters, including multi-value fields, sets, CIDR, contains and matches',
                    'Use Follow TCP Stream, Conversations, Endpoints, Protocol Hierarchy and Expert Information, in Wireshark and tshark',
                    'Recognise clear-text credentials, port scans, ARP spoofing and DNS exfiltration in a capture, and write detectors for them',
-                   'Decrypt your own TLS traffic with a key log, and explain what remains visible when you cannot'],
+                   'Decrypt your own TLS traffic with a key log, and explain what remains visible when you cannot',
+                   'Write a Lua dissector that turns an unknown UDP protocol into named, filterable fields, and make it safe against packets that lie'],
                   blocks, terms, part='proj', file='43p-1-wireshark.gm')

@@ -10640,9 +10640,9 @@
    "id": "wireshark",
    "num": 76,
    "title": "Wireshark: Packet Analysis for Security",
-   "sub": "Master display filters, follow conversations, read statistics, and investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS",
+   "sub": "Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector",
    "part": "proj",
-   "time": 140,
+   "time": 170,
    "level": "intermediate",
    "sections": [
     {
@@ -10689,6 +10689,11 @@
      "id": "tls",
      "text": "Case 5: seeing inside encrypted traffic",
      "level": 2
+    },
+    {
+     "id": "lua-dissector",
+     "text": "Teaching Wireshark a new protocol: Lua dissectors",
+     "level": 2
     }
    ],
    "cards": [
@@ -10715,6 +10720,12 @@
      "name": "mergecap",
      "sum": "Merge several capture files into one, in timestamp order.",
      "cat": "sec-pcap"
+    },
+    {
+     "id": "cmd-tshark-x-lua-script",
+     "name": "tshark -X lua_script",
+     "sum": "Load a Lua script for one run: a custom dissector, a post-dissector or a tap.",
+     "cat": "sec-pcap"
     }
    ],
    "items": [
@@ -10722,6 +10733,7 @@
     "wireshark-ex-score-dns-names",
     "wireshark-ex-write-the-filters",
     "wireshark-ex-capture-your-own-dns",
+    "wireshark-ex-lua-freezer-warning",
     "wireshark-ch-wireshark-checkpoint",
     "wireshark-pr-netwatch#0",
     "wireshark-pr-netwatch#1",
