@@ -229,7 +229,7 @@ blocks = [
     CALLOUT('why', 'Consent phishing: the same handoff, attacked from the other side',
             'Redirect-URI validation protects the *provider\'s* side of the handoff. **Consent phishing** attacks the *user\'s* side of it: a real OAuth flow, through a real identity provider, asking a victim to grant a malicious but plausibly named third-party app permissions ("read your mail", "access your '
             'files") that look like a normal login prompt. No password or token is stolen; the user grants legitimate access to the wrong party, on purpose, because the request looked ordinary. There is no code to show for this one; the defence is entirely procedural: review what third-party apps your '
-            'organisation\'s users have authorised, and treat an OAuth consent screen with the same suspicion [chapter 2](#hack-osint) taught for a phishing email, because it increasingly *is* one.'),
+            'organisation\'s users have authorised, and treat an OAuth consent screen with the same suspicion [chapter 6](#hack-identity) taught for a phishing email, because it increasingly *is* one.'),
 
     H2('The software supply chain', 'supply'),
     P('''[Node.js: JavaScript on the Server](#node) already taught you to read a `package.json` version range, and its semver-ranges lab showed exactly what `^`, `~` and a bare comparator each allow. Read that lesson again as a security control: every one of those ranges is a promise that **whoever

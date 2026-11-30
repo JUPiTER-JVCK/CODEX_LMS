@@ -188,7 +188,7 @@ blocks = [
             'for i in range(5):\n    move()', 'for (let i = 0; i < 5; i++) {\n  move();\n}',
             hint='How many times does the loop body run? Count the values `i` takes. Start from zero or finish one later.', tools=['move']),
     BITGRID('code-8-wrong-answer', 'Bug 3: the wrong answer',
-            'Bit should report the cost of a trip of 5 squares at 2 energy each: `Cost: 10`. The program runs and says the wrong thing. Find the bug with no help from an error message.',
+            'Bit should report the planned cost of a trip of 5 squares at the company rate of 2 energy per square: `Cost: 10`. The program runs and says the wrong thing. Find the bug with no help from an error message.',
             '''
             ####
             #>.#

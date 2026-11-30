@@ -235,7 +235,7 @@ blocks = [
     review finding, not a scan result.'''),
 
     H2('Hardening and watching: the defender\'s half', 'defend'),
-    P('''Most of this chapter\'s weaknesses have a one-line fix in `/etc/ssh/sshd_config`, and [Defending Your Mac and Servers](#defend) already covered several of these. Collected here as a checklist:'''),
+    P('''Most of this chapter\'s weaknesses have a one-line fix in `/etc/ssh/sshd_config`, and the Linux server section of [Defending Your Mac and Servers](#defend/linux), in Projects, covers several of these from the defender\'s side too. Collected here as a checklist:'''),
     TABLE(['Setting', 'Effect'], [
         ['`PasswordAuthentication no`', 'removes the online-guessing surface entirely; key or certificate only'],
         ['`PermitRootLogin no`', 'forces a named account plus `sudo`, so every privileged action is attributable'],

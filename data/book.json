@@ -394,7 +394,7 @@
     },
     {
      "t": "p",
-     "text": "The book has ten parts that build on each other, then two capstones and two reference chapters. You can jump around, but the order is chosen so that each chapter only uses what came before it.",
+     "text": "The book has ten parts that build on each other, then a Projects part (Wireshark, Nmap, hardening and two capstones) and a Reference part. You can jump around, but the order is chosen so that each chapter only uses what came before it.",
      "line": 137
     },
     {
@@ -469,7 +469,7 @@
       ],
       [
        "Reference",
-       "[Cheat sheets](#cheats), [Fixes](#fixes)",
+       "[Cheat sheets](#cheats), [Cisco IOS](#cisco), [Wireshark filters](#wireshark-ref), [Fixes](#fixes)",
        "Look up flags, ports, subnet tables and fixes for common environment problems"
       ]
      ],
@@ -20394,7 +20394,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [Text-processing toolkit](#text) gives you grep, sed, awk and friends for reshaping the text that all these commands produce.",
+     "text": "Next: [Streams, redirection and pipes](#pipes) shows how commands read and write text and how to chain them, and the [Text-processing toolkit](#text) (grep, sed, awk and friends) builds on that to reshape the text all these commands produce.",
      "line": 1425
     },
     {
@@ -49272,7 +49272,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [Troubleshooting a network](#troubleshoot) puts every tool from the last seven chapters to work on one question: where exactly is it broken?",
+     "text": "Next: [VPNs and Tunnels](#vpn) takes the tunnel idea from SSH to whole networks: WireGuard, IPsec and OpenVPN, and what each one hides and reveals. After that, [Troubleshooting a network](#troubleshoot) puts every tool from the last eight chapters to work on one question: where exactly is it broken?",
      "line": 1113
     }
    ],
@@ -49363,7 +49363,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "\"The internet is down\" is not a diagnosis. It is a symptom that could come from a dead Wi-Fi radio, a missed DHCP lease, a wrong gateway, a resolver that never answers, a firewall eating port 443, a certificate that expired yesterday or a server that is merely slow. Every tool in the last seven chapters examines one of those layers. This chapter turns them into a method: test the layers in a fixed order, stop at the first one that fails, and fix only that. You will finish by extending `netcheck.zsh` into `netdoctor.zsh`, a script that does the walk and prints a suggested fix.",
+     "text": "\"The internet is down\" is not a diagnosis. It is a symptom that could come from a dead Wi-Fi radio, a missed DHCP lease, a wrong gateway, a resolver that never answers, a firewall eating port 443, a certificate that expired yesterday or a server that is merely slow. Every tool in the last eight chapters examines one of those layers. This chapter turns them into a method: test the layers in a fixed order, stop at the first one that fails, and fix only that. You will finish by extending `netcheck.zsh` into `netdoctor.zsh`, a script that does the walk and prints a suggested fix.",
      "line": 13
     },
     {
@@ -77667,7 +77667,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [netkit, the capstone](#capstone) turns these programs into one tested command-line package.",
+     "text": "Next: the Web part starts with [How the Web Works](#web-intro). Whenever you want to pull the Python programs of this part together, [netkit, the capstone](#capstone) in Projects turns them into one tested command-line package.",
      "line": 1616
     }
    ],
@@ -100328,7 +100328,7 @@
     },
     {
      "t": "p",
-     "text": "**Next:** [XML and Friends](#xml) takes the same tree-and-selector skills to XML: parsing feeds and device inventories with `DOMParser`, querying them with XPath, drawing SVG, and reading the property lists your Mac is full of.",
+     "text": "**Next:** [Cookies, Tracking and Privacy](#cookies) looks at the small pieces of data a browser keeps for each site (the other side of `document.cookie` and `Set-Cookie`), how logins depend on them, and how they and other signals are used to follow you around the web. After that, [XML and Friends](#xml) takes the same tree-and-selector skills to XML: parsing feeds and device inventories with `DOMParser`, querying them with XPath, drawing SVG, and reading the property lists your Mac is full of.",
      "line": 2100
     }
    ],
@@ -107164,7 +107164,7 @@
     },
     {
      "t": "p",
-     "text": "Next: put the whole stack together in [Capstone: a LAN dashboard, front to back](#web-capstone).",
+     "text": "Next: [APIs](#apis) turns the server you can now write into a service other programs can rely on: designing, calling and securing it. The [Capstone: a LAN dashboard, front to back](#web-capstone) in Projects puts the whole web stack together whenever you are ready for it.",
      "line": 2672
     }
    ],
@@ -108830,7 +108830,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [Where to go from here](#next) maps what to learn after this book.",
+     "text": "Next: [Capstone: a LAN dashboard](#web-capstone) is the web counterpart, a full-stack app built from the web chapters, and [Where to go from here](#next) maps what to learn after this book.",
      "line": 1439
     }
    ],

@@ -52,7 +52,7 @@ blocks = [
                   ('ex', 'Compare with a saved baseline', 'comm -13 <(sort baseline.txt) <(find / -perm -4000 -type f 2>/dev/null | sort)')],
         gotchas=['`/usr/local/bin/backup-tool` in the example is exactly the kind of entry worth stopping on: it is not part of the base operating system, so someone added it, and what it does with root privilege is now a question that needs an answer.'],
         see=['stat', 'getcap'], tags=['privesc', 'audit']),
-    P('''The practice terminal\'s `sec/suid-baseline.txt` and `sec/suid.txt` (introduced in [chapter 1](#hack-rules)) are exactly this: the SUID inventory of a lab server when it was built, and the same inventory today.'''),
+    P('''The practice terminal\'s `sec/suid-baseline.txt` and `sec/suid.txt` (listed with the other lab files in [chapter 1](#hack-rules)) are exactly this: the SUID inventory of a lab server when it was built, and the same inventory today.'''),
     WIDGET('sim', cwd='~/lab', chapter='hack-priv'),
     WIDGET('hkbaseline'),
     EX('hack-priv-ex-suid-diff', 'The same question, as a set operation', 'py',
@@ -67,7 +67,7 @@ blocks = [
            print(path)
        ''',
        hints=['`NOW - BASELINE` is set difference: everything in `NOW` that is not in `BASELINE`.'],
-       why='''This is the identical operation the [Nmap chapter](#nmap) used to diff two scans, and the terminal mission a moment ago did with `comm -13`. Three different tools, three different data shapes, one idea: a baseline plus a set difference is how "what changed?" gets answered cheaply, whenever
+       why='''This is the identical operation `ndiff` performs on two nmap scans (see the [Nmap](#nmap) chapter in Projects), and the terminal mission a moment ago did with `comm -13`. Three different tools, three different data shapes, one idea: a baseline plus a set difference is how "what changed?" gets answered cheaply, whenever
        you can get the two snapshots into the same shape. `find` on its own finding `/usr/bin/find` in the result above is not a coincidence worth missing either: a SUID copy of `find` is one of the best-documented entries in GTFOBins, because `find`'s own `-exec` option will run anything, as root.''',
        starter='''
        BASELINE = {"/usr/bin/chfn", "/usr/bin/chsh", "/usr/bin/gpasswd", "/usr/bin/mount", "/usr/bin/newgrp",
@@ -150,7 +150,7 @@ blocks = [
     section\'s "actions on objectives" without the client\'s explicit sign-off.'''),
     UL('**Local credential hunting** is [OSINT\'s secret-scanning](#hack-osint) technique turned inward: the same patterns and the same entropy check that found a leaked key in a public repository find one in `~/.aws/credentials`, a `.env` file, or shell history on the box you are standing on.',
        '**Lateral movement** is [SSH pivoting](#hack-ssh) used for its intended, less innocent purpose: a key or password that works on this machine is worth trying on every machine this machine can reach, which is exactly why reusing one key or password everywhere turns one compromise into many.',
-       '**Persistence** (making access survive a reboot or a password change) is covered from the defender\'s side in [Defending Your Mac and Servers](#defend): a cron job, a `launchd` agent, an added SSH key in `authorized_keys`. Finding and removing exactly these is also the defender\'s job during cleanup after a real test.',
+       '**Persistence** (making access survive a reboot or a password change) is covered from the defender\'s side in [Defending Your Mac and Servers](#defend/audit) (in Projects): a cron job, a `launchd` agent, an added SSH key in `authorized_keys`. Finding and removing exactly these is also the defender\'s job during cleanup after a real test.',
        '**Cleanup** matters even in an authorised test: remove any account, key or scheduled task you added, and tell the client what you removed, in the report, so nothing you left behind is mistaken for a real intrusion later.'),
     EX('hack-priv-ex-enumerate', 'Run the checklist on a machine you own', 'terminal',
        '''On your Mac, or inside a Linux VM in your lab, run three checks from this chapter\'s table and save the output: your own `sudo -l`, every SUID binary under `/usr/bin` and `/usr/local/bin`, and your crontab. Note which lines, if any, you would want a second opinion on.''',

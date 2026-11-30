@@ -1,8 +1,8 @@
 from lib import *
 
 blocks = [
-    P('''Every program in the last two chapters had a problem you may have felt: the same few lines kept turning up. A U-turn is two `turn_left()`s. Going once around the ring was the
-    same three moves, a pick-up and a turn, four times. Copying and pasting works, until you need to change the U-turn and have to find every copy. This chapter is about the
+    P('''Every program in the last two chapters had a problem you may have felt: the same few lines kept turning up. Going once around the ring was the
+    same three moves, a pick-up and a turn, three times over, and turning Bit right round to head back takes two `turn_left()`s every time. Copying and pasting works, until you need to change the U-turn and have to find every copy. This chapter is about the
     solution: give a group of instructions **a name**, then use the name. That is a **function**, and it is the tool that turns a program from a long list into something with shape.'''),
 
     H2('Naming a sequence of steps', 'why'),
@@ -217,7 +217,7 @@ blocks = [
             hint='`walk(n)` is a loop that calls `move()` n times. Then the route is `walk(3)`, `turn_right()`, `walk(2)`, `turn_left()`, `walk(4)`, `turn_left()`, `walk(2)`.',
             tools=['move', 'turn']),
     BITGRID('code-5-return', 'Mission 3: a function that answers',
-            'Write a function `cost(distance)` that **returns** twice the distance (each square costs two energy for this delivery company), then ask Bit to say `Cost: 14` for a trip of 7 squares. The function must `return` the answer rather than say it, so the line that calls it can build the sentence.',
+            'Write a function `cost(distance)` that **returns** twice the distance (Gridtown Parcel & Co. plans every trip at two energy per square, double what Bit really spends, to leave a safety margin), then ask Bit to say `Cost: 14` for a trip of 7 squares. The function must `return` the answer rather than say it, so the line that calls it can build the sentence.',
             '''
             #####
             #>..#

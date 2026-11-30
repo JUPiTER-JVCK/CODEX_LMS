@@ -14,13 +14,13 @@ BANNERS = [
 
 blocks = [
     P('''Passive reconnaissance told you what exists. **Active reconnaissance** connects to it, and **enumeration** is the patient part that follows: for each service that answers, extract everything it will volunteer (its version, its users, its shares, its paths, its configuration)
-    until you understand what it is and how it could go wrong. The [Nmap](#nmap) chapter found the open ports; this chapter is about what to do next with each one. It is where most real tests are won, and almost never with anything clever.'''),
+    until you understand what it is and how it could go wrong. The [Ports and Scanning](#ports) chapter found the open ports (the [Nmap](#nmap) chapter in Projects goes much deeper); this chapter is about what to do next with each one. It is where most real tests are won, and almost never with anything clever.'''),
     WIDGET('hkhero', ch='enum'),
     CALLOUT('danger', 'This part touches the target',
             'Everything from here on sends packets to someone\'s machine. Do it only inside your written scope, in your agreed window, at a rate the target can bear. Run the commands in this chapter against your own lab (the `127.0.0.1` Juice Shop, your VMs, devices you own), not against a neighbour\'s printer or your employer\'s server.'),
 
     H2('From an open port to a plan', 'plan'),
-    P('''A port number is a rumour, as the Nmap chapter said: a service on 8080 may be a web proxy, an admin console or a build server. Enumeration replaces rumours with facts, in a loop: **identify** the protocol, **ask** it politely for what it exposes, **record** the answer, and **decide** what to try next. The table is the starting
+    P('''A port number is a rumour (it is why `nmap -sV` in [Ports and Scanning](#ports) reads banners at all): a service on 8080 may be a web proxy, an admin console or a build server. Enumeration replaces rumours with facts, in a loop: **identify** the protocol, **ask** it politely for what it exposes, **record** the answer, and **decide** what to try next. The table is the starting
     checklist for the services you will meet most. Notice how few of the "attacks" are attacks at all: most are a normal question asked by someone who should not be allowed to.'''),
     WIDGET('hkloop'),
     TABLE(['Port', 'Service', 'First questions to ask', 'Often found', 'Fix'], [

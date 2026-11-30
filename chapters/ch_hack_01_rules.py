@@ -5,8 +5,8 @@ from lib import *
 
 blocks = [
     P('''This is the first of twelve chapters on **ethical hacking**: finding weaknesses in systems the way an attacker would, with the owner\'s permission, so that they can be fixed before someone else finds them.
-    The [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) chapters showed you what attacks look like from the defender\'s chair. This course turns the chair around for a while, and then turns it back,
-    because the only reason to learn an attack is to understand what stops it and what reveals it.'''),
+    The Networking and Security parts ([Packet Capture](#capture), [Ports and Scanning](#ports), TLS, firewalls) showed you how a network is meant to behave and how it is protected, from the defender\'s chair. This course turns the chair around for a while, and then turns it back,
+    because the only reason to learn an attack is to understand what stops it and what reveals it. The [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) chapters in Projects come straight after this part and go deep on the defender\'s side of the same tools; read them as you go or save them for afterwards.'''),
     WIDGET('hkhero', ch='rules'),
     P('''Every chapter follows the same rhythm. You learn **how a protocol or tool is meant to work**, then **what that design quietly trusts**, then **how an attacker uses that trust** in a small realistic scenario with real tools on your own lab,
     and finally **what the defender can see and do**. Most weaknesses are not clever. They are a protocol doing exactly what it was designed to do, in a place where nobody checked whether the other party deserved to be believed.
@@ -91,7 +91,7 @@ blocks = [
     TABLE(['Phase', 'Question it answers', 'Chapters'], [
         ['Intelligence gathering', 'what can I learn without touching the target?', '[OSINT](#hack-osint), [DNS](#hack-dns)'],
         ['Scanning and enumeration', 'what is running, and what does each service tell me?', '[Active recon](#hack-enum)'],
-        ['Gaining access', 'which door opens: a weak credential, a flaw, a trusted channel?', '[SSH](#hack-ssh), [Spoofing](#hack-spoof), [Web](#hack-web)'],
+        ['Gaining access', 'which door opens: a weak credential, a flaw, a trusted channel?', '[Physical access](#hack-physical), [Identity](#hack-identity), [SSH](#hack-ssh), [Spoofing](#hack-spoof), [Web](#hack-web)'],
         ['Post-exploitation', 'what can I reach from here, and could I stay?', '[Privilege escalation](#hack-priv)'],
         ['The whole picture', 'where is the real exposure today: identity, cloud, supply chain?', '[Modern attack surface](#hack-modern)'],
         ['Detection, response, reporting', 'who noticed, what would have stopped it, and how do I tell the owner?', '[Defence and reporting](#hack-blue)'],
@@ -170,6 +170,21 @@ blocks = [
         Script done, output file is /Users/you/lab/engagement/evidence/session-2026-10-07.txt
         '''),
     P('''When you share anything, remove secrets, real addresses and real names first. A report is itself sensitive: it is a map of the weaknesses in somebody\'s systems.'''),
+
+    H3('The lab\'s evidence files', 'files'),
+    P('''Not everything in this course is a live target. Starting with OSINT and DNS, several chapters hand you **evidence that was already captured** and ask you to read it the way a defender would. That evidence is a small set of made-up
+    files in `~/lab/sec/`, in the practice terminal in this page and on your Mac through the Lab Kit. Every address in them comes from the documentation ranges (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) and every name from the reserved `.test` domain, so nothing in them is real. The table says which chapter uses which file; you do not need to open them yet.'''),
+    TABLE(['File in `~/lab/sec/`', 'What it holds', 'Used in'], [
+        ['`zone.txt`', 'a full DNS zone transfer (`dig axfr`) of `lab.test`', '[OSINT](#hack-osint) (compared with certificate logs) and [DNS](#hack-dns)'],
+        ['`dns.txt`', 'a simplified resolver query log: time, client, type, name', '[DNS](#hack-dns) (the tunnel)'],
+        ['`auth.txt`', 'sshd and sudo messages from a web server, one morning: a brute force, a spray and a break-in', '[SSH](#hack-ssh)'],
+        ['`arp.txt`', 'the Mac\'s ARP table during a bad afternoon', '[Spoofing](#hack-spoof)'],
+        ['`suid-baseline.txt`, `suid.txt`', 'the set-user-ID programs on a server when it was built, and today', '[Privilege Escalation](#hack-priv)'],
+    ], 'The lab\'s evidence files, and where each is used'),
+    SH('''
+        ls ~/lab/sec
+        cat ~/lab/sec/README.txt
+        '''),
 
     H2('What "try harder" really means', 'mindset'),
     P('''Beginners picture hacking as a flash of genius. Working testers describe something duller and more reliable: **enumerate, hypothesise, test, record, repeat.** When a step fails, the usual cause is not that you need a cleverer exploit but that you
@@ -292,8 +307,8 @@ ls -R ~/lab/engagement''',
                'Add a second target (a VulnHub VM or WebGoat) and extend the scope file and the checker.',
                'Write the three-line "stop and escalate" card you would carry on a real engagement.')),
     H2('Glossary and next steps', 'next'),
-    P('''Next: [OSINT and Passive Reconnaissance](#hack-osint) starts at the very beginning of a test, learning everything you can about a target without sending it a single packet, and shows how much of that is already public. For the defender\'s version of the same story
-    keep [Defending Your Mac and Servers](#defend) at hand: every chapter here ends by pointing back to it.'''),
+    P('''Next: [OSINT and Passive Reconnaissance](#hack-osint) starts at the very beginning of a test, learning everything you can about a target without sending it a single packet, and shows how much of that is already public. For the defender\'s version of the same story,
+    every chapter here ends with what the defender can see and do, and [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) follow this part in Projects.'''),
 ]
 
 terms = [
