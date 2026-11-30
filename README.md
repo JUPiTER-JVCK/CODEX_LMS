@@ -2,12 +2,12 @@
 
 A hands-on, book-style course for learning on a Mac: macOS Terminal (zsh), how to write code at all (Python and JavaScript side by side, with a robot you can watch), networking (including VPNs and tunnels), Python, web development
 (HTML, CSS, JavaScript, DevTools, DOM, XML, cookies and tracking, Node.js), servers, APIs and cloud, and security (an eleven-chapter Security part:
-cryptography from plaintext and ciphers to PKI, blockchain, and network security from firewalls to TLS and IPsec; an Ethical Hacking part; and, in Projects, Wireshark packet analysis, nmap scanning,
+cryptography from plaintext and ciphers to PKI, blockchain, and network security from firewalls to TLS and IPsec; an Ethical Hacking part; and, in Projects, Wireshark packet analysis (with a Lua dissector you write yourself), nmap scanning,
 hardening, log triage and incident response). It is one
 self-contained web page with runnable Python and JavaScript, a simulated terminal, interactive labs, exercises
 with automatic checks, quizzes and projects.
 
-- 86 chapters in 12 parts, 886 command cards, 396 exercises
+- 86 chapters in 12 parts, 887 command cards, 397 exercises
 - An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below); each opens with a picture of its central idea and carries 42 interactive models (kill chain, scope checker, ARP poisoning, attack-path graphs, a detection scatter plot built from the lab's own log and more)
 - A **Security** part of eleven chapters in five sections (Cryptography, Encryption, Trust and PKI, Blockchain, Network Security), with twenty interactive labs, seven step-through message sequences and a dozen diagrams placed inside the sections that teach them (see *The Security part* below)
 - A **Learn to Code** part right after the shell, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
@@ -323,6 +323,7 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `test/cookie_rules.py`, `test/cookieviz.py` | the cookie rules engine against a real Chromium (what is stored, what is sent, what scripts can read), and every cookie lab driven by clicks, in both themes and at phone width |
 | `test/pcapfilters.py` | checks the Wireshark lab's display-filter engine against real `tshark` on the same captures |
 | `test/wsref_filters.py` | compiles every filter on the Wireshark cheat sheet with real `tshark` and libpcap, and checks that the filters it calls wrong are really rejected |
+| `test/luadissector.py` | takes the Lua dissector section of the Wireshark chapter apart: writes its files, replays every `tshark` transcript in it against a real `tshark` (as a normal user, since Wireshark does not run Lua as root) and checks the exercise solution |
 | `dist/` | the built site: `index.html`, `toc.json` (contents for the Apple app) and the Python runtime in `py/` |
 | `src/app.add.css` | hides the page's own sidebar and toolbar when it runs inside the Apple app |
 | `apple/project.yml` | XcodeGen spec for the multiplatform app |
@@ -374,6 +375,7 @@ and Node 20.19+ for the labs.
     python3 test/bundle.py FILE    # the single file: as a page, with Python, and under node
     python3 tools/lint_ascii.py    # box borders that do not line up
     python3 test/pcapfilters.py    # needs node and tshark (apt install tshark, or brew install wireshark)
+    python3 test/luadissector.py   # needs tshark with Lua; the Wireshark chapter's dissector code and transcripts
     python3 test/netfilters.py     # needs tshark and nmap (apt install tshark nmap)
     python3 test/cookie_rules.py   # needs openssl and a Chromium; compares the cookie rules engine with the real browser
 
