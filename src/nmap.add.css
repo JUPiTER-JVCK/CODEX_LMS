@@ -41,7 +41,7 @@
 .nm-dwhy,.nm-dtip,.nm-dnote{margin:8px 0 0;font-size:14px;line-height:1.55}
 .nm-dnote{color:var(--mute);font-size:13.5px}
 /* matrix */
-.nm-grid{min-width:780px;table-layout:fixed;border-spacing:0}
+.nm-grid{min-width:760px;table-layout:fixed;border-spacing:0}
 .nm-grid .nm-hc{width:158px}
 .nm-grid tbody th{text-transform:none;letter-spacing:0}
 .nm-grid th,.nm-grid td{padding:3px;text-align:center}
