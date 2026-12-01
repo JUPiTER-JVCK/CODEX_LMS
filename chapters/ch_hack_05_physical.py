@@ -114,7 +114,7 @@ blocks = [
     TABLE(['Protection', 'What it stops', 'What it does not stop'], [
         ['Firmware password (macOS), a UEFI/BIOS supervisor password', 'changing the boot device or boot order without the password', 'nothing, if the password is blank, default, or resettable by a jumper/NVRAM clear with physical access'],
         ['Secure Boot', 'booting an unsigned or tampered operating system image', 'booting a **different, legitimately signed** OS or recovery tool, which is often all that is needed'],
-        ['Full-disk encryption (FileVault, BitLocker)', 'reading the disk\'s contents at all without the unlock key, however it is booted', 'a session that is already unlocked when the machine is taken; it protects data at rest only, exactly as [Defending Your Mac and Servers](#defend) first said'],
+        ['Full-disk encryption (FileVault, BitLocker)', 'reading the disk\'s contents at all without the unlock key, however it is booted', 'a session that is already unlocked when the machine is taken; it protects data at rest only, as [Defending Your Mac and Servers](#defend/macos) (in Projects) also says of FileVault'],
     ], 'What stops an alternate boot, and what only encryption stops'),
     P('''That table has one conclusion worth stating plainly: **of the three, only full-disk encryption protects the data once someone controls the boot process.** A firmware password and Secure Boot raise the difficulty of getting there; encryption is what makes getting there not matter.'''),
     WIDGET('hkboot'),

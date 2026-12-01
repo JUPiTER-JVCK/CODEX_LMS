@@ -4,13 +4,13 @@ from lib import *
 # reporting practice, and the course capstone.
 
 blocks = [
-    P('''Every chapter in this course has ended the same way: here is the attack, and here is what it leaves for the defender to see. This last chapter makes that habit explicit and permanent. First, a single table that turns nine chapters of exercises into a detection inventory, because scattered
+    P('''Every chapter in this course has ended the same way: here is the attack, and here is what it leaves for the defender to see. This last chapter makes that habit explicit and permanent. First, a single table that turns the headline exercises of six chapters into a detection inventory, because scattered
     knowledge is not the same as a plan. Then the one skill nothing else in this course has taught: **writing it up**, since a finding nobody can act on changes nothing. Finally, a capstone that asks you to run a small version of the whole course, end to end, on your own lab, and report on it.'''),
 
     WIDGET('hkhero', ch='blue'),
     H2('From finding to detection: closing the loop', 'detect'),
-    P('''[Chapter 1](#hack-rules) introduced MITRE ATT&CK as a shared vocabulary for attacker techniques. Used well, it is also a planning tool for defence: for every technique your organisation (or your lab) is exposed to, there should be a named answer to "how would we notice?" Below is every
-    detection this course actually built, read as exactly that kind of inventory. IDs are current as published; ATT&CK is revised over time, so treat a specific number as a pointer to look up, not an immutable fact.'''),
+    P('''[Chapter 1](#hack-rules) introduced MITRE ATT&CK as a shared vocabulary for attacker techniques. Used well, it is also a planning tool for defence: for every technique your organisation (or your lab) is exposed to, there should be a named answer to "how would we notice?" Below are the
+    main detections this course built, read as exactly that kind of inventory (the coverage map under the table can add three smaller ones from earlier chapters). IDs are current as published; ATT&CK is revised over time, so treat a specific number as a pointer to look up, not an immutable fact.'''),
     TABLE(['What you built', 'Chapter', 'ATT&CK technique (illustrative)', 'What it watches for'], [
         ['DNS tunnel detector (length, uniqueness, parent domain)', '[DNS](#hack-dns)', 'T1071.004, Application Layer Protocol: DNS', 'C2 or exfiltration riding on DNS queries'],
         ['Brute-force vs. spray classifier; success-after-failure rule', '[SSH](#hack-ssh)', 'T1110, Brute Force', 'credential guessing against any login service, not only SSH'],
@@ -62,8 +62,8 @@ blocks = [
        assert gaps(DETECTIONS) == ["T1548 Abuse Elevation Control Mechanism", "T1557 Adversary-in-the-Middle", "T1611 Escape to Host"], gaps(DETECTIONS)
        assert out.strip().split("\\n") == ["GAP: T1548 Abuse Elevation Control Mechanism", "GAP: T1557 Adversary-in-the-Middle", "GAP: T1611 Escape to Host"], repr(out)
        '''),
-    P('''When something does go wrong for real, [Defending Your Mac and Servers](#defend) already gave you the routine: prepare, detect and analyse, contain, eradicate, recover, learn. This course has added the *analyse* half of that phase, chapter by chapter; it has nothing to add to the rest,
-    and you should read that section again now rather than have it repeated here.'''),
+    P('''When something does go wrong for real, [Defending Your Mac and Servers](#defend/ir), which follows in Projects, gives the routine: prepare, detect and analyse, contain, eradicate, recover, learn. This course has added the *analyse* half of that phase, chapter by chapter; it has nothing to add to the rest,
+    so read that section when you reach it rather than have it repeated here.'''),
 
     H2('How bad is this, really? A severity rubric', 'severity'),
     P('''A list of findings with no ranking is not useful: a reader needs to know what to fix **first**. Full CVSS scoring (the industry-standard Common Vulnerability Scoring System) weighs eight or more factors and is worth learning for formal work, but a defensible rubric for most reports needs
@@ -185,7 +185,7 @@ blocks = [
     P('''That is the course: scope and law, reconnaissance, DNS, enumeration, SSH, spoofing, web and API attacks, privilege escalation, the modern cloud and supply-chain surface, and, in this chapter, turning all of it into detections and a report anyone can act on. Every chapter pointed back to an
     earlier one on purpose: the same handful of ideas (an unauthenticated first answer, a scope checked by prefix instead of exactly, a privilege granted a little too widely, a credential that outlives its usefulness) kept reappearing in new clothing, because that repetition **is** the actual skill,
     more than any single tool\'s flags.'''),
-    P('''From here: the book\'s own [Where to Go From Here](#next) chapter has a general routine for continuing past any one topic. For this course specifically, hosted ranges (TryHackMe, Hack The Box, PortSwigger's Web Security Academy, OverTheWire) let you keep practising legally and for free;
+    P('''Next in the book is Projects: [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) go deep on the tools and the defender\'s routine this course leaned on, and then the two capstones bring the whole book together. From here: the book\'s own [Where to Go From Here](#next) chapter has a general routine for continuing past any one topic. For this course specifically, hosted ranges (TryHackMe, Hack The Box, PortSwigger's Web Security Academy, OverTheWire) let you keep practising legally and for free;
     a recognised certification (CompTIA Security+ as a broad foundation, then eJPT or PNPT as an entry practical test, then OSCP for a demanding hands-on standard) gives the self-study above a structure and, eventually, a credential; and a bug-bounty programme on HackerOne or Bugcrowd, read as carefully
     as the scope documents in [chapter 1](#hack-rules) taught you to, is real authorised practice against real systems, with real consequences for getting the authorisation step wrong. Whichever you choose next, the habit this whole course asked for stays the same: understand the design, find where it
     trusts too much, and leave the defender better off than you found them.'''),

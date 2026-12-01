@@ -32,7 +32,7 @@ blocks = [
         ['FIDO2 / WebAuthn hardware key or passkey', 'yes', 'yes', 'yes: the cryptographic challenge is bound to the real site\'s exact origin', 'yes'],
     ], 'What each common factor actually resists'),
     WIDGET('hkmfa'),
-    P('''The last row is worth slowing down for, because it reuses a lesson from much earlier in this course. [Web and API Attacks](#hack-web) showed that an OAuth redirect URI must be checked by **exact match**, never by prefix, because a string that merely starts the same way can belong to an
+    P('''The last row is worth slowing down for, because it previews a lesson from later in this course. [The Modern Attack Surface](#hack-modern/oauth) shows that an OAuth redirect URI must be checked by **exact match**, never by prefix, because a string that merely starts the same way can belong to an
     entirely different host. A FIDO2/WebAuthn credential enforces that same exact-match idea cryptographically, at the browser level, for every login: the credential is bound to one real origin, so a convincing look-alike domain simply cannot produce a valid signature, no matter how good the phishing
     page looks to a human. SMS and TOTP codes have no such binding; a human reads a code and types it anywhere, including into a phishing site relaying it to the real one in real time. That single structural difference, not "more factors is always better", is why phishing-resistant MFA is treated as
     a distinct, stronger category rather than just one more option on the list.'''),
@@ -167,7 +167,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
        '''),
 
     H2('Session fixation: stealing a seat before it is taken', 'fixation'),
-    P('''[Web and API Attacks](#hack-web) covered CSRF (forging a *new* request that rides on an existing session) and cross-referenced XSS (stealing an existing session\'s cookie outright). **Session fixation** is a third, distinct way an account is taken over, and it needs neither: it plants a
+    P('''[Cookies, Tracking and Privacy](#cookies) and [The DOM](#dom) covered CSRF (forging a *new* request that rides on an existing session) and XSS (stealing an existing session\'s cookie outright). **Session fixation** is a third, distinct way an account is taken over, and it needs neither: it plants a
     session identifier **before** the victim ever logs in, then waits.'''),
     P('''If an application accepts a session ID supplied by the visitor (in a URL, or a cookie set before authentication) and, critically, **keeps that same ID after login succeeds**, an attacker can hand a victim a link carrying a session ID the attacker already knows, wait for the victim to log
     in through it, and then use that same, now-authenticated ID themselves. The defence is one rule, applied without exception: **issue a brand new session identifier at every change of privilege** (anonymous to logged-in, standard user to elevated), and reject any session ID presented by the client
@@ -269,7 +269,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
        '''),
 
     H2('Least privilege, at the account level', 'least-priv'),
-    P('''[Defending Your Mac and Servers](#defend) already recommended a separate standard account for daily use and an admin account only for administration; [the Modern Attack Surface, chapter 11](#hack-modern) generalised the same idea to cloud IAM as **least privilege**. The identity version of
+    P('''[Defending Your Mac and Servers](#defend/audit), in Projects, recommends a separate standard account for daily use and an admin account only for administration, and [the Modern Attack Surface, chapter 11](#hack-modern) generalises the same idea to cloud IAM as **least privilege**. The identity version of
     the rule is the same sentence again: an account should hold the smallest set of standing privileges that lets its owner do their actual job, with anything beyond that requested and granted only when needed, not kept "just in case". A **service account** (one used by an application, not a person)
     deserves the same discipline doubled: it should never be usable for an interactive login at all, because a credential nobody is watching is a credential nobody notices leaking.'''),
     CHECK('hack-identity-checkpoint', 'User and identity checkpoint',

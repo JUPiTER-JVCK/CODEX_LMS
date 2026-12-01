@@ -77,7 +77,7 @@ blocks = [
           6: 'Only text is printed here, but all five boxes stay in memory.'}),
     CALLOUT('deep', 'Text that looks like a number', '''`"5"` (with quotation marks) is **text** that happens to be the character 5. `5` is the number. They look alike on the screen and
     behave differently: adding two numbers gives a number, and the two languages disagree about what happens when you mix them. See
-    the box at the end of this chapter.'''),
+    the "Python refuses; JavaScript guesses" box after the missions.'''),
 
     H2('Using the boxes', 'use'),
     P('''Once a value is in a box you use it by writing the name. Anywhere you could write a value you can write a box: the computer
