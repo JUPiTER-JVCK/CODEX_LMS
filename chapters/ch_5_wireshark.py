@@ -875,7 +875,7 @@ terms = [
     ('expert information', 'Wireshark\'s list of anomalies it noticed while dissecting, by severity'),
 ]
 
-CHAPTER = chapter('wireshark', 'Wireshark: Packet Analysis for Security',
+CHAPTER = chapter('wireshark', 'Wireshark Packet Analysis',
                   'Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector',
                   'cloud', 170,
                   ['Capture safely on macOS without root, with ring buffers for long captures',

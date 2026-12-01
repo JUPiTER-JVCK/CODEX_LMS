@@ -478,7 +478,7 @@ terms = [
     ('k-anonymity', 'checking a value against a list by sending only a short prefix of its hash, so the service never learns it'),
 ]
 
-CHAPTER = chapter('crypto-hashing', 'Hashing, MACs and Password Storage',
+CHAPTER = chapter('crypto-hashing', 'Hashing and MACs',
                   'What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder',
                   'crypto-classical', 100,
                   ['State the three properties of a cryptographic hash, and use the birthday bound to size a digest',

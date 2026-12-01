@@ -232,7 +232,7 @@ blocks = [
             'organisation\'s users have authorised, and treat an OAuth consent screen with the same suspicion [chapter 6](#hack-identity) taught for a phishing email, because it increasingly *is* one.'),
 
     H2('The software supply chain', 'supply'),
-    P('''[Node.js: JavaScript on the Server](#node) already taught you to read a `package.json` version range, and its semver-ranges lab showed exactly what `^`, `~` and a bare comparator each allow. Read that lesson again as a security control: every one of those ranges is a promise that **whoever
+    P('''[Node.js](#node) already taught you to read a `package.json` version range, and its semver-ranges lab showed exactly what `^`, `~` and a bare comparator each allow. Read that lesson again as a security control: every one of those ranges is a promise that **whoever
     publishes the next matching version is trusted as much as the one you reviewed**. A supply-chain attack breaks that promise in one of a few well-known ways.'''),
     TABLE(['Attack', 'What happens', 'Defence'], [
         ['**Typosquatting**', 'a malicious package is published under a name one keystroke away from a popular one (`reqeusts` for `requests`), hoping for a typo in someone\'s install command', 'install from a reviewed, pinned list; a lockfile catches an unreviewed name even if someone tries to add one'],
@@ -274,7 +274,7 @@ blocks = [
             H3('4. Dependencies'),
             P('''Run `npm audit` (or the equivalent for your language) on a real project, read every finding rather than only the summary count, and update or replace the one dependency you are least confident about, pinning its version explicitly afterward.''')),
     H2('Glossary and next steps', 'next'),
-    P('''Next, and last: [Defence, Reporting and a Capstone](#hack-blue) turns everything this course has covered around one more time, toward detection and response, and asks you to write the one document that makes a test worth having done: the report.'''),
+    P('''Next, and last: [Defence and Reporting](#hack-blue) turns everything this course has covered around one more time, toward detection and response, and asks you to write the one document that makes a test worth having done: the report.'''),
 ]
 
 terms = [

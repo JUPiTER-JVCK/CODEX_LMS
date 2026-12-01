@@ -69,7 +69,7 @@ blocks = [
     P('''Programs like this one are built the same way at any size. Before the first line, **decide what the pieces are**; then build and test the pieces one by one; then put them together. The table shows the plan for this shift and where
     each idea from the part earns its keep.'''),
     TABLE(['Idea', 'Chapter', 'Where it is used in the shift'], [
-        ['Boxes (variables)', '[Boxes with Labels](#code-vars)', 'keeping the number of trips, the energy, a count'],
+        ['Boxes (variables)', '[Variables and Values](#code-vars)', 'keeping the number of trips, the energy, a count'],
         ['Decisions', '[Decisions](#code-decide)', 'is there a parcel here? am I on the dock?'],
         ['Loops', '[Loops](#code-loops)', 'walk until the wall; repeat for each parcel'],
         ['Functions', '[Functions](#code-funcs)', '`turn_around()`, `walk(n)`: skills with names'],
@@ -174,9 +174,9 @@ blocks = [
     P('''Everything in the book is built from the pieces you have just used. This table says where each idea appears, in the shell you have already worked through and in the Python and JavaScript parts still to come, so you can see the whole book as the same few ideas in different places.'''),
     TABLE(['Idea', 'In the shell (earlier)', 'In Python (later)', 'In JavaScript and the web (later)'], [
         ['Boxes and values', '[Shell variables](#zsh-basics)', '[Python Basics](#py-basics)', '[JavaScript Fundamentals](#js-basics)'],
-        ['Decisions', '`if [[ ... ]]` in [Shell Scripting](#scripting)', '[Python Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
-        ['Loops', '`for` and `while` in [Shell Scripting](#scripting)', '[Python Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
-        ['Functions', 'shell functions in [Shell Scripting](#scripting)', '[Python Flow](#py-flow)', '[JavaScript in Depth](#js-deeper)'],
+        ['Decisions', '`if [[ ... ]]` in [Shell Scripting](#scripting)', '[Python Control Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
+        ['Loops', '`for` and `while` in [Shell Scripting](#scripting)', '[Python Control Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
+        ['Functions', 'shell functions in [Shell Scripting](#scripting)', '[Python Control Flow](#py-flow)', '[JavaScript in Depth](#js-deeper)'],
         ['Lists and dictionaries', 'arrays and associative arrays in [Shell Scripting](#scripting)', '[Python Data Structures](#py-data)', '[JavaScript in Depth](#js-deeper), JSON in [APIs](#apis)'],
         ['Debugging', '`set -x` and exit codes in [Shell Scripting](#scripting)', '[Errors, Debugging and Testing](#py-errors)', '[DevTools](#devtools)'],
         ['Objects', '(not in the shell)', '[Classes and Idiomatic Python](#py-oop)', '[The DOM](#dom): every element is an object'],
@@ -186,7 +186,7 @@ blocks = [
     P('''You can now read and write small programs in two languages, and you know the ideas well enough to learn a third in a weekend. Where next depends on what you are after.'''),
     TABLE(['If you want to', 'Go to', 'Why'], [
         ['carry on through the book in order', '[See Your Own Network](#net-local)', 'you now have the shell and two languages, and networking is the first place you use them together; servers and security build on it'],
-        ['go deeper in Python', '[Python Start](#py-start)', 'a full tour of the language, with the exercises that tell you whether you really have it'],
+        ['go deeper in Python', '[Getting Started with Python](#py-start)', 'a full tour of the language, with the exercises that tell you whether you really have it'],
         ['build things for the browser', '[How the Web Works](#web-intro)', 'HTML and CSS give the JavaScript something to control'],
         ['understand what is behind a website', '[Server Basics](#servers) and [APIs](#apis)', 'servers are programs; APIs are functions called over a network'],
         ['revisit the planning side', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts and git: the work around the code'],

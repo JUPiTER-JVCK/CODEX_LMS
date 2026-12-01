@@ -236,7 +236,7 @@ blocks = [
             'Reproduce and shrink. A bug you can trigger on demand in five lines is nearly solved.')),
 
     H2('Where this goes next', 'next'),
-    P('''Debugging is the one skill you will use in every language for the rest of your career. The [Python part has a whole chapter on it](#py-errors) (tracebacks, exceptions, `try`/`except`, `pytest`), and [DevTools and the Console](#devtools)
+    P('''Debugging is the one skill you will use in every language for the rest of your career. The [Python part has a whole chapter on it](#py-errors) (tracebacks, exceptions, `try`/`except`, `pytest`), and [Browser DevTools](#devtools)
     gives you the browser's debugger for JavaScript, which is the stepper you have been using, only for real programs. The [next chapter](#code-objects) is the last of the big ideas: building your own kinds of thing.'''),
 ]
 
@@ -253,7 +253,7 @@ terms = [
     ('reproduce', 'to make a bug happen reliably so you can study and fix it'),
 ]
 
-CHAPTER = chapter('code-debug', 'When Things Go Wrong: Errors and Debugging',
+CHAPTER = chapter('code-debug', 'Errors and Debugging',
                   'The three kinds of problem, reading error messages, the off-by-one error, a method for finding bugs, and tests that catch them for you',
                   'code-dicts', 50,
                   ['Tell syntax errors, runtime errors and logic bugs apart',

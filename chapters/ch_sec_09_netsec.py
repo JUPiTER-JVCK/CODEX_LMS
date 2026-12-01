@@ -311,7 +311,7 @@ terms = [
     ('ZTNA', 'zero-trust network access: identity-aware access to specific applications instead of a broad VPN'),
 ]
 
-CHAPTER = chapter('netsec', 'Network Security Fundamentals: Firewalls, Segmentation, IDS/IPS and Zero Trust',
+CHAPTER = chapter('netsec', 'Network Security Fundamentals',
                   'Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes',
                   'blockchain', 100,
                   ['Map threats to the layer where they happen and the control that stops them, and explain defence in depth',

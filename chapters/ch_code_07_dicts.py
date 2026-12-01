@@ -308,7 +308,7 @@ terms = [
     ('nested data', 'data inside data, such as a list of dictionaries'),
 ]
 
-CHAPTER = chapter('code-dicts', 'Look-up Tables: Dictionaries and Objects',
+CHAPTER = chapter('code-dicts', 'Dictionaries',
                   'Storing and finding data by name: dictionaries, counting, nested data, JSON and sets, and choosing the right collection',
                   'code-lists', 50,
                   ['Store and look up values by key',

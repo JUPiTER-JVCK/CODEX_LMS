@@ -506,7 +506,7 @@ terms = [
     ('malleability', 'the property that an attacker can change a ciphertext so the plaintext changes in a predictable way'),
 ]
 
-CHAPTER = chapter('crypto-classical', 'Classical Ciphers: Substitution, Transposition and XOR',
+CHAPTER = chapter('crypto-classical', 'Classical Ciphers',
                   'Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication',
                   'crypto', 90,
                   ['Explain substitution and transposition, and say what confusion and diffusion mean',

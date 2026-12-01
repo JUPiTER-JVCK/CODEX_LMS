@@ -2,7 +2,7 @@
  "chapters": [
   {
    "id": "welcome",
-   "title": "Welcome: How This Book Works",
+   "title": "Welcome",
    "sub": "The loop, the page legend, the map, and the habits that make everything else easier",
    "part": "start",
    "num": "",
@@ -429,7 +429,7 @@
       ],
       [
        "Learn to Code",
-       "[Meet Bit](#code-hello), [Boxes with labels](#code-vars), [Decisions](#code-decide), [Loops](#code-loops), [Functions](#code-funcs), [Lists](#code-lists), [Dictionaries](#code-dicts), [Debugging](#code-debug), [Objects](#code-objects), [Capstone: Bit’s delivery run](#code-capstone)",
+       "[Meet Bit](#code-hello), [Variables and values](#code-vars), [Decisions](#code-decide), [Loops](#code-loops), [Functions](#code-funcs), [Lists](#code-lists), [Dictionaries](#code-dicts), [Debugging](#code-debug), [Objects](#code-objects), [Capstone: Bit’s delivery run](#code-capstone)",
        "Write and debug small programs in Python and JavaScript, and say why each idea exists: the ideas behind your shell scripts, taught from scratch (optional if you already code)"
       ],
       [
@@ -459,7 +459,7 @@
       ],
       [
        "Ethical Hacking",
-       "[Rules, law and your lab](#hack-rules) through [Defence, reporting and a capstone](#hack-blue)",
+       "[Rules, law and your lab](#hack-rules) through [Defence and reporting](#hack-blue)",
        "Test systems the way an attacker would, with permission and in your own lab, then detect, fix and report what you find: reconnaissance, DNS, enumeration, physical and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern attack surface"
       ],
       [
@@ -36851,7 +36851,7 @@
   },
   {
    "id": "dns",
-   "title": "DNS: Names, Records & Resolvers",
+   "title": "DNS",
    "sub": "Resolve names with dig, nslookup, host and the macOS resolver, read every record type, and spot DNS problems fast",
    "part": "net",
    "num": "",
@@ -51346,7 +51346,7 @@
   },
   {
    "id": "py-start",
-   "title": "Python Start: Interpreter, Environments & PyCharm",
+   "title": "Getting Started with Python",
    "sub": "Install, run, isolate and debug your first Python programs in Terminal and PyCharm",
    "part": "py",
    "num": "",
@@ -53364,7 +53364,7 @@
   },
   {
    "id": "py-basics",
-   "title": "Python Basics: Numbers, Text & Operators",
+   "title": "Python Basics",
    "sub": "Values, types, strings, bytes and the operators that connect them, with a reference card for every built-in and string method",
    "part": "py",
    "num": "",
@@ -53391,7 +53391,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "The ideas in this chapter (boxes with labels, the kinds of value, joining text) are introduced slowly, with pictures, in [Boxes with Labels](#code-vars). Read that first if the types and operators feel like too much at once.",
+       "text": "The ideas in this chapter (boxes with labels, the kinds of value, joining text) are introduced slowly, with pictures, in [Variables and Values](#code-vars). Read that first if the types and operators feel like too much at once.",
        "line": 1
       }
      ],
@@ -54338,7 +54338,7 @@
     },
     {
      "t": "p",
-     "text": "These functions are always available without importing anything. `print()`, `input()`, `help()`, `dir()`, `type()` and `id()` have cards in [Python start](#py-start). Each card here has a runnable example: press its Run button and change the arguments.",
+     "text": "These functions are always available without importing anything. `print()`, `input()`, `help()`, `dir()`, `type()` and `id()` have cards in [Getting started with Python](#py-start). Each card here has a runnable example: press its Run button and change the arguments.",
      "line": 530
     },
     {
@@ -57413,7 +57413,7 @@
   },
   {
    "id": "py-flow",
-   "title": "Python Flow: Decisions, Loops & Functions",
+   "title": "Python Control Flow",
    "sub": "Make programs choose, repeat and reuse code, and package it as a command-line script",
    "part": "py",
    "num": "",
@@ -59731,7 +59731,7 @@
   },
   {
    "id": "py-data",
-   "title": "Python Data Structures: Lists, Dicts, Sets & Collections",
+   "title": "Python Data Structures",
    "sub": "Store, group, count and sort data with the right container, then summarize a web log in a few lines",
    "part": "py",
    "num": "",
@@ -60546,7 +60546,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "`def f(items=[])` creates the list once, at definition time, and shares it across all calls (see [Python flow](#py-flow)). The idiom is `def f(items=None): items = [] if items is None else items`.",
+       "text": "`def f(items=[])` creates the list once, at definition time, and shares it across all calls (see [Python control flow](#py-flow)). The idiom is `def f(items=None): items = [] if items is None else items`.",
        "line": 1
       }
      ],
@@ -63507,7 +63507,7 @@
   },
   {
    "id": "py-files",
-   "title": "Python Files, Text & Regular Expressions",
+   "title": "Files and Regular Expressions",
    "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
    "part": "py",
    "num": "",
@@ -66645,7 +66645,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "[When Things Go Wrong](#code-debug) is the beginner’s version of this chapter: the three kinds of problem, how to read an error message, the off-by-one error and a method for finding bugs. Read it first if tracebacks still look like noise.",
+       "text": "[Errors and Debugging](#code-debug) is the beginner’s version of this chapter: the three kinds of problem, how to read an error message, the off-by-one error and a method for finding bugs. Read it first if tracebacks still look like noise.",
        "line": 1
       }
      ],
@@ -69530,7 +69530,7 @@
   },
   {
    "id": "py-modules",
-   "title": "Modules, Packages & Command-Line Tools",
+   "title": "Modules and Packages",
    "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
    "part": "py",
    "num": "",
@@ -72010,7 +72010,7 @@
   },
   {
    "id": "py-oop",
-   "title": "Classes, Objects & Idiomatic Python",
+   "title": "Classes and Idiomatic Python",
    "sub": "Model hosts, ports and networks as types, then use dunder methods, dataclasses, generators, decorators and context managers",
    "part": "py",
    "num": "",
@@ -72039,7 +72039,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "[Blueprints: Objects and Classes](#code-objects) explains classes, `self`, methods and many objects from one blueprint, with pictures, in Python and JavaScript. Start there if this chapter moves too fast.",
+       "text": "[Objects and Classes](#code-objects) explains classes, `self`, methods and many objects from one blueprint, with pictures, in Python and JavaScript. Start there if this chapter moves too fast.",
        "line": 1
       }
      ],
@@ -77746,7 +77746,7 @@
   },
   {
    "id": "web-intro",
-   "title": "How the Web Works: Browsers, Servers and Your First Page",
+   "title": "How the Web Works",
    "sub": "What a browser and a web server do on every page load, how URLs and origins work, and a first site you write, serve and inspect on your Mac",
    "part": "web",
    "num": "",
@@ -79702,7 +79702,7 @@
   },
   {
    "id": "html",
-   "title": "HTML: Structure, Semantics and Forms",
+   "title": "HTML",
    "sub": "Write documents that browsers, screen readers and servers all understand: the skeleton, the parse tree, semantic elements, links, images, tables and forms that send data",
    "part": "web",
    "num": "",
@@ -82195,7 +82195,7 @@
   },
   {
    "id": "css",
-   "title": "CSS: Selectors, the Cascade, the Box Model and Layout",
+   "title": "CSS",
    "sub": "Attach styles, target exactly the elements you mean, predict which rule wins, size boxes, and lay out a responsive dashboard with a dark theme",
    "part": "web",
    "num": "",
@@ -90405,7 +90405,7 @@
   },
   {
    "id": "js-deeper",
-   "title": "JavaScript in Depth: Functions, Objects, Modules and Async",
+   "title": "JavaScript in Depth",
    "sub": "Closures, this, prototypes and classes, iterators, errors, modules, the event loop, promises, fetch and regular expressions",
    "part": "web",
    "num": "",
@@ -94024,7 +94024,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [Browser DevTools and the Console](#devtools) puts these skills to work inside a live page: breakpoints, the Network waterfall, storage and console tricks.",
+     "text": "Next: [Browser DevTools](#devtools) puts these skills to work inside a live page: breakpoints, the Network waterfall, storage and console tricks.",
      "line": 2506
     }
    ],
@@ -94108,7 +94108,7 @@
   },
   {
    "id": "devtools",
-   "title": "Browser DevTools and the Console",
+   "title": "Browser DevTools",
    "sub": "Open the developer tools in Safari and Chrome, drive any page from the Console, read the Network waterfall, inspect storage, and debug JavaScript with breakpoints instead of guesses",
    "part": "web",
    "num": "",
@@ -96784,7 +96784,7 @@
   },
   {
    "id": "dom",
-   "title": "The DOM: Selecting, Changing and Listening",
+   "title": "The DOM",
    "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
    "part": "web",
    "num": "",
@@ -100407,7 +100407,7 @@
   },
   {
    "id": "xml",
-   "title": "XML and Friends: Parsing, XPath, SVG, RSS and plists",
+   "title": "XML and Friends",
    "sub": "Read, query, build, validate and transform XML in the browser and in Terminal, and know when XML is the right format",
    "part": "web",
    "num": "",
@@ -103000,7 +103000,7 @@
   },
   {
    "id": "node",
-   "title": "Node.js: JavaScript on the Server",
+   "title": "Node.js",
    "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files and processes, a web server from scratch, npm, Express and tests",
    "part": "web",
    "num": "",
@@ -107164,7 +107164,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [APIs](#apis) turns the server you can now write into a service other programs can rely on: designing, calling and securing it. The [Capstone: a LAN dashboard, front to back](#web-capstone) in Projects puts the whole web stack together whenever you are ready for it.",
+     "text": "Next: [APIs](#apis) turns the server you can now write into a service other programs can rely on: designing, calling and securing it. The [Capstone: a LAN dashboard](#web-capstone) in Projects puts the whole web stack together whenever you are ready for it.",
      "line": 2672
     }
    ],
@@ -108889,7 +108889,7 @@
   },
   {
    "id": "web-capstone",
-   "title": "Capstone: a LAN Dashboard, Front to Back",
+   "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
    "num": "",
@@ -110551,7 +110551,7 @@
       [
        "Write Python with files, errors, modules, classes",
        "`loganalyzer.py`, `ipcalc.py` package",
-       "[Python start](#py-start) to [OOP](#py-oop)"
+       "[Getting started with Python](#py-start) to [OOP](#py-oop)"
       ],
       [
        "Program sockets and parse packets",

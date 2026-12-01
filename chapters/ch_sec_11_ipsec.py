@@ -402,7 +402,7 @@ terms = [
     ('EAP', 'Extensible Authentication Protocol: lets a user authenticate to an IKEv2 gateway with a password or certificate via RADIUS'),
 ]
 
-CHAPTER = chapter('ipsec', 'IPsec in Depth: ESP, Security Associations and IKEv2',
+CHAPTER = chapter('ipsec', 'IPsec in Depth',
                   'Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, strongSwan configuration and troubleshooting',
                   'tls', 120,
                   ['Say what ESP, AH and IKE each do, and how the policy and association databases decide what is protected',

@@ -51,7 +51,7 @@ JavaScript, line for line; a switch at the top of each widget shows one language
 | Chapter | Bit learns | The idea |
 |---|---|---|
 | Meet Bit | to move and turn | a program is exact instructions run in order; bugs; reading code |
-| Boxes with Labels | to remember | variables, the kinds of value, arithmetic, joining text, names |
+| Variables and Values | to remember | variables, the kinds of value, arithmetic, joining text, names |
 | Decisions | to look before stepping | comparisons, `if`/`elif`/`else`, `and`/`or`/`not`, sensors |
 | Loops | to repeat | `for`, `while`, accumulators, nesting, `break`, endless loops |
 | Functions | to learn new skills | define and call, parameters, `return`, scope, the call stack |
@@ -99,8 +99,8 @@ respect reduced-motion settings.
 | TTL and traceroute | Reachability, Latency and Path | why each hop answers |
 | Take a packet apart | Packet Capture | hex dump of a TCP SYN and a DNS query, field by field |
 | TCP flags byte | Reference, Wireshark Cheat Sheet | click flag bits; the hex value, the `tcp.flags` filter and what the combination means |
-| Avalanche effect | Hashing, MACs and Password Storage, hashes | one changed character flips about half the SHA-256 bits |
-| How long to guess it? | Hashing, MACs and Password Storage, passwords | entropy vs fast and slow hashes |
+| Avalanche effect | Hashing and MACs, hashes | one changed character flips about half the SHA-256 bits |
+| How long to guess it? | Hashing and MACs, passwords | entropy vs fast and slow hashes |
 | Decode, forge, verify a JWT | APIs | the payload is readable; editing it breaks the signature |
 
 ## VPN and nmap diagrams
@@ -149,7 +149,7 @@ The chapter id `crypto` and the ids of every exercise and checkpoint that alread
 |---|---|---|
 | **Cryptography** | Cryptography Foundations (`crypto`) | security goals; plaintext, ciphertext and clear text; Kerckhoffs's principle and how ciphers are attacked; key length, key space, block, digest and other sizes, security strength and NIST equivalences; entropy, TRNG/PRNG/CSPRNG and predictability (a Mersenne Twister clone, a cracked LCG, famous randomness failures); computational overhead, size, latency and longevity limits; levels of encryption; steganography, tokenization and masking |
 | | Classical Ciphers (`crypto-classical`) | substitution (Caesar, ROT13, affine, general), frequency analysis, Vigenère and the index of coincidence, transposition, the XOR cipher (single byte, repeating key, known plaintext), the one-time pad and the two-time pad, stream ciphers and malleability |
-| | Hashing, MACs and Password Storage (`crypto-hashing`) | the three hash resistances and the birthday bound (found live), MD5/SHA-1 and length extension, uses of hashes, salt, pepper and key stretching (Argon2id, scrypt, bcrypt, PBKDF2), HMAC built by hand, constant-time comparison |
+| | Hashing and MACs (`crypto-hashing`) | the three hash resistances and the birthday bound (found live), MD5/SHA-1 and length extension, uses of hashes, salt, pepper and key stretching (Argon2id, scrypt, bcrypt, PBKDF2), HMAC built by hand, constant-time comparison |
 | **Encryption** | Symmetric Encryption (`crypto-symmetric`) | DES to AES to ChaCha20, block and stream ciphers, a Feistel network, AES round by round (a verified pure-Python AES-128), modes (ECB, CBC, CTR, GCM, XTS), padding oracles, AEAD, HKDF and envelope encryption, overhead, encrypting on a Mac |
 | | Asymmetric Cryptography (`crypto-asymmetric`) | trapdoor functions, RSA from scratch, why textbook RSA needs padding, Diffie-Hellman and its man in the middle, forward secrecy, elliptic curves on a toy curve and on secp256k1, hybrid encryption, post-quantum standards and sizes |
 | **Trust and PKI** | Digital Signatures (`crypto-signatures`) | what a signature proves, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks the key, signatures on a Mac, algorithm confusion, why trusting the key is a separate question |
@@ -204,15 +204,15 @@ widely, a credential that outlives its usefulness) keep reappearing in new cloth
 | 1. Rules, Law and Your Lab | authorisation, scope and proportion; the kill chain, MITRE ATT&CK and PTES; building an isolated lab (Docker, a hypervisor) and proving a vulnerable target is reachable only from it |
 | 2. OSINT and Passive Reconnaissance | WHOIS/RDAP and ASNs, Certificate Transparency logs, search operators and internet-wide scanners, leaked secrets (patterns and entropy) and metadata in photos and documents |
 | 3. DNS Through an Attacker's Eyes | what each record type gives away, zone transfers, subdomain enumeration and wildcard records, dangling records and subdomain takeover, DNS tunnelling, cache poisoning and DNSSEC, SPF/DKIM/DMARC |
-| 4. Active Reconnaissance and Enumeration | turning a scan into a plan, banners as hypotheses, web enumeration layers (headers to rate-limited fuzzing), SMB/SNMP/SMTP/NFS/LDAP one-line questions, and a map of which door (host, network device, remote shell, or physical) leads to which later chapter |
+| 4. Active Reconnaissance | turning a scan into a plan, banners as hypotheses, web enumeration layers (headers to rate-limited fuzzing), SMB/SNMP/SMTP/NFS/LDAP one-line questions, and a map of which door (host, network device, remote shell, or physical) leads to which later chapter |
 | 5. Physical and Local Access | remote vs. physical vectors, unlocked sessions, USB mass storage and HID injection, what a firmware password and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process |
 | 6. User and Identity Security | which MFA factor resists which attack, account-recovery weaknesses measured the same way a leaked secret is, session fixation, phishing read from the inbox, and least privilege at the account level |
 | 7. SSH, Attack, Pivot, Defend | host keys and trust on first use, brute force vs. password spraying read from logs, agent forwarding and SSH certificates, local/remote/dynamic port forwarding as a pivot, an sshd_config checklist |
 | 8. Spoofing and Man-in-the-Middle | ARP spoofing read from a snapshot and a time series, MAC flooding and rogue DHCP, exactly what current TLS does and does not hide from an on-path attacker, UDP source-address forgery |
 | 9. Web and API Attacks | SQL injection as text, not magic; a recap of XSS/CSRF from the attacker's side; IDOR/BOLA; SSRF validation and DNS rebinding; mass assignment and other API weaknesses |
-| 10. Privilege Escalation and Post-Exploitation | a read-only Linux enumeration checklist (sudo, SUID/SGID, capabilities, cron, PATH), GTFOBins, Windows equivalents, credential hunting and lateral movement on your own scope |
+| 10. Privilege Escalation | a read-only Linux enumeration checklist (sudo, SUID/SGID, capabilities, cron, PATH), GTFOBins, Windows equivalents, credential hunting and lateral movement on your own scope |
 | 11. The Modern Attack Surface | cloud IAM audited like a SUID binary, container/Kubernetes misconfiguration, OAuth redirect-URI validation and consent phishing, supply-chain and CI/CD risk |
-| 12. Defence, Reporting and a Capstone | a detection inventory mapped to ATT&CK, a severity rubric, writing a finding anyone can act on, and a capstone that runs the whole course once end to end |
+| 12. Defence and Reporting | a detection inventory mapped to ATT&CK, a severity rubric, writing a finding anyone can act on, and a capstone that runs the whole course once end to end |
 
 ### Pictures and models in the Ethical Hacking course
 

@@ -755,7 +755,7 @@ terms = [
     ('pre-shared key', 'a secret known to both ends, mixed into a key exchange as an extra layer of protection'),
 ]
 
-CHAPTER = chapter('vpn', 'VPNs and Tunnels: WireGuard, IPsec and OpenVPN',
+CHAPTER = chapter('vpn', 'VPNs and Tunnels',
                   'What a VPN protects and what it does not, how a tunnel wraps and sizes packets, and how to build, read and check a WireGuard tunnel from your Mac',
                   'ssh', 80,
                   ['Explain what a VPN does and does not protect, and who can see what with and without one',

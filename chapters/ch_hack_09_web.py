@@ -7,7 +7,7 @@ from lib import *
 # logic run on data given in the exercise, never a live exploit against a server.
 
 blocks = [
-    P('''[Active Reconnaissance and Enumeration](#hack-enum) found the web services and the paths worth a closer look. This chapter is about what happens once you look: the handful of mistakes, repeated across almost every framework and every decade, that turn an ordinary request into
+    P('''[Active Reconnaissance](#hack-enum) found the web services and the paths worth a closer look. This chapter is about what happens once you look: the handful of mistakes, repeated across almost every framework and every decade, that turn an ordinary request into
     unauthorised access. Web and API weaknesses are where most real breaches happen today, not because they are exotic, but because a web application has more places to make a small trust mistake than almost anything else you will test.'''),
     WIDGET('hkhero', ch='web'),
     CALLOUT('deep', 'Protocol lens: the server\'s only job is to not trust the client',
@@ -307,7 +307,7 @@ grep -iE 'content-security-policy|x-frame-options|strict-transport-security' /tm
             H3('5. Write it up'),
             P('''One table: finding, evidence (the request and response, redacted of anything you should not keep), impact, and fix, ranked by what you would ask the owner to address first.''')),
     H2('Glossary and next steps', 'next'),
-    P('''Next: [Privilege Escalation and Post-Exploitation](#hack-priv). Every attack so far answered "how do I get access"; the next chapter answers the question that follows it: once you have some access, what can you reach from there, and what should never have been reachable in the first place.'''),
+    P('''Next: [Privilege Escalation](#hack-priv). Every attack so far answered "how do I get access"; the next chapter answers the question that follows it: once you have some access, what can you reach from there, and what should never have been reachable in the first place.'''),
 ]
 
 terms = [

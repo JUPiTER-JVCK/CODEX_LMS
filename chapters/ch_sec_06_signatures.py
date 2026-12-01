@@ -374,7 +374,7 @@ terms = [
     ('canonicalization', 'converting data to one exact byte form before signing, so verifier and signer see the same content'),
 ]
 
-CHAPTER = chapter('crypto-signatures', 'Digital Signatures: Integrity, Authenticity and Non-repudiation',
+CHAPTER = chapter('crypto-signatures', 'Digital Signatures',
                   'What a signature proves and does not prove, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks private keys, signatures on a Mac, and the pitfalls of trusting the wrong key',
                   'crypto-asymmetric', 100,
                   ['Explain what a digital signature proves (integrity, authenticity, non-repudiation) and what it does not (confidentiality, freshness, whose key)',
