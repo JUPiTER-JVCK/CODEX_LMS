@@ -1,8 +1,8 @@
 from lib import *
 
 # Projects part, after "Scanning with Nmap". Chapter file 43p-2a-httpclient.gm.
-# Source: the iTERMiNAL HTTP client brief (its README, design notes and Swift sources at commit 32aa510). The rules the labs apply are in
-# src/ws-9-httpclient-engine.js (window.__hc) and are checked by test/httpclientviz.py.
+# Source: the iTERMiNAL HTTP client (https://github.com/JUPiTER-JVCK/iTERMiNAL, version 4.2.0, Swift sources at commit 7e644b7): checked file by file against the
+# chapter and the labs. The rules the labs apply are in src/ws-9-httpclient-engine.js (window.__hc) and are checked by test/httpclientviz.py.
 # Widgets (src/ws-9-httpclient.js): hcpolicy, hcresolve, hcheaders, hcmap, hcwho.
 
 
@@ -51,7 +51,7 @@ blocks = [
     Which certificate do you present? Where does your name point? In [HTTP and TLS](#http) you asked with `curl`, and in [DNS](#dns) with `dig`. This chapter is the next step:
     a **workbench** where the request, the response, the connection behind it and the lookups around it are in front of you at once, and where the useful requests can be saved, shared and repeated.'''),
     CALLOUT('note', 'About the tool in this chapter',
-            'The workbench is the **HTTP client** pane of iTERMiNAL, a macOS terminal app, described here as of its commit `32aa510`. It has three modes: **Request**, **Explore** and **Lookup**. '
+            'The workbench is the **HTTP client** pane of iTERMiNAL, a macOS terminal app, described here as of version 4.2.0 (the source at commit `7e644b7`). It has three modes: **Request**, **Explore** and **Lookup**. '
             'The book teaches the ideas, so they carry over: each feature is set beside the `curl`, `dig` or `openssl` command that does the same job, and the five labs are models of the client’s rules that run in this page and send nothing. '
             'If you use Postman, Insomnia, Bruno, the JetBrains HTTP Client or a browser’s DevTools you will recognise most of it. Where the program and this chapter ever disagree, the program is right and the chapter is out of date.'),
     CALLOUT('danger', 'Use it on what is yours',
@@ -95,10 +95,11 @@ blocks = [
             'A client you use against real systems should make a request a deliberate act, the same way a shell makes a command a deliberate act by waiting for [[Return]].'),
     H3('2. Only encrypted requests leave this Mac', 'policy'),
     UL('Only `http` and `https` are sent. `ftp`, `file`, `ws` and custom schemes are refused.',
-       'Plain `http://` is allowed **only to this Mac itself** (loopback). Any other `http://` address is refused with a clear message, not allowed to fail as a network error. The message offers **Use https:// instead**, which edits the field and still leaves the sending to you.',
-       'An address with no scheme (`example.com`, `localhost:8080`) is sent as `https://…`.',
+       'Plain `http://` is allowed **only to this Mac itself**, and “this Mac” is a short list of spellings: a host written exactly `localhost`, `127.0.0.1` or `::1` (in any letter case). The client compares the text of the host with those three and nothing else. Any other `http://` address is refused with a clear message, not allowed to fail as a network error. The message offers **Use https:// instead**, which edits the field and still leaves the sending to you.',
+       'An address with no scheme (`example.com`, `localhost:8080`) is sent as `https://…`. That includes `localhost:8080`: a plain-http dev server needs its scheme typed, `http://localhost:8080`.',
+       'A redirect is held to the same rule. If an `https://` address answers with a redirect to plain `http://` anywhere but this Mac, the redirect is not followed and you see the `3xx` itself. When a redirect crosses to another site (another scheme, host or port), the headers that carry credentials, `Authorization`, `Proxy-Authorization` and `Cookie`, are dropped before it is followed.',
        '**Certificate trust is the system’s, unchanged.** No pinning, no exceptions, no “ignore certificate errors”. An expired or self-signed certificate cannot be used to send a request. It can only be *looked at*, in Lookup → Check Certificate.'),
-    P('''Try the rules below. The same address is judged two ways: as something you typed, and as a link inside a page you fetched. Start with the preset that is already there, `https://127.1/admin`, and read both answers before you change anything.'''),
+    P('''Try the rules below. The same address is judged two ways: as something you typed, and as a link inside a page you fetched. Start with the preset that is already there, `https://127.1/admin`, and read both answers before you change anything. Then try `http://127.0.0.1:8000/`, `http://localhost./x` and `http://127.1:8000/`: three ways to write this machine, and only the first is on the plain-http list.'''),
     WIDGET('hcpolicy'),
     CALLOUT('why', 'Why no “ignore certificate errors”',
             'Turning off certificate checking is one of the most common ways encryption is quietly thrown away in real software: `curl -k`, `requests.get(url, verify=False)` and `NODE_TLS_REJECT_UNAUTHORIZED=0` are pasted into a script to get past an error, and then stay there when the script is promoted. '
@@ -106,18 +107,19 @@ blocks = [
             'It does not leave you stuck, either: **Check Certificate** shows you *why* the certificate is refused, which is what you need in order to get it fixed.'),
     CALLOUT('deep', 'Why a fetched page may not aim the app at your network',
             'A web page is written by someone else. If a tool that fetches “the images on this page” will fetch whatever address the page names, the page can name `http://192.168.1.1/` or `http://169.254.169.254/latest/meta-data/` and make your machine talk to your router, or to the address cloud servers use to hand out credentials. '
-            'That is **server-side request forgery** (SSRF), and it is why the Download, Previews and Crawl rules in the lab refuse loopback, private, link-local, `.local` and single-label addresses unless the page itself came from there. '
-            'The attacker’s other trick is to hide the address in a spelling you would not recognise. `127.1`, `0x7f000001`, `2130706433`, `017700000001` and `[::ffff:7f00:1]` are all this machine, so the client decodes the spelling before it decides. '
+            'That is **server-side request forgery** (SSRF), and it is why the Download, Previews and Crawl rules in the lab refuse addresses on this Mac or its network (loopback, private, link-local and shared ranges, `localhost`, `.local`, `.internal`, `.lan` and similar endings, and any name with no dot) unless the page itself is on this Mac or a local network. '
+            'The attacker’s other trick is to hide the address in a spelling you would not recognise. `127.1`, `0x7f000001`, `2130706433`, `017700000001` and `[::ffff:7f00:1]` are all this machine. A client can meet that two ways: decode every spelling and judge the result, or refuse the spellings. iTERMiNAL does the second for numbers: only four plain decimal parts (`192.168.1.1`) are judged by their value, and any other number-like host, including `127.1` and `0x08080808` (which is 8.8.8.8), is refused outright. IPv6 is read into its sixteen bytes, so `::1`, `0:0:0:0:0:0:0:1` and `::ffff:7f00:1` are judged by what they are. '
             'The widely reported 2019 breach of a large US bank began with this class of flaw on a server, which let an attacker read cloud credentials from that metadata address. See [Web and API Attacks](#hack-web) for the attacker’s side.'),
-    TABLE(['Written as', 'Means', 'Why it exists'], [
-        ['`localhost`, `localhost.`', 'this machine, by name (the trailing dot is the root of DNS, and means the same thing)', 'a name'],
-        ['`127.0.0.1`, `127.1`', 'this machine; `127.1` is the short form, `a.b` fills the last 24 bits', 'old `inet_aton` rules that URL parsers still accept'],
-        ['`0x7f000001`', 'this machine, as one hexadecimal number', 'the same'],
-        ['`2130706433`', 'this machine, as one decimal number', 'the same'],
-        ['`017700000001`', 'this machine, in octal (a leading 0 means octal)', 'the same'],
-        ['`[::1]`', 'this machine, IPv6', 'IPv6 loopback'],
-        ['`[::ffff:7f00:1]`', 'this machine, an IPv4 address written inside IPv6', 'IPv4-mapped IPv6 addresses'],
-    ], 'Seven ways to write “this machine”'),
+    TABLE(['Written as', 'Means', 'Typed, over plain `http://`', 'Named by a fetched page'], [
+        ['`localhost`', 'this machine, by name', 'sent', 'local: refused unless the page is local'],
+        ['`localhost.`', 'the same name; the trailing dot is the root of DNS', 'refused: not one of the three strings', 'the dots are dropped first, so as for `localhost`'],
+        ['`127.0.0.1`', 'this machine', 'sent', 'four plain decimal parts, judged by value: local'],
+        ['`127.1`', 'this machine; `a.b` fills the last 24 bits (old `inet_aton` rules that URL parsers still accept)', 'refused', 'an unusual spelling: refused outright, not decoded'],
+        ['`0x7f000001`, `2130706433`, `017700000001`', 'this machine, as one hexadecimal, decimal or octal number', 'refused', 'refused outright, the same way'],
+        ['`[::1]`', 'this machine, IPv6', 'sent', 'read into 16 bytes: local'],
+        ['`[::ffff:7f00:1]`', 'this machine, an IPv4 address written inside IPv6', 'refused', 'read into 16 bytes, and the IPv4 address inside counts: local'],
+    ], 'Seven ways to write “this machine”, and what the client does with each'),
+    P('''The two columns are two different designs, and the difference is worth taking away. What you **type** is checked against a short **allowlist** of exact strings, so a spelling nobody thought of fails closed. What a **page** names is checked against a **denylist** of local places, which is longer and harder to get right, so it adds a rule that refuses the spellings it does not want to reason about. When you build the same protection, prefer the allowlist wherever the set of good answers is small.'''),
     P('''One gap is stated openly. **Names are judged as written, not looked up.** A public-looking name that someone has pointed at a private address (the trick behind DNS rebinding) is not caught, because catching it means resolving the name and then checking the address again at the moment of the connection. The lab has a preset for it. When you build something that fetches URLs on behalf of others, that second check is the part to add.'''),
     H3('3. What is written down, and what is not', 'privacy'),
     UL('**History** is kept per pane (200 requests, pins excepted), passed through best-effort secret masking before it is written, and left out of exported snapshots.',
@@ -161,7 +163,7 @@ blocks = [
     P('''There is **one request in flight per pane**; sending again replaces it. **Send** turns into a red **Cancel** while it runs, and cancelling stops the real transfer (and any redirect in progress), not just the spinner. Each request uses a fresh, isolated URL session, so nothing is shared between sends and no cookie carries over. These settings, in Settings → HTTP Client, shape every request:'''),
     TABLE(['Setting', 'Options', 'Default', 'What it protects you from'], [
         ['**Timeout**', '5 to 120 seconds, in steps of 5', '30 s', 'a server that never answers. It covers the **whole transfer**, so a server that drips one byte every few seconds still times out'],
-        ['**Follow redirects**', 'on or off', 'on', 'off shows you the `301` or `302` itself, and its `Location`, instead of where it ends'],
+        ['**Follow redirects**', 'on or off', 'on', 'off shows you the `301` or `302` itself, and its `Location`, instead of where it ends. On, a redirect to plain `http://` off this Mac is still not followed, and one that leaves the site is sent without `Authorization`, `Proxy-Authorization` and `Cookie`'],
         ['**Max response size**', '1, 10 or 50 MB', '10 MB', 'a huge response. The transfer is **cancelled the moment the running total passes the limit**, so it is never fully downloaded'],
     ]),
     CALLOUT('why', 'Why the timeout counts the whole transfer',
@@ -249,8 +251,9 @@ Content-Type: {{contentType}}
 ''', literal=True),
     FILE('http-client.env.json', '''
 {
-  "dev":  { "baseUrl": "http://localhost:8080",   "user": "sam", "password": "" },
-  "prod": { "baseUrl": "https://api.example.com", "user": "sam", "password": "" }
+  "$shared": { "user": "sam" },
+  "dev":     { "baseUrl": "http://localhost:8080",   "password": "" },
+  "prod":    { "baseUrl": "https://api.example.com", "password": "" }
 }
 ''', literal=True),
     P('''`###` starts a request, and the text after it is its name (`# @name x` also names it, and wins). Then comes `METHOD URL [HTTP/x]`, the headers, a blank line and the body. `#` and `//` start comments, `@name = value` lines define file variables, and `< ./file` sends a file as the body. **Show in Finder**, **Open**, **Delete…** (it asks first) and **Remove from List** (it forgets a folder and deletes nothing) are in the Collections tab’s row menu, and a `.http` file in the Files panel has **Open in HTTP Client**.'''),
@@ -260,14 +263,14 @@ Content-Type: {{contentType}}
        'A header row that is switched off is **not written** (a `.http` file has no way to say “off”), and the banner says so.',
        'A JetBrains response handler (`> {% … %}`) or pre-request script is **kept and never run**. This client does not execute scripts from files, and it tells you so.'),
     H3('Variables: where a value comes from', 'vars'),
-    P('''A name in double braces is filled in at send time. The lookup order is: (1) the **last response of a named request in the same file** (held in memory, in this pane only), (2) the chosen **environment**, (3) the file’s own `@name = value` lines, (4) the **built-ins**: ``{{$uuid}}`` (alias ``{{$guid}}``), ``{{$timestamp}}``, ``{{$isoTimestamp}}`` and ``{{$randomInt min max}}``.
-    **Environments** come from `http-client.env.json` in the collection’s folder; a picker in the toolbar chooses one and remembers the choice for each collection. **Edit Environments…** is a sheet with the environments down the side and a table of name, value (dots when secret), a **Secret** switch and **hosts**.'''),
+    P('''A name in double braces is filled in at send time. The lookup order is: (1) the **last response of a named request in the same file** (held in memory, in this pane only), (2) the chosen **environment**, (3) the file’s own `@name = value` lines, (4) the **built-ins**: ``{{$uuid}}`` (also ``{{$guid}}`` and ``{{$random.uuid}}``), ``{{$timestamp}}`` (whole seconds), ``{{$isoTimestamp}}`` (UTC), and ``{{$randomInt}}`` (0 to 1000) or ``{{$randomInt min max}}``, whose maximum is never reached.
+    **Environments** come from `http-client.env.json` in the collection’s folder; a picker in the toolbar chooses one and remembers the choice for each collection. A `$shared` entry in that file is under every environment, and an environment’s own value beats it. A file variable may be built from others (``@url = {{baseUrl}}/v2``); one that ends up using itself stops the request with “uses itself”. A value that is present but empty is still a value: the stop is for names that have none. **Edit Environments…** is a sheet with the environments down the side and a table of name, value (dots when secret), a **Secret** switch and **hosts**.'''),
     P('''**Request chaining** uses REST Client’s syntax: ``{{login.response.body.$.token}}`` is a JSONPath into the body of the last answer to the request named `login`, and ``{{login.response.headers.X-Token}}`` reads a header. Running a request that needs another does **not** send the other for you: if `login` has not been run, the request stops and says so. The same is true for any name that has no value: it **stops the request** and says why, and is never sent as literal braces.'''),
     P('''Try it. Each case is a mistake or a feature that you will meet. Untick, retype and switch environments, and watch which of the four sources wins and where a request is stopped.'''),
     WIDGET('hcresolve'),
     H3('Secrets: a token that can only go where it belongs', 'secrets'),
     P('''Mark a variable **Secret** and its **value goes to the Keychain**; the JSON file keeps the name with an empty value, so the file stays valid and a teammate can see what they have to fill in. That is the easy half. The half that matters is this: **a secret is sent only to the hosts listed for it**, pre-filled from the environment’s `baseUrl`.'''),
-    P('''Why? Because the file may not be yours. You pull a branch, open `orders.http`, and press Send. If a stranger’s commit changed the host that ``{{baseUrl}}`` stands for (or hard-coded a different one into a request), a client that fills in your token without asking would post your credential to their server, and the request would look exactly like the one you meant. Here the request is stopped instead, with “`token` is only sent to api.example.com”. The third preset in the lab above is that attack. Everyday tools offer no such guard, and it is worth knowing which of yours do.
+    P('''Why? Because the file may not be yours. You pull a branch, open `orders.http`, and press Send. If a stranger’s commit changed the host that ``{{baseUrl}}`` stands for (or hard-coded a different one into a request), a client that fills in your token without asking would post your credential to their server, and the request would look exactly like the one you meant. Here the request is stopped instead, with “``{{token}} is a secret sent only to api.example.com, and this request goes to collector.evil.example.``” The third preset in the lab above is that attack. A secret whose value was never saved is not an empty string: it is left out, so it reads as a name with no value and the request stops there. Everyday tools offer no such guard, and it is worth knowing which of yours do.
     A chained value that looks like a secret may only go back to the host it came from, for the same reason.'''),
     UL('`http-client.private.env.json` (JetBrains’ plain-text secrets file) is **read if present and never written**. Its values count as secrets with **no hosts** until you add some, so a value copied from a private file cannot be sent anywhere by surprise. **Move to Keychain** copies a value across.',
        '`{{$processEnv}}` and `{{$dotenv}}` are **refused on purpose**. A file that came from elsewhere must not be able to read this Mac’s environment, where cloud and database credentials often live. The last preset in the lab shows the refusal.',
@@ -315,9 +318,9 @@ Content-Type: {{contentType}}
             'In Request mode a certificate the system refuses ends the request: there is no “advanced → proceed anyway”. That is deliberate, and it is why Lookup has **Check Certificate**, which makes a TLS handshake, shows the chain of an expired, self-signed or wrong-host certificate, and stops there. '
             'Being able to *inspect* a broken certificate without being able to *use* it is the right split: diagnosis needs the first, security forbids the second.'),
     H3('Security headers, read as notes', 'sec-headers'),
-    P('''Under the certificates, the tab reads the response’s security headers and writes **notes**, each either information or a ⚠ warning. They are notes, **not a grade**: the footer says so, and adds that *no note does not mean safe*. A header being present proves little; whether it is *right* is a judgement about your site.'''),
+    P('''Under the certificates, the tab reads the response’s security headers and writes **notes**, each either information or a ⚠ warning. They are notes, **not a grade**: the footer says so, and adds that *no note does not mean safe*. A header being present proves little; whether it is *right* is a judgement about your site. Most notes are plain information; a ⚠ is kept for the few things that are wrong whatever the site: HSTS that is not sent over https, or sent with `max-age=0` or no `max-age`; a CSP whose script rule allows `'unsafe-inline'` or `'unsafe-eval'` or is missing; a `nosniff` header with another value; a cookie that is not `Secure` on an https response, or `SameSite=None` without `Secure`. A missing CSP, framing header or `nosniff` is a note, not a ⚠.'''),
     TABLE(['Header', 'What it asks the browser to do', 'What goes wrong without it'], [
-        ['**HSTS** (`Strict-Transport-Security`)', 'use https only for this site, for `max-age` seconds, optionally for subdomains and for the preload list', 'a first visit over plain http can be downgraded by anyone on the path. Ignored when sent over http'],
+        ['**HSTS** (`Strict-Transport-Security`)', 'use https only for this site, for `max-age` seconds (the note says days, rounded down), optionally for subdomains and for the preload list', 'a first visit over plain http can be downgraded by anyone on the path. Ignored when sent over http, and not asked of an http response at all'],
         ['**CSP** (`Content-Security-Policy`)', 'load scripts, frames and other content only from the sources listed', 'one injected script runs with all of the page’s power. `\'unsafe-inline\'` in `script-src` gives most of that back'],
         ['**X-Frame-Options**, CSP `frame-ancestors`', 'who may put this page in a frame', 'clickjacking: your page invisibly framed under someone else’s button'],
         ['**X-Content-Type-Options** `nosniff`', 'believe the declared `Content-Type`', 'a file served as text may be run as a script because it looks like one'],
@@ -326,7 +329,7 @@ Content-Type: {{contentType}}
         ['**COOP, COEP, CORP**', 'isolate this page from other windows and decide who may embed its resources', 'cross-window leaks and side-channel attacks; needed for some powerful browser features'],
         ['**Set-Cookie**', 'store a cookie with the flags given', 'see below'],
     ], 'What each note is about'),
-    P('''**Cookies are named and their flags listed, but their values are never shown**, because the tab is a place people take screenshots. It warns on “not Secure” and on “SameSite=None without Secure” (which browsers reject). The attributes are explained, with labs, in [Cookies, Tracking and Privacy](#cookies). Try the notes on real header text:'''),
+    P('''**Cookies are named and their flags listed (`Secure`, `HttpOnly`, `SameSite`, and “for the session” when there is no `Max-Age` or `Expires`), but their values are never shown**, because the tab is a place people take screenshots. A cookie that is not `Secure` is a ⚠ only when the response came over https, since over plain http the flag could not have been honoured anyway; `SameSite=None` without `Secure` (which browsers reject) is a ⚠ either way. The attributes are explained, with labs, in [Cookies, Tracking and Privacy](#cookies). Try the notes on real header text, and flip the “fetched over” switch to see which ones depend on it:'''),
     WIDGET('hcheaders'),
     CALLOUT('tip', 'Where this pays for itself',
             'Run the Connection tab on your own site after every release that touches the web server, the CDN or the load balancer. Security headers regress silently: a new proxy layer drops a header, a framework upgrade changes a default, a CDN rule overrides an origin header. '
@@ -365,7 +368,7 @@ Content-Type: {{contentType}}
     UL('Files go to `~/Downloads/iTERMiNAL/<site>/` unless Settings names another folder. The name comes from the address (a type-based extension if there is none), a taken name is numbered, and **an existing file is never overwritten**. Files are flagged “downloaded from the web”, so macOS asks before opening anything that could run. The first download into Downloads, Desktop or Documents triggers a macOS folder-permission prompt; a folder chosen elsewhere in Settings never does.',
        '**Three at a time, up to 500 files in a batch**, no file over the **Largest file** limit (25 MB, 100 MB, 250 MB or 1 GB; default 250 MB), stopped the moment it passes. **Stop** ends it.',
        'Requests carry **no cookies, no credentials and none of the headers the page was fetched with**. `Referer` behaves as a browser does: the full page address to the same site, only the site root to another site, nothing from secure to insecure.',
-       'Address rules are the lab’s second card: loopback, private, link-local, `.local` and single-label addresses, in any spelling, are refused unless the page itself came from there; plain `http://` is for this Mac only; redirects are judged by the same rules.'),
+       'Address rules are the lab’s second card. Plain `http://` is for this Mac only (the same three spellings as in the address field). An address on this Mac or its network (see the lab for the exact ranges and name endings) is refused unless the page itself is on this Mac or a local network, and a number written any way but four plain decimal parts is refused outright. Redirects are judged by the same rules.'),
     P('''**Image previews** (the **Previews** button, or Settings; off by default) draw a small picture beside each address in the Images list, fetched as you scroll, three at a time, at most 60 a page, 5 MB and 40 megapixels each, and never SVG, a format that can carry script. They follow the same rules as downloads. A row that is not fetched says why when you point at its frame. They start off for a reason: a preview *is* a request to a server the page named, made without you clicking anything, and that is a tracking pixel by another name.'''),
     H3('Crawl…: follow a site, politely', 'crawl'),
     P('''**Crawl…** (top right of Extract, for web pages) follows the page’s links to the **same site** and gathers the results into the same lists. A sheet comes first, and nothing is requested until you press **Start**. You choose **pages** (10, 25, 50, 100 or 200; the page in hand counts), **depth** (1 to 4), **wait between requests** (0.5, 1, 2 or 5 seconds) and whether to stay under the page’s folder. The defaults come from Settings: 25 pages, depth 2, one second. The hard ceilings are 200 pages, depth 4, at least 0.5 seconds apart and a queue of 5,000 addresses.'''),
@@ -388,7 +391,7 @@ Content-Type: {{contentType}}
     P('''What Extract never does: guess addresses, run page scripts (so content drawn by script is missing, and the Overview says so), or log in.'''),
 
     H2('Explore: the published surface of a site', 'explore'),
-    P('''Explore is a command line over **one site’s published paths**. Type an address (`example.com`, `http://localhost:3000`) and press [[Return]]. It reads what the site itself declares, builds a map, and lets you walk it with `ls`, `cd` and `tree` as if it were a directory. From Request mode, the **Map** button (or *Map This Site* in the ⋯ menu) runs `open` on the address in the field; it sends no request until you do that, and Send still sends exactly one.'''),
+    P('''Explore is a command line over **one site’s published paths**. Type an address (`example.com`, or `http://localhost:3000`: a local server needs its scheme, because a bare address is read as https) and press [[Return]]. It reads what the site itself declares, builds a map, and lets you walk it with `ls`, `cd` and `tree` as if it were a directory. From Request mode, the **Map** button (or *Map This Site* in the ⋯ menu) runs `open` on the address in the field; it sends no request until you do that, and Send still sends exactly one.'''),
     TEXT('''
         $ example.com
         mapping example.com — reading what the site publishes
@@ -404,7 +407,7 @@ Content-Type: {{contentType}}
         example.com:/ $ cd blog
         example.com:/blog $ get 2024/post-1
     '''),
-    P('''That is an illustrative session from the project’s own documentation. The first column of `ls -l` is the interesting one: it says **where each entry came from**.'''),
+    P('''That is an illustrative session from the project’s own documentation. The first column of `ls -l` is the interesting one: it says **where each entry came from**. The flags belong to the entry itself, not to what is inside it: `blog/` shows `S` because the sitemap lists `/blog/`, while a directory that exists only because `/blog/2024/post` was listed has no flags of its own and is marked “implied”.'''),
     H3('What the map is made of', 'sources'),
     ASCII(MAP_FLOW),
     TABLE(['Flag', 'Source', 'What it tells you'], [
@@ -413,14 +416,14 @@ Content-Type: {{contentType}}
         ['`D`', 'a `robots.txt` **Disallow** line', 'the owner asks crawlers to stay away. It is also a published list of paths'],
         ['`L`', 'found as a **link** in a page you fetched', 'it is reachable by clicking, whether or not anyone declared it'],
     ], 'The four sources, in the order `ls -l` prints them'),
-    P('''The map contains **only** what the site declares or you fetched: every `Allow` and `Disallow` path in `robots.txt` as written, the sitemaps that file names (an index is followed a few levels, a few at a time), and the page you entered. Paths come out of the map as a tree; `ls`, `cd`, `tree` and `find` read the map and **send nothing**.'''),
+    P('''The map contains **only** what the site declares or you fetched: every `Allow` and `Disallow` path in `robots.txt` as written (from every group, since the point is what the owner wrote down, not what applies to one crawler), the sitemaps that file names (an index is followed a few levels, a few at a time), and the page you entered. Paths come out of the map as a tree; `ls`, `cd`, `tree` and `find` read the map and **send nothing**.'''),
     H3('The commands', 'commands'),
     TABLE(['Command (aliases)', 'Does'], [
         ['`open <address>`', 'map another site. Works before any site is open'],
-        ['`ls [-l] [path]` (`dir`, `ll`)', 'list a directory. `-l` shows where each entry came from (`S`, `A`, `D`, `L`) and counts such as “312 inside”'],
+        ['`ls [-l] [path]` (`dir`, `ll`)', 'list a directory. `-l` shows where each entry came from (`S`, `A`, `D`, `L`), and counts such as “312 inside” (the entries directly in it), “2 with ?query”, or “implied” for a directory that exists only because a deeper path passes through it'],
         ['`cd [path]`, `pwd`', 'move and print. Understands `..`, `/`, `~`, relative and absolute paths'],
-        ['`tree [-L n] [path]`', 'the map below a directory; `-L n` sets the depth (n ≥ 1; `-Ln` also works). Long output is cut with a hint to use a sub-directory or `-L`'],
-        ['`find <text>`', 'known paths containing the text'],
+        ['`tree [-L n] [path]`', 'the map below a directory, three levels deep unless `-L n` says otherwise (n from 1 to 8; `-Ln` also works). A directory cut off at the depth shows how many entries are in it, as `[7]`. At most 500 lines, then a hint to use a sub-directory or `-L`'],
+        ['`find <text>`', 'known paths containing the text, up to 200'],
         ['`get [path]` (`cat`)', '**fetch one address and print the response**; links in it are added to the map. One at a time'],
         ['`req [path]` (`request`)', '**load** an address into the Request builder and switch to Request, **without sending**'],
         ['`refresh`', 'read the site’s declarations again'],
@@ -428,13 +431,14 @@ Content-Type: {{contentType}}
         ['`clear` (`cls`), `help` (`?`)', 'clear the transcript; list every command. Both work before a site is open'],
     ]),
     P('''At the prompt, [[Tab]] completes names from the map, [[↑]] and [[↓]] recall earlier lines, [[Esc]] cancels what is running (or clears the line) and [[Return]] runs. While the prompt has the keyboard, the quick-reference line above the status bar lists the commands, and clicking one inserts it; once a command is typed, it shows that command’s syntax and flags. The prompt reads `host:/path $`.
-    Everything below runs in the lab. It has a made-up shop with a `robots.txt` you can **edit** and three sitemaps. Open it, list it with `ls -l`, try `get /admin/`, then change a `Disallow` line and type `refresh`. The table at the bottom answers a different question: given the file as it stands, who may fetch what?'''),
+    Everything below runs in the lab. It has a made-up shop with a `robots.txt` you can **edit**, an index of three sitemaps (one of them compressed), and a page that redirects to another site. Open it, list it with `ls -l`, try `get /admin/` and `get /deal`, then change a `Disallow` line and type `refresh`. The switch under the terminal is the Settings option that adds links from fetched pages to the map. The table at the bottom answers a different question: given the file as it stands, who may fetch what?'''),
     WIDGET('hcmap'),
     H3('What it will never do', 'never'),
     UL('**No guessing.** It never probes common directories or wordlists, and does not fall back to `/sitemap.xml` when `robots.txt` does not name a sitemap. `get` fetches exactly the address you typed.',
        '**One site.** A sitemap or `Sitemap:` line that names another host or scheme is **reported, not requested**. A redirect off the site is **shown, not followed**, so a site cannot aim the app at an address of its choosing. Hosts are never merged: `www.example.com` is not `example.com`. One exception: when the address you typed redirects to its `www.` twin (or the reverse), both HTTPS on the same port, `open` maps that host and says so.',
-       '**Bounded.** Four sitemaps at a time, **at most 40 sitemap files**, three levels deep, **25,000 paths per `open`**, and responses stop at the HTTP client’s size limit. **`.gz` sitemaps are not read.**',
-       '**Lossy where it says so.** Links come from `href` and `src` in HTML and from URL-shaped strings in JSON, not from scripts; `<base>` is ignored. A server with directory listings turned on shows up as ordinary links. `robots.txt` rules are prefixes, shown as the site wrote them; a pattern containing `*` or `$` names nothing and is left out of the map (the lab’s `/*.json$` is such a rule).',
+       '**Bounded.** Four sitemaps at a time, **at most 40 sitemap files**, three levels deep, **25,000 paths per `open`**, and responses stop at the HTTP client’s size limit. **`.gz` sitemaps are not read**: the client fetches the file, sees the two bytes a gzip file starts with, and says “compressed (.gz) — not read”. A sitemap that is not a `<urlset>` or `<sitemapindex>` (an HTML error page, an RSS feed) is “200, but not a sitemap”, not an empty one.',
+       '**Lossy where it says so.** Links come from `href` and `src` in HTML and from URL-shaped strings in JSON, not from scripts; `<base>` is ignored. A server with directory listings turned on shows up as ordinary links. `robots.txt` rules are prefixes, shown as the site wrote them; a pattern containing `*` or `$` names nothing and is left out of the map, and the `robots.txt` line says how many (“1 patterns left out”: the lab’s `/*.json$` is such a rule). A query on a path is dropped, so `Disallow: /search?` puts `/search` on the map.',
+       '**Two readings of one file.** Explore reads `robots.txt` as a **declaration**: every path in every group, as the owner wrote it. **Crawl…** reads the same file as **rules for one crawler**: only the group that names iTERMiNAL (or else `*`), the longest matching rule, `/robots.txt` itself always open. The first is for finding out what is published, the second is for deciding what to fetch, and they are different questions about one file. Explore’s own `get` does not consult the rules: it fetches exactly what you type.',
        'Settings → HTTP Client → **Add links from pages I fetch to the map** (on by default) adds the links in any page you fetch, read from the response in hand and never fetched on their own. Off leaves only what is declared.'),
     CALLOUT('gotcha', 'Protocol limits are not this client’s limits',
             'The sitemap protocol itself allows **50,000 URLs and 50 MB (uncompressed) per file**, with an *index* file to tie many together, which is how a large site declares millions of pages. The client’s own ceilings (40 files, 25,000 paths per `open`) are smaller on purpose: they bound one map, not the site. '
@@ -458,13 +462,17 @@ Content-Type: {{contentType}}
     P('''The first thing to know about an address is not whose it is but **where it is**: on the internet, or only on some network. The kind is worked out from the address itself, so it needs no network at all.'''),
     TABLE(['Kind', 'Ranges', 'Why you care'], [
         ['**Unspecified (any address)**', '`0.0.0.0`, `::`', 'a server bound here listens on *every* interface. As a destination it usually means “this host”'],
-        ['**Loopback — this machine**', '`127.0.0.0/8`, `::1`', 'traffic that never leaves the machine; the only place plain `http://` is sent'],
+        ['**Loopback — this machine**', '`127.0.0.0/8`, `::1`', 'traffic that never leaves the machine; the only place plain `http://` is sent, when the host is written `localhost`, `127.0.0.1` or `::1`'],
         ['**Private network**', '`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7`', 'addresses that mean something only inside one network. A *public* name that resolves to one of these is either an internal service or a warning sign (see DNS rebinding)'],
         ['**Link-local**', '`169.254.0.0/16`, `fe80::/10`', 'self-assigned when DHCP fails, so seeing one on your own Mac means the network did not give you an address. It is also where cloud servers keep their metadata service (`169.254.169.254`)'],
         ['**Shared address space (carrier-grade NAT)**', '`100.64.0.0/10`', 'your provider is sharing one public address among many customers, so inbound connections and port forwarding will not work from outside. Some VPN and mesh tools use this range for their own addresses too'],
         ['**Multicast**', '`224.0.0.0/4`, `ff00::/8`', 'one-to-many delivery, such as local service discovery'],
         ['**Public internet**', 'everything else', 'reachable from anywhere, and the only kind that is ever sent to a lookup service'],
     ], 'The seven kinds Lookup names'),
+    CALLOUT('gotcha', 'The kind is a judgement about text, and it has edges',
+            'Lookup classifies an address only when it is written the standard way (four dotted decimal parts, or IPv6 as `inet_pton` reads it). Something like `127.1` is not an address by that test, so it goes to the resolver as a name and the resolver’s answer is what gets classified. '
+            'An IPv6 address is judged by IPv6 ranges only: `::ffff:127.0.0.1` (IPv4 written inside IPv6) is listed as **Public internet** at this version, although it means this machine. The client’s Download rule reads the IPv4 address inside, as the exercise below does, so the two parts of the same program differ at this edge. '
+            'None of this is a reason to distrust the tool; it is a reason to know that every classifier is a short program with decisions in it, and to test the odd spellings of anything you rely on.'),
     P('''The **Name** line is the address’s **reverse DNS (PTR)** name, or “No name found for it”. A footnote says the important thing: *the owner of the network sets it*; it need not match the name you typed. That is useful in two directions. A hosting provider’s generated name (`ec2-….compute.amazonaws.com` is typical) tells you whose machine it is. And a mail server whose reverse name does not point back at it is a reason a receiving server may reject its mail.'''),
     H3('DNS records', 'records'),
     P('''For a name, Lookup asks for eleven record types **in parallel**, each with a **five-second** limit, through the system’s own resolver (so the answer follows system DNS, VPNs and caches). A type with no answer is simply absent; a definite “no such record” answer returns at once. Each record is a selectable row, up to 64 per type.'''),
@@ -640,7 +648,7 @@ Content-Type: {{contentType}}
        '''),
     EX('hc-ex-address', 'Where would this go?', 'py',
        '''Write `kind(addr)`, which takes an IP address as text and returns one of `unspecified`, `loopback`, `link-local`, `multicast`, `shared`, `private` or `public`, in that order of checking. An IPv6 address that is really an IPv4 one (`::ffff:127.0.0.1`) must be judged as the IPv4 address. Use the `ipaddress` module, but **define private yourself** as `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` and `fc00::/7` (the module’s own `is_private` also covers documentation ranges), and `shared` as `100.64.0.0/10`.
-       Then write `may_send(text)` for what you **type** in the address field. Add `https://` if there is no `://`. Return `"refused: scheme"` unless the scheme is http or https; `"refused: plain http"` for an `http://` address whose host is not this Mac (`localhost`, with or without a trailing dot, or any loopback address); otherwise `"sent"`.''',
+       Then write `may_send(text)` for what you **type** in the address field. Add `https://` if there is no `://`. Return `"refused: scheme"` unless the scheme is http or https; `"refused: plain http"` for an `http://` address whose host is not **exactly** `localhost`, `127.0.0.1` or `::1` (compare the lower-cased host with those three strings: no trailing dot, no other spelling of the same machine); otherwise `"sent"`.''',
        r'''
        import ipaddress
        from urllib.parse import urlsplit
@@ -667,12 +675,7 @@ Content-Type: {{contentType}}
            return "public"
 
        def is_this_mac(host):
-           if host == "localhost":
-               return True
-           try:
-               return kind(host) == "loopback"
-           except ValueError:
-               return False
+           return host in ("localhost", "127.0.0.1", "::1")
 
        def may_send(text):
            text = text.strip()
@@ -681,7 +684,7 @@ Content-Type: {{contentType}}
            u = urlsplit(text)
            if u.scheme not in ("http", "https"):
                return "refused: scheme"
-           host = (u.hostname or "").rstrip(".")
+           host = u.hostname or ""
            if u.scheme == "http" and not is_this_mac(host):
                return "refused: plain http"
            return "sent"
@@ -691,8 +694,8 @@ Content-Type: {{contentType}}
        for t in ("example.com", "http://example.com/login", "http://localhost:3000/", "ftp://files.example.com/a.zip"):
            print(t, "->", may_send(t))
        ''',
-       hints=['`ip.ipv4_mapped` is `None` unless the address is of the `::ffff:a.b.c.d` form, so test it before you use it.', '`ipaddress.ip_address("host")` raises `ValueError` for a name; catch it in `is_this_mac`.', '`urlsplit("https://[::1]:8000/").hostname` is `"::1"`, with the brackets removed.'],
-       why='''Two things in this exercise are the real work. First, a **kind** is a property of the address and nothing else, so it can be decided with no network at all, and that is exactly why Lookup can say it for every address it finds and why a download can be refused before anything is sent. Second, the rule for what you *type* is different from the rule for what a *page* may ask for, and both are small. What this version cannot do is the part the lab shows: it accepts only the canonical spelling. `127.1`, `0x7f000001` and `2130706433` all raise `ValueError` here, and a real client has to decode them, because an attacker will choose the spelling you do not decode.''',
+       hints=['`ip.ipv4_mapped` is `None` unless the address is of the `::ffff:a.b.c.d` form, so test it before you use it.', '`is_this_mac` is one line: a membership test against three strings. Resist making it clever.', '`urlsplit("https://[::1]:8000/").hostname` is `"::1"`, with the brackets removed, and `urlsplit("HTTP://LOCALHOST/").hostname` is lower case.'],
+       why='''Two things in this exercise are the real work. First, a **kind** is a property of the address and nothing else, so it can be decided with no network at all, and that is exactly why Lookup can say it for every address it finds and why a download can be refused before anything is sent. Second, the rule for what you *type* is different from the rule for what a *page* may ask for, and both are small. Notice what `is_this_mac` does not do: it does not try to understand `127.1`, `localhost.` or `0x7f000001`. It allows three exact strings and refuses the rest, which fails closed. `kind` is the other design, and it has the opposite weakness: `127.1`, `0x7f000001` and `2130706433` all raise `ValueError` here, and a client that classifies has to decide whether to decode them or to refuse them, because an attacker will choose the spelling you do not handle. (iTERMiNAL’s Lookup judges `::ffff:127.0.0.1` by its IPv6 form and lists it as public; the version here reads the IPv4 address inside, which is the safer reading.)''',
        starter='''
        import ipaddress
        from urllib.parse import urlsplit
@@ -715,7 +718,8 @@ Content-Type: {{contentType}}
        for a, k in cases.items():
            assert kind(a) == k, a + " should be " + k + ", not " + str(kind(a))
        assert may_send("example.com") == "sent" and may_send("localhost:8080") == "sent", "a bare address is sent as https"
-       assert may_send("http://localhost:3000/") == "sent" and may_send("http://127.0.0.1:8000") == "sent" and may_send("http://[::1]:8000/") == "sent" and may_send("http://localhost./x") == "sent", "plain http to this Mac"
+       assert may_send("http://localhost:3000/") == "sent" and may_send("http://127.0.0.1:8000") == "sent" and may_send("http://[::1]:8000/") == "sent" and may_send("http://LOCALHOST:3000/") == "sent", "plain http to localhost, 127.0.0.1 and ::1"
+       assert may_send("http://localhost./x") == "refused: plain http" and may_send("http://127.0.0.2/") == "refused: plain http" and may_send("http://127.1:8000/") == "refused: plain http" and may_send("http://[::ffff:7f00:1]/") == "refused: plain http", "any other spelling of this machine is refused: the text is compared, not decoded"
        assert may_send("http://example.com/login") == "refused: plain http" and may_send("http://192.168.1.1/") == "refused: plain http", "plain http anywhere else"
        assert may_send("ftp://files.example.com/a.zip") == "refused: scheme" and may_send("ws://example.com/socket") == "refused: scheme", "only http and https"
        assert may_send("https://192.168.1.1/") == "sent", "https to a private address is fine when you type it yourself"
@@ -825,7 +829,7 @@ Content-Type: {{contentType}}
        assert out.strip().split("\n") == ["/products/boots True", "/admin/ False", "/admin/help True", "/data/prices.json False"], "print four lines; printed: " + repr(out.strip())
        '''),
     EX('hc-ex-fill', 'Fill in the names, or stop', 'py',
-       '''Write `fill(text, env, file_vars)`, which replaces every ``{{name}}`` in `text` with a value. Look in `env` first, then in `file_vars`. Spaces inside the braces are ignored (the samples use them). A name with **no value** (missing, or an empty string) must **stop** everything by raising `Missing(name)`: the function never returns text that still has braces in it.
+       '''Write `fill(text, env, file_vars)`, which replaces every ``{{name}}`` in `text` with a value. Look in `env` first, then in `file_vars`. Spaces inside the braces are ignored (the samples use them). A name that is in **neither** must **stop** everything by raising `Missing(name)`: the function never returns text that still has braces in it. A value that is present but is an empty string is still a value, and fills in as nothing.
        Then write `secret_ok(url, hosts)`: true only if the URL’s host (its `.hostname`, without the port) is exactly one of `hosts`.''',
        r'''
        import re
@@ -838,7 +842,7 @@ Content-Type: {{contentType}}
            def value(match):
                name = match.group(1).strip()
                for source in (env, file_vars):
-                   if source.get(name):
+                   if name in source:
                        return source[name]
                raise Missing(name)
            return re.sub(r"\{\{([^}]*)\}\}", value, text)
@@ -854,9 +858,9 @@ Content-Type: {{contentType}}
        except Missing as e:
            print("stopped:", e)
        ''',
-       hints=['`re.sub` accepts a function: it is called with the match and returns the replacement. Raising an exception inside it stops the whole substitution.', 'Use `source.get(name)` and test it for truth: that treats a missing name and an empty string the same way.', '`"api.example.com.evil.example"` must not pass: compare the whole host with `in`, not with `startswith`.'],
+       hints=['`re.sub` accepts a function: it is called with the match and returns the replacement. Raising an exception inside it stops the whole substitution.', 'Test `name in source`, not the value’s truth: an empty string is a value, and only a name that is in neither dictionary stops the request.', '`"api.example.com.evil.example"` must not pass: compare the whole host with `in`, not with `startswith`.'],
        why='''The refusal is the feature. A template engine that silently substitutes an empty string, or leaves ``{{token}}`` in place, sends a malformed request that *looks* fine, and you spend an hour on a `401` that is really a typo. Stopping with the name in the message turns it into a ten-second fix. '
-       The host check is the same idea turned on security: a credential belongs to a place, not to a request. Notice the order too. Environment beats file, so a value in a shared file cannot override the environment you chose, which is how you stay in control of where “prod” points.''',
+       The host check is the same idea turned on security: a credential belongs to a place, not to a request. (A secret that was never saved is left out of `env` altogether, so it reaches `fill` as a missing name, which is why “empty” and “missing” are different things.) Notice the order too. Environment beats file, so a value in a shared file cannot override the environment you chose, which is how you stay in control of where “prod” points.''',
        starter='''
        import re
        from urllib.parse import urlsplit
@@ -888,11 +892,7 @@ Content-Type: {{contentType}}
            raise SystemExit("a missing name must raise Missing")
        except Missing as e:
            assert str(e) == "nope", "the exception carries the name"
-       try:
-           fill("{{user}}", {"user": ""}, {})
-           raise SystemExit("an empty value counts as no value")
-       except Missing:
-           pass
+       assert fill("a{{user}}b", {"user": ""}, {}) == "ab", "an empty value is still a value"
        assert secret_ok("https://api.example.com/me", ["api.example.com"]) is True
        assert secret_ok("https://collector.evil.example/me", ["api.example.com"]) is False
        assert secret_ok("http://localhost:8080/me", ["localhost"]) is True, "the port is not part of the host"
@@ -1013,14 +1013,17 @@ Content-Type: {{contentType}}
        why='''Using a polite request as if it were a lock is one of the oldest mistakes on the web, and it is easy to make because the file looks like configuration. The test is simple: could someone who ignores the file still get in? If yes, it is not access control, and a file anyone can read must not name what you are protecting.'''),
     CHECK('hc-ch-checkpoint', 'Check yourself',
           Q('Which of these would the client refuse to send, as an address you typed?',
-            [('`localhost:8080`', False), ('`http://localhost:3000/`', False), ('`http://example.com/login`', True), ('`https://example.com/login`', False)],
-            'Plain `http://` is sent only to this Mac. `localhost:8080` has no scheme, so it is sent as `https://`. An address that is refused is not the same as an error: the message offers **Use https:// instead**, and you still press Send.'),
+            [('`localhost:8080`', False), ('`http://localhost:3000/`', False), ('`http://127.1:8000/`', True), ('`https://example.com/login`', False)],
+            'Plain `http://` is sent only to a host written exactly `localhost`, `127.0.0.1` or `::1`: `127.1` means the same machine but is not one of the three strings. `localhost:8080` has no scheme, so it is sent as `https://`. An address that is refused is not the same as an error: the message offers **Use https:// instead**, and you still press Send.'),
           Q('Why does Copy as cURL use `--data-raw` and not `--data`?',
             [('`--data-raw` is faster', False), ('`--data` treats a body that starts with `@` as a file to read; `--data-raw` sends the text as written', True), ('`--data` cannot send JSON', False), ('`--data-raw` encrypts the body', False)],
             'A body such as `@/etc/passwd` is just text to a client that sends it; to `--data` it is an instruction to read a local file and send its contents. When you build a command from text you did not write, the difference is a leak.'),
           Q('A pulled `.http` file hard-codes `https://collector.evil.example/me` and puts the secret ``{{token}}`` in an `Authorization` header. `token` was saved for `api.example.com`. What does the client do?',
             [('Sends it, because the file asked', False), ('Sends it to `api.example.com` instead', False), ('Stops the request: a secret is sent only to the hosts listed for it', True), ('Sends it with the token blanked out', False)],
             'A secret belongs to a place, not to a request. The check happens at send time, on the final address, so changing the address in a file you did not write cannot move your credential.'),
+          Q('A page from the internet links to `https://0x7f000001/admin`, and you press Download. What does the client do?',
+            [('Fetches it: the address is https', False), ('Decodes `0x7f000001` as 127.0.0.1 and refuses it for that reason', False), ('Leaves it out: a host written as a number in anything but four plain decimal parts is refused outright', True), ('Asks you to confirm', False)],
+            'iTERMiNAL does not decode the spelling; it refuses every number-like host that is not four plain decimal parts, so `127.1`, `2130706433` and `0x08080808` (which is 8.8.8.8) are all left out of a page’s links. Names, by contrast, are judged as written and never looked up.'),
           Q('In `robots.txt`, `Allow: /p` and `Disallow: /` both exist in one group. May a crawler fetch `/page`?',
             [('No, the Disallow comes later', False), ('No, `Disallow: /` covers everything', False), ('Yes: the longest matching rule wins, and `/p` is longer than `/`', True), ('It depends on the order of the lines', False)],
             'RFC 9309 compares the length of the matching patterns, not their order. On equal length, Allow wins. A first-match parser gets this wrong, which is why the exercise asks you to write the test cases first.'),
@@ -1038,17 +1041,17 @@ Content-Type: {{contentType}}
             'Diagnosis needs to see a broken certificate; security forbids using it. Lookup’s handshake ends at the refusal. Request mode has no override at all.')),
     PROJECT('hc-pr-audit', 'audit: review a site you run, in an afternoon', 'intermediate', 90,
             ['http', 'tls', 'robots.txt', 'security headers', 'reporting'],
-            P('''You will review a small site **you own**, end to end, with all three modes, and write a one-page report a colleague could act on. To keep it safe and repeatable, the site is a folder on your own Mac, served on `localhost` (plain `http://` is allowed there because it never leaves the machine).'''),
+            P('''You will review a small site **you own**, end to end, with all three modes, and write a one-page report a colleague could act on. To keep it safe and repeatable, the site is a folder on your own Mac, served on `localhost` (plain `http://` is allowed there because it never leaves the machine). Because the client reads a bare address as https, every address in this project is typed with its `http://`.'''),
             H3('1. Scope'),
             P('''Write two lines in a file called `scope.txt`: what you are reviewing (`http://localhost:8000`, a folder you made) and that nothing outside your Mac is touched. This is a habit from [Rules, Law and Your Lab](#hack-rules); on real sites it is the document that makes the work legitimate.'''),
             H3('2. Publish something'),
-            P('''Make a folder with a small `index.html`, an `about.html`, a `private/notes.html`, a `robots.txt` that disallows `/private/` and names a sitemap, and a `sitemap.xml` that lists `/` and `/about.html` (but not the `private` page and not a page you will add later, `orphan.html`, which nothing links to). Serve it with `python3 -m http.server 8000` from that folder, as in [HTTP and TLS](#http).'''),
+            P('''Make a folder with a small `index.html` that links to `about.html`, an `about.html`, a `private/notes.html`, an `orphan.html` that nothing links to, a `robots.txt` that disallows `/private/` and names `Sitemap: http://localhost:8000/sitemap.xml`, and that `sitemap.xml`, which lists `http://localhost:8000/`, `/about.html` and `/orphan.html` (written in full, with the host) but not the `private` page. Serve it with `python3 -m http.server 8000` from that folder, as in [HTTP and TLS](#http).'''),
             H3('3. Explore'),
-            P('''In the client, switch to Explore and `open localhost:8000`. Use `ls -l`, `tree` and `find`. Predict before you press [[Return]]: which flags will `private/` and `orphan.html` have? Fix the surprises. Note that the `D` line names `private/` in public.'''),
+            P('''In the client, switch to Explore and `open http://localhost:8000`. Use `ls -l`, `tree` and `find`. Predict before you press [[Return]]: which flags will `private/`, `about.html` and `orphan.html` have? (`orphan.html` is declared and not linked, so `S---`; `about.html` is both, `S--L`; `private/` is `--D-`.) Fix the surprises. Note that the `D` line names `private/` in public.'''),
             H3('4. Request and Connection'),
-            P('''Switch to Request, `GET http://localhost:8000/`, and read the Connection tab. There is no certificate (it is plain http), but the **security header notes** apply: write down every ⚠. Then stop the server and replace it with this one, which adds headers, and send again:
+            P('''Switch to Request, `GET http://localhost:8000/`, and read the Connection tab. There is no certificate (it is plain http), but the **security header notes** apply: write down each one. Expect no ⚠ at all: a missing CSP, framing header and `nosniff` are plain notes, and HSTS is only asked of https. Then stop the server and replace it with this one, which adds headers, and send again:
             `from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer`, then a handler class whose `end_headers` first calls `self.send_header` for `X-Content-Type-Options: nosniff`, `Content-Security-Policy: default-src 'self'; frame-ancestors 'none'`, `Referrer-Policy: no-referrer` and a `Set-Cookie: visit=1; Path=/; HttpOnly; SameSite=Lax`, and then calls `super().end_headers()`; finally `ThreadingHTTPServer(("127.0.0.1", 8000), YourHandler).serve_forever()`.
-            Which notes disappeared, and which are new? (The cookie should be flagged *not Secure*. Why can you not fix that on plain http, and why must you on a real site?)'''),
+            Which notes disappeared, and which are new? The cookie appears with its flags and “for the session”, and is **not** called “not Secure”. Why not? (The client only raises that ⚠ for an https response, since over plain http the flag could not be honoured. Open the lab’s “A local dev server (plain http)” case and flip “fetched over” to https to see the same headers warn.) On a real site, that is the first ⚠ you must clear.'''),
             H3('5. Collect, then save'),
             P('''Use Extract on the home page: list its Links and Scripts & styles. Then save the two requests you used into a `localhost-audit.http` file in a collection folder, with an environment file that has a `dev` entry for `http://localhost:8000`. Reload the file and send each from it.'''),
             H3('6. Lookup'),
@@ -1070,7 +1073,7 @@ terms = [
     ('request chaining', 'using a value from an earlier response in a later request, such as a login token'),
     ('secret variable', 'a variable whose value is kept in the Keychain and sent only to the hosts listed for it'),
     ('idempotent', 'a request that has the same effect whether it is sent once or many times, such as GET, PUT and DELETE'),
-    ('loopback', 'the address of this machine itself (127.0.0.1 and ::1); the only place the client sends plain http'),
+    ('loopback', 'the address of this machine itself (127.0.0.0/8 and ::1); the client sends plain http only to a host written exactly localhost, 127.0.0.1 or ::1'),
     ('link-local address', 'an address valid on one network segment only (169.254.0.0/16, fe80::/10); also where cloud servers keep their metadata'),
     ('carrier-grade NAT', 'a provider sharing one public IPv4 address among many customers; uses the 100.64.0.0/10 range'),
     ('SSRF', 'server-side request forgery: making a server or a tool fetch an address of the attacker’s choosing, often an internal one'),
