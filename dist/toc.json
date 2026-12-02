@@ -4257,8 +4257,348 @@
    ]
   },
   {
-   "id": "py-start",
+   "id": "wifi",
    "num": 31,
+   "title": "Wi-Fi: 802.11 and Its Security",
+   "sub": "Frames and Frame Control, joining a network, the WPA2 four-way handshake and CCMP, WPA3 (SAE, PMF, OWE), 802.1X, and a real capture to open in Wireshark and a hex viewer",
+   "part": "net",
+   "section": "Wireless",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "air",
+     "text": "The air is a shared cable",
+     "level": 2
+    },
+    {
+     "id": "frames",
+     "text": "Frames, and the three kinds you will meet",
+     "level": 2
+    },
+    {
+     "id": "capture",
+     "text": "Hands on: open the capture",
+     "level": 2
+    },
+    {
+     "id": "join",
+     "text": "Joining: scan, authenticate, associate",
+     "level": 2
+    },
+    {
+     "id": "wpa2",
+     "text": "WPA2-Personal: from a passphrase to a key for every frame",
+     "level": 2
+    },
+    {
+     "id": "ccmp",
+     "text": "CCMP: protecting every data frame",
+     "level": 2
+    },
+    {
+     "id": "wpa3",
+     "text": "WPA3: SAE, management frame protection and OWE",
+     "level": 2
+    },
+    {
+     "id": "pmf",
+     "text": "Management frame protection and the deauthentication problem",
+     "level": 2
+    },
+    {
+     "id": "enterprise",
+     "text": "Enterprise Wi-Fi: 802.1X and EAP",
+     "level": 2
+    },
+    {
+     "id": "threats",
+     "text": "Threats and the controls that answer them",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "wifi-ex-fc",
+    "wifi-ex-replay",
+    "wifi-ex-capture",
+    "wifi-checkpoint"
+   ]
+  },
+  {
+   "id": "ble",
+   "num": 32,
+   "title": "Bluetooth and Bluetooth Low Energy",
+   "sub": "BLE advertising, connections and the stack, GATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer",
+   "part": "net",
+   "section": "Wireless",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "family",
+     "text": "Two radios, one name",
+     "level": 2
+    },
+    {
+     "id": "stack",
+     "text": "The BLE stack",
+     "level": 2
+    },
+    {
+     "id": "adv",
+     "text": "Advertising: how a device says \"I am here\"",
+     "level": 2
+    },
+    {
+     "id": "connect",
+     "text": "Connecting: one packet carries the whole link",
+     "level": 2
+    },
+    {
+     "id": "capture",
+     "text": "Hands on: the capture",
+     "level": 2
+    },
+    {
+     "id": "gatt",
+     "text": "GATT and ATT: what the devices actually say",
+     "level": 2
+    },
+    {
+     "id": "pairing",
+     "text": "Pairing: agreeing a secret with a device that has no screen",
+     "level": 2
+    },
+    {
+     "id": "encrypt",
+     "text": "Encrypting the link",
+     "level": 2
+    },
+    {
+     "id": "sc",
+     "text": "LE Secure Connections",
+     "level": 2
+    },
+    {
+     "id": "weak",
+     "text": "Bluetooth Classic, Mesh, and what has gone wrong",
+     "level": 2
+    },
+    {
+     "id": "check",
+     "text": "What to check on a Bluetooth device",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "ble-ex-ad",
+    "ble-ex-hop",
+    "ble-ex-method",
+    "ble-checkpoint"
+   ]
+  },
+  {
+   "id": "lowpower",
+   "num": 33,
+   "title": "Zigbee, Thread and Matter",
+   "sub": "The 802.15.4 mesh protocols and Matter: joining, keys, AES-CCM message protection and replay defence, with three captures to open in Wireshark and a script that decrypts, tampers and detects replay",
+   "part": "net",
+   "section": "Wireless",
+   "time": 110,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "stack",
+     "text": "Where they sit",
+     "level": 2
+    },
+    {
+     "id": "zigbee",
+     "text": "Zigbee",
+     "level": 2
+    },
+    {
+     "id": "thread",
+     "text": "Thread",
+     "level": 2
+    },
+    {
+     "id": "matter",
+     "text": "Matter",
+     "level": 2
+    },
+    {
+     "id": "lab",
+     "text": "Hands on: verify, decrypt, tamper, replay",
+     "level": 2
+    },
+    {
+     "id": "weak",
+     "text": "What has gone wrong, by class",
+     "level": 2
+    },
+    {
+     "id": "check",
+     "text": "What to check on a mesh network",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "lowpower-ex-replay",
+    "lowpower-ex-thread",
+    "lowpower-ex-compare",
+    "lowpower-checkpoint"
+   ]
+  },
+  {
+   "id": "lora",
+   "num": 34,
+   "title": "LoRa and LoRaWAN",
+   "sub": "Long-range low-power radio: what LoRa and LoRaWAN each provide, the join and its derived keys, MIC and payload encryption, frame counters and replay, with a capture to open in Wireshark and a script that verifies it",
+   "part": "net",
+   "section": "Wireless",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "layers",
+     "text": "LoRa and LoRaWAN are two layers",
+     "level": 2
+    },
+    {
+     "id": "arch",
+     "text": "The network: who does what",
+     "level": 2
+    },
+    {
+     "id": "frame",
+     "text": "A frame, byte by byte",
+     "level": 2
+    },
+    {
+     "id": "join",
+     "text": "Joining: from a root key to session keys",
+     "level": 2
+    },
+    {
+     "id": "protect",
+     "text": "Protecting each frame",
+     "level": 2
+    },
+    {
+     "id": "lab",
+     "text": "Hands on: check the join, the MICs and the replay",
+     "level": 2
+    },
+    {
+     "id": "weak",
+     "text": "LoRaWAN versions, and what has gone wrong",
+     "level": 2
+    },
+    {
+     "id": "check",
+     "text": "What to check on a LoRaWAN deployment",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "lora-ex-b0",
+    "lora-ex-counter",
+    "lora-ex-abp",
+    "lora-checkpoint"
+   ]
+  },
+  {
+   "id": "wltest",
+   "num": 35,
+   "title": "Testing Wireless Security",
+   "sub": "A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up findings",
+   "part": "net",
+   "section": "Wireless",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "method",
+     "text": "A method that works for any wireless system",
+     "level": 2
+    },
+    {
+     "id": "matrix",
+     "text": "The properties to check, side by side",
+     "level": 2
+    },
+    {
+     "id": "hardware",
+     "text": "What you need to capture each radio",
+     "level": 2
+    },
+    {
+     "id": "wireshark",
+     "text": "Reading a capture in Wireshark",
+     "level": 2
+    },
+    {
+     "id": "bytes",
+     "text": "From a packet to its bytes and bits",
+     "level": 2
+    },
+    {
+     "id": "lua",
+     "text": "A Wireshark module: marking replays",
+     "level": 2
+    },
+    {
+     "id": "report",
+     "text": "Writing it up",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Where to go from here",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-the-end-of-the-section",
+     "text": "Glossary and the end of the section",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "wltest-ex-pcap",
+    "wltest-ex-filters",
+    "wltest-ex-finding",
+    "wltest-checkpoint"
+   ]
+  },
+  {
+   "id": "py-start",
+   "num": 36,
    "title": "Getting Started with Python",
    "sub": "Install, run, isolate and debug your first Python programs in Terminal and PyCharm",
    "part": "py",
@@ -4387,7 +4727,7 @@
   },
   {
    "id": "py-basics",
-   "num": 32,
+   "num": 37,
    "title": "Python Basics",
    "sub": "Values, types, strings, bytes and the operators that connect them, with a reference card for every built-in and string method",
    "part": "py",
@@ -4836,7 +5176,7 @@
   },
   {
    "id": "py-flow",
-   "num": 33,
+   "num": 38,
    "title": "Python Control Flow",
    "sub": "Make programs choose, repeat and reuse code, and package it as a command-line script",
    "part": "py",
@@ -5048,7 +5388,7 @@
   },
   {
    "id": "py-data",
-   "num": 34,
+   "num": 39,
    "title": "Python Data Structures",
    "sub": "Store, group, count and sort data with the right container, then summarize a web log in a few lines",
    "part": "py",
@@ -5482,7 +5822,7 @@
   },
   {
    "id": "py-files",
-   "num": 35,
+   "num": 40,
    "title": "Files and Regular Expressions",
    "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
    "part": "py",
@@ -5789,7 +6129,7 @@
   },
   {
    "id": "py-errors",
-   "num": 36,
+   "num": 41,
    "title": "Errors, Debugging & Testing",
    "sub": "Handle failures on purpose, read any traceback, step through code with pdb and PyCharm, and prove your functions work with tests",
    "part": "py",
@@ -5996,7 +6336,7 @@
   },
   {
    "id": "py-modules",
-   "num": 37,
+   "num": 42,
    "title": "Modules and Packages",
    "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
    "part": "py",
@@ -6126,7 +6466,7 @@
   },
   {
    "id": "py-oop",
-   "num": 38,
+   "num": 43,
    "title": "Classes and Idiomatic Python",
    "sub": "Model hosts, ports and networks as types, then use dunder methods, dataclasses, generators, decorators and context managers",
    "part": "py",
@@ -6403,7 +6743,7 @@
   },
   {
    "id": "py-net",
-   "num": 39,
+   "num": 44,
    "title": "Python for Networking",
    "sub": "Sockets, struct, threads and subprocess: write your own client, server, scanner and monitor",
    "part": "py",
@@ -6647,7 +6987,7 @@
   },
   {
    "id": "web-intro",
-   "num": 40,
+   "num": 45,
    "title": "How the Web Works",
    "sub": "What a browser and a web server do on every page load, how URLs and origins work, and a first site you write, serve and inspect on your Mac",
    "part": "web",
@@ -6758,7 +7098,7 @@
   },
   {
    "id": "html",
-   "num": 41,
+   "num": 46,
    "title": "HTML",
    "sub": "Write documents that browsers, screen readers and servers all understand: the skeleton, the parse tree, semantic elements, links, images, tables and forms that send data",
    "part": "web",
@@ -6903,7 +7243,7 @@
   },
   {
    "id": "css",
-   "num": 42,
+   "num": 47,
    "title": "CSS",
    "sub": "Attach styles, target exactly the elements you mean, predict which rule wins, size boxes, and lay out a responsive dashboard with a dark theme",
    "part": "web",
@@ -7142,7 +7482,7 @@
   },
   {
    "id": "js-basics",
-   "num": 43,
+   "num": 48,
    "title": "JavaScript Fundamentals",
    "sub": "Values, types, operators, strings, arrays, objects and JSON, with the traps that catch Python programmers",
    "part": "web",
@@ -7531,7 +7871,7 @@
   },
   {
    "id": "js-deeper",
-   "num": 44,
+   "num": 49,
    "title": "JavaScript in Depth",
    "sub": "Closures, this, prototypes and classes, iterators, errors, modules, the event loop, promises, fetch and regular expressions",
    "part": "web",
@@ -7867,7 +8207,7 @@
   },
   {
    "id": "devtools",
-   "num": 45,
+   "num": 50,
    "title": "Browser DevTools",
    "sub": "Open the developer tools in Safari and Chrome, drive any page from the Console, read the Network waterfall, inspect storage, and debug JavaScript with breakpoints instead of guesses",
    "part": "web",
@@ -8065,7 +8405,7 @@
   },
   {
    "id": "dom",
-   "num": 46,
+   "num": 51,
    "title": "The DOM",
    "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
    "part": "web",
@@ -8333,7 +8673,7 @@
   },
   {
    "id": "cookies",
-   "num": 47,
+   "num": 52,
    "title": "Cookies, Tracking and Privacy",
    "sub": "What cookies are and how browsers and servers use them, who is reading them, and how tracking, profiling and prediction are built on top",
    "part": "web",
@@ -8440,7 +8780,7 @@
   },
   {
    "id": "xml",
-   "num": 48,
+   "num": 53,
    "title": "XML and Friends",
    "sub": "Read, query, build, validate and transform XML in the browser and in Terminal, and know when XML is the right format",
    "part": "web",
@@ -8609,7 +8949,7 @@
   },
   {
    "id": "node",
-   "num": 49,
+   "num": 54,
    "title": "Node.js",
    "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files and processes, a web server from scratch, npm, Express and tests",
    "part": "web",
@@ -8992,7 +9332,7 @@
   },
   {
    "id": "apis",
-   "num": 50,
+   "num": 55,
    "title": "Web APIs",
    "sub": "Call REST APIs from curl, JavaScript and Python, read every status and header, authenticate safely, page, retry and rate-limit, and verify webhooks",
    "part": "web",
@@ -9060,7 +9400,7 @@
   },
   {
    "id": "servers",
-   "num": 51,
+   "num": 56,
    "title": "Server Basics",
    "sub": "Run servers on your Mac, look inside the request loop, keep services alive with launchd and systemd, read logs, and route requests with nginx",
    "part": "srv",
@@ -9165,7 +9505,7 @@
   },
   {
    "id": "cloud",
-   "num": 52,
+   "num": 57,
    "title": "Cloud Computing",
    "sub": "Choose between VMs, containers and functions, plan a VPC, lock down access with IAM, describe it all as code and keep the bill under control",
    "part": "srv",
@@ -9250,7 +9590,7 @@
   },
   {
    "id": "crypto",
-   "num": 53,
+   "num": 58,
    "title": "Cryptography Foundations",
    "sub": "What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable \"random\" numbers break everything, and what cryptography costs",
    "part": "sec",
@@ -9309,7 +9649,7 @@
   },
   {
    "id": "crypto-classical",
-   "num": 54,
+   "num": 59,
    "title": "Classical Ciphers",
    "sub": "Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication",
    "part": "sec",
@@ -9371,7 +9711,7 @@
   },
   {
    "id": "crypto-hashing",
-   "num": 55,
+   "num": 60,
    "title": "Hashing and MACs",
    "sub": "What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder",
    "part": "sec",
@@ -9426,7 +9766,7 @@
   },
   {
    "id": "crypto-symmetric",
-   "num": 56,
+   "num": 61,
    "title": "Symmetric Encryption",
    "sub": "DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs",
    "part": "sec",
@@ -9489,7 +9829,7 @@
   },
   {
    "id": "crypto-asymmetric",
-   "num": 57,
+   "num": 62,
    "title": "Asymmetric Cryptography",
    "sub": "Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves, hybrid encryption and the post-quantum algorithms that replace them",
    "part": "sec",
@@ -9554,7 +9894,7 @@
   },
   {
    "id": "crypto-signatures",
-   "num": 58,
+   "num": 63,
    "title": "Digital Signatures",
    "sub": "What a signature proves and does not prove, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks private keys, signatures on a Mac, and the pitfalls of trusting the wrong key",
    "part": "sec",
@@ -9614,7 +9954,7 @@
   },
   {
    "id": "crypto-pki",
-   "num": 59,
+   "num": 64,
    "title": "Digital Certificates and PKI",
    "sub": "Binding keys to names: the anatomy of an X.509 certificate, chains of trust, trust stores, issuing and revoking certificates, how the system has failed and how it is guarded, key storage in hardware, and a private CA of your own",
    "part": "sec",
@@ -9709,7 +10049,7 @@
   },
   {
    "id": "blockchain",
-   "num": 60,
+   "num": 65,
    "title": "Blockchain",
    "sub": "Build a hash chain, a Merkle tree and a miner; see how keys, addresses and signed transactions work; and learn how blockchains fail and when they are the right tool",
    "part": "sec",
@@ -9782,7 +10122,7 @@
   },
   {
    "id": "netsec",
-   "num": 61,
+   "num": 66,
    "title": "Network Security Fundamentals",
    "sub": "Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes",
    "part": "sec",
@@ -9844,7 +10184,7 @@
   },
   {
    "id": "tls",
-   "num": 62,
+   "num": 67,
    "title": "TLS: Encryption in Transit",
    "sub": "The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac",
    "part": "sec",
@@ -9906,7 +10246,7 @@
   },
   {
    "id": "ipsec",
-   "num": 63,
+   "num": 68,
    "title": "IPsec in Depth",
    "sub": "Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, strongSwan configuration and troubleshooting",
    "part": "sec",
@@ -9985,7 +10325,7 @@
   },
   {
    "id": "hack-rules",
-   "num": 64,
+   "num": 69,
    "title": "Rules, Law and Your Lab",
    "sub": "Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac",
    "part": "hack",
@@ -10045,7 +10385,7 @@
   },
   {
    "id": "hack-osint",
-   "num": 65,
+   "num": 70,
    "title": "OSINT and Passive Reconnaissance",
    "sub": "Registry and routing data, certificate transparency, search engines and scanners, leaked secrets and metadata, and what a stranger already knows about you",
    "part": "hack",
@@ -10117,7 +10457,7 @@
   },
   {
    "id": "hack-dns",
-   "num": 66,
+   "num": 71,
    "title": "DNS Through an Attacker's Eyes",
    "sub": "What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email",
    "part": "hack",
@@ -10200,7 +10540,7 @@
   },
   {
    "id": "hack-enum",
-   "num": 67,
+   "num": 72,
    "title": "Active Reconnaissance",
    "sub": "Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender's logs",
    "part": "hack",
@@ -10271,7 +10611,7 @@
   },
   {
    "id": "hack-physical",
-   "num": 68,
+   "num": 73,
    "title": "Physical and Local Access",
    "sub": "Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process",
    "part": "hack",
@@ -10325,7 +10665,7 @@
   },
   {
    "id": "hack-identity",
-   "num": 69,
+   "num": 74,
    "title": "User and Identity Security",
    "sub": "Which MFA factor resists which attack, account-recovery weaknesses measured the same way a leaked secret is, session fixation, phishing read from the inbox, and least privilege at the account level",
    "part": "hack",
@@ -10378,7 +10718,7 @@
   },
   {
    "id": "hack-ssh",
-   "num": 70,
+   "num": 75,
    "title": "SSH, Attack, Pivot, Defend",
    "sub": "Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist",
    "part": "hack",
@@ -10442,7 +10782,7 @@
   },
   {
    "id": "hack-spoof",
-   "num": 71,
+   "num": 76,
    "title": "Spoofing and Man-in-the-Middle",
    "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
    "part": "hack",
@@ -10488,7 +10828,7 @@
   },
   {
    "id": "hack-web",
-   "num": 72,
+   "num": 77,
    "title": "Web and API Attacks",
    "sub": "SQL injection as text, not magic, a recap of XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
    "part": "hack",
@@ -10543,7 +10883,7 @@
   },
   {
    "id": "hack-priv",
-   "num": 73,
+   "num": 78,
    "title": "Privilege Escalation",
    "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope",
    "part": "hack",
@@ -10603,7 +10943,7 @@
   },
   {
    "id": "hack-modern",
-   "num": 74,
+   "num": 79,
    "title": "The Modern Attack Surface",
    "sub": "Cloud IAM read as the SUID binary of the cloud, container and Kubernetes misconfiguration, OAuth redirect validation and consent phishing, and supply-chain and CI/CD risk",
    "part": "hack",
@@ -10650,7 +10990,7 @@
   },
   {
    "id": "hack-blue",
-   "num": 75,
+   "num": 80,
    "title": "Defence and Reporting",
    "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
    "part": "hack",
@@ -10697,7 +11037,7 @@
   },
   {
    "id": "wireshark",
-   "num": 76,
+   "num": 81,
    "title": "Wireshark Packet Analysis",
    "sub": "Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector",
    "part": "proj",
@@ -10808,7 +11148,7 @@
   },
   {
    "id": "nmap",
-   "num": 77,
+   "num": 82,
    "title": "Scanning with Nmap",
    "sub": "How scans work and what each reply means, host discovery, service and OS detection, NSE scripts, saving and comparing results, and how a scan looks to the defender",
    "part": "proj",
@@ -10950,7 +11290,7 @@
   },
   {
    "id": "httpclient",
-   "num": 78,
+   "num": 83,
    "title": "The HTTP Client Workbench",
    "sub": "Send and read requests, keep them in shareable collections with safe secrets, read the connection and the certificate, map a site from what it publishes, and look up what a name or an address is: the three modes of iTERMiNAL’s HTTP client, and the real work each is for",
    "part": "proj",
@@ -11041,7 +11381,7 @@
   },
   {
    "id": "defend",
-   "num": 79,
+   "num": 84,
    "title": "Defending Your Mac and Servers",
    "sub": "Think in threats, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
    "part": "proj",
@@ -11142,7 +11482,7 @@
   },
   {
    "id": "capstone",
-   "num": 80,
+   "num": 85,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -11233,7 +11573,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 81,
+   "num": 86,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -11310,7 +11650,7 @@
   },
   {
    "id": "next",
-   "num": 82,
+   "num": 87,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -11396,7 +11736,7 @@
   },
   {
    "id": "cheats",
-   "num": 83,
+   "num": 88,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -11504,7 +11844,7 @@
   },
   {
    "id": "cisco",
-   "num": 84,
+   "num": 89,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -12024,7 +12364,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 85,
+   "num": 90,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -12101,7 +12441,7 @@
   },
   {
    "id": "fixes",
-   "num": 86,
+   "num": 91,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",
