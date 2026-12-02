@@ -254,6 +254,10 @@ widely, a credential that outlives its usefulness) keep reappearing in new cloth
 | 11. The Modern Attack Surface | cloud IAM audited like a SUID binary, container/Kubernetes misconfiguration, OAuth redirect-URI validation and consent phishing, supply-chain and CI/CD risk |
 | 12. Defence and Reporting | a detection inventory mapped to ATT&CK, a severity rubric, writing a finding anyone can act on, and a capstone that runs the whole course once end to end |
 
+### A real lab in Docker
+
+`docker/ethical-lab/` holds a Docker Compose lab for this course: an attacker toolbox (nmap, dig, hydra, sqlmap, tcpdump, tshark and more) and four deliberately vulnerable targets (Juice Shop, DVWA, a weak SSH server with privilege-escalation mistakes, and a `lab.test` DNS server that allows zone transfers) on an isolated `10.77.0.0/24` network with no route out. Web targets are published on `127.0.0.1` only. `./lab.sh up`, `./lab.sh verify` and `./lab.sh shell` start it, prove it is isolated and open the attacker shell; see `docker/ethical-lab/README.md`. It is separate from the practice terminal in the page, which stays simulated and offline.
+
 ### Pictures and models in the Ethical Hacking course
 
 Each chapter opens with a line-art picture of its central idea (`hkhero`), and the processes it teaches are drawn and made playable where they are explained. Every picture takes the light and dark themes, scrolls sideways inside its frame on a phone, respects reduced motion and can be driven from the keyboard. They are models of the data the chapters give you: nothing sends a packet, forges a reply, guesses a credential or runs a query.
