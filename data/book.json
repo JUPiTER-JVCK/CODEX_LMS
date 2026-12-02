@@ -77,7 +77,7 @@
       ],
       [
        "Time",
-       "Roughly 120 hours of reading and practice for the whole book, plus time for the projects",
+       "Roughly 129 hours of reading and practice for the whole book, plus time for the projects",
        "Each chapter lists its own estimate; work in sessions of 45 to 90 minutes"
       ]
      ],
@@ -401,7 +401,7 @@
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-05 ──▶ ⟪y:ZSH⟫ 06-11 ──▶ ⟪m:LEARN TO CODE⟫ 12-21 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 22-30 ──▶ ⟪m:PYTHON⟫ 31-39 ──▶ ⟪r:WEB⟫ 40-50 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS & CLOUD⟫ 51-52 ──▶ ⟪r:SECURITY⟫ 53-63 ──┐\n     services, logs,           ciphers to PKI,  │\n     nginx, cloud              blockchain, TLS  │\n  ┌─────────────────────────────────────────────┘\n  └▶ ⟪r:ETHICAL HACKING⟫ 64-75 ──▶ ⟪r:PROJECTS⟫ 76-82\n     attack your own lab,      Wireshark, nmap, HTTP client,\n     then detect and report    hardening, netkit, LAN dashboard, roadmap",
+     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-05 ──▶ ⟪y:ZSH⟫ 06-11 ──▶ ⟪m:LEARN TO CODE⟫ 12-21 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 22-35 ──▶ ⟪m:PYTHON⟫ 36-44 ──▶ ⟪r:WEB⟫ 45-55 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS & CLOUD⟫ 56-57 ──▶ ⟪r:SECURITY⟫ 58-68 ──┐\n     services, logs,           ciphers to PKI,  │\n     nginx, cloud              blockchain, TLS  │\n  ┌─────────────────────────────────────────────┘\n  └▶ ⟪r:ETHICAL HACKING⟫ 69-80 ──▶ ⟪r:PROJECTS⟫ 81-87\n     attack your own lab,      Wireshark, nmap, HTTP client,\n     then detect and report    hardening, netkit, LAN dashboard, roadmap",
      "line": 139
     },
     {
@@ -434,8 +434,8 @@
       ],
       [
        "Networking",
-       "[See your own network](#net-local), [Reachability and path](#net-reach), [DNS](#dns), [HTTP and TLS](#http), [Ports and scanning](#ports), [Packet capture](#capture), [SSH](#ssh), [VPNs and tunnels](#vpn), [Troubleshooting](#troubleshoot)",
-       "Read your interface and routing table, measure latency and loss, query DNS, speak HTTP by hand, scan your own LAN, capture packets with `tcpdump`, tunnel with SSH, compare WireGuard, IPsec and OpenVPN tunnels, and diagnose an outage layer by layer"
+       "[See your own network](#net-local), [Reachability and path](#net-reach), [DNS](#dns), [HTTP and TLS](#http), [Ports and scanning](#ports), [Packet capture](#capture), [SSH](#ssh), [VPNs and tunnels](#vpn), [Troubleshooting](#troubleshoot). Wireless: [Wi-Fi](#wifi), [Bluetooth](#ble), [Zigbee, Thread and Matter](#lowpower), [LoRa and LoRaWAN](#lora), [Testing wireless security](#wltest)",
+       "Read your interface and routing table, measure latency and loss, query DNS, speak HTTP by hand, scan your own LAN, capture packets with `tcpdump`, tunnel with SSH, compare WireGuard, IPsec and OpenVPN tunnels, diagnose an outage layer by layer, and open captures of Wi-Fi, Bluetooth LE, Zigbee, Thread, Matter and LoRaWAN to check how each joins, protects and numbers its packets"
       ],
       [
        "Python",
