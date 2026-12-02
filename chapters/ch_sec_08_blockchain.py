@@ -518,4 +518,4 @@ CHAPTER = chapter('blockchain', 'Blockchain',
                    'Compute Merkle roots and proofs, and compare proof of work, proof of stake and permissioned consensus',
                    'Describe keys, addresses and wallets, why entropy and key custody decide who owns the coins, and how a signed transaction is checked',
                    'Name the main blockchain attacks and failures, and decide when a blockchain, or just a signed hash-chained log, is the right tool'],
-                  blocks, terms, part='sec', section='Blockchain', file='41.08-blockchain.gm')
+                  blocks, terms, part='sec', file='41.08-blockchain.gm')

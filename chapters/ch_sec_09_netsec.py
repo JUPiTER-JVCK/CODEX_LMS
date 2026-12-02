@@ -4,7 +4,7 @@ from lib import *
 # what protects which layer, how firewalls decide, why we segment, what IDS and IPS see, how Wi-Fi and zero trust change the model.
 
 blocks = [
-    P('''Cryptography protects data; **network security** decides who may reach it in the first place and what can be seen on the way. This chapter is the map for the Network Security section. It starts with the threats a network faces and the idea of **defence in depth**, shows which protection lives at which layer (where TLS, IPsec, Wi-Fi encryption and firewalls each sit), and then
+    P('''Cryptography protects data; **network security** decides who may reach it in the first place and what can be seen on the way. This chapter is the map for the three network-security chapters. It starts with the threats a network faces and the idea of **defence in depth**, shows which protection lives at which layer (where TLS, IPsec, Wi-Fi encryption and firewalls each sit), and then
     covers the controls you will actually configure: **firewalls** (with a lab and a rule evaluator you write), **segmentation** and DMZs, **IDS and IPS**, **wireless** security, and **zero trust**. It ends with a table that maps each attack in the Ethical Hacking course to the control that stops it. The two chapters that follow go deep on the two big protocols (TLS and IPsec), and the Projects part has the two tools that show you what these controls look like on the wire: [Wireshark](#wireshark) and [Nmap](#nmap).'''),
 
     H2('Threats and the layers that stop them', 'model'),
@@ -325,4 +325,4 @@ CHAPTER = chapter('netsec', 'Network Security Fundamentals',
                    'Design a segmented network with a DMZ and explain how segmentation limits the blast radius',
                    'Explain IDS and IPS detection methods and their limits against encrypted traffic',
                    'Compare Wi-Fi security standards, describe 802.1X, and say what zero trust changes about trust and access'],
-                  blocks, terms, part='sec', section='Network Security', file='42.01-netsec.gm')
+                  blocks, terms, part='sec', file='42.01-netsec.gm')

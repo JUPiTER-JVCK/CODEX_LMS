@@ -484,4 +484,4 @@ CHAPTER = chapter('crypto', 'Cryptography Foundations',
                    'Explain key length, key space, block size, digest size and security strength, and compare symmetric, RSA and elliptic-curve keys',
                    'Measure entropy, tell a TRNG from a PRNG and a CSPRNG, and show how a predictable generator is broken',
                    'Weigh the computational overhead, size and latency of cryptography, and choose the level (disk, file, field, transit) at which to apply it'],
-                  blocks, terms, part='sec', section='Cryptography', file='41.01-foundations.gm')
+                  blocks, terms, part='sec', file='41.01-foundations.gm')

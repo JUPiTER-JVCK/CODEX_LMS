@@ -503,4 +503,4 @@ CHAPTER = chapter('crypto-asymmetric', 'Asymmetric Cryptography',
                    'Run a Diffie-Hellman exchange, show how a man in the middle defeats it, and explain forward secrecy',
                    'Do scalar multiplication on an elliptic curve, and compare P-256, X25519, Ed25519 and secp256k1',
                    'Describe hybrid encryption, and what Shor and Grover mean for key sizes and for the post-quantum standards'],
-                  blocks, terms, part='sec', section='Encryption', file='41.05-asymmetric.gm')
+                  blocks, terms, part='sec', file='41.05-asymmetric.gm')

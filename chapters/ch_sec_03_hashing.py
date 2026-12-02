@@ -491,4 +491,4 @@ CHAPTER = chapter('crypto-hashing', 'Hashing and MACs',
                    'Say why MD5 and SHA-1 are retired, what a length-extension attack is and why HMAC avoids it',
                    'Verify downloads and manifests with SHA-256, and store passwords with a salted, memory-hard hash with sensible parameters',
                    'Build and verify an HMAC, compare tags in constant time, and add replay protection to a signed webhook'],
-                  blocks, terms, part='sec', section='Cryptography', file='41.03-hashing.gm')
+                  blocks, terms, part='sec', file='41.03-hashing.gm')
