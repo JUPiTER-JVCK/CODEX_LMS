@@ -9038,6 +9038,11 @@
      "id": "webhooks",
      "text": "Webhooks: APIs that call you",
      "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
     }
    ],
    "cards": [],
@@ -9100,6 +9105,11 @@
     {
      "id": "nginx",
      "text": "Reverse proxies and nginx",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
      "level": 2
     }
    ],
@@ -9206,6 +9216,11 @@
      "id": "homelab",
      "text": "Cloud, homelab or both?",
      "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
     }
    ],
    "cards": [
@@ -9277,6 +9292,11 @@
      "id": "where",
      "text": "Where cryptography is applied: at rest, in transit and in use",
      "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
     }
    ],
    "cards": [],
@@ -9332,6 +9352,11 @@
      "id": "summary",
      "text": "What the classical ciphers teach",
      "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
     }
    ],
    "cards": [],
@@ -9379,6 +9404,11 @@
     {
      "id": "macs",
      "text": "MACs: integrity with a shared key",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
      "level": 2
     }
    ],
@@ -9446,6 +9476,11 @@
      "id": "mac",
      "text": "Encrypting data on your Mac",
      "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
     }
    ],
    "cards": [],
@@ -9499,6 +9534,11 @@
     {
      "id": "tools",
      "text": "Generating and inspecting keys on your Mac",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
      "level": 2
     }
    ],
@@ -9555,6 +9595,11 @@
     {
      "id": "pitfalls",
      "text": "Pitfalls: signing the wrong thing, or trusting the wrong key",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
      "level": 2
     }
    ],
@@ -9637,6 +9682,11 @@
      "id": "secrets",
      "text": "Secrets in daily work",
      "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
     }
    ],
    "cards": [
@@ -9718,6 +9768,11 @@
      "id": "fit",
      "text": "When is a blockchain the right tool?",
      "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
     }
    ],
    "cards": [],
@@ -9782,6 +9837,11 @@
      "id": "matrix",
      "text": "Which control stops which attack?",
      "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
     }
    ],
    "cards": [],
@@ -9839,6 +9899,11 @@
     {
      "id": "beyond",
      "text": "Other ways data is protected in transit",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
      "level": 2
     }
    ],
@@ -9912,6 +9977,11 @@
     {
      "id": "safe",
      "text": "Choosing safe settings",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
      "level": 2
     }
    ],
@@ -10694,6 +10764,11 @@
      "id": "lua-dissector",
      "text": "Teaching Wireshark a new protocol: Lua dissectors",
      "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
     }
    ],
    "cards": [
@@ -10921,6 +10996,11 @@
     {
      "id": "ir",
      "text": "When something goes wrong: incident response",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
      "level": 2
     }
    ],

@@ -484,6 +484,12 @@ blocks = [
             P('''Write tests that (a) edit an old amount, (b) replay a transaction, (c) double-spend the same balance in two transactions, (d) forge a sender, and (e) re-mine an old block and show that the *next* block rejects it. Then add a second node that keeps its own chain file and accept the longer valid one: you have just built the fork-choice rule.''')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now explain a blockchain as hash-linked blocks, a Merkle tree, a consensus rule and signed transactions; build and verify a hash chain and compute Merkle roots and proofs; describe keys, addresses and wallets; name the main blockchain attacks and failures; and decide when a blockchain, or just a signed hash-chained log, is the right tool."),
+    P("That completes the cryptography half of the Security part, from plaintext and ciphers through hashes, encryption, signatures and certificates to a system built from all of them. Next: [Network Security Fundamentals](#netsec) applies these tools to a network: which protection lives at which layer, how firewalls decide, why we segment and what zero trust changes. [TLS](#tls) and [IPsec](#ipsec) then show cryptography protecting data in transit."),
+]
+
 terms = [
     ('blockchain', 'an append-only, tamper-evident, replicated log made of blocks linked by hashes and agreed by a consensus rule'),
     ('block', 'a batch of transactions plus the hash of the previous block, a nonce and other header fields'),

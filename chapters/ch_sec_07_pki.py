@@ -451,6 +451,12 @@ blocks = [
                'Store the password in the Keychain with `security` so `vault.py` can run unattended, and discuss what that changes about your threat model.')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now read an X.509 certificate field by field; follow and validate a chain from a leaf to a trusted root; build a certificate authority and serve HTTPS with a certificate it issued; compare CRL, OCSP, stapling and short-lived certificates and explain Certificate Transparency and CAA; and protect keys with hardware, escrow and a managed lifecycle."),
+    P("Next: [Blockchain](#blockchain) combines the pieces of the last several chapters (hashes, signatures and keys) with a different answer to the trust question: instead of an authority vouching for a key, many parties agree on a shared history that none of them can quietly rewrite. After that the Security part turns to the network, starting with [Network Security Fundamentals](#netsec); [TLS](#tls) is where certificates do their daily work."),
+]
+
 terms = [
     ('PKI', 'public-key infrastructure: the CAs, rules, software and procedures that bind public keys to identities and manage the keys'),
     ('certificate', 'a signed statement binding a public key to names, valid for a period, issued by a certificate authority'),

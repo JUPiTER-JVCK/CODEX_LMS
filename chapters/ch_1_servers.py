@@ -656,6 +656,12 @@ blocks = [
                'Make `watch_api.zsh` send a macOS notification on change with `osascript -e \'display notification "health changed" with title "lab api"\'`.')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now say what makes a process a server and choose the right bind address; write and test a JSON API with the standard library; keep a service running with a LaunchAgent on macOS or a systemd unit on Linux and read its logs; secure a fresh Linux server in its first fifteen minutes; and name the failing layer from the symptom a client sees and predict which nginx location answers a request."),
+    P("Next: [Cloud Computing](#cloud) rents the same kind of machine by the hour, then adds what a single server never had: a virtual network to place machines in, IAM to say who may touch them, and infrastructure as code to describe it all. To see what the traffic to a server looks like on the wire, capture it with [Wireshark](#wireshark), and [Defending Your Mac and Servers](#defend) goes deeper on hardening and reading logs."),
+]
+
 terms = [
     ('server', 'a process that listens on an address and port and answers requests from clients'),
     ('bind address', 'the local address a listening socket accepts connections on: 127.0.0.1 for this machine only, 0.0.0.0 for every interface'),
