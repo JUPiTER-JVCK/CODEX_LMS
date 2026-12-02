@@ -54,7 +54,7 @@
   {
    "id": "welcome",
    "num": 0,
-   "title": "Welcome: How This Book Works",
+   "title": "Welcome",
    "sub": "The loop, the page legend, the map, and the habits that make everything else easier",
    "part": "start",
    "time": 10,
@@ -2369,7 +2369,7 @@
   {
    "id": "code-hello",
    "num": 12,
-   "title": "Meet Bit: Your First Programs",
+   "title": "Meet Bit",
    "sub": "What code is for, how to read it, and how to make a robot do exactly what you say, in Python and in JavaScript",
    "part": "code",
    "time": 40,
@@ -2432,7 +2432,7 @@
   {
    "id": "code-vars",
    "num": 13,
-   "title": "Boxes with Labels: Variables and Values",
+   "title": "Variables and Values",
    "sub": "Giving a program a memory: variables, the kinds of value, arithmetic, joining text and choosing good names",
    "part": "code",
    "time": 45,
@@ -2495,7 +2495,7 @@
   {
    "id": "code-decide",
    "num": 14,
-   "title": "Decisions: if, else and True/False",
+   "title": "Decisions",
    "sub": "Making a program choose: comparisons, if, else, elif, and, or, not, and a robot that looks before it steps",
    "part": "code",
    "time": 45,
@@ -2558,7 +2558,7 @@
   {
    "id": "code-loops",
    "num": 15,
-   "title": "Loops: Doing Something Again and Again",
+   "title": "Loops",
    "sub": "Repeating instructions with for and while, counting and adding up, nesting loops, stopping early, and making one short program cover any size of corridor",
    "part": "code",
    "time": 50,
@@ -2622,7 +2622,7 @@
   {
    "id": "code-funcs",
    "num": 16,
-   "title": "Functions: Teaching Bit New Skills",
+   "title": "Functions",
    "sub": "Naming a group of instructions: defining and calling, parameters, return values, scope and the call stack, and why good programs are built from small named pieces",
    "part": "code",
    "time": 50,
@@ -2691,7 +2691,7 @@
   {
    "id": "code-lists",
    "num": 17,
-   "title": "Lists: Many Values Under One Name",
+   "title": "Lists",
    "sub": "Collections in code: indexes, adding and removing, going through every item, building new lists, why two names can share one list, and a robot driven by a list",
    "part": "code",
    "time": 50,
@@ -2760,7 +2760,7 @@
   {
    "id": "code-dicts",
    "num": 18,
-   "title": "Look-up Tables: Dictionaries and Objects",
+   "title": "Dictionaries",
    "sub": "Storing and finding data by name: dictionaries, counting, nested data, JSON and sets, and choosing the right collection",
    "part": "code",
    "time": 50,
@@ -2834,7 +2834,7 @@
   {
    "id": "code-debug",
    "num": 19,
-   "title": "When Things Go Wrong: Errors and Debugging",
+   "title": "Errors and Debugging",
    "sub": "The three kinds of problem, reading error messages, the off-by-one error, a method for finding bugs, and tests that catch them for you",
    "part": "code",
    "time": 50,
@@ -2897,7 +2897,7 @@
   {
    "id": "code-objects",
    "num": 20,
-   "title": "Blueprints: Objects and Classes",
+   "title": "Objects and Classes",
    "sub": "Keeping data and actions together: classes and objects, attributes, methods, self and this, and when a class is better than a dictionary",
    "part": "code",
    "time": 50,
@@ -3282,7 +3282,7 @@
   {
    "id": "dns",
    "num": 24,
-   "title": "DNS: Names, Records & Resolvers",
+   "title": "DNS",
    "sub": "Resolve names with dig, nslookup, host and the macOS resolver, read every record type, and spot DNS problems fast",
    "part": "net",
    "time": 60,
@@ -4004,7 +4004,7 @@
   {
    "id": "vpn",
    "num": 29,
-   "title": "VPNs and Tunnels: WireGuard, IPsec and OpenVPN",
+   "title": "VPNs and Tunnels",
    "sub": "What a VPN protects and what it does not, how a tunnel wraps and sizes packets, and how to build, read and check a WireGuard tunnel from your Mac",
    "part": "net",
    "time": 80,
@@ -4259,7 +4259,7 @@
   {
    "id": "py-start",
    "num": 31,
-   "title": "Python Start: Interpreter, Environments & PyCharm",
+   "title": "Getting Started with Python",
    "sub": "Install, run, isolate and debug your first Python programs in Terminal and PyCharm",
    "part": "py",
    "time": 50,
@@ -4388,7 +4388,7 @@
   {
    "id": "py-basics",
    "num": 32,
-   "title": "Python Basics: Numbers, Text & Operators",
+   "title": "Python Basics",
    "sub": "Values, types, strings, bytes and the operators that connect them, with a reference card for every built-in and string method",
    "part": "py",
    "time": 70,
@@ -4837,7 +4837,7 @@
   {
    "id": "py-flow",
    "num": 33,
-   "title": "Python Flow: Decisions, Loops & Functions",
+   "title": "Python Control Flow",
    "sub": "Make programs choose, repeat and reuse code, and package it as a command-line script",
    "part": "py",
    "time": 70,
@@ -5049,7 +5049,7 @@
   {
    "id": "py-data",
    "num": 34,
-   "title": "Python Data Structures: Lists, Dicts, Sets & Collections",
+   "title": "Python Data Structures",
    "sub": "Store, group, count and sort data with the right container, then summarize a web log in a few lines",
    "part": "py",
    "time": 75,
@@ -5483,7 +5483,7 @@
   {
    "id": "py-files",
    "num": 35,
-   "title": "Python Files, Text & Regular Expressions",
+   "title": "Files and Regular Expressions",
    "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
    "part": "py",
    "time": 75,
@@ -5997,7 +5997,7 @@
   {
    "id": "py-modules",
    "num": 37,
-   "title": "Modules, Packages & Command-Line Tools",
+   "title": "Modules and Packages",
    "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
    "part": "py",
    "time": 65,
@@ -6127,7 +6127,7 @@
   {
    "id": "py-oop",
    "num": 38,
-   "title": "Classes, Objects & Idiomatic Python",
+   "title": "Classes and Idiomatic Python",
    "sub": "Model hosts, ports and networks as types, then use dunder methods, dataclasses, generators, decorators and context managers",
    "part": "py",
    "time": 70,
@@ -6648,7 +6648,7 @@
   {
    "id": "web-intro",
    "num": 40,
-   "title": "How the Web Works: Browsers, Servers and Your First Page",
+   "title": "How the Web Works",
    "sub": "What a browser and a web server do on every page load, how URLs and origins work, and a first site you write, serve and inspect on your Mac",
    "part": "web",
    "time": 60,
@@ -6759,7 +6759,7 @@
   {
    "id": "html",
    "num": 41,
-   "title": "HTML: Structure, Semantics and Forms",
+   "title": "HTML",
    "sub": "Write documents that browsers, screen readers and servers all understand: the skeleton, the parse tree, semantic elements, links, images, tables and forms that send data",
    "part": "web",
    "time": 80,
@@ -6904,7 +6904,7 @@
   {
    "id": "css",
    "num": 42,
-   "title": "CSS: Selectors, the Cascade, the Box Model and Layout",
+   "title": "CSS",
    "sub": "Attach styles, target exactly the elements you mean, predict which rule wins, size boxes, and lay out a responsive dashboard with a dark theme",
    "part": "web",
    "time": 130,
@@ -7532,7 +7532,7 @@
   {
    "id": "js-deeper",
    "num": 44,
-   "title": "JavaScript in Depth: Functions, Objects, Modules and Async",
+   "title": "JavaScript in Depth",
    "sub": "Closures, this, prototypes and classes, iterators, errors, modules, the event loop, promises, fetch and regular expressions",
    "part": "web",
    "time": 150,
@@ -7868,7 +7868,7 @@
   {
    "id": "devtools",
    "num": 45,
-   "title": "Browser DevTools and the Console",
+   "title": "Browser DevTools",
    "sub": "Open the developer tools in Safari and Chrome, drive any page from the Console, read the Network waterfall, inspect storage, and debug JavaScript with breakpoints instead of guesses",
    "part": "web",
    "time": 120,
@@ -8066,7 +8066,7 @@
   {
    "id": "dom",
    "num": 46,
-   "title": "The DOM: Selecting, Changing and Listening",
+   "title": "The DOM",
    "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
    "part": "web",
    "time": 130,
@@ -8441,7 +8441,7 @@
   {
    "id": "xml",
    "num": 48,
-   "title": "XML and Friends: Parsing, XPath, SVG, RSS and plists",
+   "title": "XML and Friends",
    "sub": "Read, query, build, validate and transform XML in the browser and in Terminal, and know when XML is the right format",
    "part": "web",
    "time": 110,
@@ -8610,7 +8610,7 @@
   {
    "id": "node",
    "num": 49,
-   "title": "Node.js: JavaScript on the Server",
+   "title": "Node.js",
    "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files and processes, a web server from scratch, npm, Express and tests",
    "part": "web",
    "time": 130,
@@ -8993,7 +8993,7 @@
   {
    "id": "apis",
    "num": 50,
-   "title": "APIs: Calling, Designing and Securing Web APIs",
+   "title": "Web APIs",
    "sub": "Call REST APIs from curl, JavaScript and Python, read every status and header, authenticate safely, page, retry and rate-limit, and verify webhooks",
    "part": "web",
    "time": 120,
@@ -9056,7 +9056,7 @@
   {
    "id": "servers",
    "num": 51,
-   "title": "Server Basics: Services, Logs and Reverse Proxies",
+   "title": "Server Basics",
    "sub": "Run servers on your Mac, look inside the request loop, keep services alive with launchd and systemd, read logs, and route requests with nginx",
    "part": "srv",
    "time": 110,
@@ -9156,7 +9156,7 @@
   {
    "id": "cloud",
    "num": 52,
-   "title": "Cloud Computing: Compute, Storage, Networks and IAM",
+   "title": "Cloud Computing",
    "sub": "Choose between VMs, containers and functions, plan a VPC, lock down access with IAM, describe it all as code and keep the bill under control",
    "part": "srv",
    "time": 130,
@@ -9236,7 +9236,7 @@
   {
    "id": "crypto",
    "num": 53,
-   "title": "Cryptography Foundations: Plaintext, Ciphertext, Keys and Entropy",
+   "title": "Cryptography Foundations",
    "sub": "What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable \"random\" numbers break everything, and what cryptography costs",
    "part": "sec",
    "section": "Cryptography",
@@ -9291,7 +9291,7 @@
   {
    "id": "crypto-classical",
    "num": 54,
-   "title": "Classical Ciphers: Substitution, Transposition and XOR",
+   "title": "Classical Ciphers",
    "sub": "Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication",
    "part": "sec",
    "section": "Cryptography",
@@ -9349,7 +9349,7 @@
   {
    "id": "crypto-hashing",
    "num": 55,
-   "title": "Hashing, MACs and Password Storage",
+   "title": "Hashing and MACs",
    "sub": "What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder",
    "part": "sec",
    "section": "Cryptography",
@@ -9400,7 +9400,7 @@
   {
    "id": "crypto-symmetric",
    "num": 56,
-   "title": "Symmetric Encryption: Block Ciphers, Stream Ciphers and AES",
+   "title": "Symmetric Encryption",
    "sub": "DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs",
    "part": "sec",
    "section": "Encryption",
@@ -9459,7 +9459,7 @@
   {
    "id": "crypto-asymmetric",
    "num": 57,
-   "title": "Asymmetric Cryptography: RSA, Diffie-Hellman and Elliptic Curves",
+   "title": "Asymmetric Cryptography",
    "sub": "Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves, hybrid encryption and the post-quantum algorithms that replace them",
    "part": "sec",
    "section": "Encryption",
@@ -9520,7 +9520,7 @@
   {
    "id": "crypto-signatures",
    "num": 58,
-   "title": "Digital Signatures: Integrity, Authenticity and Non-repudiation",
+   "title": "Digital Signatures",
    "sub": "What a signature proves and does not prove, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks private keys, signatures on a Mac, and the pitfalls of trusting the wrong key",
    "part": "sec",
    "section": "Trust and PKI",
@@ -9667,7 +9667,7 @@
   {
    "id": "blockchain",
    "num": 60,
-   "title": "Blockchain: Hash Chains, Proof of Work, Wallets and Signed Transactions",
+   "title": "Blockchain",
    "sub": "Build a hash chain, a Merkle tree and a miner; see how keys, addresses and signed transactions work; and learn how blockchains fail and when they are the right tool",
    "part": "sec",
    "section": "Blockchain",
@@ -9736,7 +9736,7 @@
   {
    "id": "netsec",
    "num": 61,
-   "title": "Network Security Fundamentals: Firewalls, Segmentation, IDS/IPS and Zero Trust",
+   "title": "Network Security Fundamentals",
    "sub": "Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes",
    "part": "sec",
    "section": "Network Security",
@@ -9852,7 +9852,7 @@
   {
    "id": "ipsec",
    "num": 63,
-   "title": "IPsec in Depth: ESP, Security Associations and IKEv2",
+   "title": "IPsec in Depth",
    "sub": "Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, strongSwan configuration and troubleshooting",
    "part": "sec",
    "section": "Network Security",
@@ -10142,7 +10142,7 @@
   {
    "id": "hack-enum",
    "num": 67,
-   "title": "Active Reconnaissance and Enumeration",
+   "title": "Active Reconnaissance",
    "sub": "Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender's logs",
    "part": "hack",
    "time": 100,
@@ -10485,7 +10485,7 @@
   {
    "id": "hack-priv",
    "num": 73,
-   "title": "Privilege Escalation and Post-Exploitation",
+   "title": "Privilege Escalation",
    "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope",
    "part": "hack",
    "time": 100,
@@ -10592,7 +10592,7 @@
   {
    "id": "hack-blue",
    "num": 75,
-   "title": "Defence, Reporting and a Capstone",
+   "title": "Defence and Reporting",
    "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
    "part": "hack",
    "time": 150,
@@ -10639,7 +10639,7 @@
   {
    "id": "wireshark",
    "num": 76,
-   "title": "Wireshark: Packet Analysis for Security",
+   "title": "Wireshark Packet Analysis",
    "sub": "Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector",
    "part": "proj",
    "time": 170,
@@ -10745,7 +10745,7 @@
   {
    "id": "nmap",
    "num": 77,
-   "title": "Nmap: Scanning Your Network Like an Auditor",
+   "title": "Scanning with Nmap",
    "sub": "How scans work and what each reply means, host discovery, service and OS detection, NSE scripts, saving and comparing results, and how a scan looks to the defender",
    "part": "proj",
    "time": 100,
@@ -11074,7 +11074,7 @@
   {
    "id": "web-capstone",
    "num": 80,
-   "title": "Capstone: a LAN Dashboard, Front to Back",
+   "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
    "time": 180,

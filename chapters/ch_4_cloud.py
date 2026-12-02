@@ -458,7 +458,7 @@ terms = [
     ('infrastructure as code', 'describing cloud resources in versioned files that a tool such as Terraform applies'),
 ]
 
-CHAPTER = chapter('cloud', 'Cloud Computing: Compute, Storage, Networks and IAM',
+CHAPTER = chapter('cloud', 'Cloud Computing',
                   'Choose between VMs, containers and functions, plan a VPC, lock down access with IAM, describe it all as code and keep the bill under control',
                   'apis', 130,
                   ['Explain IaaS, PaaS, SaaS and functions, and where the shared-responsibility line falls for each',

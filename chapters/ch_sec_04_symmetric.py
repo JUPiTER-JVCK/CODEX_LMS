@@ -496,7 +496,7 @@ terms = [
     ('Sweet32', 'an attack that exploits the 64-bit blocks of 3DES and Blowfish after about 32 GB under one key'),
 ]
 
-CHAPTER = chapter('crypto-symmetric', 'Symmetric Encryption: Block Ciphers, Stream Ciphers and AES',
+CHAPTER = chapter('crypto-symmetric', 'Symmetric Encryption',
                   'DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs',
                   'crypto-hashing', 120,
                   ['Compare DES, 3DES, AES and ChaCha20 by key size, block size and status, and say which to use',

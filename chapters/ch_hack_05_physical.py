@@ -6,7 +6,7 @@ from lib import *
 # No payload or boot-bypass code is given; every exercise classifies or reads given, inert data.
 
 blocks = [
-    P('''[Active Reconnaissance and Enumeration](#hack-enum) assumed you could only reach a target over a network: a port, a banner, a login prompt. That is one whole half of "how do you get access", and the next four chapters stay inside it. This chapter is the other half: what happens when the
+    P('''[Active Reconnaissance](#hack-enum) assumed you could only reach a target over a network: a port, a banner, a login prompt. That is one whole half of "how do you get access", and the next four chapters stay inside it. This chapter is the other half: what happens when the
     question is not *which port is open* but *can I touch the machine, or something plugged into it*. Physical and local access routinely beats every network control a target has, because most of those controls were never designed to stop someone standing in front of the device.'''),
     WIDGET('hkhero', ch='physical'),
     CALLOUT('deep', 'A different kind of lens: the hardware is the trust boundary',

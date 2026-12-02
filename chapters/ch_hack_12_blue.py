@@ -202,7 +202,7 @@ terms = [
     ('capstone', 'a final project that applies a course\'s skills together, rather than one at a time'),
 ]
 
-CHAPTER = chapter('hack-blue', 'Defence, Reporting and a Capstone',
+CHAPTER = chapter('hack-blue', 'Defence and Reporting',
                   'A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end',
                   'hack-modern', 150,
                   ['Map a detection you built in this course to the ATT&CK technique it watches for, and say what data source it needs',

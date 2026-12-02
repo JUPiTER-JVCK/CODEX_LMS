@@ -81,7 +81,7 @@ def main():
     t = Term()
     try:
         check(t.wait('CONTENTS'), 'starts up and draws the sidebar')
-        check('Welcome: How This Book Works' in t.text(), 'first chapter is showing')
+        check('Welcome' in t.text() and 'The loop, the page legend' in t.text(), 'first chapter is showing')
         check(t.wait('Search'), 'top bar has the search button')
         raw = t.raw.decode('utf8', 'replace')
         check('\x1b[?1049h' in raw, 'enters the alternate screen')

@@ -303,7 +303,7 @@ terms = [
     ('camelCase', 'naming style with each new word capitalised; the JavaScript habit'),
 ]
 
-CHAPTER = chapter('code-vars', 'Boxes with Labels: Variables and Values',
+CHAPTER = chapter('code-vars', 'Variables and Values',
                   'Giving a program a memory: variables, the kinds of value, arithmetic, joining text and choosing good names',
                   'code-hello', 45,
                   ['Store a value in a named box and change it later',

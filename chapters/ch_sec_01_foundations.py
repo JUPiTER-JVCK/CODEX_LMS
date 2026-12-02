@@ -470,7 +470,7 @@ terms = [
     ('tokenization', 'replacing a sensitive value with a random token and keeping the mapping in a protected vault'),
 ]
 
-CHAPTER = chapter('crypto', 'Cryptography Foundations: Plaintext, Ciphertext, Keys and Entropy',
+CHAPTER = chapter('crypto', 'Cryptography Foundations',
                   'What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable "random" numbers break everything, and what cryptography costs',
                   'cloud', 110,
                   ['Say which security goal a tool serves, and tell encoding, hashing, MACs, encryption, signatures and key derivation apart',

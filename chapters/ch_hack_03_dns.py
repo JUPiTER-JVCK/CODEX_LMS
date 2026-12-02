@@ -17,7 +17,7 @@ mx1.lab.test.        300  IN A     192.0.2.20
 '''
 
 blocks = [
-    P('''[DNS: Names, Records and Resolvers](#dns) showed how a name becomes an address. This chapter asks what else a name server tells a stranger, how its answers can be forged or abused, and how a defender uses the same protocol to catch an intruder. DNS deserves a chapter of its own
+    P('''[DNS](#dns) showed how a name becomes an address. This chapter asks what else a name server tells a stranger, how its answers can be forged or abused, and how a defender uses the same protocol to catch an intruder. DNS deserves a chapter of its own
     because nearly every attack touches it: reconnaissance reads it, phishing impersonates through it, malware calls home over it and a stolen name is a stolen identity.'''),
     WIDGET('hkhero', ch='dns'),
     CALLOUT('deep', 'Protocol lens: the one service every network allows out',
@@ -406,7 +406,7 @@ awk '{print length($4), $4}' sec/dns.txt | sort -rn | head -1''',
             H3('5. Detect'),
             P('''Run the tunnel detector on a day of your own resolver log, or on `sec/dns.txt`. Record the false positives and adjust the thresholds until it flags only what you can explain.''')),
     H2('Glossary and next steps', 'next'),
-    P('''Next: [Active Reconnaissance and Enumeration](#hack-enum) stops being passive: it connects to the services you have discovered and asks each one what it is. For how spoofed DNS answers are really delivered, jump ahead to [Spoofing and Man-in-the-Middle](#hack-spoof).'''),
+    P('''Next: [Active Reconnaissance](#hack-enum) stops being passive: it connects to the services you have discovered and asks each one what it is. For how spoofed DNS answers are really delivered, jump ahead to [Spoofing and Man-in-the-Middle](#hack-spoof).'''),
 ]
 
 terms = [

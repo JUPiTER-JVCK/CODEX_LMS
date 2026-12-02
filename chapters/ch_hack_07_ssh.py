@@ -11,7 +11,7 @@ blocks = [
             'Almost every weakness in this chapter is one of those two questions being skipped, cached carelessly, or answered by a check that trusts the network more than it should.'),
 
     H2('What a scan of port 22 already tells you', 'recon'),
-    P('''[Active Reconnaissance and Enumeration](#hack-enum) covered reading the version banner and treating it as a hypothesis, not a fact. SSH offers one further question before any authentication happens: which **algorithms** does the server offer for key exchange,
+    P('''[Active Reconnaissance](#hack-enum) covered reading the version banner and treating it as a hypothesis, not a fact. SSH offers one further question before any authentication happens: which **algorithms** does the server offer for key exchange,
     host key type, ciphers and MAC? Servers that still offer old ones (`diffie-hellman-group1-sha1`, `arcfour`, 1024-bit Diffie-Hellman groups) are usually also behind on patches generally, so the algorithm list is a quick, non-intrusive signal.'''),
     TERM('''
         $ ssh -Q kex

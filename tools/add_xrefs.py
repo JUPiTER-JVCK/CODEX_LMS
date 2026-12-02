@@ -42,15 +42,15 @@ XREFS = [
      'If you did the [Learn to Code](#code-hello) part you have already written Python: variables, decisions, loops, functions, lists, dictionaries and a class. This part starts with the interpreter and your tools and goes much deeper into each of those. '
      'If you skipped that part and the next chapters move quickly, its first few chapters are an easy way in.'),
     ('py-basics', 'Every program is values and operations on values.', 'tip', 'The gentle version',
-     'The ideas in this chapter (boxes with labels, the kinds of value, joining text) are introduced slowly, with pictures, in [Boxes with Labels](#code-vars). Read that first if the types and operators feel like too much at once.'),
+     'The ideas in this chapter (boxes with labels, the kinds of value, joining text) are introduced slowly, with pictures, in [Variables and Values](#code-vars). Read that first if the types and operators feel like too much at once.'),
     ('py-flow', 'A program that runs every line once, top to bottom, is just a calculator.', 'tip', 'The gentle version',
      'Decisions, loops and functions are each taught from scratch, with a stepper that shows the program running, in [Decisions](#code-decide), [Loops](#code-loops) and [Functions](#code-funcs). They cover the same ground at a slower pace.'),
     ('py-data', 'Programs are mostly data moving between containers', 'tip', 'The gentle version',
      '[Lists](#code-lists) and [Dictionaries](#code-dicts) show the same containers as pictures, including why two names can point at one list, which is the root of many aliasing bugs. Start there if the choices below feel abstract.'),
     ('py-errors', 'Every program you have written so far assumed that the input is well formed', 'tip', 'The gentle version',
-     '[When Things Go Wrong](#code-debug) is the beginner’s version of this chapter: the three kinds of problem, how to read an error message, the off-by-one error and a method for finding bugs. Read it first if tracebacks still look like noise.'),
+     '[Errors and Debugging](#code-debug) is the beginner’s version of this chapter: the three kinds of problem, how to read an error message, the off-by-one error and a method for finding bugs. Read it first if tracebacks still look like noise.'),
     ('py-oop', 'So far your programs have been functions acting on lists and dicts.', 'tip', 'The gentle version',
-     '[Blueprints: Objects and Classes](#code-objects) explains classes, `self`, methods and many objects from one blueprint, with pictures, in Python and JavaScript. Start there if this chapter moves too fast.'),
+     '[Objects and Classes](#code-objects) explains classes, `self`, methods and many objects from one blueprint, with pictures, in Python and JavaScript. Start there if this chapter moves too fast.'),
     ('js-basics', 'JavaScript is the one language every browser runs', 'tip', 'If JavaScript is your first language',
      '[Learn to Code](#code-hello) teaches the same ideas (variables, decisions, loops, functions, arrays, objects and classes) in JavaScript and Python side by side, with a stepper and a robot, before you meet the details here.'),
 ]

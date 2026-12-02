@@ -285,7 +285,7 @@ blocks = [
     H2('Where this goes next', 'next'),
     P('''You can now write a program that remembers, decides, repeats and has its own named skills. What it still cannot do is deal with **many** things at once. Bit's route, a list of parcels, the
     devices on a network. That is the [next chapter](#code-lists). Functions already appeared in the shell ([Shell Scripting](#scripting) uses `name() { ... }`) and get a much fuller treatment in
-    [Python Flow](#py-flow) (default arguments, `*args`, keyword arguments) and in [JavaScript in Depth](#js-deeper) (arrow functions, closures, `async`).'''),
+    [Python Control Flow](#py-flow) (default arguments, `*args`, keyword arguments) and in [JavaScript in Depth](#js-deeper) (arrow functions, closures, `async`).'''),
 ]
 
 terms = [
@@ -302,7 +302,7 @@ terms = [
     ('abstraction', 'using something by what it does, without needing to know how it works inside'),
 ]
 
-CHAPTER = chapter('code-funcs', 'Functions: Teaching Bit New Skills',
+CHAPTER = chapter('code-funcs', 'Functions',
                   'Naming a group of instructions: defining and calling, parameters, return values, scope and the call stack, and why good programs are built from small named pieces',
                   'code-loops', 50,
                   ['Define a function and call it by name',

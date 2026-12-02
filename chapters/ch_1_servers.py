@@ -670,7 +670,7 @@ terms = [
     ('access log', 'one line per request: client, time, request line, status, size, referrer and user agent'),
 ]
 
-CHAPTER = chapter('servers', 'Server Basics: Services, Logs and Reverse Proxies',
+CHAPTER = chapter('servers', 'Server Basics',
                   'Run servers on your Mac, look inside the request loop, keep services alive with launchd and systemd, read logs, and route requests with nginx',
                   'node', 110,
                   ['Explain what makes a process a server and choose the right bind address for it',

@@ -504,7 +504,7 @@ terms = [
     ('open public ledger', 'a blockchain that anyone can read, and in which anyone can take part'),
 ]
 
-CHAPTER = chapter('blockchain', 'Blockchain: Hash Chains, Proof of Work, Wallets and Signed Transactions',
+CHAPTER = chapter('blockchain', 'Blockchain',
                   'Build a hash chain, a Merkle tree and a miner; see how keys, addresses and signed transactions work; and learn how blockchains fail and when they are the right tool',
                   'crypto-pki', 120,
                   ['Explain a blockchain as hash-linked blocks, a Merkle tree, a consensus rule and signed transactions',

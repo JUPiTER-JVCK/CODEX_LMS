@@ -61,7 +61,9 @@ test("the app starts on the first chapter and draws the bars, sidebar and chapte
   const s = screen();
   assert.match(s, /CODEX_LMS/);
   assert.match(s, /CONTENTS/);
-  assert.match(s, /Welcome: How This Book Works/);
+  assert.match(s, /CHAPTER 00 .* START HERE/);
+  assert.match(s, /│  Welcome +│/);
+  assert.match(s, /The loop, the page legend/);
   assert.match(s, /Search/);
   assert.match(s, /q quit/);
 });

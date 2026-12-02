@@ -292,7 +292,7 @@ terms = [
     ('playbook', 'a standard list of first steps for each kind of service'),
 ]
 
-CHAPTER = chapter('hack-enum', 'Active Reconnaissance and Enumeration',
+CHAPTER = chapter('hack-enum', 'Active Reconnaissance',
                   'Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender\'s logs',
                   'hack-dns', 100,
                   ['Turn scan results into a repeatable enumeration plan for each service',

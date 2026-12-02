@@ -261,7 +261,7 @@ terms = [
     ('stepper', 'a tool that runs a program one line at a time so you can watch what it does'),
 ]
 
-CHAPTER = chapter('code-hello', 'Meet Bit: Your First Programs',
+CHAPTER = chapter('code-hello', 'Meet Bit',
                   'What code is for, how to read it, and how to make a robot do exactly what you say, in Python and in JavaScript',
                   'system', 40,
                   ['Say what a program is and why a computer needs exact instructions',

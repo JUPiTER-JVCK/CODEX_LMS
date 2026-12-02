@@ -702,7 +702,7 @@ terms = [
     ('attack surface', 'everything on a system or network that an outsider can reach and try to abuse'),
 ]
 
-CHAPTER = chapter('nmap', 'Nmap: Scanning Your Network Like an Auditor',
+CHAPTER = chapter('nmap', 'Scanning with Nmap',
                   'How scans work and what each reply means, host discovery, service and OS detection, NSE scripts, saving and comparing results, and how a scan looks to the defender',
                   'wireshark', 100,
                   ['Set the scope and rules of engagement for a scan, and scan only what you own or are authorised to test',

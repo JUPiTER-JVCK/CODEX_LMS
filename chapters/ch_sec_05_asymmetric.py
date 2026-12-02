@@ -489,7 +489,7 @@ terms = [
     ('harvest now, decrypt later', 'recording encrypted traffic today to decrypt it once quantum computers exist'),
 ]
 
-CHAPTER = chapter('crypto-asymmetric', 'Asymmetric Cryptography: RSA, Diffie-Hellman and Elliptic Curves',
+CHAPTER = chapter('crypto-asymmetric', 'Asymmetric Cryptography',
                   'Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves, hybrid encryption and the post-quantum algorithms that replace them',
                   'crypto-symmetric', 120,
                   ['Explain public and private keys, and the three things they are used for: encrypting, signing and agreeing on a key',

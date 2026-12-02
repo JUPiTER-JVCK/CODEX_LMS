@@ -295,7 +295,7 @@ terms = [
     ('nested list', 'a list that contains other lists'),
 ]
 
-CHAPTER = chapter('code-lists', 'Lists: Many Values Under One Name',
+CHAPTER = chapter('code-lists', 'Lists',
                   'Collections in code: indexes, adding and removing, going through every item, building new lists, why two names can share one list, and a robot driven by a list',
                   'code-funcs', 50,
                   ['Make a list and read its items by position',

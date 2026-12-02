@@ -301,7 +301,7 @@ blocks = [
 
     H2('Where this goes next', 'next'),
     P('''Decisions let one program handle many situations, but Bit still has to be told to move every single square. Moving forty squares needs forty `move()` lines, unless the program can do something
-    **again and again**. That is the [next chapter](#code-loops). You have already met the same `if` in the shell ([Shell Scripting](#scripting) writes it as `if [[ ... ]]; then`), and it comes back in [Python Flow](#py-flow), which covers `match`
+    **again and again**. That is the [next chapter](#code-loops). You have already met the same `if` in the shell ([Shell Scripting](#scripting) writes it as `if [[ ... ]]; then`), and it comes back in [Python Control Flow](#py-flow), which covers `match`
     and conditional expressions on top of what you have just learned.'''),
 ]
 
@@ -317,7 +317,7 @@ terms = [
     ('sensor', 'a command that asks about the situation and answers true or false, such as front_is_clear()'),
 ]
 
-CHAPTER = chapter('code-decide', 'Decisions: if, else and True/False',
+CHAPTER = chapter('code-decide', 'Decisions',
                   'Making a program choose: comparisons, if, else, elif, and, or, not, and a robot that looks before it steps',
                   'code-vars', 45,
                   ['Ask yes/no questions with comparisons and read the True/False answer',

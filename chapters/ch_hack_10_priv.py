@@ -14,7 +14,7 @@ blocks = [
     **Vertical** escalation moves to a more privileged account, almost always root or, on Windows, `SYSTEM` or an administrator. This chapter is mostly about the second kind.'''),
 
     H2('Enumerate before you escalate', 'enum'),
-    P('''[Active Reconnaissance and Enumeration](#hack-enum) applied to a network; the same discipline applies to a single machine once you have a shell on it, low-privileged or not. Nearly every real privilege-escalation path is found by **patiently reading configuration that is already readable**,
+    P('''[Active Reconnaissance](#hack-enum) applied to a network; the same discipline applies to a single machine once you have a shell on it, low-privileged or not. Nearly every real privilege-escalation path is found by **patiently reading configuration that is already readable**,
     not by writing an exploit. The checklist below is read-only: every command just reports what is already true.'''),
     TABLE(['Check', 'Command', 'What you are looking for'], [
         ['What can I already run as someone else?', '`sudo -l`', 'any rule, especially `NOPASSWD`, naming a program that can read/write arbitrary files or spawn a shell'],
@@ -82,7 +82,7 @@ blocks = [
        '''),
 
     H2('PATH: trusting a name instead of a place', 'path'),
-    P('''[How Computers Work](#computers) and [Modules, Packages & Command-Line Tools](#py-modules) already covered `PATH`: when you type a bare command name, the shell searches each directory listed in `PATH`, in order, and runs the **first** match. That is convenient and, when a privileged process does
+    P('''[How Computers Work](#computers) and [Modules and Packages](#py-modules) already covered `PATH`: when you type a bare command name, the shell searches each directory listed in `PATH`, in order, and runs the **first** match. That is convenient and, when a privileged process does
     the same search, dangerous: if a root cron job or a SUID program calls `tar`, `python3` or any other command **by name, without a full path**, and if any directory earlier in that process\'s `PATH` is writable by a lower-privileged user, that user can drop their own program with the same name there
     and have it run as root the next time the job fires.'''),
     EX('hack-priv-ex-path', 'Is this PATH exploitable?', 'py',
@@ -205,7 +205,7 @@ terms = [
     ('baseline', 'a saved, known-good snapshot of a configuration, used to spot what has changed'),
 ]
 
-CHAPTER = chapter('hack-priv', 'Privilege Escalation and Post-Exploitation',
+CHAPTER = chapter('hack-priv', 'Privilege Escalation',
                   'A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope',
                   'hack-web', 100,
                   ['Tell horizontal and vertical privilege escalation apart and place a finding correctly',
