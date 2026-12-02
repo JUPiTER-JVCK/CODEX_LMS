@@ -7,11 +7,12 @@ hardening, log triage and incident response). It is one
 self-contained web page with runnable Python and JavaScript, a simulated terminal, interactive labs, exercises
 with automatic checks, quizzes and projects.
 
-- 86 chapters in 12 parts, 887 command cards, 397 exercises
+- 87 chapters in 12 parts, 887 command cards, 406 exercises
 - An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below); each opens with a picture of its central idea and carries 42 interactive models (kill chain, scope checker, ARP poisoning, attack-path graphs, a detection scatter plot built from the lab's own log and more)
 - A **Security** part of eleven chapters (cryptography, encryption, trust and PKI, blockchain, network security), with twenty interactive labs, seven step-through message sequences and a dozen diagrams placed inside the sections that teach them (see *The Security part* below)
 - A **Learn to Code** part right after the shell, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
 - A Cookies, Tracking and Privacy chapter in the Web part (what a cookie is, `Set-Cookie` attributes, sessions and their attacks, third-party cookies, fingerprinting, profiles and prediction, browser defences, cookie forensics), with nine interactive labs whose rules are checked against a real Chromium
+- An HTTP Client Workbench chapter in the Projects part (after Nmap): the three modes of an HTTP client (send and read requests, map a site from `robots.txt` and sitemaps, look up a name or an address), the rules that keep it safe to point at anything, and the real work each is for, with five interactive labs (see below)
 - A VPNs and Tunnels chapter in the Networking part (WireGuard, IPsec/IKEv2, OpenVPN, MTU, leaks) and an Nmap chapter in the Projects part (scan types, host discovery, version and OS detection, NSE, ndiff, the defender's view), each with interactive diagrams
 - A Cisco IOS cheat sheet in the Reference part: modes, help keys, output filters, 69 IOS command cards with examples, and a DHCP & DNS lab infographic
 - Python runs in the browser (Pyodide); JavaScript runs in a sandbox with a built-in practice REST API
@@ -139,6 +140,22 @@ The Cookies, Tracking and Privacy chapter (Web development, after the DOM; point
 | The tracker's-eye view | Third-party cookies | one tracker on three sites under third-party cookies allowed, blocked (Safari) and partitioned (Firefox), with a hashed-email shortcut |
 | Does deleting cookies end tracking? | Tracking without cookies | six tracking methods against six things you can do, with the reason for each of 36 cells |
 | One browser in a crowd | the same section | a made-up population of 100,000 browsers narrowed by device, browser, screen, time zone, language, fonts and graphics; plus the details your own browser gives away |
+
+## The HTTP Client Workbench
+
+A chapter in the Projects part, between Nmap and Defending Your Mac and Servers (`chapters/ch_http_client.py`, file `43p-2a-httpclient.gm`, id `httpclient`). It uses the HTTP client pane of the iTERMiNAL terminal app as its tool, and teaches the ideas so that they carry to `curl`, Postman, Insomnia, DevTools, `dig` and `openssl`: each feature is set beside the command that does the same job, and the labs are models of the client's rules that run in the page. The facts about the app come from its HTTP client brief (iTERMiNAL commit `32aa510`); where the app and the chapter disagree, the app is right.
+
+It covers, in order: what a client is for and who asks which question; the rules the client keeps (nothing happens by itself; plain `http://` only to this Mac; no way to ignore a certificate error; what is written to history); **Request** (methods, headers, body, timeouts and size limits, errors, cURL in both directions, History); **collections** of `.http` files with environments, request chaining and secrets that can only go to their own hosts; the **Connection** tab (timing phases, the certificate chain, security headers read as notes); **Extract** (lists, CSS, XPath, JSONPath and regex queries, safe export, downloads, previews, a polite crawl, and Ask with the lid off); **Explore** (robots.txt and sitemaps, the map, the commands, why `robots.txt` is a request and not a lock); **Lookup** (address kinds, DNS record types, which IP-intelligence provider is told what, Check Certificate); three workflows (a slow API, a pre-launch review, a link you do not trust); a settings, keys and limits reference; nine exercises, a checkpoint and a project.
+
+| Lab | Where you find it | What it shows |
+|---|---|---|
+| Would the client send that? | The rules the client keeps | one address judged two ways: typed in the address field, and as a link in a fetched page that a download, preview or crawl is asked to follow. `127.1`, `0x7f000001`, `[::ffff:7f00:1]` and `localhost.` are decoded first; the cloud metadata address and the stated DNS-rebinding gap are presets |
+| Resolve a .http request | Collections, environments and secrets | seven cases: where each `{{variable}}` comes from (an earlier response, the environment, the file, a built-in), a typo or an unsaved secret that stops the request, a secret that cannot go to another host, `{{$processEnv}}` refused |
+| Security header notes | The Connection tab | paste a response's headers: HSTS, CSP, framing, nosniff, referrer, cross-origin policies and each cookie's flags (never its value) read as notes, not a grade |
+| Map a site from what it publishes | Explore | a made-up shop with an editable `robots.txt` and three sitemaps; a command line (`open`, `ls -l`, `cd`, `tree`, `find`, `get`, `refresh`, `info`) with the S, A, D and L source flags; and a table of who may fetch what by RFC 9309 (the longest rule wins, Allow wins a tie, `*` and `$`) |
+| Who learns what? | Lookup | five IP-intelligence providers against a public and a private address: what you get, and whether the address leaves your Mac |
+
+The rules the labs apply are in `src/ws-9-httpclient-engine.js` (`window.__hc`). `test/httpclientviz.py` checks them against independent work: address kinds against Python's `ipaddress`, the decoding of `127.1` and `0x7f000001` against `socket.inet_aton`, 400 random `robots.txt` files against a second implementation of RFC 9309, and each lab by clicks and typing, in both themes and at phone width. A `.http` file contains `{{double braces}}` that the page would otherwise take for placeholders to fill in, so `FILE(name, code, literal=True)` (and `attrs.literal` in the engine) keeps them as they are, including in the Copy button.
 
 ## The Security part
 
@@ -299,6 +316,9 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `chapters/ch_8_vpn.py`, `chapters/ch_8_nmap.py` | the VPNs and Tunnels chapter (`18a-vpn.gm`, Networking) and the Nmap chapter (`43p-2-nmap.gm`, Projects) |
 | `src/ws-9-vpn.js`, `src/ws-9-nmap.js`, `src/ws-9-seq.js`, `src/vpn.add.css`, `src/nmap.add.css`, `src/seq.add.css` | their diagrams and labs; `ws-9-seq.js` is the shared step-through sequence diagram |
 | `chapters/ch_9_cookies.py` | the Cookies, Tracking and Privacy chapter (`35a-cookies.gm`, Web development) |
+| `chapters/ch_http_client.py` | the HTTP Client Workbench chapter (`43p-2a-httpclient.gm`, Projects) |
+| `src/ws-9-httpclient-engine.js`, `src/ws-9-httpclient.js`, `src/httpclient.add.css` | its rules (address kinds, `.http` variables, security-header notes, robots.txt, the site explorer), the five labs, and their styles |
+| `test/httpclientviz.py` | the rules against independent calculations, and every lab driven by clicks, in both themes and at phone width |
 | `src/ws-9-cookies-engine.js`, `src/ws-9-cookies.js`, `src/ws-9-cookies-track.js`, `src/cookies.add.css` | its rules engine (cookie parsing, which requests carry a cookie) and the nine labs |
 | `chapters/ch_hack_*.py` | the twelve-chapter Ethical Hacking course (`43h-01..12-*.gm`, part `hack`) |
 | `tools/add_hack_lab.py` | adds the course's made-up lab files under `~/lab/sec/` and its practice-terminal missions to `data/book.json` (idempotent; also removes anything an earlier version wrote that the course no longer carries) |
@@ -315,7 +335,7 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `packages/labs/` | the DOM views for those labs; `npm run labs` bundles them into `src/ws-labs.js` |
 | `tools/chapters.py`, `tools/build.py` | build chapter JSON, then assemble the single-file page |
 | `tools/add_labs.py` | places each lab block inside its chapter in `data/book.json` (idempotent) |
-| `tools/add_xrefs.py` | places the "Cookies in depth" pointers in the HTTP and DevTools chapters of `data/book.json` (idempotent; the Defending pointer is in its source) |
+| `tools/add_xrefs.py` | places the "Cookies in depth" and "HTTP Client Workbench" pointers in the HTTP, DNS and DevTools chapters of `data/book.json` (idempotent; the Defending and APIs pointers are in their sources) |
 | `tools/add_figures.py` | places the reference figures (ASCII diagrams with a lead-in) inside their chapters, the same way |
 | `tools/lint_ascii.py`, `tools/fix_ascii.py` | find, and safely re-align, drifting box diagrams |
 | `test/blocks.py`, `test/labs.py`, `test/ascii.py`, `test/theme.py` | browser tests: runnable blocks and exercises, every lab, diagram rendering, theme switch |
@@ -361,13 +381,14 @@ and Node 20.19+ for the labs.
     python3 tools/build.py         # -> dist/index.html, dist/toc.json (and pub.html for the Claude artifact host)
     (cd dist && python3 -m http.server 8765 &)
     python3 test/blocks.py servers apis crypto crypto-classical crypto-hashing crypto-symmetric crypto-asymmetric crypto-signatures crypto-pki blockchain \
-        netsec tls ipsec cloud wireshark defend vpn nmap cookies \
+        netsec tls ipsec cloud wireshark defend vpn nmap cookies httpclient \
         hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue
     python3 test/labs.py           # every lab: placement, interaction, no console errors
     python3 test/hacklab.py        # the Ethical Hacking course's lab files and practice-terminal missions
     python3 test/hackviz.py        # the Ethical Hacking course's pictures and models
     python3 test/netviz.py         # the VPN and nmap diagrams
     python3 test/cookieviz.py      # the cookie labs
+    python3 test/httpclientviz.py  # the HTTP Client Workbench labs, and the rules behind them
     python3 test/cryptoviz.py      # the Security part's cryptography, PKI, blockchain and network-security labs
     python3 test/ascii.py          # diagrams and command output on a monospace grid (--hinting mimics a Linux CI renderer)
     python3 test/theme.py          # System / Light / Dark button, persistence, live OS changes

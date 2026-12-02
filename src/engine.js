@@ -183,7 +183,7 @@
 
   /* ---------- code blocks ---------- */
   var uid = 0;
-  function copyBtn(raw) { return '<button class="cp" data-copy="' + esc(raw) + '" aria-label="Copy to clipboard">Copy</button>'; }
+  function copyBtn(raw, lit) { return '<button class="cp" data-copy="' + esc(raw) + '"' + (lit ? ' data-literal="1"' : '') + ' aria-label="Copy to clipboard">Copy</button>'; }
   function parseTerm(code) {
     var items = [], cur = null;
     code.split('\n').forEach(function (l) {
@@ -219,7 +219,8 @@
     if (lang === 'out' || lang === 'ascii') return '<div class="cb ' + (lang === 'ascii' ? 'ascii' : '') + '"><pre>' + hlGeneric(lang, b.code) + '</pre></div>';
     var raw = b.code;
     var outBlk = b.out !== undefined && b.out !== '' && lang !== 'run' ? '<div class="o" style="padding:0 14px 10px">' + esc(b.out) + '</div>' : '';
-    return '<div class="cb' + (lang === 'file' ? ' file' : '') + '"><div class="bar"><span>' + esc(label) + '</span><span class="sp"></span>' + tools + copyBtn(raw) + '</div><pre>' + hlGeneric(lang, b.code) + '</pre>' + outBlk + '</div>';
+    // literal: the text has {{double braces}} that are part of it (a .http file), not placeholders to fill in
+    return '<div class="cb' + (lang === 'file' ? ' file' : '') + '"><div class="bar"><span>' + esc(label) + '</span><span class="sp"></span>' + tools + copyBtn(raw, a.literal) + '</div><pre>' + (a.literal ? esc(b.code) : hlGeneric(lang, b.code)) + '</pre>' + outBlk + '</div>';
   }
   function runBox(b) {
     var id = 'run' + (++uid), stdinTxt = b.stdin || '', exp = b.out === undefined ? '' : b.out;
@@ -466,7 +467,7 @@
   }
   document.addEventListener('click', function (e) {
     var t = e.target;
-    var cp = t.closest && t.closest('[data-copy]'); if (cp) { copyText(subst(cp.getAttribute('data-copy')), cp); return; }
+    var cp = t.closest && t.closest('[data-copy]'); if (cp) { copyText(cp.hasAttribute('data-literal') ? cp.getAttribute('data-copy') : subst(cp.getAttribute('data-copy')), cp); return; }
     var pgb = t.closest && t.closest('[data-playground]'); if (pgb) { sessionStorageSet('pp-code', pgb.getAttribute('data-playground')); location.hash = '#py-start/playground'; return; }
     var ph = t.closest && t.closest('.ph'); if (ph) { openPop(ph); return; }
     var pop = $('#pop'); if (pop && !t.closest('#pop')) pop.remove();

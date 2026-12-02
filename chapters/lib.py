@@ -93,8 +93,9 @@ def TERM(code, sample=True):
     return CODE('term', code, sample=True) if sample else CODE('term', code)
 
 
-def FILE(name, code):
-    return CODE('file', code, name=name)
+def FILE(name, code, **attrs):
+    """A file the reader may copy. literal=True keeps {{double braces}} as they are (a .http file) instead of treating them as placeholders."""
+    return CODE('file', code, name=name, **attrs)
 
 
 def ASCII(code):

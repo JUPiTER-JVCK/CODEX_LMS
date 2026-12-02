@@ -10949,8 +10949,99 @@
    ]
   },
   {
-   "id": "defend",
+   "id": "httpclient",
    "num": 78,
+   "title": "The HTTP Client Workbench",
+   "sub": "Send and read requests, keep them in shareable collections with safe secrets, read the connection and the certificate, map a site from what it publishes, and look up what a name or an address is: the three modes of iTERMiNAL’s HTTP client, and the real work each is for",
+   "part": "proj",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "why",
+     "text": "What a client is for",
+     "level": 2
+    },
+    {
+     "id": "rules",
+     "text": "The rules the client keeps",
+     "level": 2
+    },
+    {
+     "id": "request",
+     "text": "Request: build, send, read",
+     "level": 2
+    },
+    {
+     "id": "collections",
+     "text": "Collections, environments and secrets",
+     "level": 2
+    },
+    {
+     "id": "connection",
+     "text": "The Connection tab: what the response does not say",
+     "level": 2
+    },
+    {
+     "id": "extract",
+     "text": "Extract: ask a response questions",
+     "level": 2
+    },
+    {
+     "id": "explore",
+     "text": "Explore: the published surface of a site",
+     "level": 2
+    },
+    {
+     "id": "lookup",
+     "text": "Lookup: what is this name or address?",
+     "level": 2
+    },
+    {
+     "id": "workflows",
+     "text": "Three jobs, start to finish",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Reference: settings, keys and limits",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "hc-ex-curl",
+    "hc-ex-address",
+    "hc-ex-robots",
+    "hc-ex-fill",
+    "hc-ex-csv",
+    "hc-ex-jsonpath",
+    "hc-ex-incident",
+    "hc-ex-passive",
+    "hc-ex-robots-misuse",
+    "hc-ch-checkpoint",
+    "hc-pr-audit#0",
+    "hc-pr-audit#1",
+    "hc-pr-audit#2",
+    "hc-pr-audit#3",
+    "hc-pr-audit#4",
+    "hc-pr-audit#5",
+    "hc-pr-audit#6"
+   ]
+  },
+  {
+   "id": "defend",
+   "num": 79,
    "title": "Defending Your Mac and Servers",
    "sub": "Think in threats, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
    "part": "proj",
@@ -11051,7 +11142,7 @@
   },
   {
    "id": "capstone",
-   "num": 79,
+   "num": 80,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -11142,7 +11233,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 80,
+   "num": 81,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -11219,7 +11310,7 @@
   },
   {
    "id": "next",
-   "num": 81,
+   "num": 82,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -11305,7 +11396,7 @@
   },
   {
    "id": "cheats",
-   "num": 82,
+   "num": 83,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -11413,7 +11504,7 @@
   },
   {
    "id": "cisco",
-   "num": 83,
+   "num": 84,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -11933,7 +12024,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 84,
+   "num": 85,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -12010,7 +12101,7 @@
   },
   {
    "id": "fixes",
-   "num": 85,
+   "num": 86,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",
