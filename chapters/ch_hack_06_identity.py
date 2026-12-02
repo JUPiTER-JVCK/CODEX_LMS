@@ -299,6 +299,16 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
             P('''If you run or test a web application in your own lab, log in and compare the session cookie before and after authentication, the way the exercise did. If you do not run one, use the Juice Shop container from [chapter 1](#hack-rules) instead.'''),
             H3('4. Audit one real message'),
             P('''Find a genuine marketing or notification email in your own inbox (not a test, a real one) and run it through this chapter\'s checklist: sender address versus display name, link text versus real destination. Write down what you found either way, including "no mismatch, and here is why I checked".''')),
+    H2("See it for real: who and what is on this Mac", "real"),
+    P("See your own identity as the system does."),
+    SH("id"),
+    SH("dscl . -list /Users | grep -v '^_'"),
+    SH("dscl . -read /Groups/admin GroupMembership"),
+    SH("sudo -l"),
+    SH("last | head"),
+    P("Your user and groups, the people with accounts, who is an administrator, what you may run with `sudo` and the recent logins."),
+    CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
+
     H2('Glossary and next steps', 'next'),
     P('''That closes the three ways into a system this course set out to answer at the start: the network (ahead, starting with [SSH](#hack-ssh)), the physical machine ([the previous chapter](#hack-physical)), and the account itself (this one). Next: [SSH, Attack, Pivot, Defend](#hack-ssh) returns to
     the network vector in depth, and you will recognise several of this chapter\'s ideas (trust on first use, a credential that outlives its usefulness) reappear almost immediately.'''),

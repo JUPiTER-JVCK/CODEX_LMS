@@ -658,6 +658,16 @@ blocks = [
 ]
 
 blocks += [
+    H2("See it for real: a server you can read", "real"),
+    P("Run a tiny real server and look at it from every side the chapter describes."),
+    P("In one tab:"),
+    SH("python3 -m http.server 8000"),
+    P("In a second tab, ask for the same thing three ways:"),
+    SH("curl -v http://localhost:8000/"),
+    SH("sudo lsof -nP -iTCP:8000 -sTCP:LISTEN"),
+    SH("ps aux | grep \"[h]ttp.server\""),
+    P("The first is the conversation, the second names the process that owns the port, and the third shows the same process in the process list. Press [[Ctrl]]+[[C]] in the first tab to stop it, then run `curl` again to see the connection refused."),
+
     H2('Glossary and next steps'),
     P("You can now say what makes a process a server and choose the right bind address; write and test a JSON API with the standard library; keep a service running with a LaunchAgent on macOS or a systemd unit on Linux and read its logs; secure a fresh Linux server in its first fifteen minutes; and name the failing layer from the symptom a client sees and predict which nginx location answers a request."),
     P("Next: [Cloud Computing](#cloud) rents the same kind of machine by the hour, then adds what a single server never had: a virtual network to place machines in, IAM to say who may touch them, and infrastructure as code to describe it all. To see what the traffic to a server looks like on the wire, capture it with [Wireshark](#wireshark), and [Defending Your Mac and Servers](#defend) goes deeper on hardening and reading logs."),

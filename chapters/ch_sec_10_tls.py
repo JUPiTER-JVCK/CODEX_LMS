@@ -228,6 +228,17 @@ blocks = [
 ]
 
 blocks += [
+    H2("See it for real: a live TLS session", "real"),
+    P("Look at the version, the cipher and the handshake of a real connection."),
+    H3("Version and cipher"),
+    SH("openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | grep -E \"Protocol|Cipher\""),
+    SH("curl -sv --tlsv1.3 https://example.com -o /dev/null 2>&1 | grep -E \"SSL|TLS\""),
+    P("The server picked one protocol version and one cipher suite from your client's offer. Try `--tls-max 1.2` with `curl` to force the older handshake and compare the lines."),
+    H3("Seeing inside your own traffic"),
+    P("Browsers and recent `curl` builds can write their session keys to a file, which Wireshark can use to decrypt a capture you made yourself:"),
+    SH("SSLKEYLOGFILE=$HOME/tls-keys.log curl -sI https://example.com"),
+    P("In Wireshark open **Settings**, **Protocols**, **TLS** and set **(Pre)-Master-Secret log filename**. Only do this with your own traffic, and delete the key file afterwards: it can decrypt every session it records."),
+
     H2('Glossary and next steps'),
     P("You can now say what TLS provides and what it does not; follow a TLS 1.3 handshake and say what an observer can see at each step; decode a cipher suite and tell a good one from a weak one; explain forward secrecy, session tickets, 0-RTT, SNI, ECH, HSTS and mutual TLS; and inspect a server with openssl and Nmap and diagnose the common handshake errors."),
     P("Next: [IPsec in Depth](#ipsec) protects traffic at the IP layer for every application at once instead of one connection at a time: the ESP packet, security associations, the IKEv2 key exchange and a strongSwan tunnel you configure and check. The [VPNs and Tunnels](#vpn) chapter compares IPsec with WireGuard and OpenVPN."),

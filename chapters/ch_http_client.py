@@ -1059,6 +1059,20 @@ Content-Type: {{contentType}}
             H3('7. Write it up'),
             P('''One table, one row per finding: *what*, *evidence* (the note, the flag, the phase), *risk in a sentence*, *the fix*. Order it so that the first row is the one you would fix first, and give it a title a colleague would understand without you. Include one thing that was **fine** and one thing the tool **could not** check (the real certificate chain, the plain-http redirect). A report that says what it did not check is more trustworthy than one that does not.''')),
 
+    H2("See it for real: the same questions from the command line", "real"),
+    P("The workbench asks three questions of a service: what does it answer, what does it publish and who is it. These ask them without it."),
+    H3("Send and read"),
+    SH(r'''curl -sS -o /dev/null -w '%{http_code} %{time_total}s %{remote_ip}\n' https://example.com'''),
+    SH("curl -sI https://example.com"),
+    H3("Map"),
+    SH("curl -s https://example.com/robots.txt"),
+    SH("curl -s https://www.iana.org/sitemap.xml | head -20"),
+    P("A sitemap lists what the site wants found; `robots.txt` lists what it asks crawlers to avoid."),
+    H3("Look up a name or address"),
+    SH("dig +short example.com A AAAA"),
+    SH("whois example.com | head -20"),
+    CALLOUT("try", "Be a polite client", "Send a handful of requests, not a loop. Follow a site's `robots.txt` and rate limits, and use public examples (`example.com`, `iana.org`) or services you run."),
+
     H2('Glossary and next steps', 'next'),
     P('''Next: [Defending Your Mac and Servers](#defend) turns what you have been looking at from the outside into a checklist for the inside: audit your Mac, harden a server and read the logs that these requests leave behind. The headers and certificates you read here are the ones you will configure there.
     To go deeper into each part: [HTTP and TLS](#http) and [Web APIs](#apis) for the protocol and the API craft behind Request; [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls) for everything the Connection tab shows; [DNS](#dns) and [OSINT and Passive Reconnaissance](#hack-osint) for Lookup; and [Server Basics](#servers) for the other side of every request.'''),

@@ -473,6 +473,22 @@ blocks = [
 ]
 
 blocks += [
+    H2("See it for real: your own key pair", "real"),
+    P("Make a throwaway key pair and look at it, then at the keys you already have."),
+    H3("A throwaway key"),
+    SH("ssh-keygen -t ed25519 -f /tmp/demo -N \"\""),
+    SH("ssh-keygen -lf /tmp/demo.pub"),
+    SH("cat /tmp/demo.pub"),
+    SH("openssl genpkey -algorithm ed25519 -out /tmp/demo.pem"),
+    SH("openssl pkey -in /tmp/demo.pem -pubout"),
+    SH("rm /tmp/demo /tmp/demo.pub /tmp/demo.pem"),
+    P("The `.pub` file and the `-pubout` output are the public halves: safe to share. The other files are the private halves: never paste or send them. The last command deletes the demo keys."),
+    H3("The keys you already use"),
+    SH("ls ~/.ssh"),
+    SH("ssh-keygen -lf ~/.ssh/id_ed25519.pub"),
+    SH("ssh-add -l"),
+    P("Only ever display `.pub` files."),
+
     H2('Glossary and next steps'),
     P("You can now explain public and private keys and the three jobs they do (encrypting, signing and agreeing on a key); generate and use a toy RSA key by hand and say why textbook RSA needs padding; run a Diffie-Hellman exchange and show how a man in the middle defeats it; do scalar multiplication on an elliptic curve and compare P-256, X25519, Ed25519 and secp256k1; and describe hybrid encryption and what quantum computers change."),
     P("Next: [Digital Signatures](#crypto-signatures) uses the same key pairs in the other direction: the private key signs and anyone with the public key can check it. Diffie-Hellman's weakness, not knowing whose key you are talking to, is the problem that signatures and then [certificates](#crypto-pki) address."),

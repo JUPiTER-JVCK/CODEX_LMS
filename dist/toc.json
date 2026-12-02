@@ -1163,6 +1163,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: permissions, attributes and a checksum",
+     "level": 2
+    },
+    {
      "id": "sim",
      "text": "Try it in the practice terminal",
      "level": 2
@@ -3077,6 +3082,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: your own network",
+     "level": 2
+    },
+    {
      "id": "sim",
      "text": "Try it in the practice terminal",
      "level": 2
@@ -3226,6 +3236,11 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: reach, latency and path",
      "level": 2
     },
     {
@@ -3652,6 +3667,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: what is listening on your own Mac",
+     "level": 2
+    },
+    {
      "id": "sim",
      "text": "Try it in the practice terminal",
      "level": 2
@@ -3923,6 +3943,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: a handshake, a key and a host fingerprint",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Glossary and next steps",
      "level": 2
@@ -4091,6 +4116,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: a tunnel on your own Mac",
+     "level": 2
+    },
+    {
      "id": "next",
      "text": "Glossary and next steps",
      "level": 2
@@ -4195,6 +4225,11 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: the ladder, run on your own connection",
      "level": 2
     },
     {
@@ -6501,6 +6536,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: your socket code on the wire",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Glossary and next steps",
      "level": 2
@@ -6717,6 +6757,11 @@
     {
      "id": "practice-server",
      "text": "The practice server and the Network pane",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: a page, request by request",
      "level": 2
     },
     {
@@ -7950,6 +7995,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: use it on a live site",
+     "level": 2
+    },
+    {
      "id": "mistakes",
      "text": "Common mistakes",
      "level": 2
@@ -8413,6 +8463,11 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: cookies on a live site",
      "level": 2
     },
     {
@@ -9055,6 +9110,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: a live API",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Glossary and next steps",
      "level": 2
@@ -9120,6 +9180,11 @@
     {
      "id": "nginx",
      "text": "Reverse proxies and nginx",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: a server you can read",
      "level": 2
     },
     {
@@ -9230,6 +9295,11 @@
     {
      "id": "homelab",
      "text": "Cloud, homelab or both?",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: a container on your own machine",
      "level": 2
     },
     {
@@ -9419,6 +9489,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: hash a file and verify a download",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Glossary and next steps",
      "level": 2
@@ -9547,6 +9622,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: your own key pair",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Glossary and next steps",
      "level": 2
@@ -9604,6 +9684,11 @@
     {
      "id": "pitfalls",
      "text": "Pitfalls: signing the wrong thing, or trusting the wrong key",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: signatures on software and commits",
      "level": 2
     },
     {
@@ -9850,6 +9935,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: your own firewall and neighbours",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Glossary and next steps",
      "level": 2
@@ -9909,6 +9999,11 @@
     {
      "id": "beyond",
      "text": "Other ways data is protected in transit",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: a live TLS session",
      "level": 2
     },
     {
@@ -9989,6 +10084,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: IKE and ESP on the wire",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Glossary and next steps",
      "level": 2
@@ -10035,6 +10135,11 @@
     {
      "id": "mindset",
      "text": "What \"try harder\" really means",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: where your lab ends",
      "level": 2
     },
     {
@@ -10100,6 +10205,11 @@
     {
      "id": "people",
      "text": "People, job adverts and the shape of an email address",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: passive recon on a public domain",
      "level": 2
     },
     {
@@ -10180,6 +10290,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: DNS as a map",
+     "level": 2
+    },
+    {
      "id": "next",
      "text": "Glossary and next steps",
      "level": 2
@@ -10253,6 +10368,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: enumerate your own Mac",
+     "level": 2
+    },
+    {
      "id": "next",
      "text": "Glossary and next steps",
      "level": 2
@@ -10319,6 +10439,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: how protected is this Mac if someone picks it up?",
+     "level": 2
+    },
+    {
      "id": "next",
      "text": "Glossary and next steps",
      "level": 2
@@ -10375,6 +10500,11 @@
     {
      "id": "least-priv",
      "text": "Least privilege, at the account level",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: who and what is on this Mac",
      "level": 2
     },
     {
@@ -10436,6 +10566,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: SSH from both sides",
+     "level": 2
+    },
+    {
      "id": "next",
      "text": "Glossary and next steps",
      "level": 2
@@ -10490,6 +10625,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: ARP and your gateway",
+     "level": 2
+    },
+    {
      "id": "next",
      "text": "Glossary and next steps",
      "level": 2
@@ -10541,6 +10681,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: the headers that defend a site",
+     "level": 2
+    },
+    {
      "id": "next",
      "text": "Glossary and next steps",
      "level": 2
@@ -10588,6 +10733,11 @@
     {
      "id": "post",
      "text": "Once you are there: post-exploitation, on your own scope",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: privilege on your own Mac",
      "level": 2
     },
     {
@@ -10651,6 +10801,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: containers, packages and secrets",
+     "level": 2
+    },
+    {
      "id": "next",
      "text": "Glossary and next steps",
      "level": 2
@@ -10695,6 +10850,11 @@
     {
      "id": "capstone",
      "text": "The capstone: run the whole course once, end to end",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: what your Mac already logs",
      "level": 2
     },
     {
@@ -11038,6 +11198,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: the same questions from the command line",
+     "level": 2
+    },
+    {
      "id": "next",
      "text": "Glossary and next steps",
      "level": 2
@@ -11101,6 +11266,11 @@
     {
      "id": "ir",
      "text": "When something goes wrong: incident response",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: audit your own Mac",
      "level": 2
     },
     {

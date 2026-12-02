@@ -17,6 +17,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, 'data/book.json')
 sys.path.insert(0, os.path.join(ROOT, 'chapters'))
 from lib import H2, H3, P, SH, UL, TABLE, CALLOUT  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import real_data  # noqa: E402
 
 IFACE = "route -n get default | awk '/interface:/ {print $2}'"
 
@@ -80,6 +82,10 @@ SECTIONS = {
         P('''Try the same with `https://` instead and you will see only the handshake and encrypted records: *Wireshark and tshark* above and [TLS: Encryption in Transit](#tls) explain why. Delete the files when you are done: `rm -r ~/http-real.pcap ~/http-objects`.'''),
     ]),
 }
+
+
+for _cid, (_anchor, _sec) in real_data.JSON_SECTIONS.items():
+    SECTIONS[_cid] = (_anchor, real_data.blocks(_sec))
 
 
 def main():

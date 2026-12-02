@@ -294,6 +294,18 @@ blocks = [
 ]
 
 blocks += [
+    H2("See it for real: your own firewall and neighbours", "real"),
+    P("Look at the defences and the local network from your Mac."),
+    SH("/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate"),
+    SH("sudo pfctl -s info | head -8"),
+    SH("arp -a"),
+    SH("nmap -p 1-1024 localhost"),
+    P("The application firewall is the per-app layer, `pfctl` is the packet filter underneath it, `arp -a` lists the neighbours you can see and `nmap` shows what your own Mac exposes."),
+    H3("Watch local traffic"),
+    SH("sudo tcpdump -i en0 -n -c 20 arp or icmp"),
+    P("Ask for 20 packets, then `ping` your router in another tab to watch ARP and ICMP happen."),
+    CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
+
     H2('Glossary and next steps'),
     P("You can now map a threat to the layer where it happens and the control that stops it; compare packet filters, stateful firewalls, NGFWs and WAFs and order firewall rules with default deny; design a segmented network with a DMZ; explain what IDS and IPS can and cannot see; and compare Wi-Fi security standards, 802.1X and zero trust."),
     P("Next: [TLS](#tls) is the control an IDS runs into at the edge of what it can see: encryption between a client and a server. It follows the TLS 1.3 handshake message by message and shows how to inspect and configure TLS from your Mac. [IPsec in Depth](#ipsec) does a similar job one layer lower, and the [Wireshark](#wireshark) and [Nmap](#nmap) chapters in Projects show what these controls look like on the wire."),

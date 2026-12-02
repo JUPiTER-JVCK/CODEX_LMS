@@ -461,6 +461,20 @@ blocks = [
 ]
 
 blocks += [
+    H2("See it for real: hash a file and verify a download", "real"),
+    P("Hashes are everywhere in real life: download pages, package managers and `git`. Compute them yourself."),
+    SH("echo -n hello | shasum -a 256"),
+    SH("echo -n hellp | shasum -a 256"),
+    SH("shasum -a 256 ~/Downloads/some-file.dmg"),
+    SH("openssl dgst -sha256 ~/Downloads/some-file.dmg"),
+    P("The first two differ in one letter and share nothing (the avalanche effect). The last two give the same answer two ways. To verify a download compare it with the publisher's checksum, published somewhere other than the download link."),
+    H3("A keyed hash"),
+    SH("echo -n \"message\" | openssl dgst -sha256 -hmac \"secret-key\""),
+    P("Change the key or the message by one character and the whole result changes; without the key nobody can produce the right one."),
+    H3("Hashes in git"),
+    SH("git hash-object README.md"),
+    P("Every file and commit in a repository is named by a hash of its content."),
+
     H2('Glossary and next steps'),
     P("You can now state the three properties of a cryptographic hash and size a digest with the birthday bound; say why MD5 and SHA-1 are retired and what a length-extension attack is; verify downloads and manifests with SHA-256; store passwords with a salted, memory-hard hash; and build and verify an HMAC, compare tags in constant time and add replay protection to a signed webhook."),
     P("Next: [Symmetric Encryption](#crypto-symmetric) adds what a hash cannot do, keeping data secret under a shared key: DES to AES to ChaCha20, the modes of operation, and why the default today is authenticated encryption, a cipher and a MAC used together. The same HMAC you built here verified signed webhooks in [Web APIs](#apis)."),

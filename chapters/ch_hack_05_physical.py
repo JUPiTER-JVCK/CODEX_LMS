@@ -201,6 +201,15 @@ sudo firmwarepasswd -check | tee ~/lab/engagement/recon/firmware-password.txt'''
             P('''Turn on full-disk encryption on that VM, and repeat step 2: show that the same recovery boot can no longer read the disk\'s contents without the unlock key.'''),
             H3('4. Write the table'),
             P('''For your own real Mac: one row per protection (FileVault, lock timeout, firmware password, USB policy), its current state, and, for anything not fully set, the specific setting you would change.''')),
+    H2("See it for real: how protected is this Mac if someone picks it up?", "real"),
+    P("Read your device's protections."),
+    SH("fdesetup status"),
+    SH("csrutil status"),
+    SH("system_profiler SPUSBDataType | head -30"),
+    SH("pmset -g | grep -iE \"sleep|autopoweroff\""),
+    P("FileVault and System Integrity Protection settings, what is plugged in right now and when the Mac sleeps. A Mac that is asleep rather than off with FileVault on is a different risk from one that is fully powered off."),
+    CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
+
     H2('Glossary and next steps', 'next'),
     P('''Next: [User and Identity Security](#hack-identity) finishes the "how do you actually get access" question from the other end: not the machine\'s hardware, but the account itself, and what makes one resistant to being taken over regardless of how it is reached. After that, the course returns to
     specific network vectors in depth, starting with [SSH](#hack-ssh).'''),

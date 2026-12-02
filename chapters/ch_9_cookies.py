@@ -718,6 +718,17 @@ blocks = [
                'Repeat with a content blocker on, and measure how many requests and cookies disappear.',
                'Open the cookie store of **your own** Firefox profile with `sqlite3` (see the forensics section) and list the 20 hosts that have set the most cookies.')),
 
+    H2("See it for real: cookies on a live site", "real"),
+    P("Look at real cookies in two places: on the wire and in the browser."),
+    H3("On the wire"),
+    SH("curl -sI https://github.com | grep -i set-cookie"),
+    SH("curl -s -c - -o /dev/null https://github.com"),
+    P("The first prints the raw `Set-Cookie` headers with their attributes (`Secure`, `HttpOnly`, `SameSite`, `Expires`). The second saves what a client would keep, in the jar format curl uses: the columns are domain, path, secure, expiry, name and value."),
+    H3("In the browser"),
+    P("Open Developer Tools ([[Cmd]]+[[Option]]+[[I]]), then **Application** (Chrome and Edge) or **Storage** (Firefox, Safari) and **Cookies**. Each column is an attribute the chapter explains. Tick **Show URL-decoded**, delete one cookie and reload to watch the site set it again. In the **Network** tab, click a request and open **Cookies** to see which were sent and which were blocked, and why."),
+    H3("Who else is in the page?"),
+    P("On a news site, open the **Network** tab, filter by **Third-party requests** and count the other domains that set or read cookies."),
+
     H2('Glossary and next steps', 'next'),
     P('''Next: [XML and Friends](#xml) takes the tree-and-selector skills from the DOM to feeds, device inventories, SVG and property lists. Further ahead, the [Capstone: a LAN Dashboard](#web-capstone) uses an `HttpOnly`, `SameSite=Strict` session cookie, which you can now design and audit, and [Defending Your Mac and Servers](#defend) shows how to find sessions and logins in server logs.
     To see cookies cross a network, capture your own browser’s traffic with the [Wireshark chapter](#wireshark): on plain HTTP you will see `Cookie` headers in the clear, which is the best argument for `Secure` you will find.
