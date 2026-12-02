@@ -472,6 +472,12 @@ blocks = [
             'Public-key schemes based on factoring and discrete logs need replacing (ML-KEM, ML-DSA). Symmetric keys and hashes just need a larger size.')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now explain public and private keys and the three jobs they do (encrypting, signing and agreeing on a key); generate and use a toy RSA key by hand and say why textbook RSA needs padding; run a Diffie-Hellman exchange and show how a man in the middle defeats it; do scalar multiplication on an elliptic curve and compare P-256, X25519, Ed25519 and secp256k1; and describe hybrid encryption and what quantum computers change."),
+    P("Next: [Digital Signatures](#crypto-signatures) uses the same key pairs in the other direction: the private key signs and anyone with the public key can check it. Diffie-Hellman's weakness, not knowing whose key you are talking to, is the problem that signatures and then [certificates](#crypto-pki) address."),
+]
+
 terms = [
     ('public-key cryptography', 'cryptography with key pairs: a private key kept secret and a public key shared with everyone (also asymmetric cryptography)'),
     ('trapdoor function', 'a function easy to compute but infeasible to invert without a secret (the private key)'),

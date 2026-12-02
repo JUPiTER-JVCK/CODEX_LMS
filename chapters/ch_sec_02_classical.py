@@ -488,6 +488,12 @@ blocks = [
             P('''Write a test file that builds ciphertexts with a Caesar shift, a Vigenère key, a one-byte XOR and a three-byte XOR, and checks that `breaker.py` recovers each. Then feed it a file encrypted with `age` or `openssl enc` and confirm it reports "looks random" instead of inventing an answer. That last check is the point: a modern cipher gives an attacker no statistical foothold.''')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now explain substitution and transposition, confusion and diffusion; break Caesar, general substitution and Vigenère ciphers with frequency analysis and the index of coincidence; use XOR correctly and break single-byte and repeating-key XOR; explain why reusing a one-time pad is fatal; and say why encryption without authentication can be tampered with."),
+    P("Next: [Hashing and MACs](#crypto-hashing) answers a different question: not how to hide a message but how to prove it has not changed. It covers what a hash promises and how it fails, why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder. The malleability you saw here is the reason authenticated encryption exists, and it returns in [Symmetric Encryption](#crypto-symmetric)."),
+]
+
 terms = [
     ('substitution cipher', 'a cipher that replaces each symbol with another; Caesar, affine and Vigenère are examples'),
     ('transposition cipher', 'a cipher that keeps the symbols and rearranges their order, such as the rail fence'),

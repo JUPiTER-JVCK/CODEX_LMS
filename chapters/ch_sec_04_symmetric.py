@@ -477,6 +477,12 @@ blocks = [
             'A stream-style AEAD that is fast in software and constant-time fits constrained hardware; the others are unsafe or broken.')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now compare DES, 3DES, AES and ChaCha20 and say which to use; describe an AES round and run a verified AES-128 in Python; choose a mode of operation, recognise ECB and a padding oracle, and say why an AEAD is the default; derive keys with HKDF and explain envelope encryption; and encrypt data on a Mac at the right level."),
+    P("Next: [Asymmetric Cryptography](#crypto-asymmetric) solves the problem this chapter leaves open: both sides of a symmetric cipher need the same key, so how do two strangers agree on one? Key pairs, RSA, Diffie-Hellman and elliptic curves answer it, and hybrid encryption (an asymmetric exchange that sets up a symmetric key) is the pattern behind most protocols."),
+]
+
 terms = [
     ('symmetric encryption', 'encryption where one secret key both encrypts and decrypts'),
     ('block cipher', 'a keyed permutation on fixed-size blocks (AES: 16 bytes), used through a mode of operation'),

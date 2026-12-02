@@ -227,6 +227,12 @@ blocks = [
             'A memory-disclosure bug can expose the private key, so patching alone does not undo what attackers may already have read.')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now say what TLS provides and what it does not; follow a TLS 1.3 handshake and say what an observer can see at each step; decode a cipher suite and tell a good one from a weak one; explain forward secrecy, session tickets, 0-RTT, SNI, ECH, HSTS and mutual TLS; and inspect a server with openssl and Nmap and diagnose the common handshake errors."),
+    P("Next: [IPsec in Depth](#ipsec) protects traffic at the IP layer for every application at once instead of one connection at a time: the ESP packet, security associations, the IKEv2 key exchange and a strongSwan tunnel you configure and check. The [VPNs and Tunnels](#vpn) chapter compares IPsec with WireGuard and OpenVPN."),
+]
+
 terms = [
     ('TLS', 'Transport Layer Security: the protocol that gives a TCP connection confidentiality, integrity and server authentication'),
     ('cipher suite', 'a named bundle of algorithms for a TLS connection: key exchange, authentication, bulk cipher and hash'),

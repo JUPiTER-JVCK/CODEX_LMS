@@ -444,13 +444,13 @@
       ],
       [
        "Web",
-       "[How the web works](#web-intro), [HTML](#html), [CSS](#css), [JavaScript fundamentals](#js-basics), [JavaScript in depth](#js-deeper), [DevTools and the console](#devtools), [The DOM](#dom), [XML](#xml), [Node.js](#node)",
-       "Build and style pages, write modern JavaScript, drive the browser console and DevTools, manipulate the DOM and handle events, parse XML with XPath, and write servers and APIs with Node.js"
+       "[How the web works](#web-intro), [HTML](#html), [CSS](#css), [JavaScript fundamentals](#js-basics), [JavaScript in depth](#js-deeper), [DevTools and the console](#devtools), [The DOM](#dom), [Cookies, tracking and privacy](#cookies), [XML](#xml), [Node.js](#node), [Web APIs](#apis)",
+       "Build and style pages, write modern JavaScript, drive the browser console and DevTools, manipulate the DOM and handle events, read and build cookies and explain how tracking works, parse XML with XPath, write servers and APIs with Node.js, and call, secure and verify web APIs"
       ],
       [
        "Servers, APIs & Cloud",
-       "[Server basics](#servers), [APIs](#apis), [Cloud computing](#cloud)",
-       "Run and supervise services, put nginx in front of them, call and secure APIs, and plan a small cloud deployment"
+       "[Server basics](#servers), [Cloud computing](#cloud)",
+       "Run and supervise services, put nginx in front of them, secure a fresh Linux server, and plan a small cloud deployment with a VPC, IAM and infrastructure as code"
       ],
       [
        "Security",
@@ -22169,9 +22169,85 @@
       "chapter": "pipes"
      },
      "line": 584
+    },
+    {
+     "t": "p",
+     "text": "**Next:** [The Text-Processing Toolkit](#text) goes deep on the tools this chapter only named in its toolbox table: grep, sort, sed, awk, jq and friends, so the pipelines you can now wire together can reshape any text into the answer you need.",
+     "line": 586
     }
    ],
-   "terms": []
+   "terms": [
+    {
+     "term": "stream",
+     "def": "An ordered flow of bytes that a program reads from or writes to, whatever is on the other end: a terminal, a file or another program",
+     "line": 585
+    },
+    {
+     "term": "file descriptor",
+     "def": "The small integer a process uses to refer to one of its open streams: 0 for stdin, 1 for stdout, 2 for stderr",
+     "line": 586
+    },
+    {
+     "term": "stdin",
+     "def": "Standard input, file descriptor 0: where a program reads its data from, the keyboard unless redirected",
+     "line": 587
+    },
+    {
+     "term": "stdout",
+     "def": "Standard output, file descriptor 1: where a program writes its results, the terminal unless redirected",
+     "line": 588
+    },
+    {
+     "term": "stderr",
+     "def": "Standard error, file descriptor 2: a separate channel for error messages, so results can be saved or piped while errors still reach you",
+     "line": 589
+    },
+    {
+     "term": "redirection",
+     "def": "Pointing a stream at a file or at another stream with >, >>, < or 2>&1; the shell sets it up before the program starts",
+     "line": 590
+    },
+    {
+     "term": "/dev/null",
+     "def": "A special file that accepts any amount of data and discards it; the way to silence a stream",
+     "line": 591
+    },
+    {
+     "term": "pipe",
+     "def": "A connection that feeds one process's stdout straight into the next process's stdin through a small in-memory buffer, with nothing written to disk",
+     "line": 592
+    },
+    {
+     "term": "pipeline",
+     "def": "Commands joined by pipes and read left to right, each stage reshaping the data for the next",
+     "line": 593
+    },
+    {
+     "term": "command substitution",
+     "def": "The $( ) syntax: the shell runs the command and replaces the expression with its output, so that output can be used as an argument or a value",
+     "line": 594
+    },
+    {
+     "term": "process substitution",
+     "def": "The <( ) syntax: the shell presents a command's output as a temporary file name, for commands such as diff that expect files rather than stdin",
+     "line": 595
+    },
+    {
+     "term": "exit status",
+     "def": "The number from 0 to 255 a command leaves in $?; 0 means success and anything else means failure",
+     "line": 596
+    },
+    {
+     "term": "control operator",
+     "def": "A symbol such as ;, && or || that runs commands in sequence, only after success or only after failure, based on exit status",
+     "line": 597
+    },
+    {
+     "term": "pipefail",
+     "def": "A shell option (setopt pipefail) that makes a pipeline's status that of the rightmost failing stage instead of only the last stage",
+     "line": 598
+    }
+   ]
   },
   {
    "id": "text",
@@ -26705,7 +26781,7 @@
      "see": [
       "case",
       "[[ ]]",
-      "&&"
+      "&& ||"
      ],
      "flags": [],
      "examples": [
@@ -98167,7 +98243,7 @@
     },
     {
      "t": "p",
-     "text": "Each insertion into a live document may invalidate style and layout. Appending 500 rows one by one is usually fine in modern engines because layout runs lazily, but reading a layout value in between (see [Performance](#perf)) makes it slow. A `DocumentFragment` is a lightweight, parentless container: build the rows inside it, then insert the fragment once. Appending a fragment moves its children and leaves it empty.",
+     "text": "Each insertion into a live document may invalidate style and layout. Appending 500 rows one by one is usually fine in modern engines because layout runs lazily, but reading a layout value in between (see [Performance](#dom/perf)) makes it slow. A `DocumentFragment` is a lightweight, parentless container: build the rows inside it, then insert the fragment once. Appending a fragment moves its children and leaves it empty.",
      "line": 648
     },
     {
@@ -100512,7 +100588,7 @@
        "children": []
       },
       {
-       "text": "Names start with a letter or `_` and may contain letters, digits, `-`, `.` and `_`. Names beginning with `xml` in any case are reserved. A `:` is legal but means a namespace prefix (see [Namespaces](#namespaces)).",
+       "text": "Names start with a letter or `_` and may contain letters, digits, `-`, `.` and `_`. Names beginning with `xml` in any case are reserved. A `:` is legal but means a namespace prefix (see [Namespaces](#xml/namespaces)).",
        "children": []
       },
       {
@@ -111741,7 +111817,7 @@
     },
     {
      "t": "p",
-     "text": "Back to the start: [Welcome](#welcome), or open the [Command Atlas](#cheats) to look up any command from this book.",
+     "text": "Back to the start: [Welcome](#welcome), or open the [Command Atlas](#atlas) to look up any command from this book.",
      "line": 390
     }
    ],

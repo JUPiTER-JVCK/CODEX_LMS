@@ -383,6 +383,12 @@ blocks = [
             'Offline guessing against a captured hash costs nothing against the gateway. Use IKEv2 with certificates or a long random PSK.')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now say what ESP, AH and IKE each do; draw transport-mode and tunnel-mode packets and calculate ESP overhead and the inner MTU; walk through the IKEv2 exchange; explain the anti-replay window, NAT traversal and why a tunnel can be up and still carry nothing; and configure, read and troubleshoot a strongSwan tunnel with safe algorithms."),
+    P("That is the end of the Security part: you now have the defender's toolbox, from ciphers and certificates to firewalls, TLS and IPsec. Next: [Rules, Law and Your Lab](#hack-rules) opens the Ethical Hacking part, which turns around and asks how protections like these are attacked, with permission and in a lab of your own, starting with scope, law and a safe place to practise. Several of its chapters point back here: [OSINT](#hack-osint) reads Certificate Transparency logs, and [Spoofing and Man-in-the-Middle](#hack-spoof) checks what TLS does and does not hide from someone on the path."),
+]
+
 terms = [
     ('IPsec', 'a suite of protocols (IKE and ESP) that authenticates and encrypts IP traffic at the network layer'),
     ('ESP', 'Encapsulating Security Payload: IP protocol 50, which encrypts and authenticates IPsec packets'),

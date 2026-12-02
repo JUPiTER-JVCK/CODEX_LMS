@@ -293,6 +293,12 @@ blocks = [
             'Zero trust verifies explicitly and assumes breach: a VPN is a tunnel, not a credential.')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now map a threat to the layer where it happens and the control that stops it; compare packet filters, stateful firewalls, NGFWs and WAFs and order firewall rules with default deny; design a segmented network with a DMZ; explain what IDS and IPS can and cannot see; and compare Wi-Fi security standards, 802.1X and zero trust."),
+    P("Next: [TLS](#tls) is the control an IDS runs into at the edge of what it can see: encryption between a client and a server. It follows the TLS 1.3 handshake message by message and shows how to inspect and configure TLS from your Mac. [IPsec in Depth](#ipsec) does a similar job one layer lower, and the [Wireshark](#wireshark) and [Nmap](#nmap) chapters in Projects show what these controls look like on the wire."),
+]
+
 terms = [
     ('defence in depth', 'using several independent layers of control so that one failure does not mean a breach'),
     ('packet filter', 'a firewall that decides on each packet alone, from its addresses, protocol and ports (stateless)'),

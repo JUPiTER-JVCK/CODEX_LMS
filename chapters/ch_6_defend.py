@@ -383,6 +383,12 @@ blocks = [
             UL('Add the SHA-256 of `/etc/hosts`, `~/.zshrc` and `~/.ssh/authorized_keys` to the snapshot.', 'Run the same idea on your Raspberry Pi with a systemd timer, adding `ss -ltnp` and the list of users with a login shell.', 'Send the diff to your phone with the signed webhook from the APIs chapter.')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now describe an attack in ATT&CK stages and choose controls from a simple threat model; check FileVault, SIP, Gatekeeper, the firewall and code signatures from Terminal; audit a Mac for persistence, listening services and administrators and detect changes against a baseline; harden and watch an internet-facing Linux server; and triage log lines and follow an incident-response routine without destroying evidence."),
+    P("Next: [Capstone: netkit](#capstone) draws the Python half of the book into one tested, installable command: subnet maths, ping, DNS, port scan and log analysis. For the attacker's view of what you just hardened, the Ethical Hacking course attacks the same controls from the other side, and its last chapter, [Defence and Reporting](#hack-blue), turns detection into a report."),
+]
+
 terms = [
     ('threat model', 'a description of what you protect, from whom, and how they could get in, used to choose defences'),
     ('attack surface', 'everything an attacker can try to interact with: open ports, software, accounts, people'),

@@ -552,6 +552,12 @@ blocks = [
             UL('Add `devices watch` that polls every 10 seconds and prints only changes.', 'Make the base URL configurable with `--base` and an environment variable `DEVICES_API`.', 'Write tests that call your `api()` against the WSGI app pattern from Server Basics, with no network at all.')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now read any API response by its status class, headers and body; call an API from curl, JavaScript and Python without ignoring failures; explain API keys, bearer tokens, JWTs and OAuth with PKCE and keep secrets out of code and history; page, retry and rate-limit safely; and design a predictable REST API with one error format and an OpenAPI description, and verify signed webhooks."),
+    P("Next: [Server Basics](#servers) turns to the other side of the conversation: what makes a process a server, how to keep one running with launchd or systemd, how to read its logs and how nginx routes a request to it. For tokens as an alternative to cookies, see [Cookies, Tracking and Privacy](#cookies); the [LAN dashboard capstone](#web-capstone) later builds a REST API of the kind you designed here and puts a front end on it."),
+]
+
 terms = [
     ('API', 'application programming interface: the contract for how one program asks another for something'),
     ('REST', 'an API style that models resources at URLs and uses HTTP methods as verbs'),

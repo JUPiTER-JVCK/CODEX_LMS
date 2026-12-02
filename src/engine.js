@@ -255,8 +255,8 @@
   var CATN = { shell: 'shell', nav: 'navigation', files: 'files', view: 'viewing', perm: 'permissions', ops: 'operators', text: 'text', proc: 'processes', sys: 'system', mac: 'macOS', edit: 'editing', git: 'git', pkg: 'packages', 'net-info': 'net info', 'net-test': 'net test', 'net-dns': 'DNS', 'net-http': 'HTTP', 'net-port': 'ports', 'net-capture': 'capture', 'net-remote': 'remote', 'net-vpn': 'VPN', 'py-builtin': 'builtin', 'py-str': 'str', 'py-list': 'list', 'py-dict': 'dict', 'py-set': 'set', 'py-mod': 'module', 'py-lang': 'language', 'py-tool': 'tooling', 'web-html': 'HTML', 'web-css': 'CSS', 'web-js': 'JavaScript', 'web-dom': 'DOM', 'web-api': 'Web API', 'web-node': 'Node.js', 'web-npm': 'npm', 'web-xml': 'XML', 'web-tool': 'DevTools', 'web-http': 'HTTP', 'srv-svc': 'services', 'srv-admin': 'server admin', 'srv-web': 'web server', 'srv-api': 'API', 'srv-crypto': 'crypto & TLS', 'srv-cloud': 'cloud', 'srv-ctr': 'containers', 'sec-crypto': 'crypto & PKI', 'sec-net': 'network security', 'sec-pcap': 'packet analysis', 'sec-mac': 'macOS security', 'sec-linux': 'Linux security', 'sec-audit': 'auditing', 'sec-scan': 'scanning', 'ios-exec': 'IOS exec', 'ios-show': 'IOS show', 'ios-sys': 'IOS system', 'ios-sec': 'IOS security', 'ios-if': 'IOS interface', 'ios-sw': 'IOS switching', 'ios-rt': 'IOS routing', 'ios-svc': 'IOS services', 'ios-file': 'IOS files' };
   function cmdId(c) { return c.id ? 'cmd-' + c.id : 'cmd-' + slug(c.name); }
   function osLabel(os) { return os === 'mac' ? 'ships with macOS' : os === 'all' ? 'macOS + Linux' : os === 'py' ? 'Python' : os === 'browser' ? 'in the browser' : os === 'node' ? 'Node.js' : os === 'web' ? 'browser + Node.js' : os === 'linux' ? 'Linux servers' : os === 'docker' ? 'Docker or OrbStack' : os === 'wireshark' ? 'Wireshark (brew cask wireshark-app)' : os === 'ios' ? 'Cisco IOS / IOS XE' : os === 'ios-sw' ? 'Catalyst switches' : os === 'ios-rt' ? 'routers and L3 switches' : /^brew:/.test(os) ? 'brew install ' + os.slice(5) : os; }
-  var cmdIndex = {};
-  function cardHTML(c) {
+  var cmdIndex = {}, cmdByCh = {};
+  function cardHTML(c, chId) {
     var dom = /^net/.test(c.cat) ? 'net' : /^py/.test(c.cat) ? 'py' : /^web/.test(c.cat) ? 'web' : /^srv/.test(c.cat) ? 'srv' : /^sec/.test(c.cat) ? 'sec' : 'zsh';
     var isSh = function (t) { return /^(\$ |npm |npx |node |nvm |brew |curl |cd |mkdir |ls |cat |echo |open |xmllint |plutil |lsof |kill |export |which |git |python3 |cut |awk |printf |seq |grep |sort |head |tail |jq |xargs |sed |wc )/m.test(t) && !/^(const|let|var|function|import|export default|document|console)\b/m.test(t); };
     var isMk = function (t) { return /^\s*</.test(t); }, isCss = function (t) { return /^[^{}\n]*\{[^}]*:[^}]*\}/.test(t.trim()) && !/^(const|let|var|function|if|for)\b/.test(t.trim()); };
@@ -279,7 +279,7 @@
     });
     (c.gotchas || []).forEach(function (g) { o += '<div class="gt"><strong>Watch out: </strong>' + inl(g) + '</div>'; });
     (c.notes || []).forEach(function (g) { o += '<div class="nt">' + inl(g) + '</div>'; });
-    if (c.see && c.see.length) o += '<div class="see">See also: ' + c.see.map(function (s) { var t = cmdIndex[s]; return t ? '<a href="#' + t.ch + '/' + t.id + '">' + esc(s) + '</a>' : esc(s); }).join(' ') + '</div>';
+    if (c.see && c.see.length) o += '<div class="see">See also: ' + c.see.map(function (s) { var t = (chId && cmdByCh[chId + '\u0000' + s]) || cmdIndex[s]; return t ? '<a href="#' + t.ch + '/' + t.id + '">' + esc(s) + '</a>' : esc(s); }).join(' ') + '</div>';
     return o + '</section>';
   }
   function exerciseHTML(b) {
@@ -331,7 +331,7 @@
         case 'table': return tableHTML(b);
         case 'code': return codeBlock(b);
         case 'anatomy': return anatomyHTML(b);
-        case 'cmd': return cardHTML(b);
+        case 'cmd': return cardHTML(b, ctx && ctx.ch);
         case 'exercise': return exerciseHTML(b);
         case 'checkpoint': return checkpointHTML(b);
         case 'project': return projectHTML(b);
@@ -346,7 +346,7 @@
   CH.forEach(function (c) { BYID[c.id] = c; });
   CH.sort(function (a, b) { return (a.file || '').localeCompare(b.file || ''); });
   CH.forEach(function (c, i) { c.idx = i; });
-  CH.forEach(function (c) { c.blocks.forEach(function (b) { if (b.t === 'cmd') { var rec = { ch: c.id, id: cmdId(b), b: b }; cmdIndex[b.name] = rec; if (b.id) cmdIndex[b.id] = rec; } }); });
+  CH.forEach(function (c) { c.blocks.forEach(function (b) { if (b.t === 'cmd') { var rec = { ch: c.id, id: cmdId(b), b: b }; cmdIndex[b.name] = rec; if (b.id) cmdIndex[b.id] = rec; cmdByCh[c.id + '\u0000' + b.name] = rec; if (b.id) cmdByCh[c.id + '\u0000' + b.id] = rec; } }); });
   var EXTRA = [{ id: 'atlas', title: 'Command Atlas', part: 'ref', special: 1, sub: 'Every command in the book, searchable' }, { id: 'practice', title: 'Practice Hub', part: 'ref', special: 1, sub: 'Exercises, checkpoints, projects and the practice terminal' }, { id: 'glossary', title: 'Glossary', part: 'ref', special: 1, sub: 'Every term, one line each' }, { id: 'values', title: 'My Values', part: 'ref', special: 1, sub: 'Fill the yellow placeholders once' }];
   function chapterList() { return CH.concat(EXTRA); }
   function itemIds(c) { var ids = []; (function w(bl) { (bl || []).forEach(function (b) { if (b.t === 'exercise' || b.t === 'checkpoint') ids.push(b.id); if (b.t === 'project') { var n = b.blocks.filter(function (x) { return x.t === 'h' && x.level === 3; }).length; for (var i = 0; i < n; i++) ids.push(b.id + '#' + i); } }); })(c.blocks); return ids; }
@@ -774,7 +774,7 @@
       var rows = cmds.filter(function (c) { if (cat && c.b.cat !== cat) return false; var hay = (c.b.name + ' ' + c.b.sum + ' ' + (c.b.tags || []).join(' ')).toLowerCase(); return t.every(function (x) { return hay.indexOf(x) >= 0; }); }).sort(function (a, b) { return a.b.name.toLowerCase() < b.b.name.toLowerCase() ? -1 : 1; });
       var domOf = function (ct) { return /^net/.test(ct) ? 'net' : /^py/.test(ct) ? 'py' : /^web/.test(ct) ? 'web' : /^srv/.test(ct) ? 'srv' : /^sec/.test(ct) ? 'sec' : 'zsh'; };
       list.innerHTML = (rows.length ? '<p class="atl-n">' + rows.length + ' shown</p>' : '') + rows.map(function (c, i) { return '<details class="atl" data-i="' + i + '" style="--dom:var(--c-' + domOf(c.b.cat) + ')"><summary><code class="atl-nm">' + esc(c.b.name) + '</code><span class="atl-sum">' + K.inl(c.b.sum) + '</span><a class="atl-ch" href="#' + c.ch.id + '">' + esc(c.ch.title) + '</a></summary><div class="body"></div></details>'; }).join('') || '<p>No matches.</p>';
-      $$('.atl', list).forEach(function (d) { d.addEventListener('toggle', function () { if (d.open && !$('.body', d).innerHTML) { var c = rows[+d.getAttribute('data-i')]; $('.body', d).innerHTML = K.cardHTML(c.b); K.hydrate($('.body', d)); } }); });
+      $$('.atl', list).forEach(function (d) { d.addEventListener('toggle', function () { if (d.open && !$('.body', d).innerHTML) { var c = rows[+d.getAttribute('data-i')]; $('.body', d).innerHTML = K.cardHTML(c.b, c.ch.id); K.hydrate($('.body', d)); } }); });
     }
     chips.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (!c) return; cat = c.getAttribute('data-c'); drawChips(); draw(); });
     aq.addEventListener('input', function () { q = aq.value; draw(); });

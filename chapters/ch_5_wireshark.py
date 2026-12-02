@@ -857,6 +857,12 @@ Packet 5 (an ALARM from the freezer at -4.1 C) gets the warning. Packet 7, whose
             UL('Add a "new device" alert: a MAC address never seen before on your LAN.', 'Send alerts to your phone with a webhook, signed with HMAC as in the APIs chapter.', 'Compare your results with Zeek or Suricata on the same captures and note what they find that you do not.')),
 ]
 
+blocks += [
+    H2('Glossary and next steps'),
+    P("You can now capture safely on a Mac, write display filters, follow conversations and read the statistics views; recognise clear-text credentials, port scans, ARP spoofing and DNS exfiltration in a capture and write detectors for them; decrypt your own TLS traffic with a key log and explain what stays visible when you cannot; and teach Wireshark a new protocol with a Lua dissector that is safe against packets that lie."),
+    P("Next: [Scanning with Nmap](#nmap) is the other half of the picture: Wireshark shows what a scan looks like as packets, and Nmap shows how scans work, what each reply means and how a scan looks to the defender. The [Wireshark Cheat Sheet](#wireshark-ref) in the Reference part keeps the filters and fields on one page."),
+]
+
 terms = [
     ('display filter', 'a Wireshark expression that hides packets for which it is false; fields, protocols, comparisons and logic'),
     ('capture filter', 'a BPF expression applied while capturing; packets it rejects are never saved'),
