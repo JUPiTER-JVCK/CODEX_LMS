@@ -38,7 +38,7 @@ blocks = [
     first: the window, the journey of a packet through the two kinds of filter, the layers that give fields their names, and the TCP
     conversation most filters are about. Everything was checked against real `tshark`, and the last section corrects the mistakes that
     circulate on popular cheat sheets. The full explanations, the packet lab and the case files are in [Packet Capture](#capture) and
-    [Wireshark for Security](#wireshark).'''),
+    [Wireshark Packet Analysis](#wireshark).'''),
     WIDGET('wsart', kind='hero'),
     CALLOUT('danger', 'Your traffic, your network, your permission', '''Capture only on devices and networks you own or administer, or where you have written permission. A capture holds everything the
     packets held, including cookies, tokens and, on plain HTTP, passwords: store it like a secret and delete it when you are done.'''),
@@ -283,7 +283,7 @@ blocks = [
 
     H2('Hunting filters', 'hunting'),
     P('''Starting points for a security review. None of them proves an attack on its own; each one shows you where to look next. The case files in
-    [Wireshark for Security](#wireshark) work through these with real captures.'''),
+    [Wireshark Packet Analysis](#wireshark) work through these with real captures.'''),
     ftable('Suspicious patterns', [
         ['Clear-text logins on the web', 'http.request.method == "POST" && !tls'],
         ['Basic-auth credentials (base64 is not encryption)', 'http.authbasic'],
@@ -368,9 +368,9 @@ blocks = [
         ['Shortcuts "Ctrl+" and "Shift+-"', 'The arrow keys were lost in the printing: it is [[Ctrl+↓]], [[Ctrl+↑]], [[Shift+→]] and so on.', 'see [Keyboard shortcuts](#wireshark-ref/keys)'],
     ], 'Corrections'),
 
-    H2('Practise', 'practise'),
+    H2('Practice', 'practice'),
     EX('wsref-ex-translate', 'Translate questions into filters', 'think',
-       '''Write a display filter for each question, then check your answers in the packet lab in [Wireshark for Security](#wireshark/lab):
+       '''Write a display filter for each question, then check your answers in the packet lab in [Wireshark Packet Analysis](#wireshark/lab):
        (1) every DNS question asked by 192.168.1.23; (2) every TCP connection attempt to a port other than 443; (3) HTTP responses that were
        errors; (4) all traffic between 192.168.1.23 and 192.168.1.60 except ARP; (5) the TLS Client Hello for any site whose name contains "lab".''',
        '''

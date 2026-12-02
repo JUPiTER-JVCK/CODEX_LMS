@@ -61,8 +61,9 @@ blocks = [
     inside these pages, is a **server**: an ordinary program that waits on a port and answers whoever connects. Nothing about the
     hardware makes something a server. In this chapter you will run servers on your Mac, look inside the request loop that every
     web framework hides, learn how Linux and macOS keep a server running after you log out, read server logs like a sysadmin, and
-    route requests with nginx, the reverse proxy in front of a large share of the web. The next three chapters build on this one:
-    APIs are what servers offer, encryption is how they protect it, and the cloud is where most of them now run.'''),
+    route requests with nginx, the reverse proxy in front of a large share of the web. The chapters on either side build on this one:
+    [Web APIs](#apis), just before it, covers what servers offer; [Cloud Computing](#cloud), next, is where most of them now run; and the
+    Security part after that explains how they protect what they serve.'''),
 
     H2('What a server really is', 'model'),
     P('''A server is a process that asks the kernel for a listening socket on an address and port, then loops: accept a connection,
@@ -622,8 +623,8 @@ blocks = [
     PROJECT('servers-pr-status-a-supervised-service', 'status: a supervised service with a health check', 'intermediate', 45,
             ['http.server', 'launchd', 'health checks', 'log parsing'],
             P('''Turn `api_server.py` into something you would be happy to leave running: a service that starts at login, restarts when it dies,
-            logs in a format you can parse, and exposes a health check that a monitor can poll. The API client you write in the next chapter
-            talks to this server, so keep it.'''),
+            logs in a format you can parse, and exposes a health check that a monitor can poll. The `devices` client from the [Web APIs](#apis)
+            project talks to this server, so keep it.'''),
             H3('1. Add structured logging'),
             P('''Override `log_message` in the handler so every request is logged as one JSON object per line with the time, client, method,
             path, status and duration in milliseconds. JSON lines are easy to filter with `jq` and to ship to a log system later. Record the

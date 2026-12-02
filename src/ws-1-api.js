@@ -1,4 +1,4 @@
-/* Servers, APIs & Cloud widgets, part 1: API console (against the in-page practice server) and a token-bucket rate limiter. */
+/* Web APIs chapter widgets: API console (against the in-page practice server) and a token-bucket rate limiter. */
 (function () {
   'use strict';
   var K = window.__core, $ = K.$, $$ = K.$$, esc = K.esc, h = K.h, W = window.__widgets = window.__widgets || {};
