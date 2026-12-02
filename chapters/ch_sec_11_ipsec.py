@@ -416,4 +416,4 @@ CHAPTER = chapter('ipsec', 'IPsec in Depth',
                    'Walk through the four-message IKEv2 exchange, derive keys from a shared secret, and negotiate a proposal',
                    'Explain the anti-replay window, NAT traversal, DPD, and why a tunnel can be up and still carry nothing',
                    'Configure and read a strongSwan site-to-site tunnel, diagnose the usual failures, and choose safe algorithms and authentication'],
-                  blocks, terms, part='sec', section='Network Security', file='42.03-ipsec.gm')
+                  blocks, terms, part='sec', file='42.03-ipsec.gm')

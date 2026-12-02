@@ -388,4 +388,4 @@ CHAPTER = chapter('crypto-signatures', 'Digital Signatures',
                    'Show how a repeated ECDSA nonce reveals the private key, and name the defences',
                    'Find the signatures that protect a Mac: code signing, notarization, Git commits, TLS and tokens',
                    'Avoid algorithm confusion and signing the wrong thing, and say why trusting the key is a separate question']
-                  , blocks, terms, part='sec', section='Trust and PKI', file='41.06-signatures.gm')
+                  , blocks, terms, part='sec', file='41.06-signatures.gm')

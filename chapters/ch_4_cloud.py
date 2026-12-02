@@ -445,7 +445,7 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
 blocks += [
     H2('Glossary and next steps'),
     P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; containerise a service and run it with the right port and bind address; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
-    P("That closes the Servers, APIs & Cloud part. Next: the Security part opens with [Cryptography Foundations](#crypto). Tokens, signed webhooks, SSH keys and HTTPS have all appeared earlier in the book as things that simply work; the next eleven chapters take them apart, from plaintext and ciphers to certificates, TLS and IPsec. For how a cloud setup looks to an attacker, the [Modern Attack Surface](#hack-modern) chapter audits IAM and containers the way a tester would."),
+    P("That closes the Servers & Cloud part. Next: the Security part opens with [Cryptography Foundations](#crypto). Tokens, signed webhooks, SSH keys and HTTPS have all appeared earlier in the book as things that simply work; the next eleven chapters take them apart, from plaintext and ciphers to certificates, TLS and IPsec. For how a cloud setup looks to an attacker, the [Modern Attack Surface](#hack-modern) chapter audits IAM and containers the way a tester would."),
 ]
 
 terms = [

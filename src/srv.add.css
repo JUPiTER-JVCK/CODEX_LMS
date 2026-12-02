@@ -1,5 +1,5 @@
 
-/* ===== Servers, APIs & Cloud part: domain colour + widgets ===== */
+/* ===== Servers & Cloud part: domain colour + widgets ===== */
 :root{--c-srv:#82aef0}
 :root[data-theme="light"]{--c-srv:#2a56b8}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--c-srv:#2a56b8}}

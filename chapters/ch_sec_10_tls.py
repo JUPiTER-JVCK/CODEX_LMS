@@ -256,4 +256,4 @@ CHAPTER = chapter('tls', 'TLS: Encryption in Transit',
                    'Decode a cipher suite, and tell a good one (ECDHE, AEAD) from a weak one',
                    'Explain forward secrecy, session tickets and 0-RTT, and how SNI, ECH, HSTS and mutual TLS fit in',
                    'Inspect a server with openssl and Nmap, configure a sound baseline, and diagnose the common handshake errors'],
-                  blocks, terms, part='sec', section='Network Security', file='42.02-tls.gm')
+                  blocks, terms, part='sec', file='42.02-tls.gm')

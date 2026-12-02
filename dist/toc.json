@@ -31,7 +31,7 @@
   },
   {
    "id": "srv",
-   "title": "Servers, APIs & Cloud"
+   "title": "Servers & Cloud"
   },
   {
    "id": "sec",
@@ -9254,7 +9254,6 @@
    "title": "Cryptography Foundations",
    "sub": "What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable \"random\" numbers break everything, and what cryptography costs",
    "part": "sec",
-   "section": "Cryptography",
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -9314,7 +9313,6 @@
    "title": "Classical Ciphers",
    "sub": "Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication",
    "part": "sec",
-   "section": "Cryptography",
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -9377,7 +9375,6 @@
    "title": "Hashing and MACs",
    "sub": "What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder",
    "part": "sec",
-   "section": "Cryptography",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -9433,7 +9430,6 @@
    "title": "Symmetric Encryption",
    "sub": "DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs",
    "part": "sec",
-   "section": "Encryption",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -9497,7 +9493,6 @@
    "title": "Asymmetric Cryptography",
    "sub": "Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves, hybrid encryption and the post-quantum algorithms that replace them",
    "part": "sec",
-   "section": "Encryption",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -9563,7 +9558,6 @@
    "title": "Digital Signatures",
    "sub": "What a signature proves and does not prove, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks private keys, signatures on a Mac, and the pitfalls of trusting the wrong key",
    "part": "sec",
-   "section": "Trust and PKI",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -9624,7 +9618,6 @@
    "title": "Digital Certificates and PKI",
    "sub": "Binding keys to names: the anatomy of an X.509 certificate, chains of trust, trust stores, issuing and revoking certificates, how the system has failed and how it is guarded, key storage in hardware, and a private CA of your own",
    "part": "sec",
-   "section": "Trust and PKI",
    "time": 130,
    "level": "intermediate",
    "sections": [
@@ -9720,7 +9713,6 @@
    "title": "Blockchain",
    "sub": "Build a hash chain, a Merkle tree and a miner; see how keys, addresses and signed transactions work; and learn how blockchains fail and when they are the right tool",
    "part": "sec",
-   "section": "Blockchain",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -9794,7 +9786,6 @@
    "title": "Network Security Fundamentals",
    "sub": "Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes",
    "part": "sec",
-   "section": "Network Security",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -9857,7 +9848,6 @@
    "title": "TLS: Encryption in Transit",
    "sub": "The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac",
    "part": "sec",
-   "section": "Network Security",
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -9920,7 +9910,6 @@
    "title": "IPsec in Depth",
    "sub": "Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, strongSwan configuration and troubleshooting",
    "part": "sec",
-   "section": "Network Security",
    "time": 120,
    "level": "intermediate",
    "sections": [

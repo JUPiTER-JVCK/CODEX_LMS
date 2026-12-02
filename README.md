@@ -9,7 +9,7 @@ with automatic checks, quizzes and projects.
 
 - 86 chapters in 12 parts, 887 command cards, 397 exercises
 - An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below); each opens with a picture of its central idea and carries 42 interactive models (kill chain, scope checker, ARP poisoning, attack-path graphs, a detection scatter plot built from the lab's own log and more)
-- A **Security** part of eleven chapters in five sections (Cryptography, Encryption, Trust and PKI, Blockchain, Network Security), with twenty interactive labs, seven step-through message sequences and a dozen diagrams placed inside the sections that teach them (see *The Security part* below)
+- A **Security** part of eleven chapters (cryptography, encryption, trust and PKI, blockchain, network security), with twenty interactive labs, seven step-through message sequences and a dozen diagrams placed inside the sections that teach them (see *The Security part* below)
 - A **Learn to Code** part right after the shell, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
 - A Cookies, Tracking and Privacy chapter in the Web part (what a cookie is, `Set-Cookie` attributes, sessions and their attacks, third-party cookies, fingerprinting, profiles and prediction, browser defences, cookie forensics), with nine interactive labs whose rules are checked against a real Chromium
 - A VPNs and Tunnels chapter in the Networking part (WireGuard, IPsec/IKEv2, OpenVPN, MTU, leaks) and an Nmap chapter in the Projects part (scan types, host discovery, version and OS detection, NSE, ndiff, the defender's view), each with interactive diagrams
@@ -142,10 +142,10 @@ The Cookies, Tracking and Privacy chapter (Web development, after the DOM; point
 
 ## The Security part
 
-Eleven chapters in five sidebar sections (a chapter's `section=` argument makes the sidebar show the sub-heading), in an order that builds: every chapter uses tools the earlier ones introduced.
+Eleven chapters listed under one Security heading in the sidebar, in an order that builds: every chapter uses tools the earlier ones introduced. They fall into five groups (the first column below). The sidebar does not show the groups, but a chapter's `section=` argument would make it draw a sub-heading.
 The chapter id `crypto` and the ids of every exercise and checkpoint that already existed are unchanged, so saved progress and links keep working. Wireshark, Nmap and Defending Your Mac and Servers are in the Projects part, and Ethical Hacking has its own part.
 
-| Section | Chapter (id) | Covers |
+| Group | Chapter (id) | Covers |
 |---|---|---|
 | **Cryptography** | Cryptography Foundations (`crypto`) | security goals; plaintext, ciphertext and clear text; Kerckhoffs's principle and how ciphers are attacked; key length, key space, block, digest and other sizes, security strength and NIST equivalences; entropy, TRNG/PRNG/CSPRNG and predictability (a Mersenne Twister clone, a cracked LCG, famous randomness failures); computational overhead, size, latency and longevity limits; levels of encryption; steganography, tokenization and masking |
 | | Classical Ciphers (`crypto-classical`) | substitution (Caesar, ROT13, affine, general), frequency analysis, Vigenère and the index of coincidence, transposition, the XOR cipher (single byte, repeating key, known plaintext), the one-time pad and the two-time pad, stream ciphers and malleability |
@@ -287,8 +287,8 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | Path | What it is |
 |---|---|
 | `data/book.json` | chapters 00-37 and 44-46 plus reference pages, as parsed JSON |
-| `chapters/ch_*.py` | chapters 38-41 (Servers, APIs & Cloud), Encryption (Security) and Wireshark, Nmap and Defending (Projects), written with the helpers in `chapters/lib.py` |
-| `chapters/ch_sec_01..11_*.py` | the eleven Security chapters (`41.01-foundations.gm` to `42.03-ipsec.gm`, in the sections Cryptography, Encryption, Trust and PKI, Blockchain and Network Security) |
+| `chapters/ch_*.py` | chapters 38-41 (Web APIs, Servers & Cloud), Encryption (Security) and Wireshark, Nmap and Defending (Projects), written with the helpers in `chapters/lib.py` |
+| `chapters/ch_sec_01..11_*.py` | the eleven Security chapters (`41.01-foundations.gm` to `42.03-ipsec.gm`, in the groups Cryptography, Encryption, Trust and PKI, Blockchain and Network Security) |
 | `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js`, `src/ws-9-crypto-c.js`, `src/crypto.add.css` | the Security labs, visual models and message sequences, and their styles |
 | `test/cryptoviz.py` | every Security lab driven by clicks, in both themes and at phone width |
 | `data/outcache.json` | real outputs of every runnable block in chapters 38-43 |

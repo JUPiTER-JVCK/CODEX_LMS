@@ -520,4 +520,4 @@ CHAPTER = chapter('crypto-classical', 'Classical Ciphers',
                    'Use XOR correctly: its properties, the XOR cipher, and how to break a single-byte or repeating-key XOR',
                    'Explain the one-time pad, why reusing it (the two-time pad) is fatal, and where the same bug appears in modern ciphers',
                    'Recognise why encryption without authentication is malleable, and what that means for tampering'],
-                  blocks, terms, part='sec', section='Cryptography', file='41.02-classical.gm')
+                  blocks, terms, part='sec', file='41.02-classical.gm')

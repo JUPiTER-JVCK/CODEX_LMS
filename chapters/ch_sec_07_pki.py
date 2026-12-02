@@ -492,4 +492,4 @@ CHAPTER = chapter('crypto-pki', 'Digital Certificates and PKI',
                    'Build your own certificate authority, issue a certificate with the right names and serve HTTPS with it',
                    'Compare CRL, OCSP, stapling and short-lived certificates, and explain Certificate Transparency and CAA',
                    'Protect keys with hardware and escrow, manage their lifecycle, and choose the right tool for each cryptographic job'],
-                  blocks, terms, part='sec', section='Trust and PKI', file='41.07-pki.gm')
+                  blocks, terms, part='sec', file='41.07-pki.gm')

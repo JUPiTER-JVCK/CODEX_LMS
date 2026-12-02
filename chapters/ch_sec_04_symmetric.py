@@ -510,4 +510,4 @@ CHAPTER = chapter('crypto-symmetric', 'Symmetric Encryption',
                    'Choose a mode of operation, recognise ECB and a padding oracle, and say why an AEAD is the default',
                    'Derive keys with HKDF, explain envelope encryption, and weigh the per-message overhead of each mode',
                    'Encrypt data on a Mac at the right level (disk, volume, file) with a tool that gets the details right'],
-                  blocks, terms, part='sec', section='Encryption', file='41.04-symmetric.gm')
+                  blocks, terms, part='sec', file='41.04-symmetric.gm')
