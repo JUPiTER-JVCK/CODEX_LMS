@@ -77,7 +77,7 @@
       ],
       [
        "Time",
-       "Roughly 30 hours of reading and practice, plus time for the projects",
+       "Roughly 120 hours of reading and practice for the whole book, plus time for the projects",
        "Each chapter lists its own estimate; work in sessions of 45 to 90 minutes"
       ]
      ],
@@ -222,7 +222,7 @@
       ],
       [
        "Checkpoint",
-       "Five or six questions with explanations",
+       "Four to eight questions with explanations",
        "Answer from memory; the explanation matters more than the score"
       ],
       [
@@ -394,14 +394,14 @@
     },
     {
      "t": "p",
-     "text": "The book has ten parts that build on each other, then a Projects part (Wireshark, Nmap, hardening and two capstones) and a Reference part. You can jump around, but the order is chosen so that each chapter only uses what came before it.",
+     "text": "The book has ten parts that build on each other, then a Projects part (Wireshark, Nmap, the HTTP Client Workbench, hardening and two capstones) and a Reference part. You can jump around, but the order is chosen so that each chapter only uses what came before it.",
      "line": 137
     },
     {
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-05 ──▶ ⟪y:ZSH⟫ 06-11 ──▶ ⟪m:LEARN TO CODE⟫ 12-21 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 22-30 ──▶ ⟪m:PYTHON⟫ 31-39 ──▶ ⟪r:WEB⟫ 40-50 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS & CLOUD⟫ 51-52 ──▶ ⟪r:SECURITY⟫ 53-63 ──┐\n     services, logs,           ciphers to PKI,  │\n     nginx, cloud              blockchain, TLS  │\n  ┌─────────────────────────────────────────────┘\n  └▶ ⟪r:ETHICAL HACKING⟫ 64-75 ──▶ ⟪r:PROJECTS⟫ 76-81\n     attack your own lab,      Wireshark, nmap, hardening,\n     then detect and report    netkit, LAN dashboard, roadmap",
+     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-05 ──▶ ⟪y:ZSH⟫ 06-11 ──▶ ⟪m:LEARN TO CODE⟫ 12-21 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 22-30 ──▶ ⟪m:PYTHON⟫ 31-39 ──▶ ⟪r:WEB⟫ 40-50 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS & CLOUD⟫ 51-52 ──▶ ⟪r:SECURITY⟫ 53-63 ──┐\n     services, logs,           ciphers to PKI,  │\n     nginx, cloud              blockchain, TLS  │\n  ┌─────────────────────────────────────────────┘\n  └▶ ⟪r:ETHICAL HACKING⟫ 64-75 ──▶ ⟪r:PROJECTS⟫ 76-82\n     attack your own lab,      Wireshark, nmap, HTTP client,\n     then detect and report    hardening, netkit, LAN dashboard, roadmap",
      "line": 139
     },
     {
@@ -413,7 +413,7 @@
      ],
      "rows": [
       [
-       "Start",
+       "Start here",
        "[Welcome](#welcome), [Setting up your lab](#setup)",
        "Open Terminal and PyCharm, run commands from Homebrew, and have the `~/lab` practice folder ready"
       ],
@@ -423,7 +423,7 @@
        "Convert between binary, hex and decimal, name every layer a packet passes through, compute a subnet by hand, trace a program on paper and use git"
       ],
       [
-       "zsh",
+       "The shell (zsh)",
        "[zsh basics](#zsh-basics), [Files and permissions](#files), [Streams, redirection and pipes](#pipes), [Text-processing toolkit](#text), [Shell scripting](#scripting), [System and processes](#system)",
        "Move through the filesystem, chain commands into pipelines, reshape log data with `awk` and `sed`, and write scripts such as `netcheck.zsh`"
       ],
@@ -433,9 +433,9 @@
        "Write and debug small programs in Python and JavaScript, and say why each idea exists: the ideas behind your shell scripts, taught from scratch (optional if you already code)"
       ],
       [
-       "Network",
-       "[See your own network](#net-local), [Reachability and path](#net-reach), [DNS](#dns), [HTTP and TLS](#http), [Ports and scanning](#ports), [Packet capture](#capture), [SSH](#ssh), [Troubleshooting](#troubleshoot)",
-       "Read your interface and routing table, measure latency and loss, query DNS, speak HTTP by hand, scan your own LAN, capture packets with `tcpdump`, tunnel with SSH, and diagnose an outage layer by layer"
+       "Networking",
+       "[See your own network](#net-local), [Reachability and path](#net-reach), [DNS](#dns), [HTTP and TLS](#http), [Ports and scanning](#ports), [Packet capture](#capture), [SSH](#ssh), [VPNs and tunnels](#vpn), [Troubleshooting](#troubleshoot)",
+       "Read your interface and routing table, measure latency and loss, query DNS, speak HTTP by hand, scan your own LAN, capture packets with `tcpdump`, tunnel with SSH, compare WireGuard, IPsec and OpenVPN tunnels, and diagnose an outage layer by layer"
       ],
       [
        "Python",
@@ -443,7 +443,7 @@
        "Write, test and debug Python programs, and build a threaded port scanner, a log analyzer and a subnet calculator"
       ],
       [
-       "Web",
+       "Web development",
        "[How the web works](#web-intro), [HTML](#html), [CSS](#css), [JavaScript fundamentals](#js-basics), [JavaScript in depth](#js-deeper), [DevTools and the console](#devtools), [The DOM](#dom), [Cookies, tracking and privacy](#cookies), [XML](#xml), [Node.js](#node), [Web APIs](#apis)",
        "Build and style pages, write modern JavaScript, drive the browser console and DevTools, manipulate the DOM and handle events, read and build cookies and explain how tracking works, parse XML with XPath, write servers and APIs with Node.js, and call, secure and verify web APIs"
       ],
@@ -464,8 +464,8 @@
       ],
       [
        "Projects",
-       "[Wireshark](#wireshark), [Nmap](#nmap), [Defending your Mac and servers](#defend), [Capstone: netkit](#capstone), [Capstone: LAN dashboard](#web-capstone), [What next](#next)",
-       "Filter and dissect captures, scan your own network like an auditor, audit and harden a Mac and a Linux server, triage logs and respond to an incident, then combine everything into an installable command-line tool and a full-stack web app, and know where to go afterwards"
+       "[Wireshark](#wireshark), [Nmap](#nmap), [HTTP Client Workbench](#httpclient), [Defending your Mac and servers](#defend), [Capstone: netkit](#capstone), [Capstone: LAN dashboard](#web-capstone), [What next](#next)",
+       "Filter and dissect captures, scan your own network like an auditor, send and read HTTP requests, map a site from what it publishes and look up a name or an address with a workbench that follows safe rules, audit and harden a Mac and a Linux server, triage logs and respond to an incident, then combine everything into an installable command-line tool and a full-stack web app, and know where to go afterwards"
       ],
       [
        "Reference",
@@ -38940,7 +38940,7 @@
     },
     {
      "t": "p",
-     "text": "You can find and read the address behind any name. Continue to the next chapter on HTTP and `curl`, where you talk to the server at that address and read its response.",
+     "text": "You can find and read the address behind any name. Continue to [HTTP and TLS](#http), the next chapter, where you talk to the server at that address with `curl` and read its response.",
      "line": 809
     }
    ],
@@ -110557,7 +110557,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "You started with a terminal prompt and a question about what a packet is. You now read `tcpdump` output, resolve names by hand, write zsh scripts, parse logs with `awk`, talk to servers in Python, and ship a tested package. This chapter does not teach anything new. It shows where each road leads, what to read, where to practice safely, and how to keep going without a schedule that depends on motivation.",
+     "text": "You started with a terminal prompt and a question about what a packet is. You now read `tcpdump` output, resolve names by hand, write zsh scripts, parse logs with `awk`, talk to servers in Python, and ship a tested package. If you also worked through the later parts, you write small programs in two languages, call and build web APIs, use cryptography correctly, read a TLS handshake and test a system the way an attacker would, with permission and in your own lab. This chapter does not teach anything new. It shows where each road leads, what to read, where to practice safely, and how to keep going without a schedule that depends on motivation.",
      "line": 13
     },
     {
@@ -110606,6 +110606,11 @@
        "[System](#system)"
       ],
       [
+       "Write, step through and debug small programs in Python and JavaScript",
+       "a delivery program with a class, a list of dictionaries, a counting dictionary and tests, working on many maps",
+       "[Learn to Code](#code-hello) to [its capstone](#code-capstone)"
+      ],
+      [
        "Read and do subnet maths",
        "plan a VLSM layout by hand",
        "[Addressing](#addressing)"
@@ -110644,6 +110649,11 @@
        "Work on remote machines",
        "keys, `~/.ssh/config`, tunnels, `rsync`",
        "[SSH](#ssh)"
+      ],
+      [
+       "Explain and compare tunnels",
+       "tunnel overhead, MTU and MSS worked out; a WireGuard config and `wg show` read; a leak found",
+       "[VPNs and Tunnels](#vpn)"
       ],
       [
        "Diagnose by layers",
@@ -110686,6 +110696,11 @@
        "[DOM](#dom)"
       ],
       [
+       "Read, set and audit cookies, and explain how tracking works",
+       "a `Set-Cookie` header with safe attributes; a browser cookie store read with `sqlite3`",
+       "[Cookies, Tracking and Privacy](#cookies)"
+      ],
+      [
        "Parse and query XML",
        "XPath on RSS and plists, `xmllint`",
        "[XML](#xml)"
@@ -110696,9 +110711,44 @@
        "[Node.js](#node)"
       ],
       [
+       "Call, design and secure a web API",
+       "a client that retries only what is safe and backs off; a signed webhook verified",
+       "[Web APIs](#apis)"
+      ],
+      [
        "Ship a full-stack app",
        "the LAN dashboard",
        "[Web capstone](#web-capstone)"
+      ],
+      [
+       "Run a service and plan a small cloud setup",
+       "a supervised service with a health check; VPC reachability predicted from the routes; an IAM policy read and written",
+       "[Server Basics](#servers), [Cloud](#cloud)"
+      ],
+      [
+       "Use cryptography correctly",
+       "AES-GCM and signatures tried in code; a certificate chain read field by field; your own certificate authority",
+       "[Cryptography Foundations](#crypto) to [Digital Certificates and PKI](#crypto-pki)"
+      ],
+      [
+       "Read a TLS handshake, an IPsec tunnel and a firewall rule set",
+       "a TLS 1.3 handshake step by step; ESP overhead calculated; rules ordered with default deny",
+       "[Network Security Fundamentals](#netsec), [TLS](#tls), [IPsec](#ipsec)"
+      ],
+      [
+       "Test a system the way an attacker would, with permission, and report it",
+       "a scoped lab, detections mapped to ATT&CK, and a finding someone else can act on",
+       "[Rules, Law and Your Lab](#hack-rules) to [Defence and Reporting](#hack-blue)"
+      ],
+      [
+       "Dissect captures, scan like an auditor and probe a service",
+       "a display filter for a scan or a DNS exfiltration; two nmap scans diffed; a site mapped from `robots.txt`",
+       "[Wireshark](#wireshark), [Nmap](#nmap), [HTTP Client Workbench](#httpclient)"
+      ],
+      [
+       "Audit and harden a Mac and a Linux server, and respond to an incident",
+       "a baseline you can diff; fail2ban and Lynis run; log lines triaged",
+       "[Defending Your Mac and Servers](#defend)"
       ]
      ],
      "title": "",
@@ -110766,36 +110816,36 @@
     {
      "t": "h",
      "level": 3,
-     "text": "Track 1: Network security fundamentals",
-     "id": "track-1-network-security-fundamentals",
+     "text": "Track 1: Security in practice",
+     "id": "track-1-security-in-practice",
      "line": 63
     },
     {
      "t": "p",
-     "text": "Security work starts with an accurate model of what a system does, which is what you have been building. Add these concepts, in this order:",
+     "text": "The Security and Ethical Hacking parts and the Projects chapters already take you a long way down this track, so do them first if you skipped them: [Cryptography Foundations](#crypto) and the chapters after it, [Network Security Fundamentals](#netsec), [Rules, Law and Your Lab](#hack-rules) and [Defending Your Mac and Servers](#defend). What this track adds is practice on systems that are not made up. Work on these, in this order:",
      "line": 65
     },
     {
      "t": "ul",
      "items": [
       {
-       "text": "**Threat modelling**: what is valuable, who could attack it, how. Draw your home network and mark where an attacker could be: the Wi-Fi, a malicious web page, a compromised IoT device, a stolen laptop.",
+       "text": "**Threat modelling**: what is valuable, who could attack it, how. [Rules, Law and Your Lab](#hack-rules) gives you the kill chain and ATT&CK as a shared vocabulary; now draw your home network and mark where an attacker could be: the Wi-Fi, a malicious web page, a compromised IoT device, a stolen laptop.",
        "children": []
       },
       {
-       "text": "**Cryptography as a user**: hashing versus encryption versus signing, why passwords are stored with slow salted hashes (`argon2`, `bcrypt`, `scrypt`), what TLS certificates prove. Use `openssl` and `hashlib` to see each one.",
+       "text": "**Cryptography in real systems**: the Security part builds each primitive from scratch; now meet them in the wild. Hashing versus encryption versus signing, why passwords are stored with slow salted hashes (`argon2`, `bcrypt`, `scrypt`), what TLS certificates prove. Use `openssl` and `hashlib` on a service you run to see each one.",
        "children": []
       },
       {
-       "text": "**The web attack classes**: injection, broken authentication, cross-site scripting, request forgery. The OWASP Top 10 lists them with examples.",
+       "text": "**The web attack classes**: injection, broken authentication, cross-site scripting, request forgery. [Web and API Attacks](#hack-web) walks through them against your own lab; the OWASP Top 10 lists them all with examples.",
        "children": []
       },
       {
-       "text": "**Network defence**: segmentation (VLANs), firewalls (`pf` on macOS, `nftables` on Linux), logs and what normal looks like. A scan, a brute-force attempt and a DNS tunnel all show up in logs you already know how to analyse.",
+       "text": "**Network defence**: segmentation (VLANs), firewalls (`pf` on macOS, `nftables` on Linux), logs and what normal looks like. [Network Security Fundamentals](#netsec) and [Defending Your Mac and Servers](#defend) set the baseline. A scan, a brute-force attempt and a DNS tunnel all show up in logs you already know how to analyse.",
        "children": []
       },
       {
-       "text": "**Reconnaissance tools** you already use responsibly: `nmap`, `dig`, `curl`, Wireshark. Add `nmap` NSE scripts in the safe categories, only on your own lab.",
+       "text": "**Reconnaissance tools** you already use responsibly: `nmap`, `dig`, `curl`, Wireshark ([OSINT](#hack-osint), [Active Reconnaissance](#hack-enum) and [Nmap](#nmap) cover them). Add `nmap` NSE scripts in the safe categories, only on your own lab.",
        "children": []
       }
      ],
@@ -110905,7 +110955,7 @@
     },
     {
      "t": "p",
-     "text": "The Linux topics that repay study: users, groups and `sudoers`; systemd units and timers (the equivalent of `launchd`); `journalctl`; `cron`; the filesystem hierarchy standard (`/etc`, `/var/log`, `/srv`); disk and LVM basics; SSH hardening ([SSH](#ssh) has the checklist); and a firewall with a default-deny inbound policy. A first project: build a small server VM that runs your `api_server.py` as a systemd service behind a firewall that allows only SSH and port 8080, and check from your Mac with `portscan.py` (your own VM, so allowed) that nothing else is open.",
+     "text": "The Linux topics that repay study: users, groups and `sudoers`; systemd units and timers (the equivalent of `launchd`; [Server Basics](#servers) has a unit file and a server's first fifteen minutes); `journalctl`; `cron`; the filesystem hierarchy standard (`/etc`, `/var/log`, `/srv`); disk and LVM basics; SSH hardening ([SSH](#ssh) has the checklist); and a firewall with a default-deny inbound policy. A first project: build a small server VM that runs your `api_server.py` as a systemd service behind a firewall that allows only SSH and port 8080, and check from your Mac with `portscan.py` (your own VM, so allowed) that nothing else is open.",
      "line": 98
     },
     {
@@ -111032,7 +111082,7 @@
        "children": []
       },
       {
-       "text": "**APIs**: most services expose REST or GraphQL. You know HTTP, so reading an API reference is mostly learning what the endpoints are called. Use `requests` and `curl | jq` side by side.",
+       "text": "**APIs**: most services expose REST or GraphQL. You know HTTP, so reading an API reference is mostly learning what the endpoints are called ([Web APIs](#apis) covers the craft). Use `requests` and `curl | jq` side by side.",
        "children": []
       }
      ],
@@ -111092,11 +111142,11 @@
        "children": []
       },
       {
-       "text": "**Web security**: the OWASP Top 10, cookies (`HttpOnly`, `Secure`, `SameSite`), Content Security Policy, authentication with sessions vs tokens. Practise on deliberately vulnerable apps such as OWASP Juice Shop, run locally.",
+       "text": "**Web security**: the OWASP Top 10, cookies (`HttpOnly`, `Secure`, `SameSite`; see [Cookies, Tracking and Privacy](#cookies)), Content Security Policy, authentication with sessions vs tokens ([Web APIs](#apis)). Practise on deliberately vulnerable apps such as OWASP Juice Shop, run locally as [Rules, Law and Your Lab](#hack-rules) sets up.",
        "children": []
       },
       {
-       "text": "**Deployment**: a reverse proxy (Caddy or nginx) with TLS on a Pi in your lab, a process manager, logs. The networking part of this book is exactly what you need to debug it.",
+       "text": "**Deployment**: a reverse proxy (Caddy or nginx) with TLS on a Pi in your lab, a process manager, logs ([Server Basics](#servers) and [Cloud Computing](#cloud) are the starting points). The networking part of this book is exactly what you need to debug it.",
        "children": []
       }
      ],
@@ -111303,7 +111353,7 @@
       [
        "OverTheWire \"Bandit\"",
        "SSH into a series of Linux wargame levels, each a small shell puzzle",
-       "The shell, files, permissions, `ssh`, pipes. Start here, it matches [Part 2](#files)."
+       "The shell, files, permissions, `ssh`, pipes. Start here, it matches [the shell part](#zsh-basics)."
       ],
       [
        "Exercism (Python track)",
@@ -111820,6 +111870,26 @@
       },
       {
        "text": "[ ] I can package a project so another person can install it with one command.",
+       "children": []
+      },
+      {
+       "text": "[ ] I can write a small program in Python and in JavaScript, step through it line by line and say why it behaves as it does.",
+       "children": []
+      },
+      {
+       "text": "[ ] I can read a `Set-Cookie` header and say which requests will carry the cookie back and which attack each attribute stops.",
+       "children": []
+      },
+      {
+       "text": "[ ] I can tell a hash, a MAC, an encryption and a signature apart, and pick the right one (and a safe mode such as AES-GCM) for a job.",
+       "children": []
+      },
+      {
+       "text": "[ ] I can read a certificate chain and a TLS handshake and say what a mistake in either would let an attacker do.",
+       "children": []
+      },
+      {
+       "text": "[ ] I can scope a test in writing, run it in my own lab, and write up the finding so that someone else can fix it.",
        "children": []
       },
       {

@@ -1,9 +1,9 @@
 # CODEX_LMS
 
 A hands-on, book-style course for learning on a Mac: macOS Terminal (zsh), how to write code at all (Python and JavaScript side by side, with a robot you can watch), networking (including VPNs and tunnels), Python, web development
-(HTML, CSS, JavaScript, DevTools, DOM, XML, cookies and tracking, Node.js), servers, APIs and cloud, and security (an eleven-chapter Security part:
+(HTML, CSS, JavaScript, DevTools, DOM, cookies and tracking, XML, Node.js, web APIs), servers and cloud, and security (an eleven-chapter Security part:
 cryptography from plaintext and ciphers to PKI, blockchain, and network security from firewalls to TLS and IPsec; an Ethical Hacking part; and, in Projects, Wireshark packet analysis (with a Lua dissector you write yourself), nmap scanning,
-hardening, log triage and incident response). It is one
+an HTTP client workbench, hardening, log triage and incident response). It is one
 self-contained web page with runnable Python and JavaScript, a simulated terminal, interactive labs, exercises
 with automatic checks, quizzes and projects.
 
@@ -18,9 +18,31 @@ with automatic checks, quizzes and projects.
 - Python runs in the browser (Pyodide); JavaScript runs in a sandbox with a built-in practice REST API
 - Light, dark and system themes; works on phones
 - Nothing is downloaded when you open it: the fonts are bundled in the page, and `test/offline.py` fails CI if a request ever leaves it
-- 19 interactive labs placed inside the sections they teach (bit switches, logic gates, packet dissector, cron explainer and more)
+- 19 interactive labs in the first lab set, placed inside the sections they teach (bit switches, logic gates, packet dissector, cron explainer and more); the chapters listed above bring their own, described in the sections below
 
 ![A chapter in dark mode](docs/screenshots/chapter-dark.png)
+
+## The book at a glance
+
+Twelve parts, in the order of the sidebar. The numbers are the ones the sidebar and each chapter's header show; they follow the order of the chapter files, so
+they move when a chapter is added. Links, saved progress and the app's table of contents use the chapter **id** (for example `net-reach`), which does not.
+
+| Part | Numbers | Count | What is in it |
+|---|---|---|---|
+| Start here | 00-01 | 2 | Welcome, Setting Up Your Lab |
+| Foundations | 02-05 | 4 | How Computers Work, How Networks Work, Addressing & Subnetting, Thinking Like a Programmer |
+| The shell (zsh) | 06-11 | 6 | zsh Fundamentals, Files, Folders & Permissions, Streams, Redirection & Pipes, The Text-Processing Toolkit, Shell Scripting in zsh, System, Processes & macOS Tools |
+| Learn to Code | 12-21 | 10 | Meet Bit, Variables and Values, Decisions, Loops, Functions, Lists, Dictionaries, Errors and Debugging, Objects and Classes, Capstone: Bit’s Delivery Run |
+| Networking | 22-30 | 9 | See Your Own Network, Reachability, Latency & Path, DNS, HTTP and TLS, Ports and Scanning, Packet Capture, Remote Access with SSH, VPNs and Tunnels, Troubleshooting a Network |
+| Python | 31-39 | 9 | Getting Started with Python, Python Basics, Python Control Flow, Python Data Structures, Files and Regular Expressions, Errors, Debugging & Testing, Modules and Packages, Classes and Idiomatic Python, Python for Networking |
+| Web development | 40-50 | 11 | How the Web Works, HTML, CSS, JavaScript Fundamentals, JavaScript in Depth, Browser DevTools, The DOM, Cookies, Tracking and Privacy, XML and Friends, Node.js, Web APIs |
+| Servers & Cloud | 51-52 | 2 | Server Basics, Cloud Computing |
+| Security | 53-63 | 11 | Cryptography Foundations, Classical Ciphers, Hashing and MACs, Symmetric Encryption, Asymmetric Cryptography, Digital Signatures, Digital Certificates and PKI, Blockchain, Network Security Fundamentals, TLS: Encryption in Transit, IPsec in Depth |
+| Ethical Hacking | 64-75 | 12 | Rules, Law and Your Lab, OSINT and Passive Reconnaissance, DNS Through an Attacker's Eyes, Active Reconnaissance, Physical and Local Access, User and Identity Security, SSH, Attack, Pivot, Defend, Spoofing and Man-in-the-Middle, Web and API Attacks, Privilege Escalation, The Modern Attack Surface, Defence and Reporting |
+| Projects | 76-82 | 7 | Wireshark Packet Analysis, Scanning with Nmap, The HTTP Client Workbench, Defending Your Mac and Servers, Capstone: netkit, Capstone: a LAN Dashboard, Where to Go From Here |
+| Reference | 83-86 | 4 | Cheat Sheets, Cisco IOS Cheat Sheet, Wireshark Cheat Sheet, Fixes |
+
+`dist/toc.json` carries the same list, and the Welcome chapter's map of the book (a diagram and a table) repeats it, so it has to be updated with it whenever a chapter is added or moved.
 
 ## Read it locally
 
@@ -35,7 +57,7 @@ in-page Python needs to be served over HTTP.
 - **Theme:** the button in the top bar cycles **System, Light, Dark**. System follows your operating system live.
   The choice is saved with your progress.
 - **Palette:** neutral greys, black and white with a single accent colour. Code keeps desaturated syntax colours so it stays readable.
-- **Layout:** a compact 15px reading column with Inter and JetBrains Mono, both bundled in the page (`src/fonts/`), so there is no font server to contact.
+- **Layout:** a reading column up to 868 px wide, with Inter at 16.5 px (16 px on a phone) for text and JetBrains Mono for code, both bundled in the page (`src/fonts/`), so there is no font server to contact.
 - **Diagrams and command output** sit on a strict monospace grid. `tools/lint_ascii.py` and `test/ascii.py` fail the build if a box
   border drifts or if anything meant to line up falls back to a proportional font.
 
@@ -79,7 +101,8 @@ on every map in Python and in JavaScript and both leave the same log of events, 
 ## Interactive labs
 
 Each lab sits next to the explanation it belongs to, not in a separate gallery. They are keyboard-operable, work on phones, and
-respect reduced-motion settings.
+respect reduced-motion settings. Nineteen of these rows are the labs built from `packages/labs` (see *Adding a lab*); the TCP flags byte is a figure in the Wireshark Cheat
+Sheet. The VPN, nmap, cookie, HTTP client, Security and Ethical Hacking labs have their own sections below.
 
 | Lab | Where you find it | What it shows |
 |---|---|---|
@@ -160,7 +183,7 @@ The rules the labs apply are in `src/ws-9-httpclient-engine.js` (`window.__hc`).
 ## The Security part
 
 Eleven chapters listed under one Security heading in the sidebar, in an order that builds: every chapter uses tools the earlier ones introduced. They fall into five groups (the first column below). The sidebar does not show the groups, but a chapter's `section=` argument would make it draw a sub-heading.
-The chapter id `crypto` and the ids of every exercise and checkpoint that already existed are unchanged, so saved progress and links keep working. Wireshark, Nmap and Defending Your Mac and Servers are in the Projects part, and Ethical Hacking has its own part.
+The chapter id `crypto` and the ids of every exercise and checkpoint that already existed are unchanged, so saved progress and links keep working. Wireshark, Nmap, the HTTP Client Workbench and Defending Your Mac and Servers are in the Projects part, and Ethical Hacking has its own part.
 
 | Group | Chapter (id) | Covers |
 |---|---|---|
@@ -178,7 +201,7 @@ The chapter id `crypto` and the ids of every exercise and checkpoint that alread
 
 The VPNs and Tunnels chapter stays in the Networking part (it compares IPsec with WireGuard and OpenVPN) and points at the IPsec chapter; Wireshark and Nmap (Projects) are the tools that show what these controls look like on the wire, and the chapters link to them.
 
-Twenty labs sit inside the sections they teach, in `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js` and `src/ws-9-crypto-c.js` (styles in `src/crypto.add.css`). The first fifteen use your browser's real Web Crypto, so the numbers are measured, not drawn; the last five are visual models whose arithmetic is checked against published values.
+Twenty labs sit inside the sections they teach, in `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js` and `src/ws-9-crypto-c.js` (styles in `src/crypto.add.css`). Where a lab runs something (the cost benchmark, the ECB picture, sign and verify, and the entropy lab's random numbers) it uses your browser's real Web Crypto, so those numbers are measured, not drawn; the others compute in plain JavaScript. The last five (`ws-9-crypto-c.js`) are visual models whose arithmetic is checked against published values. Three older widgets in `src/ws-2-crypto.js` (the Cipher lab, Diffie-Hellman by hand and the TLS 1.3 handshake) sit in the same chapters and are not part of the twenty.
 
 | Lab | Where you find it | What it shows |
 |---|---|---|
@@ -253,7 +276,7 @@ Each chapter opens with a line-art picture of its central idea (`hkhero`), and t
 `hkdnslog`, `hkauthlog` and `hkbaseline` read the practice terminal's own `sec/dns.txt`, `sec/auth.txt` and `sec/suid*.txt` from the book data, so the pictures and the files always agree. `hkpath` and `hkiam` are one engine (`window.__hk.pathgraph`) with two data sets. The step-through diagrams use the shared sequence widget (`src/ws-9-seq.js`), which gained an optional per-step `state` table for things like an ARP cache or `known_hosts`.
 
 Every exercise is detection, validation or classification of given data (a saved log, a snapshot, a policy document, a device's settings); none sends a live attack, guesses a real credential, or gives working intrusion code. `tools/add_hack_lab.py` adds the course's made-up lab files under `~/lab/sec/`
-in the practice terminal (an SSH auth log, a DNS zone transfer, an ARP table and more, named so the older chapters' `*.log` globs are unaffected) and ten practice-terminal missions; `test/hacklab.py` checks them in a real browser.
+in the practice terminal (an SSH auth log, a DNS zone transfer, an ARP table and more, named so the older chapters' `*.log` globs are unaffected) and nine practice-terminal missions; `test/hacklab.py` checks them in a real browser.
 
 ## Reference figures
 
@@ -303,15 +326,18 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 
 | Path | What it is |
 |---|---|
-| `data/book.json` | chapters 00-37 and 44-46 plus reference pages, as parsed JSON |
-| `chapters/ch_*.py` | chapters 38-41 (Web APIs, Servers & Cloud), Encryption (Security) and Wireshark, Nmap and Defending (Projects), written with the helpers in `chapters/lib.py` |
+| `data/book.json` | chapters 00-37, 44-46, 90 and 91 (Welcome to Node.js, the two capstones, Where to Go From Here, the Cheat Sheets and Fixes) as parsed JSON, plus the practice terminal's lab files and missions |
+| `chapters/ch_*.py` | the 44 chapters that are not in `data/book.json`, written with the helpers in `chapters/lib.py`: Web APIs, Server Basics, Cloud, Wireshark, Defending and the Cisco IOS sheet (`ch_2_apis.py`, `ch_1_servers.py`, `ch_4_cloud.py`, `ch_5_wireshark.py`, `ch_6_defend.py`, `ch_7_cisco.py`), plus the families named in the rows below (`ch_code_*`, `ch_sec_*`, `ch_hack_*`, VPN, Nmap, cookies, HTTP client, the Wireshark Cheat Sheet) |
+| `chapters/ch_code_*.py`, `chapters/codetrace.py` | the ten Learn to Code chapters (`11.01-code-hello.gm` to `11.10-code-capstone.gm`) and the recorder that traces their Python at build time |
+| `src/ws-code-a-core.js`, `ws-code-b-step.js`, `ws-code-c-try.js`, `ws-code-d-grid.js`, `src/code.add.css` | the Learn to Code widgets (shared language switch and value drawing, `codestep`, `codetry`, `bitgrid`) and their styles |
+| `test/code_pairs.py`, `test/codeviz.py` | every JavaScript example against its Python twin under `node`, and every Bit mission, stepper and editor in a real browser |
 | `chapters/ch_sec_01..11_*.py` | the eleven Security chapters (`41.01-foundations.gm` to `42.03-ipsec.gm`, in the groups Cryptography, Encryption, Trust and PKI, Blockchain and Network Security) |
 | `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js`, `src/ws-9-crypto-c.js`, `src/crypto.add.css` | the Security labs, visual models and message sequences, and their styles |
 | `test/cryptoviz.py` | every Security lab driven by clicks, in both themes and at phone width |
-| `data/outcache.json` | real outputs of every runnable block in chapters 38-43 |
+| `data/outcache.json` | real outputs of the runnable blocks in `chapters/*.py` (`test/blocks.py --update` refreshes them) |
 | `src/engine.js` | page engine: rendering, navigation, search, progress, runners, earlier widgets |
-| `src/ws-1..4-*.js`, `src/srv.add.css` | labs for chapters 38-41 |
-| `src/ws-5-pcap.js`, `ws-6-pcapcols.js`, `ws-7-pktlab.js`, `ws-8-triage.js`, `src/sec.add.css` | the Wireshark packet lab and the log-triage drill for chapters 42-43; `ws-5-pcap.js` is the packet engine (encoder, dissector, display-filter engine) |
+| `src/ws-1..4-*.js`, `src/srv.add.css` | the first widget set: `ws-1-api.js` (Web APIs), `ws-2-crypto.js` (Cipher lab, Diffie-Hellman, TLS 1.3 handshake, used in the Security part), `ws-3-server.js` and `ws-4-cloud.js` (Servers & Cloud) |
+| `src/ws-5-pcap.js`, `ws-6-pcapcols.js`, `ws-7-pktlab.js`, `ws-8-triage.js`, `src/sec.add.css` | the Wireshark packet lab and the log-triage drill for the Wireshark and Defending chapters; `ws-5-pcap.js` is the packet engine (encoder, dissector, display-filter engine) |
 | `src/ws-labs.js`, `src/labs.add.css` | the 19 newer labs (**generated** from `packages/labs`) and their styles |
 | `chapters/ch_8_vpn.py`, `chapters/ch_8_nmap.py` | the VPNs and Tunnels chapter (`18a-vpn.gm`, Networking) and the Nmap chapter (`43p-2-nmap.gm`, Projects) |
 | `src/ws-9-vpn.js`, `src/ws-9-nmap.js`, `src/ws-9-seq.js`, `src/vpn.add.css`, `src/nmap.add.css`, `src/seq.add.css` | their diagrams and labs; `ws-9-seq.js` is the shared step-through sequence diagram |
@@ -327,6 +353,7 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `src/ws-9-hack-c-*.js` to `src/ws-9-hack-h-*.js`, `src/hack.add.css` | the 42 interactive models, two chapters' worth per file, and their styles |
 | `test/hackviz.py` | drives every Ethical Hacking picture and model in its own chapter and checks its answers against independent maths, both themes, a phone-width overflow check and the console |
 | `chapters/ch_7_wsref.py`, `src/ws-9-wsref.js`, `src/wsref.add.css` | the Wireshark Cheat Sheet in the Reference part and its pictures (window, filter pipeline, layers, TCP conversation, flags byte), drawn as theme-aware SVG |
+| `chapters/ch_7_cisco.py`, `src/ws-9-cisco.js`, `src/cisco.add.css` | the Cisco IOS Cheat Sheet in the Reference part (`90-cisco.gm`): 69 IOS command cards, the CLI mode ladder and the DHCP & DNS lab infographic |
 | `tools/pcapgen.js`, `tools/pcapcols.py` | write the lab captures as real `.pcap` files, and bake Wireshark's own column text into `src/ws-6-pcapcols.js` |
 | `src/sim.js`, `src/sbsrc.js` | simulated zsh, and the sandbox injected into every JavaScript playground |
 | `src/style.css`, `src/head.html` | design tokens, layout and page head |
@@ -335,10 +362,10 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `packages/labs/` | the DOM views for those labs; `npm run labs` bundles them into `src/ws-labs.js` |
 | `tools/chapters.py`, `tools/build.py` | build chapter JSON, then assemble the single-file page |
 | `tools/add_labs.py` | places each lab block inside its chapter in `data/book.json` (idempotent) |
-| `tools/add_xrefs.py` | places the "Cookies in depth" and "HTTP Client Workbench" pointers in the HTTP, DNS and DevTools chapters of `data/book.json` (idempotent; the Defending and APIs pointers are in their sources) |
+| `tools/add_xrefs.py` | places the short "see also" callouts in the older chapters of `data/book.json` that lead to newer ones: cookies, TLS, SSH keys, the HTTP Client Workbench and names and addresses (HTTP, DNS, DevTools and SSH), and the Learn to Code pointers (Welcome, Scripting, Python, JavaScript); idempotent. Chapters written in `chapters/*.py` carry their pointers in the source |
 | `tools/add_figures.py` | places the reference figures (ASCII diagrams with a lead-in) inside their chapters, the same way |
 | `tools/lint_ascii.py`, `tools/fix_ascii.py` | find, and safely re-align, drifting box diagrams |
-| `test/blocks.py`, `test/labs.py`, `test/ascii.py`, `test/theme.py` | browser tests: runnable blocks and exercises, every lab, diagram rendering, theme switch |
+| `test/blocks.py`, `test/labs.py`, `test/ascii.py`, `test/theme.py`, `test/offline.py`, `test/bundle.py` | browser tests: runnable blocks and exercises, every lab, diagram rendering, theme switch, no request leaves the page, the single file as a page and under node |
 | `test/netviz.py`, `test/netfilters.py` | the VPN and nmap diagrams (clicks, arithmetic, themes, phone width), and every filter and NSE script the two chapters name checked against real `tshark`, libpcap and nmap |
 | `test/cookie_rules.py`, `test/cookieviz.py` | the cookie rules engine against a real Chromium (what is stored, what is sent, what scripts can read), and every cookie lab driven by clicks, in both themes and at phone width |
 | `test/pcapfilters.py` | checks the Wireshark lab's display-filter engine against real `tshark` on the same captures |
@@ -349,6 +376,9 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `apple/project.yml` | XcodeGen spec for the multiplatform app |
 | `apple/Sources/CodexCore/` | Swift models for `toc.json` and saved progress, and search; tests in `apple/Tests/` |
 | `apple/App/` | SwiftUI app: sidebar, search, web view, `codex://` scheme handler and the page bridge |
+| `apps/tui/` | the terminal app (TypeScript: `src/` is the program, `test/` has the unit, headless and pseudo-terminal tests); `npm run tui:build` bundles it into `apps/tui/dist/codex-tui.mjs` |
+| `tools/bundle.py`, `tools/bundle/`, `tools/package/` | the single file `CODEX_LMS.html` (page, terminal app, Mac app and Python runtime in one) with its Node launcher, and the files for the all-in-one download |
+| `.github/workflows/ci.yml`, `release-mac.yml` | CI runs every check under *Build and test*, the terminal app, the Apple app and the single file; the release workflow attaches the downloads to a GitHub Release |
 
 ## Download and double-click
 
@@ -377,32 +407,46 @@ Also `--html` (serve the page and open a browser), `--extract DIR` and `--help`.
 Needs Python 3 and Playwright, pinned to the version CI uses (`python3 -m pip install playwright==1.63.0 && python3 -m playwright install chromium`),
 and Node 20.19+ for the labs.
 
+    python3 tools/add_labs.py --check     # the four placement scripts: "nothing to do" means data/book.json is current
+    python3 tools/add_figures.py --check
+    python3 tools/add_xrefs.py --check
+    python3 tools/add_hack_lab.py --check
     python3 tools/chapters.py      # chapters/*.py -> data/new/*.json
     python3 tools/build.py         # -> dist/index.html, dist/toc.json (and pub.html for the Claude artifact host)
+    git diff --exit-code -- dist/index.html dist/toc.json   # dist/ is committed: rebuild it with every change to a chapter or the engine
+    python3 test/code_pairs.py     # every JavaScript example prints what its Python twin printed (needs node)
+    python3 tools/lint_ascii.py --quiet   # box borders that do not line up
     (cd dist && python3 -m http.server 8765 &)
     python3 test/blocks.py servers apis crypto crypto-classical crypto-hashing crypto-symmetric crypto-asymmetric crypto-signatures crypto-pki blockchain \
-        netsec tls ipsec cloud wireshark defend vpn nmap cookies httpclient \
+        netsec tls ipsec cloud wireshark defend wireshark-ref vpn nmap cookies httpclient \
+        code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone \
         hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue
     python3 test/labs.py           # every lab: placement, interaction, no console errors
     python3 test/hacklab.py        # the Ethical Hacking course's lab files and practice-terminal missions
-    python3 test/hackviz.py        # the Ethical Hacking course's pictures and models
     python3 test/netviz.py         # the VPN and nmap diagrams
+    python3 test/hackviz.py        # the Ethical Hacking course's pictures and models
     python3 test/cookieviz.py      # the cookie labs
     python3 test/httpclientviz.py  # the HTTP Client Workbench labs, and the rules behind them
     python3 test/cryptoviz.py      # the Security part's cryptography, PKI, blockchain and network-security labs
+    python3 test/codeviz.py        # Learn to Code: every Bit mission in both languages, the steppers and editors, phone width
     python3 test/ascii.py          # diagrams and command output on a monospace grid (--hinting mimics a Linux CI renderer)
     python3 test/theme.py          # System / Light / Dark button, persistence, live OS changes
     python3 test/offline.py        # the page makes no request outside itself; the bundled fonts load
-    python3 test/bundle.py FILE    # the single file: as a page, with Python, and under node
-    python3 tools/lint_ascii.py    # box borders that do not line up
+    python3 test/bundle.py FILE    # the single file: as a page, with Python, and under node (CI runs it on the assembled CODEX_LMS.html)
     python3 test/pcapfilters.py    # needs node and tshark (apt install tshark, or brew install wireshark)
-    python3 test/luadissector.py   # needs tshark with Lua; the Wireshark chapter's dissector code and transcripts
+    python3 test/wsref_filters.py  # needs tshark; every filter on the Wireshark Cheat Sheet compiles, and the wrong ones are rejected
     python3 test/netfilters.py     # needs tshark and nmap (apt install tshark nmap)
     python3 test/cookie_rules.py   # needs openssl and a Chromium; compares the cookie rules engine with the real browser
+    python3 test/luadissector.py   # needs tshark with Lua; the Wireshark chapter's dissector code and transcripts (not run by CI)
 
     npm install
-    npm test                       # logic behind the labs
+    npm test                       # unit tests: the lab logic (packages/widgets) and the terminal app (apps/tui)
+    npx tsc --noEmit -p packages/labs   # type-check the lab views
     npm run labs                   # rebuild src/ws-labs.js after editing packages/labs or packages/widgets
+    npx tsc --noEmit -p apps/tui   # type-check the terminal app
+    npm run tui:build              # apps/tui/dist/codex-tui.mjs
+    python3 -m pip install pyte && python3 apps/tui/test/e2e_pty.py   # the terminal app in a pseudo-terminal; add apps/tui/dist/codex-tui.mjs to test the bundle
+    swift test --package-path apple     # macOS or Linux: the CodexCore tests of the Apple app
 
 Add `--update` to `test/blocks.py` after changing code in a chapter to record its new real output. After changing a
 capture scenario in `src/ws-5-pcap.js`, run `python3 tools/pcapcols.py` (needs `tshark`) to refresh the column text,

@@ -8,7 +8,7 @@ Inputs (all under the project root):
   src/sim.js        simulated zsh
   src/sbsrc.js      source injected into every sandboxed playground frame
   src/engine.js     page engine + widgets (recovered from the published page)
-  src/ws-*.js       widgets for the Servers, APIs & Cloud part (one <script> each)
+  src/ws-*.js       widgets for the chapters (one <script> each, in name order)
   data/book.json    existing chapters, vars, fixtures, missions
   data/new/*.json   new chapters (built by chapters/*.py); each has an "after" key naming
                     the chapter it follows

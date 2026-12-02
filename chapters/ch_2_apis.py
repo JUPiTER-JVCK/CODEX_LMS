@@ -525,9 +525,10 @@ blocks = [
 
     PROJECT('apis-pr-devices-a-command-line-client', 'devices: a command-line client for your API', 'intermediate', 50,
             ['argparse', 'urllib', 'error handling', 'retries', 'Keychain'],
-            P('''Build `devices`, a command-line tool for the `api_server.py` you wrote in Server Basics, the way real CLI tools for cloud
-            APIs are built: subcommands, readable tables, JSON output for scripts, sensible exit codes, retries and a token that never touches
-            your shell history.'''),
+            P('''Build `devices`, a command-line tool for the `api_server.py` that [Server Basics](#servers) has you write, the way real CLI
+            tools for cloud APIs are built: subcommands, readable tables, JSON output for scripts, sensible exit codes, retries and a token
+            that never touches your shell history. The tool talks to that server on port 8080, so if you are reading in order, write the
+            server first and come back to this project afterwards.'''),
             H3('1. Subcommands'),
             P('Use `argparse` subparsers so these work: `devices list`, `devices list --json`, `devices add NAME IP`, `devices health`. Reuse the `api()` function from `api_client.py`.'),
             H3('2. Output for people and for programs'),

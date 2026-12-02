@@ -1,4 +1,4 @@
-/* Servers, APIs & Cloud widgets, part 4: VPC reachability lab and an IAM policy tester. */
+/* Servers & Cloud widgets, Cloud Computing: VPC reachability lab and an IAM policy tester. */
 (function () {
   'use strict';
   var K = window.__core, $ = K.$, $$ = K.$$, esc = K.esc, h = K.h, W = window.__widgets = window.__widgets || {};
