@@ -287,7 +287,7 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | Path | What it is |
 |---|---|
 | `data/book.json` | chapters 00-37 and 44-46 plus reference pages, as parsed JSON |
-| `chapters/ch_*.py` | chapters 38-41 (Servers, APIs & Cloud), Encryption (Security) and Wireshark, Nmap and Defending (Projects), written with the helpers in `chapters/lib.py` |
+| `chapters/ch_*.py` | chapters 38-41 (Web APIs, Servers & Cloud), Encryption (Security) and Wireshark, Nmap and Defending (Projects), written with the helpers in `chapters/lib.py` |
 | `chapters/ch_sec_01..11_*.py` | the eleven Security chapters (`41.01-foundations.gm` to `42.03-ipsec.gm`, in the sections Cryptography, Encryption, Trust and PKI, Blockchain and Network Security) |
 | `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js`, `src/ws-9-crypto-c.js`, `src/crypto.add.css` | the Security labs, visual models and message sequences, and their styles |
 | `test/cryptoviz.py` | every Security lab driven by clicks, in both themes and at phone width |

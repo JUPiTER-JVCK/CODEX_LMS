@@ -401,7 +401,7 @@
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-05 ──▶ ⟪y:ZSH⟫ 06-11 ──▶ ⟪m:LEARN TO CODE⟫ 12-21 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 22-30 ──▶ ⟪m:PYTHON⟫ 31-39 ──▶ ⟪r:WEB⟫ 40-50 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS, APIs & CLOUD⟫ 51-52 ──▶ ⟪r:SECURITY⟫ 53-63 ──┐\n     services, logs,                 ciphers to PKI,  │\n     nginx, cloud                    blockchain, TLS  │\n  ┌───────────────────────────────────────────────────┘\n  └▶ ⟪r:ETHICAL HACKING⟫ 64-75 ──▶ ⟪r:PROJECTS⟫ 76-81\n     attack your own lab,      Wireshark, nmap, hardening,\n     then detect and report    netkit, LAN dashboard, roadmap",
+     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-05 ──▶ ⟪y:ZSH⟫ 06-11 ──▶ ⟪m:LEARN TO CODE⟫ 12-21 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 22-30 ──▶ ⟪m:PYTHON⟫ 31-39 ──▶ ⟪r:WEB⟫ 40-50 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS & CLOUD⟫ 51-52 ──▶ ⟪r:SECURITY⟫ 53-63 ──┐\n     services, logs,           ciphers to PKI,  │\n     nginx, cloud              blockchain, TLS  │\n  ┌─────────────────────────────────────────────┘\n  └▶ ⟪r:ETHICAL HACKING⟫ 64-75 ──▶ ⟪r:PROJECTS⟫ 76-81\n     attack your own lab,      Wireshark, nmap, hardening,\n     then detect and report    netkit, LAN dashboard, roadmap",
      "line": 139
     },
     {
@@ -448,7 +448,7 @@
        "Build and style pages, write modern JavaScript, drive the browser console and DevTools, manipulate the DOM and handle events, read and build cookies and explain how tracking works, parse XML with XPath, write servers and APIs with Node.js, and call, secure and verify web APIs"
       ],
       [
-       "Servers, APIs & Cloud",
+       "Servers & Cloud",
        "[Server basics](#servers), [Cloud computing](#cloud)",
        "Run and supervise services, put nginx in front of them, secure a fresh Linux server, and plan a small cloud deployment with a VPC, IAM and infrastructure as code"
       ],
@@ -111366,7 +111366,7 @@
       [
        "AWS Certified Cloud Practitioner, then Solutions Architect Associate (or the Azure and Google Cloud equivalents)",
        "Cloud concepts, then designing secure systems on one provider",
-       "The Servers, APIs & Cloud part of this book, plus hands-on time in a free-tier account"
+       "The Servers & Cloud part of this book, plus hands-on time in a free-tier account"
       ],
       [
        "Python Institute PCEP and PCAP",
