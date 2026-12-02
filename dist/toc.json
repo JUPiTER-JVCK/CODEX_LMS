@@ -3339,6 +3339,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: a lookup and its packets",
+     "level": 2
+    },
+    {
      "id": "sim",
      "text": "Try it in the practice terminal",
      "level": 2
@@ -3490,6 +3495,11 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: a request and a certificate",
      "level": 2
     },
     {
@@ -3779,6 +3789,11 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: one capture, three ways to read it",
      "level": 2
     },
     {
@@ -9632,6 +9647,11 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: live certificates and your own files",
+     "level": 2
+    },
+    {
      "id": "components",
      "text": "The parts of a PKI",
      "level": 2
@@ -10873,6 +10893,11 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: scan your own network",
      "level": 2
     },
     {

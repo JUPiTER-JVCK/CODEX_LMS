@@ -74,6 +74,28 @@ blocks = [
         ['**PKCS#7** (`.p7b`)', 'a chain of certificates with no private key', '`openssl pkcs7 -print_certs -in chain.p7b`'],
     ], 'Certificate file formats'),
 
+    H2('See it for real: live certificates and your own files', 'real'),
+    P('''Every field in the table above can be read from a real certificate. Fetch one from a public site (a handful of requests is harmless) and save it as a PEM file:'''),
+    SH('openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -out ~/example.pem'),
+    P('''Print all of it with `openssl x509 -in ~/example.pem -noout -text`, or one field at a time by adding a flag after `-noout`:'''),
+    TABLE(['Field in the anatomy', 'Add after `openssl x509 -in ~/example.pem -noout`'], [
+        ['Subject', '`-subject`'],
+        ['Issuer', '`-issuer`'],
+        ['Serial Number', '`-serial`'],
+        ['Not Before / Not After', '`-dates`'],
+        ['Subject Alternative Name', '`-text | grep -A1 "Alternative Name"`'],
+        ['Basic Constraints', '`-text | grep -A1 "Basic Constraints"`'],
+        ['Key Usage / Extended Key Usage', '`-text | grep -A1 "Key Usage"`'],
+        ['Signature Algorithm', '`-text | grep -m1 "Signature Algorithm"`'],
+        ['A fingerprint to compare with a browser', '`-fingerprint -sha256`'],
+    ], 'One flag per field'),
+    P('''To see the chain a server sends, add `-showcerts` and read the `Certificate chain` block at the top:'''),
+    SH('openssl s_client -connect example.com:443 -servername example.com -showcerts </dev/null'),
+    P('''Each entry has an `s:` (subject) and an `i:` (issuer). A certificate's issuer is the subject of the next one, up to a root your Mac already trusts. Your Mac's trusted roots are in the system keychain, so you can read one the same way:'''),
+    SH('security find-certificate -a -c "ISRG Root X1" -p /System/Library/Keychains/SystemRootCertificates.keychain | openssl x509 -noout -subject -dates'),
+    P('''Prefer a window? Open **Keychain Access**, choose **System Roots** and double-click a certificate; in a browser, Chrome's padlock menu (**Connection is secure**, **Certificate is valid**), Safari's padlock (**Show Certificate**) and Firefox's (**Connection secure**, **More information**, **View Certificate**) show the same fields. To see every certificate ever issued for a name, including ones its owner did not ask for, search for the domain on **crt.sh**, a public search of the Certificate Transparency logs described later in this chapter.'''),
+    CALLOUT('warn', 'Certificates are public, keys are not', '''`openssl x509` reads only a certificate, which is safe to share. Never paste, upload or email a `.key` file or the contents of a `-----BEGIN PRIVATE KEY-----` block.'''),
+
     H2('The parts of a PKI', 'components'),
     TABLE(['Role', 'What it does', 'Example'], [
         ['**Root CA**', 'the trust anchor: a self-signed certificate that clients ship with. Its private key is kept **offline** in a hardware module and used rarely', 'ISRG Root X1 (Let\'s Encrypt), DigiCert Global Root G2, Apple Root CA'],
