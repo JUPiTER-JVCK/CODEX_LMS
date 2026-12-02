@@ -37641,6 +37641,19 @@
      "line": 281
     },
     {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Names and addresses in one place",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "The Lookup mode in [The HTTP Client Workbench](#httpclient) asks for every record type in one go, says what *kind* of address each answer is (public, private, loopback, link-local, carrier-grade NAT), and adds a reverse name, a certificate check and, if you choose, the network and country. It also spells out which lookup services learn which address, which `dig` never has to.",
+       "line": 1
+      }
+     ],
+     "line": 281
+    },
+    {
      "t": "cmd",
      "name": "nslookup",
      "cat": "net-dns",
@@ -40993,6 +41006,19 @@
     {
      "t": "p",
      "text": "The ending matters: the final `\\r\\n` of `\\r\\n\\r\\n` at the end of the request is the blank line that finishes the headers. Leave it out and the server waits for more. [Ports and Scanning](#ports) covers `nc` in depth.",
+     "line": 796
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "A workbench for all of this",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "When you are *finding out* what a request should be, more than repeating one, a client with headers as a table, a history and the connection details one tab away is easier than editing a command line. [The HTTP Client Workbench](#httpclient) uses one to send and read requests, keep them in shareable `.http` collections, and check certificates and security headers, with the `curl` equivalent beside each feature.",
+       "line": 1
+      }
+     ],
      "line": 796
     },
     {

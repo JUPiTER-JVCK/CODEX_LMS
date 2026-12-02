@@ -32,6 +32,13 @@ XREFS = [
     ('ssh', 'When you log in, the server sends a challenge, your client signs it with the private key', 'tip', 'The cryptography behind keys',
      'What a key pair is, why signing a challenge proves you hold the private key, and how a repeated nonce or a weak random number breaks it: [Asymmetric Cryptography](#crypto-asymmetric) and [Digital Signatures](#crypto-signatures). '
      'Why host keys are trusted on first use, and how certificates remove that step, is in [Digital Certificates and PKI](#crypto-pki).'),
+    # Projects part: the HTTP client workbench picks up from curl and dig
+    ('http', 'The ending matters: the final', 'tip', 'A workbench for all of this',
+     'When you are *finding out* what a request should be, more than repeating one, a client with headers as a table, a history and the connection details one tab away is easier than editing a command line. '
+     '[The HTTP Client Workbench](#httpclient) uses one to send and read requests, keep them in shareable `.http` collections, and check certificates and security headers, with the `curl` equivalent beside each feature.'),
+    ('dns', '`nslookup`, `host` and `whois` ship with macOS and are simpler than `dig`.', 'tip', 'Names and addresses in one place',
+     'The Lookup mode in [The HTTP Client Workbench](#httpclient) asks for every record type in one go, says what *kind* of address each answer is (public, private, loopback, link-local, carrier-grade NAT), and adds a reverse name, a certificate check and, if you choose, the network and country. '
+     'It also spells out which lookup services learn which address, which `dig` never has to.'),
     ('welcome', 'You do not need prior experience with the shell or with Python.', 'tip', 'New to programming?',
      'If you have never written code, the **Learn to Code** part comes right after the shell chapters, once you can drive the Mac from the command line. [Meet Bit](#code-hello) starts with what a program is and takes you, in ten short chapters, to a small project, '
      'with Python and JavaScript side by side and a robot you can watch. Do it before the networking and Python parts, or skip it if you already code.'),

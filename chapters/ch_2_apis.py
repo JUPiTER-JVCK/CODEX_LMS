@@ -232,6 +232,9 @@ blocks = [
        assert(/not found/.test(err.message), 'Include the server error text in the message.');
        assert(/^pi$/m.test(out) && /404/.test(out), 'Print the name of device 3 (pi) and the 404 message.');
        '''),
+    CALLOUT('tip', 'Exploring an API before you code against it',
+            'Writing a client is the second step. The first is finding out what the API really returns for this body, these headers and this token, and where its time goes. '
+            '[The HTTP Client Workbench](#httpclient) is a client for exactly that: headers you can switch on and off, a response you can search, the connection details beside it, and a `.http` collection you can keep in the repository next to the code that calls the API.'),
 
     H2('Authentication and authorization', 'auth'),
     P('''**Authentication** answers "who are you?"; **authorization** answers "are you allowed to do this?". A `401` is a failed
