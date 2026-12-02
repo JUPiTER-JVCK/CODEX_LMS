@@ -1,0 +1,7100 @@
+[
+ {
+  "id": "wifi-wpa2",
+  "title": "Joining a WPA2 network, and a forged deauthentication",
+  "linktype": 127,
+  "desc": "A beacon, open-system authentication, association, the four-way handshake, two encrypted data frames and an unprotected deauthentication. Network LabNet, passphrase Lab-Only-Passphrase-1. In Wireshark: Edit, Preferences, Protocols, IEEE 802.11, enable decryption, add a wpa-pwd key \"Lab-Only-Passphrase-1:LabNet\".",
+  "packets": [
+   {
+    "t": 1780000000.1,
+    "label": "Beacon",
+    "summary": "Beacon LabNet, WPA2-PSK (CCMP), MFP capable",
+    "len": 87,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Beacon frame",
+      "off": 8,
+      "len": 24,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 100, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Beacon",
+      "off": 32,
+      "len": 55,
+      "fields": [
+       {
+        "off": 32,
+        "len": 8,
+        "label": "Timestamp (microseconds, the AP clock)",
+        "ws": "wlan.fixed.timestamp"
+       },
+       {
+        "off": 40,
+        "len": 2,
+        "label": "Beacon interval: 100 TU (102.4 ms)",
+        "ws": "wlan.fixed.beacon"
+       },
+       {
+        "off": 42,
+        "len": 2,
+        "label": "Capability information: ESS, Privacy (encryption required), short slot",
+        "ws": "wlan.fixed.capabilities"
+       },
+       {
+        "off": 44,
+        "len": 8,
+        "label": "Tag: SSID = \"LabNet\"",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 52,
+        "len": 10,
+        "label": "Tag: supported rates",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 62,
+        "len": 3,
+        "label": "Tag: DS parameter set, channel 6",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 65,
+        "len": 22,
+        "label": "Tag: RSN (WPA2): group CCMP, pairwise CCMP, AKM PSK, capabilities 0x0080 = MFP capable",
+        "ws": "wlan.tag"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.15,
+    "label": "Authentication 1",
+    "summary": "Open System authentication, step 1 (not a password check)",
+    "len": 38,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Authentication",
+      "off": 8,
+      "len": 24,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 1, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Authentication",
+      "off": 32,
+      "len": 6,
+      "fields": [
+       {
+        "off": 32,
+        "len": 2,
+        "label": "Authentication algorithm 0 = Open System",
+        "ws": "wlan.fixed.auth.alg"
+       },
+       {
+        "off": 34,
+        "len": 2,
+        "label": "Authentication SEQ 1",
+        "ws": "wlan.fixed.auth_seq"
+       },
+       {
+        "off": 36,
+        "len": 2,
+        "label": "Status code 0 = successful",
+        "ws": "wlan.fixed.status_code"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.2,
+    "label": "Authentication 2",
+    "summary": "Open System authentication, step 2 (not a password check)",
+    "len": 38,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Authentication",
+      "off": 8,
+      "len": 24,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 101, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Authentication",
+      "off": 32,
+      "len": 6,
+      "fields": [
+       {
+        "off": 32,
+        "len": 2,
+        "label": "Authentication algorithm 0 = Open System",
+        "ws": "wlan.fixed.auth.alg"
+       },
+       {
+        "off": 34,
+        "len": 2,
+        "label": "Authentication SEQ 2",
+        "ws": "wlan.fixed.auth_seq"
+       },
+       {
+        "off": 36,
+        "len": 2,
+        "label": "Status code 0 = successful",
+        "ws": "wlan.fixed.status_code"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.25,
+    "label": "Association Request",
+    "summary": "client asks to join LabNet and states its RSN choices",
+    "len": 76,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Association Request",
+      "off": 8,
+      "len": 24,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 2, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Association Request",
+      "off": 32,
+      "len": 44,
+      "fields": [
+       {
+        "off": 32,
+        "len": 2,
+        "label": "Capability information",
+        "ws": "wlan.fixed.capabilities"
+       },
+       {
+        "off": 34,
+        "len": 2,
+        "label": "Listen interval",
+        "ws": "wlan.fixed.listen_ival"
+       },
+       {
+        "off": 36,
+        "len": 8,
+        "label": "Tag: SSID = \"LabNet\"",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 44,
+        "len": 10,
+        "label": "Tag: supported rates",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 54,
+        "len": 22,
+        "label": "Tag: RSN: the client picks CCMP and PSK from what the beacon offered",
+        "ws": "wlan.tag"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.3,
+    "label": "Association Response",
+    "summary": "AP accepts: association ID 1",
+    "len": 48,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Association Response",
+      "off": 8,
+      "len": 24,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 102, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Association Response",
+      "off": 32,
+      "len": 16,
+      "fields": [
+       {
+        "off": 32,
+        "len": 2,
+        "label": "Capability information",
+        "ws": "wlan.fixed.capabilities"
+       },
+       {
+        "off": 34,
+        "len": 2,
+        "label": "Status code 0 = successful",
+        "ws": "wlan.fixed.status_code"
+       },
+       {
+        "off": 36,
+        "len": 2,
+        "label": "Association ID 1",
+        "ws": "wlan.fixed.aid"
+       },
+       {
+        "off": 38,
+        "len": 10,
+        "label": "Tag: supported rates",
+        "ws": "wlan.tag"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.31,
+    "label": "EAPOL 4-way msg 1",
+    "summary": "AP to client: here is my ANonce",
+    "len": 139,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Data (from the AP)",
+      "off": 8,
+      "len": 24,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 103, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "llc",
+      "title": "Logical-Link Control",
+      "off": 32,
+      "len": 8,
+      "fields": [
+       {
+        "off": 32,
+        "len": 1,
+        "label": "LLC DSAP 0xaa (SNAP)",
+        "ws": "llc.dsap"
+       },
+       {
+        "off": 33,
+        "len": 1,
+        "label": "LLC SSAP 0xaa (SNAP)",
+        "ws": "llc.ssap"
+       },
+       {
+        "off": 34,
+        "len": 1,
+        "label": "LLC control 0x03 (unnumbered information)",
+        "ws": "llc.control"
+       },
+       {
+        "off": 35,
+        "len": 3,
+        "label": "SNAP organisation code 00:00:00 (an EtherType follows)",
+        "ws": "llc.oui"
+       },
+       {
+        "off": 38,
+        "len": 2,
+        "label": "EtherType 0x888e = 802.1X authentication",
+        "ws": "llc.type"
+       }
+      ]
+     },
+     {
+      "name": "eapol",
+      "title": "802.1X Authentication: EAPOL-Key (message 1 of 4)",
+      "off": 40,
+      "len": 99,
+      "fields": [
+       {
+        "off": 40,
+        "len": 1,
+        "label": "EAPOL version 2 (802.1X-2004)",
+        "ws": "eapol.version"
+       },
+       {
+        "off": 41,
+        "len": 1,
+        "label": "EAPOL type 3 = Key",
+        "ws": "eapol.type"
+       },
+       {
+        "off": 42,
+        "len": 2,
+        "label": "EAPOL body length",
+        "ws": "eapol.len"
+       },
+       {
+        "off": 44,
+        "len": 1,
+        "label": "Key descriptor type 2 = IEEE 802.11 (RSN)",
+        "ws": "eapol.keydes.type"
+       },
+       {
+        "off": 45,
+        "len": 2,
+        "label": "Key information (version, pairwise, install, ack, MIC, secure, encrypted key data)",
+        "ws": "wlan_rsna_eapol.keydes.key_info"
+       },
+       {
+        "off": 47,
+        "len": 2,
+        "label": "Key length 16 (CCMP temporal key)",
+        "ws": "eapol.keydes.key_len"
+       },
+       {
+        "off": 49,
+        "len": 8,
+        "label": "Replay counter 1",
+        "ws": "eapol.keydes.replay_counter"
+       },
+       {
+        "off": 57,
+        "len": 32,
+        "label": "Key nonce (the ANonce from the AP, or the SNonce from the client)",
+        "ws": "wlan_rsna_eapol.keydes.nonce"
+       },
+       {
+        "off": 89,
+        "len": 16,
+        "label": "Key IV (unused in RSN)",
+        "ws": "eapol.keydes.key_iv"
+       },
+       {
+        "off": 105,
+        "len": 8,
+        "label": "Receive sequence counter",
+        "ws": "wlan_rsna_eapol.keydes.rsc"
+       },
+       {
+        "off": 113,
+        "len": 8,
+        "label": "Key ID (reserved)",
+        "ws": "wlan_rsna_eapol.keydes.id"
+       },
+       {
+        "off": 121,
+        "len": 16,
+        "label": "Key MIC (all zero: the AP has no KCK to prove yet)",
+        "ws": "wlan_rsna_eapol.keydes.mic"
+       },
+       {
+        "off": 137,
+        "len": 2,
+        "label": "Key data length",
+        "ws": "wlan_rsna_eapol.keydes.data_len"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.32,
+    "label": "EAPOL 4-way msg 2",
+    "summary": "client to AP: my SNonce, proved with a MIC",
+    "len": 161,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Data (to the AP)",
+      "off": 8,
+      "len": 24,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 3, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "llc",
+      "title": "Logical-Link Control",
+      "off": 32,
+      "len": 8,
+      "fields": [
+       {
+        "off": 32,
+        "len": 1,
+        "label": "LLC DSAP 0xaa (SNAP)",
+        "ws": "llc.dsap"
+       },
+       {
+        "off": 33,
+        "len": 1,
+        "label": "LLC SSAP 0xaa (SNAP)",
+        "ws": "llc.ssap"
+       },
+       {
+        "off": 34,
+        "len": 1,
+        "label": "LLC control 0x03 (unnumbered information)",
+        "ws": "llc.control"
+       },
+       {
+        "off": 35,
+        "len": 3,
+        "label": "SNAP organisation code 00:00:00 (an EtherType follows)",
+        "ws": "llc.oui"
+       },
+       {
+        "off": 38,
+        "len": 2,
+        "label": "EtherType 0x888e = 802.1X authentication",
+        "ws": "llc.type"
+       }
+      ]
+     },
+     {
+      "name": "eapol",
+      "title": "802.1X Authentication: EAPOL-Key (message 2 of 4)",
+      "off": 40,
+      "len": 121,
+      "fields": [
+       {
+        "off": 40,
+        "len": 1,
+        "label": "EAPOL version 2 (802.1X-2004)",
+        "ws": "eapol.version"
+       },
+       {
+        "off": 41,
+        "len": 1,
+        "label": "EAPOL type 3 = Key",
+        "ws": "eapol.type"
+       },
+       {
+        "off": 42,
+        "len": 2,
+        "label": "EAPOL body length",
+        "ws": "eapol.len"
+       },
+       {
+        "off": 44,
+        "len": 1,
+        "label": "Key descriptor type 2 = IEEE 802.11 (RSN)",
+        "ws": "eapol.keydes.type"
+       },
+       {
+        "off": 45,
+        "len": 2,
+        "label": "Key information (version, pairwise, install, ack, MIC, secure, encrypted key data)",
+        "ws": "wlan_rsna_eapol.keydes.key_info"
+       },
+       {
+        "off": 47,
+        "len": 2,
+        "label": "Key length 16 (CCMP temporal key)",
+        "ws": "eapol.keydes.key_len"
+       },
+       {
+        "off": 49,
+        "len": 8,
+        "label": "Replay counter 1",
+        "ws": "eapol.keydes.replay_counter"
+       },
+       {
+        "off": 57,
+        "len": 32,
+        "label": "Key nonce (the ANonce from the AP, or the SNonce from the client)",
+        "ws": "wlan_rsna_eapol.keydes.nonce"
+       },
+       {
+        "off": 89,
+        "len": 16,
+        "label": "Key IV (unused in RSN)",
+        "ws": "eapol.keydes.key_iv"
+       },
+       {
+        "off": 105,
+        "len": 8,
+        "label": "Receive sequence counter",
+        "ws": "wlan_rsna_eapol.keydes.rsc"
+       },
+       {
+        "off": 113,
+        "len": 8,
+        "label": "Key ID (reserved)",
+        "ws": "wlan_rsna_eapol.keydes.id"
+       },
+       {
+        "off": 121,
+        "len": 16,
+        "label": "Key MIC: HMAC-SHA1 under the KCK, first 16 bytes",
+        "ws": "wlan_rsna_eapol.keydes.mic"
+       },
+       {
+        "off": 137,
+        "len": 2,
+        "label": "Key data length",
+        "ws": "wlan_rsna_eapol.keydes.data_len"
+       },
+       {
+        "off": 139,
+        "len": 22,
+        "label": "Key data",
+        "ws": "wlan_rsna_eapol.keydes.data"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.33,
+    "label": "EAPOL 4-way msg 3",
+    "summary": "AP to client: install the key; here is the group key",
+    "len": 195,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Data (from the AP)",
+      "off": 8,
+      "len": 24,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 104, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "llc",
+      "title": "Logical-Link Control",
+      "off": 32,
+      "len": 8,
+      "fields": [
+       {
+        "off": 32,
+        "len": 1,
+        "label": "LLC DSAP 0xaa (SNAP)",
+        "ws": "llc.dsap"
+       },
+       {
+        "off": 33,
+        "len": 1,
+        "label": "LLC SSAP 0xaa (SNAP)",
+        "ws": "llc.ssap"
+       },
+       {
+        "off": 34,
+        "len": 1,
+        "label": "LLC control 0x03 (unnumbered information)",
+        "ws": "llc.control"
+       },
+       {
+        "off": 35,
+        "len": 3,
+        "label": "SNAP organisation code 00:00:00 (an EtherType follows)",
+        "ws": "llc.oui"
+       },
+       {
+        "off": 38,
+        "len": 2,
+        "label": "EtherType 0x888e = 802.1X authentication",
+        "ws": "llc.type"
+       }
+      ]
+     },
+     {
+      "name": "eapol",
+      "title": "802.1X Authentication: EAPOL-Key (message 3 of 4)",
+      "off": 40,
+      "len": 155,
+      "fields": [
+       {
+        "off": 40,
+        "len": 1,
+        "label": "EAPOL version 2 (802.1X-2004)",
+        "ws": "eapol.version"
+       },
+       {
+        "off": 41,
+        "len": 1,
+        "label": "EAPOL type 3 = Key",
+        "ws": "eapol.type"
+       },
+       {
+        "off": 42,
+        "len": 2,
+        "label": "EAPOL body length",
+        "ws": "eapol.len"
+       },
+       {
+        "off": 44,
+        "len": 1,
+        "label": "Key descriptor type 2 = IEEE 802.11 (RSN)",
+        "ws": "eapol.keydes.type"
+       },
+       {
+        "off": 45,
+        "len": 2,
+        "label": "Key information (version, pairwise, install, ack, MIC, secure, encrypted key data)",
+        "ws": "wlan_rsna_eapol.keydes.key_info"
+       },
+       {
+        "off": 47,
+        "len": 2,
+        "label": "Key length 16 (CCMP temporal key)",
+        "ws": "eapol.keydes.key_len"
+       },
+       {
+        "off": 49,
+        "len": 8,
+        "label": "Replay counter 2",
+        "ws": "eapol.keydes.replay_counter"
+       },
+       {
+        "off": 57,
+        "len": 32,
+        "label": "Key nonce (the ANonce from the AP, or the SNonce from the client)",
+        "ws": "wlan_rsna_eapol.keydes.nonce"
+       },
+       {
+        "off": 89,
+        "len": 16,
+        "label": "Key IV (unused in RSN)",
+        "ws": "eapol.keydes.key_iv"
+       },
+       {
+        "off": 105,
+        "len": 8,
+        "label": "Receive sequence counter",
+        "ws": "wlan_rsna_eapol.keydes.rsc"
+       },
+       {
+        "off": 113,
+        "len": 8,
+        "label": "Key ID (reserved)",
+        "ws": "wlan_rsna_eapol.keydes.id"
+       },
+       {
+        "off": 121,
+        "len": 16,
+        "label": "Key MIC: HMAC-SHA1 under the KCK, first 16 bytes",
+        "ws": "wlan_rsna_eapol.keydes.mic"
+       },
+       {
+        "off": 137,
+        "len": 2,
+        "label": "Key data length",
+        "ws": "wlan_rsna_eapol.keydes.data_len"
+       },
+       {
+        "off": 139,
+        "len": 56,
+        "label": "Key data (encrypted with the KEK by AES key wrap: holds the group key)",
+        "ws": "wlan_rsna_eapol.keydes.data",
+        "enc": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.34,
+    "label": "EAPOL 4-way msg 4",
+    "summary": "client to AP: installed, acknowledged",
+    "len": 139,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Data (to the AP)",
+      "off": 8,
+      "len": 24,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 4, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "llc",
+      "title": "Logical-Link Control",
+      "off": 32,
+      "len": 8,
+      "fields": [
+       {
+        "off": 32,
+        "len": 1,
+        "label": "LLC DSAP 0xaa (SNAP)",
+        "ws": "llc.dsap"
+       },
+       {
+        "off": 33,
+        "len": 1,
+        "label": "LLC SSAP 0xaa (SNAP)",
+        "ws": "llc.ssap"
+       },
+       {
+        "off": 34,
+        "len": 1,
+        "label": "LLC control 0x03 (unnumbered information)",
+        "ws": "llc.control"
+       },
+       {
+        "off": 35,
+        "len": 3,
+        "label": "SNAP organisation code 00:00:00 (an EtherType follows)",
+        "ws": "llc.oui"
+       },
+       {
+        "off": 38,
+        "len": 2,
+        "label": "EtherType 0x888e = 802.1X authentication",
+        "ws": "llc.type"
+       }
+      ]
+     },
+     {
+      "name": "eapol",
+      "title": "802.1X Authentication: EAPOL-Key (message 4 of 4)",
+      "off": 40,
+      "len": 99,
+      "fields": [
+       {
+        "off": 40,
+        "len": 1,
+        "label": "EAPOL version 2 (802.1X-2004)",
+        "ws": "eapol.version"
+       },
+       {
+        "off": 41,
+        "len": 1,
+        "label": "EAPOL type 3 = Key",
+        "ws": "eapol.type"
+       },
+       {
+        "off": 42,
+        "len": 2,
+        "label": "EAPOL body length",
+        "ws": "eapol.len"
+       },
+       {
+        "off": 44,
+        "len": 1,
+        "label": "Key descriptor type 2 = IEEE 802.11 (RSN)",
+        "ws": "eapol.keydes.type"
+       },
+       {
+        "off": 45,
+        "len": 2,
+        "label": "Key information (version, pairwise, install, ack, MIC, secure, encrypted key data)",
+        "ws": "wlan_rsna_eapol.keydes.key_info"
+       },
+       {
+        "off": 47,
+        "len": 2,
+        "label": "Key length 16 (CCMP temporal key)",
+        "ws": "eapol.keydes.key_len"
+       },
+       {
+        "off": 49,
+        "len": 8,
+        "label": "Replay counter 2",
+        "ws": "eapol.keydes.replay_counter"
+       },
+       {
+        "off": 57,
+        "len": 32,
+        "label": "Key nonce (the ANonce from the AP, or the SNonce from the client)",
+        "ws": "wlan_rsna_eapol.keydes.nonce"
+       },
+       {
+        "off": 89,
+        "len": 16,
+        "label": "Key IV (unused in RSN)",
+        "ws": "eapol.keydes.key_iv"
+       },
+       {
+        "off": 105,
+        "len": 8,
+        "label": "Receive sequence counter",
+        "ws": "wlan_rsna_eapol.keydes.rsc"
+       },
+       {
+        "off": 113,
+        "len": 8,
+        "label": "Key ID (reserved)",
+        "ws": "wlan_rsna_eapol.keydes.id"
+       },
+       {
+        "off": 121,
+        "len": 16,
+        "label": "Key MIC: HMAC-SHA1 under the KCK, first 16 bytes",
+        "ws": "wlan_rsna_eapol.keydes.mic"
+       },
+       {
+        "off": 137,
+        "len": 2,
+        "label": "Key data length",
+        "ws": "wlan_rsna_eapol.keydes.data_len"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.54,
+    "label": "Data (CCMP)",
+    "summary": "client to AP, encrypted under the pairwise key",
+    "len": 109,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 QoS Data (protected)",
+      "off": 8,
+      "len": 26,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 5, fragment 0)",
+        "ws": "wlan.seq"
+       },
+       {
+        "off": 32,
+        "len": 2,
+        "label": "QoS control (TID 0)",
+        "ws": "wlan.qos"
+       }
+      ]
+     },
+     {
+      "name": "ccmp",
+      "title": "CCMP parameters (the unencrypted header of the encrypted payload)",
+      "off": 34,
+      "len": 8,
+      "fields": [
+       {
+        "off": 34,
+        "len": 8,
+        "label": "CCMP header: packet number 1, ExtIV set, key id 0",
+        "ws": "wlan.ccmp.extiv"
+       }
+      ]
+     },
+     {
+      "name": "payload",
+      "title": "Encrypted payload: LLC, IP, UDP and the 8-byte MIC",
+      "off": 42,
+      "len": 67,
+      "fields": [
+       {
+        "off": 42,
+        "len": 59,
+        "label": "Encrypted data (decrypts with the TK in Wireshark)",
+        "enc": 1
+       },
+       {
+        "off": 101,
+        "len": 8,
+        "label": "MIC: CCM authentication tag, 8 bytes"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.55,
+    "label": "Data (CCMP)",
+    "summary": "AP to client, encrypted under the pairwise key",
+    "len": 95,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 QoS Data (protected)",
+      "off": 8,
+      "len": 26,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 105, fragment 0)",
+        "ws": "wlan.seq"
+       },
+       {
+        "off": 32,
+        "len": 2,
+        "label": "QoS control (TID 0)",
+        "ws": "wlan.qos"
+       }
+      ]
+     },
+     {
+      "name": "ccmp",
+      "title": "CCMP parameters (the unencrypted header of the encrypted payload)",
+      "off": 34,
+      "len": 8,
+      "fields": [
+       {
+        "off": 34,
+        "len": 8,
+        "label": "CCMP header: packet number 1, ExtIV set, key id 0",
+        "ws": "wlan.ccmp.extiv"
+       }
+      ]
+     },
+     {
+      "name": "payload",
+      "title": "Encrypted payload: LLC, IP, UDP and the 8-byte MIC",
+      "off": 42,
+      "len": 53,
+      "fields": [
+       {
+        "off": 42,
+        "len": 45,
+        "label": "Encrypted data (decrypts with the TK in Wireshark)",
+        "enc": 1
+       },
+       {
+        "off": 87,
+        "len": 8,
+        "label": "MIC: CCM authentication tag, 8 bytes"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.64,
+    "label": "Beacon",
+    "summary": "Beacon LabNet, WPA2-PSK (CCMP), MFP capable",
+    "len": 87,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Beacon frame",
+      "off": 8,
+      "len": 24,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 106, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Beacon",
+      "off": 32,
+      "len": 55,
+      "fields": [
+       {
+        "off": 32,
+        "len": 8,
+        "label": "Timestamp (microseconds, the AP clock)",
+        "ws": "wlan.fixed.timestamp"
+       },
+       {
+        "off": 40,
+        "len": 2,
+        "label": "Beacon interval: 100 TU (102.4 ms)",
+        "ws": "wlan.fixed.beacon"
+       },
+       {
+        "off": 42,
+        "len": 2,
+        "label": "Capability information: ESS, Privacy (encryption required), short slot",
+        "ws": "wlan.fixed.capabilities"
+       },
+       {
+        "off": 44,
+        "len": 8,
+        "label": "Tag: SSID = \"LabNet\"",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 52,
+        "len": 10,
+        "label": "Tag: supported rates",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 62,
+        "len": 3,
+        "label": "Tag: DS parameter set, channel 6",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 65,
+        "len": 22,
+        "label": "Tag: RSN (WPA2): group CCMP, pairwise CCMP, AKM PSK, capabilities 0x0080 = MFP capable",
+        "ws": "wlan.tag"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.94,
+    "label": "Deauthentication",
+    "summary": "unprotected: anyone can forge it, reason 7",
+    "len": 34,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 8,
+      "fields": [
+       {
+        "off": 0,
+        "len": 8,
+        "label": "Radiotap header: version 0, length 8, no optional fields"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Deauthentication",
+      "off": 8,
+      "len": 24,
+      "fields": [
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 12,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 18,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 24,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 30,
+        "len": 2,
+        "label": "Sequence control (sequence number 2305, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Deauthentication",
+      "off": 32,
+      "len": 2,
+      "fields": [
+       {
+        "off": 32,
+        "len": 2,
+        "label": "Reason code 7 (Class 3 frame received from non-associated station)",
+        "ws": "wlan.fixed.reason_code"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ble-pairing",
+  "title": "A BLE lock: advertise, connect, pair (Just Works) and send an encrypted command",
+  "linktype": 256,
+  "desc": "A peripheral \"LabLock\" advertises, a phone connects, they run LE legacy pairing with Just Works (temporary key all zero), start link-layer encryption with the resulting short-term key, and the phone writes one encrypted ATT command. The lab short-term key is 1b9b621dbefcab5b1be68611aa5eb8a0. Wireshark 4.2 does not decrypt BLE link-layer packets (they show as opaque), so the chapter decrypts them with a script; newer Wireshark versions may do it themselves.",
+  "packets": [
+   {
+    "t": 1780000000.1,
+    "label": "ADV_IND",
+    "summary": "LabLock advertises: connectable, name and a service",
+    "len": 41,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 0 (2402 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: advertising channel PDU",
+      "off": 10,
+      "len": 31,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x8e89bed6 (fixed for every advertising packet)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "PDU header: type 0 (ADV_IND), TxAdd 1, RxAdd 0, length 22",
+        "ws": "btle.advertising_header"
+       },
+       {
+        "off": 16,
+        "len": 6,
+        "label": "Advertiser address c2:5e:10:00:00:01 (random)",
+        "ws": "btle.advertising_address"
+       },
+       {
+        "off": 22,
+        "len": 16,
+        "label": "Advertising data: flags, complete local name \"LabLock\", service UUID 0x180f",
+        "ws": "btcommon.eir_ad.advertising_data"
+       },
+       {
+        "off": 38,
+        "len": 3,
+        "label": "CRC-24 over the PDU (checked by the radio, not by Wireshark here)",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.1003,
+    "label": "SCAN_REQ",
+    "summary": "the phone asks for more",
+    "len": 31,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 0 (2402 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: advertising channel PDU",
+      "off": 10,
+      "len": 21,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x8e89bed6 (fixed for every advertising packet)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "PDU header: type 3 (SCAN_REQ), TxAdd 1, RxAdd 1, length 12",
+        "ws": "btle.advertising_header"
+       },
+       {
+        "off": 16,
+        "len": 6,
+        "label": "Scanner address",
+        "ws": "btle.scanning_address"
+       },
+       {
+        "off": 22,
+        "len": 6,
+        "label": "Advertiser address",
+        "ws": "btle.advertising_address"
+       },
+       {
+        "off": 28,
+        "len": 3,
+        "label": "CRC-24 over the PDU (checked by the radio, not by Wireshark here)",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.1005,
+    "label": "SCAN_RSP",
+    "summary": "LabLock answers with its transmit power",
+    "len": 28,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 0 (2402 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: advertising channel PDU",
+      "off": 10,
+      "len": 18,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x8e89bed6 (fixed for every advertising packet)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "PDU header: type 4 (SCAN_RSP), TxAdd 1, RxAdd 0, length 9",
+        "ws": "btle.advertising_header"
+       },
+       {
+        "off": 16,
+        "len": 6,
+        "label": "Advertiser address",
+        "ws": "btle.advertising_address"
+       },
+       {
+        "off": 22,
+        "len": 3,
+        "label": "Scan response data: TX power +4 dBm",
+        "ws": "btcommon.eir_ad.advertising_data"
+       },
+       {
+        "off": 25,
+        "len": 3,
+        "label": "CRC-24 over the PDU (checked by the radio, not by Wireshark here)",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.1009,
+    "label": "CONNECT_IND",
+    "summary": "the phone connects: here is everything both need to follow the link",
+    "len": 53,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 0 (2402 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: advertising channel PDU",
+      "off": 10,
+      "len": 43,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x8e89bed6 (fixed for every advertising packet)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "PDU header: type 5 (CONNECT_IND), TxAdd 1, RxAdd 1, length 34",
+        "ws": "btle.advertising_header"
+       },
+       {
+        "off": 16,
+        "len": 6,
+        "label": "Initiator address d2:5e:10:00:00:02",
+        "ws": "btle.initiator_address"
+       },
+       {
+        "off": 22,
+        "len": 6,
+        "label": "Advertiser address c2:5e:10:00:00:01",
+        "ws": "btle.advertising_address"
+       },
+       {
+        "off": 28,
+        "len": 4,
+        "label": "Connection access address 0x50655d1a (every packet of this link)",
+        "ws": "btle.link_layer_data.access_address"
+       },
+       {
+        "off": 32,
+        "len": 3,
+        "label": "CRC initial value 0x7a3c19",
+        "ws": "btle.link_layer_data.crc_init"
+       },
+       {
+        "off": 35,
+        "len": 1,
+        "label": "Transmit window size 3 (3.75 ms)",
+        "ws": "btle.link_layer_data.window_size"
+       },
+       {
+        "off": 36,
+        "len": 2,
+        "label": "Transmit window offset 5",
+        "ws": "btle.link_layer_data.window_offset"
+       },
+       {
+        "off": 38,
+        "len": 2,
+        "label": "Connection interval 24 (30 ms)",
+        "ws": "btle.link_layer_data.interval"
+       },
+       {
+        "off": 40,
+        "len": 2,
+        "label": "Peripheral latency 0",
+        "ws": "btle.link_layer_data.latency"
+       },
+       {
+        "off": 42,
+        "len": 2,
+        "label": "Supervision timeout 72 (720 ms)",
+        "ws": "btle.link_layer_data.timeout"
+       },
+       {
+        "off": 44,
+        "len": 5,
+        "label": "Channel map: all 37 data channels",
+        "ws": "btle.link_layer_data.channel_map"
+       },
+       {
+        "off": 49,
+        "len": 1,
+        "label": "Hop increment 5, sleep clock accuracy 0",
+        "ws": "btle.link_layer_data.hop"
+       },
+       {
+        "off": 50,
+        "len": 3,
+        "label": "CRC-24 over the PDU (checked by the radio, not by Wireshark here)",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.1309,
+    "label": "SMP Pairing Request",
+    "summary": "phone: I have no display and no keyboard, bonding only, no MITM protection",
+    "len": 30,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 17 (2436 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 20,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 2 (L2CAP start), NESN 0, SN 0, MD 0, length 11",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 2,
+        "label": "L2CAP length 7",
+        "ws": "btl2cap.length"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "L2CAP channel 0x0006 = Security Manager",
+        "ws": "btl2cap.cid"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "SMP opcode 0x01",
+        "ws": "btsmp.opcode"
+       },
+       {
+        "off": 21,
+        "len": 1,
+        "label": "IO capability 3 = NoInputNoOutput (forces Just Works)",
+        "ws": "btsmp.io_capability"
+       },
+       {
+        "off": 22,
+        "len": 1,
+        "label": "OOB data flag 0: none",
+        "ws": "btsmp.oob_data_flags"
+       },
+       {
+        "off": 23,
+        "len": 1,
+        "label": "AuthReq 0x01: bonding, no MITM, no Secure Connections",
+        "ws": "btsmp.authreq"
+       },
+       {
+        "off": 24,
+        "len": 1,
+        "label": "Maximum encryption key size 16",
+        "ws": "btsmp.max_enc_key_size"
+       },
+       {
+        "off": 25,
+        "len": 1,
+        "label": "Initiator key distribution: EncKey",
+        "ws": "btsmp.key_dist_enc"
+       },
+       {
+        "off": 26,
+        "len": 1,
+        "label": "Responder key distribution: EncKey",
+        "ws": "btsmp.key_dist_enc"
+       },
+       {
+        "off": 27,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.1609,
+    "label": "SMP Pairing Response",
+    "summary": "lock: agreed",
+    "len": 30,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 22 (2446 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 20,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 2 (L2CAP start), NESN 1, SN 0, MD 0, length 11",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 2,
+        "label": "L2CAP length 7",
+        "ws": "btl2cap.length"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "L2CAP channel 0x0006 = Security Manager",
+        "ws": "btl2cap.cid"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "SMP opcode 0x02",
+        "ws": "btsmp.opcode"
+       },
+       {
+        "off": 21,
+        "len": 1,
+        "label": "IO capability 3 = NoInputNoOutput",
+        "ws": "btsmp.io_capability"
+       },
+       {
+        "off": 22,
+        "len": 1,
+        "label": "OOB data flag 0: none",
+        "ws": "btsmp.oob_data_flags"
+       },
+       {
+        "off": 23,
+        "len": 1,
+        "label": "AuthReq 0x01: bonding",
+        "ws": "btsmp.authreq"
+       },
+       {
+        "off": 24,
+        "len": 1,
+        "label": "Maximum encryption key size 16",
+        "ws": "btsmp.max_enc_key_size"
+       },
+       {
+        "off": 25,
+        "len": 1,
+        "label": "Initiator key distribution: EncKey",
+        "ws": "btsmp.key_dist_enc"
+       },
+       {
+        "off": 26,
+        "len": 1,
+        "label": "Responder key distribution: EncKey",
+        "ws": "btsmp.key_dist_enc"
+       },
+       {
+        "off": 27,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.1909,
+    "label": "SMP Pairing Confirm",
+    "summary": "phone commits to its random value: c1(TK, Mrand, ...)",
+    "len": 40,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 27 (2456 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 30,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 2 (L2CAP start), NESN 1, SN 1, MD 0, length 21",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 2,
+        "label": "L2CAP length 17",
+        "ws": "btl2cap.length"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "L2CAP channel 0x0006 = Security Manager",
+        "ws": "btl2cap.cid"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "SMP opcode 0x03",
+        "ws": "btsmp.opcode"
+       },
+       {
+        "off": 21,
+        "len": 16,
+        "label": "Confirm value (16 bytes)",
+        "ws": "btsmp.cfm_value"
+       },
+       {
+        "off": 37,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.2209,
+    "label": "SMP Pairing Confirm",
+    "summary": "lock commits to its random value",
+    "len": 40,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 32 (2466 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 30,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 2 (L2CAP start), NESN 0, SN 1, MD 0, length 21",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 2,
+        "label": "L2CAP length 17",
+        "ws": "btl2cap.length"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "L2CAP channel 0x0006 = Security Manager",
+        "ws": "btl2cap.cid"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "SMP opcode 0x03",
+        "ws": "btsmp.opcode"
+       },
+       {
+        "off": 21,
+        "len": 16,
+        "label": "Confirm value (16 bytes)",
+        "ws": "btsmp.cfm_value"
+       },
+       {
+        "off": 37,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.2509,
+    "label": "SMP Pairing Random",
+    "summary": "phone reveals Mrand: the lock can now check the commitment",
+    "len": 40,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 37 (2476 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 30,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 2 (L2CAP start), NESN 0, SN 0, MD 0, length 21",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 2,
+        "label": "L2CAP length 17",
+        "ws": "btl2cap.length"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "L2CAP channel 0x0006 = Security Manager",
+        "ws": "btl2cap.cid"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "SMP opcode 0x04",
+        "ws": "btsmp.opcode"
+       },
+       {
+        "off": 21,
+        "len": 16,
+        "label": "Random value Mrand (16 bytes)",
+        "ws": "btsmp.random_value"
+       },
+       {
+        "off": 37,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.2809,
+    "label": "SMP Pairing Random",
+    "summary": "lock reveals Srand; both now compute STK = s1(BLE_TK, Srand, Mrand)",
+    "len": 40,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 4 (2410 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 30,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 2 (L2CAP start), NESN 1, SN 0, MD 0, length 21",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 2,
+        "label": "L2CAP length 17",
+        "ws": "btl2cap.length"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "L2CAP channel 0x0006 = Security Manager",
+        "ws": "btl2cap.cid"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "SMP opcode 0x04",
+        "ws": "btsmp.opcode"
+       },
+       {
+        "off": 21,
+        "len": 16,
+        "label": "Random value Srand (16 bytes)",
+        "ws": "btsmp.random_value"
+       },
+       {
+        "off": 37,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.3109,
+    "label": "LL_ENC_REQ",
+    "summary": "phone: start encryption (Rand and EDIV are zero because this is the STK)",
+    "len": 42,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 9 (2420 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 32,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 3 (control), NESN 1, SN 1, MD 0, length 23",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 1,
+        "label": "Control opcode 0x03 = LL_ENC_REQ",
+        "ws": "btle.control_opcode"
+       },
+       {
+        "off": 17,
+        "len": 8,
+        "label": "Rand (zero for an STK)",
+        "ws": "btle.control.random_number"
+       },
+       {
+        "off": 25,
+        "len": 2,
+        "label": "EDIV (zero for an STK)",
+        "ws": "btle.control.encrypted_diversifier"
+       },
+       {
+        "off": 27,
+        "len": 8,
+        "label": "SKDm: half of the session key diversifier"
+       },
+       {
+        "off": 35,
+        "len": 4,
+        "label": "IVm: half of the nonce IV"
+       },
+       {
+        "off": 39,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.3409,
+    "label": "LL_ENC_RSP",
+    "summary": "lock: here are my halves, SKDs and IVs",
+    "len": 32,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 15 (2432 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 22,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 3 (control), NESN 0, SN 1, MD 0, length 13",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 1,
+        "label": "Control opcode 0x04 = LL_ENC_RSP",
+        "ws": "btle.control_opcode"
+       },
+       {
+        "off": 17,
+        "len": 8,
+        "label": "SKDs"
+       },
+       {
+        "off": 25,
+        "len": 4,
+        "label": "IVs"
+       },
+       {
+        "off": 29,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.3709,
+    "label": "LL_START_ENC_REQ",
+    "summary": "lock: I am ready (still unencrypted)",
+    "len": 20,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 20 (2442 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 10,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 3 (control), NESN 0, SN 0, MD 0, length 1",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 1,
+        "label": "Control opcode 0x05 = LL_START_ENC_REQ",
+        "ws": "btle.control_opcode"
+       },
+       {
+        "off": 17,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.4009,
+    "label": "LL_START_ENC_RSP (encrypted)",
+    "summary": "phone: first encrypted packet of the link",
+    "len": 24,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 25 (2452 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 14,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 3 (control), NESN 1, SN 0, MD 0, length 5",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 1,
+        "label": "Encrypted payload (L2CAP and ATT inside)",
+        "enc": 1
+       },
+       {
+        "off": 17,
+        "len": 4,
+        "label": "MIC: AES-CCM tag, 4 bytes"
+       },
+       {
+        "off": 21,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.4309,
+    "label": "LL_START_ENC_RSP (encrypted)",
+    "summary": "lock: encrypted too; the link is now protected",
+    "len": 24,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 30 (2462 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 14,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 3 (control), NESN 1, SN 1, MD 0, length 5",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 1,
+        "label": "Encrypted payload (L2CAP and ATT inside)",
+        "enc": 1
+       },
+       {
+        "off": 17,
+        "len": 4,
+        "label": "MIC: AES-CCM tag, 4 bytes"
+       },
+       {
+        "off": 21,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.4609,
+    "label": "ATT Write Request (encrypted)",
+    "summary": "phone writes the command \"UNLOCK\" to handle 0x0012",
+    "len": 37,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 35 (2472 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 27,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 2 (L2CAP start), NESN 0, SN 1, MD 0, length 18",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 14,
+        "label": "Encrypted payload (L2CAP and ATT inside)",
+        "enc": 1
+       },
+       {
+        "off": 30,
+        "len": 4,
+        "label": "MIC: AES-CCM tag, 4 bytes"
+       },
+       {
+        "off": 34,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.4909,
+    "label": "ATT Write Response (encrypted)",
+    "summary": "lock confirms",
+    "len": 28,
+    "layers": [
+     {
+      "name": "btle_rf",
+      "title": "Bluetooth Low Energy RF info (capture metadata)",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "RF channel index 2 (2406 MHz)",
+        "ws": "btle_rf.channel"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Signal power: -56 dBm",
+        "ws": "btle_rf.signal_dbm"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Noise power (not reported)"
+       },
+       {
+        "off": 3,
+        "len": 1,
+        "label": "Access address offenses: 0"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Reference access address",
+        "ws": "btle_rf.reference_access_address"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Flags: dewhitened, CRC checked and valid",
+        "ws": "btle_rf.flags"
+       }
+      ]
+     },
+     {
+      "name": "btle",
+      "title": "Bluetooth Low Energy Link Layer: data channel PDU",
+      "off": 10,
+      "len": 18,
+      "fields": [
+       {
+        "off": 10,
+        "len": 4,
+        "label": "Access address 0x50655d1a (this connection)",
+        "ws": "btle.access_address"
+       },
+       {
+        "off": 14,
+        "len": 2,
+        "label": "Data header: LLID 2 (L2CAP start), NESN 0, SN 0, MD 0, length 9",
+        "ws": "btle.data_header"
+       },
+       {
+        "off": 16,
+        "len": 5,
+        "label": "Encrypted payload (L2CAP and ATT inside)",
+        "enc": 1
+       },
+       {
+        "off": 21,
+        "len": 4,
+        "label": "MIC: AES-CCM tag, 4 bytes"
+       },
+       {
+        "off": 25,
+        "len": 3,
+        "label": "CRC-24",
+        "ws": "btle.crc"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "zigbee-join",
+  "title": "A Zigbee device joins and sends a secured command, which an attacker then replays",
+  "linktype": 195,
+  "desc": "Beacon request and beacon, association, then two network-encrypted On/Off Toggle commands (frame counters 1000 and 1001) and a replay of the first. Lab network key 6855eef52292df7293b140bcf0047699: in Wireshark, Preferences, Protocols, ZigBee, add it under pre-configured keys.",
+  "packets": [
+   {
+    "t": 1780000000.1,
+    "label": "Beacon Request",
+    "summary": "a new device asks: which Zigbee networks are here?",
+    "len": 10,
+    "layers": [
+     {
+      "name": "wpan",
+      "title": "IEEE 802.15.4 MAC command",
+      "off": 0,
+      "len": 10,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Frame control: command frame, destination short address, no source",
+        "ws": "wpan.frame_type"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Sequence number",
+        "ws": "wpan.seq_no"
+       },
+       {
+        "off": 3,
+        "len": 2,
+        "label": "Destination PAN ffff (any)",
+        "ws": "wpan.dst_pan"
+       },
+       {
+        "off": 5,
+        "len": 2,
+        "label": "Destination 0xffff (broadcast)",
+        "ws": "wpan.dst16"
+       },
+       {
+        "off": 7,
+        "len": 1,
+        "label": "MAC command 0x07 = Beacon Request",
+        "ws": "wpan.cmd"
+       },
+       {
+        "off": 8,
+        "len": 2,
+        "label": "Frame check sequence: CRC-16 over the whole MAC frame",
+        "ws": "wpan.fcs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.11,
+    "label": "Beacon",
+    "summary": "coordinator answers: Zigbee PRO network, extended PAN ID, joining allowed",
+    "len": 28,
+    "layers": [
+     {
+      "name": "wpan",
+      "title": "IEEE 802.15.4 beacon",
+      "off": 0,
+      "len": 11,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Frame control: beacon, short source address",
+        "ws": "wpan.frame_type"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Sequence number",
+        "ws": "wpan.seq_no"
+       },
+       {
+        "off": 3,
+        "len": 2,
+        "label": "Source PAN 0x1a2b",
+        "ws": "wpan.src_pan"
+       },
+       {
+        "off": 5,
+        "len": 2,
+        "label": "Source address 0x0000 (the coordinator)",
+        "ws": "wpan.src16"
+       },
+       {
+        "off": 7,
+        "len": 2,
+        "label": "Superframe: beacon order 15, PAN coordinator, association permit",
+        "ws": "wpan.superframe_order"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "GTS: none"
+       },
+       {
+        "off": 10,
+        "len": 1,
+        "label": "Pending addresses: none"
+       }
+      ]
+     },
+     {
+      "name": "zbee_beacon",
+      "title": "ZigBee beacon payload",
+      "off": 11,
+      "len": 17,
+      "fields": [
+       {
+        "off": 11,
+        "len": 1,
+        "label": "Protocol ID 0 = Zigbee",
+        "ws": "zbee_beacon.protocol"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "Stack profile 2 (Zigbee PRO) and protocol version 2; router capacity yes, depth 0, end-device capacity yes",
+        "ws": "zbee_beacon.profile"
+       },
+       {
+        "off": 14,
+        "len": 8,
+        "label": "Extended PAN ID",
+        "ws": "zbee_beacon.ext_panid"
+       },
+       {
+        "off": 22,
+        "len": 3,
+        "label": "TX offset (unused)",
+        "ws": "zbee_beacon.tx_offset"
+       },
+       {
+        "off": 25,
+        "len": 1,
+        "label": "Network update ID 0",
+        "ws": "zbee_beacon.update_id"
+       },
+       {
+        "off": 26,
+        "len": 2,
+        "label": "Frame check sequence: CRC-16 over the whole MAC frame",
+        "ws": "wpan.fcs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.31,
+    "label": "Association Request",
+    "summary": "the device asks to join PAN 0x1a2b",
+    "len": 21,
+    "layers": [
+     {
+      "name": "wpan",
+      "title": "IEEE 802.15.4 MAC command",
+      "off": 0,
+      "len": 21,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Frame control: command, ack request, short destination, long source",
+        "ws": "wpan.frame_type"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Sequence number",
+        "ws": "wpan.seq_no"
+       },
+       {
+        "off": 3,
+        "len": 2,
+        "label": "Destination PAN",
+        "ws": "wpan.dst_pan"
+       },
+       {
+        "off": 5,
+        "len": 2,
+        "label": "Destination 0x0000",
+        "ws": "wpan.dst16"
+       },
+       {
+        "off": 7,
+        "len": 2,
+        "label": "Source PAN ffff (not on a network yet)",
+        "ws": "wpan.src_pan"
+       },
+       {
+        "off": 9,
+        "len": 8,
+        "label": "Source: the device's 64-bit address",
+        "ws": "wpan.src64"
+       },
+       {
+        "off": 17,
+        "len": 1,
+        "label": "MAC command 0x01 = Association Request",
+        "ws": "wpan.cmd"
+       },
+       {
+        "off": 18,
+        "len": 1,
+        "label": "Capability information: router-capable, mains powered, security capable, allocate address",
+        "ws": "wpan.cinfo"
+       },
+       {
+        "off": 19,
+        "len": 2,
+        "label": "Frame check sequence: CRC-16 over the whole MAC frame",
+        "ws": "wpan.fcs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.36,
+    "label": "Association Response",
+    "summary": "coordinator assigns the short address 0x3c4d",
+    "len": 27,
+    "layers": [
+     {
+      "name": "wpan",
+      "title": "IEEE 802.15.4 MAC command",
+      "off": 0,
+      "len": 27,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Frame control: command, ack request, PAN compression, long destination, long source",
+        "ws": "wpan.frame_type"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Sequence number",
+        "ws": "wpan.seq_no"
+       },
+       {
+        "off": 3,
+        "len": 2,
+        "label": "Destination PAN",
+        "ws": "wpan.dst_pan"
+       },
+       {
+        "off": 5,
+        "len": 8,
+        "label": "Destination: the device",
+        "ws": "wpan.dst64"
+       },
+       {
+        "off": 13,
+        "len": 8,
+        "label": "Source: the coordinator",
+        "ws": "wpan.src64"
+       },
+       {
+        "off": 21,
+        "len": 1,
+        "label": "MAC command 0x02 = Association Response",
+        "ws": "wpan.cmd"
+       },
+       {
+        "off": 22,
+        "len": 2,
+        "label": "Assigned short address 0x3c4d"
+       },
+       {
+        "off": 24,
+        "len": 1,
+        "label": "Status 0 = success"
+       },
+       {
+        "off": 25,
+        "len": 2,
+        "label": "Frame check sequence: CRC-16 over the whole MAC frame",
+        "ws": "wpan.fcs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000001.36,
+    "label": "NWK data (secured)",
+    "summary": "Toggle, frame counter 1000",
+    "len": 48,
+    "layers": [
+     {
+      "name": "wpan",
+      "title": "IEEE 802.15.4 data frame",
+      "off": 0,
+      "len": 9,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Frame control: data, ack request, PAN compression, short addresses",
+        "ws": "wpan.frame_type"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Sequence number",
+        "ws": "wpan.seq_no"
+       },
+       {
+        "off": 3,
+        "len": 2,
+        "label": "Destination PAN",
+        "ws": "wpan.dst_pan"
+       },
+       {
+        "off": 5,
+        "len": 2,
+        "label": "Destination 0x0000",
+        "ws": "wpan.dst16"
+       },
+       {
+        "off": 7,
+        "len": 2,
+        "label": "Source 0x3c4d",
+        "ws": "wpan.src16"
+       }
+      ]
+     },
+     {
+      "name": "zbee_nwk",
+      "title": "ZigBee network layer (secured)",
+      "off": 9,
+      "len": 8,
+      "fields": [
+       {
+        "off": 9,
+        "len": 2,
+        "label": "NWK frame control: data, protocol version 2, discover route, security enabled",
+        "ws": "zbee_nwk.frame_type"
+       },
+       {
+        "off": 11,
+        "len": 2,
+        "label": "Destination 0x0000",
+        "ws": "zbee_nwk.dst"
+       },
+       {
+        "off": 13,
+        "len": 2,
+        "label": "Source 0x3c4d",
+        "ws": "zbee_nwk.src"
+       },
+       {
+        "off": 15,
+        "len": 1,
+        "label": "Radius 30",
+        "ws": "zbee_nwk.radius"
+       },
+       {
+        "off": 16,
+        "len": 1,
+        "label": "NWK sequence number 41",
+        "ws": "zbee_nwk.seqno"
+       }
+      ]
+     },
+     {
+      "name": "zbee_sec",
+      "title": "ZigBee security header (auxiliary)",
+      "off": 17,
+      "len": 14,
+      "fields": [
+       {
+        "off": 17,
+        "len": 1,
+        "label": "Security control 0x28: level on air 0 (the stack uses 5), key = network key, extended nonce"
+       },
+       {
+        "off": 18,
+        "len": 4,
+        "label": "Frame counter 1000: the receiver drops anything not above the last one it saw",
+        "ws": "zbee.sec.counter"
+       },
+       {
+        "off": 22,
+        "len": 8,
+        "label": "Source address (64-bit, used in the nonce)",
+        "ws": "zbee.sec.src64"
+       },
+       {
+        "off": 30,
+        "len": 1,
+        "label": "Key sequence number 0",
+        "ws": "zbee.sec.key_seqno"
+       }
+      ]
+     },
+     {
+      "name": "payload",
+      "title": "Encrypted APS and ZCL, then the 4-byte MIC",
+      "off": 31,
+      "len": 17,
+      "fields": [
+       {
+        "off": 31,
+        "len": 11,
+        "label": "Encrypted: APS header, ZCL header, command",
+        "enc": 1
+       },
+       {
+        "off": 42,
+        "len": 4,
+        "label": "MIC (AES-CCM* tag)"
+       },
+       {
+        "off": 46,
+        "len": 2,
+        "label": "Frame check sequence: CRC-16 over the whole MAC frame",
+        "ws": "wpan.fcs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000003.36,
+    "label": "NWK data (secured)",
+    "summary": "Toggle, frame counter 1001",
+    "len": 48,
+    "layers": [
+     {
+      "name": "wpan",
+      "title": "IEEE 802.15.4 data frame",
+      "off": 0,
+      "len": 9,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Frame control: data, ack request, PAN compression, short addresses",
+        "ws": "wpan.frame_type"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Sequence number",
+        "ws": "wpan.seq_no"
+       },
+       {
+        "off": 3,
+        "len": 2,
+        "label": "Destination PAN",
+        "ws": "wpan.dst_pan"
+       },
+       {
+        "off": 5,
+        "len": 2,
+        "label": "Destination 0x0000",
+        "ws": "wpan.dst16"
+       },
+       {
+        "off": 7,
+        "len": 2,
+        "label": "Source 0x3c4d",
+        "ws": "wpan.src16"
+       }
+      ]
+     },
+     {
+      "name": "zbee_nwk",
+      "title": "ZigBee network layer (secured)",
+      "off": 9,
+      "len": 8,
+      "fields": [
+       {
+        "off": 9,
+        "len": 2,
+        "label": "NWK frame control: data, protocol version 2, discover route, security enabled",
+        "ws": "zbee_nwk.frame_type"
+       },
+       {
+        "off": 11,
+        "len": 2,
+        "label": "Destination 0x0000",
+        "ws": "zbee_nwk.dst"
+       },
+       {
+        "off": 13,
+        "len": 2,
+        "label": "Source 0x3c4d",
+        "ws": "zbee_nwk.src"
+       },
+       {
+        "off": 15,
+        "len": 1,
+        "label": "Radius 30",
+        "ws": "zbee_nwk.radius"
+       },
+       {
+        "off": 16,
+        "len": 1,
+        "label": "NWK sequence number 42",
+        "ws": "zbee_nwk.seqno"
+       }
+      ]
+     },
+     {
+      "name": "zbee_sec",
+      "title": "ZigBee security header (auxiliary)",
+      "off": 17,
+      "len": 14,
+      "fields": [
+       {
+        "off": 17,
+        "len": 1,
+        "label": "Security control 0x28: level on air 0 (the stack uses 5), key = network key, extended nonce"
+       },
+       {
+        "off": 18,
+        "len": 4,
+        "label": "Frame counter 1001: the receiver drops anything not above the last one it saw",
+        "ws": "zbee.sec.counter"
+       },
+       {
+        "off": 22,
+        "len": 8,
+        "label": "Source address (64-bit, used in the nonce)",
+        "ws": "zbee.sec.src64"
+       },
+       {
+        "off": 30,
+        "len": 1,
+        "label": "Key sequence number 0",
+        "ws": "zbee.sec.key_seqno"
+       }
+      ]
+     },
+     {
+      "name": "payload",
+      "title": "Encrypted APS and ZCL, then the 4-byte MIC",
+      "off": 31,
+      "len": 17,
+      "fields": [
+       {
+        "off": 31,
+        "len": 11,
+        "label": "Encrypted: APS header, ZCL header, command",
+        "enc": 1
+       },
+       {
+        "off": 42,
+        "len": 4,
+        "label": "MIC (AES-CCM* tag)"
+       },
+       {
+        "off": 46,
+        "len": 2,
+        "label": "Frame check sequence: CRC-16 over the whole MAC frame",
+        "ws": "wpan.fcs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000023.36,
+    "label": "NWK data (secured)",
+    "summary": "A copy of the first command, heard again 20 seconds later: same counter 1000",
+    "len": 48,
+    "layers": [
+     {
+      "name": "wpan",
+      "title": "IEEE 802.15.4 data frame",
+      "off": 0,
+      "len": 9,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Frame control: data, ack request, PAN compression, short addresses",
+        "ws": "wpan.frame_type"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Sequence number",
+        "ws": "wpan.seq_no"
+       },
+       {
+        "off": 3,
+        "len": 2,
+        "label": "Destination PAN",
+        "ws": "wpan.dst_pan"
+       },
+       {
+        "off": 5,
+        "len": 2,
+        "label": "Destination 0x0000",
+        "ws": "wpan.dst16"
+       },
+       {
+        "off": 7,
+        "len": 2,
+        "label": "Source 0x3c4d",
+        "ws": "wpan.src16"
+       }
+      ]
+     },
+     {
+      "name": "zbee_nwk",
+      "title": "ZigBee network layer (secured)",
+      "off": 9,
+      "len": 8,
+      "fields": [
+       {
+        "off": 9,
+        "len": 2,
+        "label": "NWK frame control: data, protocol version 2, discover route, security enabled",
+        "ws": "zbee_nwk.frame_type"
+       },
+       {
+        "off": 11,
+        "len": 2,
+        "label": "Destination 0x0000",
+        "ws": "zbee_nwk.dst"
+       },
+       {
+        "off": 13,
+        "len": 2,
+        "label": "Source 0x3c4d",
+        "ws": "zbee_nwk.src"
+       },
+       {
+        "off": 15,
+        "len": 1,
+        "label": "Radius 30",
+        "ws": "zbee_nwk.radius"
+       },
+       {
+        "off": 16,
+        "len": 1,
+        "label": "NWK sequence number 41",
+        "ws": "zbee_nwk.seqno"
+       }
+      ]
+     },
+     {
+      "name": "zbee_sec",
+      "title": "ZigBee security header (auxiliary)",
+      "off": 17,
+      "len": 14,
+      "fields": [
+       {
+        "off": 17,
+        "len": 1,
+        "label": "Security control 0x28: level on air 0 (the stack uses 5), key = network key, extended nonce"
+       },
+       {
+        "off": 18,
+        "len": 4,
+        "label": "Frame counter 1000: the receiver drops anything not above the last one it saw",
+        "ws": "zbee.sec.counter"
+       },
+       {
+        "off": 22,
+        "len": 8,
+        "label": "Source address (64-bit, used in the nonce)",
+        "ws": "zbee.sec.src64"
+       },
+       {
+        "off": 30,
+        "len": 1,
+        "label": "Key sequence number 0",
+        "ws": "zbee.sec.key_seqno"
+       }
+      ]
+     },
+     {
+      "name": "payload",
+      "title": "Encrypted APS and ZCL, then the 4-byte MIC",
+      "off": 31,
+      "len": 17,
+      "fields": [
+       {
+        "off": 31,
+        "len": 11,
+        "label": "Encrypted: APS header, ZCL header, command",
+        "enc": 1
+       },
+       {
+        "off": 42,
+        "len": 4,
+        "label": "MIC (AES-CCM* tag)"
+       },
+       {
+        "off": 46,
+        "len": 2,
+        "label": "Frame check sequence: CRC-16 over the whole MAC frame",
+        "ws": "wpan.fcs"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thread-mle",
+  "title": "Thread neighbours form a link with MLE, then a message is replayed",
+  "linktype": 195,
+  "desc": "Two Thread devices exchange MLE Link Request and Link Accept, then the first message is heard again. MLE messages are encrypted with a key derived from the Thread network master key d64c15cd219990e4f0ec2ef2a70ff0bb (sequence counter 0). MAC-layer security is left off here so the MLE layer can be studied alone; a real Thread network also encrypts the MAC frame.",
+  "packets": [
+   {
+    "t": 1780000000.2,
+    "label": "MLE Link Request",
+    "summary": "A asks its neighbours to link: carries a random challenge",
+    "len": 100,
+    "layers": [
+     {
+      "name": "wpan",
+      "title": "IEEE 802.15.4 data frame (MAC security left off in this lab, see the chapter)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Frame control: data, PAN compression, 2006 frame version, long source address",
+        "ws": "wpan.frame_type"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Sequence number",
+        "ws": "wpan.seq_no"
+       },
+       {
+        "off": 3,
+        "len": 2,
+        "label": "PAN ID 0xface",
+        "ws": "wpan.dst_pan"
+       },
+       {
+        "off": 5,
+        "len": 2,
+        "label": "Destination 0xffff: broadcast",
+        "ws": "wpan.dst16"
+       },
+       {
+        "off": 7,
+        "len": 8,
+        "label": "Source (64-bit extended address)",
+        "ws": "wpan.src64"
+       }
+      ]
+     },
+     {
+      "name": "6lowpan",
+      "title": "6LoWPAN: IPv6 header carried uncompressed",
+      "off": 15,
+      "len": 1,
+      "fields": [
+       {
+        "off": 15,
+        "len": 1,
+        "label": "Dispatch 0x41 = uncompressed IPv6 follows",
+        "ws": "6lowpan.pattern"
+       }
+      ]
+     },
+     {
+      "name": "ipv6",
+      "title": "Internet Protocol Version 6",
+      "off": 16,
+      "len": 40,
+      "fields": [
+       {
+        "off": 16,
+        "len": 4,
+        "label": "Version 6, traffic class 0, flow label 0"
+       },
+       {
+        "off": 20,
+        "len": 2,
+        "label": "Payload length 42",
+        "ws": "ipv6.plen"
+       },
+       {
+        "off": 22,
+        "len": 1,
+        "label": "Next header 17 = UDP",
+        "ws": "ipv6.nxt"
+       },
+       {
+        "off": 23,
+        "len": 1,
+        "label": "Hop limit 255",
+        "ws": "ipv6.hlim"
+       },
+       {
+        "off": 24,
+        "len": 16,
+        "label": "Source fe80::: link-local, built from the 64-bit address",
+        "ws": "ipv6.src"
+       },
+       {
+        "off": 40,
+        "len": 16,
+        "label": "Destination ff02::2: all link-local routers",
+        "ws": "ipv6.dst"
+       }
+      ]
+     },
+     {
+      "name": "udp",
+      "title": "User Datagram Protocol, port 19788 (MLE)",
+      "off": 56,
+      "len": 8,
+      "fields": [
+       {
+        "off": 56,
+        "len": 2,
+        "label": "Source port 19788",
+        "ws": "udp.srcport"
+       },
+       {
+        "off": 58,
+        "len": 2,
+        "label": "Destination port 19788",
+        "ws": "udp.dstport"
+       },
+       {
+        "off": 60,
+        "len": 2,
+        "label": "Length",
+        "ws": "udp.length"
+       },
+       {
+        "off": 62,
+        "len": 2,
+        "label": "Checksum (mandatory over IPv6)",
+        "ws": "udp.checksum"
+       }
+      ]
+     },
+     {
+      "name": "mle",
+      "title": "Mesh Link Establishment",
+      "off": 64,
+      "len": 34,
+      "fields": [
+       {
+        "off": 64,
+        "len": 1,
+        "label": "Security suite 0: IEEE 802.15.4 link-layer security applies",
+        "ws": "mle.sec_suite"
+       },
+       {
+        "off": 65,
+        "len": 1,
+        "label": "Security control 0x15: level 5 (encrypt, 4-byte MIC), key identifier mode 2"
+       },
+       {
+        "off": 66,
+        "len": 4,
+        "label": "MLE frame counter 5000 (never reused with the same key)"
+       },
+       {
+        "off": 70,
+        "len": 4,
+        "label": "Key source: the key sequence number"
+       },
+       {
+        "off": 74,
+        "len": 1,
+        "label": "Key index 1"
+       },
+       {
+        "off": 75,
+        "len": 19,
+        "label": "Encrypted: MLE command and its TLVs",
+        "enc": 1
+       },
+       {
+        "off": 94,
+        "len": 4,
+        "label": "MIC (AES-CCM tag)"
+       }
+      ]
+     },
+     {
+      "name": "fcs",
+      "title": "Frame check sequence",
+      "off": 98,
+      "len": 2,
+      "fields": [
+       {
+        "off": 98,
+        "len": 2,
+        "label": "FCS: CRC-16",
+        "ws": "wpan.fcs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.21,
+    "label": "MLE Link Accept",
+    "summary": "B answers: repeats the challenge as a response and sends its own frame counters",
+    "len": 118,
+    "layers": [
+     {
+      "name": "wpan",
+      "title": "IEEE 802.15.4 data frame (MAC security left off in this lab, see the chapter)",
+      "off": 0,
+      "len": 21,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Frame control: data, PAN compression, 2006 frame version, long source address",
+        "ws": "wpan.frame_type"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Sequence number",
+        "ws": "wpan.seq_no"
+       },
+       {
+        "off": 3,
+        "len": 2,
+        "label": "PAN ID 0xface",
+        "ws": "wpan.dst_pan"
+       },
+       {
+        "off": 5,
+        "len": 8,
+        "label": "Destination (the neighbour, 64-bit)",
+        "ws": "wpan.dst64"
+       },
+       {
+        "off": 13,
+        "len": 8,
+        "label": "Source (64-bit extended address)",
+        "ws": "wpan.src64"
+       }
+      ]
+     },
+     {
+      "name": "6lowpan",
+      "title": "6LoWPAN: IPv6 header carried uncompressed",
+      "off": 21,
+      "len": 1,
+      "fields": [
+       {
+        "off": 21,
+        "len": 1,
+        "label": "Dispatch 0x41 = uncompressed IPv6 follows",
+        "ws": "6lowpan.pattern"
+       }
+      ]
+     },
+     {
+      "name": "ipv6",
+      "title": "Internet Protocol Version 6",
+      "off": 22,
+      "len": 40,
+      "fields": [
+       {
+        "off": 22,
+        "len": 4,
+        "label": "Version 6, traffic class 0, flow label 0"
+       },
+       {
+        "off": 26,
+        "len": 2,
+        "label": "Payload length 54",
+        "ws": "ipv6.plen"
+       },
+       {
+        "off": 28,
+        "len": 1,
+        "label": "Next header 17 = UDP",
+        "ws": "ipv6.nxt"
+       },
+       {
+        "off": 29,
+        "len": 1,
+        "label": "Hop limit 255",
+        "ws": "ipv6.hlim"
+       },
+       {
+        "off": 30,
+        "len": 16,
+        "label": "Source fe80::: link-local, built from the 64-bit address",
+        "ws": "ipv6.src"
+       },
+       {
+        "off": 46,
+        "len": 16,
+        "label": "Destination the neighbour",
+        "ws": "ipv6.dst"
+       }
+      ]
+     },
+     {
+      "name": "udp",
+      "title": "User Datagram Protocol, port 19788 (MLE)",
+      "off": 62,
+      "len": 8,
+      "fields": [
+       {
+        "off": 62,
+        "len": 2,
+        "label": "Source port 19788",
+        "ws": "udp.srcport"
+       },
+       {
+        "off": 64,
+        "len": 2,
+        "label": "Destination port 19788",
+        "ws": "udp.dstport"
+       },
+       {
+        "off": 66,
+        "len": 2,
+        "label": "Length",
+        "ws": "udp.length"
+       },
+       {
+        "off": 68,
+        "len": 2,
+        "label": "Checksum (mandatory over IPv6)",
+        "ws": "udp.checksum"
+       }
+      ]
+     },
+     {
+      "name": "mle",
+      "title": "Mesh Link Establishment",
+      "off": 70,
+      "len": 46,
+      "fields": [
+       {
+        "off": 70,
+        "len": 1,
+        "label": "Security suite 0: IEEE 802.15.4 link-layer security applies",
+        "ws": "mle.sec_suite"
+       },
+       {
+        "off": 71,
+        "len": 1,
+        "label": "Security control 0x15: level 5 (encrypt, 4-byte MIC), key identifier mode 2"
+       },
+       {
+        "off": 72,
+        "len": 4,
+        "label": "MLE frame counter 7000 (never reused with the same key)"
+       },
+       {
+        "off": 76,
+        "len": 4,
+        "label": "Key source: the key sequence number"
+       },
+       {
+        "off": 80,
+        "len": 1,
+        "label": "Key index 1"
+       },
+       {
+        "off": 81,
+        "len": 31,
+        "label": "Encrypted: MLE command and its TLVs",
+        "enc": 1
+       },
+       {
+        "off": 112,
+        "len": 4,
+        "label": "MIC (AES-CCM tag)"
+       }
+      ]
+     },
+     {
+      "name": "fcs",
+      "title": "Frame check sequence",
+      "off": 116,
+      "len": 2,
+      "fields": [
+       {
+        "off": 116,
+        "len": 2,
+        "label": "FCS: CRC-16",
+        "ws": "wpan.fcs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000012.21,
+    "label": "MLE Link Request",
+    "summary": "the first message again, heard 12 seconds later: same MLE frame counter 5000",
+    "len": 100,
+    "layers": [
+     {
+      "name": "wpan",
+      "title": "IEEE 802.15.4 data frame (MAC security left off in this lab, see the chapter)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Frame control: data, PAN compression, 2006 frame version, long source address",
+        "ws": "wpan.frame_type"
+       },
+       {
+        "off": 2,
+        "len": 1,
+        "label": "Sequence number",
+        "ws": "wpan.seq_no"
+       },
+       {
+        "off": 3,
+        "len": 2,
+        "label": "PAN ID 0xface",
+        "ws": "wpan.dst_pan"
+       },
+       {
+        "off": 5,
+        "len": 2,
+        "label": "Destination 0xffff: broadcast",
+        "ws": "wpan.dst16"
+       },
+       {
+        "off": 7,
+        "len": 8,
+        "label": "Source (64-bit extended address)",
+        "ws": "wpan.src64"
+       }
+      ]
+     },
+     {
+      "name": "6lowpan",
+      "title": "6LoWPAN: IPv6 header carried uncompressed",
+      "off": 15,
+      "len": 1,
+      "fields": [
+       {
+        "off": 15,
+        "len": 1,
+        "label": "Dispatch 0x41 = uncompressed IPv6 follows",
+        "ws": "6lowpan.pattern"
+       }
+      ]
+     },
+     {
+      "name": "ipv6",
+      "title": "Internet Protocol Version 6",
+      "off": 16,
+      "len": 40,
+      "fields": [
+       {
+        "off": 16,
+        "len": 4,
+        "label": "Version 6, traffic class 0, flow label 0"
+       },
+       {
+        "off": 20,
+        "len": 2,
+        "label": "Payload length 42",
+        "ws": "ipv6.plen"
+       },
+       {
+        "off": 22,
+        "len": 1,
+        "label": "Next header 17 = UDP",
+        "ws": "ipv6.nxt"
+       },
+       {
+        "off": 23,
+        "len": 1,
+        "label": "Hop limit 255",
+        "ws": "ipv6.hlim"
+       },
+       {
+        "off": 24,
+        "len": 16,
+        "label": "Source fe80::: link-local, built from the 64-bit address",
+        "ws": "ipv6.src"
+       },
+       {
+        "off": 40,
+        "len": 16,
+        "label": "Destination ff02::2: all link-local routers",
+        "ws": "ipv6.dst"
+       }
+      ]
+     },
+     {
+      "name": "udp",
+      "title": "User Datagram Protocol, port 19788 (MLE)",
+      "off": 56,
+      "len": 8,
+      "fields": [
+       {
+        "off": 56,
+        "len": 2,
+        "label": "Source port 19788",
+        "ws": "udp.srcport"
+       },
+       {
+        "off": 58,
+        "len": 2,
+        "label": "Destination port 19788",
+        "ws": "udp.dstport"
+       },
+       {
+        "off": 60,
+        "len": 2,
+        "label": "Length",
+        "ws": "udp.length"
+       },
+       {
+        "off": 62,
+        "len": 2,
+        "label": "Checksum (mandatory over IPv6)",
+        "ws": "udp.checksum"
+       }
+      ]
+     },
+     {
+      "name": "mle",
+      "title": "Mesh Link Establishment",
+      "off": 64,
+      "len": 34,
+      "fields": [
+       {
+        "off": 64,
+        "len": 1,
+        "label": "Security suite 0: IEEE 802.15.4 link-layer security applies",
+        "ws": "mle.sec_suite"
+       },
+       {
+        "off": 65,
+        "len": 1,
+        "label": "Security control 0x15: level 5 (encrypt, 4-byte MIC), key identifier mode 2"
+       },
+       {
+        "off": 66,
+        "len": 4,
+        "label": "MLE frame counter 5000 (never reused with the same key)"
+       },
+       {
+        "off": 70,
+        "len": 4,
+        "label": "Key source: the key sequence number"
+       },
+       {
+        "off": 74,
+        "len": 1,
+        "label": "Key index 1"
+       },
+       {
+        "off": 75,
+        "len": 19,
+        "label": "Encrypted: MLE command and its TLVs",
+        "enc": 1
+       },
+       {
+        "off": 94,
+        "len": 4,
+        "label": "MIC (AES-CCM tag)"
+       }
+      ]
+     },
+     {
+      "name": "fcs",
+      "title": "Frame check sequence",
+      "off": 98,
+      "len": 2,
+      "fields": [
+       {
+        "off": 98,
+        "len": 2,
+        "label": "FCS: CRC-16",
+        "ws": "wpan.fcs"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "matter-pase",
+  "title": "Matter commissioning: PASE setup, then one encrypted command",
+  "linktype": 1,
+  "desc": "A phone commissions a device over UDP port 5540. Messages 1 to 6 are the unsecured PASE exchange (PBKDF parameters, then the SPAKE2+ messages and a status report). WARNING: the SPAKE2+ values in messages 3 to 5 are random placeholders, not a valid key exchange, so no session key can be derived from them. Messages 7 and 8 are encrypted with made-up session keys printed in the chapter. Wireshark parses the headers; it cannot decrypt Matter.",
+  "packets": [
+   {
+    "t": 1780000000.3,
+    "label": "PBKDFParamRequest",
+    "summary": "phone: let us set up a PASE session (opcode 0x20)",
+    "len": 123,
+    "layers": [
+     {
+      "name": "eth",
+      "title": "Ethernet II",
+      "off": 0,
+      "len": 14,
+      "fields": [
+       {
+        "off": 0,
+        "len": 6,
+        "label": "Destination MAC",
+        "ws": "eth.dst"
+       },
+       {
+        "off": 6,
+        "len": 6,
+        "label": "Source MAC",
+        "ws": "eth.src"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "EtherType 0x86dd = IPv6",
+        "ws": "eth.type"
+       }
+      ]
+     },
+     {
+      "name": "ipv6",
+      "title": "Internet Protocol Version 6",
+      "off": 14,
+      "len": 40,
+      "fields": [
+       {
+        "off": 14,
+        "len": 4,
+        "label": "Version 6, traffic class 0, flow label 0"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "Payload length",
+        "ws": "ipv6.plen"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "Next header 17 = UDP",
+        "ws": "ipv6.nxt"
+       },
+       {
+        "off": 21,
+        "len": 1,
+        "label": "Hop limit 255",
+        "ws": "ipv6.hlim"
+       },
+       {
+        "off": 22,
+        "len": 16,
+        "label": "Source (link-local)",
+        "ws": "ipv6.src"
+       },
+       {
+        "off": 38,
+        "len": 16,
+        "label": "Destination (link-local)",
+        "ws": "ipv6.dst"
+       }
+      ]
+     },
+     {
+      "name": "udp",
+      "title": "User Datagram Protocol, port 5540 (Matter)",
+      "off": 54,
+      "len": 8,
+      "fields": [
+       {
+        "off": 54,
+        "len": 2,
+        "label": "Source port 5540",
+        "ws": "udp.srcport"
+       },
+       {
+        "off": 56,
+        "len": 2,
+        "label": "Destination port 5540",
+        "ws": "udp.dstport"
+       },
+       {
+        "off": 58,
+        "len": 2,
+        "label": "Length",
+        "ws": "udp.length"
+       },
+       {
+        "off": 60,
+        "len": 2,
+        "label": "Checksum",
+        "ws": "udp.checksum"
+       }
+      ]
+     },
+     {
+      "name": "matter",
+      "title": "Matter message header (never encrypted, and it is the AAD)",
+      "off": 62,
+      "len": 8,
+      "fields": [
+       {
+        "off": 62,
+        "len": 1,
+        "label": "Message flags 0x00: version 0, no source node ID, no destination node ID",
+        "ws": "matter.message.flags"
+       },
+       {
+        "off": 63,
+        "len": 2,
+        "label": "Session ID 0 (0 = unsecured session)",
+        "ws": "matter.message.session_id"
+       },
+       {
+        "off": 65,
+        "len": 1,
+        "label": "Security flags 0x00: unicast session, no privacy",
+        "ws": "matter.message.security_flags"
+       },
+       {
+        "off": 66,
+        "len": 4,
+        "label": "Message counter 523124032 (the nonce and replay check use it)",
+        "ws": "matter.message.counter"
+       }
+      ]
+     },
+     {
+      "name": "matter.exch",
+      "title": "Matter exchange (protocol) header",
+      "off": 70,
+      "len": 53,
+      "fields": [
+       {
+        "off": 70,
+        "len": 1,
+        "label": "Exchange flags 0x05: initiator reliable delivery",
+        "ws": "matter.payload.exchange_flags"
+       },
+       {
+        "off": 71,
+        "len": 1,
+        "label": "Protocol opcode 0x20",
+        "ws": "matter.payload.protocol_opcode"
+       },
+       {
+        "off": 72,
+        "len": 2,
+        "label": "Exchange ID 0x4b71",
+        "ws": "matter.payload.exchange_id"
+       },
+       {
+        "off": 74,
+        "len": 2,
+        "label": "Protocol ID 0x0000 = Secure Channel",
+        "ws": "matter.payload.protocol_id"
+       },
+       {
+        "off": 76,
+        "len": 47,
+        "label": "Application payload: TLV-encoded",
+        "ws": "matter.payload.application"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.32,
+    "label": "PBKDFParamResponse",
+    "summary": "device: here are my random and the PBKDF2 parameters (iterations, salt)",
+    "len": 200,
+    "layers": [
+     {
+      "name": "eth",
+      "title": "Ethernet II",
+      "off": 0,
+      "len": 14,
+      "fields": [
+       {
+        "off": 0,
+        "len": 6,
+        "label": "Destination MAC",
+        "ws": "eth.dst"
+       },
+       {
+        "off": 6,
+        "len": 6,
+        "label": "Source MAC",
+        "ws": "eth.src"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "EtherType 0x86dd = IPv6",
+        "ws": "eth.type"
+       }
+      ]
+     },
+     {
+      "name": "ipv6",
+      "title": "Internet Protocol Version 6",
+      "off": 14,
+      "len": 40,
+      "fields": [
+       {
+        "off": 14,
+        "len": 4,
+        "label": "Version 6, traffic class 0, flow label 0"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "Payload length",
+        "ws": "ipv6.plen"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "Next header 17 = UDP",
+        "ws": "ipv6.nxt"
+       },
+       {
+        "off": 21,
+        "len": 1,
+        "label": "Hop limit 255",
+        "ws": "ipv6.hlim"
+       },
+       {
+        "off": 22,
+        "len": 16,
+        "label": "Source (link-local)",
+        "ws": "ipv6.src"
+       },
+       {
+        "off": 38,
+        "len": 16,
+        "label": "Destination (link-local)",
+        "ws": "ipv6.dst"
+       }
+      ]
+     },
+     {
+      "name": "udp",
+      "title": "User Datagram Protocol, port 5540 (Matter)",
+      "off": 54,
+      "len": 8,
+      "fields": [
+       {
+        "off": 54,
+        "len": 2,
+        "label": "Source port 5540",
+        "ws": "udp.srcport"
+       },
+       {
+        "off": 56,
+        "len": 2,
+        "label": "Destination port 5540",
+        "ws": "udp.dstport"
+       },
+       {
+        "off": 58,
+        "len": 2,
+        "label": "Length",
+        "ws": "udp.length"
+       },
+       {
+        "off": 60,
+        "len": 2,
+        "label": "Checksum",
+        "ws": "udp.checksum"
+       }
+      ]
+     },
+     {
+      "name": "matter",
+      "title": "Matter message header (never encrypted, and it is the AAD)",
+      "off": 62,
+      "len": 8,
+      "fields": [
+       {
+        "off": 62,
+        "len": 1,
+        "label": "Message flags 0x00: version 0, no source node ID, no destination node ID",
+        "ws": "matter.message.flags"
+       },
+       {
+        "off": 63,
+        "len": 2,
+        "label": "Session ID 0 (0 = unsecured session)",
+        "ws": "matter.message.session_id"
+       },
+       {
+        "off": 65,
+        "len": 1,
+        "label": "Security flags 0x00: unicast session, no privacy",
+        "ws": "matter.message.security_flags"
+       },
+       {
+        "off": 66,
+        "len": 4,
+        "label": "Message counter 206940688 (the nonce and replay check use it)",
+        "ws": "matter.message.counter"
+       }
+      ]
+     },
+     {
+      "name": "matter.exch",
+      "title": "Matter exchange (protocol) header",
+      "off": 70,
+      "len": 130,
+      "fields": [
+       {
+        "off": 70,
+        "len": 1,
+        "label": "Exchange flags 0x06: responder acks a message reliable delivery",
+        "ws": "matter.payload.exchange_flags"
+       },
+       {
+        "off": 71,
+        "len": 1,
+        "label": "Protocol opcode 0x21",
+        "ws": "matter.payload.protocol_opcode"
+       },
+       {
+        "off": 72,
+        "len": 2,
+        "label": "Exchange ID 0x4b71",
+        "ws": "matter.payload.exchange_id"
+       },
+       {
+        "off": 74,
+        "len": 2,
+        "label": "Protocol ID 0x0000 = Secure Channel",
+        "ws": "matter.payload.protocol_id"
+       },
+       {
+        "off": 76,
+        "len": 4,
+        "label": "Acknowledged message counter 523124032",
+        "ws": "matter.payload.ack_counter"
+       },
+       {
+        "off": 80,
+        "len": 120,
+        "label": "Application payload: TLV-encoded",
+        "ws": "matter.payload.application"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.37,
+    "label": "Pake1",
+    "summary": "phone sends pA (a 65-byte curve point; a placeholder here)",
+    "len": 150,
+    "layers": [
+     {
+      "name": "eth",
+      "title": "Ethernet II",
+      "off": 0,
+      "len": 14,
+      "fields": [
+       {
+        "off": 0,
+        "len": 6,
+        "label": "Destination MAC",
+        "ws": "eth.dst"
+       },
+       {
+        "off": 6,
+        "len": 6,
+        "label": "Source MAC",
+        "ws": "eth.src"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "EtherType 0x86dd = IPv6",
+        "ws": "eth.type"
+       }
+      ]
+     },
+     {
+      "name": "ipv6",
+      "title": "Internet Protocol Version 6",
+      "off": 14,
+      "len": 40,
+      "fields": [
+       {
+        "off": 14,
+        "len": 4,
+        "label": "Version 6, traffic class 0, flow label 0"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "Payload length",
+        "ws": "ipv6.plen"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "Next header 17 = UDP",
+        "ws": "ipv6.nxt"
+       },
+       {
+        "off": 21,
+        "len": 1,
+        "label": "Hop limit 255",
+        "ws": "ipv6.hlim"
+       },
+       {
+        "off": 22,
+        "len": 16,
+        "label": "Source (link-local)",
+        "ws": "ipv6.src"
+       },
+       {
+        "off": 38,
+        "len": 16,
+        "label": "Destination (link-local)",
+        "ws": "ipv6.dst"
+       }
+      ]
+     },
+     {
+      "name": "udp",
+      "title": "User Datagram Protocol, port 5540 (Matter)",
+      "off": 54,
+      "len": 8,
+      "fields": [
+       {
+        "off": 54,
+        "len": 2,
+        "label": "Source port 5540",
+        "ws": "udp.srcport"
+       },
+       {
+        "off": 56,
+        "len": 2,
+        "label": "Destination port 5540",
+        "ws": "udp.dstport"
+       },
+       {
+        "off": 58,
+        "len": 2,
+        "label": "Length",
+        "ws": "udp.length"
+       },
+       {
+        "off": 60,
+        "len": 2,
+        "label": "Checksum",
+        "ws": "udp.checksum"
+       }
+      ]
+     },
+     {
+      "name": "matter",
+      "title": "Matter message header (never encrypted, and it is the AAD)",
+      "off": 62,
+      "len": 8,
+      "fields": [
+       {
+        "off": 62,
+        "len": 1,
+        "label": "Message flags 0x00: version 0, no source node ID, no destination node ID",
+        "ws": "matter.message.flags"
+       },
+       {
+        "off": 63,
+        "len": 2,
+        "label": "Session ID 0 (0 = unsecured session)",
+        "ws": "matter.message.session_id"
+       },
+       {
+        "off": 65,
+        "len": 1,
+        "label": "Security flags 0x00: unicast session, no privacy",
+        "ws": "matter.message.security_flags"
+       },
+       {
+        "off": 66,
+        "len": 4,
+        "label": "Message counter 523124033 (the nonce and replay check use it)",
+        "ws": "matter.message.counter"
+       }
+      ]
+     },
+     {
+      "name": "matter.exch",
+      "title": "Matter exchange (protocol) header",
+      "off": 70,
+      "len": 80,
+      "fields": [
+       {
+        "off": 70,
+        "len": 1,
+        "label": "Exchange flags 0x07: initiator acks a message reliable delivery",
+        "ws": "matter.payload.exchange_flags"
+       },
+       {
+        "off": 71,
+        "len": 1,
+        "label": "Protocol opcode 0x22",
+        "ws": "matter.payload.protocol_opcode"
+       },
+       {
+        "off": 72,
+        "len": 2,
+        "label": "Exchange ID 0x4b71",
+        "ws": "matter.payload.exchange_id"
+       },
+       {
+        "off": 74,
+        "len": 2,
+        "label": "Protocol ID 0x0000 = Secure Channel",
+        "ws": "matter.payload.protocol_id"
+       },
+       {
+        "off": 76,
+        "len": 4,
+        "label": "Acknowledged message counter 206940688",
+        "ws": "matter.payload.ack_counter"
+       },
+       {
+        "off": 80,
+        "len": 70,
+        "label": "Application payload: TLV-encoded",
+        "ws": "matter.payload.application"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.4,
+    "label": "Pake2",
+    "summary": "device sends pB and the confirmation cB (placeholders)",
+    "len": 185,
+    "layers": [
+     {
+      "name": "eth",
+      "title": "Ethernet II",
+      "off": 0,
+      "len": 14,
+      "fields": [
+       {
+        "off": 0,
+        "len": 6,
+        "label": "Destination MAC",
+        "ws": "eth.dst"
+       },
+       {
+        "off": 6,
+        "len": 6,
+        "label": "Source MAC",
+        "ws": "eth.src"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "EtherType 0x86dd = IPv6",
+        "ws": "eth.type"
+       }
+      ]
+     },
+     {
+      "name": "ipv6",
+      "title": "Internet Protocol Version 6",
+      "off": 14,
+      "len": 40,
+      "fields": [
+       {
+        "off": 14,
+        "len": 4,
+        "label": "Version 6, traffic class 0, flow label 0"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "Payload length",
+        "ws": "ipv6.plen"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "Next header 17 = UDP",
+        "ws": "ipv6.nxt"
+       },
+       {
+        "off": 21,
+        "len": 1,
+        "label": "Hop limit 255",
+        "ws": "ipv6.hlim"
+       },
+       {
+        "off": 22,
+        "len": 16,
+        "label": "Source (link-local)",
+        "ws": "ipv6.src"
+       },
+       {
+        "off": 38,
+        "len": 16,
+        "label": "Destination (link-local)",
+        "ws": "ipv6.dst"
+       }
+      ]
+     },
+     {
+      "name": "udp",
+      "title": "User Datagram Protocol, port 5540 (Matter)",
+      "off": 54,
+      "len": 8,
+      "fields": [
+       {
+        "off": 54,
+        "len": 2,
+        "label": "Source port 5540",
+        "ws": "udp.srcport"
+       },
+       {
+        "off": 56,
+        "len": 2,
+        "label": "Destination port 5540",
+        "ws": "udp.dstport"
+       },
+       {
+        "off": 58,
+        "len": 2,
+        "label": "Length",
+        "ws": "udp.length"
+       },
+       {
+        "off": 60,
+        "len": 2,
+        "label": "Checksum",
+        "ws": "udp.checksum"
+       }
+      ]
+     },
+     {
+      "name": "matter",
+      "title": "Matter message header (never encrypted, and it is the AAD)",
+      "off": 62,
+      "len": 8,
+      "fields": [
+       {
+        "off": 62,
+        "len": 1,
+        "label": "Message flags 0x00: version 0, no source node ID, no destination node ID",
+        "ws": "matter.message.flags"
+       },
+       {
+        "off": 63,
+        "len": 2,
+        "label": "Session ID 0 (0 = unsecured session)",
+        "ws": "matter.message.session_id"
+       },
+       {
+        "off": 65,
+        "len": 1,
+        "label": "Security flags 0x00: unicast session, no privacy",
+        "ws": "matter.message.security_flags"
+       },
+       {
+        "off": 66,
+        "len": 4,
+        "label": "Message counter 206940689 (the nonce and replay check use it)",
+        "ws": "matter.message.counter"
+       }
+      ]
+     },
+     {
+      "name": "matter.exch",
+      "title": "Matter exchange (protocol) header",
+      "off": 70,
+      "len": 115,
+      "fields": [
+       {
+        "off": 70,
+        "len": 1,
+        "label": "Exchange flags 0x06: responder acks a message reliable delivery",
+        "ws": "matter.payload.exchange_flags"
+       },
+       {
+        "off": 71,
+        "len": 1,
+        "label": "Protocol opcode 0x23",
+        "ws": "matter.payload.protocol_opcode"
+       },
+       {
+        "off": 72,
+        "len": 2,
+        "label": "Exchange ID 0x4b71",
+        "ws": "matter.payload.exchange_id"
+       },
+       {
+        "off": 74,
+        "len": 2,
+        "label": "Protocol ID 0x0000 = Secure Channel",
+        "ws": "matter.payload.protocol_id"
+       },
+       {
+        "off": 76,
+        "len": 4,
+        "label": "Acknowledged message counter 523124033",
+        "ws": "matter.payload.ack_counter"
+       },
+       {
+        "off": 80,
+        "len": 105,
+        "label": "Application payload: TLV-encoded",
+        "ws": "matter.payload.application"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.43,
+    "label": "Pake3",
+    "summary": "phone sends its confirmation cA (a placeholder)",
+    "len": 117,
+    "layers": [
+     {
+      "name": "eth",
+      "title": "Ethernet II",
+      "off": 0,
+      "len": 14,
+      "fields": [
+       {
+        "off": 0,
+        "len": 6,
+        "label": "Destination MAC",
+        "ws": "eth.dst"
+       },
+       {
+        "off": 6,
+        "len": 6,
+        "label": "Source MAC",
+        "ws": "eth.src"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "EtherType 0x86dd = IPv6",
+        "ws": "eth.type"
+       }
+      ]
+     },
+     {
+      "name": "ipv6",
+      "title": "Internet Protocol Version 6",
+      "off": 14,
+      "len": 40,
+      "fields": [
+       {
+        "off": 14,
+        "len": 4,
+        "label": "Version 6, traffic class 0, flow label 0"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "Payload length",
+        "ws": "ipv6.plen"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "Next header 17 = UDP",
+        "ws": "ipv6.nxt"
+       },
+       {
+        "off": 21,
+        "len": 1,
+        "label": "Hop limit 255",
+        "ws": "ipv6.hlim"
+       },
+       {
+        "off": 22,
+        "len": 16,
+        "label": "Source (link-local)",
+        "ws": "ipv6.src"
+       },
+       {
+        "off": 38,
+        "len": 16,
+        "label": "Destination (link-local)",
+        "ws": "ipv6.dst"
+       }
+      ]
+     },
+     {
+      "name": "udp",
+      "title": "User Datagram Protocol, port 5540 (Matter)",
+      "off": 54,
+      "len": 8,
+      "fields": [
+       {
+        "off": 54,
+        "len": 2,
+        "label": "Source port 5540",
+        "ws": "udp.srcport"
+       },
+       {
+        "off": 56,
+        "len": 2,
+        "label": "Destination port 5540",
+        "ws": "udp.dstport"
+       },
+       {
+        "off": 58,
+        "len": 2,
+        "label": "Length",
+        "ws": "udp.length"
+       },
+       {
+        "off": 60,
+        "len": 2,
+        "label": "Checksum",
+        "ws": "udp.checksum"
+       }
+      ]
+     },
+     {
+      "name": "matter",
+      "title": "Matter message header (never encrypted, and it is the AAD)",
+      "off": 62,
+      "len": 8,
+      "fields": [
+       {
+        "off": 62,
+        "len": 1,
+        "label": "Message flags 0x00: version 0, no source node ID, no destination node ID",
+        "ws": "matter.message.flags"
+       },
+       {
+        "off": 63,
+        "len": 2,
+        "label": "Session ID 0 (0 = unsecured session)",
+        "ws": "matter.message.session_id"
+       },
+       {
+        "off": 65,
+        "len": 1,
+        "label": "Security flags 0x00: unicast session, no privacy",
+        "ws": "matter.message.security_flags"
+       },
+       {
+        "off": 66,
+        "len": 4,
+        "label": "Message counter 523124034 (the nonce and replay check use it)",
+        "ws": "matter.message.counter"
+       }
+      ]
+     },
+     {
+      "name": "matter.exch",
+      "title": "Matter exchange (protocol) header",
+      "off": 70,
+      "len": 47,
+      "fields": [
+       {
+        "off": 70,
+        "len": 1,
+        "label": "Exchange flags 0x07: initiator acks a message reliable delivery",
+        "ws": "matter.payload.exchange_flags"
+       },
+       {
+        "off": 71,
+        "len": 1,
+        "label": "Protocol opcode 0x24",
+        "ws": "matter.payload.protocol_opcode"
+       },
+       {
+        "off": 72,
+        "len": 2,
+        "label": "Exchange ID 0x4b71",
+        "ws": "matter.payload.exchange_id"
+       },
+       {
+        "off": 74,
+        "len": 2,
+        "label": "Protocol ID 0x0000 = Secure Channel",
+        "ws": "matter.payload.protocol_id"
+       },
+       {
+        "off": 76,
+        "len": 4,
+        "label": "Acknowledged message counter 206940689",
+        "ws": "matter.payload.ack_counter"
+       },
+       {
+        "off": 80,
+        "len": 37,
+        "label": "Application payload: TLV-encoded",
+        "ws": "matter.payload.application"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.45,
+    "label": "StatusReport",
+    "summary": "device: success, the PASE session is established (general code 0, protocol code 0)",
+    "len": 88,
+    "layers": [
+     {
+      "name": "eth",
+      "title": "Ethernet II",
+      "off": 0,
+      "len": 14,
+      "fields": [
+       {
+        "off": 0,
+        "len": 6,
+        "label": "Destination MAC",
+        "ws": "eth.dst"
+       },
+       {
+        "off": 6,
+        "len": 6,
+        "label": "Source MAC",
+        "ws": "eth.src"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "EtherType 0x86dd = IPv6",
+        "ws": "eth.type"
+       }
+      ]
+     },
+     {
+      "name": "ipv6",
+      "title": "Internet Protocol Version 6",
+      "off": 14,
+      "len": 40,
+      "fields": [
+       {
+        "off": 14,
+        "len": 4,
+        "label": "Version 6, traffic class 0, flow label 0"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "Payload length",
+        "ws": "ipv6.plen"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "Next header 17 = UDP",
+        "ws": "ipv6.nxt"
+       },
+       {
+        "off": 21,
+        "len": 1,
+        "label": "Hop limit 255",
+        "ws": "ipv6.hlim"
+       },
+       {
+        "off": 22,
+        "len": 16,
+        "label": "Source (link-local)",
+        "ws": "ipv6.src"
+       },
+       {
+        "off": 38,
+        "len": 16,
+        "label": "Destination (link-local)",
+        "ws": "ipv6.dst"
+       }
+      ]
+     },
+     {
+      "name": "udp",
+      "title": "User Datagram Protocol, port 5540 (Matter)",
+      "off": 54,
+      "len": 8,
+      "fields": [
+       {
+        "off": 54,
+        "len": 2,
+        "label": "Source port 5540",
+        "ws": "udp.srcport"
+       },
+       {
+        "off": 56,
+        "len": 2,
+        "label": "Destination port 5540",
+        "ws": "udp.dstport"
+       },
+       {
+        "off": 58,
+        "len": 2,
+        "label": "Length",
+        "ws": "udp.length"
+       },
+       {
+        "off": 60,
+        "len": 2,
+        "label": "Checksum",
+        "ws": "udp.checksum"
+       }
+      ]
+     },
+     {
+      "name": "matter",
+      "title": "Matter message header (never encrypted, and it is the AAD)",
+      "off": 62,
+      "len": 8,
+      "fields": [
+       {
+        "off": 62,
+        "len": 1,
+        "label": "Message flags 0x00: version 0, no source node ID, no destination node ID",
+        "ws": "matter.message.flags"
+       },
+       {
+        "off": 63,
+        "len": 2,
+        "label": "Session ID 0 (0 = unsecured session)",
+        "ws": "matter.message.session_id"
+       },
+       {
+        "off": 65,
+        "len": 1,
+        "label": "Security flags 0x00: unicast session, no privacy",
+        "ws": "matter.message.security_flags"
+       },
+       {
+        "off": 66,
+        "len": 4,
+        "label": "Message counter 206940690 (the nonce and replay check use it)",
+        "ws": "matter.message.counter"
+       }
+      ]
+     },
+     {
+      "name": "matter.exch",
+      "title": "Matter exchange (protocol) header",
+      "off": 70,
+      "len": 18,
+      "fields": [
+       {
+        "off": 70,
+        "len": 1,
+        "label": "Exchange flags 0x06: responder acks a message reliable delivery",
+        "ws": "matter.payload.exchange_flags"
+       },
+       {
+        "off": 71,
+        "len": 1,
+        "label": "Protocol opcode 0x40",
+        "ws": "matter.payload.protocol_opcode"
+       },
+       {
+        "off": 72,
+        "len": 2,
+        "label": "Exchange ID 0x4b71",
+        "ws": "matter.payload.exchange_id"
+       },
+       {
+        "off": 74,
+        "len": 2,
+        "label": "Protocol ID 0x0000 = Secure Channel",
+        "ws": "matter.payload.protocol_id"
+       },
+       {
+        "off": 76,
+        "len": 4,
+        "label": "Acknowledged message counter 523124034",
+        "ws": "matter.payload.ack_counter"
+       },
+       {
+        "off": 80,
+        "len": 8,
+        "label": "Application payload: TLV-encoded",
+        "ws": "matter.payload.application"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.95,
+    "label": "InvokeRequest (encrypted)",
+    "summary": "phone invokes OnOff Toggle (endpoint 1, cluster 6, command 2) inside the new session",
+    "len": 118,
+    "layers": [
+     {
+      "name": "eth",
+      "title": "Ethernet II",
+      "off": 0,
+      "len": 14,
+      "fields": [
+       {
+        "off": 0,
+        "len": 6,
+        "label": "Destination MAC",
+        "ws": "eth.dst"
+       },
+       {
+        "off": 6,
+        "len": 6,
+        "label": "Source MAC",
+        "ws": "eth.src"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "EtherType 0x86dd = IPv6",
+        "ws": "eth.type"
+       }
+      ]
+     },
+     {
+      "name": "ipv6",
+      "title": "Internet Protocol Version 6",
+      "off": 14,
+      "len": 40,
+      "fields": [
+       {
+        "off": 14,
+        "len": 4,
+        "label": "Version 6, traffic class 0, flow label 0"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "Payload length",
+        "ws": "ipv6.plen"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "Next header 17 = UDP",
+        "ws": "ipv6.nxt"
+       },
+       {
+        "off": 21,
+        "len": 1,
+        "label": "Hop limit 255",
+        "ws": "ipv6.hlim"
+       },
+       {
+        "off": 22,
+        "len": 16,
+        "label": "Source (link-local)",
+        "ws": "ipv6.src"
+       },
+       {
+        "off": 38,
+        "len": 16,
+        "label": "Destination (link-local)",
+        "ws": "ipv6.dst"
+       }
+      ]
+     },
+     {
+      "name": "udp",
+      "title": "User Datagram Protocol, port 5540 (Matter)",
+      "off": 54,
+      "len": 8,
+      "fields": [
+       {
+        "off": 54,
+        "len": 2,
+        "label": "Source port 5540",
+        "ws": "udp.srcport"
+       },
+       {
+        "off": 56,
+        "len": 2,
+        "label": "Destination port 5540",
+        "ws": "udp.dstport"
+       },
+       {
+        "off": 58,
+        "len": 2,
+        "label": "Length",
+        "ws": "udp.length"
+       },
+       {
+        "off": 60,
+        "len": 2,
+        "label": "Checksum",
+        "ws": "udp.checksum"
+       }
+      ]
+     },
+     {
+      "name": "matter",
+      "title": "Matter message header (never encrypted, and it is the AAD)",
+      "off": 62,
+      "len": 8,
+      "fields": [
+       {
+        "off": 62,
+        "len": 1,
+        "label": "Message flags 0x00: version 0, no source node ID, no destination node ID",
+        "ws": "matter.message.flags"
+       },
+       {
+        "off": 63,
+        "len": 2,
+        "label": "Session ID 20930",
+        "ws": "matter.message.session_id"
+       },
+       {
+        "off": 65,
+        "len": 1,
+        "label": "Security flags 0x00: unicast session, no privacy",
+        "ws": "matter.message.security_flags"
+       },
+       {
+        "off": 66,
+        "len": 4,
+        "label": "Message counter 523124035 (the nonce and replay check use it)",
+        "ws": "matter.message.counter"
+       }
+      ]
+     },
+     {
+      "name": "matter.exch",
+      "title": "Matter exchange (protocol) header (encrypted)",
+      "off": 70,
+      "len": 48,
+      "fields": [
+       {
+        "off": 70,
+        "len": 32,
+        "label": "Encrypted: exchange header and application payload",
+        "enc": 1
+       },
+       {
+        "off": 102,
+        "len": 16,
+        "label": "MIC: AES-CCM tag, 16 bytes"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.97,
+    "label": "InvokeResponse (encrypted)",
+    "summary": "device answers inside the session",
+    "len": 103,
+    "layers": [
+     {
+      "name": "eth",
+      "title": "Ethernet II",
+      "off": 0,
+      "len": 14,
+      "fields": [
+       {
+        "off": 0,
+        "len": 6,
+        "label": "Destination MAC",
+        "ws": "eth.dst"
+       },
+       {
+        "off": 6,
+        "len": 6,
+        "label": "Source MAC",
+        "ws": "eth.src"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "EtherType 0x86dd = IPv6",
+        "ws": "eth.type"
+       }
+      ]
+     },
+     {
+      "name": "ipv6",
+      "title": "Internet Protocol Version 6",
+      "off": 14,
+      "len": 40,
+      "fields": [
+       {
+        "off": 14,
+        "len": 4,
+        "label": "Version 6, traffic class 0, flow label 0"
+       },
+       {
+        "off": 18,
+        "len": 2,
+        "label": "Payload length",
+        "ws": "ipv6.plen"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "Next header 17 = UDP",
+        "ws": "ipv6.nxt"
+       },
+       {
+        "off": 21,
+        "len": 1,
+        "label": "Hop limit 255",
+        "ws": "ipv6.hlim"
+       },
+       {
+        "off": 22,
+        "len": 16,
+        "label": "Source (link-local)",
+        "ws": "ipv6.src"
+       },
+       {
+        "off": 38,
+        "len": 16,
+        "label": "Destination (link-local)",
+        "ws": "ipv6.dst"
+       }
+      ]
+     },
+     {
+      "name": "udp",
+      "title": "User Datagram Protocol, port 5540 (Matter)",
+      "off": 54,
+      "len": 8,
+      "fields": [
+       {
+        "off": 54,
+        "len": 2,
+        "label": "Source port 5540",
+        "ws": "udp.srcport"
+       },
+       {
+        "off": 56,
+        "len": 2,
+        "label": "Destination port 5540",
+        "ws": "udp.dstport"
+       },
+       {
+        "off": 58,
+        "len": 2,
+        "label": "Length",
+        "ws": "udp.length"
+       },
+       {
+        "off": 60,
+        "len": 2,
+        "label": "Checksum",
+        "ws": "udp.checksum"
+       }
+      ]
+     },
+     {
+      "name": "matter",
+      "title": "Matter message header (never encrypted, and it is the AAD)",
+      "off": 62,
+      "len": 8,
+      "fields": [
+       {
+        "off": 62,
+        "len": 1,
+        "label": "Message flags 0x00: version 0, no source node ID, no destination node ID",
+        "ws": "matter.message.flags"
+       },
+       {
+        "off": 63,
+        "len": 2,
+        "label": "Session ID 31281",
+        "ws": "matter.message.session_id"
+       },
+       {
+        "off": 65,
+        "len": 1,
+        "label": "Security flags 0x00: unicast session, no privacy",
+        "ws": "matter.message.security_flags"
+       },
+       {
+        "off": 66,
+        "len": 4,
+        "label": "Message counter 206940691 (the nonce and replay check use it)",
+        "ws": "matter.message.counter"
+       }
+      ]
+     },
+     {
+      "name": "matter.exch",
+      "title": "Matter exchange (protocol) header (encrypted)",
+      "off": 70,
+      "len": 33,
+      "fields": [
+       {
+        "off": 70,
+        "len": 17,
+        "label": "Encrypted: exchange header and application payload",
+        "enc": 1
+       },
+       {
+        "off": 87,
+        "len": 16,
+        "label": "MIC: AES-CCM tag, 16 bytes"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lorawan-join",
+  "title": "LoRaWAN: over-the-air join, encrypted uplinks, a replay and a tampered frame",
+  "linktype": 270,
+  "desc": "A sensor joins (Join Request, encrypted Join Accept), then sends three uplinks, gets a downlink acknowledgement, and two bad frames follow: a replay of an old uplink (the frame counter does not increase) and a copy with one flipped bit (the MIC no longer matches). AppKey 30d8187803f722952d3a993dac6b3e67; NwkSKey 8a6d477376076d92815ef976f3801878; AppSKey 5d77bf31c247d2645e4d2bee6b9c44a8.",
+  "packets": [
+   {
+    "t": 1780000001.0,
+    "label": "Join Request",
+    "summary": "the device asks to join: identifies itself, sends a fresh DevNonce",
+    "len": 38,
+    "layers": [
+     {
+      "name": "loratap",
+      "title": "LoRaTap: radio parameters of the reception (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "LoRaTap version 0",
+        "ws": "loratap.version"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Padding",
+        "ws": "loratap.padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length 15",
+        "ws": "loratap.header_length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Frequency 868.1 MHz",
+        "ws": "loratap.channel.frequency"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Bandwidth 125 kHz (1 x 125 kHz)",
+        "ws": "loratap.channel.bandwidth"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Spreading factor SF7",
+        "ws": "loratap.channel.sf"
+       },
+       {
+        "off": 10,
+        "len": 1,
+        "label": "Packet RSSI byte (dBm = value - 139)",
+        "ws": "loratap.rssi.packet"
+       },
+       {
+        "off": 11,
+        "len": 1,
+        "label": "Maximum RSSI byte",
+        "ws": "loratap.rssi.max"
+       },
+       {
+        "off": 12,
+        "len": 1,
+        "label": "Current RSSI byte",
+        "ws": "loratap.rssi.current"
+       },
+       {
+        "off": 13,
+        "len": 1,
+        "label": "SNR byte (dB = value / 4)",
+        "ws": "loratap.rssi.snr"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Sync word 0x34 (public LoRaWAN)",
+        "ws": "loratap.syncword"
+       }
+      ]
+     },
+     {
+      "name": "lorawan",
+      "title": "LoRaWAN PHY payload",
+      "off": 15,
+      "len": 23,
+      "fields": [
+       {
+        "off": 15,
+        "len": 1,
+        "label": "MHDR 0x00: message type Join Request, LoRaWAN major version R1",
+        "ws": "lorawan.mhdr"
+       },
+       {
+        "off": 16,
+        "len": 8,
+        "label": "JoinEUI (8 bytes): which application server",
+        "ws": "lorawan.join_request.joineui"
+       },
+       {
+        "off": 24,
+        "len": 8,
+        "label": "DevEUI (8 bytes): this device",
+        "ws": "lorawan.join_request.deveui"
+       },
+       {
+        "off": 32,
+        "len": 2,
+        "label": "DevNonce 0x4a21: must never repeat",
+        "ws": "lorawan.join_request.devnonce"
+       },
+       {
+        "off": 34,
+        "len": 4,
+        "label": "MIC: AES-CMAC (4 bytes)",
+        "ws": "lorawan.mic"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000006.0,
+    "label": "Join Accept",
+    "summary": "the server grants an address and the material to derive session keys; the whole body is encrypted",
+    "len": 32,
+    "layers": [
+     {
+      "name": "loratap",
+      "title": "LoRaTap: radio parameters of the reception (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "LoRaTap version 0",
+        "ws": "loratap.version"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Padding",
+        "ws": "loratap.padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length 15",
+        "ws": "loratap.header_length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Frequency 868.1 MHz",
+        "ws": "loratap.channel.frequency"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Bandwidth 125 kHz (1 x 125 kHz)",
+        "ws": "loratap.channel.bandwidth"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Spreading factor SF7",
+        "ws": "loratap.channel.sf"
+       },
+       {
+        "off": 10,
+        "len": 1,
+        "label": "Packet RSSI byte (dBm = value - 139)",
+        "ws": "loratap.rssi.packet"
+       },
+       {
+        "off": 11,
+        "len": 1,
+        "label": "Maximum RSSI byte",
+        "ws": "loratap.rssi.max"
+       },
+       {
+        "off": 12,
+        "len": 1,
+        "label": "Current RSSI byte",
+        "ws": "loratap.rssi.current"
+       },
+       {
+        "off": 13,
+        "len": 1,
+        "label": "SNR byte (dB = value / 4)",
+        "ws": "loratap.rssi.snr"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Sync word 0x34 (public LoRaWAN)",
+        "ws": "loratap.syncword"
+       }
+      ]
+     },
+     {
+      "name": "lorawan",
+      "title": "LoRaWAN PHY payload",
+      "off": 15,
+      "len": 17,
+      "fields": [
+       {
+        "off": 15,
+        "len": 1,
+        "label": "MHDR 0x20: Join Accept",
+        "ws": "lorawan.mhdr"
+       },
+       {
+        "off": 16,
+        "len": 16,
+        "label": "Encrypted: JoinNonce, NetID, DevAddr, DLSettings, RxDelay and the MIC (AES under the AppKey)",
+        "enc": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000036.0,
+    "label": "Unconfirmed Data Up",
+    "summary": "uplink with frame counter 0",
+    "len": 38,
+    "layers": [
+     {
+      "name": "loratap",
+      "title": "LoRaTap: radio parameters of the reception (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "LoRaTap version 0",
+        "ws": "loratap.version"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Padding",
+        "ws": "loratap.padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length 15",
+        "ws": "loratap.header_length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Frequency 868.3 MHz",
+        "ws": "loratap.channel.frequency"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Bandwidth 125 kHz (1 x 125 kHz)",
+        "ws": "loratap.channel.bandwidth"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Spreading factor SF7",
+        "ws": "loratap.channel.sf"
+       },
+       {
+        "off": 10,
+        "len": 1,
+        "label": "Packet RSSI byte (dBm = value - 139)",
+        "ws": "loratap.rssi.packet"
+       },
+       {
+        "off": 11,
+        "len": 1,
+        "label": "Maximum RSSI byte",
+        "ws": "loratap.rssi.max"
+       },
+       {
+        "off": 12,
+        "len": 1,
+        "label": "Current RSSI byte",
+        "ws": "loratap.rssi.current"
+       },
+       {
+        "off": 13,
+        "len": 1,
+        "label": "SNR byte (dB = value / 4)",
+        "ws": "loratap.rssi.snr"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Sync word 0x34 (public LoRaWAN)",
+        "ws": "loratap.syncword"
+       }
+      ]
+     },
+     {
+      "name": "lorawan",
+      "title": "LoRaWAN PHY payload",
+      "off": 15,
+      "len": 23,
+      "fields": [
+       {
+        "off": 15,
+        "len": 1,
+        "label": "MHDR 0x40: message type Unconfirmed Data Up, LoRaWAN major version R1",
+        "ws": "lorawan.mhdr"
+       },
+       {
+        "off": 16,
+        "len": 4,
+        "label": "DevAddr 0x260b1234 (assigned by the join)",
+        "ws": "lorawan.fhdr.devaddr"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "FCtrl 0x80: ADR on, ACK clear",
+        "ws": "lorawan.fhdr.fctrl"
+       },
+       {
+        "off": 21,
+        "len": 2,
+        "label": "FCnt 0: the frame counter (only the low 16 bits are sent)",
+        "ws": "lorawan.fhdr.fcnt"
+       },
+       {
+        "off": 23,
+        "len": 1,
+        "label": "FPort 1 (0 = MAC commands, 1 to 223 = application, encrypted with the AppSKey)",
+        "ws": "lorawan.fport"
+       },
+       {
+        "off": 24,
+        "len": 10,
+        "label": "Encrypted payload (AES-128 counter-mode keystream XOR plaintext)",
+        "ws": "lorawan.frmpayload",
+        "enc": 1
+       },
+       {
+        "off": 34,
+        "len": 4,
+        "label": "MIC: first 4 bytes of AES-CMAC under the network session key",
+        "ws": "lorawan.mic"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000096.0,
+    "label": "Unconfirmed Data Up",
+    "summary": "uplink with frame counter 1",
+    "len": 38,
+    "layers": [
+     {
+      "name": "loratap",
+      "title": "LoRaTap: radio parameters of the reception (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "LoRaTap version 0",
+        "ws": "loratap.version"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Padding",
+        "ws": "loratap.padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length 15",
+        "ws": "loratap.header_length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Frequency 868.3 MHz",
+        "ws": "loratap.channel.frequency"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Bandwidth 125 kHz (1 x 125 kHz)",
+        "ws": "loratap.channel.bandwidth"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Spreading factor SF7",
+        "ws": "loratap.channel.sf"
+       },
+       {
+        "off": 10,
+        "len": 1,
+        "label": "Packet RSSI byte (dBm = value - 139)",
+        "ws": "loratap.rssi.packet"
+       },
+       {
+        "off": 11,
+        "len": 1,
+        "label": "Maximum RSSI byte",
+        "ws": "loratap.rssi.max"
+       },
+       {
+        "off": 12,
+        "len": 1,
+        "label": "Current RSSI byte",
+        "ws": "loratap.rssi.current"
+       },
+       {
+        "off": 13,
+        "len": 1,
+        "label": "SNR byte (dB = value / 4)",
+        "ws": "loratap.rssi.snr"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Sync word 0x34 (public LoRaWAN)",
+        "ws": "loratap.syncword"
+       }
+      ]
+     },
+     {
+      "name": "lorawan",
+      "title": "LoRaWAN PHY payload",
+      "off": 15,
+      "len": 23,
+      "fields": [
+       {
+        "off": 15,
+        "len": 1,
+        "label": "MHDR 0x40: message type Unconfirmed Data Up, LoRaWAN major version R1",
+        "ws": "lorawan.mhdr"
+       },
+       {
+        "off": 16,
+        "len": 4,
+        "label": "DevAddr 0x260b1234 (assigned by the join)",
+        "ws": "lorawan.fhdr.devaddr"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "FCtrl 0x80: ADR on, ACK clear",
+        "ws": "lorawan.fhdr.fctrl"
+       },
+       {
+        "off": 21,
+        "len": 2,
+        "label": "FCnt 1: the frame counter (only the low 16 bits are sent)",
+        "ws": "lorawan.fhdr.fcnt"
+       },
+       {
+        "off": 23,
+        "len": 1,
+        "label": "FPort 1 (0 = MAC commands, 1 to 223 = application, encrypted with the AppSKey)",
+        "ws": "lorawan.fport"
+       },
+       {
+        "off": 24,
+        "len": 10,
+        "label": "Encrypted payload (AES-128 counter-mode keystream XOR plaintext)",
+        "ws": "lorawan.frmpayload",
+        "enc": 1
+       },
+       {
+        "off": 34,
+        "len": 4,
+        "label": "MIC: first 4 bytes of AES-CMAC under the network session key",
+        "ws": "lorawan.mic"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000156.0,
+    "label": "Confirmed Data Up",
+    "summary": "uplink with frame counter 2: the device wants an acknowledgement",
+    "len": 37,
+    "layers": [
+     {
+      "name": "loratap",
+      "title": "LoRaTap: radio parameters of the reception (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "LoRaTap version 0",
+        "ws": "loratap.version"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Padding",
+        "ws": "loratap.padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length 15",
+        "ws": "loratap.header_length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Frequency 868.3 MHz",
+        "ws": "loratap.channel.frequency"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Bandwidth 125 kHz (1 x 125 kHz)",
+        "ws": "loratap.channel.bandwidth"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Spreading factor SF7",
+        "ws": "loratap.channel.sf"
+       },
+       {
+        "off": 10,
+        "len": 1,
+        "label": "Packet RSSI byte (dBm = value - 139)",
+        "ws": "loratap.rssi.packet"
+       },
+       {
+        "off": 11,
+        "len": 1,
+        "label": "Maximum RSSI byte",
+        "ws": "loratap.rssi.max"
+       },
+       {
+        "off": 12,
+        "len": 1,
+        "label": "Current RSSI byte",
+        "ws": "loratap.rssi.current"
+       },
+       {
+        "off": 13,
+        "len": 1,
+        "label": "SNR byte (dB = value / 4)",
+        "ws": "loratap.rssi.snr"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Sync word 0x34 (public LoRaWAN)",
+        "ws": "loratap.syncword"
+       }
+      ]
+     },
+     {
+      "name": "lorawan",
+      "title": "LoRaWAN PHY payload",
+      "off": 15,
+      "len": 22,
+      "fields": [
+       {
+        "off": 15,
+        "len": 1,
+        "label": "MHDR 0x80: message type Confirmed Data Up, LoRaWAN major version R1",
+        "ws": "lorawan.mhdr"
+       },
+       {
+        "off": 16,
+        "len": 4,
+        "label": "DevAddr 0x260b1234 (assigned by the join)",
+        "ws": "lorawan.fhdr.devaddr"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "FCtrl 0x80: ADR on, ACK clear",
+        "ws": "lorawan.fhdr.fctrl"
+       },
+       {
+        "off": 21,
+        "len": 2,
+        "label": "FCnt 2: the frame counter (only the low 16 bits are sent)",
+        "ws": "lorawan.fhdr.fcnt"
+       },
+       {
+        "off": 23,
+        "len": 1,
+        "label": "FPort 1 (0 = MAC commands, 1 to 223 = application, encrypted with the AppSKey)",
+        "ws": "lorawan.fport"
+       },
+       {
+        "off": 24,
+        "len": 9,
+        "label": "Encrypted payload (AES-128 counter-mode keystream XOR plaintext)",
+        "ws": "lorawan.frmpayload",
+        "enc": 1
+       },
+       {
+        "off": 33,
+        "len": 4,
+        "label": "MIC: first 4 bytes of AES-CMAC under the network session key",
+        "ws": "lorawan.mic"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000157.0,
+    "label": "Unconfirmed Data Down",
+    "summary": "server acknowledges (ACK bit set), downlink counter 0",
+    "len": 28,
+    "layers": [
+     {
+      "name": "loratap",
+      "title": "LoRaTap: radio parameters of the reception (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "LoRaTap version 0",
+        "ws": "loratap.version"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Padding",
+        "ws": "loratap.padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length 15",
+        "ws": "loratap.header_length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Frequency 869.5 MHz",
+        "ws": "loratap.channel.frequency"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Bandwidth 125 kHz (1 x 125 kHz)",
+        "ws": "loratap.channel.bandwidth"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Spreading factor SF9",
+        "ws": "loratap.channel.sf"
+       },
+       {
+        "off": 10,
+        "len": 1,
+        "label": "Packet RSSI byte (dBm = value - 139)",
+        "ws": "loratap.rssi.packet"
+       },
+       {
+        "off": 11,
+        "len": 1,
+        "label": "Maximum RSSI byte",
+        "ws": "loratap.rssi.max"
+       },
+       {
+        "off": 12,
+        "len": 1,
+        "label": "Current RSSI byte",
+        "ws": "loratap.rssi.current"
+       },
+       {
+        "off": 13,
+        "len": 1,
+        "label": "SNR byte (dB = value / 4)",
+        "ws": "loratap.rssi.snr"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Sync word 0x34 (public LoRaWAN)",
+        "ws": "loratap.syncword"
+       }
+      ]
+     },
+     {
+      "name": "lorawan",
+      "title": "LoRaWAN PHY payload",
+      "off": 15,
+      "len": 13,
+      "fields": [
+       {
+        "off": 15,
+        "len": 1,
+        "label": "MHDR 0x60: message type Unconfirmed Data Down, LoRaWAN major version R1",
+        "ws": "lorawan.mhdr"
+       },
+       {
+        "off": 16,
+        "len": 4,
+        "label": "DevAddr 0x260b1234 (assigned by the join)",
+        "ws": "lorawan.fhdr.devaddr"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "FCtrl 0x20: ADR off, ACK set",
+        "ws": "lorawan.fhdr.fctrl"
+       },
+       {
+        "off": 21,
+        "len": 2,
+        "label": "FCnt 0: the frame counter (only the low 16 bits are sent)",
+        "ws": "lorawan.fhdr.fcnt"
+       },
+       {
+        "off": 23,
+        "len": 1,
+        "label": "FPort 0 (0 = MAC commands, 1 to 223 = application, encrypted with the AppSKey)",
+        "ws": "lorawan.fport"
+       },
+       {
+        "off": 24,
+        "len": 4,
+        "label": "MIC: first 4 bytes of AES-CMAC under the network session key",
+        "ws": "lorawan.mic"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000197.0,
+    "label": "Unconfirmed Data Up",
+    "summary": "the uplink with frame counter 1 again: replay (an old counter)",
+    "len": 38,
+    "layers": [
+     {
+      "name": "loratap",
+      "title": "LoRaTap: radio parameters of the reception (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "LoRaTap version 0",
+        "ws": "loratap.version"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Padding",
+        "ws": "loratap.padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length 15",
+        "ws": "loratap.header_length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Frequency 868.3 MHz",
+        "ws": "loratap.channel.frequency"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Bandwidth 125 kHz (1 x 125 kHz)",
+        "ws": "loratap.channel.bandwidth"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Spreading factor SF7",
+        "ws": "loratap.channel.sf"
+       },
+       {
+        "off": 10,
+        "len": 1,
+        "label": "Packet RSSI byte (dBm = value - 139)",
+        "ws": "loratap.rssi.packet"
+       },
+       {
+        "off": 11,
+        "len": 1,
+        "label": "Maximum RSSI byte",
+        "ws": "loratap.rssi.max"
+       },
+       {
+        "off": 12,
+        "len": 1,
+        "label": "Current RSSI byte",
+        "ws": "loratap.rssi.current"
+       },
+       {
+        "off": 13,
+        "len": 1,
+        "label": "SNR byte (dB = value / 4)",
+        "ws": "loratap.rssi.snr"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Sync word 0x34 (public LoRaWAN)",
+        "ws": "loratap.syncword"
+       }
+      ]
+     },
+     {
+      "name": "lorawan",
+      "title": "LoRaWAN PHY payload",
+      "off": 15,
+      "len": 23,
+      "fields": [
+       {
+        "off": 15,
+        "len": 1,
+        "label": "MHDR 0x40: message type Unconfirmed Data Up, LoRaWAN major version R1",
+        "ws": "lorawan.mhdr"
+       },
+       {
+        "off": 16,
+        "len": 4,
+        "label": "DevAddr 0x260b1234 (assigned by the join)",
+        "ws": "lorawan.fhdr.devaddr"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "FCtrl 0x80: ADR on, ACK clear",
+        "ws": "lorawan.fhdr.fctrl"
+       },
+       {
+        "off": 21,
+        "len": 2,
+        "label": "FCnt 1: the frame counter (only the low 16 bits are sent)",
+        "ws": "lorawan.fhdr.fcnt"
+       },
+       {
+        "off": 23,
+        "len": 1,
+        "label": "FPort 1 (0 = MAC commands, 1 to 223 = application, encrypted with the AppSKey)",
+        "ws": "lorawan.fport"
+       },
+       {
+        "off": 24,
+        "len": 10,
+        "label": "Encrypted payload (AES-128 counter-mode keystream XOR plaintext)",
+        "ws": "lorawan.frmpayload",
+        "enc": 1
+       },
+       {
+        "off": 34,
+        "len": 4,
+        "label": "MIC: first 4 bytes of AES-CMAC under the network session key",
+        "ws": "lorawan.mic"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000217.0,
+    "label": "Unconfirmed Data Up",
+    "summary": "frame counter 3 with one payload bit flipped: the MIC no longer matches",
+    "len": 38,
+    "layers": [
+     {
+      "name": "loratap",
+      "title": "LoRaTap: radio parameters of the reception (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 1,
+        "label": "LoRaTap version 0",
+        "ws": "loratap.version"
+       },
+       {
+        "off": 1,
+        "len": 1,
+        "label": "Padding",
+        "ws": "loratap.padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length 15",
+        "ws": "loratap.header_length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Frequency 868.3 MHz",
+        "ws": "loratap.channel.frequency"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Bandwidth 125 kHz (1 x 125 kHz)",
+        "ws": "loratap.channel.bandwidth"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Spreading factor SF7",
+        "ws": "loratap.channel.sf"
+       },
+       {
+        "off": 10,
+        "len": 1,
+        "label": "Packet RSSI byte (dBm = value - 139)",
+        "ws": "loratap.rssi.packet"
+       },
+       {
+        "off": 11,
+        "len": 1,
+        "label": "Maximum RSSI byte",
+        "ws": "loratap.rssi.max"
+       },
+       {
+        "off": 12,
+        "len": 1,
+        "label": "Current RSSI byte",
+        "ws": "loratap.rssi.current"
+       },
+       {
+        "off": 13,
+        "len": 1,
+        "label": "SNR byte (dB = value / 4)",
+        "ws": "loratap.rssi.snr"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Sync word 0x34 (public LoRaWAN)",
+        "ws": "loratap.syncword"
+       }
+      ]
+     },
+     {
+      "name": "lorawan",
+      "title": "LoRaWAN PHY payload",
+      "off": 15,
+      "len": 23,
+      "fields": [
+       {
+        "off": 15,
+        "len": 1,
+        "label": "MHDR 0x40: message type Unconfirmed Data Up, LoRaWAN major version R1",
+        "ws": "lorawan.mhdr"
+       },
+       {
+        "off": 16,
+        "len": 4,
+        "label": "DevAddr 0x260b1234 (assigned by the join)",
+        "ws": "lorawan.fhdr.devaddr"
+       },
+       {
+        "off": 20,
+        "len": 1,
+        "label": "FCtrl 0x80: ADR on, ACK clear",
+        "ws": "lorawan.fhdr.fctrl"
+       },
+       {
+        "off": 21,
+        "len": 2,
+        "label": "FCnt 3: the frame counter (only the low 16 bits are sent)",
+        "ws": "lorawan.fhdr.fcnt"
+       },
+       {
+        "off": 23,
+        "len": 1,
+        "label": "FPort 1 (0 = MAC commands, 1 to 223 = application, encrypted with the AppSKey)",
+        "ws": "lorawan.fport"
+       },
+       {
+        "off": 24,
+        "len": 10,
+        "label": "Encrypted payload (AES-128 counter-mode keystream XOR plaintext)",
+        "ws": "lorawan.frmpayload",
+        "enc": 1
+       },
+       {
+        "off": 34,
+        "len": 4,
+        "label": "MIC: first 4 bytes of AES-CMAC under the network session key",
+        "ws": "lorawan.mic"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

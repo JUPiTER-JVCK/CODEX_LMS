@@ -7,7 +7,8 @@ an HTTP client workbench, hardening, log triage and incident response). It is on
 self-contained web page with runnable Python and JavaScript, a simulated terminal, interactive labs, exercises
 with automatic checks, quizzes and projects.
 
-- 87 chapters in 12 parts, 887 command cards, 406 exercises
+- 92 chapters in 12 parts, 887 command cards, 421 exercises
+- A **Wireless** section at the end of Networking: five chapters on Wi-Fi (WPA2, WPA3, 802.1X), Bluetooth and BLE, Zigbee, Thread and Matter, LoRa and LoRaWAN, and testing wireless security. Each has real protocol captures made for the book that you can open in the page (a field tree with hex and bit views), download as `.pcap` and open in Wireshark or a hex viewer, plus scripts that verify the keys, MICs and replay rules and a Lua module for Wireshark (see *The Wireless section* below)
 - An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below); each opens with a picture of its central idea and carries 42 interactive models (kill chain, scope checker, ARP poisoning, attack-path graphs, a detection scatter plot built from the lab's own log and more)
 - A **Security** part of eleven chapters (cryptography, encryption, trust and PKI, blockchain, network security), with twenty interactive labs, seven step-through message sequences and a dozen diagrams placed inside the sections that teach them (see *The Security part* below)
 - A **Learn to Code** part right after the shell, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
@@ -33,14 +34,14 @@ they move when a chapter is added. Links, saved progress and the app's table of 
 | Foundations | 02-05 | 4 | How Computers Work, How Networks Work, Addressing & Subnetting, Thinking Like a Programmer |
 | The shell (zsh) | 06-11 | 6 | zsh Fundamentals, Files, Folders & Permissions, Streams, Redirection & Pipes, The Text-Processing Toolkit, Shell Scripting in zsh, System, Processes & macOS Tools |
 | Learn to Code | 12-21 | 10 | Meet Bit, Variables and Values, Decisions, Loops, Functions, Lists, Dictionaries, Errors and Debugging, Objects and Classes, Capstone: Bit’s Delivery Run |
-| Networking | 22-30 | 9 | See Your Own Network, Reachability, Latency & Path, DNS, HTTP and TLS, Ports and Scanning, Packet Capture, Remote Access with SSH, VPNs and Tunnels, Troubleshooting a Network |
-| Python | 31-39 | 9 | Getting Started with Python, Python Basics, Python Control Flow, Python Data Structures, Files and Regular Expressions, Errors, Debugging & Testing, Modules and Packages, Classes and Idiomatic Python, Python for Networking |
-| Web development | 40-50 | 11 | How the Web Works, HTML, CSS, JavaScript Fundamentals, JavaScript in Depth, Browser DevTools, The DOM, Cookies, Tracking and Privacy, XML and Friends, Node.js, Web APIs |
-| Servers & Cloud | 51-52 | 2 | Server Basics, Cloud Computing |
-| Security | 53-63 | 11 | Cryptography Foundations, Classical Ciphers, Hashing and MACs, Symmetric Encryption, Asymmetric Cryptography, Digital Signatures, Digital Certificates and PKI, Blockchain, Network Security Fundamentals, TLS: Encryption in Transit, IPsec in Depth |
-| Ethical Hacking | 64-75 | 12 | Rules, Law and Your Lab, OSINT and Passive Reconnaissance, DNS Through an Attacker's Eyes, Active Reconnaissance, Physical and Local Access, User and Identity Security, SSH, Attack, Pivot, Defend, Spoofing and Man-in-the-Middle, Web and API Attacks, Privilege Escalation, The Modern Attack Surface, Defence and Reporting |
-| Projects | 76-82 | 7 | Wireshark Packet Analysis, Scanning with Nmap, The HTTP Client Workbench, Defending Your Mac and Servers, Capstone: netkit, Capstone: a LAN Dashboard, Where to Go From Here |
-| Reference | 83-86 | 4 | Cheat Sheets, Cisco IOS Cheat Sheet, Wireshark Cheat Sheet, Fixes |
+| Networking | 22-35 | 14 | See Your Own Network, Reachability, Latency & Path, DNS, HTTP and TLS, Ports and Scanning, Packet Capture, Remote Access with SSH, VPNs and Tunnels, Troubleshooting a Network, then the Wireless section: Wi-Fi, Bluetooth and Bluetooth Low Energy, Zigbee, Thread and Matter, LoRa and LoRaWAN, Testing Wireless Security |
+| Python | 36-44 | 9 | Getting Started with Python, Python Basics, Python Control Flow, Python Data Structures, Files and Regular Expressions, Errors, Debugging & Testing, Modules and Packages, Classes and Idiomatic Python, Python for Networking |
+| Web development | 45-55 | 11 | How the Web Works, HTML, CSS, JavaScript Fundamentals, JavaScript in Depth, Browser DevTools, The DOM, Cookies, Tracking and Privacy, XML and Friends, Node.js, Web APIs |
+| Servers & Cloud | 56-57 | 2 | Server Basics, Cloud Computing |
+| Security | 58-68 | 11 | Cryptography Foundations, Classical Ciphers, Hashing and MACs, Symmetric Encryption, Asymmetric Cryptography, Digital Signatures, Digital Certificates and PKI, Blockchain, Network Security Fundamentals, TLS: Encryption in Transit, IPsec in Depth |
+| Ethical Hacking | 69-80 | 12 | Rules, Law and Your Lab, OSINT and Passive Reconnaissance, DNS Through an Attacker's Eyes, Active Reconnaissance, Physical and Local Access, User and Identity Security, SSH, Attack, Pivot, Defend, Spoofing and Man-in-the-Middle, Web and API Attacks, Privilege Escalation, The Modern Attack Surface, Defence and Reporting |
+| Projects | 81-87 | 7 | Wireshark Packet Analysis, Scanning with Nmap, The HTTP Client Workbench, Defending Your Mac and Servers, Capstone: netkit, Capstone: a LAN Dashboard, Where to Go From Here |
+| Reference | 88-91 | 4 | Cheat Sheets, Cisco IOS Cheat Sheet, Wireshark Cheat Sheet, Fixes |
 
 `dist/toc.json` carries the same list, and the Welcome chapter's map of the book (a diagram and a table) repeats it, so it has to be updated with it whenever a chapter is added or moved.
 
@@ -278,6 +279,16 @@ Each chapter opens with a line-art picture of its central idea (`hkhero`), and t
 Every exercise is detection, validation or classification of given data (a saved log, a snapshot, a policy document, a device's settings); none sends a live attack, guesses a real credential, or gives working intrusion code. `tools/add_hack_lab.py` adds the course's made-up lab files under `~/lab/sec/`
 in the practice terminal (an SSH auth log, a DNS zone transfer, an ARP table and more, named so the older chapters' `*.log` globs are unaffected) and nine practice-terminal missions; `test/hacklab.py` checks them in a real browser.
 
+## The Wireless section
+
+Five chapters at the end of the Networking part (`chapters/ch_wl_01_wifi.py` to `ch_wl_05_test.py`, ids `wifi`, `ble`, `lowpower`, `lora`, `wltest`, sidebar section **Wireless**). They cover how each protocol finds and joins a network, authenticates, derives keys, protects and numbers its packets, and how to test it: Wi-Fi (WPA2, PMF, WPA3, 802.1X), Bluetooth Classic and BLE (advertising, pairing methods, LE Secure Connections, link-layer AES-CCM), Zigbee, Thread and Matter (802.15.4, MLE, PASE, attestation, CASE), LoRa and LoRaWAN (join, session keys, MIC, counters) and a testing chapter (method, hardware, link types, filters, hex and bit views, a Lua module, reporting). The course is defensive: it explains mechanisms and published weaknesses by class and gives no recipe for breaking into other people's networks.
+
+**The captures** are in `labs/wireless/`: `wifi-wpa2.pcap` (13 packets, link type 127), `ble-pairing.pcap` (17, link type 256), `zigbee-join.pcap` (7, 195), `thread-mle.pcap` (3, 195), `matter-pase.pcap` (8, 1) and `lorawan-join.pcap` (8, 270). `tools/wireless_caps.py` writes them deterministically with real cryptography and printed lab keys (PBKDF2 and AES-CCM for Wi-Fi, AES-CCM for BLE, Zigbee, Thread and Matter, AES-CMAC and AES for LoRaWAN), so every MIC verifies and a tool that knows the key can decrypt. The page's capture workbench draws each packet from `manifest.json`: a layer and field tree, hex and bit views (with the Wireshark field name for each field), and questions about the capture. The same file downloads as a classic `.pcap` for Wireshark and any hex viewer.
+
+**Checks** (`python3 test/wireless.py`, needs `tshark` and `cryptography`): the generator reproduces the committed files; every mapped field (746) is found by `tshark -T pdml` at the same offset and length; Wi-Fi, Zigbee, Thread and LoRaWAN decrypt in `tshark` with the lab keys, and no packet is malformed; the crypto reproduces published samples (the Bluetooth `c1` and session-key samples, the RFC 4493 AES-CMAC vectors, scapy's BLE CRC when it is installed); every display filter the testing chapter lists matches the packets it names; the Lua module flags exactly the replayed packets; every Python exercise's solution passes its check; and every `$ command` transcript in the five chapters is re-run against the real files and compared. `test/blocks.py wifi ble lowpower lora wltest` runs the exercises in the page.
+
+**What the captures are not.** They are made up for teaching. Known limits, also stated in the chapters: the Matter PASE values (messages 3 to 5) are random placeholders, not a SPAKE2+ exchange, and its two session keys are made up (Wireshark 4.2 reads the Matter headers but cannot decrypt); the Matter TLV bodies are plausible, written by hand and not checked against a real device; Wireshark 4.2 does not decrypt BLE link-layer packets, so the BLE chapter decrypts with a script (the nonce and header mask follow the specification and the published session-key sample, and are checked by that script only); Thread's MAC-layer security is left off so the MLE layer stands alone; there is no WPA3 (SAE) or 802.1X capture, and those sections are explanation only; the LoRaWAN session-key derivation follows the 1.0.x specification as the generator and checker both implement it and tshark verifies the MICs and decryption with the session keys, but tshark was not used to derive them from the AppKey.
+
 ## Reference figures
 
 Diagrams drawn on the same monospace grid, each placed in the section it illustrates (`tools/add_figures.py`; the APIs one is in
@@ -327,7 +338,7 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | Path | What it is |
 |---|---|
 | `data/book.json` | chapters 00-37, 44-46, 90 and 91 (Welcome to Node.js, the two capstones, Where to Go From Here, the Cheat Sheets and Fixes) as parsed JSON, plus the practice terminal's lab files and missions |
-| `chapters/ch_*.py` | the 44 chapters that are not in `data/book.json`, written with the helpers in `chapters/lib.py`: Web APIs, Server Basics, Cloud, Wireshark, Defending and the Cisco IOS sheet (`ch_2_apis.py`, `ch_1_servers.py`, `ch_4_cloud.py`, `ch_5_wireshark.py`, `ch_6_defend.py`, `ch_7_cisco.py`), plus the families named in the rows below (`ch_code_*`, `ch_sec_*`, `ch_hack_*`, VPN, Nmap, cookies, HTTP client, the Wireshark Cheat Sheet) |
+| `chapters/ch_*.py` | the 49 chapters that are not in `data/book.json`, written with the helpers in `chapters/lib.py`: Web APIs, Server Basics, Cloud, Wireshark, Defending and the Cisco IOS sheet (`ch_2_apis.py`, `ch_1_servers.py`, `ch_4_cloud.py`, `ch_5_wireshark.py`, `ch_6_defend.py`, `ch_7_cisco.py`), plus the families named in the rows below (`ch_code_*`, `ch_sec_*`, `ch_hack_*`, `ch_wl_*`, VPN, Nmap, cookies, HTTP client, the Wireshark Cheat Sheet) |
 | `chapters/ch_code_*.py`, `chapters/codetrace.py` | the ten Learn to Code chapters (`11.01-code-hello.gm` to `11.10-code-capstone.gm`) and the recorder that traces their Python at build time |
 | `src/ws-code-a-core.js`, `ws-code-b-step.js`, `ws-code-c-try.js`, `ws-code-d-grid.js`, `src/code.add.css` | the Learn to Code widgets (shared language switch and value drawing, `codestep`, `codetry`, `bitgrid`) and their styles |
 | `test/code_pairs.py`, `test/codeviz.py` | every JavaScript example against its Python twin under `node`, and every Bit mission, stepper and editor in a real browser |
@@ -346,6 +357,10 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `src/ws-9-httpclient-engine.js`, `src/ws-9-httpclient.js`, `src/httpclient.add.css` | its rules (address kinds, `.http` variables, security-header notes, robots.txt, the site explorer), the five labs, and their styles |
 | `test/httpclientviz.py` | the rules against independent calculations, and every lab driven by clicks, in both themes and at phone width |
 | `src/ws-9-cookies-engine.js`, `src/ws-9-cookies.js`, `src/ws-9-cookies-track.js`, `src/cookies.add.css` | its rules engine (cookie parsing, which requests carry a cookie) and the nine labs |
+| `chapters/ch_wl_01..05_*.py`, `chapters/wl.py` | the five Wireless chapters (`19a-wifi.gm` to `19e-wltest.gm`, part `net`, section `Wireless`) and the helpers that quote exact bytes from a capture, so the text cannot drift from the file |
+| `tools/wireless_caps.py`, `labs/wireless/` | the generator for the six lab captures (deterministic, real cryptography with lab keys) and its output: the `.pcap` files, `manifest.json` (the field map the page draws) and the scripts and Lua module the chapters print (`ble_check.py`, `mesh_check.py`, `lora_check.py`, `replay_lab.lua`) |
+| `src/ws-9-wcap.js`, `src/wireless.add.css` | the capture workbench widget: packet list, layer and field tree, hex and bit views, a Download `.pcap` button and questions about the capture |
+| `test/wireless.py` | the lab captures against a real `tshark` (see below) |
 | `chapters/ch_hack_*.py` | the twelve-chapter Ethical Hacking course (`43h-01..12-*.gm`, part `hack`) |
 | `tools/add_hack_lab.py` | adds the course's made-up lab files under `~/lab/sec/` and its practice-terminal missions to `data/book.json` (idempotent; also removes anything an earlier version wrote that the course no longer carries) |
 | `test/hacklab.py` | runs every Ethical Hacking mission in the real page's simulated shell, and checks the lab did not disturb the older chapters' `*.log` globs |
@@ -437,6 +452,7 @@ and Node 20.19+ for the labs.
     python3 test/wsref_filters.py  # needs tshark; every filter on the Wireshark Cheat Sheet compiles, and the wrong ones are rejected
     python3 test/netfilters.py     # needs tshark and nmap (apt install tshark nmap)
     python3 test/cookie_rules.py   # needs openssl and a Chromium; compares the cookie rules engine with the real browser
+    python3 test/wireless.py       # needs tshark and `pip install cryptography`; the six lab captures, the chapters' transcripts, filters, exercises and the Lua module
     python3 test/luadissector.py   # needs tshark with Lua; the Wireshark chapter's dissector code and transcripts (not run by CI)
 
     npm install
