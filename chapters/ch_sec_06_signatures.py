@@ -360,6 +360,19 @@ blocks = [
 ]
 
 blocks += [
+    H2("See it for real: signatures on software and commits", "real"),
+    P("A signature is checked every time you open an app. See the real ones."),
+    H3("An app signature"),
+    SH("codesign -dv --verbose=2 /System/Applications/Calculator.app 2>&1 | head -15"),
+    SH("codesign --verify --verbose /System/Applications/Calculator.app"),
+    SH("spctl --assess -vv /System/Applications/Calculator.app"),
+    P("The first names the signer and the certificate chain (`Authority=` lines) up to Apple's root, the second checks the signature still matches the files and the third asks Gatekeeper whether it would allow it."),
+    H3("A signed commit"),
+    SH("git log --show-signature -1"),
+    P("In a repository that uses signed commits this prints who signed and whether the signature checks out."),
+    H3("A signed installer"),
+    SH("pkgutil --check-signature ~/Downloads/some-installer.pkg"),
+
     H2('Glossary and next steps'),
     P("You can now say what a signature proves (integrity, authenticity, non-repudiation) and what it does not (confidentiality, freshness, whose key); compare RSA-PSS, ECDSA, Ed25519 and the post-quantum schemes; explain how a repeated ECDSA nonce reveals a private key; find the signatures that protect a Mac; and avoid algorithm confusion and signing the wrong thing."),
     P("Next: [Digital Certificates and PKI](#crypto-pki) takes on the question this chapter ends with, trusting the key: how a certificate binds a public key to a name, how a chain leads to a root you already trust, and what happens when that system fails. You build a small certificate authority of your own there."),

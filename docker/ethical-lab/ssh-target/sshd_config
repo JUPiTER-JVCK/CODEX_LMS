@@ -1,0 +1,5 @@
+# Weak on purpose: password logins and no attempt limits, so a brute force or a spray has something to find.
+PasswordAuthentication yes
+PermitRootLogin no
+MaxAuthTries 20
+LogLevel VERBOSE

@@ -1,0 +1,11 @@
+
+  Ethical Hacking lab: attacker toolbox
+  -------------------------------------
+  Targets (this network has no route out):
+    10.77.0.20  juice        OWASP Juice Shop   :3000
+    10.77.0.21  dvwa         DVWA               :80
+    10.77.0.22  ssh-target   weak SSH server    :22
+    10.77.0.23  dns-target   lab.test DNS       :53
+  Wordlists: /usr/share/lab-wordlists/    Notes: ~/engagement (kept between runs)
+  Only attack these four. Anything else is out of scope.
+

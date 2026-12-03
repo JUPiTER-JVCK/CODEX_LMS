@@ -1,0 +1,71 @@
+# Ethical Hacking course lab: one attacker toolbox and four deliberately vulnerable targets on an isolated network.
+# Start it with ./lab.sh up. Read README.md first.
+name: ethical-lab
+
+services:
+  attacker:
+    build: ./attacker
+    hostname: attacker
+    tty: true
+    stdin_open: true
+    cap_add: [NET_RAW, NET_ADMIN]   # tcpdump, nmap -sS and arpspoof need raw sockets; the capabilities stay inside this container
+    volumes:
+      - engagement:/root/engagement
+    networks:
+      lab:
+        ipv4_address: 10.77.0.10
+
+  juice:                            # OWASP Juice Shop: a deliberately insecure web shop (chapters 9 and 11)
+    image: bkimminich/juice-shop
+    hostname: juice
+    networks:
+      lab:
+        ipv4_address: 10.77.0.20
+
+  dvwa:                             # Damn Vulnerable Web Application (chapter 9). The image is amd64 only, so Apple Silicon runs it under emulation.
+    image: vulnerables/web-dvwa
+    platform: linux/amd64
+    hostname: dvwa
+    networks:
+      lab:
+        ipv4_address: 10.77.0.21
+
+  ssh-target:                       # a weak SSH server with privilege-escalation mistakes (chapters 4, 7 and 10)
+    build: ./ssh-target
+    hostname: ssh-target
+    networks:
+      lab:
+        ipv4_address: 10.77.0.22
+
+  dns-target:                       # an authoritative server for lab.test that allows zone transfers (chapters 2, 3 and 4)
+    build: ./dns-target
+    hostname: dns-target
+    networks:
+      lab:
+        ipv4_address: 10.77.0.23
+
+  portal:                           # the only way in from your Mac: two TCP forwards, published on loopback only
+    image: nginx:alpine
+    depends_on: [juice, dvwa]       # nginx resolves its upstream names at start-up
+    restart: on-failure
+    volumes:
+      - ./portal/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "127.0.0.1:3000:3000"       # Juice Shop
+      - "127.0.0.1:8081:8081"       # DVWA
+    networks:
+      lab:
+        ipv4_address: 10.77.0.5
+      outside: {}
+
+networks:
+  lab:
+    driver: bridge
+    internal: true                  # no route to your network or the internet: a compromised target cannot call out
+    ipam:
+      config:
+        - subnet: 10.77.0.0/24
+  outside: {}                       # used only by the portal, so that Docker can publish its two ports
+
+volumes:
+  engagement:

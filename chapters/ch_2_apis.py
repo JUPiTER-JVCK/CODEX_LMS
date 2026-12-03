@@ -557,6 +557,13 @@ blocks = [
 ]
 
 blocks += [
+    H2("See it for real: a live API", "real"),
+    P("GitHub's public API needs no key for a few requests and shows most of what this chapter describes."),
+    SH("curl -s https://api.github.com/zen; echo"),
+    SH("curl -sI https://api.github.com/repos/python/cpython | grep -iE \"^(HTTP|content-type|x-ratelimit|etag)\""),
+    SH("curl -s https://api.github.com/repos/python/cpython | python3 -m json.tool | head -30"),
+    P("The first is a plain-text reply, the second shows the status, content type, rate-limit headers and an `ETag` for caching, and the third pretty-prints the JSON body. Ask again with `-H \"If-None-Match: ETAG\"` (use the value you saw) to get `304 Not Modified`."),
+
     H2('Glossary and next steps'),
     P("You can now read any API response by its status class, headers and body; call an API from curl, JavaScript and Python without ignoring failures; explain API keys, bearer tokens, JWTs and OAuth with PKCE and keep secrets out of code and history; page, retry and rate-limit safely; and design a predictable REST API with one error format and an OpenAPI description, and verify signed webhooks."),
     P("Next: [Server Basics](#servers) turns to the other side of the conversation: what makes a process a server, how to keep one running with launchd or systemd, how to read its logs and how nginx routes a request to it. For tokens as an alternative to cookies, see [Cookies, Tracking and Privacy](#cookies); the [LAN dashboard capstone](#web-capstone) later builds a REST API of the kind you designed here and puts a front end on it."),

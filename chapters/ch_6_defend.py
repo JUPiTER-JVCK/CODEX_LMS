@@ -384,6 +384,23 @@ blocks = [
 ]
 
 blocks += [
+    H2("See it for real: audit your own Mac", "real"),
+    P("Each protection in this chapter can be checked with a read-only command. Run them and compare with what the chapter recommends."),
+    H3("Disk, boot and app protections"),
+    SH("fdesetup status"),
+    SH("csrutil status"),
+    SH("spctl --status"),
+    P("FileVault should be on, System Integrity Protection enabled and Gatekeeper enabled."),
+    H3("Firewall and listening services"),
+    SH("/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate"),
+    SH("sudo lsof -nP -iTCP -sTCP:LISTEN"),
+    P("For every listening line ask whether you expected it, and whether it needs to listen on every network."),
+    H3("Updates and what starts by itself"),
+    SH("softwareupdate -l"),
+    SH("launchctl list | head -30"),
+    SH("ls ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons"),
+    P("Anything in the launch folders that you did not install, or cannot explain, deserves a closer look."),
+
     H2('Glossary and next steps'),
     P("You can now describe an attack in ATT&CK stages and choose controls from a simple threat model; check FileVault, SIP, Gatekeeper, the firewall and code signatures from Terminal; audit a Mac for persistence, listening services and administrators and detect changes against a baseline; harden and watch an internet-facing Linux server; and triage log lines and follow an incident-response routine without destroying evidence."),
     P("Next: [Capstone: netkit](#capstone) draws the Python half of the book into one tested, installable command: subnet maths, ping, DNS, port scan and log analysis. For the attacker's view of what you just hardened, the Ethical Hacking course attacks the same controls from the other side, and its last chapter, [Defence and Reporting](#hack-blue), turns detection into a report."),

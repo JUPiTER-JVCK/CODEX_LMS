@@ -213,6 +213,14 @@ for name in spoofed_identities(ARP_TABLE):
             P('''List three legitimate reasons a device\'s MAC could change (a new phone joining the network and getting an address a previous device held, a router reboot that briefly shows a different interface, a VM migrating between hosts) and say, for each, how you would tell it apart from a spoofing attempt without more data than the ARP table alone gives you.'''),
             H3('4. Write the response plan'),
             P('''One paragraph: if your watcher fires for real, what do you check first (the suspicious device\'s own ARP table and traffic, physical access to the building, other devices\' symptoms), and when do you escalate from "investigate" to "assume compromise and isolate"?''')),
+    H2("See it for real: ARP and your gateway", "real"),
+    P("ARP poisoning changes one line of one table. Read yours."),
+    SH("arp -a"),
+    SH("arp -n $(route -n get default | awk '/gateway:/ {print $2}')"),
+    SH("sudo tcpdump -i en0 -n -c 20 arp"),
+    P("The second prints the MAC your Mac believes belongs to your router. Note it, check it against the label or admin page of the router, and look again if the network ever behaves oddly: it should not change."),
+    CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
+
     H2('Glossary and next steps', 'next'),
     P('''Next: [Web and API Attacks](#hack-web). Spoofing is about the network layers underneath a connection; the next chapter moves up to the application itself, where most real incidents actually happen today, and where a single input field can matter as much as an entire network segment.'''),
 ]

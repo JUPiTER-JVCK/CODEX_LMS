@@ -20400,6 +20400,63 @@
     {
      "t": "h",
      "level": 2,
+     "text": "See it for real: permissions, attributes and a checksum",
+     "id": "real",
+     "line": 1425
+    },
+    {
+     "t": "p",
+     "text": "Look at a real file the way the chapter describes it, then verify a real download.",
+     "line": 1425
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ls -l ~/Downloads | head",
+     "line": 1425
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "stat -f '%Sp %Su:%Sg %z bytes  %N' ~/Downloads/*.pdf",
+     "line": 1425
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "xattr -l ~/Downloads/*.dmg",
+     "line": 1425
+    },
+    {
+     "t": "p",
+     "text": "The first characters are the type and permission bits, then owner and group. `xattr -l` lists extended attributes; `com.apple.quarantine` is what makes macOS ask \"are you sure you want to open it?\" for a download.",
+     "line": 1425
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Check a download",
+     "id": "check-a-download",
+     "line": 1425
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "shasum -a 256 ~/Downloads/some-file.dmg",
+     "line": 1425
+    },
+    {
+     "t": "p",
+     "text": "Compare the result, character for character, with the checksum on the publisher's page, which must be a different channel from the download itself. One changed byte gives a completely different hash.",
+     "line": 1425
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "Try it in the practice terminal",
      "id": "sim",
      "line": 1427
@@ -34928,6 +34985,116 @@
     {
      "t": "h",
      "level": 2,
+     "text": "See it for real: your own network",
+     "id": "real",
+     "line": 851
+    },
+    {
+     "t": "p",
+     "text": "Every address and table in this chapter exists on your Mac right now. Print them and match each to the sections above.",
+     "line": 851
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ifconfig en0",
+     "line": 851
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ipconfig getifaddr en0",
+     "line": 851
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "networksetup -listallhardwareports",
+     "line": 851
+    },
+    {
+     "t": "p",
+     "text": "Use the interface name `route -n get default` reports if yours is not `en0`. The `inet` line is your address, `ether` is your hardware (MAC) address, and `mtu` is the largest packet.",
+     "line": 851
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "The path out",
+     "id": "the-path-out",
+     "line": 851
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "route -n get default",
+     "line": 851
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "netstat -rn | head -20",
+     "line": 851
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "arp -a",
+     "line": 851
+    },
+    {
+     "t": "p",
+     "text": "The first shows the router (`gateway`) and the interface used to reach it. `netstat -rn` is the whole routing table, and `arp -a` lists the neighbours your Mac has talked to recently with their MAC addresses.",
+     "line": 851
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Name servers and Wi-Fi",
+     "id": "name-servers-and-wi-fi",
+     "line": 851
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "scutil --dns | head -20",
+     "line": 851
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "system_profiler SPAirPortDataType | head -40",
+     "line": 851
+    },
+    {
+     "t": "p",
+     "text": "In the menu bar, hold [[Option]] and click the Wi-Fi icon for the channel, signal (RSSI), noise and transmit rate.",
+     "line": 851
+    },
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Keep it private",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "MAC addresses and network names identify your devices. Blur or leave them out when you paste output into a forum or a bug report.",
+       "line": 1
+      }
+     ],
+     "line": 851
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "Try it in the practice terminal",
      "id": "sim",
      "line": 948
@@ -36826,6 +36993,108 @@
        "line": 727
       }
      ],
+     "line": 646
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "See it for real: reach, latency and path",
+     "id": "real",
+     "line": 646
+    },
+    {
+     "t": "p",
+     "text": "Run these against a public host. A few packets to `example.com` or `1.1.1.1` are harmless.",
+     "line": 646
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Is it there, and how long does it take?",
+     "id": "is-it-there-and-how-long-does-it-take",
+     "line": 646
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ping -c 4 1.1.1.1",
+     "line": 646
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ping -c 4 example.com",
+     "line": 646
+    },
+    {
+     "t": "p",
+     "text": "Compare the two: the second adds a DNS lookup first. Read `time=` for latency and the last line for loss and the spread (min/avg/max/stddev).",
+     "line": 646
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "The path",
+     "id": "the-path",
+     "line": 646
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "traceroute -n example.com",
+     "line": 646
+    },
+    {
+     "t": "p",
+     "text": "Each line is one hop and its three round trips; `* * *` means a router did not answer, which is not always a fault. Hops in the 10.x, 172.16-31.x and 192.168.x ranges are private networks, usually your own router first and your provider next.",
+     "line": 646
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Is the service reachable?",
+     "id": "is-the-service-reachable",
+     "line": 646
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "nc -vz example.com 443",
+     "line": 646
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "sudo mtr -rw -c 10 example.com",
+     "line": 646
+    },
+    {
+     "t": "p",
+     "text": "`nc -vz` tests the TCP port without sending data. `mtr` (`brew install mtr`) is ping and traceroute combined: loss and latency per hop over ten rounds. Loss that starts at one hop and continues on every later hop is real; loss only at one hop is usually just that router ignoring probes.",
+     "line": 646
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "How big a packet fits?",
+     "id": "how-big-a-packet-fits",
+     "line": 646
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ping -D -s 1472 -c 2 1.1.1.1",
+     "line": 646
+    },
+    {
+     "t": "p",
+     "text": "`-D` forbids fragmentation and `-s` sets the payload. 1472 plus 28 bytes of headers is 1500, the usual Ethernet MTU. Raise the number until it fails to find your path MTU.",
      "line": 646
     },
     {
@@ -38906,6 +39175,135 @@
         }
        ],
        "line": 797
+      }
+     ],
+     "line": 716
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "See it for real: a lookup and its packets",
+     "id": "real",
+     "line": 716
+    },
+    {
+     "t": "p",
+     "text": "Everything in this chapter can be checked against the real thing in a few minutes. Use `example.com` or a name you own; a handful of queries is harmless.",
+     "line": 716
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Read a real answer",
+     "id": "read-a-real-answer",
+     "line": 716
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "dig example.com",
+     "line": 716
+    },
+    {
+     "t": "p",
+     "text": "Find the `status:` and `flags:` in the header line, the QUESTION and ANSWER sections, the TTL (the number before `IN`), and the `SERVER:` line, which names the resolver that answered. Each is explained in *Status values and flags you will actually meet* above.",
+     "line": 716
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Compare it with what your apps see",
+     "id": "compare-it-with-what-your-apps-see",
+     "line": 716
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "dscacheutil -q host -a name example.com",
+     "line": 716
+    },
+    {
+     "t": "p",
+     "text": "`dig` asks a DNS server directly. `dscacheutil` goes through the system resolver, the way Safari and `curl` do, so it also honours `/etc/hosts`. When the two disagree, that is the *Which tool sees which part* table at work.",
+     "line": 716
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Watch the packets",
+     "id": "watch-the-packets",
+     "line": 716
+    },
+    {
+     "t": "p",
+     "text": "Open two Terminal tabs. In the first, find your interface and capture DNS only (this needs `sudo`). Use the interface name the first command prints in place of `en0`:",
+     "line": 716
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "route -n get default | awk '/interface:/ {print $2}'\nsudo tcpdump -i en0 -n -w ~/dns-real.pcap port 53",
+     "line": 716
+    },
+    {
+     "t": "p",
+     "text": "In the second tab run `dig example.com`, then press [[Ctrl]]+[[C]] in the first tab to stop the capture.",
+     "line": 716
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "View the file",
+     "id": "view-the-file",
+     "line": 716
+    },
+    {
+     "t": "p",
+     "text": "Pick whichever you like:",
+     "line": 716
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "text": "`tcpdump -n -r ~/dns-real.pcap`: one line per packet.",
+       "children": []
+      },
+      {
+       "text": "`tshark -r ~/dns-real.pcap -Y dns -V`: every field of every DNS packet, expanded.",
+       "children": []
+      },
+      {
+       "text": "Wireshark: `open -a Wireshark ~/dns-real.pcap`, type `dns` in the filter bar and click a packet.",
+       "children": []
+      }
+     ],
+     "line": 716
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "tshark -r ~/dns-real.pcap -Y dns -T fields -e dns.id -e dns.flags.response -e dns.qry.name -e dns.a",
+     "line": 716
+    },
+    {
+     "t": "p",
+     "text": "The query and its reply share one transaction ID (`dns.id`). The query has `dns.flags.response` 0 and the reply 1, and the reply carries the same TTL `dig` showed. If the capture is empty you probably captured on the wrong interface (a VPN uses its own), or your DNS travels over an encrypted tunnel; try `dig @1.1.1.1 example.com` while capturing.",
+     "line": 716
+    },
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Clean up",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "A capture records every name you looked up. Delete it when you are done: `rm ~/dns-real.pcap`.",
+       "line": 1
       }
      ],
      "line": 716
@@ -41709,6 +42107,111 @@
     {
      "t": "h",
      "level": 2,
+     "text": "See it for real: a request and a certificate",
+     "id": "real",
+     "line": 1020
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "The request and the response, line by line",
+     "id": "the-request-and-the-response-line-by-line",
+     "line": 1020
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "curl -v https://example.com -o /dev/null",
+     "line": 1020
+    },
+    {
+     "t": "p",
+     "text": "Lines that start with `>` are what curl sent, `<` is what came back and `*` is curl narrating (the TLS handshake is in there). Match them to *Messages in detail* above. `curl -sI https://example.com` prints only the status line and headers.",
+     "line": 1020
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "The certificate the server presented",
+     "id": "the-certificate-the-server-presented",
+     "line": 1020
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null \\\n  | openssl x509 -noout -subject -issuer -dates",
+     "line": 1020
+    },
+    {
+     "t": "p",
+     "text": "`-servername` sends the name you want (SNI) so the server picks the right certificate. For the names the certificate is valid for, pipe the same command into `openssl x509 -noout -text | grep -A1 \"Alternative Name\"`. [Digital Certificates and PKI](#crypto-pki) takes every field apart.",
+     "line": 1020
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "In a browser",
+     "id": "in-a-browser",
+     "line": 1020
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "text": "Chrome: click the icon at the left of the address bar, then **Connection is secure**, then **Certificate is valid**.",
+       "children": []
+      },
+      {
+       "text": "Safari: click the padlock in the address bar, then **Show Certificate**.",
+       "children": []
+      },
+      {
+       "text": "Firefox: click the padlock, then **Connection secure**, **More information**, **View Certificate**.",
+       "children": []
+      },
+      {
+       "text": "Any browser: open Developer Tools, the **Network** tab, click a request and read **Headers**. It is the same request and response `curl -v` printed.",
+       "children": []
+      }
+     ],
+     "line": 1020
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "The handshake on the wire",
+     "id": "the-handshake-on-the-wire",
+     "line": 1020
+    },
+    {
+     "t": "p",
+     "text": "Capture port 443 in one tab (use your interface name from `route -n get default` in place of `en0`), run `curl -sI https://example.com` in another, then stop the capture with [[Ctrl]]+[[C]]:",
+     "line": 1020
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "sudo tcpdump -i en0 -n -w ~/tls-real.pcap port 443",
+     "line": 1020
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "tshark -r ~/tls-real.pcap -Y 'tls.handshake.type == 1' -T fields -e ip.dst -e tls.handshake.extensions_server_name",
+     "line": 1020
+    },
+    {
+     "t": "p",
+     "text": "The name you asked for is visible in the Client Hello, in clear text, even though everything after the handshake is encrypted. In TLS 1.3 the certificate itself is encrypted too, so you will not find it in the capture; that is why the `openssl s_client` command above is how you see it. [TLS: Encryption in Transit](#tls) shows the whole handshake. Delete the file when you are done: `rm ~/tls-real.pcap`.",
+     "line": 1020
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "Try it in the practice terminal",
      "id": "sim",
      "line": 1107
@@ -44257,6 +44760,70 @@
     {
      "t": "h",
      "level": 2,
+     "text": "See it for real: what is listening on your own Mac",
+     "id": "real",
+     "line": 838
+    },
+    {
+     "t": "p",
+     "text": "The safest scan is the one you run on yourself. These show the same open ports an outsider would find, from the inside.",
+     "line": 838
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "From the inside",
+     "id": "from-the-inside",
+     "line": 838
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "sudo lsof -nP -iTCP -sTCP:LISTEN",
+     "line": 838
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "netstat -an -p tcp | grep LISTEN",
+     "line": 838
+    },
+    {
+     "t": "p",
+     "text": "Each line is a program (`COMMAND`) listening on an address and port. `127.0.0.1` or `[::1]` means only this Mac can reach it; `*` means any network the Mac is on.",
+     "line": 838
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "From the outside, against yourself",
+     "id": "from-the-outside-against-yourself",
+     "line": 838
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "nmap -p 1-1024 localhost",
+     "line": 838
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "nc -vz localhost 22",
+     "line": 838
+    },
+    {
+     "t": "p",
+     "text": "Compare nmap's open ports with the `lsof` list. A port that appears in one and not the other is worth explaining. Scan only your own machine, your own network or `scanme.nmap.org`.",
+     "line": 838
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "Try it in the practice terminal",
      "id": "sim",
      "line": 951
@@ -46525,6 +47092,84 @@
        "line": 873
       }
      ],
+     "line": 791
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "See it for real: one capture, three ways to read it",
+     "id": "real",
+     "line": 791
+    },
+    {
+     "t": "p",
+     "text": "Capture something small and readable. `neverssl.com` exists to be served over plain HTTP, so a request to it is visible in full. In one tab start the capture (use your interface name in place of `en0`; the book's earlier `route` command prints it), in another run the `curl`, then stop the capture with [[Ctrl]]+[[C]]:",
+     "line": 791
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "sudo tcpdump -i en0 -n -s 0 -w ~/http-real.pcap \"tcp port 80\"",
+     "line": 791
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "curl -s http://neverssl.com -o /dev/null",
+     "line": 791
+    },
+    {
+     "t": "p",
+     "text": "Now read the same file three ways. The command line is on the left and the matching Wireshark action on the right. Open the file in Wireshark with `open -a Wireshark ~/http-real.pcap`.",
+     "line": 791
+    },
+    {
+     "t": "table",
+     "head": [
+      "I want to see",
+      "Command",
+      "In Wireshark"
+     ],
+     "rows": [
+      [
+       "every packet, one line each",
+       "`tcpdump -n -r ~/http-real.pcap`",
+       "the packet list"
+      ],
+      [
+       "the HTTP request",
+       "`tshark -r ~/http-real.pcap -Y http.request -T fields -e http.request.method -e http.host -e http.request.uri`",
+       "type `http.request` in the filter bar"
+      ],
+      [
+       "the whole conversation as text",
+       "`tshark -r ~/http-real.pcap -q -z follow,tcp,ascii,0`",
+       "right-click a packet, **Follow**, **TCP Stream**"
+      ],
+      [
+       "the HTML that came back, saved as files",
+       "`tshark -r ~/http-real.pcap -q --export-objects http,$HOME/http-objects`",
+       "**File**, **Export Objects**, **HTTP**"
+      ],
+      [
+       "who talked to whom",
+       "`tshark -r ~/http-real.pcap -q -z conv,tcp`",
+       "**Statistics**, **Conversations**"
+      ],
+      [
+       "size, duration and packet count",
+       "`capinfos ~/http-real.pcap`",
+       "**Statistics**, **Capture File Properties**"
+      ]
+     ],
+     "title": "Reading one capture file",
+     "line": 791
+    },
+    {
+     "t": "p",
+     "text": "Try the same with `https://` instead and you will see only the handshake and encrypted records: *Wireshark and tshark* above and [TLS: Encryption in Transit](#tls) explain why. Delete the files when you are done: `rm -r ~/http-real.pcap ~/http-objects`.",
      "line": 791
     },
     {
@@ -49368,6 +50013,77 @@
     {
      "t": "h",
      "level": 2,
+     "text": "See it for real: a handshake, a key and a host fingerprint",
+     "id": "real",
+     "line": 1044
+    },
+    {
+     "t": "p",
+     "text": "Look at what SSH is doing for real. You need a machine to connect to; your own Mac works if Remote Login is on (**System Settings**, **General**, **Sharing**).",
+     "line": 1044
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "The handshake, narrated",
+     "id": "the-handshake-narrated",
+     "line": 1044
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ssh -v localhost 2>&1 | grep -E \"Remote protocol|kex|cipher|host key|Authentications|Offering|Server accepts\"",
+     "line": 1044
+    },
+    {
+     "t": "p",
+     "text": "Swap `localhost` for any server you may use. The lines name the key exchange, cipher, the server's host key type and each authentication method tried. If the connection is refused, Remote Login is off.",
+     "line": 1044
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Your keys and what you already trust",
+     "id": "your-keys-and-what-you-already-trust",
+     "line": 1044
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ssh-keygen -lf ~/.ssh/id_ed25519.pub",
+     "line": 1044
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ssh-add -l",
+     "line": 1044
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ssh -G github.com | head -20",
+     "line": 1044
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ssh-keyscan -t ed25519 github.com | ssh-keygen -lf -",
+     "line": 1044
+    },
+    {
+     "t": "p",
+     "text": "The first two show the fingerprint of your public key and the keys loaded in the agent. `ssh -G` prints the settings that will really apply to a host after every `Host` block in your config. The last prints the server's host key fingerprint: compare it with the one GitHub publishes in its documentation, which is exactly the check you skip when you answer \"yes\" to the first-connection prompt.",
+     "line": 1044
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "Glossary and next steps",
      "id": "glossary-and-next-steps",
      "line": 1097
@@ -51337,6 +52053,77 @@
        "line": 985
       }
      ],
+     "line": 954
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "See it for real: the ladder, run on your own connection",
+     "id": "real",
+     "line": 954
+    },
+    {
+     "t": "p",
+     "text": "Work up from the bottom and stop at the first rung that fails. That rung names the layer to fix.",
+     "line": 954
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ipconfig getifaddr en0",
+     "line": 954
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ping -c 3 $(route -n get default | awk '/gateway:/ {print $2}')",
+     "line": 954
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ping -c 3 1.1.1.1",
+     "line": 954
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "dig +short example.com",
+     "line": 954
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "curl -sI https://example.com | head -1",
+     "line": 954
+    },
+    {
+     "t": "p",
+     "text": "In order they ask: do I have an address, can I reach my router, can I reach the internet by number, does DNS answer, does the web answer. If `1.1.1.1` works and `dig` does not, it is DNS. If `dig` works and `curl` does not, look at the proxy, the firewall or the certificate.",
+     "line": 954
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "When it is only slow",
+     "id": "when-it-is-only-slow",
+     "line": 954
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "networkQuality",
+     "line": 954
+    },
+    {
+     "t": "p",
+     "text": "`networkQuality` (macOS 12 or later) measures throughput, responsiveness and queueing under load, the real cause of many \"slow internet\" complaints.",
      "line": 954
     },
     {
@@ -77763,6 +78550,42 @@
     {
      "t": "h",
      "level": 2,
+     "text": "See it for real: your socket code on the wire",
+     "id": "real",
+     "line": 1454
+    },
+    {
+     "t": "p",
+     "text": "Run a few lines of the chapter's code and watch the packets they cause, to connect the Python to the network.",
+     "line": 1454
+    },
+    {
+     "t": "p",
+     "text": "In one tab, capture; in another, run the Python. Use your interface name from `route -n get default` in place of `en0`.",
+     "line": 1454
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "sudo tcpdump -i en0 -n \"port 53 or host example.com\"",
+     "line": 1454
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "python3 -c \"import socket; print(socket.gethostbyname('example.com')); s = socket.create_connection(('example.com', 80)); s.sendall(b'HEAD / HTTP/1.0\\r\\nHost: example.com\\r\\n\\r\\n'); print(s.recv(200).decode())\"",
+     "line": 1454
+    },
+    {
+     "t": "p",
+     "text": "Stop the capture with [[Ctrl]]+[[C]]. You should see a DNS query and answer, a three-way handshake (`[S]`, `[S.]`, `[.]`) and one request and response: each Python call maps to a line in the capture.",
+     "line": 1454
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "Glossary and next steps",
      "id": "glossary-and-next-steps",
      "line": 1599
@@ -79364,6 +80187,68 @@
        "children": []
       }
      ],
+     "line": 762
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "See it for real: a page, request by request",
+     "id": "real",
+     "line": 762
+    },
+    {
+     "t": "p",
+     "text": "A page is many requests. See them for yourself, in the browser and on the command line.",
+     "line": 762
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "In the browser",
+     "id": "in-the-browser",
+     "line": 762
+    },
+    {
+     "t": "p",
+     "text": "Open any page, press [[Cmd]]+[[Option]]+[[I]] (Chrome, Edge and Firefox; in Safari enable **Develop** in Settings first), open the **Network** tab and reload. Each row is one request: the first is the HTML, and everything after is what that HTML asked for. Click a row to see its request and response headers, and right-click it for **Copy as cURL** to replay it in Terminal.",
+     "line": 762
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Without a browser",
+     "id": "without-a-browser",
+     "line": 762
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "curl -s https://example.com | head -20",
+     "line": 762
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "curl -sIL http://github.com | grep -iE \"^(HTTP|location)\"",
+     "line": 762
+    },
+    {
+     "t": "p",
+     "text": "The first prints the HTML a browser receives. The second follows the redirect chain from plain HTTP to HTTPS and shows each `Location`.",
+     "line": 762
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "The source",
+     "id": "the-source",
+     "line": 762
+    },
+    {
+     "t": "p",
+     "text": "In a browser, press [[Cmd]]+[[Option]]+[[U]] (Chrome) to see the HTML exactly as the server sent it, before any script changed it.",
      "line": 762
     },
     {
@@ -96436,6 +97321,23 @@
       "open": "console"
      },
      "code": "<p id=\"summary\">loading...</p>\n<ul id=\"devices\"></ul>\n--- css\nli.offline { color: #b00020; }\n--- js\nasync function main() {\n  const res = await fetch('/api/device');\n  const devices = res.json();\n  const list = document.querySelector('#device-list');\n  let online = 0;\n  for (const d of devices) {\n    const li = document.createElement('li');\n    li.textContent = `${d.name} ${d.ip}`;\n    if (d.Online = false) li.classList.add('offline');\n    else online++;\n    list.append(li);\n  }\n  document.querySelector('#summary').textContent = `${online} of ${devices.length} online`;\n}\nmain();",
+     "line": 927
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "See it for real: use it on a live site",
+     "id": "real",
+     "line": 927
+    },
+    {
+     "t": "p",
+     "text": "DevTools is a real-world tool, not a lab. Open it on a site you use and try these.",
+     "line": 927
+    },
+    {
+     "t": "p",
+     "text": "Network: reload, then right-click a request and choose **Copy as cURL** to replay it in Terminal, or right-click the list and **Save all as HAR** to keep a recording you can open again later. Application: **Cookies** and **Local Storage** list what the site stored. Console: type `document.cookie` to see the cookies scripts can read. Elements: right-click any text, **Inspect**, and edit it; the change lasts until you reload.",
      "line": 927
     },
     {

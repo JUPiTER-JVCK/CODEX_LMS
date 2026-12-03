@@ -1,0 +1,4 @@
+# Lab attacker shell
+PS1='attacker:\w# '
+alias ll='ls -l'
+cat /etc/motd

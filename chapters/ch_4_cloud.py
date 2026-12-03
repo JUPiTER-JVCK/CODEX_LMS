@@ -443,6 +443,19 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
 ]
 
 blocks += [
+    H2("See it for real: a container on your own machine", "real"),
+    P("With Docker installed you can look at a container from the inside and the outside, which is most of what cloud computing builds on."),
+    SH("docker run --rm -d --name web -p 8080:80 nginx"),
+    SH("curl -sI http://localhost:8080 | head -3"),
+    SH("docker ps"),
+    SH("docker exec web nginx -v"),
+    SH("docker stop web"),
+    P("The container answers on a port of your Mac, appears in `docker ps` and can be entered and inspected; `--rm` removes it when stopped."),
+    H3("Your cloud account"),
+    SH("aws sts get-caller-identity"),
+    SH("gcloud config list"),
+    P("With the AWS or Google CLI set up, these print who and where you are before you run anything else."),
+
     H2('Glossary and next steps'),
     P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; containerise a service and run it with the right port and bind address; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
     P("That closes the Servers & Cloud part. Next: the Security part opens with [Cryptography Foundations](#crypto). Tokens, signed webhooks, SSH keys and HTTPS have all appeared earlier in the book as things that simply work; the next eleven chapters take them apart, from plaintext and ciphers to certificates, TLS and IPsec. For how a cloud setup looks to an attacker, the [Modern Attack Surface](#hack-modern) chapter audits IAM and containers the way a tester would."),

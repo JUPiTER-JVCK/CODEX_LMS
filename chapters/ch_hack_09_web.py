@@ -306,6 +306,12 @@ grep -iE 'content-security-policy|x-frame-options|strict-transport-security' /tm
             P('''Run the header check from this chapter against every distinct response type (HTML page, JSON API, static asset) and note what is missing.'''),
             H3('5. Write it up'),
             P('''One table: finding, evidence (the request and response, redacted of anything you should not keep), impact, and fix, ranked by what you would ask the owner to address first.''')),
+    H2("See it for real: the headers that defend a site", "real"),
+    P("A site's defences against the attacks in this chapter are visible in its response headers."),
+    SH("curl -sI https://github.com | grep -iE \"^(strict-transport|content-security|x-frame|x-content-type|referrer-policy|permissions-policy|set-cookie)\""),
+    P("Each line is one defence: HSTS (stay on HTTPS), CSP (which scripts may run), `X-Frame-Options` (clickjacking), `nosniff` and the cookie flags. Try a few sites and notice which are missing. In the browser, the **Network** and **Console** tabs show CSP violations as they happen."),
+    CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
+
     H2('Glossary and next steps', 'next'),
     P('''Next: [Privilege Escalation](#hack-priv). Every attack so far answered "how do I get access"; the next chapter answers the question that follows it: once you have some access, what can you reach from there, and what should never have been reachable in the first place.'''),
 ]
