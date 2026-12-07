@@ -230,8 +230,8 @@
   },
   {
    "name": "serve.py",
-   "size": 1101,
-   "sha256": "d547b4b31d2295596e7fa09822eeb217f90b8ce636031d71fafd5483b32991cd",
+   "size": 1563,
+   "sha256": "fad91770a099df21d612d04d8c2ed73d2978e5449a04b6cff778383daf4fd1de",
    "what": "a 30-line Python HTTPS server for any certificate in this folder (localhost:8443)"
   },
   {

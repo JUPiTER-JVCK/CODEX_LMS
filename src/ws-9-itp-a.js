@@ -19,8 +19,8 @@
 
   /* ================= the shared lab kit (window.__itpui) ================= */
   function wrap(title, desc, cls) {
-    var r = h('div', { class: 'itp lab' + (cls ? ' ' + cls : '') });
-    r.innerHTML = '<div class="itp-hd"><span class="itp-tag">Lab</span><h4>' + esc(title) + '</h4></div>' + (desc ? '<p class="itp-desc">' + desc + '</p>' : '');
+    var r = h('div', { class: 'wg itp' + (cls ? ' ' + cls : '') });
+    r.innerHTML = '<h4>' + esc(title) + '</h4>' + (desc ? '<p class="sub">' + desc + '</p>' : '');
     return r;
   }
   function chips(list, cur, attr) {
@@ -182,7 +182,7 @@
       var names = (a.names || Object.keys(F)).filter(function (n) { return F[n]; }), st = { n: names[0] }, box = h('div', { 'aria-live': 'polite' });
       r.appendChild(box);
       function draw() {
-        var u = F[st.n], m = I().magic(u), ext = (/\.([^.]+)$/.exec(st.n) || [])[1], claim = ext ? (CLAIM[ext.toLowerCase()] || '.' + ext) : 'nothing: there is no extension';
+        var u = F[st.n], m = I().magic(u), ext = (/^[^.].*\.([^.]+)$/.exec(st.n) || [])[1], claim = ext ? (CLAIM[ext.toLowerCase()] || '.' + ext) : 'nothing: there is no extension';
         var best = m.full[0], marks = [];
         if (best) marks.push({ a: best.sig.offset, b: best.sig.offset + best.sig.pat.length, cls: 'm-ok', title: best.sig.name });
         m.near.forEach(function (x) { marks.push({ a: x.bad, b: x.bad + 1, cls: 'm-bad', title: 'first byte that differs from ' + x.sig.name }); });
@@ -194,7 +194,7 @@
           (m.full.length > 1 ? '<tr><th scope="row">Also matches</th><td>' + m.full.slice(1).map(function (x) { return esc(x.sig.name); }).join('; ') + '</td></tr>' : '') +
           (m.near.length ? '<tr><th scope="row">Near misses</th><td>' + m.near.map(function (x) { return esc(x.sig.name) + ' (' + x.n + ' of ' + x.sig.pat.length + ' bytes, then 0x' + hx(x.bad, 2) + ' differs)'; }).join('; ') + '</td></tr>' : '') +
           '<tr><th scope="row">Size</th><td>' + u.length.toLocaleString() + ' bytes · entropy ' + I().entropy(u).toFixed(2) + ' bits per byte</td></tr></tbody></table>' +
-          (best ? verdict(agree ? 'ok' : 'warn', agree ? 'Name and bytes agree' : 'Name and bytes disagree', agree ? 'The extension matches the signature. That is evidence, not proof: the rest of the file could still be anything.' : 'Trust the bytes. Open it with the reader for <b>' + esc(best.sig.reader) + '</b>, on a copy.') :
+          (best && !ext ? verdict('mute', 'The name claims nothing', 'With no extension, only the bytes say what this is: <b>' + esc(best.sig.reader) + '</b>. Finder and Quick Look may still guess from the bytes; many tools will not.') : best ? verdict(agree ? 'ok' : 'warn', agree ? 'Name and bytes agree' : 'Name and bytes disagree', agree ? 'The extension matches the signature. That is evidence, not proof: the rest of the file could still be anything.' : 'Trust the bytes. Open it with the reader for <b>' + esc(best.sig.reader) + '</b>, on a copy.') :
             verdict(m.text ? 'ok' : 'warn', m.text ? 'Probably text' : 'Unknown', m.text ? 'No signature, and nearly every byte is printable.' : 'No signature and not text. High entropy (near 8) suggests compressed or encrypted data; see the Map lab.'));
         box.innerHTML = o;
       }
@@ -215,12 +215,12 @@
         var u = F[st.n], n = 64; while (n * n < u.length && n < 256) n *= 2;
         var per = Math.max(1, Math.ceil(u.length / (n * n))), cells = Math.ceil(u.length / per), g = cv.getContext('2d'), px = 256 / n, i, counts = { zero: 0, text: 0, low: 0, high: 0, ff: 0 };
         g.clearRect(0, 0, 256, 256); g.fillStyle = getComputedStyle(r).getPropertyValue('--panel2') || '#eee'; g.fillRect(0, 0, 256, 256);
-        var H = I().windows(u, 256);
+        var H = I().windows(u, 1024);
         for (i = 0; i < cells; i++) {
           var b = u[i * per], xy = I().d2xy(n, i), col;
           counts[I().classify(b)]++;
           if (st.mode === 'kind') col = KIND_COL[I().classify(b)];
-          else { var e = H[Math.floor(i * per / 256)] / 8; col = 'hsl(' + Math.round(240 - 240 * e) + ',80%,' + Math.round(35 + 20 * e) + '%)'; }
+          else { var e = H[Math.floor(i * per / 1024)] / 8; col = 'hsl(' + Math.round(240 - 240 * e) + ',80%,' + Math.round(35 + 20 * e) + '%)'; }
           g.fillStyle = col; g.fillRect(xy[0] * px, xy[1] * px, Math.ceil(px), Math.ceil(px));
         }
         var hi = H.filter(function (x) { return x > 7.5; }).length;
@@ -229,7 +229,7 @@
           '<div class="itp-row"><span class="itp-lab">Colouring</span>' + chips([['kind', 'Byte kinds'], ['ent', 'Entropy']], st.mode, 'data-m') + '</div>';
         var tot = cells || 1;
         side.innerHTML = (st.mode === 'kind' ? '<ul class="itp-legend">' + [['zero', '00'], ['text', 'printable text'], ['low', 'other low bytes'], ['high', '80–FE'], ['ff', 'FF']].map(function (k) { return '<li><i style="background:' + KIND_COL[k[0]] + '"></i>' + esc(k[1]) + ' <span class="itp-num">' + Math.round(counts[k[0]] * 100 / tot) + '%</span></li>'; }).join('') + '</ul>' :
-          '<div class="itp-ramp" aria-hidden="true"></div><p class="itp-fine">Blue is low entropy (repetitive), red is high (compressed, encrypted, random). Each 256-byte window is one value.</p>') +
+          '<div class="itp-ramp" aria-hidden="true"></div><p class="itp-fine">Blue is low entropy (repetitive), red is high (compressed, encrypted, random). Each 1 KB window is one value.</p>') +
           '<p class="itp-say"><b>' + esc(st.n) + '</b>: ' + u.length.toLocaleString() + ' bytes, ' + (per > 1 ? per + ' bytes per pixel. ' : 'one byte per pixel. ') + 'Whole-file entropy ' + I().entropy(u).toFixed(2) + ' bits per byte; ' + hi + ' of ' + H.length + ' windows above 7.5.</p>' +
           '<p class="itp-fine">' + (I().entropy(u) > 7.9 ? 'Almost uniform noise: encrypted or random data. A ZIP or JPEG would show structure at its start and end.' : hi ? 'High-entropy regions inside structure: compressed data (PNG IDAT, deflate, JPEG scans).' : 'Low entropy everywhere: text, tables or mostly empty space.') + '</p>';
       }
@@ -334,7 +334,7 @@
           '<div class="itp-fl"><span>You asked for</span>' + chips([['localhost', 'localhost'], ['127.0.0.1', '127.0.0.1'], ['intranet.example', 'intranet.example']], st.host, 'data-h') + '</div>' +
           '<div class="itp-fl"><label for="' + r.dataset.k + '">Date on your Mac</label><input id="' + r.dataset.k + '" type="date" class="itp-in" value="' + st.date + '" data-d></div></div>';
         o += '<ol class="itp-steps">' + v.steps.map(function (s) { return '<li class="' + (s.ok ? 'ok' : 'bad') + '">' + (s.ok ? pill('ok', 'pass') : pill('bad', 'fail')) + ' ' + esc(s.ok ? s.what : s.fail) + '</li>'; }).join('') + '</ol>';
-        var OPENSSL = { incomplete: 'unable to get local issuer certificate (20)', expired: 'certificate has expired (10)', 'not-yet-valid': 'certificate is not yet valid (9)', hostname: 'hostname mismatch (62)', 'self-signed': 'self-signed certificate (18)', 'untrusted-root': 'self-signed certificate in certificate chain (19)', 'not-ca': 'invalid CA certificate (24)' };
+        var OPENSSL = { incomplete: 'unable to get local issuer certificate (20); over a live connection s_client says unable to verify the first certificate (21)', expired: 'certificate has expired (10)', 'not-yet-valid': 'certificate is not yet valid (9)', hostname: 'hostname mismatch (62)', 'self-signed': 'self-signed certificate (18)', 'untrusted-root': 'self-signed certificate in certificate chain (19)', 'not-ca': 'invalid CA certificate (24)' };
         o += v.ok ? verdict('ok', 'Trusted', 'Every check passes. <code>openssl verify</code> prints <code>OK</code>.') : verdict('bad', 'Refused', esc(v.first.message) + '<div class="itp-fine">The first failure is the one a client reports. OpenSSL calls it: <code>' + esc(OPENSSL[v.first.code] || v.first.code) + '</code>.</div>');
         box.innerHTML = o;
       }

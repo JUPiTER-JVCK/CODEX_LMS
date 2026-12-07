@@ -48,7 +48,7 @@
         box.innerHTML = '<div class="itp-row"><span class="itp-lab">File</span>' + chips([['handshake.pcap', 'handshake.pcap (little-endian)'], ['handshake-be.pcap', 'handshake-be.pcap (big-endian)']], st.file, 'data-file') + '</div>' +
           '<p class="itp-fine">File header: magic <code>' + esc(g.magic) + '</code> (' + (g.le ? 'little' : 'big') + '-endian), version ' + g.major + '.' + g.minor + ', snap length ' + g.snaplen + ', link type ' + g.linktype + ' (Ethernet). Each frame has a 16-byte record header: seconds, microseconds, captured length, original length. This frame’s record is at offset ' + rec.off + '.</p>' +
           '<div class="itp-split"><div>' + svg + '</div><div>' + list + '</div></div>' +
-          '<div class="itp-split"><div class="itp-tree">' + tree + '</div><div aria-live="polite">' + hexrows(fr, 0, fr.length, marks) + (sel ? '<p class="itp-say"><b>' + esc(sel.layer + ' · ' + sel.name) + '</b> = ' + esc(sel.val) + ', bytes ' + sel.off + ' to ' + (sel.off + sel.len - 1) + ' of the frame.</p>' : '<p class="itp-fine">Pick a field to highlight its bytes.</p>') + '</div></div>';
+          '<div aria-live="polite">' + hexrows(fr, 0, fr.length, marks) + (sel ? '<p class="itp-say"><b>' + esc(sel.layer + ' · ' + sel.name) + '</b> = ' + esc(sel.val) + ', bytes ' + sel.off + ' to ' + (sel.off + sel.len - 1) + ' of the frame.</p>' : '<p class="itp-fine">Pick a field below to highlight its bytes.</p>') + '</div><div class="itp-tree itp-cols">' + tree + '</div>';
       }
       box.addEventListener('click', function (e) {
         var b = e.target.closest('[data-fr],[data-fld],[data-file]'); if (!b) return;

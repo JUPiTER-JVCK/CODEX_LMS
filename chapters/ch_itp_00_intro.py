@@ -1,0 +1,124 @@
+from lib import *
+from itp import *
+
+# Projects part, section "Field Projects (iTERMiNAL)": the introduction. Chapter file 43p-4-itp-00-intro.gm, after "Defending Your Mac and Servers".
+# Facts about iTERMiNAL are checked against its source (docs/itp-facts.md). Lab: itpmap (src/ws-9-itp-a.js).
+
+REPORT = '''# <Project>: <the question, in one line>
+
+Date:      2026-12-07 14:05 (UTC)
+Analyst:   <you>
+Scope:     <what you were allowed to touch, and what you were not>
+
+## Answer
+<Two or three sentences a colleague can act on without reading further.>
+
+## Findings (most urgent first)
+| # | What | Evidence | Risk, in one sentence | Fix |
+|---|------|----------|-----------------------|-----|
+| 1 |      |          |                       |     |
+
+## What was fine
+
+## What I could not check, and why
+
+## Evidence
+<file names, SHA-256 of each original, commands run with their times>
+'''
+
+blocks = [
+    P('''The chapters before this one taught one subject each: file formats, certificates, packets, SSH, the shell. Real work does not arrive sorted like that. It arrives as a question: *what is on this USB stick?*, *why does this site fail in one browser?*, *was this Mac tampered with?*
+    Answering it takes three or four subjects at once, a way of working that keeps you honest, and a tool that puts the evidence in front of you. The ten **Field Projects** that follow are ten such questions, each with a small, safe lab you build yourself, and each ending in the same thing a working technician hands over: a one-page report.'''),
+    about('the #HEX panel and the Bytes panel for files', 'the HTTP client for certificates and sites', 'the Containers panel and Remote ports for what is running', 'SSH jump hosts, forwards and the VNC viewer for remote machines',
+          'the local API and Automations for scripting', 'the Environment panel and Analyze Log… for incident work'),
+    danger('Each project says, before you start, exactly what its lab is and where it lives. Two of them (P07 and P10) deliberately build something weak so you can find it; each says what, and how to take it down again.'),
+
+    H2('The ten projects', 'map'),
+    P('''Each project is one chapter: a question, a short explanation of the ideas you need, labs on the page that model the tool’s rules, and the project itself as numbered steps you tick off. The order is a suggestion: P01 needs nothing but files, and P07 needs Docker. Pick a project to see its question, or a feature to see where it comes up.'''),
+    WIDGET('itpmap'),
+    TABLE(['Project', 'Level', 'Time', 'You need'], [
+        ['[P01 What is really on this USB stick?](#itp-magic)', 'core', '90 min', 'the project files'],
+        ['[P02 Why does this HTTPS connection fail?](#itp-cert)', 'intermediate', '90 min', 'the project files, `openssl`, Python 3'],
+        ['[P03 What happened on the wire?](#itp-pcap)', 'intermediate', '75 min', 'the project files; Wireshark optional'],
+        ['[P04 What will this program load and do?](#itp-binary)', 'intermediate', '90 min', 'the project files, Xcode command line tools'],
+        ['[P05 What does this phishing kit hide?](#itp-decode)', 'intermediate', '90 min', 'the project files'],
+        ['[P06 What is listening, and who can reach it?](#itp-inventory)', 'intermediate', '90 min', 'your Mac; Docker optional; Proxmox optional'],
+        ['[P07 How do I reach the machine I cannot reach?](#itp-tunnels)', 'intermediate', '120 min', 'Docker (the `itp-lab` compose project)'],
+        ['[P08 How do I script the terminal safely?](#itp-api)', 'advanced', '120 min', 'iTERMiNAL, Python 3'],
+        ['[P09 How do I collect data from a site politely?](#itp-extract)', 'intermediate', '90 min', 'the project files, Python 3'],
+        ['[P10 Was this Mac tampered with?](#itp-triage)', 'intermediate', '120 min', 'the project files, a spare user account; Ollama optional'],
+    ], title='At a glance'),
+
+    H2('One loop for every project', 'loop'),
+    P('''Every project follows the same five steps. They are not a ritual: each one prevents a specific, common mistake.'''),
+    TABLE(['Step', 'What you do', 'The mistake it prevents'], [
+        ['**Question**', 'Write the question in one line and the scope in two: what you may touch, and what you may not.', 'Wandering: an afternoon of interesting findings that answer nothing.'],
+        ['**Collect**', 'Copy the evidence and record a SHA-256 of each original before you open anything.', 'Changing the evidence by looking at it, then being unable to show what it was.'],
+        ['**Inspect**', 'Read it with the right lens: structure, bytes, fields, log lines. Write down what you see as you see it.', 'Trusting the name, the icon, the summary or the AI instead of the bytes.'],
+        ['**Explain**', 'For each finding, say what it means and point at the evidence.', 'A list of facts nobody can act on.'],
+        ['**Report**', 'One page: the answer, the findings in order, what was fine, what you could not check.', 'A report that sounds more certain than the work was.'],
+    ]),
+    CALLOUT('why', 'Why “what I could not check” is in every report',
+            'A report that says what it did not do is more trustworthy than one that does not, because the reader knows where the edges are. “I did not verify the signature chain because the root was not available” tells your colleague exactly what to do next. Silence tells them nothing, and they may assume you checked.'),
+
+    H2('Set up the lab folder', 'setup'),
+    P('''All ten projects live under one folder, so they are easy to find and easy to delete. Each chapter has a **Project files** box: download its `.zip` and unzip it here.'''),
+    SH('mkdir -p ~/lab/itp && cd ~/lab/itp'),
+    SH('ls ~/Downloads/p0*.zip ~/Downloads/p10*.zip 2>/dev/null'),
+    SH('for z in ~/Downloads/p0*-*.zip ~/Downloads/p10-*.zip; do unzip -n "$z" -d ~/lab/itp; done'),
+    P('''Each zip unpacks into its own folder (`p01-usb`, `p02-pki`, …). Before you open anything in a project, record what you received:'''),
+    SH('cd ~/lab/itp/p01-usb && shasum -a 256 * .DS_Store > ../p01-received.sha256'),
+    P('''Later, `shasum -a 256 -c ../p01-received.sha256` tells you whether anything changed. The files are made by `tools/make_itp_samples.py` in the book’s repository, which writes identical bytes every time, so your hashes match the ones shown on each page.'''),
+    CALLOUT('tip', 'Keep a notes file open',
+            'Start each project with `date -u >> notes.md` and write one line per thing you do: the command, the time, what it showed. It feels slow for ten minutes and saves an hour when you write the report.'),
+
+    H2('The report', 'report'),
+    P('''Every project ends with this page. Copy it into the project folder as `report.md` at the start, fill in the question and scope, and grow it as you go.'''),
+    FILE('report.md', REPORT),
+    P('''The **Answer** is two or three sentences, written last. The **Findings** table is ordered by what to fix first, not by when you found it. **Evidence** is enough for someone else to repeat your work: the file hashes, the commands and their times.'''),
+
+    H2('How the tool is used here', 'tool'),
+    P('''iTERMiNAL is a macOS terminal with panels for bytes, HTTP, containers and remote machines built in. The projects use it because it puts each kind of evidence one shortcut away, but every step also gives the ordinary command (`xxd`, `file`, `openssl`, `tshark`, `otool`, `lsof`, `ssh`, `curl`) that does the same job. If you are on Linux, or prefer the command line, you lose speed, not the project.'''),
+    TABLE(['Panel', 'Open with', 'Used in'], [
+        ['#HEX (bytes of a file: Structure, Map, Files, Find, Inspector)', 'View → Toggle #HEX Panel, ⌥⌘Y', 'P01, P03, P04'],
+        ['Bytes (33 small tools: converters, ASN.1/DER, JWT, XOR, URL Anatomy)', '⌥⌘K', 'P02, P05'],
+        ['HTTP client (Request, Explore, Lookup; Connection tab; Extract)', '⌥⌘R', 'P02, P06, P09'],
+        ['Containers, Remote ports', 'the panel bar', 'P06, P07'],
+        ['SSH hosts, tunnels, VNC', 'Settings → Connections; the host list', 'P07'],
+        ['Local API, Automations', 'Settings → Security; Settings → Automations', 'P08'],
+        ['Environment, Analyze Log…', 'the shell menu; the Files panel', 'P10'],
+    ], title='Panels'),
+    CALLOUT('note', 'The labs on these pages are models',
+            'Each lab runs in this page, on the project’s own files, and follows the tool’s rules as they are written in its source. A model can be wrong where the program is right, so when you do a project, do it in the real tool (or with the real command) and use the lab to understand what you see.'),
+
+    CHECK('itp-intro-check', 'Before you start',
+          Q('You are given a laptop’s disk image to examine. What is the first thing you do with it?',
+            [('Open it and look for anything suspicious', False), ('Record its SHA-256 and work on a copy', True), ('Run an antivirus scan over it', False), ('Ask an AI assistant to summarise it', False)],
+            'Collect before you inspect. A hash of the original proves later that you did not change it, and working on a copy means a mistake costs you a copy, not the evidence.'),
+          Q('Which belongs in the report’s “could not check” section?',
+            [('Nothing: leave it out so the report looks complete', False), ('A finding you think is minor', False), ('“The server’s firewall rules: I had no access to the router”', True), ('Your guesses about who the attacker is', False)],
+            'It names an edge of the work and why. Minor findings still go in the table (at the bottom); guesses go nowhere unless they are marked as guesses.'),
+          Q('Why do the projects give the ordinary command beside each iTERMiNAL feature?',
+            [('Because the app might be removed', False), ('So the skill carries over to any machine and any tool', True), ('Because the commands are faster', False), ('Because the app cannot do every step', False)],
+            'The ideas are the point. A feature saves time; knowing what it does saves you when it is not there.')),
+
+    H2('Glossary and next steps', 'next'),
+    P('''Start with [P01: What is really on this USB stick?](#itp-magic). It needs nothing but the project files and teaches the habit every later project depends on: believe the bytes, not the name.'''),
+]
+
+terms = [
+    ('scope', 'the written limit of what you may examine or touch in a piece of work, agreed before you start'),
+    ('evidence', 'the files, captures, logs and notes a finding rests on, kept unchanged and identified by their hashes'),
+    ('chain of custody', 'the record of who had a piece of evidence, when, and what they did with it'),
+    ('triage', 'deciding quickly what needs attention first, before a full examination'),
+    ('finding', 'one fact you can show, what it means, and what should be done about it'),
+]
+
+CHAPTER = chapter('itp-intro', 'Field Projects: How They Work',
+                  'Ten real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report',
+                  'defend', 30,
+                  ['Say what each of the ten Field Projects asks and what it needs',
+                   'Follow the five-step loop and say which mistake each step prevents',
+                   'Set up the lab folder, record the hashes of what you received, and keep notes as you work',
+                   'Write a one-page report with findings in order, what was fine and what you could not check'],
+                  blocks, terms, level='core', part='proj', file='43p-4-itp-00-intro.gm', section=SECTION)
