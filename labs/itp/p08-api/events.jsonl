@@ -1,0 +1,17 @@
+{"event": "workspace.created", "data": {"workspace": "lab"}, "received": 1773480000.0}
+{"event": "tab.created", "data": {"tab": "T1", "workspace": "lab"}, "received": 1773480000.4}
+{"event": "session.started", "data": {"session": "S1", "tab": "T1", "title": "zsh"}, "received": 1773480000.6}
+{"event": "pane.split", "data": {"tab": "T1", "kind": "browser", "pane": "B1"}, "received": 1773480000.9}
+{"event": "browser.tab.created", "data": {"pane": "B1"}, "received": 1773480001.0}
+{"event": "session.directory", "data": {"session": "S1", "directory": "~/lab/dashboard"}, "received": 1773480002.2}
+{"event": "session.command.finished", "data": {"session": "S1", "command": "make test", "exitStatus": 2, "seconds": 6.4}, "received": 1773480003.0}
+{"event": "automation.fired", "data": {"rule": "Failed make", "action": "notify", "session": "S1"}, "received": 1773480003.0}
+{"event": "session.command.finished", "data": {"session": "S1", "command": "make test", "exitStatus": 0, "seconds": 5.9}, "received": 1773480006.1}
+{"event": "browser.navigated", "data": {"pane": "B1", "url": "http://localhost:8000/"}, "received": 1773480006.7}
+{"event": "browser.navigated", "data": {"pane": "B1", "url": "http://localhost:8000/?q=hex"}, "received": 1773480007.6}
+{"event": "http.sent", "data": {"method": "GET", "url": "http://localhost:8000/api/health", "status": 200, "milliseconds": 12}, "received": 1773480009.1}
+{"event": "tool.started", "data": {"tool": "btop"}, "received": 1773480011.1}
+{"event": "tool.stopped", "data": {"tool": "btop"}, "received": 1773480015.3}
+{"event": "session.attention", "data": {"session": "S1", "reason": "bell"}, "received": 1773480016.0}
+{"event": "session.exited", "data": {"session": "S1", "exitStatus": 0}, "received": 1773480017.3}
+{"event": "tab.closed", "data": {"tab": "T1"}, "received": 1773480017.5}

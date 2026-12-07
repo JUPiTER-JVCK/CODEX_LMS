@@ -1,0 +1,47 @@
+Return-Path: <bounce-7731@mailer.evil.test>
+Received: from mailer.evil.test (mailer.evil.test [203.0.113.45])
+	by mx.example.com with ESMTPS id 4f2a9c; Fri, 13 Mar 2026 22:14:51 +0000
+Authentication-Results: mx.example.com;
+	spf=fail (mx.example.com: 203.0.113.45 is not allowed to send for example-payroll.test) smtp.mailfrom=example-payroll.test;
+	dkim=none; dmarc=fail header.from=example-payroll.test
+From: "Example Payroll" <billing@example-payroll.test>
+Reply-To: <payments@xn--pyroll-example-vtl.test>
+To: finance@example.com
+Subject: =?UTF-8?B?T3ZlcmR1ZSBpbnZvaWNlIDIwMjYtMDQxMiDigJMgYWN0aW9uIG5lZWRlZA==?=
+Date: Fri, 13 Mar 2026 22:14:49 +0000
+Message-ID: <0412.1773439689@mailer.evil.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="lab-boundary-0412"
+
+This is a made-up message for the CODEX_LMS book. Every name, address and token in it is fake.
+
+--lab-boundary-0412
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Your invoice 2026-0412 is overdue. Sign in to review it before payroll closes:
+https://accounts.example.com@login.xn--pyroll-example-vtl.test/verify?session=3DeyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmaW5hbmNlQGV4YW1wbGUuY29tIiwic2lkIjoiYzBmZmVlLTA0MTIiLCJyb2xlIjoidmlld2VyIiwiaWF0IjoxNzczNDM5ODA1LCJleHAiOjE3NzM1MjYyMDV9.uOpLLhdl-a55m0YDKY8A1EQWi1iV6LWf8e0zo-XXgV0
+
+Example Payroll, Accounts
+
+--lab-boundary-0412
+Content-Type: text/html; name="invoice-2026-0412.html"
+Content-Disposition: attachment; filename="invoice-2026-0412.html"
+Content-Transfer-Encoding: base64
+
+PCFkb2N0eXBlIGh0bWw+CjxodG1sPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+
+SW52b2ljZSAyMDI2LTA0MTI8L3RpdGxlPjwvaGVhZD4KPGJvZHk+CjxwPkxvYWRpbmcgeW91ciBz
+ZWN1cmUgaW52b2ljZSZoZWxsaXA7PC9wPgo8c2NyaXB0PgovKiBsYWIgc2FtcGxlOiB0aGUgc2Ny
+aXB0IGJlbG93IGlzIGluZXJ0IHRleHQgaW4gYSBib29rLiBJdCBkZWNvZGVzIG5vdGhpbmcgYW5k
+IHNlbmRzIG5vdGhpbmcuICovCnZhciBkID0gIkg0c0lBTndwdFdrQy8xV1BTMDdFTUJCRVlZR1FX
+SEFBTmdoWTRGaERROGFmeE9xWjZTdmtDQkZzSEJzeEVqakU2dFBqSklqUHJsMzF1cXQ4MDNHdUZl
+U2VzOFYyS2lQSEZQaTl3UVB4bytTZEVReGI0dGFZK2lOL0Z0cGhJMUh0OWJ5aTlHWUtiOUd2aGlB
+RU9zeTZELzUxQ3NNVWgwdnYreGo2Y0R4WkdXTXR1U1Z1Q3lDcmZoeS9wVVFiWlJOUUJhTmMwQjFh
+MjZLci83THg1VGtkWTRvaEpEK01idUZhZ1hvSnZiNHR6U3p4QmQ2SmNuTXhueDdncktMUzdPZUg2
+K3UzTmFEWUUxVEZQdTI0cENxTjJ0RVZyY2VTTTgyTWNVYjVUK3Y0dkx2L0FxdnRFUUU5QVFBQSI7
+CnZhciBrID0gMHg1YTsKLy8gYSByZWFsIGtpdCB3b3VsZCBiYXNlNjQtZGVjb2RlIGQsIGd1bnpp
+cCBpdCwgWE9SIGVhY2ggYnl0ZSB3aXRoIGsgYW5kIHJlYWQgdGhlIEpTT04KPC9zY3JpcHQ+Cjwv
+Ym9keT48L2h0bWw+Cg==
+--lab-boundary-0412--

@@ -1,0 +1,16 @@
+# compose.yaml with two ports published the risky way and one the safe way (lab only).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: lab-only-not-secret
+    ports:
+      - "5432:5432"          # all interfaces: anyone who can reach this machine can reach the database
+  web:
+    image: nginx:1.27
+    ports:
+      - "8080:80"            # all interfaces too
+  admin:
+    image: nginx:1.27
+    ports:
+      - "127.0.0.1:8081:80"  # only this machine

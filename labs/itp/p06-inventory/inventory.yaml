@@ -1,0 +1,25 @@
+# inventory.yaml: what runs where, and where it should listen. Every host here is made up (lab names, 10.78/16).
+hosts:
+  - name: studio-mac
+    kind: mac
+    address: 10.78.0.23
+    services:
+      - {port: 22, name: ssh, process: sshd, bind: "*", should: "LAN only, key login"}
+      - {port: 5000, name: airplay, process: ControlCenter, bind: "*", should: "LAN only"}
+      - {port: 8000, name: dev-server, process: python3, bind: "*", should: "127.0.0.1"}
+  - name: pve-1
+    kind: proxmox
+    address: 10.78.0.5
+    services:
+      - {port: 8006, name: proxmox-web, process: pveproxy, bind: "*", should: "LAN only"}
+      - {port: 22, name: ssh, process: sshd, bind: "*", should: "LAN only, key login"}
+    guests:
+      - {name: nas, kind: lxc, address: 10.78.0.30}
+      - {name: media, kind: qemu, address: 10.78.0.31}
+      - {name: build, kind: qemu, address: 10.78.0.32}
+  - name: nas
+    kind: lxc
+    address: 10.78.0.30
+    services:
+      - {port: 445, name: smb, process: smbd, bind: "*", should: "LAN only"}
+      - {port: 5432, name: postgres, process: postgres, bind: "*", should: "127.0.0.1"}

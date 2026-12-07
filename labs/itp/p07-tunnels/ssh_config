@@ -1,0 +1,23 @@
+# ~/.ssh/config for the book's itp-lab (docker/itp-lab). Lab keys only; nothing here reaches the internet.
+Host itp-bastion
+    HostName 127.0.0.1
+    Port 2222
+    User lab
+    IdentityFile ~/lab/itp/keys/itp_lab_ed25519
+    IdentitiesOnly yes
+    ForwardAgent no
+
+Host itp-web
+    HostName 10.79.0.20
+    User lab
+    IdentityFile ~/lab/itp/keys/itp_lab_ed25519
+    IdentitiesOnly yes
+    ProxyJump itp-bastion
+    LocalForward 8088 127.0.0.1:80
+
+Host itp-vnc
+    HostName 10.79.0.21
+    User lab
+    IdentityFile ~/lab/itp/keys/itp_lab_ed25519
+    IdentitiesOnly yes
+    ProxyJump itp-bastion
