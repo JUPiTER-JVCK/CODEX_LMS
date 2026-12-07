@@ -378,7 +378,7 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 
 | Path | What it is |
 |---|---|
-| `data/book.json` | the 43 older chapters (most of Welcome to Node.js, the two capstones, Where to Go From Here, the Cheat Sheets and Fixes) as parsed JSON, plus the practice terminal's lab files and missions |
+| `data/book.json` | the 43 older chapters (Welcome and Setting Up, the Foundations and shell chapters except File Formats, the eight older Networking chapters, the Python chapters, How the Web Works through the DOM, XML and Friends, Node.js, the two capstones, Where to Go From Here, the Cheat Sheets and Fixes) as parsed JSON, plus the practice terminal's lab files and missions |
 | `chapters/ch_*.py` | the 51 chapters that are not in `data/book.json`, written with the helpers in `chapters/lib.py`: Web APIs, Server Basics, Cloud, Wireshark, Defending and the Cisco IOS sheet (`ch_2_apis.py`, `ch_1_servers.py`, `ch_4_cloud.py`, `ch_5_wireshark.py`, `ch_6_defend.py`, `ch_7_cisco.py`), plus the families named in the rows below (`ch_code_*`, `ch_sec_*`, `ch_hack_*`, `ch_wl_*`, VPN, Nmap, cookies, HTTP client, the Wireshark Cheat Sheet) |
 | `chapters/ch_code_*.py`, `chapters/codetrace.py` | the ten Learn to Code chapters (`11.01-code-hello.gm` to `11.10-code-capstone.gm`) and the recorder that traces their Python at build time |
 | `src/ws-code-a-core.js`, `ws-code-b-step.js`, `ws-code-c-try.js`, `ws-code-d-grid.js`, `src/code.add.css` | the Learn to Code widgets (shared language switch and value drawing, `codestep`, `codetry`, `bitgrid`) and their styles |
