@@ -1,4 +1,5 @@
 from lib import *
+import corkami
 
 blocks = [
     P('''The networking part showed you how to capture packets and read them. This chapter turns that into a security skill:
@@ -57,6 +58,17 @@ blocks = [
     CALLOUT('try', 'Open the same capture in real Wireshark', '''Press **Download .pcap** in the lab, then open the file with `open -a Wireshark ~/Downloads/lab-login.pcap`. If the download is
     blocked, press **Copy as base64** and run `pbpaste | base64 -d > ~/lab/lab-login.pcap` in Terminal. Every filter in this chapter gives the
     same packets in both places: the lab's filter engine is checked against real `tshark` on these files.'''),
+    H3('What is inside a .pcap file', 'pcap-format'),
+    P('''The file you download is itself a simple format ([File Formats](#formats) shows dozens more). A classic **pcap** file is a 24-byte global header, then one record per packet: a 16-byte header with the capture time (seconds and microseconds), the number of bytes saved and the packet's original length, followed by the raw bytes exactly as they crossed the wire.
+    The global header's magic number (`D4 C3 B2 A1` read on disk) tells the reader the byte order of every field after it, and its **link type** (1 = Ethernet) says how to decode each packet's first byte. Here is the smallest useful one, 98 bytes holding one TCP packet:'''),
+    WIDGET('fmtanat', samples=corkami.samples('pcap'), title='One packet, byte by byte', sub='A complete pcap file with a single Ethernet, IPv4 and TCP packet whose payload is the four letters PCAP (from corkami\'s collection of minimal files). Click a byte to see which header it belongs to.'),
+    TABLE(['', 'pcap (libpcap, 1980s)', 'pcapng (Wireshark\'s default since 1.8)'], [
+        ['Signature', '`D4 C3 B2 A1` (or `A1 B2 C3 D4` big-endian; `4D 3C B2 A1` for nanosecond times)', '`0A 0D 0D 0A`, a section header block'],
+        ['Structure', 'one global header, then packet records', 'typed blocks (TLV): interfaces, packets, name resolution, comments'],
+        ['Per-packet extras', 'none', 'interface id, comments, flags, drop counts'],
+        ['Several interfaces in one file', 'no', 'yes'],
+        ['Read with', 'everything: `tcpdump`, Wireshark, Python `dpkt` and `scapy`', 'Wireshark, `tshark`, newer libpcap; `editcap -F pcap` converts'],
+    ], 'The two capture file formats'),
 
     H2('Display filters in depth', 'filters'),
     P('''A display filter is a boolean expression evaluated against every dissected packet. Packets for which it is true stay in the

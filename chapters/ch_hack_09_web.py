@@ -271,6 +271,97 @@ blocks = [
         '''),
     P('''That loop is a one-line, read-only version of the IDOR check: sequential IDs that all answer `200` on a **product** catalogue are expected (it is meant to be public); the same loop against `/rest/user/<id>` or an order endpoint, returning other people\'s data without you having logged in
     as them, is the finding.'''),
+    H2('File uploads: when one file is two things', 'uploads'),
+    P('''An upload form is a parser decision made on the attacker's bytes. The server usually checks *something*: the extension, the `Content-Type` the browser sent (written by the client, so worthless), or the first bytes. Then another program, an image library, a browser, a PDF viewer, an unzip step, the web server deciding whether to *execute* the file, reads the same bytes and may decide differently.
+    [File Formats](#formats) showed why that is so easy: readers start in different places and skip what they do not understand, so one file can be a valid PNG **and** a PDF **and** a ZIP. Each row below is a real class of finding:'''),
+    TABLE(['What the check looked at', 'What got through', 'What it turned into'], [
+        ['the extension `.jpg`', '`shell.php.jpg`, or `shell.php` with `Content-Type: image/jpeg`', 'a script the web server runs, when its handler matches on any `.php` in the name'],
+        ['the first bytes (`GIF89a`)', '`GIF89a<?php system($_GET[c]); ?>`: a valid-looking GIF header followed by code', 'code execution if the file is ever included or executed as PHP'],
+        ['"is it a valid image?"', 'a real PNG with a ZIP or an HTML page appended after `IEND`', 'an archive a later step unpacks, or a page a browser renders if served as `text/html`'],
+        ['an image that is also JavaScript', 'a polyglot that parses as both', 'a script loaded from your own origin, bypassing a Content-Security-Policy that trusts it'],
+        ['nothing in the archive', 'a ZIP entry named `../../app/config.py` ("zip slip")', 'files written outside the upload folder when it is extracted'],
+    ], 'Upload checks and how they were bypassed'),
+    ASCII('''
+      upload ─▶ ⟪y:check⟫ (name? type? first bytes?) ─▶ store ─▶ ⟪r:another reader⟫ (browser, interpreter, unzip, viewer)
+                  │                                             │
+                  └─ ⟪d:decides "image"⟫                            └─ ⟪d:decides "script", "archive", "page"⟫
+      ⟪g:the fix: one decision from the bytes, re-encode, store outside the web root, serve with an explicit type and nosniff⟫
+    '''),
+    CALLOUT('tip', 'What a sound upload handler does',
+            '''Allow-list a few types; decide the type **from the bytes** with one library; **re-encode** images (decode and write a fresh file, so anything the decoder skipped is gone); give the file a new random name with an extension you choose; store it outside the web root or on a separate domain that runs nothing; serve it with an explicit `Content-Type`, `X-Content-Type-Options: nosniff` and, for anything not meant to display inline, `Content-Disposition: attachment`; and extract archives only after checking every entry's path.'''),
+    EX('hack-web-ex-upload', 'Flag an upload that is more than it claims', 'py',
+       '''Write `review_upload(name, data)` for an avatar upload that only accepts PNG. Return a list of reasons to reject (an empty list means accept): `"extension"` unless the name ends in `.png` (any case) and has no other dot-separated part such as `.php`; `"signature"` unless the data starts with the PNG signature; `"trailing data"` if there are bytes after the end of the `IEND` chunk;
+       `"zip"` if a ZIP end record (`PK\\x05\\x06`) appears anywhere; `"code"` if `<?php` or `<script` appears anywhere (any case). Print the result for each sample.''',
+       '''
+       import struct, zlib
+
+       def chunk(t, body):
+           return struct.pack(">I", len(body)) + t + body + struct.pack(">I", zlib.crc32(t + body))
+
+       PNG = (b"\\x89PNG\\r\\n\\x1a\\n" + chunk(b"IHDR", bytes.fromhex("0000000d000000070100000000"))
+              + chunk(b"IDAT", bytes.fromhex("78da63f8ff8361e60986553b1866ad60d805442780220071040ad8")) + chunk(b"IEND", b""))
+       SAMPLES = [
+           ("avatar.png", PNG),
+           ("avatar.php.png", PNG),
+           ("avatar.png", b"GIF89a<?php system($_GET['c']); ?>"),
+           ("avatar.PNG", PNG + b"PK\\x05\\x06" + bytes(18)),
+           ("avatar.png", PNG + b"<SCRIPT>alert(1)</SCRIPT>"),
+       ]
+
+       def review_upload(name, data):
+           reasons = []
+           parts = name.lower().split(".")
+           if len(parts) != 2 or parts[1] != "png":
+               reasons.append("extension")
+           if not data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+               reasons.append("signature")
+           else:
+               end = data.find(b"IEND")
+               if end >= 0 and len(data) > end + 8:            # 4 bytes of type, 4 of CRC
+                   reasons.append("trailing data")
+           if b"PK\\x05\\x06" in data:
+               reasons.append("zip")
+           low = data.lower()
+           if b"<?php" in low or b"<script" in low:
+               reasons.append("code")
+           return reasons
+
+       for name, data in SAMPLES:
+           print(name, review_upload(name, data))
+       ''',
+       hints=['`name.lower().split(".")` gives the parts; a clean name has exactly two.', 'The `IEND` chunk is its type (4 bytes) followed by its CRC (4 bytes); anything after that is trailing data.', 'Lower-case the data once with `data.lower()` before looking for `<?php` and `<script`.'],
+       why='''This is a *review*, not a fix: a determined polyglot can hide code inside a chunk where these checks will not see it. It is useful as a tripwire and for triage, but the defence is still re-encoding the image, so that whatever this function missed is discarded rather than stored.''',
+       starter='''
+       import struct, zlib
+
+       def chunk(t, body):
+           return struct.pack(">I", len(body)) + t + body + struct.pack(">I", zlib.crc32(t + body))
+
+       PNG = (b"\\x89PNG\\r\\n\\x1a\\n" + chunk(b"IHDR", bytes.fromhex("0000000d000000070100000000"))
+              + chunk(b"IDAT", bytes.fromhex("78da63f8ff8361e60986553b1866ad60d805442780220071040ad8")) + chunk(b"IEND", b""))
+       SAMPLES = [
+           ("avatar.png", PNG),
+           ("avatar.php.png", PNG),
+           ("avatar.png", b"GIF89a<?php system($_GET['c']); ?>"),
+           ("avatar.PNG", PNG + b"PK\\x05\\x06" + bytes(18)),
+           ("avatar.png", PNG + b"<SCRIPT>alert(1)</SCRIPT>"),
+       ]
+
+       def review_upload(name, data):
+           return []
+
+       for name, data in SAMPLES:
+           print(name, review_upload(name, data))
+       ''',
+       check='''
+       assert review_upload("avatar.png", PNG) == [], "A clean PNG should be accepted"
+       assert review_upload("a.php.png", PNG) == ["extension"], "A second extension must be rejected"
+       assert review_upload("a.png", b"GIF89a<?php x ?>") == ["signature", "code"]
+       assert review_upload("A.PNG", PNG + b"PK\\x05\\x06" + bytes(18)) == ["trailing data", "zip"]
+       assert review_upload("a.png", PNG + b"<SCRIPT>") == ["trailing data", "code"], "Search for code without regard to case"
+       assert review_upload("png", PNG) == ["extension"], "A name with no extension is rejected"
+       '''),
+
     EX('hack-web-ex-headers', 'Read your own lab\'s security headers', 'terminal',
        '''Against the Juice Shop container from [chapter 1](#hack-rules) (or any site you own), print the response headers for the home page, and then just the lines containing `content-security-policy`, `x-frame-options` or `strict-transport-security`, case-insensitively.''',
        '''curl -sI http://127.0.0.1:3000/ | tee /tmp/headers.txt

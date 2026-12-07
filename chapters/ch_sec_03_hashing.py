@@ -87,13 +87,14 @@ blocks = [
     H3('Broken hashes in practice', 'broken'),
     P('''A "broken" hash is one where collisions can be found faster than the birthday bound. That does not mean every use breaks at once, but it does mean an attacker can make two files with the same digest, and that is enough to forge a signature on one of them:'''),
     TABLE(['Hash', 'What happened', 'Impact'], [
-        ['**MD5** (128-bit)', 'collisions found in 2004; chosen-prefix collisions by 2007 take minutes', 'a rogue CA certificate was forged from an MD5-signed one (2008); the Flame malware (2012) forged a Microsoft code-signing certificate this way'],
+        ['**MD5** (128-bit)', 'collisions found in 2004 and now take seconds; chosen-prefix collisions since 2007', 'a rogue CA certificate was forged from an MD5-signed one (2008); the Flame malware (2012) forged a Microsoft code-signing certificate this way'],
         ['**SHA-1** (160-bit)', 'first practical collision, **SHAttered**, 2017 (about 2⁶³ work); chosen-prefix collision in 2020', 'browsers and CAs retired it; Git is moving to SHA-256; do not use it for new signatures'],
         ['**SHA-256 / SHA-512** (SHA-2)', 'no attack better than brute force on the full function', 'the default today'],
         ['**SHA-3, BLAKE2, BLAKE3**', 'no known weaknesses; different internal designs from SHA-2', 'good alternatives; BLAKE2 and BLAKE3 are very fast in software'],
     ], 'Hash history'),
     CALLOUT('gotcha', 'Do not use MD5 or SHA-1 where an attacker can choose the input', '''Using MD5 to detect accidental corruption is fine. Using it to prove that a *file an attacker may have crafted* is the one you reviewed is not: someone who can choose both documents can arrange a collision. The same warning applies to SHA-1 in new signatures, certificates and Git
     trust decisions.'''),
+    CALLOUT('note', 'See a collision byte by byte', '''[Hash Collisions](#crypto-collisions) makes this concrete: you verify Wang's 2004 MD5 collision, watch the internal state of two inputs converge block by block, and switch between two real PNGs (and two PDFs) that show different pictures with the same MD5, built from a single changed length byte.'''),
     H3('Inside a hash, and the length-extension trap', 'construction'),
     P('''SHA-1 and SHA-2 use the **Merkle–Damgård** construction: pad the message, cut it into blocks, and feed them one at a time into a compression function that updates a fixed-size internal **state**. The digest *is* the final state. SHA-3 instead uses a **sponge**: it absorbs the message into a larger state and squeezes the digest out, and the state is never fully exposed.'''),
     ASCII('''
@@ -477,7 +478,7 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now state the three properties of a cryptographic hash and size a digest with the birthday bound; say why MD5 and SHA-1 are retired and what a length-extension attack is; verify downloads and manifests with SHA-256; store passwords with a salted, memory-hard hash; and build and verify an HMAC, compare tags in constant time and add replay protection to a signed webhook."),
-    P("Next: [Symmetric Encryption](#crypto-symmetric) adds what a hash cannot do, keeping data secret under a shared key: DES to AES to ChaCha20, the modes of operation, and why the default today is authenticated encryption, a cipher and a MAC used together. The same HMAC you built here verified signed webhooks in [Web APIs](#apis)."),
+    P("Next: [Hash Collisions](#crypto-collisions) shows exactly how MD5 and SHA-1 were broken, and how a collision becomes two files with one digest. After it, [Symmetric Encryption](#crypto-symmetric) adds what a hash cannot do, keeping data secret under a shared key: DES to AES to ChaCha20, the modes of operation, and why the default today is authenticated encryption, a cipher and a MAC used together. The same HMAC you built here verified signed webhooks in [Web APIs](#apis)."),
 ]
 
 terms = [

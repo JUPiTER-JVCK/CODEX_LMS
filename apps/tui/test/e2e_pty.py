@@ -9,6 +9,8 @@ import fcntl, json, os, pty, select, signal, struct, subprocess, sys, tempfile, 
 import pyte
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..'))
+# Chapter numbers shift when chapters are added, so look them up rather than hard-code them.
+NUM = {c['id']: c['num'] for c in json.load(open(os.path.join(ROOT, 'dist/toc.json')))['chapters']}
 BUNDLE = sys.argv[1] if len(sys.argv) > 1 and __name__ == '__main__' else None
 
 class Term:
@@ -96,12 +98,12 @@ def main():
         pos = t.find('How Computers Work')
         check(pos is not None and pos[0] < 32, 'a later chapter is listed in the sidebar')
         if pos: t.click(pos[0] + 2, pos[1])
-        check(t.wait('CHAPTER 02'), 'clicking it with the mouse opens it')
+        check(t.wait('CHAPTER %02d' % NUM['computers']), 'clicking it with the mouse opens it')
 
         t.send('/'); t.send('addressing', 0.5)
         check('Search' in t.text() and 'result' in t.text(), 'search opens and filters')
         t.send('\r', 0.6)
-        check(t.wait('CHAPTER 04'), 'enter opens the first match (the Addressing chapter)')
+        check(t.wait('CHAPTER %02d' % NUM['addressing']), 'enter opens the first match (the Addressing chapter)')
 
         check(t.screen.buffer[10][60].bg != 'default', 'text cells carry the theme background, not the terminal default')
         before = t.screen.buffer[10][60].bg

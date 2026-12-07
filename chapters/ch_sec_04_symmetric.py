@@ -1,4 +1,5 @@
 from lib import *
+import corkami
 
 # Security part, section "Encryption", chapter 1 of 2. Symmetric encryption: block and stream ciphers, AES, modes of operation, AEAD.
 # The AES-GCM section (nonce-reuse demo, the `age` tip) and the encryption checkpoint (same id) moved here from the old single crypto chapter.
@@ -380,6 +381,20 @@ blocks = [
         except Exception as e:
             print("  header changed ->", type(e).__name__)
     '''),
+
+    H3('One ciphertext, two keys: key commitment', 'commitment'),
+    P('''An AEAD tag proves that the message was not changed **under the key you used**. It does not prove that the key you used is the *only* key that works. AES-GCM's tag is a polynomial evaluated at a point derived from the key (GHASH), and for anyone who knows *two* keys, making one ciphertext whose tag verifies under both is a matter of solving
+    one linear equation. AES-GCM and ChaCha20-Poly1305 are **not key-committing**. Here is a real example from corkami's [`pocs/aes-gcm`](https://github.com/corkami/pocs/tree/master/aes-gcm), by Ange Albertini and colleagues: one fixed ciphertext and tag.'''),
+    WIDGET('gcmtwokeys', **corkami.gcm()),
+    P('''Both decryptions pass the tag check, and both plaintexts are valid ZIP archives, because a ZIP is read from its end ([File Formats](#formats)): one says `Good`, the other `Evil`, and each hides the other's bytes in a part its reader skips. The same trick works with PNG, PDF and other formats that skip what they do not understand.'''),
+    TABLE(['Where it matters', 'The attack'], [
+        ['**Abuse reporting in encrypted messengers**', 'an attachment shows one image to the recipient and a different one to the moderator who checks a report ("invisible salamanders", 2018)'],
+        ['**Encrypting to several recipients** with different keys', 'each recipient decrypts a different, valid message from the same ciphertext'],
+        ['**Password-based decryption** (partitioning oracles, 2021)', 'one ciphertext that is valid under thousands of candidate keys lets a server that says "decryption failed" or not test many passwords per request'],
+        ['**Key rotation and backups**', 'a file "verified" under the old key and the new key may be two different files'],
+    ], 'When a non-committing AEAD is a problem'),
+    P('''The fix is to **commit to the key**: derive the encryption key and a separate commitment value from the master key with a KDF, store the commitment with the ciphertext and check it before decrypting, or use a scheme designed to be committing. If one ciphertext must mean one message for everyone who can decrypt it, ask whether your AEAD commits; the default ones do not.
+    [Hash Collisions](#crypto-collisions) is the same lesson about hashes: a check that two parties agree is only as strong as the uniqueness behind it.'''),
 
     H2('Where symmetric keys come from', 'keys'),
     P('''An AES key is just random bytes, and the strength of everything above rests on how it was made and kept. There are three honest sources:'''),

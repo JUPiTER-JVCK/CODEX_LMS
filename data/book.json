@@ -419,8 +419,8 @@
       ],
       [
        "Foundations",
-       "[How computers work](#computers), [How networks work](#networks), [Addressing and subnets](#addressing), [Thinking like a programmer](#thinking)",
-       "Convert between binary, hex and decimal, name every layer a packet passes through, compute a subnet by hand, trace a program on paper and use git"
+       "[How computers work](#computers), [File formats](#formats), [How networks work](#networks), [Addressing and subnets](#addressing), [Thinking like a programmer](#thinking)",
+       "Convert between binary, hex and decimal, identify a file from its bytes and take one apart, name every layer a packet passes through, compute a subnet by hand, trace a program on paper and use git"
       ],
       [
        "The shell (zsh)",
@@ -454,8 +454,8 @@
       ],
       [
        "Security",
-       "Cryptography: [foundations](#crypto), [classical ciphers](#crypto-classical), [hashing and MACs](#crypto-hashing). Encryption: [symmetric](#crypto-symmetric), [asymmetric](#crypto-asymmetric). Trust and PKI: [signatures](#crypto-signatures), [certificates and PKI](#crypto-pki). Blockchain: [blockchain](#blockchain). Network security: [fundamentals](#netsec), [TLS](#tls), [IPsec](#ipsec)",
-       "Tell plaintext, ciphertext and clear text apart, size keys and measure entropy, break classical and XOR ciphers, use hashes, AES-GCM, RSA, elliptic curves and signatures correctly, build a certificate authority and read a certificate chain, build a hash chain, a Merkle tree and a miner, read a TLS 1.3 handshake and an IPsec tunnel, and write firewall rules"
+       "Cryptography: [foundations](#crypto), [classical ciphers](#crypto-classical), [hashing and MACs](#crypto-hashing), [hash collisions](#crypto-collisions). Encryption: [symmetric](#crypto-symmetric), [asymmetric](#crypto-asymmetric). Trust and PKI: [signatures](#crypto-signatures), [certificates and PKI](#crypto-pki). Blockchain: [blockchain](#blockchain). Network security: [fundamentals](#netsec), [TLS](#tls), [IPsec](#ipsec)",
+       "Tell plaintext, ciphertext and clear text apart, size keys and measure entropy, break classical and XOR ciphers, explain how an MD5 collision makes two files with one digest, use hashes, AES-GCM, RSA, elliptic curves and signatures correctly, build a certificate authority and read a certificate chain, build a hash chain, a Merkle tree and a miner, read a TLS 1.3 handshake and an IPsec tunnel, and write firewall rules"
       ],
       [
        "Ethical Hacking",
@@ -3707,6 +3707,19 @@
      "line": 182
     },
     {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Before UTF-8: one byte, many characters",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "ASCII stops at 127, and for decades every system filled the other 128 values of a byte differently: `0xE9` is `é` on Windows, `Θ` on an IBM PC and `È` on a classic Mac, and IBM mainframes use EBCDIC, where even `A` is a different byte. [File Formats](#formats) has a table of six character sets to click through, and shows where mojibake such as `cafÃ©` comes from.",
+       "line": 1
+      }
+     ],
+     "line": 182
+    },
+    {
      "t": "h",
      "level": 2,
      "text": "Signed numbers, byte order and bit operations",
@@ -4480,6 +4493,19 @@
       {
        "t": "p",
        "text": "Run `printf 'Hello, world!\\n' | xxd`, then `head -c 64 ~/lab/access.log | xxd`, then `head -c 32 /bin/ls | xxd`. The first two are text, so the ASCII column is readable. The third is a program: the first four bytes are a magic number that tells the kernel what format the file is in.",
+       "line": 1
+      }
+     ],
+     "line": 478
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "What the bytes mean",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "`file` guessed each type from a few bytes at the start, the **signature**. [File Formats](#formats) is the next step: the signatures of common formats, the chunks most binary files are built from, a dozen real files to click through byte by byte, and a single file that is a PNG, a PDF and a ZIP at once.",
        "line": 1
       }
      ],

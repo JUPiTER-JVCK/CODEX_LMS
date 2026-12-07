@@ -54,6 +54,7 @@
     return H.map(function (x) { return ('0000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
   }
   var sha = function (s) { return sha256b(enc.encode(s)); };
+  window.__cxHash = { sha256b: sha256b };   // also used by the Hash Collisions labs (src/ws-9-fmt-b.js)
   function unhex(s) { var o = new Uint8Array(s.length / 2), i; for (i = 0; i < o.length; i++) o[i] = parseInt(s.substr(i * 2, 2), 16); return o; }
   function hpair(x, y) { var a = unhex(x), b = unhex(y), o = new Uint8Array(a.length + b.length); o.set(a); o.set(b, a.length); return sha256b(o); }   // hash the two raw 32-byte digests joined
 
