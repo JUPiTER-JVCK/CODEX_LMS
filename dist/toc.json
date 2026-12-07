@@ -12366,8 +12366,63 @@
    ]
   },
   {
-   "id": "capstone",
+   "id": "itp-triage",
    "num": 97,
+   "title": "P10: Something Is Wrong on This Machine",
+   "sub": "Work a two-part incident from start to finish: a password spray that succeeded, read from a synthetic sshd log, and a PATH hijack rebuilt safely in your own lab account; preserve, scope, contain, recover and report",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "order",
+     "text": "The order of work",
+     "level": 2
+    },
+    {
+     "id": "log",
+     "text": "Read the login log",
+     "level": 2
+    },
+    {
+     "id": "path",
+     "text": "Which sudo will run?",
+     "level": 2
+    },
+    {
+     "id": "assistant",
+     "text": "Asking for help without leaking",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-triage-pr#0",
+    "itp-triage-pr#1",
+    "itp-triage-pr#2",
+    "itp-triage-pr#3",
+    "itp-triage-pr#4",
+    "itp-triage-pr#5",
+    "itp-triage-pr#6",
+    "itp-triage-ex1",
+    "itp-triage-ex2",
+    "itp-triage-check"
+   ]
+  },
+  {
+   "id": "capstone",
+   "num": 98,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -12458,7 +12513,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 98,
+   "num": 99,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -12535,7 +12590,7 @@
   },
   {
    "id": "next",
-   "num": 99,
+   "num": 100,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -12621,7 +12676,7 @@
   },
   {
    "id": "cheats",
-   "num": 100,
+   "num": 101,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -12729,7 +12784,7 @@
   },
   {
    "id": "cisco",
-   "num": 101,
+   "num": 102,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -13249,7 +13304,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 102,
+   "num": 103,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -13326,7 +13381,7 @@
   },
   {
    "id": "fixes",
-   "num": 103,
+   "num": 104,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",

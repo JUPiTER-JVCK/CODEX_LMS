@@ -518,14 +518,14 @@
  "p10-incident": [
   {
    "name": "setup-incident.sh",
-   "size": 1074,
-   "sha256": "befe40241651249a4ae8e1ae967c11bc9deb3a6102bd0025abfdc7385dcb8338",
+   "size": 1284,
+   "sha256": "ec5aaa464fc47ea9389985bb9c8998820c4a287c6f54ab543be460a632c9b71a",
    "what": "makes a world-writable folder first on PATH with an inert \"sudo\" shim, in your own lab account"
   },
   {
    "name": "teardown.sh",
-   "size": 329,
-   "sha256": "712c2e698f6448f7e62051fba33ab94f7895b14e926550b5952336e00a799da4",
+   "size": 406,
+   "sha256": "fd927edc786eb29442c2ba7d690524c9b2fb8d9c6321ce86676237fa6bc9a37c",
    "what": "removes everything setup-incident.sh made"
   },
   {

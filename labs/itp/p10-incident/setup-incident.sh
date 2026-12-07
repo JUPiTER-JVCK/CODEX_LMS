@@ -16,7 +16,10 @@ SHIM
 chmod 755 "$LAB/bin/sudo"
 cat > "$LAB/profile" <<PROFILE
 # source this in a NEW shell to play the victim:   . ~/lab/itp/profile
+# itp_restore puts this shell's PATH back exactly as it was.
+export ITP_OLD_PATH="\$PATH"
 export PATH="$LAB/bin:\$PATH"
+itp_restore() { export PATH="\$ITP_OLD_PATH"; unset ITP_OLD_PATH; hash -r; echo "PATH restored: \$(command -v sudo)"; }
 PROFILE
 echo "Lab ready. In a new shell run:  . $LAB/profile   then:  sudo -k true"
 echo "When you are done:  sh teardown.sh"

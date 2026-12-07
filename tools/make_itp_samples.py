@@ -1295,19 +1295,23 @@ SHIM
 chmod 755 "$LAB/bin/sudo"
 cat > "$LAB/profile" <<PROFILE
 # source this in a NEW shell to play the victim:   . ~/lab/itp/profile
+# itp_restore puts this shell's PATH back exactly as it was.
+export ITP_OLD_PATH="\$PATH"
 export PATH="$LAB/bin:\$PATH"
+itp_restore() { export PATH="\$ITP_OLD_PATH"; unset ITP_OLD_PATH; hash -r; echo "PATH restored: \$(command -v sudo)"; }
 PROFILE
 echo "Lab ready. In a new shell run:  . $LAB/profile   then:  sudo -k true"
 echo "When you are done:  sh teardown.sh"
 '''
 
 TEARDOWN = r'''#!/bin/sh
-# teardown.sh: removes everything setup-incident.sh made. Open a new shell afterwards so PATH is clean again.
+# teardown.sh: removes everything setup-incident.sh made. The profile's itp_restore puts a shell's PATH back.
 set -eu
 LAB="$HOME/lab/itp"
 rm -f "$LAB/bin/sudo" "$LAB/profile" "$LAB/shim-ran.txt"
 rmdir "$LAB/bin" 2>/dev/null || true
-echo "Removed the shim and the lab profile. Close any shell that sourced the profile."
+echo "Removed the shim and the lab profile."
+echo "In any shell that sourced the profile, run itp_restore (or close it). Check: command -v sudo  ->  /usr/bin/sudo"
 '''
 
 
