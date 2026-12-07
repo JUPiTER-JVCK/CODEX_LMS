@@ -105,6 +105,9 @@ blocks = [
     ], 'The shape of a report'),
     P('''Every finding entry earns its place by answering four questions a reader actually has: **what did you find**, **how do you know** (evidence, not assertion), **why does it matter to this specific organisation** (not a generic severity label alone), and **what exactly should change**. A fix
     that says "harden the server" is not a fix; "set `PasswordAuthentication no` in `/etc/ssh/sshd_config` on web01 and restart sshd" is.'''),
+    CALLOUT('tip', 'Hash your evidence when you collect it',
+            '''Record a **SHA-256** of every file you keep as evidence (captures, logs, screenshots, disk images) at the moment you collect it, in your notes and in the report's appendix: `shasum -a 256 evidence/* > evidence/SHA256SUMS`. Anyone can later run `shasum -a 256 -c SHA256SUMS` to show nothing changed. Do not rely on MD5 or SHA-1 alone, even though older forensic tools still print them:
+            two different files can share an MD5 or SHA-1 ([Hash Collisions](#crypto-collisions)), and one file can be several formats at once ([File Formats](#formats)), so a digest proves sameness only when the hash is still collision-resistant.'''),
     WIDGET('hkfinding'),
     EX('hack-blue-ex-report', 'Format and order a findings table', 'py',
        '''`FINDINGS` is a list of dicts with `title`, `severity` (one of `"Critical"`, `"High"`, `"Medium"`, `"Low"`), `evidence` and `fix`. Write `format_finding(f)`, returning a single string in the exact form

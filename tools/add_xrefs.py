@@ -60,6 +60,13 @@ XREFS = [
      '[Objects and Classes](#code-objects) explains classes, `self`, methods and many objects from one blueprint, with pictures, in Python and JavaScript. Start there if this chapter moves too fast.'),
     ('js-basics', 'JavaScript is the one language every browser runs', 'tip', 'If JavaScript is your first language',
      '[Learn to Code](#code-hello) teaches the same ideas (variables, decisions, loops, functions, arrays, objects and classes) in JavaScript and Python side by side, with a stepper and a robot, before you meet the details here.'),
+    # Foundations: How Computers Work hands over to File Formats (corkami material)
+    ('computers', "because `0xff` can never start a UTF-8 character", 'tip', 'Before UTF-8: one byte, many characters',
+     'ASCII stops at 127, and for decades every system filled the other 128 values of a byte differently: `0xE9` is `é` on Windows, `Θ` on an IBM PC and `È` on a classic Mac, and IBM mainframes use EBCDIC, where even `A` is a different byte. '
+     '[File Formats](#formats) has a table of six character sets to click through, and shows where mojibake such as `cafÃ©` comes from.'),
+    ('computers', 'Dump something real', 'tip', 'What the bytes mean',
+     '`file` guessed each type from a few bytes at the start, the **signature**. [File Formats](#formats) is the next step: the signatures of common formats, the chunks most binary files are built from, a dozen real files to click through byte by byte, '
+     'and a single file that is a PNG, a PDF and a ZIP at once.'),
 ]
 
 

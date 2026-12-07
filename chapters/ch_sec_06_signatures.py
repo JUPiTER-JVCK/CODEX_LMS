@@ -107,7 +107,7 @@ blocks = [
       ⟪d:Every TLS handshake and certificate carries signatures: post-quantum sizes are a real cost.⟫
     '''),
     P('''Two reasons the table matters. **Size**: a certificate chain carries several signatures and several public keys, so replacing 64-byte ECDSA with 3,309-byte ML-DSA adds kilobytes to every TLS handshake. **Speed**: RSA verification is very fast (small `e`) and RSA *signing* is slow; ECDSA and Ed25519 are the other way round for signing but fast enough on both sides; the lab shows the difference on your machine.
-    Reading the signing code, you will notice one more thing: the hash is part of the scheme, and its strength limits the signature's. A signature over a hash with collisions (MD5, SHA-1) can be transplanted to a second, malicious document with the same hash.'''),
+    Reading the signing code, you will notice one more thing: the hash is part of the scheme, and its strength limits the signature's. A signature over a hash with collisions (MD5, SHA-1) can be transplanted to a second, malicious document with the same hash: [Hash Collisions](#crypto-collisions) builds two such documents.'''),
     P('''Signing is the RSA operation from the previous chapter in reverse: raise the hash to the *private* exponent, and let anyone undo it with the *public* one. Without the padding that real RSA signatures use, anyone can forge a "signature" on a message they did not choose:'''),
     RUN('''
     n, e, d = 3233, 17, 2753                              # the toy RSA key (p=61, q=53)

@@ -341,8 +341,10 @@ blocks = [
     H2('When trust fails, and the guardrails', 'transparency'),
     P('''Because any trusted CA can issue a certificate for any name, a single failure has global reach. History is a list of exactly that:'''),
     TABLE(['Year', 'Event', 'What went wrong', 'Result'], [
+        ['2008', '**RapidSSL, MD5**', 'researchers used an MD5 chosen-prefix collision to turn a certificate the CA signed into a rogue intermediate CA certificate ([Hash Collisions](#crypto-collisions))', 'CAs stopped signing with MD5; the attack is why serial numbers must be random'],
         ['2011', '**DigiNotar**', 'an intruder issued hundreds of rogue certificates, including for `*.google.com`, used to intercept Gmail in Iran', 'removed from every trust store; the company went bankrupt'],
         ['2011', '**Comodo** registration partner', 'an RA account was compromised and rogue certificates were issued for major sites', 'revoked; stricter controls on RAs'],
+        ['2012', '**Flame** malware', 'a Microsoft licensing CA still signed with MD5; an MD5 collision produced a code-signing certificate Windows trusted', 'Microsoft revoked the CAs and retired MD5 from its certificate services'],
         ['2015–2018', '**Symantec**', 'repeated mis-issuance, including test certificates for domains it did not own', 'distrusted in phases by Chrome, Firefox and Apple; its business sold to DigiCert'],
         ['2022', '**TrustCor**', 'concerns about ownership and links to a surveillance business', 'removed from Mozilla, Apple and Microsoft stores'],
         ['2024', '**Entrust**', 'a pattern of compliance failures and slow incident response', 'distrusted by Chrome for new certificates'],

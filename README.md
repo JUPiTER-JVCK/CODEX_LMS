@@ -1,16 +1,17 @@
 # CODEX_LMS
 
 A hands-on, book-style course for learning on a Mac: macOS Terminal (zsh), how to write code at all (Python and JavaScript side by side, with a robot you can watch), networking (including VPNs and tunnels), Python, web development
-(HTML, CSS, JavaScript, DevTools, DOM, cookies and tracking, XML, Node.js, web APIs), servers and cloud, and security (an eleven-chapter Security part:
-cryptography from plaintext and ciphers to PKI, blockchain, and network security from firewalls to TLS and IPsec; an Ethical Hacking part; and, in Projects, Wireshark packet analysis (with a Lua dissector you write yourself), nmap scanning,
+(HTML, CSS, JavaScript, DevTools, DOM, cookies and tracking, XML, Node.js, web APIs), servers and cloud, and security (a twelve-chapter Security part:
+cryptography from plaintext and ciphers to hash collisions and PKI, blockchain, and network security from firewalls to TLS and IPsec; an Ethical Hacking part; and, in Projects, Wireshark packet analysis (with a Lua dissector you write yourself), nmap scanning,
 an HTTP client workbench, hardening, log triage and incident response). It is one
 self-contained web page with runnable Python and JavaScript, a simulated terminal, interactive labs, exercises
 with automatic checks, quizzes and projects.
 
-- 92 chapters in 12 parts, 887 command cards, 421 exercises
+- 94 chapters in 12 parts, 887 command cards, 425 exercises
+- A **File Formats** chapter in Foundations and a **Hash Collisions** chapter in Security, built on Ange Albertini's [corkami](https://github.com/corkami) work: a dozen real minimal files to take apart byte by byte, six character sets, signature checks, a working PNG + PDF + ZIP polyglot, and real MD5 and SHA-1 collision pairs whose files show different pictures (see *File formats and hash collisions* below)
 - A **Wireless** section at the end of Networking: five chapters on Wi-Fi (WPA2, WPA3, 802.1X), Bluetooth and BLE, Zigbee, Thread and Matter, LoRa and LoRaWAN, and testing wireless security. Each has real protocol captures made for the book that you can open in the page (a field tree with hex and bit views), download as `.pcap` and open in Wireshark or a hex viewer, plus scripts that verify the keys, MICs and replay rules and a Lua module for Wireshark (see *The Wireless section* below)
 - An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below); each opens with a picture of its central idea and carries 42 interactive models (kill chain, scope checker, ARP poisoning, attack-path graphs, a detection scatter plot built from the lab's own log and more)
-- A **Security** part of eleven chapters (cryptography, encryption, trust and PKI, blockchain, network security), with twenty interactive labs, seven step-through message sequences and a dozen diagrams placed inside the sections that teach them (see *The Security part* below)
+- A **Security** part of twelve chapters (cryptography, encryption, trust and PKI, blockchain, network security), with twenty interactive labs, seven step-through message sequences and a dozen diagrams placed inside the sections that teach them (see *The Security part* below)
 - A **Learn to Code** part right after the shell, for readers who have never programmed: ten short chapters in which every idea is shown as a picture of the program running, tried in editable Python and JavaScript side by side, and used to steer a small robot called Bit (see below)
 - A Cookies, Tracking and Privacy chapter in the Web part (what a cookie is, `Set-Cookie` attributes, sessions and their attacks, third-party cookies, fingerprinting, profiles and prediction, browser defences, cookie forensics), with nine interactive labs whose rules are checked against a real Chromium
 - An HTTP Client Workbench chapter in the Projects part (after Nmap): the three modes of an HTTP client (send and read requests, map a site from `robots.txt` and sitemaps, look up a name or an address), the rules that keep it safe to point at anything, and the real work each is for, with five interactive labs (see below)
@@ -31,17 +32,17 @@ they move when a chapter is added. Links, saved progress and the app's table of 
 | Part | Numbers | Count | What is in it |
 |---|---|---|---|
 | Start here | 00-01 | 2 | Welcome, Setting Up Your Lab |
-| Foundations | 02-05 | 4 | How Computers Work, How Networks Work, Addressing & Subnetting, Thinking Like a Programmer |
-| The shell (zsh) | 06-11 | 6 | zsh Fundamentals, Files, Folders & Permissions, Streams, Redirection & Pipes, The Text-Processing Toolkit, Shell Scripting in zsh, System, Processes & macOS Tools |
-| Learn to Code | 12-21 | 10 | Meet Bit, Variables and Values, Decisions, Loops, Functions, Lists, Dictionaries, Errors and Debugging, Objects and Classes, Capstone: Bit’s Delivery Run |
-| Networking | 22-35 | 14 | See Your Own Network, Reachability, Latency & Path, DNS, HTTP and TLS, Ports and Scanning, Packet Capture, Remote Access with SSH, VPNs and Tunnels, Troubleshooting a Network, then the Wireless section: Wi-Fi, Bluetooth and Bluetooth Low Energy, Zigbee, Thread and Matter, LoRa and LoRaWAN, Testing Wireless Security |
-| Python | 36-44 | 9 | Getting Started with Python, Python Basics, Python Control Flow, Python Data Structures, Files and Regular Expressions, Errors, Debugging & Testing, Modules and Packages, Classes and Idiomatic Python, Python for Networking |
-| Web development | 45-55 | 11 | How the Web Works, HTML, CSS, JavaScript Fundamentals, JavaScript in Depth, Browser DevTools, The DOM, Cookies, Tracking and Privacy, XML and Friends, Node.js, Web APIs |
-| Servers & Cloud | 56-57 | 2 | Server Basics, Cloud Computing |
-| Security | 58-68 | 11 | Cryptography Foundations, Classical Ciphers, Hashing and MACs, Symmetric Encryption, Asymmetric Cryptography, Digital Signatures, Digital Certificates and PKI, Blockchain, Network Security Fundamentals, TLS: Encryption in Transit, IPsec in Depth |
-| Ethical Hacking | 69-80 | 12 | Rules, Law and Your Lab, OSINT and Passive Reconnaissance, DNS Through an Attacker's Eyes, Active Reconnaissance, Physical and Local Access, User and Identity Security, SSH, Attack, Pivot, Defend, Spoofing and Man-in-the-Middle, Web and API Attacks, Privilege Escalation, The Modern Attack Surface, Defence and Reporting |
-| Projects | 81-87 | 7 | Wireshark Packet Analysis, Scanning with Nmap, The HTTP Client Workbench, Defending Your Mac and Servers, Capstone: netkit, Capstone: a LAN Dashboard, Where to Go From Here |
-| Reference | 88-91 | 4 | Cheat Sheets, Cisco IOS Cheat Sheet, Wireshark Cheat Sheet, Fixes |
+| Foundations | 02-06 | 5 | How Computers Work, File Formats, How Networks Work, Addressing & Subnetting, Thinking Like a Programmer |
+| The shell (zsh) | 07-12 | 6 | zsh Fundamentals, Files, Folders & Permissions, Streams, Redirection & Pipes, The Text-Processing Toolkit, Shell Scripting in zsh, System, Processes & macOS Tools |
+| Learn to Code | 13-22 | 10 | Meet Bit, Variables and Values, Decisions, Loops, Functions, Lists, Dictionaries, Errors and Debugging, Objects and Classes, Capstone: Bit’s Delivery Run |
+| Networking | 23-36 | 14 | See Your Own Network, Reachability, Latency & Path, DNS, HTTP and TLS, Ports and Scanning, Packet Capture, Remote Access with SSH, VPNs and Tunnels, Troubleshooting a Network, then the Wireless section: Wi-Fi, Bluetooth and Bluetooth Low Energy, Zigbee, Thread and Matter, LoRa and LoRaWAN, Testing Wireless Security |
+| Python | 37-45 | 9 | Getting Started with Python, Python Basics, Python Control Flow, Python Data Structures, Files and Regular Expressions, Errors, Debugging & Testing, Modules and Packages, Classes and Idiomatic Python, Python for Networking |
+| Web development | 46-56 | 11 | How the Web Works, HTML, CSS, JavaScript Fundamentals, JavaScript in Depth, Browser DevTools, The DOM, Cookies, Tracking and Privacy, XML and Friends, Node.js, Web APIs |
+| Servers & Cloud | 57-58 | 2 | Server Basics, Cloud Computing |
+| Security | 59-70 | 12 | Cryptography Foundations, Classical Ciphers, Hashing and MACs, Hash Collisions, Symmetric Encryption, Asymmetric Cryptography, Digital Signatures, Digital Certificates and PKI, Blockchain, Network Security Fundamentals, TLS: Encryption in Transit, IPsec in Depth |
+| Ethical Hacking | 71-82 | 12 | Rules, Law and Your Lab, OSINT and Passive Reconnaissance, DNS Through an Attacker's Eyes, Active Reconnaissance, Physical and Local Access, User and Identity Security, SSH, Attack, Pivot, Defend, Spoofing and Man-in-the-Middle, Web and API Attacks, Privilege Escalation, The Modern Attack Surface, Defence and Reporting |
+| Projects | 83-89 | 7 | Wireshark Packet Analysis, Scanning with Nmap, The HTTP Client Workbench, Defending Your Mac and Servers, Capstone: netkit, Capstone: a LAN Dashboard, Where to Go From Here |
+| Reference | 90-93 | 4 | Cheat Sheets, Cisco IOS Cheat Sheet, Wireshark Cheat Sheet, Fixes |
 
 `dist/toc.json` carries the same list, and the Welcome chapter's map of the book (a diagram and a table) repeats it, so it has to be updated with it whenever a chapter is added or moved.
 
@@ -183,7 +184,7 @@ The rules the labs apply are in `src/ws-9-httpclient-engine.js` (`window.__hc`).
 
 ## The Security part
 
-Eleven chapters listed under one Security heading in the sidebar, in an order that builds: every chapter uses tools the earlier ones introduced. They fall into five groups (the first column below). The sidebar does not show the groups, but a chapter's `section=` argument would make it draw a sub-heading.
+Twelve chapters listed under one Security heading in the sidebar, in an order that builds: every chapter uses tools the earlier ones introduced. They fall into five groups (the first column below). The sidebar does not show the groups, but a chapter's `section=` argument would make it draw a sub-heading.
 The chapter id `crypto` and the ids of every exercise and checkpoint that already existed are unchanged, so saved progress and links keep working. Wireshark, Nmap, the HTTP Client Workbench and Defending Your Mac and Servers are in the Projects part, and Ethical Hacking has its own part.
 
 | Group | Chapter (id) | Covers |
@@ -191,7 +192,8 @@ The chapter id `crypto` and the ids of every exercise and checkpoint that alread
 | **Cryptography** | Cryptography Foundations (`crypto`) | security goals; plaintext, ciphertext and clear text; Kerckhoffs's principle and how ciphers are attacked; key length, key space, block, digest and other sizes, security strength and NIST equivalences; entropy, TRNG/PRNG/CSPRNG and predictability (a Mersenne Twister clone, a cracked LCG, famous randomness failures); computational overhead, size, latency and longevity limits; levels of encryption; steganography, tokenization and masking |
 | | Classical Ciphers (`crypto-classical`) | substitution (Caesar, ROT13, affine, general), frequency analysis, Vigenère and the index of coincidence, transposition, the XOR cipher (single byte, repeating key, known plaintext), the one-time pad and the two-time pad, stream ciphers and malleability |
 | | Hashing and MACs (`crypto-hashing`) | the three hash resistances and the birthday bound (found live), MD5/SHA-1 and length extension, uses of hashes, salt, pepper and key stretching (Argon2id, scrypt, bcrypt, PBKDF2), HMAC built by hand, constant-time comparison |
-| **Encryption** | Symmetric Encryption (`crypto-symmetric`) | DES to AES to ChaCha20, block and stream ciphers, a Feistel network, AES round by round (a verified pure-Python AES-128), modes (ECB, CBC, CTR, GCM, XTS), padding oracles, AEAD, HKDF and envelope encryption, overhead, encrypting on a Mac |
+| | Hash Collisions (`crypto-collisions`) | Wang's MD5 collision verified, the chaining value of six real pairs block by block, identical-prefix against chosen-prefix attacks (FastColl, UniColl, HashClash, SHAttered, Shambles) and their costs, how one changed length byte makes two PNGs or two PDFs show different pictures, colliding your own PNGs from a reusable prefix, real-world uses (rogue CA, Flame), detection and what to use instead |
+| **Encryption** | Symmetric Encryption (`crypto-symmetric`) | DES to AES to ChaCha20, block and stream ciphers, a Feistel network, AES round by round (a verified pure-Python AES-128), modes (ECB, CBC, CTR, GCM, XTS), padding oracles, AEAD, key commitment (one AES-GCM ciphertext valid under two keys), HKDF and envelope encryption, overhead, encrypting on a Mac |
 | | Asymmetric Cryptography (`crypto-asymmetric`) | trapdoor functions, RSA from scratch, why textbook RSA needs padding, Diffie-Hellman and its man in the middle, forward secrecy, elliptic curves on a toy curve and on secp256k1, hybrid encryption, post-quantum standards and sizes |
 | **Trust and PKI** | Digital Signatures (`crypto-signatures`) | what a signature proves, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks the key, signatures on a Mac, algorithm confusion, why trusting the key is a separate question |
 | | Digital Certificates and PKI (`crypto-pki`) | trust models, X.509 field by field, roots, intermediates and trust stores, chain validation, certificate types, ACME and lifetimes, a private CA, CRL/OCSP/stapling, Certificate Transparency and CA failures, TPM/HSM/Secure Enclave, key lifecycle, escrow and Shamir sharing, the vault project |
@@ -233,6 +235,25 @@ Seven **message sequences**, which you step through with Next or by clicking a r
 
 The Python and JavaScript in the chapters is real and tested: a pure-Python AES-128 is checked against the FIPS 197 vectors, HKDF against RFC 5869, secp256k1 against the published coordinates of 2G, and the blockchain,
 Merkle and ESP-size code against independent calculations. `test/cryptoviz.py` drives every lab, `test/blocks.py` runs every code block and exercise in a real browser, and `tools/lint_ascii.py` checks the diagrams.
+
+## File formats and hash collisions
+
+Two chapters, and short sections in five others, built on Ange Albertini's [corkami](https://github.com/corkami) repositories ([formats](https://github.com/corkami/formats), [pocs](https://github.com/corkami/pocs), [pics](https://github.com/corkami/pics) and, with Marc Stevens, [collisions](https://github.com/corkami/collisions)).
+The sample files are the real ones, kept in `data/corkami/` with their sources and terms in `data/corkami/NOTICE.md` and embedded in the page as base64 at build time, so the page still makes no request. The posters are not copied: their ideas are redrawn as ASCII diagrams on the book's grid and as the labs below.
+
+| Lab | Where you find it | What it shows |
+|---|---|---|
+| An image is a list of numbers (`ppmlab`) | File Formats | a PPM you edit as text, drawn live, and the same picture as binary P6 bytes |
+| One byte, many characters (`charsets`) | File Formats | all 256 values in ASCII, IBM PC code page 437, Latin-1, Windows-1252, Mac OS Roman and EBCDIC; mojibake explained; type text to see its bytes |
+| What type do these bytes claim to be? (`magicid`) | File Formats | signature matching like `file` (first match) against a carver (every match), on twelve real files, a "polymock", hex you type or a file of your own |
+| Anatomy of a file (`fmtanat`) | File Formats (twice), Wireshark | twelve minimal files (PNG, GIF, JPEG, BMP, ZIP, gzip, PDF, ELF, Mach-O, PE, WebAssembly, pcap) parsed field by field, with what each one shows: the image, the archive listing, the PDF page, the wasm module's result |
+| One file, three readers (`polyglot`) | File Formats | a 1 075-byte file, built by `chapters/corkami.py`, that is a valid PNG, PDF and ZIP; which bytes each reader looks at |
+| Inside the hash (`mdtrace`) | Hash Collisions | MD5 and SHA-1 chaining values block by block for six real colliding pairs (Wang, FastColl, UniColl, HashClash, SHAttered, Shambles), with the differing bytes and a suffix you append |
+| Two files, one MD5 (`collswitch`) | Hash Collisions (PNG and PDF) | corkami's colliding pairs: the two changed bytes, the three hashes, the path each file's reader takes and what each shows |
+| One ciphertext, two keys (`gcmtwokeys`) | Symmetric Encryption, AEAD | one AES-GCM ciphertext and tag that Web Crypto decrypts under two keys, to two different valid ZIPs |
+
+Also: the upload section of Web and API Attacks (format confusion, with an exercise that flags polyglot uploads), evidence hashing in Defence and Reporting, the pcap file format in Wireshark, the MD5 rows in the PKI failure table, and pointers from How Computers Work, Hashing and MACs and Digital Signatures.
+`test/formatsviz.py` checks that every pair really collides (and that SHA-256 tells them apart) and drives each lab.
 
 ## Ethical Hacking course
 
@@ -341,14 +362,17 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 
 | Path | What it is |
 |---|---|
-| `data/book.json` | chapters 00-37, 44-46, 90 and 91 (Welcome to Node.js, the two capstones, Where to Go From Here, the Cheat Sheets and Fixes) as parsed JSON, plus the practice terminal's lab files and missions |
-| `chapters/ch_*.py` | the 49 chapters that are not in `data/book.json`, written with the helpers in `chapters/lib.py`: Web APIs, Server Basics, Cloud, Wireshark, Defending and the Cisco IOS sheet (`ch_2_apis.py`, `ch_1_servers.py`, `ch_4_cloud.py`, `ch_5_wireshark.py`, `ch_6_defend.py`, `ch_7_cisco.py`), plus the families named in the rows below (`ch_code_*`, `ch_sec_*`, `ch_hack_*`, `ch_wl_*`, VPN, Nmap, cookies, HTTP client, the Wireshark Cheat Sheet) |
+| `data/book.json` | the 43 older chapters (most of Welcome to Node.js, the two capstones, Where to Go From Here, the Cheat Sheets and Fixes) as parsed JSON, plus the practice terminal's lab files and missions |
+| `chapters/ch_*.py` | the 51 chapters that are not in `data/book.json`, written with the helpers in `chapters/lib.py`: Web APIs, Server Basics, Cloud, Wireshark, Defending and the Cisco IOS sheet (`ch_2_apis.py`, `ch_1_servers.py`, `ch_4_cloud.py`, `ch_5_wireshark.py`, `ch_6_defend.py`, `ch_7_cisco.py`), plus the families named in the rows below (`ch_code_*`, `ch_sec_*`, `ch_hack_*`, `ch_wl_*`, VPN, Nmap, cookies, HTTP client, the Wireshark Cheat Sheet) |
 | `chapters/ch_code_*.py`, `chapters/codetrace.py` | the ten Learn to Code chapters (`11.01-code-hello.gm` to `11.10-code-capstone.gm`) and the recorder that traces their Python at build time |
 | `src/ws-code-a-core.js`, `ws-code-b-step.js`, `ws-code-c-try.js`, `ws-code-d-grid.js`, `src/code.add.css` | the Learn to Code widgets (shared language switch and value drawing, `codestep`, `codetry`, `bitgrid`) and their styles |
 | `test/code_pairs.py`, `test/codeviz.py` | every JavaScript example against its Python twin under `node`, and every Bit mission, stepper and editor in a real browser |
-| `chapters/ch_sec_01..11_*.py` | the eleven Security chapters (`41.01-foundations.gm` to `42.03-ipsec.gm`, in the groups Cryptography, Encryption, Trust and PKI, Blockchain and Network Security) |
+| `chapters/ch_sec_01..11_*.py` | the twelve Security chapters (`41.01-foundations.gm` to `42.03-ipsec.gm`, including `ch_sec_03a_collisions.py`, `41.03a-collisions.gm`, in the groups Cryptography, Encryption, Trust and PKI, Blockchain and Network Security) |
 | `src/ws-9-crypto-a.js`, `src/ws-9-crypto-b.js`, `src/ws-9-crypto-c.js`, `src/crypto.add.css` | the Security labs, visual models and message sequences, and their styles |
 | `test/cryptoviz.py` | every Security lab driven by clicks, in both themes and at phone width |
+| `chapters/ch_found_formats.py`, `chapters/corkami.py`, `data/corkami/` | the File Formats chapter (`02a-formats.gm`, Foundations), the helper that embeds the corkami sample files (and builds the polyglot and the character-set tables), and the files themselves with their sources in `NOTICE.md` |
+| `src/ws-9-fmt-a.js`, `src/ws-9-fmt-b.js`, `src/formats.add.css` | the format parsers, hex view and labs (`ppmlab`, `charsets`, `magicid`, `fmtanat`, `polyglot`) and the collision and key-commitment labs (`mdtrace`, `collswitch`, `gcmtwokeys`) |
+| `test/formatsviz.py` | every collision pair really collides, and every format and collision lab driven by clicks, both themes, phone width and the console |
 | `data/outcache.json` | real outputs of the runnable blocks in `chapters/*.py` (`test/blocks.py --update` refreshes them) |
 | `src/engine.js` | page engine: rendering, navigation, search, progress, runners, earlier widgets |
 | `src/ws-1..4-*.js`, `src/srv.add.css` | the first widget set: `ws-1-api.js` (Web APIs), `ws-2-crypto.js` (Cipher lab, Diffie-Hellman, TLS 1.3 handshake, used in the Security part), `ws-3-server.js` and `ws-4-cloud.js` (Servers & Cloud) |
@@ -381,7 +405,7 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `packages/labs/` | the DOM views for those labs; `npm run labs` bundles them into `src/ws-labs.js` |
 | `tools/chapters.py`, `tools/build.py` | build chapter JSON, then assemble the single-file page |
 | `tools/add_labs.py` | places each lab block inside its chapter in `data/book.json` (idempotent) |
-| `tools/add_xrefs.py` | places the short "see also" callouts in the older chapters of `data/book.json` that lead to newer ones: cookies, TLS, SSH keys, the HTTP Client Workbench and names and addresses (HTTP, DNS, DevTools and SSH), and the Learn to Code pointers (Welcome, Scripting, Python, JavaScript); idempotent. Chapters written in `chapters/*.py` carry their pointers in the source |
+| `tools/add_xrefs.py` | places the short "see also" callouts in the older chapters of `data/book.json` that lead to newer ones: cookies, TLS, SSH keys, the HTTP Client Workbench and names and addresses (HTTP, DNS, DevTools and SSH), File Formats (How Computers Work), and the Learn to Code pointers (Welcome, Scripting, Python, JavaScript); idempotent. Chapters written in `chapters/*.py` carry their pointers in the source |
 | `tools/add_figures.py` | places the reference figures (ASCII diagrams with a lead-in) inside their chapters, the same way |
 | `tools/lint_ascii.py`, `tools/fix_ascii.py` | find, and safely re-align, drifting box diagrams |
 | `test/blocks.py`, `test/labs.py`, `test/ascii.py`, `test/theme.py`, `test/offline.py`, `test/bundle.py` | browser tests: runnable blocks and exercises, every lab, diagram rendering, theme switch, no request leaves the page, the single file as a page and under node |
@@ -439,7 +463,8 @@ and Node 20.19+ for the labs.
     python3 test/blocks.py servers apis crypto crypto-classical crypto-hashing crypto-symmetric crypto-asymmetric crypto-signatures crypto-pki blockchain \
         netsec tls ipsec cloud wireshark defend wireshark-ref vpn nmap cookies httpclient \
         code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone \
-        hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue
+        hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue \
+        wifi ble lowpower lora wltest formats crypto-collisions
     python3 test/labs.py           # every lab: placement, interaction, no console errors
     python3 test/hacklab.py        # the Ethical Hacking course's lab files and practice-terminal missions
     python3 test/netviz.py         # the VPN and nmap diagrams
@@ -447,6 +472,7 @@ and Node 20.19+ for the labs.
     python3 test/cookieviz.py      # the cookie labs
     python3 test/httpclientviz.py  # the HTTP Client Workbench labs, and the rules behind them
     python3 test/cryptoviz.py      # the Security part's cryptography, PKI, blockchain and network-security labs
+    python3 test/formatsviz.py     # File Formats and Hash Collisions: the pairs collide, every lab, themes, phone width
     python3 test/codeviz.py        # Learn to Code: every Bit mission in both languages, the steppers and editors, phone width
     python3 test/ascii.py          # diagrams and command output on a monospace grid (--hinting mimics a Linux CI renderer)
     python3 test/theme.py          # System / Light / Dark button, persistence, live OS changes
