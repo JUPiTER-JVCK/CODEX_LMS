@@ -11,7 +11,7 @@ Running it twice changes nothing.
 usage: python3 tools/add_itp.py            (writes data/book.json)
        python3 tools/add_itp.py --check    (exit 1 if anything would change)
 """
-import json, os, sys
+import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, 'data/book.json')
@@ -29,6 +29,13 @@ ROW_CHAPTERS = ('[Wireshark](#wireshark), [Nmap](#nmap), [HTTP Client Workbench]
                 '[Capstone: netkit](#capstone), [Capstone: LAN dashboard](#web-capstone), [What next](#next)')
 ROW_GOAL_ADD = ', work ten field projects from question to report (identify files by their bytes, debug a certificate chain, read packets and binaries, unwrap a phishing lure, inventory what listens, tunnel through a bastion, script the terminal, scrape politely, and work an incident)'
 ROW_GOAL_ANCHOR = 'triage logs and respond to an incident'
+
+# The Welcome diagram's chapter numbers (they had drifted before the Field Projects were added): label -> range.
+MAP_NUMBERS = [('START⟫', '00-01'), ('FOUNDATIONS⟫', '02-06'), ('ZSH⟫', '07-12'), ('LEARN TO CODE⟫', '13-22'), ('NETWORK⟫', '23-36'),
+               ('PYTHON⟫', '37-45'), ('WEB⟫', '46-56'), ('SERVERS & CLOUD⟫', '57-58'), ('SECURITY⟫', '59-70'), ('ETHICAL HACKING⟫', '71-82'),
+               ('PROJECTS⟫', '83-100')]
+MAP_CAPTION_OLD = 'hardening, netkit, LAN dashboard, roadmap'
+MAP_CAPTION_NEW = 'hardening, ten field projects, netkit,\n                               LAN dashboard, roadmap'
 
 
 def apply(book):
@@ -54,6 +61,14 @@ def apply(book):
                         assert ROW_GOAL_ANCHOR in r[2], 'the Projects row changed: update ROW_GOAL_ANCHOR'
                         r[2] = r[2].replace(ROW_GOAL_ANCHOR, ROW_GOAL_ANCHOR + ROW_GOAL_ADD)
                         changes.append('welcome: projects goals')
+        if b.get('t') == 'code' and 'PROJECTS⟫' in b.get('code', ''):
+            code = b['code']
+            for label, nums in MAP_NUMBERS:
+                code = re.sub(re.escape(label) + r' \d\d-\d\d\d?', label + ' ' + nums, code)
+            code = code.replace(MAP_CAPTION_OLD, MAP_CAPTION_NEW)
+            if code != b['code']:
+                b['code'] = code
+                changes.append('welcome: map numbers')
     return changes
 
 
