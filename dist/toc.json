@@ -12316,8 +12316,58 @@
    ]
   },
   {
-   "id": "capstone",
+   "id": "itp-extract",
    "num": 96,
+   "title": "P09: Get the Data Out of the Page",
+   "sub": "Extract a catalogue from a lab bookshop on your own Mac: read robots.txt and the sitemap, select fields with CSS and XPath, prefer structured data, crawl within stated bounds, and deliver a checked table",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "ask",
+     "text": "Ask the site first",
+     "level": 2
+    },
+    {
+     "id": "select",
+     "text": "Point at the data",
+     "level": 2
+    },
+    {
+     "id": "crawl",
+     "text": "A bounded crawl",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-extract-pr#0",
+    "itp-extract-pr#1",
+    "itp-extract-pr#2",
+    "itp-extract-pr#3",
+    "itp-extract-pr#4",
+    "itp-extract-pr#5",
+    "itp-extract-pr#6",
+    "itp-extract-ex1",
+    "itp-extract-ex2",
+    "itp-extract-check"
+   ]
+  },
+  {
+   "id": "capstone",
+   "num": 97,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -12408,7 +12458,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 97,
+   "num": 98,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -12485,7 +12535,7 @@
   },
   {
    "id": "next",
-   "num": 98,
+   "num": 99,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -12571,7 +12621,7 @@
   },
   {
    "id": "cheats",
-   "num": 99,
+   "num": 100,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -12679,7 +12729,7 @@
   },
   {
    "id": "cisco",
-   "num": 100,
+   "num": 101,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -13199,7 +13249,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 101,
+   "num": 102,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -13276,7 +13326,7 @@
   },
   {
    "id": "fixes",
-   "num": 102,
+   "num": 103,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",
