@@ -1149,7 +1149,7 @@ c.call('browser.click', selector='form#search button')
 c.call('browser.wait', selector='#results li', timeout=10)
 text = c.call('browser.text', selector='#results')
 assert 'hex' in str(text).lower(), text
-c.call('browser.screenshot')
+print(c.call('browser.screenshot', path='~/lab/itp/smoke.png'))      # with no path, the PNG comes back as base64
 print('smoke test passed')
 '''
 

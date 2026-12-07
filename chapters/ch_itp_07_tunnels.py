@@ -26,14 +26,14 @@ blocks = [
     ]),
 
     H2('The lab', 'lab'),
-    FILE('lab network', '''
+    ASCII('''
     your Mac                         edge 10.78.0.0/24        inner 10.79.0.0/24 (internal: no route out)
-    +--------------------+           +------------------+     +-----------------------------------+
-    | ssh, browser,      |  :2222    | itp-bastion      |     | itp-web  10.79.0.20               |
-    | VNC viewer         |---------->| 10.78.0.10       |---->|   sshd :22, nginx on 127.0.0.1:80 |
-    | (127.0.0.1 only)   |  SSH      | 10.79.0.10       | SSH | itp-vnc  10.79.0.21               |
-    +--------------------+           | sshd :22 only    |     |   sshd :22, VNC on 127.0.0.1:5900 |
-                                     +------------------+     +-----------------------------------+
+    ┌────────────────────┐           ┌──────────────────┐     ┌───────────────────────────────────┐
+    │ ssh, browser,      │  :2222    │ itp-bastion      │     │ itp-web  10.79.0.20               │
+    │ VNC viewer         │──────────>│ 10.78.0.10       │────>│   sshd :22, nginx on 127.0.0.1:80 │
+    │ (127.0.0.1 only)   │  SSH      │ 10.79.0.10       │ SSH │ itp-vnc  10.79.0.21               │
+    └────────────────────┘           │ sshd :22 only    │     │   sshd :22, VNC on 127.0.0.1:5900 │
+                                     └──────────────────┘     └───────────────────────────────────┘
     '''),
     P('''Two details make the lab a good teacher. The internal network is a Docker `internal` network, so the internal hosts cannot call out. And the two services listen on their own host’s **loopback** only, so even the bastion cannot reach `10.79.0.20:80`. The only way to the page is an SSH connection to `itp-web` that asks *its* sshd to connect to *its* `127.0.0.1:80`. `./lab.sh verify` checks every one of these claims, including that the bastion refuses agent forwarding.'''),
     SH('cd docker/itp-lab && ./lab.sh up && ./lab.sh verify'),

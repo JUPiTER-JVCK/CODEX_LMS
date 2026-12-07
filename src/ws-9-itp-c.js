@@ -90,7 +90,7 @@
 
   /* ================= itptimeline ================= */
   W.itptimeline = function (a, ch) {
-    var r = wrap('A recorded event stream', 'This is <code>events.jsonl</code>: what <code>iterminalctl subscribe --follow</code> printed during a short session, one event per line, with the time the client received it. Filter by family and read it like a log.');
+    var r = wrap('A recorded event stream', 'This is <code>events.jsonl</code>: what <code>itpctl.py --events</code> recorded during a short session, one event per line, with the time the client received it. Filter by family and read it like a log.');
     return withFiles(r, ch, a.project || 'p08-api', function (F) {
       var ev = dec(F['events.jsonl']).trim().split('\n').map(function (l) { return JSON.parse(l); }), t0 = ev[0].received, fams = {}, st = { f: '' }, box = h('div'); r.appendChild(box);
       ev.forEach(function (e) { fams[e.event.split('.')[0]] = 1; });

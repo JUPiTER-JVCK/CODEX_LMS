@@ -363,8 +363,8 @@
   },
   {
    "name": "smoke.py",
-   "size": 690,
-   "sha256": "0cbc12c3690f1c35e445eabb813c5e2ca0808379a2ec1d18344877abf8d6c529",
+   "size": 775,
+   "sha256": "e65644428b8a6ca9e3e5ac0947033e9b61fd880bbd1ce78a003e36fc64d88486",
    "what": "the smoke test of milestone 5, driving the browser pane"
   },
   {

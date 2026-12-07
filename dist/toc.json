@@ -12261,8 +12261,63 @@
    ]
   },
   {
-   "id": "capstone",
+   "id": "itp-api",
    "num": 95,
+   "title": "P08: Make the Terminal Do the Boring Part",
+   "sub": "Drive iTERMiNAL from a dependency-free Python client over its local socket API, record its events, write a browser smoke test, and account for every lock that keeps the API safe",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 120,
+   "level": "advanced",
+   "sections": [
+    {
+     "id": "locks",
+     "text": "The door and its locks",
+     "level": 2
+    },
+    {
+     "id": "framing",
+     "text": "Lines, not messages",
+     "level": 2
+    },
+    {
+     "id": "events",
+     "text": "What the app tells you",
+     "level": 2
+    },
+    {
+     "id": "exec",
+     "text": "Commands on a host, with nobody watching",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-api-ex1",
+    "itp-api-pr#0",
+    "itp-api-pr#1",
+    "itp-api-pr#2",
+    "itp-api-pr#3",
+    "itp-api-pr#4",
+    "itp-api-pr#5",
+    "itp-api-pr#6",
+    "itp-api-ex2",
+    "itp-api-check"
+   ]
+  },
+  {
+   "id": "capstone",
+   "num": 96,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -12353,7 +12408,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 96,
+   "num": 97,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -12430,7 +12485,7 @@
   },
   {
    "id": "next",
-   "num": 97,
+   "num": 98,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -12516,7 +12571,7 @@
   },
   {
    "id": "cheats",
-   "num": 98,
+   "num": 99,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -12624,7 +12679,7 @@
   },
   {
    "id": "cisco",
-   "num": 99,
+   "num": 100,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -13144,7 +13199,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 100,
+   "num": 101,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -13221,7 +13276,7 @@
   },
   {
    "id": "fixes",
-   "num": 101,
+   "num": 102,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",

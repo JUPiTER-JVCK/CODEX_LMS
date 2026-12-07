@@ -713,7 +713,7 @@
       if (/^browser\./.test(m.command) && !s.browser) return { reply: { id: id, ok: false, error: 'Browser control over the API is disabled in Settings \u2192 Security.' } };
       if (m.command === 'ping') return { reply: { id: id, ok: true, result: { pong: true } } };
       if (m.command === 'tab.list') return { reply: { id: id, ok: true, result: { tabs: [{ id: 'T1', title: 'zsh', selected: true }] } } };
-      if (m.command === 'subscribe') return { reply: { id: id, ok: true, result: { events: (m.params && m.params.events) || ['*'] } }, events: true };
+      if (m.command === 'subscribe') { var ns = ((m.params && m.params.events) || []).filter(Boolean); return { reply: { id: id, ok: true, result: { subscribed: (ns.length ? ns : ['*']).slice().sort() } }, events: true }; }
       return { reply: { id: id, ok: true, result: {} } };
     };
   }
