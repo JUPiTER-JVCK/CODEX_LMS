@@ -1122,4 +1122,4 @@ CHAPTER = chapter('httpclient', 'The HTTP Client Workbench',
                    'Read a certificate and a set of security headers as notes, not a grade, and name the five common certificate failures',
                    'Map a site from robots.txt and sitemaps without guessing, apply RFC 9309 matching, and explain why robots.txt is not access control',
                    'Look up a name or address, read its address kind and DNS records, and say which lookup service learns what'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-2a-httpclient.gm')
+                  blocks, terms, level='intermediate', part='proj', file='43p-2a-httpclient.gm', section='Tools and hardening')

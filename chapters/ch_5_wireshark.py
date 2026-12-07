@@ -902,4 +902,4 @@ CHAPTER = chapter('wireshark', 'Wireshark Packet Analysis',
                    'Recognise clear-text credentials, port scans, ARP spoofing and DNS exfiltration in a capture, and write detectors for them',
                    'Decrypt your own TLS traffic with a key log, and explain what remains visible when you cannot',
                    'Write a Lua dissector that turns an unknown UDP protocol into named, filterable fields, and make it safe against packets that lie'],
-                  blocks, terms, part='proj', file='43p-1-wireshark.gm')
+                  blocks, terms, part='proj', file='43p-1-wireshark.gm', section='Tools and hardening')

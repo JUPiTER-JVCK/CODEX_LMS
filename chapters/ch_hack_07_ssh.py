@@ -325,6 +325,7 @@ blocks = [
 
     H2('Glossary and next steps', 'next'),
     P('''Next: [Spoofing and Man-in-the-Middle](#hack-spoof) answers the question this chapter raised but did not resolve: how does an attacker get onto the path between you and a server at all, so that a forged host key or a forged DNS answer is even possible to present?'''),
+    P('''For the defender’s side of jump hosts and forwarding, [P07: How Do I Reach the Machine I Cannot Reach?](#itp-tunnels) builds a bastion lab in which agent forwarding is refused and every listener stays on loopback.'''),
 ]
 
 terms = [

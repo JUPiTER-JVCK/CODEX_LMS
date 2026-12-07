@@ -41,11 +41,13 @@
 .itp-pill.itp-warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
 .itp-pill.itp-mute{color:var(--dim)}
 /* tables */
-.itp-scroll{overflow-x:auto;max-width:100%}
+.itp-scroll{overflow-x:auto;max-width:100%;position:relative}  /* relative: the .sr labels inside are absolutely placed and would otherwise widen the page */
 .itp-t{width:100%;border-collapse:collapse;font-size:13px}
 .itp-t th,.itp-t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .itp-t thead th{font:600 11.5px var(--font-ui);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 .itp-kv th{width:34%;color:var(--mute);font-weight:600}
+.itp-kv{table-layout:fixed}
+.itp-kv td,.itp-kv code,.itp-verdict b{overflow-wrap:anywhere;white-space:normal}
 .itp-t tr.on>*{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .itp-t tr.itp-flag>*{background:color-mix(in srgb,var(--warn) 9%,transparent)}
 .itp-matrix td{text-align:center;color:var(--accent);min-width:26px}
