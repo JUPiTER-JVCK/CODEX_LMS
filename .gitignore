@@ -14,3 +14,5 @@ DerivedData/
 # terminal app bundle
 apps/tui/dist/
 dist/CODEX_LMS.html
+# P01 ships a sample .DS_Store on purpose (the lab parses it)
+!labs/itp/p01-usb/.DS_Store

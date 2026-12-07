@@ -1,0 +1,18 @@
+# itp-lab sshd: the settings P07 talks about, written out. (sshd allows comments only on their own lines.)
+Port 22
+AuthorizedKeysFile /etc/ssh/authorized_keys/%u
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+AllowUsers lab
+# -L, -R, -D and ProxyJump all need this
+AllowTcpForwarding yes
+# even if someone forgets ForwardAgent no, this host will not take the agent
+AllowAgentForwarding no
+# a -R forward listens on this host's loopback only
+GatewayPorts no
+X11Forwarding no
+PermitTunnel no
+# logs the key fingerprint of every login: ./lab.sh logs bastion
+LogLevel VERBOSE
+Subsystem sftp internal-sftp

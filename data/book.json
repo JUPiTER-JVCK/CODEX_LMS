@@ -394,14 +394,14 @@
     },
     {
      "t": "p",
-     "text": "The book has ten parts that build on each other, then a Projects part (Wireshark, Nmap, the HTTP Client Workbench, hardening and two capstones) and a Reference part. You can jump around, but the order is chosen so that each chapter only uses what came before it.",
+     "text": "The book has ten parts that build on each other, then a Projects part (Wireshark, Nmap, the HTTP Client Workbench, hardening, ten Field Projects that each answer one real question with iTERMiNAL and the ordinary command beside it, and two capstones) and a Reference part. You can jump around, but the order is chosen so that each chapter only uses what came before it.",
      "line": 137
     },
     {
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-05 ──▶ ⟪y:ZSH⟫ 06-11 ──▶ ⟪m:LEARN TO CODE⟫ 12-21 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 22-35 ──▶ ⟪m:PYTHON⟫ 36-44 ──▶ ⟪r:WEB⟫ 45-55 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS & CLOUD⟫ 56-57 ──▶ ⟪r:SECURITY⟫ 58-68 ──┐\n     services, logs,           ciphers to PKI,  │\n     nginx, cloud              blockchain, TLS  │\n  ┌─────────────────────────────────────────────┘\n  └▶ ⟪r:ETHICAL HACKING⟫ 69-80 ──▶ ⟪r:PROJECTS⟫ 81-87\n     attack your own lab,      Wireshark, nmap, HTTP client,\n     then detect and report    hardening, netkit, LAN dashboard, roadmap",
+     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-06 ──▶ ⟪y:ZSH⟫ 07-12 ──▶ ⟪m:LEARN TO CODE⟫ 13-22 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 23-36 ──▶ ⟪m:PYTHON⟫ 37-45 ──▶ ⟪r:WEB⟫ 46-56 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS & CLOUD⟫ 57-58 ──▶ ⟪r:SECURITY⟫ 59-70 ──┐\n     services, logs,           ciphers to PKI,  │\n     nginx, cloud              blockchain, TLS  │\n  ┌─────────────────────────────────────────────┘\n  └▶ ⟪r:ETHICAL HACKING⟫ 71-82 ──▶ ⟪r:PROJECTS⟫ 83-100\n     attack your own lab,      Wireshark, nmap, HTTP client,\n     then detect and report    hardening, ten field projects, netkit,\n                               LAN dashboard, roadmap",
      "line": 139
     },
     {
@@ -464,8 +464,8 @@
       ],
       [
        "Projects",
-       "[Wireshark](#wireshark), [Nmap](#nmap), [HTTP Client Workbench](#httpclient), [Defending your Mac and servers](#defend), [Capstone: netkit](#capstone), [Capstone: LAN dashboard](#web-capstone), [What next](#next)",
-       "Filter and dissect captures, scan your own network like an auditor, send and read HTTP requests, map a site from what it publishes and look up a name or an address with a workbench that follows safe rules, audit and harden a Mac and a Linux server, triage logs and respond to an incident, then combine everything into an installable command-line tool and a full-stack web app, and know where to go afterwards"
+       "[Wireshark](#wireshark), [Nmap](#nmap), [HTTP Client Workbench](#httpclient), [Defending your Mac and servers](#defend). Field Projects: [start here](#itp-intro), [what is this file?](#itp-magic), [why does HTTPS fail?](#itp-cert), [what is on the wire?](#itp-pcap), [what does this program load?](#itp-binary), [what is in this message?](#itp-decode), [what is listening?](#itp-inventory), [reach the internal box](#itp-tunnels), [script the terminal](#itp-api), [get the data out](#itp-extract), [something is wrong](#itp-triage). [Capstone: netkit](#capstone), [Capstone: LAN dashboard](#web-capstone), [What next](#next)",
+       "Filter and dissect captures, scan your own network like an auditor, send and read HTTP requests, map a site from what it publishes and look up a name or an address with a workbench that follows safe rules, audit and harden a Mac and a Linux server, triage logs and respond to an incident, work ten field projects from question to report (identify files by their bytes, debug a certificate chain, read packets and binaries, unwrap a phishing lure, inventory what listens, tunnel through a bastion, script the terminal, scrape politely, and work an incident), then combine everything into an installable command-line tool and a full-stack web app, and know where to go afterwards"
       ],
       [
        "Reference",
@@ -44978,6 +44978,19 @@
      "line": 838
     },
     {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Turn this into an inventory",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[P06: What Is Listening, and Who Can Reach It?](#itp-inventory) does this for every machine you run: listeners, bind addresses, container ports published on all interfaces, and an inventory in YAML that says what *should* be true.",
+       "line": 1
+      }
+     ],
+     "line": 838
+    },
+    {
      "t": "h",
      "level": 3,
      "text": "From the outside, against yourself",
@@ -46112,6 +46125,19 @@
     {
      "t": "p",
      "text": "The file is in pcap format. Wireshark opens it by double-click, `tcpdump -r` and `tshark -r` read it, and `capinfos trace.pcap` (installed with Wireshark) summarises it: packet count, duration, data rate. `editcap -c 1000 trace.pcap part.pcap` splits a big file into pieces of 1000 packets, and `mergecap` joins files.",
+     "line": 400
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Read a capture byte by byte",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[P03: What Is Actually on the Wire?](#itp-pcap) takes a small capture apart without Wireshark: the pcap header, each frame’s Ethernet, IP and TCP or UDP fields, the checksums, and a DNS answer, with a lab that lights up the bytes behind every field.",
+       "line": 1
+      }
+     ],
      "line": 400
     },
     {
@@ -48726,6 +48752,19 @@
     {
      "t": "p",
      "text": "Servers on a private network are often reachable only via a **bastion** or jump host. `ProxyJump` (or `-J`) opens an SSH connection to the jump host, asks it to open a TCP connection to the target, and runs a *second, end-to-end encrypted* SSH session through that pipe. The jump host sees only ciphertext and never holds your keys, which is why it is safer than agent forwarding.",
+     "line": 496
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Try it on a real bastion",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[P07: How Do I Reach the Machine I Cannot Reach?](#itp-tunnels) builds a three-host Docker lab with a bastion and two internal services that listen only on their own loopback, and has you reach both with ProxyJump and `-L`, prove every listener is on `127.0.0.1`, and see why agent forwarding to a jump host is the wrong tool.",
+       "line": 1
+      }
+     ],
      "line": 496
     },
     {
@@ -102480,6 +102519,19 @@
      "line": 492
     },
     {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Selectors on a real page",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[P09: Get the Data Out of the Page](#itp-extract) uses CSS and XPath to extract a catalogue from a lab bookshop, with robots.txt, a bounded crawl and JSON-LD, and a lab that highlights what each selector matches.",
+       "line": 1
+      }
+     ],
+     "line": 492
+    },
+    {
      "t": "p",
      "text": "An XPath expression is usually a **location path**: steps separated by `/`, each step written `axis::node-test[predicate]`. A path starting with `/` begins at the document root; otherwise it starts at the **context node** you pass in.",
      "line": 494
@@ -110105,7 +110157,8 @@
      "def": "Installing the finished package into a fresh environment to prove it works from scratch",
      "line": 1437
     }
-   ]
+   ],
+   "section": "Capstones and next steps"
   },
   {
    "id": "web-capstone",
@@ -111654,7 +111707,8 @@
      "def": "The local IP a server listens on: `127.0.0.1` for this machine only, `0.0.0.0` for every interface",
      "line": 2146
     }
-   ]
+   ],
+   "section": "Capstones and next steps"
   },
   {
    "id": "next",
@@ -113081,7 +113135,8 @@
      "def": "A dated log of questions, commands, results and conclusions kept while learning",
      "line": 388
     }
-   ]
+   ],
+   "section": "Capstones and next steps"
   },
   {
    "id": "cheats",

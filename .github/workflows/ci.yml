@@ -26,6 +26,10 @@ jobs:
         run: python tools/add_hack_lab.py --check
       - name: Packet-header and macOS-format labs are placed in their chapters
         run: python tools/add_formats.py --check
+      - name: Field Projects sit in the Projects part and the Welcome map
+        run: python tools/add_itp.py --check
+      - name: Field Projects lab files are what the chapters say
+        run: python test/itp_samples.py
       - name: Build
         run: |
           python tools/chapters.py
@@ -52,7 +56,7 @@ jobs:
         run: |
           (cd dist && python -m http.server 8765 &)
           sleep 2
-          python test/blocks.py servers apis crypto crypto-classical crypto-hashing crypto-symmetric crypto-asymmetric crypto-signatures crypto-pki blockchain netsec tls ipsec cloud wireshark defend wireshark-ref vpn nmap cookies httpclient code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue wifi ble lowpower lora wltest formats crypto-collisions
+          python test/blocks.py servers apis crypto crypto-classical crypto-hashing crypto-symmetric crypto-asymmetric crypto-signatures crypto-pki blockchain netsec tls ipsec cloud wireshark defend wireshark-ref vpn nmap cookies httpclient code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue wifi ble lowpower lora wltest formats crypto-collisions itp-intro itp-magic itp-cert itp-pcap itp-binary itp-decode itp-inventory itp-tunnels itp-api itp-extract itp-triage
           python test/labs.py
           python test/hacklab.py
           python test/netviz.py
@@ -61,6 +65,7 @@ jobs:
           python test/httpclientviz.py
           python test/cryptoviz.py
           python test/formatsviz.py
+          python test/itpviz.py
           python test/codeviz.py
           python test/ascii.py
           python test/theme.py

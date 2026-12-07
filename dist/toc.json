@@ -11381,6 +11381,7 @@
    "title": "Wireshark Packet Analysis",
    "sub": "Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector",
    "part": "proj",
+   "section": "Tools and hardening",
    "time": 170,
    "level": "intermediate",
    "sections": [
@@ -11492,6 +11493,7 @@
    "title": "Scanning with Nmap",
    "sub": "How scans work and what each reply means, host discovery, service and OS detection, NSE scripts, saving and comparing results, and how a scan looks to the defender",
    "part": "proj",
+   "section": "Tools and hardening",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -11639,6 +11641,7 @@
    "title": "The HTTP Client Workbench",
    "sub": "Send and read requests, keep them in shareable collections with safe secrets, read the connection and the certificate, map a site from what it publishes, and look up what a name or an address is: the three modes of iTERMiNAL’s HTTP client, and the real work each is for",
    "part": "proj",
+   "section": "Tools and hardening",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -11735,6 +11738,7 @@
    "title": "Defending Your Mac and Servers",
    "sub": "Think in threats, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
    "part": "proj",
+   "section": "Tools and hardening",
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -11836,11 +11840,597 @@
    ]
   },
   {
-   "id": "capstone",
+   "id": "itp-intro",
    "num": 87,
+   "title": "Field Projects: How They Work",
+   "sub": "Ten real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 30,
+   "level": "core",
+   "sections": [
+    {
+     "id": "map",
+     "text": "The ten projects",
+     "level": 2
+    },
+    {
+     "id": "loop",
+     "text": "One loop for every project",
+     "level": 2
+    },
+    {
+     "id": "setup",
+     "text": "Set up the lab folder",
+     "level": 2
+    },
+    {
+     "id": "report",
+     "text": "The report",
+     "level": 2
+    },
+    {
+     "id": "tool",
+     "text": "How the tool is used here",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-intro-check"
+   ]
+  },
+  {
+   "id": "itp-magic",
+   "num": 88,
+   "title": "P01: What Is Really on This USB Stick?",
+   "sub": "Identify files by their bytes, not their names; find a file hidden inside another; read a file’s shape as a picture; repair a damaged PNG from its own CRC; and read the names a folder remembers after the files are gone",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 90,
+   "level": "core",
+   "sections": [
+    {
+     "id": "magic",
+     "text": "Names lie; bytes rarely do",
+     "level": 2
+    },
+    {
+     "id": "polyglot",
+     "text": "One file inside another",
+     "level": 2
+    },
+    {
+     "id": "map",
+     "text": "A file as a picture",
+     "level": 2
+    },
+    {
+     "id": "crc",
+     "text": "Damaged, not dead",
+     "level": 2
+    },
+    {
+     "id": "dsstore",
+     "text": "What the folder remembers",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: the same work from the command line",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-magic-pr#0",
+    "itp-magic-pr#1",
+    "itp-magic-pr#2",
+    "itp-magic-pr#3",
+    "itp-magic-pr#4",
+    "itp-magic-pr#5",
+    "itp-magic-pr#6",
+    "itp-magic-pr#7",
+    "itp-magic-ex1",
+    "itp-magic-ex2",
+    "itp-magic-check"
+   ]
+  },
+  {
+   "id": "itp-cert",
+   "num": 89,
+   "title": "P02: Why Does This HTTPS Connection Fail?",
+   "sub": "Build a private CA, serve one good and five broken certificates on localhost, read them as DER, and say exactly which check fails, why two tools word it differently, and what the fix on the server is; without ever turning a check off",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "checks",
+     "text": "What a client checks",
+     "level": 2
+    },
+    {
+     "id": "der",
+     "text": "Read a certificate as bytes",
+     "level": 2
+    },
+    {
+     "id": "fp",
+     "text": "Fingerprints",
+     "level": 2
+    },
+    {
+     "id": "serve",
+     "text": "Serve each case",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: a public test site",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-cert-pr#0",
+    "itp-cert-pr#1",
+    "itp-cert-pr#2",
+    "itp-cert-pr#3",
+    "itp-cert-pr#4",
+    "itp-cert-pr#5",
+    "itp-cert-ex1",
+    "itp-cert-ex2",
+    "itp-cert-check"
+   ]
+  },
+  {
+   "id": "itp-pcap",
+   "num": 90,
+   "title": "P03: What Happened on the Wire?",
+   "sub": "Read a short capture field by field and byte by byte: the pcap and pcapng containers, Ethernet, IPv4, UDP, DNS and TCP, the timing of each phase, and the IPv4 checksum worked by hand",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 75,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "files",
+     "text": "A capture is a file with records",
+     "level": 2
+    },
+    {
+     "id": "read",
+     "text": "Twelve frames, one conversation",
+     "level": 2
+    },
+    {
+     "id": "csum",
+     "text": "The IPv4 checksum",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: capture your own",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-pcap-pr#0",
+    "itp-pcap-pr#1",
+    "itp-pcap-pr#2",
+    "itp-pcap-pr#3",
+    "itp-pcap-pr#4",
+    "itp-pcap-pr#5",
+    "itp-pcap-pr#6",
+    "itp-pcap-ex1",
+    "itp-pcap-ex2",
+    "itp-pcap-check"
+   ]
+  },
+  {
+   "id": "itp-binary",
+   "num": 91,
+   "title": "P04: What Will This Program Load and Do?",
+   "sub": "Read ELF, Mach-O and PE files without running them: what each will load, which sections are code and which are data, where something is packed, what an ad-hoc signature proves, and what mangled names reveal; then find what a tampered copy changes",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "formats",
+     "text": "Three formats, one idea",
+     "level": 2
+    },
+    {
+     "id": "load",
+     "text": "What will it load?",
+     "level": 2
+    },
+    {
+     "id": "symbols",
+     "text": "Names inside the program",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: your own programs",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-binary-pr#0",
+    "itp-binary-pr#1",
+    "itp-binary-pr#2",
+    "itp-binary-pr#3",
+    "itp-binary-pr#4",
+    "itp-binary-pr#5",
+    "itp-binary-pr#6",
+    "itp-binary-ex1",
+    "itp-binary-ex2",
+    "itp-binary-check"
+   ]
+  },
+  {
+   "id": "itp-decode",
+   "num": 92,
+   "title": "P05: What Does This Phishing Kit Hide?",
+   "sub": "Read a phishing email as a mail server, its link as a browser, and its attachment as its author hoped nobody would: authentication results, a user-info and Punycode trick, four layers of encoding, a single-byte XOR, and a JWT signed with the kit’s own secret",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "headers",
+     "text": "Read the envelope first",
+     "level": 2
+    },
+    {
+     "id": "url",
+     "text": "Read the link right to left",
+     "level": 2
+    },
+    {
+     "id": "layers",
+     "text": "Peel the attachment",
+     "level": 2
+    },
+    {
+     "id": "jwt",
+     "text": "The token in the link",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: decoding from the shell",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-decode-pr#0",
+    "itp-decode-pr#1",
+    "itp-decode-pr#2",
+    "itp-decode-pr#3",
+    "itp-decode-pr#4",
+    "itp-decode-pr#5",
+    "itp-decode-pr#6",
+    "itp-decode-ex1",
+    "itp-decode-check"
+   ]
+  },
+  {
+   "id": "itp-inventory",
+   "num": 93,
+   "title": "P06: What Is Listening, and Who Can Reach It?",
+   "sub": "List every listening port on your own Mac, containers and lab hosts, read its bind address as a reach, compare what is with what should be, and fix the gaps; with an optional Proxmox layer",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "bind",
+     "text": "Bound to what?",
+     "level": 2
+    },
+    {
+     "id": "inventory",
+     "text": "From sockets to an inventory",
+     "level": 2
+    },
+    {
+     "id": "proxmox",
+     "text": "Proxmox: one more layer (optional)",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: your own Mac",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-inventory-pr#0",
+    "itp-inventory-pr#1",
+    "itp-inventory-pr#2",
+    "itp-inventory-pr#3",
+    "itp-inventory-pr#4",
+    "itp-inventory-pr#5",
+    "itp-inventory-pr#6",
+    "itp-inventory-ex1",
+    "itp-inventory-ex2",
+    "itp-inventory-check"
+   ]
+  },
+  {
+   "id": "itp-tunnels",
+   "num": 94,
+   "title": "P07: How Do I Reach the Machine I Cannot Reach?",
+   "sub": "Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "lab",
+     "text": "The lab",
+     "level": 2
+    },
+    {
+     "id": "kinds",
+     "text": "Three kinds of forward",
+     "level": 2
+    },
+    {
+     "id": "jump",
+     "text": "Jump hosts and your keys",
+     "level": 2
+    },
+    {
+     "id": "vnc",
+     "text": "A desktop through the tunnel",
+     "level": 2
+    },
+    {
+     "id": "background",
+     "text": "Tunnels that outlive the terminal",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-tunnels-pr#0",
+    "itp-tunnels-pr#1",
+    "itp-tunnels-pr#2",
+    "itp-tunnels-pr#3",
+    "itp-tunnels-pr#4",
+    "itp-tunnels-pr#5",
+    "itp-tunnels-pr#6",
+    "itp-tunnels-ex1",
+    "itp-tunnels-ex2",
+    "itp-tunnels-check"
+   ]
+  },
+  {
+   "id": "itp-api",
+   "num": 95,
+   "title": "P08: Make the Terminal Do the Boring Part",
+   "sub": "Drive iTERMiNAL from a dependency-free Python client over its local socket API, record its events, write a browser smoke test, and account for every lock that keeps the API safe",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 120,
+   "level": "advanced",
+   "sections": [
+    {
+     "id": "locks",
+     "text": "The door and its locks",
+     "level": 2
+    },
+    {
+     "id": "framing",
+     "text": "Lines, not messages",
+     "level": 2
+    },
+    {
+     "id": "events",
+     "text": "What the app tells you",
+     "level": 2
+    },
+    {
+     "id": "exec",
+     "text": "Commands on a host, with nobody watching",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-api-ex1",
+    "itp-api-pr#0",
+    "itp-api-pr#1",
+    "itp-api-pr#2",
+    "itp-api-pr#3",
+    "itp-api-pr#4",
+    "itp-api-pr#5",
+    "itp-api-pr#6",
+    "itp-api-ex2",
+    "itp-api-check"
+   ]
+  },
+  {
+   "id": "itp-extract",
+   "num": 96,
+   "title": "P09: Get the Data Out of the Page",
+   "sub": "Extract a catalogue from a lab bookshop on your own Mac: read robots.txt and the sitemap, select fields with CSS and XPath, prefer structured data, crawl within stated bounds, and deliver a checked table",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "ask",
+     "text": "Ask the site first",
+     "level": 2
+    },
+    {
+     "id": "select",
+     "text": "Point at the data",
+     "level": 2
+    },
+    {
+     "id": "crawl",
+     "text": "A bounded crawl",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-extract-pr#0",
+    "itp-extract-pr#1",
+    "itp-extract-pr#2",
+    "itp-extract-pr#3",
+    "itp-extract-pr#4",
+    "itp-extract-pr#5",
+    "itp-extract-pr#6",
+    "itp-extract-ex1",
+    "itp-extract-ex2",
+    "itp-extract-check"
+   ]
+  },
+  {
+   "id": "itp-triage",
+   "num": 97,
+   "title": "P10: Something Is Wrong on This Machine",
+   "sub": "Work a two-part incident from start to finish: a password spray that succeeded, read from a synthetic sshd log, and a PATH hijack rebuilt safely in your own lab account; preserve, scope, contain, recover and report",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "order",
+     "text": "The order of work",
+     "level": 2
+    },
+    {
+     "id": "log",
+     "text": "Read the login log",
+     "level": 2
+    },
+    {
+     "id": "path",
+     "text": "Which sudo will run?",
+     "level": 2
+    },
+    {
+     "id": "assistant",
+     "text": "Asking for help without leaking",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-triage-pr#0",
+    "itp-triage-pr#1",
+    "itp-triage-pr#2",
+    "itp-triage-pr#3",
+    "itp-triage-pr#4",
+    "itp-triage-pr#5",
+    "itp-triage-pr#6",
+    "itp-triage-ex1",
+    "itp-triage-ex2",
+    "itp-triage-check"
+   ]
+  },
+  {
+   "id": "capstone",
+   "num": 98,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
+   "section": "Capstones and next steps",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -11928,10 +12518,11 @@
   },
   {
    "id": "web-capstone",
-   "num": 88,
+   "num": 99,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
+   "section": "Capstones and next steps",
    "time": 180,
    "level": "intermediate",
    "sections": [
@@ -12005,10 +12596,11 @@
   },
   {
    "id": "next",
-   "num": 89,
+   "num": 100,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
+   "section": "Capstones and next steps",
    "time": 30,
    "level": "intermediate",
    "sections": [
@@ -12091,7 +12683,7 @@
   },
   {
    "id": "cheats",
-   "num": 90,
+   "num": 101,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -12199,7 +12791,7 @@
   },
   {
    "id": "cisco",
-   "num": 91,
+   "num": 102,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -12719,7 +13311,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 92,
+   "num": 103,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -12796,7 +13388,7 @@
   },
   {
    "id": "fixes",
-   "num": 93,
+   "num": 104,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",

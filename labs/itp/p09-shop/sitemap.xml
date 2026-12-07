@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://localhost:8000/</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/page-1.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/page-2.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/category/networking.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/category/formats.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/category/security.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/the-quiet-packet/index.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/hex-and-the-city/index.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/a-field-guide-to-ports/index.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/certificates-at-dawn/index.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/the-bastion-diaries/index.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/entropy-for-breakfast/index.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/robots-who-ask-first/index.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/seventeen-selectors/index.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/the-last-checksum/index.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/ledger-of-logs/index.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/unicode-unmasked/index.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>http://localhost:8000/catalogue/small-mercies-of-make/index.html</loc><lastmod>2026-03-14</lastmod></url>
+</urlset>

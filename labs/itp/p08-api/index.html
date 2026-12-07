@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lab search</title></head>
+<body>
+<h1>Lab search</h1>
+<form id="search" onsubmit="go(event)"><input name="q" placeholder="search the lab notes"><button>Search</button></form>
+<ul id="results"></ul>
+<script>
+var NOTES = ['hex viewer basics', 'certificate chains', 'pcap headers', 'ssh jump hosts', 'hexdump one-liners'];
+function go(e) { e.preventDefault(); var q = e.target.q.value.toLowerCase(); var ul = document.getElementById('results'); ul.innerHTML = '';
+  NOTES.filter(function (n) { return n.indexOf(q) >= 0; }).forEach(function (n) { var li = document.createElement('li'); li.textContent = n; ul.appendChild(li); }); }
+</script>
+</body></html>

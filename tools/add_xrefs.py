@@ -67,6 +67,17 @@ XREFS = [
     ('computers', 'Dump something real', 'tip', 'What the bytes mean',
      '`file` guessed each type from a few bytes at the start, the **signature**. [File Formats](#formats) is the next step: the signatures of common formats, the chunks most binary files are built from, a dozen real files to click through byte by byte, '
      'and a single file that is a PNG, a PDF and a ZIP at once.'),
+    # Projects part: the Field Projects (iTERMiNAL) put these chapters to work on one real question each
+    ('ssh', 'Servers on a private network are often reachable only via a **bastion** or jump host.', 'tip', 'Try it on a real bastion',
+     '[P07: How Do I Reach the Machine I Cannot Reach?](#itp-tunnels) builds a three-host Docker lab with a bastion and two internal services that listen only on their own loopback, '
+     'and has you reach both with ProxyJump and `-L`, prove every listener is on `127.0.0.1`, and see why agent forwarding to a jump host is the wrong tool.'),
+    ('capture', 'The file is in pcap format.', 'tip', 'Read a capture byte by byte',
+     '[P03: What Is Actually on the Wire?](#itp-pcap) takes a small capture apart without Wireshark: the pcap header, each frame’s Ethernet, IP and TCP or UDP fields, the checksums, and a DNS answer, with a lab that lights up the bytes behind every field.'),
+    ('ports', 'Each line is a program (`COMMAND`) listening on an address and port.', 'tip', 'Turn this into an inventory',
+     '[P06: What Is Listening, and Who Can Reach It?](#itp-inventory) does this for every machine you run: listeners, bind addresses, container ports published on all interfaces, and an inventory in YAML that says what *should* be true.'),
+    ('xml', 'CSS selectors can find elements by name, class, attribute and position', 'tip', 'Selectors on a real page',
+     '[P09: Get the Data Out of the Page](#itp-extract) uses CSS and XPath to extract a catalogue from a lab bookshop, with robots.txt, a bounded crawl and JSON-LD, and a lab that highlights what each selector matches.'),
+
 ]
 
 

@@ -1,7 +1,7 @@
 from lib import *
 
 # Projects part, after "Scanning with Nmap". Chapter file 43p-2a-httpclient.gm.
-# Source: the iTERMiNAL HTTP client (https://github.com/JUPiTER-JVCK/iTERMiNAL, version 4.2.0, Swift sources at commit 7e644b7): checked file by file against the
+# Source: the iTERMiNAL HTTP client (https://github.com/JUPiTER-JVCK/iTERMiNAL, version 6.2.3, Swift sources at commit 1b734af; first written against 4.2.0 at 7e644b7): checked file by file against the
 # chapter and the labs. The rules the labs apply are in src/ws-9-httpclient-engine.js (window.__hc) and are checked by test/httpclientviz.py.
 # Widgets (src/ws-9-httpclient.js): hcpolicy, hcresolve, hcheaders, hcmap, hcwho.
 
@@ -51,7 +51,7 @@ blocks = [
     Which certificate do you present? Where does your name point? In [HTTP and TLS](#http) you asked with `curl`, and in [DNS](#dns) with `dig`. This chapter is the next step:
     a **workbench** where the request, the response, the connection behind it and the lookups around it are in front of you at once, and where the useful requests can be saved, shared and repeated.'''),
     CALLOUT('note', 'About the tool in this chapter',
-            'The workbench is the **HTTP client** pane of iTERMiNAL, a macOS terminal app, described here as of version 4.2.0 (the source at commit `7e644b7`). It has three modes: **Request**, **Explore** and **Lookup**. '
+            'The workbench is the **HTTP client** pane of iTERMiNAL, a macOS terminal app, described here as of version 6.2.3 (the source at commit `1b734af`). It has three modes: **Request**, **Explore** and **Lookup**. '
             'The book teaches the ideas, so they carry over: each feature is set beside the `curl`, `dig` or `openssl` command that does the same job, and the five labs are models of the client’s rules that run in this page and send nothing. '
             'If you use Postman, Insomnia, Bruno, the JetBrains HTTP Client or a browser’s DevTools you will recognise most of it. Where the program and this chapter ever disagree, the program is right and the chapter is out of date.'),
     CALLOUT('danger', 'Use it on what is yours',
@@ -193,6 +193,7 @@ blocks = [
        'The address is the normalised one actually sent, so a bare host copies as `https://…`. Header rows that are switched off are left out.',
        '**Copy as cURL, Variables Filled In** copies the request as it would be sent, **secrets and all**, and says so in the banner, because the clipboard is where secrets leak.',
        'A pasted command’s options that this client does not apply (`-k`, proxies, multipart forms, a body read from a file) are **named in the banner** (“Not applied: …”), never silently dropped. In particular `-k` is not applied: the certificate rules do not bend.'),
+    P('''**Copy as Code** (beside it in the ⋯ menu) gives the same request as code in a language’s own HTTP library: **Python** (`requests`), **JavaScript** (`fetch`), **Go** (`net/http`) and **Swift** (`URLSession`). Every value is written as a string literal escaped by that language’s rules, so a quote, a backslash, a line break, `$`, `${` or `\\(` in a header or the body is sent as typed and cannot end the literal or run anything; each snippet prints the status and the body. Like cURL, it comes as written or with variables filled in, and says which.'''),
     RUN('''
         def q(s):
             return "'" + s.replace("'", "'" + chr(92) + "''") + "'"
@@ -221,6 +222,10 @@ blocks = [
     CALLOUT('why', 'History as a lab notebook',
             'Debugging is mostly remembering what you already tried. A history that records failures, filters by every word and survives a relaunch turns “I think it worked yesterday with the other token” into a row you can load and send again. Pin the one request that finally worked: it is your reference when the next regression arrives. '
             'And because history is written to disk, the masking rules in the previous section matter here more than anywhere.'),
+
+    H3('From the Browser: the Cache list and the Network view', 'browser'),
+    P('''Two doors lead from iTERMiNAL’s built-in Browser into the client. The sidebar’s **Cache** list shows the pages the Browser has loaded, newest first. It is the one list where a click **sends** something: a plain GET of an address the Browser already opened, with the Browser’s user agent, and with its cookies only when **Send cookies** is on (it is off by default, so a fetch does not carry a signed-in session unless that is the point). What is sent appears in the builder before the answer arrives.'''),
+    P('''The Browser’s **Network** view lists the pages it was served and the `fetch` and `XMLHttpRequest` calls its scripts made, each with **Send to HTTP Client** (“Loaded into the HTTP client. Nothing was sent.”), **Copy as cURL** and **Copy as Code**. It is honest about its limits: WebKit tells an app about navigations and script calls, not about images, styles or plain script loads, so the list never claims to be a full capture. Safari’s Web Inspector shows everything, and the two can be read side by side.'''),
 
     H2('Collections, environments and secrets', 'collections'),
     P('''One request in front of you is a probe. Twenty requests that a team shares, aimed at three environments, with credentials that must not leak, is a **collection**, and it is where API tools earn their keep. Here a collection is a **folder of `.http` files**: the plain-text format that JetBrains’ HTTP Client and VS Code’s REST Client share. That choice is the whole design. A collection lives in your repository, it shows up in a pull request as a readable diff, and it opens in other editors. There is also an app-owned collection, **Saved Requests**, for things that belong to no project.'''),
@@ -276,8 +281,13 @@ Content-Type: {{contentType}}
        '`{{$processEnv}}` and `{{$dotenv}}` are **refused on purpose**. A file that came from elsewhere must not be able to read this Mac’s environment, where cloud and database credentials often live. The last preset in the lab shows the refusal.',
        'Keep `http-client.private.env.json` in `.gitignore`. The Keychain keeps secrets *out of the files*; it does not stop you from committing a file you wrote them into.'),
     CALLOUT('gotcha', 'What a collection is not',
-            'It is not a test runner: there is no “run every request in this file”, and no assertions. It does not import Postman or Insomnia collections, does not sync between Macs and does not watch the folder for changes (the list refreshes when it appears, after each save and from a refresh button). '
+            'It is not a test runner: there is no “run every request in this file”, and no assertions. It imports Postman collections (below) but not Insomnia’s, does not sync between Macs and does not watch the folder for changes (the list refreshes when it appears, after each save and from a refresh button). '
             'Response scripts in a file are kept and not run. For a regression suite, keep the `.http` file as the readable source of what the requests are, and drive the same requests from your test code.'),
+
+    H3('Importing a Postman collection', 'postman'),
+    P('''**Import…** in the collections list reads a Postman export: a collection in format **v2.0 or v2.1** becomes the text of one `.http` file, and a Postman environment becomes values for `http-client.env.json`. Version 1 is refused. Nothing is written until the pane has shown you what will be written, and where. Two rules make it safe to import a file someone sent you:'''),
+    UL('**Credentials are not written into the file.** A bearer token, a Basic password or an API key that the collection held as plain text becomes a ``{{variable}}``, with a note to set it as a secret in an environment. A collection variable whose value looks like a credential is left out for the same reason.',
+       '**Nothing is dropped in silence.** What Postman does that this client does not (pre-request and test scripts, multipart and file bodies, sign-in schemes other than Bearer, Basic and API key, random-data variables) becomes a line in the import notes. Every request is written, read back, and kept only if it reads back as the same request.'),
 
     H2('The Connection tab: what the response does not say', 'connection'),
     P('''A response is the end of a story. The **Connection** tab (a padlock summary on the status line opens it) is the rest of it, held in memory with the response and never written to history. For a redirect there is one block per hop, numbered (`1. 301 https://…`), with the final hop last. It only **observes**: it records the system’s verdict on trust and never alters it.'''),
@@ -306,7 +316,8 @@ Content-Type: {{contentType}}
         ['Serial, SHA-256, SHA-1', 'identifiers', 'fingerprints are how you compare “this is the same certificate” out of band'],
         ['Other extensions', 'anything the app does not read, by name or OID, with its size and “(critical)”', 'honesty: it lists what it skipped'],
     ], 'Reading a certificate row'),
-    P('''Each row has **Copy SHA-256**, **Copy PEM**, **Export PEM…** and **Open in Bytes** (the DER form, for the Bytes panel’s ASN.1 structure view). Certificates the server sent that the app could not read are counted (“N more could not be read”), not hidden.'''),
+    P('''Each row has **Copy SHA-256**, **Copy PEM**, **Export PEM…**, **Export DER…** and **Open in #HEX** (the DER bytes in the #HEX panel; the Bytes panel’s **ASN.1 / DER** tool reads them as a tree). Certificates the server sent that the app could not read are counted (“N more could not be read”), not hidden.'''),
+    P('''For the whole chain there is **Copy Chain PEM** and **Export Chain**: **PEM, One File…** (every certificate in order, the form `curl --cacert` and most servers read) or **PKCS #12 Trust Store…**, which asks for a password (pre-filled with `changeit`, the Java default; ASCII only) and writes a trust store a Java client can load. The certificates in it are not secret and are not encrypted; the password only satisfies the format. [P02: Why Does This HTTPS Connection Fail?](#itp-cert) uses these exports on a lab chain.'''),
     TABLE(['The failure', 'What you see here', 'The usual cause and fix'], [
         ['**Expired**', 'a red “days left”, and a refusal reason from the system', 'renewal failed silently (a changed DNS record, a changed firewall). Fix the renewal, and add expiry monitoring so a person is told at 30 days'],
         ['**Name not covered**', '“Does not cover” beside a system refusal', 'the certificate was issued for `example.com` and the site is `www.example.com`; or `*.example.com` was expected to cover `a.b.example.com` (it does not: one label) or `example.com` itself (it does not)'],
@@ -352,6 +363,7 @@ Content-Type: {{contentType}}
     CALLOUT('gotcha', 'What it cannot see: pages that draw themselves',
             'Extract reads the response as the server sent it. It never runs the page’s scripts, so a page that builds its content in the browser (a single-page application) shows little, and the Overview says so. '
             'The usual way round is the one this chapter is built for: open DevTools’ Network tab on the real page, find the request that fetched the data (it is almost always JSON), and send *that* in Request mode. You skip the scraping and get the structured data the page itself used.'),
+    P('''A middle way is in **Scripts & styles**: the addresses *written out* in the scripts and stylesheets you already fetched, such as the API paths a front end calls (`"/api/v1/users"`), the modules it imports and the fonts and pictures a stylesheet points at. They are read, never run: only string literals in a script (up to the first `${` of a template literal) and `url(…)` and `@import` in CSS. An address a script builds while it runs is missed, and a string that merely looks like a path is listed. Nothing found is fetched; Explore adds the ones on the same site to its map, marked as found. And any response body can go to the #HEX panel with **Open in #HEX** when you need its bytes rather than its text.'''),
     H3('The query box', 'queries'),
     P('''The query box asks the response a question, scraper-style. Which language you use depends on what the response is:'''),
     TABLE(['Language', 'Use it for', 'Supported', 'An example'], [
@@ -597,7 +609,7 @@ Content-Type: {{contentType}}
        'Send a request you did not ask for, guess paths, or follow links by itself.',
        'Run page scripts, or the response and pre-request scripts in a `.http` file; log in for you; or hold cookies between sends.',
        'Send binary request bodies or multipart forms; use a proxy or `-k` from a pasted `curl` command.',
-       'Run every request in a file as a test suite; import Postman or Insomnia collections; sync collections between Macs or over SFTP; watch collection folders for changes; read `{{$processEnv}}` or `{{$dotenv}}`.',
+       'Run every request in a file as a test suite; import Insomnia collections (Postman v2.x imports; v1 does not); sync collections between Macs or over SFTP; watch collection folders for changes; read `{{$processEnv}}` or `{{$dotenv}}`.',
        'Choose a DNS resolver, use DNS-over-HTTPS, validate DNSSEC, check propagation, fetch OCSP or CRL, or verify Certificate Transparency.',
        'Geolocate from the Connection tab. That is a deliberate step in Lookup only.'),
     P('''The `http.sent` event is the only scripting hook: it is published when a request finishes (an Explore `get` included) with the pane, the method, the **redacted** address (no `?code=…` and no `user:password@`) and either the status or the error. There are no `http.*` commands, so a script can *watch* the client but cannot drive it.'''),
@@ -1122,4 +1134,4 @@ CHAPTER = chapter('httpclient', 'The HTTP Client Workbench',
                    'Read a certificate and a set of security headers as notes, not a grade, and name the five common certificate failures',
                    'Map a site from robots.txt and sitemaps without guessing, apply RFC 9309 matching, and explain why robots.txt is not access control',
                    'Look up a name or address, read its address kind and DNS records, and say which lookup service learns what'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-2a-httpclient.gm')
+                  blocks, terms, level='intermediate', part='proj', file='43p-2a-httpclient.gm', section='Tools and hardening')

@@ -1,0 +1,51 @@
+# Field Projects lab (P07, tunnels): one bastion and two internal hosts that only the bastion can reach.
+# Start it with ./lab.sh up. Read README.md first. Nothing here is published beyond 127.0.0.1 on your Mac.
+name: itp-lab
+
+x-sshd: &sshd
+  restart: on-failure
+  volumes:
+    # your lab public key, read-only; ./lab.sh keys makes it. No key is baked into an image.
+    - ${ITP_KEYS:-~/lab/itp/keys}/itp_lab_ed25519.pub:/etc/ssh/authorized_keys/lab:ro
+
+services:
+  bastion:                          # the only host you can reach from your Mac: SSH on 127.0.0.1:2222
+    <<: *sshd
+    build: ./node
+    hostname: itp-bastion
+    ports:
+      - "127.0.0.1:2222:22"
+    networks:
+      edge:
+        ipv4_address: 10.78.0.10
+      inner:
+        ipv4_address: 10.79.0.10
+
+  web:                              # an internal web server; nginx listens on this host's own loopback only
+    <<: *sshd
+    build: ./web
+    hostname: itp-web
+    networks:
+      inner:
+        ipv4_address: 10.79.0.20
+
+  vnc:                              # an internal desktop; the VNC server listens on this host's own loopback only
+    <<: *sshd
+    build: ./vnc
+    hostname: itp-vnc
+    networks:
+      inner:
+        ipv4_address: 10.79.0.21
+
+networks:
+  edge:                             # used only by the bastion, so that Docker can publish its port
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.78.0.0/24
+  inner:
+    driver: bridge
+    internal: true                  # no route out: the internal hosts cannot reach your network or the internet
+    ipam:
+      config:
+        - subnet: 10.79.0.0/24
