@@ -159,6 +159,7 @@
       f(o + 2, 2, 'segment length', len, 'ln', 'Big-endian, counts itself (2 bytes) but not the marker. So no segment holds more than 65,533 bytes.');
       if (m === 0xc0 || m === 0xc2) { info.h = u16be(u, o + 5); info.w = u16be(u, o + 7); f(o + 4, len - 2, 'frame header', info.w + ' x ' + info.h + ', ' + u[o + 9] + ' component(s), ' + u[o + 4] + '-bit', 'da'); }
       else if (m === 0xe0) f(o + 4, len - 2, 'APP0 data', printable(ascii(u, o + 4, 5)) + ' v' + u[o + 9] + '.' + hx(u[o + 10]), 'me');
+      else if (P.jpgApp && P.jpgApp(u, o, m, len, f, info)) { /* an APP segment a later file knows how to take apart (Exif, XMP) */ }
       else if (m === 0xfe) f(o + 4, len - 2, 'comment', printable(ascii(u, o + 4, Math.min(len - 2, 60))), 'pd', 'Readers skip comments: a favourite place to hide data, and the length a collision attack changes.');
       else f(o + 4, len - 2, name.split(' ')[0] + ' data', len - 2 + ' bytes', 'da');
       o += 2 + len;
@@ -168,7 +169,8 @@
       }
     }
     if (o < u.length) f(o, u.length - o, 'after EOI', u.length - o + ' bytes', 'pd');
-    return { kind: 'JPEG image', fields: fs, info: info, img: 'image/jpeg' };
+    fs.sort(function (a, b) { return a.o - b.o; });
+    return { kind: 'JPEG image', fields: fs, info: info, img: 'image/jpeg', exif: info.exif, xmp: info.xmp };
   };
 
   var ZM = { 0: 'stored', 8: 'deflate', 12: 'bzip2', 14: 'LZMA', 93: 'Zstandard', 99: 'AES encrypted' };
@@ -510,14 +512,14 @@
       rows.map(function (r) { return '<div class="fm-lr" role="row" style="min-height:' + Math.max(24, Math.min(70, Math.round(Math.sqrt(r.z - r.a) * 3))) + 'px"><span role="cell"><code>' + hx(r.a, 4) + '</code> <span class="fm-dim">' + (r.z - r.a) + ' B</span></span>' + r.cells + '</div>'; }).join('') + '</div>';
   }
   window.__fmt = { b64: b64, toB64: toB64, hx: hx, hexs: hexs, u16le: u16le, u16be: u16be, u32le: u32le, u32be: u32be, ascii: ascii, latin1: latin1, printable: printable, crc32: crc32, inflate: inflate,
-    md5states: md5states, sha1states: sha1states, sha256hex: sha256hex, P: P, detect: detect, pdfWalk: pdfWalk, pdfSVG: pdfSVG, hexHTML: hexHTML, legend: legend, narrow: narrow, wrap: wrap, chips: chips, pressChip: pressChip, find: find, rfind: rfind, lanesHTML: lanesHTML };
+    F: F, NAMES: null, md5states: md5states, sha1states: sha1states, sha256hex: sha256hex, P: P, detect: detect, pdfWalk: pdfWalk, pdfSVG: pdfSVG, hexHTML: hexHTML, legend: legend, narrow: narrow, wrap: wrap, chips: chips, pressChip: pressChip, find: find, rfind: rfind, lanesHTML: lanesHTML };
 
   /* ================= fmtanat ================= */
-  var NAMES = { png: 'PNG', gif: 'GIF', jpg: 'JPEG', bmp: 'BMP', zip: 'ZIP', gz: 'gzip', pdf: 'PDF', elf: 'ELF', macho: 'Mach-O', pe: 'PE (.exe)', wasm: 'WebAssembly', pcap: 'pcap' };
+  var NAMES = window.__fmt.NAMES = { png: 'PNG', gif: 'GIF', jpg: 'JPEG', bmp: 'BMP', zip: 'ZIP', gz: 'gzip', pdf: 'PDF', elf: 'ELF', macho: 'Mach-O', pe: 'PE (.exe)', wasm: 'WebAssembly', pcap: 'pcap' };
   W.fmtanat = function (args) {
     var S = args.samples || [], cur = args.pick || (S[0] && S[0].id), sel = -1, data, res;
     var r = wrap(args.title || 'Anatomy of a file, byte by byte', args.sub || 'Real files, each the smallest valid one of its kind (from Ange Albertini\'s corkami collection). Every byte is coloured by what it is. Click a byte or a row of the table to see what that field means; the parser here reads the file the way the real reader does.');
-    var b = h('div', { html: (S.length > 1 ? '<div class="fm-chips" data-role="pick">' + chips(S.map(function (s) { return [s.id, NAMES[s.id] || s.id]; }), cur, 'data-s') + '</div>' : '') +
+    var b = h('div', { html: (S.length > 1 ? '<div class="fm-chips" data-role="pick">' + chips(S.map(function (s) { return [s.id, s.label || NAMES[s.id] || s.id]; }), cur, 'data-s') + '</div>' : '') +
       '<div class="fm-kind" data-kind aria-live="polite"></div><div class="fm-two"><div class="fm-left"><div data-hex></div><div data-leg></div></div><div class="fm-right"><div class="fm-det" data-det aria-live="polite"></div><div class="fm-prev" data-prev></div></div></div>' +
       '<details class="fm-tbl-wrap"><summary>All fields as a table</summary><div class="tw"><table class="fm-tbl" data-tbl></table></div></details>' });
     r.appendChild(b);
@@ -529,9 +531,12 @@
         '<tr><th>bytes</th><td><code>' + hexs(data, f.o, Math.min(f.n, 12)) + (f.n > 12 ? ' …' : '') + '</code></td></tr>' + (f.val ? '<tr><th>means</th><td data-val>' + esc(f.val) + '</td></tr>' : '') + '</table>' + (f.note ? '<p class="fm-note">' + K.inl(f.note) + '</p>' : '');
       $$('[data-f]', b).forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-f') === sel); });
       $$('tr[data-row]', b).forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-row') === sel); });
+      var hb = $('.fm-hex', b), first = hb && $('.fm-hx [data-f="' + sel + '"]', hb);   // a long file scrolls inside its box: bring the field into view there, not the page
+      if (first && hb.scrollHeight > hb.clientHeight) { var top = first.getBoundingClientRect().top - hb.getBoundingClientRect().top; if (top < 24 || top > hb.clientHeight - 24) hb.scrollTop += top - 40; }
     }
     function preview() {
       var p = $('[data-prev]', b), s = S.filter(function (x) { return x.id === cur; })[0], html = '';
+      if (res.render) { p.innerHTML = ''; res.render(p, data, s); return; }
       if (res.img) html = '<figure><img class="fm-pix" alt="the image as the browser decodes it" src="data:' + res.img + ';base64,' + s.b64 + '"><figcaption>What an image reader makes of it' + (res.info && res.info.w ? ': ' + res.info.w + ' x ' + res.info.h + ' pixels, drawn large' : '') + '.</figcaption></figure>';
       else if (cur === 'pdf') { var wk = pdfWalk(data); html = '<figure>' + (wk.ok ? pdfSVG(wk) : '') + '<figcaption>A reader follows ' + wk.steps.map(function (x) { return esc(x.t); }).join(' → ') + ' and draws the page.</figcaption></figure>'; }
       else if (cur === 'zip') html = '<div class="fm-term"><b>$ unzip -l zip.zip</b>' + res.entries.map(function (e) { return '\n' + e.usize + '  ' + esc(e.name); }).join('') + '</div><p class="fm-note">Contents of <code>' + esc(res.entries[0].name) + '</code>: <code>' + esc(printable(ascii(data, res.entries[0].data, res.entries[0].csize))) + '</code> (stored, not compressed).</p>';
@@ -551,7 +556,7 @@
       }, function (e) { el.textContent = 'WebAssembly refused it: ' + e.message; });
     }
     function draw() {
-      var s = S.filter(function (x) { return x.id === cur; })[0]; data = b64(s.b64); res = P[cur](data); sel = -1;
+      var s = S.filter(function (x) { return x.id === cur; })[0]; data = b64(s.b64); res = P[s.kind || cur](data); sel = -1;
       $('[data-kind]', b).innerHTML = '<b>' + esc(res.kind) + '</b> · ' + data.length + ' bytes · ' + res.fields.length + ' fields';
       $('[data-hex]', b).innerHTML = hexHTML(data, res.fields, { cols: narrow() ? 8 : 16 });
       $('[data-leg]', b).innerHTML = legend(res.fields);

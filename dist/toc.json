@@ -390,9 +390,9 @@
    "id": "formats",
    "num": 3,
    "title": "File Formats",
-   "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, a dozen real files byte by byte, and one file that is a PNG, a PDF and a ZIP at once",
+   "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once",
    "part": "found",
-   "time": 60,
+   "time": 80,
    "level": "beginner",
    "sections": [
     {
@@ -421,6 +421,11 @@
      "level": 2
     },
     {
+     "id": "everyday",
+     "text": "Everyday files: sound, video, archives, documents",
+     "level": 2
+    },
+    {
      "id": "direction",
      "text": "Reading from the start, reading from the end",
      "level": 2
@@ -428,6 +433,16 @@
     {
      "id": "executables",
      "text": "Programs are files too",
+     "level": 2
+    },
+    {
+     "id": "jpeg",
+     "text": "Inside a JPEG",
+     "level": 2
+    },
+    {
+     "id": "metadata",
+     "text": "Metadata: what a file says about itself",
      "level": 2
     },
     {
@@ -460,6 +475,7 @@
    "items": [
     "fmt-ex-sniff",
     "fmt-ex-png-chunks",
+    "fmt-ex-wav",
     "fmt-checkpoint"
    ]
   },
@@ -2204,6 +2220,11 @@
     {
      "id": "protections",
      "text": "Protections: SIP, TCC and Full Disk Access",
+     "level": 2
+    },
+    {
+     "id": "mac-formats",
+     "text": "What macOS files are made of",
      "level": 2
     },
     {

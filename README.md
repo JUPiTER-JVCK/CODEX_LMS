@@ -7,8 +7,8 @@ an HTTP client workbench, hardening, log triage and incident response). It is on
 self-contained web page with runnable Python and JavaScript, a simulated terminal, interactive labs, exercises
 with automatic checks, quizzes and projects.
 
-- 94 chapters in 12 parts, 887 command cards, 425 exercises
-- A **File Formats** chapter in Foundations and a **Hash Collisions** chapter in Security, built on Ange Albertini's [corkami](https://github.com/corkami) work: a dozen real minimal files to take apart byte by byte, six character sets, signature checks, a working PNG + PDF + ZIP polyglot, and real MD5 and SHA-1 collision pairs whose files show different pictures (see *File formats and hash collisions* below)
+- 94 chapters in 12 parts, 887 command cards, 426 exercises
+- A **File Formats** chapter in Foundations and a **Hash Collisions** chapter in Security, built on Ange Albertini's [corkami](https://github.com/corkami) work: a dozen real minimal files to take apart byte by byte, six character sets, signature checks, a working PNG + PDF + ZIP polyglot, and real MD5 and SHA-1 collision pairs whose files show different pictures; then everyday files (WAV, MP3, MP4, WebP, tar, .docx), how a JPEG stores a picture, what a photo's metadata gives away, packet headers drawn the RFC way, and the files macOS is made of (see *File formats and hash collisions* below)
 - A **Wireless** section at the end of Networking: five chapters on Wi-Fi (WPA2, WPA3, 802.1X), Bluetooth and BLE, Zigbee, Thread and Matter, LoRa and LoRaWAN, and testing wireless security. Each has real protocol captures made for the book that you can open in the page (a field tree with hex and bit views), download as `.pcap` and open in Wireshark or a hex viewer, plus scripts that verify the keys, MICs and replay rules and a Lua module for Wireshark (see *The Wireless section* below)
 - An **Ethical Hacking** part between Security and Projects: 12 chapters from scope and law through OSINT, DNS, enumeration, physical/local access, user and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern (cloud, container, supply-chain) attack surface, to detection and reporting, with a capstone (see below); each opens with a picture of its central idea and carries 42 interactive models (kill chain, scope checker, ARP poisoning, attack-path graphs, a detection scatter plot built from the lab's own log and more)
 - A **Security** part of twelve chapters (cryptography, encryption, trust and PKI, blockchain, network security), with twenty interactive labs, seven step-through message sequences and a dozen diagrams placed inside the sections that teach them (see *The Security part* below)
@@ -252,8 +252,24 @@ The sample files are the real ones, kept in `data/corkami/` with their sources a
 | Two files, one MD5 (`collswitch`) | Hash Collisions (PNG and PDF) | corkami's colliding pairs: the two changed bytes, the three hashes, the path each file's reader takes and what each shows |
 | One ciphertext, two keys (`gcmtwokeys`) | Symmetric Encryption, AEAD | one AES-GCM ciphertext and tag that Web Crypto decrypts under two keys, to two different valid ZIPs |
 
+The posters about everyday formats, JPEG, photo metadata, packet headers and macOS files are redrawn the same way, on the
+book's own sample files (`data/samples/`, made by `tools/make_samples.py`, see `data/samples/NOTICE.md`) and on three packets
+built byte by byte in `chapters/samples.py`:
+
+| Lab | Where you find it | What it shows |
+|---|---|---|
+| Anatomy of a file (`fmtanat`), everyday files | File Formats | WAV (waveform and samples), MP3 (tags and frames), MP4 (the box tree and its sample table), WebP, tar (each 512-byte header and its checksum) and .docx (a ZIP of XML: the text and who wrote it) |
+| Anatomy of a file (`fmtanat`), macOS | System, Processes & macOS Tools | a binary plist converted to XML, a universal binary as `lipo -detailed_info` shows it, a xar (`.pkg`) whose TOC checksum is verified, and `.icns` icons |
+| How JPEG stores a picture (`jpegdct`) | File Formats | colour split into Y, Cb and Cr, 4:2:0 sampling, one 8 x 8 block through the DCT, quantisation and back, zigzag order and the 64 patterns, all recomputed as you move the quality slider |
+| Baseline and progressive (`jpegscans`) | File Formats | the same picture cut off after each scan: a progressive file sharpens, a baseline file fills from the top |
+| One photo, taken apart (`exifmap`) | File Formats, OSINT | the APP segments, every IFD entry byte by byte, what a stranger learns (place, camera serial, time), a thumbnail that still shows what was cropped, the Orientation tag, and stripping APP1 |
+| A header, the RFC way (`hdrgrid`) | How Networks Work (IPv4), Packet Capture (TCP) | Ethernet, IPv4, TCP, UDP and ICMP fields on a 32-bit grid over the real bytes; a router hop (TTL - 1 and a new checksum), a flipped bit, and the one's-complement sum the receiver checks, pseudo-header included |
+
+How Networks Work also gets RFC 791's IPv4 header as an ASCII figure. `tools/add_formats.py` places the networking, Packet Capture and
+macOS material in `data/book.json` (idempotent, `--check` in CI).
+
 Also: the upload section of Web and API Attacks (format confusion, with an exercise that flags polyglot uploads), evidence hashing in Defence and Reporting, the pcap file format in Wireshark, the MD5 rows in the PKI failure table, and pointers from How Computers Work, Hashing and MACs and Digital Signatures.
-`test/formatsviz.py` checks that every pair really collides (and that SHA-256 tells them apart) and drives each lab.
+`test/formatsviz.py` checks that every pair really collides (and that SHA-256 tells them apart), that the book's own samples open in Python's standard readers and the packets' checksums verify, and drives each lab.
 
 ## Ethical Hacking course
 
@@ -372,6 +388,9 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `test/cryptoviz.py` | every Security lab driven by clicks, in both themes and at phone width |
 | `chapters/ch_found_formats.py`, `chapters/corkami.py`, `data/corkami/` | the File Formats chapter (`02a-formats.gm`, Foundations), the helper that embeds the corkami sample files (and builds the polyglot and the character-set tables), and the files themselves with their sources in `NOTICE.md` |
 | `src/ws-9-fmt-a.js`, `src/ws-9-fmt-b.js`, `src/formats.add.css` | the format parsers, hex view and labs (`ppmlab`, `charsets`, `magicid`, `fmtanat`, `polyglot`) and the collision and key-commitment labs (`mdtrace`, `collswitch`, `gcmtwokeys`) |
+| `src/ws-9-fmt-c.js`, `src/ws-9-fmt-d.js`, `src/ws-9-net-hdr.js` | the parsers for Exif, WAV, MP3, MP4, WebP, tar, .docx, binary plists, universal binaries, xar and .icns; the `exifmap`, `jpegdct` and `jpegscans` labs; the `hdrgrid` packet-header lab |
+| `chapters/samples.py`, `data/samples/`, `tools/make_samples.py` | the helper that embeds the book's own sample files and builds the header-lab packets, the files (described in `NOTICE.md`), and the script that made them (needs Pillow and ffmpeg; the build does not) |
+| `tools/add_formats.py` | places the IPv4 figure, the `hdrgrid` labs and the "What macOS files are made of" section in `data/book.json` (idempotent) |
 | `test/formatsviz.py` | every collision pair really collides, and every format and collision lab driven by clicks, both themes, phone width and the console |
 | `data/outcache.json` | real outputs of the runnable blocks in `chapters/*.py` (`test/blocks.py --update` refreshes them) |
 | `src/engine.js` | page engine: rendering, navigation, search, progress, runners, earlier widgets |
@@ -450,10 +469,11 @@ Also `--html` (serve the page and open a browser), `--extract DIR` and `--help`.
 Needs Python 3 and Playwright, pinned to the version CI uses (`python3 -m pip install playwright==1.63.0 && python3 -m playwright install chromium`),
 and Node 20.19+ for the labs.
 
-    python3 tools/add_labs.py --check     # the four placement scripts: "nothing to do" means data/book.json is current
+    python3 tools/add_labs.py --check     # the five placement scripts: "nothing to do" means data/book.json is current
     python3 tools/add_figures.py --check
     python3 tools/add_xrefs.py --check
     python3 tools/add_hack_lab.py --check
+    python3 tools/add_formats.py --check
     python3 tools/chapters.py      # chapters/*.py -> data/new/*.json
     python3 tools/build.py         # -> dist/index.html, dist/toc.json (and pub.html for the Claude artifact host)
     git diff --exit-code -- dist/index.html dist/toc.json   # dist/ is committed: rebuild it with every change to a chapter or the engine
@@ -472,7 +492,7 @@ and Node 20.19+ for the labs.
     python3 test/cookieviz.py      # the cookie labs
     python3 test/httpclientviz.py  # the HTTP Client Workbench labs, and the rules behind them
     python3 test/cryptoviz.py      # the Security part's cryptography, PKI, blockchain and network-security labs
-    python3 test/formatsviz.py     # File Formats and Hash Collisions: the pairs collide, every lab, themes, phone width
+    python3 test/formatsviz.py     # File Formats and Hash Collisions: the pairs collide, the samples, every lab (headers too), themes, phone width
     python3 test/codeviz.py        # Learn to Code: every Bit mission in both languages, the steppers and editors, phone width
     python3 test/ascii.py          # diagrams and command output on a monospace grid (--hinting mimics a Linux CI renderer)
     python3 test/theme.py          # System / Light / Dark button, persistence, live OS changes

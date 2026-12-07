@@ -24,6 +24,8 @@ jobs:
         run: python tools/add_xrefs.py --check
       - name: Ethical Hacking lab files and missions are up to date
         run: python tools/add_hack_lab.py --check
+      - name: Packet-header and macOS-format labs are placed in their chapters
+        run: python tools/add_formats.py --check
       - name: Build
         run: |
           python tools/chapters.py

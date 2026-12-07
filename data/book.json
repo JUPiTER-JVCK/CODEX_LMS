@@ -6399,6 +6399,48 @@
      "line": 252
     },
     {
+     "t": "p",
+     "text": "Every IP packet starts with the same header. RFC 791 drew it in 1981 as rows of 32 bits, and every RFC since has drawn headers the same way, so it is worth learning to read the picture:",
+     "line": 252,
+     "_fmt": "hdr-ipv4"
+    },
+    {
+     "t": "code",
+     "lang": "ascii",
+     "attrs": {},
+     "code": "       0                   1                   2                   3\n       0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1\n      ┌───────┬───────┬───────────┬───┬───────────────────────────────┐\n      │version│  IHL  │   DSCP    │ECN│         total length          │\n      ├───────┴───────┴───────────┴───┼─────┬─────────────────────────┤\n      │        identification         │flags│     fragment offset     │\n      ├───────────────┬───────────────┼─────┴─────────────────────────┤\n      │      ⟪y:TTL⟫      │   ⟪c:protocol⟫    │        ⟪r:header checksum⟫        │\n      ├───────────────┴───────────────┴───────────────────────────────┤\n      │                        ⟪g:source address⟫                         │\n      ├───────────────────────────────────────────────────────────────┤\n      │                      ⟪g:destination address⟫                      │\n      ├───────────────────────────────────────────────────────────────┤\n      │                  ⟪d:options (only when IHL > 5)⟫                  │\n      └───────────────────────────────────────────────────────────────┘\n\n      one row = 32 bits = 4 bytes; five rows = the usual 20-byte header. Bit 0 is the most significant\n      bit of the first byte, and every number is big-endian (\"network byte order\").\n      flags: 0, DF (don't fragment), MF (more fragments).   protocol: 1 ICMP, 6 TCP, 17 UDP",
+     "line": 252,
+     "_fmt": "hdr-ipv4"
+    },
+    {
+     "t": "widget",
+     "name": "hdrgrid",
+     "args": {
+      "packets": [
+       {
+        "id": "syn",
+        "label": "TCP SYN to port 443",
+        "hex": "525400123502a483e71234560800450000401c464000400626d8c0a801175db8d822ce4e01bb8c1f5e2a00000000b002ffff3b750000020405b4010303060101080a1f3c2a5d0000000004020000"
+       },
+       {
+        "id": "dns",
+        "label": "DNS query (UDP)",
+        "hex": "525400123502a483e71234560800450000397a10400040113d3bc0a80117c0a80101c82200350025a9583b1d01000001000000000000076578616d706c6503636f6d0000010001"
+       },
+       {
+        "id": "ping",
+        "label": "ping (ICMP echo)",
+        "hex": "525400123502a483e71234560800450000545e210000400124eec0a801175db8d8220800a49004d2000069b529dd0007d00008090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637"
+       }
+      ],
+      "pick": "syn",
+      "layer": "ipv4",
+      "sub": "The real bytes of a packet your Mac would send: the first packet of a connection to a web server. Click a field to see its bits. Then press \"through a router\" a few times: the TTL drops by one and the header checksum is rewritten, exactly as at every hop. Flip a bit and see why a damaged packet is dropped."
+     },
+     "line": 252,
+     "_fmt": "hdr-ipv4"
+    },
+    {
      "t": "h",
      "level": 3,
      "text": "Time to live",
@@ -32019,6 +32061,120 @@
     {
      "t": "h",
      "level": 2,
+     "text": "What macOS files are made of",
+     "id": "mac-formats",
+     "line": 971,
+     "_fmt": "mac-formats"
+    },
+    {
+     "t": "p",
+     "text": "Much of macOS is built from a handful of file formats, some shared with every system and some its own. Four you meet all the time: **property lists** (settings, `launchd` jobs and the `Info.plist` inside every app), **universal binaries** (almost every program), **xar** archives (every `.pkg` installer) and **.icns** icons (every app). Here is one of each, small enough to read whole; [File Formats](#formats) explains the general ideas.",
+     "line": 971,
+     "_fmt": "mac-formats"
+    },
+    {
+     "t": "widget",
+     "name": "fmtanat",
+     "args": {
+      "samples": [
+       {
+        "id": "bplist",
+        "kind": "bplist",
+        "label": "binary plist",
+        "b64": "YnBsaXN0MDDVAQIDBAUGBwoKC1VMYWJlbF8QEFByb2dyYW1Bcmd1bWVudHNZUnVuQXRMb2FkWUtlZXBBbGl2ZV8QD1N0YW5kYXJkT3V0UGF0aFdsYWIuYXBpoggJXxAZL29wdC9ob21lYnJldy9iaW4vcHl0aG9uM18QIC9Vc2Vycy9sZWFybmVyL2xhYi9hcGlfc2VydmVyLnB5CV8QGi9Vc2Vycy9sZWFybmVyL2xhYi9hcGkubG9nCBMZLDZAUlpdeZydAAAAAAAAAQEAAAAAAAAADAAAAAAAAAAAAAAAAAAAALo="
+       },
+       {
+        "id": "fat",
+        "kind": "fat",
+        "label": "universal binary",
+        "b64": "yv66vgAAAAIAAAAHAAAAAwAAAEAAAADAAAAABQEAAAwAAAAAAAABAAAAACAAAAAFAAAAAAAAAAAAAAAAAAAAAM767f4HAAAAAwAAAAIAAAACAAAAiAAAAAAAAAABAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAADAAAAAAAAAAAUAAAAAAAAAAAAAAAUAAABQAAAAAQAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaiq4AQAAAIPsBM2AAAAAAM/67f4MAAABAAAAAAIAAAAAAAAAAAAAAAAAIAAAAAAA"
+       },
+       {
+        "id": "xar",
+        "kind": "xar",
+        "label": "xar (.pkg)",
+        "b64": "eGFyIQAcAAEAAAAAAAABXgAAAAAAAALEAAAAAXjarVJBkoMgELznFZZ3A2I0miLkti/IPoAAKrUqlpCU2dcvjLpVqexxTzY9TU87DL3MfRc91GS1Gc5xusdxpAZhpB6ac/x5/UjK+MJ2dOYT20XUGeE/ERWtEl/23kfWPTt1jm3L0zhUImrq2irHMEUrAtbqb8WIJwEEC7R5LIaT4s5HSJzug5AUCc6S9HDF1YkUpzzz+hdJuFTrTkVa+thrb8kdBxTRTg2Na1nmL65w4ddQ5DXfGjCot4Ce2wax/SUfx04LCIGMcMol1vlQfYy2C7ObuC/I5O8BVWlG6hs/liUh4pgfi/JG6rQiQuFSkjwlSlY455yid6e1BZ9Eqx//0OHNaBkh+p0h7Y1UDBeHA0UAgbxryXKcUhTAwlg1MS69JSDgGl8MI242UTOZ+8is43XtWTgA756jYuEdKQII5MD9A7eq68zezY4iOMPOBGXYQwSLSBGs5Q/rCtWIm07ytG7Sw2sDh4Ym+N+ip3KIc/pIZWxsbyBmcm9tIGluc2lkZSBhIHhhciBhcmNoaXZlLgo="
+       },
+       {
+        "id": "icns",
+        "kind": "icns",
+        "label": ".icns",
+        "b64": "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"
+       }
+      ],
+      "title": "Four macOS formats, byte by byte",
+      "sub": "The book's own samples (tools/make_samples.py). Click a byte or a row to read it. Notice how often the reader starts at the end, or follows an offset: the binary plist and the universal binary are both tables of pointers."
+     },
+     "line": 971,
+     "_fmt": "mac-formats"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Format",
+      "Starts with",
+      "Where you meet it",
+      "Look inside with"
+     ],
+     "rows": [
+      [
+       "property list",
+       "`bplist00`, or `<?xml`",
+       "`~/Library/Preferences`, LaunchAgents, `Info.plist` in every app",
+       "`plutil -p FILE`, `plutil -convert xml1 -o - FILE`, `defaults read`"
+      ],
+      [
+       "universal binary",
+       "`CA FE BA BE`",
+       "`/usr/bin`, `/Applications/*.app/Contents/MacOS`",
+       "`file`, `lipo -archs`, `lipo -thin arm64 FILE -output OUT`"
+      ],
+      [
+       "Mach-O (one slice)",
+       "`CF FA ED FE`",
+       "each slice of the above; `.dylib` libraries",
+       "`otool -hl` (headers and load commands), `otool -L` (libraries it needs)"
+      ],
+      [
+       "xar, flat `.pkg`",
+       "`xar!`",
+       "installer packages",
+       "`pkgutil --expand Some.pkg /tmp/x`, `xar -tf Some.pkg`"
+      ],
+      [
+       "`.icns` icon",
+       "`icns`",
+       "`Contents/Resources` of every app",
+       "`iconutil -c iconset app.icns`, `sips -s format png`"
+      ],
+      [
+       "disk image `.dmg`",
+       "a 512-byte `koly` trailer at the **end**",
+       "downloads",
+       "`hdiutil imageinfo`, `hdiutil attach`"
+      ]
+     ],
+     "title": "macOS file formats and the tools that read them",
+     "line": 971,
+     "_fmt": "mac-formats"
+    },
+    {
+     "t": "p",
+     "text": "Some metadata is not in the file at all. macOS keeps **extended attributes** beside a file's bytes. Browsers and other apps set `com.apple.quarantine` on everything they download, and that flag is what makes Gatekeeper ask whether you really want to open it; `com.apple.metadata:kMDItemWhereFroms` records the address it came from. `ls -l@` shows them, `cp` keeps them, and a file rebuilt with `cat a > b` does not have them.",
+     "line": 971,
+     "_fmt": "mac-formats"
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "ls -l@ ~/Downloads | head                       # an @ after the permissions: the file has attributes\nxattr -l ~/Downloads/SOMEFILE                     # list them with their values\nmdls -name kMDItemWhereFroms ~/Downloads/SOMEFILE  # where it was downloaded from\nfile /usr/bin/* | grep -c universal                # how many of Apple's tools are universal binaries",
+     "line": 971,
+     "_fmt": "mac-formats"
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "Pipe recipes",
      "id": "recipes",
      "line": 974
@@ -45843,6 +45999,40 @@
      "t": "p",
      "text": "The first byte `45` is \"version 4, header length 5 words of 4 bytes\". `06` at offset 9 is the protocol number for TCP (17 is UDP, 1 is ICMP). The TCP header is 44 bytes, not 20, because of 24 bytes of options: the MSS, window scale, timestamps and SACK that tcpdump printed in brackets. You will write a parser like this against live sockets in [Python for networking](#py-net).",
      "line": 362
+    },
+    {
+     "t": "p",
+     "text": "The same kind of SYN, drawn field by field. Choose the TCP layer to find the ports, the sequence number and the SYN flag that the summary line showed as `[S]`, and the options (`mss 1460, wscale 6, sackOK`) that only a SYN carries. The checksum panel adds up the pseudo-header from IP too, which is why `tcpdump -vv` can say \"cksum ... (correct)\".",
+     "line": 362,
+     "_fmt": "hdr-tcp"
+    },
+    {
+     "t": "widget",
+     "name": "hdrgrid",
+     "args": {
+      "packets": [
+       {
+        "id": "syn",
+        "label": "TCP SYN to port 443",
+        "hex": "525400123502a483e71234560800450000401c464000400626d8c0a801175db8d822ce4e01bb8c1f5e2a00000000b002ffff3b750000020405b4010303060101080a1f3c2a5d0000000004020000"
+       },
+       {
+        "id": "dns",
+        "label": "DNS query (UDP)",
+        "hex": "525400123502a483e71234560800450000397a10400040113d3bc0a80117c0a80101c82200350025a9583b1d01000001000000000000076578616d706c6503636f6d0000010001"
+       },
+       {
+        "id": "ping",
+        "label": "ping (ICMP echo)",
+        "hex": "525400123502a483e71234560800450000545e210000400124eec0a801175db8d8220800a49004d2000069b529dd0007d00008090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637"
+       }
+      ],
+      "pick": "syn",
+      "layer": "tcp",
+      "title": "The SYN, layer by layer"
+     },
+     "line": 362,
+     "_fmt": "hdr-tcp"
     },
     {
      "t": "h",
