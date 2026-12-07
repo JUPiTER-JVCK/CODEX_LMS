@@ -12201,8 +12201,68 @@
    ]
   },
   {
-   "id": "capstone",
+   "id": "itp-tunnels",
    "num": 94,
+   "title": "P07: How Do I Reach the Machine I Cannot Reach?",
+   "sub": "Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "lab",
+     "text": "The lab",
+     "level": 2
+    },
+    {
+     "id": "kinds",
+     "text": "Three kinds of forward",
+     "level": 2
+    },
+    {
+     "id": "jump",
+     "text": "Jump hosts and your keys",
+     "level": 2
+    },
+    {
+     "id": "vnc",
+     "text": "A desktop through the tunnel",
+     "level": 2
+    },
+    {
+     "id": "background",
+     "text": "Tunnels that outlive the terminal",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-tunnels-pr#0",
+    "itp-tunnels-pr#1",
+    "itp-tunnels-pr#2",
+    "itp-tunnels-pr#3",
+    "itp-tunnels-pr#4",
+    "itp-tunnels-pr#5",
+    "itp-tunnels-pr#6",
+    "itp-tunnels-ex1",
+    "itp-tunnels-ex2",
+    "itp-tunnels-check"
+   ]
+  },
+  {
+   "id": "capstone",
+   "num": 95,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -12293,7 +12353,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 95,
+   "num": 96,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -12370,7 +12430,7 @@
   },
   {
    "id": "next",
-   "num": 96,
+   "num": 97,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -12456,7 +12516,7 @@
   },
   {
    "id": "cheats",
-   "num": 97,
+   "num": 98,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -12564,7 +12624,7 @@
   },
   {
    "id": "cisco",
-   "num": 98,
+   "num": 99,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -13084,7 +13144,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 99,
+   "num": 100,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -13161,7 +13221,7 @@
   },
   {
    "id": "fixes",
-   "num": 100,
+   "num": 101,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",

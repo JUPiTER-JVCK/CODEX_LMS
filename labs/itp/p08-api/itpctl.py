@@ -36,9 +36,17 @@ class Lines:
         return out
 
 
+def read_token(path=TOKEN_FILE):
+    """The app writes the token file 0600. Refuse one that anybody else can read: it may have been copied or changed."""
+    mode = os.stat(path).st_mode & 0o777
+    if mode & 0o077:
+        sys.exit('%s is mode %o; it should be 600 (chmod 600 it, or turn the API off and on again)' % (path, mode))
+    return open(path).read().strip()
+
+
 class Client:
     def __init__(self, path=SOCK, token=None):
-        self.token = token or open(TOKEN_FILE).read().strip()
+        self.token = token or read_token()
         self.s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         self.s.connect(path)
         self.lines = Lines()
