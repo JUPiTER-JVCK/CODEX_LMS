@@ -297,6 +297,7 @@ blocks = [
     launchctl print gui/$(id -u)/lab.api | grep -E 'state|pid|last exit'
     curl -s http://127.0.0.1:8080/health
     '''),
+    P('''A property list does not have to be XML. macOS writes most of its own as **binary** plists, which start with `bplist00`; `launchd` reads either, `plutil -p` prints either, and `plutil -convert xml1` turns a binary one into text. [System, Processes & macOS Tools](#system) takes one apart byte by byte.'''),
     P('''`KeepAlive` means launchd restarts the process whenever it exits, so `kill` it and watch a new PID appear in `launchctl print`.
     To stop it for good, unload it with `launchctl bootout gui/$(id -u)/lab.api` and delete the plist. `launchd` paths must be absolute:
     there is no `~` expansion and no shell `PATH`, which is the cause of most "it works in Terminal but not as a service" problems.'''),

@@ -1,4 +1,5 @@
 from lib import *
+import samples
 
 # Ethical Hacking, chapter 2 of 12.
 
@@ -156,6 +157,8 @@ for name in sorted(hosts):
     P('''**Metadata** is the other accidental leak. A photograph from a phone carries the device model and, unless the setting is off, **GPS coordinates**; an Office document or PDF carries the author, the software, sometimes the folder path and the printer; a spreadsheet remembers deleted sheets.
     `exiftool` reads all of it, and `exiftool -all=` strips it.'''),
     WIDGET('hkexif'),
+    P('''Where do those tags live? Inside the JPEG, before the picture: a small TIFF structure in the `APP1` segment, with the GPS position in its own directory and, often, a thumbnail made before any crop. Here is one photo taken apart; [File Formats](#formats) explains the structure byte by byte.'''),
+    WIDGET('exifmap', b64=samples.jpegs()['photo'], title='One photo, taken apart', sub='A phone-style JPEG: the Exif tags a stranger can read, the thumbnail that still shows what was cropped out, and what is left after stripping. Click any tag to see its bytes.'),
     CMD('exiftool', 'sec-audit', 'brew:exiftool', 'Read and remove metadata in photos, PDFs and Office documents.',
         'exiftool [options] FILE...',
         ['`exiftool` prints every tag it can find. For a photo that usually includes the camera, the time and, if location services were on, the position. For documents it shows the author, the application and the creation and modification dates.',

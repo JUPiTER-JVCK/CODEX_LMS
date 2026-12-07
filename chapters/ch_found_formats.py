@@ -1,5 +1,6 @@
 from lib import *
 import corkami
+import samples
 
 # Foundations, after How Computers Work. What is inside a file: numbers, character sets, signatures, chunks, and why one file
 # can be several kinds at once. Built on Ange Albertini's corkami work (formats, pocs, pics): the sample files are his
@@ -125,6 +126,23 @@ blocks = [
        '**PDF**: plain text, mostly. The `xref` table near the end lists the byte offset of every object, and `startxref` gives the offset of the table.',
        '**pcap**: a 24-byte header (the magic number also gives the byte order), then each packet with a 16-byte record header: time, captured length, original length. This is what [Wireshark](#wireshark) reads.'),
 
+    H2('Everyday files: sound, video, archives, documents', 'everyday'),
+    P('''The same few ideas build the files you open every day. Here are six of the book's own, each small enough to read whole: a quarter of a second of sound as WAV and as MP3, one second of video as MP4, a tiny WebP picture, a tar archive and a Word document. Each shows what its reader makes of it: a waveform you can play, the frames of the MP3, the box tree of the MP4, a `tar -tvf` listing, the text of the document.'''),
+    WIDGET('fmtanat', samples=samples.samples('wav', 'mp3', 'mp4', 'webp', 'tar', 'docx'), title='Six everyday files',
+           sub='The book\'s own samples, made by tools/make_samples.py. Every byte is coloured by its role; click one to read it, and look under the hex for what the file means to the program that opens it.'),
+    TABLE(['Format', 'Built from', 'How a piece gives its size', 'How the reader finds the end'], [
+        ['WAV, AVI, WebP (RIFF)', 'chunks: 4-letter id, size, data', '4 bytes, **little-endian**', 'the sizes add up to the RIFF size'],
+        ['MP3', 'frames, each with a 4-byte header that starts with 11 set bits', 'not stored: computed from the bit rate and sample rate in the header', 'the next sync word, or the end of the file'],
+        ['MP4, MOV, M4A, HEIC', 'boxes inside boxes', '4 bytes, **big-endian**, before the type', 'the box sizes; `moov` is the index, `mdat` the data'],
+        ['tar', '512-byte header blocks, each followed by the file', '11 **octal digits in ASCII**', 'two blocks of zeros'],
+        ['DOCX, XLSX, PPTX, EPUB, JAR, APK', 'a ZIP of XML and other files', 'ZIP\'s sizes', 'ZIP\'s end record, then the parts it lists'],
+    ], 'How everyday formats are built'),
+    UL('**WAV** is the simplest sound file there is: a header, then the samples, one number after another. Look at the waveform, then at the 40 dots under it: each dot is two bytes of the `data` chunk.',
+       '**MP3** has no header for the whole file. It is a run of independent frames, each beginning with the sync word `FF Fx`, so a player (or a radio receiver) can start anywhere. The title is in an ID3 tag glued to the front, and an older one in the last 128 bytes.',
+       '**MP4** nests boxes: `moov` holds the index (how long each frame is and where it starts) and `mdat` only the encoded frames. A phone recording that stops before `moov` is written will not play, and "fast start" moves `moov` to the front so a browser can play while downloading.',
+       '**tar** writes numbers as octal text, a choice from 1979 that let any machine read the archive. It has no index and no compression: `tar -czf` runs the whole stream through gzip.',
+       '**.docx** is a ZIP. Unzip it and the text is in `word/document.xml`, and the author is in `docProps/core.xml`.'),
+
     H2('Reading from the start, reading from the end', 'direction'),
     P('''Most readers start at offset 0. Two of the most important formats do not. A **ZIP** reader starts at the **end**: it scans backwards for the 22-byte **end of central directory** record (`PK 05 06`), which says where the central directory is; the directory lists every file and where its data starts. A **PDF** reader also starts at the end, at `startxref`,
     which gives the offset of the cross-reference table, which gives the offset of every object.'''),
@@ -166,6 +184,49 @@ blocks = [
     $ xxd -l 8 /bin/ls
     00000000: cafe babe 0000 0002                      ........
     '''),
+
+    H2('Inside a JPEG', 'jpeg'),
+    P('''The JPEG segments above are only the wrapper. The picture itself is not stored as pixels at all. JPEG (1992) is built on two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves, and only one of them throws anything away:'''),
+    ASCII('''
+      RGB pixels
+      ──▶ ⟪c:YCbCr⟫                 split brightness (Y) from colour (Cb, Cr)
+      ──▶ ⟪c:4:2:0⟫                 keep colour at half width and half height: a quarter of it
+      ──▶ ⟪c:8 × 8 blocks⟫          cut each plane into blocks of 64 numbers
+      ──▶ ⟪y:DCT⟫                   rewrite each block as 64 pattern weights: nothing lost yet
+      ──▶ ⟪r:÷ table, round⟫        divide by the quantisation table and round: the lossy step
+      ──▶ ⟪g:zigzag + Huffman⟫      order coarse to fine, code the run of zeros in a few bits
+      ──▶ .jpg
+    '''),
+    WIDGET('jpegdct', b64=samples.jpegs()['base']),
+    P('''Things to try: drag the quality to 5 and the picture breaks into its 8 × 8 blocks; click a block on the edge of the monitor and see how many coefficients survive. Switch to **what was lost**: the errors sit on edges and text, never on flat areas. Switch to **Cb** or **Cr**, then compare 4:2:0 with 4:4:4: halving the colour removes three quarters of the colour numbers, and you can hardly see it.
+    That is also why JPEG is the wrong format for screenshots, diagrams and text: sharp edges are exactly what it discards, and PNG keeps every pixel.'''),
+    TABLE(['Picture', 'Use', 'Why'], [
+        ['a photograph', 'JPEG, HEIC (iPhone), WebP or AVIF', 'lossy coding hides its losses in natural texture; files are 10 to 20 times smaller than lossless'],
+        ['a screenshot, diagram, logo or text', 'PNG (or lossless WebP)', 'lossless: sharp edges and flat colours compress well and stay exact'],
+        ['something you will edit again', 'a lossless format', 'every JPEG save rounds again, so the damage builds up'],
+        ['an animation', 'a video format, animated WebP or APNG', 'GIF is limited to 256 colours per frame'],
+    ], 'Which image format, and why'),
+    H3('Baseline and progressive'),
+    P('''A **baseline** JPEG stores each block completely, left to right, top to bottom. A **progressive** JPEG stores the picture in several **scans**: first the average colour of every block (the DC coefficient), then the coarsest patterns, then finer ones, then extra bits of precision. On a slow connection it appears blurry at once and sharpens, instead of arriving one strip at a time. Here your browser decodes both files after receiving only part of them:'''),
+    WIDGET('jpegscans', prog=samples.jpegs()['prog'], base=samples.jpegs()['base']),
+
+    H2('Metadata: what a file says about itself', 'metadata'),
+    P('''Most formats carry data **about** their contents: who made the file, when, with what, and sometimes where. In a phone photo it is the **Exif** block: a complete little TIFF file inside the JPEG's `APP1` segment, with its own byte order, its own directories of tags (**IFDs**) and its own offsets. The location is in a separate GPS directory, found through a pointer in the first one; a second, smaller JPEG, the **thumbnail**, hangs off the end of the chain. Next to it, an XMP segment holds the same kind of data as plain XML.'''),
+    WIDGET('exifmap', b64=samples.jpegs()['photo']),
+    P('''The photo was cropped to the mug, but the editor left the old thumbnail behind, and the thumbnail shows the whole desk, the sticky note included. Software that rebuilds the thumbnail when it edits a photo avoids this; not all software has. The serial number is quieter but worse: it is the same in every picture the camera takes, so it links photos posted under different names. [OSINT](#hack-osint) shows how investigators use exactly these tags.'''),
+    TABLE(['Format', 'Where the metadata is', 'What it often holds'], [
+        ['JPEG', '`APP1` Exif (TIFF directories), `APP1` XMP, `APP13` IPTC', 'camera, serial number, time, GPS position, thumbnail, author'],
+        ['HEIC (iPhone photos)', 'an Exif item inside the ISO boxes, as in MP4', 'the same as JPEG'],
+        ['PNG', '`tEXt`, `iTXt`, `zTXt` and `eXIf` chunks', 'software, comments, sometimes a full Exif block'],
+        ['PDF', 'the Info dictionary and an XMP stream; old versions left by incremental updates', 'author, producing software, creation and change dates, text you thought you deleted'],
+        ['DOCX, XLSX, PPTX', '`docProps/core.xml` and `app.xml`; comments and tracked changes', 'author, last person to save it, company, total editing time'],
+        ['MP3', 'ID3v2 at the start, ID3v1 in the last 128 bytes', 'title, artist, cover picture, encoder'],
+        ['MP4, MOV', 'times in `mvhd`; `udta` and `meta` boxes', 'creation time and, for phone videos, the place'],
+        ['tar, ZIP', 'every header', 'user and group names, times, permissions'],
+        ['any file on a Mac', 'extended attributes, outside the file\'s bytes', 'where it was downloaded from, the quarantine flag'],
+    ], 'Where metadata hides'),
+    CALLOUT('tip', 'Before you share a file',
+            '''Look first: `exiftool photo.jpg` (from Homebrew) lists every tag, and `exiftool -all= photo.jpg` removes them. On an iPhone, the share sheet's **Options** can turn off location for one photo. For documents, Word and Pages can remove personal information when saving, and exporting a PDF afresh drops old versions. Remember that stripping cannot remove what is *in* the picture: a street sign, a reflection, the view from a window.'''),
 
     H2('Parse a PNG yourself', 'parse'),
     P('''A parser for a TLV format is a loop: read the length and type, take that many bytes, check the CRC, jump to the next chunk. Here it is for the 84-byte PNG from above. Once the chunks are found, the pixel data is just the `IDAT` contents decompressed with zlib: one filter byte, then one bit per pixel for this black-and-white image. Run it:'''),
@@ -353,6 +414,48 @@ blocks += [
        assert [c[2] for c in chunks(bytes(bad))] == [True, False, True, True], "A changed byte in stEg should fail its CRC"
        assert "meet at the usual place" in out, "Print the text of the ancillary chunk"
        '''),
+    EX('fmt-ex-wav', 'Write a WAV file by hand', 'py',
+       '''Write `wav(samples, rate)` that returns the bytes of a mono, 16-bit PCM WAV file, using only `struct`: `RIFF`, the size of everything after it, `WAVE`; a `fmt ` chunk of 16 bytes (format 1, channels 1, sample rate, byte rate, block align 2, bits 16); then a `data` chunk holding the samples as signed 16-bit little-endian numbers.
+       Make 10 ms of a 440 Hz tone at 8000 samples per second, print the first 44 bytes in hex, then the file's length.''',
+       '''
+       import math, struct
+
+       def wav(samples, rate):
+           data = b"".join(struct.pack("<h", s) for s in samples)
+           fmt = struct.pack("<HHIIHH", 1, 1, rate, rate * 2, 2, 16)
+           body = b"WAVE" + b"fmt " + struct.pack("<I", len(fmt)) + fmt + b"data" + struct.pack("<I", len(data)) + data
+           return b"RIFF" + struct.pack("<I", len(body)) + body
+
+       rate = 8000
+       tone = [round(12000 * math.sin(2 * math.pi * 440 * i / rate)) for i in range(rate // 100)]
+       w = wav(tone, rate)
+       print(w[:44].hex(" "))
+       print(len(w))
+       ''',
+       hints=['`struct.pack("<I", n)` is a 4-byte little-endian number, `"<h"` a signed 2-byte one, and `"<HHIIHH"` packs the whole `fmt ` body in one call.', 'The RIFF size counts everything after its own 8 bytes, so build the body first and measure it.'],
+       why='''Forty-four bytes of header and then the numbers themselves: once you have written this, every audio tool is less mysterious. Open the result in QuickTime (`open tone.wav` after writing it to disk) and it plays. The same "id, size, data" chunk pattern is the whole of RIFF, so you could now write an AVI or WebP reader the same way.''',
+       starter='''
+       import math, struct
+
+       def wav(samples, rate):
+           return b""
+
+       rate = 8000
+       tone = [round(12000 * math.sin(2 * math.pi * 440 * i / rate)) for i in range(rate // 100)]
+       w = wav(tone, rate)
+       print(w[:44].hex(" "))
+       print(len(w))
+       ''',
+       check='''
+       w = wav([0, 1000, -1000], 8000)
+       assert w[:4] == b"RIFF" and w[8:16] == b"WAVEfmt ", "Start with RIFF, the size, then WAVE and the fmt chunk id"
+       assert struct.unpack("<I", w[4:8])[0] == len(w) - 8, "The RIFF size counts everything after its own 8 bytes"
+       assert struct.unpack("<I", w[16:20])[0] == 16, "The fmt chunk's size is 16"
+       assert struct.unpack("<HHIIHH", w[20:36]) == (1, 1, 8000, 16000, 2, 16), "fmt: PCM (1), mono, rate, byte rate, block align, 16 bits"
+       assert w[36:40] == b"data" and struct.unpack("<I", w[40:44])[0] == 6, "data chunk: 3 samples of 2 bytes each"
+       assert w[44:] == bytes.fromhex("0000e80318fc"), "Samples are signed 16-bit little-endian: 1000 is e8 03"
+       assert "204" in out.split(), "Print the length: 44 bytes of header plus 80 samples of 2 bytes"
+       '''),
     CHECK('fmt-checkpoint', 'File formats checkpoint',
           Q('How does `file` decide that `report.pdf` is really a ZIP?', [('From the extension', False), ('From signatures in the bytes, not the name', True), ('From the file\'s size', False), ('By asking the program that created it', False)],
             '`file` ignores the name and matches signatures ("magic") at known offsets. The name is only a hint chosen by whoever saved the file.'),
@@ -365,10 +468,16 @@ blocks += [
           Q('What makes a polyglot possible?', [('A bug in one operating system', False), ('Readers that start in different places and skip what they do not understand', True), ('Encryption', False), ('A file larger than 4 GB', False)],
             'PNG skips unknown ancillary chunks, PDF accepts its header anywhere in the first kilobyte, ZIP reads from the end. Each reader sees only its own parts.'),
           Q('What is the safest way to accept an uploaded image?', [('Check that the name ends in .png', False), ('Check the first 8 bytes', False), ('Decode it with one image library and re-encode a fresh file, then serve it with an explicit type and nosniff', True), ('Scan it with two antivirus engines', False)],
-            'Re-encoding keeps only the pixels, so anything the decoder skipped (extra chunks, appended archives) is gone; an explicit `Content-Type` with `nosniff` stops the browser guessing.')),
+            'Re-encoding keeps only the pixels, so anything the decoder skipped (extra chunks, appended archives) is gone; an explicit `Content-Type` with `nosniff` stops the browser guessing.'),
+          Q('Which step of JPEG compression actually loses information?', [('Converting RGB to YCbCr', False), ('The DCT', False), ('Dividing the DCT coefficients by the quantisation table and rounding', True), ('Huffman coding', False)],
+            'The DCT only re-expresses 64 pixels as 64 pattern weights, and Huffman coding is lossless. Rounding after division is where detail goes, most of all for the fine patterns, which have the biggest divisors. (Shrinking the colour planes to 4:2:0 also discards data, but it is optional.)'),
+          Q('You crop a photo and post it. What can still show the part you cut off?', [('Nothing: cropping removes those pixels', False), ('The Exif thumbnail, if the editor did not rebuild it', True), ('The quantisation table', False), ('The JPEG comment segment, always', False)],
+            'The Exif block can carry its own small JPEG. An editor that changes the picture but copies the old metadata leaves the old thumbnail behind. Strip metadata, or re-export, before sharing.'),
+          Q('An MP4 recording stopped when the phone\'s battery died. Why will it not play, although most of its bytes are there?', [('MP4 is encrypted', False), ('The `moov` box, the index of where each frame is, was going to be written at the end', True), ('The last frame is a key frame', False), ('MP4 needs a trailer like ZIP', False)],
+            '`mdat` is just frames back to back; only `moov` says where each starts and how long it is. Recovery tools rebuild `moov` from a healthy file made by the same device.')),
 
     H2('Glossary and next steps'),
-    P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, and build and explain a polyglot.'''),
+    P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, explain what a JPEG encoder throws away and where a photo keeps its location, and build and explain a polyglot.'''),
     P('''Next: [How Networks Work](#networks) moves the same bytes between machines, where every protocol header is another format. Later, [Hash Collisions](#crypto-collisions) combines this chapter with a broken hash function to make two different files share one MD5, and [Wireshark](#wireshark) reads the pcap format you saw here. For much more, Ange Albertini's
     [corkami/formats](https://github.com/corkami/formats) and his posters in [corkami/pics](https://github.com/corkami/pics) (CC BY 4.0) draw dozens of formats byte by byte.'''),
 ]
@@ -390,14 +499,28 @@ terms = [
     ('polyglot', 'one file that is valid in two or more formats at once'),
     ('polymock', 'a file carrying the signatures of many formats, so it looks like each to tools that check only signatures'),
     ('file carving', 'recovering files from raw data (a disk image, a capture) by searching for their signatures anywhere'),
+    ('RIFF', 'a chunk format (4-letter id, little-endian size, data) used by WAV, AVI and WebP'),
+    ('ID3', 'the tag format that adds a title, artist and cover picture to an MP3, at its start (v2) or in its last 128 bytes (v1)'),
+    ('box', 'one piece of an MP4, MOV or HEIC file: a size, a 4-letter type and contents, which may be more boxes; also called an atom'),
+    ('tar', 'an archive of 512-byte header blocks, each followed by a file\'s bytes, with sizes written as octal text'),
+    ('YCbCr', 'brightness (Y) plus two colour differences (Cb, Cr): how JPEG and video store colour, so the colour can be kept at lower resolution'),
+    ('chroma subsampling', 'storing colour at lower resolution than brightness; 4:2:0 keeps one colour sample per 2 × 2 pixels'),
+    ('DCT', 'discrete cosine transform: rewrites an 8 × 8 block of pixels as the weights of 64 standard patterns'),
+    ('quantisation', 'dividing each DCT weight by a number from a table and rounding: the lossy step of JPEG, set by the quality'),
+    ('progressive JPEG', 'a JPEG stored in several scans, coarse to fine, so a partial download shows the whole picture blurred'),
+    ('Exif', 'camera metadata in a photo (camera, settings, time, GPS, thumbnail), stored as a small TIFF structure in a JPEG\'s APP1 segment'),
+    ('IFD', 'image file directory: a list of 12-byte tag entries in TIFF and Exif, linked to other IFDs by offsets'),
+    ('XMP', 'Adobe\'s Extensible Metadata Platform: metadata as XML text, embedded in images, PDFs and other files'),
 ]
 
 CHAPTER = chapter('formats', 'File Formats',
-                  'What is inside a file: numbers, character sets, magic signatures and chunks, a dozen real files byte by byte, and one file that is a PNG, a PDF and a ZIP at once',
-                  'computers', 60,
+                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once',
+                  'computers', 80,
                   ['Explain a file as a grid or list of numbers plus an agreement, and recognise mojibake and its cause',
                    'Identify a file by its signature and explain why the name and extension do not decide its type',
                    'Walk a chunked (type-length-value) format such as PNG by hand and in Python, and say why ZIP and PDF are read from the end',
                    'Find the signature, CPU and entry point in ELF, Mach-O and PE headers',
+                   'Explain how JPEG stores a photo (YCbCr, 8 × 8 blocks, DCT, quantisation) and how WAV, MP3, MP4, tar and .docx are built',
+                   'Find the metadata in a photo (Exif tags, GPS, thumbnail) and in other formats, and remove it before sharing',
                    'Build and explain a polyglot, and say how an upload handler should defend against format confusion'],
                   blocks, terms, level='beginner', part='found', file='02a-formats.gm')

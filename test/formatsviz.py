@@ -1,23 +1,26 @@
-"""Tests for the File Formats and Hash Collisions material (src/ws-9-fmt-a.js, src/ws-9-fmt-b.js, chapters/corkami.py).
+"""Tests for the File Formats and Hash Collisions material (src/ws-9-fmt-a.js to -d.js, src/ws-9-net-hdr.js, chapters/corkami.py,
+chapters/samples.py).
 
 First, without a browser: every sample pair in data/corkami/coll really collides (MD5 or SHA-1 equal, the files different,
 SHA-256 different), the AES-GCM sample decrypts under both keys if the `cryptography` package is installed, and the
-polyglot that chapters/corkami.py builds is a valid ZIP and has %PDF- in its first kilobyte.
+polyglot that chapters/corkami.py builds is a valid ZIP and has %PDF- in its first kilobyte, the book's own samples in
+data/samples open with Python's own readers (wave, tarfile, zipfile, plistlib), and the header-lab packets have valid checksums.
 Then, in the page: each lab is found in its chapter, driven with clicks and typing, and its answers are checked against
 values computed here; both themes, a phone-width screen and the console are checked too.
 
 usage: python3 test/formatsviz.py [lab ...]          (needs dist/ served on http://localhost:8765)
 """
-import hashlib, io, os, sys, zipfile
+import hashlib, io, os, plistlib, re, struct, sys, tarfile, wave, zipfile
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'chapters'))
 import corkami  # noqa: E402
+import samples  # noqa: E402
 
 BASE = 'http://localhost:8765/index.html#'
 problems = []
-CHAPTERS = ('formats', 'crypto-collisions', 'crypto-symmetric', 'wireshark')
+CHAPTERS = ('formats', 'crypto-collisions', 'crypto-symmetric', 'wireshark', 'networks', 'capture', 'system', 'hack-osint')
 
 
 def expect(cond, msg):
@@ -59,6 +62,7 @@ def files():
     z = zipfile.ZipFile(io.BytesIO(poly))
     expect(poly.startswith(b'\x89PNG\r\n\x1a\n') and b'%PDF-' in poly[:1024] and z.namelist() == ['hello.txt'] and poly.rstrip().endswith(b'%%EOF'),
            'polyglot: PNG signature, %PDF- in the first 1 KB, a ZIP with hello.txt, ends in %%EOF')
+    sample_files()
     try:
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     except ImportError:
@@ -68,6 +72,34 @@ def files():
     outs = [AESGCM(bytes.fromhex(g[k])).decrypt(bytes.fromhex(g['nonce']), bytes.fromhex(g['ct'] + g['tag']), bytes.fromhex(g['adata'])) for k in ('key1', 'key2')]
     readme = [zipfile.ZipFile(io.BytesIO(o)).read('README.txt').strip() for o in outs]
     expect(readme == [b'Good', b'Evil'], 'gcm sample: both keys verify; the two ZIPs say %s' % readme)
+
+
+def sample_files():
+    """The book's own samples are real files: the readers in Python's standard library agree with what the labs show."""
+    with wave.open(os.path.join(samples.HERE, 'chord.wav')) as w:
+        expect((w.getframerate(), w.getsampwidth(), w.getnchannels(), w.getnframes()) == (8000, 2, 1, 2000), 'chord.wav: 8000 Hz, 16-bit mono, 2000 samples')
+    with tarfile.open(os.path.join(samples.HERE, 'notes.tar')) as t:
+        expect(t.getnames() == ['notes/hello.txt', 'notes/todo.txt'], 'notes.tar: two files (%s)' % t.getnames())
+    z = zipfile.ZipFile(os.path.join(samples.HERE, 'report.docx'))
+    expect('word/document.xml' in z.namelist() and b'Ada Example' in z.read('docProps/core.xml'), 'report.docx: a ZIP with word/document.xml, and core.xml names the author')
+    pl = plistlib.loads(samples.raw('lab.api.plist'))
+    expect(samples.raw('lab.api.plist').startswith(b'bplist00') and pl.get('Label') == 'lab.api' and pl.get('KeepAlive') is True, 'lab.api.plist: a binary plist plistlib reads (%s)' % pl.get('Label'))
+    fat = samples.raw('universal')
+    n = struct.unpack('>I', fat[4:8])[0]
+    archs = [struct.unpack('>IIIII', fat[8 + 20 * i:28 + 20 * i]) for i in range(n)]
+    expect(fat[:4] == b'\xca\xfe\xba\xbe' and n == 2 and all(fat[a[2]:a[2] + 4] in (b'\xce\xfa\xed\xfe', b'\xcf\xfa\xed\xfe') for a in archs),
+           'universal: a fat header with 2 slices, each a Mach-O')
+    x = samples.raw('hello.xar')
+    expect(x[:4] == b'xar!', 'hello.xar: starts with xar!')
+    ic = samples.raw('app.icns')
+    expect(ic[:4] == b'icns' and struct.unpack('>I', ic[4:8])[0] == len(ic), 'app.icns: the length field is the file size')
+    ph = samples.raw('photo.jpg')
+    expect(ph[:2] == b'\xff\xd8' and ph[6:12] == b'Exif\0\0' and b'http://ns.adobe.com/xap/1.0/' in ph, 'photo.jpg: Exif first, XMP too')
+    for name in ('desk-progressive.jpg', 'desk-baseline.jpg'):
+        d = samples.raw(name)
+        expect((b'\xff\xc2' in d) == ('progressive' in name), '%s: %s' % (name, 'SOF2' if 'progressive' in name else 'SOF0'))
+    pk = samples.packets()   # asserts every checksum itself
+    expect([p['id'] for p in pk] == ['syn', 'dns', 'ping'], 'packets: three packets, every checksum valid')
 
 
 # ---------- File Formats ----------
@@ -135,6 +167,108 @@ def fmtanat(pg):
     expect('98 bytes' in txt(t.locator('[data-kind]')), 'fmtanat in Wireshark: the pcap sample is 98 bytes')
 
 
+def everyday(pg):
+    l = lab(pg, 'formats', 'fmtanat', 1)
+    p = l.locator('[data-prev]')
+    expect('4096 bytes' in txt(l.locator('[data-kind]')) and p.locator('svg').count() == 2 and p.locator('audio').count() == 1,
+           'everyday: the WAV has its waveform, a zoom and a player')
+    expect('(little-endian)' in txt(p) and '00 00 = 0' not in txt(p), 'everyday: the WAV caption reads a real sample (%s)' % txt(p)[-120:])
+    l.locator('[data-o="8"]').first.click()
+    expect('WAVE' in txt(l.locator('[data-det]')), 'everyday: byte 8 is the WAVE form type')
+    hb = pg.evaluate("e => [e.scrollHeight > e.clientHeight, e.clientHeight]", l.locator('.fm-hex').element_handle())
+    expect(hb[0] and hb[1] <= 540, 'everyday: a 4 KB file scrolls inside a capped hex box (%s)' % hb)
+    chip(l, 'MP3')
+    expect('10 frames' in txt(p) and p.locator('audio').count() == 1, 'everyday: the MP3 has 10 frames between its tags')
+    chip(l, 'MP4')
+    expect('moov' in txt(p) and 'stsz' in txt(p) and p.locator('video').count() == 1, 'everyday: the MP4 box tree includes moov and the sample sizes')
+    chip(l, 'WebP')
+    pg.wait_for_timeout(200)
+    wh = pg.evaluate("i => [i.naturalWidth, i.naturalHeight]", p.locator('img').element_handle())
+    expect(wh == [96, 64], 'everyday: the browser decodes the WebP as 96 x 64 (%s)' % wh)
+    chip(l, 'tar')
+    expect('notes/hello.txt' in txt(p) and 'notes/todo.txt' in txt(p), 'everyday: tar -tvf lists both files')
+    chip(l, '.docx')
+    pg.wait_for_timeout(300)
+    expect('Quarterly report' in txt(p) and 'Ada Example' in txt(p), 'everyday: the .docx text and author are read from its XML')
+
+
+def macos(pg):
+    l = lab(pg, 'system', 'fmtanat')
+    p = l.locator('[data-prev]')
+    expect('<string>lab.api</string>' in txt(p), 'macos: the binary plist converts to XML with Label lab.api')
+    chip(l, 'universal binary')
+    expect('nfat_arch 2' in txt(p) and 'arm64' in txt(p) and 'i386' in txt(p), 'macos: lipo -detailed_info shows two slices')
+    chip(l, 'xar (.pkg)')
+    pg.wait_for_timeout(400)
+    l.get_by_text('All fields as a table').click()
+    expect('matches SHA-1 of the TOC' in txt(l), 'macos: the xar TOC checksum is verified in the page')
+    chip(l, '.icns')
+    pg.wait_for_timeout(200)
+    wh = p.locator('img').evaluate_all("a => a.map(i => i.naturalWidth)")
+    expect(wh == [16, 32], 'macos: the .icns holds 16 and 32 pixel PNGs (%s)' % wh)
+
+
+def exifmap(pg):
+    for chapter in ('formats', 'hack-osint'):
+        l = lab(pg, chapter, 'exifmap')
+        t = txt(l)
+        expect('51.47788' in t and 'CX0042-7781' in t, 'exifmap in %s: the location and the serial number are found' % chapter)
+    l.locator('tr[data-e]').filter(has_text=re.compile(r'^GPSLatitude\s*51')).click()
+    expect('RATIONAL' in txt(l.locator('[data-det]')), 'exifmap: an entry breaks down into tag, type, count and value')
+    l.locator('[data-or="6"]').click()
+    expect('00 06' in txt(l.locator('[data-onote]')), 'exifmap: orientation 6 patches the two bytes to 00 06')
+    l.locator('[data-strip]').click()
+    pg.wait_for_timeout(200)
+    expect('with no Exif' in txt(l.locator('[data-sres]')), 'exifmap: stripping APP1 leaves no Exif')
+
+
+def jpegdct(pg):
+    l = lab(pg, 'formats', 'jpegdct')
+    pg.wait_for_timeout(300)
+    nz = lambda: int(l.locator('[data-stat] b').first.inner_text().replace(',', ''))
+    a = nz()
+    expect(l.locator('table.qz').count() == 1 and 'Quality 50' in txt(l.locator('[data-stat]')), 'jpegdct: quality 50 and the five block tables')
+    expect(l.locator('table.qz td.nz').count() > 3, 'jpegdct: the default block has detail in it (%d coefficients)' % l.locator('table.qz td.nz').count())
+    l.locator('[data-q]').fill('10')
+    b = nz()
+    l.locator('[data-q]').fill('95')
+    c = nz()
+    expect(b < a < c, 'jpegdct: fewer non-zero numbers at quality 10, more at 95 (%d, %d, %d)' % (b, a, c))
+    l.get_by_role('button', name='full-size colour (4:4:4)').click()
+    expect(nz() > c, 'jpegdct: full-size colour keeps more numbers')
+
+
+def jpegscans(pg):
+    l = lab(pg, 'formats', 'jpegscans')
+    pg.wait_for_timeout(300)
+    n = l.locator('tr[data-row]').count()
+    expect(n >= 6, 'jpegscans: the progressive file has %d scans' % n)
+    l.locator('[data-k]').fill(str(n))
+    pg.wait_for_timeout(400)
+    wh = l.locator('img').evaluate_all("a => a.map(i => i.complete && i.naturalWidth)")
+    expect(len(wh) == 2 and all(w == 240 for w in wh), 'jpegscans: both pictures decode (%s)' % wh)
+    expect(('%d of %d' % (n, n)) in txt(l.locator('[data-kv]')), 'jpegscans: the slider reaches the last scan')
+
+
+def hdrgrid(pg):
+    l = lab(pg, 'networks', 'hdrgrid')
+    ok = lambda: l.locator('.hg-res.ok').count() == 1
+    ttl = lambda: txt(l.locator('[data-k]').filter(has_text='TTL').first)
+    expect(ok() and '64' in ttl(), 'hdrgrid: the SYN leaves with TTL 64 and a valid header checksum')
+    l.get_by_role('button', name='through a router: TTL - 1').click()
+    l.get_by_role('button', name='through a router: TTL - 1').click()
+    expect(ok() and '62' in ttl(), 'hdrgrid: two hops later TTL is 62 and the rewritten checksum still verifies (%s)' % ttl())
+    l.get_by_role('button', name='flip a random bit in transit').click()
+    expect(l.locator('.hg-res.bad').count() == 1, 'hdrgrid: a flipped bit breaks the checksum')
+    l.get_by_role('button', name='recompute the checksum').click()
+    expect(ok(), 'hdrgrid: recomputing makes it verify again')
+    l.locator('[data-pk="dns"]').click()
+    l.locator('[data-lay="udp"]').click()
+    expect(ok() and 'pseudo-header' in txt(l.locator('[data-sum]')), 'hdrgrid: the DNS query\'s UDP checksum, with the pseudo-header, verifies')
+    t = lab(pg, 'capture', 'hdrgrid')
+    expect(t.locator('[data-lay="tcp"].on').count() == 1 and 'SACK permitted' in txt(t), 'hdrgrid in capture: opens on TCP and decodes the options')
+
+
 def polyglot(pg):
     l = lab(pg, 'formats', 'polyglot')
     expect('valid PNG, a valid PDF and a valid ZIP' in txt(l), 'polyglot: the intro names the three formats')
@@ -194,7 +328,7 @@ def gcmtwokeys(pg):
     expect(l.locator('[data-res]').get_attribute('data-res') == 'fail', 'gcmtwokeys: any other key fails the tag check')
 
 
-CASES = [ppmlab, charsets, magicid, fmtanat, polyglot, mdtrace, collswitch, gcmtwokeys]
+CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
 
 
 def main():
