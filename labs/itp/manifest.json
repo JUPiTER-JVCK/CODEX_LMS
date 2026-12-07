@@ -1,0 +1,267 @@
+{
+ "p01-usb": [
+  {
+   "name": "IMG_0412",
+   "size": 1811,
+   "sha256": "c2f1437e1ca24b15925f3b68fd74ed903833b4c221a4e1e3a17bd84e30fa28ba",
+   "what": "a PNG with no extension (96 x 64 sunset)",
+   "claim": "none",
+   "real": "png"
+  },
+  {
+   "name": "invoice.jpg",
+   "size": 849,
+   "sha256": "c96bfc2fe16757eeb65cc4adba018e534782d5007b1bdaaa195b49d5da1e662d",
+   "what": "a one-page PDF named .jpg",
+   "claim": "jpeg",
+   "real": "pdf"
+  },
+  {
+   "name": "notes.txt",
+   "size": 336,
+   "sha256": "04811cf63e88e616405b451bbd42a6c648ed03130c47f61d49b77bb451e61f56",
+   "what": "a ZIP archive named .txt",
+   "claim": "text",
+   "real": "zip"
+  },
+  {
+   "name": "backup.tar",
+   "size": 116,
+   "sha256": "41f39bdd2af5daf01a478adf924774bc2bfc2257e38b447a9bc0484df8391000",
+   "what": "gzip of a CSV, named .tar; the gzip header keeps the original name",
+   "claim": "tar",
+   "real": "gzip"
+  },
+  {
+   "name": "contacts.db.bak",
+   "size": 2048,
+   "sha256": "2eb37a637e381b12589c2e80fde396d9cd18802290a44960d83fecbe938cb735",
+   "what": "an SQLite database with one table of four made-up contacts",
+   "claim": "backup",
+   "real": "sqlite"
+  },
+  {
+   "name": "voice-memo.m4a",
+   "size": 4044,
+   "sha256": "d3ac881f40dd84be6ed2cef97fea3062d417de36432c1c23309c551787b93dd4",
+   "what": "half a second of a 440 Hz tone as an 8 kHz 8-bit WAV, named .m4a",
+   "claim": "m4a",
+   "real": "wav"
+  },
+  {
+   "name": "holiday.png",
+   "size": 2177,
+   "sha256": "10b0939c0ab463856d24e0be79f013fd5834dcf800885659d9cb0ea5e93928db",
+   "what": "a valid PNG with a ZIP archive appended after IEND",
+   "claim": "png",
+   "real": "png+zip",
+   "png_end": 1813,
+   "zip_at": 1813
+  },
+  {
+   "name": "scan.png",
+   "size": 623,
+   "sha256": "e30a9eb3c5a690373f19e06c1cc449d565f06d32e8e1c464ab2cd5092ec333e2",
+   "what": "a PNG whose IHDR height has been zeroed (offset 0x17); its stored CRC is still the original",
+   "claim": "png",
+   "real": "png (damaged)",
+   "bad_offset": 23,
+   "good_byte": 48
+  },
+  {
+   "name": "vault.bin",
+   "size": 16384,
+   "sha256": "b5bc51d441e1aca2b06e01042d158962f0063bb0485624b98cd6d7b828f00abf",
+   "what": "16 KiB of random bytes: no signature, near 8 bits of entropy per byte",
+   "claim": "unknown",
+   "real": "data"
+  },
+  {
+   "name": "README",
+   "size": 170,
+   "sha256": "40f30dd163bf326e919a7caee49272b4049f8eb2b71247a30c1a4c96704c613f",
+   "what": "text in UTF-16 little-endian with a byte-order mark",
+   "claim": "none",
+   "real": "utf16"
+  },
+  {
+   "name": ".DS_Store",
+   "size": 8196,
+   "sha256": "d9eaf647227a09b645eb37ff52e6cab67e2adf851cfd104f561e87d6f64d228f",
+   "what": "a Finder .DS_Store that still lists three files no longer in the folder",
+   "claim": "none",
+   "real": "dsstore",
+   "gone": [
+    "passwords-OLD.xlsx",
+    "project-x-budget.pdf",
+    "tax-2025.zip"
+   ]
+  }
+ ],
+ "p02-pki": [
+  {
+   "name": "ca.der",
+   "size": 894,
+   "sha256": "aef32aa143e4476a214fc756503da83aff0fa00fc1cb9f8d8d38b2ea9df49e53",
+   "what": "the book's root CA (self-signed, 20 years): trust this in the lab only (DER)",
+   "cert": "ca",
+   "sha256_der": "aef32aa143e4476a214fc756503da83aff0fa00fc1cb9f8d8d38b2ea9df49e53"
+  },
+  {
+   "name": "ca.pem",
+   "size": 1265,
+   "sha256": "117f17e4cfad8aea16083040f089f6ed6224a7884b170d7ef3a8057bf72cc46e",
+   "what": "the book's root CA (self-signed, 20 years): trust this in the lab only (PEM)",
+   "cert": "ca"
+  },
+  {
+   "name": "issuing-ca.der",
+   "size": 899,
+   "sha256": "bc284c2fad00b72079a231d26fb05a4907f850a232059f792274efd066ad7238",
+   "what": "the intermediate CA that signs the server certificates (DER)",
+   "cert": "issuing-ca",
+   "sha256_der": "bc284c2fad00b72079a231d26fb05a4907f850a232059f792274efd066ad7238"
+  },
+  {
+   "name": "issuing-ca.pem",
+   "size": 1273,
+   "sha256": "9051c32437f19ca72be48a144e513d50f71635e4fd2369efb1a2703c8bc40b04",
+   "what": "the intermediate CA that signs the server certificates (PEM)",
+   "cert": "issuing-ca"
+  },
+  {
+   "name": "leaf-localhost.der",
+   "size": 1097,
+   "sha256": "83ad59d1c817e13aec53d8ab042266439a1177f2e2848f9262bd9e32a82e7f00",
+   "what": "a healthy server certificate for localhost, 127.0.0.1 and ::1 (DER)",
+   "cert": "leaf-localhost",
+   "sha256_der": "83ad59d1c817e13aec53d8ab042266439a1177f2e2848f9262bd9e32a82e7f00"
+  },
+  {
+   "name": "leaf-localhost.pem",
+   "size": 1541,
+   "sha256": "a016c6af61f1c9fbd9f116857c4c5aed7dc681927c4a7c844220dbb04704bb2b",
+   "what": "a healthy server certificate for localhost, 127.0.0.1 and ::1 (PEM)",
+   "cert": "leaf-localhost"
+  },
+  {
+   "name": "leaf-expired.der",
+   "size": 1086,
+   "sha256": "e630deb321f5be6f7176f9c960eefb30e0cb12aee1ba5814ab74a5b706f35bcf",
+   "what": "the same server, but its validity ended on 1 February 2026 (DER)",
+   "cert": "leaf-expired",
+   "sha256_der": "e630deb321f5be6f7176f9c960eefb30e0cb12aee1ba5814ab74a5b706f35bcf"
+  },
+  {
+   "name": "leaf-expired.pem",
+   "size": 1525,
+   "sha256": "d143178a778921f2c299d87aab9ad3041b9393e6da6eecf98f69cd3d6905eea1",
+   "what": "the same server, but its validity ended on 1 February 2026 (PEM)",
+   "cert": "leaf-expired"
+  },
+  {
+   "name": "leaf-future.der",
+   "size": 1086,
+   "sha256": "0dbc23a5deae35cec4dede7a1f027ddc6004c60b8de93658fa9b417b1b5c36b5",
+   "what": "a certificate that is not valid until 2040 (DER)",
+   "cert": "leaf-future",
+   "sha256_der": "0dbc23a5deae35cec4dede7a1f027ddc6004c60b8de93658fa9b417b1b5c36b5"
+  },
+  {
+   "name": "leaf-future.pem",
+   "size": 1525,
+   "sha256": "0ebb3347efcfcf01b17de48ecb5510b9cf3c04d6075811183b33d53784ec6d7f",
+   "what": "a certificate that is not valid until 2040 (PEM)",
+   "cert": "leaf-future"
+  },
+  {
+   "name": "leaf-wronghost.der",
+   "size": 1122,
+   "sha256": "8a56d875d4960f6c4d15f00140fce7a8c820fd22fa2867d31f60523afef6c5d1",
+   "what": "valid and well signed, but for intranet.example, not localhost (DER)",
+   "cert": "leaf-wronghost",
+   "sha256_der": "8a56d875d4960f6c4d15f00140fce7a8c820fd22fa2867d31f60523afef6c5d1"
+  },
+  {
+   "name": "leaf-wronghost.pem",
+   "size": 1574,
+   "sha256": "f5d7d2a355d20c8c8ead371d30cdc939e8978936e2cbf652e9ba15f40c7ade2d",
+   "what": "valid and well signed, but for intranet.example, not localhost (PEM)",
+   "cert": "leaf-wronghost"
+  },
+  {
+   "name": "selfsigned.der",
+   "size": 899,
+   "sha256": "356f0033ac7d857f655444d5577af2362b22d1d6e7c535420976002d1414182f",
+   "what": "self-signed for localhost: nothing you trust vouches for it (DER)",
+   "cert": "selfsigned",
+   "sha256_der": "356f0033ac7d857f655444d5577af2362b22d1d6e7c535420976002d1414182f"
+  },
+  {
+   "name": "selfsigned.pem",
+   "size": 1273,
+   "sha256": "9ea214d74b5cd150587e57c7736018e318f1059cba3adacf91e46057cea65608",
+   "what": "self-signed for localhost: nothing you trust vouches for it (PEM)",
+   "cert": "selfsigned"
+  },
+  {
+   "name": "leaf-localhost.key",
+   "size": 1704,
+   "sha256": "18de75ecb9c77e15541c66d6ab7dd7b8c101c61fcd922f97b5a41958fb9a8c7b",
+   "what": "the private key for the localhost certificates: a lab key, published in a book, worthless by design"
+  },
+  {
+   "name": "rogue.key",
+   "size": 1708,
+   "sha256": "ecc5d7cea632014e6584abceafddf7da644e46ec85753dfceb2778ea81b6799f",
+   "what": "the private key of the self-signed certificate (lab only)"
+  },
+  {
+   "name": "chain-full.pem",
+   "size": 2814,
+   "sha256": "6b5c2efaeb9047e821c12ef4e96e3a1b885a7d9ed9a846ec17f1c63556496435",
+   "what": "leaf followed by its intermediate: what a correct server sends"
+  },
+  {
+   "name": "chain-leaf-only.pem",
+   "size": 1541,
+   "sha256": "a016c6af61f1c9fbd9f116857c4c5aed7dc681927c4a7c844220dbb04704bb2b",
+   "what": "the leaf alone: the \"incomplete chain\" mistake"
+  },
+  {
+   "name": "serve.py",
+   "size": 1101,
+   "sha256": "d547b4b31d2295596e7fa09822eeb217f90b8ce636031d71fafd5483b32991cd",
+   "what": "a 30-line Python HTTPS server for any certificate in this folder (localhost:8443)"
+  },
+  {
+   "name": "README.md",
+   "size": 1004,
+   "sha256": "214983cdab150d2d364dca0228be7d2eeb0afd4ecc778c2d8d3712039dc82368",
+   "what": "what each file is, and the five failures you can reproduce"
+  }
+ ],
+ "p03-pcap": [
+  {
+   "name": "handshake.pcap",
+   "size": 1309,
+   "sha256": "a58b4b4bab54152f13b8c64b772d3dfc7fc22450520f92d3be4752e2e15e4185",
+   "what": "a DNS lookup, a TCP handshake, one HTTP GET and a close: 12 Ethernet frames, little-endian pcap",
+   "frames": 12
+  },
+  {
+   "name": "handshake-be.pcap",
+   "size": 1309,
+   "sha256": "aa63c859aaeed7c0d388f5cdec615402b8ea11ac12dff872b137040a1dd5c59d",
+   "what": "the same capture written big-endian: the magic reads a1 b2 c3 d4",
+   "frames": 12
+  },
+  {
+   "name": "handshake.pcapng",
+   "size": 1596,
+   "sha256": "933d9be57f4db40472a4236852fd67226aa17ee63182a796108558c3614423fe",
+   "what": "the same capture as pcapng (section, interface and enhanced packet blocks)",
+   "frames": 12
+  }
+ ]
+}
