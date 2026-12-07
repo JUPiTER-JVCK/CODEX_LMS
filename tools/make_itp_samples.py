@@ -778,9 +778,9 @@ def p04():
 SYMBOLS = '''0000000100003f20 T __ZN7network6client7connectERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEt
 0000000100003f80 T __ZN7network6client4sendEPKhm
 0000000100004010 T __ZNK6crypto6sha2564hashERKNSt3__16vectorIhNS1_9allocatorIhEEEE
-0000000100004100 T __ZN8updater7installEv
+0000000100004100 T __ZN7updater7installEv
 0000000100004200 T __RNvNtCs1234abcd_7updater5fetch8download
-0000000100004300 T __ZN7updater6schedule17h0123456789abcdefE
+0000000100004300 T __ZN7updater8schedule17h0123456789abcdefE
 '''
 
 
