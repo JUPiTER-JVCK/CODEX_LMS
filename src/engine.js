@@ -348,7 +348,7 @@
   CH.sort(function (a, b) { return (a.file || '').localeCompare(b.file || ''); });
   CH.forEach(function (c, i) { c.idx = i; });
   CH.forEach(function (c) { c.blocks.forEach(function (b) { if (b.t === 'cmd') { var rec = { ch: c.id, id: cmdId(b), b: b }; cmdIndex[b.name] = rec; if (b.id) cmdIndex[b.id] = rec; cmdByCh[c.id + '\u0000' + b.name] = rec; if (b.id) cmdByCh[c.id + '\u0000' + b.id] = rec; } }); });
-  var EXTRA = [{ id: 'atlas', title: 'Command Atlas', part: 'ref', special: 1, sub: 'Every command in the book, searchable' }, { id: 'practice', title: 'Practice Hub', part: 'ref', special: 1, sub: 'Exercises, checkpoints, projects and the practice terminal' }, { id: 'glossary', title: 'Glossary', part: 'ref', special: 1, sub: 'Every term, one line each' }, { id: 'values', title: 'My Values', part: 'ref', special: 1, sub: 'Fill the yellow placeholders once' }];
+  var EXTRA = [{ id: 'contents', title: 'Contents', part: 'start', special: 1, front: 1, sub: 'Every chapter of the book, part by part' }, { id: 'atlas', title: 'Command Atlas', part: 'ref', special: 1, sub: 'Every command in the book, searchable' }, { id: 'practice', title: 'Practice Hub', part: 'ref', special: 1, sub: 'Exercises, checkpoints, projects and the practice terminal' }, { id: 'glossary', title: 'Glossary', part: 'ref', special: 1, sub: 'Every term, one line each' }, { id: 'values', title: 'My Values', part: 'ref', special: 1, sub: 'Fill the yellow placeholders once' }];
   function chapterList() { return CH.concat(EXTRA); }
   function itemIds(c) { var ids = []; (function w(bl) { (bl || []).forEach(function (b) { if (b.t === 'exercise' || b.t === 'checkpoint') ids.push(b.id); if (b.t === 'project') { var n = b.blocks.filter(function (x) { return x.t === 'h' && x.level === 3; }).length; for (var i = 0; i < n; i++) ids.push(b.id + '#' + i); } }); })(c.blocks); return ids; }
   function updateProgress() {
@@ -356,9 +356,9 @@
     var bar = $('#pbar i'); if (bar) bar.style.width = (tot ? Math.round(dn * 100 / tot) : 0) + '%'; var pl = $('#plabel'); if (pl) pl.textContent = dn + ' of ' + tot + ' practice items done';
   }
   function buildNav() {
-    var o = '<a id="brand" href="#welcome"><b>CODEX_LMS</b><span>A hands-on course for your Mac terminal</span></a><div class="pbar" id="pbar"><i></i></div><div id="plabel" style="padding:0 8px 6px;font:12px var(--font-ui);color:var(--mute)"></div>';
+    var o = '<a id="brand" href="#contents" title="Table of contents"><b>CODEX_LMS</b><span>A hands-on course for your Mac terminal</span></a><div class="pbar" id="pbar"><i></i></div><div id="plabel" style="padding:0 8px 6px;font:12px var(--font-ui);color:var(--mute)"></div>';
     PARTS.forEach(function (p) {
-      var list = chapterList().filter(function (c) { return c.part === p[0]; });
+      var list = chapterList().filter(function (c) { return c.part === p[0] && !c.front; });
       if (!list.length) return;
       o += '<div class="navgrp dom-' + p[0] + '" style="--dom:var(--c-' + ({ start: 'found', found: 'found', code: 'code', zsh: 'zsh', net: 'net', py: 'py', web: 'web', srv: 'srv', sec: 'sec', hack: 'sec', proj: 'found', ref: 'ref' })[p[0]] + ')">' + p[1] + '</div>';
       var sec = '';
@@ -369,7 +369,7 @@
   function findChapterFor(id) { return BYID[id] || EXTRA.filter(function (e) { return e.id === id; })[0]; }
   var cur = null;
   function route() {
-    var hs = decodeURIComponent(location.hash.replace(/^#\/?/, '')), parts = hs.split('/'), id = parts[0] || S.last || 'welcome', sec = parts.slice(1).join('/');
+    var hs = decodeURIComponent(location.hash.replace(/^#\/?/, '')), parts = hs.split('/'), id = parts[0] || 'contents', sec = parts.slice(1).join('/');
     var c = findChapterFor(id); if (!c) { id = CH[0] ? CH[0].id : 'atlas'; c = findChapterFor(id); }
     if (!c) return;
     if (cur !== c.id) { showPage(c); cur = c.id; if (!c.special) { S.last = c.id; save(); } }
@@ -390,7 +390,7 @@
       html = head + renderBlocks(c.blocks, { ch: c.id }) + '<nav class="pnav">' + (prev ? '<a href="#' + prev.id + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#' + next.id + '"><small>Next</small>' + esc(next.title) + '</a>' : '<a class="nx" href="#atlas"><small>Keep going</small>Command Atlas</a>') + '</nav>';
     }
     pg.className = 'dom-' + dom; pg.innerHTML = html;
-    hydrate(pg, c);
+    hydrate(pg, c); if (c.id === 'contents') wireContents(pg);
     // section outline in sidebar
     $$('.subnav').forEach(function (e) { e.remove(); });
     var hs = c.special ? [] : (c.blocks || []).filter(function (b) { return b.t === 'h' && b.level === 2; });
@@ -400,7 +400,42 @@
 
   /* ---------- special pages ---------- */
   function allCmds() { var l = []; CH.forEach(function (c) { c.blocks.forEach(function (b) { if (b.t === 'cmd') l.push({ b: b, ch: c }); }); }); return l; }
+  function contentsPage() {
+    var DOM = { start: 'found', found: 'found', code: 'code', zsh: 'zsh', net: 'net', py: 'py', web: 'web', srv: 'srv', sec: 'sec', hack: 'sec', proj: 'found', ref: 'ref' };
+    var last = S.last && BYID[S.last], first = BYID.welcome || CH[0];
+    var tot = 0, mins = 0; CH.forEach(function (c) { tot++; mins += c.time || 0; });
+    var o = '<header class="chead dom-start toc-head"><div class="eyebrow">CODEX_LMS</div><h1 class="ct">Contents</h1><p class="csub">' + tot + ' chapters in ' + PARTS.length + ' parts, from your first command to your own security projects.</p>' +
+      '<div class="toc-go">' + (last && last !== first ? '<a class="btn" href="#' + last.id + '">Continue: ' + esc(last.title) + '</a><a class="btn sec" href="#' + first.id + '">Start from the beginning</a>' : '<a class="btn" href="#' + first.id + '">Start with ' + esc(first.title) + '</a>') + '<a class="btn sec" href="#atlas">Command Atlas</a><a class="btn sec" href="#practice">Practice Hub</a></div>' +
+      '<input type="search" id="tocq" class="toc-q" placeholder="Filter chapters" aria-label="Filter chapters" autocomplete="off" spellcheck="false"></header><div id="toclist">';
+    PARTS.forEach(function (p, pi) {
+      var list = CH.filter(function (c) { return c.part === p[0]; });
+      if (!list.length) return;
+      o += '<section class="toc-part" style="--dom:var(--c-' + DOM[p[0]] + ')"><h2 class="toc-ph"><span class="toc-pn">' + (pi + 1) + '</span>' + esc(p[1]) + '<small>' + list.length + (list.length === 1 ? ' chapter' : ' chapters') + '</small></h2><ol class="toc-ol">';
+      var sec = '';
+      list.forEach(function (c) {
+        if ((c.section || '') !== sec) { sec = c.section || ''; if (sec) o += '<li class="toc-sec">' + esc(sec) + '</li>'; }
+        var ids = itemIds(c), d = ids.filter(function (i) { return S.done[i] !== undefined && S.done[i] !== false; }).length;
+        o += '<li class="toc-li"><a href="#' + c.id + '"><span class="toc-n">' + String(c.idx).padStart(2, '0') + '</span><span class="toc-t"><b>' + inl(c.title) + '</b>' + (c.sub ? '<em>' + inl(c.sub) + '</em>' : '') + '</span><span class="toc-m">' + (ids.length && d === ids.length ? '✓' : (d ? d + '/' + ids.length : (c.time ? c.time + ' min' : ''))) + '</span></a></li>';
+      });
+      o += '</ol></section>';
+    });
+    return o + '</div><p id="tocnone" class="toc-none" hidden>No chapter matches that.</p><p class="toc-foot">About ' + Math.round(mins / 60) + ' hours of reading and practice in all.</p>';
+  }
+  function wireContents(root) {
+    var q = $('#tocq', root); if (!q) return;
+    q.addEventListener('input', function () {
+      var t = q.value.trim().toLowerCase(), any = false;
+      $$('.toc-part', root).forEach(function (sec) {
+        var n = 0; $$('.toc-li', sec).forEach(function (li) { var m = !t || li.textContent.toLowerCase().indexOf(t) >= 0; li.hidden = !m; if (m) n++; });
+        $$('.toc-sec', sec).forEach(function (x) { x.hidden = !!t; });
+        sec.hidden = !n; if (n) any = true;
+      });
+      $('#tocnone', root).hidden = any;
+    });
+  }
+
   function specialPage(c) {
+    if (c.id === 'contents') return contentsPage();
     var head = '<header class="chead dom-ref"><div class="eyebrow">Reference</div><h1 class="ct">' + esc(c.title) + '</h1><p class="csub">' + esc(c.sub) + '</p></header>';
     if (c.id === 'glossary') {
       var terms = []; CH.forEach(function (x) { (x.terms || []).forEach(function (t) { terms.push({ t: t.term, d: t.def, ch: x }); }); });
