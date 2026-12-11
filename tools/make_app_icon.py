@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders the Mac app's icon from its two SVG sources.
+"""Renders the Mac app's icon, and the web page's, from the two SVG sources.
 
     python3 tools/make_app_icon.py          (needs Playwright with Chromium, as the browser tests do)
 
@@ -9,7 +9,10 @@ Reads, as the sources:
 
 and writes:
 
-  apple/AppIcon.icon/            the app's icon (an Icon Composer file)
+  apple/AppIcon.icon/            the Mac app's icon (an Icon Composer file)
+  src/favicon.html               the page's icon, as <link> tags that tools/build.py puts in
+                                 the <head> of dist/index.html (so also in CODEX_LMS.html);
+                                 run tools/build.py again after this
 
 The icon is a folder (the course's files) on a graphite (dark) or silver (light)
 tile. Its tab and its text block hold the book's title and lines; the lower
@@ -29,17 +32,27 @@ from macOS 26 the Dock, Finder, Launchpad and the app switcher each show the
 light or the dark icon to match the Mac's appearance. Before macOS 26 the app
 has one icon, the light one, which Xcode also writes out as an .icns.
 
+The page's icon is the same drawing for a browser tab: the tile with its corners
+rounded, the folder drawn larger and the lines heavier so that it holds up at 32
+and 64 pixels, in a light and a dark version that follow the browser's colour
+scheme, plus a 180 pixel square for iOS's "Add to Home Screen". The pictures are
+inlined as data: URIs, since the page must make no request (test/offline.py).
+
 Every PNG is tagged as sRGB. The output does not change from run to run.
 """
 
+import base64
 import json
 import pathlib
+import re
 import struct
+import tempfile
 import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "apple" / "AppIcon"
 ICON = ROOT / "apple" / "AppIcon.icon"
+FAVICON = ROOT / "src" / "favicon.html"
 
 # AppIcon.icon/icon.json: one group, one layer, whose picture is the light one
 # and, under the dark appearance, the dark one. The system's own glass,
@@ -96,6 +109,33 @@ def fullbleed(svg):
     return svg
 
 
+def favicon(svg, px):
+    """A master drawn for a tab: lines about one device pixel wide or more, the
+    folder 20% larger than on the Mac (the tile's corners stay rounded), the
+    second text line dropped at 32 px, and a larger cursor."""
+    head = '<g transform="translate(100 100) scale(8.24)">'
+    inner = swap(svg, head, "\n").split("\n", 1)[1].rsplit("</g></svg>", 1)[0]
+    line = {32: 2.9, 64: 1.7}[px]
+    height = {32: 4.6, 64: 3.6}[px]
+    # outline, seams and the tile's rim light: stroke width
+    inner = re.sub(r'(stroke="#[0-9A-F]{6}" stroke-opacity="[0-9.]+" stroke-width=)"0\.[67]"',
+                   lambda m: f'{m.group(1)}"{line}"', inner)
+    # the three text lines, each keeping its centre
+    inner = re.sub(r'<rect x="(\d+)" y="([\d.]+)" width="(\d+)" height="3" rx="0.8"',
+                   lambda m: f'<rect x="{m.group(1)}" y="{float(m.group(2)) + 1.5 - height / 2:.2f}" '
+                             f'width="{m.group(3)}" height="{height}" rx="{height / 3:.2f}"', inner)
+    if px == 32:
+        inner = swap(inner, re.search(r'<rect x="24" y="[\d.]+" width="22"[^>]*></rect>', inner).group(0), "")
+    cw, ch = {32: (14, 6.4), 64: (11.5, 4.8)}[px]
+    inner = swap(inner, '<rect x="24" y="72" width="10" height="4" rx="1.2"',
+                 f'<rect x="24" y="{74 - ch / 2:.2f}" width="{cw}" height="{ch}" rx="{ch / 4:.2f}"')
+    folder = inner.index('<path d="M14.3 21.3')
+    inner = (inner[:folder] + '<g transform="translate(50 50) scale(1.2) translate(-50 -50)">'
+             + inner[folder:] + "</g>")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{px}" height="{px}" '
+            f'viewBox="0 0 100 100">{inner}</svg>')
+
+
 def render(jobs):
     """jobs: [(svg_text, png_path, pixels)]. One Chromium for all of them."""
     from playwright.sync_api import sync_playwright
@@ -150,6 +190,23 @@ def main():
     render(jobs)
     for _, png, _ in jobs:
         tag_srgb(png)
+
+    # The page's icon: tab pictures for each colour scheme, and the iOS one.
+    scratch = pathlib.Path(tempfile.mkdtemp(prefix="app-icon-"))
+    sources = {name: (SOURCES / f"CodexIcon-{name}.svg").read_text() for name in ("light", "dark")}
+    jobs = [(favicon(sources[name], px), scratch / f"{name}-{px}.png", px)
+            for name in ("light", "dark") for px in (32, 64)]
+    jobs.append((fullbleed(sources["light"]), scratch / "touch-180.png", 180))
+    render(jobs)
+
+    def uri(png):
+        tag_srgb(png)
+        return "data:image/png;base64," + base64.b64encode(png.read_bytes()).decode("ascii")
+
+    links = [f'<link rel="icon" type="image/png" sizes="{px}x{px}" href="{uri(scratch / f"{name}-{px}.png")}" '
+             f'media="(prefers-color-scheme: {name})">' for name in ("light", "dark") for px in (32, 64)]
+    links.append(f'<link rel="apple-touch-icon" href="{uri(scratch / "touch-180.png")}">')
+    FAVICON.write_text("\n".join(links) + "\n")
 
 
 if __name__ == "__main__":

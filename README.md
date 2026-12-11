@@ -470,7 +470,7 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `apple/project.yml` | XcodeGen spec for the multiplatform app |
 | `apple/Sources/CodexCore/` | Swift models for `toc.json` and saved progress, and search; tests in `apple/Tests/` |
 | `apple/App/` | SwiftUI app: sidebar, search, web view, `codex://` scheme handler and the page bridge |
-| `apple/AppIcon/`, `apple/AppIcon.icon/`, `tools/make_app_icon.py` | the Mac app's icon (a folder, light and dark): the two SVG masters, the Icon Composer file Xcode 26 builds from them, and the script that renders one from the other |
+| `apple/AppIcon/`, `apple/AppIcon.icon/`, `src/favicon.html`, `tools/make_app_icon.py` | the icon (a folder, light and dark): the two SVG masters, the Mac app's Icon Composer file (Xcode 26 builds it), the web page's icon as `<link>` tags (`tools/build.py` puts them in `dist/index.html`, so `CODEX_LMS.html` has it too), and the script that renders them |
 | `apps/tui/` | the terminal app (TypeScript: `src/` is the program, `test/` has the unit, headless and pseudo-terminal tests); `npm run tui:build` bundles it into `apps/tui/dist/codex-tui.mjs` |
 | `tools/bundle.py`, `tools/bundle/`, `tools/package/` | the single file `CODEX_LMS.html` (page, terminal app, Mac app and Python runtime in one) with its Node launcher, and the files for the all-in-one download |
 | `.github/workflows/ci.yml`, `release-mac.yml` | CI runs every check under *Build and test*, the terminal app, the Apple app and the single file; the release workflow attaches the downloads to a GitHub Release |

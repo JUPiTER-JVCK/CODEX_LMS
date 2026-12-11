@@ -47,7 +47,10 @@ def main():
         kind, data = pieces[k]
         scripts += '<script type="text/plain" id="p:%s">%s</script>\n' % (k, b64(gz(data) if kind == 'gz' else data))
     launcher = rd(P('tools/bundle/launcher.js'), 'r')
+    # The loader writes the page over this document, but the browser keeps this <head> (the page's own head tags
+    # are dropped), so the icon has to be here too.
     shell = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
+             + rd(P('src/favicon.html'), 'r') +
              '<title>CODEX_LMS</title><style>html{background:#09090b;color:#a1a1aa;font:15px system-ui,sans-serif}body{margin:40px}</style></head>\n'
              '<body>Loading CODEX_LMS...\n' + scripts + '<script>\n' + rd(P('tools/bundle/inflate.min.js'), 'r') + '\n' + rd(P('tools/bundle/loader.js'), 'r') + '</script>\n</body></html>\n')
     out = '<!--\n' + launcher + '/*\n-->\n' + shell + '<!-- */ -->\n'
