@@ -63,3 +63,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$TAG" out/CODEX_LMS-all.zip out/CODEX_LMS.html out/CODEX_LMS-mac.zip out/codex-tui.mjs out/SHA256SUMS.txt out/CODEX_LMS-mac.zip.sha256 --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Add build number to release title
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release edit "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "CODEX_LMS ${TAG} (Build ${GITHUB_RUN_NUMBER})"
