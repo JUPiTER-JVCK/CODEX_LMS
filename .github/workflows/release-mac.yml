@@ -14,7 +14,9 @@ permissions:
   contents: write
 jobs:
   mac-app:
-    runs-on: macos-15
+    # macOS 26 image: its Xcode 26 builds the Icon Composer app icon. Xcode 26's icon compiler crashed on the
+    # macos-15 image (CI run for PR 45) even with Xcode 26.3 selected there.
+    runs-on: macos-26
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
@@ -26,10 +28,7 @@ jobs:
           brew install xcodegen
           cd apple && xcodegen
       # Ad-hoc signed ("-"), not notarized: first launch needs Open Anyway (see README).
-      # The app's icon is an Icon Composer file, which only Xcode 26 builds (the runner's default is 16).
       - name: Build Mac app (Release, Apple Silicon and Intel)
-        env:
-          DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
         run: |
           xcodebuild -project apple/CODEX_LMS.xcodeproj -scheme CODEX_LMS -configuration Release \
             -destination 'generic/platform=macOS' -derivedDataPath build \

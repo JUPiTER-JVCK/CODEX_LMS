@@ -121,7 +121,9 @@ jobs:
           retention-days: 30
 
   apple-app:
-    runs-on: macos-15
+    # macOS 26 image: its Xcode 26 builds the Icon Composer app icon. Xcode 26's icon compiler crashed on the
+    # macos-15 image (CI run for PR 45) even with Xcode 26.3 selected there.
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v5
       - name: CodexCore tests
@@ -132,10 +134,7 @@ jobs:
           cd apple && xcodegen
       # Release build for Apple Silicon and Intel, ad-hoc signed ("-") because Apple Silicon
       # will not launch unsigned code. Not notarized: first launch needs Open Anyway.
-      # The app's icon is an Icon Composer file, which only Xcode 26 builds (the runner's default is 16).
       - name: Build Mac app (Release)
-        env:
-          DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
         run: |
           xcodebuild -project apple/CODEX_LMS.xcodeproj -scheme CODEX_LMS -configuration Release \
             -destination 'generic/platform=macOS' -derivedDataPath build \
@@ -156,8 +155,6 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Build for iOS Simulator
-        env:
-          DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
         run: xcodebuild -project apple/CODEX_LMS.xcodeproj -scheme CODEX_LMS -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 
   bundle:
