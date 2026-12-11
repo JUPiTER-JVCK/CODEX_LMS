@@ -390,7 +390,7 @@ run under the repository's Actions tab, download it from Artifacts, unzip, and m
 not notarized, so the first time you open it macOS blocks it: open System Settings → Privacy & Security and click
 **Open Anyway** (or run `xattr -dr com.apple.quarantine /Applications/CODEX_LMS.app`).
 
-**Build it yourself** (also the way to run it on an iPhone or iPad). Needs Xcode 16 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
+**Build it yourself** (also the way to run it on an iPhone or iPad). Needs Xcode 16 or later (Xcode 26 for the app icon that switches between a light and a dark look) and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
 
     python3 tools/chapters.py && python3 tools/build.py   # the app bundles dist/
     brew install xcodegen

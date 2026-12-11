@@ -1,0 +1,47 @@
+{
+  "fill": {
+    "linear-gradient": [
+      "srgb:0.66667,0.68235,0.70196,1.00000",
+      "srgb:0.51373,0.52941,0.55294,1.00000"
+    ],
+    "orientation": {
+      "start": { "x": 0.5, "y": 0 },
+      "stop": { "x": 0.5, "y": 1 }
+    }
+  },
+  "fill-specializations": [
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.23137,0.24314,0.25882,1.00000",
+          "srgb:0.13725,0.14510,0.15686,1.00000"
+        ],
+        "orientation": {
+          "start": { "x": 0.5, "y": 0 },
+          "stop": { "x": 0.5, "y": 1 }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Terminal",
+      "layers": [
+        {
+          "name": "Terminal window",
+          "image-name": "terminal-default.svg",
+          "image-name-specializations": [
+            { "appearance": "dark", "value": "terminal-dark.svg" }
+          ],
+          "glass": true
+        }
+      ],
+      "shadow": { "kind": "neutral", "opacity": 0.5 },
+      "translucency": { "enabled": false, "value": 0.5 }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}
