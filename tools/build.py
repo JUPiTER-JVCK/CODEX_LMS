@@ -3,6 +3,8 @@
 
 Inputs (all under the project root):
   src/head.html     title, meta and font links (everything before <style>)
+  src/favicon.html  the page's icon, as <link> tags for the <head> of dist/index.html (made by tools/make_app_icon.py;
+                    a browser only reads an icon from the <head>, so it is not part of the page text in pub.html)
   src/fonts/*.woff2 bundled fonts, inlined into the stylesheet as data: URIs
   src/style.css     base stylesheet; src/*.add.css files are appended in name order
   src/sim.js        simulated zsh
@@ -139,7 +141,8 @@ def build(check_identical=False):
         print('identical to live:', pub == live)
     with open(os.path.join(ROOT, 'pub.html'), 'w', encoding='utf-8') as f:
         f.write(pub)
-    full = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>\n'
+    full = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            + rd('src/favicon.html') + '</head><body>\n'
             + pub + '\n</body></html>')
     with open(os.path.join(ROOT, 'dist/index.html'), 'w', encoding='utf-8') as f:
         f.write(full)

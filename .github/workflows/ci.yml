@@ -121,7 +121,9 @@ jobs:
           retention-days: 30
 
   apple-app:
-    runs-on: macos-15
+    # macOS 26 image: its Xcode 26 builds the Icon Composer app icon. Xcode 26's icon compiler crashed on the
+    # macos-15 image (CI run for PR 45) even with Xcode 26.3 selected there.
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v5
       - name: CodexCore tests
