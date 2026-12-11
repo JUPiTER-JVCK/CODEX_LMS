@@ -390,7 +390,7 @@ run under the repository's Actions tab, download it from Artifacts, unzip, and m
 not notarized, so the first time you open it macOS blocks it: open System Settings → Privacy & Security and click
 **Open Anyway** (or run `xattr -dr com.apple.quarantine /Applications/CODEX_LMS.app`).
 
-**Build it yourself** (also the way to run it on an iPhone or iPad). Needs Xcode 16 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
+**Build it yourself** (also the way to run it on an iPhone or iPad). Needs Xcode 26 or later (the app's icon is an Icon Composer file) and [XcodeGen](https://github.com/yonaskolb/XcodeGen):
 
     python3 tools/chapters.py && python3 tools/build.py   # the app bundles dist/
     brew install xcodegen
@@ -470,6 +470,7 @@ tests for `CodexCore` (table of contents, saved progress, search) on macOS or Li
 | `apple/project.yml` | XcodeGen spec for the multiplatform app |
 | `apple/Sources/CodexCore/` | Swift models for `toc.json` and saved progress, and search; tests in `apple/Tests/` |
 | `apple/App/` | SwiftUI app: sidebar, search, web view, `codex://` scheme handler and the page bridge |
+| `apple/AppIcon/`, `apple/AppIcon.icon/`, `tools/make_app_icon.py` | the Mac app's icon (a folder, light and dark): the two SVG masters, the Icon Composer file Xcode 26 builds from them, and the script that renders one from the other |
 | `apps/tui/` | the terminal app (TypeScript: `src/` is the program, `test/` has the unit, headless and pseudo-terminal tests); `npm run tui:build` bundles it into `apps/tui/dist/codex-tui.mjs` |
 | `tools/bundle.py`, `tools/bundle/`, `tools/package/` | the single file `CODEX_LMS.html` (page, terminal app, Mac app and Python runtime in one) with its Node launcher, and the files for the all-in-one download |
 | `.github/workflows/ci.yml`, `release-mac.yml` | CI runs every check under *Build and test*, the terminal app, the Apple app and the single file; the release workflow attaches the downloads to a GitHub Release |
