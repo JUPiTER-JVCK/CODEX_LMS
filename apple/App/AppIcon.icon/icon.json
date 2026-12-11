@@ -46,6 +46,9 @@
           "glass": true,
           "hidden-specializations": [
             {
+              "value": false
+            },
+            {
               "appearance": "dark",
               "value": true
             }
@@ -55,8 +58,10 @@
           "name": "Terminal window (dark look)",
           "image-name": "terminal-dark.svg",
           "glass": true,
-          "hidden": true,
           "hidden-specializations": [
+            {
+              "value": true
+            },
             {
               "appearance": "dark",
               "value": false
