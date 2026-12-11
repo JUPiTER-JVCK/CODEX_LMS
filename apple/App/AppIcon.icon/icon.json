@@ -5,8 +5,14 @@
       "srgb:0.51373,0.52941,0.55294,1.00000"
     ],
     "orientation": {
-      "start": { "x": 0.5, "y": 0 },
-      "stop": { "x": 0.5, "y": 1 }
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "stop": {
+        "x": 0.5,
+        "y": 1
+      }
     }
   },
   "fill-specializations": [
@@ -18,8 +24,14 @@
           "srgb:0.13725,0.14510,0.15686,1.00000"
         ],
         "orientation": {
-          "start": { "x": 0.5, "y": 0 },
-          "stop": { "x": 0.5, "y": 1 }
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
         }
       }
     }
@@ -29,16 +41,37 @@
       "name": "Terminal",
       "layers": [
         {
-          "name": "Terminal window",
+          "name": "Terminal window (light look)",
           "image-name": "terminal-default.svg",
-          "image-name-specializations": [
-            { "appearance": "dark", "value": "terminal-dark.svg" }
-          ],
-          "glass": true
+          "glass": true,
+          "hidden-specializations": [
+            {
+              "appearance": "dark",
+              "value": true
+            }
+          ]
+        },
+        {
+          "name": "Terminal window (dark look)",
+          "image-name": "terminal-dark.svg",
+          "glass": true,
+          "hidden": true,
+          "hidden-specializations": [
+            {
+              "appearance": "dark",
+              "value": false
+            }
+          ]
         }
       ],
-      "shadow": { "kind": "neutral", "opacity": 0.5 },
-      "translucency": { "enabled": false, "value": 0.5 }
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
     }
   ],
   "supported-platforms": {

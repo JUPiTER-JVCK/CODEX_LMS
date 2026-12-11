@@ -159,19 +159,30 @@ jobs:
           python3 - <<'PY'
           import json
           rows = json.load(open("icon-debug/assets-info.json"))
-          keep = ("Name", "AssetType", "Appearance", "Scale", "PixelWidth", "PixelHeight", "RenditionName", "Idiom")
-          n = 0
           for e in rows:
-              if "icon" in (str(e.get("Name", "")) + str(e.get("AssetType", ""))).lower():
-                  n += 1
-                  print({k: e[k] for k in keep if k in e})
-          print("icon renditions:", n, "of", len(rows))
+              t, name = e.get("AssetType"), str(e.get("Name", ""))
+              if t == "IconGroup":
+                  print("group", e.get("Appearance"), [(l.get("Name"), l.get("LayerOpacity")) for l in e.get("Layers", [])])
+              elif t == "IconImageStack":
+                  print("stack", e.get("Appearance"), [(l.get("Name"), l.get("Appearance")) for l in e.get("Layers", [])])
+              elif t in ("Vector", "Named Gradient", "Color") and "AppIcon" in name:
+                  print(t, name)
           PY
       - name: TEMP render the app icon in light and dark
         continue-on-error: true
         run: |
-          APP=build/Build/Products/Release/CODEX_LMS.app
+          APP="$PWD/build/Build/Products/Release/CODEX_LMS.app"
           mkdir -p icon-debug
+          # Xcode ships Icon Composer; its command line tool renders the .icon file the way the system does.
+          ICTOOL="$(find /Applications/Xcode*.app -type f -name ictool 2>/dev/null | head -1)"
+          echo "ictool: ${ICTOOL:-not found}"
+          if [ -n "$ICTOOL" ]; then
+            "$ICTOOL" --help 2>&1 | head -50 || true
+            for R in Default Dark; do
+              "$ICTOOL" "$PWD/apple/App/AppIcon.icon" --export-image --output-file "icon-debug/ictool-$R.png" \
+                --platform macOS --rendition "$R" --width 1024 --height 1024 --scale 1 || echo "ictool $R failed"
+            done
+          fi
           cat > "$RUNNER_TEMP/render.swift" <<'SWIFT'
           import AppKit
           let app = CommandLine.arguments[1]
