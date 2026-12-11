@@ -1,5 +1,4 @@
-# TEMPORARY experiment for the app icon (delete before merging). Renders the dark look with several dark
-# background colours so the colour the compiler produces can be measured.
+# TEMPORARY (delete before merging): renders the real AppIcon.icon once more with Icon Composer's own tool.
 name: icon-lab
 on:
   push:
@@ -10,46 +9,16 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v5
-      - name: Render the dark look with different dark backgrounds
+      - name: Render the real icon
         run: |
           set +e
           mkdir -p lab/render
-          python3 - <<'PY'
-          import json, shutil, os
-          base = json.load(open("apple/App/AppIcon.icon/icon.json"))
-          BASE_FILL = base["fill"]
-          def grad(top, bottom):
-              c = lambda v: f"srgb:{v[0]:.5f},{v[1]:.5f},{v[2]:.5f},1.00000"
-              return {"linear-gradient": [c(top), c(bottom)],
-                      "orientation": {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": 1}}}
-          DARK = grad((0.23137, 0.24314, 0.25882), (0.13725, 0.14510, 0.15686))
-          RED = {"solid": "srgb:1.00000,0.00000,0.00000,1.00000"}
-          dark = lambda v: {"appearance": "dark", "value": v}
-          # (keep the top-level fill?, fill-specializations)
-          V = {
-              "e": (False, [{"value": BASE_FILL}, dark(DARK)]),
-              "f": (True,  [{"value": BASE_FILL}, dark(DARK)]),
-              "g": (True,  [dark(RED)]),
-              "h": (False, [{"value": BASE_FILL}, dark(RED)]),
-          }
-          for name, (keep_fill, specs) in V.items():
-              d = json.loads(json.dumps(base))
-              if not keep_fill:
-                  d.pop("fill", None)
-              d["fill-specializations"] = specs
-              out = f"lab/{name}/AppIcon.icon"
-              os.makedirs(out, exist_ok=True)
-              shutil.copytree("apple/App/AppIcon.icon/Assets", out + "/Assets", dirs_exist_ok=True)
-              json.dump(d, open(out + "/icon.json", "w"), indent=2)
-          PY
           ICTOOL="$(dirname "$(xcode-select -p)")/Applications/Icon Composer.app/Contents/Executables/ictool"
-          for V in e f g h; do
-            "$ICTOOL" "lab/$V/AppIcon.icon" --export-image --output-file "lab/render/dark-$V.png" \
-              --platform macOS --rendition Dark --width 1024 --height 1024 --scale 1 2>&1 | head -5
-            ls -la "lab/render/dark-$V.png" 2>&1 | tail -1
-            "$ICTOOL" "lab/$V/AppIcon.icon" --export-image --output-file "lab/render/default-$V.png" \
-              --platform macOS --rendition Default --width 1024 --height 1024 --scale 1 2>&1 | head -5
+          for R in Default Dark; do
+            "$ICTOOL" apple/App/AppIcon.icon --export-image --output-file "lab/render/$R.png" \
+              --platform macOS --rendition "$R" --width 1024 --height 1024 --scale 1 2>&1 | head -5
           done
+          ls -la lab/render
       - uses: actions/upload-artifact@v6
         if: always()
         with:
