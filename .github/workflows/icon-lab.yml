@@ -1,5 +1,5 @@
-# TEMPORARY experiment for the app icon (delete before merging). Compiles AppIcon.icon with Xcode's actool,
-# prints which layers each appearance ends up with, and renders each look with Icon Composer's own tool.
+# TEMPORARY experiment for the app icon (delete before merging). Renders the dark look with several dark
+# background colours so the colour the compiler produces can be measured.
 name: icon-lab
 on:
   push:
@@ -10,44 +10,40 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v5
-      - name: Compile the icon and list what each appearance uses
+      - name: Render the dark look with different dark backgrounds
         run: |
           set +e
-          xcodebuild -version
-          mkdir -p lab/out
-          xcrun actool apple/App/AppIcon.icon apple/App/Assets.xcassets --compile lab/out --output-format human-readable-text \
-            --notices --warnings --output-partial-info-plist lab/partial.plist --app-icon AppIcon \
-            --enable-on-demand-resources NO --development-region en --target-device mac \
-            --minimum-deployment-target 14.0 --platform macosx 2>&1 | grep -v '^$' | head -20
-          xcrun assetutil --info lab/out/Assets.car > lab/info.json
-          python3 - <<'PY'
-          import json
-          for e in json.load(open("lab/info.json")):
-              t = e.get("AssetType")
-              if t == "IconGroup":
-                  print("group", e.get("Appearance"), [(l.get("Name").split("/")[-1], l.get("LayerOpacity")) for l in e.get("Layers", [])])
-              elif t == "Vector":
-                  print("vector", e.get("Name"))
-              elif t == "Named Gradient":
-                  print("gradient", e.get("Name"), e.get("Gradient Colors"))
-              elif t == "Color" and "AppIcon" in e.get("Name", ""):
-                  print("color", e.get("Name"), e.get("Colorspace"), e.get("Color components"))
-          PY
-      - name: Render each look with Icon Composer's tool
-        run: |
-          set +e
-          ICTOOL="$(dirname "$(xcode-select -p)")/Applications/Icon Composer.app/Contents/Executables/ictool"
-          echo "ictool: $ICTOOL"
-          "$ICTOOL" --version
           mkdir -p lab/render
-          for R in Default Dark TintedLight TintedDark ClearLight ClearDark; do
-            "$ICTOOL" apple/App/AppIcon.icon --export-image --output-file "lab/render/$R.png" \
-              --platform macOS --rendition "$R" --width 1024 --height 1024 --scale 1 2>&1 | head -5
-            ls -la "lab/render/$R.png" 2>&1 | tail -1
+          python3 - <<'PY'
+          import json, shutil, os
+          base = json.load(open("apple/App/AppIcon.icon/icon.json"))
+          def grad(space, top, bottom):
+              c = lambda v: f"{space}:{v[0]:.5f},{v[1]:.5f},{v[2]:.5f},1.00000"
+              return {"linear-gradient": [c(top), c(bottom)],
+                      "orientation": {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": 1}}}
+          V = {
+              "a": grad("srgb", (0.231, 0.243, 0.259), (0.137, 0.145, 0.157)),
+              "b": grad("srgb", (0.33, 0.34, 0.36), (0.20, 0.21, 0.22)),
+              "c": grad("srgb", (0.43, 0.44, 0.46), (0.27, 0.28, 0.30)),
+              "d": grad("extended-srgb", (0.33, 0.34, 0.36), (0.20, 0.21, 0.22)),
+          }
+          for name, g in V.items():
+              d = json.loads(json.dumps(base))
+              d["fill-specializations"] = [{"appearance": "dark", "value": g}]
+              out = f"lab/{name}/AppIcon.icon"
+              os.makedirs(out, exist_ok=True)
+              shutil.copytree("apple/App/AppIcon.icon/Assets", out + "/Assets", dirs_exist_ok=True)
+              json.dump(d, open(out + "/icon.json", "w"), indent=2)
+          PY
+          ICTOOL="$(dirname "$(xcode-select -p)")/Applications/Icon Composer.app/Contents/Executables/ictool"
+          for V in a b c d; do
+            "$ICTOOL" "lab/$V/AppIcon.icon" --export-image --output-file "lab/render/dark-$V.png" \
+              --platform macOS --rendition Dark --width 1024 --height 1024 --scale 1 2>&1 | head -5
+            ls -la "lab/render/dark-$V.png" 2>&1 | tail -1
           done
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: icon-lab
-          path: lab
+          path: lab/render
           retention-days: 3
