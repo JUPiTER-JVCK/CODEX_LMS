@@ -17,29 +17,38 @@ jobs:
           python3 - <<'PY'
           import json, shutil, os
           base = json.load(open("apple/App/AppIcon.icon/icon.json"))
-          def grad(space, top, bottom):
-              c = lambda v: f"{space}:{v[0]:.5f},{v[1]:.5f},{v[2]:.5f},1.00000"
+          BASE_FILL = base["fill"]
+          def grad(top, bottom):
+              c = lambda v: f"srgb:{v[0]:.5f},{v[1]:.5f},{v[2]:.5f},1.00000"
               return {"linear-gradient": [c(top), c(bottom)],
                       "orientation": {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": 1}}}
+          DARK = grad((0.23137, 0.24314, 0.25882), (0.13725, 0.14510, 0.15686))
+          RED = {"solid": "srgb:1.00000,0.00000,0.00000,1.00000"}
+          dark = lambda v: {"appearance": "dark", "value": v}
+          # (keep the top-level fill?, fill-specializations)
           V = {
-              "a": grad("srgb", (0.231, 0.243, 0.259), (0.137, 0.145, 0.157)),
-              "b": grad("srgb", (0.33, 0.34, 0.36), (0.20, 0.21, 0.22)),
-              "c": grad("srgb", (0.43, 0.44, 0.46), (0.27, 0.28, 0.30)),
-              "d": grad("extended-srgb", (0.33, 0.34, 0.36), (0.20, 0.21, 0.22)),
+              "e": (False, [{"value": BASE_FILL}, dark(DARK)]),
+              "f": (True,  [{"value": BASE_FILL}, dark(DARK)]),
+              "g": (True,  [dark(RED)]),
+              "h": (False, [{"value": BASE_FILL}, dark(RED)]),
           }
-          for name, g in V.items():
+          for name, (keep_fill, specs) in V.items():
               d = json.loads(json.dumps(base))
-              d["fill-specializations"] = [{"appearance": "dark", "value": g}]
+              if not keep_fill:
+                  d.pop("fill", None)
+              d["fill-specializations"] = specs
               out = f"lab/{name}/AppIcon.icon"
               os.makedirs(out, exist_ok=True)
               shutil.copytree("apple/App/AppIcon.icon/Assets", out + "/Assets", dirs_exist_ok=True)
               json.dump(d, open(out + "/icon.json", "w"), indent=2)
           PY
           ICTOOL="$(dirname "$(xcode-select -p)")/Applications/Icon Composer.app/Contents/Executables/ictool"
-          for V in a b c d; do
+          for V in e f g h; do
             "$ICTOOL" "lab/$V/AppIcon.icon" --export-image --output-file "lab/render/dark-$V.png" \
               --platform macOS --rendition Dark --width 1024 --height 1024 --scale 1 2>&1 | head -5
             ls -la "lab/render/dark-$V.png" 2>&1 | tail -1
+            "$ICTOOL" "lab/$V/AppIcon.icon" --export-image --output-file "lab/render/default-$V.png" \
+              --platform macOS --rendition Default --width 1024 --height 1024 --scale 1 2>&1 | head -5
           done
       - uses: actions/upload-artifact@v6
         if: always()
