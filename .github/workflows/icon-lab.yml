@@ -1,0 +1,98 @@
+# TEMPORARY experiment for the app icon (delete before merging). Compiles several variants of AppIcon.icon with
+# Xcode's actool and prints which layers each appearance ends up with, then looks for Icon Composer's renderer.
+name: icon-lab
+on:
+  push:
+    branches: [claude/sharp-brahmagupta-cii00z]
+    paths: [".github/workflows/icon-lab.yml"]
+jobs:
+  lab:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compile variants
+        run: |
+          set +e
+          xcodebuild -version
+          mkdir -p lab
+          python3 - <<'PY'
+          import json, shutil, os
+          base = json.load(open("apple/App/AppIcon.icon/icon.json"))
+          SHADOW = {"kind": "neutral", "opacity": 0.5}
+          TRANSL = {"enabled": False, "value": 0.5}
+          def layer(name, img, **kw):
+              d = {"name": name, "image-name": img, "glass": True}
+              d.update(kw)
+              return d
+          def group(layers, **kw):
+              d = {"name": "Terminal", "layers": layers, "shadow": SHADOW, "translucency": TRANSL}
+              d.update(kw)
+              return d
+          L, D = "terminal-default.svg", "terminal-dark.svg"
+          dark = lambda v: {"appearance": "dark", "value": v}
+          V = {}
+          # v1: what is in the repo now (dark layer hidden at base, shown in dark)
+          V["v1"] = [group([layer("L", L, **{"hidden-specializations": [dark(True)]}),
+                            layer("D", D, hidden=True, **{"hidden-specializations": [dark(False)]})])]
+          # v2: both visible at base; the dark layer is hidden for the light and tinted looks
+          V["v2"] = [group([layer("L", L, **{"hidden-specializations": [dark(True)]}),
+                            layer("D", D, **{"hidden-specializations": [{"appearance": "light", "value": True},
+                                                                         {"appearance": "tinted", "value": True}]})])]
+          # v3: default value as the first, appearance-less entry (the way Icon Composer writes fills)
+          V["v3"] = [group([layer("L", L, **{"hidden-specializations": [{"value": False}, dark(True)]}),
+                            layer("D", D, **{"hidden-specializations": [{"value": True}, dark(False)]})])]
+          # v4: opacity instead of hidden
+          V["v4"] = [group([layer("L", L, **{"opacity-specializations": [{"value": 1}, dark(0)]}),
+                            layer("D", D, **{"opacity-specializations": [{"value": 0}, dark(1)]})])]
+          # v5: two groups, hidden at group level
+          V["v5"] = [group([layer("L", L)], name="Light", **{"hidden-specializations": [{"value": False}, dark(True)]}),
+                     group([layer("D", D)], name="Dark", **{"hidden-specializations": [{"value": True}, dark(False)]})]
+          for name, groups in V.items():
+              d = dict(base)
+              d["groups"] = groups
+              out = f"lab/{name}/AppIcon.icon"
+              os.makedirs(out, exist_ok=True)
+              shutil.copytree("apple/App/AppIcon.icon/Assets", out + "/Assets", dirs_exist_ok=True)
+              json.dump(d, open(out + "/icon.json", "w"), indent=2)
+          PY
+          cat > lab/summarize.py <<'PY'
+          import json, sys
+          rows = json.load(open(sys.argv[1]))
+          for e in rows:
+              t = e.get("AssetType")
+              if t == "IconGroup":
+                  print("  group", e.get("Appearance"), [(l.get("Name").split("/")[-1], l.get("LayerOpacity")) for l in e.get("Layers", [])])
+              elif t == "IconImageStack":
+                  print("  stack", e.get("Appearance"), [(l.get("Name").split("/")[-1], (l.get("Appearance") or "-").replace("NSAppearanceName", ""), l.get("LayerOpacity")) for l in e.get("Layers", [])])
+              elif t == "Vector":
+                  print("  vector", e.get("Name"))
+          PY
+          for V in lab/v*; do
+            echo "=== $V"
+            mkdir -p "$V/out"
+            xcrun actool "$V/AppIcon.icon" apple/App/Assets.xcassets --compile "$V/out" --output-format human-readable-text \
+              --notices --warnings --output-partial-info-plist "$V/partial.plist" --app-icon AppIcon \
+              --enable-on-demand-resources NO --development-region en --target-device mac \
+              --minimum-deployment-target 14.0 --platform macosx 2>&1 | grep -v '^$' | head -20
+            xcrun assetutil --info "$V/out/Assets.car" > "$V/info.json" && python3 lab/summarize.py "$V/info.json"
+          done
+      - name: Find Icon Composer's renderer
+        run: |
+          set +e
+          echo "--- every ictool on this machine"
+          find /Applications -iname 'ictool*' 2>/dev/null
+          echo "--- Icon Composer apps"
+          find /Applications -maxdepth 7 -iname 'Icon Composer*' 2>/dev/null
+          mkdir -p lab/render
+          for T in $(find /Applications -iname 'ictool' -type f 2>/dev/null | tr ' ' '#'); do
+            T="${T//#/ }"
+            echo "=== $T"
+            "$T" --help 2>&1 | head -40
+            "$T" help 2>&1 | head -40
+          done
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: icon-lab
+          path: lab
+          retention-days: 3
