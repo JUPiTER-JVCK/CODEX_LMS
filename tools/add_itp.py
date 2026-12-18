@@ -19,10 +19,10 @@ PATH = os.path.join(ROOT, 'data/book.json')
 AFTER_SECTION = 'Capstones and next steps'
 AFTER_IDS = ['capstone', 'web-capstone', 'next']
 
-PART_TEXT_OLD = 'then a Projects part (Wireshark, Nmap, the HTTP Client Workbench, hardening and two capstones)'
-PART_TEXT_NEW = 'then a Projects part (Wireshark, Nmap, the HTTP Client Workbench, hardening, ten Field Projects that each answer one real question with iTERMiNAL and the ordinary command beside it, and two capstones)'
+PART_TEXT_OLD = 'then a Projects part (Wireshark, Nmap, the Web Studio, hardening and two capstones)'
+PART_TEXT_NEW = 'then a Projects part (Wireshark, Nmap, the Web Studio, hardening, ten Field Projects that each answer one real question with iTERMiNAL and the ordinary command beside it, and two capstones)'
 
-ROW_CHAPTERS = ('[Wireshark](#wireshark), [Nmap](#nmap), [HTTP Client Workbench](#httpclient), [Defending your Mac and servers](#defend). '
+ROW_CHAPTERS = ('[Wireshark](#wireshark), [Nmap](#nmap), [Web Studio](#httpclient), [Defending your Mac and servers](#defend). '
                 'Field Projects: [start here](#itp-intro), [what is this file?](#itp-magic), [why does HTTPS fail?](#itp-cert), [what is on the wire?](#itp-pcap), '
                 '[what does this program load?](#itp-binary), [what is in this message?](#itp-decode), [what is listening?](#itp-inventory), '
                 '[reach the internal box](#itp-tunnels), [script the terminal](#itp-api), [get the data out](#itp-extract), [something is wrong](#itp-triage). '

@@ -31,15 +31,15 @@ PAGES = sum(1 for d, _, fs in os.walk(_root) for f in fs if f.endswith('.html') 
 blocks = [
     P(f'''Somebody wants “all the prices from that site in a spreadsheet by Friday”. The data is on the pages, in plain sight, and copying it by hand would take a day and contain mistakes. A scraper takes an hour. A *polite* scraper takes an hour and a bit: it asks the site what it allows, goes slowly, stays on one site, and collects only what the question needs.
     This project extracts a catalogue from a small lab bookshop that you serve on your own Mac: {N} books on two pages, with prices, stock and a detail page each. You point at the data with CSS and XPath, plan a bounded crawl, and turn the result into a clean table, with every number checked against the page it came from.'''),
-    about('the HTTP client’s Extract view (Text, Links, Tables, Structured data, Records and more; CSS, XPath, JSONPath and Regex queries with a 3-second limit)', 'Explore (ls, tree, find, get over the sitemap)', 'Crawl… (page, depth and delay limits; robots.txt obeyed)', 'the Data panel (JSON, YAML, TOML; JSONPath)'),
+    about('the Web Studio’s Extract view (Text, Links, Tables, Structured data, Records and more; CSS, XPath, JSONPath and Regex queries with a 3-second limit)', 'Explore (ls, tree, find, get over the sitemap)', 'Crawl… (page, depth and delay limits; robots.txt obeyed)', 'the Data panel (JSON, YAML, TOML; JSONPath)'),
     danger('**Collect only what you may.** Read a site’s terms and its `robots.txt` before you fetch anything from it. Many sites forbid automated collection, and some data (names, emails, anything about people) is personal data under privacy law whatever the site allows.',
            f'**Go slowly and stay on one site.** One request at a time, with a delay (this shop asks for {CDELAY} second); never follow links to other sites; stop at a page limit you chose in advance.',
            'The public practice site for this project is **books.toscrape.com**, which exists so people can learn scraping on it. Everything else here runs on `127.0.0.1`.'),
 
     kit(PJ, f'A static bookshop: a home page, two catalogue pages, {N} book pages with JSON-LD, three category pages, an admin page that <code>robots.txt</code> excludes, a sitemap and a stylesheet. Serve it with <code>python3 -m http.server --bind 127.0.0.1 8000</code>.'),
     toolbox([
-        ['See what a site offers', 'HTTP client → Explore: `ls`, `tree -L 2`, `find`, over the sitemap (up to 40 sitemaps, depth 3)', '`curl -s http://127.0.0.1:8000/sitemap.xml`'],
-        ['Read the rules', 'Explore → `get /robots.txt`; Crawl… obeys it', '`curl -s http://127.0.0.1:8000/robots.txt`'],
+        ['See what a site offers', 'Web Studio → Site Explorer → Console: `ls`, `tree -L 2`, `find`, over the sitemap (up to 40 sitemaps, depth 3)', '`curl -s http://127.0.0.1:8000/sitemap.xml`'],
+        ['Read the rules', 'Site Explorer → Console → `get /robots.txt`; Site Explorer → Crawl obeys it', '`curl -s http://127.0.0.1:8000/robots.txt`'],
         ['Point at data on a page', 'Extract → Query: CSS (with `::text`, `::attr()`, `:contains()`) or XPath', 'Python `html.parser`, BeautifulSoup, `xmllint --html --xpath`'],
         ['Read structured data', 'Extract → Structured data (JSON-LD), Tables, Records', '`grep -o \'<script type="application/ld+json">.*</script>\'`'],
         ['Crawl within bounds', 'Crawl…: pages 10 to 200 (25), depth 1 to 4 (2), delay 0.5 to 5 s (1); Crawl-delay honoured up to 30 s; one origin', '`wget --wait=1 -r -l 2 --no-parent -e robots=on`'],
@@ -55,7 +55,7 @@ blocks = [
     P(f'''Every book on a catalogue page sits in an `article.product_pod`. The obvious selector for its title is the link text, and it is wrong: the shop cuts long titles to fit (“A Field Guide t...”), which happens to {N_TRUNC} of the {N} books. The full title is in the link’s `title` attribute. Reading the page’s HTML, not just its look, is the first habit of extraction.'''),
     WIDGET('itpselect', project=PJ),
     CALLOUT('mac', 'The same in iTERMiNAL',
-            'Open the page in the HTTP client and switch to **Extract**. The tabs (Overview, Text, Links, Images, Video & audio, Files, Headings, Tables, Meta, Structured data, Scripts & styles, Forms, Records, Addresses) need no query at all. **Query** takes CSS, XPath, JSONPath or a regular expression, and stops any query after 3 seconds. The CSS subset has no `:hover`, `:is` or `:where`, and adds `:contains()`, `::text`, `::html` and `::attr(name)`; the XPath subset has child and descendant steps, no unions, and `contains`, `starts-with`, `ends-with`, `normalize-space`, `string-length` and `count`.'),
+            'Open the page in the Web Studio and switch to **Extract**. The grouped navigator includes Overview, Content, Resources and Analysis, with pages for Overview, Text, Links, Images, Video & audio, Files, Headings, Tables, Meta, Structured data, Scripts & styles, Forms, Records and Addresses need no query at all. **Query** takes CSS, XPath, JSONPath or a regular expression, and stops any query after 3 seconds. The CSS subset has no `:hover`, `:is` or `:where`, and adds `:contains()`, `::text`, `::html` and `::attr(name)`; the XPath subset has child and descendant steps, no unions, and `contains`, `starts-with`, `ends-with`, `normalize-space`, `string-length` and `count`.'),
     P('''Detail pages carry the same facts twice: once for people and once as **JSON-LD**, a `<script type="application/ld+json">` block with a schema.org `Book` and its `Offer`. When a site provides structured data, use it. It is meant for machines, it changes less often than the layout, and the price is a number rather than a string with a currency symbol.'''),
 
     H2('A bounded crawl', 'crawl'),
@@ -68,7 +68,7 @@ blocks = [
             H3('1. Question and scope'),
             P(f'''“What does every book in the lab shop cost, and which are out of stock?” Scope: `http://127.0.0.1:8000/`, nothing else. Bounds: at most 25 pages, depth 2, {CDELAY} second between requests.'''),
             H3('2. Serve and survey'),
-            P('''In the kit folder: `python3 -m http.server --bind 127.0.0.1 8000`. Read `robots.txt` and `sitemap.xml`. In the HTTP client, use Explore (`tree -L 2`) to see the shape of the site.'''),
+            P('''In the kit folder: `python3 -m http.server --bind 127.0.0.1 8000`. Read `robots.txt` and `sitemap.xml`. In the Web Studio, use Site Explorer → Console (`tree -L 2`) to see the shape of the site.'''),
             H3('3. Choose the selectors'),
             P('''On `catalogue/page-1.html`, write and test a selector for each field: title (from the attribute), price, availability, detail link. Write each one in XPath too. Check them on page 2 before you trust them.'''),
             H3('4. Crawl'),
@@ -180,7 +180,7 @@ blocks = [
     P('''When the lab works, repeat the project on **books.toscrape.com**, a public site built for scraping practice, with the same bounds and the same report. Its pages use the same class names as the lab shop (`product_pod`, `price_color`), so your selectors carry over, and its answer is yours to check.'''),
 
     H2('Glossary and next steps', 'next'),
-    P('''For HTTP itself, see [Web APIs](#apis); for the HTTP client’s other views, [The HTTP Client Workbench](#httpclient). Next: [P10: Something is wrong on this machine](#itp-triage) is the last project, an incident to work through from start to finish.'''),
+    P('''For HTTP itself, see [Web APIs](#apis); for the Web Studio’s other views, [Web Studio: HTTP, Site Explorer & Network](#httpclient). Next: [P10: Something is wrong on this machine](#itp-triage) is the last project, an incident to work through from start to finish.'''),
 ]
 
 terms = [

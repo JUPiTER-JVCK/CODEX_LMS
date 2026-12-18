@@ -29,7 +29,7 @@ Scope:     <what you were allowed to touch, and what you were not>
 blocks = [
     P('''The chapters before this one taught one subject each: file formats, certificates, packets, SSH, the shell. Real work does not arrive sorted like that. It arrives as a question: *what is on this USB stick?*, *why does this site fail in one browser?*, *was this Mac tampered with?*
     Answering it takes three or four subjects at once, a way of working that keeps you honest, and a tool that puts the evidence in front of you. The ten **Field Projects** that follow are ten such questions, each with a small, safe lab you build yourself, and each ending in the same thing a working technician hands over: a one-page report.'''),
-    about('the #HEX panel and the Bytes panel for files', 'the HTTP client for certificates and sites', 'the Containers panel and Remote ports for what is running', 'SSH jump hosts, forwards and the VNC viewer for remote machines',
+    about('the #HEX panel and the Bytes panel for files', 'Web Studio for certificates and sites', 'the Containers panel and Remote ports for what is running', 'SSH jump hosts, forwards and the VNC viewer for remote machines',
           'the local API and Automations for scripting', 'the Environment panel and Analyze Log… for incident work'),
     danger('Each project says, before you start, exactly what its lab is and where it lives. Two of them (P07 and P10) deliberately build something weak so you can find it; each says what, and how to take it down again.'),
 
@@ -78,11 +78,13 @@ blocks = [
     P('''The **Answer** is two or three sentences, written last. The **Findings** table is ordered by what to fix first, not by when you found it. **Evidence** is enough for someone else to repeat your work: the file hashes, the commands and their times.'''),
 
     H2('How the tool is used here', 'tool'),
+    P("iTERMiNAL has 15 side panels. Seven are pinned by default: Tasks, Browser, Files, Notes, Web Studio, #HEX and Command Studio. Settings has 14 pages in the Workspace, Panels and System groups. Web Studio → Network groups 13 pages in Summary, Diagnostics, Local Network and Infrastructure."),
+    P("Command Studio has seven sections for offline reference, building, explaining, validating, learning, history and saved work."),
     P('''iTERMiNAL is a macOS terminal with panels for bytes, HTTP, containers and remote machines built in. The projects use it because it puts each kind of evidence one shortcut away, but every step also gives the ordinary command (`xxd`, `file`, `openssl`, `tshark`, `otool`, `lsof`, `ssh`, `curl`) that does the same job. If you are on Linux, or prefer the command line, you lose speed, not the project.'''),
     TABLE(['Panel', 'Open with', 'Used in'], [
         ['#HEX (bytes of a file: Structure, Map, Files, Find, Inspector)', 'View → Toggle #HEX Panel, ⌥⌘Y', 'P01, P03, P04'],
         ['Bytes (33 small tools: converters, ASN.1/DER, JWT, XOR, URL Anatomy)', '⌥⌘K', 'P02, P05'],
-        ['HTTP client (Request, Explore, Lookup; Connection tab; Extract)', '⌥⌘R', 'P02, P06, P09'],
+        ['Web Studio (Requests, Site Explorer and Network)', '⌥⌘R', 'P02, P06, P09'],
         ['Containers, Remote ports', 'the panel bar', 'P06, P07'],
         ['SSH hosts, tunnels, VNC', 'Settings → Connections; the host list', 'P07'],
         ['Local API, Automations', 'Settings → Security; Settings → Automations', 'P08'],

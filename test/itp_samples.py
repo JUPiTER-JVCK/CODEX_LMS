@@ -210,6 +210,8 @@ def p07():
 
 # ---------------------------------------------------------------- P08
 def p08():
+    from unittest.mock import patch
+
     sys.dont_write_bytecode = True   # leave no __pycache__ in the kit folder
     sys.path.insert(0, os.path.join(LABS, 'p08-api'))
     import itpctl
@@ -229,9 +231,21 @@ def p08():
             expect(False, 'P08 a 0644 token file is refused')
         except SystemExit:
             expect(True, 'P08 a 0644 token file is refused')
+        with patch.dict(os.environ, {'ITERMINAL_TOKEN': 'Lab-Only-Env'}):
+            expect(itpctl.credential() == 'Lab-Only-Env', 'P08 explicit environment credential works without the mirror')
+            expect(itpctl.credential(io.StringIO('Lab-Only-Stdin\n')) == 'Lab-Only-Stdin',
+                   'P08 stdin credential takes precedence')
     expect(itpctl.MAX_LINE == 1048576, 'P08 the client knows the 1 MiB line limit')
     ev = [json.loads(l) for l in rd('p08-api', 'events.jsonl').decode().splitlines()]
     expect(all('event' in e and 'data' in e for e in ev) and ev == sorted(ev, key=lambda e: e['received']), 'P08 events.jsonl: %d events in time order' % len(ev))
+    with patch.object(itpctl, 'Client') as client:
+        client.return_value.call.side_effect = [None, None, None, None, None, 'hex viewer basics', '/synthetic/smoke.png']
+        import runpy
+        from contextlib import redirect_stdout
+        with redirect_stdout(io.StringIO()) as output:
+            runpy.run_path(os.path.join(LABS, 'p08-api', 'smoke.py'), run_name='__main__')
+        expect('smoke test passed' in output.getvalue() and client.return_value.call.call_count == 7,
+               'P08 smoke client consumes seven synthetic replies')
 
 
 # ---------------------------------------------------------------- P09

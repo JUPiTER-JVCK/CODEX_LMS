@@ -63,23 +63,30 @@
   /* ================= itpwire ================= */
   W.itpwire = function () {
     var r = wrap('Talk to the socket', 'The local API reads one JSON object per line and answers with one per line. This is a model of its rules, not the app: type a request (or pick one) and send it. Change the switches to see what the app refuses.');
-    var st = { log: [], input: true, browser: true, conns: 1 }, TOKEN = 'k9Q2…lab-token', kid = U.id('w'), ctl = h('div'), box = h('div', { 'aria-live': 'polite' }); r.appendChild(ctl); r.appendChild(box);
+    var st = { log: [], enabled: false, input: false, browser: false, sharedControl: false, stopped: false, late: false, conns: 1 }, TOKEN = 'Lab-Only-Shared', GRANT = 'Lab-Only-Scoped', kid = U.id('w'), ctl = h('div'), box = h('div', { 'aria-live': 'polite' }); r.appendChild(ctl); r.appendChild(box);
     var PRE = [['ping', '{"id":1,"token":"' + TOKEN + '","command":"ping"}'], ['no token', '{"id":2,"command":"tab.list"}'], ['tab.list', '{"id":3,"token":"' + TOKEN + '","command":"tab.list"}'],
-      ['send keys', '{"id":4,"token":"' + TOKEN + '","command":"terminal.send","params":{"text":"make test\\n"}}'], ['typo', '{"id":5,"token":"' + TOKEN + '","command":"tabs.list"}'], ['not JSON', 'ping please'], ['subscribe', '{"id":6,"token":"' + TOKEN + '","command":"subscribe","params":{"events":["session.command.finished"]}}'], ['2 MB line', '__BIG__']];
+      ['send keys', '{"id":4,"token":"' + TOKEN + '","command":"terminal.send","params":{"text":"make test\\n"}}'], ['typo', '{"id":5,"token":"' + TOKEN + '","command":"tabs.list"}'], ['not JSON', 'ping please'], ['scoped tab.list', '{"id":8,"token":"' + GRANT + '","command":"tab.list"}'], ['subscribe', '{"id":6,"token":"' + GRANT + '","command":"subscribe","params":{"events":["session.command.finished"]}}'], ['2 MB line', '__BIG__']];
     ctl.innerHTML = '<div class="itp-row"><label class="itp-lab" for="' + kid + '">Line</label><input id="' + kid + '" class="itp-in itp-mono" spellcheck="false" autocomplete="off"><button type="button" class="btn" data-send>Send</button></div>' +
       '<div class="itp-row"><span class="itp-lab">Try</span>' + PRE.map(function (p, i) { return '<button type="button" class="chip" data-p="' + i + '">' + esc(p[0]) + '</button>'; }).join('') + '</div>' +
-      '<label class="itp-chk"><input type="checkbox" data-o="input" checked> Allow sending input to terminals</label><label class="itp-chk"><input type="checkbox" data-o="browser" checked> Allow controlling the browser pane</label>' +
+      [['enabled', 'Enable local API'], ['input', 'Allow sending input to terminals'],
+        ['browser', 'Allow controlling the browser pane'], ['sharedControl', 'Allow full access with the shared token'],
+        ['late', 'Reply reaches the deadline'], ['stopped', 'Emergency Stop']].map(function (setting) {
+        return '<label class="itp-chk"><input type="checkbox" data-o="' + setting[0] + '"> ' + setting[1] + '</label>';
+      }).join('') +
       '<div class="itp-row"><label class="itp-lab" for="' + kid + 'c">Open connections</label><input id="' + kid + 'c" type="number" class="itp-in itp-short" min="1" max="40" value="1" data-conns></div>';
     var inp = ctl.querySelector('input'); inp.value = PRE[0][1];
     function send() {
       var line = inp.value === '__BIG__' ? '{"id":7,"token":"' + TOKEN + '","command":"ping","pad":"' + new Array(2 * 1024 * 1024).join('x') + '"}' : inp.value;
-      var srv = I().apiServer({ token: TOKEN, input: st.input, browser: st.browser, connections: st.conns }), out = srv(line);
-      st.log.unshift({ sent: line.length > 200 ? line.slice(0, 120) + '… (' + line.length.toLocaleString() + ' bytes)' : line, reply: JSON.stringify(out.reply), close: out.close, ok: out.reply.ok });
+      var config = { token: TOKEN, input: st.input, browser: st.browser, connections: st.conns,
+        sharedControl: st.sharedControl, stopped: st.stopped, replySeconds: st.late ? 150 : 0,
+        grant: { token: GRANT, commands: ['tab.list', 'subscribe'], workspace: 'Lab Space' } };
+      var out = st.enabled ? I().apiServer(config)(line) : { reply: null, close: true };
+      st.log.unshift({ sent: line.length > 200 ? line.slice(0, 120) + '… (' + line.length.toLocaleString() + ' bytes)' : line, reply: out.reply ? JSON.stringify(out.reply) : 'No reply', close: out.close, ok: out.reply && out.reply.ok });
       st.log = st.log.slice(0, 8); draw();
     }
     function draw() {
-      box.innerHTML = st.log.length ? '<ol class="itp-wire">' + st.log.map(function (x) { return '<li><div><span class="itp-dir">→</span><code class="itp-wrap">' + esc(x.sent) + '</code></div><div><span class="itp-dir">←</span><code class="itp-wrap">' + esc(x.reply) + '</code> ' + pill(x.ok ? 'ok' : 'bad', x.ok ? 'ok' : 'error') + (x.close ? ' ' + pill('warn', 'connection closed') : '') + '</div></li>'; }).join('') + '</ol>' : '<p class="itp-fine">Nothing sent yet.</p>';
-      box.innerHTML += '<p class="itp-fine">The real socket is <code>~/Library/Application Support/iTERMiNAL/api.sock</code>, readable only by you (mode 0600), and only when Settings → Security → Enable local API is on. Over 32 connections, or a line over 1,048,576 bytes, gets one error and the connection is closed. A reply that takes more than 150 seconds is “Command timed out.”</p>';
+      box.innerHTML = st.log.length ? '<ol class="itp-wire">' + st.log.map(function (x) { return '<li><div><span class="itp-dir">→</span><code class="itp-wrap">' + esc(x.sent) + '</code></div><div><span class="itp-dir">←</span><code class="itp-wrap">' + esc(x.reply) + '</code> ' + pill(x.ok ? 'ok' : 'bad', x.ok ? 'ok' : x.reply === 'No reply' ? 'disconnected' : 'error') + (x.close ? ' ' + pill('warn', 'connection closed') : '') + '</div></li>'; }).join('') + '</ol>' : '<p class="itp-fine">Nothing sent yet.</p>';
+      box.innerHTML += '<p class="itp-fine">The real socket is <code>~/Library/Application Support/iTERMiNAL/api.sock</code>, readable only by you (mode 0600), and only when Settings → Security → Enable local API is on. The shared token starts with discovery only. The example Lab Space grant can list its tabs and subscribe to its workspace events. The 33rd connection and a reply that reaches 150 seconds both close without a reply. An oversized line gets one error before close.</p>';
     }
     ctl.addEventListener('click', function (e) { var b = e.target.closest('[data-p],[data-send]'); if (!b) return; if (b.hasAttribute('data-p')) { inp.value = PRE[+b.getAttribute('data-p')][1]; inp.focus(); } else send(); });
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } });

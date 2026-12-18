@@ -6,9 +6,12 @@
     python3 itpctl.py terminal.send text='ls\n'
     python3 itpctl.py --events events.jsonl        # record every event until Ctrl-C
 
-The token is read from the file the app writes (never put it in this script or in a repository).
-Written for the CODEX_LMS Field Projects; checked against iTERMiNAL 6.2.3 (source at 1b734af).
+Pass a scoped credential via --token-stdin or ITERMINAL_TOKEN. api.token is a legacy fallback
+only if its mirror has been enabled in the app. The shared token has discovery access by default.
+Written for the CODEX_LMS Field Projects; checked against iTERMiNAL v7.2.7 (source at 61a8054).
 """
+import argparse
+from contextlib import closing
 import json
 import os
 import socket
@@ -37,18 +40,38 @@ class Lines:
 
 
 def read_token(path=TOKEN_FILE):
-    """The app writes the token file 0600. Refuse one that anybody else can read: it may have been copied or changed."""
-    mode = os.stat(path).st_mode & 0o777
-    if mode & 0o077:
-        sys.exit('%s is mode %o; it should be 600 (chmod 600 it, or turn the API off and on again)' % (path, mode))
-    return open(path).read().strip()
+    """Read the optional legacy mirror, refusing credentials readable by other users."""
+    with open(path, encoding='utf-8') as f:
+        mode = os.fstat(f.fileno()).st_mode & 0o777
+        if mode & 0o077:
+            sys.exit('%s is mode %o; the mirror must be readable by its owner only' % (path, mode))
+        return f.read().strip()
+
+
+def credential(stdin=None):
+    if stdin is not None:
+        token = stdin.readline().strip()
+    else:
+        token = os.environ.get('ITERMINAL_TOKEN')
+        if token is None:
+            try:
+                token = read_token()
+            except FileNotFoundError:
+                sys.exit('No credential. Provide a scoped grant via --token-stdin or ITERMINAL_TOKEN; the api.token mirror is opt-in.')
+    if not token:
+        sys.exit('The credential is empty.')
+    return token
 
 
 class Client:
     def __init__(self, path=SOCK, token=None):
-        self.token = token or read_token()
+        self.token = credential() if token is None else token
         self.s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        self.s.connect(path)
+        try:
+            self.s.connect(path)
+        except OSError:
+            self.s.close()
+            raise
         self.lines = Lines()
         self.next_id = 0
         self.pending = []        # messages read while waiting for another reply (events, mostly)
@@ -61,6 +84,9 @@ class Client:
             raise ValueError('request is over 1 MiB; the app would close the connection')
         self.s.sendall(msg)
         return rid
+
+    def close(self):
+        self.s.close()
 
     def read(self):
         while not self.pending:
@@ -91,14 +117,13 @@ def parse_params(words):
     return out
 
 
-def record(path):
+def record(path, token=None):
     delay = 1
     while True:
         try:
-            c = Client()
-            c.call('subscribe', events=['*'])
-            delay = 1
-            with open(path, 'a') as f:
+            with closing(Client(token=token)) as c, open(path, 'a', encoding='utf-8') as f:
+                c.call('subscribe', events=['*'])
+                delay = 1
                 while True:
                     m = c.read()
                     if 'event' in m:
@@ -111,10 +136,25 @@ def record(path):
             delay = min(delay * 2, 30)
 
 
-if __name__ == '__main__':
-    if len(sys.argv) > 2 and sys.argv[1] == '--events':
-        record(sys.argv[2])
-    elif len(sys.argv) > 1:
-        print(json.dumps(Client().call(sys.argv[1], **parse_params(sys.argv[2:])), indent=1))
+def main():
+    parser = argparse.ArgumentParser(description='Run one iTERMiNAL local API command or record events.')
+    parser.add_argument('--token-stdin', action='store_true', help='read the credential from the first line of stdin')
+    parser.add_argument('--events', metavar='FILE', help='record permitted events to this file')
+    parser.add_argument('command', nargs='?')
+    parser.add_argument('params', nargs='*', metavar='key=value')
+    args = parser.parse_args()
+    if args.events and args.command:
+        parser.error('choose --events or a command')
+    if not args.events and not args.command:
+        parser.print_help()
+        return
+    token = credential(sys.stdin) if args.token_stdin else None
+    if args.events:
+        record(args.events, token)
     else:
-        print(__doc__)
+        with closing(Client(token=token)) as client:
+            print(json.dumps(client.call(args.command, **parse_params(args.params)), indent=1))
+
+
+if __name__ == '__main__':
+    main()

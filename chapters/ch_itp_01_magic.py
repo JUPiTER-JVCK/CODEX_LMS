@@ -18,7 +18,7 @@ blocks = [
     kit(PJ, 'Eleven files, as they were copied from the stick. Unzip them into <code>~/lab/itp/</code>, then record their hashes before you open anything.'),
     toolbox([
         ['See what a file really is', '#HEX → Structure (27 formats); the format name in the panel’s header', '`file`, `xxd -l 32`'],
-        ['Find a file hidden inside another', '#HEX → Files (carves 16 kinds)', '`binwalk`, `unzip -l`'],
+        ['Find a file hidden inside another', '#HEX → Files (19 carvers, 16 kinds and 15 format IDs)', '`binwalk`, `unzip -l`'],
         ['See the shape of a whole file', '#HEX → Map: Hilbert curve, Byte kinds or Entropy', '`ent`, a plot'],
         ['Read a number at an offset', 'the Inspector (uint8 … float64, Unix time, FILETIME), endianness picker', '`xxd -s 0x10 -l 8`'],
         ['Check a PNG chunk', 'Structure shows “CRC ok” or “CRC wrong” per chunk', '`pngcheck`'],
@@ -36,6 +36,7 @@ blocks = [
     P('''`backup.tar` is a gzip stream, not a tar. Gzip’s header can keep the file’s original name and time, so it tells you more than its own name does: `gzip -lN backup.tar` shows it was `accounts.csv`. `README` is text, but UTF-16 with a byte-order mark (`FF FE`), so `cat` shows letters separated by gaps; `iconv -f UTF-16 -t UTF-8 README` reads it.'''),
 
     H2('One file inside another', 'polyglot'),
+    P("The source registers 19 embedded carvers across 16 kinds and 15 format IDs. #HEX can also create a .iterminal-evidence bundle: a read-only payload, a record of SHA-256 and file metadata, and a hash-chained custody history. Export one from a working copy and retain the original."),
     P('''`holiday.png` opens as a picture, and it is one. But a PNG ends at its `IEND` chunk, and this file goes on: its image ends at byte ''' + str(HOL['png_end']) + ''' and a ZIP archive starts at byte ''' + str(HOL['zip_at']) + '''. Image viewers stop at `IEND`; ZIP readers start from the **end** of the file, where the central directory is, and do not care what comes first.
     So the same file is a valid PNG and a valid ZIP: a **polyglot**. It is an old way to slip files past a filter that only looks at the start.'''),
     SH('unzip -l holiday.png'),

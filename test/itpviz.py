@@ -193,17 +193,46 @@ def agent(pg):
 def wire(pg):
     l = lab(pg, 'itp-api', 'itpwire')
     send = lambda: l.get_by_role('button', name='Send', exact=True).click()
-    for preset, want in (('ping', '"pong":true'), ('no token', 'Unauthorized: missing or invalid token.'), ('typo', 'Unknown command \\"tabs.list\\". Try \\"help\\".'),
-                         ('not JSON', 'Request was not valid JSON.'), ('subscribe', '"subscribed":["session.command.finished"]')):
-        chip(l, preset); send(); pg.wait_for_timeout(120)
-        first = txt(l.locator('ol.itp-wire li').first)
-        expect(want in first, 'itpwire %s: %s' % (preset, want))
-    l.locator('input[data-o="input"]').uncheck()
-    chip(l, 'send keys'); send(); pg.wait_for_timeout(120)
-    expect('Terminal input over the API is disabled' in txt(l.locator('ol.itp-wire li').first), 'itpwire: with terminal input off, terminal.send is refused')
-    chip(l, '2 MB line'); send(); pg.wait_for_timeout(400)
-    first = txt(l.locator('ol.itp-wire li').first)
-    expect('1048576 bytes' in first and 'connection closed' in first, 'itpwire: a 2 MB line gets one error and the connection is closed')
+    first = l.locator('ol.itp-wire li').first
+    send()
+    expect('No reply' in txt(first), 'itpwire: local API initially disabled')
+    l.locator('input[data-o="enabled"]').check()
+    for preset, want in (
+        ('ping', '"pong":true'),
+        ('no token', 'Unauthorized: missing, invalid or expired credential.'),
+        ('typo', 'This credential cannot use that command.'),
+        ('tab.list', 'This credential cannot use that command.'),
+        ('scoped tab.list', '"tabs"'),
+        ('not JSON', 'Request was not valid JSON.'),
+        ('subscribe', '"subscribed":["session.command.finished"]'),
+    ):
+        chip(l, preset); send()
+        expect(want in txt(first), 'itpwire %s: %s' % (preset, want))
+    l.locator('input[data-o="sharedControl"]').check()
+    expect(not l.locator('input[data-o="input"]').is_checked(), 'terminal input defaults off')
+    expect(not l.locator('input[data-o="browser"]').is_checked(), 'browser control defaults off')
+    chip(l, 'send keys'); send()
+    expect('This credential cannot use that command.' in txt(first), 'itpwire: terminal.send is refused with input off')
+    chip(l, '2 MB line'); send()
+    expect('1048576 bytes' in txt(first) and 'connection closed' in txt(first), 'itpwire: a 2 MB line gets one error and the connection is closed')
+    chip(l, 'ping')
+    count = l.locator('input[data-conns]')
+    count.fill('33'); count.dispatch_event('change'); send()
+    expect('No reply' in txt(first) and 'connection closed' in txt(first), 'itpwire: the 33rd connection closes silently')
+    count.fill('1'); count.dispatch_event('change')
+    l.locator('input[data-o="late"]').check(); send()
+    expect('No reply' in txt(first) and 'connection closed' in txt(first), 'itpwire: timeout disconnects without a reply')
+    l.locator('input[data-o="late"]').uncheck()
+    l.locator('input[data-o="stopped"]').check(); send()
+    expect('No reply' in txt(first) and 'connection closed' in txt(first), 'itpwire: Emergency Stop disconnects')
+    decisions = pg.evaluate("""() => {
+        const srv = window.__itp.apiServer({grant: {token: 'expired', expired: true, commands: ['ping']}});
+        const scoped = window.__itp.apiServer({grant: {token: 'scoped', workspace: 'Lab', commands: ['connection.list']}});
+        return [srv(JSON.stringify({token: 'expired', command: 'ping'})).reply.error,
+                scoped(JSON.stringify({token: 'scoped', command: 'connection.list'})).reply.error];
+    }""")
+    expect(decisions == ['Unauthorized: missing, invalid or expired credential.', 'This credential cannot use that command.'],
+           'itpwire: expired credentials and global commands on a scoped grant are refused')
 
 
 def timeline(pg):

@@ -236,8 +236,8 @@
   },
   {
    "name": "README.md",
-   "size": 1004,
-   "sha256": "214983cdab150d2d364dca0228be7d2eeb0afd4ecc778c2d8d3712039dc82368",
+   "size": 1016,
+   "sha256": "1f7e1417550dcf94342f8687d2206db048ca6d064573982e8ebf85fdd1e448b5",
    "what": "what each file is, and the five failures you can reproduce"
   }
  ],
@@ -357,8 +357,8 @@
  "p08-api": [
   {
    "name": "itpctl.py",
-   "size": 4174,
-   "sha256": "3ded110956827ba65134726cb843c5c2d31e4cb6b99073e8559ce40e0ebe25d3",
+   "size": 5719,
+   "sha256": "def8d637e25bac86a5dccff9a6983569d2f3d3d8df46427fc55933c5d0f56234",
    "what": "a finished version of the project client: request and reply by id, partial reads, events with reconnect"
   },
   {

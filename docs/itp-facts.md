@@ -1,7 +1,7 @@
 # iTERMiNAL fact sheet for the Field Projects
 
-Every statement the Field Projects chapters (`chapters/ch_itp_*.py`) and the refreshed HTTP Client Workbench chapter make
-about iTERMiNAL was checked against its Swift source at commit **`1b734af`**, the commit tagged **v6.2.3**
+Every statement the Field Projects chapters (`chapters/ch_itp_*.py`) and the Web Studio chapter make
+about iTERMiNAL was checked against its Swift source at commit **`61a8054`**, the commit tagged **v7.2.7**
 ([JUPiTER-JVCK/iTERMiNAL](https://github.com/JUPiTER-JVCK/iTERMiNAL)). Paths are under `Sources/iTERMiNAL/` unless they
 start with `REPO/`. Where the program and this sheet disagree, the program is right.
 
@@ -9,22 +9,22 @@ start with `REPO/`. Where the program and this sheet disagree, the program is ri
 
 | Fact | Evidence |
 |---|---|
-| `1b734af` is the release tagged `v6.2.3` (and the CI tag `build-47891237175.1`) | `git ls-remote --tags` |
-| `MARKETING_VERSION: 5.2.3` in `project.yml` is only the version a **non-release** build reports; a tagged release overrides it | `REPO/project.yml:127-138` |
-| So the chapters say **iTERMiNAL 6.2.3 (source at `1b734af`)**. The brief's "5.2.3" was this fallback value. | |
+| `61a8054` is the release tagged `v7.2.7` (and the CI tag `build-50144283181.1`) | `git ls-remote --tags` |
+| `MARKETING_VERSION: 6.7.5` in `project.yml` is only the version a **non-release** build reports; a tagged release overrides it | `REPO/project.yml:132-135` |
+| So the chapters say **iTERMiNAL 7.2.7 (source at `61a8054`)**. Local builds can report the fallback instead. | |
 
 ## Corrections to the build brief
 
 | The brief said | The source says | Evidence |
 |---|---|---|
-| version 5.2.3 | release 6.2.3 (5.2.3 is the non-release fallback) | `REPO/project.yml:127-138` |
+| version 6.7.5 | release 7.2.7 (6.7.5 is the non-release fallback) | `REPO/project.yml:132-135` |
 | `.bak` backup | the backup is the **full name plus `.bak`** (`scan.png` → `scan.png.bak`), made only while *Keep the old file as .bak when saving* is on (on by default, remembered) | `Bytes/ByteFileSaver.swift:139`; `Panels/BytesViewerModel.swift:155-158` |
 | Open a certificate in #HEX → Structure | no ASN.1 parser is registered in Structure: a `.der` shows as hex. The **Bytes panel → ASN.1 / DER** tool parses it | `Bytes/Structure/FormatParser.swift:100-105`; `ByteTools/DER.swift` |
 | Universal Converter auto-detects Base58 / Ascii85 / octal | it converts them, but never *guesses* them: you pick the format | `ByteTools/ByteFormats.swift:145-201` |
 | URL anatomy warns of look-alikes | only for a host already written `xn--…` whose decoded label mixes scripts; a Unicode host gets "sent as Punycode: …" | `ByteTools/URLAnatomy.swift:169-198` |
-| Lookup geolocation "only when you press the button" | a provider (IPinfo Lite, Local MMDB, RIR files, DNS (Team Cymru)) is **Disabled** by default; once chosen it is queried on every Look Up of a public address | `HTTP/IPIntel.swift:11-50`; `Settings/AppSettings.swift:533`; `Panels/IPLookupView.swift:82-84` |
+| Network → Host Lookup geolocation "only when you press the button" | a provider (IPinfo Lite, Local MMDB, RIR files, DNS (Team Cymru)) is **Disabled** by default; once chosen it is queried on every Look Up of a public address | `HTTP/IPIntel.swift:11-50`; `Settings/AppSettings.swift:533`; `Panels/IPLookupView.swift:82-84` |
 | Background tunnels show in the Task manager | they show in Settings → Connections → Background tunnels, the menu-bar panel's Tunnels list (the menu-bar item is off by default) and Shortcuts; they are **not restarted** when a connection drops | `Remote/SavedTunnelRunner.swift:190`; `App/MenuBarItem.swift:190-233` |
-| Proxmox console tickets | the **Console** button opens Proxmox's own noVNC page in the browser panel; the app does not ask for tickets | `Remote/ProxmoxHost.swift:108-133` |
+| Proxmox console tickets (Web Studio → Network → Proxmox) | the **Console** button opens Proxmox's own noVNC page in the browser panel; the app does not ask for tickets | `Remote/ProxmoxHost.swift:108-133` |
 | Remote ports list is there | the setting **Show listening ports** is off by default | `Settings/AppSettings.swift:524` |
 | Built-in VNC viewer | exists, but the default "Open with" is **System app (Screen Sharing)** | `Remote/RemoteService.swift:109-126` |
 | Containers: logs/shell in the dock | logs (`logs -f --tail 500`) and shell open in **new tabs**; the panel is local only, with no stats | `Remote/ContainerListing.swift`; `REPO/docs/design/containers-panel.md:3,164-170` |
@@ -44,7 +44,7 @@ start with `REPO/`. Where the program and this sheet disagree, the program is ri
 | Go to offset | `0x1F40`, `$1F40`, `1F40h`, decimal, `+16`, `-16`, `end`, `end-0x20`, `50%` | `Bytes/OffsetExpression.swift:6-62` |
 | Selection | Hash the selection: MD5, SHA-1, SHA-256, SHA-512, CRC-32 (≤ 64 MB); Copy as: Hex, spaced · Hex · C array · Python bytes · Base64 · Text (≤ 16 MB); Send to Bytes (10 tools, ≤ 4096 bytes) | `Panels/BytesViewerModel.swift:319,828-856`; `Bytes/ByteExport.swift:6-24` |
 | Editing | Overwrite / Insert; Bits outlook types 0/1; Fill with 00/FF; Add bytes at the end; undo per typing run; Revert to the saved file… | `Bytes/ByteTyping.swift:9-43`; `Bytes/ByteEditBuffer.swift:31-125`; `Panels/BytesViewerPane.swift:294-333` |
-| Saving | temp file `.<name>.iterminal-XXXXXXXX.tmp` then replace; refused if the file changed on disk, would become empty, has hard links, or space is short | `Bytes/ByteFileSaver.swift:83-152` |
+| Saving | temp file `.<name>.iterminal-XXXXXXXX.tmp` then replace; refused if the file changed on disk, would become empty, has hard links, or space is short. Imported pcap and pcapng captures are read-only. Overwrite-only changes can use APFS clone-patch | `Bytes/ByteFileSaver.swift:63-126` |
 | Structure | 27 parsers: PNG, pcap, pcapng, JPEG, MP4 (+HEIC/AVIF/JP2/JXL boxes), PDF, GIF, BMP, ICO/CUR, WebP, TIFF, JPEG XL, ZIP, ELF, Mach-O (thin/universal), Java class, PE, CFB, gzip, tar, RIFF, FLAC, bplist, .DS_Store, MP3, CSV/TSV, Text | `Bytes/Structure/FormatParser.swift:100-105` |
 | PNG | each chunk's CRC checked: "CRC ok" / "CRC wrong" | `Bytes/Structure/PNGParser.swift:14-16,106-130` |
 | ZIP | an entry's CRC is checked when you open its node (≤ 64 MB) | `Bytes/Structure/ZIPParser.swift:28-29,148-163` |
@@ -53,7 +53,8 @@ start with `REPO/`. Where the program and this sheet disagree, the program is ri
 | Mach-O | universal header, load commands incl. "Code signature" | `Bytes/Structure/MachOParser.swift:56-65,321,544-571` |
 | pcap / pcapng | Ethernet (≤ 4 VLAN tags), BSD loopback, Linux cooked, raw IP; ARP, IPv4, IPv6, TCP options (MSS, WS, SACK, timestamps), UDP, ICMP/ICMPv6; **checksums are not checked** | `Bytes/Structure/PacketDissector.swift:13-15,58-467` |
 | Map | Coloring: Byte kinds / Entropy; Hilbert curve; Byte pairs; files over 1 GiB sampled | `Bytes/Map/*`; `Panels/ByteMapView.swift:126,136` |
-| Files | carves PNG, JPEG, GIF, BMP, ZIP, PDF, gzip, RIFF, SQLite, 7z, ELF, Mach-O, universal, PE, ISO media, PEM (≤ 10,000 finds); "after the end" reported only when the first find is at offset 0 | `Bytes/EmbeddedFiles.swift:25-43,159-186` |
+| Files | 19 embedded carvers across 15 format IDs and 16 kinds | `Bytes/Structure/EmbeddedFiles.swift:176-196` |
+| Evidence Packages | `.iterminal-evidence` bundles hold a read-only `0400` payload, `record.json` (≤4 MiB), SHA-256 verified by two reads under `flock`, POSIX metadata and extended attributes, a hash-chained custody log, timeline and AI Evidence Summary | `Bytes/Evidence/EvidencePackage.swift:19-160` |
 | Strings / Compare / Bookmarks | ASCII, UTF-8, UTF-16 LE/BE, min length 4; diff 1 MB at a time, ≤ 100,000 runs; bookmarks per resolved path, ≤ 1,000 per file, six colours | `Bytes/ByteStrings.swift`; `Bytes/ByteCompare.swift:75-76`; `Bytes/ByteBookmarks.swift:19-96` |
 
 ## Bytes panel (⌥⌘K; the menu item is mislabelled "Toggle #HEX Panel", the palette says "Toggle Bytes Panel")
@@ -72,23 +73,31 @@ Data Sizes, IP & CIDR.
 | IP & CIDR | names RFC blocks (private, CGNAT, TEST-NET-1/2/3, …) | `ByteTools/IPTools.swift:100-136` |
 | Symbol Demangler | Itanium C++, Rust legacy and v0 | `ByteTools/Demangle.swift:3-61` |
 
-## HTTP client (⌥⌘R)
+## Web Studio (⌥⌘R)
 
 | Feature | Behaviour | Evidence |
 |---|---|---|
-| Modes, tabs | Request / Explore / Lookup; response Body / Extract / Connection; sidebar History · Collections · **Cache** | `Panels/HTTPClientPane.swift:763-765`; `Panels/HTTPResponseView.swift:145-147`; `Panels/HTTPCollectionsViews.swift:14-16` |
-| Connection tab | Protocol, TLS (version · cipher), Address; timing DNS, Connect, TLS, Request, Waiting, Download | `Panels/ConnectionViews.swift:43-134` |
+| Modes | **Requests**, **Site Explorer**, **Network**. Persisted enum cases stay `request`, `explore`, `lookup` | `Panels/WebStudio/WebStudioNavigation.swift:10-35` |
+| Library | Automatic, Shown or Hidden. Sections: **Collections**, **Request History** (History), **Browser Visits** (Visits) | `Panels/WebStudio/Requests/HTTPLibraryPrefs.swift:6-55` |
+| Builder | Headers and byte-preserving Params preserve duplicate keys, order, percent-encoding, variables and fragments | `Panels/WebStudio/Requests/HTTPQueryItems.swift:17-148` |
+| Authorisation | No Auth, Basic, Bearer Token and API Key (header); refers to Keychain secret variables. Header conflicts and URL user info are refused. Credentialled redirects respect host, scheme and port | `Panels/WebStudio/Requests/HTTPAuth.swift:19-314` |
+| Replacing edits | Confirm Replace or Replace and Fetch. Masked history rows load switched off with a banner | `Panels/WebStudio/WebStudioNavigation.swift:167-232`; `Panels/HTTPClientPane.swift:928-949` |
+| Response | **Body**, dedicated searchable **Headers** with repeats, **Extract**, **Connection**; **Compare Responses…** | `Panels/WebStudio/WebStudioNavigation.swift:22-29`; `HTTP/HTTPResponseComparison.swift` |
+| Send shortcut | ⌘Return is scoped to the focused pane and ignored while the Library is open | `Panels/HTTPClientPane.swift:1241-1250` |
+| Connection tab | Protocol, TLS (version · cipher), Address; timing DNS, Connect, TLS, Request, Waiting, Download; **Open in IP Calculator** for the peer address | `Panels/ConnectionViews.swift:43-134` |
 | Certificate | Subject, Issuer, Valid, Names, Key, Signature, CA, Key usage, For, CT ("N timestamps embedded (counted, not verified)"), OCSP, CRL (shown, never fetched), Serial, SHA-256, SHA-1; buttons Copy SHA-256 · Copy PEM · Export PEM… · Export DER… · Open in #HEX | `Panels/ConnectionViews.swift:224-262` |
 | Export Chain | Copy Chain PEM; Export Chain → PEM, One File… / PKCS #12 Trust Store… (password prefilled `changeit`, ASCII only) | `Panels/ConnectionViews.swift:184-188,291-315`; `HTTP/CertificateExport.swift:52-136` |
 | Policy | only http/https; plain http only to `localhost`, `127.0.0.1`, `::1` as written; the trust handler always answers default handling (no bypass) | `Panels/HTTPRequestExecutor.swift:95-96,225-246,344-350` |
 | Copy as | Copy as cURL (+ Variables Filled In), Copy as Code: Python (requests), JavaScript (fetch), Go (net/http), Swift (URLSession) | `Panels/HTTPClientPane.swift:878-890`; `HTTP/HTTPCodeExport.swift:17-28` |
 | Postman import | Collection v2.x via **Import…**; v1 refused | `HTTP/PostmanImport.swift:3-27,257-306` |
-| Lookup | address kinds as in `Remote/HostLookup.swift:16-33`; records A, NS, CNAME, SOA, MX, TXT, AAAA, SRV, SVCB, HTTPS (ech=present), CAA, only for a typed name; Check Certificate on a Port (default 443), ALPN h2/http/1.1, 10 s, no cipher shown | `HTTP/ConnectionInspection.swift:194-325`; `Remote/CertificateProbe.swift:37-115` |
-| Explore | help, pwd, info, refresh, ls (-l), ll, cd, tree (-L), find, get/cat, req, open; ≤ 40 sitemaps, depth 3, 25,000 paths | `HTTP/SiteExplorerCommands.swift:45-194` |
-| Extract | Overview, Text, Links, Images, Video & audio, Files, Headings, Tables, Meta, Structured data, Scripts & styles, Forms, Records, Addresses; query CSS / XPath / JSONPath / Regex (3 s limit) | `Panels/PageExtractionModel.swift:8-49`; `HTTP/QueryRunner.swift:4-28,269` |
+| Host Lookup | Eight address kinds, including Reserved. IPv4-mapped IPv6, the well-known NAT64 prefix, IPv4-compatible addresses and 6to4 use the carried IPv4 kind. Loopback and reserved addresses stay out of external IP intelligence. `Remote/HostLookup.swift:16-127`; records A, NS, CNAME, SOA, MX, TXT, AAAA, SRV, SVCB, HTTPS (ech=present), CAA, only for a typed name; Check Certificate on a Port (default 443), ALPN h2/http/1.1, 10 s, no cipher shown | `HTTP/ConnectionInspection.swift:194-325`; `Remote/CertificateProbe.swift:37-115` |
+| Site Explorer | Three pages: **Console**, **Crawl** and **Site Map** (read-only tree with S/A/D/L badges). Console commands: help, pwd, info, refresh, ls (-l), ll, cd, tree (-L), find, get/cat, req, open; ≤ 40 sitemaps, depth 3, 25,000 paths | `HTTP/SiteExplorerCommands.swift:45-194` |
+| Extract | Overview and groups **Content**, **Resources** and **Analysis**. **AI Extraction…** and **Image Previews**; query CSS / XPath / JSONPath / Regex (3 s limit) | `Panels/PageExtractionModel.swift:8-49`; `HTTP/QueryRunner.swift:4-28,269` |
 | CSS subset | no `:hover`, namespaces, `:is`, `:where`; adds `:contains()`, `::text`, `::html`, `::attr()` | `HTTP/CSSSelector.swift:1-17` |
 | XPath subset | child and descendant steps only, no unions; `contains`, `starts-with`, `ends-with`, `normalize-space`, `string-length`, `count` | `HTTP/XPathLite.swift` |
-| Crawl… | pages 10/25/50/100/200 (25), depth 1–4 (2), delay 0.5/1/2/5 s (1), Crawl-delay honoured up to 30 s, queue 5,000, pages cut at 2 MB, robots obeyed, same-origin redirects only | `HTTP/CrawlFrontier.swift:9-54,75,222`; `Panels/SiteCrawler.swift:45-388` |
+| Site Explorer → Crawl | One crawl per pane, maintained across response and mode switches. Pages 10/25/50/100/200 (25), depth 1–4 (2), delay 0.5/1/2/5 s (1), Crawl-delay honoured up to 30 s, queue 5,000, pages cut at 2 MB, robots obeyed, same-origin redirects only | `HTTP/CrawlFrontier.swift:9-54,75,222`; `Panels/SiteCrawler.swift:45-388` |
+
+| Network | 13 pages in four groups: **Summary** (Overview); **Diagnostics** (Host Lookup, IP Calculator, Port Reference); **Local Network** (Interfaces, Routing Table, Neighbors, Sockets, Activity Log); **Infrastructure** (Assets, SSH, Tunnels, Proxmox) | `Panels/WebStudio/WebStudioNavigation.swift:36-99` |
 
 ## Data panel (palette: Toggle Data Panel)
 
@@ -122,17 +131,18 @@ with a loss report (comments, dates as strings, TOML nulls, TOML needing a table
 
 | Feature | Behaviour | Evidence |
 |---|---|---|
-| Switch | Settings → Security → Enable local API (off); Allow sending input to terminals, Allow controlling the browser pane (on once enabled) | `Settings/SettingsDetailViewsSecurity.swift:14-22`; `Settings/AppSettings.swift:621-623` |
-| Socket, token | `~/Library/Application Support/iTERMiNAL/api.sock` (0600, folder 0700); token 32 random bytes, base64, keychain + `api.token` (0600) | `API/LocalAPIServer.swift:55-125,185` |
-| Wire | one JSON object per line: `{"id","token","command","params"}` → `{"id","ok":true,"result"}` / `{"id","ok":false,"error"}`; events `{"event","data"}` | `API/APIMessage.swift:4,58-59` |
-| Limits | line ≤ 1,048,576 bytes (newline not counted), then one error and the connection is closed; 32 connections; reply timeout 150 s ("Command timed out."); constant-time token compare | `API/RequestLineBuffer.swift:12-40`; `API/LocalAPIServer.swift:20-27,49,238,325-399` |
-| Commands | help, ping, app.info, subscribe, unsubscribe, connection.list, workspace.list/create, tab.list/create/select/close, pane.list/split/close, terminal.send/capture/reconnect, host.exec, browser.open/newTab/navigate/eval/click/fill/text/html/wait/screenshot, files.list, automation.list/setEnabled, data.open | `API/APIRouter.swift:19-34` |
-| Events | 27, listed in `API/EventBus.swift:28-40` (session.*, tab.*, workspace.created, pane.*, browser.*, dock.session.*, composer.session.created, tool.started/stopped, http.sent, host.exec, remote.service.opened, session.command.finished, automation.fired) | |
-| host.exec | per host "Allow scripted commands" (off; an import cannot turn it on); BatchMode, no tty/stdin/agent/forwards; ≤ 4000 characters or 100 words; timeout 30 s (1–120); ≤ 200,000 characters per stream; 3 at once; log of the last 50 in Settings → Security, kept in memory | `Remote/ScriptedCommand.swift:10-192`; `Remote/ScriptedCommandRunner.swift:47-78` |
-| iterminalctl | `iterminalctl <command> [key=value …] [--raw] [--follow]`, `iterminalctl exec [--timeout S] HOST CMD…`; exit 124 timeout, 125 refused; installed into `~/.local/bin` | `REPO/Sources/iterminalctl/main.swift:36-351` |
+| Switches | Local API, terminal input, browser control, shared control, token mirror and Emergency Stop all start off. Emergency Stop closes clients, pauses Automations and survives relaunch | `Settings/AppSettings.swift:691-696`; `API/APIAccess.swift:96-107` |
+| Socket and shared credential | `~/Library/Application Support/iTERMiNAL/api.sock` (0600, folder 0700). Shared credential grants discovery only (`help`, `ping`, `app.info`) unless full shared access is enabled. The `api.token` mirror (0600) requires explicit opt-in | `API/LocalAPIServer.swift:43-84`; `API/APIAccess.swift:150-185` |
+| Client grants | Up to 64. Label ≤64 characters, command allowlist, optional Space and expiry between 60 seconds and 30 days. Keychain credential `<UUID>.<32-byte-base64>`. Eight global-only commands are unavailable to scoped grants. A Space has 16 workspace-verifiable events | `API/APIAccess.swift:10-198`; `API/APIAccessPolicy.swift:3-32`; `API/APIRouter.swift:121-130` |
+| Wire | One JSON object per line. Missing, invalid or expired credential: “Unauthorized: missing, invalid or expired credential.” Disallowed command: “This credential cannot use that command.” | `API/APIMessage.swift:4-46`; `API/LocalAPIServer.swift:274-284` |
+| Limits | A line longer than 1,048,576 bytes gets an error then close. The 33rd connection and the 150-second deadline close without an error reply | `API/RequestLineBuffer.swift:12-40`; `API/LocalAPIServer.swift:195-199,322` |
+| API activity | Last 500 outcomes across commands, showing time, client label, command and decision | `API/APIAccess.swift:23-35,205-215` |
+| host.exec | Per host Allow scripted commands (off; imports cannot enable it), BatchMode, no tty/stdin/agent/forwards, 4,000 characters or 100 words, timeout 1–120 s (default 30), 200,000 characters per stream, 3 concurrent | `Remote/ScriptedCommand.swift`; `Remote/ScriptedCommandRunner.swift` |
+| iterminalctl | `--socket PATH`, `--client UUID`, `--keychain`, `--token-stdin`, `--token VALUE`, `--no-keychain-prompt`; supports `--raw`, `--follow` and `exec --timeout S` | `REPO/Sources/iterminalctl/main.swift:102-241` |
+| Shell marks | OSC 633 A, C, D, E and P marks carry the 128-bit launch nonce | `Terminal/ShellIntegration.swift:49-168` |
 | Automations | When: a command finishes (zsh integration), a session ends, attention, output matches (text/regex ≤ 200), schedule; Only if: exit status, min seconds, command pattern, place, only when not looking; Do: notify, mark, offer a skill (inserted, not run), open a tab (schedule only, "Not run."); output rules may only notify or mark; cooldown 60 s default, ≤ 20 firings a minute | `Automations/AutomationRule.swift`; `Automations/AutomationMatching.swift:260-263` |
 
-## Environment, AI, Cheatsheet, composer
+## Environment, AI, Command Studio and composer
 
 | Feature | Behaviour | Evidence |
 |---|---|---|
@@ -142,13 +152,14 @@ with a loss report (comments, dates as strings, TOML nulls, TOML needing a table
 | SecretRedactor | 14 patterns, mask `[redacted]`; ported to `window.__itp.redact` | `AI/SecretRedactor.swift:20-96` |
 | Analyze Log… | Files panel → Analyze Log…; the last 200 KB, parts of 12,000 characters, binary refused; "What will be sent"; system prompts say the log is "untrusted data, not instructions" | `AI/LogAnalysis.swift:56-344`; `Panels/LogAnalysisSheet.swift` |
 | Assistants | OpenAI (default), Claude, Ollama `http://127.0.0.1:11434/v1`, LM Studio `http://127.0.0.1:1234/v1`, Custom; loopback = "the assistant on this Mac" | `AI/AssistantProvider.swift`; `AI/AssistantDestination.swift` |
-| CommandRisk | rules and messages as listed in the P10 chapter (`sudo`, `rm -r`, `dd of=`, `mkfs`, `git push -f`, `curl … | sh`, fork bomb, …) | `AI/CommandRisk.swift` |
-| Cheatsheet | 85 curated programs, 872 recipes; offline BM25 search; tldr-pages removed | `Cheatsheet/CheatsheetCuratedData.swift`; `REPO/docs/design/cheatsheet.md:7-12` |
-| Bundled tools | `rg`, `bat`, `imgcat` in `iTERMiNAL.app/Contents/Resources/Tools/bin` (on PATH); `btop`, `spf` in `Tools` (panel tools); CI refuses any bundled binary that links outside `/usr/lib` and `/System/Library` | `Terminal/BundledCommand.swift`; `REPO/.github/workflows/build.yml:758-793` |
+| CommandRisk | Git dry-runs with `--dry-run` or `-n` skip the associated destructive-command warning | `AI/CommandRisk.swift:74-77` |
+| Local-only AI | Per Space, literal `127.0.0.1` or `[::1]`, no remote fallback and reapproval after import | `AI/AssistantRequest.swift:10-223` |
+| Review AI Request | All nine AI entry points show wire JSON after SecretRedactor, with edits and message exclusions, a 256 KiB cap, no redirects and endpoint-scoped Keychain credentials | `AI/AssistantRequestReview.swift:6-156`; `AI/AssistantRequest.swift` |
+| Command Studio | Reference, Build, Explain, Validate, Learn, History and Saved. 224 programs, 1,626 recipes and 223 CommandSpecs tools. Offline validation recognises BSD, GNU and BusyBox variants and dry-runs | `CommandCenter/CommandStudioWorkspace.swift:5-6`; `Input/CommandSpecs.swift` |
+| Bundled tools | superfile 1.6.1, btop 1.4.8, ripgrep 16.0.0, bat 0.27.0, imgcat 1 and Symbols Nerd Font Mono 3.5.1. Build uses XcodeGen 2.49.0. Bundled dylib check near line 818 | `REPO/scripts/tools.env:14-64`; `REPO/.github/workflows/build.yml:818` |
 
-## HTTP client changes since 4.2 (for the refreshed chapter)
+## Panels and settings
 
-From the release notes of each tag: v5.0.4 (custom methods, cURL paste, searchable responses, history pins, .http
-collections, the Connection tab, Lookup DNS records and Check Certificate, the Data panel); v6.1.4 (a Cache tab in the
-HTTP client; the browser's Network view hands off to the HTTP client); v6.2.3 (Postman import, certificate chain export,
-script links, Copy as Code). Lookup's network/country providers replaced the single `ipwho.is` URL.
+The rail has 15 panels. Tasks, Browser, Files, Notes, Web Studio, #HEX and Command Studio are the seven pinned by default. Settings has 14 pages in Workspace, Panels and System. Configure Proxmox in Settings → Connections and use Web Studio → Network → Proxmox to inspect it. Earlier HTTP Client labels remain available as command palette search aliases.
+
+Sources: `Chrome/RailModel.swift:12-99`, `Settings/SettingsSection.swift:3-102`, `Chrome/CommandPalette.swift:178-192`.

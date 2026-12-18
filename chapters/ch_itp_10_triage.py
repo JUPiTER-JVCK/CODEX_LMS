@@ -4,7 +4,7 @@ import re
 from collections import Counter, defaultdict
 
 # Field Projects P10. Chapter file 43p-4-itp-10-triage.gm. Files: labs/itp/p10-incident (auth.log, setup-incident.sh, teardown.sh).
-# Labs: itpkit (a), itpauth, itppath, itpredact (src/ws-9-itp-c.js). Facts: docs/itp-facts.md (Environment, AI, Cheatsheet, composer), AI/CommandRisk.swift.
+# Labs: itpkit (a), itpauth, itppath, itpredact (src/ws-9-itp-c.js). Facts: docs/itp-facts.md (Environment, AI, Command Studio and composer), AI/CommandRisk.swift.
 
 PJ = 'p10-incident'
 
@@ -81,6 +81,8 @@ blocks = [
             'The **Environment** panel reads a session’s `PATH` and writes a note on each entry: “No such folder”, “Not a folder”, “Already #N: this copy never decides anything”, “Relative: …”, “Starts with ~, which PATH does not expand”, “Writable by others: anyone with that access could put a program here”, and where an entry came from (`path_helper`, or iTERMiNAL itself, which adds its bundled tools **last** on purpose). **Which runs** shows every match for a name, the first marked “runs” and the rest “shadowed”.'),
 
     H2('Asking for help without leaking', 'assistant'),
+    P("Local-only AI is configured per Space. Use the literal loopback address 127.0.0.1 or [::1]. The Space refuses remote fallback and imported settings require local approval. All nine AI entry points open Review AI Request. It shows the redacted wire JSON, lets you edit or exclude messages, and caps the request at 256 KiB. Credentials stay in Keychain for their configured endpoint and redirects are refused."),
+    P("CommandRisk recognises Git dry-runs. Check the actual command and its effect before approving it, even when the risk warning is absent."),
     P('''An assistant can be useful here: it can summarise 400 lines in seconds and suggest the next command. Two risks come with it. Whatever you send leaves your Mac unless the model runs on your Mac. And the model reads attacker-written text, as you just saw. iTERMiNAL masks secrets before sending, treats a loopback endpoint as “the assistant on this Mac”, and marks suggested commands that are easy to regret. Those are aids, not guarantees.'''),
     WIDGET('itpredact'),
     P('''The command notes are advice, and the source says so: *“no warning does not mean safe”*. They notice `sudo` (“Runs with administrator rights.”), `rm -r` (“Deletes folders and everything in them.”), `curl … | sh` (“Runs a script straight from the network.”), `git push --force` (“Overwrites history on the remote.”) and a short list of others. A suggestion with no note still needs you to read it.'''),

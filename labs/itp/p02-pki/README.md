@@ -1,6 +1,6 @@
 # The book's lab PKI
 
-Everything here was made by `tools/make_itp_samples.py` for the Certificate Autopsy project. The keys are published,
+Everything here was made by `tools/make_itp_samples.py` for P02 · Why Does This HTTPS Connection Fail?. The keys are published,
 so they protect nothing: use them only on your own machine, and never add `ca.pem` to your everyday trust store.
 
 | Case | Serve it with | What a careful client says |

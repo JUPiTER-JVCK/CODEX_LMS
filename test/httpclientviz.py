@@ -61,16 +61,27 @@ def chip(l, label):
 # ---------------------------------------------------------------- independent reference code
 CGNAT = ipaddress.ip_network('100.64.0.0/10')
 PRIVATE = [ipaddress.ip_network(n) for n in ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', 'fc00::/7')]
+RESERVED = tuple(map(ipaddress.ip_network, (
+    '0.0.0.0/8', '192.0.0.0/24', '192.0.2.0/24', '198.18.0.0/15', '198.51.100.0/24',
+    '203.0.113.0/24', '240.0.0.0/4', '64:ff9b:1::/48', '2001:db8::/32', '3fff::/20', '2001:2::/48',
+)))
+V4_COMPATIBLE = ipaddress.ip_network('::/96')
+NAT64 = ipaddress.ip_network('64:ff9b::/96')
 
 
 def kind_ref(addr):
     ip = ipaddress.ip_address(addr)
-    if ip.version == 6 and ip.ipv4_mapped:
-        ip = ip.ipv4_mapped
     if ip.is_unspecified:
         return 'unspecified'
     if ip.is_loopback:
         return 'loopback'
+    if ip.version == 6:
+        if ip.ipv4_mapped is not None:
+            return kind_ref(ip.ipv4_mapped)
+        if ip in V4_COMPATIBLE or ip in NAT64:
+            return kind_ref(ipaddress.IPv4Address(ip.packed[-4:]))
+        if ip.sixtofour is not None:
+            return kind_ref(ip.sixtofour)
     if ip.is_link_local:
         return 'linklocal'
     if ip.is_multicast:
@@ -79,6 +90,8 @@ def kind_ref(addr):
         return 'cgnat'
     if any(ip in n for n in PRIVATE if n.version == ip.version):
         return 'private'
+    if any(ip in n for n in RESERVED):
+        return 'reserved'
     return 'public'
 
 
@@ -246,6 +259,15 @@ def addresses(pg):
     v6 = ['::', '::1', '::2', 'fe80::1', 'febf::1', 'fec0::1', 'fc00::1', 'fd12:3456::1', 'fe00::1', 'ff02::1', 'ff00::', '2001:db8::1', '2606:4700:4700::1111', '::ffff:10.0.0.1', '::ffff:8.8.8.8', '::ffff:7f00:1',
           '::ffff:127.0.0.1', '::ffff:169.254.1.1', '::ffff:100.64.0.1', '::ffff:224.0.0.1', '::ffff:0.0.0.0', '64:ff9b::7f00:1', '1:2:3:4:5:6:7:8']
     v6 += [':'.join('%x' % rnd.randrange(65536) for _ in range(8)) for _ in range(60)]
+    v6 += ['::127.0.0.1', '::ffff:192.0.2.1', '64:ff9b:1::123', '64:ff9b::808:808',
+           '2002:7f00:1::', '2002:c000:201::', '2002:808:808::']
+    for network in RESERVED:
+        # Exercise each edge of each prefix and the adjacent addresses.
+        ips = [str(type(network.network_address)(i))
+               for i in (int(network.network_address) - 1, int(network.network_address),
+                         int(network.broadcast_address), int(network.broadcast_address) + 1)
+               if 0 <= i < 2 ** network.max_prefixlen]
+        (v4 if network.version == 4 else v6).extend(ips)
     bad = pg.evaluate("""(hosts) => hosts.map(h => [h, window.__hc.hostInfo(h[0] === ':' || h.indexOf(':') >= 0 ? '[' + h + ']' : h).kind])""", v4 + v6)
     wrong = [(a, got, kind_ref(a)) for a, got in bad if got != kind_ref(a)]
     expect(not wrong, 'engine: what %d IPv4 and IPv6 addresses MEAN (hostInfo) agrees with the ipaddress module %s' % (len(bad), wrong[:3]))
@@ -735,6 +757,10 @@ def who_lab(pg):
     expect(has(l, 'Address leaves your Mac', 'And the address', 'Team Cymru'), 'hcwho: Team Cymru gets the address through your resolver')
     chip(l, 'A private one (192.168.1.20)')
     expect(has(l, 'Address stays on your Mac', 'never sent anywhere', 'Nothing to look up'), 'hcwho: a private address is never sent')
+    chip(l, 'Documentation (192.0.2.1)')
+    expect(has(l, 'Reserved', 'Address stays on your Mac', 'Nothing to look up'), 'hcwho: reserved documentation addresses stay out of provider requests')
+    chip(l, 'Mapped loopback (::ffff:127.0.0.1)')
+    expect(has(l, 'Loopback', 'Address stays on your Mac', 'Nothing to look up'), 'hcwho: mapped IPv4 loopback stays out of provider requests')
     chip(l, 'A public address (8.8.8.8)')
     l.locator('input[data-typed]').uncheck()
     expect(has(l, 'reverse-name question') and lack(l, 'The name shop.example'), 'hcwho: without a typed name, only the reverse question goes to the resolver')
