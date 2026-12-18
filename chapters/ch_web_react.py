@@ -1,0 +1,112 @@
+from lib import *
+
+blocks = [
+    P("A filter changes which rows appear in a table. With direct DOM code, your event handler finds old rows and reconciles them with the new filter. In React the handler changes state and the component describes the tree that belongs to that state. React compares the result with the existing tree and applies the necessary changes."),
+    CALLOUT('tip', 'Compute what you can from the inputs', 'Keep the query in state and derive the filtered rows during rendering. Then there is one source of truth for the list.'),
+    TABLE(['Concern', 'Direct DOM code', 'React'], [
+        ['Create elements', 'document.createElement', 'JSX returns element descriptions'],
+        ['React to input', 'Set fields and call a rendering function', 'Update state and let React render'],
+        ['Identify repeating items', 'Track elements by an application key', 'Give sibling items stable keys'],
+        ['Synchronise a connection', 'Set up and tear down explicitly', 'Use an effect with cleanup'],
+    ]),
+    H2('Read JSX as an element description', 'jsx'),
+    P('''A JSX tag describes an element or component. Its props are the attributes and its children are nested content. Expressions use braces. A fragment groups children without inserting another DOM wrapper. Use className and htmlFor for their DOM property names. JSX normally escapes strings when it renders them, so displaying user-supplied text does not interpret it as markup.'''),
+    FILE('example.tsx', '''
+    type Router = { id: string; name: string; online: boolean };
+    function RouterRow({ router }: { router: Router }) {
+      return <li className={router.online ? "up" : "down"}>{router.name}</li>;
+    }
+    ''', literal=True),
+    P('''A transform can turn the row into a call to jsx or createElement with a tag and props. The call creates a description; the renderer decides how that description becomes DOM. Capitalised JSX tags refer to imported or local components.'''),
+    WIDGET('jsxcompile'),
+    H2('Render from props and state', 'state'),
+    P('''Treat rendering as a pure calculation of the current state and props. Props carry inputs to a component, including composition through children. useState stores state across renders. Pass the next value or use a functional updater when the update depends on prior state. React batches updates; a handler still sees the state snapshot it started with.'''),
+    FILE('FilterList.tsx', '''
+    import { useState } from "react";
+
+    type Device = { id: string; name: string };
+    export function FilterList({ devices }: { devices: Device[] }) {
+      const [query, setQuery] = useState("");
+      const shown = devices.filter(device => device.name.toLowerCase().includes(query.toLowerCase()));
+      return <>
+        <label htmlFor="filter">Filter devices</label>
+        <input id="filter" value={query} onChange={event => setQuery(event.target.value)} />
+        <ul>{shown.map(device => <li key={device.id}>{device.name}</li>)}</ul>
+      </>;
+    }
+    ''', literal=True),
+    P('''Use immutable updates, such as appending a row with an array spread or mapping an existing array to new objects. Mutating the original array and handing React the same reference may produce no update. A controlled input renders the state value and reports edits through onChange. If several components need to agree on the value, lift it to their common parent. A stable key tracks the item through inserts and reordering; an array position tracks the slot instead.'''),
+    WIDGET('reacttree'),
+    H2('Effects and shared state', 'effects'),
+    P('''Use useEffect for synchronising with something outside React, such as a subscription. Include every reactive dependency the effect reads. Return a cleanup function to unsubscribe or abort an in-flight request; React runs cleanup before changing dependencies and on unmount. Keep hooks at the top level of components or custom hooks. A custom hook packages stateful behaviour. useContext makes a value available to descendants and useReducer names state transitions when a view has several coordinated updates.'''),
+    FILE('useDevice.ts', '''
+    import { useEffect, useState } from "react";
+
+    export function useDevice(path: string) {
+      const [record, setRecord] = useState<unknown>(null);
+      const [error, setError] = useState<string | null>(null);
+      useEffect(() => {
+        const control = new AbortController();
+        setRecord(null);
+        setError(null);
+        fetch(path, { signal: control.signal })
+          .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+          })
+          .then(value => { if (!control.signal.aborted) setRecord(value); })
+          .catch(reason => { if (!control.signal.aborted) setError(String(reason)); });
+        return () => control.abort();
+      }, [path]);
+      return { record, error };
+    }
+    ''', literal=True),
+    H2('Practice', 'practice'),
+    JSRUN('''
+    function h(tag, props, ...children) {
+      return { tag, props: props ?? {}, children };
+    }
+    const row = h("li", { className: "up" }, "Router");
+    console.log(JSON.stringify(row));
+    '''),
+    EX('react-ex-reducer', 'Update a keyed list without mutation', 'js',
+       'For a rename action, return a new array with the named item updated. Preserve unaffected records. Unknown actions return the prior array.',
+       '''
+       function reduce(items, action) {
+         if (action.type !== "rename") return items;
+         return items.map(item => item.id === action.id ? { ...item, name: action.name } : item);
+       }
+       console.log(reduce([{ id: "a", name: "Router" }], { type: "rename", id: "a", name: "Gateway" })[0].name);
+       ''',
+       starter='function reduce(items, action) { return items; }',
+       check='''
+       const before = [{ id: "a", name: "Router" }, { id: "b", name: "Switch" }];
+       const after = reduce(before, { type: "rename", id: "a", name: "Gateway" });
+       if (after === before || after[0].name !== "Gateway" || before[0].name !== "Router" || after[1] !== before[1])
+         throw Error("Preserve the original and update only the matching item");
+       if (reduce(before, { type: "ignore" }) !== before) throw Error("Unknown action should leave state alone");
+       '''),
+    CHECK('react-check', 'Check your understanding',
+          Q('What does a JSX transform produce?', [('An element description call', True), ('A new DOM document', False)], 'The renderer later applies the element description.'),
+          Q('What belongs in state?', [('A filter the user controls', True), ('A second copy of every filtered row', False)], 'Filtered rows can be derived from the query and source list.'),
+          Q('Which key should a sorted device list use?', [('Array position', False), ('Device ID', True)], 'The identity stays with the device across sorting.'),
+          Q('When does effect cleanup run?', [('Before rerunning for changed dependencies and on unmount', True), ('Only when the tab closes', False)], 'Cleanup ends whatever the effect started.'),
+          Q('Which setter should build on the previous value?', [('A functional updater', True), ('A direct mutation', False)], 'React supplies the previous value to the updater.')),
+    PROJECT('react-project', 'Build a multi-filter device table', 'intermediate', 70, ['React', 'JSX', 'state', 'accessibility'],
+            H3('Describe the rows'), P('Start with a local fixture matching the /api/devices practice server from [Web APIs](#apis). Give each row a stable ID and label every filter.'),
+            H3('Connect the filters'), P('Add a text search and an online-only checkbox. Lift their state into the table component. Derive the displayed rows and counts.'),
+            H3('Attach the local API'), P('When the table works with fixtures, connect it to the practice server. Model loading, error and success, validate the payload and abort obsolete reads. Use the React DevTools to inspect why each component renders.')),
+    H2('See it for real: the React toolchain', 'real'),
+    SH('npm create vite@latest device-table -- --template react-ts\ncd device-table\nnpm install\nnpm run dev\nnpm run build'),
+    P('Use Vite for the development server and production bundle. Inspect hooks and render updates in React DevTools. Read [Learning React](https://react.dev/learn) and the [useEffect reference](https://react.dev/reference/react/useEffect).'),
+    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    P('Return to [The DOM](#dom) to compare the imperative operations. Use [TypeScript](#typescript) to model component inputs and response validation.'),
+]
+
+CHAPTER = chapter('react', 'React and JSX: Components, State & Effects',
+                  'Describe a UI from state and keep browser work at the edges.', 'typescript', 90,
+                  ['Read the JSX transform', 'Model list updates and controlled inputs', 'Use effects with cleanup'],
+                  blocks, [('JSX', 'syntax that describes an element tree in JavaScript or TypeScript'),
+                           ('controlled input', 'an input whose value comes from component state'),
+                           ('effect cleanup', 'the work that ends a subscription or request before it is replaced')],
+                  part='web', file='38b-react.gm')
