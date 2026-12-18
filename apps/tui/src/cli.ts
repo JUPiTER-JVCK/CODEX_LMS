@@ -8,7 +8,7 @@ import { layoutChapter, newUi, type Doc } from "./blocks.ts";
 import { spansText } from "./text.ts";
 import { runInteractive } from "./run.ts";
 
-export const VERSION = "0.1.0";
+export const VERSION = "3.0.0";
 
 export const HELP = `CODEX_LMS, the course in your terminal
 
@@ -16,6 +16,7 @@ usage: codex-lms [options]
 
   --book FILE        the built page to read the book from (default: dist/index.html or the file this runs from)
   --theme NAME       dark | light | system
+  --state FILE       read and save progress in this file
   --no-mouse         do not turn on mouse reporting
   --no-splash        skip the animated title
   --list             print the chapters and exit
@@ -94,7 +95,7 @@ export async function main(argv: string[]): Promise<number> {
   let book: Book;
   try { book = parseBook(readBookSource(args)); } catch (e) { process.stderr.write(`codex-lms: ${(e as Error).message}\n`); return 1; }
   if (args.list) {
-    for (const c of book.chapters) process.stdout.write(`${String(c.num).padStart(2)}  ${c.id.padEnd(14)} ${c.title}\n`);
+    for (const c of book.chapters) process.stdout.write(`${String(c.num).padStart(3, "0")}  ${c.id.padEnd(20)} ${c.title}\n`);
     return 0;
   }
   if (args.dump) {

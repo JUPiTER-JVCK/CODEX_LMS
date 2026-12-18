@@ -394,14 +394,14 @@
     },
     {
      "t": "p",
-     "text": "The book has ten parts that build on each other, then a Projects part (Wireshark, Nmap, the HTTP Client Workbench, hardening, ten Field Projects that each answer one real question with iTERMiNAL and the ordinary command beside it, and two capstones) and a Reference part. You can jump around, but the order is chosen so that each chapter only uses what came before it.",
+     "text": "The book has fourteen parts. Follow them in order or use this map to choose a starting point. The chapter numbers below match Contents, the web sidebar and the terminal reader.",
      "line": 137
     },
     {
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  ⟪c:START⟫ 00-01 ──▶ ⟪g:FOUNDATIONS⟫ 02-06 ──▶ ⟪y:ZSH⟫ 07-12 ──▶ ⟪m:LEARN TO CODE⟫ 13-22 ──┐\n  tools, lab      bits, layers,         the command   boxes to objects,     │\n                  subnets, logic        line, pipes   in two languages      │\n  ┌─────────────────────────────────────────────────────────────────────────┘\n  └▶ ⟪b:NETWORK⟫ 23-36 ──▶ ⟪m:PYTHON⟫ 37-45 ──▶ ⟪r:WEB⟫ 46-56 ──┐\n     see, probe,       scripts and      HTML, CSS   │\n     capture, tunnel,  scanners         DOM, XML    │\n  ┌─────────────────────────────────────────────────┘\n  └▶ ⟪c:SERVERS & CLOUD⟫ 57-58 ──▶ ⟪r:SECURITY⟫ 59-70 ──┐\n     services, logs,           ciphers to PKI,  │\n     nginx, cloud              blockchain, TLS  │\n  ┌─────────────────────────────────────────────┘\n  └▶ ⟪r:ETHICAL HACKING⟫ 71-82 ──▶ ⟪r:PROJECTS⟫ 83-100\n     attack your own lab,      Wireshark, nmap, HTTP client,\n     then detect and report    hardening, ten field projects, netkit,\n                               LAN dashboard, roadmap",
+     "code": "  Start here                    000–001\n  ↓\n  Foundations                   002–007\n  ↓\n  The shell (zsh)               008–013\n  ↓\n  Learn to Code                 014–023\n  ↓\n  Networking                    024–037\n  ↓\n  Python                        038–046\n  ↓\n  Data, SQL & Machine Learning  047–052\n  ↓\n  Web development               053–065\n  ↓\n  Servers & Cloud               066–068\n  ↓\n  AI Engineering & Agents       069–072\n  ↓\n  Security                      073–084\n  ↓\n  Ethical Hacking               085–096\n  ↓\n  Projects                      097–114\n  ↓\n  Reference                     115–118",
      "line": 139
     },
     {
@@ -414,63 +414,73 @@
      "rows": [
       [
        "Start here",
-       "[Welcome](#welcome), [Setting up your lab](#setup)",
-       "Open Terminal and PyCharm, run commands from Homebrew, and have the `~/lab` practice folder ready"
+       "000–001 · [Open Start here](#welcome)",
+       "Set up a lab and use the book’s practice loop."
       ],
       [
        "Foundations",
-       "[How computers work](#computers), [File formats](#formats), [How networks work](#networks), [Addressing and subnets](#addressing), [Thinking like a programmer](#thinking)",
-       "Convert between binary, hex and decimal, identify a file from its bytes and take one apart, name every layer a packet passes through, compute a subnet by hand, trace a program on paper and use git"
+       "002–007 · [Open Foundations](#thinking)",
+       "Explain the machine, its data and networks, then review a change on GitHub."
       ],
       [
        "The shell (zsh)",
-       "[zsh basics](#zsh-basics), [Files and permissions](#files), [Streams, redirection and pipes](#pipes), [Text-processing toolkit](#text), [Shell scripting](#scripting), [System and processes](#system)",
-       "Move through the filesystem, chain commands into pipelines, reshape log data with `awk` and `sed`, and write scripts such as `netcheck.zsh`"
+       "008–013 · [Open The shell (zsh)](#zsh-basics)",
+       "Compose commands and write shell tools that process text and files."
       ],
       [
        "Learn to Code",
-       "[Meet Bit](#code-hello), [Variables and values](#code-vars), [Decisions](#code-decide), [Loops](#code-loops), [Functions](#code-funcs), [Lists](#code-lists), [Dictionaries](#code-dicts), [Debugging](#code-debug), [Objects](#code-objects), [Capstone: Bit’s delivery run](#code-capstone)",
-       "Write and debug small programs in Python and JavaScript, and say why each idea exists: the ideas behind your shell scripts, taught from scratch (optional if you already code)"
+       "014–023 · [Open Learn to Code](#code-hello)",
+       "Practise variables, control flow and data structures in both languages."
       ],
       [
        "Networking",
-       "[See your own network](#net-local), [Reachability and path](#net-reach), [DNS](#dns), [HTTP and TLS](#http), [Ports and scanning](#ports), [Packet capture](#capture), [SSH](#ssh), [VPNs and tunnels](#vpn), [Troubleshooting](#troubleshoot). Wireless: [Wi-Fi](#wifi), [Bluetooth](#ble), [Zigbee, Thread and Matter](#lowpower), [LoRa and LoRaWAN](#lora), [Testing wireless security](#wltest)",
-       "Read your interface and routing table, measure latency and loss, query DNS, speak HTTP by hand, scan your own LAN, capture packets with `tcpdump`, tunnel with SSH, compare WireGuard, IPsec and OpenVPN tunnels, diagnose an outage layer by layer, and open captures of Wi-Fi, Bluetooth LE, Zigbee, Thread, Matter and LoRaWAN to check how each joins, protects and numbers its packets"
+       "024–037 · [Open Networking](#net-local)",
+       "Read local addressing, connections and wireless traffic."
       ],
       [
        "Python",
-       "[Getting started](#py-start) through [Python for networking](#py-net)",
-       "Write, test and debug Python programs, and build a threaded port scanner, a log analyzer and a subnet calculator"
+       "038–046 · [Open Python](#py-start)",
+       "Build Python tools for files, processes and network data."
+      ],
+      [
+       "Data, SQL & Machine Learning",
+       "047–052 · [Open Data, SQL & Machine Learning](#csv)",
+       "Query related data, explore patterns and evaluate a small model."
       ],
       [
        "Web development",
-       "[How the web works](#web-intro), [HTML](#html), [CSS](#css), [JavaScript fundamentals](#js-basics), [JavaScript in depth](#js-deeper), [DevTools and the console](#devtools), [The DOM](#dom), [Cookies, tracking and privacy](#cookies), [XML](#xml), [Node.js](#node), [Web APIs](#apis)",
-       "Build and style pages, write modern JavaScript, drive the browser console and DevTools, manipulate the DOM and handle events, read and build cookies and explain how tracking works, parse XML with XPath, write servers and APIs with Node.js, and call, secure and verify web APIs"
+       "053–065 · [Open Web development](#web-intro)",
+       "Create a browser application, typed components and Node services."
       ],
       [
        "Servers & Cloud",
-       "[Server basics](#servers), [Cloud computing](#cloud)",
-       "Run and supervise services, put nginx in front of them, secure a fresh Linux server, and plan a small cloud deployment with a VPC, IAM and infrastructure as code"
+       "066–068 · [Open Servers & Cloud](#servers)",
+       "Operate a service and review an infrastructure plan."
+      ],
+      [
+       "AI Engineering & Agents",
+       "069–072 · [Open AI Engineering & Agents](#ai-foundations)",
+       "Budget model requests, assemble streams and evaluate bounded agent tasks."
       ],
       [
        "Security",
-       "Cryptography: [foundations](#crypto), [classical ciphers](#crypto-classical), [hashing and MACs](#crypto-hashing), [hash collisions](#crypto-collisions). Encryption: [symmetric](#crypto-symmetric), [asymmetric](#crypto-asymmetric). Trust and PKI: [signatures](#crypto-signatures), [certificates and PKI](#crypto-pki). Blockchain: [blockchain](#blockchain). Network security: [fundamentals](#netsec), [TLS](#tls), [IPsec](#ipsec)",
-       "Tell plaintext, ciphertext and clear text apart, size keys and measure entropy, break classical and XOR ciphers, explain how an MD5 collision makes two files with one digest, use hashes, AES-GCM, RSA, elliptic curves and signatures correctly, build a certificate authority and read a certificate chain, build a hash chain, a Merkle tree and a miner, read a TLS 1.3 handshake and an IPsec tunnel, and write firewall rules"
+       "073–084 · [Open Security](#crypto)",
+       "Explain cryptography, certificates and protected transport."
       ],
       [
        "Ethical Hacking",
-       "[Rules, law and your lab](#hack-rules) through [Defence and reporting](#hack-blue)",
-       "Test systems the way an attacker would, with permission and in your own lab, then detect, fix and report what you find: reconnaissance, DNS, enumeration, physical and identity security, SSH, spoofing, web and API attacks, privilege escalation and the modern attack surface"
+       "085–096 · [Open Ethical Hacking](#hack-rules)",
+       "Apply rules of engagement and learn to check defensive controls in a lab."
       ],
       [
        "Projects",
-       "[Wireshark](#wireshark), [Nmap](#nmap), [HTTP Client Workbench](#httpclient), [Defending your Mac and servers](#defend). Field Projects: [start here](#itp-intro), [what is this file?](#itp-magic), [why does HTTPS fail?](#itp-cert), [what is on the wire?](#itp-pcap), [what does this program load?](#itp-binary), [what is in this message?](#itp-decode), [what is listening?](#itp-inventory), [reach the internal box](#itp-tunnels), [script the terminal](#itp-api), [get the data out](#itp-extract), [something is wrong](#itp-triage). [Capstone: netkit](#capstone), [Capstone: LAN dashboard](#web-capstone), [What next](#next)",
-       "Filter and dissect captures, scan your own network like an auditor, send and read HTTP requests, map a site from what it publishes and look up a name or an address with a workbench that follows safe rules, audit and harden a Mac and a Linux server, triage logs and respond to an incident, work ten field projects from question to report (identify files by their bytes, debug a certificate chain, read packets and binaries, unwrap a phishing lure, inventory what listens, tunnel through a bastion, script the terminal, scrape politely, and work an incident), then combine everything into an installable command-line tool and a full-stack web app, and know where to go afterwards"
+       "097–114 · [Open Projects](#httpclient)",
+       "Use Web Studio, the Field Projects and capstones to work from question to report."
       ],
       [
        "Reference",
-       "[Cheat sheets](#cheats), [Cisco IOS](#cisco), [Wireshark filters](#wireshark-ref), [Fixes](#fixes)",
-       "Look up flags, ports, subnet tables and fixes for common environment problems"
+       "115–118 · [Open Reference](#atlas)",
+       "Look up commands, values and terms while practising."
       ]
      ],
      "title": "",
@@ -12194,6 +12204,19 @@
     {
      "t": "p",
      "text": "`grep -rn '<<<<<<<' .` is a good last check that no markers remain.",
+     "line": 850
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "From local Git to review",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Continue to [GitHub](#github) to propose a change, review its diff and run the same checks on each revision.",
+       "line": 1
+      }
+     ],
      "line": 850
     },
     {
@@ -38098,7 +38121,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "The Lookup mode in [The HTTP Client Workbench](#httpclient) asks for every record type in one go, says what *kind* of address each answer is (public, private, loopback, link-local, carrier-grade NAT), and adds a reverse name, a certificate check and, if you choose, the network and country. It also spells out which lookup services learn which address, which `dig` never has to.",
+       "text": "The Network → Host Lookup in [Web Studio: HTTP, Site Explorer & Network](#httpclient) asks for every record type in one go, says what *kind* of address each answer is (public, private, loopback, link-local, carrier-grade NAT), and adds a reverse name, a certificate check and, if you choose, the network and country. It also spells out which lookup services learn which address, which `dig` never has to.",
        "line": 1
       }
      ],
@@ -41595,7 +41618,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "When you are *finding out* what a request should be, more than repeating one, a client with headers as a table, a history and the connection details one tab away is easier than editing a command line. [The HTTP Client Workbench](#httpclient) uses one to send and read requests, keep them in shareable `.http` collections, and check certificates and security headers, with the `curl` equivalent beside each feature.",
+       "text": "When you are *finding out* what a request should be, more than repeating one, a client with headers as a table, a history and the connection details one tab away is easier than editing a command line. [Web Studio: HTTP, Site Explorer & Network](#httpclient) uses one to send and read requests, keep them in shareable `.http` collections, and check certificates and security headers, with the `curl` equivalent beside each feature.",
        "line": 1
       }
      ],
@@ -65751,6 +65774,19 @@
      "line": 592
     },
     {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Validate a fuller table",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[CSV](#csv) uses quoted fields, schemas, missing values and streaming sums.",
+       "line": 1
+      }
+     ],
+     "line": 592
+    },
+    {
      "t": "h",
      "level": 2,
      "text": "JSON",
@@ -71946,6 +71982,19 @@
      "line": 640
     },
     {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Use a relational database",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[SQL](#sql) builds on the standard library’s SQLite driver and shows how to bind parameters.",
+       "line": 1
+      }
+     ],
+     "line": 640
+    },
+    {
      "t": "h",
      "level": 2,
      "text": "argparse in depth",
@@ -78120,6 +78169,19 @@
     {
      "t": "p",
      "text": "Start the `http.server` from earlier in another tab, run the monitor, stop the server with [[Ctrl+C]], and start it again. `time.perf_counter()` is the right clock for measuring durations: it never jumps backwards when the system clock is adjusted. Output goes to stdout one line at a time, so `python3 uptime_monitor.py ... | tee uptime.log` and `grep DOWN uptime.log` work. If you pipe it, add `flush=True` to the prints or run `python3 -u`, because Python buffers stdout when it is not a terminal.",
+     "line": 1194
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Analyse observations together",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[Exploratory analysis](#datascience) compares distributions, groups and missing observations.",
+       "line": 1
+      }
+     ],
      "line": 1194
     },
     {
@@ -100791,6 +100853,19 @@
      "line": 1445
     },
     {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Render from state",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[TypeScript](#typescript) models the data shape, [React](#react) describes the view, and [AI APIs](#ai-apis) shows how to handle streamed data.",
+       "line": 1
+      }
+     ],
+     "line": 1445
+    },
+    {
      "t": "h",
      "level": 2,
      "text": "Remembering state with localStorage",
@@ -108430,6 +108505,38 @@
     {
      "t": "h",
      "level": 2,
+     "id": "node-modern-runtime",
+     "text": "TypeScript, databases and event streams",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Node 22.18 and later enable type stripping by default for erasable TypeScript. Use tsx for a transpiling runner and tsc --noEmit to check types. See [TypeScript](#typescript) and [React](#react) for shared data contracts.",
+     "line": 2
+    },
+    {
+     "t": "p",
+     "text": "The built-in node:sqlite module was introduced in Node 22 and remains version-dependent. For a deployed service, choose a driver that fits the database and verify transactions and parameter binding. [SQL](#sql) compares SQLite and PostgreSQL and starts with prepared statements.",
+     "line": 3
+    },
+    {
+     "t": "p",
+     "text": "With node:http, set Content-Type to text/event-stream for server-sent events. Send each event as fields followed by a blank line. End the response and clean up the producer when the client disconnects. [AI APIs](#ai-apis) uses the same SSE framing to assemble a stream.",
+     "line": 4
+    },
+    {
+     "t": "code",
+     "lang": "file",
+     "code": "import { createServer } from \"node:http\";\n\ncreateServer((request, response) => {\n  if (request.url !== \"/events\") {\n    response.writeHead(404).end();\n    return;\n  }\n  response.writeHead(200, { \"Content-Type\": \"text/event-stream\", \"Cache-Control\": \"no-cache\" });\n  let sequence = 0;\n  const timer = setInterval(() => {\n    response.write(\"data: \" + JSON.stringify({ sequence: ++sequence }) + \"\\n\\n\");\n    if (sequence === 3) response.end();\n  }, 500);\n  response.on(\"close\", () => clearInterval(timer));\n}).listen(3000, \"127.0.0.1\");\n",
+     "attrs": {
+      "name": "events.mjs",
+      "literal": true
+     },
+     "line": 5
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "Glossary and next steps",
      "id": "glossary-and-next-steps",
      "line": 2655
@@ -112327,6 +112434,19 @@
     {
      "t": "p",
      "text": "Primary documentation: MDN Web Docs (developer.mozilla.org) for HTML, CSS, JavaScript and Web APIs; the WHATWG HTML and DOM standards when MDN is not enough; nodejs.org/api for Node; web.dev for performance and accessibility guidance.",
+     "line": 158
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Data and AI learning tracks",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "For data and machine learning, start with [CSV](#csv), [SQL](#sql) and [Data Science](#datascience), then compare models in [Machine Learning](#ml). For AI engineering, follow [Foundations](#ai-foundations), [APIs](#ai-apis), [Agents](#ai-agents) and [Agent Systems](#ai-systems).",
+       "line": 1
+      }
+     ],
      "line": 158
     },
     {

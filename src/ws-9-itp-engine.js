@@ -1,7 +1,7 @@
 /* Projects part, "Field Projects (iTERMiNAL)" section: the rules and the arithmetic every lab uses (window.__itp).
    Pure functions: bytes or text in, answer out, no DOM and nothing sent anywhere. test/itpviz.py checks each group
    against an independent implementation written in Python (zlib, hashlib, hmac, ipaddress, cryptography, the idna
-   codec, lxml, pefile, lief) or against a port of the iTERMiNAL Swift source it models (version 6.2.3, commit 1b734af).
+   codec, lxml, pefile, lief) or against a port of the iTERMiNAL Swift source it models (version 7.2.7, commit 61a8054).
 
    bytes      b64, toB64, hex, unhex, u16, u32, ascii                               small helpers
    magic      SIGS, magic(u8)                                                       which signatures a file's bytes match, and near misses
@@ -696,24 +696,53 @@
   var API_COMMANDS = ['help', 'ping', 'app.info', 'subscribe', 'unsubscribe', 'connection.list', 'workspace.list', 'workspace.create', 'tab.list', 'tab.create', 'tab.select', 'tab.close', 'pane.list', 'pane.split', 'pane.close',
     'terminal.send', 'terminal.capture', 'terminal.reconnect', 'host.exec', 'browser.open', 'browser.newTab', 'browser.navigate', 'browser.eval', 'browser.click', 'browser.fill', 'browser.text', 'browser.html', 'browser.wait', 'browser.screenshot',
     'files.list', 'automation.list', 'automation.setEnabled', 'data.open'];
-  // A model of LocalAPIServer + APIRouter: what comes back for one line, given the settings.
+  var DISCOVERY_COMMANDS = ['help', 'ping', 'app.info'];
+  var GLOBAL_COMMANDS = ['workspace.create', 'connection.list', 'host.exec', 'browser.newTab',
+    'files.list', 'automation.list', 'automation.setEnabled', 'data.open'];
+  var SCOPED_EVENTS = ['session.started', 'session.exited', 'session.directory', 'session.title',
+    'session.activity', 'session.attention', 'session.link', 'tab.created', 'tab.closed', 'tab.selected',
+    'workspace.created', 'pane.split', 'pane.closed', 'browser.navigated', 'http.sent', 'session.command.finished'];
+  var GLOBAL_EVENTS = ['browser.tab.created', 'browser.tab.closed', 'dock.session.created', 'dock.session.closed',
+    'dock.session.moved', 'composer.session.created', 'tool.started', 'tool.stopped', 'host.exec',
+    'remote.service.opened', 'automation.fired'];
+  // A model of LocalAPIServer and APIAccessPolicy. It never opens a socket.
   function apiServer(o) {
     o = o || {};
-    var token = o.token || 'TOKEN', conns = o.connections || 1, s = { input: o.input !== false, browser: o.browser !== false };
+    var token = o.token || 'TOKEN', conns = o.connections || 1;
     return function (line) {
-      if (conns > API_MAXCONN) return { reply: { id: null, ok: false, error: 'Too many connections to iTERMiNAL are open (32). Close one and try again.' }, close: true };
+      if (o.stopped || conns > API_MAXCONN || o.replySeconds >= 150) return { reply: null, close: true };
       if (enc(line).length > API_LIMIT) return { reply: { id: null, ok: false, error: 'Request line is longer than 1048576 bytes. The connection is closed.' }, close: true };
       var m; try { m = JSON.parse(line); } catch (e) { return { reply: { id: null, ok: false, error: 'Request was not valid JSON.' } }; }
       if (!m || typeof m !== 'object' || Array.isArray(m)) return { reply: { id: null, ok: false, error: 'Request was not valid JSON.' } };
-      var id = m.id === undefined ? null : m.id;
-      if (m.token !== token) return { reply: { id: id, ok: false, error: 'Unauthorized: missing or invalid token.' } };
-      if (!m.command) return { reply: { id: id, ok: false, error: 'Request is missing a "command".' } };
-      if (API_COMMANDS.indexOf(m.command) < 0) return { reply: { id: id, ok: false, error: 'Unknown command "' + m.command + '". Try "help".' } };
-      if (/^terminal\.send$/.test(m.command) && !s.input) return { reply: { id: id, ok: false, error: 'Terminal input over the API is disabled in Settings \u2192 Security.' } };
-      if (/^browser\./.test(m.command) && !s.browser) return { reply: { id: id, ok: false, error: 'Browser control over the API is disabled in Settings \u2192 Security.' } };
+      var id = typeof m.id === 'string' || typeof m.id === 'number' ? String(m.id) : null;
+      if (typeof m.command !== 'string' || !m.command) return { reply: { id: null, ok: false, error: 'Request is missing a "command".' } };
+      var grant = o.grant && m.token === o.grant.token ? o.grant : null;
+      var shared = m.token === token;
+      if ((!shared && !grant) || (grant && grant.expired)) {
+        return { reply: { id: id, ok: false, error: 'Unauthorized: missing, invalid or expired credential.' } };
+      }
+      var allowed = grant ? grant.commands : o.sharedControl ? API_COMMANDS : DISCOVERY_COMMANDS;
+      if (!API_COMMANDS.includes(m.command) || !allowed.includes(m.command) ||
+          (grant && grant.workspace && GLOBAL_COMMANDS.includes(m.command)) ||
+          (m.command === 'terminal.send' && !o.input) || (m.command.startsWith('browser.') && !o.browser)) {
+        return { reply: { id: id, ok: false, error: 'This credential cannot use that command.' } };
+      }
       if (m.command === 'ping') return { reply: { id: id, ok: true, result: { pong: true } } };
       if (m.command === 'tab.list') return { reply: { id: id, ok: true, result: { tabs: [{ id: 'T1', title: 'zsh', selected: true }] } } };
-      if (m.command === 'subscribe') { var ns = ((m.params && m.params.events) || []).filter(Boolean); return { reply: { id: id, ok: true, result: { subscribed: (ns.length ? ns : ['*']).slice().sort() } }, events: true }; }
+      if (m.command === 'subscribe') {
+        var available = grant && grant.workspace ? SCOPED_EVENTS : SCOPED_EVENTS.concat(GLOBAL_EVENTS);
+        var requested = m.params && m.params.events;
+        if (requested === undefined) requested = [];
+        if (!Array.isArray(requested) || requested.some(function (name) { return typeof name !== 'string'; })) {
+          return { reply: { id: id, ok: false, error: 'The subscription includes events outside the credential’s scope.' } };
+        }
+        var all = !requested.length || (requested.length === 1 && requested[0] === '*');
+        var names = all ? available : Array.from(new Set(requested));
+        if (names.some(function (name) { return !available.includes(name); })) {
+          return { reply: { id: id, ok: false, error: 'The subscription includes events outside the credential’s scope.' } };
+        }
+        return { reply: { id: id, ok: true, result: { subscribed: names.slice().sort(), available: available } }, events: true };
+      }
       return { reply: { id: id, ok: true, result: {} } };
     };
   }

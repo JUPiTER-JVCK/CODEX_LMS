@@ -23,6 +23,7 @@ blocks = [
     ]),
 
     H2('A capture is a file with records', 'files'),
+    P("#HEX opens pcap and pcapng captures for inspection and refuses to save changes to them. Work from a copy and keep the original with its hash."),
     P('''A classic **pcap** file is a 24-byte header, then one record per frame: a 16-byte record header (seconds, microseconds, bytes captured, original length) and the frame’s bytes. The header starts with the magic number `A1 B2 C3 D4`, written in the byte order of the machine that wrote it, so a reader can tell whether to read every other number little- or big-endian.
     **pcapng**, Wireshark’s default since 2012, is a list of typed blocks instead (section header, interface description, enhanced packet) and can hold comments, several interfaces and name resolution. Both carry exactly the same frames here.'''),
     SH('xxd -l 24 handshake.pcap ; xxd -l 24 handshake-be.pcap'),

@@ -10,7 +10,7 @@ from lib import *
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LABS = os.path.join(ROOT, 'labs', 'itp')
-VERSION, COMMIT = '6.2.3', '1b734af'
+VERSION, COMMIT = '7.2.7', '61a8054'
 SECTION = 'Field Projects (iTERMiNAL)'
 REPO = 'https://github.com/JUPiTER-JVCK/iTERMiNAL'
 

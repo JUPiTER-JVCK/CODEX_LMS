@@ -50,6 +50,21 @@ public struct BookState: Codable, Hashable, Sendable {
     /// "" follows the system, otherwise "light" or "dark".
     public var theme: String
     public var last: String
+    private var extraFields: [String: JSONValue] = [:]
+
+    private struct CodingKey: Swift.CodingKey {
+        let stringValue: String
+        var intValue: Int? { nil }
+
+        init(stringValue: String) { self.stringValue = stringValue }
+        init?(intValue: Int) { return nil }
+
+        static let vals = Self(stringValue: "vals")
+        static let done = Self(stringValue: "done")
+        static let theme = Self(stringValue: "theme")
+        static let last = Self(stringValue: "last")
+        static let knownFields = Set([vals, done, theme, last].map(\.stringValue))
+    }
 
     public init(vals: [String: JSONValue] = [:], done: [String: JSONValue] = [:], theme: String = "", last: String = "") {
         self.vals = vals
@@ -59,11 +74,25 @@ public struct BookState: Codable, Hashable, Sendable {
     }
 
     public init(from decoder: Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let c = try decoder.container(keyedBy: CodingKey.self)
         vals = (try? c.decodeIfPresent([String: JSONValue].self, forKey: .vals)) ?? [:]
         done = (try? c.decodeIfPresent([String: JSONValue].self, forKey: .done)) ?? [:]
         theme = (try? c.decodeIfPresent(String.self, forKey: .theme)) ?? ""
         last = (try? c.decodeIfPresent(String.self, forKey: .last)) ?? ""
+        for key in c.allKeys where !CodingKey.knownFields.contains(key.stringValue) {
+            extraFields[key.stringValue] = try c.decode(JSONValue.self, forKey: key)
+        }
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKey.self)
+        for (name, value) in extraFields {
+            try c.encode(value, forKey: CodingKey(stringValue: name))
+        }
+        try c.encode(vals, forKey: .vals)
+        try c.encode(done, forKey: .done)
+        try c.encode(theme, forKey: .theme)
+        try c.encode(last, forKey: .last)
     }
 
     /// Parses saved state; anything unreadable gives a fresh state rather than an error.

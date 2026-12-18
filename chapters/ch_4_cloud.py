@@ -292,6 +292,7 @@ blocks = [
        '''),
 
     H2('Infrastructure as code', 'iac'),
+    P('Continue with [Terraform and OpenTofu](#terraform) to read the dependency graph, state and change plan for a small configuration.'),
     P('''Clicking through a web console is fine for learning and terrible for anything you need twice. **Infrastructure as code** describes
     resources in files that live in Git: you review changes like code, recreate an environment from scratch, and see exactly what will change
     before it changes. Terraform and its open-source fork OpenTofu use the same HCL language and work with every major cloud. This file creates
@@ -458,7 +459,7 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; containerise a service and run it with the right port and bind address; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
-    P("That closes the Servers & Cloud part. Next: the Security part opens with [Cryptography Foundations](#crypto). Tokens, signed webhooks, SSH keys and HTTPS have all appeared earlier in the book as things that simply work; the next eleven chapters take them apart, from plaintext and ciphers to certificates, TLS and IPsec. For how a cloud setup looks to an attacker, the [Modern Attack Surface](#hack-modern) chapter audits IAM and containers the way a tester would."),
+    P("Next, [Terraform and OpenTofu](#terraform) applies the same cloud concepts to desired infrastructure. In the Security part, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, the [Modern Attack Surface](#hack-modern) chapter audits IAM and containers the way a tester would."),
 ]
 
 terms = [

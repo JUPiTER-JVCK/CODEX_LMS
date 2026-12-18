@@ -20,14 +20,20 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto('http://localhost:8765/index.html#welcome'); pg.wait_for_timeout(800)
     CH = pg.evaluate("window.__BOOK.chapters.map(c=>({id:c.id,blocks:c.blocks}))")
+    known = {c['id'] for c in CH}
+    missing = sorted(set(ids) - known)
+    if not ids or missing:
+        sys.exit('Specify existing chapter IDs' + (': missing ' + ', '.join(missing) if missing else ''))
     for c in CH:
         if c['id'] not in ids: continue
+        runnable = exercises = 0
         def walk(bl):
             for x in bl:
                 yield x
                 if x['t'] in ('callout', 'project'): yield from walk(x['blocks'])
         for x in walk(c['blocks']):
             if x['t'] == 'code' and x['lang'] in ('run', 'jsrun'):
+                runnable += 1
                 a = x.get('attrs', {})
                 if x['lang'] == 'run':
                     r = pg.evaluate("c => window.__py.run(c,'',null)", x['code'])
@@ -39,14 +45,15 @@ with sync_playwright() as p:
                     ok_status = r['status'] == 'ok' or a.get('raises')
                 got = got.rstrip('\n')
                 k = okey(x['lang'], x['code'])
-                if upd: cache[k] = got
+                if upd and ok_status: cache[k] = got
                 exp = x.get('out', '')
                 mark = 'ok ' if (got == exp and ok_status) else 'BAD'
-                if mark == 'BAD' and not upd: bad += 1
+                if not ok_status or (mark == 'BAD' and not upd): bad += 1
                 if mark == 'BAD' or upd:
                     print('==', c['id'], x['lang'], 'line', x['line'], mark, 'status', r['status'])
                     print(x['code'][:300]); print('-- got:'); print(got[:1500]); print()
             if x['t'] == 'exercise' and x['type'] in ('py', 'js'):
+                exercises += 1
                 def runex(code):
                     if x['type'] == 'py':
                         r = pg.evaluate("([c,s,k]) => window.__py.run(c,s,k)", [code, x.get('stdin', ''), x['check']])
@@ -60,9 +67,11 @@ with sync_playwright() as p:
                     ok2, r2 = runex(x['starter'])
                     print('EX', x['id'], 'starter', 'fails (good)' if not ok2 else 'PASSES (bad)')
                     if ok2: bad += 1
+        print('COVERAGE', c['id'], 'runnable', runnable, 'exercises', exercises)
     print('page errors:', errs)
+    bad += len(errs)
     b.close()
-if upd:
+if upd and not bad:
     json.dump(cache, open(cachep, 'w'), indent=0, sort_keys=True)
 print('problems:', bad)
 sys.exit(1 if bad else 0)

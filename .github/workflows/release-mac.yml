@@ -23,6 +23,15 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.release.tag_name || inputs.tag }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Run Swift and JavaScript tests
+        run: |
+          swift test --package-path apple
+          npm ci
+          npm test
       - name: Generate Xcode project
         run: |
           brew install xcodegen
@@ -30,10 +39,12 @@ jobs:
       # Ad-hoc signed ("-"), not notarized: first launch needs Open Anyway (see README).
       - name: Build Mac app (Release, Apple Silicon and Intel)
         run: |
+          VER="${TAG#v}"
           xcodebuild -project apple/CODEX_LMS.xcodeproj -scheme CODEX_LMS -configuration Release \
             -destination 'generic/platform=macOS' -derivedDataPath build \
             ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO \
+            MARKETING_VERSION="$VER" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             build
           APP=build/Build/Products/Release/CODEX_LMS.app
           codesign --verify --deep --strict "$APP"
@@ -41,13 +52,8 @@ jobs:
           test -f "$APP/Contents/Resources/dist/index.html"
           mkdir -p out && ditto -c -k --keepParent "$APP" out/CODEX_LMS-mac.zip
           shasum -a 256 out/CODEX_LMS-mac.zip | tee out/CODEX_LMS-mac.zip.sha256
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
       - name: Build the single file and the all-in-one package
         run: |
-          npm ci
           npm run tui:build
           python3 tools/bundle.py --app out/CODEX_LMS-mac.zip --out out/CODEX_LMS.html
           rm -rf pkg && mkdir -p pkg/CODEX_LMS
@@ -57,7 +63,7 @@ jobs:
           chmod +x "pkg/CODEX_LMS/Start CODEX_LMS.command"
           (cd pkg && ditto -c -k --keepParent CODEX_LMS ../out/CODEX_LMS-all.zip)
           cp apps/tui/dist/codex-tui.mjs out/
-          (cd out && shasum -a 256 CODEX_LMS-all.zip CODEX_LMS.html codex-tui.mjs > SHA256SUMS.txt)
+          (cd out && shasum -a 256 CODEX_LMS-all.zip CODEX_LMS.html CODEX_LMS-mac.zip codex-tui.mjs > SHA256SUMS.txt)
           ls -la out
       - name: Attach to the release
         env:

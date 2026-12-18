@@ -26,12 +26,20 @@
    "title": "Python"
   },
   {
+   "id": "data",
+   "title": "Data, SQL & Machine Learning"
+  },
+  {
    "id": "web",
    "title": "Web development"
   },
   {
    "id": "srv",
    "title": "Servers & Cloud"
+  },
+  {
+   "id": "ai",
+   "title": "AI Engineering & Agents"
   },
   {
    "id": "sec",
@@ -938,8 +946,70 @@
    ]
   },
   {
-   "id": "zsh-basics",
+   "id": "github",
    "num": 7,
+   "title": "GitHub: Pull Requests, Collaboration & Actions",
+   "sub": "Take a local commit through review and repeatable checks.",
+   "part": "found",
+   "time": 65,
+   "level": "core",
+   "sections": [
+    {
+     "id": "repository",
+     "text": "Repositories, forks and authentication",
+     "level": 2
+    },
+    {
+     "id": "review",
+     "text": "Review and integrate",
+     "level": 2
+    },
+    {
+     "id": "rules",
+     "text": "Issues, ownership and rules",
+     "level": 2
+    },
+    {
+     "id": "actions",
+     "text": "Run the same checks on each revision",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: GitHub CLI and delivery",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-gh",
+     "name": "gh",
+     "sum": "Work with GitHub repositories, pull requests, issues, runs and releases.",
+     "cat": "found-github"
+    }
+   ],
+   "items": [
+    "github-ex-workflow",
+    "github-ex-rules",
+    "github-check",
+    "github-project#0",
+    "github-project#1",
+    "github-project#2"
+   ]
+  },
+  {
+   "id": "zsh-basics",
+   "num": 8,
    "title": "zsh Fundamentals",
    "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
    "part": "zsh",
@@ -1193,7 +1263,7 @@
   },
   {
    "id": "files",
-   "num": 8,
+   "num": 9,
    "title": "Files, Folders & Permissions",
    "sub": "Navigate the macOS filesystem, move and find things, archive and verify them, and control who can touch what",
    "part": "zsh",
@@ -1548,7 +1618,7 @@
   },
   {
    "id": "pipes",
-   "num": 9,
+   "num": 10,
    "title": "Streams, Redirection & Pipes",
    "sub": "How commands pass data to each other, and how you wire them together",
    "part": "zsh",
@@ -1674,7 +1744,7 @@
   },
   {
    "id": "text",
-   "num": 10,
+   "num": 11,
    "title": "The Text-Processing Toolkit",
    "sub": "grep, sort, sed, awk, jq and friends: reshape any text into the answer you need",
    "part": "zsh",
@@ -1899,7 +1969,7 @@
   },
   {
    "id": "scripting",
-   "num": 11,
+   "num": 12,
    "title": "Shell Scripting in zsh",
    "sub": "Variables, tests, loops, functions and options: turn one-liners into tools, and build netcheck.zsh",
    "part": "zsh",
@@ -2160,7 +2230,7 @@
   },
   {
    "id": "system",
-   "num": 12,
+   "num": 13,
    "title": "System, Processes & macOS Tools",
    "sub": "See what your Mac is running, stop it safely, and query hardware, disks, logs and settings from the shell",
    "part": "zsh",
@@ -2471,7 +2541,7 @@
   },
   {
    "id": "code-hello",
-   "num": 13,
+   "num": 14,
    "title": "Meet Bit",
    "sub": "What code is for, how to read it, and how to make a robot do exactly what you say, in Python and in JavaScript",
    "part": "code",
@@ -2534,7 +2604,7 @@
   },
   {
    "id": "code-vars",
-   "num": 14,
+   "num": 15,
    "title": "Variables and Values",
    "sub": "Giving a program a memory: variables, the kinds of value, arithmetic, joining text and choosing good names",
    "part": "code",
@@ -2597,7 +2667,7 @@
   },
   {
    "id": "code-decide",
-   "num": 15,
+   "num": 16,
    "title": "Decisions",
    "sub": "Making a program choose: comparisons, if, else, elif, and, or, not, and a robot that looks before it steps",
    "part": "code",
@@ -2660,7 +2730,7 @@
   },
   {
    "id": "code-loops",
-   "num": 16,
+   "num": 17,
    "title": "Loops",
    "sub": "Repeating instructions with for and while, counting and adding up, nesting loops, stopping early, and making one short program cover any size of corridor",
    "part": "code",
@@ -2724,7 +2794,7 @@
   },
   {
    "id": "code-funcs",
-   "num": 17,
+   "num": 18,
    "title": "Functions",
    "sub": "Naming a group of instructions: defining and calling, parameters, return values, scope and the call stack, and why good programs are built from small named pieces",
    "part": "code",
@@ -2793,7 +2863,7 @@
   },
   {
    "id": "code-lists",
-   "num": 18,
+   "num": 19,
    "title": "Lists",
    "sub": "Collections in code: indexes, adding and removing, going through every item, building new lists, why two names can share one list, and a robot driven by a list",
    "part": "code",
@@ -2862,7 +2932,7 @@
   },
   {
    "id": "code-dicts",
-   "num": 19,
+   "num": 20,
    "title": "Dictionaries",
    "sub": "Storing and finding data by name: dictionaries, counting, nested data, JSON and sets, and choosing the right collection",
    "part": "code",
@@ -2936,7 +3006,7 @@
   },
   {
    "id": "code-debug",
-   "num": 20,
+   "num": 21,
    "title": "Errors and Debugging",
    "sub": "The three kinds of problem, reading error messages, the off-by-one error, a method for finding bugs, and tests that catch them for you",
    "part": "code",
@@ -2999,7 +3069,7 @@
   },
   {
    "id": "code-objects",
-   "num": 21,
+   "num": 22,
    "title": "Objects and Classes",
    "sub": "Keeping data and actions together: classes and objects, attributes, methods, self and this, and when a class is better than a dictionary",
    "part": "code",
@@ -3063,7 +3133,7 @@
   },
   {
    "id": "code-capstone",
-   "num": 22,
+   "num": 23,
    "title": "Capstone: Bit’s Delivery Run",
    "sub": "Use every idea from the part together: three delivery runs for Bit and a small project that builds a delivery report with a class, a list, a dictionary and tests",
    "part": "code",
@@ -3127,7 +3197,7 @@
   },
   {
    "id": "net-local",
-   "num": 23,
+   "num": 24,
    "title": "See Your Own Network",
    "sub": "Read every field macOS tells you about interfaces, addresses, routes, neighbours and DNS, and pipe it into variables",
    "part": "net",
@@ -3279,7 +3349,7 @@
   },
   {
    "id": "net-reach",
-   "num": 24,
+   "num": 25,
    "title": "Reachability, Latency & Path",
    "sub": "Measure whether a host answers, how long it takes, where the packets travel and how big they can be",
    "part": "net",
@@ -3394,7 +3464,7 @@
   },
   {
    "id": "dns",
-   "num": 25,
+   "num": 26,
    "title": "DNS",
    "sub": "Resolve names with dig, nslookup, host and the macOS resolver, read every record type, and spot DNS problems fast",
    "part": "net",
@@ -3533,7 +3603,7 @@
   },
   {
    "id": "http",
-   "num": 26,
+   "num": 27,
    "title": "HTTP and TLS",
    "sub": "Read, send and time web requests by hand with curl, and inspect the certificates behind https",
    "part": "net",
@@ -3692,7 +3762,7 @@
   },
   {
    "id": "ports",
-   "num": 27,
+   "num": 28,
    "title": "Ports and Scanning",
    "sub": "See which programs listen on your Mac, test ports with nc, and map your own LAN with nmap, ethically",
    "part": "net",
@@ -3847,7 +3917,7 @@
   },
   {
    "id": "capture",
-   "num": 28,
+   "num": 29,
    "title": "Packet Capture",
    "sub": "Record your own traffic with tcpdump and Wireshark, read it line by line, and filter it down to the packets you care about",
    "part": "net",
@@ -3973,7 +4043,7 @@
   },
   {
    "id": "ssh",
-   "num": 29,
+   "num": 30,
    "title": "Remote Access with SSH",
    "sub": "Log in, copy files and tunnel traffic to another machine over an encrypted channel, with keys instead of passwords",
    "part": "net",
@@ -4141,7 +4211,7 @@
   },
   {
    "id": "vpn",
-   "num": 30,
+   "num": 31,
    "title": "VPNs and Tunnels",
    "sub": "What a VPN protects and what it does not, how a tunnel wraps and sizes packets, and how to build, read and check a WireGuard tunnel from your Mac",
    "part": "net",
@@ -4273,7 +4343,7 @@
   },
   {
    "id": "troubleshoot",
-   "num": 31,
+   "num": 32,
    "title": "Troubleshooting a Network",
    "sub": "Find the broken layer in five minutes, fix it, and build netdoctor.zsh to do the walking for you",
    "part": "net",
@@ -4406,7 +4476,7 @@
   },
   {
    "id": "wifi",
-   "num": 32,
+   "num": 33,
    "title": "Wi-Fi: 802.11 and Its Security",
    "sub": "Frames and Frame Control, joining a network, the WPA2 four-way handshake and CCMP, WPA3 (SAE, PMF, OWE), 802.1X, and a real capture to open in Wireshark and a hex viewer",
    "part": "net",
@@ -4480,7 +4550,7 @@
   },
   {
    "id": "ble",
-   "num": 33,
+   "num": 34,
    "title": "Bluetooth and Bluetooth Low Energy",
    "sub": "BLE advertising, connections and the stack, GATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer",
    "part": "net",
@@ -4559,7 +4629,7 @@
   },
   {
    "id": "lowpower",
-   "num": 34,
+   "num": 35,
    "title": "Zigbee, Thread and Matter",
    "sub": "The 802.15.4 mesh protocols and Matter: joining, keys, AES-CCM message protection and replay defence, with three captures to open in Wireshark and a script that decrypts, tampers and detects replay",
    "part": "net",
@@ -4618,7 +4688,7 @@
   },
   {
    "id": "lora",
-   "num": 35,
+   "num": 36,
    "title": "LoRa and LoRaWAN",
    "sub": "Long-range low-power radio: what LoRa and LoRaWAN each provide, the join and its derived keys, MIC and payload encryption, frame counters and replay, with a capture to open in Wireshark and a script that verifies it",
    "part": "net",
@@ -4682,7 +4752,7 @@
   },
   {
    "id": "wltest",
-   "num": 36,
+   "num": 37,
    "title": "Testing Wireless Security",
    "sub": "A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up findings",
    "part": "net",
@@ -4746,7 +4816,7 @@
   },
   {
    "id": "py-start",
-   "num": 37,
+   "num": 38,
    "title": "Getting Started with Python",
    "sub": "Install, run, isolate and debug your first Python programs in Terminal and PyCharm",
    "part": "py",
@@ -4875,7 +4945,7 @@
   },
   {
    "id": "py-basics",
-   "num": 38,
+   "num": 39,
    "title": "Python Basics",
    "sub": "Values, types, strings, bytes and the operators that connect them, with a reference card for every built-in and string method",
    "part": "py",
@@ -5324,7 +5394,7 @@
   },
   {
    "id": "py-flow",
-   "num": 39,
+   "num": 40,
    "title": "Python Control Flow",
    "sub": "Make programs choose, repeat and reuse code, and package it as a command-line script",
    "part": "py",
@@ -5536,7 +5606,7 @@
   },
   {
    "id": "py-data",
-   "num": 40,
+   "num": 41,
    "title": "Python Data Structures",
    "sub": "Store, group, count and sort data with the right container, then summarize a web log in a few lines",
    "part": "py",
@@ -5970,7 +6040,7 @@
   },
   {
    "id": "py-files",
-   "num": 41,
+   "num": 42,
    "title": "Files and Regular Expressions",
    "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
    "part": "py",
@@ -6277,7 +6347,7 @@
   },
   {
    "id": "py-errors",
-   "num": 42,
+   "num": 43,
    "title": "Errors, Debugging & Testing",
    "sub": "Handle failures on purpose, read any traceback, step through code with pdb and PyCharm, and prove your functions work with tests",
    "part": "py",
@@ -6484,7 +6554,7 @@
   },
   {
    "id": "py-modules",
-   "num": 43,
+   "num": 44,
    "title": "Modules and Packages",
    "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
    "part": "py",
@@ -6614,7 +6684,7 @@
   },
   {
    "id": "py-oop",
-   "num": 44,
+   "num": 45,
    "title": "Classes and Idiomatic Python",
    "sub": "Model hosts, ports and networks as types, then use dunder methods, dataclasses, generators, decorators and context managers",
    "part": "py",
@@ -6891,7 +6961,7 @@
   },
   {
    "id": "py-net",
-   "num": 45,
+   "num": 46,
    "title": "Python for Networking",
    "sub": "Sockets, struct, threads and subprocess: write your own client, server, scanner and monitor",
    "part": "py",
@@ -7139,8 +7209,317 @@
    ]
   },
   {
+   "id": "csv",
+   "num": 47,
+   "title": "Working with CSV and Tabular Data",
+   "sub": "Read quoted records, validate a schema and summarise a table.",
+   "part": "data",
+   "time": 65,
+   "level": "core",
+   "sections": [
+    {
+     "id": "grammar",
+     "text": "Read rows with a grammar",
+     "level": 2
+    },
+    {
+     "id": "clean",
+     "text": "Clean and aggregate",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: tools and formats",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "csv-ex-total",
+    "csv-check",
+    "csv-project#0",
+    "csv-project#1",
+    "csv-project#2"
+   ]
+  },
+  {
+   "id": "sql",
+   "num": 48,
+   "title": "SQL and Relational Databases",
+   "sub": "Model related records, query them and protect writes.",
+   "part": "data",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "model",
+     "text": "Model rows and constraints",
+     "level": 2
+    },
+    {
+     "id": "query",
+     "text": "Select, join and aggregate",
+     "level": 2
+    },
+    {
+     "id": "plans",
+     "text": "Read the query plan",
+     "level": 2
+    },
+    {
+     "id": "transactions",
+     "text": "Write changes safely",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: SQLite and PostgreSQL",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "sql-ex-left",
+    "sql-check",
+    "sql-project#0",
+    "sql-project#1",
+    "sql-project#2"
+   ]
+  },
+  {
+   "id": "datascience",
+   "num": 49,
+   "title": "Data Science and Exploratory Analysis",
+   "sub": "Measure distributions, detect bias and communicate the limits of a sample.",
+   "part": "data",
+   "time": 75,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "clean",
+     "text": "Clean with an audit trail",
+     "level": 2
+    },
+    {
+     "id": "distribution",
+     "text": "Read the shape of the data",
+     "level": 2
+    },
+    {
+     "id": "groups",
+     "text": "Compare groups before interpreting a correlation",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: reproducible analysis",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "datascience-ex-iqr",
+    "datascience-check",
+    "datascience-project#0",
+    "datascience-project#1",
+    "datascience-project#2"
+   ]
+  },
+  {
+   "id": "datamining",
+   "num": 50,
+   "title": "Data Mining and Pattern Discovery",
+   "sub": "Explore anomalies, clusters, co-occurrence and text similarity.",
+   "part": "data",
+   "time": 85,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "prepare",
+     "text": "Prepare a representative input",
+     "level": 2
+    },
+    {
+     "id": "groups",
+     "text": "Find unusual points and groups",
+     "level": 2
+    },
+    {
+     "id": "rules",
+     "text": "Association rules",
+     "level": 2
+    },
+    {
+     "id": "text",
+     "text": "Compare text",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: reduced features",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "datamining-ex-rules",
+    "datamining-check",
+    "datamining-project#0",
+    "datamining-project#1",
+    "datamining-project#2"
+   ]
+  },
+  {
+   "id": "opencv",
+   "num": 51,
+   "title": "Computer Vision with OpenCV",
+   "sub": "Follow an image from pixel values through masks and features.",
+   "part": "data",
+   "time": 85,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "threshold",
+     "text": "Threshold and mask",
+     "level": 2
+    },
+    {
+     "id": "kernel",
+     "text": "Slide a small kernel",
+     "level": 2
+    },
+    {
+     "id": "shapes",
+     "text": "Clean regions and measure shapes",
+     "level": 2
+    },
+    {
+     "id": "geometry",
+     "text": "Change the geometry",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: file and camera processing",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "opencv-ex-kernel",
+    "opencv-check",
+    "opencv-project#0",
+    "opencv-project#1",
+    "opencv-project#2"
+   ]
+  },
+  {
+   "id": "ml",
+   "num": 52,
+   "title": "Machine Learning Fundamentals",
+   "sub": "Train a small model and evaluate it on data it did not see.",
+   "part": "data",
+   "time": 95,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "splits",
+     "text": "Models, features and splits",
+     "level": 2
+    },
+    {
+     "id": "fit",
+     "text": "Fit a line and a classifier",
+     "level": 2
+    },
+    {
+     "id": "evaluate",
+     "text": "Choose useful evaluation metrics",
+     "level": 2
+    },
+    {
+     "id": "generalisation",
+     "text": "Generalisation, regularisation and networks",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: a scikit-learn pipeline",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "ml-ex-neighbours",
+    "ml-check",
+    "ml-project#0",
+    "ml-project#1",
+    "ml-project#2"
+   ]
+  },
+  {
    "id": "web-intro",
-   "num": 46,
+   "num": 53,
    "title": "How the Web Works",
    "sub": "What a browser and a web server do on every page load, how URLs and origins work, and a first site you write, serve and inspect on your Mac",
    "part": "web",
@@ -7256,7 +7635,7 @@
   },
   {
    "id": "html",
-   "num": 47,
+   "num": 54,
    "title": "HTML",
    "sub": "Write documents that browsers, screen readers and servers all understand: the skeleton, the parse tree, semantic elements, links, images, tables and forms that send data",
    "part": "web",
@@ -7401,7 +7780,7 @@
   },
   {
    "id": "css",
-   "num": 48,
+   "num": 55,
    "title": "CSS",
    "sub": "Attach styles, target exactly the elements you mean, predict which rule wins, size boxes, and lay out a responsive dashboard with a dark theme",
    "part": "web",
@@ -7640,7 +8019,7 @@
   },
   {
    "id": "js-basics",
-   "num": 49,
+   "num": 56,
    "title": "JavaScript Fundamentals",
    "sub": "Values, types, operators, strings, arrays, objects and JSON, with the traps that catch Python programmers",
    "part": "web",
@@ -8029,7 +8408,7 @@
   },
   {
    "id": "js-deeper",
-   "num": 50,
+   "num": 57,
    "title": "JavaScript in Depth",
    "sub": "Closures, this, prototypes and classes, iterators, errors, modules, the event loop, promises, fetch and regular expressions",
    "part": "web",
@@ -8365,7 +8744,7 @@
   },
   {
    "id": "devtools",
-   "num": 51,
+   "num": 58,
    "title": "Browser DevTools",
    "sub": "Open the developer tools in Safari and Chrome, drive any page from the Console, read the Network waterfall, inspect storage, and debug JavaScript with breakpoints instead of guesses",
    "part": "web",
@@ -8568,7 +8947,7 @@
   },
   {
    "id": "dom",
-   "num": 52,
+   "num": 59,
    "title": "The DOM",
    "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
    "part": "web",
@@ -8836,7 +9215,7 @@
   },
   {
    "id": "cookies",
-   "num": 53,
+   "num": 60,
    "title": "Cookies, Tracking and Privacy",
    "sub": "What cookies are and how browsers and servers use them, who is reading them, and how tracking, profiling and prediction are built on top",
    "part": "web",
@@ -8948,7 +9327,7 @@
   },
   {
    "id": "xml",
-   "num": 54,
+   "num": 61,
    "title": "XML and Friends",
    "sub": "Read, query, build, validate and transform XML in the browser and in Terminal, and know when XML is the right format",
    "part": "web",
@@ -9117,7 +9496,7 @@
   },
   {
    "id": "node",
-   "num": 55,
+   "num": 62,
    "title": "Node.js",
    "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files and processes, a web server from scratch, npm, Express and tests",
    "part": "web",
@@ -9202,6 +9581,11 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "node-modern-runtime",
+     "text": "TypeScript, databases and event streams",
      "level": 2
     },
     {
@@ -9500,7 +9884,7 @@
   },
   {
    "id": "apis",
-   "num": 56,
+   "num": 63,
    "title": "Web APIs",
    "sub": "Call REST APIs from curl, JavaScript and Python, read every status and header, authenticate safely, page, retry and rate-limit, and verify webhooks",
    "part": "web",
@@ -9572,8 +9956,111 @@
    ]
   },
   {
+   "id": "typescript",
+   "num": 64,
+   "title": "TypeScript: Types, Narrowing & Contracts",
+   "sub": "Describe JavaScript values and check the boundary where real data enters.",
+   "part": "web",
+   "time": 75,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "contracts",
+     "text": "Describe a contract",
+     "level": 2
+    },
+    {
+     "id": "narrowing",
+     "text": "Narrow a union",
+     "level": 2
+    },
+    {
+     "id": "generics",
+     "text": "Generic functions preserve relationships",
+     "level": 2
+    },
+    {
+     "id": "boundaries",
+     "text": "Validate what crosses the boundary",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: check and run",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "typescript-ex-guard",
+    "typescript-check",
+    "typescript-project#0",
+    "typescript-project#1",
+    "typescript-project#2"
+   ]
+  },
+  {
+   "id": "react",
+   "num": 65,
+   "title": "React and JSX: Components, State & Effects",
+   "sub": "Describe a UI from state and keep browser work at the edges.",
+   "part": "web",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "jsx",
+     "text": "Read JSX as an element description",
+     "level": 2
+    },
+    {
+     "id": "state",
+     "text": "Render from props and state",
+     "level": 2
+    },
+    {
+     "id": "effects",
+     "text": "Effects and shared state",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: the React toolchain",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "react-ex-reducer",
+    "react-check",
+    "react-project#0",
+    "react-project#1",
+    "react-project#2"
+   ]
+  },
+  {
    "id": "servers",
-   "num": 57,
+   "num": 66,
    "title": "Server Basics",
    "sub": "Run servers on your Mac, look inside the request loop, keep services alive with launchd and systemd, read logs, and route requests with nginx",
    "part": "srv",
@@ -9683,7 +10170,7 @@
   },
   {
    "id": "cloud",
-   "num": 58,
+   "num": 67,
    "title": "Cloud Computing",
    "sub": "Choose between VMs, containers and functions, plan a VPC, lock down access with IAM, describe it all as code and keep the bill under control",
    "part": "srv",
@@ -9772,8 +10259,271 @@
    ]
   },
   {
+   "id": "terraform",
+   "num": 68,
+   "title": "Terraform and OpenTofu: Infrastructure as Code",
+   "sub": "Model desired infrastructure, inspect the graph and read plans before applying.",
+   "part": "srv",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "hcl",
+     "text": "Describe the objects",
+     "level": 2
+    },
+    {
+     "id": "graph",
+     "text": "Read the dependency graph",
+     "level": 2
+    },
+    {
+     "id": "state",
+     "text": "State, locking and drift",
+     "level": 2
+    },
+    {
+     "id": "delivery",
+     "text": "Modules and delivery",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: validate and plan",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-terraform",
+     "name": "terraform",
+     "sum": "Validate an infrastructure configuration and inspect its plan.",
+     "cat": "srv-cloud"
+    }
+   ],
+   "items": [
+    "terraform-ex-dag",
+    "terraform-ex-plan",
+    "terraform-check",
+    "terraform-project#0",
+    "terraform-project#1",
+    "terraform-project#2"
+   ]
+  },
+  {
+   "id": "ai-foundations",
+   "num": 69,
+   "title": "AI Foundations: Models, Tokens and Weights",
+   "sub": "Budget context and read the file that holds a local model.",
+   "part": "ai",
+   "time": 70,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "tokens",
+     "text": "Count tokens and map costs",
+     "level": 2
+    },
+    {
+     "id": "gguf",
+     "text": "Check an open-weight file",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: local runtimes",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "ai-foundations-ex-gguf",
+    "ai-foundations-check",
+    "ai-foundations-project#0",
+    "ai-foundations-project#1",
+    "ai-foundations-project#2"
+   ]
+  },
+  {
+   "id": "ai-apis",
+   "num": 70,
+   "title": "AI APIs: Requests, Streams and Gateways",
+   "sub": "Put a controlled application boundary around model requests.",
+   "part": "ai",
+   "time": 75,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "endpoint",
+     "text": "Design the endpoint",
+     "level": 2
+    },
+    {
+     "id": "streams",
+     "text": "Assemble an event stream",
+     "level": 2
+    },
+    {
+     "id": "gateway",
+     "text": "Route by policy",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: a local endpoint",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "ai-apis-ex-sse",
+    "ai-apis-check",
+    "ai-apis-project#0",
+    "ai-apis-project#1",
+    "ai-apis-project#2"
+   ]
+  },
+  {
+   "id": "ai-agents",
+   "num": 71,
+   "title": "AI Agents: Loops, Tools, Memory and Policy",
+   "sub": "Run an agent loop with explicit capabilities and stopping rules.",
+   "part": "ai",
+   "time": 85,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "tools",
+     "text": "Dispatch one operation",
+     "level": 2
+    },
+    {
+     "id": "environment",
+     "text": "Control the execution environment",
+     "level": 2
+    },
+    {
+     "id": "memory",
+     "text": "Manage memory and state",
+     "level": 2
+    },
+    {
+     "id": "mcp",
+     "text": "Hooks, MCP and skills",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: inspect an agent setup",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "ai-agents-ex-rpc",
+    "ai-agents-check",
+    "ai-agents-project#0",
+    "ai-agents-project#1",
+    "ai-agents-project#2"
+   ]
+  },
+  {
+   "id": "ai-systems",
+   "num": 72,
+   "title": "AI Systems: Runtimes, Harnesses and Evaluation",
+   "sub": "Coordinate agents while preserving limits, authority and evidence.",
+   "part": "ai",
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "sdk",
+     "text": "Build a minimal SDK",
+     "level": 2
+    },
+    {
+     "id": "orchestration",
+     "text": "Coordinate specialised workers",
+     "level": 2
+    },
+    {
+     "id": "a2a",
+     "text": "Communicate between agents",
+     "level": 2
+    },
+    {
+     "id": "observability",
+     "text": "Make decisions observable",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: SDK and telemetry",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "ai-systems-ex-policy",
+    "ai-systems-check",
+    "ai-systems-project#0",
+    "ai-systems-project#1",
+    "ai-systems-project#2"
+   ]
+  },
+  {
    "id": "crypto",
-   "num": 59,
+   "num": 73,
    "title": "Cryptography Foundations",
    "sub": "What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable \"random\" numbers break everything, and what cryptography costs",
    "part": "sec",
@@ -9832,7 +10582,7 @@
   },
   {
    "id": "crypto-classical",
-   "num": 60,
+   "num": 74,
    "title": "Classical Ciphers",
    "sub": "Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication",
    "part": "sec",
@@ -9894,7 +10644,7 @@
   },
   {
    "id": "crypto-hashing",
-   "num": 61,
+   "num": 75,
    "title": "Hashing and MACs",
    "sub": "What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder",
    "part": "sec",
@@ -9954,7 +10704,7 @@
   },
   {
    "id": "crypto-collisions",
-   "num": 62,
+   "num": 76,
    "title": "Hash Collisions",
    "sub": "What \"MD5 and SHA-1 are broken\" means in bytes: verify a real collision, watch two hash states converge, and turn one changed byte into two PNGs or PDFs that show different things with one MD5",
    "part": "sec",
@@ -10010,7 +10760,7 @@
   },
   {
    "id": "crypto-symmetric",
-   "num": 63,
+   "num": 77,
    "title": "Symmetric Encryption",
    "sub": "DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs",
    "part": "sec",
@@ -10073,7 +10823,7 @@
   },
   {
    "id": "crypto-asymmetric",
-   "num": 64,
+   "num": 78,
    "title": "Asymmetric Cryptography",
    "sub": "Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves, hybrid encryption and the post-quantum algorithms that replace them",
    "part": "sec",
@@ -10143,7 +10893,7 @@
   },
   {
    "id": "crypto-signatures",
-   "num": 65,
+   "num": 79,
    "title": "Digital Signatures",
    "sub": "What a signature proves and does not prove, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks private keys, signatures on a Mac, and the pitfalls of trusting the wrong key",
    "part": "sec",
@@ -10208,7 +10958,7 @@
   },
   {
    "id": "crypto-pki",
-   "num": 66,
+   "num": 80,
    "title": "Digital Certificates and PKI",
    "sub": "Binding keys to names: the anatomy of an X.509 certificate, chains of trust, trust stores, issuing and revoking certificates, how the system has failed and how it is guarded, key storage in hardware, and a private CA of your own",
    "part": "sec",
@@ -10308,7 +11058,7 @@
   },
   {
    "id": "blockchain",
-   "num": 67,
+   "num": 81,
    "title": "Blockchain",
    "sub": "Build a hash chain, a Merkle tree and a miner; see how keys, addresses and signed transactions work; and learn how blockchains fail and when they are the right tool",
    "part": "sec",
@@ -10381,7 +11131,7 @@
   },
   {
    "id": "netsec",
-   "num": 68,
+   "num": 82,
    "title": "Network Security Fundamentals",
    "sub": "Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes",
    "part": "sec",
@@ -10448,7 +11198,7 @@
   },
   {
    "id": "tls",
-   "num": 69,
+   "num": 83,
    "title": "TLS: Encryption in Transit",
    "sub": "The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac",
    "part": "sec",
@@ -10515,7 +11265,7 @@
   },
   {
    "id": "ipsec",
-   "num": 70,
+   "num": 84,
    "title": "IPsec in Depth",
    "sub": "Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, strongSwan configuration and troubleshooting",
    "part": "sec",
@@ -10599,7 +11349,7 @@
   },
   {
    "id": "hack-rules",
-   "num": 71,
+   "num": 85,
    "title": "Rules, Law and Your Lab",
    "sub": "Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac",
    "part": "hack",
@@ -10664,7 +11414,7 @@
   },
   {
    "id": "hack-osint",
-   "num": 72,
+   "num": 86,
    "title": "OSINT and Passive Reconnaissance",
    "sub": "Registry and routing data, certificate transparency, search engines and scanners, leaked secrets and metadata, and what a stranger already knows about you",
    "part": "hack",
@@ -10741,7 +11491,7 @@
   },
   {
    "id": "hack-dns",
-   "num": 73,
+   "num": 87,
    "title": "DNS Through an Attacker's Eyes",
    "sub": "What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email",
    "part": "hack",
@@ -10829,7 +11579,7 @@
   },
   {
    "id": "hack-enum",
-   "num": 74,
+   "num": 88,
    "title": "Active Reconnaissance",
    "sub": "Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender's logs",
    "part": "hack",
@@ -10905,7 +11655,7 @@
   },
   {
    "id": "hack-physical",
-   "num": 75,
+   "num": 89,
    "title": "Physical and Local Access",
    "sub": "Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process",
    "part": "hack",
@@ -10964,7 +11714,7 @@
   },
   {
    "id": "hack-identity",
-   "num": 76,
+   "num": 90,
    "title": "User and Identity Security",
    "sub": "Which MFA factor resists which attack, account-recovery weaknesses measured the same way a leaked secret is, session fixation, phishing read from the inbox, and least privilege at the account level",
    "part": "hack",
@@ -11022,7 +11772,7 @@
   },
   {
    "id": "hack-ssh",
-   "num": 77,
+   "num": 91,
    "title": "SSH, Attack, Pivot, Defend",
    "sub": "Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist",
    "part": "hack",
@@ -11091,7 +11841,7 @@
   },
   {
    "id": "hack-spoof",
-   "num": 78,
+   "num": 92,
    "title": "Spoofing and Man-in-the-Middle",
    "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
    "part": "hack",
@@ -11142,7 +11892,7 @@
   },
   {
    "id": "hack-web",
-   "num": 79,
+   "num": 93,
    "title": "Web and API Attacks",
    "sub": "SQL injection as text, not magic, a recap of XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
    "part": "hack",
@@ -11208,7 +11958,7 @@
   },
   {
    "id": "hack-priv",
-   "num": 80,
+   "num": 94,
    "title": "Privilege Escalation",
    "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope",
    "part": "hack",
@@ -11273,7 +12023,7 @@
   },
   {
    "id": "hack-modern",
-   "num": 81,
+   "num": 95,
    "title": "The Modern Attack Surface",
    "sub": "Cloud IAM read as the SUID binary of the cloud, container and Kubernetes misconfiguration, OAuth redirect validation and consent phishing, and supply-chain and CI/CD risk",
    "part": "hack",
@@ -11325,7 +12075,7 @@
   },
   {
    "id": "hack-blue",
-   "num": 82,
+   "num": 96,
    "title": "Defence and Reporting",
    "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
    "part": "hack",
@@ -11377,7 +12127,7 @@
   },
   {
    "id": "wireshark",
-   "num": 83,
+   "num": 97,
    "title": "Wireshark Packet Analysis",
    "sub": "Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector",
    "part": "proj",
@@ -11489,7 +12239,7 @@
   },
   {
    "id": "nmap",
-   "num": 84,
+   "num": 98,
    "title": "Scanning with Nmap",
    "sub": "How scans work and what each reply means, host discovery, service and OS detection, NSE scripts, saving and comparing results, and how a scan looks to the defender",
    "part": "proj",
@@ -11637,8 +12387,8 @@
   },
   {
    "id": "httpclient",
-   "num": 85,
-   "title": "The HTTP Client Workbench",
+   "num": 99,
+   "title": "Web Studio: HTTP, Site Explorer & Network",
    "sub": "Send and read requests, keep them in shareable collections with safe secrets, read the connection and the certificate, map a site from what it publishes, and look up what a name or an address is: the three modes of iTERMiNAL’s HTTP client, and the real work each is for",
    "part": "proj",
    "section": "Tools and hardening",
@@ -11657,7 +12407,7 @@
     },
     {
      "id": "request",
-     "text": "Request: build, send, read",
+     "text": "Requests: build, send, read",
      "level": 2
     },
     {
@@ -11677,12 +12427,12 @@
     },
     {
      "id": "explore",
-     "text": "Explore: the published surface of a site",
+     "text": "Site Explorer: the published surface of a site",
      "level": 2
     },
     {
      "id": "lookup",
-     "text": "Lookup: what is this name or address?",
+     "text": "Network → Host Lookup: what is this name or address?",
      "level": 2
     },
     {
@@ -11734,7 +12484,7 @@
   },
   {
    "id": "defend",
-   "num": 86,
+   "num": 100,
    "title": "Defending Your Mac and Servers",
    "sub": "Think in threats, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
    "part": "proj",
@@ -11841,7 +12591,7 @@
   },
   {
    "id": "itp-intro",
-   "num": 87,
+   "num": 101,
    "title": "Field Projects: How They Work",
    "sub": "Ten real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report",
    "part": "proj",
@@ -11887,7 +12637,7 @@
   },
   {
    "id": "itp-magic",
-   "num": 88,
+   "num": 102,
    "title": "P01: What Is Really on This USB Stick?",
    "sub": "Identify files by their bytes, not their names; find a file hidden inside another; read a file’s shape as a picture; repair a damaged PNG from its own CRC; and read the names a folder remembers after the files are gone",
    "part": "proj",
@@ -11948,7 +12698,7 @@
   },
   {
    "id": "itp-cert",
-   "num": 89,
+   "num": 103,
    "title": "P02: Why Does This HTTPS Connection Fail?",
    "sub": "Build a private CA, serve one good and five broken certificates on localhost, read them as DER, and say exactly which check fails, why two tools word it differently, and what the fix on the server is; without ever turning a check off",
    "part": "proj",
@@ -12002,7 +12752,7 @@
   },
   {
    "id": "itp-pcap",
-   "num": 90,
+   "num": 104,
    "title": "P03: What Happened on the Wire?",
    "sub": "Read a short capture field by field and byte by byte: the pcap and pcapng containers, Ethernet, IPv4, UDP, DNS and TCP, the timing of each phase, and the IPv4 checksum worked by hand",
    "part": "proj",
@@ -12052,7 +12802,7 @@
   },
   {
    "id": "itp-binary",
-   "num": 91,
+   "num": 105,
    "title": "P04: What Will This Program Load and Do?",
    "sub": "Read ELF, Mach-O and PE files without running them: what each will load, which sections are code and which are data, where something is packed, what an ad-hoc signature proves, and what mangled names reveal; then find what a tampered copy changes",
    "part": "proj",
@@ -12102,7 +12852,7 @@
   },
   {
    "id": "itp-decode",
-   "num": 92,
+   "num": 106,
    "title": "P05: What Does This Phishing Kit Hide?",
    "sub": "Read a phishing email as a mail server, its link as a browser, and its attachment as its author hoped nobody would: authentication results, a user-info and Punycode trick, four layers of encoding, a single-byte XOR, and a JWT signed with the kit’s own secret",
    "part": "proj",
@@ -12156,7 +12906,7 @@
   },
   {
    "id": "itp-inventory",
-   "num": 93,
+   "num": 107,
    "title": "P06: What Is Listening, and Who Can Reach It?",
    "sub": "List every listening port on your own Mac, containers and lab hosts, read its bind address as a reach, compare what is with what should be, and fix the gaps; with an optional Proxmox layer",
    "part": "proj",
@@ -12206,7 +12956,7 @@
   },
   {
    "id": "itp-tunnels",
-   "num": 94,
+   "num": 108,
    "title": "P07: How Do I Reach the Machine I Cannot Reach?",
    "sub": "Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg",
    "part": "proj",
@@ -12266,7 +13016,7 @@
   },
   {
    "id": "itp-api",
-   "num": 95,
+   "num": 109,
    "title": "P08: Make the Terminal Do the Boring Part",
    "sub": "Drive iTERMiNAL from a dependency-free Python client over its local socket API, record its events, write a browser smoke test, and account for every lock that keeps the API safe",
    "part": "proj",
@@ -12321,7 +13071,7 @@
   },
   {
    "id": "itp-extract",
-   "num": 96,
+   "num": 110,
    "title": "P09: Get the Data Out of the Page",
    "sub": "Extract a catalogue from a lab bookshop on your own Mac: read robots.txt and the sitemap, select fields with CSS and XPath, prefer structured data, crawl within stated bounds, and deliver a checked table",
    "part": "proj",
@@ -12371,7 +13121,7 @@
   },
   {
    "id": "itp-triage",
-   "num": 97,
+   "num": 111,
    "title": "P10: Something Is Wrong on This Machine",
    "sub": "Work a two-part incident from start to finish: a password spray that succeeded, read from a synthetic sshd log, and a PATH hijack rebuilt safely in your own lab account; preserve, scope, contain, recover and report",
    "part": "proj",
@@ -12426,7 +13176,7 @@
   },
   {
    "id": "capstone",
-   "num": 98,
+   "num": 112,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -12518,7 +13268,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 99,
+   "num": 113,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -12596,7 +13346,7 @@
   },
   {
    "id": "next",
-   "num": 100,
+   "num": 114,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -12683,7 +13433,7 @@
   },
   {
    "id": "cheats",
-   "num": 101,
+   "num": 115,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -12791,7 +13541,7 @@
   },
   {
    "id": "cisco",
-   "num": 102,
+   "num": 116,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -13311,7 +14061,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 103,
+   "num": 117,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -13388,7 +14138,7 @@
   },
   {
    "id": "fixes",
-   "num": 104,
+   "num": 118,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",
@@ -13440,6 +14190,11 @@
   }
  ],
  "special": [
+  {
+   "id": "contents",
+   "title": "Contents",
+   "sub": "Every chapter of the book, part by part"
+  },
   {
    "id": "atlas",
    "title": "Command Atlas",

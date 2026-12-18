@@ -19,9 +19,9 @@ blocks = [
         ['List a remote host’s', 'Remote ports on an SSH host: one BatchMode ssh running `ss -tlnp` (or netstat, or lsof)', '`ssh host ss -tlnp`'],
         ['See containers and their published ports', 'Containers panel; a port chip opens `http://localhost:<port>`; Inspect opens the JSON in the Data panel', '`docker ps --format …`, `docker inspect`'],
         ['Find services that announce themselves', 'Bonjour: `_ssh._tcp`, `_sftp-ssh._tcp`, `_rfb._tcp`, `_http._tcp`', '`dns-sd -B _ssh._tcp`'],
-        ['See what an address is', 'HTTP client → Lookup: address kind (loopback, private, CGNAT, link-local, public…)', '`ipconfig getifaddr en0`'],
+        ['See what an address is', 'Web Studio → Network → Host Lookup: address kind (loopback, private, CGNAT, link-local, public…)', '`ipconfig getifaddr en0`'],
         ['Keep the inventory', 'Data panel: YAML, JSON, TOML; JSONPath; convert between them', 'any editor, `yq`'],
-        ['List Proxmox guests', 'Settings → Proxmox: token, port 8006, guests from the API with addresses from the guest agent', '`pvesh get /nodes/<n>/qemu`'],
+        ['List Proxmox guests', 'Settings → Connections; Web Studio → Network → Proxmox: token, port 8006, guests from the API with addresses from the guest agent', '`pvesh get /nodes/<n>/qemu`'],
     ]),
 
     H2('Bound to what?', 'bind'),
@@ -37,6 +37,7 @@ blocks = [
             '`docker run -p 5432:5432` and `ports: ["5432:5432"]` in Compose mean **all host addresses**, and on Linux Docker writes its own firewall rules that bypass `ufw`. Write the address every time you mean less: `-p 127.0.0.1:5432:5432`. The lab’s `compose.yaml` does it right once (`admin`) and wrong twice (`db`, `web`).'),
 
     H2('From sockets to an inventory', 'inventory'),
+    P("Web Studio → Network → Sockets gives the local view. Host Lookup classifies addresses. Use Network → Proxmox to inspect guests after configuring the connection in Settings → Connections."),
     P('''`lsof` with `-F` prints one field per line, prefixed with a letter (`p` process ID, `c` command, `u` user, `f` file descriptor, `n` name), which is easy for a program to read and awkward for people. The lab reads the lab Mac’s output and asks you to decide, row by row, where each service *should* listen.'''),
     WIDGET('itpinventory', project=PJ),
     P('''The Python dev server on `*:8000` is the classic finding: `python3 -m http.server` binds to every address unless you add `--bind 127.0.0.1`, so a folder you meant to look at in your own browser is offered to the whole network. AirPlay Receiver (`ControlCenter` on 5000) is a system service: turn it off in System Settings if you do not use it, or accept it as LAN-only. Postgres is already right: loopback on both IPv4 and IPv6.'''),

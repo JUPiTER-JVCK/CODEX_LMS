@@ -1,9 +1,3 @@
-/* ===== Learn to Code part: domain colour ===== */
-:root{--c-code:#e3a6d3}
-:root[data-theme="light"]{--c-code:#a8357f}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--c-code:#a8357f}}
-.dom-code{--dom:var(--mute)}
-
 /* ---- shared: language switch, headings, buttons ---- */
 .cxs,.cxt,.cxg{margin:1.4em 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px 12px}
 .cxs-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 10px}

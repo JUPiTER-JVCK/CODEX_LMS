@@ -66,6 +66,8 @@ class Builder {
 const LABEL: Record<string, string> = {
   term: "TERMINAL", sh: "ZSH", run: "PYTHON", python: "PYTHON", jsrun: "JAVASCRIPT", js: "JAVASCRIPT", file: "FILE", ascii: "DIAGRAM",
   text: "TEXT", webplay: "HTML · CSS · JS", devtools: "DEVTOOLS", html: "HTML", css: "CSS", xml: "XML",
+  ts: "TYPESCRIPT", tsx: "TSX", jsx: "JSX", sql: "SQL", hcl: "HCL", tf: "TERRAFORM",
+  yaml: "YAML", json: "JSON", ios: "CISCO IOS", diff: "DIFF", c: "C", out: "OUTPUT",
 };
 const RUNS = new Set(["run", "jsrun", "webplay"]);
 

@@ -12,6 +12,7 @@ Inputs (all under the project root):
   src/engine.js     page engine + widgets (recovered from the published page)
   src/ws-*.js       widgets for the chapters (one <script> each, in name order)
   data/book.json    existing chapters, vars, fixtures, missions
+  data/parts.json   canonical part order and titles
   data/new/*.json   new chapters (built by chapters/*.py); each has an "after" key naming
                     the chapter it follows
 
@@ -21,9 +22,9 @@ Outputs:
                     native Apple app (apple/)
   pub.html          the same page without doctype/html/head/body, for the artifact host
 
-Usage: python3 tools/build.py [--check-identical]
+Usage: python3 tools/build.py
 """
-import base64, json, os, re, sys, glob
+import base64, json, os, re, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -55,16 +56,9 @@ def js_json(obj):
     return json.dumps(obj, separators=(',', ':'), ensure_ascii=False).replace('<', '\\u003c')
 
 
-def engine_parts():
-    # Part order and labels come from PARTS in src/engine.js, so the app's sidebar can't drift from the page.
-    m = re.search(r"var PARTS = (\[\[.*?\]\]);", rd('src/engine.js'))
-    if not m:
-        raise SystemExit('PARTS not found in src/engine.js')
-    return json.loads(m.group(1).replace("'", '"'))
-
-
 # Same as EXTRA in src/engine.js: pages the engine generates rather than chapters.
-SPECIAL = [{'id': 'atlas', 'title': 'Command Atlas', 'sub': 'Every command in the book, searchable'},
+SPECIAL = [{'id': 'contents', 'title': 'Contents', 'sub': 'Every chapter of the book, part by part'},
+           {'id': 'atlas', 'title': 'Command Atlas', 'sub': 'Every command in the book, searchable'},
            {'id': 'practice', 'title': 'Practice Hub', 'sub': 'Exercises, checkpoints, projects and the practice terminal'},
            {'id': 'glossary', 'title': 'Glossary', 'sub': 'Every term, one line each'},
            {'id': 'values', 'title': 'My Values', 'sub': 'Fill the yellow placeholders once'}]
@@ -82,9 +76,10 @@ def item_ids(c):
     return ids
 
 
-def toc(book):
-    # Chapter numbers follow the engine: sorted by source file name, numbered from 0.
-    chs = sorted(book['chapters'], key=lambda c: c.get('file') or '')
+def toc(book, parts):
+    # Number chapters in part order, then by their ASCII file keys.
+    part_index = {part: index for index, (part, _) in enumerate(parts)}
+    chs = sorted(book['chapters'], key=lambda c: (part_index[c.get('part', 'found')], c.get('file') or ''))
     out = []
     for i, c in enumerate(chs):
         out.append({
@@ -98,26 +93,58 @@ def toc(book):
                       for b in c['blocks'] if b['t'] == 'cmd'],
             'items': item_ids(c),
         })
-    return {'version': 1, 'parts': [{'id': p, 'title': t} for p, t in engine_parts()], 'chapters': out, 'special': SPECIAL}
+    return {'version': 1, 'parts': [{'id': p, 'title': t} for p, t in parts], 'chapters': out, 'special': SPECIAL}
 
 
 def slug(s):
     return re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', str(s).lower()))
 
 
-def build(check_identical=False):
+def merge_chapters(base, generated, parts):
+    part_ids = {part for part, _ in parts}
+    chapter_ids = set()
+    for chapter in [*base, *generated]:
+        ident = chapter['id']
+        if ident in chapter_ids:
+            raise SystemExit(f'duplicate chapter id {ident}')
+        chapter_ids.add(ident)
+        part = chapter.get('part', 'found')
+        if part not in part_ids:
+            raise SystemExit(f'unknown part {part!r} for chapter {ident}')
+
+    chapters = list(base)
+    inserted = [chapter['id'] for chapter in chapters]
+    pending = list(generated)
+    for chapter in pending:
+        after = chapter.get('after')
+        if after not in chapter_ids:
+            raise SystemExit(f'missing after dependency {after!r} for chapter {chapter["id"]}')
+
+    while pending:
+        deferred = []
+        for chapter in pending:
+            after = chapter['after']
+            if after not in inserted:
+                deferred.append(chapter)
+                continue
+            index = inserted.index(after) + 1
+            chapters.insert(index, {key: value for key, value in chapter.items() if key != 'after'})
+            inserted.insert(index, chapter['id'])
+        if len(deferred) == len(pending):
+            cycle = ', '.join(f'{chapter["id"]} after {chapter["after"]}' for chapter in deferred)
+            raise SystemExit(f'cyclic after dependencies: {cycle}')
+        pending = deferred
+    return chapters
+
+
+def build():
     book = json.loads(rd('data/book.json'))
+    parts = json.loads(rd('data/parts.json'))
     new = []
     for p in sorted(glob.glob(os.path.join(ROOT, 'data/new/*.json'))):
         with open(p, encoding='utf-8') as f:
             new.append(json.load(f))
-    ids = [c['id'] for c in book['chapters']]
-    for c in new:
-        after = c.pop('after')
-        if c['id'] in ids:
-            raise SystemExit('duplicate chapter id ' + c['id'])
-        i = [x['id'] for x in book['chapters']].index(after)
-        book['chapters'].insert(i + 1, c)
+    book['chapters'] = merge_chapters(book['chapters'], new, parts)
     css = font_css() + rd('src/style.css')
     for p in sorted(glob.glob(os.path.join(ROOT, 'src/*.add.css'))):
         with open(p, encoding='utf-8') as f:
@@ -131,14 +158,13 @@ def build(check_identical=False):
             raise SystemExit(p + ' contains </script')
         extra += '<script>\n' + ws + '</script>\n'
     pub = (rd('src/head.html') + '<style>' + css + '</style>\n<noscript>This book needs JavaScript.</noscript>\n'
-           + '<script>window.__BOOK=' + js_json(book) + ';</script>\n'
+           + '<script id="book-data" type="application/json">' + js_json(book) + '</script>\n'
+           + '<script>window.__PARTS=' + js_json(parts) + ';'
+           + 'window.__BOOK=JSON.parse(document.getElementById("book-data").textContent);</script>\n'
            + '<script>' + rd('src/sim.js') + '</script>\n'
            + '<script>\n' + sb + '\n' + rd('src/engine.js') + '</script>\n'
            + extra
            + '<script>window.__boot();</script>\n\n')
-    if check_identical:
-        live = open(os.path.join(ROOT, '..', 'live', 'index.html'), encoding='utf-8').read()[349:-len('\n</body></html>')]
-        print('identical to live:', pub == live)
     with open(os.path.join(ROOT, 'pub.html'), 'w', encoding='utf-8') as f:
         f.write(pub)
     full = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -147,7 +173,7 @@ def build(check_identical=False):
     with open(os.path.join(ROOT, 'dist/index.html'), 'w', encoding='utf-8') as f:
         f.write(full)
     with open(os.path.join(ROOT, 'dist/toc.json'), 'w', encoding='utf-8') as f:
-        json.dump(toc(book), f, ensure_ascii=False, indent=1)
+        json.dump(toc(book, parts), f, ensure_ascii=False, indent=1)
         f.write('\n')
     n = len(book['chapters'])
     print('built: %d KB, %d chapters (%d new), %d command cards' % (
@@ -157,4 +183,4 @@ def build(check_identical=False):
 
 
 if __name__ == '__main__':
-    build('--check-identical' in sys.argv)
+    build()

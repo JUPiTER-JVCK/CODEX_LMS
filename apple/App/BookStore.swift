@@ -59,9 +59,12 @@ final class BookStore {
         web.webView.pageZoom = textZoom
 
         web.stateProvider = { [unowned self] in self.rawState }
-        web.onSave = { [unowned self] json in self.save(json) }
+        web.onSave = { [unowned self] json in self.savePageState(json) }
         web.onRoute = { [unowned self] id, sec, title in self.didRoute(id: id, section: sec, title: title) }
-        web.onLoaded = { [unowned self] in self.pageReady = true }
+        web.onLoaded = { [unowned self] in
+            self.web.apply(theme: self.state.theme)
+            self.pageReady = true
+        }
         web.onHistoryChange = { [unowned self] back, forward in
             self.canGoBack = back
             self.canGoForward = forward
@@ -95,8 +98,6 @@ final class BookStore {
         return "\(currentPage)/\(currentSection)"
     }
 
-    var continueRoute: String? { state.last.isEmpty ? nil : state.last }
-
     private func didRoute(id: String, section: String, title: String) {
         currentPage = id
         currentSection = section
@@ -117,6 +118,17 @@ final class BookStore {
     }
 
     // MARK: state
+
+    private func savePageState(_ json: String) {
+        guard var updated = try? JSONDecoder().decode(BookState.self, from: Data(json.utf8)) else { return }
+        // The toolbar owns appearance. An in-flight page save may still carry the previous theme.
+        if updated.theme != state.theme {
+            updated.theme = state.theme
+            save(String(decoding: updated.encoded(), as: UTF8.self))
+        } else {
+            save(json)
+        }
+    }
 
     private func save(_ json: String) {
         rawState = json
@@ -154,7 +166,7 @@ final class BookStore {
             s.theme = newValue.rawValue
             let json = String(decoding: s.encoded(), as: UTF8.self)
             save(json)
-            web.apply(stateJSON: json)
+            if pageReady { web.apply(theme: newValue.rawValue) }
         }
     }
 

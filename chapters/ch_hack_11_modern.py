@@ -4,6 +4,7 @@ from lib import *
 # configuration (an IAM policy, a container spec, an OAuth redirect list), never a live cloud account.
 
 blocks = [
+    P('See [AI Agents](#ai-agents/environment) for tool capability boundaries and permission checks.'),
     P('''Every chapter so far has been about one host, one protocol, one application. Most organisations today do not run a rack of servers you could point `nmap` at; they run identity providers, cloud consoles, container platforms and a supply chain of other people\'s code, stitched together by
     APIs and automation. The attack surface moved there with them, and so did real breaches: a leaked cloud key, an over-broad permission, a poisoned dependency and a stolen SSO session now cause more damage, more often, than a classic network exploit. This chapter is a map of that surface, built
     entirely from ideas the course has already given you, pointed at a bigger target.'''),

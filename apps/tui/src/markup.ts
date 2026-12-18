@@ -247,14 +247,15 @@ export function kindOf(lang: string, name?: string): Kind {
     case "sh": return "sh";
     case "term": return "term";
     case "run": case "python": return "py";
-    case "jsrun": case "js": return "js";
+    case "jsrun": case "js": case "ts": case "tsx": case "jsx": return "js";
+    case "json": return "json";
     case "html": case "xml": case "webplay": case "devtools": return "html";
     case "css": return "css";
     case "ascii": return "ascii";
     case "file": {
       const ext = /\.([A-Za-z0-9]+)$/.exec(name || "")?.[1]?.toLowerCase();
       if (ext === "py") return "py";
-      if (ext === "js" || ext === "mjs") return "js";
+      if (ext === "js" || ext === "mjs" || ext === "ts" || ext === "tsx" || ext === "jsx") return "js";
       if (ext === "json") return "json";
       if (ext === "html" || ext === "htm" || ext === "xml" || ext === "svg") return "html";
       if (ext === "css") return "css";

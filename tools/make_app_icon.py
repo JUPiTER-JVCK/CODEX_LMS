@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders the Mac app's icon, and the web page's, from the two SVG sources.
+"""Renders the macOS, iOS, and web icons from the two SVG sources.
 
     python3 tools/make_app_icon.py          (needs Playwright with Chromium, as the browser tests do)
 
@@ -10,9 +10,10 @@ Reads, as the sources:
 and writes:
 
   apple/AppIcon.icon/            the Mac app's icon (an Icon Composer file)
+  apple/App/Assets.xcassets/AppIcon.appiconset/  the iOS app's icon
   src/favicon.html               the page's icon, as <link> tags that tools/build.py puts in
                                  the <head> of dist/index.html (so also in CODEX_LMS.html);
-                                 run tools/build.py again after this
+                                 run tools/chapters.py and tools/build.py after this
 
 The icon is a folder (the course's files) on a graphite (dark) or silver (light)
 tile. Its tab and its text block hold the book's title and lines; the lower
@@ -52,6 +53,7 @@ import zlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "apple" / "AppIcon"
 ICON = ROOT / "apple" / "AppIcon.icon"
+IOS_ICON = ROOT / "apple" / "App" / "Assets.xcassets" / "AppIcon.appiconset"
 FAVICON = ROOT / "src" / "favicon.html"
 
 # AppIcon.icon/icon.json: one group, one layer, whose picture is the light one
@@ -181,22 +183,26 @@ def tag_srgb(path):
 
 
 def main():
+    sources = {name: (SOURCES / f"CodexIcon-{name}.svg").read_text() for name in ("light", "dark")}
+    layers = {name: fullbleed(svg) for name, svg in sources.items()}
     (ICON / "Assets").mkdir(parents=True, exist_ok=True)
     (ICON / "icon.json").write_text(json.dumps(ICON_JSON, indent=2) + "\n")
-    jobs = []
-    for name in ("light", "dark"):
-        svg = fullbleed((SOURCES / f"CodexIcon-{name}.svg").read_text())
-        jobs.append((svg, ICON / "Assets" / f"{name}.png", 1024))
+    jobs = [(svg, ICON / "Assets" / f"{name}.png", 1024) for name, svg in layers.items()]
+    IOS_ICON.mkdir(parents=True, exist_ok=True)
+    (IOS_ICON / "Contents.json").write_text(json.dumps({
+        "images": [{"filename": "AppIcon.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"}],
+        "info": {"author": "xcode", "version": 1},
+    }, indent=2) + "\n")
+    jobs.append((layers["light"], IOS_ICON / "AppIcon.png", 1024))
     render(jobs)
     for _, png, _ in jobs:
         tag_srgb(png)
 
     # The page's icon: tab pictures for each colour scheme, and the iOS one.
     scratch = pathlib.Path(tempfile.mkdtemp(prefix="app-icon-"))
-    sources = {name: (SOURCES / f"CodexIcon-{name}.svg").read_text() for name in ("light", "dark")}
     jobs = [(favicon(sources[name], px), scratch / f"{name}-{px}.png", px)
             for name in ("light", "dark") for px in (32, 64)]
-    jobs.append((fullbleed(sources["light"]), scratch / "touch-180.png", 180))
+    jobs.append((layers["light"], scratch / "touch-180.png", 180))
     render(jobs)
 
     def uri(png):

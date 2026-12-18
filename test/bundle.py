@@ -2,7 +2,7 @@
 
 usage: python3 test/bundle.py path/to/CODEX_LMS.html
 """
-import os, subprocess, sys, tempfile, hashlib
+import os, subprocess, sys, tempfile, hashlib, zipfile
 from playwright.sync_api import sync_playwright
 
 F = os.path.abspath(sys.argv[1])
@@ -33,10 +33,20 @@ with sync_playwright() as p:
 def node(*a, **k): return subprocess.run(['node', F, *a], capture_output=True, timeout=60, **k)
 r = node('--list'); check(r.returncode == 0 and b'How Computers Work' in r.stdout, 'node FILE --list')
 r = node('--help'); check(b'one file that is three things' in r.stdout, 'node FILE --help')
-d = tempfile.mkdtemp(); r = node('--extract', d)
-check(hashlib.sha256(open(os.path.join(d, 'index.html'), 'rb').read()).digest() == hashlib.sha256(open(os.path.join(ROOT, 'dist/index.html'), 'rb').read()).digest(), 'extracted page is byte-identical to dist/index.html')
-check(os.path.exists(os.path.join(d, 'py/pyodide.asm.wasm')), 'extract writes the python runtime')
-r = node('--app'); check(r.returncode == 1 and (b'only runs on macOS' in r.stderr or b'without the Mac app' in r.stderr), '--app explains itself off macOS / without an app')
+has_app = b"  app  " in node('--info').stdout
+with tempfile.TemporaryDirectory() as d:
+    r = node('--extract', d)
+    check(r.returncode == 0, 'node FILE --extract')
+    check(hashlib.sha256(open(os.path.join(d, 'index.html'), 'rb').read()).digest() == hashlib.sha256(open(os.path.join(ROOT, 'dist/index.html'), 'rb').read()).digest(), 'extracted page is byte-identical to dist/index.html')
+    check(os.path.exists(os.path.join(d, 'py/pyodide.asm.wasm')), 'extract writes the python runtime')
+    if has_app:
+        with zipfile.ZipFile(os.path.join(d, 'CODEX_LMS-mac.zip')) as app:
+            check('CODEX_LMS.app/Contents/MacOS/CODEX_LMS' in app.namelist() and app.testzip() is None,
+                  'extract writes a valid Mac app archive')
+if sys.platform != 'darwin' or not has_app:
+    r = node('--app')
+    check(r.returncode == 1 and (b'only runs on macOS' in r.stderr or b'without the Mac app' in r.stderr),
+          '--app explains itself off macOS / without an app')
 r = subprocess.run([sys.executable, os.path.join(ROOT, 'apps/tui/test/e2e_pty.py'), F], capture_output=True, text=True, timeout=300)
 check(r.returncode == 0, 'the terminal app inside the file passes the full pty test: ' + ' '.join(l for l in r.stdout.splitlines() if l.startswith('FAIL')))
 sys.exit(1 if bad else 0)

@@ -2,7 +2,7 @@ from lib import *
 from itp import *
 
 # Field Projects P02. Chapter file 43p-4-itp-02-cert.gm. Files: labs/itp/p02-pki (a private CA, deterministic keys).
-# Labs: itpkit, itpder, itpchain, itpfp (src/ws-9-itp-a.js). Facts: docs/itp-facts.md (HTTP client, Bytes panel).
+# Labs: itpkit, itpder, itpchain, itpfp (src/ws-9-itp-a.js). Facts: docs/itp-facts.md (Web Studio, Bytes panel).
 # serve.py's six cases were checked with `openssl s_client -CAfile ca.pem -verify_hostname localhost`: 0, 21, 10, 9, 62, 18.
 
 PJ = 'p02-pki'
@@ -10,14 +10,14 @@ PJ = 'p02-pki'
 blocks = [
     P('''A developer on your team says: “The staging site works in my browser but the deploy script fails with a certificate error, and a colleague gets a different error from the same server.” Certificate errors are reported in a dozen wordings, by tools that each check in a slightly different order, and the usual fix (turn the check off) is the one fix you must not make.
     This project builds a tiny private **certificate authority** with one good certificate and five broken ones, serves each on `localhost`, and teaches you to say exactly which check fails, why, and what fixes it.'''),
-    about('the HTTP client’s Connection tab (certificate details, Copy SHA-256, Export Chain, Open in #HEX)', 'Lookup → Check Certificate', 'the Bytes panel’s ASN.1 / DER tool'),
-    danger('**Teach inspection, never bypass.** Nothing in this project turns a check off: no `-k`, no `--insecure`, no “Proceed anyway”, no `verify=False`. iTERMiNAL’s HTTP client has no override at all: its trust handler always answers with the system’s default handling. When a check fails you read why; you do not make it pass.',
+    about('the Web Studio’s Connection tab (certificate details, Copy SHA-256, Export Chain, Open in #HEX)', 'Web Studio → Network → Host Lookup → Check Certificate', 'the Bytes panel’s ASN.1 / DER tool'),
+    danger('**Teach inspection, never bypass.** Nothing in this project turns a check off: no `-k`, no `--insecure`, no “Proceed anyway”, no `verify=False`. iTERMiNAL’s Web Studio has no override at all: its trust handler always answers with the system’s default handling. When a check fails you read why; you do not make it pass.',
            'The lab CA’s private keys are published in this book, so they protect nothing. **Never add `ca.pem` to your login keychain or any everyday trust store**: anyone could then impersonate any site to you. Pass it to one command at a time (`--cacert`, `-CAfile`) instead.'),
 
     kit(PJ, 'A private CA (<code>ca</code>), its issuing CA, and six server certificates in DER and PEM; two keys; and <code>serve.py</code>, which serves any case on <code>https://localhost:8443/</code>.'),
     toolbox([
-        ['Read a server’s certificate and chain', 'HTTP client → Connection tab: Subject, Issuer, Valid, Names, Key, CA, Key usage, CT, OCSP, Serial, SHA-256', '`openssl s_client -showcerts`'],
-        ['Look at a certificate the system refuses', 'Lookup → Check Certificate (port 443 by default): it shows the chain and the system’s reason, and never accepts it', '`openssl s_client`'],
+        ['Read a server’s certificate and chain', 'Web Studio → Connection tab: Subject, Issuer, Valid, Names, Key, CA, Key usage, CT, OCSP, Serial, SHA-256', '`openssl s_client -showcerts`'],
+        ['Look at a certificate the system refuses', 'Web Studio → Network → Host Lookup → Check Certificate (port 443 by default): it shows the chain and the system’s reason, and never accepts it', '`openssl s_client`'],
         ['Read the DER structure', 'Bytes → ASN.1 / DER; Open in #HEX for the bytes', '`openssl asn1parse -inform DER`'],
         ['Fingerprint', 'Copy SHA-256 (of the DER)', '`openssl x509 -noout -fingerprint -sha256`'],
         ['Save what the server sent', 'Export PEM… / Export DER…; Export Chain → PEM, One File… or PKCS #12 Trust Store…', '`openssl s_client -showcerts`, then cut'],
@@ -58,7 +58,7 @@ blocks = [
     SH('cd ~/lab/itp/p02-pki && python3 serve.py expired'),
     SH('echo | openssl s_client -connect 127.0.0.1:8443 -servername localhost -CAfile ca.pem -verify_hostname localhost 2>/dev/null | grep -E "s:|i:|Verify return"'),
     SH('curl --cacert ca.pem https://localhost:8443/'),
-    P('''In iTERMiNAL, use **Lookup**: type `localhost`, set the port to 8443 and press **Check Certificate**. It shows the chain the server sent and, because your Mac does not trust the lab CA, the system’s refusal and its reason. That is what you want: a tool that looks at a broken certificate and still refuses it. A request in Request mode to the same address fails, and there is no button to make it succeed.'''),
+    P('''In iTERMiNAL, use **Network → Host Lookup**: type `localhost`, set the port to 8443 and press **Check Certificate**. It shows the chain the server sent and, because your Mac does not trust the lab CA, the system’s refusal and its reason. That is what you want: a tool that looks at a broken certificate and still refuses it. A request in Request mode to the same address fails, and there is no button to make it succeed.'''),
     CALLOUT('mac', 'Trusting the lab CA for one command only',
             'macOS tools read the keychain; OpenSSL-based tools read a file. For this project, pass `ca.pem` to each command (`curl --cacert`, `openssl -CAfile`, Python’s `ssl.create_default_context(cafile="ca.pem")`). Do not double-click it into your keychain. If you have, open Keychain Access, find “Example Lab Root CA” and delete it.'),
 
@@ -70,7 +70,7 @@ blocks = [
             H3('3. Verify offline'),
             P('''Run `openssl verify -CAfile ca.pem -untrusted issuing-ca.pem` on each leaf, then on `leaf-localhost.pem` **without** `-untrusted`. Note each result. Use the chain lab to predict them first.'''),
             H3('4. Serve and observe'),
-            P('''For each case: start `serve.py`, run the `s_client` line and `curl --cacert ca.pem`, and look at it with Lookup → Check Certificate. Record each tool’s exact wording. Stop the server (Ctrl-C) before the next case.'''),
+            P('''For each case: start `serve.py`, run the `s_client` line and `curl --cacert ca.pem`, and look at it with Web Studio → Network → Host Lookup → Check Certificate. Record each tool’s exact wording. Stop the server (Ctrl-C) before the next case.'''),
             H3('5. Fingerprint what you saw'),
             P('''For the healthy case, copy the leaf’s SHA-256 from the Connection tab or with `openssl x509 -noout -fingerprint -sha256 -in leaf-localhost.pem`, and confirm it matches the DER file’s `shasum -a 256`.'''),
             H3('6. Report'),

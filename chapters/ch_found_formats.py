@@ -10,6 +10,7 @@ PNG_B64 = corkami.b64('mini/png.png')
 POLY = corkami.polyglot()
 
 blocks = [
+    P('Continue with [OpenCV](#opencv) for pixel processing and [AI Foundations](#ai-foundations/gguf) for GGUF metadata and weights.'),
     P('''[How Computers Work](#computers) showed that a file is a numbered row of bytes and that `xxd` lets you read them. This chapter asks the next question: **how does a program know what those bytes mean?** A JPEG, a PDF, a ZIP and an app are all just bytes. What makes each one *that kind* of file
     is a **format**, an agreement about which byte means what, and a reader that follows it. You will see the agreements up close: a picture written as a list of numbers, the same byte meaning six different characters, the "magic" bytes that announce a type, the chunks that most formats are built from, and the
     real, smallest-possible files of a dozen formats, byte by byte. Then you will break the rule that a file has one type, with a single file that is a PNG, a PDF and a ZIP at once.'''),

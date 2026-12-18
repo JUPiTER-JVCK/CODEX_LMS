@@ -35,9 +35,9 @@ XREFS = [
     # Projects part: the HTTP client workbench picks up from curl and dig
     ('http', 'The ending matters: the final', 'tip', 'A workbench for all of this',
      'When you are *finding out* what a request should be, more than repeating one, a client with headers as a table, a history and the connection details one tab away is easier than editing a command line. '
-     '[The HTTP Client Workbench](#httpclient) uses one to send and read requests, keep them in shareable `.http` collections, and check certificates and security headers, with the `curl` equivalent beside each feature.'),
+     '[Web Studio: HTTP, Site Explorer & Network](#httpclient) uses one to send and read requests, keep them in shareable `.http` collections, and check certificates and security headers, with the `curl` equivalent beside each feature.'),
     ('dns', '`nslookup`, `host` and `whois` ship with macOS and are simpler than `dig`.', 'tip', 'Names and addresses in one place',
-     'The Lookup mode in [The HTTP Client Workbench](#httpclient) asks for every record type in one go, says what *kind* of address each answer is (public, private, loopback, link-local, carrier-grade NAT), and adds a reverse name, a certificate check and, if you choose, the network and country. '
+     'The Network → Host Lookup in [Web Studio: HTTP, Site Explorer & Network](#httpclient) asks for every record type in one go, says what *kind* of address each answer is (public, private, loopback, link-local, carrier-grade NAT), and adds a reverse name, a certificate check and, if you choose, the network and country. '
      'It also spells out which lookup services learn which address, which `dig` never has to.'),
     ('welcome', 'You do not need prior experience with the shell or with Python.', 'tip', 'New to programming?',
      'If you have never written code, the **Learn to Code** part comes right after the shell chapters, once you can drive the Mac from the command line. [Meet Bit](#code-hello) starts with what a program is and takes you, in ten short chapters, to a small project, '
@@ -77,7 +77,18 @@ XREFS = [
      '[P06: What Is Listening, and Who Can Reach It?](#itp-inventory) does this for every machine you run: listeners, bind addresses, container ports published on all interfaces, and an inventory in YAML that says what *should* be true.'),
     ('xml', 'CSS selectors can find elements by name, class, attribute and position', 'tip', 'Selectors on a real page',
      '[P09: Get the Data Out of the Page](#itp-extract) uses CSS and XPath to extract a catalogue from a lab bookshop, with robots.txt, a bounded crawl and JSON-LD, and a lab that highlights what each selector matches.'),
-
+    ('thinking', '#git', 'tip', 'From local Git to review',
+     'Continue to [GitHub](#github) to propose a change, review its diff and run the same checks on each revision.'),
+    ('py-files', '#csv', 'tip', 'Validate a fuller table',
+     '[CSV](#csv) uses quoted fields, schemas, missing values and streaming sums.'),
+    ('py-modules', '#stdlib', 'tip', 'Use a relational database',
+     '[SQL](#sql) builds on the standard library’s SQLite driver and shows how to bind parameters.'),
+    ('py-net', '#monitor', 'tip', 'Analyse observations together',
+     '[Exploratory analysis](#datascience) compares distributions, groups and missing observations.'),
+    ('dom', '#render', 'tip', 'Render from state',
+     '[TypeScript](#typescript) models the data shape, [React](#react) describes the view, and [AI APIs](#ai-apis) shows how to handle streamed data.'),
+    ('next', '#tracks', 'tip', 'Data and AI learning tracks',
+     'For data and machine learning, start with [CSV](#csv), [SQL](#sql) and [Data Science](#datascience), then compare models in [Machine Learning](#ml). For AI engineering, follow [Foundations](#ai-foundations), [APIs](#ai-apis), [Agents](#ai-agents) and [Agent Systems](#ai-systems).'),
 ]
 
 
@@ -85,23 +96,33 @@ def main():
     check = '--check' in sys.argv
     book = json.load(open(PATH, encoding='utf-8'))
     ch = {c['id']: c for c in book['chapters']}
-    added = 0
+    changed = 0
     for cid, snippet, kind, title, text in XREFS:
         blocks = ch[cid]['blocks']
-        if any(b['t'] == 'callout' and b.get('title') == title and b['blocks'][0].get('text') == text for b in blocks):
+        matching = [i for i, b in enumerate(blocks) if b['t'] == 'callout' and b.get('title') == title]
+        if len(matching) > 1:
+            raise SystemExit(f'{cid}: duplicate pointer title {title!r}')
+        if matching and blocks[matching[0]]['blocks'][0].get('text') == text:
+            continue
+        if matching:
+            existing = blocks[matching[0]]
+            assert existing['kind'] == kind and len(existing['blocks']) == 1
+            existing['blocks'][0]['text'] = text
+            changed += 1
+            print(f'~ {cid:9} pointer {title}')
             continue
         before = copy.deepcopy(blocks)
-        at = locate(blocks, ('after', snippet, 0))
+        at = locate(blocks, ('end-of', snippet[1:]) if snippet.startswith('#') else ('after', snippet, 0))
         prev = blocks[at - 1]
         new = {'t': 'callout', 'kind': kind, 'title': title, 'blocks': [{'t': 'p', 'text': text, 'line': 1}], 'line': prev.get('line', 0)}
         blocks.insert(at, new)
         assert blocks[:at] + blocks[at + 1:] == before, 'content changed'
-        added += 1
+        changed += 1
         print(f'+ {cid:9} pointer after block {at - 1} ({prev["t"]})')
-    print(f'{added} pointer(s) added' if added else 'nothing to do')
+    print(f'{changed} pointer(s) updated' if changed else 'nothing to do')
     if check:
-        sys.exit(1 if added else 0)
-    if added:
+        sys.exit(1 if changed else 0)
+    if changed:
         json.dump(book, open(PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 

@@ -22,6 +22,7 @@ test("the book read from the page agrees with toc.json (the file the Mac app use
   for (const [i, t] of toc.chapters.entries()) {
     const c = book.chapters[i];
     assert.equal(c.num, t.num);
+    assert.equal(c.section, t.section);
     assert.deepEqual(c.blocks.filter((b) => b.t === "h" && b.level === 2).map((b) => b.id), t.sections.map((s: any) => s.id), c.id);
     assert.deepEqual(c.blocks.filter((b) => b.t === "cmd").map((b) => anchorOf(b)), t.cards.map((x: any) => x.id), c.id);
     assert.deepEqual(itemIds(c), t.items, c.id);
@@ -32,6 +33,23 @@ test("plain book JSON loads the same as the page", () => {
   const j = JSON.stringify({ chapters: book.chapters, vars: { vars: book.vars, groups: book.groups }, missions: [] });
   assert.equal(parseBook(j).chapters.length, book.chapters.length);
   assert.ok(book.chapters.length >= 49);
+});
+
+test("the legacy HTML payload and part list still load", () => {
+  const raw = { chapters: [{ id: "old", part: "start", blocks: [], file: "00-old.gm" }] };
+  const legacy = '<script>window.__BOOK=' + JSON.stringify(raw) + ";</script><script>var PARTS = [['start','Legacy start']];</script>";
+  const parsed = parseBook(legacy);
+  assert.equal(parsed.chapters[0].id, "old");
+  assert.deepEqual(parsed.parts, [{ id: "start", title: "Legacy start" }]);
+});
+
+test("search indexes subheadings, checkpoints and projects with working anchor IDs", () => {
+  const indexed = buildIndex(book);
+  for (const [kind, type, level] of [["section", "h", 3], ["checkpoint", "checkpoint", 0], ["project", "project", 0]] as const) {
+    const chapter = book.chapters.find((c) => c.blocks.some((b) => b.t === type && (!level || b.level === level)))!;
+    const item = chapter.blocks.find((b) => b.t === type && (!level || b.level === level))!;
+    assert.ok(indexed.some((e) => e.kind === kind && e.route === chapter.id + "#" + item.id), item.id);
+  }
 });
 
 test("search finds chapters, sections, commands and glossary terms", () => {

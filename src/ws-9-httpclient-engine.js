@@ -1,4 +1,4 @@
-/* Projects part, "The HTTP Client Workbench" chapter: the rules the labs apply (window.__hc), and small helpers shared by the lab files.
+/* Projects part, "Web Studio: HTTP, Site Explorer & Network": the rules the labs apply (window.__hc), and small helpers shared by the lab files.
    Everything here is pure: text in, answer out, nothing is sent anywhere. test/httpclientviz.py checks each function against facts worked out
    independently (a second implementation written in Python from the same Swift source, Python's ipaddress and socket modules for address facts,
    and the worked examples in RFC 9309 for robots.txt matching).
@@ -9,7 +9,7 @@
    robots      parseDeclared, parseRobots, robotsDecision                  what a site declares (the map) and what it asks of one crawler (RFC 9309)
    explorer    makeExplorer                                                a command line over what a site publishes (robots.txt, sitemaps, links in a page)
 
-   The rules are a model of the iTERMiNAL HTTP client (written at version 4.2.0, commit 7e644b7; the files they model are byte-identical at 6.2.3, commit 1b734af), from its Swift source:
+   The rules model iTERMiNAL Web Studio v7.2.7 (61a8054), from its Swift source:
    HTTPRequestExecutor, AssistantDestination.isLoopback, DownloadPolicy, HTTPTemplate, HTTPEnvironmentFile, SecurityHeaders, RobotsTxtParser, RobotsRules,
    ExplorerPolicy, SitePathTree, SiteExplorerModel and ExplorerFormat. They are not a copy of its code. */
 (function () {
@@ -20,11 +20,11 @@
   /* ---------------------------------------------------------------- addresses */
   var KIND = {
     unspecified: 'Unspecified (any address)', loopback: 'Loopback — this machine', private: 'Private network', linklocal: 'Link-local',
-    cgnat: 'Shared address space (carrier-grade NAT)', multicast: 'Multicast', public: 'Public internet',
+    cgnat: 'Shared address space (carrier-grade NAT)', multicast: 'Multicast', reserved: 'Reserved', public: 'Public internet',
     localname: 'A .local name (found by multicast DNS on your own network)', single: 'A single-label name (only a private network can answer it)',
     name: 'A name that looks public'
   };
-  var NONINTERNET = { unspecified: 1, loopback: 1, private: 1, linklocal: 1, cgnat: 1, multicast: 1, localname: 1, single: 1 };
+  var NONINTERNET = { unspecified: 1, loopback: 1, private: 1, linklocal: 1, cgnat: 1, multicast: 1, reserved: 1, localname: 1, single: 1 };
 
   function numPart(s) {            // one part of a dotted address, in decimal, 0x hex or leading-0 octal (what URL parsers accept)
     if (s === '') return NaN;
@@ -84,28 +84,36 @@
     return g && g.length === 8 ? g : null;
   }
   function kindV4(v) {
-    var a = Math.floor(v / 16777216), b = Math.floor(v / 65536) % 256;
+    var a = v >>> 24, b = (v >>> 16) & 255, c = (v >>> 8) & 255;
     if (v === 0) return 'unspecified';
     if (a === 127) return 'loopback';
     if (a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)) return 'private';
     if (a === 169 && b === 254) return 'linklocal';
     if (a === 100 && b >= 64 && b <= 127) return 'cgnat';
     if (a >= 224 && a <= 239) return 'multicast';
+    if (a === 0 || a >= 240 ||
+        (a === 192 && b === 0 && (c === 0 || c === 2)) ||
+        (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) ||
+        (a === 203 && b === 0 && c === 113)) return 'reserved';
     return 'public';
   }
   function kindV6(g) {
-    var i, zero = true;
-    for (i = 0; i < 8; i++) if (g[i] !== 0) zero = false;
-    if (zero) return 'unspecified';
-    var head0 = true;
-    for (i = 0; i < 7; i++) if (g[i] !== 0) head0 = false;
+    var head0 = g.slice(0, 7).every(function (part) { return part === 0; });
+    if (head0 && g[7] === 0) return 'unspecified';
     if (head0 && g[7] === 1) return 'loopback';
-    var mapped = true;
-    for (i = 0; i < 5; i++) if (g[i] !== 0) mapped = false;
-    if (mapped && g[5] === 0xffff) return kindV4(g[6] * 65536 + g[7]);   // ::ffff:7f00:1 is 127.0.0.1 wearing an IPv6 coat
     if ((g[0] & 0xffc0) === 0xfe80) return 'linklocal';
     if ((g[0] & 0xfe00) === 0xfc00) return 'private';
     if ((g[0] & 0xff00) === 0xff00) return 'multicast';
+    if (g.slice(0, 5).every(function (part) { return part === 0; }) && (g[5] === 0 || g[5] === 0xffff)) {
+      return kindV4(g[6] * 65536 + g[7]);
+    }
+    if (g[0] === 0x64 && g[1] === 0xff9b) {
+      if (g[2] === 1) return 'reserved';
+      if (g.slice(2, 6).every(function (part) { return part === 0; })) return kindV4(g[6] * 65536 + g[7]);
+    }
+    if (g[0] === 0x2002) return kindV4(g[1] * 65536 + g[2]);
+    if ((g[0] === 0x2001 && (g[1] === 0xdb8 || (g[1] === 2 && g[2] === 0))) ||
+        (g[0] === 0x3fff && (g[1] & 0xf000) === 0)) return 'reserved';
     return 'public';
   }
   function showV6(g) { return g.map(function (x) { return x.toString(16); }).join(':'); }

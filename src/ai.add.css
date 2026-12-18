@@ -1,0 +1,6 @@
+.v3-ai{--v3-accent:var(--c-ai);--v3-alt:var(--c-data)}
+.v3-waterfall{list-style:none;padding:0;display:grid;gap:.45rem}
+.v3-waterfall li{display:grid;gap:.2rem;font-size:13px}
+.v3-track{position:relative;display:block;height:.7rem;background:var(--line);border-radius:var(--r-sm)}
+.v3-span{position:absolute;inset:0 auto 0 var(--start);width:var(--duration);background:var(--v3-accent);border-radius:inherit}
+.v3-waterfall li:nth-child(even) .v3-span{background:var(--v3-alt)}

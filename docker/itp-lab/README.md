@@ -1,6 +1,6 @@
 # Field Projects tunnel lab (Docker)
 
-The lab for **P07 · Reach the internal box: jump hosts, tunnels and a desktop** in the Field Projects section. It has three small Alpine hosts:
+The lab for **P07 · How Do I Reach the Machine I Cannot Reach?** in the Field Projects section. It has three small Alpine hosts:
 
 - **A bastion.** It is the only host your Mac can reach, at SSH `127.0.0.1:2222`.
 - **Two internal hosts.** Only the bastion can reach them.

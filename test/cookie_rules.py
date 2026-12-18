@@ -1,7 +1,9 @@
 """Check the cookie rules engine (src/ws-9-cookies-engine.js) against a real Chromium.
 
-A small server sends the Set-Cookie headers and reports the Cookie header it receives; Chromium reaches it as *.localhost (a.localhost and b.localhost are different sites) and, for the HTTP-versus-HTTPS rules, by the
-machine's own non-loopback address, because Chrome treats localhost as a secure context and would hide the Secure rules.
+A small server sends the Set-Cookie headers and reports the Cookie header it receives. Chromium
+reaches it as *.localhost (a.localhost and b.localhost are different sites). The HTTP-versus-HTTPS
+cases use a documentation IP as the browser origin and a loopback transport to the same fixture.
+Chrome treats localhost as secure, so the non-loopback origin is needed to exercise Secure rules.
 For every case the engine's answer (stored or refused, which attributes, sent or not, visible to JavaScript or not) must match what
 the browser really did. This is what keeps the lessons honest: the labs in the Cookies chapter use the same engine.
 
@@ -16,6 +18,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ENGINE = open(os.path.join(ROOT, 'src/ws-9-cookies-engine.js'), encoding='utf-8').read()
 HTTP_PORT, HTTPS_PORT = 18081, 18082
+IP_ORIGIN = '192.0.2.25'
 problems = []
 known = []
 
@@ -69,8 +72,8 @@ def serve(tmp):
             self.request = ctx.wrap_socket(self.request, server_side=True)
             super().setup()
 
-    plain = ThreadingHTTPServer(('0.0.0.0', HTTP_PORT), H)
-    tls = ThreadingHTTPServer(('0.0.0.0', HTTPS_PORT), Secure)
+    plain = ThreadingHTTPServer(('127.0.0.1', HTTP_PORT), H)
+    tls = ThreadingHTTPServer(('127.0.0.1', HTTPS_PORT), Secure)
     for s in (plain, tls):
         s.daemon_threads = True
         threading.Thread(target=s.serve_forever, daemon=True).start()
@@ -80,18 +83,6 @@ def serve(tmp):
 def url(host, path='/', https=True, **q):
     port = HTTPS_PORT if https else HTTP_PORT
     return '%s://%s:%d%s' % ('https' if https else 'http', host, port, path)
-
-
-def my_ip():
-    import socket
-    k = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    try:
-        k.connect(('10.255.255.255', 1))
-        return k.getsockname()[0]
-    except OSError:
-        return None
-    finally:
-        k.close()
 
 
 def eng_url(host, path='/', https=True):
@@ -105,9 +96,28 @@ def main():
         exe = os.environ.get('CHROMIUM')
         args = ['--no-proxy-server', '--ignore-certificate-errors']
         b = p.chromium.launch(args=args, **({'executable_path': exe} if exe else {}))
+        transport = p.request.new_context(ignore_https_errors=True)
+
+        def forward_ip_fixture(route):
+            request = route.request
+            parsed = urlparse(request.url)
+            target = parsed._replace(netloc=f'127.0.0.1:{parsed.port}').geturl()
+            headers = request.all_headers()
+            # Use the browser's Cookie header, including when it chose to omit it.
+            headers.setdefault('cookie', '')
+            response = transport.fetch(target, method=request.method, headers=headers, max_redirects=0)
+            try:
+                if not response.ok:
+                    route.abort()
+                    raise AssertionError(f'Cookie fixture returned HTTP {response.status}: {target}')
+                route.fulfill(response=response)
+            finally:
+                response.dispose()
 
         def fresh():
             c = b.new_context(ignore_https_errors=True)
+            for https in (True, False):
+                c.route(url(IP_ORIGIN, '/**', https), forward_ip_fixture)
             return c, c.new_page()
 
         eng = fresh()[1]
@@ -127,7 +137,7 @@ def main():
             ('s3b=1; Domain=www.a.localhost', ('a.localhost', '/', True)),
             ('s4=1; Domain=co.uk', ('shop.co.uk', '/', True)),
             ('s4b=1; Domain=shop.co.uk', ('www.shop.co.uk', '/', True)),
-            ('s5=1; Secure', ('IP', '/', False)),
+            ('s5=1; Secure', (IP_ORIGIN, '/', False)),
             ('s5b=1; Secure', ('a.localhost', '/', True)),
             ('s6=1; SameSite=None', ('a.localhost', '/', True)),
             ('s6b=1; SameSite=None; Secure', ('a.localhost', '/', True)),
@@ -135,7 +145,7 @@ def main():
             ('__Host-h2=1; Secure; Path=/x', ('a.localhost', '/', True)),
             ('__Host-h3=1; Secure; Path=/; Domain=a.localhost', ('a.localhost', '/', True)),
             ('__Host-h4=1; Path=/', ('a.localhost', '/', True)),
-            ('__Host-h5=1; Secure; Path=/', ('IP', '/', False)),
+            ('__Host-h5=1; Secure; Path=/', (IP_ORIGIN, '/', False)),
             ('__Secure-s1=1', ('a.localhost', '/', True)),
             ('__Secure-s2=1; Secure', ('a.localhost', '/', True)),
             ('__secure-s3=1', ('a.localhost', '/', True)),
@@ -150,13 +160,7 @@ def main():
             ('h1=1; HttpOnly', ('a.localhost', '/', True)),
             ('x1=1; SameSite=Banana', ('a.localhost', '/', True)),
         ]
-        IP = my_ip()
         for hdr, (host, path, https) in cases:
-            if host == 'IP':
-                if not IP or IP.startswith('127.'):
-                    print('skip %s (no non-loopback address on this machine)' % hdr)
-                    continue
-                host = IP
             if host.endswith('.co.uk'):
                 # a browser cannot reach a public-suffix host from here, so only the engine's answer is checked
                 mine = engine_set(hdr, eng_url(host, path, https))
@@ -282,20 +286,23 @@ def main():
         known.append('a cross-site POST of a cookie with no SameSite attribute is sent for the first two minutes in Chrome ("Lax+POST"); the engine and the book say Lax')
 
         # HTTP versus HTTPS, on an address that is not loopback (Chrome treats localhost as secure)
-        if IP and not IP.startswith('127.'):
-            ctx3, pg3 = fresh()
-            try:
-                pg3.goto(url(IP, '/set?c=%s&c=%s' % (quote('ses=1'), quote('sec=1; Secure; SameSite=Lax')), True), timeout=8000)
-            except Exception as e:
-                print('skip: HTTPS to %s is not reachable from this machine (%s)' % (IP, str(e).split('\n')[0][:60]))
-            else:
-                jar_ip = [engine_set(h, eng_url(IP, '/', True))['cookie'] for h in ('ses=1', 'sec=1; Secure; SameSite=Lax')]
-                for https in (True, False):
-                    pg3.goto(url(IP, '/echo', https))
-                    real = real_cookie_names(pg3.inner_text('#c'))
-                    mine = sorted(eng.evaluate('([j, r]) => window.__ck.jar(j, r).map(c => c.name)', [jar_ip, {'url': eng_url(IP, '/echo', https), 'context': eng_url(IP, '/', https), 'nav': True, 'method': 'GET'}]))
-                    expect(real == mine, 'sent like Chromium: %s request to a non-loopback address -> %s' % ('https' if https else 'plain http', ','.join(real) or '(none)'))
-            ctx3.close()
+        ctx3, pg3 = fresh()
+        headers = ('ses=1', 'sec=1; Secure; SameSite=Lax')
+        query = '&'.join(f'c={quote(header)}' for header in headers)
+        pg3.goto(url(IP_ORIGIN, '/set?' + query, True), timeout=8000)
+        jar_ip = [engine_set(header, eng_url(IP_ORIGIN))['cookie'] for header in headers]
+        for https in (True, False):
+            pg3.goto(url(IP_ORIGIN, '/echo', https))
+            real = real_cookie_names(pg3.inner_text('#c'))
+            request = {
+                'url': eng_url(IP_ORIGIN, '/echo', https),
+                'context': eng_url(IP_ORIGIN, '/', https),
+                'nav': True,
+                'method': 'GET',
+            }
+            mine = sorted(eng.evaluate('([j, r]) => window.__ck.jar(j, r).map(c => c.name)', [jar_ip, request]))
+            expect(real == mine, 'sent like Chromium: %s request to a non-loopback address -> %s' % ('https' if https else 'plain http', ','.join(real) or '(none)'))
+        ctx3.close()
         known.append('on localhost and loopback addresses Chrome treats plain HTTP as secure, so it stores and sends Secure cookies there; the engine follows the rule for real hosts')
 
         # what JavaScript sees
@@ -317,6 +324,7 @@ def main():
         expect(order == mine == 'o3=3; o2=2; o1=1', 'the Cookie header lists the longest Path first: ' + order)
 
         b.close()
+        transport.dispose()
     print('\nknown differences kept out of the comparison:')
     for k in known:
         print('  -', k)

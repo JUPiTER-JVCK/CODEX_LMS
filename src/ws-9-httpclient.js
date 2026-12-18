@@ -1,4 +1,4 @@
-/* Projects part, "The HTTP Client Workbench" chapter: the five labs.
+/* Projects part, "Web Studio" chapter: the five labs.
    hcpolicy   would the client send to that address, and may a fetched page point it there?
    hcresolve  fill in the {{variables}} of a .http request: where each value comes from, and when the request is stopped
    hcheaders  read a response's security headers and cookies as notes, not a grade
@@ -263,15 +263,17 @@
   };
   function whoLab() {
     var r = wrap('Who learns what?', 'Looking up what an address is can mean telling someone which address you were curious about. Pick a provider and a kind of address, and see who is told.');
-    var st = { p: 'off', a: 'public', typed: true }, ctl = h('div', { class: 'hc-ctl' }), out = h('div', { class: 'hc-out', 'aria-live': 'polite' });
+    var examples = [['8.8.8.8', 'A public address (8.8.8.8)'], ['192.168.1.20', 'A private one (192.168.1.20)'],
+      ['192.0.2.1', 'Documentation (192.0.2.1)'], ['[::ffff:127.0.0.1]', 'Mapped loopback (::ffff:127.0.0.1)']];
+    var st = { p: 'off', a: examples[0][0], typed: true }, ctl = h('div', { class: 'hc-ctl' }), out = h('div', { class: 'hc-out', 'aria-live': 'polite' });
     r.appendChild(ctl); r.appendChild(out);
     function draw() {
-      var w = WHO[st.p], priv = st.a === 'private', sends = w.leaves && !priv;
-      ctl.innerHTML = '<div class="hc-row"><span class="hc-lab">Provider</span>' + chips(WHO_PROV, st.p, 'data-p') + '</div><div class="hc-row"><span class="hc-lab">Address</span>' + chips([['public', 'A public address (8.8.8.8)'], ['private', 'A private one (192.168.1.20)']], st.a, 'data-a') + '</div>' +
+      var w = WHO[st.p], H = HC(), kind = H.hostInfo(st.a).kind, priv = H.NONINTERNET[kind], sends = w.leaves && !priv;
+      ctl.innerHTML = '<div class="hc-row"><span class="hc-lab">Provider</span>' + chips(WHO_PROV, st.p, 'data-p') + '</div><div class="hc-row"><span class="hc-lab">Address</span>' + chips(examples, st.a, 'data-a') + '</div>' +
         '<label class="hc-chk"><input type="checkbox" data-typed' + (st.typed ? ' checked' : '') + '><span>You typed a <b>name</b> (<code>shop.example</code>) and the address came from resolving it</span></label>';
       var rows = [
         ['Your Mac’s resolver (system DNS)', (st.typed ? 'The name <code>shop.example</code>, and the questions about its records and the reverse name.' : 'The reverse-name question for the address.') + (st.p === 'cymru' && sends ? ' <b>And the address</b>, inside the Team Cymru question.' : ''), true],
-        ['The provider', priv ? 'Nothing. A private, local or reserved address is never sent anywhere: there is no network or country to look up.' : w.provider, sends],
+        ['The provider', priv ? esc(H.KIND[kind]) + '. This address is never sent anywhere for public-IP intelligence.' : w.provider, sends],
         ['The name you typed', 'Never sent to a provider: only the address is.', false]
       ];
       out.innerHTML = '<table class="hc-t"><thead><tr><th>Who</th><th>What they learn</th></tr></thead><tbody>' + rows.map(function (x) { return '<tr><th>' + esc(x[0]) + '</th><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>' +

@@ -144,7 +144,7 @@
   var FEAT = [
     ['#HEX: Structure, Map, Files, Find', [1, 3, 4]], ['#HEX: edit, then save with a .bak', [1]], ['Bytes: Universal Converter, Base64/32/58/85, XOR', [5]], ['Bytes: ASN.1 / DER', [2]],
     ['Bytes: URL Anatomy, Punycode', [5]], ['Bytes: JWT Decoder', [5, 8]], ['Bytes: Hashes & Checksums', [1, 2, 3]], ['Bytes: Symbol Demangler', [4]],
-    ['HTTP client: Connection tab, Export Chain', [2]], ['HTTP client: Lookup, Check Certificate', [2, 6]], ['HTTP client: Extract, Crawl…', [9]], ['Data panel (JSON, YAML, JSONPath)', [6, 8, 9]],
+    ['Web Studio: Connection tab, Export Chain', [2]], ['Web Studio: Network → Host Lookup → Check Certificate', [2, 6]], ['Web Studio: Extract, Site Explorer → Crawl', [9]], ['Data panel (JSON, YAML, JSONPath)', [6, 8, 9]],
     ['Containers panel', [6, 7]], ['Remote ports', [6]], ['SSH: jump hosts, forwards, agent forwarding', [7]], ['Background tunnels', [7]], ['VNC viewer, Bonjour', [7]],
     ['Local API and iterminalctl', [8]], ['Automations', [8, 10]], ['Environment: PATH and which', [10]], ['Analyze Log… (AI), the secret redactor', [10]]
   ];
