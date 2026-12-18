@@ -7,6 +7,7 @@ from lib import *
 # logic run on data given in the exercise, never a live exploit against a server.
 
 blocks = [
+    P('See [SQL](#sql/transactions) for parameter binding, constraints and transaction boundaries.'),
     P('''[Active Reconnaissance](#hack-enum) found the web services and the paths worth a closer look. This chapter is about what happens once you look: the handful of mistakes, repeated across almost every framework and every decade, that turn an ordinary request into
     unauthorised access. Web and API weaknesses are where most real breaches happen today, not because they are exotic, but because a web application has more places to make a small trust mistake than almost anything else you will test.'''),
     WIDGET('hkhero', ch='web'),

@@ -1,6 +1,7 @@
 from lib import *
 
 blocks = [
+    P('See [TypeScript](#typescript) for API types, [React](#react) for controlled views and [AI APIs](#ai-apis) for model event streams.'),
     P('''An **API** (application programming interface) is a promise: send a request shaped like *this* and you get a response shaped
     like *that*. The weather on your phone, the status page of your router and the price feed of a trading app are all programs talking
     to other programs through web APIs. In this chapter you will call APIs from curl, JavaScript and Python, read every part of a
