@@ -47,3 +47,18 @@ The [CI workflow](../../.github/workflows/ci.yml) is the source for exact comman
 | `bundle` | The browser and Node behavior of the single-file release, including embedded Python, archive extraction, and terminal interaction. |
 
 For local browser checks, install the Playwright version pinned in the workflow, install Chromium with `python3 -m playwright install chromium`, and serve `dist/` on port 8765. For local native builds, see the [Apple app guide](Apple-App-macOS-and-iOS.md).
+
+Run `python3 tools/audit_phase9.py` after rebuilding to check the README counts, Welcome map, chapter and lab indexes, AI concept coverage, documentation links, and iTERMiNAL version references.
+
+## Preview the GitHub Wiki sync
+
+Use a separate checkout of the repository's Wiki after the first Wiki page exists. Run these commands from the repository root.
+
+```sh
+tools/sync_wiki.sh /path/to/CODEX_LMS.wiki
+tools/sync_wiki.sh --apply /path/to/CODEX_LMS.wiki
+git -C /path/to/CODEX_LMS.wiki diff
+git -C /path/to/CODEX_LMS.wiki status --short
+```
+
+The script copies the managed pages, converts links between them to page routes, and links to repository files at the current checkout's commit. Use a commit available on GitHub before publishing the Wiki. Review and commit the resulting Wiki changes in its own checkout before publishing.

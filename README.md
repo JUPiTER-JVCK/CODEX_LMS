@@ -6,7 +6,7 @@ CODEX_LMS is an offline, hands-on course in computing, from the shell and your f
 
 [Download from GitHub Releases](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
-[Wiki Home](docs/wiki/Home.md) · [Getting Started](docs/wiki/Getting-Started-and-Downloads.md) · [Curriculum Map](docs/wiki/Curriculum-and-Book-Map.md) · [Terminal App](docs/wiki/Terminal-App-and-Single-File-Bundle.md) · [Apple App](docs/wiki/Apple-App-macOS-and-iOS.md) · [Build & Testing](docs/wiki/Architecture-Build-and-Testing.md)
+[Wiki Home](docs/wiki/Home.md) · [Getting Started](docs/wiki/Getting-Started-and-Downloads.md) · [Curriculum Map](docs/wiki/Curriculum-and-Book-Map.md) · [Interactive Labs](docs/wiki/Learn-to-Code-and-Interactive-Labs.md) · [Field Projects](docs/wiki/Field-Projects-and-iTERMiNAL.md) · [Data, ML & AI](docs/wiki/AI-Engineering-and-Agents.md) · [Terminal App](docs/wiki/Terminal-App-and-Single-File-Bundle.md) · [Apple App](docs/wiki/Apple-App-macOS-and-iOS.md) · [Build & Testing](docs/wiki/Architecture-Build-and-Testing.md)
 
 | Light mode | Dark mode |
 | --- | --- |
