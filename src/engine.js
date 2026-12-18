@@ -28,6 +28,7 @@
   });
   function loaded(x) { if (x && typeof x === 'object') { S.vals = x.vals || {}; S.done = x.done || {}; S.theme = x.theme || ''; S.last = x.last || ''; } }
   window.__applyState = function (x) { loaded(x); applyTheme(); refreshChips(); updateProgress(); };
+  if (window.__app) window.__setReaderTheme = function (theme) { S.theme = theme; applyTheme(); };
   loaded(Store.load && Store.load());
   var chapterVars = {};
   CH.forEach(function (c) { c.blocks.forEach(function (b) { if (b.t === 'var') chapterVars[b.key] = b; }); });

@@ -10,8 +10,8 @@ import UIKit
 ///
 /// Page to app: the engine (src/engine.js) saves through `window.__store`, which the injected
 /// script below routes to the "codex" message handler, and posts `{type: "route"}` whenever the
-/// page changes. App to page: navigation sets `location.hash`; state changes call
-/// `window.__applyState`.
+/// page changes. App to page: navigation sets `location.hash` and appearance calls
+/// `window.__setReaderTheme`.
 @MainActor
 final class WebController: NSObject {
     let webView: WKWebView
@@ -25,6 +25,7 @@ final class WebController: NSObject {
 
     private var started = false
     private var observations: [NSKeyValueObservation] = []
+    private var downloadDestinations: [WKDownload: URL] = [:]
 
     override init() {
         let config = WKWebViewConfiguration()
@@ -48,16 +49,16 @@ final class WebController: NSObject {
         #endif
         // Back/forward enablement follows the page's history, including in-page (#hash) moves.
         // KVO for WKWebView arrives on the main thread.
-        let update: (WKWebView, NSKeyValueObservedChange<Bool>) -> Void = { [weak self] view, _ in
+        let update: @Sendable (WKWebView, NSKeyValueObservedChange<Bool>) -> Void = { [weak self] view, _ in
             MainActor.assumeIsolated { self?.onHistoryChange(view.canGoBack, view.canGoForward) }
         }
         observations = [
             webView.observe(\.canGoBack, options: [.new], changeHandler: update),
             webView.observe(\.canGoForward, options: [.new], changeHandler: update),
         ]
-        if #available(macOS 13.3, iOS 16.4, *) {
-            webView.isInspectable = true
-        }
+        #if DEBUG
+        webView.isInspectable = true
+        #endif
     }
 
     /// Loads the book once, at `#route`.
@@ -87,12 +88,9 @@ final class WebController: NSObject {
         webView.reload()
     }
 
-    /// Pushes new state into the running page (used for theme changes made in the app).
-    func apply(stateJSON: String) {
-        evaluate("""
-        (function(s){ if (!s.theme) document.documentElement.removeAttribute('data-theme');
-          if (window.__applyState) window.__applyState(s); })(JSON.parse(\(Self.jsString(stateJSON))));
-        """)
+    /// Appearance changes leave the page's pending progress and placeholder edits in place.
+    func apply(theme: String) {
+        evaluate("window.__setReaderTheme?.(\(Self.jsString(theme)));")
     }
 
     private func evaluate(_ js: String) {
@@ -106,10 +104,16 @@ final class WebController: NSObject {
         ucc.removeAllUserScripts()
         let source = """
         window.__app = 1;
-        window.__store = {
-          load: function () { try { return JSON.parse(\(Self.jsString(stateProvider()))); } catch (e) { return null; } },
-          save: function (s) { try { window.webkit.messageHandlers.codex.postMessage({ type: 'save', state: JSON.stringify(s) }); } catch (e) { } }
-        };
+        (function () {
+          var initial;
+          try { initial = JSON.parse(\(Self.jsString(stateProvider()))); } catch (e) { }
+          window.__store = {
+            load: function () { return initial; },
+            save: function (s) {
+              try { window.webkit.messageHandlers.codex.postMessage({ type: 'save', state: JSON.stringify({ ...initial, ...s }) }); } catch (e) { }
+            }
+          };
+        })();
         """
         ucc.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
     }
@@ -145,6 +149,7 @@ final class WebController: NSObject {
 
 extension WebController: WKNavigationDelegate, WKUIDelegate {
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
+        if action.shouldPerformDownload { return .download }
         guard let url = action.request.url, let scheme = url.scheme?.lowercased() else { return .allow }
         let mainFrame = action.targetFrame?.isMainFrame ?? true
         // Web links leave the app and open in the browser; the book itself and the playground
@@ -154,6 +159,10 @@ extension WebController: WKNavigationDelegate, WKUIDelegate {
             return .cancel
         }
         return .allow
+    }
+
+    func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+        download.delegate = self
     }
 
     // target="_blank" and window.open: open web links in the browser instead of a new view.
@@ -181,6 +190,73 @@ extension WebController: WKNavigationDelegate, WKUIDelegate {
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         reload()
+    }
+}
+
+extension WebController: WKDownloadDelegate {
+    func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String) async -> URL? {
+        let files = FileManager.default
+        let basename = (suggestedFilename as NSString).lastPathComponent
+        let filename = ["", ".", "..", "/"].contains(basename) ? "Download" : basename
+        do {
+            #if os(macOS)
+            // Receive into an empty destination first. The save panel can then replace an existing file safely.
+            let directory = files.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+            try files.createDirectory(at: directory, withIntermediateDirectories: false)
+            let destination = directory.appendingPathComponent(filename)
+            #else
+            let documents = try files.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+            let directory = documents.appendingPathComponent("Downloads", isDirectory: true)
+            try files.createDirectory(at: directory, withIntermediateDirectories: true)
+            let name = filename as NSString
+            let suffix = name.pathExtension.isEmpty ? "" : "." + name.pathExtension
+            var destination = directory.appendingPathComponent(filename)
+            var number = 2
+            while files.fileExists(atPath: destination.path) || downloadDestinations.values.contains(destination) {
+                destination = directory.appendingPathComponent("\(name.deletingPathExtension) \(number)\(suffix)")
+                number += 1
+            }
+            #endif
+            downloadDestinations[download] = destination
+            return destination
+        } catch {
+            NSLog("CODEX_LMS: could not prepare download: %@", String(describing: error))
+            return nil
+        }
+    }
+
+    func downloadDidFinish(_ download: WKDownload) {
+        guard let source = downloadDestinations.removeValue(forKey: download) else { return }
+        #if os(macOS)
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = source.lastPathComponent
+        panel.directoryURL = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
+        panel.begin { result in
+            let files = FileManager.default
+            defer { try? files.removeItem(at: source.deletingLastPathComponent()) }
+            guard result == .OK, let destination = panel.url else { return }
+            do {
+                if files.fileExists(atPath: destination.path) {
+                    try Data(contentsOf: source, options: .mappedIfSafe).write(to: destination, options: .atomic)
+                } else {
+                    try files.moveItem(at: source, to: destination)
+                }
+            } catch {
+                NSAlert(error: error).runModal()
+            }
+        }
+        #endif
+    }
+
+    func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+        if let destination = downloadDestinations.removeValue(forKey: download) {
+            #if os(macOS)
+            try? FileManager.default.removeItem(at: destination.deletingLastPathComponent())
+            #else
+            try? FileManager.default.removeItem(at: destination)
+            #endif
+        }
+        NSLog("CODEX_LMS: download failed: %@", String(describing: error))
     }
 }
 
