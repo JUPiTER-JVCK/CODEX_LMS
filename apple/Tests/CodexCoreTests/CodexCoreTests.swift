@@ -15,7 +15,8 @@ final class CodexCoreTests: XCTestCase {
     func testTOCDecodes() throws {
         let toc = try loadTOC()
         XCTAssertEqual(toc.parts.first?.id, "start")
-        XCTAssertGreaterThanOrEqual(toc.chapters.count, 40)
+        XCTAssertEqual(toc.parts.count, 14)
+        XCTAssertEqual(toc.chapters.count, 119)
         XCTAssertEqual(Set(toc.chapters.map(\.id)).count, toc.chapters.count, "chapter ids are unique")
         XCTAssertEqual(toc.chapters.first?.id, "welcome")
         XCTAssertEqual(toc.chapters.map(\.num), Array(0..<toc.chapters.count))
@@ -23,6 +24,9 @@ final class CodexCoreTests: XCTestCase {
             XCTAssertNotNil(toc.parts.first { $0.id == c.part }, "chapter \(c.id) has a known part")
         }
         XCTAssertNotNil(toc.specialPage(id: "atlas"))
+        XCTAssertEqual(toc.chapter(id: "wifi")?.section, "Wireless")
+        XCTAssertEqual(toc.chapter(id: "itp-intro")?.section, "Field Projects (iTERMiNAL)")
+        XCTAssertNil(try XCTUnwrap(toc.chapter(id: "welcome")).section)
         XCTAssertGreaterThan(toc.chapters.reduce(0) { $0 + $1.items.count }, 0)
     }
 
@@ -59,13 +63,36 @@ final class CodexCoreTests: XCTestCase {
         XCTAssertTrue(text.contains(#""b":false"#), text)
     }
 
+    func testSearchFindsContentsAndLastChapter() throws {
+        let toc = try loadTOC()
+        let search = BookSearch(toc: toc)
+        let contents = search.search("Contents").first
+        XCTAssertEqual(contents?.kind, .page)
+        XCTAssertEqual(contents?.route, "contents")
+        let last = try XCTUnwrap(toc.chapters.last)
+        XCTAssertEqual(last.numberLabel, "118")
+        XCTAssertTrue(search.search(last.plainTitle).contains { $0.kind == .chapter && $0.route == last.id })
+    }
+
+    func testStateKeepsUnknownFieldsWhenThemeChanges() throws {
+        let json = #"{"vals":{"host":"my.example"},"theme":"dark","future":{"tabs":["wifi",2,true,null]},"nullable":null,"0":"numeric key"}"#
+        var state = BookState.decode(Data(json.utf8))
+        state.theme = "light"
+        let fields = try JSONDecoder().decode([String: JSONValue].self, from: state.encoded())
+        XCTAssertEqual(fields["future"], .object(["tabs": .array([.string("wifi"), .number(2), .bool(true), .null])]))
+        XCTAssertEqual(fields["nullable"], JSONValue.null)
+        XCTAssertEqual(fields["0"], .string("numeric key"))
+        XCTAssertEqual(fields["theme"], .string("light"))
+        XCTAssertEqual(fields["vals"], .object(["host": .string("my.example")]))
+    }
+
     func testBadStateGivesFreshState() {
         XCTAssertEqual(BookState.decode(Data("not json".utf8)), BookState())
         XCTAssertEqual(BookState.decode(Data("{}".utf8)), BookState())
     }
 
     func testProgress() {
-        let c = Chapter(id: "x", num: 1, title: "X", sub: "", part: "found", time: 5, level: "", sections: [], cards: [], items: ["e1", "e2", "p#0"])
+        let c = Chapter(id: "x", num: 1, title: "X", sub: "", part: "found", section: nil, time: 5, level: "", sections: [], cards: [], items: ["e1", "e2", "p#0"])
         var s = BookState()
         XCTAssertEqual(s.progress(for: c), ItemProgress(done: 0, total: 3))
         s.done["e1"] = .number(1)

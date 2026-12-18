@@ -94,7 +94,14 @@ private struct Sidebar: View {
             let pages = part.id == "ref" ? store.toc.special : []
             if !chapters.isEmpty || !pages.isEmpty {
                 SwiftUI.Section(part.title) {
-                    ForEach(chapters) { c in
+                    ForEach(Array(chapters.enumerated()), id: \.element.id) { index, c in
+                        if let section = c.section, index == 0 || chapters[index - 1].section != section {
+                            Text(section)
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                                .accessibilityAddTraits(.isHeader)
+                                .selectionDisabled()
+                        }
                         ChapterRow(chapter: c, progress: store.progress(for: c)).tag(c.id)
                         // The open chapter shows its sections underneath it.
                         if c.id == store.currentPage {
@@ -171,7 +178,7 @@ private struct ChapterRow: View {
 
 /// Chapter rows put the number in a fixed column; section rows indent to the title after it.
 private enum RowMetrics {
-    static let number: CGFloat = 22
+    static let number: CGFloat = 28
     static let gap: CGFloat = 10
 }
 

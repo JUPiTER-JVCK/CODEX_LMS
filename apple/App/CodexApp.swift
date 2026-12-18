@@ -36,6 +36,7 @@ struct CodexApp: App {
                     .disabled(!store.canGoForward)
                 Divider()
                 Button("Welcome") { store.open("welcome") }
+                Button("Contents") { store.open("contents") }
                 Button("Command Atlas") { store.open("atlas") }
                     .keyboardShortcut("1", modifiers: [.command, .shift])
                 Button("Practice Hub") { store.open("practice") }
