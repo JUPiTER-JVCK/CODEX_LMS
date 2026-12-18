@@ -28,9 +28,12 @@ type Overlay =
   | { kind: "help"; top: number }
   | { kind: "prompt"; f: TextField; label: string; desc: string; hint: string; submit: (text: string) => void };
 
-interface SbRow { kind: "head" | "part" | "chapter" | "section" | "special"; id: string; anchor?: string; text: string; num?: number }
+interface SbRow { kind: "head" | "part" | "group" | "chapter" | "section" | "special"; id: string; anchor?: string; text: string; num?: number }
 
-const KIND_BADGE: Record<string, [string, string]> = { chapter: ["CH", "accent"], section: [" §", "mute"], cmd: [" $", "shCmd"], term: ["Aa", "an5"], exercise: [" ✎", "warn"] };
+const KIND_BADGE: Record<Entry["kind"], [string, string]> = {
+  chapter: ["CH", "accent"], section: [" §", "mute"], cmd: [" $", "shCmd"], term: ["Aa", "an5"],
+  exercise: [" ✎", "warn"], checkpoint: ["CQ", "ok"], project: ["PJ", "warn"],
+};
 
 export class App {
   readonly hits = new HitMap();
@@ -225,7 +228,10 @@ export class App {
       if (!chs.length) continue;
       rows.push({ kind: "part", id: part.id, text: part.title });
       if (this.collapsed.has(part.id)) continue;
+      let group: string | undefined;
       for (const c of chs) {
+        if (c.section && c.section !== group) rows.push({ kind: "group", id: c.id, text: c.section });
+        group = c.section;
         rows.push({ kind: "chapter", id: c.id, text: c.title, num: c.num });
         if (c.id === this.chapterId) for (const s of this.chapter.blocks) if (s.t === "h" && s.level === 2) rows.push({ kind: "section", id: c.id, anchor: s.id, text: s.text });
       }
@@ -719,20 +725,22 @@ export class App {
         p.text(1 + (cursor ? 1 : 0), y, `${open ? "▾" : "▸"} ${ellipsize(row.text.toUpperCase(), avail - 2)}`, { ...base, fg: cursor ? "fg" : "dim", b: true });
       } else if (row.kind === "head") {
         p.text(1, y, "─ " + row.text.toUpperCase() + " ", { ...base, fg: "dim", b: true });
+      } else if (row.kind === "group") {
+        p.text(3, y, ellipsize(row.text, avail - 2), { ...base, fg: "mute", b: true });
       } else if (row.kind === "chapter") {
         const c = this.book.byId.get(row.id)!;
         const [d, t] = this.progress(c);
         const g = !t ? "·" : d === t ? "●" : d ? "◐" : "○";
         p.text(2, y, g, { ...base, fg: d === t && t ? "ok" : d ? "warn" : "dim" });
         p.text(4, y, String(row.num).padStart(2, "0"), { ...base, fg: "dim" });
-        p.text(7, y, ellipsize(row.text, avail - 5), { ...base, fg: isCur ? "accent" : "fg", b: isCur || cursor });
+        p.text(8, y, ellipsize(row.text, avail - 6), { ...base, fg: isCur ? "accent" : "fg", b: isCur || cursor });
       } else if (row.kind === "special") {
         p.text(3, y, ellipsize(row.text, avail - 2), { ...base, fg: isCur ? "accent" : "fg", b: isCur || cursor });
       } else {
         const on = row.anchor === curSection;
         p.text(7, y, (on ? "▸ " : "· ") + ellipsize(row.text, avail - 9), { ...base, fg: on || cursor ? "accent" : "mute", b: cursor });
       }
-      this.region(p, rr, "sb:" + idx, () => { this.sbCur = idx; this.openRow(row); }, {}, cursor || isCur ? false : "hover");
+      if (row.kind !== "group") this.region(p, rr, "sb:" + idx, () => { this.sbCur = idx; this.openRow(row); }, {}, cursor || isCur ? false : "hover");
     }
     if (rows.length > h) { // a track, with a thumb the size of the visible share
       const th = Math.max(1, Math.round((h * h) / rows.length)), top = Math.round((this.sbTop / Math.max(1, rows.length - h)) * (h - th));

@@ -40,10 +40,25 @@ class Term:
             r, _, _ = select.select([self.fd], [], [], 0.05)
             if r:
                 try: d = os.read(self.fd, 65536)
-                except OSError: return
-                if not d: return
+                except OSError: return False
+                if not d: return False
                 self.raw += d
                 self.stream.feed(d)
+        return True
+
+    def wait_for_exit(self, timeout=3):
+        deadline = time.monotonic() + timeout
+        while self.p.poll() is None:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            if not self.pump(min(0.1, remaining)):
+                # A PTY can return EOF before the child is reaped.
+                try:
+                    return self.p.wait(timeout=max(0, deadline - time.monotonic()))
+                except subprocess.TimeoutExpired:
+                    break
+        return self.p.poll()
 
     def text(self):
         return '\n'.join(self.screen.display)
@@ -120,10 +135,8 @@ def main():
         check(t.screen.display[0].lstrip().startswith('☰') or 'CODEX_LMS' in t.screen.display[0], 'still drawing after the terminal was resized')
 
         t.send('q', 0.8)
-        for _ in range(30):
-            if t.p.poll() is not None: break
-            t.pump(0.1)
-        check(t.p.poll() == 0, 'q quits with exit code 0 (got %r)' % t.p.poll())
+        result = t.wait_for_exit()
+        check(result == 0, 'q quits with exit code 0 (got %r)' % result)
         raw = t.raw.decode('utf8', 'replace')
         check('\x1b[?1049l' in raw and '\x1b[?25h' in raw and '\x1b[?1000l' in raw, 'the terminal is put back: main screen, cursor, mouse off')
         check('\x1b[22;0t' in raw and raw.rindex('\x1b[23;0t') > raw.rindex('\x1b[?1049l'), 'the window title is saved on the way in and restored on the way out')
@@ -168,12 +181,10 @@ def main():
     try:
         t.wait('CONTENTS')
         os.killpg(t.p.pid, signal.SIGTERM)
-        for _ in range(30):
-            if t.p.poll() is not None: break
-            t.pump(0.1)
+        result = t.wait_for_exit()
         t.pump(0.3)
         raw = t.raw.decode('utf8', 'replace')
-        check(t.p.poll() is not None, 'SIGTERM ends it')
+        check(result is not None, 'SIGTERM ends it')
         check('\x1b[?1049l' in raw and '\x1b[?25h' in raw, 'SIGTERM still restores the terminal')
     finally:
         t.close()

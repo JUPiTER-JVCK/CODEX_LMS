@@ -16,6 +16,7 @@ usage: codex-lms [options]
 
   --book FILE        the built page to read the book from (default: dist/index.html or the file this runs from)
   --theme NAME       dark | light | system
+  --state FILE       read and save progress in this file
   --no-mouse         do not turn on mouse reporting
   --no-splash        skip the animated title
   --list             print the chapters and exit
@@ -94,7 +95,7 @@ export async function main(argv: string[]): Promise<number> {
   let book: Book;
   try { book = parseBook(readBookSource(args)); } catch (e) { process.stderr.write(`codex-lms: ${(e as Error).message}\n`); return 1; }
   if (args.list) {
-    for (const c of book.chapters) process.stdout.write(`${String(c.num).padStart(2)}  ${c.id.padEnd(14)} ${c.title}\n`);
+    for (const c of book.chapters) process.stdout.write(`${String(c.num).padStart(3, "0")}  ${c.id.padEnd(20)} ${c.title}\n`);
     return 0;
   }
   if (args.dump) {

@@ -158,8 +158,9 @@ def build():
             raise SystemExit(p + ' contains </script')
         extra += '<script>\n' + ws + '</script>\n'
     pub = (rd('src/head.html') + '<style>' + css + '</style>\n<noscript>This book needs JavaScript.</noscript>\n'
-           + '<script>window.__PARTS=' + js_json(parts) + ';</script>\n'
-           + '<script>window.__BOOK=' + js_json(book) + ';</script>\n'
+           + '<script id="book-data" type="application/json">' + js_json(book) + '</script>\n'
+           + '<script>window.__PARTS=' + js_json(parts) + ';'
+           + 'window.__BOOK=JSON.parse(document.getElementById("book-data").textContent);</script>\n'
            + '<script>' + rd('src/sim.js') + '</script>\n'
            + '<script>\n' + sb + '\n' + rd('src/engine.js') + '</script>\n'
            + extra

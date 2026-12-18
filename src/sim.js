@@ -1,5 +1,5 @@
 
-/* Simulated macOS-flavoured zsh over a virtual lab filesystem. Pure JS, no DOM: runs in the page and under Node (tools/simload.js). */
+/* Simulated macOS-flavoured zsh over a virtual lab filesystem. Pure JS, no DOM: runs in the page and under Node. */
 var SIM = (function () {
   'use strict';
   var HOME = '/Users/learner', NOW = new Date(2026, 9, 8, 9, 41, 0);
@@ -106,7 +106,7 @@ var SIM = (function () {
       if (c === '#' && (i === 0 || /\s/.test(s[i - 1]))) { while (i < n && s[i] !== '\n') i++; continue; }
       var op = null;
       for (var k = 0; k < OPS.length; k++) if (s.substr(i, OPS[k].length) === OPS[k]) { op = OPS[k]; break; }
-      if (op && !(op === '<(' && false)) {
+      if (op) {
         if (op === '<(' || op === '(') {
           if (op === '<(') { var e = findClose(s, i + 2, '(', ')'); if (e < 0) throw new Error('unmatched ('); toks.push({ w: [{ q: 'p', s: s.slice(i + 2, e) }] }); i = e + 1; continue; }
         }

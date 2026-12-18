@@ -4,7 +4,7 @@ export interface Block { t: string; [k: string]: any }
 export interface Term { term: string; def: string }
 export interface Chapter {
   id: string; title: string; sub: string; part: string; num: number; time: number; level: string;
-  goals: string[]; blocks: Block[]; terms: Term[]; file: string;
+  goals: string[]; blocks: Block[]; terms: Term[]; file: string; section?: string;
 }
 export interface VarDef { g?: string; label: string; default: string; desc?: string }
 export interface Book {
@@ -18,7 +18,8 @@ export interface Book {
 
 const DEFAULT_PARTS: [string, string][] = [
   ["start", "Start here"], ["found", "Foundations"], ["zsh", "The shell (zsh)"], ["code", "Learn to Code"], ["net", "Networking"], ["py", "Python"],
-  ["web", "Web development"], ["srv", "Servers & Cloud"], ["sec", "Security"], ["hack", "Ethical Hacking"], ["proj", "Projects"], ["ref", "Reference"],
+  ["data", "Data, SQL & Machine Learning"], ["web", "Web development"], ["srv", "Servers & Cloud"], ["ai", "AI Engineering & Agents"],
+  ["sec", "Security"], ["hack", "Ethical Hacking"], ["proj", "Projects"], ["ref", "Reference"],
 ];
 
 export const slug = (s: string) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -44,22 +45,30 @@ export function itemIds(c: Chapter): string[] {
   return ids;
 }
 
-/** Pull window.__BOOK (and the part list) out of the built page, or accept plain book JSON. */
+/** Read the built page or a legacy HTML export, or accept plain book JSON. */
 export function parseBook(source: string): Book {
   let raw: any;
   let parts = DEFAULT_PARTS;
   const head = source.trimStart()[0];
   if (head === "{") raw = JSON.parse(source);
   else {
-    const a = source.indexOf("window.__BOOK=");
-    if (a < 0) throw new Error("this file does not contain the book (no window.__BOOK)");
-    const start = a + "window.__BOOK=".length;
-    const end = source.indexOf(";</script>", start);
-    raw = JSON.parse(source.slice(start, end < 0 ? undefined : end));
-    const pm = /var PARTS = (\[\[.*?\]\]);/.exec(source);
-    if (pm) { try { parts = JSON.parse(pm[1].replace(/'/g, '"')); } catch { /* keep defaults */ } }
+    const payload = /<script id="book-data" type="application\/json">([\s\S]*?)<\/script>/.exec(source)
+      ?? /window\.__BOOK\s*=\s*(\{[\s\S]*?\});<\/script>/.exec(source);
+    if (!payload) throw new Error("this file does not contain the book (no book-data or window.__BOOK)");
+    raw = JSON.parse(payload[1]);
+    const currentParts = /window\.__PARTS\s*=\s*(\[\[.*?\]\]);/.exec(source);
+    const legacyParts = currentParts ? null : /var PARTS = (\[\[.*?\]\]);/.exec(source);
+    if (currentParts) parts = JSON.parse(currentParts[1]);
+    else if (legacyParts) { try { parts = JSON.parse(legacyParts[1].replace(/'/g, '"')); } catch { /* keep defaults */ } }
   }
-  const chapters: Chapter[] = [...raw.chapters].sort((a: any, b: any) => (a.file || "").localeCompare(b.file || ""));
+  const order = new Map(parts.map(([id], index) => [id, index]));
+  const chapters: Chapter[] = [...raw.chapters];
+  chapters.sort((a, b) => {
+    const partA = order.get(a.part || "found") ?? parts.length;
+    const partB = order.get(b.part || "found") ?? parts.length;
+    const fileA = a.file || "", fileB = b.file || "";
+    return (partA - partB) || (fileA < fileB ? -1 : fileA > fileB ? 1 : 0);
+  });
   chapters.forEach((c, i) => { c.num = i; c.terms = c.terms || []; c.goals = c.goals || []; });
   const vars: Record<string, VarDef> = { ...(raw.vars?.vars || {}) };
   for (const c of chapters) for (const b of c.blocks) if (b.t === "var" && !vars[b.key]) vars[b.key] = { label: b.key, default: b.default || "", desc: b.desc || "" };
@@ -72,7 +81,7 @@ export function parseBook(source: string): Book {
 // ---------- search ----------
 
 export interface Entry {
-  kind: "chapter" | "section" | "cmd" | "term" | "exercise";
+  kind: "chapter" | "section" | "cmd" | "term" | "exercise" | "checkpoint" | "project";
   title: string; detail: string; route: string; chapter: string; hay: string; weight: number;
 }
 
@@ -83,9 +92,9 @@ export function buildIndex(book: Book): Entry[] {
   for (const c of book.chapters) {
     add("chapter", c.title, c.sub, c.id, c.id, 40, c.goals.join(" "));
     for (const b of c.blocks) {
-      if (b.t === "h" && b.level === 2) add("section", b.text, c.title, c.id + "#" + b.id, c.id, 25);
+      if (b.t === "h" && (b.level === 2 || b.level === 3)) add("section", b.text, c.title, c.id + "#" + b.id, c.id, b.level === 2 ? 25 : 12);
       else if (b.t === "cmd") add("cmd", b.name, b.sum || "", c.id + "#" + anchorOf(b), c.id, 18, (b.syntax || "") + " " + (b.tags || []).join(" ") + " " + (b.cat || ""));
-      else if (b.t === "exercise") add("exercise", b.title, c.title, c.id + "#" + b.id, c.id, 8);
+      else if (b.t === "exercise" || b.t === "checkpoint" || b.t === "project") add(b.t, b.title, c.title, c.id + "#" + b.id, c.id, 8);
     }
     for (const t of c.terms) add("term", t.term, t.def, c.id, c.id, 10);
   }
