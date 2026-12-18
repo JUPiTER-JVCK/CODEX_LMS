@@ -7,7 +7,7 @@
 Layout: an HTML comment that is also a JavaScript comment holds the Node launcher; the page part is
 also one big JavaScript block comment, so it must contain no "*/". Everything is ASCII.
 
-usage: python3 tools/bundle.py [--tui apps/tui/dist/codex-tui.mjs] [--app CODEX_LMS-mac.zip] [--no-python] [--out dist/CODEX_LMS.html]
+usage: python3 tools/bundle.py [--tui apps/tui/dist/codex-tui.mjs] [--app CODEX_LMS-mac.zip] [--no-python] [--out out/CODEX_LMS.html]
 """
 import argparse, base64, gzip, json, os, subprocess, sys, tempfile
 
@@ -30,7 +30,7 @@ def main():
     ap.add_argument('--tui', default=P('apps/tui/dist/codex-tui.mjs'))
     ap.add_argument('--app')
     ap.add_argument('--no-python', action='store_true')
-    ap.add_argument('--out', default=P('dist/CODEX_LMS.html'))
+    ap.add_argument('--out', default=P('out/CODEX_LMS.html'))
     a = ap.parse_args()
     if not os.path.exists(a.tui):
         sys.exit('missing %s: run npm run tui:build first' % a.tui)

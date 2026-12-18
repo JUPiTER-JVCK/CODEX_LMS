@@ -26,12 +26,20 @@
    "title": "Python"
   },
   {
+   "id": "data",
+   "title": "Data, SQL & Machine Learning"
+  },
+  {
    "id": "web",
    "title": "Web development"
   },
   {
    "id": "srv",
    "title": "Servers & Cloud"
+  },
+  {
+   "id": "ai",
+   "title": "AI Engineering & Agents"
   },
   {
    "id": "sec",
@@ -13440,6 +13448,11 @@
   }
  ],
  "special": [
+  {
+   "id": "contents",
+   "title": "Contents",
+   "sub": "Every chapter of the book, part by part"
+  },
   {
    "id": "atlas",
    "title": "Command Atlas",

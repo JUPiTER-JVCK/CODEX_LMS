@@ -8,7 +8,7 @@ import { layoutChapter, newUi, type Doc } from "./blocks.ts";
 import { spansText } from "./text.ts";
 import { runInteractive } from "./run.ts";
 
-export const VERSION = "0.1.0";
+export const VERSION = "3.0.0";
 
 export const HELP = `CODEX_LMS, the course in your terminal
 
