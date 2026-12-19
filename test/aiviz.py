@@ -83,8 +83,77 @@ def harness(lab, _):
     output(lab, 'max-turns', 'Expected decisions 2/2')
 
 
+def predict(lab, _):
+    keyboard(lab, 'kite')
+    output(lab, '1/2 · 50.0%')
+    for word in ['flies', 'over', 'sea', 'End line']:
+        keyboard(lab, word)
+    output(lab, 'Reached a recorded line ending.')
+    source = lab.get_by_label('Training sentences')
+    source.fill('round and round')
+    for _ in range(6):
+        keyboard(lab, 'round')
+        keyboard(lab, 'and')
+    output(lab, '12-word limit')
+    source.fill('')
+    output(lab, 'Enter a training sentence')
+    keyboard(lab, 'Restore sentences')
+    output(lab, '2/3 · 66.7%')
+
+
+def attention(lab, _):
+    output(lab, '7.63')
+    lab.get_by_label('Score for', exact=False).fill('0')
+    expected = (10 + 4 * math.e) / (2 + math.e)
+    output(lab, f'{expected:.2f}')
+    lab.get_by_label('Query token').select_option('A')
+    assert lab.get_by_role('slider').is_disabled()
+    output(lab, '100%', '0.00')
+
+
+def sample(lab, _):
+    output(lab, 'flies away', '66.52%')
+    lab.get_by_label('Temperature').fill('0.5')
+    output(lab, 'flies high')
+    lab.get_by_label('Draw (percent)').fill('99')
+    output(lab, 'flies home')
+
+
+def stream_bytes(lab, _):
+    output(lab, '1 waiting', 'No event yet')
+    keyboard(lab, 'Next byte')
+    output(lab, 'café', '0 waiting')
+    keyboard(lab, 'Next byte')
+    output(lab, 'No event yet')
+    keyboard(lab, 'Next byte')
+    output(lab, 'Dispatched data → café')
+    keyboard(lab, 'Rewind')
+    output(lab, '0 of 13')
+
+
+def pair(lab, _):
+    for label in ['Deliver c8', 'Deliver c8', 'Deliver c9']:
+        keyboard(lab, label)
+    output(lab, 'duplicate', 'unknown', '1 outstanding')
+    keyboard(lab, 'Deliver c7')
+    output(lab, 'Total = 7')
+    keyboard(lab, 'Reset replies')
+    output(lab, '2 outstanding')
+
+
+def trials(lab, _):
+    output(lab, '3/4 tasks pass')
+    lab.get_by_label('Passing rule').select_option('Every trial')
+    output(lab, '1/4 tasks pass')
+    lab.get_by_label('Trials per task').fill('1')
+    output(lab, '2/4 tasks pass')
+
+
 if __name__ == '__main__':
-    run([('ai-foundations','aitokens',tokens), ('ai-foundations','aigguf',gguf),
+    run([('ai-foundations','aipredict',predict),
+         ('ai-foundations','aiattention',attention), ('ai-foundations','aisample',sample),
+         ('ai-apis','aibytes',stream_bytes), ('ai-agents','aipair',pair), ('ai-systems','aieval',trials),
+         ('ai-foundations','aitokens',tokens), ('ai-foundations','aigguf',gguf),
          ('ai-apis','aissee',sse), ('ai-apis','aigateway',gateway),
          ('ai-agents','ailoop',loop), ('ai-agents','aihookmcp',hooks),
          ('ai-systems','aiorch',orchestrate), ('ai-systems','aiharness',harness)], parity)

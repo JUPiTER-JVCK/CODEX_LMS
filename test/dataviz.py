@@ -100,7 +100,59 @@ def confusion(lab, _):
     output(lab, 'Precision 1.00', 'Recall 0.25', 'F1 0.40')
 
 
+def csvtrace(lab, _):
+    output(lab, 'Inside quotes', 'A,')
+    lab.get_by_label('Units read').fill('8')
+    output(lab, 'Inside quotes', r'A,B\n')
+    keyboard(lab, 'Read next unit')
+    output(lab, 'literal quote')
+    lab.get_by_label('Units read').fill('15')
+    output(lab, r'["07","A,B\n\"C\"","0"]')
+
+
+def frame(lab, _):
+    output(lab, '5 + 2 = 7')
+    lab.get_by_label('Start of frame').select_option('UNBOUNDED PRECEDING')
+    output(lab, '3 + 5 + 2 = 10')
+    lab.get_by_role('slider', name='Current row').fill('4')
+    output(lab, 'Row 4 → 7 = 7')
+
+
+def mix(lab, _):
+    output(lab, '82.0 ms', 'higher than')
+    keyboard(lab, 'Match workloads')
+    output(lab, '18.0 ms', 'lower than')
+
+
+def cosine(lab, _):
+    lab.get_by_label('Disk mentions').fill('4')
+    lab.get_by_label('Slow mentions').fill('2')
+    output(lab, '≈ 1.000')
+    for label in ['Disk mentions', 'Slow mentions']:
+        lab.get_by_label(label).fill('0')
+    output(lab, 'Undefined cosine')
+
+
+def mask(lab, _):
+    output(lab, 'Dilate · 0 px')
+    lab.get_by_label('Include pinhole').uncheck()
+    output(lab, 'Erode · 9 px', 'Dilate · 25 px')
+    lab.get_by_label('Include pinhole').check()
+    lab.get_by_label('Operation').select_option('Closing')
+    output(lab, 'centre is filled', 'Erode · 26 px')
+
+
+def neighbours(lab, _):
+    output(lab, '1/1 votes for fault → Fault')
+    lab.get_by_label('Neighbours').select_option('3')
+    output(lab, '1/3 votes for fault → Normal')
+    lab.get_by_label('Probe temperature, °C').fill('40')
+    output(lab, '2/3 votes for fault → Fault')
+
+
 if __name__ == '__main__':
-    run([('csv','csvparse',csv_lab), ('sql','sqljoin',joins), ('sql','sqlbench',sql),
+    run([('csv','csvtrace',csvtrace), ('sql','sqlframe',frame), ('datascience','dsmix',mix),
+         ('datamining','dmcosine',cosine), ('opencv','cvmask',mask), ('ml','mlneighbours',neighbours),
+         ('csv','csvparse',csv_lab), ('sql','sqljoin',joins), ('sql','sqlbench',sql),
          ('datascience','dsstats',stats), ('datamining','dmkmeans',kmeans), ('datamining','dmapriori',apriori),
          ('opencv','cvkernel',kernel), ('ml','mlgrad',gradient), ('ml','mlconf',confusion)], parity)

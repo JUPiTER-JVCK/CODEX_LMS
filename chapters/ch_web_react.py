@@ -19,6 +19,26 @@ blocks = [
     ''', literal=True),
     P('''A transform can turn the row into a call to jsx or createElement with a tag and props. The call creates a description; the renderer decides how that description becomes DOM. Capitalised JSX tags refer to imported or local components.'''),
     WIDGET('jsxcompile'),
+    H3('Follow one keystroke'),
+    P('You type `s` into a filter containing three devices. Which parts of the screen need to change? The input should show the letter, the list should shrink and the count should follow. Store a single fact about the interaction, the typed query. The other two values can be calculated each time.'),
+    ASCII('''
+    keyboard → onChange → setQuery("s")
+                               ↓
+                      render with query "s"
+                         ↙             ↘
+                   input value      matching rows → count
+                         ↘             ↙
+                        commit DOM edits
+    '''),
+    P('Rendering calls components to work out the next description of the screen. Committing applies the chosen changes to the DOM. A render may run more than once before a commit. Sending a message or starting a timer inside the component body would repeat that work whenever React re-runs the calculation.'),
+    JSRUN('''
+    const devices = ["Router", "Switch", "Sensor"];
+    for (const query of ["", "s", "se", "sea"]) {
+      const shown = devices.filter(name => name.toLowerCase().includes(query));
+      console.log(shown.length + " | " + (shown.join(", ") || "No matches"));
+    }
+    ''', '3 | Router, Switch, Sensor\n2 | Switch, Sensor\n1 | Sensor\n0 | No matches'),
+    P('Change the second query to an uppercase S. The text now misses both devices. Compare this with the component below, which converts both sides to the same case. A pure filtering function is easy to test before the first component exists.'),
     H2('Render from props and state', 'state'),
     P('''Treat rendering as a pure calculation of the current state and props. Props carry inputs to a component, including composition through children. useState stores state across renders. Pass the next value or use a functional updater when the update depends on prior state. React batches updates; a handler still sees the state snapshot it started with.'''),
     FILE('FilterList.tsx', '''
@@ -31,12 +51,76 @@ blocks = [
       return <>
         <label htmlFor="filter">Filter devices</label>
         <input id="filter" value={query} onChange={event => setQuery(event.target.value)} />
+        <p role="status">{shown.length} matching devices</p>
         <ul>{shown.map(device => <li key={device.id}>{device.name}</li>)}</ul>
       </>;
     }
     ''', literal=True),
     P('''Use immutable updates, such as appending a row with an array spread or mapping an existing array to new objects. Mutating the original array and handing React the same reference may produce no update. A controlled input renders the state value and reports edits through onChange. If several components need to agree on the value, lift it to their common parent. A stable key tracks the item through inserts and reordering; an array position tracks the slot instead.'''),
+    ANAT('A controlled input', [
+        ('value={query}', 'The committed input displays the value from this render.'),
+        ('onChange=', 'Give React a function to call when the user edits the input.'),
+        ('event.target.value', 'Read the text from the element that changed.'),
+        ('setQuery(…)', 'Request another render with the next text.'),
+    ]),
+    H3('Predict three updates from one click'),
+    P('Imagine a button adds three reserved seats. Its handler calls `setCount(count + 1)` three times. When the handler starts with a count of zero, all three expressions evaluate to one. Try three replacements in this queue. Clear it and enqueue three functions instead.'),
+    WIDGET('reactqueue'),
+    P('The first queue stores three instructions to replace the value with one. An updater such as `n => n + 1` receives the pending value after the previous step. Now queue two updaters, one replacement and one more updater. The intermediate values are 1, 2, 1, 2. Undo the last two steps to check where the earlier work was lost.'),
+    JSRUN('''
+    const snapshot = 0;
+    const replace = () => snapshot + 1;
+    const add = n => n + 1;
+    const queue = [add, add, replace, add];
+    console.log(queue.reduce((pending, update) => update(pending), snapshot));
+    ''', '2'),
+    P('This JavaScript model reduces functions in insertion order. In React keep updater functions pure. If you also need to send a booking request, perform it in the relevant event handler. The state calculation may be called again in development to help expose mistakes.'),
+    H2('Which row owns the draft?', 'identity'),
+    P('Suppose a technician is editing the Router row when a sort puts Switch first. With a key based on position, the first child of the same type can keep its draft even though it now represents Switch. With stable device IDs, React can follow the Router child to its new place among siblings.'),
     WIDGET('reacttree'),
+    TABLE(['Edit', 'Identity', 'What happens to local state?'], [
+        ['Reverse rows with stable IDs', 'Same keys and component types under one parent', 'Each draft follows its device'],
+        ['Change the name used as a key', 'New key', 'A new child starts with fresh state'],
+        ['Filter a row out completely', 'Child removed', 'Its local draft disappears on unmount'],
+        ['Keep drafts in the parent by device ID', 'Parent remains mounted', 'Hidden rows can recover drafts when restored'],
+    ]),
+    CALLOUT('tip', 'Test identity with an unfinished edit', 'The visible labels may look right even when the draft moved. In a local copy give each row an uncontrolled input with a default value. Type a distinctive word, reverse the list, then try the same experiment with an index key.'),
+    H3('Make the disappearing draft visible'),
+    P('This small DOM experiment reproduces just the key lookup. Each input element holds its own draft. Type “replace cable” next to Router, then reverse the order. Now choose position keys, which starts a fresh example. Repeat the experiment. Watch the words move to a different device even though both labels are correct.'),
+    CODE('webplay', '''
+    <label>Key <select><option>ID</option><option>Position</option></select></label>
+    <button>Reverse</button>
+    <section></section>
+    --- css
+    body { font: 15px system-ui; padding: 8px; }
+    section label { display:grid; grid-template-columns: 6em 1fr; margin:10px 0; }
+    input, select, button { min-width:0; font: inherit; padding:4px; }
+    --- js
+    const rows = [{id: "r1", name: "Router"}, {id: "s2", name: "Switch"}];
+    const inputs = new Map();
+    const mode = document.querySelector("select");
+    const list = document.querySelector("section");
+    function render() {
+      list.replaceChildren();
+      rows.forEach((row, index) => {
+        const key = mode.value === "ID" ? row.id : index;
+        if (!inputs.has(key)) inputs.set(key, document.createElement("input"));
+        const label = document.createElement("label");
+        label.append(row.name, inputs.get(key));
+        list.append(label);
+      });
+    }
+    document.querySelector("button").onclick = () => {
+      rows.reverse();
+      render();
+    };
+    mode.onchange = () => {
+      inputs.clear();
+      render();
+    };
+    render();
+    ''', title='Who owns these notes?', tabs='js,html,css', height='180'),
+    P('Here a map explicitly keeps the inputs alive. React also considers the element type, parent and which children remain mounted. Inspect the two values this example uses as keys. Why would a random key generated on each render clear both drafts?'),
     H2('Effects and shared state', 'effects'),
     P('''Use useEffect for synchronising with something outside React, such as a subscription. Include every reactive dependency the effect reads. Return a cleanup function to unsubscribe or abort an in-flight request; React runs cleanup before changing dependencies and on unmount. Keep hooks at the top level of components or custom hooks. A custom hook packages stateful behaviour. useContext makes a value available to descendants and useReducer names state transitions when a view has several coordinated updates.'''),
     FILE('useDevice.ts', '''
@@ -61,6 +145,15 @@ blocks = [
       return { record, error };
     }
     ''', literal=True),
+    H3('Draw a race between two responses'),
+    P('A user opens East, then immediately opens West. West responds first. Without cleanup, the delayed East result can overwrite the West screen. Read the effect above and locate the exact operation that invalidates the first request.'),
+    ASCII('''
+    East    start ─────── abort ───────────── late result
+    West                 start ─── commit
+    screen  loading      loading   West
+    '''),
+    P('An abort signal can stop a fetch. It may arrive after some work has already completed. Check the signal before publishing results from additional asynchronous processing. Associate the displayed record with the selected ID so a previous success cannot masquerade as the new selection during a transition.'),
+    P('Read the queue diagrams in [Queueing a Series of State Updates](https://react.dev/learn/queueing-a-series-of-state-updates). Then use [Preserving and Resetting State](https://react.dev/learn/preserving-and-resetting-state) to explain why an editor might deliberately use a new key when the recipient changes.'),
     H2('Practice', 'practice'),
     JSRUN('''
     function h(tag, props, ...children) {
@@ -69,6 +162,40 @@ blocks = [
     const row = h("li", { className: "up" }, "Router");
     console.log(JSON.stringify(row));
     '''),
+    EX('react-ex-queue', 'Replay replacements and updaters', 'js',
+       'Reduce a queue from an initial number. Each item is either the next number or a pure function of the pending number. Return the final value. Include zero as a valid replacement.',
+       '''
+       function replay(initial, updates) {
+         let pending = initial;
+         for (const update of updates) {
+           pending = typeof update === "function" ? update(pending) : update;
+         }
+         return pending;
+       }
+       ''',
+       starter='function replay(initial, updates) { return initial; }',
+       check='''
+       const add = n => n + 1;
+       if (replay(0, [add, add, 1, add]) !== 2) throw Error("mixed updates");
+       if (replay(9, [0, add]) !== 1) throw Error("replace with zero");
+       if (replay(4, []) !== 4) throw Error("empty queue");
+       '''),
+    EX('react-ex-filter', 'Derive the visible devices', 'js',
+       'Return a new array of devices matching the case-insensitive name fragment. When onlineOnly is true, also require online to be true. Preserve the source order.',
+       '''
+       function visible(rows, query, onlineOnly) {
+         return rows.filter(row => row.name.toLowerCase().includes(query.toLowerCase())
+           && (!onlineOnly || row.online === true));
+       }
+       ''',
+       starter='function visible(rows, query, onlineOnly) { return rows; }',
+       check='''
+       const rows = [{name:"Switch",online:false},{name:"Sensor",online:true},{name:"Router"}];
+       const filtered = visible(rows, "S", true);
+       if (filtered.length !== 1 || filtered[0] !== rows[1]) throw Error("combine filters");
+       if (visible(rows,"s",false).length !== 2) throw Error("include offline");
+       if (visible(rows,"",false) === rows || rows.length !== 3) throw Error("return a fresh array");
+       '''),
     EX('react-ex-reducer', 'Update a keyed list without mutation', 'js',
        'For a rename action, return a new array with the named item updated. Preserve unaffected records. Unknown actions return the prior array.',
        '''
@@ -98,6 +225,20 @@ blocks = [
             H3('Attach the local API'), P('When the table works with fixtures, connect it to the practice server. Model loading, error and success, validate the payload and abort obsolete reads. Use the React DevTools to inspect why each component renders.')),
     H2('See it for real: the React toolchain', 'real'),
     SH('npm create vite@latest device-table -- --template react-ts\ncd device-table\nnpm install\nnpm run dev\nnpm run build'),
+    P('Keep the development server running and use a second terminal in `device-table` for the build. To try the filter, save `FilterList.tsx` in `src` and replace the starter `src/App.tsx` with this entry point. Try `se`, clear the field, then paste the name of a missing device.'),
+    FILE('src/App.tsx', '''
+    import { FilterList } from "./FilterList";
+
+    const devices = [
+      { id: "r1", name: "Router" },
+      { id: "s2", name: "Switch" },
+      { id: "s3", name: "Sensor" }
+    ];
+
+    export default function App() {
+      return <main><h1>Equipment</h1><FilterList devices={devices} /></main>;
+    }
+    ''', literal=True),
     P('Use Vite for the development server and production bundle. Inspect hooks and render updates in React DevTools. Read [Learning React](https://react.dev/learn) and the [useEffect reference](https://react.dev/reference/react/useEffect).'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
     P('Return to [The DOM](#dom) to compare the imperative operations. Use [TypeScript](#typescript) to model component inputs and response validation.'),
@@ -106,7 +247,10 @@ blocks = [
 CHAPTER = chapter('react', 'React and JSX: Components, State & Effects',
                   'Describe a UI from state and keep browser work at the edges.', 'typescript', 90,
                   ['Read the JSX transform', 'Model list updates and controlled inputs', 'Use effects with cleanup'],
-                  blocks, [('JSX', 'syntax that describes an element tree in JavaScript or TypeScript'),
+                  blocks, [('state snapshot', 'the state values seen by one render and the handlers created during it'),
+                           ('updater function', 'a function that computes the next state from pending state'),
+                           ('React key', 'an identity hint for matching a child among its siblings across renders'),
+                           ('JSX', 'syntax that describes an element tree in JavaScript or TypeScript'),
                            ('controlled input', 'an input whose value comes from component state'),
                            ('effect cleanup', 'the work that ends a subscription or request before it is replaced')],
                   part='web', file='38b-react.gm')

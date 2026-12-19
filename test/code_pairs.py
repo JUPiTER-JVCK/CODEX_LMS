@@ -1,8 +1,8 @@
-"""Every Python/JavaScript pair in the Learn to Code part must print the same thing.
+"""Every Python/JavaScript pair in the generated chapters must print the same thing.
 
 usage: python3 test/code_pairs.py        (run after python3 tools/chapters.py; needs node on the PATH)
 
-For each codestep and codetry widget in data/new/ch_code_*.json the JavaScript version is run with node and compared with
+For each codestep and codetry widget in data/new/ch_*.json the JavaScript version is run with node and compared with
 what the Python version printed when the book was built. A codestep example that is meant to crash is skipped, because the
 two languages report errors differently. Also checks that the stepper's line map points at real lines.
 """
@@ -29,7 +29,7 @@ def run_js(src):
 
 
 bad = n = 0
-for path in sorted(glob.glob(os.path.join(ROOT, 'data/new/ch_code_*.json'))):
+for path in sorted(glob.glob(os.path.join(ROOT, 'data/new/ch_*.json'))):
     ch = json.load(open(path))
     for b in walk(ch['blocks']):
         if b['t'] != 'widget' or b['name'] not in ('codestep', 'codetry'):

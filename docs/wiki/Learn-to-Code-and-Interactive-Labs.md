@@ -13,7 +13,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Foundations | `#networks` | `layers`, `hdrgrid`, `handshake`, `dns`, `http`, `sim` |
 | Foundations | `#addressing` | `baseconv`, `subnet`, `cidrquiz` |
 | Foundations | `#thinking` | `algoracer`, `trouble` |
-| Foundations | `#github` | `ghflow`, `ghactions` |
+| Foundations | `#github` | `ghdiff`, `ghflow`, `ghactions`, `codestep` |
 | The shell (zsh) | `#zsh-basics` | `sim` |
 | The shell (zsh) | `#files` | `chmod`, `sim` |
 | The shell (zsh) | `#pipes` | `pipelab`, `sim` |
@@ -51,12 +51,12 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Python | `#py-errors` | `playground` |
 | Python | `#py-modules` | `pathlookup` |
 | Python | `#py-oop` | `playground` |
-| Data, SQL & Machine Learning | `#csv` | `csvparse` |
-| Data, SQL & Machine Learning | `#sql` | `sqljoin`, `sqlbench` |
-| Data, SQL & Machine Learning | `#datascience` | `dsstats` |
-| Data, SQL & Machine Learning | `#datamining` | `dmkmeans`, `dmapriori` |
-| Data, SQL & Machine Learning | `#opencv` | `cvkernel` |
-| Data, SQL & Machine Learning | `#ml` | `mlgrad`, `mlconf` |
+| Data, SQL & Machine Learning | `#csv` | `csvtrace`, `csvparse`, `codestep` |
+| Data, SQL & Machine Learning | `#sql` | `sqljoin`, `sqlframe`, `sqlbench`, `codestep` |
+| Data, SQL & Machine Learning | `#datascience` | `dsstats`, `codetry`, `dsmix` |
+| Data, SQL & Machine Learning | `#datamining` | `dmkmeans`, `dmapriori`, `dmcosine`, `codestep` |
+| Data, SQL & Machine Learning | `#opencv` | `cvkernel`, `cvmask`, `codetry` |
+| Data, SQL & Machine Learning | `#ml` | `mlgrad`, `mlneighbours`, `mlconf`, `codestep` |
 | Web development | `#web-intro` | `pageload` |
 | Web development | `#html` | `domtree` |
 | Web development | `#css` | `specificity`, `boxmodel`, `flexbox` |
@@ -68,15 +68,15 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Web development | `#xml` | `xpath` |
 | Web development | `#node` | `semver` |
 | Web development | `#apis` | `apiconsole`, `jwt`, `ratelimit` |
-| Web development | `#typescript` | `tsnarrow` |
-| Web development | `#react` | `jsxcompile`, `reacttree` |
+| Web development | `#typescript` | `tsnarrow`, `tsboundary` |
+| Web development | `#react` | `jsxcompile`, `reactqueue`, `reacttree` |
 | Servers & Cloud | `#servers` | `reqjourney`, `proxyroute` |
 | Servers & Cloud | `#cloud` | `vpclab`, `iamsim` |
-| Servers & Cloud | `#terraform` | `tfdag`, `tfplan` |
-| AI Engineering & Agents | `#ai-foundations` | `aitokens`, `aigguf` |
-| AI Engineering & Agents | `#ai-apis` | `aissee`, `aigateway` |
-| AI Engineering & Agents | `#ai-agents` | `ailoop`, `aihookmcp` |
-| AI Engineering & Agents | `#ai-systems` | `aiharness`, `aiorch` |
+| Servers & Cloud | `#terraform` | `tfkeys`, `tfdag`, `tfplan`, `codestep`, `codetry` |
+| AI Engineering & Agents | `#ai-foundations` | `aipredict`, `aitokens`, `codestep`, `aiattention`, `aisample`, `aigguf` |
+| AI Engineering & Agents | `#ai-apis` | `aibytes`, `aissee`, `aigateway` |
+| AI Engineering & Agents | `#ai-agents` | `aipair`, `ailoop`, `codestep`, `aihookmcp` |
+| AI Engineering & Agents | `#ai-systems` | `aiharness`, `aiorch`, `aieval`, `codetry` |
 | Security | `#crypto` | `keylen`, `entropylab`, `cryptobench` |
 | Security | `#crypto-classical` | `cipherlab`, `classic`, `xorlab` |
 | Security | `#crypto-hashing` | `avalanche`, `crackcalc`, `cryptoseq` |

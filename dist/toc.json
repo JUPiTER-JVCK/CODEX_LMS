@@ -975,6 +975,11 @@
      "level": 2
     },
     {
+     "id": "revisions",
+     "text": "Follow a check across two pushes",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
@@ -999,6 +1004,7 @@
     }
    ],
    "items": [
+    "github-ex-diff",
     "github-ex-workflow",
     "github-ex-rules",
     "github-check",
@@ -7223,8 +7229,18 @@
      "level": 2
     },
     {
+     "id": "audit",
+     "text": "Find the bad record before importing",
+     "level": 2
+    },
+    {
      "id": "clean",
      "text": "Clean and aggregate",
+     "level": 2
+    },
+    {
+     "id": "roundtrip",
+     "text": "Prove an export can be read back",
      "level": 2
     },
     {
@@ -7245,6 +7261,8 @@
    ],
    "cards": [],
    "items": [
+    "csv-ex-width",
+    "csv-ex-classify",
     "csv-ex-total",
     "csv-check",
     "csv-project#0",
@@ -7269,6 +7287,11 @@
     {
      "id": "query",
      "text": "Select, join and aggregate",
+     "level": 2
+    },
+    {
+     "id": "windows",
+     "text": "Keep the rows and add a running total",
      "level": 2
     },
     {
@@ -7299,6 +7322,8 @@
    ],
    "cards": [],
    "items": [
+    "sql-ex-frame",
+    "sql-ex-null",
     "sql-ex-left",
     "sql-check",
     "sql-project#0",
@@ -7331,6 +7356,16 @@
      "level": 2
     },
     {
+     "id": "mix",
+     "text": "When every group improves and the average worsens",
+     "level": 2
+    },
+    {
+     "id": "resampling",
+     "text": "How uncertain is the centre?",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
@@ -7348,6 +7383,8 @@
    ],
    "cards": [],
    "items": [
+    "datascience-ex-mix",
+    "datascience-ex-rank",
     "datascience-ex-iqr",
     "datascience-check",
     "datascience-project#0",
@@ -7385,6 +7422,11 @@
      "level": 2
     },
     {
+     "id": "baseline",
+     "text": "Turn a pattern into an alert",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
@@ -7402,6 +7444,8 @@
    ],
    "cards": [],
    "items": [
+    "datamining-ex-centre",
+    "datamining-ex-window",
     "datamining-ex-rules",
     "datamining-check",
     "datamining-project#0",
@@ -7418,6 +7462,11 @@
    "time": 85,
    "level": "intermediate",
    "sections": [
+    {
+     "id": "pixels",
+     "text": "Find a pixel without looking at a picture",
+     "level": 2
+    },
     {
      "id": "threshold",
      "text": "Threshold and mask",
@@ -7456,6 +7505,8 @@
    ],
    "cards": [],
    "items": [
+    "opencv-ex-bounds",
+    "opencv-ex-restore",
     "opencv-ex-kernel",
     "opencv-check",
     "opencv-project#0",
@@ -7510,6 +7561,8 @@
    ],
    "cards": [],
    "items": [
+    "ml-ex-cost",
+    "ml-ex-split",
     "ml-ex-neighbours",
     "ml-check",
     "ml-project#0",
@@ -9985,6 +10038,11 @@
      "level": 2
     },
     {
+     "id": "port",
+     "text": "From a text field to a typed port",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
@@ -10002,6 +10060,8 @@
    ],
    "cards": [],
    "items": [
+    "typescript-ex-flag",
+    "typescript-ex-port",
     "typescript-ex-guard",
     "typescript-check",
     "typescript-project#0",
@@ -10029,6 +10089,11 @@
      "level": 2
     },
     {
+     "id": "identity",
+     "text": "Which row owns the draft?",
+     "level": 2
+    },
+    {
      "id": "effects",
      "text": "Effects and shared state",
      "level": 2
@@ -10051,6 +10116,8 @@
    ],
    "cards": [],
    "items": [
+    "react-ex-queue",
+    "react-ex-filter",
     "react-ex-reducer",
     "react-check",
     "react-project#0",
@@ -10283,6 +10350,11 @@
      "level": 2
     },
     {
+     "id": "rename",
+     "text": "Rehearse a rename in a disposable directory",
+     "level": 2
+    },
+    {
      "id": "delivery",
      "text": "Modules and delivery",
      "level": 2
@@ -10312,6 +10384,7 @@
     }
    ],
    "items": [
+    "terraform-ex-keys",
     "terraform-ex-dag",
     "terraform-ex-plan",
     "terraform-check",
@@ -10324,14 +10397,34 @@
    "id": "ai-foundations",
    "num": 69,
    "title": "AI Foundations: Models, Tokens and Weights",
-   "sub": "Budget context and read the file that holds a local model.",
+   "sub": "Train a tiny predictor, trace attention, sample the next token and size a local model.",
    "part": "ai",
-   "time": 70,
+   "time": 105,
    "level": "intermediate",
    "sections": [
     {
+     "id": "predict",
+     "text": "Teach a predictor with five scraps of text",
+     "level": 2
+    },
+    {
      "id": "tokens",
      "text": "Count tokens and map costs",
+     "level": 2
+    },
+    {
+     "id": "attention",
+     "text": "Inside a transformer",
+     "level": 2
+    },
+    {
+     "id": "sampling",
+     "text": "From a score to the next word",
+     "level": 2
+    },
+    {
+     "id": "retrieval",
+     "text": "Find a passage before answering",
      "level": 2
     },
     {
@@ -10350,6 +10443,11 @@
      "level": 2
     },
     {
+     "id": "reading",
+     "text": "Reading the original work",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Glossary and next steps",
      "level": 2
@@ -10357,6 +10455,9 @@
    ],
    "cards": [],
    "items": [
+    "ai-foundations-ex-sample",
+    "ai-foundations-ex-budget",
+    "ai-foundations-ex-cite",
     "ai-foundations-ex-gguf",
     "ai-foundations-check",
     "ai-foundations-project#0",
@@ -10406,6 +10507,8 @@
    ],
    "cards": [],
    "items": [
+    "ai-apis-ex-deadline",
+    "ai-apis-ex-finish",
     "ai-apis-ex-sse",
     "ai-apis-check",
     "ai-apis-project#0",
@@ -10422,6 +10525,11 @@
    "time": 85,
    "level": "intermediate",
    "sections": [
+    {
+     "id": "workflow",
+     "text": "Which step needs a model?",
+     "level": 2
+    },
     {
      "id": "tools",
      "text": "Dispatch one operation",
@@ -10460,6 +10568,8 @@
    ],
    "cards": [],
    "items": [
+    "ai-agents-ex-pair",
+    "ai-agents-ex-fresh",
     "ai-agents-ex-rpc",
     "ai-agents-check",
     "ai-agents-project#0",
@@ -10476,6 +10586,11 @@
    "time": 100,
    "level": "intermediate",
    "sections": [
+    {
+     "id": "replay",
+     "text": "Design a test you can replay",
+     "level": 2
+    },
     {
      "id": "sdk",
      "text": "Build a minimal SDK",
@@ -10497,6 +10612,16 @@
      "level": 2
     },
     {
+     "id": "trials",
+     "text": "Grade reliability separately from possibility",
+     "level": 2
+    },
+    {
+     "id": "grader",
+     "text": "Debug a grader that rewards the wrong answer",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
@@ -10514,6 +10639,8 @@
    ],
    "cards": [],
    "items": [
+    "ai-systems-ex-grade",
+    "ai-systems-ex-span",
     "ai-systems-ex-policy",
     "ai-systems-check",
     "ai-systems-project#0",

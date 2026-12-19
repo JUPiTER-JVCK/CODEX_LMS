@@ -111,5 +111,16 @@
     return { canvas, redraw };
   }
 
-  window.__v3lab = { panel, field, choose, button, table, code, batches, bars, graph };
+  function ribbon(items, current) {
+    const row = h('ol', { class: 'lesson-ribbon' });
+    items.forEach((text, index) => {
+      const cell = h('li', { text });
+      if (index === current) cell.setAttribute('aria-current', 'step');
+      if (index < current) cell.className = 'past';
+      row.append(cell);
+    });
+    return row;
+  }
+
+  window.__v3lab = { panel, field, choose, button, table, code, batches, bars, graph, ribbon };
 })();

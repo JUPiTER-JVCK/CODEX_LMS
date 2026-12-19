@@ -72,7 +72,49 @@ def plan(lab, _):
     output(lab, '+/-', 'Create then destroy')
 
 
+def diff(lab, _):
+    output(lab, 'B → D', 'Only the title')
+    lab.get_by_label('Comparison').select_option('main..topic')
+    output(lab, 'C → D', '- colour: blue')
+    lab.get_by_label('Merge main into topic').check()
+    output(lab, 'C → M', 'Only the title')
+
+
+def boundary(lab, _):
+    output(lab, 'online = false')
+    source = lab.get_by_label('Incoming JSON')
+    source.fill('{"id":"r1","online":"false"}')
+    output(lab, 'Rejected')
+    source.fill('{"id":"r1"}')
+    output(lab, 'online = unknown')
+    source.fill('null')
+    output(lab, 'Skipped')
+    source.fill('{')
+    output(lab, 'Invalid JSON')
+
+
+def queue(lab, _):
+    for label in ['Queue n → n + 1', 'Queue n → n + 1', 'Set count + 1', 'Queue n → n + 1']:
+        keyboard(lab, label)
+    output(lab, 'Next render 2')
+    keyboard(lab, 'Undo')
+    output(lab, 'Next render 1')
+    keyboard(lab, 'Clear queue')
+    output(lab, 'Next render 0')
+
+
+def keys(lab, _):
+    output(lab, '3 existing addresses')
+    lab.get_by_label('Instance identity').select_option('for_each')
+    output(lab, '0 existing addresses', 'New')
+    lab.get_by_label('List edit').select_option('Reverse')
+    output(lab, '0 existing addresses')
+    assert lab.get_by_role('cell', name='Same').count() == 3
+
+
 if __name__ == '__main__':
-    run([('github','ghflow',github), ('github','ghactions',actions), ('typescript','tsnarrow',narrowing),
+    run([('github','ghdiff',diff), ('typescript','tsboundary',boundary),
+         ('react','reactqueue',queue), ('terraform','tfkeys',keys),
+         ('github','ghflow',github), ('github','ghactions',actions), ('typescript','tsnarrow',narrowing),
          ('react','jsxcompile',jsx), ('react','reacttree',react),
          ('terraform','tfdag',terraform), ('terraform','tfplan',plan)], parity)

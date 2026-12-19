@@ -1,0 +1,40 @@
+/* Worked examples use the chapter palette and the same controls as the v3 labs. */
+.v3lab .lesson-ribbon {
+  display:flex; flex-wrap:wrap; gap:5px; padding:0; list-style:none;
+  font:600 14px var(--font-mono);
+}
+.lesson-ribbon li {
+  min-width:2em; max-width:100%; margin:0; padding:.4em; text-align:center;
+  border:1px dashed var(--dim); border-radius:var(--r-sm);
+}
+[data-w="aipredict"] .v3-controls button {max-width:100%; white-space:normal; overflow-wrap:anywhere}
+.lesson-ribbon li.past {background:var(--panel2); border-style:solid}
+.lesson-ribbon li[aria-current] {background:var(--accent); color:var(--accent-ink); border:1px solid var(--accent)}
+.v3lab .lesson-current {outline:2px solid var(--v3-accent); outline-offset:-2px; font-weight:700}
+.v3lab .lesson-matrix :is(td,th) {padding:9px 3px; text-align:center; font-variant-numeric:tabular-nums}
+.v3lab .lesson-matrix td {background:color-mix(in srgb,var(--v3-accent) var(--tint,0%),transparent)}
+.v3lab :is(td.lesson-pass,tr.lesson-pass td) {background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.v3lab :is(td.lesson-miss,tr.lesson-miss td) {background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.lesson-strip {display:flex; position:relative; margin:18px 0; height:22px}
+.lesson-strip span {background:var(--v3-accent)}
+.lesson-strip span:nth-child(2) {background:var(--v3-alt)}
+.lesson-strip span:nth-child(3) {background:var(--warn)}
+.lesson-strip b {position:absolute; inset-block:-6px; width:3px; background:var(--fg); outline:2px solid var(--bg)}
+.lesson-masks {display:flex; flex-wrap:wrap; justify-content:center; gap:1rem}
+.lesson-masks figure {flex:1 1 145px; max-width:200px; margin:0; text-align:center}
+.lesson-mask {display:grid; grid-template-columns:repeat(11,1fr); gap:1px; font:11px var(--font-mono)}
+.lesson-mask span {display:grid; place-content:center; aspect-ratio:1; background:var(--panel2)}
+.lesson-mask .on {background:var(--accent); color:var(--accent-ink)}
+.lesson-masks figcaption {font:600 13px var(--font-ui); margin-top:6px}
+.lesson-axis {margin:46px 22px 25px; height:2px; background:var(--dim); position:relative}
+.lesson-axis span,.lesson-axis b {
+  position:absolute; transform:translate(-50%,-50%); text-align:center; font:600 14px var(--font-mono);
+}
+.lesson-axis span {width:1.45em; line-height:1.45em; background:var(--panel); border:1px solid var(--dim); border-radius:50%}
+.lesson-axis .voting {background:var(--accent); color:var(--accent-ink)}
+.lesson-axis b {top:-28px; border-bottom:3px solid var(--v3-accent)}
+@media (max-width:480px) {
+  .v3lab .v3-table :is(td,th) {padding:7px 3px; font-size:12px}
+  .lesson-axis span {font-size:11px}
+  .lesson-masks figure {flex-basis:120px}
+}

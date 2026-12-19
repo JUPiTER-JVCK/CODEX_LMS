@@ -11,15 +11,62 @@ blocks = [
     ]),
     H2('Prepare a representative input', 'prepare'),
     P('''CRISP-DM starts with understanding the question and data, then preparation, modelling, evaluation and deployment. ETL extracts, transforms and loads a reproducible table. Scale continuous variables for distance, bin values only when the intervals have meaning, and one-hot encode unordered categories. A log transform can compress heavy positive tails; account explicitly for zero and negative values.'''),
+    H3('How many metres is a minute worth?'),
+    P('Three deliveries are described by distance and delay. A trip of 2 km taking 10 minutes is the query. One candidate covers 2 km in 14 minutes. Another covers 3 km in 10 minutes. Choose the more similar trip before doing any arithmetic.'),
+    RUN('''
+    from math import hypot
+
+    query = (2, 10)
+    trips = {"A": (2, 14), "B": (3, 10)}
+    for scale in [1, 1000]:
+        distances = {name: hypot((km - query[0]) * scale, mins - query[1])
+                     for name, (km, mins) in trips.items()}
+        print(distances, min(distances, key=distances.get))
+    ''', "{'A': 4.0, 'B': 1.0} B\n{'A': 4.0, 'B': 1000.0} A"),
+    P('Converting kilometres to metres flips the ranking. No trip moved. One remedy is to express each difference in units of a meaningful tolerance, such as 500 metres and two minutes. Another is to subtract the training mean and divide by the training standard deviation. Handle constant features before dividing.'),
+    ANAT('Build a squared distance', [
+        ('x − centre', 'Preserve the sign to distinguish high from low.'),
+        ('÷ spread', 'Measure the departure in typical units of variation.'),
+        ('square', 'A negative difference contributes as much as a positive one.'),
+        ('sum', 'Combine features. Two nearly identical columns can double the influence of one signal.'),
+    ]),
     H2('Find unusual points and groups', 'groups'),
     P('''A z-score divides distance from the mean by the standard deviation. IQR fences use quartiles instead. A rolling baseline compares with the recent history rather than the whole sample. Choose a window that reflects real seasonal changes and leave future values out of past checks.'''),
     P('''K-means assigns points to the closest centroid and recomputes centroids as means. Inertia is the sum of squared distances to the assigned centroids. Adding clusters can lower inertia without improving interpretation. Plot it against k and inspect the elbow, test more than one seed and examine assignment stability. DBSCAN instead groups dense neighbours and can leave isolated points unassigned.'''),
     WIDGET('dmkmeans'),
+    H3('Check one iteration on paper'),
+    P('Reset the points. For (2, 2), squared distances to (2, 4) and (8, 5) are 4 and 45. Repeat for (4, 2). The first three points choose the first centre. Its new x coordinate is `(2 + 3 + 4) / 3 = 3` and its y coordinate is `5 / 3`. Step once and compare.'),
+    RUN('''
+    from statistics import mean
+
+    points = [(2, 2), (3, 1), (4, 2)]
+    centre = (mean(x for x, y in points), mean(y for x, y in points))
+    for a, b in [(2, 4), centre]:
+        loss = sum((x-a)**2 + (y-b)**2 for x, y in points)
+        print(round(loss, 3))
+    ''', '22\n2.667'),
+    P('That drop is for one group with its membership fixed. The next assignment can reduce the objective further. A stable result can still depend on the initial centres. Try adding a distant point before the first step. Which centre gets pulled and which original observations change groups?'),
+    TABLE(['Geometry', 'What can go wrong?', 'Diagnostic'], [
+        ['Two curved bands', 'A nearest-centre boundary can cut across a band', 'Inspect neighbourhood connectivity'],
+        ['One dense and one sparse cloud', 'One density radius may split one cloud or join them', 'Compare several radii and noise counts'],
+        ['Many duplicate records', 'Repeated rows give one location extra weight', 'Trace duplicates back to collection events'],
+    ]),
     H2('Association rules', 'rules'),
     P('''For X → Y, support is the fraction of baskets containing both. Confidence is the fraction of X baskets that contain Y. Lift divides confidence by Y’s overall frequency. A common Y can make confidence high even without association. Apriori prunes extensions of an itemset whose support is already below the threshold.'''),
     WIDGET('dmapriori'),
+    H3('Turn the arrow around'),
+    P('In the six baskets, four contain bread, three contain milk and two contain both. Bread → milk has confidence 2/4. Reverse it and confidence becomes 2/3. Lift is 1 in both directions because the joint frequency is exactly the product of the two marginal frequencies.'),
+    TABLE(['Basket', 'Milk', 'No milk', 'Total'], [
+        ['Bread', '2', '2', '4'], ['No bread', '1', '1', '2'], ['Total', '3', '3', '6'],
+    ]),
+    P('Raise minimum support to 34%. The pair disappears even though neither individual item falls below the threshold. Any basket containing bread, milk and tea must already contain bread and milk. That subset relationship is why Apriori can safely skip the larger combination.'),
+    CALLOUT('tip', 'Make the claim earn a second sample', 'Freeze the basket definition and rule before testing another week. A promotion, a different store or a change from orders to customers can all change the baseline. Report the number of matching baskets alongside lift.'),
     H2('Compare text', 'text'),
     P('''Tokenisation chooses the units to count. Decide how to handle case, punctuation, stop words and n-grams. Term frequency counts occurrences in a document, and inverse document frequency downweights terms that appear in many documents. Cosine similarity compares the direction of two resulting vectors rather than raw document length.'''),
+    WIDGET('dmcosine'),
+    P('Move the new log to (4, 2). The square lies twice as far from the origin, but the cosine is one. Now use (0, 0). An empty message has no direction. Decide whether your search system should exclude it or give it a special score.'),
+    H3('Which terms deserve a vote?'),
+    P('A word seen in every log rarely distinguishes two incidents. In the code below, add `system` to all three messages. The smoothed inverse document frequency gives that word weight one. A word found in only one of three messages receives `1 + log(4/2)`. Replace “up” with “down” and check whether the first two vectors coincide.'),
     RUN('''
     import math, re
     from collections import Counter
@@ -38,7 +85,55 @@ blocks = [
 
     print([round(cosine(vectors[0], other), 3) for other in vectors[1:]])
     '''),
+    P('The phrases “disk ready” and “disk not ready” share most words. Their close directions can hide opposite meanings. A two-word feature such as `not ready` preserves more context. Compare the [scikit-learn discussion of cosine similarity](https://scikit-learn.org/stable/modules/metrics.html) with its [clustering examples](https://scikit-learn.org/stable/modules/clustering.html) and identify which methods need a distance, a similarity or an explicit feature matrix.'),
+    H2('Turn a pattern into an alert', 'baseline'),
+    P('A switch typically records two or three short interruptions an hour. A count of nine stands out. Should that observation also influence the threshold used to judge it? Compare each new hour with the three completed hours immediately before it. Trace the window as the burst moves through it.'),
+    STEP('Keep the current observation outside its own baseline',
+         '''
+         history = [2, 3, 1]
+         for count in [9, 8, 3]:
+             limit = 2 * sum(history) / 3
+             if count > limit:
+                 print("alert", count)
+             history = history[1:] + [count]
+         ''',
+         '''
+         let history = [2, 3, 1];
+         for (const count of [9, 8, 3]) {
+             const limit = 2 * history.reduce((a,b) => a+b, 0) / 3;
+             if (count > limit) {
+                 console.log("alert", count);
+             }
+             history = history.slice(1).concat(count);
+         }
+         ''',
+         {3: 'Compute a threshold from the three previous hours.',
+          4: 'Compare the new observation before updating the window.',
+          6: 'Drop the oldest count. The new count can now influence the next decision.',
+          'end': 'The first burst raised the threshold enough to hide the second burst.'}),
+    P('A rising baseline can adapt to growth or hide a sustained incident. Compare it with the same hour a week earlier. Label a handful of periods by hand and count both missed bursts and false alarms. Multiplying by two is a rule of thumb. Measure how well it works on a separate week.'),
     H2('Practice', 'practice'),
+    EX('datamining-ex-centre', 'Move a centroid exactly once', 'py',
+       'Return the mean (x, y) of assigned points. If the group is empty, preserve the previous centre. Keep fractional coordinates.',
+       '''
+       def update(points, previous):
+           if not points:
+               return previous
+           return tuple(sum(axis) / len(points) for axis in zip(*points))
+       ''',
+       starter='def update(points, previous):\n    return previous',
+       check='assert update([(0,2),(1,4)],(1,1)) == (0.5,3)\nassert update([], (3,7)) == (3,7)\nassert update([(3,1)],(1,1)) == (3,1)'),
+    EX('datamining-ex-window', 'Find the first burst', 'py',
+       'Starting at index three, find the first count strictly above twice the mean of the previous three. Return its zero-based index or None.',
+       '''
+       def burst(counts):
+           for i in range(3, len(counts)):
+               if 3 * counts[i] > 2 * sum(counts[i-3:i]):
+                   return i
+           return None
+       ''',
+       starter='def burst(counts):\n    return None',
+       check='assert burst([2,3,1,9,8]) == 3\nassert burst([2,2,2,4,9]) == 4\nassert burst([1,2,3]) is None\nassert burst([2,2,2,4]) is None'),
     EX('datamining-ex-rules', 'Measure a basket rule', 'py',
        'For two items, report support, confidence and lift. Return zero for a metric whose denominator is zero.',
        '''
@@ -83,7 +178,10 @@ blocks = [
 CHAPTER = chapter('datamining', 'Data Mining and Pattern Discovery',
                   'Explore anomalies, clusters, co-occurrence and text similarity.', 'datascience', 85,
                   ['Describe data preparation', 'Compare clusters and rules', 'Explain why a pattern needs independent validation'],
-                  blocks, [('inertia', 'sum of squared distances from points to their assigned centroid'),
+                  blocks, [('centroid', 'the coordinate-wise mean of the points in a group'),
+                           ('support', 'the share of baskets containing the specified itemset'),
+                           ('TF-IDF', 'a weight combining term frequency in a document with rarity across documents'),
+                           ('inertia', 'sum of squared distances from points to their assigned centroid'),
                            ('lift', 'rule confidence divided by the overall occurrence rate of its consequent'),
                            ('cosine similarity', 'normalised dot product between two vectors')],
                   part='data', file='28.04-datamining.gm')

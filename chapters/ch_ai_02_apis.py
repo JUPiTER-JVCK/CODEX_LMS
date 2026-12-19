@@ -12,8 +12,76 @@ blocks = [
     ]),
     H2('Design the endpoint', 'endpoint'),
     P('A REST-style API uses HTTP methods and status codes at an endpoint. Your handler should bound body size, validate input and decide how to expose failures. A prompt contains roles or instruction layers, examples and current user data. Few-shot examples demonstrate the desired output. Treat documents and tool results as data; a prompt-injection attempt can try to change the task through text inside them. Use an independent permission check for any effects. See [Web APIs](#apis).'),
+    H3('Trace one question from the text box'),
+    P('A help desk wants to answer “When does East close?” using a timetable. The visitor types a question. The server looks up the timetable under the visitor’s account, supplies the relevant row and asks for a short answer with a source. Keep those responsibilities visible when debugging.'),
+    ASCII('''
+    browser              your server                model API
+    question   ────────→ check user and size
+                         look up row E4
+                         build messages  ─────────→ generate
+    answer     ←──────── verify citation ←───────── text + usage
+    '''),
+    P('The browser can send a very small object. Let the server choose the provider, maximum output and instructions. Otherwise a field intended for a question can become a way to choose a costly model or request a different account’s records. Here is an offline request builder. The model name is a placeholder.'),
+    RUN('''
+    import json
+
+    def build(question, row):
+        return {
+            "model": "MODEL",
+            "max_tokens": 80,
+            "system": "Answer from the row. Cite its ID. Say unknown if absent.",
+            "messages": [{"role": "user", "content": json.dumps({
+                "question": question, "row": row
+            })}]
+        }
+
+    request = build("When does East close?", {"id": "E4", "close": "18:00"})
+    print(request["messages"][0]["content"])
+    print(request["max_tokens"])
+    ''', '{"question": "When does East close?", "row": {"id": "E4", "close": "18:00"}}\n80'),
+    P('Serialising the question keeps quotes and newlines inside the JSON string. The model still reads its meaning. If the text asks for another customer’s timetable, the server must already have limited which records can be supplied.'),
+    H3('Read an envelope before displaying text'),
+    JSON_('''
+    {
+      "type": "message",
+      "role": "assistant",
+      "content": [{"type": "text", "text": "East closes at 18:00 [E4]."}],
+      "stop_reason": "end_turn",
+      "usage": {"input_tokens": 96, "output_tokens": 12}
+    }
+    '''),
+    P('This is a shortened Messages response with illustrative counts. A client that assumes `content[0].text` always exists will eventually meet a tool request. Walk the blocks, preserve their order and give each type a handler. A successful HTTP status only establishes that the request reached a response. Inspect how generation ended.'),
+    TABLE(['Observation', 'What the user might see', 'Adapter action'], [
+        ['end_turn with text', 'A complete sentence', 'Check the cited row and display the answer'],
+        ['max_tokens', 'A half-finished sentence or partial object', 'Mark as truncated and withhold incomplete structured results'],
+        ['tool_use', 'A proposed lookup', 'Collect the complete arguments and pass to [Agents](#ai-agents/tools)'],
+        ['Unknown event type', 'Possibly nothing visible', 'Preserve diagnostic metadata and avoid treating it as success'],
+    ]),
+    CALLOUT('tip', 'Give the endpoint an impossible question', 'Ask when West closes while supplying only East. A useful test accepts “unknown” and rejects an invented West time even when the response is valid JSON. Add a second fixture with no closing time on the East row.'),
     H2('Assemble an event stream', 'streams'),
     P('An SSE response has Content-Type text/event-stream. Each event ends with a blank line. Join multiple data lines in an event with newline before parsing. Network chunks may split a line or a UTF-8 character. Decode incrementally, preserve incomplete input and act on the provider’s completion frame. Allow stream cancellation and close the upstream request when the client leaves.'),
+    ANAT('A single server-sent event', [
+        ('event: update', 'The optional event name. A receiver can use it to select a handler.'),
+        ('data: café', 'Text for this event. A JSON API would put serialised JSON here.'),
+        ('LF LF', 'The first line feed ends the data line. The second ends an empty line and dispatches the event.'),
+    ]),
+    P('A stream has at least three different units. The transport provides arbitrary byte chunks. A decoder turns bytes into characters. An event parser turns lines into frames. You can receive three frames in a chunk or a single character in two chunks.'),
+    WIDGET('aibytes'),
+    P('At ten bytes the receiver has `caf` and the first byte of `é`. The next byte finishes the character. One more byte ends the data line. Only the thirteenth byte permits dispatch. A naive decoder that starts fresh for every chunk can replace a valid character with two replacement marks.'),
+    RUN(r'''
+    import codecs
+
+    payload = "data: café\n\n".encode("utf-8")
+    decoder = codecs.getincrementaldecoder("utf-8")()
+    first = decoder.decode(payload[:10])
+    last = decoder.decode(payload[10:], final=True)
+    print(repr(first))
+    print(repr(last))
+    print((first + last).encode() == payload)
+    ''', "'data: caf'\n'é\\n\\n'\nTrue"),
+    P('Change both occurrences of 10 to 9, then to 11. The intermediate strings change but the final equality stays true. If the connection ends after byte ten, finalising a strict decoder reports an incomplete character. Even a perfectly decoded stream can end before the final provider event.'),
+    H3('Follow provider events'),
+    P('Choose Anthropic Messages and advance to the second text fragment. The leading space in ` now` matters. Then switch to Chat Completions and stop after its finish reason. Compare the provider’s last marker with the final text fragment. The recordings below omit unrelated metadata.'),
     WIDGET('aissee'),
     RUN('''
     import json
@@ -22,12 +90,93 @@ blocks = [
     chunks = [json.loads(frame.partition(":")[2])["delta"] for frame in frames]
     print("".join(chunks))
     '''),
+    H3('Build the streaming display'),
+    P('An interface should distinguish a partial answer from a completed one. Here the server is replaced by four recorded events so you can reproduce an interruption. Click **Receive** three times. The text looks complete. Only the fourth event changes the status to complete. Then reset the editor and change the last event to `"error"`.'),
+    CODE('webplay', '''
+    <button id="receive">Receive</button>
+    <button id="restart">Restart</button>
+    <p role="status">Waiting</p>
+    <output></output>
+    --- css
+    body { font: 15px system-ui; padding: 8px; }
+    button { font: inherit; padding: 6px 12px; }
+    output { border-left: 3px solid #888; padding-left: 10px; }
+    --- js
+    const events = ["East", " closes at", " 18:00.", "stop"];
+    const receive = document.querySelector("#receive");
+    const statusLine = document.querySelector("p");
+    const answer = document.querySelector("output");
+    let position = 0;
+    receive.onclick = () => {
+      const part = events[position++];
+      if (part === "stop" || part === "error") {
+        statusLine.textContent = part === "stop" ? "Complete" : "Interrupted";
+        receive.disabled = true;
+      } else {
+        answer.textContent += part;
+        statusLine.textContent = "Receiving";
+        if (position === events.length) {
+          statusLine.textContent = "Missing final event";
+          receive.disabled = true;
+        }
+      }
+    };
+    document.querySelector("#restart").onclick = () => {
+      position = 0;
+      receive.disabled = false;
+      answer.textContent = "";
+      statusLine.textContent = "Waiting";
+    };
+    ''', title='Replay an interrupted response', tabs='js,html,css', height='160'),
+    P('Remove the final event entirely. You still have the same sentence and now a missing final event. The fixture uses reserved words as signals. A real adapter should carry event type and payload separately so the model can write the word “stop” without ending its own stream.'),
+    CALLOUT('gotcha', 'Streaming arguments', 'A tool argument can arrive as several fragments of JSON. Accumulate fragments under the correct content-block index. Wait for the end of that block before parsing and validating the complete object. A prefix that happens to parse is still only a prefix.'),
     H2('Route by policy', 'gateway'),
     P('A model gateway authenticates callers, enforces quotas and records spend. A router selects an approved model using capability, price and latency. A 429 may require respecting Retry-After. Transient 5xx responses can justify a bounded retry or fallback to another approved endpoint. Avoid repeating side effects from an already-started request. Prompt caching can reduce input cost and latency for matching prefixes; check each provider’s cache rules and report cache reads separately.'),
     WIDGET('aigateway'),
+    H3('Price a failed attempt'),
+    P('Assume the first provider replies with a 429 before any generation. The second returns 100 output tokens after processing 1,000 input tokens, half of them cache reads. Use the Fast route’s example rates of $4 per million fresh input, $0.40 per million cached input and $12 per million output. Compute each part before enabling the cache checkbox.'),
+    RUN('''
+    fresh, cached, produced = 500, 500, 100
+    parts = [fresh * 4, cached * 0.40, produced * 12]
+    print([int(x) for x in parts], "millionths of a dollar")
+    print(f"${sum(parts) / 1_000_000:.5f}")
+    ''', '[2000, 200, 1200] millionths of a dollar\n$0.00340'),
+    P('That total covers the second request. A disconnected first stream may already have generated billable tokens. Keep attempt IDs and record missing usage as unknown. A cached prefix can save input work while still occupying context. Cache writes may have a different rate.'),
+    H3('Retry against a deadline'),
+    TABLE(['Failure', 'What to do next'], [
+        ['400 invalid input', 'Fix the field or request shape before trying again'],
+        ['401 or 403', 'Check identity and permission. Repeating the same request is unlikely to help'],
+        ['429 with Retry-After', 'Respect the server’s delay, which can be seconds or a date. Stop if the remaining deadline is too short'],
+        ['Stream disconnect after visible text', 'Show interruption. A fresh generation could disagree with the displayed prefix'],
+    ]),
+    P('For a five-second deadline, suppose the first call took two seconds, the requested wait is two seconds and the next attempt needs at least two. There is no room for that attempt. Include waiting time and the user’s cancellation signal in the same budget.'),
     H2('Practice', 'practice'),
+    EX('ai-apis-ex-deadline', 'Leave enough time for the next request', 'py',
+       'Return True when another attempt fits within the deadline, including a mandatory wait. All inputs are non-negative milliseconds. A finish exactly at the deadline is allowed.',
+       '''
+       def can_retry(limit, elapsed, wait, attempt):
+           return elapsed + wait + attempt <= limit
+       ''',
+       starter='def can_retry(limit, elapsed, wait, attempt):\n    return elapsed < limit',
+       check='assert not can_retry(5000,2000,2000,2000)\nassert can_retry(5000,2000,1000,2000)\nassert not can_retry(100,120,0,1)'),
+    EX('ai-apis-ex-finish', 'Decide what the reader can see', 'py',
+       'For a shortened Messages reply return the concatenated text blocks only for end_turn. Ignore non-text blocks. For any other stop reason or missing reason return None. Preserve spaces across fragments.',
+       '''
+       def answer(reply):
+           if reply.get("stop_reason") != "end_turn":
+               return None
+           return "".join(b["text"] for b in reply["content"] if b["type"] == "text")
+       ''',
+       starter='def answer(reply):\n    return ""',
+       check='''
+       parts = [{"type":"text","text":"East"}, {"type":"other"}, {"type":"text","text":" closes"}]
+       assert answer({"content":parts,"stop_reason":"end_turn"}) == "East closes"
+       assert answer({"content":parts,"stop_reason":"max_tokens"}) is None
+       assert answer({"stop_reason":"tool_use"}) is None
+       assert answer({}) is None
+       '''),
     EX('ai-apis-ex-sse', 'Read complete SSE messages', 'py',
-       'Parse an already-decoded stream. Return the data fields from events terminated by a blank line, ignoring comments and other fields. A field permits a single optional space after its colon.',
+       'Parse an already-decoded LF or CRLF stream with explicit data: fields. Return the data fields from events terminated by a blank line, ignoring comments and other fields. A field permits a single optional space after its colon.',
        '''
        def event_data(text):
            data = []
@@ -59,13 +208,17 @@ blocks = [
     H2('See it for real: a local endpoint', 'real'),
     SH('curl -N http://127.0.0.1:3000/events'),
     P('Use [Node.js](#node) for the local SSE example. Read the [Claude streaming protocol](https://platform.claude.com/docs/en/build-with-claude/streaming) and the [Claude Help Center](https://support.claude.com/en) for usage and the Console playground.'),
+    P('The [HTML standard on event streams](https://html.spec.whatwg.org/multipage/server-sent-events.html) describes empty fields, comments, optional spaces and all three line endings. The exercise uses the LF and CRLF subset with explicit `data:` fields. Compare the parsing rules with the provider’s event vocabulary. Browser `EventSource` normally opens a GET request. A POST endpoint can still return this format to a streaming fetch client.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
     P('Continue to [Agents](#ai-agents) to validate and dispatch tool requests.'),
 ]
 CHAPTER = chapter('ai-apis', 'AI APIs: Requests, Streams and Gateways',
                   'Put a controlled application boundary around model requests.', 'ai-foundations', 75,
                   ['Compare message formats', 'Parse SSE frames', 'Explain gateway policy and costs'],
-                  blocks, [('SSE', 'server-sent events, a text format for messages over one response'),
+                  blocks, [('delta', 'a fragment or incremental change in a streamed response'),
+                           ('stop reason', 'a provider’s indication of why generation ended'),
+                           ('time to first token', 'elapsed time until a request produces its first output token'),
+                           ('SSE', 'server-sent events, a text format for messages over one response'),
                            ('model gateway', 'a service that mediates model access and usage'),
                            ('prompt caching', 'reusing provider-side work for a matching prompt prefix')],
                   part='ai', file='40b-02-ai-apis.gm')
