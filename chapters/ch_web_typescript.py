@@ -53,6 +53,24 @@ blocks = [
     console.log(device.online);
     '''),
     P('This assignment succeeds because the required shape is present. Both variables refer to the same object, so the log prints false. Extra properties on a fresh object literal assigned directly to `Device` can receive an excess-property diagnostic. Assigning an existing compatible object need not strip any fields.'),
+    H2('What exactly has the compiler promised?', 'assignability'),
+    P('A device card displays a name and an online indicator. The inventory service returns thirty fields for each device. Should the card’s author have to describe all thirty? Consider what happens when a future version of the service stops reporting the purchase order. A display that never used that field should be able to keep working.'),
+    P('In TypeScript an object type describes the properties a caller can rely on. Think of a value moving through a doorway. To call the following function, the value needs a string name and a boolean status. The function can use either property without asking again. The manufacturer, serial number and date of purchase play no part in the calculation.'),
+    CODE('ts', '''
+    type Card = { name: string; online: boolean };
+
+    function label(card: Card) {
+      return card.name + (card.online ? " up" : " down");
+    }
+
+    const item = { name: "Hall", online: true, rack: 4 };
+    const text = label(item);
+    const view: Card = item;
+    '''),
+    P('The assignment on the last line gives us a narrower view of the same object. The checker will object to `view.rack` because the declared contract does not promise a rack. The object itself still contains that property. Serialising the view would include it. To send only the displayed fields, build a new object that selects exactly those two fields.'),
+    H3('Why a literal can behave differently'),
+    P('Try passing `{ name: "Hall", online: true, rack: 4 }` directly to `label`. In this position a fresh object literal receives an extra check for unexpected properties. The checker has a good opportunity to catch a spelling mistake when the object is written specifically for the call. In contrast, a previously created inventory record can have many legitimate uses beyond this card.'),
+    P('Remove `online` from the original item and try again. Now even the variable fails the check. Extra information and missing required information create different problems. The function body tells you why. Without a boolean it cannot tell a known offline device from a value that never supplied its status.'),
     H2('Narrow a union', 'narrowing'),
     P('''A literal tag such as state makes a discriminated union. A switch on the tag tells the checker which fields exist in each case. Assign what remains to never to find a newly added case that the switch forgot.'''),
     CODE('ts', '''
@@ -79,6 +97,29 @@ blocks = [
     case "retrying": return "Attempt " + result.attempt;
     '''),
     P('Check **Handle retrying** and trace the remaining possibilities. A default branch that always returned “unknown” would have hidden this new case. Exhaustiveness is especially useful when a protocol gains a state and several screens must change together.'),
+    H2('Making impossible screens difficult to describe', 'state-union'),
+    P('A device panel can be waiting for a reply, showing a device or explaining a failure. Begin with three independently editable properties. A boolean says whether the panel is loading. A device and an error message can each be present or absent. How many combinations have we given the caller?'),
+    P('There are two choices for each property, so there are eight combinations if we consider only presence. Some are easy to draw. A spinner alone makes sense. A device alone makes sense. Now draw a screen with the spinner, a device and an error all at once. Is that a stale device after a refresh failure, or did somebody forget to clear two properties?'),
+    CODE('ts', '''
+    type Panel =
+      | { tag: "waiting" }
+      | { tag: "ready"; device: { name: string } }
+      | { tag: "failed"; reason: string };
+
+    function caption(panel: Panel): string {
+      switch (panel.tag) {
+        case "waiting": return "Looking up device";
+        case "ready": return panel.device.name;
+        case "failed": return panel.reason;
+      }
+      const unhandled: never = panel;
+      return unhandled;
+    }
+    '''),
+    P('The shared property `tag` tells the checker which properties travel together. Inside the ready case, every remaining possibility has a device. The return leaves the function, removing that possibility from the code below. After the third return there should be no possible panel left. The type `never` expresses that empty set.'),
+    H3('A new requirement becomes a useful error'),
+    P('Add a fourth member with tag `refreshing` and an old device. Before editing the function, predict where the checker will complain. The previously unreachable assignment can now receive a refreshing panel. That is a useful reminder to decide what a person should see during refresh.'),
+    P('A union cannot settle that design decision for you. It gives you a precise place to record the outcome and a way to locate other code that relied on the old list being complete. If the interface really can show stale data alongside a warning, give that state a name and make both pieces required there.'),
     H2('Generic functions preserve relationships', 'generics'),
     P('''A generic function describes how the argument and return types relate. extends limits what operations the function may assume. Partial makes fields optional, Pick keeps named fields, Omit removes named fields, Record maps keys to a value type and ReturnType extracts the return type of a function.'''),
     CODE('ts', '''
@@ -103,6 +144,22 @@ blocks = [
       console.log(id, match?.ports ?? "missing");
     }
     ''', 'r2 0\nr3 missing'),
+    H2('Trace a type through a function call', 'generic-inference'),
+    P('Imagine a dashboard that lets a visitor choose which device property to display. Selecting `name` should produce a string. Selecting `online` should produce a boolean. We could declare a result of `string | boolean` for both calls. That would cover every possible value while forgetting something the caller already knows when it names a particular field.'),
+    CODE('ts', '''
+    function readField<T, K extends keyof T>(row: T, key: K): T[K] {
+      return row[key];
+    }
+
+    const sensor = { name: "East", online: true, count: 0 };
+    const locationName = readField(sensor, "name");
+    const available = readField(sensor, "online");
+    const total = readField(sensor, "count");
+    '''),
+    P('Read the first call by substitution. The checker learns `T` from the sensor object. The expression `keyof T` describes the three permitted property names. The literal argument narrows `K` to one of them, `"name"`. The result expression `T[K]` asks for the type stored at that key. In this call it resolves to string. Repeat the substitution for the other calls and you get boolean and number.'),
+    P('Remove the constraint on K on paper. What permission would the function body now be assuming? A caller could pass a key unrelated to the row. The checker could no longer justify indexing T with it. The constraint is useful inside the function as well as at its call sites.'),
+    P('A visitor’s choice read from a form starts as an arbitrary string. Check it against the supported property names first. If the result is still a choice between name and online, the returned value is correspondingly a choice between string and boolean. The function preserves the information available at the call. It cannot infer which option the visitor will choose tomorrow.'),
+    P('Finally try a misspelt key and read the compiler’s suggestion. Compare that with misspelling a heading inside data read from a file. Static checking can inspect the literal in our source immediately. The file needs its own examination when it arrives.'),
     H2('Validate what crosses the boundary', 'boundaries'),
     P('''unknown makes you check before reading a field. any disables those checks. Fetch can return a non-success response or a JSON value of the wrong shape. Check the status, assign the parsed JSON to unknown and validate it. Use strict and noUncheckedIndexedAccess so missing values appear in the type checker. Set moduleResolution to the tool that actually loads the imports.'''),
     FILE('tsconfig.json', '''
@@ -139,6 +196,20 @@ blocks = [
         ['`device.id`', 'string', 'The record already passed the boundary guard'],
     ]),
     P('Try adding `const devices: Device[] = []; console.log(devices[0].id);` to the local file. Compare the error with the [indexed access option](https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html). Repair it with a missing-item branch. The practice task below then tightens the contract to require a non-empty ID and a reported flag.'),
+    H2('When a lookup has no answer', 'missing-values'),
+    P('A rack of devices is numbered from zero. A visitor types position 7. The application holds an array of three names. What comes back from `names[7]`? At runtime JavaScript produces `undefined` for that missing element. Many learners are surprised to find that an ordinary TypeScript array lookup can nevertheless be treated as returning a string.'),
+    P('An array type tells the checker what kind of elements it contains. A general numeric index might arrive from a text box at runtime. The usual array type carries no proof that this particular position exists. Enable `noUncheckedIndexedAccess` alongside strict checking to make this uncertainty visible on ordinary indexed reads. This option needs separate attention even in a strict project.'),
+    CODE('ts', '''
+    function display(names: string[], index: number): string {
+      const found = names[index];
+      if (found === undefined) return "Unknown position";
+      return found === "" ? "Unnamed device" : found.toUpperCase();
+    }
+    '''),
+    P('The local variable holds the result we actually inspected. After the early return, the remaining path has a string. The second test treats a present but empty name as its own condition. A single truthiness test would merge those two cases. A non-null assertion after the lookup would remove the warning while leaving the failed method call possible.'),
+    H3('Which facts belong in the type?'),
+    P('A fixed coordinate pair offers a useful comparison. Declare it as a tuple `[number, number]` and the checker knows positions zero and one exist in a value satisfying that contract. A literal index of two can be rejected immediately. A list of devices can grow while the application runs, so a fixed tuple would misdescribe it.'),
+    P('For an experiment, check the same function with and without the compiler option after temporarily removing the early return. Then put the return back and try a negative index, the first element, an empty string and an index equal to the array length. The last example illustrates why a length of three gives a highest ordinary index of two.'),
     H2('From a text field to a typed port', 'port'),
     P('An HTML number control exposes a string through `value`. An empty box yields the empty string. Converting that with `Number` produces zero. A different control might accept `1e3` as a number even though your written contract only allows decimal digits. Specify the wire format before converting.'),
     P('This live page runs the JavaScript a browser receives. Try `443`, `00080`, an empty field and `1e3`. Open the JavaScript tab and comment out the first line containing an if statement. Which inputs now pass the range check?'),
@@ -243,7 +314,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('typescript', 'TypeScript: Types, Narrowing & Contracts',
-                  'Describe JavaScript values and check the boundary where real data enters.', 'apis', 75,
+                  'Describe JavaScript values and check the boundary where real data enters.', 'apis', 95,
                   ['Model a discriminated union', 'Preserve types with generics', 'Validate an API payload'],
                   blocks, [('discriminated union', 'alternatives distinguished by a shared field with specific literal values'),
                            ('generic', 'a definition parameterised by types that preserve relationships between inputs and outputs'),

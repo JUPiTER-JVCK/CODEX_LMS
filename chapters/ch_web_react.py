@@ -75,6 +75,39 @@ blocks = [
     console.log(queue.reduce((pending, update) => update(pending), snapshot));
     ''', '2'),
     P('This JavaScript model reduces functions in insertion order. In React keep updater functions pure. If you also need to send a booking request, perform it in the relevant event handler. The state calculation may be called again in development to help expose mistakes.'),
+    H2('Which component should remember the selection?', 'state-owner'),
+    P('A device list highlights the selected row. Beside it a details panel shows the selected device, and a toolbar has a Clear button. If the row stores its own selected flag, clicking a second row has to tell the first to switch off. The details panel must find the row that currently believes it is selected. Clearing the choice requires visiting every possible owner.'),
+    P('Draw a small tree with a board at the top and list, details and toolbar underneath. The first place where all three branches meet is the board. Give that component a single selected ID, with an explicit empty value when nothing is selected. The board can pass the ID down to the list and a callback that lets a row request a change.'),
+    CODE('tsx', '''
+    const [selectedId, select] = useState<string | null>(null);
+    const selected = devices.find(d => d.id === selectedId);
+
+    return (<>
+      <DeviceList rows={devices} active={selectedId} onPick={select} />
+      <Details device={selected} />
+      <button onClick={() => select(null)}>Clear</button>
+    </>);
+    '''),
+    P('In this sketch the list calls `onPick` with a device ID. The parent handles the change and renders the children with the next selection. The details panel needs an empty view because the search can return undefined. Storing an entire second copy of the selected device would introduce a synchronisation problem when new readings arrive for that same ID.'),
+    P('Now filter the list so the selected row is hidden. Should the details panel remain open? A technician comparing readings may want the choice to survive filtering. Another product might require every visible detail to have a visible row. Searching the full device collection implements the first interpretation. Searching only the filtered rows hides the details under the second. The selection can still reappear when the filter is removed unless the ID is also cleared.'),
+    P('This choice illustrates why lifting state up is a design tool. It puts the rule where the components that depend on it can share one answer.'),
+    H2('Why a timer remembers yesterday’s screen', 'render-closures'),
+    P('A technician selects East, presses “Remind me” and immediately switches to West. Three seconds later a message says “Check East”. Some developers call this a stale value. The technician may consider it exactly right. Before changing the program, ask which moment the reminder is supposed to describe.'),
+    P('Consider the handler below inside a component. During one render, `site` is the string East. React receives a button whose click handler was created during that call to the component. When the button is pressed, the handler schedules another function for later. JavaScript keeps that function connected to the surrounding variables it uses. This relationship is a **closure**.'),
+    CODE('tsx', '''
+    const [site, setSite] = useState("East");
+
+    function remind() {
+      setTimeout(() => {
+        console.log("Check " + site);
+      }, 3000);
+    }
+    '''),
+    P('Switching to West asks React to render the component again. That new call has its own `site` binding and produces a new handler. It does nothing to the callback already waiting in the browser’s timer queue. The old function can finish its job even though the screen now offers a button created by a different call.'),
+    H3('Two seemingly similar requirements'),
+    P('For “Remind me to check the site I selected”, capturing the original site is useful. For “Show how many reminders are still outstanding”, an old count could be a problem. Suppose three timers begin when the count is zero. If each later sets the completed count to `count + 1` using that captured zero, all three ask for one.'),
+    P('A functional update such as `setCompleted(n => n + 1)` describes a change to the pending count. React can apply three such changes in sequence. The callback can still use its captured site to identify the correct reminder. One part of the same event deliberately remembers the past while another requests an update based on the latest count.'),
+    P('Draw the sequence again with two reminders set for East and one for West. Label the three callbacks with their original sites. Then write the pending count beside each completion. This separates the identity of the task from the order in which it finishes.'),
     H2('Which row owns the draft?', 'identity'),
     P('Suppose a technician is editing the Router row when a sort puts Switch first. With a key based on position, the first child of the same type can keep its draft even though it now represents Switch. With stable device IDs, React can follow the Router child to its new place among siblings.'),
     WIDGET('reacttree'),
@@ -121,6 +154,27 @@ blocks = [
     render();
     ''', title='Who owns these notes?', tabs='js,html,css', height='180'),
     P('Here a map explicitly keeps the inputs alive. React also considers the element type, parent and which children remain mounted. Inspect the two values this example uses as keys. Why would a random key generated on each render clear both drafts?'),
+    H2('Why a copied list can still change the old screen', 'shared-references'),
+    P('A maintenance board shows a list of devices and a second panel comparing the current selection with a saved version. You copy the array, mark a device repaired and update the list. Suddenly the saved version also says repaired. How can a copy reach back into the past?'),
+    P('Imagine an array as a row of numbered slips, each bearing directions to a device card. Spreading an array into a new one copies the slips. Both rows still lead to the same cards. Replacing a slip in one row affects only that row. Writing on a card changes what everyone following either slip will read.'),
+    JSRUN('''
+    const saved = [{ name: "East", fixed: false }];
+    const draft = [...saved];
+    console.log(saved === draft, saved[0] === draft[0]);
+    draft[0].fixed = true;
+    console.log(saved[0].fixed);
+    ''', 'false true\ntrue'),
+    P('Compare the outer arrays with `===` and then compare their first objects. The outer comparison is false. The inner comparison is true. An earlier render that kept a reference to the device can now see data belonging to a later interaction.'),
+    CODE('tsx', '''
+    setDevices(previous => previous.map(device =>
+      device.id === selectedId
+        ? { ...device, fixed: true }
+        : device
+    ));
+    '''),
+    H3('How much needs copying?'),
+    P('The mapping creates a new list. For the matching ID it constructs a new device with the changed field. Other devices can safely be shared if the program treats them as immutable. Their unchanged identity also gives a memoised child a chance to skip work when its other props are unchanged.'),
+    P('What if the repair status lives inside `device.service.fixed`? Spreading the device alone copies the reference to service. Build a new service object, a new device containing that object and a new list containing the device. Trace the route from the changed leaf to the state value. Each container on that route needs its own updated version. Copying the entire inventory on every click would do unnecessary work and hide which entries really changed.'),
     H2('Effects and shared state', 'effects'),
     P('''Use useEffect for synchronising with something outside React, such as a subscription. Include every reactive dependency the effect reads. Return a cleanup function to unsubscribe or abort an in-flight request; React runs cleanup before changing dependencies and on unmount. Keep hooks at the top level of components or custom hooks. A custom hook packages stateful behaviour. useContext makes a value available to descendants and useReducer names state transitions when a view has several coordinated updates.'''),
     FILE('useDevice.ts', '''
@@ -154,6 +208,29 @@ blocks = [
     '''),
     P('An abort signal can stop a fetch. It may arrive after some work has already completed. Check the signal before publishing results from additional asynchronous processing. Associate the displayed record with the selected ID so a previous success cannot masquerade as the new selection during a transition.'),
     P('Read the queue diagrams in [Queueing a Series of State Updates](https://react.dev/learn/queueing-a-series-of-state-updates). Then use [Preserving and Resetting State](https://react.dev/learn/preserving-and-resetting-state) to explain why an editor might deliberately use a new key when the recipient changes.'),
+    H2('When the slower search wins the race', 'effect-race'),
+    P('A search box requests devices after the selected site changes. At time zero the visitor chooses East. A hundred milliseconds later they choose West. West replies after another hundred milliseconds. East takes a full second. A handler that always displays the last reply leaves the West heading above East’s devices.'),
+    TABLE(['Elapsed time', 'Event', 'What the visitor wants'], [
+        ['0 ms', 'East request begins', 'East'],
+        ['100 ms', 'West request begins', 'West'],
+        ['200 ms', 'West responds', 'West'],
+        ['1,000 ms', 'East responds', 'Still West'],
+    ]),
+    P('The most recent reply and the reply to the most recent request are different things. Put one lifetime around each request. A setup starts work for the selected site. When that selection changes, the cleanup retires the earlier work. Only the active lifetime can use its reply to update the display.'),
+    CODE('tsx', '''
+    useEffect(() => {
+      let active = true;
+      loadDevices(site).then(
+        rows => { if (active) setResult({ site, rows }); },
+        error => { if (active) setFailure({ site, error }); }
+      );
+      return () => { active = false; };
+    }, [site]);
+    '''),
+    P('Here `loadDevices` is a stable function defined outside the component that returns a promise. Each setup creates a separate variable. East’s cleanup changes the variable seen by East’s callbacks. West’s setup begins with a new one. Guard the failure handler as well. An old error can be as misleading as old data.'),
+    H3('What happens while the next reply is pending?'),
+    P('An old result can already be stored when the selection changes. Render a loading view when the stored result belongs to a different site. In a complete component, combine success, pending and failure into one request state and track a request ID if repeated visits to the same site must be distinguished. Decide explicitly whether to show the previous data during refresh.'),
+    P('The flag prevents obsolete updates after cleanup. The underlying operation may still consume resources. For a fetch that supports cancellation, an AbortController can also ask it to stop. Test the component with deliberately delayed replies in both orders. A consistently fast development server often hides this bug.'),
     H2('Practice', 'practice'),
     JSRUN('''
     function h(tag, props, ...children) {
@@ -245,7 +322,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('react', 'React and JSX: Components, State & Effects',
-                  'Describe a UI from state and keep browser work at the edges.', 'typescript', 90,
+                  'Describe a UI from state and keep browser work at the edges.', 'typescript', 110,
                   ['Read the JSX transform', 'Model list updates and controlled inputs', 'Use effects with cleanup'],
                   blocks, [('state snapshot', 'the state values seen by one render and the handlers created during it'),
                            ('updater function', 'a function that computes the next state from pending state'),

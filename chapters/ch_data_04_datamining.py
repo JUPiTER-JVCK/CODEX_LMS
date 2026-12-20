@@ -30,6 +30,20 @@ blocks = [
         ('square', 'A negative difference contributes as much as a positive one.'),
         ('sum', 'Combine features. Two nearly identical columns can double the influence of one signal.'),
     ]),
+    H2('What counts as one event?', 'event-construction'),
+    P('A library wants to place books that are often borrowed together on the same display. The export gives a time, a checkout desk and a book title for every scan. The word “together” feels obvious until you try to write the first line of the analysis. Does it mean two books in the same transaction, two books taken home by one person in a week, or two books checked out at the same desk within five minutes?'),
+    TABLE(['Time', 'Receipt', 'Title'], [
+        ['10:01', '41', 'Birds'],
+        ['10:02', '41', 'Trees'],
+        ['10:03', '42', 'Calculus'],
+        ['10:07', '43', 'Birds'],
+        ['10:08', '43', 'Trees'],
+    ]),
+    P('A five-minute bucket beginning at ten puts Calculus beside Birds and Trees. Receipt numbers reveal that the maths book went home separately. In a busy library the bucket method will find many convincing associations simply because the queue moves quickly. In a quiet branch it will occasionally split a genuine pair across the boundary.'),
+    H3('Turning scans into baskets'),
+    P('For a display about books taken home together, collect a set of titles for each receipt. A set counts presence. If a teacher takes six copies of Birds on a single receipt, that is still one occasion on which an accompanying book could have been chosen. A stock planner interested in copies needs a different representation that preserves quantity.'),
+    P('Write out the three sets. Two contain both nature titles. If we count individual scans as our denominator we might report two out of five. The opportunity to observe a pair was a checkout, so the relevant fraction is two out of three. This choice will flow into every association score we compute later.'),
+    P('Inspect refunds, reversed scans and renewals before settling on a rule. A renewal can create a new record without any new visit to the display. Compare the leading pairs with and without renewals. A large change tells us the discovery depends on the definition of a visit. It may reveal a useful pattern in reading habits, but it answers a different question from the one the librarian asked.'),
     H2('Find unusual points and groups', 'groups'),
     P('''A z-score divides distance from the mean by the standard deviation. IQR fences use quartiles instead. A rolling baseline compares with the recent history rather than the whole sample. Choose a window that reflects real seasonal changes and leave future values out of past checks.'''),
     P('''K-means assigns points to the closest centroid and recomputes centroids as means. Inertia is the sum of squared distances to the assigned centroids. Adding clusters can lower inertia without improving interpretation. Plot it against k and inspect the elbow, test more than one seed and examine assignment stability. DBSCAN instead groups dense neighbours and can leave isolated points unassigned.'''),
@@ -51,6 +65,23 @@ blocks = [
         ['One dense and one sparse cloud', 'One density radius may split one cloud or join them', 'Compare several radii and noise counts'],
         ['Many duplicate records', 'Repeated rows give one location extra weight', 'Trace duplicates back to collection events'],
     ]),
+    H2('Why a cluster can move when no point changes', 'initial-centres'),
+    P('Mark five towns along a straight road at kilometres 0, 1, 4, 5 and 9. We want two groups whose members are close to their respective centres. K-means alternates two decisions. Give each town to its nearest centre, then move each centre to the mean position of its assigned towns. Why repeat these decisions instead of doing each once?'),
+    P('Start the centres at 0 and 5. Their boundary is halfway at 2.5. The left group gets 0 and 1. The right group gets 4, 5 and 9. The new means are 0.5 and 6. Their new boundary is 3.25. No town changes sides. We have reached a stable assignment.'),
+    P('Now start at 4 and 9. The first boundary is 6.5. The first four towns go left and the final town stays alone. The means move to 2.5 and 9. The boundary shifts to 5.75. Once again no town changes sides. We have two stable answers to the same problem.'),
+    RUN('''
+    from statistics import mean
+
+    for groups in [([0, 1], [4, 5, 9]), ([0, 1, 4, 5], [9])]:
+        error = 0
+        for group in groups:
+            centre = mean(group)
+            error += sum((x - centre) ** 2 for x in group)
+        print(error)
+    ''', '14.5\n17.0'),
+    H3('Why use squared distances?'),
+    P('The first grouping scores better under the quantity k-means tries to minimise. A town twice as far away contributes four times as much. This explains why a remote observation can pull a centre far from the majority. Multiple starting arrangements give the algorithm more chances to find a good solution. They cannot decide whether the score suits our purpose.'),
+    P('If we were actually placing emergency vehicles, we might care most about the longest travel time. A river crossing could make two nearby towns distant by road. Choosing an objective and a distance measure is a decision about the problem long before it becomes a decision about software.'),
     H2('Association rules', 'rules'),
     P('''For X → Y, support is the fraction of baskets containing both. Confidence is the fraction of X baskets that contain Y. Lift divides confidence by Y’s overall frequency. A common Y can make confidence high even without association. Apriori prunes extensions of an itemset whose support is already below the threshold.'''),
     WIDGET('dmapriori'),
@@ -86,6 +117,26 @@ blocks = [
     print([round(cosine(vectors[0], other), 3) for other in vectors[1:]])
     '''),
     P('The phrases “disk ready” and “disk not ready” share most words. Their close directions can hide opposite meanings. A two-word feature such as `not ready` preserves more context. Compare the [scikit-learn discussion of cosine similarity](https://scikit-learn.org/stable/modules/metrics.html) with its [clustering examples](https://scikit-learn.org/stable/modules/clustering.html) and identify which methods need a distance, a similarity or an explicit feature matrix.'),
+    H2('How a rare word earns its weight', 'word-weighting'),
+    P('Search three repair notes for a similar fault. The first reads “device fan rattles”, the second “device fan stalls” and the third “device cable loose”. A raw count gives device exactly as much weight as rattles in the first note. Yet seeing device tells you almost nothing about which note you have opened.'),
+    P('Begin with the number of documents containing each word. Device appears in three, fan in two and rattles in one. For a simple form of **inverse document frequency**, divide the number of documents by that count and take the natural logarithm. A word in every document gets log of one, or zero. A word in two of the three gets about 0.405. A word unique to one note gets about 1.099.'),
+    RUN('''
+    from math import log
+    notes = ["device fan rattles", "device fan stalls", "device cable loose"]
+    for word in notes[0].split():
+        seen = sum(word in note.split() for note in notes)
+        print(word, round(log(len(notes) / seen), 3))
+    ''', 'device 0.0\nfan 0.405\nrattles 1.099'),
+    P('Multiply a word’s count within one document by this weight to get a simple TF-IDF score. Implementations vary in how they scale counts, smooth the logarithm and normalise the finished vector. If your library produces different numbers, compare its formula with the one above before looking for an arithmetic mistake.'),
+    P('Now give each repair ticket a unique serial number. The serial is as rare as the most informative fault description. It earns an excellent weight despite telling us little about mechanical similarity. A spelling error can have the same effect. Consider separating structured identifiers from the prose before comparing the notes.'),
+    P('Finally add a thousand records from a library where the word device barely occurs. Our original three notes have not changed, but device now distinguishes them from most of the collection. Save the vocabulary and weights used to build an index so that later search queries are compared in the same coordinate system.'),
+    H2('A discovery that vanishes next month', 'multiple-comparisons'),
+    P('A shop sells one hundred different items. How many unordered pairs could appear on a receipt? The first item has ninety-nine possible partners. Multiplying by a hundred counts every pair twice, once from each direction. There are 4,950 pairs to inspect. A search through thousands of small counts offers plenty of opportunities for a spectacular coincidence.'),
+    P('Suppose a screening rule flags five per cent of unrelated pairs by chance under a carefully specified model. If all 4,950 pairs were unrelated under that model, the expected number of flags would be 247.5. We do not need independence to add these expectations. We would need more information about dependence to describe how strongly the total fluctuates. A flagged pair alone is weak evidence after such a search.'),
+    H3('Give the discovery a second chance to fail'),
+    P('Use the first month to generate ideas. Choose a small set of candidate pairs and write down what would count as a useful repeat, including a minimum number of baskets and an improvement over the ordinary purchase rate. Freeze that list before examining the next month. A fresh month now tests a specific prediction instead of supplying more material for the original search.'),
+    P('Imagine the winning pair is candles and batteries. During the discovery month a storm warning sent people shopping for emergency supplies. The association disappears in calm weather. That may be a genuine pattern tied to a rare condition. Check promotion calendars, stock availability and events before deciding whether to recommend the pair every day.'),
+    P('To separate popularity from pairing, try a paper simulation. Keep each receipt’s candle indicator fixed and shuffle the battery indicators between receipts. This preserves how often each item appears while breaking their original alignment. Count overlaps and repeat. If weekends have very different buying patterns, shuffle within comparable days. The way you shuffle states which features you regard as ordinary background variation.'),
     H2('Turn a pattern into an alert', 'baseline'),
     P('A switch typically records two or three short interruptions an hour. A count of nine stands out. Should that observation also influence the threshold used to judge it? Compare each new hour with the three completed hours immediately before it. Trace the window as the burst moves through it.'),
     STEP('Keep the current observation outside its own baseline',
@@ -176,7 +227,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('datamining', 'Data Mining and Pattern Discovery',
-                  'Explore anomalies, clusters, co-occurrence and text similarity.', 'datascience', 85,
+                  'Explore anomalies, clusters, co-occurrence and text similarity.', 'datascience', 105,
                   ['Describe data preparation', 'Compare clusters and rules', 'Explain why a pattern needs independent validation'],
                   blocks, [('centroid', 'the coordinate-wise mean of the points in a group'),
                            ('support', 'the share of baskets containing the specified itemset'),

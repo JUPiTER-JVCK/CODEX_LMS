@@ -139,6 +139,18 @@ blocks = [
           6: 'Charge the passage once. Watch the room counter decrease.',
           'end': 'Two passages fit. The remaining 600 tokens are too few for the third.'}),
     P('A different policy could skip the long passage and look for a shorter one. That can use more space and still make the answer worse. Ask whether the passage carries the fact you need, then inspect its source and date.'),
+    H2('How a number comes to stand for a word', 'embedding-space'),
+    P('Imagine printing a dictionary on cards, shuffling them and numbering them from zero. Card 41 says “kite”, card 42 says “otherwise” and card 900 says “glider”. What would it mean to subtract 41 from 900? The result tells us how far apart two cards ended up in a drawer. If we shuffled again, the distance would change even though a kite and a glider would still have much in common.'),
+    P('A token identifier has this same problem. A model needs a way to calculate with tokens that can express several similarities at once. To see how, forget neural networks for a moment and draw up a survey of sentences. For each object, count how often it occurs near the words “flies”, “string” and “paper”. Here are invented counts from three equally sized samples.'),
+    TABLE(['Object', 'flies', 'string', 'paper'], [
+        ['kite', '8', '6', '2'],
+        ['glider', '8', '0', '3'],
+        ['envelope', '0', '0', '9'],
+    ]),
+    P('Read each row as a point in a room. Walk eight steps east, six steps north and two steps up to reach the kite. Which other point is nearest? Compare the differences one direction at a time. The glider differs by zero, six and one. Squaring and adding gives 37. The envelope differs by eight, six and seven, giving 149. Taking square roots would give distances in steps, but we can already rank them.'),
+    H3('What decides the shape of the room?'),
+    P('Replace “flies” and “string” with “fold” and “stamp”. We have changed the questions our survey asks. A paper kite might now sit closer to stationery. Similarity depends on what we chose to measure. An embedding learned by a model goes further. Training adjusts the coordinates themselves to help with prediction. Individual directions rarely come with convenient names like those printed over our table.'),
+    P('An embedding table with 32,000 vocabulary entries and 512 coordinates per entry holds 16,384,000 numbers. Looking up four tokens selects four rows, including repeats. Moving a row during training can affect every later sentence containing that token. During ordinary inference the table stays fixed. What changes from sentence to sentence is the representation built on top of each row.'),
     H2('Inside a transformer', 'attention'),
     P('Consider “A blue kite flies”. Suppose we want the representation of `kite` to carry information about its colour. A transformer starts with an **embedding**, a row of numbers looked up by token ID. Position information helps distinguish “kite lifts child” from “child lifts kite”. Each layer then gives tokens a way to combine information.'),
     ASCII('''
@@ -177,6 +189,19 @@ blocks = [
     P('Subtracting the same maximum from every score divides each exponential by the same number. The ratio survives and large positive exponents disappear. Try `[1000, 1002, 1001]`. Next set all scores equal. Each value now gets a third of the weight.'),
     P('A real layer combines several heads, mixes their outputs and applies further learned transformations to each position. Residual connections add a path for the previous representation and normalisation controls scale. A bright cell describes one mixing operation. It cannot by itself explain a complete model decision.'),
 
+    H2('How the same token acquires two meanings', 'contextual-meaning'),
+    P('Read “The child wound the string around the reel” and “The parser read the string from the file”. Stop as soon as you see “string” in each. Which earlier words let you predict what sort of thing is coming next? How far would you have to look back if the previous word were all you could see?'),
+    P('Suppose the spelling and preceding space give exactly the same token in both cases. The lookup returns the same starting row. A contextual representation has to retain enough of that original information to identify the word while picking up clues from its neighbours. We can model one small part of this with two coordinates. Let the first carry evidence for a physical material and the second for program text.'),
+    RUN('''
+    base = [1, 1]
+    for clue in ([4, 0], [0, 4]):
+        mixed = [x + 0.75 * y for x, y in zip(base, clue)]
+        print(mixed)
+    ''', '[4.0, 1.0]\n[1.0, 4.0]'),
+    P('Here a head sends three quarters of its attention to a useful clue and the rest to a position whose value is zero. Adding its contribution to the starting row is a small example of a **residual connection**. Set the fraction to zero. Both sentences now give the same result, yet the information we started with survives. If we had simply replaced the row with the contribution, both results would be zero.'),
+    H3('Why stack layers?'),
+    P('In “The child picked up a reel. It held a length of string”, one position can first gather information connecting “it” to the reel. Another layer can use the enriched representation of “it” when working on “held”. Within one ordinary attention layer the positions read the rows entering that layer. A position cannot read a neighbour’s freshly computed output until a later stage.'),
+    P('This also explains a limitation of reading a single coloured attention grid. The row receiving little weight may have passed its information to a different position earlier. Conversely, a position with a large share might contribute a value close to zero. To investigate a proposed explanation, compare outputs after changing a single clue in an otherwise identical sentence. Repeat with several phrasings before generalising.'),
     H2('From a score to the next word', 'sampling'),
     P('The last position produces one raw score, or **logit**, for each possible next token. Softmax appears again, this time across the vocabulary. Greedy decoding keeps the highest score. Sampling lays the probabilities end to end and draws a position on that line. The chosen token goes back into the sequence and the process repeats.'),
     WIDGET('aisample'),
@@ -189,6 +214,19 @@ blocks = [
     CALLOUT('warn', 'A plausible completion can be wrong', 'A model may fill in a believable page number for an article it never received. Give it a short passage with numbered lines and ask for a quote and line number. Check the substring against the source. Repeat with a question the passage cannot answer. Score correct abstentions as well as correct quotes.'),
     H3('When does generation end?'),
     P('An end token can indicate a completed turn. Other runs stop because an output limit was reached or the application cancelled a request. A response ending halfway through a JSON object needs a different recovery path from a complete “I don’t know”. Keep that distinction when building the [API adapter](#ai-apis).'),
+    H2('Why the most likely first word can lose', 'sequence-scores'),
+    P('A forecasting game pays a point only if you guess both words on a hidden card. Sixty of a hundred cards begin with “blue”. The other forty begin with “red”. If the game ended after one word you would pick blue. Now look at the backs of the cards.'),
+    TABLE(['First word', 'Second word', 'Share within that colour', 'Cards out of 100'], [
+        ['blue', 'kite', '30 / 60', '30'],
+        ['blue', 'sky', '30 / 60', '30'],
+        ['red', 'kite', '36 / 40', '36'],
+        ['red', 'sky', '4 / 40', '4'],
+    ]),
+    P('The most frequent complete pair is “red kite”. Given red, kite follows nine times out of ten. To recover its share of the whole deck, start with the forty per cent that reached red and take nine tenths of that group. Multiplication works because the second probability already depends on the first choice. Treating the words as independent would give the wrong answer.'),
+    P('A decoder choosing the largest score at every step immediately discards both red continuations. Keeping several promising prefixes alive for a while is the idea behind **beam search**. With room for both colours in this game we can examine all four endings. With a large vocabulary even a generous beam throws away most possibilities, and a discarded prefix can still have an excellent ending.'),
+    H3('Comparing answers of different lengths'),
+    P('Suppose a model assigns 0.5 to “yes” and then 0.9 to stopping. The complete answer scores 0.45. An alternative has 0.5 for “of”, 0.9 for “course” and 0.9 for stopping. Its product is 0.405. Both have locally plausible steps. Adding steps introduces more factors at most one, so deciding how to compare lengths matters.'),
+    P('For long sequences software often adds logarithms of probabilities. This preserves the ordering of products and avoids rounding tiny products down to zero. Dividing that sum by length changes the scoring rule. Try it on the two answers. The second has a higher average log probability even though the first has a higher product. Neither calculation tells us whether “yes” is a truthful answer to the question. For that we need evidence outside the scoring rule.'),
     H2('Find a passage before answering', 'retrieval'),
     P('Suppose a club changes the closing time for its kite workshop every winter. Training a model again for each timetable edit would be expensive and difficult to audit. Instead, store each paragraph with a stable ID, retrieve a few likely matches and include their text in the question. This arrangement is called retrieval-augmented generation, or RAG.'),
     ASCII('''
@@ -334,7 +372,7 @@ blocks = [
     P('Continue to [AI APIs](#ai-apis) for requests, usage and streams.'),
 ]
 CHAPTER = chapter('ai-foundations', 'AI Foundations: Models, Tokens and Weights',
-                  'Train a tiny predictor, trace attention, sample the next token and size a local model.', 'terraform', 105,
+                  'Train a tiny predictor, trace attention, sample the next token and size a local model.', 'terraform', 120,
                   ['Distinguish training from inference', 'Trace attention and token selection', 'Budget and verify retrieved evidence', 'Read and size a GGUF file'],
                   blocks, [('language model', 'a model that assigns probabilities to sequences of tokens'),
                            ('RAG', 'retrieval-augmented generation, supplying selected evidence to a generator'),

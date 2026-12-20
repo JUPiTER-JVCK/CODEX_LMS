@@ -62,6 +62,19 @@ blocks = [
         print("rebound", edits, "new", added)
     ''', "rebound [0, 1, 2] new [3]\nrebound [] new ['cache']"),
     CALLOUT('tip', 'Choose a durable key', 'If the display name can change, use a durable service ID as the key and store the label as a value. A set collapses duplicate names. Map keys must be available while planning, so an ID allocated only after creation is a poor key for this run.'),
+    H2('How can a plan contain an unknown value?', 'plan-unknowns'),
+    P('A builder can order two doors before the supplier assigns a serial number to either one. The design specifies how many openings exist and which door belongs in each. Serial numbers become important when the building is handed over. Planning infrastructure involves a similar distinction between knowing which objects should exist and knowing every detail those objects will eventually have.'),
+    P('Look at the two service names in the configuration above. The expression `toset(["catalogue", "status"])` gives Terraform the complete set of keys before it changes anything. It can give each instance an address and compare those addresses with the bindings it already holds. An attribute such as the ID of a new object might be assigned only when the provider creates it.'),
+    TABLE(['Expression on the first plan', 'What the planner can know'], [
+        ['Number of distinct service names', 'Two'],
+        ['Name for the catalogue instance', 'catalogue'],
+        ['ID assigned to a new environment object', 'May be known only after apply'],
+        ['Whether the service refers to the environment', 'Known from the expression'],
+    ]),
+    P('An unknown value is a placeholder for information expected later. A known `null` generally represents an absence or omission. An empty string is a specific value containing no characters. Try describing each of these to a form designer. A field waiting for an assigned number, an optional field that was omitted and a submitted blank string can require three different treatments.'),
+    H3('The point where uncertainty blocks planning'),
+    P('Suppose we replace the service names with a set of IDs that a provider will generate for new objects. The plan now needs those IDs to name the very instances it must compare with state. Even knowing the number of IDs may be insufficient because a set can collapse duplicates and the keys themselves determine identity.'),
+    P('Use known service names as the keys of a map and put generated IDs in its values. A consumer can refer to each instance by its stable name while allowing the corresponding ID to arrive later. Each time a plan reports an unknown, ask whether the missing information determines an address or simply supplies a property of an already identified object.'),
     H2('Read the dependency graph', 'graph'),
     P('''The reference to terraform_data.environment.output supplies a dependency automatically. Use depends_on only when the dependency has no expression reference, for example when a policy must exist before a service can start but its ID is not an argument. Independent graph branches can run in parallel. A dependency cycle has no valid starting point.'''),
     H3('Trace the arrows in main.tf'),
@@ -83,6 +96,18 @@ blocks = [
         ['+/-', 'Create then destroy replacement', 'Can both objects exist at once?'],
     ]),
     WIDGET('tfplan'),
+    H2('Read a disagreement between three records', 'drift-decisions'),
+    P('A service had three workers after the last successful apply. Someone raised it to five in the service console during a busy afternoon. The configuration still says three. Open a fresh ordinary plan with access to the service. What should the tool suggest? First separate three statements that often get compressed into the word “current”.'),
+    P('The configuration describes the desired count under review. The saved state records a previous understanding of the object bound to a particular address. The provider can read what the service reports now. During a normal plan with refresh enabled the observed five can become the starting point for a proposed move back to three.'),
+    TABLE(['Source', 'Worker count', 'Question to ask'], [
+        ['Reviewed configuration', '3', 'Is this still the intended capacity?'],
+        ['Earlier state', '3', 'Which object did the last run manage?'],
+        ['Fresh provider read', '5', 'Who changed the service and why?'],
+    ]),
+    H3('Two reasonable decisions from the same plan'),
+    P('If five workers were needed only for a one-hour event, returning to three may be exactly right after the event ends. If five fixed a recurring capacity problem, returning to three could recreate an outage. Update the configuration through review and inspect a new plan if five is now the agreed target. The software can show the discrepancy. It cannot recover the operator’s reason from the number alone.'),
+    P('A refresh-only plan asks a narrower question about recording observed changes in state and outputs. Applying that plan can record five while leaving the configuration at three. The next ordinary plan can still propose going back to three. Recording an observation and changing the desired count are separate decisions.'),
+    P('Imagine an automatic scaler is also adjusting the worker count every minute. Two controllers now have competing ideas of what the number should be. Agree which controller owns capacity after creation. If the team deliberately delegates later changes, document the boundary and consider a narrowly scoped lifecycle rule for that attribute. Ignoring all changes would also hide unrelated differences the team still needs to see.'),
     H2('Rehearse a rename in a disposable directory', 'rename'),
     P('Save the first example as `main.tf` in a new empty directory with a local backend. It contains three built-in objects, and its only outputs describe values. Inspect the initial plan. With these exact resources and no existing state it should propose three additions.'),
     SH('''
@@ -150,6 +175,31 @@ blocks = [
         console.log(live);
         '''),
     P('Try `[1, 1, -1, -1]` next. Two simultaneous replacements break the quota. This simulation counts allocations. A newly created worker can exist for a minute before passing a health check. A real rollout needs a readiness condition as well as a capacity calculation.'),
+    H2('Draw a boundary around a module', 'module-boundary'),
+    P('Two teams need a catalogue service. One calls its environment “training” and the other “production”. A first attempt gives each team a copy of the same resource files. Six months later a naming rule changes. One copy gets the fix. The other keeps generating old names. A module offers a way to share that decision while leaving the environment name to each caller.'),
+    P('Think of a module as a directory of configuration with a public contract. Input variables describe decisions the caller makes. Inside the directory, expressions and resources implement the shared behaviour. Outputs name the results other configurations are allowed to depend on. A caller can include two instances of the same module under different names.'),
+    CODE('hcl', '''
+    module "training" {
+      source      = "./service"
+      environment = "training"
+    }
+
+    module "production" {
+      source      = "./service"
+      environment = "production"
+    }
+    '''),
+    P('This sketch assumes a neighbouring `service` directory that declares the environment input. Both instances read the same source and have distinct addresses. An internal resource named `terraform_data.environment` in the first instance would live at `module.training.terraform_data.environment`. Changing the source can affect both instances in the next plan. Sharing code and sharing an object are different commitments.'),
+    P('Suppose another component needs a display name. An output called `display_name` lets the caller use `module.training.display_name` even if the module later computes the name in a different way. Returning every internal object would encourage callers to rely on implementation details. Change one of those details and the supposed local refactor spreads into several callers.'),
+    P('Before creating a module, list two likely callers and mark what they genuinely need to vary. If every resource argument becomes a variable, the module may be adding a second vocabulary without making any decisions easier. A useful boundary keeps a rule together, explains the few choices that remain and exposes enough information for the next piece of the configuration to work.'),
+    H2('What survives a half-finished apply?', 'partial-apply'),
+    P('The plan proposes an environment and two services. Creation of the environment succeeds. The catalogue service succeeds. The status service fails because the project has reached a quota. The command exits with an error. Which objects would you expect to find if you inspected the project now?'),
+    P('A graph orders work and allows independent operations to run concurrently. It does not provide one database transaction across every service involved. Earlier successful operations can remain in place when a later operation fails. Where possible Terraform records completed changes in state. The final error describes the outcome of the run as a whole. It is a poor inventory.'),
+    H3('Reconstruct the last reliable observation'),
+    P('Begin with the operation log. Distinguish an explicit refusal before creation from a timeout after a request was sent. In the quota case, confirm which instances the service actually lists and compare their identities with the bindings recorded by the tool. A fresh plan after the quota is resolved may show only the missing status service to create. Read it as a new proposal.'),
+    P('A network break creates a harder case. The remote service might have accepted the status request while the provider never received its identifier. The next plan may propose creation because state has no binding for that address. Check the service’s activity record and the exact project before accepting another creation. If the object exists, follow the provider’s supported reconciliation or import procedure after verifying ownership.'),
+    P('For a paper rehearsal, put three columns beside the dependency graph labelled proposed, confirmed by service and recorded in state. Mark the boxes after each simulated response. Interrupt the run just before recording the second service. Which boxes disagree now? Repeat with a failure before the request ever leaves the machine. Those two interruptions can print similar messages and still demand different recovery work.'),
+    P('State locking reduces the risk of simultaneous writers to the same state. It cannot roll back a remote operation or prevent a different administrator from using the service console. Keep the record of what happened until the observed objects, bindings and intended configuration agree again.'),
     H2('Practice', 'practice'),
     EX('terraform-ex-keys', 'Identify changed bindings', 'py',
        'Compare two maps of address to service name. Return the sorted existing addresses whose names changed. Leave additions and removals out of this result.',
@@ -236,7 +286,7 @@ blocks = [
 
 CHAPTER = chapter('terraform', 'Terraform and OpenTofu: Infrastructure as Code',
                   'Model desired infrastructure, inspect the graph and read plans before applying.',
-                  'cloud', 90, ['Read HCL and infer dependencies', 'Recognise drift and protect state', 'Review a plan safely'],
+                  'cloud', 110, ['Read HCL and infer dependencies', 'Recognise drift and protect state', 'Review a plan safely'],
                   blocks, [('resource address', 'the path identifying a resource or instance in a configuration'),
                            ('moved block', 'a declaration mapping an earlier address to its new location'),
                            ('state lock', 'coordination that prevents concurrent writers from updating the same state'),

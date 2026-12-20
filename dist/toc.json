@@ -951,9 +951,14 @@
    "title": "GitHub: Pull Requests, Collaboration & Actions",
    "sub": "Take a local commit through review and repeatable checks.",
    "part": "found",
-   "time": 65,
+   "time": 85,
    "level": "core",
    "sections": [
+    {
+     "id": "places-and-pointers",
+     "text": "Where does a change live?",
+     "level": 2
+    },
     {
      "id": "repository",
      "text": "Repositories, forks and authentication",
@@ -965,8 +970,18 @@
      "level": 2
     },
     {
+     "id": "semantic-conflict",
+     "text": "When a clean merge breaks the catalogue",
+     "level": 2
+    },
+    {
      "id": "rules",
      "text": "Issues, ownership and rules",
+     "level": 2
+    },
+    {
+     "id": "workflow-event",
+     "text": "Read a workflow from the event backwards",
      "level": 2
     },
     {
@@ -977,6 +992,11 @@
     {
      "id": "revisions",
      "text": "Follow a check across two pushes",
+     "level": 2
+    },
+    {
+     "id": "integration-history",
+     "text": "How much history should a merge keep?",
      "level": 2
     },
     {
@@ -7220,9 +7240,14 @@
    "title": "Working with CSV and Tabular Data",
    "sub": "Read quoted records, validate a schema and summarise a table.",
    "part": "data",
-   "time": 65,
+   "time": 85,
    "level": "core",
    "sections": [
+    {
+     "id": "text-decoding",
+     "text": "Before the first comma there are bytes",
+     "level": 2
+    },
     {
      "id": "grammar",
      "text": "Read rows with a grammar",
@@ -7234,13 +7259,28 @@
      "level": 2
     },
     {
+     "id": "column-contract",
+     "text": "How to give a column a meaning",
+     "level": 2
+    },
+    {
      "id": "clean",
      "text": "Clean and aggregate",
      "level": 2
     },
     {
+     "id": "streaming-records",
+     "text": "Why a row can cross a read boundary",
+     "level": 2
+    },
+    {
      "id": "roundtrip",
      "text": "Prove an export can be read back",
+     "level": 2
+    },
+    {
+     "id": "import-ledger",
+     "text": "Can you account for every incoming record?",
      "level": 2
     },
     {
@@ -7276,7 +7316,7 @@
    "title": "SQL and Relational Databases",
    "sub": "Model related records, query them and protect writes.",
    "part": "data",
-   "time": 90,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
@@ -7285,8 +7325,18 @@
      "level": 2
     },
     {
+     "id": "functional-dependencies",
+     "text": "How a table grows out of a question",
+     "level": 2
+    },
+    {
      "id": "query",
      "text": "Select, join and aggregate",
+     "level": 2
+    },
+    {
+     "id": "outer-filter",
+     "text": "Follow a missing site through a query",
      "level": 2
     },
     {
@@ -7300,8 +7350,18 @@
      "level": 2
     },
     {
+     "id": "index-order",
+     "text": "Why the order of columns in an index matters",
+     "level": 2
+    },
+    {
      "id": "transactions",
      "text": "Write changes safely",
+     "level": 2
+    },
+    {
+     "id": "conditional-write",
+     "text": "Two people try to claim the last port",
      "level": 2
     },
     {
@@ -7337,7 +7397,7 @@
    "title": "Data Science and Exploratory Analysis",
    "sub": "Measure distributions, detect bias and communicate the limits of a sample.",
    "part": "data",
-   "time": 75,
+   "time": 95,
    "level": "intermediate",
    "sections": [
     {
@@ -7346,8 +7406,18 @@
      "level": 2
     },
     {
+     "id": "selection",
+     "text": "Who never made it into the sample?",
+     "level": 2
+    },
+    {
      "id": "distribution",
      "text": "Read the shape of the data",
+     "level": 2
+    },
+    {
+     "id": "measurement-error",
+     "text": "How a measurement changes the story",
      "level": 2
     },
     {
@@ -7363,6 +7433,16 @@
     {
      "id": "resampling",
      "text": "How uncertain is the centre?",
+     "level": 2
+    },
+    {
+     "id": "resampling-units",
+     "text": "How much does the unit of resampling matter?",
+     "level": 2
+    },
+    {
+     "id": "causal-comparison",
+     "text": "Did the new route actually help?",
      "level": 2
     },
     {
@@ -7398,7 +7478,7 @@
    "title": "Data Mining and Pattern Discovery",
    "sub": "Explore anomalies, clusters, co-occurrence and text similarity.",
    "part": "data",
-   "time": 85,
+   "time": 105,
    "level": "intermediate",
    "sections": [
     {
@@ -7407,8 +7487,18 @@
      "level": 2
     },
     {
+     "id": "event-construction",
+     "text": "What counts as one event?",
+     "level": 2
+    },
+    {
      "id": "groups",
      "text": "Find unusual points and groups",
+     "level": 2
+    },
+    {
+     "id": "initial-centres",
+     "text": "Why a cluster can move when no point changes",
      "level": 2
     },
     {
@@ -7419,6 +7509,16 @@
     {
      "id": "text",
      "text": "Compare text",
+     "level": 2
+    },
+    {
+     "id": "word-weighting",
+     "text": "How a rare word earns its weight",
+     "level": 2
+    },
+    {
+     "id": "multiple-comparisons",
+     "text": "A discovery that vanishes next month",
      "level": 2
     },
     {
@@ -7459,12 +7559,17 @@
    "title": "Computer Vision with OpenCV",
    "sub": "Follow an image from pixel values through masks and features.",
    "part": "data",
-   "time": 85,
+   "time": 105,
    "level": "intermediate",
    "sections": [
     {
      "id": "pixels",
      "text": "Find a pixel without looking at a picture",
+     "level": 2
+    },
+    {
+     "id": "light-and-colour",
+     "text": "Why the same label changes colour",
      "level": 2
     },
     {
@@ -7478,6 +7583,11 @@
      "level": 2
     },
     {
+     "id": "border-rule",
+     "text": "What a filter does at the edge of a photograph",
+     "level": 2
+    },
+    {
      "id": "shapes",
      "text": "Clean regions and measure shapes",
      "level": 2
@@ -7485,6 +7595,16 @@
     {
      "id": "geometry",
      "text": "Change the geometry",
+     "level": 2
+    },
+    {
+     "id": "image-resampling",
+     "text": "Where does a rotated pixel land?",
+     "level": 2
+    },
+    {
+     "id": "calibration",
+     "text": "Turning pixels into measurements",
      "level": 2
     },
     {
@@ -7520,7 +7640,7 @@
    "title": "Machine Learning Fundamentals",
    "sub": "Train a small model and evaluate it on data it did not see.",
    "part": "data",
-   "time": 95,
+   "time": 115,
    "level": "intermediate",
    "sections": [
     {
@@ -7529,8 +7649,18 @@
      "level": 2
     },
     {
+     "id": "point-in-time",
+     "text": "Rebuild the world as it looked at noon",
+     "level": 2
+    },
+    {
      "id": "fit",
      "text": "Fit a line and a classifier",
+     "level": 2
+    },
+    {
+     "id": "gradient-intuition",
+     "text": "Follow a mistake back to a weight",
      "level": 2
     },
     {
@@ -7539,8 +7669,18 @@
      "level": 2
     },
     {
+     "id": "calibration",
+     "text": "When a score of 0.8 should mean eight in ten",
+     "level": 2
+    },
+    {
      "id": "generalisation",
      "text": "Generalisation, regularisation and networks",
+     "level": 2
+    },
+    {
+     "id": "hidden-layers",
+     "text": "What a hidden layer adds to a straight line",
      "level": 2
     },
     {
@@ -10014,7 +10154,7 @@
    "title": "TypeScript: Types, Narrowing & Contracts",
    "sub": "Describe JavaScript values and check the boundary where real data enters.",
    "part": "web",
-   "time": 75,
+   "time": 95,
    "level": "intermediate",
    "sections": [
     {
@@ -10023,8 +10163,18 @@
      "level": 2
     },
     {
+     "id": "assignability",
+     "text": "What exactly has the compiler promised?",
+     "level": 2
+    },
+    {
      "id": "narrowing",
      "text": "Narrow a union",
+     "level": 2
+    },
+    {
+     "id": "state-union",
+     "text": "Making impossible screens difficult to describe",
      "level": 2
     },
     {
@@ -10033,8 +10183,18 @@
      "level": 2
     },
     {
+     "id": "generic-inference",
+     "text": "Trace a type through a function call",
+     "level": 2
+    },
+    {
      "id": "boundaries",
      "text": "Validate what crosses the boundary",
+     "level": 2
+    },
+    {
+     "id": "missing-values",
+     "text": "When a lookup has no answer",
      "level": 2
     },
     {
@@ -10075,7 +10235,7 @@
    "title": "React and JSX: Components, State & Effects",
    "sub": "Describe a UI from state and keep browser work at the edges.",
    "part": "web",
-   "time": 90,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
@@ -10089,13 +10249,33 @@
      "level": 2
     },
     {
+     "id": "state-owner",
+     "text": "Which component should remember the selection?",
+     "level": 2
+    },
+    {
+     "id": "render-closures",
+     "text": "Why a timer remembers yesterday’s screen",
+     "level": 2
+    },
+    {
      "id": "identity",
      "text": "Which row owns the draft?",
      "level": 2
     },
     {
+     "id": "shared-references",
+     "text": "Why a copied list can still change the old screen",
+     "level": 2
+    },
+    {
      "id": "effects",
      "text": "Effects and shared state",
+     "level": 2
+    },
+    {
+     "id": "effect-race",
+     "text": "When the slower search wins the race",
      "level": 2
     },
     {
@@ -10331,12 +10511,17 @@
    "title": "Terraform and OpenTofu: Infrastructure as Code",
    "sub": "Model desired infrastructure, inspect the graph and read plans before applying.",
    "part": "srv",
-   "time": 90,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
      "id": "hcl",
      "text": "Describe the objects",
+     "level": 2
+    },
+    {
+     "id": "plan-unknowns",
+     "text": "How can a plan contain an unknown value?",
      "level": 2
     },
     {
@@ -10350,6 +10535,11 @@
      "level": 2
     },
     {
+     "id": "drift-decisions",
+     "text": "Read a disagreement between three records",
+     "level": 2
+    },
+    {
      "id": "rename",
      "text": "Rehearse a rename in a disposable directory",
      "level": 2
@@ -10357,6 +10547,16 @@
     {
      "id": "delivery",
      "text": "Modules and delivery",
+     "level": 2
+    },
+    {
+     "id": "module-boundary",
+     "text": "Draw a boundary around a module",
+     "level": 2
+    },
+    {
+     "id": "partial-apply",
+     "text": "What survives a half-finished apply?",
      "level": 2
     },
     {
@@ -10399,7 +10599,7 @@
    "title": "AI Foundations: Models, Tokens and Weights",
    "sub": "Train a tiny predictor, trace attention, sample the next token and size a local model.",
    "part": "ai",
-   "time": 105,
+   "time": 120,
    "level": "intermediate",
    "sections": [
     {
@@ -10413,13 +10613,28 @@
      "level": 2
     },
     {
+     "id": "embedding-space",
+     "text": "How a number comes to stand for a word",
+     "level": 2
+    },
+    {
      "id": "attention",
      "text": "Inside a transformer",
      "level": 2
     },
     {
+     "id": "contextual-meaning",
+     "text": "How the same token acquires two meanings",
+     "level": 2
+    },
+    {
      "id": "sampling",
      "text": "From a score to the next word",
+     "level": 2
+    },
+    {
+     "id": "sequence-scores",
+     "text": "Why the most likely first word can lose",
      "level": 2
     },
     {
@@ -10471,7 +10686,7 @@
    "title": "AI APIs: Requests, Streams and Gateways",
    "sub": "Put a controlled application boundary around model requests.",
    "part": "ai",
-   "time": 75,
+   "time": 95,
    "level": "intermediate",
    "sections": [
     {
@@ -10480,13 +10695,33 @@
      "level": 2
     },
     {
+     "id": "turn-history",
+     "text": "What the server remembers between turns",
+     "level": 2
+    },
+    {
      "id": "streams",
      "text": "Assemble an event stream",
      "level": 2
     },
     {
+     "id": "response-layers",
+     "text": "Three kinds of success in one reply",
+     "level": 2
+    },
+    {
+     "id": "request-timeline",
+     "text": "Where the waiting time goes",
+     "level": 2
+    },
+    {
      "id": "gateway",
      "text": "Route by policy",
+     "level": 2
+    },
+    {
+     "id": "ambiguous-delivery",
+     "text": "When a request disappears halfway through",
      "level": 2
     },
     {
@@ -10522,12 +10757,17 @@
    "title": "AI Agents: Loops, Tools, Memory and Policy",
    "sub": "Run an agent loop with explicit capabilities and stopping rules.",
    "part": "ai",
-   "time": 85,
+   "time": 105,
    "level": "intermediate",
    "sections": [
     {
      "id": "workflow",
      "text": "Which step needs a model?",
+     "level": 2
+    },
+    {
+     "id": "evidence-plan",
+     "text": "What would count as a complete answer?",
      "level": 2
     },
     {
@@ -10541,13 +10781,28 @@
      "level": 2
     },
     {
+     "id": "consistent-reads",
+     "text": "How six screens become eight on paper",
+     "level": 2
+    },
+    {
      "id": "memory",
      "text": "Manage memory and state",
      "level": 2
     },
     {
+     "id": "resume-task",
+     "text": "Remembering a task after an interruption",
+     "level": 2
+    },
+    {
      "id": "mcp",
      "text": "Hooks, MCP and skills",
+     "level": 2
+    },
+    {
+     "id": "progress-test",
+     "text": "How does an agent know when to stop?",
      "level": 2
     },
     {
@@ -10583,7 +10838,7 @@
    "title": "AI Systems: Runtimes, Harnesses and Evaluation",
    "sub": "Coordinate agents while preserving limits, authority and evidence.",
    "part": "ai",
-   "time": 100,
+   "time": 120,
    "level": "intermediate",
    "sections": [
     {
@@ -10597,8 +10852,18 @@
      "level": 2
     },
     {
+     "id": "adapter-contract",
+     "text": "Who owns the meaning of a result?",
+     "level": 2
+    },
+    {
      "id": "orchestration",
      "text": "Coordinate specialised workers",
+     "level": 2
+    },
+    {
+     "id": "critical-path",
+     "text": "Find the slow path through a team",
      "level": 2
     },
     {
@@ -10612,6 +10877,11 @@
      "level": 2
     },
     {
+     "id": "trace-accounting",
+     "text": "Read a trace like a timeline",
+     "level": 2
+    },
+    {
      "id": "trials",
      "text": "Grade reliability separately from possibility",
      "level": 2
@@ -10619,6 +10889,11 @@
     {
      "id": "grader",
      "text": "Debug a grader that rewards the wrong answer",
+     "level": 2
+    },
+    {
+     "id": "paired-review",
+     "text": "Compare two releases on the same questions",
      "level": 2
     },
     {

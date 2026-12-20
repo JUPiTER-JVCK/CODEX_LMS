@@ -30,6 +30,17 @@ blocks = [
     print(crop)
     print(image[1][2], image[2][1])
     ''', '[[180, 200, 180], [170, 160, 170]]\n200 170'),
+    H2('Why the same label changes colour', 'light-and-colour'),
+    P('Place a white shipping label on the packing bench. Cover half the bench with the shadow of your hand. The paper still looks white to you, yet a photograph might give the lit half a value near 225 and the shaded half a value near 110. A program that calls everything above 160 paper will see a label with a large piece missing.'),
+    P('Think about the path from lamp to stored number. Light reaches the paper, the surface reflects part of it, the lens collects some of that reflection and the sensor records a response. Exposure, white balance and the camera’s processing change that response before a file appears on disk. Two identical labels under different lamps can be farther apart numerically than paper and cardboard under the same lamp.'),
+    H3('What is lost in greyscale?'),
+    P('Take a pixel represented by three eight-bit colour channels. OpenCV’s usual colour image from `imread` presents them in blue, green, red order. For its common BGR to grey conversion the approximate weights are 0.114 for blue, 0.587 for green and 0.299 for red. Our visual sensitivity differs across colours, which is one reason a simple average would give a different impression of brightness.'),
+    RUN('''
+    for b, g, r in [(0, 0, 255), (0, 130, 0), (255, 0, 0)]:
+        grey = 0.114*b + 0.587*g + 0.299*r
+        print((b, g, r), round(grey))
+    ''', '(0, 0, 255) 76\n(0, 130, 0) 76\n(255, 0, 0) 29'),
+    P('The red and green samples land on the same rounded value. A red stamp on that particular green background can disappear even in a perfectly focused photograph. Once we keep only the grey image we cannot tell which of the two colours produced 76. If colour identifies the stamp, inspect the individual channels before discarding them. If brightness identifies the paper, first see whether a lamp in a fixed position improves separation.'),
     H2('Threshold and mask', 'threshold'),
     P('''A histogram counts pixels in intensity buckets. A global threshold compares every pixel with one cutoff. Otsu’s rule selects a threshold by separating two assumed intensity classes. Adaptive thresholding uses local neighbourhoods when illumination differs across the image. Masks can be combined with bitwise AND, OR and NOT and applied to the colour image.'''),
     H3('Put the cutoff on an actual pixel'),
@@ -59,6 +70,18 @@ blocks = [
         print(gx, abs(gx), min(255, max(0, gx)))
     ''', '736 736 255\n-736 736 0\n0 0 0'),
     P('The factor four comes from the column weights 1, 2 and 1 for an edge that is uniform vertically. Use a signed or floating-point derivative before taking magnitudes. The lab fills missing neighbours with zeros. A dark border can therefore appear around an otherwise constant bright image.'),
+    H2('What a filter does at the edge of a photograph', 'border-rule'),
+    P('Lay a strip of graph paper over a row of five grey pixels. Write 90 in every square. A three-pixel moving average at the middle clearly gives 90. Now move the centre of your strip to the first pixel. One square hangs off the photograph. No camera measured a number there, yet the average expects three numbers.'),
+    TABLE(['Assumption outside the picture', 'First neighbourhood', 'Average'], [
+        ['Black padding', '0, 90, 90', '60'],
+        ['Copy the nearest pixel', '90, 90, 90', '90'],
+        ['Reflect the next pixel', '90, 90, 90', '90'],
+    ]),
+    P('With black padding we have manufactured a dark edge in a constant scene. An edge detector run afterwards can report an outline exactly along the frame. This is especially confusing when the program processes many little tiles cut from one large image. Every tile boundary becomes a possible seam.'),
+    H3('Separating two plausible rules'),
+    P('Replace the first three values with 30, 90 and 150. Copying the nearest value gives the first window 30, 30, 90 and an average of 50. Reflecting across the first pixel without repeating it gives 90, 30, 90 and an average of 70. A constant test image could never have exposed this difference. In OpenCV look for `BORDER_REPLICATE` and `BORDER_REFLECT_101` on functions that accept a border mode.'),
+    P('For a centred three-by-three filter on tiles, read an extra row and column from the original image along each internal edge. Filter the enlarged tile and keep only its intended middle region. The neighbouring values now come from the photograph itself. At the true outside boundary a rule is still needed.'),
+    P('Draw two successive three-pixel averages. The second output at position five needs first-pass results at positions four through six. Those results reach back to position three and forward to seven in the original. Two passes need two extra pixels on each side for this calculation. Following the dependency backwards gives you the margin without guessing.'),
     H2('Clean regions and measure shapes', 'shapes'),
     P('''Erosion shrinks foreground areas and dilation expands them. Opening erodes then dilates to remove small foreground specks; closing dilates then erodes to fill small gaps. Connected components label discrete regions. Contours describe their boundaries. Bounding boxes make it easier to report size and position, though a box alone does not describe the full outline.'''),
     WIDGET('cvmask'),
@@ -92,6 +115,19 @@ blocks = [
     P('For a photograph there is a different tradeoff. Nearest-neighbour enlargement creates blocks. Blending smooths transitions and can blur thin strokes. When shrinking an image, average over a source region to reduce aliasing. Test the effect on the smallest barcode line you want to preserve.'),
     H3('Convert a measurement back to the camera frame'),
     P('Crop a region starting at x = 30 and y = 10, then enlarge that crop by two. A box in the enlarged view starts at (8, 6) with size 12 by 10. Undo the scale first, then add the crop offset to the position only. The camera box starts at (34, 13) and measures 6 by 5.'),
+    H2('Where does a rotated pixel land?', 'image-resampling'),
+    P('Imagine turning a square photograph five degrees while keeping the monitor still. A point that used to sit exactly on the centre of a screen pixel now usually lands between centres. If we take every source pixel, rotate its position and round the answer, some destination pixels get two visitors and others get none. The resulting holes are an artefact of how we filled the image.'),
+    P('A common solution is to visit each destination pixel once and trace backwards through the transformation. Where in the original photograph did this point come from? The answer may be a fractional coordinate. An interpolation rule decides what value to read there.'),
+    P('Consider the four source values around a point one quarter of the way from left to right and halfway down. The top two are 20 and 100. The bottom two are 60 and 140. Along the upper edge, a quarter of the difference added to 20 gives 40. Along the lower edge we get 80. Halfway between those two estimates lies 60. This is **bilinear interpolation**, two horizontal blends followed by a vertical one.'),
+    P('For a photograph, blending often produces a smoother edge. For a map of object IDs, it can invent an object. If the numbers one and three mean parcel and background, a midpoint of two might mean a label that never occupied that location. Use nearest-neighbour sampling when those integer values are categories that must survive intact.'),
+    P('Try writing a four-by-four checkerboard of alternating black and white values. Keep every second pixel in both directions starting from the upper left. You get a solid colour. Start one column later and the colour reverses. This is aliasing. Reducing a photograph usually benefits from averaging information over the area represented by each new pixel. A transformation that preserves categories and one that preserves average brightness solve different problems.'),
+    H2('Turning pixels into measurements', 'calibration'),
+    P('The packing team needs to reject labels narrower than 48 millimetres. A rectangle fitted to one image measures 240 pixels across. Is the label wide enough? A pixel counts samples in an image. To infer a length on the bench we need something of known size photographed under the same conditions.'),
+    P('Place a 100 mm reference strip flat beside the label and parallel to the width being measured. Suppose it spans 500 pixels. Each millimetre spans five pixels in this area. Dividing 240 by five gives 48 mm, exactly at the decision boundary. Before reporting success, move the detected left edge one pixel inward and the right edge one pixel inward. The width drops to 238 pixels, or 47.6 mm.'),
+    H3('What makes the scale unreliable?'),
+    P('A label on top of a tall box is closer to the camera than a ruler on the bench. In a simple pinhole model the image size is proportional to physical size divided by distance from the camera. Halving the distance doubles the image size. A fixed scale taken from the bench would overestimate the label on the box.'),
+    P('An angled camera creates another problem. The far side of a rectangular mat appears narrower than the near side. If the targets lie on the same flat surface, four known corners in general position can define a perspective transformation into a measured rectangle. Use extra marks inside the rectangle to check the result. The four fitted corners alone are a poor test because the mapping was chosen to fit them.'),
+    P('Photograph a known label at the centre and at each corner of the working area. Repeat after moving the lamp. Record the spread of measured widths and keep examples near the limit for manual review. If the spread is a millimetre, reporting three decimal places creates an impression the apparatus cannot support. Decide how to handle uncertain readings before connecting the measurement to a reject mechanism.'),
     H2('Practice', 'practice'),
     EX('opencv-ex-bounds', 'Measure a foreground rectangle', 'py',
        'Given a rectangular list of rows containing zeros and ones, return (left, top, width, height) enclosing all ones. Return None for no foreground. A single pixel has width and height one.',
@@ -190,7 +226,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('opencv', 'Computer Vision with OpenCV',
-                  'Follow an image from pixel values through masks and features.', 'datamining', 85,
+                  'Follow an image from pixel values through masks and features.', 'datamining', 105,
                   ['Identify channel and coordinate conventions', 'Explain kernels and thresholds', 'Measure connected regions'],
                   blocks, [('structuring element', 'the footprint of neighbours examined by a morphological operation'),
                            ('opening', 'erosion followed by dilation with the chosen structuring element'),
