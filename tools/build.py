@@ -144,7 +144,8 @@ def merge_chapters(base, generated, parts):
 
 
 def place(chapters, parts):
-    """Apply data/placements.json: where chapters sit, the headings over groups of chapters, and blocks added at the end of a section."""
+    """Apply data/placements.json: where chapters sit, the headings over groups of chapters, the opening pictures, and blocks added at
+    the end of a section."""
     plan = json.loads(rd('data/placements.json'))
     by_id = {c['id']: c for c in chapters}
     for ident, change in plan['move'].items():
@@ -158,6 +159,11 @@ def place(chapters, parts):
         at = order.index(idents[0])
         if order[at:at + len(idents)] != idents:
             raise SystemExit(f'placements.json: {title!r} is not {idents} in the book, but {order[at:at + len(idents)]}')
+    for ident, caption in plan['art'].items():
+        # an opening picture follows the first paragraphs of a chapter; src/ws-9-art-a.js draws it
+        blocks = by_id[ident]['blocks']
+        at = next(i for i, b in enumerate(blocks) if b['t'] != 'p')
+        blocks.insert(at, {'t': 'widget', 'name': 'art', 'args': {'id': ident, 'cap': caption}, 'line': blocks[at - 1].get('line', 0)})
     labs = json.loads(rd('packages/apex/vendor/labs.json'))['labs']
     drawn = {r['id']: r for r in json.loads(rd('data/posters/index.json'))}
     for ident, sections in plan['add'].items():

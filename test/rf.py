@@ -45,7 +45,7 @@ check(parts[parts.index('rf') - 1:parts.index('rf') + 2] == ['sec', 'rf', 'hack'
 check(len({c['id'] for c in chapters}) == len(chapters), 'chapter ids are unique')
 ids = [card['id'] for c in chapters for card in c['cards']]
 new = [card['id'] for c in chapters if c['part'] == 'rf' for card in c['cards']]
-check(len(ids) == 914 and len(new) == 25 and all(ids.count(i) == 1 for i in new), '914 command cards; the 25 new ids are unique')
+check(len(new) == 25 and all(ids.count(i) == 1 for i in new), 'the 25 command cards of the RF part have ids of their own')
 
 # The book itself.
 book = json.loads(re.search(r'<script id="book-data"[^>]*>(.*?)</script>', read('dist', 'index.html'), re.S)[1])

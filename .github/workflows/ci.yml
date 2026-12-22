@@ -89,6 +89,7 @@ jobs:
           python test/sqlviz.py
           python test/studioviz.py
           python test/rfviz.py
+          python test/artviz.py
           python test/ascii.py
           python test/links.py
           python test/theme.py

@@ -359,6 +359,10 @@ const DECORATIVE = new Set(["hkhero"]);
 function widgetBlock(b: Block, w: number, ctx: LayoutCtx, B: Builder, key: string) {
   if (DECORATIVE.has(b.name)) return;
   B.gap();
+  if (b.name === "art") { // an opening picture: its sentence stands on its own
+    for (const l of wrapSpans([txt(b.args.cap, { fg: "mute", i: true })], w)) B.push({ spans: l });
+    return;
+  }
   const rows = ctx.labRows(key, b.name, b.args, w);
   if (rows !== undefined) {
     for (let i = 0; i < rows; i++) B.push({ spans: [], widget: i === 0 ? { key, name: b.name, args: b.args, rows } : undefined });

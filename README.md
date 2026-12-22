@@ -44,7 +44,7 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | RF & Wireless Instruments | 128–137 | 10 | Radio physics, Wi-Fi adapters, firmware and drivers, software-defined radio, BLE and 802.15.4 sniffers, protocols layer by layer, and evidence-based reports |
 | Ethical Hacking | 138–149 | 12 | Authorized lab work, detection, mitigation, and reporting |
 | Projects | 150–181 | 32 | Fourteen build projects with tested code, thirteen Field Projects, and two capstones |
-| Reference | 182–186 | 5 | Command references for the shell, Cisco IOS, and Wireshark, a gallery of file-format posters, and troubleshooting |
+| Reference | 182–186 | 5 | Cheat sheets from the shell to SQL, servers, certificates, and AI; references for Cisco IOS and Wireshark; a gallery of file-format posters; and troubleshooting |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 

@@ -28,7 +28,7 @@ npm test
 
 `tools/chapters.py` writes generated chapters to `data/new/`. `tools/build.py` merges those chapters with `data/book.json`, orders them using `data/parts.json`, applies `data/placements.json`, then writes `dist/index.html`, `dist/toc.json`, and the artifact-host fragment `pub.html`. Review changes to the committed HTML and table of contents whenever the sources change.
 
-`data/placements.json` holds what does not belong in a chapter source. `move` puts a chapter into another part or changes its place in the order, `sections` groups neighbouring chapters under a heading in the sidebar, and `add` appends labs, posters, or paragraphs to the end of a section. The build stops if a section names chapters that are not next to each other.
+`data/placements.json` holds what does not belong in a chapter source. `move` puts a chapter into another part or changes its place in the order, `sections` groups neighbouring chapters under a heading in the sidebar, `art` holds the caption of a chapter's opening picture (`src/ws-9-art-*.js` draws it), and `add` appends labs, posters, or paragraphs to the end of a section. The build stops if a section names chapters that are not next to each other.
 
 The browser styles set the main reading column to a maximum of 856 CSS px and use a 15 px body font. Inter and JetBrains Mono are bundled. The tests check that terminal output and ASCII diagrams keep their alignment.
 

@@ -2,7 +2,7 @@
 
 Start with Meet Bit (`#code-hello`). Follow the stepped examples, edit the Python and JavaScript versions, then use the robot grid to test your own solution.
 
-The index below lists embedded widgets in reading order. Chapter routes are listed in the [curriculum map](Curriculum-and-Book-Map.md). Widget names are the IDs used in the source.
+The index below lists embedded widgets in reading order. Chapter routes are listed in the [curriculum map](Curriculum-and-Book-Map.md). Widget names are the IDs used in the source. `art` and `hkhero` are the pictures at the start of a chapter; everything else can be operated.
 
 | Part | Chapter route | Widgets |
 | --- | --- | --- |
@@ -60,21 +60,21 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Python | `#py-oop` | `playground` |
 | Python | `#structures` | `apex` |
 | Python | `#algorithms` | `apex` |
-| Data, SQL & Machine Learning | `#csv` | `csvtrace`, `csvparse`, `codestep` |
-| Data, SQL & Machine Learning | `#sql` | `sqlplay`, `sqljoin`, `sqlframe`, `sqlbench`, `codestep` |
-| Data, SQL & Machine Learning | `#sql-analytics` | `sqlplay` |
-| Data, SQL & Machine Learning | `#db-engine` | `apex`, `sqlplay` |
-| Data, SQL & Machine Learning | `#db-tx` | `sqlplay`, `apex` |
-| Data, SQL & Machine Learning | `#datascience` | `dsstats`, `codetry`, `dsmix` |
-| Data, SQL & Machine Learning | `#stats` | `statsim`, `apex` |
-| Data, SQL & Machine Learning | `#datamining` | `dmkmeans`, `dmapriori`, `dmcosine`, `codestep` |
-| Data, SQL & Machine Learning | `#data-stream` | `apex` |
-| Data, SQL & Machine Learning | `#ml` | `mlgrad`, `mlneighbours`, `mlconf`, `codestep` |
-| Data, SQL & Machine Learning | `#ml-linear` | `apex`, `nnplay` |
-| Data, SQL & Machine Learning | `#ml-trees` | `codestep`, `apex` |
-| Data, SQL & Machine Learning | `#ml-unsup` | `apex` |
-| Data, SQL & Machine Learning | `#ml-neural` | `nnplay`, `apex`, `digits` |
-| Data, SQL & Machine Learning | `#opencv` | `cvkernel`, `cvmask`, `codetry` |
+| Data, SQL & Machine Learning | `#csv` | `art`, `csvtrace`, `csvparse`, `codestep` |
+| Data, SQL & Machine Learning | `#sql` | `art`, `sqlplay`, `sqljoin`, `sqlframe`, `sqlbench`, `codestep` |
+| Data, SQL & Machine Learning | `#sql-analytics` | `art`, `sqlplay` |
+| Data, SQL & Machine Learning | `#db-engine` | `art`, `apex`, `sqlplay` |
+| Data, SQL & Machine Learning | `#db-tx` | `art`, `sqlplay`, `apex` |
+| Data, SQL & Machine Learning | `#datascience` | `art`, `dsstats`, `codetry`, `dsmix` |
+| Data, SQL & Machine Learning | `#stats` | `art`, `statsim`, `apex` |
+| Data, SQL & Machine Learning | `#datamining` | `art`, `dmkmeans`, `dmapriori`, `dmcosine`, `codestep` |
+| Data, SQL & Machine Learning | `#data-stream` | `art`, `apex` |
+| Data, SQL & Machine Learning | `#ml` | `art`, `mlgrad`, `mlneighbours`, `mlconf`, `codestep` |
+| Data, SQL & Machine Learning | `#ml-linear` | `art`, `apex`, `nnplay` |
+| Data, SQL & Machine Learning | `#ml-trees` | `art`, `codestep`, `apex` |
+| Data, SQL & Machine Learning | `#ml-unsup` | `art`, `apex` |
+| Data, SQL & Machine Learning | `#ml-neural` | `art`, `nnplay`, `apex`, `digits` |
+| Data, SQL & Machine Learning | `#opencv` | `art`, `cvkernel`, `cvmask`, `codetry` |
 | Web development | `#web-intro` | `pageload` |
 | Web development | `#html` | `domtree` |
 | Web development | `#css` | `specificity`, `boxmodel`, `flexbox` |
@@ -96,40 +96,42 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Servers & Cloud | `#terraform` | `tfkeys`, `tfdag`, `tfplan`, `codestep`, `codetry` |
 | Servers & Cloud | `#distributed` | `apex` |
 | Servers & Cloud | `#reliability` | `apex` |
-| AI Engineering & Agents | `#ai-foundations` | `aipredict`, `aitokens`, `codestep`, `aiattention`, `aisample`, `aigguf` |
-| AI Engineering & Agents | `#ai-transformer` | `tinygpt`, `apex`, `gptloss` |
-| AI Engineering & Agents | `#ai-inference` | `llmfit`, `apex` |
-| AI Engineering & Agents | `#ai-apis` | `aibytes`, `aissee`, `aigateway` |
-| AI Engineering & Agents | `#ai-rag` | `chunker`, `ragbench`, `apex` |
-| AI Engineering & Agents | `#ai-agents` | `aipair`, `ailoop`, `codestep`, `aihookmcp` |
-| AI Engineering & Agents | `#ai-mcp` | `seqview` |
-| AI Engineering & Agents | `#ai-systems` | `aiharness`, `aiorch`, `aieval`, `codetry` |
-| AI Engineering & Agents | `#ai-evals` | `statsim` |
-| AI Engineering & Agents | `#ai-security` | `injectlab` |
-| AI Engineering & Agents | `#ai-images` | `diffuse` |
-| Security | `#crypto` | `keylen`, `entropylab`, `cryptobench` |
-| Security | `#crypto-classical` | `cipherlab`, `classic`, `xorlab`, `apex` |
-| Security | `#crypto-hashing` | `avalanche`, `apex`, `crackcalc`, `cryptoseq` |
-| Security | `#crypto-collisions` | `mdtrace`, `collswitch` |
-| Security | `#crypto-symmetric` | `apex`, `aesstate`, `modeviz`, `ecblab`, `poster`, `cipherlab`, `gcmtwokeys` |
-| Security | `#crypto-asymmetric` | `rsalab`, `apex`, `dhmix`, `cryptoseq`, `eclab` |
-| Security | `#crypto-signatures` | `sigflow`, `apex` |
-| Security | `#crypto-pki` | `poster`, `pkichain`, `apex`, `cryptoseq` |
-| Security | `#blockchain` | `chainlab`, `apex`, `merkle`, `forklab` |
-| Security | `#crypto-modern` | `apex` |
-| Security | `#netsec` | `fwlab`, `segmentlab`, `apex` |
-| Security | `#tls` | `tls13`, `apex`, `tlssuite` |
-| Security | `#ipsec` | `espbox`, `apex`, `cryptoseq`, `ikeneg` |
-| Security | `#sec-threat` | `threatlab` |
-| Security | `#sec-identity` | `apex`, `seqview` |
-| Security | `#sec-web` | `apex` |
-| Security | `#sec-memory` | `apex` |
-| Security | `#sec-sandbox` | `apex` |
-| Security | `#sec-supply` | `apex` |
-| Security | `#sec-files` | `polybuild`, `poster` |
-| Security | `#sec-privacy` | `apex` |
-| Security | `#sec-detect` | `apex`, `detectlab` |
-| Security | `#defend` | `triage` |
+| AI Engineering & Agents | `#ai-foundations` | `art`, `aipredict`, `aitokens`, `codestep`, `aiattention`, `aisample`, `aigguf` |
+| AI Engineering & Agents | `#ai-transformer` | `art`, `tinygpt`, `apex`, `gptloss` |
+| AI Engineering & Agents | `#ai-inference` | `art`, `llmfit`, `apex` |
+| AI Engineering & Agents | `#ai-apis` | `art`, `aibytes`, `aissee`, `aigateway` |
+| AI Engineering & Agents | `#ai-context` | `art` |
+| AI Engineering & Agents | `#ai-rag` | `art`, `chunker`, `ragbench`, `apex` |
+| AI Engineering & Agents | `#ai-agents` | `art`, `aipair`, `ailoop`, `codestep`, `aihookmcp` |
+| AI Engineering & Agents | `#ai-mcp` | `art`, `seqview` |
+| AI Engineering & Agents | `#ai-systems` | `art`, `aiharness`, `aiorch`, `aieval`, `codetry` |
+| AI Engineering & Agents | `#ai-evals` | `art`, `statsim` |
+| AI Engineering & Agents | `#ai-security` | `art`, `injectlab` |
+| AI Engineering & Agents | `#ai-train` | `art` |
+| AI Engineering & Agents | `#ai-images` | `art`, `diffuse` |
+| Security | `#crypto` | `art`, `keylen`, `entropylab`, `cryptobench` |
+| Security | `#crypto-classical` | `art`, `cipherlab`, `classic`, `xorlab`, `apex` |
+| Security | `#crypto-hashing` | `art`, `avalanche`, `apex`, `crackcalc`, `cryptoseq` |
+| Security | `#crypto-collisions` | `art`, `mdtrace`, `collswitch` |
+| Security | `#crypto-symmetric` | `art`, `apex`, `aesstate`, `modeviz`, `ecblab`, `poster`, `cipherlab`, `gcmtwokeys` |
+| Security | `#crypto-asymmetric` | `art`, `rsalab`, `apex`, `dhmix`, `cryptoseq`, `eclab` |
+| Security | `#crypto-signatures` | `art`, `sigflow`, `apex` |
+| Security | `#crypto-pki` | `art`, `poster`, `pkichain`, `apex`, `cryptoseq` |
+| Security | `#blockchain` | `art`, `chainlab`, `apex`, `merkle`, `forklab` |
+| Security | `#crypto-modern` | `art`, `apex` |
+| Security | `#netsec` | `art`, `fwlab`, `segmentlab`, `apex` |
+| Security | `#tls` | `art`, `tls13`, `apex`, `tlssuite` |
+| Security | `#ipsec` | `art`, `espbox`, `apex`, `cryptoseq`, `ikeneg` |
+| Security | `#sec-threat` | `art`, `threatlab` |
+| Security | `#sec-identity` | `art`, `apex`, `seqview` |
+| Security | `#sec-web` | `art`, `apex` |
+| Security | `#sec-memory` | `art`, `apex` |
+| Security | `#sec-sandbox` | `art`, `apex` |
+| Security | `#sec-supply` | `art`, `apex` |
+| Security | `#sec-files` | `art`, `polybuild`, `poster` |
+| Security | `#sec-privacy` | `art`, `apex` |
+| Security | `#sec-detect` | `art`, `apex`, `detectlab` |
+| Security | `#defend` | `art`, `triage` |
 | RF & Wireless Instruments | `#rf-physics` | `rflink` |
 | RF & Wireless Instruments | `#rfdev-alfa` | `rfadapter` |
 | RF & Wireless Instruments | `#rfdev-stack` | `rfstack` |
@@ -153,34 +155,36 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Ethical Hacking | `#hack-modern` | `hkhero`, `hkiam`, `hkcontainer`, `hkoauth`, `apex`, `hksupply` |
 | Ethical Hacking | `#hack-blue` | `hkhero`, `hkcov`, `hkrisk`, `hkfinding`, `hkmap` |
 | Projects | `#pr-map` | `projfinder` |
-| Projects | `#pr-backup` | `itpkit` |
+| Projects | `#pr-backup` | `art`, `itpkit` |
 | Projects | `#pr-game` | `itpkit` |
-| Projects | `#pr-dns` | `itpkit` |
-| Projects | `#pr-search` | `itpkit` |
+| Projects | `#pr-dns` | `art`, `itpkit` |
+| Projects | `#pr-search` | `art`, `itpkit` |
 | Projects | `#pr-climate` | `stripes`, `itpkit` |
-| Projects | `#pr-kv` | `itpkit` |
+| Projects | `#pr-kv` | `art`, `itpkit` |
 | Projects | `#pr-digits` | `digits`, `itpkit` |
-| Projects | `#pr-agent` | `itpkit` |
+| Projects | `#pr-agent` | `art`, `itpkit` |
 | Projects | `#pr-watch` | `shot`, `itpkit` |
-| Projects | `#pr-ca` | `itpkit`, `seqview` |
-| Projects | `#pr-siem` | `itpkit`, `sqlplay` |
+| Projects | `#pr-ca` | `art`, `itpkit`, `seqview` |
+| Projects | `#pr-siem` | `art`, `itpkit`, `sqlplay` |
 | Projects | `#pr-poster` | `fileposter`, `itpkit` |
-| Projects | `#pr-chat` | `itpkit` |
-| Projects | `#pr-ship` | `itpkit` |
-| Projects | `#itp-intro` | `itpmap` |
-| Projects | `#itp-magic` | `itpkit`, `itpmagic`, `itphilbert`, `poster`, `itpcrc`, `itpdsstore` |
-| Projects | `#itp-cert` | `itpkit`, `itpchain`, `itpder`, `itpfp` |
-| Projects | `#itp-pcap` | `itpkit`, `itppcap`, `itpcsum` |
-| Projects | `#itp-binary` | `itpkit`, `itpsections`, `itpmacho` |
-| Projects | `#itp-decode` | `itpkit`, `itpurl`, `itplayers`, `itpjwt` |
-| Projects | `#itp-inventory` | `itpkit`, `itpexposure`, `itpinventory` |
-| Projects | `#itp-tunnels` | `itpkit`, `itptunnel`, `itpagent` |
-| Projects | `#itp-api` | `itpkit`, `itpwire`, `itptimeline` |
-| Projects | `#itp-extract` | `itpkit`, `itpselect`, `itpcrawl` |
-| Projects | `#itp-triage` | `itpkit`, `itpauth`, `itppath`, `itpredact` |
-| Projects | `#itp-site` | `itpkit`, `itpshop`, `itpzone` |
-| Projects | `#itp-phone` | `itpkit`, `itpepoch`, `itpdb` |
-| Projects | `#itp-slow` | `itpkit`, `itpslow` |
+| Projects | `#pr-chat` | `art`, `itpkit` |
+| Projects | `#pr-ship` | `art`, `itpkit` |
+| Projects | `#itp-intro` | `art`, `itpmap` |
+| Projects | `#itp-magic` | `art`, `itpkit`, `itpmagic`, `itphilbert`, `poster`, `itpcrc`, `itpdsstore` |
+| Projects | `#itp-cert` | `art`, `itpkit`, `itpchain`, `itpder`, `itpfp` |
+| Projects | `#itp-pcap` | `art`, `itpkit`, `itppcap`, `itpcsum` |
+| Projects | `#itp-binary` | `art`, `itpkit`, `itpsections`, `itpmacho` |
+| Projects | `#itp-decode` | `art`, `itpkit`, `itpurl`, `itplayers`, `itpjwt` |
+| Projects | `#itp-inventory` | `art`, `itpkit`, `itpexposure`, `itpinventory` |
+| Projects | `#itp-tunnels` | `art`, `itpkit`, `itptunnel`, `itpagent` |
+| Projects | `#itp-api` | `art`, `itpkit`, `itpwire`, `itptimeline` |
+| Projects | `#itp-extract` | `art`, `itpkit`, `itpselect`, `itpcrawl` |
+| Projects | `#itp-triage` | `art`, `itpkit`, `itpauth`, `itppath`, `itpredact` |
+| Projects | `#itp-site` | `art`, `itpkit`, `itpshop`, `itpzone` |
+| Projects | `#itp-phone` | `art`, `itpkit`, `itpepoch`, `itpdb` |
+| Projects | `#itp-slow` | `art`, `itpkit`, `itpslow` |
+| Projects | `#capstone` | `art` |
+| Projects | `#web-capstone` | `art` |
 | Reference | `#cheats` | `sqlplay` |
 | Reference | `#cisco` | `iosinfo`, `iosmodes` |
 | Reference | `#wireshark-ref` | `wsart` |
