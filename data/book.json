@@ -102470,13 +102470,13 @@
      "attrs": {
       "browser": true
      },
-     "code": "const broken = '<p><b>bold <i>both</b> italic</i></p>';\nconst html = new DOMParser().parseFromString(broken, 'text/html');\nconsole.log(html.body.innerHTML);\nconst xml = new DOMParser().parseFromString(broken, 'application/xml');\nconst err = xml.querySelector('parsererror');\nconsole.log(err !== null);\nconsole.log(err.textContent.match(/error on line \\d+ at column \\d+: [^\\n]*/)?.[0] ?? err.textContent);",
+     "code": "const broken = '<p><b>bold <i>both</b> italic</i></p>';\nconst html = new DOMParser().parseFromString(broken, 'text/html');\nconsole.log(html.body.innerHTML);\nconst xml = new DOMParser().parseFromString(broken, 'application/xml');\nconst err = xml.querySelector('parsererror');\nconsole.log(err !== null);\nconsole.log('first error on line', err.textContent.match(/line (?:number )?(\\d+)/i)[1]);",
      "line": 22,
-     "out": "<p><b>bold <i>both</i></b><i> italic</i></p>\ntrue\nerror on line 1 at column 23: Opening and ending tag mismatch: i line 1 and b"
+     "out": "<p><b>bold <i>both</i></b><i> italic</i></p>\ntrue\nfirst error on line 1"
     },
     {
      "t": "p",
-     "text": "The HTML parser closed and reopened `<i>` to make a valid tree (the \"adoption agency\" algorithm). The XML parser refused at column 23, the `</b>` that closes the wrong element. The message above is Chrome's and Safari's wording (both use libxml2-derived parsers); Firefox reports the same error as `XML Parsing Error: mismatched tag`.",
+     "text": "The HTML parser closed and reopened `<i>` to make a valid tree (the \"adoption agency\" algorithm). The XML parser refused at the `</b>` that closes the wrong element. Add `console.log(err.textContent)` to see its whole message. Every browser has its own wording: Safari says `Opening and ending tag mismatch`, Firefox says `mismatched tag`, and Chrome says either the first or `Unexpected closing tag`, because it is moving to [a new XML parser written in Rust](https://groups.google.com/a/chromium.org/g/blink-dev/c/A-EM4e-JrTA). So let a program check *whether* there is a `parsererror`, never what it says.",
      "line": 37
     },
     {

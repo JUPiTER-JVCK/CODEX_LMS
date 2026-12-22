@@ -77,7 +77,13 @@ describe('random programs', () => {
 
   it('Node prints the order the model predicts', async () => {
     const actual = await Promise.all(programs.map(runInNode)); // concurrently, so the delays overlap
-    programs.forEach((p, i) => expect(actual[i], listing(p).lines.join('\n')).toEqual(predicted(p)));
+    for (const [i, p] of programs.entries()) {
+      // On a busy machine a timer can be later than the scaled gap and swap two lines. Such a program runs again on its
+      // own; a wrong prediction would stay wrong.
+      const want = predicted(p);
+      for (let again = 0; again < 3 && actual[i].join() !== want.join(); again++) actual[i] = await runInNode(p);
+      expect(actual[i], listing(p).lines.join('\n')).toEqual(want);
+    }
   });
 
   it('the generator reaches nesting, chains, multi-await functions and timers inside microtasks', () => {

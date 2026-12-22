@@ -75,7 +75,9 @@ final class CodexCoreTests: XCTestCase {
         XCTAssertEqual(contents?.kind, .page)
         XCTAssertEqual(contents?.route, "contents")
         let last = try XCTUnwrap(toc.chapters.last)
-        XCTAssertEqual(last.numberLabel, "128")
+        XCTAssertGreaterThanOrEqual(toc.chapters.count, 101, "the last number has three digits")
+        XCTAssertEqual(last.numberLabel, String(toc.chapters.count - 1), "three digits are shown in full")
+        XCTAssertEqual(toc.chapters.first?.numberLabel, "00", "short numbers get a zero in front")
         XCTAssertTrue(search.search(last.plainTitle).contains { $0.kind == .chapter && $0.route == last.id })
     }
 
