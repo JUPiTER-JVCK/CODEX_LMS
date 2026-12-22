@@ -169,7 +169,7 @@
     },
     {
      "t": "p",
-     "text": "The book is one web page with interactive parts. Here is what each piece does, with a live example of each below the table.",
+     "text": "The book is one web page with interactive parts. Here is what each piece does. Below the table are live examples of the most important ones, and eight labs you can try right away.",
      "line": 62
     },
     {
@@ -399,6 +399,61 @@
      "t": "p",
      "text": "Almost every command you will type has this shape: a **program name**, then **options** that change its behavior, then **arguments** that say what to act on. Chapter [zsh basics](#zsh-basics) takes that apart properly.",
      "line": 133
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Eight labs to try now",
+     "id": "try-now",
+     "line": 2
+    },
+    {
+     "t": "p",
+     "text": "These need no preparation and take a minute or two each. If one makes you curious, read on from there. Otherwise come back when you reach its chapter.",
+     "line": 4
+    },
+    {
+     "t": "table",
+     "head": [
+      "Do this",
+      "Where"
+     ],
+     "rows": [
+      [
+       "Draw a digit and let a small network read it. Then draw one it gets wrong.",
+       "[Neural Networks from Scratch](#ml-neural/conv)"
+      ],
+      [
+       "Let a language model that was trained on this book write a sentence.",
+       "[Inside a Transformer](#ai-transformer/open)"
+      ],
+      [
+       "Give a robot a few commands and watch it obey, line by line.",
+       "[Meet Bit](#code-hello/moves)"
+      ],
+      [
+       "Add two numbers with nothing but switches.",
+       "[Inside the Machine](#machine/adding)"
+      ],
+      [
+       "Send an assistant a poisoned mail. Then find the smallest defence that stops it.",
+       "[Attacking and Defending AI Systems](#ai-security/lab)"
+      ],
+      [
+       "Write past the end of a buffer and take over a program, against six rounds of defences.",
+       "[Memory Safety](#sec-memory/overflow)"
+      ],
+      [
+       "Turn random dots into letters.",
+       "[Images from Noise](#ai-images/plane)"
+      ],
+      [
+       "Zoom into one of 126 posters that show file formats byte by byte.",
+       "[Poster Gallery](#posters)"
+      ]
+     ],
+     "title": "",
+     "line": 6
     },
     {
      "t": "h",
