@@ -1,0 +1,12 @@
+/* Project finder (ws-9-projects.js) */
+.pf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0}
+.pf-card{position:relative;display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;border:1px solid var(--line);border-left:4px solid var(--dom,var(--accent));border-radius:var(--r-sm);background:var(--panel2);color:var(--fg);text-decoration:none;overflow:hidden;min-width:0}
+.pf-card:hover,.pf-card:focus-visible{border-color:var(--dom,var(--accent))}
+.pf-card strong{font:600 15.5px/1.35 var(--font-ui)}
+.pf-part{font:600 11.5px var(--font-ui);color:var(--dom,var(--accent))}
+.pf-from,.pf-meta,.pf-skills{font-size:12.5px;color:var(--mute);line-height:1.4}
+.pf-skills{margin-top:auto}
+.pf-bar{position:absolute;left:0;bottom:0;height:3px;width:var(--p);background:var(--ok)}
+.vz-row input[type=search]{min-height:38px;padding:6px 10px;width:190px;max-width:100%}
+.pf-shot{margin:1.4em 0}.pf-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-sm)}.pf-shot figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
+.fp-out img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-sm)}.vz-row input[type=file]{width:230px;max-width:100%;min-height:38px;padding:7px 0;font:13px var(--font-ui);color:var(--mute)}

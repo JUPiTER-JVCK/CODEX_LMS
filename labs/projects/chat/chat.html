@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0 auto; max-width: 46rem; height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; font: 17px/1.45 system-ui; }
+    header, form { padding: .8rem 1rem; }
+    header { border-bottom: 1px solid #8885; }
+    #here { margin: 0; color: #888; font-size: .9rem; }
+    #log { margin: 0; padding: 1rem; overflow-y: auto; list-style: none; }
+    #log li { margin: .5rem 0; overflow-wrap: anywhere; }
+    #log .event { color: #888; font-size: .9rem; }
+    #log time { color: #888; font-size: .8rem; margin-left: .6rem; }
+    form { display: flex; gap: .6rem; border-top: 1px solid #8885; }
+    input { flex: 1; min-width: 0; font: inherit; padding: .5rem .7rem; }
+    button { font: inherit; padding: .5rem 1rem; }
+  </style>
+  <script type="module" src="chat.js"></script>
+</head>
+<body>
+  <header><strong id="state" role="status">Who are you?</strong><p id="here"></p></header>
+  <ul id="log" aria-live="polite"></ul>
+  <form autocomplete="off"><input id="text" maxlength="2000" autofocus aria-label="Your name" placeholder="Your name"><button>Join</button></form>
+</body>
+</html>

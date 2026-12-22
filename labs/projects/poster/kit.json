@@ -1,0 +1,9 @@
+{
+  "poster.py": "Reads five formats and draws them",
+  "test_poster.py": "Six tests, among them every cut-off length of every sample",
+  "samples/picture.png": "A small picture",
+  "samples/secret.png": "The same picture with something behind its end",
+  "samples/animation.gif": "A small GIF",
+  "samples/tone.wav": "Sixty samples of a tone",
+  "samples/two-files.zip": "One stored file, one compressed file"
+}

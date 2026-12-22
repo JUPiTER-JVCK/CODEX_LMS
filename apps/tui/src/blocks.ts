@@ -359,13 +359,61 @@ const DECORATIVE = new Set(["hkhero"]);
 function widgetBlock(b: Block, w: number, ctx: LayoutCtx, B: Builder, key: string) {
   if (DECORATIVE.has(b.name)) return;
   B.gap();
+  if (b.name === "art") { // an opening picture: its sentence stands on its own
+    for (const l of wrapSpans([txt(b.args.cap, { fg: "mute", i: true })], w)) B.push({ spans: l });
+    return;
+  }
   const rows = ctx.labRows(key, b.name, b.args, w);
   if (rows !== undefined) {
     for (let i = 0; i < rows; i++) B.push({ spans: [], widget: i === 0 ? { key, name: b.name, args: b.args, rows } : undefined });
     return;
   }
-  const inner: DocLine[] = [{ spans: [txt("This interactive lab lives in the page and the Mac app.", { fg: "mute" })] }, { spans: [txt("Open this chapter there to use it.", { fg: "dim" })] }];
-  for (const l of boxed(inner, w, "line", [txt("⚙ Lab", { fg: "dim", b: true }), txt("  " + b.name, { fg: "mute" })], [])) B.push(l);
+  const a = b.args ?? {};
+  if (b.name === "sqlplay") return sqlBlock(a, w, ctx, B, key);
+  if (b.name === "seqview") return sequenceBlock(a, w, ctx, B);
+  const inner: DocLine[] = [];
+  const about = String(a.about ?? a.intro ?? "").replace(/<[^>]+>/g, "");
+  if (about) for (const l of wrapSpans(inline(about, ctx.vars, { fg: "fg" }), w - 4)) inner.push({ spans: l });
+  if (b.name === "poster") for (const it of (a.items ?? []).slice(0, a.items?.length === 1 ? 1 : 0)) {
+    const url = "https://github.com/corkami/pics/blob/master/" + it.src;
+    for (const l of wrapSpans([txt("Poster by Ange Albertini, CC BY 4.0: ", { fg: "dim" }), txt(url, { fg: "accent", u: true })], w - 4)) inner.push({ spans: l });
+  }
+  if (inner.length) inner.push({ spans: [] });
+  inner.push({ spans: [txt("This interactive lab lives in the page and the Mac app.", { fg: "mute" })] }, { spans: [txt("Open this chapter there to use it.", { fg: "dim" })] });
+  for (const l of boxed(inner, w, "line", [txt("⚙ Lab", { fg: "dim", b: true }), txt("  " + (a.title ? inlineText(String(a.title)) : b.name), { fg: "mute" })], [])) B.push(l);
+}
+
+/** A title without its markup. */
+function inlineText(s: string) { return s.replace(/[`*]/g, ""); }
+
+/** The SQL workbench: the query, the result the page shows first, and the tasks, to be tried with `sqlite3` or in the page. */
+function sqlBlock(a: any, w: number, ctx: LayoutCtx, B: Builder, key: string) {
+  if (a.title) for (const l of wrapSpans([txt("⚙ " + inlineText(a.title), { fg: "accent", b: true })], w)) B.push({ spans: l });
+  if (a.about) paragraph({ t: "p", text: a.about }, w, ctx, B, { fg: "mute" });
+  codeBlock({ t: "code", lang: "sql", code: a.sql }, w, ctx, B, key);
+  if (a.out?.cols?.length) {
+    const cells = (r: any[]) => r.map((v) => (v === null ? "NULL" : String(v)).replace(/[`*[\]]/g, " "));
+    tableBlock({ t: "table", head: cells(a.out.cols), rows: a.out.rows.map(cells), title: "" }, w, ctx, B);
+    if (a.out.more) for (const l of wrapSpans([txt(`… and ${a.out.more} more rows`, { fg: "dim" })], w)) B.push({ spans: l });
+  }
+  if (a.tasks?.length) {
+    B.gap();
+    for (const l of wrapSpans([txt("Your turn", { fg: "fg", b: true }), txt("  the page checks your answer", { fg: "dim" })], w)) B.push({ spans: l });
+    listLines(a.tasks.map((t: any) => t.ask), true, w, ctx, B, 0);
+  }
+}
+
+/** A message sequence as a numbered list: who, to whom, what, and the note under the figure. */
+function sequenceBlock(a: any, w: number, ctx: LayoutCtx, B: Builder) {
+  const who = (i: number) => a.actors?.[i]?.label ?? "?";
+  const inner: DocLine[] = [];
+  (a.steps ?? []).forEach((s: any, i: number) => {
+    const arrow = s.f === s.t ? who(s.f) : `${who(s.f)} → ${who(s.t)}`;
+    for (const l of wrapSpans([txt(`${i + 1}. `, { fg: "accent" }), txt(arrow, { fg: "mute" }), txt("  "), ...inline(String(s.label ?? ""), ctx.vars, { fg: "fg", b: true })], w - 4, 3)) inner.push({ spans: l });
+    if (s.note) for (const l of wrapSpans(inline(String(s.note).replace(/<[^>]+>/g, ""), ctx.vars, { fg: "mute" }), w - 7)) inner.push({ spans: [txt("   "), ...l] });
+  });
+  if (a.verdict) { inner.push({ spans: [] }); for (const l of wrapSpans([txt(a.verdict.head + "  ", { fg: a.verdict.cls === "bad" ? "bad" : a.verdict.cls === "warn" ? "warn" : "ok", b: true }), ...inline(String(a.verdict.text).replace(/<[^>]+>/g, ""), ctx.vars, { fg: "fg" })], w - 4)) inner.push({ spans: l }); }
+  for (const l of boxed(inner, w, "line", [txt("→ ", { fg: "accent" }), txt(inlineText(a.title ?? "Message sequence"), { fg: "fg", b: true })], [])) B.push(l);
 }
 
 function varBlock(b: Block, w: number, ctx: LayoutCtx, B: Builder) {

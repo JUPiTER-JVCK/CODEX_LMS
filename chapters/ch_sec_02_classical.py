@@ -381,7 +381,7 @@ blocks = [
     print("a guess for p1 gives away p2:", xor(both, b"pay alice 100 dollars"))
     '''),
     P('''No key was needed. The attacker only XORed two intercepted ciphertexts and then used the structure of the language (or a guessed phrase, called a **crib**) to peel the two messages apart. The same mistake appears in disguise wherever a stream cipher or counter mode reuses a nonce:
-    Wi-Fi's original **WEP** reused its 24-bit IV so often that a busy network repeated one within minutes, and AES-GCM with a repeated nonce, which you will break in the symmetric-encryption chapter, is the same attack.'''),
+    Wi-Fi's original **WEP** reused its 24-bit IV so often that a busy network repeated one within minutes, and AES-GCM with a repeated nonce, which you will break in [the symmetric-encryption chapter](#crypto-symmetric), is the same attack.'''),
     H3('From the pad to the stream cipher', 'stream'),
     P('''A one-time pad is impractical because the key is as long as the message. A **stream cipher** keeps the XOR and replaces the pad with a **keystream**: a long pseudo-random sequence produced from a short key (and a nonce) by an algorithm. If the keystream is indistinguishable from random to anyone without the key, you get almost the same
     secrecy with a 32-byte key. ChaCha20 is built this way, and AES in counter mode (CTR, and the encryption half of GCM) turns a block cipher into a stream cipher by encrypting 1, 2, 3, … and XORing the output with the message. The toy below makes a keystream by hashing `key ‖ counter`, which is the same shape as CTR mode:'''),
@@ -409,7 +409,7 @@ blocks = [
     print("after tampering:", crypt(secret_key, b"nonce-0001", bytes(forged)))
     '''),
     CALLOUT('warn', 'Encryption alone does not stop tampering', '''The last line is the reason every real cipher in this book is paired with an integrity check. The tampered message decrypts without any error, to a plausible, different one. Confidentiality and integrity are different goals. **Authenticated encryption** (AES-GCM, ChaCha20-Poly1305) adds a tag that
-    detects the change, and is the subject of the symmetric-encryption chapter. Never use a cipher that has no authentication to protect anything an attacker could benefit from changing.'''),
+    detects the change, and is the subject of [the symmetric-encryption chapter](#crypto-symmetric). Never use a cipher that has no authentication to protect anything an attacker could benefit from changing.'''),
     EX('crypto-ex-flip-the-amount', 'Change the amount without the key', 'py',
        '''A stream cipher produced the ciphertext of `pay alice $100`. You do not know the key, but you know the plaintext format and that the digit `1` of the amount is at byte 11. Write `forge(ct, pos, old, new)` that returns a copy of `ct` where that byte is changed so the receiver decrypts `new` in place of `old`. Print the forged ciphertext as hex.''',
        '''

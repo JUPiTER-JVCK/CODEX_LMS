@@ -31,17 +31,21 @@ blocks = [
         ['**Control**', 'RTS, CTS, Acknowledgement', 'coordinates who may transmit; very short'],
         ['**Data**', 'Data, QoS Data, Null', 'carries your traffic (this is what gets encrypted)'],
     ], 'The three frame families'),
-    P('''A data or management frame starts with a header of up to 30 bytes. Open the capture in the workbench below and click the first packet (the **Beacon**) to see it laid out; this is the layout, with the sizes in bytes:'''),
-    ASCII('''
-      Frame Control   Duration   Address 1    Address 2     Address 3    Sequence    (Address 4)   (QoS)    Frame body    (FCS)
-      ⟪b:2⟫             ⟪d:2⟫          ⟪g:6⟫          ⟪g:6⟫           ⟪g:6⟫          ⟪y:2⟫          ⟪d:6, WDS only⟫  ⟪d:2⟫     ⟪w:variable⟫     ⟪d:4⟫
-      type, subtype   time the    receiver     transmitter   BSSID or     number and
-      and flags       air is      (who the     (who sent     source or    fragment
-                      reserved    frame is     it)           destination
-                                  for)
-    '''),
+    P('''A data or management frame starts with a header of 24 bytes, a few more if the optional fields are there. Open the capture in the workbench below and click the first packet (the **Beacon**) to see it laid out:'''),
+    TABLE(['Field', 'Bytes', 'Holds'], [
+        ['Frame Control', '2', 'type, subtype and flags'],
+        ['Duration', '2', 'how long the air is reserved, in microseconds'],
+        ['Address 1', '6', 'the receiver: who the frame is for'],
+        ['Address 2', '6', 'the transmitter: who sent it over the air'],
+        ['Address 3', '6', 'the BSSID, the original source or the final destination'],
+        ['Sequence Control', '2', 'the number of the frame and of its fragment'],
+        ['Address 4', '6', 'only between two access points that relay for each other (WDS)'],
+        ['QoS Control', '2', 'only in QoS data frames: their priority'],
+        ['Frame body', 'variable', 'the contents'],
+        ['FCS', '4', 'a checksum, often removed before you see the frame'],
+    ], 'An 802.11 frame, field by field'),
     P('''The **BSSID** is the access point\'s radio address and identifies one network cell; the **SSID** is the human name ("LabNet") carried inside beacons. Several access points can share one SSID and still have different BSSIDs, which is how roaming works. Which of Address 1, 2 and 3 holds what depends on two bits in Frame Control, **To DS** and **From DS**: a frame going from a client to the access point has To DS set, one coming back has From DS set.'''),
-    P('''The capture carries a **Radiotap** header in front of every frame. That header is not sent over the air; it is metadata the capturing radio adds (signal strength, channel, rate). Here it is the minimum 8 bytes, `00 00 08 00 00 00 00 00`: version 0, a length of 8, and no optional fields. Wireshark reads the length (the little-endian 16-bit number at offset 2) and knows the real 802.11 frame starts 8 bytes in. The same idea, a capture-only header before the real protocol, comes back in the BLE chapter (a "phdr") and the LoRa chapter (LoRaTap).'''),
+    P('''The capture carries a **Radiotap** header in front of every frame. That header is not sent over the air; it is metadata the capturing radio adds (signal strength, channel, rate). Here it is the minimum 8 bytes, `00 00 08 00 00 00 00 00`: version 0, a length of 8, and no optional fields. Wireshark reads the length (the little-endian 16-bit number at offset 2) and knows the real 802.11 frame starts 8 bytes in. The same idea, a capture-only header before the real protocol, comes back in [the BLE chapter](#ble) (a "phdr") and [the LoRa chapter](#lora) (LoRaTap).'''),
     CALLOUT('try', 'Read a Frame Control field by hand',
             'The first Beacon in the capture starts, after the 8 Radiotap bytes, with `80 00`. Write the bits of the first byte: `1000 0000`. Reading from the left, bits 7 to 4 are the **subtype** (`1000` = 8, Beacon) and bits 3 to 2 are the **type** (`00` = management). Bits 1 to 0 are the protocol version (0). The second byte holds the flags; `00` means: not To DS, not From DS, not retried, **not protected**. A beacon is always in the clear. The first exercise at the end of the chapter has you write that decoder.'),
 
@@ -216,7 +220,7 @@ blocks = [
     P('''Without the key there is no UDP to see at all (0 lines). With it, two frames decrypt. After one flipped bit the tag fails, Wireshark leaves packet 10 as opaque data, and only packet 11 is left. The same single-bit edit works in the workbench\'s copy of the hex if you want to do it by hand: byte 60 is inside the ciphertext, so find the **Encrypted data** field of packet 10, note its offset, and change one hex digit in an editor such as `hexfiend`, `xxd -r`, or the Python above.'''),
 
     H2('WPA3: SAE, management frame protection and OWE', 'wpa3'),
-    P('''**WPA3** (2018) changes the parts of WPA2 that aged badly, without changing the data encryption (WPA3-Personal still uses CCMP; WPA3-Enterprise has a stronger mode, below). Its main pieces:'''),
+    P('''**WPA3** (2018) changes the parts of WPA2 that aged badly, without changing the data encryption (WPA3-Personal still uses CCMP, and Wi-Fi 7 devices add the faster GCMP-256; WPA3-Enterprise has a stronger mode, below). Its main pieces:'''),
     TABLE(['Piece', 'Replaces', 'What it fixes'], [
         ['**SAE** (Simultaneous Authentication of Equals), a password-authenticated key exchange from the "Dragonfly" family', 'the PSK four-way handshake as the *source of the PMK*', 'there is no recorded value that lets you test a password offline: every guess needs a live exchange with the real network. It also gives **forward secrecy**: recording traffic and learning the password later does not decrypt it'],
         ['**Protected Management Frames (PMF)**, 802.11w, now mandatory', 'unprotected deauthentication and disassociation', 'forged "go away" frames are rejected (below)'],
@@ -225,7 +229,7 @@ blocks = [
     ], 'What WPA3 changes'),
     P('''SAE is a **password-authenticated key exchange**: both sides turn the password into a point on an elliptic curve and then run a Diffie-Hellman exchange whose result depends on that point, so that only a party that knows the password ends up with the same key, and an observer learns nothing it can test a guess against. On the wire it is two pairs of Authentication frames: a **Commit** (a scalar and a curve point) and a **Confirm** (a proof of the shared key). The original method for mapping the password to a point ("hunting and pecking") leaked timing information; the **hash-to-element (H2E)** method that replaced it does not.'''),
     CALLOUT('note', 'What this chapter\'s capture does not contain',
-            'The capture is WPA2 only. I did not build a WPA3 capture because a valid SAE exchange needs the full elliptic-curve password-element derivation, and a made-up one would teach the wrong thing. If you want to see SAE frames, capture your own WPA3 access point or use the public sample captures on the Wireshark wiki. Details of SAE above are a summary from memory of the standard (IEEE 802.11-2020, clause 12.4); check it against the standard before relying on specifics.'),
+            'The capture is WPA2 only. A valid SAE exchange needs the whole elliptic-curve computation, and invented numbers would teach the wrong thing. To see real SAE frames, capture your own WPA3 access point or open one of the [sample captures](https://wiki.wireshark.org/SampleCaptures) on the Wireshark wiki. The exact computation is in clause 12.4 of the standard, IEEE 802.11.'),
     CALLOUT('gotcha', 'WPA3 transition mode',
             'Most home routers offer a **WPA2/WPA3 transition mode** so old devices still work. A network in transition mode accepts WPA2, so an attacker who can offer the WPA2 variant of the network can still push a client down to it, and a captured WPA2 handshake can still be tested offline. The 2019 "Dragonblood" research also found downgrade and side-channel flaws in early SAE implementations; vendors patched them. Use WPA3-only where every device supports it.'),
 

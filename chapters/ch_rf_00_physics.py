@@ -65,7 +65,7 @@ blocks = [
     print("-78 dBm is", f"{milliwatts(-78):.2e}", "mW")
     print("ratio     ", round(milliwatts(-41) / milliwatts(-78)))
     '''),
-    P('''The last three lines use two readings from a capture you will open in [chapter four of this part](#rfdev-wifimon): your own access point at −41 dBm and a neighbour’s at −78 dBm. Thirty-seven decibels does not sound like much. It is a factor of five thousand.'''),
+    P('''The last three lines use two readings from a capture you will open in [Capture, Monitor Mode and Injection](#rfdev-wifimon): your own access point at −41 dBm and a neighbour’s at −78 dBm. Thirty-seven decibels does not sound like much. It is a factor of five thousand.'''),
     CALLOUT('gotcha', 'dB and dBm are different things', '“The signal is 20 dB” means nothing: 20 dB more than what? “The signal is −60 dBm” is a power. You may add dB to dBm (a power, changed by a ratio) and get dBm. You may subtract dBm from dBm and get dB. You may never add two dBm values: `20 dBm + 20 dBm` is not 40 dBm. Two equal transmitters give 23 dBm, twice the power.'),
     TABLE(['Unit', 'Relative to', 'Where you meet it'], [
         ['dBm', '1 milliwatt', 'transmit power, receive level, Radiotap’s antenna signal'],

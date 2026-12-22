@@ -1,0 +1,8 @@
+{
+  "index.html": "The page: a canvas, a line of text, four buttons for phones",
+  "style.css": "Colours and layout",
+  "world.js": "The rules, without a browser",
+  "game.js": "Drawing, keys, sound and the clock",
+  "world.test.js": "Six tests of the rules",
+  "package.json": "Says that the files are modules, and how to run the tests"
+}

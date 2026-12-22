@@ -115,7 +115,7 @@ blocks = [
         ['**Password storage**', 'store a salted, slow hash, never the password', 'preimage resistance, plus deliberate slowness'],
         ['**MACs and KDFs**', 'HMAC, HKDF, PBKDF2 are built from a hash', 'pseudo-randomness of the output'],
         ['**Content addressing**', 'Git objects, Docker image layers, deduplicating backups: the name *is* the hash', 'collision resistance'],
-        ['**Blockchains and logs**', 'link records into a chain; summarise many records in a Merkle tree', 'collision resistance and one-wayness (see the blockchain chapter)'],
+        ['**Blockchains and logs**', 'link records into a chain; summarise many records in a Merkle tree', 'collision resistance and one-wayness (see [the blockchain chapter](#blockchain))'],
         ['**Certificate fingerprints**', '`openssl x509 -fingerprint -sha256` identifies a certificate', 'collision resistance'],
         ['**Threat intelligence**', 'hashes of known-bad files shared as indicators', 'preimage resistance; also why malware authors recompile to change the hash'],
     ], 'Where hashes show up'),
@@ -136,7 +136,7 @@ blocks = [
     WIDGET('crackcalc'),
     TABLE(['Function', 'Tunable cost', 'Recommendation'], [
         ['Argon2id', 'time, memory, parallelism', 'the first choice for new systems (winner of the Password Hashing Competition, RFC 9106)'],
-        ['scrypt', 'CPU and memory', 'good; built into Python\'s `hashlib` on macOS and Linux'],
+        ['scrypt', 'CPU and memory', 'good; built into Python\'s `hashlib` wherever Python was built with OpenSSL'],
         ['bcrypt', 'cost factor', 'fine and very widely supported; truncates passwords at 72 bytes'],
         ['PBKDF2-HMAC-SHA256', 'iteration count', 'acceptable when you need FIPS compliance; OWASP suggests 600,000 iterations'],
     ], 'Password hashing'),
@@ -159,20 +159,23 @@ blocks = [
     ''', browser=True),
     P('''Change `1000` to `600000` in all three calls and run again: the pause you notice is the work every single guess now costs an
     attacker.'''),
-    P('''On your Mac, Python's `hashlib.scrypt` and `hashlib.pbkdf2_hmac` are available because the system Python and Homebrew Python are
-    built with OpenSSL. (The in-page Python is not, which is why the box above uses the browser.) For a real application use a library such
-    as `argon2-cffi`, which picks safe parameters and stores them inside the hash string:'''),
+    P('''On your Mac, the Python from Homebrew or python.org has `hashlib.scrypt`, because it is built with OpenSSL. (Apple's own `/usr/bin/python3` is built with
+    LibreSSL and has no `scrypt`, and neither has the in-page Python, which is why the box above uses the browser.) This is the whole job with nothing but the standard library. For a real application prefer a
+    library such as `argon2-cffi`, which picks safe parameters and stores them inside the hash string:'''),
     FILE('passwords.py', '''
     import hashlib, hmac, os
 
+    N, R, P = 2**17, 8, 1       # 128 MB of memory and a good part of a second for every guess
+    ROOM = 2**28                # hashlib refuses to use more than 32 MB unless you allow it
+
     def hash_password(password: str) -> str:
         salt = os.urandom(16)
-        digest = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)
-        return f"scrypt$16384$8$1${salt.hex()}${digest.hex()}"
+        digest = hashlib.scrypt(password.encode(), salt=salt, n=N, r=R, p=P, maxmem=ROOM)
+        return f"scrypt${N}${R}${P}${salt.hex()}${digest.hex()}"
 
     def check_password(password: str, stored: str) -> bool:
-        _, n, r, p, salt, digest = stored.split("$")
-        candidate = hashlib.scrypt(password.encode(), salt=bytes.fromhex(salt), n=int(n), r=int(r), p=int(p))
+        _, n, r, p, salt, digest = stored.split("$")       # the stored parameters, not today's: old hashes stay valid
+        candidate = hashlib.scrypt(password.encode(), salt=bytes.fromhex(salt), n=int(n), r=int(r), p=int(p), maxmem=ROOM)
         return hmac.compare_digest(candidate.hex(), digest)
 
     stored = hash_password("correct horse battery staple")
@@ -228,7 +231,7 @@ blocks = [
     H2('MACs: integrity with a shared key', 'macs'),
     P('''A hash alone cannot prove *who* produced it, because anyone can compute one. Mix a secret key in and you get a **MAC**: only
     someone with the key can produce or check the tag. HMAC (RFC 2104) builds a MAC safely from any hash. You already used it to verify
-    webhooks in the APIs chapter; it also signs AWS API requests, session cookies and JWTs that use `HS256`:'''),
+    webhooks in [the APIs chapter](#apis); it also signs AWS API requests, session cookies and JWTs that use `HS256`:'''),
     RUN('''
     import base64, hashlib, hmac, json
 
@@ -320,7 +323,7 @@ blocks = [
         ['**Key derivation** (HKDF, PBKDF2)', 'turns one secret into many keys', 'use a salt and a distinct `info` for each purpose'],
     ], 'MACs in the wild'),
     P('''A MAC proves the sender knew the key and that the message is intact, but it does **not** prove *which* of two key-holders sent it (both can compute it) and it does not stop **replay**: a valid message is valid every time it is sent again. Replay needs a timestamp or counter *inside* the authenticated data.
-    The asymmetric version, where only one party can produce the tag and anyone can check it, is a **digital signature**, covered in the signatures chapter.'''),
+    The asymmetric version, where only one party can produce the tag and anyone can check it, is a **digital signature**, covered in [the signatures chapter](#crypto-signatures).'''),
 
     EX('crypto-ex-sha256-in-the-browser', 'SHA-256 in the browser', 'js',
        '''Write `async function sha256hex(text)` that returns the SHA-256 digest of the UTF-8 bytes of `text` as a lowercase hex string,

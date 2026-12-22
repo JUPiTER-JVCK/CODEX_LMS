@@ -1,0 +1,5 @@
+{
+  "climate.py": "Finds a station, downloads, cleans, analyses, writes the report",
+  "test_climate.py": "Tests with a station that does not exist",
+  "years.json": "Yearly means of six stations, as used in the lab on this page"
+}

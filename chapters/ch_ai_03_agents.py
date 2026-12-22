@@ -177,7 +177,7 @@ blocks = [
         ['The server could not perform the lookup', 'Tool result reports an error', 'Give a bounded explanation and decide whether another attempt helps'],
         ['The connection closed', 'No matched response', 'Mark the outcome unknown and reconcile any effects'],
     ]),
-    P('Read the [MCP tool specification](https://modelcontextprotocol.io/specification/2025-06-18/server/tools) alongside [Claude tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview). Find the field that links each response to its request. The Python exercise below uses a deliberately small JSON-RPC fixture with a simplified result shape.'),
+    P('Read the [MCP tool specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) alongside [Claude tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview). Find the field that links each response to its request. The Python exercise below uses a deliberately small JSON-RPC fixture with a simplified result shape.'),
     H2('How does an agent know when to stop?', 'progress-test'),
     P('The inventory service reports “count unavailable” for West. The assistant calls it again, gets the same reply and tries a third time with the building name in lower case. Every call produces another entry in the transcript. Has the investigation advanced?'),
     P('Represent the open questions as a set. At the start the agent needs working counts for East and West. Accepting a current East observation removes one question. A failed West lookup leaves the remaining question open. If the service also explains that West publishes a count only after its morning audit, we have learned something useful even without a number. Another immediate request is unlikely to change the result.'),
@@ -204,12 +204,13 @@ blocks = [
            return [first.get(key) for key in ids]
        ''',
        starter='def collect(ids, replies):\n    return [count for key, count in replies]',
-       hints=['A dictionary can remember an observed zero. Test membership instead of truthiness.'],
+       hints=['A dictionary can remember an observed zero. Test membership instead of truthiness.', '`setdefault` stores only the first value for a key.'],
        check='''
        assert collect(["c7","c8"], [("c8",2),("c7",5)]) == [5,2]
        assert collect(["x","y"], [("z",9),("x",0),("x",7)]) == [0,None]
        assert collect([],[]) == []
-       '''),
+       ''',
+       why='The answers may come in any order and more than once. The ID is the only thing that says where they belong. And `None` for “not yet” must stay different from a counted zero.'),
     EX('ai-agents-ex-fresh', 'Choose which observations need refreshing', 'py',
        'Return site names in request order when their saved timestamp is missing, in the future or older than the maximum age. A reading exactly at the age limit is usable.',
        '''
@@ -217,7 +218,9 @@ blocks = [
            return [s for s in sites if s not in seen or not 0 <= now - seen[s] <= age]
        ''',
        starter='def stale(sites, seen, now, age):\n    return []',
-       check='assert stale(["E","W","N","S"],{"W":4,"E":5,"S":11},10,5) == ["W","N","S"]\nassert stale(["E"],{"E":0},0,0) == []'),
+       check='assert stale(["E","W","N","S"],{"W":4,"E":5,"S":11},10,5) == ["W","N","S"]\nassert stale(["E"],{"E":0},0,0) == []',
+       hints=['The age is `now - seen[s]`. It is negative if the timestamp lies in the future.', '`0 <= age_of_it <= age` covers both ends in one line.'],
+       why='A timestamp in the future means that some clock is wrong. Such a reading would stay “fresh” for ever if you checked only the upper limit.'),
     EX('ai-agents-ex-rpc', 'Dispatch a read-only JSON-RPC request', 'py',
        'For tools/list, show the enabled fixture operations. For tools/call, accept only count with an items list. Return JSON-RPC errors -32601 for an unknown method or operation and -32602 for invalid arguments.',
        '''
@@ -244,7 +247,9 @@ blocks = [
        req["params"]["arguments"]["items"] = "wrong"
        assert dispatch(req)["error"]["code"] == -32602
        assert dispatch({"id":3,"method":"other"})["error"]["code"] == -32601
-       '''),
+       ''',
+       hints=['Prepare the frame with `jsonrpc` and the `id` first. Every answer needs both.', 'Check in this order: the method, the name of the tool, the type of its argument.'],
+       why='The `id` goes back unchanged, in errors too, or the other side waits for ever. The two codes tell it whether asking differently could help: −32601 means there is no such thing, −32602 means your arguments are wrong.'),
     CHECK('ai-agents-check', 'Check your understanding',
           Q('Who authorises a proposed tool call?', [('The host policy', True), ('The generated tool name', False)], 'The model can propose calls but cannot grant authority.'),
           Q('Where should a maximum turn limit be enforced?', [('In the host loop', True), ('Only in the prompt', False)], 'The runtime can stop regardless of model behaviour.'),
@@ -258,7 +263,7 @@ blocks = [
     H2('See it for real: inspect an agent setup', 'real'),
     P('Read [Claude Code memory](https://code.claude.com/docs/en/memory), [hooks](https://code.claude.com/docs/en/hooks), [MCP](https://code.claude.com/docs/en/mcp) and [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills). The [Claude Help Center](https://support.claude.com/en) links usage guidance, examples and troubleshooting.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Continue to [Agent Systems](#ai-systems) for bounded runtimes and evaluation.'),
+    P('Next: [MCP](#ai-mcp), one plug for every tool. Then [AI Systems](#ai-systems) builds bounded runtimes around all of it.'),
 ]
 CHAPTER = chapter('ai-agents', 'AI Agents: Loops, Tools, Memory and Policy',
                   'Run an agent loop with explicit capabilities and stopping rules.', 'ai-apis', 105,

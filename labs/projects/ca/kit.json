@@ -1,0 +1,7 @@
+{
+  "authority.py": "Signs certificates that live for an hour",
+  "identity.py": "Gives a service its name, and renews it",
+  "stock.py": "The service that answers",
+  "shop.py": "The service that asks",
+  "test_ca.py": "Forged, expired, uninvited, blocked: seven tests"
+}

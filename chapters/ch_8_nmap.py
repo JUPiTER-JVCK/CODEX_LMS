@@ -1,6 +1,6 @@
 from lib import *
 
-# Projects part, after the Wireshark chapter.
+# Networking part, after the Wireshark chapter.
 # Widgets (src/ws-9-nmap.js): nmexplain, nmdisc, nmscan, nmmatrix, nmnse.
 
 XML_SAMPLE = '''<nmaprun scanner="nmap" version="7.95">
@@ -668,7 +668,7 @@ grep -c "^22/tcp" scan.txt''',
             P('''Schedule `baseline.sh` weekly. Decide what you will do when it emails you a diff: who owns the response, and how do you tell a new device from an attack?'''),
             H3('7. Stretch goals'),
             UL('Add a dashboard that shows the exposure map for your own network, one row per host.', 'Scan your public address from a different network and compare the Internet\'s view with the LAN\'s.',
-               'Write a small detector for your own capture files that flags a source touching more than 20 destination ports in two seconds (see the Wireshark chapter).')),
+               'Write a small detector for your own capture files that flags a source touching more than 20 destination ports in two seconds (see [the Wireshark chapter](#wireshark)).')),
     H2('See it for real: scan your own network', 'real'),
     P('''Everything above can be run for real. Scan only your own network, or `scanme.nmap.org` (the Nmap project invites light scans there, read its page first). Never scan an office, a school, a neighbour or an address you do not control. Your network range is your address with the last number replaced by `0/24`; `ipconfig getifaddr en0` prints the address.'''),
     H3('1. Find what is alive'),
@@ -691,7 +691,7 @@ grep -c "^22/tcp" scan.txt''',
     `nmap -sn 192.168.1.0/24` and `nmap 192.168.1.60`.'''),
     WIDGET('sim', cwd='~/lab', chapter='nmap'),
     H2('Glossary and next steps', 'next'),
-    P('''Next: [The HTTP Client Workbench](#httpclient) takes a service nmap found open and asks it questions at the HTTP level: what it returns, which certificate it presents and which paths it publishes. After that, [Defending Your Mac and Servers](#defend) turns what you found into hardening, and the [Cisco IOS Cheat Sheet](#cisco) shows the router and switch side of filtering and ACLs. To go deeper, read the Nmap Network Scanning book and the NSE documentation at nmap.org, and compare nmap\'s results
+    P('''Next: [Remote Access with SSH](#ssh) logs in to the service that nmap finds on almost every server. For the web servers it finds, [Web Studio](#httpclient) asks the questions at the HTTP level: what they return, which certificate they present and which paths they publish. [Defending Your Mac and Servers](#defend) turns what you found into hardening, and the [Cisco IOS Cheat Sheet](#cisco) shows the router and switch side of filtering and ACLs. To go deeper, read the Nmap Network Scanning book and the NSE documentation at nmap.org, and compare nmap\'s results
     with a second tool (for example `masscan` for speed, or `rustscan`) on a network you own.'''),
 ]
 

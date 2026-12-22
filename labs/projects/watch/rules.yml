@@ -1,0 +1,27 @@
+groups:
+  - name: home
+    rules:
+      - alert: PageDown
+        expr: probe_success == 0
+        for: 2m
+        labels: {severity: page}
+        annotations: {summary: "{{ $labels.page }} has not answered for two minutes", do: "Open it yourself. If it is really down: docker compose logs, then restart."}
+      - alert: CertificateEnds
+        expr: probe_ssl_earliest_cert_expiry - time() < 14 * 86400
+        labels: {severity: ticket}
+        annotations: {summary: "The certificate of {{ $labels.page }} ends in {{ $value | humanizeDuration }}", do: "Look why the automatic renewal did not run."}
+      - alert: BackupTooOld
+        expr: time() - home_backup_last_success_timestamp_seconds > 3 * 86400
+        for: 10m
+        labels: {severity: ticket}
+        annotations: {summary: "The last good backup is {{ $value | humanizeDuration }} old", do: "Run backup.zsh run by hand and read the last lines of its log."}
+      - alert: DiskFullSoon
+        expr: predict_linear(node_filesystem_avail_bytes{mountpoint="/"}[6h], 3 * 86400) < 0 and node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes < 0.3
+        for: 30m
+        labels: {severity: ticket}
+        annotations: {summary: "At this rate the disk of {{ $labels.instance }} is full within three days", do: "du -xh / | sort -h | tail"}
+      - alert: SourceSilent
+        expr: up == 0
+        for: 5m
+        labels: {severity: ticket}
+        annotations: {summary: "No figures from {{ $labels.job }} {{ $labels.instance }} for five minutes", do: "Whoever does not report cannot report anything bad either. Is it running?"}

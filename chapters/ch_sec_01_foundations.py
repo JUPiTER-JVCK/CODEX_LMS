@@ -27,7 +27,7 @@ blocks = [
         ['**Non-repudiation**', 'Can the sender later deny having made it?', 'digital signature (with a trusted clock and a protected key)', 'a signed contract; a signed Git commit'],
         ['**Availability**', 'Will the service still answer?', 'not cryptography: capacity, redundancy', 'but lost keys, expired certificates and expensive handshakes all reduce it'],
     ], 'Security goals and the tools that serve them'),
-    P('''The first three are the **CIA triad** (confidentiality, integrity and, here, availability). Authentication and non-repudiation are what turn "this data is intact"
+    P('''Confidentiality, integrity and availability together are the **CIA triad**. Authentication and non-repudiation are what turn "this data is intact"
     into "and it came from them". Most real incidents are not a broken cipher but a goal that nobody protected: encrypted data with no integrity check, or
     a perfectly good certificate on a server that holds a stolen key.'''),
     TABLE(['Tool', 'Needs a key?', 'Reversible?', 'Guarantees', 'Example'], [
@@ -58,7 +58,7 @@ blocks = [
         ['**Clear text** (cleartext)', 'data that is stored or sent with **no protection at all**, readable by anyone who can see it. It describes *exposure*, not a stage in a cipher', 'HTTP, FTP, Telnet, SNMPv1/2c and plain SMTP on the wire; a password in a config file, a log or a Git history'],
         ['**Encoded text**', 'data in another *representation* (base64, hex, URL-encoding). Reversible by anyone, so it is still clear text', '`Authorization: Basic YWxpY2U6aHVudGVyMg==` is just `alice:hunter2`'],
         ['**Hash** (digest)', 'a one-way fingerprint. Neither plaintext nor ciphertext: there is nothing to decrypt', 'a stored password hash; a file checksum'],
-    ], 'Plaintext, ciphertext and clear text'),
+    ]),
     ASCII('''
       ⟪g:plaintext⟫  ──▶  ⟪b:cipher = algorithm + KEY⟫  ──▶  ⟪y:ciphertext⟫  ──▶  (network, disk, cloud)
                                                                     │
@@ -150,7 +150,7 @@ blocks = [
     everything else it is lower. A 2048-bit RSA key has about 112 bits of strength, because an attacker factors the modulus with a sub-exponential algorithm instead of guessing keys.
     That is why public-key keys look so long next to symmetric ones. NIST's equivalences (SP 800-57):'''),
     TABLE(['Strength', 'Symmetric', 'RSA / Diffie-Hellman modulus', 'Elliptic curve', 'Hash (collisions)', 'Status'], [
-        ['112 bits', '3-key 3DES', 'RSA-2048', 'about 224 bits', 'SHA-224', 'acceptable today; being phased out by about 2030'],
+        ['112 bits', '3-key 3DES (retired since 2024)', 'RSA-2048', 'about 224 bits', 'SHA-224', 'acceptable today; being phased out by about 2030'],
         ['128 bits', 'AES-128', 'RSA-3072', 'P-256, X25519, Ed25519', 'SHA-256', 'the everyday target for new systems'],
         ['192 bits', 'AES-192', 'RSA-7680', 'P-384', 'SHA-384', 'high-assurance and government use'],
         ['256 bits', 'AES-256', 'RSA-15360', 'P-521', 'SHA-512', 'long-lived secrets; margin against quantum search'],
@@ -176,7 +176,7 @@ blocks = [
     threat: AES-256 does not protect a message if the password that unlocks it is `summer2026`.'''),
     CALLOUT('deep', 'What quantum computers change, and what they do not', '''Two quantum algorithms matter. **Grover's algorithm** speeds up exhaustive search by a square root, so it halves the strength of symmetric keys and hashes: AES-128 drops to about 64 bits
     against a large quantum computer, AES-256 to about 128. The fix is simply to use 256-bit keys for long-lived secrets. **Shor's algorithm** is much worse: it solves factoring and discrete logarithms in polynomial
-    time, which would break RSA, Diffie-Hellman and elliptic-curve cryptography *at any key size*. That is a replacement problem, not a lengthening problem, and it is the reason for the post-quantum standards in the asymmetric chapter.
+    time, which would break RSA, Diffie-Hellman and elliptic-curve cryptography *at any key size*. That is a replacement problem, not a lengthening problem, and it is the reason for the post-quantum standards in [the asymmetric chapter](#crypto-asymmetric).
     Because attackers can record encrypted traffic today and decrypt it later ("harvest now, decrypt later"), anything that must stay secret for decades is already affected.'''),
     H3('Block size, digest size and the other sizes', 'sizes'),
     P('''"Size" in cryptography means several different things, and each one has its own limit and its own cost:'''),
@@ -184,7 +184,7 @@ blocks = [
         ['**Key**', '128 or 256 bits (symmetric); 2048-bit RSA, 256-bit ECC (asymmetric)', 'sets the brute-force cost (above)'],
         ['**Block** (block ciphers)', '64 bits (DES, 3DES, Blowfish); 128 bits (AES)', 'repeated blocks leak information after about 2^(n/2) blocks: 32 GB with a 64-bit block (the **Sweet32** attack on TLS and OpenVPN), unreachable with a 128-bit one'],
         ['**Digest** (hash output)', '256 or 512 bits (SHA-2); 128 (MD5) and 160 (SHA-1) are broken', 'collisions cost 2^(n/2): a 128-bit digest gives only 64 bits of collision resistance'],
-        ['**Nonce / IV**', '96 bits (AES-GCM); 24 bytes (XChaCha20)', 'random 96-bit nonces start to collide after about 2^32 messages under one key'],
+        ['**Nonce / IV**', '96 bits (AES-GCM); 24 bytes (XChaCha20)', 'stop after 2^32 messages with random 96-bit nonces under one key: up to there, the chance that two were equal stays below one in four billion'],
         ['**Tag** (MAC / AEAD)', '128 bits; sometimes truncated to 96 (IPsec) or 64', 'a short tag is cheaper but easier to forge by guessing'],
         ['**Signature**', '64 bytes (Ed25519, ECDSA P-256); 256 bytes (RSA-2048); 3,309 bytes (ML-DSA-65)', 'every signature rides in every certificate and handshake'],
         ['**Public key**', '32 bytes (X25519); 256 bytes (RSA-2048); 1,184 bytes (ML-KEM-768)', 'post-quantum keys are tens of times bigger'],
@@ -269,9 +269,9 @@ blocks = [
     P('''No weakness in the algorithm was needed: it is simply not designed to resist this. The same is true of `Math.random()` in browsers (xorshift128+, state recoverable from a handful of outputs) and of `rand()` in C. Real systems have failed this way
     again and again:'''),
     TABLE(['Year', 'Failure', 'What went wrong', 'Lesson'], [
-        ['1995', 'Netscape SSL 1.x/2.0', 'the session key was seeded from the time of day and process IDs: a few million guesses, found in minutes', 'a seed is a key; it needs entropy'],
+        ['1995', 'Netscape Navigator 1.1 (SSL 2)', 'the session key was seeded from the time of day and process IDs: a few million guesses, found in minutes', 'a seed is a key; it needs entropy'],
         ['2006–2008', 'Debian OpenSSL', 'a packaging change removed the entropy source, leaving the process ID as the only input: **32,767 possible keys** per key type and size, for two years', 'one "harmless" cleanup can delete all the security'],
-        ['2010', 'Sony PlayStation 3', 'the ECDSA signing nonce was a constant, so the private signing key could be computed (see the signatures chapter)', 'a nonce must be unpredictable *and* never repeated'],
+        ['2010', 'Sony PlayStation 3', 'the ECDSA signing nonce was a constant, so the private signing key could be computed (see [the signatures chapter](#crypto-signatures))', 'a nonce must be unpredictable *and* never repeated'],
         ['2012', 'Embedded devices', 'routers and appliances generated their keys at first boot, before they had collected entropy: thousands of devices shared keys, and some RSA keys shared a prime factor and could be factored with a GCD', 'generate keys *after* entropy, or on a different machine'],
         ['2013', 'Android `SecureRandom`', 'a bug made the generator repeat; Bitcoin wallets reused ECDSA nonces and lost funds', 'a CSPRNG is only secure when it is used correctly'],
         ['2013–2014', 'Dual_EC_DRBG', 'a NIST-standardised generator with constants that could hide a backdoor; later withdrawn', 'who chose the parameters matters'],

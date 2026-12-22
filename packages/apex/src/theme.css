@@ -1,0 +1,11 @@
+/* Apex's tokens, taken from the book's. --bg, --panel, --line and --accent already mean the same thing in both. */
+:host{display:block;--ink:var(--fg);--muted:var(--mute);--subtle:var(--panel2);--soft:var(--panel);--on-bg:var(--fg);
+  --mono:var(--font-mono);--sans:var(--font-body);--serif:var(--font-body);--grid-line:hsl(230 10% 50% / .1);--gold:hsl(38 78% 34%);color-scheme:light}
+:host(.dark){--on-bg:#4b5bc4;--gold:hsl(40 62% 58%);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+.apx{container-type:inline-size;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;overflow-wrap:break-word}
+.apx a{color:var(--accent)}
+.apx button,.apx input,.apx select,.apx textarea{font-family:inherit}
+.apx button:focus-visible,.apx input:focus-visible,.apx select:focus-visible,.apx summary:focus-visible,.apx a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.apx input[type=range]{accent-color:var(--accent)}
+.apx-err{padding:12px 14px;border:1px solid var(--bad);border-radius:8px;color:var(--bad)}

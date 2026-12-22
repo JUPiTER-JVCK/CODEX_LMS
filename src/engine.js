@@ -41,12 +41,15 @@
   function phHTML(raw) { return esc(raw).replace(/\{\{(\w+)\}\}/g, function (m, k) { return chip(k); }); }
 
   /* ---------- inline markup ---------- */
+  // A browser may break a line after a hyphen, which would tear an option such as -noout in two.
+  function longCode(raw) { return raw.split(/(\s+)/).map(function (w) { return /^-./.test(w) && w.length < 28 ? '<span class="nb">' + phHTML(w) + '</span>' : phHTML(w); }).join(''); }
   function inl(t) {
     t = String(t == null ? '' : t); var out = '', re = /``[ ]?((?:[^`]|`(?!`))+?)[ ]?``|`([^`]+)`|\{\{(\w+)\}\}|\[\[([^\]]+)\]\]|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*\s][^*]*)\*/g, last = 0, m;
     while ((m = re.exec(t))) {
       out += esc(t.slice(last, m.index)); last = re.lastIndex;
-      if (m[1] !== undefined) out += '<code>' + esc(m[1]) + '</code>';
-      else if (m[2] !== undefined) out += '<code>' + phHTML(m[2]) + '</code>';
+      // Short code in a table stays on one line. A long command may wrap (class lc), or it would squeeze the other columns.
+      if (m[1] !== undefined) out += (m[1].length > 38 ? '<code class="lc">' : '<code>') + esc(m[1]) + '</code>';
+      else if (m[2] !== undefined) out += m[2].length > 38 ? '<code class="lc">' + longCode(m[2]) + '</code>' : '<code>' + phHTML(m[2]) + '</code>';
       else if (m[3]) out += chip(m[3]);
       else if (m[4]) out += '<kbd>' + esc(m[4]) + '</kbd>';
       else if (m[5]) out += '<a href="' + esc(m[6]) + '"' + (/^https?:/.test(m[6]) ? ' target="_blank" rel="noopener"' : '') + '>' + inl(m[5]) + '</a>';
@@ -257,7 +260,8 @@
     return '<div class="co co-' + k + '"><div class="ch">' + (b.title && KIND[k] ? esc(KIND[k]) + ': ' + inl(b.title) : inl(t)) + '</div>' + body + '</div>';
   }
   function tableHTML(b) {
-    return '<div class="tw"><table><thead><tr>' + b.head.map(function (c) { return '<th>' + inl(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + b.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + inl(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+    var id = b.title ? 'tbl' + (++uid) : '';
+    return (b.title ? '<div class="tcap" id="' + id + '">' + inl(b.title) + '</div>' : '') + '<div class="tw"><table' + (id ? ' aria-labelledby="' + id + '"' : '') + '><thead><tr>' + b.head.map(function (c) { return '<th>' + inl(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + b.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + inl(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
   }
   var ANC = ['var(--an1)', 'var(--an2)', 'var(--an3)', 'var(--an4)', 'var(--an5)', 'var(--an6)', 'var(--an7)', 'var(--an8)'];
   function anatomyHTML(b) {
@@ -351,7 +355,9 @@
     });
     return o + '</div>';
   }
-  function widgetHTML(b) { return '<div class="wmount" data-w="' + esc(b.name) + '" data-args="' + esc(JSON.stringify(b.args || {})) + '"></div>'; }
+  /* A lab with a title can be linked to and is found by the search. */
+  function labId(b) { return b.args && b.args.title ? 'lab-' + (typeof b.args.id === 'string' ? b.args.id : slug(b.args.title)) : ''; }
+  function widgetHTML(b) { return '<div class="wmount"' + (labId(b) ? ' id="' + esc(labId(b)) + '"' : '') + ' data-w="' + esc(b.name) + '" data-args="' + esc(JSON.stringify(b.args || {})) + '"></div>'; }
   function renderBlocks(blocks, ctx) {
     return (blocks || []).map(function (b) {
       switch (b.t) {
@@ -408,7 +414,7 @@
     var bar = $('#pbar i'); if (bar) bar.style.width = (tot ? Math.round(dn * 100 / tot) : 0) + '%'; var pl = $('#plabel'); if (pl) pl.textContent = dn + ' of ' + tot + ' practice items done';
   }
   function buildNav() {
-    var o = '<a id="brand" href="#contents" title="Table of contents"><b>CODEX_LMS</b><span>A hands-on course for your Mac terminal</span></a><div class="pbar" id="pbar"><i></i></div><div id="plabel" style="padding:0 8px 6px;font:12px var(--font-ui);color:var(--mute)"></div>';
+    var o = '<a id="brand" href="#contents" title="Table of contents"><b>CODEX_LMS</b><span>A hands-on course in computing</span></a><div class="pbar" id="pbar"><i></i></div><div id="plabel" style="padding:0 8px 6px;font:12px var(--font-ui);color:var(--mute)"></div>';
     PARTS.forEach(function (p) {
       var list = chapterList().filter(function (c) { return c.part === p[0] && !c.front; });
       if (!list.length) return;
@@ -425,6 +431,19 @@
     menu.setAttribute('aria-expanded', String(open));
     if (wasOpen && !open) menu.focus();
   }
+  /* Scroll to an element and stay with it while labs and pictures above it take their size. The reader's own scrolling ends that at once. */
+  function holdAt(t) {
+    var until = Date.now() + 3000, free = false, at = location.hash;
+    function let_go() { free = true; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { removeEventListener(n, let_go); }); }
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { addEventListener(n, let_go, { passive: true }); });
+    t.scrollIntoView();
+    var want = t.getBoundingClientRect().top;
+    (function check() {
+      if (free || !t.isConnected || location.hash !== at || Date.now() > until) { let_go(); return; }
+      if (Math.abs(t.getBoundingClientRect().top - want) > 3) { t.scrollIntoView(); want = t.getBoundingClientRect().top; }
+      setTimeout(check, 100);
+    })();
+  }
   var cur = null;
   var leavers = [];
   window.__onLeave = function (cleanup) { leavers.push(cleanup); };
@@ -433,7 +452,7 @@
     var c = findChapterFor(id); if (!c) { id = CH[0] ? CH[0].id : 'atlas'; c = findChapterFor(id); }
     if (!c) return;
     if (cur !== c.id) { showPage(c); cur = c.id; if (!c.special) { S.last = c.id; save(); } }
-    if (sec) { setTimeout(function () { var t = document.getElementById(c.id + '/' + sec) || document.getElementById(sec); if (t) { t.scrollIntoView(); if (t.classList.contains('card') || t.classList.contains('ex') || t.classList.contains('cq')) { t.style.outline = '2px solid var(--accent)'; setTimeout(function () { t.style.outline = ''; }, 1600); } } }, 30); } else if (cur) window.scrollTo(0, 0);
+    if (sec) { setTimeout(function () { var t = document.getElementById(c.id + '/' + sec) || document.getElementById(sec); if (t) { holdAt(t); if (t.classList.contains('card') || t.classList.contains('ex') || t.classList.contains('cq')) { t.style.outline = '2px solid var(--accent)'; setTimeout(function () { t.style.outline = ''; }, 1600); } } }, 30); } else if (cur) window.scrollTo(0, 0);
     setDrawer(false);
     $$('.navl').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === c.id); });
     /* Native Apple app (apple/): tell the host which page is showing so its sidebar follows. */
@@ -642,6 +661,7 @@
         else if (b.t === 'cmd') IDX.push({ k: 'Command', t: b.name, s: plain(b.sum), ch: c.id, h: c.id + '/' + cmdId(b), x: (b.tags || []).join(' ') + ' ' + b.syntax });
         else if (b.t === 'exercise' || b.t === 'checkpoint' || b.t === 'project') IDX.push({ k: b.t === 'exercise' ? 'Exercise' : b.t === 'checkpoint' ? 'Checkpoint' : 'Project', t: plain(b.title), s: c.title, ch: c.id, h: c.id + '/' + b.id, x: '' });
         else if (b.t === 'p' && curSec) curSec.x += ' ' + plain(b.text);
+        else if (b.t === 'widget' && labId(b)) IDX.push({ k: 'Lab', t: plain(b.args.title), s: plain(b.args.about) || c.title, ch: c.id, h: c.id + '/' + labId(b), x: c.title });
       }); })(c.blocks);
       (c.terms || []).forEach(function (t) { IDX.push({ k: 'Term', t: t.term, s: plain(t.def), ch: c.id, h: c.id, x: '' }); });
     });

@@ -13,8 +13,8 @@ blocks = [
             'Every network chapter in this course asked what a protocol trusts. Here the question moves down a layer: what does the **machine itself** trust, before an operating system password even applies? Firmware trusts whatever boot device it is pointed at; a USB port trusts whatever class of device '
             'identifies itself, with no verification that the claim is true; a powered-on, unlocked session trusts whoever is sitting at the keyboard. Full-disk encryption, a firmware password and device-control policy exist specifically to move that trust boundary back up to something a password can protect.'),
 
-    H2('Remote vs. physical: the same question from chapter 4, answered', 'vectors'),
-    P('''Chapter 4 built a checklist from an open port to a plan. Physical access skips every step of that checklist, because it does not go through the network stack at all. Both are real, both are "gaining access", and a tester or an attacker picks whichever one the engagement\'s scope and the
+    H2('Remote or physical: what each of them needs', 'vectors'),
+    P('''[Active Reconnaissance](#hack-enum) built a checklist from an open port to a plan. Physical access skips every step of that checklist, because it does not go through the network stack at all. Both are real, both are "gaining access", and a tester or an attacker picks whichever one the engagement\'s scope and the
     target\'s actual exposure make available, not whichever is more impressive.'''),
     TABLE(['Vector', 'What it needs', 'What it bypasses', 'Where this course covers it'], [
         ['An open service on the **host** (SSH, a web app, a database)', 'network reachability, then a valid credential or a flaw in the service', 'nothing by itself: the service\'s own authentication still applies', '[SSH](#hack-ssh), [Web and API](#hack-web)'],
@@ -57,7 +57,7 @@ blocks = [
         ['Logging USB attach/detach events and reviewing them', 'a HID device that appears for a few seconds and then is removed is an unusual pattern worth an alert; see the exercise below'],
     ], 'Defending the USB port'),
     P('''The signature a defender looks for is **timing**, not the device type: a real keyboard is attached once, for the length of a session, by a person who is still there. An injection device typically enumerates, types for a second or two, and is gone. A connection log, read the way
-    [chapter 1](#hack-rules) and [chapter 3](#hack-dns) read theirs, makes that pattern visible.'''),
+    [Rules, Law and Your Lab](#hack-rules) and [the DNS chapter](#hack-dns) read theirs, makes that pattern visible.'''),
     WIDGET('hkusb'),
     EX('hack-physical-ex-usb-log', 'Spot the device that typed and vanished', 'py',
        '''`EVENTS` is a list of `(time_seconds, device_class, action)` triples from a USB connection log, one machine, one afternoon. Write `suspicious(events)`, returning the sorted list of distinct devices (identify a device by its `device_class` string) whose **entire** attached period, from `attach`
@@ -112,11 +112,12 @@ blocks = [
     P('''An operating system login is enforced by the operating system. Change what boots, and there may be no login at all: a machine can be started from a USB installer, a recovery partition, or a second drive, and from there its **storage** is just a disk to read, with none of its own protections
     intact. This is how a lost password is legitimately reset by a repair shop, and it is exactly as available to anyone else who can briefly control what the machine boots.'''),
     TABLE(['Protection', 'What it stops', 'What it does not stop'], [
-        ['Firmware password (macOS), a UEFI/BIOS supervisor password', 'changing the boot device or boot order without the password', 'nothing, if the password is blank, default, or resettable by a jumper/NVRAM clear with physical access'],
+        ['Firmware password (Macs with an Intel processor), a UEFI/BIOS supervisor password', 'changing the boot device or boot order without the password', 'nothing, if the password is blank, default, or resettable by a jumper/NVRAM clear with physical access'],
         ['Secure Boot', 'booting an unsigned or tampered operating system image', 'booting a **different, legitimately signed** OS or recovery tool, which is often all that is needed'],
-        ['Full-disk encryption (FileVault, BitLocker)', 'reading the disk\'s contents at all without the unlock key, however it is booted', 'a session that is already unlocked when the machine is taken; it protects data at rest only, as [Defending Your Mac and Servers](#defend/macos) (in Projects) also says of FileVault'],
+        ['Full-disk encryption (FileVault, BitLocker)', 'reading the disk\'s contents at all without the unlock key, however it is booted', 'a session that is already unlocked when the machine is taken; it protects data at rest only, as [Defending Your Mac and Servers](#defend/macos) also says of FileVault'],
     ], 'What stops an alternate boot, and what only encryption stops'),
     P('''That table has one conclusion worth stating plainly: **of the three, only full-disk encryption protects the data once someone controls the boot process.** A firmware password and Secure Boot raise the difficulty of getting there; encryption is what makes getting there not matter.'''),
+    P('''And your own Mac? One with Apple silicon has no firmware password. It checks every system before it starts it, and for the rest Apple refers you to FileVault, which [gives the equivalent protection there](https://support.apple.com/en-us/102384). On a current Mac, then, the first row is empty and the third carries the weight.'''),
     WIDGET('hkboot'),
     EX('hack-physical-ex-posture', 'Classify what is actually exposed on a given device', 'py',
        '''`DEVICES` lists dicts with `name`, `locked` (bool, screen state right now), `fde` (bool, full-disk encryption on), `firmware_password` (bool) and `usb_policy` (one of `"open"`, `"allowlist"`, `"disabled"`). Write `exposure(d)`, returning a sorted list of the vectors that are **actually** viable
@@ -168,12 +169,12 @@ blocks = [
             'None of this needs a technical bypass if an attacker can simply be let in: a tailgated door, a convincing "I\'m here for IT support" and an unattended logged-in desk achieve the same result as every technique above, for free. [OSINT](#hack-osint) covered building a convincing pretext from public '
             'information; the physical defence is procedural, not technical: a visitor and badge policy that is actually enforced, a culture where challenging an unbadged stranger is normal rather than awkward, and the same "lock your screen" habit this chapter opened with.'),
     EX('hack-physical-ex-audit', 'Audit your own machine\'s physical posture', 'terminal',
-       '''On your Mac, check three things from this chapter and save the output: whether FileVault is on, how quickly the screen sleeps, and whether a firmware password is set.''',
+       '''On your Mac, check three things from this chapter and save the output: whether FileVault is on, how quickly the screen sleeps, and how strictly the Mac checks a system before starting it.''',
        '''fdesetup status | tee ~/lab/engagement/recon/filevault.txt
 pmset -g | grep displaysleep | tee ~/lab/engagement/recon/displaysleep.txt
-sudo firmwarepasswd -check | tee ~/lab/engagement/recon/firmware-password.txt''',
-       hints=['`firmwarepasswd -check` needs `sudo` and reports `Password Enabled: Yes` or `No`.', 'Pair the FileVault result with the earlier chapters\' habit: save evidence, don\'t just read it and move on.'],
-       why='''This is the same three-line shape as every other audit in this course: a command, a saved result, a judgement. The three settings you just checked are exactly the three rows of this chapter's "what stops an alternate boot" table, run against a real machine instead of a made-up one.'''),
+sudo bputil -d | grep 'Security Mode' | tee ~/lab/engagement/recon/startup-security.txt''',
+       hints=['`bputil -d` only displays the settings, and `Full` is what you want to read. Leave its other options alone: they change how your Mac starts.', 'On an older Mac with an Intel processor there is no `bputil`. Use `sudo firmwarepasswd -check` there. It answers `Password Enabled: Yes` or `No`.', 'Pair the FileVault result with the earlier chapters\' habit: save evidence, don\'t just read it and move on.'],
+       why='''This is the same three-line shape as every other audit in this course: a command, a saved result, a judgement. Now you know how your own Mac would do in this chapter's table: who gets at the start, who gets at the disk, and how long the session stays open when you walk away.'''),
     CHECK('hack-physical-checkpoint', 'Physical and local access checkpoint',
           Q('Why does a remote SSH shell need a valid credential while a USB keyboard-emulating device does not?',
             [('USB devices are always trusted more by policy', False), ('SSH enforces authentication on every connection; a HID device is trusted by class alone, with no equivalent challenge', True), ('SSH is less secure than USB', False), ('USB devices cannot send keystrokes', False)],
@@ -194,18 +195,18 @@ sudo firmwarepasswd -check | tee ~/lab/engagement/recon/firmware-password.txt'''
             ['FileVault/BitLocker', 'firmware password', 'device control', 'USB logging'],
             P('''Review your own Mac (or a VM you own) against this chapter\'s three protections, and prove the gap a missing one leaves.'''),
             H3('1. Baseline'),
-            P('''Record FileVault status, screen-lock timeout and policy, and firmware password status, exactly as the terminal exercise did.'''),
+            P('''Record the state of FileVault, the screen lock (time and policy) and the start-up security, exactly as in the terminal exercise.'''),
             H3('2. Show what a missing protection costs'),
             P('''On a **VM you own**, disable disk encryption (or use one you never encrypted) and boot it from its installer or recovery media. Mount the disk and read one file from it without ever seeing the operating system\'s own login prompt. This demonstrates the lesson, safely, on hardware you control.'''),
             H3('3. Fix and re-check'),
             P('''Turn on full-disk encryption on that VM, and repeat step 2: show that the same recovery boot can no longer read the disk\'s contents without the unlock key.'''),
             H3('4. Write the table'),
-            P('''For your own real Mac: one row per protection (FileVault, lock timeout, firmware password, USB policy), its current state, and, for anything not fully set, the specific setting you would change.''')),
+            P('''For your own real Mac: one row per protection (FileVault, lock timeout, start-up security, USB policy), its current state, and, for anything not fully set, the specific setting you would change.''')),
     H2("See it for real: how protected is this Mac if someone picks it up?", "real"),
     P("Read your device's protections."),
     SH("fdesetup status"),
     SH("csrutil status"),
-    SH("system_profiler SPUSBDataType | head -30"),
+    SH("ioreg -p IOUSB -w0"),
     SH("pmset -g | grep -iE \"sleep|autopoweroff\""),
     P("FileVault and System Integrity Protection settings, what is plugged in right now and when the Mac sleeps. A Mac that is asleep rather than off with FileVault on is a different risk from one that is fully powered off."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
@@ -231,7 +232,7 @@ terms = [
 CHAPTER = chapter('hack-physical', 'Physical and Local Access',
                   'Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process',
                   'hack-enum', 80,
-                  ['Place a given access vector on the remote-vs-physical and host-vs-infrastructure map from chapter 4, and name which later chapter covers it',
+                  ['Say of a given way in whether it is remote or physical, whether it aims at a host or at the infrastructure, and which chapter covers it',
                    'Explain why a USB keyboard-class device is trusted with no equivalent of a network service\'s authentication check',
                    'Detect a HID-injection-shaped device from connection timing in a given log',
                    'State precisely what a firmware password, Secure Boot and full-disk encryption each stop, and which one alone protects data once an alternate boot is reached',

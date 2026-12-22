@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drift</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <main>
+    <p id="score" aria-live="off">Score 0</p>
+    <div class="stage">
+      <canvas id="sky" tabindex="0" role="img" aria-label="A small ship among drifting rocks"></canvas>
+      <p id="message" role="status"></p>
+    </div>
+    <div class="pad">
+      <button data-key="left" aria-label="Turn left">◀</button>
+      <button data-key="right" aria-label="Turn right">▶</button>
+      <button data-key="up" aria-label="Thrust">▲</button>
+      <button data-key="fire" aria-label="Fire">●</button>
+    </div>
+  </main>
+</body>
+</html>

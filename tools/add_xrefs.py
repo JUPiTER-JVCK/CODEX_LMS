@@ -87,8 +87,6 @@ XREFS = [
      '[Exploratory analysis](#datascience) compares distributions, groups and missing observations.'),
     ('dom', '#render', 'tip', 'Render from state',
      '[TypeScript](#typescript) models the data shape, [React](#react) describes the view, and [AI APIs](#ai-apis) shows how to handle streamed data.'),
-    ('next', '#tracks', 'tip', 'Data and AI learning tracks',
-     'For data and machine learning, start with [CSV](#csv), [SQL](#sql) and [Data Science](#datascience), then compare models in [Machine Learning](#ml). For AI engineering, follow [Foundations](#ai-foundations), [APIs](#ai-apis), [Agents](#ai-agents) and [Agent Systems](#ai-systems).'),
 ]
 
 

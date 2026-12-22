@@ -5,10 +5,10 @@ from lib import *
 
 blocks = [
     P('''Cryptography protects data; **network security** decides who may reach it in the first place and what can be seen on the way. This chapter is the map for the three network-security chapters. It starts with the threats a network faces and the idea of **defence in depth**, shows which protection lives at which layer (where TLS, IPsec, Wi-Fi encryption and firewalls each sit), and then
-    covers the controls you will actually configure: **firewalls** (with a lab and a rule evaluator you write), **segmentation** and DMZs, **IDS and IPS**, **wireless** security, and **zero trust**. It ends with a table that maps each attack in the Ethical Hacking course to the control that stops it. The two chapters that follow go deep on the two big protocols (TLS and IPsec), and the Projects part has the two tools that show you what these controls look like on the wire: [Wireshark](#wireshark) and [Nmap](#nmap).'''),
+    covers the controls you will actually configure: **firewalls** (with a lab and a rule evaluator you write), **segmentation** and DMZs, **IDS and IPS**, **wireless** security, and **zero trust**. It ends with a table that maps each attack in the Ethical Hacking course to the control that stops it. The two chapters that follow go deep on the two big protocols (TLS and IPsec), and two tools from the Networking part show you what these controls look like on the wire: [Wireshark](#wireshark) and [Nmap](#nmap).'''),
 
     H2('Threats and the layers that stop them', 'model'),
-    P('''Every network attack is an attack on one of the goals from the foundations chapter, carried out at some layer. Name the goal and the layer and the right control is usually obvious:'''),
+    P('''Every network attack is an attack on one of the goals from [the foundations chapter](#crypto), carried out at some layer. Name the goal and the layer and the right control is usually obvious:'''),
     TABLE(['Goal attacked', 'Typical attack', 'Where it happens', 'Controls'], [
         ['**Confidentiality**', 'eavesdropping, packet capture, clear-text credentials', 'any shared link: Wi-Fi, a hub, a tap, an ISP', 'encryption at the right layer: WPA3, TLS, SSH, IPsec, WireGuard'],
         ['**Integrity / authenticity**', 'spoofing (ARP, DHCP, DNS, IP), man in the middle, session hijack', 'layers 2 to 7', 'authenticated protocols; DAI and DHCP snooping; DNSSEC; certificates; signatures'],
@@ -16,18 +16,14 @@ blocks = [
         ['**Access**', 'scanning, exploiting an exposed service, lateral movement after a breach', 'the whole path', 'firewalls, segmentation, patching, least privilege, zero trust'],
     ], 'Threats on a network'),
     P('''No single control is enough, so you use several that fail differently: **defence in depth**. A firewall that drops everything but port 443 does nothing about a vulnerable web application; TLS does nothing about a stolen password; segmentation does nothing about a user who is tricked into running malware. The skill is choosing layers whose failures do not line up.'''),
-    ASCII('''
-      layer                   what protects it (the defences, from the wire up)
-
-      7  application          ⟪b:SSH⟫  ⟪b:S/MIME and PGP⟫ (message level)  web application firewall, proxies, input validation
-      4-6 transport / session ⟪b:TLS⟫  DTLS  QUIC (TLS 1.3 inside)   stateful firewalls, SYN cookies, rate limits
-      3  network              ⟪b:IPsec⟫  ⟪b:WireGuard⟫               packet filters and ACLs, uRPF, routing security
-      2  data link            ⟪b:WPA3⟫  ⟪b:MACsec (802.1AE)⟫         802.1X, port security, DHCP snooping, dynamic ARP inspection, VLANs
-      1  physical             locked rooms and cabinets, disabled ports, cable and tap detection
-
-      ⟪d:encryption protocols appear in the bold. Each one protects what is above it and nothing below.⟫
-    '''),
-    P('''That last line matters. **TLS** protects an application's data end to end, but a Wi-Fi attacker still sees the IP addresses, the DNS lookups and the TLS server name. **IPsec** or **WireGuard** hides everything above layer 3, but only between the two tunnel ends. **WPA3** protects the wireless hop only: the access point decrypts it. Pick the layer by asking *which hop do I not trust?*'''),
+    TABLE(['Layer', 'Encryption', 'Other defences'], [
+        ['7, application', 'SSH; S/MIME and PGP protect single messages', 'web application firewall, proxies, input validation'],
+        ['4 to 6, transport and session', 'TLS, DTLS, QUIC (with TLS 1.3 inside)', 'stateful firewalls, SYN cookies, rate limits'],
+        ['3, network', 'IPsec, WireGuard', 'packet filters and ACLs, uRPF, routing security'],
+        ['2, data link', 'WPA3, MACsec (802.1AE)', '802.1X, port security, DHCP snooping, dynamic ARP inspection, VLANs'],
+        ['1, physical', '–', 'locked rooms and cabinets, disabled ports, cable and tap detection'],
+    ], 'What protects each layer'),
+    P('''Each kind of encryption protects what is above it and nothing below. **TLS** protects an application's data end to end, but a Wi-Fi attacker still sees the IP addresses, the DNS lookups and the TLS server name. **IPsec** or **WireGuard** hides everything above layer 3, but only between the two tunnel ends. **WPA3** protects the wireless hop only: the access point decrypts it. Pick the layer by asking *which hop do I not trust?*'''),
 
     H2('Firewalls', 'firewalls'),
     P('''A **firewall** is a policy enforcement point: it looks at traffic crossing it and applies rules to allow, drop or reject it. Where it sits and how much it understands define its kinds:'''),
@@ -122,7 +118,7 @@ blocks = [
             ct state established,related accept
             iif "lo" accept
     '''),
-    CALLOUT('tip', 'Test the firewall you built', '''A rule set is a claim. Check it from outside with the Nmap chapter's techniques: `nmap -Pn -p- your-host` lists what is reachable, and `nmap -sA` helps tell stateless from stateful filtering. For your own router or a lab, that is the audit; for networks you do not own, you need written permission first.'''),
+    CALLOUT('tip', 'Test the firewall you built', '''A rule set is a claim. Check it from outside with [the Nmap chapter](#nmap)'s techniques: `nmap -Pn -p- your-host` lists what is reachable, and `nmap -sA` helps tell stateless from stateful filtering. For your own router or a lab, that is the audit; for networks you do not own, you need written permission first.'''),
     EX('netsec-ex-firewall-rules', 'Write the rule evaluator', 'py',
        '''Write `decide(rules, pkt)` for a list of rules `(action, proto, src, dst, port)` where `proto` is `"tcp"`, `"udp"` or `"any"`, `src` and `dst` are CIDR strings or `"any"`, and `port` is a destination port or `None` for any. Rules are checked **in order, first match wins**; if nothing matches the result is `"deny"`. Return a tuple `(action, rule_number)` with 1-based rule numbers, and `0` for the default. Use the `ipaddress` module.''',
        '''
@@ -223,12 +219,12 @@ blocks = [
     alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH brute force: 5 attempts in 60 seconds"; flow:to_server,established; \\
         threshold:type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000001; rev:1;)
     '''),
-    P('''Two honest limitations. First, **encryption blinds a network IDS**: since almost everything is TLS now, the payload is invisible, which is why detection moves towards metadata, endpoints and DNS. Second, **an alert is only useful if someone reads it**: tune out the noise, and send the rest to a place with an owner. The packet cases in the Wireshark chapter, and the detection and reporting chapter of the Ethical Hacking course, show what to look for and how to write it up.'''),
+    P('''Two honest limitations. First, **encryption blinds a network IDS**: since almost everything is TLS now, the payload is invisible, which is why detection moves towards metadata, endpoints and DNS. Second, **an alert is only useful if someone reads it**: tune out the noise, and send the rest to a place with an owner. The packet cases in [the Wireshark chapter](#wireshark), and [the detection and reporting chapter of the Ethical Hacking course](#hack-blue), show what to look for and how to write it up.'''),
 
     H2('Who may join the network: Wi-Fi and 802.1X', 'access'),
     P('''Wireless is the easiest network to attack, because the "cable" is the air. Its security has been rebuilt several times, and the history is a lesson in cipher failure:'''),
     TABLE(['Standard', 'Encryption and authentication', 'Status'], [
-        ['**WEP** (1997)', 'RC4 with a 24-bit IV and a static key', '**broken in minutes**: the IV repeats, which is a two-time pad (see the classical-ciphers chapter). Never use'],
+        ['**WEP** (1997)', 'RC4 with a 24-bit IV and a static key', '**broken in minutes**: the IV repeats, which is a two-time pad (see [the classical-ciphers chapter](#crypto-classical)). Never use'],
         ['**WPA** (2003)', 'TKIP, a patch over RC4', 'deprecated'],
         ['**WPA2-Personal** (2004)', 'AES-CCMP; a shared passphrase', 'the baseline. A captured handshake can be attacked offline, so the passphrase must be long; KRACK (2017) was fixed by patches'],
         ['**WPA2/3-Enterprise**', '802.1X with EAP: each user or device authenticates to a RADIUS server, with its own keys', 'the right choice for organisations; EAP-TLS uses client certificates'],
@@ -242,16 +238,16 @@ blocks = [
     UL('**Verify explicitly:** every request is authenticated and authorised using identity, device health, location and the sensitivity of what is asked for, whether it comes from the office or the café.',
        '**Least privilege:** access is narrow, just in time and re-checked, rather than "on the VPN means everything".',
        '**Assume breach:** segment, encrypt internal traffic, log everything, and design for the day an inside machine is hostile.'),
-    P('''In practice that means identity-aware proxies and **ZTNA** (zero-trust network access) in place of a flat VPN, **mutual TLS** between services using certificates from your own CA, short-lived credentials, and device-posture checks. A VPN is still a useful tunnel (see the VPNs chapter), but "connected to the VPN" stops being a reason to trust a request.'''),
+    P('''In practice that means identity-aware proxies and **ZTNA** (zero-trust network access) in place of a flat VPN, **mutual TLS** between services using certificates from your own CA, short-lived credentials, and device-posture checks. A VPN is still a useful tunnel (see [the VPNs chapter](#vpn)), but "connected to the VPN" stops being a reason to trust a request.'''),
 
     H2('Other controls worth knowing', 'others'),
     TABLE(['Control', 'What it does', 'Notes'], [
-        ['**DNS security**', 'DNSSEC signs records; DoT and DoH encrypt queries; a protective resolver blocks known-bad names (RPZ, sinkholes)', 'DNS is the most abused egress channel: monitor it. See the DNS and Ethical Hacking chapters'],
+        ['**DNS security**', 'DNSSEC signs records; DoT and DoH encrypt queries; a protective resolver blocks known-bad names (RPZ, sinkholes)', 'DNS is the most abused egress channel: monitor it. See [DNS](#dns) and [DNS Through an Attacker’s Eyes](#hack-dns)'],
         ['**DoS defences**', 'rate limiting, SYN cookies, connection limits, anycast and scrubbing in a CDN', 'volume attacks need capacity you do not own: buy it'],
         ['**Proxies and TLS inspection**', 'an explicit proxy filters and logs outbound web traffic; inspection decrypts it with a locally trusted CA', 'powerful and controversial: it breaks end-to-end encryption, and is a high-value target itself'],
-        ['**Email authentication**', 'SPF, DKIM, DMARC', 'see the DNS chapters; most intrusions start with email'],
+        ['**Email authentication**', 'SPF, DKIM, DMARC', 'see [DNS Through an Attacker’s Eyes](#hack-dns); most intrusions start with email'],
         ['**Monitoring and logging**', 'NetFlow/IPFIX, Zeek logs, firewall logs, DNS logs, to a place an attacker cannot erase', 'you cannot defend what you cannot see; this is also what makes incident response possible'],
-        ['**Patching and exposure management**', 'know what is reachable and keep it updated', 'the Nmap chapter\'s exposure report is the audit for this'],
+        ['**Patching and exposure management**', 'know what is reachable and keep it updated', '[the Nmap chapter](#nmap)\'s exposure report is the audit for this'],
     ], 'More controls'),
 
     H2('Which control stops which attack?', 'matrix'),
@@ -308,7 +304,7 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now map a threat to the layer where it happens and the control that stops it; compare packet filters, stateful firewalls, NGFWs and WAFs and order firewall rules with default deny; design a segmented network with a DMZ; explain what IDS and IPS can and cannot see; and compare Wi-Fi security standards, 802.1X and zero trust."),
-    P("Next: [TLS](#tls) is the control an IDS runs into at the edge of what it can see: encryption between a client and a server. It follows the TLS 1.3 handshake message by message and shows how to inspect and configure TLS from your Mac. [IPsec in Depth](#ipsec) does a similar job one layer lower, and the [Wireshark](#wireshark) and [Nmap](#nmap) chapters in Projects show what these controls look like on the wire."),
+    P("Next: [TLS](#tls) is the control an IDS runs into at the edge of what it can see: encryption between a client and a server. It follows the TLS 1.3 handshake message by message and shows how to inspect and configure TLS from your Mac. [IPsec in Depth](#ipsec) does a similar job one layer lower, and [Wireshark](#wireshark) and [Nmap](#nmap), from the Networking part, show what these controls look like on the wire."),
 ]
 
 terms = [

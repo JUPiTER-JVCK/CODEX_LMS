@@ -149,15 +149,15 @@
   };
 
   /* ================= hkcov ================= */
-  var TAC = ['Reconnaissance', 'Resource Development', 'Initial Access', 'Execution', 'Persistence', 'Privilege Escalation', 'Defense Evasion', 'Credential Access', 'Discovery', 'Lateral Movement', 'Collection', 'Command and Control', 'Exfiltration', 'Impact'];
+  var TAC = ['Reconnaissance', 'Resource Development', 'Initial Access', 'Execution', 'Persistence', 'Privilege Escalation', 'Stealth', 'Defense Impairment', 'Credential Access', 'Discovery', 'Lateral Movement', 'Collection', 'Command and Control', 'Exfiltration', 'Impact'];
   var DET = [
     { id: 'T1071.004', n: 'Application Layer Protocol: DNS', t: ['Command and Control'], d: 'DNS tunnel detector: label length, uniqueness, parent domain', ch: 'hack-dns', src: true, log: 'resolver query log' },
     { id: 'T1110', n: 'Brute Force', t: ['Credential Access'], d: 'Brute-force vs spray classifier, and the success-after-failure rule', ch: 'hack-ssh', src: true, log: 'sshd or web authentication log' },
     { id: 'T1557', n: 'Adversary-in-the-Middle', t: ['Credential Access', 'Collection'], d: 'ARP snapshot and history change detector', ch: 'hack-spoof', src: false, log: 'an ARP table you actually collect (arpwatch, switch logs)' },
     { id: 'T1190', n: 'Exploit Public-Facing Application', t: ['Initial Access'], d: 'SQLi-pattern detector; IDOR/BOLA mismatch finder', ch: 'hack-web', src: true, log: 'web access and application logs' },
-    { id: 'T1548', n: 'Abuse Elevation Control Mechanism', t: ['Privilege Escalation', 'Defense Evasion'], d: 'SUID and SGID baseline diff', ch: 'hack-priv', src: false, log: 'a scheduled inventory of privileged files' },
-    { id: 'T1574', n: 'Hijack Execution Flow', t: ['Persistence', 'Privilege Escalation', 'Defense Evasion'], d: 'PATH hijack-point finder', ch: 'hack-priv', src: true, log: 'script and PATH review' },
-    { id: 'T1078.004', n: 'Valid Accounts: Cloud Accounts', t: ['Initial Access', 'Persistence', 'Privilege Escalation', 'Defense Evasion'], d: 'IAM wildcard-grant audit', ch: 'hack-modern', src: true, log: 'IAM policy export and cloud audit log' },
+    { id: 'T1548', n: 'Abuse Elevation Control Mechanism', t: ['Privilege Escalation'], d: 'SUID and SGID baseline diff', ch: 'hack-priv', src: false, log: 'a scheduled inventory of privileged files' },
+    { id: 'T1574', n: 'Hijack Execution Flow', t: ['Execution', 'Stealth'], d: 'PATH hijack-point finder', ch: 'hack-priv', src: true, log: 'script and PATH review' },
+    { id: 'T1078.004', n: 'Valid Accounts: Cloud Accounts', t: ['Initial Access', 'Persistence', 'Privilege Escalation', 'Stealth'], d: 'IAM wildcard-grant audit', ch: 'hack-modern', src: true, log: 'IAM policy export and cloud audit log' },
     { id: 'T1611', n: 'Escape to Host', t: ['Privilege Escalation'], d: 'Container configuration audit', ch: 'hack-modern', src: false, log: 'container and pod specifications' },
     { id: 'T1528', n: 'Steal Application Access Token', t: ['Credential Access'], d: 'Strict redirect-URI check', ch: 'hack-modern', src: true, log: 'identity provider configuration' }
   ];
@@ -167,7 +167,7 @@
     { id: 'T1200', n: 'Hardware Additions', t: ['Initial Access'], d: 'The USB attach-and-vanish rule (chapter 5)', ch: 'hack-physical', src: true, log: 'USB device-control log', extra: true }
   ];
   W.hkcov = function () {
-    var r = HK.wrap('Which tactics could you actually notice?', 'The detections this course built, laid against the 14 enterprise ATT&CK tactics. A detection only counts if something in your own environment produces the log it needs: switch a data source off to see a green cell turn amber. IDs are pointers to look up, not fixed facts.');
+    var r = HK.wrap('Which tactics could you actually notice?', 'The detections this course built, laid against the 15 enterprise tactics of ATT&CK (version 19). A detection only counts if something in your own environment produces the log it needs: switch a data source off to see a green cell turn amber. IDs are pointers to look up, not fixed facts.');
     var st = { src: {}, extra: false, sel: 'T1557' }, ctl = h('div', { class: 'hk-ctl' }), out = h('div', { 'aria-live': 'polite' });
     DET.concat(DET_X).forEach(function (d) { st.src[d.id] = d.src; });
     r.appendChild(ctl); r.appendChild(out);
@@ -182,7 +182,7 @@
         return '<div class="hk-tc ' + cls + '" role="listitem"><b>' + esc(c.t) + '</b>' + (c.d.length ? c.d.map(function (x) { return '<button type="button" class="hk-tq ' + (st.src[x.id] ? 'ok' : 'warn') + (x.id === st.sel ? ' sel' : '') + '" data-t="' + x.id + '" aria-pressed="' + (x.id === st.sel) + '">' + esc(x.id) + '</button>'; }).join('') : '<em>blind</em>') + '</div>';
       }).join('') + '</div></div><div class="hk-sleg"><span><i class="hk-sc hk-sc-ok"></i>a detection with data behind it</span><span><i class="hk-sc hk-sc-bad"></i>built, but nothing produces its log</span><span><i class="hk-sc hk-sc-mute"></i>blind</span></div>' +
         (sel ? '<div class="hk-det"><h5>' + esc(sel.id) + ' ' + esc(sel.n) + (sel.extra ? ' <span class="hk-mute-t">(an earlier exercise)</span>' : '') + '</h5><p><b>The detection</b>' + esc(sel.d) + ' · <a href="#' + sel.ch + '">open the chapter</a></p><p><b>It needs</b>' + esc(sel.log) + '</p>' + HK.check('data-s', sel.id, 'My environment produces this log', st.src[sel.id]) + '</div>' : '') +
-        HK.verdict(good >= 9 ? 'ok' : good >= 6 ? 'warn' : 'bad', good + ' of 14 tactics have a working detection', 'Blind: <strong>' + blind.map(function (c) { return esc(c.t); }).join(', ') + '</strong>. Passive reconnaissance cannot be seen at all, by design, which is why the first line of defence is publishing less. A short, honest gap list, reviewed on a schedule, is worth more than an impressive dashboard of detections nobody checked still receive data.');
+        HK.verdict(good >= 9 ? 'ok' : good >= 6 ? 'warn' : 'bad', good + ' of ' + TAC.length + ' tactics have a working detection', 'Blind: <strong>' + blind.map(function (c) { return esc(c.t); }).join(', ') + '</strong>. Passive reconnaissance cannot be seen at all, by design, which is why the first line of defence is publishing less. A short, honest gap list, reviewed on a schedule, is worth more than an impressive dashboard of detections nobody checked still receive data.');
     }
     r.addEventListener('click', function (e) {
       var b = pick(r, 'data-x', e); if (b && b.tagName === 'INPUT') { st.extra = b.checked; draw(true); return; }

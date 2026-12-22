@@ -76,7 +76,8 @@ blocks = [
     EX('itp-binary-ex2', 'Section entropy in Python', 'think',
        'Without writing code: why is entropy measured per section rather than for the whole file?',
        'Because a file mixes headers, code, strings and padding. One packed section of a few kilobytes is lost in the average of a large file, but stands out clearly on its own. Tools therefore report entropy per section (or per window, as #HEX → Map does).',
-       why='Averages hide the one thing you are looking for.'),
+       why='Averages hide the one thing you are looking for.',
+       hints=['Think of a file of ten megabytes with one packed part of fifty kilobytes.', 'What does an average do with a small part that is very different?']),
 
     CHECK('itp-binary-check', 'Check your understanding',
           Q('A Mach-O program has `LC_RPATH /tmp/.cache/lib` and loads `@rpath/libupdate.dylib`. Why is that dangerous?',

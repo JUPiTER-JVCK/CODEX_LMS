@@ -1,6 +1,6 @@
 /* Projects part, "Field Projects (iTERMiNAL)" section, labs part 1: the shared lab kit, the intro, P01 and P02.
    itpkit      the project's files: list, fingerprints, save one or all as a .zip (the files are stored deflated in the page)
-   itpmap      which iTERMiNAL feature each project uses, and the analyst loop every project follows
+   itpmap      which iTERMiNAL feature each of the thirteen projects uses, and the analyst loop every project follows
    itpmagic    P01  what a file's first bytes say it is, against what its name claims
    itphilbert  P01  a file drawn along a Hilbert curve, coloured by byte kind or by entropy (#HEX → Map)
    itpcrc      P01  a PNG chunk whose CRC no longer matches: find the byte, and the value that makes it match again
@@ -116,8 +116,8 @@
           '<td><button type="button" class="chip" data-one="' + i + '" aria-label="Save ' + esc(f.name) + ' as a zip">Save</button></td></tr>';
       }).join('') + '</tbody></table></div>';
     var box = h('div');
-    box.innerHTML = '<div class="itp-row"><button type="button" class="btn" data-all>Download all ' + list.length + ' files (.zip)</button> <span class="itp-fine">' + esc(size(total)) + ' unpacked. Unzip into <code>~/lab/itp/</code>.</span></div>' + t +
-      '<p class="itp-fine">Check a file after you unzip it: <code>shasum -a 256 ' + esc(list[0] ? list[0].name : 'FILE') + '</code> should print the first 16 characters shown under its name. The files are made by <code>tools/make_itp_samples.py</code> in the book’s repository, which writes the same bytes every time.</p>';
+    box.innerHTML = '<div class="itp-row"><button type="button" class="btn" data-all>Download all ' + list.length + ' files (.zip)</button> <span class="itp-fine">' + esc(size(total)) + ' unpacked. Unzip into <code>' + esc(a.into || '~/lab/itp/') + '</code>.</span></div>' + t +
+      '<p class="itp-fine">Check a file after you unzip it: <code>shasum -a 256 ' + esc(list[0] ? list[0].name : 'FILE') + '</code> should print the first 16 characters shown under its name. ' + (a.made || 'The files are made by <code>tools/make_itp_samples.py</code> in the book’s repository, which writes the same bytes every time.') + '</p>';
     r.appendChild(box);
     function entry(f) { return { name: a.project + '/' + f.name, crc: f.crc, size: f.size, zsize: f.zsize, z: u8b64(f.z) }; }
     box.addEventListener('click', function (e) {
@@ -139,19 +139,22 @@
     ['itp-tunnels', 'P07', 'How do I reach the machine I cannot reach?', 'A bastion, an internal web server and a VNC desktop, joined by SSH.'],
     ['itp-api', 'P08', 'How do I script the terminal safely?', 'The local API: one JSON line in, one out, a token and a list of limits.'],
     ['itp-extract', 'P09', 'How do I collect data from a site politely?', 'A 12-book shop on localhost: selectors, a crawl with bounds, and robots.txt.'],
-    ['itp-triage', 'P10', 'Was this Mac tampered with, and did anyone get in?', 'A planted PATH shim, a login log with an intruder in it, and an AI asked to help.']
+    ['itp-triage', 'P10', 'Was this Mac tampered with, and did anyone get in?', 'A planted PATH shim, a login log with an intruder in it, and an AI asked to help.'],
+    ['itp-site', 'P11', 'Who changed this website, and what?', 'A bookshop that works perfectly and steals cards: a release, a copy of what is live, and three logs in different time zones.'],
+    ['itp-phone', 'P12', 'What does this phone still remember?', 'A message database with its log, times from three calendars, and one message deleted by mistake.'],
+    ['itp-slow', 'P13', 'Why is this page so slow?', 'Six pages with the same symptom and six different illnesses, served on localhost.']
   ];
   var FEAT = [
-    ['#HEX: Structure, Map, Files, Find', [1, 3, 4]], ['#HEX: edit, then save with a .bak', [1]], ['Bytes: Universal Converter, Base64/32/58/85, XOR', [5]], ['Bytes: ASN.1 / DER', [2]],
-    ['Bytes: URL Anatomy, Punycode', [5]], ['Bytes: JWT Decoder', [5, 8]], ['Bytes: Hashes & Checksums', [1, 2, 3]], ['Bytes: Symbol Demangler', [4]],
-    ['Web Studio: Connection tab, Export Chain', [2]], ['Web Studio: Network → Host Lookup → Check Certificate', [2, 6]], ['Web Studio: Extract, Site Explorer → Crawl', [9]], ['Data panel (JSON, YAML, JSONPath)', [6, 8, 9]],
+    ['#HEX: Structure, Map, Files, Find', [1, 3, 4, 12]], ['#HEX: Strings and Compare', [11, 12]], ['#HEX: Evidence… (capture, verify, correlate logs)', [11, 12]], ['#HEX: edit, then save with a .bak', [1]], ['Bytes: Universal Converter, Base64/32/58/85, XOR', [5]], ['Bytes: ASN.1 / DER', [2]],
+    ['Bytes: URL Anatomy, Punycode', [5]], ['Bytes: JWT Decoder', [5, 8]], ['Bytes: Hashes & Checksums', [1, 2, 3, 11]], ['Bytes: Timestamps', [12]], ['Bytes: Symbol Demangler', [4]],
+    ['Web Studio: Connection tab, Export Chain', [2]], ['Web Studio: Connection tab, timing', [13]], ['Web Studio: Network → Host Lookup → Check Certificate', [2, 6]], ['Web Studio: Extract, Site Explorer → Crawl', [9]], ['Data panel (JSON, YAML, JSONPath)', [6, 8, 9]],
     ['Containers panel', [6, 7]], ['Remote ports', [6]], ['SSH: jump hosts, forwards, agent forwarding', [7]], ['Background tunnels', [7]], ['VNC viewer, Bonjour', [7]],
     ['Local API and iterminalctl', [8]], ['Automations', [8, 10]], ['Environment: PATH and which', [10]], ['Analyze Log… (AI), the secret redactor', [10]]
   ];
   var LOOP = [['Question', 'Write the one question the project answers, and the scope: what you may touch.'], ['Collect', 'Get the evidence without changing it: copy files, save captures, note times.'],
     ['Inspect', 'Read it with the right lens: structure, bytes, fields, logs.'], ['Explain', 'Say what you found and what it means, with the evidence next to it.'], ['Report', 'One page a colleague can act on, including what you could not check.']];
   W.itpmap = function () {
-    var r = wrap('Ten projects, one loop', 'Each project asks one question a working technician meets, and answers it with the same five steps. Pick a project to see its question, or a feature to see where it is used.');
+    var r = wrap('Thirteen projects, one loop', 'Each project asks one question a working technician meets, and answers it with the same five steps. Pick a project to see its question, or a feature to see where it is used.');
     var st = { p: 0, f: -1 }, box = h('div'); r.appendChild(box);
     function draw() {
       var o = '<ol class="itp-loop">' + LOOP.map(function (s, i) { return '<li><b>' + (i + 1) + '. ' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ol>';

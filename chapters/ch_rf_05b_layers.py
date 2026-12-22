@@ -7,7 +7,7 @@ B, Z, T = 'ble-pairing', 'zigbee-join', 'thread-mle'
 HDRS = ', '.join('(%d, 0x%02x, %d)' % (n, frame(B, n)[14], frame(B, n)[15]) for n in range(5, 13))
 
 blocks = [
-    P('''You press “unlock” on a phone. The word is six letters long. What crosses the air is about three times as many bytes, on a channel that nobody chose by hand, inside a packet that was numbered, checked, encrypted and acknowledged. Each of these jobs belongs to a **layer**, and each layer is a place where something can be measured, can fail, or can be attacked.
+    P('''You press “unlock” on a phone. The word is six letters long. What crosses the air is more than four times as many bytes, on a channel that nobody chose by hand, inside a packet that was numbered, checked, encrypted and acknowledged. Each of these jobs belongs to a **layer**, and each layer is a place where something can be measured, can fail, or can be attacked.
     [Bluetooth and BLE](#ble) and [Zigbee, Thread and Matter](#lowpower) explained these systems from the point of view of security. This chapter goes through the same captures from the bottom up, as your [sniffer](#rfdev-nrf) sees them, and slowly enough to reach the bits. At the end you can look at a line in Wireshark and say which layer produced it.'''),
     permission('The captures here are synthetic. With live equipment, follow only your own peripherals and your own mesh.'),
     no_hardware('All packets come from the three lab captures `ble-pairing`, `zigbee-join` and `thread-mle`.'),

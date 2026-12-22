@@ -104,7 +104,7 @@ blocks = [
             'Visit a site where you have an account. In the inspector: (1) find the cookie that keeps you logged in, and read its name, domain, path, expiry, `Secure`, `HttpOnly` and `SameSite` columns; '
             '(2) switch to Network, reload, and find that cookie in the **request** `Cookie` header; (3) go back and delete it, then reload: you are logged out, which shows the cookie was the key; '
             '(4) accept or reject a cookie banner and compare the jar before and after. Then repeat in a private window.'),
-    P('''You can do the same from Terminal. The practice server from the HTTP chapter sets a cookie at `/login`, and `curl` keeps a **cookie jar** in a plain text file if you ask it to: `-c` writes the jar, `-b` reads it.'''),
+    P('''You can do the same from Terminal. The practice server from [the HTTP chapter](#http) sets a cookie at `/login`, and `curl` keeps a **cookie jar** in a plain text file if you ask it to: `-c` writes the jar, `-b` reads it.'''),
     CMD('curl -c', 'net-http', 'mac', 'Keep cookies between curl calls: `-c FILE` saves the cookies a server sets, `-b FILE` sends them back, like a one-site browser.',
         'curl [-c JARFILE] [-b JARFILE | -b "name=value"] [-L] [-i | -D -] URL',
         ['curl has no cookie jar of its own: each run starts with nothing, like a private window. Give it `-c jar.txt` and it writes the cookies it receives in **Netscape format**, '
@@ -206,8 +206,9 @@ blocks = [
     TABLE(['Browser', 'Default for third-party cookies (late 2026; check your own version)', 'Extra protections'], [
         ['**Safari**', 'blocked, with no exceptions except through the Storage Access API, which asks you', 'Intelligent Tracking Prevention shortens the life of script-written cookies and storage for sites you do not interact with; recent versions can also strip known tracking parameters from links and hide your IP address from trackers'],
         ['**Firefox**', 'allowed but **partitioned**: Total Cookie Protection gives every site its own jar, so a tracker’s cookie on site A is not the one it sees on site B', 'Enhanced Tracking Protection also blocks known trackers'],
-        ['**Chrome**', 'still allowed by default (Google dropped its plan to remove them in 2025); you can block them in settings, and Incognito blocks them', '**Partitioned** cookies (the `Partitioned` attribute, “CHIPS”) are supported, for legitimate embeds that need per-site state'],
+        ['**Chrome**', 'still allowed by default (Google dropped its plan to remove them in 2025); you can block them in settings, and Incognito blocks them', 'you have to switch protection on yourself: “Block third-party cookies”, see below'],
     ], 'Third-party cookies, by browser'),
+    P('An embed that honestly needs a memory, such as a chat window that should not forget the conversation, can ask for a separate jar on each site. That is what the attribute `Partitioned` does (also called CHIPS). Chrome invented it, Firefox followed in 2025, and Safari has it since version 26.2.'),
     P('''Blocking third-party cookies stops the simplest way to follow you, and it does not stop everything: the last checkbox in the lab shows why. If two sites you log in to both pass the tracker a
     **hashed email address**, the tracker can join your visits with no cookie at all. The same goes for **URL parameters** (`?fbclid=…`, `?gclid=…`, `utm_` tags) that carry an ID from one site into the next, and for links through a
     **redirect** the tracker controls (“bounce tracking”). Not all third-party use is tracking: single sign-on, payment frames and embedded chat widgets legitimately need to know who you are across sites, which is why browsers
@@ -307,7 +308,7 @@ blocks = [
     at another person’s without clear permission, because cookies and sessions are as sensitive as passwords.'''),
     TABLE(['Browser', 'Where the cookie store lives on macOS', 'Format'], [
         ['Firefox', '`~/Library/Application Support/Firefox/Profiles/<profile>/cookies.sqlite`', 'SQLite; table `moz_cookies` with `name`, `value`, `host`, `path`, `expiry`, `creationTime`, `lastAccessed`, `isSecure`, `isHttpOnly`, `sameSite`'],
-        ['Chrome', '`~/Library/Application Support/Google/Chrome/Default/Cookies` (newer versions: `Default/Network/Cookies`)', 'SQLite; table `cookies`; values are **encrypted** with a key in the macOS Keychain, so `encrypted_value` is not readable without it'],
+        ['Chrome', '`~/Library/Application Support/Google/Chrome/Default/Cookies` (a second profile: `Profile 1/Cookies`; if there is no such file, look in the subfolder `Network`)', 'SQLite; table `cookies`; values are **encrypted** with a key in the macOS Keychain, so `encrypted_value` is not readable without it'],
         ['Safari', '`~/Library/Containers/com.apple.Safari/Data/Library/Cookies/Cookies.binarycookies`', 'a binary file, not SQLite; macOS protects it, so Terminal needs **Full Disk Access** in System Settings, Privacy & Security'],
     ], 'Where each browser keeps its cookies'),
     P('''Firefox’s store is the easiest to read. Copy it first (the browser keeps the original locked while it runs), then query the copy with `sqlite3`, which ships with macOS:'''),

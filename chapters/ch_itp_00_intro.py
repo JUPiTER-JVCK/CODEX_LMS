@@ -28,12 +28,12 @@ Scope:     <what you were allowed to touch, and what you were not>
 
 blocks = [
     P('''The chapters before this one taught one subject each: file formats, certificates, packets, SSH, the shell. Real work does not arrive sorted like that. It arrives as a question: *what is on this USB stick?*, *why does this site fail in one browser?*, *was this Mac tampered with?*
-    Answering it takes three or four subjects at once, a way of working that keeps you honest, and a tool that puts the evidence in front of you. The ten **Field Projects** that follow are ten such questions, each with a small, safe lab you build yourself, and each ending in the same thing a working technician hands over: a one-page report.'''),
+    Answering it takes three or four subjects at once, a way of working that keeps you honest, and a tool that puts the evidence in front of you. The thirteen **Field Projects** that follow are thirteen such questions, each with a small, safe lab you build yourself, and each ending in the same thing a working technician hands over: a one-page report.'''),
     about('the #HEX panel and the Bytes panel for files', 'Web Studio for certificates and sites', 'the Containers panel and Remote ports for what is running', 'SSH jump hosts, forwards and the VNC viewer for remote machines',
           'the local API and Automations for scripting', 'the Environment panel and Analyze Log… for incident work'),
-    danger('Each project says, before you start, exactly what its lab is and where it lives. Two of them (P07 and P10) deliberately build something weak so you can find it; each says what, and how to take it down again.'),
+    danger('Each project says, before you start, exactly what its lab is and where it lives. Some of them deliberately contain something weak or something hostile, made harmless, so that you can find it; each says what, and how to take it down again.'),
 
-    H2('The ten projects', 'map'),
+    H2('The thirteen projects', 'map'),
     P('''Each project is one chapter: a question, a short explanation of the ideas you need, labs on the page that model the tool’s rules, and the project itself as numbered steps you tick off. The order is a suggestion: P01 needs nothing but files, and P07 needs Docker. Pick a project to see its question, or a feature to see where it comes up.'''),
     WIDGET('itpmap'),
     TABLE(['Project', 'Level', 'Time', 'You need'], [
@@ -47,6 +47,9 @@ blocks = [
         ['[P08 How do I script the terminal safely?](#itp-api)', 'advanced', '120 min', 'iTERMiNAL, Python 3'],
         ['[P09 How do I collect data from a site politely?](#itp-extract)', 'intermediate', '90 min', 'the project files, Python 3'],
         ['[P10 Was this Mac tampered with?](#itp-triage)', 'intermediate', '120 min', 'the project files, a spare user account; Ollama optional'],
+        ['[P11 Who changed this website, and what?](#itp-site)', 'intermediate', '120 min', 'the project files'],
+        ['[P12 What does this phone still remember?](#itp-phone)', 'intermediate', '120 min', 'the project files, `sqlite3` (part of macOS)'],
+        ['[P13 Why is this page so slow?](#itp-slow)', 'core', '90 min', 'the project files, Python 3, `curl`'],
     ], title='At a glance'),
 
     H2('One loop for every project', 'loop'),
@@ -62,10 +65,10 @@ blocks = [
             'A report that says what it did not do is more trustworthy than one that does not, because the reader knows where the edges are. “I did not verify the signature chain because the root was not available” tells your colleague exactly what to do next. Silence tells them nothing, and they may assume you checked.'),
 
     H2('Set up the lab folder', 'setup'),
-    P('''All ten projects live under one folder, so they are easy to find and easy to delete. Each chapter has a **Project files** box: download its `.zip` and unzip it here.'''),
+    P('''All the projects live under one folder, so they are easy to find and easy to delete. Each chapter has a **Project files** box: download its `.zip` and unzip it here.'''),
     SH('mkdir -p ~/lab/itp && cd ~/lab/itp'),
-    SH('ls ~/Downloads/p0*.zip ~/Downloads/p10*.zip 2>/dev/null'),
-    SH('for z in ~/Downloads/p0*-*.zip ~/Downloads/p10-*.zip; do unzip -n "$z" -d ~/lab/itp; done'),
+    SH('find ~/Downloads -maxdepth 1 -name "p[01][0-9]-*.zip"'),
+    SH('find ~/Downloads -maxdepth 1 -name "p[01][0-9]-*.zip" -exec unzip -n {} -d ~/lab/itp \\;'),
     P('''Each zip unpacks into its own folder (`p01-usb`, `p02-pki`, …). Before you open anything in a project, record what you received:'''),
     SH('cd ~/lab/itp/p01-usb && shasum -a 256 * .DS_Store > ../p01-received.sha256'),
     P('''Later, `shasum -a 256 -c ../p01-received.sha256` tells you whether anything changed. The files are made by `tools/make_itp_samples.py` in the book’s repository, which writes identical bytes every time, so your hashes match the ones shown on each page.'''),
@@ -78,18 +81,17 @@ blocks = [
     P('''The **Answer** is two or three sentences, written last. The **Findings** table is ordered by what to fix first, not by when you found it. **Evidence** is enough for someone else to repeat your work: the file hashes, the commands and their times.'''),
 
     H2('How the tool is used here', 'tool'),
-    P("iTERMiNAL has 15 side panels. Seven are pinned by default: Tasks, Browser, Files, Notes, Web Studio, #HEX and Command Studio. Settings has 14 pages in the Workspace, Panels and System groups. Web Studio → Network groups 13 pages in Summary, Diagnostics, Local Network and Infrastructure."),
-    P("Command Studio has seven sections for offline reference, building, explaining, validating, learning, history and saved work."),
     P('''iTERMiNAL is a macOS terminal with panels for bytes, HTTP, containers and remote machines built in. The projects use it because it puts each kind of evidence one shortcut away, but every step also gives the ordinary command (`xxd`, `file`, `openssl`, `tshark`, `otool`, `lsof`, `ssh`, `curl`) that does the same job. If you are on Linux, or prefer the command line, you lose speed, not the project.'''),
     TABLE(['Panel', 'Open with', 'Used in'], [
-        ['#HEX (bytes of a file: Structure, Map, Files, Find, Inspector)', 'View → Toggle #HEX Panel, ⌥⌘Y', 'P01, P03, P04'],
-        ['Bytes (33 small tools: converters, ASN.1/DER, JWT, XOR, URL Anatomy)', '⌥⌘K', 'P02, P05'],
-        ['Web Studio (Requests, Site Explorer and Network)', '⌥⌘R', 'P02, P06, P09'],
+        ['#HEX (bytes of a file: Structure, Map, Files, Find, Strings, Compare, Inspector, Evidence…)', 'View → Toggle #HEX Panel, ⌥⌘Y', 'P01, P03, P04, P11, P12'],
+        ['Bytes (33 small tools: converters, ASN.1/DER, JWT, XOR, URL Anatomy, Timestamps)', 'View → Toggle Bytes Panel, ⌥⌘K', 'P02, P05, P12'],
+        ['Web Studio (Requests, Site Explorer and Network)', '⌥⌘R', 'P02, P06, P09, P13'],
         ['Containers, Remote ports', 'the panel bar', 'P06, P07'],
         ['SSH hosts, tunnels, VNC', 'Settings → Connections; the host list', 'P07'],
         ['Local API, Automations', 'Settings → Security; Settings → Automations', 'P08'],
         ['Environment, Analyze Log…', 'the shell menu; the Files panel', 'P10'],
     ], title='Panels'),
+    P("To find your way: there are 15 side panels, and seven of them are pinned from the start (Tasks, Browser, Files, Notes, Web Studio, #HEX and Command Studio). Settings has 14 pages in three groups, Workspace, Panels and System. In Web Studio, **Network** alone has 13 pages in four groups: Summary, Diagnostics, Local Network and Infrastructure. **Command Studio** is about commands themselves: look one up offline, build it, have it explained and checked, practise it, and find it again later."),
     CALLOUT('note', 'The labs on these pages are models',
             'Each lab runs in this page, on the project’s own files, and follows the tool’s rules as they are written in its source. A model can be wrong where the program is right, so when you do a project, do it in the real tool (or with the real command) and use the lab to understand what you see.'),
 
@@ -117,9 +119,9 @@ terms = [
 ]
 
 CHAPTER = chapter('itp-intro', 'Field Projects: How They Work',
-                  'Ten real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report',
+                  'Thirteen real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report',
                   'defend', 30,
-                  ['Say what each of the ten Field Projects asks and what it needs',
+                  ['Say what each of the thirteen Field Projects asks and what it needs',
                    'Follow the five-step loop and say which mistake each step prevents',
                    'Set up the lab folder, record the hashes of what you received, and keep notes as you work',
                    'Write a one-page report with findings in order, what was fine and what you could not check'],

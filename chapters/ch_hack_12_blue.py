@@ -9,7 +9,7 @@ blocks = [
 
     WIDGET('hkhero', ch='blue'),
     H2('From finding to detection: closing the loop', 'detect'),
-    P('''[Chapter 1](#hack-rules) introduced MITRE ATT&CK as a shared vocabulary for attacker techniques. Used well, it is also a planning tool for defence: for every technique your organisation (or your lab) is exposed to, there should be a named answer to "how would we notice?" Below are the
+    P('''[Rules, Law and Your Lab](#hack-rules) introduced MITRE ATT&CK as a shared vocabulary for attacker techniques. Used well, it is also a planning tool for defence: for every technique your organisation (or your lab) is exposed to, there should be a named answer to "how would we notice?" Below are the
     main detections this course built, read as exactly that kind of inventory (the coverage map under the table can add three smaller ones from earlier chapters). IDs are current as published; ATT&CK is revised over time, so treat a specific number as a pointer to look up, not an immutable fact.'''),
     TABLE(['What you built', 'Chapter', 'ATT&CK technique (illustrative)', 'What it watches for'], [
         ['DNS tunnel detector (length, uniqueness, parent domain)', '[DNS](#hack-dns)', 'T1071.004, Application Layer Protocol: DNS', 'C2 or exfiltration riding on DNS queries'],
@@ -62,8 +62,8 @@ blocks = [
        assert gaps(DETECTIONS) == ["T1548 Abuse Elevation Control Mechanism", "T1557 Adversary-in-the-Middle", "T1611 Escape to Host"], gaps(DETECTIONS)
        assert out.strip().split("\\n") == ["GAP: T1548 Abuse Elevation Control Mechanism", "GAP: T1557 Adversary-in-the-Middle", "GAP: T1611 Escape to Host"], repr(out)
        '''),
-    P('''When something does go wrong for real, [Defending Your Mac and Servers](#defend/ir), which follows in Projects, gives the routine: prepare, detect and analyse, contain, eradicate, recover, learn. This course has added the *analyse* half of that phase, chapter by chapter; it has nothing to add to the rest,
-    so read that section when you reach it rather than have it repeated here.'''),
+    P('''When something does go wrong for real, [Defending Your Mac and Servers](#defend/ir) gives the routine: prepare, detect and analyse, contain, eradicate, recover, learn. This course has added the *analyse* half of that phase, chapter by chapter; it has nothing to add to the rest,
+    so go back to that section rather than have it repeated here.'''),
 
     H2('How bad is this, really? A severity rubric', 'severity'),
     P('''A list of findings with no ranking is not useful: a reader needs to know what to fix **first**. Full CVSS scoring (the industry-standard Common Vulnerability Scoring System) weighs eight or more factors and is worth learning for formal work, but a defensible rubric for most reports needs
@@ -84,9 +84,9 @@ blocks = [
             return MATRIX[(impact, likelihood)]
 
         findings = [
-            ("Over-broad IAM policy (chapter 11)", "high", "medium"),
-            ("DNS tunnelling detected (chapter 3)", "high", "low"),
-            ("Missing security headers (chapter 9)", "low", "high"),
+            ("Over-broad IAM policy (cloud)", "high", "medium"),
+            ("DNS tunnelling detected (DNS)", "high", "low"),
+            ("Missing security headers (web)", "low", "high"),
         ]
         for title, impact, likelihood in findings:
             print(f"{severity(impact, likelihood):8} {title}")
@@ -99,7 +99,7 @@ blocks = [
     needs to find the same information in the same place every time.'''),
     TABLE(['Section', 'Audience', 'Contains'], [
         ['Executive summary', 'management, often non-technical', 'what was tested, the overall risk in plain language, the handful of findings that matter most, one paragraph each'],
-        ['Scope and methodology', 'anyone verifying the test was real and bounded', 'exactly what [chapter 1](#hack-rules) asked you to write down before you started: targets, dates, techniques, exclusions'],
+        ['Scope and methodology', 'anyone verifying the test was real and bounded', 'exactly what [Rules, Law and Your Lab](#hack-rules) asked you to write down before you started: targets, dates, techniques, exclusions'],
         ['Findings', 'the engineers who will fix them', 'one entry per finding: title, severity, affected target, evidence, business impact, and a specific, actionable fix'],
         ['Appendix', 'anyone who needs to reproduce or verify a finding later', 'full raw output, request/response pairs, scan results'],
     ], 'The shape of a report'),
@@ -166,15 +166,15 @@ blocks = [
     WIDGET('hkmap', cur='hack-blue'),
     PROJECT('hack-blue-pr-capstone', 'A complete, reported engagement against your own lab', 'advanced', 180,
             ['scoping', 'reconnaissance', 'enumeration', 'at least one exploitation technique', 'detection', 'reporting'],
-            P('''This is the course, run once from the beginning, on a scale small enough to finish and a scope narrow enough to be safe: the lab you built in [chapter 1](#hack-rules) (Juice Shop, and any VM you added since). Produce one deliverable: a written report, in the shape this chapter
+            P('''This is the course, run once from the beginning, on a scale small enough to finish and a scope narrow enough to be safe: the lab you built in [Rules, Law and Your Lab](#hack-rules) (Juice Shop, and any VM you added since). Produce one deliverable: a written report, in the shape this chapter
             just described, that a stranger could read and understand without having taken this course.'''),
             H3('1. Scope and rules of engagement'),
-            P('''Write (or reuse and update) your scope document and rules of engagement from chapter 1. Name every target explicitly.'''),
+            P('''Write (or reuse and update) your scope document and rules of engagement from [Rules, Law and Your Lab](#hack-rules). Name every target explicitly.'''),
             H3('2. Reconnaissance and enumeration'),
             P('''Collect what [OSINT](#hack-osint), [DNS](#hack-dns) and [Active Reconnaissance](#hack-enum) taught you to collect, even against a lab target: certificate names if any exist, open ports and services, directories and endpoints. Save every command's output.'''),
             H3('3. Pick two attack classes and follow them through'),
-            P('''Choose two different chapters' techniques (for example: a web/API weakness from [chapter 9](#hack-web), and either an access-control audit from [SSH](#hack-ssh) or [privilege escalation](#hack-priv) on a VM, or a cloud/container misconfiguration you deliberately introduced in
-            [chapter 11](#hack-modern)). For each, show the finding, your evidence, and what an attacker could actually do with it, not just that a flag was technically true.'''),
+            P('''Choose two different chapters' techniques (for example: a web/API weakness from [Web and API Attacks](#hack-web), and either an access-control audit from [SSH](#hack-ssh) or [privilege escalation](#hack-priv) on a VM, or a cloud/container misconfiguration you deliberately introduced in
+            [The Modern Attack Surface](#hack-modern)). For each, show the finding, your evidence, and what an attacker could actually do with it, not just that a flag was technically true.'''),
             H3('4. Detect your own attack'),
             P('''For at least one of your two findings, build or reuse a detector from this course (the SQLi pattern check, the IDOR finder, the IAM auditor, or one of your own) and show it firing on the evidence you just produced. This is the loop the whole course has been building toward: '''
               '''attack, then prove the defender could have noticed.'''),
@@ -196,9 +196,9 @@ blocks = [
     P('''That is the course: scope and law, reconnaissance, DNS, enumeration, SSH, spoofing, web and API attacks, privilege escalation, the modern cloud and supply-chain surface, and, in this chapter, turning all of it into detections and a report anyone can act on. Every chapter pointed back to an
     earlier one on purpose: the same handful of ideas (an unauthenticated first answer, a scope checked by prefix instead of exactly, a privilege granted a little too widely, a credential that outlives its usefulness) kept reappearing in new clothing, because that repetition **is** the actual skill,
     more than any single tool\'s flags.'''),
-    P('''Next in the book is Projects: [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) go deep on the tools and the defender\'s routine this course leaned on, and then the two capstones bring the whole book together. From here: the book\'s own [Where to Go From Here](#next) chapter has a general routine for continuing past any one topic. For this course specifically, hosted ranges (TryHackMe, Hack The Box, PortSwigger's Web Security Academy, OverTheWire) let you keep practising legally and for free;
+    P('''Next in the book is Projects: [the map](#pr-map) helps you choose among fourteen build projects, the [Field Projects](#itp-intro) put the tools and the defender\'s routine of this course to work on thirteen real questions, and the two capstones bring the whole book together. [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) go deep on the tools this course leaned on. From here: the book\'s own [Where to Go From Here](#next) chapter has a general routine for continuing past any one topic. For this course specifically, hosted ranges (TryHackMe, Hack The Box, PortSwigger's Web Security Academy, OverTheWire) let you keep practising legally and for free;
     a recognised certification (CompTIA Security+ as a broad foundation, then eJPT or PNPT as an entry practical test, then OSCP for a demanding hands-on standard) gives the self-study above a structure and, eventually, a credential; and a bug-bounty programme on HackerOne or Bugcrowd, read as carefully
-    as the scope documents in [chapter 1](#hack-rules) taught you to, is real authorised practice against real systems, with real consequences for getting the authorisation step wrong. Whichever you choose next, the habit this whole course asked for stays the same: understand the design, find where it
+    as the scope documents in [Rules, Law and Your Lab](#hack-rules) taught you to, is real authorised practice against real systems, with real consequences for getting the authorisation step wrong. Whichever you choose next, the habit this whole course asked for stays the same: understand the design, find where it
     trusts too much, and leave the defender better off than you found them.'''),
 ]
 

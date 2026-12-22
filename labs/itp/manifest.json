@@ -358,7 +358,7 @@
   {
    "name": "itpctl.py",
    "size": 5719,
-   "sha256": "def8d637e25bac86a5dccff9a6983569d2f3d3d8df46427fc55933c5d0f56234",
+   "sha256": "4be186876dec751265b433746e770ff7f446e3f65346ac2d84ec26d751f5eb08",
    "what": "a finished version of the project client: request and reply by id, partial reads, events with reconnect"
   },
   {
@@ -535,6 +535,184 @@
    "what": "a made-up sshd log: a brute force from three documentation addresses, one success, and one line written to steer a model",
    "lines": 396,
    "failed": 253
+  }
+ ],
+ "p11-site": [
+  {
+   "name": "release/index.html",
+   "size": 501,
+   "sha256": "a9aa9c4ab093eaf0b90f71c58ad9d794c072c75c7e312f01317fbb3c6523d1b8",
+   "what": "release 41 as it was delivered: front page"
+  },
+  {
+   "name": "release/checkout.html",
+   "size": 641,
+   "sha256": "13e47bbf2304b9e1ce08cd1abaea9de95d1b14546154adc536dfbd3e4df3250b",
+   "what": "release 41 as it was delivered: the page with the card form"
+  },
+  {
+   "name": "release/js/cart.js",
+   "size": 774,
+   "sha256": "7e29a6a77dfda00ec0b26f32622839b01584a24c53d836d7363df502984f655f",
+   "what": "release 41 as it was delivered: the basket"
+  },
+  {
+   "name": "release/js/menu.js",
+   "size": 128,
+   "sha256": "8e71691bb356dc27f7eee2b274f247d9536f0960c901c04ece995fa1abc47e19",
+   "what": "release 41 as it was delivered: a click on the logo"
+  },
+  {
+   "name": "release/css/site.css",
+   "size": 149,
+   "sha256": "e5978d765360f2a62fecd1577771abe49c8840de19741cb22742656d9e232fba",
+   "what": "release 41 as it was delivered: the look"
+  },
+  {
+   "name": "release/img/logo.png",
+   "size": 949,
+   "sha256": "bf5b111a0d6fce84c2520ee7d6fb2493f21a56867c5599f188d620cfa19e3707",
+   "what": "release 41 as it was delivered: the logo"
+  },
+  {
+   "name": "release/img/banner.png",
+   "size": 2034,
+   "sha256": "7ed96a6ff81e8408a419ebda262f3192833666b7fed126a1bca3c04931481a95",
+   "what": "release 41 as it was delivered: a picture"
+  },
+  {
+   "name": "release/robots.txt",
+   "size": 31,
+   "sha256": "5dc2f96cb5db8ff6145fb162f97d34bededf2d12aa1f5cfe2fd7125a898152b9",
+   "what": "release 41 as it was delivered: for search engines"
+  },
+  {
+   "name": "live/index.html",
+   "size": 501,
+   "sha256": "a9aa9c4ab093eaf0b90f71c58ad9d794c072c75c7e312f01317fbb3c6523d1b8",
+   "what": "copied from the web server this morning"
+  },
+  {
+   "name": "live/checkout.html",
+   "size": 641,
+   "sha256": "13e47bbf2304b9e1ce08cd1abaea9de95d1b14546154adc536dfbd3e4df3250b",
+   "what": "copied from the web server this morning"
+  },
+  {
+   "name": "live/js/cart.js",
+   "size": 1070,
+   "sha256": "90dd4f7f796bd15021203c71a2867ad207b37bb204d943e37111806f273da4a8",
+   "what": "copied from the web server this morning"
+  },
+  {
+   "name": "live/js/menu.js",
+   "size": 128,
+   "sha256": "8e71691bb356dc27f7eee2b274f247d9536f0960c901c04ece995fa1abc47e19",
+   "what": "copied from the web server this morning"
+  },
+  {
+   "name": "live/css/site.css",
+   "size": 151,
+   "sha256": "7adce7d6534f1911f79bfdcc57ae61bd821a70f5b795f445fe193fc9ab9a5610",
+   "what": "copied from the web server this morning"
+  },
+  {
+   "name": "live/img/logo.png",
+   "size": 1063,
+   "sha256": "bd175e9f847bdab85b3791ed3c3c0b9ee13b95f31d33795fc5e63900a5807876",
+   "what": "copied from the web server this morning"
+  },
+  {
+   "name": "live/img/banner.png",
+   "size": 2034,
+   "sha256": "7ed96a6ff81e8408a419ebda262f3192833666b7fed126a1bca3c04931481a95",
+   "what": "copied from the web server this morning"
+  },
+  {
+   "name": "live/robots.txt",
+   "size": 31,
+   "sha256": "5dc2f96cb5db8ff6145fb162f97d34bededf2d12aa1f5cfe2fd7125a898152b9",
+   "what": "copied from the web server this morning"
+  },
+  {
+   "name": "live/img/.cache.php",
+   "size": 68,
+   "sha256": "f33b6aef6e0ae1a7795b67fd8bafa25324cd6ea0228f945cea20f1a5df4ea308",
+   "what": "copied from the web server this morning"
+  },
+  {
+   "name": "release.sha256",
+   "size": 627,
+   "sha256": "e63460178081180c3f19aa791c698e0f7115ccb407341984f8a0de614305997b",
+   "what": "fingerprints of the release, written by the build machine on 12 March"
+  },
+  {
+   "name": "logs/deploy.log",
+   "size": 397,
+   "sha256": "713302d11bc0225c1709841d1abdf0182c22cfcbcf6096da771ff68dbc195ed4",
+   "what": "what the team itself did, in UTC"
+  },
+  {
+   "name": "logs/ftp.log",
+   "size": 522,
+   "sha256": "a177a8df3417fcc8177c30a489c011376bc48af7ea3892b526e8b68f183f2d55",
+   "what": "uploads. Nobody remembers which time zone this server writes"
+  },
+  {
+   "name": "logs/web.log",
+   "size": 3708,
+   "sha256": "78d2ff266a88a43ff4635814fe2bb08fee17adce7e970642b41b38aa963fa2f5",
+   "what": "every request to the shop, in local time with its zone",
+   "lines": 57,
+   "orders": 10,
+   "affected": 5
+  }
+ ],
+ "p12-phone": [
+  {
+   "name": "messages.db",
+   "size": 28672,
+   "sha256": "9aa0c949d6d17da4bab7897c9ce6037b810f64efeae068383647b90427e54825",
+   "what": "the database of the app, copied from the phone",
+   "free": 1
+  },
+  {
+   "name": "messages.db-wal",
+   "size": 16512,
+   "sha256": "92cea40dc8f3e397fb1c3b2abc461ffd98fa776a0f54acc74cf932c8553d10da",
+   "what": "its log: the newest changes, not yet merged"
+  },
+  {
+   "name": "about.txt",
+   "size": 205,
+   "sha256": "2ee21282303fd44340eac0c277b24228d798f0dd3f018ca5e78ffaa457c98858",
+   "what": "whose data these are, and what the owner wants"
+  }
+ ],
+ "p13-slow": [
+  {
+   "name": "slow.py",
+   "size": 2999,
+   "sha256": "7d0f838e2859593d6c0b72aff593932da4008ce4876cbf4e99aa555ecdc00aae",
+   "what": "a small server with six ailing pages and a healthy one"
+  },
+  {
+   "name": "measure.py",
+   "size": 2619,
+   "sha256": "0930bd2969ad7ef3d223c174f494d715146d88c16f582d1a9e2ae725f34e38a2",
+   "what": "measures connecting, waiting, loading and redirects, once or many times"
+  },
+  {
+   "name": "chart.txt",
+   "size": 153,
+   "sha256": "8e0437b73d9a18e69c1e1ee25be2a574ab03d971d86ad9ad86e4e61e6d493cfd",
+   "what": "a chart to fill in"
+  },
+  {
+   "name": "measured.json",
+   "size": 10424,
+   "sha256": "0c76bba252af0e784b61ba4776fee61e49703718f0247dac46a97f6f7688fcf6",
+   "what": "measurements from the machine on which this book was made, for the lab on this page"
   }
  ]
 }

@@ -58,7 +58,7 @@ blocks = [
     SH('cd ~/lab/itp/p02-pki && python3 serve.py expired'),
     SH('echo | openssl s_client -connect 127.0.0.1:8443 -servername localhost -CAfile ca.pem -verify_hostname localhost 2>/dev/null | grep -E "s:|i:|Verify return"'),
     SH('curl --cacert ca.pem https://localhost:8443/'),
-    P('''In iTERMiNAL, use **Network → Host Lookup**: type `localhost`, set the port to 8443 and press **Check Certificate**. It shows the chain the server sent and, because your Mac does not trust the lab CA, the system’s refusal and its reason. That is what you want: a tool that looks at a broken certificate and still refuses it. A request in Request mode to the same address fails, and there is no button to make it succeed.'''),
+    P('''In iTERMiNAL, use **Network → Host Lookup**: type `localhost`, set the port to 8443 and press **Check Certificate**. It shows the chain the server sent and, because your Mac does not trust the lab CA, the system’s refusal and its reason. That is what you want: a tool that looks at a broken certificate and still refuses it. A request in Requests mode to the same address fails, and there is no button to make it succeed.'''),
     CALLOUT('mac', 'Trusting the lab CA for one command only',
             'macOS tools read the keychain; OpenSSL-based tools read a file. For this project, pass `ca.pem` to each command (`curl --cacert`, `openssl -CAfile`, Python’s `ssl.create_default_context(cafile="ca.pem")`). Do not double-click it into your keychain. If you have, open Keychain Access, find “Example Lab Root CA” and delete it.'),
 
@@ -84,7 +84,8 @@ blocks = [
     EX('itp-cert-ex2', 'Fingerprint two ways', 'terminal',
        'Show that the certificate fingerprint is the SHA-256 of the DER file and not of the PEM file.',
        'openssl x509 -in leaf-localhost.pem -noout -fingerprint -sha256\nshasum -a 256 leaf-localhost.der leaf-localhost.pem',
-       why='The first line and the DER hash agree (one has colons and capitals). The PEM hash is of text and matches nothing.'),
+       why='The first line and the DER hash agree (one has colons and capitals). The PEM hash is of text and matches nothing.',
+       hints=['`openssl x509 -noout -fingerprint -sha256` prints the fingerprint. `shasum -a 256` hashes the file as it is.', 'PEM is the same content in Base64 with two extra lines. Would you expect the same hash?']),
 
     CHECK('itp-cert-check', 'Check your understanding',
           Q('The site works in Safari but `curl` says it cannot get the local issuer certificate. What is the most likely cause?',

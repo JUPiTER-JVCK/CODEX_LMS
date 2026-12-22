@@ -1,30 +1,31 @@
 #!/usr/bin/env python3
 """Update the Welcome map and Node chapter from the v3 source tree."""
 import argparse
+import copy
 import json
 from pathlib import Path
 
 from add_node_v3 import apply_node_refresh
-from build import merge_chapters, toc
+from build import merge_chapters, place, toc
 from chapters import load_chapters
 
 ROOT = Path(__file__).resolve().parents[1]
 
 OUTCOMES = {
     'start': ('welcome', 'Set up a lab and use the book’s practice loop.'),
-    'found': ('thinking', 'Explain the machine, its data and networks, then review a change on GitHub.'),
+    'found': ('computers', 'Explain a machine from a single switch up to its files and networks, then review a change on GitHub.'),
     'zsh': ('zsh-basics', 'Compose commands and write shell tools that process text and files.'),
     'code': ('code-hello', 'Practise variables, control flow and data structures in both languages.'),
-    'net': ('net-local', 'Read local addressing, connections and wireless traffic.'),
-    'py': ('py-start', 'Build Python tools for files, processes and network data.'),
-    'data': ('csv', 'Query related data, explore patterns and evaluate a small model.'),
+    'net': ('net-local', 'Follow a request through addresses, TCP, routing and HTTP, capture it, and do the same without a cable.'),
+    'py': ('py-start', 'Build Python tools for files and networks, with data structures and algorithms that stay fast.'),
+    'data': ('csv', 'Ask questions in SQL, look inside a database, judge chance, and build models from scratch.'),
     'web': ('web-intro', 'Create a browser application, typed components and Node services.'),
-    'srv': ('servers', 'Operate a service and review an infrastructure plan.'),
-    'ai': ('ai-foundations', 'Budget model requests, assemble streams and evaluate bounded agent tasks.'),
-    'sec': ('crypto', 'Explain cryptography, certificates and protected transport.'),
+    'srv': ('servers', 'Operate a service, look inside the kernel and containers, and keep many machines reliable.'),
+    'ai': ('ai-foundations', 'Open a transformer, give models documents and tools, and measure, defend and train them.'),
+    'sec': ('crypto', 'Explain cryptography and protected transport, then plan, harden, watch and defend systems.'),
     'rf': ('rf-physics', 'Explain radio from the antenna to the protocol, and report only what the evidence supports.'),
     'hack': ('hack-rules', 'Apply rules of engagement and learn to check defensive controls in a lab.'),
-    'proj': ('httpclient', 'Use Web Studio, the Field Projects and capstones to work from question to report.'),
+    'proj': ('pr-map', 'Choose from fourteen build projects, thirteen Field Projects and two capstones, and finish one.'),
     'ref': ('atlas', 'Look up commands, values and terms while practising.'),
 }
 
@@ -54,6 +55,15 @@ def apply_welcome(book, related):
     intro['text'] = 'The book has fifteen parts. Follow them in order or use this map to choose a starting point. The chapter numbers below match Contents, the web sidebar and the terminal reader.'
     diagram['code'] = '\n'.join(flow)
     table['rows'] = [[title, f'{span} · [Open {title}](#{target})', outcome] for _, title, span, target, outcome in rows]
+    # The time estimate follows the chapters' own numbers.
+    hours = {True: 0, False: 0}
+    for ch in related['chapters']:
+        hours[ch['part'] == 'proj'] += (ch.get('time') or 0) / 60
+    reading, projects = (5 * round(hours[key] / 5) for key in (False, True))
+    needs = next(block for block in blocks if block['t'] == 'table' and block['head'][0] == 'Item')
+    time = next(row for row in needs['rows'] if row[0] == 'Time')
+    time[1:] = [f'About {reading} hours of reading and practice for the whole book, and another {projects} for all the projects',
+                'Nobody has to do it all: the [map](#welcome/map) shows where to start. Each chapter lists its own estimate; work in sessions of 45 to 90 minutes']
 
 
 def main():
@@ -64,7 +74,7 @@ def main():
     raw = path.read_text(encoding='utf-8')
     book = json.loads(raw)
     parts = json.loads((ROOT / 'data/parts.json').read_text(encoding='utf-8'))
-    chapters = merge_chapters(book['chapters'], [chapter for _, chapter in load_chapters()], parts)
+    chapters = place(copy.deepcopy(merge_chapters(book['chapters'], [chapter for _, chapter in load_chapters()], parts)), parts)
     apply_welcome(book, toc({'chapters': chapters}, parts))
     apply_node_refresh(book)
     changed = book != json.loads(raw)

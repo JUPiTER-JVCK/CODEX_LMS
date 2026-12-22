@@ -173,7 +173,9 @@ blocks = [
            return tuple(sum(axis) / len(points) for axis in zip(*points))
        ''',
        starter='def update(points, previous):\n    return previous',
-       check='assert update([(0,2),(1,4)],(1,1)) == (0.5,3)\nassert update([], (3,7)) == (3,7)\nassert update([(3,1)],(1,1)) == (3,1)'),
+       check='assert update([(0,2),(1,4)],(1,1)) == (0.5,3)\nassert update([], (3,7)) == (3,7)\nassert update([(3,1)],(1,1)) == (3,1)',
+       hints=['`zip(*points)` turns a list of pairs into one sequence of x and one of y.', 'Return the previous centre if there are no points. Otherwise you would divide by zero.'],
+       why='The mean is the point with the smallest sum of squared distances, which is why this step never makes the result worse. An empty group really happens when a centre starts far away from all points.'),
     EX('datamining-ex-window', 'Find the first burst', 'py',
        'Starting at index three, find the first count strictly above twice the mean of the previous three. Return its zero-based index or None.',
        '''
@@ -184,7 +186,9 @@ blocks = [
            return None
        ''',
        starter='def burst(counts):\n    return None',
-       check='assert burst([2,3,1,9,8]) == 3\nassert burst([2,2,2,4,9]) == 4\nassert burst([1,2,3]) is None\nassert burst([2,2,2,4]) is None'),
+       check='assert burst([2,3,1,9,8]) == 3\nassert burst([2,2,2,4,9]) == 4\nassert burst([1,2,3]) is None\nassert burst([2,2,2,4]) is None',
+       hints=['The three previous counts are `counts[i-3:i]`. The slice stops before i.', 'Compare without dividing: `3 * counts[i] > 2 * sum(…)`.'],
+       why='The current value must not be part of its own baseline, or a burst raises the bar it has to jump over. Avoiding the division keeps everything in whole numbers, and the case of zero needs no special treatment.'),
     EX('datamining-ex-rules', 'Measure a basket rule', 'py',
        'For two items, report support, confidence and lift. Return zero for a metric whose denominator is zero.',
        '''
@@ -201,7 +205,9 @@ blocks = [
        print(metrics([{"a","b"}, {"a"}, {"b"}, {"c"}], "a", "b"))
        ''',
        starter='def metrics(baskets, x, y):\n    return 0, 0, 0',
-       check='assert metrics([{"a","b"},{"a"},{"c"},{"c"}], "a", "b") == (0.25,0.5,2)\nassert metrics([], "a", "b") == (0,0,0)\nassert metrics([{"a"}], "a", "b") == (0,0,0)'),
+       check='assert metrics([{"a","b"},{"a"},{"c"},{"c"}], "a", "b") == (0.25,0.5,2)\nassert metrics([], "a", "b") == (0,0,0)\nassert metrics([{"a"}], "a", "b") == (0,0,0)',
+       hints=['Count four things: all baskets, those with x, those with y, those with both.', '`sum(x in basket for basket in baskets)` counts, because `True` is worth one.'],
+       why='Confidence alone is flattering if y is in almost every basket anyway. Lift divides by exactly that and shows whether x tells you anything at all.'),
     CHECK('datamining-check', 'Check your understanding',
           Q('What does k-means use as a centroid?', [('The mean of assigned points', True), ('A point chosen at random on every update', False)], 'The mean minimises squared distance inside the assignment.'),
           Q('What is association-rule support?', [('The fraction containing both items', True), ('The fraction containing Y given X', False)], 'The latter is confidence.'),
@@ -223,7 +229,7 @@ blocks = [
     print(KMeans(n_clusters=2, n_init=10, random_state=7).fit_predict(scaled))
     '''),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Return to [Data Science](#datascience) for sampling. Continue to [OpenCV](#opencv) and [Machine Learning](#ml) to apply numeric features.'),
+    P('Next: [Streams and Sketches](#data-stream) finds patterns in data that is too large to keep. Then [Machine Learning](#ml) turns numeric features into predictions. Return to [Data Science](#datascience) for sampling.'),
 ]
 
 CHAPTER = chapter('datamining', 'Data Mining and Pattern Discovery',

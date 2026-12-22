@@ -30,7 +30,7 @@
       tac: ['Initial Access', 'Execution', 'Credential Access'], ptes: 'Exploitation', ch: [['hack-ssh', 'SSH'], ['hack-web', 'Web and API'], ['hack-identity', 'Identity']] },
     { id: 'install', n: 'Installation', vis: 2, att: 'Make the access survive a reboot or a password change: a new account, a new key in authorized_keys, a scheduled job, a more privileged role.',
       def: 'New accounts and keys, new SUID files, new scheduled tasks. A baseline you compare against on a schedule finds them.', brk: 'Least privilege, alert on any change to the privileged set, and treat a new SSH key as an event.',
-      tac: ['Persistence', 'Privilege Escalation', 'Defense Evasion'], ptes: 'Post-exploitation', ch: [['hack-priv', 'Privilege escalation']] },
+      tac: ['Persistence', 'Privilege Escalation', 'Stealth'], ptes: 'Post-exploitation', ch: [['hack-priv', 'Privilege escalation']] },
     { id: 'c2', n: 'Command and control', vis: 2, att: 'A channel back to the attacker, usually over something the network already allows: DNS, HTTPS, or an SSH tunnel used to reach further in.',
       def: 'DNS and proxy logs: long random names, a regular beat, one client asking about one rare domain; SSH sessions that open forwards.', brk: 'Force every machine through your own resolver, filter egress, log every query, and forbid forwarding where it is not needed.',
       tac: ['Command and Control', 'Lateral Movement'], ptes: 'Post-exploitation', ch: [['hack-dns', 'DNS tunnelling'], ['hack-ssh', 'Pivoting']] },

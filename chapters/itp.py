@@ -10,7 +10,7 @@ from lib import *
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LABS = os.path.join(ROOT, 'labs', 'itp')
-VERSION, COMMIT = '7.2.7', '61a8054'
+VERSION, COMMIT = '7.3.3', '108f351'
 SECTION = 'Field Projects (iTERMiNAL)'
 REPO = 'https://github.com/JUPiTER-JVCK/iTERMiNAL'
 
@@ -69,18 +69,22 @@ def toolbox(rows):
     return TABLE(['What you do', 'In iTERMiNAL', 'Without it'], rows, title='Toolbox')
 
 
+def packed(name, b, what=''):
+    """One file for the itpkit widget: raw-deflated, with everything a ZIP entry needs."""
+    c = zlib.compressobj(9, zlib.DEFLATED, -15)
+    z = c.compress(b) + c.flush()
+    return {'name': name, 'size': len(b), 'crc': zlib.crc32(b) & 0xffffffff, 'sha256': hashlib.sha256(b).hexdigest(),
+            'z': base64.b64encode(z).decode('ascii'), 'zsize': len(z), 'what': what}
+
+
 def kit(project, intro, title=None):
     out = []
     for n in files(project):
-        b = raw(project, n)
-        c = zlib.compressobj(9, zlib.DEFLATED, -15)
-        z = c.compress(b) + c.flush()
         try:
             what = meta(project, n)['what']
         except KeyError:
             what = ''
-        out.append({'name': n, 'size': len(b), 'crc': zlib.crc32(b) & 0xffffffff, 'sha256': hashlib.sha256(b).hexdigest(),
-                    'z': base64.b64encode(z).decode('ascii'), 'zsize': len(z), 'what': what})
+        out.append(packed(n, raw(project, n), what))
     return WIDGET('itpkit', project=project, title=title or project, intro=intro, files=out)
 
 

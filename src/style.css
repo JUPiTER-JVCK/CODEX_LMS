@@ -92,7 +92,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
 table{border-collapse:collapse;width:100%;}
 th{background:var(--panel2);text-align:left;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap;font-weight:700}
 th,td{border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
-td code{white-space:nowrap}
+td code{white-space:nowrap}.nb{white-space:nowrap}.tcap{margin:1.15em 0 0;font-size:13.5px;font-weight:650;color:var(--fg)}.tcap+.tw{margin-top:.45em}.tcap code{font-weight:500}td code.lc{white-space:normal;overflow-wrap:anywhere;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 
 /* callouts */
 .co{border:1px solid var(--line);border-left:4px solid var(--cc);background:var(--panel);}
@@ -167,7 +167,7 @@ details.co>summary{cursor:pointer;font:700 12px var(--font-ui);letter-spacing:.1
 /* widgets */
 .wg{margin:1.6em 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px;font-family:var(--font-ui)}
 .wg>h4{margin:0 0 4px;font:700 12px var(--font-ui);text-transform:uppercase;}.wg>.sub{margin:0 0 10px;color:var(--mute);}
-.wg input[type=text],.wg input[type=number],.wg select,.wg textarea{background:var(--code-bg);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font:14px var(--font-mono);min-width:0;max-width:100%}
+.wg input:not([type]),.wg input[type=text],.wg input[type=search],.wg input[type=number],.wg input[type=date],.wg select,.wg textarea{background:var(--code-bg);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font:14px var(--font-mono);min-width:0;max-width:100%}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 12px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font:14px var(--font-mono)}.kv dt{color:var(--mute);font-family:var(--font-ui)}.kv dd{margin:0;word-break:break-all}
 .bits{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.bit{width:30px;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--code-bg);font:700 15px var(--font-mono);cursor:pointer;color:var(--fg)}.bit.net{border-color:var(--c-net)}.bit.host{border-color:var(--c-py)}
@@ -335,7 +335,8 @@ code,kbd,pre,.mono,textarea,.ed,input{font-variant-ligatures:none;font-feature-s
 
 html{scroll-padding-top:62px}
 body{font:15px/1.62 var(--font-body);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
-code,kbd,pre,.mono,textarea,.ed,input,.term-ui,.an .line{letter-spacing:0;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+/* !important: a `font:` shorthand elsewhere would switch the ligatures back on, and >= must stay two characters */
+code,kbd,pre,.mono,textarea,.ed,input,.term-ui,.an .line,[class*=mono],.syn,.hd .nm,.wl-url,.xp-ex .chip,.tnd .tn,.cxs-t,th small{letter-spacing:0;font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
 
 /* shell */
 #app{grid-template-columns:264px minmax(0,1fr)}

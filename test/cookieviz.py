@@ -243,7 +243,7 @@ def page_checks(p):
         pg.wait_for_timeout(500)
         pg.evaluate("t => { document.documentElement.setAttribute('data-theme', t) }", theme)
         pg.wait_for_timeout(200)
-        n = pg.locator('.wmount .wg').count()
+        n = pg.locator('.wmount[data-w^="ck"] .wg').count()
         bad = pg.evaluate('''() => [...document.querySelectorAll('.wmount .wg')].filter(w => { const r = w.getBoundingClientRect(); return r.width < 100 }).length''')
         expect(n == 9 and bad == 0, 'all nine labs render in the %s theme' % theme)
         expect(not errs, 'no console errors in the %s theme: %s' % (theme, errs[:2]))

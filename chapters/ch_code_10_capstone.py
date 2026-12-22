@@ -81,7 +81,7 @@ blocks = [
 
     H2('Run 1: one delivery', 'run1'),
     P('''A parcel waits at the far end of a corridor; the dock is at the start. Bit must walk to the parcel, pick it up, **turn around**, walk back to the dock and put the parcel down. The corridor is a different length on each map, so
-    count nothing: let Bit's sensors tell it when to stop. You wrote the `turn_around` skill in the Functions chapter.'''),
+    count nothing: let Bit's sensors tell it when to stop. You wrote the `turn_around` skill in [Functions](#code-funcs).'''),
     BITGRID('code-10-run1', 'Run 1: one delivery',
             'Fetch the parcel from the end of the corridor and put it down on the dock (the blue square) where Bit started. Walk until Bit is on the parcel, take it, turn around, walk until it is on the dock, put it down. It has to work on every map.',
             '''
@@ -103,7 +103,7 @@ blocks = [
                   ''']),
 
     H2('Run 2: two parcels', 'run2'),
-    P('''Bit can only carry **one** parcel at a time, so with two parcels it has to make two trips. The trip is the same each time, which is a loop: *repeat the delivery twice*. This is the moment the Loops and Functions chapters pay off:
+    P('''Bit can only carry **one** parcel at a time, so with two parcels it has to make two trips. The trip is the same each time, which is a loop: *repeat the delivery twice*. This is the moment [Loops](#code-loops) and [Functions](#code-funcs) pay off:
     the program is the same length as for one parcel, plus a `for` and a different number.'''),
     BITGRID('code-10-run2', 'Run 2: two parcels',
             'Deliver both parcels. Bit carries one at a time. After each delivery Bit stands on the dock facing the corridor again, so each trip starts the same way. On some maps the parcels are next to each other.',
@@ -144,7 +144,7 @@ blocks = [
             hint='Walk 3 and `take()`. Turn right and walk 3 (Bit passes the second parcel while carrying the first; that is fine). Turn right and walk 3 to the dock and `put_down()`. Then turn around, walk 3 to the second parcel, `take()`, turn around, walk 3 and `put_down()`.',
             tools=['move', 'turn', 'take', 'put']),
     CALLOUT('try', 'Bit stuck? Use the method', '''When a run goes wrong, **do not guess**. Press **Step** and watch Bit one command at a time. Say before each step where Bit will be. The first step where Bit does something other than you predicted is
-    where the bug is, or just before it. That is the debugging loop from [chapter 8](#code-debug), and it works on a robot exactly as it works on a program.'''),
+    where the bug is, or just before it. That is the debugging loop from [Errors and Debugging](#code-debug), and it works on a robot exactly as it works on a program.'''),
 
     H2('Project: the delivery log', 'project'),
     P('''Bit has been delivering parcels all shift, and the manager wants a report: how many deliveries were `ok`, how many were `late`. This is the part of a program that runs with no robot at all: records, counting and a small class. Here is a reference
@@ -157,7 +157,7 @@ blocks = [
             H3('1. Model a delivery'),
             P('''A delivery has a **label** (a string, such as `"A"`) and a **status** (`"ok"` or `"late"`). Write it as a dictionary and put four of them in a list. Print the list. This is the data your report will work on.'''),
             H3('2. Count by status'),
-            P('''Write a function `summary(deliveries)` that takes your list and **returns** a dictionary with the number of deliveries for each status, for example `{"ok": 3, "late": 1}`. Use the counting pattern from the dictionaries chapter. Do not print inside the function.'''),
+            P('''Write a function `summary(deliveries)` that takes your list and **returns** a dictionary with the number of deliveries for each status, for example `{"ok": 3, "late": 1}`. Use the counting pattern from [Dictionaries](#code-dicts). Do not print inside the function.'''),
             H3('3. Test it'),
             P('''Write two `assert`s (or `console.assert`s) that check `summary` on a list you can count by hand, including an **empty list**, which should give an empty dictionary. Run them. Then deliberately break the function and check that a test fails.'''),
             H3('4. Wrap it in a class'),
@@ -166,8 +166,8 @@ blocks = [
             P('''Loop over the summary and print one line per status in the form `ok: 3`. Then add a final line that says how many deliveries there were in total and what percentage were late. (A percentage needs a division; think about whether you need a whole number or a decimal, and what happens when there are no deliveries at all.)'''),
             H3('6. Stretch goals'),
             UL('Add a third status, `"damaged"`, and check that nothing else needs to change.',
-               'Make `deliver` refuse a status it does not know, with a clear error (look at how `raise` works in the Python chapters, or `throw` in JavaScript).',
-               'Save the list to a JSON file and read it back (see the [JSON examples](#code-dicts) and the Python and JavaScript chapters on files).',
+               'Make `deliver` refuse a status it does not know, with a clear error (look at how `raise` works in [Python’s error handling](#py-errors), or `throw` in JavaScript).',
+               'Save the list to a JSON file and read it back (see the [JSON examples](#code-dicts) and [Python on files](#py-files) and [JSON in JavaScript](#js-basics/json)).',
                'Write a function that returns the label of the *first* late delivery, or nothing if there are none.')),
 
     H2('What you can read now', 'read'),
@@ -198,7 +198,7 @@ blocks = [
        'Print the numbers from 1 to 15, one per line, but print `Fizz` instead of a number that is a multiple of 3, `Buzz` for a multiple of 5, and `FizzBuzz` for a multiple of both. It is the most famous programming exercise there is, because it needs a loop, decisions, a remainder and the right order of questions.',
        'for n in range(1, 16):\n    if n % 15 == 0:\n        print("FizzBuzz")\n    elif n % 3 == 0:\n        print("Fizz")\n    elif n % 5 == 0:\n        print("Buzz")\n    else:\n        print(n)',
        hints=['Ask about 15 (both) **first**. Otherwise a multiple of 15 would be caught by the 3 test and never reach the 5.'],
-       why='This is an `elif` ladder in a loop. The most specific condition must come first, which is the same lesson as in the Decisions chapter.',
+       why='This is an `elif` ladder in a loop. The most specific condition must come first, which is the same lesson as in [Decisions](#code-decide).',
        starter='# print 1 to 15 with Fizz, Buzz and FizzBuzz\n',
        check='lines = out.strip().split("\\n")\nassert len(lines) == 15, "Print 15 lines."\nassert lines[:5] == ["1", "2", "Fizz", "4", "Buzz"], "The first five lines should be 1, 2, Fizz, 4, Buzz."\nassert lines[14] == "FizzBuzz", "Line 15 should be FizzBuzz."\nassert lines[9] == "Buzz" and lines[11] == "Fizz", "Check 10 and 12."'),
     EX('code-10-ex-palindrome', 'Is it a palindrome?', 'js',
@@ -232,6 +232,7 @@ blocks = [
           Q('Which statement about Python and JavaScript, from this part, is true?',
             [('The ideas (boxes, decisions, loops, functions, collections, objects) are the same; the spelling differs', True), ('They have nothing in common', False), ('Only Python has loops', False), ('Only JavaScript can have functions', False)],
             'You wrote every example twice with the same structure. Learning a second language is mostly learning new spelling for ideas you already have.')),
+    P('Next: the networking part starts with [See Your Own Network](#net-local). If you want to keep writing programs first, go on to [Getting Started with Python](#py-start).'),
 ]
 
 terms = [

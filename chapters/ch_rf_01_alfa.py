@@ -19,7 +19,7 @@ blocks = [
         ['“3000 Mbps”', '[VM]; Alfa itself says 800 to 1200 Mbps is more usual'],
         ['USB ID `0e8d:7961`; driver `mt7921u`, in Linux since 5.18; 6.12 or later recommended', '[CR] the USB-WiFi adapter list'],
         ['6 GHz is usable', '[LD] depends on the kernel’s country rules'],
-        ['Monitor capture and injection work', '[CR] [LD] depends on the kernel; see [the next chapter](#rfdev-wifimon/regression)'],
+        ['Monitor capture and injection work', '[CR] [LD] depends on the kernel; see [the regression](#rfdev-wifimon/regression) two chapters on'],
     ], 'What is known, and how'),
 
     H2('Inside the case', 'inside'),
@@ -154,7 +154,7 @@ blocks = [
     ], 'Similar names, different radios'),
     CMD('lsusb', 'net-rf', 'Linux', 'List USB devices, with the vendor and product ID that identifies each chip family.', 'lsusb [-d VENDOR:PRODUCT] [-t] [-v]',
         ['`lsusb` reads what each USB device says about itself. `-d 0e8d:7961` shows only the MT7921 family, and `-t` shows which driver has claimed each device and how fast its port runs.',
-         '**Platform.** Linux. On macOS use `system_profiler SPUSBDataType`; inside a Linux virtual machine, pass the USB device through to the guest first.'],
+         '**Platform.** Linux. On macOS use `ioreg -p IOUSB -w0`; inside a Linux virtual machine, pass the USB device through to the guest first.'],
         flags=[('-d VENDOR:PRODUCT', 'only this ID'), ('-t', 'a tree with drivers and speeds'), ('-v', 'every descriptor; use sudo for all of it')],
         examples=[('ex', 'Find the adapter', 'lsusb -d 0e8d:7961', LS), ('ex', 'See which driver owns it', 'lsusb -t')],
         gotchas=['An ID identifies the chip family, not the product on the label. Several MT7921 adapters share this one.'],

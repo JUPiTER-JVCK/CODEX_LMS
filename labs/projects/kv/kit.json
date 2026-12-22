@@ -1,0 +1,5 @@
+{
+  "kv.py": "The store: log, memory, tables, merging",
+  "test_kv.py": "Compares with a dictionary and cuts the power 121 times",
+  "crash.py": "Kills a writing process again and again and counts what is missing"
+}

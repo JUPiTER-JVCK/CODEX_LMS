@@ -254,10 +254,10 @@ blocks = [
     P('''In December 2025 users reported that monitor mode with the `mt7921u` driver failed on Linux 6.18 [CR]. Discussion on the public lists traced capture and injection failures to a change in `mac80211` (commit `0a44dfc07074`, “simplify non-chanctx drivers”). A **channel context** is how mac80211 records which channel a radio is using, and monitor mode lost track of it for drivers such as this one [CR].'''),
     TABLE(['Question', 'What the sources say'], [
         ['When did the change arrive?', 'they disagree: one vulnerability record says Linux 6.9, a driver developer’s issue lists 6.13 and later'],
-        ['Is it fixed?', 'a patch was in its fifth revision in June 2026; its state in your kernel is unknown until you check'],
-        ['Does injection work?', 'a distributor reported failure on 6.17 and recommended passive monitoring only'],
+        ['Is it fixed?', 'yes, from Linux 7.2 on: there the injection path in [`tx.c`](https://github.com/torvalds/linux/blob/v7.2/net/mac80211/tx.c) looks for a channel context itself when the monitor interface has none. The long-term kernels 6.12 and 6.18 did not have this on 22 December 2026 [DS: Linux source]'],
+        ['Does injection work?', 'a distributor reported failure on 6.17 and recommended passive monitoring only. In July 2026 [a tester reported success](https://ratatoskr.run/linux-wireless/2026/07/17196754) with this very adapter, on a 6.19 kernel with the repair added by hand'],
         ['Will it work for you?', '[LD]: test your exact kernel and firmware'],
-    ], 'Community reports [CR]; neither Alfa nor MediaTek has confirmed them here'),
+    ], 'Community reports [CR], unless another source is named; neither Alfa nor MediaTek has confirmed them'),
     P('''Do not memorise the version numbers. They will be out of date. Keep the habit: every capability claim names the kernel, the firmware build and the date of the test.'''),
     ASCII('''
       ⟪d:declared⟫       iw lists the mode                    ⟪d:read-only⟫
@@ -398,7 +398,7 @@ blocks = [
        print(len(header), hex(frame[0]))
        ''' % frame(C, 1)[:39].hex(),
        hints=['`int.from_bytes(packet[2:4], "little")` reads the length.'],
-       why='A decoder that assumes 8 bytes works on the capture in the Wi-Fi chapter and fails on this one. Trust the length field, but check it.',
+       why='A decoder that assumes 8 bytes works on the capture in [the Wi-Fi chapter](#wifi) and fails on this one. Trust the length field, but check it.',
        starter='def split_radiotap(packet):\n    return packet[:8], packet[8:]',
        check='''
        assert split_radiotap(bytes([0, 0, 8, 0, 0, 0, 0, 0, 0x80])) == (bytes([0, 0, 8, 0, 0, 0, 0, 0]), b"\\x80")

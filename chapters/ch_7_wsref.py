@@ -120,7 +120,7 @@ blocks = [
     CALLOUT('warn', 'Quote it in the shell', '''In Terminal, wrap capture filters in quotes so zsh does not treat `(`, `|` or `&` as its own: `dumpcap -i en0 -f "tcp port 443" -w web.pcapng`.'''),
     TABLE(['Mode', 'What it does', 'On a Mac'], [
         ['**Promiscuous**', 'The network card passes up every frame it sees, not only frames addressed to it. On a switched network you still see only your own traffic plus broadcasts, unless the switch mirrors a port to you.', 'On by default in Capture Options. Wi-Fi in promiscuous mode shows your own traffic as Ethernet.'],
-        ['**Monitor**', 'A Wi-Fi card listens to every 802.11 frame on one channel without joining a network: beacons, probes, other devices\' frames. Data on WPA2/WPA3 networks stays encrypted unless you have the passphrase and capture the device\'s 4-way handshake.', 'Tick **Monitor Mode** for `en0` in Capture Options. Your Mac drops off Wi-Fi while it is on.'],
+        ['**Monitor**', 'A Wi-Fi card listens to every 802.11 frame on one channel without joining a network: beacons, probes, other devices\' frames. Data stays encrypted. With **WPA2** you can decrypt it if you know the passphrase and captured the device\'s 4-way handshake. With **WPA3** that is not enough: every connection has its own key, which only the device and the access point know.', 'Tick **Monitor Mode** for `en0` in Capture Options. Your Mac drops off Wi-Fi while it is on.'],
     ], 'Capture modes'),
 
     H2('Display filter syntax', 'display-syntax'),
@@ -140,6 +140,7 @@ blocks = [
         ['`==`', '`eq`, `any_eq`', 'equal (any occurrence)', df('ip.dst == 192.168.1.1')],
         ['`!=`', '`ne`, `all_ne`', 'not equal (no occurrence)', df('ip.dst != 192.168.1.1')],
         ['`===`', '`all_eq`', 'every occurrence equal', df('ip.addr === 192.168.1.23')],
+        ['`!==`', '`any_ne`', 'some occurrence differs', df('ip.addr !== 192.168.1.23')],
         ['`>`', '`gt`', 'greater than', df('frame.len > 10')],
         ['`<`', '`lt`', 'less than', df('frame.len < 10')],
         ['`>=`', '`ge`', 'greater or equal', df('frame.len >= 10')],
@@ -295,7 +296,7 @@ blocks = [
         ['Long or odd DNS names (exfiltration)', 'dns.qry.name.len > 30 && dns.flags.response == 0'],
         ['TXT lookups, a favourite tunnel', 'dns.qry.type == 16'],
         ['Traffic on unusual ports', '!(tcp.port in {22, 53, 80, 443}) && tcp.flags.syn == 1 && tcp.flags.ack == 0'],
-        ['Old TLS versions (1.0 and 1.1)', 'tls.record.version <= 0x0302'],
+        ['Old TLS versions (1.0 and 1.1), from the server\'s answer', 'tls.handshake.type == 2 && tls.handshake.version < 0x0303'],
         ['Low TTL: possibly forged or from far away', 'ip.ttl < 10'],
         ['Everything but the usual background noise', '!(arp || dns || icmp || mdns || ssdp || llmnr || nbns)'],
     ], ('Look for', 'Display filter')),
@@ -354,8 +355,8 @@ blocks = [
 
     H2('Fixing popular cheat-sheet mistakes', 'myths'),
     P('''Cheat sheets get shared widely, and some of the best-looking ones contain filters that do not work or descriptions that are wrong.
-    These are the errors that come up most. The "wrong" filters below really are rejected by `tshark`, and the fixes are accepted; the
-    book's tests check both.'''),
+    These are the errors that come up most. The first rows are filters that `tshark` rejects. The others run, and show you the wrong
+    packets or the wrong idea. The book's tests check that every fix is accepted.'''),
     TABLE(['Seen on a cheat sheet', 'Problem', 'Use instead'], [
         ['`' + w.replace('|', '\\|') + '`', why, df(fix)] for w, fix, why in BROKEN
     ] + [
@@ -363,6 +364,7 @@ blocks = [
         ['`[n] […]` called the "substring operator"', 'Brackets take a **slice** of bytes by position. To search for text use `contains` or `matches`.', df('frame contains "login"')],
         ['`tcp.flags.syn == 1` for "new connections"', 'It also matches the SYN-ACK answers. Add the ACK test.', df('tcp.flags.syn == 1 && tcp.flags.ack == 0')],
         ['`ip.addr >= x and ip.addr <= y` for a range', 'Each test can be satisfied by a different address (source or destination), so it matches too much.', df('ip.addr in {10.0.0.5..10.0.0.9}')],
+        [df('tls.record.version <= 0x0302') + ' for "old TLS"', 'Every connection begins with a record that says 1.0, so that old equipment on the way does not get confused. The filter therefore finds modern TLS as well. What was agreed is in the Server Hello.', df('tls.handshake.type == 2 && tls.handshake.version < 0x0303')],
         ['`protocol_name` such as `smb`', '`smb` is only SMB version 1. Modern Windows and macOS file sharing is SMB 2 and 3.', df('smb2')],
         ['Monitor mode is "Unix/Linux only"', 'It works on macOS too (Capture Options, **Monitor Mode** on `en0`), and on Windows with supported adapters.', '—'],
         ['Shortcuts "Ctrl+" and "Shift+-"', 'The arrow keys were lost in the printing: it is [[Ctrl+↓]], [[Ctrl+↑]], [[Shift+→]] and so on.', 'see [Keyboard shortcuts](#wireshark-ref/keys)'],

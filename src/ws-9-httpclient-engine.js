@@ -9,7 +9,7 @@
    robots      parseDeclared, parseRobots, robotsDecision                  what a site declares (the map) and what it asks of one crawler (RFC 9309)
    explorer    makeExplorer                                                a command line over what a site publishes (robots.txt, sitemaps, links in a page)
 
-   The rules model iTERMiNAL Web Studio v7.2.7 (61a8054), from its Swift source:
+   The rules model iTERMiNAL Web Studio v7.3.3 (108f351), from its Swift source:
    HTTPRequestExecutor, AssistantDestination.isLoopback, DownloadPolicy, HTTPTemplate, HTTPEnvironmentFile, SecurityHeaders, RobotsTxtParser, RobotsRules,
    ExplorerPolicy, SitePathTree, SiteExplorerModel and ExplorerFormat. They are not a copy of its code. */
 (function () {

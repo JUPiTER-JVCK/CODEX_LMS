@@ -61,9 +61,9 @@ blocks = [
     inside these pages, is a **server**: an ordinary program that waits on a port and answers whoever connects. Nothing about the
     hardware makes something a server. In this chapter you will run servers on your Mac, look inside the request loop that every
     web framework hides, learn how Linux and macOS keep a server running after you log out, read server logs like a sysadmin, and
-    route requests with nginx, the reverse proxy in front of a large share of the web. The chapters on either side build on this one:
-    [Web APIs](#apis), just before it, covers what servers offer; [Cloud Computing](#cloud), next, is where most of them now run; and the
-    Security part after that explains how they protect what they serve.'''),
+    route requests with nginx, the reverse proxy in front of a large share of the web. The chapters around it build on this one:
+    [Web APIs](#apis), in the part before, covers what servers offer; [Inside the Operating System](#os-internals), next, opens the kernel
+    they stand on; [Cloud Computing](#cloud) is where most of them now run; and the Security part explains how they protect what they serve.'''),
 
     H2('What a server really is', 'model'),
     P('''A server is a process that asks the kernel for a listening socket on an address and port, then loops: accept a connection,
@@ -484,7 +484,7 @@ blocks = [
 
     H2('A Linux server in its first fifteen minutes', 'linux'),
     P('''Sooner or later your server runs on Linux: a Raspberry Pi on your shelf, a VM in your homelab or a small cloud instance.
-    You will reach it with `ssh` (the SSH chapter covers keys and config). These are the first things to do on a fresh Debian or Ubuntu
+    You will reach it with `ssh` ([the SSH chapter](#ssh) covers keys and config). These are the first things to do on a fresh Debian or Ubuntu
     machine, in order. Each one closes a door that automated attacks try within hours.'''),
     OL('**Update everything**: `sudo apt update && sudo apt full-upgrade -y`, then reboot if the kernel changed.',
        '**Create your own user** and stop using `root` or a default account: `sudo adduser learner` then `sudo usermod -aG sudo learner`.',
@@ -671,7 +671,7 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now say what makes a process a server and choose the right bind address; write and test a JSON API with the standard library; keep a service running with a LaunchAgent on macOS or a systemd unit on Linux and read its logs; secure a fresh Linux server in its first fifteen minutes; and name the failing layer from the symptom a client sees and predict which nginx location answers a request."),
-    P("Next: [Cloud Computing](#cloud) rents the same kind of machine by the hour, then adds what a single server never had: a virtual network to place machines in, IAM to say who may touch them, and infrastructure as code to describe it all. To see what the traffic to a server looks like on the wire, capture it with [Wireshark](#wireshark), and [Defending Your Mac and Servers](#defend) goes deeper on hardening and reading logs."),
+    P("Next: [Inside the Operating System](#os-internals) shows what the kernel does while your server runs: processes, memory, files and waiting. Then [Cloud Computing](#cloud) rents the same kind of machine by the hour, then adds what a single server never had: a virtual network to place machines in, IAM to say who may touch them, and infrastructure as code to describe it all. To see what the traffic to a server looks like on the wire, capture it with [Wireshark](#wireshark), and [Defending Your Mac and Servers](#defend) goes deeper on hardening and reading logs."),
 ]
 
 terms = [

@@ -1,0 +1,146 @@
+from more import *
+
+blocks = [
+    P('In 1988 a program written by a student spread through the internet by sending too many letters to a service that expected few. Thirty-eight years later, most of the serious holes in browsers and operating systems are still relatives of that trick. This chapter follows one of the longest arms races in computing: an attack, a defence, the attack that gets round it, the next defence. You will play every round in a simulation.'),
+    CALLOUT('warn', 'Nothing here touches your computer', 'All labs simulate memory inside the page. The chapter explains how the defences work and why each was needed. It does not contain an exploit for a real program, and trying such things on systems that are not yours is a crime.'),
+    H2('A program is one long row of bytes', 'layout'),
+    P('A running program sees its memory as a single row of numbered bytes. Its code and constants sit at one end. The **heap**, for data requested while running, grows in one direction. The **stack** grows towards it from the other: every function call puts a **frame** there with its local variables and a note saying where to continue afterwards.'),
+    LAB('memlayout', 'Call a few functions and watch the frames pile up. Find the return address in the topmost one. The rest of this chapter is about that number.'),
+    P('In languages such as Python or JavaScript you never see any of this. In C and C++ you handle addresses yourself, and nobody checks whether the byte you write belongs to the variable you meant.'),
+    H2('Round one: write past the end', 'overflow'),
+    P('A function reserves sixteen bytes for a name and copies in whatever arrives. If forty bytes arrive, the other twenty-four land on what lies next to it, the return address included. When the function ends, the processor continues wherever those bytes point.'),
+    LAB('bufferoverflow', 'Type a longer and longer name and watch it climb over the neighbouring values. At which length does it reach the return address?'),
+    RUN('''
+    # a stack frame as a row of bytes: 16 for the name, 8 for a flag, 8 for the return address
+    memory = bytearray(16) + (0).to_bytes(8, "little") + (0x401136).to_bytes(8, "little")
+
+    def copy_unchecked(data):
+        for i, byte in enumerate(data):
+            memory[i] = byte                                  # nobody asks whether i < 16
+
+    def show(label):
+        print(f"{label:16} admin = {int.from_bytes(memory[16:24], 'little'):<5} return to {int.from_bytes(memory[24:32], 'little'):#x}")
+
+    show("at the start")
+    copy_unchecked(b"Dana")
+    show("a short name")
+    copy_unchecked(b"A" * 16 + b"\\x01")
+    show("17 bytes")
+    copy_unchecked(b"A" * 24 + (0x41414141).to_bytes(8, "little"))
+    show("32 bytes")
+    '''),
+    P('One byte too many already changed a decision: `admin` is no longer 0. No code was injected for that. Keep this in mind, because several of the defences below protect only the return address.'),
+    H2('Round two: data must not run', 'nx'),
+    P('The first attackers sent their own machine code along as part of the name and jumped into it. The answer is a rule in the hardware: a page of memory may be **writable or executable, not both**. Data on the stack can no longer be run.'),
+    LAB('nxbit', 'Run the same overflow with the rule off and on. With the rule on, the jump still happens, and the first instruction fails.'),
+    H2('Round three: use the code that is already there', 'rop'),
+    P('If you may not bring your own code, borrow some. A program contains thousands of short pieces that end with “return”. Fill the stack with a list of their addresses, and each return starts the next piece. The attacker writes a program out of somebody else’s words, like a ransom note cut from newspapers. This is **return-oriented programming**.'),
+    LAB('rop', 'Step through the chain. Each piece does almost nothing. Together they open a shell.'),
+    H2('Round four: move the furniture', 'aslr'),
+    P('Such a list needs exact addresses. So the system loads everything at a random place each time. The attacker’s list points into empty space and the program crashes, which is much better than being taken over.'),
+    LAB('aslr', 'Run the blind chain a few times. Then let the program reveal a single address. Everything in the same library has moved by the same distance, so one address gives away all of them.'),
+    P('This is why a harmless-looking bug that prints an address into an error message counts as a real weakness. It is the first half of many attacks.'),
+    H2('Round five: a tripwire', 'canary'),
+    P('A straight overflow has to pass over everything between the buffer and the return address. So the compiler puts a random number there and checks it before returning. It is named after the canaries that miners took underground.'),
+    LAB('stackcanary', 'Overflow blindly and the program stops itself. Then leak the number, write it back in passing, and see that a tripwire is not a wall.'),
+    EX('secmem-ex-canary', 'Guard a copy', 'py',
+       'Model a frame as a bytearray: `size` bytes of buffer, then 8 bytes of canary, then 8 bytes of return address. Write `make(size, canary, ret)`, `copy(frame, data)`, which copies without any check, like C, but not beyond the end of the frame, and `leave(frame, size, canary)`, which returns the return address as an integer or raises `RuntimeError` if the canary changed. Numbers are little-endian.',
+       '''
+       def make(size, canary, ret):
+           return bytearray(size) + bytearray(canary) + bytearray(ret.to_bytes(8, "little"))
+
+       def copy(frame, data):
+           for i, byte in enumerate(data[:len(frame)]):
+               frame[i] = byte
+
+       def leave(frame, size, canary):
+           if bytes(frame[size:size + 8]) != canary:
+               raise RuntimeError("stack smashing detected")
+           return int.from_bytes(frame[size + 8:size + 16], "little")
+       ''',
+       hints=['Slices of a bytearray are bytearrays. Turn them into `bytes` for the comparison.', 'The check comes before the address is used.'],
+       starter='def make(size, canary, ret):\n    return bytearray(size) + bytearray(canary) + bytearray(ret.to_bytes(8, "little"))\n\ndef copy(frame, data):\n    frame[:len(data)] = data\n\ndef leave(frame, size, canary):\n    return int.from_bytes(frame[size + 8:size + 16], "little")',
+       check='''
+       c = bytes([0, 7, 1, 9, 2, 8, 3, 6])
+       f = make(16, c, 0x401136)
+       copy(f, b"Dana"); assert leave(f, 16, c) == 0x401136
+       copy(f, b"A" * 40); assert len(f) == 32
+       try:
+           leave(f, 16, c)
+       except RuntimeError:
+           pass
+       else:
+           raise AssertionError("the overflow went unnoticed")
+       f = make(16, c, 1); copy(f, b"A" * 16 + c + (0x666).to_bytes(8, "little"))
+       assert leave(f, 16, c) == 0x666, "whoever knows the canary gets past it"
+       ''',
+       why='To reach the return address, a simple overflow has to write over the canary, and its value is different in each run. It does not help against a write that jumps over it, or against a leak that reveals it. That is why there are several protections and not one.'),
+    P('Real canaries start with a zero byte. Can you see why? Functions that copy text stop at a zero, so a text that contains the right canary cannot be copied over it.'),
+    H2('Round six: only planned jumps', 'cfi'),
+    P('The latest processors keep a second copy of all return addresses in memory that ordinary instructions cannot write to. At every return the two are compared. For jumps in the other direction, only marked targets are allowed. Apple’s chips do something related: they sign addresses with a secret key and refuse those with a wrong signature.'),
+    LAB('cfi', 'Fire the chain from round three with the shadow stack off and on.'),
+    TABLE(['Round', 'Attack', 'Defence', 'What gets round it'], [
+        ['1', 'overwrite the return address', '–', '–'],
+        ['2', 'run injected code', 'writable or executable, not both', 'borrowed code'],
+        ['3', 'chain borrowed code', 'random addresses', 'one leaked address'],
+        ['4', 'overflow in a straight line', 'canary', 'leaking it, or jumping over it'],
+        ['5', 'any changed return address', 'shadow stack, signed pointers', 'changing data instead of addresses'],
+    ]),
+    P('Look at the last cell. Changing `admin` from 0 to 1 is not stopped by any of them. Every defence made attacks more expensive, and none removed the cause.'),
+    H2('Remove the cause: safe languages', 'safe'),
+    P('An overflow is possible only where the language lets you write past the end. Most languages do not. They pay for it with checks and a garbage collector while running. Rust found a third way: the compiler proves before the program ever runs that no memory is used after it was freed, and that nothing is changed while somebody else is reading it.'),
+    LAB('ownership', 'Play compiler. Read each little program, say whether it is allowed, and compare with the verdict and its reason.'),
+    P('Google reported that the share of memory bugs among all weaknesses in Android fell from 76% in 2019 to 24% in 2024 and below 20% in 2025, mainly because **new** code was written in Rust and Kotlin while the old code was left alone and slowly matured. You do not have to rewrite everything. You have to stop adding more.'),
+    TABLE(['If you must write C or C++', 'Because'], [
+        ['Compile with `-Wall -Wextra -O2 -D_FORTIFY_SOURCE=3 -fstack-protector-strong`', 'warnings and tripwires cost almost nothing'],
+        ['Test with `-fsanitize=address,undefined`', 'the program stops at the first bad access and tells you the line'],
+        ['Feed it random input with a fuzzer', 'machines are more patient than you at finding the forty-byte name'],
+        ['Pass lengths together with pointers', 'most overflows are a forgotten length'],
+    ]),
+    H2('Below the program: the processor itself', 'spectre'),
+    P('In 2018 it turned out that perfectly correct programs can leak. To save time, processors guess which way a program will go and work ahead. Wrong guesses are thrown away, with one exception: whatever they loaded stays in the cache. And whether something is in the cache can be measured with a stopwatch.'),
+    LAB('spectre', 'Follow one secret byte. The program never reads it officially. The time measurement at the end finds it anyway.'),
+    LAB('meltdown', 'The same idea across the border between program and operating system. Then see what it costs to keep the two memories completely separate.'),
+    P('Operating systems, compilers and browsers were changed within months, and computers became a few percent slower. This is also why browsers put every site into its own process, and why page scripts get only a coarse clock.'),
+    LAB('rowhammer', 'The last floor: the memory chip. Read one row of cells often enough and a bit next door falls over. Count how many reads it takes, and look at what refreshing twice as often does.'),
+    P('Errors can come from anywhere, then: from the program, the processor, the chip. What remains is the lesson of [threat modelling](#sec-threat): assume that something will break, and make sure it does not take everything else with it. The next chapter is about that.'),
+    H2('Practice', 'practice'),
+    CHECK('secmem-check', 'Check your understanding',
+          Q('Memory cannot be both writable and executable. Which attack does this stop?', [('Running code that came with the input', True), ('Changing the variable next to the buffer', False), ('Chaining borrowed code', False)], 'The other two bring no code of their own.'),
+          Q('Why is a printed memory address in an error message a security problem?', [('It reveals where a whole library was loaded', True), ('It confuses users', False)], 'All parts of a library move together, so one address is enough to know all.'),
+          Q('Which measure prevents overflows instead of making them harder to use?', [('A language that checks or proves bounds', True), ('Canaries', False), ('Random addresses', False)], 'The others deal with the consequences.'),
+          Q('How does Spectre get data out?', [('Through the time it takes to read from the cache', True), ('Through an overflow', False)], 'Discarded work leaves traces in the cache.')),
+    H2('See it for real: let the compiler catch you', 'real'),
+    P('Your Mac’s command line tools include `clang` with the address sanitizer. This program has the error from round one.'),
+    FILE('name.c', '''
+    #include <stdio.h>
+    #include <string.h>
+
+    int main(int argc, char **argv) {
+        char name[16];
+        if (argc > 1) strcpy(name, argv[1]);      /* no check */
+        printf("Hello %s\\n", name);
+    }
+    '''),
+    SH('''
+    clang -g -fsanitize=address name.c -o name
+    ./name Dana
+    ./name AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA        # stops with "stack-buffer-overflow" and the line number
+    '''),
+    P('Repair it with `snprintf(name, sizeof name, "%s", argv[1])` and run it again. Then see which protections a finished program has: `otool -hv /bin/ls` lists the flag `PIE`, which means that its addresses are random. On Linux the script [checksec](https://github.com/slimm609/checksec) prints a table. The classic text from 1996, *Smashing the Stack for Fun and Profit*, is still worth reading once you know the later rounds.'),
+    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    P('Next: [Sandboxes](#sec-sandbox).'),
+]
+
+CHAPTER = chapter('sec-memory', 'Memory Safety: Thirty-Eight Years of One Bug',
+                  'Play every round of the arms race between overflows and defences, down to the processor.', 'sec-web', 95,
+                  ['Explain how an overflow takes over a program', 'Say what NX, ASLR, canaries and CFI each stop', 'Explain how Spectre leaks through timing', 'Choose tools and languages that remove the cause'],
+                  blocks, [('stack frame', 'the part of the stack that belongs to one function call'),
+                           ('buffer overflow', 'writing past the end of a reserved area into its neighbours'),
+                           ('NX / W^X', 'the rule that memory is writable or executable, not both'),
+                           ('return-oriented programming', 'building an attack out of short pieces of existing code'),
+                           ('ASLR', 'loading programs and libraries at random addresses'),
+                           ('canary', 'a random value in front of the return address that reveals an overflow'),
+                           ('shadow stack', 'a protected second copy of return addresses'),
+                           ('address sanitizer', 'a compiler option that stops a program at the first bad memory access')],
+                  part='sec', file='42.07-memory.gm')

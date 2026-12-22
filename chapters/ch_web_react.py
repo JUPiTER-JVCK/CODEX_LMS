@@ -256,7 +256,9 @@ blocks = [
        if (replay(0, [add, add, 1, add]) !== 2) throw Error("mixed updates");
        if (replay(9, [0, add]) !== 1) throw Error("replace with zero");
        if (replay(4, []) !== 4) throw Error("empty queue");
-       '''),
+       ''',
+       hints=['Go through the list with a variable for the pending value.', '`typeof update === "function"` decides whether to call or to replace.'],
+       why='This is what React does with several calls of a setter before the next render. `setN(n + 1)` twice replaces with the same number both times. `setN(n => n + 1)` twice really adds two.'),
     EX('react-ex-filter', 'Derive the visible devices', 'js',
        'Return a new array of devices matching the case-insensitive name fragment. When onlineOnly is true, also require online to be true. Preserve the source order.',
        '''
@@ -272,7 +274,9 @@ blocks = [
        if (filtered.length !== 1 || filtered[0] !== rows[1]) throw Error("combine filters");
        if (visible(rows,"s",false).length !== 2) throw Error("include offline");
        if (visible(rows,"",false) === rows || rows.length !== 3) throw Error("return a fresh array");
-       '''),
+       ''',
+       hints=['`filter` returns a new array and leaves the old one alone.', 'Convert both the name and the query to lower case. The second condition reads: `!onlineOnly || row.online === true`.'],
+       why='What can be calculated from the props and the state should not be stored a second time. Two copies of the truth sooner or later disagree.'),
     EX('react-ex-reducer', 'Update a keyed list without mutation', 'js',
        'For a rename action, return a new array with the named item updated. Preserve unaffected records. Unknown actions return the prior array.',
        '''
@@ -289,7 +293,9 @@ blocks = [
        if (after === before || after[0].name !== "Gateway" || before[0].name !== "Router" || after[1] !== before[1])
          throw Error("Preserve the original and update only the matching item");
        if (reduce(before, { type: "ignore" }) !== before) throw Error("Unknown action should leave state alone");
-       '''),
+       ''',
+       hints=['`map` makes a new array. Return the same item for all records that are not meant.', '`{ ...item, name: action.name }` is a new object with one changed field.'],
+       why='React compares whether it is the **same** object. A changed copy tells it what to draw again, an unchanged item tells it what may stay. If you alter the old object, nothing seems to have happened.'),
     CHECK('react-check', 'Check your understanding',
           Q('What does a JSX transform produce?', [('An element description call', True), ('A new DOM document', False)], 'The renderer later applies the element description.'),
           Q('What belongs in state?', [('A filter the user controls', True), ('A second copy of every filtered row', False)], 'Filtered rows can be derived from the query and source list.'),
@@ -318,7 +324,7 @@ blocks = [
     ''', literal=True),
     P('Use Vite for the development server and production bundle. Inspect hooks and render updates in React DevTools. Read [Learning React](https://react.dev/learn) and the [useEffect reference](https://react.dev/reference/react/useEffect).'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Return to [The DOM](#dom) to compare the imperative operations. Use [TypeScript](#typescript) to model component inputs and response validation.'),
+    P('Next: [Server Basics](#servers), the machine your components talk to. Return to [The DOM](#dom) to compare the imperative operations, and use [TypeScript](#typescript) to model component inputs and response validation.'),
 ]
 
 CHAPTER = chapter('react', 'React and JSX: Components, State & Effects',

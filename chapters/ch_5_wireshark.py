@@ -13,11 +13,11 @@ blocks = [
     captures in this chapter, or a lab you were given permission to test. When you capture at work, get the scope in writing first.'''),
 
     H2('Wireshark on your Mac', 'setup'),
-    P('''Install the app with Homebrew (the setup chapter explains casks): `brew install --cask wireshark-app`. The cask also installs
+    P('''Install the app with Homebrew ([the setup chapter](#setup) explains casks): `brew install --cask wireshark-app`. The cask also installs
     the command-line tools (`tshark`, `dumpcap`, `capinfos`, `editcap`, `mergecap`) and **ChmodBPF**, a small launch daemon that lets
     members of the `access_bpf` group open the packet-capture devices `/dev/bpf*`. That is what lets you capture without running Wireshark
     as root, which matters: Wireshark's protocol dissectors parse untrusted bytes from the network, and you do not want that code running
-    with full privileges. Current releases are in the Wireshark 4.6 series; the output below was produced with 4.2, and the formats are the
+    with full privileges. Since the end of 2026 the current series is Wireshark 5.0; the output below was produced with 4.2, and the formats are the
     same.'''),
     TERM('''
     $ dscl . -read /Groups/access_bpf GroupMembership
@@ -440,12 +440,12 @@ blocks = [
     '''),
     P('''To read inside **your own** TLS sessions, make the client write its session secrets to a **key log file**, then give that file to
     Wireshark. Browsers, curl built with OpenSSL, and Python all honour the `SSLKEYLOGFILE` environment variable. This works for TLS 1.3 and
-    for forward-secret ciphers, because it logs the per-session secrets rather than any long-term key. Using the HTTPS server and CA from the
-    encryption chapter:'''),
+    for forward-secret ciphers, because it logs the per-session secrets rather than any long-term key. Using the HTTPS server and CA from
+    [Digital Certificates and PKI](#crypto-pki):'''),
     FILE('fetch.py', '''
     import ssl, urllib.request
 
-    ctx = ssl.create_default_context(cafile="ca.crt")      # the lab CA from the encryption chapter
+    ctx = ssl.create_default_context(cafile="ca.crt")      # the lab CA from the chapter on certificates
     with urllib.request.urlopen("https://localhost:8443/site/", context=ctx) as r:
         print(r.status, r.read().decode().strip())
     print("keylog:", ctx.keylog_filename)                   # set from SSLKEYLOGFILE
@@ -832,7 +832,7 @@ Packet 5 (an ALARM from the freezer at -4.1 C) gets the warning. Packet 7, whose
           Q('Which statement about capture filters and display filters is true?', [('They use the same syntax', False), ('Capture filters (BPF) decide what is saved; display filters decide what is shown from what was saved', True), ('Display filters are faster during capture', False), ('Only tshark supports display filters', False)],
             'Two languages for two moments. A capture filter cannot be undone: packets it drops are never recorded.'),
           Q('What does `ip.addr != 10.0.0.5` show in Wireshark 3.6 or later?', [('Packets where either address is not 10.0.0.5, which is almost every packet', False), ('Packets where neither source nor destination is 10.0.0.5', True), ('Only packets from 10.0.0.5', False), ('A syntax error', False)],
-            'Since 3.6, `!=` is "all not equal": the exact negation of `==`. The old "any not equal" is written `~=`.'),
+            'Since 3.6, `!=` is "all not equal": the exact negation of `==`. The old "any not equal" is written `!==` (or `any_ne`) since Wireshark 4.0.'),
           Q('A host answers a SYN with SYN, ACK, and the scanner replies RST. What does that tell you?', [('The port is closed', False), ('The port is open, and the scanner is doing a half-open (SYN) scan', True), ('A firewall dropped the packet', False), ('The connection completed normally', False)],
             'SYN, ACK means a service is listening. Replying RST instead of ACK is the hallmark of a SYN scan.'),
           Q('Wireshark warns "Duplicate IP address configured (192.168.1.1)". The most likely cause on a home network?', [('A DNS failure', False), ('Two devices claiming the router\'s IP, often ARP spoofing', True), ('An expired certificate', False), ('A slow Wi-Fi link', False)],
@@ -866,7 +866,7 @@ Packet 5 (an ALARM from the freezer at -4.1 C) gets the warning. Packet 7, whose
             P('''Record a ring buffer with `dumpcap -b filesize:10000 -b files:6` on your Mac or a Raspberry Pi, and run `netwatch.py` on each file as
             it closes. On macOS a LaunchAgent can do this every few minutes; on a Pi use a systemd timer.'''),
             H3('5. Stretch goals'),
-            UL('Add a "new device" alert: a MAC address never seen before on your LAN.', 'Send alerts to your phone with a webhook, signed with HMAC as in the APIs chapter.', 'Compare your results with Zeek or Suricata on the same captures and note what they find that you do not.')),
+            UL('Add a "new device" alert: a MAC address never seen before on your LAN.', 'Send alerts to your phone with a webhook, signed with HMAC as in [the APIs chapter](#apis).', 'Compare your results with Zeek or Suricata on the same captures and note what they find that you do not.')),
 ]
 
 blocks += [

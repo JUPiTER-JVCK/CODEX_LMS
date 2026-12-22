@@ -81,11 +81,12 @@ blocks = [
             'The **Environment** panel reads a session’s `PATH` and writes a note on each entry: “No such folder”, “Not a folder”, “Already #N: this copy never decides anything”, “Relative: …”, “Starts with ~, which PATH does not expand”, “Writable by others: anyone with that access could put a program here”, and where an entry came from (`path_helper`, or iTERMiNAL itself, which adds its bundled tools **last** on purpose). **Which runs** shows every match for a name, the first marked “runs” and the rest “shadowed”.'),
 
     H2('Asking for help without leaking', 'assistant'),
-    P("Local-only AI is configured per Space. Use the literal loopback address 127.0.0.1 or [::1]. The Space refuses remote fallback and imported settings require local approval. All nine AI entry points open Review AI Request. It shows the redacted wire JSON, lets you edit or exclude messages, and caps the request at 256 KiB. Credentials stay in Keychain for their configured endpoint and redirects are refused."),
-    P("CommandRisk recognises Git dry-runs. Check the actual command and its effect before approving it, even when the risk warning is absent."),
     P('''An assistant can be useful here: it can summarise 400 lines in seconds and suggest the next command. Two risks come with it. Whatever you send leaves your Mac unless the model runs on your Mac. And the model reads attacker-written text, as you just saw. iTERMiNAL masks secrets before sending, treats a loopback endpoint as “the assistant on this Mac”, and marks suggested commands that are easy to regret. Those are aids, not guarantees.'''),
     WIDGET('itpredact'),
-    P('''The command notes are advice, and the source says so: *“no warning does not mean safe”*. They notice `sudo` (“Runs with administrator rights.”), `rm -r` (“Deletes folders and everything in them.”), `curl … | sh` (“Runs a script straight from the network.”), `git push --force` (“Overwrites history on the remote.”) and a short list of others. A suggestion with no note still needs you to read it.'''),
+    CALLOUT('mac', 'Keep the model on your own Mac',
+            'Switch on **Local-only AI** for the Space you work in. It then accepts only an address on this computer, written `127.0.0.1` or `[::1]`, never falls back to a remote model, and asks you before it takes over imported settings. Whatever goes to a model, local or not, passes through **Review AI Request** first, from all nine places in the app that use one. There you see exactly what will be sent, after masking, and can change it or leave parts out. '
+            'A request holds at most 256 KiB. The key for a service stays in the Keychain and is sent only to the address it belongs to; redirects are refused.'),
+    P('''The command notes are advice, and the source says so: *“no warning does not mean safe”*. They notice `sudo` (“Runs with administrator rights.”), `rm -r` (“Deletes folders and everything in them.”), `curl … | sh` (“Runs a script straight from the network.”), `git push --force` (“Overwrites history on the remote.”) and a short list of others. A dry run such as `git push --force --dry-run` gets no note, because it changes nothing. But a missing note proves nothing by itself: read the command, and ask what it will do.'''),
 
     PROJECT('itp-triage-pr', 'Something is wrong on this machine', 'intermediate', 120, ['incident response', 'log analysis', 'PATH', 'evidence', 'containment', 'reporting'],
             H3('1. Question and scope'),
@@ -177,7 +178,7 @@ blocks = [
     SH('sh teardown.sh && command -v sudo'),
 
     H2('Glossary and next steps', 'next'),
-    P('''That is the last Field Project. Go back to [the map of all ten](#itp-intro) and pick the one you skipped. For the attacker’s side of the SSH half, see [SSH, Attack, Pivot, Defend](#hack-ssh); for hardening the machine afterwards, [Defending Your Mac and Servers](#defend); for a bigger build that puts several of these skills together, the [capstone](#capstone).'''),
+    P('''The next project takes the same question to a website: [P11: Who changed this website, and what?](#itp-site). For the attacker’s side of the SSH half, see [SSH, Attack, Pivot, Defend](#hack-ssh); for hardening the machine afterwards, [Defending Your Mac and Servers](#defend); for a bigger build that puts several of these skills together, the [capstone](#capstone).'''),
 ]
 
 terms = [

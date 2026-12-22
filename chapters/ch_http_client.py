@@ -1,7 +1,7 @@
 from lib import *
 
-# Projects part, after "Scanning with Nmap". Chapter file 43p-2a-httpclient.gm.
-# Source: iTERMiNAL Web Studio (https://github.com/JUPiTER-JVCK/iTERMiNAL, v7.2.7 at 61a8054): checked against the
+# Web development part, after the APIs chapter.
+# Source: iTERMiNAL Web Studio (https://github.com/JUPiTER-JVCK/iTERMiNAL, v7.3.3 at 108f351): checked against the
 # chapter and the labs. The rules the labs apply are in src/ws-9-httpclient-engine.js (window.__hc) and are checked by test/httpclientviz.py.
 # Widgets (src/ws-9-httpclient.js): hcpolicy, hcresolve, hcheaders, hcmap, hcwho.
 
@@ -51,7 +51,7 @@ blocks = [
     Which certificate do you present? Where does your name point? In [HTTP and TLS](#http) you asked with `curl`, and in [DNS](#dns) with `dig`. This chapter is the next step:
     a **workbench** where the request, the response, the connection behind it and the lookups around it are in front of you at once, and where the useful requests can be saved, shared and repeated.'''),
     CALLOUT('note', 'About the tool in this chapter',
-            'The workbench is the **Web Studio** pane of iTERMiNAL v7.2.7 (source at commit `61a8054`). Its three modes are **Requests**, **Site Explorer** and **Network**. '
+            'The workbench is the **Web Studio** pane of iTERMiNAL v7.3.3 (source at commit `108f351`). Its three modes are **Requests**, **Site Explorer** and **Network**. '
             'The book teaches the ideas, so they carry over: each feature is set beside the `curl`, `dig` or `openssl` command that does the same job, and the five labs are models of the client’s rules that run in this page and send nothing. '
             'If you use Postman, Insomnia, Bruno, the JetBrains HTTP Client or a browser’s DevTools you will recognise most of it. Where the program and this chapter ever disagree, the program is right and the chapter is out of date.'),
     CALLOUT('danger', 'Use it on what is yours',
@@ -63,7 +63,7 @@ blocks = [
     What helps then is the state in front of you (headers as a table you can switch on and off, a body that checks itself, a history), the answer laid out for reading (formatted, searchable, with the timing and the certificate one tab away), and a way to keep what you learned so a colleague can repeat it.
     What a client should *not* do is surprise you, and a good deal of this chapter is about the rules that keep it from doing so.'''),
     TABLE(['You are…', 'The question you are asking', 'Where it is answered', 'The same job with'], [
-        ['building or fixing an API', 'What exactly comes back for this body, these headers, this token?', 'Request', '`curl`, Postman, Insomnia, Bruno'],
+        ['building or fixing an API', 'What exactly comes back for this body, these headers, this token?', 'Requests', '`curl`, Postman, Insomnia, Bruno'],
         ['on call during an incident', 'Is it us or them? Is the time going to DNS, the connection, TLS, or the server?', 'Connection tab and Network → Host Lookup', '`curl -w`, `dig`, `openssl s_client`'],
         ['testing staging against production', 'Is it the same request in another environment, and does it behave the same?', 'Requests with environments', 'collections and environment files'],
         ['reviewing a site’s security', 'What does it tell the world: headers, cookies, certificate, published paths?', 'Connection tab, Site Explorer, Host Lookup', 'DevTools, `curl -I`, passive OSINT'],
@@ -83,7 +83,7 @@ blocks = [
     ASCII(_pane()),
     CALLOUT('why', 'Why the three are in one pane',
             'The questions follow each other. A request fails, so you look up the name; the name looks right, so you check the certificate; the certificate is fine, so you map what the site publishes to see whether you are on the right path at all. '
-            'Doing that in four tools means retyping the address four times and losing the thread. In one pane, the **Map** button next to the address sends the address to Site Explorer, and the Site Explorer console’s `req` command sends a path back to Request. Neither sends anything by itself.'),
+            'Doing that in four tools means retyping the address four times and losing the thread. In one pane, the **Map** button next to the address sends the address to Site Explorer, and the Site Explorer console’s `req` command sends a path back to Requests. Neither sends anything by itself.'),
 
     H2('The rules the client keeps', 'rules'),
     P('''Every network tool has a personality, and this one’s is **cautious by default**. The rules are few, and each one answers a way real people get hurt by a tool that was too eager. State them first, and the rest of the chapter makes sense.'''),
@@ -98,7 +98,7 @@ blocks = [
        'Plain `http://` is allowed **only to this Mac itself**, and “this Mac” is a short list of spellings: a host written exactly `localhost`, `127.0.0.1` or `::1` (in any letter case). The client compares the text of the host with those three and nothing else. Any other `http://` address is refused with a clear message, not allowed to fail as a network error. The message offers **Use https:// instead**, which edits the field and still leaves the sending to you.',
        'An address with no scheme (`example.com`, `localhost:8080`) is sent as `https://…`. That includes `localhost:8080`: a plain-http dev server needs its scheme typed, `http://localhost:8080`.',
        'A redirect is held to the same rule. If an `https://` address answers with a redirect to plain `http://` anywhere but this Mac, the redirect is not followed and you see the `3xx` itself. When a redirect crosses to another site (another scheme, host or port), the headers that carry credentials, `Authorization`, `Proxy-Authorization` and `Cookie`, are dropped before it is followed.',
-       '**Certificate trust is the system’s, unchanged.** No pinning, no exceptions, no “ignore certificate errors”. An expired or self-signed certificate cannot be used to send a request. It can only be *looked at*, in Lookup → Check Certificate.'),
+       '**Certificate trust is the system’s, unchanged.** No pinning, no exceptions, no “ignore certificate errors”. An expired or self-signed certificate cannot be used to send a request. It can only be *looked at*, in Network → Host Lookup → Check Certificate.'),
     P('''Try the rules below. The same address is judged two ways: as something you typed, and as a link inside a page you fetched. Start with the preset that is already there, `https://127.1/admin`, and read both answers before you change anything. Then try `http://127.0.0.1:8000/`, `http://localhost./x` and `http://127.1:8000/`: three ways to write this machine, and only the first is on the plain-http list.'''),
     WIDGET('hcpolicy'),
     CALLOUT('why', 'Why no “ignore certificate errors”',
@@ -138,7 +138,7 @@ blocks = [
     P('''The address field takes a full URL or a bare one (`example.com`, `localhost:8080`, sent as `https://`). Paste a `curl` command into it and the command is *loaded* instead (see below). If the address holds ``{{variables}}`` they are filled in only at send time.'''),
     P('''The method menu lists **GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS**, then **Other…**, which takes any method token that [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) allows: 1 to 32 letters, digits and symbols such as `-` or `_`, upper-cased. A space or any character that could end the request line early is refused. **GET and HEAD** hide the body editor and never send one.'''),
     CALLOUT('why', 'When you need Other…',
-            'Everyday APIs live on the seven in the menu. The rest appear in specific places: `PROPFIND` and `REPORT` in WebDAV and CalDAV servers (calendars and file shares), `PURGE` in the cache servers that sit in front of busy sites (Varnish, and several CDNs, accept it to drop a cached page), and `QUERY`, a newer method proposed for a safe request that carries a body. '
+            'Everyday APIs live on the seven in the menu. The rest appear in specific places: `PROPFIND` and `REPORT` in WebDAV and CalDAV servers (calendars and file shares), `PURGE` in the cache servers that sit in front of busy sites (Varnish, and several CDNs, accept it to drop a cached page), and `QUERY`, the newest official method ([RFC 10008](https://www.rfc-editor.org/rfc/rfc10008), 2026): a safe request, like `GET`, that carries a body. '
             'The refused characters are a security feature: a method name with a space or a line break in it is a way to inject a second request line into the first.'),
     H3('Headers and body', 'headers'),
     P('''Headers are a table: a **checkbox** (send it or not), a **name**, a **value** and a remove button. A row that is switched off stays in the builder, dimmed, but is not sent, not copied as `curl` and not kept in history. The chevron beside a name offers common names; a chevron beside a value, for headers that have suggestions, fills the field and **sends nothing**. **Repeated names are all sent**: two `Accept` rows go out as two headers, not collapsed to the last.'''),
@@ -193,7 +193,7 @@ blocks = [
     CALLOUT('tip', 'A Transport error is a question for Host Lookup',
             'When the message mentions the name or the certificate, do not retry. Switch to **Network**, type the host, and look at the answer there: does the name resolve, to what kind of address, and does **Check Certificate** show the same problem? That separates “the name is wrong”, “the server is down” and “the certificate is bad” in under a minute.'),
     H3('cURL in both directions', 'curl'),
-    P('''**Copy as cURL** in the ⋯ menu gives a command you can paste into a terminal, a ticket or a chat. **Paste cURL** (also in the ⋯ menu, or pasting straight into the address field) goes the other way: it loads the method, URL, headers and body into the builder, switches to Request and **sends nothing**. This is the bridge to everything else: the “Copy as cURL” item in a browser’s DevTools Network panel, the example in an API’s documentation, and the line a colleague posts in chat. Typing the letters `curl` by hand never triggers it; only a multi-character paste that parses as a command does.'''),
+    P('''**Copy as cURL** in the ⋯ menu gives a command you can paste into a terminal, a ticket or a chat. **Paste cURL** (also in the ⋯ menu, or pasting straight into the address field) goes the other way: it loads the method, URL, headers and body into the builder, switches to Requests and **sends nothing**. This is the bridge to everything else: the “Copy as cURL” item in a browser’s DevTools Network panel, the example in an API’s documentation, and the line a colleague posts in chat. Typing the letters `curl` by hand never triggers it; only a multi-character paste that parses as a command does.'''),
     TEXT('''
         curl -X 'POST' 'https://api.example.com/users' -H 'Content-Type: application/json' -H 'Accept: application/json' --data-raw '{"name":"Sam"}'
     '''),
@@ -306,14 +306,14 @@ Content-Type: {{contentType}}
         ['**DNS**', 'the name is turned into an address', 'the resolver, a slow or distant DNS server, a VPN that changed it. Compare with Host Lookup'],
         ['**Connect**', 'the TCP (or QUIC) connection is opened', 'distance and packet loss, a firewall that drops instead of refusing, a server out of connection slots'],
         ['**TLS**', 'the handshake: keys agreed, certificate checked', 'a distant server, a large certificate chain, OCSP being fetched by something on the path'],
-        ['**Requests**', 'your request is sent', 'a big upload body, a slow uplink'],
+        ['**Request**', 'your request is sent', 'a big upload body, a slow uplink'],
         ['**Waiting**', 'until the first byte of the answer', '**the server**: its code, its database, a cold start, a queue. The one to blame for most “slow API” reports'],
         ['**Download**', 'the body arrives', 'the size of the response, compression (`Accept-Encoding`), bandwidth'],
     ], 'The six phases of a request'),
     P('''A phase that **did not happen** (a reused connection has no TCP or TLS step; a name already known has no DNS step) is shown as `—`, never as `0`. A zero would claim the step was instant, and an instant step is a measurement; a missing step is the absence of one. The same distinction is why you should be suspicious of any timing chart that fills every phase in.
     The [Request waterfall lab](#devtools) in DevTools and `curl -w` in [HTTP and TLS](#http) draw the same picture; the difference here is that every hop of a redirect gets its own.'''),
     H3('The certificate chain', 'certs'),
-    P('''For HTTPS, the tab lists the certificates the server presented, leaf first, each row collapsible (the first starts open). Each row begins with the verdict, **in the system’s own words**: “This Mac trusts it”, or the reason it does not, verbatim. Then it says whether the certificate **covers** or **does not cover** the host you asked for, by matching the Subject Alternative Names with the wildcard rule of [RFC 6125](https://www.rfc-editor.org/rfc/rfc6125) (a `*` stands for **one label** only). That check is shown *alongside* the system’s verdict and never in place of it.'''),
+    P('''For HTTPS, the tab lists the certificates the server presented, leaf first, each row collapsible (the first starts open). Each row begins with the verdict, **in the system’s own words**: “This Mac trusts it”, or the reason it does not, verbatim. Then it says whether the certificate **covers** or **does not cover** the host you asked for, by matching the Subject Alternative Names with the wildcard rule of [RFC 9525](https://www.rfc-editor.org/rfc/rfc9525) (a `*` stands for **one label** only). That check is shown *alongside* the system’s verdict and never in place of it.'''),
     TABLE(['Field', 'What it tells you', 'Why you would look'], [
         ['Subject, Issuer', 'who the certificate is for, and who signed it', 'is this the CA you expected? Is the issuer a private CA?'],
         ['Valid (from – to), days left', 'the validity window; the row header shows the days left (orange under 30, red once expired)', 'expiry is among the commonest avoidable outages'],
@@ -451,7 +451,7 @@ Content-Type: {{contentType}}
         ['`tree [-L n] [path]`', 'the map below a directory, three levels deep unless `-L n` says otherwise (n from 1 to 8; `-Ln` also works). A directory cut off at the depth shows how many entries are in it, as `[7]`. At most 500 lines, then a hint to use a sub-directory or `-L`'],
         ['`find <text>`', 'known paths containing the text, up to 200'],
         ['`get [path]` (`cat`)', '**fetch one address and print the response**; links in it are added to the map. One at a time'],
-        ['`req [path]` (`request`)', '**load** an address into the Request builder and switch to Request, **without sending**'],
+        ['`req [path]` (`request`)', '**load** an address into the request builder and switch to Requests, **without sending**'],
         ['`refresh`', 'read the site’s declarations again'],
         ['`info` (`sources`)', 'what was read, and from where'],
         ['`clear` (`cls`), `help` (`?`)', 'clear the transcript; list every command. Both work before a site is open'],
@@ -464,7 +464,7 @@ Content-Type: {{contentType}}
        '**One site.** A sitemap or `Sitemap:` line that names another host or scheme is **reported, not requested**. A redirect off the site is **shown, not followed**, so a site cannot aim the app at an address of its choosing. Hosts are never merged: `www.example.com` is not `example.com`. One exception: when the address you typed redirects to its `www.` twin (or the reverse), both HTTPS on the same port, `open` maps that host and says so.',
        '**Bounded.** Four sitemaps at a time, **at most 40 sitemap files**, three levels deep, **25,000 paths per `open`**, and responses stop at the HTTP client’s size limit. **`.gz` sitemaps are not read**: the client fetches the file, sees the two bytes a gzip file starts with, and says “compressed (.gz) — not read”. A sitemap that is not a `<urlset>` or `<sitemapindex>` (an HTML error page, an RSS feed) is “200, but not a sitemap”, not an empty one.',
        '**Lossy where it says so.** Links come from `href` and `src` in HTML and from URL-shaped strings in JSON, not from scripts; `<base>` is ignored. A server with directory listings turned on shows up as ordinary links. `robots.txt` rules are prefixes, shown as the site wrote them; a pattern containing `*` or `$` names nothing and is left out of the map, and the `robots.txt` line says how many (“1 patterns left out”: the lab’s `/*.json$` is such a rule). A query on a path is dropped, so `Disallow: /search?` puts `/search` on the map.',
-       '**Two readings of one file.** The Console reads `robots.txt` as a **declaration**: every path in every group, as the owner wrote it. **Site Explorer → Crawl** reads the same file as **rules for one crawler**: only the group that names iTERMiNAL (or else `*`), the longest matching rule, `/robots.txt` itself always open. The first is for finding out what is published, the second is for deciding what to fetch, and they are different questions about one file. the Site Explorer console’s own `get` does not consult the rules: it fetches exactly what you type.',
+       '**Two readings of one file.** The Console reads `robots.txt` as a **declaration**: every path in every group, as the owner wrote it. **Site Explorer → Crawl** reads the same file as **rules for one crawler**: only the group that names iTERMiNAL (or else `*`), the longest matching rule, `/robots.txt` itself always open. The first is for finding out what is published, the second is for deciding what to fetch, and they are different questions about one file. The Site Explorer console’s own `get` does not consult the rules: it fetches exactly what you type.',
        'Settings → Web Studio → **Add links from pages I fetch to the map** (on by default) adds the links in any page you fetch, read from the response in hand and never fetched on their own. Off leaves only what is declared.'),
     CALLOUT('gotcha', 'Protocol limits are not this client’s limits',
             'The sitemap protocol itself allows **50,000 URLs and 50 MB (uncompressed) per file**, with an *index* file to tie many together, which is how a large site declares millions of pages. The client’s own ceilings (40 files, 25,000 paths per `open`) are smaller on purpose: they bound one map, not the site. '
@@ -562,14 +562,14 @@ Content-Type: {{contentType}}
     H2('Three jobs, start to finish', 'workflows'),
     P('''Each mode is a tool; a job uses several. These are the three that come up most. They use the order that costs least first: reading what is already known, then asking DNS, then connecting, and only then sending a request.'''),
     H3('1. The API is slow, and only for some people', 'wf-slow'),
-    OL('**Request.** Load the failing request from History (it loads, it does not send), send it, and read the status line’s time. Open **Connection** and find the longest phase.',
+    OL('**Requests.** Load the failing request from History (it loads, it does not send), send it, and read the status line’s time. Open **Connection** and find the longest phase.',
        'If **Waiting** dominates, it is the server. Note the `X-Request-Id` (or similar) response header, switch the environment (staging against production) and send the same request. Same slowness in both means the code; one means the data or the deployment. Hand the owner the request ID and the time.',
        'If **DNS** or **Connect** dominates, **Network** the host. Compare the addresses and their kinds with what you expect. People “only on the VPN” are very often getting a different answer because of split DNS.',
        'If **TLS** is long or the request fails, run **Check Certificate** on the same host. A certificate whose issuer is your company’s own CA, seen only from one network, means something in the path is terminating TLS.',
        '**Pin** the request and **Copy as cURL** into the ticket. The next person can send exactly what you sent.'),
     H3('2. A site review before launch', 'wf-launch'),
     OL('**Site Explorer → Console.** `open` the staging site. `ls -l` at the top: any `D` entry you did not expect (a path the site is asking crawlers to skip)? Any `S` without an `L` (declared and unlinked: an orphan)? Any `L` without an `S` (reachable and undeclared)?',
-       '**Request.** GET the home page and read the **Connection** tab: days left on the certificate, **covers** for the exact name, the HSTS, CSP and cookie notes. Run **Check Certificate** for both `www.` and the bare name; they are different names and have separate certificates more often than you would think.',
+       '**Requests.** GET the home page and read the **Connection** tab: days left on the certificate, **covers** for the exact name, the HSTS, CSP and cookie notes. Run **Check Certificate** for both `www.` and the bare name; they are different names and have separate certificates more often than you would think.',
        '**Extract.** Open the **Links** list and **Fetch** a handful that should be alive. Open **Scripts & styles**: every third party the page loads is a privacy and security decision somebody made, or did not make. Open **Images** and look for the one that weighs 4 MB.',
        'This client **cannot test the redirect from `http://` to `https://`**, because it refuses plain `http://` to anywhere but this Mac. Test that one with `curl -I http://…` from the shell.',
        '**Save** the requests you used into a `.http` collection in the site’s repository, with an environment file for staging and production. You have just written down how to check the site, and it will be there for the next launch.'),
@@ -1030,7 +1030,7 @@ Content-Type: {{contentType}}
     EX('hc-ex-incident', 'Slow only on the VPN', 'think',
        '''Users on the office VPN say `api.example.com` is slow. People at home are fine. Using the three modes, in what order do you look, what would each result tell you, and what do you hand to the team that owns the service? Write your plan before you reveal the answer.''',
        '''
-       1. Request, on and off the VPN if you can: send the same request and open Connection. If the longest phase is Waiting, the server is slow and the VPN is a coincidence (compare environments, take the request ID to the service owner). If it is DNS or Connect, the problem is in the path to the server, and the VPN is the difference.
+       1. Requests, on and off the VPN if you can: send the same request and open Connection. If the longest phase is Waiting, the server is slow and the VPN is a coincidence (compare environments, take the request ID to the service owner). If it is DNS or Connect, the problem is in the path to the server, and the VPN is the difference.
        2. Use Host Lookup for the name on and off the VPN. Compare the addresses, their kinds and, with a provider chosen, their network owners. A split-DNS setup that sends VPN users to a different address (a private one, or a far-away region) shows here at once.
        3. Check Certificate on the name from the VPN. A certificate issued by your company's own CA, or a different chain from the one at home, means something on the VPN path is terminating and re-encrypting TLS, which can add a lot of time.
        4. Hand over: the Copy as cURL line, the Connection phases from both networks, the two Host Lookup answers (addresses and kinds), the time and the request ID. Say which phase was longest. The owner can now check one layer instead of guessing at six.
@@ -1077,7 +1077,7 @@ Content-Type: {{contentType}}
             'RFC 9309 compares the length of the matching patterns, not their order. On equal length, Allow wins. A first-match parser gets this wrong, which is why the exercise asks you to write the test cases first.'),
           Q('A certificate for `*.example.com` is presented for `a.b.example.com`. Does it cover that name?',
             [('Yes, a wildcard covers any depth', False), ('No: the `*` stands for exactly one label', True), ('Only if the SAN also lists `example.com`', False), ('Only on port 443', False)],
-            'RFC 6125 lets a wildcard replace a single label, so `*.example.com` covers `www.example.com` but neither `example.com` nor `a.b.example.com`. The Connection tab’s “covers / does not cover” line applies exactly that rule.'),
+            'RFC 9525 (which replaced RFC 6125) lets a wildcard replace a single label, so `*.example.com` covers `www.example.com` but neither `example.com` nor `a.b.example.com`. The Connection tab’s “covers / does not cover” line applies exactly that rule.'),
           Q('On the Connection tab the **Waiting** phase is 1.9 s and DNS, Connect and TLS are each under 40 ms. Where do you look first?',
             [('At the DNS records', False), ('At the certificate', False), ('At the server: its code, database or queue', True), ('At the response size', False)],
             'Waiting is the time from the end of your request to the first byte of the answer. With the network phases short, the time is going inside the server (or a service behind it).'),
@@ -1086,7 +1086,7 @@ Content-Type: {{contentType}}
             'IPinfo gets the address over HTTPS with your token; Team Cymru gets it in a DNS question that your resolver relays. The MMDB and RIR files are read on your Mac. The name you typed is never sent to a provider, and a private address is never sent anywhere.'),
           Q('Check Certificate shows an **expired** certificate. What can the client do with that?',
             [('Continue and send a request, after a warning', False), ('Show the certificate and stop: it looks and never accepts', True), ('Add it to the trusted list', False), ('Nothing: it refuses to show it', False)],
-            'Diagnosis needs to see a broken certificate; security forbids using it. the Host Lookup handshake ends at the refusal. Requests mode has no override at all.')),
+            'Diagnosis needs to see a broken certificate; security forbids using it. The Host Lookup handshake ends at the refusal. Requests mode has no override at all.')),
     PROJECT('hc-pr-audit', 'audit: review a site you run, in an afternoon', 'intermediate', 90,
             ['http', 'tls', 'robots.txt', 'security headers', 'reporting'],
             P('''You will review a small site **you own**, end to end, with all three modes, and write a one-page report a colleague could act on. To keep it safe and repeatable, the site is a folder on your own Mac, served on `localhost` (plain `http://` is allowed there because it never leaves the machine). Because the client reads a bare address as https, every address in this project is typed with its `http://`.'''),
@@ -1096,8 +1096,8 @@ Content-Type: {{contentType}}
             P('''Make a folder with a small `index.html` that links to `about.html`, an `about.html`, a `private/notes.html`, an `orphan.html` that nothing links to, a `robots.txt` that disallows `/private/` and names `Sitemap: http://localhost:8000/sitemap.xml`, and that `sitemap.xml`, which lists `http://localhost:8000/`, `/about.html` and `/orphan.html` (written in full, with the host) but not the `private` page. Serve it with `python3 -m http.server 8000` from that folder, as in [HTTP and TLS](#http).'''),
             H3('3. Site Explorer'),
             P('''In the client, switch to Site Explorer → Console and `open http://localhost:8000`. Use `ls -l`, `tree` and `find`. Predict before you press [[Return]]: which flags will `private/`, `about.html` and `orphan.html` have? (`orphan.html` is declared and not linked, so `S---`; `about.html` is both, `S--L`; `private/` is `--D-`.) Fix the surprises. Note that the `D` line names `private/` in public.'''),
-            H3('4. Request and Connection'),
-            P('''Switch to Request, `GET http://localhost:8000/`, and read the Connection tab. There is no certificate (it is plain http), but the **security header notes** apply: write down each one. Expect no ⚠ at all: a missing CSP, framing header and `nosniff` are plain notes, and HSTS is only asked of https. Then stop the server and replace it with this one, which adds headers, and send again:
+            H3('4. Requests and Connection'),
+            P('''Switch to Requests, `GET http://localhost:8000/`, and read the Connection tab. There is no certificate (it is plain http), but the **security header notes** apply: write down each one. Expect no ⚠ at all: a missing CSP, framing header and `nosniff` are plain notes, and HSTS is only asked of https. Then stop the server and replace it with this one, which adds headers, and send again:
             `from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer`, then a handler class whose `end_headers` first calls `self.send_header` for `X-Content-Type-Options: nosniff`, `Content-Security-Policy: default-src 'self'; frame-ancestors 'none'`, `Referrer-Policy: no-referrer` and a `Set-Cookie: visit=1; Path=/; HttpOnly; SameSite=Lax`, and then calls `super().end_headers()`; finally `ThreadingHTTPServer(("127.0.0.1", 8000), YourHandler).serve_forever()`.
             Which notes disappeared, and which are new? The cookie appears with its flags and “for the session”, and is **not** called “not Secure”. Why not? (The client only raises that ⚠ for an https response, since over plain http the flag could not be honoured. Open the lab’s “A local dev server (plain http)” case and flip “fetched over” to https to see the same headers warn.) On a real site, that is the first ⚠ you must clear.'''),
             H3('5. Collect, then save'),
@@ -1122,8 +1122,8 @@ Content-Type: {{contentType}}
     CALLOUT("try", "Be a polite client", "Send a handful of requests, not a loop. Follow a site's `robots.txt` and rate limits, and use public examples (`example.com`, `iana.org`) or services you run."),
 
     H2('Glossary and next steps', 'next'),
-    P('''Next: [Defending Your Mac and Servers](#defend) turns what you have been looking at from the outside into a checklist for the inside: audit your Mac, harden a server and read the logs that these requests leave behind. The headers and certificates you read here are the ones you will configure there.
-    To go deeper into each part: [HTTP and TLS](#http) and [Web APIs](#apis) for the protocol and the API craft behind Request; [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls) for everything the Connection tab shows; [DNS](#dns) and [OSINT and Passive Reconnaissance](#hack-osint) for Host Lookup; and [Server Basics](#servers) for the other side of every request.'''),
+    P('''Next: [TypeScript](#typescript) lets you write down what a response must look like, so that the editor finds the mistake before the user does. Later, [Defending Your Mac and Servers](#defend) turns what you have been looking at from the outside into a checklist for the inside: audit your Mac, harden a server and read the logs that these requests leave behind. The headers and certificates you read here are the ones you will configure there.
+    To go deeper into each part: [HTTP and TLS](#http) and [Web APIs](#apis) for the protocol and the API craft behind Requests; [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls) for everything the Connection tab shows; [DNS](#dns) and [OSINT and Passive Reconnaissance](#hack-osint) for Host Lookup; and [Server Basics](#servers) for the other side of every request.'''),
 ]
 
 terms = [

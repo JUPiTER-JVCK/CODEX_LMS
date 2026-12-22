@@ -1,7 +1,6 @@
 from lib import *
 
 blocks = [
-    P('See [TypeScript](#typescript) for API types, [React](#react) for controlled views and [AI APIs](#ai-apis) for model event streams.'),
     P('''An **API** (application programming interface) is a promise: send a request shaped like *this* and you get a response shaped
     like *that*. The weather on your phone, the status page of your router and the price feed of a trading app are all programs talking
     to other programs through web APIs. In this chapter you will call APIs from curl, JavaScript and Python, read every part of a
@@ -45,18 +44,19 @@ blocks = [
                            they call you when something happens; check the signature first
     '''),
     P('''This chapter concentrates on REST, because it is the most common and because the other styles reuse the same ideas: URLs,
-    methods, status codes, headers, authentication and JSON.'''),
+    methods, status codes, headers, authentication and JSON. The last row has a chapter of its own later on: a language model sends its answer word by
+    word as server-sent events, and in [AI APIs](#ai-apis) you put such a stream back together.'''),
 
     H2('Resources, methods and status codes', 'rest'),
     P('''REST models a service as **resources** (nouns) that live at URLs, and uses the HTTP **method** as the verb. A collection and
     the items in it get two URL shapes, and five methods cover almost everything:'''),
     ASCII('''
-      ⟪w:collection⟫  /api/devices          GET    list (filter with ?type=server&online=true)
-                                         POST   create one ──▶ ⟪g:201 Created⟫ + Location: /api/devices/7
-      ⟪w:item⟫        /api/devices/7        GET    read it   ──▶ ⟪g:200⟫, or ⟪y:404⟫ if there is no 7
-                                         PUT    replace the whole thing
-                                         PATCH  change some fields
-                                         DELETE remove it  ──▶ ⟪g:204 No Content⟫
+      ⟪w:collection⟫  /api/devices          GET     list (filter with ?type=server&online=true)
+                                        POST    create one ──▶ ⟪g:201 Created⟫ + Location: /api/devices/7
+      ⟪w:item⟫        /api/devices/7        GET     read it   ──▶ ⟪g:200⟫, or ⟪y:404⟫ if there is no 7
+                                        PUT     replace the whole thing
+                                        PATCH   change some fields
+                                        DELETE  remove it ──▶ ⟪g:204 No Content⟫
       ⟪d:not a resource:⟫ /api/deleteDevice?id=7, /api/getDevices  (verbs in URLs fight HTTP)
     '''),
     P('''The **status code** is the first thing a client should read, because it says what kind of answer the body is. The first digit
@@ -239,7 +239,7 @@ blocks = [
 
     H2('Authentication and authorization', 'auth'),
     P('''**Authentication** answers "who are you?"; **authorization** answers "are you allowed to do this?". A `401` is a failed
-    authentication and a `403` a failed authorization. APIs use three main schemes:'''),
+    authentication and a `403` a failed authorization. APIs use four main schemes:'''),
     TABLE(['Scheme', 'What travels with each request', 'Good for', 'Watch out'], [
         ['API key', '`X-API-Key: sk_live_…` or `Authorization: Bearer …`', 'server-to-server scripts and your own tools', 'long-lived: a leaked key works until someone revokes it'],
         ['Bearer token (often a JWT)', '`Authorization: Bearer eyJhbGci…`', 'logged-in users and short-lived access', 'anyone who holds the token is you until it expires'],
@@ -253,13 +253,13 @@ blocks = [
     ANAT('A JSON Web Token', [
         ('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9', 'header, base64url: {"alg":"HS256","typ":"JWT"}, which algorithm signed it'),
         ('.', 'separator'),
-        ('eyJzdWIiOiJsZWFybmVyIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzk1MDAwMDAwfQ', 'payload: the claims, readable by anyone'),
+        ('eyJzdWIiOiJsZWFybmVyIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxODkzNDU2MDAwfQ', 'payload: the claims, readable by anyone'),
         ('.', 'separator'),
         ('3sV…', 'signature over header.payload with the server\'s key: the only part that proves anything'),
     ]),
     JSRUN('''
     const b64urlDecode = (s) => atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '='));
-    const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJsZWFybmVyIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxNzk1MDAwMDAwfQ.c2lnbmF0dXJlLW5vdC1jaGVja2Vk';
+    const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJsZWFybmVyIiwicm9sZSI6ImFkbWluIiwiZXhwIjoxODkzNDU2MDAwfQ.c2lnbmF0dXJlLW5vdC1jaGVja2Vk';
     const [header, payload, signature] = token.split('.');
     console.log(JSON.parse(b64urlDecode(header)));
     const claims = JSON.parse(b64urlDecode(payload));
@@ -267,8 +267,8 @@ blocks = [
     console.log('expires', new Date(claims.exp * 1000).toISOString());
     console.log('signature bytes:', b64urlDecode(signature).length, '(meaningless until a server verifies them)');
     '''),
-    P('''Anyone could have written that token: decoding it proves nothing. The encryption chapter shows how the signature is made with
-    an HMAC or a key pair, and the exercise there has you verify one.'''),
+    P('''Anyone could have written that token: decoding it proves nothing. [Hashing and MACs](#crypto-hashing) builds such a signature by hand with a shared key,
+    and in [Digital Identity](#sec-identity) you write the check a server has to make.'''),
     WIDGET('jwt'),
     ASCII('''
       ⟪w:OAuth 2.0 authorization code flow with PKCE⟫ ("Sign in with GitHub")
@@ -567,7 +567,7 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now read any API response by its status class, headers and body; call an API from curl, JavaScript and Python without ignoring failures; explain API keys, bearer tokens, JWTs and OAuth with PKCE and keep secrets out of code and history; page, retry and rate-limit safely; and design a predictable REST API with one error format and an OpenAPI description, and verify signed webhooks."),
-    P("Next: [Server Basics](#servers) turns to the other side of the conversation: what makes a process a server, how to keep one running with launchd or systemd, how to read its logs and how nginx routes a request to it. For tokens as an alternative to cookies, see [Cookies, Tracking and Privacy](#cookies); the [LAN dashboard capstone](#web-capstone) later builds a REST API of the kind you designed here and puts a front end on it."),
+    P("Next: [Web Studio](#httpclient) shows every part of a request and its answer on one screen. After it come [TypeScript](#typescript), which can describe an API’s answers as types, and [React](#react), which draws them, and then [Server Basics](#servers) turns to the other side of the conversation: what makes a process a server, how to keep one running with launchd or systemd, how to read its logs and how nginx routes a request to it. For tokens as an alternative to cookies, see [Cookies, Tracking and Privacy](#cookies); the [LAN dashboard capstone](#web-capstone) later builds a REST API of the kind you designed here and puts a front end on it."),
 ]
 
 terms = [

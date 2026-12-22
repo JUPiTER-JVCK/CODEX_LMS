@@ -216,7 +216,9 @@ blocks = [
        assert mismatches('a,b\n"x,y",z\n"two\nlines",x\nbad\n') == [4]
        assert mismatches("x,y\n1,2,3\n4,\n5") == [2,4]
        assert mismatches("") == []
-       '''),
+       ''',
+       hints=['Let `csv.reader` find the records. A count of lines would trip over the quoted newline.', '`next(rows, [])` reads the header and gives an empty list if there is none. `enumerate(rows, 2)` starts counting at two.'],
+       why='A record is what the grammar says it is, not what the editor shows as a line. Reporting the record numbers instead of repairing the rows leaves the decision with the person who knows the source.'),
     EX('csv-ex-classify', 'Classify a passenger count', 'py',
        'Return "missing" for an empty field or NA, "ok" for one or more ASCII digits, and "reject" otherwise. Do not silently trim spaces or accept a sign.',
        '''
@@ -226,7 +228,9 @@ blocks = [
            return "ok" if field.isascii() and field.isdigit() else "reject"
        ''',
        starter='def classify(field):\n    return "ok"',
-       check='assert all(classify(x) == "ok" for x in ("0","007"))\nassert all(classify(x) == "missing" for x in ("","NA"))\nassert all(classify(x) == "reject" for x in (" 1","-2","closed","٣"))'),
+       check='assert all(classify(x) == "ok" for x in ("0","007"))\nassert all(classify(x) == "missing" for x in ("","NA"))\nassert all(classify(x) == "reject" for x in (" 1","-2","closed","٣"))',
+       hints=['`isdigit()` is also true for digits of other scripts such as ٣. `isascii()` excludes them.', 'For an empty string `isdigit()` is false, so deal with the missing values first.'],
+       why='Three answers instead of two: a missing value is not a wrong one. `int()` would have accepted `" 7 "`, `"+7"` and `"1_000"` without a word.'),
     EX('csv-ex-total', 'Group counts without losing missing values', 'py',
        'Parse the text with DictReader. Return sum by site for non-missing counts, skipping "", NA and null.',
        '''
@@ -243,7 +247,9 @@ blocks = [
        print(totals('site,count\\n"Hall, East",3\\n"Hall, East",2\\nWest,NA\\n'))
        ''',
        starter='def totals(text):\n    return {}',
-       check='assert totals(\'site,count\\n"Hall, East",3\\n"Hall, East",2\\nWest,NA\\nNorth,0\\n\') == {"Hall, East":5, "North":0}'),
+       check='assert totals(\'site,count\\n"Hall, East",3\\n"Hall, East",2\\nWest,NA\\nNorth,0\\n\') == {"Hall, East":5, "North":0}',
+       hints=['`csv.DictReader(io.StringIO(text, newline=""))` gives one dictionary per record.', 'Test for the missing spellings before `int()`. `sums.get(site, 0)` starts at zero.'],
+       why='West does not appear in the result at all. That is right for “sum of the known counts”, and it is misleading in a report about all sites. Decide which of the two you are writing.'),
     CHECK('csv-check', 'Check your understanding',
           Q('Can a quoted field have a newline?', [('Yes', True), ('Only in TSV', False)], 'The record boundary is outside the quoted field.'),
           Q('How is a quote represented inside a quoted field?', [('A doubled quote', True), ('A tab', False)], 'RFC 4180 uses two quotes for one literal quote.'),

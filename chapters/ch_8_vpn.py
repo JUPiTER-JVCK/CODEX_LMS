@@ -18,7 +18,7 @@ peer: Vv2rT9kQe4yHb0sZxJd1LmN6cUa8PfWoG3iEtXq7RhA=
 '''
 
 blocks = [
-    P('''In the SSH chapter you built one encrypted connection from your Mac to one machine. A **VPN** (virtual private network) does the same
+    P('''In [the SSH chapter](#ssh) you built one encrypted connection from your Mac to one machine. A **VPN** (virtual private network) does the same
     job for the whole network path: it creates a virtual network interface on your Mac, and everything routed into that interface is
     encrypted, wrapped in new packets and sent to another machine, which unwraps it and puts it on its own network. To the programs on your Mac,
     the far network looks as if it were plugged in next door.'''),
@@ -45,7 +45,7 @@ blocks = [
     ], 'What a VPN does and does not do'),
 
     H2('Tunnelling: a packet inside a packet', 'tunnel'),
-    P('''Every VPN is built on **encapsulation**, which you met in the networks chapter: each layer wraps the data from the layer above. A tunnel does
+    P('''Every VPN is built on **encapsulation**, which you met in [the networks chapter](#networks): each layer wraps the data from the layer above. A tunnel does
     the same thing with a whole IP packet. The packet your Mac wants to send (the **inner** packet, addressed to something on the far network) is
     encrypted and becomes the payload of a new packet (the **outer** packet) addressed to the VPN server, which unwraps it and forwards the inner packet.'''),
     ASCII('''
@@ -107,7 +107,7 @@ blocks = [
     is the better fix when UDP and other protocols also cross the tunnel.'''),
     CALLOUT('tip', 'If a VPN is slow to connect to some sites but not others',
             'Try `ping -D -s` with decreasing sizes through the tunnel. If 1392 fails and 1300 works, you have found an MTU problem. Home connections over PPPoE have a '
-            'link MTU of 1492, which is why a WireGuard tunnel there should be 1432 or less, and the default of 1420 is already safe.'),
+            'link MTU of 1492. WireGuard adds 60 bytes over IPv4, so the tunnel can be at most 1432 there and the usual 1420 is safe. It adds 80 bytes over IPv6: when the endpoint is an IPv6 address behind PPPoE, set `MTU = 1412`.'),
 
     H2('WireGuard', 'wireguard'),
     P('''**WireGuard** is the newest of the common VPN protocols and the easiest to understand, because it has almost nothing to configure. Each device has a
@@ -324,7 +324,7 @@ blocks = [
     P('''The same logic, which the [Cisco IOS Cheat Sheet](#cisco) lists in its VPN prompts, is mirrored on the other router with the two networks reversed. Use `show crypto isakmp sa` to see whether
     phase 1 is up (state `QM_IDLE`), `show crypto ipsec sa` to see packets being encrypted and decrypted, and note that **the tunnel is only built when interesting traffic first matches the ACL**.
     New designs should prefer IKEv2 with a virtual tunnel interface, which is simpler and routes normally.'''),
-    P('''macOS and iOS include IKEv2 and L2TP/IPsec clients, set up in System Settings, VPN, or pushed by a management profile. From Terminal, `scutil --nc` lists and controls them:'''),
+    P('''macOS and iOS include IKEv2 and L2TP/IPsec clients, set up in System Settings, VPN, or pushed by a management profile. Since macOS 26 and iOS 26 the IKEv2 client [no longer accepts](https://support.apple.com/en-us/124963) DES, 3DES, SHA-1 or Diffie-Hellman groups below 14, so a tunnel to an old gateway can stop working after an update; the remedy is to change the proposals on the gateway. From Terminal, `scutil --nc` lists and controls them:'''),
     CMD('scutil --nc', 'net-vpn', 'mac', 'List, start, stop and inspect the VPN services configured in macOS (IKEv2, L2TP/IPsec and VPN apps that use the system framework).',
         'scutil --nc list | status SERVICE | start SERVICE | stop SERVICE | show SERVICE',
         ['`scutil --nc` is the command line for the same VPN list you see in System Settings. `SERVICE` is the name you gave the VPN or its identifier; quote it if it has spaces.',
@@ -695,7 +695,7 @@ blocks = [
     PROJECT('vpn-pr-road-warrior', 'Road warrior: a WireGuard tunnel to your lab', 'intermediate', 60,
             ['wg', 'wg-quick', 'tcpdump', 'routing', 'threat modelling'],
             P('''Build a working tunnel from your Mac to a Raspberry Pi or other Linux machine on your own network, verify it with measurements and write down what it protects. Use the lab machine
-            from the SSH chapter (`{{remote}}`). You need to forward one UDP port on your router to it, and a way to reach your home address from outside (a public IPv4 address and a dynamic DNS name).'''),
+            from [the SSH chapter](#ssh) (`{{remote}}`). You need to forward one UDP port on your router to it, and a way to reach your home address from outside (a public IPv4 address and a dynamic DNS name).'''),
             H3('1. Server'),
             P('''On the Pi, install WireGuard (`sudo apt install wireguard`), generate a key pair with `umask 077`, and write `/etc/wireguard/wg0.conf` with `Address = 10.8.0.1/24`, a `ListenPort`, and
             `PostUp`/`PostDown` lines for IP forwarding and NAT. Start it with `sudo systemctl enable --now wg-quick@wg0`. Forward UDP 51820 on the router to the Pi.'''),
@@ -743,8 +743,8 @@ blocks = [
     P("Start a transfer through a WireGuard tunnel on its default port and the capture shows only UDP packets of the same sizes: the content is opaque to anyone on the network."),
 
     H2('Glossary and next steps', 'next'),
-    P('''Next: [Troubleshooting a Network](#troubleshoot) gives you a method for finding which layer is broken, including MTU and DNS faults, and the [Wireshark chapter](#wireshark) lets you see tunnels from the outside. To go further into scanning
-    what your tunnel exposes, see the [Nmap chapter](#nmap) in the Projects part.'''),
+    P('''Next: [Switching and Routing](#routing) shows how packets find their way through the networks your tunnel crosses. Then [Troubleshooting a Network](#troubleshoot) gives you a method for finding which layer is broken, including MTU and DNS faults, and the [Wireshark chapter](#wireshark) lets you see tunnels from the outside. To go further into scanning
+    what your tunnel exposes, see the [Nmap chapter](#nmap).'''),
 ]
 
 terms = [

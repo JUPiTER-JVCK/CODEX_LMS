@@ -195,7 +195,9 @@ def main():
             except Exception as e:
                 bad += 1
                 print('FAIL', cid, name, '-', str(e).splitlines()[0][:160])
-        errs = [e for e in errs if 'favicon' not in e]
+        # The dialog example of the HTML chapter has a button with autofocus, for the moment the dialog opens. While the page loads,
+        # Chromium reports that a sandboxed frame may not take the focus, which is what we want.
+        errs = [e for e in errs if 'favicon' not in e and not e.startswith('Blocked autofocusing on a <button>')]
         print('page errors:', errs)
         b.close()
     print('problems:', bad + len(errs))

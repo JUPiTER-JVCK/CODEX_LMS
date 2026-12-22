@@ -209,7 +209,9 @@ blocks = [
            return sorted(key for key in shared if before[key] != after[key])
        ''',
        starter='def rebound(before, after):\n    return []',
-       check='assert rebound({1:"b",0:"a",3:"d"}, {0:"x",1:"a",2:"b"}) == [0,1]\nassert rebound({"a":"a"},{"c":"c","a":"a"}) == []'),
+       check='assert rebound({1:"b",0:"a",3:"d"}, {0:"x",1:"a",2:"b"}) == [0,1]\nassert rebound({"a":"a"},{"c":"c","a":"a"}) == []',
+       hints=['`before.keys() & after.keys()` contains the addresses that exist on both sides.', 'Compare the two names for each of them and sort the result.'],
+       why='Such a change looks harmless in a plan and is the dangerous one: the address stays, but something else now stands behind it. Additions and removals are at least noticed.'),
     EX('terraform-ex-dag', 'Find the parallel batches', 'py',
        'Plan a dependency graph. Return the ready objects in sorted batches. Reject missing dependencies and cycles instead of looping.',
        '''
@@ -240,7 +242,9 @@ blocks = [
            except ValueError:
                continue
            raise AssertionError("invalid graph was accepted")
-       '''),
+       ''',
+       hints=['Keep a set of open dependencies for each object. An empty set means ready.', 'After each batch remove its names from all other sets.', 'If something is left and nothing is ready, there is a cycle.'],
+       why='Everything in one batch can be created at the same time, which is how a plan with a hundred objects finishes in minutes. The two checks turn an endless loop into an error message that names the reason.'),
     EX('terraform-ex-plan', 'Classify a proposed object change', 'py',
        'Return + for creation, - for deletion, -/+ for a changed immutable field, ~ for another change and = for the same value.',
        '''
@@ -264,7 +268,9 @@ blocks = [
        assert change({"name":"a"}, {"name":"b"}, {"name"}) == "-/+"
        assert change({"name":"a"}, {"name":"b"}, set()) == "~"
        assert change({}, {}, set()) == "="
-       '''),
+       ''',
+       hints=['Deal with the simple cases first: equal, new, gone.', 'For the rest check whether one of the immutable fields has changed.'],
+       why='The sign `-/+` is the one to look for in every plan. It means that the object is destroyed and built anew, and with a database that is the difference between a change and a loss.'),
     CHECK('terraform-check', 'Check your understanding',
           Q('What supplies an implicit dependency?', [('A resource reference', True), ('Adjacent lines', False)], 'The tool derives graph edges from expressions.'),
           Q('What does -/+ warn about?', [('Format changes', False), ('A destroy and replacement', True)], 'The old instance goes away first.'),
@@ -281,7 +287,7 @@ blocks = [
         examples=[('sh', 'Validate and read a local plan', 'terraform init\nterraform fmt -check\nterraform validate\nterraform plan')]),
     P('[Terraform dependency arguments](https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on) describes when an explicit dependency is appropriate.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Review [Servers and Cloud](#cloud/iac) for the underlying permissions and network boundaries. Apply [GitHub workflow rules](#github/actions) to review and delivery.'),
+    P('Next: [Distributed Systems](#distributed) asks what happens when the machines you just described have to agree. Review [Servers and Cloud](#cloud/iac) for the underlying permissions and network boundaries. Apply [GitHub workflow rules](#github/actions) to review and delivery.'),
 ]
 
 CHAPTER = chapter('terraform', 'Terraform and OpenTofu: Infrastructure as Code',

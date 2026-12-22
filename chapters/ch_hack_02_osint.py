@@ -41,7 +41,7 @@ blocks = [
 
     WIDGET('hkosint'),
     H2('Registration data: WHOIS, RDAP and routing', 'whois'),
-    P('''Every domain and every block of Internet addresses has a registered holder. The old **WHOIS** protocol (TCP port 43, a plain-text question and a plain-text answer) is being replaced by **RDAP**, which returns the same facts as JSON over HTTPS.
+    P('''Every domain and every block of Internet addresses has a registered holder. The old **WHOIS** protocol (TCP port 43, a plain-text question and a plain-text answer) has given way to **RDAP**, which returns the same facts as JSON over HTTPS. Since January 2025 the registries of generic domains such as `.com` need not answer WHOIS at all, while many country domains still do.
     Since the GDPR many registrars hide personal names behind a privacy service, but the facts that remain are still useful: the **registrar**, the **name servers** (which reveal the DNS or hosting provider), the dates (a domain created last week and used in an email is suspicious)
     and, for addresses, the **network name and owner** and the **autonomous system (ASN)** that announces them.'''),
     TERM('''
@@ -312,7 +312,7 @@ for h in hostnames(CT):
        print(f"{to_decimal(LAT):.4f}, {to_decimal(LON):.4f}")
        ''',
        hints=['A regular expression with four groups pulls out the parts: degrees, minutes, seconds and the hemisphere letter.', '`hemi in "SW"` is true for south and west, which are negative.'],
-       why='''Four decimal places is about 11 metres. A single holiday photo is harmless; a photo of your desk, your front door or your child\\'s school, shared as an original file, can be turned into an address by the person who receives it. Strip metadata before you share, or turn location tagging off for the camera.''',
+       why='''Four decimal places is about 11 metres. A single holiday photo is harmless; a photo of your desk, your front door or your child’s school, shared as an original file, can be turned into an address by the person who receives it. Strip metadata before you share, or turn location tagging off for the camera.''',
        starter='''
        import re
 

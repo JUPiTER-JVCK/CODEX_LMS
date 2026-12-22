@@ -263,7 +263,9 @@ blocks = [
        for (const input of [false, "false"]) if (flag(input) !== false) throw Error("false flag");
        for (const input of [true, "true"]) if (flag(input) !== true) throw Error("true flag");
        for (const input of [1, null, "False", undefined]) if (flag(input) !== undefined) throw Error("unknown");
-       '''),
+       ''',
+       hints=['`"false"` is a non-empty string and therefore truthy. Compare with `===`.', 'There are three answers: true, false and “I do not know”.'],
+       why='`Boolean("false")` is `true`, and more than one feature has been switched on by it. An unknown value stays visible as `undefined`, so the caller can decide on a default instead of getting one by accident.'),
     EX('typescript-ex-port', 'Parse a decimal service port', 'js',
        'Return the numeric port for a string of ASCII digits representing 1 through 65535 inclusive. Return null on invalid input. Reject other input types, signs and spaces.',
        '''
@@ -279,7 +281,9 @@ blocks = [
        for (const v of ["", " 80", "+1", "1e3", "0", "65536", 443]) {
          if (port(v) !== null) throw Error("expected null");
        }
-       '''),
+       ''',
+       hints=['Check the type first, then the shape with `/^[0-9]+$/`, and only then convert.', 'Do not forget the limits: 0 and 65536 consist of digits as well.'],
+       why='`Number("")` is 0, `Number(" 80 ")` is 80 and `Number("0x50")` is 80 too. The check of the shape comes before the conversion because the conversion is far too friendly.'),
     EX('typescript-ex-guard', 'Guard an API record', 'js',
        'Return true only for a non-array object with a non-empty string id and a boolean online field.',
        '''
@@ -294,7 +298,9 @@ blocks = [
        if (!isDevice({ id: "sw-1", online: false })) throw Error("valid device");
        for (const value of [null, [], {}, { id: "", online: true }, { id: "sw-1", online: "no" }])
          if (isDevice(value)) throw Error("invalid device accepted");
-       '''),
+       ''',
+       hints=['`typeof null` is `"object"`. Exclude it first.', 'An array is an object too. `Array.isArray` recognises it.'],
+       why='A type in TypeScript disappears when the program is compiled. What arrives over the network is checked only by code that runs. After this guard the compiler and reality agree.'),
     CHECK('typescript-check', 'Check your understanding',
           Q('Can a type annotation establish the fields of an API response?', [('Yes', False), ('The value needs validation', True)], 'The annotation is erased from the JavaScript.'),
           Q('What can unknown protect?', [('Accidental field access before a check', True), ('A failed network request', False)], 'The checker requires narrowing the value.'),
@@ -308,9 +314,9 @@ blocks = [
     H2('See it for real: check and run', 'real'),
     P('Save `adapter.ts` and `tsconfig.json` together in an empty local directory. Install the checker and runner with `npm install --save-dev typescript tsx`. Run the commands below from that directory. A clean check is silent. The runner prints `r1 false`.'),
     SH('npx tsc --noEmit\nnpx tsx adapter.ts'),
-    P('Node 22.18 and later enable type stripping by default for erasable syntax. The runtime does not type-check the program. Read the [Node TypeScript notes](https://nodejs.org/docs/latest-v22.x/api/typescript.html) and the [TypeScript narrowing handbook](https://www.typescriptlang.org/docs/handbook/2/narrowing.html).'),
+    P('Node 22.18 and later enable type stripping by default for erasable syntax. The runtime does not type-check the program. Since version 7 the checker `tsc` is a native program that gets through large projects many times faster. The language and these commands have stayed the same. Read the [Node TypeScript notes](https://nodejs.org/api/typescript.html) and the [TypeScript narrowing handbook](https://www.typescriptlang.org/docs/handbook/2/narrowing.html).'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Add typed component props in [React and JSX](#react).'),
+    P('Next: [React and JSX](#react), where every component has typed props.'),
 ]
 
 CHAPTER = chapter('typescript', 'TypeScript: Types, Narrowing & Contracts',

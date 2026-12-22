@@ -32,7 +32,7 @@ blocks = [
           2: 'Index 0 is the first item: the text {first}.', 3: 'Index 2 is the **last** of three items, because 0, 1, 2. The index of the last item is always the length minus one.',
           4: 'Show the first stop.', 5: 'How many items? Python `len(route)`; JavaScript `route.length`.'}),
     CALLOUT('gotcha', 'Counting from zero, and off the end', '''A list of 3 items has indexes 0, 1 and 2. Asking for index 3 is an error in Python (**IndexError**) and quietly gives `undefined` in JavaScript, which is worse because the problem shows up later.
-    This "one too far" mistake is the most common bug in the whole subject, which is why [chapter 8](#code-debug) has a name for it (the off-by-one error). Python also lets you count **from the end**: `route[-1]` is the last item.'''),
+    This "one too far" mistake is the most common bug in the whole subject, which is why [Errors and Debugging](#code-debug) has a name for it (the off-by-one error). Python also lets you count **from the end**: `route[-1]` is the last item.'''),
 
     H2('Changing a list', 'change'),
     P('''Unlike the numbers and text you have seen so far, a list can be **changed in place**. You can add to the end, take from the end, or replace one item. The Memory panel flashes when the list changes.'''),
@@ -68,7 +68,7 @@ blocks = [
 
     H2('Doing something with every item', 'each'),
     P('''To visit each item in turn, use a loop that goes through the list directly: Python's `for item in list` and JavaScript's `for (const item of list)`. You do not need an index at all. The box `w`
-    receives each item in order, and this is the accumulator from the loops chapter, now fed from a list.'''),
+    receives each item in order, and this is the accumulator from [the chapter on loops](#code-loops), now fed from a list.'''),
     STEP('Add up every weight',
          '''
          weights = [4, 9, 2]

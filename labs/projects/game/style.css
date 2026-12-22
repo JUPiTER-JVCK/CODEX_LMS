@@ -1,0 +1,11 @@
+body { margin: 0; background: #0b1020; color: #dfe8ff; font: 15px/1.4 ui-monospace, Menlo, monospace; }
+main { max-width: 800px; margin: auto; padding: 8px; }
+#score { margin: 0 0 6px; white-space: pre-wrap; }
+.stage { position: relative; }
+canvas { display: block; width: 100%; aspect-ratio: 8 / 5; border: 1px solid #2c3a66; border-radius: 8px; cursor: pointer; }
+canvas:focus-visible { outline: 3px solid #7df0c5; }
+#message { position: absolute; inset: auto 12px 14px; margin: 0; padding: 8px 12px; text-align: center; background: #0b1020e0; border-radius: 8px; pointer-events: none; }
+.pad { display: none; gap: 10px; padding: 10px 0; touch-action: none; }
+.pad button { flex: 1; height: 56px; font-size: 20px; color: inherit; background: #1a2444; border: 1px solid #3b4c80; border-radius: 10px; user-select: none; }
+.pad button:nth-child(2) { margin-right: 12%; }
+@media (pointer: coarse) { .pad { display: flex; } }

@@ -1,0 +1,884 @@
+{
+ "move": {
+  "wireshark": {
+   "part": "net",
+   "file": "17b-wireshark.gm",
+   "section": ""
+  },
+  "nmap": {
+   "part": "net",
+   "file": "17c-nmap.gm",
+   "section": ""
+  },
+  "httpclient": {
+   "part": "web",
+   "file": "38-httpclient.gm",
+   "section": ""
+  },
+  "defend": {
+   "part": "sec",
+   "file": "42.90-defend.gm",
+   "section": ""
+  },
+  "opencv": {
+   "part": "data",
+   "file": "28.90-opencv.gm",
+   "section": ""
+  }
+ },
+ "sections": {
+  "Everyday networking": [
+   "net-local",
+   "net-reach",
+   "dns",
+   "http",
+   "ports"
+  ],
+  "Protocols and packets": [
+   "tcp",
+   "webproto",
+   "capture",
+   "wireshark",
+   "nmap"
+  ],
+  "Connecting networks": [
+   "ssh",
+   "vpn",
+   "routing",
+   "troubleshoot"
+  ],
+  "Tables and databases": [
+   "csv",
+   "sql",
+   "sql-analytics",
+   "db-engine",
+   "db-tx"
+  ],
+  "Analysis": [
+   "datascience",
+   "stats",
+   "datamining",
+   "data-stream"
+  ],
+  "Machine learning": [
+   "ml",
+   "ml-linear",
+   "ml-trees",
+   "ml-unsup",
+   "ml-neural",
+   "opencv"
+  ],
+  "The page": [
+   "web-intro",
+   "html",
+   "css"
+  ],
+  "JavaScript and the browser": [
+   "js-basics",
+   "js-deeper",
+   "devtools",
+   "dom",
+   "cookies"
+  ],
+  "Data and services": [
+   "xml",
+   "node",
+   "apis",
+   "httpclient"
+  ],
+  "Larger front ends": [
+   "typescript",
+   "react"
+  ],
+  "Models": [
+   "ai-foundations",
+   "ai-transformer",
+   "ai-inference"
+  ],
+  "Building with models": [
+   "ai-apis",
+   "ai-context",
+   "ai-rag",
+   "ai-agents",
+   "ai-mcp",
+   "ai-systems"
+  ],
+  "Quality and safety": [
+   "ai-evals",
+   "ai-security"
+  ],
+  "Training": [
+   "ai-train",
+   "ai-images"
+  ],
+  "Cryptography": [
+   "crypto",
+   "crypto-classical",
+   "crypto-hashing",
+   "crypto-collisions",
+   "crypto-symmetric",
+   "crypto-asymmetric",
+   "crypto-signatures",
+   "crypto-pki",
+   "blockchain",
+   "crypto-modern"
+  ],
+  "Networks": [
+   "netsec",
+   "tls",
+   "ipsec"
+  ],
+  "Systems and applications": [
+   "sec-threat",
+   "sec-identity",
+   "sec-web",
+   "sec-memory",
+   "sec-sandbox",
+   "sec-supply",
+   "sec-files"
+  ],
+  "Defence": [
+   "sec-privacy",
+   "sec-detect",
+   "defend"
+  ]
+ },
+ "art": {
+  "welcome": "The loop of this book. The error in the middle belongs to it: read the message, change one thing, run it again.",
+  "setup": "Eight things for the workbench, in the order of this chapter. The last one is a folder full of files to practice on.",
+  "computers": "Eight switches. Read as a number they are 65, read as text a capital A, read as brightness a dark grey. The switches do not know which.",
+  "machine": "From a switch to a gate, from gates to an adder, from adders to a processor. Every step is the one before it, many times over.",
+  "formats": "The first 33 bytes of a PNG file, and the picture they announce. Once you know the pattern, you can read it without any program.",
+  "codes": "One bit was damaged on the way. Its row and its column no longer add up, and the place where they cross is the culprit.",
+  "networks": "Your request travels inside TCP, inside IP, inside Ethernet. Each layer reads only its own envelope.",
+  "addressing": "The address 192.168.1.77 with /26. The first 26 bits name one block of 64 addresses, and the last six name the seat in it.",
+  "thinking": "Every look throws away half of what is left. Five looks found this card among 64, and a million cards would take twenty.",
+  "github": "A branch leaves the main line, is discussed line by line, passes its checks and comes back. That conversation is the pull request.",
+  "zsh-basics": "In a folder with three text files you type three words, and wc receives five. The shell replaced the star before the program started.",
+  "files": "Every file says who may do what: read, write and execute, for its owner, its group and everybody else. Three digits say the same.",
+  "pipes": "The 120 lines of the practice log on their way through a pipeline. Each program does one small thing, and at the end three addresses are left.",
+  "text": "Mark the field you need, take it out, count it. Many questions about a log have an answer in one line.",
+  "scripting": "A script that stops at the first error. The upload failed, so the step that would have deleted the old backups never ran.",
+  "system": "Every program was started by another one. Follow the lines upwards and you always arrive at launchd.",
+  "code-hello": "A program is a list of instructions. Bit carries them out one at a time, from top to bottom, and does nothing else.",
+  "code-vars": "A variable is a name on a box. Put 79 into the box, and the 80 is gone.",
+  "code-decide": "One question, two answers, two roads. Each time the program takes only one of them.",
+  "code-loops": "Four sides, and four times the same two moves. A loop says it once.",
+  "code-funcs": "Two values go in, one comes out. From now on the name is enough, and nobody needs to look inside.",
+  "code-lists": "One name for a whole train. The number says which wagon, and the first wagon has the number 0.",
+  "code-dicts": "Look under the name instead of going through the list. The entry is found at once, however many there are.",
+  "code-debug": "Everything went well until line 4. The message names the line, the kind of error and the word that was wrong.",
+  "code-objects": "One plan, three robots. They can do the same things, but each has its own name and its own battery.",
+  "code-capstone": "A shift in Gridtown: four stops, a few walls and one robot. Every chapter before this one helps on the way.",
+  "net-local": "Three facts describe your place in the network: your address, the way out, and the number of your network card.",
+  "net-reach": "Every router on the way answers with its distance. The jump after the fifth one is not a fault. It is an ocean.",
+  "dns": "A name is read from the right. Each server only knows whom to ask next, and the last one knows the address.",
+  "http": "One question and one answer, both readable. With HTTPS the same two messages travel inside an encrypted tunnel.",
+  "ports": "One address with 65,535 doors. Behind an open one a program is waiting, a closed one says no, and one does not answer at all.",
+  "tcp": "Packet 2 is lost. The receiver keeps asking for it, and after the third repeat the sender sends it again without waiting for its timer.",
+  "webproto": "The same three files, three ways. HTTP/1.1 sends them one after the other, HTTP/2 mixes them on one line, and with HTTP/3 a lost piece delays only its own file.",
+  "capture": "A packet taken off the wire and laid open. One layer follows the other, and every byte has its place.",
+  "wireshark": "Five packets, one click, and the contents of one of them. The password can be read because nobody encrypted it.",
+  "nmap": "Two hundred doors, each knocked on once. Most are closed, five are open, and where a firewall stands nobody answers.",
+  "ssh": "The private key never leaves your Mac. It only signs, and the server checks the signature with the public half.",
+  "vpn": "Everybody on the way sees that something passes, and how much. What it is, and for which device, only your home can see.",
+  "routing": "The shortest way through a net of 26 routers, found with Dijkstra’s method from this chapter. If one link fails, the others still know a way.",
+  "troubleshoot": "Start at the bottom and climb. The first step that does not hold is the one to repair, and everything above it can wait.",
+  "wifi": "Three networks can share the 2.4 GHz band without disturbing each other. A fourth one in between disturbs two of them.",
+  "ble": "After every exchange the connection jumps to another channel, here five further each time. Three more channels are reserved for being found.",
+  "lowpower": "Lamps and plugs stay awake and pass messages on. Sensors sleep most of the time, which is why their batteries last for years.",
+  "lora": "Every symbol is the same rising tone. Only the place where it begins is different, and that place is the value.",
+  "wltest": "First the permission, then the measurement, then the report. What is outside the line is not touched.",
+  "py-start": "Type a line and get an answer. And give every project its own box for the packages it needs, so that two projects never argue.",
+  "py-basics": "Positions count from 0 at the front and from −1 at the back. A slice begins at the first number and stops before the second.",
+  "py-flow": "Nine numbers reach the question and five get through. The other four were not wrong, only skipped.",
+  "py-data": "Four containers for four jobs. Choosing the right one is often half of the program.",
+  "py-files": "Five lines of text go in, two records come out. The pattern names the parts that are worth keeping.",
+  "py-errors": "An error falls back through the functions that called each other until somebody catches it. If nobody does, the program ends.",
+  "py-modules": "Python looks in one place after the other and takes the first match. That is also why your own file must not be called json.py.",
+  "py-oop": "Nothing moves until the end of the chain asks for a value. That is why a file of ten gigabytes needs no more memory than one line.",
+  "structures": "The same values can be kept in different shapes. The shape decides what is quick and what is slow.",
+  "algorithms": "Merge sort at work on 32 numbers. Small ordered runs become larger ones, and five rounds are enough.",
+  "py-net": "Eight questions at once instead of one after the other. Four ports answer, and each answer gets a name.",
+  "csv": "A CSV file is text with commas. One comma too many inside a value, without quotes, and the whole row slips.",
+  "sql": "A join draws lines between rows whose keys agree. Some rows find several partners, some find none.",
+  "sql-analytics": "Every dot is a reading. The window slides along, and the average inside it shows the climb that the daily ups and downs hide.",
+  "db-engine": "Three steps from the top lead to the right page. Real pages hold hundreds of keys instead of four, so the same three steps reach millions of rows.",
+  "db-tx": "Two programs read the same last seat, and both sell it. Each did everything right on its own.",
+  "datascience": "Look first: how the values are spread, how they go together, and how far each point is from the line.",
+  "stats": "Every ball turns left or right by chance, and still the heap takes the same shape each time. That shape is what lets you say how sure you are.",
+  "datamining": "Which things turn up together? The thicker the line, the more baskets held both.",
+  "data-stream": "Billions of events pass by once. Eight small counters stay.",
+  "ml": "The border was learned from the filled points. The rings were kept back, and they decide whether it is any good.",
+  "ml-linear": "On the left, a perceptron moves its line after every mistake. On the right, the same idea in general: downhill, one step at a time.",
+  "ml-trees": "Every question cuts the area in two. The tree on the right is the list of questions.",
+  "ml-unsup": "Nobody said which group a point belongs to. Three centres started close together and found their places.",
+  "ml-neural": "Layers of weighted sums with a bend in between can draw a closed shape. A single sum cannot.",
+  "opencv": "A picture is a table of numbers. From the numbers come edges, and from the edges a guess with a name.",
+  "web-intro": "The same page in three stages. HTML says what is there, CSS how it looks, and JavaScript what happens when you type.",
+  "html": "Good HTML says what something is, not how it looks. That is why a program can read this page aloud.",
+  "css": "Every element is a box inside a box inside a box. And if three rules want to set its colour, the most exact selector wins.",
+  "js-basics": "The sign decides what happens to the types. A plus glues text together, and a star makes numbers of it.",
+  "js-deeper": "One thread and two queues. Promises that are ready go first, then the next task, and nothing interrupts the function that is running.",
+  "devtools": "Point at an element and see its boxes. Look at the waterfall and see what the page was waiting for.",
+  "dom": "The page as a tree. One listener on the list is enough for all its entries, because every click travels upwards.",
+  "cookies": "Two sites, one advertiser. The number in its cookie ties both visits to the same reader.",
+  "xml": "Every start tag needs its end tag, and the arches may not cross. An XML parser stops at the first mistake.",
+  "node": "Five requests and one thread. While the disk and the network are busy, it already works on the next request.",
+  "apis": "Four verbs, three addresses, and a number in every answer. A program understands the number before it reads the text.",
+  "httpclient": "One request on the workbench: what you asked, what came back, and where the 128 milliseconds went.",
+  "typescript": "A type is a promise about the shape of the data. The second and the third value are refused before the program ever runs.",
+  "react": "You change the state and describe the new tree. React compares it with the old one and touches only what is different.",
+  "servers": "Only the first machine talks to strangers. The program and the database behind it answer nobody else.",
+  "os-internals": "Programs ask, and the kernel decides. It lends each of them the processor for a few thousandths of a second, in turn.",
+  "cloud": "The more you rent, the less you have to look after. In every column the data remain your own responsibility.",
+  "containers": "Three containers, one kernel, shared layers. On the right a cluster replaces one that died, without asking anybody.",
+  "terraform": "Write down what should be there, read what would change, and only then let it happen.",
+  "distributed": "A cable is cut, and five machines become three and two. Only the larger group may decide, so there are never two truths.",
+  "reliability": "The average would look fine, but people remember the slow end on the right. A budget says how much of it is allowed.",
+  "ai-foundations": "Words become tokens, tokens become numbers, and the numbers become a chance for every possible next token.",
+  "ai-transformer": "What does “it” stand for? One attention head looks back at all the earlier words and settles on the router.",
+  "ai-inference": "To write one token, the model reads all of its weights. Its notes on the conversation grow with every token.",
+  "ai-apis": "One request goes out. The answer comes back in small pieces, while it is being written.",
+  "ai-context": "Everything the model knows about your task has to fit on this shelf. What never changes stands at the front.",
+  "ai-rag": "Every dot is a piece of text, and similar pieces lie close together. The star is the question. Its nearest neighbours go into the prompt.",
+  "ai-agents": "The model proposes, your code decides. Some actions pass, some wait for a person, and some never happen.",
+  "ai-mcp": "Three programs and four tools need twelve connections, or seven plugs of one kind.",
+  "ai-systems": "A model alone is not yet a system. A runtime executes it, a harness gives it tools and limits, and evaluation tells you whether it works.",
+  "ai-evals": "Two more right answers out of thirty. The two ranges overlap almost completely, so nothing is proved yet.",
+  "ai-security": "Private data, text from strangers and a way out: all three together are dangerous. Take one away.",
+  "ai-train": "The error falls, and noise turns into words and then into sentences. The gap between the two lines is what was learned by heart.",
+  "ai-images": "The same dots in five steps, from pure noise to a kite. This is the way an image model learns to go.",
+  "crypto": "Both ends hold the key. Whoever listens in the middle sees letters without a meaning.",
+  "crypto-classical": "Turn the ring by three and every A becomes a D. The letters change. How often each one occurs does not.",
+  "crypto-hashing": "One digit changed, and 133 of the 256 bits with it. These are the real SHA-256 values.",
+  "crypto-collisions": "Two different pictures take two ways through the hash and meet again. From there on nobody can tell them apart.",
+  "crypto-symmetric": "One key, used in two ways. If equal blocks give equal results, the picture shines through.",
+  "crypto-asymmetric": "Multiplying by five, again and again, jumps around the circle. Going forward is easy. With large numbers nobody knows a quick way to say how many jumps it took.",
+  "crypto-signatures": "Points on this curve can be added: draw a line, find the third point, reflect it. Signatures are built from that, and anyone can check them.",
+  "crypto-pki": "You trust one root. It vouches for others, they vouch for sites, and a promise can be withdrawn.",
+  "blockchain": "Every block contains the fingerprint of the one before. Change one word, and all the later ones are wrong.",
+  "crypto-modern": "On paper you can see which point is nearest. In several hundred dimensions, without a good basis, not even a quantum computer is known to find it.",
+  "netsec": "No wall stops everything. Several of them, each with its own rules, leave little that gets through.",
+  "tls": "Two short messages in the open are enough to agree on a key. After that, the line is a closed tube.",
+  "ipsec": "Between two networks, every packet travels inside another one. From outside you see only the two gates.",
+  "sec-threat": "Draw the system, mark where trust ends, and ask the same six questions at every part.",
+  "sec-identity": "A passkey signs for one name only. A page that merely looks like the bank gets nothing.",
+  "sec-web": "Every site lives in a room of its own. The browser keeps up the walls between them.",
+  "sec-memory": "Twelve bytes of room, twenty bytes of name. The last four decide where the program goes next.",
+  "sec-sandbox": "The break-in happened. It found itself in a room with one small window.",
+  "sec-supply": "You chose nine packages. They chose all the others, and one of those is bad.",
+  "sec-files": "The same bytes, read from both ends. One program sees a picture, the other an archive.",
+  "sec-privacy": "Every relay removes one layer. The first knows you, the last knows the site, and none of them knows both.",
+  "sec-detect": "A week of logins, one square for every half hour. Nearly all of them are ordinary. Three are not.",
+  "defend": "Every layer has holes. An attack gets through only where they line up, and the last layer is a copy it cannot reach.",
+  "rf-physics": "100 milliwatts at 2.4 GHz. Every step of ten in distance costs 20 decibels, and three walls bring the end from kilometres down to a hundred metres.",
+  "rfdev-alfa": "The three Wi-Fi bands, drawn to scale. Every stroke is a channel of 20 MHz, and the adapter listens to one place at a time.",
+  "rfdev-stack": "A frame on its way from the antenna to your screen. On the way it gets a note about channel and strength that was never on the air.",
+  "rfdev-wifimon": "Four access points that call ten times a second, and a receiver that changes channel every quarter of a second. Most of what they say, it never hears.",
+  "sdr-basics": "A tone is a pointer that turns. Its two shadows are I and Q, and the number of its turns gives the line in the spectrum.",
+  "sdr-signals": "Strength becomes yes or no, and long and short pulses become ones and zeros. That is the way from a radio wave to data.",
+  "sdr-decode": "One message from an aircraft, 28 hexadecimal digits long. The last six tell you whether you may believe the others.",
+  "rfdev-nrf": "The memory of the dongle, to scale. The program that lies at 0x1000 decides what the dongle is.",
+  "rfdev-layers": "Six letters, and what every layer adds to them on an encrypted Bluetooth link.",
+  "rf-capstone": "Three instruments, three clocks. Two events that all of them noticed are enough to put everything on one line.",
+  "pr-backup": "Two places, every day, with the older copies thinned out. The arrow back is the part that most people never try.",
+  "pr-dns": "Every device asks your server first. Most questions go on, encrypted. Some get their answer from you, and some get none.",
+  "pr-search": "Each word knows its notes. Rare words pull harder, and the note that several of them pull at comes first.",
+  "pr-kv": "Everything goes into the log first. If the power fails, only the last, half-written entry is lost. The strokes below are the 121 places where you pull the plug.",
+  "pr-agent": "Inside the circle it may do as it likes. At the edge it asks. What lies outside, it cannot reach.",
+  "pr-watch": "One bad minute wakes nobody. Only when the limit has been crossed for two minutes in a row does the telephone ring.",
+  "pr-ca": "Both sides show their papers at every call. The proof lasts an hour, and a stranger has none.",
+  "pr-siem": "One working day, and every dot is a connection, larger if there are many. Three patterns do not belong there.",
+  "pr-chat": "What travels when somebody writes “Dinner is ready”: a few bits of frame, a key and the text. The server passes it on to everybody.",
+  "pr-ship": "Every change goes through the same gates. What is broken falls off before anybody gets to see it.",
+  "itp-intro": "Every project passes the same five stations. The fingerprint comes before the first look.",
+  "itp-magic": "What the name says, and what the bytes say. Four of these names lie, and the fifth leaves something out.",
+  "itp-cert": "One chain that holds and five that do not. Each breaks in a different place, and each has its own cure.",
+  "itp-pcap": "The twelve packets of this project at their real times. The long slopes are distance. The server itself needs hardly any time.",
+  "itp-binary": "How surprising is each stretch of the file? Ordinary programs go up and down. One section of the Windows build is noise from end to end.",
+  "itp-decode": "Four layers, one inside the other. Each has a look by which you can recognise it.",
+  "itp-inventory": "Everything that listens has a reach. One of these programs reaches further than anybody intended.",
+  "itp-tunnels": "One door in the wall, and everything else goes through it. The bastion passes on what it cannot read.",
+  "itp-api": "A script can drive your terminal. Five locks stand in between, and you decide which of them open.",
+  "itp-extract": "From a page made for people to a table for a spreadsheet, at one page a second.",
+  "itp-triage": "Every dot is a wrong password, at its real time. At 02:06:15 one was right.",
+  "itp-site": "Three logs, and one has lost its time zone. A failed and a successful request hold the upload between them.",
+  "itp-phone": "A database, the file beside it with the newest messages, and a deleted message whose text is still in its place.",
+  "itp-slow": "Six pages that all feel slow. The bars show where the time goes. The last two look healthy if you measure only once.",
+  "capstone": "Five tools you have already written, one command, and output for people as well as for programs.",
+  "web-capstone": "The server asks every device, and the page shows the answers. Two of them are silent.",
+  "next": "Nine tracks begin where this book ends. One of them is enough to start with.",
+  "cheats": "Fifteen small things from these pages. You do not have to know them by heart, only that they are here.",
+  "cisco": "One switch, three networks. The colour of a port says where a device belongs, and the trunk carries all three to the router.",
+  "fixes": "A message tells you what you see, not what it means. The step between the two is what this chapter shows for every error."
+ },
+ "add": {
+  "computers": {
+   "numbers": [
+    {
+     "apex": "float",
+     "about": "Step through how 0.15625 becomes sign, exponent and mantissa. Then type 0.1 in the free-play box and compare it with the value the machine really stores."
+    }
+   ],
+   "kernel": [
+    {
+     "apex": "syscall",
+     "about": "Follow one read() from your program into the kernel and back. Count how many steps happen on each side of the wall."
+    }
+   ]
+  },
+  "networks": {
+   "layers": [
+    {
+     "apex": "network",
+     "about": "Type a message and watch TCP, IP and Ethernet each wrap it in a header. The checksums are real, so change one letter and look for the bytes that move."
+    }
+   ],
+   "link": [
+    {
+     "apex": "switch",
+     "about": "Send a frame to a machine the switch has never heard from, then send the reply. The first is flooded to every port; the second goes to one."
+    }
+   ],
+   "dhcp": [
+    {
+     "apex": "dhcp",
+     "about": "Take the four steps in order and read who each packet is addressed to. The client has no address yet, so the first one is a broadcast."
+    }
+   ],
+   "arp": [
+    {
+     "apex": "arp",
+     "about": "Resolve an address, then resolve it again. The second time the answer comes from the cache and nothing is sent."
+    }
+   ],
+   "nat": [
+    {
+     "apex": "nat",
+     "about": "Send from two hosts to the same site and compare the public ports. Then send an unsolicited inbound packet and see why it has nowhere to go."
+    }
+   ]
+  },
+  "addressing": {
+   "ipv6": [
+    {
+     "apex": "slaac",
+     "about": "Enter a MAC address and watch the host build its own IPv6 addresses from it. Then paste any IPv6 address to find out what kind it is."
+    },
+    {
+     "apex": "ipcompare",
+     "about": "Put the two headers side by side. Find the four IPv4 fields a router no longer has to touch."
+    }
+   ]
+  },
+  "thinking": {
+   "git": [
+    {
+     "apex": "gitobjects",
+     "about": "Edit the file and watch its object id change, then the tree that lists it, then the commit that points at the tree. The id is the one `git hash-object` prints."
+    }
+   ]
+  },
+  "github": {
+   "review": [
+    {
+     "apex": "diff",
+     "about": "Pick an edit and follow the shortest path through the grid. Diagonals are lines that stayed, and every other step is a red or green line in your review."
+    }
+   ]
+  },
+  "text": {
+   "regex": [
+    {
+     "apex": "dfa",
+     "about": "Feed the machine a string one character at a time. It remembers nothing except which circle it is in, and that is enough to match a pattern."
+    }
+   ]
+  },
+  "net-reach": {
+   "ping": [
+    {
+     "apex": "icmp",
+     "about": "Each message type answers a different question. Open one and read which device sends it and what your tool prints when it arrives."
+    }
+   ],
+   "traceroute": [
+    {
+     "apex": "ttlhop",
+     "about": "Send a packet with a small TTL and watch each router subtract one and recompute the header checksum. When it reaches zero, somebody has to tell you."
+    },
+    {
+     "apex": "traceroute",
+     "about": "Send the probes one at a time. Each has a TTL one higher than the last, so each expires one router further away."
+    }
+   ],
+   "mtu": [
+    {
+     "apex": "fragment",
+     "about": "Make the packet larger than the link and read the offsets of the pieces. Then set Don’t Fragment and see what happens instead."
+    },
+    {
+     "apex": "pmtud",
+     "about": "Shrink one link in the middle, send, and watch the sender learn the right size. Then let a firewall drop the ICMP reply and see the connection hang."
+    }
+   ]
+  },
+  "dns": {
+   "resolution": [
+    {
+     "apex": "dns",
+     "about": "Look up a name with a cold cache and count the servers asked. Tick the warm cache and look it up again."
+    }
+   ],
+   "macos": [
+    {
+     "apex": "mdns",
+     "about": "Browse for a service and follow the chain of records that turns “a printer” into a host and a port. This is what Bonjour does on your Mac."
+    }
+   ],
+   "records": [
+    {
+     "apex": "dnssec",
+     "about": "Validate the chain, then damage one signature or one DS record. The answer turns bogus at the link you broke and nowhere else."
+    }
+   ],
+   "tools": [
+    {
+     "apex": "encdns",
+     "about": "Compare what somebody on the path can read when the same question goes out over plain DNS, DoT, DoH and DoQ."
+    }
+   ]
+  },
+  "http": {
+   "headers": [
+    {
+     "apex": "conditional",
+     "about": "Ask for a page you already have and compare the bytes sent for 200 and 304. Then resume a half-finished download with a Range header."
+    }
+   ]
+  },
+  "ports": {
+   "states": [
+    {
+     "apex": "timewait",
+     "about": "Raise the number of new connections per second until the client runs out of ports. Then try the fixes and see which one removes the cause."
+    }
+   ]
+  },
+  "vpn": {
+   "wireguard": [
+    {
+     "apex": "wireguard",
+     "about": "Send to different destinations and see which peer’s AllowedIPs claims each one. Then receive a packet with a forged source address."
+    }
+   ],
+   "handshakes": [
+    {
+     "apex": "natpunch",
+     "about": "Set each side’s NAT and see whether the two can reach each other directly. One symmetric NAT is enough to force the relay."
+    }
+   ]
+  },
+  "wifi": {
+   "wpa2": [
+    {
+     "apex": "wpa",
+     "about": "Step through the four messages. Only the two nonces cross the air, yet both sides end with the same key."
+    }
+   ],
+   "enterprise": [
+    {
+     "apex": "dot1x",
+     "about": "The switch port starts closed. Step through the exchange and find the moment it opens, and which machine made the decision."
+    }
+   ]
+  },
+  "sdr-basics": {
+   "fft": [
+    {
+     "apex": "fft",
+     "about": "Mix a few tones together, then let the transform find them again. Move a tone between two bins and see its energy spread into the neighbours."
+    }
+   ]
+  },
+  "sdr-signals": {
+   "linecodes": [
+    {
+     "apex": "linecode",
+     "about": "The same bits drawn in five line codes. Send a long run of zeros and see which codes still give the receiver an edge to keep time with."
+    }
+   ]
+  },
+  "apis": {
+   "paging": [
+    {
+     "apex": "idempotency",
+     "about": "Lose the reply to a payment and let the client retry. Without a key the customer pays twice. With one, the server replays its first answer."
+    }
+   ],
+   "limits": [
+    {
+     "apex": "retry",
+     "about": "Compare a thousand clients that all retry after one second with the same clients using random delays. Then trip the circuit breaker and watch it test the water before closing."
+    }
+   ]
+  },
+  "dom": {
+   "storage": [
+    {
+     "apex": "swcache",
+     "about": "A service worker answers requests from inside the browser. Choose a strategy, switch the network off, and see whether you get a page, an old page or an error."
+    }
+   ]
+  },
+  "cookies": {
+   "anatomy": [
+    {
+     "apex": "cookies",
+     "about": "Change the page’s address and the cookie’s attributes and see whether the browser attaches it. Every refusal names the rule that caused it."
+    }
+   ]
+  },
+  "servers": {
+   "nginx": [
+    {
+     "apex": "lb",
+     "about": "Send the same traffic through six balancing rules. Compare plain random with “look at two servers and pick the quieter one”."
+    }
+   ]
+  },
+  "crypto-classical": {
+   "xor": [
+    {
+     "apex": "otpad",
+     "about": "A random pad used once gives nothing away. Use it for a second message and combine the two ciphertexts to see what leaks."
+    }
+   ]
+  },
+  "crypto-hashing": {
+   "hashes": [
+    {
+     "apex": "hashint",
+     "about": "Type a message and follow it through padding, blocks and 64 rounds. The digest you get is the hash’s final state, which matters in the next section."
+    }
+   ],
+   "macs": [
+    {
+     "apex": "lenext",
+     "about": "You are the attacker. You know a message and its tag, not the secret, and you can still append to it. Switch the server to HMAC and try again."
+    },
+    {
+     "apex": "hmac",
+     "about": "Follow the key into two different pads and the message through two hashes. The result matches the published RFC 4231 test vectors."
+    }
+   ],
+   "passwords": [
+    {
+     "apex": "pwhash",
+     "about": "Compare how many guesses per second an attacker gets for the same money. Memory cost is the setting that graphics cards cannot buy their way around."
+    }
+   ]
+  },
+  "crypto-symmetric": {
+   "block-stream": [
+    {
+     "apex": "feistel",
+     "about": "Watch the halves swap round by round. Decryption runs the same circuit backwards, even though the function in the middle cannot be reversed."
+    }
+   ],
+   "aes-inside": [
+    {
+     "apex": "aesround",
+     "about": "Load the FIPS-197 example and step through it. The strip underneath counts how many bytes one flipped input bit has reached."
+    }
+   ],
+   "modes": [
+    {
+     "apex": "ecbpenguin",
+     "about": "One picture, one key, three modes. Decide which of them you would call encrypted."
+    },
+    {
+     "apex": "paddingoracle",
+     "about": "The server only ever says whether the padding was valid. Step through the attack and read the secret one byte at a time from those answers."
+    },
+    {
+     "poster": "crypto-modes",
+     "about": "All common modes on one page, for encryption and decryption. Look for the arrows from one block to the next: they decide what can be computed in parallel and what a damaged block spoils."
+    }
+   ],
+   "aead": [
+    {
+     "apex": "chacha",
+     "about": "Step through the quarter rounds and watch one changed word spread over the whole matrix."
+    },
+    {
+     "apex": "aead",
+     "about": "Reuse a nonce and see two messages leak each other. Then change one ciphertext bit and see the tag catch it."
+    }
+   ]
+  },
+  "crypto-asymmetric": {
+   "rsa": [
+    {
+     "apex": "rsa",
+     "about": "Pick two small primes and build the key pair yourself. Encrypt one way, decrypt the other, then try to recover the private key from the public one."
+    }
+   ],
+   "dh": [
+    {
+     "apex": "dhkex",
+     "about": "Both sides send one number in the open and arrive at the same secret. Read the eavesdropper’s column and look for what is missing."
+    },
+    {
+     "apex": "dhmitm",
+     "about": "Let an active attacker answer both sides. Everything still works, which is the problem. Then sign the public values and see the attack fail."
+    }
+   ],
+   "ecc": [
+    {
+     "apex": "ecc",
+     "about": "Walk from the base point one step at a time. Going forward is easy. Finding how many steps led to a given point is the hard problem."
+    }
+   ],
+   "hybrid": [
+    {
+     "apex": "envelope",
+     "about": "Encrypt a file with a data key and wrap that key with a master key. Then rotate the master key and see how little has to be rewritten."
+    }
+   ]
+  },
+  "crypto-signatures": {
+   "nonce": [
+    {
+     "apex": "ecdsa",
+     "about": "Sign two messages with the same nonce, then press the attack button. Two signatures and some school algebra give up the private key."
+    }
+   ]
+  },
+  "crypto-pki": {
+   "validation": [
+    {
+     "apex": "certs",
+     "about": "Break one link of the chain at a time and match each failure to the error a browser shows."
+    }
+   ],
+   "revocation": [
+    {
+     "apex": "revocation",
+     "about": "Revoke a certificate and compare how a browser finds out by CRL, by OCSP and by a stapled answer."
+    }
+   ],
+   "transparency": [
+    {
+     "apex": "certtrans",
+     "about": "Play the dishonest authority. If you log the forged certificate somebody sees it, and if you do not, the browser refuses it."
+    }
+   ],
+   "x509": [
+    {
+     "poster": "asn1",
+     "about": "Certificates are written in ASN.1: type, length, value, and values can contain further types. Once you see the nesting, every certificate becomes readable."
+    }
+   ]
+  },
+  "blockchain": {
+   "chain": [
+    {
+     "apex": "hashchain",
+     "about": "Edit the data in an early block and count how many later blocks stop matching."
+    }
+   ],
+   "merkle": [
+    {
+     "apex": "merkle",
+     "about": "Click a leaf to see the few hashes that prove it belongs. Then edit a leaf and watch only its path to the root change."
+    }
+   ],
+   "pow": [
+    {
+     "apex": "pow",
+     "about": "Raise the difficulty by one bit at a time. The expected number of attempts doubles each time, and checking the answer still takes one hash."
+    }
+   ]
+  },
+  "tls": {
+   "handshake": [
+    {
+     "apex": "tlsflow",
+     "about": "The same handshake from the eavesdropper’s side. Pause at each step and ask what the person on the wire can still read."
+    }
+   ],
+   "attacks": [
+    {
+     "apex": "tlsdowngrade",
+     "about": "Strip the strong suites from the hello and see whether the handshake notices. Then force an export suite and see why it no longer does."
+    }
+   ]
+  },
+  "ipsec": {
+   "esp": [
+    {
+     "apex": "ipsec",
+     "about": "Switch between transport and tunnel mode and compare which addresses an observer can still read."
+    }
+   ]
+  },
+  "hack-dns": {
+   "takeover": [
+    {
+     "apex": "subdomain",
+     "about": "Delete a cloud resource and leave its DNS record in place. See which kinds of record an attacker could then claim."
+    }
+   ],
+   "tunnel": [
+    {
+     "apex": "dnstunnel",
+     "about": "Type a secret and watch it leave as hostnames through a firewall that allows only DNS. Then read what the defender would notice."
+    }
+   ],
+   "poison": [
+    {
+     "apex": "kaminsky",
+     "about": "Count the guesses an off-path attacker needs. Turn on random source ports and see the time go from under a second to years."
+    },
+    {
+     "apex": "dnsrebind",
+     "about": "The name stays the same and the address behind it changes after the page has loaded. Turn the three defences on one at a time."
+    }
+   ],
+   "mail": [
+    {
+     "apex": "mailauth",
+     "about": "Change the sender’s address, the body and the signature separately. Look for the one tampering case that still passes DMARC, and work out why."
+    }
+   ]
+  },
+  "hack-spoof": {
+   "arp": [
+    {
+     "apex": "arpspoof",
+     "about": "Announce that the gateway is at your address and watch the victim’s cache change. Then try static entries, ARP inspection and TLS as defences."
+    }
+   ]
+  },
+  "hack-web": {
+   "ssrf": [
+    {
+     "apex": "ssrf",
+     "about": "Make the server fetch the metadata address. When the text filter blocks it, write the same address in decimal or octal. Then switch to checking the resolved address."
+    }
+   ],
+   "api": [
+    {
+     "apex": "smuggle",
+     "about": "Two servers read the same bytes and disagree about where one request ends. Step through CL.TE and TE.CL and find the bytes that land on the next visitor."
+    }
+   ]
+  },
+  "hack-rules": {
+   "maps": [
+    {
+     "apex": "killchain",
+     "about": "An intrusion needs every stage to work. Defend any one of them and see where the attack stops."
+    }
+   ]
+  },
+  "hack-modern": {
+   "oauth": [
+    {
+     "apex": "identity",
+     "about": "Compare the tokens a site can hand you: what each contains, who can read it and what stops a copy from being used."
+    }
+   ]
+  },
+  "js-deeper": {
+   "event-loop": [
+    {
+     "apex": "eventloop",
+     "about": "Pick a puzzle and write down the order of the output before you step through it. The surprise is nearly always a promise that overtakes a timer."
+    }
+   ]
+  },
+  "formats": {
+   "executables": [
+    {
+     "poster": "elf101",
+     "about": "A complete Linux program, drawn byte by byte. Find the entry point in the header, and then the instructions it points to."
+    },
+    {
+     "poster": "pe101",
+     "about": "The same for Windows. The first two letters, MZ, are the initials of a Microsoft engineer, and the real header begins further back."
+    },
+    {
+     "poster": "macho64",
+     "about": "And for macOS: a header, then a list of load commands that say what goes where."
+    }
+   ],
+   "jpeg": [
+    {
+     "poster": "jpg",
+     "about": "Every segment begins with ff and a letter. Follow them from the start marker to the point where the compressed picture begins."
+    }
+   ],
+   "metadata": [
+    {
+     "poster": "exif",
+     "about": "Where a camera writes the time, the model and sometimes the place. It is a TIFF file inside a JPEG."
+    }
+   ]
+  },
+  "system": {
+   "mac-formats": [
+    {
+     "poster": "bplist",
+     "about": "A binary property list, the form in which most settings of your Mac are stored. The table of places at the end tells the reader where every object is."
+    }
+   ]
+  },
+  "hack-physical": {
+   "usb": [
+    {
+     "poster": "lnk",
+     "about": "A Windows shortcut is a small program in disguise: it can contain a complete command line, and the icon can look like a document."
+    }
+   ]
+  },
+  "itp-magic": {
+   "map": [
+    {
+     "poster": "mbr",
+     "about": "The first 512 bytes of many disks and USB sticks: a small program, four entries for partitions, and 55 aa at the end."
+    }
+   ]
+  },
+  "rfdev-nrf": {
+   "flash": [
+    {
+     "poster": "hex",
+     "about": "Intel HEX is firmware as text. Each line has a length, an address, a type and a checksum."
+    },
+    {
+     "poster": "uf2",
+     "about": "UF2 cuts firmware into blocks of 512 bytes that each say where they belong, so that it can be copied to the board like a file to a stick."
+    }
+   ]
+  },
+  "xml": {
+   "what": [
+    {
+     "poster": "docx",
+     "about": "A Word document is a ZIP archive full of XML. This is the smallest one that Word still opens."
+    }
+   ]
+  },
+  "netsec": {
+   "matrix": [
+    {
+     "apex": "attacks",
+     "about": "Four attacks with real numbers. For each, read the defence at the bottom and find its row in the table above."
+    }
+   ]
+  }
+ }
+}

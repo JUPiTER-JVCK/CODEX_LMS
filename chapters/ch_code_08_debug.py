@@ -217,7 +217,7 @@ blocks = [
        check='assert(typeof oneTo === "function", "Keep the function named oneTo.");\nassert(JSON.stringify(oneTo(3)) === "[1,2,3]", "oneTo(3) should be [1, 2, 3]. Got " + JSON.stringify(oneTo(3)));\nassert(JSON.stringify(oneTo(1)) === "[1]", "oneTo(1) should be [1]");\nassert(JSON.stringify(oneTo(0)) === "[]", "oneTo(0) should be empty");'),
     EX('code-8-ex-classify', 'What kind of problem?', 'think',
        ['Say whether each is a syntax error, a runtime error or a logic bug:',
-        '1. The program will not start: `SyntaxError: unexpected EOF` (it ended while something was still open).\n2. It starts and stops with `IndexError: list index out of range` on line 12.\n3. It prints a total of 90 when the right answer is 100, and no error appears.\n4. `NameError: name \'totl\' is not defined`.'],
+        '1. The program will not start: `SyntaxError: \'(\' was never closed`.\n2. It starts and stops with `IndexError: list index out of range` on line 12.\n3. It prints a total of 90 when the right answer is 100, and no error appears.\n4. `NameError: name \'totl\' is not defined`.'],
        '1. Syntax error: a bracket or quotation mark was never closed. 2. Runtime error: line 12 asks a list for a position it does not have (check the length and the index). 3. Logic bug: no message; trace the values, and start at the edges of loops. 4. Runtime error: a typo in a name (`totl` for `total`).',
        hints=['Ask: did it start? Did it stop? Did it give a wrong answer without stopping?'],
        why='The kind of problem tells you what to do next: fix the shape of the code, read the line the error names, or start tracing the values.'),

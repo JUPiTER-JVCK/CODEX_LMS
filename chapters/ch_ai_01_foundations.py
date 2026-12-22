@@ -311,7 +311,9 @@ blocks = [
            return len(sizes)
        ''',
        starter='def fit(capacity, fixed, reserve, sizes):\n    return len(sizes)',
-       check='assert fit(20,4,6,[6,4,1]) == 2\nassert fit(10,4,2,[5,1]) == 0\nassert fit(10,4,8,[1]) == 0\nassert fit(8,2,3,[3]) == 1\nassert fit(8,2,3,[]) == 0'),
+       check='assert fit(20,4,6,[6,4,1]) == 2\nassert fit(10,4,2,[5,1]) == 0\nassert fit(10,4,8,[1]) == 0\nassert fit(8,2,3,[3]) == 1\nassert fit(8,2,3,[]) == 0',
+       hints=['Start with `capacity - fixed - reserve`. It can be negative.', 'Go through the sizes with `enumerate`. If one does not fit, its index is the answer.'],
+       why='Stopping at the first passage that does not fit keeps the ranking intact. Skipping it would fill the space better and might leave out the best source without a word.'),
     EX('ai-foundations-ex-cite', 'Verify a verbatim citation', 'py',
        'Given a source dictionary mapping IDs to text, return True only if the ID exists and the supplied quote contains a non-whitespace character and occurs verbatim in that source. Comparison is case-sensitive.',
        '''
@@ -325,7 +327,8 @@ blocks = [
        assert supports(rows,"B","at 16") is True
        for key, text in [("A","at 16"),("B"," "),("B","Winter"),("C","winter"),("A","")]:
            assert supports(rows,key,text) is False
-       '''),
+       ''',
+       hints=['`quote.strip()` is empty if the quote consists only of spaces.', '`quote in rows[key]` looks for the literal text. Check first that the ID exists.']),
     EX('ai-foundations-ex-gguf', 'Read a little-endian GGUF header', 'py',
        'Read the 24-byte prefix of a little-endian version 3 file. Return version, tensor count and metadata count. Reject a short header, wrong magic or other version.',
        '''
@@ -351,7 +354,9 @@ blocks = [
            except ValueError:
                continue
            raise AssertionError("accepted invalid prefix")
-       '''),
+       ''',
+       hints=['The format is `"<4sIQQ"`: four letters, one number of 32 bits, two of 64 bits, the smallest byte first.', 'Check the length before you unpack, otherwise `struct` raises its own error.'],
+       why='Three checks before the first number is believed. The counts are used right afterwards to reserve memory, and a damaged or malicious file could ask for a billion entries.'),
     CHECK('ai-foundations-check', 'Check your understanding',
           Q('Can two models tokenise the same text differently?', [('Yes', True), ('Always identically', False)], 'Tokeniser vocabularies and merge ranks differ.'),
           Q('What should you reserve before filling a context window?', [('Space for the answer', True), ('A second copy of the prompt', False)], 'Generated output also occupies context.'),
@@ -369,7 +374,7 @@ blocks = [
     P('Read section 3.2 of Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Match the four boxes of scaled dot-product attention to the calculation above. The original translation model also has an encoder. Our example follows a masked decoder head. [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) puts implementation beside the equations.'),
     P('Trace a different vocabulary in the [Hugging Face BPE lesson](https://huggingface.co/learn/llm-course/en/chapter6/5). Then compare the [Claude context guide](https://platform.claude.com/docs/en/build-with-claude/context-windows) with the [GGUF layout](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md). One describes what a request can include. The other lets you locate counts and tensor descriptors in a file.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Continue to [AI APIs](#ai-apis) for requests, usage and streams.'),
+    P('Next: [Inside a Transformer](#ai-transformer) opens the model and lets you watch it work. If you only want to use models, continue with [AI APIs](#ai-apis) for requests, usage and streams.'),
 ]
 CHAPTER = chapter('ai-foundations', 'AI Foundations: Models, Tokens and Weights',
                   'Train a tiny predictor, trace attention, sample the next token and size a local model.', 'terraform', 120,

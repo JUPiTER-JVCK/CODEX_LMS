@@ -24,7 +24,7 @@ ft = lambda cap, flt: next(x for x in FILTERS if x[0] == cap and x[1] == flt)
 nums = lambda cap, flt: ', '.join(str(n) for n in ft(cap, flt)[2])
 
 blocks = [
-    P('''The five chapters before this one each took a protocol apart. This chapter is about the **work of testing**: how to plan it, what to look for in the captures, how to get from a packet on the screen to the bytes behind it, and how to write down what you found. It also adds the **Wireshark module** for this section: the capture workbench in each chapter, a Lua plug-in that marks replays in your own Wireshark, and the ways to move a packet between hex, bits and a capture file.
+    P('''The four chapters before this one took the protocols apart. This chapter is about the **work of testing**: how to plan it, what to look for in the captures, how to get from a packet on the screen to the bytes behind it, and how to write down what you found. It also adds the **Wireshark module** for this section: the capture workbench in each chapter, a Lua plug-in that marks replays in your own Wireshark, and the ways to move a packet between hex, bits and a capture file.
     **This is a defensive course.** It teaches you to inspect, verify and report on wireless systems that you own or are authorised to test. It does not give recipes for breaking into other people\'s networks, defeating their locks or jamming their signals, and it does not need any: every check below works on your own devices and on the lab captures.'''),
     CALLOUT('danger', 'Authorisation comes first',
             'Laws on intercepting radio traffic, accessing devices and transmitting vary by country, and in many places recording or interfering with someone else\'s wireless communication is a crime even if you only "looked". Test your own equipment, or equipment you have **written permission** to test, with the scope, dates and limits agreed in advance. Radio does not stop at the wall of your house: say what you will do about traffic that is not yours (the usual answer is to discard it unread). Active tests can lock out, reset or damage devices: use spares.'),
@@ -105,7 +105,7 @@ blocks = [
     $ tshark -r packet5.pcap
         1 0.000000000       0x3c4d → 0x0000       ZigBee 48 Data, Dst: 0x0000, Src: 0x3c4d
     ''', sample=False),
-    P('''Edit a byte in `packet5.txt` (say the frame counter `e8` to `e9`), run `text2pcap` again and feed the result to `mesh_check.py` from the Zigbee chapter: the MIC fails, for exactly the reason you saw there.'''),
+    P('''Edit a byte in `packet5.txt` (say the frame counter `e8` to `e9`), run `text2pcap` again and feed the result to `mesh_check.py` from [the Zigbee chapter](#lowpower): the MIC fails, for exactly the reason you saw there.'''),
 
     H2('A Wireshark module: marking replays', 'lua'),
     P('''Wireshark can run **Lua** scripts. A **post-dissector** runs after every normal dissector on every packet, so it can look at the fields the other dissectors found and add its own. The script below does for any capture what the checker scripts did for the lab files: it keeps the highest counter seen from each sender, and for every packet where the counter *does not go up* it adds a **Wireless replay lab** section, an expert-info warning and a note in the Info column. It reads the counters of **Zigbee**, **Thread MLE**, **LoRaWAN** and **Matter** (and registers Matter on UDP 5540 for you).'''),
@@ -120,7 +120,7 @@ blocks = [
         7 196.000000              →              LoRaWAN 38   [counter 1 did not go up]
     $ tshark -X lua_script:replay_lab.lua -r matter-pase.pcap -Y "replaylab.replay == 1"
     ''', sample=False),
-    P('''Three limits to keep in mind, because they are also limits of real detection. **It sees what is in the capture**: a replay heard before the original, or on a channel you did not listen to, looks fresh. **A counter that goes down is not always an attack**: devices that reboot and reset their counter produce the same signal, which is itself a finding (see the ABP exercise in the LoRa chapter). **It does not check the MIC**: it says "this packet repeats a counter", while the checker scripts say "this packet is authentic". You need both to say "a genuine message was replayed".
+    P('''Three limits to keep in mind, because they are also limits of real detection. **It sees what is in the capture**: a replay heard before the original, or on a channel you did not listen to, looks fresh. **A counter that goes down is not always an attack**: devices that reboot and reset their counter produce the same signal, which is itself a finding (see the ABP exercise in [the LoRa chapter](#lora)). **It does not check the MIC**: it says "this packet repeats a counter", while the checker scripts say "this packet is authentic". You need both to say "a genuine message was replayed".
     Wi-Fi and Bluetooth LE have no entry in the script because Wireshark cannot show their packet numbers before decryption (Wi-Fi: the CCMP header holds the PN, and a version of the script could read it; BLE: the counter is not on the air). That is a good extension exercise.'''),
 
     H2('Writing it up', 'report'),
@@ -200,7 +200,7 @@ Finding 2. Title: replayed command accepted. Evidence: capture of the original t
             'Evidence is observed fact, reproducible by someone else.')),
 
     H2('Glossary and the end of the section'),
-    P('''You have now followed Wi-Fi, Bluetooth LE, Zigbee, Thread, Matter and LoRaWAN from the first packet to the encrypted command, with captures you can open in Wireshark and a hex viewer, scripts that verify and tamper, and a method for testing real equipment safely. The properties repeat: **who may join, how keys are made, how packets are protected, and how replay is stopped**. Once you can ask those four questions of a protocol, you can read its documentation and its captures.'''),
+    P('''You have now followed Wi-Fi, Bluetooth LE, Zigbee, Thread, Matter and LoRaWAN from the first packet to the encrypted command, with captures you can open in Wireshark and a hex viewer, scripts that verify and tamper, and a method for testing real equipment safely. The properties repeat: **who may join, how keys are made, how packets are protected, and how replay is stopped**. Once you can ask those four questions of a protocol, you can read its documentation and its captures. Next: the Python part begins with [Getting Started with Python](#py-start).'''),
 ]
 
 terms = [

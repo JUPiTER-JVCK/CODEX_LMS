@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the Phase 9 documentation against the generated book."""
+"""Check the README and the wiki pages against the generated book: counts, ranges, links, lab names and the terms of the AI guide."""
 import json
 import re
 from pathlib import Path
@@ -77,16 +77,18 @@ def main():
     assert list(actual_widgets.items()) == [(cid, names) for cid, names in expected_widgets.items() if names]
 
     ai_guide = read("docs/wiki/AI-Engineering-and-Agents.md")
-    concept_groups = re.findall(r"^\| AI [^|]+\| (.*?) \|$", ai_guide, re.M)
-    ai_chapters = [c for c in book["chapters"] if c["part"] == "ai"]
-    assert len(concept_groups) == len(ai_chapters)
-    concepts = set()
-    for chapter, group in zip(ai_chapters, concept_groups):
+    concept_rows = re.findall(r"^\| (?!Chapter \||---)(.*?) \| (.*?) \|$", ai_guide, re.M)
+    ai_chapters = [c for c in book_chapters if c["part"] == "ai"]
+    assert len(concept_rows) == len(ai_chapters), "The AI guide needs one row for each AI chapter"
+    concepts, unknown = set(), []
+    for chapter, (title, group) in zip(ai_chapters, concept_rows):
+        assert chapter["title"].startswith(title), (chapter["title"], title)
         text = json.dumps(chapter, ensure_ascii=False).casefold()
         for term in group.casefold().split(", "):
-            assert term in text, (chapter["id"], term)
+            if term not in text:
+                unknown.append((chapter["id"], term))
             concepts.add(term)
-    assert len(concepts) >= 32
+    assert not unknown, f"Terms that their chapter never uses: {unknown}"
 
     pin_paths = [ROOT / path for path in (
         "README.md", "docs/wiki/Field-Projects-and-iTERMiNAL.md", "chapters/itp.py",
@@ -94,7 +96,7 @@ def main():
         "src/ws-9-itp-engine.js", "tools/make_itp_samples.py")]
     for path in pin_paths:
         text = path.read_text(encoding="utf-8")
-        assert "7.2.7" in text and "61a8054" in text, path
+        assert "7.3.3" in text and "108f351" in text, path
     for path in pin_paths + list((ROOT / "src").glob("ws-9-itp*.js")) + list((ROOT / "src").glob("ws-9-httpclient*.js")):
         assert not re.search(r"6\.2\.3|1b734af", path.read_text(encoding="utf-8")), path
     print(f"Verified {len(parts)} parts, {len(chapters)} chapters, {cards} command cards, "

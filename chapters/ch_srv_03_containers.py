@@ -1,0 +1,184 @@
+import os
+
+from more import *
+
+_LAB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'labs', 'containers')
+
+
+def _file(name):
+    return open(os.path.join(_LAB, name), encoding='utf-8').read()
+
+
+blocks = [
+    P('A container feels like a small computer. It has its own files, its own name, its own process number 1, its own network. It is none of that. It is an ordinary process on your server which the kernel tells a few well-chosen lies. In this chapter you first build a container without Docker, from three commands. Then you look at what images, limits and networks really are, and finally you let a hundred of them run on several machines without having to look after each one.'),
+    P('It continues [Cloud Computing](#cloud), where you started your first container, and uses the parts from [Inside the Operating System](#os-internals).'),
+    H2('A container by hand', 'byhand'),
+    P('Linux can give a process a private view of certain things. Each such view is called a **namespace**: one for process numbers, one for the host name, one for mounted files, one for the network, and a few more. On any Linux machine this is enough:'),
+    TERM('''
+    $ sudo unshare --fork --pid --mount-proc --uts --mount sh -c 'hostname box; hostname; ps aux'
+    box
+    USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+    root           1  0.0  0.0   2820  1980 ?        S    05:56   0:00 sh -c hostname box; hostname; ps aux
+    root           4  0.0  0.0   7924  4252 ?        R    05:56   0:00 ps aux
+    '''),
+    P('The shell is process 1 and sees only itself. The host has not been renamed. Outside, the same shell is an ordinary process with a five-digit number. Add another root directory and a limit on memory, and you have what Docker does, minus the comfort.'),
+    LAB('container', 'Switch the namespaces off one by one and see what becomes visible. Then set the memory limit too low.'),
+    P('On a Mac there is no Linux kernel. Docker Desktop, OrbStack, Colima and Apple’s own `container` therefore start a small Linux virtual machine in the background, and your containers live in there. That is why a “container” on a Mac has a memory setting for the whole machine and why access to your Mac’s files is slower than on Linux.'),
+    H2('An image is a stack of changes', 'images'),
+    P('Every line of a `Dockerfile` that changes files produces a **layer**: the difference from the one before. Layers are read-only and shared. A hundred containers from the same image need its files only once. Whatever a container writes goes into a thin layer of its own, and disappears with it.'),
+    LAB('overlayfs', 'Change a file from the image and watch it being copied up. Delete one and find the marker that hides it. Then throw the container away.'),
+    CALLOUT('gotcha', 'Deleted is not gone', '`COPY key.pem .` followed by `RUN rm key.pem` leaves the key in the image for good. It is in the layer below, and anybody can take it out with `docker save`. Secrets needed during the build belong in `RUN --mount=type=secret`.'),
+    P('Layers are also the reason why the **order** of the lines decides how long you wait. If a layer has not changed, it is taken from the cache. From the first changed line on, everything is done again.'),
+    RUN('''
+    import hashlib
+
+    SECONDS = {"FROM": 0, "COPY": 1, "RUN": 40, "CMD": 0}
+    cache = set()
+
+    def build(lines, files):
+        """Returns the time of a build. A layer is known by everything that led to it."""
+        key, total = "", 0
+        for line in lines:
+            word, _, rest = line.partition(" ")
+            content = "".join(files[f] for f in sorted(files) if rest.startswith(". ") or rest.startswith(f)) if word == "COPY" else ""
+            key = hashlib.sha256((key + line + content).encode()).hexdigest()
+            if key not in cache:
+                total += SECONDS[word]
+                cache.add(key)
+        return total
+
+    careless = ["FROM python:3.13-slim", "COPY . .", "RUN pip install -r requirements.txt", "CMD python app.py"]
+    careful = ["FROM python:3.13-slim", "COPY requirements.txt .", "RUN pip install -r requirements.txt", "COPY . .", "CMD python app.py"]
+    files = {"app.py": "print(1)", "requirements.txt": "flask"}
+    for name, lines in [("careless", careless), ("careful", careful)]:
+        cache.clear()
+        first = build(lines, files)
+        again = build(lines, {**files, "app.py": "print(2)"})
+        print(f"{name:9} first build {first} s, after changing one line of the program {again} s")
+    '''),
+    P('Copy what rarely changes first. For the example of this chapter there are no packages at all, only a small program that answers requests and knows how to stop.'),
+    FILE('app.py', _file('hello/app.py')),
+    FILE('Dockerfile', _file('hello/Dockerfile')),
+    TABLE(['Rule', 'Because'], [
+        ['Small base (`-slim`, distroless) and a fixed version', 'fewer programs an attacker can use, and the same result tomorrow'],
+        ['Never as root', 'if somebody gets out, they are nobody'],
+        ['`CMD ["python", "app.py"]` with brackets', 'without them a shell becomes process 1, and it does not pass on the request to stop'],
+        ['One process per container', 'so it can be restarted, limited and measured separately'],
+        ['A `.dockerignore` with `.git`, `.env`, `node_modules`', 'otherwise all of it travels into the image'],
+        ['Data in a **volume**', 'everything else is lost at the next update'],
+    ]),
+    H2('Limits', 'limits'),
+    P('A namespace hides, it does not restrict. A container that sees nothing can still eat all the memory of the machine. The second half of the trick is called **cgroups**.'),
+    LAB('cgroups', 'Compare the three limits. Too much CPU: slowed down. Too much memory: killed. Too many processes: refused.'),
+    P('Note the difference between the first two. CPU can be taken away and given back. Memory cannot. So a process that hits its memory limit dies, with status 137, that is 128 + 9, and in its log there is nothing. `docker inspect` says `OOMKilled: true`.'),
+    H2('How it gets to the network', 'network'),
+    LAB('bridgenet', 'Send a packet to the neighbour and one to the internet. Compare the sender’s address on the way. Then switch MASQUERADE off.'),
+    P('Containers in the same Docker network find each other **by name**: Docker runs a small DNS server for them. So a program connects to `db`, not to an address. `localhost` inside a container means the container itself. This is the most frequent mistake of the first week.'),
+    H2('Several together: Compose', 'compose'),
+    P('A program, a database, a cache: start them with one file. This one is complete and ready to run.'),
+    FILE('compose.yaml', _file('compose.yaml')),
+    P('Run `docker compose down` and `up` again. The containers are new, and the count goes on. That is the volume at work.'),
+    TERM('''
+    $ docker compose up -d --wait
+     Container notes-db-1   Healthy
+     Container notes-web-1  Healthy
+    $ curl -s localhost:8080
+    visit number 3, counted by a database that survives
+    '''),
+    P('The folder `visits` holds twenty lines of Python and a Dockerfile, and all files are in [labs/containers](https://github.com/JUPiTER-JVCK/CODEX_LMS/tree/main/labs/containers) of this book’s repository. Four details are worth copying. The database has a **health check**, and the web server waits for `service_healthy`, not merely for “started”. The password comes from a file that is not in the image. `init: true` adds a tiny process 1 that passes on the request to stop. And only the web server is reachable from outside, and even that only from your own machine because of `127.0.0.1`. Docker opens ports past the firewall of many Linux systems, so a careless `5432:5432` puts your database on the internet.'),
+    H2('Many machines: Kubernetes', 'kubernetes'),
+    P('One server is not enough, or must not be a single point of failure. **Kubernetes** treats a group of machines as one. You do not say what to do. You write down what should be the case, “three copies of this, each with 64 MB”, and it works on that, for ever. If a machine burns down, two of the three copies are missing, and new ones start elsewhere.'),
+    FILE('hello.yaml', _file('hello.yaml')),
+    TABLE(['Word', 'Meaning'], [
+        ['Pod', 'one or a few containers that belong together and share an address'],
+        ['Deployment', '“so many copies of this pod, in this version”'],
+        ['Service', 'a fixed name and address in front of changing pods'],
+        ['Gateway, Ingress', 'the way in from outside, with names and certificates. Ingress is the older form: it still works, but it gets no new features'],
+        ['ConfigMap, Secret', 'settings and passwords, kept apart from the image'],
+        ['Node', 'one of the machines'],
+    ]),
+    H3('Where does it go?'),
+    LAB('kubesched', 'Raise the request until the pod stays Pending. That is not a bug: it says that no machine has room.'),
+    EX('cont-ex-sched', 'Be the scheduler', 'py',
+       'Write `place(nodes, pods)`. `nodes` is a dictionary from name to free `(cpu, memory)`, `pods` a list of `(name, cpu, memory, labels)`, in which `labels` is the set of properties a node must have. `props` maps node names to their properties. For each pod in order choose, among the nodes with enough room and all required properties, the one that has the most free CPU **after** placing it (the first by name if equal), and reduce its room. Return a dictionary from pod to node, or to `"Pending"`.',
+       '''
+       def place(nodes, props, pods):
+           free, result = dict(nodes), {}
+           for name, cpu, memory, labels in pods:
+               fits = [n for n in sorted(free) if free[n][0] >= cpu and free[n][1] >= memory and labels <= props.get(n, set())]
+               if not fits:
+                   result[name] = "Pending"
+                   continue
+               best = max(fits, key=lambda n: free[n][0] - cpu)
+               free[best] = (free[best][0] - cpu, free[best][1] - memory)
+               result[name] = best
+           return result
+       ''',
+       hints=['First filter, then score.', '`max` returns the first of several equal ones, so sort the names first.', '`{"gpu"} <= {"gpu", "ssd"}` asks whether all required properties are present.'],
+       starter='def place(nodes, props, pods):\n    first = sorted(nodes)[0]\n    return {name: first for name, cpu, memory, labels in pods}',
+       check='N = {"a": (4, 8), "b": (2, 16), "c": (8, 4)}\nP = {"b": {"ssd"}, "c": {"gpu", "ssd"}}\nr = place(N, P, [("web1", 1, 1, set()), ("web2", 4, 1, set()), ("db", 1, 10, {"ssd"}), ("ai", 1, 1, {"gpu"}), ("big", 16, 1, set()), ("web3", 4, 7, set())])\nassert r == {"web1": "c", "web2": "c", "db": "b", "ai": "c", "big": "Pending", "web3": "a"}, r\nassert N == {"a": (4, 8), "b": (2, 16), "c": (8, 4)}, "leave the input unchanged"\nassert place({"x": (1, 1), "y": (1, 1)}, {}, [("p", 1, 1, set()), ("q", 1, 1, set()), ("r", 1, 1, set())]) == {"p": "x", "q": "y", "r": "Pending"}',
+       why='Kubernetes works in the same two steps: filter the nodes that are possible, then score them. “Most free afterwards” spreads the load. The opposite rule packs tightly, so that empty machines can be switched off. And “Pending” is not an error but a wish that may come true later.'),
+    H3('Is it alive? Is it ready?'),
+    LAB('healthcheck', 'Compare the scenarios. In the worst one a check that is too strict restarts every copy just when they are all busy.'),
+    P('**Readiness** asks “may I send you visitors?”. **Liveness** asks “must I shoot you?”. The second must never depend on a database. If the database is slow, restarting your programs makes nothing better and everything worse.'),
+    H3('How many?'),
+    LAB('autoscale', 'Step through the day. Up quickly, down slowly. What would happen the other way round?'),
+    H2('Exchange a wheel while driving', 'rollout'),
+    P('A new version is ready. How does it get out without anybody noticing?'),
+    LAB('deployments', 'Compare the four methods. Which needs twice the machines? Which hits only one visitor in twenty if the new version is broken?'),
+    P('All of them require that two versions can run side by side for some time. Above all that concerns the database. Change it in steps: first add the new column, then deploy the program that uses it, and remove the old one a week later.'),
+    P('The other half is the art of leaving. When a pod is to go, it receives the signal `SIGTERM`. It should then accept no new visitors, finish what has been started, and end.'),
+    LAB('gracefulshutdown', 'Set the grace period shorter than the longest request and count the errors.'),
+    P('The little program from above does it properly. A request that takes four seconds is running when it is asked to stop:'),
+    TERM('''
+    $ curl -w '%{http_code} after %{time_total}s\\n' localhost:8080/slow &
+    $ docker stop -t 10 hello && docker logs hello
+    that took a while
+    200 after 4.002788s
+    asked to stop
+    "GET /slow HTTP/1.1" 200 -
+    closed cleanly
+    '''),
+    P('A process 1 that does **not** handle the signal ignores it. Then `docker stop` waits for ten seconds and pulls the plug. If your containers always take exactly ten seconds to stop, this is why.'),
+    H2('Do I need this?', 'need'),
+    TABLE(['Your situation', 'Good enough'], [
+        ['One small service', 'one server and a systemd unit'],
+        ['A few services, one machine', 'Docker Compose'],
+        ['You do not want to look after servers', 'a platform such as Cloud Run, Fly.io or Render, which takes your image'],
+        ['Several teams, many services, several machines', 'Kubernetes, preferably managed by a provider'],
+    ]),
+    P('Kubernetes solves problems of large systems, and it has a cost, even at rest. Choosing it for a blog is like buying a crane to hang up a picture.'),
+    H2('Practice', 'practice'),
+    CHECK('cont-check', 'Check your understanding',
+          Q('A program in a container connects to `localhost:5432` and finds no database, although one is running in another container. Why?', [('`localhost` is the container itself', True), ('The database needs a restart', False), ('Port 5432 is reserved', False)], 'Use the name of the other service.'),
+          Q('Your container ends with status 137 and no message. What do you suspect?', [('It exceeded its memory limit and was killed', True), ('A syntax error', False)], '137 = 128 + 9, signal 9. Look for `OOMKilled`.'),
+          Q('Which check may lead to a restart?', [('The liveness probe', True), ('The readiness probe', False)], 'Readiness only decides about visitors.'),
+          Q('Why do you copy `requirements.txt` before the rest of the code?', [('So that installing packages stays in the cache when only the code changes', True), ('Because pip demands it', False)], 'From the first changed layer on, everything is built again.')),
+    PROJECT('cont-project', 'From script to rolling update', 'intermediate', 90, ['Docker', 'Compose', 'Kubernetes'],
+            H3('Pack'), P('Put a small service of yours into an image. Not as root, with a health check, below 200 MB. Check with `docker run --read-only --cap-drop ALL` whether it really needs nothing else.'),
+            H3('Combine'), P('Write a Compose file with a database in a volume. Delete all containers and start again: are the data still there?'),
+            H3('Exchange'), P('Start a small cluster with `kind create cluster`, load your image with `kind load docker-image`, and apply a manifest like the one above. Send a request every 100 ms in one window and change the version in another. Not one request should fail.')),
+    H2('See it for real: look into an image', 'real'),
+    SH('''
+    docker history hello:1                               # one line per layer, with its size
+    docker run --rm -it --entrypoint sh hello:1          # look around inside
+    docker inspect -f '{{.State.OOMKilled}} {{.State.ExitCode}}' web
+    docker stats --no-stream                             # what each one uses of its limit
+    '''),
+    P('The tool [dive](https://github.com/wagoodman/dive) shows which file came with which layer. The official [Kubernetes tutorial](https://kubernetes.io/docs/tutorials/kubernetes-basics/) runs in the browser. And Kelsey Hightower’s [Kubernetes the Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way) builds a cluster piece by piece. After that no part of it is magic any more.'),
+    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    P('Next: [Terraform and OpenTofu](#terraform), which describes the machines underneath in the same way.'),
+]
+
+CHAPTER = chapter('containers', 'Containers and Kubernetes from the Inside',
+                  'Build a container by hand, stack images, set limits, and let a cluster look after the rest.', 'cloud', 120,
+                  ['Explain which parts of Linux make a container', 'Write a small, safe image that builds quickly', 'Combine services with Compose', 'Read a Kubernetes manifest and roll out without errors'],
+                  blocks, [('namespace', 'a private view of processes, files, names or the network for a group of processes'),
+                           ('cgroup', 'a limit on what a group of processes may use'),
+                           ('layer', 'the changes one step of an image adds to the one before'),
+                           ('volume', 'storage that outlives the container'),
+                           ('pod', 'the smallest unit in Kubernetes: containers that share an address'),
+                           ('readiness probe', 'the question whether a pod may receive visitors'),
+                           ('rolling update', 'replacing copies one after the other so that enough are always running'),
+                           ('graceful shutdown', 'finishing open requests before ending')],
+                  part='srv', file='400-containers.gm')

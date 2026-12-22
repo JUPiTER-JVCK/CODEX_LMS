@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reads digits</title>
+  <style>
+    body { max-width: 40rem; margin: 1.5rem auto; padding: 0 1rem; font: 17px/1.5 system-ui; color-scheme: light dark; }
+    main { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
+    #paper { width: 100%; max-width: 280px; aspect-ratio: 1; touch-action: none; cursor: crosshair; border-radius: 8px; }
+    #small { width: 112px; image-rendering: pixelated; }
+    #bars { list-style: none; padding: 0; margin: 0; }
+    #bars li { display: flex; gap: .7rem; align-items: center; }
+    meter { flex: 1; }
+    button { font: inherit; padding: .4rem 1rem; }
+  </style>
+  <script type="module" src="page.js"></script>
+</head>
+<body>
+  <h1 id="answer" role="status">Loading</h1>
+  <main>
+    <section>
+      <canvas id="paper" width="280" height="280" aria-label="Draw a digit here"></canvas>
+      <p><button id="clear">Clear</button></p>
+    </section>
+    <section>
+      <ol id="bars"></ol>
+      <p>What the network sees: <canvas id="small" width="28" height="28"></canvas></p>
+    </section>
+  </main>
+</body>
+</html>

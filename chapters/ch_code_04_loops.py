@@ -9,7 +9,7 @@ blocks = [
     H2('Doing things again and again', 'why'),
     CALLOUT('why', 'Why loops exist', '''Almost every useful program repeats something. Copying a folder repeats "copy one file". A search engine repeats "compare this page with the question"
     millions of times. A game repeats "draw one frame" sixty times a second. Writing a loop instead of copying lines does three things: the program is **shorter**, it **adapts** (change a
-    single number and the repeat count changes), and it has **fewer places for a typo to hide**. Loops are also where computers get their speed: a loop that runs a billion times takes a few seconds.'''),
+    single number and the repeat count changes), and it has **fewer places for a typo to hide**. Loops are also where computers get their speed: a loop that runs a hundred million times takes a few seconds.'''),
     P('''There are two kinds of loop, and the difference is what decides when to stop. A **`for` loop** says "do this a known number of times,
     or once for each item". A **`while` loop** says "keep doing this for as long as something is true". You need both.'''),
 
@@ -33,7 +33,7 @@ blocks = [
           2: 'The block runs once per value. `lap` is {lap}, so this shows lap number {lap} plus one.',
           3: 'Back to ordinary top-to-bottom running.'}),
     P('''Look at the first number: `lap` started at **0**, not 1. Computers count from zero, which is why `range(3)` gives 0, 1, 2 (three values) and why the
-    program prints `lap + 1`. You will meet this again with lists, and it is the cause of the most famous bug in programming (the "off-by-one" error, see [chapter 8](#code-debug)).'''),
+    program prints `lap + 1`. You will meet this again with lists, and it is the cause of the most famous bug in programming (the "off-by-one" error, see [Errors and Debugging](#code-debug)).'''),
     ANAT('Reading a Python for loop', [('for', 'start a loop that goes once for each value'), ('lap', 'the box that receives each value in turn'),
                                        ('in range(3)', 'the values to go through: 0, 1, 2. `range(n)` counts from 0 up to, but not including, n'), (':', 'the colon opens the block; the indented lines below are what repeats')]),
     ANAT('Reading a JavaScript for loop', [('for', 'start a loop'), ('(let lap = 0;', 'setup: runs once before the first round'), ('lap < 3;', 'the question, asked before every round; the loop stops when the answer is no'),
@@ -149,7 +149,7 @@ blocks = [
     why the people who build search engines worry about them.'''),
 
     H2('Stopping early: break', 'break'),
-    P('''You do not always want a loop to run to the end. If you are searching for something and you have found it, carry on looking is waste. `break` leaves the loop at once and
+    P('''You do not always want a loop to run to the end. If you are searching for something and have found it, going on would be a waste of time. `break` leaves the loop at once and
     carries on with the line after it (`continue` is the cousin that skips to the next round instead).'''),
     STEP('Stop when you find it',
          '''

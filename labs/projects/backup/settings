@@ -1,0 +1,4 @@
+# ~/.config/backup/settings, read by backup.zsh
+FOLDERS=($HOME/Documents $HOME/Pictures $HOME/code)
+REPOS=(/Volumes/Backup/restic sftp:nas.home.arpa:/backup/restic)
+KEEP=(--keep-daily 7 --keep-weekly 5 --keep-monthly 12 --keep-yearly 10)

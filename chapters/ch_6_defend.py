@@ -43,7 +43,7 @@ blocks = [
     email) and **how would they get in** (the attack surface: open ports, installed software, reused passwords, people). The answers decide
     what is worth doing. Full-disk encryption beats the laptop thief; it does nothing against a phished password.'''),
     TABLE(['Stage (MITRE ATT&CK tactic)', 'What the attacker does', 'Where you see it', 'Control that helps'], [
-        ['Reconnaissance', 'scans ports, collects names and emails', 'firewall logs, the scan in the Wireshark chapter', 'expose less; nothing listening that does not need to'],
+        ['Reconnaissance', 'scans ports, collects names and emails', 'firewall logs, the scan in [the Wireshark chapter](#wireshark)', 'expose less; nothing listening that does not need to'],
         ['Initial access', 'phishing, a weak password, an unpatched service', 'auth logs, mail filters', 'MFA, updates, password manager'],
         ['Execution', 'runs code: a script, a macro, a downloaded app', 'process lists, Gatekeeper prompts', 'Gatekeeper, notarization, least privilege'],
         ['Persistence', 'makes sure it survives a reboot: launch agents, cron, SSH keys', 'LaunchAgents folders, crontab, authorized_keys', 'audits and baselines (this chapter)'],
@@ -184,7 +184,7 @@ blocks = [
        '''),
 
     H2('Hardening and watching a Linux server', 'linux'),
-    P('''The Server Basics chapter covered the first fifteen minutes: updates, a personal user, SSH keys only, a firewall. Here is what to
+    P('''[The Server Basics chapter](#servers) covered the first fifteen minutes: updates, a personal user, SSH keys only, a firewall. Here is what to
     add for a server that faces the internet, and how to watch it afterwards.'''),
     OL('**Ban repeat offenders** with fail2ban: it reads the SSH log and firewalls addresses that fail too often. `sudo apt install fail2ban`, then enable the `sshd` jail.',
        '**Remove what you do not use.** `sudo ss -ltnp` lists every listening service; uninstall or disable each one you cannot justify.',
@@ -320,13 +320,13 @@ blocks = [
        '''),
 
     H2('When something goes wrong: incident response', 'ir'),
-    P('''Sooner or later a check will turn red. Panic destroys evidence; a routine does not. The standard phases (from NIST SP 800-61)
+    P('''Sooner or later a check will turn red. Panic destroys evidence; a routine does not. The classic phases (from the second revision of NIST SP 800-61; the third, of 2025, files the same work under the functions of NIST's Cybersecurity Framework)
     scale from a home lab to a company:'''),
     ASCII('''
-      ⟪w:PREPARE⟫ ──▶ ⟪y:DETECT & ANALYSE⟫ ──▶ ⟪r:CONTAIN⟫ ──▶ ⟪r:ERADICATE⟫ ──▶ ⟪g:RECOVER⟫ ──▶ ⟪b:LEARN⟫
-      backups,       is it real? what,       stop the       remove the     restore from    what let it
-      baselines,     when, how far?          spread         cause and      known-good,     happen? fix
-      logs on                                                persistence    watch closely   that first
+      ⟪w:PREPARE⟫ ───▶ ⟪y:DETECT & ANALYSE⟫ ──▶ ⟪r:CONTAIN⟫ ──▶ ⟪r:ERADICATE⟫ ──▶ ⟪g:RECOVER⟫ ──────▶ ⟪b:LEARN⟫
+      backups,     is it real? what,    stop the    remove the    restore from    what let it
+      baselines,   when, how far?       spread      cause and     known-good,     happen? fix
+      logs on                                       persistence   watch closely   that first
     '''),
     OL('**Do not power it off yet** if you can avoid it: memory holds running processes and connections. Disconnect the network instead (Wi-Fi off, cable out).',
        '**Write things down** as you go: times, what you saw, what you ran. Your notes are the timeline later.',
@@ -380,7 +380,7 @@ blocks = [
             H3('4. Schedule'),
             P('Run it once a day with a LaunchAgent that uses `StartCalendarInterval` (hour 9, minute 0), the plist format from Server Basics.'),
             H3('5. Stretch goals'),
-            UL('Add the SHA-256 of `/etc/hosts`, `~/.zshrc` and `~/.ssh/authorized_keys` to the snapshot.', 'Run the same idea on your Raspberry Pi with a systemd timer, adding `ss -ltnp` and the list of users with a login shell.', 'Send the diff to your phone with the signed webhook from the APIs chapter.')),
+            UL('Add the SHA-256 of `/etc/hosts`, `~/.zshrc` and `~/.ssh/authorized_keys` to the snapshot.', 'Run the same idea on your Raspberry Pi with a systemd timer, adding `ss -ltnp` and the list of users with a login shell.', 'Send the diff to your phone with the signed webhook from [the APIs chapter](#apis).')),
 ]
 
 blocks += [
@@ -403,8 +403,8 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now describe an attack in ATT&CK stages and choose controls from a simple threat model; check FileVault, SIP, Gatekeeper, the firewall and code signatures from Terminal; audit a Mac for persistence, listening services and administrators and detect changes against a baseline; harden and watch an internet-facing Linux server; and triage log lines and follow an incident-response routine without destroying evidence."),
-    P("Next: [Capstone: netkit](#capstone) draws the Python half of the book into one tested, installable command: subnet maths, ping, DNS, port scan and log analysis. For the attacker's view of what you just hardened, the Ethical Hacking course attacks the same controls from the other side, and its last chapter, [Defence and Reporting](#hack-blue), turns detection into a report."),
-    P('''Before the capstones, the [Field Projects](#itp-intro) put this chapter to work: ten short investigations, each answering one real question from start to report, such as [what is listening on my machines](#itp-inventory) and [something is wrong on this machine](#itp-triage).'''),
+    P("Next: [Radio from the Ground Up](#rf-physics) opens RF & Wireless Instruments, ten chapters on radio, on receivers with their firmware and drivers, and on what their evidence can prove. If radio is not your subject, go on to [Rules, Law and Your Lab](#hack-rules). For the attacker's view of what you just hardened, the Ethical Hacking course attacks the same controls from the other side, and its last chapter, [Defence and Reporting](#hack-blue), turns detection into a report."),
+    P('''In the Projects part, the [Field Projects](#itp-intro) put this chapter to work: thirteen short investigations, each answering one real question from start to report, such as [what is listening on my machines](#itp-inventory) and [something is wrong on this machine](#itp-triage).'''),
 ]
 
 terms = [

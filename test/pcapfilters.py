@@ -3,7 +3,7 @@
 import json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILTERS = [
-    'dns', 'tcp', 'udp', 'arp', 'icmp', 'http', 'tls', '!tcp', 'ip.addr == 192.168.1.60', 'ip.addr != 192.168.1.23', 'ip.src == 192.168.1.0/24',
+    'dns', 'tcp', 'udp', 'arp', 'icmp', 'http', 'tls', '!tcp', 'ip.addr == 192.168.1.60', 'ip.addr != 192.168.1.23', 'ip.addr !== 192.168.1.23', 'ip.addr === 192.168.1.23', 'ip.src all_eq 192.168.1.23', 'tcp.port any_ne 443', 'ip.addr ~= 192.168.1.23', 'ip.src == 192.168.1.0/24',
     'ip.dst == 203.0.113.0/24 && tcp.port == 443', 'tcp.flags.syn == 1 && tcp.flags.ack == 0', 'tcp.flags.syn == 1 && tcp.flags.ack == 1',
     'tcp.flags.reset == 1', 'tcp.flags == 0x012', 'tcp.port in {22, 80, 445}', 'tcp.dstport in {1..1024}', 'tcp.len > 0', 'frame.len > 200',
     'http.request.method == "POST"', 'http.request', 'http.response.code == 302', 'http.authorization', 'http contains "pass"', 'frame contains "hunter2"',
@@ -27,7 +27,8 @@ for sid in mine:
     for f in FILTERS:
         r = subprocess.run(['tshark', '-r', pc, '-Y', f, '-T', 'fields', '-e', 'frame.number'], capture_output=True, text=True)
         real = [int(x) for x in r.stdout.split()] if r.returncode == 0 else 'ERR ' + r.stderr.strip()[:80]
-        if real != mine[sid][f]:
+        both_refuse = str(real).startswith('ERR') and str(mine[sid][f]).startswith('ERR')   # the wording differs, the verdict does not
+        if real != mine[sid][f] and not both_refuse:
             bad += 1
             print('MISMATCH', sid, repr(f), '\n  tshark:', real, '\n  page:  ', mine[sid][f])
 print(len(FILTERS) * len(mine), 'filter checks,', bad, 'mismatches')

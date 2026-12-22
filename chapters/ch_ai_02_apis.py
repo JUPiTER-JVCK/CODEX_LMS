@@ -206,7 +206,9 @@ blocks = [
            return elapsed + wait + attempt <= limit
        ''',
        starter='def can_retry(limit, elapsed, wait, attempt):\n    return elapsed < limit',
-       check='assert not can_retry(5000,2000,2000,2000)\nassert can_retry(5000,2000,1000,2000)\nassert not can_retry(100,120,0,1)'),
+       check='assert not can_retry(5000,2000,2000,2000)\nassert can_retry(5000,2000,1000,2000)\nassert not can_retry(100,120,0,1)',
+       hints=['Add up what has passed, what has to be waited and what the attempt will take.', '“Exactly at the deadline” is allowed, so compare with `<=`.'],
+       why='A retry that cannot finish in time costs money and load and helps nobody. The waiting time counts as well, and it is the part that is most often forgotten.'),
     EX('ai-apis-ex-finish', 'Decide what the reader can see', 'py',
        'For a shortened Messages reply return the concatenated text blocks only for end_turn. Ignore non-text blocks. For any other stop reason or missing reason return None. Preserve spaces across fragments.',
        '''
@@ -222,7 +224,9 @@ blocks = [
        assert answer({"content":parts,"stop_reason":"max_tokens"}) is None
        assert answer({"stop_reason":"tool_use"}) is None
        assert answer({}) is None
-       '''),
+       ''',
+       hints=['`reply.get("stop_reason")` gives `None` if the field is missing.', 'Join only the blocks with `type == "text"`, and without anything in between.'],
+       why='A half answer that looks complete is worse than none. So the reason for stopping is checked before a single word is shown.'),
     EX('ai-apis-ex-sse', 'Read complete SSE messages', 'py',
        'Parse an already-decoded LF or CRLF stream with explicit data: fields. Return the data fields from events terminated by a blank line, ignoring comments and other fields. A field permits a single optional space after its colon.',
        '''
@@ -242,7 +246,9 @@ blocks = [
        print(event_data('event: message\\ndata: first\\ndata: second\\n\\ndata: [DONE]\\n\\n'))
        ''',
        starter='def event_data(text):\n    return []',
-       check='assert event_data("event: x\\r\\ndata: first\\r\\ndata:  second\\r\\n\\r\\n: comment\\ndata: [DONE]\\n\\ndata: partial") == ["first\\n second","[DONE]"]'),
+       check='assert event_data("event: x\\r\\ndata: first\\r\\ndata:  second\\r\\n\\r\\n: comment\\ndata: [DONE]\\n\\ndata: partial") == ["first\\n second","[DONE]"]',
+       hints=['Collect the data lines of one event in a list. An empty line ends the event.', 'Remove a `\\r` at the end of each line, and at most one space after the colon.'],
+       why='An event at the end without its empty line is not returned, because it may be incomplete. That is the rule of the standard, and it protects you when a connection breaks in the middle.'),
     CHECK('ai-apis-check', 'Check your understanding',
           Q('What is an endpoint?', [('An address and method for a request', True), ('The token budget', False)], 'The endpoint defines how clients enter the service.'),
           Q('Where does an app with a public browser UI keep API credentials?', [('Backend', True), ('Client bundle', False)], 'Anyone can read the downloaded client code.'),
@@ -258,7 +264,7 @@ blocks = [
     P('Use [Node.js](#node) for the local SSE example. Read the [Claude streaming protocol](https://platform.claude.com/docs/en/build-with-claude/streaming) and the [Claude Help Center](https://support.claude.com/en) for usage and the Console playground.'),
     P('The [HTML standard on event streams](https://html.spec.whatwg.org/multipage/server-sent-events.html) describes empty fields, comments, optional spaces and all three line endings. The exercise uses the LF and CRLF subset with explicit `data:` fields. Compare the parsing rules with the provider’s event vocabulary. Browser `EventSource` normally opens a GET request. A POST endpoint can still return this format to a streaming fetch client.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Continue to [Agents](#ai-agents) to validate and dispatch tool requests.'),
+    P('Next: [Prompts, Structured Output and Context](#ai-context), what to put into a request. Then [Retrieval](#ai-rag) finds the right documents for it, and [Agents](#ai-agents) validate and dispatch tool requests.'),
 ]
 CHAPTER = chapter('ai-apis', 'AI APIs: Requests, Streams and Gateways',
                   'Put a controlled application boundary around model requests.', 'ai-foundations', 95,

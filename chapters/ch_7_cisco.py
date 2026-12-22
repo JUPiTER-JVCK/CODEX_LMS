@@ -454,7 +454,7 @@ blocks = [
     CMD('service password-encryption', 'ios-sec', 'ios', 'Obscure plaintext passwords in the config with type 7.',
         '[no] service password-encryption',
         ['Hides line and `username ... password` passwords from shoulder-surfing in `show run`. Type 7 is trivially reversible, so it '
-         'is not real protection: use `secret` everywhere you can.'],
+         'is not real protection: use `secret` everywhere you can. Newer IOS XE releases warn about this command; see [below](#cisco/insecure).'],
         examples=[('ex', 'Before and after', '''
             Router(config)# line vty 0 4
             Router(config-line)# password cisco
@@ -552,6 +552,14 @@ blocks = [
             Router(config)# aaa authorization exec default group tacacs+ local''')],
         see=['username', 'line'], tags=['aaa'])
     ,
+
+    H3('Insecure commands are being phased out', 'insecure'),
+    P('''Cisco is retiring old, unsafe features in three steps. From IOS XE 17.18.2 on, the device writes a warning to its log when you use one. From 26.1.1 on (the number after 17.18), a new or factory-reset device starts in **secure mode** and rejects them. Later releases remove them for good, each at its own time. It concerns Telnet, file transfer and web management without encryption, the old SNMP versions and weakly stored passwords, among others. Which commands exactly depends on the release and the model, so ask the device:'''),
+    IOS('''
+        Router# show system insecure configuration
+        Router# show system insecure profile
+        Router# show system security mode'''),
+    P('''The first command lists what in **your** configuration is affected, the second what this release counts as insecure, and the third the current mode (from 26.1.1 on). An upgrade does not break a working network: if the old configuration contains such commands, the device adds the line `system mode insecure` by itself and carries on. Read that line as a list of things to do. Replace the commands one by one, then type `no system mode insecure`. Cisco keeps [the details for every feature](https://www.cisco.com/c/en/us/about/trust-center/resilient-infrastructure/insecure-feature-restrictions-on-ios-xe.html) on one page. Packet Tracer imitates older versions, which know nothing of all this.'''),
 
     H2('Interfaces', 'interfaces'),
     TABLE(['Name', 'Short', 'Example', 'Notes'], [
@@ -1400,6 +1408,7 @@ blocks = [
     TABLE(['Symptom', 'Likely cause', 'Fix'], [
         ['`% Invalid input detected at \'^\' marker`', 'wrong mode, or a typo at the caret', 'check the prompt; use `?` at the caret position'],
         ['`% Incomplete command`', 'a required argument is missing', 'add `?` at the end to see what comes next'],
+        ['a familiar command is rejected on IOS XE 26.1 or newer', 'it counts as insecure, and the device is in secure mode', '`show system insecure profile`, then the safe replacement; see [Insecure commands](#cisco/insecure)'],
         ['`% Ambiguous command`', 'the abbreviation matches several commands', 'type more letters'],
         ['`Translating "xyz"...domain server (255.255.255.255)`', 'mistyped word treated as a host name', '[[Ctrl]]+[[Shift]]+[[6]]; `no ip domain-lookup` in labs'],
         ['`% No password set` on telnet/SSH', 'no vty password or no enable secret', 'set `login local` and `enable secret`'],

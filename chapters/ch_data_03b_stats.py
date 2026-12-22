@@ -1,0 +1,169 @@
+from more import *
+
+blocks = [
+    P('Version B of a page converted 5.2% of visitors yesterday and version A 4.9%. Is B better? You asked a hundred customers and 63 were satisfied. How many of all your customers are? A sensor says 21.4 degrees and the one next to it 20.9. Which is right? Three different questions with one answer in common: it depends on how much the number would have changed if you had done it all again.'),
+    P('This chapter gives you a feeling for that wobble, first by simulation and then with a handful of formulas. No earlier statistics are needed.'),
+    H2('One sample is one roll of the dice', 'sampling'),
+    P('You want the average waiting time of all customers. You measure ten of them. Another ten would have given another average. The lab takes sample after sample from a population you can see, which is a luxury you never have in real life.'),
+    WIDGET('statsim', mode='clt', pop='skew', n=10),
+    P('Three things to notice. The averages gather round the true value. They spread much less than single customers do. And their histogram is a bell, although the population is nothing like a bell. The last fact is the **central limit theorem**, and it is the reason so much of statistics works with one curve.'),
+    P('The spread of the averages has a name, the **standard error**, and a formula: the standard deviation of the population divided by the square root of the sample size. The square root is bad news. To halve the uncertainty you need four times the data.'),
+    RUN('''
+    import random, statistics as st
+    random.seed(4)
+    wait = lambda: random.expovariate(1 / 20)          # average 20 minutes, very uneven
+
+    for n in [10, 40, 160, 640]:
+        means = [st.fmean(wait() for _ in range(n)) for _ in range(2000)]
+        print(f"samples of {n:3}: averages spread by {st.stdev(means):5.2f}   formula {20 / n ** 0.5:5.2f}")
+    '''),
+    LAB('montecarlo', 'The same square root at work somewhere else: throw darts to measure a circle. Multiply the number of darts by four and see how much closer the answers get.'),
+    H2('Say how sure you are', 'intervals'),
+    P('An estimate without a range is half an answer. A 95% **confidence interval** is a recipe that, used again and again on new samples, catches the true value 95 times out of 100. For an average the recipe is: the average, plus and minus 1.96 standard errors.'),
+    WIDGET('statsim', mode='ci', pop='bell', n=30),
+    P('Run fifty studies. Two or three intervals miss, and nothing about them looks suspicious. Then switch to **One in twenty** with a sample size of 10. Far more than 5% miss now. The recipe assumes that averages follow a bell, and ten draws from a rare event do not.'),
+    H3('Percentages need a better recipe'),
+    P('Success rates of tests, conversion rates and accuracies are proportions. The simple formula fails close to 0% and 100%, exactly where good systems live. A model that passes 20 of 20 tests has a simple interval of 100% to 100%, which is absurd. The **Wilson interval** behaves.'),
+    RUN('''
+    from math import sqrt
+
+    def wilson(passed, n, z=1.96):
+        p = passed / n
+        middle = (p + z*z / (2*n)) / (1 + z*z / n)
+        half = z * sqrt(p*(1-p)/n + z*z / (4*n*n)) / (1 + z*z / n)
+        return middle - half, middle + half
+
+    for passed, n in [(20, 20), (63, 100), (630, 1000), (1, 40)]:
+        low, high = wilson(passed, n)
+        print(f"{passed:3} of {n:4}: {passed/n:6.1%}   somewhere between {low:.1%} and {high:.1%}")
+    '''),
+    P('Twenty out of twenty means “at least 84%, probably”. Keep that sentence in mind when somebody shows you a perfect score on a small test.'),
+    H2('Is the difference real?', 'tests'),
+    P('Back to version A and version B. Suppose they are in truth equally good. How often would chance alone produce a difference at least as large as the one you saw? That probability is the **p-value**. If it is small, chance is a poor explanation. By habit “small” means below 0.05.'),
+    WIDGET('statsim', mode='ab', base=0.7, lift=0, n=100),
+    P('With no real difference, one comparison in twenty is called significant. That is not a flaw. It is what the 0.05 means. Now tick the box that looks at the data ten times and stops at the first good moment. The false alarms multiply, although every single look used the same honest formula.'),
+    P('Then give B a real advantage of 5 points and keep 100 trials. Most experiments miss it. The share that finds it is the **power** of the test. Raise the number of trials until power reaches 80%, and remember the number: small differences need thousands of trials, not hundreds.'),
+    H3('A test you can understand completely'),
+    P('You do not need a formula for this. If A and B are the same, the labels mean nothing, so shuffle them. Count how often a random labelling gives a difference as large as the real one.'),
+    RUN('''
+    import random
+    random.seed(1)
+    a = [12.1, 11.4, 13.0, 12.7, 11.9, 12.4, 13.3, 12.0]        # seconds, old version
+    b = [11.2, 11.9, 11.0, 12.2, 11.5, 10.8, 11.7, 11.6]        # seconds, new version
+    mean = lambda x: sum(x) / len(x)
+    seen = mean(a) - mean(b)
+
+    both, hits = a + b, 0
+    for _ in range(10_000):
+        random.shuffle(both)
+        hits += abs(mean(both[:8]) - mean(both[8:])) >= seen
+    print(f"difference {seen:.2f} s, as large by chance in {hits / 10_000:.2%} of shuffles")
+    '''),
+    P('This is a **permutation test**. It works for medians, for the largest value, for anything you can compute. Its cousin, the bootstrap, resamples the data to get an interval and is explained in [Data Science](#datascience).'),
+    TABLE(['A small p-value does not say', 'Because'], [
+        ['the difference is large', 'With a million visitors, 0.01 points can be “significant” and worthless.'],
+        ['the result is true with 95% probability', 'It says how odd the data are if there is no effect. How likely an effect was in the first place is another matter.'],
+        ['the change caused it', 'Only random assignment supports that. Comparing this week with last week does not.'],
+        ['the other nineteen ideas failed honestly', 'Test twenty useless ideas and one will look good. Report how many you tried.'],
+    ]),
+    H2('How new evidence should move you', 'bayes'),
+    P('A scanner flags malware. It catches 99% of bad files and wrongly flags 1% of good ones. It has just flagged a file. How worried should you be? Most people say 99%. Work it out with counts instead of percentages.'),
+    RUN('''
+    files, bad_share = 100_000, 0.001                  # one file in a thousand is bad
+    bad = files * bad_share
+    good = files - bad
+    true_alarms = bad * 0.99
+    false_alarms = good * 0.01
+    print(f"{true_alarms:.0f} true alarms, {false_alarms:.0f} false alarms")
+    print(f"a flagged file is bad with probability {true_alarms / (true_alarms + false_alarms):.0%}")
+    '''),
+    P('Nine percent. The rare event is swamped by the mistakes made on the common one. **Bayes’ rule** is this table in one line: what you believed before, weighted by how well each explanation predicts what you saw. It explains why security alarms drown analysts, why a positive test for a rare disease is repeated, and why a second, independent scanner is worth so much more than a slightly better first one.'),
+    EX('stats-ex-bayes', 'What does an alarm mean?', 'py',
+       'Write `posterior(prior, hit, false_alarm)`: the probability that something is bad after an alarm, given the share of bad cases before, the chance of an alarm for a bad case and the chance of an alarm for a good one. Then write `after(prior, alarms)`, where `alarms` is a list of `(hit, false_alarm)` pairs of independent scanners that all raised an alarm.',
+       '''
+       def posterior(prior, hit, false_alarm):
+           bad = prior * hit
+           good = (1 - prior) * false_alarm
+           return bad / (bad + good)
+
+       def after(prior, alarms):
+           for hit, false_alarm in alarms:
+               prior = posterior(prior, hit, false_alarm)
+           return prior
+       ''',
+       hints=['Of all alarms, which share comes from bad cases?', 'The answer after the first scanner is the starting point for the second.'],
+       starter='def posterior(prior, hit, false_alarm):\n    return hit\n\ndef after(prior, alarms):\n    return prior',
+       check='assert abs(posterior(0.001, 0.99, 0.01) - 0.0902) < 0.0005\nassert abs(posterior(0.5, 0.9, 0.1) - 0.9) < 1e-9\nassert after(0.2, []) == 0.2\nassert abs(after(0.001, [(0.99, 0.01), (0.99, 0.01)]) - 0.9075) < 0.001',
+       why='The result of the first alarm is the starting point for the second. That is allowed only if the scanners are independent. Two that use the same list of signatures make the same mistake, and the second alarm then says almost nothing new.'),
+    H2('When the data contain rubbish', 'robust'),
+    P('A least-squares line tries to please every point. One sensor with a loose cable can drag it anywhere. Two strategies help: use numbers that ignore extremes, such as the median, or search for the largest group of points that agree with each other.'),
+    LAB('ransac', 'Raise the share of outliers and compare the two lines. Then plant the decoy and see what “the largest group that agrees” can be fooled by.'),
+    TABLE(['Fragile', 'Sturdy', 'Costs you'], [
+        ['mean', 'median, trimmed mean', 'a little precision when the data are clean'],
+        ['standard deviation', 'median distance from the median, quartiles', 'less familiar to readers'],
+        ['least-squares line', 'RANSAC, least absolute error', 'more computing, a threshold to choose'],
+    ]),
+    H2('Two unsure sources are better than one', 'fusion'),
+    P('Your position is known in two ways. You can calculate it from the last one and your speed, or you can measure it with a noisy receiver. Average them, and give more weight to the one with less uncertainty. Repeat this every tenth of a second and you have a **Kalman filter**, which flies aircraft, steadies the dot on your map and tracks the drift of a clock.'),
+    LAB('kalman', 'Tell the filter that the sensor is terrible, then that it is perfect. Between the two lies a setting that follows the truth more closely than either source alone.'),
+    RUN('''
+    def combine(a, var_a, b, var_b):
+        weight = var_b / (var_a + var_b)                # trust the less uncertain one more
+        return weight * a + (1 - weight) * b, var_a * var_b / (var_a + var_b)
+
+    place, var = combine(20.9, 0.4 ** 2, 21.4, 0.2 ** 2)
+    print(f"best estimate {place:.2f} degrees, uncertainty {var ** 0.5:.2f}")
+    '''),
+    P('That settles the two thermometers from the first paragraph. The combined uncertainty, 0.18, is smaller than that of the better instrument. Bad data, honestly described, still help.'),
+    H2('Practice', 'practice'),
+    EX('stats-ex-permutation', 'Shuffle the labels', 'py',
+       'Write `p_value(a, b, stat, rounds, rng)`. `stat` is a function such as `statistics.median`. Compute the absolute difference between `stat(a)` and `stat(b)`. Shuffle all values together `rounds` times with `rng.shuffle`, split them into groups of the original sizes, and return the share of rounds in which the difference was at least as large.',
+       '''
+       def p_value(a, b, stat, rounds, rng):
+           seen = abs(stat(a) - stat(b))
+           both, hits = list(a) + list(b), 0
+           for _ in range(rounds):
+               rng.shuffle(both)
+               hits += abs(stat(both[:len(a)]) - stat(both[len(a):])) >= seen
+           return hits / rounds
+       ''',
+       hints=['Do not shuffle the caller’s lists. Make one new list.', 'True counts as 1 when you add it.'],
+       starter='def p_value(a, b, stat, rounds, rng):\n    return 0.05',
+       check='import random, statistics as st\nr = random.Random(2)\nassert p_value([1,2,3],[1,2,3], st.median, 200, r) == 1.0\nassert p_value(range(10), range(100,110), st.mean, 500, r) < 0.01\nx = [5,6,7,8]; p_value(x, [1,2], st.mean, 5, r); assert x == [5,6,7,8]\nassert 0.2 < p_value([1,5,9,4],[2,6,8,5,4], st.mean, 2000, r) <= 1',
+       why='If the labels meant nothing, any other distribution of them would be just as good. So you count how often chance alone does as well as reality did. No assumption about a bell curve is needed, and it works for the median too.'),
+    CHECK('stats-check', 'Check your understanding',
+          Q('You want an interval half as wide. How much more data do you need?', [('Four times as much', True), ('Twice as much', False)], 'Uncertainty shrinks with the square root of the sample size.'),
+          Q('A test passed 20 out of 20. What can you say?', [('The true rate is probably above about 84%', True), ('The true rate is 100%', False), ('Nothing at all', False)], 'The Wilson interval for 20 of 20 starts near 84%.'),
+          Q('You look at an experiment every morning and stop as soon as p < 0.05. What happens to false alarms?', [('There are more than 5%', True), ('They stay at 5%', False)], 'Every look is another chance for noise to cross the line. Fix the sample size in advance or use a method made for repeated looks.'),
+          Q('A detector with 99% accuracy flags something very rare. What do most alarms turn out to be?', [('False', True), ('True', False)], 'The many good cases produce more mistakes than the few bad cases produce hits.')),
+    H2('See it for real: SciPy', 'real'),
+    P('In your own scripts let a tested library do the arithmetic. This is the comparison from above, twice.'),
+    FILE('compare.py', '''
+    # python3 -m pip install scipy
+    import numpy as np
+    from scipy import stats
+
+    a = np.array([12.1, 11.4, 13.0, 12.7, 11.9, 12.4, 13.3, 12.0])
+    b = np.array([11.2, 11.9, 11.0, 12.2, 11.5, 10.8, 11.7, 11.6])
+
+    print(stats.ttest_ind(a, b, equal_var=False).pvalue)           # Welch's t-test
+    test = stats.permutation_test((a, b), lambda x, y: x.mean() - y.mean(), n_resamples=20_000, rng=1)
+    print(test.pvalue)
+    print(stats.binomtest(63, 100).proportion_ci(method="wilson"))
+    '''),
+    P('For planning, `statsmodels.stats.power` tells you how many trials you need before you start. [Seeing Theory](https://seeing-theory.brown.edu/) has more pictures of the ideas in this chapter.'),
+    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    P('Next: [Data Mining](#datamining) looks for patterns nobody asked about, which is where false alarms are most dangerous. The comparison of two versions returns in [Evaluating AI](#ai-evals).'),
+]
+
+CHAPTER = chapter('stats', 'Probability and Statistics You Can Watch',
+                  'How sure can you be? Samples, intervals, tests and evidence, by simulation.', 'datascience', 105,
+                  ['Explain why averages of samples form a bell', 'Give a success rate with an honest interval', 'Compare two versions without fooling yourself', 'Update a belief with Bayes’ rule'],
+                  blocks, [('standard error', 'the typical distance between an estimate and the truth across repeated samples'),
+                           ('confidence interval', 'a range from a recipe that catches the true value in a stated share of repetitions'),
+                           ('p-value', 'the probability of data at least this extreme if there is no effect'),
+                           ('power', 'the probability that a test notices a real effect of a given size'),
+                           ('permutation test', 'a test that shuffles labels to see what chance alone produces'),
+                           ('prior', 'the probability assigned before seeing the new evidence'),
+                           ('outlier', 'a value that does not follow the pattern of the rest')],
+                  part='data', file='28.031-stats.gm')

@@ -8,7 +8,7 @@ while true; do
   clear
   echo
   echo "   CODEX_LMS"
-  echo "   A hands-on course for your Mac terminal"
+  echo "   A hands-on course in computing"
   echo
   echo "   How do you want to open it?"
   echo

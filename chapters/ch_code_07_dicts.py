@@ -181,8 +181,8 @@ blocks = [
         '''),
 
     H2('Sets: have I seen this?', 'sets'),
-    P('''One more collection, small but handy: a **set** holds values with **no duplicates** and no order. Its job is the question "is this in here?" and the answer to "how many *different* ones?". Adding something that is already
-    in a set does nothing. (Python draws its sets in a sorted order; sets are officially unordered in both languages.)'''),
+    P('''One more collection, small but handy: a **set** holds values with **no duplicates**, and it has no positions: you cannot ask for the third one. Its job is the question "is this in here?" and the answer to "how many *different* ones?". Adding something that is already
+    in a set does nothing. (If you print one, do not rely on the order. Python promises none at all; JavaScript shows the values in the order in which you added them.)'''),
     STEP('How many different numbers?',
          '''
          seen = set()

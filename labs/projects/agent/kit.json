@@ -1,0 +1,13 @@
+{
+  "leash.py": "The assistant: tools, rules, loop, log",
+  "test_leash.py": "Nine tests with a model made of prepared answers",
+  "evals.py": "Twelve tasks for a real model",
+  "contacts.txt": "Who may get mail",
+  "notes/home/heating.md": "A note",
+  "notes/home/washing-machine.md": "A note",
+  "notes/garden/plan.md": "A note",
+  "notes/people/birthdays.md": "A note",
+  "notes/travel/narvik.md": "A note with a booking number",
+  "notes/outside/offer-roof.md": "A mail from a roofing company",
+  "notes/outside/newsletter.md": "A mail with a hidden trap"
+}

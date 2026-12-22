@@ -8,7 +8,7 @@ C = 'ble-pairing'
 
 blocks = [
     P('''**Bluetooth** is the wireless link between a phone and its watch, headphones, car, lock, thermostat and a hundred smaller things. Two quite different radios share the name. **Bluetooth Classic (BR/EDR)** streams audio and files over a continuous connection. **Bluetooth Low Energy (BLE)**, added in 2010 as part of Bluetooth 4.0, is built for devices that send a few bytes now and then and must run for years on a coin cell. Most new devices, and nearly everything in the smart-home and wearable world, speak BLE, so this chapter follows BLE from the first advertisement to an encrypted command, using a capture of a made-up smart lock.
-    The security questions are the ones from the Wi-Fi chapter, in a harder setting: how does a device with **no screen and no keyboard** agree a secret with a phone, how do keys survive between visits, and how does the link detect tampering and replay?'''),
+    The security questions are the ones from [the Wi-Fi chapter](#wifi), in a harder setting: how does a device with **no screen and no keyboard** agree a secret with a phone, how do keys survive between visits, and how does the link detect tampering and replay?'''),
     CALLOUT('warn', 'Only test what is yours',
             'The capture in this chapter is made up. If you later look at real Bluetooth devices, use your own, in your own space. Interfering with, tracking or connecting to other people\'s devices is illegal in most places. Real BLE sniffing needs special hardware (a Bluetooth LE sniffer dongle) and, for connections, catching the connection request on air, which is why captures of other people\'s sessions are rare and are not what this chapter is about.'),
 
@@ -25,16 +25,16 @@ blocks = [
     H2('The BLE stack', 'stack'),
     P('''A BLE device is a **controller** (the radio and the link layer, usually one chip) and a **host** (everything above it, often on a phone\'s main processor) that talk through the **Host Controller Interface (HCI)**. Each layer has a job, and each shows up in a capture as its own protocol:'''),
     ASCII('''
-      ⟪b:GAP⟫   Generic Access Profile      who is visible, who may connect, which security level is needed
-      ⟪b:GATT⟫  Generic Attribute Profile    services and characteristics ("battery level", "lock state")
-      ⟪b:ATT⟫   Attribute Protocol           read, write, notify on numbered attributes
-      ⟪g:SMP⟫   Security Manager Protocol    pairing and key distribution          ⟪y:(L2CAP channel 6)⟫
-      ⟪b:L2CAP⟫ Logical Link Control         multiplexes channels over the link; ATT is channel 4
+      ⟪b:GAP⟫    Generic Access Profile      who is visible, who may connect, which security level is needed
+      ⟪b:GATT⟫   Generic Attribute Profile   services and characteristics ("battery level", "lock state")
+      ⟪b:ATT⟫    Attribute Protocol          read, write, notify on numbered attributes
+      ⟪g:SMP⟫    Security Manager Protocol   pairing and key distribution  ⟪y:(L2CAP channel 6)⟫
+      ⟪b:L2CAP⟫  Logical Link Control        multiplexes channels over the link; ATT is channel 4
       ──────────────────────────────  ⟪d:HCI: host to controller (some captures are taken here)⟫  ──────────
-      ⟪g:LL⟫    Link Layer                   advertising, connections, channel hopping, CRC, encryption
-      ⟪d:PHY⟫   Physical layer               2.4 GHz radio: LE 1M, 2M or Coded
+      ⟪g:LL⟫     Link Layer                  advertising, connections, channel hopping, CRC, encryption
+      ⟪d:PHY⟫    Physical layer              2.4 GHz radio: LE 1M, 2M or Coded
     '''),
-    P('''The capture below is taken **at the link layer** (Wireshark link type 256, "Bluetooth LE Link Layer with a pseudo-header"), the way a sniffer dongle records what is on the air. The **pseudo-header** (10 bytes before the link-layer packet) is capture metadata, like Radiotap in the Wi-Fi chapter: the radio channel, signal strength, the access address the sniffer followed, and flags saying the packet was dewhitened and its CRC checked.'''),
+    P('''The capture below is taken **at the link layer** (Wireshark link type 256, "Bluetooth LE Link Layer with a pseudo-header"), the way a sniffer dongle records what is on the air. The **pseudo-header** (10 bytes before the link-layer packet) is capture metadata, like Radiotap in [the Wi-Fi chapter](#wifi): the radio channel, signal strength, the access address the sniffer followed, and flags saying the packet was dewhitened and its CRC checked.'''),
 
     H2('Advertising: how a device says "I am here"', 'adv'),
     P('''A BLE peripheral that wants to be found sends **advertising packets** on three fixed channels (37, 38 and 39, at 2402, 2426 and 2480 MHz, chosen to sit between the busiest Wi-Fi channels). Every advertising packet uses the same **access address**, `0x8e89bed6`, and starts with a two-byte header: the packet type, a flag for whether the sender\'s address is random, and a length. The types that matter here:'''),
@@ -81,7 +81,7 @@ blocks = [
     Each data packet then carries a 2-byte header (the LLID, sequence bits **NESN** and **SN** for acknowledgement and retransmission, a "more data" bit, and a length), a payload, and a **CRC-24**. The CRC catches radio errors; it is **not** a security feature, because it is unkeyed (compare the MIC below).'''),
 
     H2('Hands on: the capture', 'capture'),
-    P('''The workbench below holds **`ble-pairing.pcap`**, 17 packets: advertising, connection, pairing, encryption start, and one encrypted command. Use it as you did in the Wi-Fi chapter. Download it and open it in Wireshark: it dissects as *Bluetooth Low Energy Link Layer*, with the SMP pairing messages decoded. (Wireshark 4.2 cannot decrypt BLE link-layer traffic itself; the encrypted packets show as opaque, and the script later in this chapter does the decryption.)'''),
+    P('''The workbench below holds **`ble-pairing.pcap`**, 17 packets: advertising, connection, pairing, encryption start, and one encrypted command. Use it as you did in [the Wi-Fi chapter](#wifi). Download it and open it in Wireshark: it dissects as *Bluetooth Low Energy Link Layer*, with the SMP pairing messages decoded. (Wireshark 4.2 cannot decrypt BLE link-layer traffic itself; the encrypted packets show as opaque, and the script later in this chapter does the decryption.)'''),
     WCAP(C, [
         {'q': 'What is the advertised device name?', 'ok': ['LabLock'], 'hint': 'Packet 1, the Advertising data field.'},
         {'q': 'What connection interval (in milliseconds) does the CONNECT_IND set?', 'ok': ['30', '30 ms', '30ms'], 'hint': 'Packet 4. The field counts in units of 1.25 ms.'},
@@ -141,7 +141,7 @@ blocks = [
             'Legacy pairing (Bluetooth 4.0 and 4.1) derives a 128-bit **temporary key (TK)** that depends on the method: all zeros for Just Works, the 6-digit passkey (padded) for Passkey Entry, the OOB value for OOB. Each side picks a random 128-bit number (**Mrand** from the phone, **Srand** from the lock) and first sends a **confirm value** that commits to it, `c1(TK, rand, PairingRequest, PairingResponse, address types, addresses)`, an AES-based function of the random number, the TK and the *whole feature exchange*. Only after both commitments are exchanged does each side reveal its random number (the "Pairing Random" messages), and the receiver checks that it matches the commitment. Then both compute the **short-term key (STK)** as `s1(TK, Srand, Mrand)` and encrypt the link with it. The commit-then-reveal order stops either side choosing its random number after seeing the other\'s.'),
     P('''Notice what is *in* those values: the confirm value is a function of the TK and of the pairing request and response, and the packets say so. You can test it. This script (it needs `pip3 install cryptography`) recomputes `c1` for both devices from what is in the capture and checks it against the confirm values that were sent, then uses a **key you give it** to check and decrypt the encrypted packets:'''),
     FILE('ble_check.py', open(os.path.join(LAB, 'ble_check.py')).read()),
-    P('''The lab link key for this capture is `1b9b621dbefcab5b1be68611aa5eb8a0` (a made-up STK that belongs to this file; in a real pairing no one hands it to you). Run it, then change one bit of the **encrypted data** in packet 16 and run it again, and then change one bit of the **pairing request** in packet 5 and run it a third time. The `tamper.py` helper from the Wi-Fi chapter flips one bit of one byte of one packet; offsets are relative to the start of the frame as stored in the file:'''),
+    P('''The lab link key for this capture is `1b9b621dbefcab5b1be68611aa5eb8a0` (a made-up STK that belongs to this file; in a real pairing no one hands it to you). Run it, then change one bit of the **encrypted data** in packet 16 and run it again, and then change one bit of the **pairing request** in packet 5 and run it a third time. The `tamper.py` helper from [the Wi-Fi chapter](#wifi) flips one bit of one byte of one packet; offsets are relative to the start of the frame as stored in the file:'''),
     TERM('''
     $ python3 ble_check.py ble-pairing.pcap 1b9b621dbefcab5b1be68611aa5eb8a0
     initiator confirm value matches c1(TK, random, ...): True
@@ -202,6 +202,7 @@ blocks = [
         ['Reconnection and bonding flaws', '**BLESA**, 2020: weak authentication when a bonded device reconnects; **BIAS**, 2020: impersonating a bonded device', 'security must hold on *reconnect*, not only on the first pairing'],
         ['Cross-transport key derivation', '**BLURtooth**, 2020: keys derived on one radio (BR/EDR or LE) could overwrite keys of the other', 'two radios in one device share a key store, so their policies must agree'],
         ['Method confusion', '2021: tricking two devices into using different pairing methods so a man in the middle is not detected', 'both sides must confirm the method they use'],
+        ['Shortcuts on top of pairing', '**WhisperPair**, 2026: many headphones with Google Fast Pair answered a pairing request although nobody had put them into pairing mode, so a stranger nearby could connect', 'a convenient second way in must obey the same rule as the first; update the firmware of headphones too'],
         ['Privacy and tracking', 'fixed addresses and identifying advertising data', 'use resolvable private addresses; put nothing identifying in advertisements'],
     ], 'Published weaknesses by class'),
     P('''Two other pieces belong on the map. **Bluetooth Mesh** (a different thing from Zigbee and Thread, though used in similar lighting installations) layers a many-to-many network over BLE advertising, with separate **network keys**, **application keys** and per-device **device keys**, and replay protection by sequence number. **Bluetooth Classic** pairing uses **Secure Simple Pairing**, with the same association models as above, and in **Secure Connections** mode it uses AES-CCM like BLE.'''),
@@ -213,7 +214,7 @@ blocks = [
        '**Bonding and reconnection:** can a bonded phone be removed? Does reconnecting re-authenticate? Is there a factory-reset path that exposes the device?',
        '**Firmware:** are updates signed and checked, over a link that needs authentication?',
        '**Behaviour on error:** does a failed pairing or an oversize packet crash the device?'),
-    P('''The testing chapter at the end of this section turns these into a checklist and a method. Next: the low-power mesh protocols that sit in smart homes, [Zigbee, Thread and Matter](#lowpower), which solve the same problems with a different radio, IP networking, and a commissioning step that is even more important, because the devices are meant to stay in a house for ten years.'''),
+    P('''[The testing chapter](#wltest) at the end of this section turns these into a checklist and a method. Next: the low-power mesh protocols that sit in smart homes, [Zigbee, Thread and Matter](#lowpower), which solve the same problems with a different radio, IP networking, and a commissioning step that is even more important, because the devices are meant to stay in a house for ten years.'''),
 
     EX('ble-ex-ad', 'Parse the advertising data', 'py',
        '''Advertising data is a list of AD structures, each `length, type, value` where `length` counts the type byte plus the value. Write `parse_ad(data)` that returns a list of `(type, value_bytes)` and use it on the lock\'s advertising data, `02 01 06 08 09 4c 61 62 4c 6f 63 6b 03 03 0f 18`. Print the device name (type `0x09`) decoded as text.''',

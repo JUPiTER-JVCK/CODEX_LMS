@@ -4,7 +4,6 @@ from lib import *
 # configuration (an IAM policy, a container spec, an OAuth redirect list), never a live cloud account.
 
 blocks = [
-    P('See [AI Agents](#ai-agents/environment) for tool capability boundaries and permission checks.'),
     P('''Every chapter so far has been about one host, one protocol, one application. Most organisations today do not run a rack of servers you could point `nmap` at; they run identity providers, cloud consoles, container platforms and a supply chain of other people\'s code, stitched together by
     APIs and automation. The attack surface moved there with them, and so did real breaches: a leaked cloud key, an over-broad permission, a poisoned dependency and a stolen SSO session now cause more damage, more often, than a classic network exploit. This chapter is a map of that surface, built
     entirely from ideas the course has already given you, pointed at a bigger target.'''),
@@ -63,7 +62,7 @@ blocks = [
        ''',
        hints=['`set(stmt["action"]) <= HARMLESS_WILDCARD_ACTIONS` is true only when every action in the statement is in the harmless set.', 'A `Deny` statement is never a privilege risk by itself, however broad it is: skip it before checking for wildcards.'],
        why='''`WideDeploy` is the finding most beginners miss: it names specific actions, not `*`, but a wildcard **resource** lets it start or terminate *any* instance in the account, which is exactly as broad in practice as `ec2:*` would be. Reading "no wildcard action" as "this is fine" is the IAM
-       equivalent of trusting a sudo rule because it only names one program, from [chapter 10](#hack-priv): the scope the privilege applies to matters exactly as much as the privilege itself.''',
+       equivalent of trusting a sudo rule because it only names one program, from [Privilege Escalation](#hack-priv): the scope the privilege applies to matters exactly as much as the privilege itself.''',
        starter='''
        HARMLESS_WILDCARD_ACTIONS = {"s3:ListAllMyBuckets", "iam:ListUsers", "sts:GetCallerIdentity"}
 
@@ -88,15 +87,15 @@ blocks = [
        assert out.strip().split("\\n") == ["FullAdmin", "WideDeploy"], repr(out)
        '''),
     TABLE(['Cloud mistake', 'Analogue from an earlier chapter', 'Standard check'], [
-        ['Wildcard IAM policy', 'a general-purpose SUID binary ([chapter 10](#hack-priv))', 'AWS IAM Access Analyzer, Prowler, ScoutSuite'],
+        ['Wildcard IAM policy', 'a general-purpose SUID binary ([Privilege Escalation](#hack-priv))', 'AWS IAM Access Analyzer, Prowler, ScoutSuite'],
         ['Public storage bucket/blob', 'a world-readable share ([SMB enumeration](#hack-enum))', 'provider console\'s own public-access warnings; S3 bucket names are also guessable from a company\'s naming convention, the same [OSINT](#hack-osint) habit that finds subdomains'],
-        ['Long-lived access keys on a laptop or in CI', 'a leaked SSH private key ([chapter 2](#hack-osint), [chapter 7](#hack-ssh))', 'short-lived credentials via OIDC federation instead of a stored key; secret scanning on every push'],
-        ['An exposed management API or dashboard with default credentials', 'the enumeration checklist in [chapter 4](#hack-enum)', 'authenticate every management surface; never expose it to the public Internet at all if a VPN or bastion will do'],
+        ['Long-lived access keys on a laptop or in CI', 'a leaked SSH private key ([OSINT](#hack-osint), [SSH](#hack-ssh))', 'short-lived credentials via OIDC federation instead of a stored key; secret scanning on every push'],
+        ['An exposed management API or dashboard with default credentials', 'the enumeration checklist in [Active Reconnaissance](#hack-enum)', 'authenticate every management surface; never expose it to the public Internet at all if a VPN or bastion will do'],
     ], 'Cloud weaknesses, read as familiar ideas at scale'),
 
     WIDGET('hkiam'),
     H2('Containers: one misconfigured flag, the whole host', 'containers'),
-    P('''[Chapter 1](#hack-rules) had you run a deliberately vulnerable container with `-p 127.0.0.1:3000:3000` specifically so it could not reach the rest of your network. The flags that make a container **safer by default** also have risky opposites, and they appear constantly in real manifests because
+    P('''In [Rules, Law and Your Lab](#hack-rules) you ran a deliberately vulnerable container with `-p 127.0.0.1:3000:3000` specifically so it could not reach the rest of your network. The flags that make a container **safer by default** also have risky opposites, and they appear constantly in real manifests because
     they are also the flags that make something "just work" fastest during development.'''),
     TABLE(['Setting', 'Risky value', 'Why it matters', 'Safer default'], [
         ['`privileged`', '`true`', 'the container gets nearly all of the host kernel\'s capabilities: a process that escapes the application can often escape the container entirely', '`false`; grant individual capabilities only if genuinely needed'],
@@ -175,7 +174,7 @@ blocks = [
     P('''Modern login almost never means "type a password into this one site": it means being redirected to an identity provider (Google, Microsoft, Okta, your company\'s own SSO) and coming back with a token that proves who you are. The handoff between "go there" and "come back" is itself a
     protocol with a trust question, and it is where real, repeated vulnerabilities have been found: the **redirect URI**.'''),
     P('''An OAuth client registers, in advance, which URIs it is allowed to be sent back to after login. If the identity provider checks that URI loosely, an attacker can register or control a URI that merely **starts with** an allowed value, and have authorisation codes or tokens delivered to a
-    server of their own instead. The fix is the same lesson [chapter 1\'s](#hack-rules) scope checker taught about domain names: match **exactly**, or against an explicit, closed set, never with `startswith`.'''),
+    server of their own instead. The fix is the same lesson the scope checker in [Rules, Law and Your Lab](#hack-rules) taught about domain names: match **exactly**, or against an explicit, closed set, never with `startswith`.'''),
     WIDGET('hkoauth'),
     EX('hack-modern-ex-redirect', 'Validate an OAuth redirect URI correctly', 'py',
        '''Write `is_allowed(uri, registered)`, where `registered` is a set of exact redirect URIs. Return `True` only when `uri` is **exactly** one of `registered`. Then write `naive_is_allowed(uri, registered)`, which (incorrectly, for comparison) returns `True` when `uri` **starts with** any registered
@@ -200,7 +199,7 @@ blocks = [
        ''',
        hints=['`in` against a set is an exact match.', '`str.startswith` only checks a prefix, which is exactly the bug: the registered URI is a prefix of plenty of other, attacker-chosen URIs.'],
        why='''`https://app.lab.test/auth/callback.evil.test` passes the naive check because the registered URI is, character for character, a prefix of it, even though it is a completely different host once a browser parses it. This is the identical mistake as checking a scope with `"lab.test" in name`
-       back in [chapter 1](#hack-rules), wearing an OAuth costume. Real identity providers additionally parse the URI properly (scheme, host, path) rather than comparing raw strings at all, which closes a second family of tricks (case, encoding, trailing dots) that exact string matching alone can still miss.''',
+       back in [Rules, Law and Your Lab](#hack-rules), wearing an OAuth costume. Real identity providers additionally parse the URI properly (scheme, host, path) rather than comparing raw strings at all, which closes a second family of tricks (case, encoding, trailing dots) that exact string matching alone can still miss.''',
        starter='''
        REGISTERED = {"https://app.lab.test/auth/callback"}
        ATTEMPTS = [
@@ -230,7 +229,9 @@ blocks = [
     CALLOUT('why', 'Consent phishing: the same handoff, attacked from the other side',
             'Redirect-URI validation protects the *provider\'s* side of the handoff. **Consent phishing** attacks the *user\'s* side of it: a real OAuth flow, through a real identity provider, asking a victim to grant a malicious but plausibly named third-party app permissions ("read your mail", "access your '
             'files") that look like a normal login prompt. No password or token is stolen; the user grants legitimate access to the wrong party, on purpose, because the request looked ordinary. There is no code to show for this one; the defence is entirely procedural: review what third-party apps your '
-            'organisation\'s users have authorised, and treat an OAuth consent screen with the same suspicion [chapter 6](#hack-identity) taught for a phishing email, because it increasingly *is* one.'),
+            'organisation\'s users have authorised, and treat an OAuth consent screen with the same suspicion [User and Identity Security](#hack-identity) taught for a phishing email, because it increasingly *is* one.'),
+    P('''The newest holder of such tokens is not a person. An **AI agent** reads your mail or changes your calendar with whatever rights you gave it, and a text it reads on the way can talk it into something else. [AI Agents](#ai-agents/environment) shows how to limit its tools,
+    and [AI Security](#ai-security/trifecta) which combination of rights is the dangerous one.'''),
 
     H2('The software supply chain', 'supply'),
     P('''[Node.js](#node) already taught you to read a `package.json` version range, and its semver-ranges lab showed exactly what `^`, `~` and a bare comparator each allow. Read that lesson again as a security control: every one of those ranges is a promise that **whoever
@@ -256,7 +257,7 @@ blocks = [
             'The Docker socket lets a container control the Docker daemon itself, and privileged mode removes most of the isolation that would otherwise limit the damage, together amounting to host-level control from inside a single build job.'),
           Q('Why is checking a redirect URI with `uri.startswith(registered_value)` a security bug rather than a convenience?',
             [('It is slower than an exact match', False), ('A registered URI that is a prefix of a longer, attacker-chosen URI passes the check even though the host or path differs entirely', True), ('startswith does not work on URLs', False), ('It only affects HTTP, never HTTPS', False)],
-            'A string that merely begins with the registered value can belong to a completely different host once properly parsed, exactly the "contains" versus "exact match" mistake from chapter 1\'s scope checker, here deciding where an OAuth token is delivered.'),
+            'A string that merely begins with the registered value can belong to a completely different host once properly parsed, exactly the "contains" versus "exact match" mistake from the scope checker in [Rules, Law and Your Lab](#hack-rules), here deciding where an OAuth token is delivered.'),
           Q('What makes dependency confusion different from a typosquatting attack?',
             [('They are the same attack', False), ('Typosquatting relies on a misspelled name; dependency confusion exploits name resolution between a private and public registry with the identical, correct name', True), ('Dependency confusion only affects Python', False), ('Typosquatting requires compromising the real maintainer', False)],
             'Dependency confusion needs no typo at all: a build system that is not told to prefer its private registry for a given name can pull a same-named public package instead, purely from how resolution is configured.'),
@@ -276,7 +277,7 @@ blocks = [
             P('''Run `npm audit` (or the equivalent for your language) on a real project, read every finding rather than only the summary count, and update or replace the one dependency you are least confident about, pinning its version explicitly afterward.''')),
     H2("See it for real: containers, packages and secrets", "real"),
     P("The modern attack surface is mostly things you already use. Look at them."),
-    H3("Containers"),
+    H3("Containers", "real-containers"),
     SH("docker run --rm alpine id"),
     SH("docker image history alpine"),
     P("The first shows the user a container runs as by default (root); the second lists every layer that went into the image."),

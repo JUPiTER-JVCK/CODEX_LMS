@@ -1,0 +1,201 @@
+from more import *
+
+blocks = [
+    P('A shop’s order page took 40 milliseconds when it opened and takes nine seconds now. The code has not changed. The table has: it grew from two thousand rows to four million. Somebody adds one line of SQL, `CREATE INDEX`, and the page is back at 40 milliseconds. This chapter is about what that line did, what it costs, and how to find out which line your own database needs.'),
+    H2('A table is a stack of pages', 'pages'),
+    P('A database does not read rows from disk. It reads **pages**, blocks of a fixed size: 4 KB in SQLite, 8 KB in PostgreSQL, 16 KB in MySQL’s InnoDB. To see one row it loads the whole page the row lives in. So the cost of a query is, to a first approximation, the number of pages it touches.'),
+    RUN('''
+    rows, row_bytes, page = 4_000_000, 120, 8192
+    per_page = page // row_bytes
+    pages = rows // per_page
+    print(per_page, "rows on a page,", f"{pages:,} pages,", pages * page // 10**6, "MB")
+
+    for name, read_page in [("spinning disk, one after the other", 0.00005), ("spinning disk, jumping about", 0.008), ("SSD, jumping about", 0.0001), ("SSD, one after the other", 0.000004), ("already in memory", 0.0000002)]:
+        print(f"{name:36} whole table {pages * read_page:8.2f} s   one page {read_page * 1000:7.4f} ms")
+    '''),
+    P('Reading everything is a **full scan**. It is not always wrong. If the question needs most of the rows, a scan is the best plan there is. It is wrong when the question needs three rows out of four million, and the database has no way to know where they are.'),
+    H2('An index is a second, sorted copy', 'btree'),
+    P('An index stores one column, sorted, with a pointer from every value to its row. Sorted data can be searched by halving: twenty-two steps find one value among four million. Databases do better by using a tree whose nodes are pages. One page holds a few hundred keys, so each step down the tree divides the remaining data by a few hundred instead of by two.'),
+    LAB('btree', 'Insert keys one at a time and wait for a page to fill. It splits in the middle and sends one key up to its parent. Every leaf stays at the same depth, whatever order you insert in.'),
+    RUN('''
+    import math
+    keys_per_page = 300
+    for rows in [10_000, 1_000_000, 100_000_000, 10_000_000_000]:
+        depth = math.ceil(math.log(rows) / math.log(keys_per_page))
+        print(f"{rows:>14,} rows   {depth} pages from root to leaf   halving would take {math.ceil(math.log2(rows))} steps")
+    '''),
+    P('Ten billion rows, five pages. The top of the tree is used by every lookup and is almost always in memory already, so in practice a lookup reads one or two pages from disk. In the usual **B+tree** all pointers to rows are in the leaves, and the leaves are chained together. That is why an index also answers `BETWEEN`, `ORDER BY` and `min()`: find the first leaf, then walk along the chain.'),
+    H2('Ask the database what it will do', 'plans'),
+    P('SQL says what you want. The **planner** decides how to get it. `EXPLAIN QUERY PLAN` prints the decision. The table below has 120,000 log lines and no index apart from its primary key. Run the query and note the time. Then press **Explain plan**.'),
+    SQL("SELECT count(*), sum(bytes) FROM events WHERE user_id = 1234;", db='events', title='Before', about='The first run also builds the table, so run it twice before you believe the time.'),
+    P('`SCAN events` means: every row, every time. Now give it an index. The box below creates one and then asks the same question.'),
+    SQL('''
+    CREATE INDEX IF NOT EXISTS ev_user ON events(user_id);
+    SELECT count(*), sum(bytes) FROM events WHERE user_id = 1234;
+    ''', db='events', title='After', about='Run it twice: the first run pays for building the index. To see the plan, delete the first line and press **Explain plan**. SCAN has become SEARCH.'),
+    H3('Four ways to have an index and not use it'),
+    TABLE(['The query says', 'What happens', 'Instead'], [
+        ["`WHERE lower(name) = 'east'`", 'The index is sorted by `name`, not by `lower(name)`.', 'Index the expression, or store the value in one form.'],
+        ["`WHERE name LIKE '%rt1'`", 'A sorted list helps when you know the beginning, not the end.', 'A full-text or trigram index.'],
+        ['`WHERE price + 10 > 500`', 'The column is hidden inside a calculation.', '`WHERE price > 490`'],
+        ['Index on `(site, kind)`, query on `kind`', 'Like looking up a first name in a phone book sorted by surname.', 'Put the column you always filter by first.'],
+    ]),
+    SQL('''
+    SELECT kind, count(*) AS n
+    FROM events
+    WHERE substr(logged_at, 1, 10) = '2026-02-14'
+    GROUP BY kind;
+    ''', db='events', setup='CREATE INDEX ev_time ON events(logged_at);', title='Rescue this query', about='There is an index on `logged_at`, and the plan still says SCAN. Rewrite the WHERE clause so that it can be used.', tasks=(
+        ('The same result, with a plan that says SEARCH.', "SELECT kind, count(*) FROM events WHERE logged_at >= '2026-02-14' AND logged_at < '2026-02-15' GROUP BY kind", 'Compare the bare column with two bounds: from midnight, up to but not including the next midnight.'),
+    )),
+    H3('An index that contains the answer'),
+    P('After an index search the database still has to visit each matching row in the table to fetch the other columns. If the index already holds every column the query needs, that visit is saved. This is a **covering index**. Explain the query below. Then remove `bytes` from the index in your head and say what would change.'),
+    SQL('SELECT sum(bytes) FROM events WHERE user_id = 1234;', db='events', setup='CREATE INDEX ev_cover ON events(user_id, bytes);', title='No visit to the table', about='The plan says COVERING INDEX.'),
+    H3('Why not index everything?'),
+    P('Every insert, update and delete must also change every index. An index takes space, competes for memory, and gives the planner one more thing to consider. A table with twelve indexes has twelve sorted copies to maintain. Add an index for a query you have measured, and drop the ones nobody uses.'),
+    H2('How the planner chooses', 'planner'),
+    P('For a query over three tables there are several orders in which to join them, and they give the same rows at very different cost. The planner estimates, from statistics about the data, how many rows each step will produce, and picks the cheapest order. When the statistics are old, the estimate is wrong, and a query that was fast yesterday is slow today with nothing changed.'),
+    LAB('queryplan', 'Drag the selectivity of the filter and watch the six orders change places. Then click the worst one and read how many rows it would carry through the middle.'),
+    H3('Three ways to join'),
+    P('A nested loop compares every pair, and is unbeatable when one side is tiny or indexed. A hash join builds a dictionary of the smaller side. A sort-merge join walks through two sorted lists together. You choose none of them directly, but the plan names them, and a nested loop over two large tables is the most common reason for a nine-second page.'),
+    LAB('joins', 'Same tables, same result, three amounts of work. Add rows to one side and compare how the counts grow.'),
+    LAB('gracejoin', 'What if neither table fits in memory? Step through the partitioning: matching keys always land in the same pair of buckets, so each pair can be joined alone.'),
+    H2('Memory decides the speed', 'cache'),
+    P('A database keeps recently used pages in memory, in a **buffer pool**. When it is full, reading a new page means throwing out an old one. Which one? A good guess keeps the hit rate at 99%. The difference between 99% and 95% sounds small and means five times as many trips to disk.'),
+    LAB('pagereplace', 'Play the same sequence of requests against four strategies. Then give FIFO one more frame and watch it make more mistakes, not fewer.'),
+    P('LRU, “throw out what was used longest ago”, has a weakness: one full scan of a large table pushes everything useful out of memory. That is why databases use variants which make a page prove itself before it may stay.'),
+    H2('Built for writing: the LSM tree', 'lsm'),
+    P('A B-tree changes pages in place, so inserting rows in random order writes to pages all over the file. Systems that take in millions of events per second do something else. They collect writes in memory, keep them sorted, and from time to time write the whole batch out as a new file that is never changed again. Reads then have to look in several files. In the background, files are merged.'),
+    LAB('lsm', 'Write until the memory table flushes, several times. Then read a key that lives in the oldest file and count the files searched. Compact, and read it again.'),
+    P('RocksDB, Cassandra, and the storage layers of many cloud databases work this way. The choice is a trade between three costs: reading, updating, and space. Improve two and the third gets worse.'),
+    LAB('rum', 'Grow the data set and see which design keeps reads cheap, which keeps writes cheap, and what each one gives up for it.'),
+    H2('Built for analysis: columns', 'columns'),
+    P('“Average latency per site over a year” touches two columns of a table with forty. A row store reads all forty, because they lie next to each other on the page. A **column store** keeps each column in its own place. It reads two, and because neighbouring values are alike, they compress extremely well.'),
+    LAB('columnar', 'Compare a sorted column with few different values, the same values shuffled, and unique IDs. Two of them shrink and one does not. Say why before you read the explanation.'),
+    RUN('''
+    from itertools import groupby
+    import zlib
+
+    site = ["East"] * 4000 + ["North"] * 3000 + ["West"] * 3000        # sorted
+    raw = sum(len(s) + 1 for s in site)
+    codes = {name: i for i, name in enumerate(sorted(set(site)))}
+    dictionary = len(site) + sum(len(k) + 1 for k in codes)              # one byte per row
+    runs = [(codes[k], len(list(g))) for k, g in groupby(site)]
+    print("raw text        ", raw, "bytes")
+    print("dictionary      ", dictionary)
+    print("run lengths     ", len(runs) * 5 + sum(len(k) + 1 for k in codes), runs)
+    print("general zlib    ", len(zlib.compress("\\n".join(site).encode())))
+    ''',),
+    P('Run-length encoding does more than save space. To count the rows from East the engine reads one pair, `(0, 4000)`, and never looks at four thousand rows. For columns with few distinct values, bitmaps go one step further: a filter becomes an AND of two long rows of bits.'),
+    LAB('bitmapindex', 'Click together a filter from three columns and follow it through the bits. No row is opened until the very end.'),
+    LAB('roaring', 'Add a few scattered numbers, then a dense block. Each region of the number line picks the cheapest container for itself.'),
+    TABLE(['', 'Row store', 'Column store'], [
+        ['Examples', 'SQLite, PostgreSQL, MySQL', 'DuckDB, ClickHouse, BigQuery, Parquet files'],
+        ['Good at', 'one order, all of it, now', 'one number about all orders'],
+        ['A write', 'changes one page', 'waits to be part of a batch'],
+        ['Typical question', '“show order 1234”', '“revenue per week and country”'],
+    ]),
+    H2('Other kinds of index', 'other-indexes'),
+    P('Sorted order is not the only useful order. If you only ever ask for exact matches, hashing the key gets you to the right page in one step, at the price of losing ranges.'),
+    LAB('exthash', 'Insert keys until a bucket overflows. Only that bucket splits. When the directory has to double, it copies pointers and leaves the keys alone.'),
+    P('“The nearest charging station” needs an order in two dimensions, and there is none: points that are close on the map can be far apart in any sorted list. Two ways out are to cut the map into boxes with names that sort well, or to build a tree that splits the plane again and again.'),
+    LAB('geohash', 'Compare two places in the same city, then two on either side of a grid line. Neighbours usually share a prefix, and at the edges they do not. Real systems therefore search the surrounding boxes too.'),
+    LAB('kdtree', 'Move the query point and count how many of the points it really compares. Every split that is farther away than the best match so far cuts off half of what is left.'),
+    P('The same idea in hundreds of dimensions finds “the most similar document”. There the exact trees stop working, and approximate graphs take over. You will meet them in [Retrieval](#ai-rag).'),
+    H2('Practice', 'practice'),
+    EX('dbeng-ex-btree', 'Search a sorted page', 'py',
+       'Inside one page a database still has to find a key. Write `find(keys, wanted)` for a sorted list: return the position of `wanted`, or the position where it would have to be inserted. Do not use a loop over every key. Compare at most about log₂(n) keys.',
+       '''
+       def find(keys, wanted):
+           low, high = 0, len(keys)
+           while low < high:
+               middle = (low + high) // 2
+               if keys[middle] < wanted:
+                   low = middle + 1
+               else:
+                   high = middle
+           return low
+       ''',
+       hints=['Keep two borders and look in the middle.', 'If the middle key is smaller than the wanted one, the answer is to its right.', 'Python has this ready made as `bisect.bisect_left`. Write it once yourself.'],
+       starter='def find(keys, wanted):\n    return 0',
+       check='''
+       import random
+       from bisect import bisect_left
+       class Counting(list):
+           looked = 0
+           def __getitem__(self, i):
+               Counting.looked += 1
+               return list.__getitem__(self, i)
+       keys = Counting(sorted(random.sample(range(10**6), 5000)))
+       for w in random.sample(range(10**6), 200) + [keys[0], keys[4999], -1, 10**7]:
+           Counting.looked = 0
+           assert find(keys, w) == bisect_left(list(keys), w)
+           assert Counting.looked < 20, "looked at too many keys"
+       assert find([], 5) == 0
+       ''',
+       why='Each comparison removes half of what is left. If the key is missing, the result is still useful: it is the place where the search has to continue one level further down, and where a new key belongs.'),
+    EX('dbeng-ex-lsm', 'Read from several files', 'py',
+       'An LSM store holds a list of files, newest first. Each file is a dictionary. A deleted key is stored with the value `None`, called a tombstone. Write `get(files, key)`, which returns the newest value or `None` if the key is missing or deleted, and `compact(files)`, which merges everything into one dictionary with only live keys.',
+       '''
+       def get(files, key):
+           for f in files:
+               if key in f:
+                   return f[key]
+           return None
+
+       def compact(files):
+           merged = {}
+           for f in reversed(files):
+               merged.update(f)
+           return {k: v for k, v in merged.items() if v is not None}
+       ''',
+       hints=['The newest file that contains the key wins, even if it says None.', 'For compaction start with the oldest file and let newer ones overwrite it.'],
+       starter='def get(files, key):\n    return None\n\ndef compact(files):\n    return {}',
+       check='''
+       files = [{"a": 3, "c": None}, {"b": 2, "c": 9}, {"a": 1, "d": 0}]
+       assert get(files, "a") == 3 and get(files, "b") == 2
+       assert get(files, "c") is None, "a tombstone hides older values"
+       assert get(files, "d") == 0 and get(files, "zz") is None
+       assert compact(files) == {"a": 3, "b": 2, "d": 0}
+       assert files[2] == {"a": 1, "d": 0}, "files never change"
+       ''',
+       why='A deletion has to be written down, because an older file may still contain the value. The mark may be thrown away only when nothing older is left. That is why `compact` over **all** files may drop it and a partial compaction may not.'),
+    CHECK('dbeng-check', 'Check your understanding',
+          Q('A query needs 80% of a table. What will a good planner do, even if there is an index?', [('Scan the table', True), ('Use the index', False), ('Refuse', False)], 'Visiting rows one by one through an index would touch the same pages many times.'),
+          Q('There is an index on (user_id, created). Which filter cannot use it well?', [('created > yesterday', True), ('user_id = 7', False), ('user_id = 7 AND created > yesterday', False)], 'The index is sorted by user first. Without a user the matching rows are spread over all of it.'),
+          Q('Why does an LSM store need compaction?', [('Reads have to search every file, and old versions take up space', True), ('The files are not sorted', False)], 'Merging leaves one newest version per key and fewer files to look in.'),
+          Q('What makes column stores compress so well?', [('Values of the same kind lie next to each other', True), ('They drop NULLs', False), ('They store fewer rows', False)], 'Dictionary and run-length encoding live on similar neighbours.')),
+    H2('See it for real: plans in SQLite and PostgreSQL', 'real'),
+    P('On your Mac, SQLite is already installed. Any application that keeps a `.db` or `.sqlite` file can be examined, on a copy.'),
+    TERM('''
+    $ sqlite3 shop.db
+    sqlite> .timer on
+    sqlite> .eqp on
+    sqlite> SELECT count(*) FROM events WHERE user_id = 1234;
+    QUERY PLAN
+    `--SEARCH events USING COVERING INDEX ev_user (user_id=?)
+    52
+    Run Time: real 0.000 user 0.000086 sys 0.000050
+    sqlite> ANALYZE;
+    '''),
+    P('`.eqp on` prints the plan before every result. `ANALYZE` counts what is in the tables so that the planner can estimate better. In PostgreSQL, `EXPLAIN (ANALYZE, BUFFERS)` runs the query and prints, for every step, the estimated rows, the real rows, the time, and how many pages came from memory and how many from disk.'),
+    EXPECT(('estimated 1 row, really 40,000', 'The statistics are out of date, or two filters are related. Run `ANALYZE`.'),
+           ('`Seq Scan` with a filter that throws away almost everything', 'A missing index, or one of the four mistakes above.'),
+           ('`Buffers: read=` much larger than `hit=`', 'The data is not in memory. The second run will look better than the first, so measure both.')),
+    P('Read [Use The Index, Luke](https://use-the-index-luke.com/) for the best free explanation of indexes, and SQLite’s own [description of its query planner](https://sqlite.org/optoverview.html).'),
+    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    P('Next: [Transactions](#db-tx). So far one person used the database at a time.'),
+]
+
+CHAPTER = chapter('db-engine', 'Inside a Database: Pages, Indexes and Plans',
+                  'Open the engine and see why one query takes a millisecond and another nine seconds.', 'sql-analytics', 120,
+                  ['Estimate the cost of a query from the pages it reads', 'Read a query plan and choose an index', 'Explain B-trees, LSM trees and column stores', 'Say when a full scan is the right answer'],
+                  blocks, [('page', 'the fixed-size block a database reads and writes'),
+                           ('B+tree', 'a balanced tree of pages with all row pointers in linked leaves'),
+                           ('query plan', 'the steps a database chooses to answer a query'),
+                           ('covering index', 'an index that contains every column a query needs'),
+                           ('buffer pool', 'the memory in which a database keeps recently used pages'),
+                           ('LSM tree', 'a store that writes sorted batches to new files and merges them later'),
+                           ('column store', 'a database that keeps the values of each column together'),
+                           ('selectivity', 'the share of rows that pass a filter')],
+                  part='data', file='28.022-engine.gm')

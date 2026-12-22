@@ -1,0 +1,4 @@
+# three formats that real lists use
+0.0.0.0 ads.example
+||tracker.example^
+metrics.shop.example

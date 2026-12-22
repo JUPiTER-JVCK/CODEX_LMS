@@ -86,9 +86,9 @@ blocks = [
         see=['shasum', 'ssh'], tags=['signatures']),
     H2('The algorithms', 'algorithms'),
     TABLE(['Algorithm', 'Based on', 'Public key', 'Signature', 'Deterministic?', 'Notes'], [
-        ['**RSA PKCS#1 v1.5**', 'factoring', '256 B (2048-bit)', '256 B', 'yes', 'the legacy scheme in most certificates; fine if implemented carefully; ROBOT-style padding bugs have bitten it'],
+        ['**RSA PKCS#1 v1.5**', 'factoring', '256 B (2048-bit)', '256 B', 'yes', 'the legacy scheme in most certificates; fine if implemented carefully; careless padding checks have let attackers forge signatures (Bleichenbacher, 2006)'],
         ['**RSA-PSS**', 'factoring', '256 B (2048-bit)', '256 B', 'no (random salt)', 'the modern RSA scheme, with a security proof; used in TLS 1.3'],
-        ['**DSA**', 'discrete log', '256 B', '40–64 B', 'no', 'legacy, being removed from OpenSSH and TLS; needs a good nonce'],
+        ['**DSA**', 'discrete log', '256 B', '40–64 B', 'no', 'legacy: gone from TLS 1.3 and, since version 10, from OpenSSH; needs a good nonce'],
         ['**ECDSA** (P-256)', 'elliptic curves', '64 B', '64 B', 'no, unless RFC 6979', 'the web default for certificates; **a repeated or biased nonce leaks the private key**'],
         ['**EdDSA** (Ed25519)', 'elliptic curves', '32 B', '64 B', '**yes**', 'fast, small, no nonce to get wrong; SSH, Git, Signal, many APIs'],
         ['**ML-DSA** (FIPS 204)', 'lattices', '1,952 B (65)', '3,309 B', 'optional', 'post-quantum; the successor for general signing'],
@@ -238,10 +238,10 @@ blocks = [
         ['**Git commits and tags**', 'your SSH or GPG key', 'GitHub ("Verified"), `git log --show-signature`', '`git config gpg.format ssh`, `git commit -S`'],
         ['**Package indexes and updates**', 'the publisher or a transparency log', 'Homebrew, apt, pip, Sigstore', '`brew install` checks hashes; `cosign verify`'],
         ['**TLS handshakes**', 'the server\'s certificate key (CertificateVerify)', 'every browser and `curl`', '`openssl s_client -connect host:443`'],
-        ['**JWTs and API requests**', 'the identity provider\'s key (RS256, ES256, EdDSA)', 'the API server', 'the JWT lab in the APIs chapter'],
-        ['**Email**', 'DKIM (the domain\'s key), S/MIME or PGP (the sender\'s)', 'the receiving mail server or client', 'the DKIM section of the DNS chapters'],
+        ['**JWTs and API requests**', 'the identity provider\'s key (RS256, ES256, EdDSA)', 'the API server', 'the JWT lab in [the APIs chapter](#apis)'],
+        ['**Email**', 'DKIM (the domain\'s key), S/MIME or PGP (the sender\'s)', 'the receiving mail server or client', '[DNS Through an Attacker’s Eyes](#hack-dns)'],
         ['**Firmware and boot**', 'the manufacturer\'s key', 'the boot ROM (Secure Boot, Apple\'s secure boot chain)', '`csrutil status`, `bputil`'],
-        ['**Blockchain transactions**', 'the sender\'s private key', 'every node', 'the blockchain chapter'],
+        ['**Blockchain transactions**', 'the sender\'s private key', 'every node', '[the blockchain chapter](#blockchain)'],
     ], 'Signatures you rely on every day'),
     TERM('''
     $ codesign -dv --verbose=2 /Applications/Safari.app 2>&1 | grep -E "Identifier|Authority|TeamIdentifier|Timestamp"

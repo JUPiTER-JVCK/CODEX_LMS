@@ -2,7 +2,7 @@ from lib import *
 
 blocks = [
     P('''"The cloud" is other people's computers, rented by the minute through an API. That sentence is glib but useful: everything in
-    the last three chapters still applies. Cloud servers are Linux machines running services behind reverse proxies, managed through
+    this part so far still applies. Cloud servers are Linux machines running services behind reverse proxies, managed through
     REST APIs, protected with TLS and signed requests. What changes is that the network, the disks, the firewalls and even the
     permissions are now software you configure, mostly with JSON, and mistakes are one API call away from the whole internet. This chapter
     uses AWS names because they are the most common, and gives the Azure and Google Cloud equivalents. You do not need an account to do
@@ -17,7 +17,7 @@ blocks = [
         ['On-premises (your homelab)', 'everything, down to power and disks', 'nothing', 'your Raspberry Pi, a NAS, a rack'],
         ['**IaaS**: infrastructure', 'OS, patches, runtime, app, data', 'hardware, network, virtualisation', 'EC2, Azure Virtual Machines, Compute Engine, a VPS'],
         ['**CaaS**: containers', 'container images, app, data', 'plus the OS and orchestration', 'ECS/Fargate, Cloud Run, Azure Container Apps'],
-        ['**PaaS**: platform', 'app code and data', 'plus runtime, scaling, deploys', 'Elastic Beanstalk, App Service, App Engine, Heroku, Fly.io'],
+        ['**PaaS**: platform', 'app code and data', 'plus runtime, scaling, deploys', 'Elastic Beanstalk, App Service, App Engine, Fly.io, Render'],
         ['**FaaS**: functions', 'single functions and data', 'plus servers entirely; billed per call', 'Lambda, Azure Functions, Cloud Run functions'],
         ['**SaaS**: software', 'your settings and data', 'the whole application', 'Gmail, GitHub, Microsoft 365'],
     ], 'Service models'),
@@ -50,14 +50,14 @@ blocks = [
 
     H2('Compute: VMs, containers and functions', 'compute'),
     P('''A **virtual machine** (EC2 instance, Azure VM, Compute Engine instance) is the closest thing to your own server: you pick an image
-    (Ubuntu, Debian, Amazon Linux), a size (CPUs and memory), a disk and a network, and you get SSH access. Everything from the Server Basics
-    chapter applies unchanged. A **container** packages an application with its dependencies so it runs the same on your Mac and in the cloud.
+    (Ubuntu, Debian, Amazon Linux), a size (CPUs and memory), a disk and a network, and you get SSH access. Everything from [the Server Basics
+    chapter](#servers) applies unchanged. A **container** packages an application with its dependencies so it runs the same on your Mac and in the cloud.
     A **function** is a single handler that the platform runs on demand.'''),
     H3('Containers', 'containers'),
     P('''A container image is a stack of read-only filesystem layers plus metadata (which command to run, which port it listens on). A
     container is a running process from that image, isolated with Linux namespaces and limited with cgroups. It is not a VM: it shares the
     host's kernel, starts in milliseconds and adds almost no overhead. On a Mac, containers run inside a small Linux VM that Docker Desktop,
-    OrbStack or colima manages for you. Here is a `Dockerfile` for the API from Server Basics:'''),
+    OrbStack or colima manages for you. Here is a `Dockerfile` for the API from [Server Basics](#servers):'''),
     FILE('Dockerfile', '''
     # Small official Python base image
     FROM python:3.13-slim
@@ -105,7 +105,7 @@ blocks = [
                   ('ex', 'Look inside a running container', 'docker exec -it labapi sh'),
                   ('pipe', 'Show the size of every local image, largest first', "docker images --format '{{.Size}}\\t{{.Repository}}:{{.Tag}}' | sort -hr")],
         gotchas=['Secrets passed with `-e` or written in a `Dockerfile` end up in `docker inspect` output or in image layers. Use your platform\'s secret store.',
-                 'On Linux hosts, published ports bypass `ufw` rules (see Server Basics). Publish to `127.0.0.1` when a reverse proxy sits in front.'],
+                 'On Linux hosts, published ports bypass `ufw` rules (see [Server Basics](#servers)). Publish to `127.0.0.1` when a reverse proxy sits in front.'],
         see=['systemctl', 'curl'], tags=['containers']),
     H3('Functions', 'functions'),
     P('''With **FaaS** you upload a handler, and the platform runs it when an event arrives: an HTTP request, a file landing in storage,
@@ -133,7 +133,7 @@ blocks = [
     print(handler({"rawPath": "/hello", "queryStringParameters": None}, None)["body"])
     print(handler({"rawPath": "/hello", "queryStringParameters": {"name": "x" * 50}}, None)["statusCode"])
     '''),
-    P('''Same idea as the WSGI app in Server Basics: keep the logic in a plain function, and the platform becomes a detail you can test
+    P('''Same idea as the WSGI app in [Server Basics](#servers): keep the logic in a plain function, and the platform becomes a detail you can test
     without. Functions suit spiky or occasional work (webhooks, thumbnails, scheduled jobs). Long-running, steady or latency-critical
     services are usually cheaper and simpler as containers or VMs.'''),
 
@@ -149,7 +149,7 @@ blocks = [
     Objects are private by default; since April 2023, new S3 buckets block public access unless you deliberately turn that off.'''),
     P('''To give someone temporary access to one private object without making it public or sharing your keys, generate a **presigned
     URL**: a link whose query string carries an expiry time and an HMAC signature made with your credentials (the same idea as the webhook
-    signatures in the APIs chapter). Anyone with the link can download that object until it expires, and nothing else.'''),
+    signatures in [the APIs chapter](#apis)). Anyone with the link can download that object until it expires, and nothing else.'''),
     SH('''
     aws s3 mb s3://lab-reports-$RANDOM
     aws s3 cp report.csv s3://lab-reports-12345/2026/q3.csv
@@ -172,7 +172,7 @@ blocks = [
 
     H2('Networking: VPCs, subnets and security groups', 'vpc'),
     P('''A **VPC** (virtual private cloud; a VNet in Azure) is your own private network in a region, with an address range you choose from
-    the private blocks you met in the addressing chapter. You divide it into **subnets**, each in one availability zone. What makes a subnet
+    the private blocks you met in [the addressing chapter](#addressing). You divide it into **subnets**, each in one availability zone. What makes a subnet
     "public" or "private" is not a setting on the subnet but its **route table**:'''),
     TABLE(['Piece', 'What it does', 'Lives where'], [
         ['Route table', 'decides where packets for each destination go; every table has a `local` route for the VPC range', 'attached to subnets'],
@@ -183,7 +183,7 @@ blocks = [
         ['Security group', 'a **stateful** firewall on each instance: allow rules only, deny by default, replies allowed automatically', 'each network interface'],
         ['Network ACL', 'a **stateless** filter on each subnet: allow and deny rules, both directions checked', 'each subnet'],
     ], 'The parts of a VPC'),
-    P('''Planning the address space is the `ipaddress` work from the addressing chapter. Leave room to grow: you cannot shrink a VPC later,
+    P('''Planning the address space is the `ipaddress` work from [the addressing chapter](#addressing). Leave room to grow: you cannot shrink a VPC later,
     and overlapping ranges make it impossible to connect two VPCs or your home network over a VPN:'''),
     RUN('''
     import ipaddress
@@ -292,7 +292,6 @@ blocks = [
        '''),
 
     H2('Infrastructure as code', 'iac'),
-    P('Continue with [Terraform and OpenTofu](#terraform) to read the dependency graph, state and change plan for a small configuration.'),
     P('''Clicking through a web console is fine for learning and terrible for anything you need twice. **Infrastructure as code** describes
     resources in files that live in Git: you review changes like code, recreate an environment from scratch, and see exactly what will change
     before it changes. Terraform and its open-source fork OpenTofu use the same HCL language and work with every major cloud. This file creates
@@ -341,7 +340,8 @@ blocks = [
     P('''`plan` is the important one: it compares the files with what exists and prints every create, change and destroy before anything
     happens. Read it every time, especially lines that say `must be replaced`. Terraform records what it manages in a **state** file; for
     anything shared, keep state in remote storage with locking, never in Git, because it can contain secrets. OpenTofu installs with
-    `brew install opentofu` and uses `tofu` in place of `terraform`.'''),
+    `brew install opentofu` and uses `tofu` in place of `terraform`. The chapter
+    [Terraform and OpenTofu](#terraform) continues from here: how the tool works out the order of things, what the state is for, and how to read a longer plan.'''),
 
     H2('Cost and safety', 'cost'),
     P('''Cloud bills are usage-based, which is wonderful until something runs that you forgot about. New AWS accounts now start on a
@@ -421,7 +421,7 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
 
     PROJECT('cloud-pr-ship-the-lab-api', 'Ship the lab API: container, scan, deploy', 'intermediate', 60,
             ['Docker', 'health checks', 'IaC', 'least privilege', 'cost control'],
-            P('''Take the API from Server Basics all the way to something deployable, with every step reproducible from files in one Git
+            P('''Take the API from [Server Basics](#servers) all the way to something deployable, with every step reproducible from files in one Git
             repository. Parts 1 to 3 need only your Mac. Part 4 is optional and uses a cloud account with a budget alarm set first.'''),
             H3('1. Containerise'),
             P('''Make the bind address and port come from environment variables, build the image from this chapter's `Dockerfile`, run it with
@@ -436,7 +436,7 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
             compare.'''),
             H3('4. Deploy (optional, with a budget alarm in place)'),
             UL('Push the image to a registry (GitHub Container Registry is free for public images).',
-               'Run it on a managed container platform (Cloud Run, Azure Container Apps, or AWS App Runner or ECS on Fargate), described in Terraform or OpenTofu.',
+               'Run it on a managed container platform (Cloud Run, Azure Container Apps, or Amazon ECS on Fargate), described in Terraform or OpenTofu.',
                'Give it a role with no permissions at all, since it needs none, and confirm with the provider\'s IAM tools.',
                'Point `watch_api.zsh` from Server Basics at the public URL, then `terraform destroy` and check the bill the next day.'),
             H3('5. Stretch goals'),
@@ -459,7 +459,7 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; containerise a service and run it with the right port and bind address; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
-    P("Next, [Terraform and OpenTofu](#terraform) applies the same cloud concepts to desired infrastructure. In the Security part, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, the [Modern Attack Surface](#hack-modern) chapter audits IAM and containers the way a tester would."),
+    P("Next: [Containers and Kubernetes](#containers) opens the boxes you just started and shows what they are made of. Then [Terraform and OpenTofu](#terraform) applies the same cloud concepts to desired infrastructure. In the Security part, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, the [Modern Attack Surface](#hack-modern) chapter audits IAM and containers the way a tester would."),
 ]
 
 terms = [
