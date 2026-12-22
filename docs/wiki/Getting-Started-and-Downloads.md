@@ -1,6 +1,6 @@
 # Getting Started and Downloads
 
-Choose a file on the [GitHub Releases page](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases).
+Choose a file on the [GitHub Releases page](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases). **Latest** is the release to use. **Pre-release** marks a newer build that has passed all checks and has not been released yet.
 
 | File | What to do with it |
 | --- | --- |

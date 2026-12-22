@@ -2,9 +2,9 @@
 
 CODEX_LMS is an offline, hands-on course in computing, from the shell and your first program to networking, security, data, and AI engineering. Read it in a browser, work through it in a terminal, or use the native Apple app.
 
-**v3.0.0** · **15 parts** · **187 chapters** · **916 command cards**
+**15 parts** · **187 chapters** · **916 command cards**
 
-[Download from GitHub Releases](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
+[Download the latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest) · [Newest builds](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
 [Wiki Home](docs/wiki/Home.md) · [Getting Started](docs/wiki/Getting-Started-and-Downloads.md) · [Curriculum Map](docs/wiki/Curriculum-and-Book-Map.md) · [Interactive Labs](docs/wiki/Learn-to-Code-and-Interactive-Labs.md) · [Protocol & System Labs](docs/wiki/Protocol-and-System-Labs.md) · [Projects](docs/wiki/Projects.md) · [Field Projects](docs/wiki/Field-Projects-and-iTERMiNAL.md) · [Data & ML](docs/wiki/Data-SQL-ML-and-OpenCV.md) · [AI](docs/wiki/AI-Engineering-and-Agents.md) · [Terminal App](docs/wiki/Terminal-App-and-Single-File-Bundle.md) · [Apple App](docs/wiki/Apple-App-macOS-and-iOS.md) · [Build & Testing](docs/wiki/Architecture-Build-and-Testing.md)
 
