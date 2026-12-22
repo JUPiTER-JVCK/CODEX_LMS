@@ -117,6 +117,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8765/index.html#ai-agents')
     pg.wait_for_selector('main .art')
     check(pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'a picture makes the page wider than a phone')
+    check(pg.evaluate("Math.min(...[...document.querySelectorAll('main .art text')].map(t => t.getBoundingClientRect().height)) >= 10"), 'the labels are too small on a phone')
     b.close()
 print(len(CAPS), 'opening pictures; problems:', bad)
 sys.exit(1 if bad else 0)

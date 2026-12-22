@@ -158,7 +158,7 @@
   SC['os-internals'] = function () {
     var R = rnd(18), o = '', P = ['a', 'b', 'c', 'ok'], k = 0, x;
     P.forEach(function (c, i) { o += box(34 + i * 112, 14, 98, 40, c, 7) + text(83 + i * 112, 39, ['browser', 'music', 'editor', 'backup'][i], 'tp mid') + path('M' + (83 + i * 112) + ' 54V74', 's' + c + ' w2'); });
-    o += box(20, 76, 460, 34, 'ink', 6) + text(250, 97, 'the kernel: one door, about 450 requests', '', 'text-anchor="middle" style="fill:var(--panel)"') + map(3, function (i) { return path('M' + (110 + i * 140) + ' 110V128', 'smu w2') + box(60 + i * 140, 128, 100, 28, 'mu', 6) + text(110 + i * 140, 146.5, ['processor', 'memory', 'disk, network'][i], 'tx mid', 'style="font-size:12px"'); });
+    o += box(20, 76, 460, 34, 'ink', 6) + text(250, 97, 'the kernel: one door for every request', '', 'text-anchor="middle" style="fill:var(--panel)"') + map(3, function (i) { return path('M' + (110 + i * 140) + ' 110V128', 'smu w2') + box(60 + i * 140, 128, 100, 28, 'mu', 6) + text(110 + i * 140, 146.5, ['processor', 'memory', 'disk, network'][i], 'tx mid', 'style="font-size:12px"'); });
     // who has the processor: slices of a few milliseconds
     range(4).forEach(function (r) { o += line(516, 34 + r * 32, 736, 34 + r * 32, 'smu w1'); }); x = 516; while (x < 728) { var w = 4 + R() * 12, r = k % 5 === 4 ? 3 : Math.floor(R() * 3.4); o += box(x, 24 + r * 32, w, 20, P[r], 2); x += w + 1; k++; }
     return o + text(626, 162, 'one at a time, too quick to notice', 'tx mid', 'style="font-size:12px"') + path('M20 118H480', 'smu w1', 'opacity="0.01"');

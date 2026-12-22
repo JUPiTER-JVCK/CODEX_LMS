@@ -238,7 +238,7 @@
   W.art = function (a) {
     var f = document.createElement('figure'), s = SC[a.id];
     f.className = 'art' + (seen ? '' : ' on');
-    f.innerHTML = '<svg viewBox="0 0 760 190" role="img" aria-label="' + esc(a.cap).replace(/"/g, '&quot;') + '">' + (s ? s() : '') + '</svg><figcaption>' + esc(a.cap) + '</figcaption>';
+    f.innerHTML = '<div class="art-in"><svg viewBox="0 0 760 190" role="img" aria-label="' + esc(a.cap).replace(/"/g, '&quot;') + '">' + (s ? s() : '') + '</svg></div><figcaption>' + esc(a.cap) + '</figcaption>';
     if (seen) seen.observe(f);
     return f;
   };
