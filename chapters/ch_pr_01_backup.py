@@ -98,7 +98,8 @@ blocks = [
        assert date(2026, 12, 13) in k and date(2026, 12, 12) not in k
        assert 18 <= len(k) <= 24, len(k)
        assert keep([date(2026, 1, 1)], 1, 1, 1) == [date(2026, 1, 1)] and keep([], 7, 5, 12) == []
-       '''),
+       ''',
+       why='Three simple rules, one after the other, on the same list. The union does the rest. The result keeps yesterday close at hand and last year at least roughly, and that with about twenty states instead of hundreds.'),
     H2('The test', 'test'),
     P('Now the part that nobody does. After every run the script fetches ten files chosen by chance from the copy and compares them with the originals. One extra file, the **canary**, was written a moment earlier with the current time. If it comes back, you know that this copy is from today.'),
     SRC('backup', 'backup.zsh', '    # the canary and ten files', '      fi', 'backup.zsh (part): getting back and comparing'),

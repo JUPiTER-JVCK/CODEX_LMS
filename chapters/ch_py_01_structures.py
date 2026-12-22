@@ -41,7 +41,8 @@ blocks = [
        ''',
        hints=['Look for the key on its shelf first. Only if it is not there, append.', 'After doubling, the remainder of every key is different. That is why everything has to be put away again.'],
        starter='class Map:\n    def __init__(self):\n        self.shelves, self.count = [[]], 0        # one shelf: works, and is as slow as a list\n\n    def __len__(self):\n        return self.count\n\n    def get(self, key, default=None):\n        for k, v in self.shelves[0]:\n            if k == key:\n                return v\n        return default\n\n    def set(self, key, value):\n        self.shelves[0].append([key, value])\n        self.count += 1',
-       check='m = Map()\nfor i in range(1000):\n    m.set(f"host{i}", i)\nassert len(m) == 1000 and m.get("host777") == 777 and m.get("nobody") is None and m.get("nobody", 0) == 0\nm.set("host5", "new")\nassert m.get("host5") == "new" and len(m) == 1000\nassert max(len(s) for s in m.shelves) < 15, "shelves too full: did you double them?"\nassert len(m.shelves) >= 1500'),
+       check='m = Map()\nfor i in range(1000):\n    m.set(f"host{i}", i)\nassert len(m) == 1000 and m.get("host777") == 777 and m.get("nobody") is None and m.get("nobody", 0) == 0\nm.set("host5", "new")\nassert m.get("host5") == "new" and len(m) == 1000\nassert max(len(s) for s in m.shelves) < 15, "shelves too full: did you double them?"\nassert len(m.shelves) >= 1500',
+       why='The number of the shelf comes from the key itself, so nobody has to search. Growing early keeps the shelves short. A single growth is expensive, but it happens so rarely that each entry pays only a constant share of it.'),
     TABLE(['Consequence', 'In Python'], [
         ['The hash of a key must not change', 'Lists cannot be keys, tuples can'],
         ['There is no order by value', '“All names between K and M” means looking at everything'],
@@ -162,7 +163,8 @@ blocks = [
                results[tuple(items)] += weight
        explore([])
        assert len(results) == 6 and all(abs(p - 1 / 6) < 1e-9 for p in results.values()), dict(results)
-       '''),
+       ''',
+       why='There are n · (n−1) · … · 1 equally likely runs, and each leads to a different order. If every place were swapped with **any** place, there would be nⁿ runs, which cannot be divided evenly among n! orders, so some orders would come more often.'),
     P('In real programs use `random.shuffle`, and for anything that has to do with money or keys the module `secrets`.'),
     H2('Which one do I take?', 'choose'),
     TABLE(['You want to', 'Take', 'Cost per operation'], [

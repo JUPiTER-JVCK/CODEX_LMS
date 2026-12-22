@@ -232,6 +232,7 @@ blocks = [
           Q('Which statement about Python and JavaScript, from this part, is true?',
             [('The ideas (boxes, decisions, loops, functions, collections, objects) are the same; the spelling differs', True), ('They have nothing in common', False), ('Only Python has loops', False), ('Only JavaScript can have functions', False)],
             'You wrote every example twice with the same structure. Learning a second language is mostly learning new spelling for ideas you already have.')),
+    P('Next: the networking part starts with [See Your Own Network](#net-local). If you want to keep writing programs first, go on to [Getting Started with Python](#py-start).'),
 ]
 
 terms = [

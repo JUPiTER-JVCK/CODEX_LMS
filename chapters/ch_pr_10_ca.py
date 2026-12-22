@@ -101,7 +101,8 @@ blocks = [
        assert not allowed(san(U("shop")), "PUT", R) and allowed(san(U("delivery")), "PUT", R)
        for bad in [None, {}, san(), san(("DNS", "shop")), san(U("workshop")), san(U("shop/../delivery")), san(("URI", "spiffe://evil.example/shop")), san(("URI", "x-spiffe://home.arpa/shop")), san(("URI", "spiffe://homexarpa/shop")), san(U("shop"), U("delivery"))]:
            assert not allowed(bad, "GET", R), bad
-       '''),
+       ''',
+       why='The whole address has to match and not just its beginning, or `spiffe://home.arpa/shop/../admin` and similar inventions would come through. Exactly one name is accepted, because a certificate with two leaves open which one is meant.'),
     H2('Build it', 'build'),
     PROJECT('prca-project', 'Papers, please', 'advanced', 180, ['certificates', 'TLS', 'Python', 'zero trust'],
             H3('By hand first'), P('Issue a root and a server certificate with `openssl` alone, as in [P02](#itp-cert). Then you know what your program has to do.'),

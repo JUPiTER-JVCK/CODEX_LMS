@@ -55,7 +55,8 @@ blocks = [
        t = "aaaaaaaabbbbccd"
        e = sum(n * log2(len(t) / n) for n in C(t).values())
        assert e <= total(t) < e + len(t)
-       '''),
+       ''',
+       why='The two rarest characters are joined first, so they end up deepest in the tree and get the longest codes. No code is the beginning of another, because characters sit only at the ends of branches. That is why no separators are needed.'),
     P('Huffman has one weakness. A symbol costs at least one whole bit, even if it is almost certain and therefore worth a tenth of one. **Arithmetic coding** gives the entire message a single number instead. Its successors, called ANS, sit in Zstandard, in modern video, and in the [compressed models](#ai-inference) of the AI part.'),
     LAB('arith', 'Encode a text in which one letter is very common and compare the length with Huffman’s and with the entropy.'),
     H2('“See above”', 'lz'),
@@ -79,7 +80,8 @@ blocks = [
        ''',
        hints=['Copy one character at a time. Then the overlapping case works by itself.', '`out[-distance]` is the character that many places back.'],
        starter='def unpack(parts):\n    text = ""\n    for part in parts:\n        if isinstance(part, str):\n            text += part\n        else:\n            distance, length = part\n            text += text[-distance:][:length]\n    return text',
-       check='assert unpack(["the cat and ", (12, 4), "dog"]) == "the cat and the dog"\nassert unpack(["ab", (2, 14)]) == "ab" * 8\nassert unpack(["-", (1, 9)]) == "-" * 10\nassert unpack([]) == ""\nfor bad in [[(1, 1)], ["ab", (3, 1)], ["ab", (0, 2)]]:\n    try:\n        unpack(bad)\n    except ValueError:\n        continue\n    raise AssertionError(bad)'),
+       check='assert unpack(["the cat and ", (12, 4), "dog"]) == "the cat and the dog"\nassert unpack(["ab", (2, 14)]) == "ab" * 8\nassert unpack(["-", (1, 9)]) == "-" * 10\nassert unpack([]) == ""\nfor bad in [[(1, 1)], ["ab", (3, 1)], ["ab", (0, 2)]]:\n    try:\n        unpack(bad)\n    except ValueError:\n        continue\n    raise AssertionError(bad)',
+       why='A copy may read what it has just written. The pair `(1, 100)` after a single `a` therefore means one hundred more of them. The check of the distance matters: without it, a damaged file makes the program read memory it should not.'),
     P('The check in that exercise is not a formality. Forgetting it in a language without bounds checks has led to serious holes in real unpackers.'),
     P('First replace repetitions, then give frequent things short codes: that is **DEFLATE**, the method inside ZIP, gzip and PNG since 1990. Zstandard and Brotli do the same with better parts.'),
     RUN('''
@@ -119,7 +121,8 @@ blocks = [
        ''',
        hints=['Go through the digits from the right with `reversed`, so that the position does not depend on the length.'],
        starter='def luhn(number):\n    digits = [int(c) for c in number if c.isdigit()]\n    return sum(digits) % 10 == 0',
-       check='assert luhn("4539 1488 0343 6467")\nassert not luhn("4539 1488 0343 6476") and not luhn("4539 1488 0343 6468")\nassert luhn("79927398713") and not luhn("79927398710")\nassert luhn("0 0") and not luhn("0")\nassert luhn("90") == luhn("09"), "swapping 0 and 9 is the one swap Luhn misses"'),
+       check='assert luhn("4539 1488 0343 6467")\nassert not luhn("4539 1488 0343 6476") and not luhn("4539 1488 0343 6468")\nassert luhn("79927398713") and not luhn("79927398710")\nassert luhn("0 0") and not luhn("0")\nassert luhn("90") == luhn("09"), "swapping 0 and 9 is the one swap Luhn misses"',
+       why='Doubling every second digit catches every single wrong digit and almost every swap of two neighbours. It is protection against typing mistakes and not against fraud, since anybody can calculate a number that passes.'),
     P('A check digit is made for people. For cables and disks we need something that also catches bursts of errors. A **CRC** treats the data as one enormous binary number, divides it by a fixed one, and sends the remainder along.'),
     LAB('crc32', 'Feed bytes into the register, then flip a single bit at the start and compare the results.'),
     RUN('''

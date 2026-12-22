@@ -68,7 +68,8 @@ blocks = [
            assert state in steps and good <= n and recover(log[:good]) == (state, good), n
        assert recover(line("a", "1") + b"rubbish\\n" + line("a", "2")) == ({"a": "1"}, len(line("a", "1")))
        assert recover(b"") == ({}, 0)
-       '''),
+       ''',
+       why='Everything after the first bad line is thrown away, even if it looks good. If the power went during a write, nobody knows what stands behind it. The returned length is needed to cut the file there, so that the next entry does not follow the rubbish.'),
     H2('When is it really on the disk?', 'sync'),
     P('`write` returns, and the data are … somewhere. First in the memory of your program. After `flush` in that of the operating system. After `fsync` with the disk, which often has a memory of its own. Only at the end of this chain are they safe.'),
     SRC('kv', 'kv.py', 'def sync(file)', '    os.close(fd)'),

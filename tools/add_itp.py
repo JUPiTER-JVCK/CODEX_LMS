@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fit the Field Projects (iTERMiNAL) section into data/book.json.
 
-The ten projects and their intro are new chapters (chapters/ch_itp_*.py, part 'proj', section 'Field Projects (iTERMiNAL)').
+The projects and their intro are new chapters (chapters/ch_itp_*.py, part 'proj', section 'Field Projects (iTERMiNAL)').
 The chapters that follow them in the Projects part live in data/book.json and had no section, so the sidebar showed them
 under the Field Projects heading. This gives them their own section. The Welcome map is managed by add_v3_updates.py.
 

@@ -177,7 +177,7 @@ blocks = [
     SH('sh teardown.sh && command -v sudo'),
 
     H2('Glossary and next steps', 'next'),
-    P('''That is the last Field Project. Go back to [the map of all ten](#itp-intro) and pick the one you skipped. For the attacker’s side of the SSH half, see [SSH, Attack, Pivot, Defend](#hack-ssh); for hardening the machine afterwards, [Defending Your Mac and Servers](#defend); for a bigger build that puts several of these skills together, the [capstone](#capstone).'''),
+    P('''The next project takes the same question to a website: [P11: Who changed this website, and what?](#itp-site). For the attacker’s side of the SSH half, see [SSH, Attack, Pivot, Defend](#hack-ssh); for hardening the machine afterwards, [Defending Your Mac and Servers](#defend); for a bigger build that puts several of these skills together, the [capstone](#capstone).'''),
 ]
 
 terms = [

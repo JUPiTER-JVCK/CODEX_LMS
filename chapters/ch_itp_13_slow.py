@@ -31,7 +31,7 @@ blocks = [
     kit(PJ, 'The ward, a measuring tool, a chart to fill in, and the measurements that the lab on this page uses.'),
     toolbox([
         ['Split one request into its phases', 'Web Studio → Requests → Send → Connection: DNS, Connect, TLS, Request, Waiting, Download', "`curl -w '…%{time_starttransfer}…'`"],
-        ['See the redirects', 'the response shows every stop with its status', '`curl -sIL URL`'],
+        ['See the redirects', 'the same tab: one bar for every hop, with its status and address', '`curl -sIL URL`'],
         ['See all files of a page', 'the browser’s Network pane (see [DevTools](#devtools))', 'the browser’s Network pane'],
         ['Measure many times', '—', '`measure.py URL -n 40`'],
         ['Measure with several at the same time', '—', '`measure.py URL -n 10 -p 10`, `hey`, `k6`'],
@@ -123,7 +123,7 @@ blocks = [
     '''),
 
     H2('Glossary and next steps', 'next'),
-    P('''That is the last Field Project. Go back to [the map of all thirteen](#itp-intro) and choose one you skipped. If you want to know before your users do that a page has become slow, build the project [Watch Your Own Systems](#pr-watch).'''),
+    P('''That is the last Field Project. Go back to [the map of all thirteen](#itp-intro) and choose one you skipped. If you want to know before your users do that a page has become slow, build the project [Watch Your Own Systems](#pr-watch). Then the [capstone](#capstone) puts the tools of the whole book into one program of your own.'''),
 ]
 
 terms = [

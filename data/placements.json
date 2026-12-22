@@ -18,13 +18,130 @@
   "defend": {
    "part": "sec",
    "file": "42.90-defend.gm",
-   "section": "Defence"
+   "section": ""
   },
   "opencv": {
    "part": "data",
    "file": "28.90-opencv.gm",
-   "section": "Machine learning"
+   "section": ""
   }
+ },
+ "sections": {
+  "Everyday networking": [
+   "net-local",
+   "net-reach",
+   "dns",
+   "http",
+   "ports"
+  ],
+  "Protocols and packets": [
+   "tcp",
+   "webproto",
+   "capture",
+   "wireshark",
+   "nmap"
+  ],
+  "Connecting networks": [
+   "ssh",
+   "vpn",
+   "routing",
+   "troubleshoot"
+  ],
+  "Tables and databases": [
+   "csv",
+   "sql",
+   "sql-analytics",
+   "db-engine",
+   "db-tx"
+  ],
+  "Analysis": [
+   "datascience",
+   "stats",
+   "datamining",
+   "data-stream"
+  ],
+  "Machine learning": [
+   "ml",
+   "ml-linear",
+   "ml-trees",
+   "ml-unsup",
+   "ml-neural",
+   "opencv"
+  ],
+  "The page": [
+   "web-intro",
+   "html",
+   "css"
+  ],
+  "JavaScript and the browser": [
+   "js-basics",
+   "js-deeper",
+   "devtools",
+   "dom",
+   "cookies"
+  ],
+  "Data and services": [
+   "xml",
+   "node",
+   "apis",
+   "httpclient"
+  ],
+  "Larger front ends": [
+   "typescript",
+   "react"
+  ],
+  "Models": [
+   "ai-foundations",
+   "ai-transformer",
+   "ai-inference"
+  ],
+  "Building with models": [
+   "ai-apis",
+   "ai-context",
+   "ai-rag",
+   "ai-agents",
+   "ai-mcp",
+   "ai-systems"
+  ],
+  "Quality and safety": [
+   "ai-evals",
+   "ai-security"
+  ],
+  "Training": [
+   "ai-train",
+   "ai-images"
+  ],
+  "Cryptography": [
+   "crypto",
+   "crypto-classical",
+   "crypto-hashing",
+   "crypto-collisions",
+   "crypto-symmetric",
+   "crypto-asymmetric",
+   "crypto-signatures",
+   "crypto-pki",
+   "blockchain",
+   "crypto-modern"
+  ],
+  "Networks": [
+   "netsec",
+   "tls",
+   "ipsec"
+  ],
+  "Systems and applications": [
+   "sec-threat",
+   "sec-identity",
+   "sec-web",
+   "sec-memory",
+   "sec-sandbox",
+   "sec-supply",
+   "sec-files"
+  ],
+  "Defence": [
+   "sec-privacy",
+   "sec-detect",
+   "defend"
+  ]
  },
  "add": {
   "computers": {

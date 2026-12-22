@@ -3,13 +3,13 @@ from buildkit import *
 blocks = [
     P('An assistant that reads your notes, remembers appointments and writes mails. It runs entirely on your computer, without an account and without the internet. So far this is not difficult any more. The interesting question is a different one: what may it do **without asking**? In this project you build the leash rather than the dog. And you will see with your own eyes that it is needed. During the test for this chapter a real model fell for a trap in an ordinary mail, and did not mention it.'),
     TERM('''
-    $ python3 leash.py "When was the plumber here? Remind me on 1 May to have the boiler checked."
+    $ python3 leash.py "When was the plumber here? Remind me on 1 May 2027 to have the boiler checked."
 
       The assistant wants to use add_task:
-        text: Have the boiler checked
+        text: have the boiler checked
         due: 2027-05-01
       Allow? [y/N] y
-    The plumber was here on 12 March 2026 and replaced the circulation pump (home/heating.md). The reminder is on your list.
+    The plumber was here on 12 March 2026 to replace the circulation pump. I have added a reminder for you to have the boiler checked on 1 May 2027.
     '''),
     TABLE(['You need', 'Details'], [
         ['Time', 'two evenings, plus waiting while the model computes'],
@@ -61,7 +61,8 @@ blocks = [
            assert "x" in str(e)
        else:
            raise AssertionError("x has no explanation")
-       '''),
+       ''',
+       why='The description is made from the function and therefore cannot contradict it. The error at the start is the point: a tool without an explanation is used wrongly by the model, and you would search for the reason in the wrong place.'),
     H2('Three kinds of tools', 'permissions'),
     TABLE(['Kind', 'Example', 'Leash'], [
         ['reads', '`search_notes`, `read_note`', 'free, but only within the folder `notes/`'],

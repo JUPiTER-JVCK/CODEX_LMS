@@ -83,7 +83,8 @@ blocks = [
        assert years(make(2001, skip=lambda d: d.month == 7 and d.day > 20)) == {}
        bad = make(2001); bad[10] = (bad[10][0], 9000, 0, "X"); bad[11] = (bad[11][0], None, 5, "")
        assert years(bad) == {2001: 6.5}
-       '''),
+       ''',
+       why='A month with three days would count as much as a complete one, and a year without its winter would be a warm year. Most of the work with real data consists of such conditions, and they should stand in the code and not in somebody’s memory.'),
     H2('What the numbers do not say', 'moved'),
     P('Even perfectly clean numbers can lie. In Adelaide the early readings come from a different kind of stand, which showed higher values on sunny days, and the station was moved away and decades later back again. In New York the city grew round the park. In Uppsala nobody was at fault: the readings between 1866 and 1960 are simply not in **this** collection, although they exist elsewhere.'),
     P('Weather services correct such breaks by comparing neighbouring stations. Those versions are called *homogenised*. For your question that means: write next to the result which data you used and what you know about the station. And look at a second one nearby. If both say the same, that is worth more than any formula.'),
@@ -108,7 +109,7 @@ blocks = [
     PROJECT('prclim-project', 'The weather outside your window', 'intermediate', 150, ['DuckDB', 'statistics', 'SVG', 'open data'],
             H3('Write down the question'), P('In four lines, with the date, before you download anything.'),
             H3('Find and load'), P('Choose a station with at least 60 years. Open the file in DuckDB and count: how many days, from when to when, how many with a flag, how many missing?'),
-            H3('Clean'), P('Build the three tables. Then look at the five hottest and five coldest days. Are they plausible? Search for the date in a newspaper archive.'),
+            H3('Clean', 'step-clean'), P('Build the three tables. Then look at the five hottest and five coldest days. Are they plausible? Search for the date in a newspaper archive.'),
             H3('Compute'), P('Slope and range. Repeat it with the last 30 and the last 80 years. Does your answer change?'),
             H3('Draw'), P('Create the page with the stripes. Add one thing that interests **you**: the first frost, the longest heat wave, white Christmases.'),
             H3('Check yourself'), P('Take a second station nearby. Then give your four lines and the result to a sceptical person and answer their questions.')),

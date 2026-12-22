@@ -1,19 +1,39 @@
 """Run every runnable block and exercise in the given chapters inside the real page.
 
-usage: python3 test/blocks.py CHAPTER_ID [...] [--update]
+usage: python3 test/blocks.py CHAPTER_ID [...] [--update] [--jobs N]
+       python3 test/blocks.py --all [--jobs N]
   run / jsrun blocks: compare with 'out'; with --update store actual output in data/outcache.json
   exercises (py/js): solution must pass its check; starter (if any) must not pass
+  --jobs N shares the chapters among N processes, each with a browser of its own; it works with --update too
 Needs dist/ served on http://localhost:8765.
 """
-import json, sys, os
+import fcntl, json, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'chapters'))
 from lib import okey
 from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-ids = [a for a in sys.argv[1:] if not a.startswith('--')]
-upd = '--update' in sys.argv
+argv = sys.argv[1:]
+jobs = int(argv.pop(argv.index('--jobs') + 1)) if '--jobs' in argv else 1
+ids = [a for a in argv if not a.startswith('--')]
+upd = '--update' in argv
+if '--all' in argv:
+    with open(os.path.join(ROOT, 'dist/toc.json'), encoding='utf-8') as f:
+        ids = [c['id'] for c in json.load(f)['chapters']]
+if jobs > 1:
+    def share(ident):
+        r = subprocess.run([sys.executable, os.path.abspath(__file__), ident] + ['--update'] * upd, capture_output=True, text=True)
+        return ident, r.returncode, r.stdout + r.stderr
+    failed = []
+    with ThreadPoolExecutor(jobs) as pool:
+        for ident, code, text in pool.map(share, ids):
+            print(text if code else next((l for l in text.splitlines() if l.startswith('COVERAGE')), text), flush=True)
+            if code:
+                failed.append(ident)
+    print('chapters:', len(ids), 'with problems:', len(failed), ' '.join(failed))
+    sys.exit(1 if failed else 0)
 cachep = os.path.join(ROOT, 'data/outcache.json')
-cache = json.load(open(cachep)) if os.path.exists(cachep) else {}
+mine = {}
 bad = 0
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(); errs = []
@@ -36,7 +56,7 @@ with sync_playwright() as p:
                 runnable += 1
                 a = x.get('attrs', {})
                 if x['lang'] == 'run':
-                    r = pg.evaluate("c => window.__py.run(c,'',null)", x['code'])
+                    r = pg.evaluate("([c,s]) => window.__py.run(c,s,null)", [x['code'], x.get('stdin', '')])
                     got = r['out'] + (('' if r['out'].endswith('\n') or not r['out'] else '\n') + r['msg'] if r['status'] == 'error' else '')
                     ok_status = r['status'] == 'ok' or a.get('raises')
                 else:
@@ -45,9 +65,11 @@ with sync_playwright() as p:
                     ok_status = r['status'] == 'ok' or a.get('raises')
                 got = got.rstrip('\n')
                 k = okey(x['lang'], x['code'])
-                if upd and ok_status: cache[k] = got
-                exp = x.get('out', '')
-                mark = 'ok ' if (got == exp and ok_status) else 'BAD'
+                if upd and ok_status: mine[k] = got
+                # an older block that fails on purpose stores only what it printed before; a timing is different every time
+                exp = x.get('out') or ''
+                same = got == exp or a.get('noout') or a.get('raises') and r['out'].rstrip('\n') == exp
+                mark = 'ok ' if (same and ok_status) else 'BAD'
                 if not ok_status or (mark == 'BAD' and not upd): bad += 1
                 if mark == 'BAD' or upd:
                     print('==', c['id'], x['lang'], 'line', x['line'], mark, 'status', r['status'])
@@ -72,6 +94,12 @@ with sync_playwright() as p:
     bad += len(errs)
     b.close()
 if upd and not bad:
-    json.dump(cache, open(cachep, 'w'), indent=0, sort_keys=True)
+    # several runs may share the work: take a lock, read what the others wrote, add mine
+    with open(cachep, 'a+') as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        cache = {**json.loads(f.read() or '{}'), **mine}
+        f.seek(0); f.truncate()
+        json.dump(cache, f, indent=0, sort_keys=True)
 print('problems:', bad)
 sys.exit(1 if bad else 0)

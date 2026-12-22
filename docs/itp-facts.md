@@ -56,6 +56,8 @@ start with `REPO/`. Where the program and this sheet disagree, the program is ri
 | Map | Coloring: Byte kinds / Entropy; Hilbert curve; Byte pairs; files over 1 GiB sampled | `Bytes/Map/*`; `Panels/ByteMapView.swift:126,136` |
 | Files | 19 embedded carvers across 15 format IDs and 16 kinds | `Bytes/Structure/EmbeddedFiles.swift:176-196` |
 | Evidence Packages | `.iterminal-evidence` bundles hold a read-only `0400` payload, `record.json` (≤4 MiB), SHA-256 verified by two reads under `flock`, POSIX metadata and extended attributes, a hash-chained custody log, timeline and AI Evidence Summary | `Bytes/Evidence/EvidencePackage.swift:19-160` |
+| Evidence sheet | **Evidence…** in the #HEX panel: Capture Original…, Open Evidence Folder…, Correlate Logs…, Summarize Evidence…; for an open package Verify Copy and Record, Capture Derivative…, Record Transfer; Review Interrupted Captures…; "SHA-256 checks byte integrity. Authenticity and chain of custody require independent evidence." | `Panels/BytesViewerPane.swift:548`; `Panels/EvidenceSheet.swift:30-75` |
+| Correlate Logs… | up to 8 files, the first 2 MiB and 20,000 lines of each; a line needs an ISO date and time with `Z` or an offset at its start; without one it is listed after the dated lines as "Time zone unknown" | `Bytes/Evidence/EvidenceTimeline.swift:28-30,37-78,131-141`; `Panels/EvidenceSheet.swift:367,413` |
 | Strings / Compare / Bookmarks | ASCII, UTF-8, UTF-16 LE/BE, min length 4; diff 1 MB at a time, ≤ 100,000 runs; bookmarks per resolved path, ≤ 1,000 per file, six colours | `Bytes/ByteStrings.swift`; `Bytes/ByteCompare.swift:75-76`; `Bytes/ByteBookmarks.swift:19-96` |
 
 ## Bytes panel (View → Toggle Bytes Panel, ⌥⌘K; up to 7.2.7 the menu item was mislabelled "Toggle #HEX Panel")
@@ -73,6 +75,7 @@ Data Sizes, IP & CIDR.
 | File Permissions | `chmod` clauses without u/g/o/a respect the umask (default 022) | `ByteTools/FileMode.swift:149,249-335` |
 | IP & CIDR | names RFC blocks (private, CGNAT, TEST-NET-1/2/3, …) | `ByteTools/IPTools.swift:100-136` |
 | Symbol Demangler | Itanium C++, Rust legacy and v0 | `ByteTools/Demangle.swift:3-61` |
+| Timestamps | reads a Unix number (seconds to nanoseconds, guessed by its length: 10, 13, 16, 19 digits) or a date; shows Unix in four units, ISO 8601, FILETIME, .NET ticks, Apple absolute (2001) and Excel serial. It does **not** read an Apple or WebKit number | `ByteTools/DataTools.swift:63-71,80-109,170-189` |
 
 ## Web Studio (⌥⌘R)
 
@@ -85,7 +88,7 @@ Data Sizes, IP & CIDR.
 | Replacing edits | Confirm Replace or Replace and Fetch. Masked history rows load switched off with a banner | `Panels/WebStudio/WebStudioNavigation.swift:167-232`; `Panels/HTTPClientPane.swift:940-961` |
 | Response | **Body**, dedicated searchable **Headers** with repeats, **Extract**, **Connection**; **Compare Responses…** | `Panels/WebStudio/WebStudioNavigation.swift:22-29`; `HTTP/HTTPResponseComparison.swift` |
 | Send shortcut | ⌘Return is scoped to the focused pane and ignored while the Library is open | `Panels/HTTPClientPane.swift:1256-1265` |
-| Connection tab | Protocol, TLS (version · cipher), Address; timing DNS, Connect, TLS, Request, Waiting, Download; **Open in IP Calculator** for the peer address | `Panels/ConnectionViews.swift:43-134` |
+| Connection tab | one block and one bar for every hop of a redirect; Protocol, TLS (version · cipher), Address; timing DNS, Connect, TLS, Request, Waiting, Download; **Open in IP Calculator** for the peer address | `Panels/ConnectionViews.swift:43-134` |
 | Certificate | Subject, Issuer, Valid, Names, Key, Signature, CA, Key usage, For, CT ("N timestamps embedded (counted, not verified)"), OCSP, CRL (shown, never fetched), Serial, SHA-256, SHA-1; buttons Copy SHA-256 · Copy PEM · Export PEM… · Export DER… · Open in #HEX | `Panels/ConnectionViews.swift:231-270` |
 | Export Chain | Copy Chain PEM; Export Chain → PEM, One File… / PKCS #12 Trust Store… (password prefilled `changeit`, ASCII only) | `Panels/ConnectionViews.swift:184-188,299-323`; `HTTP/CertificateExport.swift:59-143` |
 | Policy | only http/https; plain http only to `localhost`, `127.0.0.1`, `::1` as written; the trust handler always answers default handling (no bypass) | `Panels/HTTPRequestExecutor.swift:95-96,225-246,344-350` |

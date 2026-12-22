@@ -15,9 +15,13 @@ MISSING = [int(x) for x in MISSING]
 RUNS = [(a, b) for a, b in ((i, max(j for j in MISSING if all(k in MISSING for k in range(i, j + 1)))) for i in MISSING if i - 1 not in MISSING)]
 SINGLE = RUNS[1][0]
 NEAR = _db.execute("SELECT strftime('%d', date / 1000000000 + 978307200, 'unixepoch') FROM message WHERE id IN (?, ?) ORDER BY id", (SINGLE - 1, SINGLE + 1)).fetchall()
-STORY = _db.execute("""SELECT 'message', datetime(date / 1000000000 + 978307200, 'unixepoch'), person FROM message
-    UNION ALL SELECT 'call', datetime(start, 'unixepoch'), person FROM call
-    UNION ALL SELECT 'page', datetime(time / 1000000 - 11644473600, 'unixepoch'), page FROM visit ORDER BY 2 DESC LIMIT 3""").fetchall()
+STORY_SQL = """SELECT * FROM (
+      SELECT 'message' AS kind, datetime(date / 1000000000 + 978307200, 'unixepoch') AS utc, person FROM message
+      UNION ALL SELECT 'call', datetime(start, 'unixepoch'), person FROM call
+      UNION ALL SELECT 'page', datetime(time / 1000000 - 11644473600, 'unixepoch'), page FROM visit)
+    WHERE utc BETWEEN '2026-02-05 23:00' AND '2026-02-06 19:00' ORDER BY utc"""
+STORY = _db.execute(STORY_SQL).fetchall()
+assert {k for k, _, _ in STORY} == {'message', 'call', 'page'}, STORY
 _db.close()
 _head = raw(PJ, 'messages.db')
 FREE, PAGES, PSIZE = int.from_bytes(_head[36:40], 'big'), int.from_bytes(_head[28:32], 'big'), int.from_bytes(_head[16:18], 'big')
@@ -37,7 +41,7 @@ blocks = [
         ['Look at the beginning of the file', '#HEX: Hex with the Inspector (big-endian)', '`xxd -l 100 messages.db`'],
         ['Read without changing anything', '—', "`sqlite3 -readonly 'file:copy.db?immutable=1'`"],
         ['Find texts, deleted ones as well', '#HEX → Strings, #HEX → Find', '`strings -n 8 messages.db`'],
-        ['Convert a time', 'Bytes → Timestamps: Unix, FILETIME, .NET, Apple 2001, Excel', '`date -u -r SECONDS`, or `datetime(x, \'unixepoch\')` in SQL'],
+        ['Convert a time', 'Bytes → Timestamps: reads a Unix number or a date, and shows the same moment as FILETIME, .NET ticks, Apple time and Excel', '`date -u -r SECONDS`, or `datetime(x, \'unixepoch\')` in SQL'],
         ['Keep the original provably unchanged', '#HEX → Evidence… → Capture Original…', '`shasum -a 256`, `chmod 400`'],
     ]),
 
@@ -66,13 +70,7 @@ blocks = [
     P(f'''The database has three tables. Messages, calls and visited pages each have a time, and each is different: `{D1}`, `{S1}` and `{V1}`. Three teams of programmers, three calendars.'''),
     WIDGET('itpepoch', samples=[[str(D1), 'message.date'], [str(S1), 'call.start'], [str(V1), 'visit.time']]),
     P('''Unix counts seconds from 1970. Apple counts from the first of January 2001, and in newer databases not seconds but billionths of seconds. Chrome counts millionths from the year 1601, because the calendar in Windows begins there. With a wrong guess you land in the year 1995 or 2057. The art is to recognise the size of the number at a glance: ten digits, thirteen, seventeen, eighteen.'''),
-    TERM('''
-    $ sqlite3 -readonly 'file:messages.db?immutable=1' "
-        SELECT 'message', datetime(date / 1000000000 + 978307200, 'unixepoch'), person FROM message
-        UNION ALL SELECT 'call', datetime(start, 'unixepoch'), person FROM call
-        UNION ALL SELECT 'page', datetime(time / 1000000 - 11644473600, 'unixepoch'), page FROM visit
-        ORDER BY 2 DESC LIMIT 3"
-    ''' + ''.join('    %s\n' % '|'.join(row) for row in STORY)),
+    TERM("$ sqlite3 -readonly 'file:messages.db?immutable=1' \"\n    " + STORY_SQL + '"\n' + ''.join('%s\n' % '|'.join(row) for row in STORY)),
     P('''Now everything is in one order, and the story of an evening becomes visible: which message, which call, which page looked up afterwards. Note what `datetime` returns: UTC. For the family’s memory (“it was after dinner”) you have to convert to local time, and write that down.'''),
     EX('itp-phone-ex1', 'Recognise the calendar', 'py',
        'Write `when(value)`, which returns the time as a `datetime` in UTC. Try six calendars in this order: Unix seconds, Unix milliseconds, Apple seconds and Apple nanoseconds (both from 2001), WebKit microseconds and Windows steps of 100 nanoseconds (both from 1601). Return the first reading whose year is between 2005 and 2035. If none fits, raise `ValueError`.',
@@ -131,7 +129,7 @@ blocks = [
             H3('1. Question and scope'), P('''Write down the two wishes and who gave them to you. Everything else is out of scope. Fingerprints of both files. Work on copies.'''),
             H3('2. The header'), P(f'''Look at the first 100 bytes. Find the page size (bytes 16 and 17), the number of pages (28 to 31), the number of free ones (36 to 39), and the byte that says that a log belongs to it (18 and 19: value 2). All numbers are big-endian.'''),
             H3('3. The last evening'), P('''Read the database with and without the log, on two copies. Which messages are only in the log? List them with local time (UTC+1).'''),
-            H3('4. One order'), P('''Put messages, calls and pages into one list for 9 and 10 February. Note for every column which calendar it uses and how you recognised it.'''),
+            H3('4. One order'), P('''Put messages, calls and pages into one list for 5 to 10 February. Note for every column which calendar it uses and how you recognised it.'''),
             H3('5. The deleted message'), P('''Find it. Note page, offset, the text, and why you believe that it is the missing number.'''),
             H3('6. Hand over'), P('''Give Mrs Lund a sheet with the four messages and the code. Nothing else. Delete your copies, and tell her so.'''),
             H3('7. Report'), P('''For your own files, without the contents: what you were asked, what you did, the fingerprints before and after, and what you could not check (for example, whether other messages were overwritten).''')),

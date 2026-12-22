@@ -78,10 +78,14 @@ def item_ids(c):
     return ids
 
 
+def in_order(chapters, parts):
+    """The order in which the reader meets them: by part, then by file name."""
+    index = {p: i for i, (p, _) in enumerate(parts)}
+    return sorted(chapters, key=lambda c: (index[c.get('part', 'found')], c.get('file') or ''))
+
+
 def toc(book, parts):
-    # Number chapters in part order, then by their ASCII file keys.
-    part_index = {part: index for index, (part, _) in enumerate(parts)}
-    chs = sorted(book['chapters'], key=lambda c: (part_index[c.get('part', 'found')], c.get('file') or ''))
+    chs = in_order(book['chapters'], parts)
     out = []
     for i, c in enumerate(chs):
         out.append({
@@ -139,14 +143,21 @@ def merge_chapters(base, generated, parts):
     return chapters
 
 
-def place(chapters):
-    """Apply data/placements.json: where chapters sit, and blocks added at the end of a section."""
+def place(chapters, parts):
+    """Apply data/placements.json: where chapters sit, the headings over groups of chapters, and blocks added at the end of a section."""
     plan = json.loads(rd('data/placements.json'))
     by_id = {c['id']: c for c in chapters}
     for ident, change in plan['move'].items():
         by_id[ident].update(change)
         if not change.get('section', '-'):
             del by_id[ident]['section']
+    order = [c['id'] for c in in_order(chapters, parts)]
+    for title, idents in plan['sections'].items():
+        for ident in idents:
+            by_id[ident]['section'] = title
+        at = order.index(idents[0])
+        if order[at:at + len(idents)] != idents:
+            raise SystemExit(f'placements.json: {title!r} is not {idents} in the book, but {order[at:at + len(idents)]}')
     labs = json.loads(rd('packages/apex/vendor/labs.json'))['labs']
     drawn = {r['id']: r for r in json.loads(rd('data/posters/index.json'))}
     for ident, sections in plan['add'].items():
@@ -192,7 +203,7 @@ def assemble():
     for p in sorted(glob.glob(os.path.join(ROOT, 'data/new/*.json'))):
         with open(p, encoding='utf-8') as f:
             new.append(json.load(f))
-    book['chapters'] = place(merge_chapters(book['chapters'], new, parts))
+    book['chapters'] = place(merge_chapters(book['chapters'], new, parts), parts)
     book['new'] = len(new)
     return book
 

@@ -28,7 +28,7 @@ blocks = [
           Q('Which of these formats begins with a length and not with a signature?', [('MP4', True), ('PNG', False), ('GIF', False)], 'Its first four bytes are the size of the first box. The letters `ftyp` follow.'),
           Q('What do ELF, PE and Mach-O have in common?', [('A header with a table that says which parts are loaded where', True), ('The same signature', False)], 'Compare the three posters next to each other.')),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Back to the [Contents](#toc), or on to the [Cheat Sheets](#cheats).'),
+    P('Back to the [Contents](#contents), or on to the [Cheat Sheets](#cheats).'),
 ]
 
 CHAPTER = chapter('posters', 'Poster Gallery: File Formats',

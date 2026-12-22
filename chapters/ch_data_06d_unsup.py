@@ -96,7 +96,8 @@ blocks = [
        assert abs(sum(r.values()) - 1) < 1e-9, "ranks must add up to 1"
        assert r["hub"] > r["x"] > r["y"] and abs(r["y"] - r["z"]) < 1e-9
        assert abs(r["hub"] - 0.5044) < 0.001, r["hub"]
-       '''),
+       ''',
+       why='The rank is what a visitor would see who follows links at random for ever and sometimes starts anew. The pages without links need their own rule, or rank would leak away in each round and the sum would no longer be 1.'),
     H2('How to doubt a cluster', 'doubt'),
     P('A clustering method always returns clusters. Give it pure noise and it will divide the noise. Before you name the groups and build a campaign on them, try to destroy them.'),
     TABLE(['Test', 'A real structure …'], [
@@ -117,7 +118,8 @@ blocks = [
        ''',
        hints=['`itertools.combinations(range(n), 2)` gives every pair once.', '`a[i] == a[j]` says whether a puts the pair together.'],
        starter='def rand_index(a, b):\n    return sum(x == y for x, y in zip(a, b)) / len(a)',
-       check='assert rand_index([0,0,1,1],[1,1,0,0]) == 1.0\nassert rand_index([0,0,1,1],[0,1,0,1]) == 2/6\nassert rand_index([0,0,0],[0,1,2]) == 0.0\nassert rand_index(["x","x","y"],[7,7,7]) == 1/3'),
+       check='assert rand_index([0,0,1,1],[1,1,0,0]) == 1.0\nassert rand_index([0,0,1,1],[0,1,0,1]) == 2/6\nassert rand_index([0,0,0],[0,1,2]) == 0.0\nassert rand_index(["x","x","y"],[7,7,7]) == 1/3',
+       why='Names of groups mean nothing, but “together or apart” does. Two random clusterings also agree on many pairs, so a value of 0.7 may be poor. The adjusted Rand index takes that chance out.'),
     H2('Practice', 'practice'),
     CHECK('mlunsup-check', 'Check your understanding',
           Q('Two groups form concentric rings. Which method separates them?', [('DBSCAN', True), ('k-means', False)], 'k-means divides space with straight borders between centres, and the rings share a centre.'),

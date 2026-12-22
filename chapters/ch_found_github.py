@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [22, 24]
+        node: [24, 26]
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: {{MATRIX}}
           cache: npm
@@ -148,7 +148,7 @@ blocks = [
     H2('Run the same checks on each revision', 'actions'),
     P('''A workflow in .github/workflows is triggered by an event. Jobs run on runners. Steps share their job’s workspace, while a matrix creates separate job instances. The example tests the same application twice, with the exact lockfile on both runtimes. Caches speed up repeated downloads. Artifacts preserve outputs from a particular run for inspection.'''),
     FILE('.github/workflows/check.yml', WORKFLOW, literal=True),
-    P('''The pull request event can check code from a fork using read-only permissions. Repository secrets are generally withheld from those runs. A token, a secret and a cache serve different purposes. Treat code and event fields in a pull request as untrusted data. Keep privileged deployment workflows on trusted refs and reviewed environments.'''),
+    P('''The pull request event can check code from a fork using read-only permissions. Repository secrets are generally withheld from those runs. A token, a secret and a cache serve different purposes. Treat code and event fields in a pull request as untrusted data. Keep privileged deployment workflows on trusted refs and reviewed environments. The event `pull_request_target` is the exception to remember: it runs with your secrets, so it must never run code from the proposal. Since version 7 `actions/checkout` refuses to fetch a fork’s code there.'''),
     WIDGET('ghactions'),
     H3('Read a run from the first failure'),
     P('Choose a pull request targeting main. Advance one batch. The matrix workers can run together, but the package job needs every prerequisite. A skipped package step may be the consequence of an earlier failure. Open the first failing job, identify the command and reproduce it with the same runtime and lockfile.'),
@@ -208,7 +208,9 @@ blocks = [
            return sorted(path for path in paths if base.get(path) != topic.get(path))
        ''',
        starter='def changed(base, topic):\n    return sorted(topic)',
-       check='assert changed({"a":"", "b":"old", "c":"same"},{"b":"new","c":"same","d":""}) == ["a","b","d"]\nassert changed({},{}) == []'),
+       check='assert changed({"a":"", "b":"old", "c":"same"},{"b":"new","c":"same","d":""}) == ["a","b","d"]\nassert changed({},{}) == []',
+       hints=['`base.keys() | topic.keys()` gives every path that occurs on either side.', '`base.get(path)` returns `None` for a path that does not exist. That is different from `""`, an empty file.'],
+       why='Added, removed and changed files are one case if a missing file is treated as `None`. A test with `if base[path]` would overlook empty files, because an empty string counts as false.'),
     EX('github-ex-workflow', 'Read a small workflow outline', 'py',
        'Extract unindented keys from this restricted example. Skip blank lines, comments and nested lines. For full YAML use a YAML parser.',
        '''
@@ -219,7 +221,9 @@ blocks = [
        print(root_keys(workflow))
        ''',
        starter='def root_keys(source):\n    return []',
-       check='assert root_keys("name: check\\n# comment: x\\non:\\n  push:\\njobs:\\n") == ["name", "on", "jobs"]\nassert root_keys("") == []'),
+       check='assert root_keys("name: check\\n# comment: x\\non:\\n  push:\\njobs:\\n") == ["name", "on", "jobs"]\nassert root_keys("") == []',
+       hints=['A line belongs to the top level if its first character is not a space.', '`line.partition(":")[0]` is everything before the first colon.'],
+       why='This reads the outline of one simple file. Real YAML has quoted keys, several documents and references, and a parser knows them all. Use such a shortcut only for files you wrote yourself.'),
     EX('github-ex-rules', 'Evaluate a required-review rule', 'py',
        'A change is eligible when it is out of draft, has no conflicts, every required check passed and two distinct reviewers approved it.',
        '''
@@ -235,7 +239,9 @@ blocks = [
        assert not eligible(False, True, ["test"], {"test": "success"}, ["a", "b"])
        assert not eligible(False, False, ["test"], {}, ["a", "b"])
        assert not eligible(False, False, [], {}, ["a", "a"])
-       '''),
+       ''',
+       hints=['`set(reviewers)` counts each person once, however often they approved.', '`statuses.get(check) == "success"` is false for a check that never ran.'],
+       why='The dangerous case is the check that never reported. Asking “did any check fail?” would let it pass. The rule has to ask “did every required check succeed?”.'),
     CHECK('github-check', 'Check your understanding',
           Q('Where does a pull request propose to land?', [('Head', False), ('Base', True)], 'The base receives the changes from the head.'),
           Q('Which output can you download from a completed run?', [('Artifact', True), ('Permission', False)], 'Artifacts belong to a run and can hold reports or binaries.'),
@@ -254,7 +260,7 @@ blocks = [
     P('''A semantic tag names a source revision. A release adds notes and downloadable artifacts to a tag. GitHub Pages serves documentation from a configured source or Actions deployment. Dependabot proposes dependency updates; secret scanning helps detect exposed credentials, which should be revoked even if the commit is later rewritten.'''),
     P('[Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) describes the event filters, job permissions and matrix settings.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Return to [Thinking Like a Programmer](#thinking) for local Git. Use [Terraform](#terraform) to apply the same review pattern to infrastructure plans.'),
+    P('Next: [zsh Fundamentals](#zsh-basics) starts the shell part of the book. Return to [Thinking Like a Programmer](#thinking) for local Git. Later, [Terraform](#terraform) applies the same review pattern to infrastructure plans, and the project [Ship It](#pr-ship) builds a complete release with Actions.'),
 ]
 
 CHAPTER = chapter('github', 'GitHub: Pull Requests, Collaboration & Actions',

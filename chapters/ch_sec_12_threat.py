@@ -57,7 +57,8 @@ blocks = [
        assert plan(T, 7) == ["owner check", "passkeys", "quota"]
        assert plan(T, 3) == ["owner check", "quota"]
        assert plan(T, 0) == []
-       '''),
+       ''',
+       why='The list is a decision and not a truth: likelihood and impact are estimates. Its value is that everybody can see why something comes later. Write down what was left out, too, because leaving it out is a decision as well.'),
     P('For every threat there are four honest answers. **Fix** it. **Avoid** it by dropping the feature: data you never collect cannot be stolen. **Hand it over**, for example to a payment provider or an insurance. Or **accept** it, in writing, with the name of the person who accepts it. “We did not think of it” is not on the list, and after this chapter you cannot say it any more.'),
     H2('Build it so that mistakes hurt less', 'principles'),
     TABLE(['Principle', 'In practice'], [
@@ -141,4 +142,4 @@ CHAPTER = chapter('sec-threat', 'Threat Modelling: Think Before You Build',
                            ('least privilege', 'giving each part only the rights it needs'),
                            ('fail closed', 'refusing when a check cannot be carried out'),
                            ('abuse story', 'a requirement written from the attacker’s point of view')],
-                  part='sec', file='42.04-threat.gm', section='Systems and applications')
+                  part='sec', file='42.04-threat.gm')

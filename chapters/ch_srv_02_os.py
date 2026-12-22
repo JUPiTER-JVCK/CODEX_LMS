@@ -6,7 +6,7 @@ blocks = [
     H2('Who gets the processor?', 'scheduling'),
     P('A clock interrupts the processor a few hundred times a second, and the kernel asks itself: go on, or somebody else’s turn? There is no answer that is best for everybody. Finish the short jobs first, and the average wait is minimal, but a long job may never get its turn. Give each a slice in rotation, and everybody feels served, but everything finishes later.'),
     LAB('cpusched', 'Put one long job in front of several short ones. Compare the waiting times of the methods, and find the one you would like for a desktop and the one for a night-time batch.'),
-    EX('osint-ex-rr', 'Take turns', 'py',
+    EX('osin-ex-rr', 'Take turns', 'py',
        'Write `round_robin(jobs, slice)`. `jobs` is a dictionary from name to the time needed, and all are ready at time 0. Let each run for at most `slice`, then put it at the back of the queue if it is not finished. Return a dictionary from name to the time at which it finished.',
        '''
        from collections import deque
@@ -25,7 +25,8 @@ blocks = [
        ''',
        hints=['A `deque` has `popleft()` and `append()`.', 'The last slice of a job is usually shorter than the full slice.'],
        starter='def round_robin(jobs, slice):\n    now, done = 0, {}\n    for name, needed in jobs.items():        # one after the other, no turns\n        now += needed\n        done[name] = now\n    return done',
-       check='assert round_robin({"a": 5, "b": 2, "c": 1}, 2) == {"b": 4, "c": 5, "a": 8}\nassert round_robin({"a": 5, "b": 2, "c": 1}, 100) == {"a": 5, "b": 7, "c": 8}\nassert round_robin({}, 3) == {}\nassert round_robin({"x": 4, "y": 4}, 4) == {"x": 4, "y": 8}'),
+       check='assert round_robin({"a": 5, "b": 2, "c": 1}, 2) == {"b": 4, "c": 5, "a": 8}\nassert round_robin({"a": 5, "b": 2, "c": 1}, 100) == {"a": 5, "b": 7, "c": 8}\nassert round_robin({}, 3) == {}\nassert round_robin({"x": 4, "y": 4}, 4) == {"x": 4, "y": 8}',
+       why='A short slice makes everybody respond quickly and wastes time on switching. A long one is thrifty and makes short jobs wait behind long ones. Real schedulers choose the slice by how many are waiting and how important they are.'),
     P('Linux keeps an account for each process of how much it has had. Whoever has had least goes next. `nice` changes the exchange rate: for a “nice” process the clock runs faster, so it is behind less often.'),
     LAB('cfs', 'Give one process nice 5 and compare the shares. Then let one sleep for a while and see that it is served quickly when it wakes.'),
     P('Since 2023 Linux uses a refined version (EEVDF) that also considers how urgently somebody wants their slice. The principle of the account has remained. Apple’s chips add another question, namely **which** core. Background work is sent to the economical ones, and that is why a Mac stays quiet and fast while it indexes your photos.'),
@@ -64,7 +65,7 @@ blocks = [
     H2('Everybody has memory to themselves', 'memory'),
     P('Two programs may both use address `0x1000`, and they never meet. The addresses a program sees are **virtual**. The processor translates each one with a table that the kernel keeps for every process. The table is divided into pieces, usually of 4 KB (16 KB on Apple’s chips), called **pages**.'),
     LAB('pagewalk', 'Enter an address and follow the four tables. Then take one that is not present and see what happens.'),
-    EX('osint-ex-translate', 'Translate an address', 'py',
+    EX('osin-ex-translate', 'Translate an address', 'py',
        'Pages are 4,096 bytes long. `table` maps page numbers to `(frame, writable)`. Write `translate(table, address, write=False)`. Raise `KeyError` if the page is missing, `PermissionError` for a forbidden write, and otherwise return the physical address: the frame number times 4,096 plus the position within the page.',
        '''
        def translate(table, address, write=False):
@@ -76,7 +77,8 @@ blocks = [
        ''',
        hints=['4,096 is 2 to the power of 12. So the lowest twelve bits are the position and the rest is the page number.'],
        starter='def translate(table, address, write=False):\n    return address',
-       check='T = {0: (7, True), 1: (3, False), 0x400: (0x9, True)}\nassert translate(T, 0x0123) == 0x7123\nassert translate(T, 0x1FFF) == 0x3FFF\nassert translate(T, 0x400ABC, write=True) == 0x9ABC\nfor args, error in [((T, 0x2000), KeyError), ((T, 0x1000, True), PermissionError)]:\n    try:\n        translate(*args)\n    except error:\n        continue\n    raise AssertionError(error.__name__ + " expected")'),
+       check='T = {0: (7, True), 1: (3, False), 0x400: (0x9, True)}\nassert translate(T, 0x0123) == 0x7123\nassert translate(T, 0x1FFF) == 0x3FFF\nassert translate(T, 0x400ABC, write=True) == 0x9ABC\nfor args, error in [((T, 0x2000), KeyError), ((T, 0x1000, True), PermissionError)]:\n    try:\n        translate(*args)\n    except error:\n        continue\n    raise AssertionError(error.__name__ + " expected")',
+       why='The lower twelve bits stay as they are, only the page number is looked up. The two errors are two different events in a real system: a missing page can often be fetched and the program notices nothing, a forbidden write ends it.'),
     P('Four look-ups in memory for every access would be terrible. So the last translations are kept in a tiny, very fast store.'),
     LAB('tlb', 'Pull the working set beyond the size of the TLB and see the cliff.'),
     P('The real beauty lies in the entry “not present”. It lets the kernel **pretend**. A program asks for 10 GB, and it gets a promise. Real memory is found only when a page is touched for the first time.'),
@@ -159,12 +161,12 @@ blocks = [
     LAB('breakpoint', 'Set a breakpoint and look at the byte. Then let the program run into it.'),
     P('The debugger writes into the program’s code, and the operating system allows that only to the owner, and on a Mac only with an additional permission. That is why `lldb` cannot attach to Apple’s own programs. The projects in [P10](#itp-triage) use such tools for a real investigation.'),
     H2('Practice', 'practice'),
-    CHECK('osint-check', 'Check your understanding',
+    CHECK('osin-check', 'Check your understanding',
           Q('The load is 30 on eight cores, and the processors are 95% idle (Linux). Where do you look?', [('At the disks or network storage', True), ('At the program with the highest CPU usage', False)], 'Processes waiting for storage count towards the load.'),
           Q('You delete a log file of 50 GB and the disk stays full. Why?', [('A program still has the file open', True), ('The bin has to be emptied', False)], 'Only the name is gone. `lsof +L1` finds the program. Restart it or let it reopen its log.'),
           Q('Two threads each take two locks, in different order. What do you do?', [('Decide on one order for everybody', True), ('Test for longer', False)], 'Then a circle cannot arise.'),
           Q('Why is `fork` quick even for a process with 20 GB?', [('Only the table is copied, and pages only when somebody writes to them', True), ('20 GB are quick to copy', False)], 'That is copy-on-write.')),
-    PROJECT('osint-project', 'Catch the slow one', 'intermediate', 75, ['Linux', 'performance', 'diagnosis'],
+    PROJECT('osin-project', 'Catch the slow one', 'intermediate', 75, ['Linux', 'performance', 'diagnosis'],
             H3('Build three patients'), P('Write three small programs: one that computes endlessly, one that keeps allocating memory, and one that reads a large file with `O_DIRECT` or after dropping the cache, over and over.'),
             H3('Examine them'), P('Run each on a Linux machine and note what `uptime`, `vmstat 1`, `free -h`, `iostat -x 1` and `top` show. Which column betrays which patient?'),
             H3('Write the card'), P('Make a card with five commands and one line each: “if this number is high, then …”. Hang it next to your screen.')),
@@ -178,7 +180,7 @@ blocks = [
     '''),
     P('On Linux the first minute belongs to the list by Brendan Gregg, [Linux Performance Analysis in 60,000 Milliseconds](https://netflixtechblog.com/linux-performance-analysis-in-60-000-milliseconds-accc10403c55). The free textbook [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/) covers everything here properly and with humour.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Containers](#containers), which consist of nothing but the parts from this chapter.'),
+    P('Next: [Cloud Computing](#cloud) rents such a machine by the hour. After it, [Containers](#containers), which consist of nothing but the parts from this chapter.'),
 ]
 
 CHAPTER = chapter('os-internals', 'Inside the Operating System',

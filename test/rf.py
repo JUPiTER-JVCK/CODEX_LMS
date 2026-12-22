@@ -2,7 +2,7 @@
 
 usage: python3 test/rf.py
 """
-import hashlib, importlib.util, json, os, re, subprocess, sys, tempfile
+import importlib.util, json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 bad = 0
@@ -19,14 +19,27 @@ def read(*path):
         return f.read()
 
 
-# Placement. The digest covers the ids and order of the 119 chapters that existed before the part was added.
-EXISTING = '6b2619ad85d7549500f7b396e32d3f0b129819578d5e997333e9060f0392d36d'
+# Placement. The 119 chapters that existed before the part was added: none may disappear, because readers have bookmarks and
+# saved progress under these ids. (Four of them stand in another part since the book was reordered in December 2026.)
+EXISTING = """
+welcome setup computers formats networks addressing thinking github zsh-basics files pipes text scripting system
+code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone
+net-local net-reach dns http ports capture ssh vpn troubleshoot wifi ble lowpower lora wltest py-start py-basics
+py-flow py-data py-files py-errors py-modules py-oop py-net csv sql datascience datamining opencv ml web-intro html
+css js-basics js-deeper devtools dom cookies xml node apis typescript react servers cloud terraform ai-foundations
+ai-apis ai-agents ai-systems crypto crypto-classical crypto-hashing crypto-collisions crypto-symmetric
+crypto-asymmetric crypto-signatures crypto-pki blockchain netsec tls ipsec hack-rules hack-osint hack-dns hack-enum
+hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue wireshark nmap httpclient
+defend itp-intro itp-magic itp-cert itp-pcap itp-binary itp-decode itp-inventory itp-tunnels itp-api itp-extract
+itp-triage capstone web-capstone next cheats cisco wireshark-ref fixes
+""".split()
 NEW = ['rf-physics', 'rfdev-alfa', 'rfdev-stack', 'rfdev-wifimon', 'sdr-basics', 'sdr-signals', 'sdr-decode', 'rfdev-nrf', 'rfdev-layers', 'rf-capstone']
 toc = json.loads(read('dist', 'toc.json'))
 chapters = toc['chapters']
 old = [c['id'] for c in chapters if c['part'] != 'rf']
-check(hashlib.sha256('\n'.join(old).encode()).hexdigest() == EXISTING, 'the other 119 chapters keep their ids and order')
-check([(c['num'], c['id']) for c in chapters if c['part'] == 'rf'] == list(enumerate(NEW, 85)), 'the RF part is 085 to 094, in order')
+check(len(EXISTING) == 119 and not set(EXISTING) - set(old), 'the 119 older chapters keep their ids')
+first = next(c['num'] for c in chapters if c['part'] == 'rf')
+check([(c['num'], c['id']) for c in chapters if c['part'] == 'rf'] == list(enumerate(NEW, first)), 'the RF part is %03d to %03d, in order' % (first, first + 9))
 parts = [p['id'] for p in toc['parts']]
 check(parts[parts.index('rf') - 1:parts.index('rf') + 2] == ['sec', 'rf', 'hack'], 'the RF part sits between Security and Ethical Hacking')
 check(len({c['id'] for c in chapters}) == len(chapters), 'chapter ids are unique')

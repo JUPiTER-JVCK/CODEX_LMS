@@ -105,7 +105,8 @@ blocks = [
            except ValueError:
                continue
            raise AssertionError("accepted a token with: " + name)
-       '''),
+       ''',
+       why='The algorithm is fixed by you and not taken from the token, or an attacker would choose `none`. Nothing in the claims is believed before the signature is right. And without the check of `aud`, a token for one service would open the next.'),
     P('In a real project use a maintained library and tell it which algorithm, issuer and audience to expect. The exercise shows what to look for in its settings.'),
     H2('Remote access: SSH', 'ssh'),
     P('SSH answers both questions in one connection. First the server proves who it is, with its host key. Then you prove who you are, with your key. Most people practise the second part and click the first away.'),
@@ -173,4 +174,4 @@ CHAPTER = chapter('sec-identity', 'Identity: Passkeys, Tickets, Tokens and Permi
                            ('PKCE', 'proof that the one who redeems a login code is the one who asked for it'),
                            ('JWT', 'a signed, readable token made of three parts'),
                            ('ReBAC', 'permissions derived from relations between people and things')],
-                  part='sec', file='42.05-identity.gm', section='Systems and applications')
+                  part='sec', file='42.05-identity.gm')

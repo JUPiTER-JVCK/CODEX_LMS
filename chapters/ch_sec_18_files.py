@@ -137,7 +137,8 @@ blocks = [
            except ValueError:
                continue
            raise AssertionError("accepted: " + reason)
-       '''),
+       ''',
+       why='Everything is checked before the first byte is written, so a bad archive leaves nothing half unpacked. The sizes in the archive are claims by the sender. Count while unpacking too, and stop at the limit.'),
     H2('A check that holds', 'defence'),
     OL('**Decide what you accept.** “PNG and JPEG up to 10 MB and 6,000 pixels” is a rule. “No dangerous files” is a wish.',
        '**Do not guess the type.** The upload form says what it wants. If that parser fails, refuse. Never fall back to “then it might be …”.',
@@ -178,4 +179,4 @@ CHAPTER = chapter('sec-files', 'Strange Files: Polyglots, Mocks and Bombs',
                            ('parser differential', 'two programs understanding the same bytes differently'),
                            ('decompression bomb', 'a small file that becomes enormous when opened'),
                            ('Zip Slip', 'archive entries whose names lead outside the target folder')],
-                  part='sec', file='42.10-files.gm', section='Systems and applications')
+                  part='sec', file='42.10-files.gm')

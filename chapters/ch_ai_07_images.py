@@ -44,7 +44,8 @@ blocks = [
        ''',
        hints=['With g = 0 the prompt has no influence, with g = 1 you get exactly `told`.', 'If the next noise level is 0, the result is the clean guess.'],
        starter='def guided(free, told, g):\n    return told\n\ndef step(noisy, clean, sigma, next_sigma):\n    return clean',
-       check='assert guided([0, 2], [1, 2], 0) == [0, 2]\nassert guided([0, 2], [1, 4], 1) == [1, 4]\nassert guided([0, 2], [1, 4], 3) == [3, 8]\nassert step([10, 0], [2, 4], 2.0, 0.0) == [2, 4]\nassert step([10, 0], [2, 4], 2.0, 1.0) == [6, 2]'),
+       check='assert guided([0, 2], [1, 2], 0) == [0, 2]\nassert guided([0, 2], [1, 4], 1) == [1, 4]\nassert guided([0, 2], [1, 4], 3) == [3, 8]\nassert step([10, 0], [2, 4], 2.0, 0.0) == [2, 4]\nassert step([10, 0], [2, 4], 2.0, 1.0) == [6, 2]',
+       why='With g = 1 you get the guess with the prompt, with g = 0 the one without. Above 1 the step goes **beyond** what the model believes, in the direction the prompt points. That makes pictures fit the prompt better and resemble each other more.'),
     H2('From two pixels to a million', 'latent'),
     TABLE(['Problem', 'Solution'], [
         ['A million numbers per step is slow', 'First compress the picture to a small **latent** with an encoder, diffuse there, and decode at the end.'],

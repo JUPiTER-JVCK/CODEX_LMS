@@ -124,7 +124,8 @@ blocks = [
        assert convolve(img, [[1,0],[0,1]]) == [[6,8],[12,14]]
        assert convolve(img, [[1]]) == img
        assert convolve(img, [[1]*3]*3) == [[45]]
-       '''),
+       ''',
+       why='The same nine weights are used everywhere. That is why the filter finds an edge wherever it is, and why a layer needs so few weights. Libraries call this convolution, although strictly speaking the kernel would have to be flipped.'),
     EX('mlnn-ex-count', 'How many weights?', 'py',
        'Write `count(layers)`, which returns the number of weights, offsets included. Each layer is a tuple: `("dense", inputs, outputs)` or `("conv", size, channels_in, channels_out)`, where size is the side of a square filter. Every output neuron or output channel has one offset.',
        '''
@@ -139,7 +140,8 @@ blocks = [
        ''',
        hints=['A dense neuron has one weight per input plus one offset.', 'A filter of size 5 over 8 channels has 5·5·8 weights plus one offset.'],
        starter='def count(layers):\n    return 0',
-       check='assert count([("dense", 2, 3), ("dense", 3, 1)]) == 13\nassert count([("conv", 5, 1, 8), ("conv", 5, 8, 16), ("dense", 256, 10)]) == 5994, "the digit reader in this chapter has 5994"\nassert count([]) == 0'),
+       check='assert count([("dense", 2, 3), ("dense", 3, 1)]) == 13\nassert count([("conv", 5, 1, 8), ("conv", 5, 8, 16), ("dense", 256, 10)]) == 5994, "the digit reader in this chapter has 5994"\nassert count([]) == 0',
+       why='A dense layer from a small picture of 100 × 100 pixels to 100 neurons has a million weights. A 3 × 3 filter bank with 32 outputs has 320 for a grey picture of any size. That is the whole reason for convolutions.'),
     CHECK('mlnn-check', 'Check your understanding',
           Q('What does a network of ten layers without activation functions compute?', [('The same kind of function as a single layer', True), ('Something ten times more powerful', False)], 'Sums of sums are sums.'),
           Q('Why is backpropagation so much cheaper than nudging every weight?', [('One backward pass gives the slope for all weights', True), ('It skips the small weights', False)], 'Nudging needs one forward calculation per weight.'),
@@ -178,7 +180,7 @@ blocks = [
     epoch 2: 96.8% of 10,000 test digits
     epoch 3: 97.1% of 10,000 test digits
     '''),
-    P('`loss.backward()` is the `Value.backward()` from above. Everything else you have now built yourself once. To go further, read [Neural Networks and Deep Learning](http://neuralnetworksanddeeplearning.com/), a free book that spends its whole length on this one data set.'),
+    P('`loss.backward()` is the `Value.backward()` from above. Everything else you have now built yourself once. To go further, read [Neural Networks and Deep Learning](https://neuralnetworksanddeeplearning.com/), a free book that spends its whole length on this one data set.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
     P('Next: [Computer Vision](#opencv) works with pictures without learning, and [AI Foundations](#ai-foundations) turns to networks that read text.'),
 ]

@@ -76,7 +76,8 @@ blocks = [
                assert got is None; continue
            assert got and got[0] == (0, 0) and got[-1] == (6, 8) and len(got) == want + 1, (G, got)
            assert all(G[r][c] != "#" for r, c in got) and all(abs(a[0]-b[0]) + abs(a[1]-b[1]) == 1 for a, b in zip(got, got[1:]))
-       '''),
+       ''',
+       why='The estimate never exceeds the true distance, because walls only make a way longer. That is why the first time the goal comes out of the heap, its path is the shortest. With an estimate of 0 the same program is Dijkstra’s.'),
     P('The estimate must never be too high, otherwise A* may miss the shortest way. With an estimate of zero it is Dijkstra again.'),
     LAB('floyd', 'Sometimes you want all distances at once. Three nested loops: is it shorter via k?'),
     H3('Connect everything cheaply'),
@@ -136,7 +137,8 @@ blocks = [
        ''',
        hints=['Three ways lead into each field: from above (delete), from the left (insert), diagonally (replace, free if the letters are equal).', '`min` returns the first of several equal ones.'],
        starter='def distance(a, b):\n    return sum(x != y for x, y in zip(a, b)) + abs(len(a) - len(b))\n\ndef suggest(word, known):\n    return min(known, key=lambda k: distance(word, k), default=None)',
-       check='assert distance("kitten", "sitting") == 3 and distance("", "abc") == 3 and distance("abc", "abc") == 0\nassert distance("netstat", "etstat") == 1, "one letter missing at the front is one change"\nassert distance("flaw", "lawn") == 2\nK = ["status", "commit", "checkout", "branch", "stash"]\nassert suggest("comit", K) == "commit" and suggest("statsu", K) == "status" and suggest("chekout", K) == "checkout"\nassert suggest("zzzzzz", K) is None and suggest("x", []) is None'),
+       check='assert distance("kitten", "sitting") == 3 and distance("", "abc") == 3 and distance("abc", "abc") == 0\nassert distance("netstat", "etstat") == 1, "one letter missing at the front is one change"\nassert distance("flaw", "lawn") == 2\nK = ["status", "commit", "checkout", "branch", "stash"]\nassert suggest("comit", K) == "commit" and suggest("statsu", K) == "status" and suggest("chekout", K) == "checkout"\nassert suggest("zzzzzz", K) is None and suggest("x", []) is None',
+       why='Each cell depends only on three neighbours: left, above and diagonal. So one row is enough memory, even for long texts. The limit of a third keeps the program from suggesting something for every bit of nonsense.'),
     P('`git` does exactly that when you mistype a command. The comparison of two files with `diff`, the comparison of genes, and the “word error rate” of speech recognition are the same table.'),
     H2('Playing against somebody', 'games'),
     P('In a game your opponent also wants to win. So you do not look for the best way but for the way that is still good when the other plays best. Think it through to the end: I choose the largest, they choose the smallest, in turn. That is **minimax**. The number of positions explodes, though: in chess there are about 35 moves to choose from at every step.'),

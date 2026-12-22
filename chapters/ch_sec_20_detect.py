@@ -70,7 +70,8 @@ blocks = [
        ''',
        hints=['Precision counts alerts, recall counts attacks.', 'A rule that never fires has perfect precision. That is why you need both numbers.'],
        starter='def score(alerts, attacks):\n    return 1.0, 1.0',
-       check='assert score(["spray", None, "spray", None], {"spray", "stolen"}) == (0.5, 0.5)\nassert score([], {"x"}) == (1.0, 0.0)\nassert score(["a", "b"], {"a", "b"}) == (1.0, 1.0)\nassert score([None], set()) == (0.0, 1.0)'),
+       check='assert score(["spray", None, "spray", None], {"spray", "stolen"}) == (0.5, 0.5)\nassert score([], {"x"}) == (1.0, 0.0)\nassert score(["a", "b"], {"a", "b"}) == (1.0, 1.0)\nassert score([None], set()) == (0.0, 1.0)',
+       why='A rule that always rings finds everything and has a precision near zero. One that never rings is never wrong. Only both numbers together say something, and which matters more depends on how many alarms your people can examine per day.'),
     H2('A door nobody should open', 'honeypot'),
     P('Imagine a rule without false alarms. It exists. Put something into your network that nobody has any reason to touch: a server that is on no list, a file called `passwords-2026.xlsx`, a key that opens nothing. Whoever touches it is lost, curious or an intruder.'),
     LAB('honeypot', 'Compare the two detectors on the same traffic. Then make the trap less convincing and see the attacker walk past it.'),
@@ -120,4 +121,4 @@ CHAPTER = chapter('sec-detect', 'Detection: Notice in Time',
                            ('password spraying', 'trying one common password on many accounts'),
                            ('honeypot', 'a decoy that nobody has a legitimate reason to touch'),
                            ('pyramid of pain', 'a ranking of traces by how much it costs an attacker to change them')],
-                  part='sec', file='42.12-detect.gm', section='Defence')
+                  part='sec', file='42.12-detect.gm')

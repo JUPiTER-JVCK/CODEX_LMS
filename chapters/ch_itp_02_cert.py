@@ -84,7 +84,8 @@ blocks = [
     EX('itp-cert-ex2', 'Fingerprint two ways', 'terminal',
        'Show that the certificate fingerprint is the SHA-256 of the DER file and not of the PEM file.',
        'openssl x509 -in leaf-localhost.pem -noout -fingerprint -sha256\nshasum -a 256 leaf-localhost.der leaf-localhost.pem',
-       why='The first line and the DER hash agree (one has colons and capitals). The PEM hash is of text and matches nothing.'),
+       why='The first line and the DER hash agree (one has colons and capitals). The PEM hash is of text and matches nothing.',
+       hints=['`openssl x509 -noout -fingerprint -sha256` prints the fingerprint. `shasum -a 256` hashes the file as it is.', 'PEM is the same content in Base64 with two extra lines. Would you expect the same hash?']),
 
     CHECK('itp-cert-check', 'Check your understanding',
           Q('The site works in Safari but `curl` says it cannot get the local issuer certificate. What is the most likely cause?',

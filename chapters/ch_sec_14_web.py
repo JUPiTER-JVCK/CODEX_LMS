@@ -67,13 +67,14 @@ blocks = [
        ''',
        hints=['`hashlib.sha384(data).digest()` gives raw bytes. Encode those, not the hexadecimal text.'],
        starter='import base64, hashlib\n\ndef integrity(data):\n    return hashlib.sha384(data).hexdigest()\n\ndef allowed(data, attribute):\n    return True',
-       check='assert integrity(b"alert(1)").startswith("sha384-") and len(integrity(b"")) == 71\nassert integrity(b"") == "sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb"\na = integrity(b"v1") + " " + integrity(b"v2")\nassert allowed(b"v1", a) and allowed(b"v2", a) and not allowed(b"v3", a)'),
+       check='assert integrity(b"alert(1)").startswith("sha384-") and len(integrity(b"")) == 71\nassert integrity(b"") == "sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb"\na = integrity(b"v1") + " " + integrity(b"v2")\nassert allowed(b"v1", a) and allowed(b"v2", a) and not allowed(b"v3", a)',
+       why='The browser compares before it runs anything. If somebody changes the file on the foreign server, it simply does not load. Two values in one attribute make it possible to switch to a new version without a gap.'),
     P('The simplest version of this protection is to host the file yourself.'),
     H2('Links that lie', 'redirect'),
     P('After login many sites send you to the page in a `next=` parameter. If they do not check it, a link that starts with your trusted address ends on an attacker’s page, or hands over an OAuth code.'),
     LAB('openredirect', 'Try the three addresses that look like paths on your own site. Predict where a browser goes before you press the button.'),
     EX('secweb-ex-redirect', 'Accept only your own paths', 'py',
-       'Write `safe_next(target)`. Return the target if it is a path on this site, otherwise `"/"`. A good path starts with exactly one slash, contains no backslash and no control characters. Remember that browsers treat `\\\\` like `/` and ignore tabs and line breaks.',
+       'Write `safe_next(target)`. Return the target if it is a path on this site, otherwise `"/"`. A good path starts with exactly one slash, contains no backslash and no control characters. Remember that browsers treat `\\` like `/` and ignore tabs and line breaks.',
        '''
        def safe_next(target):
            if not target.startswith("/") or target.startswith("//"):
@@ -89,7 +90,8 @@ blocks = [
            assert safe_next(good) == good, good
        for bad in ["https://evil.example", "//evil.example", "/\\\\evil.example", "\\\\\\\\evil.example", "/\\t/evil.example", "javascript:alert(1)", "", "evil.example", "/\\n/evil.example"]:
            assert safe_next(bad) == "/", repr(bad)
-       '''),
+       ''',
+       why='A link to your own login page that leads somewhere else afterwards is ideal for phishing, because the address in front looks right. Describing what is allowed is short. A list of everything that is forbidden would never be complete.'),
     H2('Data that reach too deep', 'deep'),
     P('Three weaknesses in how servers digest what they are sent. All have the same root: a general-purpose parser that does more than you wanted.'),
     LAB('xxe', 'Upload an XML document that asks the parser to read a file. Turn off document types, and every variant stops at once.'),
@@ -156,4 +158,4 @@ CHAPTER = chapter('sec-web', 'The Browser’s Defences',
                            ('HSTS', 'a header that makes a browser use only encrypted connections to a site'),
                            ('subresource integrity', 'stating the hash a loaded script must have'),
                            ('ReDoS', 'stopping a server with a text on which a regular expression takes exponential time')],
-                  part='sec', file='42.06-web.gm', section='Systems and applications')
+                  part='sec', file='42.06-web.gm')

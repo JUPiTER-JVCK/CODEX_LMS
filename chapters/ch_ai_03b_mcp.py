@@ -182,7 +182,8 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
        assert problems(s, {"days": 3}) == ["missing: site"]
        assert len(problems(s, {"site": "Mars", "days": "3", "x": 1})) == 3
        assert problems(s, {"site": "East", "days": True}), "True is not a number of days"
-       '''),
+       ''',
+       why='In Python `isinstance(True, int)` is true, which is why the type is compared directly. The messages are meant for a model: one that reads “site must be one of East, West” usually gets it right at the next attempt.'),
     H2('What can go wrong', 'risks'),
     P('An MCP server is somebody’s program with your permissions, and its texts go straight into the model’s context. Both halves of that sentence matter.'),
     TABLE(['Risk', 'What happens', 'What helps'], [

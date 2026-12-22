@@ -160,7 +160,9 @@ blocks = [
            return sum(means[g] * n for g, n in sizes.items()) / total
        ''',
        starter='def pooled(means, sizes):\n    return None',
-       check='assert pooled({"s":10,"l":90},{"l":10,"s":90}) == 18\nassert pooled({"s":10,"l":90},{"s":1,"l":9}) == 82\nassert pooled({"s":10},{"s":0}) is None'),
+       check='assert pooled({"s":10,"l":90},{"l":10,"s":90}) == 18\nassert pooled({"s":10,"l":90},{"s":1,"l":9}) == 82\nassert pooled({"s":10},{"s":0}) is None',
+       hints=['Multiply each mean by its group size and add up. Divide by the sum of all sizes.', 'Check the total before you divide.'],
+       why='The mean of the means would give a group of three as much weight as a group of three thousand. With the sizes of a **different** group as weights, the same function gives the standardised mean from the text above.'),
     EX('datascience-ex-rank', 'Pick a percentile without changing the sample', 'py',
        'Given a non-empty list of milliseconds and an integer percent from 1 to 100, return the nearest-rank percentile. Keep the original list in collection order.',
        '''
@@ -171,7 +173,9 @@ blocks = [
            return sorted(values)[rank - 1]
        ''',
        starter='def percentile(values, percent):\n    return values[-1]',
-       check='sample = [7,1,4,3]\nassert percentile(sample,50) == 3\nassert percentile(sample,95) == 7\nassert percentile(sample,1) == 1\nassert sample == [7,1,4,3]'),
+       check='sample = [7,1,4,3]\nassert percentile(sample,50) == 3\nassert percentile(sample,95) == 7\nassert percentile(sample,1) == 1\nassert sample == [7,1,4,3]',
+       hints=['`ceil(len(values) * percent / 100)` is the rank, counted from one.', '`sorted(values)` returns a new list. `values.sort()` would rearrange the caller’s.'],
+       why='The nearest-rank percentile is always a value that really occurred. Other rules calculate a value in between, which nobody ever measured. Both are in use, so say which one you take.'),
     EX('datascience-ex-iqr', 'Find readings outside IQR fences', 'py',
        'Use inclusive quartiles and flag values strictly beyond 1.5 IQR from the first or third quartile. Return flagged values in input order.',
        '''
@@ -187,7 +191,9 @@ blocks = [
        print(flagged([14, 12, 55, 13, 16, 14, 15]))
        ''',
        starter='def flagged(values):\n    return []',
-       check='assert flagged([14,12,55,13,16,14,15]) == [55]\nassert flagged([2,2,2,2]) == []\nassert flagged([2]) == []'),
+       check='assert flagged([14,12,55,13,16,14,15]) == [55]\nassert flagged([2,2,2,2]) == []\nassert flagged([2]) == []',
+       hints=['`quantiles(values, n=4, method="inclusive")` returns the three quartiles.', 'It needs at least two values. Go through the original list at the end, so that the order stays.'],
+       why='The quartiles hardly move when a single reading goes wild, whereas mean and standard deviation follow it and so hide it. A flag is a reason to look and not a reason to delete.'),
     CHECK('datascience-check', 'Check your understanding',
           Q('Which centre is less affected by one extreme value?', [('Mean', False), ('Median', True)], 'The median depends on order, while the mean uses magnitudes.'),
           Q('What does Pearson r measure?', [('Any causal effect', False), ('Linear association', True)], 'A nonlinear association can have a small Pearson coefficient.'),
@@ -208,7 +214,7 @@ blocks = [
     '''),
     P('''Pandas and Polars provide column-oriented filtering and grouping. NumPy provides numeric arrays and vectorised operations. The browser runs the equivalent small calculation with statistics and ordinary rows. In Jupyter, run the notebook from a fresh kernel in order and pin the environment. Export a script for unattended processing.'''),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Review [CSV](#csv) and [SQL](#sql) for data preparation. Continue to [data mining](#datamining) to look for patterns.'),
+    P('Next: [Probability and Statistics](#stats) shows how far you can trust a number that comes from a sample. Then [Data Mining](#datamining) looks for patterns. Review [CSV](#csv) and [SQL](#sql) for data preparation.'),
 ]
 
 CHAPTER = chapter('datascience', 'Data Science and Exploratory Analysis',

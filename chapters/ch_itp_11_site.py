@@ -41,7 +41,7 @@ blocks = [
     chmod -R a-w live release logs
     '''),
     CALLOUT('mac', 'The same in iTERMiNAL',
-            'Open a file in #HEX and choose **Evidence…**. *Capture Original…* asks for your name, copies the file into a folder `….iterminal-evidence`, reads it twice to verify the SHA-256, makes it read-only, and records the file’s times, owner and extended attributes. Every later step (*Verify Copy and Record*, *Record Transfer*) is added to a chained log. The window itself says what this proves: “SHA-256 checks byte integrity. Authenticity and chain of custody require independent evidence.”'),
+            'Open a file in #HEX, choose **Evidence…**, and type your name under *Actor name*. *Capture Original…* copies the file into a folder `….iterminal-evidence`, reads it twice to verify the SHA-256, makes the copy read-only, and records the file’s times, owner and extended attributes. Every later step (*Verify Copy and Record*, *Record Transfer*) is added to a chained log. The window itself says what this proves: “SHA-256 checks byte integrity. Authenticity and chain of custody require independent evidence.”'),
 
     H2('What is different?', 'compare'),
     P('''The build machine wrote down the fingerprints of all eight files when it delivered release 41. This file is your measuring rod. It is worth something only because it did **not** lie on the web server. Whoever changes a page could otherwise have changed the list as well.'''),
@@ -82,7 +82,7 @@ blocks = [
     WIDGET('itpzone', project=PJ),
     P('''That is the strongest kind of evidence: not “probably local time”, but “every other assumption leads to something impossible”. A page cannot be delivered before it exists. The request for `/img/.cache.php` that failed and the one that succeeded hold the upload between them like a pair of tongs.'''),
     CALLOUT('gotcha', 'Correlate Logs… leaves such lines out of the order',
-            'iTERMiNAL’s *Correlate Logs…* sorts lines that begin with an ISO time and a zone. A line without a zone is listed, but it gets no place in the order, because the program does not guess. That is the right behaviour. First find out the zone, then make a **copy** of the log with `+01:00` added, note that you did it and why, and correlate the copy.'),
+            'iTERMiNAL’s *Correlate Logs…* sorts lines that begin with an ISO time and a zone. A line without a zone is listed after them, with the words “Time zone unknown”, because the program does not guess. That is the right behaviour. First find out the zone, then make a **copy** of the log with `+01:00` added, note that you did it and why, and correlate the copy.'),
     EX('itp-site-ex1', 'Bring them into one order', 'py',
        'The lines of three logs are given as `(name, line)`. Those from `ftp` have no zone: they are local time, one hour ahead of UTC. Print all lines in the right order as `HH:MM:SS name rest`, in UTC.',
        '''

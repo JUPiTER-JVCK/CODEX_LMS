@@ -70,7 +70,8 @@ blocks = [
        lock = {"a": ("1.0", h(b"aa")), "b": ("2.1", h(b"bb")), "c": ("0.3", h(b"cc"))}
        assert problems(lock, [("a","1.0",b"aa"),("b","2.1",b"bb"),("c","0.3",b"cc")]) == []
        assert problems(lock, [("a","1.0",b"aX"),("b","2.2",b"bb"),("z","1",b"")]) == ["a: hash mismatch","b: wrong version","c: missing","z: not in lock"]
-       '''),
+       ''',
+       why='The version alone proves nothing, since the same number can be delivered with other contents. The hash fixes the contents. A package that is missing matters as well: perhaps somebody removed the one that would have complained.'),
     P('A lock file has a price: nothing gets better by itself any more. Let a robot such as Dependabot or Renovate propose updates, with a delay of a few days, and let your tests decide. Most malicious versions are discovered and removed within hours or days. You do not have to be the one who discovers them.'),
     H2('Know what is inside: SBOM', 'sbom'),
     P('When a weakness in a widely used library becomes known, the first question is “do we use it, and where?”. A **software bill of materials** is a list of ingredients in a fixed format, made at every build. With it the answer takes seconds, not weeks.'),
@@ -160,4 +161,4 @@ CHAPTER = chapter('sec-supply', 'The Software Supply Chain',
                            ('provenance', 'a signed statement of how, where and from what a file was built'),
                            ('reproducible build', 'a build that gives identical bytes from the same source'),
                            ('attestation', 'a signed statement by hardware or a service about what is running')],
-                  part='sec', file='42.09-supply.gm', section='Systems and applications')
+                  part='sec', file='42.09-supply.gm')

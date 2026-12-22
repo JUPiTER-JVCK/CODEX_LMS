@@ -17,7 +17,7 @@ blocks = [
     the command-line tools (`tshark`, `dumpcap`, `capinfos`, `editcap`, `mergecap`) and **ChmodBPF**, a small launch daemon that lets
     members of the `access_bpf` group open the packet-capture devices `/dev/bpf*`. That is what lets you capture without running Wireshark
     as root, which matters: Wireshark's protocol dissectors parse untrusted bytes from the network, and you do not want that code running
-    with full privileges. Current releases are in the Wireshark 4.6 series; the output below was produced with 4.2, and the formats are the
+    with full privileges. Since the end of 2026 the current series is Wireshark 5.0; the output below was produced with 4.2, and the formats are the
     same.'''),
     TERM('''
     $ dscl . -read /Groups/access_bpf GroupMembership

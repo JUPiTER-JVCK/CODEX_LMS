@@ -1122,7 +1122,7 @@ Content-Type: {{contentType}}
     CALLOUT("try", "Be a polite client", "Send a handful of requests, not a loop. Follow a site's `robots.txt` and rate limits, and use public examples (`example.com`, `iana.org`) or services you run."),
 
     H2('Glossary and next steps', 'next'),
-    P('''Next: [Defending Your Mac and Servers](#defend) turns what you have been looking at from the outside into a checklist for the inside: audit your Mac, harden a server and read the logs that these requests leave behind. The headers and certificates you read here are the ones you will configure there.
+    P('''Next: [TypeScript](#typescript) lets you write down what a response must look like, so that the editor finds the mistake before the user does. Later, [Defending Your Mac and Servers](#defend) turns what you have been looking at from the outside into a checklist for the inside: audit your Mac, harden a server and read the logs that these requests leave behind. The headers and certificates you read here are the ones you will configure there.
     To go deeper into each part: [HTTP and TLS](#http) and [Web APIs](#apis) for the protocol and the API craft behind Request; [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls) for everything the Connection tab shows; [DNS](#dns) and [OSINT and Passive Reconnaissance](#hack-osint) for Host Lookup; and [Server Basics](#servers) for the other side of every request.'''),
 ]
 

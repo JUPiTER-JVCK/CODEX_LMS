@@ -403,8 +403,8 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now describe an attack in ATT&CK stages and choose controls from a simple threat model; check FileVault, SIP, Gatekeeper, the firewall and code signatures from Terminal; audit a Mac for persistence, listening services and administrators and detect changes against a baseline; harden and watch an internet-facing Linux server; and triage log lines and follow an incident-response routine without destroying evidence."),
-    P("Next: [Capstone: netkit](#capstone) draws the Python half of the book into one tested, installable command: subnet maths, ping, DNS, port scan and log analysis. For the attacker's view of what you just hardened, the Ethical Hacking course attacks the same controls from the other side, and its last chapter, [Defence and Reporting](#hack-blue), turns detection into a report."),
-    P('''Before the capstones, the [Field Projects](#itp-intro) put this chapter to work: ten short investigations, each answering one real question from start to report, such as [what is listening on my machines](#itp-inventory) and [something is wrong on this machine](#itp-triage).'''),
+    P("Next: [Radio from the Ground Up](#rf-physics) opens RF & Wireless Instruments, ten chapters on radio, on receivers with their firmware and drivers, and on what their evidence can prove. If radio is not your subject, go on to [Rules, Law and Your Lab](#hack-rules). For the attacker's view of what you just hardened, the Ethical Hacking course attacks the same controls from the other side, and its last chapter, [Defence and Reporting](#hack-blue), turns detection into a report."),
+    P('''In the Projects part, the [Field Projects](#itp-intro) put this chapter to work: thirteen short investigations, each answering one real question from start to report, such as [what is listening on my machines](#itp-inventory) and [something is wrong on this machine](#itp-triage).'''),
 ]
 
 terms = [

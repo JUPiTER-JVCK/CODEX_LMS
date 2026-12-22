@@ -140,8 +140,9 @@ blocks = [
            return min(xs), min(ys), max(xs)-min(xs)+1, max(ys)-min(ys)+1
        ''',
        starter='def bounds(mask):\n    return None',
-       hints=['The rightmost foreground coordinate is inclusive. Count both endpoints.'],
-       check='assert bounds([[0,1,0],[0,0,1]]) == (1,0,2,2)\nassert bounds([[0],[1]]) == (0,1,1,1)\nassert bounds([[0,0]]) is None'),
+       hints=['The rightmost foreground coordinate is inclusive. Count both endpoints.', 'Collect all `(x, y)` with a one, then take `min` and `max` of each coordinate.'],
+       check='assert bounds([[0,1,0],[0,0,1]]) == (1,0,2,2)\nassert bounds([[0],[1]]) == (0,1,1,1)\nassert bounds([[0,0]]) is None',
+       why='From pixel 3 to pixel 7 there are five pixels and not four. This “plus one” is the most frequent mistake in image measurement, and on a label 48 pixels wide it is already two per cent.'),
     EX('opencv-ex-restore', 'Map a box back to its source', 'py',
        'Given (x, y, width, height) in an enlarged crop, an original (left, top) offset and a positive scale, return the original box using continuous coordinates. Keep fractional results.',
        '''
@@ -151,7 +152,9 @@ blocks = [
            return left + x/scale, top + y/scale, w/scale, h/scale
        ''',
        starter='def original(box, offset, scale):\n    return box',
-       check='assert original((8,6,12,10),(30,10),2) == (34,13,6,5)\nassert original((1,3,5,7),(0,1),2) == (0.5,2.5,2.5,3.5)'),
+       check='assert original((8,6,12,10),(30,10),2) == (34,13,6,5)\nassert original((1,3,5,7),(0,1),2) == (0.5,2.5,2.5,3.5)',
+       hints=['Undo the steps in reverse order: divide by the scale first, then add the offset.', 'Width and height are lengths. The offset does not concern them.'],
+       why='Position and size behave differently: a shift moves the position only, a scale changes both. Keep fractions until the end. Rounding at each step adds up.'),
     EX('opencv-ex-kernel', 'Apply a 3 × 3 kernel at a pixel', 'py',
        'Multiply the centred neighbourhood by the kernel without flipping. Return the raw weighted sum, using zero outside the image.',
        '''
@@ -168,7 +171,9 @@ blocks = [
        print(at([[1,2,3],[4,5,6],[7,8,9]], [[-1,0,1],[-2,0,2],[-1,0,1]], 1, 1))
        ''',
        starter='def at(image, kernel, y, x):\n    return image[y][x]',
-       check='assert at([[1,2,3],[4,5,6],[7,8,9]], [[-1,0,1],[-2,0,2],[-1,0,1]], 1, 1) == 8\nassert at([[2]], [[1,1,1],[1,1,1],[1,1,1]], 0, 0) == 2'),
+       check='assert at([[1,2,3],[4,5,6],[7,8,9]], [[-1,0,1],[-2,0,2],[-1,0,1]], 1, 1) == 8\nassert at([[2]], [[1,1,1],[1,1,1],[1,1,1]], 0, 0) == 2',
+       hints=['The neighbour at `(dy, dx)` belongs to the weight `kernel[dy+1][dx+1]`.', 'Check that the neighbour lies inside the picture before you read it. In Python an index of −1 does not fail. It reads the last row.'],
+       why='The check at the border is the important part. Without it, Python would silently take the opposite edge of the picture, and only the outermost pixels would be wrong.'),
     CHECK('opencv-check', 'Check your understanding',
           Q('Which channel order does imread usually produce?', [('RGB', False), ('BGR', True)], 'Convert explicitly before sending to an RGB display.'),
           Q('Which threshold can vary across a picture?', [('Adaptive', True), ('A fixed global cutoff', False)], 'It calculates a cutoff from the local neighbourhood.'),
@@ -222,7 +227,7 @@ blocks = [
     '''),
     P('Use opencv-python for a local graphical preview or opencv-python-headless for a noninteractive pipeline. On macOS, grant the calling terminal app camera access only for the camera example. For offline batch processing, open files and write results without imshow.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Return to [File Formats](#formats) for image bytes and [Machine Learning](#ml) for using image-derived features in a model.'),
+    P('Next: the Web part starts with [How the Web Works](#web-intro). Return to [File Formats](#formats) for image bytes and [Machine Learning](#ml) for using image-derived features in a model. The project [Teach a Page to Read Digits](#pr-digits) uses both.'),
 ]
 
 CHAPTER = chapter('opencv', 'Computer Vision with OpenCV',

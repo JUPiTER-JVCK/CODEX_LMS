@@ -73,7 +73,8 @@ blocks = [
            raise AssertionError("the overflow went unnoticed")
        f = make(16, c, 1); copy(f, b"A" * 16 + c + (0x666).to_bytes(8, "little"))
        assert leave(f, 16, c) == 0x666, "whoever knows the canary gets past it"
-       '''),
+       ''',
+       why='To reach the return address, a simple overflow has to write over the canary, and its value is different in each run. It does not help against a write that jumps over it, or against a leak that reveals it. That is why there are several protections and not one.'),
     P('Real canaries start with a zero byte. Can you see why? Functions that copy text stop at a zero, so a text that contains the right canary cannot be copied over it.'),
     H2('Round six: only planned jumps', 'cfi'),
     P('The latest processors keep a second copy of all return addresses in memory that ordinary instructions cannot write to. At every return the two are compared. For jumps in the other direction, only marked targets are allowed. Apple’s chips do something related: they sign addresses with a secret key and refuse those with a wrong signature.'),
@@ -142,4 +143,4 @@ CHAPTER = chapter('sec-memory', 'Memory Safety: Thirty-Eight Years of One Bug',
                            ('canary', 'a random value in front of the return address that reveals an overflow'),
                            ('shadow stack', 'a protected second copy of return addresses'),
                            ('address sanitizer', 'a compiler option that stops a program at the first bad memory access')],
-                  part='sec', file='42.07-memory.gm', section='Systems and applications')
+                  part='sec', file='42.07-memory.gm')

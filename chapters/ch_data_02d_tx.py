@@ -99,7 +99,8 @@ blocks = [
        r = Rival({"x": (0, 1)})
        add(r, "x", 1)
        assert dict.__getitem__(r, "x")[0] == 101, "the rival's 100 must survive"
-       '''),
+       ''',
+       why='Nobody waits for a lock. Whoever comes second notices it by the version, reads again and repeats the calculation. That is excellent if collisions are rare and wasteful if everybody wants the same row.'),
     P('**A lock taken early.** `SELECT … FOR UPDATE` reads and locks in one go. It is the right tool when conflicts are frequent and repeating the work is expensive. It is the wrong tool when a person sits between reading and writing.'),
     H2('One transaction, two databases', 'distributed'),
     P('The payment lives in one database and the booking in another. `COMMIT` in one says nothing about the other. The classical answer is **two-phase commit**: a coordinator first asks everybody “could you?”, and only if all say yes does it say “do it”.'),

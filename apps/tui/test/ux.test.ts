@@ -331,3 +331,14 @@ test("with no colour, the page behind a dialog is dimmed by attribute and a text
   assert.equal(withDialog.ch[behind], without.ch[behind], "the same text is there");
   assert.notEqual(withDialog.fg[behind], without.fg[behind], "but its colour has moved toward the background");
 });
+
+test("a lab the terminal cannot run still shows what it holds: the query and its result, the messages, the title and the text", () => {
+  const text = (id: string) => layoutChapter(book.chapters.find((c) => c.id === id)!, { width: 100, vars: (k) => k, ui: newUi(), isDone: () => false, labRows: () => undefined, partTitle: "" })
+    .lines.map((l) => l.spans.map((s) => s.t).join("")).join("\n");
+  const sql = text("sql");
+  assert.match(sql, /Six questions about the campus/);
+  assert.match(sql, /SELECT \* FROM inspections;/);
+  assert.match(sql, /Your turn/);
+  assert.match(text("sec-identity"), /Logging in with another service/);
+  assert.match(text("tcp"), /⚙ Lab {2}[A-Z]/);
+});

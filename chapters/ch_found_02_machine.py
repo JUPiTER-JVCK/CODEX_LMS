@@ -63,7 +63,8 @@ blocks = [
        ''',
        hints=['`(a >> i) & 1` is bit number i.', 'The carry of a column is 1 if at least two of its three inputs are 1.', 'Put the sum bit back in place with `total |= bit << i`.'],
        starter='def full_adder(a, b, carry):\n    return a ^ b, a & b\n\ndef add8(a, b):\n    total = carry = 0\n    for i in range(8):\n        bit, carry = full_adder((a >> i) & 1, (b >> i) & 1, carry)\n        total |= bit << i\n    return total, carry',
-       check='for a in range(0, 256, 5):\n    for b in range(256):\n        assert add8(a, b) == ((a + b) & 255, (a + b) >> 8), (a, b, add8(a, b))\nassert add8(255, 1) == (0, 1)'),
+       check='for a in range(0, 256, 5):\n    for b in range(256):\n        assert add8(a, b) == ((a + b) & 255, (a + b) >> 8), (a, b, add8(a, b))\nassert add8(255, 1) == (0, 1)',
+       why='Eight copies of one small circuit, each handing its carry to the next, are an adder. The carry that falls out at the left is what a processor calls the carry flag, and it is how longer numbers are added in several steps.'),
     P('Subtracting needs no new circuit. Flip all bits of the second number and start with a carry of 1: that is [two’s complement](#computers/negative-numbers-two-s-complement), and it is why hardware likes it.'),
     LAB('alu', 'All results are computed at the same time and a selector lets one through. Subtract two equal numbers and look at the Z flag. Every `if` in every program ends at such a flag.'),
     H2('Remembering one bit', 'remember'),
@@ -127,8 +128,9 @@ blocks = [
     HALT, 0, 0,         # address 6
 ]
 ''',
-       check='for a, b in [(7, 6), (6, 7), (5, 5), (1, 255), (255, 1), (100, 99)]:\n    assert run(list(largest), [a, b])[2] == max(a, b), (a, b, run(list(largest), [a, b])[2])\nassert len(largest) < 200'),
-    P('What you wrote as `ADD, 2, 0` is written `add x2, x2, x0` in the language of the chip in your Mac. The program that translates one into the other is an **assembler**, and the one that translates `total += price` is a **compiler**. You can see real machine code in [Disassembly](#itp-disasm).'),
+       check='for a, b in [(7, 6), (6, 7), (5, 5), (1, 255), (255, 1), (100, 99)]:\n    assert run(list(largest), [a, b])[2] == max(a, b), (a, b, run(list(largest), [a, b])[2])\nassert len(largest) < 200',
+       why='With only “add”, “subtract” and “jump if not zero” you built a comparison that the machine does not have. Every `if` and every loop in every language is built from such jumps.'),
+    P('What you wrote as `ADD, 2, 0` is written `add x2, x2, x0` in the language of the chip in your Mac. The program that translates one into the other is an **assembler**, and the one that translates `total += price` is a **compiler**. You can see real machine code in [What will this program load and do?](#itp-binary).'),
     H2('One bus, many devices', 'bus'),
     P('How does the processor reach the memory, the clock, the keyboard? All of them listen to the same bundle of wires. The processor puts an address on it, and exactly one device must feel spoken to.'),
     LAB('membus', 'Type an address and see which chip answers. Then find the address of a device that is not memory at all: writing a number there makes something happen.'),

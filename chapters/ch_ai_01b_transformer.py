@@ -135,7 +135,8 @@ blocks = [
        assert w[1] == [0.5, 0.5, 0.0]
        assert all(abs(sum(r) - 1) < 1e-9 for r in w) and abs(w[2][1] - 1/3) < 1e-9
        assert attend([[1000.0]]) == [[1.0]]
-       '''),
+       ''',
+       why='The mask is applied before the softmax and not after it. If you deleted the future afterwards, the rest would no longer add up to 1, and the token would already have “seen” something through the common sum.'),
     EX('aitf-ex-perplexity', 'How surprised is it?', 'py',
        'A model gave these probabilities to the tokens that really came. Write `perplexity(ps)`: e to the power of the average of −log(p). A perfect model scores 1.',
        '''
@@ -146,7 +147,8 @@ blocks = [
        ''',
        hints=['Average the surprise first. Take the exponential at the end.'],
        starter='from math import exp, log\n\ndef perplexity(ps):\n    return sum(1 / p for p in ps) / len(ps)',
-       check='assert abs(perplexity([1/512] * 7) - 512) < 1e-6\nassert perplexity([1.0, 1.0]) == 1.0\nassert abs(perplexity([0.5, 0.125]) - 4) < 1e-9'),
+       check='assert abs(perplexity([1/512] * 7) - 512) < 1e-6\nassert perplexity([1.0, 1.0]) == 1.0\nassert abs(perplexity([0.5, 0.125]) - 4) < 1e-9',
+       why='A perplexity of 19 means: on average the model was as unsure as if it had to choose among 19 equally likely tokens. The logarithm prevents the product of thousands of small numbers from becoming zero.'),
     CHECK('aitf-check', 'Check your understanding',
           Q('A layer finds nothing useful to add. What happens to the information from earlier layers?', [('It stays, because layers add to it', True), ('It is lost', False)], 'Residual connections carry the input past every block.'),
           Q('You double the width of a transformer. Its weights grow by about …', [('four times', True), ('two times', False)], 'Most tables have one side for the input width and one for the output width.'),

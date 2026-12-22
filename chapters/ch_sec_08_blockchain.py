@@ -487,7 +487,7 @@ blocks = [
 blocks += [
     H2('Glossary and next steps'),
     P("You can now explain a blockchain as hash-linked blocks, a Merkle tree, a consensus rule and signed transactions; build and verify a hash chain and compute Merkle roots and proofs; describe keys, addresses and wallets; name the main blockchain attacks and failures; and decide when a blockchain, or just a signed hash-chained log, is the right tool."),
-    P("That completes the cryptography half of the Security part, from plaintext and ciphers through hashes, encryption, signatures and certificates to a system built from all of them. Next: [Network Security Fundamentals](#netsec) applies these tools to a network: which protection lives at which layer, how firewalls decide, why we segment and what zero trust changes. [TLS](#tls) and [IPsec](#ipsec) then show cryptography protecting data in transit."),
+    P("You have now followed cryptography from plaintext and ciphers through hashes, encryption, signatures and certificates to a system built from all of them. Next: [Modern Cryptography](#crypto-modern) shows what comes after it: locks that resist a quantum computer, secrets split among several people, and proofs that reveal nothing. Then [Network Security Fundamentals](#netsec) applies these tools to a network."),
 ]
 
 terms = [

@@ -200,7 +200,7 @@ Finding 2. Title: replayed command accepted. Evidence: capture of the original t
             'Evidence is observed fact, reproducible by someone else.')),
 
     H2('Glossary and the end of the section'),
-    P('''You have now followed Wi-Fi, Bluetooth LE, Zigbee, Thread, Matter and LoRaWAN from the first packet to the encrypted command, with captures you can open in Wireshark and a hex viewer, scripts that verify and tamper, and a method for testing real equipment safely. The properties repeat: **who may join, how keys are made, how packets are protected, and how replay is stopped**. Once you can ask those four questions of a protocol, you can read its documentation and its captures.'''),
+    P('''You have now followed Wi-Fi, Bluetooth LE, Zigbee, Thread, Matter and LoRaWAN from the first packet to the encrypted command, with captures you can open in Wireshark and a hex viewer, scripts that verify and tamper, and a method for testing real equipment safely. The properties repeat: **who may join, how keys are made, how packets are protected, and how replay is stopped**. Once you can ask those four questions of a protocol, you can read its documentation and its captures. Next: the Python part begins with [Getting Started with Python](#py-start).'''),
 ]
 
 terms = [

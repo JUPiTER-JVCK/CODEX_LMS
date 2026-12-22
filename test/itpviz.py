@@ -1,4 +1,4 @@
-"""Browser tests for the Field Projects (iTERMiNAL) labs (src/ws-9-itp-engine.js, src/ws-9-itp-a.js to -c.js, src/itp.add.css).
+"""Browser tests for the Field Projects (iTERMiNAL) labs (src/ws-9-itp-engine.js, src/ws-9-itp-a.js to -d.js, src/itp.add.css).
 
 First the engine (window.__itp) is compared with Python on the book's own files: hashes, CRC-32, the codecs, Punycode,
 HMAC and the PNG chunk walk. Then each lab is found in its chapter, driven with clicks and typing, and its answers are
@@ -7,13 +7,13 @@ a 390 px screen, and the console must stay clean.
 
 usage: python3 test/itpviz.py [case ...]          (needs dist/ served on http://localhost:8765)
 """
-import base64, binascii, hashlib, hmac, json, os, re, sys, zlib
+import base64, binascii, hashlib, hmac, json, os, re, sqlite3, sys, zlib
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LABS = os.path.join(ROOT, 'labs', 'itp')
 BASE = 'http://localhost:8765/index.html#'
-CHAPTERS = ('itp-intro', 'itp-magic', 'itp-cert', 'itp-pcap', 'itp-binary', 'itp-decode', 'itp-inventory', 'itp-tunnels', 'itp-api', 'itp-extract', 'itp-triage')
+CHAPTERS = ('itp-intro', 'itp-magic', 'itp-cert', 'itp-pcap', 'itp-binary', 'itp-decode', 'itp-inventory', 'itp-tunnels', 'itp-api', 'itp-extract', 'itp-triage', 'itp-site', 'itp-phone', 'itp-slow')
 MAN = json.load(open(os.path.join(LABS, 'manifest.json'), encoding='utf-8'))
 problems = []
 
@@ -304,7 +304,65 @@ def kit(pg):
     expect(len(names) == len(MAN['p01-usb']) and ok and z.testzip() is None, 'itpkit: the ZIP holds the 11 files, CRCs good, SHA-256 as in the manifest')
 
 
-CASES = [engine, magic, crc, dsstore, chain, fingerprint, pcap, csum, layers, url, tunnel, agent, wire, timeline, select, crawl, path, redact, auth, kit]
+# ---------------------------------------------------------------- P11 to P13
+def shop(pg):
+    l = lab(pg, 'itp-site', 'itpshop')
+    want = {x[66:]: x[:64] for x in rd('p11-site', 'release.sha256').decode().splitlines()}
+    base = os.path.join(LABS, 'p11-site', 'live')
+    live = {os.path.relpath(os.path.join(d, f), base): open(os.path.join(d, f), 'rb').read() for d, _, fs in os.walk(base) for f in fs}
+    state = {n: 'not in the release' if n not in want else 'as delivered' if hashlib.sha256(b).hexdigest() == want[n] else 'different' for n, b in live.items()}
+    shown = {row.locator('td').nth(0).inner_text(): row.locator('td').nth(1).inner_text() for row in l.locator('tbody tr').all()}
+    expect(shown == state, 'itpshop: the page finds the same differences as hashlib %s' % {k: v for k, v in shown.items() if state.get(k) != v})
+    chip(l, 'js/cart.js')
+    old, new = rd('p11-site', 'release/js/cart.js'), live['js/cart.js']
+    expect('{:,} bytes are equal'.format(len(old)) in txt(l) and '%d bytes follow' % (len(new) - len(old)) in txt(l), 'itpshop: cart.js is as delivered, and then one line more')
+
+
+def zone(pg):
+    l = lab(pg, 'itp-site', 'itpzone')
+    seen = {}
+    for name in ('UTC', 'UTC+1', 'UTC+2', 'UTC−5'):
+        chip(l, name)
+        seen[name] = 'No contradiction' in txt(l)
+    expect(seen == {'UTC': False, 'UTC+1': True, 'UTC+2': False, 'UTC−5': False}, 'itpzone: only UTC+1 has no contradiction %s' % seen)
+
+
+def database(pg):
+    l = lab(pg, 'itp-phone', 'itpdb')
+    data = rd('p12-phone', 'messages.db')
+    got = pg.evaluate("(b) => { const d = window.__itpsqlite(Uint8Array.from(b)); return { pages: d.pages.length, size: d.size, rows: d.pages.filter(p => p.table === 'message').reduce((n, p) => n + p.records.length, 0), free: d.pages.filter(p => p.kind === 'free').length, tables: d.tables.map(t => t.name) }; }", list(data))
+    db = sqlite3.connect('file:%s?mode=ro&immutable=1' % os.path.join(LABS, 'p12-phone', 'messages.db'), uri=True)
+    n, names = db.execute('SELECT count(*) FROM message').fetchone()[0], [r[0] for r in db.execute('SELECT name FROM sqlite_master')]
+    db.close()
+    expect(got == {'pages': len(data) // 4096, 'size': 4096, 'rows': n, 'free': int.from_bytes(data[36:40], 'big'), 'tables': names}, 'itpdb: pages, records and tables as SQLite counts them %s' % got)
+    l.locator('[data-find]').fill('4471')
+    pg.wait_for_timeout(200)
+    expect('door code' in txt(l) and l.locator('mark').count() >= 1, 'itpdb: the deleted message is found in the free space')
+
+
+def epoch(pg):
+    l = lab(pg, 'itp-phone', 'itpepoch')
+    for value, day, name in (('789241642000000000', '2026-01-04', 'Apple, nanoseconds'), ('1767736140', '2026-01-06', 'Unix, seconds'), ('13412198378000000', '2026-01-06', 'WebKit')):
+        l.locator('input').fill(value)
+        pg.wait_for_timeout(80)
+        on = l.locator('tr.on')
+        expect(on.count() == 1 and name in on.inner_text() and day in on.inner_text(), 'itpepoch: %s is %s in one calendar only' % (value, day))
+
+
+def slow(pg):
+    l = lab(pg, 'itp-slow', 'itpslow')
+    right = {'report': 'The server thinks for too long', 'photo': 'Too many bytes for the line', 'old': 'Sent from address to address', 'shop': 'Many small files, one after the other', 'search': 'Usually quick, sometimes terrible', 'till': 'Only one customer at a time'}
+    l.get_by_role('button', name='Too many bytes for the line').click()
+    expect('Look again' in txt(l), 'itpslow: a wrong diagnosis is refused')
+    for page, name in right.items():
+        l.locator('[data-n="%s"]' % page).click()
+        l.get_by_role('button', name=name).click()
+        pg.wait_for_timeout(60)
+        expect('That fits' in txt(l), 'itpslow: /%s, %s' % (page, name.lower()))
+    expect('All six are diagnosed' in txt(l), 'itpslow: all six are diagnosed')
+
+
+CASES = [engine, magic, crc, dsstore, chain, fingerprint, pcap, csum, layers, url, tunnel, agent, wire, timeline, select, crawl, path, redact, auth, shop, zone, database, epoch, slow, kit]
 
 
 def main():

@@ -276,7 +276,7 @@ blocks = [
             P('''Run `npm audit` (or the equivalent for your language) on a real project, read every finding rather than only the summary count, and update or replace the one dependency you are least confident about, pinning its version explicitly afterward.''')),
     H2("See it for real: containers, packages and secrets", "real"),
     P("The modern attack surface is mostly things you already use. Look at them."),
-    H3("Containers"),
+    H3("Containers", "real-containers"),
     SH("docker run --rm alpine id"),
     SH("docker image history alpine"),
     P("The first shows the user a container runs as by default (root); the second lists every layer that went into the image."),

@@ -90,7 +90,8 @@ blocks = [
        assert combine(s[:3], p) == 123456789 and combine([s[4], s[0], s[2]], p) == 123456789
        assert combine(s, p) == 123456789 and combine(s[:2], p) != 123456789
        assert combine([(1, 7)], p) == 7
-       '''),
+       ''',
+       why='With one share too few, every secret is still equally possible, because a matching polynomial exists for each. That is not “hard to calculate” but “impossible to know”, and no future computer changes it.'),
     P('One weakness remains: at the moment of use the key is whole again, on one computer. **Threshold signatures** avoid even that. Each director signs with their part, and the partial signatures are combined. The key never exists in one place.'),
     LAB('threshsig', 'Choose any coalition that is large enough and get a valid signature. Then try with one person too few.'),
     H2('Prove it without saying it', 'zk'),
@@ -186,11 +187,11 @@ blocks = [
     '''),
     P('Your browser can tell you as well: [pq.cloudflareresearch.com](https://pq.cloudflareresearch.com/) says whether this connection uses post-quantum key agreement. The standard itself is [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final).'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Digital Certificates](#crypto-pki), the everyday side of trust.'),
+    P('That completes the cryptography half of the Security part, from plaintext and classical ciphers to locks for a machine that does not exist yet. Next: [Network Security Fundamentals](#netsec) applies these tools to a network: which protection lives at which layer, how firewalls decide, why we segment and what zero trust changes. [TLS](#tls) and [IPsec](#ipsec) then show cryptography protecting data in transit.'),
 ]
 
 CHAPTER = chapter('crypto-modern', 'Modern Cryptography: Post-Quantum, Shares and Proofs',
-                  'Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.', 'crypto-signatures', 110,
+                  'Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.', 'blockchain', 110,
                   ['Explain what a quantum computer breaks and what it does not', 'Hide a bit in noise and find it again', 'Split a secret so that any k of n people can use it', 'Run a zero-knowledge proof and a joint calculation'],
                   blocks, [('post-quantum cryptography', 'methods believed to resist quantum computers and run on ordinary ones'),
                            ('learning with errors', 'finding a secret from equations that are all slightly wrong'),
@@ -200,4 +201,4 @@ CHAPTER = chapter('crypto-modern', 'Modern Cryptography: Post-Quantum, Shares an
                            ('threshold signature', 'a signature made by several key holders without assembling the key'),
                            ('zero-knowledge proof', 'convincing somebody of a statement without revealing why it is true'),
                            ('multi-party computation', 'computing a result together while every input stays private')],
-                  part='sec', file='41.065-modern.gm', section='Cryptography')
+                  part='sec', file='41.09-modern.gm')

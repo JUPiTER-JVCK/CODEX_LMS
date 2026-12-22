@@ -74,7 +74,8 @@ blocks = [
            except ValueError:
                continue
            raise AssertionError((page, link))
-       '''),
+       ''',
+       why='A page that begins its links with `/` works on your computer and breaks as soon as the site lies in a subfolder, as it does on GitHub Pages. The check finds this before a visitor does.'),
     H2('Open it in a browser', 'smoke'),
     P('Text cannot show whether a page **works**. So the second station opens every page in a real browser without a window and listens: does a program report an error, is a file missing, does the page stick out at the side? Engineers call this a **smoke test**. You switch the device on and look whether smoke comes out.'),
     SRC('ship', 'smoke.py', 'def main(home)', '    return failed'),
@@ -89,7 +90,7 @@ blocks = [
         ['`upload-pages-artifact`', 'What was checked is packed and published unchanged. It is not built a second time.'],
     ]),
     P('Before the first run: in the repository choose Settings, Pages, and as source “GitHub Actions”.'),
-    CALLOUT('tip', 'Pin the building blocks', 'Entries such as `actions/checkout@v5` point to a mark that its owner can move. Whoever wants to be certain replaces it by the full hash of the commit, and lets Dependabot propose updates. The reason is told in [The Software Supply Chain](#sec-supply).'),
+    CALLOUT('tip', 'Pin the building blocks', 'Entries such as `actions/checkout@v7` point to a mark that its owner can move. Whoever wants to be certain replaces it by the full hash of the commit, and lets Dependabot propose updates. The reason is told in [The Software Supply Chain](#sec-supply).'),
     H2('Build it', 'build'),
     PROJECT('prship-project', 'Your page in the world', 'basics', 120, ['git', 'GitHub Actions', 'testing', 'web'],
             H3('A folder with everything'), P('Create a repository `projects`. Put in the assembly line and at least one project. Enter your address in `projects.json`.'),

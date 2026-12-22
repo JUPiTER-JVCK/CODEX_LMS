@@ -3382,6 +3382,7 @@
    "title": "See Your Own Network",
    "sub": "Read every field macOS tells you about interfaces, addresses, routes, neighbours and DNS, and pipe it into variables",
    "part": "net",
+   "section": "Everyday networking",
    "time": 60,
    "level": "core",
    "sections": [
@@ -3534,6 +3535,7 @@
    "title": "Reachability, Latency & Path",
    "sub": "Measure whether a host answers, how long it takes, where the packets travel and how big they can be",
    "part": "net",
+   "section": "Everyday networking",
    "time": 55,
    "level": "core",
    "sections": [
@@ -3649,6 +3651,7 @@
    "title": "DNS",
    "sub": "Resolve names with dig, nslookup, host and the macOS resolver, read every record type, and spot DNS problems fast",
    "part": "net",
+   "section": "Everyday networking",
    "time": 60,
    "level": "core",
    "sections": [
@@ -3788,6 +3791,7 @@
    "title": "HTTP and TLS",
    "sub": "Read, send and time web requests by hand with curl, and inspect the certificates behind https",
    "part": "net",
+   "section": "Everyday networking",
    "time": 70,
    "level": "core",
    "sections": [
@@ -3947,6 +3951,7 @@
    "title": "Ports and Scanning",
    "sub": "See which programs listen on your Mac, test ports with nc, and map your own LAN with nmap, ethically",
    "part": "net",
+   "section": "Everyday networking",
    "time": 75,
    "level": "core",
    "sections": [
@@ -4102,6 +4107,7 @@
    "title": "TCP: Reliable on an Unreliable Network",
    "sub": "Sequence numbers, timeouts, windows and queues: how a billion bytes arrive intact and share the line.",
    "part": "net",
+   "section": "Protocols and packets",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -4177,6 +4183,7 @@
    "title": "HTTP/2, QUIC and HTTP/3",
    "sub": "Why the web left TCP, step by step, with WebSocket and gRPC along the way.",
    "part": "net",
+   "section": "Protocols and packets",
    "time": 85,
    "level": "intermediate",
    "sections": [
@@ -4243,6 +4250,7 @@
    "title": "Packet Capture",
    "sub": "Record your own traffic with tcpdump and Wireshark, read it line by line, and filter it down to the packets you care about",
    "part": "net",
+   "section": "Protocols and packets",
    "time": 65,
    "level": "intermediate",
    "sections": [
@@ -4369,6 +4377,7 @@
    "title": "Wireshark Packet Analysis",
    "sub": "Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector",
    "part": "net",
+   "section": "Protocols and packets",
    "time": 170,
    "level": "intermediate",
    "sections": [
@@ -4480,6 +4489,7 @@
    "title": "Scanning with Nmap",
    "sub": "How scans work and what each reply means, host discovery, service and OS detection, NSE scripts, saving and comparing results, and how a scan looks to the defender",
    "part": "net",
+   "section": "Protocols and packets",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -4627,6 +4637,7 @@
    "title": "Remote Access with SSH",
    "sub": "Log in, copy files and tunnel traffic to another machine over an encrypted channel, with keys instead of passwords",
    "part": "net",
+   "section": "Connecting networks",
    "time": 60,
    "level": "core",
    "sections": [
@@ -4795,6 +4806,7 @@
    "title": "VPNs and Tunnels",
    "sub": "What a VPN protects and what it does not, how a tunnel wraps and sizes packets, and how to build, read and check a WireGuard tunnel from your Mac",
    "part": "net",
+   "section": "Connecting networks",
    "time": 80,
    "level": "intermediate",
    "sections": [
@@ -4927,6 +4939,7 @@
    "title": "Switching and Routing: How Packets Find the Way",
    "sub": "From spanning tree in the cupboard to BGP between continents, with everything that breaks in between.",
    "part": "net",
+   "section": "Connecting networks",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -4997,6 +5010,7 @@
    "title": "Troubleshooting a Network",
    "sub": "Find the broken layer in five minutes, fix it, and build netdoctor.zsh to do the walking for you",
    "part": "net",
+   "section": "Connecting networks",
    "time": 55,
    "level": "core",
    "sections": [
@@ -7999,6 +8013,7 @@
    "title": "Working with CSV and Tabular Data",
    "sub": "Read quoted records, validate a schema and summarise a table.",
    "part": "data",
+   "section": "Tables and databases",
    "time": 85,
    "level": "core",
    "sections": [
@@ -8075,6 +8090,7 @@
    "title": "SQL and Relational Databases",
    "sub": "Model related records, query them and protect writes.",
    "part": "data",
+   "section": "Tables and databases",
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -8156,6 +8172,7 @@
    "title": "SQL for Analysis: Joins, Windows and Time",
    "sub": "Answer a real complaint with SQL that runs in this page, then with DuckDB on your own files.",
    "part": "data",
+   "section": "Tables and databases",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -8227,6 +8244,7 @@
    "title": "Inside a Database: Pages, Indexes and Plans",
    "sub": "Open the engine and see why one query takes a millisecond and another nine seconds.",
    "part": "data",
+   "section": "Tables and databases",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -8299,6 +8317,7 @@
    "title": "Transactions, Locks and Recovery",
    "sub": "Sell the last seat exactly once, even when two people click together and the power fails.",
    "part": "data",
+   "section": "Tables and databases",
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -8373,6 +8392,7 @@
    "title": "Data Science and Exploratory Analysis",
    "sub": "Measure distributions, detect bias and communicate the limits of a sample.",
    "part": "data",
+   "section": "Analysis",
    "time": 95,
    "level": "intermediate",
    "sections": [
@@ -8454,6 +8474,7 @@
    "title": "Probability and Statistics You Can Watch",
    "sub": "How sure can you be? Samples, intervals, tests and evidence, by simulation.",
    "part": "data",
+   "section": "Analysis",
    "time": 105,
    "level": "intermediate",
    "sections": [
@@ -8516,6 +8537,7 @@
    "title": "Data Mining and Pattern Discovery",
    "sub": "Explore anomalies, clusters, co-occurrence and text similarity.",
    "part": "data",
+   "section": "Analysis",
    "time": 105,
    "level": "intermediate",
    "sections": [
@@ -8597,6 +8619,7 @@
    "title": "Streams and Sketches: Too Much to Keep",
    "sub": "Answer questions about endless data in one pass, with a few kilobytes and a known error.",
    "part": "data",
+   "section": "Analysis",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -8674,6 +8697,7 @@
    "title": "Machine Learning Fundamentals",
    "sub": "Train a small model and evaluate it on data it did not see.",
    "part": "data",
+   "section": "Machine learning",
    "time": 115,
    "level": "intermediate",
    "sections": [
@@ -8750,6 +8774,7 @@
    "title": "Linear Models from Scratch",
    "sub": "One idea, a weighted sum, from the first artificial neuron to the last layer of a language model.",
    "part": "data",
+   "section": "Machine learning",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -8811,6 +8836,7 @@
    "title": "Trees, Forests and Boosting",
    "sub": "Learn a list of questions from examples, then let hundreds of such lists vote.",
    "part": "data",
+   "section": "Machine learning",
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -8873,6 +8899,7 @@
    "title": "Clusters, Components and Links",
    "sub": "Find structure in data without labels, and learn how to doubt what you find.",
    "part": "data",
+   "section": "Machine learning",
    "time": 95,
    "level": "intermediate",
    "sections": [
@@ -8935,6 +8962,7 @@
    "title": "Neural Networks from Scratch",
    "sub": "Train a network live, write backpropagation yourself, and draw digits for one that runs in this page.",
    "part": "data",
+   "section": "Machine learning",
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -9077,6 +9105,7 @@
    "title": "How the Web Works",
    "sub": "What a browser and a web server do on every page load, how URLs and origins work, and a first site you write, serve and inspect on your Mac",
    "part": "web",
+   "section": "The page",
    "time": 60,
    "level": "basics",
    "sections": [
@@ -9193,6 +9222,7 @@
    "title": "HTML",
    "sub": "Write documents that browsers, screen readers and servers all understand: the skeleton, the parse tree, semantic elements, links, images, tables and forms that send data",
    "part": "web",
+   "section": "The page",
    "time": 80,
    "level": "basics",
    "sections": [
@@ -9338,6 +9368,7 @@
    "title": "CSS",
    "sub": "Attach styles, target exactly the elements you mean, predict which rule wins, size boxes, and lay out a responsive dashboard with a dark theme",
    "part": "web",
+   "section": "The page",
    "time": 130,
    "level": "core",
    "sections": [
@@ -9577,6 +9608,7 @@
    "title": "JavaScript Fundamentals",
    "sub": "Values, types, operators, strings, arrays, objects and JSON, with the traps that catch Python programmers",
    "part": "web",
+   "section": "JavaScript and the browser",
    "time": 120,
    "level": "core",
    "sections": [
@@ -9966,6 +9998,7 @@
    "title": "JavaScript in Depth",
    "sub": "Closures, this, prototypes and classes, iterators, errors, modules, the event loop, promises, fetch and regular expressions",
    "part": "web",
+   "section": "JavaScript and the browser",
    "time": 150,
    "level": "intermediate",
    "sections": [
@@ -10302,6 +10335,7 @@
    "title": "Browser DevTools",
    "sub": "Open the developer tools in Safari and Chrome, drive any page from the Console, read the Network waterfall, inspect storage, and debug JavaScript with breakpoints instead of guesses",
    "part": "web",
+   "section": "JavaScript and the browser",
    "time": 120,
    "level": "core",
    "sections": [
@@ -10505,6 +10539,7 @@
    "title": "The DOM",
    "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
    "part": "web",
+   "section": "JavaScript and the browser",
    "time": 130,
    "level": "intermediate",
    "sections": [
@@ -10773,6 +10808,7 @@
    "title": "Cookies, Tracking and Privacy",
    "sub": "What cookies are and how browsers and servers use them, who is reading them, and how tracking, profiling and prediction are built on top",
    "part": "web",
+   "section": "JavaScript and the browser",
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -10885,6 +10921,7 @@
    "title": "XML and Friends",
    "sub": "Read, query, build, validate and transform XML in the browser and in Terminal, and know when XML is the right format",
    "part": "web",
+   "section": "Data and services",
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -11054,6 +11091,7 @@
    "title": "Node.js",
    "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files and processes, a web server from scratch, npm, Express and tests",
    "part": "web",
+   "section": "Data and services",
    "time": 130,
    "level": "intermediate",
    "sections": [
@@ -11442,6 +11480,7 @@
    "title": "Web APIs",
    "sub": "Call REST APIs from curl, JavaScript and Python, read every status and header, authenticate safely, page, retry and rate-limit, and verify webhooks",
    "part": "web",
+   "section": "Data and services",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -11515,6 +11554,7 @@
    "title": "Web Studio: HTTP, Site Explorer & Network",
    "sub": "Send and read requests, keep them in shareable collections with safe secrets, read the connection and the certificate, map a site from what it publishes, and look up what a name or an address is: the three modes of iTERMiNAL’s HTTP client, and the real work each is for",
    "part": "web",
+   "section": "Data and services",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -11611,6 +11651,7 @@
    "title": "TypeScript: Types, Narrowing & Contracts",
    "sub": "Describe JavaScript values and check the boundary where real data enters.",
    "part": "web",
+   "section": "Larger front ends",
    "time": 95,
    "level": "intermediate",
    "sections": [
@@ -11692,6 +11733,7 @@
    "title": "React and JSX: Components, State & Effects",
    "sub": "Describe a UI from state and keep browser work at the edges.",
    "part": "web",
+   "section": "Larger front ends",
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -11934,12 +11976,12 @@
    ],
    "cards": [],
    "items": [
-    "osint-ex-rr",
-    "osint-ex-translate",
-    "osint-check",
-    "osint-project#0",
-    "osint-project#1",
-    "osint-project#2"
+    "osin-ex-rr",
+    "osin-ex-translate",
+    "osin-check",
+    "osin-project#0",
+    "osin-project#1",
+    "osin-project#2"
    ]
   },
   {
@@ -12362,6 +12404,7 @@
    "title": "AI Foundations: Models, Tokens and Weights",
    "sub": "Train a tiny predictor, trace attention, sample the next token and size a local model.",
    "part": "ai",
+   "section": "Models",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -12449,6 +12492,7 @@
    "title": "Inside a Transformer",
    "sub": "Open a working language model in this page: tokens, attention, layers, and how it learned.",
    "part": "ai",
+   "section": "Models",
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -12521,6 +12565,7 @@
    "title": "Running Models: Memory, Speed and Cost",
    "sub": "Predict whether a model fits and how fast it can be, then measure it on your own machine.",
    "part": "ai",
+   "section": "Models",
    "time": 95,
    "level": "intermediate",
    "sections": [
@@ -12590,6 +12635,7 @@
    "title": "AI APIs: Requests, Streams and Gateways",
    "sub": "Put a controlled application boundary around model requests.",
    "part": "ai",
+   "section": "Building with models",
    "time": 95,
    "level": "intermediate",
    "sections": [
@@ -12661,6 +12707,7 @@
    "title": "Prompts, Structured Output and Context",
    "sub": "Give a model what a new colleague would need, get output a program can use, and test it.",
    "part": "ai",
+   "section": "Building with models",
    "time": 85,
    "level": "intermediate",
    "sections": [
@@ -12726,6 +12773,7 @@
    "title": "Retrieval: Answer from Your Own Documents",
    "sub": "Find the passage that answers the question, prove that you found it, and know when there is none.",
    "part": "ai",
+   "section": "Building with models",
    "time": 105,
    "level": "intermediate",
    "sections": [
@@ -12801,6 +12849,7 @@
    "title": "AI Agents: Loops, Tools, Memory and Policy",
    "sub": "Run an agent loop with explicit capabilities and stopping rules.",
    "part": "ai",
+   "section": "Building with models",
    "time": 105,
    "level": "intermediate",
    "sections": [
@@ -12882,6 +12931,7 @@
    "title": "MCP: Give a Model Your Tools",
    "sub": "Write a tool server by hand, then with the official package, and design tools a model can use.",
    "part": "ai",
+   "section": "Building with models",
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -12946,6 +12996,7 @@
    "title": "AI Systems: Runtimes, Harnesses and Evaluation",
    "sub": "Coordinate agents while preserving limits, authority and evidence.",
    "part": "ai",
+   "section": "Building with models",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -13037,6 +13088,7 @@
    "title": "Evaluating AI: Is It Good, Is It Better?",
    "sub": "Turn “looks better” into a number, and know how far to trust that number.",
    "part": "ai",
+   "section": "Quality and safety",
    "time": 95,
    "level": "intermediate",
    "sections": [
@@ -13111,6 +13163,7 @@
    "title": "Attacking and Defending AI Systems",
    "sub": "Fool an assistant with one mail, then build it so that being fooled does no harm.",
    "part": "ai",
+   "section": "Quality and safety",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -13185,6 +13238,7 @@
    "title": "Training and Fine-Tuning",
    "sub": "From raw text to an assistant, and a real fine-tuning run that fits on a laptop.",
    "part": "ai",
+   "section": "Training",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -13259,6 +13313,7 @@
    "title": "Images from Noise: Diffusion and Vision",
    "sub": "Watch a diffusion model work in a world of two-pixel pictures, then scale the idea up.",
    "part": "ai",
+   "section": "Training",
    "time": 75,
    "level": "intermediate",
    "sections": [
@@ -13320,6 +13375,7 @@
    "title": "Cryptography Foundations",
    "sub": "What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable \"random\" numbers break everything, and what cryptography costs",
    "part": "sec",
+   "section": "Cryptography",
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -13379,6 +13435,7 @@
    "title": "Classical Ciphers",
    "sub": "Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication",
    "part": "sec",
+   "section": "Cryptography",
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -13441,6 +13498,7 @@
    "title": "Hashing and MACs",
    "sub": "What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder",
    "part": "sec",
+   "section": "Cryptography",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -13501,6 +13559,7 @@
    "title": "Hash Collisions",
    "sub": "What \"MD5 and SHA-1 are broken\" means in bytes: verify a real collision, watch two hash states converge, and turn one changed byte into two PNGs or PDFs that show different things with one MD5",
    "part": "sec",
+   "section": "Cryptography",
    "time": 75,
    "level": "advanced",
    "sections": [
@@ -13557,6 +13616,7 @@
    "title": "Symmetric Encryption",
    "sub": "DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs",
    "part": "sec",
+   "section": "Cryptography",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -13620,6 +13680,7 @@
    "title": "Asymmetric Cryptography",
    "sub": "Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves, hybrid encryption and the post-quantum algorithms that replace them",
    "part": "sec",
+   "section": "Cryptography",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -13690,6 +13751,7 @@
    "title": "Digital Signatures",
    "sub": "What a signature proves and does not prove, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks private keys, signatures on a Mac, and the pitfalls of trusting the wrong key",
    "part": "sec",
+   "section": "Cryptography",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -13750,88 +13812,12 @@
    ]
   },
   {
-   "id": "crypto-modern",
-   "num": 112,
-   "title": "Modern Cryptography: Post-Quantum, Shares and Proofs",
-   "sub": "Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.",
-   "part": "sec",
-   "section": "Cryptography",
-   "time": 110,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "quantum",
-     "text": "The machine that does not exist yet",
-     "level": 2
-    },
-    {
-     "id": "harvest",
-     "text": "Recorded today, read in 2035",
-     "level": 2
-    },
-    {
-     "id": "lattice",
-     "text": "Hide a secret in noise",
-     "level": 2
-    },
-    {
-     "id": "bb84",
-     "text": "A key from physics",
-     "level": 2
-    },
-    {
-     "id": "sharing",
-     "text": "Three of five",
-     "level": 2
-    },
-    {
-     "id": "zk",
-     "text": "Prove it without saying it",
-     "level": 2
-    },
-    {
-     "id": "compute",
-     "text": "Calculate with what you cannot see",
-     "level": 2
-    },
-    {
-     "id": "vrf",
-     "text": "Dice nobody can load",
-     "level": 2
-    },
-    {
-     "id": "advice",
-     "text": "Use it, do not build it",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "real",
-     "text": "See it for real: is your connection already hybrid?",
-     "level": 2
-    },
-    {
-     "id": "glossary-and-next-steps",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "crymod-ex-shamir",
-    "crymod-check"
-   ]
-  },
-  {
    "id": "crypto-pki",
-   "num": 113,
+   "num": 112,
    "title": "Digital Certificates and PKI",
    "sub": "Binding keys to names: the anatomy of an X.509 certificate, chains of trust, trust stores, issuing and revoking certificates, how the system has failed and how it is guarded, key storage in hardware, and a private CA of your own",
    "part": "sec",
+   "section": "Cryptography",
    "time": 130,
    "level": "intermediate",
    "sections": [
@@ -13928,10 +13914,11 @@
   },
   {
    "id": "blockchain",
-   "num": 114,
+   "num": 113,
    "title": "Blockchain",
    "sub": "Build a hash chain, a Merkle tree and a miner; see how keys, addresses and signed transactions work; and learn how blockchains fail and when they are the right tool",
    "part": "sec",
+   "section": "Cryptography",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -14000,11 +13987,89 @@
    ]
   },
   {
+   "id": "crypto-modern",
+   "num": 114,
+   "title": "Modern Cryptography: Post-Quantum, Shares and Proofs",
+   "sub": "Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.",
+   "part": "sec",
+   "section": "Cryptography",
+   "time": 110,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "quantum",
+     "text": "The machine that does not exist yet",
+     "level": 2
+    },
+    {
+     "id": "harvest",
+     "text": "Recorded today, read in 2035",
+     "level": 2
+    },
+    {
+     "id": "lattice",
+     "text": "Hide a secret in noise",
+     "level": 2
+    },
+    {
+     "id": "bb84",
+     "text": "A key from physics",
+     "level": 2
+    },
+    {
+     "id": "sharing",
+     "text": "Three of five",
+     "level": 2
+    },
+    {
+     "id": "zk",
+     "text": "Prove it without saying it",
+     "level": 2
+    },
+    {
+     "id": "compute",
+     "text": "Calculate with what you cannot see",
+     "level": 2
+    },
+    {
+     "id": "vrf",
+     "text": "Dice nobody can load",
+     "level": 2
+    },
+    {
+     "id": "advice",
+     "text": "Use it, do not build it",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: is your connection already hybrid?",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "crymod-ex-shamir",
+    "crymod-check"
+   ]
+  },
+  {
    "id": "netsec",
    "num": 115,
    "title": "Network Security Fundamentals",
    "sub": "Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes",
    "part": "sec",
+   "section": "Networks",
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -14072,6 +14137,7 @@
    "title": "TLS: Encryption in Transit",
    "sub": "The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac",
    "part": "sec",
+   "section": "Networks",
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -14139,6 +14205,7 @@
    "title": "IPsec in Depth",
    "sub": "Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, strongSwan configuration and troubleshooting",
    "part": "sec",
+   "section": "Networks",
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -17136,10 +17203,704 @@
    ]
   },
   {
-   "id": "itp-intro",
+   "id": "pr-climate",
    "num": 155,
+   "title": "B05: One Question, Real Data",
+   "sub": "Two hundred years of thermometer readings, one honest number, and a picture that needs no words.",
+   "part": "proj",
+   "section": "Build projects",
+   "time": 150,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "question",
+     "text": "First the question, then the data",
+     "level": 2
+    },
+    {
+     "id": "fetch",
+     "text": "Fetch it",
+     "level": 2
+    },
+    {
+     "id": "clean",
+     "text": "Distrust it",
+     "level": 2
+    },
+    {
+     "id": "moved",
+     "text": "What the numbers do not say",
+     "level": 2
+    },
+    {
+     "id": "trend",
+     "text": "One number, and how certain it is",
+     "level": 2
+    },
+    {
+     "id": "stripes",
+     "text": "One picture",
+     "level": 2
+    },
+    {
+     "id": "build",
+     "text": "Build it",
+     "level": 2
+    },
+    {
+     "id": "yours",
+     "text": "Make it yours",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "prclim-ex-year",
+    "prclim-project#0",
+    "prclim-project#1",
+    "prclim-project#2",
+    "prclim-project#3",
+    "prclim-project#4",
+    "prclim-project#5",
+    "prclim-check"
+   ]
+  },
+  {
+   "id": "pr-kv",
+   "num": 156,
+   "title": "B06: A Database That Survives the Plug",
+   "sub": "Log, tables, tombstones and merging: a small store that is tested with 121 power cuts.",
+   "part": "proj",
+   "section": "Build projects",
+   "time": 240,
+   "level": "advanced",
+   "sections": [
+    {
+     "id": "plan",
+     "text": "The plan",
+     "level": 2
+    },
+    {
+     "id": "record",
+     "text": "A record that knows whether it is complete",
+     "level": 2
+    },
+    {
+     "id": "sync",
+     "text": "When is it really on the disk?",
+     "level": 2
+    },
+    {
+     "id": "tables",
+     "text": "Tables that never change",
+     "level": 2
+    },
+    {
+     "id": "delete",
+     "text": "Delete without deleting",
+     "level": 2
+    },
+    {
+     "id": "crash",
+     "text": "Pull the plug, everywhere",
+     "level": 2
+    },
+    {
+     "id": "build",
+     "text": "Build it",
+     "level": 2
+    },
+    {
+     "id": "limits",
+     "text": "What it cannot do",
+     "level": 2
+    },
+    {
+     "id": "yours",
+     "text": "Make it yours",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "prkv-ex-recover",
+    "prkv-project#0",
+    "prkv-project#1",
+    "prkv-project#2",
+    "prkv-project#3",
+    "prkv-project#4",
+    "prkv-project#5",
+    "prkv-check"
+   ]
+  },
+  {
+   "id": "pr-digits",
+   "num": 157,
+   "title": "B07: Teach a Page to Read Digits",
+   "sub": "Train a small network, pack it into one byte per number, and let it read what a finger draws.",
+   "part": "proj",
+   "section": "Build projects",
+   "time": 180,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "train",
+     "text": "Train",
+     "level": 2
+    },
+    {
+     "id": "pack",
+     "text": "Pack it",
+     "level": 2
+    },
+    {
+     "id": "forward",
+     "text": "Calculate in the page",
+     "level": 2
+    },
+    {
+     "id": "normalise",
+     "text": "The most important forty lines",
+     "level": 2
+    },
+    {
+     "id": "build",
+     "text": "Build it",
+     "level": 2
+    },
+    {
+     "id": "yours",
+     "text": "Make it yours",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "prdigits-ex-forward",
+    "prdigits-project#0",
+    "prdigits-project#1",
+    "prdigits-project#2",
+    "prdigits-project#3",
+    "prdigits-project#4",
+    "prdigits-project#5",
+    "prdigits-project#6",
+    "prdigits-check"
+   ]
+  },
+  {
+   "id": "pr-agent",
+   "num": 158,
+   "title": "B08: An Assistant on a Leash",
+   "sub": "A helper on your own computer that reads freely, asks before it changes anything, and cannot be talked into sending your data away.",
+   "part": "proj",
+   "section": "Build projects",
+   "time": 210,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "loop",
+     "text": "The loop",
+     "level": 2
+    },
+    {
+     "id": "tools",
+     "text": "Tools come from functions",
+     "level": 2
+    },
+    {
+     "id": "permissions",
+     "text": "Three kinds of tools",
+     "level": 2
+    },
+    {
+     "id": "tests",
+     "text": "Test the leash without the dog",
+     "level": 2
+    },
+    {
+     "id": "evals",
+     "text": "Now with a real model",
+     "level": 2
+    },
+    {
+     "id": "build",
+     "text": "Build it",
+     "level": 2
+    },
+    {
+     "id": "yours",
+     "text": "Make it yours",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "pragent-ex-schema",
+    "pragent-project#0",
+    "pragent-project#1",
+    "pragent-project#2",
+    "pragent-project#3",
+    "pragent-project#4",
+    "pragent-project#5",
+    "pragent-check"
+   ]
+  },
+  {
+   "id": "pr-watch",
+   "num": 159,
+   "title": "B09: Watch Your Own Systems",
+   "sub": "Prometheus, Grafana, an exporter of your own, and alarms that are tested before they wake anybody.",
+   "part": "proj",
+   "section": "Build projects",
+   "time": 150,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "parts",
+     "text": "Who does what?",
+     "level": 2
+    },
+    {
+     "id": "exporter",
+     "text": "Your own figures",
+     "level": 2
+    },
+    {
+     "id": "questions",
+     "text": "Ask questions",
+     "level": 2
+    },
+    {
+     "id": "alarms",
+     "text": "Alarms that deserve the name",
+     "level": 2
+    },
+    {
+     "id": "dashboard",
+     "text": "One picture for the wall",
+     "level": 2
+    },
+    {
+     "id": "build",
+     "text": "Build it",
+     "level": 2
+    },
+    {
+     "id": "yours",
+     "text": "Make it yours",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "prwatch-ex-metric",
+    "prwatch-project#0",
+    "prwatch-project#1",
+    "prwatch-project#2",
+    "prwatch-project#3",
+    "prwatch-project#4",
+    "prwatch-project#5",
+    "prwatch-project#6",
+    "prwatch-check"
+   ]
+  },
+  {
+   "id": "pr-ca",
+   "num": 160,
+   "title": "B10: Two Services That Trust Nobody",
+   "sub": "Your own certificate authority, papers on both sides, and certificates that renew themselves every hour.",
+   "part": "proj",
+   "section": "Build projects",
+   "time": 180,
+   "level": "advanced",
+   "sections": [
+    {
+     "id": "mtls",
+     "text": "Both show their papers",
+     "level": 2
+    },
+    {
+     "id": "authority",
+     "text": "An authority of your own",
+     "level": 2
+    },
+    {
+     "id": "first",
+     "text": "The first time",
+     "level": 2
+    },
+    {
+     "id": "renew",
+     "text": "Renew without being noticed",
+     "level": 2
+    },
+    {
+     "id": "tests",
+     "text": "Test the refusals",
+     "level": 2
+    },
+    {
+     "id": "build",
+     "text": "Build it",
+     "level": 2
+    },
+    {
+     "id": "pros",
+     "text": "What professionals use",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "prca-ex-peer",
+    "prca-project#0",
+    "prca-project#1",
+    "prca-project#2",
+    "prca-project#3",
+    "prca-project#4",
+    "prca-project#5",
+    "prca-project#6",
+    "prca-check"
+   ]
+  },
+  {
+   "id": "pr-siem",
+   "num": 161,
+   "title": "B11: A Detective’s Desk",
+   "sub": "Eight hours of traffic, three intruders: find them with SQL, then build the desk that finds the next ones.",
+   "part": "proj",
+   "section": "Build projects",
+   "time": 180,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "overview",
+     "text": "Get an overview",
+     "level": 2
+    },
+    {
+     "id": "scan",
+     "text": "First case: who knocks on every door?",
+     "level": 2
+    },
+    {
+     "id": "beacon",
+     "text": "Second case: like a clock",
+     "level": 2
+    },
+    {
+     "id": "tunnel",
+     "text": "Third case: carried out in names",
+     "level": 2
+    },
+    {
+     "id": "rules",
+     "text": "From finding to rule",
+     "level": 2
+    },
+    {
+     "id": "signatures",
+     "text": "For comparison: known evil",
+     "level": 2
+    },
+    {
+     "id": "build",
+     "text": "Build it",
+     "level": 2
+    },
+    {
+     "id": "yours",
+     "text": "Make it yours",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "prsiem-project#0",
+    "prsiem-project#1",
+    "prsiem-project#2",
+    "prsiem-project#3",
+    "prsiem-project#4",
+    "prsiem-project#5",
+    "prsiem-check"
+   ]
+  },
+  {
+   "id": "pr-poster",
+   "num": 162,
+   "title": "B12: Draw a File",
+   "sub": "A program that turns any PNG, GIF, WAV, ZIP or ELF file into a poster, and finds what stands behind its end.",
+   "part": "proj",
+   "section": "Build projects",
+   "time": 150,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "reader",
+     "text": "Read with a pencil in hand",
+     "level": 2
+    },
+    {
+     "id": "complete",
+     "text": "Nothing may be missing",
+     "level": 2
+    },
+    {
+     "id": "draw",
+     "text": "Draw",
+     "level": 2
+    },
+    {
+     "id": "damaged",
+     "text": "Damaged files are the normal case",
+     "level": 2
+    },
+    {
+     "id": "build",
+     "text": "Build it",
+     "level": 2
+    },
+    {
+     "id": "yours",
+     "text": "Make it yours",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "prposter-ex-riff",
+    "prposter-project#0",
+    "prposter-project#1",
+    "prposter-project#2",
+    "prposter-project#3",
+    "prposter-project#4",
+    "prposter-project#5",
+    "prposter-check"
+   ]
+  },
+  {
+   "id": "pr-chat",
+   "num": 163,
+   "title": "B13: Chat from Scratch",
+   "sub": "A chat for your home, with a WebSocket server written by hand and tested by a client that breaks the rules.",
+   "part": "proj",
+   "section": "Build projects",
+   "time": 210,
+   "level": "advanced",
+   "sections": [
+    {
+     "id": "handshake",
+     "text": "From HTTP to conversation",
+     "level": 2
+    },
+    {
+     "id": "frames",
+     "text": "A frame, bit by bit",
+     "level": 2
+    },
+    {
+     "id": "room",
+     "text": "Many people in one room",
+     "level": 2
+    },
+    {
+     "id": "page",
+     "text": "The page",
+     "level": 2
+    },
+    {
+     "id": "tests",
+     "text": "A client that breaks the rules",
+     "level": 2
+    },
+    {
+     "id": "build",
+     "text": "Build it",
+     "level": 2
+    },
+    {
+     "id": "yours",
+     "text": "Make it yours",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "prchat-ex-frame",
+    "prchat-project#0",
+    "prchat-project#1",
+    "prchat-project#2",
+    "prchat-project#3",
+    "prchat-project#4",
+    "prchat-project#5",
+    "prchat-project#6",
+    "prchat-check"
+   ]
+  },
+  {
+   "id": "pr-ship",
+   "num": 164,
+   "title": "B14: Ship It",
+   "sub": "Build, check, open in a browser, publish: an assembly line that puts your projects on the internet and lets nothing broken through.",
+   "part": "proj",
+   "section": "Build projects",
+   "time": 120,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "line",
+     "text": "An assembly line",
+     "level": 2
+    },
+    {
+     "id": "build-step",
+     "text": "Build",
+     "level": 2
+    },
+    {
+     "id": "check",
+     "text": "Check",
+     "level": 2
+    },
+    {
+     "id": "smoke",
+     "text": "Open it in a browser",
+     "level": 2
+    },
+    {
+     "id": "workflow",
+     "text": "Every time, by itself",
+     "level": 2
+    },
+    {
+     "id": "build",
+     "text": "Build it",
+     "level": 2
+    },
+    {
+     "id": "yours",
+     "text": "Make it yours",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "prship-ex-links",
+    "prship-project#0",
+    "prship-project#1",
+    "prship-project#2",
+    "prship-project#3",
+    "prship-project#4",
+    "prship-project#5",
+    "prship-project#6",
+    "prship-check"
+   ]
+  },
+  {
+   "id": "itp-intro",
+   "num": 165,
    "title": "Field Projects: How They Work",
-   "sub": "Ten real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report",
+   "sub": "Thirteen real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report",
    "part": "proj",
    "section": "Field Projects (iTERMiNAL)",
    "time": 30,
@@ -17147,7 +17908,7 @@
    "sections": [
     {
      "id": "map",
-     "text": "The ten projects",
+     "text": "The thirteen projects",
      "level": 2
     },
     {
@@ -17183,7 +17944,7 @@
   },
   {
    "id": "itp-magic",
-   "num": 156,
+   "num": 166,
    "title": "P01: What Is Really on This USB Stick?",
    "sub": "Identify files by their bytes, not their names; find a file hidden inside another; read a file’s shape as a picture; repair a damaged PNG from its own CRC; and read the names a folder remembers after the files are gone",
    "part": "proj",
@@ -17244,7 +18005,7 @@
   },
   {
    "id": "itp-cert",
-   "num": 157,
+   "num": 167,
    "title": "P02: Why Does This HTTPS Connection Fail?",
    "sub": "Build a private CA, serve one good and five broken certificates on localhost, read them as DER, and say exactly which check fails, why two tools word it differently, and what the fix on the server is; without ever turning a check off",
    "part": "proj",
@@ -17298,7 +18059,7 @@
   },
   {
    "id": "itp-pcap",
-   "num": 158,
+   "num": 168,
    "title": "P03: What Happened on the Wire?",
    "sub": "Read a short capture field by field and byte by byte: the pcap and pcapng containers, Ethernet, IPv4, UDP, DNS and TCP, the timing of each phase, and the IPv4 checksum worked by hand",
    "part": "proj",
@@ -17348,7 +18109,7 @@
   },
   {
    "id": "itp-binary",
-   "num": 159,
+   "num": 169,
    "title": "P04: What Will This Program Load and Do?",
    "sub": "Read ELF, Mach-O and PE files without running them: what each will load, which sections are code and which are data, where something is packed, what an ad-hoc signature proves, and what mangled names reveal; then find what a tampered copy changes",
    "part": "proj",
@@ -17398,7 +18159,7 @@
   },
   {
    "id": "itp-decode",
-   "num": 160,
+   "num": 170,
    "title": "P05: What Does This Phishing Kit Hide?",
    "sub": "Read a phishing email as a mail server, its link as a browser, and its attachment as its author hoped nobody would: authentication results, a user-info and Punycode trick, four layers of encoding, a single-byte XOR, and a JWT signed with the kit’s own secret",
    "part": "proj",
@@ -17452,7 +18213,7 @@
   },
   {
    "id": "itp-inventory",
-   "num": 161,
+   "num": 171,
    "title": "P06: What Is Listening, and Who Can Reach It?",
    "sub": "List every listening port on your own Mac, containers and lab hosts, read its bind address as a reach, compare what is with what should be, and fix the gaps; with an optional Proxmox layer",
    "part": "proj",
@@ -17502,7 +18263,7 @@
   },
   {
    "id": "itp-tunnels",
-   "num": 162,
+   "num": 172,
    "title": "P07: How Do I Reach the Machine I Cannot Reach?",
    "sub": "Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg",
    "part": "proj",
@@ -17562,7 +18323,7 @@
   },
   {
    "id": "itp-api",
-   "num": 163,
+   "num": 173,
    "title": "P08: Make the Terminal Do the Boring Part",
    "sub": "Drive iTERMiNAL from a dependency-free Python client over its local socket API, record its events, write a browser smoke test, and account for every lock that keeps the API safe",
    "part": "proj",
@@ -17617,7 +18378,7 @@
   },
   {
    "id": "itp-extract",
-   "num": 164,
+   "num": 174,
    "title": "P09: Get the Data Out of the Page",
    "sub": "Extract a catalogue from a lab bookshop on your own Mac: read robots.txt and the sitemap, select fields with CSS and XPath, prefer structured data, crawl within stated bounds, and deliver a checked table",
    "part": "proj",
@@ -17667,7 +18428,7 @@
   },
   {
    "id": "itp-triage",
-   "num": 165,
+   "num": 175,
    "title": "P10: Something Is Wrong on This Machine",
    "sub": "Work a two-part incident from start to finish: a password spray that succeeded, read from a synthetic sshd log, and a PATH hijack rebuilt safely in your own lab account; preserve, scope, contain, recover and report",
    "part": "proj",
@@ -17721,8 +18482,168 @@
    ]
   },
   {
+   "id": "itp-site",
+   "num": 176,
+   "title": "P11: Who Changed This Website, and What?",
+   "sub": "A shop that works perfectly and steals cards: compare it with its release, find the time zone nobody remembers, and count exactly who has to be told",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "preserve",
+     "text": "Preserve",
+     "level": 2
+    },
+    {
+     "id": "compare",
+     "text": "What is different?",
+     "level": 2
+    },
+    {
+     "id": "zone",
+     "text": "When? The question of the time zone",
+     "level": 2
+    },
+    {
+     "id": "affected",
+     "text": "Who has to be told?",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-site-ex1",
+    "itp-site-ex2",
+    "itp-site-pr#0",
+    "itp-site-pr#1",
+    "itp-site-pr#2",
+    "itp-site-pr#3",
+    "itp-site-pr#4",
+    "itp-site-pr#5",
+    "itp-site-pr#6",
+    "itp-site-pr#7",
+    "itp-site-check"
+   ]
+  },
+  {
+   "id": "itp-phone",
+   "num": 177,
+   "title": "P12: What Does This Phone Still Remember?",
+   "sub": "A message database from a drowned phone: the last evening that hides in a second file, times from three calendars, and a deleted message that is still there",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "careful",
+     "text": "Do not open it!",
+     "level": 2
+    },
+    {
+     "id": "epoch",
+     "text": "Times from other planets",
+     "level": 2
+    },
+    {
+     "id": "deleted",
+     "text": "Deleted is not gone",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: your own Mac remembers",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-phone-ex1",
+    "itp-phone-pr#0",
+    "itp-phone-pr#1",
+    "itp-phone-pr#2",
+    "itp-phone-pr#3",
+    "itp-phone-pr#4",
+    "itp-phone-pr#5",
+    "itp-phone-pr#6",
+    "itp-phone-ex2",
+    "itp-phone-check"
+   ]
+  },
+  {
+   "id": "itp-slow",
+   "num": 178,
+   "title": "P13: Why Is This Page So Slow?",
+   "sub": "Six pages with the same symptom and six different illnesses: split each request into its phases, measure often enough, and find the treatment that fits",
+   "part": "proj",
+   "section": "Field Projects (iTERMiNAL)",
+   "time": 90,
+   "level": "core",
+   "sections": [
+    {
+     "id": "phases",
+     "text": "The five phases of a request",
+     "level": 2
+    },
+    {
+     "id": "ward",
+     "text": "The ward",
+     "level": 2
+    },
+    {
+     "id": "hidden",
+     "text": "Two that hide",
+     "level": 2
+    },
+    {
+     "id": "treatment",
+     "text": "The treatment",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "itp-slow-ex1",
+    "itp-slow-pr#0",
+    "itp-slow-pr#1",
+    "itp-slow-pr#2",
+    "itp-slow-pr#3",
+    "itp-slow-pr#4",
+    "itp-slow-pr#5",
+    "itp-slow-pr#6",
+    "itp-slow-check"
+   ]
+  },
+  {
    "id": "capstone",
-   "num": 166,
+   "num": 179,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -17814,7 +18735,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 167,
+   "num": 180,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -17892,7 +18813,7 @@
   },
   {
    "id": "next",
-   "num": 168,
+   "num": 181,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -17979,7 +18900,7 @@
   },
   {
    "id": "cheats",
-   "num": 169,
+   "num": 182,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -18087,7 +19008,7 @@
   },
   {
    "id": "cisco",
-   "num": 170,
+   "num": 183,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -18607,7 +19528,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 171,
+   "num": 184,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -18683,8 +19604,38 @@
    ]
   },
   {
+   "id": "posters",
+   "num": 185,
+   "title": "Poster Gallery: File Formats",
+   "sub": "126 file formats, drawn byte by byte by Ange Albertini.",
+   "part": "ref",
+   "time": 30,
+   "level": "basics",
+   "sections": [
+    {
+     "id": "read",
+     "text": "How to read one",
+     "level": 2
+    },
+    {
+     "id": "where",
+     "text": "Where they are used",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "posters-check"
+   ]
+  },
+  {
    "id": "fixes",
-   "num": 172,
+   "num": 186,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",

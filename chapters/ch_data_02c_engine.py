@@ -132,7 +132,8 @@ blocks = [
            assert find(keys, w) == bisect_left(list(keys), w)
            assert Counting.looked < 20, "looked at too many keys"
        assert find([], 5) == 0
-       '''),
+       ''',
+       why='Each comparison removes half of what is left. If the key is missing, the result is still useful: it is the place where the search has to continue one level further down, and where a new key belongs.'),
     EX('dbeng-ex-lsm', 'Read from several files', 'py',
        'An LSM store holds a list of files, newest first. Each file is a dictionary. A deleted key is stored with the value `None`, called a tombstone. Write `get(files, key)`, which returns the newest value or `None` if the key is missing or deleted, and `compact(files)`, which merges everything into one dictionary with only live keys.',
        '''
@@ -157,7 +158,8 @@ blocks = [
        assert get(files, "d") == 0 and get(files, "zz") is None
        assert compact(files) == {"a": 3, "b": 2, "d": 0}
        assert files[2] == {"a": 1, "d": 0}, "files never change"
-       '''),
+       ''',
+       why='A deletion has to be written down, because an older file may still contain the value. The mark may be thrown away only when nothing older is left. That is why `compact` over **all** files may drop it and a partial compaction may not.'),
     CHECK('dbeng-check', 'Check your understanding',
           Q('A query needs 80% of a table. What will a good planner do, even if there is an index?', [('Scan the table', True), ('Use the index', False), ('Refuse', False)], 'Visiting rows one by one through an index would touch the same pages many times.'),
           Q('There is an index on (user_id, created). Which filter cannot use it well?', [('created > yesterday', True), ('user_id = 7', False), ('user_id = 7 AND created > yesterday', False)], 'The index is sorted by user first. Without a user the matching rows are spread over all of it.'),

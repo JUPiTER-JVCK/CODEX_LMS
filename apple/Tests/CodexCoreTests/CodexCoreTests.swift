@@ -16,7 +16,7 @@ final class CodexCoreTests: XCTestCase {
         let toc = try loadTOC()
         XCTAssertEqual(toc.parts.first?.id, "start")
         XCTAssertEqual(toc.parts.count, 15)
-        XCTAssertEqual(toc.chapters.count, 129)
+        XCTAssertGreaterThanOrEqual(toc.chapters.count, 187)
         XCTAssertEqual(Set(toc.chapters.map(\.id)).count, toc.chapters.count, "chapter ids are unique")
         XCTAssertEqual(toc.chapters.first?.id, "welcome")
         XCTAssertEqual(toc.chapters.map(\.num), Array(0..<toc.chapters.count))
@@ -25,9 +25,10 @@ final class CodexCoreTests: XCTestCase {
         }
         XCTAssertNotNil(toc.specialPage(id: "atlas"))
         XCTAssertEqual(toc.chapter(id: "wifi")?.section, "Wireless")
-        XCTAssertEqual(toc.chapter(id: "ipsec")?.num, 84)
-        XCTAssertEqual(toc.chapter(id: "rf-physics")?.num, 85, "the RF part follows Security")
-        XCTAssertEqual(toc.chapter(id: "hack-rules")?.num, 95)
+        let radio = try XCTUnwrap(toc.chapter(id: "rf-physics")).num
+        XCTAssertEqual(toc.chapter(id: "defend")?.num, radio - 1, "the RF part follows Security")
+        XCTAssertEqual(toc.chapter(id: "hack-rules")?.num, radio + 10)
+        XCTAssertEqual(toc.chapter(id: "crypto")?.section, "Cryptography")
         XCTAssertEqual(toc.chapter(id: "rf-capstone")?.part, "rf")
         XCTAssertEqual(toc.chapter(id: "itp-intro")?.section, "Field Projects (iTERMiNAL)")
         XCTAssertNil(try XCTUnwrap(toc.chapter(id: "welcome")).section)

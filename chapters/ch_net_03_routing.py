@@ -53,7 +53,8 @@ blocks = [
        want = {"8.8.8.8": "provider", "10.1.1.1": "office", "10.20.1.1": "lab", "10.20.30.40": "printer", "10.20.30.41": "lab", "192.168.1.77": "home", "192.168.2.1": "provider"}
        for a, v in want.items():
            assert t.lookup(a) == v, (a, t.lookup(a))
-       '''),
+       ''',
+       why='The deepest entry on the path is the most specific one, so the longest match comes by itself. Real routers do the same in special memory, a hundred million times a second and more.'),
     LAB('ecmp', 'If several ways are equally good, use them all, but keep each conversation on one. Count how evenly the hash distributes. Then see what happens when two routers in a row use the same hash.'),
     H2('How do routers learn the way?', 'learning'),
     P('Within one organisation there are two schools. The first believes in **rumour**. Every router tells its neighbours how far it is from everything. The neighbours add one and pass it on.'),
@@ -110,7 +111,8 @@ blocks = [
        ''',
        hints=['`a.subnet_of(b)` is true if a lies within b or equals it.', 'One good note is enough, whatever the others say.'],
        starter='import ipaddress\n\ndef check(notes, prefix, origin):\n    for net, longest, who in notes:\n        if net == prefix:\n            return "valid" if who == origin else "invalid"\n    return "not found"',
-       check='N = [("203.0.112.0/22", 23, 64500), ("203.0.112.0/22", 22, 64501), ("198.51.100.0/24", 24, 64502)]\nassert check(N, "203.0.112.0/22", 64500) == "valid"\nassert check(N, "203.0.112.0/22", 64501) == "valid"\nassert check(N, "203.0.113.0/24", 64500) == "invalid", "too precise"\nassert check(N, "203.0.112.0/23", 64501) == "invalid"\nassert check(N, "203.0.112.0/22", 64666) == "invalid"\nassert check(N, "192.0.2.0/24", 64500) == "not found"'),
+       check='N = [("203.0.112.0/22", 23, 64500), ("203.0.112.0/22", 22, 64501), ("198.51.100.0/24", 24, 64502)]\nassert check(N, "203.0.112.0/22", 64500) == "valid"\nassert check(N, "203.0.112.0/22", 64501) == "valid"\nassert check(N, "203.0.113.0/24", 64500) == "invalid", "too precise"\nassert check(N, "203.0.112.0/23", 64501) == "invalid"\nassert check(N, "203.0.112.0/22", 64666) == "invalid"\nassert check(N, "192.0.2.0/24", 64500) == "not found"',
+       why='“Not found” is not “invalid”. Most networks refuse only what contradicts a signed note, because otherwise everybody without a note would disappear from the internet. The `longest` field prevents an attacker from announcing a smaller piece, which would win as the longer match.'),
     P('More than half of all routes now carry such a note, and the largest networks refuse what is invalid. What remains is a liar who puts the right number at the end of an invented chain. For that, further extensions are being introduced.'),
     H2('One address in a hundred places', 'anycast'),
     P('If two networks announce the same address, everybody takes the nearer one. That can be a hijack, or a very good idea. The address 1.1.1.1 stands in over three hundred cities.'),

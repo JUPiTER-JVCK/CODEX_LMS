@@ -51,7 +51,8 @@ blocks = [
            except ValueError:
                continue
            raise AssertionError(bad[:12])
-       '''),
+       ''',
+       why='Three lines of a loop read half of all sound and video files. The length of each chunk is a claim, so it is compared with the end of the data before it is used. The byte of padding is forgotten by almost everybody once.'),
     H2('Draw', 'draw'),
     P('SVG is a picture made of text. A rectangle is a line, a word is a line. So a program that can print can draw as well. The drawing part knows nothing about PNG or ZIP. It gets groups and fields, and puts them one below the other. That is why a new format costs only a new list and not one line of drawing.'),
     TABLE(['Decision', 'Reason'], [

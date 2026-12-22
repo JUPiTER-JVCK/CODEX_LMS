@@ -63,7 +63,7 @@ blocks = [
           Q('In the middle of the project you have a wonderful new idea. What now?', [('Onto the list, and continue with the sentence from the beginning', True), ('Build it in at once', False)], 'Most unfinished projects died of good ideas.'),
           Q('Which part of a README do readers trust most?', [('What it cannot do', True), ('The list of features', False)], 'It shows that somebody tried it out.')),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Choose one, now, and write its sentence on a piece of paper.'),
+    P('Choose one, now, and write its sentence on a piece of paper. If you cannot decide, take the first, [A Backup You Have Tested](#pr-backup): it is the one you will be most grateful for.'),
 ]
 
 CHAPTER = chapter('pr-map', 'Projects: Find Yours',

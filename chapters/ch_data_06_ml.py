@@ -197,7 +197,9 @@ blocks = [
            return total
        ''',
        starter='def cost(rows, cutoff, fp, fn):\n    return 0',
-       check='assert cost([(0.5,0),(0.1,1),(0.5,1)],0.5,2,30) == 32\nassert cost([],0.1,2,1) == 0\nassert cost([(0.4,0),(0.6,1)],0.5,3,4) == 0'),
+       check='assert cost([(0.5,0),(0.1,1),(0.5,1)],0.5,2,30) == 32\nassert cost([],0.1,2,1) == 0\nassert cost([(0.4,0),(0.6,1)],0.5,3,4) == 0',
+       hints=['Go through the pairs once. An unnecessary alarm is `score >= cutoff and not actual`.', 'A missed case is `score < cutoff and actual`. Everything else costs nothing in this model.'],
+       why='Two thresholds can have the same accuracy and very different costs. As soon as you write down what each mistake costs, the best threshold is a calculation and no longer a matter of taste.'),
     EX('ml-ex-split', 'Keep a device out of every training fold', 'py',
        'Split a list of (device, measurement) rows into (train, test) lists. Every row from a held-out device belongs in test. Keep the original order within each list.',
        '''
@@ -211,7 +213,9 @@ blocks = [
            return train, test
        ''',
        starter='def split(rows, held):\n    return rows, []',
-       check='rows = [("a",1),("b",3),("a",4)]\nassert split(rows,{"a"}) == ([("b",3)],[("a",1),("a",4)])\nassert split(rows,set()) == (rows,[])\nassert split([],{"b"}) == ([],[])'),
+       check='rows = [("a",1),("b",3),("a",4)]\nassert split(rows,{"a"}) == ([("b",3)],[("a",1),("a",4)])\nassert split(rows,set()) == (rows,[])\nassert split([],{"b"}) == ([],[])',
+       hints=['`row[0]` is the device. `held` may contain several.', 'Append to one of two lists in a single pass, and the order stays by itself.'],
+       why='Rows of one device resemble each other. If some of them are in the training set and others in the test, the model is examined with questions whose answers it has seen, and the result looks better than it is.'),
     EX('ml-ex-neighbours', 'Predict by nearest neighbours', 'py',
        'Return the majority label of the k nearest one-dimensional samples. Use distance then original row order to rank rows and break votes by alphabetical label.',
        '''
@@ -225,7 +229,9 @@ blocks = [
        print(predict([(1,"a"), (3,"a"), (7,"b"), (8,"b")], 6, 3))
        ''',
        starter='def predict(samples, query, k):\n    return "a"',
-       check='assert predict([(1,"a"),(3,"a"),(7,"b"),(8,"b")], 6, 3) == "b"\nassert predict([(0,"b"),(2,"a")], 1, 1) == "b"\nassert predict([(0,"b"),(2,"a")], 1, 2) == "a"'),
+       check='assert predict([(1,"a"),(3,"a"),(7,"b"),(8,"b")], 6, 3) == "b"\nassert predict([(0,"b"),(2,"a")], 1, 1) == "b"\nassert predict([(0,"b"),(2,"a")], 1, 2) == "a"',
+       hints=['Sort by a pair: the distance first, the original position second. `enumerate` gives the position.', 'For the vote sort the labels by `(-count, label)` or use `min` with that key.'],
+       why='The rules for ties look like pedantry, but without them the answer could change with the order of the rows. A prediction that cannot be repeated cannot be examined either.'),
     CHECK('ml-check', 'Check your understanding',
           Q('Where should a scale transformation be fitted?', [('Training data', True), ('The entire dataset', False)], 'The learned scale cannot use the test data.'),
           Q('What can happen with a very large learning rate?', [('The optimisation can diverge', True), ('The slope is always fitted exactly', False)], 'Large steps can overshoot the useful part of the loss surface.'),
@@ -253,7 +259,7 @@ blocks = [
     P('A pipeline keeps preprocessing with the estimator so each cross-validation fold fits only its own training portion. This example uses a local scikit-learn installation. The browser labs and exercises use only bundled code.'),
     P('Read the feature selection example in [scikit-learn’s common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html). Find the first line that sees held-out examples. Then read [Tuning a decision threshold](https://scikit-learn.org/stable/modules/classification_threshold.html) and distinguish the data that fit the model from the data that set the operating point.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Use [Data Mining](#datamining) for unlabeled patterns and [AI Foundations](#ai-foundations) for models trained on sequences.'),
+    P('Next: four chapters build the models themselves, beginning with [Linear Models from Scratch](#ml-linear). Use [Data Mining](#datamining) for unlabeled patterns and [AI Foundations](#ai-foundations) for models trained on sequences.'),
 ]
 
 CHAPTER = chapter('ml', 'Machine Learning Fundamentals',

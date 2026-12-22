@@ -83,7 +83,8 @@ blocks = [
        assert smallest_group(rows, ["age", "postcode"]) == 1
        assert coarsen(rows[0]) == {"age": "30-39", "postcode": "01**", "ill": "flu"} and rows[0]["age"] == 31
        assert smallest_group([coarsen(r) for r in rows], ["age", "postcode"]) == 2
-       '''),
+       ''',
+       why='The smallest group is the person who is easiest to find. Coarser values make the groups larger and the table less useful, and you have to choose. If everybody in a group shares the same diagnosis, the group size does not protect them at all.'),
     P('A group of two is not much of a hiding place. And if everybody in a group has the same illness, the group protects nobody. For published statistics use [differential privacy](#data-stream/privacy), which does not depend on guessing what others already know.'),
     H2('Practice', 'practice'),
     CHECK('secpriv-check', 'Check your understanding',
@@ -111,4 +112,4 @@ CHAPTER = chapter('sec-privacy', 'Private Messages and Hidden Paths',
                            ('onion routing', 'sending data through several relays, each of which removes one layer'),
                            ('encrypted ClientHello', 'hiding the name of the server in the TLS handshake'),
                            ('k-anonymity', 'the property that every combination of values is shared by at least k people')],
-                  part='sec', file='42.11-privacy.gm', section='Defence')
+                  part='sec', file='42.11-privacy.gm')

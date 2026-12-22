@@ -34,6 +34,10 @@ jobs:
         run: python tools/add_v3_updates.py --check
       - name: Field Projects lab files are what the chapters say
         run: python test/itp_samples.py
+      - name: Every Apex lab has a place, and the practice databases match their sources
+        run: |
+          python tools/apex_labs.py --check
+          python tools/officelab.py --check
       - name: RF lab files are up to date
         run: python tools/rf_fixtures.py --check
       - name: Build
@@ -42,6 +46,10 @@ jobs:
           python tools/build.py
       - name: dist is up to date
         run: git diff --exit-code -- dist/index.html dist/toc.json
+      - name: The README and the wiki pages match the book
+        run: |
+          python tools/sync_docs.py --check
+          python tools/audit_phase9.py
       - name: RF chapters, cards and lab files
         run: python test/rf.py
       - name: Python and JavaScript examples print the same thing
@@ -65,8 +73,6 @@ jobs:
         run: |
           (cd dist && python -m http.server 8765 &)
           sleep 2
-          python test/blocks.py servers apis crypto crypto-classical crypto-hashing crypto-symmetric crypto-asymmetric crypto-signatures crypto-pki blockchain netsec tls ipsec cloud wireshark defend wireshark-ref vpn nmap cookies httpclient code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue wifi ble lowpower lora wltest formats crypto-collisions itp-intro itp-magic itp-cert itp-pcap itp-binary itp-decode itp-inventory itp-tunnels itp-api itp-extract itp-triage github typescript react terraform csv sql datascience datamining opencv ml ai-foundations ai-apis ai-agents ai-systems rf-physics rfdev-alfa rfdev-stack rfdev-wifimon sdr-basics sdr-signals sdr-decode rfdev-nrf rfdev-layers rf-capstone
-          python test/blocks.py cisco node
           python test/labs.py
           python test/hacklab.py
           python test/netviz.py
@@ -80,10 +86,63 @@ jobs:
           python test/devviz.py
           python test/dataviz.py
           python test/aiviz.py
+          python test/sqlviz.py
+          python test/studioviz.py
           python test/rfviz.py
           python test/ascii.py
+          python test/links.py
           python test/theme.py
           python test/offline.py
+  examples:
+    # every runnable block and every exercise of the book, in the real page
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==1.63.0 && python -m playwright install --with-deps chromium
+      - name: Run them, four chapters at a time
+        run: |
+          (cd dist && python -m http.server 8765 >/dev/null 2>&1 &)
+          sleep 2
+          python test/blocks.py --all --jobs 4
+
+  apex:
+    # every protocol and system lab starts and fits, in both themes, on a desktop and on a phone
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        share: ["1/3", "2/3", "3/3"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==1.63.0 && python -m playwright install --with-deps chromium
+      - run: |
+          (cd dist && python -m http.server 8765 >/dev/null 2>&1 &)
+          sleep 2
+          python tools/chapters.py
+          python test/apexviz.py ${{ matrix.share }}
+
+  projects:
+    # the code of the build projects, with nothing skipped
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: |
+          sudo apt-get update && sudo apt-get install -y restic zsh jq
+          python -m pip install duckdb cryptography playwright==1.63.0 && python -m playwright install --with-deps chromium
+      - run: python test/projects.py --strict
+
   labs:
     runs-on: ubuntu-latest
     steps:
@@ -103,6 +162,13 @@ jobs:
         run: |
           npm run labs
           git diff --exit-code -- src/ws-labs.js
+      - name: The Apex labs and the SQLite pack are up to date
+        run: |
+          npm run apex
+          git diff --exit-code -- src/ws-apex.js src/packs/apex.js.gz packages/apex/used.json
+          python3 tools/sqllab.py --check
+      - name: Type-check the Apex labs
+        run: npx tsc --noEmit -p packages/apex
 
   tui:
     runs-on: ubuntu-latest

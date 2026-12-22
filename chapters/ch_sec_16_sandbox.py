@@ -31,7 +31,8 @@ blocks = [
        ''',
        hints=['Sets make this short: union of all runs, then difference and intersection.', 'A call nobody thought of must be refused.'],
        starter='def profile(runs, dangerous):\n    return sorted(set(runs[0])), []\n\ndef verdict(call, allow):\n    return "allow"',
-       check='a, r = profile([["read","write"],["read","openat","ptrace"]], {"ptrace","mount"})\nassert a == ["openat","read","write"] and r == ["ptrace"]\nassert verdict("read", a) == "allow" and verdict("execve", a) == "kill"\nassert profile([], {"x"}) == ([], [])'),
+       check='a, r = profile([["read","write"],["read","openat","ptrace"]], {"ptrace","mount"})\nassert a == ["openat","read","write"] and r == ["ptrace"]\nassert verdict("read", a) == "allow" and verdict("execve", a) == "kill"\nassert profile([], {"x"}) == ([], [])',
+       why='A list of what is needed is short and stops things nobody thought of. The dangerous calls that a program really uses are not allowed automatically. They are shown to a person, because they are the ones that decide whether the sandbox is worth anything.'),
     P('The weakness of learned profiles is obvious: what the tests did not do is forbidden, including the error handling that runs once a year. Run a new profile in logging mode for a while before you let it kill.'),
     H2('Programs that run inside the kernel', 'ebpf'),
     P('Sometimes you want the opposite: to put a small program **into** the kernel, in order to count packets, watch system calls or drop an attack before it costs anything. Loading arbitrary code there would be madness. **eBPF** allows it because a checker first proves that the program ends, stays within its memory and calls only permitted functions.'),
@@ -133,4 +134,4 @@ CHAPTER = chapter('sec-sandbox', 'Sandboxes: Make a Break-In Boring',
                            ('eBPF', 'small checked programs that run inside the Linux kernel'),
                            ('entitlement', 'a permission built into the signature of an application on Apple systems'),
                            ('privilege separation', 'splitting a program so that the exposed part has few rights')],
-                  part='sec', file='42.08-sandbox.gm', section='Systems and applications')
+                  part='sec', file='42.08-sandbox.gm')

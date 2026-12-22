@@ -113,7 +113,8 @@ blocks = [
            pass
        else:
            raise AssertionError("dropping the rules silently is the worst outcome")
-       '''),
+       ''',
+       why='The rules and the question must never be dropped in silence, so exceeding the budget there is an error. Among the optional things, skipping a large one makes room for two small ones. Whether that is better depends on what is in it.'),
     H2('Long tasks: forget on purpose', 'long'),
     P('An assistant that works for an hour fills any window with old file listings and abandoned ideas. There are four ways to keep it going, and most systems combine them.'),
     TABLE(['Technique', 'What happens', 'What you lose'], [
@@ -136,7 +137,8 @@ blocks = [
        ''',
        hints=['The total can be equal while five things were fixed and five others broke.'],
        starter='def compare(old, new):\n    return [], []',
-       check='assert compare({"a":True,"b":False,"c":True},{"a":True,"b":True,"c":False}) == (["b"],["c"])\nassert compare({"x":True},{"x":True}) == ([],[])\nassert compare({"z":False,"y":False},{"z":True,"y":True}) == (["y","z"],[])'),
+       check='assert compare({"a":True,"b":False,"c":True},{"a":True,"b":True,"c":False}) == (["b"],["c"])\nassert compare({"x":True},{"x":True}) == ([],[])\nassert compare({"z":False,"y":False},{"z":True,"y":True}) == (["y","z"],[])',
+       why='Two versions with the same score can differ in twenty cases. The list of what broke is the one to read, because those are the people who will write to you tomorrow.'),
     H2('Practice', 'practice'),
     CHECK('aictx-check', 'Check your understanding',
           Q('The model invents a delivery date that is not in the order. What is the best first change?', [('Allow null for the date and say when to use it', True), ('Write “DO NOT INVENT” in capitals', False), ('Ask twice', False)], 'If the format demands a date, the model will produce one. Give it a truthful way out.'),

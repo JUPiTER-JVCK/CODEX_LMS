@@ -27,12 +27,14 @@ def main(home):
         page.on("pageerror", lambda e: failed.append(f"{page.url}: {e}"))
         page.on("response", lambda r: failed.append(f"{r.status} {r.url}") if r.status >= 400 and not r.url.endswith("favicon.ico") else None)
         page.goto(home, wait_until="networkidle")
-        for link in page.eval_on_selector_all("a[href]", "as => as.map(a => a.href)"):
-            if link.startswith(home):
-                page.goto(link, wait_until="networkidle")
-                print(f"{page.title()!r}", link)
-                if page.evaluate("document.documentElement.scrollWidth > innerWidth + 1"):
-                    failed.append(f"{link}: wider than the screen")
+        links = [link for link in page.eval_on_selector_all("a[href]", "as => as.map(a => a.href)") if link.startswith(home)]
+        if not links:
+            failed.append(f"{home}: the front page leads nowhere")
+        for link in links:
+            page.goto(link, wait_until="networkidle")
+            print(f"{page.title()!r}", link)
+            if page.evaluate("document.documentElement.scrollWidth > innerWidth + 1"):
+                failed.append(f"{link}: wider than the screen")
         browser.close()
     return failed
 

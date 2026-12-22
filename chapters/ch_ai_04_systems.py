@@ -210,8 +210,9 @@ blocks = [
            return sum(any(row) for row in tried), sum(all(row) for row in tried)
        ''',
        starter='def grade(tasks):\n    return 0, 0',
-       hints=['Try all([]) in Python. What happens to an untested task?'],
-       check='assert grade([[True,False],[True,True],[],[False]]) == (2,1)\nassert grade([[],[]]) == (0,0)\nassert grade([[True],[True]]) == (2,2)'),
+       hints=['Try all([]) in Python. What happens to an untested task?', 'Remove the empty lists first. Then `sum(any(row) for row in tried)` counts.'],
+       check='assert grade([[True,False],[True,True],[],[False]]) == (2,1)\nassert grade([[],[]]) == (0,0)\nassert grade([[True],[True]]) == (2,2)',
+       why='`all([])` is true, so a task that never ran would count as perfectly reliable. The gap between the two numbers is what you would feel in daily use: it works, but not always.'),
     EX('ai-systems-ex-span', 'Measure elapsed time across overlapping spans', 'py',
        'Given (start, end) times in milliseconds on a common clock, return the time from earliest start to latest finish, including idle gaps. Return zero for an empty list.',
        '''
@@ -221,7 +222,9 @@ blocks = [
            return max(end for start, end in spans) - min(start for start, end in spans)
        ''',
        starter='def elapsed(spans):\n    return sum(end-start for start,end in spans)',
-       check='assert elapsed([(40,180),(0,40),(40,120),(180,200)]) == 200\nassert elapsed([(5,8),(10,11)]) == 6\nassert elapsed([]) == 0'),
+       check='assert elapsed([(40,180),(0,40),(40,120),(180,200)]) == 200\nassert elapsed([(5,8),(10,11)]) == 6\nassert elapsed([]) == 0',
+       hints=['The earliest start and the latest end may belong to different spans.', 'Handle the empty list first, because `max` of nothing is an error.'],
+       why='Adding up the durations would count time twice where spans overlap, and forget the idle gaps. A person with a stopwatch sees neither. They see the time from the first start to the last end.'),
     EX('ai-systems-ex-policy', 'Stop at the turn limit and trace denied calls', 'py',
        'For each proposed operation within the turn limit, trace whether the pre-tool policy permits it. End with complete when all operations were considered or max-turns when work remained.',
        '''
@@ -232,7 +235,9 @@ blocks = [
        print(trace(["count","unknown","count"], {"count"}, 2))
        ''',
        starter='def trace(calls, allowed, limit):\n    return [], "complete"',
-       check='assert trace(["count","unknown","count"], {"count"}, 2) == ([("count",True),("unknown",False)],"max-turns")\nassert trace(["count"],{"count"},1) == ([("count",True)],"complete")\nassert trace([],set(),0) == ([],"complete")'),
+       check='assert trace(["count","unknown","count"], {"count"}, 2) == ([("count",True),("unknown",False)],"max-turns")\nassert trace(["count"],{"count"},1) == ([("count",True)],"complete")\nassert trace([],set(),0) == ([],"complete")',
+       hints=['`calls[:limit]` gives the operations that still fit.', 'Whether work remained is decided by the length of the whole list, not by the permissions.'],
+       why='A refused operation uses up a turn as well. Otherwise a model that keeps asking for something forbidden would run for ever. And “complete” is claimed only if nothing was left over.'),
     CHECK('ai-systems-check', 'Check your understanding',
           Q('What mediates access to different provider event formats?', [('Provider adapter', True), ('The model’s weights file', False)], 'The adapter presents stable decisions to the runtime.'),
           Q('When can a supervisor fan out work?', [('When tasks do not depend on one another', True), ('When all workers need the same unknown result', False)], 'Dependencies determine which tasks can run together.'),
@@ -246,7 +251,7 @@ blocks = [
     H2('See it for real: SDK and telemetry', 'real'),
     P('Read the [Claude Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview), [subagents](https://code.claude.com/docs/en/sub-agents), [monitoring and usage](https://code.claude.com/docs/en/monitoring-usage), the [Claude Help Center](https://support.claude.com/en) and the [A2A specification](https://a2a-protocol.org/latest/specification/).'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Review [AI APIs](#ai-apis) for the wire and [Agents](#ai-agents) for permission gates.'),
+    P('Next: [Evaluating AI](#ai-evals). Is the system good, and is the new version better? Review [AI APIs](#ai-apis) for the wire and [Agents](#ai-agents) for permission gates.'),
 ]
 CHAPTER = chapter('ai-systems', 'AI Systems: Runtimes, Harnesses and Evaluation',
                   'Coordinate agents while preserving limits, authority and evidence.', 'ai-agents', 120,

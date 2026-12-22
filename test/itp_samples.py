@@ -13,11 +13,14 @@ library versions, so this checks what each file *is* rather than comparing it wi
 - P08: the client frames lines correctly and refuses a token file others can read;
 - P09: robots.txt and the shop agree with the chapter;
 - P10: the shim never reads a password, setup puts it first on PATH, itp_restore and teardown undo it;
+- P11: the changed files are the ones the chapter names, the planted code is inert, only one time zone has no contradiction;
+- P12: the database, its log, the free page and the deleted message are what the chapter says; -readonly with immutable=1 changes nothing;
+- P13: the server and the measuring tool work together, and the stored measurements show the six illnesses;
 - every host name and address in every text file is reserved for examples, belongs to the lab, or is one the book names.
 
 usage: python3 test/itp_samples.py
 """
-import email, hashlib, io, json, os, re, shutil, struct, subprocess, sys, tempfile, zlib
+import base64, datetime, email, hashlib, io, json, os, re, shutil, sqlite3, struct, subprocess, sys, tempfile, time, zlib
 from email import policy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -285,6 +288,94 @@ def p10():
     expect(acc == [('publickey', 'ada', '10.78.0.23'), ('password', 'deploy', '203.0.113.45')], 'P10 auth.log: two accepted logins, one by password from the spraying address')
 
 
+# ---------------------------------------------------------------- P11
+def p11():
+    P = 'p11-site'
+    want = {l[66:]: l[:64] for l in rd(P, 'release.sha256').decode().splitlines()}
+    files = lambda top: {os.path.relpath(os.path.join(d, f), os.path.join(LABS, P, top)) for d, _, fs in os.walk(os.path.join(LABS, P, top)) for f in fs}
+    expect(files('release') == set(want) and all(hashlib.sha256(rd(P, 'release/' + n)).hexdigest() == h for n, h in want.items()), 'P11 release.sha256 lists the %d files of the release' % len(want))
+    changed = {n for n in want if rd(P, 'live/' + n) != rd(P, 'release/' + n)}
+    expect(changed == {'css/site.css', 'img/logo.png', 'js/cart.js'} and files('live') - set(want) == {'img/.cache.php'}, 'P11 three changed files and one new one: %s' % sorted(changed))
+    js, old, logo = rd(P, 'live/js/cart.js'), rd(P, 'release/js/cart.js'), rd(P, 'live/img/logo.png')
+    tail = js[len(old):].decode()
+    host = base64.b64decode(re.search(r'atob\("([^"]+)"\)', tail)[1]).decode()
+    expect(js.startswith(old) and '__harbourLab!==1)return' in tail and host.split('/')[2].endswith('.example'), 'P11 the added script returns at once, and its address ends in .example')
+    expect(logo.startswith(rd(P, 'release/img/logo.png')) and b'exit;' in logo and b'exit(' in rd(P, 'live/img/.cache.php'), 'P11 both PHP fragments stop at once')
+    if shutil.which('node'):
+        with tempfile.TemporaryDirectory() as d:
+            test = os.path.join(d, 't.js')
+            open(test, 'w').write('let asked = 0; globalThis.window = { }; globalThis.document = { forms: { order: { addEventListener() { asked++; } } } }; globalThis.Image = class { set src(u) { asked++; } };\n' + tail + '\nif (asked) process.exit(1);\n')
+            expect(subprocess.run(['node', test]).returncode == 0, 'P11 run in Node without the lab variable, the added script does nothing')
+    utc = datetime.timezone.utc
+    stamp = lambda text: datetime.datetime.fromisoformat(text)
+    web = [(stamp(l.split()[0]), l) for l in rd(P, 'logs/web.log').decode().splitlines()]
+    no, ok = (next(t for t, l in web if '.cache.php" ' + s in l) for s in ('404', '200'))
+    fits = []
+    for h in range(-12, 15):
+        up = stamp(re.search(r'^(\S+ \S+) .*STOR /img/\.cache\.php', rd(P, 'logs/ftp.log').decode(), re.M)[1]).replace(tzinfo=datetime.timezone(datetime.timedelta(hours=h)))
+        if no < up < ok:
+            fits.append(h)
+    expect(fits == [1], 'P11 of all time zones only UTC+1 has no contradiction %s' % fits)
+    size = len(js)
+    got = {l.split()[1] for _, l in web if re.search(r'cart\.js" 200 %d$' % size, l)}
+    orders = [l for _, l in web if 'POST /order' in l]
+    entry = next(e for e in MAN[P] if e['name'] == 'logs/web.log')
+    hit = sum(l.split()[1] in got for l in orders)
+    expect((len(web), len(orders), hit) == (entry['lines'], entry['orders'], entry['affected']) and 0 < hit < len(orders), 'P11 %d of %d orders were affected' % (hit, len(orders)))
+
+
+# ---------------------------------------------------------------- P12
+def p12():
+    P = 'p12-phone'
+    main_file, log = rd(P, 'messages.db'), rd(P, 'messages.db-wal')
+    n = lambda a, b: int.from_bytes(main_file[a:b], 'big')
+    expect(main_file.startswith(b'SQLite format 3\0') and n(16, 18) * n(28, 32) == len(main_file) and n(36, 40) >= 1 and main_file[18] == 2, 'P12 the header: %d pages of %d bytes, %d free, WAL' % (n(28, 32), n(16, 18), n(36, 40)))
+    expect(int.from_bytes(log[:4], 'big') in (0x377f0682, 0x377f0683), 'P12 the second file is a write-ahead log')
+    with tempfile.TemporaryDirectory() as d:
+        for x in ('messages.db', 'messages.db-wal'):
+            open(os.path.join(d, x), 'wb').write(rd(P, x))
+        path = os.path.join(d, 'messages.db')
+        db = sqlite3.connect('file:%s?mode=ro&immutable=1' % path, uri=True)
+        few, ids = db.execute('SELECT count(*) FROM message').fetchone()[0], {r[0] for r in db.execute('SELECT id FROM message')}
+        db.close()
+        expect(open(path, 'rb').read() == main_file and open(path + '-wal', 'rb').read() == log, 'P12 reading with immutable=1 changes neither file')
+        db = sqlite3.connect(path)
+        last = db.execute("SELECT text, datetime(date / 1000000000 + 978307200, 'unixepoch') FROM message ORDER BY id DESC LIMIT 4").fetchall()
+        many = db.execute('SELECT count(*) FROM message').fetchone()[0]
+        spans = [db.execute(q).fetchone()[0] for q in ("SELECT max(datetime(start, 'unixepoch')) FROM call", "SELECT max(datetime(time / 1000000 - 11644473600, 'unixepoch')) FROM visit")]
+        db.close()
+        expect(many == few + 4 and last[0][1].startswith('2026-02-10'), 'P12 four messages are only in the log (%d and %d)' % (few, many))
+        expect(all('2026-02' <= s < '2026-02-11' for s in spans), 'P12 no call and no page is newer than the copy %s' % spans)
+    gone = [i for i in range(1, max(ids)) if i not in ids]
+    expect(b'4471' in main_file and len(gone) == 61 and gone[-1] - gone[-2] > 1, 'P12 the deleted message is still in the file; its number stands alone among the missing')
+
+
+# ---------------------------------------------------------------- P13
+def p13():
+    P = 'p13-slow'
+    m = json.loads(rd(P, 'measured.json'))
+    top = lambda x: max(('redirected', 'connect', 'wait', 'load'), key=x.get)
+    expect([top(m[k][1]) for k in ('report', 'photo', 'old')] == ['wait', 'load', 'redirected'], 'P13 report waits, photo loads, old is sent around')
+    slow = [x['total'] > 1000 for x in m['search']]
+    expect(sum(slow) == 3 and max(x['total'] for x in m['till10']) > 5 * max(x['total'] for x in m['till']), 'P13 search is slow 3 times in %d, till only in company' % len(slow))
+    src = rd(P, 'slow.py').decode()
+    expect('("127.0.0.1", 8076)' in src and '0.0.0.0' not in src, 'P13 the server listens on this computer only')
+    server = subprocess.Popen([sys.executable, 'slow.py'], cwd=os.path.join(LABS, P), stdout=subprocess.DEVNULL, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
+    try:
+        run = lambda page: json.loads(subprocess.run([sys.executable, 'measure.py', 'http://127.0.0.1:8076/' + page, '--json'], cwd=os.path.join(LABS, P), capture_output=True, text=True, check=True).stdout)[0]
+        for _ in range(40):
+            time.sleep(0.1)
+            try:
+                run('ok'); break
+            except subprocess.CalledProcessError:
+                continue
+        a, b = run('report'), run('old')
+        expect(top(a) == 'wait' and a['bytes'] == 700 and b['redirects'] == 5 and b['status'] == 200, 'P13 measured now: report waits %d ms, old is redirected %d times' % (a['wait'], b['redirects']))
+    finally:
+        server.terminate()
+        server.wait()
+
+
 # ---------------------------------------------------------------- every file: no real third party
 ALLOWED_HOSTS = {'localhost', 'example.com', 'example.net', 'example.org', 'books.toscrape.com', 'toscrape.com', 'badssl.com',
                  'schema.org', 'www.sitemaps.org', 'www.w3.org', 'www.apple.com'}
@@ -328,7 +419,7 @@ def hosts():
 
 
 def main():
-    for fn in (manifest, p01, p02, p03, p04, p05, p07, p08, p09, p10, hosts):
+    for fn in (manifest, p01, p02, p03, p04, p05, p07, p08, p09, p10, p11, p12, p13, hosts):
         print('--', fn.__name__)
         try:
             fn()

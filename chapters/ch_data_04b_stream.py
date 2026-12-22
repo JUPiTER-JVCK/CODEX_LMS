@@ -100,7 +100,8 @@ blocks = [
            assert len(s) == 5 and len(set(s)) == 5
            counts.update(s)
        assert min(counts[i] for i in range(20)) > 850 and max(counts.values()) < 1150, "every element should appear about 1000 times"
-       '''),
+       ''',
+       why='Element number n enters with probability k/n. Those already inside survive this step with probability 1 − 1/n, and the product of all these steps is again k/n for each. So the sample is fair at **every** moment, without knowing how much is still to come.'),
     H2('Storing what must be kept', 'timeseries'),
     P('Measurements are kept too, only packed well. Readings come at regular intervals and change little, so a time-series database stores differences of differences. A point that would need 16 bytes shrinks to little more than one.'),
     LAB('gorilla', 'Compare a flat line, a slow curve and pure noise. Compression is prediction: what can be predicted costs almost nothing.'),
@@ -128,7 +129,8 @@ blocks = [
        ''',
        hints=['A register holds the longest run of zeros seen. What is it after both streams?', 'Counts add up.'],
        starter='def merge_hll(a, b):\n    return [x + y for x, y in zip(a, b)]\n\ndef merge_cm(a, b):\n    return a',
-       check='assert merge_hll([3,0,5],[1,4,5]) == [3,4,5]\nassert merge_cm([[1,2],[0,3]],[[4,0],[1,1]]) == [[5,2],[1,4]]'),
+       check='assert merge_hll([3,0,5],[1,4,5]) == [3,4,5]\nassert merge_cm([[1,2],[0,3]],[[4,0],[1,1]]) == [[5,2],[1,4]]',
+       why='Both sketches give the same result whether the data were seen in one go or in parts. That is what makes them useful: a thousand servers count on their own, and only a few kilobytes travel. Counting distinct visitors with ordinary numbers could not be added up like that.'),
     CHECK('stream-check', 'Check your understanding',
           Q('A Bloom filter says “not in the set”. How sure is that?', [('Certain', True), ('Probably right', False)], 'Adding an item sets all of its bits. One zero proves it was never added.'),
           Q('Server A has a p99 of 200 ms and server B of 400 ms. What is the p99 of both together?', [('It cannot be computed from these two numbers', True), ('300 ms', False)], 'It depends on how much traffic each had and on the whole distribution. Merge sketches, not percentiles.'),

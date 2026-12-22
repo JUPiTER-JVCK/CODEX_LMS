@@ -1,4 +1,4 @@
-from lib import *
+from more import *
 
 blocks = [
     P("A device belongs to a site. Give each site a key and store that key with the device. SQL can join the records when you need the site name, while constraints protect that relationship when data changes."),
@@ -43,6 +43,9 @@ blocks = [
       (13, NULL, 'Spare', NULL);
     '''),
     CALLOUT('tip', 'Try a rejected write', 'At that same prompt try `INSERT INTO devices VALUES (14, 99, \'Hub\', 4);`. With foreign keys enabled it fails because site 99 is missing. The spare succeeds because `site_id` allows NULL. Add `NOT NULL` to a fresh schema if every device must be assigned.'),
+    P('You can also do it right here. This box is a real SQLite that runs in the page, and it already holds these tables. Nothing you do in it can break anything: **Reset** brings everything back.'),
+    SQL('SELECT * FROM devices;', title='The fixture, in the page', db='campus',
+        about='Open a table to see its columns. Try the rejected write from above as well, and read the message.'),
     H2('How a table grows out of a question', 'functional-dependencies'),
     P('The site manager now wants a history of inspections. A first attempt adds `inspected_on` and `inspector` to each device. That makes it easy to display the latest inspection. What happens when a second person inspects the same device next month? Overwriting the columns destroys the first visit. Adding another pair of columns postpones the same problem until the third visit.'),
     P('Try a row for each visit. Begin with a rule that one device can receive at most one inspection each day. The pair of device ID and inspection date now identifies a visit. Write several records and deliberately repeat a device and an inspector.'),
@@ -101,7 +104,7 @@ blocks = [
     ]),
     P('This order is a way to reason about results. The query planner can rearrange physical work while preserving those results. Grouping also changes the unit of a row. Joining a device to three repair tickets and then summing device capacity can count the capacity three times. Aggregate tickets per device first.'),
     H2('Follow a missing site through a query', 'outer-filter'),
-    P('Return to the original East and West fixture. We want one row per site showing the number of devices with capacity at least ten. Start on paper. East has a router with eight and a switch with twelve. West has no assigned devices. The spare has no site. Write `East 1` and `West 0` on a slip of paper before trying this query.'),
+    P('Return to the original East and West fixture, or to [the box with it](#sql/model) above. We want one row per site showing the number of devices with capacity at least ten. Start on paper. East has a router with eight and a switch with twelve. West has no assigned devices. The spare has no site. Write `East 1` and `West 0` on a slip of paper before trying this query.'),
     CODE('sql', '''
     SELECT s.name, COUNT(d.id) AS large_devices
     FROM sites AS s
@@ -137,6 +140,16 @@ blocks = [
     FROM readings ORDER BY site, day;
     '''),
     P('`ROWS` counts physical rows in the specified order. If day two is missing, the previous reading might be a week old. A calendar requirement calls for an explicit date range or a complete calendar table. Decide how to handle two readings on the same day before choosing a tie-breaker.'),
+    SQL('''
+    WITH readings(site, day, n) AS (
+      VALUES ('East',1,3), ('East',2,5), ('East',3,2),
+             ('West',1,7), ('West',2,4)
+    )
+    SELECT site, day, n,
+           SUM(n) OVER (PARTITION BY site ORDER BY day
+                        ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS recent
+    FROM readings ORDER BY site, day;
+    ''', title='Move the frame', db='campus', about='Replace `1 PRECEDING` by `UNBOUNDED PRECEDING`, then remove `PARTITION BY site`. Predict each result before you press Run.'),
     H2('Read the query plan', 'plans'),
     P('''An index usually stores ordered keys in a B-tree. A seek can avoid inspecting most rows when only a few match, while a full scan can be cheaper when most rows match. An index increases write and storage costs. Compare EXPLAIN QUERY PLAN in SQLite with and without the index and note SEARCH and SCAN. PostgreSQL has its own EXPLAIN output.'''),
     WIDGET('sqlbench'),
@@ -231,10 +244,44 @@ blocks = [
     SELECT changes();
     '''),
     P('The first update matches a row and reports one change. The second sees zero free ports and reports none. Notice that both statements are valid SQL. Receiving no database error is insufficient evidence of a successful reservation. Check the affected row count immediately and distinguish an unavailable desk from an unknown ID if the caller needs that distinction.'),
+    SQL('''
+    UPDATE desk SET free = free - 1 WHERE id = 1 AND free > 0;
+    SELECT changes() AS changed, free FROM desk;
+    ''', title='Claim the last port twice', db='campus', setup='''
+    CREATE TABLE desk (id INTEGER PRIMARY KEY, free INTEGER NOT NULL CHECK (free >= 0));
+    INSERT INTO desk VALUES (1, 1);
+    ''', about='Press Run twice. The first person gets the port. What does the second one see? Then reset, remove `AND free > 0` and try again. The rule in the table is the last line of defence.'),
     H3('Where does the receipt fit?'),
     P('A reservation also needs a record naming the technician. Put the conditional update and the insertion of that receipt in one transaction. If the update changes no rows, abandon the attempt. If writing the receipt fails, roll back the decrement. Confirm to the technician only after the transaction commits successfully.'),
     P('This sequential rehearsal illustrates the condition each successful writer needs to satisfy. With real concurrent connections a writer may have to wait or receive a busy or transaction conflict error. Handle that outcome separately from “no ports available”. Restarting a failed transaction requires fresh observations. Reusing the original displayed count would bring back the very assumption we set out to remove.'),
     H2('Practice', 'practice'),
+    SQL('SELECT * FROM inspections;', title='Six questions about the campus', db='campus',
+        about='The tables are those of the chapter, with the inspections in a table of their own. Any query that returns the same rows counts as correct. Column names do not matter.', tasks=[
+        ('Every site with the number of its devices. West has none and must appear all the same.',
+         'SELECT s.name, COUNT(d.id) FROM sites AS s LEFT JOIN devices AS d ON d.site_id = s.id GROUP BY s.id;',
+         'Start from the table whose rows must all survive. `COUNT(*)` would count the empty partner of West as one.'),
+        ('Every site with the number of its devices that have a capacity of at least ten.',
+         'SELECT s.name, COUNT(d.id) FROM sites AS s LEFT JOIN devices AS d ON d.site_id = s.id AND d.capacity >= 10 GROUP BY s.id;',
+         'Where does the condition belong, into `ON` or into `WHERE`? One of the two makes West disappear.'),
+        ('The kind of every device that nobody has ever inspected.',
+         'SELECT d.kind FROM devices AS d LEFT JOIN inspections AS i ON i.device_id = d.id WHERE i.device_id IS NULL;',
+         'Join all inspections to the devices and keep the rows without a partner. `NOT EXISTS` works as well.'),
+        ('Each inspector by name with the number of visits, the busiest first.',
+         'SELECT p.name, COUNT(*) AS visits FROM inspections AS i JOIN inspectors AS p ON p.id = i.inspector_id GROUP BY p.id ORDER BY visits DESC;',
+         'Group by the ID and not by the name. Two people may be called Ari.', True),
+        ('For every inspected device the **latest** visit: kind, day, name of the inspector, finding.',
+         '''
+         SELECT d.kind, i.day, p.name, i.finding
+         FROM inspections AS i
+         JOIN devices AS d ON d.id = i.device_id
+         JOIN inspectors AS p ON p.id = i.inspector_id
+         WHERE i.day = (SELECT MAX(day) FROM inspections WHERE device_id = i.device_id);
+         ''',
+         'First find the latest day of each device. A subquery in `WHERE` can do that, or `ROW_NUMBER()`.'),
+        ('Move the spare to West, but only if it is still unassigned. Then show ID and site of all devices.',
+         'UPDATE devices SET site_id = 2 WHERE id = 13 AND site_id IS NULL;\nSELECT id, site_id FROM devices;',
+         'Two statements, separated by a semicolon. The result of the last one is compared.'),
+    ]),
     RUN('''
     sites = {1: "East", 2: "West"}
     devices = [(3, 1), (4, 9)]
@@ -252,7 +299,9 @@ blocks = [
            return result
        ''',
        starter='def recent(rows):\n    return []',
-       check='assert recent([("E",3),("E",5),("E",2),("W",7),("W",4)]) == [3,8,7,7,11]\nassert recent([]) == []\nassert recent([("A",0),("B",2)]) == [0,2]'),
+       check='assert recent([("E",3),("E",5),("E",2),("W",7),("W",4)]) == [3,8,7,7,11]\nassert recent([]) == []\nassert recent([("A",0),("B",2)]) == [0,2]',
+       hints=['Go through the rows with `enumerate` and look at the row before: `rows[i-1]`.', 'Add the previous count only if there is one and it belongs to the same site.'],
+       why='This is `ROWS BETWEEN 1 PRECEDING AND CURRENT ROW` with `PARTITION BY site`. Use the count from the input and not from your result, otherwise the window grows to the whole past.'),
     EX('sql-ex-null', 'Distinguish an empty sum from zero', 'py',
        'Model SQL SUM for a list of numbers and None. Return None when there is no known value.',
        '''
@@ -261,7 +310,9 @@ blocks = [
            return sum(known) if known else None
        ''',
        starter='def sql_sum(values):\n    return sum(x for x in values if x is not None)',
-       check='assert sql_sum([]) is None\nassert sql_sum([None,None]) is None\nassert sql_sum([0,None]) == 0\nassert sql_sum([3,None,2]) == 5'),
+       check='assert sql_sum([]) is None\nassert sql_sum([None,None]) is None\nassert sql_sum([0,None]) == 0\nassert sql_sum([3,None,2]) == 5',
+       hints=['Collect the values that are not `None` first.', '`if value` would throw away zeros as well. Compare with `is not None`.'],
+       why='“Nobody counted” and “somebody counted zero” are different facts. SQL keeps them apart, and a report that shows 0 for both has lost one of them.'),
     EX('sql-ex-left', 'Model a left join', 'py',
        'Given lists of (key, value) tuples, return (left value, right value) for every matching pair. Keep unmatched left rows with None, and treat None keys as unknown.',
        '''
@@ -275,7 +326,9 @@ blocks = [
        print(left_join([(1, "East"), (9, "Unknown")], [(1, "Router")]))
        ''',
        starter='def left_join(left, right):\n    return []',
-       check='assert left_join([(1, "a"), (None, "b"), (2,"c")], [(1, "x"), (1, "y"), (None,"z")]) == [("a","x"),("a","y"),("b",None),("c",None)]'),
+       check='assert left_join([(1, "a"), (None, "b"), (2,"c")], [(1, "x"), (1, "y"), (None,"z")]) == [("a","x"),("a","y"),("b",None),("c",None)]',
+       hints=['For each left row collect the matching right values in a list.', 'If the list is empty, use `[None]` instead. Then one row comes out in any case.'],
+       why='A `None` key matches nothing, not even another `None`, because two unknown things are not known to be equal. That is SQL’s rule, and it is the reason why rows disappear from inner joins.'),
     CHECK('sql-check', 'Check your understanding',
           Q('How do you test for a NULL column?', [('= NULL', False), ('IS NULL', True)], 'Equality produces unknown when an operand is NULL.'),
           Q('Which filter sees grouped totals?', [('WHERE', False), ('HAVING', True)], 'HAVING filters groups after aggregation.'),
@@ -290,7 +343,7 @@ blocks = [
     SH('sqlite3 catalogue.db < schema.sql\nsqlite3 catalogue.db < readings.sql\npsql -d catalogue -f readings.sql'),
     P('Use SQLite’s sqlite3 driver or PostgreSQL drivers such as Psycopg for Python and node-postgres for Node. Parameter placeholder syntax is driver-specific. [SQLite query plans](https://sqlite.org/eqp.html) explains its output.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Move from querying tables to [exploratory analysis](#datascience).'),
+    P('Next: [SQL for Analysis](#sql-analytics) asks harder questions with the same language: running totals, gaps in time, the best three per group. After it, two chapters open the database itself. If you would rather go on with Python, continue with [exploratory analysis](#datascience).'),
 ]
 
 CHAPTER = chapter('sql', 'SQL and Relational Databases',

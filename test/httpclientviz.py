@@ -778,10 +778,11 @@ def chapter_checks(pg):
     expect(any('{{baseUrl}}' in c and '{{login.response.body.$.token}}' in c for c in r['copies']), 'chapter: the Copy button of a .http file keeps its {{braces}}')
     expect(any('{{baseUrl}}/orders' in s for s in r['shown']), 'chapter: and so does what is drawn')
     ids = pg.evaluate('''() => { const c = window.__BOOK.chapters.find(c => c.id === 'httpclient'); return { part: c.part, file: c.file, ex: c.blocks.filter(b => b.t === 'exercise').map(b => b.id), cp: c.blocks.filter(b => b.t === 'checkpoint').length } }''')
-    expect(ids['part'] == 'proj' and ids['file'] == '43p-2a-httpclient.gm', 'chapter: it is in the Projects part, after Nmap')
+    expect(ids['part'] == 'web' and ids['file'] == '38-httpclient.gm', 'chapter: it is in the Web part')
     expect(len(ids['ex']) == 9 and ids['cp'] == 1, 'chapter: nine exercises and a checkpoint')
-    order = pg.evaluate("window.__BOOK.chapters.filter(c => c.part === 'proj').sort((a, b) => a.file < b.file ? -1 : 1).map(c => c.id)")
-    expect(order.index('nmap') + 1 == order.index('httpclient') and order.index('httpclient') + 1 == order.index('defend'), 'chapter: the Projects order is Wireshark, Nmap, HTTP client, Defending %s' % order)
+    order = pg.evaluate("window.__BOOK.chapters.filter(c => c.part === 'web').sort((a, b) => a.file < b.file ? -1 : 1).map(c => c.id)")
+    at = order.index('httpclient')
+    expect(order[at - 1:at + 2] == ['apis', 'httpclient', 'typescript'], 'chapter: it follows Web APIs and precedes TypeScript %s' % order)
 
 
 def page_checks(p):

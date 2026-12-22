@@ -401,7 +401,7 @@
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  Start here                    000–001\n  ↓\n  Foundations                   002–007\n  ↓\n  The shell (zsh)               008–013\n  ↓\n  Learn to Code                 014–023\n  ↓\n  Networking                    024–037\n  ↓\n  Python                        038–046\n  ↓\n  Data, SQL & Machine Learning  047–052\n  ↓\n  Web development               053–065\n  ↓\n  Servers & Cloud               066–068\n  ↓\n  AI Engineering & Agents       069–072\n  ↓\n  Security                      073–084\n  ↓\n  RF & Wireless Instruments     085–094\n  ↓\n  Ethical Hacking               095–106\n  ↓\n  Projects                      107–124\n  ↓\n  Reference                     125–128",
+     "code": "  Start here                    000–001\n  ↓\n  Foundations                   002–009\n  ↓\n  The shell (zsh)               010–015\n  ↓\n  Learn to Code                 016–025\n  ↓\n  Networking                    026–044\n  ↓\n  Python                        045–055\n  ↓\n  Data, SQL & Machine Learning  056–070\n  ↓\n  Web development               071–084\n  ↓\n  Servers & Cloud               085–091\n  ↓\n  AI Engineering & Agents       092–104\n  ↓\n  Security                      105–127\n  ↓\n  RF & Wireless Instruments     128–137\n  ↓\n  Ethical Hacking               138–149\n  ↓\n  Projects                      150–181\n  ↓\n  Reference                     182–186",
      "line": 139
     },
     {
@@ -419,72 +419,72 @@
       ],
       [
        "Foundations",
-       "002–007 · [Open Foundations](#thinking)",
-       "Explain the machine, its data and networks, then review a change on GitHub."
+       "002–009 · [Open Foundations](#computers)",
+       "Explain a machine from a single switch up to its files and networks, then review a change on GitHub."
       ],
       [
        "The shell (zsh)",
-       "008–013 · [Open The shell (zsh)](#zsh-basics)",
+       "010–015 · [Open The shell (zsh)](#zsh-basics)",
        "Compose commands and write shell tools that process text and files."
       ],
       [
        "Learn to Code",
-       "014–023 · [Open Learn to Code](#code-hello)",
+       "016–025 · [Open Learn to Code](#code-hello)",
        "Practise variables, control flow and data structures in both languages."
       ],
       [
        "Networking",
-       "024–037 · [Open Networking](#net-local)",
-       "Read local addressing, connections and wireless traffic."
+       "026–044 · [Open Networking](#net-local)",
+       "Follow a request through addresses, TCP, routing and HTTP, capture it, and do the same without a cable."
       ],
       [
        "Python",
-       "038–046 · [Open Python](#py-start)",
-       "Build Python tools for files, processes and network data."
+       "045–055 · [Open Python](#py-start)",
+       "Build Python tools for files and networks, with data structures and algorithms that stay fast."
       ],
       [
        "Data, SQL & Machine Learning",
-       "047–052 · [Open Data, SQL & Machine Learning](#csv)",
-       "Query related data, explore patterns and evaluate a small model."
+       "056–070 · [Open Data, SQL & Machine Learning](#csv)",
+       "Ask questions in SQL, look inside a database, judge chance, and build models from scratch."
       ],
       [
        "Web development",
-       "053–065 · [Open Web development](#web-intro)",
+       "071–084 · [Open Web development](#web-intro)",
        "Create a browser application, typed components and Node services."
       ],
       [
        "Servers & Cloud",
-       "066–068 · [Open Servers & Cloud](#servers)",
-       "Operate a service and review an infrastructure plan."
+       "085–091 · [Open Servers & Cloud](#servers)",
+       "Operate a service, look inside the kernel and containers, and keep many machines reliable."
       ],
       [
        "AI Engineering & Agents",
-       "069–072 · [Open AI Engineering & Agents](#ai-foundations)",
-       "Budget model requests, assemble streams and evaluate bounded agent tasks."
+       "092–104 · [Open AI Engineering & Agents](#ai-foundations)",
+       "Open a transformer, give models documents and tools, and measure, defend and train them."
       ],
       [
        "Security",
-       "073–084 · [Open Security](#crypto)",
-       "Explain cryptography, certificates and protected transport."
+       "105–127 · [Open Security](#crypto)",
+       "Explain cryptography and protected transport, then plan, harden, watch and defend systems."
       ],
       [
        "RF & Wireless Instruments",
-       "085–094 · [Open RF & Wireless Instruments](#rf-physics)",
+       "128–137 · [Open RF & Wireless Instruments](#rf-physics)",
        "Explain radio from the antenna to the protocol, and report only what the evidence supports."
       ],
       [
        "Ethical Hacking",
-       "095–106 · [Open Ethical Hacking](#hack-rules)",
+       "138–149 · [Open Ethical Hacking](#hack-rules)",
        "Apply rules of engagement and learn to check defensive controls in a lab."
       ],
       [
        "Projects",
-       "107–124 · [Open Projects](#httpclient)",
-       "Use Web Studio, the Field Projects and capstones to work from question to report."
+       "150–181 · [Open Projects](#pr-map)",
+       "Choose from fourteen build projects, thirteen Field Projects and two capstones, and finish one."
       ],
       [
        "Reference",
-       "125–128 · [Open Reference](#atlas)",
+       "182–186 · [Open Reference](#atlas)",
        "Look up commands, values and terms while practising."
       ]
      ],
@@ -1204,7 +1204,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`print()` shows whatever stands between its parentheses. Text needs quotation marks around it.",
+      "The check compares every character: the comma, the space after it, the small n and the exclamation mark."
+     ],
      "solution": "print(\"Hello, network!\")",
      "why": [
       {
@@ -5378,7 +5381,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`ip.split(\".\")` gives four strings. `f\"{int(part):08b}\"` writes one of them as eight binary digits.",
+      "For the integer, shift what you have eight places to the left and put the next part into the gap: `(value << 8) | int(part)`."
+     ],
      "solution": "def ip_to_bin(ip):\n    return \".\".join(f\"{int(part):08b}\" for part in ip.split(\".\"))\n\ndef ip_to_int(ip):\n    value = 0\n    for part in ip.split(\".\"):\n        value = (value << 8) | int(part)\n    return value",
      "why": [
       {
@@ -5407,7 +5413,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "Compare `format(ord(\"A\"), \"08b\")` with `format(ord(\"a\"), \"08b\")`. Exactly one digit differs.",
+      "That digit is worth 32, or `0x20`. `^ 0x20` flips it and leaves all others alone. Do it only for letters."
+     ],
      "solution": "def flip_case(text):\n    out = []\n    for ch in text:\n        if \"a\" <= ch <= \"z\" or \"A\" <= ch <= \"Z\":\n            out.append(chr(ord(ch) ^ 0x20))\n        else:\n            out.append(ch)\n    return \"\".join(out)",
      "why": [
       {
@@ -5726,7 +5735,7 @@
     },
     {
      "t": "p",
-     "text": "You now know what is inside a file, a process and a command line. Continue to [How networks work](#networks) to follow those bytes across a wire, from an Ethernet frame to a web page.",
+     "text": "You now know what is inside a file, a process and a command line. Continue to [Inside the Machine](#machine), which builds a small computer out of switches, or go straight to [How Networks Work](#networks) to follow those bytes across a wire, from an Ethernet frame to a web page.",
      "line": 1020
     }
    ],
@@ -7802,7 +7811,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "A byte has eight bits. The size is in megabytes, the speed in megabits per second.",
+      "For the round trip the signal covers the distance twice. Divide by the speed to get seconds, then multiply by 1000."
+     ],
      "solution": "def transfer_seconds(megabytes, mbit_per_s):\n    return megabytes * 8 / mbit_per_s\n\ndef min_rtt_ms(km):\n    return 2 * km / 200_000 * 1000",
      "why": [
       {
@@ -12931,7 +12943,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [Your first zsh session](#zsh-basics) starts the shell part of the book: how the shell reads a command line, finds programs and expands what you type. After the shell comes the **Learn to Code** part, where you write real programs in Python and JavaScript with a robot you can watch, one idea at a time.",
+     "text": "Next: [GitHub](#github) takes the local history you just made to a place where others can see and review it. Then [your first zsh session](#zsh-basics) starts the shell part of the book: how the shell reads a command line, finds programs and expands what you type. After the shell comes the **Learn to Code** part, where you write real programs in Python and JavaScript with a robot you can watch, one idea at a time.",
      "line": 1215
     }
    ],
@@ -20559,7 +20571,7 @@
     },
     {
      "t": "p",
-     "text": "The simulated terminal below has the lab files and supports the commands used in the `term sim` examples: `ls`, `find`, `cp`, `mv`, `rm`, `mkdir`, `touch`, `chmod`, `du` and the pipeline tools. Try the missions, and feel free to break things; reloading the page resets the lab.",
+     "text": "The simulated terminal below has the lab files and supports the commands used in the `term sim` examples: `ls`, `find`, `cp`, `mv`, `rm`, `mkdir`, `touch`, `chmod`, `du` and the pipeline tools. Try the missions, and feel free to break things; reloading the page resets the lab. Next: [Streams, Redirection & Pipes](#pipes), where the output of one command becomes the input of another.",
      "line": 1429
     },
     {
@@ -45074,7 +45086,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [Packet capture](#capture) shows the same traffic from the inside: you will watch the SYN, SYN+ACK and ACK of a real connection, and the DNS lookup before it, in tcpdump and Wireshark.",
+     "text": "Next: [TCP](#tcp) opens the connection you just probed and shows how a reliable stream is made from packets that get lost. After it, [Packet Capture](#capture) shows the same traffic from the inside: you will watch the SYN, SYN+ACK and ACK of a real connection, and the DNS lookup before it, in tcpdump and Wireshark.",
      "line": 974
     }
    ],
@@ -47472,7 +47484,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [Remote Access with SSH](#ssh) takes you from watching packets to controlling machines across them, with keys, config files and tunnels.",
+     "text": "Next: [Wireshark Packet Analysis](#wireshark) reads the captures you can now make, field by field, and [Scanning with Nmap](#nmap) asks the questions that show up in them. Then [Remote Access with SSH](#ssh) takes you from watching packets to controlling machines across them, with keys, config files and tunnels.",
      "line": 900
     }
    ],
@@ -52120,7 +52132,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "Each value counts from the start, so the length of a phase is the difference between two neighbours.",
+      "If `time_appconnect` is 0, set it to `time_connect`. Then the formula for `tls` gives 0 and `wait` starts at the right place."
+     ],
      "solution": "def phases(line):\n    name, conn, app, start, total = (float(x) for x in line.split())\n    if app == 0:\n        app = conn\n    return {\n        \"dns\": round(name * 1000),\n        \"tcp\": round((conn - name) * 1000),\n        \"tls\": round((app - conn) * 1000),\n        \"wait\": round((start - app) * 1000),\n        \"download\": round((total - start) * 1000),\n    }",
      "why": [
       {
@@ -52449,7 +52464,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [Python: getting started](#py-start) begins the Python part of the book, where you will rebuild these tools in a language that handles structure, errors and data far better than shell scripts do.",
+     "text": "Next: [Wi-Fi](#wifi) opens five chapters on networks without a cable. If you want to write programs first, go to [Python: getting started](#py-start), which begins the Python part of the book, where you will rebuild these tools in a language that handles structure, errors and data far better than shell scripts do.",
      "line": 1020
     }
    ],
@@ -54151,7 +54166,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`def c_to_f(c):` starts the function. The line below it must be indented.",
+      "Use `return`, not `print`: the check wants to calculate with the result."
+     ],
      "solution": "def c_to_f(c):\n    return c * 9 / 5 + 32",
      "why": [
       {
@@ -54180,7 +54198,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`input()` always gives text. `int(input())` makes a number of it.",
+      "Text and numbers can be joined with `+` only after `str(…)`. An f-string saves you the trouble."
+     ],
      "solution": "a = int(input())\nb = int(input())\nprint(\"sum=\" + str(a + b), \"product=\" + str(a * b))",
      "why": [
       {
@@ -58380,7 +58401,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "What does `\"10\" + \"20\"` give? Text is joined, not added.",
+      "Convert both with `int()` before adding. A comma in `print` puts one space between the values."
+     ],
      "solution": "first = \"10\"\nsecond = \"20\"\nprint(\"Total:\", int(first) + int(second), \"ms\")",
      "why": [
       {
@@ -60437,7 +60461,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "You do not know how many guesses will come, so use `while True:` and leave with `break`.",
+      "Count every guess right after reading it, before you compare. Then the right one is counted as well."
+     ],
      "solution": "secret = 42\nguesses = 0\nwhile True:\n    guess = int(input())\n    guesses += 1\n    if guess > secret:\n        print(\"lower\")\n    elif guess < secret:\n        print(\"higher\")\n    else:\n        print(f\"correct after {guesses} guesses\")\n        break",
      "why": [
       {
@@ -60530,7 +60557,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "The default value is created once, when Python reads the `def` line, and not at each call.",
+      "Use `ports=None` and create the list inside the function if it is `None`."
+     ],
      "solution": "def add_port(port, ports=None):\n    if ports is None:\n        ports = []\n    ports.append(port)\n    return ports",
      "why": [
       {
@@ -64171,7 +64201,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "A set forgets the order. A dictionary keeps the order in which its keys were first inserted.",
+      "`dict.fromkeys(items)` makes a dictionary whose keys are the items."
+     ],
      "solution": "def unique(items):\n    return list(dict.fromkeys(items))",
      "why": [
       {
@@ -64200,7 +64233,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`Counter(items).items()` gives pairs of item and count.",
+      "Sort with a key that is a pair: the negative count first, then the item. `[:n]` takes the first n."
+     ],
      "solution": "from collections import Counter\n\ndef top_n(items, n):\n    counts = Counter(items)\n    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:n]",
      "why": [
       {
@@ -64229,7 +64265,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "Collect the ports of each host in a set, so that repeats disappear.",
+      "`defaultdict(set)` creates an empty set for each new host. Sort at the end."
+     ],
      "solution": "from collections import defaultdict\n\ndef group_ports(pairs):\n    groups = defaultdict(set)\n    for host, port in pairs:\n        groups[host].add(port)\n    return {host: sorted(ports) for host, ports in groups.items()}",
      "why": [
       {
@@ -64258,7 +64297,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`new.keys() - old.keys()` works like subtracting sets.",
+      "For the third part go through `old.keys() & new.keys()` and keep those whose names differ."
+     ],
      "solution": "def diff_inventory(old, new):\n    added = sorted(new.keys() - old.keys())\n    removed = sorted(old.keys() - new.keys())\n    changed = {ip: (old[ip], new[ip]) for ip in old.keys() & new.keys() if old[ip] != new[ip]}\n    return added, removed, changed",
      "why": [
       {
@@ -64287,7 +64329,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`split(None, 4)` splits at most four times, so the fifth piece keeps its spaces.",
+      "Skip a line if `line.strip()` is empty."
+     ],
      "solution": "def parse_ps(text):\n    rows = []\n    for line in text.splitlines():\n        if not line.strip():\n            continue\n        user, pid, cpu, mem, cmd = line.split(None, 4)\n        rows.append({\"user\": user, \"pid\": int(pid), \"cpu\": float(cpu), \"mem\": float(mem), \"cmd\": cmd})\n    return rows",
      "why": [
       {
@@ -64316,7 +64361,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`[[0] * cols] * rows` contains the same list several times.",
+      "A comprehension runs its expression anew for each row: `[… for _ in range(rows)]`."
+     ],
      "solution": "def make_grid(rows, cols):\n    return [[0] * cols for _ in range(rows)]",
      "why": [
       {
@@ -67221,7 +67269,11 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "Build the expression piece by piece and test it after each: the address first, then the time in brackets, then the request in quotation marks.",
+      "`(?P<status>\\d{3})` names a group, and `m[\"status\"]` reads it.",
+      "The size is a number or a minus sign: `(?P<bytes>\\d+|-)`."
+     ],
      "solution": "import re\n\nLOG = re.compile(r'^(?P<ip>\\S+) \\S+ \\S+ \\[[^\\]]+\\] \"(?P<method>[A-Z]+) (?P<path>\\S+) [^\"]*\" (?P<status>\\d{3}) (?P<bytes>\\d+|-)')\n\ndef parse(line):\n    m = LOG.match(line)\n    if not m:\n        return None\n    return {\n        \"ip\": m[\"ip\"],\n        \"method\": m[\"method\"],\n        \"path\": m[\"path\"],\n        \"status\": int(m[\"status\"]),\n        \"bytes\": 0 if m[\"bytes\"] == \"-\" else int(m[\"bytes\"]),\n    }",
      "why": [
       {
@@ -67250,7 +67302,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`csv.DictReader` wants something it can read line by line. `io.StringIO(csv_text)` turns a string into that.",
+      "Everything in a CSV file is text. Convert `port` before you call `json.dumps`."
+     ],
      "solution": "import csv, io, json\n\ndef users_to_json(csv_text):\n    rows = list(csv.DictReader(io.StringIO(csv_text)))\n    for row in rows:\n        row[\"port\"] = int(row[\"port\"])\n    return json.dumps(rows, sort_keys=True)",
      "why": [
       {
@@ -67279,7 +67334,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`strptime` needs a pattern for each part: `%d/%b/%Y:%H:%M:%S %z`.",
+      "`t.astimezone(timezone.utc)` converts, `isoformat()` writes."
+     ],
      "solution": "from datetime import datetime, timezone\n\ndef to_utc(stamp):\n    t = datetime.strptime(stamp, \"%d/%b/%Y:%H:%M:%S %z\")\n    return t.astimezone(timezone.utc).isoformat()",
      "why": [
       {
@@ -67308,7 +67366,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "First find everything that looks like an address: four groups of one to three digits.",
+      "Then let `ipaddress.IPv4Address` decide. It raises `ValueError` for 999."
+     ],
      "solution": "import re, ipaddress\n\ndef extract_ips(text):\n    found = []\n    for cand in re.findall(r\"\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b\", text):\n        try:\n            ipaddress.IPv4Address(cand)\n        except ValueError:\n            continue\n        if cand not in found:\n            found.append(cand)\n    return found",
      "why": [
       {
@@ -67337,7 +67398,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`for line in sys.stdin:` reads line by line. The ninth field is `line.split()[8]`.",
+      "`Counter` counts, `sorted(counts)` gives the codes in order."
+     ],
      "solution": "import sys\nfrom collections import Counter\n\ncounts = Counter(line.split()[8] for line in sys.stdin if line.strip())\nfor code in sorted(counts):\n    print(code, counts[code])",
      "why": [
       {
@@ -67366,7 +67430,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`.*` takes as much as it can, up to the last quotation mark in the text.",
+      "Either stop as early as possible with `.*?`, or say what may stand inside: `[^\"]*`."
+     ],
      "solution": "import re\n\ndef quoted(text):\n    return re.findall(r'\"([^\"]*)\"', text)",
      "why": [
       {
@@ -70359,7 +70426,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "Try them one by one in the box above. The last line of the traceback starts with the name.",
+      "For the second question ask where the value came from: from your own code, or from outside."
+     ],
      "solution": "1. IndexError. A bug, or a loop bound that is off by one. 2. ValueError. Bad input. 3. KeyError. Bad input if the dict is from a file, a bug if you built it. 4. TypeError. A bug. 5. IndexError. Bad input if the string came from outside, since it has only four parts. 6. FileNotFoundError. Environment or input, depending on where the path came from.",
      "why": [
       {
@@ -75723,7 +75793,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "Finish one of two sentences: “A … **is** a …” or “A … **has** a …”.",
+      "If you might want to swap a part later, or in a test, it should be passed in and not inherited."
+     ],
      "solution": "1. Inheritance from a `Device` base class: both are devices and share most behavior. 2. Composition: pass the probe object to the scanner; the relationship is \"uses\", and you can swap probes. 3. Composition: an inventory has hosts, it is not a kind of host (or of list). 4. Inheritance is reasonable (a subclass overriding `add` and calling `super().add`), though composition (wrapping an inventory) is safer if `Inventory` is likely to change.",
      "why": [
       {
@@ -76067,7 +76140,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [Python networking](#py-net) puts these models to work: sockets, a port scanner, parallel probes with threads, and parsing real network data into `Host` and `ScanResult` objects.",
+     "text": "Next: [Data Structures](#structures) and [Algorithms](#algorithms) show why the shape of your data decides how fast your program is. Then [Python for Networking](#py-net) puts these models to work: sockets, a port scanner, parallel probes with threads, and parsing real network data into `Host` and `ScanResult` objects.",
      "line": 2487
     }
    ],
@@ -78470,7 +78543,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "Split at the commas first. A piece with a minus sign is a range, everything else a single port.",
+      "A set removes repeats. Check the limits once at the end instead of in both branches."
+     ],
      "solution": "def parse_ports(spec):\n    ports = set()\n    for part in spec.split(\",\"):\n        part = part.strip()\n        if not part:\n            continue\n        if \"-\" in part:\n            lo, hi = (int(x) for x in part.split(\"-\", 1))\n            if lo > hi:\n                raise ValueError(\"bad range: \" + part)\n            ports.update(range(lo, hi + 1))\n        else:\n            ports.add(int(part))\n    if any(not 1 <= p <= 65535 for p in ports):\n        raise ValueError(\"port out of range\")\n    return sorted(ports)",
      "why": [
       {
@@ -78499,7 +78575,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`struct.unpack(\"!HHIIHHHH\", bytes.fromhex(hexstr))` gives eight numbers. The fifth contains offset and flags.",
+      "The flag with the number i in the list is set if `word & (1 << i)` is not zero."
+     ],
      "solution": "import struct\n\ndef describe_tcp(hexstr):\n    sport, dport, seq, ack, word, win, csum, urg = struct.unpack(\"!HHIIHHHH\", bytes.fromhex(hexstr))\n    names = [\"FIN\", \"SYN\", \"RST\", \"PSH\", \"ACK\", \"URG\"]\n    flags = \"|\".join(n for i, n in enumerate(names) if word & (1 << i))\n    return f\"{sport} -> {dport} {flags}\"",
      "why": [
       {
@@ -78560,7 +78639,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "TCP delivers a stream of bytes. Only the receiver’s rule decides where a message ends.",
+      "There are two rules: a mark at the end, or the length in front. Which one still works if the mark occurs in the text?"
+     ],
      "solution": "The server sees two separate lines and broadcasts two chat messages. To allow multi-line messages, switch to length-prefixed frames (`!H` length, then payload) or escape the newline. Delimiter framing: HTTP headers, SMTP, IRC. Length prefix: DNS over TCP, TLS records.",
      "why": [
       {
@@ -78914,7 +78996,7 @@
     },
     {
      "t": "p",
-     "text": "Next: the Web part starts with [How the Web Works](#web-intro). Whenever you want to pull the Python programs of this part together, [netkit, the capstone](#capstone) in Projects turns them into one tested command-line package.",
+     "text": "Next: the Data part starts with [Working with CSV and Tabular Data](#csv), where the tables your scripts write turn into questions you can ask. Whenever you want to pull the Python programs of this part together, [netkit, the capstone](#capstone) in Projects turns them into one tested command-line package.",
      "line": 1616
     }
    ],
@@ -80762,7 +80844,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "Count the round trips before the first byte: DNS, TCP, TLS, the request itself.",
+      "Which of the two numbers, the round trip or the thinking time of the server, occurs once, and which again and again?"
+     ],
      "solution": "A (slow network): every round trip costs 250 ms, so DNS + TCP + TLS 1.3 + the request take about 4 x 250 = 1 s before the first byte, and each later round trip for CSS, scripts and images adds more. Loss forces retransmissions, which add whole extra round trips. The Timing view shows long \"DNS lookup\", \"Initial connection\" and \"SSL\" segments and long download times; the waterfall is a staircase of round trips. The server's 10 ms is invisible.\nB (slow server): the four round trips cost about 32 ms, then the HTML request waits about 1.5 s. TTFB of about 1.53 s shows as one long \"Waiting for server response\" segment on the document row only; the static files that follow load quickly.",
      "why": [
       {
@@ -83231,7 +83316,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "A screen reader does not see colours or positions. It knows only the elements and their roles.",
+      "Go through the three wishes one by one, and ask for each: which element tells the program that this is a heading, a table cell, a button?"
+     ],
      "solution": "(1) A: no landmarks or headings exist, so the rotor's Landmarks and Headings lists are empty and the user has to read line by line. B: the user opens the rotor, picks the \"Clients\" heading or the main landmark, and is there in two keystrokes. Responsible: <main>, <h2>, <nav>.\n(2) A: reading the row gives \"nas 192.168.1.60 offline\" with no indication of which value is which; moving cell by cell is impossible. B: table navigation announces each cell with its headers (\"Status, nas: offline\"). Responsible: <table>, <th scope=\"col\"> and <th scope=\"row\">.\n(3) A: Tab never reaches the div, and even if it got focus, Return and Space do nothing, and VoiceOver announces it as plain text, not a button. B: Tab reaches \"Reboot, button\", and Return or Space activates it. Responsible: <button>.",
      "why": [
       {
@@ -91473,7 +91561,10 @@
        "line": 2
       }
      ],
-     "hints": [],
+     "hints": [
+      "`+` with a string joins. `-`, `*` and `/` turn both sides into numbers.",
+      "`sort()` without a function compares as text, so \"10\" comes before \"2\"."
+     ],
      "solution": "51, 4, 2, '[object Object]', 'number', 1, NaN, [1, 10, 2]",
      "why": [
       {
@@ -104116,7 +104207,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "Ask first who reads it: your own code, a program somebody else wrote, or a person?",
+      "If an existing reader (a feed reader, launchd, Word) already expects a format, the choice has been made."
+     ],
      "solution": "(a) JSON: native to JavaScript (res.json()), compact, typed numbers and booleans.\n(b) XML: RSS 2.0 or Atom, because feed readers speak those standards.\n(c) XML (plist): launchd reads property lists; write XML, plutil -lint it, macOS may store it as binary.\n(d) XML (SVG): vector, scriptable, styleable with CSS classes and currentColor.\n(e) XML inside a zip (.docx, Office Open XML): generate it with a library rather than by hand.",
      "why": [
       {
@@ -110148,7 +110242,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "The two systems differ in one word: “packets received” and “received”.",
+      "A group with a question mark behind it is optional: `(?: packets)?`."
+     ],
      "solution": "import re\n\ndef parse_summary(text):\n    m = re.search(r\"(\\d+) packets transmitted, (\\d+)(?: packets)? received\", text)\n    return int(m.group(1)), int(m.group(2))",
      "why": [
       {
@@ -111782,7 +111879,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "`0.0.0.0` means all networks the computer is in, and that includes the hotel’s.",
+      "Go through the protections one by one: who may write, what may be probed, what happens to text?"
+     ],
      "solution": "They can open the page, read your device list (names, IPs, ports, notes), add, edit and delete devices, and make your laptop open TCP connections to private addresses on the hotel network by adding devices there (the LAN-only rule allows 10/8 and 192.168/16, which the hotel uses too). They cannot inject script into your page (textContent), corrupt the data file (atomic writes), or make you probe public addresses. The smallest fixes: keep `HOST` at its 127.0.0.1 default and never put `HOST=0.0.0.0` in `.env`; and require a login (an HttpOnly session cookie) for every write, so a visitor can at most read.",
      "why": [
       {
@@ -113069,7 +113169,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "Choose the track whose first project you would like to show to somebody.",
+      "Test each milestone with one question: how will I notice that it is done?"
+     ],
      "solution": "A plan is complete when each milestone is observable: \"port scanner passes tests and runs against the lab VM by the 14th\" works, \"learn more about security\" does not. The first command might be `git init ~/lab/track1 && cd ~/lab/track1` or `limactl start` for a VM.",
      "why": [
       {
@@ -113129,7 +113232,10 @@
        "line": 1
       }
      ],
-     "hints": [],
+     "hints": [
+      "The usual suspects are `sed -i`, `date`, `stat`, `ifconfig` and `ping`.",
+      "If you have no Linux at hand, read the manual pages online, or start a container."
+     ],
      "solution": "Common differences are `ping -W` (milliseconds on macOS, seconds on Linux), `ifconfig` versus `ip addr`, `sed -i ''` versus `sed -i`, `date -v-1d` versus `date -d yesterday`, `route -n get default` versus `ip route show default`, and the `ping` summary text (`packets received` versus `received`).",
      "why": [
       {

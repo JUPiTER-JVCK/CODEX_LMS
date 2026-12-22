@@ -80,7 +80,8 @@ blocks = [
            pass
        else:
            raise AssertionError("unmasked frames of a client must be refused")
-       '''),
+       ''',
+       why='Small messages cost two bytes, large ones up to ten, and nobody has to agree on a maximum. A client that does not mask is refused, as the standard demands, because it is either broken or wants to test you.'),
     H2('Many people in one room', 'room'),
     P('Somebody writes, and the server passes it on to everybody. The obvious way is a loop that sends to one after the other. And then somebody drives through a tunnel. Sending to them blocks, and nobody in the whole house gets another message.'),
     P('So everybody gets a **mailbox**. Whoever speaks puts a note into each and goes on at once. For each person one small task empties the box and waits for **their** network. If a box is overfull, its owner is shown out. That sounds harsh, but they connect again by themselves, and the others notice nothing.'),

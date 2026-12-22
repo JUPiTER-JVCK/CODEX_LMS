@@ -41,7 +41,7 @@ blocks = [
     SRC('watch', 'exporter.py', 'def metric', '        return 0', 'exporter.py (part)'),
     CALLOUT('tip', 'Report the time, not the age', '“The last success was at 1797921188” is better than “the backup is 5 hours old”. If your program hangs, the age stays at five hours for ever and looks healthy. The time does not change either, but the rule compares it with the clock, and the age grows by itself.'),
     EX('prwatch-ex-metric', 'Write the format', 'py',
-       'Write `line(name, labels, value)` for a single figure. Without labels: `name value`. With labels, in the order given: `name{a="x",b="y"} value`. In the label values, a backslash becomes `\\\\\\\\`, a quotation mark `\\\\"`, and a line break `\\\\n`. Raise `ValueError` if the name does not consist only of letters, digits, `_` and `:`, or begins with a digit.',
+       'Write `line(name, labels, value)` for a single figure. Without labels: `name value`. With labels, in the order given: `name{a="x",b="y"} value`. In the label values, a backslash becomes `\\\\`, a quotation mark `\\"`, and a line break `\\n`. Raise `ValueError` if the name does not consist only of letters, digits, `_` and `:`, or begins with a digit.',
        '''
        import re
 
@@ -64,7 +64,8 @@ blocks = [
            except ValueError:
                continue
            raise AssertionError(bad)
-       '''),
+       ''',
+       why='One line of text per figure, readable by people and programs. The order in the three replacements matters: the backslash first, otherwise the ones that you have just added would be doubled again.'),
     H2('Ask questions', 'questions'),
     P('Open `http://127.0.0.1:9090` and type. The language is called **PromQL**. It works with whole series of figures at once.'),
     TABLE(['Question', 'PromQL'], [

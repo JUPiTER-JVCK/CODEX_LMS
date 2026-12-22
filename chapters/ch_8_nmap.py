@@ -691,7 +691,7 @@ grep -c "^22/tcp" scan.txt''',
     `nmap -sn 192.168.1.0/24` and `nmap 192.168.1.60`.'''),
     WIDGET('sim', cwd='~/lab', chapter='nmap'),
     H2('Glossary and next steps', 'next'),
-    P('''Next: [The HTTP Client Workbench](#httpclient) takes a service nmap found open and asks it questions at the HTTP level: what it returns, which certificate it presents and which paths it publishes. After that, [Defending Your Mac and Servers](#defend) turns what you found into hardening, and the [Cisco IOS Cheat Sheet](#cisco) shows the router and switch side of filtering and ACLs. To go deeper, read the Nmap Network Scanning book and the NSE documentation at nmap.org, and compare nmap\'s results
+    P('''Next: [Remote Access with SSH](#ssh) logs in to the service that nmap finds on almost every server. For the web servers it finds, [Web Studio](#httpclient) asks the questions at the HTTP level: what they return, which certificate they present and which paths they publish. [Defending Your Mac and Servers](#defend) turns what you found into hardening, and the [Cisco IOS Cheat Sheet](#cisco) shows the router and switch side of filtering and ACLs. To go deeper, read the Nmap Network Scanning book and the NSE documentation at nmap.org, and compare nmap\'s results
     with a second tool (for example `masscan` for speed, or `rustscan`) on a network you own.'''),
 ]
 

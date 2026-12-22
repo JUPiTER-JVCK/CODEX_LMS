@@ -81,7 +81,8 @@ blocks = [
        assert gate(call("delete_file", path="a"), c) == "ask" and gate(call("delete_file", ["path"], path="a"), c) == "deny"
        assert gate(call("search", ["q"], q="x"), c) == "allow"
        assert gate(call("transfer_money", amount=5), c) == "deny", "unknown tools must be denied"
-       '''),
+       ''',
+       why='The gate asks where a value came from and not what it looks like. An instruction hidden in a mail can persuade a model, but it cannot change which argument came out of that mail. The last line refuses everything unknown, so a new tool is closed until somebody has thought about it.'),
     P('Systems that follow this idea to the end let the model write a small program for the task before it has read anything untrusted, and then run that program under such rules. The paper [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) describes one.'),
     H2('The answer is untrusted too', 'output'),
     P('Whatever a model writes may have been influenced by an attacker. Treat it like a form field that somebody filled in on the internet.'),

@@ -77,7 +77,9 @@
       const names = a.samples, pick = V.select(row, 'Sample', names.map(n => [n, n.replace(/^.*\//, '')]), v => draw(v.replace(/^.*\//, ''), files[v]));
       const own = h('input', { type: 'file' });
       row.append(h('label', {}, [h('span', { text: 'Your own file' }), own]));
-      const theme = V.check(row, 'dark paper', false, () => last && draw(...last)), save = V.button(row, 'Save as SVG', () => svg && window.__itpui.save(last[0] + '.svg', new Blob([svg], { type: 'image/svg+xml' })));
+      const theme = V.check(row, 'dark paper', false, () => last && draw(...last));
+      const start = V.button(row, 'Draw', () => { draw(pick.value.replace(/^.*\//, ''), files[pick.value]); }, true);
+      const save = V.button(row, 'Save as SVG', () => svg && window.__itpui.save(last[0] + '.svg', new Blob([svg], { type: 'image/svg+xml' })));
       root.append(row, say, out);
       let last = null, svg = '', url = '', turn = 0;
       window.__onLeave(() => url && URL.revokeObjectURL(url));
@@ -100,8 +102,6 @@
         if (f.size > MOST) { say.textContent = 'That is a large file. Only its first megabyte is read, so the end will be missing.'; await new Promise(r => setTimeout(r, 1200)); }
         draw(f.name, new Uint8Array(await f.slice(0, MOST).arrayBuffer()));
       });
-      const start = V.button(row, 'Draw', () => { draw(pick.value.replace(/^.*\//, ''), files[pick.value]); }, true);
-      row.prepend(start);
       say.textContent = 'Press “Draw”.';
       if (window.__py.state() === 'ready') start.click();
       save.title = 'Saves the poster';
