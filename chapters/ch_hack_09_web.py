@@ -87,7 +87,7 @@ blocks = [
     CSRF defences outright, because a script running inside the real page can read a page\'s own anti-CSRF token and attach it to a forged request itself. That is the strongest practical reason escaping output is treated as foundational rather than optional: a site with perfect CSRF tokens and
     one reflected XSS bug has, for an attacker\'s purposes, no CSRF protection at all.'''),
     CALLOUT('deep', 'Protocol lens: a token proves possession, not intent',
-            'An anti-CSRF token, a JWT and a session cookie all answer the same question a slightly different way: *does this request carry proof that the user meant to send it?* [chapter 1\'s](#hack-rules) [and SSH\'s](#hack-ssh) trust questions reappear here in miniature: a token is only as good as how it was issued, '
+            'An anti-CSRF token, a JWT and a session cookie all answer the same question a slightly different way: *does this request carry proof that the user meant to send it?* The trust questions from [Rules, Law and Your Lab](#hack-rules) and [the SSH chapter](#hack-ssh) reappear here in miniature: a token is only as good as how it was issued, '
             'how long it lives, and who else can read it. The `jwt` lab in the [APIs chapter](#apis) is worth revisiting now: notice that editing the payload breaks the signature, and ask yourself what would happen if the server never checked the `alg` field in the header at all, or accepted a signature made '
             'with a key an attacker could also obtain, which is exactly the handful of real-world JWT library bugs that this family of attack has exploited.'),
 
@@ -115,8 +115,8 @@ blocks = [
            print(user, path)
        ''',
        hints=['A set comprehension with a condition reads almost like the sentence describing the rule.', 'Public, shared resources are supposed to be reachable by everyone, so exclude that path prefix explicitly.'],
-       why='''This is the same shape of check as the SSH chapter\\'s log classifier and the DNS chapter\\'s zone audit: compare a field that represents "who is asking" against a field that represents "who should be allowed", and report the mismatches. A real access-control test automates exactly this
-       by replaying a logged-in user\\'s own requests with another user\\'s ID substituted in, and watching whether anything comes back.''',
+       why='''This is the same shape of check as [the SSH chapter](#hack-ssh)’s log classifier and [the DNS chapter](#hack-dns)’s zone audit: compare a field that represents "who is asking" against a field that represents "who should be allowed", and report the mismatches. A real access-control test automates exactly this
+       by replaying a logged-in user’s own requests with another user’s ID substituted in, and watching whether anything comes back.''',
        starter='''
        REQUESTS = [
            {"user": "alice", "path": "/orders/1042", "owner": "alice"},
@@ -143,7 +143,7 @@ blocks = [
     P('''Many applications fetch a URL on the user\'s behalf: an "import from a link" button, a webhook, an avatar or thumbnail generator, a PDF renderer given a web page. **Server-side request forgery (SSRF)** happens when the destination is not restricted, so the attacker supplies an address the
     server can reach but the attacker could not reach directly: another service on the internal network, an admin panel with no password because "it\'s only reachable from inside", or a cloud provider\'s **instance metadata endpoint** (`169.254.169.254` on AWS, Azure and GCP), which can hand back
     temporary credentials for whatever role the server runs as. A handful of major breaches have started with exactly that one request.'''),
-    P('''[Addressing & Subnetting](#addressing) already taught you the private and link-local ranges; this is where that knowledge becomes a security check rather than a networking fact. Reuse the pattern from [DNS, chapter 3](#hack-dns): resolve first, **then** judge the address, because judging the
+    P('''[Addressing & Subnetting](#addressing) already taught you the private and link-local ranges; this is where that knowledge becomes a security check rather than a networking fact. Reuse the pattern from [the DNS chapter](#hack-dns): resolve first, **then** judge the address, because judging the
     name alone tells you nothing about where it actually points.'''),
     WIDGET('hkssrf'),
     EX('hack-web-ex-ssrf', 'Validate a fetch target the way a server should', 'py',
@@ -175,7 +175,7 @@ blocks = [
            print(f"{is_safe_target(host, resolve)!s:5} {host}")
        ''',
        hints=['`ipaddress` gives you `is_loopback`, `is_private` and `is_link_local` directly; you do not need to list the ranges by hand.', 'A name that will not resolve at all is not safe either: treat `None` as a rejection, not as "nothing to check".'],
-       why='''Notice that `is_private` already covers the metadata address\\'s neighbourhood in spirit, but `169.254.0.0/16` is specifically **link-local**, a separate property in the `ipaddress` module from `is_private` (RFC 1918). A validator that checks only one of the two would let the single most
+       why='''Notice that `is_private` already covers the metadata address’s neighbourhood in spirit, but `169.254.0.0/16` is specifically **link-local**, a separate property in the `ipaddress` module from `is_private` (RFC 1918). A validator that checks only one of the two would let the single most
        damaging SSRF target of the last decade straight through, which is why this exercise asks for both explicitly rather than trusting one flag to mean "every bad range".''',
        starter='''
        import ipaddress
@@ -217,7 +217,7 @@ blocks = [
     TABLE(['Weakness', 'What goes wrong', 'Defence'], [
         ['**Mass assignment**', 'an endpoint blindly applies every field in a JSON body to a database object, so a client can add `"isAdmin": true` or `"role": "owner"` to a request that was only meant to update a display name', 'an explicit allow-list of fields the endpoint accepts, applied on the server, never inferred from the request'],
         ['**Excessive data exposure**', 'an endpoint returns a whole internal object (with a password hash field, an internal cost price, another user\'s email) and relies on the client UI to only display some of it', 'shape the response server-side to exactly what the caller is entitled to see'],
-        ['**Lack of rate limiting**', 'a login, password-reset or search endpoint accepts unlimited requests, enabling the same brute force and spraying [chapter 7](#hack-ssh) covered for SSH, now against a web form', 'per-account and per-source limits, backed by the same kind of log analysis you already practised'],
+        ['**Lack of rate limiting**', 'a login, password-reset or search endpoint accepts unlimited requests, enabling the same brute force and spraying [the SSH chapter](#hack-ssh) covered, now against a web form', 'per-account and per-source limits, backed by the same kind of log analysis you already practised'],
         ['**Function-level access control**', 'an admin-only API route is reachable by any authenticated user because only the UI, not the server, hides the menu item', 'check role and permission on the server for every route, not only the sensitive-looking ones'],
     ], 'Common API weaknesses'),
     WIDGET('hkapi'),
@@ -258,7 +258,7 @@ blocks = [
        assert CURRENT == {"id": 501, "display_name": "alice", "email": "alice@lab.test", "is_admin": False}, "the original must be untouched"
        '''),
     P('''Manual testing tools belong here by name, because enumeration alone does not find these bugs: an **intercepting proxy** (Burp Suite, OWASP ZAP, or `mitmproxy` on the command line) sits between your own browser and your own lab target so you can see and replay every request with small,
-    deliberate changes, which is how an IDOR, a mass-assignment field or a rate-limit gap is actually confirmed rather than guessed at. Point one at the Juice Shop container from [chapter 1](#hack-rules) and nothing else.'''),
+    deliberate changes, which is how an IDOR, a mass-assignment field or a rate-limit gap is actually confirmed rather than guessed at. Point one at the Juice Shop container from [Rules, Law and Your Lab](#hack-rules) and nothing else.'''),
     TERM('''
         $ curl -s http://127.0.0.1:3000/rest/products/1 | python3 -m json.tool | head -8
         {
@@ -364,7 +364,7 @@ blocks = [
        '''),
 
     EX('hack-web-ex-headers', 'Read your own lab\'s security headers', 'terminal',
-       '''Against the Juice Shop container from [chapter 1](#hack-rules) (or any site you own), print the response headers for the home page, and then just the lines containing `content-security-policy`, `x-frame-options` or `strict-transport-security`, case-insensitively.''',
+       '''Against the Juice Shop container from [Rules, Law and Your Lab](#hack-rules) (or any site you own), print the response headers for the home page, and then just the lines containing `content-security-policy`, `x-frame-options` or `strict-transport-security`, case-insensitively.''',
        '''curl -sI http://127.0.0.1:3000/ | tee /tmp/headers.txt
 grep -iE 'content-security-policy|x-frame-options|strict-transport-security' /tmp/headers.txt || echo "none of the three were present"''',
        hints=['`curl -I` fetches headers only, with no body.', '`grep -i` is case-insensitive; headers are not reliably capitalised the same way by every server.'],
@@ -387,7 +387,7 @@ grep -iE 'content-security-policy|x-frame-options|strict-transport-security' /tm
             'Blindly applying a request body lets a client set fields it was never meant to touch, such as a role or admin flag. The server must decide which fields are updatable, not infer it from what the client happened to send.')),
     PROJECT('hack-web-pr-assess', 'A manual web assessment of your own lab target', 'intermediate', 90,
             ['parameterised queries', 'access control testing', 'SSRF validation', 'API testing', 'an intercepting proxy'],
-            P('''Assess the OWASP Juice Shop instance from [chapter 1](#hack-rules) by hand. It is deliberately vulnerable and built for exactly this; do not point any of this at a site you do not own.'''),
+            P('''Assess the OWASP Juice Shop instance from [Rules, Law and Your Lab](#hack-rules) by hand. It is deliberately vulnerable and built for exactly this; do not point any of this at a site you do not own.'''),
             H3('1. Map it'),
             P('''Browse the application through an intercepting proxy (Burp Suite Community, OWASP ZAP, or `mitmproxy`) and build a list of every endpoint you see called, with its method and parameters.'''),
             H3('2. Access control'),

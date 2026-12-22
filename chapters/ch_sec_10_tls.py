@@ -23,7 +23,7 @@ blocks = [
     H2('The TLS 1.3 handshake, message by message', 'handshake'),
     P('''After TCP connects, the client and server exchange a handful of messages. Everything after `ServerHello` is encrypted. Step through it and watch what an eavesdropper can see at each point:'''),
     WIDGET('tls13'),
-    P('''Behind the messages is a **key schedule**. The two key shares (X25519, for instance) give a shared secret; it is fed through **HKDF** (the symmetric chapter) together with a hash of the whole conversation so far, to produce *separate keys for separate purposes*: handshake traffic keys (each direction), then application traffic keys, plus a resumption secret. Each key is derived from everything that came before, which is
+    P('''Behind the messages is a **key schedule**. The two key shares (X25519, for instance) give a shared secret; it is fed through **HKDF** ([the symmetric chapter](#crypto-symmetric)) together with a hash of the whole conversation so far, to produce *separate keys for separate purposes*: handshake traffic keys (each direction), then application traffic keys, plus a resumption secret. Each key is derived from everything that came before, which is
     what makes a tampered handshake fail at the `Finished` messages: both sides compute a MAC over the same transcript, and any difference means someone changed something. The server's `CertificateVerify` is a **signature over that transcript**, proving it holds the private key for the certificate it sent. Compare with the older protocol:'''),
     TABLE(['', 'TLS 1.2', 'TLS 1.3'], [
         ['**Round trips before data**', '2', '**1** (0 with resumption and 0-RTT)'],
@@ -117,7 +117,7 @@ blocks = [
     P('''**Session resumption** avoids repeating the full handshake: after the first connection the server gives the client a **session ticket**, an encrypted blob holding the resumption secret, which the client can present next time. It saves latency and CPU but it ties forward secrecy to the **ticket key**: rotate it often, or a stolen ticket key decrypts every session that used it. **0-RTT** (early data) lets a returning client send its first request in the very first flight, saving a round trip, but that data can be **replayed** by an attacker, so a server must accept it only for requests that are safe to repeat (a `GET`, never a payment).'''),
 
     H2('Identity, names and policy', 'identity'),
-    UL('**Certificate validation** is the PKI chapter in action: the client builds the chain, checks signatures, dates, name and revocation, then confirms the server holds the key through `CertificateVerify`. A client that skips any step (`curl -k`, `verify=False`, a disabled hostname check in an app) has thrown away authentication, and with it the whole point of TLS.',
+    UL('**Certificate validation** is [the PKI chapter](#crypto-pki) in action: the client builds the chain, checks signatures, dates, name and revocation, then confirms the server holds the key through `CertificateVerify`. A client that skips any step (`curl -k`, `verify=False`, a disabled hostname check in an app) has thrown away authentication, and with it the whole point of TLS.',
        '**SNI** (Server Name Indication) is the host name the client asks for, sent in the ClientHello so one IP address can serve many sites. It is sent in clear, so a network observer sees *which site* you visit even though the contents are encrypted. **ECH** (Encrypted Client Hello, RFC 9849 since 2026) encrypts it; the large browsers and some CDNs support it.',
        '**ALPN** negotiates the application protocol inside TLS (`h2`, `http/1.1`, `h3`), so HTTP/2 needs no extra round trip.',
        '**Mutual TLS** adds a client certificate; services in a zero-trust network use it to authenticate every caller.',
@@ -140,7 +140,7 @@ blocks = [
     ], 'TLS attacks and what they teach'),
 
     H2('Lab: look at TLS from your Mac', 'lab'),
-    P('''You can see every item above with tools you already have. Start with the lab server you built in the PKI chapter (`localhost:8443`, signed by your own CA): run it in one tab, then probe it from another. The first command shows what was negotiated; the next forces TLS 1.2 so you can compare; the last asks for a cipher the server's certificate cannot support, and is refused:'''),
+    P('''You can see every item above with tools you already have. Start with the lab server you built in [the PKI chapter](#crypto-pki) (`localhost:8443`, signed by your own CA): run it in one tab, then probe it from another. The first command shows what was negotiated; the next forces TLS 1.2 so you can compare; the last asks for a cipher the server's certificate cannot support, and is refused:'''),
     TERM('''
     $ echo | ossl s_client -connect localhost:8443 -servername localhost -CAfile ca.crt -brief
     CONNECTION ESTABLISHED
@@ -164,7 +164,7 @@ blocks = [
     $ echo | ossl s_client -connect localhost:8443 -servername localhost -CAfile ca.crt -tls1_2 -cipher AES128-SHA -brief
     ...:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:...:SSL alert number 40
     '''),
-    P('''Three things to notice. TLS 1.3 shows an AEAD suite and a key exchange made for this connection alone, here the post-quantum hybrid `X25519MLKEM768`: forward secrecy. TLS 1.2 chose `ECDHE-ECDSA-AES256-GCM-SHA384`, a good suite, with an *ephemeral* `Peer Temp Key`. The last command asked for `AES128-SHA`, a static-RSA suite, and the server refused: the right behaviour. Now let Nmap try the whole range of suites (see the Nmap chapter), and compare the list to the table above:'''),
+    P('''Three things to notice. TLS 1.3 shows an AEAD suite and a key exchange made for this connection alone, here the post-quantum hybrid `X25519MLKEM768`: forward secrecy. TLS 1.2 chose `ECDHE-ECDSA-AES256-GCM-SHA384`, a good suite, with an *ephemeral* `Peer Temp Key`. The last command asked for `AES128-SHA`, a static-RSA suite, and the server refused: the right behaviour. Now let Nmap try the whole range of suites (see [the Nmap chapter](#nmap)), and compare the list to the table above:'''),
     TERM('''
     $ nmap --script ssl-enum-ciphers -p 8443 localhost
     PORT     STATE SERVICE
@@ -189,7 +189,7 @@ blocks = [
     |_  least strength: A
     '''),
     P('Nmap gives every line an A, and still two of them belong in the “avoid” column: the suites with `CBC`. The grade rates the key exchange and the cipher, not the mode. Python offers them for old clients. One line in `tls_server.py`, `ctx.set_ciphers("ECDHE+AESGCM:ECDHE+CHACHA20")`, removes them; run the scan again to see it. Point the same command only at servers that you run yourself or may test.'),
-    P('''In Wireshark, the packet-analysis chapter shows the same handshake on the wire: filter `tls.handshake.type == 1` for ClientHellos and read the offered suites and the SNI, and `tls.handshake.type == 2` for the suite the server chose. With a key log (`SSLKEYLOGFILE`) it can decrypt your own browser's session.'''),
+    P('''In Wireshark, [the packet-analysis chapter](#wireshark) shows the same handshake on the wire: filter `tls.handshake.type == 1` for ClientHellos and read the offered suites and the SNI, and `tls.handshake.type == 2` for the suite the server chose. With a key log (`SSLKEYLOGFILE`) it can decrypt your own browser's session.'''),
     FILE('nginx TLS settings (a "Mozilla intermediate" style baseline)', '''
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;

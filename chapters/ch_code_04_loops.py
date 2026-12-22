@@ -33,7 +33,7 @@ blocks = [
           2: 'The block runs once per value. `lap` is {lap}, so this shows lap number {lap} plus one.',
           3: 'Back to ordinary top-to-bottom running.'}),
     P('''Look at the first number: `lap` started at **0**, not 1. Computers count from zero, which is why `range(3)` gives 0, 1, 2 (three values) and why the
-    program prints `lap + 1`. You will meet this again with lists, and it is the cause of the most famous bug in programming (the "off-by-one" error, see [chapter 8](#code-debug)).'''),
+    program prints `lap + 1`. You will meet this again with lists, and it is the cause of the most famous bug in programming (the "off-by-one" error, see [Errors and Debugging](#code-debug)).'''),
     ANAT('Reading a Python for loop', [('for', 'start a loop that goes once for each value'), ('lap', 'the box that receives each value in turn'),
                                        ('in range(3)', 'the values to go through: 0, 1, 2. `range(n)` counts from 0 up to, but not including, n'), (':', 'the colon opens the block; the indented lines below are what repeats')]),
     ANAT('Reading a JavaScript for loop', [('for', 'start a loop'), ('(let lap = 0;', 'setup: runs once before the first round'), ('lap < 3;', 'the question, asked before every round; the loop stops when the answer is no'),

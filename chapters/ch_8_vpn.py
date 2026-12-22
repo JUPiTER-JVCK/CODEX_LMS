@@ -18,7 +18,7 @@ peer: Vv2rT9kQe4yHb0sZxJd1LmN6cUa8PfWoG3iEtXq7RhA=
 '''
 
 blocks = [
-    P('''In the SSH chapter you built one encrypted connection from your Mac to one machine. A **VPN** (virtual private network) does the same
+    P('''In [the SSH chapter](#ssh) you built one encrypted connection from your Mac to one machine. A **VPN** (virtual private network) does the same
     job for the whole network path: it creates a virtual network interface on your Mac, and everything routed into that interface is
     encrypted, wrapped in new packets and sent to another machine, which unwraps it and puts it on its own network. To the programs on your Mac,
     the far network looks as if it were plugged in next door.'''),
@@ -45,7 +45,7 @@ blocks = [
     ], 'What a VPN does and does not do'),
 
     H2('Tunnelling: a packet inside a packet', 'tunnel'),
-    P('''Every VPN is built on **encapsulation**, which you met in the networks chapter: each layer wraps the data from the layer above. A tunnel does
+    P('''Every VPN is built on **encapsulation**, which you met in [the networks chapter](#networks): each layer wraps the data from the layer above. A tunnel does
     the same thing with a whole IP packet. The packet your Mac wants to send (the **inner** packet, addressed to something on the far network) is
     encrypted and becomes the payload of a new packet (the **outer** packet) addressed to the VPN server, which unwraps it and forwards the inner packet.'''),
     ASCII('''
@@ -695,7 +695,7 @@ blocks = [
     PROJECT('vpn-pr-road-warrior', 'Road warrior: a WireGuard tunnel to your lab', 'intermediate', 60,
             ['wg', 'wg-quick', 'tcpdump', 'routing', 'threat modelling'],
             P('''Build a working tunnel from your Mac to a Raspberry Pi or other Linux machine on your own network, verify it with measurements and write down what it protects. Use the lab machine
-            from the SSH chapter (`{{remote}}`). You need to forward one UDP port on your router to it, and a way to reach your home address from outside (a public IPv4 address and a dynamic DNS name).'''),
+            from [the SSH chapter](#ssh) (`{{remote}}`). You need to forward one UDP port on your router to it, and a way to reach your home address from outside (a public IPv4 address and a dynamic DNS name).'''),
             H3('1. Server'),
             P('''On the Pi, install WireGuard (`sudo apt install wireguard`), generate a key pair with `umask 077`, and write `/etc/wireguard/wg0.conf` with `Address = 10.8.0.1/24`, a `ListenPort`, and
             `PostUp`/`PostDown` lines for IP forwarding and NAT. Start it with `sudo systemctl enable --now wg-quick@wg0`. Forward UDP 51820 on the router to the Pi.'''),

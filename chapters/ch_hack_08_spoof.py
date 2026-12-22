@@ -32,7 +32,7 @@ blocks = [
     accept a reply that **nobody asked for** (a "gratuitous ARP") and update their cache on the strength of it alone. ARP spoofing exploits exactly that: send a victim an unsolicited reply claiming to be the router, and its outbound traffic now goes to you first. Do the same to the router, claiming to be
     the victim, and you can relay traffic in both directions, reading and optionally altering it before passing it on. That is the mechanism behind the term **man-in-the-middle**: not a single clever trick, but one cheap forgery that moves you onto a path you were never on.'''),
     WIDGET('hkarp'),
-    P('''The practice terminal\'s `sec/arp.txt` (one of the lab files listed in [chapter 1](#hack-rules)) is a Mac\'s ARP cache during exactly this. Read it the way [chapter 3](#hack-dns) read a resolver log: look for the one fact that should never be true.'''),
+    P('''The practice terminal\'s `sec/arp.txt` (one of the lab files listed in [Rules, Law and Your Lab](#hack-rules)) is a Mac\'s ARP cache during exactly this. Read it the way [the DNS chapter](#hack-dns) read a resolver log: look for the one fact that should never be true.'''),
     WIDGET('sim', cwd='~/lab', chapter='hack-spoof'),
     P('''One MAC address answers for two different names and addresses: the router and the Pi. A device cannot be in two places on the network at once, so either an inventory label is wrong, or that MAC is impersonating both of them, which is precisely what poisoning each side\'s cache
     to sit between them looks like. Build the same check as structured data, which is what a monitoring agent would actually run:'''),
@@ -106,7 +106,7 @@ for name in spoofed_identities(ARP_TABLE):
        ''',
        hints=['Keep the previous MAC as you go through the list in order; compare each new one against it.', 'The very first entry sets the baseline and produces no change by itself.'],
        why='''A single snapshot (like `sec/arp.txt`) catches a MITM that is already running. Watching the *same* address over time catches the moment it starts, which is what a tool like arpwatch does continuously, and is normally the faster way to notice. Notice, too, what this detector cannot tell you by itself:
-       the real owner replacing a router is indistinguishable from an attacker doing the same thing. A change is a lead to investigate, not a verdict; compare it against a known-good baseline the way the SSH chapter compared a host key fingerprint.''',
+       the real owner replacing a router is indistinguishable from an attacker doing the same thing. A change is a lead to investigate, not a verdict; compare it against a known-good baseline the way [the SSH chapter](#hack-ssh) compared a host key fingerprint.''',
        starter='''
        HISTORY = [
            (0,   "192.168.1.1", "a4:2b:b0:5c:11:09"),

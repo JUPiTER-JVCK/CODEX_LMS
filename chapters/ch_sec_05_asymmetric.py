@@ -177,7 +177,7 @@ blocks = [
        print(break_rsa(N1, N2, E, C))
        ''',
        hints=['`math.gcd(n1, n2)` returns the prime the two moduli share; divide `n1` by it for the other prime.', 'Then do ordinary RSA key recovery: `φ = (p−1)(q−1)`, `d = pow(e, -1, φ)`, `m = pow(c, d, n1)`; convert with `m.to_bytes(length, "big")`.'],
-       why='''No factoring algorithm was needed: a GCD of two 95-bit numbers took microseconds. At internet scale the same idea (take the GCD of every pair of public keys you can collect) is what exposed tens of thousands of weak keys. The lesson is the entropy chapter's: the strength of a key is limited by how it was generated.''',
+       why='''No factoring algorithm was needed: a GCD of two 95-bit numbers took microseconds. At internet scale the same idea (take the GCD of every pair of public keys you can collect) is what exposed tens of thousands of weak keys. The lesson is the one from [Cryptography Foundations](#crypto): the strength of a key is limited by how it was generated.''',
        starter='''
        import math
 
@@ -239,7 +239,7 @@ blocks = [
     UL('**Ephemeral keys give forward secrecy.** If both sides generate a *fresh* DH pair for every session (**DHE** or **ECDHE**) and delete it afterwards, then stealing a server\'s long-term key next year does not let anyone decrypt a session recorded today. TLS 1.3 requires this.',
        '**The group matters.** Classic DH works modulo a prime; 2048-bit is the minimum (RFC 3526 group 14, RFC 7919 `ffdhe2048`), and **Logjam** (2015) showed that 512-bit "export" groups can be broken in minutes and that the widely shared 1024-bit primes were within reach of a state with a large precomputation. Use a group of 2048 bits or larger, or an elliptic curve.',
        '**Validate what you receive.** A peer\'s public value that is 0, 1 or in a small subgroup can force a predictable shared secret; libraries check this, hand-written code often does not.'),
-    P('''The shared secret is not used as a key directly. Both sides run it through a key-derivation function (HKDF, in the symmetric chapter) together with a transcript of the exchange, and take as many independent keys from the result as they need.'''),
+    P('''The shared secret is not used as a key directly. Both sides run it through a key-derivation function (HKDF, in [the symmetric chapter](#crypto-symmetric)) together with a transcript of the exchange, and take as many independent keys from the result as they need.'''),
 
     H2('Elliptic-curve cryptography', 'ecc'),
     P('''An **elliptic curve** over a prime field is the set of points `(x, y)` that satisfy `y² = x³ + ax + b (mod p)`, together with a "point at infinity". The remarkable fact is that you can **add** two points on the curve and land on another point on the curve, with the usual rules of arithmetic. Repeated addition gives **scalar multiplication**: `k·G = G + G + … + G` (k times). With the double-and-add method that takes about log₂(k) steps,

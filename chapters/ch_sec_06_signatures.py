@@ -238,10 +238,10 @@ blocks = [
         ['**Git commits and tags**', 'your SSH or GPG key', 'GitHub ("Verified"), `git log --show-signature`', '`git config gpg.format ssh`, `git commit -S`'],
         ['**Package indexes and updates**', 'the publisher or a transparency log', 'Homebrew, apt, pip, Sigstore', '`brew install` checks hashes; `cosign verify`'],
         ['**TLS handshakes**', 'the server\'s certificate key (CertificateVerify)', 'every browser and `curl`', '`openssl s_client -connect host:443`'],
-        ['**JWTs and API requests**', 'the identity provider\'s key (RS256, ES256, EdDSA)', 'the API server', 'the JWT lab in the APIs chapter'],
-        ['**Email**', 'DKIM (the domain\'s key), S/MIME or PGP (the sender\'s)', 'the receiving mail server or client', 'the DKIM section of the DNS chapters'],
+        ['**JWTs and API requests**', 'the identity provider\'s key (RS256, ES256, EdDSA)', 'the API server', 'the JWT lab in [the APIs chapter](#apis)'],
+        ['**Email**', 'DKIM (the domain\'s key), S/MIME or PGP (the sender\'s)', 'the receiving mail server or client', '[DNS Through an Attacker’s Eyes](#hack-dns)'],
         ['**Firmware and boot**', 'the manufacturer\'s key', 'the boot ROM (Secure Boot, Apple\'s secure boot chain)', '`csrutil status`, `bputil`'],
-        ['**Blockchain transactions**', 'the sender\'s private key', 'every node', 'the blockchain chapter'],
+        ['**Blockchain transactions**', 'the sender\'s private key', 'every node', '[the blockchain chapter](#blockchain)'],
     ], 'Signatures you rely on every day'),
     TERM('''
     $ codesign -dv --verbose=2 /Applications/Safari.app 2>&1 | grep -E "Identifier|Authority|TeamIdentifier|Timestamp"

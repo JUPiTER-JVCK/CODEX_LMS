@@ -52,7 +52,7 @@ blocks = [
                   ('ex', 'Compare with a saved baseline', 'comm -13 <(sort baseline.txt) <(find / -perm -4000 -type f 2>/dev/null | sort)')],
         gotchas=['`/usr/local/bin/backup-tool` in the example is exactly the kind of entry worth stopping on: it is not part of the base operating system, so someone added it, and what it does with root privilege is now a question that needs an answer.'],
         see=['stat', 'getcap'], tags=['privesc', 'audit']),
-    P('''The practice terminal\'s `sec/suid-baseline.txt` and `sec/suid.txt` (listed with the other lab files in [chapter 1](#hack-rules)) are exactly this: the SUID inventory of a lab server when it was built, and the same inventory today.'''),
+    P('''The practice terminal\'s `sec/suid-baseline.txt` and `sec/suid.txt` (listed with the other lab files in [Rules, Law and Your Lab](#hack-rules)) are exactly this: the SUID inventory of a lab server when it was built, and the same inventory today.'''),
     WIDGET('sim', cwd='~/lab', chapter='hack-priv'),
     WIDGET('hkbaseline'),
     EX('hack-priv-ex-suid-diff', 'The same question, as a set operation', 'py',
@@ -158,7 +158,7 @@ blocks = [
 find /usr/bin /usr/local/bin -perm -4000 -type f 2>/dev/null | tee ~/lab/engagement/recon/suid.txt
 crontab -l 2>&1 | tee ~/lab/engagement/recon/crontab.txt''',
        hints=['`tee` writes to the file and still shows the output on screen.', 'An empty crontab prints `no crontab for you`, which is itself a normal, boring result worth recording.'],
-       why='''Reading your own machine's honest answer to each question is the only way to know what "normal" looks like before you need to recognise "not normal" on someone else's, and it is the same engagement-folder habit from [chapter 1](#hack-rules): evidence saved as you go, not reconstructed from memory afterwards.'''),
+       why='''Reading your own machine's honest answer to each question is the only way to know what "normal" looks like before you need to recognise "not normal" on someone else's, and it is the same engagement-folder habit from [Rules, Law and Your Lab](#hack-rules): evidence saved as you go, not reconstructed from memory afterwards.'''),
     CHECK('hack-priv-checkpoint', 'Privilege escalation checkpoint',
           Q('What makes a sudo rule allowing `NOPASSWD: /usr/bin/vim` a serious finding, even though it names only one program?',
             [('Vim is always insecure', False), ('A general-purpose editor run as root can read or write any file the invoking shell can reach, which is effectively full root access', True), ('NOPASSWD affects every command, not just vim', False), ('It only matters if the user also has SSH access', False)],

@@ -64,7 +64,7 @@ blocks = [
                print(f"{host}:{port}  {cmd.format(host=host)}")
        ''',
        hints=['`re.findall(r"(\\\\d+)/(\\\\w+)/tcp", line)` returns `(port, state)` pairs.', 'The address is the second word on the line.', '`dict.get(key, default)` handles the ports with no entry.'],
-       why='''A playbook turns experience into a checklist: the next time you see a port, you do not decide whether to look at it. That is also how the commercial scanners work, and why a tester\\'s skill shows in what is on the list and in how carefully each entry is run. Note that the filtered port 8080 and the closed 9100 are ignored: you only enumerate what answered.''',
+       why='''A playbook turns experience into a checklist: the next time you see a port, you do not decide whether to look at it. That is also how the commercial scanners work, and why a tester’s skill shows in what is on the list and in how carefully each entry is run. Note that the filtered port 8080 and the closed 9100 are ignored: you only enumerate what answered.''',
        starter='''
        import re
 
@@ -262,7 +262,7 @@ grep "^$top " access.log | awk '{print $7}' | sort | uniq -c | sort -rn''',
             'Hiding banners is hygiene. A smaller attack surface and current software are what change the outcome.')),
     PROJECT('hack-enum-pr-lab', 'Enumerate your lab like a tester, then watch yourself do it', 'intermediate', 90,
             ['nmap', 'banner grabbing', 'ffuf', 'SMB', 'SNMP', 'log analysis'],
-            P('''Enumerate the lab built in chapter 1 (Juice Shop on loopback, and any VM you added) from start to finish, and then read the evidence it left on the server. Keep all output in `engagement/recon`.'''),
+            P('''Enumerate the lab you built in [Rules, Law and Your Lab](#hack-rules) (Juice Shop on loopback, and any VM you added) from start to finish, and then read the evidence it left on the server. Keep all output in `engagement/recon`.'''),
             H3('1. Scan and plan'),
             P('''Run `nmap -sV -sC -oA recon/scan 127.0.0.1` (and against each VM in scope). Parse the greppable output with the playbook script from the exercise, and extend the playbook with two ports of your own choice.'''),
             H3('2. Enumerate the web service'),

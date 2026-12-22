@@ -312,7 +312,7 @@ for h in hostnames(CT):
        print(f"{to_decimal(LAT):.4f}, {to_decimal(LON):.4f}")
        ''',
        hints=['A regular expression with four groups pulls out the parts: degrees, minutes, seconds and the hemisphere letter.', '`hemi in "SW"` is true for south and west, which are negative.'],
-       why='''Four decimal places is about 11 metres. A single holiday photo is harmless; a photo of your desk, your front door or your child\\'s school, shared as an original file, can be turned into an address by the person who receives it. Strip metadata before you share, or turn location tagging off for the camera.''',
+       why='''Four decimal places is about 11 metres. A single holiday photo is harmless; a photo of your desk, your front door or your child’s school, shared as an original file, can be turned into an address by the person who receives it. Strip metadata before you share, or turn location tagging off for the camera.''',
        starter='''
        import re
 

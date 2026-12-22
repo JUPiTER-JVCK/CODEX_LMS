@@ -91,7 +91,7 @@ blocks = [
     packet 7: uplink FCnt 1: MIC ok, REPLAY: counter 1 is not above 2, frame rejected, port 1, payload b'temp=21.7C'
     packet 8: uplink FCnt 3: MIC FAILED, frame rejected
     ''', sample=False),
-    P('''Read it against the capture. Packet 7 is a **genuine, unmodified copy** of packet 4: its MIC is valid, because it *is* the original, and only the counter rule rejects it. Packet 8 has the next counter, but one payload bit was changed in transit, so its MIC fails. Two ways to break things yourself, with `tamper.py` from the Wi-Fi chapter (offsets count from the start of the stored frame, so byte 15 is the MHDR and byte 21 is the low byte of FCnt):'''),
+    P('''Read it against the capture. Packet 7 is a **genuine, unmodified copy** of packet 4: its MIC is valid, because it *is* the original, and only the counter rule rejects it. Packet 8 has the next counter, but one payload bit was changed in transit, so its MIC fails. Two ways to break things yourself, with `tamper.py` from [the Wi-Fi chapter](#wifi) (offsets count from the start of the stored frame, so byte 15 is the MHDR and byte 21 is the low byte of FCnt):'''),
     TERM('''
     $ python3 tamper.py lorawan-join.pcap bad.pcap 3 29        # a bit of the encrypted payload of packet 3
     packet 3: flipped the lowest bit of byte 29

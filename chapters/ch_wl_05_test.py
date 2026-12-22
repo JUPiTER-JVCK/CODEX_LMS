@@ -105,7 +105,7 @@ blocks = [
     $ tshark -r packet5.pcap
         1 0.000000000       0x3c4d → 0x0000       ZigBee 48 Data, Dst: 0x0000, Src: 0x3c4d
     ''', sample=False),
-    P('''Edit a byte in `packet5.txt` (say the frame counter `e8` to `e9`), run `text2pcap` again and feed the result to `mesh_check.py` from the Zigbee chapter: the MIC fails, for exactly the reason you saw there.'''),
+    P('''Edit a byte in `packet5.txt` (say the frame counter `e8` to `e9`), run `text2pcap` again and feed the result to `mesh_check.py` from [the Zigbee chapter](#lowpower): the MIC fails, for exactly the reason you saw there.'''),
 
     H2('A Wireshark module: marking replays', 'lua'),
     P('''Wireshark can run **Lua** scripts. A **post-dissector** runs after every normal dissector on every packet, so it can look at the fields the other dissectors found and add its own. The script below does for any capture what the checker scripts did for the lab files: it keeps the highest counter seen from each sender, and for every packet where the counter *does not go up* it adds a **Wireless replay lab** section, an expert-info warning and a note in the Info column. It reads the counters of **Zigbee**, **Thread MLE**, **LoRaWAN** and **Matter** (and registers Matter on UDP 5540 for you).'''),
@@ -120,7 +120,7 @@ blocks = [
         7 196.000000              →              LoRaWAN 38   [counter 1 did not go up]
     $ tshark -X lua_script:replay_lab.lua -r matter-pase.pcap -Y "replaylab.replay == 1"
     ''', sample=False),
-    P('''Three limits to keep in mind, because they are also limits of real detection. **It sees what is in the capture**: a replay heard before the original, or on a channel you did not listen to, looks fresh. **A counter that goes down is not always an attack**: devices that reboot and reset their counter produce the same signal, which is itself a finding (see the ABP exercise in the LoRa chapter). **It does not check the MIC**: it says "this packet repeats a counter", while the checker scripts say "this packet is authentic". You need both to say "a genuine message was replayed".
+    P('''Three limits to keep in mind, because they are also limits of real detection. **It sees what is in the capture**: a replay heard before the original, or on a channel you did not listen to, looks fresh. **A counter that goes down is not always an attack**: devices that reboot and reset their counter produce the same signal, which is itself a finding (see the ABP exercise in [the LoRa chapter](#lora)). **It does not check the MIC**: it says "this packet repeats a counter", while the checker scripts say "this packet is authentic". You need both to say "a genuine message was replayed".
     Wi-Fi and Bluetooth LE have no entry in the script because Wireshark cannot show their packet numbers before decryption (Wi-Fi: the CCMP header holds the PN, and a version of the script could read it; BLE: the counter is not on the air). That is a good extension exercise.'''),
 
     H2('Writing it up', 'report'),

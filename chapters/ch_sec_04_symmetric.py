@@ -26,7 +26,7 @@ blocks = [
 
     H2('Block ciphers and stream ciphers', 'block-stream'),
     P('''A **block cipher** is a keyed permutation on fixed-size blocks: AES takes exactly 16 bytes in and gives exactly 16 bytes out, and each key defines a different scramble of all 2¹²⁸ possible blocks. On its own it can encrypt only 16 bytes, so every real use wraps it in a **mode of operation** (below) that decides how to handle longer
-    messages. A **stream cipher** instead generates a long pseudo-random **keystream** from the key and a nonce and XORs it with the data, byte by byte, exactly like the pad in the classical-ciphers chapter, with a short key doing the work of an endless pad. Counter-mode blocks make a stream cipher out of a block cipher.'''),
+    messages. A **stream cipher** instead generates a long pseudo-random **keystream** from the key and a nonce and XORs it with the data, byte by byte, exactly like the pad in [the classical-ciphers chapter](#crypto-classical), with a short key doing the work of an endless pad. Counter-mode blocks make a stream cipher out of a block cipher.'''),
     TABLE(['', 'Block cipher (with a mode)', 'Stream cipher'], [
         ['**Unit of work**', 'a fixed block (16 bytes for AES); short input needs padding in some modes', 'any number of bytes, with no padding'],
         ['**Error behaviour**', 'depends on the mode; a flipped ciphertext bit garbles one block in CBC', 'a flipped bit flips exactly one plaintext bit (malleable)'],
@@ -70,7 +70,7 @@ blocks = [
 
     H2('AES, round by round', 'aes-inside'),
     P('''AES (Rijndael, chosen by NIST in 2001 from a public competition and published as FIPS 197) is a **substitution-permutation network**, not a Feistel one. It treats the 16-byte block as a 4×4 grid of bytes, the **state**, and runs it through 10 rounds for a 128-bit key (12 for 192 bits, 14 for 256). Each round has four steps,
-    and the first two of them are Shannon's two ideas from the classical-ciphers chapter, built into the structure:'''),
+    and the first two of them are Shannon's two ideas from [the classical-ciphers chapter](#crypto-classical), built into the structure:'''),
     ASCII('''
       ⟪w:state: 16 bytes in a 4×4 grid⟫
             │
@@ -399,7 +399,7 @@ blocks = [
     H2('Where symmetric keys come from', 'keys'),
     P('''An AES key is just random bytes, and the strength of everything above rests on how it was made and kept. There are three honest sources:'''),
     UL('**Generated randomly** by a CSPRNG (`os.urandom(32)`, `crypto.getRandomValues`, `openssl rand`), then stored in a keychain, a secret manager or a hardware module. This is the best source.',
-       '**Derived from a password** with a slow KDF (Argon2id, scrypt, PBKDF2), as the cipher lab does. The key is only as strong as the password, so the KDF cost matters (see the hashing chapter).',
+       '**Derived from a password** with a slow KDF (Argon2id, scrypt, PBKDF2), as the cipher lab does. The key is only as strong as the password, so the KDF cost matters (see [the hashing chapter](#crypto-hashing)).',
        '**Derived from another key** with a fast KDF such as **HKDF**: one shared secret (from a Diffie-Hellman exchange, say) is stretched into several independent keys, one per purpose and direction, which is how TLS 1.3 and WireGuard make their traffic keys.'),
     P('''HKDF (RFC 5869) is two HMAC steps: **extract** concentrates the entropy of the input into a fixed-size pseudo-random key, and **expand** produces as many output bytes as you need, labelled by an `info` string so the keys for "client to server" and "server to client" are different. This is RFC 5869's first test case, built by hand:'''),
     RUN('''
@@ -444,10 +444,10 @@ blocks = [
         ['**AES-XTS**', '0 (length-preserving)', 'fast; random access to any sector', 'no integrity: protects a powered-off disk, not against tampering'],
     ], 'Overhead of the common choices'),
     P('''Two things follow. First, hardware support decides the right algorithm: on any Mac, iPhone or modern PC, AES-GCM is essentially free; on a router or sensor without AES instructions, ChaCha20 wins. Second, **small messages feel the per-message overhead**: 28 bytes of nonce and tag on a 20-byte sensor reading more than doubles it, which is why constrained protocols use counters
-    as nonces and short or implicit fields. The benchmark in the foundations chapter measures AES-GCM on your own machine; run it again if you want to compare.'''),
+    as nonces and short or implicit fields. The benchmark in [the foundations chapter](#crypto) measures AES-GCM on your own machine; run it again if you want to compare.'''),
 
     H2('Encrypting data on your Mac', 'mac'),
-    P('''You rarely call AES yourself; you choose a *level* (see the foundations chapter) and let a tool do it. On macOS:'''),
+    P('''You rarely call AES yourself; you choose a *level* (see [the foundations chapter](#crypto)) and let a tool do it. On macOS:'''),
     UL('**The whole disk: FileVault.** It uses AES in XTS mode, done in hardware (with 256-bit AES keys on Apple silicon), and the Secure Enclave guards the keys. `fdesetup status` tells you if it is on (it is the first thing to check on a laptop).',
        '**A folder or container: an encrypted disk image.** `hdiutil create` makes a `.dmg` that is encrypted with AES-256 and that mounts like a disk when you give the passphrase.',
        '**A single file: `age`.** One command, authenticated encryption underneath, no options to get wrong.',

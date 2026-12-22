@@ -93,7 +93,7 @@ blocks = [
         ['Pod', 'one or a few containers that belong together and share an address'],
         ['Deployment', '“so many copies of this pod, in this version”'],
         ['Service', 'a fixed name and address in front of changing pods'],
-        ['Ingress, Gateway', 'the way in from outside, with names and certificates'],
+        ['Gateway, Ingress', 'the way in from outside, with names and certificates. Ingress is the older form: it still works, but it gets no new features'],
         ['ConfigMap, Secret', 'settings and passwords, kept apart from the image'],
         ['Node', 'one of the machines'],
     ]),

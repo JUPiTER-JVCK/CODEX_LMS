@@ -115,7 +115,7 @@ blocks = [
         ['**Password storage**', 'store a salted, slow hash, never the password', 'preimage resistance, plus deliberate slowness'],
         ['**MACs and KDFs**', 'HMAC, HKDF, PBKDF2 are built from a hash', 'pseudo-randomness of the output'],
         ['**Content addressing**', 'Git objects, Docker image layers, deduplicating backups: the name *is* the hash', 'collision resistance'],
-        ['**Blockchains and logs**', 'link records into a chain; summarise many records in a Merkle tree', 'collision resistance and one-wayness (see the blockchain chapter)'],
+        ['**Blockchains and logs**', 'link records into a chain; summarise many records in a Merkle tree', 'collision resistance and one-wayness (see [the blockchain chapter](#blockchain))'],
         ['**Certificate fingerprints**', '`openssl x509 -fingerprint -sha256` identifies a certificate', 'collision resistance'],
         ['**Threat intelligence**', 'hashes of known-bad files shared as indicators', 'preimage resistance; also why malware authors recompile to change the hash'],
     ], 'Where hashes show up'),
@@ -231,7 +231,7 @@ blocks = [
     H2('MACs: integrity with a shared key', 'macs'),
     P('''A hash alone cannot prove *who* produced it, because anyone can compute one. Mix a secret key in and you get a **MAC**: only
     someone with the key can produce or check the tag. HMAC (RFC 2104) builds a MAC safely from any hash. You already used it to verify
-    webhooks in the APIs chapter; it also signs AWS API requests, session cookies and JWTs that use `HS256`:'''),
+    webhooks in [the APIs chapter](#apis); it also signs AWS API requests, session cookies and JWTs that use `HS256`:'''),
     RUN('''
     import base64, hashlib, hmac, json
 
@@ -323,7 +323,7 @@ blocks = [
         ['**Key derivation** (HKDF, PBKDF2)', 'turns one secret into many keys', 'use a salt and a distinct `info` for each purpose'],
     ], 'MACs in the wild'),
     P('''A MAC proves the sender knew the key and that the message is intact, but it does **not** prove *which* of two key-holders sent it (both can compute it) and it does not stop **replay**: a valid message is valid every time it is sent again. Replay needs a timestamp or counter *inside* the authenticated data.
-    The asymmetric version, where only one party can produce the tag and anyone can check it, is a **digital signature**, covered in the signatures chapter.'''),
+    The asymmetric version, where only one party can produce the tag and anyone can check it, is a **digital signature**, covered in [the signatures chapter](#crypto-signatures).'''),
 
     EX('crypto-ex-sha256-in-the-browser', 'SHA-256 in the browser', 'js',
        '''Write `async function sha256hex(text)` that returns the SHA-256 digest of the UTF-8 bytes of `text` as a lowercase hex string,

@@ -8,7 +8,7 @@ blocks = [
     covers the controls you will actually configure: **firewalls** (with a lab and a rule evaluator you write), **segmentation** and DMZs, **IDS and IPS**, **wireless** security, and **zero trust**. It ends with a table that maps each attack in the Ethical Hacking course to the control that stops it. The two chapters that follow go deep on the two big protocols (TLS and IPsec), and two tools from the Networking part show you what these controls look like on the wire: [Wireshark](#wireshark) and [Nmap](#nmap).'''),
 
     H2('Threats and the layers that stop them', 'model'),
-    P('''Every network attack is an attack on one of the goals from the foundations chapter, carried out at some layer. Name the goal and the layer and the right control is usually obvious:'''),
+    P('''Every network attack is an attack on one of the goals from [the foundations chapter](#crypto), carried out at some layer. Name the goal and the layer and the right control is usually obvious:'''),
     TABLE(['Goal attacked', 'Typical attack', 'Where it happens', 'Controls'], [
         ['**Confidentiality**', 'eavesdropping, packet capture, clear-text credentials', 'any shared link: Wi-Fi, a hub, a tap, an ISP', 'encryption at the right layer: WPA3, TLS, SSH, IPsec, WireGuard'],
         ['**Integrity / authenticity**', 'spoofing (ARP, DHCP, DNS, IP), man in the middle, session hijack', 'layers 2 to 7', 'authenticated protocols; DAI and DHCP snooping; DNSSEC; certificates; signatures'],
@@ -122,7 +122,7 @@ blocks = [
             ct state established,related accept
             iif "lo" accept
     '''),
-    CALLOUT('tip', 'Test the firewall you built', '''A rule set is a claim. Check it from outside with the Nmap chapter's techniques: `nmap -Pn -p- your-host` lists what is reachable, and `nmap -sA` helps tell stateless from stateful filtering. For your own router or a lab, that is the audit; for networks you do not own, you need written permission first.'''),
+    CALLOUT('tip', 'Test the firewall you built', '''A rule set is a claim. Check it from outside with [the Nmap chapter](#nmap)'s techniques: `nmap -Pn -p- your-host` lists what is reachable, and `nmap -sA` helps tell stateless from stateful filtering. For your own router or a lab, that is the audit; for networks you do not own, you need written permission first.'''),
     EX('netsec-ex-firewall-rules', 'Write the rule evaluator', 'py',
        '''Write `decide(rules, pkt)` for a list of rules `(action, proto, src, dst, port)` where `proto` is `"tcp"`, `"udp"` or `"any"`, `src` and `dst` are CIDR strings or `"any"`, and `port` is a destination port or `None` for any. Rules are checked **in order, first match wins**; if nothing matches the result is `"deny"`. Return a tuple `(action, rule_number)` with 1-based rule numbers, and `0` for the default. Use the `ipaddress` module.''',
        '''
@@ -223,12 +223,12 @@ blocks = [
     alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH brute force: 5 attempts in 60 seconds"; flow:to_server,established; \\
         threshold:type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000001; rev:1;)
     '''),
-    P('''Two honest limitations. First, **encryption blinds a network IDS**: since almost everything is TLS now, the payload is invisible, which is why detection moves towards metadata, endpoints and DNS. Second, **an alert is only useful if someone reads it**: tune out the noise, and send the rest to a place with an owner. The packet cases in the Wireshark chapter, and the detection and reporting chapter of the Ethical Hacking course, show what to look for and how to write it up.'''),
+    P('''Two honest limitations. First, **encryption blinds a network IDS**: since almost everything is TLS now, the payload is invisible, which is why detection moves towards metadata, endpoints and DNS. Second, **an alert is only useful if someone reads it**: tune out the noise, and send the rest to a place with an owner. The packet cases in [the Wireshark chapter](#wireshark), and [the detection and reporting chapter of the Ethical Hacking course](#hack-blue), show what to look for and how to write it up.'''),
 
     H2('Who may join the network: Wi-Fi and 802.1X', 'access'),
     P('''Wireless is the easiest network to attack, because the "cable" is the air. Its security has been rebuilt several times, and the history is a lesson in cipher failure:'''),
     TABLE(['Standard', 'Encryption and authentication', 'Status'], [
-        ['**WEP** (1997)', 'RC4 with a 24-bit IV and a static key', '**broken in minutes**: the IV repeats, which is a two-time pad (see the classical-ciphers chapter). Never use'],
+        ['**WEP** (1997)', 'RC4 with a 24-bit IV and a static key', '**broken in minutes**: the IV repeats, which is a two-time pad (see [the classical-ciphers chapter](#crypto-classical)). Never use'],
         ['**WPA** (2003)', 'TKIP, a patch over RC4', 'deprecated'],
         ['**WPA2-Personal** (2004)', 'AES-CCMP; a shared passphrase', 'the baseline. A captured handshake can be attacked offline, so the passphrase must be long; KRACK (2017) was fixed by patches'],
         ['**WPA2/3-Enterprise**', '802.1X with EAP: each user or device authenticates to a RADIUS server, with its own keys', 'the right choice for organisations; EAP-TLS uses client certificates'],
@@ -242,16 +242,16 @@ blocks = [
     UL('**Verify explicitly:** every request is authenticated and authorised using identity, device health, location and the sensitivity of what is asked for, whether it comes from the office or the café.',
        '**Least privilege:** access is narrow, just in time and re-checked, rather than "on the VPN means everything".',
        '**Assume breach:** segment, encrypt internal traffic, log everything, and design for the day an inside machine is hostile.'),
-    P('''In practice that means identity-aware proxies and **ZTNA** (zero-trust network access) in place of a flat VPN, **mutual TLS** between services using certificates from your own CA, short-lived credentials, and device-posture checks. A VPN is still a useful tunnel (see the VPNs chapter), but "connected to the VPN" stops being a reason to trust a request.'''),
+    P('''In practice that means identity-aware proxies and **ZTNA** (zero-trust network access) in place of a flat VPN, **mutual TLS** between services using certificates from your own CA, short-lived credentials, and device-posture checks. A VPN is still a useful tunnel (see [the VPNs chapter](#vpn)), but "connected to the VPN" stops being a reason to trust a request.'''),
 
     H2('Other controls worth knowing', 'others'),
     TABLE(['Control', 'What it does', 'Notes'], [
-        ['**DNS security**', 'DNSSEC signs records; DoT and DoH encrypt queries; a protective resolver blocks known-bad names (RPZ, sinkholes)', 'DNS is the most abused egress channel: monitor it. See the DNS and Ethical Hacking chapters'],
+        ['**DNS security**', 'DNSSEC signs records; DoT and DoH encrypt queries; a protective resolver blocks known-bad names (RPZ, sinkholes)', 'DNS is the most abused egress channel: monitor it. See [DNS](#dns) and [DNS Through an Attacker’s Eyes](#hack-dns)'],
         ['**DoS defences**', 'rate limiting, SYN cookies, connection limits, anycast and scrubbing in a CDN', 'volume attacks need capacity you do not own: buy it'],
         ['**Proxies and TLS inspection**', 'an explicit proxy filters and logs outbound web traffic; inspection decrypts it with a locally trusted CA', 'powerful and controversial: it breaks end-to-end encryption, and is a high-value target itself'],
-        ['**Email authentication**', 'SPF, DKIM, DMARC', 'see the DNS chapters; most intrusions start with email'],
+        ['**Email authentication**', 'SPF, DKIM, DMARC', 'see [DNS Through an Attacker’s Eyes](#hack-dns); most intrusions start with email'],
         ['**Monitoring and logging**', 'NetFlow/IPFIX, Zeek logs, firewall logs, DNS logs, to a place an attacker cannot erase', 'you cannot defend what you cannot see; this is also what makes incident response possible'],
-        ['**Patching and exposure management**', 'know what is reachable and keep it updated', 'the Nmap chapter\'s exposure report is the audit for this'],
+        ['**Patching and exposure management**', 'know what is reachable and keep it updated', '[the Nmap chapter](#nmap)\'s exposure report is the audit for this'],
     ], 'More controls'),
 
     H2('Which control stops which attack?', 'matrix'),

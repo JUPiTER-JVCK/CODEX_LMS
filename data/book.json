@@ -54483,7 +54483,7 @@
       },
       {
        "t": "p",
-       "text": "`for line in sys.stdin` hands you one line at a time, including its trailing newline, so `strip()` removes it. The `if line:` skips blank lines. Because it reads stdin and writes stdout it composes with everything from the shell chapters: `./units.py < temps.txt | sort -k4 -n`.",
+       "text": "`for line in sys.stdin` hands you one line at a time, including its trailing newline, so `strip()` removes it. The `if line:` skips blank lines. Because it reads stdin and writes stdout it composes with everything from [the shell chapters](#zsh-basics): `./units.py < temps.txt | sort -k4 -n`.",
        "line": 870
       },
       {
@@ -64799,7 +64799,7 @@
     },
     {
      "t": "p",
-     "text": "When you call `open()`, Python asks the operating system for a **file descriptor** (the small integer from the streams chapter), wraps it in a **file object**, and adds a **buffer**: a chunk of memory that batches reads and writes so the program does not make one system call per character.",
+     "text": "When you call `open()`, Python asks the operating system for a **file descriptor** (the small integer from [the streams chapter](#pipes)), wraps it in a **file object**, and adds a **buffer**: a chunk of memory that batches reads and writes so the program does not make one system call per character.",
      "line": 23
     },
     {
@@ -81123,13 +81123,14 @@
    "sub": "Write documents that browsers, screen readers and servers all understand: the skeleton, the parse tree, semantic elements, links, images, tables and forms that send data",
    "part": "web",
    "num": "",
-   "time": 80,
+   "time": 95,
    "level": "basics",
    "goals": [
     "Write a correct document skeleton and say what every line of the head does",
     "Predict the DOM tree the parser builds, including how it repairs bad nesting, and check it in Elements",
     "Mark up a page with landmarks, an ordered heading outline, lists, links, images and an accessible data table",
     "Build forms with the right input types, labels and built-in validation, and say exactly what the browser sends for GET, POST and multipart",
+    "Use the built-in dialog, popover and details elements instead of a home-made window or menu",
     "Use id, class and data-* attributes for their separate jobs and apply the core accessibility rules",
     "Choose between classic, defer, async and module scripts"
    ],
@@ -82781,6 +82782,211 @@
     {
      "t": "h",
      "level": 2,
+     "text": "Dialogs, menus and folding text",
+     "id": "interactive",
+     "line": 0
+    },
+    {
+     "t": "p",
+     "text": "A question before something is deleted, a menu behind a button, an answer that unfolds: for twenty years each of these needed a library. Today they are part of HTML, and the browser takes care of what most home-made versions forget: the keyboard, the focus and the screen reader.",
+     "line": 0
+    },
+    {
+     "t": "table",
+     "head": [
+      "Element",
+      "What you get",
+      "How it opens and closes",
+      "In all browsers since"
+     ],
+     "rows": [
+      [
+       "`<details>` with `<summary>`",
+       "text that folds; give several the same `name`, and only one of them is open at a time",
+       "a click or [[Return]] on the summary",
+       "2020 (`name`: September 2024)"
+      ],
+      [
+       "`<dialog>`",
+       "a window inside the page. As a **modal** dialog it blocks everything behind it until it is answered",
+       "a button with `command=\"show-modal\"`, or `showModal()` in a script; closes with [[Esc]] or a form with `method=\"dialog\"`",
+       "March 2022 (`command`: December 2025)"
+      ],
+      [
+       "the `popover` attribute",
+       "a menu or a tip on top of the page, even over a dialog",
+       "a button with `popovertarget=\"ID\"`; closes with [[Esc]] or a click anywhere else",
+       "January 2025"
+      ],
+      [
+       "`<search>`",
+       "a landmark around the form that searches or filters the page",
+       "it does not open, it is only a name for the place",
+       "October 2023"
+      ]
+     ],
+     "title": "",
+     "line": 0
+    },
+    {
+     "t": "code",
+     "lang": "webplay",
+     "attrs": {
+      "title": "A dialog, a menu and two answers",
+      "height": "300"
+     },
+     "code": "<p>\n  <button commandfor=\"ask\" command=\"show-modal\">Remove nas…</button>\n  <button id=\"more\" popovertarget=\"menu\">More</button>\n</p>\n\n<dialog id=\"ask\" aria-labelledby=\"ask-h\" closedby=\"any\">\n  <h2 id=\"ask-h\">Remove nas?</h2>\n  <p>The list forgets it. The device itself is not touched.</p>\n  <form method=\"dialog\">\n    <button value=\"keep\" autofocus>Keep it</button>\n    <button value=\"remove\">Remove</button>\n  </form>\n</dialog>\n\n<div id=\"menu\" popover>\n  <button>Rename</button>\n  <button>Wake up</button>\n  <button>Show on the map</button>\n</div>\n\n<details name=\"help\" open>\n  <summary>Why is nas offline?</summary>\n  <p>It has not answered ARP for five minutes. It may only be asleep.</p>\n</details>\n<details name=\"help\">\n  <summary>What does “Wake up” do?</summary>\n  <p>It sends a packet that contains the MAC address of the device sixteen times.</p>\n</details>\n--- css\ndialog { border: 1px solid #8aa; border-radius: 10px; max-width: 18rem; }\ndialog::backdrop { background: rgb(10 20 30 / 0.55); }\n#more { anchor-name: --more; }\n#menu { position-anchor: --more; inset: auto; top: anchor(bottom); left: anchor(left);\n        margin: 4px 0 0; padding: 4px; border: 1px solid #8aa; border-radius: 8px; }\n#menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 6px 10px; }\n#menu button:hover, #menu button:focus-visible { background: #dcecf1; }\nsummary { cursor: pointer; font-weight: bold; }\n--- js\nconst ask = document.querySelector('#ask');\nask.addEventListener('close', () => console.log('answer:', ask.returnValue || 'none, it was only closed'));\ndocument.querySelector('#menu').addEventListener('toggle', (e) => console.log('the menu is', e.newState));",
+     "line": 0
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "text": "Press **Remove nas…** and then [[Tab]] several times. The focus stays inside the dialog, and nothing behind it can be clicked. When it closes, the focus is back on the button that opened it. The script on the third tab does none of this. It only reports.",
+       "children": []
+      },
+      {
+       "text": "Close it in three ways: with a button, with [[Esc]], and with a click on the dark area. Compare what the Console says each time. The `value` of the button becomes the dialog’s `returnValue`.",
+       "children": []
+      },
+      {
+       "text": "Open the menu and click somewhere else. Then open it and press [[Esc]].",
+       "children": []
+      },
+      {
+       "text": "Open the second question. The first one closes, because both are called `help`. Remove one `name` and try again.",
+       "children": []
+      },
+      {
+       "text": "In **Elements**, watch the attribute `open` come and go on `dialog` and `details`.",
+       "children": []
+      }
+     ],
+     "line": 0
+    },
+    {
+     "t": "callout",
+     "kind": "gotcha",
+     "title": "open is not the same as showModal()",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "`<dialog open>` in your HTML does show the dialog, but as an ordinary box: the page behind it stays usable, there is no dark backdrop, and [[Esc]] does nothing. Only `command=\"show-modal\"` and `showModal()` make it modal. And a dialog that asks a question is no protection. The server has to check again whether this person may delete that device.",
+       "line": 0
+      }
+     ],
+     "line": 0
+    },
+    {
+     "t": "cmd",
+     "name": "<dialog>",
+     "cat": "web-html",
+     "os": "browser",
+     "sum": "A window inside the page that can block everything behind it until the user has answered.",
+     "syntax": "<dialog id=\"ID\" aria-labelledby=\"TITLE-ID\">...</dialog>     <button commandfor=\"ID\" command=\"show-modal\">",
+     "how": [
+      {
+       "t": "p",
+       "text": "`showModal()` puts the dialog into the **top layer**, above every `z-index`, and makes the rest of the page inert. The browser moves the focus to the first control inside (or the one with `autofocus`), keeps [[Tab]] inside, closes on [[Esc]], and returns the focus afterwards. The area around it is styled with `dialog::backdrop`. `show()` opens it without blocking the page.",
+       "line": 0
+      },
+      {
+       "t": "p",
+       "text": "A `<form method=\"dialog\">` inside sends nothing. It closes the dialog, and the `value` of the button that was pressed ends up in `dialog.returnValue`. The `close` event tells your script. A button outside can open it without any script through `commandfor` and `command`; `closedby=\"any\"` also allows a click next to the dialog to close it (in every browser since December 2026, and simply ignored by older ones).",
+       "line": 0
+      }
+     ],
+     "tags": [
+      "dialog",
+      "modal",
+      "accessibility"
+     ],
+     "see": [
+      "popover",
+      "<form>"
+     ],
+     "flags": [],
+     "examples": [
+      {
+       "kind": "ex",
+       "desc": "Ask before an action, in five lines of script",
+       "code": "const dlg = document.querySelector('#ask');\ndlg.showModal();\ndlg.addEventListener('close', () => {\n  if (dlg.returnValue === 'remove') removeDevice();\n}, { once: true });",
+       "out": "",
+       "anat": null,
+       "line": 0
+      },
+      {
+       "kind": "ex",
+       "desc": "In the Console, is this dialog modal at the moment?",
+       "code": "document.querySelector('#ask').matches(':modal');",
+       "out": "",
+       "anat": null,
+       "line": 0
+      }
+     ],
+     "gotchas": [
+      "A dialog without a name is announced as just “dialog”. Point `aria-labelledby` at its heading."
+     ],
+     "notes": [],
+     "line": 0,
+     "id": "html-dialog"
+    },
+    {
+     "t": "cmd",
+     "name": "popover",
+     "cat": "web-html",
+     "os": "browser",
+     "sum": "An attribute that turns any element into a menu, a tip or a small panel on top of the page.",
+     "syntax": "<button popovertarget=\"ID\">...</button>  <div id=\"ID\" popover>...</div>",
+     "how": [
+      {
+       "t": "p",
+       "text": "An element with `popover` is not displayed until a button with `popovertarget` opens it, or a script calls `showPopover()`. It appears in the top layer, so no `overflow: hidden` and no `z-index` of its surroundings can cut it off. Clicking elsewhere, pressing [[Esc]] or opening another one closes it (“light dismiss”). `popover=\"manual\"` stays until you close it, which is right for a message that reports something. The page behind stays usable, and that is the difference to a modal dialog.",
+       "line": 0
+      },
+      {
+       "t": "p",
+       "text": "By default it sits in the middle of the window. To place it next to its button, use CSS anchor positioning, as in the playground above and in [CSS](#css/newer). A popover is only a box: the buttons and links inside need the right elements, just as anywhere else.",
+       "line": 0
+      }
+     ],
+     "tags": [
+      "popover",
+      "menu",
+      "tooltip"
+     ],
+     "see": [
+      "<dialog>"
+     ],
+     "flags": [],
+     "examples": [
+      {
+       "kind": "ex",
+       "desc": "A tip that opens with the keyboard as well as the mouse",
+       "code": "<button popovertarget=\"tip\" aria-label=\"What is ARP?\">?</button>\n<div id=\"tip\" popover>ARP asks: who has this IP address?</div>",
+       "out": "",
+       "anat": null,
+       "line": 0
+      },
+      {
+       "kind": "ex",
+       "desc": "React when it opens or closes",
+       "code": "menu.addEventListener('toggle', (e) => console.log(e.oldState, '->', e.newState));",
+       "out": "",
+       "anat": null,
+       "line": 0
+      }
+     ],
+     "gotchas": [
+      "`id` and `popovertarget` must match exactly. If they do not, the button does nothing and no error appears."
+     ],
+     "notes": [],
+     "line": 0,
+     "id": "html-popover"
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "id, class and data-* attributes",
      "id": "attributes",
      "line": 836
@@ -83264,6 +83470,38 @@
     },
     {
      "t": "exercise",
+     "id": "html-ex-a-question-before-deleting",
+     "title": "A question before deleting",
+     "type": "js",
+     "lang": "javascript",
+     "task": [
+      {
+       "t": "p",
+       "text": "Write the HTML inside the template literal, without any script: a button with `id=\"remove\"` that opens a **modal** dialog; in the dialog a heading that names it (`aria-labelledby`), and a form that sends nothing to a server and has two buttons with the values `keep` and `remove`. Keyboard users should land on the harmless answer first. The check presses the buttons and looks at what comes back.",
+       "line": 0
+      }
+     ],
+     "hints": [
+      "The button needs `commandfor` (the id of the dialog) and `command=\"show-modal\"`.",
+      "`<form method=\"dialog\">` closes the dialog and hands over the `value` of the pressed button. `autofocus` says where the focus goes."
+     ],
+     "solution": "const html = `\n  <button id=\"remove\" commandfor=\"ask\" command=\"show-modal\">Remove nas…</button>\n  <dialog id=\"ask\" aria-labelledby=\"ask-title\">\n    <h2 id=\"ask-title\">Remove nas?</h2>\n    <form method=\"dialog\">\n      <button value=\"keep\" autofocus>Keep it</button>\n      <button value=\"remove\">Remove</button>\n    </form>\n  </dialog>\n`;\ndocument.querySelector('#app').innerHTML = html;",
+     "why": [
+      {
+       "t": "p",
+       "text": "Not one line of script, and yet the focus is held inside, [[Esc]] works, the background is blocked, and a screen reader announces “Remove nas, dialog”. A script comes in only where something has to happen: it listens for `close` and looks at `returnValue`.",
+       "line": 0
+      }
+     ],
+     "starter": "const html = `\n  <button id=\"remove\">Remove nas…</button>\n  <div class=\"dialog\">Remove nas? <button>No</button> <button>Yes</button></div>\n`;\ndocument.querySelector('#app').innerHTML = html;",
+     "check": "const app = document.querySelector('#app'), dlg = app.querySelector('dialog'), btn = app.querySelector('#remove');\nassert(btn && btn.tagName === 'BUTTON', 'Keep the button with id=\"remove\".');\nassert(dlg, 'Use a <dialog> element.');\nassert(!dlg.open, 'The dialog should be closed at first. Remove the open attribute.');\nconst title = document.getElementById(dlg.getAttribute('aria-labelledby') || '');\nassert(title && /^H[1-6]$/.test(title.tagName) && dlg.contains(title), 'Give the dialog a heading and point aria-labelledby at its id.');\nassert(!app.querySelector('script, [onclick]'), 'No script this time: commandfor and command are enough.');\nconst pick = (v) => dlg.querySelector(`form button[value=\"${v}\"]`);\nassert(pick('keep') && pick('remove'), 'The form needs two buttons with value=\"keep\" and value=\"remove\".');\nassert(dlg.querySelector('form').getAttribute('method')?.toLowerCase() === 'dialog', 'The form needs method=\"dialog\", otherwise it is sent to the server.');\nconst wait = () => new Promise((r) => setTimeout(r, 60));\nbtn.click(); await wait();\nassert(dlg.matches(':modal'), 'Pressing the button does not open a modal dialog. Check commandfor and command=\"show-modal\".');\nassert((dlg.querySelector('[autofocus]') || dlg.querySelector('button, a[href], input')) === pick('keep'), 'The focus should start on the harmless answer. Put autofocus on it.');\npick('remove').click(); await wait();\nassert(!dlg.open && dlg.returnValue === 'remove', `After Remove the dialog should be closed with returnValue \"remove\", not \"${dlg.returnValue}\".`);",
+     "verify": "",
+     "stdin": "",
+     "page": "<div id=\"app\"></div>",
+     "line": 0
+    },
+    {
+     "t": "exercise",
      "id": "html-ex-break-it-on-purpose-the-field-that-never-arrives",
      "title": "Break it on purpose: the field that never arrives",
      "type": "js",
@@ -83525,6 +83763,30 @@
        "answers": [],
        "why": "`dataset` drops the `data-` prefix and converts the remaining hyphenated name to camelCase. `el.getAttribute('data-last-seen')` also works.",
        "line": 1260
+      },
+      {
+       "q": "A `<dialog open>` stands in the HTML. The user can still click links behind it, and [[Esc]] does not close it. Why?",
+       "options": [
+        {
+         "text": "`open` shows the dialog as an ordinary box; only `showModal()` or `command=\"show-modal\"` makes it modal",
+         "ok": true
+        },
+        {
+         "text": "The dialog needs a higher `z-index`",
+         "ok": false
+        },
+        {
+         "text": "Dialogs work only inside a form",
+         "ok": false
+        },
+        {
+         "text": "[[Esc]] closes dialogs only in Safari",
+         "ok": false
+        }
+       ],
+       "answers": [],
+       "why": "A modal dialog lives in the top layer and makes the rest of the page inert. The attribute alone does neither.",
+       "line": 0
       }
      ],
      "line": 1229
@@ -83610,6 +83872,21 @@
      "term": "data attribute",
      "def": "A custom data-* attribute, read and written in JavaScript through element.dataset",
      "line": 1282
+    },
+    {
+     "term": "modal dialog",
+     "def": "A window inside the page that blocks everything behind it until it is closed",
+     "line": 0
+    },
+    {
+     "term": "popover",
+     "def": "A menu or panel on top of the page that closes when you click elsewhere or press Esc",
+     "line": 0
+    },
+    {
+     "term": "top layer",
+     "def": "The layer above the whole page where the browser puts modal dialogs and popovers, whatever their z-index",
+     "line": 0
     }
    ]
   },
@@ -83619,7 +83896,7 @@
    "sub": "Attach styles, target exactly the elements you mean, predict which rule wins, size boxes, and lay out a responsive dashboard with a dark theme",
    "part": "web",
    "num": "",
-   "time": 130,
+   "time": 145,
    "level": "core",
    "goals": [
     "Attach CSS to a page and read any rule as selector, declarations, properties and values",
@@ -83627,6 +83904,7 @@
     "Predict the winning declaration from origin, specificity, order and inheritance, and fix a losing rule without !important",
     "Size boxes with the box model and lay them out with flexbox, grid and positioning",
     "Make a dashboard responsive with media queries and clamp(), and theme it with custom properties",
+    "Use nesting, light-dark(), subgrid, view transitions and anchor positioning, and find out which browsers support a feature",
     "Find out why an element looks the way it does with the Elements pane and getComputedStyle()"
    ],
    "file": "31-css.gm",
@@ -83803,7 +84081,7 @@
     },
     {
      "t": "p",
-     "text": "The playground holds the device inventory table from the HTML chapter. Its CSS uses selectors you will meet properly in the next section; for now, change values and watch.",
+     "text": "The playground holds the device inventory table from [the HTML chapter](#html). Its CSS uses selectors you will meet properly in the next section; for now, change values and watch.",
      "line": 91
     },
     {
@@ -86414,6 +86692,107 @@
     {
      "t": "h",
      "level": 2,
+     "text": "Newer CSS that replaces old tricks",
+     "id": "newer",
+     "line": 0
+    },
+    {
+     "t": "p",
+     "text": "A good part of what you find in older style sheets, and nearly all the scripts that only move things about, exist because CSS could not do it at the time. These features can, and every current browser knows them. The last column says since when. If your page also has to work in browsers that are two or three years old, look there first.",
+     "line": 0
+    },
+    {
+     "t": "table",
+     "head": [
+      "Feature",
+      "What it replaces",
+      "In all browsers since"
+     ],
+     "rows": [
+      [
+       "**Nesting**: `.card { h3 { … } &:hover { … } }`",
+       "writing the parent’s selector again and again, or a preprocessor such as Sass",
+       "December 2023"
+      ],
+      [
+       "`light-dark(#fff, #10181e)`",
+       "a second block of colours for dark mode; needs `color-scheme: light dark`",
+       "May 2024"
+      ],
+      [
+       "`grid-template-rows: subgrid`",
+       "fixed heights, so that the parts of neighbouring cards line up",
+       "September 2023"
+      ],
+      [
+       "`text-wrap: balance`",
+       "`<br>` in headings, so that no single word is left on the last line",
+       "May 2024"
+      ],
+      [
+       "`@starting-style`",
+       "a script that waits for one frame so that a dialog can fade in",
+       "August 2024"
+      ],
+      [
+       "`document.startViewTransition()`",
+       "hand-made cross-fades when something in the page moves or changes",
+       "October 2025 (between two pages: December 2026)"
+      ],
+      [
+       "`animation-timeline: scroll()`",
+       "scripts that listen to every scroll event",
+       "October 2026"
+      ],
+      [
+       "**Anchor positioning**: `anchor-name`, `anchor()`",
+       "a library that computes where a menu or a tip has to appear",
+       "December 2026"
+      ]
+     ],
+     "title": "",
+     "line": 0
+    },
+    {
+     "t": "code",
+     "lang": "webplay",
+     "attrs": {
+      "title": "Cards that line up, follow the theme and glide",
+      "height": "340"
+     },
+     "code": "<p>\n  <button id=\"sort\">Sort</button>\n  <button id=\"theme\">Light or dark</button>\n</p>\n<ul class=\"cards\">\n  <li style=\"view-transition-name: router\">\n    <h3>router</h3>\n    <p>The way out. Everything passes through it.</p>\n    <footer>192.168.1.1</footer>\n  </li>\n  <li style=\"view-transition-name: pi\">\n    <h3>pi, the small one under the stairs</h3>\n    <p>Filters DNS for the whole house and serves a few pages of its own.</p>\n    <footer>192.168.1.50</footer>\n  </li>\n  <li style=\"view-transition-name: nas\">\n    <h3>nas</h3>\n    <p>Backups.</p>\n    <footer>192.168.1.60</footer>\n  </li>\n</ul>\n--- css\n:root {\n  color-scheme: light dark;\n  --line: light-dark(#c9d6dc, #3a4a55);\n}\nbody { color: light-dark(#1d2a31, #e6edf1); background: light-dark(#ffffff, #10181e); }\n\n.cards {\n  display: grid; gap: 12px; padding: 0; list-style: none;\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\n\n  li {\n    display: grid; gap: 4px;\n    grid-row: span 3;                 /* a card is three rows high: title, text, address */\n    grid-template-rows: subgrid;      /* and it uses the rows of the outer grid */\n    padding: 10px; border: 1px solid var(--line); border-radius: 8px;\n    background: light-dark(#f2f6f8, #1b2630);\n\n    &:hover { border-color: #0a7f9c; }\n    h3 { margin: 0; text-wrap: balance; }\n    p { margin: 0; }\n    footer { border-top: 1px solid var(--line); padding-top: 4px; font-family: monospace; }\n  }\n}\n\n::view-transition-group(*) { animation-duration: 450ms; }\n@media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation: none; } }\n--- js\nconst list = document.querySelector('.cards');\nlet up = false;\n\nfunction sortCards() {\n  up = !up;\n  list.append(...[...list.children].sort((a, b) => (up ? 1 : -1) * a.textContent.trim().localeCompare(b.textContent.trim())));\n}\ndocument.querySelector('#sort').addEventListener('click', () => {\n  if (document.startViewTransition) document.startViewTransition(sortCards);\n  else sortCards();                   // an older browser: the same result, without the movement\n});\ndocument.querySelector('#theme').addEventListener('click', () => {\n  const root = document.documentElement;\n  root.style.colorScheme = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark';\n});",
+     "line": 0
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "text": "Look at the three lines above the addresses. They are at the same height although the texts are not equally long. Delete the line with `subgrid`, and each card goes its own way.",
+       "children": []
+      },
+      {
+       "text": "Press **Sort**. The script only changes the order of the list. The browser takes a picture before and after, and moves each card, because each has its own `view-transition-name`. Remove one name: that card fades instead of travelling.",
+       "children": []
+      },
+      {
+       "text": "Press **Light or dark**. No rule is repeated for the dark theme. Every colour stands next to its counterpart.",
+       "children": []
+      },
+      {
+       "text": "Find the `&` in the CSS. It stands for “this selector”, so `&:hover` means `.cards li:hover`. Without it, `:hover` would mean something inside the card.",
+       "children": []
+      }
+     ],
+     "line": 0
+    },
+    {
+     "t": "p",
+     "text": "How do you find out what you may use? Browser makers and the W3C publish a common answer called **Baseline**: *newly available* means that every current browser has a feature, *widely available* that this has been so for thirty months. MDN shows it at the top of each page. For everything else there is `@supports (grid-template-rows: subgrid) { … }`: the rules inside apply only where the browser understands the condition. The browser drops what it does not know, as you saw at the beginning of the chapter, so a new line that only makes a page nicer does no harm in an old browser.",
+     "line": 0
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "Why does it look like that? CSS in DevTools",
      "id": "debug-css",
      "line": 1468
@@ -86819,6 +87198,38 @@
     },
     {
      "t": "exercise",
+     "id": "css-ex-line-up-the-cards",
+     "title": "Line up the cards",
+     "type": "js",
+     "lang": "javascript",
+     "task": [
+      {
+       "t": "p",
+       "text": "Three cards have texts of different length, so their addresses hang at different heights. Write CSS into `#mine` so that the headings, the texts and the addresses each form one line across all three cards. Use **subgrid**, no fixed heights, and write the rules for the parts of a card **nested** inside the rule for `.cards`.",
+       "line": 0
+      }
+     ],
+     "hints": [
+      "The outer grid needs three columns. A card must cover three of its rows: `grid-row: span 3`.",
+      "The card is itself a grid (`display: grid`), and `grid-template-rows: subgrid` makes it use the rows of the outer one."
+     ],
+     "solution": "document.querySelector('#mine').textContent = `\n.cards {\n  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0; list-style: none;\n  li {\n    display: grid;\n    grid-row: span 3;\n    grid-template-rows: subgrid;\n    gap: 4px;\n  }\n}\n`;",
+     "why": [
+      {
+       "t": "p",
+       "text": "A subgrid does not make rows of its own. The three parts of each card take part in the row sizes of the outer grid, so the longest title decides for all titles and the longest text for all texts. Before 2023 this needed fixed heights or a script that measured.",
+       "line": 0
+      }
+     ],
+     "starter": "document.querySelector('#mine').textContent = `\n.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0; list-style: none; }\n/* nest the rules for the cards in here */\n`;",
+     "check": "const css = document.querySelector('#mine').textContent;\nassert(!/(^|[^-])height\\s*:/.test(css), 'No fixed heights. The rows should come from the content.');\nconst cards = [...document.querySelectorAll('.cards > li')];\nassert(cards.every((c) => getComputedStyle(c).gridTemplateRows.startsWith('subgrid')), 'Every card needs display: grid and grid-template-rows: subgrid.');\nconst rule = [...document.querySelector('#mine').sheet.cssRules].find((r) => r.selectorText === '.cards');\nassert(rule && rule.cssRules.length > 0, 'Write the rules for the cards nested inside .cards { … }.');\nfor (const part of ['h3', 'p', 'footer']) {\n  const tops = cards.map((c) => Math.round(c.querySelector(part).getBoundingClientRect().top));\n  assert(new Set(tops).size === 1, `The ${part} elements start at different heights: ${tops.join(', ')}. Does each card span three rows?`);\n}",
+     "verify": "",
+     "stdin": "",
+     "page": "<style id=\"mine\"></style>\n<ul class=\"cards\">\n  <li><h3>router</h3><p>The way out. Everything passes through it, and when it hangs, the whole house complains.</p><footer>192.168.1.1</footer></li>\n  <li><h3>pi, the small one under the stairs</h3><p>DNS filter.</p><footer>192.168.1.50</footer></li>\n  <li><h3>nas</h3><p>Backups of every computer, once a day.</p><footer>192.168.1.60</footer></li>\n</ul>",
+     "line": 0
+    },
+    {
+     "t": "exercise",
      "id": "css-ex-serve-an-external-stylesheet-and-watch-the-cache",
      "title": "Serve an external stylesheet and watch the cache",
      "type": "terminal",
@@ -87077,6 +87488,21 @@
      "term": "custom property",
      "def": "A --name property that inherits and is substituted into other declarations with var()",
      "line": 1848
+    },
+    {
+     "term": "subgrid",
+     "def": "A grid that uses the rows or columns of the grid around it, so that the parts of neighbouring items line up",
+     "line": 0
+    },
+    {
+     "term": "view transition",
+     "def": "A change of the page that the browser animates by itself, from a picture of the old state to the new one",
+     "line": 0
+    },
+    {
+     "term": "Baseline",
+     "def": "The common list of web features that work in all current browsers: newly available, and after thirty months widely available",
+     "line": 0
     }
    ]
   },
@@ -88175,7 +88601,7 @@
     },
     {
      "t": "p",
-     "text": "`&&`, `||` and `!` short-circuit and, like Python's `and` and `or`, return one of their operands rather than a boolean. `a || b` returns `a` if it is truthy, otherwise `b`, which made it the traditional way to supply defaults. The trap is that `0`, `''` and `false` are legitimate values that `||` throws away.",
+     "text": "`&&` and `||` stop as soon as the answer is known and, like Python's `and` and `or`, return one of their operands rather than a boolean. (`!` always returns a boolean, so `!!x` turns any value into one.) `a || b` returns `a` if it is truthy, otherwise `b`, which made it the traditional way to supply defaults. The trap is that `0`, `''` and `false` are legitimate values that `||` throws away.",
      "line": 617
     },
     {
@@ -91105,15 +91531,27 @@
     {
      "t": "callout",
      "kind": "note",
-     "title": "Temporal is arriving",
+     "title": "Temporal, the successor of Date",
+     "line": 2225,
      "blocks": [
       {
        "t": "p",
-       "text": "`Date` has well-known design flaws, and its replacement, the `Temporal` API (separate types for instants, wall-clock times and time zones, months counted from 1), is shipping: Firefox 139 (2025), Chrome and Edge 144 (2026) and Node.js 26 have it, while Safari has it only in Safari Technology Preview as of Safari 27.2 (November 2026). Until it reaches a stable Safari, `Date` plus `Intl` is what runs everywhere; MDN's compatibility table shows the current state.",
-       "line": 1
+       "text": "`Date` counts months from zero, changes under your hands and knows only two time zones: UTC and the one of the computer. Its successor `Temporal` has separate types for a day, a clock time, an instant and a time in a named zone, and none of them can be changed. Firefox has had it since 2025, Chrome, Edge and Node.js 26 since 2026, and with Safari 27.3 in December 2026 it reached the last large browser.",
+       "line": 0
+      },
+      {
+       "t": "code",
+       "lang": "js",
+       "attrs": {},
+       "code": "const day = Temporal.PlainDate.from('2026-10-05');\nday.month;                                    // 10, October\nday.add({ days: 90 }).toString();             // '2027-01-03'\nday.until('2027-01-01').days;                 // 88\n\nconst call = Temporal.ZonedDateTime.from('2026-10-05T09:12[Europe/Berlin]');\ncall.withTimeZone('America/New_York').toString();\n// '2026-10-05T03:12:00-04:00[America/New_York]'",
+       "line": 0
+      },
+      {
+       "t": "p",
+       "text": "For new code it is the better choice, as soon as you no longer have to support older browsers. Until then `Date` with `Intl` runs everywhere, and `date.toTemporalInstant()` leads from the old world to the new one.",
+       "line": 0
       }
-     ],
-     "line": 2225
+     ]
     },
     {
      "t": "cmd",
@@ -92667,8 +93105,13 @@
     },
     {
      "t": "p",
-     "text": "The Set methods `union`, `intersection`, `difference`, `symmetricDifference` and `isSubsetOf` are recent (Node 22, Chrome 122, Safari 17, Firefox 127); the last line before the fetch shows the portable form with `filter` and `has`. `Map.groupBy` and `Object.groupBy` group an iterable by the key a callback returns. **WeakMap** and **WeakSet** hold their keys weakly, so an entry disappears when nothing else references the key object; libraries use them to attach data to DOM nodes without leaking memory.",
+     "text": "The Set methods `union`, `intersection`, `difference`, `symmetricDifference` and `isSubsetOf` have been in every browser since June 2024 and in Node since version 22; the last line before the fetch shows the older form with `filter` and `has`. `Map.groupBy` and `Object.groupBy` group an iterable by the key a callback returns. **WeakMap** and **WeakSet** hold their keys weakly, so an entry disappears when nothing else references the key object; libraries use them to attach data to DOM nodes without leaking memory.",
      "line": 602
+    },
+    {
+     "t": "p",
+     "text": "Two newer methods do for a Map what `defaultdict` does in Python: `getOrInsert(key, value)` and `getOrInsertComputed(key, fn)` return the value of a key and store one first if there is none. `groups.getOrInsertComputed(dev.type, () => []).push(dev.name)` collects names by type in one line. Every browser has had them since February 2026, Node since version 26.",
+     "line": 0
     },
     {
      "t": "cmd",
@@ -93008,6 +93451,31 @@
      "line": 875
     },
     {
+     "t": "h",
+     "level": 3,
+     "text": "using: cleanup that nobody can forget",
+     "id": "using",
+     "line": 0
+    },
+    {
+     "t": "p",
+     "text": "Python closes a file at the end of a `with` block, even after an error. JavaScript has the same under the name **`using`**. It declares a constant whose value is cleaned up when the block ends, no matter how it ends. All the value needs is a method called `[Symbol.dispose]`:",
+     "line": 0
+    },
+    {
+     "t": "code",
+     "lang": "jsrun",
+     "attrs": {},
+     "code": "class Lock {\n  constructor(name) { this.name = name; console.log('lock', name); }\n  [Symbol.dispose]() { console.log('unlock', this.name); }\n}\n\nfunction update() {\n  using config = new Lock('config');\n  using router = new Lock('router');\n  console.log('working');\n  throw new Error('cable pulled');\n}\n\ntry { update(); } catch (err) { console.log('caught:', err.message); }",
+     "line": 0,
+     "out": "lock config\nlock router\nworking\nunlock router\nunlock config\ncaught: cable pulled"
+    },
+    {
+     "t": "p",
+     "text": "The locks are released in reverse order, and before the error leaves the function. `await using` does the same for things that need time to close, such as a file or a database connection; there the method is called `[Symbol.asyncDispose]`. Node has `using` since version 24, and since December 2026 every current browser has it. An older one reports a `SyntaxError` for the whole script, which is why build tools translate it into `try` and `finally`.",
+     "line": 0
+    },
+    {
      "t": "cmd",
      "name": "try...catch...finally",
      "cat": "web-js",
@@ -93267,6 +93735,11 @@
      "attrs": {},
      "code": "document.querySelector('#report').addEventListener('click', async () => {\n  const { default: buildReport } = await import('./report.js');   // fetched on first click\n  buildReport(document.querySelector('#out'));\n});",
      "line": 1044
+    },
+    {
+     "t": "p",
+     "text": "Data can be imported as well: `import config from './config.json' with { type: 'json' };` reads a JSON file like a module. The part after `with` is compulsory. It states what you expect, so a server that suddenly delivers a script under this name cannot make you run it. Browsers have had this since April 2025, and Node 22 and later have it too.",
+     "line": 0
     },
     {
      "t": "h",
@@ -94676,7 +95149,7 @@
      "how": [
       {
        "t": "p",
-       "text": "Literals are compiled when the script loads and are best for fixed patterns. The constructor builds patterns at run time, for example from user input, but the string needs doubled backslashes and any user text must be escaped first (`RegExp.escape(text)` in the newest runtimes, or `text.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')`). A regex with `g` or `y` is stateful through `lastIndex`.",
+       "text": "Literals are compiled when the script loads and are best for fixed patterns. The constructor builds patterns at run time, for example from user input, but the string needs doubled backslashes and any user text must be escaped first (`RegExp.escape(text)`, in every browser since May 2025 and in Node since version 24; in older code you will see `text.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')`). A regex with `g` or `y` is stateful through `lastIndex`.",
        "line": 1
       }
      ],
@@ -96866,7 +97339,7 @@
     },
     {
      "t": "p",
-     "text": "The drawer in this book's playgrounds shows the tree, highlights the element under your mouse in the page, and shows the selected element's box model and key computed values. It cannot edit in place; use the Console with `$0` for that, as in the CSS chapter.",
+     "text": "The drawer in this book's playgrounds shows the tree, highlights the element under your mouse in the page, and shows the selected element's box model and key computed values. It cannot edit in place; use the Console with `$0` for that, as in [the CSS chapter](#css).",
      "line": 556
     },
     {
@@ -96997,7 +97470,7 @@
      "t": "ul",
      "items": [
       {
-       "text": "**Copy as cURL** (right-click the request > Copy > Copy as cURL) gives you a `curl` command with the same method, URL, headers, cookies and body, ready to paste into Terminal, edit and repeat. It is the bridge to everything in the HTTP chapter.",
+       "text": "**Copy as cURL** (right-click the request > Copy > Copy as cURL) gives you a `curl` command with the same method, URL, headers, cookies and body, ready to paste into Terminal, edit and repeat. It is the bridge to everything in [the HTTP chapter](#http).",
        "children": []
       },
       {
@@ -97689,6 +98162,29 @@
      "t": "p",
      "text": "**Lighthouse** (Chrome) audits a page and scores four categories from 0 to 100: Performance, Accessibility, Best Practices and SEO. Run it in a Guest or Incognito window so extensions do not skew the result, and run it more than once, because performance scores vary between runs. The performance part reports the **Core Web Vitals**, the metrics Google uses for real-user experience: **LCP** (Largest Contentful Paint, good at 2.5 s or less), **INP** (Interaction to Next Paint, good at 200 ms or less; it replaced FID in 2024) and **CLS** (Cumulative Layout Shift, good at 0.1 or less). Treat the score as a to-do list sorted by impact, not as a grade; the accessibility audit alone catches missing labels, low contrast and missing `alt` text that you would otherwise ship. Safari's **Audit** tab runs a similar set of accessibility checks.",
      "line": 898
+    },
+    {
+     "t": "p",
+     "text": "Since Chrome 150 the report has a fifth, experimental category called **Agentic Browsing**: can a program that acts for a person use this page? It shows how many checks passed, not a score. Most of the list is old advice. Such programs read the accessibility tree, just like a screen reader, so buttons need names and nothing should jump about while the page loads.",
+     "line": 0
+    },
+    {
+     "t": "callout",
+     "kind": "note",
+     "title": "Asking an AI inside DevTools",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Right-click an element, a request or a file in Chrome and you will find **Debug with AI**. The panel behind it runs small scripts in the page and sends what it finds to Google’s model. It needs a signed-in Google account and an age of 18, and you control it under **Settings > AI innovations**. With an ordinary account, people at Google may read what was sent, and it is kept for up to 18 months. So leave it off on any page that shows other people’s data, or a client’s.",
+       "line": 0
+      },
+      {
+       "t": "p",
+       "text": "Treat an answer as a suspicion you still have to check. Google’s own help page lists invented CSS properties and class names among the known problems. Coding agents reach the same tools through a server called `chrome-devtools-mcp` ([what such a server is](#ai-mcp)).",
+       "line": 0
+      }
+     ],
+     "line": 0
     },
     {
      "t": "h",
@@ -99056,11 +99552,11 @@
          "children": []
         },
         {
-         "text": "When you must render user-supplied HTML (a comment with formatting), sanitize it: the long-standing library is DOMPurify; the built-in `element.setHTML()` from the HTML Sanitizer API shipped in Firefox 148 and Chrome and Edge 146 in 2026, but Safari 27.2 (November 2026) does not have it yet, so keep DOMPurify for pages that must work in Safari.",
+         "text": "When you must render user-supplied HTML (a comment with formatting), sanitize it: the long-standing library is DOMPurify; the built-in `element.setHTML()` from the HTML Sanitizer API shipped in Firefox 148 and Chrome and Edge 146 in 2026, but Safari 27.3 (December 2026) does not have it yet, so keep DOMPurify for pages that must work in Safari.",
          "children": []
         },
         {
-         "text": "Defence in depth on the server: a `Content-Security-Policy` header such as `script-src 'self'` blocks inline handlers like `onerror` even when an injection slips through, and `HttpOnly` cookies cannot be read by script at all.",
+         "text": "Defence in depth on the server: a `Content-Security-Policy` header such as `script-src 'self'` blocks inline handlers like `onerror` even when an injection slips through. The same header can demand **Trusted Types** (`require-trusted-types-for 'script'`, in every browser since February 2026): then the browser refuses plain strings in all of these sinks, and a forgotten `innerHTML` ends in an error instead of an attack ([Web Security](#sec-web/csp) shows how). And `HttpOnly` cookies cannot be read by script at all.",
          "children": []
         }
        ],
@@ -99526,7 +100022,7 @@
     },
     {
      "t": "p",
-     "text": "New content is built from nodes. `document.createElement('li')` makes a detached element; you fill it with `textContent` and attributes, then attach it somewhere. Since 2016 or so every engine supports the convenient insertion methods below, which accept any number of nodes **and strings** (strings become text nodes, never HTML).",
+     "text": "New content is built from nodes. `document.createElement('li')` makes a detached element; you fill it with `textContent` and attributes, then attach it somewhere. The insertion methods below work in every browser and accept any number of nodes **and strings** (strings become text nodes, never HTML).",
      "line": 616
     },
     {
@@ -101008,7 +101504,7 @@
     },
     {
      "t": "p",
-     "text": "What it is good for: UI preferences such as a theme, a saved filter, a collapsed panel, an unsent draft. What it is not for: anything secret. Every script on the origin can read it, so one XSS bug leaks every token stored there; an `HttpOnly` cookie set by the server is out of script's reach. Quotas are roughly 5 MB per origin in current browsers (hedged: browsers differ), `setItem` throws `QuotaExceededError` when full, and private-browsing modes or blocked site data can make it throw or start empty, so wrap access in `try`/`catch` and keep the page working without it. A `storage` event fires in the *other* tabs of the origin when one tab changes a value.",
+     "text": "What it is good for: UI preferences such as a theme, a saved filter, a collapsed panel, an unsent draft. What it is not for: anything secret. Every script on the origin can read it, so one XSS bug leaks every token stored there; an `HttpOnly` cookie set by the server is out of script's reach. Browsers allow roughly 5 MB per origin, `setItem` throws `QuotaExceededError` when full, and private-browsing modes or blocked site data can make it throw or start empty, so wrap access in `try`/`catch` and keep the page working without it. A `storage` event fires in the *other* tabs of the origin when one tab changes a value.",
      "line": 1473
     },
     {
@@ -108183,6 +108679,206 @@
     {
      "t": "h",
      "level": 2,
+     "id": "node-modern-runtime",
+     "text": "TypeScript, databases and event streams",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Three things that used to need a package are part of Node today. The first is TypeScript. Since version 22.18, `node counts.mts` simply runs: Node deletes the type annotations and starts what is left. It does not check them, which remains the job of `tsc --noEmit`. For the few parts of TypeScript that cannot just be deleted, such as `enum`, use the package `tsx`. [TypeScript](#typescript) explains the difference.",
+     "line": 2
+    },
+    {
+     "t": "p",
+     "text": "The second is a database. Node brings its own SQLite in the module `node:sqlite` (since Node 22; declared a release candidate in 2026, so small changes are still possible). For a server database such as PostgreSQL you still install a driver. [SQL](#sql) compares SQLite and PostgreSQL and starts with prepared statements.",
+     "line": 3
+    },
+    {
+     "t": "p",
+     "text": "The third is an answer that arrives in pieces. For **server-sent events** the response has the type `text/event-stream` and stays open. Each event is a line that starts with `data:`, followed by a blank line. The server has to notice when the reader goes away, and stop. [AI APIs](#ai-apis) takes such a stream apart on the other side.",
+     "line": 4
+    },
+    {
+     "t": "code",
+     "lang": "file",
+     "code": "import { createServer } from \"node:http\";\n\ncreateServer((request, response) => {\n  if (request.url !== \"/events\") {\n    response.writeHead(404).end();\n    return;\n  }\n  response.writeHead(200, { \"Content-Type\": \"text/event-stream\", \"Cache-Control\": \"no-cache\" });\n  let sequence = 0;\n  const timer = setInterval(() => {\n    response.write(\"data: \" + JSON.stringify({ sequence: ++sequence }) + \"\\n\\n\");\n    if (sequence === 3) response.end();\n  }, 500);\n  response.on(\"close\", () => clearInterval(timer));\n}).listen(3000, \"127.0.0.1\");\n",
+     "attrs": {
+      "name": "events.mjs",
+      "literal": true
+     },
+     "line": 5
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "id": "node-event-wire",
+     "text": "Watch the response arrive in pieces",
+     "line": 6
+    },
+    {
+     "t": "p",
+     "text": "Save the file as `events.mjs` and run `node events.mjs` in one terminal. In another, run the command below. `-N` makes curl print each piece at once instead of collecting them. Look for three numbers about half a second apart, followed by a return to the prompt.",
+     "line": 7
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "code": "curl -i -N http://127.0.0.1:3000/events",
+     "attrs": {},
+     "line": 8
+    },
+    {
+     "t": "code",
+     "lang": "ascii",
+     "code": "one GET          → headers\n                   0.5 s    data: {\"sequence\":1}\n                   1.0 s    data: {\"sequence\":2}\n                   1.5 s    data: {\"sequence\":3}\nresponse ends    ← timer cleared",
+     "attrs": {},
+     "line": 9
+    },
+    {
+     "t": "p",
+     "text": "Repeat the request and interrupt curl after the first event. The close listener clears that response’s timer. Each request gets its own sequence counter, so a second visitor starts at one. Stop the server with [[Ctrl+C]]. The [byte inspector](#ai-apis/streams) shows why a client must wait for a blank line before dispatching an event.",
+     "line": 10
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "id": "node-sqlite-fixture",
+     "text": "Read a typed row from a local database",
+     "line": 11
+    },
+    {
+     "t": "p",
+     "text": "This example needs Node 24 or later. Save it as `counts.mts`. The extension `.mts` means TypeScript with ES module syntax. The database exists only in memory and disappears with the process. What will change when you look up `West` instead?",
+     "line": 12
+    },
+    {
+     "t": "code",
+     "lang": "file",
+     "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst site: string = \"East\";\nconst db = new DatabaseSync(\":memory:\");\ntry {\n  db.exec(\"CREATE TABLE counts (site TEXT PRIMARY KEY, n INTEGER)\");\n  db.prepare(\"INSERT INTO counts VALUES (?, ?)\").run(\"East\", 0);\n  const row = db.prepare(\"SELECT n FROM counts WHERE site = ?\").get(site);\n  console.log(row?.n ?? \"no reading\");\n} finally {\n  db.close();\n}",
+     "attrs": {
+      "name": "counts.mts",
+      "literal": true
+     },
+     "line": 13
+    },
+    {
+     "t": "p",
+     "text": "Run `node counts.mts`. `East` prints 0 and `West` prints “no reading”. The placeholder `?` keeps the value apart from the statement, and `??` keeps the measured zero, which `||` would have thrown away. `DatabaseSync` does its work on the calling thread, so a long query inside a request handler can delay the timer in the previous example. Compare the [SQLite API](https://nodejs.org/api/sqlite.html) with the [type stripping guide](https://nodejs.org/api/typescript.html).",
+     "line": 14
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "id": "node-timer-delay",
+     "text": "Why the half-second timer can arrive late",
+     "line": 15
+    },
+    {
+     "t": "p",
+     "text": "In the event server above, the timer asks for another update every half second. Imagine the first update appears on time, the second arrives two seconds late and every visitor sees the same pause. Where would you start looking? A network delay might affect one visitor. A delay shared by every connection suggests looking for something the connections share.",
+     "line": 16
+    },
+    {
+     "t": "p",
+     "text": "The server has one thread executing ordinary JavaScript callbacks in this example. While a callback is running, another timer callback on that thread has to wait. Work such as waiting for a network response can proceed while JavaScript handles something else. A large calculation performed directly inside the handler occupies the thread until it gives control back.",
+     "line": 17
+    },
+    {
+     "t": "code",
+     "lang": "js",
+     "code": "console.log(\"start\");\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"end\");",
+     "attrs": {},
+     "line": 18
+    },
+    {
+     "t": "p",
+     "text": "Save these four lines as `order.mjs` and run `node order.mjs`. Start and end print first because the current piece of JavaScript runs to completion. The reaction to the resolved promise runs as a microtask before the timer callback gets its turn. A delay of zero requests an early opportunity to run. It cannot interrupt the line of code already executing.",
+     "line": 19
+    },
+    {
+     "t": "p",
+     "text": "Now imagine placing the synchronous SQLite query from the previous example inside that handler. A lookup of one indexed value may finish quickly. A report scanning a large database could keep the thread busy while many timers become due. Declaring the enclosing function `async` changes how its result is delivered. The synchronous work still occupies the same thread.",
+     "line": 20
+    },
+    {
+     "t": "p",
+     "text": "Measure the time spent inside the callback separately from the elapsed time a visitor sees. If long CPU calculations dominate, consider moving that work to a worker thread. If a slow query dominates, examine its plan and the choice of database interface. Both problems appear as a late clock tick, but they call for different remedies.",
+     "line": 21
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "id": "node-slow-reader",
+     "text": "What happens when the reader falls behind?",
+     "line": 22
+    },
+    {
+     "t": "p",
+     "text": "Replace the three short events with a long export of station readings. The server can produce ten thousand rows a second. A visitor’s connection carries one thousand. After five seconds, how many rows have been produced but have yet to reach the visitor? Under these simplified constant rates the difference grows by nine thousand rows each second, reaching forty-five thousand.",
+     "line": 23
+    },
+    {
+     "t": "p",
+     "text": "A buffer smooths out short bursts. It cannot fix a permanent mismatch in rates. If every connection has its own growing queue, memory consumption can rise with the length of the session as well as the number of visitors. What helps is a signal from the writable side that asks the producer to slow down: the back-pressure from [the section on streams](#node/streams), this time across a network.",
+     "line": 24
+    },
+    {
+     "t": "p",
+     "text": "A Node writable stream’s `write` method returns a boolean. For an open, healthy stream, false tells the producer that the chunk was accepted into the stream’s buffering machinery and that further writes should wait for `drain`. Sending the same chunk again would duplicate part of the export. A true result also has a limited meaning. It says the producer may continue, without proving the far end has processed the data.",
+     "line": 25
+    },
+    {
+     "t": "code",
+     "lang": "js",
+     "code": "import { pipeline } from \"node:stream/promises\";\nimport { createReadStream } from \"node:fs\";\n\nawait pipeline(createReadStream(\"readings.csv\"), process.stdout);",
+     "attrs": {},
+     "line": 26
+    },
+    {
+     "t": "p",
+     "text": "Save this as `copy.mjs` beside a small CSV file. Run `node copy.mjs` to see the contents. The pipeline coordinates reading and writing and propagates errors through the returned promise. A file reader can pause until the destination catches up. A temperature sensor that samples the physical world every second cannot pause the passage of time.",
+     "line": 27
+    },
+    {
+     "t": "p",
+     "text": "For that live sensor choose a policy. A current temperature display may replace an older pending value with a newer one. A historical archive might need durable storage for every sample. The right response to a slow reader depends on which observations the application promises to preserve.",
+     "line": 28
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "id": "node-request-lifetime",
+     "text": "Following one connection all the way to cleanup",
+     "line": 29
+    },
+    {
+     "t": "p",
+     "text": "Run the event server and open two clients a second apart. The second starts counting from one while the first is already partway through its sequence. Both requests ran the same function body. Each invocation created a fresh counter and a fresh timer. The scheduled callback retains access to the variables belonging to its own invocation.",
+     "line": 30
+    },
+    {
+     "t": "p",
+     "text": "Move the counter declaration outside the request handler in a paper copy of the program. Now both callbacks increment the same variable. One visitor might see one and three while the other sees two. A test with a single visitor would pass in both versions. Running two overlapping requests reveals which data belongs to the process and which belongs to the request.",
+     "line": 31
+    },
+    {
+     "t": "p",
+     "text": "There is a second ownership question. Who ends the timer when somebody closes the tab early? The timer is registered with the runtime. It can keep running even though nobody wants its output. As long as its callback still refers to the response, the old object can remain reachable. Over a busy afternoon a small amount of abandoned work per visitor can become significant.",
+     "line": 32
+    },
+    {
+     "t": "p",
+     "text": "The example clears the interval when the response closes and also stops after its final number. Cleanup may be reached by more than one route. Clearing an already cleared interval is harmless. For more elaborate cleanup, such as returning a borrowed connection to a pool, make sure repeated notifications cannot return the same resource twice.",
+     "line": 33
+    },
+    {
+     "t": "p",
+     "text": "Sketch three timelines for a normal finish, a visitor disconnect and a failure while producing the next event. At the end of each one, circle any timer, open file or pending operation that still has an owner. Decide where its release belongs. This habit is useful whenever a short piece of request code launches work that can outlive the request itself.",
+     "line": 34
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "Common mistakes",
      "id": "mistakes",
      "line": 2272
@@ -108623,206 +109319,6 @@
       }
      ],
      "line": 2617
-    },
-    {
-     "t": "h",
-     "level": 2,
-     "id": "node-modern-runtime",
-     "text": "TypeScript, databases and event streams",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Node 22.18 and later enable type stripping by default for erasable TypeScript. Use tsx for a transpiling runner and tsc --noEmit to check types. See [TypeScript](#typescript) and [React](#react) for shared data contracts.",
-     "line": 2
-    },
-    {
-     "t": "p",
-     "text": "The built-in node:sqlite module was introduced in Node 22 and remains version-dependent. For a deployed service, choose a driver that fits the database and verify transactions and parameter binding. [SQL](#sql) compares SQLite and PostgreSQL and starts with prepared statements.",
-     "line": 3
-    },
-    {
-     "t": "p",
-     "text": "With node:http, set Content-Type to text/event-stream for server-sent events. Send each event as fields followed by a blank line. End the response and clean up the producer when the client disconnects. [AI APIs](#ai-apis) uses the same SSE framing to assemble a stream.",
-     "line": 4
-    },
-    {
-     "t": "code",
-     "lang": "file",
-     "code": "import { createServer } from \"node:http\";\n\ncreateServer((request, response) => {\n  if (request.url !== \"/events\") {\n    response.writeHead(404).end();\n    return;\n  }\n  response.writeHead(200, { \"Content-Type\": \"text/event-stream\", \"Cache-Control\": \"no-cache\" });\n  let sequence = 0;\n  const timer = setInterval(() => {\n    response.write(\"data: \" + JSON.stringify({ sequence: ++sequence }) + \"\\n\\n\");\n    if (sequence === 3) response.end();\n  }, 500);\n  response.on(\"close\", () => clearInterval(timer));\n}).listen(3000, \"127.0.0.1\");\n",
-     "attrs": {
-      "name": "events.mjs",
-      "literal": true
-     },
-     "line": 5
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "id": "node-event-wire",
-     "text": "Watch the response arrive in pieces",
-     "line": 6
-    },
-    {
-     "t": "p",
-     "text": "Save events.mjs and run `node events.mjs` in one terminal. In another, run the command below. The -N option asks curl to print each piece without buffering the output. Look for three numbers about half a second apart, followed by a return to the prompt.",
-     "line": 7
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "code": "curl -i -N http://127.0.0.1:3000/events",
-     "attrs": {},
-     "line": 8
-    },
-    {
-     "t": "code",
-     "lang": "ascii",
-     "code": "one GET          → headers\n                   0.5 s    data: {\"sequence\":1}\n                   1.0 s    data: {\"sequence\":2}\n                   1.5 s    data: {\"sequence\":3}\nresponse ends    ← timer cleared",
-     "attrs": {},
-     "line": 9
-    },
-    {
-     "t": "p",
-     "text": "Repeat the request and interrupt curl after the first event. The close listener clears that response’s timer. Each request gets its own sequence counter, so a second visitor starts at one. Stop the server with [[Ctrl+C]]. The [byte inspector](#ai-apis/streams) shows why a client must wait for a blank line before dispatching an event.",
-     "line": 10
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "id": "node-sqlite-fixture",
-     "text": "Read a typed row from a local database",
-     "line": 11
-    },
-    {
-     "t": "p",
-     "text": "Use Node 24 for this example. Save it as counts.mts. The .mts extension selects TypeScript with ES module syntax. The in-memory database lasts for this process. Predict what changes when you edit the lookup key to West.",
-     "line": 12
-    },
-    {
-     "t": "code",
-     "lang": "file",
-     "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst site: string = \"East\";\nconst db = new DatabaseSync(\":memory:\");\ntry {\n  db.exec(\"CREATE TABLE counts (site TEXT PRIMARY KEY, n INTEGER)\");\n  db.prepare(\"INSERT INTO counts VALUES (?, ?)\").run(\"East\", 0);\n  const row = db.prepare(\"SELECT n FROM counts WHERE site = ?\").get(site);\n  console.log(row?.n ?? \"no reading\");\n} finally {\n  db.close();\n}",
-     "attrs": {
-      "name": "counts.mts",
-      "literal": true
-     },
-     "line": 13
-    },
-    {
-     "t": "p",
-     "text": "Run `node counts.mts`. East prints 0 and West prints “no reading”. The placeholder binds a value separately from the statement. The nullish fallback preserves the measured zero. DatabaseSync performs its work on the calling thread, so a long query inside a request handler can delay the timer in the previous example. Compare the [SQLite API](https://nodejs.org/api/sqlite.html) with the [type stripping guide](https://nodejs.org/api/typescript.html).",
-     "line": 14
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "id": "node-timer-delay",
-     "text": "Why the half-second timer can arrive late",
-     "line": 15
-    },
-    {
-     "t": "p",
-     "text": "In the event server above, the timer asks for another update every half second. Imagine the first update appears on time, the second arrives two seconds late and every visitor sees the same pause. Where would you start looking? A network delay might affect one visitor. A delay shared by every connection suggests looking for something the connections share.",
-     "line": 16
-    },
-    {
-     "t": "p",
-     "text": "The server has one thread executing ordinary JavaScript callbacks in this example. While a callback is running, another timer callback on that thread has to wait. Work such as waiting for a network response can proceed while JavaScript handles something else. A large calculation performed directly inside the handler occupies the thread until it gives control back.",
-     "line": 17
-    },
-    {
-     "t": "code",
-     "lang": "js",
-     "code": "console.log(\"start\");\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"end\");",
-     "attrs": {},
-     "line": 18
-    },
-    {
-     "t": "p",
-     "text": "Save these four lines as `order.mjs` and run `node order.mjs`. Start and end print first because the current piece of JavaScript runs to completion. The reaction to the resolved promise runs as a microtask before the timer callback gets its turn. A delay of zero requests an early opportunity to run. It cannot interrupt the line of code already executing.",
-     "line": 19
-    },
-    {
-     "t": "p",
-     "text": "Now imagine placing the synchronous SQLite query from the previous example inside that handler. A lookup of one indexed value may finish quickly. A report scanning a large database could keep the thread busy while many timers become due. Declaring the enclosing function `async` changes how its result is delivered. The synchronous work still occupies the same thread.",
-     "line": 20
-    },
-    {
-     "t": "p",
-     "text": "Measure the time spent inside the callback separately from the elapsed time a visitor sees. If long CPU calculations dominate, consider moving that work to a worker thread. If a slow query dominates, examine its plan and the choice of database interface. Both problems appear as a late clock tick, but they call for different remedies.",
-     "line": 21
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "id": "node-slow-reader",
-     "text": "What happens when the reader falls behind?",
-     "line": 22
-    },
-    {
-     "t": "p",
-     "text": "Replace the three short events with a long export of station readings. The server can produce ten thousand rows a second. A visitor’s connection carries one thousand. After five seconds, how many rows have been produced but have yet to reach the visitor? Under these simplified constant rates the difference grows by nine thousand rows each second, reaching forty-five thousand.",
-     "line": 23
-    },
-    {
-     "t": "p",
-     "text": "A buffer smooths out short bursts. It cannot fix a permanent mismatch in rates. If every connection has its own growing queue, memory consumption can rise with the length of the session as well as the number of visitors. The useful signal is a message from the writable side asking the producer to slow down. This feedback is called **backpressure**.",
-     "line": 24
-    },
-    {
-     "t": "p",
-     "text": "A Node writable stream’s `write` method returns a boolean. For an open, healthy stream, false tells the producer that the chunk was accepted into the stream’s buffering machinery and that further writes should wait for `drain`. Sending the same chunk again would duplicate part of the export. A true result also has a limited meaning. It says the producer may continue, without proving the far end has processed the data.",
-     "line": 25
-    },
-    {
-     "t": "code",
-     "lang": "js",
-     "code": "import { pipeline } from \"node:stream/promises\";\nimport { createReadStream } from \"node:fs\";\n\nawait pipeline(createReadStream(\"readings.csv\"), process.stdout);",
-     "attrs": {},
-     "line": 26
-    },
-    {
-     "t": "p",
-     "text": "Save this as `copy.mjs` beside a small CSV file. Run `node copy.mjs` to see the contents. The pipeline coordinates reading and writing and propagates errors through the returned promise. A file reader can pause until the destination catches up. A temperature sensor that samples the physical world every second cannot pause the passage of time.",
-     "line": 27
-    },
-    {
-     "t": "p",
-     "text": "For that live sensor choose a policy. A current temperature display may replace an older pending value with a newer one. A historical archive might need durable storage for every sample. The right response to a slow reader depends on which observations the application promises to preserve.",
-     "line": 28
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "id": "node-request-lifetime",
-     "text": "Following one connection all the way to cleanup",
-     "line": 29
-    },
-    {
-     "t": "p",
-     "text": "Run the event server and open two clients a second apart. The second starts counting from one while the first is already partway through its sequence. Both requests ran the same function body. Each invocation created a fresh counter and a fresh timer. The scheduled callback retains access to the variables belonging to its own invocation.",
-     "line": 30
-    },
-    {
-     "t": "p",
-     "text": "Move the counter declaration outside the request handler in a paper copy of the program. Now both callbacks increment the same variable. One visitor might see one and three while the other sees two. A test with a single visitor would pass in both versions. Running two overlapping requests reveals which data belongs to the process and which belongs to the request.",
-     "line": 31
-    },
-    {
-     "t": "p",
-     "text": "There is a second ownership question. Who ends the timer when somebody closes the tab early? The timer is registered with the runtime. It can keep running even though nobody wants its output. As long as its callback still refers to the response, the old object can remain reachable. Over a busy afternoon a small amount of abandoned work per visitor can become significant.",
-     "line": 32
-    },
-    {
-     "t": "p",
-     "text": "The example clears the interval when the response closes and also stops after its final number. Cleanup may be reached by more than one route. Clearing an already cleared interval is harmless. For more elaborate cleanup, such as returning a borrowed connection to a pool, make sure repeated notifications cannot return the same resource twice.",
-     "line": 33
-    },
-    {
-     "t": "p",
-     "text": "Sketch three timelines for a normal finish, a visitor disconnect and a failure while producing the next event. At the end of each one, circle any timer, open file or pending operation that still has an owner. Decide where its release belongs. This habit is useful whenever a short piece of request code launches work that can outlive the request itself.",
-     "line": 34
     },
     {
      "t": "h",

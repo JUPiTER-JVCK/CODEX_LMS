@@ -14,7 +14,7 @@ TOKENS = {
 '''
 
 blocks = [
-    P('''[Physical Access](#hack-physical) closed the hardware half of "how do you get access". This chapter closes the human half: the account itself, independent of how it is reached. [Chapter 1](#hack-rules) asked you to drop password cracking from your toolkit on purpose, and that choice holds here
+    P('''[Physical Access](#hack-physical) closed the hardware half of "how do you get access". This chapter closes the human half: the account itself, independent of how it is reached. [Rules, Law and Your Lab](#hack-rules) asked you to drop password cracking from your toolkit on purpose, and that choice holds here
     too: nothing in this chapter guesses a real credential. Instead it asks a more useful question for both sides of a test: **once an account exists, what makes it hard to take over regardless of how strong its password is, and where does the design around it quietly weaken that?**'''),
     WIDGET('hkhero', ch='identity'),
     CALLOUT('deep', 'Protocol lens: a session is a temporary password, and recovery is a backdoor by design',
@@ -92,7 +92,7 @@ blocks = [
         ['**Unverified recovery channel changes**', 'an attacker who briefly controls a session can add their own email or phone as a recovery method with no re-confirmation of the account owner\'s identity', 'require re-authentication, and a confirmation sent to the **old** channel, before adding a new one'],
     ], 'Recovery-flow weaknesses'),
     WIDGET('hkrecovery'),
-    P('''The second row reuses a tool you already have. [OSINT, chapter 2](#hack-osint) measured **entropy** to decide whether a string found in a code repository looked like a real secret or an ordinary word. The identical measurement answers a different, equally defensive question here: *if I were
+    P('''The second row reuses a tool you already have. [OSINT and Passive Reconnaissance](#hack-osint) measured **entropy** to decide whether a string found in a code repository looked like a real secret or an ordinary word. The identical measurement answers a different, equally defensive question here: *if I were
     issuing this reset token, would it be guessable?*'''),
     RUN(RESET_TOKENS.strip() + '''
 
@@ -134,7 +134,7 @@ for name, token in TOKENS.items():
     print(name, assess(name, token))
 print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
 ''',
-       hints=['Reuse the entropy function exactly as chapter 2 wrote it.', '`zip(nums, nums[1:])` pairs each token with the one issued right after it.'],
+       hints=['Reuse the entropy function from OSINT and Passive Reconnaissance, unchanged.', '`zip(nums, nums[1:])` pairs each token with the one issued right after it.'],
        why='''`modern-reset` passes on both length and entropy; `legacy-reset` fails on both; `sequential-id` could pass a naive entropy-only check (digits still vary) and still be the worst token of the three, which is the entire reason the second function exists: a counter is predictable in a way
        entropy alone cannot see, because entropy only looks at one token at a time, never at the relationship between tokens issued in sequence.''',
        starter=RESET_TOKENS.strip() + '''
@@ -209,7 +209,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
        '''),
 
     H2('Phishing, read from the receiving end', 'phishing'),
-    P('''[OSINT, chapter 2](#hack-osint) built a phishing target list from the *attacker\'s* side: names, email conventions, the technology a company advertises. This section is the same subject from the other side of the inbox: what makes a message recognisable as a forgery, stated as a short,
+    P('''[OSINT and Passive Reconnaissance](#hack-osint) built a phishing target list from the *attacker\'s* side: names, email conventions, the technology a company advertises. This section is the same subject from the other side of the inbox: what makes a message recognisable as a forgery, stated as a short,
     checkable list rather than a feeling.'''),
     UL('**The visible sender name and the actual address disagree.** "IT Support" displayed over `support-noreply@mail-secure-alerts.net` is a mismatch worth reading past the friendly name for.',
        '**The link text and the real destination disagree.** This is the same exact-match lesson again: a displayed `https://app.lab.test/reset` that actually points to `https://app.lab.test.attacker.example/reset` fails because the real host is not `app.lab.test`, it merely starts with text that looks like it.',
@@ -269,7 +269,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
        '''),
 
     H2('Least privilege, at the account level', 'least-priv'),
-    P('''[Defending Your Mac and Servers](#defend/audit) recommends a separate standard account for daily use and an admin account only for administration, and [the Modern Attack Surface, chapter 11](#hack-modern) generalises the same idea to cloud IAM as **least privilege**. The identity version of
+    P('''[Defending Your Mac and Servers](#defend/audit) recommends a separate standard account for daily use and an admin account only for administration, and [The Modern Attack Surface](#hack-modern) generalises the same idea to cloud IAM as **least privilege**. The identity version of
     the rule is the same sentence again: an account should hold the smallest set of standing privileges that lets its owner do their actual job, with anything beyond that requested and granted only when needed, not kept "just in case". A **service account** (one used by an application, not a person)
     deserves the same discipline doubled: it should never be usable for an interactive login at all, because a credential nobody is watching is a credential nobody notices leaking.'''),
     CHECK('hack-identity-checkpoint', 'User and identity checkpoint',
@@ -296,7 +296,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
             H3('2. Read one recovery flow carefully'),
             P('''Start (but do not complete) a password reset on one account you own. Note whether the response differs for an email you know is registered versus one you are confident is not (test with an email you also own, never someone else\'s), and how long and random the reset link\'s token looks.'''),
             H3('3. Check session rotation on a site you run or administer'),
-            P('''If you run or test a web application in your own lab, log in and compare the session cookie before and after authentication, the way the exercise did. If you do not run one, use the Juice Shop container from [chapter 1](#hack-rules) instead.'''),
+            P('''If you run or test a web application in your own lab, log in and compare the session cookie before and after authentication, the way the exercise did. If you do not run one, use the Juice Shop container from [Rules, Law and Your Lab](#hack-rules) instead.'''),
             H3('4. Audit one real message'),
             P('''Find a genuine marketing or notification email in your own inbox (not a test, a real one) and run it through this chapter\'s checklist: sender address versus display name, link text versus real destination. Write down what you found either way, including "no mismatch, and here is why I checked".''')),
     H2("See it for real: who and what is on this Mac", "real"),

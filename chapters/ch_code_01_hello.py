@@ -64,7 +64,7 @@ blocks = [
     chapter, and most of programming is about how to bend it. The brackets after `print` and `console.log` hold what you want shown.
     The semicolons at the end of JavaScript lines mark where an instruction ends; Python uses the end of the line for that.'''),
     CALLOUT('try', 'Break it on purpose', '''Delete one of the closing quotation marks and run it. You get an error message that names the line. Errors are the computer
-    telling you exactly where it got confused, and reading them is a skill you will practise in [chapter 8](#code-debug). Put the
+    telling you exactly where it got confused, and reading them is a skill you will practise in [Errors and Debugging](#code-debug). Put the
     quotation mark back and run it again. Changing things to see what happens is the fastest way to learn.'''),
     TABLE(['Idea', 'Python', 'JavaScript'], [
         ['Show something on the screen', '`print("hi")`', '`console.log("hi");`'],
@@ -216,7 +216,7 @@ blocks = [
        'Write a program that prints the numbers `3`, `2`, `1` and then the word `Go!`, each on its own line.',
        'console.log(3);\nconsole.log(2);\nconsole.log(1);\nconsole.log("Go!");',
        hints=['Numbers do not need quotation marks; the word does.'],
-       why='A number can be shown directly, but text must be in quotation marks so the computer does not mistake it for a name. You will type this out by hand now; in chapter 4 a loop will do it for you.',
+       why='A number can be shown directly, but text must be in quotation marks so the computer does not mistake it for a name. You will type this out by hand now; three chapters from now a [loop](#code-loops) will do it for you.',
        starter='// print the countdown here\n',
        check='assert(out.trim() === "3\\n2\\n1\\nGo!", "Print 3, 2, 1 and Go! on separate lines.");'),
     EX('code-1-ex-recipe', 'Write instructions for a robot', 'think',

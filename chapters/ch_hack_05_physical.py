@@ -13,8 +13,8 @@ blocks = [
             'Every network chapter in this course asked what a protocol trusts. Here the question moves down a layer: what does the **machine itself** trust, before an operating system password even applies? Firmware trusts whatever boot device it is pointed at; a USB port trusts whatever class of device '
             'identifies itself, with no verification that the claim is true; a powered-on, unlocked session trusts whoever is sitting at the keyboard. Full-disk encryption, a firmware password and device-control policy exist specifically to move that trust boundary back up to something a password can protect.'),
 
-    H2('Remote vs. physical: the same question from chapter 4, answered', 'vectors'),
-    P('''Chapter 4 built a checklist from an open port to a plan. Physical access skips every step of that checklist, because it does not go through the network stack at all. Both are real, both are "gaining access", and a tester or an attacker picks whichever one the engagement\'s scope and the
+    H2('Remote or physical: what each of them needs', 'vectors'),
+    P('''[Active Reconnaissance](#hack-enum) built a checklist from an open port to a plan. Physical access skips every step of that checklist, because it does not go through the network stack at all. Both are real, both are "gaining access", and a tester or an attacker picks whichever one the engagement\'s scope and the
     target\'s actual exposure make available, not whichever is more impressive.'''),
     TABLE(['Vector', 'What it needs', 'What it bypasses', 'Where this course covers it'], [
         ['An open service on the **host** (SSH, a web app, a database)', 'network reachability, then a valid credential or a flaw in the service', 'nothing by itself: the service\'s own authentication still applies', '[SSH](#hack-ssh), [Web and API](#hack-web)'],
@@ -57,7 +57,7 @@ blocks = [
         ['Logging USB attach/detach events and reviewing them', 'a HID device that appears for a few seconds and then is removed is an unusual pattern worth an alert; see the exercise below'],
     ], 'Defending the USB port'),
     P('''The signature a defender looks for is **timing**, not the device type: a real keyboard is attached once, for the length of a session, by a person who is still there. An injection device typically enumerates, types for a second or two, and is gone. A connection log, read the way
-    [chapter 1](#hack-rules) and [chapter 3](#hack-dns) read theirs, makes that pattern visible.'''),
+    [Rules, Law and Your Lab](#hack-rules) and [the DNS chapter](#hack-dns) read theirs, makes that pattern visible.'''),
     WIDGET('hkusb'),
     EX('hack-physical-ex-usb-log', 'Spot the device that typed and vanished', 'py',
        '''`EVENTS` is a list of `(time_seconds, device_class, action)` triples from a USB connection log, one machine, one afternoon. Write `suspicious(events)`, returning the sorted list of distinct devices (identify a device by its `device_class` string) whose **entire** attached period, from `attach`
@@ -231,7 +231,7 @@ terms = [
 CHAPTER = chapter('hack-physical', 'Physical and Local Access',
                   'Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process',
                   'hack-enum', 80,
-                  ['Place a given access vector on the remote-vs-physical and host-vs-infrastructure map from chapter 4, and name which later chapter covers it',
+                  ['Say of a given way in whether it is remote or physical, whether it aims at a host or at the infrastructure, and which chapter covers it',
                    'Explain why a USB keyboard-class device is trusted with no equivalent of a network service\'s authentication check',
                    'Detect a HID-injection-shaped device from connection timing in a given log',
                    'State precisely what a firmware password, Secure Boot and full-disk encryption each stop, and which one alone protects data once an alternate boot is reached',

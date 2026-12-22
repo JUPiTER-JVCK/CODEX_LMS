@@ -2,7 +2,7 @@
 
 CODEX_LMS is an offline, hands-on course in computing, from the shell and your first program to networking, security, data, and AI engineering. Read it in a browser, work through it in a terminal, or use the native Apple app.
 
-**v3.0.0** · **15 parts** · **187 chapters** · **914 command cards**
+**v3.0.0** · **15 parts** · **187 chapters** · **916 command cards**
 
 [Download from GitHub Releases](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 

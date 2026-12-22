@@ -398,7 +398,7 @@ blocks = [
        print(len(header), hex(frame[0]))
        ''' % frame(C, 1)[:39].hex(),
        hints=['`int.from_bytes(packet[2:4], "little")` reads the length.'],
-       why='A decoder that assumes 8 bytes works on the capture in the Wi-Fi chapter and fails on this one. Trust the length field, but check it.',
+       why='A decoder that assumes 8 bytes works on the capture in [the Wi-Fi chapter](#wifi) and fails on this one. Trust the length field, but check it.',
        starter='def split_radiotap(packet):\n    return packet[:8], packet[8:]',
        check='''
        assert split_radiotap(bytes([0, 0, 8, 0, 0, 0, 0, 0, 0x80])) == (bytes([0, 0, 8, 0, 0, 0, 0, 0]), b"\\x80")

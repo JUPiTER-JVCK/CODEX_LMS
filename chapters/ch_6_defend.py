@@ -43,7 +43,7 @@ blocks = [
     email) and **how would they get in** (the attack surface: open ports, installed software, reused passwords, people). The answers decide
     what is worth doing. Full-disk encryption beats the laptop thief; it does nothing against a phished password.'''),
     TABLE(['Stage (MITRE ATT&CK tactic)', 'What the attacker does', 'Where you see it', 'Control that helps'], [
-        ['Reconnaissance', 'scans ports, collects names and emails', 'firewall logs, the scan in the Wireshark chapter', 'expose less; nothing listening that does not need to'],
+        ['Reconnaissance', 'scans ports, collects names and emails', 'firewall logs, the scan in [the Wireshark chapter](#wireshark)', 'expose less; nothing listening that does not need to'],
         ['Initial access', 'phishing, a weak password, an unpatched service', 'auth logs, mail filters', 'MFA, updates, password manager'],
         ['Execution', 'runs code: a script, a macro, a downloaded app', 'process lists, Gatekeeper prompts', 'Gatekeeper, notarization, least privilege'],
         ['Persistence', 'makes sure it survives a reboot: launch agents, cron, SSH keys', 'LaunchAgents folders, crontab, authorized_keys', 'audits and baselines (this chapter)'],
@@ -184,7 +184,7 @@ blocks = [
        '''),
 
     H2('Hardening and watching a Linux server', 'linux'),
-    P('''The Server Basics chapter covered the first fifteen minutes: updates, a personal user, SSH keys only, a firewall. Here is what to
+    P('''[The Server Basics chapter](#servers) covered the first fifteen minutes: updates, a personal user, SSH keys only, a firewall. Here is what to
     add for a server that faces the internet, and how to watch it afterwards.'''),
     OL('**Ban repeat offenders** with fail2ban: it reads the SSH log and firewalls addresses that fail too often. `sudo apt install fail2ban`, then enable the `sshd` jail.',
        '**Remove what you do not use.** `sudo ss -ltnp` lists every listening service; uninstall or disable each one you cannot justify.',
@@ -380,7 +380,7 @@ blocks = [
             H3('4. Schedule'),
             P('Run it once a day with a LaunchAgent that uses `StartCalendarInterval` (hour 9, minute 0), the plist format from Server Basics.'),
             H3('5. Stretch goals'),
-            UL('Add the SHA-256 of `/etc/hosts`, `~/.zshrc` and `~/.ssh/authorized_keys` to the snapshot.', 'Run the same idea on your Raspberry Pi with a systemd timer, adding `ss -ltnp` and the list of users with a login shell.', 'Send the diff to your phone with the signed webhook from the APIs chapter.')),
+            UL('Add the SHA-256 of `/etc/hosts`, `~/.zshrc` and `~/.ssh/authorized_keys` to the snapshot.', 'Run the same idea on your Raspberry Pi with a systemd timer, adding `ss -ltnp` and the list of users with a login shell.', 'Send the diff to your phone with the signed webhook from [the APIs chapter](#apis).')),
 ]
 
 blocks += [

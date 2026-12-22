@@ -15,7 +15,7 @@ blocks = [
         ['**Direct trust**', 'you verified it yourself, once, and remember it', 'no: one by one', 'SSH `known_hosts` (trust on first use, then alarm on change), pinned keys in an app, a VPN peer\'s key in WireGuard'],
         ['**Web of trust**', 'people you trust vouch for other people\'s keys by signing them', 'poorly: hard to explain and to revoke', 'PGP and GnuPG'],
         ['**Hierarchical PKI**', 'a **certificate authority** you already trust signs a statement "this key belongs to this name"', '**yes**', 'TLS and HTTPS, code signing, S/MIME email, 802.1X, IPsec and VPNs, Apple and Microsoft platform trust'],
-        ['**No identity at all**', 'the key *is* the identity; there is no name to bind (the address is a hash of the key)', 'n/a', 'blockchain accounts (see the blockchain chapter)'],
+        ['**No identity at all**', 'the key *is* the identity; there is no name to bind (the address is a hash of the key)', 'n/a', 'blockchain accounts (see [the blockchain chapter](#blockchain))'],
     ], 'Four ways to trust a key'),
     P('''The hierarchical model has one great strength and one great weakness. The strength is that you only have to trust a **few dozen root authorities** (shipped inside your operating system and browser) in order to verify an unlimited number of sites you have never seen. The weakness is the same fact turned around: any one of those authorities can vouch for *any* name, so one compromised or careless CA can undermine everybody. Much of the engineering in this chapter is about containing that risk.'''),
 
@@ -351,7 +351,7 @@ blocks = [
         ['2024', '**Entrust**', 'a pattern of compliance failures and slow incident response', 'distrusted by Chrome for new certificates'],
     ], 'When a CA fails'),
     P('''The ecosystem answered with controls that make a mis-issued certificate **visible** and, where possible, **impossible**:'''),
-    UL('**Certificate Transparency (CT).** Every publicly trusted certificate must be written to public, append-only **logs** (Merkle trees: the same structure you will build in the blockchain chapter) before browsers accept it; the log returns a signed **SCT** that the certificate carries. Domain owners watch the logs (`crt.sh`, or a monitor) and see any certificate issued for their names within minutes. This is also a goldmine for reconnaissance, which the OSINT chapter exploits.',
+    UL('**Certificate Transparency (CT).** Every publicly trusted certificate must be written to public, append-only **logs** (Merkle trees: the same structure you will build in [the blockchain chapter](#blockchain)) before browsers accept it; the log returns a signed **SCT** that the certificate carries. Domain owners watch the logs (`crt.sh`, or a monitor) and see any certificate issued for their names within minutes. This is also a goldmine for reconnaissance, which [the OSINT chapter](#hack-osint) exploits.',
        '**CAA records.** A DNS record such as `example.com. CAA 0 issue "letsencrypt.org"` tells CAs which of them may issue for the domain; CAs must check it and refuse otherwise.',
        '**Short lifetimes and automation**, so a mistake or a stolen key ages out quickly.',
        '**Name constraints** on private or constrained CAs: an enterprise intermediate that can only issue for `*.corp.example` cannot be abused for anything else.',
@@ -366,7 +366,7 @@ blocks = [
         ['**HSM** (hardware security module)', 'a tamper-resistant appliance or cloud service (FIPS 140-3 certified) that holds and uses keys', 'a CA\'s root and issuing keys, payment keys, code-signing keys', 'CAs, banks, AWS CloudHSM, a cloud **KMS** backed by HSMs'],
         ['**Smart card / security key**', 'a card or USB token (YubiKey) with a small secure element', 'a person\'s login, SSH or signing key; FIDO2 and passkeys', 'PIV smart cards, `ssh-keygen -t ed25519-sk`'],
     ], 'Hardware that guards keys'),
-    P('''A **key management system (KMS)** wraps this in a service: applications ask it to encrypt, decrypt or sign, and it never hands out the master key (the envelope-encryption pattern from the symmetric chapter). The master keys live in HSMs; you control *who may use them* with policies, and every use is logged.'''),
+    P('''A **key management system (KMS)** wraps this in a service: applications ask it to encrypt, decrypt or sign, and it never hands out the master key (the envelope-encryption pattern from [the symmetric chapter](#crypto-symmetric)). The master keys live in HSMs; you control *who may use them* with policies, and every use is logged.'''),
     H3('The key lifecycle, and escrow', 'lifecycle-keys'),
     TABLE(['Stage', 'What to do', 'Typical mistake'], [
         ['**Generate**', 'with a CSPRNG, on the device that will use it (ideally inside the HSM, TPM or Enclave)', 'a weak seed; generating on one machine and copying everywhere'],

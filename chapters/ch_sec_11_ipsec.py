@@ -5,7 +5,7 @@ from lib import *
 
 blocks = [
     P('''**IPsec** protects traffic at the IP layer itself, so every application above it is covered without knowing it. A web server, a database client and a backup job all send ordinary packets; IPsec wraps them. That is why it became the common language of site-to-site links between routers and firewalls from every vendor, and of the built-in VPN clients in macOS, iOS, Windows and Android.
-    It is also a *suite* of cooperating pieces rather than one protocol, which is why it has a reputation for being hard. This chapter takes the pieces one at a time: where IPsec sits, **transport and tunnel mode**, the **ESP** packet and its overhead, **security associations** and the databases behind them, the **IKEv2** exchange that sets up keys, anti-replay, authentication choices, NAT traversal and MTU, a working **strongSwan** configuration, troubleshooting, and the algorithm choices that matter. The VPNs and Tunnels chapter compares IPsec with WireGuard and OpenVPN and shows the Cisco-style configuration; start there if you want the practical comparison first.'''),
+    It is also a *suite* of cooperating pieces rather than one protocol, which is why it has a reputation for being hard. This chapter takes the pieces one at a time: where IPsec sits, **transport and tunnel mode**, the **ESP** packet and its overhead, **security associations** and the databases behind them, the **IKEv2** exchange that sets up keys, anti-replay, authentication choices, NAT traversal and MTU, a working **strongSwan** configuration, troubleshooting, and the algorithm choices that matter. [The VPNs and Tunnels chapter](#vpn) compares IPsec with WireGuard and OpenVPN and shows the Cisco-style configuration; start there if you want the practical comparison first.'''),
 
     H2('Where IPsec sits and what it is made of', 'where'),
     P('''IPsec provides, for each IP packet: **confidentiality** (encryption), **integrity** and **data-origin authentication** (a MAC or AEAD tag), and **anti-replay** protection (sequence numbers). It does this with two protocols for the *data* and one for the *keys*:'''),
@@ -166,7 +166,7 @@ blocks = [
        '**PFS** (perfect forward secrecy) for Child SAs means running a *new* DH exchange when the data keys are renewed, so compromising one key does not expose the others.',
        '**Authentication** is by pre-shared key (PSK), digital signature (certificates: RSA, ECDSA), or EAP (a user logs in with a password or certificate, common for remote-access VPNs).',
        '**Cookies** (a stateless challenge) protect the responder from half-open floods, and **NAT detection** payloads in IKE_SA_INIT tell each side whether a NAT sits between them.'),
-    P('''From the DH shared secret and the two nonces, both sides derive one long key stream and cut it into separate keys: `SKEYSEED = prf(Ni ‖ Nr, g^ir)`, then `{SK_d | SK_ai | SK_ar | SK_ei | SK_er | SK_pi | SK_pr} = prf+(SKEYSEED, Ni ‖ Nr ‖ SPIi ‖ SPIr)`. `SK_d` seeds the Child SA keys; `SK_a` authenticate and `SK_e` encrypt the IKE messages in each direction; `SK_p` are used in AUTH. This is the same pattern as HKDF in the symmetric chapter, with the distinct keys per direction and purpose. Here it is with a toy DH group and HMAC-SHA-256 (a teaching version: real IKE uses the negotiated PRF and a 2048-bit or elliptic-curve group):'''),
+    P('''From the DH shared secret and the two nonces, both sides derive one long key stream and cut it into separate keys: `SKEYSEED = prf(Ni ‖ Nr, g^ir)`, then `{SK_d | SK_ai | SK_ar | SK_ei | SK_er | SK_pi | SK_pr} = prf+(SKEYSEED, Ni ‖ Nr ‖ SPIi ‖ SPIr)`. `SK_d` seeds the Child SA keys; `SK_a` authenticate and `SK_e` encrypt the IKE messages in each direction; `SK_p` are used in AUTH. This is the same pattern as HKDF in [the symmetric chapter](#crypto-symmetric), with the distinct keys per direction and purpose. Here it is with a toy DH group and HMAC-SHA-256 (a teaching version: real IKE uses the negotiated PRF and a 2048-bit or elliptic-curve group):'''),
     RUN('''
     import hmac, hashlib
 
@@ -288,10 +288,10 @@ blocks = [
     H2('NAT traversal, MTU and keepalives', 'nat'),
     UL('**NAT-T.** ESP has no ports, so a NAT cannot track it. IKE detects a NAT in the first exchange and, if present, moves to **UDP 4500** and wraps ESP in UDP (a 4-byte marker lets IKE and ESP share the port). Remember to open UDP 500 *and* 4500, and ESP (protocol 50) for the non-NAT case, on any firewall in front of a gateway.',
        '**Keepalives.** A NAT drops idle UDP mappings, so peers send tiny keepalive packets (about every 20 seconds). **Dead peer detection (DPD)** uses IKE `INFORMATIONAL` exchanges to notice that the other side vanished and clean up the SA.',
-       '**MTU and MSS.** The encapsulation overhead (above) makes full-size packets too big. Set the tunnel interface MTU lower (about 1400 is a safe habit) and **clamp the TCP MSS** so connections never create segments that need fragmenting; the VPN chapter has a lab for the arithmetic.'),
+       '**MTU and MSS.** The encapsulation overhead (above) makes full-size packets too big. Set the tunnel interface MTU lower (about 1400 is a safe habit) and **clamp the TCP MSS** so connections never create segments that need fragmenting; [the VPN chapter](#vpn) has a lab for the arithmetic.'),
 
     H2('Configuring and checking a tunnel', 'config'),
-    P('''Here is a site-to-site IKEv2 tunnel in **strongSwan**, the common open-source IPsec stack on Linux gateways (macOS, iOS and Cisco use different syntax for the same ideas; the VPNs chapter has the Cisco one). It uses certificates, a modern AEAD with an elliptic-curve group, and shows each decision from this chapter as a line of configuration:'''),
+    P('''Here is a site-to-site IKEv2 tunnel in **strongSwan**, the common open-source IPsec stack on Linux gateways (macOS, iOS and Cisco use different syntax for the same ideas; [the VPNs chapter](#vpn) has the Cisco one). It uses certificates, a modern AEAD with an elliptic-curve group, and shows each decision from this chapter as a line of configuration:'''),
     FILE('/etc/swanctl/conf.d/site-b.conf', '''
     connections {
       site-b {
@@ -359,7 +359,7 @@ blocks = [
         ['**certificates** or EAP-TLS; long random PSKs only if you must', 'short, human-chosen PSKs'],
         ['short SA lifetimes, rekeying with new keys; DPD on', 'SAs that live for days'],
     ], 'Safe IPsec settings'),
-    P('''For when to prefer WireGuard or an OpenVPN/TLS-based VPN over IPsec, and what each costs to configure, see the comparison in the VPNs and Tunnels chapter. IPsec's strength is interoperability: when the other end is a vendor router, firewall or cloud VPN gateway, it is usually the common language, and now you can read both its configuration and its packets.'''),
+    P('''For when to prefer WireGuard or an OpenVPN/TLS-based VPN over IPsec, and what each costs to configure, see the comparison in [the VPNs and Tunnels chapter](#vpn). IPsec's strength is interoperability: when the other end is a vendor router, firewall or cloud VPN gateway, it is usually the common language, and now you can read both its configuration and its packets.'''),
 
     EX('ipsec-ex-symptoms', 'Read the symptom', 'think',
        '''Say what each situation means and the first thing to check: (a) `swanctl --list-sas` shows the IKE SA `ESTABLISHED` and the Child SA `INSTALLED`, but the `in` packet counter is 0 and `out` climbs; (b) the log says `no matching proposal found`; (c) the tunnel works from the office but not from a hotel, and a capture shows only UDP port 500 packets going out; (d) a security review finds an old site-to-site tunnel using `3des-sha1-modp1024` and a PSK of eight lowercase letters.''',

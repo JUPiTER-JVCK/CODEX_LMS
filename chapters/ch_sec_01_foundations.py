@@ -176,7 +176,7 @@ blocks = [
     threat: AES-256 does not protect a message if the password that unlocks it is `summer2026`.'''),
     CALLOUT('deep', 'What quantum computers change, and what they do not', '''Two quantum algorithms matter. **Grover's algorithm** speeds up exhaustive search by a square root, so it halves the strength of symmetric keys and hashes: AES-128 drops to about 64 bits
     against a large quantum computer, AES-256 to about 128. The fix is simply to use 256-bit keys for long-lived secrets. **Shor's algorithm** is much worse: it solves factoring and discrete logarithms in polynomial
-    time, which would break RSA, Diffie-Hellman and elliptic-curve cryptography *at any key size*. That is a replacement problem, not a lengthening problem, and it is the reason for the post-quantum standards in the asymmetric chapter.
+    time, which would break RSA, Diffie-Hellman and elliptic-curve cryptography *at any key size*. That is a replacement problem, not a lengthening problem, and it is the reason for the post-quantum standards in [the asymmetric chapter](#crypto-asymmetric).
     Because attackers can record encrypted traffic today and decrypt it later ("harvest now, decrypt later"), anything that must stay secret for decades is already affected.'''),
     H3('Block size, digest size and the other sizes', 'sizes'),
     P('''"Size" in cryptography means several different things, and each one has its own limit and its own cost:'''),
@@ -271,7 +271,7 @@ blocks = [
     TABLE(['Year', 'Failure', 'What went wrong', 'Lesson'], [
         ['1995', 'Netscape Navigator 1.1 (SSL 2)', 'the session key was seeded from the time of day and process IDs: a few million guesses, found in minutes', 'a seed is a key; it needs entropy'],
         ['2006–2008', 'Debian OpenSSL', 'a packaging change removed the entropy source, leaving the process ID as the only input: **32,767 possible keys** per key type and size, for two years', 'one "harmless" cleanup can delete all the security'],
-        ['2010', 'Sony PlayStation 3', 'the ECDSA signing nonce was a constant, so the private signing key could be computed (see the signatures chapter)', 'a nonce must be unpredictable *and* never repeated'],
+        ['2010', 'Sony PlayStation 3', 'the ECDSA signing nonce was a constant, so the private signing key could be computed (see [the signatures chapter](#crypto-signatures))', 'a nonce must be unpredictable *and* never repeated'],
         ['2012', 'Embedded devices', 'routers and appliances generated their keys at first boot, before they had collected entropy: thousands of devices shared keys, and some RSA keys shared a prime factor and could be factored with a GCD', 'generate keys *after* entropy, or on a different machine'],
         ['2013', 'Android `SecureRandom`', 'a bug made the generator repeat; Bitcoin wallets reused ECDSA nonces and lost funds', 'a CSPRNG is only secure when it is used correctly'],
         ['2013–2014', 'Dual_EC_DRBG', 'a NIST-standardised generator with constants that could hide a backdoor; later withdrawn', 'who chose the parameters matters'],

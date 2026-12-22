@@ -484,7 +484,7 @@ blocks = [
 
     H2('A Linux server in its first fifteen minutes', 'linux'),
     P('''Sooner or later your server runs on Linux: a Raspberry Pi on your shelf, a VM in your homelab or a small cloud instance.
-    You will reach it with `ssh` (the SSH chapter covers keys and config). These are the first things to do on a fresh Debian or Ubuntu
+    You will reach it with `ssh` ([the SSH chapter](#ssh) covers keys and config). These are the first things to do on a fresh Debian or Ubuntu
     machine, in order. Each one closes a door that automated attacks try within hours.'''),
     OL('**Update everything**: `sudo apt update && sudo apt full-upgrade -y`, then reboot if the kernel changed.',
        '**Create your own user** and stop using `root` or a default account: `sudo adduser learner` then `sudo usermod -aG sudo learner`.',

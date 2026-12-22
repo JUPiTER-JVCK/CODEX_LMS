@@ -9223,7 +9223,7 @@
    "sub": "Write documents that browsers, screen readers and servers all understand: the skeleton, the parse tree, semantic elements, links, images, tables and forms that send data",
    "part": "web",
    "section": "The page",
-   "time": 80,
+   "time": 95,
    "level": "basics",
    "sections": [
     {
@@ -9269,6 +9269,11 @@
     {
      "id": "validation",
      "text": "Built-in validation",
+     "level": 2
+    },
+    {
+     "id": "interactive",
+     "text": "Dialogs, menus and folding text",
      "level": 2
     },
     {
@@ -9346,6 +9351,18 @@
      "cat": "web-html"
     },
     {
+     "id": "cmd-html-dialog",
+     "name": "<dialog>",
+     "sum": "A window inside the page that can block everything behind it until the user has answered.",
+     "cat": "web-html"
+    },
+    {
+     "id": "cmd-html-popover",
+     "name": "popover",
+     "sum": "An attribute that turns any element into a menu, a tip or a small panel on top of the page.",
+     "cat": "web-html"
+    },
+    {
      "id": "cmd-html-script",
      "name": "<script>",
      "sum": "Load or embed JavaScript, with attributes that decide when it downloads and runs.",
@@ -9355,6 +9372,7 @@
    "items": [
     "html-ex-mark-up-a-router-status-page",
     "html-ex-a-device-registration-form-with-validation",
+    "html-ex-a-question-before-deleting",
     "html-ex-break-it-on-purpose-the-field-that-never-arrives",
     "html-ex-fix-the-nesting",
     "html-ex-div-soup-and-a-screen-reader",
@@ -9369,7 +9387,7 @@
    "sub": "Attach styles, target exactly the elements you mean, predict which rule wins, size boxes, and lay out a responsive dashboard with a dark theme",
    "part": "web",
    "section": "The page",
-   "time": 130,
+   "time": 145,
    "level": "core",
    "sections": [
     {
@@ -9430,6 +9448,11 @@
     {
      "id": "motion",
      "text": "Transitions and animation",
+     "level": 2
+    },
+    {
+     "id": "newer",
+     "text": "Newer CSS that replaces old tricks",
      "level": 2
     },
     {
@@ -9598,6 +9621,7 @@
     "css-ex-collapse-the-dashboard",
     "css-ex-break-it-on-purpose-three-silent-typos",
     "css-ex-dark-mode-with-custom-properties",
+    "css-ex-line-up-the-cards",
     "css-ex-serve-an-external-stylesheet-and-watch-the-cache",
     "css-ch-css-checkpoint"
    ]
@@ -11166,6 +11190,11 @@
      "level": 2
     },
     {
+     "id": "node-modern-runtime",
+     "text": "TypeScript, databases and event streams",
+     "level": 2
+    },
+    {
      "id": "mistakes",
      "text": "Common mistakes",
      "level": 2
@@ -11173,11 +11202,6 @@
     {
      "id": "practice",
      "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "node-modern-runtime",
-     "text": "TypeScript, databases and event streams",
      "level": 2
     },
     {
@@ -16376,7 +16400,7 @@
    "sections": [
     {
      "id": "vectors",
-     "text": "Remote vs. physical: the same question from chapter 4, answered",
+     "text": "Remote or physical: what each of them needs",
      "level": 2
     },
     {

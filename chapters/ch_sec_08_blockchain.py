@@ -81,7 +81,7 @@ blocks = [
 
       ⟪g:To prove tx3 is in the block, send tx3 plus H4 and H12: two hashes, not the whole block.⟫
     '''),
-    P('''The proof is the tree's real value: to show that a transaction is in a block of *n*, you need only about log₂(*n*) hashes. A phone wallet (an **SPV** client) can check a payment against the 80-byte block header and a handful of hashes without downloading the chain. The same structure underlies Git, ZFS, and **Certificate Transparency** logs (the PKI chapter), where a log proves a certificate was recorded.'''),
+    P('''The proof is the tree's real value: to show that a transaction is in a block of *n*, you need only about log₂(*n*) hashes. A phone wallet (an **SPV** client) can check a payment against the 80-byte block header and a handful of hashes without downloading the chain. The same structure underlies Git, ZFS, and **Certificate Transparency** logs ([the PKI chapter](#crypto-pki)), where a log proves a certificate was recorded.'''),
     RUN('''
     import hashlib
 
@@ -150,7 +150,7 @@ blocks = [
     ], 'Ways to agree on the next block'),
 
     H2('Keys, addresses and wallets', 'keys'),
-    P('''On a public blockchain there is no account to open and no name to register. An identity **is** a key pair: a random 256-bit number is the **private key**; multiplying it by the curve's base point (**secp256k1**, the curve from the asymmetric chapter) gives the **public key**; and the **address** that people send money to is a *hash* of the public key (Bitcoin: RIPEMD-160 of SHA-256, then Base58Check or Bech32; Ethereum: the last 20 bytes of the Keccak-256 hash). Hashing the key shortens the address and adds a layer of protection: the public key is revealed only when the coins are spent. A **wallet** is just software that stores the private keys and signs transactions. The coins are never "in" the wallet; they are records on the chain that only your key can spend.'''),
+    P('''On a public blockchain there is no account to open and no name to register. An identity **is** a key pair: a random 256-bit number is the **private key**; multiplying it by the curve's base point (**secp256k1**, the curve from [the asymmetric chapter](#crypto-asymmetric)) gives the **public key**; and the **address** that people send money to is a *hash* of the public key (Bitcoin: RIPEMD-160 of SHA-256, then Base58Check or Bech32; Ethereum: the last 20 bytes of the Keccak-256 hash). Hashing the key shortens the address and adds a layer of protection: the public key is revealed only when the coins are spent. A **wallet** is just software that stores the private keys and signs transactions. The coins are never "in" the wallet; they are records on the chain that only your key can spend.'''),
     RUN('''
     import hashlib
 
@@ -191,7 +191,7 @@ blocks = [
     weak = int.from_bytes(hashlib.sha256(b"password123").digest(), "big") % n
     print("brainwallet 'password123' gives the address:", address_from(weak)[1], " <- bots check these phrases all day")
     '''),
-    P('''The private key *is* the money, and the only protection is its entropy and its secrecy. There is no bank, no reset, no refund: lose the key and the coins are gone; leak it and they are taken. That puts the foundations chapter's lessons at the centre. A key made from a guessable phrase (a **brainwallet**) is emptied within seconds by bots; a key from a weak random-number generator has lost real money more than once (Android's `SecureRandom` in 2013; the Profanity vanity-address tool in 2022). Several practices exist for exactly this reason:'''),
+    P('''The private key *is* the money, and the only protection is its entropy and its secrecy. There is no bank, no reset, no refund: lose the key and the coins are gone; leak it and they are taken. That puts [the foundations chapter](#crypto)'s lessons at the centre. A key made from a guessable phrase (a **brainwallet**) is emptied within seconds by bots; a key from a weak random-number generator has lost real money more than once (Android's `SecureRandom` in 2013; the Profanity vanity-address tool in 2022). Several practices exist for exactly this reason:'''),
     P('''All of a wallet's keys come from one random number, through two standard steps. This is why the seed phrase is the whole wallet:'''),
     ASCII('''
       ⟪y:128-256 bits of entropy⟫ ──▶ ⟪b:12-24 words⟫ (BIP-39) ──▶ ⟪b:512-bit seed⟫ ──▶ ⟪c:master key⟫ (BIP-32)
@@ -206,7 +206,7 @@ blocks = [
       ⟪d:Write them down, keep them offline, and never type them into a website.⟫
     '''),
     UL('**Seed phrases (BIP-39).** A wallet generates 128 to 256 bits of entropy and encodes it as 12 to 24 words from a list of 2,048, with a checksum. Write the words down: they regenerate *every* key the wallet will ever make, through a tree derivation called an HD wallet (BIP-32). Whoever sees them owns everything, so never type them into a website.',
-       '**Hardware wallets** keep the keys in a secure element that signs but never reveals them (the HSM idea from the PKI chapter, in your pocket).',
+       '**Hardware wallets** keep the keys in a secure element that signs but never reveals them (the HSM idea from [the PKI chapter](#crypto-pki), in your pocket).',
        '**Multisignature** wallets need *m* of *n* keys to spend (2 of 3, say), so no single stolen key is enough, and one lost key is survivable: dual control, applied to money.',
        '**Custodial** services (an exchange) hold the keys for you: easier, but you now trust them, and exchange failures (Mt. Gox, 2014) have lost customers\' funds. "Not your keys, not your coins" is the slogan for the trade-off.'),
 
@@ -288,7 +288,7 @@ blocks = [
         ['**Bridge and validator compromise**', 'the keys or logic that move assets between chains are attacked', 'Ronin 2022 (validator keys stolen, about $600 million); Wormhole 2022 (a signature-verification flaw)', 'more validators, hardware keys, rigorous verification'],
         ['**Deanonymisation**', 'transaction graphs link addresses to people through exchanges and patterns', 'routine blockchain analytics', 'treat the ledger as public; privacy tools carry legal risk'],
     ], 'Where blockchains go wrong'),
-    P('''Notice the pattern again. The hash chain and the signatures held up. The losses are almost all **keys, randomness, code and people**: the bottom rows of the first chapter's attack table.'''),
+    P('''Notice the pattern again. The hash chain and the signatures held up. The losses are almost all **keys, randomness, code and people**: the bottom rows of the attack table in [Cryptography Foundations](#crypto).'''),
 
     H2('When is a blockchain the right tool?', 'fit'),
     P('''A blockchain is **slow, expensive and public** compared with a database, and it only pays off in one situation: **several parties who do not trust each other need to share one history, and there is no trusted party they would all accept to keep it.** Ask in order:'''),

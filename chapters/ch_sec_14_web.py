@@ -33,6 +33,14 @@ blocks = [
       report-to csp
     '''),
     P('The **nonce** is a fresh random value in every response, repeated on the script tags you wrote yourself. A policy that lists `unsafe-inline` or a large public CDN protects against little. Introduce it with `Content-Security-Policy-Report-Only`, read the reports for a week, then make it real.'),
+    P('A second directive guards the other end. With `require-trusted-types-for \'script\'` the browser refuses ordinary strings wherever text can turn into code: `innerHTML`, `eval`, the address of a script. It accepts only values that went through a **policy** you wrote. So there is one place to check instead of a hundred, and a forgotten `innerHTML` fails on your own desk. Every browser has had this since February 2026.'),
+    CODE('js', '''
+    // header:  Content-Security-Policy: require-trusted-types-for 'script'; trusted-types clean
+    const clean = trustedTypes.createPolicy('clean', { createHTML: (text) => DOMPurify.sanitize(text) });
+
+    box.innerHTML = comment;                     // TypeError: This document requires 'TrustedHTML' assignment.
+    box.innerHTML = clean.createHTML(comment);   // cleaned first, then accepted
+    '''),
     H2('Who may read whose answer: origins and CORS', 'cors'),
     P('A script may read answers only from its own **origin**: same scheme, same host, same port. Without this rule any page could read your mail in the background. Sometimes you want an exception, for example for your own app on another domain. The server grants it with CORS headers.'),
     LAB('cors', 'Let a foreign page ask for data. Look at what is blocked: the request may well arrive, and it is the **answer** that the script may not read. Then find the combination with cookies that browsers refuse on principle.'),

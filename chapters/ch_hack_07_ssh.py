@@ -86,7 +86,7 @@ blocks = [
     P('''SSH supports several ways to authenticate, offered in order and tried until one works or the list runs out: public key, then (if enabled) keyboard-interactive and password. A server that still accepts a password at all is a server that can be **guessed against**, and
     because the only cost to a remote attacker is time, Internet-wide background noise against port 22 is constant. `sshd` logs every attempt, successful or not, which is why this is one of the best-understood signals in all of defensive logging.'''),
     P('''Two attack shapes look different in a log, and the difference matters for the response. **Brute force** is one account, many passwords, usually from one source: `MaxAuthTries` (default 6) caps attempts per connection, so the source reconnects repeatedly.
-    **Password spraying** is many accounts, one or a few passwords each, often from one source and sometimes from many: it is built to stay under per-account lockout thresholds. The practice terminal\'s `sec/auth.txt` (introduced in [chapter 1](#hack-rules)) has an example of each,
+    **Password spraying** is many accounts, one or a few passwords each, often from one source and sometimes from many: it is built to stay under per-account lockout thresholds. The practice terminal\'s `sec/auth.txt` (introduced in [Rules, Law and Your Lab](#hack-rules)) has an example of each,
     from the same two source addresses you have already met.'''),
     WIDGET('hkspray'),
     WIDGET('sim', cwd='~/lab', chapter='hack-ssh'),
