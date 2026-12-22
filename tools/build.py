@@ -203,6 +203,8 @@ def assemble():
     for p in sorted(glob.glob(os.path.join(ROOT, 'data/new/*.json'))):
         with open(p, encoding='utf-8') as f:
             new.append(json.load(f))
+    if not new:
+        sys.exit('data/new/ is empty. Run python3 tools/chapters.py first: it writes the chapters from chapters/.')
     book['chapters'] = place(merge_chapters(book['chapters'], new, parts), parts)
     book['new'] = len(new)
     return book

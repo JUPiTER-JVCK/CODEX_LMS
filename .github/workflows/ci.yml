@@ -164,9 +164,9 @@ jobs:
           git diff --exit-code -- src/ws-labs.js
       - name: The Apex labs and the SQLite pack are up to date
         run: |
+          python3 tools/chapters.py
           npm run apex
           git diff --exit-code -- src/ws-apex.js src/packs/apex.js.gz packages/apex/used.json
-          python3 tools/chapters.py
           python3 tools/sqllab.py --check
       - name: Type-check the Apex labs
         run: npx tsc --noEmit -p packages/apex
