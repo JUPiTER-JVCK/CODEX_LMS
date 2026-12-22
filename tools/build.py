@@ -26,7 +26,7 @@ Outputs:
 
 Usage: python3 tools/build.py
 """
-import base64, json, os, re, glob
+import base64, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
