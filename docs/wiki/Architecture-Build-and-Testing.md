@@ -73,7 +73,8 @@ The [CI workflow](../../.github/workflows/ci.yml) is the source for exact comman
 | `apple-app` | CodexCore tests, a signed universal Mac Release build, bundled resources, and an iOS Simulator build. |
 | `bundle` | The browser and Node behavior of the single-file release, including embedded Python, archive extraction, and terminal interaction. |
 | `package` | The all-in-one package for the Mac, unpacked again, with its signature and all checksums. |
-| `prerelease` | A prerelease from a build of `main`, once all other jobs have passed. |
+| `prerelease` | A prerelease from a build of `main`, once all the jobs above have passed. |
+| `wiki` | Copies `docs/wiki/` to the GitHub wiki from a build of `main`, under the same condition. |
 
 For local browser checks, install the Playwright version pinned in the workflow, install Chromium with `python3 -m playwright install chromium`, and serve `dist/` on port 8765. For local native builds, see the [Apple app guide](Apple-App-macOS-and-iOS.md).
 
@@ -93,7 +94,11 @@ Every run on `main` that passes becomes a prerelease with that number and the fi
 
 The [second workflow](../../.github/workflows/release-mac.yml) builds the files for a release that you publish by hand under a tag of your own.
 
-## Preview the GitHub Wiki sync
+## The GitHub Wiki
+
+The wiki on GitHub is a copy of `docs/wiki/`. Each build of `main` that passes every check publishes it, so edit the files here and not the wiki itself: the next build writes over changes made there.
+
+### Preview or copy by hand
 
 Use a separate checkout of the repository's Wiki after the first Wiki page exists. Run these commands from the repository root.
 

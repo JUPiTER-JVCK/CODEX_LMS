@@ -355,3 +355,40 @@ jobs:
             --title "CODEX_LMS $TAG (Build $GITHUB_RUN_NUMBER)" --generate-notes ${latest:+--notes-start-tag "$latest"} ||
             { echo "::error::$TAG was not published. If the workflow files on main are newer than this build, the next build takes its place."; exit 1; }
           echo "Prerelease [$TAG]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG)" >> "$GITHUB_STEP_SUMMARY"
+
+  wiki:
+    # The GitHub wiki is a copy of docs/wiki. A build of main that passed everything publishes it. Edit docs/wiki, not the
+    # wiki itself: the next build writes over changes made there (they stay in the wiki's history).
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [version, classic-site, examples, apex, projects, labs, tui, apple-app, bundle, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: wiki
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: book
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ github.repository }}.wiki
+          path: wiki
+      - name: Publish docs/wiki
+        run: |
+          # an older build that finishes late must not put old pages back
+          if [ "$(git -C book ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+            echo "main has moved on, so the next build publishes the wiki" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          book/tools/sync_wiki.sh --apply wiki
+          cd wiki
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The wiki is up to date" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update from docs/wiki at ${GITHUB_SHA::7}"
+          git push
+          echo "Published the [wiki]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/wiki)" >> "$GITHUB_STEP_SUMMARY"
