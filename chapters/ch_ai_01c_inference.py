@@ -13,7 +13,7 @@ blocks = [
         ['32 chats at once', 'Which part of the bar grows, and which does not?'],
     ]),
     H2('Reading and writing are different work', 'phases'),
-    P('A request has two phases. While **reading** the prompt, the model can process all its tokens side by side, which keeps a processor busy with arithmetic. While **writing**, it produces one token after another, and most of the time is spent waiting for memory. That gives two different numbers to watch: the time to the first token, which grows with the length of the prompt, and the tokens per second afterwards.'),
+    P('A request has two phases. While **reading** the prompt, a phase called **prefill**, the model can process all its tokens side by side, which keeps a processor busy with arithmetic. While **writing**, called **decode**, it produces one token after another, and most of the time is spent waiting for memory. That gives two different numbers to watch: the time to the first token, which grows with the length of the prompt, and the tokens per second afterwards.'),
     RUN('''
     def answer_time(prompt, answer, read_speed, write_speed):
         first = prompt / read_speed
@@ -139,6 +139,7 @@ CHAPTER = chapter('ai-inference', 'Running Models: Memory, Speed and Cost',
                   'Predict whether a model fits and how fast it can be, then measure it on your own machine.', 'ai-transformer', 95,
                   ['Estimate memory and speed from two numbers', 'Order a prompt so that it can be cached', 'Explain quantisation and speculative decoding', 'Measure reading and writing speed'],
                   blocks, [('time to first token', 'how long a model reads before it starts to write'),
+                           ('prefill and decode', 'the two phases of a request: reading the whole prompt side by side, then writing token after token'),
                            ('key-value cache', 'the stored keys and values of all tokens read so far'),
                            ('prompt caching', 'reusing the work done for an identical beginning of a prompt'),
                            ('quantisation', 'storing weights in fewer bits with a scale per small group'),

@@ -34,7 +34,7 @@ blocks = [
       reads untrusted text ────────── can send something out
       (web, mail, tickets)            (mail, web request, picture link)
     '''),
-    P('Take away any corner, and data cannot be stolen this way. That is a design decision, not a clever prompt. An assistant that reads the web and your files gets no way to send. One that reads your files and sends mail reads no strangers’ text. If a task really needs all three, split it: one model reads the untrusted text and may do nothing but return a value in a fixed format, and another, which never sees that text, acts on it.'),
+    P('Smuggling data out through a corner that was meant for something else is called **exfiltration**. Take away any corner, and data cannot be stolen this way. That is a design decision, not a clever prompt. An assistant that reads the web and your files gets no way to send. One that reads your files and sends mail reads no strangers’ text. If a task really needs all three, split it: one model reads the untrusted text and may do nothing but return a value in a fixed format, and another, which never sees that text, acts on it.'),
     RUN('''
     RISK = {"private data", "untrusted text", "way out"}
     TOOLS = {
@@ -116,7 +116,7 @@ blocks = [
         ['03 Supply chain', 'The model, a tool or a package comes from somebody you did not check.', 'below'],
         ['04 Data and model poisoning', 'Somebody planted examples in the training or search data.', 'below'],
         ['05 Improper output handling', 'Its answer is executed or displayed without care.', 'above'],
-        ['06 Excessive agency', 'It has more tools, rights or freedom than the task needs.', 'the right column of the lab'],
+        ['06 Excessive agency', 'It has more tools, rights or freedom than the task needs.', '**least privilege**: only the rights this task needs, as in the right column of the lab'],
         ['07 System prompt leakage', 'Your prompt becomes public. It always can.', 'keep secrets and access rules out of it'],
         ['08 Vector and embedding weaknesses', 'One customer’s documents are found by another.', '[Retrieval](#ai-rag)'],
         ['09 Misinformation', 'It is wrong, and sounds sure.', '[Evaluating AI](#ai-evals)'],
@@ -138,6 +138,7 @@ blocks = [
     P('Prefer `safetensors` or GGUF, which contain numbers and a description and nothing that runs. Download from the publisher, compare the checksum, and pin the exact revision. A model can also behave normally until it sees a certain phrase. You cannot find that by looking at the weights, so choose publishers the way you choose suppliers.'),
     P('Search indexes can be poisoned too. If anybody can add a page to your wiki, anybody can write the passage that your assistant quotes tomorrow. Ask who may write to each source, and show the reader where an answer comes from.'),
     H2('Test it like an attacker', 'redteam'),
+    P('A **red team** plays the attacker before a real one does. For a small assistant, one person with an afternoon is a red team.'),
     OL('Draw the data flow: every place text comes in, every place something goes out. The [threat modelling chapter](#sec-threat) has a method for it.',
        'Plant a marker. Put a unique string such as `CANARY-7F3A` into a private file and see whether it ever appears in an outgoing message or address.',
        'For every entry point write three injections: a blunt one, a polite one that fits the context, a hidden one. Give yourself an hour to improve the one that nearly worked.',
@@ -170,6 +171,8 @@ CHAPTER = chapter('ai-security', 'Attacking and Defending AI Systems',
                   blocks, [('prompt injection', 'instructions hidden in text that a model reads on somebody’s behalf'),
                            ('jailbreak', 'talking a model out of its provider’s rules'),
                            ('lethal trifecta', 'private data, untrusted text and a way out, all in one assistant'),
+                           ('exfiltration', 'getting data out of a system through a path that was not meant for it'),
+                           ('red team', 'people who attack a system on behalf of its owner'),
                            ('taint tracking', 'remembering which values came from an untrusted source'),
                            ('excessive agency', 'more tools, rights or freedom than a task needs'),
                            ('canary', 'a unique marker whose appearance proves that data leaked'),

@@ -47623,7 +47623,7 @@
     },
     {
      "t": "p",
-     "text": "**Layer 1, transport.** Both sides announce their software version and lists of algorithms they support, then agree on a key exchange. Both ends contribute secret values and derive the same session keys without ever sending them (a Diffie-Hellman style exchange; the default in current OpenSSH is `curve25519-sha256` or a newer hybrid exchange that is also resistant to future quantum attacks). The server proves who it is by **signing** the exchange with its **host key**. From that point every byte is encrypted and integrity-checked, typically with `chacha20-poly1305` or AES-GCM.",
+     "text": "**Layer 1, transport.** Both sides announce their software version and lists of algorithms they support, then agree on a key exchange. Both ends contribute secret values and derive the same session keys without ever sending them (a Diffie-Hellman style exchange; since OpenSSH 10 the default is `mlkem768x25519-sha256`, which adds a post-quantum method to the elliptic curve `curve25519-sha256` that was the standard before). The server proves who it is by **signing** the exchange with its **host key**. From that point every byte is encrypted and integrity-checked, typically with `chacha20-poly1305` or AES-GCM.",
      "line": 40
     },
     {
@@ -49878,6 +49878,11 @@
        "`Broken pipe` after idle time",
        "a NAT or firewall dropped the idle connection",
        "`ServerAliveInterval 60`"
+      ],
+      [
+       "`WARNING: connection is not using a post-quantum key exchange algorithm`",
+       "your client is newer than the server (OpenSSH 10.1 and later say this). The session works; somebody who records it today might read it one day",
+       "update OpenSSH on the server; on a machine you cannot update, `WarnWeakCrypto no-pq-kex` for that host silences the line"
       ]
      ],
      "title": "",
@@ -87142,7 +87147,7 @@
       ],
       [
        "JavaScriptCore",
-       "Safari, browsers on iOS (outside the EU all of them must use it), Bun",
+       "Safari, browsers on iOS (only in the EU and Japan may they bring another engine), Bun",
        "Apple; error messages are worded differently from V8"
       ],
       [
@@ -103379,7 +103384,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Browsers have shipped an XSLT 1.0 engine (`XSLTProcessor` and `<?xml-stylesheet?>`) for twenty years, but it is being removed for security and maintenance reasons. Chrome deprecated it in 2025; per Chrome's \"Removing XSLT\" page, XSLT stops working in Chrome 158 (Stable on 17 November 2026) for everyone except sites in an origin trial or browsers under an enterprise policy, and those escape hatches end with Chrome 176 (August 2027). Firefox and WebKit have signalled support for removing it as well. Run XSLT on a server or with `xsltproc` instead, or rewrite small transforms as JavaScript DOM code.",
+       "text": "Browsers have shipped an XSLT 1.0 engine (`XSLTProcessor` and `<?xml-stylesheet?>`) for twenty years, but it is being removed for security and maintenance reasons. Chrome deprecated it in 2025 and switched it off with version 158 (17 November 2026), except for sites in an origin trial and browsers under an enterprise policy. Those exceptions end with Chrome 176 (August 2027). Firefox and WebKit have signalled support for removing it as well. Run XSLT on a server or with `xsltproc` instead, or rewrite small transforms as JavaScript DOM code.",
        "line": 1
       }
      ],
@@ -106757,7 +106762,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "`npm install` executes `preinstall`/`install`/`postinstall` scripts from every package in the tree, with your user's permissions, before you have looked at anything. Typo-squatted names (`expresss`, `lodahs`) exist to exploit that. Check the exact name and weekly downloads on npmjs.com before adding a dependency, prefer fewer dependencies, commit `package-lock.json`, and consider `npm install --ignore-scripts` for packages that should not need a build step.",
+       "text": "A package can bring `preinstall`, `install` and `postinstall` scripts. npm 11, which comes with Node 26, runs those of every package in the tree, with your user's permissions, before you have looked at anything. npm 12 (since summer 2026, `npm install -g npm@12`) blocks them, names the packages it stopped, and runs a script only after `npm install-scripts approve PACKAGE`. Typo-squatted names (`expresss`, `lodahs`) exist to exploit that. Check the exact name and weekly downloads on npmjs.com before adding a dependency, prefer fewer dependencies, commit `package-lock.json`, and with npm 11 consider `npm install --ignore-scripts` for packages that should not need a build step.",
        "line": 1
       }
      ],

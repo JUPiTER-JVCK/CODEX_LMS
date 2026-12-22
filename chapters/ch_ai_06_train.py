@@ -93,7 +93,7 @@ blocks = [
     {'loss': '0.3647', …, 'epoch': '1.667'}
     {'loss': '0.3412', …, 'epoch': '2'}
     '''),
-    P('A falling loss is pleasant and proves little. The 40 questions that were set aside decide.'),
+    P('A falling loss is pleasant and proves little. A model with enough weights can learn 360 examples by heart and still fail on the next one, which is called **overfitting**. The 40 questions that were set aside decide.'),
     FILE('try_it.py', '''
     import json, os
     from peft import PeftModel
@@ -197,6 +197,7 @@ CHAPTER = chapter('ai-train', 'Training and Fine-Tuning',
                   ['Name the stages that turn a text predictor into an assistant', 'Fine-tune a small model and measure the result', 'Decide between prompting, retrieval, code and fine-tuning', 'Explain what preference training rewards'],
                   blocks, [('pretraining', 'learning to predict the next token of a very large amount of text'),
                            ('fine-tuning', 'continuing the training of a finished model on your own examples'),
+                           ('overfitting', 'learning the training examples themselves instead of the rule behind them'),
                            ('LoRA', 'training two thin tables next to each large one instead of the table itself'),
                            ('rank', 'the number of components in a LoRA adapter'),
                            ('distillation', 'training a small model on the answers of a large one'),

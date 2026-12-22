@@ -54,6 +54,7 @@ blocks = [
     TABLE(['Link key', 'What it is', 'Consequence'], [
         ['**Well-known default** (`ZigBeeAlliance09`)', 'a key printed in the public specification, built into older and many cheaper devices', 'anyone listening during a join can decrypt the network key; the network is only as safe as the moment of joining'],
         ['**Install code** (Zigbee 3.0)', 'a per-device random code, printed on the device or box, hashed into a link key the trust center is told about', 'a join is protected by a secret that never crosses the air; the sticker must not leak'],
+        ['**Dynamic link key** (Zigbee PRO 2023, Zigbee 4.0)', 'joiner and trust center agree on a fresh key with elliptic curves (SPEKE on Curve25519); the well-known key or the install code only proves who takes part', 'a recording of the join no longer gives the network key away; the device can renew its key later'],
         ['**Distributed or Touchlink**', 'networks without a trust center, and the lighting "Touchlink" commissioning by proximity', 'a different trust model, with its own published weaknesses (below)'],
     ], 'How a joiner gets the network key'),
     P('''After joining, the trust center can issue a **unique, per-device link key** (a "trust-center link key") and can change the network key by sending the new key, a **key sequence number**, and a switch command. Devices that miss the update drop off the network until they rejoin, which is why many networks never rotate it in practice.'''),
@@ -79,7 +80,7 @@ blocks = [
     ''' + th(1, 75, 94) + '''  19 encrypted bytes: the MLE command (Link Request) and its TLVs
     ''' + th(1, 94, 98) + '''                  MIC: 4 bytes of AES-CCM'''),
     H3('Keys: one master key, many derived keys'),
-    P('''A Thread network has one **network master key**, a 128-bit secret. It is never used directly. The keys that protect packets are *derived* from it for each **key sequence number** `n`:'''),
+    P('''A Thread network has one **network master key** (newer versions of the specification and most tools simply say **network key**), a 128-bit secret. It is never used directly. The keys that protect packets are *derived* from it for each **key sequence number** `n`:'''),
     ASCII('''
       ⟪b:HMAC-SHA-256⟫( ⟪y:master key⟫ ,  ⟪g:n as 4 bytes, big-endian⟫  ||  ⟪g:"Thread"⟫ )    gives 32 bytes
                                                                      │

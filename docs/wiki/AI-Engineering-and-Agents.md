@@ -8,13 +8,13 @@ Follow the thirteen AI chapters in the [curriculum map](Curriculum-and-Book-Map.
 | Inside a Transformer | Query, key, value, heads, position, residual, logits, perplexity |
 | Running Models | Prefill, decode, KV cache, quantisation, speculative decoding, batching |
 | AI APIs | Requests, responses, streaming, event stream, gateways, router, rate limit, Retry-After |
-| Prompts, Structured Output and Context | Examples, schema, context, compaction, prompt caching |
-| Retrieval | Chunks, embeddings, BM25, reranking, recall, citation |
+| Prompts, Structured Output and Context | Examples, schema, context budget, compaction, regression |
+| Retrieval | Chunks, embeddings, BM25, hybrid search, reranker, recall, citation |
 | AI Agents | Tool calls, tool schemas, dispatch, permissions, sandbox, memory, hooks, MCP, skills |
 | MCP | Tools, resources, prompts, JSON-RPC, stateless, elicitation |
 | AI Systems | SDK, agent harness, orchestration, workers, A2A, observability, telemetry, evaluation |
-| Evaluating AI | Judge, confidence, regression, cost |
-| Attacking and Defending AI Systems | Prompt injection, exfiltration, least privilege, red team |
+| Evaluating AI | Held-out set, interval, paired comparison, judge, contamination, cost |
+| Attacking and Defending AI Systems | Prompt injection, lethal trifecta, exfiltration, least privilege, red team |
 | Training and Fine-Tuning | Pretraining, LoRA, preference, distillation, overfitting |
 | Images from Noise | Diffusion, noise, guidance, latent |
 

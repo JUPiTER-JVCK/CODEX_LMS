@@ -14,24 +14,39 @@ blocks = [
     P('''[Active Reconnaissance](#hack-enum) covered reading the version banner and treating it as a hypothesis, not a fact. SSH offers one further question before any authentication happens: which **algorithms** does the server offer for key exchange,
     host key type, ciphers and MAC? Servers that still offer old ones (`diffie-hellman-group1-sha1`, `arcfour`, 1024-bit Diffie-Hellman groups) are usually also behind on patches generally, so the algorithm list is a quick, non-intrusive signal.'''),
     TERM('''
-        $ ssh -Q kex
-        diffie-hellman-group14-sha256
+        $ ssh -Q kex | tail -6
+        mlkem768nistp256-sha256
         curve25519-sha256
+        curve25519-sha256@libssh.org
+        sntrup761x25519-sha512
         sntrup761x25519-sha512@openssh.com
+        mlkem768x25519-sha256
         $ nmap --script ssh2-enum-algos -p 22 192.168.1.50
         PORT   STATE SERVICE
         22/tcp open  ssh
         | ssh2-enum-algos:
-        |   kex_algorithms: (9)
+        |   kex_algorithms: (10)
+        |       mlkem768x25519-sha256
+        |       sntrup761x25519-sha512
+        |       sntrup761x25519-sha512@openssh.com
         |       curve25519-sha256
-        |       diffie-hellman-group14-sha256
+        |       curve25519-sha256@libssh.org
+        |       ecdh-sha2-nistp256
+        |       ecdh-sha2-nistp384
+        |       ecdh-sha2-nistp521
+        |       ext-info-s
+        |       kex-strict-s-v00@openssh.com
+        |   server_host_key_algorithms: (5)
+        |       ssh-ed25519
+        |       ...
         |   encryption_algorithms: (6)
         |       chacha20-poly1305@openssh.com
-        |       aes256-gcm@openssh.com
+        |       aes128-gcm@openssh.com
+        |       ...
         |_  compression_algorithms: (2)
         '''),
     P('''`ssh -Q kex` (and `-Q cipher`, `-Q key`) lists what your *own* client supports; the nmap script asks a server what it offers. Comparing the two on machines you administer is how you notice that an old appliance still accepts something the current OpenSSH defaults
-    dropped years ago.'''),
+    dropped years ago. This server is current (OpenSSH 10.6; `...` marks lines left out). Its first choice mixes an elliptic curve with a post-quantum method, so a recorded session stays closed even to a later quantum computer. `kex-strict-s-v00` is not an algorithm at all. It is a signal that the server closes the **Terrapin** hole of 2023, in which somebody on the path could cut messages out of the beginning of a connection unnoticed. A server without that line has not been updated since.'''),
 
     H2('The host key: proving the server is who it says', 'hostkey'),
     P('''The first time you connect to a new host, SSH shows you a fingerprint and asks you to accept it: this is **trust on first use (TOFU)**. There is no authority vouching for the key, the way a certificate authority vouches for a TLS certificate; you are trusting that nobody intercepted

@@ -61,9 +61,9 @@ blocks = [
     inside these pages, is a **server**: an ordinary program that waits on a port and answers whoever connects. Nothing about the
     hardware makes something a server. In this chapter you will run servers on your Mac, look inside the request loop that every
     web framework hides, learn how Linux and macOS keep a server running after you log out, read server logs like a sysadmin, and
-    route requests with nginx, the reverse proxy in front of a large share of the web. The chapters on either side build on this one:
-    [Web APIs](#apis), just before it, covers what servers offer; [Cloud Computing](#cloud), next, is where most of them now run; and the
-    Security part after that explains how they protect what they serve.'''),
+    route requests with nginx, the reverse proxy in front of a large share of the web. The chapters around it build on this one:
+    [Web APIs](#apis), in the part before, covers what servers offer; [Inside the Operating System](#os-internals), next, opens the kernel
+    they stand on; [Cloud Computing](#cloud) is where most of them now run; and the Security part explains how they protect what they serve.'''),
 
     H2('What a server really is', 'model'),
     P('''A server is a process that asks the kernel for a listening socket on an address and port, then loops: accept a connection,

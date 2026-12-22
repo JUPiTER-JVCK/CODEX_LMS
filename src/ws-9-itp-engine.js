@@ -310,7 +310,7 @@
     c.selfIssued = c.subject === c.issuer;
     return c;
   }
-  // RFC 6125: a wildcard stands for exactly one whole left-most label.
+  // RFC 9525: a wildcard stands for exactly one whole left-most label.
   function nameMatches(pattern, host) {
     pattern = pattern.toLowerCase(); host = host.toLowerCase().replace(/\.$/, '');
     if (pattern === host) return true;

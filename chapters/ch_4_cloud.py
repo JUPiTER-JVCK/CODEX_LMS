@@ -2,7 +2,7 @@ from lib import *
 
 blocks = [
     P('''"The cloud" is other people's computers, rented by the minute through an API. That sentence is glib but useful: everything in
-    the last three chapters still applies. Cloud servers are Linux machines running services behind reverse proxies, managed through
+    this part so far still applies. Cloud servers are Linux machines running services behind reverse proxies, managed through
     REST APIs, protected with TLS and signed requests. What changes is that the network, the disks, the firewalls and even the
     permissions are now software you configure, mostly with JSON, and mistakes are one API call away from the whole internet. This chapter
     uses AWS names because they are the most common, and gives the Azure and Google Cloud equivalents. You do not need an account to do
@@ -436,7 +436,7 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
             compare.'''),
             H3('4. Deploy (optional, with a budget alarm in place)'),
             UL('Push the image to a registry (GitHub Container Registry is free for public images).',
-               'Run it on a managed container platform (Cloud Run, Azure Container Apps, or AWS App Runner or ECS on Fargate), described in Terraform or OpenTofu.',
+               'Run it on a managed container platform (Cloud Run, Azure Container Apps, or Amazon ECS on Fargate), described in Terraform or OpenTofu.',
                'Give it a role with no permissions at all, since it needs none, and confirm with the provider\'s IAM tools.',
                'Point `watch_api.zsh` from Server Basics at the public URL, then `terraform destroy` and check the bill the next day.'),
             H3('5. Stretch goals'),

@@ -39,7 +39,7 @@ blocks = [
     '''),
     P('`dateutil` is a real trap: the package that provides `import dateutil` is called `python-dateutil`. The name you import and the name you install are not always the same, and attackers know the list of differences.'),
     H2('Write down exactly what you use', 'lock'),
-    P('A **lock file** records every package, direct and indirect, with its version and the hash of its file. Installing from it gives the same bytes on every machine, or fails.'),
+    P('A **lock file** records every package, direct and indirect, with its version and the hash of its file. Installing from it gives the same bytes on every machine, or fails. The second danger is that a package may run a program of its own while it is being installed. npm 12 blocks these install scripts until you approve a package by name, and writes your approval into `package.json` under `allowScripts`. npm 11, which comes with Node 26, still runs them, so switch them off yourself:'),
     SH('''
     npm ci --ignore-scripts                               # exactly package-lock.json, no install scripts
     uv sync --locked                                      # exactly uv.lock
