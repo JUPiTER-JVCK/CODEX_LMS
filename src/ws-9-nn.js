@@ -146,11 +146,11 @@
     };
     graph.el.addEventListener('pointermove', e => { const f = pick(e) || null; if (String(f) !== String(focus)) { focus = f; big.draw(); graph.draw(); } graph.el.style.cursor = f ? 'pointer' : ''; });
     graph.el.addEventListener('pointerleave', () => { focus = null; big.draw(); graph.draw(); });
-    right.append(h('p', { class: 'vz-note', text: 'Thick lines are large weights. Point at a neuron to see its picture in the large square.' }));
+    right.append(h('p', { class: 'vz-note', text: 'Thick lines are large weights. Point at a neuron to see its picture in the large square. The curve below is the loss, pass by pass.' }));
     const curve = V.canvas(right, 'Loss on the training points and on the held-out points', () => 92, (c, w, ht, colour) => {
       const top = Math.max(0.75, ...history.map(p => Math.min(1.5, Math.max(p[0], p[1])))), px = i => 4 + i * (w - 74) / Math.max(1, history.length - 1), py = v => 6 + (1 - Math.min(v, top) / top) * (ht - 14);
       c.strokeStyle = colour('--ch-grid'); c.lineWidth = 1; [0, 0.5, 1].forEach(t => { c.beginPath(); c.moveTo(4, py(t * top)); c.lineTo(w - 70, py(t * top)); c.stroke(); });
-      c.fillStyle = colour('--mute'); c.font = '12px ' + colour('--font-ui'); c.textBaseline = 'top'; c.fillText('loss', w - 62, 0);
+      if (history.length < 2) return;
       [['--ch-1', 'training', 0], ['--ch-2', 'held out', 1]].forEach(([k, label, j]) => {
         c.beginPath(); history.forEach((p, i) => i ? c.lineTo(px(i), py(p[j])) : c.moveTo(px(i), py(p[j]))); c.strokeStyle = colour(k); c.lineWidth = 2; c.stroke();
         const end = history[history.length - 1], other = end[1 - j], gap = Math.abs(py(end[j]) - py(other)) < 13 ? ((end[j] > other || (end[j] === other && j === 0)) ? -7 : 7) : 0;

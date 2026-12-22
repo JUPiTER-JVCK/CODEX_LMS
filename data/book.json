@@ -37685,6 +37685,11 @@
        "`CAA`",
        "Which certificate authorities may issue certificates for the domain",
        "`0 issue \"letsencrypt.org\"`"
+      ],
+      [
+       "`HTTPS`",
+       "How to reach a web site: protocols such as HTTP/3, address hints, and the key for Encrypted Client Hello (RFC 9460). Browsers ask for it together with `A` and `AAAA`",
+       "`1 . alpn=\"h3,h2\"`"
       ]
      ],
      "title": "",
@@ -38333,7 +38338,8 @@
       }
      ],
      "gotchas": [
-      "Field names differ between registries (`Registry Expiry Date`, `Expiration Date`, `paid-till`), so grep case-insensitively with alternations."
+      "Field names differ between registries (`Registry Expiry Date`, `Expiration Date`, `paid-till`), so grep case-insensitively with alternations.",
+      "WHOIS is on its way out. Since January 2025 the registries of generic domains such as `.com` need not answer it. Its successor is **RDAP**, which returns the same facts as JSON over HTTPS: `curl -sL https://rdap.org/domain/example.com | jq .events`."
      ],
      "notes": [],
      "line": 332
@@ -39862,7 +39868,7 @@
       },
       {
        "t": "p",
-       "text": "It is a teaching tool, not a production server: no TLS, no authentication, one request handled per thread, and it will happily list every file in the folder you gave it. It answers with `HTTP/1.0` by default and closes the connection after each response.",
+       "text": "It is a teaching tool, not a production server: no authentication, TLS only if you hand it a certificate (`--tls-cert` and `--tls-key`, Python 3.14 and later), one request handled per thread, and it will happily list every file in the folder you gave it. It answers with `HTTP/1.0` by default and closes the connection after each response.",
        "line": 3
       }
      ],
@@ -40349,6 +40355,13 @@
        "yes",
        "yes",
        "no"
+      ],
+      [
+       "`QUERY`",
+       "read with a body, such as a long search (RFC 10008, 2026; support is still arriving)",
+       "yes",
+       "yes",
+       "yes"
       ]
      ],
      "title": "",

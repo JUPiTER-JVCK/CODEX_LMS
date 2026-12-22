@@ -281,6 +281,7 @@ blocks = [
     print("Serving https://localhost:8443/", flush=True)
     srv.serve_forever()
     '''),
+    P('Since Python 3.14 the built-in server can do the same without a program: `python3 -m http.server 8443 --bind 127.0.0.1 --tls-cert server.crt --tls-key server.key`.'),
     P('Then connect from a second tab. curl refuses until you give it the CA, exactly as a browser would refuse an unknown issuer:'),
     TERM('''
     $ echo 'hello over TLS' > index.html
