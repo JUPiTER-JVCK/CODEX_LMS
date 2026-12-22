@@ -1,0 +1,1884 @@
+{
+ "source": "https://github.com/penpalabs/apex",
+ "commit": "e6560317d2a11bda3e2fa3be966ca6183969a271",
+ "labs": {
+  "transistor": {
+   "file": "TransistorSection",
+   "name": "TransistorSection",
+   "title": "Transistors → logic gates",
+   "about": "The bottom of the stack. A transistor is a voltage-controlled switch: NMOS conducts when its gate is high, PMOS when low. Wire a PMOS pull-up and NMOS pull-down together and you get a CMOS gate — an inverter, a NAND, a NOR. And NAND alone is universal: every other gate is built from it. Toggle inputs to watch the transistors conduct, then build any gate from NAND. Everything above — the adder, the ALU, the flip-flop — is just billions of these."
+  },
+  "adder": {
+   "file": "AdderSection",
+   "name": "AdderSection",
+   "title": "The binary adder — how gates do arithmetic",
+   "about": "Every sum a CPU computes is built from one tiny circuit: the full adder (two bits plus a carry in gives a sum bit and a carry out). Chain eight of them and the carry ripples from the low bit up, exactly like carrying in decimal. Drag two numbers and watch the carry propagate, then see why the worst case (255 + 1, a full ripple) is the delay that pushes real ALUs to carry-lookahead."
+  },
+  "latch": {
+   "file": "LatchSection",
+   "name": "LatchSection",
+   "title": "The flip-flop — how a circuit remembers a bit",
+   "about": "The adder forgets; memory needs feedback. Cross-couple two NOR gates and the pair locks into a stable 0 or 1 and holds it. That is an SR latch. Add a clock edge and you get a D flip-flop, the storage element behind CPU registers and SRAM cache. Set, reset, and hold a latch, then clock a flip-flop and watch it capture data only on the rising edge."
+  },
+  "alu": {
+   "file": "AluSection",
+   "name": "AluSection",
+   "title": "The ALU — how a CPU computes",
+   "about": "The arithmetic logic unit is the adder plus a few logic gates, with a multiplexer that an opcode uses to pick which result to keep. It computes add, subtract, and, or, xor, shifts, and compare all at once and selects one, raising the Z/N/C/V flags that turn a comparison into a branch. Pick an operation and two operands and watch the result and flags."
+  },
+  "cpucycle": {
+   "file": "CpuCycleSection",
+   "name": "CpuCycleSection",
+   "title": "How a CPU runs one instruction",
+   "about": "Fetch, decode, execute, writeback — the loop every processor runs billions of times a second. A narrated walkthrough lights up each stage on the datapath and flows the bus that carries the data, then hands you a step button to run a tiny three-instruction program and watch the program counter walk it."
+  },
+  "membus": {
+   "file": "MemBusSection",
+   "name": "MemBusSection",
+   "title": "Address decoding & the memory bus",
+   "about": "ROM, RAM, and every I/O device sit on one shared address and data bus. When the CPU puts out an address, exactly one chip must answer — address decoding reads the high bits and asserts a single chip-select line, waking one device and keeping the rest off the bus. This is also why I/O is memory-mapped: a device is just an address range. Type an address and watch the decoder pick the chip."
+  },
+  "pipeline": {
+   "file": "PipelineSection",
+   "name": "PipelineSection",
+   "title": "Pipeline hazards & forwarding",
+   "about": "Why a CPU can’t just start one instruction every cycle. Edit an instruction stream and toggle forwarding: watch dependent instructions shift right (that gap is a stall), the ALU chain snap back-to-back once bypassing is on, and the load-use hazard that even forwarding can’t avoid."
+  },
+  "branchpredict": {
+   "file": "BranchPredictSection",
+   "name": "BranchPredictSection",
+   "title": "Branch prediction",
+   "about": "How a CPU guesses which way a branch goes before it knows, so the pipeline doesn't stall. Step a 2-bit saturating counter through a branch-outcome pattern and watch the hysteresis at work — then compare its mispredictions against a 1-bit predictor on the loop-exit pattern, where the extra bit halves the misses."
+  },
+  "oooexec": {
+   "file": "OooExecSection",
+   "name": "OooExecSection",
+   "title": "Out-of-order execution",
+   "about": "Why a modern CPU runs your instructions in a different order than you wrote them — and still gets the right answer. An in-order core stalls everything behind a cache-missing load; an out-of-order core issues each instruction the moment its inputs are ready, and register renaming removes false dependencies so only true data dependencies constrain it. Results still retire in program order. Edit a program and watch independent work slide under a load stall."
+  },
+  "cpucache": {
+   "file": "CpuCacheSection",
+   "name": "CpuCacheSection",
+   "title": "The CPU cache — sets, ways & the address split",
+   "about": "The small fast SRAM that hides main memory's ~100 ns latency behind ~1 ns hits, by exploiting locality. A physical address splits into tag / set-index / byte-offset; the index picks a set, and the tag is compared against every way in it — a hit is fast, a miss fetches the 64-byte line and evicts the least-recently-used way. Change the associativity and run access patterns to watch conflict misses appear on a direct-mapped cache and vanish on a set-associative one."
+  },
+  "memorystory": {
+   "file": "MemoryStorySection",
+   "name": "MemoryStorySection",
+   "title": "Memory, up close — a guided tour",
+   "about": "The same idea from the outside in. A narrated fly-through zooms from a RAM stick down through one chip, into the cell grid, to a single transistor-and-capacitor — then hands you the controls to write a bit, read it, and watch the charge leak away. It plays like an explainer, but the last scene is yours to drive."
+  },
+  "dram": {
+   "file": "DramSection",
+   "name": "DramSection",
+   "title": "How RAM works — DRAM, rows & the row buffer",
+   "about": "Main memory is a grid of leaky capacitors that must be refreshed 64 times a second. An access decodes a physical address into (bank, row, column), activates the row into a one-row-wide buffer, then reads a column out. That buffer is a cache — so sequential access hits the open row and flies, while random access keeps conflicting and paying a precharge. Decode an address and run access patterns to see the 3× latency swing."
+  },
+  "ssd": {
+   "file": "SsdSection",
+   "name": "SsdSection",
+   "title": "How an SSD works — flash & the FTL",
+   "about": "Flash reads and writes a page but can only erase a whole block, and a page can't be overwritten in place. So an SSD never overwrites: the flash translation layer writes a fresh page, remaps it, and marks the old one stale, then garbage-collects blocks to reclaim space. That copying is write amplification, and erases are spread for wear leveling. Write pages and watch the FTL, GC, and wear play out."
+  },
+  "io": {
+   "file": "IoSection",
+   "name": "IoSection",
+   "title": "Polling, interrupts & DMA — how the CPU talks to devices",
+   "about": "A disk or network card has bytes for memory. The CPU can poll (spin on a status register and copy each byte — simple but 100% busy), take an interrupt per byte (free between bytes but a fixed overhead each — a fast stream drowns it), or hand off to a DMA controller (program it once, get one interrupt at the end — constant CPU cost no matter the size). Slide the transfer size and watch where the CPU's time goes."
+  },
+  "gpu": {
+   "file": "GpuSection",
+   "name": "GpuSection",
+   "title": "GPU / SIMT — how parallel compute wins or stalls",
+   "about": "A GPU runs threads in lockstep groups of 32 (a warp), all executing the same instruction each cycle. That makes it brilliant at data-parallel work and brittle in two ways: a branch that splits a warp serializes both paths (divergence), and scattered memory accesses explode into many transactions instead of one (coalescing). Pick a branch pattern and a memory access pattern and watch efficiency soar or collapse."
+  },
+  "keystroke": {
+   "file": "KeystrokeSection",
+   "name": "KeystrokeSection",
+   "title": "How a keystroke reaches the screen",
+   "about": "The whole stack in one journey. Press a key and it crosses the key matrix (a scancode), a hardware interrupt, the OS keymap and event queue, the focused app’s event loop, and finally rasterization into the framebuffer that the display scans out. A narrated walk through all five stages, then press the key yourself and follow the signal — with the latency it gathers at each hop."
+  },
+  "float": {
+   "file": "FloatSection",
+   "name": "FloatSection",
+   "title": "How a computer stores a fraction",
+   "about": "The reason 0.1 + 0.2 is not 0.3. A narrated walk through IEEE-754: binary scientific notation, the 32-bit layout (1 sign · 8 exponent · 23 mantissa), a worked decode of 0.15625, and why 0.1 repeats forever in binary and can only be rounded. Type any number and see its real bits and the value actually stored."
+  },
+  "huffman": {
+   "file": "HuffmanSection",
+   "name": "HuffmanSection",
+   "title": "Huffman coding",
+   "about": "Optimal prefix-free compression — type text and watch the tree build, frequent symbols get short codes, and the bitstream shrink below fixed-width."
+  },
+  "arith": {
+   "file": "ArithSection",
+   "name": "ArithSection",
+   "title": "Arithmetic coding",
+   "about": "How to beat Huffman’s one-whole-bit-per-symbol floor: encode the entire message as a single number in [0,1) by narrowing an interval symbol by symbol. The coded width is the product of the symbol probabilities, so the bit cost reaches the entropy — and the decode line proves it round-trips."
+  },
+  "lz77": {
+   "file": "Lz77Section",
+   "name": "Lz77Section",
+   "title": "LZ77 sliding-window compression",
+   "about": "The dictionary half of gzip and PNG. Step through the encoder as it finds repeats in a sliding window and replaces them with compact (distance, length, next) tokens — then watch an independent decoder rebuild the original exactly."
+  },
+  "bwt": {
+   "file": "BwtSection",
+   "name": "BwtSection",
+   "title": "Burrows-Wheeler Transform",
+   "about": "A reversible permutation that scrambles a string yet makes it far more compressible — the heart of bzip2. Sort every rotation, read the last column, and watch the inverse rebuild the original exactly. The clustering meter shows why it helps the compressor that runs after it."
+  },
+  "crc32": {
+   "file": "CrcWalkSection",
+   "name": "CrcWalkSection",
+   "title": "CRC-32 shift-register walk",
+   "about": "The checksum on every Ethernet frame, gzip stream, and PNG — watch the 32-bit register fold in each byte, expand the bit-level shifts, and flip one bit to see the whole checksum change."
+  },
+  "hamming": {
+   "file": "HammingSection",
+   "name": "HammingSection",
+   "title": "Hamming(7,4) — error correction that points at the mistake",
+   "about": "The first error-correcting code (Hamming, 1950). Four data bits become a seven-bit codeword with parity bits at positions 1, 2, 4. Each parity bit checks the positions whose index has that bit set, so the three checks together read out the binary index of any single flipped bit — the syndrome is the error's address. Toggle the data, corrupt a bit in transit, and watch the code locate and fix it."
+  },
+  "reedsolomon": {
+   "file": "ReedSolomonSection",
+   "name": "ReedSolomonSection",
+   "title": "Reed-Solomon erasure coding",
+   "about": "The error correction behind scratched CDs, torn QR codes, and RAID-6. Encode a message with redundant symbols, scratch some off, and watch the data reconstruct itself from the survivors — using real GF(256) arithmetic."
+  },
+  "qrcode": {
+   "file": "QrSection",
+   "name": "QrSection",
+   "title": "How a QR code is built (Reed-Solomon + masking)",
+   "about": "A QR code is a little error-corrected data packet drawn as a grid. Build a real Version-1 (21×21) code end to end: the finder patterns a scanner locks onto, numeric data packed into codewords, Reed-Solomon ECC over GF(256) (why a torn or logo-covered code still reads), the zig-zag bit placement, and the mask chosen by a penalty score to keep the grid readable. The generator is verified in node against the ISO/IEC 18004 Annex-I example — data codewords 10 20 0C 56 61 80…, ECC A5 24 D4 C1 ED 36 C7 87 2C 55, all ten RS syndromes zero — and the component decodes its own matrix back to the digits (reading the mask from the format strip), an in-UI round-trip. Type your own digits and watch every layer recompute."
+  },
+  "barcode": {
+   "file": "BarcodeSection",
+   "name": "BarcodeSection",
+   "title": "How a barcode works (UPC check digit)",
+   "about": "The bars are just 12 digits a laser can read, and the last one isn’t data — it’s a mod-10 check digit computed from the other eleven that exists only to catch errors. Real UPC-A encoding (L/R codes + guard bars, 95 modules) and the real formula (odd positions ×3 + even, completed to a multiple of 10). Click a digit and every single-digit error goes red — all caught. Then slip one past it: transpose two neighbours with the ⇄ handles, and swapping two that differ by 5 (the 2 and the 7) spells a different, still-valid product — the scanner accepts the wrong item. No checksum catches everything. The same idea as an ISBN, a credit card’s Luhn digit, and every packet checksum."
+  },
+  "jpeg": {
+   "file": "JpegSection",
+   "name": "JpegSection",
+   "title": "How JPEG compresses an image",
+   "about": "The lossy compression behind almost every photo. A narrated walk through the discrete cosine transform (pixels → frequency coefficients), quantization (dividing and rounding so high-frequency detail becomes zero — the actual lossy step and most of the shrink), and decode. Real 8×8 DCT: slide the quality and watch coefficients vanish and the rebuilt block turn blocky."
+  },
+  "interframe": {
+   "file": "MotionCompSection",
+   "name": "MotionCompSection",
+   "title": "How video inter-frame compression works",
+   "about": "The temporal counterpart to JPEG, and why an hour of video fits on a phone. Instead of coding every frame whole, a P-frame predicts this frame from the previous one: real block-matching motion estimation finds each block’s motion vector (the offset to its best match), and only the tiny leftover residual is coded — DCT-quantized like a JPEG block, but nearly empty. Pan the camera and watch the vectors track it and the frame shrink to ~1–2%; drop in a new object and watch the residual spike (that’s when the encoder codes a fresh I-frame)."
+  },
+  "varint": {
+   "file": "VarintSection",
+   "name": "VarintSection",
+   "title": "Varint & zigzag encoding",
+   "about": "How Protocol Buffers packs integers: seven data bits per byte plus a continuation flag, so small numbers cost one byte and you only pay for the magnitude you use. Type a value to see the bytes and their continuation bits — then meet the negative-number gotcha (a plain signed varint is always 10 bytes) and watch zigzag collapse it back to one."
+  },
+  "cobs": {
+   "file": "CobsSection",
+   "name": "CobsSection",
+   "title": "COBS — Consistent Overhead Byte Stuffing",
+   "about": "How you frame a raw byte stream so 0x00 can mark the end of a frame — even when the payload contains zeros. COBS removes every zero byte with a tiny, bounded overhead (⌊n/254⌋+1 bytes, never the doubling that escaping risks), leaving 0x00 free as the delimiter. Pick a payload and watch the zeros vanish into code bytes, then decode back exactly."
+  },
+  "network": {
+   "file": "NetworkSection",
+   "name": "NetworkSection",
+   "title": "Network",
+   "about": "Your computer never sends your message alone: it wraps it in nested envelopes, one per layer — TCP for a reliable connection, IP for an address across the internet, Ethernet for the local wire — each adding a header. Type a message and watch the envelopes get built byte by byte, cross the wire, and get unwrapped at the far end — real frames, real checksums (or load a real protocol capture). Every network attack, later, is a forged or tampered envelope somewhere in this stack."
+  },
+  "switch": {
+   "file": "SwitchSection",
+   "name": "SwitchSection",
+   "title": "Ethernet switch (L2)",
+   "about": "Send frames and watch the switch learn MAC addresses, then flood the unknown and forward the known."
+  },
+  "arp": {
+   "file": "ArpSection",
+   "name": "ArpSection",
+   "title": "ARP resolution",
+   "about": "Map an IP to its MAC on the LAN — who-has broadcast, is-at reply, the cache, and gratuitous ARP."
+  },
+  "dhcp": {
+   "file": "DhcpSection",
+   "name": "DhcpSection",
+   "title": "DHCP — DORA & the lease",
+   "about": "Discover, Offer, Request, Ack — how a device gets an address from nothing, and how the lease ages."
+  },
+  "nat": {
+   "file": "NatSection",
+   "name": "NatSection",
+   "title": "NAT / PAT",
+   "about": "One public IP for a whole network — watch the translation table build and route replies home. Port address translation (RFC 3022) rewrites each outbound flow's private source to the router's public IP and a unique public port, and keeps the mapping so replies reach the right device. Pick a host and a destination and send a packet: a row appears in the table, and sending the same flow again reuses it. Click reply on a row to see the packet delivered to its host, then send an unsolicited inbound packet and see it dropped because no mapping matches."
+  },
+  "natpunch": {
+   "file": "NatTraversalSection",
+   "name": "NatTraversalSection",
+   "title": "NAT traversal (STUN / TURN / ICE)",
+   "about": "How two peers behind NATs connect — hole-punch a direct path, or fall back to a relay when a symmetric NAT blocks it. ICE has each peer gather candidates (its LAN address, its public address learned from a STUN server, and a TURN relay), then checks the pairs in priority order and keeps the first that works. Set each peer's NAT to open, cone or symmetric, or put both on the same LAN, and see which checks pass and how the media path changes. Two cone NATs hole-punch a direct path; a symmetric NAT on either side forces the TURN relay."
+  },
+  "ttlhop": {
+   "file": "TtlHopSection",
+   "name": "TtlHopSection",
+   "title": "TTL & header-checksum recompute",
+   "about": "The two things every router does to every packet. Watch the TTL count down hop by hop and the real IPv4 header checksum recompute — until the packet expires and an ICMP Time Exceeded heads home."
+  },
+  "traceroute": {
+   "file": "TracerouteSection",
+   "name": "TracerouteSection",
+   "title": "Traceroute",
+   "about": "Map the routers to a destination using only the TTL field — one hop revealed per probe."
+  },
+  "fragment": {
+   "file": "FragmentSection",
+   "name": "FragmentSection",
+   "title": "IP fragmentation & MTU",
+   "about": "Split a datagram to fit the link — offsets, MF flags, reassembly — or set DF and watch Path-MTU Discovery."
+  },
+  "pmtud": {
+   "file": "PmtudSection",
+   "name": "PmtudSection",
+   "title": "Path MTU Discovery",
+   "about": "A packet can only be as big as the narrowest link it crosses. Watch a Don't-Fragment packet shrink to fit via ICMP feedback — and black-hole when a firewall eats those ICMPs."
+  },
+  "icmp": {
+   "file": "IcmpSection",
+   "name": "IcmpSection",
+   "title": "ICMP messages",
+   "about": "The internet's error and control messages — Echo, Time Exceeded, Destination Unreachable — with jumps to where each one appears."
+  },
+  "slaac": {
+   "file": "SlaacSection",
+   "name": "SlaacSection",
+   "title": "IPv6 SLAAC & address types",
+   "about": "No DHCP needed — watch a host turn its MAC into an interface identifier (EUI-64), mint its own link-local and global addresses, and classify any IPv6 address by its leading bits."
+  },
+  "ipcompare": {
+   "file": "IpCompareSection",
+   "name": "IpCompareSection",
+   "title": "IPv4 vs IPv6 headers",
+   "about": "The two headers side by side — what IPv6 removed, renamed, and added, and why it forwards faster."
+  },
+  "vlan": {
+   "file": "VlanSection",
+   "name": "VlanSection",
+   "title": "802.1Q VLAN tagging",
+   "about": "Build the 4-byte VLAN tag, follow a frame across access and trunk ports, and run the double-tagging hop that abuses the native VLAN."
+  },
+  "ntp": {
+   "file": "NtpSection",
+   "name": "NtpSection",
+   "title": "NTP clock sync",
+   "about": "Four timestamps recover the clock offset across an unknown network — slide the path delays and watch it stay exact when symmetric, and the server's own delay cancel out."
+  },
+  "wpa": {
+   "file": "WpaSection",
+   "name": "WpaSection",
+   "title": "WPA2 4-way handshake",
+   "about": "How your phone and the access point agree on a fresh encryption key from a shared Wi-Fi password — exchanging only nonces, never the key itself. Step through it and watch both sides derive the identical PTK."
+  },
+  "dot1x": {
+   "file": "DotxSection",
+   "name": "DotxSection",
+   "title": "802.1X / EAPOL",
+   "about": "Port-based network access control: a switch port stays blocked until your device passes EAP authentication against a RADIUS server. Step the exchange and watch the authenticator relay EAP and the port flip to authorized."
+  },
+  "stptree": {
+   "file": "StpSection",
+   "name": "StpSection",
+   "title": "Spanning Tree Protocol",
+   "about": "Redundant links keep a LAN alive but create loops that flood broadcasts forever. Watch STP elect a root bridge and block exactly the right ports to leave a single loop-free tree."
+  },
+  "multicast": {
+   "file": "MulticastSection",
+   "name": "MulticastSection",
+   "title": "Multicast & IGMP",
+   "about": "One sender, many subscribers — join hosts to a group and watch an IGMP-snooping switch forward the frame to only the members, not every port."
+  },
+  "linecode": {
+   "file": "LineCodingSection",
+   "name": "LineCodingSection",
+   "title": "Line coding",
+   "about": "A 1 and a 0 must become real voltage on the wire — see the same bits drawn as NRZ-L, NRZI, Manchester, Differential Manchester, and AMI, and why some keep their own clock and some don't."
+  },
+  "fft": {
+   "file": "FftSection",
+   "name": "FftSection",
+   "title": "The Fast Fourier Transform",
+   "about": "Turn a signal between time (samples) and frequency (how much of each tone it contains), in O(n log n). Build a signal by mixing a few cosine frequencies and watch the FFT pull them back apart — a sharp peak at exactly each frequency you added. The same butterfly as the NTT, but over complex numbers."
+  },
+  "lpm": {
+   "file": "LpmSection",
+   "name": "LpmSection",
+   "title": "How a router forwards a packet",
+   "about": "Routing protocols learn the routes; this is the split-second data-plane decision that uses them. A narrated walk through longest-prefix match: a packet arrives, several prefixes in the forwarding table match at once, and the most specific (longest) one wins — found fast by walking a trie. Type any destination and watch which port it takes."
+  },
+  "distvec": {
+   "file": "DistanceVectorSection",
+   "name": "DistanceVectorSection",
+   "title": "Distance-vector routing",
+   "about": "Routers gossip distance vectors to converge on shortest paths — then cut a link and watch the count-to-infinity problem crawl the cost upward, and poison-reverse stop it."
+  },
+  "ospf": {
+   "file": "LinkStateSection",
+   "name": "LinkStateSection",
+   "title": "OSPF link-state routing",
+   "about": "The opposite of distance-vector: every router floods one advertisement about its own links until all of them share an identical map of the network, then each runs Dijkstra over that map. Pick a source to see its shortest-path tree, and drag the link costs to watch the paths recompute."
+  },
+  "bgp": {
+   "file": "BgpPathSection",
+   "name": "BgpPathSection",
+   "title": "BGP best-path selection",
+   "about": "Step down BGP's tie-breaker ladder and watch candidate routes get eliminated until one best path wins. When several routes reach the same prefix, the router compares weight, local preference, AS_PATH length, origin, MED, eBGP over iBGP, IGP metric to the next hop and router ID, in that order, and stops at the first that separates them. Edit any attribute of the candidate routes and step rung by rung to see where each one drops out. Raise one route's local preference and the decision ends before AS_PATH length is compared."
+  },
+  "bgphijack": {
+   "file": "BgpHijackSection",
+   "name": "BgpHijackSection",
+   "title": "BGP route propagation & hijacking",
+   "about": "Watch a prefix spread across ASes — then a rogue AS hijack it and redirect the internet's traffic. Each AS prepends its number to the AS_PATH it heard and keeps the shortest one, and BGP believes whoever announces a prefix. Turn on the hijack and the ASes for which AS5's path is shorter than the route to the prefix owner, AS1, point their arrows at the attacker, while the rest keep the legitimate route. Then announce a more-specific prefix: longest-prefix match sends every AS to AS5. RPKI route origin validation is the defense."
+  },
+  "rpki": {
+   "file": "RpkiSection",
+   "name": "RpkiSection",
+   "title": "RPKI — route origin validation",
+   "about": "The fix for the hijack next door. BGP has no notion of who owns a prefix; RPKI adds one — the owner publishes a signed ROA (“AS N may originate this prefix, up to /L”), and routers run Route Origin Validation, marking each announcement Valid, Invalid, or NotFound. Pick a legit route, a same-prefix hijack, a sub-prefix hijack, or unsigned space, and toggle ROV: with it on, the hijacks are Invalid and dropped; with it off, the hijack rides through exactly as before. Plus the honest limits — it checks only the origin AS, and only where a ROA exists."
+  },
+  "anycast": {
+   "file": "AnycastSection",
+   "name": "AnycastSection",
+   "title": "IP Anycast",
+   "about": "One IP address advertised from many locations — each client is routed to the nearest instance. Withdraw a site and watch its traffic re-route instantly. How root DNS, 1.1.1.1, and CDNs work."
+  },
+  "ecmp": {
+   "file": "EcmpSection",
+   "name": "EcmpSection",
+   "title": "ECMP load spreading",
+   "about": "How a router spreads traffic across equal-cost paths by hashing each flow — keeping flows in order while balancing load. Watch flows scatter, then see the polarization trap when cascaded routers share a hash seed."
+  },
+  "mpls": {
+   "file": "MplsSection",
+   "name": "MplsSection",
+   "title": "MPLS label switching",
+   "about": "Forward on a label, not an address — step a packet down the LSP and watch the label pushed at the ingress, swapped hop by hop, and popped at the penultimate router."
+  },
+  "vxlan": {
+   "file": "VxSection",
+   "name": "VxSection",
+   "title": "VXLAN overlay",
+   "about": "How clouds run millions of isolated tenant L2 networks over one shared L3 fabric. Watch a VTEP wrap a tenant frame in VXLAN/UDP/IP, learn inner-MAC → remote-VTEP to turn floods into unicast, and keep VNIs fully isolated."
+  },
+  "vrrp": {
+   "file": "VrrpSection",
+   "name": "VrrpSection",
+   "title": "VRRP redundancy",
+   "about": "First-hop redundancy: a group of routers shares one virtual gateway IP so a host is never stranded by a single failure. Toggle routers and watch mastership move, with a priority skew that prevents two backups colliding."
+  },
+  "cdn": {
+   "file": "CacheHierarchySection",
+   "name": "CacheHierarchySection",
+   "title": "CDN & caching",
+   "about": "Watch a request cascade browser → edge → origin: cold miss, warm hit, then TTL expiry and revalidation."
+  },
+  "dns": {
+   "file": "DnsJourneySection",
+   "name": "DnsJourneySection",
+   "title": "DNS journey",
+   "about": "Follow a name down the delegation hierarchy — root to TLD to authoritative — and see why caching makes it fast. Your device asks a recursive resolver, which follows referrals (RFC 1034) from a root server to the TLD server to the zone's authoritative server, each naming the next server one label closer. Enter a domain, choose A or AAAA, and step through each query, referral and answer with its records and TTLs. Then tick warm cache: the resolver answers from its cache without contacting the root, TLD or authoritative servers."
+  },
+  "dnssec": {
+   "file": "DnssecSection",
+   "name": "DnssecSection",
+   "title": "DNSSEC chain of trust",
+   "about": "How DNS answers become trustworthy: a chain of signatures from the root anchor down to the record. Validate it, then corrupt a DS hash or an RRSIG and watch it turn bogus at exactly the broken link."
+  },
+  "kaminsky": {
+   "file": "KaminskySection",
+   "name": "KaminskySection",
+   "title": "DNS cache poisoning & the Kaminsky attack",
+   "about": "How an off-path attacker forges a DNS reply to hijack a domain in a resolver's cache. The resolver accepts the first valid-looking answer, so the attacker guesses the query ID (and source port) and floods forgeries — Kaminsky's random-name trick makes every guess a fresh race. Toggle the defenses and watch the time to poison jump from a fraction of a second to infeasible."
+  },
+  "mdns": {
+   "file": "MdnsSection",
+   "name": "MdnsSection",
+   "title": "mDNS & DNS-SD",
+   "about": "How your laptop finds the printer with no DNS server — browse a service type over multicast, then resolve the PTR→SRV→TXT→A chain to host and port. mDNS (RFC 6762) sends ordinary DNS queries to 224.0.0.251, port 5353, for names under .local, and each device answers for itself; DNS-SD (RFC 6763) adds the record chain that turns a service type into an address. Pick a type such as _ipp._tcp or _airplay._tcp to see which instances answer, then pick one to read its SRV host and port, TXT metadata and A record."
+  },
+  "encdns": {
+   "file": "EncryptedDnsSection",
+   "name": "EncryptedDnsSection",
+   "title": "Encrypted DNS",
+   "about": "The same lookup over Do53, DoT, DoH and DoQ — see what a network observer still learns from each, with the encrypted transports honestly opaque on the wire."
+  },
+  "dnstunnel": {
+   "file": "DnsTunnelSection",
+   "name": "DnsTunnelSection",
+   "title": "DNS tunneling (C2 & exfil)",
+   "about": "A firewall blocks everything but DNS — so malware hides data in the subdomains of DNS queries to a domain the attacker owns. Type a secret and watch it hex-encode into queries, slip past the firewall, and reassemble at the attacker’s server — plus how a defender catches it."
+  },
+  "dnsrebind": {
+   "file": "DnsRebindSection",
+   "name": "DnsRebindSection",
+   "title": "DNS rebinding",
+   "about": "A browser attack that bypasses the same-origin policy by flipping a domain's DNS from the attacker's IP to 127.0.0.1 after the page loads — so the attacker's JavaScript can read your router admin, cloud metadata, or localhost dev server. The same-origin policy trusts the hostname; packets follow the IP. Toggle the three defenses and watch which layer stops it."
+  },
+  "tcphand": {
+   "file": "TcpHandshakeSection",
+   "name": "TcpHandshakeSection",
+   "title": "TCP handshake & teardown",
+   "about": "The most-drawn diagram in networking, made exact. Step through SYN / SYN-ACK / ACK and the four-way close while both endpoints walk the TCP state machine — with real, editable sequence numbers."
+  },
+  "timewait": {
+   "file": "TimeWaitSection",
+   "name": "TimeWaitSection",
+   "title": "TIME_WAIT & ephemeral-port exhaustion",
+   "about": "Why the side that closes a TCP connection can't reuse its port for ~60s — and how a client opening too many short-lived connections runs out of ephemeral ports. Drag the connect rate, TIME_WAIT duration, and port pool to watch exhaustion appear, then click a fix and watch it clear."
+  },
+  "flow": {
+   "file": "SlidingWindowSection",
+   "name": "SlidingWindowSection",
+   "title": "TCP flow control",
+   "about": "The sliding window — how the receiver's advertised window throttles a sender that's going too fast."
+  },
+  "nagle": {
+   "file": "NagleSection",
+   "name": "NagleSection",
+   "title": "Nagle & delayed ACK",
+   "about": "Two TCP optimizations that deadlock when they meet. Toggle Nagle and delayed ACK, drag the RTT and ACK timer, and watch the write-write-read stall appear as a red band on the ladder diagram — then vanish under TCP_NODELAY."
+  },
+  "sack": {
+   "file": "SackSection",
+   "name": "SackSection",
+   "title": "TCP Selective ACK (SACK)",
+   "about": "When a segment is lost but later ones arrive, how does the sender know what to resend? Drop segments on the wire and compare SACK (resend only the holes) with go-back-N (resend everything after the gap)."
+  },
+  "rto": {
+   "file": "RtoSection",
+   "name": "RtoSection",
+   "title": "RTO & Karn's algorithm",
+   "about": "How TCP sets its retransmit timeout from smoothed RTT — send packets to watch SRTT and the RTO track, then drop one to see Karn's backoff with no sample taken."
+  },
+  "arq": {
+   "file": "ArqSection",
+   "name": "ArqSection",
+   "title": "ARQ — Go-Back-N vs Selective Repeat",
+   "about": "Drop one frame and compare: Go-Back-N resends it and everything after; Selective Repeat buffers and resends only the gap."
+  },
+  "bdp": {
+   "file": "BdpSection",
+   "name": "BdpSection",
+   "title": "Bandwidth-Delay Product",
+   "about": "Why a fast link can still feel slow. Slide bandwidth, RTT, and window size and watch how much of the pipe your window can actually fill — and why window scaling was essential for long fat networks."
+  },
+  "congestion": {
+   "file": "CongestionSection",
+   "name": "CongestionSection",
+   "title": "TCP congestion control",
+   "about": "Watch the congestion window probe, back off, and recover — the sawtooth behind every TCP transfer's speed."
+  },
+  "bbr": {
+   "file": "BbrSection",
+   "name": "BbrSection",
+   "title": "TCP BBR",
+   "about": "Congestion control that models the path instead of waiting for loss. Compare BBR and a loss-based flow on the same link — same throughput, but watch BBR keep the buffer empty while the other drowns in bufferbloat."
+  },
+  "bufferbloat": {
+   "file": "BufferbloatSection",
+   "name": "BufferbloatSection",
+   "title": "Bufferbloat & AQM",
+   "about": "Why a bigger buffer makes latency worse — and how active queue management keeps it low."
+  },
+  "happyeyeballs": {
+   "file": "HappyEyeballsSection",
+   "name": "HappyEyeballsSection",
+   "title": "Happy Eyeballs",
+   "about": "How a dual-stack client connects fast without stalling on a broken IPv6 path. Drag the IPv4/IPv6 connection times and watch the race — IPv6 preferred, IPv4 fallback racing in after a short delay."
+  },
+  "http2": {
+   "file": "Http2Section",
+   "name": "Http2Section",
+   "title": "HTTP/2 multiplexing",
+   "about": "One connection, many interleaved streams — watch short requests stop waiting behind big ones."
+  },
+  "h2flow": {
+   "file": "FlowCtlSection",
+   "name": "FlowCtlSection",
+   "title": "HTTP/2 & QUIC flow control",
+   "about": "Two levels of credit, not one: every stream has its own window, and they all share a connection window. A DATA frame needs credit on both. Drain the shared connection window and watch a stream starve even while it still holds its own credit — until a MAX_DATA refills the pool."
+  },
+  "quic": {
+   "file": "QuicSection",
+   "name": "QuicSection",
+   "title": "QUIC vs TCP + TLS",
+   "about": "Fewer round trips to the first byte, and no transport-layer head-of-line blocking — why HTTP/3 left TCP."
+  },
+  "quicmig": {
+   "file": "QuicMigSection",
+   "name": "QuicMigSection",
+   "title": "QUIC connection migration",
+   "about": "Why a QUIC download survives walking from wifi onto cellular while a TCP one dies. TCP finds your connection by its 4-tuple — change your IP and it's gone, forcing a full reconnect. QUIC tags every packet with a connection ID independent of address, so the same connection is recognized from a new network and only needs a quick path validation. Toggle the protocol and switch networks to see it."
+  },
+  "http3": {
+   "file": "HttpThreeSection",
+   "name": "HttpThreeSection",
+   "title": "HTTP/3 & QPACK",
+   "about": "HTTP over QUIC: see how the stack changes from HTTP/2, and watch QPACK collapse repeated headers into one-byte dynamic-table indices without head-of-line blocking."
+  },
+  "websocket": {
+   "file": "WebSocketSection",
+   "name": "WebSocketSection",
+   "title": "WebSocket",
+   "about": "Upgrade HTTP into a full-duplex channel — compute the Sec-WebSocket-Accept challenge, then build masked frames byte by byte."
+  },
+  "grpc": {
+   "file": "GrpcSection",
+   "name": "GrpcSection",
+   "title": "gRPC & protobuf",
+   "about": "Build a request and watch it become protobuf bytes (tag/varint/length), get the gRPC length prefix, and ride an HTTP/2 stream's DATA frame with a trailing grpc-status."
+  },
+  "zerortt": {
+   "file": "ZeroRttSection",
+   "name": "ZeroRttSection",
+   "title": "0-RTT resumption & the replay problem",
+   "about": "How TLS 1.3 and QUIC send your request in the very first packet — zero round trips to the first byte — using a resumption ticket from a prior visit. The sharp edge: that early data has no server freshness yet, so it can be replayed. Toggle first vs return visit, pick a method, and watch an attacker's replay be harmless for a GET and a double-charge for a POST."
+  },
+  "conditional": {
+   "file": "CondSection",
+   "name": "CondSection",
+   "title": "Conditional & range requests",
+   "about": "ETags and validators let HTTP skip work: 304 Not Modified reuses a cached body, 206 Partial Content resumes a download, and If-Match prevents lost updates. Build requests and watch the server's status and bytes-sent change."
+  },
+  "swcache": {
+   "file": "SwCacheSection",
+   "name": "SwCacheSection",
+   "title": "Service Worker caching strategies",
+   "about": "How a web app works offline and loads instantly. A Service Worker intercepts every fetch and answers by a policy you choose, trading off freshness, speed, and availability: cache-first (fast + offline, maybe stale), network-first (fresh, falls back offline), stale-while-revalidate (serve the cached copy now, refresh in the background), network-only, cache-only. Pick a strategy and toggle the network up/down and whether a copy is cached, and watch which source answers, whether it’s fast and fresh, and whether it revalidates — network-only offline breaks, cache-first serves stale, SWR does both."
+  },
+  "sorting": {
+   "file": "SortingSection",
+   "name": "SortingSection",
+   "title": "Sorting algorithms",
+   "about": "The same array, five ways. Step or play through bubble, insertion, selection, merge, and quicksort on a bar chart, and compare their comparison/swap counts to feel the O(n²) vs O(n log n) gap."
+  },
+  "timsort": {
+   "file": "TimsortSection",
+   "name": "TimsortSection",
+   "title": "The sort in your standard library (Timsort)",
+   "about": "The adaptive, stable hybrid that’s the default sort in Python, Java, Rust, and Swift. Real data has already-sorted stretches, so Timsort finds natural runs (ascending, or descending reversed), extends short ones with binary insertion sort, and merges runs in a balanced stack order — switching to galloping (binary-search + bulk copy) when one run dominates. Sorted input is one run → O(n); random → O(n log n); equal keys keep their order (stable). Verified in node: output matches a reference sort, it’s stable, and it makes ~5× fewer comparisons on sorted vs random input. Feed it different data shapes and watch the runs."
+  },
+  "hashtable": {
+   "file": "HashTableSection",
+   "name": "HashTableSection",
+   "title": "Hash table collisions",
+   "about": "Two classic ways to handle keys that hash to the same slot. Insert the same keys into separate chaining and open addressing side by side, and watch collisions either chain or probe forward."
+  },
+  "heap": {
+   "file": "HeapSection",
+   "name": "HeapSection",
+   "title": "Binary heap",
+   "about": "The priority queue behind Dijkstra, A*, Huffman, and heapsort. Push values and watch them sift up, pop the minimum and watch the replacement sink down — shown as both a tree and the flat array it really is."
+  },
+  "trie": {
+   "file": "TrieSection",
+   "name": "TrieSection",
+   "title": "Trie (prefix tree)",
+   "about": "A tree shaped like its keys: words sharing a prefix share a path. Type a prefix and watch the matching subtree light up and autocomplete fill — the same walk that powers IP longest-prefix routing."
+  },
+  "avl": {
+   "file": "AvlSection",
+   "name": "AvlSection",
+   "title": "AVL tree",
+   "about": "A binary search tree that rebalances itself after every insert via rotations, so it never degrades into a linked list. Insert keys (or 7 sorted ones) and watch the balance factors and rotations keep it log-deep."
+  },
+  "unionfind": {
+   "file": "UnionFindSection",
+   "name": "UnionFindSection",
+   "title": "Union-Find (Disjoint Set Union)",
+   "about": "Track groups and answer \"are these two connected?\" in near-constant time. Click elements to union their sets and watch the components merge — the engine behind Kruskal's MST and connectivity queries."
+  },
+  "toposort": {
+   "file": "TopoSortSection",
+   "name": "TopoSortSection",
+   "title": "Topological sort",
+   "about": "Order a dependency graph so every arrow points forward. Step Kahn's algorithm as it picks ready nodes and frees the next ones — and add a cyclic dependency to watch it become unorderable."
+  },
+  "astar": {
+   "file": "AstarSection",
+   "name": "AstarSection",
+   "title": "A* pathfinding",
+   "about": "Shortest path on a grid, but pointed at the goal. Paint walls and compare A*'s heuristic-focused search against goal-blind BFS — both find the same shortest path, but A* touches far fewer cells."
+  },
+  "kmp": {
+   "file": "KmpSection",
+   "name": "KmpSection",
+   "title": "KMP string matching",
+   "about": "Find a pattern in text in O(n+m) without ever re-reading a character. Step through the search and watch the failure function slide the pattern on a mismatch while the text pointer only moves forward."
+  },
+  "editdist": {
+   "file": "EditDistanceSection",
+   "name": "EditDistanceSection",
+   "title": "Edit distance",
+   "about": "The fewest inserts, deletes, and substitutions to turn one string into another. Watch the DP grid fill and the backtrace path reveal the actual alignment — the engine behind diff and spellcheck."
+  },
+  "diff": {
+   "file": "DiffSection",
+   "name": "DiffSection",
+   "title": "How diff works (git diff, code review)",
+   "about": "The algorithm behind git diff, code review, and patch. A diff is the smallest set of line inserts and deletes that turns the old file into the new — found by taking the longest common subsequence (the lines that stayed) and marking everything else + or −. Pictured as a shortest path through an edit grid: a diagonal is a free “keep,” right is a delete, down is an insert. Real LCS diff; Myers’ O(ND) is the fast version git uses. Pick an edit and watch the diff and its path recompute."
+  },
+  "knapsack": {
+   "file": "KnapsackSection",
+   "name": "KnapsackSection",
+   "title": "0/1 Knapsack (dynamic programming)",
+   "about": "Pick a subset of items to maximize value within a weight budget — where greedy fails and DP wins. Watch the table fill row by row, read the answer off the bottom-right corner, and follow the highlighted backtrack path to see which items were chosen. The greedy-by-ratio result is shown losing alongside."
+  },
+  "mst": {
+   "file": "MstSection",
+   "name": "MstSection",
+   "title": "Minimum spanning tree",
+   "about": "The cheapest set of edges that connects every node. Step through Kruskal (add the cheapest edge that doesn’t close a cycle) or Prim (grow one tree outward) and watch two different greedy strategies land on the same minimum-weight tree."
+  },
+  "maxflow": {
+   "file": "MaxFlowSection",
+   "name": "MaxFlowSection",
+   "title": "Max-flow / min-cut",
+   "about": "How much can flow from source to sink through a capacitated network — and the bottleneck that limits it. Step through Edmonds-Karp: each augmenting path pushes its bottleneck along a shortest residual route, until none remains and the minimum cut reveals itself as the saturated edges leaving the reachable set."
+  },
+  "floyd": {
+   "file": "FloydSection",
+   "name": "FloydSection",
+   "title": "Floyd-Warshall all-pairs shortest paths",
+   "about": "Shortest paths between every pair of vertices in one cubic dynamic program. Step through the intermediate vertices and watch the distance matrix relax — each cell taking the cheaper of what it had and routing through the current waypoint. Handles negative edges, and flags a negative cycle."
+  },
+  "shuffle": {
+   "file": "FisherYatesSection",
+   "name": "FisherYatesSection",
+   "title": "Shuffle bias — Fisher–Yates vs the naive shuffle",
+   "about": "The one-character bug that makes the popular \"swap each index with any random index\" shuffle provably biased — while the correct Fisher–Yates shuffle is perfectly uniform. Run thousands of shuffles and watch a bias pattern emerge in the naive heatmap while Fisher–Yates stays flat, with the exact counting argument for why."
+  },
+  "gitobjects": {
+   "file": "GitObjectsSection",
+   "name": "GitObjectsSection",
+   "title": "How Git stores your code",
+   "about": "Git is a content-addressed key/value store: every object is named by the SHA-1 of its own content. A narrated walk from blobs (a file by its hash) to trees (a directory) to commits (a snapshot plus history), and why one changed byte cascades up so history can’t be quietly rewritten. Edit a file and watch its real git object id — the exact one `git hash-object` prints — change."
+  },
+  "dfa": {
+   "file": "DfaSection",
+   "name": "DfaSection",
+   "title": "Finite automata (DFA)",
+   "about": "The simplest computer: states and transitions, no memory — yet enough to power regexes and lexers. Feed a string and watch the active state walk the transitions, including the delightful 3-state machine for \"divisible by 3\"."
+  },
+  "btree": {
+   "file": "BtreeSection",
+   "name": "BtreeSection",
+   "title": "B+tree index",
+   "about": "The balanced, sorted structure behind every database index. Insert keys and watch nodes fill, split, and push separators up — keeping every leaf at the same depth so every lookup is O(log n)."
+  },
+  "exthash": {
+   "file": "ExtHashSection",
+   "name": "ExtHashSection",
+   "title": "How a hash index grows (extendible hashing)",
+   "about": "The other kind of database index: a hash index that grows without ever rehashing everything. A directory of pointers, indexed by the low bits of a key’s hash, points to fixed-size buckets — and several slots can share a bucket. When a bucket overflows it splits (one page), and only if needed does the directory double, which just copies pointers, never the keys. Verified in node over 300 insert sequences: lookups match a reference set, no bucket overflows, the directory is always 2^globalDepth, and every local depth ≤ global. Step through inserts and watch it split and double."
+  },
+  "lsm": {
+   "file": "LsmSection",
+   "name": "LsmSection",
+   "title": "LSM-tree",
+   "about": "The write-optimized engine behind RocksDB and Cassandra. Put keys into the memtable, watch it flush to immutable SSTables, see read amplification grow — then compact to merge them and drop tombstones."
+  },
+  "pagereplace": {
+   "file": "PageReplaceSection",
+   "name": "PageReplaceSection",
+   "title": "Page replacement",
+   "about": "When memory is full, which page gets evicted? Compare FIFO, LRU, Clock and Optimal on a reference string — count the page faults and watch FIFO's Belady anomaly, where more frames cause more faults."
+  },
+  "joins": {
+   "file": "JoinsSection",
+   "name": "JoinsSection",
+   "title": "Join algorithms",
+   "about": "The same two tables joined three ways — nested-loop, hash, and sort-merge. Edit the keys and watch the work each does: the nested-loop grid literally is its |R|·|S| comparisons, hash join builds a table on S, sort-merge sorts both for a single linear sweep. All three return identical rows; the optimizer picks by cost."
+  },
+  "gracejoin": {
+   "file": "GraceJoinSection",
+   "name": "GraceJoin",
+   "title": "How to join tables bigger than RAM (grace hash join)",
+   "about": "An in-memory hash join needs one table to fit in RAM. When both are far bigger, the grace hash join first partitions BOTH tables by hash(join key) into buckets — so matching keys always land in the same partition pair — spilling them to disk, then joins each small partition-pair in memory (build a hash table on R_i, probe with S_i). Verified in node: the output equals a nested-loop join exactly over 400 random joins, in O(|R|+|S|) I/O rather than O(|R|·|S|). Step through the partition and join phases."
+  },
+  "queryplan": {
+   "file": "QueryPlanSection",
+   "name": "QueryPlanSection",
+   "title": "Cost-based query planner",
+   "about": "Three tables, six join orders, costs that differ by ~100×. Drag a predicate’s selectivity and watch the optimizer’s ranking flip — joining the most selective edge first keeps every intermediate result tiny. Click any plan to see its left-deep tree and the rows it would materialize."
+  },
+  "rum": {
+   "file": "RumSection",
+   "name": "RumSection",
+   "title": "The RUM conjecture",
+   "about": "Read, Update, Memory — a storage engine can optimize at most two; the third pays. Drag the dataset size and LSM size ratio and watch the B-tree keep reads cheap, leveled-LSM keep space tight, and tiered-LSM keep writes cheap — each blowing up the dimension it sacrifices."
+  },
+  "columnar": {
+   "file": "ColumnarSection",
+   "name": "ColumnarSection",
+   "title": "Columnar storage — dictionary + RLE encoding",
+   "about": "Why Parquet, Arrow, and ClickHouse store tables by column, not by row. A column store reads only the columns a query touches, and puts similar values next to each other so they compress with cheap, vectorizable schemes: dictionary encoding (distinct values → narrow integer codes) and run-length encoding (a run of equal codes → one (code, count) pair). Pick a column profile — sorted low-cardinality, shuffled, or unique IDs — and watch raw → dictionary → +RLE bytes and the ratio: sorted low-cardinality shrinks 100×+, shuffling loses RLE, and unique IDs defeat the dictionary entirely. The OLAP half of the row-vs-column split."
+  },
+  "bitmapindex": {
+   "file": "BitmapIndexSection",
+   "name": "BitmapIndexSection",
+   "title": "Bitmap index",
+   "about": "How data warehouses make \"WHERE status = active AND country = US AND tier != free\" fly. For each distinct value of a low-cardinality column, keep a bitmap — one bit per row, set where the row matches — so a WHERE clause becomes bitwise AND/OR/NOT across bitmaps, 64 rows per instruction, with no non-matching row ever touched. Click values to build a query and watch it evaluate in the bits."
+  },
+  "roaring": {
+   "file": "RoaringSection",
+   "name": "RoaringSection",
+   "title": "Roaring bitmaps — the compressed index",
+   "about": "How databases store a set of millions of integer IDs compactly and intersect two of them at memory speed. The key space is split into chunks of 65536, and each chunk picks its own container — a sorted array when sparse, a flat 8 KB bitmap when dense. Add sparse and dense keys and watch the containers adapt, with a memory comparison to the naive options."
+  },
+  "mvcc": {
+   "file": "MvccSection",
+   "name": "MvccSection",
+   "title": "MVCC & snapshot isolation",
+   "about": "Why a SELECT never waits for an UPDATE. Step through two concurrent transactions and watch each write append a new row version while a long reader keeps seeing its own consistent snapshot."
+  },
+  "wal": {
+   "file": "WalSection",
+   "name": "WalSection",
+   "title": "Write-Ahead Logging",
+   "about": "How a database survives a crash mid-transaction. Drag the crash point and watch recovery REDO the transactions whose commit survived and UNDO the ones that didn't — always landing in a consistent state."
+  },
+  "locking": {
+   "file": "LockingSection",
+   "name": "LockingSection",
+   "title": "Locking & deadlock",
+   "about": "The lock-based path to concurrency correctness — and its hazard. Pick a scenario and watch shared/exclusive locks grant or block, the wait-for graph form, and a cycle light up as a deadlock."
+  },
+  "serializable": {
+   "file": "SerializableSection",
+   "name": "SerializableSection",
+   "title": "When is an interleaving safe? (conflict serializability)",
+   "about": "Databases interleave transactions for throughput, but the result must equal some serial order. Two operations conflict if they touch the same item from different transactions and at least one writes; draw a precedence graph (edge Ti→Tj when an op of Ti conflicts with a later op of Tj), and the schedule is conflict-serializable exactly when that graph is acyclic — a cycle is an anomaly like a lost update. Verified in node: acyclicity matches a brute-force search of all n! serial orders (0 mismatch over 3000 schedules). Pick a schedule and watch the graph and verdict."
+  },
+  "twopc": {
+   "file": "TwoPcSection",
+   "name": "TwoPcSection",
+   "title": "Two-phase commit",
+   "about": "Atomic commit across databases — vote, decide, and watch the coordinator-crash blocking problem. A coordinator asks every participant to PREPARE (vote yes and hold its locks, or vote no), then broadcasts COMMIT only if every vote was yes, otherwise ABORT. Flip one participant's vote to NO and run both phases to see the whole transaction abort. Then reset, send PREPARE, and crash the coordinator before it decides: the yes-voters go in-doubt, unable to commit or abort, and keep holding their locks."
+  },
+  "geohash": {
+   "file": "GeohashSection",
+   "name": "GeohashSection",
+   "title": "Geohashing",
+   "about": "Turn a latitude/longitude into a short, sortable string where nearby points share a prefix. Watch the geohash grow as the bounding box shrinks, and compare two places to see proximity become a shared prefix."
+  },
+  "kdtree": {
+   "file": "KdTreeSection",
+   "name": "KdTreeSection",
+   "title": "k-d tree — nearest-neighbor search",
+   "about": "A tree that indexes points in space so you find the nearest one without checking them all. It splits the plane recursively — vertical, then horizontal, alternating — giving each point a rectangle, and a query skips any rectangle on the far side of a split that's already too far. Click to move the query and watch how few points it actually checks."
+  },
+  "bloom": {
+   "file": "BloomSection",
+   "name": "BloomSection",
+   "title": "Bloom filter",
+   "about": "A few bits and a few hashes that answer “definitely not” or “probably yes” — watch it fill and false-positive. Adding an item sets the k bits its k hashes point to; a query checks the same bits, so a single 0 proves the item was never added, while all 1s may have been set by other items. Add your own words or a batch of fruits, then query a word you never added to catch a false positive. Change the array size m and the hash count k to see the measured false-positive rate track the theoretical one as the array fills."
+  },
+  "cuckoofilter": {
+   "file": "CuckooFilterSection",
+   "name": "CuckooFilterSection",
+   "title": "Cuckoo filter",
+   "about": "A Bloom filter you can delete from. It stores a short fingerprint of each item in a cuckoo table, so it answers membership with a false-positive rate and zero false negatives — but adds delete, which Bloom can't. The trick is partial-key cuckoo hashing: a fingerprint's two buckets are i and i ⊕ hash(fingerprint), self-inverse, so an evicted fingerprint relocates knowing only the fingerprint. Insert / query / delete items and watch fingerprints land, kick on collision, and disappear on delete; overfill it and an insert fails near ~95% load."
+  },
+  "hll": {
+   "file": "HllSection",
+   "name": "HllSection",
+   "title": "HyperLogLog",
+   "about": "Estimate how many distinct items a massive stream contains using a few hundred bytes. Add items and batches and watch the registers fill while the cardinality estimate tracks the truth — duplicates cost nothing."
+  },
+  "countmin": {
+   "file": "CountMinSection",
+   "name": "CountMinSection",
+   "title": "Count-Min Sketch",
+   "about": "Count how often each item appears in a massive stream using a tiny fixed grid, by accepting a one-sided error. Add items, watch the hashed cells climb, and compare the min-estimate against the truth."
+  },
+  "minhash": {
+   "file": "MinHashSection",
+   "name": "MinHashSection",
+   "title": "MinHash — set similarity by sketch",
+   "about": "Estimate how similar two sets are (their Jaccard similarity) from tiny fixed-size signatures — the engine behind web-scale near-duplicate detection. Each signature slot is the minimum of one hash over the set, and two slots match with probability exactly equal to the Jaccard similarity, so the fraction of matching slots estimates it. Edit two documents and drag the signature size to watch the estimate converge on the truth."
+  },
+  "reservoir": {
+   "file": "ReservoirSection",
+   "name": "ReservoirSection",
+   "title": "Reservoir sampling",
+   "about": "Pick k items uniformly from a stream you can't store and whose length you don't know, in one pass. Step the stream through a fixed reservoir, then see 3000 runs prove every item is selected about k/n of the time."
+  },
+  "watermark": {
+   "file": "WatermarkSection",
+   "name": "WatermarkSection",
+   "title": "Stream watermarks & late events",
+   "about": "How a streaming engine handles events that arrive out of order and late. A watermark — max event-time minus an allowed-lateness slack — is the engine's promise that it has seen everything up to that point; a window fires the moment the watermark passes its end, and anything later is dropped. Step the arrivals and tune the lateness to trade latency against tolerance."
+  },
+  "kafkalog": {
+   "file": "KafkaLogSection",
+   "name": "KafkaLogSection",
+   "title": "A Kafka-style partitioned log with consumer groups",
+   "about": "Producers append keyed records to a topic split into partitions, and a consumer group divides the partitions among its members. Each key hashes to one partition with murmur2, as Kafka's producer does, so records with the same key stay in order while different partitions have no order between them. Add consumers past the partition count and the extras sit idle; crash one after it polls but before it commits and the next owner reads those records again."
+  },
+  "ddsketch": {
+   "file": "DdSketchSection",
+   "name": "DdSketchSection",
+   "title": "DDSketch — relative-error quantiles",
+   "about": "A streaming quantile sketch that answers \"what's my p99?\" with a guaranteed relative error in tiny, mergeable memory. Values are bucketed on a logarithmic scale — edges a constant factor γ=(1+α)/(1−α) apart — so every estimate is within α of the truth at any magnitude, from microseconds to minutes. Drag the accuracy knob and watch the estimate stay inside the guarantee while the bucket count shrinks."
+  },
+  "gorilla": {
+   "file": "GorillaSection",
+   "name": "GorillaSection",
+   "title": "Gorilla — time-series compression",
+   "about": "How monitoring systems (Prometheus, InfluxDB) store billions of metric points in a fraction of the space. Timestamps ride on delta-of-delta (regular intervals → one bit); values are XOR'd against the previous point (unchanged or similar → almost no bits). Pick a metric shape and watch a 128-bit-per-sample series collapse — losslessly."
+  },
+  "diffpriv": {
+   "file": "DiffPrivSection",
+   "name": "DiffPrivSection",
+   "title": "Publishing data without leaking you (differential privacy)",
+   "about": "Release statistics about a group while provably hiding every individual. The Laplace mechanism answers a numeric query f(D) as f(D) + noise of scale Δ/ε — Δ is one person’s max influence (1 for a count), ε is the privacy budget. The guarantee (ε-DP): for two datasets differing by one person, the noisy outputs differ in probability by at most e^ε, so no observer can tell whether you’re in the data. Verified in node: that ratio is exactly e^ε (tight for ε=0.5/1/2), the mechanism is unbiased, noise std = √2·Δ/ε, and budgets compose. Slide ε and watch the two neighboring-dataset curves overlap or separate."
+  },
+  "montecarlo": {
+   "file": "MonteCarloSection",
+   "name": "MonteCarloSection",
+   "title": "Estimating π by throwing darts (Monte Carlo)",
+   "about": "Estimate a quantity by random sampling. Throw darts at a unit square with a quarter-circle inscribed: the fraction landing inside is the area ratio π/4, so four times it estimates π. The average converges (law of large numbers) and the error shrinks like 1/√N (central limit theorem) — quadruple the darts to halve the error — a rate independent of dimension, which is why Monte Carlo beats grids for high-dimensional integrals. Verified in node (σ halves per 4× samples: 0.164, 0.082, 0.041… → 3.14159). Produce both truths: pick N and throw 140 independent runs — the answers scatter (it’s random), and stepping N up ×4 only halves the spread (it’s slow — 100× the darts buys one more digit)."
+  },
+  "ransac": {
+   "file": "RansacSection",
+   "name": "RansacSection",
+   "title": "Fitting a line through 50% outliers (RANSAC)",
+   "about": "Least-squares minimizes error over every point, so a few outliers drag the fit off. RANSAC ignores them: repeatedly pick 2 random points, fit a line, count inliers within a threshold, keep the line with the most, refit on those. Produce it: drag the outlier slider up and least-squares’ slope drifts off (0.43 → 0.11) while RANSAC holds at ~0.60 even past 80% garbage — though the tries it needs explode (5 → 203). Then break it: plant a decoy line with more points, and RANSAC locks onto the DECOY (slope −0.32), ignoring the true line — it finds the biggest consensus, not the truth."
+  },
+  "perceptron": {
+   "file": "PerceptronSection",
+   "name": "PerceptronSection",
+   "title": "The first neural net (perceptron & XOR)",
+   "about": "The perceptron (1958) is the original artificial neuron: output = step(w·x + b), a weighted sum thresholded into a line that splits the plane. It learns by nudging its weights toward every misclassified point. Rosenblatt proved it converges on any linearly-separable data in finite steps (verified: 2 epochs) — but a single neuron draws only one straight line, so it can’t separate XOR (verified: never converges), the limitation that stalled neural nets until layers + backprop. Watch the boundary learn to separate the blobs, then thrash on XOR."
+  },
+  "logisticregression": {
+   "file": "LogisticRegressionSection",
+   "name": "LogisticRegressionSection",
+   "title": "From a hard line to a probability (logistic regression)",
+   "about": "The probabilistic upgrade of the perceptron: the linear score w·x + b squashed through the sigmoid into a probability, trained by gradient descent on the convex cross-entropy loss (one bowl → the global minimum from any start). But it stays LINEAR — produce the wall: on two blobs a line separates them (~91% accuracy), but switch to XOR (a checkerboard) and no line works, so the loss still converges yet accuracy sticks at ~50%, pure chance. Then add one nonlinear feature (x−½)(y−½) and the boundary bends → ~99%, exactly what a hidden layer does. It’s the output unit of a classifier net (softmax = multiclass)."
+  },
+  "svm": {
+   "file": "SvmSection",
+   "name": "SvmSection",
+   "title": "The widest street between classes (SVM)",
+   "about": "Among the infinitely many lines that separate two classes, a support vector machine picks the one with the widest margin — the biggest empty band before it touches a point — because staying far from both sides generalizes best. That boundary is fixed by only a few support vectors on the margin edge; every other point is irrelevant. Verified in node: sliding a non-support-vector deep in its class moves the boundary 0.02° (unchanged), while a support vector shifts it. The kernel trick bends it into curves. Move a point and watch the boundary hold, then react."
+  },
+  "newton": {
+   "file": "NewtonSection",
+   "name": "NewtonSection",
+   "title": "Newton's method",
+   "about": "Find where a function crosses zero by following its tangent. From a guess, the tangent line's x-intercept becomes the next guess — homing in on the root with quadratic convergence, the correct digits roughly doubling each step. Step through it and watch a handful of iterations reach machine precision."
+  },
+  "decisiontree": {
+   "file": "DecisionTreeSection",
+   "name": "DecisionTreeSection",
+   "title": "How a decision tree splits data (Gini)",
+   "about": "A flowchart of yes/no threshold questions (“is x > 0.45?”) that carve the plane into axis-aligned regions, each split chosen greedily to most reduce Gini impurity. Then produce its defining failure: with noisy data and a held-out TEST set, slide the depth up — TRAIN accuracy climbs to 100% (the tree boxes every point, memorizing even the noise) but TEST accuracy peaks shallow (~depth 2) and then FALLS as the regions fracture into slivers around single points. A live curve shows the two diverge; that widening gap is overfitting. The fix is to stop early (cap depth / prune) or average many trees (a random forest). Node-verified: train 80→100%, test peaks 82% then drops to ~74%."
+  },
+  "randomforest": {
+   "file": "RandomForestSection",
+   "name": "RandomForestSection",
+   "title": "Why a forest beats one tree (bagging)",
+   "about": "A single deep tree overfits — it memorizes noise, so it aces training data but generalizes badly. A random forest trains many trees, each on a bootstrap resample with a random feature subset per split, and votes. The decorrelated trees make different mistakes that cancel: same low bias, far lower variance, a smooth boundary. Verified in node: single deep tree 98% train / 72% test (overfit) → forest ~76% test by a few trees. Slide the tree count and watch the jagged boundary smooth into the true circle."
+  },
+  "gradientboosting": {
+   "file": "GradientBoostingSection",
+   "name": "GradientBoostingSection",
+   "title": "Learning from residuals (gradient boosting)",
+   "about": "The other way to ensemble: build trees in sequence, each fit to the residual errors the model still makes. Start with the mean, fit a shallow tree to the leftover residuals, add a shrunk copy, and repeat — every round targets exactly what’s still wrong. For squared loss the residual is the negative gradient, so each tree is a gradient-descent step in function space. Verified in node: training MSE falls monotonically 0.0500→0.0002 (305× over 40 rounds). The sequential counterpart to a forest’s parallel bagging; slide the rounds."
+  },
+  "kmeans": {
+   "file": "KMeansSection",
+   "name": "KMeansSection",
+   "title": "How k-means finds clusters (unsupervised)",
+   "about": "Group unlabeled points into k clusters by alternating two trivial steps: assign each point to its nearest center, then move each center to the mean of its points. Both steps only shrink the total squared distance (inertia), so it drops monotonically and converges in a few rounds — on round blobs it recovers them cleanly (inertia 0.795, ARI 1.00). Then break it: switch to two concentric rings and watch k-means slice a straight line through both (ARI collapses to ~0 — its round objective can’t follow a non-convex shape, which is why DBSCAN exists), or re-seed to strand a center in a worse local optimum. Live."
+  },
+  "dbscan": {
+   "file": "DbscanSection",
+   "name": "DbscanSection",
+   "title": "Clustering any shape + finding outliers (DBSCAN)",
+   "about": "Where k-means can only make round blobs, DBSCAN clusters by density: a point is “core” if ≥minPts neighbours sit within radius eps, and clusters flood outward along chains of core points — so they take any shape, the count emerges on its own, and stray points are labeled noise. Verified in node on concentric rings: DBSCAN cleanly separates the two rings (eps=0.09 → 2 clusters, 2 noise) while k-means slices them down the middle (~57%). Toggle DBSCAN vs k-means and tune eps."
+  },
+  "gmm": {
+   "file": "GmmSection",
+   "name": "GmmSection",
+   "title": "Soft clustering with Gaussians (GMM / EM)",
+   "about": "Where k-means makes hard, round assignments, a Gaussian mixture models the data as a blend of bell curves — each cluster a tilted ellipse — with soft membership, fit by Expectation-Maximization (E-step: responsibilities; M-step: refit each Gaussian). EM provably never lowers the log-likelihood — but produce the trap that guarantee hides: remove the covariance floor and a Gaussian collapses onto a single point, its variance racing to 0 and its density (with the likelihood) diverging to +∞ — a degenerate spike that clusters nothing. That singularity is why every real GMM floors the covariance. Node-verified: healthy fit → log-likelihood ~246; collapse → a component’s variance → ~1e-6 → 0."
+  },
+  "pca": {
+   "file": "PcaSection",
+   "name": "PcaSection",
+   "title": "How PCA compresses data (principal components)",
+   "about": "Find the directions data actually spreads along, so you can keep the important ones and drop the rest. The first principal component is the direction of maximum variance — which is exactly the top eigenvector of the covariance matrix; the second is perpendicular. Rotating into that basis and dropping the small axes is the linear projection that loses the least information. Verified three ways (brute-force angle search, analytic eigenvector, power iteration all agree). Rotate the axis and watch the projected variance peak at PC1."
+  },
+  "svd": {
+   "file": "SvdSection",
+   "name": "SvdSection",
+   "title": "How SVD compresses an image (low rank)",
+   "about": "Any matrix — an image — is A = UΣVᵀ, a sum of rank-1 layers σᵢuᵢvᵢᵀ ordered by importance. Keep the top k layers and you get a rank-k approximation that, by the Eckart–Young theorem, is the BEST possible rank-k picture — the image sharpens from a blur to exact as k grows, from k(m+n+1) numbers instead of m·n. Verified in node (one-sided Jacobi) four ways: reconstruction to 3e-15, orthonormal U/V, Σσ²=‖A‖²_F, and Eckart–Young ‖A−A_k‖²_F=Σσ². SVD is the stable way to do PCA. Slide the rank dial."
+  },
+  "backprop": {
+   "file": "BackpropSection",
+   "name": "BackpropSection",
+   "title": "How a neural network learns (backprop)",
+   "about": "The algorithm behind all of deep learning. A net is a function with weight knobs; training finds the knobs that make the output match the target. Backpropagation computes the gradient (∂loss/∂weight) for every weight in ONE backward sweep via the chain rule, reusing the forward values — so all gradients cost about one forward pass, which is why training huge nets is feasible. Real 2-2-1 sigmoid net, verified by a gradient check (analytic backprop matches finite-difference to 5 digits). Press train and watch the loss fall."
+  },
+  "pagerank": {
+   "file": "PageRankSection",
+   "name": "PageRankSection",
+   "title": "How Google first ranked the web (PageRank)",
+   "about": "Importance is recursive: a page is important if important pages link to it. Model a random surfer clicking links forever — a page’s PageRank is the fraction of time spent on it (the stationary distribution), found by power iteration (the dominant eigenvector of the link matrix). Now produce the failure damping exists to fix: toggle a spider trap (a page linking only to itself) and drag damping to 1 — the surfer falls in and never leaves, so that one page hoards 100% of the rank and the whole web ranks 0. Drag damping back down and teleport drains the trap, rank flows again. Verified: converges, sums to 1."
+  },
+  "kalman": {
+   "file": "KalmanSection",
+   "name": "KalmanSection",
+   "title": "How a Kalman filter tracks",
+   "about": "The optimal way to track a moving thing from noisy measurements — it flew Apollo to the Moon and now smooths your GPS dot, stabilises drones, and fuses your phone’s sensors. Each step it predicts where the thing should be from its motion, then corrects with the new measurement, weighting the two by their uncertainties (the Kalman gain). Real 1D constant-velocity filter: watch the estimate hug the truth while the raw sensor scatters, and slide the sensor/model noise to see the filter trust one or the other."
+  },
+  "word2vec": {
+   "file": "EmbeddingSection",
+   "name": "EmbeddingSection",
+   "title": "How word embeddings work (word2vec)",
+   "about": "How words become vectors where meaning is geometry — the representation underneath semantic search, recommendations, and the input layer of every language model. Trained so words in similar contexts get similar vectors, with a startling result: relationships become consistent directions, so king − man + woman ≈ queen. A 2-D illustration (real embeddings use hundreds of dimensions), verified: all four analogies land on the expected word and the gender direction is parallel across pairs. Pick an analogy and watch a − b + c land on its nearest word."
+  },
+  "attention": {
+   "file": "AttentionSection",
+   "name": "AttentionSection",
+   "title": "How attention works (transformers)",
+   "about": "The core of every transformer and LLM. Each token emits a query, a key, and a value; a token attends to another by how well its query matches that key (a dot product), the scores are scaled and softmaxed into weights that sum to 1, and the token’s new representation is the weighted blend of everyone’s values. Real scaled dot-product attention over a 6-token toy: “river” attends to the water words, “money” to the finance words, and ambiguous “bank” to both. Pick the query token and watch the weights and the blended output."
+  },
+  "vectorsearch": {
+   "file": "VectorSearchSection",
+   "name": "VectorSearchSection",
+   "title": "How vector search finds nearest embeddings (HNSW)",
+   "about": "How a vector database finds the nearest embeddings to a query — the retrieval behind semantic search and RAG — without comparing against millions of vectors. Build a proximity graph linking each vector to its nearest neighbors, then navigate it: hop toward the query, keeping the best ef candidates (a beam search). HNSW stacks layers — sparse top for long jumps, dense below — for near O(log n). Real best-first search verified: recall rises 91%→99.8% as ef grows, visiting under 20% of the vectors. Move the query and watch it navigate."
+  },
+  "moe": {
+   "file": "MoeSection",
+   "name": "MoeSection",
+   "title": "Mixture of Experts (MoE)",
+   "about": "How a model has hundreds of billions of parameters but spends only a fraction per token. An MoE layer replaces one feed-forward net with N expert nets plus a router; for each token only the top-k experts run, weighted by a softmax gate — so capacity is decoupled from compute. Pick a token and top-k and watch which experts activate and how sparse it is (2 of 8 → 25% of the params). Then a batch view shows a balanced router spreading load vs a skewed one hogging a few experts, which is why MoE training adds a load-balancing loss. Behind Mixtral, DeepSeek, and GPT-4-class models."
+  },
+  "kvcache": {
+   "file": "KvCacheSection",
+   "name": "KvCacheSection",
+   "title": "KV cache & PagedAttention",
+   "about": "Why an LLM server’s memory, not its compute, caps how many chats it runs at once. Every token’s key and value stay in the KV cache so attention can look back; reserving a contiguous slab for each request’s max context wastes almost all of it — the same internal fragmentation that killed fixed-partition OS memory. vLLM’s PagedAttention applies the virtual-memory fix: fixed-size blocks + a per-sequence block table, allocated on demand. Slide the sequence length and flip naive↔paged to watch the block pool go from mostly-empty to packed and the sequences-that-fit jump ~10×."
+  },
+  "quantize": {
+   "file": "QuantizeSection",
+   "name": "QuantizeSection",
+   "title": "Weight quantization — int4/int8 & the outlier problem",
+   "about": "How a 70B model runs on one consumer GPU. Weights trained in fp16 are stored at lower precision: map a group to a few integer levels around a shared scale, so int4 is a quarter the size (and faster, since inference is memory-bound). The cost is rounding error; the twist is outliers — one large weight sets the scale for everyone, spreading the levels so thin that the common small weights collapse toward zero. Slide the bit-width on a number line of weights and toggle an outlier to watch the error jump even though almost nothing moved — the whole reason LLM.int8/GPTQ/AWQ treat outliers specially."
+  },
+  "specdecode": {
+   "file": "SpecDecodeSection",
+   "name": "SpecDecodeSection",
+   "title": "Speculative decoding",
+   "about": "How LLM inference goes 2–3× faster without changing a single output token. A big model normally emits one token per expensive forward pass; speculative decoding runs a cheap draft model to propose several tokens, then the big target verifies them all in one pass and keeps the longest prefix it agrees with (plus its own token at the first miss). Toggle which draft guesses the target accepts and watch the kept prefix, the discarded tail, and the tokens-per-pass speedup — a good draft yields k+1 tokens per pass, a bad one just 1. The result is bit-for-bit greedy target decoding."
+  },
+  "systolic": {
+   "file": "SystolicSection",
+   "name": "SystolicSection",
+   "title": "How a TPU multiplies matrices (systolic array)",
+   "about": "The matrix-multiply engine inside Google’s TPU: a grid of tiny multiply-accumulate cells. Matrix A streams in from the left and B from the top, each row and column staggered by a cycle; every cell multiplies its two inputs, adds to a running sum, and passes them on. The stagger makes the right operands meet at the right cell at the right moment, so a diagonal wavefront sweeps the grid and every cell ends holding one entry of C = A·B — each input read from memory once. Verified in node: bit-exact against the triple-loop matmul (400 matmuls, 0 mismatch), finishing in m+n+k−2 cycles. Step the clock and watch the wavefront."
+  },
+  "alphabeta": {
+   "file": "AlphaBetaSection",
+   "name": "AlphaBetaSection",
+   "title": "How game AI searches (alpha-beta)",
+   "about": "The algorithm behind classical game engines — chess, checkers, Othello. Minimax values a position assuming best play (you maximize, the opponent minimizes); alpha-beta pruning gets the identical value while skipping branches it can prove cannot change the decision, so with good move ordering it searches about twice as deep for the same cost. Real minimax + alpha-beta on a game tree (verified: same value as full minimax, fewer nodes, identical on thousands of random trees). Toggle between them and watch the pruned branches grey out."
+  },
+  "syscall": {
+   "file": "SyscallSection",
+   "name": "SyscallSection",
+   "title": "How a syscall enters the kernel",
+   "about": "The wall every program lives behind. A narrated walk across the user/kernel boundary: your ring-3 program loads a syscall number and arguments into registers, traps in with one instruction, the CPU switches to ring 0 and jumps to a fixed entry point, the kernel validates and does the privileged work, then returns you to ring 3 with the result. Step one read() across and back — and see why the mode switch is the cost futex and io_uring work to avoid."
+  },
+  "cpusched": {
+   "file": "CpuSchedSection",
+   "name": "CpuSchedSection",
+   "title": "CPU scheduling",
+   "about": "One job set, every classic policy. Edit arrivals and bursts, then watch the Gantt chart and the turnaround/waiting/response numbers reveal the trade-offs — the convoy effect, SJF/SRTF minimizing waiting, round-robin trading turnaround for responsiveness."
+  },
+  "cfs": {
+   "file": "CfsSection",
+   "name": "CfsSection",
+   "title": "Linux CFS scheduler",
+   "about": "How Linux shared the CPU fairly for ~15 years. Each task carries a virtual runtime; CFS always runs the one that has had the least. Set nice values and run it — watch niced-down tasks fall behind in vruntime and the achieved CPU share converge to the weight-proportional ideal."
+  },
+  "priorityinv": {
+   "file": "PriorityInvSection",
+   "name": "PriorityInvSection",
+   "title": "Priority inversion — the Mars Pathfinder bug",
+   "about": "How a low-priority task can indirectly starve a high-priority one. The low task holds a lock the high task needs; a medium task that needs no lock preempts the low task, so it can't release — and the high task is stuck behind medium work. See it on two Gantt timelines, and watch priority inheritance bound the delay."
+  },
+  "pagewalk": {
+   "file": "PageWalkSection",
+   "name": "PageWalkSection",
+   "title": "Page-table walk",
+   "about": "Type a virtual address and watch the MMU translate it: split into four 9-bit table indices plus a 12-bit offset, then chase CR3 → PML4 → PDPT → PD → PT to a physical frame — or hit a not-present entry, fault, and demand-page it in."
+  },
+  "pagefault": {
+   "file": "PageFaultSection",
+   "name": "PageFaultSection",
+   "title": "How a page fault brings in memory",
+   "about": "What happens when the page-table walk hits a “not present” entry. A narrated walk through demand paging: the trap into the kernel, the handler choosing the page’s source (zero-fill, a file, or swap), filling a physical frame, and re-running the faulting instruction so the access just succeeds. Touch virtual pages yourself and watch hits fly while absent pages fault and load."
+  },
+  "tlb": {
+   "file": "TlbSection",
+   "name": "TlbSection",
+   "title": "The TLB (translation lookaside buffer)",
+   "about": "The cache that makes virtual memory fast by avoiding the page-table walk. A loop touches a working set of pages; step through it and watch hits resolve in a cycle while misses pay for the walk. Drag the working set past the TLB size and watch the hit rate fall off a cliff — thrashing."
+  },
+  "cow": {
+   "file": "CowSection",
+   "name": "CowSection",
+   "title": "Copy-on-write fork",
+   "about": "Why fork() is cheap even for a process using gigabytes. Instead of copying memory up front, the child shares the parent's pages read-only; only a write to a shared page faults and copies that one page. Fork, then write pages and watch them diverge — or exec the child and watch nothing get copied at all."
+  },
+  "inode": {
+   "file": "InodeSection",
+   "name": "InodeSection",
+   "title": "inode & indirect blocks",
+   "about": "How a classic Unix filesystem (ext2/3, FFS) maps a file offset to a disk block. A fixed-size inode holds a dozen direct pointers for small files (one read to the data), then single-, double-, and triple-indirect pointers — blocks of pointers to blocks of pointers — that extend the same tiny inode to address terabytes, at the cost of one extra disk read per level. Pick a block and watch which pointer path reaches it."
+  },
+  "epoll": {
+   "file": "EpollSection",
+   "name": "EpollSection",
+   "title": "epoll & the C10k problem",
+   "about": "How one thread watches 10,000 sockets. select/poll re-scan every file descriptor on each call — O(n) even when one is active — the wall that capped servers at ~10k clients. epoll keeps a kernel ready-list and returns only fds with events: O(active). Drag the connection count to see the gap, then meet the edge-triggered gotcha that strands data if you don't drain fully."
+  },
+  "eventloop": {
+   "file": "EventLoopSection",
+   "name": "EventLoopSection",
+   "title": "The JavaScript event loop: tasks, microtasks and await",
+   "about": "Why setTimeout(f, 0) runs after a promise callback queued later. JavaScript runs one task at a time on one call stack, and after each task it empties the microtask queue, where promise callbacks and the code after an await wait, before starting the next timer. Pick a puzzle, guess what it prints, then step through and watch the stack, the microtask queue and the timer tasks change line by line."
+  },
+  "futex": {
+   "file": "FutexSection",
+   "name": "FutexSection",
+   "title": "futex — the fast userspace mutex",
+   "about": "Why a modern mutex is nearly free when uncontended. The lock word lives in userspace, so locking a free mutex or unlocking one with no waiters is a single atomic compare-and-swap — no system call. Only blocking on a held lock or waking a waiter traps into the kernel. Pick a workload and watch which operations stay in userspace and which pay for the kernel."
+  },
+  "iouring": {
+   "file": "IoUringSection",
+   "name": "IoUringSection",
+   "title": "io_uring — async I/O without the syscalls",
+   "about": "The modern Linux I/O interface that leaves epoll behind on syscall cost. You fill a shared submission ring with many requests and hand them to the kernel with one io_uring_enter; it does the I/O asynchronously and posts results to a completion ring you read with no syscall. Compare the syscall counts across models, then step the submission/completion ring loop."
+  },
+  "gc": {
+   "file": "GcSection",
+   "name": "GcSection",
+   "title": "How garbage collection works",
+   "about": "In a managed language you never call free() — so the runtime finds the dead objects itself. A narrated walk through tracing mark-and-sweep: start from the roots, mark everything reachable, free the rest, and see why this collects reference cycles that simple reference counting would leak forever. Drop a reference and run the collector on a live object graph."
+  },
+  "container": {
+   "file": "ContainerSection",
+   "name": "ContainerSection",
+   "title": "How a container isolates a process",
+   "about": "A container is not a virtual machine — there is no guest OS. It is one ordinary process on the host kernel, given a private view of the system (namespaces) and a cap on resources (cgroups). A narrated walk through both, plus the image as its root filesystem. Toggle the PID namespace off and watch host processes become visible; set the memory limit too low and the cgroup OOM-kills it."
+  },
+  "cgroups": {
+   "file": "CgroupsSection",
+   "name": "CgroupsSection",
+   "title": "cgroups — capping what a process can use",
+   "about": "The resource half of a container: namespaces control what a process can see, cgroups control what it can use. Pick a controller and set its limit against a hungry workload — cpu.max throttles a CPU-bound task to its quota (run, then paused each period), memory.max OOM-kills a task whose working set doesn’t fit, pids.max contains a fork bomb. This is what Kubernetes requests/limits and docker --memory/--cpus compile down to."
+  },
+  "overlayfs": {
+   "file": "OverlayFsSection",
+   "name": "OverlayFsSection",
+   "title": "OverlayFS — container image layers & copy-up",
+   "about": "A container image is a stack of read-only layers plus one writable layer per container, unioned into the single filesystem the process sees at /. Edit a file that lives in a read-only image layer and watch it copy up into the writable layer — the image stays pristine, which is why a hundred containers share one image on disk. Delete a lower file and a whiteout hides it. The real overlayfs lowerdir/upperdir/workdir/merged, made visible."
+  },
+  "bridgenet": {
+   "file": "BridgeNetSection",
+   "name": "BridgeNetSection",
+   "title": "Container bridge networking (veth + bridge + NAT)",
+   "about": "How a container actually talks to the network: its own network namespace, a veth pair patching it into a Linux bridge on the host, and a MASQUERADE rule that source-NATs its private IP so it can reach the internet. Send a packet from one container to another (same bridge → direct, no NAT) or out to the internet, and watch the hop-by-hop source→destination. Turn MASQUERADE off and egress strands the private source; move a container to its own bridge and it’s isolated."
+  },
+  "breakpoint": {
+   "file": "DebuggerSection",
+   "name": "DebuggerSection",
+   "title": "How a debugger breakpoint works",
+   "about": "The surprising trick behind every breakpoint. Your code runs at full speed, so the debugger cannot watch each instruction — instead it overwrites one byte at the target address with 0xCC (the x86 INT3 opcode). When the CPU hits it, INT3 traps and SIGTRAP stops the process for the debugger to inspect via ptrace. A narrated walk plus a live step through set → trap → inspect → continue, watching the byte flip between 0xCC and the real instruction."
+  },
+  "lamport": {
+   "file": "LamportSection",
+   "name": "LamportSection",
+   "title": "Lamport logical clocks",
+   "about": "With no shared clock, how do distributed machines agree on order? Watch counters tick and messages bump them, building a causal order from one simple rule — and see exactly where it falls short."
+  },
+  "vclock": {
+   "file": "VectorClockSection",
+   "name": "VectorClockSection",
+   "title": "Vector clocks",
+   "about": "Order events across processes without a shared clock — click two to see if one caused the other or they're concurrent."
+  },
+  "gossip": {
+   "file": "GossipSection",
+   "name": "GossipSection",
+   "title": "Gossip / epidemic spread",
+   "about": "Watch news sweep a leaderless cluster round by round in the classic S-curve — converging in ~log(N) rounds. Epidemic dissemination spreads membership and config without a coordinator: each round, every node that knows the news tells a few random peers. Step or play the rounds and watch the grid fill and the informed count trace a slow start, a steep middle and a long tail. Change the cluster size and the fanout, or reshuffle the random peer choices, and compare the rounds to converge with log base (fanout + 1) of N."
+  },
+  "raft": {
+   "file": "RaftSection",
+   "name": "RaftSection",
+   "title": "Raft leader election",
+   "about": "Click a node to fire its election timeout — watch terms, votes, and majorities decide a single leader. A candidate increments the term, votes for itself and asks the others, and each node grants at most one vote per term. Click a node to see the vote arrows and its new term; click another and a higher term replaces the leader. Force three nodes to time out together and the five votes split so that no candidate reaches three: the term ends with no leader, and the next election runs at a higher term."
+  },
+  "raftlog": {
+   "file": "RaftLogSection",
+   "name": "RaftLogSection",
+   "title": "Raft log replication",
+   "about": "How an elected leader makes every follower's log identical and decides when an entry is safely committed — including the subtle §5.4.2 rule that stops a majority-stored entry from being overwritten."
+  },
+  "quorum": {
+   "file": "QuorumSection",
+   "name": "QuorumSection",
+   "title": "Tunable quorum consistency",
+   "about": "One inequality — R + W > N — decides whether a distributed read can ever return stale data. Slide the read and write quorums and watch the overlap that guarantees consistency appear and disappear."
+  },
+  "cap": {
+   "file": "CapSection",
+   "name": "CapSection",
+   "title": "CAP theorem",
+   "about": "Partition the network, then choose consistency or availability — and watch the trade-off you can't escape."
+  },
+  "consistency": {
+   "file": "ConsistencySection",
+   "name": "ConsistencySection",
+   "title": "Consistency models",
+   "about": "When clients share one value, which sets of read results are legal? Pick a history and watch a real checker search for a valid order to decide if it's linearizable, only sequentially consistent, or neither."
+  },
+  "replication": {
+   "file": "ReplicationSection",
+   "name": "ReplicationSection",
+   "title": "Replication & the WAL",
+   "about": "Leader appends, followers copy — sync waits for a quorum, async risks the tail. Crash the leader and see what survives."
+  },
+  "chash": {
+   "file": "ConsistentHashSection",
+   "name": "ConsistentHashSection",
+   "title": "Consistent hashing",
+   "about": "Add or remove a server and watch only a small arc of keys move — not the whole keyspace."
+  },
+  "lb": {
+   "file": "LoadBalanceSection",
+   "name": "LoadBalanceSection",
+   "title": "Load balancing",
+   "about": "Six strategies — round-robin, weighted, least-connections, IP-hash, random, and power-of-two-choices — watch each spread requests differently, and see why sampling just two backends (P2C) nearly eliminates the tail that dooms pure random."
+  },
+  "crdt": {
+   "file": "CrdtSection",
+   "name": "CrdtSection",
+   "title": "CRDTs",
+   "about": "Conflict-free replicated data types — edit two replicas offline, then merge to a deterministic result with no lost updates and no coordination. A CRDT's merge is commutative, associative and idempotent, so replicas that receive the same updates in any order reach the same state. Increment a G-Counter on each replica while they are apart and see how many increments a last-write-wins counter would lose, then sync and see both show the full total. In the LWW register, write a colour on each replica and see the write with the later timestamp win on both."
+  },
+  "saga": {
+   "file": "SagaSection",
+   "name": "SagaSection",
+   "title": "The Saga pattern",
+   "about": "How microservices pull off a \"transaction\" across services with separate databases — without holding distributed locks. A chain of local steps, each with a compensating undo; pick which step fails and watch the compensations fire in reverse for everything already committed, landing back in a consistent state."
+  },
+  "swim": {
+   "file": "SwimSection",
+   "name": "SwimSection",
+   "title": "SWIM failure detection",
+   "about": "How a cluster decides a node is dead without false alarms or all-to-all heartbeating. Cut the direct link but leave a helper up and the target stays alive (indirect ping-req); cut everything and it goes suspect, then dead — unless it refutes with a higher incarnation number."
+  },
+  "snowflake": {
+   "file": "SnowflakeSection",
+   "name": "SnowflakeSection",
+   "title": "Snowflake IDs",
+   "about": "How a thousand servers mint unique, time-sortable 64-bit IDs without ever coordinating. Watch the four bit-fields and generate a burst to see the per-millisecond sequence climb."
+  },
+  "slo": {
+   "file": "SloSection",
+   "name": "SloSection",
+   "title": "SLOs & error budgets",
+   "about": "The math that turns \"be reliable\" into a number you can spend. Pick an availability target, see the error budget it buys (downtime allowed per month), and watch the release policy flip from \"ship\" to \"freeze\" when it runs out. The burn-rate panel turns a current error rate into how fast you're spending and which alerts page you."
+  },
+  "deployments": {
+   "file": "DeployStratSection",
+   "name": "DeployStratSection",
+   "title": "Deployment strategies",
+   "about": "How you ship v2 without taking the service down — and the risk/speed/cost trade-offs between them. Step through recreate, rolling, blue-green, and canary: watch the fleet flip versions, the router split traffic, and the availability meter reveal who feels the rollout."
+  },
+  "healthcheck": {
+   "file": "HealthCheckSection",
+   "name": "HealthCheckSection",
+   "title": "Liveness vs readiness probes",
+   "about": "The Kubernetes distinction that, gotten wrong, causes restart storms. Readiness decides whether a pod gets traffic; liveness decides whether it gets killed and restarted. Step through scenarios — including the anti-pattern where a slow-under-load check on the liveness probe crashloops the whole fleet."
+  },
+  "autoscale": {
+   "file": "AutoscaleSection",
+   "name": "AutoscaleSection",
+   "title": "Horizontal autoscaling (HPA)",
+   "about": "How a service grows and shrinks its replica count to track load, from one simple formula: desired = ceil(replicas × metric / target). Step through a load series and watch replicas chase demand — scaling up instantly, scaling down only after a stabilization window rides out brief dips."
+  },
+  "kubesched": {
+   "file": "KubeSchedSection",
+   "name": "KubeSchedSection",
+   "title": "Kubernetes pod scheduling",
+   "about": "How the kube-scheduler places a pod: it filters out nodes that can’t run it (not enough allocatable CPU/memory, an untolerated taint, a nodeSelector that doesn’t match), then scores the survivors — the default spreads load to the node with the most room left — and binds the pod there. Tune the pod’s requests and constraints and watch nodes get filtered or scored; ask for more than any node has free and the pod stays Pending."
+  },
+  "loadshed": {
+   "file": "LoadShedSection",
+   "name": "LoadShedSection",
+   "title": "Load shedding & backpressure",
+   "about": "Under overload, rejecting work fast beats queuing it. Same demand, two servers: one with a bounded queue that sheds the excess, one that queues everything. Drag the offered load past the service rate and watch the unbounded server's backlog explode into congestion collapse while the shedding one holds steady useful throughput."
+  },
+  "retry": {
+   "file": "RetrySection",
+   "name": "RetrySection",
+   "title": "Retry & circuit breaker",
+   "about": "How resilient clients avoid making an outage worse. Compare backoff strategies and watch jitter flatten a thundering-herd retry storm, then see a circuit breaker trip open, shed load, and probe its way back to healthy."
+  },
+  "bulkhead": {
+   "file": "BulkheadSection",
+   "name": "BulkheadSection",
+   "title": "Bulkhead isolation",
+   "about": "Why one slow dependency can take down your whole service — and how per-dependency resource pools contain the damage. From a shared thread pool, a sick dependency's piled-up requests consume every slot, starving healthy calls too. Drag a dependency's latency up and compare a shared pool (total outage) to bulkheads (only the sick one degrades)."
+  },
+  "tracing": {
+   "file": "TracingSection",
+   "name": "TracingSection",
+   "title": "Distributed tracing",
+   "about": "Follow one request as it fans out across services, and see where the time actually went. Each span is a bar on the waterfall — positioned by when it started, indented by call depth — and the self-time breakdown points straight at the real bottleneck instead of a guess."
+  },
+  "featureflags": {
+   "file": "FeatureFlagSection",
+   "name": "FeatureFlagSection",
+   "title": "Feature flags",
+   "about": "Decouple deploy from release: the code already shipped, so turning a feature on is a config change that takes effect in seconds. Drag the rollout and watch users flip on in a stable order, force a cohort on with a targeting rule, or hit the kill switch and everyone goes off instantly — no redeploy."
+  },
+  "gracefulshutdown": {
+   "file": "GracefulShutdownSection",
+   "name": "GracefulShutdownSection",
+   "title": "Graceful shutdown & connection draining",
+   "about": "How to take an instance down without dropping the requests it's already serving. SIGTERM lands; fail readiness so new traffic stops, drain in-flight requests, then exit. Drag the grace period below your longest request and watch the orchestrator force-kill the stragglers into 5xxs — the unglamorous half of every zero-downtime claim."
+  },
+  "idempotency": {
+   "file": "IdempotencySection",
+   "name": "IdempotencySection",
+   "title": "Idempotency keys",
+   "about": "How an API makes \"charge $100\" safe to retry. The network only promises at-least-once delivery, so clients retry lost requests — and without protection, the retry charges again. Watch the same scenario run down two paths: without a key it double-charges; with a key the server replays the stored result, exactly once."
+  },
+  "chaos": {
+   "file": "ChaosSection",
+   "name": "ChaosSection",
+   "title": "Chaos engineering",
+   "about": "Deliberately break one thing to discover how far the damage spreads — and prove your resilience contains it. Click a service to kill it and watch the failure cascade; a hard dependency drags its callers down, a resilient one absorbs it. Flip on resilience shields and watch the blast radius shrink."
+  },
+  "taillatency": {
+   "file": "TailLatencySection",
+   "name": "TailLatencySection",
+   "title": "Tail latency & percentiles",
+   "about": "Why the average response time is a lie at scale. Watch p99 pull away from the median as the tail grows, then fan one request out to many servers and see a “rare” per-server tail become near-certain — and how hedged requests claw it back."
+  },
+  "ratelimit": {
+   "file": "TokenBucketSection",
+   "name": "TokenBucketSection",
+   "title": "Rate limiting (token bucket)",
+   "about": "How an API allows bursts but caps the sustained rate — drain the bucket and watch the 429s begin."
+  },
+  "singleflight": {
+   "file": "SingleFlightSection",
+   "name": "SingleFlightSection",
+   "title": "Request coalescing (singleflight)",
+   "about": "Stopping a cache miss from becoming a stampede. When a hot key expires, every concurrent request misses at once and they all hit the backend for the same value. Singleflight lets the first compute it while the rest wait and share the result — N simultaneous misses become one backend call."
+  },
+  "ecbpenguin": {
+   "file": "EcbPenguinSection",
+   "name": "EcbPenguinSection",
+   "title": "Block-cipher modes & the ECB penguin",
+   "about": "Same key, same AES — three modes. Watch a padlock image survive ECB encryption intact while CBC and CTR turn it to noise, the classic proof that \"encrypted\" isn't automatically \"hidden.\""
+  },
+  "aesround": {
+   "file": "AesRoundSection",
+   "name": "AesRoundSection",
+   "title": "AES internals",
+   "about": "Step inside the block cipher — watch 10 rounds of SubBytes, ShiftRows, MixColumns and AddRoundKey transform the 4×4 state. Each round applies byte-level steps to the state, and only AddRoundKey mixes in the key. Load the FIPS-197 example vector or type your own message and key, then step, play or jump to a round; bytes are coloured by value, so you can follow SubBytes substituting, ShiftRows moving bytes across columns and MixColumns combining them. The diffusion strip counts how many state bytes one flipped input bit changes: all 16 after the second round's MixColumns."
+  },
+  "feistel": {
+   "file": "FeistelSection",
+   "name": "FeistelSection",
+   "title": "Feistel networks (DES)",
+   "about": "The block-cipher structure that's reversible for free — watch the L/R halves move through the rounds and decrypt run the same structure backward, even with a non-invertible round function."
+  },
+  "aead": {
+   "file": "AeadSection",
+   "name": "AeadSection",
+   "title": "CTR, nonce reuse & AEAD",
+   "about": "Turn the block cipher into a stream cipher, watch a reused nonce leak two messages, then add a GHASH tag that catches tampering — all on real, NIST-verified bytes."
+  },
+  "chacha": {
+   "file": "ChachaSection",
+   "name": "ChachaSection",
+   "title": "ChaCha20",
+   "about": "A 4×4 matrix of words stirred by add–rotate–xor — step through the rounds, build the keystream, and XOR it over a message. No S-boxes, fast in software."
+  },
+  "hashint": {
+   "file": "HashInternalsSection",
+   "name": "HashInternalsSection",
+   "title": "SHA-256 internals",
+   "about": "A hash is a one-way fingerprint of data: feed SHA-256 any input — one letter or a whole movie — and it returns the same fixed 256-bit string every time; flip a single input bit and the output looks entirely different; and you cannot run it backwards to recover the input. Those properties — deterministic, fixed-size, avalanche, irreversible, and collision-resistant (no two inputs should ever share a fingerprint) — are why hashes underpin passwords, digital signatures, and integrity checks. Below, watch how SHA-256 does it: pad and block the message, fold each block into the 256-bit state through 64 compression rounds, and see why the digest is that state — the quirk behind length-extension attacks."
+  },
+  "lenext": {
+   "file": "LenExtSection",
+   "name": "LenExtSection",
+   "title": "The length-extension attack",
+   "about": "Why H(secret ‖ message) is a broken MAC — and why HMAC exists. Because a Merkle–Damgård digest is the hash's internal state, an attacker who never learns the secret can resume from a published tag, append the message's padding plus their own bytes, and forge a valid tag. Play the attacker, watch the forgery get accepted, then flip to HMAC and watch it fail."
+  },
+  "hmac": {
+   "file": "HmacSection",
+   "name": "HmacSection",
+   "title": "HMAC — keyed message authentication",
+   "about": "How you prove a message came from someone holding a shared secret and wasn't tampered with — the MAC behind TLS, JWTs (HS256), webhook signatures, and AWS request signing. Naive keyed hashing H(key ‖ msg) is broken by length extension; HMAC hashes twice with two key-derived pads so there's nothing to extend. Type a key and message and watch it build from real SHA-256, matching the RFC 4231 vectors."
+  },
+  "paddingoracle": {
+   "file": "PaddingOracleSection",
+   "name": "PaddingOracleSection",
+   "title": "The padding-oracle attack",
+   "about": "How a server that only says \"valid padding\" or \"invalid padding\" leaks the entire plaintext of a CBC-encrypted message — without the key. Because CBC decryption XORs the previous block, an attacker forges it byte by byte and watches the padding check to recover each byte. Type a secret, step through the attack, and watch the plaintext fall."
+  },
+  "rsa": {
+   "file": "RsaSection",
+   "name": "RsaSection",
+   "title": "RSA",
+   "about": "Pick two primes and watch the public/private keypair fall out — then encrypt the public way, decrypt the private way, sign, verify, and see the whole secret rest on factoring being hard."
+  },
+  "ecc": {
+   "file": "EccSection",
+   "name": "EccSection",
+   "title": "Elliptic curves & ECDH",
+   "about": "The whole finite group on one grid: walk kG to feel the discrete-log trapdoor, watch point addition add indices, and run ECDH to a shared secret."
+  },
+  "dhkex": {
+   "file": "DhKexSection",
+   "name": "DhKexSection",
+   "title": "Diffie–Hellman key agreement",
+   "about": "Two strangers agree on a shared secret over a fully public channel while an eavesdropper watches every byte. The keystone behind TLS, SSH, WireGuard, and the Signal ratchet."
+  },
+  "dhmitm": {
+   "file": "DhMitmSection",
+   "name": "DhMitmSection",
+   "title": "DH man-in-the-middle",
+   "about": "Diffie–Hellman resists a passive eavesdropper but not an active one — watch Eve run DH with each side and relay, then authenticate the public values to catch her."
+  },
+  "tlsdowngrade": {
+   "file": "TlsDowngradeSection",
+   "name": "TlsDowngradeSection",
+   "title": "TLS downgrade",
+   "about": "The ClientHello offers cipher suites before any encryption exists — strip the strong ones to force a breakable suite. Then find the handshake MAC’s limit: it catches the tampering only when the key exchange is unbreakable, but force an EXPORT suite and the attacker recovers the master secret and forges a matching Finished — exactly how FREAK and Logjam beat handshake integrity. The real closure was dropping export suites."
+  },
+  "tlsflow": {
+   "file": "TlsFlowSection",
+   "name": "TlsFlowSection",
+   "title": "How HTTPS secures a connection",
+   "about": "A narrated walk through the TLS 1.3 handshake over an open channel, from the eavesdropper’s point of view: the hellos and key shares are in the clear, the certificate proves who you are talking to, ECDHE derives a shared secret that is never sent, and application data becomes ciphertext Eve cannot read. Type a message and watch it turn to bytes."
+  },
+  "ecdsa": {
+   "file": "EcdsaSection",
+   "name": "EcdsaSection",
+   "title": "ECDSA & nonce reuse",
+   "about": "Sign with the private scalar, verify with the public point — then watch a reused nonce hand an attacker the private key, the real PS3 / Bitcoin bug."
+  },
+  "merkle": {
+   "file": "MerkleSection",
+   "name": "MerkleSection",
+   "title": "Merkle tree",
+   "about": "One root hash commits to a whole dataset — click a leaf for its proof, edit one and watch its path change."
+  },
+  "hashchain": {
+   "file": "HashChainSection",
+   "name": "HashChainSection",
+   "title": "Hash chain",
+   "about": "The tamper-evidence trick behind blockchains, Git, and transparency logs. Each block stores the previous block's hash; edit any block's data and watch the mismatch cascade all the way to the tip."
+  },
+  "pow": {
+   "file": "ProofOfWorkSection",
+   "name": "ProofOfWorkSection",
+   "title": "Proof of Work",
+   "about": "Grind a nonce until a real SHA-256 digest clears a zero-bit target — feel the cost climb with difficulty, the engine of hashcash and Bitcoin mining."
+  },
+  "certs": {
+   "file": "CertChainSection",
+   "name": "CertChainSection",
+   "title": "Certificates & PKI",
+   "about": "Walk the certificate chain leaf → root — and watch validation fail at the exact link you break."
+  },
+  "revocation": {
+   "file": "RevocationSection",
+   "name": "RevocationSection",
+   "title": "Revocation & Certificate Transparency",
+   "about": "How a browser distrusts a compromised cert before it expires (CRL/OCSP/stapling), and how Certificate Transparency catches a mis-issued one in public."
+  },
+  "certtrans": {
+   "file": "CertTransSection",
+   "name": "CertTransSection",
+   "title": "Certificate Transparency",
+   "about": "Any of hundreds of CAs can issue a cert for your domain, and before Certificate Transparency you’d never know a mis-issued one existed. CT forces every cert into public, append-only Merkle logs — so a rogue cert is either rejected (no proof it was logged) or public (logged, and your monitor catches it). Play the rogue CA and watch the dilemma, with a live inclusion proof putting the forged cert in the log."
+  },
+  "ipsec": {
+   "file": "IpsecSection",
+   "name": "IpsecSection",
+   "title": "IPsec ESP (VPN)",
+   "about": "How a VPN encrypts IP packets. Flip between transport and tunnel mode and watch the ESP wrapping, the encrypted region (opaque, never faked), what an eavesdropper can still read, and how the receiver demuxes by SPI to the right key."
+  },
+  "wireguard": {
+   "file": "WireGuardSection",
+   "name": "WireGuardSection",
+   "title": "WireGuard — cryptokey routing",
+   "about": "The modern VPN threw out the PKI: a peer is just a Curve25519 public key plus a list of AllowedIPs, and that one list does two jobs — it’s the outbound route (a destination goes to whichever peer’s AllowedIPs covers it, longest prefix) and the inbound ACL (a packet decrypted with a peer’s key is accepted only if its source is in that peer’s AllowedIPs). Send to different destinations and watch them route or drop; receive with different source IPs and watch spoofs get rejected. One list, bound to one key, replacing a routing table and a firewall."
+  },
+  "otpad": {
+   "file": "OneTimePadSection",
+   "name": "OneTimePadSection",
+   "title": "One-time pad",
+   "about": "The only cipher with proven perfect secrecy — XOR with a random pad reveals nothing, but reuse it once and it shatters."
+  },
+  "bb84": {
+   "file": "BB84Section",
+   "name": "BB84Section",
+   "title": "Quantum key distribution (BB84)",
+   "about": "Agree on a key secured by physics — send qubits in random bases, sift the matches, and watch an eavesdropper's measurements inject detectable errors."
+  },
+  "pqc": {
+   "file": "LweSection",
+   "name": "LweSection",
+   "title": "Post-quantum (LWE)",
+   "about": "Hide a secret in noise (Learning With Errors), encrypt a bit by burying it near 0 or q/2, and watch rounding recover it — the lattice kernel inside ML-KEM (Kyber)."
+  },
+  "mlkem": {
+   "file": "MlKemSection",
+   "name": "MlKemSection",
+   "title": "ML-KEM: post-quantum key exchange (FIPS 203)",
+   "about": "The key encapsulation browsers now use alongside X25519 to protect TLS against future quantum computers. Generate an ML-KEM key pair from two seeds, see the public matrix expanded from 32 bytes and how small the secret and error coefficients are, then encapsulate a shared key and decapsulate it. The decryption view plots all 256 recovered coefficients near 0 or q/2 and how much of the noise margin was used. Flip one ciphertext bit to see implicit rejection return a different key. Switch between ML-KEM-512, -768 and -1024 to compare key and ciphertext sizes with X25519's 32 bytes."
+  },
+  "harvest": {
+   "file": "MoscaSection",
+   "name": "MoscaSection",
+   "title": "Harvest now, decrypt later: Mosca's inequality",
+   "about": "Why encrypted traffic recorded today is already at risk from a quantum computer that does not exist yet. Set how long your data must stay secret (X), how long migration takes (Y), and your guess for when a quantum computer can run Shor's algorithm (Z): if X + Y > Z, the timeline shows the years of exposure. Check example data against your numbers, and see which protections a recording can be broken under: RSA and elliptic-curve key exchange can, ML-KEM and AES-256 cannot, and signatures can wait because forging one only matters once it is possible."
+  },
+  "shor": {
+   "file": "ShorSection",
+   "name": "ShorSection",
+   "title": "Shor's algorithm: factoring by finding a period",
+   "about": "Why a large quantum computer breaks RSA and elliptic curves. Factoring N reduces to finding the period of a^x mod N; pick N = 15 or 21 and an a, and see the powers repeat. The quantum part puts every x in superposition, computes a^x mod N for all of them at once, and an inverse QFT turns the period into peaks in the measurement histogram. Measure one outcome at a time and follow the classical finish: continued fractions give r, and gcd(a^(r/2) ± 1, N) gives the factors. Some runs fail and are simply repeated."
+  },
+  "shamir": {
+   "file": "ShamirSection",
+   "name": "ShamirSection",
+   "title": "Shamir Secret Sharing",
+   "about": "Split a secret across n shares so any k reconstruct it and k−1 reveal nothing — gather shares and watch the vault open exactly at the threshold. The secret is the constant term of a random polynomial of degree at most k−1 over GF(257), and each share is one point on it. Set the secret, n and k to see the polynomial and its shares, then click shares to collect them. Below k, every secret is equally consistent with the points you hold; at k, Lagrange interpolation recovers f(0)."
+  },
+  "threshsig": {
+   "file": "ThresholdSection",
+   "name": "ThresholdSection",
+   "title": "Threshold signatures",
+   "about": "A t-of-n signing key that no single party holds. Pick a coalition and watch partial signatures combine — via Lagrange interpolation — into one signature that verifies under the group key, while fewer than t signers fail."
+  },
+  "schnorr": {
+   "file": "SchnorrSection",
+   "name": "SchnorrSection",
+   "title": "Zero-knowledge proof (Schnorr)",
+   "about": "Prove you know a secret without revealing it — the three-move commit/challenge/response, and why the challenge must come after the commitment."
+  },
+  "garbled": {
+   "file": "YaoSection",
+   "name": "YaoSection",
+   "title": "Compute on secrets (Yao garbled circuits)",
+   "about": "How two parties compute f(a,b) without revealing a or b. The garbler gives each wire two random keys (one for 0, one for 1) and, for each of a gate’s four input combinations, encrypts the output key under the two matching input keys — then shuffles the rows. The evaluator holds one key per input wire (its own via oblivious transfer), tries all four rows, and exactly one decrypts to the output key, which a final table decodes to the answer. Verified in node: over AND/OR/XOR/NAND and every input the decoded output equals the plaintext truth table and exactly one row opens (48000 evals, 0 mismatch). Pick a gate and the two secret bits."
+  },
+  "ot": {
+   "file": "OtSection",
+   "name": "OtSection",
+   "title": "Oblivious transfer",
+   "about": "The strange handshake at the root of secure computation: the sender holds two secrets, you take exactly one, and neither side learns what the other knows — you can't see the message you didn't pick, and the sender can't tell which you took. Choose a message and step the EGL exchange; watch your pick decrypt cleanly while the other branch comes out as garbage."
+  },
+  "pir": {
+   "file": "PirSection",
+   "name": "PirSection",
+   "title": "Fetching a record privately (PIR)",
+   "about": "Read record i from a database without the server learning i. The two-server scheme replicates the DB on two non-colluding servers: to get the indicator vector e_i, the client picks a uniformly random bit-vector q1 and sends q2 = q1 XOR e_i to the other server. Each returns the XOR of the entries its vector selects; the client XORs the two replies and every entry cancels except DB[i]. Verified in node: XOR recovers DB[i] for every i (0 mismatch/22540), and both query vectors are uniform (each bit ~0.5, independent of i), so neither server learns i — information-theoretically. Pick a record and re-roll the randomness."
+  },
+  "paillier": {
+   "file": "PaillierSection",
+   "name": "PaillierSection",
+   "title": "Paillier homomorphic encryption",
+   "about": "Add two encrypted numbers without ever decrypting them. Paillier is additively homomorphic — multiply two ciphertexts and the result decrypts to the sum of the plaintexts. Encrypt two values, multiply the ciphertexts, and watch a server compute your total without learning either input — the primitive behind private e-voting and encrypted aggregation."
+  },
+  "vrf": {
+   "file": "VrfSection",
+   "name": "VrfSection",
+   "title": "Verifiable random function",
+   "about": "A coin only the key-holder can flip, yet everyone can verify. A seed becomes a pseudorandom output plus a proof; anyone with the public key confirms the output is the one true result for that seed — unpredictable in advance, impossible to cherry-pick. The primitive behind leaderless blockchain leader election (Algorand, Cardano) and DNSSEC NSEC5."
+  },
+  "envelope": {
+   "file": "EnvelopeSection",
+   "name": "EnvelopeSection",
+   "title": "Envelope encryption (KMS)",
+   "about": "How cloud KMS encrypts data at scale without ever exposing the master key. A fresh Data Encryption Key (DEK) encrypts your data; a Key-Encryption Key (KEK) that lives only in the KMS wraps the DEK. Watch rotating the master key re-wrap only the tiny DEK — the ciphertext (your terabytes) is never touched."
+  },
+  "ratchet": {
+   "file": "RatchetSection",
+   "name": "RatchetSection",
+   "title": "Double Ratchet",
+   "about": "Signal's per-message keys — build a conversation, compromise the device, and watch forward secrecy protect the past while a DH ratchet heals the future."
+  },
+  "x3dh": {
+   "file": "X3dhSection",
+   "name": "X3dhSection",
+   "title": "X3DH key agreement",
+   "about": "How Signal starts an encrypted session with someone who's offline. Bob's prekey bundle plus Alice's ephemeral fold into four Diffie-Hellman results and one shared key — which Bob rederives later, no live handshake."
+  },
+  "mls": {
+   "file": "MlsSection",
+   "name": "MlsSection",
+   "title": "MLS / TreeKEM — group key agreement",
+   "about": "The Double Ratchet keeps a two-party chat secure; doing that for a big group pairwise is O(n) work per change. MLS (RFC 9420) puts members at the leaves of a binary ratchet tree with the group key at the root, so any change re-keys only one leaf-to-root path — O(log n). Click a member to update or remove it and watch just its direct path light up (3 nodes, 3 encryptions in a group of 8, vs 7 pairwise — or 10 vs 1023 at 1024 members), and see a removed member locked out of the new root."
+  },
+  "pwhash": {
+   "file": "PasswordHashSection",
+   "name": "PasswordHashSection",
+   "title": "Password hashing",
+   "about": "Beyond salt and iterations — see why memory-hardness (scrypt, Argon2) is what actually defeats GPU/ASIC cracking, with a live attacker-cost comparison."
+  },
+  "totp": {
+   "file": "TotpSection",
+   "name": "TotpSection",
+   "title": "How your 2FA code works (TOTP)",
+   "about": "The 6-digit code in your authenticator app, demystified. At setup, the app and the server share one secret (the QR code); after that no messages pass between them, yet both compute the same code — it’s just HMAC-SHA1 of the current 30-second time step under that secret, dynamically truncated to 6 digits (HOTP, RFC 4226 / TOTP, RFC 6238). Real HMAC-SHA1 on the project’s sha1, verified against the RFC test vectors (counter 0 → 755224). Scrub time and watch the code recompute and flip every 30 seconds."
+  },
+  "webauthn": {
+   "file": "WebAuthnSection",
+   "name": "WebAuthnSection",
+   "title": "Passkeys (WebAuthn / FIDO2)",
+   "about": "Passwordless login by public-key signature. Register a passkey, then watch a login succeed on the real site and fail on a phishing clone — because the device signs the origin it's actually visiting."
+  },
+  "kerberos": {
+   "file": "KerberosSection",
+   "name": "KerberosSection",
+   "title": "Kerberos",
+   "about": "Single sign-on without sending a password — step through the AS, TGS and AP exchanges and watch the tickets stay opaque to the client who just relays them."
+  },
+  "identity": {
+   "file": "IdentitySection",
+   "name": "IdentitySection",
+   "title": "Identity & Auth",
+   "about": "Tokens, one-time codes, and delegated access — how systems prove who you are."
+  },
+  "jwt": {
+   "file": "JwtSection",
+   "name": "JwtSection",
+   "title": "JWT & the alg=none attack",
+   "about": "The signed tokens behind most stateless auth: header.payload.signature, base64url-encoded, signed (not encrypted) so anyone can read the claims but only the key holder can forge a valid one. See a real HS256 token built with genuine HMAC-SHA256, toggle a claim to watch the signature change, then forge an alg=none token and watch a naive verifier accept the unsigned forgery while a strict one rejects it."
+  },
+  "mailauth": {
+   "file": "MailAuthSection",
+   "name": "MailAuthSection",
+   "title": "Email authentication (SPF · DKIM · DMARC)",
+   "about": "Anyone can forge a From: address — SPF, DKIM, and DMARC make the claim checkable. Drive what an attacker controls (the sending IP, the body, who signed it) and watch what slips through: a MITM who tampers relays from its OWN IP, so SPF and the broken DKIM both fail — caught; a valid DKIM signature from the wrong domain doesn’t align — caught. But SPF authenticates the sender, not the content, so a tamper from an authorized relay passes DMARC on SPF alignment even though the body changed. Real RSA + SHA-256."
+  },
+  "ssh": {
+   "file": "SshSection",
+   "name": "SshSection",
+   "title": "SSH transport",
+   "about": "How SSH builds an encrypted tunnel before any secret — step the handshake to NEWKEYS, then see host-key trust-on-first-use catch a man-in-the-middle."
+  },
+  "cookies": {
+   "file": "CookiesSection",
+   "name": "CookiesSection",
+   "title": "HTTP cookies & sessions",
+   "about": "Craft a request and watch which cookies attach — domain, path, Secure, and SameSite rules in action."
+  },
+  "cors": {
+   "file": "CorsSection",
+   "name": "CorsSection",
+   "title": "CORS & the Same-Origin Policy",
+   "about": "Why can one site's JavaScript read another's data only with permission? Configure the page, the request, and the server's CORS headers, and watch the browser allow, preflight, or block the read."
+  },
+  "csp": {
+   "file": "CspSection",
+   "name": "CspSection",
+   "title": "Content-Security-Policy",
+   "about": "The defense-in-depth behind output-escaping: a policy telling the browser which scripts, styles, and images may load. Edit it and watch inline scripts, eval, and cross-origin loads get allowed or blocked."
+  },
+  "csrf": {
+   "file": "CsrfSection",
+   "name": "CsrfSection",
+   "title": "CSRF & SameSite",
+   "about": "An attacker page makes your browser POST to a site you’re logged into — the browser attaches your cookie by destination, so the request looks authentic. Toggle SameSite and a CSRF token and watch the forged transfer succeed or get blocked."
+  },
+  "webinject": {
+   "file": "WebInjectSection",
+   "name": "WebInjectSection",
+   "title": "Injection — SQLi & XSS",
+   "about": "The most common web vulnerability class, made concrete: see the same payload pop a query built by string concatenation and a page built by raw HTML, then go inert against parameterization and escaping."
+  },
+  "clickjack": {
+   "file": "ClickjackSection",
+   "name": "ClickjackSection",
+   "title": "Clickjacking",
+   "about": "Tricking you into clicking something you can't see. A malicious page loads your bank in an invisible iframe and positions its real button under a decoy. Drag the reveal slider to expose the deception, then set the bank's framing policy and watch the browser refuse to load the frame at all."
+  },
+  "hsts": {
+   "file": "HstsSection",
+   "name": "HstsSection",
+   "title": "HSTS & SSL stripping",
+   "about": "One header that forces https forever. Without it, a man-in-the-middle keeps you on plaintext and reads everything (sslstrip). With HSTS, the browser rewrites http→https itself before any request leaves — but only after it's seen the header once. Toggle the attacker, the recorded header, and the preload list to see exactly where the connection is safe and where the trust-on-first-use gap bites."
+  },
+  "openredirect": {
+   "file": "OpenRedirectSection",
+   "name": "OpenRedirectSection",
+   "title": "Open redirect & URL-parsing tricks",
+   "about": "A link that starts on a trusted domain but lands on the attacker's — the engine of phishing and OAuth token theft. Type a redirect target and watch how a browser actually resolves it: a backslash becomes a slash, an @ hides the real host, a leading // is scheme-relative. See exactly which \"looks like a path\" payloads quietly escape the origin."
+  },
+  "siteisolation": {
+   "file": "IsoSection",
+   "name": "IsoSection",
+   "title": "Site isolation",
+   "about": "How a page earns its own process and re-unlocks SharedArrayBuffer post-Spectre. Set COOP and COEP headers and watch crossOriginIsolated resolve, plus which cross-origin subresources are still allowed to embed."
+  },
+  "smuggle": {
+   "file": "SmuggleSection",
+   "name": "SmuggleSection",
+   "title": "HTTP request smuggling",
+   "about": "When a front-end proxy and back-end server disagree on how to delimit a request body, the leftover bytes get smuggled onto the next victim's request. Watch CL.TE and TE.CL desyncs split the same bytes at different offsets."
+  },
+  "ssrf": {
+   "file": "SsrfSection",
+   "name": "SsrfSection",
+   "title": "SSRF — server-side request forgery",
+   "about": "When an app fetches a URL you control, point it inward. The server sits inside a trusted network, so \"fetch this image\" becomes \"fetch the cloud metadata endpoint\" — out come the IAM credentials (the Capital One breach). Then produce the bypass a string denylist can’t stop: feed it the SAME internal IP written as decimal (2852039166), hex, or octal — the OS resolver accepts it, but the filter never sees \"169.254.169.254\", so it sails past to credential theft. Switch to \"resolve + check the IP\" and that same bypass is caught. Real inet_aton decoder from ssrf.ts."
+  },
+  "xxe": {
+   "file": "XxeSection",
+   "name": "XxeSection",
+   "title": "XXE — XML external entity injection",
+   "about": "XML lets a document define entities whose value is pulled from an external file or URL — so a parser that trusts attacker-uploaded XML will read /etc/passwd, fetch internal cloud metadata (SSRF), or blow up on self-referential entities (billion laughs DoS). It hides in SOAP, SAML, SVG, and DOCX uploads. Pick a variant, toggle the parser defenses, and see why disabling DTD processing is the one fix that stops them all."
+  },
+  "protopollute": {
+   "file": "ProtoPolluteSection",
+   "name": "ProtoPolluteSection",
+   "title": "Prototype pollution",
+   "about": "How attacker JSON reaches JavaScript's shared prototype and changes the behavior of objects it never touched. A naive deep-merge follows __proto__ — or constructor.prototype, the very same object reached by a key a __proto__-only filter never checks — onto the shared prototype, so a brand-new empty object suddenly inherits the attacker's properties: an auth bypass hiding in plain sight. Try both attack vectors, toggle vulnerable vs safe merge, and watch a fresh {'{}'} become admin. (Sandboxed — never touches the real prototype.)"
+  },
+  "hashflood": {
+   "file": "HashFloodSection",
+   "name": "HashFloodSection",
+   "title": "Hash flooding & algorithmic-complexity DoS",
+   "about": "How an attacker turns a hash table's O(1) into O(n²) with nothing but chosen keys. If the hash is predictable, thousands of distinct keys can be made to collide in one bucket — every insert walks a growing chain and one request pins a CPU (the 2011 hashDoS). Flood the buckets, then switch to a seeded SipHash-style hash and watch the same attack scatter harmlessly."
+  },
+  "redos": {
+   "file": "RedosSection",
+   "name": "RedosSection",
+   "title": "ReDoS — catastrophic regex backtracking",
+   "about": "How one regular expression can hang a server. A backtracking engine faced with nested quantifiers like (a+)+ and an almost-matching input tries every way to split the input before failing — exponential work in the input length. Pick a pattern, drag the length, and watch the step count explode for an evil pattern while a safe one stays flat."
+  },
+  "subdomain": {
+   "file": "SubdomainTakeoverSection",
+   "name": "SubdomainTakeoverSection",
+   "title": "Subdomain takeover",
+   "about": "How a forgotten DNS record hands an attacker a real page on your domain. You point a subdomain at a cloud service, later delete the service, but leave the CNAME dangling — and if the provider lets anyone claim the unused name, an attacker serves their content (and a valid TLS cert) from your subdomain. Toggle each resource live/deleted and watch which ones become takeover-able."
+  },
+  "sri": {
+   "file": "SriSection",
+   "name": "SriSection",
+   "title": "Subresource Integrity",
+   "about": "How a page pins the exact bytes of a CDN script so a compromised file can't run. Edit the served file or simulate a CDN compromise and watch the browser re-hash it and block the mismatch."
+  },
+  "memlayout": {
+   "file": "MemLayoutSection",
+   "name": "MemLayoutSection",
+   "title": "How a process is laid out in memory",
+   "about": "A program’s memory is one array of bytes, split into regions: code and globals at the bottom, the heap growing up as you allocate, the stack growing down as functions call. Call functions and watch frames pile on — each holding its locals and the saved return address (the value a buffer overflow overwrites) — and malloc to watch the heap climb toward the stack. The map every memory-corruption attack targets."
+  },
+  "bufferoverflow": {
+   "file": "BufferOverflowSection",
+   "name": "BufferOverflowSection",
+   "title": "How a buffer overflow hijacks a program",
+   "about": "The foundational binary exploit, shown byte by byte on a simulated stack frame: an unbounded copy writes past a fixed buffer, over the saved frame pointer, into the return address — so the function returns to an address you chose. A narrated walk from the overflow to a control-flow hijack to shellcode. Type input and watch it spill over the return address. Defenses (NX, ASLR, canaries) are the next stories."
+  },
+  "nxbit": {
+   "file": "NxSection",
+   "name": "NxSection",
+   "title": "How NX / DEP stops your shellcode",
+   "about": "The first mitigation in the exploitation arms race. The overflow still overwrites the return address, but every memory page now carries an execute bit and the stack is marked writable-but-not-executable (W^X) — so the jump into your shellcode faults instead of running. A walk through page permissions, the fault, and why it forces attackers to reuse existing code (return-to-libc / ROP). Toggle NX and watch the same overflow run or die."
+  },
+  "rop": {
+   "file": "RopSection",
+   "name": "RopSection",
+   "title": "How ROP bypasses NX",
+   "about": "NX forbade running injected code — so return-oriented programming runs code that is already there. The overflow lays a chain of “gadget” addresses (short instruction sequences ending in ret, borrowed from the binary and libc) up the stack; each ret pops the next, turning the stack into a program. Step through a real chain that loads \"/bin/sh\" into the argument register and calls libc’s system() — arbitrary execution with no injected byte, defeating NX. Motivates ASLR."
+  },
+  "aslr": {
+   "file": "AslrSection",
+   "name": "AslrSection",
+   "title": "How ASLR randomizes the addresses",
+   "about": "ROP hardcodes addresses — so ASLR loads libc, the stack, the heap, and the executable at a random base every run, and the stale chain jumps into nowhere. But everything inside libc shifts by the same offset, so leaking a single runtime address recovers the base and every gadget with it. Randomize, watch the blind chain crash, then leak an address and watch the recomputed chain land on system(). ASLR with no leak is strong; with one leak it falls."
+  },
+  "stackcanary": {
+   "file": "StackCanarySection",
+   "name": "StackCanarySection",
+   "title": "How a stack canary catches the overflow",
+   "about": "A linear overflow has to write through everything between the buffer and the return address — so the compiler plants a random secret (the canary, from %fs:0x28) in the way. Reach the return address and you smash the canary; the function epilogue checks it before ret and calls __stack_chk_fail on a mismatch, aborting before your hijacked address is used. Overflow blind and it aborts; leak the canary, write it back, and the check passes. A canary is a check, not a wall."
+  },
+  "cfi": {
+   "file": "CfiSection",
+   "name": "CfiSection",
+   "title": "How CFI and shadow stacks kill ROP",
+   "about": "The final, structural mitigation. Instead of guarding a secret you can leak, control-flow integrity constrains where control may go: a shadow stack (Intel CET) keeps a hardware-protected second copy of every return address and compares it on ret, so an overflow-corrupted return faults (#CP) before the gadget runs — killing ROP; forward-edge IBT makes indirect branches land only on endbr64 targets. Fire a ROP chain with the shadow stack on and off. The arc's lesson: no single mitigation is a wall — security is layers."
+  },
+  "ownership": {
+   "file": "RustOwnershipSection",
+   "name": "RustOwnershipSection",
+   "title": "How Rust ownership prevents memory bugs",
+   "about": "The third way to manage memory — after tracing GC and reference counting, both at runtime, Rust proves safety at compile time for free. Every value has one owner (freed when its scope ends); moving invalidates the source (no double-free); and you may borrow either many shared refs OR one mutable ref, never both (no data races). A real little borrow checker runs each program and accepts or rejects it with the exact reason — pick use-after-move, two mutable borrows, or a valid one and watch rustc’s verdict."
+  },
+  "spectre": {
+   "file": "SpectreSection",
+   "name": "SpectreSection",
+   "title": "Spectre — leaking secrets through speculation",
+   "about": "How the 2018 attack reads memory it isn't allowed to, by abusing speculative execution. The CPU runs ahead past a bounds check it mispredicts, speculatively reads a secret byte, and leaves a trace in the cache — which timing (Flush+Reload) then recovers. Step through the leak and watch the secret appear byte by byte, then flip on the lfence barrier and watch it stop."
+  },
+  "meltdown": {
+   "file": "MeltdownSection",
+   "name": "MeltdownSection",
+   "title": "How Meltdown reads kernel memory (transient execution)",
+   "about": "Spectre’s sibling, and the attack that forced kernel page-table isolation into every OS. An unprivileged read of a kernel address faults — but out-of-order execution forwards the byte to later instructions transiently, before the fault retires, and they cache probe[secret]. Architecturally the read never happened; but Flush+Reload times all 256 lines and the one fast line names the byte. Verified: the oracle recovers every value 0–255. Sandboxed simulation, defenses-forward (KPTI unmaps the kernel). Set a secret and recover it by timing."
+  },
+  "rowhammer": {
+   "file": "RowhammerSection",
+   "name": "RowhammerSection",
+   "title": "How Rowhammer flips bits in DRAM (fault injection)",
+   "about": "A software-only fault-injection attack on hardware. DRAM cells are packed so densely that activating one row leaks charge from its neighbours; hammer a row hundreds of thousands of times before the next refresh and adjacent-row bits flip — in memory the attacker never wrote to. Double-sided hammering flips a sandwiched victim in half the activations. A flip in a page-table entry is privilege escalation (Google 2015). Sandboxed model, invariant-tested and anchored to Kim et al. 2014 (~139K activations); defenses-forward (TRR/ECC/refresh). Hammer it and watch bits flip, then out-refresh it."
+  },
+  "seccomp": {
+   "file": "SeccompSection",
+   "name": "SeccompSection",
+   "title": "seccomp (syscall sandbox)",
+   "about": "A process can voluntarily give up the right to make syscalls outside an allowlist — so even after it’s exploited, a blocked execve/ptrace goes nowhere. It’s how Docker, Chrome, and systemd box in a compromise. Below, a program does real work and then gets exploited into spawning a shell: write the filter so the program still runs but the exploit is blocked. Too tight kills it mid-work; too loose is theatre."
+  },
+  "capabilities": {
+   "file": "CapabilitiesSection",
+   "name": "CapabilitiesSection",
+   "title": "Linux capabilities — least privilege vs the exploit",
+   "about": "“Root” isn’t one thing: the kernel splits it into ~40 capabilities, each a class of privileged action, and a process holds only the ones it’s granted. Coarser than seccomp’s syscall filter, and they compose. Take an exploited web server and toggle its capabilities: it needs only CAP_NET_BIND_SERVICE to bind :80, so dropping the rest means the attacker can’t read /etc/shadow, load a rootkit, or escape the container — while full root, or a careless CAP_SYS_ADMIN, hands them everything."
+  },
+  "ebpf": {
+   "file": "EbpfSection",
+   "name": "EbpfSection",
+   "title": "eBPF & the verifier — safe kernel programs",
+   "about": "eBPF runs your code inside the kernel — on the NIC (XDP), on any function (kprobes), on security hooks (LSM). That’s only sane because a static verifier proves each program safe before loading it: it must terminate (bounded loops), never read out of bounds, stay under a complexity limit, and call only allowed helpers. Write an XDP program that drops a DDoS flood, then break a property and watch the verifier reject it — so the filter never loads and the flood gets through."
+  },
+  "firewall": {
+   "file": "FirewallSection",
+   "name": "FirewallSection",
+   "title": "Firewall rules (iptables)",
+   "about": "A packet-filter firewall reads its rules top-to-bottom and stops at the first one that matches — which is exactly where people get burned. The chain below starts in the classic buggy order, with a broad “allow SSH” sitting above the rule meant to block the attacker, so the attacker walks in. Reorder or disable rules until legit traffic still flows and the attacker is dropped. Real CIDR matching and first-match evaluation."
+  },
+  "ids": {
+   "file": "IdsSection",
+   "name": "IdsSection",
+   "title": "IDS / IPS detection",
+   "about": "Two ways to catch an intruder, failing in opposite directions: a signature detector is precise but blind to anything new; an anomaly detector spots novel behaviour but cries wolf at unusual-but-innocent traffic. Scan the same stream with each and watch the catches, misses, and false alarms."
+  },
+  "siem": {
+   "file": "SiemSection",
+   "name": "SiemSection",
+   "title": "SIEM log correlation",
+   "about": "A single failed login means nothing; correlated across a time window it’s an attack. A SIEM ingests logs from every host and runs rules like “K failed logins from one source within W seconds.” Hidden in the benign noise below is a brute-force burst — tune the threshold and the window to catch it without drowning in false alarms. Too tight misses the breach; too loose flags every password typo."
+  },
+  "honeypot": {
+   "file": "HoneypotSection",
+   "name": "HoneypotSection",
+   "title": "Honeypot & honeytokens",
+   "about": "A decoy service has no legitimate use, so any interaction with it is malicious by definition — which gives it something a volume alarm can’t have: zero false positives. Run it next to a threshold IDS on the same traffic and watch the difference: the IDS false-flags a chatty backup job, the honeypot never does. Its catch is realism — tune the decoy so a scanning attacker actually probes it instead of fingerprinting and skipping."
+  },
+  "portknock": {
+   "file": "PortKnockSection",
+   "name": "PortKnockSection",
+   "title": "Port knocking",
+   "about": "A hidden service sits behind a firewall that drops everything; a daemon opens it only after it sees a secret sequence of connection attempts to closed ports — 7000 → 8000 → 9000, in order. Knock the ports yourself to open SSH, then run a blind port scan and watch it never stumble on the sequence. The honest caveat: it’s obscurity, not authentication — the knocks cross the wire in the clear."
+  },
+  "killchain": {
+   "file": "KillChainSection",
+   "name": "KillChainSection",
+   "title": "The kill chain & defense-in-depth (attacker’s lens)",
+   "about": "A real breach is a chain of stages the attacker must complete in order — recon, exploitation (buffer overflow → ROP), privilege escalation (Meltdown / Rowhammer), lateral movement (ARP spoof / Kaminsky), collection (padding oracle / Spectre), exfiltration — each a technique with its own Apex story, and each with a defense. The chain is a conjunction: the attacker needs every stage, so breaking any one link stops the whole attack. Verified: of all 2⁶ defense combinations, a full breach happens in exactly one (nothing defended). Click a stage to raise its defense and contain the intrusion."
+  },
+  "arpspoof": {
+   "file": "ArpSpoofSection",
+   "name": "ArpSpoofSection",
+   "title": "ARP spoofing (LAN MITM)",
+   "about": "The oldest man-in-the-middle trick on a local network. ARP has no authentication, so an attacker who announces \"the gateway is at my MAC\" poisons the victim's cache and reroutes all its traffic through themselves. Toggle static ARP entries, Dynamic ARP Inspection, and TLS, and watch the cache flip and the traffic get intercepted — or the defense that stops it."
+  },
+  "attacks": {
+   "file": "AttacksSection",
+   "name": "AttacksSection",
+   "title": "Attacks, made visible",
+   "about": "Real mechanisms with real numbers — each shown with its defence. For understanding, not harm."
+  },
+  "tor": {
+   "file": "TorSection",
+   "name": "TorSection",
+   "title": "Tor & onion routing",
+   "about": "Wrap a request in one encryption layer per relay and send it through a 3-hop circuit; each relay peels one layer and learns only the previous and next hop. No single relay links you to the site — watch when a guard+exit collusion breaks it."
+  },
+  "onionservice": {
+   "file": "OnionServiceSection",
+   "name": "OnionServiceSection",
+   "title": "Onion services (.onion)",
+   "about": "Reach a server that has no public IP — and neither side learns the other’s location. Both sides meet at a rendezvous relay over their own Tor circuit, so no relay sees two IPs. Compromise relays yourself and confirm it: no single one links both ends — only controlling a relay on each end (both guards) deanonymizes."
+  },
+  "mixnet": {
+   "file": "MixnetSection",
+   "name": "MixnetSection",
+   "title": "Mix networks",
+   "about": "Onion routing like Tor forwards every cell immediately, so an adversary who watches both ends can correlate timing and link you to whom you’re talking to. A mix refuses to: it batches messages, peels a layer off each, and releases them shuffled — so the best an observer can do is a 1-in-N guess. Drag the batch size and watch the anonymity set move; the cost is latency, which is why it suits messaging, not live browsing."
+  },
+  "trafficcorr": {
+   "file": "TrafficCorrSection",
+   "name": "TrafficCorrSection",
+   "title": "Traffic correlation attack",
+   "about": "Onion routing hides what you send and which relay carries it — but not the shape of your traffic over time. Play the adversary: you captured your target’s flow entering Tor; match its bursts-and-gaps fingerprint to one of the flows leaving Tor, with no decryption at all. Then switch on constant-rate cover traffic and watch your attack collapse — the reason Tor can’t beat a global observer and mix networks trade latency for defense."
+  },
+  "ech": {
+   "file": "EchSection",
+   "name": "EchSection",
+   "title": "ECH — Encrypted Client Hello",
+   "about": "HTTPS doesn’t hide where you go: TLS 1.3 still sends the server name (SNI) in the ClientHello in plaintext, so an ISP or national firewall blocks by name. ECH encrypts the real ClientHello under a key fetched from the server’s DNS record and shows only a shared cover name. But the SNI is one of three leaks — toggle ECH, private DNS, and a shared front, and watch the censor fall back to the plaintext DNS query or the destination IP. ECH only hides you when all three channels are closed."
+  },
+  "censorship": {
+   "file": "CensorshipSection",
+   "name": "CensorshipSection",
+   "title": "Censorship circumvention",
+   "about": "A national firewall hunts and blocks Tor with DPI, a relay blocklist, and SNI filtering. Watch a connection pick up obfs4, a bridge, and domain fronting one at a time until it slips through — each technique defeats exactly one layer."
+  },
+  "sigstore": {
+   "file": "SigstoreSection",
+   "name": "SigstoreSection",
+   "title": "Sigstore — keyless software signing",
+   "about": "Signing releases with a long-lived private key is how a compromised maintainer (xz) or build server (SolarWinds) poisons everyone downstream. Sigstore removes the key: sign with an ephemeral keypair, prove your identity over OIDC so Fulcio issues a 10-minute cert, and log it in Rekor (a transparency log). The twist is verification — the cert is expired by the time you check, so trust comes from the identity and the log’s timestamp, not the cert. Toggle the checks and watch a wrong identity or a missing log entry get rejected."
+  },
+  "attest": {
+   "file": "AttestSection",
+   "name": "AttestSection",
+   "title": "Remote attestation — trusting a machine you don’t control",
+   "about": "Confidential computing’s strange promise: run on someone else’s server, and not even they can read your data. A TEE (Intel SGX/TDX, AMD SEV, a confidential VM) encrypts an enclave’s memory in hardware — but you only trust it if the silicon proves what booted. The CPU signs a quote carrying a measurement (code hash) and your nonce, chaining to the vendor’s root. Toggle the three checks — genuine hardware, expected code, fresh nonce — and watch a fake TEE, a modified binary, or a replayed quote get rejected before any secret is released. The same chain-of-trust as a TLS cert, but the leaf is a measurement of software."
+  }
+ }
+}

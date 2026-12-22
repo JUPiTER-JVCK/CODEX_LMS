@@ -1,7 +1,7 @@
 /* Projects part, "Field Projects (iTERMiNAL)" section: the rules and the arithmetic every lab uses (window.__itp).
    Pure functions: bytes or text in, answer out, no DOM and nothing sent anywhere. test/itpviz.py checks each group
    against an independent implementation written in Python (zlib, hashlib, hmac, ipaddress, cryptography, the idna
-   codec, lxml, pefile, lief) or against a port of the iTERMiNAL Swift source it models (version 7.2.7, commit 61a8054).
+   codec, lxml, pefile, lief) or against a port of the iTERMiNAL Swift source it models (version 7.3.3, commit 108f351).
 
    bytes      b64, toB64, hex, unhex, u16, u32, ascii                               small helpers
    magic      SIGS, magic(u8)                                                       which signatures a file's bytes match, and near misses

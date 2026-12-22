@@ -1,0 +1,34 @@
+/* The SQL workbench (ws-9-sql.js). The coloured copy of the query sits behind a transparent textarea. */
+.q-lab .q-edit{position:relative;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--code-bg);margin-top:10px;overflow:hidden}
+.q-lab .q-paint,.q-lab .q-in{margin:0;padding:11px 13px;border:0;font:13.5px/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;letter-spacing:0}
+.q-lab .q-paint{position:absolute;inset:0;color:var(--code-fg);background:none;pointer-events:none;overflow:hidden}
+.q-lab .q-in{position:relative;display:block;width:100%;min-height:4.6em;color:transparent;caret-color:var(--fg);background:transparent;resize:none;overflow:hidden;box-shadow:none}
+.q-lab .q-in::selection{background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.q-lab .q-edit:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.q-lab .q-in:focus{outline:0}
+.q-k{color:var(--sh-kw);font-weight:600}.q-s{color:var(--sh-str)}.q-c{color:var(--sh-com);font-style:italic}.q-n{color:var(--sh-num)}
+.q-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.q-status,.q-note{color:var(--mute);font-size:13px}
+.q-grid{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:var(--r-sm)}
+.q-grid table{margin:0;border:0;width:max-content;min-width:100%;font-size:13px}
+.q-grid :is(th,td){padding:6px 12px;text-align:left;white-space:nowrap;border:0;border-bottom:1px solid var(--line)}
+.q-grid th{position:sticky;top:0;background:var(--panel2);font:600 12px var(--font-mono);color:var(--mute);z-index:1}
+.q-grid td{font-family:var(--font-mono)}
+.q-grid .num{text-align:right;font-variant-numeric:tabular-nums}
+.q-grid .q-null{color:var(--dim);font-style:italic}
+.q-err{color:var(--bad);font:13px/1.5 var(--font-mono);border-left:3px solid var(--bad);padding-left:10px}
+.q-plan{list-style:none;padding:10px 13px;margin:0;border:1px solid var(--line);border-radius:var(--r-sm);font:13px/1.7 var(--font-mono)}
+.q-plan li{padding-left:calc(var(--depth) * 22px)}
+.q-plan .scan{color:var(--warn)}.q-plan .search{color:var(--ok)}
+.q-tables{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.q-tables details{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel2);font-size:13px}
+.q-tables summary{cursor:pointer;padding:4px 10px;font-family:var(--font-mono)}
+.q-tables ul{margin:0;padding:4px 12px 8px;list-style:none;columns:2;column-gap:18px}
+.q-tables li span{color:var(--mute)}
+.q-tasks{padding-left:1.4em;margin:8px 0 0}
+.q-tasks li{padding:8px 0;border-top:1px solid var(--line)}
+.q-tasks li.done::marker{color:var(--ok);font-weight:700}
+.q-tasks .done .q-verdict{color:var(--ok)}.q-tasks .miss .q-verdict{color:var(--warn)}
+.q-verdict{font-size:13px}
+.q-plain{padding-top:12px}
+@media print{.q-bar,.q-tables{display:none}}

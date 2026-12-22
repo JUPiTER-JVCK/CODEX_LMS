@@ -11,6 +11,8 @@ Inputs (all under the project root):
   src/sbsrc.js      source injected into every sandboxed playground frame
   src/engine.js     page engine + widgets (recovered from the published page)
   src/ws-*.js       widgets for the chapters (one <script> each, in name order)
+  src/packs/*.gz    large parts that only some chapters need, embedded compressed and unpacked by src/ws-0-packs.js
+  data/posters/     corkami posters as AVIF, one inert element each (tools/posters.py)
   data/book.json    existing chapters, vars, fixtures, missions
   data/parts.json   canonical part order and titles
   data/new/*.json   new chapters (built by chapters/*.py); each has an "after" key naming
@@ -137,14 +139,68 @@ def merge_chapters(base, generated, parts):
     return chapters
 
 
-def build():
+def place(chapters):
+    """Apply data/placements.json: where chapters sit, and blocks added at the end of a section."""
+    plan = json.loads(rd('data/placements.json'))
+    by_id = {c['id']: c for c in chapters}
+    for ident, change in plan['move'].items():
+        by_id[ident].update(change)
+        if not change.get('section', '-'):
+            del by_id[ident]['section']
+    labs = json.loads(rd('packages/apex/vendor/labs.json'))['labs']
+    drawn = {r['id']: r for r in json.loads(rd('data/posters/index.json'))}
+    for ident, sections in plan['add'].items():
+        blocks = by_id[ident]['blocks']
+        for section, added in sections.items():
+            at = [i for i, b in enumerate(blocks) if b['t'] == 'h' and b.get('id') == section]
+            if len(at) != 1:
+                raise SystemExit(f'placements.json: {ident} has no single heading #{section}')
+            level = blocks[at[0]]['level']
+            end = next((i for i in range(at[0] + 1, len(blocks)) if blocks[i]['t'] == 'h' and blocks[i]['level'] <= level), len(blocks))
+            # exercises and checkpoints close a section, so a lab goes before them
+            while end - 1 > at[0] and blocks[end - 1]['t'] in ('exercise', 'checkpoint'):
+                end -= 1
+            line, out = blocks[end - 1].get('line', 0), []
+            for item in added:
+                if 'apex' in item:
+                    lab = labs[item['apex']]
+                    out.append({'t': 'widget', 'name': 'apex', 'args': {'id': item['apex'], 'title': item.get('title', lab['title']), 'about': item['about']}, 'line': line})
+                elif 'poster' in item:
+                    r = drawn[item['poster']]
+                    out.append({'t': 'widget', 'name': 'poster', 'args': {'title': r['title'], 'about': item['about'], 'items': [{k: r[k] for k in ('id', 'title', 'about', 'src', 'w', 'h')}]}, 'line': line})
+                else:
+                    out.append({**item, 'line': line})
+            blocks[end:end] = out
+    return chapters
+
+
+def packs():
+    """Inert elements the page reads on demand: the browser neither runs nor decodes them until something asks."""
+    def element(ident, path):
+        with open(path, 'rb') as f:
+            return '<script type="text/plain" id="%s">%s</script>\n' % (ident, base64.b64encode(f.read()).decode('ascii'))
+    big = ''.join(element('pack-' + os.path.basename(p).split('.')[0], p) for p in sorted(glob.glob(os.path.join(ROOT, 'src/packs/*.gz'))))
+    posters = ''.join(element('poster-' + os.path.basename(p)[:-5], p) for p in sorted(glob.glob(os.path.join(ROOT, 'data/posters/*.avif'))))
+    return big, posters
+
+
+def assemble():
+    """The whole book: data/book.json, the generated chapters and the placements."""
     book = json.loads(rd('data/book.json'))
     parts = json.loads(rd('data/parts.json'))
     new = []
     for p in sorted(glob.glob(os.path.join(ROOT, 'data/new/*.json'))):
         with open(p, encoding='utf-8') as f:
             new.append(json.load(f))
-    book['chapters'] = merge_chapters(book['chapters'], new, parts)
+    book['chapters'] = place(merge_chapters(book['chapters'], new, parts))
+    book['new'] = len(new)
+    return book
+
+
+def build():
+    book = assemble()
+    parts = json.loads(rd('data/parts.json'))
+    new = [None] * book.pop('new')
     css = font_css() + rd('src/style.css')
     for p in sorted(glob.glob(os.path.join(ROOT, 'src/*.add.css'))):
         with open(p, encoding='utf-8') as f:
@@ -157,16 +213,23 @@ def build():
         if '</script' in ws:
             raise SystemExit(p + ' contains </script')
         extra += '<script>\n' + ws + '</script>\n'
+    big, posters = packs()
     pub = (rd('src/head.html') + '<style>' + css + '</style>\n<noscript>This book needs JavaScript.</noscript>\n'
            + '<script id="book-data" type="application/json">' + js_json(book) + '</script>\n'
+           + big + '@POSTERS@'
            + '<script>window.__PARTS=' + js_json(parts) + ';'
            + 'window.__BOOK=JSON.parse(document.getElementById("book-data").textContent);</script>\n'
            + '<script>' + rd('src/sim.js') + '</script>\n'
            + '<script>\n' + sb + '\n' + rd('src/engine.js') + '</script>\n'
            + extra
            + '<script>window.__boot();</script>\n\n')
+    # The artifact host takes at most 16 MiB, so that copy goes without the posters; their cards say where to see them.
+    lean = pub.replace('@POSTERS@', '', 1)
+    pub = pub.replace('@POSTERS@', posters, 1)
+    if len(lean.encode('utf-8')) > 16 * 1024 * 1024:
+        raise SystemExit('pub.html is over the 16 MiB the artifact host accepts')
     with open(os.path.join(ROOT, 'pub.html'), 'w', encoding='utf-8') as f:
-        f.write(pub)
+        f.write(lean)
     full = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
             + rd('src/favicon.html') + '</head><body>\n'
             + pub + '\n</body></html>')

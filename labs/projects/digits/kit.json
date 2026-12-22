@@ -1,0 +1,10 @@
+{
+  "train.py": "Learns from 60,000 pictures and writes weights.json",
+  "weights.json": "What was learned: 50,890 numbers, one byte each",
+  "examples.json": "Sixty test pictures with the answers of the Python version",
+  "index.html": "The page",
+  "page.js": "Drawing, looking, showing",
+  "reader.js": "The network itself and the preparation of the picture",
+  "reader.test.js": "Four tests",
+  "package.json": "Says that the files are modules"
+}

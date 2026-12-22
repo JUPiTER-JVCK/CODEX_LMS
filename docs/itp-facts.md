@@ -1,7 +1,7 @@
 # iTERMiNAL fact sheet for the Field Projects
 
 Every statement the Field Projects chapters (`chapters/ch_itp_*.py`) and the Web Studio chapter make
-about iTERMiNAL was checked against its Swift source at commit **`61a8054`**, the commit tagged **v7.2.7**
+about iTERMiNAL was checked against its Swift source at commit **`108f351`**, the commit tagged **v7.3.3**
 ([JUPiTER-JVCK/iTERMiNAL](https://github.com/JUPiTER-JVCK/iTERMiNAL)). Paths are under `Sources/iTERMiNAL/` unless they
 start with `REPO/`. Where the program and this sheet disagree, the program is right.
 
@@ -9,15 +9,16 @@ start with `REPO/`. Where the program and this sheet disagree, the program is ri
 
 | Fact | Evidence |
 |---|---|
-| `61a8054` is the release tagged `v7.2.7` (and the CI tag `build-50144283181.1`) | `git ls-remote --tags` |
+| `108f351` is the release tagged `v7.3.3` (and the CI tag `build-50843111797.1`) | `git ls-remote --tags` |
+| The sheet was first written against `v7.2.7` (`61a8054`). Between the two, 59 files changed, 7 of them cited here; all statements that rest on them were read again on 2026-12-22. The only one that changed is the name of the Bytes menu item | `git diff v7.2.7 v7.3.3` |
 | `MARKETING_VERSION: 6.7.5` in `project.yml` is only the version a **non-release** build reports; a tagged release overrides it | `REPO/project.yml:132-135` |
-| So the chapters say **iTERMiNAL 7.2.7 (source at `61a8054`)**. Local builds can report the fallback instead. | |
+| So the chapters say **iTERMiNAL 7.3.3 (source at `108f351`)**. Local builds can report the fallback instead. | |
 
 ## Corrections to the build brief
 
 | The brief said | The source says | Evidence |
 |---|---|---|
-| version 6.7.5 | release 7.2.7 (6.7.5 is the non-release fallback) | `REPO/project.yml:132-135` |
+| version 6.7.5 | release 7.3.3 (6.7.5 is the non-release fallback) | `REPO/project.yml:132-135` |
 | `.bak` backup | the backup is the **full name plus `.bak`** (`scan.png` → `scan.png.bak`), made only while *Keep the old file as .bak when saving* is on (on by default, remembered) | `Bytes/ByteFileSaver.swift:139`; `Panels/BytesViewerModel.swift:155-158` |
 | Open a certificate in #HEX → Structure | no ASN.1 parser is registered in Structure: a `.der` shows as hex. The **Bytes panel → ASN.1 / DER** tool parses it | `Bytes/Structure/FormatParser.swift:100-105`; `ByteTools/DER.swift` |
 | Universal Converter auto-detects Base58 / Ascii85 / octal | it converts them, but never *guesses* them: you pick the format | `ByteTools/ByteFormats.swift:145-201` |
@@ -40,10 +41,10 @@ start with `REPO/`. Where the program and this sheet disagree, the program is ri
 |---|---|---|
 | Reading | `pread` in 64 KB pages, a 16 MB page cache; no size limit; folders, pipes, sockets and devices refused | `Bytes/FileByteSource.swift:38-59`; `Bytes/BytesFilePolicy.swift:6-9` |
 | Inspector | uint8/int8, binary, char, uint/int 16/32/64, float32, float64 (no float16), Unix time (32-bit seconds), Windows FILETIME (1980–2100 only), IPv4 (exactly 4 bytes), MAC (exactly 6), varint, UTF-8/UTF-16 text; Little-endian / Big-endian picker | `Bytes/ByteInterpreter.swift:34-86`; `Panels/ByteInspectorView.swift:31-40` |
-| Find bar | **Hex · Text · #**. Hex with `??` or `?` wildcards (max 4096 bytes); text as UTF-8, UTF-16 LE/BE, Latin-1, **Aa** folds A–Z (on by default); `#` searches one chosen type (Int8…UInt64, Float32/64), a value or a range `100..200`, Big-endian and aligned-only options; wraps; ⌘F ⌘G ⇧⌘G | `Bytes/ByteSearch.swift:31-132,259`; `Bytes/NumberSearch.swift:6-127`; `Panels/BytesViewerPane.swift:357-413` |
+| Find bar | **Hex · Text · #**. Hex with `??` or `?` wildcards (max 4096 bytes); text as UTF-8, UTF-16 LE/BE, Latin-1, **Aa** folds A–Z (on by default); `#` searches one chosen type (Int8…UInt64, Float32/64), a value or a range `100..200`, Big-endian and aligned-only options; wraps; ⌘F ⌘G ⇧⌘G | `Bytes/ByteSearch.swift:31-132,259`; `Bytes/NumberSearch.swift:6-127`; `Panels/BytesViewerPane.swift:359-416` |
 | Go to offset | `0x1F40`, `$1F40`, `1F40h`, decimal, `+16`, `-16`, `end`, `end-0x20`, `50%` | `Bytes/OffsetExpression.swift:6-62` |
 | Selection | Hash the selection: MD5, SHA-1, SHA-256, SHA-512, CRC-32 (≤ 64 MB); Copy as: Hex, spaced · Hex · C array · Python bytes · Base64 · Text (≤ 16 MB); Send to Bytes (10 tools, ≤ 4096 bytes) | `Panels/BytesViewerModel.swift:319,828-856`; `Bytes/ByteExport.swift:6-24` |
-| Editing | Overwrite / Insert; Bits outlook types 0/1; Fill with 00/FF; Add bytes at the end; undo per typing run; Revert to the saved file… | `Bytes/ByteTyping.swift:9-43`; `Bytes/ByteEditBuffer.swift:31-125`; `Panels/BytesViewerPane.swift:294-333` |
+| Editing | Overwrite / Insert; Bits outlook types 0/1; Fill with 00/FF; Add bytes at the end; undo per typing run; Revert to the saved file… | `Bytes/ByteTyping.swift:9-43`; `Bytes/ByteEditBuffer.swift:31-125`; `Panels/BytesViewerPane.swift:297-333` |
 | Saving | temp file `.<name>.iterminal-XXXXXXXX.tmp` then replace; refused if the file changed on disk, would become empty, has hard links, or space is short. Imported pcap and pcapng captures are read-only. Overwrite-only changes can use APFS clone-patch | `Bytes/ByteFileSaver.swift:63-126` |
 | Structure | 27 parsers: PNG, pcap, pcapng, JPEG, MP4 (+HEIC/AVIF/JP2/JXL boxes), PDF, GIF, BMP, ICO/CUR, WebP, TIFF, JPEG XL, ZIP, ELF, Mach-O (thin/universal), Java class, PE, CFB, gzip, tar, RIFF, FLAC, bplist, .DS_Store, MP3, CSV/TSV, Text | `Bytes/Structure/FormatParser.swift:100-105` |
 | PNG | each chunk's CRC checked: "CRC ok" / "CRC wrong" | `Bytes/Structure/PNGParser.swift:14-16,106-130` |
@@ -57,7 +58,7 @@ start with `REPO/`. Where the program and this sheet disagree, the program is ri
 | Evidence Packages | `.iterminal-evidence` bundles hold a read-only `0400` payload, `record.json` (≤4 MiB), SHA-256 verified by two reads under `flock`, POSIX metadata and extended attributes, a hash-chained custody log, timeline and AI Evidence Summary | `Bytes/Evidence/EvidencePackage.swift:19-160` |
 | Strings / Compare / Bookmarks | ASCII, UTF-8, UTF-16 LE/BE, min length 4; diff 1 MB at a time, ≤ 100,000 runs; bookmarks per resolved path, ≤ 1,000 per file, six colours | `Bytes/ByteStrings.swift`; `Bytes/ByteCompare.swift:75-76`; `Bytes/ByteBookmarks.swift:19-96` |
 
-## Bytes panel (⌥⌘K; the menu item is mislabelled "Toggle #HEX Panel", the palette says "Toggle Bytes Panel")
+## Bytes panel (View → Toggle Bytes Panel, ⌥⌘K; up to 7.2.7 the menu item was mislabelled "Toggle #HEX Panel")
 
 33 tools (`ByteTools/ByteToolRegistry.swift:33-88`): Universal Converter; Binary, Decimal, Hex, Octal, Base Converter,
 Two's Complement, Bits & Bytes, Bitwise Calculator, IEEE 754 Float, Varint / ZigZag, File Permissions; Text Converter,
@@ -81,14 +82,14 @@ Data Sizes, IP & CIDR.
 | Library | Automatic, Shown or Hidden. Sections: **Collections**, **Request History** (History), **Browser Visits** (Visits) | `Panels/WebStudio/Requests/HTTPLibraryPrefs.swift:6-55` |
 | Builder | Headers and byte-preserving Params preserve duplicate keys, order, percent-encoding, variables and fragments | `Panels/WebStudio/Requests/HTTPQueryItems.swift:17-148` |
 | Authorisation | No Auth, Basic, Bearer Token and API Key (header); refers to Keychain secret variables. Header conflicts and URL user info are refused. Credentialled redirects respect host, scheme and port | `Panels/WebStudio/Requests/HTTPAuth.swift:19-314` |
-| Replacing edits | Confirm Replace or Replace and Fetch. Masked history rows load switched off with a banner | `Panels/WebStudio/WebStudioNavigation.swift:167-232`; `Panels/HTTPClientPane.swift:928-949` |
+| Replacing edits | Confirm Replace or Replace and Fetch. Masked history rows load switched off with a banner | `Panels/WebStudio/WebStudioNavigation.swift:167-232`; `Panels/HTTPClientPane.swift:940-961` |
 | Response | **Body**, dedicated searchable **Headers** with repeats, **Extract**, **Connection**; **Compare Responses…** | `Panels/WebStudio/WebStudioNavigation.swift:22-29`; `HTTP/HTTPResponseComparison.swift` |
-| Send shortcut | ⌘Return is scoped to the focused pane and ignored while the Library is open | `Panels/HTTPClientPane.swift:1241-1250` |
+| Send shortcut | ⌘Return is scoped to the focused pane and ignored while the Library is open | `Panels/HTTPClientPane.swift:1256-1265` |
 | Connection tab | Protocol, TLS (version · cipher), Address; timing DNS, Connect, TLS, Request, Waiting, Download; **Open in IP Calculator** for the peer address | `Panels/ConnectionViews.swift:43-134` |
-| Certificate | Subject, Issuer, Valid, Names, Key, Signature, CA, Key usage, For, CT ("N timestamps embedded (counted, not verified)"), OCSP, CRL (shown, never fetched), Serial, SHA-256, SHA-1; buttons Copy SHA-256 · Copy PEM · Export PEM… · Export DER… · Open in #HEX | `Panels/ConnectionViews.swift:224-262` |
-| Export Chain | Copy Chain PEM; Export Chain → PEM, One File… / PKCS #12 Trust Store… (password prefilled `changeit`, ASCII only) | `Panels/ConnectionViews.swift:184-188,291-315`; `HTTP/CertificateExport.swift:52-136` |
+| Certificate | Subject, Issuer, Valid, Names, Key, Signature, CA, Key usage, For, CT ("N timestamps embedded (counted, not verified)"), OCSP, CRL (shown, never fetched), Serial, SHA-256, SHA-1; buttons Copy SHA-256 · Copy PEM · Export PEM… · Export DER… · Open in #HEX | `Panels/ConnectionViews.swift:231-270` |
+| Export Chain | Copy Chain PEM; Export Chain → PEM, One File… / PKCS #12 Trust Store… (password prefilled `changeit`, ASCII only) | `Panels/ConnectionViews.swift:184-188,299-323`; `HTTP/CertificateExport.swift:59-143` |
 | Policy | only http/https; plain http only to `localhost`, `127.0.0.1`, `::1` as written; the trust handler always answers default handling (no bypass) | `Panels/HTTPRequestExecutor.swift:95-96,225-246,344-350` |
-| Copy as | Copy as cURL (+ Variables Filled In), Copy as Code: Python (requests), JavaScript (fetch), Go (net/http), Swift (URLSession) | `Panels/HTTPClientPane.swift:878-890`; `HTTP/HTTPCodeExport.swift:17-28` |
+| Copy as | Copy as cURL (+ Variables Filled In), Copy as Code: Python (requests), JavaScript (fetch), Go (net/http), Swift (URLSession) | `Panels/HTTPClientPane.swift:890-902`; `HTTP/HTTPCodeExport.swift:17-28` |
 | Postman import | Collection v2.x via **Import…**; v1 refused | `HTTP/PostmanImport.swift:3-27,257-306` |
 | Host Lookup | Eight address kinds, including Reserved. IPv4-mapped IPv6, the well-known NAT64 prefix, IPv4-compatible addresses and 6to4 use the carried IPv4 kind. Loopback and reserved addresses stay out of external IP intelligence. `Remote/HostLookup.swift:16-127`; records A, NS, CNAME, SOA, MX, TXT, AAAA, SRV, SVCB, HTTPS (ech=present), CAA, only for a typed name; Check Certificate on a Port (default 443), ALPN h2/http/1.1, 10 s, no cipher shown | `HTTP/ConnectionInspection.swift:194-325`; `Remote/CertificateProbe.swift:37-115` |
 | Site Explorer | Three pages: **Console**, **Crawl** and **Site Map** (read-only tree with S/A/D/L badges). Console commands: help, pwd, info, refresh, ls (-l), ll, cd, tree (-L), find, get/cat, req, open; ≤ 40 sitemaps, depth 3, 25,000 paths | `HTTP/SiteExplorerCommands.swift:45-194` |
@@ -162,4 +163,4 @@ with a loss report (comments, dates as strings, TOML nulls, TOML needing a table
 
 The rail has 15 panels. Tasks, Browser, Files, Notes, Web Studio, #HEX and Command Studio are the seven pinned by default. Settings has 14 pages in Workspace, Panels and System. Configure Proxmox in Settings → Connections and use Web Studio → Network → Proxmox to inspect it. Earlier HTTP Client labels remain available as command palette search aliases.
 
-Sources: `Chrome/RailModel.swift:12-99`, `Settings/SettingsSection.swift:3-102`, `Chrome/CommandPalette.swift:178-192`.
+Sources: `Chrome/RailModel.swift:12-99`, `Settings/SettingsSection.swift:3-102`, `Chrome/CommandPalette.swift:236-250`.

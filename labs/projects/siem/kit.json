@@ -1,0 +1,13 @@
+{
+  "day.pcap": "Eight hours of traffic in a small office, 6,074 packets",
+  "logs/conn.log": "What Zeek makes of it: one line per connection",
+  "logs/dns.log": "One line per DNS question",
+  "hunt.py": "Loads the logs into DuckDB, runs the rules, writes the report",
+  "rules/scan.sql": "Rule: somebody tries many ports",
+  "rules/beacon.sql": "Rule: somebody calls outside like a clock",
+  "rules/tunnel.sql": "Rule: somebody carries data out in names",
+  "test_rules.py": "Every rule must find its attacker and nobody else",
+  "truth.json": "The solution. Do not look yet",
+  "local.rules": "Three signatures for Suricata, for comparison",
+  "make_day.py": "Made the traffic"
+}

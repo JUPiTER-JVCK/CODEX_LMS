@@ -1,0 +1,7 @@
+{
+  "wire.py": "Reads and writes DNS messages",
+  "dnsd.py": "The server: list, own names, memory, upstream, figures",
+  "test_dns.py": "Eleven tests that need no network",
+  "blocklist.txt": "A tiny list in the three usual formats",
+  "hosts.txt": "Names for your own devices"
+}

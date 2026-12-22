@@ -1,0 +1,14 @@
+{
+  "compose.yaml": "Starts seven containers that belong together",
+  "prometheus.yml": "What is measured, where, and how often",
+  "rules.yml": "Five alarms, each with an instruction for whoever gets it",
+  "rules_test.yml": "Tests for the alarms: when must they ring, and when not?",
+  "alertmanager.yml": "Who gets which alarm, bundled and without repetition",
+  "blackbox.yml": "How a page is visited",
+  "exporter.py": "Your own figures: backup, folders, disk",
+  "test_exporter.py": "Two tests",
+  "bell.py": "Receives the alarms",
+  "grafana/datasource.yml": "Tells Grafana where the figures are",
+  "grafana/dashboards.yml": "Tells Grafana where the dashboard is",
+  "grafana/home.json": "The dashboard with nine panels"
+}

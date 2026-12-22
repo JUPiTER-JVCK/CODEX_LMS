@@ -1,0 +1,6 @@
+{
+  "server.py": "The server: pages, handshake, frames, room",
+  "chat.html": "The page",
+  "chat.js": "Joining, speaking, reconnecting",
+  "test_server.py": "Eight tests with a client that can also misbehave"
+}

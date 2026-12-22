@@ -1,0 +1,31 @@
+name: site
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions:
+  contents: read                                   # nobody gets more than this, unless a job says so
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: python3 -m unittest
+      - run: python3 build.py
+      - run: python3 check.py site
+      - run: python3 -m pip install playwright && playwright install --with-deps chromium
+      - run: python3 smoke.py
+      - uses: actions/upload-pages-artifact@v4     # what was checked is exactly what will be published
+        with: {path: site}
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
+    environment: {name: github-pages, url: "${{ steps.out.outputs.page_url }}"}
+    concurrency: {group: pages, cancel-in-progress: false}
+    steps:
+      - id: out
+        uses: actions/deploy-pages@v4

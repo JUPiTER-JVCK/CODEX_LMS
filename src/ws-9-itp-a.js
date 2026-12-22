@@ -116,8 +116,8 @@
           '<td><button type="button" class="chip" data-one="' + i + '" aria-label="Save ' + esc(f.name) + ' as a zip">Save</button></td></tr>';
       }).join('') + '</tbody></table></div>';
     var box = h('div');
-    box.innerHTML = '<div class="itp-row"><button type="button" class="btn" data-all>Download all ' + list.length + ' files (.zip)</button> <span class="itp-fine">' + esc(size(total)) + ' unpacked. Unzip into <code>~/lab/itp/</code>.</span></div>' + t +
-      '<p class="itp-fine">Check a file after you unzip it: <code>shasum -a 256 ' + esc(list[0] ? list[0].name : 'FILE') + '</code> should print the first 16 characters shown under its name. The files are made by <code>tools/make_itp_samples.py</code> in the book’s repository, which writes the same bytes every time.</p>';
+    box.innerHTML = '<div class="itp-row"><button type="button" class="btn" data-all>Download all ' + list.length + ' files (.zip)</button> <span class="itp-fine">' + esc(size(total)) + ' unpacked. Unzip into <code>' + esc(a.into || '~/lab/itp/') + '</code>.</span></div>' + t +
+      '<p class="itp-fine">Check a file after you unzip it: <code>shasum -a 256 ' + esc(list[0] ? list[0].name : 'FILE') + '</code> should print the first 16 characters shown under its name. ' + (a.made || 'The files are made by <code>tools/make_itp_samples.py</code> in the book’s repository, which writes the same bytes every time.') + '</p>';
     r.appendChild(box);
     function entry(f) { return { name: a.project + '/' + f.name, crc: f.crc, size: f.size, zsize: f.zsize, z: u8b64(f.z) }; }
     box.addEventListener('click', function (e) {

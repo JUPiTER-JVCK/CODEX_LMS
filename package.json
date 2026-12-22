@@ -13,7 +13,11 @@
   "scripts": {
     "test": "npm test --workspaces --if-present",
     "labs": "npm run build -w @codex/labs",
+    "apex": "python3 tools/apex_labs.py && npm run build -w @codex/apex",
     "tui": "npm start -w @codex/tui --",
     "tui:build": "npm run build -w @codex/tui"
+  },
+  "devDependencies": {
+    "sql.js": "1.17.0"
   }
 }

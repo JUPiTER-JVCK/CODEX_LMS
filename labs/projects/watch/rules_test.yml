@@ -1,0 +1,21 @@
+# docker compose run --rm --no-deps -v ./rules_test.yml:/etc/prometheus/rules_test.yml:ro --entrypoint promtool prometheus test rules /etc/prometheus/rules_test.yml
+rule_files: [rules.yml]
+evaluation_interval: 1m
+tests:
+  - name: a page that is away for one minute wakes nobody, after two it does
+    interval: 1m
+    input_series: [{series: 'probe_success{page="https://example.com"}', values: "1 1 0 1 0 0 0 0"}]
+    alert_rule_test:
+      - {eval_time: 3m, alertname: PageDown, exp_alerts: []}
+      - {eval_time: 5m, alertname: PageDown, exp_alerts: []}
+      - eval_time: 6m
+        alertname: PageDown
+        exp_alerts:
+          - exp_labels: {severity: page, page: "https://example.com"}
+            exp_annotations: {summary: "https://example.com has not answered for two minutes", do: "Open it yourself. If it is really down: docker compose logs, then restart."}
+  - name: a backup from four days ago
+    interval: 1m
+    input_series: [{series: home_backup_last_success_timestamp_seconds, values: "0x6000"}]
+    promql_expr_test:
+      - {expr: 'count(ALERTS{alertname="BackupTooOld", alertstate="firing"})', eval_time: 71h, exp_samples: []}
+      - {expr: 'count(ALERTS{alertname="BackupTooOld", alertstate="firing"})', eval_time: 97h, exp_samples: [{value: 1}]}

@@ -1,0 +1,7 @@
+{
+  "backup.zsh": "Save, test, report: the program",
+  "settings": "What to save, where to, and how long to keep it",
+  "excludes.txt": "What is not worth saving",
+  "com.example.backup.plist": "Tells macOS to run it every day at 12:40",
+  "test_backup.py": "Plays through a week with a throw-away home folder"
+}

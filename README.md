@@ -52,7 +52,7 @@ The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter a
 
 - **New to programming** · Follow Bit through variables, decisions, loops, and functions. Run the same examples in Python and JavaScript, then write your own delivery route.
 - **Learning to work with data** · Follow a dataset from CSV through SQL, visualization, and a first model. Use the local Python examples for tools that need packages such as pandas or OpenCV.
-- **Learning networking by doing** · Open a packet capture in the book and inspect its fields, or export it to Wireshark. The Field Projects ship with practice files and use [iTERMiNAL v7.2.7](https://github.com/JUPiTER-JVCK/iTERMiNAL/tree/v7.2.7) (`61a8054`).
+- **Learning networking by doing** · Open a packet capture in the book and inspect its fields, or export it to Wireshark. The Field Projects ship with practice files and use [iTERMiNAL v7.3.3](https://github.com/JUPiTER-JVCK/iTERMiNAL/tree/v7.3.3) (`108f351`).
 
 ## Build and test
 

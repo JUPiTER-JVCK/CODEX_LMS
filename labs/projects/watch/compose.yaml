@@ -1,0 +1,35 @@
+name: watch
+services:
+  prometheus:
+    image: quay.io/prometheus/prometheus:v3.17.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=90d"]
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro", "./rules.yml:/etc/prometheus/rules.yml:ro", "figures:/prometheus"]
+    ports: ["127.0.0.1:9090:9090"]
+  alertmanager:
+    image: quay.io/prometheus/alertmanager:v0.35.1
+    volumes: ["./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    ports: ["127.0.0.1:9093:9093"]
+  node:                                                  # processor, memory, disks, network of the machine
+    image: quay.io/prometheus/node-exporter:v1.13.1
+    command: ["--path.rootfs=/host"]
+    pid: host
+    volumes: ["/:/host:ro"]
+  blackbox:                                              # looks at things from outside, like a visitor
+    image: quay.io/prometheus/blackbox-exporter:v0.30.0
+    volumes: ["./blackbox.yml:/etc/blackbox_exporter/config.yml:ro"]
+  own:                                                   # our own figures
+    image: python:3.13-slim
+    command: ["python", "/exporter.py"]
+    environment: {FOLDERS: /watched, BACKUP_STAMP: /stamp/last-success}
+    volumes: ["./exporter.py:/exporter.py:ro", "./watched:/watched:ro", "./stamp:/stamp:ro"]
+  bell:                                                  # receives the alarms and shows them; replace it by something that rings
+    image: python:3.13-slim
+    command: ["python", "-u", "/bell.py"]
+    volumes: ["./bell.py:/bell.py:ro"]
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment: {GF_AUTH_ANONYMOUS_ENABLED: "true", GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer, GF_ANALYTICS_REPORTING_ENABLED: "false"}
+    volumes: ["./grafana/datasource.yml:/etc/grafana/provisioning/datasources/d.yml:ro", "./grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/d.yml:ro", "./grafana/home.json:/dashboards/home.json:ro"]
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  figures: {}

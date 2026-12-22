@@ -525,4 +525,4 @@ CHAPTER = chapter('formats', 'File Formats',
                    'Explain how JPEG stores a photo (YCbCr, 8 × 8 blocks, DCT, quantisation) and how WAV, MP3, MP4, tar and .docx are built',
                    'Find the metadata in a photo (Exif tags, GPS, thumbnail) and in other formats, and remove it before sharing',
                    'Build and explain a polyglot, and say how an upload handler should defend against format confusion'],
-                  blocks, terms, level='beginner', part='found', file='02a-formats.gm')
+                  blocks, terms, level='basics', part='found', file='02a-formats.gm')

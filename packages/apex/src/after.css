@@ -1,0 +1,19 @@
+/* Adjustments that must win over the vendored sheet. */
+.story{max-width:none}
+.story-stage{max-height:none;background-color:var(--panel)}
+.story-scene{transition:none}
+.apx-in{animation:apx-in .35s ease both}
+@keyframes apx-in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.story-caption{max-width:none;min-height:104px}
+.story-idea,.story-takeaway{max-width:none}
+.story-nav,.story-play{min-height:36px}
+.story-dots{flex-wrap:wrap}
+.story-dot{width:14px;height:14px}
+.apx-take{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.6}
+.apx-take summary{cursor:pointer;font-weight:650;color:var(--ok)}
+.apx-take div{margin-top:8px}
+@container (max-width:560px){.story-stage{overflow-x:auto}.story-svg{min-width:560px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.hi-blocks{flex-wrap:wrap}.hi-block{min-width:0;flex:1 1 300px}.hi-bytes{grid-template-columns:repeat(16,minmax(0,1fr))}.hi-byte{font-size:9.5px}
+/* On a phone a wide table or diagram scrolls inside its own lab instead of pushing the page sideways. */
+@container (max-width:520px){table{display:block;max-width:100%;overflow-x:auto}.apx>*{max-width:100%;overflow-x:auto}.apx input[type=text],.apx input:not([type]){max-width:100%;min-width:0}}

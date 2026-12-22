@@ -1,0 +1,13 @@
+{
+  "name": "@codex/apex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive labs adapted from penpalabs/apex (MIT). Bundled into src/ws-apex.js, which tools/build.py inlines into the book.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run --root vendor --reporter=dot"
+  },
+  "dependencies": { "preact": "^10.27.0" },
+  "devDependencies": { "esbuild": "^0.25.0", "postcss": "^8.5.0", "vitest": "^4.1.0" }
+}

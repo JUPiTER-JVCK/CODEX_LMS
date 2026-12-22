@@ -1,0 +1,155 @@
+{
+ "about": "A made-up staff handbook. Written for this book.",
+ "passages": [
+  [
+   "Joining the staff wireless",
+   "Choose the network HARBOUR-STAFF on your handset or laptop, sign in with your work account and accept the certificate from radius.harbour.example."
+  ],
+  [
+   "Guest access",
+   "Visitors use HARBOUR-GUEST. Reception prints a voucher that is valid for one day. The guest network reaches the internet only, never the printers or the file server."
+  ],
+  [
+   "Error E1042 on the door reader",
+   "E1042 means the reader has lost its controller. Unplug the injector in cupboard B, wait ten seconds and plug it in again. If the code returns, open a ticket."
+  ],
+  [
+   "Error E1024 on the door reader",
+   "E1024 means the card is not enrolled. Ask reception to enrol it. Restarting the reader does not help."
+  ],
+  [
+   "Afternoon slowness",
+   "The nightly copy of the drawings now runs from 14:00 to 16:00 and fills the uplink to Bergen. Expect poor response during that window until the second line is installed."
+  ],
+  [
+   "Reporting missing equipment",
+   "If a computer or handset is lost, call the duty desk at once, day or night. They lock it remotely and end its sessions. File a police report within two days."
+  ],
+  [
+   "When the electricity fails",
+   "The battery in the server room carries the switches and the gateway for 25 minutes. Phone the facilities manager first, then the duty desk. Do not restart anything until the green lamp is steady."
+  ],
+  [
+   "Port map of sw-harbour-2",
+   "Port 14 feeds the crane office, port 15 the canteen, port 16 the north camera. Ports 20 to 24 are spare and shut down."
+  ],
+  [
+   "Port map of sw-harbour-1",
+   "Port 14 feeds the workshop, port 15 the reception desk, port 16 the south camera. Ports 21 to 24 are spare and shut down."
+  ],
+  [
+   "How long we keep records",
+   "Sign-in records are kept for 90 days, firewall records for 30 days and camera pictures for 7 days. After that they are erased automatically."
+  ],
+  [
+   "Printing",
+   "The printer on the second floor is at 10.20.4.9 and needs your card. Colour pages are counted per department."
+  ],
+  [
+   "Choosing a passphrase",
+   "Use at least fourteen characters. Four unrelated words are easier to remember and harder to guess than a short string with symbols. Never use it on another site."
+  ],
+  [
+   "Signing in with a second factor",
+   "Everybody uses a passkey. If your handset is broken, the duty desk can issue a code that works once, after checking your face against your staff photo."
+  ],
+  [
+   "Working from home",
+   "Start the tunnel before opening the drawings. Only the drawings and the ticket system go through it; everything else uses your own connection directly."
+  ],
+  [
+   "Ordering a new laptop",
+   "Your team lead fills in the hardware form. Delivery takes about two weeks. Old machines go back to the duty desk, which wipes them."
+  ],
+  [
+   "Backups of the drawings",
+   "The drawings are copied every day and one copy a week goes to Oslo. A single file can be restored by the duty desk in a few minutes; the whole archive takes a day."
+  ],
+  [
+   "Crane radio channel",
+   "Crane crews use channel 6. Do not use wireless microphones on the quay, because they share the band."
+  ],
+  [
+   "Lunch",
+   "The canteen is open from 11:00 to 13:00. Order hot food before 10:00 in the staff app."
+  ],
+  [
+   "Suspicious messages",
+   "Do not click. Forward the message to report@harbour.example with its headers, then delete it. Nobody at the duty desk will ever ask for your passphrase."
+  ],
+  [
+   "Changes to the network",
+   "Changes are made on Tuesday and Thursday between 06:00 and 07:00. Write down how to undo the change before you start it."
+  ]
+ ],
+ "queries": [
+  {
+   "q": "How do I get my phone online?",
+   "gold": [
+    0
+   ],
+   "why": "The answer says “handset” and “wireless”. Word matching finds the only passage with the word “phone” in it, which is about calling the facilities manager. The embedding connects the meanings."
+  },
+  {
+   "q": "E1024",
+   "gold": [
+    3
+   ],
+   "why": "A code is an exact string. To word matching E1024 and E1042 are simply different words. To this embedding model they are nearly the same text, and it puts the wrong one first."
+  },
+  {
+   "q": "why is the internet so slow after lunch",
+   "gold": [
+    4
+   ],
+   "why": "The hardest one. The answer says “poor response” and “14:00”. Word matching walks into the canteen. The embedding gets it into the top three, not to the top."
+  },
+  {
+   "q": "my laptop was stolen",
+   "gold": [
+    5
+   ],
+   "why": "The answer says “lost” and “missing”. The word “laptop” pulls both methods towards the order form for new laptops."
+  },
+  {
+   "q": "who do I call if the power goes out",
+   "gold": [
+    6
+   ],
+   "why": "Power and electricity mean the same here, and only one of them is in the text. The word “call” sends word matching to the duty desk."
+  },
+  {
+   "q": "what is on port 14 of sw-harbour-2",
+   "gold": [
+    7
+   ],
+   "why": "Two passages are nearly identical and only the switch name separates them. Look at the scores: word matching is much surer than the embedding."
+  },
+  {
+   "q": "can visitors use the printer",
+   "gold": [
+    1
+   ],
+   "why": "Two topics in one question. Both methods prefer the passage that has both, which is the one that answers it."
+  },
+  {
+   "q": "how many days are login logs stored",
+   "gold": [
+    9
+   ],
+   "why": "“Sign-in records are kept” says the same in other words. The embedding is sure; word matching gets there on the word “days” alone."
+  },
+  {
+   "q": "restore a drawing I deleted by mistake",
+   "gold": [
+    15
+   ],
+   "why": "“Drawings” appears in four passages, so the word is a weak hint. The embedding understands “restore”."
+  },
+  {
+   "q": "How much parental leave do I get?",
+   "gold": [],
+   "why": "The handbook does not say. Word matching finds nothing. The embedding always returns its nearest neighbour, so something has to notice that the best is not good enough."
+  }
+ ]
+}

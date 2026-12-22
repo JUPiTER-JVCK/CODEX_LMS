@@ -1,0 +1,12 @@
+/* Frame for the `apex` labs (packages/apex). What is inside .apx-host is in a shadow root with its own stylesheet. */
+.apx-card{container-type:inline-size}
+.apx-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.apx-head h4{margin:0}
+.apx-full-btn{flex:none;font:600 12.5px/1 var(--font-ui);padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel2);color:var(--fg);cursor:pointer}
+.apx-full-btn:hover{border-color:var(--mute)}
+.apx-card>.sub{margin:8px 0 14px}
+.apx-foot{margin:14px 0 0;font-size:12px;color:var(--dim)}
+.apx-lock{overflow:hidden}
+.apx-card.apx-full{position:fixed;inset:0;z-index:90;margin:0;border-radius:0;overflow:auto;background:var(--bg);padding:20px max(20px,calc((100vw - 1240px)/2)) 40px;max-width:none;width:auto}
+.apx-card.apx-full .apx-head{position:sticky;top:-20px;z-index:3;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+@media print{.apx-full-btn,.apx-foot{display:none}}

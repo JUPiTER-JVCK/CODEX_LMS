@@ -1,7 +1,7 @@
 from lib import *
 
 # Projects part, after "Scanning with Nmap". Chapter file 43p-2a-httpclient.gm.
-# Source: iTERMiNAL Web Studio (https://github.com/JUPiTER-JVCK/iTERMiNAL, v7.2.7 at 61a8054): checked against the
+# Source: iTERMiNAL Web Studio (https://github.com/JUPiTER-JVCK/iTERMiNAL, v7.3.3 at 108f351): checked against the
 # chapter and the labs. The rules the labs apply are in src/ws-9-httpclient-engine.js (window.__hc) and are checked by test/httpclientviz.py.
 # Widgets (src/ws-9-httpclient.js): hcpolicy, hcresolve, hcheaders, hcmap, hcwho.
 
@@ -51,7 +51,7 @@ blocks = [
     Which certificate do you present? Where does your name point? In [HTTP and TLS](#http) you asked with `curl`, and in [DNS](#dns) with `dig`. This chapter is the next step:
     a **workbench** where the request, the response, the connection behind it and the lookups around it are in front of you at once, and where the useful requests can be saved, shared and repeated.'''),
     CALLOUT('note', 'About the tool in this chapter',
-            'The workbench is the **Web Studio** pane of iTERMiNAL v7.2.7 (source at commit `61a8054`). Its three modes are **Requests**, **Site Explorer** and **Network**. '
+            'The workbench is the **Web Studio** pane of iTERMiNAL v7.3.3 (source at commit `108f351`). Its three modes are **Requests**, **Site Explorer** and **Network**. '
             'The book teaches the ideas, so they carry over: each feature is set beside the `curl`, `dig` or `openssl` command that does the same job, and the five labs are models of the client’s rules that run in this page and send nothing. '
             'If you use Postman, Insomnia, Bruno, the JetBrains HTTP Client or a browser’s DevTools you will recognise most of it. Where the program and this chapter ever disagree, the program is right and the chapter is out of date.'),
     CALLOUT('danger', 'Use it on what is yours',

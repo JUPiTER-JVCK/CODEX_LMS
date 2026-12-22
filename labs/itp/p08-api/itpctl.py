@@ -8,7 +8,7 @@
 
 Pass a scoped credential via --token-stdin or ITERMINAL_TOKEN. api.token is a legacy fallback
 only if its mirror has been enabled in the app. The shared token has discovery access by default.
-Written for the CODEX_LMS Field Projects; checked against iTERMiNAL v7.2.7 (source at 61a8054).
+Written for the CODEX_LMS Field Projects; checked against iTERMiNAL v7.3.3 (source at 108f351).
 """
 import argparse
 from contextlib import closing

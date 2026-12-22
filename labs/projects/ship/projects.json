@@ -1,0 +1,9 @@
+{
+  "title": "Things I have built",
+  "about": "Small programs, each with a story.",
+  "url": "https://YOUR-NAME.github.io/projects/",
+  "projects": [
+    {"folder": "../game", "name": "drift", "title": "Drift", "about": "A small ship, drifting rocks and no brakes. Three hundred lines, no library.", "leave_out": ["world.test.js", "package.json", "kit.json"]},
+    {"folder": "../digits", "name": "digits", "title": "A page that reads digits", "about": "Draw a number. A network with 50,000 weights says which one it is, without asking a server.", "leave_out": ["train.py", "examples.json", "reader.test.js", "package.json", "kit.json"]}
+  ]
+}

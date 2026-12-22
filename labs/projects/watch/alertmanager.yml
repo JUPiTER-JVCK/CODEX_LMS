@@ -1,0 +1,14 @@
+route:
+  receiver: bell
+  group_by: [alertname]                                  # ten pages down: one message, not ten
+  group_wait: 30s
+  repeat_interval: 12h
+  routes:
+    - matchers: [severity="page"]
+      group_wait: 5s
+      receiver: bell
+inhibit_rules:                                           # if the source is silent, do not complain about its figures as well
+  - {source_matchers: [alertname="SourceSilent"], target_matchers: [severity="ticket", alertname!="SourceSilent"], equal: [instance]}
+receivers:
+  - name: bell
+    webhook_configs: [{url: "http://bell:9300/", send_resolved: true}]

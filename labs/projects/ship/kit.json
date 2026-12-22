@@ -1,0 +1,8 @@
+{
+  "projects.json": "Which projects are shown, and what is left out",
+  "build.py": "Puts everything into the folder site/",
+  "check.py": "Finds broken links, missing texts, heavy files, secrets",
+  "smoke.py": "Opens every page in a real browser",
+  "test_check.py": "Tests for the two programs above",
+  ".github/workflows/site.yml": "Does all of this with every change, and publishes"
+}

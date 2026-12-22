@@ -94,7 +94,7 @@ def main():
         "src/ws-9-itp-engine.js", "tools/make_itp_samples.py")]
     for path in pin_paths:
         text = path.read_text(encoding="utf-8")
-        assert "7.2.7" in text and "61a8054" in text, path
+        assert "7.3.3" in text and "108f351" in text, path
     for path in pin_paths + list((ROOT / "src").glob("ws-9-itp*.js")) + list((ROOT / "src").glob("ws-9-httpclient*.js")):
         assert not re.search(r"6\.2\.3|1b734af", path.read_text(encoding="utf-8")), path
     print(f"Verified {len(parts)} parts, {len(chapters)} chapters, {cards} command cards, "

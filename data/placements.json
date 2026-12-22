@@ -1,0 +1,597 @@
+{
+ "move": {
+  "wireshark": {
+   "part": "net",
+   "file": "17b-wireshark.gm",
+   "section": ""
+  },
+  "nmap": {
+   "part": "net",
+   "file": "17c-nmap.gm",
+   "section": ""
+  },
+  "httpclient": {
+   "part": "web",
+   "file": "38-httpclient.gm",
+   "section": ""
+  },
+  "defend": {
+   "part": "sec",
+   "file": "42.90-defend.gm",
+   "section": "Defence"
+  },
+  "opencv": {
+   "part": "data",
+   "file": "28.90-opencv.gm",
+   "section": "Machine learning"
+  }
+ },
+ "add": {
+  "computers": {
+   "numbers": [
+    {
+     "apex": "float",
+     "about": "Step through how 0.15625 becomes sign, exponent and mantissa. Then type 0.1 in the free-play box and compare it with the value the machine really stores."
+    }
+   ],
+   "kernel": [
+    {
+     "apex": "syscall",
+     "about": "Follow one read() from your program into the kernel and back. Count how many steps happen on each side of the wall."
+    }
+   ]
+  },
+  "networks": {
+   "layers": [
+    {
+     "apex": "network",
+     "about": "Type a message and watch TCP, IP and Ethernet each wrap it in a header. The checksums are real, so change one letter and look for the bytes that move."
+    }
+   ],
+   "link": [
+    {
+     "apex": "switch",
+     "about": "Send a frame to a machine the switch has never heard from, then send the reply. The first is flooded to every port; the second goes to one."
+    }
+   ],
+   "dhcp": [
+    {
+     "apex": "dhcp",
+     "about": "Take the four steps in order and read who each packet is addressed to. The client has no address yet, so the first one is a broadcast."
+    }
+   ],
+   "arp": [
+    {
+     "apex": "arp",
+     "about": "Resolve an address, then resolve it again. The second time the answer comes from the cache and nothing is sent."
+    }
+   ],
+   "nat": [
+    {
+     "apex": "nat",
+     "about": "Send from two hosts to the same site and compare the public ports. Then send an unsolicited inbound packet and see why it has nowhere to go."
+    }
+   ]
+  },
+  "addressing": {
+   "ipv6": [
+    {
+     "apex": "slaac",
+     "about": "Enter a MAC address and watch the host build its own IPv6 addresses from it. Then paste any IPv6 address to find out what kind it is."
+    },
+    {
+     "apex": "ipcompare",
+     "about": "Put the two headers side by side. Find the four IPv4 fields a router no longer has to touch."
+    }
+   ]
+  },
+  "thinking": {
+   "git": [
+    {
+     "apex": "gitobjects",
+     "about": "Edit the file and watch its object id change, then the tree that lists it, then the commit that points at the tree. The id is the one `git hash-object` prints."
+    }
+   ]
+  },
+  "github": {
+   "review": [
+    {
+     "apex": "diff",
+     "about": "Pick an edit and follow the shortest path through the grid. Diagonals are lines that stayed, and every other step is a red or green line in your review."
+    }
+   ]
+  },
+  "text": {
+   "regex": [
+    {
+     "apex": "dfa",
+     "about": "Feed the machine a string one character at a time. It remembers nothing except which circle it is in, and that is enough to match a pattern."
+    }
+   ]
+  },
+  "net-reach": {
+   "ping": [
+    {
+     "apex": "icmp",
+     "about": "Each message type answers a different question. Open one and read which device sends it and what your tool prints when it arrives."
+    }
+   ],
+   "traceroute": [
+    {
+     "apex": "ttlhop",
+     "about": "Send a packet with a small TTL and watch each router subtract one and recompute the header checksum. When it reaches zero, somebody has to tell you."
+    },
+    {
+     "apex": "traceroute",
+     "about": "Send the probes one at a time. Each has a TTL one higher than the last, so each expires one router further away."
+    }
+   ],
+   "mtu": [
+    {
+     "apex": "fragment",
+     "about": "Make the packet larger than the link and read the offsets of the pieces. Then set Don’t Fragment and see what happens instead."
+    },
+    {
+     "apex": "pmtud",
+     "about": "Shrink one link in the middle, send, and watch the sender learn the right size. Then let a firewall drop the ICMP reply and see the connection hang."
+    }
+   ]
+  },
+  "dns": {
+   "resolution": [
+    {
+     "apex": "dns",
+     "about": "Look up a name with a cold cache and count the servers asked. Tick the warm cache and look it up again."
+    }
+   ],
+   "macos": [
+    {
+     "apex": "mdns",
+     "about": "Browse for a service and follow the chain of records that turns “a printer” into a host and a port. This is what Bonjour does on your Mac."
+    }
+   ],
+   "records": [
+    {
+     "apex": "dnssec",
+     "about": "Validate the chain, then damage one signature or one DS record. The answer turns bogus at the link you broke and nowhere else."
+    }
+   ],
+   "tools": [
+    {
+     "apex": "encdns",
+     "about": "Compare what somebody on the path can read when the same question goes out over plain DNS, DoT, DoH and DoQ."
+    }
+   ]
+  },
+  "http": {
+   "headers": [
+    {
+     "apex": "conditional",
+     "about": "Ask for a page you already have and compare the bytes sent for 200 and 304. Then resume a half-finished download with a Range header."
+    }
+   ]
+  },
+  "ports": {
+   "states": [
+    {
+     "apex": "timewait",
+     "about": "Raise the number of new connections per second until the client runs out of ports. Then try the fixes and see which one removes the cause."
+    }
+   ]
+  },
+  "vpn": {
+   "wireguard": [
+    {
+     "apex": "wireguard",
+     "about": "Send to different destinations and see which peer’s AllowedIPs claims each one. Then receive a packet with a forged source address."
+    }
+   ],
+   "handshakes": [
+    {
+     "apex": "natpunch",
+     "about": "Set each side’s NAT and see whether the two can reach each other directly. One symmetric NAT is enough to force the relay."
+    }
+   ]
+  },
+  "wifi": {
+   "wpa2": [
+    {
+     "apex": "wpa",
+     "about": "Step through the four messages. Only the two nonces cross the air, yet both sides end with the same key."
+    }
+   ],
+   "enterprise": [
+    {
+     "apex": "dot1x",
+     "about": "The switch port starts closed. Step through the exchange and find the moment it opens, and which machine made the decision."
+    }
+   ]
+  },
+  "sdr-basics": {
+   "fft": [
+    {
+     "apex": "fft",
+     "about": "Mix a few tones together, then let the transform find them again. Move a tone between two bins and see its energy spread into the neighbours."
+    }
+   ]
+  },
+  "sdr-signals": {
+   "linecodes": [
+    {
+     "apex": "linecode",
+     "about": "The same bits drawn in five line codes. Send a long run of zeros and see which codes still give the receiver an edge to keep time with."
+    }
+   ]
+  },
+  "apis": {
+   "paging": [
+    {
+     "apex": "idempotency",
+     "about": "Lose the reply to a payment and let the client retry. Without a key the customer pays twice. With one, the server replays its first answer."
+    }
+   ],
+   "limits": [
+    {
+     "apex": "retry",
+     "about": "Compare a thousand clients that all retry after one second with the same clients using random delays. Then trip the circuit breaker and watch it test the water before closing."
+    }
+   ]
+  },
+  "dom": {
+   "storage": [
+    {
+     "apex": "swcache",
+     "about": "A service worker answers requests from inside the browser. Choose a strategy, switch the network off, and see whether you get a page, an old page or an error."
+    }
+   ]
+  },
+  "cookies": {
+   "anatomy": [
+    {
+     "apex": "cookies",
+     "about": "Change the page’s address and the cookie’s attributes and see whether the browser attaches it. Every refusal names the rule that caused it."
+    }
+   ]
+  },
+  "servers": {
+   "nginx": [
+    {
+     "apex": "lb",
+     "about": "Send the same traffic through six balancing rules. Compare plain random with “look at two servers and pick the quieter one”."
+    }
+   ]
+  },
+  "crypto-classical": {
+   "xor": [
+    {
+     "apex": "otpad",
+     "about": "A random pad used once gives nothing away. Use it for a second message and combine the two ciphertexts to see what leaks."
+    }
+   ]
+  },
+  "crypto-hashing": {
+   "hashes": [
+    {
+     "apex": "hashint",
+     "about": "Type a message and follow it through padding, blocks and 64 rounds. The digest you get is the hash’s final state, which matters in the next section."
+    }
+   ],
+   "macs": [
+    {
+     "apex": "lenext",
+     "about": "You are the attacker. You know a message and its tag, not the secret, and you can still append to it. Switch the server to HMAC and try again."
+    },
+    {
+     "apex": "hmac",
+     "about": "Follow the key into two different pads and the message through two hashes. The result matches the published RFC 4231 test vectors."
+    }
+   ],
+   "passwords": [
+    {
+     "apex": "pwhash",
+     "about": "Compare how many guesses per second an attacker gets for the same money. Memory cost is the setting that graphics cards cannot buy their way around."
+    }
+   ]
+  },
+  "crypto-symmetric": {
+   "block-stream": [
+    {
+     "apex": "feistel",
+     "about": "Watch the halves swap round by round. Decryption runs the same circuit backwards, even though the function in the middle cannot be reversed."
+    }
+   ],
+   "aes-inside": [
+    {
+     "apex": "aesround",
+     "about": "Load the FIPS-197 example and step through it. The strip underneath counts how many bytes one flipped input bit has reached."
+    }
+   ],
+   "modes": [
+    {
+     "apex": "ecbpenguin",
+     "about": "One picture, one key, three modes. Decide which of them you would call encrypted."
+    },
+    {
+     "apex": "paddingoracle",
+     "about": "The server only ever says whether the padding was valid. Step through the attack and read the secret one byte at a time from those answers."
+    },
+    {
+     "poster": "crypto-modes",
+     "about": "All common modes on one page, for encryption and decryption. Look for the arrows from one block to the next: they decide what can be computed in parallel and what a damaged block spoils."
+    }
+   ],
+   "aead": [
+    {
+     "apex": "chacha",
+     "about": "Step through the quarter rounds and watch one changed word spread over the whole matrix."
+    },
+    {
+     "apex": "aead",
+     "about": "Reuse a nonce and see two messages leak each other. Then change one ciphertext bit and see the tag catch it."
+    }
+   ]
+  },
+  "crypto-asymmetric": {
+   "rsa": [
+    {
+     "apex": "rsa",
+     "about": "Pick two small primes and build the key pair yourself. Encrypt one way, decrypt the other, then try to recover the private key from the public one."
+    }
+   ],
+   "dh": [
+    {
+     "apex": "dhkex",
+     "about": "Both sides send one number in the open and arrive at the same secret. Read the eavesdropper’s column and look for what is missing."
+    },
+    {
+     "apex": "dhmitm",
+     "about": "Let an active attacker answer both sides. Everything still works, which is the problem. Then sign the public values and see the attack fail."
+    }
+   ],
+   "ecc": [
+    {
+     "apex": "ecc",
+     "about": "Walk from the base point one step at a time. Going forward is easy. Finding how many steps led to a given point is the hard problem."
+    }
+   ],
+   "hybrid": [
+    {
+     "apex": "envelope",
+     "about": "Encrypt a file with a data key and wrap that key with a master key. Then rotate the master key and see how little has to be rewritten."
+    }
+   ]
+  },
+  "crypto-signatures": {
+   "nonce": [
+    {
+     "apex": "ecdsa",
+     "about": "Sign two messages with the same nonce, then press the attack button. Two signatures and some school algebra give up the private key."
+    }
+   ]
+  },
+  "crypto-pki": {
+   "validation": [
+    {
+     "apex": "certs",
+     "about": "Break one link of the chain at a time and match each failure to the error a browser shows."
+    }
+   ],
+   "revocation": [
+    {
+     "apex": "revocation",
+     "about": "Revoke a certificate and compare how a browser finds out by CRL, by OCSP and by a stapled answer."
+    }
+   ],
+   "transparency": [
+    {
+     "apex": "certtrans",
+     "about": "Play the dishonest authority. If you log the forged certificate somebody sees it, and if you do not, the browser refuses it."
+    }
+   ],
+   "x509": [
+    {
+     "poster": "asn1",
+     "about": "Certificates are written in ASN.1: type, length, value, and values can contain further types. Once you see the nesting, every certificate becomes readable."
+    }
+   ]
+  },
+  "blockchain": {
+   "chain": [
+    {
+     "apex": "hashchain",
+     "about": "Edit the data in an early block and count how many later blocks stop matching."
+    }
+   ],
+   "merkle": [
+    {
+     "apex": "merkle",
+     "about": "Click a leaf to see the few hashes that prove it belongs. Then edit a leaf and watch only its path to the root change."
+    }
+   ],
+   "pow": [
+    {
+     "apex": "pow",
+     "about": "Raise the difficulty by one bit at a time. The expected number of attempts doubles each time, and checking the answer still takes one hash."
+    }
+   ]
+  },
+  "tls": {
+   "handshake": [
+    {
+     "apex": "tlsflow",
+     "about": "The same handshake from the eavesdropper’s side. Pause at each step and ask what the person on the wire can still read."
+    }
+   ],
+   "attacks": [
+    {
+     "apex": "tlsdowngrade",
+     "about": "Strip the strong suites from the hello and see whether the handshake notices. Then force an export suite and see why it no longer does."
+    }
+   ]
+  },
+  "ipsec": {
+   "esp": [
+    {
+     "apex": "ipsec",
+     "about": "Switch between transport and tunnel mode and compare which addresses an observer can still read."
+    }
+   ]
+  },
+  "hack-dns": {
+   "takeover": [
+    {
+     "apex": "subdomain",
+     "about": "Delete a cloud resource and leave its DNS record in place. See which kinds of record an attacker could then claim."
+    }
+   ],
+   "tunnel": [
+    {
+     "apex": "dnstunnel",
+     "about": "Type a secret and watch it leave as hostnames through a firewall that allows only DNS. Then read what the defender would notice."
+    }
+   ],
+   "poison": [
+    {
+     "apex": "kaminsky",
+     "about": "Count the guesses an off-path attacker needs. Turn on random source ports and see the time go from under a second to years."
+    },
+    {
+     "apex": "dnsrebind",
+     "about": "The name stays the same and the address behind it changes after the page has loaded. Turn the three defences on one at a time."
+    }
+   ],
+   "mail": [
+    {
+     "apex": "mailauth",
+     "about": "Change the sender’s address, the body and the signature separately. Look for the one tampering case that still passes DMARC, and work out why."
+    }
+   ]
+  },
+  "hack-spoof": {
+   "arp": [
+    {
+     "apex": "arpspoof",
+     "about": "Announce that the gateway is at your address and watch the victim’s cache change. Then try static entries, ARP inspection and TLS as defences."
+    }
+   ]
+  },
+  "hack-web": {
+   "ssrf": [
+    {
+     "apex": "ssrf",
+     "about": "Make the server fetch the metadata address. When the text filter blocks it, write the same address in decimal or octal. Then switch to checking the resolved address."
+    }
+   ],
+   "api": [
+    {
+     "apex": "smuggle",
+     "about": "Two servers read the same bytes and disagree about where one request ends. Step through CL.TE and TE.CL and find the bytes that land on the next visitor."
+    }
+   ]
+  },
+  "hack-rules": {
+   "maps": [
+    {
+     "apex": "killchain",
+     "about": "An intrusion needs every stage to work. Defend any one of them and see where the attack stops."
+    }
+   ]
+  },
+  "hack-modern": {
+   "oauth": [
+    {
+     "apex": "identity",
+     "about": "Compare the tokens a site can hand you: what each contains, who can read it and what stops a copy from being used."
+    }
+   ]
+  },
+  "js-deeper": {
+   "event-loop": [
+    {
+     "apex": "eventloop",
+     "about": "Pick a puzzle and write down the order of the output before you step through it. The surprise is nearly always a promise that overtakes a timer."
+    }
+   ]
+  },
+  "formats": {
+   "executables": [
+    {
+     "poster": "elf101",
+     "about": "A complete Linux program, drawn byte by byte. Find the entry point in the header, and then the instructions it points to."
+    },
+    {
+     "poster": "pe101",
+     "about": "The same for Windows. The first two letters, MZ, are the initials of a Microsoft engineer, and the real header begins further back."
+    },
+    {
+     "poster": "macho64",
+     "about": "And for macOS: a header, then a list of load commands that say what goes where."
+    }
+   ],
+   "jpeg": [
+    {
+     "poster": "jpg",
+     "about": "Every segment begins with ff and a letter. Follow them from the start marker to the point where the compressed picture begins."
+    }
+   ],
+   "metadata": [
+    {
+     "poster": "exif",
+     "about": "Where a camera writes the time, the model and sometimes the place. It is a TIFF file inside a JPEG."
+    }
+   ]
+  },
+  "system": {
+   "mac-formats": [
+    {
+     "poster": "bplist",
+     "about": "A binary property list, the form in which most settings of your Mac are stored. The table of places at the end tells the reader where every object is."
+    }
+   ]
+  },
+  "hack-physical": {
+   "usb": [
+    {
+     "poster": "lnk",
+     "about": "A Windows shortcut is a small program in disguise: it can contain a complete command line, and the icon can look like a document."
+    }
+   ]
+  },
+  "itp-magic": {
+   "map": [
+    {
+     "poster": "mbr",
+     "about": "The first 512 bytes of many disks and USB sticks: a small program, four entries for partitions, and 55 aa at the end."
+    }
+   ]
+  },
+  "rfdev-nrf": {
+   "flash": [
+    {
+     "poster": "hex",
+     "about": "Intel HEX is firmware as text. Each line has a length, an address, a type and a checksum."
+    },
+    {
+     "poster": "uf2",
+     "about": "UF2 cuts firmware into blocks of 512 bytes that each say where they belong, so that it can be copied to the board like a file to a stick."
+    }
+   ]
+  },
+  "xml": {
+   "what": [
+    {
+     "poster": "docx",
+     "about": "A Word document is a ZIP archive full of XML. This is the smallest one that Word still opens."
+    }
+   ]
+  },
+  "netsec": {
+   "matrix": [
+    {
+     "apex": "attacks",
+     "about": "Four attacks with real numbers. For each, read the defence at the bottom and find its row in the table above."
+    }
+   ]
+  }
+ }
+}

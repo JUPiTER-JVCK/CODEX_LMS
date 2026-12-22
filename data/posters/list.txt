@@ -1,0 +1,128 @@
+# id | file in corkami/pics | title | group | what it shows
+# Only posters that carry a CC BY notice are listed. tools/posters.py turns this list into index.json and one AVIF each.
+png|binary/PNG.png|PNG image|Images|A three-pixel PNG: signature, then length-type-data-CRC chunks IHDR, IDAT and IEND
+jpg|binary/JPG.png|JPEG image|Images|The segments of a small JPEG from Start Of Image to End Of Image, with tables and scan data
+gif|binary/GIF.png|GIF image|Images|Header, screen descriptor, palette, image descriptor and trailer of a three-colour GIF
+gif87|binary/gif87.png|GIF87a|Images|The older GIF version, byte by byte
+gif89|binary/gif89.png|GIF89a with a comment|Images|The newer GIF version with a comment extension
+bmp1|binary/bmp1.png|BMP version 1|Images|A Windows 2 bitmap with the short core header
+bmp3|binary/bmp3.png|BMP version 3|Images|The bitmap header most programs still write
+bmp5|binary/bmp5.png|BMP version 5|Images|A bitmap with colour-space fields and masks
+ico-bmp|binary/ico_bmp.png|ICO holding a BMP|Images|An icon file: a directory of images, here one bitmap
+ico-png|binary/ico_png.png|ICO holding a PNG|Images|The same icon directory with a PNG inside
+tiff-le|binary/TIFF_LE.png|TIFF, little endian|Images|A TIFF whose first two letters say II, for Intel byte order
+tiff-be|binary/TIFF_BE.png|TIFF, big endian|Images|The same picture with MM, for Motorola byte order
+qoi|binary/qoi.png|QOI image|Images|A modern format small enough to learn in an afternoon: header and six kinds of chunk
+bpg|binary/bpg.png|BPG image|Images|A header around a video-codec frame
+psd|binary/psd.png|PSD document|Images|The sections of a Photoshop file
+pcx16|binary/pcx16.png|PCX, 16 colours|Images|A run-length encoded picture from the DOS days, in bit planes
+pcx256|binary/pcx256.png|PCX, 256 colours|Images|The same format with its palette at the end of the file
+lbm|binary/lbm.png|ILBM picture|Images|An Amiga picture made of IFF chunks
+pgm|binary/PGM.png|PGM graymap|Images|A picture you can type: size, maximum and grey values as text
+ppm|binary/PPM.png|PPM pixmap|Images|The colour version, three numbers for every pixel
+xbm|binary/XBM.png|XBM bitmap|Images|A picture that is also C source code
+pif|binary/pifimg.png|Portable Image Format|Images|A small format designed for microcontrollers
+1ba|binary/1ba.png|1ba animation|Images|One-bit animation frames
+dicom|binary/dicom.png|DICOM medical image|Images|128 bytes of nothing, the letters DICM, then tagged fields with patient data
+pngplus|binary/pngplus.png|PNG Plus|Images|A PNG in which a program hid an entire Office document in private chunks
+zip|binary/ZIP.png|ZIP archive|Archives|Local headers, the central directory and the end record that readers look for first
+gzip|binary/GZip.png|gzip file|Archives|Header, compressed data, checksum and size
+bz2|binary/BZ2.png|bzip2 file|Archives|A bzip2 stream taken apart bit by bit
+xz|binary/xz.png|xz file|Archives|Stream header, block, index and footer
+lzma|binary/lzma.png|LZMA file|Archives|Thirteen bytes of header and then only data
+lzma-eos|binary/lzma_eos.png|LZMA with an end marker|Archives|The variant that does not say its size in advance
+zstd|binary/zstd.png|Zstandard frame|Archives|Magic number, frame header, block and checksum
+zstd-skip|binary/zstd_skip.png|Zstandard, skippable frame|Archives|A frame that tells every reader to ignore its contents
+lz4|binary/lz4.png|LZ4 frame|Archives|A format built for speed
+tar|binary/TAR.png|tar archive|Archives|A 512-byte header written in text, then the file
+7zip|binary/7zip.png|7z archive|Archives|A short start header that points to the real one at the end
+rar|binary/RAR.png|RAR archive|Archives|The blocks of a RAR file
+rar14|binary/rar14.png|RAR 1.4|Archives|The oldest version, with a different signature
+rar4|binary/rar4.png|RAR 4|Archives|Marker, archive header, file header and end block
+rar5|binary/rar5.png|RAR 5|Archives|The current layout with variable-length numbers
+cab|binary/cab.png|Cabinet file|Archives|How Windows packs its updates
+arj|binary/arj.png|ARJ archive|Archives|A survivor from the age of floppy disks
+ar|binary/ar.png|ar archive|Archives|The oldest Unix archive, still used for static libraries and Debian packages
+cpio-bin|binary/cpio_bin.png|cpio, binary|Archives|The binary header variant
+cpio-ascii|binary/cpio_ascii.png|cpio, ASCII|Archives|The text variant, which Linux still uses for its first file system
+rpm|binary/rpm.png|RPM package|Archives|Lead, signature, header and a compressed cpio payload
+xar|binary/xar.png|xar archive|Archives|The container of macOS installer packages: a compressed XML table of contents
+crx|binary/crx.png|Chrome extension|Archives|A signed header in front of an ordinary ZIP
+mscompress|binary/mscompress.png|Microsoft Compress|Archives|The files whose names end in an underscore
+pdf101|binary/PDF101.png|PDF 101|Documents|A walk through a complete one-page PDF, object by object
+docx|binary/docx.png|Word document|Documents|A ZIP full of XML files, and which of them are required
+wordml|binary/wordml.png|WordML|Documents|The single-file XML version of a Word document
+rtf|binary/rtf.png|RTF document|Documents|Rich text as nested groups and control words
+eps|binary/eps.png|EPS drawing|Documents|A PostScript program that draws a picture
+cfb|binary/cfb.png|Compound file|Documents|The file system inside a file behind old Office documents and MSI installers
+activemime|binary/activemime.png|ActiveMime|Documents|The wrapper that hides macros in saved web pages
+biff2|binary/biff2.png|Excel 2 sheet|Documents|A spreadsheet from 1989 as a list of records
+biff8|binary/biff8.png|Excel 97 sheet|Documents|The records of the .xls files that are still in circulation
+sylk|binary/sylk.png|SYLK sheet|Documents|A spreadsheet in plain text that Excel still opens, macros included
+chm|binary/chm.png|Compiled HTML help|Documents|A whole website in one Windows help file
+winhelp|binary/winhelp.png|WinHelp|Documents|The help format before CHM
+one|binary/one.png|OneNote header|Documents|The start of a OneNote file, a popular carrier of malware in 2023
+wmf|binary/wmf.png|WMF with a placeable header|Documents|A drawing stored as a list of Windows drawing calls
+wmf2|binary/wmf2.png|WMF|Documents|The same without the extra header
+emf|binary/emf.png|EMF|Documents|The 32-bit successor of WMF
+mp4|binary/mp4.png|MP4 video|Sound and video|Boxes within boxes: file type, movie, track and media data
+mkv|binary/mkv.png|Matroska video|Sound and video|Nested elements with variable-length identifiers and sizes
+y4m-mono|binary/y4m_mono.png|YUV4MPEG, mono|Sound and video|Uncompressed video a person can read
+y4m-yuv|binary/y4m_yuv.png|YUV4MPEG, colour|Sound and video|The same with colour planes
+wav|binary/WAV.png|WAV sound|Sound and video|A RIFF file with one sine wave drawn next to its bytes
+wav2|binary/wav2.png|WAV, field by field|Sound and video|Format chunk, data chunk and eight samples
+wav101|binary/WAV101.png|WAV 101|Sound and video|The full walkthrough of a sound file
+aiff|binary/aiff.png|AIFF sound|Sound and video|Apple’s answer to WAV, in big-endian order
+aiffc|binary/aiffc.png|AIFF-C sound|Sound and video|The version that allows compression
+8svx|binary/8svx.png|8SVX voice|Sound and video|An Amiga sound sample in IFF chunks
+midi|binary/midi.png|MIDI file|Sound and video|Not sound but instructions: notes on, notes off and the time between them
+rmi|binary/rmi.png|RIFF MIDI|Sound and video|A MIDI file inside a RIFF container
+elf101|binary/ELF101.png|ELF 101|Programs|A Linux program from header to exit code
+pe101|binary/PE101.png|PE 101|Programs|A Windows program and the steps the loader takes
+pe102|binary/PE102.png|PE 102|Programs|Every structure of the PE format and what points to what
+macho101|binary/Mach-O101.png|Mach-O 101|Programs|A macOS program: header, load commands and segments
+com101|binary/COM101.png|COM 101|Programs|The simplest executable there is: the file is the program
+class101|binary/CLASS101.png|Java class 101|Programs|A class file with its constant pool
+class|binary/CLASS.png|Java class|Programs|The bytes of a minimal class file
+dex|binary/DEX.png|DEX, Android|Programs|Many classes in one file with shared string and type tables
+macho|binary/MachO.png|Mach-O, 32-bit|Programs|A small 32-bit Mach-O file
+macho64|binary/macho64.png|Mach-O, 64-bit|Programs|A 64-bit Mach-O file that makes one system call
+machoppc|binary/machoppc.png|Mach-O, PowerPC|Programs|The same structure in big-endian order
+machoppc64|binary/machoppc64.png|Mach-O, PowerPC 64|Programs|The 64-bit PowerPC header
+fatmacho|binary/fatmacho.png|Universal binary|Programs|One file, several processors: a table that points to complete Mach-O files
+exe|binary/exe.png|DOS EXE|Programs|The header of LINK.EXE from PC-DOS 1.0
+exestub|binary/exestub.png|DOS stub|Programs|The little DOS program at the start of every Windows executable
+ne|binary/ne.png|NE executable|Programs|16-bit Windows
+le|binary/le.png|LE executable|Programs|Linear executables of DOS extenders and Windows 9x drivers
+te|binary/te.png|TE executable|Programs|The stripped-down executables inside UEFI firmware
+wasm|binary/wasm.png|WebAssembly module|Programs|Sections of a WebAssembly file
+swf|binary/SWF.png|Flash movie|Programs|A Flash file and its action code
+pyc|binary/pyc.png|Python bytecode|Programs|What Python stores in __pycache__
+pef|binary/pef.png|PEF executable|Programs|Classic Mac OS on PowerPC
+rfrk|binary/rfrk.png|Resource fork|Programs|The second half of a classic Mac file
+off|binary/off.png|OS/360 object file|Programs|Punched cards, 80 columns each, in EBCDIC
+tos|binary/tos.png|Atari ST program|Programs|A GEMDOS executable
+hunk|binary/hunk.png|Amiga hunk file|Programs|An executable made of hunks
+dol|binary/dol.png|GameCube program|Programs|A DOL file
+dolhdr|binary/dolhdr.png|GameCube program header|Programs|All fields of the DOL header
+nro|binary/nro.png|Switch homebrew|Programs|An NRO file
+pifdos|binary/pifdos.png|Program information file|Programs|Settings for running a DOS program in Windows
+x86|binary/x86.png|x86 opcodes|Programs|One-byte and two-byte opcodes of 32-bit x86
+x64|binary/x64.png|x64 opcodes|Programs|The same table for 64-bit mode
+asn1|binary/asn1.png|ASN.1 / DER key|Data and metadata|An RSA public key as nested type-length-value fields
+protobuf|binary/protobuf.png|Protocol Buffers message|Data and metadata|Field numbers, wire types and variable-length integers
+bplist|binary/bplist.png|Binary property list|Data and metadata|Apple’s binary settings format: objects, an offset table and a trailer
+exif|binary/tiff_exif.png|Exif metadata|Data and metadata|The TIFF structure inside every photo
+iptc|binary/psd_iptc.png|IPTC metadata|Data and metadata|Captions and credits of news pictures
+xmp|binary/xmp.png|XMP metadata|Data and metadata|Metadata as XML inside other files
+cdix|binary/cdix.png|clangd index|Data and metadata|A modern program that still uses RIFF
+ttf-loca1|binary/ttf-loca1.png|TrueType, long offsets|Fonts|How a font finds the outline of a letter
+ttf-loca2|binary/ttf-loca2.png|TrueType, short offsets|Fonts|The two-byte version of the location table
+woff|binary/woff.png|WOFF font|Fonts|A compressed font for the web
+woff2|binary/woff2.png|WOFF2 font|Fonts|One Brotli stream with transformed tables
+mbr|binary/mbr.png|Master boot record|Disks and devices|The first 512 bytes of a disk and its four partitions
+hex|binary/hex.png|Intel HEX|Disks and devices|Firmware as lines of text, each with a checksum
+uf2|binary/uf2.png|UF2 firmware block|Disks and devices|The 512-byte blocks you drop on a USB drive to program a board
+lnk|binary/lnk.png|Windows shortcut|Disks and devices|A LNK file and everything it remembers about its target
+crypto-modes|binary/CryptoModes.png|Failures of cipher modes|Cryptography|A penguin encrypted with ECB, a reused CTR nonce and a reused CBC IV (with Jean-Philippe Aumasson)
+peeks|posters/PPaP.png|Peeks, Pokes and Pirates|History|How Apple II games were protected against copying

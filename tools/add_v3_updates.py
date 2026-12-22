@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Update the Welcome map and Node chapter from the v3 source tree."""
 import argparse
+import copy
 import json
 from pathlib import Path
 
 from add_node_v3 import apply_node_refresh
-from build import merge_chapters, toc
+from build import merge_chapters, place, toc
 from chapters import load_chapters
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,7 +65,7 @@ def main():
     raw = path.read_text(encoding='utf-8')
     book = json.loads(raw)
     parts = json.loads((ROOT / 'data/parts.json').read_text(encoding='utf-8'))
-    chapters = merge_chapters(book['chapters'], [chapter for _, chapter in load_chapters()], parts)
+    chapters = place(copy.deepcopy(merge_chapters(book['chapters'], [chapter for _, chapter in load_chapters()], parts)))
     apply_welcome(book, toc({'chapters': chapters}, parts))
     apply_node_refresh(book)
     changed = book != json.loads(raw)

@@ -1,0 +1,29 @@
+name: notes
+services:
+  web:
+    build: ./visits
+    ports: ["127.0.0.1:8080:8080"]
+    secrets: [db_password]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/readyz', timeout=2)"]
+      interval: 5s
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    mem_limit: 128m
+
+  db:
+    image: postgres:19
+    environment: {POSTGRES_PASSWORD_FILE: /run/secrets/db_password}
+    secrets: [db_password]
+    volumes: ["data:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+
+volumes:
+  data: {}
+secrets:
+  db_password: {file: ./db_password.txt}          # openssl rand -hex 16 > db_password.txt
