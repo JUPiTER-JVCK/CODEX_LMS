@@ -6,7 +6,7 @@ from lib import *
 blocks = [
     P('''This is the first of twelve chapters on **ethical hacking**: finding weaknesses in systems the way an attacker would, with the owner\'s permission, so that they can be fixed before someone else finds them.
     The Networking and Security parts ([Packet Capture](#capture), [Ports and Scanning](#ports), TLS, firewalls) showed you how a network is meant to behave and how it is protected, from the defender\'s chair. This course turns the chair around for a while, and then turns it back,
-    because the only reason to learn an attack is to understand what stops it and what reveals it. The [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) chapters in Projects come straight after this part and go deep on the defender\'s side of the same tools; read them as you go or save them for afterwards.'''),
+    because the only reason to learn an attack is to understand what stops it and what reveals it. You have already met the defender\'s side of the same tools: [Wireshark](#wireshark) and [Nmap](#nmap) in Networking, [Defending Your Mac and Servers](#defend) at the end of Security. Keep those three within reach; every chapter here comes back to them.'''),
     WIDGET('hkhero', ch='rules'),
     P('''Every chapter follows the same rhythm. You learn **how a protocol or tool is meant to work**, then **what that design quietly trusts**, then **how an attacker uses that trust** in a small realistic scenario with real tools on your own lab,
     and finally **what the defender can see and do**. Most weaknesses are not clever. They are a protocol doing exactly what it was designed to do, in a place where nobody checked whether the other party deserved to be believed.
@@ -84,7 +84,7 @@ blocks = [
     WIDGET('hkchain'),
     TABLE(['Model', 'Shape', 'Use it for'], [
         ['**Cyber Kill Chain** (Lockheed Martin)', 'seven stages: reconnaissance, weaponisation, delivery, exploitation, installation, command and control, actions on objectives', 'a simple story; "break the chain at any link"'],
-        ['**MITRE ATT&CK**', 'a catalogue of tactics (the goals) and techniques (the methods) observed in real intrusions; 14 enterprise tactics from Reconnaissance to Impact', 'a shared vocabulary; mapping findings and detections to named techniques (`T1110` Brute Force, `T1021.004` SSH)'],
+        ['**MITRE ATT&CK**', 'a catalogue of tactics (the goals) and techniques (the methods) observed in real intrusions; 15 enterprise tactics from Reconnaissance to Impact (since April 2026, when the old Defense Evasion was split into Stealth and Defense Impairment)', 'a shared vocabulary; mapping findings and detections to named techniques (`T1110` Brute Force, `T1021.004` SSH)'],
         ['**PTES** (Penetration Testing Execution Standard)', 'seven phases: pre-engagement, intelligence gathering, threat modelling, vulnerability analysis, exploitation, post-exploitation, reporting', 'running and structuring a test from contract to report'],
     ], 'Three ways to describe an attack'),
     P('''This course follows the order of a real test, and each chapter ends with what the defender saw:'''),
@@ -317,7 +317,7 @@ ls -R ~/lab/engagement''',
 
     H2('Glossary and next steps', 'next'),
     P('''Next: [OSINT and Passive Reconnaissance](#hack-osint) starts at the very beginning of a test, learning everything you can about a target without sending it a single packet, and shows how much of that is already public. For the defender\'s version of the same story,
-    every chapter here ends with what the defender can see and do, and [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) follow this part in Projects.'''),
+    every chapter here ends with what the defender can see and do, and [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) hold the rest of it.'''),
 ]
 
 terms = [

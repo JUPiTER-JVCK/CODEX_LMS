@@ -22,9 +22,9 @@ blocks = [
     H2('Anatomy of an X.509 certificate', 'x509'),
     P('''A certificate is a small, structured, signed document (the format is **X.509 v3**, encoded in ASN.1 DER and usually shown as base64 **PEM** text). Its job is one sentence: *the issuer says that this public key belongs to this subject for this period, for these purposes.* Here are the pieces, in the order you meet them:'''),
     ANAT('A certificate, field by field', [
-        ('Subject: CN = lab.localhost', 'who the certificate is for. For websites the browser ignores this and uses the **subjectAltName** below'),
-        ('Issuer: CN = Lab Root CA', 'who signed it. A **self-signed** certificate has the same subject and issuer'),
-        ('Serial Number: 5e:9a:…', 'a unique number per issuer, used to name the certificate when it is revoked'),
+        ('Subject: CN=lab.localhost', 'who the certificate is for. For websites the browser ignores this and uses the **subjectAltName** below'),
+        ('Issuer: CN=Lab Root CA', 'who signed it. A **self-signed** certificate has the same subject and issuer'),
+        ('Serial Number: 75:97:…', 'a unique number per issuer, used to name the certificate when it is revoked'),
         ('Not Before / Not After', 'the validity period. Outside it, the certificate is invalid. Public TLS certificates are limited to months, and shrinking'),
         ('Subject Public Key Info', 'the public key itself, and its algorithm (RSA, `id-ecPublicKey` P-256, Ed25519)'),
         ('Subject Alternative Name', 'the **names and addresses** the certificate is valid for: `DNS:lab.localhost, DNS:*.example.com, IP:127.0.0.1`. Clients check *only* this'),
@@ -42,13 +42,13 @@ blocks = [
         Data:
             Version: 3 (0x2)
             Serial Number:
-                5e:9a:41:0c:7d:b3:...
+                75:97:18:00:8a:41:...
             Signature Algorithm: ecdsa-with-SHA256
-            Issuer: CN = Lab Root CA
+            Issuer: CN=Lab Root CA
             Validity
-                Not Before: Nov 16 23:27:53 2026 GMT
-                Not After : Dec 16 23:27:53 2026 GMT
-            Subject: CN = lab.localhost
+                Not Before: Dec 22 07:50:25 2026 GMT
+                Not After : Jan 21 07:50:25 2027 GMT
+            Subject: CN=lab.localhost
             Subject Public Key Info:
                 Public Key Algorithm: id-ecPublicKey
                     Public-Key: (256 bit)
@@ -64,7 +64,7 @@ blocks = [
                     CA:FALSE
         Signature Algorithm: ecdsa-with-SHA256
         Signature Value:
-            30:45:02:21:00:...
+            30:45:02:20:51:0f:...
     '''),
     P('''A certificate is **public**: the server sends it to every client, and it is logged for anyone to read. What must stay private is the **private key** that matches it. A certificate for a key the attacker holds is as good as no certificate. Because the same certificate can be stored in different encodings, you will meet several file formats:'''),
     TABLE(['Format', 'What it is', 'Convert with'], [
@@ -93,13 +93,13 @@ blocks = [
     SH('openssl s_client -connect example.com:443 -servername example.com -showcerts </dev/null'),
     P('''Each entry has an `s:` (subject) and an `i:` (issuer). A certificate's issuer is the subject of the next one, up to a root your Mac already trusts. Your Mac's trusted roots are in the system keychain, so you can read one the same way:'''),
     SH('security find-certificate -a -c "ISRG Root X1" -p /System/Library/Keychains/SystemRootCertificates.keychain | openssl x509 -noout -subject -dates'),
-    P('''Prefer a window? Open **Keychain Access**, choose **System Roots** and double-click a certificate; in a browser, Chrome's padlock menu (**Connection is secure**, **Certificate is valid**), Safari's padlock (**Show Certificate**) and Firefox's (**Connection secure**, **More information**, **View Certificate**) show the same fields. To see every certificate ever issued for a name, including ones its owner did not ask for, search for the domain on **crt.sh**, a public search of the Certificate Transparency logs described later in this chapter.'''),
+    P('''Prefer a window? Open **Keychain Access**, choose **System Roots** and double-click a certificate; in a browser, Chrome's button at the left of the address (**Connection is secure**, **Certificate is valid**), Safari's menu (**Safari**, **Connection Security Details…**, **Show Certificate**) and Firefox's padlock (**Connection secure**, **More information**, **View Certificate**) show the same fields. To see every certificate ever issued for a name, including ones its owner did not ask for, search for the domain on **crt.sh**, a public search of the Certificate Transparency logs described later in this chapter.'''),
     CALLOUT('warn', 'Certificates are public, keys are not', '''`openssl x509` reads only a certificate, which is safe to share. Never paste, upload or email a `.key` file or the contents of a `-----BEGIN PRIVATE KEY-----` block.'''),
 
     H2('The parts of a PKI', 'components'),
     TABLE(['Role', 'What it does', 'Example'], [
         ['**Root CA**', 'the trust anchor: a self-signed certificate that clients ship with. Its private key is kept **offline** in a hardware module and used rarely', 'ISRG Root X1 (Let\'s Encrypt), DigiCert Global Root G2, Apple Root CA'],
-        ['**Intermediate (issuing) CA**', 'signed by the root, it does the day-to-day signing, so the root key stays offline. If an intermediate is compromised it can be revoked without replacing the root', 'Let\'s Encrypt R10 and E5; your company\'s "Issuing CA"'],
+        ['**Intermediate (issuing) CA**', 'signed by the root, it does the day-to-day signing, so the root key stays offline. If an intermediate is compromised it can be revoked without replacing the root', 'Let\'s Encrypt YR1 and YE1; your company\'s "Issuing CA"'],
         ['**Registration authority (RA)**', 'checks the applicant\'s identity or domain control before the CA signs', 'the ACME server\'s validation; a company\'s HR-linked enrolment'],
         ['**Subscriber / end entity**', 'the owner of a certificate: a website, a person, a device or a program', 'your server, your laptop'],
         ['**Relying party**', 'the one who checks a certificate and decides to trust it', 'a browser, `curl`, an API client'],
@@ -226,8 +226,8 @@ blocks = [
     P('''The whole issuance, as a conversation between your server and the CA:'''),
     WIDGET('cryptoseq', name='acme'),
     P('''Certificates are getting shorter-lived so that a stolen key or a mistake expires quickly. Under rules adopted by the CA/Browser
-    Forum, publicly trusted certificates could be valid for at most 200 days from 15 March 2026; the limit drops to 100 days on 15 March 2027
-    and 47 days on 15 March 2029. Let's Encrypt certificates already last 90 days. The practical consequence: renewal must be automatic
+    Forum, publicly trusted certificates issued since 15 March 2026 are valid for at most 200 days; the limit drops to 100 days on 15 March 2027
+    and 47 days on 15 March 2029. Let's Encrypt is ahead of the rule: 90 days until now, 64 from February 2027, 45 during 2028, and six-day certificates for those who ask. The practical consequence: renewal must be automatic
     (certbot, Caddy, your cloud's certificate manager), because nobody remembers to do it by hand eight times a year.'''),
     H2('Lab: build your own certificate authority', 'calab'),
     P('''The best way to understand chains is to build one. You will create a private root CA, issue a certificate for `localhost` and
@@ -254,19 +254,19 @@ blocks = [
     ossl req -new -key server.key -subj "/CN=lab.localhost" -out server.csr
     ossl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -days 30 -sha256 -extfile server.ext -out server.crt
     '''),
-    P('Inspect and verify what you made. This output is from OpenSSL 3.0; newer versions print names without the spaces around `=`:'),
+    P('Inspect and verify what you made. This output is from OpenSSL 3.5; older versions print names with spaces around `=`:'),
     TERM('''
     $ ossl x509 -in server.crt -noout -subject -issuer -dates -ext subjectAltName
-    subject=CN = lab.localhost
-    issuer=CN = Lab Root CA
-    notBefore=Nov 16 23:27:53 2026 GMT
-    notAfter=Dec 16 23:27:53 2026 GMT
+    subject=CN=lab.localhost
+    issuer=CN=Lab Root CA
+    notBefore=Dec 22 07:50:25 2026 GMT
+    notAfter=Jan 21 07:50:25 2027 GMT
     X509v3 Subject Alternative Name:
         DNS:lab.localhost, DNS:localhost, IP Address:127.0.0.1
     $ ossl verify -CAfile ca.crt server.crt
     server.crt: OK
     $ ossl verify server.crt
-    CN = lab.localhost
+    CN=lab.localhost
     error 20 at 0 depth lookup: unable to get local issuer certificate
     error server.crt: verification failed
     '''),
@@ -290,23 +290,23 @@ blocks = [
 
     curl failed to verify the legitimacy of the server and therefore could not
     establish a secure connection to it. To learn more about this situation and
-    how to fix it, please visit the web page mentioned above.
+    how to fix it, please visit the webpage mentioned above.
     $ curl -sS --cacert ca.crt https://localhost:8443/
     hello over TLS
     $ echo | ossl s_client -connect localhost:8443 -servername localhost -CAfile ca.crt -brief
     CONNECTION ESTABLISHED
     Protocol version: TLSv1.3
     Ciphersuite: TLS_AES_256_GCM_SHA384
-    Peer certificate: CN = lab.localhost
+    Peer certificate: CN=lab.localhost
     Hash used: SHA256
-    Signature type: ECDSA
+    Signature type: ecdsa_secp256r1_sha256
     Verification: OK
-    Server Temp Key: X25519, 253 bits
-    DONE
+    Negotiated TLS1.3 group: X25519MLKEM768
     '''),
-    UL('**`Server Temp Key: X25519`** is the ephemeral Diffie-Hellman key for this connection only: steal the server key next year and you still cannot decrypt today\'s recording. That property is **forward secrecy**, and TLS 1.3 always has it.',
-       '**`Signature type: ECDSA`** is the server proving it holds the private key of the certificate, the CertificateVerify step in the widget.',
-       '**Exit code 60** is curl\'s "certificate problem" code. Scripts should treat it as fatal, never retry with `-k`.'),
+    UL('**`Negotiated TLS1.3 group: X25519MLKEM768`** is the key exchange, made for this connection only: steal the server key next year and you still cannot decrypt today\'s recording. That property is **forward secrecy**, and TLS 1.3 always has it. The group is the hybrid from [Asymmetric Cryptography](#crypto-asymmetric), an elliptic curve and a post-quantum lattice together. OpenSSL has chosen it by itself since version 3.5; older versions print `Server Temp Key: X25519`.',
+       '**`Signature type: ecdsa_secp256r1_sha256`** is the server proving it holds the private key of the certificate, the CertificateVerify step in the widget.',
+       '**Exit code 60** is curl\'s "certificate problem" code. Scripts should treat it as fatal, never retry with `-k`.',
+       'A last line `unexpected eof while reading` is harmless here. Python\'s small server hangs up without the closing message that TLS asks for.'),
     CALLOUT('danger', 'Keep the CA key off everything that matters', '''Anyone with `ca.key` can mint a certificate for any name. If you add `ca.crt` to your Mac's System keychain as trusted (Keychain
     Access, or `sudo security add-trusted-cert`), a stolen `ca.key` could impersonate your bank to your own browser. For local development,
     `mkcert` (`brew install mkcert`) automates this lab with name constraints and sensible defaults; delete lab CAs from the keychain when you
@@ -458,10 +458,10 @@ blocks = [
             publish a signed copy. It uses the `cryptography` package (`python3 -m pip install cryptography` in your project\'s virtual
             environment), which wraps OpenSSL with safe, high-level APIs.'''),
             H3('1. The file format'),
-            P('''Write one line of JSON: `{"v": 1, "kdf": "scrypt", "n": 32768, "r": 8, "p": 1, "salt": "…", "nonce": "…", "ct": "…"}` with base64
+            P('''Write one line of JSON: `{"v": 1, "kdf": "scrypt", "n": 131072, "r": 8, "p": 1, "salt": "…", "nonce": "…", "ct": "…"}` with base64
             values. Putting the parameters in the file means you can raise them later without breaking old vaults.'''),
             H3('2. Encrypt and decrypt'),
-            P('''Derive a 32-byte key with `hashlib.scrypt` (with `n=32768` also pass `maxmem=64 * 1024 * 1024`, because the default memory limit is too small), then seal the notes with `cryptography.hazmat.primitives.ciphers.aead.AESGCM` and a fresh
+            P('''Derive a 32-byte key with `hashlib.scrypt` (with `n=131072` also pass `maxmem=256 * 1024 * 1024`, because the default memory limit is too small), then seal the notes with `cryptography.hazmat.primitives.ciphers.aead.AESGCM` and a fresh
             `os.urandom(12)` nonce on every save. Pass the JSON header (without `ct`) as **associated data**, so changing the parameters is detected
             too. `vault.py edit` decrypts to a temporary file, opens `$EDITOR`, and re-encrypts on exit.'''),
             H3('3. Prove tampering is caught'),

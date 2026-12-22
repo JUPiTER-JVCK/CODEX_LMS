@@ -1,6 +1,6 @@
 from lib import *
 
-# Projects part, after "Scanning with Nmap". Chapter file 43p-2a-httpclient.gm.
+# Web development part, after the APIs chapter.
 # Source: iTERMiNAL Web Studio (https://github.com/JUPiTER-JVCK/iTERMiNAL, v7.3.3 at 108f351): checked against the
 # chapter and the labs. The rules the labs apply are in src/ws-9-httpclient-engine.js (window.__hc) and are checked by test/httpclientviz.py.
 # Widgets (src/ws-9-httpclient.js): hcpolicy, hcresolve, hcheaders, hcmap, hcwho.

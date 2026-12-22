@@ -365,7 +365,7 @@ blocks = [
         ['for comparison', 'X25519 / Ed25519', '', 'elliptic curves', '32 bytes', '32 bytes / 64 bytes'],
     ], 'Post-quantum standards and their sizes'),
     P('''Look at the last two columns. Post-quantum keys and signatures are tens of times larger than elliptic-curve ones, which is a direct cost in TLS handshakes, certificates and DNSSEC. For key exchange, the internet is moving to **hybrid** key exchange: X25519 combined with ML-KEM, so a session is safe unless *both* are broken. Chrome, Edge and Firefox already offer `X25519MLKEM768` in TLS, and Apple's TLS stack, which Safari uses, has offered it since macOS 26 and iOS 26. NIST's transition
-    plan deprecates RSA and elliptic-curve public-key algorithms after 2030 and disallows them after 2035, so any system you build with a long life should be **crypto-agile**: able to swap algorithms without a redesign. A backup key-encapsulation method (HQC) was also selected in 2025.'''),
+    plan ([IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), final since October 2026) deprecates RSA and elliptic-curve public-key algorithms after 2030 and disallows them after 2035, so any system you build with a long life should be **crypto-agile**: able to swap algorithms without a redesign. A backup key-encapsulation method (HQC) was also selected in 2025.'''),
 
     H2('Generating and inspecting keys on your Mac', 'tools'),
     P('''`openssl genpkey` makes keys of any type and `openssl pkey` prints them. Compare the sizes the chapter has been talking about. (The transcript uses OpenSSL 3 from Homebrew; macOS's own `openssl` is LibreSSL and has slightly different output.)'''),

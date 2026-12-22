@@ -269,7 +269,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
        '''),
 
     H2('Least privilege, at the account level', 'least-priv'),
-    P('''[Defending Your Mac and Servers](#defend/audit), in Projects, recommends a separate standard account for daily use and an admin account only for administration, and [the Modern Attack Surface, chapter 11](#hack-modern) generalises the same idea to cloud IAM as **least privilege**. The identity version of
+    P('''[Defending Your Mac and Servers](#defend/audit) recommends a separate standard account for daily use and an admin account only for administration, and [the Modern Attack Surface, chapter 11](#hack-modern) generalises the same idea to cloud IAM as **least privilege**. The identity version of
     the rule is the same sentence again: an account should hold the smallest set of standing privileges that lets its owner do their actual job, with anything beyond that requested and granted only when needed, not kept "just in case". A **service account** (one used by an application, not a person)
     deserves the same discipline doubled: it should never be usable for an interactive login at all, because a credential nobody is watching is a credential nobody notices leaking.'''),
     CHECK('hack-identity-checkpoint', 'User and identity checkpoint',

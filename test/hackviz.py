@@ -500,14 +500,14 @@ def modern(pg):
 # ---------------------------------------------------------------- chapter 12
 def blue(pg):
     l = lab(pg, 'hack-blue', 'hkcov')
-    expect(has(l, '6 of 14 tactics have a working detection'), 'hkcov: the course\'s detections cover six of fourteen tactics')
+    expect(has(l, '7 of 15 tactics have a working detection'), 'hkcov: the course\'s detections cover seven of fifteen tactics')
     tick(l, 'data-x', 'x')
-    expect(has(l, '7 of 14'), 'hkcov: the earlier chapters\' exercises add Reconnaissance')
+    expect(has(l, '8 of 15'), 'hkcov: the earlier chapters\' exercises add Reconnaissance')
     l.locator('[data-t="T1110"]').click(); tick(l, 'data-s', 'T1110', False)
     l.locator('[data-t="T1528"]').click(); tick(l, 'data-s', 'T1528', False)
-    expect(has(l, '6 of 14') and l.locator('.hk-tq.warn').count() >= 4, 'hkcov: without a log behind it a detection is amber, and Credential Access still has none working')
+    expect(has(l, '7 of 15') and l.locator('.hk-tq.warn').count() >= 4, 'hkcov: without a log behind it a detection is amber, and Credential Access still has none working')
     n = pg.evaluate("window.__hklab.modern.DET.map(d => d.t).reduce((a, b) => a.concat(b), []).filter((t, i, a) => a.indexOf(t) === i).length")
-    expect(n == 7, 'hkcov: the inventory touches seven distinct tactics (%d)' % n)
+    expect(n == 8, 'hkcov: the inventory touches eight distinct tactics (%d)' % n)
 
     l = lab(pg, 'hack-blue', 'hkrisk')
     first = txt(l.locator('.hk-rft tbody tr').first)

@@ -146,9 +146,9 @@ blocks = [
     P('''After all that, what is known about the security of AES? No attack on the full cipher is meaningfully better than trying every key: the best published one (a "biclique" attack) trims AES-128 from 2¹²⁸ to about 2¹²⁶·¹, which changes nothing in practice. What *has* broken real systems is everything around it: implementations that leaked through cache timing, bad modes, reused nonces
     and stolen keys. That is what the rest of this chapter is about.'''),
     TABLE(['AES variant', 'Key', 'Rounds', 'Strength', 'Typical use'], [
-        ['AES-128', '16 bytes', '10', '128 bits', 'TLS, Wi-Fi, disk encryption (FileVault uses 128-bit AES-XTS), almost everything'],
+        ['AES-128', '16 bytes', '10', '128 bits', 'TLS, Wi-Fi, almost everything'],
         ['AES-192', '24 bytes', '12', '192 bits', 'rare'],
-        ['AES-256', '32 bytes', '14', '256 bits', 'long-term secrets, government and "top secret" use, quantum margin'],
+        ['AES-256', '32 bytes', '14', '256 bits', 'FileVault on Apple silicon, long-term secrets, government and "top secret" use, quantum margin'],
     ], 'AES key sizes'),
 
     H2('Modes of operation: how to encrypt more than one block', 'modes'),
@@ -448,7 +448,7 @@ blocks = [
 
     H2('Encrypting data on your Mac', 'mac'),
     P('''You rarely call AES yourself; you choose a *level* (see the foundations chapter) and let a tool do it. On macOS:'''),
-    UL('**The whole disk: FileVault.** It uses AES-XTS with a 128-bit AES key on Apple silicon and Intel Macs with the T2 chip, with the keys protected by the Secure Enclave. `fdesetup status` tells you if it is on (it is the first thing to check on a laptop).',
+    UL('**The whole disk: FileVault.** It uses AES in XTS mode, done in hardware (with 256-bit AES keys on Apple silicon), and the Secure Enclave guards the keys. `fdesetup status` tells you if it is on (it is the first thing to check on a laptop).',
        '**A folder or container: an encrypted disk image.** `hdiutil create` makes a `.dmg` that is encrypted with AES-256 and that mounts like a disk when you give the passphrase.',
        '**A single file: `age`.** One command, authenticated encryption underneath, no options to get wrong.',
        '**What not to use:** `openssl enc` (no authentication, weak defaults), home-made scripts, "password-protect" in an app whose crypto you cannot inspect.'),

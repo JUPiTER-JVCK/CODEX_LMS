@@ -86,9 +86,9 @@ blocks = [
         see=['shasum', 'ssh'], tags=['signatures']),
     H2('The algorithms', 'algorithms'),
     TABLE(['Algorithm', 'Based on', 'Public key', 'Signature', 'Deterministic?', 'Notes'], [
-        ['**RSA PKCS#1 v1.5**', 'factoring', '256 B (2048-bit)', '256 B', 'yes', 'the legacy scheme in most certificates; fine if implemented carefully; ROBOT-style padding bugs have bitten it'],
+        ['**RSA PKCS#1 v1.5**', 'factoring', '256 B (2048-bit)', '256 B', 'yes', 'the legacy scheme in most certificates; fine if implemented carefully; careless padding checks have let attackers forge signatures (Bleichenbacher, 2006)'],
         ['**RSA-PSS**', 'factoring', '256 B (2048-bit)', '256 B', 'no (random salt)', 'the modern RSA scheme, with a security proof; used in TLS 1.3'],
-        ['**DSA**', 'discrete log', '256 B', '40–64 B', 'no', 'legacy, being removed from OpenSSH and TLS; needs a good nonce'],
+        ['**DSA**', 'discrete log', '256 B', '40–64 B', 'no', 'legacy: gone from TLS 1.3 and, since version 10, from OpenSSH; needs a good nonce'],
         ['**ECDSA** (P-256)', 'elliptic curves', '64 B', '64 B', 'no, unless RFC 6979', 'the web default for certificates; **a repeated or biased nonce leaks the private key**'],
         ['**EdDSA** (Ed25519)', 'elliptic curves', '32 B', '64 B', '**yes**', 'fast, small, no nonce to get wrong; SSH, Git, Signal, many APIs'],
         ['**ML-DSA** (FIPS 204)', 'lattices', '1,952 B (65)', '3,309 B', 'optional', 'post-quantum; the successor for general signing'],

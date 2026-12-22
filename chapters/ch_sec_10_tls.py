@@ -16,7 +16,7 @@ blocks = [
         ['TLS 1.0', '1999', '**deprecated** (RFC 8996, 2021)', 'BEAST (2011); browsers removed it'],
         ['TLS 1.1', '2006', '**deprecated** (RFC 8996)', 'adds explicit IVs; no AEAD, little use'],
         ['**TLS 1.2**', '2008', 'still widely used; fine when configured well', 'AEAD and ECDHE are possible but not mandatory; long list of weak legacy suites'],
-        ['**TLS 1.3**', '2018 (RFC 8446)', '**the current version**', 'one round trip; only AEAD ciphers; forward secrecy mandatory; most of the handshake encrypted; the old mistakes removed'],
+        ['**TLS 1.3**', '2018', '**the current version** (RFC 9846, 2026, which replaced RFC 8446)', 'one round trip; only AEAD ciphers; forward secrecy mandatory; most of the handshake encrypted; the old mistakes removed'],
     ], 'TLS versions'),
     P('''The pattern across the table is that every deprecation comes from a *cryptographic flaw in an option that was left in for compatibility*. TLS 1.3 is mostly a deletion exercise: it **removed** RSA key transport, static Diffie-Hellman, CBC and RC4 and 3DES, SHA-1, compression, renegotiation and custom DH groups, leaving few ways to choose badly.'''),
 
@@ -118,7 +118,7 @@ blocks = [
 
     H2('Identity, names and policy', 'identity'),
     UL('**Certificate validation** is the PKI chapter in action: the client builds the chain, checks signatures, dates, name and revocation, then confirms the server holds the key through `CertificateVerify`. A client that skips any step (`curl -k`, `verify=False`, a disabled hostname check in an app) has thrown away authentication, and with it the whole point of TLS.',
-       '**SNI** (Server Name Indication) is the host name the client asks for, sent in the ClientHello so one IP address can serve many sites. It is sent in clear, so a network observer sees *which site* you visit even though the contents are encrypted. **ECH** (Encrypted Client Hello) encrypts it, and is being deployed by browsers and large CDNs.',
+       '**SNI** (Server Name Indication) is the host name the client asks for, sent in the ClientHello so one IP address can serve many sites. It is sent in clear, so a network observer sees *which site* you visit even though the contents are encrypted. **ECH** (Encrypted Client Hello, RFC 9849 since 2026) encrypts it; the large browsers and some CDNs support it.',
        '**ALPN** negotiates the application protocol inside TLS (`h2`, `http/1.1`, `h3`), so HTTP/2 needs no extra round trip.',
        '**Mutual TLS** adds a client certificate; services in a zero-trust network use it to authenticate every caller.',
        '**HSTS** (`Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`) tells the browser to use only HTTPS for the site, which stops a downgrade to plain HTTP on the first request after the first visit (the preload list covers the very first visit).',
@@ -146,39 +146,49 @@ blocks = [
     CONNECTION ESTABLISHED
     Protocol version: TLSv1.3
     Ciphersuite: TLS_AES_256_GCM_SHA384
-    Peer certificate: CN = lab.localhost
+    Peer certificate: CN=lab.localhost
     Hash used: SHA256
-    Signature type: ECDSA
+    Signature type: ecdsa_secp256r1_sha256
     Verification: OK
-    Server Temp Key: X25519, 253 bits
+    Negotiated TLS1.3 group: X25519MLKEM768
     $ echo | ossl s_client -connect localhost:8443 -servername localhost -CAfile ca.crt -tls1_2 -brief
     CONNECTION ESTABLISHED
     Protocol version: TLSv1.2
     Ciphersuite: ECDHE-ECDSA-AES256-GCM-SHA384
-    Peer certificate: CN = lab.localhost
+    Peer certificate: CN=lab.localhost
+    Hash used: SHA256
+    Signature type: ecdsa_secp256r1_sha256
     Verification: OK
-    Server Temp Key: X25519, 253 bits
+    Supported Elliptic Curve Point Formats: uncompressed:ansiX962_compressed_prime:ansiX962_compressed_char2
+    Peer Temp Key: X25519, 253 bits
     $ echo | ossl s_client -connect localhost:8443 -servername localhost -CAfile ca.crt -tls1_2 -cipher AES128-SHA -brief
-    ...:error:0A000410:SSL routines::sslv3 alert handshake failure
+    ...:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:...:SSL alert number 40
     '''),
-    P('''Three things to notice. TLS 1.3 shows an AEAD suite and an *ephemeral* `Server Temp Key`: forward secrecy. TLS 1.2 chose `ECDHE-ECDSA-AES256-GCM-SHA384`, a good suite, because the server offers nothing worse. The last command asked for `AES128-SHA`, a static-RSA suite, and the server refused: the right behaviour. Now test a public server and a whole range of suites with Nmap (see the Nmap chapter), and compare the grade to the table above:'''),
+    P('''Three things to notice. TLS 1.3 shows an AEAD suite and a key exchange made for this connection alone, here the post-quantum hybrid `X25519MLKEM768`: forward secrecy. TLS 1.2 chose `ECDHE-ECDSA-AES256-GCM-SHA384`, a good suite, with an *ephemeral* `Peer Temp Key`. The last command asked for `AES128-SHA`, a static-RSA suite, and the server refused: the right behaviour. Now let Nmap try the whole range of suites (see the Nmap chapter), and compare the list to the table above:'''),
     TERM('''
-    $ nmap --script ssl-enum-ciphers -p 443 example.com
-    PORT    STATE SERVICE
-    443/tcp open  https
+    $ nmap --script ssl-enum-ciphers -p 8443 localhost
+    PORT     STATE SERVICE
+    8443/tcp open  https-alt
     | ssl-enum-ciphers:
     |   TLSv1.2:
     |     ciphers:
-    |       TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 (secp256r1) - A
-    |       TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (secp256r1) - A
-    |       TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 (secp256r1) - A
+    |       TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 (ecdh_x25519) - A
+    |       TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 (ecdh_x25519) - A
+    |       TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 (ecdh_x25519) - A
+    |       TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384 (ecdh_x25519) - A
+    |       TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256 (ecdh_x25519) - A
+    |     compressors:
+    |       NULL
+    |     cipher preference: server
     |   TLSv1.3:
     |     ciphers:
-    |       TLS_AKE_WITH_AES_128_GCM_SHA256 (ecdh_x25519) - A
-    |       TLS_AKE_WITH_AES_256_GCM_SHA384 (ecdh_x25519) - A
-    |       TLS_AKE_WITH_CHACHA20_POLY1305_SHA256 (ecdh_x25519) - A
+    |       TLS_AKE_WITH_AES_256_GCM_SHA384 (X25519MLKEM768) - A
+    |       TLS_AKE_WITH_CHACHA20_POLY1305_SHA256 (X25519MLKEM768) - A
+    |       TLS_AKE_WITH_AES_128_GCM_SHA256 (X25519MLKEM768) - A
+    |     cipher preference: server
     |_  least strength: A
     '''),
+    P('Nmap gives every line an A, and still two of them belong in the “avoid” column: the suites with `CBC`. The grade rates the key exchange and the cipher, not the mode. Python offers them for old clients. One line in `tls_server.py`, `ctx.set_ciphers("ECDHE+AESGCM:ECDHE+CHACHA20")`, removes them; run the scan again to see it. Point the same command only at servers that you run yourself or may test.'),
     P('''In Wireshark, the packet-analysis chapter shows the same handshake on the wire: filter `tls.handshake.type == 1` for ClientHellos and read the offered suites and the SNI, and `tls.handshake.type == 2` for the suite the server chose. With a key log (`SSLKEYLOGFILE`) it can decrypt your own browser's session.'''),
     FILE('nginx TLS settings (a "Mozilla intermediate" style baseline)', '''
     ssl_protocols TLSv1.2 TLSv1.3;

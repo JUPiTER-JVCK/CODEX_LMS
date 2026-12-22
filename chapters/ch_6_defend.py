@@ -320,7 +320,7 @@ blocks = [
        '''),
 
     H2('When something goes wrong: incident response', 'ir'),
-    P('''Sooner or later a check will turn red. Panic destroys evidence; a routine does not. The standard phases (from NIST SP 800-61)
+    P('''Sooner or later a check will turn red. Panic destroys evidence; a routine does not. The classic phases (from the second revision of NIST SP 800-61; the third, of 2025, files the same work under the functions of NIST's Cybersecurity Framework)
     scale from a home lab to a company:'''),
     ASCII('''
       ⟪w:PREPARE⟫ ──▶ ⟪y:DETECT & ANALYSE⟫ ──▶ ⟪r:CONTAIN⟫ ──▶ ⟪r:ERADICATE⟫ ──▶ ⟪g:RECOVER⟫ ──▶ ⟪b:LEARN⟫

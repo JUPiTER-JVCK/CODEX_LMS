@@ -5,7 +5,7 @@ from lib import *
 
 blocks = [
     P('''Cryptography protects data; **network security** decides who may reach it in the first place and what can be seen on the way. This chapter is the map for the three network-security chapters. It starts with the threats a network faces and the idea of **defence in depth**, shows which protection lives at which layer (where TLS, IPsec, Wi-Fi encryption and firewalls each sit), and then
-    covers the controls you will actually configure: **firewalls** (with a lab and a rule evaluator you write), **segmentation** and DMZs, **IDS and IPS**, **wireless** security, and **zero trust**. It ends with a table that maps each attack in the Ethical Hacking course to the control that stops it. The two chapters that follow go deep on the two big protocols (TLS and IPsec), and the Projects part has the two tools that show you what these controls look like on the wire: [Wireshark](#wireshark) and [Nmap](#nmap).'''),
+    covers the controls you will actually configure: **firewalls** (with a lab and a rule evaluator you write), **segmentation** and DMZs, **IDS and IPS**, **wireless** security, and **zero trust**. It ends with a table that maps each attack in the Ethical Hacking course to the control that stops it. The two chapters that follow go deep on the two big protocols (TLS and IPsec), and two tools from the Networking part show you what these controls look like on the wire: [Wireshark](#wireshark) and [Nmap](#nmap).'''),
 
     H2('Threats and the layers that stop them', 'model'),
     P('''Every network attack is an attack on one of the goals from the foundations chapter, carried out at some layer. Name the goal and the layer and the right control is usually obvious:'''),
@@ -308,7 +308,7 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now map a threat to the layer where it happens and the control that stops it; compare packet filters, stateful firewalls, NGFWs and WAFs and order firewall rules with default deny; design a segmented network with a DMZ; explain what IDS and IPS can and cannot see; and compare Wi-Fi security standards, 802.1X and zero trust."),
-    P("Next: [TLS](#tls) is the control an IDS runs into at the edge of what it can see: encryption between a client and a server. It follows the TLS 1.3 handshake message by message and shows how to inspect and configure TLS from your Mac. [IPsec in Depth](#ipsec) does a similar job one layer lower, and the [Wireshark](#wireshark) and [Nmap](#nmap) chapters in Projects show what these controls look like on the wire."),
+    P("Next: [TLS](#tls) is the control an IDS runs into at the edge of what it can see: encryption between a client and a server. It follows the TLS 1.3 handshake message by message and shows how to inspect and configure TLS from your Mac. [IPsec in Depth](#ipsec) does a similar job one layer lower, and [Wireshark](#wireshark) and [Nmap](#nmap), from the Networking part, show what these controls look like on the wire."),
 ]
 
 terms = [

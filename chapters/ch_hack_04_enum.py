@@ -14,7 +14,7 @@ BANNERS = [
 
 blocks = [
     P('''Passive reconnaissance told you what exists. **Active reconnaissance** connects to it, and **enumeration** is the patient part that follows: for each service that answers, extract everything it will volunteer (its version, its users, its shares, its paths, its configuration)
-    until you understand what it is and how it could go wrong. The [Ports and Scanning](#ports) chapter found the open ports (the [Nmap](#nmap) chapter in Projects goes much deeper); this chapter is about what to do next with each one. It is where most real tests are won, and almost never with anything clever.'''),
+    until you understand what it is and how it could go wrong. The [Ports and Scanning](#ports) chapter found the open ports (and [Nmap](#nmap) goes much deeper); this chapter is about what to do next with each one. It is where most real tests are won, and almost never with anything clever.'''),
     WIDGET('hkhero', ch='enum'),
     CALLOUT('danger', 'This part touches the target',
             'Everything from here on sends packets to someone\'s machine. Do it only inside your written scope, in your agreed window, at a rate the target can bear. Run the commands in this chapter against your own lab (the `127.0.0.1` Juice Shop, your VMs, devices you own), not against a neighbour\'s printer or your employer\'s server.'),

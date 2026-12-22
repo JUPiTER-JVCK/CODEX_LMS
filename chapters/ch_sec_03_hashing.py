@@ -136,7 +136,7 @@ blocks = [
     WIDGET('crackcalc'),
     TABLE(['Function', 'Tunable cost', 'Recommendation'], [
         ['Argon2id', 'time, memory, parallelism', 'the first choice for new systems (winner of the Password Hashing Competition, RFC 9106)'],
-        ['scrypt', 'CPU and memory', 'good; built into Python\'s `hashlib` on macOS and Linux'],
+        ['scrypt', 'CPU and memory', 'good; built into Python\'s `hashlib` wherever Python was built with OpenSSL'],
         ['bcrypt', 'cost factor', 'fine and very widely supported; truncates passwords at 72 bytes'],
         ['PBKDF2-HMAC-SHA256', 'iteration count', 'acceptable when you need FIPS compliance; OWASP suggests 600,000 iterations'],
     ], 'Password hashing'),
@@ -159,20 +159,23 @@ blocks = [
     ''', browser=True),
     P('''Change `1000` to `600000` in all three calls and run again: the pause you notice is the work every single guess now costs an
     attacker.'''),
-    P('''On your Mac, Python's `hashlib.scrypt` and `hashlib.pbkdf2_hmac` are available because the system Python and Homebrew Python are
-    built with OpenSSL. (The in-page Python is not, which is why the box above uses the browser.) For a real application use a library such
-    as `argon2-cffi`, which picks safe parameters and stores them inside the hash string:'''),
+    P('''On your Mac, the Python from Homebrew or python.org has `hashlib.scrypt`, because it is built with OpenSSL. (Apple's own `/usr/bin/python3` is built with
+    LibreSSL and has no `scrypt`, and neither has the in-page Python, which is why the box above uses the browser.) This is the whole job with nothing but the standard library. For a real application prefer a
+    library such as `argon2-cffi`, which picks safe parameters and stores them inside the hash string:'''),
     FILE('passwords.py', '''
     import hashlib, hmac, os
 
+    N, R, P = 2**17, 8, 1       # 128 MB of memory and a good part of a second for every guess
+    ROOM = 2**28                # hashlib refuses to use more than 32 MB unless you allow it
+
     def hash_password(password: str) -> str:
         salt = os.urandom(16)
-        digest = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)
-        return f"scrypt$16384$8$1${salt.hex()}${digest.hex()}"
+        digest = hashlib.scrypt(password.encode(), salt=salt, n=N, r=R, p=P, maxmem=ROOM)
+        return f"scrypt${N}${R}${P}${salt.hex()}${digest.hex()}"
 
     def check_password(password: str, stored: str) -> bool:
-        _, n, r, p, salt, digest = stored.split("$")
-        candidate = hashlib.scrypt(password.encode(), salt=bytes.fromhex(salt), n=int(n), r=int(r), p=int(p))
+        _, n, r, p, salt, digest = stored.split("$")       # the stored parameters, not today's: old hashes stay valid
+        candidate = hashlib.scrypt(password.encode(), salt=bytes.fromhex(salt), n=int(n), r=int(r), p=int(p), maxmem=ROOM)
         return hmac.compare_digest(candidate.hex(), digest)
 
     stored = hash_password("correct horse battery staple")

@@ -62,8 +62,8 @@ blocks = [
        assert gaps(DETECTIONS) == ["T1548 Abuse Elevation Control Mechanism", "T1557 Adversary-in-the-Middle", "T1611 Escape to Host"], gaps(DETECTIONS)
        assert out.strip().split("\\n") == ["GAP: T1548 Abuse Elevation Control Mechanism", "GAP: T1557 Adversary-in-the-Middle", "GAP: T1611 Escape to Host"], repr(out)
        '''),
-    P('''When something does go wrong for real, [Defending Your Mac and Servers](#defend/ir), which follows in Projects, gives the routine: prepare, detect and analyse, contain, eradicate, recover, learn. This course has added the *analyse* half of that phase, chapter by chapter; it has nothing to add to the rest,
-    so read that section when you reach it rather than have it repeated here.'''),
+    P('''When something does go wrong for real, [Defending Your Mac and Servers](#defend/ir) gives the routine: prepare, detect and analyse, contain, eradicate, recover, learn. This course has added the *analyse* half of that phase, chapter by chapter; it has nothing to add to the rest,
+    so go back to that section rather than have it repeated here.'''),
 
     H2('How bad is this, really? A severity rubric', 'severity'),
     P('''A list of findings with no ranking is not useful: a reader needs to know what to fix **first**. Full CVSS scoring (the industry-standard Common Vulnerability Scoring System) weighs eight or more factors and is worth learning for formal work, but a defensible rubric for most reports needs

@@ -61,7 +61,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Python | `#structures` | `apex` |
 | Python | `#algorithms` | `apex` |
 | Data, SQL & Machine Learning | `#csv` | `csvtrace`, `csvparse`, `codestep` |
-| Data, SQL & Machine Learning | `#sql` | `sqljoin`, `sqlframe`, `sqlbench`, `codestep` |
+| Data, SQL & Machine Learning | `#sql` | `sqlplay`, `sqljoin`, `sqlframe`, `sqlbench`, `codestep` |
 | Data, SQL & Machine Learning | `#sql-analytics` | `sqlplay` |
 | Data, SQL & Machine Learning | `#db-engine` | `apex`, `sqlplay` |
 | Data, SQL & Machine Learning | `#db-tx` | `sqlplay`, `apex` |

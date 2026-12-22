@@ -1,6 +1,6 @@
 from lib import *
 
-# Projects part, after the Wireshark chapter.
+# Networking part, after the Wireshark chapter.
 # Widgets (src/ws-9-nmap.js): nmexplain, nmdisc, nmscan, nmmatrix, nmnse.
 
 XML_SAMPLE = '''<nmaprun scanner="nmap" version="7.95">
