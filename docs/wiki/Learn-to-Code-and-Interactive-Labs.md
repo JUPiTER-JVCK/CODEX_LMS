@@ -6,60 +6,62 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 
 | Part | Chapter route | Widgets |
 | --- | --- | --- |
-| Start here | `#welcome` | `myvalues` |
-| Start here | `#setup` | `labkit`, `myvalues`, `sim` |
-| Foundations | `#computers` | `baseconv`, `bitswitches`, `ascii`, `utf8`, `bitmask`, `apex`, `latencyladder`, `gates`, `pathlookup` |
-| Foundations | `#machine` | `apex` |
-| Foundations | `#formats` | `ppmlab`, `charsets`, `magicid`, `fmtanat`, `poster`, `jpegdct`, `jpegscans`, `exifmap`, `polyglot` |
-| Foundations | `#codes` | `apex`, `poster` |
-| Foundations | `#networks` | `layers`, `apex`, `hdrgrid`, `handshake`, `dns`, `http`, `sim` |
-| Foundations | `#addressing` | `baseconv`, `subnet`, `cidrquiz`, `apex` |
-| Foundations | `#thinking` | `algoracer`, `trouble`, `apex` |
-| Foundations | `#github` | `ghdiff`, `ghflow`, `apex`, `ghactions`, `codestep` |
-| The shell (zsh) | `#zsh-basics` | `sim` |
-| The shell (zsh) | `#files` | `chmod`, `sim` |
-| The shell (zsh) | `#pipes` | `pipelab`, `sim` |
-| The shell (zsh) | `#text` | `regex`, `apex`, `pipelab`, `sim` |
-| The shell (zsh) | `#scripting` | `cron`, `sim` |
-| The shell (zsh) | `#system` | `procsim`, `fmtanat`, `poster` |
-| Learn to Code | `#code-hello` | `codetry`, `codestep`, `bitgrid` |
-| Learn to Code | `#code-vars` | `codestep`, `codetry`, `bitgrid` |
-| Learn to Code | `#code-decide` | `codestep`, `codetry`, `bitgrid` |
-| Learn to Code | `#code-loops` | `codestep`, `codetry`, `bitgrid` |
-| Learn to Code | `#code-funcs` | `codestep`, `codetry`, `bitgrid` |
-| Learn to Code | `#code-lists` | `codestep`, `codetry`, `bitgrid` |
-| Learn to Code | `#code-dicts` | `codestep`, `codetry`, `bitgrid` |
-| Learn to Code | `#code-debug` | `codestep`, `codetry`, `bitgrid` |
-| Learn to Code | `#code-objects` | `codestep`, `codetry`, `bitgrid` |
-| Learn to Code | `#code-capstone` | `bitgrid`, `codetry` |
-| Networking | `#net-local` | `myvalues`, `sim` |
-| Networking | `#net-reach` | `apex`, `ttltrace`, `sim` |
-| Networking | `#dns` | `dns`, `apex`, `sim` |
-| Networking | `#http` | `http`, `apex`, `sim` |
-| Networking | `#ports` | `handshake`, `apex`, `ports`, `sim` |
-| Networking | `#tcp` | `apex` |
-| Networking | `#webproto` | `apex`, `poster` |
-| Networking | `#capture` | `layers`, `handshake`, `dissect`, `hdrgrid`, `sim` |
-| Networking | `#wireshark` | `pktlab`, `fmtanat` |
-| Networking | `#nmap` | `nmexplain`, `nmdisc`, `nmscan`, `nmnse`, `nmmatrix`, `sim` |
-| Networking | `#ssh` | `sshconfig` |
-| Networking | `#vpn` | `vpnpath`, `vpnmtu`, `wgroute`, `apex`, `vpnshake`, `vpncmp`, `sim` |
-| Networking | `#routing` | `apex` |
-| Networking | `#troubleshoot` | `trouble`, `sim` |
-| Networking | `#wifi` | `wcap`, `apex` |
-| Networking | `#ble` | `wcap` |
-| Networking | `#lowpower` | `wcap` |
-| Networking | `#lora` | `wcap` |
-| Python | `#py-start` | `playground` |
-| Python | `#py-basics` | `playground`, `baseconv`, `bitmask` |
-| Python | `#py-flow` | `playground` |
-| Python | `#py-data` | `playground` |
-| Python | `#py-files` | `playground`, `regex` |
-| Python | `#py-errors` | `playground` |
-| Python | `#py-modules` | `pathlookup` |
-| Python | `#py-oop` | `playground` |
-| Python | `#structures` | `apex` |
-| Python | `#algorithms` | `apex` |
+| Start here | `#welcome` | `art`, `myvalues` |
+| Start here | `#setup` | `art`, `labkit`, `myvalues`, `sim` |
+| Foundations | `#computers` | `art`, `baseconv`, `bitswitches`, `ascii`, `utf8`, `bitmask`, `apex`, `latencyladder`, `gates`, `pathlookup` |
+| Foundations | `#machine` | `art`, `apex` |
+| Foundations | `#formats` | `art`, `ppmlab`, `charsets`, `magicid`, `fmtanat`, `poster`, `jpegdct`, `jpegscans`, `exifmap`, `polyglot` |
+| Foundations | `#codes` | `art`, `apex`, `poster` |
+| Foundations | `#networks` | `art`, `layers`, `apex`, `hdrgrid`, `handshake`, `dns`, `http`, `sim` |
+| Foundations | `#addressing` | `art`, `baseconv`, `subnet`, `cidrquiz`, `apex` |
+| Foundations | `#thinking` | `art`, `algoracer`, `trouble`, `apex` |
+| Foundations | `#github` | `art`, `ghdiff`, `ghflow`, `apex`, `ghactions`, `codestep` |
+| The shell (zsh) | `#zsh-basics` | `art`, `sim` |
+| The shell (zsh) | `#files` | `art`, `chmod`, `sim` |
+| The shell (zsh) | `#pipes` | `art`, `pipelab`, `sim` |
+| The shell (zsh) | `#text` | `art`, `regex`, `apex`, `pipelab`, `sim` |
+| The shell (zsh) | `#scripting` | `art`, `cron`, `sim` |
+| The shell (zsh) | `#system` | `art`, `procsim`, `fmtanat`, `poster` |
+| Learn to Code | `#code-hello` | `art`, `codetry`, `codestep`, `bitgrid` |
+| Learn to Code | `#code-vars` | `art`, `codestep`, `codetry`, `bitgrid` |
+| Learn to Code | `#code-decide` | `art`, `codestep`, `codetry`, `bitgrid` |
+| Learn to Code | `#code-loops` | `art`, `codestep`, `codetry`, `bitgrid` |
+| Learn to Code | `#code-funcs` | `art`, `codestep`, `codetry`, `bitgrid` |
+| Learn to Code | `#code-lists` | `art`, `codestep`, `codetry`, `bitgrid` |
+| Learn to Code | `#code-dicts` | `art`, `codestep`, `codetry`, `bitgrid` |
+| Learn to Code | `#code-debug` | `art`, `codestep`, `codetry`, `bitgrid` |
+| Learn to Code | `#code-objects` | `art`, `codestep`, `codetry`, `bitgrid` |
+| Learn to Code | `#code-capstone` | `art`, `bitgrid`, `codetry` |
+| Networking | `#net-local` | `art`, `myvalues`, `sim` |
+| Networking | `#net-reach` | `art`, `apex`, `ttltrace`, `sim` |
+| Networking | `#dns` | `art`, `dns`, `apex`, `sim` |
+| Networking | `#http` | `art`, `http`, `apex`, `sim` |
+| Networking | `#ports` | `art`, `handshake`, `apex`, `ports`, `sim` |
+| Networking | `#tcp` | `art`, `apex` |
+| Networking | `#webproto` | `art`, `apex`, `poster` |
+| Networking | `#capture` | `art`, `layers`, `handshake`, `dissect`, `hdrgrid`, `sim` |
+| Networking | `#wireshark` | `art`, `pktlab`, `fmtanat` |
+| Networking | `#nmap` | `art`, `nmexplain`, `nmdisc`, `nmscan`, `nmnse`, `nmmatrix`, `sim` |
+| Networking | `#ssh` | `art`, `sshconfig` |
+| Networking | `#vpn` | `art`, `vpnpath`, `vpnmtu`, `wgroute`, `apex`, `vpnshake`, `vpncmp`, `sim` |
+| Networking | `#routing` | `art`, `apex` |
+| Networking | `#troubleshoot` | `art`, `trouble`, `sim` |
+| Networking | `#wifi` | `art`, `wcap`, `apex` |
+| Networking | `#ble` | `art`, `wcap` |
+| Networking | `#lowpower` | `art`, `wcap` |
+| Networking | `#lora` | `art`, `wcap` |
+| Networking | `#wltest` | `art` |
+| Python | `#py-start` | `art`, `playground` |
+| Python | `#py-basics` | `art`, `playground`, `baseconv`, `bitmask` |
+| Python | `#py-flow` | `art`, `playground` |
+| Python | `#py-data` | `art`, `playground` |
+| Python | `#py-files` | `art`, `playground`, `regex` |
+| Python | `#py-errors` | `art`, `playground` |
+| Python | `#py-modules` | `art`, `pathlookup` |
+| Python | `#py-oop` | `art`, `playground` |
+| Python | `#structures` | `art`, `apex` |
+| Python | `#algorithms` | `art`, `apex` |
+| Python | `#py-net` | `art` |
 | Data, SQL & Machine Learning | `#csv` | `art`, `csvtrace`, `csvparse`, `codestep` |
 | Data, SQL & Machine Learning | `#sql` | `art`, `sqlplay`, `sqljoin`, `sqlframe`, `sqlbench`, `codestep` |
 | Data, SQL & Machine Learning | `#sql-analytics` | `art`, `sqlplay` |
@@ -75,27 +77,27 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Data, SQL & Machine Learning | `#ml-unsup` | `art`, `apex` |
 | Data, SQL & Machine Learning | `#ml-neural` | `art`, `nnplay`, `apex`, `digits` |
 | Data, SQL & Machine Learning | `#opencv` | `art`, `cvkernel`, `cvmask`, `codetry` |
-| Web development | `#web-intro` | `pageload` |
-| Web development | `#html` | `domtree` |
-| Web development | `#css` | `specificity`, `boxmodel`, `flexbox` |
-| Web development | `#js-basics` | `jswat` |
-| Web development | `#js-deeper` | `eventloop`, `apex`, `regex` |
-| Web development | `#devtools` | `netwaterfall` |
-| Web development | `#dom` | `propagation`, `apex` |
-| Web development | `#cookies` | `ckdance`, `ckbuilder`, `apex`, `cksort`, `ckshop`, `ckattack`, `ckprofile`, `cktrack`, `ckpersist`, `ckfinger` |
-| Web development | `#xml` | `poster`, `xpath` |
-| Web development | `#node` | `semver` |
-| Web development | `#apis` | `apiconsole`, `jwt`, `apex`, `ratelimit` |
-| Web development | `#httpclient` | `hcpolicy`, `hcresolve`, `hcheaders`, `hcmap`, `hcwho` |
-| Web development | `#typescript` | `tsnarrow`, `tsboundary` |
-| Web development | `#react` | `jsxcompile`, `reactqueue`, `reacttree` |
-| Servers & Cloud | `#servers` | `reqjourney`, `proxyroute`, `apex` |
-| Servers & Cloud | `#os-internals` | `apex` |
-| Servers & Cloud | `#cloud` | `vpclab`, `iamsim` |
-| Servers & Cloud | `#containers` | `apex` |
-| Servers & Cloud | `#terraform` | `tfkeys`, `tfdag`, `tfplan`, `codestep`, `codetry` |
-| Servers & Cloud | `#distributed` | `apex` |
-| Servers & Cloud | `#reliability` | `apex` |
+| Web development | `#web-intro` | `art`, `pageload` |
+| Web development | `#html` | `art`, `domtree` |
+| Web development | `#css` | `art`, `specificity`, `boxmodel`, `flexbox` |
+| Web development | `#js-basics` | `art`, `jswat` |
+| Web development | `#js-deeper` | `art`, `eventloop`, `apex`, `regex` |
+| Web development | `#devtools` | `art`, `netwaterfall` |
+| Web development | `#dom` | `art`, `propagation`, `apex` |
+| Web development | `#cookies` | `art`, `ckdance`, `ckbuilder`, `apex`, `cksort`, `ckshop`, `ckattack`, `ckprofile`, `cktrack`, `ckpersist`, `ckfinger` |
+| Web development | `#xml` | `art`, `poster`, `xpath` |
+| Web development | `#node` | `art`, `semver` |
+| Web development | `#apis` | `art`, `apiconsole`, `jwt`, `apex`, `ratelimit` |
+| Web development | `#httpclient` | `art`, `hcpolicy`, `hcresolve`, `hcheaders`, `hcmap`, `hcwho` |
+| Web development | `#typescript` | `art`, `tsnarrow`, `tsboundary` |
+| Web development | `#react` | `art`, `jsxcompile`, `reactqueue`, `reacttree` |
+| Servers & Cloud | `#servers` | `art`, `reqjourney`, `proxyroute`, `apex` |
+| Servers & Cloud | `#os-internals` | `art`, `apex` |
+| Servers & Cloud | `#cloud` | `art`, `vpclab`, `iamsim` |
+| Servers & Cloud | `#containers` | `art`, `apex` |
+| Servers & Cloud | `#terraform` | `art`, `tfkeys`, `tfdag`, `tfplan`, `codestep`, `codetry` |
+| Servers & Cloud | `#distributed` | `art`, `apex` |
+| Servers & Cloud | `#reliability` | `art`, `apex` |
 | AI Engineering & Agents | `#ai-foundations` | `art`, `aipredict`, `aitokens`, `codestep`, `aiattention`, `aisample`, `aigguf` |
 | AI Engineering & Agents | `#ai-transformer` | `art`, `tinygpt`, `apex`, `gptloss` |
 | AI Engineering & Agents | `#ai-inference` | `art`, `llmfit`, `apex` |
@@ -132,16 +134,16 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Security | `#sec-privacy` | `art`, `apex` |
 | Security | `#sec-detect` | `art`, `apex`, `detectlab` |
 | Security | `#defend` | `art`, `triage` |
-| RF & Wireless Instruments | `#rf-physics` | `rflink` |
-| RF & Wireless Instruments | `#rfdev-alfa` | `rfadapter` |
-| RF & Wireless Instruments | `#rfdev-stack` | `rfstack` |
-| RF & Wireless Instruments | `#rfdev-wifimon` | `wcap` |
-| RF & Wireless Instruments | `#sdr-basics` | `rfiq`, `apex`, `rffold` |
-| RF & Wireless Instruments | `#sdr-signals` | `rflinecode`, `apex` |
-| RF & Wireless Instruments | `#sdr-decode` | `rfadsb`, `rfsweep` |
-| RF & Wireless Instruments | `#rfdev-nrf` | `rfpins`, `poster`, `wcap`, `rfchannel` |
-| RF & Wireless Instruments | `#rfdev-layers` | `rflayers` |
-| RF & Wireless Instruments | `#rf-capstone` | `rfreport` |
+| RF & Wireless Instruments | `#rf-physics` | `art`, `rflink` |
+| RF & Wireless Instruments | `#rfdev-alfa` | `art`, `rfadapter` |
+| RF & Wireless Instruments | `#rfdev-stack` | `art`, `rfstack` |
+| RF & Wireless Instruments | `#rfdev-wifimon` | `art`, `wcap` |
+| RF & Wireless Instruments | `#sdr-basics` | `art`, `rfiq`, `apex`, `rffold` |
+| RF & Wireless Instruments | `#sdr-signals` | `art`, `rflinecode`, `apex` |
+| RF & Wireless Instruments | `#sdr-decode` | `art`, `rfadsb`, `rfsweep` |
+| RF & Wireless Instruments | `#rfdev-nrf` | `art`, `rfpins`, `poster`, `wcap`, `rfchannel` |
+| RF & Wireless Instruments | `#rfdev-layers` | `art`, `rflayers` |
+| RF & Wireless Instruments | `#rf-capstone` | `art`, `rfreport` |
 | Ethical Hacking | `#hack-rules` | `hkhero`, `hkscope`, `hkchain`, `hkmap`, `apex`, `hklab` |
 | Ethical Hacking | `#hack-osint` | `hkhero`, `hkosint`, `hkct`, `hkentropy`, `hkexif`, `exifmap` |
 | Ethical Hacking | `#hack-dns` | `hkhero`, `sim`, `hkzone`, `apex`, `hkdnslog`, `hkpoison`, `hkmail` |
@@ -163,7 +165,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Projects | `#pr-kv` | `art`, `itpkit` |
 | Projects | `#pr-digits` | `digits`, `itpkit` |
 | Projects | `#pr-agent` | `art`, `itpkit` |
-| Projects | `#pr-watch` | `shot`, `itpkit` |
+| Projects | `#pr-watch` | `art`, `shot`, `itpkit` |
 | Projects | `#pr-ca` | `art`, `itpkit`, `seqview` |
 | Projects | `#pr-siem` | `art`, `itpkit`, `sqlplay` |
 | Projects | `#pr-poster` | `fileposter`, `itpkit` |
@@ -185,7 +187,9 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Projects | `#itp-slow` | `art`, `itpkit`, `itpslow` |
 | Projects | `#capstone` | `art` |
 | Projects | `#web-capstone` | `art` |
-| Reference | `#cheats` | `sqlplay` |
-| Reference | `#cisco` | `iosinfo`, `iosmodes` |
+| Projects | `#next` | `art` |
+| Reference | `#cheats` | `art`, `sqlplay` |
+| Reference | `#cisco` | `art`, `iosinfo`, `iosmodes` |
 | Reference | `#wireshark-ref` | `wsart` |
 | Reference | `#posters` | `poster` |
+| Reference | `#fixes` | `art` |

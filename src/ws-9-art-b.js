@@ -69,7 +69,7 @@
     N.forEach(function (q, i) { var p = pt(q[1]); o += box(p[0] - 40, p[1] - 16, 80, 32, i ? 'mu' : 'a', 16) + text(p[0], p[1] + 5, q[0], (i ? 'tb' : 'tp') + ' mid'); });
     // the gate between a proposal and the world
     o += arrow(396, 128, 456, 128, 'sink w2') + path('M470 56V104M470 150V170', 'sink w3') + line(470, 104, 470, 150, 'sok w3 dash') + text(470, 42, 'your rules', 'tok mid');
-    [['read a file', 'ok', 70], ['send a mail', 'warn', 114], ['delete it all', 'bad', 158]].forEach(function (t, i) { o += path('M484 128C520 128 520 ' + (t[2] - 5) + ' 560 ' + (t[2] - 5), 's' + t[1] + ' w2' + (i === 2 ? ' dash' : ' flow')) + box(562, t[2] - 20, 138, 30, i === 2 ? 'mu' : t[1], 7, i === 2 ? '' : 'opacity=".9"') + text(631, t[2], t[0], i === 2 ? 'tx mid' : 'tp mid'); });
+    [['read a file', 'ok', 70], ['send a mail', 'warn', 114], ['delete it all', 'bad', 158]].forEach(function (t, i) { o += path('M484 128C520 128 520 ' + (t[2] - 5) + ' 560 ' + (t[2] - 5), 's' + t[1] + ' w2' + (i === 2 ? ' dash' : ' flow')) + box(562, t[2] - 20, 138, 30, i === 2 ? 'mu' : t[1], 7) + text(631, t[2], t[0], i === 2 ? 'tx mid' : 'tp mid'); });
     return o + path('M536 146l14 14M550 146l-14 14', 'sbad w3');
   };
 

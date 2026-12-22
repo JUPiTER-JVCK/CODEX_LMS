@@ -18,7 +18,7 @@
   function box(x, y, w, h, cls, rx, more) { return tag('rect', 'x="' + n(x) + '" y="' + n(y) + '" width="' + n(w) + '" height="' + n(h) + '" rx="' + (rx === undefined ? 4 : rx) + '"', cls, more); }
   function line(x1, y1, x2, y2, cls, more) { return tag('path', 'd="M' + n(x1) + ' ' + n(y1) + 'L' + n(x2) + ' ' + n(y2) + '"', cls, more); }
   function path(d, cls, more) { return tag('path', 'd="' + d + '"', cls, more); }
-  function text(x, y, s, cls, more) { return tag('text', 'x="' + n(x) + '" y="' + n(y) + '"', cls || 'tx', more, esc(s)); }
+  function text(x, y, s, cls, more) { return String(s).trim() === '' ? '' : tag('text', 'x="' + n(x) + '" y="' + n(y) + '"', cls || 'tx', more, esc(s)); }
   function group(inner, cls, more) { return tag('g', '', cls, more, inner); }
   function poly(pts, close) { return 'M' + pts.map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join('L') + (close ? 'Z' : ''); }
   // a smooth line through the points (Catmull-Rom)
@@ -34,7 +34,18 @@
   // an arrow: a line and a small head
   function arrow(x1, y1, x2, y2, cls, more) { var a = Math.atan2(y2 - y1, x2 - x1), s = 7, q = 0.45; return line(x1, y1, x2, y2, cls, more) + path(poly([[x2 - s * Math.cos(a - q), y2 - s * Math.sin(a - q)], [x2, y2], [x2 - s * Math.cos(a + q), y2 - s * Math.sin(a + q)]]), cls.replace(/\bflow\b/, ''), more); }
   function delay(s) { return 'style="--d:' + n(s) + 's"'; }
-  window.__art = { SC: SC, n: n, rnd: rnd, gauss: gauss, range: range, map: map, dot: dot, box: box, line: line, path: path, text: text, group: group, poly: poly, curve: curve, arc: arc, arrow: arrow, delay: delay };
+  // small things that turn up in many scenes
+  function cross(x, y, r, cls) { return path('M' + n(x - r) + ' ' + n(y - r) + 'L' + n(x + r) + ' ' + n(y + r) + 'M' + n(x + r) + ' ' + n(y - r) + 'L' + n(x - r) + ' ' + n(y + r), cls || 'sbad w3'); }
+  function tick(x, y, cls) { return path('M' + n(x - 7) + ' ' + n(y) + 'l5 6l10 -13', cls || 'sok w3'); }
+  function lock(x, y, cls) { return path('M' + n(x - 6) + ' ' + n(y) + 'v-6a6 6 0 0 1 12 0v6', 's' + cls + ' w2') + box(x - 9, y, 18, 14, cls, 3); }
+  function key(x, y, cls, flip) { var d = flip ? -1 : 1; return dot(x, y, 8, cls + ' w3 ring') + path('M' + (x + 8 * d) + ' ' + y + 'h' + 22 * d + 'm' + -6 * d + ' 0v7m' + -7 * d + ' -7v5', cls + ' w3'); }
+  function doc(x, y, w, h, k, cls) { return path('M' + x + ' ' + y + 'h' + (w - 11) + 'l11 11v' + (h - 11) + 'h-' + w + 'z', 'panel') + path('M' + x + ' ' + y + 'h' + (w - 11) + 'l11 11v' + (h - 11) + 'h-' + w + 'zM' + (x + w - 11) + ' ' + y + 'v11h11', (cls || 'smu') + ' w2') + map(k, function (i) { return box(x + 8, y + 18 + i * 10.5, w - 16 - (i * 17) % 21, 4.6, 'mu', 2.3); }); }
+  function laptop(x, y, cls) { return box(x - 30, y - 22, 60, 38, cls, 4) + box(x - 25, y - 17, 50, 28, 'panel', 2) + path('M' + (x - 38) + ' ' + (y + 20) + 'h76l-5 6h-66z', cls); }
+  function server(x, y, cls) { return map(3, function (i) { return box(x - 24, y - 24 + i * 17, 48, 14, cls, 3) + dot(x + 16, y - 17 + i * 17, 2.2, 'panel') + box(x - 18, y - 19 + i * 17, 18, 4, 'panel', 2, 'opacity=".6"'); }); }
+  function person(x, y, cls) { return dot(x, y - 13, 9, cls) + path('M' + (x - 16) + ' ' + (y + 18) + 'a16 18 0 0 1 32 0z', cls); }
+  // Bit, the robot of the Learn to Code part
+  function robot(x, y, s, cls) { return group(line(0, -27, 0, -36, 's' + cls + ' w3') + dot(0, -38, 3.6, 'b') + box(-17, -27, 34, 25, cls, 8) + dot(-7, -15, 3.8, 'panel') + dot(7, -15, 3.8, 'panel') + box(-13, 1, 26, 20, cls, 6) + dot(-9, 24, 4.4, 'ink') + dot(9, 24, 4.4, 'ink'), '', 'transform="translate(' + n(x) + ' ' + n(y) + ') scale(' + s + ')"'); }
+  window.__art = { SC: SC, n: n, rnd: rnd, gauss: gauss, range: range, map: map, dot: dot, box: box, line: line, path: path, text: text, group: group, poly: poly, curve: curve, arc: arc, arrow: arrow, delay: delay, tag: tag, cross: cross, tick: tick, lock: lock, key: key, doc: doc, laptop: laptop, server: server, person: person, robot: robot };
 
   /* ---------- data ---------- */
   SC.csv = function () {
@@ -87,7 +98,7 @@
   SC['db-tx'] = function () {
     var o = '', A = [[86, 'read 1'], [330, 'write 0'], [590, 'commit']], B = [[180, 'read 1'], [450, 'write 0'], [680, 'commit']];
     o += text(16, 50, 'A', 'tb') + text(16, 150, 'B', 'tb') + line(34, 45, 744, 45, 'smu w2') + line(34, 145, 744, 145, 'smu w2');
-    A.forEach(function (e, i) { o += box(e[0] - 42, 30, 84, 30, i === 1 ? 'bad' : 'a', 15, i === 1 ? 'opacity=".5"' : '') + text(e[0], 50, e[1], 'tp mid'); });
+    A.forEach(function (e, i) { o += box(e[0] - 42, 30, 84, 30, i === 1 ? 'bad' : 'a', 15) + text(e[0], 50, e[1], 'tp mid') + (i === 1 ? line(e[0] - 34, 45, e[0] + 34, 45, 'spanel w2') : ''); });
     B.forEach(function (e, i) { o += box(e[0] - 42, 130, 84, 30, 'b', 15) + text(e[0], 150, e[1], 'tp mid'); });
     o += box(352, 86, 56, 24, 'mu', 5) + text(380, 103, '1 seat', 'tx mid');
     o += path('M352 92C250 80 130 90 96 62', 'sa w2 flow') + path('M352 104C300 118 230 112 196 128', 'sb w2 flow') + path('M335 62C340 76 350 80 360 85', 'sbad w2 flow') + path('M440 128C430 118 415 112 400 110', 'sb w3 flow');

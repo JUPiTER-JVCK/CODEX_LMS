@@ -3,12 +3,7 @@
 (function () {
   'use strict';
   var A = window.__art; if (!A) return;
-  var SC = A.SC, n = A.n, rnd = A.rnd, range = A.range, map = A.map, dot = A.dot, box = A.box, line = A.line, path = A.path, text = A.text, group = A.group, poly = A.poly, curve = A.curve, arrow = A.arrow, delay = A.delay;
-  function cross(x, y, r, cls) { return path('M' + n(x - r) + ' ' + n(y - r) + 'L' + n(x + r) + ' ' + n(y + r) + 'M' + n(x + r) + ' ' + n(y - r) + 'L' + n(x - r) + ' ' + n(y + r), cls || 'sbad w3'); }
-  function tick(x, y, cls) { return path('M' + n(x - 7) + ' ' + n(y) + 'l5 6l10 -13', cls || 'sok w3'); }
-  function lock(x, y, cls) { return path('M' + (x - 6) + ' ' + y + 'v-6a6 6 0 0 1 12 0v6', 's' + cls + ' w2') + box(x - 9, y, 18, 14, cls, 3); }
-  function doc(x, y, w, h, k, cls) { return path('M' + x + ' ' + y + 'h' + (w - 10) + 'l10 10v' + (h - 10) + 'h-' + w + 'z', 'panel') + path('M' + x + ' ' + y + 'h' + (w - 10) + 'l10 10v' + (h - 10) + 'h-' + w + 'zM' + (x + w - 10) + ' ' + y + 'v10h10', (cls || 'smu') + ' w2') + map(k, function (i) { return box(x + 8, y + 17 + i * 10, w - 16 - (i * 17) % 19, 4.5, 'mu', 2.2); }); }
-  function laptop(x, y, cls) { return box(x - 30, y - 22, 60, 38, cls, 4) + box(x - 25, y - 17, 50, 28, 'panel', 2) + path('M' + (x - 38) + ' ' + (y + 20) + 'h76l-5 6h-66z', cls); }
+  var SC = A.SC, n = A.n, rnd = A.rnd, range = A.range, map = A.map, dot = A.dot, box = A.box, line = A.line, path = A.path, text = A.text, group = A.group, poly = A.poly, curve = A.curve, arrow = A.arrow, delay = A.delay, cross = A.cross, tick = A.tick, lock = A.lock, doc = A.doc, laptop = A.laptop;
 
   /* ---------- Field Projects ---------- */
   SC['itp-intro'] = function () {
@@ -58,14 +53,14 @@
 
   SC['itp-decode'] = function () {
     var S = [['Base64', 'H4sIAAAAAAAC', 176, 'a', 1], ['gzip', '1F 8B 08 00', 150, 'a', 0.72], ['XOR 5A', '21 78 39 35', 124, 'b', 0.9], ['JSON', '{"collect":', 110, 'ok', 1]], x = 24, o = '';
-    S.forEach(function (s, i) { var w = 158, h = s[2], y = 95 - h / 2; o += group(box(x, y, w, h, 'panel', 10) + box(x, y, w, h, s[3], 10, 'opacity=".16"') + box(x, y, w, h, 's' + s[3] + ' w2', 10) + text(x + w / 2, 72, s[0], 'tb mid') + text(x + w / 2, 104, s[1], 'tx mid', 'style="font-size:14px"') + (i < 3 ? map(3, function (k) { return line(x + 22, 120 + k * 9, x + w - 22 - (k * 31) % 50, 120 + k * 9, 'smu w2', 'opacity=".7"'); }) : text(x + w / 2, 124, 'evil.test', 'tbad mid')), 'pop', delay(i * 0.3)); if (i < 3) o += arrow(x + w + 5, 95, x + w + 26, 95, 'sink w2'); x += w + 31; });
+    S.forEach(function (s, i) { var w = 158, h = s[2], y = 95 - h / 2; o += group(box(x, y, w, h, 'panel', 10) + box(x, y, w, h, s[3], 10, 'opacity=".16"') + box(x, y, w, h, 's' + s[3] + ' w2', 10) + text(x + w / 2, 72, s[0], 'tb mid') + text(x + w / 2, 104, s[1], 'tx mid', 'style="font-size:14px"') + (i < 3 ? map(3, function (k) { return line(x + 22, 120 + k * 9, x + w - 22 - (k * 31) % 50, 120 + k * 9, 'smu w2', 'opacity=".7"'); }) : text(x + w / 2, 124, 'evil.test', 'tb mid')), 'pop', delay(i * 0.3)); if (i < 3) o += arrow(x + w + 5, 95, x + w + 26, 95, 'sink w2'); x += w + 31; });
     return o;
   };
 
   SC['itp-inventory'] = function () {
     var cx = 250, cy = 95, o = '', Z = [[236, 'mu', 'the internet'], [150, 'b', 'your network'], [66, 'a', 'this Mac']], P = [['5432', -44, 4, 'ok'], ['631', 0, -18, 'ok'], ['3000', -4, 26, 'ok'], ['22', -104, -30, 'ink'], ['5000', 84, 26, 'warn'], ['8000', 76, -36, 'bad']];
     Z.forEach(function (z, i) { o += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + z[0] + '" ry="' + [92, 66, 38][i] + '" class="panel"/><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + z[0] + '" ry="' + [92, 66, 38][i] + '" class="' + z[1] + '" opacity="' + [0.45, 0.16, 0.22][i] + '"/><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + z[0] + '" ry="' + [92, 66, 38][i] + '" class="' + ['smu', 'sb', 'sa'][i] + ' w2"/>'; });
-    P.forEach(function (p) { o += dot(cx + p[1], cy + p[2], 7, p[3]) + text(cx + p[1] + 12, cy + p[2] + 4.5, p[0], p[3] === 'bad' ? 'tbad' : 'tb'); });
+    P.forEach(function (p) { o += dot(cx + p[1], cy + p[2], 7, p[3]) + text(cx + p[1] + 12, cy + p[2] + 4.5, p[0], 'tb'); });
     o += path('M334 54C400 26 440 50 506 50', 'sbad w2 dash') + box(508, 28, 226, 46, 'panel', 8) + box(508, 28, 226, 46, 'sbad w2', 8) + text(522, 48, 'python3 -m http.server', 'tb') + text(522, 65, 'open to the whole café', 'tbad');
     return o + ['this Mac only', 'your network', 'the internet'].map(function (s, i) { return dot(520, 102 + i * 26, 7, ['a', 'b', 'mu3'][i]) + text(536, 106.5 + i * 26, s, 'tx'); }).join('');
   };

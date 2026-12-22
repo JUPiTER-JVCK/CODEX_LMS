@@ -12,7 +12,7 @@ CODEX_LMS is an offline, hands-on course in computing, from the shell and your f
 | --- | --- |
 | ![Working with CSV and Tabular Data in light mode](docs/screenshots/chapter-light.png) | ![Working with CSV and Tabular Data in dark mode](docs/screenshots/chapter-dark.png) |
 
-The book includes editable Python and JavaScript examples, a real SQLite engine, a simulated zsh terminal, more than 300 protocol and system labs you can step through, a small language model that was trained on the book itself, and practice with automatic checks. Fonts and runtimes ship with the book. Everything works offline.
+The book includes editable Python and JavaScript examples, a real SQLite engine, a simulated zsh terminal, more than 300 protocol and system labs you can step through, a small language model that was trained on the book itself, and practice with automatic checks. Every chapter opens with something to look at, drawn from the thing it teaches. Fonts and runtimes ship with the book. Everything works offline.
 
 ## Ways to run it
 
