@@ -54,6 +54,72 @@ def adsb():
     return {'note': 'SYNTHETIC frames. The addresses and callsigns are made up.', 'frames': frames}
 
 
+def df17(icao, me):
+    """A DF17 frame around a 56-bit message, as upper-case hex."""
+    body = bytes([17 << 3 | 5]) + icao.to_bytes(3, 'big') + me.to_bytes(7, 'big')
+    return (body + crc24(body).to_bytes(3, 'big')).hex().upper()
+
+
+def cpr_zones(lat):
+    """Number of longitude zones at a latitude (NL in the ADS-B documents)."""
+    if abs(lat) >= 87: return 1 if abs(lat) > 87 else 2
+    a = 1 - math.cos(math.pi / 30)
+    return math.floor(2 * math.pi / math.acos(1 - a / math.cos(math.radians(lat)) ** 2))
+
+
+def cpr_encode(lat, lon, odd):
+    """Airborne position in compact form: 17 bits of latitude and 17 bits of longitude."""
+    dlat = 360 / (60 - odd)
+    yz = math.floor(2 ** 17 * (lat % dlat) / dlat + .5)
+    rlat = dlat * (yz / 2 ** 17 + math.floor(lat / dlat))
+    dlon = 360 / max(cpr_zones(rlat) - odd, 1)
+    xz = math.floor(2 ** 17 * (lon % dlon) / dlon + .5)
+    return yz % 2 ** 17, xz % 2 ** 17
+
+
+def position():
+    icao, lat, lon, feet = 0xF0CAFE, 45.5, -29.25, 36000         # open Atlantic, and no such aircraft
+    n = (feet + 1000) // 25
+    alt = (n >> 4) << 5 | 1 << 4 | n & 15                        # 12 bits with the Q bit in the middle
+    frames = []
+    for odd in (0, 1):
+        y, x = cpr_encode(lat, lon, odd)
+        frames.append(df17(icao, 11 << 51 | alt << 36 | odd << 34 | y << 17 | x))
+    return {'note': 'SYNTHETIC. An aircraft that does not exist, over the open Atlantic.', 'icao': '%06X' % icao, 'altitude_ft': feet,
+            'lat': lat, 'lon': lon, 'even': frames[0], 'odd': frames[1]}
+
+
+# ---------------------------------------------------------------- a simple on-off sensor, as pulse and gap lengths
+def crc8(data, poly=0x31):
+    reg = 0
+    for byte in data:
+        reg ^= byte
+        for _ in range(8): reg = (reg << 1 ^ poly if reg & 0x80 else reg << 1) & 0xff
+    return reg
+
+
+def sensor_frame(ident, tenths, humidity, battery=1, channel=1):
+    """Five bytes: id, battery and channel with the top of the temperature, the rest of it, humidity, CRC-8."""
+    t = tenths & 0xfff
+    body = bytes([ident, battery << 7 | channel << 4 | t >> 8, t & 0xff, humidity])
+    return body + bytes([crc8(body)])
+
+
+def pulses():
+    """Pulse-width coding: 1 is 250 us on and 750 us off, 0 is the reverse. Three repeats, 4 ms apart, with timing jitter."""
+    rnd = random.Random(250)
+    out = []
+    for tenths, humidity in ((214, 48), (219, 48), (-35, 61)):
+        frame = sensor_frame(42, tenths, humidity); row = []
+        for _ in range(3):
+            bits = ''.join('{:08b}'.format(b) for b in frame)
+            for k, bit in enumerate(bits):
+                on, off = (250, 750) if bit == '1' else (750, 250)
+                row += [on + rnd.randint(-35, 35), (4000 if k == 39 else off) + rnd.randint(-35, 35)]
+        out.append({'display': '%.1f C, %d %%' % (tenths / 10, humidity), 'us': row})
+    return {'note': 'SYNTHETIC. Lengths in microseconds: on, off, on, off. What the display of the sensor showed is noted beside each recording.', 'recordings': out}
+
+
 # ---------------------------------------------------------------- rtl_433 and rtl_power
 def sensors():
     rnd = random.Random(433)
@@ -114,6 +180,8 @@ def assets():
 
 FILES = [('adapter_reports.json', lambda: dumps(adapters()), 'One adapter, four kernels: what each report supports'),
          ('adsb_frames.json', lambda: dumps(adsb()), 'Three valid DF17 identification frames and one damaged copy'),
+         ('adsb_position.json', lambda: dumps(position()), 'An even and an odd position frame of an invented aircraft'),
+         ('sensor_pulses.json', lambda: json.dumps(pulses(), indent=None, separators=(', ', ': ')) + '\n', 'Pulse and gap lengths of an unknown on-off sensor, three recordings'),
          ('rtl433_lab.jsonl', sensors, 'rtl_433 JSON lines: the lab sensor, repeats, one implausible value and a foreign sensor'),
          ('rtl_power_433.csv', sweep, 'Five rtl_power sweeps with a carrier that moves 8 kHz'),
          ('nrf_boards.json', lambda: dumps(boards()), 'Pins of the MDBT50Q-CX-40 and the PCA10059'),

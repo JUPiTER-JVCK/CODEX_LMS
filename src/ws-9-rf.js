@@ -67,7 +67,7 @@
   const bleFreq = channel => channel === 37 ? 2402 : channel === 38 ? 2426 : channel === 39 ? 2480 : channel <= 10 ? 2404 + 2 * channel : 2406 + 2 * channel;
   const wpanFreq = channel => 2405 + 5 * (channel - 11);
 
-  window.__rf = { claim, fold, wrap, spectrum, crc24: hex => crc24(bytesOf(hex)), flip, modes, sweep, correct, bleFreq, wpanFreq };
+  window.__rf = Object.assign(window.__rf || {}, { claim, fold, wrap, spectrum, crc24: hex => crc24(bytesOf(hex)), flip, modes, sweep, correct, bleFreq, wpanFreq });
 
   function trace(p, label, points, limits) {
     const g = window.__v3lab.graph(p, label, (c, width, height, color) => {

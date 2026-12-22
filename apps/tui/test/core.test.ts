@@ -64,9 +64,9 @@ test("search finds chapters, sections, commands and glossary terms", () => {
 
 test("the RF part sits between Security and Ethical Hacking, and search finds its cards", () => {
   const rf = book.chapters.filter((c) => c.part === "rf");
-  assert.deepEqual(rf.map((c) => c.num), [85, 86, 87, 88, 89, 90]);
+  assert.deepEqual(rf.map((c) => c.num), [85, 86, 87, 88, 89, 90, 91, 92, 93, 94]);
   assert.equal(book.chapters.find((c) => c.id === "ipsec")!.num, 84);
-  assert.equal(book.chapters.find((c) => c.id === "hack-rules")!.num, 91);
+  assert.equal(book.chapters.find((c) => c.id === "hack-rules")!.num, 95);
   const hit = search(buildIndex(book), "rtl_433")[0];
   assert.equal(hit.kind, "cmd");
   assert.ok(hit.route.startsWith("sdr-decode#"), hit.route);

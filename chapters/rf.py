@@ -4,7 +4,7 @@ Fixtures come from labs/rf (written by tools/rf_fixtures.py) and are read at bui
 number in a lab are the same number. Hardware facts carry an evidence label; keep the label when you edit the sentence."""
 import json, os
 from lib import *
-from wl import WCAP, frame, field, hexs
+from wl import WCAP, frame, field, hexs, pcap_bytes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LABS = os.path.join(ROOT, 'labs', 'rf')

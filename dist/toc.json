@@ -11754,17 +11754,116 @@
    ]
   },
   {
-   "id": "rfdev-alfa",
+   "id": "rf-physics",
    "num": 85,
-   "title": "Know Your Wi-Fi Adapter: Alfa AWUS036AXML",
-   "sub": "Identify an adapter by its USB ID, driver and firmware, read what the kernel declares, and tell a declared capability from a proven one",
+   "title": "Radio from the Ground Up: Waves, Decibels and Link Budgets",
+   "sub": "Work out whether a signal should be there: wavelength, dBm, antennas, path loss, noise, interference and the ways bits ride on a wave",
    "part": "rf",
-   "time": 60,
+   "time": 90,
+   "level": "core",
+   "sections": [
+    {
+     "id": "waves",
+     "text": "Waves, frequency and size",
+     "level": 2
+    },
+    {
+     "id": "decibels",
+     "text": "Decibels: adding instead of multiplying",
+     "level": 2
+    },
+    {
+     "id": "antennas",
+     "text": "What an antenna does",
+     "level": 2
+    },
+    {
+     "id": "budget",
+     "text": "The link budget",
+     "level": 2
+    },
+    {
+     "id": "noise",
+     "text": "Noise decides what is weak",
+     "level": 2
+    },
+    {
+     "id": "overload",
+     "text": "Too strong is also a problem",
+     "level": 2
+    },
+    {
+     "id": "multipath",
+     "text": "Rooms full of copies",
+     "level": 2
+    },
+    {
+     "id": "modulation",
+     "text": "Putting bits on a wave",
+     "level": 2
+    },
+    {
+     "id": "sharing",
+     "text": "Sharing the air",
+     "level": 2
+    },
+    {
+     "id": "layers",
+     "text": "From physics to layers",
+     "level": 2
+    },
+    {
+     "id": "trouble",
+     "text": "When a signal is not there",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "rf-physics-ex-budget",
+    "rf-physics-ex-range",
+    "rf-physics-ex-floor",
+    "rf-physics-ex-explain",
+    "rf-physics-checkpoint"
+   ]
+  },
+  {
+   "id": "rfdev-alfa",
+   "num": 86,
+   "title": "Know Your Wi-Fi Adapter: Alfa AWUS036AXML",
+   "sub": "Take a Wi-Fi 6E adapter apart: radio, link rates, channels, USB identity and declared modes, and tell a claim from a proven capability",
+   "part": "rf",
+   "time": 110,
    "level": "core",
    "sections": [
     {
      "id": "evidence",
      "text": "How sure is each fact?",
+     "level": 2
+    },
+    {
+     "id": "inside",
+     "text": "Inside the case",
+     "level": 2
+    },
+    {
+     "id": "phy",
+     "text": "How Wi-Fi 6 gets its speed",
+     "level": 2
+    },
+    {
+     "id": "channels",
+     "text": "Channels and bands",
      "level": 2
     },
     {
@@ -11778,6 +11877,16 @@
      "level": 2
     },
     {
+     "id": "enumeration",
+     "text": "What happens in the first second",
+     "level": 2
+    },
+    {
+     "id": "port",
+     "text": "The port matters",
+     "level": 2
+    },
+    {
      "id": "modes",
      "text": "What the kernel says it can do",
      "level": 2
@@ -11785,6 +11894,11 @@
     {
      "id": "regdomain",
      "text": "The country decides, not the box",
+     "level": 2
+    },
+    {
+     "id": "link",
+     "text": "Read your own link",
      "level": 2
     },
     {
@@ -11832,22 +11946,134 @@
      "name": "iw reg get",
      "sum": "Show the regulatory domain in force: allowed frequencies, power and flags.",
      "cat": "net-rf"
+    },
+    {
+     "id": "cmd-iw-dev-link",
+     "name": "iw dev link",
+     "sum": "Show the current Wi-Fi connection: access point, channel, signal and the data rate in use.",
+     "cat": "net-rf"
     }
    ],
    "items": [
     "rfdev-alfa-ex-id",
     "rfdev-alfa-ex-claims",
     "rfdev-alfa-ex-kernels",
+    "rfdev-alfa-ex-rate",
+    "rfdev-alfa-ex-descriptor",
+    "rfdev-alfa-ex-freq",
     "rfdev-alfa-checkpoint"
    ]
   },
   {
+   "id": "rfdev-stack",
+   "num": 87,
+   "title": "Firmware, Drivers and the Kernel: From USB Plug to Packet",
+   "sub": "Follow a radio device through driver matching, firmware loading, mac80211, nl80211 and the programs on top, and find the first step that failed",
+   "part": "rf",
+   "time": 95,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "path",
+     "text": "The whole path on one page",
+     "level": 2
+    },
+    {
+     "id": "modalias",
+     "text": "Step 2: how Linux finds the right driver",
+     "level": 2
+    },
+    {
+     "id": "firmware",
+     "text": "Steps 3 to 5: waking the chip",
+     "level": 2
+    },
+    {
+     "id": "traffic",
+     "text": "Commands, registers and packets: three kinds of traffic",
+     "level": 2
+    },
+    {
+     "id": "frameworks",
+     "text": "Step 6: who does what in the kernel",
+     "level": 2
+    },
+    {
+     "id": "nl80211",
+     "text": "How programs talk to the kernel: nl80211",
+     "level": 2
+    },
+    {
+     "id": "regdb",
+     "text": "Step 7: country rules with a signature",
+     "level": 2
+    },
+    {
+     "id": "userspace",
+     "text": "Steps 8 to 10: the programs on top",
+     "level": 2
+    },
+    {
+     "id": "vm",
+     "text": "One device in a virtual machine",
+     "level": 2
+    },
+    {
+     "id": "compare",
+     "text": "Three devices, three ideas of firmware",
+     "level": 2
+    },
+    {
+     "id": "case",
+     "text": "A worked diagnosis",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-modinfo",
+     "name": "modinfo",
+     "sum": "Show what a kernel module supports: devices, firmware files, version and parameters.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-iw-event",
+     "name": "iw event",
+     "sum": "Print Wi-Fi events from the kernel as they happen: scans, joins, disconnections and their reasons.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-ethtool-i",
+     "name": "ethtool -i",
+     "sum": "Name the driver, its version, the firmware and the bus address behind a network interface.",
+     "cat": "net-rf"
+    }
+   ],
+   "items": [
+    "rfdev-stack-ex-first",
+    "rfdev-stack-ex-trailer",
+    "rfdev-stack-ex-tlv",
+    "rfdev-stack-ex-report",
+    "rfdev-stack-checkpoint"
+   ]
+  },
+  {
    "id": "rfdev-wifimon",
-   "num": 86,
+   "num": 88,
    "title": "Capture, Monitor Mode and Injection: Capabilities and Limits",
    "sub": "Read a beacon capture as an instrument reading, test what an adapter really does on your kernel, and write claims that survive review",
    "part": "rf",
-   "time": 75,
+   "time": 120,
    "level": "intermediate",
    "sections": [
     {
@@ -11861,13 +12087,43 @@
      "level": 2
     },
     {
+     "id": "tapbytes",
+     "text": "Radiotap, byte by byte",
+     "level": 2
+    },
+    {
+     "id": "machdr",
+     "text": "The 802.11 header, byte by byte",
+     "level": 2
+    },
+    {
+     "id": "tags",
+     "text": "The tags of a beacon",
+     "level": 2
+    },
+    {
      "id": "scope",
      "text": "Ignore what is not yours",
      "level": 2
     },
     {
+     "id": "hopping",
+     "text": "How much does a hopping receiver miss?",
+     "level": 2
+    },
+    {
      "id": "regression",
      "text": "Capability belongs to a kernel",
+     "level": 2
+    },
+    {
+     "id": "files",
+     "text": "The file and its filters",
+     "level": 2
+    },
+    {
+     "id": "injection",
+     "text": "What injection is, technically",
      "level": 2
     },
     {
@@ -11915,21 +12171,29 @@
     "rfdev-wifimon-ex-pmf",
     "rfdev-wifimon-ex-radiotap",
     "rfdev-wifimon-ex-claim",
+    "rfdev-wifimon-ex-elements",
+    "rfdev-wifimon-ex-loss",
+    "rfdev-wifimon-ex-type",
     "rfdev-wifimon-checkpoint"
    ]
   },
   {
    "id": "sdr-basics",
-   "num": 87,
+   "num": 89,
    "title": "SDR Fundamentals: RTL-SDR V3 and IQ Samples",
    "sub": "Turn raw receiver bytes into complex samples, find a tone, choose a sample rate, and recognise an alias",
    "part": "rf",
-   "time": 80,
+   "time": 130,
    "level": "intermediate",
    "sections": [
     {
      "id": "inside",
      "text": "What is in the receiver",
+     "level": 2
+    },
+    {
+     "id": "chain",
+     "text": "Follow the wave through the box",
      "level": 2
     },
     {
@@ -11948,6 +12212,11 @@
      "level": 2
     },
     {
+     "id": "gain",
+     "text": "Setting the gain",
+     "level": 2
+    },
+    {
      "id": "direct",
      "text": "Shortwave and the fold at 14.4 MHz",
      "level": 2
@@ -11955,6 +12224,21 @@
     {
      "id": "bias",
      "text": "The switch that puts power on the antenna",
+     "level": 2
+    },
+    {
+     "id": "ppm",
+     "text": "Checking the clock",
+     "level": 2
+    },
+    {
+     "id": "models",
+     "text": "The V3 and its relatives",
+     "level": 2
+    },
+    {
+     "id": "trouble",
+     "text": "When it does not work",
      "level": 2
     },
     {
@@ -11970,6 +12254,12 @@
    ],
    "cards": [
     {
+     "id": "cmd-rtl-eeprom",
+     "name": "rtl_eeprom",
+     "sum": "Show or change the names and serial number stored in an RTL-SDR.",
+     "cat": "net-rf"
+    },
+    {
      "id": "cmd-rtl-test",
      "name": "rtl_test",
      "sum": "Check that an RTL-SDR is found, name its tuner, and count lost samples.",
@@ -11979,6 +12269,12 @@
      "id": "cmd-rtl-sdr",
      "name": "rtl_sdr",
      "sum": "Record raw I and Q bytes from an RTL-SDR to a file.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-rtl-tcp",
+     "name": "rtl_tcp",
+     "sum": "Serve the samples of an RTL-SDR to another program or computer over TCP.",
      "cat": "net-rf"
     },
     {
@@ -11992,21 +12288,110 @@
     "sdr-basics-ex-cu8",
     "sdr-basics-ex-tone",
     "sdr-basics-ex-fold",
+    "sdr-basics-ex-gain",
+    "sdr-basics-ex-shift",
+    "sdr-basics-ex-ppm",
     "sdr-basics-checkpoint"
    ]
   },
   {
-   "id": "sdr-decode",
-   "num": 88,
-   "title": "RF Decoding and Spectrum Measurements",
-   "sub": "Check aircraft frames with a CRC, clean sensor data, measure drift against receiver error, and report what the evidence supports",
+   "id": "sdr-signals",
+   "num": 90,
+   "title": "Signals and Line Codes: From Samples to Bits",
+   "sub": "Demodulate OOK and FSK, find the timing, undo PWM, PPM and Manchester, and work out the frame format and checksum of an unknown sensor",
    "part": "rf",
-   "time": 90,
+   "time": 100,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "jobs",
+     "text": "Four jobs between a wave and a number",
+     "level": 2
+    },
+    {
+     "id": "demod",
+     "text": "Job 1: what changes on the wave?",
+     "level": 2
+    },
+    {
+     "id": "timing",
+     "text": "Job 2: how long is one symbol?",
+     "level": 2
+    },
+    {
+     "id": "linecodes",
+     "text": "Job 3: line codes",
+     "level": 2
+    },
+    {
+     "id": "frame",
+     "text": "Job 4: from bits to meaning",
+     "level": 2
+    },
+    {
+     "id": "repeats",
+     "text": "Repeats, and what to do with them",
+     "level": 2
+    },
+    {
+     "id": "tools",
+     "text": "Let the tools help",
+     "level": 2
+    },
+    {
+     "id": "security",
+     "text": "Security: what a listener learns, and what a sender could do",
+     "level": 2
+    },
+    {
+     "id": "recipe",
+     "text": "A recipe for the unknown device",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-rtl-433-a",
+     "name": "rtl_433 -A",
+     "sum": "Analyse the pulses of an unknown sensor: list the lengths, guess the line code and suggest a decoder.",
+     "cat": "net-rf"
+    }
+   ],
+   "items": [
+    "sdr-signals-ex-pwm",
+    "sdr-signals-ex-fields",
+    "sdr-signals-ex-manchester",
+    "sdr-signals-ex-verdict",
+    "sdr-signals-checkpoint"
+   ]
+  },
+  {
+   "id": "sdr-decode",
+   "num": 91,
+   "title": "RF Decoding and Spectrum Measurements",
+   "sub": "Follow FM stereo, decode and check aircraft positions, clean sensor data, measure drift against receiver error, and report what the evidence supports",
+   "part": "rf",
+   "time": 120,
    "level": "intermediate",
    "sections": [
     {
      "id": "chain",
      "text": "From waves to a claim",
+     "level": 2
+    },
+    {
+     "id": "fm",
+     "text": "FM radio, from antenna to loudspeaker",
      "level": 2
     },
     {
@@ -12022,6 +12407,16 @@
     {
      "id": "drift",
      "text": "Is it drifting, or are you?",
+     "level": 2
+    },
+    {
+     "id": "levels",
+     "text": "Levels are not distances",
+     "level": 2
+    },
+    {
+     "id": "questions",
+     "text": "Three questions for every decoded value",
      "level": 2
     },
     {
@@ -12069,22 +12464,39 @@
    "items": [
     "sdr-decode-ex-crc",
     "sdr-decode-ex-sensor",
+    "sdr-decode-ex-altitude",
+    "sdr-decode-ex-jump",
     "sdr-decode-ex-peak",
     "sdr-decode-checkpoint"
    ]
   },
   {
    "id": "rfdev-nrf",
-   "num": 89,
-   "title": "BLE and 802.15.4 with an nRF52840 Dongle",
-   "sub": "Match firmware to a board, flash it safely, follow one Bluetooth connection, and choose the right 802.15.4 channel",
+   "num": 92,
+   "title": "Firmware on the nRF52840 Dongle: Flash, Boot and Sniff",
+   "sub": "See how a radio chip boots, read a firmware image, follow an update over USB, and use the dongle as a Bluetooth or 802.15.4 sniffer",
    "part": "rf",
-   "time": 80,
+   "time": 120,
    "level": "intermediate",
    "sections": [
     {
      "id": "board",
      "text": "Same chip, different board",
+     "level": 2
+    },
+    {
+     "id": "soc",
+     "text": "Inside the nRF52840",
+     "level": 2
+    },
+    {
+     "id": "flash",
+     "text": "Where the program lives",
+     "level": 2
+    },
+    {
+     "id": "boot",
+     "text": "From power to your program",
      "level": 2
     },
     {
@@ -12095,6 +12507,11 @@
     {
      "id": "roles",
      "text": "What each firmware can do",
+     "level": 2
+    },
+    {
+     "id": "extcap",
+     "text": "From the air into Wireshark",
      "level": 2
     },
     {
@@ -12152,16 +12569,92 @@
    "items": [
     "rfdev-nrf-ex-chan",
     "rfdev-nrf-ex-pairing",
+    "rfdev-nrf-ex-hex",
+    "rfdev-nrf-ex-slip",
     "rfdev-nrf-checkpoint"
    ]
   },
   {
+   "id": "rfdev-layers",
+   "num": 93,
+   "title": "BLE and 802.15.4, Layer by Layer",
+   "sub": "Read Bluetooth LE, Zigbee and Thread packets from the radio up: chips, CRCs, hopping, acknowledgements, addresses, attributes and compressed IPv6",
+   "part": "rf",
+   "time": 130,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "stacks",
+     "text": "Two stacks side by side",
+     "level": 2
+    },
+    {
+     "id": "ble-phy",
+     "text": "Bluetooth LE, the radio",
+     "level": 2
+    },
+    {
+     "id": "ble-link",
+     "text": "Bluetooth LE, the link layer",
+     "level": 2
+    },
+    {
+     "id": "ble-att",
+     "text": "Bluetooth LE, L2CAP and ATT",
+     "level": 2
+    },
+    {
+     "id": "wpan-phy",
+     "text": "IEEE 802.15.4, the radio",
+     "level": 2
+    },
+    {
+     "id": "wpan-mac",
+     "text": "IEEE 802.15.4, the MAC",
+     "level": 2
+    },
+    {
+     "id": "zigbee-up",
+     "text": "Zigbee above the MAC",
+     "level": 2
+    },
+    {
+     "id": "thread-up",
+     "text": "Thread: the internet in 127 bytes",
+     "level": 2
+    },
+    {
+     "id": "diagnose",
+     "text": "Which layer is it?",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "rfdev-layers-ex-ad",
+    "rfdev-layers-ex-resend",
+    "rfdev-layers-ex-fcf",
+    "rfdev-layers-ex-shape",
+    "rfdev-layers-checkpoint"
+   ]
+  },
+  {
    "id": "rf-capstone",
-   "num": 90,
+   "num": 94,
    "title": "RF Capstone: Scope, Evidence and a Wireless Report",
    "sub": "Combine three instruments, keep to the asset list, separate findings from guesses, and write a report that can be repeated",
    "part": "rf",
-   "time": 120,
+   "time": 150,
    "level": "intermediate",
    "sections": [
     {
@@ -12175,8 +12668,23 @@
      "level": 2
     },
     {
+     "id": "timeline",
+     "text": "One timeline from three clocks",
+     "level": 2
+    },
+    {
+     "id": "absence",
+     "text": "What does “not seen” mean?",
+     "level": 2
+    },
+    {
      "id": "evidence",
      "text": "What may be reported?",
+     "level": 2
+    },
+    {
+     "id": "layers",
+     "text": "Work through the layers",
      "level": 2
     },
     {
@@ -12187,6 +12695,11 @@
     {
      "id": "law",
      "text": "The legal frame, with one country as an example",
+     "level": 2
+    },
+    {
+     "id": "sample",
+     "text": "A complete sample report",
      "level": 2
     },
     {
@@ -12210,12 +12723,15 @@
     "rf-capstone-project#0",
     "rf-capstone-ex-findings",
     "rf-capstone-ex-manifest",
+    "rf-capstone-ex-timeline",
+    "rf-capstone-ex-order",
+    "rf-capstone-ex-rewrite",
     "rf-capstone-checkpoint"
    ]
   },
   {
    "id": "hack-rules",
-   "num": 91,
+   "num": 95,
    "title": "Rules, Law and Your Lab",
    "sub": "Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac",
    "part": "hack",
@@ -12280,7 +12796,7 @@
   },
   {
    "id": "hack-osint",
-   "num": 92,
+   "num": 96,
    "title": "OSINT and Passive Reconnaissance",
    "sub": "Registry and routing data, certificate transparency, search engines and scanners, leaked secrets and metadata, and what a stranger already knows about you",
    "part": "hack",
@@ -12357,7 +12873,7 @@
   },
   {
    "id": "hack-dns",
-   "num": 93,
+   "num": 97,
    "title": "DNS Through an Attacker's Eyes",
    "sub": "What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email",
    "part": "hack",
@@ -12445,7 +12961,7 @@
   },
   {
    "id": "hack-enum",
-   "num": 94,
+   "num": 98,
    "title": "Active Reconnaissance",
    "sub": "Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender's logs",
    "part": "hack",
@@ -12521,7 +13037,7 @@
   },
   {
    "id": "hack-physical",
-   "num": 95,
+   "num": 99,
    "title": "Physical and Local Access",
    "sub": "Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process",
    "part": "hack",
@@ -12580,7 +13096,7 @@
   },
   {
    "id": "hack-identity",
-   "num": 96,
+   "num": 100,
    "title": "User and Identity Security",
    "sub": "Which MFA factor resists which attack, account-recovery weaknesses measured the same way a leaked secret is, session fixation, phishing read from the inbox, and least privilege at the account level",
    "part": "hack",
@@ -12638,7 +13154,7 @@
   },
   {
    "id": "hack-ssh",
-   "num": 97,
+   "num": 101,
    "title": "SSH, Attack, Pivot, Defend",
    "sub": "Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist",
    "part": "hack",
@@ -12707,7 +13223,7 @@
   },
   {
    "id": "hack-spoof",
-   "num": 98,
+   "num": 102,
    "title": "Spoofing and Man-in-the-Middle",
    "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
    "part": "hack",
@@ -12758,7 +13274,7 @@
   },
   {
    "id": "hack-web",
-   "num": 99,
+   "num": 103,
    "title": "Web and API Attacks",
    "sub": "SQL injection as text, not magic, a recap of XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
    "part": "hack",
@@ -12824,7 +13340,7 @@
   },
   {
    "id": "hack-priv",
-   "num": 100,
+   "num": 104,
    "title": "Privilege Escalation",
    "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope",
    "part": "hack",
@@ -12889,7 +13405,7 @@
   },
   {
    "id": "hack-modern",
-   "num": 101,
+   "num": 105,
    "title": "The Modern Attack Surface",
    "sub": "Cloud IAM read as the SUID binary of the cloud, container and Kubernetes misconfiguration, OAuth redirect validation and consent phishing, and supply-chain and CI/CD risk",
    "part": "hack",
@@ -12941,7 +13457,7 @@
   },
   {
    "id": "hack-blue",
-   "num": 102,
+   "num": 106,
    "title": "Defence and Reporting",
    "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
    "part": "hack",
@@ -12993,7 +13509,7 @@
   },
   {
    "id": "wireshark",
-   "num": 103,
+   "num": 107,
    "title": "Wireshark Packet Analysis",
    "sub": "Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector",
    "part": "proj",
@@ -13105,7 +13621,7 @@
   },
   {
    "id": "nmap",
-   "num": 104,
+   "num": 108,
    "title": "Scanning with Nmap",
    "sub": "How scans work and what each reply means, host discovery, service and OS detection, NSE scripts, saving and comparing results, and how a scan looks to the defender",
    "part": "proj",
@@ -13253,7 +13769,7 @@
   },
   {
    "id": "httpclient",
-   "num": 105,
+   "num": 109,
    "title": "Web Studio: HTTP, Site Explorer & Network",
    "sub": "Send and read requests, keep them in shareable collections with safe secrets, read the connection and the certificate, map a site from what it publishes, and look up what a name or an address is: the three modes of iTERMiNAL’s HTTP client, and the real work each is for",
    "part": "proj",
@@ -13350,7 +13866,7 @@
   },
   {
    "id": "defend",
-   "num": 106,
+   "num": 110,
    "title": "Defending Your Mac and Servers",
    "sub": "Think in threats, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
    "part": "proj",
@@ -13457,7 +13973,7 @@
   },
   {
    "id": "itp-intro",
-   "num": 107,
+   "num": 111,
    "title": "Field Projects: How They Work",
    "sub": "Ten real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report",
    "part": "proj",
@@ -13503,7 +14019,7 @@
   },
   {
    "id": "itp-magic",
-   "num": 108,
+   "num": 112,
    "title": "P01: What Is Really on This USB Stick?",
    "sub": "Identify files by their bytes, not their names; find a file hidden inside another; read a file’s shape as a picture; repair a damaged PNG from its own CRC; and read the names a folder remembers after the files are gone",
    "part": "proj",
@@ -13564,7 +14080,7 @@
   },
   {
    "id": "itp-cert",
-   "num": 109,
+   "num": 113,
    "title": "P02: Why Does This HTTPS Connection Fail?",
    "sub": "Build a private CA, serve one good and five broken certificates on localhost, read them as DER, and say exactly which check fails, why two tools word it differently, and what the fix on the server is; without ever turning a check off",
    "part": "proj",
@@ -13618,7 +14134,7 @@
   },
   {
    "id": "itp-pcap",
-   "num": 110,
+   "num": 114,
    "title": "P03: What Happened on the Wire?",
    "sub": "Read a short capture field by field and byte by byte: the pcap and pcapng containers, Ethernet, IPv4, UDP, DNS and TCP, the timing of each phase, and the IPv4 checksum worked by hand",
    "part": "proj",
@@ -13668,7 +14184,7 @@
   },
   {
    "id": "itp-binary",
-   "num": 111,
+   "num": 115,
    "title": "P04: What Will This Program Load and Do?",
    "sub": "Read ELF, Mach-O and PE files without running them: what each will load, which sections are code and which are data, where something is packed, what an ad-hoc signature proves, and what mangled names reveal; then find what a tampered copy changes",
    "part": "proj",
@@ -13718,7 +14234,7 @@
   },
   {
    "id": "itp-decode",
-   "num": 112,
+   "num": 116,
    "title": "P05: What Does This Phishing Kit Hide?",
    "sub": "Read a phishing email as a mail server, its link as a browser, and its attachment as its author hoped nobody would: authentication results, a user-info and Punycode trick, four layers of encoding, a single-byte XOR, and a JWT signed with the kit’s own secret",
    "part": "proj",
@@ -13772,7 +14288,7 @@
   },
   {
    "id": "itp-inventory",
-   "num": 113,
+   "num": 117,
    "title": "P06: What Is Listening, and Who Can Reach It?",
    "sub": "List every listening port on your own Mac, containers and lab hosts, read its bind address as a reach, compare what is with what should be, and fix the gaps; with an optional Proxmox layer",
    "part": "proj",
@@ -13822,7 +14338,7 @@
   },
   {
    "id": "itp-tunnels",
-   "num": 114,
+   "num": 118,
    "title": "P07: How Do I Reach the Machine I Cannot Reach?",
    "sub": "Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg",
    "part": "proj",
@@ -13882,7 +14398,7 @@
   },
   {
    "id": "itp-api",
-   "num": 115,
+   "num": 119,
    "title": "P08: Make the Terminal Do the Boring Part",
    "sub": "Drive iTERMiNAL from a dependency-free Python client over its local socket API, record its events, write a browser smoke test, and account for every lock that keeps the API safe",
    "part": "proj",
@@ -13937,7 +14453,7 @@
   },
   {
    "id": "itp-extract",
-   "num": 116,
+   "num": 120,
    "title": "P09: Get the Data Out of the Page",
    "sub": "Extract a catalogue from a lab bookshop on your own Mac: read robots.txt and the sitemap, select fields with CSS and XPath, prefer structured data, crawl within stated bounds, and deliver a checked table",
    "part": "proj",
@@ -13987,7 +14503,7 @@
   },
   {
    "id": "itp-triage",
-   "num": 117,
+   "num": 121,
    "title": "P10: Something Is Wrong on This Machine",
    "sub": "Work a two-part incident from start to finish: a password spray that succeeded, read from a synthetic sshd log, and a PATH hijack rebuilt safely in your own lab account; preserve, scope, contain, recover and report",
    "part": "proj",
@@ -14042,7 +14558,7 @@
   },
   {
    "id": "capstone",
-   "num": 118,
+   "num": 122,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -14134,7 +14650,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 119,
+   "num": 123,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -14212,7 +14728,7 @@
   },
   {
    "id": "next",
-   "num": 120,
+   "num": 124,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -14299,7 +14815,7 @@
   },
   {
    "id": "cheats",
-   "num": 121,
+   "num": 125,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
    "part": "ref",
@@ -14407,7 +14923,7 @@
   },
   {
    "id": "cisco",
-   "num": 122,
+   "num": 126,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -14927,7 +15443,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 123,
+   "num": 127,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -15004,7 +15520,7 @@
   },
   {
    "id": "fixes",
-   "num": 124,
+   "num": 128,
    "title": "Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",

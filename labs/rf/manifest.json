@@ -12,6 +12,18 @@
   "sha256": "950d2ffe2717a266099f600ab97ce79fc025c950c59487885fe9b52ced49c3ce"
  },
  {
+  "name": "adsb_position.json",
+  "what": "An even and an odd position frame of an invented aircraft",
+  "bytes": 236,
+  "sha256": "73d3fc5ea175916945cebd6793f33ed6301e70f4a0671fedf252f28c3de89f03"
+ },
+ {
+  "name": "sensor_pulses.json",
+  "what": "Pulse and gap lengths of an unknown on-off sensor, three recordings",
+  "bytes": 3872,
+  "sha256": "39bb168dec4407fdeb29cf56960b37d27b382152020b0819ed8482e67c078d01"
+ },
+ {
   "name": "rtl433_lab.jsonl",
   "what": "rtl_433 JSON lines: the lab sensor, repeats, one implausible value and a foreign sensor",
   "bytes": 1914,

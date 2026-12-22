@@ -2,7 +2,7 @@
 
 CODEX_LMS is an offline, hands-on course in computing, from the shell and your first program to networking, security, data, and AI engineering. Read it in a browser, work through it in a terminal, or use the native Apple app.
 
-**v3.0.0** · **15 parts** · **125 chapters** · **907 command cards**
+**v3.0.0** · **15 parts** · **129 chapters** · **914 command cards**
 
 [Download from GitHub Releases](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
@@ -41,10 +41,10 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Servers & Cloud | 066–068 | 3 | Server administration, cloud computing, and Terraform |
 | AI Engineering & Agents | 069–072 | 4 | Model fundamentals, APIs, tools, agents, and evaluation |
 | Security | 073–084 | 12 | Cryptography, certificates, blockchain, TLS, and IPsec |
-| RF & Wireless Instruments | 085–090 | 6 | Wi-Fi adapters, software-defined radio, BLE and 802.15.4 sniffers, and evidence-based reports |
-| Ethical Hacking | 091–102 | 12 | Authorized lab work, detection, mitigation, and reporting |
-| Projects | 103–120 | 18 | Wireshark, Web Studio, hardening, Field Projects, and capstones |
-| Reference | 121–124 | 4 | Command references for the shell, Cisco IOS, and Wireshark, plus troubleshooting |
+| RF & Wireless Instruments | 085–094 | 10 | Radio physics, Wi-Fi adapters, firmware and drivers, software-defined radio, BLE and 802.15.4 sniffers, protocols layer by layer, and evidence-based reports |
+| Ethical Hacking | 095–106 | 12 | Authorized lab work, detection, mitigation, and reporting |
+| Projects | 107–124 | 18 | Wireshark, Web Studio, hardening, Field Projects, and capstones |
+| Reference | 125–128 | 4 | Command references for the shell, Cisco IOS, and Wireshark, plus troubleshooting |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 

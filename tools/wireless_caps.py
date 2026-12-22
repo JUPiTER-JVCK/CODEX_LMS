@@ -310,9 +310,8 @@ def rev(b): return bytes(reversed(b))
 
 
 def ble_crc(data, init):
-    """BLE CRC-24 (same bit order as Wireshark and scapy). init is the 24-bit value from the spec (0x555555 on advertising channels)."""
-    def swap8(a): return int('{:08b}'.format(a)[::-1], 2)
-    state = swap8(init & 0xff) | (swap8(init >> 8 & 0xff) << 8) | (swap8(init >> 16 & 0xff) << 16)
+    """BLE CRC-24. init is the 24-bit value from the spec (0x555555 on advertising channels, CRCInit in a connection); all 24 bits are reversed."""
+    state = int('{:024b}'.format(init)[::-1], 2)
     for byte in data:
         for _ in range(8):
             nb = (state ^ byte) & 1; byte >>= 1; state >>= 1
