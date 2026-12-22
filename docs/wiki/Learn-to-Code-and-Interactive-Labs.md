@@ -118,3 +118,9 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Projects | `#itp-triage` | `itpkit`, `itpauth`, `itppath`, `itpredact` |
 | Reference | `#cisco` | `iosinfo`, `iosmodes` |
 | Reference | `#wireshark-ref` | `wsart` |
+| RF & Wireless Instruments | `#rfdev-alfa` | `rfadapter` |
+| RF & Wireless Instruments | `#rfdev-wifimon` | `wcap` |
+| RF & Wireless Instruments | `#sdr-basics` | `rfiq`, `rffold` |
+| RF & Wireless Instruments | `#sdr-decode` | `rfadsb`, `rfsweep` |
+| RF & Wireless Instruments | `#rfdev-nrf` | `rfpins`, `wcap`, `rfchannel` |
+| RF & Wireless Instruments | `#rf-capstone` | `rfreport` |

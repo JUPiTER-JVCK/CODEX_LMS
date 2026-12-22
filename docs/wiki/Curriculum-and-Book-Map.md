@@ -1,6 +1,6 @@
 # Curriculum and Book Map
 
-The book has 14 parts and 119 chapters. Numbers follow the reading order. The routes in the tables use stable chapter IDs.
+The book has 15 parts and 125 chapters. Numbers follow the reading order. The routes in the tables use stable chapter IDs.
 
 To open a chapter, choose it from **Contents** or add its route to the browser address. For example, add `#csv` to the URL for the book. In the Apple and terminal readers, search for the chapter title.
 
@@ -11,6 +11,7 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 - **Working with data** · Start with Working with CSV and Tabular Data (`#csv`), then follow the Data, SQL & Machine Learning part in order.
 - **Building with AI** · Follow the AI Engineering & Agents part from `#ai-foundations` through `#ai-systems` for models, APIs, tools, and systems.
 - **Practising networking and security** · Work through Networking, then move to Wireshark Packet Analysis (`#wireshark`) or a lab in Field Projects: Start Here (`#itp-intro`).
+- **Working with radio hardware** · Read the Wireless chapters from `#wifi`, then follow RF & Wireless Instruments from `#rfdev-alfa`. The exercises use supplied files, so no adapter or receiver is needed.
 
 ## Start here
 
@@ -230,3 +231,15 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 116 | Cisco IOS Cheat Sheet | `#cisco` |
 | 117 | Wireshark Cheat Sheet | `#wireshark-ref` |
 | 118 | Fixes | `#fixes` |
+
+
+## RF & Wireless Instruments
+
+| No. | Chapter | Route |
+| ---: | --- | --- |
+| 119 | Know Your Wi-Fi Adapter: Alfa AWUS036AXML | `#rfdev-alfa` |
+| 120 | Capture, Monitor Mode and Injection: Capabilities and Limits | `#rfdev-wifimon` |
+| 121 | SDR Fundamentals: RTL-SDR V3 and IQ Samples | `#sdr-basics` |
+| 122 | RF Decoding and Spectrum Measurements | `#sdr-decode` |
+| 123 | BLE and 802.15.4 with an nRF52840 Dongle | `#rfdev-nrf` |
+| 124 | RF Capstone: Scope, Evidence and a Wireless Report | `#rf-capstone` |

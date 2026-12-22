@@ -255,6 +255,8 @@ A photo of the sticker matters most when the code on it is *all* an attacker nee
           Q('Which of these lets an attacker who records a Zigbee join recover the network key?', [('Install code link key', False), ('The well-known default trust-center link key', True), ('A unique link key', False), ('A long PAN ID', False)],
             'The transport key is encrypted with the link key; if that key is public, so is the network key.')),
 
+    CALLOUT('tip', 'With a real sniffer', 'An 802.15.4 sniffer hears one channel at a time. [BLE and 802.15.4 with an nRF52840 Dongle](#rfdev-nrf) explains how to choose it, and what an empty capture does not prove.'),
+
     H2('Glossary and next steps'),
     P('''You can now follow a Zigbee join and a Thread or Matter exchange at the byte level, derive and check the keys, show that tampering and counter changes break the MIC, explain why replay needs a counter and not a cipher, and compare how three protocols get a secret to a new device. Next: [LoRa and LoRaWAN](#lora).'''),
 ]

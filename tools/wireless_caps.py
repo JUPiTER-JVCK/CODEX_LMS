@@ -772,7 +772,45 @@ def build_lora():
     return c
 
 
-BUILDERS = [build_wifi, build_ble, build_zigbee, build_thread, build_matter, build_lora]
+# ================================================================= Wi-Fi beacons with capture metadata (the RF instrument chapters)
+def radiotap_rf(f, freq, dbm):
+    flags = 0x00a0 if freq < 3000 else 0x0140 if freq < 5925 else 0x0040      # 2.4 GHz CCK, 5 GHz OFDM, 6 GHz OFDM (no 6 GHz bit exists here)
+    f.layer('radiotap', 'Radiotap header (capture metadata, not sent over the air)')
+    f.put(hx('00 00'), 'Version 0 and padding').put(le16(15), 'Header length: 15 bytes', 'radiotap.length')
+    f.put(le32(0x2e), 'Present flags: Flags, Rate, Channel, dBm antenna signal', 'radiotap.present')
+    f.put(u8(0), 'Flags: no FCS at the end of the frame', 'radiotap.flags').put(u8(2 if freq < 3000 else 12), 'Rate: %d Mb/s' % (1 if freq < 3000 else 6), 'radiotap.datarate')
+    f.put(le16(freq), 'Channel frequency: %d MHz' % freq, 'radiotap.channel.freq').put(le16(flags), 'Channel flags', 'radiotap.channel.flags')
+    f.put(struct.pack('b', dbm), 'Antenna signal: %d dBm' % dbm, 'radiotap.dbm_antsignal')
+
+
+def survey_beacon(ssid, bssid, freq, dbm, seq, akms, rsn_caps, words):
+    f = Frame('Beacon', '%s, %d MHz, %s' % (ssid, freq, words)); radiotap_rf(f, freq, dbm)
+    dot11(f, 0x80, 0x00, b'\xff' * 6, bssid, bssid, seq, title='IEEE 802.11 Beacon frame')
+    f.layer('wlan.mgt', 'IEEE 802.11 wireless management: Beacon')
+    f.put(le64(1000000 + seq * 102400), 'Timestamp (microseconds, the AP clock)', 'wlan.fixed.timestamp').put(le16(100), 'Beacon interval: 100 TU (102.4 ms)', 'wlan.fixed.beacon')
+    f.put(le16(0x0011), 'Capability information: ESS, Privacy (encryption required)', 'wlan.fixed.capabilities')
+    f.put(ie(0, ssid.encode()), 'Tag: SSID = "%s"' % ssid, 'wlan.tag')
+    rsn = le16(1) + hx('000fac04') + le16(1) + hx('000fac04') + le16(len(akms)) + b''.join(hx('000fac') + u8(a) for a in akms) + le16(rsn_caps)
+    f.put(ie(48, rsn), 'Tag: RSN, %s, capabilities 0x%04x' % (words, rsn_caps), 'wlan.tag')
+    return f
+
+
+def build_beacons():
+    c = Capture('wifi-beacons', 'A passive look at three lab access points, and one that is not in scope', 127,
+                'Six beacons with Radiotap frequency and signal fields. Three BSSIDs belong to the lab; NextDoor does not and must be left out of the report. '
+                'Synthetic and simplified: real 6 GHz beacons also carry Wi-Fi 6E elements that are not reproduced here.')
+    ap = lambda n: mac('02:1a:11:00:00:%02x' % n)
+    two, five, six = (([2], 0x0080, 'WPA2-PSK, PMF capable'), ([2, 8], 0x0080, 'WPA2-PSK and SAE, PMF capable'), ([8], 0x00c0, 'WPA3 SAE, PMF required'))
+    c.add(survey_beacon('LabNet', ap(1), 2437, -41, 10, *two), 0.1)
+    c.add(survey_beacon('LabNet-5', ap(2), 5180, -52, 20, *five), 0.1)
+    c.add(survey_beacon('LabNet-6', ap(3), 5955, -63, 30, *six), 0.1)
+    c.add(survey_beacon('NextDoor', mac('02:99:99:00:00:09'), 2437, -78, 40, *two), 0.1)
+    c.add(survey_beacon('LabNet', ap(1), 2437, -44, 11, *two), 0.1)
+    c.add(survey_beacon('LabNet-6', ap(3), 5955, -66, 31, *six), 0.1)
+    return c
+
+
+BUILDERS = [build_wifi, build_ble, build_zigbee, build_thread, build_matter, build_lora, build_beacons]
 
 
 def main():

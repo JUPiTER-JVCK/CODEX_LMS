@@ -2,7 +2,7 @@
 
 CODEX_LMS is an offline, hands-on course in computing, from the shell and your first program to networking, security, data, and AI engineering. Read it in a browser, work through it in a terminal, or use the native Apple app.
 
-**v3.0.0** · **14 parts** · **119 chapters** · **889 command cards**
+**v3.0.0** · **15 parts** · **125 chapters** · **907 command cards**
 
 [Download from GitHub Releases](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
@@ -44,6 +44,7 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Ethical Hacking | 085–096 | 12 | Authorized lab work, detection, mitigation, and reporting |
 | Projects | 097–114 | 18 | Wireshark, Web Studio, hardening, Field Projects, and capstones |
 | Reference | 115–118 | 4 | Command references for the shell, Cisco IOS, and Wireshark, plus troubleshooting |
+| RF & Wireless Instruments | 119–124 | 6 | Wi-Fi adapters, software-defined radio, BLE and 802.15.4 sniffers, and evidence-based reports |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 

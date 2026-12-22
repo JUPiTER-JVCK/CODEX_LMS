@@ -1,0 +1,38 @@
+[
+ {
+  "name": "adapter_reports.json",
+  "what": "One adapter, four kernels: what each report supports",
+  "bytes": 1610,
+  "sha256": "700a7035c4e7835b492e50a4a3212c0cf585e8800a1ca00146b8566cdfc6028e"
+ },
+ {
+  "name": "adsb_frames.json",
+  "what": "Three valid DF17 identification frames and one damaged copy",
+  "bytes": 675,
+  "sha256": "950d2ffe2717a266099f600ab97ce79fc025c950c59487885fe9b52ced49c3ce"
+ },
+ {
+  "name": "rtl433_lab.jsonl",
+  "what": "rtl_433 JSON lines: the lab sensor, repeats, one implausible value and a foreign sensor",
+  "bytes": 1914,
+  "sha256": "86fff3d279beae463ab260db0783e2cbe2fedd18f899289cb1c3e1a76ca02afb"
+ },
+ {
+  "name": "rtl_power_433.csv",
+  "what": "Five rtl_power sweeps with a carrier that moves 8 kHz",
+  "bytes": 2680,
+  "sha256": "b33cd97ef131bd582906ddc37fb206b13d904527a6edb7b4975df61f3476e775"
+ },
+ {
+  "name": "nrf_boards.json",
+  "what": "Pins of the MDBT50Q-CX-40 and the PCA10059",
+  "bytes": 577,
+  "sha256": "e9859cae84644ec0c83072e97e64cd3782e284f88718a638444d991b8c8af19b"
+ },
+ {
+  "name": "assets.json",
+  "what": "The authorised asset list for the capstone",
+  "bytes": 674,
+  "sha256": "c953f1d9966c63027db6cdf670257651c97480bf2200a75044ddfb9d84bf7ab2"
+ }
+]

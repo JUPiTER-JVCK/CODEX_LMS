@@ -15,8 +15,8 @@ final class CodexCoreTests: XCTestCase {
     func testTOCDecodes() throws {
         let toc = try loadTOC()
         XCTAssertEqual(toc.parts.first?.id, "start")
-        XCTAssertEqual(toc.parts.count, 14)
-        XCTAssertEqual(toc.chapters.count, 119)
+        XCTAssertEqual(toc.parts.count, 15)
+        XCTAssertEqual(toc.chapters.count, 125)
         XCTAssertEqual(Set(toc.chapters.map(\.id)).count, toc.chapters.count, "chapter ids are unique")
         XCTAssertEqual(toc.chapters.first?.id, "welcome")
         XCTAssertEqual(toc.chapters.map(\.num), Array(0..<toc.chapters.count))
@@ -25,6 +25,9 @@ final class CodexCoreTests: XCTestCase {
         }
         XCTAssertNotNil(toc.specialPage(id: "atlas"))
         XCTAssertEqual(toc.chapter(id: "wifi")?.section, "Wireless")
+        XCTAssertEqual(toc.chapter(id: "fixes")?.num, 118, "the RF part comes after every earlier chapter")
+        XCTAssertEqual(toc.chapter(id: "rfdev-alfa")?.num, 119)
+        XCTAssertEqual(toc.chapter(id: "rf-capstone")?.part, "rf")
         XCTAssertEqual(toc.chapter(id: "itp-intro")?.section, "Field Projects (iTERMiNAL)")
         XCTAssertNil(try XCTUnwrap(toc.chapter(id: "welcome")).section)
         XCTAssertGreaterThan(toc.chapters.reduce(0) { $0 + $1.items.count }, 0)
@@ -70,7 +73,7 @@ final class CodexCoreTests: XCTestCase {
         XCTAssertEqual(contents?.kind, .page)
         XCTAssertEqual(contents?.route, "contents")
         let last = try XCTUnwrap(toc.chapters.last)
-        XCTAssertEqual(last.numberLabel, "118")
+        XCTAssertEqual(last.numberLabel, "124")
         XCTAssertTrue(search.search(last.plainTitle).contains { $0.kind == .chapter && $0.route == last.id })
     }
 

@@ -61,6 +61,8 @@ blocks = [
         ['LoRa, LoRaWAN', 'a LoRa-capable radio or gateway in packet-forwarder mode, or a software-defined radio, writing LoRaTap (link type 270)', 'regional frequency plans; you hear only the channels and spreading factors you listen on'],
     ], 'Capture hardware by radio'),
 
+    CALLOUT('tip', 'Get to know the receivers', 'The part [RF & Wireless Instruments](#rfdev-alfa) takes a Wi-Fi adapter, a software-defined radio and an nRF52840 dongle one at a time, and ends with a [report](#rf-capstone). Its exercises run without the hardware.'),
+
     H2('Reading a capture in Wireshark', 'wireshark'),
     P('''Every capture file starts with a **link type** that tells Wireshark what the first byte of each packet is. Pick the wrong one and nothing makes sense, so it is the first thing to check (*Statistics, Capture File Properties*). The six lab files use the types below; the workbench in each chapter reads the same bytes and shows the same field boundaries:'''),
     TABLE(['Capture', 'Link type', 'First layer in each packet', 'Open it and look for'], [

@@ -394,14 +394,14 @@
     },
     {
      "t": "p",
-     "text": "The book has fourteen parts. Follow them in order or use this map to choose a starting point. The chapter numbers below match Contents, the web sidebar and the terminal reader.",
+     "text": "The book has fifteen parts. Follow them in order or use this map to choose a starting point. The chapter numbers below match Contents, the web sidebar and the terminal reader.",
      "line": 137
     },
     {
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  Start here                    000–001\n  ↓\n  Foundations                   002–007\n  ↓\n  The shell (zsh)               008–013\n  ↓\n  Learn to Code                 014–023\n  ↓\n  Networking                    024–037\n  ↓\n  Python                        038–046\n  ↓\n  Data, SQL & Machine Learning  047–052\n  ↓\n  Web development               053–065\n  ↓\n  Servers & Cloud               066–068\n  ↓\n  AI Engineering & Agents       069–072\n  ↓\n  Security                      073–084\n  ↓\n  Ethical Hacking               085–096\n  ↓\n  Projects                      097–114\n  ↓\n  Reference                     115–118",
+     "code": "  Start here                    000–001\n  ↓\n  Foundations                   002–007\n  ↓\n  The shell (zsh)               008–013\n  ↓\n  Learn to Code                 014–023\n  ↓\n  Networking                    024–037\n  ↓\n  Python                        038–046\n  ↓\n  Data, SQL & Machine Learning  047–052\n  ↓\n  Web development               053–065\n  ↓\n  Servers & Cloud               066–068\n  ↓\n  AI Engineering & Agents       069–072\n  ↓\n  Security                      073–084\n  ↓\n  Ethical Hacking               085–096\n  ↓\n  Projects                      097–114\n  ↓\n  Reference                     115–118\n  ↓\n  RF & Wireless Instruments     119–124",
      "line": 139
     },
     {
@@ -481,6 +481,11 @@
        "Reference",
        "115–118 · [Open Reference](#atlas)",
        "Look up commands, values and terms while practising."
+      ],
+      [
+       "RF & Wireless Instruments",
+       "119–124 · [Open RF & Wireless Instruments](#rfdev-alfa)",
+       "Read radio instruments critically and report only what the evidence supports."
       ]
      ],
      "title": "",

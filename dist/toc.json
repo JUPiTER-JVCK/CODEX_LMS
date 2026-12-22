@@ -56,6 +56,10 @@
   {
    "id": "ref",
    "title": "Reference"
+  },
+  {
+   "id": "rf",
+   "title": "RF & Wireless Instruments"
   }
  ],
  "chapters": [
@@ -14588,6 +14592,466 @@
     "fixes-ex-break-and-fix-a-crlf-script",
     "fixes-ex-create-and-clear-a-port-conflict",
     "fixes-ch-fixes-checkpoint"
+   ]
+  },
+  {
+   "id": "rfdev-alfa",
+   "num": 119,
+   "title": "Know Your Wi-Fi Adapter: Alfa AWUS036AXML",
+   "sub": "Identify an adapter by its USB ID, driver and firmware, read what the kernel declares, and tell a declared capability from a proven one",
+   "part": "rf",
+   "time": 60,
+   "level": "core",
+   "sections": [
+    {
+     "id": "evidence",
+     "text": "How sure is each fact?",
+     "level": 2
+    },
+    {
+     "id": "stack",
+     "text": "From the socket to a network interface",
+     "level": 2
+    },
+    {
+     "id": "usb",
+     "text": "Read the USB ID first",
+     "level": 2
+    },
+    {
+     "id": "modes",
+     "text": "What the kernel says it can do",
+     "level": 2
+    },
+    {
+     "id": "regdomain",
+     "text": "The country decides, not the box",
+     "level": 2
+    },
+    {
+     "id": "platform",
+     "text": "Which computer to use",
+     "level": 2
+    },
+    {
+     "id": "example",
+     "text": "A small parser for a big habit",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-lsusb",
+     "name": "lsusb",
+     "sum": "List USB devices, with the vendor and product ID that identifies each chip family.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-dmesg",
+     "name": "dmesg",
+     "sum": "Read the kernel’s messages: which driver took a device, and which firmware it loaded.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-iw-list",
+     "name": "iw list",
+     "sum": "Print what each Wi-Fi radio and its driver declare: modes, bands, channels and limits.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-iw-reg-get",
+     "name": "iw reg get",
+     "sum": "Show the regulatory domain in force: allowed frequencies, power and flags.",
+     "cat": "net-rf"
+    }
+   ],
+   "items": [
+    "rfdev-alfa-ex-id",
+    "rfdev-alfa-ex-claims",
+    "rfdev-alfa-ex-kernels",
+    "rfdev-alfa-checkpoint"
+   ]
+  },
+  {
+   "id": "rfdev-wifimon",
+   "num": 120,
+   "title": "Capture, Monitor Mode and Injection: Capabilities and Limits",
+   "sub": "Read a beacon capture as an instrument reading, test what an adapter really does on your kernel, and write claims that survive review",
+   "part": "rf",
+   "time": 75,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "modes",
+     "text": "Three modes that sound alike",
+     "level": 2
+    },
+    {
+     "id": "radiotap",
+     "text": "Radiotap: the instrument’s own notes",
+     "level": 2
+    },
+    {
+     "id": "scope",
+     "text": "Ignore what is not yours",
+     "level": 2
+    },
+    {
+     "id": "regression",
+     "text": "Capability belongs to a kernel",
+     "level": 2
+    },
+    {
+     "id": "case",
+     "text": "The access point nobody can see",
+     "level": 2
+    },
+    {
+     "id": "blueprint",
+     "text": "A report somebody can repeat",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-tshark-beacons",
+     "name": "tshark beacons",
+     "sum": "List the access points in a saved capture: address, frequency, signal and security.",
+     "cat": "sec-pcap"
+    },
+    {
+     "id": "cmd-iw-set-type-monitor",
+     "name": "iw set type monitor",
+     "sum": "Put a spare Wi-Fi interface into monitor mode on one channel, for passive capture.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-hcxdumptool-l",
+     "name": "hcxdumptool -L",
+     "sum": "List Wi-Fi interfaces and the modes their drivers claim.",
+     "cat": "net-rf"
+    }
+   ],
+   "items": [
+    "rfdev-wifimon-ex-pmf",
+    "rfdev-wifimon-ex-radiotap",
+    "rfdev-wifimon-ex-claim",
+    "rfdev-wifimon-checkpoint"
+   ]
+  },
+  {
+   "id": "sdr-basics",
+   "num": 121,
+   "title": "SDR Fundamentals: RTL-SDR V3 and IQ Samples",
+   "sub": "Turn raw receiver bytes into complex samples, find a tone, choose a sample rate, and recognise an alias",
+   "part": "rf",
+   "time": 80,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "inside",
+     "text": "What is in the receiver",
+     "level": 2
+    },
+    {
+     "id": "iq",
+     "text": "Two numbers for every moment",
+     "level": 2
+    },
+    {
+     "id": "rate",
+     "text": "Sample rate is the width of the window",
+     "level": 2
+    },
+    {
+     "id": "fft",
+     "text": "Find the tone",
+     "level": 2
+    },
+    {
+     "id": "direct",
+     "text": "Shortwave and the fold at 14.4 MHz",
+     "level": 2
+    },
+    {
+     "id": "bias",
+     "text": "The switch that puts power on the antenna",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-rtl-test",
+     "name": "rtl_test",
+     "sum": "Check that an RTL-SDR is found, name its tuner, and count lost samples.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-rtl-sdr",
+     "name": "rtl_sdr",
+     "sum": "Record raw I and Q bytes from an RTL-SDR to a file.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-rtl-biast",
+     "name": "rtl_biast",
+     "sum": "Switch the bias tee: 4.5 V on the antenna connector of an RTL-SDR Blog V3.",
+     "cat": "net-rf"
+    }
+   ],
+   "items": [
+    "sdr-basics-ex-cu8",
+    "sdr-basics-ex-tone",
+    "sdr-basics-ex-fold",
+    "sdr-basics-checkpoint"
+   ]
+  },
+  {
+   "id": "sdr-decode",
+   "num": 122,
+   "title": "RF Decoding and Spectrum Measurements",
+   "sub": "Check aircraft frames with a CRC, clean sensor data, measure drift against receiver error, and report what the evidence supports",
+   "part": "rf",
+   "time": 90,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "chain",
+     "text": "From waves to a claim",
+     "level": 2
+    },
+    {
+     "id": "adsb",
+     "text": "An aircraft frame, digit by digit",
+     "level": 2
+    },
+    {
+     "id": "sensor",
+     "text": "Your sensor, the neighbour’s and a hot room",
+     "level": 2
+    },
+    {
+     "id": "drift",
+     "text": "Is it drifting, or are you?",
+     "level": 2
+    },
+    {
+     "id": "method",
+     "text": "Before you write it down",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-rtl-fm",
+     "name": "rtl_fm",
+     "sum": "Receive and demodulate FM or AM, and write audio samples.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-dump1090",
+     "name": "dump1090",
+     "sum": "Decode aircraft broadcasts on 1090 MHz from an RTL-SDR.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-rtl-433",
+     "name": "rtl_433",
+     "sum": "Decode small wireless sensors and print one JSON object for each message.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-rtl-power",
+     "name": "rtl_power",
+     "sum": "Sweep a range of frequencies and write signal levels as CSV.",
+     "cat": "net-rf"
+    }
+   ],
+   "items": [
+    "sdr-decode-ex-crc",
+    "sdr-decode-ex-sensor",
+    "sdr-decode-ex-peak",
+    "sdr-decode-checkpoint"
+   ]
+  },
+  {
+   "id": "rfdev-nrf",
+   "num": 123,
+   "title": "BLE and 802.15.4 with an nRF52840 Dongle",
+   "sub": "Match firmware to a board, flash it safely, follow one Bluetooth connection, and choose the right 802.15.4 channel",
+   "part": "rf",
+   "time": 80,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "board",
+     "text": "Same chip, different board",
+     "level": 2
+    },
+    {
+     "id": "dfu",
+     "text": "Put firmware on it",
+     "level": 2
+    },
+    {
+     "id": "roles",
+     "text": "What each firmware can do",
+     "level": 2
+    },
+    {
+     "id": "ble",
+     "text": "Follow one Bluetooth connection",
+     "level": 2
+    },
+    {
+     "id": "channel",
+     "text": "Listen on the right channel",
+     "level": 2
+    },
+    {
+     "id": "failures",
+     "text": "Before you blame the device",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-west-build",
+     "name": "west build",
+     "sum": "Build a Zephyr program for one exact board.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-nrfutil-pkg-generate",
+     "name": "nrfutil pkg generate",
+     "sum": "Pack a firmware image for the Open USB DFU bootloader.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-nrfutil-dfu-usb-serial",
+     "name": "nrfutil dfu usb-serial",
+     "sum": "Send a firmware package to a dongle that is in bootloader mode.",
+     "cat": "net-rf"
+    },
+    {
+     "id": "cmd-nrfutil-ble-sniffer",
+     "name": "nrfutil ble-sniffer",
+     "sum": "Install and set up Nordic’s Bluetooth LE sniffer support for Wireshark.",
+     "cat": "net-rf"
+    }
+   ],
+   "items": [
+    "rfdev-nrf-ex-chan",
+    "rfdev-nrf-ex-pairing",
+    "rfdev-nrf-checkpoint"
+   ]
+  },
+  {
+   "id": "rf-capstone",
+   "num": 124,
+   "title": "RF Capstone: Scope, Evidence and a Wireless Report",
+   "sub": "Combine three instruments, keep to the asset list, separate findings from guesses, and write a report that can be repeated",
+   "part": "rf",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "plan",
+     "text": "One question, three instruments",
+     "level": 2
+    },
+    {
+     "id": "scope",
+     "text": "Scope comes first",
+     "level": 2
+    },
+    {
+     "id": "evidence",
+     "text": "What may be reported?",
+     "level": 2
+    },
+    {
+     "id": "chain",
+     "text": "Evidence that can be repeated",
+     "level": 2
+    },
+    {
+     "id": "law",
+     "text": "The legal frame, with one country as an example",
+     "level": 2
+    },
+    {
+     "id": "project",
+     "text": "Project: the home radio inventory",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "sources",
+     "text": "Sources and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "rf-capstone-project#0",
+    "rf-capstone-ex-findings",
+    "rf-capstone-ex-manifest",
+    "rf-capstone-checkpoint"
    ]
   }
  ],

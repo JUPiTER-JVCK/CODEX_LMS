@@ -62,6 +62,15 @@ test("search finds chapters, sections, commands and glossary terms", () => {
   assert.equal(search(idx, "how computers work")[0].kind, "chapter");
 });
 
+test("the RF part follows every earlier chapter, and search finds its cards", () => {
+  const rf = book.chapters.filter((c) => c.part === "rf");
+  assert.deepEqual(rf.map((c) => c.num), [119, 120, 121, 122, 123, 124]);
+  assert.equal(book.chapters.find((c) => c.id === "fixes")!.num, 118);
+  const hit = search(buildIndex(book), "rtl_433")[0];
+  assert.equal(hit.kind, "cmd");
+  assert.ok(hit.route.startsWith("sdr-decode#"), hit.route);
+});
+
 test("inline markup: code, bold, emphasis, links, keys and placeholder chips", () => {
   const v = (k: string) => (k === "host" ? "example.com" : k);
   const s = inline("Run `ping {{host}}` then **read** it, *really*; press [[Cmd+C]] and see [docs](https://x.io).", v);

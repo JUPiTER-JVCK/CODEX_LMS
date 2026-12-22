@@ -1,0 +1,28 @@
+{
+ "note": "Pin tables from the Zephyr board pages. The enumeration text is SYNTHETIC.",
+ "boards": {
+  "MDBT50Q-CX-40": {
+   "soc": "nRF52840",
+   "button": "P1.06",
+   "leds": {
+    "P0.08": "blue"
+   },
+   "zephyr": "raytac_mdbt50q_cx_40_dongle/nrf52840"
+  },
+  "PCA10059": {
+   "soc": "nRF52840",
+   "button": "P1.06",
+   "leds": {
+    "P0.06": "green",
+    "P0.08": "red",
+    "P1.09": "green (RGB)",
+    "P0.12": "blue"
+   },
+   "zephyr": "nrf52840dongle/nrf52840"
+  }
+ },
+ "usb": {
+  "bootloader": "Open DFU Bootloader",
+  "sniffer": "nRF Sniffer for Bluetooth LE"
+ }
+}

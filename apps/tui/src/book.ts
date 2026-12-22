@@ -20,6 +20,7 @@ const DEFAULT_PARTS: [string, string][] = [
   ["start", "Start here"], ["found", "Foundations"], ["zsh", "The shell (zsh)"], ["code", "Learn to Code"], ["net", "Networking"], ["py", "Python"],
   ["data", "Data, SQL & Machine Learning"], ["web", "Web development"], ["srv", "Servers & Cloud"], ["ai", "AI Engineering & Agents"],
   ["sec", "Security"], ["hack", "Ethical Hacking"], ["proj", "Projects"], ["ref", "Reference"],
+  ["rf", "RF & Wireless Instruments"],
 ];
 
 export const slug = (s: string) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

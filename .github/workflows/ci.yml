@@ -34,12 +34,16 @@ jobs:
         run: python tools/add_v3_updates.py --check
       - name: Field Projects lab files are what the chapters say
         run: python test/itp_samples.py
+      - name: RF lab files are up to date
+        run: python tools/rf_fixtures.py --check
       - name: Build
         run: |
           python tools/chapters.py
           python tools/build.py
       - name: dist is up to date
         run: git diff --exit-code -- dist/index.html dist/toc.json
+      - name: RF chapters, cards and lab files
+        run: python test/rf.py
       - name: Python and JavaScript examples print the same thing
         run: python test/code_pairs.py
       - name: ASCII diagrams are aligned
@@ -61,7 +65,7 @@ jobs:
         run: |
           (cd dist && python -m http.server 8765 &)
           sleep 2
-          python test/blocks.py servers apis crypto crypto-classical crypto-hashing crypto-symmetric crypto-asymmetric crypto-signatures crypto-pki blockchain netsec tls ipsec cloud wireshark defend wireshark-ref vpn nmap cookies httpclient code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue wifi ble lowpower lora wltest formats crypto-collisions itp-intro itp-magic itp-cert itp-pcap itp-binary itp-decode itp-inventory itp-tunnels itp-api itp-extract itp-triage github typescript react terraform csv sql datascience datamining opencv ml ai-foundations ai-apis ai-agents ai-systems
+          python test/blocks.py servers apis crypto crypto-classical crypto-hashing crypto-symmetric crypto-asymmetric crypto-signatures crypto-pki blockchain netsec tls ipsec cloud wireshark defend wireshark-ref vpn nmap cookies httpclient code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone hack-rules hack-osint hack-dns hack-enum hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue wifi ble lowpower lora wltest formats crypto-collisions itp-intro itp-magic itp-cert itp-pcap itp-binary itp-decode itp-inventory itp-tunnels itp-api itp-extract itp-triage github typescript react terraform csv sql datascience datamining opencv ml ai-foundations ai-apis ai-agents ai-systems rfdev-alfa rfdev-wifimon sdr-basics sdr-decode rfdev-nrf rf-capstone
           python test/blocks.py cisco node
           python test/labs.py
           python test/hacklab.py
@@ -76,6 +80,7 @@ jobs:
           python test/devviz.py
           python test/dataviz.py
           python test/aiviz.py
+          python test/rfviz.py
           python test/ascii.py
           python test/theme.py
           python test/offline.py
