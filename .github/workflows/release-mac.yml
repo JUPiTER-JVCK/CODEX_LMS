@@ -1,7 +1,9 @@
 name: Publish release files
-# Builds the universal Mac app, the single file CODEX_LMS.html (page + terminal app + Mac app + Python) and a
-# ready-to-use CODEX_LMS-all.zip (app, html, double-click launcher) and attaches them to a GitHub Release.
-# Runs when a release is published, or by hand (Actions > Publish release files > Run workflow) for an existing tag.
+# You rarely need this: ci.yml publishes every build of main that passes as a prerelease, with its number and its files.
+# This one is for a release that you publish by hand under a tag of your own, and for building the files of an existing
+# tag again (Actions > Publish release files > Run workflow). It builds the universal Mac app, the single file
+# CODEX_LMS.html (page + terminal app + Mac app + Python) and a ready-to-use CODEX_LMS-all.zip (app, html, double-click
+# launcher) and attaches them. The version is the tag, the build number that of the CI run of the same commit.
 on:
   release:
     types: [published]
@@ -12,6 +14,7 @@ on:
         required: true
 permissions:
   contents: write
+  actions: read
 jobs:
   mac-app:
     # macOS 26 image: its Xcode 26 builds the Icon Composer app icon. Xcode 26's icon compiler crashed on the
@@ -27,6 +30,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Version and build number
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$(git rev-parse HEAD)&event=push&per_page=1" --jq '.workflow_runs[0].run_number // empty')
+          echo "BUILD=${build:-$GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+          echo "CODEX_VERSION=${TAG#[vV]}" >> "$GITHUB_ENV"
       - name: Run Swift and JavaScript tests
         run: |
           swift test --package-path apple
@@ -39,19 +49,18 @@ jobs:
       # Ad-hoc signed ("-"), not notarized: first launch needs Open Anyway (see README).
       - name: Build Mac app (Release, Apple Silicon and Intel)
         run: |
-          VER="${TAG#v}"
           xcodebuild -project apple/CODEX_LMS.xcodeproj -scheme CODEX_LMS -configuration Release \
             -destination 'generic/platform=macOS' -derivedDataPath build \
             ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO \
-            MARKETING_VERSION="$VER" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            MARKETING_VERSION="$CODEX_VERSION" CURRENT_PROJECT_VERSION="$BUILD" \
             build
           APP=build/Build/Products/Release/CODEX_LMS.app
           codesign --verify --deep --strict "$APP"
           lipo -archs "$APP/Contents/MacOS/CODEX_LMS"
           test -f "$APP/Contents/Resources/dist/index.html"
           mkdir -p out && ditto -c -k --keepParent "$APP" out/CODEX_LMS-mac.zip
-          shasum -a 256 out/CODEX_LMS-mac.zip | tee out/CODEX_LMS-mac.zip.sha256
+          (cd out && shasum -a 256 CODEX_LMS-mac.zip | tee CODEX_LMS-mac.zip.sha256)
       - name: Build the single file and the all-in-one package
         run: |
           npm run tui:build
@@ -75,4 +84,4 @@ jobs:
         run: |
           gh release edit "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "CODEX_LMS ${TAG} (Build ${GITHUB_RUN_NUMBER})"
+            --title "CODEX_LMS ${TAG} (Build ${BUILD})"

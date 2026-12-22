@@ -33,7 +33,11 @@ with sync_playwright() as p:
 def node(*a, **k): return subprocess.run(['node', F, *a], capture_output=True, timeout=60, **k)
 r = node('--list'); check(r.returncode == 0 and b'How Computers Work' in r.stdout, 'node FILE --list')
 r = node('--help'); check(b'one file that is three things' in r.stdout, 'node FILE --help')
-has_app = b"  app  " in node('--info').stdout
+info = node('--info').stdout
+has_app = b"  app  " in info
+version = os.environ.get('CODEX_VERSION') or 'development build'
+check(info.decode().splitlines()[0] == 'CODEX_LMS ' + version, 'node FILE --info says %s' % version)
+r = node('--version'); check(r.stdout.decode().strip() == 'codex-lms ' + version, 'node FILE --version says %s' % version)
 with tempfile.TemporaryDirectory() as d:
     r = node('--extract', d)
     check(r.returncode == 0, 'node FILE --extract')

@@ -61,8 +61,9 @@ python3 tools/audit_phase9.py
 
 The [CI workflow](../../.github/workflows/ci.yml) is the source for exact commands.
 
-| Job | What it checks |
+| Job | What it checks or makes |
 | --- | --- |
+| `version` | The version of this build, made from the number of the run. |
 | `classic-site` | Placement checks, Field Project samples, deterministic book build, documentation, Python/JavaScript output pairs, capture and filter fixtures, Chromium suites, links, themes, and offline behavior. |
 | `examples` | Every runnable block prints what the chapter shows, every solution passes its check, and every starter fails it. |
 | `apex` | Every protocol and system lab starts, reacts, and fits its frame, in both themes, on a desktop and on a phone. |
@@ -71,6 +72,8 @@ The [CI workflow](../../.github/workflows/ci.yml) is the source for exact comman
 | `tui` | Type checks, unit tests, and pseudo-terminal checks against both the source and the built reader. |
 | `apple-app` | CodexCore tests, a signed universal Mac Release build, bundled resources, and an iOS Simulator build. |
 | `bundle` | The browser and Node behavior of the single-file release, including embedded Python, archive extraction, and terminal interaction. |
+| `package` | The all-in-one package for the Mac, unpacked again, with its signature and all checksums. |
+| `prerelease` | A prerelease from a build of `main`, once all other jobs have passed. |
 
 For local browser checks, install the Playwright version pinned in the workflow, install Chromium with `python3 -m playwright install chromium`, and serve `dist/` on port 8765. For local native builds, see the [Apple app guide](Apple-App-macOS-and-iOS.md).
 
@@ -81,6 +84,14 @@ python3 test/apexviz.py 1/3                # a third of the Apex labs
 python3 test/links.py --outside            # also asks every external address once
 python3 test/projects.py                   # skips what this machine cannot run and says so
 ```
+
+## Versions and releases
+
+The version is the number of the CI run with a dot between the digits, so run 149 is 1.4.9. Nobody writes it by hand. The terminal reader, the single file, and the Apple app receive it when CI builds them, and a build from a checkout calls itself a development build. If an older release already has the number, the run takes the next free one.
+
+Every run on `main` that passes becomes a prerelease with that number and the files CI has tested. To make it a release, open it on the [Releases page](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases), choose **Edit**, clear **Set as a pre-release**, tick **Set as the latest release**, and update it. Nothing is built again.
+
+The [second workflow](../../.github/workflows/release-mac.yml) builds the files for a release that you publish by hand under a tag of your own.
 
 ## Preview the GitHub Wiki sync
 

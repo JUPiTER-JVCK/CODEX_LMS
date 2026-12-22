@@ -4,6 +4,28 @@ on:
     branches: [main]
   pull_request:
 jobs:
+  version:
+    # The number of this run is the version, with a dot between the digits: run 149 is 1.4.9. Nobody sets it by hand.
+    # GitHub counts the runs of this file, so the count would start again at 1 if the file got another name.
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.number.outputs.version }}
+    steps:
+      - id: number
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$GITHUB_RUN_NUMBER
+          while :; do
+            version="$((n / 100)).$((n / 10 % 10)).$((n % 10))"
+            taken=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$version" --jq ".[] | select(.ref == \"refs/tags/v$version\") | .object.sha")
+            if [ -z "$taken" ] || [ "$taken" = "$GITHUB_SHA" ]; then break; fi
+            echo "v$version is the number of an older release already, so this run takes the next one"
+            n=$((n + 1))
+          done
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "### Version $version" >> "$GITHUB_STEP_SUMMARY"
+
   classic-site:
     # pinned: the tshark and nmap checks are written against the versions in 24.04 (tshark 4.2, nmap 7.94)
     runs-on: ubuntu-24.04
@@ -173,7 +195,10 @@ jobs:
         run: npx tsc --noEmit -p packages/apex
 
   tui:
+    needs: version
     runs-on: ubuntu-latest
+    env:
+      CODEX_VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -189,7 +214,9 @@ jobs:
       - name: Unit and headless tests
         run: npm test -w @codex/tui
       - name: Bundle into one file
-        run: npm run tui:build
+        run: |
+          npm run tui:build
+          test "$(node apps/tui/dist/codex-tui.mjs --version)" = "codex-lms $CODEX_VERSION"
       # Runs the real program in a pseudo-terminal and reads the screen back: keys, mouse, resize, restore on exit.
       - name: End to end, from source and from the bundle
         run: |
@@ -207,7 +234,10 @@ jobs:
   apple-app:
     # macOS 26 image: its Xcode 26 builds the Icon Composer app icon. Xcode 26's icon compiler crashed on the
     # macos-15 image (CI run for PR 45) even with Xcode 26.3 selected there.
+    needs: version
     runs-on: macos-26
+    env:
+      CODEX_VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v5
       - name: CodexCore tests
@@ -224,8 +254,10 @@ jobs:
             -destination 'generic/platform=macOS' -derivedDataPath build \
             ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO \
+            MARKETING_VERSION="$CODEX_VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             build
           APP=build/Build/Products/Release/CODEX_LMS.app
+          test "$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")" = "$CODEX_VERSION"
           codesign --verify --deep --strict "$APP"
           lipo -archs "$APP/Contents/MacOS/CODEX_LMS"
           test -f "$APP/Contents/Resources/dist/index.html"
@@ -242,8 +274,10 @@ jobs:
         run: xcodebuild -project apple/CODEX_LMS.xcodeproj -scheme CODEX_LMS -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 
   bundle:
-    needs: [tui, apple-app]
+    needs: [version, tui, apple-app]
     runs-on: ubuntu-latest
+    env:
+      CODEX_VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -271,3 +305,53 @@ jobs:
           path: CODEX_LMS.html
           if-no-files-found: error
           retention-days: 30
+
+  package:
+    # the files of a release, made from what the jobs above built and tested
+    needs: bundle
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          path: built
+      - name: Put the package together, then unpack and check it
+        run: tools/package/pack.sh built/CODEX_LMS-mac/CODEX_LMS-mac.zip built/CODEX_LMS-single-file/CODEX_LMS.html built/codex-tui/codex-tui.mjs files
+      - uses: actions/upload-artifact@v6
+        with:
+          name: release-files
+          path: files
+          if-no-files-found: error
+          retention-days: 30
+
+  prerelease:
+    # A build of main that passed everything becomes a prerelease under its number. It stays one until somebody makes it
+    # a release: Releases > pencil > untick "Set as a pre-release", tick "Set as the latest release" > Update release.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [version, classic-site, examples, apex, projects, labs, tui, apple-app, bundle, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-files
+          path: files
+      - name: Publish the build
+        run: |
+          # published by hand in the meantime, or this is a second attempt: keep what is there
+          if have=$(gh release view "$TAG" --json assets --jq '.assets | length' 2>/dev/null); then
+            [ "$have" -gt 0 ] || gh release upload "$TAG" files/*
+            echo "$TAG exists already and stays as it is" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          latest=$(gh release view --json tagName --jq .tagName || true)
+          # GitHub refuses this if a later merge has changed the workflow files on main in the meantime
+          gh release create "$TAG" files/* --prerelease --target "$GITHUB_SHA" \
+            --title "CODEX_LMS $TAG (Build $GITHUB_RUN_NUMBER)" --generate-notes ${latest:+--notes-start-tag "$latest"} ||
+            { echo "::error::$TAG was not published. If the workflow files on main are newer than this build, the next build takes its place."; exit 1; }
+          echo "Prerelease [$TAG]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG)" >> "$GITHUB_STEP_SUMMARY"

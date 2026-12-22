@@ -8,7 +8,8 @@ import { layoutChapter, newUi, type Doc } from "./blocks.ts";
 import { spansText } from "./text.ts";
 import { runInteractive } from "./run.ts";
 
-export const VERSION = "3.0.0";
+// CI sets the version from the number of its run (run 149 is 1.4.9); a build from a checkout has none.
+export const VERSION = process.env.CODEX_VERSION || "development build";
 
 export const HELP = `CODEX_LMS, the course in your terminal
 

@@ -29,8 +29,7 @@ def main():
     book = json.loads(re.search(r'<script id="book-data"[^>]*>(.*?)</script>',
                                 read("dist/index.html"), re.S)[1])
     readme = read("README.md")
-    version = json.loads(read("package.json"))["version"]
-    assert f"**v{version}**" in readme
+    assert not re.search(r"\*\*v\d", readme), "the version is the number of the CI run; the README links to the releases instead"
     parts, chapters = toc["parts"], toc["chapters"]
     cards = sum(len(chapter["cards"]) for chapter in chapters)
     for count, label in [(len(parts), "parts"), (len(chapters), "chapters"), (cards, "command cards")]:

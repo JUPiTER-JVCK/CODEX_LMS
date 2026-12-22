@@ -1,6 +1,6 @@
 {
   "name": "@codex/tui",
-  "version": "3.0.0",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "description": "The CODEX_LMS terminal app: the whole book in a terminal, with mouse, themes, search and interactive labs. No runtime dependencies.",

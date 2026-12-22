@@ -8,6 +8,7 @@ Layout: an HTML comment that is also a JavaScript comment holds the Node launche
 also one big JavaScript block comment, so it must contain no "*/". Everything is ASCII.
 
 usage: python3 tools/bundle.py [--tui apps/tui/dist/codex-tui.mjs] [--app CODEX_LMS-mac.zip] [--no-python] [--out out/CODEX_LMS.html]
+       CODEX_VERSION in the environment is the version that --info shows
 """
 import argparse, base64, gzip, json, os, subprocess, sys, tempfile
 
@@ -34,7 +35,7 @@ def main():
     a = ap.parse_args()
     if not os.path.exists(a.tui):
         sys.exit('missing %s: run npm run tui:build first' % a.tui)
-    version = json.load(open(P('package.json')))['version']
+    version = os.environ.get('CODEX_VERSION') or 'development build'  # set by CI from the number of its run
     pieces = {'page': ('gz', rd(P('dist/index.html'))), 'tui': ('gz', rd(a.tui))}
     py = [] if a.no_python else sorted(os.listdir(P('dist/py')))
     for n in py:
