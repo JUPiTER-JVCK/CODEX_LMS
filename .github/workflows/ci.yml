@@ -34,10 +34,8 @@ jobs:
         run: python tools/add_v3_updates.py --check
       - name: Field Projects lab files are what the chapters say
         run: python test/itp_samples.py
-      - name: Every Apex lab has a place, and the practice databases match their sources
-        run: |
-          python tools/apex_labs.py --check
-          python tools/officelab.py --check
+      - name: The practice databases match their sources
+        run: python tools/officelab.py --check
       - name: RF lab files are up to date
         run: python tools/rf_fixtures.py --check
       - name: Build
@@ -46,6 +44,8 @@ jobs:
           python tools/build.py
       - name: dist is up to date
         run: git diff --exit-code -- dist/index.html dist/toc.json
+      - name: Every Apex lab has a place
+        run: python tools/apex_labs.py --check
       - name: The README and the wiki pages match the book
         run: |
           python tools/sync_docs.py --check
@@ -166,6 +166,7 @@ jobs:
         run: |
           npm run apex
           git diff --exit-code -- src/ws-apex.js src/packs/apex.js.gz packages/apex/used.json
+          python3 tools/chapters.py
           python3 tools/sqllab.py --check
       - name: Type-check the Apex labs
         run: npx tsc --noEmit -p packages/apex

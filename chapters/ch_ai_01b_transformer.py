@@ -18,7 +18,7 @@ blocks = [
     "The router"
          │  tokenizer                       split into pieces, look up a number for each
          ▼
-      The │ ␣r │ ou │ ter                   four tokens, four numbers between 0 and 511
+      The · ␣r · ou · ter                   four tokens, four numbers between 0 and 511
          │  embedding table  512 × 96       each number becomes a row of 96 values
          │  + position table 128 × 96       plus a row that says “I am third”
          ▼
