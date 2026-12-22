@@ -19,15 +19,16 @@ def read(*path):
         return f.read()
 
 
-# Placement. These ids had these numbers before the part was added; the digest covers "num id" for 000 to 118.
-EXISTING = '336978a05fa8013a7cd5956c4b51f7d0e8d95578ca80cc44f5b577b552936d7e'
+# Placement. The digest covers the ids and order of the 119 chapters that existed before the part was added.
+EXISTING = '6b2619ad85d7549500f7b396e32d3f0b129819578d5e997333e9060f0392d36d'
 NEW = ['rfdev-alfa', 'rfdev-wifimon', 'sdr-basics', 'sdr-decode', 'rfdev-nrf', 'rf-capstone']
 toc = json.loads(read('dist', 'toc.json'))
 chapters = toc['chapters']
-listing = '\n'.join('%d %s' % (c['num'], c['id']) for c in chapters[:119])
-check(hashlib.sha256(listing.encode()).hexdigest() == EXISTING, 'chapters 000 to 118 keep their ids and numbers')
-check([(c['num'], c['id']) for c in chapters if c['part'] == 'rf'] == list(enumerate(NEW, 119)), 'the RF part is 119 to 124, in order')
-check(toc['parts'][-1] == {'id': 'rf', 'title': 'RF & Wireless Instruments'}, 'the RF part is last')
+old = [c['id'] for c in chapters if c['part'] != 'rf']
+check(hashlib.sha256('\n'.join(old).encode()).hexdigest() == EXISTING, 'the other 119 chapters keep their ids and order')
+check([(c['num'], c['id']) for c in chapters if c['part'] == 'rf'] == list(enumerate(NEW, 85)), 'the RF part is 085 to 090, in order')
+parts = [p['id'] for p in toc['parts']]
+check(parts[parts.index('rf') - 1:parts.index('rf') + 2] == ['sec', 'rf', 'hack'], 'the RF part sits between Security and Ethical Hacking')
 check(len({c['id'] for c in chapters}) == len(chapters), 'chapter ids are unique')
 ids = [card['id'] for c in chapters for card in c['cards']]
 new = [card['id'] for c in chapters if c['part'] == 'rf' for card in c['cards']]

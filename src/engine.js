@@ -3,7 +3,7 @@
   'use strict';
   var B = window.__BOOK || (window.__BOOK = JSON.parse(document.getElementById('book-data').textContent));
   var VARS = B.vars.vars, GROUPS = B.vars.groups, CH = B.chapters;
-  var PARTS = window.__PARTS || [['start', 'Start here'], ['found', 'Foundations'], ['zsh', 'The shell (zsh)'], ['code', 'Learn to Code'], ['net', 'Networking'], ['py', 'Python'], ['data', 'Data, SQL & Machine Learning'], ['web', 'Web development'], ['srv', 'Servers & Cloud'], ['ai', 'AI Engineering & Agents'], ['sec', 'Security'], ['hack', 'Ethical Hacking'], ['proj', 'Projects'], ['ref', 'Reference'], ['rf', 'RF & Wireless Instruments']];
+  var PARTS = window.__PARTS || [['start', 'Start here'], ['found', 'Foundations'], ['zsh', 'The shell (zsh)'], ['code', 'Learn to Code'], ['net', 'Networking'], ['py', 'Python'], ['data', 'Data, SQL & Machine Learning'], ['web', 'Web development'], ['srv', 'Servers & Cloud'], ['ai', 'AI Engineering & Agents'], ['sec', 'Security'], ['rf', 'RF & Wireless Instruments'], ['hack', 'Ethical Hacking'], ['proj', 'Projects'], ['ref', 'Reference']];
   var KEY = 'ppp-v1';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

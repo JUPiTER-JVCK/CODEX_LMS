@@ -169,22 +169,34 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 084 | IPsec in Depth | `#ipsec` |
 
 
+## RF & Wireless Instruments
+
+| No. | Chapter | Route |
+| ---: | --- | --- |
+| 085 | Know Your Wi-Fi Adapter: Alfa AWUS036AXML | `#rfdev-alfa` |
+| 086 | Capture, Monitor Mode and Injection: Capabilities and Limits | `#rfdev-wifimon` |
+| 087 | SDR Fundamentals: RTL-SDR V3 and IQ Samples | `#sdr-basics` |
+| 088 | RF Decoding and Spectrum Measurements | `#sdr-decode` |
+| 089 | BLE and 802.15.4 with an nRF52840 Dongle | `#rfdev-nrf` |
+| 090 | RF Capstone: Scope, Evidence and a Wireless Report | `#rf-capstone` |
+
+
 ## Ethical Hacking
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 085 | Rules, Law and Your Lab | `#hack-rules` |
-| 086 | OSINT and Passive Reconnaissance | `#hack-osint` |
-| 087 | DNS Through an Attacker's Eyes | `#hack-dns` |
-| 088 | Active Reconnaissance | `#hack-enum` |
-| 089 | Physical and Local Access | `#hack-physical` |
-| 090 | User and Identity Security | `#hack-identity` |
-| 091 | SSH, Attack, Pivot, Defend | `#hack-ssh` |
-| 092 | Spoofing and Man-in-the-Middle | `#hack-spoof` |
-| 093 | Web and API Attacks | `#hack-web` |
-| 094 | Privilege Escalation | `#hack-priv` |
-| 095 | The Modern Attack Surface | `#hack-modern` |
-| 096 | Defence and Reporting | `#hack-blue` |
+| 091 | Rules, Law and Your Lab | `#hack-rules` |
+| 092 | OSINT and Passive Reconnaissance | `#hack-osint` |
+| 093 | DNS Through an Attacker's Eyes | `#hack-dns` |
+| 094 | Active Reconnaissance | `#hack-enum` |
+| 095 | Physical and Local Access | `#hack-physical` |
+| 096 | User and Identity Security | `#hack-identity` |
+| 097 | SSH, Attack, Pivot, Defend | `#hack-ssh` |
+| 098 | Spoofing and Man-in-the-Middle | `#hack-spoof` |
+| 099 | Web and API Attacks | `#hack-web` |
+| 100 | Privilege Escalation | `#hack-priv` |
+| 101 | The Modern Attack Surface | `#hack-modern` |
+| 102 | Defence and Reporting | `#hack-blue` |
 
 
 ## Projects
@@ -193,53 +205,41 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 097 | Wireshark Packet Analysis | `#wireshark` |
-| 098 | Scanning with Nmap | `#nmap` |
-| 099 | Web Studio: HTTP, Site Explorer & Network | `#httpclient` |
-| 100 | Defending Your Mac and Servers | `#defend` |
+| 103 | Wireshark Packet Analysis | `#wireshark` |
+| 104 | Scanning with Nmap | `#nmap` |
+| 105 | Web Studio: HTTP, Site Explorer & Network | `#httpclient` |
+| 106 | Defending Your Mac and Servers | `#defend` |
 
 ### Field Projects (iTERMiNAL)
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 101 | Field Projects: How They Work | `#itp-intro` |
-| 102 | P01: What Is Really on This USB Stick? | `#itp-magic` |
-| 103 | P02: Why Does This HTTPS Connection Fail? | `#itp-cert` |
-| 104 | P03: What Happened on the Wire? | `#itp-pcap` |
-| 105 | P04: What Will This Program Load and Do? | `#itp-binary` |
-| 106 | P05: What Does This Phishing Kit Hide? | `#itp-decode` |
-| 107 | P06: What Is Listening, and Who Can Reach It? | `#itp-inventory` |
-| 108 | P07: How Do I Reach the Machine I Cannot Reach? | `#itp-tunnels` |
-| 109 | P08: Make the Terminal Do the Boring Part | `#itp-api` |
-| 110 | P09: Get the Data Out of the Page | `#itp-extract` |
-| 111 | P10: Something Is Wrong on This Machine | `#itp-triage` |
+| 107 | Field Projects: How They Work | `#itp-intro` |
+| 108 | P01: What Is Really on This USB Stick? | `#itp-magic` |
+| 109 | P02: Why Does This HTTPS Connection Fail? | `#itp-cert` |
+| 110 | P03: What Happened on the Wire? | `#itp-pcap` |
+| 111 | P04: What Will This Program Load and Do? | `#itp-binary` |
+| 112 | P05: What Does This Phishing Kit Hide? | `#itp-decode` |
+| 113 | P06: What Is Listening, and Who Can Reach It? | `#itp-inventory` |
+| 114 | P07: How Do I Reach the Machine I Cannot Reach? | `#itp-tunnels` |
+| 115 | P08: Make the Terminal Do the Boring Part | `#itp-api` |
+| 116 | P09: Get the Data Out of the Page | `#itp-extract` |
+| 117 | P10: Something Is Wrong on This Machine | `#itp-triage` |
 
 ### Capstones and next steps
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 112 | Capstone: netkit | `#capstone` |
-| 113 | Capstone: a LAN Dashboard | `#web-capstone` |
-| 114 | Where to Go From Here | `#next` |
+| 118 | Capstone: netkit | `#capstone` |
+| 119 | Capstone: a LAN Dashboard | `#web-capstone` |
+| 120 | Where to Go From Here | `#next` |
 
 
 ## Reference
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 115 | Cheat Sheets | `#cheats` |
-| 116 | Cisco IOS Cheat Sheet | `#cisco` |
-| 117 | Wireshark Cheat Sheet | `#wireshark-ref` |
-| 118 | Fixes | `#fixes` |
-
-
-## RF & Wireless Instruments
-
-| No. | Chapter | Route |
-| ---: | --- | --- |
-| 119 | Know Your Wi-Fi Adapter: Alfa AWUS036AXML | `#rfdev-alfa` |
-| 120 | Capture, Monitor Mode and Injection: Capabilities and Limits | `#rfdev-wifimon` |
-| 121 | SDR Fundamentals: RTL-SDR V3 and IQ Samples | `#sdr-basics` |
-| 122 | RF Decoding and Spectrum Measurements | `#sdr-decode` |
-| 123 | BLE and 802.15.4 with an nRF52840 Dongle | `#rfdev-nrf` |
-| 124 | RF Capstone: Scope, Evidence and a Wireless Report | `#rf-capstone` |
+| 121 | Cheat Sheets | `#cheats` |
+| 122 | Cisco IOS Cheat Sheet | `#cisco` |
+| 123 | Wireshark Cheat Sheet | `#wireshark-ref` |
+| 124 | Fixes | `#fixes` |

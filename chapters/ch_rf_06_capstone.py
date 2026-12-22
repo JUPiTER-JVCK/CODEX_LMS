@@ -137,7 +137,8 @@ c2:5e:10:00:00:01,pairs without MITM protection,ble-pairing.pcap:btsmp.mitm_flag
 
     H2('Sources and next steps', 'sources'),
     P('''The hardware statements come from Alfa’s product pages, the RTL-SDR Blog V3 datasheet, Nordic’s sniffer guides, the Zephyr board pages, Raytac’s user manual, and public driver discussions, all read in December 2026. Datasheets change and drivers change faster, so check before you quote a number.'''),
-    P('''To go deeper into the protocols, return to [Wi-Fi](#wifi), [Bluetooth and BLE](#ble) and [Zigbee, Thread and Matter](#lowpower). To design protection tests, continue with [Testing Wireless Security](#wltest).'''),
+    P('''To go deeper into the protocols, return to [Wi-Fi](#wifi), [Bluetooth and BLE](#ble) and [Zigbee, Thread and Matter](#lowpower). To design protection tests, use [Testing Wireless Security](#wltest).
+    Next in the book is Ethical Hacking. It starts with [Rules, Law and Your Lab](#hack-rules), where the scope and permission you practised here become formal rules of engagement.'''),
 ]
 
 CHAPTER = chapter('rf-capstone', 'RF Capstone: Scope, Evidence and a Wireless Report',

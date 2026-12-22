@@ -89,6 +89,12 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Security | `#netsec` | `fwlab`, `segmentlab` |
 | Security | `#tls` | `tls13`, `tlssuite` |
 | Security | `#ipsec` | `espbox`, `cryptoseq`, `ikeneg` |
+| RF & Wireless Instruments | `#rfdev-alfa` | `rfadapter` |
+| RF & Wireless Instruments | `#rfdev-wifimon` | `wcap` |
+| RF & Wireless Instruments | `#sdr-basics` | `rfiq`, `rffold` |
+| RF & Wireless Instruments | `#sdr-decode` | `rfadsb`, `rfsweep` |
+| RF & Wireless Instruments | `#rfdev-nrf` | `rfpins`, `wcap`, `rfchannel` |
+| RF & Wireless Instruments | `#rf-capstone` | `rfreport` |
 | Ethical Hacking | `#hack-rules` | `hkhero`, `hkscope`, `hkchain`, `hkmap`, `hklab` |
 | Ethical Hacking | `#hack-osint` | `hkhero`, `hkosint`, `hkct`, `hkentropy`, `hkexif`, `exifmap` |
 | Ethical Hacking | `#hack-dns` | `hkhero`, `sim`, `hkzone`, `hkdnslog`, `hkpoison`, `hkmail` |
@@ -118,9 +124,3 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Projects | `#itp-triage` | `itpkit`, `itpauth`, `itppath`, `itpredact` |
 | Reference | `#cisco` | `iosinfo`, `iosmodes` |
 | Reference | `#wireshark-ref` | `wsart` |
-| RF & Wireless Instruments | `#rfdev-alfa` | `rfadapter` |
-| RF & Wireless Instruments | `#rfdev-wifimon` | `wcap` |
-| RF & Wireless Instruments | `#sdr-basics` | `rfiq`, `rffold` |
-| RF & Wireless Instruments | `#sdr-decode` | `rfadsb`, `rfsweep` |
-| RF & Wireless Instruments | `#rfdev-nrf` | `rfpins`, `wcap`, `rfchannel` |
-| RF & Wireless Instruments | `#rf-capstone` | `rfreport` |

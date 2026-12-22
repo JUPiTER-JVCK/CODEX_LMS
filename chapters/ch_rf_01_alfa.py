@@ -159,7 +159,7 @@ On 5.15 the USB layer sees the device, so lsusb works, but the mt7921u driver on
 
 CHAPTER = chapter('rfdev-alfa', 'Know Your Wi-Fi Adapter: Alfa AWUS036AXML',
                   'Identify an adapter by its USB ID, driver and firmware, read what the kernel declares, and tell a declared capability from a proven one',
-                  'fixes', 60,
+                  'ipsec', 60,
                   ['Identify a Wi-Fi chip family from its USB ID, and say what the ID does not prove', 'Follow the layers from USB to iw and find the one that is broken', 'Read interface modes and the regulatory domain', 'Label a hardware claim by the evidence behind it'],
                   blocks, [('VID:PID', 'the USB vendor and product numbers a device reports'), ('regulatory domain', 'the kernel’s table of channels and power allowed in a country'), ('no-IR', 'a channel flag: listen, but do not transmit until an access point has been heard'),
                            ('nl80211', 'the Linux interface that iw and other tools use to talk to Wi-Fi drivers'), ('mac80211', 'the Linux code that handles 802.11 frames for many Wi-Fi drivers'), ('firmware blob', 'a program file the driver loads into a chip when it starts')],

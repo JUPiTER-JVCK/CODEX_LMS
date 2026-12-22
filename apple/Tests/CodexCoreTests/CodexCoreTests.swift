@@ -25,8 +25,9 @@ final class CodexCoreTests: XCTestCase {
         }
         XCTAssertNotNil(toc.specialPage(id: "atlas"))
         XCTAssertEqual(toc.chapter(id: "wifi")?.section, "Wireless")
-        XCTAssertEqual(toc.chapter(id: "fixes")?.num, 118, "the RF part comes after every earlier chapter")
-        XCTAssertEqual(toc.chapter(id: "rfdev-alfa")?.num, 119)
+        XCTAssertEqual(toc.chapter(id: "ipsec")?.num, 84)
+        XCTAssertEqual(toc.chapter(id: "rfdev-alfa")?.num, 85, "the RF part follows Security")
+        XCTAssertEqual(toc.chapter(id: "hack-rules")?.num, 91)
         XCTAssertEqual(toc.chapter(id: "rf-capstone")?.part, "rf")
         XCTAssertEqual(toc.chapter(id: "itp-intro")?.section, "Field Projects (iTERMiNAL)")
         XCTAssertNil(try XCTUnwrap(toc.chapter(id: "welcome")).section)

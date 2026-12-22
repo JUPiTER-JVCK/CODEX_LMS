@@ -10,8 +10,8 @@
   ["srv", "Servers & Cloud"],
   ["ai", "AI Engineering & Agents"],
   ["sec", "Security"],
+  ["rf", "RF & Wireless Instruments"],
   ["hack", "Ethical Hacking"],
   ["proj", "Projects"],
-  ["ref", "Reference"],
-  ["rf", "RF & Wireless Instruments"]
+  ["ref", "Reference"]
 ]

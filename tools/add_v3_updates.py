@@ -22,10 +22,10 @@ OUTCOMES = {
     'srv': ('servers', 'Operate a service and review an infrastructure plan.'),
     'ai': ('ai-foundations', 'Budget model requests, assemble streams and evaluate bounded agent tasks.'),
     'sec': ('crypto', 'Explain cryptography, certificates and protected transport.'),
+    'rf': ('rfdev-alfa', 'Read radio instruments critically and report only what the evidence supports.'),
     'hack': ('hack-rules', 'Apply rules of engagement and learn to check defensive controls in a lab.'),
     'proj': ('httpclient', 'Use Web Studio, the Field Projects and capstones to work from question to report.'),
     'ref': ('atlas', 'Look up commands, values and terms while practising.'),
-    'rf': ('rfdev-alfa', 'Read radio instruments critically and report only what the evidence supports.'),
 }
 
 
