@@ -4,7 +4,6 @@ from lib import *
 # configuration (an IAM policy, a container spec, an OAuth redirect list), never a live cloud account.
 
 blocks = [
-    P('See [AI Agents](#ai-agents/environment) for tool capability boundaries and permission checks.'),
     P('''Every chapter so far has been about one host, one protocol, one application. Most organisations today do not run a rack of servers you could point `nmap` at; they run identity providers, cloud consoles, container platforms and a supply chain of other people\'s code, stitched together by
     APIs and automation. The attack surface moved there with them, and so did real breaches: a leaked cloud key, an over-broad permission, a poisoned dependency and a stolen SSO session now cause more damage, more often, than a classic network exploit. This chapter is a map of that surface, built
     entirely from ideas the course has already given you, pointed at a bigger target.'''),
@@ -231,6 +230,8 @@ blocks = [
             'Redirect-URI validation protects the *provider\'s* side of the handoff. **Consent phishing** attacks the *user\'s* side of it: a real OAuth flow, through a real identity provider, asking a victim to grant a malicious but plausibly named third-party app permissions ("read your mail", "access your '
             'files") that look like a normal login prompt. No password or token is stolen; the user grants legitimate access to the wrong party, on purpose, because the request looked ordinary. There is no code to show for this one; the defence is entirely procedural: review what third-party apps your '
             'organisation\'s users have authorised, and treat an OAuth consent screen with the same suspicion [User and Identity Security](#hack-identity) taught for a phishing email, because it increasingly *is* one.'),
+    P('''The newest holder of such tokens is not a person. An **AI agent** reads your mail or changes your calendar with whatever rights you gave it, and a text it reads on the way can talk it into something else. [AI Agents](#ai-agents/environment) shows how to limit its tools,
+    and [AI Security](#ai-security/trifecta) which combination of rights is the dangerous one.'''),
 
     H2('The software supply chain', 'supply'),
     P('''[Node.js](#node) already taught you to read a `package.json` version range, and its semver-ranges lab showed exactly what `^`, `~` and a bare comparator each allow. Read that lesson again as a security control: every one of those ranges is a promise that **whoever

@@ -31,15 +31,19 @@ blocks = [
         ['**Control**', 'RTS, CTS, Acknowledgement', 'coordinates who may transmit; very short'],
         ['**Data**', 'Data, QoS Data, Null', 'carries your traffic (this is what gets encrypted)'],
     ], 'The three frame families'),
-    P('''A data or management frame starts with a header of up to 30 bytes. Open the capture in the workbench below and click the first packet (the **Beacon**) to see it laid out; this is the layout, with the sizes in bytes:'''),
-    ASCII('''
-      Frame Control   Duration   Address 1    Address 2     Address 3    Sequence    (Address 4)   (QoS)    Frame body    (FCS)
-      ⟪b:2⟫             ⟪d:2⟫          ⟪g:6⟫          ⟪g:6⟫           ⟪g:6⟫          ⟪y:2⟫          ⟪d:6, WDS only⟫  ⟪d:2⟫     ⟪w:variable⟫     ⟪d:4⟫
-      type, subtype   time the    receiver     transmitter   BSSID or     number and
-      and flags       air is      (who the     (who sent     source or    fragment
-                      reserved    frame is     it)           destination
-                                  for)
-    '''),
+    P('''A data or management frame starts with a header of 24 bytes, a few more if the optional fields are there. Open the capture in the workbench below and click the first packet (the **Beacon**) to see it laid out:'''),
+    TABLE(['Field', 'Bytes', 'Holds'], [
+        ['Frame Control', '2', 'type, subtype and flags'],
+        ['Duration', '2', 'how long the air is reserved, in microseconds'],
+        ['Address 1', '6', 'the receiver: who the frame is for'],
+        ['Address 2', '6', 'the transmitter: who sent it over the air'],
+        ['Address 3', '6', 'the BSSID, the original source or the final destination'],
+        ['Sequence Control', '2', 'the number of the frame and of its fragment'],
+        ['Address 4', '6', 'only between two access points that relay for each other (WDS)'],
+        ['QoS Control', '2', 'only in QoS data frames: their priority'],
+        ['Frame body', 'variable', 'the contents'],
+        ['FCS', '4', 'a checksum, often removed before you see the frame'],
+    ], 'An 802.11 frame, field by field'),
     P('''The **BSSID** is the access point\'s radio address and identifies one network cell; the **SSID** is the human name ("LabNet") carried inside beacons. Several access points can share one SSID and still have different BSSIDs, which is how roaming works. Which of Address 1, 2 and 3 holds what depends on two bits in Frame Control, **To DS** and **From DS**: a frame going from a client to the access point has To DS set, one coming back has From DS set.'''),
     P('''The capture carries a **Radiotap** header in front of every frame. That header is not sent over the air; it is metadata the capturing radio adds (signal strength, channel, rate). Here it is the minimum 8 bytes, `00 00 08 00 00 00 00 00`: version 0, a length of 8, and no optional fields. Wireshark reads the length (the little-endian 16-bit number at offset 2) and knows the real 802.11 frame starts 8 bytes in. The same idea, a capture-only header before the real protocol, comes back in [the BLE chapter](#ble) (a "phdr") and [the LoRa chapter](#lora) (LoRaTap).'''),
     CALLOUT('try', 'Read a Frame Control field by hand',

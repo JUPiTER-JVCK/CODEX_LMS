@@ -160,7 +160,7 @@ blocks = [
         ['**GCM** (Galois/counter)', 'CTR for encryption plus a GHASH-based tag', 'a unique 96-bit nonce', 'no', '**yes** (AEAD)', '**the default**: TLS, IPsec, SSH, cloud storage'],
         ['**CCM**', 'CTR plus CBC-MAC', 'a unique nonce', 'no', '**yes** (AEAD)', 'Wi-Fi (WPA2 CCMP), Bluetooth LE, IoT'],
         ['**XTS**', 'a tweakable mode where the block position is the tweak', 'the sector number', 'no', 'no (length-preserving)', 'disk encryption: FileVault, BitLocker, LUKS'],
-    ], 'Modes of operation'),
+    ]),
     P('''The difference between the modes is easiest to see as a question: *if one block changes, what else changes?* Try each mode, then switch to the decrypt side and damage a ciphertext block.'''),
     WIDGET('modeviz'),
     P('''The two chaining modes as data-flow pictures. In CBC each block depends on the one before it; in CTR the blocks are independent and the cipher only makes a keystream:'''),

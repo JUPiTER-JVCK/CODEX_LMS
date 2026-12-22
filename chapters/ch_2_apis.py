@@ -51,12 +51,12 @@ blocks = [
     P('''REST models a service as **resources** (nouns) that live at URLs, and uses the HTTP **method** as the verb. A collection and
     the items in it get two URL shapes, and five methods cover almost everything:'''),
     ASCII('''
-      ⟪w:collection⟫  /api/devices          GET    list (filter with ?type=server&online=true)
-                                         POST   create one ──▶ ⟪g:201 Created⟫ + Location: /api/devices/7
-      ⟪w:item⟫        /api/devices/7        GET    read it   ──▶ ⟪g:200⟫, or ⟪y:404⟫ if there is no 7
-                                         PUT    replace the whole thing
-                                         PATCH  change some fields
-                                         DELETE remove it  ──▶ ⟪g:204 No Content⟫
+      ⟪w:collection⟫  /api/devices          GET     list (filter with ?type=server&online=true)
+                                        POST    create one ──▶ ⟪g:201 Created⟫ + Location: /api/devices/7
+      ⟪w:item⟫        /api/devices/7        GET     read it   ──▶ ⟪g:200⟫, or ⟪y:404⟫ if there is no 7
+                                        PUT     replace the whole thing
+                                        PATCH   change some fields
+                                        DELETE  remove it ──▶ ⟪g:204 No Content⟫
       ⟪d:not a resource:⟫ /api/deleteDevice?id=7, /api/getDevices  (verbs in URLs fight HTTP)
     '''),
     P('''The **status code** is the first thing a client should read, because it says what kind of answer the body is. The first digit

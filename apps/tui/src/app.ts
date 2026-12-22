@@ -525,7 +525,7 @@ export class App {
     this.hits.clear();
     const p = new Painter(scr, theme, this.hits);
     p.hoverId = this.hoverId;
-    if (this.splashActive()) { drawSplash(p, this.now() - this.splashAt!, "A hands-on course for your Mac terminal"); return scr; }
+    if (this.splashActive()) { drawSplash(p, this.now() - this.splashAt!, "A hands-on course in computing"); return scr; }
     if (this.tooSmall) { this.drawTooSmall(p); return scr; }
     if (this.layoutW !== this.contentW()) this.relayout();
     this.scroll = clamp(this.scroll, 0, this.maxScroll());

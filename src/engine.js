@@ -41,12 +41,15 @@
   function phHTML(raw) { return esc(raw).replace(/\{\{(\w+)\}\}/g, function (m, k) { return chip(k); }); }
 
   /* ---------- inline markup ---------- */
+  // A browser may break a line after a hyphen, which would tear an option such as -noout in two.
+  function longCode(raw) { return raw.split(/(\s+)/).map(function (w) { return /^-./.test(w) && w.length < 28 ? '<span class="nb">' + phHTML(w) + '</span>' : phHTML(w); }).join(''); }
   function inl(t) {
     t = String(t == null ? '' : t); var out = '', re = /``[ ]?((?:[^`]|`(?!`))+?)[ ]?``|`([^`]+)`|\{\{(\w+)\}\}|\[\[([^\]]+)\]\]|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*\s][^*]*)\*/g, last = 0, m;
     while ((m = re.exec(t))) {
       out += esc(t.slice(last, m.index)); last = re.lastIndex;
-      if (m[1] !== undefined) out += '<code>' + esc(m[1]) + '</code>';
-      else if (m[2] !== undefined) out += '<code>' + phHTML(m[2]) + '</code>';
+      // Short code in a table stays on one line. A long command may wrap (class lc), or it would squeeze the other columns.
+      if (m[1] !== undefined) out += (m[1].length > 38 ? '<code class="lc">' : '<code>') + esc(m[1]) + '</code>';
+      else if (m[2] !== undefined) out += m[2].length > 38 ? '<code class="lc">' + longCode(m[2]) + '</code>' : '<code>' + phHTML(m[2]) + '</code>';
       else if (m[3]) out += chip(m[3]);
       else if (m[4]) out += '<kbd>' + esc(m[4]) + '</kbd>';
       else if (m[5]) out += '<a href="' + esc(m[6]) + '"' + (/^https?:/.test(m[6]) ? ' target="_blank" rel="noopener"' : '') + '>' + inl(m[5]) + '</a>';
@@ -257,7 +260,8 @@
     return '<div class="co co-' + k + '"><div class="ch">' + (b.title && KIND[k] ? esc(KIND[k]) + ': ' + inl(b.title) : inl(t)) + '</div>' + body + '</div>';
   }
   function tableHTML(b) {
-    return '<div class="tw"><table><thead><tr>' + b.head.map(function (c) { return '<th>' + inl(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + b.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + inl(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+    var id = b.title ? 'tbl' + (++uid) : '';
+    return (b.title ? '<div class="tcap" id="' + id + '">' + inl(b.title) + '</div>' : '') + '<div class="tw"><table' + (id ? ' aria-labelledby="' + id + '"' : '') + '><thead><tr>' + b.head.map(function (c) { return '<th>' + inl(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + b.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + inl(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
   }
   var ANC = ['var(--an1)', 'var(--an2)', 'var(--an3)', 'var(--an4)', 'var(--an5)', 'var(--an6)', 'var(--an7)', 'var(--an8)'];
   function anatomyHTML(b) {
@@ -410,7 +414,7 @@
     var bar = $('#pbar i'); if (bar) bar.style.width = (tot ? Math.round(dn * 100 / tot) : 0) + '%'; var pl = $('#plabel'); if (pl) pl.textContent = dn + ' of ' + tot + ' practice items done';
   }
   function buildNav() {
-    var o = '<a id="brand" href="#contents" title="Table of contents"><b>CODEX_LMS</b><span>A hands-on course for your Mac terminal</span></a><div class="pbar" id="pbar"><i></i></div><div id="plabel" style="padding:0 8px 6px;font:12px var(--font-ui);color:var(--mute)"></div>';
+    var o = '<a id="brand" href="#contents" title="Table of contents"><b>CODEX_LMS</b><span>A hands-on course in computing</span></a><div class="pbar" id="pbar"><i></i></div><div id="plabel" style="padding:0 8px 6px;font:12px var(--font-ui);color:var(--mute)"></div>';
     PARTS.forEach(function (p) {
       var list = chapterList().filter(function (c) { return c.part === p[0] && !c.front; });
       if (!list.length) return;

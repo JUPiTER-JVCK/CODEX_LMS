@@ -55,6 +55,15 @@ def apply_welcome(book, related):
     intro['text'] = 'The book has fifteen parts. Follow them in order or use this map to choose a starting point. The chapter numbers below match Contents, the web sidebar and the terminal reader.'
     diagram['code'] = '\n'.join(flow)
     table['rows'] = [[title, f'{span} · [Open {title}](#{target})', outcome] for _, title, span, target, outcome in rows]
+    # The time estimate follows the chapters' own numbers.
+    hours = {True: 0, False: 0}
+    for ch in related['chapters']:
+        hours[ch['part'] == 'proj'] += (ch.get('time') or 0) / 60
+    reading, projects = (5 * round(hours[key] / 5) for key in (False, True))
+    needs = next(block for block in blocks if block['t'] == 'table' and block['head'][0] == 'Item')
+    time = next(row for row in needs['rows'] if row[0] == 'Time')
+    time[1:] = [f'About {reading} hours of reading and practice for the whole book, and another {projects} for all the projects',
+                'Nobody has to do it all: the [map](#welcome/map) shows where to start. Each chapter lists its own estimate; work in sessions of 45 to 90 minutes']
 
 
 def main():

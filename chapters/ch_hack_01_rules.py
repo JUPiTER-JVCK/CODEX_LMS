@@ -110,7 +110,7 @@ blocks = [
     On a Mac this takes three kinds of software.'''),
     TABLE(['You need', 'Options on a Mac (Intel or Apple silicon)', 'Notes'], [
         ['An attacker machine', 'your Mac itself with Homebrew tools, or a **Kali Linux** virtual machine (Kali publishes ready-made ARM64 images for UTM and VMware Fusion)', 'macOS is fine for most of this course; a Linux VM is simpler for tools that want raw sockets and root'],
-        ['A hypervisor', '**UTM** (free, built on QEMU and Apple\'s virtualisation framework), VMware Fusion (free for personal use), Parallels', 'take a **snapshot** before every experiment; roll back instead of cleaning up'],
+        ['A hypervisor', '**UTM** (free, built on QEMU and Apple\'s virtualisation framework), VMware Fusion (free), Parallels', 'take a **snapshot** before every experiment; roll back instead of cleaning up'],
         ['A container runtime', 'Docker Desktop, OrbStack, or Colima (`brew install colima docker`)', 'the quickest way to run web targets; publish ports on `127.0.0.1` only'],
         ['Targets', 'OWASP Juice Shop, DVWA, WebGoat (web); VulnHub machines (OS-level); OverTheWire Bandit (SSH); PortSwigger Web Security Academy, TryHackMe, Hack The Box and picoCTF (hosted, free tiers)', 'hosted ranges are legal because the host invited you; still read their rules'],
     ], 'The pieces of a home lab'),

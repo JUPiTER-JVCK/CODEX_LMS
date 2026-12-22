@@ -18926,9 +18926,9 @@
    "id": "cheats",
    "num": 182,
    "title": "Cheat Sheets",
-   "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
+   "sub": "One-page lookup tables: shell, networking, HTTP, Python, git, the web, SQL, containers, certificates, regular expressions and AI",
    "part": "ref",
-   "time": 20,
+   "time": 30,
    "level": "basics",
    "sections": [
     {
@@ -19014,6 +19014,31 @@
     {
      "id": "css-cheat",
      "text": "CSS selectors and layout",
+     "level": 2
+    },
+    {
+     "id": "sql-cheat",
+     "text": "SQL",
+     "level": 2
+    },
+    {
+     "id": "run-cheat",
+     "text": "Containers, services and clusters",
+     "level": 2
+    },
+    {
+     "id": "keys-cheat",
+     "text": "Keys, certificates and hashes",
+     "level": 2
+    },
+    {
+     "id": "regex-cheat",
+     "text": "Regular expressions",
+     "level": 2
+    },
+    {
+     "id": "ai-cheat",
+     "text": "Data and AI",
      "level": 2
     },
     {

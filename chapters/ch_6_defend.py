@@ -323,10 +323,10 @@ blocks = [
     P('''Sooner or later a check will turn red. Panic destroys evidence; a routine does not. The classic phases (from the second revision of NIST SP 800-61; the third, of 2025, files the same work under the functions of NIST's Cybersecurity Framework)
     scale from a home lab to a company:'''),
     ASCII('''
-      ⟪w:PREPARE⟫ ──▶ ⟪y:DETECT & ANALYSE⟫ ──▶ ⟪r:CONTAIN⟫ ──▶ ⟪r:ERADICATE⟫ ──▶ ⟪g:RECOVER⟫ ──▶ ⟪b:LEARN⟫
-      backups,       is it real? what,       stop the       remove the     restore from    what let it
-      baselines,     when, how far?          spread         cause and      known-good,     happen? fix
-      logs on                                                persistence    watch closely   that first
+      ⟪w:PREPARE⟫ ───▶ ⟪y:DETECT & ANALYSE⟫ ──▶ ⟪r:CONTAIN⟫ ──▶ ⟪r:ERADICATE⟫ ──▶ ⟪g:RECOVER⟫ ──────▶ ⟪b:LEARN⟫
+      backups,     is it real? what,    stop the    remove the    restore from    what let it
+      baselines,   when, how far?       spread      cause and     known-good,     happen? fix
+      logs on                                       persistence   watch closely   that first
     '''),
     OL('**Do not power it off yet** if you can avoid it: memory holds running processes and connections. Disconnect the network instead (Wi-Fi off, cable out).',
        '**Write things down** as you go: times, what you saw, what you ran. Your notes are the timeline later.',

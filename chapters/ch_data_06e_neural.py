@@ -88,7 +88,7 @@ blocks = [
             print(f"after {epoch + 1:2} passes: {right} of {len(test)} unseen points right")
     '''),
     H2('Pictures: look at small patches', 'conv'),
-    P('A photo of 1,000 by 1,000 pixels has a million inputs. A neuron connected to all of them has a million weights, and it would have to learn what an edge looks like separately at every position. **Convolution** shares: one small filter, say 5 by 5, slides over the whole picture and reports where it found its pattern. Twenty-five weights, used forty thousand times.'),
+    P('A photo of 1,000 by 1,000 pixels has a million inputs. A neuron connected to all of them has a million weights, and it would have to learn what an edge looks like separately at every position. **Convolution** shares: one small filter, say 5 by 5, slides over the whole picture and reports where it found its pattern. Twenty-five weights, used almost a million times.'),
     P('A second layer slides over the reports of the first and finds combinations: a corner is two edges, a loop is several bends. Below is such a network with 5,994 weights. It was trained on 60,000 digits written by American pupils and census workers. Draw your own.'),
     WIDGET('digits'),
     P('Now try to break it. Draw a 7 with and without a bar. Draw a digit in the corner, very small, or lying on its side. Draw a letter. It will answer with confidence, because all it can say is one of ten digits. “None of these” was never among the options. Remember this whenever a system reports 99%.'),

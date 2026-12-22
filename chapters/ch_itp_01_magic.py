@@ -36,11 +36,11 @@ blocks = [
     P('''`backup.tar` is a gzip stream, not a tar. Gzip’s header can keep the file’s original name and time, so it tells you more than its own name does: `gzip -lN backup.tar` shows it was `accounts.csv`. `README` is text, but UTF-16 with a byte-order mark (`FF FE`), so `cat` shows letters separated by gaps; `iconv -f UTF-16 -t UTF-8 README` reads it.'''),
 
     H2('One file inside another', 'polyglot'),
-    P("The source registers 19 embedded carvers across 16 kinds and 15 format IDs. #HEX can also create a .iterminal-evidence bundle: a read-only payload, a record of SHA-256 and file metadata, and a hash-chained custody history. Export one from a working copy and retain the original."),
     P('''`holiday.png` opens as a picture, and it is one. But a PNG ends at its `IEND` chunk, and this file goes on: its image ends at byte ''' + str(HOL['png_end']) + ''' and a ZIP archive starts at byte ''' + str(HOL['zip_at']) + '''. Image viewers stop at `IEND`; ZIP readers start from the **end** of the file, where the central directory is, and do not care what comes first.
     So the same file is a valid PNG and a valid ZIP: a **polyglot**. It is an old way to slip files past a filter that only looks at the start.'''),
     SH('unzip -l holiday.png'),
     P('''#HEX → Files finds it the other way, by scanning for signatures anywhere in the file, and reports a find that starts after the end of the first one. Note the offsets in your notes: “ZIP at ''' + str(HOL['zip_at']) + ''', two entries under `keys/`”. Then extract to a separate folder and read what is there.'''),
+    P("The scanner has 19 patterns for 16 kinds of content. For evidence that has to convince others, #HEX offers a second step: **Evidence…** packs a file into a folder that ends in `.iterminal-evidence`. It holds a read-only copy, the SHA-256 and the file’s own data, and a history in which every entry contains the hash of the one before. Make it from your working copy and leave the original alone. [P11](#itp-site) uses it."),
 
     H2('A file as a picture', 'map'),
     P('''Some files have no signature at all. `vault.bin` is ''' + '{:,}'.format(meta(PJ, 'vault.bin')['size']) + ''' bytes of something. Is it text? An image? Encrypted? **Entropy** answers part of that: how evenly the 256 byte values are used, from 0 bits per byte (one value repeated) to 8 (every value equally likely).

@@ -376,7 +376,7 @@ blocks = [
         ['**Rotate**', 'on a schedule and after any suspicion; support overlapping old and new keys', 'a key unchanged for ten years because nobody knows what uses it'],
         ['**Revoke / retire**', 'revoke the certificate; stop trusting the key; remove it from every store', 'revoking the certificate but leaving the old key valid for decryption'],
         ['**Destroy**', 'securely erase it. Destroying the only key to an encrypted store is **crypto-shredding**: the data is gone for good', 'keeping copies "just in case"'],
-    ], 'Key lifecycle'),
+    ]),
     P('''**Key escrow** is the deliberate storing of a copy of a key with a trusted party so data can be recovered if the owner loses it: your FileVault recovery key escrowed to your organisation's MDM, or an enterprise holding copies of S/MIME decryption keys. The trade-off is plain: escrow protects against loss and against a departed employee, and creates a second place where the key can be stolen or compelled. Good escrow
     splits the key so that **no single person** can use it. The classic way is **Shamir's secret sharing**: split a secret into *n* shares so that any *k* of them recover it, and any *k − 1* reveal nothing at all. It hides the secret as the constant term of a random polynomial of degree *k − 1*, and the shares are points on that polynomial:'''),
     RUN('''

@@ -181,6 +181,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Projects | `#itp-site` | `itpkit`, `itpshop`, `itpzone` |
 | Projects | `#itp-phone` | `itpkit`, `itpepoch`, `itpdb` |
 | Projects | `#itp-slow` | `itpkit`, `itpslow` |
+| Reference | `#cheats` | `sqlplay` |
 | Reference | `#cisco` | `iosinfo`, `iosmodes` |
 | Reference | `#wireshark-ref` | `wsart` |
 | Reference | `#posters` | `poster` |

@@ -22,13 +22,14 @@ blocks = [
     H2('Blocks linked by hashes', 'chain'),
     P('''A **block** holds some data (transactions), a number called the **nonce** (more on that below), and the **hash of the previous block**. Its own hash covers all of that, so the chain looks like this:'''),
     ASCII('''
-      ⟪b:block 0 (genesis)⟫          ⟪b:block 1⟫                    ⟪b:block 2⟫
-      prev:  000000…              prev:  ⟪g:hash of block 0⟫      prev:  ⟪g:hash of block 1⟫
-      data:  alice pays bob 5     data:  bob pays carol 2     data:  carol pays dan 1
-      nonce: 496                  nonce: 5179                 nonce: 858
-      hash:  ⟪y:000385eb…⟫  ─────────▶  hash:  ⟪y:00029a7a…⟫  ─────────▶  hash:  ⟪y:000dd3ab…⟫
+      ⟪b:block 0 (genesis)⟫              ⟪b:block 1⟫                        ⟪b:block 2⟫
+      prev:  000000…                 prev:  ⟪g:hash of block 0⟫         prev:  ⟪g:hash of block 1⟫
+      data:  alice pays bob 5        data:  bob pays carol 2        data:  carol pays dan 1
+      nonce: 496                     nonce: 5179                    nonce: 858
+      hash:  ⟪y:000385eb…⟫ ────────────▶ hash:  ⟪y:00029a7a…⟫ ────────────▶ hash:  ⟪y:000dd3ab…⟫
 
-      ⟪d:change one word of block 1 and its hash changes; block 2's "prev" no longer matches; so block 2's hash changes, and so on to the end.⟫
+      ⟪d:change one word of block 1 and its hash changes; block 2's "prev" no longer matches;⟫
+      ⟪d:so block 2's hash changes, and so on to the end⟫
     '''),
     RUN('''
     import hashlib

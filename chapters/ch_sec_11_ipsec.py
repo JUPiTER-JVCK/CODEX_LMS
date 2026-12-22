@@ -146,17 +146,17 @@ blocks = [
     H2('IKEv2: how the keys get there', 'ike'),
     P('''IPsec does not use a fixed key. **IKEv2** (RFC 7296) negotiates algorithms, authenticates both peers, runs a **Diffie-Hellman** exchange and derives the keys for the IKE SA and the first Child SA, in four messages (two *request/response* pairs). Compare IKEv1, which needed nine messages in main mode and quick mode.'''),
     ASCII('''
-      initiator                                                               responder
+      initiator                                                                 responder
 
-      ⟪b:IKE_SA_INIT⟫   ──▶  HDR, SAi1 (proposals), KEi (DH public value), Ni (nonce)
-                          ◀──  HDR, SAr1 (the chosen proposal), KEr, Nr, [CERTREQ]
-                          ⟪d:both sides now run Diffie-Hellman and derive keys. Everything after this is ENCRYPTED.⟫
+      ⟪b:IKE_SA_INIT⟫      ──▶  HDR, SAi1 (proposals), KEi (DH public value), Ni (nonce)
+                       ◀──  HDR, SAr1 (the chosen proposal), KEr, Nr, [CERTREQ]
+                            ⟪d:both sides now run Diffie-Hellman and derive keys. Everything after this is ENCRYPTED.⟫
 
-      ⟪g:IKE_AUTH⟫      ──▶  IDi, [CERT], AUTH, SAi2, TSi, TSr          ⟪d:prove who I am; propose the Child SA and traffic selectors⟫
-                          ◀──  IDr, [CERT], AUTH, SAr2, TSi, TSr          ⟪d:prove who I am; accept; the tunnel is up⟫
+      ⟪g:IKE_AUTH⟫         ──▶  IDi, [CERT], AUTH, SAi2, TSi, TSr    ⟪d:prove who I am; propose the Child SA and traffic selectors⟫
+                       ◀──  IDr, [CERT], AUTH, SAr2, TSi, TSr    ⟪d:prove who I am; accept; the tunnel is up⟫
 
-      ⟪y:CREATE_CHILD_SA⟫ ──▶ …   ⟪d:later: a rekey, or another Child SA, optionally with a fresh DH (PFS)⟫
-      ⟪y:INFORMATIONAL⟫   ──▶ …   ⟪d:liveness checks (DPD), deleting an SA, error notifications⟫
+      ⟪y:CREATE_CHILD_SA⟫  ──▶  …   ⟪d:later: a rekey, or another Child SA, optionally with a fresh DH (PFS)⟫
+      ⟪y:INFORMATIONAL⟫    ──▶  …   ⟪d:liveness checks (DPD), deleting an SA, error notifications⟫
     '''),
     P('''The same exchange step by step, with what each message carries and what an observer learns:'''),
     WIDGET('cryptoseq', name='ikev2'),

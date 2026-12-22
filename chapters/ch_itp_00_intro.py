@@ -81,8 +81,6 @@ blocks = [
     P('''The **Answer** is two or three sentences, written last. The **Findings** table is ordered by what to fix first, not by when you found it. **Evidence** is enough for someone else to repeat your work: the file hashes, the commands and their times.'''),
 
     H2('How the tool is used here', 'tool'),
-    P("iTERMiNAL has 15 side panels. Seven are pinned by default: Tasks, Browser, Files, Notes, Web Studio, #HEX and Command Studio. Settings has 14 pages in the Workspace, Panels and System groups. Web Studio → Network groups 13 pages in Summary, Diagnostics, Local Network and Infrastructure."),
-    P("Command Studio has seven sections for offline reference, building, explaining, validating, learning, history and saved work."),
     P('''iTERMiNAL is a macOS terminal with panels for bytes, HTTP, containers and remote machines built in. The projects use it because it puts each kind of evidence one shortcut away, but every step also gives the ordinary command (`xxd`, `file`, `openssl`, `tshark`, `otool`, `lsof`, `ssh`, `curl`) that does the same job. If you are on Linux, or prefer the command line, you lose speed, not the project.'''),
     TABLE(['Panel', 'Open with', 'Used in'], [
         ['#HEX (bytes of a file: Structure, Map, Files, Find, Strings, Compare, Inspector, Evidence…)', 'View → Toggle #HEX Panel, ⌥⌘Y', 'P01, P03, P04, P11, P12'],
@@ -93,6 +91,7 @@ blocks = [
         ['Local API, Automations', 'Settings → Security; Settings → Automations', 'P08'],
         ['Environment, Analyze Log…', 'the shell menu; the Files panel', 'P10'],
     ], title='Panels'),
+    P("To find your way: there are 15 side panels, and seven of them are pinned from the start (Tasks, Browser, Files, Notes, Web Studio, #HEX and Command Studio). Settings has 14 pages in three groups, Workspace, Panels and System. In Web Studio, **Network** alone has 13 pages in four groups: Summary, Diagnostics, Local Network and Infrastructure. **Command Studio** is about commands themselves: look one up offline, build it, have it explained and checked, practise it, and find it again later."),
     CALLOUT('note', 'The labs on these pages are models',
             'Each lab runs in this page, on the project’s own files, and follows the tool’s rules as they are written in its source. A model can be wrong where the program is right, so when you do a project, do it in the real tool (or with the real command) and use the lab to understand what you see.'),
 

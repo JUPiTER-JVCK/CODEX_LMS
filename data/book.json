@@ -19,12 +19,12 @@
    "blocks": [
     {
      "t": "p",
-     "text": "This book turns a Mac into a networking and Python lab. You will type commands in Terminal, write scripts in PyCharm, watch packets cross your own network, and finish by building a command-line toolkit that scans, resolves, probes and reports. Nothing here is meant to be only read. Every section ends in something you type, and the reading is kept short so the typing starts early.",
+     "text": "This book turns a Mac into a lab. You start at the command line, learn to program, and follow your own network traffic packet by packet. From there it goes on to databases and machine learning, websites, servers and containers, AI applications, security and radio. Nothing here is meant only to be read. Every section ends in something you type, operate or build, and the reading is kept short so that you start early.",
      "line": 13
     },
     {
      "t": "p",
-     "text": "You do not need prior experience with the shell or with Python. You do need patience with error messages, because the fastest way to learn a system is to poke it, watch it complain, and work out why. This chapter is ten minutes that save hours later: how the page behaves, how the book is organized, and the habits that keep experiments safe.",
+     "text": "You do not need prior experience with the shell or with programming. You do need patience with error messages, because the fastest way to learn a system is to poke it, watch it complain, and work out why. This chapter is ten minutes that save hours later: how the page behaves, how the book is organized, and the habits that keep experiments safe.",
      "line": 15
     },
     {
@@ -62,8 +62,8 @@
       ],
       [
        "Disk space",
-       "About 10 GB free",
-       "Xcode command line tools, Homebrew packages, PyCharm and Wireshark"
+       "About 10 GB free, and another 10 GB if you want to run containers and a language model on your own Mac",
+       "Xcode command line tools, Homebrew packages, PyCharm and Wireshark; later Docker and a model file"
       ],
       [
        "Internet access",
@@ -77,8 +77,8 @@
       ],
       [
        "Time",
-       "Roughly 129 hours of reading and practice for the whole book, plus time for the projects",
-       "Each chapter lists its own estimate; work in sessions of 45 to 90 minutes"
+       "About 235 hours of reading and practice for the whole book, and another 65 for all the projects",
+       "Nobody has to do it all: the [map](#welcome/map) shows where to start. Each chapter lists its own estimate; work in sessions of 45 to 90 minutes"
       ]
      ],
      "title": "",
@@ -244,6 +244,21 @@
        "Web playground with a **DevTools** drawer",
        "HTML, CSS and JavaScript editors, a live page, and Console, Elements, Network and Storage panes",
        "Change the code, click elements, type JavaScript into the console, watch requests"
+      ],
+      [
+       "**Lab** with an **Expand** button",
+       "A model of one mechanism that you operate: a connection being opened, a database index, a cipher, a neural network. It runs in the page and sends nothing",
+       "Predict what will happen, then press **▶** or go one step at a time. Change one setting and watch what else changes"
+      ],
+      [
+       "**Run** button on SQL",
+       "A real SQLite database with its own tables, running in the page",
+       "Change the query and run it again; **Reset** brings the first version back"
+      ],
+      [
+       "**Project files**",
+       "A `.zip` with everything a project needs: captures, logs, programs, small servers",
+       "Download it, unzip it where the project says, and read its README first"
       ]
      ],
      "title": "",
@@ -5965,7 +5980,7 @@
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  Application   [ HTTP request: GET / HTTP/1.1 ...                    ]       message\n  Transport     [⟪g:TCP 20⟫][ HTTP request ...                          ]       segment\n  Internet      [⟪y:IP 20⟫][⟪g:TCP 20⟫][ HTTP request ...                ]       packet\n  Link          [⟪c:Ethernet 14⟫][⟪y:IP 20⟫][⟪g:TCP 20⟫][ HTTP request ... ][⟪c:FCS 4⟫]   frame\n\n  header sizes in bytes (minimum); FCS = frame check sequence, a 4-byte error check",
+     "code": "  Application   [ HTTP request: GET / HTTP/1.1 ...                    ]           message\n  Transport     [⟪g:TCP 20⟫][ HTTP request ...                            ]           segment\n  Internet      [⟪y:IP 20⟫][⟪g:TCP 20⟫][ HTTP request ...                     ]           packet\n  Link          [⟪c:Ethernet 14⟫][⟪y:IP 20⟫][⟪g:TCP 20⟫][ HTTP request ...        ][⟪c:FCS 4⟫]    frame\n\n  header sizes in bytes (minimum); FCS = frame check sequence, a 4-byte error check",
      "line": 57
     },
     {
@@ -10430,7 +10445,7 @@
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": " compiled (C, Rust, Go)                            interpreted (zsh, Python)\n\n ⟪c:source⟫ ──▶ ⟪y:compiler⟫ ──▶ ⟪g:machine code file⟫ ──▶ CPU      ⟪c:source⟫ ──▶ ⟪y:interpreter⟫ ──▶ CPU\n   once, ahead of time        run many times             read and executed line by line, every run",
+     "code": " compiled (C, Rust, Go)                                  interpreted (zsh, Python)\n\n ⟪c:source⟫ ──▶ ⟪y:compiler⟫ ──▶ ⟪g:machine code file⟫ ──▶ CPU       ⟪c:source⟫ ──▶ ⟪y:interpreter⟫ ──▶ CPU\n   once, ahead of time        run many times             read and executed line by line, every run",
      "line": 25
     },
     {
@@ -13076,7 +13091,7 @@
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  you ──keys──▶ ⟪c:Terminal.app⟫ ──▶ ⟪y:pseudo-terminal⟫ ──▶ ⟪g:zsh⟫ ──fork + exec──▶ ⟪m:ls, ping, python3 ...⟫\n                 draws the window,    a kernel device,      reads lines, expands them,    ordinary programs\n                 sends your keys,     the two ends of a     runs commands, keeps          with stdin, stdout,\n                 shows the output     fake serial cable     variables and history         stderr",
+     "code": "  you ──keys──▶ ⟪c:Terminal.app⟫ ──────▶ ⟪y:pseudo-terminal⟫ ───▶ ⟪g:zsh⟫ ──────fork + exec───────▶ ⟪m:ls, ping, python3 ...⟫\n                draws the window,    a kernel device,     reads lines, expands them,    ordinary programs\n                sends your keys,     the two ends of a    runs commands, keeps          with stdin, stdout,\n                shows the output     fake serial cable    variables and history         stderr",
      "line": 23
     },
     {
@@ -39705,7 +39720,7 @@
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "   request (client to server)                     response (server to client)\n\n   GET /data/ HTTP/1.1          ⟪c:request line⟫        HTTP/1.1 200 OK            ⟪c:status line⟫\n   Host: localhost:8000         ⟪y:headers⟫             Content-Type: text/html    ⟪y:headers⟫\n   User-Agent: curl/8.7.1                              Content-Length: 412\n   Accept: */*                                         Date: Thu, 08 Oct 2026 ...\n                                ⟪d:blank line ends⟫                                ⟪d:blank line ends⟫\n   (body, for POST/PUT)         ⟪g:body⟫                <!DOCTYPE html> ...       ⟪g:body⟫",
+     "code": "   request (client to server)                      response (server to client)\n\n   GET /data/ HTTP/1.1          ⟪c:request line⟫       HTTP/1.1 200 OK              ⟪c:status line⟫\n   Host: localhost:8000         ⟪y:headers⟫            Content-Type: text/html      ⟪y:headers⟫\n   User-Agent: curl/8.7.1                          Content-Length: 412\n   Accept: */*                                     Date: Thu, 08 Oct 2026 ...\n                                ⟪d:blank line ends⟫                                 ⟪d:blank line ends⟫\n   (body, for POST/PUT)         ⟪g:body⟫               <!DOCTYPE html> ...          ⟪g:body⟫",
      "line": 23
     },
     {
@@ -97451,7 +97466,7 @@
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": " Queueing / Stalled    waiting for a free connection (browsers allow about 6 per host on HTTP/1.1)\n DNS Lookup            name → address                         curl: time_namelookup\n Initial connection    TCP handshake (and TLS, shown as SSL)  curl: time_connect, time_appconnect\n Request sent          the request bytes leave\n ⟪y:Waiting for server response⟫  server think time: ⟪y:TTFB⟫       curl: time_starttransfer − time_appconnect\n Content Download      the body arrives                       curl: time_total − time_starttransfer",
+     "code": " Queueing / Stalled           waiting for a free connection (browsers allow about 6 per host on HTTP/1.1)\n DNS Lookup                   name → address                         curl: time_namelookup\n Initial connection           TCP handshake (and TLS, shown as SSL)  curl: time_connect, time_appconnect\n Request sent                 the request bytes leave\n ⟪y:Waiting for server response⟫  the server thinks: ⟪y:TTFB⟫                curl: time_starttransfer − time_appconnect\n Content Download             the body arrives                       curl: time_total − time_starttransfer",
      "line": 587
     },
     {
@@ -105015,7 +105030,7 @@
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "  your code                         server.js, top.js, Express, npm packages\n ────────────────────────────────────────────────────────────────────────────────\n  Node standard library (JS)        ⟪c:node:fs  node:http  node:net  node:stream  node:child_process⟫\n ────────────────────────────────────────────────────────────────────────────────\n  bindings (C++)                    turn a JS call into a C/C++ call and back\n ────────────────────────────────────────────────────────────────────────────────\n  ⟪y:V8⟫                ⟪g:libuv⟫                         llhttp   OpenSSL   zlib   c-ares\n  parses, compiles,   event loop, timers, sockets,    HTTP     TLS       gzip   DNS\n  runs JS, GC         thread pool (fs, dns.lookup)    parser\n ────────────────────────────────────────────────────────────────────────────────\n  macOS kernel: kqueue, sockets, files, processes",
+     "code": "  your code                         server.js, top.js, Express, npm packages\n ────────────────────────────────────────────────────────────────────────────────\n  Node standard library (JS)        ⟪c:node:fs  node:http  node:net  node:stream  node:child_process⟫\n ────────────────────────────────────────────────────────────────────────────────\n  bindings (C++)                    turn a JS call into a C/C++ call and back\n ────────────────────────────────────────────────────────────────────────────────\n  ⟪y:V8⟫                 ⟪g:libuv⟫                         llhttp   OpenSSL   zlib   c-ares\n  parses, compiles,  event loop, timers, sockets,  HTTP     TLS       gzip   DNS\n  runs JS, GC        thread pool (fs, dns.lookup)  parser\n ────────────────────────────────────────────────────────────────────────────────\n  macOS kernel: kqueue, sockets, files, processes",
      "line": 23
     },
     {
@@ -114387,23 +114402,24 @@
   {
    "id": "cheats",
    "title": "Cheat Sheets",
-   "sub": "One-page lookup tables for the shell, networking, HTTP, permissions, Python, pip, git and web development",
+   "sub": "One-page lookup tables: shell, networking, HTTP, Python, git, the web, SQL, containers, certificates, regular expressions and AI",
    "part": "ref",
    "num": "",
-   "time": 20,
+   "time": 30,
    "level": "basics",
    "goals": [
     "Look up a shell, zsh or networking command by task in under a minute",
     "Read a subnet, port, status code or permission value straight from a table",
     "Recall Python syntax, built-ins and venv commands without leaving the terminal",
     "Copy a ready-made pipeline from the quick-recipes section and adapt it",
-    "Find a JavaScript, DOM, DevTools, Node.js, XPath or CSS idiom in seconds"
+    "Find a JavaScript, DOM, DevTools, Node.js, XPath or CSS idiom in seconds",
+    "Find a query, a container or certificate command, a pattern or the right quality measure by what you want to do"
    ],
    "file": "90-cheats.gm",
    "blocks": [
     {
      "t": "p",
-     "text": "This chapter is for lookup, not for reading front to back. Each section is one page of tables and short code blocks, ordered the way you reach for them: move around, shape text, edit the command line, test the network, then the reference numbers (ports, subnets, status codes, permissions) then Python, pip and git, and finally the web: JavaScript, the DOM, DevTools, Node.js and npm, XML and CSS. Nothing here is explained from scratch. When a row is unfamiliar, the link at the top of each section goes to the chapter that teaches it, and the Command Atlas has the full card.",
+     "text": "This chapter is for lookup, not for reading front to back. Each section is one page of tables and short code blocks, ordered the way you reach for them: move around, shape text, edit the command line, test the network, then the reference numbers (ports, subnets, status codes, permissions) then Python, pip and git, then the web: JavaScript, the DOM, DevTools, Node.js and npm, XML and CSS. The last five are SQL, containers and servers, keys and certificates, regular expressions, and data and AI. Nothing here is explained from scratch. When a row is unfamiliar, the link at the top of each section goes to the chapter that teaches it, and the Command Atlas has the full card.",
      "line": 13
     },
     {
@@ -116553,6 +116569,12 @@
        "what is allowed (CORS preflight)",
        "yes",
        "yes"
+      ],
+      [
+       "`QUERY`",
+       "read, with the question in the body (RFC 10008, new in 2026)",
+       "yes",
+       "yes"
       ]
      ],
      "title": "",
@@ -117349,7 +117371,7 @@
     },
     {
      "t": "p",
-     "text": "Taught in [Thinking like a programmer](#thinking).",
+     "text": "Taught in [Thinking like a programmer](#thinking) and [GitHub](#github).",
      "line": 804
     },
     {
@@ -117414,6 +117436,18 @@
       [
        "Remotes",
        "`git remote -v`, `git push -u origin {{branch}}`, `git pull`, `git fetch`"
+      ],
+      [
+       "What this branch adds to `main`",
+       "`git log --oneline main..HEAD` for the commits, `git diff main...HEAD` for the changes"
+      ],
+      [
+       "Bring `main` into this branch",
+       "`git fetch origin`, then `git merge origin/main`"
+      ],
+      [
+       "Find the commit that broke it",
+       "`git bisect start`, `git bisect bad`, `git bisect good {{branch}}` (a commit that still worked), and `git bisect reset` at the end"
       ],
       [
        "Unstage a file",
@@ -118027,6 +118061,890 @@
     {
      "t": "h",
      "level": 2,
+     "text": "SQL",
+     "id": "sql-cheat",
+     "line": 2
+    },
+    {
+     "t": "p",
+     "text": "Taught in [SQL and Relational Databases](#sql), [SQL for Analysis](#sql-analytics) and [Inside a Database](#db-engine). The examples use the practice network, so you can try any of them in the box at the end of this section.",
+     "line": 4
+    },
+    {
+     "t": "table",
+     "head": [
+      "Step",
+      "Clause",
+      "Remember"
+     ],
+     "rows": [
+      [
+       "1",
+       "`FROM`, `JOIN … ON`",
+       "builds the rows first; a join on the wrong columns multiplies them"
+      ],
+      [
+       "2",
+       "`WHERE`",
+       "judges single rows: no `count` or `sum` here, and in standard SQL no names given in `SELECT`"
+      ],
+      [
+       "3",
+       "`GROUP BY`",
+       "folds rows together"
+      ],
+      [
+       "4",
+       "`HAVING`",
+       "judges groups: `HAVING count(*) > 3`"
+      ],
+      [
+       "5",
+       "window functions and the `SELECT` list",
+       "every remaining row gets its values"
+      ],
+      [
+       "6",
+       "`DISTINCT`",
+       "removes duplicates"
+      ],
+      [
+       "7",
+       "`ORDER BY`",
+       "may use the names given in `SELECT`"
+      ],
+      [
+       "8",
+       "`LIMIT`",
+       "without `ORDER BY` you get arbitrary rows"
+      ]
+     ],
+     "title": "The order in which a query is worked out",
+     "line": 6
+    },
+    {
+     "t": "table",
+     "head": [
+      "You want",
+      "Write"
+     ],
+     "rows": [
+      [
+       "all devices, with their site if they have one",
+       "`SELECT d.name, s.name FROM devices d LEFT JOIN sites s ON s.id = d.site_id`"
+      ],
+      [
+       "devices per site, sites with none included",
+       "`SELECT s.name, count(d.id) FROM sites s LEFT JOIN devices d ON d.site_id = s.id GROUP BY s.id`"
+      ],
+      [
+       "devices that never had a ticket",
+       "`SELECT name FROM devices d WHERE NOT EXISTS (SELECT 1 FROM tickets t WHERE t.device_id = d.id)`"
+      ],
+      [
+       "sites with more than three devices",
+       "`SELECT site_id, count(*) FROM devices GROUP BY site_id HAVING count(*) > 3`"
+      ],
+      [
+       "the newest ticket of each device",
+       "`SELECT * FROM (SELECT t.*, row_number() OVER (PARTITION BY device_id ORDER BY opened DESC) AS n FROM tickets t) WHERE n = 1`"
+      ],
+      [
+       "each price as a share of the total",
+       "`SELECT name, 100.0 * price / sum(price) OVER () FROM devices`"
+      ],
+      [
+       "the change since the row before",
+       "`x - lag(x) OVER (PARTITION BY device_id ORDER BY taken_at)`"
+      ],
+      [
+       "a running total",
+       "`sum(minutes) OVER (ORDER BY started)`"
+      ],
+      [
+       "the average of the last seven rows",
+       "`avg(x) OVER (ORDER BY day ROWS 6 PRECEDING)`"
+      ],
+      [
+       "one column per kind",
+       "`count(*) FILTER (WHERE kind = 'ap') AS aps`"
+      ],
+      [
+       "duplicates",
+       "`SELECT name, count(*) FROM devices GROUP BY name HAVING count(*) > 1`"
+      ],
+      [
+       "0 instead of NULL",
+       "`coalesce(x, 0)`"
+      ],
+      [
+       "NULL instead of an error when dividing by zero",
+       "`x / nullif(y, 0)`"
+      ],
+      [
+       "insert, or update if it is there already",
+       "`INSERT INTO sites … ON CONFLICT (id) DO UPDATE SET city = excluded.city`"
+      ],
+      [
+       "change it only if that is still possible",
+       "`UPDATE seats SET free = free - 1 WHERE id = 7 AND free > 0`, then check how many rows changed"
+      ],
+      [
+       "see the rows a statement touched",
+       "`RETURNING *` at the end of `INSERT`, `UPDATE` or `DELETE`"
+      ],
+      [
+       "find out why it is slow",
+       "SQLite: `EXPLAIN QUERY PLAN SELECT …`; PostgreSQL: `EXPLAIN (ANALYZE) SELECT …`, which really runs the query"
+      ]
+     ],
+     "title": "How do I …?",
+     "line": 8
+    },
+    {
+     "t": "table",
+     "head": [
+      "Task",
+      "SQLite",
+      "PostgreSQL"
+     ],
+     "rows": [
+      [
+       "now",
+       "`datetime('now')`, in UTC",
+       "`now()`, with its time zone"
+      ],
+      [
+       "the day of a time",
+       "`date(t)`",
+       "`t::date`"
+      ],
+      [
+       "the first day of its month",
+       "`date(t, 'start of month')`",
+       "`date_trunc('month', t)`"
+      ],
+      [
+       "seven days ago",
+       "`datetime('now', '-7 days')`",
+       "`now() - interval '7 days'`"
+      ],
+      [
+       "seconds between two times",
+       "`unixepoch(b) - unixepoch(a)`",
+       "`extract(epoch FROM b - a)`"
+      ],
+      [
+       "the names of a group in one cell",
+       "`group_concat(name, ', ')`",
+       "`string_agg(name, ', ')`"
+      ],
+      [
+       "match text, upper or lower case",
+       "`name LIKE 'edge%'`",
+       "`name ILIKE 'edge%'`"
+      ],
+      [
+       "a regular expression",
+       "`name REGEXP '^edge'`, in the `sqlite3` program and where an extension adds it",
+       "`name ~ '^edge'`"
+      ],
+      [
+       "the 95th percentile",
+       "sort and count, see [Medians and percentiles](#sql-analytics/percentiles)",
+       "`percentile_cont(0.95) WITHIN GROUP (ORDER BY x)`"
+      ]
+     ],
+     "title": "The same task in two databases",
+     "line": 10
+    },
+    {
+     "t": "callout",
+     "kind": "danger",
+     "title": "Before every UPDATE and DELETE",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Write it as `SELECT count(*) FROM … WHERE …` first. If the number is the one you expected, turn the `SELECT` into the `DELETE`. A statement without `WHERE` hits every row. Between `BEGIN` and `COMMIT` you can still look at the result and type `ROLLBACK`.",
+       "line": 1
+      },
+      {
+       "t": "p",
+       "text": "In a program, values from outside go in as parameters (`WHERE name = ?`), never glued into the text. [SQL injection](#hack-web) is what happens otherwise.",
+       "line": 1
+      }
+     ],
+     "line": 16
+    },
+    {
+     "t": "widget",
+     "name": "sqlplay",
+     "args": {
+      "sql": "SELECT s.name, count(d.id) AS devices\nFROM sites s\nLEFT JOIN devices d ON d.site_id = s.id\nGROUP BY s.id;",
+      "db": "network",
+      "title": "Try a line",
+      "about": "The practice network: sites, devices, readings, outages, tickets and staff.",
+      "tasks": [
+       {
+        "ask": "Which device lost the most minutes to outages? Show its name and the sum.",
+        "answer": "SELECT d.name, sum(o.minutes) AS total FROM outages o JOIN devices d ON d.id = o.device_id GROUP BY d.id ORDER BY total DESC LIMIT 1",
+        "hint": "Join outages to devices, group by device, sort, keep one."
+       },
+       {
+        "ask": "Which sites have no devices?",
+        "answer": "SELECT s.name FROM sites s LEFT JOIN devices d ON d.site_id = s.id WHERE d.id IS NULL",
+        "hint": "Keep all sites, then look for the ones whose partner is missing."
+       },
+       {
+        "ask": "For each known cause of an outage, how long was the longest one? Show the cause and the minutes.",
+        "answer": "SELECT cause, max(minutes) AS longest FROM outages WHERE cause IS NOT NULL GROUP BY cause",
+        "hint": "One row per cause. Leave out the unknown ones before you group."
+       }
+      ],
+      "out": {
+       "cols": [
+        "name",
+        "devices"
+       ],
+       "rows": [
+        [
+         "East",
+         4
+        ],
+        [
+         "West",
+         3
+        ],
+        [
+         "North",
+         3
+        ],
+        [
+         "Harbour",
+         0
+        ]
+       ]
+      }
+     },
+     "line": 18
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "Containers, services and clusters",
+     "id": "run-cheat",
+     "line": 20
+    },
+    {
+     "t": "p",
+     "text": "Taught in [Server Basics](#servers), [Inside the Operating System](#os-internals) and [Containers and Kubernetes from the Inside](#containers).",
+     "line": 22
+    },
+    {
+     "t": "table",
+     "head": [
+      "Docker",
+      "Command"
+     ],
+     "rows": [
+      [
+       "start one and throw it away afterwards",
+       "`docker run --rm -it alpine sh`"
+      ],
+      [
+       "start one in the background, for this Mac only",
+       "`docker run -d --name web -p 127.0.0.1:8080:80 nginx`"
+      ],
+      [
+       "what runs, and on which ports",
+       "`docker ps`; `-a` shows the stopped ones too"
+      ],
+      [
+       "follow its output",
+       "`docker logs -f --tail 50 web`"
+      ],
+      [
+       "a shell inside",
+       "`docker exec -it web sh`"
+      ],
+      [
+       "why did it stop?",
+       "`docker inspect -f '{{.State.ExitCode}} {{.State.OOMKilled}}' web`"
+      ],
+      [
+       "take a file out",
+       "`docker cp web:/etc/nginx/nginx.conf .`"
+      ],
+      [
+       "stop it and remove it",
+       "`docker stop web && docker rm web`"
+      ],
+      [
+       "build an image",
+       "`docker build -t notes:1 .`"
+      ],
+      [
+       "a project of several containers",
+       "`docker compose up -d`, `docker compose logs -f`, `docker compose down`; `down -v` also deletes the volumes, and with them the data"
+      ],
+      [
+       "how much space it takes, and clean up",
+       "`docker system df`, `docker system prune`"
+      ]
+     ],
+     "title": "Containers",
+     "line": 24
+    },
+    {
+     "t": "table",
+     "head": [
+      "On a Linux server",
+      "Command"
+     ],
+     "rows": [
+      [
+       "is it running, and what did it say last?",
+       "`systemctl status nginx`"
+      ],
+      [
+       "restart it; reload its settings without dropping connections",
+       "`sudo systemctl restart nginx`; `sudo systemctl reload nginx`"
+      ],
+      [
+       "start it now and at every boot",
+       "`sudo systemctl enable --now nginx`"
+      ],
+      [
+       "follow its log",
+       "`journalctl -u nginx -f`"
+      ],
+      [
+       "errors since the last start of the machine",
+       "`journalctl -b -p err`"
+      ],
+      [
+       "everything that failed",
+       "`systemctl --failed`"
+      ],
+      [
+       "after editing a unit file",
+       "`sudo systemctl daemon-reload`, then restart the service"
+      ],
+      [
+       "jobs with a timetable",
+       "`systemctl list-timers`"
+      ],
+      [
+       "who listens on which port",
+       "`sudo ss -tlnp`"
+      ]
+     ],
+     "title": "Services with systemd",
+     "line": 26
+    },
+    {
+     "t": "table",
+     "head": [
+      "Kubernetes",
+      "Command"
+     ],
+     "rows": [
+      [
+       "what runs, everywhere",
+       "`kubectl get pods -A`"
+      ],
+      [
+       "why does it not start?",
+       "`kubectl describe pod NAME`, and read the events at the end"
+      ],
+      [
+       "its log, also from before the crash",
+       "`kubectl logs NAME`, `kubectl logs NAME --previous`"
+      ],
+      [
+       "a shell inside",
+       "`kubectl exec -it NAME -- sh`"
+      ],
+      [
+       "look at a change, then make it",
+       "`kubectl diff -f app.yaml`, `kubectl apply -f app.yaml`"
+      ],
+      [
+       "watch a new version arrive, or take it back",
+       "`kubectl rollout status deployment/web`, `kubectl rollout undo deployment/web`"
+      ],
+      [
+       "reach a service from this Mac",
+       "`kubectl port-forward service/web 8080:80`"
+      ],
+      [
+       "am I allowed to?",
+       "`kubectl auth can-i delete pods`"
+      ]
+     ],
+     "title": "Kubernetes",
+     "line": 28
+    },
+    {
+     "t": "table",
+     "head": [
+      "Exit status",
+      "Means"
+     ],
+     "rows": [
+      [
+       "0",
+       "finished without an error"
+      ],
+      [
+       "1 to 125",
+       "an error reported by the program; its manual says which. `timeout` uses 124 for “time is up”"
+      ],
+      [
+       "126, 127",
+       "found but not executable; not found"
+      ],
+      [
+       "137 = 128 + 9",
+       "killed by force, in a container usually because it needed more memory than it was allowed"
+      ],
+      [
+       "139 = 128 + 11",
+       "touched memory that was not its own (segmentation fault)"
+      ],
+      [
+       "143 = 128 + 15",
+       "was asked to stop, and did"
+      ]
+     ],
+     "title": "What an exit status tells you",
+     "line": 30
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "Keys, certificates and hashes",
+     "id": "keys-cheat",
+     "line": 32
+    },
+    {
+     "t": "p",
+     "text": "Taught in [Hashing and MACs](#crypto-hashing), [Digital Certificates and PKI](#crypto-pki), [TLS](#tls) and [SSH](#ssh). The `openssl` that comes with macOS is LibreSSL, which lacks some newer options. If one is unknown, use OpenSSL 3 from Homebrew (`brew install openssl@3`).",
+     "line": 34
+    },
+    {
+     "t": "table",
+     "head": [
+      "You want",
+      "Command"
+     ],
+     "rows": [
+      [
+       "the fingerprint of a file",
+       "`shasum -a 256 {{file}}`"
+      ],
+      [
+       "to check files against a list",
+       "`shasum -a 256 -c SHA256SUMS`"
+      ],
+      [
+       "a random secret",
+       "`openssl rand -base64 32`"
+      ],
+      [
+       "a new SSH key, and its fingerprint",
+       "`ssh-keygen -t ed25519 -C \"{{email}}\"`, `ssh-keygen -lf ~/.ssh/id_ed25519.pub`"
+      ],
+      [
+       "a private key for a server",
+       "`openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out key.pem`"
+      ],
+      [
+       "a request to a certificate authority",
+       "`openssl req -new -key key.pem -out site.csr -subj \"/CN=site.lab\" -addext \"subjectAltName=DNS:site.lab\"`"
+      ],
+      [
+       "a certificate for the lab, signed by itself",
+       "`openssl req -x509 -key key.pem -days 30 -out cert.pem -subj \"/CN=site.lab\" -addext \"subjectAltName=DNS:site.lab\"`"
+      ],
+      [
+       "everything in a certificate",
+       "`openssl x509 -in cert.pem -noout -text`"
+      ],
+      [
+       "only its names, issuer and dates",
+       "`openssl x509 -in cert.pem -noout -subject -issuer -dates -ext subjectAltName`"
+      ],
+      [
+       "will it expire within a week?",
+       "`openssl x509 -in cert.pem -noout -checkend 604800`; exit status 1 means yes"
+      ],
+      [
+       "what a server really sends",
+       "`openssl s_client -connect {{domain}}:443 -servername {{domain}} -showcerts </dev/null`"
+      ],
+      [
+       "to check a chain yourself",
+       "`openssl verify -CAfile root.pem -untrusted intermediate.pem cert.pem`"
+      ],
+      [
+       "do key and certificate belong together?",
+       "`openssl pkey -in key.pem -pubout | openssl sha256` and `openssl x509 -in cert.pem -noout -pubkey | openssl sha256` give the same value"
+      ],
+      [
+       "to sign a file, and to check it",
+       "`openssl dgst -sha256 -sign key.pem -out f.sig {{file}}`, `openssl dgst -sha256 -verify pub.pem -signature f.sig {{file}}`"
+      ],
+      [
+       "to encrypt a file with a password",
+       "`age -p -o notes.age notes.txt`, and back with `age -d -o notes.txt notes.age` (brew `age`)"
+      ]
+     ],
+     "title": "Commands",
+     "line": 36
+    },
+    {
+     "t": "table",
+     "head": [
+      "For",
+      "Take",
+      "No longer"
+     ],
+     "rows": [
+      [
+       "passwords in a database",
+       "Argon2id or scrypt",
+       "any fast hash, such as SHA-256 on its own"
+      ],
+      [
+       "the fingerprint of a file",
+       "SHA-256",
+       "MD5, SHA-1"
+      ],
+      [
+       "secret data",
+       "AES-256-GCM or ChaCha20-Poly1305, with a new nonce every time",
+       "DES, RC4, any cipher in ECB mode"
+      ],
+      [
+       "a message nobody may change",
+       "HMAC with SHA-256",
+       "a plain hash with the secret in front"
+      ],
+      [
+       "signatures",
+       "Ed25519, ECDSA P-256, or RSA with 3,072 bits",
+       "DSA, RSA with 1,024 bits"
+      ],
+      [
+       "agreeing on a key",
+       "X25519 together with ML-KEM-768",
+       "sending the key encrypted with RSA"
+      ],
+      [
+       "the whole connection",
+       "TLS 1.3",
+       "SSL, TLS 1.0 and 1.1"
+      ]
+     ],
+     "title": "What to choose today",
+     "line": 38
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "Regular expressions",
+     "id": "regex-cheat",
+     "line": 40
+    },
+    {
+     "t": "p",
+     "text": "Taught in [Regular expressions](#text/regex). `.` any character, `^` and `$` the ends of the line, `[abc]` one of these, `[^abc]` none of these, `*` any number, `+` at least one, `?` at most one, `{2,4}` two to four, `a|b` either, `( )` a group, `\\.` a real full stop. All tools below agree on these.",
+     "line": 42
+    },
+    {
+     "t": "table",
+     "head": [
+      "Meaning",
+      "`grep -E`, `sed -E`, `awk`",
+      "Python `re`",
+      "JavaScript"
+     ],
+     "rows": [
+      [
+       "a digit",
+       "`[0-9]`",
+       "`\\d`",
+       "`\\d`"
+      ],
+      [
+       "a letter, digit or underscore",
+       "`[[:alnum:]_]`",
+       "`\\w`, including é and ß",
+       "`\\w`, a to z only"
+      ],
+      [
+       "white space",
+       "`[[:space:]]`",
+       "`\\s`",
+       "`\\s`"
+      ],
+      [
+       "whole words",
+       "`grep -w`",
+       "`\\bword\\b`",
+       "`\\bword\\b`"
+      ],
+      [
+       "as little as possible",
+       "–",
+       "`.*?`",
+       "`.*?`"
+      ],
+      [
+       "a group with a name",
+       "–",
+       "`(?P<ip>…)`",
+       "`(?<ip>…)`"
+      ],
+      [
+       "followed by, not followed by",
+       "–",
+       "`(?=…)`, `(?!…)`",
+       "`(?=…)`, `(?!…)`"
+      ],
+      [
+       "ignore upper and lower case",
+       "`grep -i`",
+       "`re.search(p, s, re.I)`",
+       "`/…/i`"
+      ],
+      [
+       "all matches",
+       "`grep -o`",
+       "`re.findall(p, s)`",
+       "`s.matchAll(/…/g)`"
+      ],
+      [
+       "swap two words",
+       "`sed -E 's/(\\w+) (\\w+)/\\2 \\1/'` with GNU; `[A-Za-z]` for `\\w` on a Mac",
+       "`re.sub(r'(\\w+) (\\w+)', r'\\2 \\1', s)`",
+       "`s.replace(/(\\w+) (\\w+)/, '$2 $1')`"
+      ]
+     ],
+     "title": "Where the tools differ",
+     "line": 44
+    },
+    {
+     "t": "table",
+     "head": [
+      "Finds",
+      "Pattern",
+      "Careful"
+     ],
+     "rows": [
+      [
+       "something like an IPv4 address",
+       "`([0-9]{1,3}\\.){3}[0-9]{1,3}`",
+       "999.1.1.1 matches too; check it with `ipaddress`"
+      ],
+      [
+       "a date such as 2026-03-09",
+       "`[0-9]{4}-[0-9]{2}-[0-9]{2}`",
+       "month 13 matches too"
+      ],
+      [
+       "a time such as 07:30:12",
+       "`[0-9]{2}(:[0-9]{2}){2}`",
+       ""
+      ],
+      [
+       "a MAC address",
+       "`([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}`",
+       ""
+      ],
+      [
+       "text in quotes",
+       "`\"[^\"]*\"`",
+       "not if a quote is escaped inside"
+      ],
+      [
+       "a blank line",
+       "`^[[:space:]]*$`",
+       "Python and JavaScript: `^\\s*$`"
+      ],
+      [
+       "HTML, JSON, e-mail addresses",
+       "none",
+       "use a parser"
+      ]
+     ],
+     "title": "Ready to use",
+     "line": 46
+    },
+    {
+     "t": "code",
+     "lang": "run",
+     "attrs": {},
+     "code": "import re\n\nline = '203.0.113.7 - - [09/Mar/2026:07:30:12 +0000] \"GET /cart HTTP/1.1\" 404 512'\nm = re.search(r'^(?P<ip>\\S+) .*?\"(?P<method>[A-Z]+) (?P<path>\\S+)[^\"]*\" (?P<status>\\d{3})', line)\nprint(m.groupdict())\nprint(re.findall(r'\\d{2}', '07:30:12'))\nprint(re.sub(r'\\d+$', 'x', '203.0.113.7'))",
+     "out": "{'ip': '203.0.113.7', 'method': 'GET', 'path': '/cart', 'status': '404'}\n['07', '30', '12']\n203.0.113.x",
+     "line": 1
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "text": "Data and AI",
+     "id": "ai-cheat",
+     "line": 48
+    },
+    {
+     "t": "p",
+     "text": "Taught in [Data Science](#datascience), [Machine Learning](#ml), [Probability and Statistics](#stats), [Running Models](#ai-inference) and [Evaluating AI](#ai-evals).",
+     "line": 50
+    },
+    {
+     "t": "table",
+     "head": [
+      "Task",
+      "Number",
+      "Says"
+     ],
+     "rows": [
+      [
+       "yes or no, and yes is rare",
+       "precision = right alarms / all alarms",
+       "how far an alarm can be trusted"
+      ],
+      [
+       "",
+       "recall = right alarms / all real cases",
+       "how many of the real cases were noticed"
+      ],
+      [
+       "both in one",
+       "F1 = 2 × precision × recall / (precision + recall)",
+       "low as soon as one of them is low"
+      ],
+      [
+       "several classes of similar size",
+       "accuracy = right answers / all answers",
+       "worthless if 99% belong to one class"
+      ],
+      [
+       "a quantity",
+       "MAE, the average size of the error",
+       "in the unit of the quantity"
+      ],
+      [
+       "",
+       "RMSE, the root of the average squared error",
+       "the same, but large errors count more"
+      ],
+      [
+       "a search",
+       "recall at k; mean reciprocal rank",
+       "whether the right piece is among the first k; how far up it is"
+      ],
+      [
+       "a language model on its own",
+       "perplexity = e to the power of the loss",
+       "as unsure as if it chose among this many equal tokens"
+      ],
+      [
+       "two graders",
+       "Cohen’s kappa",
+       "agreement beyond chance: 0 is chance, 1 is perfect"
+      ],
+      [
+       "a pass rate",
+       "the Wilson interval",
+       "25 of 30 means about 66% to 93%"
+      ]
+     ],
+     "title": "Is it good? Pick the number first",
+     "line": 52
+    },
+    {
+     "t": "table",
+     "head": [
+      "You have",
+      "Begin with"
+     ],
+     "rows": [
+      [
+       "a table with numbers and categories",
+       "a linear model as a yardstick, then boosted trees"
+      ],
+      [
+       "no labels, and a hope for groups",
+       "k-means for round groups, DBSCAN for other shapes and for outliers"
+      ],
+      [
+       "pictures",
+       "a network somebody else has trained, adapted to your classes"
+      ],
+      [
+       "text and a clear task",
+       "a language model with a good prompt and twenty test cases"
+      ],
+      [
+       "questions about your own documents",
+       "the whole text in the prompt if it fits, otherwise [retrieval](#ai-rag)"
+      ],
+      [
+       "a rule you can write down",
+       "ordinary code"
+      ]
+     ],
+     "title": "Which model first?",
+     "line": 54
+    },
+    {
+     "t": "table",
+     "head": [
+      "Question",
+      "Rule of thumb"
+     ],
+     "rows": [
+      [
+       "How large is a model?",
+       "weights × bits / 8. Eight billion weights in 4 bits are 4 GB, with scales about 4.5 GB."
+      ],
+      [
+       "How fast can one chat be?",
+       "memory bandwidth / size of the model. 100 GB per second and 5 GB give at most 20 tokens a second."
+      ],
+      [
+       "How many tokens has a text?",
+       "in English one for every three or four characters; other languages and code need more. Count with the tool of your model."
+      ],
+      [
+       "In which order does a prompt go?",
+       "first what never changes, last the question, so that the cache can help"
+      ],
+      [
+       "How do I get valid JSON?",
+       "with a schema; then check the content in code"
+      ],
+      [
+       "When is an assistant dangerous?",
+       "if it has private data, reads strangers’ text and has a way out. Take one of the three away."
+      ],
+      [
+       "How reliable is a chain of steps?",
+       "multiply: ten steps of 95% each succeed 60% of the time"
+      ],
+      [
+       "How much more data for half the uncertainty?",
+       "four times as much"
+      ]
+     ],
+     "title": "Rules of thumb",
+     "line": 56
+    },
+    {
+     "t": "h",
+     "level": 2,
      "text": "Practice",
      "id": "practice",
      "line": 1003
@@ -118244,6 +119162,78 @@
        "answers": [],
        "why": "Unquoted `[socks]` is a glob pattern, so zsh stops with `no matches found`. Write `'requests[socks]'`.",
        "line": 1069
+      },
+      {
+       "q": "Which part of a query keeps only the groups with more than three rows?",
+       "options": [
+        {
+         "text": "`WHERE count(*) > 3`",
+         "ok": false
+        },
+        {
+         "text": "`HAVING count(*) > 3`",
+         "ok": true
+        },
+        {
+         "text": "`LIMIT 3`",
+         "ok": false
+        },
+        {
+         "text": "`ORDER BY count(*)`",
+         "ok": false
+        }
+       ],
+       "answers": [],
+       "why": "`WHERE` judges single rows before they are grouped. `HAVING` judges the groups.",
+       "line": 1
+      },
+      {
+       "q": "A container stopped with exit status 137. What is the most likely reason?",
+       "options": [
+        {
+         "text": "Its program was not found",
+         "ok": false
+        },
+        {
+         "text": "It finished normally",
+         "ok": false
+        },
+        {
+         "text": "It was killed because it needed more memory than it was allowed",
+         "ok": true
+        },
+        {
+         "text": "Its port was in use",
+         "ok": false
+        }
+       ],
+       "answers": [],
+       "why": "137 is 128 + 9: signal 9, which cannot be refused. Check with `docker inspect`, field `OOMKilled`.",
+       "line": 1
+      },
+      {
+       "q": "What does `-p 8080:80` do that `-p 127.0.0.1:8080:80` does not?",
+       "options": [
+        {
+         "text": "It opens the port to every network this computer is on",
+         "ok": true
+        },
+        {
+         "text": "It makes the container start faster",
+         "ok": false
+        },
+        {
+         "text": "It encrypts the traffic",
+         "ok": false
+        },
+        {
+         "text": "It publishes UDP as well",
+         "ok": false
+        }
+       ],
+       "answers": [],
+       "why": "Without an address Docker listens on all of them. Write the address whenever only this computer should have access.",
+       "line": 1
       }
      ],
      "line": 1042
@@ -118284,6 +119274,11 @@
      "term": "wildcard mask",
      "def": "the inverse of a subnet mask, used in access lists",
      "line": 1084
+    },
+    {
+     "term": "exit status",
+     "def": "the number a program leaves behind when it ends; 0 means success",
+     "line": 1
     }
    ]
   },

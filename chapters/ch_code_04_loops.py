@@ -9,7 +9,7 @@ blocks = [
     H2('Doing things again and again', 'why'),
     CALLOUT('why', 'Why loops exist', '''Almost every useful program repeats something. Copying a folder repeats "copy one file". A search engine repeats "compare this page with the question"
     millions of times. A game repeats "draw one frame" sixty times a second. Writing a loop instead of copying lines does three things: the program is **shorter**, it **adapts** (change a
-    single number and the repeat count changes), and it has **fewer places for a typo to hide**. Loops are also where computers get their speed: a loop that runs a billion times takes a few seconds.'''),
+    single number and the repeat count changes), and it has **fewer places for a typo to hide**. Loops are also where computers get their speed: a loop that runs a hundred million times takes a few seconds.'''),
     P('''There are two kinds of loop, and the difference is what decides when to stop. A **`for` loop** says "do this a known number of times,
     or once for each item". A **`while` loop** says "keep doing this for as long as something is true". You need both.'''),
 
@@ -149,7 +149,7 @@ blocks = [
     why the people who build search engines worry about them.'''),
 
     H2('Stopping early: break', 'break'),
-    P('''You do not always want a loop to run to the end. If you are searching for something and you have found it, carry on looking is waste. `break` leaves the loop at once and
+    P('''You do not always want a loop to run to the end. If you are searching for something and have found it, going on would be a waste of time. `break` leaves the loop at once and
     carries on with the line after it (`continue` is the cousin that skips to the next round instead).'''),
     STEP('Stop when you find it',
          '''

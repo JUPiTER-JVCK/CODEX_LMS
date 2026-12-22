@@ -16,18 +16,14 @@ blocks = [
         ['**Access**', 'scanning, exploiting an exposed service, lateral movement after a breach', 'the whole path', 'firewalls, segmentation, patching, least privilege, zero trust'],
     ], 'Threats on a network'),
     P('''No single control is enough, so you use several that fail differently: **defence in depth**. A firewall that drops everything but port 443 does nothing about a vulnerable web application; TLS does nothing about a stolen password; segmentation does nothing about a user who is tricked into running malware. The skill is choosing layers whose failures do not line up.'''),
-    ASCII('''
-      layer                   what protects it (the defences, from the wire up)
-
-      7  application          ⟪b:SSH⟫  ⟪b:S/MIME and PGP⟫ (message level)  web application firewall, proxies, input validation
-      4-6 transport / session ⟪b:TLS⟫  DTLS  QUIC (TLS 1.3 inside)   stateful firewalls, SYN cookies, rate limits
-      3  network              ⟪b:IPsec⟫  ⟪b:WireGuard⟫               packet filters and ACLs, uRPF, routing security
-      2  data link            ⟪b:WPA3⟫  ⟪b:MACsec (802.1AE)⟫         802.1X, port security, DHCP snooping, dynamic ARP inspection, VLANs
-      1  physical             locked rooms and cabinets, disabled ports, cable and tap detection
-
-      ⟪d:encryption protocols appear in the bold. Each one protects what is above it and nothing below.⟫
-    '''),
-    P('''That last line matters. **TLS** protects an application's data end to end, but a Wi-Fi attacker still sees the IP addresses, the DNS lookups and the TLS server name. **IPsec** or **WireGuard** hides everything above layer 3, but only between the two tunnel ends. **WPA3** protects the wireless hop only: the access point decrypts it. Pick the layer by asking *which hop do I not trust?*'''),
+    TABLE(['Layer', 'Encryption', 'Other defences'], [
+        ['7, application', 'SSH; S/MIME and PGP protect single messages', 'web application firewall, proxies, input validation'],
+        ['4 to 6, transport and session', 'TLS, DTLS, QUIC (with TLS 1.3 inside)', 'stateful firewalls, SYN cookies, rate limits'],
+        ['3, network', 'IPsec, WireGuard', 'packet filters and ACLs, uRPF, routing security'],
+        ['2, data link', 'WPA3, MACsec (802.1AE)', '802.1X, port security, DHCP snooping, dynamic ARP inspection, VLANs'],
+        ['1, physical', '–', 'locked rooms and cabinets, disabled ports, cable and tap detection'],
+    ], 'What protects each layer'),
+    P('''Each kind of encryption protects what is above it and nothing below. **TLS** protects an application's data end to end, but a Wi-Fi attacker still sees the IP addresses, the DNS lookups and the TLS server name. **IPsec** or **WireGuard** hides everything above layer 3, but only between the two tunnel ends. **WPA3** protects the wireless hop only: the access point decrypts it. Pick the layer by asking *which hop do I not trust?*'''),
 
     H2('Firewalls', 'firewalls'),
     P('''A **firewall** is a policy enforcement point: it looks at traffic crossing it and applies rules to allow, drop or reject it. Where it sits and how much it understands define its kinds:'''),

@@ -7,7 +7,6 @@ from lib import *
 # logic run on data given in the exercise, never a live exploit against a server.
 
 blocks = [
-    P('See [SQL](#sql/transactions) for parameter binding, constraints and transaction boundaries.'),
     P('''[Active Reconnaissance](#hack-enum) found the web services and the paths worth a closer look. This chapter is about what happens once you look: the handful of mistakes, repeated across almost every framework and every decade, that turn an ordinary request into
     unauthorised access. Web and API weaknesses are where most real breaches happen today, not because they are exotic, but because a web application has more places to make a small trust mistake than almost anything else you will test.'''),
     WIDGET('hkhero', ch='web'),
@@ -34,7 +33,7 @@ blocks = [
         '''),
     P('''Read the first naive line for `alice' OR '1'='1`: the quote the attacker supplied closes the string early, and `OR '1'='1'` is now **query logic**, not data, which is always true, so the `WHERE` clause matches every row regardless of the name. The third input goes further and appends a
     second statement entirely. The parameterised version sends the text `SELECT * FROM users WHERE name = ? AND active = 1` to the database **once**, as fixed structure, with the value bound afterwards; the database never re-parses the value as part of the query, so there is no quote to close and
-    no clause to inject, whatever the string contains.'''),
+    no clause to inject, whatever the string contains. [SQL](#sql/transactions) shows how a program binds its values, and [Web Security](#sec-web/injection) has the same rule for HTML, the shell and addresses.'''),
     WIDGET('hksqli'),
     P('''A defender who cannot immediately fix every query still benefits from a second layer: input that *looks* like it is trying to break out of a string is worth flagging, even though, as the exercise below says plainly, that is a safety net and not the fix.'''),
     EX('hack-web-ex-sqli-detect', 'A safety net, not a fix', 'py',

@@ -58,7 +58,7 @@ blocks = [
         ['**Clear text** (cleartext)', 'data that is stored or sent with **no protection at all**, readable by anyone who can see it. It describes *exposure*, not a stage in a cipher', 'HTTP, FTP, Telnet, SNMPv1/2c and plain SMTP on the wire; a password in a config file, a log or a Git history'],
         ['**Encoded text**', 'data in another *representation* (base64, hex, URL-encoding). Reversible by anyone, so it is still clear text', '`Authorization: Basic YWxpY2U6aHVudGVyMg==` is just `alice:hunter2`'],
         ['**Hash** (digest)', 'a one-way fingerprint. Neither plaintext nor ciphertext: there is nothing to decrypt', 'a stored password hash; a file checksum'],
-    ], 'Plaintext, ciphertext and clear text'),
+    ]),
     ASCII('''
       ⟪g:plaintext⟫  ──▶  ⟪b:cipher = algorithm + KEY⟫  ──▶  ⟪y:ciphertext⟫  ──▶  (network, disk, cloud)
                                                                     │

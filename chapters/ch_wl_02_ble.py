@@ -25,14 +25,14 @@ blocks = [
     H2('The BLE stack', 'stack'),
     P('''A BLE device is a **controller** (the radio and the link layer, usually one chip) and a **host** (everything above it, often on a phone\'s main processor) that talk through the **Host Controller Interface (HCI)**. Each layer has a job, and each shows up in a capture as its own protocol:'''),
     ASCII('''
-      ⟪b:GAP⟫   Generic Access Profile      who is visible, who may connect, which security level is needed
-      ⟪b:GATT⟫  Generic Attribute Profile    services and characteristics ("battery level", "lock state")
-      ⟪b:ATT⟫   Attribute Protocol           read, write, notify on numbered attributes
-      ⟪g:SMP⟫   Security Manager Protocol    pairing and key distribution          ⟪y:(L2CAP channel 6)⟫
-      ⟪b:L2CAP⟫ Logical Link Control         multiplexes channels over the link; ATT is channel 4
+      ⟪b:GAP⟫    Generic Access Profile      who is visible, who may connect, which security level is needed
+      ⟪b:GATT⟫   Generic Attribute Profile   services and characteristics ("battery level", "lock state")
+      ⟪b:ATT⟫    Attribute Protocol          read, write, notify on numbered attributes
+      ⟪g:SMP⟫    Security Manager Protocol   pairing and key distribution  ⟪y:(L2CAP channel 6)⟫
+      ⟪b:L2CAP⟫  Logical Link Control        multiplexes channels over the link; ATT is channel 4
       ──────────────────────────────  ⟪d:HCI: host to controller (some captures are taken here)⟫  ──────────
-      ⟪g:LL⟫    Link Layer                   advertising, connections, channel hopping, CRC, encryption
-      ⟪d:PHY⟫   Physical layer               2.4 GHz radio: LE 1M, 2M or Coded
+      ⟪g:LL⟫     Link Layer                  advertising, connections, channel hopping, CRC, encryption
+      ⟪d:PHY⟫    Physical layer              2.4 GHz radio: LE 1M, 2M or Coded
     '''),
     P('''The capture below is taken **at the link layer** (Wireshark link type 256, "Bluetooth LE Link Layer with a pseudo-header"), the way a sniffer dongle records what is on the air. The **pseudo-header** (10 bytes before the link-layer packet) is capture metadata, like Radiotap in [the Wi-Fi chapter](#wifi): the radio channel, signal strength, the access address the sniffer followed, and flags saying the packet was dewhitened and its CRC checked.'''),
 
