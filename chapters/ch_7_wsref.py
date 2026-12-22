@@ -140,6 +140,7 @@ blocks = [
         ['`==`', '`eq`, `any_eq`', 'equal (any occurrence)', df('ip.dst == 192.168.1.1')],
         ['`!=`', '`ne`, `all_ne`', 'not equal (no occurrence)', df('ip.dst != 192.168.1.1')],
         ['`===`', '`all_eq`', 'every occurrence equal', df('ip.addr === 192.168.1.23')],
+        ['`!==`', '`any_ne`', 'some occurrence differs', df('ip.addr !== 192.168.1.23')],
         ['`>`', '`gt`', 'greater than', df('frame.len > 10')],
         ['`<`', '`lt`', 'less than', df('frame.len < 10')],
         ['`>=`', '`ge`', 'greater or equal', df('frame.len >= 10')],

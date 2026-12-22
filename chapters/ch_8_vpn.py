@@ -107,7 +107,7 @@ blocks = [
     is the better fix when UDP and other protocols also cross the tunnel.'''),
     CALLOUT('tip', 'If a VPN is slow to connect to some sites but not others',
             'Try `ping -D -s` with decreasing sizes through the tunnel. If 1392 fails and 1300 works, you have found an MTU problem. Home connections over PPPoE have a '
-            'link MTU of 1492, which is why a WireGuard tunnel there should be 1432 or less, and the default of 1420 is already safe.'),
+            'link MTU of 1492. WireGuard adds 60 bytes over IPv4, so the tunnel can be at most 1432 there and the usual 1420 is safe. It adds 80 bytes over IPv6: when the endpoint is an IPv6 address behind PPPoE, set `MTU = 1412`.'),
 
     H2('WireGuard', 'wireguard'),
     P('''**WireGuard** is the newest of the common VPN protocols and the easiest to understand, because it has almost nothing to configure. Each device has a
@@ -324,7 +324,7 @@ blocks = [
     P('''The same logic, which the [Cisco IOS Cheat Sheet](#cisco) lists in its VPN prompts, is mirrored on the other router with the two networks reversed. Use `show crypto isakmp sa` to see whether
     phase 1 is up (state `QM_IDLE`), `show crypto ipsec sa` to see packets being encrypted and decrypted, and note that **the tunnel is only built when interesting traffic first matches the ACL**.
     New designs should prefer IKEv2 with a virtual tunnel interface, which is simpler and routes normally.'''),
-    P('''macOS and iOS include IKEv2 and L2TP/IPsec clients, set up in System Settings, VPN, or pushed by a management profile. From Terminal, `scutil --nc` lists and controls them:'''),
+    P('''macOS and iOS include IKEv2 and L2TP/IPsec clients, set up in System Settings, VPN, or pushed by a management profile. Since macOS 26 and iOS 26 the IKEv2 client [no longer accepts](https://support.apple.com/en-us/124963) DES, 3DES, SHA-1 or Diffie-Hellman groups below 14, so a tunnel to an old gateway can stop working after an update; the remedy is to change the proposals on the gateway. From Terminal, `scutil --nc` lists and controls them:'''),
     CMD('scutil --nc', 'net-vpn', 'mac', 'List, start, stop and inspect the VPN services configured in macOS (IKEv2, L2TP/IPsec and VPN apps that use the system framework).',
         'scutil --nc list | status SERVICE | start SERVICE | stop SERVICE | show SERVICE',
         ['`scutil --nc` is the command line for the same VPN list you see in System Settings. `SERVICE` is the name you gave the VPN or its identifier; quote it if it has spaces.',

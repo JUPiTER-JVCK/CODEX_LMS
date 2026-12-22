@@ -869,7 +869,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Search results from the web usually assume GNU tools, whose man pages describe flags that macOS does not have (`sed -i` without an argument, `grep -P`, `ls --color`, `readlink -f`). Always confirm a flag in `man` on your own Mac. When the book knows of a difference, it says so in a callout like this one.",
+       "text": "Search results from the web usually assume GNU tools, whose man pages describe flags that macOS does not have (`sed -i` without an argument, `grep -P`, `date -d`, `stat -c`, `ps --sort`). Always confirm a flag in `man` on your own Mac. When the book knows of a difference, it says so in a callout like this one.",
        "line": 1
       }
      ],
@@ -5008,7 +5008,7 @@
     },
     {
      "t": "p",
-     "text": "`README.txt` is plain text, `/bin/ls` is compiled, and the script is text that names an interpreter. Your Mac's exact wording may differ. Intel-only programs run on Apple Silicon through Rosetta translation, which is why `uname -m` and `arch` matter when a tool misbehaves (the [Fixes](#fixes) chapter has the details).",
+     "text": "`README.txt` is plain text, `/bin/ls` is compiled, and the script is text that names an interpreter. Your Mac's exact wording may differ. Intel-only programs run on Apple Silicon through Rosetta translation (macOS 27 is the last version that includes it), which is why `uname -m` and `arch` matter when a tool misbehaves (the [Fixes](#fixes) chapter has the details).",
      "line": 692
     },
     {
@@ -5201,7 +5201,7 @@
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "   1. reserved word    if  for  while  [[  {  function\n   2. alias            alias ll='ls -l'\n   3. function         defined in your startup files or scripts\n   4. builtin          cd  echo  export  print  type  (run inside the shell itself)\n   5. external program searched in the PATH folders, left to right, first match wins",
+     "code": "   1. alias            alias ll='ls -l'\n   2. reserved word    if  for  while  [[  {  function\n   3. function         defined in your startup files or scripts\n   4. builtin          cd  echo  export  print  type  (run inside the shell itself)\n   5. external program searched in the PATH folders, left to right, first match wins",
      "line": 768
     },
     {
@@ -5715,7 +5715,7 @@
          "ok": false
         },
         {
-         "text": "Reserved words, aliases, functions, builtins, and finally PATH folders from left to right",
+         "text": "Aliases, reserved words, functions, builtins, and finally PATH folders from left to right",
          "ok": true
         },
         {
@@ -10884,7 +10884,7 @@
      "attrs": {
       "noout": "1"
      },
-     "code": "import timeit\nn = 100_000\nas_list = list(range(n))\nas_set = set(as_list)\ntarget = n - 1\nt_list = timeit.timeit(lambda: target in as_list, number=200)\nt_set = timeit.timeit(lambda: target in as_set, number=200)\nprint(f\"list: {t_list * 1000:.2f} ms   set: {t_set * 1000:.4f} ms   ratio: {t_list / t_set:,.0f}x\")",
+     "code": "import timeit\nn = 100_000\nas_list = list(range(n))\nas_set = set(as_list)\ntarget = n - 1\n# time for one lookup; the set is asked 200,000 times, because one answer is too quick for the clock\nt_list = timeit.timeit(lambda: target in as_list, number=200) / 200\nt_set = timeit.timeit(lambda: target in as_set, number=200_000) / 200_000\nprint(f\"list: {t_list * 1e6:,.1f} µs   set: {t_set * 1e6:.3f} µs   ratio: {t_list / t_set:,.0f}x\")",
      "line": 292
     },
     {
@@ -13169,7 +13169,7 @@
        "children": []
       },
       {
-       "text": "**Long options** are `--word` or `--word=value`. macOS BSD tools mostly have only short options (`ls -G`, no `--color`), while GNU tools on Linux have many long ones.",
+       "text": "**Long options** are `--word` or `--word=value`. macOS BSD tools mostly have only short options (`ls -t`, no `--sort=time`), while GNU tools on Linux have many long ones.",
        "children": []
       },
       {
@@ -13212,11 +13212,11 @@
      "t": "ol",
      "items": [
       {
-       "text": "**Reserved words** such as `if`, `for`, `while`, `[[`, `function`.",
+       "text": "**Aliases**: text substitutions defined with `alias`.",
        "children": []
       },
       {
-       "text": "**Aliases**: text substitutions defined with `alias`.",
+       "text": "**Reserved words** such as `if`, `for`, `while`, `[[`, `function`.",
        "children": []
       },
       {
@@ -13238,7 +13238,7 @@
      "t": "code",
      "lang": "ascii",
      "attrs": {},
-     "code": "   ls  ──▶ reserved word?  ──no──▶ alias?  ──no──▶ function?  ──no──▶ builtin?  ──no──▶ search $PATH\n                                                                                              │\n                          /opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin ─────┘ first hit wins",
+     "code": "   ls  ──▶ alias?  ──no──▶ reserved word?  ──no──▶ function?  ──no──▶ builtin?  ──no──▶ search $PATH\n                                                                                              │\n                          /opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin ─────┘ first hit wins",
      "line": 76
     },
     {
@@ -14183,7 +14183,7 @@
     },
     {
      "t": "p",
-     "text": "Two consequences: because brace expansion comes after parameter expansion, `{$a..$b}` works as a range in zsh (it does not in bash), and because quote removal is last, quotes protect their content through all the earlier stages. One zsh difference from bash: a `*` that arrives from a variable is **not** globbed, even unquoted (`x='*.txt'; echo $x` prints `*.txt`), unless you ask with `${~x}` or `setopt GLOB_SUBST`.",
+     "text": "Two consequences: because brace expansion comes after parameter expansion, `{$a..$b}` works as a range in zsh (it does not in bash), and what you quoted stays literal through every stage, so quotes protect their content from all of them. One zsh difference from bash: a `*` that arrives from a variable is **not** globbed, even unquoted (`x='*.txt'; echo $x` prints `*.txt`), unless you ask with `${~x}` or `setopt GLOB_SUBST`.",
      "line": 397
     },
     {
@@ -14783,7 +14783,7 @@
       ],
       [
        "[[Ctrl+U]]",
-       "delete from the cursor to the start of the line"
+       "delete the whole line (in bash: from the cursor to the start of the line)"
       ],
       [
        "[[Ctrl+K]]",
@@ -16023,7 +16023,7 @@
          "ok": false
         },
         {
-         "text": "Reserved words, aliases, functions, builtins, then files in PATH",
+         "text": "Aliases, reserved words, functions, builtins, then files in PATH",
          "ok": true
         },
         {
@@ -16036,7 +16036,7 @@
         }
        ],
        "answers": [],
-       "why": "Reserved words and aliases are checked first, then functions and builtins, and only then the directories in `$PATH`. That is why an alias or function can hide a program of the same name.",
+       "why": "Aliases and reserved words are checked first, then functions and builtins, and only then the directories in `$PATH`. That is why an alias or function can hide a program of the same name.",
        "line": 1044
       },
       {
@@ -16228,7 +16228,7 @@
       },
       {
        "t": "p",
-       "text": "`CLICOLOR=1` turns on colors in macOS `ls` (it is how BSD `ls` learns to colorize, since `--color` does not exist).",
+       "text": "`CLICOLOR=1` turns on colors in macOS `ls` for every call, so you do not need an alias for `ls -G`.",
        "line": 1131
       },
       {
@@ -16748,7 +16748,7 @@
      "how": [
       {
        "t": "p",
-       "text": "`ls` reads a directory and prints names, sorted alphabetically unless you say otherwise. With a file argument it lists just that file, and with `-d` it lists a directory itself instead of its contents. `-l` switches to long format with permissions, owner, size and date (read it with the anatomy below). On macOS this is BSD `ls`: `-G` colors output (or set `CLICOLOR=1`), there is no `--color` or `--sort`, `-h` prints human sizes, `-O` shows file flags such as `hidden` or `restricted`, `-@` lists extended attributes, and `-e` shows ACLs.",
+       "text": "`ls` reads a directory and prints names, sorted alphabetically unless you say otherwise. With a file argument it lists just that file, and with `-d` it lists a directory itself instead of its contents. `-l` switches to long format with permissions, owner, size and date (read it with the anatomy below). On macOS this is BSD `ls`: `-G` colors output (or set `CLICOLOR=1`), there is no `--sort`, `-h` prints human sizes, `-O` shows file flags such as `hidden` or `restricted`, `-@` lists extended attributes, and `-e` shows ACLs.",
        "line": 1
       }
      ],
@@ -20783,7 +20783,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Unix tools do one thing, read text lines from stdin and write text lines to stdout, and let the shell do the connecting. Any tool that follows that contract can be combined with any other, including ones written decades apart. That is why `grep` (1973) happily filters the output of `curl` (1996) or a Python script you wrote this morning.",
+       "text": "Unix tools do one thing, read text lines from stdin and write text lines to stdout, and let the shell do the connecting. Any tool that follows that contract can be combined with any other, including ones written decades apart. That is why `grep` (1973) happily filters the output of `curl` (1998) or a Python script you wrote this morning.",
        "line": 1
       }
      ],
@@ -22775,7 +22775,7 @@
       "The pattern can start with `-`. Protect it with `--`: `grep -- '-v' file`."
      ],
      "notes": [
-      "macOS `grep` also understands `--color=auto`; `export GREP_COLORS` or `alias grep='grep --color=auto'` is a common `.zshrc` line."
+      "macOS `grep` also understands `--color=auto`; `alias grep='grep --color=auto'` is a common `.zshrc` line, and `GREP_COLOR` changes the color (`GREP_COLORS`, with an S, is the GNU name)."
      ],
      "line": 78
     },
@@ -22881,7 +22881,7 @@
       ],
       [
        "`\\b` `\\w` `\\d`",
-       "word boundary, word char, digit: **Python and PCRE only**",
+       "word boundary, word char, digit: **safe only in Python and PCRE**. macOS `grep` accepts them too, Linux `grep` does not know `\\d`, and macOS `sed` needs `-H`",
        "`\\d+`",
        "digits in Python, not in BRE/ERE"
       ]
@@ -24440,7 +24440,7 @@
       },
       {
        "t": "p",
-       "text": "The macOS `awk` is the minimal \"one true awk\" (a 2020 build on recent releases; `awk --version` shows it). It supports everything in this chapter. It lacks GNU additions such as `gensub`, `asort`, `asorti`, `strftime`, `systime` and `PROCINFO`. If you need those, `brew install gawk` and call `gawk`.",
+       "text": "The macOS `awk` is the minimal \"one true awk\" (`awk --version` shows which build you have). It supports everything in this chapter. It lacks GNU additions such as `gensub`, `asort`, `asorti`, `strftime`, `systime` and `PROCINFO`. If you need those, `brew install gawk` and call `gawk`.",
        "line": 3
       },
       {
@@ -50408,7 +50408,7 @@
     },
     {
      "t": "p",
-     "text": "Next: [VPNs and Tunnels](#vpn) takes the tunnel idea from SSH to whole networks: WireGuard, IPsec and OpenVPN, and what each one hides and reveals. After that, [Troubleshooting a network](#troubleshoot) puts every tool from the last eight chapters to work on one question: where exactly is it broken?",
+     "text": "Next: [VPNs and Tunnels](#vpn) takes the tunnel idea from SSH to whole networks: WireGuard, IPsec and OpenVPN, and what each one hides and reveals. After that, [Troubleshooting a network](#troubleshoot) puts every tool from this part to work on one question: where exactly is it broken?",
      "line": 1113
     }
    ],
@@ -50499,7 +50499,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "\"The internet is down\" is not a diagnosis. It is a symptom that could come from a dead Wi-Fi radio, a missed DHCP lease, a wrong gateway, a resolver that never answers, a firewall eating port 443, a certificate that expired yesterday or a server that is merely slow. Every tool in the last eight chapters examines one of those layers. This chapter turns them into a method: test the layers in a fixed order, stop at the first one that fails, and fix only that. You will finish by extending `netcheck.zsh` into `netdoctor.zsh`, a script that does the walk and prints a suggested fix.",
+     "text": "\"The internet is down\" is not a diagnosis. It is a symptom that could come from a dead Wi-Fi radio, a missed DHCP lease, a wrong gateway, a resolver that never answers, a firewall eating port 443, a certificate that expired yesterday or a server that is merely slow. Every tool you have met in this part examines one of those layers. This chapter turns them into a method: test the layers in a fixed order, stop at the first one that fails, and fix only that. You will finish by extending `netcheck.zsh` into `netdoctor.zsh`, a script that does the walk and prints a suggested fix.",
      "line": 13
     },
     {
@@ -65354,7 +65354,7 @@
       ],
       [
        "Copy, move trees",
-       "(not in pathlib)",
+       "`p.copy(new)`, `p.move(new)` (since Python 3.14, whole folders too)",
        "`shutil.copy`, `shutil.copytree`, `shutil.move`, `shutil.rmtree`"
       ],
       [
@@ -75513,7 +75513,7 @@
      "how": [
       {
        "t": "p",
-       "text": "Annotations are evaluated and stored in `__annotations__`; the interpreter never enforces them. Tools read them to find mistakes, to complete code and to document intent. Dataclasses and `typing.NamedTuple` use them to know their fields, so there the annotation does matter at run time. Use built-in generics (`list[int]`) on Python 3.9+ and `X | None` on 3.10+.",
+       "text": "Python keeps annotations in `__annotations__` (since 3.14 it evaluates them only when somebody reads them) and never enforces them. Tools read them to find mistakes, to complete code and to document intent. Dataclasses and `typing.NamedTuple` use them to know their fields, so there the annotation does matter at run time. Use built-in generics (`list[int]`) on Python 3.9+ and `X | None` on 3.10+.",
        "line": 1
       }
      ],
@@ -77181,7 +77181,7 @@
      "t": "code",
      "lang": "sh",
      "attrs": {},
-     "code": "lsof -nP -iTCP:9000\necho \"typed with nc\" | nc -N 127.0.0.1 9000",
+     "code": "lsof -nP -iTCP:9000\necho \"typed with nc\" | nc 127.0.0.1 9000",
      "line": 386
     },
     {
@@ -77191,7 +77191,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "macOS ships BSD `nc`. With data piped in, it can stay open waiting for the server to close; the `-N` flag (shut down the network socket after EOF) ends it when input ends on current macOS. If `-N` is rejected on your version, press [[Ctrl+C]] after the reply appears, or use `nc -w 1`.",
+       "text": "macOS `nc` tells the server when its input has ended and then waits for the server to close, which this one does. The `nc` on many Linux systems says so only with `-N`, a flag that macOS rejects. If a server keeps the connection open, press [[Ctrl+C]] after the reply, or use `nc -w 1`, which gives up after one silent second on both systems.",
        "line": 1
       }
      ],
@@ -77548,7 +77548,7 @@
     },
     {
      "t": "p",
-     "text": "A blocking `accept()` or `recv()` freezes the whole thread. Threads give each client its own flow of control. In CPython the Global Interpreter Lock lets only one thread run Python bytecode at a time, but a thread blocked in a socket call releases the lock, so threads are an excellent fit for **I/O-bound** work such as chat servers and port scanners. They are a poor fit for CPU-heavy loops.",
+     "text": "A blocking `accept()` or `recv()` freezes the whole thread. Threads give each client its own flow of control. In CPython the Global Interpreter Lock lets only one thread run Python bytecode at a time (a separate *free-threaded* build works without it, but the Python you install normally has it). A thread blocked in a socket call releases the lock, so threads are an excellent fit for **I/O-bound** work such as chat servers and port scanners. They are a poor fit for CPU-heavy loops.",
      "line": 637
     },
     {
@@ -101878,7 +101878,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "XML is the format that quietly runs a large part of your Mac and the web: every `launchd` job, app preference and `Info.plist`, every RSS and Atom feed, every SVG icon, every `.docx` and `.xlsx` file, every sitemap, every Maven `pom.xml` and Android layout. In this chapter you will use the DOM skills from [the previous chapter](#dom) on XML documents: parse the practice server's `/data/devices.xml` and `/data/feed.rss`, query them with XPath, build new XML without opening an injection hole, transform it with XSLT, draw a device-status chart in SVG, and then move to Terminal to validate files with `xmllint` and read and convert property lists with `plutil`. You will also break a document on purpose with one unescaped `&`, which is how most people meet XML's strictness for the first time.",
+     "text": "XML is the format that quietly runs a large part of your Mac and the web: every `launchd` job, app preference and `Info.plist`, every RSS and Atom feed, every SVG icon, every `.docx` and `.xlsx` file, every sitemap, every Maven `pom.xml` and Android layout. In this chapter you will use the DOM skills from [The DOM](#dom) on XML documents: parse the practice server's `/data/devices.xml` and `/data/feed.rss`, query them with XPath, build new XML without opening an injection hole, transform it with XSLT, draw a device-status chart in SVG, and then move to Terminal to validate files with `xmllint` and read and convert property lists with `plutil`. You will also break a document on purpose with one unescaped `&`, which is how most people meet XML's strictness for the first time.",
      "line": 14
     },
     {
@@ -114558,7 +114558,7 @@
       ],
       [
        "[[Ctrl+U]]",
-       "delete from cursor to start of line"
+       "delete the whole line (in bash: from the cursor to the start of the line)"
       ],
       [
        "[[Ctrl+K]]",
@@ -118566,7 +118566,7 @@
     },
     {
      "t": "p",
-     "text": "Right-click the Terminal app > Get Info and clear \"Open using Rosetta\" if it was ticked.",
+     "text": "Right-click the Terminal app > Get Info and clear \"Open using Rosetta\" if it was ticked. Do not build on Rosetta any more: macOS 27 is the [last version that includes it](https://developer.apple.com/news/?id=w5ngl9k2), except for some old games. `file $(which NAME)` tells you whether a program is `x86_64` only; replace those that are.",
      "line": 349
     },
     {

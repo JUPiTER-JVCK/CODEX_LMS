@@ -10,7 +10,6 @@ PNG_B64 = corkami.b64('mini/png.png')
 POLY = corkami.polyglot()
 
 blocks = [
-    P('Continue with [OpenCV](#opencv) for pixel processing and [AI Foundations](#ai-foundations/gguf) for GGUF metadata and weights.'),
     P('''[How Computers Work](#computers) showed that a file is a numbered row of bytes and that `xxd` lets you read them. This chapter asks the next question: **how does a program know what those bytes mean?** A JPEG, a PDF, a ZIP and an app are all just bytes. What makes each one *that kind* of file
     is a **format**, an agreement about which byte means what, and a reader that follows it. You will see the agreements up close: a picture written as a list of numbers, the same byte meaning six different characters, the "magic" bytes that announce a type, the chunks that most formats are built from, and the
     real, smallest-possible files of a dozen formats, byte by byte. Then you will break the rule that a file has one type, with a single file that is a PNG, a PDF and a ZIP at once.'''),
@@ -480,7 +479,7 @@ blocks += [
     H2('Glossary and next steps'),
     P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, explain what a JPEG encoder throws away and where a photo keeps its location, and build and explain a polyglot.'''),
     P('''Next: [Codes](#codes) makes bytes shorter, safer and repairable: compression, check digits and QR codes. After it, [How Networks Work](#networks) moves the same bytes between machines, where every protocol header is another format. Later, [Hash Collisions](#crypto-collisions) combines this chapter with a broken hash function to make two different files share one MD5, and [Wireshark](#wireshark) reads the pcap format you saw here. For much more, Ange Albertini's
-    [corkami/formats](https://github.com/corkami/formats) and his posters in [corkami/pics](https://github.com/corkami/pics) (CC BY 4.0) draw dozens of formats byte by byte.'''),
+    [corkami/formats](https://github.com/corkami/formats) and his posters in [corkami/pics](https://github.com/corkami/pics) (CC BY 4.0) draw dozens of formats byte by byte. Two later chapters come back to files: [OpenCV](#opencv) works on the pixels of a picture, and [AI Foundations](#ai-foundations/gguf) opens the file of a language model (GGUF).'''),
     P('''To identify files for real, see [P01: What Is This File, Really?](#itp-magic). It sorts a USB stick’s worth of misnamed, truncated and disguised files by their bytes, and repairs one of them on a copy.'''),
 ]
 

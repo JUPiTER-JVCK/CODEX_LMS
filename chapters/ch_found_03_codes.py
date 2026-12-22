@@ -83,7 +83,7 @@ blocks = [
        check='assert unpack(["the cat and ", (12, 4), "dog"]) == "the cat and the dog"\nassert unpack(["ab", (2, 14)]) == "ab" * 8\nassert unpack(["-", (1, 9)]) == "-" * 10\nassert unpack([]) == ""\nfor bad in [[(1, 1)], ["ab", (3, 1)], ["ab", (0, 2)]]:\n    try:\n        unpack(bad)\n    except ValueError:\n        continue\n    raise AssertionError(bad)',
        why='A copy may read what it has just written. The pair `(1, 100)` after a single `a` therefore means one hundred more of them. The check of the distance matters: without it, a damaged file makes the program read memory it should not.'),
     P('The check in that exercise is not a formality. Forgetting it in a language without bounds checks has led to serious holes in real unpackers.'),
-    P('First replace repetitions, then give frequent things short codes: that is **DEFLATE**, the method inside ZIP, gzip and PNG since 1990. Zstandard and Brotli do the same with better parts.'),
+    P('First replace repetitions, then give frequent things short codes: that is **DEFLATE**, the method inside ZIP, gzip and PNG since the early 1990s. Zstandard and Brotli do the same with better parts.'),
     RUN('''
     import bz2, zlib, random
     random.seed(1)
@@ -154,7 +154,7 @@ blocks = [
         ['catch damage in transit', 'CRC-32', '4 bytes'],
         ['repair single bits', 'Hamming, ECC memory', '8 bits per 64'],
         ['repair lost pieces', 'Reed–Solomon', 'as much as you may lose'],
-        ['detect tampering', 'HMAC, a signature', '32 to 64 bytes, and a key'],
+        ['detect tampering', 'HMAC, a signature', '32 bytes, 64 or more for a signature, and a key'],
     ]),
     H2('Where does a number end?', 'framing'),
     P('The last kind of code answers a small question that every protocol has to answer. If numbers have different lengths, how does the reader know where one ends?'),
@@ -176,7 +176,7 @@ blocks = [
     SH('''
     brew install zstd qrencode
     cp /usr/share/dict/words . && for t in "gzip -9" "bzip2 -9" "xz -9" "zstd -19"; do printf '%-9s ' "$t"; $=t -c < words | wc -c; done
-    cksum -a crc32 words && shasum -a 256 words
+    cksum -o 3 words && shasum -a 256 words               # -o 3: the CRC-32 that ZIP and PNG use, in decimal
     qrencode -t ansiutf8 -l H 'https://example.com'        # -l H: a third of it may be destroyed
     '''),
     P('`$=t` splits the text into words, which zsh does not do by itself. The [Zstandard documentation](https://facebook.github.io/zstd/) has a chart of speed against size, and the site [Reed–Solomon codes for coders](https://en.wikiversity.org/wiki/Reed%E2%80%93Solomon_codes_for_coders) builds a complete QR decoder in Python.'),

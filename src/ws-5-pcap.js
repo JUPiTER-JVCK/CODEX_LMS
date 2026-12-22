@@ -398,14 +398,14 @@
       var r = s.slice(i);
       if ((m = /^\s+/.exec(r))) { i += m[0].length; continue; }
       if ((m = /^"((?:[^"\\]|\\.)*)"/.exec(r))) { t.push({ k: 'str', v: m[1].replace(/\\(.)/g, '$1') }); i += m[0].length; continue; }
-      if ((m = /^(==|!=|~=|>=|<=|&&|\|\||[()!<>{},~])/.exec(r))) { t.push({ k: 'op', v: m[1] }); i += m[0].length; continue; }
+      if ((m = /^(===|!==|==|!=|>=|<=|&&|\|\||[()!<>{},~])/.exec(r))) { t.push({ k: 'op', v: m[1] }); i += m[0].length; continue; }
       if ((m = /^\.\./.exec(r))) { t.push({ k: 'op', v: '..' }); i += 2; continue; }
       if ((m = /^([0-9a-fA-F]{2}(?::[0-9a-fA-F]{2}){5})/.exec(r))) { t.push({ k: 'mac', v: m[1].toLowerCase() }); i += m[0].length; continue; }
       if ((m = /^(\d{1,3}(?:\.\d{1,3}){3})(?:\/(\d{1,2}))?/.exec(r))) { t.push({ k: 'ip', v: m[1], bits: m[2] === undefined ? 32 : +m[2] }); i += m[0].length; continue; }
       if ((m = /^\d+(?:\.\d+){2,}(?:\/\d+)?/.exec(r))) throw new Error('"' + m[0] + '" is not a valid IPv4 address.');
       if ((m = /^(0x[0-9a-fA-F]+|\d+(?:\.\d+)?)/.exec(r))) { t.push({ k: 'num', v: Number(m[1]) }); i += m[0].length; continue; }
       if ((m = /^[A-Za-z_][\w.-]*/.exec(r))) {
-        var w = m[0], lw = w.toLowerCase(), wo = { and: '&&', or: '||', not: '!', eq: '==', ne: '!=', gt: '>', lt: '<', ge: '>=', le: '<=', contains: 'contains', matches: 'matches', in: 'in', any_ne: '~=', all_ne: '!=' }[lw];
+        var w = m[0], lw = w.toLowerCase(), wo = { and: '&&', or: '||', not: '!', eq: '==', ne: '!=', gt: '>', lt: '<', ge: '>=', le: '<=', contains: 'contains', matches: 'matches', in: 'in', any_eq: '==', all_eq: '===', any_ne: '!==', all_ne: '!=' }[lw];
         t.push(wo ? { k: 'op', v: wo } : { k: 'id', v: w }); i += w.length; continue;
       }
       throw new Error('Unexpected "' + r.charAt(0) + '" at position ' + (i + 1) + '.');
@@ -432,7 +432,7 @@
       if (f.k !== 'id') throw new Error('"' + (f.v) + '" is not a field or protocol name.');
       if (!KSET[f.v]) throw new Error('"' + f.v + '" is neither a field nor a protocol name (in this lab).');
       var o = t[i];
-      if (o && o.k === 'op' && /^(==|!=|~=|>|<|>=|<=|contains|matches)$/.test(o.v)) { i++; return { op: 'cmp', f: f.v, cmp: o.v, v: val() }; }
+      if (o && o.k === 'op' && /^(===?|!==?|>|<|>=|<=|contains|matches)$/.test(o.v)) { i++; return { op: 'cmp', f: f.v, cmp: o.v, v: val() }; }
       if (o && o.k === 'op' && o.v === 'in') {
         i++; if (!peek('{')) throw new Error('"in" needs a set such as {80, 443}.'); i++;
         var set = [];
@@ -473,10 +473,11 @@
         var v = F[n.f], L = lit(n.v, n.f);
         if (!v) return false;                                   // absent field: every comparison is false, even !=
         if (n.cmp === '!=') return !v.some(function (fv) { return eq(fv, L); });
+        if (n.cmp === '===') return v.every(function (fv) { return eq(fv, L); });
         return v.some(function (fv) {
           switch (n.cmp) {
             case '==': return eq(fv, L);
-            case '~=': return !eq(fv, L);
+            case '!==': return !eq(fv, L);
             case '>': return fv.v > L.v; case '<': return fv.v < L.v; case '>=': return fv.v >= L.v; case '<=': return fv.v <= L.v;
             case 'contains': if (fv.t !== 'str') throw new Error('"contains" cannot be used on ' + n.f + ', which is not a text or byte field.'); return String(fv.v).indexOf(String(L.v)) >= 0;
             case 'matches': if (fv.t !== 'str') throw new Error('"matches" cannot be used on ' + n.f + '.'); return new RegExp(String(L.v), 'i').test(String(fv.v));

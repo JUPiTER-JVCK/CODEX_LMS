@@ -19,7 +19,7 @@ blocks = [
         ['“3000 Mbps”', '[VM]; Alfa itself says 800 to 1200 Mbps is more usual'],
         ['USB ID `0e8d:7961`; driver `mt7921u`, in Linux since 5.18; 6.12 or later recommended', '[CR] the USB-WiFi adapter list'],
         ['6 GHz is usable', '[LD] depends on the kernel’s country rules'],
-        ['Monitor capture and injection work', '[CR] [LD] depends on the kernel; see [the next chapter](#rfdev-wifimon/regression)'],
+        ['Monitor capture and injection work', '[CR] [LD] depends on the kernel; see [the regression](#rfdev-wifimon/regression) two chapters on'],
     ], 'What is known, and how'),
 
     H2('Inside the case', 'inside'),
