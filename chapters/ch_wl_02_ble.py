@@ -291,6 +291,8 @@ blocks = [
           Q('What does LE Secure Connections add over legacy pairing?', [('A longer advertising packet', False), ('Elliptic-curve Diffie-Hellman, so a recording of the pairing no longer gives the key', True), ('A bigger MTU', False), ('Frequency hopping', False)],
             'The Diffie-Hellman private values never cross the air, so a passive recording is not enough to derive the long-term key.')),
 
+    CALLOUT('tip', 'With a real sniffer', '[BLE and 802.15.4 with an nRF52840 Dongle](#rfdev-nrf) covers the boards, the firmware and the limits of a sniffer with one radio.'),
+
     H2('Glossary and next steps'),
     P('''You can now read a BLE advertisement and a `CONNECT_IND`, follow a pairing exchange and its confirm values, explain how the link is encrypted and how replay and tampering are caught, choose and judge a pairing method, and name the classes of Bluetooth weaknesses and what each teaches. Next: [Zigbee, Thread and Matter](#lowpower).'''),
 ]

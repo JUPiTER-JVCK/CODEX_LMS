@@ -348,6 +348,8 @@ tshark -r wifi-wpa2.pcap -Y 'wlan.fc.type_subtype == 0x000c' -T fields -e frame.
           Q('An enterprise network uses PEAP and the phones are set to "trust any certificate". What is the risk?', [('None, the password is hashed', False), ('An evil twin with the same SSID can collect the credentials', True), ('The network will be slow', False), ('The handshake will fail', False)],
             'The server certificate is what proves the network is real. Without checking it the client sends its login to whoever asks.')),
 
+    CALLOUT('tip', 'With a real adapter', '[Know Your Wi-Fi Adapter](#rfdev-alfa) and [Wi-Fi Capture as Measurement](#rfdev-wifimon) show how to check what an adapter, its driver and your country setting allow before you trust an empty capture.'),
+
     H2('Glossary and next steps'),
     P('''You can now read an 802.11 frame header and Frame Control, follow a join from beacon to encrypted data, derive the WPA2 keys from a passphrase and verify a handshake MIC, explain what CCMP uses to encrypt each frame and what stops replays, say what WPA3, PMF, OWE and 802.1X change, and spot a forged deauthentication from the sequence numbers. Next: [Bluetooth and Bluetooth Low Energy](#ble) takes the same questions, who may connect and how do we get keys, to a radio designed for small devices.'''),
 ]

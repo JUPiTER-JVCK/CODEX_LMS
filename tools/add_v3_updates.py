@@ -22,6 +22,7 @@ OUTCOMES = {
     'srv': ('servers', 'Operate a service and review an infrastructure plan.'),
     'ai': ('ai-foundations', 'Budget model requests, assemble streams and evaluate bounded agent tasks.'),
     'sec': ('crypto', 'Explain cryptography, certificates and protected transport.'),
+    'rf': ('rf-physics', 'Explain radio from the antenna to the protocol, and report only what the evidence supports.'),
     'hack': ('hack-rules', 'Apply rules of engagement and learn to check defensive controls in a lab.'),
     'proj': ('httpclient', 'Use Web Studio, the Field Projects and capstones to work from question to report.'),
     'ref': ('atlas', 'Look up commands, values and terms while practising.'),
@@ -50,7 +51,7 @@ def apply_welcome(book, related):
         if i:
             flow.append('  ↓')
         flow.append(f'  {label:<{width}}  {span}')
-    intro['text'] = 'The book has fourteen parts. Follow them in order or use this map to choose a starting point. The chapter numbers below match Contents, the web sidebar and the terminal reader.'
+    intro['text'] = 'The book has fifteen parts. Follow them in order or use this map to choose a starting point. The chapter numbers below match Contents, the web sidebar and the terminal reader.'
     diagram['code'] = '\n'.join(flow)
     table['rows'] = [[title, f'{span} · [Open {title}](#{target})', outcome] for _, title, span, target, outcome in rows]
 

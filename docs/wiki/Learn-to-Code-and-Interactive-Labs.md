@@ -89,6 +89,16 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Security | `#netsec` | `fwlab`, `segmentlab` |
 | Security | `#tls` | `tls13`, `tlssuite` |
 | Security | `#ipsec` | `espbox`, `cryptoseq`, `ikeneg` |
+| RF & Wireless Instruments | `#rf-physics` | `rflink` |
+| RF & Wireless Instruments | `#rfdev-alfa` | `rfadapter` |
+| RF & Wireless Instruments | `#rfdev-stack` | `rfstack` |
+| RF & Wireless Instruments | `#rfdev-wifimon` | `wcap` |
+| RF & Wireless Instruments | `#sdr-basics` | `rfiq`, `rffold` |
+| RF & Wireless Instruments | `#sdr-signals` | `rflinecode` |
+| RF & Wireless Instruments | `#sdr-decode` | `rfadsb`, `rfsweep` |
+| RF & Wireless Instruments | `#rfdev-nrf` | `rfpins`, `wcap`, `rfchannel` |
+| RF & Wireless Instruments | `#rfdev-layers` | `rflayers` |
+| RF & Wireless Instruments | `#rf-capstone` | `rfreport` |
 | Ethical Hacking | `#hack-rules` | `hkhero`, `hkscope`, `hkchain`, `hkmap`, `hklab` |
 | Ethical Hacking | `#hack-osint` | `hkhero`, `hkosint`, `hkct`, `hkentropy`, `hkexif`, `exifmap` |
 | Ethical Hacking | `#hack-dns` | `hkhero`, `sim`, `hkzone`, `hkdnslog`, `hkpoison`, `hkmail` |

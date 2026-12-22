@@ -7096,5 +7096,865 @@
     ]
    }
   ]
+ },
+ {
+  "id": "wifi-beacons",
+  "title": "A passive look at three lab access points, and one that is not in scope",
+  "linktype": 127,
+  "desc": "Six beacons with Radiotap frequency and signal fields. Three BSSIDs belong to the lab; NextDoor does not and must be left out of the report. Synthetic and simplified: real 6 GHz beacons also carry Wi-Fi 6E elements that are not reproduced here.",
+  "packets": [
+   {
+    "t": 1780000000.1,
+    "label": "Beacon",
+    "summary": "LabNet, 2437 MHz, WPA2-PSK, PMF capable",
+    "len": 81,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Version 0 and padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length: 15 bytes",
+        "ws": "radiotap.length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Present flags: Flags, Rate, Channel, dBm antenna signal",
+        "ws": "radiotap.present"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Flags: no FCS at the end of the frame",
+        "ws": "radiotap.flags"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Rate: 1 Mb/s",
+        "ws": "radiotap.datarate"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Channel frequency: 2437 MHz",
+        "ws": "radiotap.channel.freq"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "Channel flags",
+        "ws": "radiotap.channel.flags"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Antenna signal: -41 dBm",
+        "ws": "radiotap.dbm_antsignal"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Beacon frame",
+      "off": 15,
+      "len": 24,
+      "fields": [
+       {
+        "off": 15,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 17,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 19,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 25,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 31,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 37,
+        "len": 2,
+        "label": "Sequence control (sequence number 10, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Beacon",
+      "off": 39,
+      "len": 42,
+      "fields": [
+       {
+        "off": 39,
+        "len": 8,
+        "label": "Timestamp (microseconds, the AP clock)",
+        "ws": "wlan.fixed.timestamp"
+       },
+       {
+        "off": 47,
+        "len": 2,
+        "label": "Beacon interval: 100 TU (102.4 ms)",
+        "ws": "wlan.fixed.beacon"
+       },
+       {
+        "off": 49,
+        "len": 2,
+        "label": "Capability information: ESS, Privacy (encryption required)",
+        "ws": "wlan.fixed.capabilities"
+       },
+       {
+        "off": 51,
+        "len": 8,
+        "label": "Tag: SSID = \"LabNet\"",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 59,
+        "len": 22,
+        "label": "Tag: RSN, WPA2-PSK, PMF capable, capabilities 0x0080",
+        "ws": "wlan.tag"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.2,
+    "label": "Beacon",
+    "summary": "LabNet-5, 5180 MHz, WPA2-PSK and SAE, PMF capable",
+    "len": 87,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Version 0 and padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length: 15 bytes",
+        "ws": "radiotap.length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Present flags: Flags, Rate, Channel, dBm antenna signal",
+        "ws": "radiotap.present"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Flags: no FCS at the end of the frame",
+        "ws": "radiotap.flags"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Rate: 6 Mb/s",
+        "ws": "radiotap.datarate"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Channel frequency: 5180 MHz",
+        "ws": "radiotap.channel.freq"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "Channel flags",
+        "ws": "radiotap.channel.flags"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Antenna signal: -52 dBm",
+        "ws": "radiotap.dbm_antsignal"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Beacon frame",
+      "off": 15,
+      "len": 24,
+      "fields": [
+       {
+        "off": 15,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 17,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 19,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 25,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 31,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 37,
+        "len": 2,
+        "label": "Sequence control (sequence number 20, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Beacon",
+      "off": 39,
+      "len": 48,
+      "fields": [
+       {
+        "off": 39,
+        "len": 8,
+        "label": "Timestamp (microseconds, the AP clock)",
+        "ws": "wlan.fixed.timestamp"
+       },
+       {
+        "off": 47,
+        "len": 2,
+        "label": "Beacon interval: 100 TU (102.4 ms)",
+        "ws": "wlan.fixed.beacon"
+       },
+       {
+        "off": 49,
+        "len": 2,
+        "label": "Capability information: ESS, Privacy (encryption required)",
+        "ws": "wlan.fixed.capabilities"
+       },
+       {
+        "off": 51,
+        "len": 10,
+        "label": "Tag: SSID = \"LabNet-5\"",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 61,
+        "len": 26,
+        "label": "Tag: RSN, WPA2-PSK and SAE, PMF capable, capabilities 0x0080",
+        "ws": "wlan.tag"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.3,
+    "label": "Beacon",
+    "summary": "LabNet-6, 5955 MHz, WPA3 SAE, PMF required",
+    "len": 83,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Version 0 and padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length: 15 bytes",
+        "ws": "radiotap.length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Present flags: Flags, Rate, Channel, dBm antenna signal",
+        "ws": "radiotap.present"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Flags: no FCS at the end of the frame",
+        "ws": "radiotap.flags"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Rate: 6 Mb/s",
+        "ws": "radiotap.datarate"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Channel frequency: 5955 MHz",
+        "ws": "radiotap.channel.freq"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "Channel flags",
+        "ws": "radiotap.channel.flags"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Antenna signal: -63 dBm",
+        "ws": "radiotap.dbm_antsignal"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Beacon frame",
+      "off": 15,
+      "len": 24,
+      "fields": [
+       {
+        "off": 15,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 17,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 19,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 25,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 31,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 37,
+        "len": 2,
+        "label": "Sequence control (sequence number 30, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Beacon",
+      "off": 39,
+      "len": 44,
+      "fields": [
+       {
+        "off": 39,
+        "len": 8,
+        "label": "Timestamp (microseconds, the AP clock)",
+        "ws": "wlan.fixed.timestamp"
+       },
+       {
+        "off": 47,
+        "len": 2,
+        "label": "Beacon interval: 100 TU (102.4 ms)",
+        "ws": "wlan.fixed.beacon"
+       },
+       {
+        "off": 49,
+        "len": 2,
+        "label": "Capability information: ESS, Privacy (encryption required)",
+        "ws": "wlan.fixed.capabilities"
+       },
+       {
+        "off": 51,
+        "len": 10,
+        "label": "Tag: SSID = \"LabNet-6\"",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 61,
+        "len": 22,
+        "label": "Tag: RSN, WPA3 SAE, PMF required, capabilities 0x00c0",
+        "ws": "wlan.tag"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.4,
+    "label": "Beacon",
+    "summary": "NextDoor, 2437 MHz, WPA2-PSK, PMF capable",
+    "len": 83,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Version 0 and padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length: 15 bytes",
+        "ws": "radiotap.length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Present flags: Flags, Rate, Channel, dBm antenna signal",
+        "ws": "radiotap.present"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Flags: no FCS at the end of the frame",
+        "ws": "radiotap.flags"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Rate: 1 Mb/s",
+        "ws": "radiotap.datarate"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Channel frequency: 2437 MHz",
+        "ws": "radiotap.channel.freq"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "Channel flags",
+        "ws": "radiotap.channel.flags"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Antenna signal: -78 dBm",
+        "ws": "radiotap.dbm_antsignal"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Beacon frame",
+      "off": 15,
+      "len": 24,
+      "fields": [
+       {
+        "off": 15,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 17,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 19,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 25,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 31,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 37,
+        "len": 2,
+        "label": "Sequence control (sequence number 40, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Beacon",
+      "off": 39,
+      "len": 44,
+      "fields": [
+       {
+        "off": 39,
+        "len": 8,
+        "label": "Timestamp (microseconds, the AP clock)",
+        "ws": "wlan.fixed.timestamp"
+       },
+       {
+        "off": 47,
+        "len": 2,
+        "label": "Beacon interval: 100 TU (102.4 ms)",
+        "ws": "wlan.fixed.beacon"
+       },
+       {
+        "off": 49,
+        "len": 2,
+        "label": "Capability information: ESS, Privacy (encryption required)",
+        "ws": "wlan.fixed.capabilities"
+       },
+       {
+        "off": 51,
+        "len": 10,
+        "label": "Tag: SSID = \"NextDoor\"",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 61,
+        "len": 22,
+        "label": "Tag: RSN, WPA2-PSK, PMF capable, capabilities 0x0080",
+        "ws": "wlan.tag"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.5,
+    "label": "Beacon",
+    "summary": "LabNet, 2437 MHz, WPA2-PSK, PMF capable",
+    "len": 81,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Version 0 and padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length: 15 bytes",
+        "ws": "radiotap.length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Present flags: Flags, Rate, Channel, dBm antenna signal",
+        "ws": "radiotap.present"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Flags: no FCS at the end of the frame",
+        "ws": "radiotap.flags"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Rate: 1 Mb/s",
+        "ws": "radiotap.datarate"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Channel frequency: 2437 MHz",
+        "ws": "radiotap.channel.freq"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "Channel flags",
+        "ws": "radiotap.channel.flags"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Antenna signal: -44 dBm",
+        "ws": "radiotap.dbm_antsignal"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Beacon frame",
+      "off": 15,
+      "len": 24,
+      "fields": [
+       {
+        "off": 15,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 17,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 19,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 25,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 31,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 37,
+        "len": 2,
+        "label": "Sequence control (sequence number 11, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Beacon",
+      "off": 39,
+      "len": 42,
+      "fields": [
+       {
+        "off": 39,
+        "len": 8,
+        "label": "Timestamp (microseconds, the AP clock)",
+        "ws": "wlan.fixed.timestamp"
+       },
+       {
+        "off": 47,
+        "len": 2,
+        "label": "Beacon interval: 100 TU (102.4 ms)",
+        "ws": "wlan.fixed.beacon"
+       },
+       {
+        "off": 49,
+        "len": 2,
+        "label": "Capability information: ESS, Privacy (encryption required)",
+        "ws": "wlan.fixed.capabilities"
+       },
+       {
+        "off": 51,
+        "len": 8,
+        "label": "Tag: SSID = \"LabNet\"",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 59,
+        "len": 22,
+        "label": "Tag: RSN, WPA2-PSK, PMF capable, capabilities 0x0080",
+        "ws": "wlan.tag"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": 1780000000.599999,
+    "label": "Beacon",
+    "summary": "LabNet-6, 5955 MHz, WPA3 SAE, PMF required",
+    "len": 83,
+    "layers": [
+     {
+      "name": "radiotap",
+      "title": "Radiotap header (capture metadata, not sent over the air)",
+      "off": 0,
+      "len": 15,
+      "fields": [
+       {
+        "off": 0,
+        "len": 2,
+        "label": "Version 0 and padding"
+       },
+       {
+        "off": 2,
+        "len": 2,
+        "label": "Header length: 15 bytes",
+        "ws": "radiotap.length"
+       },
+       {
+        "off": 4,
+        "len": 4,
+        "label": "Present flags: Flags, Rate, Channel, dBm antenna signal",
+        "ws": "radiotap.present"
+       },
+       {
+        "off": 8,
+        "len": 1,
+        "label": "Flags: no FCS at the end of the frame",
+        "ws": "radiotap.flags"
+       },
+       {
+        "off": 9,
+        "len": 1,
+        "label": "Rate: 6 Mb/s",
+        "ws": "radiotap.datarate"
+       },
+       {
+        "off": 10,
+        "len": 2,
+        "label": "Channel frequency: 5955 MHz",
+        "ws": "radiotap.channel.freq"
+       },
+       {
+        "off": 12,
+        "len": 2,
+        "label": "Channel flags",
+        "ws": "radiotap.channel.flags"
+       },
+       {
+        "off": 14,
+        "len": 1,
+        "label": "Antenna signal: -66 dBm",
+        "ws": "radiotap.dbm_antsignal"
+       }
+      ]
+     },
+     {
+      "name": "wlan",
+      "title": "IEEE 802.11 Beacon frame",
+      "off": 15,
+      "len": 24,
+      "fields": [
+       {
+        "off": 15,
+        "len": 2,
+        "label": "Frame Control (type, subtype, flags)",
+        "ws": "wlan.fc"
+       },
+       {
+        "off": 17,
+        "len": 2,
+        "label": "Duration",
+        "ws": "wlan.duration"
+       },
+       {
+        "off": 19,
+        "len": 6,
+        "label": "Address 1 (receiver)"
+       },
+       {
+        "off": 25,
+        "len": 6,
+        "label": "Address 2 (transmitter)"
+       },
+       {
+        "off": 31,
+        "len": 6,
+        "label": "Address 3"
+       },
+       {
+        "off": 37,
+        "len": 2,
+        "label": "Sequence control (sequence number 31, fragment 0)",
+        "ws": "wlan.seq"
+       }
+      ]
+     },
+     {
+      "name": "wlan.mgt",
+      "title": "IEEE 802.11 wireless management: Beacon",
+      "off": 39,
+      "len": 44,
+      "fields": [
+       {
+        "off": 39,
+        "len": 8,
+        "label": "Timestamp (microseconds, the AP clock)",
+        "ws": "wlan.fixed.timestamp"
+       },
+       {
+        "off": 47,
+        "len": 2,
+        "label": "Beacon interval: 100 TU (102.4 ms)",
+        "ws": "wlan.fixed.beacon"
+       },
+       {
+        "off": 49,
+        "len": 2,
+        "label": "Capability information: ESS, Privacy (encryption required)",
+        "ws": "wlan.fixed.capabilities"
+       },
+       {
+        "off": 51,
+        "len": 10,
+        "label": "Tag: SSID = \"LabNet-6\"",
+        "ws": "wlan.tag"
+       },
+       {
+        "off": 61,
+        "len": 22,
+        "label": "Tag: RSN, WPA3 SAE, PMF required, capabilities 0x00c0",
+        "ws": "wlan.tag"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]

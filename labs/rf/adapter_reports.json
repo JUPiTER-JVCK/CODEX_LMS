@@ -1,0 +1,59 @@
+{
+ "note": "SYNTHETIC. Written in the shape of lsusb, dmesg, iw list and iw reg get output; not recorded from a real machine.",
+ "reports": [
+  {
+   "kernel": "5.15.0",
+   "lsusb": "Bus 002 Device 003: ID 0e8d:7961 MediaTek Inc. Wireless_Device",
+   "dmesg": [
+    "usb 2-1: New USB device found, idVendor=0e8d, idProduct=7961"
+   ],
+   "modes": [],
+   "regdomain": null,
+   "six_ghz": "no wireless interface"
+  },
+  {
+   "kernel": "5.18.0",
+   "lsusb": "Bus 002 Device 003: ID 0e8d:7961 MediaTek Inc. Wireless_Device",
+   "dmesg": [
+    "mt7921u 2-1:1.3: HW/SW Version: 0x8a108a10, Build Time: 20260224110909a",
+    "mt7921u 2-1:1.3: WM Firmware Version: ____010000, Build Time: 20260224110949"
+   ],
+   "modes": [
+    "managed",
+    "monitor"
+   ],
+   "regdomain": "00",
+   "six_ghz": "disabled"
+  },
+  {
+   "kernel": "6.12.28",
+   "lsusb": "Bus 002 Device 003: ID 0e8d:7961 MediaTek Inc. Wireless_Device",
+   "dmesg": [
+    "mt7921u 2-1:1.3: HW/SW Version: 0x8a108a10, Build Time: 20260224110909a",
+    "mt7921u 2-1:1.3: WM Firmware Version: ____010000, Build Time: 20260224110949"
+   ],
+   "modes": [
+    "managed",
+    "AP",
+    "monitor"
+   ],
+   "regdomain": "DE",
+   "six_ghz": "disabled"
+  },
+  {
+   "kernel": "6.18.0",
+   "lsusb": "Bus 002 Device 003: ID 0e8d:7961 MediaTek Inc. Wireless_Device",
+   "dmesg": [
+    "mt7921u 2-1:1.3: HW/SW Version: 0x8a108a10, Build Time: 20260224110909a",
+    "mt7921u 2-1:1.3: WM Firmware Version: ____010000, Build Time: 20260224110949"
+   ],
+   "modes": [
+    "managed",
+    "AP",
+    "monitor"
+   ],
+   "regdomain": "US",
+   "six_ghz": "enabled, no-IR"
+  }
+ ]
+}

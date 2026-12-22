@@ -121,19 +121,22 @@ if W.aes_ecb(hx('4C68384139F574D836BCF34E9DFB01BF'), hx('0213243546576879ACBDCED
 k = hx('2b7e151628aed2a6abf7158809cf4f3c')
 for msg, want in [('', 'bb1d6929e95937287fa37d129b756746'), ('6bc1bee22e409f96e93d7e117393172a', '070a16b46b4d4144f79bdd9dd04a287c')]:
     if W.cmac(k, hx(msg) if msg else b'').hex() != want: fail('AES-CMAC vector ' + msg[:8])
-# the CRC against scapy's independent implementation, when scapy is installed
+# the CRC against scapy's independent implementation, when scapy is installed. scapy reads its init argument in the
+# byte order of CONNECT_IND, so swap it; the specification (and Ubertooth) reverse all 24 bits, as ble_crc does.
 try:
     from scapy.layers.bluetooth4LE import BTLE
     for init in (0x555555, 0x7a3c19):
         for d in (b'\x40\x16abcdefgh', bytes(range(40))):
-            if BTLE.compute_crc(d, init) != W.ble_crc(d, init): fail('BLE CRC differs from scapy')
+            if BTLE.compute_crc(d, int.from_bytes(init.to_bytes(3, 'big'), 'little')) != W.ble_crc(d, init): fail('BLE CRC differs from scapy')
 except ImportError:
     print('note: scapy not installed, CRC cross-check skipped')
 
 # 6. the chapters themselves: every display filter in the testing chapter, the Lua module, every Python exercise, and every `$ command` transcript
 import contextlib, importlib.util, io
 sys.path.insert(0, os.path.join(ROOT, 'chapters'))
-CH = ['ch_wl_01_wifi', 'ch_wl_02_ble', 'ch_wl_03_lowpower', 'ch_wl_04_lora', 'ch_wl_05_test']
+CH = ['ch_wl_01_wifi', 'ch_wl_02_ble', 'ch_wl_03_lowpower', 'ch_wl_04_lora', 'ch_wl_05_test',
+      'ch_rf_00_physics', 'ch_rf_01_alfa', 'ch_rf_01b_stack', 'ch_rf_02_wifimon', 'ch_rf_03_sdr', 'ch_rf_03b_signals',
+      'ch_rf_04_decode', 'ch_rf_05_nrf', 'ch_rf_05b_layers', 'ch_rf_06_capstone']
 mods = {}
 for n in CH:
     spec = importlib.util.spec_from_file_location(n, os.path.join(ROOT, 'chapters', n + '.py'))

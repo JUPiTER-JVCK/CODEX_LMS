@@ -1,0 +1,34 @@
+{
+ "note": "SYNTHETIC frames. The addresses and callsigns are made up.",
+ "frames": [
+  {
+   "frame": "8DF0CAFE233010B1C318201FEDBF",
+   "crc_ok": true,
+   "df": 17,
+   "icao": "F0CAFE",
+   "type_code": 4,
+   "callsign": "LAB101"
+  },
+  {
+   "frame": "8DF0BEEF235054D4DE082003F89F",
+   "crc_ok": true,
+   "df": 17,
+   "icao": "F0BEEF",
+   "type_code": 4,
+   "callsign": "TEST7"
+  },
+  {
+   "frame": "8DF0D00D1B0CF105634CA0123AF9",
+   "crc_ok": true,
+   "df": 17,
+   "icao": "F0D00D",
+   "type_code": 3,
+   "callsign": "CODEX42"
+  },
+  {
+   "frame": "8DF0CAFE233410B1C318201FEDBF",
+   "crc_ok": false,
+   "note": "frame 1 with bit 45 flipped: do not trust any field"
+  }
+ ]
+}

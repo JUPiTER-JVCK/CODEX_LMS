@@ -1,0 +1,36 @@
+{
+ "note": "The authorised asset list for the capstone. Anything not listed is out of scope: do not name it in a finding.",
+ "scope": "LAB-2026-12, home lab, passive reception only",
+ "assets": [
+  {
+   "name": "lab-ap-2g",
+   "type": "wifi",
+   "id": "02:1a:11:00:00:01"
+  },
+  {
+   "name": "lab-ap-5g",
+   "type": "wifi",
+   "id": "02:1a:11:00:00:02"
+  },
+  {
+   "name": "lab-ap-6g",
+   "type": "wifi",
+   "id": "02:1a:11:00:00:03"
+  },
+  {
+   "name": "lab-thermo",
+   "type": "ism",
+   "id": "Lab-Thermo/42"
+  },
+  {
+   "name": "lab-lock",
+   "type": "ble",
+   "id": "c2:5e:10:00:00:01"
+  },
+  {
+   "name": "lab-zigbee",
+   "type": "802.15.4",
+   "id": "0x1a2b"
+  }
+ ]
+}

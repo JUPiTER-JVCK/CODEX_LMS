@@ -1,0 +1,16 @@
+{"time": "2026-12-01 10:00:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 20.0, "mic": "CRC"}
+{"time": "2026-12-01 10:10:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 20.2, "mic": "CRC"}
+{"time": "2026-12-01 10:20:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 20.4, "mic": "CRC"}
+{"time": "2026-12-01 10:20:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 20.4, "mic": "CRC"}
+{"time": "2026-12-01 10:30:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 20.6, "mic": "CRC"}
+{"time": "2026-12-01 10:30:00", "model": "Other-Sensor", "id": 7, "battery_ok": 1, "temperature_C": 4.0, "mic": "CHECKSUM"}
+{"time": "2026-12-01 10:40:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 20.8, "mic": "CRC"}
+{"time": "2026-12-01 10:50:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 21.0, "mic": "CRC"}
+{"time": "2026-12-01 10:50:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 21.0, "mic": "CRC"}
+{"time": "2026-12-01 11:00:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 21.2, "mic": "CRC"}
+{"time": "2026-12-01 11:10:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 85.0, "mic": "CRC"}
+{"time": "2026-12-01 11:20:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 21.6, "mic": "CRC"}
+{"time": "2026-12-01 11:20:00", "model": "Other-Sensor", "id": 7, "battery_ok": 1, "temperature_C": 4.0, "mic": "CHECKSUM"}
+{"time": "2026-12-01 11:30:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 21.8, "mic": "CRC"}
+{"time": "2026-12-01 11:40:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 22.0, "mic": "CRC"}
+{"time": "2026-12-01 11:50:00", "model": "Lab-Thermo", "id": 42, "battery_ok": 1, "temperature_C": 22.2, "mic": "CRC"}
