@@ -5,7 +5,7 @@ from lib import *
 blocks = [
     P('''Every earlier chapter answered some version of "how do I get in?" This one answers the question that follows it: once you are in, as some account, on some machine, what can you reach that you should not be able to, and what would let you stay? **Privilege escalation** is finding a path from
     the access you have to access you were not meant to have; **post-exploitation** is everything else you do once you are there, legitimately, under your test\'s scope. Both are overwhelmingly about **configuration**, not clever exploits: a permission granted a little too widely, a script that trusts
-    something a lower-privileged user can change, a credential left lying around from an earlier session.'''),
+    something a lower-privileged user can change, a credential left lying around from an earlier session. The same question then goes beyond the single machine, to containers and to a cloud account.'''),
     WIDGET('hkhero', ch='priv'),
     CALLOUT('deep', 'A different kind of lens: the kernel enforces what you tell it to',
             'Every earlier chapter\'s "protocol lens" was about a network protocol trusting an unauthenticated message. This chapter\'s version is a permission model trusting a **configuration**: the kernel enforces UID, GID and file permissions with total reliability, so privilege escalation on a well-run '
@@ -146,7 +146,9 @@ blocks = [
     P('''`winPEAS` and `PowerUp` are the common enumeration scripts for these, read-only in the same sense as the Linux checklist above: they report what is already configured, which an administrator should run on their own infrastructure as readily as a tester would.'''),
 
     H2('Containers: one misconfigured flag, the whole host', 'containers'),
-    P('''In [Rules, Law and Your Lab](#hack-rules) you ran a deliberately vulnerable container with `-p 127.0.0.1:3000:3000` specifically so it could not reach the rest of your network. The flags that make a container **safer by default** also have risky opposites, and they appear constantly in real manifests because
+    P('''So far this chapter has been about one machine. Most organisations today do not run a rack of servers you could point `nmap` at; they run containers and cloud accounts, stitched together by APIs and automation. The attack surface moved there with them, and so did real breaches: a leaked cloud key, an
+    over-broad permission, [a poisoned dependency](#sec-supply) and [a stolen single sign-on session](#sec-access) now cause more damage, more often, than a classic network exploit.'''),
+    P('''[Sandboxes](#sec-sandbox/containers) lists the flags that make a container **safer**. They also have risky opposites, and those appear constantly in real manifests because
     they are also the flags that make something "just work" fastest during development.'''),
     TABLE(['Setting', 'Risky value', 'Why it matters', 'Safer default'], [
         ['`privileged`', '`true`', 'the container gets nearly all of the host kernel\'s capabilities: a process that escapes the application can often escape the container entirely', '`false`; grant individual capabilities only if genuinely needed'],
@@ -221,14 +223,9 @@ blocks = [
     read secrets, create pods or exec into a running container; and an exposed, unauthenticated **API server** or **etcd** store is a single misrouted firewall rule away from the keys to everything the cluster runs. Tools such as `kube-bench` and `kube-hunter` automate exactly the kind of checklist this
     chapter has been building by hand, against your own cluster.'''),
 
-    CALLOUT('deep', 'Protocol lens: delegation is new surface',
-            'Single sign-on, OAuth and federated cloud identity all solve a real problem (one login instead of a hundred passwords) by **delegating trust**: a user authenticates once, and a token stands in for them everywhere they go next. [SSH\'s host keys and certificates](#hack-ssh) asked who proves identity '
-            'and for how long; [Web and API Attacks](#hack-web) showed a token proves possession, not intent. Delegated identity multiplies both questions: a stolen token is not one door, it is every door the token was scoped to, and a validation mistake in the handoff (as you will see with OAuth redirects) '
-            'is a new, purely administrative way to steal one.'),
-
     H2('Cloud IAM: the SUID binary of the cloud', 'iam'),
-    P('''[Privilege Escalation](#hack-priv) spent a chapter on file permissions that quietly grant more than intended. Cloud **identity and access management (IAM)** is the same idea at the scale of an entire account: a **role** or **policy** names who (a user, a service, another cloud account) may do
-    what (an **action**, such as `s3:GetObject` or `ec2:*`) to which **resource**. A policy that grants a wildcard action, a wildcard resource, or both, to anything other than a tightly controlled administrator role is the cloud\'s equivalent of a world-writable SUID binary: convenient when it was written,
+    P('''The first half of this chapter was about file permissions that quietly grant more than intended. Cloud **identity and access management (IAM)** is the same idea at the scale of an entire account. [Cloud Computing](#cloud/iam) explains its parts: who (a user, a service, another cloud account) may do
+    which **action** to which **resource**, written down in a **policy**. A policy that grants a wildcard action, a wildcard resource, or both, to anything other than a tightly controlled administrator role is the cloud\'s equivalent of a world-writable SUID binary: convenient when it was written,
     and a standing invitation the day any credential that holds it leaks.'''),
     RUN('''
         POLICIES = [
@@ -275,7 +272,7 @@ blocks = [
        ''',
        hints=['`set(stmt["action"]) <= HARMLESS_WILDCARD_ACTIONS` is true only when every action in the statement is in the harmless set.', 'A `Deny` statement is never a privilege risk by itself, however broad it is: skip it before checking for wildcards.'],
        why='''`WideDeploy` is the finding most beginners miss: it names specific actions, not `*`, but a wildcard **resource** lets it start or terminate *any* instance in the account, which is exactly as broad in practice as `ec2:*` would be. Reading "no wildcard action" as "this is fine" is the IAM
-       equivalent of trusting a sudo rule because it only names one program, from [Privilege Escalation](#hack-priv): the scope the privilege applies to matters exactly as much as the privilege itself.''',
+       equivalent of trusting a sudo rule because it only names one program, as [the checklist](#hack-priv/enum) warned: the scope the privilege applies to matters exactly as much as the privilege itself.''',
        starter='''
        HARMLESS_WILDCARD_ACTIONS = {"s3:ListAllMyBuckets", "iam:ListUsers", "sts:GetCallerIdentity"}
 
@@ -299,39 +296,37 @@ blocks = [
        assert "DenyProd" not in audit(POLICY), "a Deny statement is not a privilege-escalation risk"
        assert out.strip().split("\\n") == ["FullAdmin", "WideDeploy"], repr(out)
        '''),
-    TABLE(['Cloud mistake', 'Analogue from an earlier chapter', 'Standard check'], [
-        ['Wildcard IAM policy', 'a general-purpose SUID binary ([Privilege Escalation](#hack-priv))', 'AWS IAM Access Analyzer, Prowler, ScoutSuite'],
+    TABLE(['Cloud mistake', 'Analogue you know already', 'Standard check'], [
+        ['Wildcard IAM policy', 'a general-purpose SUID binary ([the checklist](#hack-priv/enum))', 'AWS IAM Access Analyzer, Prowler, ScoutSuite'],
         ['Public storage bucket/blob', 'a world-readable share ([SMB enumeration](#hack-enum))', 'provider console\'s own public-access warnings; S3 bucket names are also guessable from a company\'s naming convention, the same [OSINT](#hack-osint) habit that finds subdomains'],
-        ['Long-lived access keys on a laptop or in CI', 'a leaked SSH private key ([OSINT](#hack-osint), [SSH](#hack-ssh))', 'short-lived credentials via OIDC federation instead of a stored key; secret scanning on every push'],
+        ['Long-lived access keys on a laptop or in CI', 'a leaked SSH private key ([OSINT](#hack-osint), [SSH](#hack-ssh))', 'short-lived credentials via [OIDC federation](#sec-supply/pipeline) instead of a stored key; secret scanning on every push'],
         ['An exposed management API or dashboard with default credentials', 'the enumeration checklist in [Active Reconnaissance](#hack-enum)', 'authenticate every management surface; never expose it to the public Internet at all if a VPN or bastion will do'],
     ], 'Cloud weaknesses, read as familiar ideas at scale'),
 
+    CALLOUT('deep', 'Protocol lens: delegation is new surface',
+            'Single sign-on, OAuth and federated cloud identity all solve a real problem (one login instead of a hundred passwords) by **delegating trust**: a user authenticates once, and a token stands in for them everywhere they go next. [SSH\'s host keys and certificates](#hack-ssh) asked who proves identity '
+            'and for how long; [Web and API Attacks](#hack-web) showed a token proves possession, not intent. Delegated identity multiplies both questions: a stolen token is not one door, it is every door the token was scoped to, and a validation mistake in the handoff (as [OAuth redirects](#sec-access/redirect-uri) showed) '
+            'is a new, purely administrative way to steal one.'),
     WIDGET('hkiam'),
-    CHECK('hack-modern-checkpoint', 'Modern attack surface checkpoint',
+    CHECK('hack-modern-checkpoint', 'Container and cloud checkpoint',
           Q('An IAM statement grants two specific EC2 actions, but its resource field is `"*"`. Why is this still a serious finding?',
             [('It is not a finding; only wildcard actions matter', False), ('A wildcard resource lets those actions apply to every instance in the account, which is as broad in effect as granting all EC2 actions', True), ('Resource wildcards are always ignored by cloud providers', False), ('Only Deny statements use resource wildcards', False)],
             'Scope matters as much as the action list. Two named actions applied to everything in the account is still an account-wide capability, which is easy to miss when scanning for the word "wildcard" only in the action field.'),
           Q('A build-agent container mounts `/var/run/docker.sock` and runs as `privileged: true`. What does this combination most directly enable?',
             [('Faster builds, with no added risk', False), ('A compromised build step can create a new privileged container and effectively control the host the container runs on', True), ('Nothing beyond what any container can already do', False), ('It only affects network traffic', False)],
             'The Docker socket lets a container control the Docker daemon itself, and privileged mode removes most of the isolation that would otherwise limit the damage, together amounting to host-level control from inside a single build job.'),
-          Q('Why is checking a redirect URI with `uri.startswith(registered_value)` a security bug rather than a convenience?',
-            [('It is slower than an exact match', False), ('A registered URI that is a prefix of a longer, attacker-chosen URI passes the check even though the host or path differs entirely', True), ('startswith does not work on URLs', False), ('It only affects HTTP, never HTTPS', False)],
-            'A string that merely begins with the registered value can belong to a completely different host once properly parsed, exactly the "contains" versus "exact match" mistake from the scope checker in [Rules, Law and Your Lab](#hack-rules), here deciding where an OAuth token is delivered.'),
-          Q('What makes dependency confusion different from a typosquatting attack?',
-            [('They are the same attack', False), ('Typosquatting relies on a misspelled name; dependency confusion exploits name resolution between a private and public registry with the identical, correct name', True), ('Dependency confusion only affects Python', False), ('Typosquatting requires compromising the real maintainer', False)],
-            'Dependency confusion needs no typo at all: a build system that is not told to prefer its private registry for a given name can pull a same-named public package instead, purely from how resolution is configured.'),
           Q('Why does OIDC federation for a CI/CD pipeline reduce risk compared with a stored long-lived cloud access key?',
             [('It makes builds run faster', False), ('The pipeline receives a credential that expires in minutes and is issued fresh per run, instead of a permanent key that is valuable for as long as it remains unnoticed in a secrets store', True), ('It removes the need for any cloud permissions', False), ('It encrypts the build logs', False)],
             'This is the SSH certificate lesson again: a credential that expires quickly bounds how long a leak matters, whereas a long-lived key is a standing risk from the moment it is created until someone notices it leaked.')),
     H2('Once you are there: post-exploitation, on your own scope', 'post'),
-    P('''Access to one account on one machine is rarely the goal of a real engagement; it is a vantage point. What you do with it is governed entirely by your [rules of engagement](#hack-rules): on your own lab, practise all of it; on a real test, only what was agreed, and nothing resembling the next
-    section\'s "actions on objectives" without the client\'s explicit sign-off.'''),
-    UL('**Local credential hunting** is [OSINT\'s secret-scanning](#hack-osint) technique turned inward: the same patterns and the same entropy check that found a leaked key in a public repository find one in `~/.aws/credentials`, a `.env` file, or shell history on the box you are standing on.',
+    P('''Access to one account on one machine is rarely the goal of a real engagement; it is a vantage point. What you do with it is governed entirely by your [rules of engagement](#hack-rules): on your own lab, practise all of it; on a real test, only what was agreed, and nothing resembling the
+    "actions on objectives" of [the kill chain](#hack-rules/maps) without the client\'s explicit sign-off.'''),
+    UL('**Local credential hunting** is [OSINT\'s secret-scanning](#hack-osint) technique turned inward: the same patterns and the same entropy check that found a leaked key in a public repository find one in `~/.aws/credentials`, a `.env` file, or shell history on the box you are standing on. [Secrets in history](#hack-priv/secrets-in-history) has the command for a whole repository.',
        '**Lateral movement** is [SSH pivoting](#hack-ssh) used for its intended, less innocent purpose: a key or password that works on this machine is worth trying on every machine this machine can reach, which is exactly why reusing one key or password everywhere turns one compromise into many.',
        '**Persistence** (making access survive a reboot or a password change) is covered from the defender\'s side in [Defending Your Mac and Servers](#defend/audit): a cron job, a `launchd` agent, an added SSH key in `authorized_keys`. Finding and removing exactly these is also the defender\'s job during cleanup after a real test.',
        '**Cleanup** matters even in an authorised test: remove any account, key or scheduled task you added, and tell the client what you removed, in the report, so nothing you left behind is mistaken for a real intrusion later.'),
     EX('hack-priv-ex-enumerate', 'Run the checklist on a machine you own', 'terminal',
-       '''On your Mac, or inside a Linux VM in your lab, run three checks from this chapter\'s table and save the output: your own `sudo -l`, every SUID binary under `/usr/bin` and `/usr/local/bin`, and your crontab. Note which lines, if any, you would want a second opinion on.''',
+       '''On your Mac, or inside a Linux VM in your lab, run three checks from [the checklist](#hack-priv/enum) and save the output: your own `sudo -l`, every SUID binary under `/usr/bin` and `/usr/local/bin`, and your crontab. Note which lines, if any, you would want a second opinion on.''',
        '''sudo -l 2>&1 | tee ~/lab/engagement/recon/sudo-l.txt
 find /usr/bin /usr/local/bin -perm -4000 -type f 2>/dev/null | tee ~/lab/engagement/recon/suid.txt
 crontab -l 2>&1 | tee ~/lab/engagement/recon/crontab.txt''',
@@ -357,7 +352,7 @@ crontab -l 2>&1 | tee ~/lab/engagement/recon/crontab.txt''',
             ['sudo -l', 'SUID/SGID enumeration', 'PATH analysis', 'cron and launchd review', 'GTFOBins'],
             P('''Using a VM in your lab (never a shared or production machine), run the full checklist and produce the kind of table a real report would carry.'''),
             H3('1. Enumerate'),
-            P('''Run every check in this chapter\'s table on the VM, from a low-privileged account you create for the purpose. Save each command\'s output.'''),
+            P('''Run every check in [the checklist](#hack-priv/enum) on the VM, from a low-privileged account you create for the purpose. Save each command\'s output.'''),
             H3('2. Deliberately introduce one path, and find it'),
             P('''As the VM\'s administrator, add one of the weaknesses from this chapter on purpose: a `NOPASSWD` sudo rule for a program on GTFOBins's list, or a writable directory placed early in a root cron job's PATH. Then, from the low-privileged account, re-run your checklist and confirm you would have found it.'''),
             H3('3. Fix it, and prove the fix'),
@@ -366,15 +361,15 @@ crontab -l 2>&1 | tee ~/lab/engagement/recon/crontab.txt''',
             P('''For every finding from step 1 and step 2 (even ones you judge low-risk): what it is, horizontal or vertical, the exact evidence, and the fix. Mark the one you introduced yourself as a control to show your checklist actually works.''')),
     PROJECT('hack-modern-pr-audit', 'Audit a cloud or container setup you control', 'intermediate', 90,
             ['IAM review', 'container configuration', 'OAuth app review', 'dependency review'],
-            P('''Pick whichever of these you actually have: a personal cloud account, a container you run at home, or a project with real dependencies. Apply this chapter\'s checklists to it and write down what you find, exactly as earlier projects asked you to for a network or a host.'''),
+            P('''Pick whichever of these you actually have: a personal cloud account, a container you run at home, or a project with real dependencies. Apply the checklists to it and write down what you find, exactly as earlier projects asked you to for a network or a host. Steps 1 and 2 use this chapter, steps 3 and 4 two chapters of Defensive Security.'''),
             H3('1. Identity and access'),
             P('''List every IAM user, role or policy in your account (or, if you have none, use the `audit` function on a policy you write yourself to describe what you *think* a small application should be allowed to do). Flag anything wildcard, and narrow it.'''),
             H3('2. Containers'),
             P('''Run `docker inspect` on every container you have running and extract `Privileged`, `CapAdd` and `Mounts`. Apply the `findings` function\'s rules by hand, and fix anything that is not strictly required.'''),
             H3('3. Third-party app access'),
-            P('''Open the connected-apps or third-party-access page for one account you use real SSO with (Google, Microsoft, GitHub all have one) and read the permission every connected app actually holds. Revoke anything you do not recognise or no longer use.'''),
+            P('''This step is about [consent phishing](#sec-access/redirect-uri). Open the connected-apps or third-party-access page for one account you use real SSO with (Google, Microsoft, GitHub all have one) and read the permission every connected app actually holds. Revoke anything you do not recognise or no longer use.'''),
             H3('4. Dependencies'),
-            P('''Run `npm audit` (or the equivalent for your language) on a real project, read every finding rather than only the summary count, and update or replace the one dependency you are least confident about, pinning its version explicitly afterward.''')),
+            P('''[The Software Supply Chain](#sec-supply/lock) explains what this check finds and what it misses. Run `npm audit` (or the equivalent for your language) on a real project, read every finding rather than only the summary count, and update or replace the one dependency you are least confident about, pinning its version explicitly afterward.''')),
     H2("See it for real: privilege on your own Mac", "real"),
     P("These are the places an attacker looks for a way up, read from the inside."),
     SH("sudo -l"),
@@ -415,11 +410,13 @@ terms = [
 ]
 
 CHAPTER = chapter('hack-priv', 'Privilege Escalation',
-                  'A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope',
-                  'hack-web', 100,
+                  'A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, risky container flags, over-broad cloud IAM policies, and local credential hunting, lateral movement and persistence on your own scope',
+                  'hack-web', 105,
                   ['Tell horizontal and vertical privilege escalation apart and place a finding correctly',
                    'Read sudo, SUID/SGID, capability and cron configuration for the narrow set of entries that actually grant more privilege than intended',
                    'Explain why calling a command by bare name in a privileged script is a PATH-ordering risk, and find the hijack point in a given PATH',
-                   'Recognise the Windows-specific versions of the same three weaknesses: unquoted paths, weak service permissions and stored credentials',
+                   'Recognise the Windows versions of the same weaknesses',
+                   'Recognise the container flags (privileged, host namespaces, socket mounts, unpinned images) that turn a sandbox into a path to the host',
+                   'Audit an IAM policy for over-broad grants, including a wildcard resource paired with named actions',
                    'Carry out credential hunting, lateral movement and persistence review only within an engagement\'s scope, and clean up afterward'],
                   blocks, terms, level='intermediate', part='hack', file='43h-10-priv.gm')

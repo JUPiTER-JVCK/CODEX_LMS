@@ -16,9 +16,9 @@ blocks = [
     H2('Take in less, and slowly', 'less'),
     TABLE(['Attack', 'How it works', 'What helps'], [
         ['Typosquatting', '`reqeusts` instead of `requests`', 'copy names from the project’s page, look twice'],
-        ['Dependency confusion', 'A public package with the name of your internal one and a higher version number', 'reserve the names, tell the tool which registry each scope comes from'],
+        ['Dependency confusion', 'A public package with the name of your internal one and a higher version number', 'reserve the names, tell the tool which registry each scope comes from, and never let it look up an internal name in the public registry'],
         ['Invented names', 'A language model suggests a package that does not exist, and somebody registers it', 'check that the package is old, used and linked from its source'],
-        ['Hijacked maintainer', 'A real package, a new and evil version', 'lock files, a waiting period of some days for new versions'],
+        ['Hijacked maintainer', 'A real package, a new and evil version, because the publishing key or the build pipeline was taken over', 'lock files, a waiting period of some days for new versions, a look at every update and not only at new packages'],
         ['Install scripts', 'Code runs during installation, before you ever import anything', 'switch them off, allow them by name'],
     ]),
     RUN('''
@@ -38,21 +38,9 @@ blocks = [
         print(f"{wanted:13}", "looks like " + near[0] if near else "ok" if wanted in popular else "unknown: look it up before installing")
     '''),
     P('`dateutil` is a real trap: the package that provides `import dateutil` is called `python-dateutil`. The name you import and the name you install are not always the same, and attackers know the list of differences.'),
-    H2('The software supply chain', 'supply'),
-    P('''[Node.js](#node) already taught you to read a `package.json` version range, and its semver-ranges lab showed exactly what `^`, `~` and a bare comparator each allow. Read that lesson again as a security control: every one of those ranges is a promise that **whoever
-    publishes the next matching version is trusted as much as the one you reviewed**. A supply-chain attack breaks that promise in one of a few well-known ways.'''),
-    TABLE(['Attack', 'What happens', 'Defence'], [
-        ['**Typosquatting**', 'a malicious package is published under a name one keystroke away from a popular one (`reqeusts` for `requests`), hoping for a typo in someone\'s install command', 'install from a reviewed, pinned list; a lockfile catches an unreviewed name even if someone tries to add one'],
-        ['**Dependency confusion**', 'an internal package name also exists, published publicly, with a higher version number; a misconfigured build pulls the public, attacker-controlled one instead of the private one it meant', 'scope internal packages to a private registry explicitly; never resolve an internal name against the public registry at all'],
-        ['**Compromised maintainer account or build pipeline**', 'a real, previously trustworthy package starts shipping malicious code in a routine update, because its publishing credentials or CI pipeline were taken over, not because the source code review failed', 'pin exact versions or digests for anything security-sensitive; review dependency updates, not just initial additions; the semver lesson applies in reverse: a wide range (`^1.0.0`) accepts this update automatically and silently'],
-        ['**Unsigned or unverifiable releases**', 'there is no way to confirm a downloaded package matches what its source actually built', 'provenance and SBOM efforts (Sigstore, SLSA, a signed Software Bill of Materials) aim to make "this binary came from this exact source commit" checkable, the same ambition certificate transparency has for TLS'],
-    ], 'Supply-chain attack shapes'),
+    P('The version range in a `package.json` ([Node.js](#node/semantic-versions-and-ranges) explains `^`, `~` and the rest) is a question of security too. Every range is a promise that **whoever publishes the next matching version is trusted as much as the one you reviewed**. A wide range such as `^1.0.0` takes in the update of a hijacked maintainer automatically and silently. For anything that matters to security, name the exact version.'),
+    P('The lab shows five attacks on one pipeline and lets you switch on the controls that close them. The next sections explain the controls one by one.'),
     WIDGET('hksupply'),
-    P('''`npm audit`, GitHub\'s Dependabot and similar tools compare your lockfile against a database of known-vulnerable versions, which is a read-only check you should already be running; they do not, by themselves, catch a brand-new malicious release of a package that has no known vulnerability yet,
-    which is exactly what the harder attacks above rely on.'''),
-    P('''**CI/CD pipelines** deserve one closing note because they combine nearly every theme in this chapter: a pipeline typically holds long-lived cloud credentials (the leaked-key risk from the IAM section), runs containers to build and test code (the container risks above), and pulls dependencies
-    from the public internet on every run (the supply-chain risks just covered). [SSH\'s](#hack-ssh) lesson about short-lived certificates beating long-lived keys applies here directly: modern cloud providers support **OIDC federation**, where a pipeline proves its identity cryptographically for each run
-    and receives a credential that expires in minutes, instead of a permanent access key sitting in a secrets store waiting to be the one that leaks.'''),
     H2('Write down exactly what you use', 'lock'),
     P('A **lock file** records every package, direct and indirect, with its version and the hash of its file. Installing from it gives the same bytes on every machine, or fails. The second danger is that a package may run a program of its own while it is being installed. npm 12 blocks these install scripts until you approve a package by name, and writes your approval into `package.json` under `allowScripts`. npm 11, which comes with Node 26, still runs them, so switch them off yourself:'),
     SH('''
@@ -88,6 +76,7 @@ blocks = [
        ''',
        why='The version alone proves nothing, since the same number can be delivered with other contents. The hash fixes the contents. A package that is missing matters as well: perhaps somebody removed the one that would have complained.'),
     P('A lock file has a price: nothing gets better by itself any more. Let a robot such as Dependabot or Renovate propose updates, with a delay of a few days, and let your tests decide. Most malicious versions are discovered and removed within hours or days. You do not have to be the one who discovers them.'),
+    P('`npm audit`, Dependabot and similar tools compare your lock file with a database of versions that are known to be vulnerable. That check only reads, so run it regularly. It does not, by itself, catch a brand-new malicious release of a package that has no known vulnerability yet, and this is exactly what the harder attacks rely on.'),
     H2('Know what is inside: SBOM', 'sbom'),
     P('When a weakness in a widely used library becomes known, the first question is “do we use it, and where?”. A **software bill of materials** is a list of ingredients in a fixed format, made at every build. With it the answer takes seconds, not weeks.'),
     RUN('''
@@ -144,6 +133,7 @@ blocks = [
        'Publish with short-lived identity tokens (trusted publishing). A key that does not exist cannot be stolen.',
        'Never run code from a stranger’s pull request in a job that can see secrets.',
        'Require a second person for changes to the workflow files.'),
+    P('A pipeline typically also holds credentials for the cloud. With **OIDC federation** it proves its identity cryptographically for each run and receives a credential that expires in minutes. The alternative is a permanent access key sitting in a secrets store, waiting to be the one that leaks. It is the idea of [Sigstore](#sec-supply/sigstore) once more: an identity instead of a long-lived key.'),
     H2('Practice', 'practice'),
     CHECK('secsup-check', 'Check your understanding',
           Q('What does a hash in a lock file protect against?', [('A changed file under the same version number', True), ('A weakness in the original file', False)], 'It guarantees the same bytes as before. If those were bad, they remain bad.'),
@@ -171,8 +161,10 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-supply', 'The Software Supply Chain',
-                  'Most of your program was written by strangers. Take in less, check it, and prove what you ship.', 'sec-sandbox', 80,
-                  ['Name the points at which software is tampered with', 'Install reproducibly from a lock file', 'Use an SBOM to answer “are we affected?”', 'Verify where a file was built'],
+                  'Most of your program was written by strangers. Take in less, check it, and prove what you ship.', 'sec-sandbox', 50,
+                  ['Name the points at which software is tampered with, and say why a version range or a trusted package can suddenly be dangerous',
+                   'Install reproducibly from a lock file', 'Use an SBOM to answer “are we affected?”', 'Verify where a file was built',
+                   'Explain why short-lived, federated credentials reduce risk compared with long-lived stored keys'],
                   blocks, [('supply chain attack', 'reaching a victim through software or services it trusts'),
                            ('lock file', 'an exact record of all dependencies with versions and hashes'),
                            ('typosquatting', 'publishing a harmful package under a name that is easily mistyped'),

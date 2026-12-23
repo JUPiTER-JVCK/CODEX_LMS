@@ -1,8 +1,9 @@
 from more import *
 
 blocks = [
+    P('The login has worked, and the system knows who you are. What may you do now? That is **authorisation**, the question that programs forget most often. This chapter begins with access that you hand to somebody else: OAuth, signed tokens and the address they are sent to. Then it asks whether a record is really yours, and ends with the session that keeps you logged in and with the ways to steal it.'),
     H2('“Log in with …”: OAuth and OpenID Connect', 'oauth'),
-    P('A photo printing site wants your pictures from another service. The bad old way was to give it your password. **OAuth 2** gives it a limited, revocable permission instead. **OpenID Connect** adds a signed statement about who you are, which is what “Log in with …” buttons use.'),
+    P('A photo printing site wants your pictures from another service. The bad old way was to give it your password. **OAuth 2** gives it a limited, revocable permission instead. **OpenID Connect** adds a signed statement about who you are, which is what “Log in with …” buttons use. The same flow stands in [Web APIs](#apis/auth) as seen by the application. Here you follow it message by message.'),
     SEQ('Logging in with another service', [('You', 'and your browser'), ('Photo printer', 'the application'), ('Account service', 'knows your password')], [
         (0, 1, 'req', 'click “Log in with …”', 'The application makes a random secret, the **verifier**, keeps it, and computes its hash.'),
         (1, 0, 'data', 'go to the account service', 'Your browser is sent on, with the application’s ID, what it wants (`scope`), a random `state`, and the hash.'),
@@ -13,7 +14,7 @@ blocks = [
         (2, 1, 'ok', 'access token, ID token', 'The access token opens the pictures. The ID token says who you are, and is signed.'),
     ], ('ok', 'The application never saw your password', 'It can lose only what you allowed it, and you can withdraw that without changing your password.')),
     LAB('jwt', 'Read a token: anybody can. Change a claim and see the signature fail. Then send one that says “no signature needed” to a careless server.'),
-    P('Tokens are often **JWTs**: three parts, separated by dots, readable by all, forgeable by none, if the receiver does its work. It has to check five things.'),
+    P('Tokens are often **JWTs**: [three parts](#apis/auth), separated by dots, readable by all, forgeable by none, if the receiver does its work. It has to check five things.'),
     EX('secid-ex-jwt', 'Check a token properly', 'py',
        'Write `verify(token, key, issuer, audience, now)` for tokens signed with HS256. Return the claims as a dictionary, or raise `ValueError`. Check: three parts; the header says exactly `HS256`; the signature is right, compared with `hmac.compare_digest`; `iss` and `aud` match; `exp` lies in the future. `b64` and `unb64` are given.',
        '''
@@ -73,11 +74,12 @@ blocks = [
        ''',
        why='The algorithm is fixed by you and not taken from the token, or an attacker would choose `none`. Nothing in the claims is believed before the signature is right. And without the check of `aud`, a token for one service would open the next.'),
     P('In a real project use a maintained library and tell it which algorithm, issuer and audience to expect. The exercise shows what to look for in its settings.'),
-    H3('Identity, delegated: OAuth and SSO', 'redirect-uri'),
-    P('''Modern login almost never means "type a password into this one site": it means being redirected to an identity provider (Google, Microsoft, Okta, your company\'s own SSO) and coming back with a token that proves who you are. The handoff between "go there" and "come back" is itself a
-    protocol with a trust question, and it is where real, repeated vulnerabilities have been found: the **redirect URI**.'''),
+    LAB('identity', 'Compare the tokens a site can hand you: what each contains, who can read it and what stops a copy from being used.'),
+    H3('Where the code is sent: the redirect URI', 'redirect-uri'),
+    P('''In the fourth step of the login above, the account service sends your browser back to the application, with the code. Such a service is called an **identity provider**: Google, Microsoft, Okta, or your company\'s own single sign-on (SSO). The handoff between "go there" and "come back" has a
+    trust question of its own, and it is where real, repeated vulnerabilities have been found: to which address does the code go? That address is the **redirect URI**.'''),
     P('''An OAuth client registers, in advance, which URIs it is allowed to be sent back to after login. If the identity provider checks that URI loosely, an attacker can register or control a URI that merely **starts with** an allowed value, and have authorisation codes or tokens delivered to a
-    server of their own instead. The fix is the same lesson the scope checker in [Rules, Law and Your Lab](#hack-rules) taught about domain names: match **exactly**, or against an explicit, closed set, never with `startswith`.'''),
+    server of their own instead. The fix is to match **exactly**, or against an explicit, closed set, never with `startswith`. [A phishing link](#sec-identity/phishing) is judged by its host. A redirect URI must match as a whole, because a different path on the right host is already wrong.'''),
     WIDGET('hkoauth'),
     EX('hack-modern-ex-redirect', 'Validate an OAuth redirect URI correctly', 'py',
        '''Write `is_allowed(uri, registered)`, where `registered` is a set of exact redirect URIs. Return `True` only when `uri` is **exactly** one of `registered`. Then write `naive_is_allowed(uri, registered)`, which (incorrectly, for comparison) returns `True` when `uri` **starts with** any registered
@@ -101,8 +103,7 @@ blocks = [
            print(f"strict={is_allowed(uri, REGISTERED)!s:5} naive={naive_is_allowed(uri, REGISTERED)!s:5} {uri}")
        ''',
        hints=['`in` against a set is an exact match.', '`str.startswith` only checks a prefix, which is exactly the bug: the registered URI is a prefix of plenty of other, attacker-chosen URIs.'],
-       why='''`https://app.lab.test/auth/callback.evil.test` passes the naive check because the registered URI is, character for character, a prefix of it, even though it is a completely different host once a browser parses it. This is the identical mistake as checking a scope with `"lab.test" in name`
-       back in [Rules, Law and Your Lab](#hack-rules), wearing an OAuth costume. Real identity providers additionally parse the URI properly (scheme, host, path) rather than comparing raw strings at all, which closes a second family of tricks (case, encoding, trailing dots) that exact string matching alone can still miss.''',
+       why='''`https://app.lab.test/auth/callback.evil.test` passes the naive check because the registered URI is, character for character, a prefix of it. A phishing link is judged by its host. A redirect URI must match as a whole, because a different path on the right host is already wrong. Real identity providers additionally parse the URI properly (scheme, host, path) rather than comparing raw strings at all, which closes a second family of tricks (case, encoding, trailing dots) that exact string matching alone can still miss.''',
        starter='''
        REGISTERED = {"https://app.lab.test/auth/callback"}
        ATTEMPTS = [
@@ -132,7 +133,7 @@ blocks = [
     CALLOUT('why', 'Consent phishing: the same handoff, attacked from the other side',
             'Redirect-URI validation protects the *provider\'s* side of the handoff. **Consent phishing** attacks the *user\'s* side of it: a real OAuth flow, through a real identity provider, asking a victim to grant a malicious but plausibly named third-party app permissions ("read your mail", "access your '
             'files") that look like a normal login prompt. No password or token is stolen; the user grants legitimate access to the wrong party, on purpose, because the request looked ordinary. There is no code to show for this one; the defence is entirely procedural: review what third-party apps your '
-            'organisation\'s users have authorised, and treat an OAuth consent screen with the same suspicion [User and Identity Security](#hack-identity) taught for a phishing email, because it increasingly *is* one.'),
+            'organisation\'s users have authorised, and treat an OAuth consent screen with the same suspicion [the chapter before](#sec-identity/phishing) taught for a phishing email, because it increasingly *is* one.'),
     P('''The newest holder of such tokens is not a person. An **AI agent** reads your mail or changes your calendar with whatever rights you gave it, and a text it reads on the way can talk it into something else. [AI Agents](#ai-agents/environment) shows how to limit its tools,
     and [AI Security](#ai-security/trifecta) which combination of rights is the dangerous one.'''),
 
@@ -205,19 +206,24 @@ blocks = [
        '''),
 
     H2('Staying logged in', 'sessions'),
-    UL('Give the session a new ID at login. Otherwise an ID that was planted before the login becomes valid with it.',
+    UL('Give the session a new ID at login and at every other change of rights, as the section above explains.',
        'Put it into a cookie with `HttpOnly`, `Secure` and `SameSite=Lax`, so that scripts and foreign sites cannot use it. See [Cookies](#cookies).',
        'Short-lived tokens limit the damage of theft. Pair them with a refresh token that can be revoked and is replaced at each use.',
        'Ask again for the password or passkey before changing the address, the password or the second factor.',
        'Show people where they are logged in, with a button that ends all other sessions.'),
     H2('Practice', 'practice'),
     CHECK('secid-check', 'Check your understanding',
-          Q('Why does a passkey not work on a copied login page?', [('The device signs the address it is really on', True), ('The copy looks slightly different', False), ('The passkey expires after 30 seconds', False)], 'The real site receives a signature for the wrong address and rejects it. Usually the device does not even offer the key.'),
           Q('A token’s header says `alg: none`. What should your server do?', [('Reject it, because it expects one fixed algorithm', True), ('Skip the signature check as told', False)], 'The sender of a token must not choose how it is checked.'),
           Q('A user changes `/invoice/1042` to `/invoice/1043` and sees a stranger’s invoice. What is missing?', [('Authorisation: is this invoice theirs?', True), ('Authentication: are they logged in?', False)], 'The login worked. Nobody asked the second question.'),
-          Q('What does PKCE protect?', [('The code that travels through the browser', True), ('The password at the account service', False)], 'A stolen code is useless without the verifier.')),
+          Q('What does PKCE protect?', [('The code that travels through the browser', True), ('The password at the account service', False)], 'A stolen code is useless without the verifier.'),
+          Q('An application keeps the same session ID before and after a user logs in. What attack does this enable?',
+            [('CSRF', False), ('Session fixation: an attacker who already knows that ID can hand it to a victim and inherit the authenticated session once the victim logs in through it', True), ('SQL injection', False), ('DNS tunnelling', False)],
+            'Fixation plants a known identifier before authentication; failing to issue a fresh one at login lets that planted identifier become valid once the victim signs in.'),
+          Q('Why is checking a redirect URI with `uri.startswith(registered_value)` a security bug rather than a convenience?',
+            [('It is slower than an exact match', False), ('A registered URI that is a prefix of a longer, attacker-chosen URI passes the check even though the host or path differs entirely', True), ('startswith does not work on URLs', False), ('It only affects HTTP, never HTTPS', False)],
+            'A string that merely begins with the registered value can belong to a completely different host once properly parsed. A phishing link is judged by its host. A redirect URI must match as a whole, because a different path on the right host is already wrong.')),
     PROJECT('secid-project', 'Every user, every door', 'intermediate', 60, ['access control', 'testing'],
-            H3('Take an application'), P('Use the practice shop from [Web and API Attacks](#hack-web), or an application of your own with at least two roles.'),
+            H3('Take an application'), P('Use an application of your own with at least two roles. If you have none, look ahead: [Web and API Attacks](#hack-web) has a practice shop.'),
             H3('Make a table'), P('Rows are requests such as “read invoice”, “change role”. Columns are nobody, user A, user B, support, admin. Fill in what should happen.'),
             H3('Test the table'), P('Write a script that makes every request as every column and compares the result with the table. Include one request that nobody should be able to make. Keep the script: it is the test that catches the next forgotten check.')),
     H2('See it for real: look at your own tokens', 'real'),
@@ -225,14 +231,17 @@ blocks = [
     # decode the middle part of a JWT without sending it to a website
     pbpaste | cut -d. -f2 | tr '_-' '/+' | awk '{ while (length($0) % 4) $0 = $0 "="; print }' | base64 -d | jq .
     '''),
-    P('Copy a token from the Network pane of your browser and run the line. Look at `exp`, `aud` and at what else the site writes into it. Never paste a real token into an online decoder: it is a key. The [OWASP cheat sheets](https://cheatsheetseries.owasp.org/) on authentication, authorisation and sessions are the best short checklists there are. The site [webauthn.guide](https://webauthn.guide/) explains passkeys with a live demonstration.'),
+    P('Copy a token from the Network pane of your browser and run the line. Look at `exp`, `aud` and at what else the site writes into it. Never paste a real token into an online decoder: it is a key. The [OWASP cheat sheets](https://cheatsheetseries.owasp.org/) on authentication, authorisation and sessions are the best short checklists there are.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [The Browser’s Defences](#sec-web).'),
+    P('A session lives in a cookie, and the cookie lives in a browser, next to pages from strangers. Next: [The Browser’s Defences](#sec-web).'),
 ]
 
 CHAPTER = chapter('sec-access', 'Authorisation and Sessions',
                   'Check what somebody may do every single time, and hand out access that you can take back.', 'sec-identity', 75,
-                  ['Follow a login through OAuth and verify a token'],
+                  ['Follow a login through OAuth and verify a token',
+                   'Validate a redirect URI exactly rather than by prefix, and recognise consent phishing as an attack on the same handoff from the user\'s side',
+                   'Design a permission check with roles, attributes or relations, and test it with every user',
+                   'Recognise session fixation as distinct from CSRF and XSS, and test whether an application rotates its session identifier at login'],
                   blocks, [
                            ('authorisation', 'deciding what somebody may do'),
                            ('OAuth 2', 'a protocol for giving an application limited, revocable access'),
