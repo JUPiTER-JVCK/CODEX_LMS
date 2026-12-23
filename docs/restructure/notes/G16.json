@@ -1,0 +1,38 @@
+{
+ "unit": "G16",
+ "task": "3.3 Merges, wave 2: C26 SSH tunnels",
+ "ledger": "docs/restructure/notes/G16.csv (append the rows to ledger.csv)",
+ "follow": [],
+ "placements": {},
+ "art": "Nothing changes.",
+ "redirects": {},
+ "locked": [],
+ "errata": [
+  {
+   "chapter": "hack-ssh",
+   "place": "pivot",
+   "text": "\"a foothold on one machine opens a port on a second machine that leads straight back to the attacker's own box, through a connection the attacker made outbound\". With -R run from a foothold to the attacker's machine, the port opens on the attacker's machine and leads back to the foothold's side, not to the attacker's own box. The sentence is unclear about which machine is which. From reading, not tried."
+  },
+  {
+   "chapter": "ssh",
+   "place": "glossary-and-next-steps (box from data/placements.json)",
+   "text": "\"P07 ... uses every kind of forwarding from this chapter\". The steps and exercises of itp-tunnels use -L and ProxyJump only; -R and -D stand in its tables and the lab itptunnel."
+  }
+ ],
+ "questions": [
+  "E011: the table and the drawing that had the wrong -R claim are gone. The paragraph between them made the same claim (\"reachable from anyone who can reach the server\"); it was rewritten anyway and now says \"from the server's side\", the words of the lab hkpivot. E011 can be closed for hack-ssh/pivot if the lead agrees.",
+  "itp-tunnels keeps time 90 (the project's time, like the other field projects); the formula without the project gives 45."
+ ],
+ "phase4": [
+  "hack-ssh/keys, table row \"Unlimited agent forwarding\": \"see the next section\" means the paragraph below the table.",
+  "hack-ssh/pivot: the first paragraph and the intro of the lab hkpivot (src/ws-9-hack-e-access.js) both begin \"An SSH connection carries more than a shell\"."
+ ],
+ "times": {
+  "ssh": "60 -> 90",
+  "hack-ssh": "100 -> 90"
+ },
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (hours in welcome, because of the new study times)",
+  "python3.12 tools/sync_docs.py (times in README and docs/wiki, if shown)"
+ ]
+}
