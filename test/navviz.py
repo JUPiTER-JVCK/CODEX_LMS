@@ -226,8 +226,21 @@ def two_entries(browser):
     expect(p.url.endswith('#wifi'), 'the entry in Networking opens the page')
     expect(opened(p) == ['net', 'rf'], 'its home part opens')
     expect(outline(p) == [['wifi', 'nav-rf']], 'the outline opens under the home entry only: %s' % outline(p))
+    go(p, 'dns')
+    go(p, 'wifi')       # by a link, not from the second entry
     seen = p.evaluate('''() => { const s = document.querySelector('#side').getBoundingClientRect(), r = document.querySelector('#nav-rf [data-nav="wifi"]').getBoundingClientRect(); return r.top >= s.top && r.bottom <= Math.min(s.bottom, innerHeight); }''')
     expect(seen and p.evaluate('scrollY') == 0, 'the sidebar scrolls to the home entry, the page does not move')
+    # a click on the second entry leaves that entry under the pointer, also when the home part opens above or below it
+    for route, part, ident in (('ports', 'hack', 'rfdev-wifimon'), ('tls', 'net', 'wifi'), ('ports', 'zsh', 'pr-backup'), ('pr-map', 'hack', 'itp-triage')):
+        q = fresh(browser, route, {'open': [part]}, viewport={'width': 1180, 'height': 700})
+        top = "i => document.querySelector(`.navl.also[data-nav='${i}']`).getBoundingClientRect().top"
+        q.evaluate("i => document.querySelector(`.navl.also[data-nav='${i}']`).scrollIntoView({block: 'center'})", ident)
+        before = q.evaluate(top, ident)
+        q.click(".navl.also[data-nav='%s']" % ident)
+        q.wait_for_timeout(400)
+        after = q.evaluate(top, ident)
+        expect(q.evaluate('location.hash') == '#' + ident and abs(after - before) < 3, 'the second entry of %s stays where it was clicked [%d, %d]' % (ident, before, after))
+        q.context.close()
     here = p.locator('#page .eyebrow').inner_text()
     expect('also in networking' in here.lower() and 'wireless and radio' in here.lower(), 'the header names both parts: ' + here)
     order = [c['id'] for c in CHAPTERS]

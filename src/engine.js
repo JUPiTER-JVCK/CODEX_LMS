@@ -475,13 +475,20 @@
     var open = openParts();
     S.open = reloaded || open.indexOf(c.part) >= 0 ? open : open.concat(c.part);
   }
+  var stay = null;     // the second entry of a chapter that was clicked last, and where it stood: it stays there
+  /* The sidebar shows the open chapter: at its home entry, or at the second entry if the reader came from there. */
+  function followNav(c) {
+    var home = homeEntry(c), second = stay && stay.id === c.id && $('.navl.also[data-nav="' + c.id + '"]');
+    if (second) $('#side').scrollTop += second.getBoundingClientRect().top - stay.top; else if (home) scrollNavTo(home);
+    stay = null;
+  }
   var leavers = [];
   window.__onLeave = function (cleanup) { leavers.push(cleanup); };
   function route() {
     var hs = decodeURIComponent(location.hash.replace(/^#\/?/, '')), parts = hs.split('/'), id = parts[0] || 'contents', sec = parts.slice(1).join('/');
     var c = findChapterFor(id); if (!c) { id = CH[0] ? CH[0].id : 'atlas'; c = findChapterFor(id); }
     if (!c) return;
-    if (cur !== c.id) { showPage(c); cur = c.id; if (!c.special) S.last = c.id; if (!c.front) { openHome(c); save(); } showParts(); var entry = homeEntry(c); if (entry) scrollNavTo(entry); }
+    if (cur !== c.id) { showPage(c); cur = c.id; if (!c.special) S.last = c.id; if (!c.front) { openHome(c); save(); } showParts(); followNav(c); }
     if (sec) { setTimeout(function () { var t = document.getElementById(c.id + '/' + sec) || document.getElementById(sec); if (t) { holdAt(t); if (t.classList.contains('card') || t.classList.contains('ex') || t.classList.contains('cq')) { t.style.outline = '2px solid var(--accent)'; setTimeout(function () { t.style.outline = ''; }, 1600); } } }, 30); } else if (cur) window.scrollTo(0, 0);
     reloaded = false;
     setDrawer(false);
@@ -761,6 +768,7 @@
       var t = e.target && e.target.closest ? e.target.closest('#menu,#theme,#side a,#side .navgrp,#scrim') : null; if (!t) return;
       if (t.id === 'menu') { setDrawer(!document.body.classList.contains('nav')); return; }
       if (t.classList.contains('navgrp')) { togglePart(t.getAttribute('data-part')); return; }
+      stay = t.classList.contains('also') ? { id: t.getAttribute('data-nav'), top: t.getBoundingClientRect().top } : null;
       if (t.id === 'scrim' || t.closest('#side')) { setDrawer(false); return; }
       if (t.id === 'theme') {
         S.theme = S.theme === 'light' ? 'dark' : S.theme === 'dark' ? '' : 'light'; applyTheme(); save();
