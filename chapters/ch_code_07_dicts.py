@@ -36,7 +36,10 @@ blocks = [
          {1: 'One dictionary with two entries. Each row on the card is a key (the label) and the value it points to.',
           2: 'Look up the key `"B"`: the answer is {where}. No counting positions.', 3: 'Show it.',
           4: 'How many entries? Python `len(address)`; JavaScript counts the keys with `Object.keys(address).length`.'}),
-    P('''The table puts the everyday dictionary operations of both languages side by side. The rest of the chapter shows each of them at work.'''),
+    P('''The table puts the everyday dictionary operations of both languages side by side, and the rest of the chapter uses all of
+    them but one. JavaScript’s dot form `d.A` works only when the key is written out as a name in the code, so `d.label` looks up
+    the key `"label"` itself, not the key held in a box called `label`. The examples here keep to square brackets, which work for
+    every key.'''),
     TABLE(['', 'Python dict', 'JavaScript object'], [
         ['make one', '`{"A": 1, "B": 2}`', '`{ A: 1, B: 2 }`'],
         ['look up', '`d["A"]`', '`d["A"]` or `d.A`'],
@@ -282,11 +285,12 @@ blocks = [
     H2('Common mistakes', 'mistakes'),
     P('''Asking for a key that is not there stops a Python program with a KeyError and gives `undefined` in JavaScript. Decide whether a
     missing key is a normal case, then check with `in` or use a default, as the box on missing keys explains.'''),
-    P('''In Python a loop over a dictionary gives you keys, not pairs. `for k, v in d:` tries to split each key into two parts and
-    usually stops with a ValueError. With a key of exactly two letters it seems to work, because it splits the key into its letters.
-    Loop over `d.items()` when you want the key and the value.'''),
+    P('''In Python a loop over a dictionary gives you keys, not pairs. `for k, v in d:` tries to split each key into two parts. With
+    text keys it stops with a ValueError, unless a key has exactly two characters: then it seems to work, because it splits the key
+    into its two characters. With number keys it stops with a TypeError, because a number cannot be split at all. Loop over
+    `d.items()` when you want the key and the value.'''),
     P('''In JavaScript, `for ... in` goes through the keys of an object and `for ... of` through the items of a list. Use `for ... of`
-    on a plain object and the program stops with a TypeError saying that the object is not iterable. For keys and values together,
+    on a plain object and the program stops with a TypeError whose message names your variable, as in `d is not iterable`. For keys and values together,
     loop with `for ... of` over `Object.entries(d)`.'''),
 
     H2('Practice', 'practice'),

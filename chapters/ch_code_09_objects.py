@@ -54,7 +54,7 @@ blocks = [
     the class, a special set-up routine prepares each new robot: `__init__` in Python, `constructor` in JavaScript. It runs by itself
     every time an object is built, so you do not call it yourself.'''),
     P('''A line such as `self.name = name` (in JavaScript, `this.name = name`) stores a value on the object being built. A value stored
-    on an object is called an **attribute**. To read it later, write the object, a dot and the attribute’s name: `pip.name`. Step
+    on an object is called an **attribute**, or in JavaScript usually a **property**. To read it later, write the object, a dot and the attribute’s name: `pip.name`. Step
     through the program and watch two robots appear.'''),
     STEP('Defining a class and building two robots',
          '''
@@ -252,8 +252,8 @@ blocks = [
     P('''Inside a method, an attribute needs its object in front of it: `self.energy` in Python, `this.energy` in JavaScript. A bare
     `name = name` in `__init__` stores nothing on the object, so reading `pip.name` later gives an AttributeError. In JavaScript a bare
     `energy += amount` inside a method stops with a ReferenceError.'''),
-    P('''In JavaScript, build every object with `new`. Calling `Robot("Bit")` without it stops with a TypeError, as the box on `self`,
-    `this` and `new` warns.'''),
+    P('''In JavaScript, build every object with `new`. Calling `Robot("Bit")` without it stops with a TypeError. That is the
+    common bug the box on `self`, `this` and `new` mentions.'''),
 
     H2('Practice', 'practice'),
     EX('code-9-ex-counter', 'A counter', 'py',
@@ -326,7 +326,7 @@ CHAPTER = chapter('code-objects', 'Objects and Classes',
                    'Choose between a dictionary and a class'],
                   blocks, terms, level='basics', part='code', file='11.09-code-objects.gm')
 
-CHAPTER['needs'] = ['code-dicts', 'code-funcs', 'code-lists']
+CHAPTER['needs'] = ['code-funcs', 'code-dicts', 'code-debug']
 CHAPTER['summary'] = [
     'A class is a blueprint that describes what data a kind of thing has and what it can do, and an object is one thing built from it.',
     'The set-up routine, `__init__` in Python and `constructor` in JavaScript, runs by itself when an object is built and stores its attributes on `self` or `this`.',

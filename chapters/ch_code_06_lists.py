@@ -341,7 +341,7 @@ CHAPTER = chapter('code-lists', 'Lists',
 
 CHAPTER['needs'] = ['code-loops', 'code-funcs']
 CHAPTER['summary'] = [
-    'A list keeps many values of the same kind in order under one name, and an index that counts from zero picks out one of them.',
+    'A list keeps many values in order under one name, and an index that counts from zero picks out one of them.',
     'You can add, replace and remove items in place, and a loop over the list visits every item without an index.',
     'The accumulator and filter patterns total, search and build new lists with the same few lines, whatever the length of the list.',
     'Assigning a list to a second name shares it instead of copying it, so ask for a copy when you need an independent list.',
