@@ -10,6 +10,7 @@ blocks = [
         ['What are we going to do about it?', 'a decision for each: fix, avoid, accept, or hand to somebody else'],
         ['Did we do a good job?', 'a check, now and again after every larger change'],
     ]),
+    P('Security is not a list of settings. Before you ask what can go wrong, answer three smaller questions. **What am I protecting?** Your files, accounts, keys, the NAS backups: these are the **assets**. **From whom?** An opportunistic scanner, a thief who steals the laptop, someone on the same Wi-Fi, a phishing email. **How would they get in?** Through the **attack surface**: open ports, installed software, reused passwords, people. The answers decide what is worth doing, because a control that stops one of these attackers may do nothing against the next.'),
     H2('Draw how the data flow', 'dfd'),
     P('A **data-flow diagram** needs four symbols. People and foreign systems are boxes. Programs are circles. Stored data are two parallel lines. Data on the move are arrows. Then add the fifth and most important line, a dashed one, wherever data pass from one zone of trust to another: from the internet to your server, from one customer to another, from an ordinary account to an administrator.'),
     P('Nearly everything interesting happens where an arrow crosses a dashed line. There, data arrive from somebody you do not control.'),
@@ -134,9 +135,10 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-threat', 'Threat Modelling: Think Before You Build',
-                  'Draw a system, walk round it with six nasty questions, and decide what to fix first.', 'ipsec', 75,
-                  ['Draw a data-flow diagram with trust boundaries', 'Find threats with STRIDE', 'Rank risks and choose an answer for each', 'Design programs that fail closed'],
+                  'Draw a system, walk round it with six nasty questions, and decide what to fix first.', 'ipsec', 35,
+                  ['Say what you protect, from whom, and how they could get in', 'Draw a data-flow diagram with trust boundaries', 'Find threats with STRIDE', 'Rank risks and choose an answer for each', 'Design programs that fail closed'],
                   blocks, [('threat model', 'a drawing of a system with a list of what can go wrong and what is done about it'),
+                           ('attack surface', 'everything an attacker can try to interact with: open ports, software, accounts, people'),
                            ('trust boundary', 'a line across which data come from somebody you do not control'),
                            ('STRIDE', 'six kinds of threat: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege'),
                            ('least privilege', 'giving each part only the rights it needs'),
