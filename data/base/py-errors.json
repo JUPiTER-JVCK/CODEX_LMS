@@ -1254,9 +1254,42 @@
    "line": 905
   },
   {
+   "t": "h",
+   "level": 3,
+   "text": "Where bugs live",
+   "id": "where-bugs-live",
+   "line": 416
+  },
+  {
    "t": "p",
-   "text": "Step 4 is where the tools of this chapter come in. A `print(repr(x))` is fine for a quick look (use `repr` so that `''`, `None` and `'0'` look different). When you need to look at several values, or at different moments, a debugger is faster and leaves no cleanup behind.",
-   "line": 914
+   "text": "Most bugs fall into a few families. Check them first:",
+   "line": 418
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Off by one.** A loop one step short or long, a slice that drops the last item. Test the first item, the last item and an empty input.",
+     "children": []
+    },
+    {
+     "text": "**Wrong type.** Text where you expected a number (`\"80\"` versus `80`), or a string with a trailing newline.",
+     "children": []
+    },
+    {
+     "text": "**Wrong assumption about the data.** The log has a line with a different shape; the file has Windows line endings; a field contains a space.",
+     "children": []
+    },
+    {
+     "text": "**State you forgot.** A variable still holds the value from the previous iteration, or the shell's current directory is not what you think.",
+     "children": []
+    },
+    {
+     "text": "**The environment.** The command you ran is a different version or a different program than you assumed (BSD versus GNU flags on macOS), or `PATH` finds something else.",
+     "children": []
+    }
+   ],
+   "line": 420
   },
   {
    "t": "h",
@@ -1264,6 +1297,11 @@
    "text": "breakpoint() and pdb",
    "id": "breakpoint-and-pdb",
    "line": 916
+  },
+  {
+   "t": "p",
+   "text": "Step 4 is where the tools of this chapter come in. A `print(repr(x))` is fine for a quick look (use `repr` so that `''`, `None` and `'0'` look different). When you need to look at several values, or at different moments, a debugger is faster and leaves no cleanup behind.",
+   "line": 914
   },
   {
    "t": "p",

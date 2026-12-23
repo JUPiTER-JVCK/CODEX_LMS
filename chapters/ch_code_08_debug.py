@@ -134,6 +134,7 @@ blocks = [
           2: 'Inside the call: `distance` is {distance} and `rate` is {rate}. Both are right, so the inputs are fine. Now the line that works out the answer.',
           ('ret', 2): '**Hands back 7.** Five plus two. The inputs were correct and the output is wrong, so the bug is in this one line: it adds when it should multiply.',
           5: 'The wrong answer reaches the screen: the bug was found without guessing.'}),
+    CALLOUT('gotcha', 'Changing five things at once', 'If you change several things and the bug disappears, you do not know which change fixed it, or whether you hid the bug. One change, one run.'),
     CALLOUT('deep', 'Rubber duck debugging', '''Explaining your code, line by line and out loud, to a rubber duck (or a patient friend, or an empty chair) finds more bugs than you would expect. To explain what a line does you have to read what it really says, instead of what you meant it to say.
     The two are different exactly where the bug is.'''),
 
