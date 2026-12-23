@@ -2,13 +2,24 @@
 
 Updated 2026-12-23 UTC by the Codex lead. The lead owns this file and the shared files in [CLAUDE.md](../../CLAUDE.md). Use [PLAN](PLAN.md) with [BLUEPRINT](BLUEPRINT.md) §§2–7 overriding the original order, consolidation map and wave table. Keep [STATUS](STATUS.md) as the gate summary.
 
+## Gate 4 handoff
+
+[PR #55](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/55) is open into restructure/v2. No merge performed. Next task for the lead is to collect Gotti’s explicit review of the shape and voice in the browser at `#files`, `#code-hello`, `#code-vars` and the claims below. Review the latest PR checks. Apply corrections to the pilots and STYLE.md, rerun affected tests and record the decision here. Do not start 4.4 before approval. Do not infer permission to merge. Reconcile any remaining PR work before opening another integration PR.
+
+| Unit | Shape, edit and review | Changed claims |
+| --- | --- | --- |
+| unit/U02 files | aa9d3e2, d606af9, notes a29dd16, review fix 7f774b1, integration cceacd0 | [U02](changes/U02.md) |
+| unit/U03 code-hello and code-vars | 0466b4f, ffdc089, review fix 8404b0f, integration b1b31d7 | [U03](changes/U03.md) |
+
+49b835f rebuilt dist and recorded the claims and ledger. E046, E047, the code-hello portion of E057, E058 and E059 addressed under Q6. Leave E057 in code-capstone for its unit. E048 requires macOS evidence. E045 is proposed only in locked-changes.md (73d948d). Neither the files nor wifi box has an answer. No warning wording changed.
+
 ## Resume here
 
 Integration is `origin/restructure/v2` at 0e603b6. The lead branch is `codex/restructure-continuation`. The only extra commit on `claude/wonderful-newton-kegzrp` was 89f3688, recovered as 08b45fc (E334, no change to the CA project). The other divergent head `claude/sharp-brahmagupta-cii00z` belongs to the old icon work. No open PRs at takeover. Both main and backup/pre-restructure point to 2cefb87. Leave both untouched.
 
-**Direction change, 2026-12-23** — Gotti instructed “no start at phase 4”. 4.1 and 4.2 are implemented. Next complete 4.3 and stop for Gate 4. No further cross-chapter moves. Phase 3 is incomplete. The phase3.json snapshot records the actual cutoff at 08b45fc for loss detection, not completion of 3.5. The Phase 4 check already reports 234 repeated terms before editing. Preserve that evidence and compare new findings separately. Do not suppress the check.
+**Direction change, 2026-12-23** — Gotti instructed “no start at phase 4”. 4.1 and 4.2 are implemented. 4.3 is ready for review. **STOP at Gate 4.** No further cross-chapter moves. Phase 3 is incomplete. The phase3.json snapshot records the actual cutoff at 08b45fc for loss detection, not completion of 3.5. The Phase 4 check already reports 234 repeated terms before editing. Preserve that evidence and compare new findings separately. Do not suppress the check.
 
-The Codex lead owns web, build, validation and coordination. Pilot delivered terminal features (92249ea). Audit and g02 drafted and cross-reviewed the 18 part openers (42f54b3). STYLE draft 38a4e22. Active pilot editors are audit on unit/U02 (files) and g02 on unit/U03 (code-hello and code-vars). The following Phase 3 assignments are closed and deferred. No chapter changes were made.
+The Codex lead owns web, build, validation and coordination. Pilot delivered terminal features (92249ea). Audit and g02 drafted and cross-reviewed the 18 part openers (42f54b3). STYLE draft 38a4e22. Pilot editors were audit on unit/U02 (files) and g02 on unit/U03 (code-hello and code-vars). Pilot reviewed both units as independent reader. No active unit assignments. The following Phase 3 assignments are closed and deferred. No chapter changes were made.
 
 | Unit | Scope from Blueprint §7 | Assignment and state |
 | --- | --- | --- |
@@ -31,7 +42,7 @@ Use isolated unit worktrees based on 08b45fc for the first three inventories. Ve
 | 1 · [#52](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/52) a534d14 | 1.1 U06 pilot 8b15fdb and 34 audit records covering 2,006 sections of 187 chapters. 1.2–1.3 proposal and map review by 18 sceptics. 1.4 time formula 5543b67. 1.5 blueprint aeab5a2. Complete. |
 | 2 · [#53](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/53) b3f5d80 | 2.1–2.2 order and consumers b6b0a5b. 2.3 transitions through e2c4ae4. 2.4 secondary listings and project boxes. 2.5 collapsible parts and navigation tests. Complete in one PR. See STATUS for exceptions and transition follow-ups. |
 | 3 · [#54](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/54) 0e603b6 | 3.1 redirects 5ba2fc0. 3.2 G01 C1/C30 through 7506b15, 39 ledger rows and 38 redirects reconciled. 3.3 deferred above. C21 rejected. 3.4 pending within G10 (S3), G18 (S1/S4/S6), G19 (S2). 3.5 C22 and terms including branch (Git) deferred, early snapshot above. |
-| 4 | 4.1 reader features built, 4.2 STYLE drafted, 4.3 files/code-hello/code-vars pilot and claims underway, Gate 4, 4.4 remaining units in waves. Include Q5–8 and G01 headings. |
+| 4 | 4.1 reader features built, 4.2 STYLE drafted, 4.3 files/code-hello/code-vars pilot and claims ready for review, Gate 4, 4.4 remaining units in waves. Include Q5–8 and G01 headings. |
 | 5 | Pending. Match links, saved progress, readers, README, wiki and leftovers. Integrate and retest. |
 | 6 | Pending. 6.1 full CI, three fresh readers, decisions on errata and warnings, urgent main changes. 6.2 REPORT and Gate 5. 6.3 only after authorized merge, verify wiki, prerelease and readers, review metadata, clean up and hand over later.md. Hardware remains Gotti’s. |
 
@@ -58,3 +69,10 @@ Playwright 1.63.0 test/links.py passed (6,085 baseline destinations checked, 38 
 Task 0.5 — [website observations](websites-before.txt) are provisional. The static test at #51 checks the same dist as 2cefb87. Five sites returned non-200 or no response from Cloud. Verify from ordinary internet before classifying dead links in Phase 5.
 
 Reader checks at 38a4e22 plus the assembly fix passed in Chromium at 390 and 1180 px in light and dark mode. A mismatch in 143 closing headings was fixed by normalising them in assemble(). Consistency passed again, phase 3 conservation passed and Phase 4 findings matched the initial 234 exactly.
+
+### Integrated verification
+
+- Ownership and facts checks run for both units against 38a4e22 and the phase3 snapshot respectively. The authors addressed the independent review, including restoring shell examples and removing a mission spoiler. All five pilot exercise solutions passed and starters failed as intended.
+- Reader workspace tests passed (2,414 Apex, 30 widgets, 82 terminal), plus terminal typecheck and bundle. Reran all 82 terminal tests against the pilot book. Navigation, theme, offline, source, restructure and consistency regression suites passed. An initial concurrent browser scroll check failed. Isolated test/links.py passed on the pilot, including 6,085 old destinations and 38 redirects.
+- Pilot build and sync_docs --check, consistency, 163 diagram checks, 70 code pairs and Phase 3 conservation passed. Phase 4 still exits 1, exactly 234 pre-existing duplicate-term findings. The complete output compared byte-for-byte equal to the pre-edit run. The ledger includes the pilot prose replacements for the stricter pre-edit prose check still in CI. No checks disabled.
+- Browser tests used Python 3.12, Playwright 1.63.0 and Chromium. Serve dist, set CODEX_PORT to that port and run test/shapeviz.py and test/codeviz.py. All four theme/width combinations passed. Real pilot preparation links, summaries, terms and widths checked at 390 and 1180 px. All 29 missions, 43 steppers and 16 paired editors passed. Full remote CI pending at handoff. Check PR #55 for the latest results.
