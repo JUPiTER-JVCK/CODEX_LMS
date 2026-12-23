@@ -12,13 +12,13 @@
   "Create a virtual environment, install packages on macOS under PEP 668, and pin them in requirements.txt or pyproject.toml",
   "Use the standard library confidently by knowing which module solves which problem",
   "Write command-line tools with argparse: arguments, types, choices, flags, subcommands, exit codes",
-  "Turn ipcalc.py into an installable package with its own command and tests"
+  "Turn a subnet calculator into an installable package with its own command and tests"
  ],
  "file": "26-py-modules.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "A script that lives in one file stops scaling at a few hundred lines, and a tool that only you can run from one folder is not much of a tool. This chapter covers the machinery that fixes both: modules and packages for structure, virtual environments for dependencies, `argparse` for the command line, and `pip install -e .` for turning a folder into a command on your `PATH`. You will finish by refactoring the subnet calculator from [Addressing and subnetting](#addressing) into a package with subcommands and tests.",
+   "text": "A script that lives in one file stops scaling at a few hundred lines, and a tool that only you can run from one folder is not much of a tool. This chapter covers the machinery that fixes both: modules and packages for structure, virtual environments for dependencies, `argparse` for the command line, and `pip install -e .` for turning a folder into a command on your `PATH`. You will finish by turning the subnet calculator from [Python Control Flow](#py-flow) into a package with subcommands and tests.",
    "line": 14
   },
   {
@@ -2237,7 +2237,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "[Addressing and subnetting](#addressing) ended with a single `ipcalc.py` that did the maths twice. Here you rebuild it as a package on top of the `ipaddress` module, which you validated against your own maths there. The split follows one rule: `core.py` holds pure functions that never print and never parse arguments, so they are easy to test and reuse in `netkit`; `cli.py` does the arguments and the printing. It gains three new subcommands: `split`, `contains` and `summarize`.",
+     "text": "[Python Control Flow](#py-flow) ended with a subnet calculator in a single file that does the maths itself. Here you rebuild it as a package on top of the `ipaddress` module. [Addressing & Subnetting](#addressing) explains the maths later and checks that module against it. The split follows one rule: `core.py` holds pure functions that never print and never parse arguments, so they are easy to test and reuse in `netkit`; `cli.py` does the arguments and the printing. It gains three new subcommands: `split`, `contains` and `summarize`.",
      "line": 1283
     },
     {

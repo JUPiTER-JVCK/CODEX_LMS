@@ -2827,7 +2827,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [VPNs and Tunnels](#vpn) takes the tunnel idea from SSH to whole networks: WireGuard, IPsec and OpenVPN, and what each one hides and reveals. After that, [Troubleshooting a network](#troubleshoot) puts every tool from this part to work on one question: where exactly is it broken?",
+   "text": "Next: [VPNs and Tunnels](#vpn) takes the tunnel idea from SSH to whole networks: WireGuard, IPsec and OpenVPN, and what each one hides and reveals. Later, [Troubleshooting a network](#troubleshoot) puts every tool from this part to work on one question: where exactly is it broken?",
    "line": 1113
   }
  ],

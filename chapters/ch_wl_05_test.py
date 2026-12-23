@@ -24,13 +24,13 @@ ft = lambda cap, flt: next(x for x in FILTERS if x[0] == cap and x[1] == flt)
 nums = lambda cap, flt: ', '.join(str(n) for n in ft(cap, flt)[2])
 
 blocks = [
-    P('''The four chapters before this one took the protocols apart. This chapter is about the **work of testing**: how to plan it, what to look for in the captures, how to get from a packet on the screen to the bytes behind it, and how to write down what you found. It also adds the **Wireshark module** for this section: the capture workbench in each chapter, a Lua plug-in that marks replays in your own Wireshark, and the ways to move a packet between hex, bits and a capture file.
+    P('''The chapters on [Wi-Fi](#wifi), [Bluetooth](#ble), [Zigbee, Thread and Matter](#lowpower) and [LoRa](#lora) took the protocols apart. This chapter is about the **work of testing**: how to plan it, what to look for in the captures, how to get from a packet on the screen to the bytes behind it, and how to write down what you found. It also adds the **Wireshark module** for these chapters: the capture workbench in each of them, a Lua plug-in that marks replays in your own Wireshark, and the ways to move a packet between hex, bits and a capture file.
     **This is a defensive course.** It teaches you to inspect, verify and report on wireless systems that you own or are authorised to test. It does not give recipes for breaking into other people\'s networks, defeating their locks or jamming their signals, and it does not need any: every check below works on your own devices and on the lab captures.'''),
     CALLOUT('danger', 'Authorisation comes first',
             'Laws on intercepting radio traffic, accessing devices and transmitting vary by country, and in many places recording or interfering with someone else\'s wireless communication is a crime even if you only "looked". Test your own equipment, or equipment you have **written permission** to test, with the scope, dates and limits agreed in advance. Radio does not stop at the wall of your house: say what you will do about traffic that is not yours (the usual answer is to discard it unread). Active tests can lock out, reset or damage devices: use spares.'),
 
     H2('A method that works for any wireless system', 'method'),
-    TABLE(['Phase', 'Question', 'What you do (on your own or authorised systems)', 'Where this section showed it'], [
+    TABLE(['Phase', 'Question', 'What you do (on your own or authorised systems)', 'Where this part showed it'], [
         ['**1. Scope and permission**', 'what exactly may I test, and when?', 'list devices, networks, locations and times; get it in writing; agree what happens if something breaks', ''],
         ['**2. Inventory**', 'what is out there?', 'listen passively: which networks, devices, protocols and versions, and what each advertises or announces in clear', 'advertising data (Bluetooth), beacons (Wi-Fi, Zigbee), headers in every capture'],
         ['**3. Capture**', 'what do they actually send?', 'record a join or pairing and some normal traffic with a sniffer for the right radio; keep the capture files and a note of the setup', 'the six `.pcap` files'],
@@ -41,7 +41,7 @@ blocks = [
     ], 'Phases of a wireless assessment'),
 
     H2('The properties to check, side by side', 'matrix'),
-    P('''Every protocol in this section answers the same questions. Use this table as the checklist for a review, and the lab captures to see each answer.'''),
+    P('''Every protocol in this part answers the same questions. Use this table as the checklist for a review, and the lab captures to see each answer.'''),
     TABLE(['Protocol', 'What proves a new device may join', 'How session keys are made', 'Packet protection', 'Replay defence'], [
         ['**Wi-Fi WPA2-Personal**', 'the passphrase, proved by the MICs of the four-way handshake (a recording allows offline guessing)', 'PMK from the passphrase and SSID (PBKDF2), then a PTK from both nonces and addresses', 'CCMP: AES-CCM, 8-byte MIC', '48-bit packet number, increasing'],
         ['**Bluetooth LE**', 'depends on the pairing method: nothing (Just Works), a passkey, a number compared by the user, or out-of-band data', 'STK or LTK, then a session key from the LTK and fresh per-connection values', 'AES-CCM, 4-byte MIC', '39-bit counter in the nonce'],
@@ -61,7 +61,7 @@ blocks = [
         ['LoRa, LoRaWAN', 'a LoRa-capable radio or gateway in packet-forwarder mode, or a software-defined radio, writing LoRaTap (link type 270)', 'regional frequency plans; you hear only the channels and spreading factors you listen on'],
     ], 'Capture hardware by radio'),
 
-    CALLOUT('tip', 'Get to know the receivers', 'The part [RF & Wireless Instruments](#rf-physics) begins with radio itself and then takes a Wi-Fi adapter, a software-defined radio and an nRF52840 dongle one at a time, and ends with a [report](#rf-capstone). Its exercises run without the hardware.'),
+    CALLOUT('tip', 'Get to know the receivers', 'This part of the book takes three receivers apart: a [software-defined radio](#sdr-basics), a [Wi-Fi adapter](#rfdev-alfa) and an [nRF52840 dongle](#rfdev-nrf). It ends with a [report](#rf-capstone) that uses all three. The exercises run without the hardware.'),
 
     H2('Reading a capture in Wireshark', 'wireshark'),
     P('''Every capture file starts with a **link type** that tells Wireshark what the first byte of each packet is. Pick the wrong one and nothing makes sense, so it is the first thing to check (*Statistics, Capture File Properties*). The six lab files use the types below; the workbench in each chapter reads the same bytes and shows the same field boundaries:'''),
@@ -125,7 +125,7 @@ blocks = [
 
     H2('Writing it up', 'report'),
     P('''A finding is useful only if the person who fixes it can reproduce it and knows how bad it is. One finding has these parts:'''),
-    TABLE(['Part', 'What goes in it', 'Example (from this section)'], [
+    TABLE(['Part', 'What goes in it', 'Example (from this part)'], [
         ['Title', 'what is wrong, in one line', 'Door lock accepts unauthenticated pairing'],
         ['Where', 'device, protocol and version, firmware', 'BLE lock "LabLock", LE legacy pairing, Just Works'],
         ['Evidence', 'what you captured or measured; the file, the packet numbers, the fields', '`ble-pairing.pcap` packets 5 and 6: IO capability `NoInputNoOutput`, AuthReq `0x01` (no MITM)'],
@@ -139,7 +139,7 @@ blocks = [
     H2('Where to go from here', 'next'),
     UL('Repeat each lab with **your own devices**: capture a join or a pairing of a spare device and use the same checks. The analysis steps, the filters and the checker scripts carry over.',
        'Extend the Lua module: read the CCMP packet number in Wi-Fi, or add a column for the key index of Thread frames.',
-       'Read the specifications this section drew on (Wi-Fi Alliance and IEEE 802.11i, the Bluetooth Core Specification Vol. 3 Part H, the Zigbee, Thread, Matter and LoRaWAN specifications). They are long and precise, and every lab value in this section can be traced to one.',
+       'Read the specifications these chapters drew on (Wi-Fi Alliance and IEEE 802.11i, the Bluetooth Core Specification Vol. 3 Part H, the Zigbee, Thread, Matter and LoRaWAN specifications). They are long and precise, and every lab value in these chapters can be traced to one.',
        'Join the communities that publish careful research and coordinated disclosure on these protocols; report what you find to the maker before you publish it.'),
 
     EX('wltest-ex-pcap', 'Write a capture file', 'py',
@@ -200,7 +200,7 @@ Finding 2. Title: replayed command accepted. Evidence: capture of the original t
             'Evidence is observed fact, reproducible by someone else.')),
 
     H2('Glossary and the end of the section'),
-    P('''You have now followed Wi-Fi, Bluetooth LE, Zigbee, Thread, Matter and LoRaWAN from the first packet to the encrypted command, with captures you can open in Wireshark and a hex viewer, scripts that verify and tamper, and a method for testing real equipment safely. The properties repeat: **who may join, how keys are made, how packets are protected, and how replay is stopped**. Once you can ask those four questions of a protocol, you can read its documentation and its captures. Next: the Python part begins with [Getting Started with Python](#py-start).'''),
+    P('''You have now followed Wi-Fi, Bluetooth LE, Zigbee, Thread, Matter and LoRaWAN from the first packet to the encrypted command, with captures you can open in Wireshark and a hex viewer, scripts that verify and tamper, and a method for testing real equipment safely. The properties repeat: **who may join, how keys are made, how packets are protected, and how replay is stopped**. Once you can ask those four questions of a protocol, you can read its documentation and its captures. What is still missing is a whole case. Next: the [RF Capstone](#rf-capstone) gives you evidence from three instruments and a list of what you may look at, and asks for a report.'''),
 ]
 
 terms = [

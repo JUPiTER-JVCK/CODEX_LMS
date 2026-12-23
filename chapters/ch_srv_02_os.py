@@ -180,7 +180,7 @@ blocks = [
     '''),
     P('On Linux the first minute belongs to the list by Brendan Gregg, [Linux Performance Analysis in 60,000 Milliseconds](https://netflixtechblog.com/linux-performance-analysis-in-60-000-milliseconds-accc10403c55). The free textbook [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/) covers everything here properly and with humour.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Cloud Computing](#cloud) rents such a machine by the hour. After it, [Containers](#containers), which consist of nothing but the parts from this chapter.'),
+    P('The kernel keeps the programs of one machine apart and lets them share it. How two machines talk to each other is still open. Next: [How Networks Work](#networks) follows the bytes from one to the other. Later, [Containers](#containers) consist of nothing but the parts from this chapter, and [Cloud Computing](#cloud) rents such a machine by the hour.'),
 ]
 
 CHAPTER = chapter('os-internals', 'Inside the Operating System',

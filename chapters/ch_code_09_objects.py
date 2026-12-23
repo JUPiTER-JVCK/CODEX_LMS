@@ -264,7 +264,7 @@ blocks = [
             'Classes help organise code. If the data is just labelled data with no behaviour, a dictionary is simpler.')),
 
     H2('Where this goes next', 'next'),
-    P('''That completes the toolbox: boxes, decisions, loops, functions, lists, dictionaries, debugging and objects. Every program you will write from here is a combination of these. The [last chapter](#code-capstone) is a project that uses all of them at
+    P('''That completes the toolbox: boxes, decisions, loops, functions, lists, dictionaries, debugging and objects. Every program you will write from here is a combination of these. The [next chapter](#code-capstone) is a project that uses all of them at
     once. Classes go much further in [Classes and Idiomatic Python](#py-oop) (inheritance, special methods, dataclasses) and in [JavaScript in Depth](#js-deeper) (prototypes, modules, async).'''),
 ]
 

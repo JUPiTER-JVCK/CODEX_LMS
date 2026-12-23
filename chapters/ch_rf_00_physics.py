@@ -4,7 +4,7 @@ from rf import *
 
 blocks = [
     P('''A phone shows full bars and the page will not load. A sensor works on the desk and dies in the garden. A sniffer hears a device in the next room and misses the one beside it. None of these is a protocol problem, and no packet capture will explain them. The explanation is in the layer below the first header: how a radio wave gets from one antenna to another, and what is left of it when it arrives.
-    The [Wi-Fi](#wifi), [Bluetooth](#ble), [Zigbee and Thread](#lowpower) and [LoRa](#lora) chapters started at the frame. This one starts underneath and stops where they begin. You need arithmetic with logarithms, which the chapter teaches, and nothing else. The nine chapters after it put the same ideas to work with three instruments: a Wi-Fi adapter, a software-defined radio (SDR) and a small Bluetooth and 802.15.4 dongle.'''),
+    The [Wi-Fi](#wifi), [Bluetooth](#ble), [Zigbee and Thread](#lowpower) and [LoRa](#lora) chapters start at the frame. This one starts underneath and stops where they begin. You need arithmetic with logarithms, which the chapter teaches, and nothing else. The chapters after it put the same ideas to work with three instruments: a Wi-Fi adapter, a software-defined radio (SDR) and a small Bluetooth and 802.15.4 dongle.'''),
     permission('This chapter only calculates. When you do experiment, a receiver is almost always harmless and a transmitter is always regulated.'),
     no_hardware('Every example is a calculation that you can run and change.'),
 
@@ -310,7 +310,7 @@ blocks = [
         ['Fine on the desk, dead in the next room', 'margin too small', 'work out the budget; move closer; slow the link down'],
         ['2.4 GHz gets worse when a USB 3 disk is plugged in', 'USB 3 signalling makes noise around 2.4 GHz', 'use a USB extension cable to move the radio away'],
     ], 'Symptoms that no protocol analyser will explain'),
-    P('''The last row surprises people, and you will meet it in the next chapter, because the Alfa adapter is itself a USB 3 device with a 2.4 GHz radio.'''),
+    P('''The last row surprises people, and you will meet it in [Know Your Wi-Fi Adapter](#rfdev-alfa), because the Alfa adapter is itself a USB 3 device with a 2.4 GHz radio.'''),
 
     H2('Practice', 'practice'),
     EX('rf-physics-ex-budget', 'Add up a link', 'py',
@@ -384,7 +384,7 @@ So look for something the budget left out: the sensor’s antenna is probably fa
           Q('Your sniffer hears laptop A and never laptop B. What does that show about B?', [('It is switched off', False), ('Only that the sniffer did not hear it from there', True), ('It uses another password', False)], 'A capture is the view from one position.')),
 
     H2('Glossary and next steps'),
-    P('''You can now estimate whether a signal *should* be there, which turns “I hear nothing” from a mystery into a question with a number in it. The first instrument is next: [Know Your Wi-Fi Adapter](#rfdev-alfa).'''),
+    P('''You can now estimate whether a signal *should* be there, which turns “I hear nothing” from a mystery into a question with a number in it. To answer it you need an instrument that shows the wave itself. Next: [SDR Fundamentals: RTL-SDR V3 and IQ Samples](#sdr-basics) turns a cheap television receiver into one.'''),
 ]
 
 CHAPTER = chapter('rf-physics', 'Radio from the Ground Up: Waves, Decibels and Link Budgets',

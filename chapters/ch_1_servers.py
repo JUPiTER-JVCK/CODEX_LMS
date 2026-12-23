@@ -62,8 +62,7 @@ blocks = [
     hardware makes something a server. In this chapter you will run servers on your Mac, look inside the request loop that every
     web framework hides, learn how Linux and macOS keep a server running after you log out, read server logs like a sysadmin, and
     route requests with nginx, the reverse proxy in front of a large share of the web. The chapters around it build on this one:
-    [Web APIs](#apis), in the part before, covers what servers offer; [Inside the Operating System](#os-internals), next, opens the kernel
-    they stand on; [Cloud Computing](#cloud) is where most of them now run; and the Security part explains how they protect what they serve.'''),
+    [Web APIs](#apis), in the part before, covers what servers offer; [Inside the Operating System](#os-internals) opens the kernel they stand on; [Cloud Computing](#cloud) is where most of them now run; and Defensive Security explains how they protect what they serve.'''),
 
     H2('What a server really is', 'model'),
     P('''A server is a process that asks the kernel for a listening socket on an address and port, then loops: accept a connection,
@@ -671,7 +670,7 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now say what makes a process a server and choose the right bind address; write and test a JSON API with the standard library; keep a service running with a LaunchAgent on macOS or a systemd unit on Linux and read its logs; secure a fresh Linux server in its first fifteen minutes; and name the failing layer from the symptom a client sees and predict which nginx location answers a request."),
-    P("Next: [Inside the Operating System](#os-internals) shows what the kernel does while your server runs: processes, memory, files and waiting. Then [Cloud Computing](#cloud) rents the same kind of machine by the hour, then adds what a single server never had: a virtual network to place machines in, IAM to say who may touch them, and infrastructure as code to describe it all. To see what the traffic to a server looks like on the wire, capture it with [Wireshark](#wireshark), and [Defending Your Mac and Servers](#defend) goes deeper on hardening and reading logs."),
+    P("One server runs one service well. A second one may need other versions of the same libraries, and a second machine needs all of it again. Next: [Containers and Kubernetes from the Inside](#containers) packs a service together with everything it needs. Then [Cloud Computing](#cloud) rents the same kind of machine by the hour, then adds what a single server never had: a virtual network to place machines in, IAM to say who may touch them, and infrastructure as code to describe it all. To see what the traffic to a server looks like on the wire, capture it with [Wireshark](#wireshark), and [Defending Your Mac and Servers](#defend) goes deeper on hardening and reading logs."),
 ]
 
 terms = [

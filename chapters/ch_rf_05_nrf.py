@@ -9,7 +9,7 @@ blocks = [
     That makes it the best of the three for learning what firmware *is*. You will look at the chip, see how the processor finds its first instruction, read an image file byte by byte, follow an update across USB, and then use the result as a sniffer.
     This chapter uses the Raytac **MDBT50Q-CX-40**. It is a relative of Nordic’s own dongle, and close enough to run its firmware. It is also different enough to make people think that a perfectly good flash has failed.'''),
     permission('**In this chapter:** sniffing your own peripherals and your own mesh network. Firmware that advertises or connects **transmits**, so use it with your own devices only.'),
-    no_hardware('It uses the Bluetooth and Zigbee captures from the Networking part.'),
+    no_hardware('It uses the captures from [Bluetooth and Bluetooth Low Energy](#ble) and [Zigbee, Thread and Matter](#lowpower).'),
 
     H2('Same chip, different board', 'board'),
     P('Evidence labels such as [DS] and [CR] are explained in [Know Your Wi-Fi Adapter](#rfdev-alfa/evidence).'),
@@ -464,7 +464,7 @@ blocks = [
           Q('What can a passive recording of LE Secure Connections pairing give you?', [('The long-term key', False), ('The public exchange, not the key', True), ('The PIN of the phone', False)], 'The shared key is calculated on each device and is never sent.')),
 
     H2('Glossary and next steps'),
-    P('''You know how a program gets into the chip, what it can ask the radio to do, and why a sniffer sometimes loses its prey. What the sniffer *delivers* is the subject of the next chapter: [BLE and 802.15.4, Layer by Layer](#rfdev-layers) reads the packets from the chips on the air up to the door lock’s command.'''),
+    P('''You know how a program gets into the chip, what it can ask the radio to do, and why a sniffer sometimes loses its prey. What the sniffer *delivers* you read in [BLE and 802.15.4, Layer by Layer](#rfdev-layers), from the chips on the air up to the door lock’s command. A tool and a capture do not make a test yet. Next: [Testing Wireless Security](#wltest) adds the plan, the permission and the report.'''),
 ]
 
 CHAPTER = chapter('rfdev-nrf', 'Firmware on the nRF52840 Dongle: Flash, Boot and Sniff',

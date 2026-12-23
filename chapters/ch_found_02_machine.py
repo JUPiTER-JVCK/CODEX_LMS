@@ -21,7 +21,7 @@ def run(program, memory):
 '''
 
 blocks = [
-    P('The [last chapter](#computers) treated the processor as a box that follows instructions. Now you open the box. You start with a single switch, turn switches into gates, gates into an adder, an adder into a processor, and end with a small computer that you program yourself. After that comes the part that explains why some programs are a hundred times faster than others that do the same work: the long road between the processor and its data.'),
+    P('[How Computers Work](#computers) treated the processor as a box that follows instructions. Now you open the box. You start with a single switch, turn switches into gates, gates into an adder, an adder into a processor, and end with a small computer that you program yourself. After that comes the part that explains why some programs are a hundred times faster than others that do the same work: the long road between the processor and its data.'),
     P('Nothing here needs mathematics beyond adding. Every step is a lab you can touch, and each one is made only of parts from the step before.'),
     H2('One switch', 'switch'),
     P('A **transistor** is a switch without moving parts. A voltage on one wire, the gate, decides whether current may flow between two others. A modern phone chip contains around twenty billion of them, each a few dozen atoms wide in its smallest dimension, and each can switch billions of times a second.'),
@@ -205,7 +205,7 @@ blocks = [
     '''),
     P('On an Apple chip you will find two instructions, `add w0, w1, w0` and `ret`. If you want to build a whole computer from NAND gates up to its operating system, the free course [Nand to Tetris](https://www.nand2tetris.org/) is the best there is. The visual [6502 simulator](http://www.visual6502.org/) shows a real processor from 1975 at work, every transistor of it.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [File Formats](#formats), what the numbers in memory look like when you save them.'),
+    P('You have built a computer out of switches, but only as an idea. Next: [Hardware](#hardware) turns to the physical parts, the ones you can hold in your hand.'),
 ]
 
 CHAPTER = chapter('machine', 'Inside the Machine: From One Switch to a Program',

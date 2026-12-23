@@ -166,7 +166,7 @@ blocks = [
     '''),
     P('Its input files can be small: the collections [mini and tiny](https://github.com/corkami/pocs) hold the smallest valid example of many formats. For the history and more tricks read the magazine [PoC||GTFO](https://www.pocorgtfo.com), whose issues are themselves polyglots, and [Paged Out!](https://pagedout.institute/). The research on files with two keys is in [How to Abuse and Fix Authenticated Encryption Without Key Commitment](https://eprint.iacr.org/2020/1456). All posters are in the [Poster Gallery](#posters).'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Private Messages](#sec-privacy).'),
+    P('Every check in this chapter can miss something, and one day it will. Next: [Detection: Notice in Time](#sec-detect) is about finding the intruder who got past all of them.'),
 ]
 
 CHAPTER = chapter('sec-files', 'Strange Files: Polyglots, Mocks and Bombs',

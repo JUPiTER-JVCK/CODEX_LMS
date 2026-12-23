@@ -236,7 +236,7 @@ blocks = [
             'Reproduce and shrink. A bug you can trigger on demand in five lines is nearly solved.')),
 
     H2('Where this goes next', 'next'),
-    P('''Debugging is the one skill you will use in every language for the rest of your career. The [Python part has a whole chapter on it](#py-errors) (tracebacks, exceptions, `try`/`except`, `pytest`), and [Browser DevTools](#devtools)
+    P('''Debugging is the one skill you will use in every language for the rest of your career. The Python chapters have [a whole one on it](#py-errors) (tracebacks, exceptions, `try`/`except`, `pytest`), and [Browser DevTools](#devtools)
     gives you the browser's debugger for JavaScript, which is the stepper you have been using, only for real programs. The [next chapter](#code-objects) is the last of the big ideas: building your own kinds of thing.'''),
 ]
 

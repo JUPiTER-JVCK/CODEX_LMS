@@ -15,7 +15,7 @@ blocks = [
     P('''“What radio devices do I own, and what do they give away?” It is a small question with a surprisingly good answer: a list you can defend. In this capstone you combine the Wi-Fi adapter, the SDR and the nRF52840 dongle in one short report about an imaginary home lab.
     A page full of decoded data is not a report. A report says what was allowed, what was observed, what it means and how somebody else can repeat it. You will plan the observation, put several clocks on one timeline, work through the layers, decide how serious each finding is, and read a complete sample report before you write your own.'''),
     permission(),
-    no_hardware('All evidence comes from the lab files of the previous nine chapters.'),
+    no_hardware('All evidence comes from the lab files of the earlier chapters on radio and its three instruments.'),
 
     H2('One question, three instruments', 'plan'),
     ASCII('''

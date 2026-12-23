@@ -7,7 +7,7 @@ C = 'wifi-wpa2'
 
 blocks = [
     P('''Every network in this book so far ran over a cable you could point at. **Wireless** removes the cable and keeps everything else: addresses, frames, protocols. What changes is who can hear. A frame sent through the air is delivered to everybody in range, so the question every wireless protocol has to answer is *how do we keep the people who can hear us from reading, changing or imitating what we say?*
-    This chapter takes the most familiar wireless network, **Wi-Fi (IEEE 802.11)**, and follows one device from "there is a network here" to "my data is encrypted". It comes with a real capture file you can download and open in Wireshark and in a hex viewer, so every claim below is something you can check byte by byte. The next four chapters do the same for **Bluetooth**, **Zigbee, Thread and Matter**, and **LoRa**, and the last one pulls the testing methods together.'''),
+    This chapter takes the most familiar wireless network, **Wi-Fi (IEEE 802.11)**, and follows one device from "there is a network here" to "my data is encrypted". It comes with a real capture file you can download and open in Wireshark and in a hex viewer, so every claim below is something you can check byte by byte. Later chapters do the same for [Bluetooth](#ble), for [Zigbee, Thread and Matter](#lowpower) and for [LoRa](#lora), and [Testing Wireless Security](#wltest) pulls the testing methods together.'''),
     CALLOUT('warn', 'Only test what is yours',
             'Everything in these chapters runs on **capture files that come with the book** or on equipment you own. Listening to, joining or interfering with someone else\'s wireless network is illegal in most places, even if it is "open". [Rules, Law and Your Lab](#hack-rules) explains scope and authorisation; the last chapter of this section shows what a proper wireless assessment looks like.'),
 
@@ -270,7 +270,7 @@ blocks = [
         ['Key reinstallation (KRACK, 2017)', 'a flaw in the handshake let an attacker make a client reuse a nonce', 'patch clients and access points (it was fixed in software)'],
         ['Transition mode downgrade', 'a WPA3 client can be pushed to WPA2', 'WPA3-only networks'],
     ], 'Wi-Fi weaknesses and what answers them'),
-    P('''All of these can be **checked without attacking anyone**: read your own access point\'s beacon, check whether its RSN element advertises PMF as *required* and the AKM as SAE or 802.1X, and look at your own captures. The last chapter of this section turns that into a repeatable assessment. The next chapter moves from the 100 metres of Wi-Fi to the 10 metres of **Bluetooth**, where the problem is the same but the answers are different: a different pairing model, a link layer with its own key hierarchy, and devices with no screen at all.'''),
+    P('''All of these can be **checked without attacking anyone**: read your own access point\'s beacon, check whether its RSN element advertises PMF as *required* and the AKM as SAE or 802.1X, and look at your own captures. [Testing Wireless Security](#wltest) turns that into a repeatable assessment. [Bluetooth and Bluetooth Low Energy](#ble) moves from the 100 metres of Wi-Fi to the 10 metres of Bluetooth, where the problem is the same but the answers are different: a different pairing model, a link layer with its own key hierarchy, and devices with no screen at all.'''),
 
     EX('wifi-ex-fc', 'Decode a Frame Control field', 'py',
        '''Write `decode_fc(b0, b1)` that takes the two bytes of an 802.11 Frame Control field and returns a dict with `type` (`"management"`, `"control"` or `"data"`), `subtype` (the number 0 to 15), `to_ds`, `from_ds`, `retry` and `protected` (all booleans). Print the result for a beacon (`0x80, 0x00`) and for the QoS data frame in packet 10 (`0x88, 0x41`).''',
@@ -318,7 +318,7 @@ blocks = [
        print(accept(1, 1))
        ''',
        hints=['PN0 and PN1 come first in the header, then two bytes that are not part of the PN, then PN2 to PN5.', 'A replayed frame has the same PN as one already seen, so "higher" must be strictly higher.'],
-       why='''The first frame has PN 1, and playing the same frame again (`accept(1, 1)`) is rejected, because the counter did not go up. This is the whole of CCMP\'s replay protection: a counter that only goes up, authenticated along with the frame so an attacker cannot lower it. The same idea returns in every protocol in this section: BLE counts packets, Zigbee and Thread keep a frame counter, Matter a message counter, LoRaWAN a frame counter FCnt.''',
+       why='''The first frame has PN 1, and playing the same frame again (`accept(1, 1)`) is rejected, because the counter did not go up. This is the whole of CCMP\'s replay protection: a counter that only goes up, authenticated along with the frame so an attacker cannot lower it. The same idea returns in every protocol in this part: BLE counts packets, Zigbee and Thread keep a frame counter, Matter a message counter, LoRaWAN a frame counter FCnt.''',
        starter='''
        def pn_from_header(h):
            return 0
@@ -355,7 +355,7 @@ tshark -r wifi-wpa2.pcap -Y 'wlan.fc.type_subtype == 0x000c' -T fields -e frame.
     CALLOUT('tip', 'With a real adapter', '[Know Your Wi-Fi Adapter](#rfdev-alfa) and [Wi-Fi Capture as Measurement](#rfdev-wifimon) show how to check what an adapter, its driver and your country setting allow before you trust an empty capture.'),
 
     H2('Glossary and next steps'),
-    P('''You can now read an 802.11 frame header and Frame Control, follow a join from beacon to encrypted data, derive the WPA2 keys from a passphrase and verify a handshake MIC, explain what CCMP uses to encrypt each frame and what stops replays, say what WPA3, PMF, OWE and 802.1X change, and spot a forged deauthentication from the sequence numbers. Next: [Bluetooth and Bluetooth Low Energy](#ble) takes the same questions, who may connect and how do we get keys, to a radio designed for small devices.'''),
+    P('''You can now read an 802.11 frame header and Frame Control, follow a join from beacon to encrypted data, derive the WPA2 keys from a passphrase and verify a handshake MIC, explain what CCMP uses to encrypt each frame and what stops replays, say what WPA3, PMF, OWE and 802.1X change, and spot a forged deauthentication from the sequence numbers. Your capture came from a file. To make one yourself you need an adapter, and to know what it can hear. Next: [Know Your Wi-Fi Adapter: Alfa AWUS036AXML](#rfdev-alfa) takes one apart. Later, [Bluetooth and Bluetooth Low Energy](#ble) takes the questions of this chapter, who may connect and how do we get keys, to a radio designed for small devices.'''),
 ]
 
 terms = [

@@ -150,7 +150,7 @@ blocks = [
     '''),
     P('Two thirds of the way to the right answer without being told that digits exist. The mistakes are sensible: many 1s and 8s share a group, and the 9s attract some of the 8s and 5s. For pictures of high-dimensional data, look at [How to Use t-SNE Effectively](https://distill.pub/2016/misread-tsne/), which is mostly about what such pictures do not show.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Neural Networks](#ml-neural), which learn their own features instead of being given them.'),
+    P('Every example in this chapter came as a row of numbers. A picture is a table of numbers too, and a much larger one. Next: [Computer Vision with OpenCV](#opencv) works with such tables directly. After it, [Neural Networks](#ml-neural) learn their own features instead of being given them.'),
 ]
 
 CHAPTER = chapter('ml-unsup', 'Clusters, Components and Links',

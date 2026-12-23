@@ -198,7 +198,7 @@ blocks = [
     print("ID     ", f"{vid:04x}:{pid:04x}")
     print("class  ", f"{dclass:02x}/{sub:02x}/{proto:02x}")
     '''),
-    P('''Notice the bytes `8d 0e`. USB sends the low byte first, so the vendor number appears backwards in a dump. It is the same little-endian habit that you met in [Radiotap](#wifi/frames) and in Bluetooth.'''),
+    P('''Notice the bytes `8d 0e`. USB sends the low byte first, so the vendor number appears backwards in a dump. It is the same little-endian habit that you met in [Radiotap](#wifi/frames) and will meet again in [Bluetooth](#ble).'''),
     H3('One stick, two devices', 'composite'),
     P('''The adapter also contains Bluetooth 5.2 [DS]. A USB device can hold several **interfaces**, and each may get a different driver. The Linux `mt7921u` driver does not claim every interface of `0e8d:7961`. Its table asks for an interface whose class, subclass and protocol are all `ff`, meaning “vendor-specific” [DS: Linux source]. In the lab reports the driver writes its messages with the name `2-1:1.3`:'''),
     ANAT('A kernel name for a USB interface', [('2-1', 'bus 2, port 1'), (':1', 'configuration 1'), ('.3', 'interface number 3: the Wi-Fi half')]),

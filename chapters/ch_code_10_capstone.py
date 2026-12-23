@@ -66,8 +66,7 @@ blocks = [
     not one idea, but several, each doing its part. This chapter has no new ideas. It has a job. Gridtown Parcel & Co. wants Bit to work a shift, and you are the programmer.'''),
 
     H2('The job', 'job'),
-    P('''Programs like this one are built the same way at any size. Before the first line, **decide what the pieces are**; then build and test the pieces one by one; then put them together. The table shows the plan for this shift and where
-    each idea from the part earns its keep.'''),
+    P('''Programs like this one are built the same way at any size. Before the first line, **decide what the pieces are**; then build and test the pieces one by one; then put them together. The table shows the plan for this shift and where each idea from Bit’s chapters earns its keep.'''),
     TABLE(['Idea', 'Chapter', 'Where it is used in the shift'], [
         ['Boxes (variables)', '[Variables and Values](#code-vars)', 'keeping the number of trips, the energy, a count'],
         ['Decisions', '[Decisions](#code-decide)', 'is there a parcel here? am I on the dock?'],
@@ -171,7 +170,7 @@ blocks = [
                'Write a function that returns the label of the *first* late delivery, or nothing if there are none.')),
 
     H2('What you can read now', 'read'),
-    P('''Everything in the book is built from the pieces you have just used. This table says where each idea appears, in the shell you have already worked through and in the Python and JavaScript parts still to come, so you can see the whole book as the same few ideas in different places.'''),
+    P('''Everything in the book is built from the pieces you have just used. This table says where each idea appears, in the shell you have already worked through and in the Python and JavaScript chapters still to come, so you can see the whole book as the same few ideas in different places.'''),
     TABLE(['Idea', 'In the shell (earlier)', 'In Python (later)', 'In JavaScript and the web (later)'], [
         ['Boxes and values', '[Shell variables](#zsh-basics)', '[Python Basics](#py-basics)', '[JavaScript Fundamentals](#js-basics)'],
         ['Decisions', '`if [[ ... ]]` in [Shell Scripting](#scripting)', '[Python Control Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
@@ -212,7 +211,7 @@ blocks = [
        ['You want a program that reads a list of temperatures taken each hour and tells you the highest, the lowest and how many readings were above 20. Before writing any code, write the plan: which variables, what loop, which decisions, and what you would make into functions.'],
        'Boxes: `highest`, `lowest` (start both at the first reading), `above` (starts at 0). One loop over the list. In the loop: if a reading is greater than `highest`, replace it; if lower than `lowest`, replace it; if above 20, add one to `above`. Three functions would help: `highest(readings)`, `lowest(readings)`, `count_above(readings, limit)`. Edge cases: an empty list (what should happen?), and a list of one.',
        hints=['Each question ("highest?", "lowest?", "how many above?") is one of the patterns you have met: a champion-so-far or a counter.'],
-       why='Almost every program is a few of the patterns from this part, arranged for a purpose. Naming the patterns first makes the code short.'),
+       why='Almost every program is a few of the patterns from Bit’s chapters, arranged for a purpose. Naming the patterns first makes the code short.'),
     CHECK('code-10-ch-checkpoint', 'Learn to Code review',
           Q('You need to repeat something until the way ahead is blocked, and you do not know how many steps that takes. Which tool fits?',
             [('A `while` loop that asks the sensor each time round', True), ('A `for` loop with a number you count by hand', False), ('Copying the same line many times', False), ('A dictionary', False)],
@@ -229,10 +228,10 @@ blocks = [
           Q('Why might you turn a dictionary and a group of functions into a class?',
             [('The functions all work on the same data and you want the rules kept together in one place', True), ('Classes are faster', False), ('Dictionaries cannot hold text', False), ('You have to, in Python', False)],
             'A class keeps the data and the code that uses it together, so the rules (such as "energy can never go below zero") live in one place.'),
-          Q('Which statement about Python and JavaScript, from this part, is true?',
+          Q('Which statement about Python and JavaScript, from Bit’s chapters, is true?',
             [('The ideas (boxes, decisions, loops, functions, collections, objects) are the same; the spelling differs', True), ('They have nothing in common', False), ('Only Python has loops', False), ('Only JavaScript can have functions', False)],
             'You wrote every example twice with the same structure. Learning a second language is mostly learning new spelling for ideas you already have.')),
-    P('Next: the networking part starts with [See Your Own Network](#net-local). If you want to keep writing programs first, go on to [Getting Started with Python](#py-start).'),
+    P('In this chapter the plan was given to you. In your own programs you have to find it first, and later you want to know what you changed and why. Next: [Thinking Like a Programmer](#thinking) is about both: breaking a task apart, and keeping its history with git.'),
 ]
 
 terms = [
@@ -242,7 +241,7 @@ terms = [
 ]
 
 CHAPTER = chapter('code-capstone', 'Capstone: Bit’s Delivery Run',
-                  'Use every idea from the part together: three delivery runs for Bit and a small project that builds a delivery report with a class, a list, a dictionary and tests',
+                  'Use every idea from Bit’s chapters together: three delivery runs for Bit and a small project that builds a delivery report with a class, a list, a dictionary and tests',
                   'code-objects', 70,
                   ['Break a job into pieces and map each piece to a tool you know',
                    'Combine loops, decisions, sensors and functions to solve a task that works on many maps',

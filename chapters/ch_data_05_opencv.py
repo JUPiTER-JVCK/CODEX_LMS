@@ -227,7 +227,7 @@ blocks = [
     '''),
     P('Use opencv-python for a local graphical preview or opencv-python-headless for a noninteractive pipeline. On macOS, grant the calling terminal app camera access only for the camera example. For offline batch processing, open files and write results without imshow.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: the Web part starts with [How the Web Works](#web-intro). Return to [File Formats](#formats) for image bytes and [Machine Learning](#ml) for using image-derived features in a model. The project [Teach a Page to Read Digits](#pr-digits) uses both.'),
+    P('In this chapter you chose the masks and the features by hand. Next: [Neural Networks from Scratch](#ml-neural) learns them from examples. Return to [File Formats](#formats) for image bytes and [Machine Learning](#ml) for using image-derived features in a model. The project [Teach a Page to Read Digits](#pr-digits) uses both.'),
 ]
 
 CHAPTER = chapter('opencv', 'Computer Vision with OpenCV',

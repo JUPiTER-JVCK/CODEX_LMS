@@ -37,7 +37,7 @@ blocks = [
     P('''Bit is a delivery robot. It lives in a grid of squares and it can do a handful of things: roll forward one square, turn on the
     spot, pick something up and put it down, and answer a few questions about where it is. Every move costs one unit of **energy**,
     and a battery on the floor gives five back. Bit has no idea what you want. It only does the next instruction you gave it.
-    Bit will be with you for the whole part, and the grid worlds in each chapter are where you try your ideas on something you can watch.'''),
+    Bit will be with you for all ten chapters, and the grid worlds in each chapter are where you try your ideas on something you can watch.'''),
     TABLE(['In the picture', 'What it is', 'What Bit can do with it'], [
         ['Hatched square', 'A wall', 'Nothing: moving into it crashes Bit'],
         ['Target rings', 'The goal pad', 'Stand on it to finish most missions'],
@@ -78,7 +78,7 @@ blocks = [
 
     H2('Watch a program run', 'watch'),
     P('''Reading code is the other half of the skill, and a program that has already finished tells you nothing about how it got there.
-    So every idea in this part comes with a **stepper**: it runs a short program one line at a time. Press **Next** to run the
+    So every idea in these ten chapters comes with a **stepper**: it runs a short program one line at a time. Press **Next** to run the
     highlighted line. Watch the **Screen** (what the program has printed so far; new text is marked) and the **Memory** (the boxes the
     program is keeping; you will meet them properly in the [next chapter](#code-vars)). The sentence underneath says in plain words what
     just happened or what is about to.'''),
@@ -198,7 +198,7 @@ blocks = [
     TABLE(['', 'Python', 'JavaScript'], [
         ['Made in', '1991, for readability', '1995, for web pages'],
         ['You will mostly meet it', 'in scripts, automation, data and servers', 'in web pages, browsers and servers'],
-        ['In this book', '[the Python part](#py-start)', '[the JavaScript chapters](#js-basics)'],
+        ['In this book', '[the Python chapters](#py-start)', '[the JavaScript chapters](#js-basics)'],
         ['What to expect', 'less punctuation, indentation does the grouping', 'more punctuation, braces do the grouping'],
     ], 'Which one first?'),
     P('''If you are unsure, start with Python: it has less punctuation to trip over. If your goal is web pages, start with JavaScript.
@@ -241,12 +241,8 @@ blocks = [
 
     H2('Where this goes next', 'next'),
     P('''Bit needs a memory, so the [next chapter](#code-vars) is about boxes with labels. After that come decisions (`if`), repeats
-    (loops), reusable skills (functions), lists, look-up tables, finding and fixing bugs, and building your own objects. The last chapter
-    is a project that uses all of it. When you finish the part you will be ready for the rest of the book: the [networking
-    chapters](#net-local) put your shell skills and these ideas to work on a real network, the [Python part](#py-start) goes much deeper
-    into the language, and the [JavaScript chapters](#js-basics) take you into the browser.'''),
-    P('''If you want a different angle on planning programs (pseudocode and flowcharts), [Thinking Like a Programmer](#thinking), at the
-    end of Foundations, covers them along with git.'''),
+    (loops), reusable skills (functions), lists, look-up tables, finding and fixing bugs, and building your own objects. The last of the ten chapters is a project that uses all of it. After it you will be ready for the rest of the book: the [Python chapters](#py-start) go much deeper into the language, the [networking chapters](#networks) put your shell skills and these ideas to work on a real network, and the [JavaScript chapters](#js-basics) take you into the browser.'''),
+    P('''Next: [Variables and Values](#code-vars). If you want a different angle on planning programs (pseudocode and flowcharts), [Thinking Like a Programmer](#thinking), right after Bit’s ten chapters, covers them along with git.'''),
 ]
 
 terms = [

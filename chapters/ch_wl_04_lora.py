@@ -141,7 +141,7 @@ blocks = [
        '**Gateways and backhaul:** who runs them? Is the link to the network server authenticated and encrypted?',
        '**Servers:** who can read the AppSKey or the AppKey? Are payloads or keys written to logs?',
        '**Over-the-air updates:** is firmware signed, and delivered in a way that cannot be replayed or rolled back?'),
-    P('''The last chapter of this section collects these checklists into a method: [Testing wireless security](#wltest).'''),
+    P('''[Testing wireless security](#wltest) collects these checklists into a method.'''),
 
     EX('lora-ex-b0', 'Build the blocks the MIC and the keystream start from', 'py',
        '''The MIC and the payload encryption of a data frame both start from a 16-byte block built from the frame\'s header values (no AES is needed for this step). Write `b0(direction, devaddr, fcnt, length)` for the MIC: `0x49`, four zero bytes, the direction (0 uplink, 1 downlink), the DevAddr as 4 bytes least significant first, the 32-bit frame counter as 4 bytes least significant first, a zero byte, and the length of the message (the frame without its MIC). Write `a_block(direction, devaddr, fcnt, i)` for the keystream: the same, but starting with `0x01` and ending with the block number `i` (starting at 1) in place of the length. Print `b0(0, 0x260b1234, 0, 19).hex()` for the first uplink of the capture, whose message is 19 bytes long (1 MHDR, 4 DevAddr, 1 FCtrl, 2 FCnt, 1 FPort, 10 payload).''',
@@ -218,7 +218,7 @@ blocks = [
             'AES(AppKey, label | JoinNonce | NetID | DevNonce) differs when the nonces differ, and the AppKey itself is never used on data.')),
 
     H2('Glossary and next steps'),
-    P('''You can now tell LoRa from LoRaWAN, read an uplink and a join at the byte level, derive the session keys, verify a MIC, decrypt a payload, explain the counter rule and why it matters, and describe the classes of LoRaWAN weakness. The last chapter of this section ties the wireless protocols together: [Testing wireless security](#wltest).'''),
+    P('''You can now tell LoRa from LoRaWAN, read an uplink and a join at the byte level, derive the session keys, verify a MIC, decrypt a payload, explain the counter rule and why it matters, and describe the classes of LoRaWAN weakness. Every capture so far came ready-made. Next: [Firmware on the nRF52840 Dongle: Flash, Boot and Sniff](#rfdev-nrf) opens the small instrument that records Bluetooth and 802.15.4. After it, [Testing wireless security](#wltest) ties the wireless protocols together.'''),
 ]
 
 terms = [

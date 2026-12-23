@@ -32,7 +32,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "If you have never written code, the **Learn to Code** part comes right after the shell chapters, once you can drive the Mac from the command line. [Meet Bit: Your First Program](#code-hello) starts with what a program is and takes you, in ten short chapters, to a small project, with Python and JavaScript side by side and a robot you can watch. Do it before the networking and Python parts, or skip it if you already code.",
+     "text": "If you have never written code, the **Programming** part comes right after the shell chapters, once you can drive the Mac from the command line. [Meet Bit: Your First Program](#code-hello) starts with what a program is and takes you, in ten short chapters, to a small project, with Python and JavaScript side by side and a robot you can watch. Do them before the Python and networking chapters, or skip them if you already code.",
      "line": 1
     }
    ],
