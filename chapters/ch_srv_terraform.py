@@ -1,6 +1,7 @@
 from lib import *
 
 blocks = [
+    P("In [Cloud Computing](#cloud/iac) you saw why infrastructure belongs in files, with one storage bucket and the commands `plan`, `apply` and `destroy`. This chapter shows how the tool decides what to do."),
     P("You need two configuration objects and one should refer to the other. An imperative script says which commands to run first. Terraform and OpenTofu describe the desired objects, compare them with recorded and observed state, and build a dependency graph for the work needed to reach that state."),
     CALLOUT('note', 'Read the plan before applying', 'The configuration states your intent. The plan includes effects of dependencies, provider rules and drift. A small text edit can still replace a resource.'),
     TABLE(['Input or output', 'What it records', 'Who owns it'], [
@@ -287,12 +288,12 @@ blocks = [
         examples=[('sh', 'Validate and read a local plan', 'terraform init\nterraform fmt -check\nterraform validate\nterraform plan')]),
     P('[Terraform dependency arguments](https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on) describes when an explicit dependency is appropriate.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Distributed Systems](#distributed) asks what happens when the machines you just described have to agree. Review [Servers and Cloud](#cloud/iac) for the underlying permissions and network boundaries. Apply [GitHub workflow rules](#github/actions) to review and delivery.'),
+    P('Next: [Distributed Systems](#distributed) asks what happens when the machines you just described have to agree. Review [IAM](#cloud/iam) and [VPCs](#cloud/vpc) for the underlying permissions and network boundaries. Apply [GitHub workflow rules](#github/actions) to review and delivery.'),
 ]
 
 CHAPTER = chapter('terraform', 'Terraform and OpenTofu: Infrastructure as Code',
                   'Model desired infrastructure, inspect the graph and read plans before applying.',
-                  'cloud', 110, ['Read HCL and infer dependencies', 'Recognise drift and protect state', 'Review a plan safely'],
+                  'cloud', 90, ['Read HCL and infer dependencies', 'Recognise drift and protect state', 'Review a plan safely'],
                   blocks, [('resource address', 'the path identifying a resource or instance in a configuration'),
                            ('moved block', 'a declaration mapping an earlier address to its new location'),
                            ('state lock', 'coordination that prevents concurrent writers from updating the same state'),

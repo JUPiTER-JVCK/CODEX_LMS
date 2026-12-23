@@ -10,7 +10,7 @@ def _file(name):
 
 
 blocks = [
-    P('A container feels like a small computer. It has its own files, its own name, its own process number 1, its own network. It is none of that. It is an ordinary process on your server which the kernel tells a few well-chosen lies. In this chapter you first build a container without Docker, from three commands. Then you look at what images, limits and networks really are, and finally you let a hundred of them run on several machines without having to look after each one.'),
+    P('A container feels like a small computer. It has its own files, its own name, its own process number 1, its own network. It is none of that. It is an ordinary process on your server which the kernel tells a few well-chosen lies. In this chapter you first build a container without Docker, from three commands. Then Docker builds one from a program of yours. After that you look at what images, limits and networks really are, and finally you let a hundred of them run on several machines without having to look after each one.'),
     P('It uses the parts from [Inside the Operating System](#os-internals). [Cloud Computing](#cloud), the next chapter, runs containers on machines you rent.'),
     H2('A container by hand', 'byhand'),
     P('Linux can give a process a private view of certain things. Each such view is called a **namespace**: one for process numbers, one for the host name, one for mounted files, one for the network, and a few more. On any Linux machine this is enough:'),
@@ -24,11 +24,10 @@ blocks = [
     P('The shell is process 1 and sees only itself. The host has not been renamed. Outside, the same shell is an ordinary process with a five-digit number. Add another root directory and a limit on memory, and you have what Docker does, minus the comfort.'),
     LAB('container', 'Switch the namespaces off one by one and see what becomes visible. Then set the memory limit too low.'),
     P('On a Mac there is no Linux kernel. Docker Desktop, OrbStack, Colima and Apple’s own `container` therefore start a small Linux virtual machine in the background, and your containers live in there. That is why a “container” on a Mac has a memory setting for the whole machine and why access to your Mac’s files is slower than on Linux.'),
-    H2('Containers', 'containers'),
+    H2('Docker: your first container', 'containers'),
     P('''A container image is a stack of read-only filesystem layers plus metadata (which command to run, which port it listens on). A
-    container is a running process from that image, isolated with Linux namespaces and limited with cgroups. It is not a VM: it shares the
-    host's kernel, starts in milliseconds and adds almost no overhead. On a Mac, containers run inside a small Linux VM that Docker Desktop,
-    OrbStack or colima manages for you. Here is a `Dockerfile` for the API from [Server Basics](#servers):'''),
+    container is a running process from that image, isolated with namespaces, as above, and limited with cgroups ([Limits](#containers/limits)).
+    It is not a VM: it shares the host's kernel, starts in milliseconds and adds almost no overhead. Here is a `Dockerfile` for the API from [Server Basics](#servers):'''),
     FILE('Dockerfile', '''
     # Small official Python base image
     FROM python:3.13-slim
@@ -110,7 +109,7 @@ blocks = [
         again = build(lines, {**files, "app.py": "print(2)"})
         print(f"{name:9} first build {first} s, after changing one line of the program {again} s")
     '''),
-    P('Copy what rarely changes first. For the example of this chapter there are no packages at all, only a small program that answers requests and knows how to stop.'),
+    P('Copy what rarely changes first. The second program of this chapter needs no packages at all: it only answers requests and knows how to stop.'),
     FILE('app.py', _file('hello/app.py')),
     FILE('Dockerfile', _file('hello/Dockerfile')),
     TABLE(['Rule', 'Because'], [
@@ -127,7 +126,7 @@ blocks = [
     P('Note the difference between the first two. CPU can be taken away and given back. Memory cannot. So a process that hits its memory limit dies, with status 137, that is 128 + 9, and in its log there is nothing. `docker inspect` says `OOMKilled: true`.'),
     H2('How it gets to the network', 'network'),
     LAB('bridgenet', 'Send a packet to the neighbour and one to the internet. Compare the sender’s address on the way. Then switch MASQUERADE off.'),
-    P('Containers in the same Docker network find each other **by name**: Docker runs a small DNS server for them. So a program connects to `db`, not to an address. `localhost` inside a container means the container itself. This is the most frequent mistake of the first week.'),
+    P('Containers in the same Docker network find each other **by name**: Docker runs a small DNS server for them. So a program connects to `db`, not to an address. As with the bind address [above](#containers/containers), `localhost` inside a container means the container itself. Looking for the database on `localhost` is the most frequent mistake of the first week.'),
     H2('Several together: Compose', 'compose'),
     P('A program, a database, a cache: start them with one file. This one is complete and ready to run.'),
     FILE('compose.yaml', _file('compose.yaml')),
@@ -214,7 +213,7 @@ blocks = [
             H3('Pack'), P('Put a small service of yours into an image. Not as root, with a health check, below 200 MB. Check with `docker run --read-only --cap-drop ALL` whether it really needs nothing else.'),
             H3('Combine'), P('Write a Compose file with a database in a volume. Delete all containers and start again: are the data still there?'),
             H3('Exchange'), P('Start a small cluster with `kind create cluster`, load your image with `kind load docker-image`, and apply a manifest like the one above. Send a request every 100 ms in one window and change the version in another. Not one request should fail.')),
-    H2('See it for real: look into an image', 'real'),
+    H2('See it for real: a container and its image', 'real'),
     P("With Docker installed you can look at a container from the inside and the outside, which is most of what cloud computing builds on."),
     SH("docker run --rm -d --name web -p 8080:80 nginx"),
     SH("curl -sI http://localhost:8080 | head -3"),
@@ -234,7 +233,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('containers', 'Containers and Kubernetes from the Inside',
-                  'Build a container by hand, stack images, set limits, and let a cluster look after the rest.', 'cloud', 120,
+                  'Build a container by hand, then with Docker. Stack images, set limits, and let a cluster look after the rest.', 'cloud', 100,
                   ['Explain which parts of Linux make a container', 'Containerise a service and run it locally with the right port and bind address', 'Write a small, safe image that builds quickly', 'Combine services with Compose', 'Read a Kubernetes manifest and roll out without errors'],
                   blocks, [('container', 'an isolated process started from an image of filesystem layers, sharing the host kernel'),
                            ('namespace', 'a private view of processes, files, names or the network for a group of processes'),

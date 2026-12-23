@@ -261,9 +261,9 @@ blocks = [
     when they fail, collects their output into a log, and runs them as a dedicated user with only the permissions they need. macOS uses
     **launchd**. Almost every Linux server uses **systemd**. They solve the same problem with different files.'''),
     H3('On your Mac: a LaunchAgent', 'launchd'),
-    P('''A **LaunchAgent** runs as you, while you are logged in. A **LaunchDaemon** runs as root at boot, for every user. For a lab
-    server an agent is right. The job is described by a property list in `~/Library/LaunchAgents/`. Replace `learner` with your account
-    name (`whoami` prints it) and check the Python path with `which python3`:'''),
+    P('''For a lab server a **LaunchAgent** is right: a job that runs as you, while you are logged in. You met the job file in
+    [Running scripts on a schedule](#scripting/schedule), and [Services](#system/services) lists the folders it can live in.
+    Replace `learner` with your account name (`whoami` prints it) and check the Python path with `which python3`:'''),
     FILE('lab.api.plist', '''
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -296,7 +296,7 @@ blocks = [
     launchctl print gui/$(id -u)/lab.api | grep -E 'state|pid|last exit'
     curl -s http://127.0.0.1:8080/health
     '''),
-    P('''A property list does not have to be XML. macOS writes most of its own as **binary** plists, which start with `bplist00`; `launchd` reads either, `plutil -p` prints either, and `plutil -convert xml1` turns a binary one into text. [System, Processes & macOS Tools](#system) takes one apart byte by byte.'''),
+    P('''`launchd` also reads a **binary** property list, which starts with `bplist00`. [System, Processes & macOS Tools](#system/mac-formats) takes one apart byte by byte.'''),
     P('''`KeepAlive` means launchd restarts the process whenever it exits, so `kill` it and watch a new PID appear in `launchctl print`.
     To stop it for good, unload it with `launchctl bootout gui/$(id -u)/lab.api` and delete the plist. `launchd` paths must be absolute:
     there is no `~` expansion and no shell `PATH`, which is the cause of most "it works in Terminal but not as a service" problems.'''),
@@ -689,7 +689,7 @@ terms = [
 
 CHAPTER = chapter('servers', 'Server Basics',
                   'Run servers on your Mac, look inside the request loop, keep services alive with launchd and systemd, read logs, and route requests with nginx',
-                  'node', 110,
+                  'node', 100,
                   ['Explain what makes a process a server and choose the right bind address for it',
                    'Write and test a JSON API with the standard library, and test application code without a network',
                    'Keep a server running with a LaunchAgent on macOS or a systemd unit on Linux, and read its logs',

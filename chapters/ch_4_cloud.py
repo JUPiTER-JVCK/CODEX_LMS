@@ -51,7 +51,7 @@ blocks = [
     H2('Compute: VMs, containers and functions', 'compute'),
     P('''A **virtual machine** (EC2 instance, Azure VM, Compute Engine instance) is the closest thing to your own server: you pick an image
     (Ubuntu, Debian, Amazon Linux), a size (CPUs and memory), a disk and a network, and you get SSH access. Everything from [the Server Basics
-    chapter](#servers) applies unchanged. A **container** packages an application with its dependencies so it runs the same on your Mac and in the cloud.
+    chapter](#servers) applies unchanged. A **container** packages an application with its dependencies so it runs the same on your Mac and in the cloud; you built and ran one in [Containers](#containers/containers).
     A **function** is a single handler that the platform runs on demand.'''),
     H3('Functions', 'functions'),
     P('''With **FaaS** you upload a handler, and the platform runs it when an event arrives: an HTTP request, a file landing in storage,
@@ -368,7 +368,7 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
             P('''Take the API from [Server Basics](#servers) all the way to something deployable, with every step reproducible from files in one Git
             repository. Parts 1 to 3 need only your Mac. Part 4 is optional and uses a cloud account with a budget alarm set first.'''),
             H3('1. Containerise'),
-            P('''Make the bind address and port come from environment variables, build the image from this chapter's `Dockerfile`, run it with
+            P('''Make the bind address and port come from environment variables, build the image with the `Dockerfile` from [Containers](#containers/containers), run it with
             the port published to `127.0.0.1`, and confirm `docker ps` shows the container as `healthy` after the health check has run.'''),
             H3('2. Make it twelve-factor friendly'),
             P('''Log to stdout only (the platform collects it), read every setting from the environment, and handle `SIGTERM` by finishing the
@@ -388,14 +388,14 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
 ]
 
 blocks += [
-    H2("See it for real: a container on your own machine", "real"),
+    H2("See it for real: the cloud from your terminal", "real"),
     H3("Your cloud account"),
     SH("aws sts get-caller-identity"),
     SH("gcloud config list"),
     P("With the AWS or Google CLI set up, these print who and where you are before you run anything else."),
 
     H2('Glossary and next steps'),
-    P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; containerise a service and run it with the right port and bind address; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
+    P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
     P("You described one small setup as code, and read what a plan would change. Next: [Terraform and OpenTofu: Infrastructure as Code](#terraform) takes that idea apart: state, graph and plan. For what a container is made of, go back to [Containers and Kubernetes](#containers). Later, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, [Privilege Escalation](#hack-priv/iam) audits IAM and containers the way a tester would."),
 ]
 
@@ -416,7 +416,7 @@ terms = [
 
 CHAPTER = chapter('cloud', 'Cloud Computing',
                   'Choose between VMs, containers and functions, plan a VPC, lock down access with IAM, describe it all as code and keep the bill under control',
-                  'apis', 130,
+                  'apis', 65,
                   ['Explain IaaS, PaaS, SaaS and functions, and where the shared-responsibility line falls for each',
                    'Plan VPC address space and predict reachability from routes, public IPs and security groups',
                    'Read and write IAM policies, and explain how explicit deny, allow and default deny combine',

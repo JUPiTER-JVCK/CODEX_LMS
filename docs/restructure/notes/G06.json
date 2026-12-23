@@ -1,0 +1,43 @@
+{
+ "unit": "G06",
+ "task": "3.3 G06: C10 (containers half), C11",
+ "ledger": "docs/restructure/notes/G06.csv (append the rows to ledger.csv)",
+ "follow": [],
+ "placements": {},
+ "redirects": {
+  "cloud/containers": "containers/containers",
+  "cloud/cmd-docker": "containers/cmd-docker"
+ },
+ "locked": [],
+ "errata": [
+  {
+   "chapter": "containers",
+   "place": "containers",
+   "text": "E175 (card docker, -p 8080:80) was written for cloud/containers; the card stands in containers/containers now, unchanged."
+  },
+  {
+   "chapter": "containers",
+   "place": "real",
+   "text": "The command docker run --rm -d --name web -p 8080:80 nginx came from cloud/real unchanged. It publishes on every interface, although containers/containers says just before to give the address (same family as E175). Kept as it was; 127.0.0.1:8080:80 would fix it."
+  }
+ ],
+ "questions": [
+  "Nothing before containers says how to install Docker on a Mac (colima is installed in hack-rules, much later). cloud/containers did not say it either.",
+  "No step of containers builds the image hello:1 or starts a container called hello, yet images (docker save), rollout (docker stop hello), real (docker history hello:1) and the project use them. The files are in labs/containers/hello. It was so before.",
+  "Two section titles follow the moved content: containers/real is now 'See it for real: a container and its image', cloud/real 'See it for real: the cloud from your terminal'. The new section is 'Docker: your first container'.",
+  "Study times are the formula of Task 1.4: cloud 130 to 65, containers 120 to 100, servers 110 to 100, terraform 110 to 90. Terraform only got an opening sentence and a corrected link, so the lead may prefer to leave its 110."
+ ],
+ "for_other_groups": [
+  {
+   "group": "G12",
+   "text": "servers/services (launchd) now links [System, Processes & macOS Tools](#system/mac-formats). If mac-formats moves to formats, this link and its text in chapters/ch_1_servers.py have to follow. The paragraph there relies on that section and on xml/mac for how plutil prints and converts a binary plist."
+  }
+ ],
+ "phase4": [
+  "containers/containers: the box on 127.0.0.1 stands after the docker run and curl that need the change it asks for.",
+  "cloud/real holds only its subsection Your cloud account."
+ ],
+ "generated": [
+  "python3.12 tools/add_v3_updates.py and tools/sync_docs.py: nothing changes with G06 alone."
+ ]
+}

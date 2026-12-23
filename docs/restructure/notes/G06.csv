@@ -1,0 +1,13 @@
+item,kind,from,to,action,reason
+2741572ad67b,paragraph,cloud/compute,containers/containers,merged,"C10: the definition of image and container stays word for word, with a link to Limits; the sentence on the Linux VM of a Mac was said twice and stands in containers/byhand"
+a3ba6bb3dcba,paragraph,cloud/compute,cloud/compute,merged,"C10: same paragraph, with the link to the section on containers"
+82f52d56b4ed,paragraph,cloud/glossary-and-next-steps,containers/containers,merged,C10: the same summary without containerising a service; containers teaches it now and has the goal
+cloud-ch-cloud-checkpoint,checkpoint,cloud/homelab,cloud/homelab,changed,C10: the question on 0.0.0.0 moved to cont-check
+cloud-pr-ship-the-lab-api,project,cloud/homelab,cloud/homelab,changed,C10: step 1 names the Dockerfile of containers instead of this chapter's
+cont-check,checkpoint,containers/practice,containers/practice,changed,C10: the question on 0.0.0.0 came from cloud-ch-cloud-checkpoint
+bfcd73e216a4,paragraph,containers,containers,merged,"Same opening, with the new section on Docker named in the order of the chapter"
+bbb066ac38db,paragraph,containers/images,containers/images,merged,"C10: the small program is now the second one of the chapter, after the API"
+c49b49d624b7,paragraph,containers/network,containers/network,merged,"C10: localhost inside a container is now explained with the first container; the mistake with the database stays"
+bb811b565d67,paragraph,terraform/glossary-and-next-steps,terraform/glossary-and-next-steps,merged,"Same paragraph; permissions and network boundaries are in cloud/iam and cloud/vpc, not in cloud/iac"
+2ffc75a9942c,paragraph,servers/services,system/services,merged,C11: the LaunchDaemon and the folders are in the table of system/services; the job file is in scripting/schedule
+1a5dfc380591,paragraph,servers/services,system/mac-formats,merged,C11: what macOS writes and how plutil prints and converts it are in system/mac-formats and xml/mac
