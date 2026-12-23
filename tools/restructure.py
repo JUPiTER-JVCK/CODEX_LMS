@@ -35,6 +35,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from build import assemble, in_order, item_ids, slug  # noqa: E402
+from chapters import load_chapters  # noqa: E402
 
 DOCS = 'docs/restructure'
 LOCKED = ('danger', 'warn', 'gotcha')           # D13: the text of these boxes changes only with Gotti's approval
@@ -60,9 +61,8 @@ def git(*args, root=ROOT):
 
 
 def load():
-    """The book in reading order, as the sources of this checkout make it. data/new/ is written again first, so it cannot be stale."""
-    subprocess.run([sys.executable, os.path.join(ROOT, 'tools/chapters.py')], check=True, stdout=subprocess.DEVNULL)
-    book, parts = assemble(), json.loads(rd('data/parts.json'))
+    """The book in reading order, straight from the sources of this checkout. data/new/ may be stale, and another tool may be reading it."""
+    book, parts = assemble([json.loads(json.dumps(c)) for _, c in load_chapters()]), json.loads(rd('data/parts.json'))
     return {'parts': parts, 'chapters': in_order(book['chapters'], parts), 'missions': book['missions'],
             'also': json.loads(rd('data/placements.json')).get('also', {})}
 
@@ -520,7 +520,8 @@ def facts_in(blocks):
     count, prose = collections.Counter(), []
     for b in blocks:
         if b['t'] == 'code':
-            count.update(('command', line.strip()) for line in b['code'].splitlines() if line.strip())
+            # spacing and the length of an arrow say nothing; whether the code is the same to the letter is what check looks at
+            count.update(('command', re.sub(r'([─━═])\1+', r'\1', ' '.join(line.split()))) for line in b['code'].splitlines() if line.strip())
         else:
             prose.append(text_of([b]))
     text = rest = '\n'.join(prose)

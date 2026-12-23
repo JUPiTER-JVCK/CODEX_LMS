@@ -38,21 +38,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Labs are placed in their chapters
-        run: python tools/add_labs.py --check
-      - name: Reference figures are placed in their chapters
-        run: python tools/add_figures.py --check
-      - name: Cross-reference pointers are placed in their chapters
-        run: python tools/add_xrefs.py --check
       - name: Ethical Hacking lab files and missions are up to date
         run: python tools/add_hack_lab.py --check
-      - name: Packet-header and macOS-format labs are placed in their chapters
-        run: python tools/add_formats.py --check
-      - name: Field Projects sit in the Projects part
-        run: python tools/add_itp.py --check
-      - name: Real-world examples are placed in their chapters
-        run: python tools/add_real.py --check
-      - name: Welcome map and Node.js update match the v3 sources
+      - name: The Welcome map matches the book
         run: python tools/add_v3_updates.py --check
       - name: Field Projects lab files are what the chapters say
         run: python test/itp_samples.py
@@ -64,6 +52,8 @@ jobs:
         run: |
           python tools/chapters.py
           python tools/build.py
+      - name: Chapter files, stored blocks and sample files fit together
+        run: python test/sources.py
       - name: dist is up to date
         run: git diff --exit-code -- dist/index.html dist/toc.json
       - name: The restructure tool finds every kind of loss

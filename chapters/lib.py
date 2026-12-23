@@ -57,6 +57,17 @@ def OL(*items):
     return {'t': 'ol', 'items': _items(items), 'line': _ln()}
 
 
+def BLOCKS(name):
+    """The blocks stored in data/blocks/NAME.json, so that an older section can move into a chapter written in Python without being
+    retyped. Use it as *BLOCKS('name') in the list of blocks."""
+    import json, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'blocks', name + '.json')
+    if not os.path.exists(path):
+        raise SystemExit(f'BLOCKS({name!r}): there is no data/blocks/{name}.json')
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
 AUTO = object()
 _cache = None
 

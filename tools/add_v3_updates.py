@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Update the Welcome map and Node chapter from the v3 source tree."""
+"""Update the map of the book and the study time in the Welcome chapter (data/base/welcome.json)."""
 import argparse
 import copy
 import json
 from pathlib import Path
 
-from add_node_v3 import apply_node_refresh
-from build import merge_chapters, place, toc
+from build import load_base, merge_chapters, place, save_base, toc
 from chapters import load_chapters
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,18 +69,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    path = ROOT / 'data/book.json'
-    raw = path.read_text(encoding='utf-8')
-    book = json.loads(raw)
+    book = load_base()
+    before = copy.deepcopy(book)
     parts = json.loads((ROOT / 'data/parts.json').read_text(encoding='utf-8'))
     chapters = place(copy.deepcopy(merge_chapters(book['chapters'], [chapter for _, chapter in load_chapters()], parts)), parts)
     apply_welcome(book, toc({'chapters': chapters}, parts))
-    apply_node_refresh(book)
-    changed = book != json.loads(raw)
+    changed = book != before
     if changed and not args.check:
-        path.write_text(json.dumps(book, ensure_ascii=False, indent=1), encoding='utf-8')
-    print('add_v3_updates:', 'would update Welcome or Node' if changed and args.check
-          else 'updated Welcome or Node' if changed else 'up to date')
+        save_base(next(ch for ch in book['chapters'] if ch['id'] == 'welcome'))
+    print('add_v3_updates:', 'would update Welcome' if changed and args.check
+          else 'updated Welcome' if changed else 'up to date')
     return int(args.check and changed)
 
 

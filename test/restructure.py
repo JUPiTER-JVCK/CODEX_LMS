@@ -18,7 +18,15 @@ def expect(ok, text):
         problems.append(text)
 
 
+def written():
+    """When the generated chapters were last written: another tool may be reading them at this moment."""
+    folder = os.path.join(ROOT, 'data/new')
+    return {n: os.stat(os.path.join(folder, n)).st_mtime_ns for n in os.listdir(folder)} if os.path.isdir(folder) else {}
+
+
+stamp = written()
 BOOK = R.load()
+expect(written() == stamp, 'reading the book leaves data/new/ alone')
 BASE = R.snapshot(BOOK, 'test', 'none')
 
 
@@ -273,6 +281,10 @@ expect(not any('words' in f for f in found), 'a section cut by 5% is not')
 found = facts(version(('ports', TEXT.replace('30 seconds', '30 minutes').replace('#ports', '#nmap').replace('curl -v', 'curl -I').replace('access.log', 'error.log'), LONG), ('more', LONG)))
 for what in ('30 seconds', '#ports', 'curl -v', 'access.log'):
     expect(any('missing' in f and what in f for f in found), f'{what} is missed when it changes')
+art = lambda gap: {'t': 'code', 'lang': 'ascii', 'attrs': {}, 'code': 'client ─' + '─' * gap + '▶ server', 'line': 1}
+box = lambda gap: {'t': 'code', 'lang': 'ascii', 'attrs': {}, 'code': 'client' + ' ' * gap + '│ server', 'line': 1}
+expect(facts(version(('ports', TEXT, box(9))), version(('ports', TEXT, box(3)))) == [], 'a diagram that only got other spacing is not reported')
+expect(facts(version(('ports', TEXT, art(9))), version(('ports', TEXT, art(3)))) == [], 'nor one with a longer arrow')
 found = facts(version(('ports', TEXT, LONG), ('more', LONG), ('commands', CARD)), version(('ports', TEXT, LONG, CARD), ('more', LONG)))
 expect(not any('missing' in f or 'words' in f for f in found) and any('moved' in f and 'curl' in f and 'commands' in f for f in found), 'a card that moves to another section of the chapter counts as moved, not as lost')
 expect(any('section' in f and 'more' in f for f in facts(version(('ports', TEXT, LONG)))), 'a section that is gone is reported')
