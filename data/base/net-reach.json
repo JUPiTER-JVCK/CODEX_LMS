@@ -1319,6 +1319,38 @@
   },
   {
    "t": "exercise",
+   "id": "networks-ex-estimate-the-hop-count-from-ttl",
+   "title": "Estimate the hop count from TTL",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Ping your gateway once and a host on the internet once, and read the `ttl` value in each reply. Estimate how many routers the internet reply crossed. State the assumption you must make about the remote host's starting TTL.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Common starting TTLs are 64, 128 and 255. Choose the smallest one that is at least as large as the observed value.",
+    "`ping -c 1 HOST | grep ttl` prints only the reply line."
+   ],
+   "solution": "ping -c 1 $(route -n get default | awk '/gateway:/ {print $2}') | grep ttl\nping -c 1 example.com | grep ttl",
+   "why": [
+    {
+     "t": "p",
+     "text": "The gateway replies with `ttl=64` because nothing decremented it. If `example.com` shows, say, `ttl=56`, then with a start of 64 the reply crossed about 8 routers. The assumption is that the server started at 64; if it started at 128, the same reading would imply 72 hops, which is implausible, so the smallest plausible start is used. It is an estimate, and `traceroute` gives the real path in [Reachability and path](#net-reach).",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 799
+  },
+  {
+   "t": "exercise",
    "id": "net-reach-ex-loss-from-a-saved-run",
    "title": "Loss from a saved run",
    "type": "terminal",

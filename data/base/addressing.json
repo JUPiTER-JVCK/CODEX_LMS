@@ -1055,19 +1055,6 @@
    "line": 492
   },
   {
-   "t": "callout",
-   "kind": "gotcha",
-   "title": "macOS drops leading zeros in MACs",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "`arp -a` on macOS prints `0:11:32:aa:3:5d`, not `00:11:32:aa:03:5d`. If you compare MACs from `arp` against a vendor list or another tool, normalize them first, for example in Python with `\":\".join(f\"{int(x, 16):02x}\" for x in mac.split(\":\"))`.",
-     "line": 1
-    }
-   ],
-   "line": 494
-  },
-  {
    "t": "h",
    "level": 3,
    "text": "MTU",
@@ -1804,38 +1791,6 @@
   },
   {
    "t": "exercise",
-   "id": "addressing-ex-read-your-own-network",
-   "title": "Read your own network",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "On your Mac, find your interface's address and hex netmask with `ifconfig`, convert the mask to a prefix length by hand, then confirm with `brew install ipcalc` (or the `subnet` widget above). Write down: network address, broadcast, first and last usable host, number of hosts. Finally run `netstat -rn -f inet | head` and identify which line is your default route and which line is your own network.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`ifconfig en0 | grep 'inet '` (use your interface name if it is not en0; `route -n get default | grep interface` tells you which).",
-    "Convert the mask digit by digit: each `f` is 4 ones."
-   ],
-   "solution": "ifconfig en0 | grep 'inet '\nipcalc 192.168.1.23/24\nnetstat -rn -f inet | head",
-   "why": [
-    {
-     "t": "p",
-     "text": "The `default` row's Gateway is your router; the row whose Destination looks like `192.168.1` with a `link#` gateway is the directly attached network. Every packet to an address inside that prefix skips the router.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 940
-  },
-  {
-   "t": "exercise",
    "id": "addressing-ex-which-route-wins",
    "title": "Which route wins?",
    "type": "think",
@@ -2207,11 +2162,6 @@
    "term": "link-local",
    "def": "An address valid only on one network segment: 169.254.0.0/16 for IPv4, fe80::/10 for IPv6",
    "line": 1210
-  },
-  {
-   "term": "OUI",
-   "def": "Organizationally Unique Identifier: the first three octets of a MAC address, assigned to a manufacturer",
-   "line": 1211
   },
   {
    "term": "EUI-64",

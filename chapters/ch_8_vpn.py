@@ -286,44 +286,6 @@ blocks = [
        '**Transport mode** keeps the original IP header and protects only the payload. It is used between two hosts, often together with another tunnel such as L2TP.',
        '**Traffic selectors** (in IKEv2) or the **crypto ACL** (on Cisco IKEv1 configurations) state which source and destination ranges the tunnel carries. If the two ends disagree, the tunnel comes up '
        'and passes nothing.'),
-    TABLE(['Idea', 'What it is', 'Cisco IOS', 'strongSwan (Linux)'], [
-        ['IKE SA (IKEv1 "phase 1")', 'the authenticated, encrypted control channel', '`show crypto isakmp sa` or `show crypto ikev2 sa`', '`swanctl --list-sas` (the IKE_SA)'],
-        ['Child SA (IKEv1 "phase 2")', 'the ESP tunnel for one pair of traffic selectors', '`show crypto ipsec sa`', '`swanctl --list-sas` (CHILD_SA lines)'],
-        ['What goes in the tunnel', 'source and destination ranges, as traffic selectors', 'an access list named by `match address`', '`local_ts` and `remote_ts`'],
-        ['Who the peer is', 'its address and how it proves itself', '`set peer`, `crypto isakmp key` or a trustpoint', '`remote_addrs`, `auth`'],
-        ['Which algorithms', 'the proposals both ends will accept', '`crypto isakmp policy`, the transform set', '`proposals` and `esp_proposals`'],
-        ['Reset it', 'clear a stuck tunnel', '`clear crypto sa`', '`swanctl --terminate --ike NAME`'],
-    ], 'IPsec vocabulary on two platforms'),
-    P('''Routers and firewalls speak IPsec, so it is the common language for linking two sites. Below is a classic site-to-site configuration for a Cisco router, in the older IKEv1 crypto-map style that
-    you will meet most often in existing networks. Read it as a checklist of the questions every IPsec tunnel must answer: how do we authenticate, which algorithms, which traffic, and which peer?'''),
-    CODE('ios', '''
-        ! 1. How the two routers agree on keys (IKE phase 1)
-        crypto isakmp policy 10
-         encryption aes 256
-         hash sha256
-         authentication pre-share
-         group 14
-         lifetime 86400
-        crypto isakmp key USE-A-LONG-RANDOM-SECRET address 203.0.113.2
-        !
-        ! 2. How the data is protected (IPsec phase 2)
-        crypto ipsec transform-set TS esp-aes 256 esp-sha256-hmac
-         mode tunnel
-        !
-        ! 3. Which traffic goes in the tunnel: HQ LAN to branch LAN
-        access-list 110 permit ip 10.1.0.0 0.0.255.255 10.2.0.0 0.0.255.255
-        !
-        ! 4. Tie it together and apply it to the outside interface
-        crypto map VPNMAP 10 ipsec-isakmp
-         set peer 203.0.113.2
-         set transform-set TS
-         match address 110
-        interface GigabitEthernet0/0
-         crypto map VPNMAP
-    '''),
-    P('''The same logic, which the [Cisco IOS Cheat Sheet](#cisco) lists in its VPN prompts, is mirrored on the other router with the two networks reversed. Use `show crypto isakmp sa` to see whether
-    phase 1 is up (state `QM_IDLE`), `show crypto ipsec sa` to see packets being encrypted and decrypted, and note that **the tunnel is only built when interesting traffic first matches the ACL**.
-    New designs should prefer IKEv2 with a virtual tunnel interface, which is simpler and routes normally.'''),
     P('''macOS and iOS include IKEv2 and L2TP/IPsec clients, set up in System Settings, VPN, or pushed by a management profile. Since macOS 26 and iOS 26 the IKEv2 client [no longer accepts](https://support.apple.com/en-us/124963) DES, 3DES, SHA-1 or Diffie-Hellman groups below 14, so a tunnel to an old gateway can stop working after an update; the remedy is to change the proposals on the gateway. From Terminal, `scutil --nc` lists and controls them:'''),
     CMD('scutil --nc', 'net-vpn', 'mac', 'List, start, stop and inspect the VPN services configured in macOS (IKEv2, L2TP/IPsec and VPN apps that use the system framework).',
         'scutil --nc list | status SERVICE | start SERVICE | stop SERVICE | show SERVICE',

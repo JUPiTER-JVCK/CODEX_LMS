@@ -2885,16 +2885,6 @@
    "line": 1125
   },
   {
-   "term": "certificate",
-   "def": "A signed document that binds a public key to a name; the server's proof of identity",
-   "line": 1126
-  },
-  {
-   "term": "CA",
-   "def": "Certificate authority: an organization whose signature on certificates your OS trusts",
-   "line": 1127
-  },
-  {
    "term": "time to first byte",
    "def": "The delay until the first response byte arrives, curl's time_starttransfer",
    "line": 1128

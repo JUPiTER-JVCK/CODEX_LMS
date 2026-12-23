@@ -777,11 +777,6 @@
    "id": "netstat-rn"
   },
   {
-   "t": "p",
-   "text": "Reading the lab output: `default → 192.168.1.1 via en0` says that anything not matched below goes to the router at `192.168.1.1`. The row `192.168.1 → link#14` says that the whole `/24` is directly attached to `en0`, so packets for those addresses are delivered on the local network without a router. A packet to `192.168.1.50` uses that row (the more specific one); a packet to `93.184.216.34` falls through to `default`. The route can also be asked directly:",
-   "line": 306
-  },
-  {
    "t": "code",
    "lang": "term",
    "attrs": {
@@ -947,11 +942,6 @@
    "line": 370
   },
   {
-   "t": "p",
-   "text": "`yiaddr` (\"your address\") is the offered address, and `0x15180` is 86,400 seconds, a 24-hour lease. The output has more fields than shown; the idea is that your address, mask, gateway and DNS server all arrived together in one DHCP reply.",
-   "line": 385
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Finding neighbors: ARP",
@@ -1032,16 +1022,6 @@
    "t": "p",
    "text": "IPv6 does the same job with **NDP** (Neighbor Discovery), seen with `ndp -an`. Look at your own cache:",
    "line": 430
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": "1",
-    "filled": true
-   },
-   "code": "$ arp -a\nrouter.lan (192.168.1.1) at a4:2b:b0:5c:11:9 on en0 ifscope [ethernet]\npi.lan (192.168.1.50) at dc:a6:32:7e:41:b8 on en0 ifscope [ethernet]\nnas.lan (192.168.1.60) at 0:11:32:aa:3:5d on en0 ifscope [ethernet]\nprinter.lan (192.168.1.70) at 3c:2a:f4:9:d8:62 on en0 ifscope [ethernet]\nhomeassistant.lan (192.168.1.90) at b8:27:eb:44:19:e0 on en0 ifscope [ethernet]\n? (192.168.1.255) at ff:ff:ff:ff:ff:ff on en0 ifscope [ethernet]",
-   "line": 432
   },
   {
    "t": "cmd",
@@ -1838,139 +1818,6 @@
   },
   {
    "t": "exercise",
-   "id": "networks-ex-read-an-ifconfig-block",
-   "title": "Read an ifconfig block",
-   "type": "think",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Use this block, which is the same format your Mac prints, and answer each question, naming the layer it belongs to:",
-     "line": 1
-    },
-    {
-     "t": "code",
-     "lang": "text",
-     "attrs": {},
-     "code": "en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500\n        options=6460<TSO4,TSO6,CHANNEL_IO,PARTIAL_CSUM,ZEROINVERT_CSUM>\n        ether f0:18:98:3a:6d:21\n        inet6 fe80::1c3a:7d4e:9f21:5a6b%en0 prefixlen 64 secured scopeid 0xe\n        inet 192.168.1.23 netmask 0xffffff00 broadcast 192.168.1.255\n        nd6 options=201<PERFORMNUD,DAD>\n        media: autoselect\n        status: active",
-     "line": 3
-    },
-    {
-     "t": "ol",
-     "items": [
-      {
-       "text": "What is the interface's MAC address, and is it vendor assigned or locally administered?",
-       "children": []
-      },
-      {
-       "text": "What is its IPv4 address, and what is the prefix length?",
-       "children": []
-      },
-      {
-       "text": "Which address would a packet to every device on this subnet use?",
-       "children": []
-      },
-      {
-       "text": "What is the largest payload one frame can carry?",
-       "children": []
-      },
-      {
-       "text": "Which line is the IPv6 address that only works on this local link?",
-       "children": []
-      },
-      {
-       "text": "Is the interface connected?",
-       "children": []
-      }
-     ],
-     "line": 14
-    }
-   ],
-   "hints": [
-    "The first byte of the MAC is `f0`. Look at its two low bits.",
-    "Count the `f` digits in the hex netmask; each is 4 one-bits."
-   ],
-   "solution": "1. f0:18:98:3a:6d:21 (link layer). f0 = 11110000, bit 1 is 0, so it is vendor assigned.\n2. 192.168.1.23 (Internet layer); 0xffffff00 has six f digits = 24 one-bits, so /24.\n3. 192.168.1.255, the broadcast address (the host part is all ones).\n4. 1500 bytes (the MTU).\n5. The inet6 line starting fe80:: is a link-local address; fe80::/10 is never routed beyond the local network.\n6. Yes: status: active, with RUNNING in the flags.",
-   "why": [
-    {
-     "t": "p",
-     "text": "One small block answers a question from every layer from MAC upward. The same reading skill applies to a block from any machine, and in [See your own network](#net-local) you will extract these fields with `awk` instead of by eye.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 746
-  },
-  {
-   "t": "exercise",
-   "id": "networks-ex-find-your-gateway-s-mac-address",
-   "title": "Find your gateway's MAC address",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Without typing any address by hand, find your default gateway's IP address, make your Mac talk to it once so that the ARP cache has an entry, then print the ARP entry for that gateway. Explain which of the chapter's layers each of the three commands is working at.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`route -n get default | awk '/gateway:/ {print $2}'` prints the gateway. Store it in a variable with `$( )`.",
-    "A single `ping -c 1` forces an ARP exchange. `arp -n HOST` prints one entry."
-   ],
-   "solution": "gw=$(route -n get default | awk '/gateway:/ {print $2}')\nping -c 1 $gw > /dev/null\narp -n $gw",
-   "why": [
-    {
-     "t": "p",
-     "text": "`route` consults the Internet-layer routing table for the next hop. `ping` sends an ICMP echo, and to deliver it your Mac had to run ARP at the link layer. `arp` then shows the IP-to-MAC mapping that exchange produced. The MAC you see belongs to the router's LAN side, and it is the destination in every frame your Mac sends to the internet.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "arp -an | grep -c ethernet",
-   "stdin": "",
-   "page": "",
-   "line": 782
-  },
-  {
-   "t": "exercise",
-   "id": "networks-ex-estimate-the-hop-count-from-ttl",
-   "title": "Estimate the hop count from TTL",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Ping your gateway once and a host on the internet once, and read the `ttl` value in each reply. Estimate how many routers the internet reply crossed. State the assumption you must make about the remote host's starting TTL.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Common starting TTLs are 64, 128 and 255. Choose the smallest one that is at least as large as the observed value.",
-    "`ping -c 1 HOST | grep ttl` prints only the reply line."
-   ],
-   "solution": "ping -c 1 $(route -n get default | awk '/gateway:/ {print $2}') | grep ttl\nping -c 1 example.com | grep ttl",
-   "why": [
-    {
-     "t": "p",
-     "text": "The gateway replies with `ttl=64` because nothing decremented it. If `example.com` shows, say, `ttl=56`, then with a start of 64 the reply crossed about 8 routers. The assumption is that the server started at 64; if it started at 128, the same reading would imply 72 hops, which is implausible, so the smallest plausible start is used. It is an estimate, and `traceroute` gives the real path in [Reachability and path](#net-reach).",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 799
-  },
-  {
-   "t": "exercise",
    "id": "networks-ex-transfer-time-and-the-speed-of-light",
    "title": "Transfer time and the speed of light",
    "type": "py",
@@ -2259,6 +2106,11 @@
    "line": 915
   },
   {
+   "term": "OUI",
+   "def": "Organizationally Unique Identifier: the first three octets of a MAC address, assigned to a manufacturer",
+   "line": 1211
+  },
+  {
    "term": "switch",
    "def": "A device that forwards frames to the port where the destination MAC was learned",
    "line": 916
@@ -2327,6 +2179,16 @@
    "term": "TLS",
    "def": "Transport Layer Security: encryption and server authentication on top of TCP",
    "line": 929
+  },
+  {
+   "term": "certificate",
+   "def": "A signed document that binds a public key to a name; the server's proof of identity",
+   "line": 1126
+  },
+  {
+   "term": "CA",
+   "def": "Certificate authority: an organization whose signature on certificates your OS trusts",
+   "line": 1127
   },
   {
    "term": "RTT",
