@@ -1,0 +1,40 @@
+{
+ "unit": "U03c",
+ "chapters": ["code-lists", "code-dicts", "code-objects"],
+ "ledger": "None. No item, card, lab, code block, table or locked box was removed or moved to another chapter. Both gotcha boxes (code-lists/shelf, code-dicts/change) are word for word in their old places; code-objects has none.",
+ "errata": [
+  "E064 fixed in code-lists/alias. The old sentence said that after `b = a` with a number in `a`, `b` gets its own copy. Python 3.12: `a = 5; b = a; print(a is b)` prints True, so no copy is made. The new text says what both languages do: a number cannot be changed in place, so `a = a + 1` puts a new number in `a` and `b` keeps the old one. Proved with Python 3.12 (`a = a + 1` then `print(a, b)` gives `6 5`) and Node 22 (`let a = 5; let b = a; a = a + 1` gives `6 5`).",
+  "E063 left alone. Its false sentence is in code-funcs/params, outside this unit. The two places in this unit that it cites (code-lists/alias box 'Why lists are shared', code-objects/problem stepper) are correct and unchanged.",
+  "Not in errata.md, fixed as a link target: code-lists/next sent map, filter and reduce to #js-deeper, which does not teach them (the audit of U03 says so). It now points to #js-basics/arrays, which has the subsection 'Callbacks: find, filter, map, reduce'."
+ ],
+ "placements": "None. The opening picture of code-objects stays where it is.",
+ "redirects": {},
+ "s4": "When S4 splits js-basics, code-lists/next (#js-basics/arrays, map/filter/reduce) should go to js-data/arrays, and code-dicts/next ('the full set of tools', #js-deeper) should be checked, as the U03 audit lists.",
+ "times": "Set by restructure.py time after the edit: code-lists 50 -> 107, code-dicts 50 -> 113, code-objects 50 -> 86. All three are inside 45 to 180.",
+ "later": [
+  "code-objects, opening picture: the robots are called Bit, Ada and Rex, in the text Bit, Pip and Dot (from the U03 audit, still open).",
+  "The exercises are fixed to one language (code-6-ex-evens, code-7-ex-total and code-9-ex-drain are JavaScript only). A reader who chose Python alone meets one JavaScript exercise per chapter (from the U03 audit)."
+ ],
+ "facts": {
+  "code-lists opening and why": "Opening now picks up the end of code-funcs (one value per box, then many parcels). The 'why' box is split into two paragraphs, same claims.",
+  "code-lists change": "New sentence before the operations table names its two extra rows (in, empty list). 'two' counts those rows.",
+  "code-lists each": "'You do not need an index' became 'You need no index' (the missing 'not'). Accumulator gets a gloss and the link to Loops.",
+  "code-lists alias": "E064, see errata. The new 'only' (the only way to change a number is a new value) is true in both languages. 'Two' remains as 'two labels on one shelf'.",
+  "code-lists mistakes": "New section from material already in the chapter (index, alias, copy spellings) plus the errors for borrowed spellings: Python 3.12 AttributeError for .push and .length, Node 22 TypeError for append and ReferenceError for len. Error types only, no message text, because the page runs Python 3.13.",
+  "code-lists next": "Link #js-deeper replaced by #js-basics/arrays, see errata. Look-back links now stand before the lead into code-dicts.",
+  "code-dicts change": "New paragraph explains get and ?? and states the output 3 and 0 of the existing lab. ?? also covers null (language rule).",
+  "code-dicts loop": "Audit request: one sentence on for ... in versus for ... of, and the unpacking [k, v] / k, v explained. Object.entries returns a list of pairs (Node 22).",
+  "code-dicts nested": "Audit request: half a sentence on import and the json module.",
+  "code-dicts sets": "Names set(), new Set(), add, len and .size, which the stepper already uses.",
+  "code-dicts choose": "Section moved before the missions in the shape commit; a sentence leads into the table. 'three' counts the collections.",
+  "code-dicts mistakes": "New section. Python 3.12: `for k, v in {'ok': 1, 'late': 2}` prints 'o k' and then raises ValueError on 'late'; Node 22: for ... of on a plain object raises TypeError 'is not iterable'.",
+  "code-objects opening": "Links back to code-debug, which ends by announcing this chapter.",
+  "code-objects class": "Audit request: the text now says that __init__ / constructor runs by itself, that self.name = name stores an attribute and that a dot reads it, which only the stepper said before.",
+  "code-objects mistakes": "New section. Python 3.12: a method without self called as pip.charge(5) raises TypeError; `name = name` in __init__ leaves no attribute (AttributeError). Node 22: bare `energy += amount` in a method gives ReferenceError, a class called without new gives TypeError. The last one repeats the deep box.",
+  "code-objects next": "'next chapter' became the capstone's title. Look-ahead links now stand before the lead into the capstone.",
+  "word counts": "No section lost words; every section is the same length or longer."
+ },
+ "questions": [
+  "code-dicts: 'List or dictionary?' moved before 'Bit keeps records' so that sets lead into the choice and the missions close the teaching, as in code-objects. Undo if the table was meant to sit next to the exercise 'List or dictionary?'."
+ ]
+}
