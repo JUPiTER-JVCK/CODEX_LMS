@@ -60,6 +60,9 @@ def main():
                 have.add('cmd-' + (b.get('id') or slug(b['name'])))
             if b['t'] == 'widget' and b['args'].get('title'):
                 have.add('lab-' + (b['args']['id'] if isinstance(b['args'].get('id'), str) else slug(b['args']['title'])))
+    # places without a mark of their own on the page: the steps of a project, and a card under its bare ID (its mark is cmd-ID)
+    unmarked = {f"{c['id']}/{b['id']}" for c in chapters for p in c['blocks'] if p['t'] == 'project' for b in walk(p['blocks']) if b['t'] == 'h' and b.get('id')}
+    unmarked |= {f"{c['id']}/{b['id']}" for c in chapters for b in walk(c['blocks']) if b['t'] == 'cmd' and b.get('id')}
     sources = [(c['id'], s) for c in chapters for s in strings(c)]
     for path in glob.glob(os.path.join(ROOT, 'src', '*.js')):
         with open(path, encoding='utf-8') as f:
@@ -139,7 +142,8 @@ def main():
             page.evaluate("a => { location.hash = a; }", a)
             page.wait_for_timeout(60)
             r = page.evaluate("() => { const t = decodeURIComponent(location.hash.slice(1)); return [t, !t.includes('/') || Boolean(document.getElementById(t) || document.getElementById(t.split('/')[1]))]; }")
-            if r != [now.get(a, page.evaluate('a => window.__core.redirect(a)', a)), True]:
+            to = page.evaluate('a => window.__core.redirect(a)', a)
+            if r[0] != to or not r[1] and to not in unmarked:
                 lost.append((a, r))
         expect(not lost, '%d redirects open their new place %s' % (len(redirects), lost[:8]))
         browser.close()
