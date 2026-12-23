@@ -193,3 +193,10 @@ d2bf31866292,paragraph,py-start/venv,py-start/venv,merged,"Same paragraph, only 
 d8180c23649b,table,pr-ship,pr-ship,merged,"Same table, only the title of github is new"
 7c434a7d374a,paragraph,capstone,capstone,merged,"Same paragraph, only the link to the git commands leads to github/git"
 d424226f9b0e,paragraph,cheats/git,cheats/git,merged,"Same sentence with one link, because Git is taught in one chapter now"
+3701eb237802,list,computers/programs,computers/programs,merged,"Same list; why this book uses interpreted languages came from thinking/build"
+51b0c50a0f9f,paragraph,thinking/git,github/resolving-a-merge-conflict,merged,"Same paragraph with the condition for a rebase, which github/review had"
+thinking-ex-fix-the-broken-pipeline,exercise,thinking/practice,thinking/practice,changed,The step it named has left the chapter
+5fa253441063,paragraph,github,github,merged,The opening of the merged chapter says what GitHub adds; a second introduction in the middle is gone
+39405abde5c4,paragraph,github/repository,github/repository,merged,The same story stands in places-and-pointers; its question stays
+2287b596c084,code,github/repository,github/git,merged,The figure of the three places stands there and the table in places-and-pointers adds the push
+github-project,project,github/practice,github/practice,changed,Links the workflow that it needs

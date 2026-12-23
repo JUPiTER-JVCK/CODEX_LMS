@@ -1305,7 +1305,7 @@
   },
   {
    "t": "p",
-   "text": "Step 4 is where the tools of this chapter come in. A `print(repr(x))` is fine for a quick look (use `repr` so that `''`, `None` and `'0'` look different), and `type(x)` next to it says whether you have text or a number. When you need to look at several values, or at different moments, a debugger is faster and leaves no cleanup behind.",
+   "text": "Step 4 is where the tools of this chapter come in. A `print(repr(x))` is fine for a quick look (use `repr` so that `''`, `None` and `'0'` look different), and `type(x)` next to it says whether you have text or a number. Remove the prints when you are done. When you need to look at several values, or at different moments, a debugger is faster and leaves no cleanup behind.",
    "line": 914
   },
   {

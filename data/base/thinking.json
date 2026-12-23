@@ -17,7 +17,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Bit's tasks were laid out in squares: you could see the goal and count the steps. Real tasks arrive as a vague sentence. Between that sentence and a program stands a plan, and making a plan is a skill separate from any language. In this chapter you will learn how to break a task apart, how to write the plan down before the code, how to check code by hand, and how to choose among the handful of algorithms and data structures that account for most real code.",
+   "text": "Bit's tasks were laid out in squares: you could see the goal and count the steps. Real tasks arrive as a vague sentence. Between that sentence and a program stands a plan, and making a plan is a skill separate from any language. In this chapter you will see what every program has in common, how to break a task apart, how to write the plan down before the code, how to check code by hand, and how to choose among the handful of algorithms and data structures that account for most real code.",
    "line": 14
   },
   {
@@ -378,8 +378,15 @@
    "line": 239
   },
   {
+   "t": "h",
+   "level": 3,
+   "text": "Halving finds bugs too",
+   "id": "halving-finds-bugs-too",
+   "line": 239
+  },
+  {
    "t": "p",
-   "text": "Halving also finds bugs: to **isolate** one, look at the data in the middle of a pipeline (cut it at a `|`, or put `tee debug.txt` between two stages) or comment out half of a script, and go on with the half that holds the fault. The whole method is [the debugging loop](#code-debug/loop) you used with Bit.",
+   "text": "Halving also finds bugs. To **isolate** one, look at the data in the middle of a pipeline (cut it at a `|`, or put `tee debug.txt` between two stages) or comment out half of a script, and go on with the half that holds the fault. The whole method is [the debugging loop](#code-debug/loop) you used with Bit.",
    "line": 239
   },
   {
@@ -716,7 +723,7 @@
    "why": [
     {
      "t": "p",
-     "text": "Without `sort` the same status code appears in many separate runs, and `uniq -c` counts each run separately. You found it by the isolate step: run the first two stages alone and look.",
+     "text": "Without `sort` the same status code appears in many separate runs, and `uniq -c` counts each run separately. You found it by isolating: run the first two stages alone and look.",
      "line": 1
     }
    ],

@@ -493,7 +493,7 @@
   },
   {
    "t": "p",
-   "text": "A good habit: because `.venv` can be rebuilt in seconds from `requirements.txt`, you can delete it any time something feels broken (`rm -rf .venv`, create it again, reinstall). Add `.venv/` to `.gitignore` so it never enters version control, and commit `requirements.txt` instead (the git workflow is in [Version control with git](#github/git)).",
+   "text": "A good habit: because `.venv` can be rebuilt in seconds from `requirements.txt`, you can delete it any time something feels broken (`rm -rf .venv`, create it again, reinstall). Add `.venv/` to `.gitignore` so it never enters version control, and commit `requirements.txt` instead (the git workflow is in the first half of [Git and GitHub](#github)).",
    "line": 237
   },
   {

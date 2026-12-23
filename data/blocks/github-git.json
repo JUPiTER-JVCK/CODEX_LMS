@@ -44,7 +44,7 @@
  },
  {
   "t": "p",
-  "text": "A **commit** is a snapshot of the staged files with a message, an author and a pointer to the previous commit.",
+  "text": "A **commit** is a snapshot of the staged files with a message, an author and a pointer to the previous commit. Commits follow each other on a **branch**, and the first branch is called `main`. `HEAD` is the label for where you are now, normally the newest commit of your branch. Branches get [their own section](#github/branches).",
   "line": 1
  },
  {
@@ -564,6 +564,18 @@
  },
  {
   "t": "h",
+  "level": 3,
+  "text": "What a commit stores",
+  "id": "objects",
+  "line": 800
+ },
+ {
+  "t": "p",
+  "text": "Git keeps the contents of each file, each folder and each commit as an **object**. The ID of an object is a hash of what is in it, so a changed file gets a new ID, and so do its folder and the commit.",
+  "line": 800
+ },
+ {
+  "t": "h",
   "level": 2,
   "text": "Branches: work in parallel, then merge",
   "id": "branches",
@@ -571,7 +583,7 @@
  },
  {
   "t": "p",
-  "text": "A **branch** is only a movable label pointing at a commit, so creating one is instant. `HEAD` is the label for \"where you are now\".",
+  "text": "A **branch** is only a movable label pointing at a commit, so creating one is instant.",
   "line": 1
  },
  {
@@ -845,7 +857,7 @@
  },
  {
   "t": "p",
-  "text": "When two branches change the same line, git cannot decide, so it writes both versions into the file between markers and stops. Everything above `=======` is your branch (`HEAD`), everything below is the incoming branch.",
+  "text": "When two branches change the same line, git cannot decide, so it writes both versions into the file between markers and stops. Everything above `=======` is your branch (`HEAD`), everything below is the incoming branch. This holds for `git merge`. During a rebase the sides are swapped: `HEAD` is the branch you rebase onto, and your own commit is below.",
   "line": 819
  },
  {
@@ -1109,6 +1121,11 @@
   ],
   "gotchas": [],
   "notes": [],
+  "line": 738
+ },
+ {
+  "t": "p",
+  "text": "You can now do [the exercise with a deliberate conflict](#github/thinking-ex-a-git-workflow-with-a-deliberate-conflict) and the project [hello-repo](#github/thinking-pr-hello-repo-a-first-repository). They need nothing from the second half of this chapter.",
   "line": 738
  }
 ]

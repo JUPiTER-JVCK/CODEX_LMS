@@ -31,9 +31,9 @@ blocks = [
     P('The first half of this chapter needs only your Mac: you record commits, work on branches, resolve a merge conflict and exchange commits with a remote. The second half takes the same history to GitHub, with pull requests, reviews and automatic checks.'),
     *BLOCKS('github-git'),
     H2('Where does a change live?', 'places-and-pointers'),
-    P("You changed a file locally and committed it. Another person is changing the same project. GitHub gives both of you a place to propose a branch, inspect the difference, discuss a particular line and run the same checks before the change joins the shared branch."),
+    P("So far the remote could be a folder on your own disk. From here on it is a repository on GitHub, and other people read it."),
     P('Open a catalogue in your editor and fix a misspelt heading. Then ask a teammate to look at the repository on GitHub. They still see the old heading. Save the file, stage it and make a commit. They refresh the page. Still the old heading. Which of those actions contacted GitHub?'),
-    P('Start by drawing two boxes, one for your computer and one for the shared repository. Inside your box draw the three places from [Version control with git](#github/git): the working tree, the staging area, which many messages call the index, and the local repository. A perfectly usable project history can exist inside that first box while the computer is offline.'),
+    P('Start by drawing two boxes, one for your computer and one for the shared repository. Inside your box draw the three places from [Version control with git](#github/git): the working tree, the staging area (also called the index) and the local repository. A perfectly usable project history can exist inside that first box while the computer is offline.'),
     TABLE(['Action', 'Where the corrected title now exists'], [
         ['Save in editor', 'Working tree'],
         ['Stage the file', 'Working tree and index'],
@@ -62,11 +62,7 @@ blocks = [
     ]),
     SH('git fetch upstream\ngit switch -c fix/catalogue upstream/main'),
     H3('Locate the change before publishing it'),
-    P('You have corrected the title of a catalogue. A teammate reviewing GitHub still sees “Log” instead of “Journal”. There are several places the change could be waiting. Find the last place it reached before repeating a command.'),
-    ASCII('''
-    working tree  →  staging area  →  local branch  →  branch on GitHub
-                 add              commit            push
-    '''),
+    P('You have changed the title of the catalogue from “Log” to “Journal”, and GitHub still shows “Log”. Find the last place your change reached before repeating a command.'),
     SH('''
     git status --short --branch
     git diff
@@ -74,7 +70,7 @@ blocks = [
     git log -3 --oneline --decorate
     git branch -vv
     '''),
-    P('`--cached` and `--staged` are two names for the same option. The table shows what each clue means.'),
+    P('For `git diff`, `--cached` and `--staged` are two names for the same option. The table shows what each clue means.'),
     TABLE(['Clue', 'Where the title lives', 'What to inspect'], [
         ['` M catalogue.md`', 'Only the working copy has this edit', 'Read the unstaged diff'],
         ['`M  catalogue.md`', 'The staged snapshot differs from HEAD', 'Read the cached diff'],
@@ -268,7 +264,7 @@ blocks = [
           Q('What happens to the individual commits when squashing?', [('They are replayed individually', False), ('Their combined changes become one commit', True)], 'The destination history receives the combined patch.')),
     *BLOCKS('github-hello-repo'),
     PROJECT('github-project', 'Open and review a checked change', 'core', 45, ['Git', 'GitHub Actions', 'review'],
-            H3('Make the initial change'), P('Create a topic branch in your own repository. Add a small test and this workflow. Open a draft pull request and read the diff against main.'),
+            H3('Make the initial change'), P('Create a topic branch in your own repository. Add a small test and the workflow from [Run the same checks on each revision](#github/actions). Open a draft pull request and read the diff against main.'),
             H3('Read both outcomes'), P('Run an intentionally failing assertion on the branch, inspect its job log, then fix it. Record the two run IDs and the exact change that made the check pass.'),
             H3('Practise review'), P('Ask a collaborator for a review or do a written self-review. Record which rules the repository enforces and which merge method fits the change.')),
     H2('See it for real: GitHub CLI and delivery', 'real'),

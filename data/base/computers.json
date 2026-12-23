@@ -1641,7 +1641,7 @@
      "children": []
     },
     {
-     "text": "**Interpreted** languages (zsh, Python) are executed by another program, an **interpreter**, which reads the source and does what it says. Python first compiles source into a compact **bytecode** (cached in `__pycache__`) that a virtual machine runs.",
+     "text": "**Interpreted** languages (zsh, Python) are executed by another program, an **interpreter**, which reads the source and does what it says. You can change such a program and run it again at once, which is why this book uses zsh and Python. The price is speed, which rarely matters for the tasks here. Python first compiles source into a compact **bytecode** (cached in `__pycache__`) that a virtual machine runs.",
      "children": []
     },
     {
