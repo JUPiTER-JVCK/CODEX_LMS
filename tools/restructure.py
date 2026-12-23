@@ -556,9 +556,10 @@ def redirected(book, base, redirects):
         if old in live:
             continue
         ident, _, place = old.partition('/')
-        home = homes[place][0] if len(homes[place]) == 1 else ''
+        home = homes[place][0] if len(homes[place]) == 1 and place not in ('practice', 'glossary-and-next-steps') else ''   # every chapter has these, so the name says nothing about the content
+        taken = {n for o, n in redirects.items() if o != old and o.partition('/')[2] == place}   # that place already is the home of another old place
         if old in redirects:
-            if home and redirects[old] != home:
+            if home and redirects[old] != home and home not in taken:
                 yield f'redirect {old}: leads to {redirects[old]}, but what stood there stands in {home}'
         elif not (place and ident not in chapters and f"{redirects.get(ident, '').split('/')[0]}/{place}" in live):
             yield f'redirect {old}: this place of the old book is gone and has no redirect' + (f'; it stands in {home} now' if home else '')
