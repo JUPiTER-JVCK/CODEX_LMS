@@ -287,7 +287,7 @@ with tempfile.TemporaryDirectory() as tmp, concurrent.futures.ThreadPoolExecutor
             toc = json.loads(r.read('dist/toc.json'))
             for c in toc['chapters']:
                 if c['id'] == 'pr-backup':
-                    c['also'] = {'part': 'zsh', 'group': 'Projects'}
+                    c['also'] = {'part': 'zsh', 'group': 'Something to build'}      # not the group of the real book
             r.write('dist/toc.json', json.dumps(toc, ensure_ascii=False))
             page = 'docs/wiki/Curriculum-and-Book-Map.md'
             for name in (page, 'docs/wiki/Field-Projects-and-iTERMiNAL.md'):
@@ -316,7 +316,7 @@ with tempfile.TemporaryDirectory() as tmp, concurrent.futures.ThreadPoolExecutor
         first, page, again, audit = borrowed(listings)
         with open(os.path.join(ROOT, 'data/parts.json'), encoding='utf-8') as f:
             shell = page[page.index(f"## {dict(json.load(f))['zsh']}\n") + 3:].split('\n## ')[0]
-        expect(first == 1 and again == 0 and re.search(r'Also listed here.*Projects.*`#pr-backup`', shell, re.S), 'the curriculum page lists a chapter in its second part too')
+        expect(first == 1 and again == 0 and re.search(r'Also listed here.*Something to build.*`#pr-backup`', shell, re.S), 'the curriculum page lists a chapter in its second part too')
         expect(audit[0] == 0, f'and audit_phase9.py still counts every chapter once {audit[1][-200:] if audit[0] else ""}')
         code, said, same = borrowed(field)
         expect(code == 0 and same, f'the Field Projects page gets its table from the part `field` {said if code else ""}')
