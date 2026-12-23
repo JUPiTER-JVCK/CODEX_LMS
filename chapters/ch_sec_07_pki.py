@@ -379,32 +379,6 @@ blocks = [
     ]),
     P('''**Key escrow** is the deliberate storing of a copy of a key with a trusted party so data can be recovered if the owner loses it: your FileVault recovery key escrowed to your organisation's MDM, or an enterprise holding copies of S/MIME decryption keys. The trade-off is plain: escrow protects against loss and against a departed employee, and creates a second place where the key can be stolen or compelled. Good escrow
     splits the key so that **no single person** can use it. The classic way is **Shamir's secret sharing**: split a secret into *n* shares so that any *k* of them recover it, and any *k − 1* reveal nothing at all. It hides the secret as the constant term of a random polynomial of degree *k − 1*, and the shares are points on that polynomial:'''),
-    RUN('''
-    import random
-
-    P = 2**127 - 1                                                   # all arithmetic is modulo a prime
-
-    def split(secret, k, n, rng):
-        coeffs = [secret] + [rng.randrange(P) for _ in range(k - 1)]      # a random polynomial whose value at 0 is the secret
-        return [(x, sum(c * pow(x, i, P) for i, c in enumerate(coeffs)) % P) for x in range(1, n + 1)]
-
-    def combine(shares):                                              # Lagrange interpolation at x = 0
-        total = 0
-        for i, (xi, yi) in enumerate(shares):
-            num = den = 1
-            for j, (xj, _) in enumerate(shares):
-                if i != j:
-                    num = num * -xj % P
-                    den = den * (xi - xj) % P
-            total += yi * num * pow(den, -1, P)
-        return total % P
-
-    secret = int.from_bytes(b"root-ca-key-pass", 'big')              # the CA key's passphrase
-    shares = split(secret, k=3, n=5, rng=random.Random(7))           # five custodians, any three can recover
-    print("any 3 shares (1, 2, 3)  :", combine(shares[:3]).to_bytes(16, "big"))
-    print("any 3 shares (1, 3, 5)  :", combine([shares[0], shares[2], shares[4]]).to_bytes(16, "big"))
-    print("only 2 shares recover it:", combine(shares[:2]) == secret, " <- two points fit infinitely many polynomials")
-    '''),
     P('''This is how a CA ceremony protects a root key: the HSM's activation secret is split among several officers, and no one of them can sign anything alone. The same *dual control and split knowledge* idea protects cryptocurrency keys (multisignature wallets) and the recovery of cloud KMS root keys.'''),
     CMD('security', 'sec-crypto', 'mac', 'Read and change the macOS keychain: certificates, trust settings and stored secrets.',
         'security find-certificate -a [-c NAME] [-p] [KEYCHAIN]\nsecurity verify-cert -c FILE [-p ssl] [-s HOST]\nsecurity add-trusted-cert -d -r trustRoot -k KEYCHAIN FILE\nsecurity add-generic-password -a ACCOUNT -s SERVICE -w\nsecurity find-generic-password -a ACCOUNT -s SERVICE -w',

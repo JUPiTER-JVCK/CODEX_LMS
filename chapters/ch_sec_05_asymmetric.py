@@ -357,16 +357,6 @@ blocks = [
     H2('Quantum computers and post-quantum cryptography', 'pqc'),
     P('''Everything in this chapter rests on two problems, factoring and discrete logarithms (in numbers or on a curve). In 1994 Peter Shor showed that a large, fault-tolerant **quantum computer** would solve both in polynomial time, which would break RSA, Diffie-Hellman and elliptic-curve cryptography **at any key size**. No machine today can do it, but the data you encrypt now can be recorded now
     and decrypted later ("harvest now, decrypt later"), so the transition has already started. The symmetric side is much safer: Grover's algorithm only halves the strength of a key, so AES-256 and SHA-384 or SHA-512 stay comfortable.'''),
-    P('''In August 2024 NIST published the first **post-quantum** standards, built on problems believed hard even for quantum computers:'''),
-    TABLE(['Standard', 'Algorithm', 'Replaces', 'Based on', 'Public key', 'Ciphertext or signature'], [
-        ['FIPS 203', '**ML-KEM** (Kyber)', 'ECDH, RSA key transport', 'module lattices', '1,184 bytes (ML-KEM-768)', '1,088 bytes'],
-        ['FIPS 204', '**ML-DSA** (Dilithium)', 'ECDSA, RSA signatures', 'module lattices', '1,952 bytes (ML-DSA-65)', '3,309 bytes'],
-        ['FIPS 205', '**SLH-DSA** (SPHINCS+)', 'a conservative backup for signatures', 'hash functions only', '32 bytes', '7,856 bytes (smallest variant) and up'],
-        ['for comparison', 'X25519 / Ed25519', '', 'elliptic curves', '32 bytes', '32 bytes / 64 bytes'],
-    ], 'Post-quantum standards and their sizes'),
-    P('''Look at the last two columns. Post-quantum keys and signatures are tens of times larger than elliptic-curve ones, which is a direct cost in TLS handshakes, certificates and DNSSEC. For key exchange, the internet is moving to **hybrid** key exchange: X25519 combined with ML-KEM, so a session is safe unless *both* are broken. Chrome, Edge and Firefox already offer `X25519MLKEM768` in TLS, and Apple's TLS stack, which Safari uses, has offered it since macOS 26 and iOS 26. NIST's transition
-    plan ([IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), final since October 2026) deprecates RSA and elliptic-curve public-key algorithms after 2030 and disallows them after 2035, so any system you build with a long life should be **crypto-agile**: able to swap algorithms without a redesign. A backup key-encapsulation method (HQC) was also selected in 2025.'''),
-
     H2('Generating and inspecting keys on your Mac', 'tools'),
     P('''`openssl genpkey` makes keys of any type and `openssl pkey` prints them. Compare the sizes the chapter has been talking about. (The transcript uses OpenSSL 3 from Homebrew; macOS's own `openssl` is LibreSSL and has slightly different output.)'''),
     TERM('''

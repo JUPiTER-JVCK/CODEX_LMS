@@ -57,6 +57,15 @@ blocks = [
     P('The last line shows the price. **ML-KEM**, the standard from 2024, packs this much better by calculating with polynomials, and still needs 1,184 bytes for a public key where a curve needs 32.'),
     LAB('mlkem', 'The real algorithm. Generate keys, agree on a secret, then change one bit of the parcel and see that the receiver gets a different secret and no error message.'),
     P('In practice it is used **together** with a classical curve, as `X25519MLKEM768`. An attacker has to break both. The new methods are young, and one of the finalists was broken in 2022 with an ordinary laptop over a weekend.'),
+    P('''In August 2024 NIST published the first **post-quantum** standards, built on problems believed hard even for quantum computers:'''),
+    TABLE(['Standard', 'Algorithm', 'Replaces', 'Based on', 'Public key', 'Ciphertext or signature'], [
+        ['FIPS 203', '**ML-KEM** (Kyber)', 'ECDH, RSA key transport', 'module lattices', '1,184 bytes (ML-KEM-768)', '1,088 bytes'],
+        ['FIPS 204', '**ML-DSA** (Dilithium)', 'ECDSA, RSA signatures', 'module lattices', '1,952 bytes (ML-DSA-65)', '3,309 bytes'],
+        ['FIPS 205', '**SLH-DSA** (SPHINCS+)', 'a conservative backup for signatures', 'hash functions only', '32 bytes', '7,856 bytes (smallest variant) and up'],
+        ['for comparison', 'X25519 / Ed25519', '', 'elliptic curves', '32 bytes', '32 bytes / 64 bytes'],
+    ], 'Post-quantum standards and their sizes'),
+    P('''Look at the last two columns. Post-quantum keys and signatures are tens of times larger than elliptic-curve ones, which is a direct cost in TLS handshakes, certificates and DNSSEC. For key exchange, the internet is moving to **hybrid** key exchange: X25519 combined with ML-KEM, so a session is safe unless *both* are broken. Chrome, Edge and Firefox already offer `X25519MLKEM768` in TLS, and Apple's TLS stack, which Safari uses, has offered it since macOS 26 and iOS 26. NIST's transition
+    plan ([IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), final since October 2026) deprecates RSA and elliptic-curve public-key algorithms after 2030 and disallows them after 2035, so any system you build with a long life should be **crypto-agile**: able to swap algorithms without a redesign. A backup key-encapsulation method (HQC) was also selected in 2025.'''),
     H2('A key from physics', 'bb84'),
     P('There is another way, without mathematical assumptions. Send single particles of light. Whoever measures them on the way changes them, and the change can be noticed.'),
     LAB('bb84', 'Exchange a key without a listener and count the errors. Then let Eve measure. She cannot hide.'),
@@ -64,6 +73,32 @@ blocks = [
     H2('Three of five', 'sharing'),
     P('Who keeps the master key? One person can be ill, bribed or run over. Five copies are five places to steal it from. **Secret sharing** splits a key into five parts so that any three restore it, and two reveal nothing at all. Not “very little”: nothing.'),
     LAB('shamir', 'Collect two shares and look at the curves that would still fit: one for every possible secret. The third share picks one.'),
+    RUN('''
+    import random
+
+    P = 2**127 - 1                                                   # all arithmetic is modulo a prime
+
+    def split(secret, k, n, rng):
+        coeffs = [secret] + [rng.randrange(P) for _ in range(k - 1)]      # a random polynomial whose value at 0 is the secret
+        return [(x, sum(c * pow(x, i, P) for i, c in enumerate(coeffs)) % P) for x in range(1, n + 1)]
+
+    def combine(shares):                                              # Lagrange interpolation at x = 0
+        total = 0
+        for i, (xi, yi) in enumerate(shares):
+            num = den = 1
+            for j, (xj, _) in enumerate(shares):
+                if i != j:
+                    num = num * -xj % P
+                    den = den * (xi - xj) % P
+            total += yi * num * pow(den, -1, P)
+        return total % P
+
+    secret = int.from_bytes(b"root-ca-key-pass", 'big')              # the CA key's passphrase
+    shares = split(secret, k=3, n=5, rng=random.Random(7))           # five custodians, any three can recover
+    print("any 3 shares (1, 2, 3)  :", combine(shares[:3]).to_bytes(16, "big"))
+    print("any 3 shares (1, 3, 5)  :", combine([shares[0], shares[2], shares[4]]).to_bytes(16, "big"))
+    print("only 2 shares recover it:", combine(shares[:2]) == secret, " <- two points fit infinitely many polynomials")
+    '''),
     EX('crymod-ex-shamir', 'Bring the shares together', 'py',
        'The secret is the value at x = 0 of a polynomial over the numbers modulo a prime p. A share is a point `(x, y)` on it. Write `combine(shares, p)` with Lagrange interpolation: for each share, multiply y by the product of `(0 - xj) / (xi - xj)` over all other shares, and add everything modulo p. To divide, multiply by `pow(d, -1, p)`.',
        '''
