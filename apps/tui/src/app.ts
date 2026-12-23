@@ -1,6 +1,6 @@
 // The interactive app: state, input handling and drawing. No terminal in here, so tests can drive it headlessly.
 
-import { buildIndex, itemIds, search, type Book, type Chapter, type Entry } from "./book.ts";
+import { buildIndex, itemIds, redirected, search, type Book, type Chapter, type Entry } from "./book.ts";
 import { layoutChapter, newUi, type Doc, type UiState } from "./blocks.ts";
 import type { InputEvent, KeyEvent, MouseEvent } from "./input.ts";
 import { LABS, type LabCtx } from "./labs.ts";
@@ -82,7 +82,7 @@ export class App {
     this.themePref = pref === "dark" || pref === "light" ? pref : "";
     this.sysDark = o.sysDark ?? true;
     this.sbOpen = o.cols >= DOCK_MIN;
-    const last = store.last.split("#")[0];
+    const last = redirected(book, store.last).split("#")[0];
     const start = book.byId.has(last) || SPECIAL_IDS.includes(last) ? last : book.chapters[0].id;
     this.splashAt = o.splash === false ? null : this.now();
     this.go(start, undefined, true);
@@ -138,8 +138,7 @@ export class App {
   private chapterFor(id: string): Chapter { return this.book.byId.get(id) ?? buildSpecial(this.book, this.store, id) ?? this.book.chapters[0]; }
 
   go(route: string, anchor?: string, initial = false) {
-    const [id, a] = route.split("#");
-    const target = anchor ?? a;
+    const [id, target] = redirected(this.book, anchor ? route.split("#")[0] + "#" + anchor : route).split("#");
     const known = this.book.byId.has(id) || SPECIAL_IDS.includes(id);
     if (!known) { this.toast(`No page "${id}"`); return; }
     if (id !== this.chapterId) {

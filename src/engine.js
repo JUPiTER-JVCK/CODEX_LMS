@@ -449,6 +449,12 @@
     var side = $('#side'), s = side.getBoundingClientRect(), r = el.getBoundingClientRect();
     if (r.height && (r.top < s.top || r.bottom > s.bottom)) side.scrollTop += r.top - s.top - s.height / 3;
   }
+  /* An old address leads to the place its content has now (data/redirects.json): the whole address first, then its chapter, keeping the section. */
+  function redirect(route) {
+    var to = B.redirects || {}, id = route.split('/')[0], has = Object.prototype.hasOwnProperty;
+    if (has.call(to, route)) return to[route];
+    return has.call(to, id) ? to[id].split('/')[0] + route.slice(id.length) : route;
+  }
   function findChapterFor(id) { return BYID[id] || EXTRA.filter(function (e) { return e.id === id; })[0]; }
   function setDrawer(open) {
     var wasOpen = document.body.classList.contains('nav'), menu = $('#menu');
@@ -485,7 +491,9 @@
   var leavers = [];
   window.__onLeave = function (cleanup) { leavers.push(cleanup); };
   function route() {
-    var hs = decodeURIComponent(location.hash.replace(/^#\/?/, '')), parts = hs.split('/'), id = parts[0] || 'contents', sec = parts.slice(1).join('/');
+    var asked = decodeURIComponent(location.hash.replace(/^#\/?/, '')), hs = redirect(asked);
+    if (hs !== asked) history.replaceState(history.state, '', '#' + hs);
+    var parts = hs.split('/'), id = parts[0] || 'contents', sec = parts.slice(1).join('/');
     var c = findChapterFor(id); if (!c) { id = CH[0] ? CH[0].id : 'atlas'; c = findChapterFor(id); }
     if (!c) return;
     if (cur !== c.id) { showPage(c); cur = c.id; if (!c.special) S.last = c.id; if (!c.front) { openHome(c); save(); } showParts(); followNav(c); }
@@ -519,7 +527,7 @@
   /* ---------- special pages ---------- */
   function allCmds() { var l = []; CH.forEach(function (c) { c.blocks.forEach(function (b) { if (b.t === 'cmd') l.push({ b: b, ch: c }); }); }); return l; }
   function contentsPage() {
-    var last = S.last && BYID[S.last], first = BYID.welcome || CH[0];
+    var last = S.last && BYID[redirect(S.last).split('/')[0]], first = BYID.welcome || CH[0];
     var tot = 0, mins = 0; CH.forEach(function (c) { tot++; mins += c.time || 0; });
     var o = '<header class="chead dom-start toc-head"><div class="eyebrow">CODEX_LMS</div><h1 class="ct">Contents</h1><p class="csub">' + tot + ' chapters in ' + PARTS.length + ' parts, from your first command to your own security projects.</p>' +
       '<div class="toc-go">' + (last && last !== first ? '<a class="btn" href="#' + last.id + '">Continue: ' + esc(last.title) + '</a><a class="btn sec" href="#' + first.id + '">Start from the beginning</a>' : '<a class="btn" href="#' + first.id + '">Start with ' + esc(first.title) + '</a>') + '<a class="btn sec" href="#atlas">Command Atlas</a><a class="btn sec" href="#practice">Practice Hub</a></div>' +
@@ -792,7 +800,7 @@
     $('#skip').addEventListener('click', function () { var h = $('#page h1') || $('#page'); if (h !== $('#page')) h.setAttribute('tabindex', '-1'); h.focus(); });
     window.addEventListener('hashchange', route); route();
   }
-  window.__core = { $: $, $$: $$, h: h, esc: esc, inl: inl, hlSh: hlSh, hlIos: hlIos, hlPy: hlPy, autoSize: autoSize, hlJs: hlJs, hlMarkup: hlMarkup, hlCss: hlCss, subst: subst, val: val, setVal: setVal, varDef: varDef, VARS: VARS, GROUPS: GROUPS, copyText: copyText, toast: toast, S: S, save: save, chip: chip, refreshChips: refreshChips, allCmds: allCmds, cardHTML: cardHTML, cmdId: cmdId, CH: CH, BYID: BYID, hydrate: hydrate, renderBlocks: renderBlocks, updateProgress: updateProgress, copyBtn: copyBtn, phHTML: phHTML, slug: slug, CATN: CATN, cardDomain: cardDomain, osLabel: osLabel };
+  window.__core = { redirect: redirect, $: $, $$: $$, h: h, esc: esc, inl: inl, hlSh: hlSh, hlIos: hlIos, hlPy: hlPy, autoSize: autoSize, hlJs: hlJs, hlMarkup: hlMarkup, hlCss: hlCss, subst: subst, val: val, setVal: setVal, varDef: varDef, VARS: VARS, GROUPS: GROUPS, copyText: copyText, toast: toast, S: S, save: save, chip: chip, refreshChips: refreshChips, allCmds: allCmds, cardHTML: cardHTML, cmdId: cmdId, CH: CH, BYID: BYID, hydrate: hydrate, renderBlocks: renderBlocks, updateProgress: updateProgress, copyBtn: copyBtn, phHTML: phHTML, slug: slug, CATN: CATN, cardDomain: cardDomain, osLabel: osLabel };
   window.__boot = boot;
 })();
 

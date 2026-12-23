@@ -297,9 +297,33 @@ def finder(browser):
     expect(odd == plain, 'an unknown part shows all parts')
 
 
+# ---------------------------------------------------------------- old addresses
+def moved(browser):
+    old = "window.__BOOK.redirects = { old: 'ssh', 'old/part': 'dns/practice', 'dns/moved': 'ssh/practice' }"
+    p = fresh(browser, 'welcome')
+    p.evaluate(old)
+    for route, to in (('old', 'ssh'), ('old/practice', 'ssh/practice'), ('old/part', 'dns/practice'), ('dns/moved', 'ssh/practice'), ('dns/practice', 'dns/practice')):
+        go(p, 'welcome')
+        steps = p.evaluate('history.length')
+        go(p, route)
+        try:
+            p.wait_for_function("t => { const e = document.getElementById(t); return !t.includes('/') || Boolean(e) && e.getBoundingClientRect().top < innerHeight; }", arg=to)
+            there = True
+        except Exception:
+            there = False
+        expect(p.evaluate('location.hash') == '#' + to and there and p.locator('.navl.on').first.get_attribute('data-nav') == to.split('/')[0], '#%s opens #%s: %s' % (route, to, p.evaluate('location.hash')))
+        expect(p.evaluate('history.length') <= steps + 1, 'and Back leads to the page before, not to the old address')
+    q = fresh(browser, 'contents', {'last': 'old'})
+    q.evaluate(old)
+    go(q, 'dns/none')
+    q.evaluate("() => window.__applyState({ last: 'old' })")
+    go(q, 'contents')
+    expect('#ssh' in q.evaluate("[...document.querySelectorAll('.toc-go a')].map(a => a.getAttribute('href'))"), 'Continue leads to the new chapter if the last one is gone')
+
+
 with sync_playwright() as pw:
     chromium = pw.chromium.launch()
-    for test in (parts, states, native, keyboard, phone, themes, listings, two_entries, filtering, finder):
+    for test in (parts, states, native, keyboard, phone, themes, listings, two_entries, filtering, finder, moved):
         print('--- ' + test.__name__)
         try:
             test(chromium)

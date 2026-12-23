@@ -101,7 +101,7 @@ def toc(book, parts):
                       for b in c['blocks'] if b['t'] == 'cmd'],
             'items': item_ids(c),
         })
-    return {'version': 1, 'parts': [{'id': p, 'title': t} for p, t in parts], 'chapters': out, 'special': SPECIAL}
+    return {'version': 1, 'parts': [{'id': p, 'title': t} for p, t in parts], 'chapters': out, 'special': SPECIAL, 'redirects': json.loads(rd('data/redirects.json'))}
 
 
 def slug(s):
@@ -204,6 +204,19 @@ def place(chapters, parts):
     return chapters
 
 
+def checked_redirects(redirects, book):
+    """data/redirects.json: {old place: new place}, each "chapter" or "chapter/section". The readers look up the whole old address first,
+    then its chapter alone, and then keep the section."""
+    from restructure import routes      # here, because restructure.py imports this file
+    live = routes(book)
+    for old, new in redirects.items():
+        if old in live:
+            raise SystemExit(f'redirects.json: {old} is still live')
+        if new not in live:
+            raise SystemExit(f'redirects.json: {old} leads to {new}, which does not exist')
+    return redirects
+
+
 def packs():
     """Inert elements the page reads on demand: the browser neither runs nor decodes them until something asks."""
     def element(ident, path):
@@ -248,6 +261,7 @@ def build():
     book = assemble()
     parts = json.loads(rd('data/parts.json'))
     new = [None] * book.pop('new')
+    book['redirects'] = checked_redirects(json.loads(rd('data/redirects.json')), book)
     css = font_css() + rd('src/style.css')
     for p in sorted(glob.glob(os.path.join(ROOT, 'src/*.add.css'))):
         with open(p, encoding='utf-8') as f:

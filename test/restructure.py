@@ -595,5 +595,20 @@ for plan, word in (({'nowhere': {'P': ['two']}}, 'unknown part'), ({'net': {'P':
                    ({'net': {'P': ['two']}, 'web': {'P': ['two']}}, 'listed twice')):
     expect(word in str(also(plan)), 'the build stops at an entry under "also" with: ' + word)
 
+
+# ---- data/redirects.json: the build stops at an old place that is still there and at a new one that does not exist
+def redirects(plan):
+    book = {'chapters': [{'id': i, 'title': i, 'blocks': [{'t': 'h', 'level': 2, 'id': 'real', 'text': 'Real'}]} for i in ('one', 'two')]}
+    try:
+        return build.checked_redirects(plan, book)
+    except SystemExit as e:
+        return str(e)
+
+
+good = {'gone': 'one', 'gone/real': 'two/real', 'one/moved': 'two'}
+expect(redirects(good) == good, 'redirects to live places pass')
+for plan, word in (({'one': 'two'}, 'still live'), ({'one/real': 'two'}, 'still live'), ({'gone': 'three'}, 'does not exist'), ({'gone': 'one/nowhere'}, 'does not exist')):
+    expect(word in str(redirects(plan)), f'the build stops at the redirect {plan}: {word}')
+
 print('problems:', len(problems))
 sys.exit(1 if problems else 0)

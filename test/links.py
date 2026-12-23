@@ -124,6 +124,24 @@ def main():
         page.wait_for_timeout(400)
         away = page.evaluate("() => Math.round(document.getElementById('stats/bayes').getBoundingClientRect().top)")
         expect(away > 300, 'and lets go as soon as the reader scrolls [%d]' % away)
+        # the reader itself takes every old address to a place that exists
+        page.goto(BASE + 'welcome')
+        redirects = page.evaluate('() => window.__BOOK.redirects')
+        with open(os.path.join(ROOT, 'docs/restructure/baseline.json'), encoding='utf-8') as f:
+            old = list(json.load(f)['routes'])
+        now = dict(zip(old, page.evaluate('old => old.map(window.__core.redirect)', old)))
+        dead = [(a, b) for a, b in now.items() if b.partition('/')[0] not in anchors or '/' in b and b.partition('/')[2] not in anchors[b.partition('/')[0]]]
+        expect(not dead and len(old) > 5000, 'all %d places of the old book lead somewhere %s' % (len(old), dead[:8]))
+        lost = []
+        for a in redirects:
+            page.evaluate("a => { location.hash = 'contents'; }", a)
+            page.wait_for_function("() => document.querySelector('#toclist')")
+            page.evaluate("a => { location.hash = a; }", a)
+            page.wait_for_timeout(60)
+            r = page.evaluate("() => { const t = decodeURIComponent(location.hash.slice(1)); return [t, !t.includes('/') || Boolean(document.getElementById(t) || document.getElementById(t.split('/')[1]))]; }")
+            if r != [now.get(a, page.evaluate('a => window.__core.redirect(a)', a)), True]:
+                lost.append((a, r))
+        expect(not lost, '%d redirects open their new place %s' % (len(redirects), lost[:8]))
         browser.close()
     print('problems:', len(problems))
     sys.exit(1 if problems else 0)
