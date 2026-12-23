@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """The opening pictures of the chapters (widget art; scenes in src/ws-9-art-*.js, captions in data/placements.json).
-Needs the built page on http://localhost:8765. Every caption has a scene and the other way round; in both themes a scene draws without
+Needs dist/ served, see test/served.py. Every caption has a scene and the other way round; in both themes a scene draws without
 broken numbers, its text stays inside the frame, off other text and readable against what is painted behind it (4.5 to 1); each picture
 stands before the first heading of its chapter in the colour of its part; nothing moves for readers who asked for less motion, or while
 the picture is out of sight. --shots DIR stores the pictures, twelve to a sheet."""
 import json, os, sys
 from playwright.sync_api import sync_playwright
+from served import BASE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAPS = json.load(open(os.path.join(ROOT, 'data/placements.json'), encoding='utf-8'))['art']
@@ -81,7 +82,7 @@ with sync_playwright() as p:
         pg = ctx.new_page()
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.goto('http://localhost:8765/index.html#ai-transformer')
+        pg.goto(BASE + 'ai-transformer')
         pg.wait_for_selector('.art')
         scenes = pg.evaluate('Object.keys(window.__art.SC)')
         check(sorted(scenes) == sorted(CAPS), 'scenes and captions differ: ' + ', '.join(sorted(set(scenes) ^ set(CAPS))))
@@ -101,20 +102,20 @@ with sync_playwright() as p:
     for ident in CAPS:
         firsts.setdefault(PARTS[ident], ident)
     for ident, colour in [(i, '--c-' + COLOUR.get(p, p)) for p, i in firsts.items()] + [('itp-triage', '--c-found')]:
-        pg.goto('http://localhost:8765/index.html#' + ident)
+        pg.goto(BASE + ident)
         pg.wait_for_function("id => location.hash === '#' + id && document.querySelectorAll('main .art').length === 1", arg=ident)
         where = pg.evaluate("(() => { const a = document.querySelector('main .art'), h = document.querySelector('main h2'); return a.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING ? 'before' : 'after'; })()")
         check(where == 'before', ident + ': the picture is not before the first heading')
         same = pg.evaluate("c => getComputedStyle(document.querySelector('main .art')).getPropertyValue('--a').trim() === getComputedStyle(document.documentElement).getPropertyValue(c).trim()", colour)
         check(same, ident + ': the picture does not have the colour of its part')
-    pg.goto('http://localhost:8765/index.html#ai-rag')
+    pg.goto(BASE + 'ai-rag')
     pg.wait_for_selector('main .art')
     pg.locator('main .art').scroll_into_view_if_needed()
     pg.wait_for_function("document.querySelector('main .art').classList.contains('on')")
     pg.evaluate('window.scrollTo(0, document.body.scrollHeight)')
     pg.wait_for_function("!document.querySelector('main .art').classList.contains('on')")
     pg.set_viewport_size({'width': 390, 'height': 800})
-    pg.goto('http://localhost:8765/index.html#ai-agents')
+    pg.goto(BASE + 'ai-agents')
     pg.wait_for_selector('main .art')
     check(pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'a picture makes the page wider than a phone')
     check(pg.evaluate("Math.min(...[...document.querySelectorAll('main .art text')].map(t => t.getBoundingClientRect().height)) >= 10"), 'the labels are too small on a phone')

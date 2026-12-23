@@ -5,14 +5,14 @@ HMAC and the PNG chunk walk. Then each lab is found in its chapter, driven with 
 checked against values computed here from labs/itp/. Last, every Field Projects chapter is opened in both themes and on
 a 390 px screen, and the console must stay clean.
 
-usage: python3 test/itpviz.py [case ...]          (needs dist/ served on http://localhost:8765)
+usage: python3 test/itpviz.py [case ...]          (needs dist/ served, see test/served.py)
 """
 import base64, binascii, hashlib, hmac, json, os, re, sqlite3, sys, zlib
 from playwright.sync_api import sync_playwright
+from served import BASE, ORIGIN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LABS = os.path.join(ROOT, 'labs', 'itp')
-BASE = 'http://localhost:8765/index.html#'
 CHAPTERS = ('itp-intro', 'itp-magic', 'itp-cert', 'itp-pcap', 'itp-binary', 'itp-decode', 'itp-inventory', 'itp-tunnels', 'itp-api', 'itp-extract', 'itp-triage', 'itp-site', 'itp-phone', 'itp-slow')
 MAN = json.load(open(os.path.join(LABS, 'manifest.json'), encoding='utf-8'))
 problems = []
@@ -374,7 +374,7 @@ def main():
         errs, requests = [], []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'favicon' not in (m.location.get('url') or '') else None)
-        pg.on('request', lambda r: requests.append(r.url) if not r.url.startswith(('http://localhost:8765/', 'data:', 'blob:')) else None)
+        pg.on('request', lambda r: requests.append(r.url) if not r.url.startswith((ORIGIN, 'data:', 'blob:')) else None)
         for fn in CASES:
             if only and fn.__name__ not in only:
                 continue

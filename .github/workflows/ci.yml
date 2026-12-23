@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   pull_request:
+# A newer push to a pull request stops the older run. A build of main always runs to its end.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
   version:
     # The number of this run is the version, with a dot between the digits: run 149 is 1.4.9. Nobody sets it by hand.
@@ -83,31 +87,40 @@ jobs:
           python test/wireless.py
       - name: Cookie rules match a real Chromium
         run: python test/cookie_rules.py
-      - name: Browser tests
+      - name: Two checkouts can test side by side
+        run: python test/port.py
+
+  browser:
+    # the suites that drive the built page in Chromium, in four shares that take about the same time
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        suites:
+          - studioviz ascii netviz
+          - codeviz formatsviz labs
+          - cryptoviz itpviz dataviz aiviz devviz theme offline hacklab
+          - hackviz httpclientviz cookieviz links rfviz artviz sqlviz
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      # without cryptography, formatsviz skips its AES-GCM check
+      - run: python -m pip install playwright==1.63.0 cryptography && python -m playwright install --with-deps chromium
+      - name: Run ${{ matrix.suites }}
         run: |
-          (cd dist && python -m http.server 8765 &)
+          (cd dist && python -m http.server 8765 >/dev/null 2>&1 &)
           sleep 2
-          python test/labs.py
-          python test/hacklab.py
-          python test/netviz.py
-          python test/hackviz.py
-          python test/cookieviz.py
-          python test/httpclientviz.py
-          python test/cryptoviz.py
-          python test/formatsviz.py
-          python test/itpviz.py
-          python test/codeviz.py
-          python test/devviz.py
-          python test/dataviz.py
-          python test/aiviz.py
-          python test/sqlviz.py
-          python test/studioviz.py
-          python test/rfviz.py
-          python test/artviz.py
-          python test/ascii.py
-          python test/links.py
-          python test/theme.py
-          python test/offline.py
+          python tools/chapters.py
+          failed=
+          for suite in ${{ matrix.suites }}; do
+            echo "::group::$suite"
+            python "test/$suite.py" || failed="$failed $suite"
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then echo "::error::failed:$failed"; exit 1; fi
+
   examples:
     # every runnable block and every exercise of the book, in the real page
     runs-on: ubuntu-24.04
@@ -320,7 +333,7 @@ jobs:
     # A build of main that passed everything becomes a prerelease under its number. It stays one until somebody makes it
     # a release: Releases > pencil > untick "Set as a pre-release", tick "Set as the latest release" > Update release.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [version, classic-site, examples, apex, projects, labs, tui, apple-app, bundle, package]
+    needs: [version, classic-site, browser, examples, apex, projects, labs, tui, apple-app, bundle, package]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -352,7 +365,7 @@ jobs:
     # The GitHub wiki is a copy of docs/wiki. A build of main that passed everything publishes it. Edit docs/wiki, not the
     # wiki itself: the next build writes over changes made there (they stay in the wiki's history).
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [version, classic-site, examples, apex, projects, labs, tui, apple-app, bundle, package]
+    needs: [version, classic-site, browser, examples, apex, projects, labs, tui, apple-app, bundle, package]
     runs-on: ubuntu-latest
     permissions:
       contents: write

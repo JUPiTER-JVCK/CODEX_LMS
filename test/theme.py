@@ -1,9 +1,10 @@
 """The theme button cycles System, Light, Dark; the choice survives a reload; System follows the OS live.
 
-usage: python3 test/theme.py        (needs dist/ served on http://localhost:8765)
+usage: python3 test/theme.py        (needs dist/ served, see test/served.py)
 """
 import sys
 from playwright.sync_api import sync_playwright
+from served import BASE
 
 def bg(pg):
     return pg.evaluate("getComputedStyle(document.body).backgroundColor")
@@ -19,7 +20,7 @@ def main():
         pg = ctx.new_page()
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.goto('http://localhost:8765/index.html#welcome'); pg.wait_for_timeout(700)
+        pg.goto(BASE + 'welcome'); pg.wait_for_timeout(700)
         label = lambda: pg.locator('#theme .tl').inner_text()
         attr = lambda: pg.evaluate("document.documentElement.getAttribute('data-theme')")
         dark_bg = bg(pg)

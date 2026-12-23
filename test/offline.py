@@ -4,12 +4,12 @@ Records every request the page makes while it loads and while a chapter, a lab a
 and fails on anything that is not served from the page's own origin (or data:/blob:). Also checks that the
 bundled fonts really are the ones in use, so removing the web-font link did not just fall back silently.
 
-usage: python3 test/offline.py        (needs dist/ served on http://localhost:8765)
+usage: python3 test/offline.py        (needs dist/ served, see test/served.py)
 """
 import sys
 from playwright.sync_api import sync_playwright
+from served import ORIGIN
 
-ORIGIN = 'http://localhost:8765/'
 
 def main():
     bad = []

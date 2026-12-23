@@ -6,12 +6,12 @@ can be worked out independently: how many addresses a scope covers, how long a f
 remain when a finding is fixed, which protections stop which route to a laptop's data. Also checks that each chapter opens with its
 picture, that nothing is wider than a phone screen, both themes, and that nothing logs an error.
 
-usage: python3 test/hackviz.py          (needs dist/ served on http://localhost:8765)
+usage: python3 test/hackviz.py          (needs dist/ served, see test/served.py)
 """
 import sys
 from playwright.sync_api import sync_playwright
+from served import BASE
 
-BASE = 'http://localhost:8765/index.html#'
 problems = []
 
 CHAPTERS = ['hack-rules', 'hack-osint', 'hack-dns', 'hack-enum', 'hack-physical', 'hack-identity', 'hack-ssh', 'hack-spoof', 'hack-web', 'hack-priv', 'hack-modern', 'hack-blue']

@@ -5,13 +5,14 @@ usage: python3 test/blocks.py CHAPTER_ID [...] [--update] [--jobs N]
   run / jsrun blocks: compare with 'out'; with --update store actual output in data/outcache.json
   exercises (py/js): solution must pass its check; starter (if any) must not pass
   --jobs N shares the chapters among N processes, each with a browser of its own; it works with --update too
-Needs dist/ served on http://localhost:8765.
+Needs dist/ served, see test/served.py.
 """
 import fcntl, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'chapters'))
 from lib import okey
 from playwright.sync_api import sync_playwright
+from served import BASE
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 argv = sys.argv[1:]
 jobs = int(argv.pop(argv.index('--jobs') + 1)) if '--jobs' in argv else 1
@@ -38,7 +39,7 @@ bad = 0
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('http://localhost:8765/index.html#welcome'); pg.wait_for_timeout(800)
+    pg.goto(BASE + 'welcome'); pg.wait_for_timeout(800)
     CH = pg.evaluate("window.__BOOK.chapters.map(c=>({id:c.id,blocks:c.blocks}))")
     known = {c['id'] for c in CH}
     missing = sorted(set(ids) - known)

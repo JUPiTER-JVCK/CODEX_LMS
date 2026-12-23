@@ -11,10 +11,11 @@ it, on whatever fonts the machine has.
 
 usage: python3 test/ascii.py [--hinting] [CHAPTER_ID ...]
        --hinting  launch the browser with full font hinting, as on a typical Linux CI runner, where glyph advances are rounded
-                  to whole pixels unless text-rendering is geometricPrecision       (needs dist/ served on http://localhost:8765)
+                  to whole pixels unless text-rendering is geometricPrecision       (needs dist/ served, see test/served.py)
 """
 import sys
 from playwright.sync_api import sync_playwright
+from served import BASE
 
 JS = r"""
 () => {
@@ -92,7 +93,7 @@ def main():
         pg = b.new_page(viewport={'width': 1300, 'height': 900})
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.goto('http://localhost:8765/index.html#welcome')
+        pg.goto(BASE + 'welcome')
         pg.wait_for_timeout(800)
         chapters = ids or pg.evaluate("window.__BOOK.chapters.map(c=>c.id)")
         for cid in chapters:

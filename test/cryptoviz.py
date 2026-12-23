@@ -5,12 +5,12 @@ Each lab is found in its chapter, driven with real clicks and typing, and its nu
 can be computed independently (a Caesar shift, a known RSA key, an ESP packet size, the first match of a firewall rule).
 Also checks both themes, that nothing overflows a phone-width screen and that nothing logs an error.
 
-usage: python3 test/cryptoviz.py [lab ...]          (needs dist/ served on http://localhost:8765)
+usage: python3 test/cryptoviz.py [lab ...]          (needs dist/ served, see test/served.py)
 """
 import sys
 from playwright.sync_api import sync_playwright
+from served import BASE
 
-BASE = 'http://localhost:8765/index.html#'
 problems = []
 CHAPTERS = ('crypto', 'crypto-classical', 'crypto-hashing', 'crypto-symmetric', 'crypto-asymmetric', 'crypto-signatures',
             'crypto-pki', 'blockchain', 'netsec', 'tls', 'ipsec')

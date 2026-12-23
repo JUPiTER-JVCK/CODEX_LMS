@@ -1,16 +1,16 @@
 """Links: every internal link and anchor of the book resolves, every link into this repository names a file that exists, and a
 link into the middle of a chapter stops at its target although the labs above it take their size later.
 
-usage: python3 test/links.py             (needs dist/ served on http://localhost:8765)
+usage: python3 test/links.py             (needs dist/ served, see test/served.py)
        python3 test/links.py --outside   also asks every external address once and lists those that do not answer; not in CI,
                                          because some sites refuse programs
 """
 import glob, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
+from served import BASE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = 'http://localhost:8765/index.html#'
 HERE = 'https://github.com/JUPiTER-JVCK/CODEX_LMS/'
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 problems = []

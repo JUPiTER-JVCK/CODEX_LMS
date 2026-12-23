@@ -66,7 +66,8 @@ The [CI workflow](../../.github/workflows/ci.yml) is the source for exact comman
 | Job | What it checks or makes |
 | --- | --- |
 | `version` | The version of this build, made from the number of the run. |
-| `classic-site` | Placement checks, Field Project samples, deterministic book build, documentation, Python/JavaScript output pairs, capture and filter fixtures, Chromium suites, links, themes, and offline behavior. |
+| `classic-site` | Placement checks, Field Project samples, deterministic book build, documentation, Python/JavaScript output pairs, capture and filter fixtures, the restructure tool, and cookie rules in Chromium. |
+| `browser` | The suites that drive the built page in Chromium, in four shares: labs, links, themes, and offline behavior. |
 | `examples` | Every runnable block prints what the chapter shows, every solution passes its check, and every starter fails it. |
 | `apex` | Every protocol and system lab starts, reacts, and fits its frame, in both themes, on a desktop and on a phone. |
 | `projects` | The code of the build projects, including backup, DNS server, database, certificate authority, and the published site. |
@@ -78,7 +79,7 @@ The [CI workflow](../../.github/workflows/ci.yml) is the source for exact comman
 | `prerelease` | A prerelease from a build of `main`, once all the jobs above have passed. |
 | `wiki` | Copies `docs/wiki/` to the GitHub wiki from a build of `main`, under the same condition. |
 
-For local browser checks, install the Playwright version pinned in the workflow, install Chromium with `python3 -m playwright install chromium`, and serve `dist/` on port 8765. For local native builds, see the [Apple app guide](Apple-App-macOS-and-iOS.md).
+For local browser checks, install the Playwright version pinned in the workflow, install Chromium with `python3 -m playwright install chromium`, and serve `dist/` on port 8765. To test two checkouts at the same time, give each server a port of its own and set `CODEX_PORT` for the tests: `CODEX_PORT=8766 python3 test/links.py`. A test stops if the server shows another book than its own checkout. For local native builds, see the [Apple app guide](Apple-App-macOS-and-iOS.md).
 
 ```sh
 python3 test/blocks.py ai-rag sql          # the examples of two chapters

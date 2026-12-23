@@ -7,7 +7,7 @@ decisions against a second implementation of RFC 9309 (the same one the chapter'
 explorer are checked against outputs worked out by hand from SecurityHeaders.notes and ExplorerFormat. Each lab is then driven with real clicks and typing,
 in both themes and at phone width, and nothing may log an error.
 
-usage: python3 test/httpclientviz.py          (needs dist/ served on http://localhost:8765)
+usage: python3 test/httpclientviz.py          (needs dist/ served, see test/served.py)
 """
 import ipaddress
 import random
@@ -16,8 +16,8 @@ import socket
 import sys
 import unicodedata
 from playwright.sync_api import sync_playwright
+from served import BASE
 
-BASE = 'http://localhost:8765/index.html#'
 problems = []
 
 
