@@ -1936,7 +1936,7 @@
   },
   {
    "t": "p",
-   "text": "You can tell whether a host is reachable and how the path behaves. Continue to [DNS](#dns), where you turn names into addresses, read every record type and learn why \"the internet is down\" is so often a DNS problem.",
+   "text": "You can tell whether a host is reachable and how the path behaves. A host that answers a ping may still offer nothing you can use. Next: [Ports and Scanning](#ports) finds out which programs on it are listening. Soon after, [DNS](#dns) turns names into addresses and shows why \"the internet is down\" is so often a DNS problem.",
    "line": 739
   }
  ],

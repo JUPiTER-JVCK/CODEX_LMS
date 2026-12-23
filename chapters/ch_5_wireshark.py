@@ -2,7 +2,7 @@ from lib import *
 import corkami
 
 blocks = [
-    P('''The networking part showed you how to capture packets and read them. This chapter turns that into a security skill:
+    P('''[Packet Capture](#capture) showed you how to capture packets and read them. This chapter turns that into a security skill:
     asking precise questions of a capture and proving the answers. You will master Wireshark's display-filter language, follow
     conversations, use the statistics that show the shape of traffic at a glance, and work through five case files of the kind
     defenders meet every week: credentials sent in clear text, a port scan, ARP spoofing, data smuggled out through DNS and encrypted
@@ -38,7 +38,7 @@ blocks = [
         'dumpcap -i IFACE [-f "CAPTURE FILTER"] -w FILE [-b filesize:KB -b files:N] [-a duration:SEC]',
         ['`dumpcap` is the small program that Wireshark and `tshark` themselves run to capture. It does no dissection at all, so it is fast, uses little memory and is the safest thing to leave running: it only copies bytes to a file. Analyse the file afterwards in Wireshark or with `tshark -r`.',
          'For long captures use a **ring buffer**: `-b filesize:20000 -b files:10` writes up to ten files of about 20 MB each and then overwrites the oldest, so a capture that runs for days never fills the disk. `-a duration:600` stops after ten minutes.',
-         'The `-f` option takes a **capture filter** in BPF syntax (the tcpdump language from the networking part), which decides what gets written at all. It is a different language from the display filters in this chapter.'],
+         'The `-f` option takes a **capture filter** in BPF syntax (the tcpdump language from [Packet Capture](#capture)), which decides what gets written at all. It is a different language from the display filters in this chapter.'],
         flags=[('-D', 'list interfaces'), ('-i IFACE', 'interface to capture on (repeat for several)'), ('-f "FILTER"', 'BPF capture filter, such as "port 53"'),
                ('-w FILE', 'write to a file; pcapng format by default'), ('-b filesize:KB -b files:N', 'ring buffer of N files'), ('-a duration:SEC', 'stop after SEC seconds'),
                ('-q', 'quiet: do not print the packet count')],
@@ -484,7 +484,7 @@ blocks = [
     CMD('mergecap', 'sec-pcap', 'wireshark', 'Merge several capture files into one, in timestamp order.',
         'mergecap -w OUT.pcapng FILE1 FILE2 … [-a]',
         ['`mergecap` combines captures, interleaving packets by timestamp, so traffic recorded on two machines or two interfaces at the same time becomes one timeline. With `-a` it simply concatenates the files instead, which is what you want for the parts of a ring buffer.',
-         'Pair it with `editcap` (from the networking part) to cut files down by time or count, and `capinfos` to check what you have.'],
+         'Pair it with `editcap` (from [Packet Capture](#capture)) to cut files down by time or count, and `capinfos` to check what you have.'],
         flags=[('-w FILE', 'output file'), ('-a', 'concatenate in the given order instead of merging by time'), ('-F pcap', 'write classic pcap instead of pcapng')],
         examples=[('ex', 'Merge the lab captures into one file', 'mergecap -w all.pcap lab-*.pcap'),
                   ('pipe', 'Join a ring buffer, then summarise the result', "mergecap -a -w week.pcapng ring_*.pcapng && capinfos -c -d -u week.pcapng")],

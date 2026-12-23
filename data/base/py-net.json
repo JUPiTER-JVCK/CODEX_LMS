@@ -2762,7 +2762,7 @@
   },
   {
    "t": "p",
-   "text": "Next: the Data part starts with [Working with CSV and Tabular Data](#csv), where the tables your scripts write turn into questions you can ask. Whenever you want to pull the Python programs of this part together, [netkit, the capstone](#capstone) in Projects turns them into one tested command-line package.",
+   "text": "Next: [Working with CSV and Tabular Data](#csv) starts Databases and Data Analysis, where the tables your scripts write turn into questions you can ask. Whenever you want to pull your Python programs together, [netkit, the capstone](#capstone) turns them into one tested command-line package.",
    "line": 1616
   }
  ],

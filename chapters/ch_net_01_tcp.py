@@ -131,7 +131,7 @@ blocks = [
     '''),
     P('Read it: 42 packets may be under way, the round trip is 35 ms with little variation, and three packets had to be repeated so far. 42 × 1,448 bytes per 35.4 ms are 13.7 Mbit/s, exactly the delivery rate at the end. The complete standard is [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293). Van Jacobson’s paper [Congestion Avoidance and Control](https://ee.lbl.gov/papers/congavoid.pdf) from 1988 is still a pleasure to read.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [From HTTP/1.1 to HTTP/3](#webproto), and why a new protocol replaced TCP for the web.'),
+    P('A connection starts with an address, and people know only names. Next: [DNS](#dns) finds the address behind a name. Later, [HTTP/2, QUIC and HTTP/3](#webproto) shows why a new protocol replaced TCP for the web.'),
 ]
 
 CHAPTER = chapter('tcp', 'TCP: Reliable on an Unreliable Network',
