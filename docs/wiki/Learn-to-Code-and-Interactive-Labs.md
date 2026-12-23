@@ -25,8 +25,8 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Programming | `#code-debug` | `art`, `codestep`, `codetry`, `bitgrid` |
 | Programming | `#code-objects` | `art`, `codestep`, `codetry`, `bitgrid` |
 | Programming | `#code-capstone` | `art`, `bitgrid`, `codetry` |
-| Programming | `#thinking` | `art`, `algoracer`, `trouble`, `apex` |
-| Programming | `#github` | `art`, `ghdiff`, `ghflow`, `apex`, `ghactions`, `codestep` |
+| Programming | `#thinking` | `art`, `algoracer` |
+| Programming | `#github` | `art`, `apex`, `ghdiff`, `ghflow`, `ghactions`, `codestep` |
 | Programming | `#py-start` | `art`, `playground` |
 | Programming | `#py-basics` | `art`, `playground`, `baseconv`, `bitmask` |
 | Programming | `#py-flow` | `art`, `playground` |

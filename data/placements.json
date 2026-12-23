@@ -1463,15 +1463,13 @@
     }
    ]
   },
-  "thinking": {
-   "git": [
+  "github": {
+   "commits": [
     {
      "apex": "gitobjects",
      "about": "Edit the file and watch its object id change, then the tree that lists it, then the commit that points at the tree. The id is the one `git hash-object` prints."
     }
-   ]
-  },
-  "github": {
+   ],
    "review": [
     {
      "apex": "diff",

@@ -50,7 +50,7 @@ Also listed here, Projects: B01: A Backup You Have Tested (`#pr-backup`).
 | 017 | Objects and Classes | `#code-objects` |
 | 018 | Capstone: Bit’s Delivery Run | `#code-capstone` |
 | 019 | Thinking Like a Programmer | `#thinking` |
-| 020 | GitHub: Pull Requests, Collaboration & Actions | `#github` |
+| 020 | Git and GitHub | `#github` |
 | 021 | Getting Started with Python | `#py-start` |
 | 022 | Python Basics | `#py-basics` |
 | 023 | Python Control Flow | `#py-flow` |

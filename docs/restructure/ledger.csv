@@ -4,8 +4,8 @@ a3b342033139,table,welcome/needs,welcome/needs,merged,"Same table, only the hour
 05847b37e21f,code,welcome/map,welcome/map,merged,"The map, written again by tools/add_v3_updates.py for the 18 parts"
 4ac16fa172ad,table,welcome/map,welcome/map,merged,"The table of the parts, written again by tools/add_v3_updates.py for the 18 parts"
 f22da2366774,paragraph,welcome/map,welcome/map,merged,"Same paragraph, with the new names of two parts: shell and networking, and the Python chapters"
-7ef21a8cd928,table,pr-map/large,pr-map/large,merged,"Same table with a new column: the chapter after which the project fits"
-6ce09635b3e0,table,itp-intro/map,itp-intro/map,merged,"Same table with a new column: the chapter after which the project fits"
+7ef21a8cd928,table,pr-map/large,pr-map/large,merged,Same table with a new column: the chapter after which the project fits
+6ce09635b3e0,table,itp-intro/map,itp-intro/map,merged,Same table with a new column: the chapter after which the project fits
 cdc86930a9d8,table,pr-ca,pr-ca,merged,"Same table, only Identity is now named as helpful and no longer as needed: it comes one part later"
 49a8d58f4776,callout,welcome,welcome,merged,"The new part name Programming; do the chapters before Python and networking, which is the order now"
 d354d87874c2,callout,computers/tools,computers/tools,merged,File Formats is no longer the next step but comes later
@@ -18,10 +18,10 @@ a1bcd348ee5a,paragraph,codes/glossary-and-next-steps,codes/glossary-and-next-ste
 3e6c3c203977,paragraph,addressing/practice,addressing/practice,merged,"Closing paragraph, written for the new order: it leads to See Your Own Network"
 55ed36b8edf2,paragraph,thinking/decompose,thinking/decompose,merged,"The layers of a network are explained later now, and the sentence says so"
 54df30d7a6a8,paragraph,thinking/decompose,thinking/decompose,merged,"Shell Scripting comes before this chapter now: ""you built"" instead of ""you build"""
-thinking-ex-fix-the-host-counter,exercise,thinking/practice,thinking/practice,changed,"Addressing comes later now, and the task says so; solution and checks are the same"
-thinking-pr-hello-repo-a-first-repository,project,thinking/practice,thinking/practice,changed,One sentence of the stretch goals: Shell Scripting comes before this chapter now
-3c4c040ff665,callout,thinking/practice,thinking/practice,merged,"Shell Scripting comes before this chapter now: ""as you learned"" instead of ""you will learn"""
-3a2cdc75e469,paragraph,thinking/practice,thinking/practice,merged,"After GitHub comes Getting Started with Python now, not the shell and Learn to Code"
+thinking-ex-fix-the-host-counter,exercise,thinking/practice,addressing/practice,changed,"Moved to addressing (C1); the link to its own chapter is gone, solution and checks are the same"
+thinking-pr-hello-repo-a-first-repository,project,thinking/practice,github/practice,changed,One sentence of the stretch goals: Shell Scripting comes before this chapter now
+3c4c040ff665,callout,thinking/practice,github/practice,merged,"Shell Scripting comes before this chapter now: ""as you learned"" instead of ""you will learn"""
+3a2cdc75e469,paragraph,thinking/practice,thinking/next,merged,"After GitHub comes Getting Started with Python now, not the shell and Learn to Code"
 8cd9839510e6,paragraph,github/glossary-and-next-steps,github/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Getting Started with Python"
 dc850eb81562,callout,scripting,scripting,merged,The new part name Programming
 284a85995818,paragraph,system/practice,system/practice,merged,"New part name; readers who already code skip to Thinking Like a Programmer, not to a chapter in the middle of Networking"
@@ -155,3 +155,41 @@ c8ecff5aa6a8,paragraph,sec-detect/triage,sec-detect/triage,merged,Ethical Hackin
 1848117d8612,table,sdr-signals/security,sdr-signals/security,merged,LoRaWAN and Zigbee come later now
 3bd5c1132bd5,paragraph,sdr-decode/fm,sdr-decode/fm,merged,WPA3 comes later now
 3cde02d1036b,paragraph,cheats/practice,cheats/practice,merged,fixes is not the next chapter
+64f3918e66e8,paragraph,thinking,thinking,merged,"New opening: it follows ten chapters of programming with Bit, and debugging and Git have left the chapter"
+2ea4482e4972,callout,thinking,thinking,merged,"Same box without the sentence on the git sections, which stand in github now"
+ff9ed90236f1,paragraph,thinking/build,computers/programs,merged,"C1: computers/programs explains source code, compiler and interpreter; one sentence and the link stay"
+917c7271e45d,code,thinking/build,computers/programs,merged,"The drawing of the two routes: computers/programs says in words what it shows, and more precisely for Python (E069)"
+af5a40af18c2,paragraph,thinking/build,computers/programs,merged,"C1: compiled and interpreted programs are explained there, with ls as the compiled example"
+dfb0375b238a,paragraph,thinking/build,thinking/build,merged,"Its first sentence stays, joined to the link; the exit status in $? is explained in pipes/control"
+57959e10600f,paragraph,thinking/blocks,code-vars/kinds,merged,C3 of the sceptic: the type decides what you can do with a value; that text from a file stays text is also in py-files
+1477228d76d6,paragraph,thinking/blocks,code-funcs,merged,"C3 of the sceptic: parameters, return value and local names are explained there"
+4b991aedff0a,paragraph,thinking/blocks,thinking/blocks,merged,It repeats the table above it
+b83d264507fa,paragraph,thinking/algorithms,thinking/algorithms,merged,Same paragraph; git bisect now looks ahead to the next chapter and says what it finds
+2414ba169a52,paragraph,thinking/algorithms,thinking/algorithms,merged,"Same paragraph, with the point ""Optimizing before measuring"" from the common mistakes"
+366f67739cc2,paragraph,thinking/debugging,code-debug,merged,C30: its opening says that debugging is the job and has a method
+9d591895c774,list,thinking/debugging,code-debug/loop,merged,"C30: the same loop; cutting a pipeline stays in thinking/algorithms, halving and the test of a hypothesis go to py-errors/loop"
+764450d7302b,paragraph,thinking/debugging,py-errors/traceback,merged,"C30: explained there in full, and gently in code-debug/read"
+747ae4d62bad,code,thinking/debugging,py-errors/traceback,merged,"C30: probe.py there ends with the same ValueError, expected 2, got 1"
+e0f6103b435f,paragraph,thinking/debugging,py-errors/traceback,merged,"C30: the same reading of the same message, step by step"
+1d5bb60dc33a,paragraph,thinking/debugging,welcome/errors,merged,"C30: the same three messages stand in the table there, with the advice to search for the exact text"
+afac87866cda,paragraph,thinking/debugging,py-errors/loop,merged,"C30: it introduced the program average, which avg.py replaces"
+8692825d6241,code,thinking/debugging,py-errors/loop,merged,C30: avg.py there fails with the same average([])
+17413dc783a8,paragraph,thinking/debugging,py-errors/loop,merged,C30: the ZeroDivisionError is in the transcript there; what an empty list should mean is a new paragraph after it
+7c859d1b1506,paragraph,thinking/debugging,py-errors/loop,merged,"C30: repr was there, type(x) is new there; xtrace is in scripting/debug, tee debug.txt stays in thinking/algorithms"
+fb3388679459,paragraph,thinking/debugging,code-debug/loop,merged,C30: the box Rubber duck debugging says the same
+50baa2b34dde,paragraph,thinking/debugging,troubleshoot/method,merged,C30: the layers and the halving are the method there; what a ping to the gateway proves is a new paragraph there
+a041ff901418,lab,thinking/debugging,troubleshoot/five,merged,C30: the same lab stood in both chapters
+535e4e95c14c,paragraph,thinking/git,github/commits,merged,"Cut in two: the commit opens its section, branch and HEAD open github/branches"
+561e1e69c27c,callout,thinking/git,github,merged,"The box led to GitHub, which is the same chapter now; its sentence is in the opening"
+e0e69689d2c9,paragraph,thinking/editors,zsh-basics/editors,merged,Same paragraph for a reader who does not know git commit and SSH yet; the PyCharm link goes to py-start/pycharm
+e27383bcb950,list,thinking/mistakes,github/mistakes,merged,"The five points on Git, word for word; measuring went to thinking/algorithms, random edits are in py-errors/mistakes"
+thinking-ch-thinking-checkpoint,checkpoint,thinking/practice,thinking/practice,changed,Two questions on Git went to github-check; the one on tracebacks is also in code-8-ch-checkpoint and py-errors-ch-errors-and-debugging-checkpoint
+github-check,checkpoint,github/practice,github/practice,changed,Two questions on Git came from thinking-ch-thinking-checkpoint
+1afb7bf461a8,paragraph,github/places-and-pointers,github/places-and-pointers,merged,The three places are explained in github/git; the two boxes and the offline history stay
+a0484c601132,paragraph,github/review,github/review,merged,Which side of the markers is whose is explained in github/resolving-a-merge-conflict; the rest stays
+88f0f2c82c4b,callout,scripting,scripting,merged,"Same box, only the link to the keys of nano leads to zsh-basics/editors"
+d2bf31866292,paragraph,py-start/venv,py-start/venv,merged,"Same paragraph, only the link to the git workflow leads to github/git"
+0b0fe2301347,paragraph,py-errors/loop,py-errors/loop,merged,"Same paragraph with type(x) next to repr(x), from thinking/debugging"
+d8180c23649b,table,pr-ship,pr-ship,merged,"Same table, only the title of github is new"
+7c434a7d374a,paragraph,capstone,capstone,merged,"Same paragraph, only the link to the git commands leads to github/git"
+d424226f9b0e,paragraph,cheats/git,cheats/git,merged,"Same sentence with one link, because Git is taught in one chapter now"
