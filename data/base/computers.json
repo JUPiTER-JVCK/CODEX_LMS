@@ -4,7 +4,7 @@
  "sub": "Bits, bytes, text encodings, processes, system calls and the terminal",
  "part": "found",
  "num": "",
- "time": 75,
+ "time": 77,
  "level": "basics",
  "goals": [
   "Convert numbers between binary, decimal and hexadecimal by hand",
@@ -17,12 +17,17 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Everything you will do in this book, from reading a packet capture to scanning a port, comes down to bytes moving between programs, and every program is a process asking a kernel to do things on its behalf. In this chapter you will learn to read and write those bytes in binary and hexadecimal, dump a file as hex to see what is really inside it, and follow the path from the key you press to the program that runs. By the end you will know what a process is, what it asks of the kernel, and what stands between your keyboard and the shell.",
+   "text": "Your lab is ready, and you have run your first commands in it. What happened when you did? Everything you will do in this book, from reading a packet capture to scanning a port, comes down to bytes moving between programs. Every program runs as a process that asks the **kernel**, the core of the operating system, to do things on its behalf.",
    "line": 13
   },
   {
    "t": "p",
-   "text": "Keep Terminal open. The sections alternate between a concept and something to run, and the tools for looking at bytes (`xxd`, `od`, `hexdump`, `bc`) have their reference cards in the [command reference](#computers/commands) after the practice.",
+   "text": "In this chapter you will learn to read and write those bytes in binary and hexadecimal, dump a file as hex to see what is really inside it, and follow the path from the key you press to the program that runs. By the end you will know what a process is, what it asks of the kernel, and what stands between your keyboard and the shell.",
+   "line": 13
+  },
+  {
+   "t": "p",
+   "text": "Keep Terminal open. The sections alternate between a concept and something to run. The tools for looking at bytes (`xxd`, `od`, `hexdump`, `bc`) have their reference cards in the [command reference](#computers/commands) after the practice.",
    "line": 15
   },
   {
@@ -135,7 +140,17 @@
   },
   {
    "t": "p",
-   "text": "Take 202 again: `1100 1010` is nibble `1100` = c and nibble `1010` = a, so 202 = `0xca`. The prefixes `0x` (hex), `0b` (binary) and `0o` (octal in Python; a leading `0` in C, bash and `/usr/bin/printf`, but not in zsh arithmetic by default) tell a reader which base a literal is in. Hex appears constantly in this book: MAC addresses, IPv6 addresses, the `0xffffff00` netmask that `ifconfig` prints, packet dumps, memory addresses and checksums.",
+   "text": "Take 202 again: `1100 1010` is nibble `1100` = c and nibble `1010` = a, so 202 = `0xca`.",
+   "line": 43
+  },
+  {
+   "t": "p",
+   "text": "A prefix tells a reader which base a literal is in: `0x` for hex, `0b` for binary and `0o` for octal in Python. C, bash and `/usr/bin/printf` mark octal with a leading `0` instead, but zsh arithmetic does not by default.",
+   "line": 43
+  },
+  {
+   "t": "p",
+   "text": "Hex appears constantly in this book: MAC addresses, IPv6 addresses, the `0xffffff00` netmask that `ifconfig` prints, packet dumps, memory addresses and checksums.",
    "line": 43
   },
   {
@@ -146,7 +161,7 @@
   },
   {
    "t": "p",
-   "text": "Try the same conversions in Python. The in-page runner is the quickest calculator you have:",
+   "text": "Try the same conversions in Python. The in-page runner is the quickest calculator you have. You do not need to read Python yet: press Run, change the number and run it again. [Meet Bit: Your First Program](#code-hello) teaches the language from the start.",
    "line": 47
   },
   {
@@ -159,7 +174,7 @@
   },
   {
    "t": "p",
-   "text": "Edit the code to convert your own numbers. `bin()`, `oct()` and `hex()` return strings with a prefix; `int(text, base)` parses text in a given base; the format specs `08b` and `02x` mean \"binary, zero-padded to 8\" and \"hex, zero-padded to 2\".",
+   "text": "Edit the code to convert your own numbers. When you come back to it later: `bin()`, `oct()` and `hex()` return strings with a prefix, and `int(text, base)` parses text in a given base. The format specifications `08b` and `02x` mean \"binary, padded with zeros to 8 digits\" and \"hex, padded with zeros to 2 digits\".",
    "line": 63
   },
   {
@@ -301,7 +316,12 @@
   },
   {
    "t": "p",
-   "text": "`ord(c)` turns a character into its number and `chr(n)` goes back. The last line uses `^` (XOR) with `0x20`, which turns bit 5 over and so changes the case. A line ending is also just bytes: macOS and Linux end lines with LF (`0a`), Windows files use CR LF (`0d 0a`), and HTTP uses CR LF too, which you will see when you speak HTTP by hand.",
+   "text": "`ord(c)` turns a character into its number and `chr(n)` goes back. The last line uses `^` (XOR, exclusive or) with `0x20`, which flips bit 5 and so changes the case.",
+   "line": 146
+  },
+  {
+   "t": "p",
+   "text": "A line ending is also just bytes. macOS and Linux end lines with LF (`0a`), Windows files use CR LF (`0d 0a`), and HTTP uses CR LF too, which you will see when you speak HTTP by hand.",
    "line": 146
   },
   {
@@ -313,7 +333,12 @@
   },
   {
    "t": "p",
-   "text": "ASCII has no `é`, `€` or `漢`. **Unicode** assigns a **code point** (written `U+20AC`) to over a million characters. A code point is still just a number, so a separate rule, an **encoding**, says how to turn it into bytes. The dominant one is **UTF-8**, which uses 1 to 4 bytes per character and has two useful properties: ASCII text is byte-for-byte identical in UTF-8, and the first byte tells you how many bytes follow.",
+   "text": "ASCII has no `é`, `€` or `漢`. **Unicode** gives each character a number called a **code point**, written like `U+20AC`. It has room for 1,114,112 code points, from U+0000 to U+10FFFF.",
+   "line": 150
+  },
+  {
+   "t": "p",
+   "text": "A code point is still just a number, so a separate rule, an **encoding**, says how to turn it into bytes. The dominant one is **UTF-8**, which uses 1 to 4 bytes per character and has two useful properties: ASCII text is byte-for-byte identical in UTF-8, and the first byte tells you how many bytes follow.",
    "line": 150
   },
   {
@@ -358,7 +383,12 @@
   },
   {
    "t": "p",
-   "text": "`\"café\"` is 4 characters but 5 bytes, because `é` takes two. A program that confuses characters with bytes breaks on non-English text; Python keeps them apart (`str` versus `bytes`), and [Python basics](#py-basics) returns to this. Decoding bytes that are not valid UTF-8 raises an error, shown here on purpose:",
+   "text": "`\"café\"` is 4 characters but 5 bytes, because `é` takes two. A program that confuses characters with bytes breaks on non-English text. Python keeps them apart as `str` and `bytes`, and [Python Basics](#py-basics) returns to this.",
+   "line": 176
+  },
+  {
+   "t": "p",
+   "text": "Decoding bytes that are not valid UTF-8 raises an error. The program below the lab fails on purpose:",
    "line": 176
   },
   {
@@ -477,8 +507,31 @@
   },
   {
    "t": "p",
-   "text": "Files and network traffic are bytes. These tools show them as hex. All of them ship with macOS except where noted, and they all read stdin, so they sit at the end of pipelines.",
+   "text": "Files and network traffic are bytes, and a **hex dump** shows them as hexadecimal. All the tools in this section ship with macOS. They all read **standard input** (stdin), the input a program reads when you name no file. That lets them sit at the end of a pipeline, where the pipe `|` hands them the output of the command before it.",
    "line": 281
+  },
+  {
+   "t": "p",
+   "text": "Start with `xxd`. Each row shows an offset, the bytes in hexadecimal in groups of two, and on the right the same bytes as ASCII, with `.` for anything that cannot be printed. `od` and `hexdump -C` show the same bytes in other layouts, and the exercise in Practice compares all three.",
+   "line": 281
+  },
+  {
+   "t": "callout",
+   "kind": "try",
+   "title": "Dump something real",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Run `printf 'Hello, world!\\n' | xxd`, then `head -c 64 ~/lab/access.log | xxd`, then `head -c 32 /bin/ls | xxd`. The first two are text, so the ASCII column is readable. The third is a program: the first four bytes are a magic number that tells the kernel what format the file is in.",
+     "line": 1
+    }
+   ],
+   "line": 478
+  },
+  {
+   "t": "p",
+   "text": "Sometimes you need to convert just one number. `printf '%x\\n' 255` prints 255 in hex, and `printf '%d\\n' 0xff` reads the hex back as decimal. `bc` converts between any two bases with `obase` and `ibase`. zsh can also convert inside arithmetic expansion, the `$(( ))` form that calculates:",
+   "line": 369
   },
   {
    "t": "anatomy",
@@ -508,17 +561,14 @@
    "line": 369
   },
   {
-   "t": "callout",
-   "kind": "try",
-   "title": "Dump something real",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "Run `printf 'Hello, world!\\n' | xxd`, then `head -c 64 ~/lab/access.log | xxd`, then `head -c 32 /bin/ls | xxd`. The first two are text, so the ASCII column is readable. The third is a program: the first four bytes are a magic number that tells the kernel what format the file is in.",
-     "line": 1
-    }
-   ],
-   "line": 478
+   "t": "p",
+   "text": "The same expansion reads other bases with a prefix: `$(( 16#ff ))` reads hex and gives 255, and `$(( 2#101 ))` reads binary and gives 5.",
+   "line": 369
+  },
+  {
+   "t": "p",
+   "text": "To find out what a file holds, `strings` prints the runs of readable text inside a binary file, and `file` names the format from the first bytes rather than from the name. The [command reference](#computers/bytes) has the options and more examples for every tool in this section.",
+   "line": 369
   },
   {
    "t": "callout",
@@ -527,7 +577,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`file` guessed each type from a few bytes at the start, the **signature**. [File Formats](#formats) goes further: the signatures of common formats, the chunks most binary files are built from, a dozen real files to click through byte by byte, and a single file that is a PNG, a PDF and a ZIP at once.",
+     "text": "`file` guesses each type from a few bytes at the start, the **signature**. [File Formats](#formats) goes further: the signatures of common formats, the chunks most binary files are built from, a dozen real files to click through byte by byte, and a single file that is a PNG, a PDF and a ZIP at once.",
      "line": 1
     }
    ],
@@ -542,7 +592,7 @@
   },
   {
    "t": "p",
-   "text": "Three components do most of the work, and the gap in speed between them explains a great deal of system behavior.",
+   "text": "Three components do most of the work, and the gap in speed between them explains a great deal of system behaviour.",
    "line": 483
   },
   {
@@ -603,7 +653,7 @@
   },
   {
    "t": "p",
-   "text": "`uname -m` reports the CPU architecture: `arm64` for Apple Silicon, `x86_64` for Intel. `sysctl` reads kernel settings by name, and `awk` turns a byte count into GiB. The [System and processes](#system) chapter covers these commands in full.",
+   "text": "`uname -m` reports the CPU architecture: `arm64` for Apple Silicon, `x86_64` for Intel. `sysctl` reads kernel settings by name, and `awk` turns a byte count into GiB. The [System, Processes & macOS Tools](#system) chapter covers these commands in full.",
    "line": 523
   },
   {
@@ -632,7 +682,7 @@
   },
   {
    "t": "p",
-   "text": "Common system calls and what they do:",
+   "text": "Common system calls and what they do. In the `kill` row, a **signal** is a short numbered message that the kernel delivers to a process, most often to interrupt or stop it:",
    "line": 541
   },
   {
@@ -671,7 +721,7 @@
     [
      "`kill`",
      "Send a signal to a process",
-     "press [[⌃C]]"
+     "run `kill` or `killall`"
     ],
     [
      "`mmap`",
@@ -694,6 +744,11 @@
   },
   {
    "t": "p",
+   "text": "`ps` lists processes with their IDs, parents, owners and commands. Its first-look card is in the [command reference](#computers/cmd-ps-first), and [System, Processes & macOS Tools](#system) covers it in full.",
+   "line": 556
+  },
+  {
+   "t": "p",
    "text": "Every process has a **parent**: the process that created it. When you type a command, your shell uses `fork` to make a copy of itself, the copy uses `execve` to replace its program with the one you asked for, and the original waits. When the child finishes, it returns an **exit status** that the shell stores. Two variables show who is who: `$$` is the shell's own PID and `$PPID` is its parent's.",
    "line": 591
   },
@@ -706,7 +761,7 @@
   },
   {
    "t": "p",
-   "text": "(Your PIDs will differ.) The child's parent is the shell that launched it, which shows the rule: each command you run is a child of your shell.",
+   "text": "Your PIDs will differ. The child's parent is the shell that started it, which shows the rule: each command you run is a child of your shell.",
    "line": 600
   },
   {
@@ -735,7 +790,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Everything is a file",
+   "text": "File descriptors: everything is a file",
    "id": "everything-file",
    "line": 605
   },
@@ -746,7 +801,7 @@
   },
   {
    "t": "p",
-   "text": "The number is a **file descriptor** (fd), a small integer that indexes a per-process table of open things. Every process starts with three: 0 is standard input, 1 is standard output and 2 is standard error. The next `open` gets 3. That is why `>` and `2>` in [Streams, redirection and pipes](#pipes) can rewire a program without the program knowing: the shell changes what fd 1 points to before the program starts.",
+   "text": "The number is a **file descriptor** (fd), a small integer that indexes a per-process table of open things. Every process starts with three: 0 is standard input, 1 is standard output and 2 is standard error. The next `open` gets 3. That is why `>` and `2>` in [Streams, Redirection & Pipes](#pipes) can rewire a program without the program knowing: the shell changes what fd 1 points to before the program starts.",
    "line": 609
   },
   {
@@ -832,7 +887,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "The **terminal emulator** (the Terminal app, or another one such as iTerm2) is only a window. It knows about fonts, colors and tabs, draws text and turns key presses into bytes. It knows nothing about commands.",
+     "text": "The **terminal emulator** (the Terminal app, or another one such as iTerm2) is only a window. It knows about fonts, colours and tabs, draws text and turns key presses into bytes. It knows nothing about commands.",
      "children": []
     },
     {
@@ -912,7 +967,7 @@
   },
   {
    "t": "p",
-   "text": "`chmod +x` sets the execute permission (covered in [Files and permissions](#files)), and `xxd` shows the two bytes `23 21` that the kernel looks for. Use `file` to see which kind a file is:",
+   "text": "`chmod +x` sets the execute permission (covered in [Files, Folders & Permissions](#files)), and `xxd` shows the two bytes `23 21` that the kernel looks for. Use `file` to see which kind a file is:",
    "line": 683
   },
   {
@@ -926,8 +981,58 @@
   },
   {
    "t": "p",
-   "text": "`README.txt` is plain text, `/bin/ls` is compiled, and the script is text that names an interpreter. Your Mac's exact wording may differ. Intel-only programs run on Apple Silicon through Rosetta translation (macOS 27 is the last version that includes it), which is why `uname -m` and `arch` matter when a tool misbehaves (the [Common Mac Errors and Fixes](#fixes) chapter has the details).",
+   "text": "`README.txt` is plain text, `/bin/ls` is compiled, and the script is text that names an interpreter. Your Mac's exact wording may differ.",
    "line": 692
+  },
+  {
+   "t": "p",
+   "text": "Intel-only programs run on Apple Silicon through Rosetta translation (macOS 27 is the last version that includes it). That is why `uname -m` and `arch` matter when a tool misbehaves: [Common Mac Errors and Fixes](#fixes) has the details.",
+   "line": 692
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Common mistakes",
+   "id": "mistakes",
+   "line": 846
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Counting a megabyte two ways.** Finder and networking use powers of 1000; `ls -lh`, `du -h` and memory sizes use 1024.",
+     "children": []
+    },
+    {
+     "text": "**Bits for bytes.** Bandwidth is quoted in bits per second, so a 100 Mbit/s link moves at most 12.5 MB/s.",
+     "children": []
+    },
+    {
+     "text": "**Characters for bytes.** `\"café\"` is 4 characters but 5 bytes in UTF-8.",
+     "children": []
+    },
+    {
+     "text": "**The extra newline from `echo`.** `echo Hello | xxd` shows six bytes. Use `printf 'Hello'` for exactly five.",
+     "children": []
+    },
+    {
+     "text": "**Reading a network number in the wrong order.** `1f 90` read as little-endian gives 36895 instead of port 8080.",
+     "children": []
+    },
+    {
+     "text": "**Trusting shell arithmetic with large numbers.** zsh wraps 2 to the 63rd power to a negative number; Python does not.",
+     "children": []
+    },
+    {
+     "text": "**Trusting the extension.** `file` reads the first bytes. The name is only a hint.",
+     "children": []
+    },
+    {
+     "text": "**Calling the window the shell.** The Terminal app draws text, the TTY passes bytes and special keys, and zsh runs the commands.",
+     "children": []
+    }
+   ],
+   "line": 846
   },
   {
    "t": "h",
@@ -1797,5 +1902,16 @@
    "def": "The #! at the start of a script that names the interpreter to run it",
    "line": 1036
   }
+ ],
+ "needs": [
+  "welcome",
+  "setup"
+ ],
+ "summary": [
+  "A byte is eight bits, written as two hexadecimal digits, and the same byte means different things depending on how a program reads it.",
+  "ASCII stores each character in one byte, and UTF-8 stores any Unicode code point in one to four bytes, leaving ASCII text unchanged.",
+  "Signed integers use two's complement, and multi-byte numbers cross the network most significant byte first, in network byte order.",
+  "A process is a running program that asks the kernel for every service through system calls and reaches files, devices, pipes and sockets through file descriptors.",
+  "The Terminal app draws the window, the TTY passes bytes and turns special keys into signals, and the shell reads your line and starts programs."
  ]
 }
