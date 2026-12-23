@@ -1,0 +1,68 @@
+[
+ {
+  "t": "h",
+  "level": 3,
+  "text": "A tour of the Wireshark window",
+  "id": "a-tour-of-the-wireshark-window",
+  "line": 421
+ },
+ {
+  "t": "p",
+  "text": "Open Wireshark and double-click `en0` (or `lo0` for loopback) to start capturing; the toolbar's red square stops it. The window has three panes you read top to bottom:",
+  "line": 423
+ },
+ {
+  "t": "ul",
+  "items": [
+   {
+    "text": "**Packet list** (top): one row per packet with number, time, source, destination, protocol and a summary. Colors mark protocol types; black with red text marks problems such as resets and retransmissions.",
+    "children": []
+   },
+   {
+    "text": "**Packet details** (middle): the selected packet as a tree: Frame, Ethernet, Internet Protocol, TCP, the application. Click a line and the bytes it covers highlight in the bottom pane.",
+    "children": []
+   },
+   {
+    "text": "**Packet bytes** (bottom): hex and ASCII.",
+    "children": []
+   }
+  ],
+  "line": 425
+ },
+ {
+  "t": "p",
+  "text": "The **display filter bar** above the packet list decides which rows are shown. It is green when the filter is valid and red when it is not. Typing `tcp.` pops up every TCP field you can filter on, which is the fastest way to learn the field names.",
+  "line": 429
+ },
+ {
+  "t": "p",
+  "text": "Other features you will use daily:",
+  "line": 431
+ },
+ {
+  "t": "ul",
+  "items": [
+   {
+    "text": "**Follow a stream:** right-click a TCP packet, Follow, TCP Stream. Wireshark reassembles the whole conversation and shows the text of both directions in two colors. This is the quickest way to read an HTTP exchange or a banner.",
+    "children": []
+   },
+   {
+    "text": "**Statistics, Conversations:** lists every pair of endpoints with bytes and packets, so a top-talkers table is two clicks. **Protocol Hierarchy** shows the percentage of each protocol. **I/O Graphs** plots packets or bytes over time.",
+    "children": []
+   },
+   {
+    "text": "**Analyze, Expert Information:** lists retransmissions, resets, zero windows and other anomalies Wireshark spotted for you.",
+    "children": []
+   },
+   {
+    "text": "**Capture options:** choose the interface and type a **capture filter** (BPF syntax) before you start, to keep the file small.",
+    "children": []
+   },
+   {
+    "text": "**File, Export Specified Packets:** save just the packets you filtered.",
+    "children": []
+   }
+  ],
+  "line": 433
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "t": "h",
+  "level": 2,
+  "text": "What a scan looks like from the target",
+  "id": "footprint",
+  "line": 621
+ },
+ {
+  "t": "p",
+  "text": "Scan one of your own machines and look at it from the other side, to learn what a scan leaves behind. Start `python3 -m http.server 8000 --bind 127.0.0.1`, then run `nmap -sV -p 8000 127.0.0.1` from another tab and read the server's log: you will see requests that you never made, which are nmap's version-detection probes. A capture shows the same thing at packet level ([Packet capture](#capture)).",
+  "line": 623
+ },
+ {
+  "t": "p",
+  "text": "What gets noticed by defenders, on any scanner:",
+  "line": 625
+ },
+ {
+  "t": "ul",
+  "items": [
+   {
+    "text": "A single source IP touching **many ports in a short time**, often in numeric order (or randomized, which is nmap's default).",
+    "children": []
+   },
+   {
+    "text": "**Connections that open and close without sending data** (a connect scan, or a banner grab that never speaks).",
+    "children": []
+   },
+   {
+    "text": "A burst of **SYN packets with no follow-up ACK** (a SYN scan).",
+    "children": []
+   },
+   {
+    "text": "Probes to ports nothing runs on, a rare thing for normal traffic.",
+    "children": []
+   }
+  ],
+  "line": 627
+ },
+ {
+  "t": "p",
+  "text": "A scan of your own network is also an audit. Every unexpected row is a question: why is the printer listening on 9100 to the whole LAN? Why does the NAS expose a web admin on 5000? Which of these should be reachable only from a laptop, or turned off?",
+  "line": 632
+ }
+]

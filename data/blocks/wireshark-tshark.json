@@ -1,0 +1,199 @@
+[
+ {
+  "t": "cmd",
+  "name": "tshark",
+  "cat": "net-capture",
+  "os": "brew:wireshark",
+  "sum": "Wireshark's command-line packet analyzer: capture, decode, filter and print chosen fields, ready for pipes.",
+  "syntax": "tshark [-i iface] [-f 'capture filter'] [-r file] [-Y 'display filter'] [-T fields -e field ...] [-c N] [-w file] [-q -z stat]",
+  "how": [
+   {
+    "t": "p",
+    "text": "`tshark` uses the same capture library and the same decoders as Wireshark, so it understands the same protocols and the same display-filter language. Live capture uses `-i` and the BPF filter `-f`; reading a file uses `-r`. `-Y` applies a display filter, which is checked after decoding.",
+    "line": 1
+   },
+   {
+    "t": "p",
+    "text": "Its power for shell users is `-T fields`: you name the fields you want with `-e` and tshark prints them separated by tabs, one packet per line. Combined with `sort | uniq -c`, a question like \"which names did my Mac look up?\" becomes a one-liner. The `-z` option adds statistics tables such as per-second I/O, TCP conversations and HTTP request counts; use `-q` to suppress the packet lines so only the table prints.",
+    "line": 3
+   }
+  ],
+  "tags": [
+   "capture",
+   "fields",
+   "wireshark",
+   "sudo"
+  ],
+  "see": [
+   "tcpdump",
+   "curl"
+  ],
+  "flags": [
+   {
+    "f": "-D",
+    "d": "List capture interfaces."
+   },
+   {
+    "f": "-i IFACE",
+    "d": "Interface to capture on."
+   },
+   {
+    "f": "-f 'FILTER'",
+    "d": "Capture filter (BPF syntax), applied while capturing."
+   },
+   {
+    "f": "-r FILE",
+    "d": "Read a pcap file."
+   },
+   {
+    "f": "-Y 'FILTER'",
+    "d": "Display filter, applied while reading or after capture."
+   },
+   {
+    "f": "-c N",
+    "d": "Stop after N packets."
+   },
+   {
+    "f": "-w FILE",
+    "d": "Write raw packets to a pcap file."
+   },
+   {
+    "f": "-n",
+    "d": "No name resolution."
+   },
+   {
+    "f": "-T fields -e FIELD",
+    "d": "Print only the named fields. Repeat `-e`."
+   },
+   {
+    "f": "-E header=y -E separator=,",
+    "d": "Add a header row and use commas, for CSV."
+   },
+   {
+    "f": "-q",
+    "d": "Quiet: print no packets, only the output of `-z`."
+   },
+   {
+    "f": "-z io,stat,1",
+    "d": "Packets and bytes per 1-second interval."
+   },
+   {
+    "f": "-z conv,tcp",
+    "d": "TCP conversations table (endpoints, packets, bytes, duration)."
+   },
+   {
+    "f": "-z http,tree",
+    "d": "HTTP request and response counts by status code."
+   },
+   {
+    "f": "-V",
+    "d": "Full decoded packet tree for each packet."
+   }
+  ],
+  "examples": [
+   {
+    "kind": "ex",
+    "desc": "List interfaces, then capture 20 packets of DNS",
+    "code": "tshark -D\ntshark -i en0 -f 'udp port 53' -c 20",
+    "out": "",
+    "anat": null,
+    "line": 483
+   },
+   {
+    "kind": "ex",
+    "desc": "Print the DNS query names from a saved capture",
+    "code": "tshark -r trace.pcap -Y 'dns.flags.response == 0' -T fields -e frame.time_relative -e dns.qry.name",
+    "out": "",
+    "anat": null,
+    "line": 486
+   },
+   {
+    "kind": "ex",
+    "desc": "A conversation table for a saved capture",
+    "code": "tshark -r trace.pcap -q -z conv,tcp",
+    "out": "",
+    "anat": null,
+    "line": 488
+   },
+   {
+    "kind": "pipe",
+    "desc": "Which names did my Mac look up, most frequent first?",
+    "code": "tshark -r trace.pcap -Y 'dns.flags.response == 0' -T fields -e dns.qry.name | sort | uniq -c | sort -rn | head",
+    "out": "",
+    "anat": null,
+    "line": 490
+   },
+   {
+    "kind": "pipe",
+    "desc": "Which web hosts did unencrypted requests go to?",
+    "code": "tshark -r trace.pcap -Y http.request -T fields -e http.host -e http.request.uri | sort | uniq -c | sort -rn",
+    "out": "",
+    "anat": null,
+    "line": 492
+   },
+   {
+    "kind": "pipe",
+    "desc": "Which sites did my TLS connections ask for? (the SNI in each ClientHello)",
+    "code": "tshark -r trace.pcap -Y 'tls.handshake.type == 1' -T fields -e tls.handshake.extensions_server_name | sort | uniq -c | sort -rn",
+    "out": "",
+    "anat": null,
+    "line": 494
+   },
+   {
+    "kind": "pipe",
+    "desc": "Save the packets of one conversation as CSV",
+    "code": "tshark -r trace.pcap -Y 'ip.addr == {{labhost}}' -T fields -E header=y -E separator=, -e frame.time_relative -e ip.src -e ip.dst -e tcp.len > conv.csv",
+    "out": "",
+    "anat": [
+     {
+      "tok": "tshark",
+      "exp": "the command-line Wireshark"
+     },
+     {
+      "tok": "-r trace.pcap",
+      "exp": "read this saved capture"
+     },
+     {
+      "tok": "-Y 'dns.flags.response == 0'",
+      "exp": "display filter: DNS queries, not answers"
+     },
+     {
+      "tok": "-T fields",
+      "exp": "print chosen fields instead of the packet summary"
+     },
+     {
+      "tok": "-e dns.qry.name",
+      "exp": "the field to print: the name asked about"
+     },
+     {
+      "tok": "| sort | uniq -c | sort -rn",
+      "exp": "count each name and rank"
+     }
+    ],
+    "line": 496
+   }
+  ],
+  "gotchas": [
+   "DNS answers repeat the query name, so counting `dns.qry.name` without `dns.flags.response == 0` doubles every count.",
+   "`-f` is a BPF capture filter and `-Y` is a display filter. A capture filter in `-Y` (`-Y 'port 53'`) is a syntax error, and a display filter in `-f` (`-f 'ip.addr == 192.168.1.50'`) is rejected as an invalid capture filter.",
+   "Live capture needs the same permissions as tcpdump. If `tshark -i en0` says \"permission denied\", the ChmodBPF installer has not taken effect yet (log out and in), or use `sudo`."
+  ],
+  "notes": [
+   "Field names changed in Wireshark 3.x: TLS fields start with `tls.`, older tutorials use `ssl.`. List fields with `tshark -G fields | grep -i server_name`."
+  ],
+  "line": 458
+ },
+ {
+  "t": "callout",
+  "kind": "try",
+  "title": "Why you can see which sites an HTTPS connection asked for",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Capture a browser or `curl https://example.com` and run the SNI pipe above. The server name travels in the clear in the TLS ClientHello so the server knows which certificate to present ([HTTP and TLS](#http)). Everything after the handshake is encrypted, but the name, the size and the timing remain visible to anyone on the path. That is the real limit of \"HTTPS hides what you do\".",
+    "line": 1
+   }
+  ],
+  "line": 512
+ }
+]

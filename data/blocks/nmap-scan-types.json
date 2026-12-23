@@ -1,0 +1,26 @@
+[
+ {
+  "t": "h",
+  "level": 3,
+  "text": "Connect scan versus SYN scan",
+  "id": "connect-scan-versus-syn-scan",
+  "line": 399
+ },
+ {
+  "t": "p",
+  "text": "The default depends on privilege. As a normal user nmap uses a **connect scan** (`-sT`), which asks the operating system to open each connection completely. With `sudo` it uses a **SYN scan** (`-sS`), which sends a bare SYN and aborts after the reply.",
+  "line": 401
+ },
+ {
+  "t": "code",
+  "lang": "ascii",
+  "attrs": {},
+  "code": "   -sT  connect scan (no root)                -sS  SYN scan (needs sudo)\n\n   you  ── SYN ───────────▶ port             you  ── SYN ───────────▶ port\n        ◀─ SYN/ACK ─────── (open)                 ◀─ SYN/ACK ─────── (open)\n        ── ACK ───────────▶ handshake done        ── RST ───────────▶ never completes\n        ── RST/FIN ────────▶ (service may log it)  (fewer log entries)\n\n   closed port:  ◀─ RST ─────────────         filtered port:  no reply, nmap waits",
+  "line": 403
+ },
+ {
+  "t": "p",
+  "text": "Both give the same open/closed answer. The connect scan is noisier because services see a full connection, but it needs no privileges. The scan in `scan.txt` is of this kind (`closed tcp ports (conn-refused)`).",
+  "line": 414
+ }
+]

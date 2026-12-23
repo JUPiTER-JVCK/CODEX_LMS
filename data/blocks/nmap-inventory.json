@@ -1,0 +1,150 @@
+[
+ {
+  "t": "project",
+  "id": "ports-pr-lan-inventory-your-network-as-a-csv",
+  "title": "lan-inventory, your network as a CSV",
+  "level": "core",
+  "time": 40,
+  "skills": [
+   "ping",
+   "arp",
+   "nmap",
+   "awk",
+   "xargs",
+   "zsh"
+  ],
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Build `lan-inventory.zsh`: it sweeps your own /24, finds the live hosts from the ARP table, scans their most common ports with nmap, and writes `ip,mac,port,service` rows to a CSV. It uses everything from the last chapters: `ipconfig`, `ping`, `arp`, `xargs`, `awk`, `nmap` and `comm`.",
+    "line": 844
+   },
+   {
+    "t": "callout",
+    "kind": "warn",
+    "title": "Own network only",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Run this only on a network you administer. The script asks for confirmation and prints the range it will scan.",
+      "line": 1
+     }
+    ],
+    "line": 846
+   },
+   {
+    "t": "h",
+    "level": 3,
+    "text": "Step 1: Wake the ARP table",
+    "id": "step-1-wake-the-arp-table",
+    "line": 849
+   },
+   {
+    "t": "p",
+    "text": "A ping sweep sends one probe to every address in the /24. Even a device that ignores ping answers ARP, so the kernel's ARP table fills in. Try the sweep by hand (it takes a few seconds), then read the table:",
+    "line": 850
+   },
+   {
+    "t": "code",
+    "lang": "sh",
+    "attrs": {},
+    "code": "seq 1 254 | xargs -P 64 -I{} ping -c 1 -t 1 -q 192.168.1.{} > /dev/null 2>&1\narp -an",
+    "line": 852
+   },
+   {
+    "t": "h",
+    "level": 3,
+    "text": "Step 2: Extract live hosts",
+    "id": "step-2-extract-live-hosts",
+    "line": 857
+   },
+   {
+    "t": "p",
+    "text": "`arp -an` lines look like `? (192.168.1.50) at dc:a6:32:7e:41:b8 on en0 ifscope [ethernet]`. Unanswered entries say `(incomplete)`, and broadcast and multicast entries must go. Filter with awk and keep the IP and MAC as tab-separated fields:",
+    "line": 858
+   },
+   {
+    "t": "code",
+    "lang": "sh",
+    "attrs": {},
+    "code": "arp -an | awk -v p=\"(192.168.1.\" 'index($2, p) == 1 && $4 != \"(incomplete)\" && $2 !~ /\\.255\\)/ {gsub(/[()]/, \"\", $2); print $2 \"\\t\" $4}'",
+    "line": 860
+   },
+   {
+    "t": "h",
+    "level": 3,
+    "text": "Step 3: The script",
+    "id": "step-3-the-script",
+    "line": 864
+   },
+   {
+    "t": "p",
+    "text": "It also adds your own address, because the ARP table never lists the machine you are on.",
+    "line": 865
+   },
+   {
+    "t": "code",
+    "lang": "file",
+    "attrs": {
+     "name": "lan-inventory.zsh"
+    },
+    "code": "#!/bin/zsh\n# lan-inventory.zsh: list live hosts on YOUR OWN /24 and their open TCP ports.\n# Usage: ./lan-inventory.zsh [prefix]      e.g. ./lan-inventory.zsh 192.168.1\nsetopt pipefail\n\niface=$(route -n get default 2>/dev/null | awk '/interface:/ {print $2}')\nmyip=$(ipconfig getifaddr \"$iface\" 2>/dev/null)\nprefix=${1:-${myip%.*}}\n[[ -n $prefix ]] || { print -u2 \"cannot find a LAN address; pass a prefix like 192.168.1\"; exit 1; }\n\nread -q \"?Scan ${prefix}.0/24? Only do this on a network you own [y/N] \" || { print; exit 1; }\nprint\n\nout=inventory-$(date +%Y%m%d-%H%M).csv\narpmap=$(mktemp)\nhosts=$(mktemp)\ntrap 'rm -f $arpmap $hosts' EXIT\n\nprint -u2 \"1/3 sweeping ${prefix}.0/24 ...\"\nseq 1 254 | xargs -P 64 -I{} ping -c 1 -t 1 -q \"${prefix}.{}\" > /dev/null 2>&1\n\nprint -u2 \"2/3 reading the ARP table ...\"\narp -an | awk -v p=\"(${prefix}.\" \\\n  'index($2, p) == 1 && $4 != \"(incomplete)\" && $2 !~ /\\.255\\)/ {gsub(/[()]/, \"\", $2); print $2 \"\\t\" $4}' \\\n  | sort -t. -k4 -n > $arpmap\n[[ -n $myip && $myip == ${prefix}.* ]] && print \"${myip}\\tself\" >> $arpmap\ncut -f1 $arpmap | sort -t. -k4 -n -u > $hosts\nprint -u2 \"    $(wc -l < $hosts | tr -d ' ') hosts found\"\n\nprint -u2 \"3/3 scanning the top 100 TCP ports ...\"\nprint \"ip,mac,port,service\" > $out\nnmap -sT -n --open --top-ports 100 -iL $hosts -oG - 2> /dev/null \\\n  | awk -F'\\t' '\n      FNR == NR { mac[$1] = $2; next }\n      /Ports:/ {\n        split($1, h, \" \"); ip = h[2]\n        sub(/^Ports: /, \"\", $2); n = split($2, p, \", \")\n        for (i = 1; i <= n; i++) {\n          split(p[i], f, \"/\")\n          if (f[2] == \"open\") print ip \",\" mac[ip] \",\" f[1] \",\" f[5]\n        }\n      }' $arpmap - >> $out\n\nprint \"wrote $out\"\ncolumn -s, -t < $out",
+    "line": 867
+   },
+   {
+    "t": "code",
+    "lang": "sh",
+    "attrs": {},
+    "code": "chmod +x lan-inventory.zsh && ./lan-inventory.zsh",
+    "line": 915
+   },
+   {
+    "t": "code",
+    "lang": "term",
+    "attrs": {
+     "sample": true
+    },
+    "code": "$ ./lan-inventory.zsh\nScan 192.168.1.0/24? Only do this on a network you own [y/N] y\n1/3 sweeping 192.168.1.0/24 ...\n2/3 reading the ARP table ...\n    6 hosts found\n3/3 scanning the top 100 TCP ports ...\nwrote inventory-20261008-0941.csv\nip            mac                port  service\n192.168.1.1   a4:2b:b0:5c:11:9   53    domain\n192.168.1.1   a4:2b:b0:5c:11:9   80    http\n192.168.1.1   a4:2b:b0:5c:11:9   443   https\n192.168.1.50  dc:a6:32:7e:41:b8  22    ssh\n192.168.1.50  dc:a6:32:7e:41:b8  80    http\n192.168.1.60  0:11:32:aa:3:5d    445   microsoft-ds",
+    "line": 919
+   },
+   {
+    "t": "p",
+    "text": "macOS prints MAC addresses without leading zeros (`a4:2b:b0:5c:11:9`). They are still unique, but pad them if another tool needs the standard form.",
+    "line": 936
+   },
+   {
+    "t": "h",
+    "level": 3,
+    "text": "Step 4: Use the CSV",
+    "id": "step-4-use-the-csv",
+    "line": 938
+   },
+   {
+    "t": "p",
+    "text": "Everything from earlier chapters now applies to your own data:",
+    "line": 939
+   },
+   {
+    "t": "code",
+    "lang": "sh",
+    "attrs": {},
+    "code": "cut -d, -f1 inventory-*.csv | tail -n +2 | sort -u | wc -l\nawk -F, 'NR > 1 {print $4}' inventory-*.csv | sort | uniq -c | sort -rn\nawk -F, '$3 == 22 {print $1}' inventory-*.csv",
+    "line": 941
+   },
+   {
+    "t": "callout",
+    "kind": "tip",
+    "title": "Stretch goals",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Run it monthly and `diff` or `comm -13` the CSVs to catch new devices and new open ports. Add hostnames with `dscacheutil -q host -a ip_address` or `dig -x`. Rewrite the awk join in Python with `csv` ([Files and Regular Expressions](#py-files)), and use `socket.connect_ex` in a thread pool to replace nmap: you will build exactly that in [Python for networking](#py-net).",
+      "line": 1
+     }
+    ],
+    "line": 947
+   }
+  ],
+  "line": 838
+ }
+]

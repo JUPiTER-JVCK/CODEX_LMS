@@ -1,0 +1,69 @@
+[
+ {
+  "t": "h",
+  "level": 3,
+  "text": "Output formats",
+  "id": "output-formats",
+  "line": 520
+ },
+ {
+  "t": "p",
+  "text": "Humans read the normal output. Programs should read **XML** (`-oX`), which is stable and complete. The **greppable** format (`-oG`) is deprecated but convenient for one-liners, and one host fits on one line:",
+  "line": 522
+ },
+ {
+  "t": "code",
+  "lang": "text",
+  "attrs": {},
+  "code": "Host: 192.168.1.50 (pi.lan)\tStatus: Up\nHost: 192.168.1.50 (pi.lan)\tPorts: 22/open/tcp//ssh///, 80/open/tcp//http///, 8080/open/tcp//http-proxy///\tIgnored State: closed (997)",
+  "line": 524
+ },
+ {
+  "t": "anatomy",
+  "title": "Turn greppable nmap output into CSV",
+  "tokens": [
+   {
+    "tok": "nmap -sT -n --open",
+    "exp": "connect scan, no DNS, show only open ports"
+   },
+   {
+    "tok": "-iL lan-ips.txt",
+    "exp": "read targets from a file of your own LAN addresses"
+   },
+   {
+    "tok": "-oG -",
+    "exp": "greppable output to stdout"
+   },
+   {
+    "tok": "| awk -F'\\t'",
+    "exp": "split each line on tabs"
+   },
+   {
+    "tok": "'/Ports:/",
+    "exp": "only lines that have a Ports field"
+   },
+   {
+    "tok": "split($1, h, \" \")",
+    "exp": "the IP is the second word of the first field"
+   },
+   {
+    "tok": "split($2, p, \", \")",
+    "exp": "one array element per port entry"
+   },
+   {
+    "tok": "split(p[i], f, \"/\")",
+    "exp": "port is f[1], state f[2], service f[5]"
+   },
+   {
+    "tok": "print h[2] \",\" f[1] \",\" f[5]}",
+    "exp": "write ip,port,service"
+   }
+  ],
+  "line": 529
+ },
+ {
+  "t": "p",
+  "text": "The fields are separated by tabs. In the `Ports:` field each port is `port/state/protocol/owner/service/rpc/version`, so splitting on `/` gives the port number at position 1, the state at 2 and the service at 5. The awk in the card above relies on exactly this.",
+  "line": 541
+ }
+]

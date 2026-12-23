@@ -1,0 +1,34 @@
+[
+ {
+  "t": "h",
+  "level": 2,
+  "text": "Wireshark and tshark",
+  "id": "wireshark",
+  "line": 410
+ },
+ {
+  "t": "p",
+  "text": "`tcpdump` is the right tool for a quick look and for remote machines. For serious reading you want **Wireshark**: the same capture engine with a graphical interface that decodes thousands of protocols, colors by type, and lets you click a packet and see every field. **tshark** is its command-line twin, built for pipes.",
+  "line": 412
+ },
+ {
+  "t": "code",
+  "lang": "sh",
+  "attrs": {},
+  "code": "brew install --cask wireshark-app",
+  "line": 414
+ },
+ {
+  "t": "callout",
+  "kind": "mac",
+  "title": "Installing Wireshark with Homebrew",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "The Homebrew cask is called `wireshark-app` (older instructions say `wireshark`; if one name is not found, try the other with `brew search wireshark`). It installs `Wireshark.app` in `/Applications`, symlinks the command-line tools `tshark`, `dumpcap`, `capinfos`, `editcap` and `mergecap` into `/opt/homebrew/bin`, and runs two installers: **ChmodBPF**, which gives your admin account permission to capture without `sudo`, and one that adds Wireshark to the path. Enter your password when asked, and log out and back in (or reboot) if capturing says \"permission denied\". Do not also install the separate `wireshark-chmodbpf` cask; the two conflict. The plain `wireshark` formula is a command-line-only build and conflicts with the app.",
+    "line": 1
+   }
+  ],
+  "line": 418
+ }
+]

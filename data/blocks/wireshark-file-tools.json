@@ -1,0 +1,125 @@
+[
+ {
+  "t": "cmd",
+  "name": "capinfos",
+  "cat": "net-capture",
+  "os": "brew:wireshark",
+  "sum": "Print a summary of a capture file: packet count, duration, size and data rate.",
+  "syntax": "capinfos [-c] [-u] file.pcap...",
+  "how": [
+   {
+    "t": "p",
+    "text": "`capinfos` reads the headers of a capture file and reports facts about it without decoding every packet: file type, number of packets, time of the first and last packet, capture duration, bytes and average rates. Run it first on a file somebody gave you, to learn how big and how long it is before you open it. It ships with Wireshark and works on pcap and pcapng.",
+    "line": 1
+   }
+  ],
+  "tags": [
+   "pcap",
+   "summary"
+  ],
+  "see": [
+   "editcap",
+   "tshark"
+  ],
+  "flags": [
+   {
+    "f": "-c",
+    "d": "Show only the packet count."
+   },
+   {
+    "f": "-u",
+    "d": "Show only the capture duration in seconds."
+   }
+  ],
+  "examples": [
+   {
+    "kind": "ex",
+    "desc": "Summarise a capture",
+    "code": "capinfos trace.pcap",
+    "out": "",
+    "anat": null,
+    "line": 525
+   },
+   {
+    "kind": "pipe",
+    "desc": "Just the packet count as a number",
+    "code": "capinfos -c trace.pcap | awk -F: '/Number of packets/ {gsub(/ /, \"\", $2); print $2}'",
+    "out": "",
+    "anat": null,
+    "line": 527
+   }
+  ],
+  "gotchas": [
+   "`-c` still prints a label before the number, which is why the pipe above extracts it with awk."
+  ],
+  "notes": [],
+  "line": 515
+ },
+ {
+  "t": "cmd",
+  "name": "editcap",
+  "cat": "net-capture",
+  "os": "brew:wireshark",
+  "sum": "Copy a capture file while cutting it: split into pieces, keep a packet range or a time window.",
+  "syntax": "editcap [-c packets] [-r] [-A start -B stop] infile outfile [packet-range]",
+  "how": [
+   {
+    "t": "p",
+    "text": "`editcap` reads one capture file and writes another, optionally dropping or splitting packets on the way. It never changes the captured bytes, so it is a safe way to trim a huge file to the 30 seconds that matter, or to cut a file into pieces small enough for Wireshark to open quickly. With `-c N` it writes a series of output files of N packets each, numbering them for you.",
+    "line": 1
+   }
+  ],
+  "tags": [
+   "pcap",
+   "split",
+   "trim"
+  ],
+  "see": [
+   "capinfos",
+   "tcpdump"
+  ],
+  "flags": [
+   {
+    "f": "-c N",
+    "d": "Split into files of N packets each."
+   },
+   {
+    "f": "-r",
+    "d": "Keep (rather than delete) the listed packet ranges."
+   },
+   {
+    "f": "-A, -B TIME",
+    "d": "Keep only packets after / before a timestamp (`\"2026-10-08 09:50:00\"`)."
+   }
+  ],
+  "examples": [
+   {
+    "kind": "ex",
+    "desc": "Split a large capture into 1000-packet files",
+    "code": "editcap -c 1000 trace.pcap part.pcap",
+    "out": "",
+    "anat": null,
+    "line": 544
+   },
+   {
+    "kind": "ex",
+    "desc": "Keep only packets 100 to 200",
+    "code": "editcap -r trace.pcap slice.pcap 100-200",
+    "out": "",
+    "anat": null,
+    "line": 546
+   },
+   {
+    "kind": "pipe",
+    "desc": "Split, then count packets in each piece",
+    "code": "editcap -c 500 trace.pcap part.pcap && for f in part_*.pcap; do print \"$f $(tcpdump -nn -r $f 2> /dev/null | wc -l)\"; done",
+    "out": "",
+    "anat": null,
+    "line": 548
+   }
+  ],
+  "gotchas": [],
+  "notes": [],
+  "line": 533
+ }
+]

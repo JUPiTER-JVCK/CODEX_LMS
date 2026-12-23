@@ -1,0 +1,51 @@
+[
+ {
+  "t": "h",
+  "level": 3,
+  "text": "A short list of safe NSE scripts",
+  "id": "a-short-list-of-safe-nse-scripts",
+  "line": 507
+ },
+ {
+  "t": "p",
+  "text": "NSE scripts are grouped in categories. The ones that only read and do not attack are `default`, `safe` and `discovery`. Avoid `intrusive`, `brute`, `dos` and `exploit` entirely unless you are doing authorized testing with a plan.",
+  "line": 509
+ },
+ {
+  "t": "table",
+  "head": [
+   "Script",
+   "What it reads",
+   "Example"
+  ],
+  "rows": [
+   [
+    "`http-title`",
+    "the `<title>` of a web page",
+    "`nmap -p 80,8080 --script http-title {{labhost}}`"
+   ],
+   [
+    "`ssh-hostkey`",
+    "the SSH host key fingerprints",
+    "`nmap -p 22 --script ssh-hostkey {{labhost}}`"
+   ],
+   [
+    "`ssl-cert`",
+    "the TLS certificate on a port",
+    "`nmap -p 443 --script ssl-cert {{labhost}}`"
+   ],
+   [
+    "`banner`",
+    "the first bytes a service sends",
+    "`nmap -p 21,22,25 --script banner {{labhost}}`"
+   ],
+   [
+    "`broadcast-dhcp-discover`",
+    "which DHCP server answers",
+    "`sudo nmap --script broadcast-dhcp-discover`"
+   ]
+  ],
+  "title": "",
+  "line": 511
+ }
+]

@@ -35,6 +35,7 @@ blocks = [
             'and even a scan "just to look" can trip alarms or knock over fragile devices such as printers, cameras and old IoT gear. A professional test starts with a written **scope**: the ranges, the dates, the techniques '
             'allowed and a contact to call if something breaks. For practice, use your own home network, virtual machines you create, or a target that explicitly invites it (the Nmap project runs `scanme.nmap.org` for light, '
             'courteous scans; read its page first).'),
+    *BLOCKS('nmap-ethics'),
 
     H2('What nmap does, in order', 'phases'),
     P('''A single `nmap` command is a pipeline of up to eleven phases, and most of its options simply switch phases on or off or change how one of them behaves. Knowing the order explains a lot: why `-Pn` can make a scan much slower
@@ -43,6 +44,7 @@ blocks = [
     WIDGET('nmexplain'),
     P('''Install nmap with Homebrew: `brew install nmap`. Run it as an ordinary user and it uses the operating system\'s connection calls; run it with `sudo` and it crafts raw packets, which unlocks the SYN scan, UDP scans, ARP discovery and
     OS detection. Check the version with `nmap --version`; options and script lists change between releases.'''),
+    *BLOCKS('nmap-phases'),
 
     H2('Host discovery: is anything there?', 'discovery'),
     P('''Before it probes ports, nmap decides which of your targets are alive, because a /24 has 254 addresses and most of a home network is empty. What it sends depends on two things: whether the target is on your own Ethernet segment, and whether you are root.
@@ -158,6 +160,7 @@ blocks = [
         gotchas=['The small `win=1024` and the `<mss 1460>` option on SYN probes are nmap\'s own habits. They are a well-known fingerprint that defenders sometimes match on.',
                  'On a loopback scan the replies look as if they came from the scanner, because both ends are the same machine.'],
         see=['tcpdump', 'tshark', 'nmap'], tags=['scan', 'debug']),
+    *BLOCKS('nmap-scan-types'),
 
     H2('Choosing targets, ports and speed', 'targets'),
     P('''Two small decisions shape every scan: what to aim at and how hard to push. Targets can be written as a name, an address, a CIDR block, a range, or read from a file. Ports default to the 1000 most frequently open (from nmap\'s own
@@ -278,8 +281,10 @@ blocks = [
                  'The `external` category sends data to third parties (whois servers, online APIs). Never use it on a target whose details you must keep private.',
                  'Scripts you did not read can do whatever the Lua code says. Install them only from sources you trust.'],
         see=['nmap -sV', 'nmap', 'curl'], tags=['scan', 'nse']),
+    *BLOCKS('nmap-scripts'),
 
     H2('Output you can keep, parse and compare', 'output'),
+    *BLOCKS('nmap-reading'),
     P('''Reading a scan on screen is a start. The value comes from keeping results and comparing them. Nmap writes three formats, and `-oA name` writes all three at once as `name.nmap`, `name.gnmap` and `name.xml`.'''),
     TABLE(['Format', 'Option', 'Best for'], [
         ['Normal', '`-oN file`', 'people: the same text you see on screen'],
@@ -293,6 +298,7 @@ blocks = [
         Host: 192.168.1.50 (pi.lan)	Status: Up
         Host: 192.168.1.50 (pi.lan)	Ports: 22/open/tcp//ssh///, 80/open/tcp//http///, 8080/open/tcp//http-proxy///
     '''),
+    *BLOCKS('nmap-output'),
     P('''XML is the format for programs, and Python can read it with the standard library. Run this: the sample is a trimmed `-oX` file for two of the lab hosts. Each `<host>` has an `<address>`, optional `<hostnames>` and a `<ports>` list, and each `<port>` has a `<state>` and
     an optional `<service>`. Change `open` to `filtered` and run it again to see the report change.'''),
     RUN(X('''
@@ -373,6 +379,7 @@ blocks = [
     P('''A scan leaves traces in three places: the logs of the services it touched, the firewall\'s logs and a packet capture. Knowing the traces helps you detect scans, and it tells you what *your own* scans look like to anyone watching.'''),
     P('''**Service logs.** A connect scan or `-sV` opens real connections, so programs see them. A scan of SSH leaves lines such as `Did not receive identification string from 192.168.1.23 port 56310` in the SSH log, and a scan of a web server leaves requests for `/` or no request at all,
     only connections that opened and closed.'''),
+    *BLOCKS('nmap-footprint'),
     P('''**Packet capture.** In Wireshark or `tshark` (see [Wireshark, Case 2](#wireshark)), a scan stands out by its shape: **one source, many destination ports, in a few milliseconds, mostly SYNs and resets**. Each scan type also has its own signature:'''),
     TABLE(['Scan', 'What is in the capture', 'Display filter'], [
         ['SYN or connect', 'many SYNs from one address to many ports; RST/ACK from closed ports', '`tcp.flags.syn == 1 && tcp.flags.ack == 0`'],
@@ -426,6 +433,8 @@ blocks = [
        '**Running a scan as a user and expecting SYN, ARP, UDP or OS detection:** they need `sudo`.',
        '**Comparing scans made with different options,** then wondering why the network "changed".',
        '**Never writing down scope.** The one scan that goes wrong will be the one you cannot justify.'),
+
+    *BLOCKS('nmap-pipes'),
 
     H2('Practice', 'practice'),
     EX('nmap-ex-pick-the-scan', 'Pick the scan', 'think',
@@ -632,6 +641,7 @@ grep -c "^22/tcp" scan.txt''',
        hints=['A host name is on the `Nmap scan report` line; ports are on the lines below it, so remember the last host seen.', '`grep -c` counts matching lines.'],
        why='''A scan file is a stream of lines in which the context (the host) comes first and the details follow. `awk` is built for that: set a variable on the header line and use it on the lines that follow.''',
        verify='''awk '/^Nmap scan report/ {host=$5} /^445\\/tcp +open/ {print host}' scan.txt | grep -q "nas.lan" && echo OK'''),
+    *BLOCKS('nmap-exercises'),
     CHECK('nmap-ch-nmap-checkpoint', 'Nmap checkpoint',
           Q('You run a UDP scan and port 161 comes back `open|filtered`. What does that mean?',
             [('It is open', False), ('It is closed', False), ('Nmap got no answer: the port may be open or a firewall may have dropped the probe', True), ('The host is down', False)],
@@ -650,7 +660,9 @@ grep -c "^22/tcp" scan.txt''',
             '`default` and `safe` read what services volunteer. `vuln`, `brute`, `dos`, `exploit` and `intrusive` can lock accounts, crash services or look like an attack and need explicit permission.'),
           Q('You compare Monday\'s and Friday\'s scans with `ndiff` and it prints a new `3306/tcp open mysql` on the NAS. What is your next step?',
             [('Ignore it: the NAS is yours', False), ('Find out who or what started it and whether it should be reachable, then fix or document it', True), ('Block the whole subnet', False), ('Delete the scan files', False)],
-            'A new open port is exactly what a baseline exists to reveal. A database listening on the network is a classic exposure: find out what changed, and either close it or restrict it to the hosts that need it.')),
+            'A new open port is exactly what a baseline exists to reveal. A database listening on the network is a classic exposure: find out what changed, and either close it or restrict it to the hosts that need it.'),
+          *BLOCKS('nmap-questions')),
+    *BLOCKS('nmap-inventory'),
     PROJECT('nmap-pr-exposure-report', 'Exposure report for your home network', 'intermediate', 75,
             ['nmap', 'ndiff', 'XML parsing', 'reporting', 'Wireshark'],
             P('''Produce a one-page report of what your home network exposes, with evidence, and a way to find out when it changes. Everything here targets devices you own. Write down your scope first: the ranges, the date and the techniques you will use.'''),
@@ -675,6 +687,7 @@ grep -c "^22/tcp" scan.txt''',
     SH('nmap -sn 192.168.1.0/24'),
     P('''Host discovery only, no ports. On your own network it uses ARP, which a host firewall cannot block. How many hosts are up, and is there one you do not recognise?'''),
     H3('2. Scan one host'),
+    *BLOCKS('nmap-self-scan'),
     SH('nmap 192.168.1.1'),
     P('''Read the `PORT STATE SERVICE` table: `open` means something answered, `closed` means the host replied but nothing listens, `filtered` means a firewall dropped the probe. Should your router's admin page be reachable from the whole network?'''),
     H3('3. Identify the software, and keep the result'),

@@ -1,0 +1,75 @@
+[
+ {
+  "t": "h",
+  "level": 2,
+  "text": "Pipe recipes",
+  "id": "pipe-recipes",
+  "line": 634
+ },
+ {
+  "t": "p",
+  "text": "The data is `scan.txt` in the lab, so these run in the practice terminal below and on the real nmap output of your own network alike.",
+  "line": 636
+ },
+ {
+  "t": "code",
+  "lang": "term",
+  "attrs": {
+   "sim": true,
+   "filled": true
+  },
+  "code": "$ cd ~/lab\n$ awk '/^Nmap scan report/ {host=$NF; gsub(/[()]/,\"\",host)} /^[0-9]+\\/tcp +open/ {print host, $1, $3}' scan.txt\n192.168.1.1 53/tcp domain\n192.168.1.1 80/tcp http\n192.168.1.1 443/tcp https\n192.168.1.50 22/tcp ssh\n192.168.1.50 80/tcp http\n192.168.1.50 8080/tcp http-proxy\n192.168.1.60 22/tcp ssh\n192.168.1.60 139/tcp netbios-ssn\n192.168.1.60 445/tcp microsoft-ds\n192.168.1.60 5000/tcp upnp\n192.168.1.70 631/tcp ipp\n192.168.1.70 9100/tcp jetdirect\n192.168.1.90 8123/tcp polipo\n$ awk '/\\/tcp +open/ {print $1}' scan.txt | sort | uniq -c | sort -rn | head -3\n   2 80/tcp\n   2 22/tcp\n   1 9100/tcp\n$ grep -B8 '22/tcp' scan.txt | grep 'scan report'\nNmap scan report for pi.lan (192.168.1.50)\nNmap scan report for nas.lan (192.168.1.60)\n$ awk '/^Nmap scan report/ {host=$NF; gsub(/[()]/,\"\",host)} /^[0-9]+\\/tcp +open/ {split($1,a,\"/\"); print host \",\" a[1] \",\" $3}' scan.txt\n192.168.1.1,53,domain\n192.168.1.1,80,http\n192.168.1.1,443,https\n192.168.1.50,22,ssh\n192.168.1.50,80,http\n192.168.1.50,8080,http-proxy\n192.168.1.60,22,ssh\n192.168.1.60,139,netbios-ssn\n192.168.1.60,445,microsoft-ds\n192.168.1.60,5000,upnp\n192.168.1.70,631,ipp\n192.168.1.70,9100,jetdirect\n192.168.1.90,8123,polipo",
+  "line": 638
+ },
+ {
+  "t": "p",
+  "text": "Each is a pattern you can reuse:",
+  "line": 646
+ },
+ {
+  "t": "ol",
+  "items": [
+   {
+    "text": "**Flatten.** The first `awk` remembers the current host in a variable and prints it on every open-port line. Reports are multi-line, and flattening them to one row per port makes everything after it a simple pipeline.",
+    "children": []
+   },
+   {
+    "text": "**Count by key.** `sort | uniq -c | sort -rn` ranks ports by how many hosts have them open. Two hosts expose `22` and `80`.",
+    "children": []
+   },
+   {
+    "text": "**Find the owner of a fact.** `grep -B8` shows the 8 lines before a match, so it reaches back to the report header. It is a quick-and-dirty join; the flatten step is more reliable.",
+    "children": []
+   },
+   {
+    "text": "**Make CSV.** Split the `22/tcp` field on `/` and join with commas, and the result opens in a spreadsheet or loads into Python's `csv`.",
+    "children": []
+   }
+  ],
+  "line": 648
+ },
+ {
+  "t": "h",
+  "level": 3,
+  "text": "Diff two scans",
+  "id": "diff-two-scans",
+  "line": 653
+ },
+ {
+  "t": "p",
+  "text": "The best use of nmap for a home network is a baseline. Save a scan today, scan again next month, and let `diff` list what changed. Sort first so that order differences do not count:",
+  "line": 655
+ },
+ {
+  "t": "code",
+  "lang": "sh",
+  "attrs": {},
+  "code": "sudo nmap -sT -n --open {{subnet}} -oG - | awk -F'\\t' '/Ports:/ {split($1, h, \" \"); sub(/^Ports: /, \"\", $2); n = split($2, p, \", \"); for (i = 1; i <= n; i++) {split(p[i], f, \"/\"); if (f[2] == \"open\") print h[2] \" \" f[1]}}' | sort > scan-today.txt\ndiff scan-last-month.txt scan-today.txt\ncomm -13 scan-last-month.txt scan-today.txt",
+  "line": 657
+ },
+ {
+  "t": "p",
+  "text": "`diff` shows every change with `<` for old and `>` for new. `comm -13` prints only lines that appear in the second file alone: the **new** open ports, which are the ones to investigate. Run `comm -23` for ports that disappeared.",
+  "line": 663
+ }
+]
