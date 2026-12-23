@@ -503,7 +503,7 @@
   },
   {
    "t": "p",
-   "text": "`ipconfig getifaddr en0` prints `169.254.87.201`. DHCP got no reply: the router's DHCP server is off, its lease pool is full, or the link drops frames. Fix: renew the lease (see [Fixes](#fixes)), then look at the router. `ipconfig getpacket en0` shows the last DHCP reply when there was one.",
+   "text": "`ipconfig getifaddr en0` prints `169.254.87.201`. DHCP got no reply: the router's DHCP server is off, its lease pool is full, or the link drops frames. Fix: renew the lease (see [Common Mac Errors and Fixes](#fixes)), then look at the router. `ipconfig getpacket en0` shows the last DHCP reply when there was one.",
    "line": 224
   },
   {
@@ -2005,7 +2005,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [Wi-Fi](#wifi) opens five chapters on networks without a cable. If you want to write programs first, go to [Python: getting started](#py-start), which begins the Python part of the book, where you will rebuild these tools in a language that handles structure, errors and data far better than shell scripts do.",
+   "text": "You have a method now, and a shell script that walks it for you. Next: [Python for Networking](#py-net) rebuilds these tools in a language that handles structure, errors and data far better than shell scripts do. Networks without a cable come later, beginning with [Radio from the Ground Up](#rf-physics) and [Wi-Fi](#wifi).",
    "line": 1020
   }
  ],

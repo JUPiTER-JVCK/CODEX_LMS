@@ -38,6 +38,8 @@ export interface LayoutCtx {
   prev?: { id: string; title: string };
   next?: { id: string; title: string };
   partTitle?: string;
+  /** The second part that lists the chapter, if any. */
+  alsoTitle?: string;
 }
 
 export interface Doc {
@@ -474,7 +476,7 @@ export function layoutChapter(c: Chapter, ctx: LayoutCtx): Doc {
   // header
   const ids = itemIds(c);
   const done = ids.filter((i) => ctx.isDone(i)).length;
-  const meta = flowLabels([c.num >= 0 ? `CHAPTER ${String(c.num).padStart(2, "0")}` : "TOOLS", ctx.partTitle?.toUpperCase() ?? "", c.time ? `${c.time} MIN` : "", c.level?.toUpperCase() ?? ""].filter(Boolean), w, w >= 60 ? "  ·  " : " · ");
+  const meta = flowLabels([c.num >= 0 ? `CHAPTER ${String(c.num).padStart(2, "0")}` : "TOOLS", ctx.partTitle?.toUpperCase() ?? "", ctx.alsoTitle ? `ALSO IN ${ctx.alsoTitle.toUpperCase()}` : "", c.time ? `${c.time} MIN` : "", c.level?.toUpperCase() ?? ""].filter(Boolean), w, w >= 60 ? "  ·  " : " · ");
   B.push({ spans: [] });
   for (const m of meta) B.push({ spans: [txt(m, { fg: "dim", b: true })] });
   for (const l of wrapSpans([txt(c.title, { fg: "fg", b: true })], w)) B.push({ spans: l });

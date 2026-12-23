@@ -2,7 +2,7 @@
  "id": "py-oop",
  "title": "Classes and Idiomatic Python",
  "sub": "Model hosts, ports and networks as types, then use dunder methods, dataclasses, generators, decorators and context managers",
- "part": "py",
+ "part": "code",
  "num": "",
  "time": 70,
  "level": "intermediate",
@@ -2862,7 +2862,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [Data Structures](#structures) and [Algorithms](#algorithms) show why the shape of your data decides how fast your program is. Then [Python for Networking](#py-net) puts these models to work: sockets, a port scanner, parallel probes with threads, and parsing real network data into `Host` and `ScanResult` objects.",
+   "text": "Next: [Data Structures](#structures) and [Algorithms](#algorithms) show why the shape of your data decides how fast your program is. Later, [Python for Networking](#py-net) puts these models to work: sockets, a port scanner, parallel probes with threads, and parsing real network data into `Host` and `ScanResult` objects.",
    "line": 2487
   }
  ],

@@ -12,7 +12,7 @@ blocks = [
 
     H2('A shelf of boxes', 'shelf'),
     P('''Think of a shelf with numbered slots. A list is a row of boxes, and each one has a **position number**, called its **index**. You read one by writing the list's name and the index in square brackets. As in
-    the last chapter, counting starts at **zero**: the first item is index 0. In the stepper the numbers are drawn above each slot, so you can see them.'''),
+    [Loops](#code-loops), counting starts at **zero**: the first item is index 0. In the stepper the numbers are drawn above each slot, so you can see them.'''),
     STEP('Reading items by position',
          '''
          route = ["north", "east", "east"]
@@ -277,8 +277,7 @@ blocks = [
 
     H2('Where this goes next', 'next'),
     P('''A list finds things by **position**, and often that is not what you have. You know the name of a thing, and you want its details: the weight of the parcel labelled `A`, the address for a name. That is a
-    **look-up table**, the [next chapter](#code-dicts). Lists already appeared in the shell, where a list of words is what `for f in *.log` loops over ([Shell Scripting](#scripting)), and they carry on in the Python part
-    ([Python Data Structures](#py-data): slicing, comprehensions, sorting) and in JavaScript ([JavaScript in Depth](#js-deeper): `map`, `filter`, `reduce`).'''),
+    **look-up table**, the [next chapter](#code-dicts). Lists already appeared in the shell, where a list of words is what `for f in *.log` loops over ([Shell Scripting](#scripting)), and they carry on in the Python chapters ([Python Data Structures](#py-data): slicing, comprehensions, sorting) and in JavaScript ([JavaScript in Depth](#js-deeper): `map`, `filter`, `reduce`).'''),
 ]
 
 terms = [

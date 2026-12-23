@@ -2,7 +2,7 @@
  "id": "py-files",
  "title": "Files and Regular Expressions",
  "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
- "part": "py",
+ "part": "code",
  "num": "",
  "time": 75,
  "level": "core",

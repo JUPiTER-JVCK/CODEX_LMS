@@ -2,7 +2,7 @@
  "id": "py-start",
  "title": "Getting Started with Python",
  "sub": "Install, run, isolate and debug your first Python programs in Terminal and PyCharm",
- "part": "py",
+ "part": "code",
  "num": "",
  "time": 50,
  "level": "basics",
@@ -27,7 +27,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "If you did the [Learn to Code](#code-hello) part you have already written Python: variables, decisions, loops, functions, lists, dictionaries and a class. This part starts with the interpreter and your tools and goes much deeper into each of those. If you skipped that part and the next chapters move quickly, its first few chapters are an easy way in.",
+     "text": "If you did the ten chapters that begin with [Meet Bit: Your First Program](#code-hello), you have already written Python: variables, decisions, loops, functions, lists, dictionaries and a class. The Python chapters start with the interpreter and your tools and go much deeper into each of those. If you skipped Bit and the next chapters move quickly, the first few of those ten are an easy way in.",
      "line": 1
     }
    ],

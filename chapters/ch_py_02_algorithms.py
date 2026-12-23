@@ -26,7 +26,7 @@ blocks = [
     '''),
     P('`make`, `npm`, [Terraform](#terraform) and every CI system work like this. The module `graphlib` has been in Python since 3.9.'),
     H3('The shortest way, with a sense of direction'),
-    P('Breadth-first search spreads like water, in all directions equally. Dijkstra’s method does the same with roads of different length. You saw it [among routers](#routing/learning). Both also look behind them, although the destination lies ahead. **A*** adds an estimate of the remaining distance and tries first what looks good in total.'),
+    P('Breadth-first search spreads like water, in all directions equally. Dijkstra’s method does the same with roads of different length. You will meet it again [among routers](#routing/learning). Both also look behind them, although the destination lies ahead. **A*** adds an estimate of the remaining distance and tries first what looks good in total.'),
     LAB('astar', 'Paint a wall and compare how many squares each method touches. Then build a dead end that lures A* in.'),
     EX('algo-ex-astar', 'Find the way', 'py',
        'Write `path(grid, start, goal)`. `grid` is a list of strings, `#` is a wall. Moves go up, down, left and right and cost 1. Positions are `(row, column)`. Return the list of positions from start to goal, or `None`. Use a heap with entries `(cost so far + estimate, cost so far, position)`. The estimate is the difference in rows plus the difference in columns.',
@@ -240,7 +240,7 @@ blocks = [
     '''),
     P('Point it at a Python project of yours: it finds circular imports. The [tutorial of networkx](https://networkx.org/documentation/stable/tutorial.html) shows the rest. For practice in small bites, [Advent of Code](https://adventofcode.com/) publishes a set of puzzles every December, and nearly every one is something from this chapter in disguise. Red Blob Games explains [A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html) better than any textbook.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Python for Networking](#py-net).'),
+    P('You can now choose how data is arranged while a program runs. When the program ends, only a file remains, and somebody else has to make sense of its bytes. Next: [File Formats](#formats) shows how a program knows what they mean.'),
 ]
 
 CHAPTER = chapter('algorithms', 'Algorithms: Eight Ideas That Keep Coming Back',
@@ -254,4 +254,4 @@ CHAPTER = chapter('algorithms', 'Algorithms: Eight Ideas That Keep Coming Back',
                            ('edit distance', 'the least number of changes that turn one text into another'),
                            ('minimax', 'choosing the move that is best if the opponent also plays best'),
                            ('NP-hard', 'belonging to a large family of problems for which nobody knows a fast exact method')],
-                  part='py', file='27b-algorithms.gm')
+                  part='code', file='27b-algorithms.gm')

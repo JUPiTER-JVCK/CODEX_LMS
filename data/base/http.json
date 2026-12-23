@@ -2824,7 +2824,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [Ports and Scanning](#ports) goes below HTTP to the sockets themselves: which ports are listening on your Mac and your LAN, who owns them, and how to find them with `lsof`, `nc` and `nmap`.",
+   "text": "On one connection, HTTP/1.1 answers one question after the other. Next: [HTTP/2, QUIC and HTTP/3](#webproto) shows how a page gets around that queue.",
    "line": 1130
   }
  ],

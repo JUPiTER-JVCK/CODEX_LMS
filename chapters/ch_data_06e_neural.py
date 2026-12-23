@@ -182,7 +182,7 @@ blocks = [
     '''),
     P('`loss.backward()` is the `Value.backward()` from above. Everything else you have now built yourself once. To go further, read [Neural Networks and Deep Learning](https://neuralnetworksanddeeplearning.com/), a free book that spends its whole length on this one data set.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Computer Vision](#opencv) works with pictures without learning, and [AI Foundations](#ai-foundations) turns to networks that read text.'),
+    P('Your network looks at one picture of a fixed size and names it. A sentence has no fixed size, and the meaning of a word depends on the others. Next: [AI Foundations: Models, Tokens and Weights](#ai-foundations) turns to networks that read text.'),
 ]
 
 CHAPTER = chapter('ml-neural', 'Neural Networks from Scratch',

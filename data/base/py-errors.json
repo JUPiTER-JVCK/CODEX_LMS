@@ -2,7 +2,7 @@
  "id": "py-errors",
  "title": "Errors, Debugging & Testing",
  "sub": "Handle failures on purpose, read any traceback, step through code with pdb and PyCharm, and prove your functions work with tests",
- "part": "py",
+ "part": "code",
  "num": "",
  "time": 55,
  "level": "core",
@@ -2737,7 +2737,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The saved `~/lab/ping.log` is the output of `ping -c 10 example.com` on macOS: a header, ten lines with a time per reply (one is a timeout), then a statistics block. You will write a parser that turns it into numbers, rejects damaged lines with a clear error, and has tests that prove both. This module feeds the `latency-log` idea from the networking part and the `netkit` capstone.",
+     "text": "The saved `~/lab/ping.log` is the output of `ping -c 10 example.com` on macOS: a header, ten lines with a time per reply (one is a timeout), then a statistics block. You will write a parser that turns it into numbers, rejects damaged lines with a clear error, and has tests that prove both. The same numbers return later in `latency-log`, which you build in [Reachability, Latency & Path](#net-reach), and in the `netkit` capstone.",
      "line": 1693
     },
     {

@@ -1,0 +1,32 @@
+{
+ "unit": "T23",
+ "task": "2.3 Repair the transitions",
+ "ledger": "docs/restructure/notes/T23.csv (append the rows to ledger.csv)",
+ "locked": [
+  {
+   "box": "2d4dcacb7084",
+   "chapter": "wifi",
+   "kind": "warn",
+   "title": "Only test what is yours",
+   "old": "Everything in these chapters runs on **capture files that come with the book** or on equipment you own. Listening to, joining or interfering with someone else's wireless network is illegal in most places, even if it is \"open\". [Rules, Law and Your Lab](#hack-rules) explains scope and authorisation; the last chapter of this section shows what a proper wireless assessment looks like.",
+   "new": "Everything in these chapters runs on **capture files that come with the book** or on equipment you own. Listening to, joining or interfering with someone else's wireless network is illegal in most places, even if it is \"open\". [Rules, Law and Your Lab](#hack-rules) explains scope and authorisation; [Testing Wireless Security](#wltest) shows what a proper wireless assessment looks like.",
+   "why": "wltest is no longer the last chapter of the part (rf-capstone is), and \"section\" now means the heading Wi-Fi in the contents, to which wltest does not belong."
+  }
+ ],
+ "errata": [
+  {
+   "chapter": "formats",
+   "place": "glossary-and-next-steps",
+   "text": "The link to itp-magic reads \"P01: What Is This File, Really?\". The chapter is called \"P01: What Is Really on This USB Stick?\"."
+  }
+ ],
+ "questions": [
+  "The checkpoint at the end of code-capstone is called \"Learn to Code review\", after the old part. Titles were not to be changed. Proposal: \"First programs review\".",
+  "The heading \"Glossary and the end of the section\" in wltest is not quite right any more, because rf-capstone follows. Title and ID were left alone."
+ ],
+ "phase3": [
+  "hack-rules says \"the first of twelve chapters\". That is true until hack-identity and hack-modern are absorbed.",
+  "rfdev-layers is absorbed. Then the closing paragraphs of lowpower and rfdev-nrf, which link to it, have to change.",
+  "sdr-basics uses the evidence labels [DS] and [LD] before rfdev-alfa/evidence explains them, and says where they are explained. C45 moves the explanation to rf-physics."
+ ]
+}

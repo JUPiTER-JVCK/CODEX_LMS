@@ -86,7 +86,7 @@ blocks = [
        '**Find the way in** and close it, otherwise they will be back tomorrow.',
        '**Clean up and restore**, from a state you trust, and change every secret that was within reach.',
        '**Write it down.** What happened, what was noticed when, which rule was missing. Blame nobody. Then write the rule.'),
-    P('The last step closes the circle. The attack exercises in [Ethical Hacking](#hack-blue) end the same way: every successful attack becomes a detection that would have caught it.'),
+    P('The last step closes the circle. The attack exercises in [Ethical Hacking](#hack-blue), later in the book, end the same way: every successful attack becomes a detection that would have caught it.'),
     H2('Practice', 'practice'),
     CHECK('secdet-check', 'Check your understanding',
           Q('Which detail costs an attacker the most to change?', [('The way they work', True), ('The IP address', False), ('The hash of their tool', False)], 'Addresses and hashes change in seconds, habits do not.'),

@@ -111,7 +111,7 @@
   },
   {
    "t": "p",
-   "text": "The **bind address** decides who can reach a server. It is the most important setting in any server's configuration and the reason `--bind 127.0.0.1` appeared in the last chapter.",
+   "text": "The **bind address** decides who can reach a server. It is the most important setting in any server's configuration and the reason [HTTP and TLS](#http) starts its test server with `--bind 127.0.0.1`.",
    "line": 51
   },
   {
@@ -2430,7 +2430,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Run it monthly and `diff` or `comm -13` the CSVs to catch new devices and new open ports. Add hostnames with `dscacheutil -q host -a ip_address` or `dig -x`. Rewrite the awk join in Python with `csv` once you reach the Python chapters, and use `socket.connect_ex` in a thread pool to replace nmap: you will build exactly that in [Python for networking](#py-net).",
+       "text": "Run it monthly and `diff` or `comm -13` the CSVs to catch new devices and new open ports. Add hostnames with `dscacheutil -q host -a ip_address` or `dig -x`. Rewrite the awk join in Python with `csv` ([Files and Regular Expressions](#py-files)), and use `socket.connect_ex` in a thread pool to replace nmap: you will build exactly that in [Python for networking](#py-net).",
        "line": 1
       }
      ],
@@ -2546,7 +2546,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [TCP](#tcp) opens the connection you just probed and shows how a reliable stream is made from packets that get lost. After it, [Packet Capture](#capture) shows the same traffic from the inside: you will watch the SYN, SYN+ACK and ACK of a real connection, and the DNS lookup before it, in tcpdump and Wireshark.",
+   "text": "Next: [TCP](#tcp) opens the connection you just probed and shows how a reliable stream is made from packets that get lost. Later, [Packet Capture](#capture) shows the same traffic from the inside: you will watch the SYN, SYN+ACK and ACK of a real connection, and the DNS lookup before it, in tcpdump and Wireshark.",
    "line": 974
   }
  ],

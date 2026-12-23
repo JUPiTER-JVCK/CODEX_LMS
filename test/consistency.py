@@ -6,6 +6,8 @@ usage: python3 test/consistency.py [ROW ...]        (needs npm ci, but neither a
 import concurrent.futures, json, os, queue, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import restructure as R
 WORKERS = 4
 problems = []
 
@@ -116,11 +118,15 @@ def places():
 
 
 def backward():
-    """(position of a paragraph in the last chapter of data/base/, the chapter it points back to): one that comes after `dns`."""
+    """(position of a paragraph in the last chapter of data/base/, the chapter it points back to): one that comes after `dns`.
+    The paragraph is one of the old book, word for word. The tool knows where such a text stood, and not where a new one belongs."""
     at = places()
+    with open(os.path.join(ROOT, 'docs/restructure/baseline.json'), encoding='utf-8') as f:
+        base = json.load(f)
+    old = {i['key'] for i in base['items']}
     with open(os.path.join(ROOT, NEXT), encoding='utf-8') as f:
         for i, b in enumerate(json.load(f)['blocks']):
-            if b['t'] == 'p':
+            if b['t'] == 'p' and {i['key'] for i in R.items({'chapters': [{'id': 'next', 'blocks': [b], 'terms': []}], 'missions': []}, base['titles'])} <= old:
                 for to in re.findall(r'\]\(#([\w-]+)\)', b['text']):
                     if at.get(to, 999) < at['next'] and at.get(to, 0) > at['dns']:
                         return i, to
@@ -287,7 +293,7 @@ with tempfile.TemporaryDirectory() as tmp, concurrent.futures.ThreadPoolExecutor
             toc = json.loads(r.read('dist/toc.json'))
             for c in toc['chapters']:
                 if c['id'] == 'pr-backup':
-                    c['also'] = {'part': 'zsh', 'group': 'Projects'}
+                    c['also'] = {'part': 'zsh', 'group': 'Something to build'}      # not the group of the real book
             r.write('dist/toc.json', json.dumps(toc, ensure_ascii=False))
             page = 'docs/wiki/Curriculum-and-Book-Map.md'
             for name in (page, 'docs/wiki/Field-Projects-and-iTERMiNAL.md'):
@@ -316,7 +322,7 @@ with tempfile.TemporaryDirectory() as tmp, concurrent.futures.ThreadPoolExecutor
         first, page, again, audit = borrowed(listings)
         with open(os.path.join(ROOT, 'data/parts.json'), encoding='utf-8') as f:
             shell = page[page.index(f"## {dict(json.load(f))['zsh']}\n") + 3:].split('\n## ')[0]
-        expect(first == 1 and again == 0 and re.search(r'Also listed here.*Projects.*`#pr-backup`', shell, re.S), 'the curriculum page lists a chapter in its second part too')
+        expect(first == 1 and again == 0 and re.search(r'Also listed here.*Something to build.*`#pr-backup`', shell, re.S), 'the curriculum page lists a chapter in its second part too')
         expect(audit[0] == 0, f'and audit_phase9.py still counts every chapter once {audit[1][-200:] if audit[0] else ""}')
         code, said, same = borrowed(field)
         expect(code == 0 and same, f'the Field Projects page gets its table from the part `field` {said if code else ""}')

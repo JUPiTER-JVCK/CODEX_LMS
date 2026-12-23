@@ -28,7 +28,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Variables, decisions, loops and functions are the four ideas behind every script, and this chapter teaches each of them as it goes. If they are completely new, carry on here and meet them again, slowly and with pictures of the program running, in Python and JavaScript in the [Learn to Code](#code-hello) part that comes right after the shell part.",
+     "text": "Variables, decisions, loops and functions are the four ideas behind every script, and this chapter teaches each of them as it goes. If they are completely new, carry on here and meet them again, slowly and with pictures of the program running, in Python and JavaScript in the [Programming](#code-hello) part, which comes right after this one.",
      "line": 1
     }
    ],

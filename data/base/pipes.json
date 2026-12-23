@@ -110,7 +110,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Unix tools do one thing, read text lines from stdin and write text lines to stdout, and let the shell do the connecting. Any tool that follows that contract can be combined with any other, including ones written decades apart. That is why `grep` (1973) happily filters the output of `curl` (1998) or a Python script you wrote this morning.",
+     "text": "Unix tools do one thing, read text lines from stdin and write text lines to stdout, and let the shell do the connecting. Any tool that follows that contract can be combined with any other, including ones written decades apart. That is why `grep` (1973) happily filters the output of `curl` (1998) or a Python script that you write next month.",
      "line": 1
     }
    ],

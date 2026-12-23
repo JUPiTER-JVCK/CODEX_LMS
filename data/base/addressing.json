@@ -2106,7 +2106,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [Thinking like a programmer](#thinking) turns the arithmetic you just did into algorithms, data structures and a debugging method you will use for the rest of the book.",
+   "text": "You can now work out any subnet on paper. The addresses in this chapter were examples. Next: [See Your Own Network](#net-local) reads the real ones from your Mac, with the routes and the neighbours that belong to them.",
    "line": 1215
   }
  ],

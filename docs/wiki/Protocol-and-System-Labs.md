@@ -4,12 +4,60 @@ The book contains 313 labs from [Apex](https://github.com/penpalabs/apex) by Man
 
 They run offline like everything else in the book. The source is in [packages/apex](../../packages/apex), the placement in [data/placements.json](../../data/placements.json), and `python3 tools/apex_labs.py` checks that every lab has a place.
 
-## Foundations
+## Computers and the Command Line
 
 | Lab | Chapter |
 | --- | --- |
 | How a computer stores a fraction | `#computers` |
 | How a syscall enters the kernel | `#computers` |
+| Finite automata (DFA) | `#text` |
+
+## Programming
+
+| Lab | Chapter |
+| --- | --- |
+| How Git stores your code | `#thinking` |
+| How diff works (git diff, code review) | `#github` |
+
+## Data Representation and Algorithms
+
+| Lab | Chapter |
+| --- | --- |
+| Hash table collisions | `#structures` |
+| AVL tree | `#structures` |
+| Trie (prefix tree) | `#structures` |
+| Binary heap | `#structures` |
+| Union-Find (Disjoint Set Union) | `#structures` |
+| Sorting algorithms | `#structures` |
+| The sort in your standard library (Timsort) | `#structures` |
+| KMP string matching | `#structures` |
+| Shuffle bias — Fisher–Yates vs the naive shuffle | `#structures` |
+| Topological sort | `#algorithms` |
+| A* pathfinding | `#algorithms` |
+| Floyd-Warshall all-pairs shortest paths | `#algorithms` |
+| Minimum spanning tree | `#algorithms` |
+| Max-flow / min-cut | `#algorithms` |
+| 0/1 Knapsack (dynamic programming) | `#algorithms` |
+| Edit distance | `#algorithms` |
+| How game AI searches (alpha-beta) | `#algorithms` |
+| Huffman coding | `#codes` |
+| Arithmetic coding | `#codes` |
+| LZ77 sliding-window compression | `#codes` |
+| Burrows-Wheeler Transform | `#codes` |
+| How JPEG compresses an image | `#codes` |
+| How video inter-frame compression works | `#codes` |
+| How a barcode works (UPC check digit) | `#codes` |
+| CRC-32 shift-register walk | `#codes` |
+| Hamming(7,4) — error correction that points at the mistake | `#codes` |
+| Reed-Solomon erasure coding | `#codes` |
+| How a QR code is built (Reed-Solomon + masking) | `#codes` |
+| Varint & zigzag encoding | `#codes` |
+| COBS — Consistent Overhead Byte Stuffing | `#codes` |
+
+## Hardware and Operating Systems
+
+| Lab | Chapter |
+| --- | --- |
 | Transistors → logic gates | `#machine` |
 | The binary adder — how gates do arithmetic | `#machine` |
 | The ALU — how a CPU computes | `#machine` |
@@ -26,19 +74,24 @@ They run offline like everything else in the book. The source is in [packages/ap
 | Out-of-order execution | `#machine` |
 | How an SSD works — flash & the FTL | `#machine` |
 | GPU / SIMT — how parallel compute wins or stalls | `#machine` |
-| Huffman coding | `#codes` |
-| Arithmetic coding | `#codes` |
-| LZ77 sliding-window compression | `#codes` |
-| Burrows-Wheeler Transform | `#codes` |
-| How JPEG compresses an image | `#codes` |
-| How video inter-frame compression works | `#codes` |
-| How a barcode works (UPC check digit) | `#codes` |
-| CRC-32 shift-register walk | `#codes` |
-| Hamming(7,4) — error correction that points at the mistake | `#codes` |
-| Reed-Solomon erasure coding | `#codes` |
-| How a QR code is built (Reed-Solomon + masking) | `#codes` |
-| Varint & zigzag encoding | `#codes` |
-| COBS — Consistent Overhead Byte Stuffing | `#codes` |
+| CPU scheduling | `#os-internals` |
+| Linux CFS scheduler | `#os-internals` |
+| futex — the fast userspace mutex | `#os-internals` |
+| Priority inversion — the Mars Pathfinder bug | `#os-internals` |
+| Page-table walk | `#os-internals` |
+| The TLB (translation lookaside buffer) | `#os-internals` |
+| How a page fault brings in memory | `#os-internals` |
+| Copy-on-write fork | `#os-internals` |
+| How garbage collection works | `#os-internals` |
+| inode & indirect blocks | `#os-internals` |
+| epoll & the C10k problem | `#os-internals` |
+| io_uring — async I/O without the syscalls | `#os-internals` |
+| How a debugger breakpoint works | `#os-internals` |
+
+## Networking
+
+| Lab | Chapter |
+| --- | --- |
 | Network | `#networks` |
 | Ethernet switch (L2) | `#networks` |
 | DHCP — DORA & the lease | `#networks` |
@@ -46,29 +99,11 @@ They run offline like everything else in the book. The source is in [packages/ap
 | NAT / PAT | `#networks` |
 | IPv6 SLAAC & address types | `#addressing` |
 | IPv4 vs IPv6 headers | `#addressing` |
-| How Git stores your code | `#thinking` |
-| How diff works (git diff, code review) | `#github` |
-
-## The shell (zsh)
-
-| Lab | Chapter |
-| --- | --- |
-| Finite automata (DFA) | `#text` |
-
-## Networking
-
-| Lab | Chapter |
-| --- | --- |
 | ICMP messages | `#net-reach` |
 | TTL & header-checksum recompute | `#net-reach` |
 | Traceroute | `#net-reach` |
 | IP fragmentation & MTU | `#net-reach` |
 | Path MTU Discovery | `#net-reach` |
-| DNS journey | `#dns` |
-| mDNS & DNS-SD | `#dns` |
-| DNSSEC chain of trust | `#dns` |
-| Encrypted DNS | `#dns` |
-| Conditional & range requests | `#http` |
 | TIME_WAIT & ephemeral-port exhaustion | `#ports` |
 | TCP handshake & teardown | `#tcp` |
 | ARQ — Go-Back-N vs Selective Repeat | `#tcp` |
@@ -81,6 +116,11 @@ They run offline like everything else in the book. The source is in [packages/ap
 | TCP BBR | `#tcp` |
 | Nagle & delayed ACK | `#tcp` |
 | Happy Eyeballs | `#tcp` |
+| DNS journey | `#dns` |
+| mDNS & DNS-SD | `#dns` |
+| DNSSEC chain of trust | `#dns` |
+| Encrypted DNS | `#dns` |
+| Conditional & range requests | `#http` |
 | HTTP/2 multiplexing | `#webproto` |
 | HTTP/2 & QUIC flow control | `#webproto` |
 | QUIC vs TCP + TLS | `#webproto` |
@@ -106,32 +146,8 @@ They run offline like everything else in the book. The source is in [packages/ap
 | MPLS label switching | `#routing` |
 | VXLAN overlay | `#routing` |
 | NTP clock sync | `#routing` |
-| WPA2 4-way handshake | `#wifi` |
-| 802.1X / EAPOL | `#wifi` |
 
-## Python
-
-| Lab | Chapter |
-| --- | --- |
-| Hash table collisions | `#structures` |
-| AVL tree | `#structures` |
-| Trie (prefix tree) | `#structures` |
-| Binary heap | `#structures` |
-| Union-Find (Disjoint Set Union) | `#structures` |
-| Sorting algorithms | `#structures` |
-| The sort in your standard library (Timsort) | `#structures` |
-| KMP string matching | `#structures` |
-| Shuffle bias — Fisher–Yates vs the naive shuffle | `#structures` |
-| Topological sort | `#algorithms` |
-| A* pathfinding | `#algorithms` |
-| Floyd-Warshall all-pairs shortest paths | `#algorithms` |
-| Minimum spanning tree | `#algorithms` |
-| Max-flow / min-cut | `#algorithms` |
-| 0/1 Knapsack (dynamic programming) | `#algorithms` |
-| Edit distance | `#algorithms` |
-| How game AI searches (alpha-beta) | `#algorithms` |
-
-## Data, SQL & Machine Learning
+## Databases and Data Analysis
 
 | Lab | Chapter |
 | --- | --- |
@@ -167,22 +183,8 @@ They run offline like everything else in the book. The source is in [packages/ap
 | Reservoir sampling | `#data-stream` |
 | Gorilla — time-series compression | `#data-stream` |
 | Publishing data without leaking you (differential privacy) | `#data-stream` |
-| The first neural net (perceptron & XOR) | `#ml-linear` |
-| From a hard line to a probability (logistic regression) | `#ml-linear` |
-| Newton's method | `#ml-linear` |
-| The widest street between classes (SVM) | `#ml-linear` |
-| How a decision tree splits data (Gini) | `#ml-trees` |
-| Why a forest beats one tree (bagging) | `#ml-trees` |
-| Learning from residuals (gradient boosting) | `#ml-trees` |
-| How k-means finds clusters (unsupervised) | `#ml-unsup` |
-| Clustering any shape + finding outliers (DBSCAN) | `#ml-unsup` |
-| Soft clustering with Gaussians (GMM / EM) | `#ml-unsup` |
-| How PCA compresses data (principal components) | `#ml-unsup` |
-| How SVD compresses an image (low rank) | `#ml-unsup` |
-| How Google first ranked the web (PageRank) | `#ml-unsup` |
-| How a neural network learns (backprop) | `#ml-neural` |
 
-## Web development
+## Web Development
 
 | Lab | Chapter |
 | --- | --- |
@@ -192,24 +194,11 @@ They run offline like everything else in the book. The source is in [packages/ap
 | Idempotency keys | `#apis` |
 | Retry & circuit breaker | `#apis` |
 
-## Servers & Cloud
+## Servers and Cloud
 
 | Lab | Chapter |
 | --- | --- |
 | Load balancing | `#servers` |
-| CPU scheduling | `#os-internals` |
-| Linux CFS scheduler | `#os-internals` |
-| futex — the fast userspace mutex | `#os-internals` |
-| Priority inversion — the Mars Pathfinder bug | `#os-internals` |
-| Page-table walk | `#os-internals` |
-| The TLB (translation lookaside buffer) | `#os-internals` |
-| How a page fault brings in memory | `#os-internals` |
-| Copy-on-write fork | `#os-internals` |
-| How garbage collection works | `#os-internals` |
-| inode & indirect blocks | `#os-internals` |
-| epoll & the C10k problem | `#os-internals` |
-| io_uring — async I/O without the syscalls | `#os-internals` |
-| How a debugger breakpoint works | `#os-internals` |
 | How a container isolates a process | `#containers` |
 | OverlayFS — container image layers & copy-up | `#containers` |
 | cgroups — capping what a process can use | `#containers` |
@@ -244,7 +233,26 @@ They run offline like everything else in the book. The source is in [packages/ap
 | Feature flags | `#reliability` |
 | Chaos engineering | `#reliability` |
 
-## AI Engineering & Agents
+## Machine Learning
+
+| Lab | Chapter |
+| --- | --- |
+| The first neural net (perceptron & XOR) | `#ml-linear` |
+| From a hard line to a probability (logistic regression) | `#ml-linear` |
+| Newton's method | `#ml-linear` |
+| The widest street between classes (SVM) | `#ml-linear` |
+| How a decision tree splits data (Gini) | `#ml-trees` |
+| Why a forest beats one tree (bagging) | `#ml-trees` |
+| Learning from residuals (gradient boosting) | `#ml-trees` |
+| How k-means finds clusters (unsupervised) | `#ml-unsup` |
+| Clustering any shape + finding outliers (DBSCAN) | `#ml-unsup` |
+| Soft clustering with Gaussians (GMM / EM) | `#ml-unsup` |
+| How PCA compresses data (principal components) | `#ml-unsup` |
+| How SVD compresses an image (low rank) | `#ml-unsup` |
+| How Google first ranked the web (PageRank) | `#ml-unsup` |
+| How a neural network learns (backprop) | `#ml-neural` |
+
+## AI Engineering
 
 | Lab | Chapter |
 | --- | --- |
@@ -257,7 +265,7 @@ They run offline like everything else in the book. The source is in [packages/ap
 | How a TPU multiplies matrices (systolic array) | `#ai-inference` |
 | How vector search finds nearest embeddings (HNSW) | `#ai-rag` |
 
-## Security
+## Cryptography
 
 | Lab | Chapter |
 | --- | --- |
@@ -281,9 +289,18 @@ They run offline like everything else in the book. The source is in [packages/ap
 | Certificates & PKI | `#crypto-pki` |
 | Revocation & Certificate Transparency | `#crypto-pki` |
 | Certificate Transparency | `#crypto-pki` |
-| Hash chain | `#blockchain` |
-| Merkle tree | `#blockchain` |
-| Proof of Work | `#blockchain` |
+| How HTTPS secures a connection | `#tls` |
+| TLS downgrade | `#tls` |
+| IPsec ESP (VPN) | `#ipsec` |
+| X3DH key agreement | `#sec-privacy` |
+| Double Ratchet | `#sec-privacy` |
+| MLS / TreeKEM — group key agreement | `#sec-privacy` |
+| ECH — Encrypted Client Hello | `#sec-privacy` |
+| Tor & onion routing | `#sec-privacy` |
+| Onion services (.onion) | `#sec-privacy` |
+| Traffic correlation attack | `#sec-privacy` |
+| Mix networks | `#sec-privacy` |
+| Censorship circumvention | `#sec-privacy` |
 | Shor's algorithm: factoring by finding a period | `#crypto-modern` |
 | Harvest now, decrypt later: Mosca's inequality | `#crypto-modern` |
 | Post-quantum (LWE) | `#crypto-modern` |
@@ -297,10 +314,15 @@ They run offline like everything else in the book. The source is in [packages/ap
 | Compute on secrets (Yao garbled circuits) | `#crypto-modern` |
 | Fetching a record privately (PIR) | `#crypto-modern` |
 | Verifiable random function | `#crypto-modern` |
+| Hash chain | `#blockchain` |
+| Merkle tree | `#blockchain` |
+| Proof of Work | `#blockchain` |
+
+## Defensive Security
+
+| Lab | Chapter |
+| --- | --- |
 | Attacks, made visible | `#netsec` |
-| How HTTPS secures a connection | `#tls` |
-| TLS downgrade | `#tls` |
-| IPsec ESP (VPN) | `#ipsec` |
 | How your 2FA code works (TOTP) | `#sec-identity` |
 | Passkeys (WebAuthn / FIDO2) | `#sec-identity` |
 | Kerberos | `#sec-identity` |
@@ -335,27 +357,20 @@ They run offline like everything else in the book. The source is in [packages/ap
 | eBPF & the verifier — safe kernel programs | `#sec-sandbox` |
 | Sigstore — keyless software signing | `#sec-supply` |
 | Remote attestation — trusting a machine you don’t control | `#sec-supply` |
-| X3DH key agreement | `#sec-privacy` |
-| Double Ratchet | `#sec-privacy` |
-| MLS / TreeKEM — group key agreement | `#sec-privacy` |
-| ECH — Encrypted Client Hello | `#sec-privacy` |
-| Tor & onion routing | `#sec-privacy` |
-| Onion services (.onion) | `#sec-privacy` |
-| Traffic correlation attack | `#sec-privacy` |
-| Mix networks | `#sec-privacy` |
-| Censorship circumvention | `#sec-privacy` |
 | Firewall rules (iptables) | `#sec-detect` |
 | IDS / IPS detection | `#sec-detect` |
 | SIEM log correlation | `#sec-detect` |
 | Honeypot & honeytokens | `#sec-detect` |
 | Port knocking | `#sec-detect` |
 
-## RF & Wireless Instruments
+## Wireless and Radio
 
 | Lab | Chapter |
 | --- | --- |
 | The Fast Fourier Transform | `#sdr-basics` |
 | Line coding | `#sdr-signals` |
+| WPA2 4-way handshake | `#wifi` |
+| 802.1X / EAPOL | `#wifi` |
 
 ## Ethical Hacking
 

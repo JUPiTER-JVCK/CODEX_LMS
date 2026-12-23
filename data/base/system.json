@@ -3630,7 +3630,7 @@
   },
   {
    "t": "p",
-   "text": "**Next:** [Meet Bit](#code-hello) starts the **Learn to Code** part: you have been giving the Mac commands, and now you write the instructions yourself, in Python and JavaScript, with a robot you can watch, one idea at a time. If you already code, skip to [See Your Own Network](#net-local), which reads the interfaces, addresses, routes and DNS settings of your Mac and starts the networking part of the book.",
+   "text": "**Next:** [Meet Bit: Your First Program](#code-hello) starts the **Programming** part: you have been giving the Mac commands, and now you write the instructions yourself, in Python and JavaScript, with a robot you can watch, one idea at a time. If you already code, skip to [Thinking Like a Programmer](#thinking), which covers planning, debugging and git.",
    "line": 1269
   }
  ],

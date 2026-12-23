@@ -1,8 +1,8 @@
 from lib import *
 
 blocks = [
-    P('''"The cloud" is other people's computers, rented by the minute through an API. That sentence is glib but useful: everything in
-    this part so far still applies. Cloud servers are Linux machines running services behind reverse proxies, managed through
+    P('''"The cloud" is other people's computers, rented by the minute through an API. That sentence is glib but useful: everything so far
+    still applies. Cloud servers are Linux machines running services behind reverse proxies, managed through
     REST APIs, protected with TLS and signed requests. What changes is that the network, the disks, the firewalls and even the
     permissions are now software you configure, mostly with JSON, and mistakes are one API call away from the whole internet. This chapter
     uses AWS names because they are the most common, and gives the Azure and Google Cloud equivalents. You do not need an account to do
@@ -459,7 +459,7 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; containerise a service and run it with the right port and bind address; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
-    P("Next: [Containers and Kubernetes](#containers) opens the boxes you just started and shows what they are made of. Then [Terraform and OpenTofu](#terraform) applies the same cloud concepts to desired infrastructure. In the Security part, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, the [Modern Attack Surface](#hack-modern) chapter audits IAM and containers the way a tester would."),
+    P("You described one small setup as code, and read what a plan would change. Next: [Terraform and OpenTofu: Infrastructure as Code](#terraform) takes that idea apart: state, graph and plan. For what a container is made of, go back to [Containers and Kubernetes](#containers). Later, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, the [Modern Attack Surface](#hack-modern) chapter audits IAM and containers the way a tester would."),
 ]
 
 terms = [

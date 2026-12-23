@@ -636,7 +636,7 @@
   },
   {
    "t": "p",
-   "text": "`brew doctor` checks for configuration problems and exits non-zero if it finds any. Warnings are advice, not emergencies; the [Fixes](#fixes) chapter covers the common ones.",
+   "text": "`brew doctor` checks for configuration problems and exits non-zero if it finds any. Warnings are advice, not emergencies; the [Common Mac Errors and Fixes](#fixes) chapter covers the common ones.",
    "line": 234
   },
   {

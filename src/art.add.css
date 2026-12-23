@@ -2,7 +2,7 @@
 .art{--a:var(--c-found);--b:var(--warn);--c:var(--an7);--on-bad:color-mix(in srgb,var(--bad) 50%,var(--panel));--on-ok:color-mix(in srgb,var(--ok) 50%,var(--panel));--on-warn:color-mix(in srgb,var(--warn) 50%,var(--panel));margin:1.2em 0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
 .dom-zsh .art{--a:var(--c-zsh)}.dom-code .art{--a:var(--c-code)}.dom-net .art,.dom-rf .art{--a:var(--c-net);--c:var(--an5)}.dom-py .art{--a:var(--c-py);--b:var(--an1);--c:var(--an4)}
 .dom-data .art{--a:var(--c-data)}.dom-web .art{--a:var(--c-web);--b:var(--an1);--c:var(--an5)}.dom-srv .art{--a:var(--c-srv);--c:var(--an4)}
-.dom-ai .art{--a:var(--c-ai);--b:var(--an3);--c:var(--warn)}.dom-sec .art{--a:var(--c-sec);--b:var(--an7);--c:var(--warn)}.dom-ref .art{--a:var(--c-ref)}
+.dom-ai .art,.dom-mlearn .art{--a:var(--c-ai);--b:var(--an3);--c:var(--warn)}.dom-sec .art,.dom-cry .art{--a:var(--c-sec);--b:var(--an7);--c:var(--warn)}.dom-ref .art{--a:var(--c-ref)}
 .art-in{overflow-x:auto}.art svg{display:block;width:100%;min-width:640px;height:auto;background:radial-gradient(120% 140% at 50% 0,color-mix(in srgb,var(--a) 9%,transparent),transparent 70%)}
 .art figcaption{padding:10px 14px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--mute);font-family:var(--font-ui)}
 .art .a{fill:var(--a)}.art .b{fill:var(--b)}.art .c{fill:var(--c)}.art .sc{stroke:var(--c)}.art .ok{fill:var(--ok)}.art .bad{fill:var(--bad)}.art .warn{fill:var(--warn)}.art .ink{fill:var(--fg)}.art .panel{fill:var(--panel)}

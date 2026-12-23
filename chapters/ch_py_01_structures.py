@@ -56,7 +56,7 @@ blocks = [
     P('Python has no such tree in its standard library. For moderate amounts `bisect` on a sorted list is enough, because moving memory is very fast. Databases use a flat and very wide relative of it, the [B-tree](#db-engine).'),
     H3('Trees that spell'),
     P('If the keys are words or addresses, the path itself can be the key. That is a **trie**. All words with the same beginning share the start of the way.'),
-    LAB('trie', 'Type two letters and see everything that begins with them. You used the same structure for [routes](#routing/forwarding).'),
+    LAB('trie', 'Type two letters and see everything that begins with them. Routers use the same structure for [routes](#routing/forwarding).'),
     H2('Who is next? The heap', 'heap'),
     P('Often you do not need complete order. You only want the smallest, again and again: the next alarm, the nearest place, the most urgent job. A **heap** promises just one thing, that every parent is smaller than its children. That is cheap to maintain, and the smallest is always at the top.'),
     LAB('heap', 'Push a few numbers and take the smallest away. Look at the flat list next to the tree: the children of place i are at 2i+1 and 2i+2.'),
@@ -207,4 +207,4 @@ CHAPTER = chapter('structures', 'Data Structures: Shape Decides Speed',
                            ('union-find', 'a structure that joins groups and answers whether two elements belong together'),
                            ('stable sort', 'sorting that keeps the order of equal elements'),
                            ('amortised cost', 'the average cost per operation when a few expensive ones are spread over many cheap ones')],
-                  part='py', file='27a-structures.gm')
+                  part='code', file='27a-structures.gm')

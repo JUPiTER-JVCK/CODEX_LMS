@@ -14,19 +14,22 @@ NUMBERS = ('zero one two three four five six seven eight nine ten eleven twelve 
 
 OUTCOMES = {
     'start': ('welcome', 'Set up a lab and use the book’s practice loop.'),
-    'found': ('computers', 'Explain a machine from a single switch up to its files and networks, then review a change on GitHub.'),
-    'zsh': ('zsh-basics', 'Compose commands and write shell tools that process text and files.'),
-    'code': ('code-hello', 'Practise variables, control flow and data structures in both languages.'),
-    'net': ('net-local', 'Follow a request through addresses, TCP, routing and HTTP, capture it, and do the same without a cable.'),
-    'py': ('py-start', 'Build Python tools for files and networks, with data structures and algorithms that stay fast.'),
-    'data': ('csv', 'Ask questions in SQL, look inside a database, judge chance, and build models from scratch.'),
+    'zsh': ('computers', 'Explain what a computer does with your commands, combine them, and write shell scripts that process text and files.'),
+    'code': ('code-hello', 'Write and debug programs, share them on GitHub, and build tested Python tools.'),
+    'algo': ('structures', 'Choose a data structure and an algorithm that stay fast, and read a file format byte by byte.'),
+    'found': ('machine', 'Explain a machine from a single switch up to the operating system that shares it among programs.'),
+    'net': ('networks', 'Follow a request through addresses, routing, TCP, DNS and HTTP, capture it, and find the layer that fails.'),
+    'data': ('csv', 'Ask questions in SQL, look inside a database, and judge what the numbers really show.'),
     'web': ('web-intro', 'Create a browser application, typed components and Node services.'),
-    'srv': ('servers', 'Operate a service, look inside the kernel and containers, and keep many machines reliable.'),
+    'srv': ('servers', 'Operate a service, look inside containers, describe a cloud as code, and keep many machines reliable.'),
+    'mlearn': ('ml', 'Build models from scratch, from a straight line to a neural network, and test them honestly.'),
     'ai': ('ai-foundations', 'Open a transformer, give models documents and tools, and measure, defend and train them.'),
-    'sec': ('crypto', 'Explain cryptography and protected transport, then plan, harden, watch and defend systems.'),
+    'cry': ('crypto', 'Explain ciphers, hashes, signatures and certificates, and how TLS and IPsec put them together.'),
+    'sec': ('sec-threat', 'Plan, harden, watch and defend systems, and respond when something goes wrong.'),
     'rf': ('rf-physics', 'Explain radio from the antenna to the protocol, and report only what the evidence supports.'),
     'hack': ('hack-rules', 'Apply rules of engagement and learn to check defensive controls in a lab.'),
-    'proj': ('pr-map', 'Choose from fourteen build projects, thirteen Field Projects and two capstones, and finish one.'),
+    'field': ('itp-intro', 'Answer real questions about files, networks and machines from your terminal, with evidence.'),
+    'proj': ('pr-map', 'Choose from fourteen build projects and two capstones, and finish one.'),
     'ref': ('atlas', 'Look up commands, values and terms while practising.'),
 }
 
@@ -59,7 +62,7 @@ def apply_welcome(book, related):
     # The time estimate follows the chapters' own numbers.
     hours = {True: 0, False: 0}
     for ch in related['chapters']:
-        hours[ch['part'] == 'proj'] += (ch.get('time') or 0) / 60
+        hours[ch['part'] in ('field', 'proj')] += (ch.get('time') or 0) / 60
     reading, projects = (5 * round(hours[key] / 5) for key in (False, True))
     needs = next(block for block in blocks if block['t'] == 'table' and block['head'][0] == 'Item')
     time = next(row for row in needs['rows'] if row[0] == 'Time')

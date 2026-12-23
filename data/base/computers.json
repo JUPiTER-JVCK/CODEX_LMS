@@ -1193,7 +1193,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`file` guessed each type from a few bytes at the start, the **signature**. [File Formats](#formats) is the next step: the signatures of common formats, the chunks most binary files are built from, a dozen real files to click through byte by byte, and a single file that is a PNG, a PDF and a ZIP at once.",
+     "text": "`file` guessed each type from a few bytes at the start, the **signature**. [File Formats](#formats) goes further: the signatures of common formats, the chunks most binary files are built from, a dozen real files to click through byte by byte, and a single file that is a PNG, a PDF and a ZIP at once.",
      "line": 1
     }
    ],
@@ -1674,7 +1674,7 @@
   },
   {
    "t": "p",
-   "text": "`README.txt` is plain text, `/bin/ls` is compiled, and the script is text that names an interpreter. Your Mac's exact wording may differ. Intel-only programs run on Apple Silicon through Rosetta translation (macOS 27 is the last version that includes it), which is why `uname -m` and `arch` matter when a tool misbehaves (the [Fixes](#fixes) chapter has the details).",
+   "text": "`README.txt` is plain text, `/bin/ls` is compiled, and the script is text that names an interpreter. Your Mac's exact wording may differ. Intel-only programs run on Apple Silicon through Rosetta translation (macOS 27 is the last version that includes it), which is why `uname -m` and `arch` matter when a tool misbehaves (the [Common Mac Errors and Fixes](#fixes) chapter has the details).",
    "line": 692
   },
   {
@@ -2405,7 +2405,7 @@
   },
   {
    "t": "p",
-   "text": "You now know what is inside a file, a process and a command line. Continue to [Inside the Machine](#machine), which builds a small computer out of switches, or go straight to [How Networks Work](#networks) to follow those bytes across a wire, from an Ethernet frame to a web page.",
+   "text": "You now know what is inside a file, a process and a command line. What is still open is how the shell turns the line you type into a running program. Next: [zsh Fundamentals](#zsh-basics) follows one line through that sequence, step by step. Later, [Inside the Machine](#machine) builds a small computer out of switches, and [How Networks Work](#networks) follows your bytes across a wire, from an Ethernet frame to a web page.",
    "line": 1020
   }
  ],

@@ -1,6 +1,6 @@
 # Projects
 
-The Projects part begins with a map (`#pr-map`) that filters by the chapters you know, the time you have and what you want to practise. Three kinds of project follow it.
+The part Build Projects and Capstones begins with a map (`#pr-map`) that filters by the chapters you know, the time you have and what you want to practise. Three kinds of project follow it.
 
 - **Build projects** end in a program you keep: a backup, a game, a DNS server, a search engine, a database, an assistant. Every one has working code, tests and a kit you can download from its page.
 - **Field Projects** start with a question and end in a one-page report. See [Field Projects and iTERMiNAL](Field-Projects-and-iTERMiNAL.md).

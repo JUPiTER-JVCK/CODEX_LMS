@@ -114,7 +114,7 @@ Each one has a recommendation. "As recommended" is a complete answer.
 ## 4. Other differences from the plan
 
 - **Merge groups.** The new rows connect more chapters, so the table in Task 3.3 no longer holds. The lead sorts the groups again at the start of Phase 3. The pilot (C1, C30) stays, now with `zsh-basics` and `addressing`.
-- **Project boxes (Task 2.4).** B01 `pr-backup` goes from `scripting` to `system`, P11 `itp-site` from `sec-files` to `defend`. P07 needs Docker and B14 needs one project of Part 10: their boxes say so.
+- **Project boxes (Task 2.4).** B01 `pr-backup` goes from `scripting` to `system`, P11 `itp-site` from `sec-files` to `defend`. P07 needs Docker and B14 needs one finished project of any kind: their boxes say so.
 - **Glossary.** Reference keeps only terms that no chapter defines.
 - **Phase 4.** In `py-data` some command cards are the only explanation. They stay where they are.
 

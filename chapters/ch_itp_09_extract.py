@@ -180,7 +180,7 @@ blocks = [
     P('''When the lab works, repeat the project on **books.toscrape.com**, a public site built for scraping practice, with the same bounds and the same report. Its pages use the same class names as the lab shop (`product_pod`, `price_color`), so your selectors carry over, and its answer is yours to check.'''),
 
     H2('Glossary and next steps', 'next'),
-    P('''For HTTP itself, see [Web APIs](#apis); for the Web Studio’s other views, [Web Studio: HTTP, Site Explorer & Network](#httpclient). Next: [P10: Something is wrong on this machine](#itp-triage) is the last project, an incident to work through from start to finish.'''),
+    P('''For HTTP itself, see [Web APIs](#apis); for the Web Studio’s other views, [Web Studio: HTTP, Site Explorer & Network](#httpclient). Next: [P10: Something is wrong on this machine](#itp-triage) is an incident to work through from start to finish.'''),
 ]
 
 terms = [

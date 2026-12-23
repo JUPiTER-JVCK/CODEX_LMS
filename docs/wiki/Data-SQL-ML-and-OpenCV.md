@@ -1,6 +1,6 @@
 # Data, SQL, ML, and OpenCV
 
-Follow the fifteen chapters in the [curriculum map](Curriculum-and-Book-Map.md) in three groups: tables and databases, analysis, and machine learning. Start by recording which columns are missing, invalid, or duplicated. Then compare a query or model against a result you can explain by hand.
+Follow the fifteen chapters of the parts Databases and Data Analysis and Machine Learning in the [curriculum map](Curriculum-and-Book-Map.md): tables and databases first, then analysis, then models. Start by recording which columns are missing, invalid, or duplicated. Then compare a query or model against a result you can explain by hand.
 
 ## Follow a measurement through the workbook
 

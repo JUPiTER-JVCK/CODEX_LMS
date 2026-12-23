@@ -57,7 +57,7 @@ blocks = [
        assert e <= total(t) < e + len(t)
        ''',
        why='The two rarest characters are joined first, so they end up deepest in the tree and get the longest codes. No code is the beginning of another, because characters sit only at the ends of branches. That is why no separators are needed.'),
-    P('Huffman has one weakness. A symbol costs at least one whole bit, even if it is almost certain and therefore worth a tenth of one. **Arithmetic coding** gives the entire message a single number instead. Its successors, called ANS, sit in Zstandard, in modern video, and in the [compressed models](#ai-inference) of the AI part.'),
+    P('Huffman has one weakness. A symbol costs at least one whole bit, even if it is almost certain and therefore worth a tenth of one. **Arithmetic coding** gives the entire message a single number instead. Its successors, called ANS, sit in Zstandard, in modern video, and in the [compressed models](#ai-inference) of AI Engineering.'),
     LAB('arith', 'Encode a text in which one letter is very common and compare the length with Huffman’s and with the entropy.'),
     H2('“See above”', 'lz'),
     P('The second idea is as old as lazy writing. If a passage has occurred before, do not repeat it. Write “go back 12 characters and copy 7”.'),
@@ -181,7 +181,7 @@ blocks = [
     '''),
     P('`$=t` splits the text into words, which zsh does not do by itself. The [Zstandard documentation](https://facebook.github.io/zstd/) has a chart of speed against size, and the site [Reed–Solomon codes for coders](https://en.wikiversity.org/wiki/Reed%E2%80%93Solomon_codes_for_coders) builds a complete QR decoder in Python.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [How Networks Work](#networks), where these codes are at work in every packet.'),
+    P('You have seen what can be done with bits, but not what does it. Next: [Inside the Machine: From One Switch to a Program](#machine) builds a small computer that adds, subtracts and jumps, out of a single kind of switch. Later, in [How Networks Work](#networks), the codes of this chapter are at work in every packet.'),
 ]
 
 CHAPTER = chapter('codes', 'Codes: Shorter, Safer, Repairable',

@@ -11,7 +11,7 @@ mh = lambda n, a, b: hexs(frame(M, n)[a:b])
 
 blocks = [
     P('''Smart-home gadgets (bulbs, sensors, plugs, locks, thermostats) mostly do not use Wi-Fi: it is power-hungry and a home with eighty devices would swamp a router. They use a **low-power mesh radio**, where each mains-powered device relays the messages of its neighbours, so the network reaches every room without a strong signal and without a battery-draining connection. This chapter covers the three protocols you will meet most: **Zigbee**, **Thread**, and **Matter**, the application layer that runs on top of Thread and Wi-Fi to make devices from different makers work together.
-    All three have a security story with the same four parts as every chapter in this section: **joining** (how a new device gets the network key), **keys** (what they protect and how they change), **message protection** (encryption and integrity of every packet) and **replay defence** (a recorded message must not work twice). The captures here let you watch each one.'''),
+    All three have a security story with the same four parts as Wi-Fi and Bluetooth: **joining** (how a new device gets the network key), **keys** (what they protect and how they change), **message protection** (encryption and integrity of every packet) and **replay defence** (a recorded message must not work twice). The captures here let you watch each one.'''),
     CALLOUT('warn', 'Only test what is yours',
             'The captures in this chapter are made up. On real devices, only sniff and test your own network, in your own home or lab. A device that has joined a Zigbee, Thread or Matter network can be locked out or factory-reset by a wrong move, and you may not be able to put it back without the manufacturer\'s app. Test on spare devices.'),
 
@@ -184,7 +184,7 @@ blocks = [
        '**Scope:** what can a compromised sensor do, given a shared network key or fabric? What do the access control lists allow?',
        '**Hubs and bridges:** how are the border router or hub, the phone app and the cloud account protected?',
        '**Updates:** are over-the-air updates signed, and how long are devices supported?'),
-    P('''Next: a very different radio, for devices that must reach kilometres on a battery: [LoRa and LoRaWAN](#lora).'''),
+    P('''A very different radio, for devices that must reach kilometres on a battery, comes later: [LoRa and LoRaWAN](#lora).'''),
 
     EX('lowpower-ex-replay', 'A replay detector', 'py',
        '''A receiver keeps the highest frame counter it has accepted from each sender and drops anything not higher. Write `class Receiver` with a method `accept(sender, counter)` that returns `True` and records the counter if it is higher than any seen from that sender, and `False` otherwise. Feed it the counters from the Zigbee capture: sender `"3c4d"`, counters 1000, 1001, 1000, and print the three answers.''',
@@ -259,7 +259,7 @@ A photo of the sticker matters most when the code on it is *all* an attacker nee
     CALLOUT('tip', 'With a real sniffer', 'An 802.15.4 sniffer hears one channel at a time. [BLE and 802.15.4 with an nRF52840 Dongle](#rfdev-nrf) explains how to choose it, and what an empty capture does not prove.'),
 
     H2('Glossary and next steps'),
-    P('''You can now follow a Zigbee join and a Thread or Matter exchange at the byte level, derive and check the keys, show that tampering and counter changes break the MIC, explain why replay needs a counter and not a cipher, and compare how three protocols get a secret to a new device. Next: [LoRa and LoRaWAN](#lora).'''),
+    P('''You can now follow a Zigbee join and a Thread or Matter exchange at the byte level, derive and check the keys, show that tampering and counter changes break the MIC, explain why replay needs a counter and not a cipher, and compare how three protocols get a secret to a new device. You have read these captures from the side of security, from the key down. Next: [BLE and 802.15.4, Layer by Layer](#rfdev-layers) reads the same bytes from the radio up. After it comes a radio that reaches kilometres, [LoRa and LoRaWAN](#lora).'''),
 ]
 
 terms = [

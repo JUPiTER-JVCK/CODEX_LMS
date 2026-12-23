@@ -15,8 +15,8 @@ final class CodexCoreTests: XCTestCase {
     func testTOCDecodes() throws {
         let toc = try loadTOC()
         XCTAssertEqual(toc.parts.first?.id, "start")
-        XCTAssertEqual(toc.parts.count, 15)
-        XCTAssertGreaterThanOrEqual(toc.chapters.count, 187)
+        XCTAssertEqual(toc.parts.count, 18)
+        XCTAssertGreaterThanOrEqual(toc.chapters.count, 188)
         XCTAssertEqual(Set(toc.chapters.map(\.id)).count, toc.chapters.count, "chapter ids are unique")
         XCTAssertEqual(toc.chapters.first?.id, "welcome")
         XCTAssertEqual(toc.chapters.map(\.num), Array(0..<toc.chapters.count))
@@ -24,15 +24,61 @@ final class CodexCoreTests: XCTestCase {
             XCTAssertNotNil(toc.parts.first { $0.id == c.part }, "chapter \(c.id) has a known part")
         }
         XCTAssertNotNil(toc.specialPage(id: "atlas"))
-        XCTAssertEqual(toc.chapter(id: "wifi")?.section, "Wireless")
+        XCTAssertEqual(toc.chapter(id: "wifi")?.section, "Wi-Fi")
         let radio = try XCTUnwrap(toc.chapter(id: "rf-physics")).num
-        XCTAssertEqual(toc.chapter(id: "defend")?.num, radio - 1, "the RF part follows Security")
-        XCTAssertEqual(toc.chapter(id: "hack-rules")?.num, radio + 10)
-        XCTAssertEqual(toc.chapter(id: "crypto")?.section, "Cryptography")
+        XCTAssertEqual(toc.chapter(id: "defend")?.num, radio - 1, "Wireless and Radio follows Defensive Security")
+        XCTAssertEqual(toc.chapter(id: "hack-rules")?.num, radio + 15)
+        XCTAssertEqual(toc.chapter(id: "crypto")?.section, "Foundations")
         XCTAssertEqual(toc.chapter(id: "rf-capstone")?.part, "rf")
-        XCTAssertEqual(toc.chapter(id: "itp-intro")?.section, "Field Projects (iTERMiNAL)")
+        XCTAssertEqual(toc.chapter(id: "itp-intro")?.part, "field")
+        XCTAssertNil(try XCTUnwrap(toc.chapter(id: "itp-intro")).section)
         XCTAssertNil(try XCTUnwrap(toc.chapter(id: "welcome")).section)
         XCTAssertGreaterThan(toc.chapters.reduce(0) { $0 + $1.items.count }, 0)
+    }
+
+    func testSecondListingDecodes() throws {
+        let toc = try loadTOC()
+        XCTAssertEqual(toc.chapter(id: "wifi")?.part, "rf")
+        XCTAssertEqual(toc.chapter(id: "wifi")?.also, Listing(part: "net", group: "Wireless (after Cryptography)"))
+        XCTAssertNil(try XCTUnwrap(toc.chapter(id: "welcome")).also)
+        let listed = toc.chapters.filter { $0.also != nil }
+        XCTAssertEqual(listed.count, 35)
+        for c in listed {
+            XCTAssertNotEqual(c.also?.part, c.part, "chapter \(c.id) is listed in its own part")
+            XCTAssertNotNil(toc.parts.first { $0.id == c.also?.part }, "chapter \(c.id) is listed in a known part")
+        }
+    }
+
+    func testRowsOfAPartListOwnChaptersThenTheListedOnes() throws {
+        let toc = try loadTOC()
+        let net = try XCTUnwrap(toc.parts.first { $0.id == "net" })
+        let rows = toc.rows(in: net)
+        let own = toc.chapters(in: net)
+        XCTAssertEqual(rows.prefix(own.count).map(\.chapter), own)
+        XCTAssertFalse(rows.prefix(own.count).contains { $0.isListing })
+        let listed = Array(rows.dropFirst(own.count))
+        XCTAssertEqual(listed.map(\.chapter.id), ["wifi", "ble", "lowpower", "lora", "itp-pcap", "itp-tunnels", "pr-dns", "capstone"])
+        XCTAssertTrue(listed.allSatisfy { $0.isListing })
+        XCTAssertEqual(listed.map(\.heading), ["Wireless (after Cryptography)", nil, nil, nil, "Projects", nil, nil, nil])
+    }
+
+    func testSidebarTagsAreUniqueAndEveryChapterHasOneHomeRow() throws {
+        let toc = try loadTOC()
+        let rows = toc.parts.flatMap { toc.rows(in: $0) }
+        XCTAssertEqual(Set(rows.map(\.id)).count, rows.count)
+        XCTAssertEqual(toc.chapters.count, 188)
+        XCTAssertEqual(rows.filter { !$0.isListing }.map(\.chapter.id), toc.chapters.map(\.id))
+        XCTAssertEqual(rows.filter(\.isListing).count, 35)
+        for row in rows {
+            XCTAssertEqual(SidebarRow.listedChapter(tag: row.id), row.isListing ? row.chapter.id : nil)
+        }
+    }
+
+    func testHomePart() throws {
+        let toc = try loadTOC()
+        XCTAssertEqual(toc.homePart(of: "wifi"), "rf")
+        XCTAssertEqual(toc.homePart(of: "atlas"), "ref")
+        XCTAssertNil(toc.homePart(of: "missing"))
     }
 
     func testSearchFindsCommandFirst() throws {

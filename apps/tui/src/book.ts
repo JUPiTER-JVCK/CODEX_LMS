@@ -5,6 +5,8 @@ export interface Term { term: string; def: string }
 export interface Chapter {
   id: string; title: string; sub: string; part: string; num: number; time: number; level: string;
   goals: string[]; blocks: Block[]; terms: Term[]; file: string; section?: string;
+  /** A second part that lists the chapter too. Its home stays `part`: numbers, counts and previous/next follow that. */
+  also?: { part: string; group: string };
 }
 export interface VarDef { g?: string; label: string; default: string; desc?: string }
 export interface Book {
@@ -17,9 +19,12 @@ export interface Book {
 }
 
 const DEFAULT_PARTS: [string, string][] = [
-  ["start", "Start here"], ["found", "Foundations"], ["zsh", "The shell (zsh)"], ["code", "Learn to Code"], ["net", "Networking"], ["py", "Python"],
-  ["data", "Data, SQL & Machine Learning"], ["web", "Web development"], ["srv", "Servers & Cloud"], ["ai", "AI Engineering & Agents"],
-  ["sec", "Security"], ["rf", "RF & Wireless Instruments"], ["hack", "Ethical Hacking"], ["proj", "Projects"], ["ref", "Reference"],
+  ["start", "Start here"], ["zsh", "Computers and the Command Line"], ["code", "Programming"],
+  ["algo", "Data Representation and Algorithms"], ["found", "Hardware and Operating Systems"], ["net", "Networking"],
+  ["data", "Databases and Data Analysis"], ["web", "Web Development"], ["srv", "Servers and Cloud"],
+  ["mlearn", "Machine Learning"], ["ai", "AI Engineering"], ["cry", "Cryptography"],
+  ["sec", "Defensive Security"], ["rf", "Wireless and Radio"], ["hack", "Ethical Hacking"],
+  ["field", "Field Projects (iTERMiNAL)"], ["proj", "Build Projects and Capstones"], ["ref", "Reference"],
 ];
 
 export const slug = (s: string) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

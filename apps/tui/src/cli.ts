@@ -82,6 +82,7 @@ export function dumpChapter(book: Book, id: string, width: number, open?: string
       prev: book.chapters[i - 1] && { id: book.chapters[i - 1].id, title: book.chapters[i - 1].title },
       next: book.chapters[i + 1] && { id: book.chapters[i + 1].id, title: book.chapters[i + 1].title },
       partTitle: book.parts.find((p) => p.id === c.part)?.title,
+      alsoTitle: book.parts.find((p) => p.id === c.also?.part)?.title,
     });
     out.push(docToText(doc));
   }

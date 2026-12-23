@@ -1,1 +1,157 @@
 item,kind,from,to,action,reason
+a3b342033139,table,welcome/needs,welcome/needs,merged,"Same table, only the hours in the row Time are new: Field Projects count as projects since they are a part of their own"
+6e2b3f5483f1,paragraph,welcome/map,welcome/map,merged,"Same paragraph, with eighteen parts instead of fifteen"
+05847b37e21f,code,welcome/map,welcome/map,merged,"The map, written again by tools/add_v3_updates.py for the 18 parts"
+4ac16fa172ad,table,welcome/map,welcome/map,merged,"The table of the parts, written again by tools/add_v3_updates.py for the 18 parts"
+f22da2366774,paragraph,welcome/map,welcome/map,merged,"Same paragraph, with the new names of two parts: shell and networking, and the Python chapters"
+7ef21a8cd928,table,pr-map/large,pr-map/large,merged,"Same table with a new column: the chapter after which the project fits"
+6ce09635b3e0,table,itp-intro/map,itp-intro/map,merged,"Same table with a new column: the chapter after which the project fits"
+cdc86930a9d8,table,pr-ca,pr-ca,merged,"Same table, only Identity is now named as helpful and no longer as needed: it comes one part later"
+49a8d58f4776,callout,welcome,welcome,merged,"The new part name Programming; do the chapters before Python and networking, which is the order now"
+d354d87874c2,callout,computers/tools,computers/tools,merged,File Formats is no longer the next step but comes later
+a16d083fe5f7,paragraph,computers/next,computers/next,merged,"Closing paragraph, written for the new order: it leads to zsh Fundamentals"
+2bdc699e5a8a,paragraph,machine,machine,merged,"How Computers Work is named, because it is no longer the previous chapter"
+cad1a54bad4d,paragraph,machine/glossary-and-next-steps,machine/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Hardware"
+3758760c36b9,paragraph,formats/glossary-and-next-steps,formats/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Codes: Shorter, Safer, Repairable"
+6c3777b15748,paragraph,codes/huffman,codes/huffman,merged,The part is named AI Engineering now
+a1bcd348ee5a,paragraph,codes/glossary-and-next-steps,codes/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Inside the Machine: From One Switch to a Program"
+3e6c3c203977,paragraph,addressing/practice,addressing/practice,merged,"Closing paragraph, written for the new order: it leads to See Your Own Network"
+55ed36b8edf2,paragraph,thinking/decompose,thinking/decompose,merged,"The layers of a network are explained later now, and the sentence says so"
+54df30d7a6a8,paragraph,thinking/decompose,thinking/decompose,merged,"Shell Scripting comes before this chapter now: ""you built"" instead of ""you build"""
+thinking-ex-fix-the-host-counter,exercise,thinking/practice,thinking/practice,changed,"Addressing comes later now, and the task says so; solution and checks are the same"
+thinking-pr-hello-repo-a-first-repository,project,thinking/practice,thinking/practice,changed,One sentence of the stretch goals: Shell Scripting comes before this chapter now
+3c4c040ff665,callout,thinking/practice,thinking/practice,merged,"Shell Scripting comes before this chapter now: ""as you learned"" instead of ""you will learn"""
+3a2cdc75e469,paragraph,thinking/practice,thinking/practice,merged,"After GitHub comes Getting Started with Python now, not the shell and Learn to Code"
+8cd9839510e6,paragraph,github/glossary-and-next-steps,github/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Getting Started with Python"
+dc850eb81562,callout,scripting,scripting,merged,The new part name Programming
+284a85995818,paragraph,system/practice,system/practice,merged,"New part name; readers who already code skip to Thinking Like a Programmer, not to a chapter in the middle of Networking"
+48d7bf775b17,paragraph,code-hello/bit,code-hello/bit,merged,Bit stays for ten chapters; the part has twenty now
+1cda0495287b,paragraph,code-hello/watch,code-hello/watch,merged,Ten chapters have a stepper; the part has twenty now
+ed525b0a3c69,table,code-hello/two,code-hello/two,merged,"""the Python chapters"" instead of the old part name"
+35635b3f625a,paragraph,code-hello/next,code-hello/next,merged,"The project is the last of ten chapters, not of the part; Python comes before networking now"
+e17fcbb9db13,paragraph,code-hello/next,code-hello/next,merged,"Closing paragraph, written for the new order: it leads to Variables and Values"
+d33abec58f14,paragraph,code-loops/next,code-loops/next,merged,"""the Python chapters"" instead of the old part name"
+5251dbe4b890,paragraph,code-lists/next,code-lists/next,merged,"""the Python chapters"" instead of the old part name"
+60efd4017780,paragraph,code-debug/next,code-debug/next,merged,"""the Python chapters"" instead of the old part name"
+44800c831398,paragraph,code-objects/next,code-objects/next,merged,"The capstone is the next chapter, no longer the last one of the part"
+770f70970d80,paragraph,code-capstone/job,code-capstone/job,merged,"""Bit’s chapters"" instead of ""the part"", which holds twenty chapters now"
+2a105b3dc740,paragraph,code-capstone/read,code-capstone/read,merged,"""chapters"" instead of ""parts"": Python and JavaScript are no parts of their own now"
+code-10-ex-plan,exercise,code-capstone/practice,code-capstone/practice,changed,"""Bit’s chapters"" instead of ""this part"" in the explanation; task and solution are the same"
+code-10-ch-checkpoint,checkpoint,code-capstone/practice,code-capstone/practice,changed,"""Bit’s chapters"" instead of ""this part"" in one question; the answers are the same"
+5aafc7db3ac2,paragraph,code-capstone/practice,code-capstone/practice,merged,"Closing paragraph, written for the new order: it leads to Thinking Like a Programmer"
+9c02e113db00,paragraph,net-reach/next,net-reach/next,merged,"Closing paragraph, written for the new order: it leads to Ports and Scanning"
+9a5da3c7e68d,paragraph,http/glossary-and-next-steps,http/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to HTTP/2, QUIC and HTTP/3"
+c5b93b8390b3,paragraph,ports/sockets,ports/sockets,merged,"The chapter with --bind is HTTP and TLS, which comes later now"
+ports-pr-lan-inventory-your-network-as-a-csv,project,ports/practice,ports/practice,changed,One sentence of the stretch goals: the Python chapters come before this one now
+dcb9827cee89,callout,ports/practice,ports/practice,merged,The Python chapters come before this one now
+95849e672c56,paragraph,ports/glossary-and-next-steps,ports/glossary-and-next-steps,merged,"Packet Capture comes later, not directly after TCP"
+0cf6c0834cb7,paragraph,tcp/glossary-and-next-steps,tcp/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to DNS"
+85d1d0db621f,paragraph,wireshark,wireshark,merged,"Packet Capture is named instead of ""the networking part"", to which this chapter belongs itself"
+cmd-dumpcap dumpcap,card,wireshark/setup,wireshark/setup,changed,"Packet Capture is named instead of ""the networking part"""
+cmd-mergecap mergecap,card,wireshark/tls,wireshark/tls,changed,"Packet Capture is named instead of ""the networking part"""
+34cead931e1e,paragraph,ssh/glossary-and-next-steps,ssh/glossary-and-next-steps,merged,"Troubleshooting comes later, not directly after VPNs"
+903e70fc9def,paragraph,algorithms/glossary-and-next-steps,algorithms/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to File Formats"
+aafd2bc2d202,paragraph,troubleshoot/glossary-and-next-steps,troubleshoot/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Python for Networking"
+c02bf633619d,paragraph,wifi,wifi,merged,"The chapters on the other protocols are named, because they are not the next four any more"
+47a20d2835ac,paragraph,wifi/threats,wifi/threats,merged,"Testing Wireless Security and Bluetooth are named instead of ""last chapter"" and ""next chapter"""
+wifi-ex-replay,exercise,wifi/threats,wifi/threats,changed,"""this part"" instead of ""this section"" in the explanation; task and solution are the same"
+032ff0818a39,paragraph,wifi/glossary-and-next-steps,wifi/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Know Your Wi-Fi Adapter: Alfa AWUS036AXML"
+e6dd25bda7f1,paragraph,ble/check,ble/check,merged,The testing chapter no longer ends its section
+a3bedf2f809c,paragraph,lowpower,lowpower,merged,"""this part of the book"" instead of ""this section"""
+a3dad29296bd,paragraph,lowpower/check,lowpower/check,merged,"LoRa comes later, not next"
+d0ede4d33a06,paragraph,lowpower/glossary-and-next-steps,lowpower/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to BLE and 802.15.4, Layer by Layer"
+53604c809b0b,paragraph,lora/check,lora/check,merged,"Testing Wireless Security is named instead of ""the last chapter of this section"""
+d2577751fe6f,paragraph,lora/glossary-and-next-steps,lora/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Firmware on the nRF52840 Dongle: Flash, Boot and Sniff"
+ed6af5975fb1,paragraph,wltest,wltest,merged,"The four chapters are named, because others stand between them and this one now"
+f6a0060ec6a7,table,wltest/method,wltest/method,merged,"""this part"" instead of ""this section"" in the head of the table"
+73cc091e56da,paragraph,wltest/matrix,wltest/matrix,merged,"""this part"" instead of ""this section"""
+077f37f7fc32,callout,wltest/hardware,wltest/hardware,merged,The chapters on the receivers belong to the same part now and are linked one by one
+6bf7511b2997,table,wltest/report,wltest/report,merged,"""this part"" instead of ""this section"" in the head of the table"
+fdbdf023b0e9,list,wltest/next,wltest/next,merged,"""these chapters"" instead of ""this section"""
+f9963d0253d2,paragraph,wltest/glossary-and-the-end-of-the-section,wltest/glossary-and-the-end-of-the-section,merged,"Closing paragraph, written for the new order: it leads to RF Capstone: Scope, Evidence and a Wireless Report"
+4a315702b15d,callout,py-start,py-start,merged,The ten chapters with Bit and the Python chapters are named; both belong to the part Programming now
+py-errors-pr-netparse-py-a-tested-parser-for-ping-output,project,py-errors/netparse,py-errors/netparse,changed,"latency-log is built later now, and the introduction says so; the steps are the same"
+40c04e306809,paragraph,py-modules,py-modules,merged,"The calculator comes from Python Control Flow, because Addressing comes later now"
+py-modules-pr-ipcalc-refactored-into-a-package-with-subcommands-and-tests,project,py-modules/ipcalc,py-modules/ipcalc,changed,"The introduction starts from the calculator of Python Control Flow, because Addressing comes later now; the steps are the same"
+ebcefecb1667,paragraph,py-oop/netmodel,py-oop/netmodel,merged,"Python for Networking comes later, not directly after Algorithms"
+76fc4d61c422,lab,structures/trees,structures/trees,merged,"Routing comes later now: ""Routers use"" instead of ""You used"""
+970194dddbd7,paragraph,algorithms/graphs,algorithms/graphs,merged,"Routing comes later now: ""You will meet it again"" instead of ""You saw it"""
+b7d4ecf7a8c8,paragraph,py-net/glossary-and-next-steps,py-net/glossary-and-next-steps,merged,"New part name; ""your Python programs"" instead of ""of this part"""
+8a0bae645865,paragraph,datamining/glossary-and-next-steps,datamining/glossary-and-next-steps,merged,"Machine Learning comes later, not directly after Streams and Sketches"
+f49cf452b892,paragraph,data-stream/glossary-and-next-steps,data-stream/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to How the Web Works"
+25ce9ab65e85,paragraph,ml-unsup/glossary-and-next-steps,ml-unsup/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Computer Vision with OpenCV"
+090d1f6e013e,paragraph,ml-neural/glossary-and-next-steps,ml-neural/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to AI Foundations: Models, Tokens and Weights"
+7f7887e1f08c,paragraph,opencv/glossary-and-next-steps,opencv/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Neural Networks from Scratch"
+80edcea1c350,callout,js-basics,js-basics,merged,The ten chapters with Bit are named instead of the old part
+ad8049daf113,callout,cookies,cookies,merged,The new part names Web Development and Defensive Security
+8db498af2144,paragraph,node/glossary-and-next-steps,node/glossary-and-next-steps,merged,Without the old part name Projects
+b38cb439b25b,paragraph,apis/glossary-and-next-steps,apis/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to TypeScript: Types, Narrowing & Contracts"
+c1f075f62d0e,paragraph,httpclient/next,httpclient/next,merged,"Closing paragraph, written for the new order: it leads to P01: What Is Really on This USB Stick?"
+960af4ee0aa8,paragraph,servers,servers,merged,Inside the Operating System is no longer the next chapter; new part name Defensive Security
+5e3063d2416e,paragraph,servers/glossary-and-next-steps,servers/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Containers and Kubernetes from the Inside"
+5d7c68742a05,paragraph,os-internals/glossary-and-next-steps,os-internals/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to How Networks Work"
+86eac529d9df,paragraph,cloud/glossary-and-next-steps,cloud/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Terraform and OpenTofu: Infrastructure as Code"
+04d2a5835eba,paragraph,containers,containers,merged,"Cloud Computing comes after this chapter now, not before it"
+94e3657fb117,paragraph,containers/glossary-and-next-steps,containers/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Cloud Computing"
+7d3c6503855b,paragraph,reliability/glossary-and-next-steps,reliability/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Machine Learning Fundamentals"
+358f9d16c247,paragraph,ai-transformer/glossary-and-next-steps,ai-transformer/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Training and Fine-Tuning"
+85d197424301,paragraph,ai-inference/glossary-and-next-steps,ai-inference/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Images from Noise: Diffusion and Vision"
+4a3d494d553b,paragraph,ai-security/glossary-and-next-steps,ai-security/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Cryptography Foundations"
+c345d9c490af,paragraph,ai-train/rl,ai-train/rl,merged,"Evaluating AI comes later now: ""explains later"" instead of ""are familiar from"""
+32c5c4532d9d,paragraph,ai-train/glossary-and-next-steps,ai-train/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Running Models: Memory, Speed and Cost"
+b4f8c553179f,paragraph,ai-images/glossary-and-next-steps,ai-images/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to AI APIs: Requests, Streams and Gateways"
+8290e56e8358,paragraph,crypto,crypto,merged,The chapters of the part in their new order
+694cb38d1d0b,paragraph,crypto-pki/glossary-and-next-steps,crypto-pki/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to TLS: Encryption in Transit"
+322885a9dd1d,paragraph,blockchain/glossary-and-next-steps,blockchain/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Threat Modelling: Think Before You Build"
+c044534c4503,paragraph,crypto-modern,crypto-modern,merged,Asymmetric Cryptography is named; it is no longer the chapter before last
+988c3fd6b13b,paragraph,crypto-modern/glossary-and-next-steps,crypto-modern/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Blockchain"
+ac390c056a89,paragraph,netsec,netsec,merged,"TLS and IPsec stand in Cryptography, before this chapter, and are no longer announced as the next two"
+7aa24c4057ed,paragraph,netsec/matrix,netsec/matrix,merged,"Five of the attacks stand in Ethical Hacking, which comes later: ""another chapter"" instead of ""earlier chapters"""
+8c8da667d6ca,paragraph,netsec/glossary-and-next-steps,netsec/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Identity: Passkeys, Tickets, Tokens and Permissions"
+5f8d8f51d8a8,paragraph,ipsec/glossary-and-next-steps,ipsec/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Private Messages and Hidden Paths"
+6e9ba621ee18,paragraph,sec-threat/glossary-and-next-steps,sec-threat/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Network Security Fundamentals"
+2bc4f3228f4b,paragraph,sec-files/glossary-and-next-steps,sec-files/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Detection: Notice in Time"
+8959ea751c1b,paragraph,sec-privacy/glossary-and-next-steps,sec-privacy/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Modern Cryptography: Post-Quantum, Shares and Proofs"
+437ea4cfbea8,paragraph,defend/glossary-and-next-steps,defend/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Radio from the Ground Up: Waves, Decibels and Link Budgets"
+45e200867fcd,paragraph,defend/glossary-and-next-steps,defend/glossary-and-next-steps,merged,Field Projects are a part of their own now
+7bab7b9f30f1,paragraph,rf-physics,rf-physics,merged,"The chapters on Wi-Fi, Bluetooth, Zigbee and LoRa come later now; no number of chapters any more"
+6f467dd837ee,paragraph,rf-physics/trouble,rf-physics/trouble,merged,"Know Your Wi-Fi Adapter is named, because it is no longer the next chapter"
+28139098511c,paragraph,rf-physics/glossary-and-next-steps,rf-physics/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to SDR Fundamentals: RTL-SDR V3 and IQ Samples"
+b78b532308aa,paragraph,rfdev-alfa/enumeration,rfdev-alfa/enumeration,merged,"Bluetooth comes later now: ""will meet again"" instead of ""met"""
+7caccbe48a12,paragraph,rfdev-wifimon/glossary-and-next-steps,rfdev-wifimon/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Bluetooth and Bluetooth Low Energy"
+656d4e0ba027,paragraph,sdr-decode/glossary-and-next-steps,sdr-decode/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Wi-Fi: 802.11 and Its Security"
+5f9f9f23cc2f,callout,rfdev-nrf,rfdev-nrf,merged,The two chapters with the captures are named; they no longer belong to Networking
+1027062dc0d6,paragraph,rfdev-nrf/glossary-and-next-steps,rfdev-nrf/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Testing Wireless Security"
+9bf88ab4d073,paragraph,rfdev-layers,rfdev-layers,merged,"The sniffer comes later now: ""a sniffer"" instead of ""your sniffer"""
+c7531d020d52,paragraph,rfdev-layers/glossary-and-next-steps,rfdev-layers/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to LoRa and LoRaWAN"
+04b167e432ff,callout,rf-capstone,rf-capstone,merged,"""the earlier chapters on radio and its three instruments"" instead of ""the previous nine chapters"""
+0e395cdab1d7,paragraph,hack-rules,hack-rules,merged,The new part names Cryptography and Defensive Security
+a82e5a9008c0,paragraph,hack-blue/next,hack-blue/next,merged,"Closing paragraph, written for the new order: it leads to Field Projects: How They Work"
+91971c044e41,paragraph,pr-ship/glossary-and-next-steps,pr-ship/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Capstone: netkit"
+11ccf28024f4,paragraph,itp-intro/next,itp-intro/next,merged,"Closing paragraph, written for the new order: it leads to Web Studio: HTTP, Site Explorer & Network"
+9ec2f75914d8,paragraph,itp-extract/next,itp-extract/next,merged,P10 is not the last project
+4eae53993cc7,paragraph,itp-slow/next,itp-slow/next,merged,"Closing paragraph, written for the new order: it leads to Projects: Find Yours"
+da47aa9f13cb,paragraph,next,next,merged,"""the other parts"" instead of ""the later parts"": writing programs comes early now"
+86ca990c51a6,table,next/inventory,next/inventory,merged,Meet Bit and Bit’s capstone instead of the old part name Learn to Code
+e2c87000e17a,paragraph,next/tracks,next/tracks,merged,The new part names
+236995805555,list,next/tracks,next/tracks,merged,The Cryptography part instead of the Security part
+7be2a91e4b47,paragraph,next/tracks,next/tracks,merged,The two new parts instead of the old Data part
+93fde809db74,table,next/practice-sites,next/practice-sites,merged,The new part names
+62d30d9a3ef1,table,next/certs,next/certs,merged,The new part names
+4a17c30a7a48,paragraph,welcome,welcome,merged,The new order of the parts
+9a532e9c5c0f,callout,pipes/streams,pipes/streams,merged,The student has not written a Python script yet
+d9f11ee4cabf,paragraph,code-lists/shelf,code-lists/shelf,merged,Counting from zero was explained in code-loops
+e0ba9a04d1c4,table,code-capstone/next,code-capstone/next,merged,The next chapter is thinking
+py-flow-pr-menu-driven-mini-ipcalc,project,py-flow/practice,py-flow/practice,changed,Addressing comes later now
+a4048b96a8aa,paragraph,ml/generalisation,ml/generalisation,merged,AI Foundations and the number of model chapters in the new order
+9294cb30d4ed,paragraph,ml/glossary-and-next-steps,ml/glossary-and-next-steps,merged,AI Foundations and the number of model chapters in the new order
+b14801b87a74,paragraph,xml/build,xml/build,merged,Names the capstone that is meant
+cmd-eventemitter EventEmitter,card,node/streams,node/streams,changed,Names the capstone that is meant
+7745d973828f,paragraph,cloud,cloud,merged,REST APIs and TLS belong to earlier parts
+2ae60a0fd6f4,callout,crypto-classical/summary,crypto-classical/summary,merged,Links instead of a wrong number of chapters
+4897f34c8e49,paragraph,netsec/ids,netsec/ids,merged,"The exercises come later, in defend"
+c8ecff5aa6a8,paragraph,sec-detect/triage,sec-detect/triage,merged,Ethical Hacking comes later now
+2db6db7a6919,paragraph,rfdev-alfa/inside,rfdev-alfa/inside,merged,sdr-basics comes earlier now
+1848117d8612,table,sdr-signals/security,sdr-signals/security,merged,LoRaWAN and Zigbee come later now
+3bd5c1132bd5,paragraph,sdr-decode/fm,sdr-decode/fm,merged,WPA3 comes later now
+3cde02d1036b,paragraph,cheats/practice,cheats/practice,merged,fixes is not the next chapter

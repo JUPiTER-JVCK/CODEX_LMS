@@ -1440,7 +1440,7 @@
   },
   {
    "t": "p",
-   "text": "In Python, `xml.etree.ElementTree` does the same job ([Python's version](#xml/mac) is below), and in Node the capstone builds its XML export with exactly this escaping function.",
+   "text": "In Python, `xml.etree.ElementTree` does the same job ([Python's version](#xml/mac) is below), and in Node the [web capstone](#web-capstone) builds its XML export with exactly this escaping function.",
    "line": 827
   },
   {

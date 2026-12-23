@@ -163,7 +163,7 @@ blocks = [
     find . -name ".mcp.json" -o -path "*/.claude/settings*.json" | xargs -I{} sh -c 'echo "== {}"; cat "{}"'
     '''),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Training and Fine-Tuning](#ai-train). For attacks on ordinary software continue with [Security](#sec-threat).'),
+    P('Limits and permissions decide what an assistant may do. They do not tell you whether a message was changed on the way, or who really sent it. Next: [Cryptography Foundations](#crypto) begins with the tools that can. For attacks on ordinary software, go on to [Defensive Security](#sec-threat).'),
 ]
 
 CHAPTER = chapter('ai-security', 'Attacking and Defending AI Systems',

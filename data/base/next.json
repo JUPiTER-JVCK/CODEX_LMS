@@ -17,7 +17,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "You started with a terminal prompt and a question about what a packet is. You now read `tcpdump` output, resolve names by hand, write zsh scripts, parse logs with `awk`, talk to servers in Python, and ship a tested package. If you also worked through the later parts, you write small programs in two languages, answer questions with SQL, train a model and judge it honestly, give a language model tools and limits, call and build web APIs, use cryptography correctly, read a TLS handshake and test a system the way an attacker would, with permission and in your own lab. This chapter does not teach anything new. It shows where each road leads, what to read, where to practice safely, and how to keep going without a schedule that depends on motivation.",
+   "text": "You started with a terminal prompt and a question about what a packet is. You now read `tcpdump` output, resolve names by hand, write zsh scripts, parse logs with `awk`, talk to servers in Python, and ship a tested package. If you also worked through the other parts, you write small programs in two languages, answer questions with SQL, train a model and judge it honestly, give a language model tools and limits, call and build web APIs, use cryptography correctly, read a TLS handshake and test a system the way an attacker would, with permission and in your own lab. This chapter does not teach anything new. It shows where each road leads, what to read, where to practice safely, and how to keep going without a schedule that depends on motivation.",
    "line": 13
   },
   {
@@ -68,7 +68,7 @@
     [
      "Write, step through and debug small programs in Python and JavaScript",
      "a delivery program with a class, a list of dictionaries, a counting dictionary and tests, working on many maps",
-     "[Learn to Code](#code-hello) to [its capstone](#code-capstone)"
+     "[Meet Bit: Your First Program](#code-hello) to [Bit’s capstone](#code-capstone)"
     ],
     [
      "Read and do subnet maths",
@@ -153,7 +153,7 @@
     [
      "Explore data and judge a model honestly",
      "every excluded row accounted for; a baseline; a score on data the model never saw",
-     "[Data Science](#datascience) to [Neural Networks from Scratch](#ml-neural)"
+     "[Data Science](#datascience) to [Streams and Sketches](#data-stream), and [Machine Learning](#ml) to [Neural Networks from Scratch](#ml-neural)"
     ],
     [
      "Structure, test and ship a tool",
@@ -337,7 +337,7 @@
   },
   {
    "t": "p",
-   "text": "The Security and Ethical Hacking parts and the Projects chapters already take you a long way down this track, so do them first if you skipped them: [Cryptography Foundations](#crypto) and the chapters after it, [Network Security Fundamentals](#netsec), [Rules, Law and Your Lab](#hack-rules) and [Defending Your Mac and Servers](#defend). What this track adds is practice on systems that are not made up. Work on these, in this order:",
+   "text": "The Cryptography, Defensive Security and Ethical Hacking parts and the projects already take you a long way down this track, so do them first if you skipped them: [Cryptography Foundations](#crypto) and the chapters after it, [Network Security Fundamentals](#netsec), [Rules, Law and Your Lab](#hack-rules) and [Defending Your Mac and Servers](#defend). What this track adds is practice on systems that are not made up. Work on these, in this order:",
    "line": 65
   },
   {
@@ -348,7 +348,7 @@
      "children": []
     },
     {
-     "text": "**Cryptography in real systems**: the Security part builds each primitive from scratch; now meet them in the wild. Hashing versus encryption versus signing, why passwords are stored with slow salted hashes (`argon2`, `bcrypt`, `scrypt`), what TLS certificates prove. Use `openssl` and `hashlib` on a service you run to see each one.",
+     "text": "**Cryptography in real systems**: the Cryptography part builds each primitive from scratch; now meet them in the wild. Hashing versus encryption versus signing, why passwords are stored with slow salted hashes (`argon2`, `bcrypt`, `scrypt`), what TLS certificates prove. Use `openssl` and `hashlib` on a service you run to see each one.",
      "children": []
     },
     {
@@ -690,7 +690,7 @@
   },
   {
    "t": "p",
-   "text": "The Data part gave you the whole way once, on small examples: a table, a question, a chart, a model, an honest score. What comes next is size, mess and repetition.",
+   "text": "Databases and Data Analysis and Machine Learning gave you the whole way once, on small examples: a table, a question, a chart, a model, an honest score. What comes next is size, mess and repetition.",
    "line": 157
   },
   {
@@ -1011,7 +1011,7 @@
     [
      "[OverTheWire “Bandit”](https://overthewire.org/wargames/bandit/)",
      "SSH into a series of Linux wargame levels, each a small shell puzzle",
-     "The shell, files, permissions, `ssh`, pipes. Start here, it matches [the shell part](#zsh-basics)."
+     "The shell, files, permissions, `ssh`, pipes. Start here, it matches [Computers and the Command Line](#zsh-basics)."
     ],
     [
      "[Exercism](https://exercism.org/tracks/python) (Python track)",
@@ -1051,7 +1051,7 @@
     [
      "[Cryptopals](https://cryptopals.com/)",
      "Sets of challenges in which you break real cryptographic mistakes in code",
-     "The Cryptography section of this book, continued"
+     "The Cryptography part of this book, continued"
     ],
     [
      "[Web Security Academy](https://portswigger.net/web-security)",
@@ -1076,7 +1076,7 @@
     [
      "[Kaggle Learn](https://www.kaggle.com/learn)",
      "Short courses with notebooks, data sets and competitions",
-     "The Data part. Read the best notebooks after you have tried yourself"
+     "Databases and Data Analysis, and Machine Learning. Read the best notebooks after you have tried yourself"
     ],
     [
      "[Signal Identification Wiki](https://www.sigidwiki.com/wiki/Signal_Identification_Guide)",
@@ -1115,7 +1115,7 @@
     [
      "CompTIA Network+",
      "Networking fundamentals",
-     "The Foundations and Networking parts of this book"
+     "The Networking part of this book, with [Wi-Fi](#wifi) from Wireless and Radio"
     ],
     [
      "Cisco CCNA",
@@ -1125,7 +1125,7 @@
     [
      "CompTIA Security+",
      "Security fundamentals and operations",
-     "Track 1 above and the Security, Ethical Hacking and Projects parts of this book"
+     "Track 1 above and the Cryptography, Defensive Security and Ethical Hacking parts of this book, with the [Field Projects](#itp-intro)"
     ],
     [
      "CompTIA CySA+, or the Wireshark Certified Analyst (WCA)",
@@ -1135,12 +1135,12 @@
     [
      "AWS Certified Cloud Practitioner, then Solutions Architect Associate (or the Azure and Google Cloud equivalents)",
      "Cloud concepts, then designing secure systems on one provider",
-     "The Servers & Cloud part of this book, plus hands-on time in a free-tier account"
+     "The Servers and Cloud part of this book, plus hands-on time in a free-tier account"
     ],
     [
      "Python Institute PCEP and PCAP",
      "Python entry and associate level",
-     "The Python part of this book"
+     "The [Python chapters](#py-start) of this book"
     ],
     [
      "Linux Foundation or CompTIA Linux+",
@@ -1150,12 +1150,12 @@
     [
      "Certified Kubernetes Administrator (CKA), HashiCorp Terraform Associate",
      "Running clusters; infrastructure as code",
-     "The Servers & Cloud part of this book, and a cluster that you have broken and repaired"
+     "The Servers and Cloud part of this book, and a cluster that you have broken and repaired"
     ],
     [
      "An amateur radio licence",
      "Radio, electronics, rules of the air",
-     "The RF part of this book; the examination is set by your country’s regulator"
+     "The Wireless and Radio part of this book; the examination is set by your country’s regulator"
     ]
    ],
    "title": "",

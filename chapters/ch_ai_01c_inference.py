@@ -132,7 +132,7 @@ blocks = [
     '''),
     P('`--verbose` prints two rates at the end: “prompt eval rate” for reading and “eval rate” for writing. Model names change every few months. The [library](https://ollama.com/library) lists what is available, and the tags of each model name the number of weights and bits. For a server with many users look at vLLM, whose authors describe the paged cache in [their paper](https://arxiv.org/abs/2309.06180).'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [AI APIs](#ai-apis) talks to models that run on somebody else’s machine.'),
+    P('The language models so far wrote one token after another. Pictures are made in another way. Next: [Images from Noise: Diffusion and Vision](#ai-images) starts with nothing but noise and removes it step by step. After it, [AI APIs](#ai-apis) talks to models that run on somebody else’s machine.'),
 ]
 
 CHAPTER = chapter('ai-inference', 'Running Models: Memory, Speed and Cost',

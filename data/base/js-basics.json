@@ -27,7 +27,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "[Learn to Code](#code-hello) teaches the same ideas (variables, decisions, loops, functions, arrays, objects and classes) in JavaScript and Python side by side, with a stepper and a robot, before you meet the details here.",
+     "text": "The ten chapters from [Meet Bit: Your First Program](#code-hello) to [the capstone](#code-capstone) teach the same ideas (variables, decisions, loops, functions, arrays, objects and classes) in JavaScript and Python side by side, with a stepper and a robot, before you meet the details here.",
      "line": 1
     }
    ],

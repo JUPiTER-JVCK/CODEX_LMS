@@ -108,6 +108,22 @@ def main():
         for w, t, page in pages:
             r = page.evaluate("t => { const e = document.getElementById(t) || document.getElementById(t.split('/')[1]); if (!e) return null; return [Math.round(e.getBoundingClientRect().top), Math.round(scrollY + innerHeight), document.documentElement.scrollHeight]; }", t)
             expect(r and (30 <= r[0] <= 90 or r[1] >= r[2] - 2), '#%s at %d px stops at its target %s' % (t, w, r))
+        # on a slow computer the labs above the target take their size one after the other, the last ones long after the jump
+        page = browser.new_page(viewport={'width': 1180, 'height': 850})
+        page.add_init_script("addEventListener('DOMContentLoaded', () => { document.documentElement.style.overflowAnchor = 'none'; })")   # not every browser helps
+        page.goto(BASE + 'stats/bayes')
+        for _ in range(3):
+            page.wait_for_timeout(2000)
+            page.evaluate("() => { document.querySelector('main p').style.paddingBottom = (parseFloat(getComputedStyle(document.querySelector('main p')).paddingBottom) + 200) + 'px'; }")
+        page.wait_for_timeout(400)
+        top = page.evaluate("() => Math.round(document.getElementById('stats/bayes').getBoundingClientRect().top)")
+        expect(30 <= top <= 90, 'a jump stays at its target while something above grows for six seconds [%d]' % top)
+        page.mouse.wheel(0, -500)
+        page.wait_for_timeout(300)
+        page.evaluate("() => { document.querySelector('main p').style.paddingBottom = '900px'; }")
+        page.wait_for_timeout(400)
+        away = page.evaluate("() => Math.round(document.getElementById('stats/bayes').getBoundingClientRect().top)")
+        expect(away > 300, 'and lets go as soon as the reader scrolls [%d]' % away)
         browser.close()
     print('problems:', len(problems))
     sys.exit(1 if problems else 0)

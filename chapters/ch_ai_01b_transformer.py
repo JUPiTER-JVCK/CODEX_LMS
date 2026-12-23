@@ -184,7 +184,7 @@ blocks = [
     '''),
     P('To build one from an empty file, follow Andrej Karpathy’s [nanoGPT](https://github.com/karpathy/nanoGPT) or the script that trained the model in this page, [train_bitgpt.py](https://github.com/JUPiTER-JVCK/CODEX_LMS/blob/main/tools/models/train_bitgpt.py), which is about 200 lines including the tokenizer.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Running Models](#ai-inference). What does it take to make this fast and cheap?'),
+    P('The model you opened continues a text, and that is all it does. Next: [Training and Fine-Tuning](#ai-train) shows how such a model becomes an assistant that answers. After it, [Running Models](#ai-inference): what does it take to make this fast and cheap?'),
 ]
 
 CHAPTER = chapter('ai-transformer', 'Inside a Transformer',
