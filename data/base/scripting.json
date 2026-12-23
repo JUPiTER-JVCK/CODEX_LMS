@@ -41,7 +41,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Make a folder for scripts and stay in it while you read: `mkdir -p ~/lab/scripts && cd ~/lab/scripts`. Keep `~/lab` files around; the examples use `hosts.txt`, `ips.txt`, `users.csv` and `access.log` from there (`../hosts.txt` and so on). Editing: use PyCharm, or `nano`; the keys are in [Thinking like a programmer](#thinking).",
+     "text": "Make a folder for scripts and stay in it while you read: `mkdir -p ~/lab/scripts && cd ~/lab/scripts`. Keep `~/lab` files around; the examples use `hosts.txt`, `ips.txt`, `users.csv` and `access.log` from there (`../hosts.txt` and so on). Editing: use PyCharm, or `nano`; the keys are in [Editors: nano and vim survival](#zsh-basics/editors).",
      "line": 1
     }
    ],

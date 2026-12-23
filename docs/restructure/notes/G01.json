@@ -1,0 +1,110 @@
+{
+ "unit": "G01",
+ "task": "3.2 Pilot, C1 and C30",
+ "ledger": "docs/restructure/notes/G01.csv (append the rows to ledger.csv)",
+ "ledger_changes": [
+  "Rows that stand in ledger.csv already and whose place has moved. thinking-ex-fix-the-host-counter: to addressing/practice, reason \"Moved to addressing (C1); the link to its own chapter is gone, solution and checks are the same\". thinking-pr-hello-repo-a-first-repository and 3c4c040ff665: to github/practice. 3a2cdc75e469: to thinking/next.",
+  "The reasons of 284a85995818 (system) and e0ba9a04d1c4 (code-capstone) stay true; the sentences now name algorithms and data structures instead of debugging and git."
+ ],
+ "placements": {
+  "file": "data/placements.json",
+  "remove": [
+   "add",
+   "thinking"
+  ],
+  "add": {
+   "github": {
+    "commits": "the entry gitobjects of add/thinking/git, unchanged, in front of review"
+   }
+  },
+  "why": "The heading git has left thinking, so the build stops until this is done. The lab shows how a commit points at trees and files, so it stands at the end of the new section commits."
+ },
+ "art": "Nothing changes. The caption of github still fits: a branch leaves the main line and comes back.",
+ "redirects": {
+  "thinking/where-bugs-live": "py-errors/where-bugs-live",
+  "thinking/git": "github/git",
+  "thinking/cmd-git-init": "github/cmd-git-init",
+  "thinking/cmd-git-status": "github/cmd-git-status",
+  "thinking/cmd-git-add": "github/cmd-git-add",
+  "thinking/cmd-git-commit": "github/cmd-git-commit",
+  "thinking/cmd-git-log": "github/cmd-git-log",
+  "thinking/cmd-git-diff": "github/cmd-git-diff",
+  "thinking/cmd-git-branch": "github/cmd-git-branch",
+  "thinking/cmd-git-switch": "github/cmd-git-switch",
+  "thinking/cmd-git-merge": "github/cmd-git-merge",
+  "thinking/cmd-git-clone": "github/cmd-git-clone",
+  "thinking/cmd-git-remote": "github/cmd-git-remote",
+  "thinking/cmd-git-push": "github/cmd-git-push",
+  "thinking/cmd-git-pull": "github/cmd-git-pull",
+  "thinking/cmd-git-stash": "github/cmd-git-stash",
+  "thinking/cmd-git-restore": "github/cmd-git-restore",
+  "thinking/gitignore": "github/gitignore",
+  "thinking/gitignore-file": "github/gitignore-file",
+  "thinking/cmd-gitignore-file": "github/cmd-gitignore-file",
+  "thinking/resolving-a-merge-conflict": "github/resolving-a-merge-conflict",
+  "thinking/lab-gitobjects": "github/lab-gitobjects",
+  "thinking/editors": "zsh-basics/editors",
+  "thinking/cmd-nano": "zsh-basics/cmd-nano",
+  "thinking/cmd-vim": "zsh-basics/cmd-vim",
+  "thinking/mistakes": "github/mistakes",
+  "thinking/thinking-ex-fix-the-host-counter": "addressing/thinking-ex-fix-the-host-counter",
+  "thinking/thinking-ex-a-git-workflow-with-a-deliberate-conflict": "github/thinking-ex-a-git-workflow-with-a-deliberate-conflict",
+  "thinking/thinking-pr-hello-repo-a-first-repository": "github/thinking-pr-hello-repo-a-first-repository",
+  "thinking/step-1-create-the-repo-and-the-first-commit": "github/step-1-create-the-repo-and-the-first-commit",
+  "thinking/step-2-ignore-what-does-not-belong": "github/step-2-ignore-what-does-not-belong",
+  "thinking/step-3-change-on-a-branch-then-merge": "github/step-3-change-on-a-branch-then-merge",
+  "thinking/step-4-add-a-remote-push-clone-and-pull": "github/step-4-add-a-remote-push-clone-and-pull",
+  "thinking/step-5-break-it-and-recover": "github/step-5-break-it-and-recover",
+  "thinking/debugging": "code-debug/loop",
+  "thinking/read-the-error-message-bottom-first": "code-debug/read",
+  "thinking/print-debugging-and-the-rubber-duck": "code-debug/loop",
+  "thinking/the-same-method-on-a-network-problem": "troubleshoot/method"
+ },
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (map and hours in welcome, because of the new title and study times)",
+  "python3.12 tools/sync_docs.py (three pages of docs/wiki: new title, labs gitobjects and trouble no longer under #thinking); tools/audit_phase9.py passes again after it"
+ ],
+ "merge_groups": "unit-check reads the table of Task 3.3, where G01 is thinking, github, files, code-debug and py-errors. By the blueprint it is thinking, github, zsh-basics, code-debug, py-errors, addressing and troubleshoot.",
+ "other_chapters": [
+  "pr-map, scripting, py-start, capstone, cheats: the link leads to the new place",
+  "pr-ship: new title of github",
+  "system, code-hello, code-capstone: a sentence that promised git or debugging in thinking"
+ ],
+ "locked": [],
+ "errata": [
+  {
+   "chapter": "github",
+   "place": "git",
+   "text": "E070 (arrow of git restore file) stands in github/git now."
+  },
+  {
+   "chapter": "zsh-basics",
+   "place": "editors",
+   "text": "E071 (card nano, xargs nano) stands in zsh-basics/editors now."
+  },
+  {
+   "chapter": "thinking",
+   "place": "build",
+   "text": "E069: the drawing and the sentence \"Interpreted languages start instantly\" have left the book with the merge into computers/programs. Nothing is left to correct unless G03 takes the drawing."
+  }
+ ],
+ "for_other_groups": [
+  {
+   "group": "G03",
+   "chapter": "computers",
+   "text": "U04 wanted the drawing of the two routes (compiled, interpreted) in computers/programs. G01 may not change computers, and the drawing has the error E069. If it is wanted, put it after the list in computers/programs, corrected.",
+   "drawing": " compiled (C, Rust, Go)                                  interpreted (zsh, Python)\n\n ⟪c:source⟫ ──▶ ⟪y:compiler⟫ ──▶ ⟪g:machine code file⟫ ──▶ CPU       ⟪c:source⟫ ──▶ ⟪y:interpreter⟫ ──▶ CPU\n   once, ahead of time        run many times             read and executed line by line, every run"
+  },
+  {
+   "group": "Task 3.5",
+   "text": "\"branch\" is defined by code-decide and by github, with different meanings. U04 proposes \"branch (Git)\"."
+  }
+ ],
+ "phase4": [
+  "The headings that U04 wants to retitle in github are unchanged. integration-history could stand directly after review, where the table of the three strategies is (U04).",
+  "thinking/build is only two paragraphs long now."
+ ],
+ "questions": [
+  "github still does not say how a repository gets onto GitHub: account, gh auth login, gh repo create (U04, \"Later\"). github-project needs it. The practice section now says that the second project needs a repository of your own on GitHub, but not how to make one."
+ ]
+}

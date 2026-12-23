@@ -4,7 +4,7 @@
  "sub": "Handle failures on purpose, read any traceback, step through code with pdb and PyCharm, and prove your functions work with tests",
  "part": "code",
  "num": "",
- "time": 55,
+ "time": 175,
  "level": "core",
  "goals": [
   "Read a traceback from the bottom up and name the frame that holds the bug",
@@ -1255,8 +1255,46 @@
   },
   {
    "t": "p",
-   "text": "Step 4 is where the tools of this chapter come in. A `print(repr(x))` is fine for a quick look (use `repr` so that `''`, `None` and `'0'` look different). When you need to look at several values, or at different moments, a debugger is faster and leaves no cleanup behind.",
-   "line": 914
+   "text": "Step 1 is quicker if you halve the input or the code again and again, until the bug lives in a few lines. The sentence of step 3 must predict something you can check, and step 4 is the experiment that would prove it wrong.",
+   "line": 416
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Where bugs live",
+   "id": "where-bugs-live",
+   "line": 416
+  },
+  {
+   "t": "p",
+   "text": "Most bugs fall into a few families. Check them first:",
+   "line": 418
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Off by one.** A loop one step short or long, a slice that drops the last item. Test the first item, the last item and an empty input.",
+     "children": []
+    },
+    {
+     "text": "**Wrong type.** Text where you expected a number (`\"80\"` versus `80`), or a string with a trailing newline.",
+     "children": []
+    },
+    {
+     "text": "**Wrong assumption about the data.** The log has a line with a different shape; the file has Windows line endings; a field contains a space.",
+     "children": []
+    },
+    {
+     "text": "**State you forgot.** A variable still holds the value from the previous iteration, or the shell's current directory is not what you think.",
+     "children": []
+    },
+    {
+     "text": "**The environment.** The command you ran is a different version or a different program than you assumed (BSD versus GNU flags on macOS), or `PATH` finds something else.",
+     "children": []
+    }
+   ],
+   "line": 420
   },
   {
    "t": "h",
@@ -1264,6 +1302,11 @@
    "text": "breakpoint() and pdb",
    "id": "breakpoint-and-pdb",
    "line": 916
+  },
+  {
+   "t": "p",
+   "text": "Step 4 is where the tools of this chapter come in. A `print(repr(x))` is fine for a quick look (use `repr` so that `''`, `None` and `'0'` look different), and `type(x)` next to it says whether you have text or a number. When you need to look at several values, or at different moments, a debugger is faster and leaves no cleanup behind.",
+   "line": 914
   },
   {
    "t": "p",
@@ -1291,6 +1334,11 @@
   {
    "t": "p",
    "text": "Your output will differ in details between Python versions (the arrow `->` and line numbers follow the same shape). The sequence shows the loop in action: `l` lists code, `n` runs one line, `s` steps *into* the call, `p values` prints the argument, `w` shows the stack and `c` continues to the crash.",
+   "line": 971
+  },
+  {
+   "t": "p",
+   "text": "The crash comes from an empty list, whose length is 0. Decide what an empty list should mean (return 0? raise a clearer error?) and handle it explicitly.",
    "line": 971
   },
   {

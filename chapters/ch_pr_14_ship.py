@@ -12,7 +12,7 @@ blocks = [
     P('One letter exchanged, and nobody would have noticed until the first visitor did.'),
     TABLE(['You need', 'Details'], [
         ['Time', 'an afternoon'],
-        ['Chapters', '[GitHub](#github), [How the Web Works](#web-intro); at least one finished project'],
+        ['Chapters', '[Git and GitHub](#github), [How the Web Works](#web-intro); at least one finished project'],
         ['Tools', 'git, a GitHub account, Python; Playwright for the test in the browser'],
         ['You practise', 'building, checking and publishing automatically, with as few rights as possible'],
     ]),
