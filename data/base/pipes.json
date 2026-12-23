@@ -4,7 +4,7 @@
  "sub": "How commands pass data to each other, and how you wire them together",
  "part": "zsh",
  "num": "",
- "time": 90,
+ "time": 65,
  "level": "core",
  "goals": [
   "Explain stdin, stdout and stderr and redirect each one on its own",
@@ -986,7 +986,108 @@
   },
   {
    "t": "p",
-   "text": "Every command finishes with an **exit status**: a number from 0 to 255 that the shell stores in `$?`. **Zero means success; anything else means failure.** The convention is older than the shell itself, and the control operators are built on it.",
+   "text": "Every command finishes with an **exit status**: a number from 0 to 255 that the shell stores in `$?`. **Zero means success; anything else means failure.** Which number stands for which failure is up to the program, but these are common:",
+   "line": 327
+  },
+  {
+   "t": "table",
+   "head": [
+    "Status",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "0",
+     "Success"
+    ],
+    [
+     "1",
+     "General failure (for `grep`: no lines matched)"
+    ],
+    [
+     "2",
+     "Misuse of the command, such as an invalid option"
+    ],
+    [
+     "126",
+     "The file was found but is not executable"
+    ],
+    [
+     "127",
+     "Command not found"
+    ],
+    [
+     "130",
+     "Interrupted with [[⌃C]] (128 + signal 2)"
+    ]
+   ],
+   "title": "",
+   "line": 836
+  },
+  {
+   "t": "cmd",
+   "name": "echo $?",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Print the exit status of the previous command: 0 for success, non-zero for failure.",
+   "syntax": "command ; echo $?",
+   "how": [
+    {
+     "t": "p",
+     "text": "After every foreground command the shell stores its exit status in the special parameter `$?`. Because `echo $?` is itself a command, it sets `$?` again, so read the status immediately after the command you care about, or copy it first with `rc=$?`. Programs choose their codes, but a few are conventional, and the shell reserves some: 126 means found but not executable, 127 means command not found, and 128 plus N means killed by signal N, so 130 is [[⌃C]].",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "ps",
+    "printenv"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "A command that succeeds, and one that fails",
+     "code": "grep -q root /etc/passwd; echo $?\ngrep -q zzzzz /etc/passwd; echo $?",
+     "out": "0\n1",
+     "anat": null,
+     "line": 817
+    },
+    {
+     "kind": "ex",
+     "desc": "A command the shell cannot find",
+     "code": "nosuchcommand; echo $?",
+     "out": "zsh: command not found: nosuchcommand\n127",
+     "anat": null,
+     "line": 823
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print a verdict from the status",
+     "code": "grep -q {{pattern}} {{logfile}} && echo found || echo missing",
+     "out": "",
+     "anat": null,
+     "line": 828
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep the status for later, after printing something else",
+     "code": "ping -c 1 -t 2 {{host}} > /dev/null; rc=$?; echo \"ping exited with $rc\"",
+     "out": "",
+     "anat": null,
+     "line": 830
+    }
+   ],
+   "gotchas": [
+    "In a pipeline `$?` holds only the last command's status. zsh's `pipestatus` array has every stage, covered in [The status of a pipeline](#pipes/the-status-of-a-pipeline)."
+   ],
+   "notes": [],
+   "line": 810,
+   "id": "exit-status"
+  },
+  {
+   "t": "p",
+   "text": "The convention is older than the shell itself. The `if` of [Scripting](#scripting) is built on it, and so are the control operators:",
    "line": 327
   },
   {
@@ -1030,11 +1131,6 @@
    ],
    "title": "",
    "line": 329
-  },
-  {
-   "t": "p",
-   "text": "Common statuses: `0` success, `1` general failure, `2` misuse of a command, `126` found but not executable, `127` command not found, `130` stopped with Ctrl-C (128 + signal 2).",
-   "line": 339
   },
   {
    "t": "code",
@@ -1498,6 +1594,15 @@
      ],
      "why": "`-I {}` (any replacement string works) substitutes each line for the placeholder and runs the command once per line.",
      "line": 516
+    },
+    {
+     "q": "Which exit status means \"command not found\"?",
+     "options": [],
+     "answers": [
+      "127"
+     ],
+     "why": "The shell uses 127 for a command that does not exist in `PATH` and 126 for a file that is found but not executable. 130 is a command killed with Ctrl-C.",
+     "line": 1007
     },
     {
      "q": "A pipeline `false | true` reports status 0 in zsh. Which option makes it report the failure?",

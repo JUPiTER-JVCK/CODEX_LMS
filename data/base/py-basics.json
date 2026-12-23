@@ -4,7 +4,7 @@
  "sub": "Values, types, strings, bytes and the operators that connect them, with a reference card for every built-in and string method",
  "part": "code",
  "num": "",
- "time": 70,
+ "time": 159,
  "level": "basics",
  "goals": [
   "Choose the right numeric type and predict the result of //, %, ** and rounding",
@@ -721,9 +721,14 @@
    "t": "code",
    "lang": "run",
    "attrs": {},
-   "code": "parts = \"192.168.1.10\".split(\".\")\nip = (int(parts[0]) << 24) | (int(parts[1]) << 16) | (int(parts[2]) << 8) | int(parts[3])\nprefix = 24\nmask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\nnetwork = ip & mask\nwildcard = ~mask & 0xFFFFFFFF\nbroadcast = network | wildcard\n\ndef dotted(n):\n    return \".\".join(str((n >> shift) & 0xFF) for shift in (24, 16, 8, 0))\n\nprint(ip, hex(ip), f\"{ip:032b}\")\nprint(\"mask     \", dotted(mask))\nprint(\"network  \", dotted(network))\nprint(\"broadcast\", dotted(broadcast))\nprint(\"hosts    \", broadcast - network - 1)",
+   "code": "parts = \"192.168.1.10\".split(\".\")\nip = (int(parts[0]) << 24) | (int(parts[1]) << 16) | (int(parts[2]) << 8) | int(parts[3])\nprefix = 24\nmask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\nnetwork = ip & mask\nwildcard = ~mask & 0xFFFFFFFF\nbroadcast = network | wildcard\n\ndef dotted(n):\n    return \".\".join(str((n >> shift) & 0xFF) for shift in (24, 16, 8, 0))\n\nprint(ip, hex(ip), f\"{ip:032b}\")\nprint(\"mask     \", dotted(mask))\nprint(\"network  \", dotted(network))\nprint(\"broadcast\", dotted(broadcast))\nprint(\"hosts    \", broadcast - network - 1)\nprint(\"host part\", ip & wildcard)\nprint(\"prefix   \", bin(mask).count(\"1\"))",
    "line": 358,
-   "out": "3232235786 0xc0a8010a 11000000101010000000000100001010\nmask      255.255.255.0\nnetwork   192.168.1.0\nbroadcast 192.168.1.255\nhosts     254"
+   "out": "3232235786 0xc0a8010a 11000000101010000000000100001010\nmask      255.255.255.0\nnetwork   192.168.1.0\nbroadcast 192.168.1.255\nhosts     254\nhost part 10\nprefix    24"
+  },
+  {
+   "t": "p",
+   "text": "A shift by 8 multiplies by 256 and moves an octet one place up, and `|` puts the four octets together. The mask keeps the network part of the address and `wildcard`, the inverted mask, keeps the host part, here 10. The mask has 24 leading ones, so it is written `/24`. Every subnet calculation in the book is this operation.",
+   "line": 358
   },
   {
    "t": "widget",
@@ -745,6 +750,17 @@
    "code": "SYN, ACK, FIN = 0x02, 0x10, 0x01\nflags = SYN | ACK\nprint(hex(flags), bool(flags & SYN), bool(flags & FIN))\nflags &= ~SYN          # clear SYN\nprint(hex(flags), flags == ACK)\nprint(6 & 3 == 2)      # Python: & binds tighter than ==, so this is (6 & 3) == 2",
    "line": 386,
    "out": "0x12 True False\n0x10 True\nTrue"
+  },
+  {
+   "t": "p",
+   "text": "Try both on a single byte. Flip bits and change the operator. The lab also shows how a byte reads as TCP flags:",
+   "line": 386
+  },
+  {
+   "t": "widget",
+   "name": "bitmask",
+   "args": {},
+   "line": 261
   },
   {
    "t": "callout",
@@ -3705,6 +3721,38 @@
   },
   {
    "t": "exercise",
+   "id": "computers-ex-dotted-address-to-binary",
+   "title": "Dotted address to binary",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `ip_to_bin(ip)` that converts a dotted IPv4 address into its four 8-bit binary groups joined by dots, for example `\"192.168.1.23\"` becomes `\"11000000.10101000.00000001.00010111\"`. Then write `ip_to_int(ip)` that returns the same address as one integer.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`ip.split(\".\")` gives four strings. `f\"{int(part):08b}\"` writes one of them as eight binary digits.",
+    "For the integer, shift what you have eight places to the left and put the next part into the gap: `(value << 8) | int(part)`."
+   ],
+   "solution": "def ip_to_bin(ip):\n    return \".\".join(f\"{int(part):08b}\" for part in ip.split(\".\"))\n\ndef ip_to_int(ip):\n    value = 0\n    for part in ip.split(\".\"):\n        value = (value << 8) | int(part)\n    return value",
+   "why": [
+    {
+     "t": "p",
+     "text": "Splitting on dots gives four decimal strings. `int()` converts each to a number and the format spec `08b` renders it as 8 binary digits padded with zeros. For the single integer, each step shifts what you have so far left by 8 bits and ORs in the next octet, which is the same positional rule as building a decimal number digit by digit.",
+     "line": 1
+    }
+   ],
+   "starter": "def ip_to_bin(ip):\n    ...\n\ndef ip_to_int(ip):\n    ...",
+   "check": "assert ip_to_bin(\"192.168.1.23\") == \"11000000.10101000.00000001.00010111\", \"ip_to_bin('192.168.1.23') is wrong\"\nassert ip_to_bin(\"0.0.0.0\") == \"00000000.00000000.00000000.00000000\", \"zero-pad every octet to 8 bits\"\nassert ip_to_bin(\"255.255.255.255\") == \".\".join([\"11111111\"] * 4), \"255 is 11111111\"\nassert ip_to_int(\"192.168.1.23\") == 3232235799, \"ip_to_int('192.168.1.23') should be 3232235799\"\nassert ip_to_int(\"0.0.1.0\") == 256, \"0.0.1.0 is 256\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 848
+  },
+  {
+   "t": "exercise",
    "id": "py-basics-ex-apply-a-prefix-to-an-address",
    "title": "Apply a prefix to an address",
    "type": "py",
@@ -3734,6 +3782,38 @@
    "stdin": "",
    "page": "",
    "line": 1642
+  },
+  {
+   "t": "exercise",
+   "id": "computers-ex-flip-the-case-with-one-bit",
+   "title": "Flip the case with one bit",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `flip_case(text)` that swaps upper and lower case for every ASCII letter and leaves every other character unchanged, using only `ord`, `chr` and the XOR operator (`^`), not `str.swapcase`. For example `flip_case(\"Hello, Net 42!\")` is `\"hELLO, nET 42!\"`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Compare `format(ord(\"A\"), \"08b\")` with `format(ord(\"a\"), \"08b\")`. Exactly one digit differs.",
+    "That digit is worth 32, or `0x20`. `^ 0x20` flips it and leaves all others alone. Do it only for letters."
+   ],
+   "solution": "def flip_case(text):\n    out = []\n    for ch in text:\n        if \"a\" <= ch <= \"z\" or \"A\" <= ch <= \"Z\":\n            out.append(chr(ord(ch) ^ 0x20))\n        else:\n            out.append(ch)\n    return \"\".join(out)",
+   "why": [
+    {
+     "t": "p",
+     "text": "Letters differ in case by exactly bit 5 (value 32), so XOR with `0x20` toggles it. XOR only on the letter ranges, because `@`, `[`, backtick and `{` sit next to those ranges and would be turned into other symbols. Testing the boundaries (the last assertion) is a habit worth building.",
+     "line": 1
+    }
+   ],
+   "starter": "def flip_case(text):\n    ...",
+   "check": "assert flip_case(\"Hello, Net 42!\") == \"hELLO, nET 42!\", \"flip_case('Hello, Net 42!') should be 'hELLO, nET 42!'\"\nassert flip_case(\"\") == \"\", \"empty string stays empty\"\nassert flip_case(\"abcXYZ\") == \"ABCxyz\", \"abcXYZ becomes ABCxyz\"\nassert flip_case(\"@[`{\") == \"@[`{\", \"characters next to the letter ranges must not change\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 878
   },
   {
    "t": "exercise",

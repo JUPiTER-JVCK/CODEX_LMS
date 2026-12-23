@@ -4,7 +4,7 @@
  "sub": "Navigate the macOS filesystem, move and find things, archive and verify them, and control who can touch what",
  "part": "zsh",
  "num": "",
- "time": 60,
+ "time": 73,
  "level": "core",
  "goals": [
   "Explain what lives where on a Mac and read any absolute or relative path",
@@ -3837,38 +3837,6 @@
    "stdin": "",
    "page": "",
    "line": 1263
-  },
-  {
-   "t": "exercise",
-   "id": "files-ex-permissions-in-code",
-   "title": "Permissions in code",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `symbolic(mode)` that takes an integer mode such as `0o755` and returns the 9-character permission string as `ls -l` shows it (`rwxr-xr-x`). Handle the special bits: setuid shows `s` (or `S` if the owner has no execute), setgid shows `s`/`S` in the group triple, and sticky shows `t`/`T` in the others triple.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Shift the mode right by 6, 3 and 0 and mask with 7 to get the owner, group and other digits.",
-    "After building the nine characters, replace the `x` positions (indexes 2, 5, 8) according to the special bits."
-   ],
-   "solution": "def symbolic(mode):\n    out = []\n    for shift in (6, 3, 0):\n        bits = (mode >> shift) & 7\n        out.append(\"r\" if bits & 4 else \"-\")\n        out.append(\"w\" if bits & 2 else \"-\")\n        out.append(\"x\" if bits & 1 else \"-\")\n    if mode & 0o4000:\n        out[2] = \"s\" if out[2] == \"x\" else \"S\"\n    if mode & 0o2000:\n        out[5] = \"s\" if out[5] == \"x\" else \"S\"\n    if mode & 0o1000:\n        out[8] = \"t\" if out[8] == \"x\" else \"T\"\n    return \"\".join(out)",
-   "why": [
-    {
-     "t": "p",
-     "text": "This is exactly what `ls -l` does. Octal digits are three bits each, so shifts and masks pull them apart, and the special bits live in the fourth digit. It is the same bit arithmetic as subnet masks in [Addressing & Subnetting](#addressing).",
-     "line": 1
-    }
-   ],
-   "starter": "def symbolic(mode):\n    ...",
-   "check": "assert symbolic(0o755) == \"rwxr-xr-x\", \"755 should be rwxr-xr-x\"\nassert symbolic(0o644) == \"rw-r--r--\", \"644 should be rw-r--r--\"\nassert symbolic(0o600) == \"rw-------\", \"600 should be rw-------\"\nassert symbolic(0o4755) == \"rwsr-xr-x\", \"4755 is setuid with owner execute: rwsr-xr-x\"\nassert symbolic(0o1777) == \"rwxrwxrwt\", \"1777 is sticky: rwxrwxrwt\"\nassert symbolic(0o4644) == \"rwSr--r--\", \"setuid without owner execute shows S\"\nassert symbolic(0o2755) == \"rwxr-sr-x\", \"setgid with group execute shows s in the group triple\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1283
   },
   {
    "t": "checkpoint",
