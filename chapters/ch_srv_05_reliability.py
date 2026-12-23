@@ -97,6 +97,7 @@ blocks = [
     P('A ship has bulkheads so that one hole does not sink it. If your shop asks for recommendations and that service hangs, the shop must still be able to sell. So every dependency gets its own small supply of threads or connections, a **timeout**, and an answer for the case that it does not answer.'),
     LAB('bulkhead', 'Slow one dependency down and compare: with a common supply all functions stop, with separate ones only the sick one.'),
     P('A **circuit breaker** goes further. After a few failures it does not even try for a while. That saves waiting and gives the other side a chance to recover. Then it lets a single request through as a test.'),
+    LAB('retry', 'Compare a thousand clients that all retry after one second with the same clients using random delays. Then trip the circuit breaker and watch it test the water before closing.'),
     P('And one more jam: a popular entry in the cache expires, and in the same instant a thousand requests compute it again.'),
     LAB('singleflight', 'Let a hundred requests arrive at the same moment. One works, ninety-nine wait for the result.'),
     H2('Keep the work away', 'cache'),
