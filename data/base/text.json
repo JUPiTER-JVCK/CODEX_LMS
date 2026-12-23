@@ -4,7 +4,7 @@
  "sub": "grep, sort, sed, awk, jq and friends: reshape any text into the answer you need",
  "part": "zsh",
  "num": "",
- "time": 75,
+ "time": 132,
  "level": "core",
  "goals": [
   "Select lines with grep and write regular expressions in BRE, ERE and Python-style flavours",
@@ -18,7 +18,17 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Almost everything a computer tells you arrives as text: logs, command output, configuration files, CSV exports, API responses. The tools in this chapter treat that text as data. You will select the lines you care about, cut out the fields that matter, count and rank them, and print the result in the shape the next command expects. By the end you will be able to answer questions like \"which client hammered the server, how many bytes did it pull, and in which minute?\" with one line of shell, and you will know which tool to reach for first.",
+   "text": "In [Streams, Redirection & Pipes](#pipes) you ranked the paths behind the 404 errors in one line, with `grep`, `awk`, `sort` and `uniq` introduced in a sentence or two each. Now ask a harder question of the same log: which client hammered the server, how many bytes did it pull, and in which minute?",
+   "line": 14
+  },
+  {
+   "t": "p",
+   "text": "Almost everything a computer tells you arrives as text: logs, command output, configuration files, CSV exports and API responses. The tools in this chapter treat that text as data. You will select the lines you care about, cut out the fields that matter, count and rank them, and print the result in the shape the next command expects.",
+   "line": 14
+  },
+  {
+   "t": "p",
+   "text": "By the end you will be able to answer questions like the one above with one line of shell, and you will know which tool to reach for first.",
    "line": 14
   },
   {
@@ -51,6 +61,11 @@
    "lang": "ascii",
    "attrs": {},
    "code": " access.log  (one record per line)\n ┌────────────────────────────────────────────────────────────────────────────────────────────┐\n │ 45.33.32.156 - - [07/Oct/2026:09:14:08 +0000] \"GET /api/v1/orders HTTP/1.1\" 404 782 \"-\" ...│ \n └────────────────────────────────────────────────────────────────────────────────────────────┘\n     $1           $2 $3 $4                $5      $6   $7               $8      $9  $10\n   client IP                    time     tz     method  path             proto  status bytes\n\n awk splits on runs of whitespace:  $1=45.33.32.156   $7=/api/v1/orders   $9=404   $10=782\n cut -d' ' counts every single space, so empty fields appear if there are doubled spaces",
+   "line": 23
+  },
+  {
+   "t": "p",
+   "text": "Field 9 holds the status code, the web server's verdict on the request, explained in [Reading a pipeline](#pipes/reading-a-pipeline). Field 10 holds the number of bytes the server sent back.",
    "line": 23
   },
   {
@@ -112,7 +127,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "macOS ships the BSD versions of these programs. Most flags in this chapter work on Linux too, but a few differ: `sed -i` needs an empty suffix argument (`sed -i '' ...`), `grep -P` does not exist, `cut` cannot split on a multi-character delimiter, and `awk` is the minimalist \"one true awk\", which lacks GNU extras such as `gensub`, `asort` and `strftime`. Everything below is written for the macOS versions. If you install GNU tools with Homebrew they appear with a `g` prefix (`gsed`, `gawk`, `ggrep`) so that they never shadow the system ones.",
+     "text": "macOS ships the BSD versions of these programs. Most flags in this chapter work on Linux too, but a few differ: `sed -i` needs an empty suffix argument (`sed -i '' ...`), `grep -P` does not exist, and `awk` is the minimalist \"one true awk\", which lacks GNU extras such as `gensub`, `asort` and `strftime`. On both systems `cut` accepts only a single-character delimiter. Everything below is written for the macOS versions. If you install GNU tools with Homebrew they appear with a `g` prefix (`gsed`, `gawk`, `ggrep`) so that they never shadow the system ones.",
      "line": 1
     }
    ],
@@ -127,7 +142,12 @@
   },
   {
    "t": "p",
-   "text": "`sort`, `grep -i` and character ranges all consult the locale. In a UTF-8 locale `sort` compares according to language rules (case is mostly ignored at first, punctuation may be skipped). In the **C locale** it compares raw byte values, which is faster and predictable. Prefix a command with `LC_ALL=C` to switch for that one command: `LC_ALL=C sort file`. Use it when the order must be identical across machines or when a script behaves differently in Terminal and in `cron`.",
+   "text": "The **locale** is the set of language and character settings that programs read from variables such as `LANG` and `LC_ALL`. `sort`, `grep -i` and character ranges all consult it. In a UTF-8 locale `sort` compares according to language rules: case is mostly ignored at first, and punctuation may be skipped.",
+   "line": 53
+  },
+  {
+   "t": "p",
+   "text": "In the **C locale** `sort` compares raw byte values, which is faster and predictable. Prefix a command with `LC_ALL=C` to switch for that one command: `LC_ALL=C sort file`. Use it when the order must be identical across machines, or when a script behaves differently in Terminal and in `cron`.",
    "line": 53
   },
   {
@@ -154,7 +174,12 @@
   },
   {
    "t": "p",
-   "text": "`grep` has three pattern dialects, chosen by flag, and mixing them up is the number one cause of \"my regex does nothing\":",
+   "text": "`-i` ignores case, `-n` puts the line number in front of each match, `-c` prints only the number of matching lines and `-v` inverts the test, keeping the lines that do not match. The last command combines `-v` with an extended pattern to drop the underline and the blank lines of `notes.txt`.",
+   "line": 59
+  },
+  {
+   "t": "p",
+   "text": "`grep` has three pattern dialects, chosen by flag. Mixing them up is the most common cause of \"my regex does nothing\":",
    "line": 67
   },
   {
@@ -188,6 +213,1533 @@
    "t": "p",
    "text": "Use `-E` by default. It reads the way regexes are written in documentation and in Python, and it keeps your backslashes to a minimum.",
    "line": 76
+  },
+  {
+   "t": "p",
+   "text": "A few more flags turn `grep` from a filter into an extractor and a search tool. `-o` prints only the matching part of each line, one match per line, which pulls addresses, URLs or numbers out of messy text. `-w` matches whole words only. `-F -f ips.txt` reads fixed strings from a file and keeps every line that contains any of them. With several files `grep` names the file in front of each line: `-h` drops the names, `-l` prints only the names of files that match, and `-r` searches a whole directory tree.",
+   "line": 76
+  },
+  {
+   "t": "p",
+   "text": "`grep` also answers through its exit status: 0 when a line matched, 1 when none did and 2 on an error such as an unreadable file. `-q` prints nothing at all, so `grep -q ERROR notes.txt && echo \"problems found\"` uses `grep` purely as a test. Remember that `-c` counts matching lines, not matches: a line with three hits counts once.",
+   "line": 76
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Regular expressions",
+   "id": "regex",
+   "line": 132
+  },
+  {
+   "t": "p",
+   "text": "A **regular expression** (regex) is a small language for describing sets of strings. `grep`, `sed`, `awk`, `less`, your editor and Python's `re` module all use it, with minor differences of dialect. Learn it once and it pays off for the rest of your career.",
+   "line": 134
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Regex syntax: the pieces",
+   "id": "the-pieces",
+   "line": 136
+  },
+  {
+   "t": "table",
+   "head": [
+    "Piece",
+    "Meaning",
+    "Example",
+    "Matches"
+   ],
+   "rows": [
+    [
+     "`.`",
+     "any single character",
+     "`h.t`",
+     "`hat`, `hot`, `h-t`"
+    ],
+    [
+     "`^` `$`",
+     "start and end of the line",
+     "`^ERROR`",
+     "lines beginning with ERROR"
+    ],
+    [
+     "`[abc]`",
+     "one character from the set",
+     "`[0-9]`",
+     "a digit"
+    ],
+    [
+     "`[^abc]`",
+     "one character not in the set",
+     "`[^ ]`",
+     "any non-space character"
+    ],
+    [
+     "`[[:digit:]]`",
+     "POSIX class: also `alpha alnum upper lower space punct`",
+     "`[[:space:]]+`",
+     "a run of whitespace"
+    ],
+    [
+     "`*`",
+     "zero or more of the previous item",
+     "`ab*`",
+     "`a`, `ab`, `abbb`"
+    ],
+    [
+     "`+`",
+     "one or more (ERE)",
+     "`[0-9]+`",
+     "`7`, `404`, `12345`"
+    ],
+    [
+     "`?`",
+     "zero or one (ERE)",
+     "`https?`",
+     "`http`, `https`"
+    ],
+    [
+     "`{n,m}`",
+     "between n and m repeats (ERE)",
+     "`[0-9]{1,3}`",
+     "`7`, `42`, `255`"
+    ],
+    [
+     "`( )`",
+     "group, and remember the match for `\\1`",
+     "`(ab)+`",
+     "`ab`, `abab`"
+    ],
+    [
+     "`a|b`",
+     "alternation (ERE)",
+     "`GET|POST`",
+     "either word"
+    ],
+    [
+     "`\\.`",
+     "a backslash makes a metacharacter literal",
+     "`1\\.2`",
+     "`1.2` only"
+    ],
+    [
+     "`\\b` `\\w` `\\d`",
+     "word boundary, word char, digit: **safe only in Python and PCRE**. macOS `grep` accepts them too, Linux `grep` does not know `\\d`, and macOS `sed` needs `-H`",
+     "`\\d+`",
+     "digits in Python, not in BRE/ERE"
+    ]
+   ],
+   "title": "",
+   "line": 138
+  },
+  {
+   "t": "p",
+   "text": "Precedence works the way arithmetic does: repetition binds tightest, then concatenation, then alternation. `ab|cd` means `(ab)|(cd)`, and `ab*` means `a(b*)`. Use parentheses to group. The anatomy below reads the address pattern that appears later in this chapter.",
+   "line": 155
+  },
+  {
+   "t": "anatomy",
+   "title": "Reading a regex from left to right",
+   "tokens": [
+    {
+     "tok": "([0-9]{1,3}\\.){3}",
+     "exp": "group: one to three digits followed by a literal dot, repeated exactly three times"
+    },
+    {
+     "tok": "[0-9]{1,3}",
+     "exp": "a fourth run of one to three digits with no dot"
+    }
+   ],
+   "line": 157
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Greedy and lazy quantifiers",
+   "id": "greedy-and-lazy",
+   "line": 162
+  },
+  {
+   "t": "p",
+   "text": "A **quantifier** such as `*`, `+` or `{1,3}` says how often the item before it may repeat. Quantifiers are **greedy**: they take as much as they can and give back only if the rest of the pattern fails. On the line `\"GET /a HTTP/1.1\" 200 \"-\"`, the pattern `\".*\"` matches from the first quote to the **last** one, not to the next one.",
+   "line": 164
+  },
+  {
+   "t": "p",
+   "text": "The fix that works everywhere is to exclude the delimiter with a negated class: `\"[^\"]*\"`. In Python and PCRE you can also use the lazy form `\".*?\"`. BRE and ERE have no lazy quantifier, which is one more reason to prefer negated classes.",
+   "line": 164
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Regex flavours: the three you will meet",
+   "id": "the-three-flavours-you-will-meet",
+   "line": 166
+  },
+  {
+   "t": "p",
+   "text": "Three dialects cover nearly every pattern you will see: BRE and ERE, both defined by POSIX, and the Perl-compatible style (**PCRE**) that Python's `re` module also follows closely.",
+   "line": 166
+  },
+  {
+   "t": "table",
+   "head": [
+    "Feature",
+    "BRE (`grep`, `sed`)",
+    "ERE (`grep -E`, `sed -E`, `awk`)",
+    "Python `re` / PCRE"
+   ],
+   "rows": [
+    [
+     "group",
+     "`\\( \\)`",
+     "`( )`",
+     "`( )`"
+    ],
+    [
+     "one or more",
+     "`\\+` (GNU) or `aa*`",
+     "`+`",
+     "`+`"
+    ],
+    [
+     "alternation",
+     "`\\|` (GNU extension; BSD varies)",
+     "`|`",
+     "`|`"
+    ],
+    [
+     "digit shortcut",
+     "`[0-9]` or `[[:digit:]]`",
+     "`[0-9]` or `[[:digit:]]`",
+     "`\\d`, also `[0-9]`"
+    ],
+    [
+     "word boundary",
+     "`\\<` `\\>` or `[[:<:]]`",
+     "same as BRE",
+     "`\\b`"
+    ],
+    [
+     "lazy `*?`",
+     "no",
+     "no",
+     "yes"
+    ],
+    [
+     "lookahead `(?=...)`",
+     "no",
+     "no",
+     "yes"
+    ],
+    [
+     "backreference `\\1` in the pattern",
+     "yes",
+     "undefined in POSIX, many tools allow it",
+     "yes"
+    ]
+   ],
+   "title": "",
+   "line": 168
+  },
+  {
+   "t": "callout",
+   "kind": "gotcha",
+   "title": "grep -P is missing on macOS",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Linux tutorials use `grep -P '\\d+'` for Perl-compatible patterns. BSD grep on macOS rejects `-P`. Use `grep -E '[0-9]+'`, or reach for Python (`python3 -c`, [Python and files](#py-files) covers `re` in depth) or `rg` (ripgrep, below) when you need lookahead or lazy matching.",
+     "line": 1
+    }
+   ],
+   "line": 180
+  },
+  {
+   "t": "widget",
+   "name": "regex",
+   "args": {},
+   "line": 183
+  },
+  {
+   "t": "callout",
+   "kind": "try",
+   "title": "Test patterns before you trust them",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Paste a line from `access.log` into the tester above and try `^[0-9.]+`, then `\"[^\"]*\"`, then `\" ([0-9]{3}) \"`. Then run the same `grep -Eo` on the real file. A regex you have seen match and fail on sample data is a regex you can debug.",
+     "line": 1
+    }
+   ],
+   "line": 185
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Ordering and counting: sort, uniq, wc",
+   "id": "order",
+   "line": 188
+  },
+  {
+   "t": "p",
+   "text": "Counting things is the most common reason to reach for these tools. The core trio is `sort`, `uniq -c` and `wc -l`. `uniq` needs sorted input because it merges only adjacent duplicates (see the gotcha in [The five-stage recipe](#pipes/the-five-stage-recipe)).",
+   "line": 190
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ sort ips.txt | uniq -c | sort -rn | head -4\n   4 10.0.0.5\n   3 192.168.1.50\n   3 10.0.0.12\n   2 192.168.1.1\n$ sort ips.txt | uniq -d\n1.1.1.1\n10.0.0.12\n10.0.0.5\n172.16.0.9\n192.168.1.1\n192.168.1.50\n$ cut -d, -f4 users.csv | tail -n +2 | sort -n | tail -3\n5432\n8000\n8080\n$ wc -l access.log ips.txt hosts.txt\n     120 access.log\n      23 ips.txt\n      10 hosts.txt\n     153 total",
+   "line": 192
+  },
+  {
+   "t": "p",
+   "text": "Read the four commands in turn. The first builds a frequency table: `uniq -c` puts the length of each run in front of the line, and `sort -rn` ranks those counts. The second uses `uniq -d`, which prints one copy of each line that occurs more than once; `-u` would print the lines that occur exactly once. The third takes the port column of `users.csv`, drops the header with `tail -n +2`, sorts the numbers and keeps the three highest. The fourth counts the lines of three files and adds a total.",
+   "line": 192
+  },
+  {
+   "t": "p",
+   "text": "`sort` compares whole lines as text unless you say otherwise, so `10` sorts before `9`; `-n` compares numbers. `-k` chooses the sort key: `-k2,2` means \"from field 2 to the end of field 2\", while `-k2` alone runs to the end of the line. `-t,` sets the field separator, `-r` reverses the order, and `-u` keeps the first line of each group of equal keys. `sort` must read all of its input before it prints the first line, so it is the one stage in a pipeline that cannot stream.",
+   "line": 192
+  },
+  {
+   "t": "p",
+   "text": "IP addresses need one numeric key per part: `sort -t. -k1,1n -k2,2n -k3,3n -k4,4n -u ips.txt`. Plain `sort -n` reads only the leading `10` of `10.0.0.5`.",
+   "line": 192
+  },
+  {
+   "t": "p",
+   "text": "`wc -l` counts newline characters, so a last line without a newline is not counted. `-w` counts words and `-c` bytes. `-m` counts characters, which differ from bytes for text such as `é`: one character, two bytes in UTF-8.",
+   "line": 192
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Shaping lines: cut, tr, paste, join, comm, diff",
+   "id": "shape",
+   "line": 300
+  },
+  {
+   "t": "p",
+   "text": "These tools each do one small job. They matter because they are fast, predictable and available on every Unix machine you will ever sign in to, including the ones that have no `awk` scripts or Python installed.",
+   "line": 302
+  },
+  {
+   "t": "p",
+   "text": "`cut` selects columns. `-d` names a single-character delimiter, such as `-d,` for a comma, and `-f` lists the fields to keep, such as `-f1,4` or `-f2-`; `-c` selects character positions instead. `cut` never merges repeated delimiters, so in text aligned with several spaces each extra space starts an empty field. Use `awk` for such text, or squeeze the spaces first with `tr -s ' '`.",
+   "line": 302
+  },
+  {
+   "t": "p",
+   "text": "`tr` works on single characters and reads only stdin. It maps each character of its first set to the character in the same position of the second, as in `tr '[:lower:]' '[:upper:]' < hosts.txt`. `-d` deletes characters, as in `tr -d '\\r'` for Windows line endings, and `-s` squeezes each run of a character listed in the last set into one, so `tr -s ' '` turns every run of spaces into a single space. `tr abc xyz` maps three characters; it never replaces the word `abc`, which is a job for `sed`.",
+   "line": 302
+  },
+  {
+   "t": "p",
+   "text": "`paste` puts the lines of its inputs side by side, with a tab between them unless `-d` names another delimiter; `paste -sd, ips.txt` turns a whole file into one comma-separated line. `join` matches two inputs on a key field, like a database join. Both inputs must be sorted on that field, or `join` silently drops matches.",
+   "line": 302
+  },
+  {
+   "t": "p",
+   "text": "`comm` compares two sorted lists and prints three columns: lines only in the first, lines only in the second and lines in both. Each flag hides a column, so `comm -12` prints the lines the inputs share and `comm -23` the lines found only in the first. `diff -u` shows how to turn one file into another, in the unified format that `git diff` also uses: `-` marks a removed line and `+` an added one.",
+   "line": 302
+  },
+  {
+   "t": "p",
+   "text": "The remaining tools change how text looks. `column -t` aligns fields into a table, `rev` reverses each line, `nl` numbers lines, `fold` breaks long lines at a fixed width and `fmt` reflows paragraphs. `rev`, `cut` and `rev` again extract the last field when lines have different numbers of fields. Keep `column` for the end of a pipeline, because its padding confuses any program that reads the result. The [command reference](#text/shape-tools) has the options and examples.",
+   "line": 302
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Editing streams: sed",
+   "id": "sed",
+   "line": 540
+  },
+  {
+   "t": "p",
+   "text": "`sed` (stream editor) reads one line at a time into a buffer called the **pattern space**, applies a list of commands, prints the result and moves on. It never loads the whole file, which is why it works on gigabytes. Its everyday job is **substitution**.",
+   "line": 542
+  },
+  {
+   "t": "anatomy",
+   "title": "The substitute command",
+   "tokens": [
+    {
+     "tok": "sed",
+     "exp": "the stream editor"
+    },
+    {
+     "tok": "-E",
+     "exp": "use extended regular expressions"
+    },
+    {
+     "tok": "'s/([0-9]+)\\.([0-9]+)/\\2.\\1/g'",
+     "exp": "script: s, then pattern, replacement and flags separated by /"
+    },
+    {
+     "tok": "s",
+     "exp": "the substitute command"
+    },
+    {
+     "tok": "([0-9]+)\\.([0-9]+)",
+     "exp": "pattern with two capture groups around a literal dot"
+    },
+    {
+     "tok": "\\2.\\1",
+     "exp": "replacement: second group, a dot, then the first group"
+    },
+    {
+     "tok": "g",
+     "exp": "flag: replace every match on the line, not only the first"
+    },
+    {
+     "tok": "ips.txt",
+     "exp": "input file"
+    }
+   ],
+   "line": 544
+  },
+  {
+   "t": "p",
+   "text": "The part before a command is its **address**: the lines the command applies to. With no address a command applies to every line.",
+   "line": 555
+  },
+  {
+   "t": "table",
+   "head": [
+    "Address",
+    "Selects",
+    "Example"
+   ],
+   "rows": [
+    [
+     "`5`",
+     "line 5",
+     "`sed -n '5p' file`"
+    ],
+    [
+     "`5,9`",
+     "lines 5 to 9",
+     "`sed '5,9d' file`"
+    ],
+    [
+     "`$`",
+     "the last line",
+     "`sed '$d' file`"
+    ],
+    [
+     "`/re/`",
+     "lines matching re",
+     "`sed '/^#/d' file`"
+    ],
+    [
+     "`/a/,/b/`",
+     "from a match of a through the next match of b",
+     "`sed -n '/START/,/END/p'`"
+    ],
+    [
+     "`addr!`",
+     "lines not selected",
+     "`sed '/keep/!d'`"
+    ]
+   ],
+   "title": "",
+   "line": 557
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ sed 's/\\.org/.example/' hosts.txt | head -3\nexample.com\npython.example\ngithub.com\n$ sed -n '3,5p' notes.txt\nTODO: replace the old router password\nReminder: the Pi runs the DNS sinkhole\nERROR: backup job failed on nas.lan (disk full)\n$ sed -E 's/^([A-Za-z]+):.*/\\1/' notes.txt | head -4\nLab notebook\n============\nTODO\nReminder\n$ sed '/^$/d;/^=/d' notes.txt | head -3\nLab notebook\nTODO: replace the old router password\nReminder: the Pi runs the DNS sinkhole",
+   "line": 567
+  },
+  {
+   "t": "p",
+   "text": "Read the four commands in turn: a substitution, a range of lines printed with `-n`, a substitution that keeps only capture group 1, and two deletions joined with `;`. `-n` turns off automatic printing, so only `p` prints; `sed -n '/x/p'` behaves like `grep x`.",
+   "line": 567
+  },
+  {
+   "t": "p",
+   "text": "`s` replaces only the first match on a line unless you add the `g` flag. In the replacement, `&` stands for the whole match and `\\1` to `\\9` for the capture groups. Any character can replace `/` as the delimiter, which saves escaping slashes: `s|/usr/local|/opt/homebrew|`. Without `-E`, `+`, `?`, `|` and `( )` are ordinary characters, which is the usual reason a substitution does nothing.",
+   "line": 567
+  },
+  {
+   "t": "p",
+   "text": "macOS `sed -i` edits a file in place and needs an argument after it: `sed -i '' ...` keeps no backup and `sed -i '.bak' ...` keeps one. GNU `sed` on Linux differs here, so scripts shared between the two need care. BSD `sed` also does not understand `\\n` or `\\t` in the replacement; write a tab with zsh's `$'\\t'` quoting.",
+   "line": 567
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "awk: a language for fields",
+   "id": "awk",
+   "line": 626
+  },
+  {
+   "t": "p",
+   "text": "`awk` is a small programming language built for line-oriented data. A program is a list of **pattern { action }** pairs. For every input line `awk` splits the record into fields, then runs the action of each pair whose pattern matches. If you leave out the pattern, the action runs for every line; if you leave out the action, the default is `{ print }`.",
+   "line": 628
+  },
+  {
+   "t": "code",
+   "lang": "ascii",
+   "attrs": {},
+   "code": "  awk 'BEGIN { ... }      pattern { action }      pattern { action }      END { ... }'  file\n\n   │                      │                                              │\n   runs once, before      runs for every input line, in order            runs once, after the last line\n   any input is read      fields $1 $2 ... $NF are already split         (totals and reports go here)",
+   "line": 630
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Fields and built-in variables",
+   "id": "fields-and-built-in-variables",
+   "line": 638
+  },
+  {
+   "t": "table",
+   "head": [
+    "Variable",
+    "Holds",
+    "Example"
+   ],
+   "rows": [
+    [
+     "`$0`",
+     "the whole current line",
+     "`awk '{print $0}'` equals `cat`"
+    ],
+    [
+     "`$1`, `$2`, ...",
+     "the fields of the current line",
+     "`awk '{print $1, $9}'`"
+    ],
+    [
+     "`NF`",
+     "number of fields on this line",
+     "`$NF` is the last field, `$(NF-1)` the one before it"
+    ],
+    [
+     "`NR`",
+     "number of the current record, counting across all files",
+     "`NR>1` skips a header line"
+    ],
+    [
+     "`FNR`",
+     "record number within the current file",
+     "useful with several input files"
+    ],
+    [
+     "`FS`",
+     "input field separator (default: runs of blanks)",
+     "`-F,` or `BEGIN{FS=\",\"}`"
+    ],
+    [
+     "`OFS`",
+     "output field separator used by `print a, b` (default a space)",
+     "`BEGIN{OFS=\",\"}`"
+    ],
+    [
+     "`RS`, `ORS`",
+     "record separators for input and output (default newline)",
+     "rarely changed"
+    ]
+   ],
+   "title": "",
+   "line": 640
+  },
+  {
+   "t": "p",
+   "text": "Fields can be assigned to. When you modify any field, `awk` rebuilds `$0` with `OFS` between fields: `awk 'BEGIN{OFS=\",\"} {$1=$1} 1'` converts whitespace-separated data into CSV in one line. The trailing `1` is a pattern that is always true, so the default action `print` runs.",
+   "line": 652
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Patterns",
+   "id": "patterns",
+   "line": 654
+  },
+  {
+   "t": "p",
+   "text": "A pattern decides whether the action runs. The common forms:",
+   "line": 656
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Regex**: `/ERROR/` matches lines containing ERROR. `$9 ~ /^4/` tests one field; `$9 !~ /^2/` is the negation.",
+     "children": []
+    },
+    {
+     "text": "**Comparison**: `$9 >= 400`, `$10 > 50000`, `$1 == \"10.0.0.5\"`. Fields that look numeric compare as numbers, otherwise as strings.",
+     "children": []
+    },
+    {
+     "text": "**Boolean combination**: `$9 == 404 && $7 ~ /admin/`, `$9 == 401 || $9 == 403`.",
+     "children": []
+    },
+    {
+     "text": "**Range**: `/START/,/END/` runs for every line from one match through the next.",
+     "children": []
+    },
+    {
+     "text": "**Line number**: `NR == 1`, `NR > 1`, `NR % 10 == 0`.",
+     "children": []
+    }
+   ],
+   "line": 658
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Variables, arithmetic and associative arrays",
+   "id": "variables-arithmetic-and-associative-arrays",
+   "line": 664
+  },
+  {
+   "t": "p",
+   "text": "Variables need no declaration. They start as `0` (and as `\"\"`), so `sum += $10` works from the first line. Arithmetic uses `+ - * / % ^`; all numbers are floating point. **Associative arrays** are maps from any string to a value, created on first use, and they are what turns `awk` from a field printer into a grouping engine.",
+   "line": 666
+  },
+  {
+   "t": "p",
+   "text": "Two pieces of syntax carry the examples below. `c[$9]++` adds one to the array element whose key is the status code, creating it at 0 the first time. `for (k in c)` runs its statement once for every key in `c`, with `k` holding the key, so `print k, c[k]` prints each status code with its count. In the third example, `p[$2] \" \" $4` joins strings simply by writing them next to each other.",
+   "line": 666
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ awk '{s += $10} END {print s, s/NR}' access.log\n1700295 14169.1\n$ awk '{c[$9]++} END {for (k in c) print k, c[k]}' access.log | sort\n200 57\n301 14\n302 6\n304 10\n401 12\n403 8\n404 11\n500 2\n$ awk -F, 'NR > 1 {n[$2]++; p[$2] = p[$2] \" \" $4} END {for (r in n) print r, n[r], p[r]}' users.csv | sort\nadmin 2  22 443\ndev 4  8080 22 443 8000\nguest 2  80 80\nops 2  445 5432\n$ awk '$9 == 404 && $7 ~ /admin|wp-/ {print $1, $7}' access.log | head -3\n203.0.113.7 /wp-login.php\n185.220.101.4 /admin\n198.51.100.23 /admin",
+   "line": 668
+  },
+  {
+   "t": "callout",
+   "kind": "gotcha",
+   "title": "Array order is undefined",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "`for (k in arr)` visits keys in an order the implementation chooses. It can differ between the on-page terminal, macOS `awk` and `gawk`. Pipe the output through `sort` whenever order matters, as above. The loop variable holds the **key**; the value is `arr[k]`.",
+     "line": 1
+    }
+   ],
+   "line": 676
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "printf and the built-in functions",
+   "id": "printf-and-the-built-in-functions",
+   "line": 679
+  },
+  {
+   "t": "p",
+   "text": "`print a, b` joins its arguments with `OFS` and ends with a newline. `printf \"format\", args...` gives full control and prints no newline unless you add `\\n`, like the `printf` of [zsh basics](#zsh-basics): `%s` string, `%d` integer, `%.2f` two decimals, `%-15s` left-aligned in 15 columns, `%5d` right-aligned in 5.",
+   "line": 681
+  },
+  {
+   "t": "p",
+   "text": "The built-in functions handle strings and numbers. String positions count from 1. `length(s)` gives the length, `substr(s, i, n)` the n characters from position i, and `split(s, arr, sep)` cuts a string into `arr[1]` to `arr[n]` and returns n; the recipes below use it to take a timestamp apart. `sub` and `gsub` replace the first or every match in place, and `match` finds a regex and sets `RSTART` and `RLENGTH`. `tolower`, `toupper` and `sprintf` work on strings, `int` and `sqrt` on numbers.",
+   "line": 681
+  },
+  {
+   "t": "p",
+   "text": "macOS ships the minimal \"one true awk\", which lacks GNU additions such as `gensub`, `asort` and `strftime`; `brew install gawk` gives you `gawk` if you need them. To pass a shell variable into a program, use `-v name=\"$value\"` instead of splicing it into the program text. The [command reference](#text/awk-tools) has examples of each.",
+   "line": 681
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "awk one-liner idioms",
+   "id": "one-liner-idioms",
+   "line": 759
+  },
+  {
+   "t": "p",
+   "text": "These patterns cover most real work. Each one is worth typing once into a terminal against the lab files.",
+   "line": 761
+  },
+  {
+   "t": "table",
+   "head": [
+    "Task",
+    "One-liner",
+    "Notes"
+   ],
+   "rows": [
+    [
+     "sum a column",
+     "`awk '{s+=$10} END {print s}' access.log`",
+     "add `NR>1` to skip a header"
+    ],
+    [
+     "average",
+     "`awk '{s+=$10} END {print s/NR}' access.log`",
+     "guard against `NR==0` for empty input"
+    ],
+    [
+     "max of a column",
+     "`awk 'NR==1||$10>m {m=$10} END {print m}' access.log`",
+     "seeds `m` from the first line"
+    ],
+    [
+     "count by key",
+     "`awk '{c[$9]++} END {for (k in c) print k, c[k]}' access.log`",
+     "sort the result afterwards"
+    ],
+    [
+     "sum by key",
+     "`awk '{b[$1]+=$10} END {for (k in b) print b[k], k}' access.log`",
+     "key can be any expression"
+    ],
+    [
+     "unique lines, order kept",
+     "`awk '!seen[$0]++' file`",
+     "prints a line the first time it appears"
+    ],
+    [
+     "filter by regex on a field",
+     "`awk '$7 ~ /admin/' access.log`",
+     "`!~` negates"
+    ],
+    [
+     "filter by numeric range",
+     "`awk '$10 >= 1000 && $10 < 5000' access.log`",
+     "numeric comparison"
+    ],
+    [
+     "print last field",
+     "`awk '{print $NF}' file`",
+     "works with variable numbers of fields"
+    ],
+    [
+     "join fields with a comma",
+     "`awk 'BEGIN{OFS=\",\"} {$1=$1} 1' file`",
+     "whitespace table to CSV"
+    ],
+    [
+     "number the lines",
+     "`awk '{print NR\": \"$0}' file`",
+     "like `nl -ba`"
+    ],
+    [
+     "print lines 3 to 5",
+     "`awk 'NR>=3 && NR<=5' file`",
+     "or `sed -n '3,5p'`"
+    ],
+    [
+     "skip header line",
+     "`awk 'NR>1' users.csv`",
+     "or `tail -n +2`"
+    ]
+   ],
+   "title": "",
+   "line": 763
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "JSON, bytes and fast search: jq, xxd, base64, rg, fzf",
+   "id": "tools",
+   "line": 780
+  },
+  {
+   "t": "p",
+   "text": "Line tools break down on nested or binary data. The tools in this section fill those gaps and slot into the same pipelines.",
+   "line": 782
+  },
+  {
+   "t": "p",
+   "text": "**JSON** (JavaScript Object Notation) writes structured data as text: names and values inside curly brackets, as in `{\"host\":\"pi.lan\"}`, and lists inside square brackets. `jq` reads JSON and applies a **filter** written in its own small language. `.` is the whole document, `.name` selects a key, `.[]` unpacks every element of a list, `select(cond)` keeps the values for which a condition is true, and `|` inside the quotes passes results on, just like the shell pipe: `jq -r '.[] | select(.p == 22) | .n'`.",
+   "line": 782
+  },
+  {
+   "t": "p",
+   "text": "Use `jq -r` whenever the result feeds another command: it prints strings without their JSON quotes. Recent macOS releases may include a `jq`; `which jq` shows whether you have one, and `brew install jq` installs the current version.",
+   "line": 782
+  },
+  {
+   "t": "p",
+   "text": "`xxd`, which [How Computers Work](#computers/tools) introduced, shows the bytes of a file in hexadecimal beside their printable characters. It reveals invisible characters, such as carriage returns or a byte-order mark, that break a script. `base64` writes any bytes as printable text so that they survive channels built for text, such as HTTP headers; `base64 -d` reverses it. It is an encoding, not encryption: anyone can decode it.",
+   "line": 782
+  },
+  {
+   "t": "p",
+   "text": "`rg` (ripgrep) searches a directory tree recursively by default and skips hidden files and anything your `.gitignore` excludes. Its patterns include `\\d` and lazy quantifiers. `fzf` turns any list into an interactive menu: type to narrow it and press Enter to pass the chosen line on, as in `ping -c 2 \"$(cat hosts.txt | fzf)\"`.",
+   "line": 782
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Recipes: answering real questions",
+   "id": "recipes",
+   "line": 895
+  },
+  {
+   "t": "p",
+   "text": "Each recipe below is a pipeline you can build one stage at a time. Run it after every `|` until the output looks right.",
+   "line": 897
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Top talkers and a status histogram",
+   "id": "top-talkers-and-a-status-histogram",
+   "line": 899
+  },
+  {
+   "t": "p",
+   "text": "Both commands follow the count-and-rank shape: extract a field, sort, count each run with `uniq -c` and rank with `sort -rn`. `column -t` aligns the second table.",
+   "line": 899
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5\n  23 45.33.32.156\n  18 185.220.101.4\n  15 203.0.113.7\n  12 198.51.100.23\n  10 198.51.100.8\n$ awk '{print $9}' access.log | sort | uniq -c | sort -rn | column -t\n57  200\n14  301\n12  401\n11  404\n10  304\n8   403\n6   302\n2   500",
+   "line": 901
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Bytes per client and requests per minute",
+   "id": "bytes-per-client-and-requests-per-minute",
+   "line": 907
+  },
+  {
+   "t": "p",
+   "text": "Counting lines is a job for `uniq -c`. Adding up a column for each key needs an array:",
+   "line": 909
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ awk '{b[$1] += $10} END {for (ip in b) print b[ip], ip}' access.log | sort -rn | head -3\n304249 203.0.113.7\n298843 198.51.100.8\n207640 172.16.5.9\n$ awk '{split($4, t, \":\"); m[t[2] \":\" t[3]]++} END {for (k in m) print k, m[k]}' access.log | sort | head -5\n09:14 3\n09:15 3\n09:16 2\n09:17 1\n09:18 2",
+   "line": 911
+  },
+  {
+   "t": "p",
+   "text": "The second command splits the timestamp field `[07/Oct/2026:09:14:08` on colons, so `t[2]` is the hour and `t[3]` the minute. The key `09:14` collects every request in that minute.",
+   "line": 917
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Parsing ping output",
+   "id": "parsing-ping-output",
+   "line": 919
+  },
+  {
+   "t": "p",
+   "text": "`ping.log` holds ten probes, one lost. The summary line carries what you need, and the per-probe lines let you compute your own numbers:",
+   "line": 921
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ grep -c 'time=' ping.log\n9\n$ grep 'time=' ping.log | sed -E 's/.*time=([0-9.]+) ms/\\1/' | sort -n | sed -n '1p;$p'\n11.205\n16.102\n$ awk '/time=/ {split($7,a,\"=\"); s+=a[2]; n++} END {printf \"avg %.2f ms over %d replies\\n\", s/n, n}' ping.log\navg 12.94 ms over 9 replies\n$ awk '/packet loss/ {print $7}' ping.log\n10.0%",
+   "line": 923
+  },
+  {
+   "t": "p",
+   "text": "The `sed -n '1p;$p'` stage prints the first and last line of the sorted values, which is the minimum and maximum.",
+   "line": 931
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Extracting IPs from messy text",
+   "id": "extracting-ips-from-messy-text",
+   "line": 933
+  },
+  {
+   "t": "p",
+   "text": "`-o` prints each match on its own line and `-h` drops the file names, so `sort` sees only the matches.",
+   "line": 933
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ grep -Eoh '([0-9]{1,3}\\.){3}[0-9]{1,3}' notes.txt scan.txt | sort -u\n192.168.1.1\n192.168.1.50\n192.168.1.60\n192.168.1.70\n192.168.1.90\n$ grep -Eoh '[a-z0-9.-]+\\.lan' scan.txt notes.txt | sort | uniq -c\n   1 homeassistant.lan\n   2 nas.lan\n   3 pi.lan\n   2 printer.lan\n   1 router.lan",
+   "line": 935
+  },
+  {
+   "t": "p",
+   "text": "Remember that this regex matches anything that looks like four numbers, including `999.999.999.999`. For strict validation use Python's `ipaddress` module ([Python files and pipelines](#py-files)).",
+   "line": 941
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Arithmetic on CSV columns",
+   "id": "csv-math",
+   "line": 943
+  },
+  {
+   "t": "p",
+   "text": "The first command keeps two arrays keyed by role: the sum of the ports and the number of users. The second filters rows by a numeric field, and the third turns two column totals into a percentage.",
+   "line": 943
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ awk -F, 'NR > 1 {s[$2] += $4; n[$2]++} END {for (r in s) printf \"%-6s %d users, port sum %d\\n\", r, n[r], s[r]}' users.csv | sort\nadmin  2 users, port sum 465\ndev    4 users, port sum 16545\nguest  2 users, port sum 160\nops    2 users, port sum 5877\n$ awk -F, 'NR > 1 && $2 > 1250 {print $1, $2}' data/report-2026-09.csv\n2 1315\n4 1402\n5 1290\n$ awk -F, 'NR > 1 {e += $3; r += $2} END {printf \"error rate %.2f%%\\n\", 100 * e / r}' data/report-2026-09.csv\nerror rate 1.16%",
+   "line": 945
+  },
+  {
+   "t": "p",
+   "text": "Plain `-F,` does not handle commas inside quoted CSV fields. For real-world CSV with quotes, use Python's `csv` module or a CSV-aware tool. The lab files have no quoted commas, so `-F,` is safe here.",
+   "line": 952
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Finding duplicates",
+   "id": "finding-duplicates",
+   "line": 954
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ sort ips.txt | uniq -d\n1.1.1.1\n10.0.0.12\n10.0.0.5\n172.16.0.9\n192.168.1.1\n192.168.1.50\n$ awk 'seen[$0]++' ips.txt | head -3\n10.0.0.5\n192.168.1.50\n10.0.0.12\n$ sort ips.txt | uniq -c | awk '$1 > 2 {print $2, $1}'\n10.0.0.12 3\n10.0.0.5 4\n192.168.1.50 3",
+   "line": 956
+  },
+  {
+   "t": "p",
+   "text": "`uniq -d` shows each repeated line once. `awk 'seen[$0]++'` prints each *extra* occurrence, because the post-increment returns the old count: 0 (false) the first time, positive afterwards.",
+   "line": 963
+  },
+  {
+   "t": "widget",
+   "name": "pipelab",
+   "args": {},
+   "line": 965
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Common mistakes",
+   "id": "mistakes",
+   "line": 967
+  },
+  {
+   "t": "table",
+   "head": [
+    "Symptom",
+    "Cause",
+    "Fix"
+   ],
+   "rows": [
+    [
+     "`uniq -c` shows duplicates",
+     "input was not sorted",
+     "`sort | uniq -c`"
+    ],
+    [
+     "`sort` puts 10 before 9",
+     "forgot `-n`",
+     "`sort -n`, or `-k2,2n` for one field"
+    ],
+    [
+     "`grep 'a+'` matches nothing",
+     "BRE treats `+` literally",
+     "`grep -E 'a+'`"
+    ],
+    [
+     "`sed -i` errors with \"invalid command code\"",
+     "BSD sed needs a suffix",
+     "`sed -i '' ...`"
+    ],
+    [
+     "`awk \"{print $1}\"` prints the whole line",
+     "the shell expanded `$1` inside double quotes",
+     "use single quotes around the program"
+    ],
+    [
+     "`cut -d' '` returns blank fields",
+     "repeated spaces",
+     "`awk` or `tr -s ' '` first"
+    ],
+    [
+     "`join` prints too few lines",
+     "inputs not sorted on the key",
+     "sort both files on the join field"
+    ],
+    [
+     "a regex matches too much",
+     "greedy `.*`",
+     "use `[^\"]*` or a tighter pattern"
+    ],
+    [
+     "`wc -l` comparison fails",
+     "macOS pads the number",
+     "`tr -d ' '` or `-eq`"
+    ]
+   ],
+   "title": "",
+   "line": 969
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "title": "Test destructive sed on a copy",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "`sed -i` rewrites the file in place with no undo. Run the substitution without `-i` first and check the output, then repeat with `-i '.bak'` so that a backup exists. Never run `sed -i` against a file you cannot recreate.",
+     "line": 1
+    }
+   ],
+   "line": 982
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Practice",
+   "id": "practice",
+   "line": 985
+  },
+  {
+   "t": "p",
+   "text": "Work in `~/lab`. Build each pipeline one stage at a time and look at the data after every `|`.",
+   "line": 987
+  },
+  {
+   "t": "exercise",
+   "id": "text-ex-distinct-roles",
+   "title": "Distinct roles",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Print each distinct `role` in `users.csv`, one per line, sorted. The header row must not appear.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "The role is field 2 and the delimiter is a comma.",
+    "`tail -n +2` starts at line 2, or use `awk -F, 'NR>1 ...'`."
+   ],
+   "solution": "tail -n +2 users.csv | cut -d, -f2 | sort -u",
+   "why": [
+    {
+     "t": "p",
+     "text": "`tail -n +2` removes the header, `cut` selects the column and `sort -u` sorts and de-duplicates in one stage.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "[[ $(tail -n +2 users.csv | cut -d, -f2 | sort -u | wc -l | tr -d ' ') == 4 ]] && echo OK",
+   "stdin": "",
+   "page": "",
+   "line": 989
+  },
+  {
+   "t": "exercise",
+   "id": "text-ex-status-code-histogram",
+   "title": "Status code histogram",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Count the responses for each HTTP status code in `access.log`, most common first, as aligned columns. The recipes built this pipeline once; rebuild it without looking.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "The status is field 9 of each line.",
+    "`sort | uniq -c | sort -rn`, then `column -t`."
+   ],
+   "solution": "awk '{print $9}' access.log | sort | uniq -c | sort -rn | column -t",
+   "why": [
+    {
+     "t": "p",
+     "text": "Extract, group, count, rank, format. This is the shape of most log questions: swap the extracted field to get paths, agents or methods.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1004
+  },
+  {
+   "t": "exercise",
+   "id": "text-ex-the-noisiest-hour",
+   "title": "The noisiest hour",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Which minute of the day contains the most requests in `access.log`? Print the minute (`HH:MM`) and its count.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Field 4 looks like `[07/Oct/2026:09:14:08`. Split it on `:`.",
+    "Use an array keyed by hour and minute, then rank with `sort -k2 -rn | head -1`."
+   ],
+   "solution": "awk '{split($4, t, \":\"); m[t[2] \":\" t[3]]++} END {for (k in m) print k, m[k]}' access.log | sort -k2 -rn | head -1",
+   "why": [
+    {
+     "t": "p",
+     "text": "`split` breaks the timestamp into parts, the array counts per key, and the final `sort` ranks the aggregate that `awk` produced.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1017
+  },
+  {
+   "t": "exercise",
+   "id": "text-ex-bytes-by-status-class",
+   "title": "Bytes by status class",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Sum the bytes (field 10) of `access.log` separately for each first digit of the status code (2xx, 3xx, 4xx, 5xx) and print one line per class such as `2xx 1234567`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`substr($9, 1, 1)` is the first digit.",
+    "Build the key with `substr($9,1,1) \"xx\"` and add `$10` to that array element."
+   ],
+   "solution": "awk '{k = substr($9, 1, 1) \"xx\"; b[k] += $10} END {for (k in b) print k, b[k]}' access.log | sort",
+   "why": [
+    {
+     "t": "p",
+     "text": "Any expression can be an array key. Concatenating a literal turns a digit into a readable label.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1030
+  },
+  {
+   "t": "exercise",
+   "id": "text-ex-rewrite-a-hostname-list",
+   "title": "Rewrite a hostname list",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Print `hosts.txt` with every `.org` replaced by `.example` and every `.com` replaced by `.test`, without changing the file.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "One `sed` can take two `-e` expressions."
+   ],
+   "solution": "sed -e 's/\\.org/.example/' -e 's/\\.com/.test/' hosts.txt",
+   "why": [
+    {
+     "t": "p",
+     "text": "`sed` applies each expression to every line in order. Escape the dot, otherwise it matches any character.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1043
+  },
+  {
+   "t": "exercise",
+   "id": "text-ex-break-it-on-purpose-the-unsorted-uniq",
+   "title": "Break it on purpose: the unsorted uniq",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Run `uniq -c ips.txt` and note that many duplicate addresses still appear. Then fix the pipeline so each address appears once with its correct count, and explain why the first version was wrong.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`uniq` only merges lines that are next to each other."
+   ],
+   "solution": "uniq -c ips.txt | head -5\nsort ips.txt | uniq -c | sort -rn | head -5",
+   "why": [
+    {
+     "t": "p",
+     "text": "Without `sort`, equal addresses are scattered through the file and `uniq` sees each one as a new line. Sorting makes equal lines adjacent.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1055
+  },
+  {
+   "t": "exercise",
+   "id": "text-ex-find-the-quiet-clients",
+   "title": "Find the quiet clients",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "List the client IPs in `access.log` that made fewer than five requests, with their counts, sorted by IP.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Count first with an array, filter in the `END` loop."
+   ],
+   "solution": "awk '{c[$1]++} END {for (ip in c) if (c[ip] < 5) print ip, c[ip]}' access.log | sort",
+   "why": [
+    {
+     "t": "p",
+     "text": "Aggregating inside `awk` lets you filter on the count, which `uniq -c | grep` can only do with fragile pattern matching.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1068
+  },
+  {
+   "t": "exercise",
+   "id": "text-ex-ips-in-the-log-but-not-in-the-inventory",
+   "title": "IPs in the log but not in the inventory",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "`ips.txt` is your inventory. Print the client addresses in `access.log` that are **not** listed in it, one per line.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Both lists must be sorted and unique before `comm`.",
+    "Use process substitution so you need no temporary files. `comm -23` keeps lines only in the first input."
+   ],
+   "solution": "comm -23 <(awk '{print $1}' access.log | sort -u) <(sort -u ips.txt)",
+   "why": [
+    {
+     "t": "p",
+     "text": "`comm` is a set operation. Column 1 holds lines unique to the first input; suppressing columns 2 and 3 leaves exactly the set difference.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1080
+  },
+  {
+   "t": "exercise",
+   "id": "text-ex-average-and-worst-ping",
+   "title": "Average and worst ping",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "From `ping.log`, print the average and the maximum round-trip time of the replies that arrived, in the form `avg=12.94 max=16.102`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "The time is field 7 and looks like `time=11.842`.",
+    "`split($7, a, \"=\")` gives the number as `a[2]`. Track the largest in a variable."
+   ],
+   "solution": "awk '/time=/ {split($7, a, \"=\"); v = a[2] + 0; s += v; n++; if (v > m) m = v} END {printf \"avg=%.2f max=%s\\n\", s / n, m}' ping.log",
+   "why": [
+    {
+     "t": "p",
+     "text": "`+ 0` forces a numeric comparison. The `END` block turns accumulated totals into the report.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1093
+  },
+  {
+   "t": "exercise",
+   "id": "text-ex-strict-ip-extraction",
+   "title": "Strict IP extraction",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "From `notes.txt` and `scan.txt` together, print every distinct IPv4-looking token once, then count how many there are.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`grep -Eo` with the dotted pattern prints one match per line.",
+    "End with `sort -u | wc -l` to count."
+   ],
+   "solution": "grep -Eoh '([0-9]{1,3}\\.){3}[0-9]{1,3}' notes.txt scan.txt | sort -u\ngrep -Eoh '([0-9]{1,3}\\.){3}[0-9]{1,3}' notes.txt scan.txt | sort -u | wc -l",
+   "why": [
+    {
+     "t": "p",
+     "text": "`-h` removes file-name prefixes that would otherwise break `sort -u`, and `-o` emits each match on its own line.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1106
+  },
+  {
+   "t": "exercise",
+   "id": "text-ex-convert-a-table-to-csv",
+   "title": "Convert a table to CSV",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Turn the output of `awk '{print $1, $9, $10}' access.log | head -5` into comma-separated lines using one more pipeline stage of your choice.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "You can change the output separator, or translate spaces to commas."
+   ],
+   "solution": "awk 'BEGIN {OFS=\",\"} {print $1, $9, $10}' access.log | head -5\nawk '{print $1, $9, $10}' access.log | head -5 | tr ' ' ','",
+   "why": [
+    {
+     "t": "p",
+     "text": "Setting `OFS` changes how `print a, b` joins its arguments. `tr` does the same change after the fact, but breaks if a field itself contains spaces.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1120
+  },
+  {
+   "t": "checkpoint",
+   "id": "text-ch-awk-and-regex-checkpoint",
+   "title": "awk and regex checkpoint",
+   "questions": [
+    {
+     "q": "What does `awk -F, 'NR>1 {s+=$3} END {print s}' data.csv` print?",
+     "options": [
+      {
+       "text": "The third field of the last line",
+       "ok": false
+      },
+      {
+       "text": "The sum of column 3, skipping the header",
+       "ok": true
+      },
+      {
+       "text": "The number of lines",
+       "ok": false
+      },
+      {
+       "text": "The sum of column 3 including the header",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "`NR>1` skips line 1, the action accumulates field 3, and `END` prints the total once all input has been read.",
+     "line": 1135
+    },
+    {
+     "q": "Which grep invocation extracts only the matched part of each line?",
+     "options": [
+      {
+       "text": "`grep -c`",
+       "ok": false
+      },
+      {
+       "text": "`grep -v`",
+       "ok": false
+      },
+      {
+       "text": "`grep -o`",
+       "ok": true
+      },
+      {
+       "text": "`grep -l`",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "`-o` prints only the matching text, one match per line. `-c` counts lines, `-v` inverts and `-l` lists file names.",
+     "line": 1141
+    },
+    {
+     "q": "In `awk '{c[$9]++} END {for (k in c) print k, c[k]}'`, what does `k` hold inside the loop?",
+     "options": [
+      {
+       "text": "The count",
+       "ok": false
+      },
+      {
+       "text": "The key, here the status code",
+       "ok": true
+      },
+      {
+       "text": "The line number",
+       "ok": false
+      },
+      {
+       "text": "The whole line",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "In `for (k in arr)` the loop variable receives each key. The value is `arr[k]`.",
+     "line": 1147
+    },
+    {
+     "q": "The pattern `\".*\"` is run on `\"GET /a\" 200 \"-\"`. How much does it match?",
+     "options": [
+      {
+       "text": "Only `\"GET /a\"`",
+       "ok": false
+      },
+      {
+       "text": "From the first quote to the last quote of the line",
+       "ok": true
+      },
+      {
+       "text": "Only `\"-\"`",
+       "ok": false
+      },
+      {
+       "text": "Nothing",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "`.*` is greedy and takes as much as it can while still letting the final `\"` match. Use `\"[^\"]*\"` to stop at the next quote.",
+     "line": 1153
+    },
+    {
+     "q": "Which flag makes `sed` edit a file in place on macOS without keeping a backup?",
+     "options": [],
+     "answers": [
+      "-i ''",
+      "-i \"\""
+     ],
+     "why": "BSD `sed` requires an argument after `-i`. An empty string means no backup; `-i .bak` keeps one. GNU `sed -i` takes no argument, which is the difference that breaks Linux scripts on a Mac.",
+     "line": 1159
+    },
+    {
+     "q": "Why does `grep 'a|b' file` find nothing on lines containing `a`?",
+     "options": [
+      {
+       "text": "`|` is a shell character",
+       "ok": false
+      },
+      {
+       "text": "Without `-E`, `|` is a literal character in a basic regex",
+       "ok": true
+      },
+      {
+       "text": "grep does not support alternation",
+       "ok": false
+      },
+      {
+       "text": "The quotes hide the pipe",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "In BRE, `|` has no special meaning (some implementations use `\\|`). `grep -E 'a|b'` enables alternation.",
+     "line": 1163
+    }
+   ],
+   "line": 1133
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "commands",
+   "line": 1134
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Selecting and editing lines",
+   "id": "select-tools",
+   "line": 1135
   },
   {
    "t": "cmd",
@@ -355,273 +1907,164 @@
     "The pattern can start with `-`. Protect it with `--`: `grep -- '-v' file`."
    ],
    "notes": [
-    "macOS `grep` also understands `--color=auto`; `alias grep='grep --color=auto'` is a common `.zshrc` line, and `GREP_COLOR` changes the color (`GREP_COLORS`, with an S, is the GNU name)."
+    "macOS `grep` also understands `--color=auto`; `alias grep='grep --color=auto'` is a common `.zshrc` line, and `GREP_COLOR` changes the colour (`GREP_COLORS`, with an S, is the GNU name)."
    ],
    "line": 78
   },
   {
-   "t": "h",
-   "level": 2,
-   "text": "Regular expressions",
-   "id": "regex",
-   "line": 132
-  },
-  {
-   "t": "p",
-   "text": "A **regular expression** (regex) is a small language for describing sets of strings. `grep`, `sed`, `awk`, `less`, your editor and Python's `re` module all use it, with minor dialect differences. Learn it once and it pays off for the rest of your career.",
-   "line": 134
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "The pieces",
-   "id": "the-pieces",
-   "line": 136
-  },
-  {
-   "t": "table",
-   "head": [
-    "Piece",
-    "Meaning",
-    "Example",
-    "Matches"
-   ],
-   "rows": [
-    [
-     "`.`",
-     "any single character",
-     "`h.t`",
-     "`hat`, `hot`, `h-t`"
-    ],
-    [
-     "`^` `$`",
-     "start and end of the line",
-     "`^ERROR`",
-     "lines beginning with ERROR"
-    ],
-    [
-     "`[abc]`",
-     "one character from the set",
-     "`[0-9]`",
-     "a digit"
-    ],
-    [
-     "`[^abc]`",
-     "one character not in the set",
-     "`[^ ]`",
-     "any non-space character"
-    ],
-    [
-     "`[[:digit:]]`",
-     "POSIX class: also `alpha alnum upper lower space punct`",
-     "`[[:space:]]+`",
-     "a run of whitespace"
-    ],
-    [
-     "`*`",
-     "zero or more of the previous item",
-     "`ab*`",
-     "`a`, `ab`, `abbb`"
-    ],
-    [
-     "`+`",
-     "one or more (ERE)",
-     "`[0-9]+`",
-     "`7`, `404`, `12345`"
-    ],
-    [
-     "`?`",
-     "zero or one (ERE)",
-     "`https?`",
-     "`http`, `https`"
-    ],
-    [
-     "`{n,m}`",
-     "between n and m repeats (ERE)",
-     "`[0-9]{1,3}`",
-     "`7`, `42`, `255`"
-    ],
-    [
-     "`( )`",
-     "group, and remember the match for `\\1`",
-     "`(ab)+`",
-     "`ab`, `abab`"
-    ],
-    [
-     "`a|b`",
-     "alternation (ERE)",
-     "`GET|POST`",
-     "either word"
-    ],
-    [
-     "`\\.`",
-     "a backslash makes a metacharacter literal",
-     "`1\\.2`",
-     "`1.2` only"
-    ],
-    [
-     "`\\b` `\\w` `\\d`",
-     "word boundary, word char, digit: **safe only in Python and PCRE**. macOS `grep` accepts them too, Linux `grep` does not know `\\d`, and macOS `sed` needs `-H`",
-     "`\\d+`",
-     "digits in Python, not in BRE/ERE"
-    ]
-   ],
-   "title": "",
-   "line": 138
-  },
-  {
-   "t": "p",
-   "text": "Precedence works the way arithmetic does: repetition binds tightest, then concatenation, then alternation. `ab|cd` means `(ab)|(cd)`, and `ab*` means `a(b*)`. Use parentheses to group.",
-   "line": 155
-  },
-  {
-   "t": "anatomy",
-   "title": "Reading a regex from left to right",
-   "tokens": [
+   "t": "cmd",
+   "name": "sed",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Apply editing commands such as substitute, delete and print to every selected line of a stream.",
+   "syntax": "sed [-n] [-E] [-e script] [-f file] [-i suffix] 'script' [file ...]",
+   "how": [
     {
-     "tok": "([0-9]{1,3}\\.){3}",
-     "exp": "group: one to three digits followed by a literal dot, repeated exactly three times"
+     "t": "p",
+     "text": "For each input line `sed` copies the line to the pattern space, runs every command whose address matches, and (unless `-n` is given) prints the pattern space. The commands you will use: `s/re/new/flags` substitute, `d` delete the line, `p` print it, `q` quit. Flags for `s`: `g` all matches, a number such as `2` the second match, `p` print if substituted.",
+     "line": 1
     },
     {
-     "tok": "[0-9]{1,3}",
-     "exp": "a fourth run of one to three digits with no dot"
+     "t": "p",
+     "text": "In the replacement, `&` is the whole match and `\\1` to `\\9` are capture groups from the pattern. Any character can replace `/` as delimiter, which saves escaping when the pattern holds slashes: `s|/usr/local|/opt/homebrew|`.",
+     "line": 3
+    },
+    {
+     "t": "p",
+     "text": "Several commands combine with `;` or with multiple `-e`. `-n` suppresses automatic printing, so `sed -n '/x/p'` behaves like `grep x`.",
+     "line": 5
     }
    ],
-   "line": 157
+   "tags": [
+    "substitute",
+    "edit",
+    "regex"
+   ],
+   "see": [
+    "awk",
+    "tr",
+    "grep"
+   ],
+   "flags": [
+    {
+     "f": "-n",
+     "d": "Do not print the pattern space automatically; only `p` prints."
+    },
+    {
+     "f": "-E",
+     "d": "Extended regex syntax: `( ) + ? |` without backslashes."
+    },
+    {
+     "f": "-e script",
+     "d": "Add a script; may be repeated."
+    },
+    {
+     "f": "-f file",
+     "d": "Read the script from a file."
+    },
+    {
+     "f": "-i ''",
+     "d": "Edit the file in place on macOS. The empty string is the backup suffix; `-i .bak` keeps a backup copy."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Replace every .org with .example",
+     "code": "sed 's/\\.org/.example/g' hosts.txt",
+     "out": "",
+     "anat": null,
+     "line": 592
+    },
+    {
+     "kind": "ex",
+     "desc": "Print lines 3 to 5",
+     "code": "sed -n '3,5p' notes.txt",
+     "out": "",
+     "anat": null,
+     "line": 594
+    },
+    {
+     "kind": "ex",
+     "desc": "Swap the first two octets of each IP using groups",
+     "code": "sed -E 's/^([0-9]+)\\.([0-9]+)/\\2.\\1/' ips.txt | head -3",
+     "out": "0.10.0.5\n0.10.0.12\n168.192.1.50",
+     "anat": null,
+     "line": 596
+    },
+    {
+     "kind": "ex",
+     "desc": "Wrap each match in brackets with &",
+     "code": "echo \"port 8080\" | sed -E 's/[0-9]+/[&]/'",
+     "out": "port [8080]",
+     "anat": null,
+     "line": 602
+    },
+    {
+     "kind": "ex",
+     "desc": "Edit a file in place, keeping a backup",
+     "code": "sed -i '.bak' 's/pi.lan/raspberrypi.lan/g' {{file}}",
+     "out": "",
+     "anat": null,
+     "line": 606
+    },
+    {
+     "kind": "pipe",
+     "desc": "Remove comments and blank lines from a config",
+     "code": "sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' /etc/hosts",
+     "out": "",
+     "anat": null,
+     "line": 608
+    },
+    {
+     "kind": "pipe",
+     "desc": "Extract the request path from a log line",
+     "code": "sed -E 's/.*\"[A-Z]+ ([^ ]+) HTTP.*/\\1/' access.log | sort | uniq -c | sort -rn | head -3",
+     "out": "",
+     "anat": null,
+     "line": 610
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show the section of a log between two markers",
+     "code": "sed -n '/09:15:/,/09:16:/p' access.log",
+     "out": "",
+     "anat": [
+      {
+       "tok": "sed",
+       "exp": "the editor"
+      },
+      {
+       "tok": "-E",
+       "exp": "extended regex"
+      },
+      {
+       "tok": "'s/.*\"[A-Z]+ ([^ ]+) HTTP.*/\\1/'",
+       "exp": "greedy prefix, capture the path after the method, discard the rest, print the capture"
+      },
+      {
+       "tok": "access.log",
+       "exp": "input"
+      }
+     ],
+     "line": 612
+    }
+   ],
+   "gotchas": [
+    "BSD `sed -i` requires an argument after it. `sed -i 's/a/b/' f` fails on macOS with \"invalid command code\"; write `sed -i '' ...` (no backup) or `sed -i '.bak' ...`. This differs from GNU sed, so scripts shared with Linux users need care.",
+    "BSD `sed` does not understand `\\n` or `\\t` in the replacement. To insert a tab, use zsh's `$'\\t'` quoting: `sed $'s/,/\\t/g' file`.",
+    "`sed 's/a/b/'` replaces only the first match per line. Add `g` for all.",
+    "Without `-E`, `+`, `?`, `|` and `( )` are literal characters in the pattern. Forgetting `-E` is the common reason a substitution does nothing."
+   ],
+   "notes": [],
+   "line": 575
   },
   {
    "t": "h",
    "level": 3,
-   "text": "Greedy and lazy",
-   "id": "greedy-and-lazy",
-   "line": 162
-  },
-  {
-   "t": "p",
-   "text": "Quantifiers are **greedy**: they take as much as they can and give back only if the rest of the pattern fails. On the line `\"GET /a HTTP/1.1\" 200 \"-\"`, the pattern `\".*\"` matches from the first quote to the **last** one, not to the next one. Fixes that work everywhere: exclude the delimiter with a negated class, `\"[^\"]*\"`. In Python and PCRE you can also use the lazy form `\".*?\"`. BRE and ERE have no lazy quantifier, which is one more reason to prefer negated classes.",
-   "line": 164
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "The three flavours you will meet",
-   "id": "the-three-flavours-you-will-meet",
-   "line": 166
-  },
-  {
-   "t": "table",
-   "head": [
-    "Feature",
-    "BRE (`grep`, `sed`)",
-    "ERE (`grep -E`, `sed -E`, `awk`)",
-    "Python `re` / PCRE"
-   ],
-   "rows": [
-    [
-     "group",
-     "`\\( \\)`",
-     "`( )`",
-     "`( )`"
-    ],
-    [
-     "one or more",
-     "`\\+` (GNU) or `aa*`",
-     "`+`",
-     "`+`"
-    ],
-    [
-     "alternation",
-     "`\\|` (GNU extension; BSD varies)",
-     "`|`",
-     "`|`"
-    ],
-    [
-     "digit shortcut",
-     "`[0-9]` or `[[:digit:]]`",
-     "`[0-9]` or `[[:digit:]]`",
-     "`\\d`, also `[0-9]`"
-    ],
-    [
-     "word boundary",
-     "`\\<` `\\>` or `[[:<:]]`",
-     "same as BRE",
-     "`\\b`"
-    ],
-    [
-     "lazy `*?`",
-     "no",
-     "no",
-     "yes"
-    ],
-    [
-     "lookahead `(?=...)`",
-     "no",
-     "no",
-     "yes"
-    ],
-    [
-     "backreference `\\1` in the pattern",
-     "yes",
-     "undefined in POSIX, many tools allow it",
-     "yes"
-    ]
-   ],
-   "title": "",
-   "line": 168
-  },
-  {
-   "t": "callout",
-   "kind": "gotcha",
-   "title": "grep -P is missing on macOS",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "Linux tutorials use `grep -P '\\d+'` for Perl-compatible patterns. BSD grep on macOS rejects `-P`. Use `grep -E '[0-9]+'`, or reach for Python (`python3 -c`, [Python and files](#py-files) covers `re` in depth) or `rg` (ripgrep, below) when you need lookahead or lazy matching.",
-     "line": 1
-    }
-   ],
-   "line": 180
-  },
-  {
-   "t": "widget",
-   "name": "regex",
-   "args": {},
-   "line": 183
-  },
-  {
-   "t": "callout",
-   "kind": "try",
-   "title": "Test patterns before you trust them",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "Paste a line from `access.log` into the tester above and try `^[0-9.]+`, then `\"[^\"]*\"`, then `\" ([0-9]{3}) \"`. Then run the same `grep -Eo` on the real file. A regex you have seen match and fail on sample data is a regex you can debug.",
-     "line": 1
-    }
-   ],
-   "line": 185
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Ordering and counting: sort, uniq, wc",
-   "id": "order",
-   "line": 188
-  },
-  {
-   "t": "p",
-   "text": "Counting things is the most common reason to reach for these tools. The core trio is `sort`, `uniq -c` and `wc -l`, and `uniq` needs sorted input because it only merges adjacent duplicates (see the gotcha in [Streams, Redirection & Pipes](#pipes)).",
-   "line": 190
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ sort ips.txt | uniq -c | sort -rn | head -4\n   4 10.0.0.5\n   3 192.168.1.50\n   3 10.0.0.12\n   2 192.168.1.1\n$ sort ips.txt | uniq -d\n1.1.1.1\n10.0.0.12\n10.0.0.5\n172.16.0.9\n192.168.1.1\n192.168.1.50\n$ cut -d, -f4 users.csv | tail -n +2 | sort -n | tail -3\n5432\n8000\n8080\n$ wc -l access.log ips.txt hosts.txt\n     120 access.log\n      23 ips.txt\n      10 hosts.txt\n     153 total",
-   "line": 192
+   "text": "Ordering and counting",
+   "id": "count-tools",
+   "line": 1136
   },
   {
    "t": "cmd",
@@ -893,15 +2336,10 @@
   },
   {
    "t": "h",
-   "level": 2,
-   "text": "Shaping lines: cut, tr, paste, join, comm, diff",
-   "id": "shape",
-   "line": 300
-  },
-  {
-   "t": "p",
-   "text": "These tools each do one small job. They matter because they are fast, predictable and available on every Unix machine you will ever log into, including the ones that have no `awk` scripts or Python installed.",
-   "line": 302
+   "level": 3,
+   "text": "Shaping and comparing lines",
+   "id": "shape-tools",
+   "line": 1137
   },
   {
    "t": "cmd",
@@ -1583,427 +3021,10 @@
   },
   {
    "t": "h",
-   "level": 2,
-   "text": "Editing streams: sed",
-   "id": "sed",
-   "line": 540
-  },
-  {
-   "t": "p",
-   "text": "`sed` (stream editor) reads one line at a time into a buffer called the **pattern space**, applies a list of commands, prints the result and moves on. It never loads the whole file, which is why it works on gigabytes. Its everyday job is **substitution**.",
-   "line": 542
-  },
-  {
-   "t": "anatomy",
-   "title": "The substitute command",
-   "tokens": [
-    {
-     "tok": "sed",
-     "exp": "the stream editor"
-    },
-    {
-     "tok": "-E",
-     "exp": "use extended regular expressions"
-    },
-    {
-     "tok": "'s/([0-9]+)\\.([0-9]+)/\\2.\\1/g'",
-     "exp": "script: s, then pattern, replacement and flags separated by /"
-    },
-    {
-     "tok": "s",
-     "exp": "the substitute command"
-    },
-    {
-     "tok": "([0-9]+)\\.([0-9]+)",
-     "exp": "pattern with two capture groups around a literal dot"
-    },
-    {
-     "tok": "\\2.\\1",
-     "exp": "replacement: second group, a dot, then the first group"
-    },
-    {
-     "tok": "g",
-     "exp": "flag: replace every match on the line, not only the first"
-    },
-    {
-     "tok": "ips.txt",
-     "exp": "input file"
-    }
-   ],
-   "line": 544
-  },
-  {
-   "t": "p",
-   "text": "The part before the command is an **address**: which lines the command applies to. With no address a command applies to every line.",
-   "line": 555
-  },
-  {
-   "t": "table",
-   "head": [
-    "Address",
-    "Selects",
-    "Example"
-   ],
-   "rows": [
-    [
-     "`5`",
-     "line 5",
-     "`sed -n '5p' file`"
-    ],
-    [
-     "`5,9`",
-     "lines 5 to 9",
-     "`sed '5,9d' file`"
-    ],
-    [
-     "`$`",
-     "the last line",
-     "`sed '$d' file`"
-    ],
-    [
-     "`/re/`",
-     "lines matching re",
-     "`sed '/^#/d' file`"
-    ],
-    [
-     "`/a/,/b/`",
-     "from a match of a through the next match of b",
-     "`sed -n '/START/,/END/p'`"
-    ],
-    [
-     "`addr!`",
-     "lines not selected",
-     "`sed '/keep/!d'`"
-    ]
-   ],
-   "title": "",
-   "line": 557
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ sed 's/\\.org/.example/' hosts.txt | head -3\nexample.com\npython.example\ngithub.com\n$ sed -n '3,5p' notes.txt\nTODO: replace the old router password\nReminder: the Pi runs the DNS sinkhole\nERROR: backup job failed on nas.lan (disk full)\n$ sed -E 's/^([A-Za-z]+):.*/\\1/' notes.txt | head -4\nLab notebook\n============\nTODO\nReminder\n$ sed '/^$/d;/^=/d' notes.txt | head -3\nLab notebook\nTODO: replace the old router password\nReminder: the Pi runs the DNS sinkhole",
-   "line": 567
-  },
-  {
-   "t": "cmd",
-   "name": "sed",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Apply editing commands such as substitute, delete and print to every selected line of a stream.",
-   "syntax": "sed [-n] [-E] [-e script] [-f file] [-i suffix] 'script' [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "For each input line `sed` copies the line to the pattern space, runs every command whose address matches, and (unless `-n` is given) prints the pattern space. The commands you will use: `s/re/new/flags` substitute, `d` delete the line, `p` print it, `q` quit. Flags for `s`: `g` all matches, a number such as `2` the second match, `p` print if substituted.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "In the replacement, `&` is the whole match and `\\1` to `\\9` are capture groups from the pattern. Any character can replace `/` as delimiter, which saves escaping when the pattern holds slashes: `s|/usr/local|/opt/homebrew|`.",
-     "line": 3
-    },
-    {
-     "t": "p",
-     "text": "Several commands combine with `;` or with multiple `-e`. `-n` suppresses automatic printing, so `sed -n '/x/p'` behaves like `grep x`.",
-     "line": 5
-    }
-   ],
-   "tags": [
-    "substitute",
-    "edit",
-    "regex"
-   ],
-   "see": [
-    "awk",
-    "tr",
-    "grep"
-   ],
-   "flags": [
-    {
-     "f": "-n",
-     "d": "Do not print the pattern space automatically; only `p` prints."
-    },
-    {
-     "f": "-E",
-     "d": "Extended regex syntax: `( ) + ? |` without backslashes."
-    },
-    {
-     "f": "-e script",
-     "d": "Add a script; may be repeated."
-    },
-    {
-     "f": "-f file",
-     "d": "Read the script from a file."
-    },
-    {
-     "f": "-i ''",
-     "d": "Edit the file in place on macOS. The empty string is the backup suffix; `-i .bak` keeps a backup copy."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Replace every .org with .example",
-     "code": "sed 's/\\.org/.example/g' hosts.txt",
-     "out": "",
-     "anat": null,
-     "line": 592
-    },
-    {
-     "kind": "ex",
-     "desc": "Print lines 3 to 5",
-     "code": "sed -n '3,5p' notes.txt",
-     "out": "",
-     "anat": null,
-     "line": 594
-    },
-    {
-     "kind": "ex",
-     "desc": "Swap the first two octets of each IP using groups",
-     "code": "sed -E 's/^([0-9]+)\\.([0-9]+)/\\2.\\1/' ips.txt | head -3",
-     "out": "0.10.0.5\n0.10.0.12\n168.192.1.50",
-     "anat": null,
-     "line": 596
-    },
-    {
-     "kind": "ex",
-     "desc": "Wrap each match in brackets with &",
-     "code": "echo \"port 8080\" | sed -E 's/[0-9]+/[&]/'",
-     "out": "port [8080]",
-     "anat": null,
-     "line": 602
-    },
-    {
-     "kind": "ex",
-     "desc": "Edit a file in place, keeping a backup",
-     "code": "sed -i '.bak' 's/pi.lan/raspberrypi.lan/g' {{file}}",
-     "out": "",
-     "anat": null,
-     "line": 606
-    },
-    {
-     "kind": "pipe",
-     "desc": "Remove comments and blank lines from a config",
-     "code": "sed -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' /etc/hosts",
-     "out": "",
-     "anat": null,
-     "line": 608
-    },
-    {
-     "kind": "pipe",
-     "desc": "Extract the request path from a log line",
-     "code": "sed -E 's/.*\"[A-Z]+ ([^ ]+) HTTP.*/\\1/' access.log | sort | uniq -c | sort -rn | head -3",
-     "out": "",
-     "anat": null,
-     "line": 610
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show the section of a log between two markers",
-     "code": "sed -n '/09:15:/,/09:16:/p' access.log",
-     "out": "",
-     "anat": [
-      {
-       "tok": "sed",
-       "exp": "the editor"
-      },
-      {
-       "tok": "-E",
-       "exp": "extended regex"
-      },
-      {
-       "tok": "'s/.*\"[A-Z]+ ([^ ]+) HTTP.*/\\1/'",
-       "exp": "greedy prefix, capture the path after the method, discard the rest, print the capture"
-      },
-      {
-       "tok": "access.log",
-       "exp": "input"
-      }
-     ],
-     "line": 612
-    }
-   ],
-   "gotchas": [
-    "BSD `sed -i` requires an argument after it. `sed -i 's/a/b/' f` fails on macOS with \"invalid command code\"; write `sed -i '' ...` (no backup) or `sed -i '.bak' ...`. This differs from GNU sed, so scripts shared with Linux users need care.",
-    "BSD `sed` does not understand `\\n` or `\\t` in the replacement. To insert a tab, use zsh's `$'\\t'` quoting: `sed $'s/,/\\t/g' file`.",
-    "`sed 's/a/b/'` replaces only the first match per line. Add `g` for all.",
-    "Without `-E`, `+`, `?`, `|` and `( )` are literal characters in the pattern. Forgetting `-E` is the common reason a substitution does nothing."
-   ],
-   "notes": [],
-   "line": 575
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "awk: a language for fields",
-   "id": "awk",
-   "line": 626
-  },
-  {
-   "t": "p",
-   "text": "`awk` is a small programming language built for line-oriented data. A program is a list of **pattern { action }** pairs. For every input line `awk` splits the record into fields, then runs the action of each pair whose pattern matches. If you leave out the pattern the action runs for every line; if you leave out the action the default is `{ print }`.",
-   "line": 628
-  },
-  {
-   "t": "code",
-   "lang": "ascii",
-   "attrs": {},
-   "code": "  awk 'BEGIN { ... }      pattern { action }      pattern { action }      END { ... }'  file\n\n   │                      │                                              │\n   runs once, before      runs for every input line, in order            runs once, after the last line\n   any input is read      fields $1 $2 ... $NF are already split         (totals and reports go here)",
-   "line": 630
-  },
-  {
-   "t": "h",
    "level": 3,
-   "text": "Fields and built-in variables",
-   "id": "fields-and-built-in-variables",
-   "line": 638
-  },
-  {
-   "t": "table",
-   "head": [
-    "Variable",
-    "Holds",
-    "Example"
-   ],
-   "rows": [
-    [
-     "`$0`",
-     "the whole current line",
-     "`awk '{print $0}'` equals `cat`"
-    ],
-    [
-     "`$1`, `$2`, ...",
-     "the fields of the current line",
-     "`awk '{print $1, $9}'`"
-    ],
-    [
-     "`NF`",
-     "number of fields on this line",
-     "`$NF` is the last field, `$(NF-1)` the one before it"
-    ],
-    [
-     "`NR`",
-     "number of the current record, counting across all files",
-     "`NR>1` skips a header line"
-    ],
-    [
-     "`FNR`",
-     "record number within the current file",
-     "useful with several input files"
-    ],
-    [
-     "`FS`",
-     "input field separator (default: runs of blanks)",
-     "`-F,` or `BEGIN{FS=\",\"}`"
-    ],
-    [
-     "`OFS`",
-     "output field separator used by `print a, b` (default a space)",
-     "`BEGIN{OFS=\",\"}`"
-    ],
-    [
-     "`RS`, `ORS`",
-     "record separators for input and output (default newline)",
-     "rarely changed"
-    ]
-   ],
-   "title": "",
-   "line": 640
-  },
-  {
-   "t": "p",
-   "text": "Fields can be assigned to. When you modify any field, `awk` rebuilds `$0` with `OFS` between fields: `awk 'BEGIN{OFS=\",\"} {$1=$1} 1'` converts whitespace-separated data into CSV in one line. The trailing `1` is a pattern that is always true, so the default action `print` runs.",
-   "line": 652
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Patterns",
-   "id": "patterns",
-   "line": 654
-  },
-  {
-   "t": "p",
-   "text": "A pattern decides whether the action runs. The common forms:",
-   "line": 656
-  },
-  {
-   "t": "ul",
-   "items": [
-    {
-     "text": "**Regex**: `/ERROR/` matches lines containing ERROR. `$9 ~ /^4/` tests one field; `$9 !~ /^2/` is the negation.",
-     "children": []
-    },
-    {
-     "text": "**Comparison**: `$9 >= 400`, `$10 > 50000`, `$1 == \"10.0.0.5\"`. Fields that look numeric compare as numbers, otherwise as strings.",
-     "children": []
-    },
-    {
-     "text": "**Boolean combination**: `$9 == 404 && $7 ~ /admin/`, `$9 == 401 || $9 == 403`.",
-     "children": []
-    },
-    {
-     "text": "**Range**: `/START/,/END/` runs for every line from one match through the next.",
-     "children": []
-    },
-    {
-     "text": "**Line number**: `NR == 1`, `NR > 1`, `NR % 10 == 0`.",
-     "children": []
-    }
-   ],
-   "line": 658
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Variables, arithmetic and associative arrays",
-   "id": "variables-arithmetic-and-associative-arrays",
-   "line": 664
-  },
-  {
-   "t": "p",
-   "text": "Variables need no declaration. They start as `0` (and as `\"\"`), so `sum += $10` works from the first line. Arithmetic uses `+ - * / % ^`; all numbers are floating point. **Associative arrays** are maps from any string to a value, created on first use, and they are what turns `awk` from a field printer into a grouping engine.",
-   "line": 666
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ awk '{s += $10} END {print s, s/NR}' access.log\n1700295 14169.1\n$ awk '{c[$9]++} END {for (k in c) print k, c[k]}' access.log | sort\n200 57\n301 14\n302 6\n304 10\n401 12\n403 8\n404 11\n500 2\n$ awk -F, 'NR > 1 {n[$2]++; p[$2] = p[$2] \" \" $4} END {for (r in n) print r, n[r], p[r]}' users.csv | sort\nadmin 2  22 443\ndev 4  8080 22 443 8000\nguest 2  80 80\nops 2  445 5432\n$ awk '$9 == 404 && $7 ~ /admin|wp-/ {print $1, $7}' access.log | head -3\n203.0.113.7 /wp-login.php\n185.220.101.4 /admin\n198.51.100.23 /admin",
-   "line": 668
-  },
-  {
-   "t": "callout",
-   "kind": "gotcha",
-   "title": "Array order is undefined",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "`for (k in arr)` visits keys in an order the implementation chooses. It can differ between the on-page terminal, macOS `awk` and `gawk`. Pipe the output through `sort` whenever order matters, as above. The loop variable holds the **key**; the value is `arr[k]`.",
-     "line": 1
-    }
-   ],
-   "line": 676
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "printf and the built-in functions",
-   "id": "printf-and-the-built-in-functions",
-   "line": 679
-  },
-  {
-   "t": "p",
-   "text": "`print a, b` joins with `OFS` and ends with a newline. `printf \"format\", args...` gives full control and prints no newline unless you add `\\n`, like the `printf` of [zsh basics](#zsh-basics): `%s` string, `%d` integer, `%.2f` two decimals, `%-15s` left-aligned in 15 columns, `%5d` right-aligned in 5.",
-   "line": 681
+   "text": "Programs and functions in awk",
+   "id": "awk-tools",
+   "line": 1138
   },
   {
    "t": "cmd",
@@ -2223,103 +3244,9 @@
   {
    "t": "h",
    "level": 3,
-   "text": "One-liner idioms",
-   "id": "one-liner-idioms",
-   "line": 759
-  },
-  {
-   "t": "p",
-   "text": "These patterns cover most real work. Each one is worth typing once into a terminal against the lab files.",
-   "line": 761
-  },
-  {
-   "t": "table",
-   "head": [
-    "Task",
-    "One-liner",
-    "Notes"
-   ],
-   "rows": [
-    [
-     "sum a column",
-     "`awk '{s+=$10} END {print s}' access.log`",
-     "add `NR>1` to skip a header"
-    ],
-    [
-     "average",
-     "`awk '{s+=$10} END {print s/NR}' access.log`",
-     "guard against `NR==0` for empty input"
-    ],
-    [
-     "max of a column",
-     "`awk 'NR==1||$10>m {m=$10} END {print m}' access.log`",
-     "seeds `m` from the first line"
-    ],
-    [
-     "count by key",
-     "`awk '{c[$9]++} END {for (k in c) print k, c[k]}' access.log`",
-     "sort the result afterwards"
-    ],
-    [
-     "sum by key",
-     "`awk '{b[$1]+=$10} END {for (k in b) print b[k], k}' access.log`",
-     "key can be any expression"
-    ],
-    [
-     "unique lines, order kept",
-     "`awk '!seen[$0]++' file`",
-     "prints a line the first time it appears"
-    ],
-    [
-     "filter by regex on a field",
-     "`awk '$7 ~ /admin/' access.log`",
-     "`!~` negates"
-    ],
-    [
-     "filter by numeric range",
-     "`awk '$10 >= 1000 && $10 < 5000' access.log`",
-     "numeric comparison"
-    ],
-    [
-     "print last field",
-     "`awk '{print $NF}' file`",
-     "works with variable numbers of fields"
-    ],
-    [
-     "join fields with a comma",
-     "`awk 'BEGIN{OFS=\",\"} {$1=$1} 1' file`",
-     "whitespace table to CSV"
-    ],
-    [
-     "number the lines",
-     "`awk '{print NR\": \"$0}' file`",
-     "like `nl -ba`"
-    ],
-    [
-     "print lines 3 to 5",
-     "`awk 'NR>=3 && NR<=5' file`",
-     "or `sed -n '3,5p'`"
-    ],
-    [
-     "skip header line",
-     "`awk 'NR>1' users.csv`",
-     "or `tail -n +2`"
-    ]
-   ],
-   "title": "",
-   "line": 763
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "JSON, bytes and fast search: jq, xxd, base64, rg, fzf",
-   "id": "tools",
-   "line": 780
-  },
-  {
-   "t": "p",
-   "text": "Line tools break down on nested or binary data. The tools below fill those gaps and slot into the same pipelines.",
-   "line": 782
+   "text": "JSON, bytes and fast search",
+   "id": "data-tools",
+   "line": 1139
   },
   {
    "t": "cmd",
@@ -2646,743 +3573,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Recipes: answering real questions",
-   "id": "recipes",
-   "line": 895
-  },
-  {
-   "t": "p",
-   "text": "Each recipe below is a pipeline you can build one stage at a time. Run them after every `|` until they look right.",
-   "line": 897
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Top talkers and a status histogram",
-   "id": "top-talkers-and-a-status-histogram",
-   "line": 899
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5\n  23 45.33.32.156\n  18 185.220.101.4\n  15 203.0.113.7\n  12 198.51.100.23\n  10 198.51.100.8\n$ awk '{print $9}' access.log | sort | uniq -c | sort -rn | column -t\n57  200\n14  301\n12  401\n11  404\n10  304\n8   403\n6   302\n2   500",
-   "line": 901
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Bytes per client and requests per minute",
-   "id": "bytes-per-client-and-requests-per-minute",
-   "line": 907
-  },
-  {
-   "t": "p",
-   "text": "Counting lines is `uniq -c`. Adding a column per key needs an array:",
-   "line": 909
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ awk '{b[$1] += $10} END {for (ip in b) print b[ip], ip}' access.log | sort -rn | head -3\n304249 203.0.113.7\n298843 198.51.100.8\n207640 172.16.5.9\n$ awk '{split($4, t, \":\"); m[t[2] \":\" t[3]]++} END {for (k in m) print k, m[k]}' access.log | sort | head -5\n09:14 3\n09:15 3\n09:16 2\n09:17 1\n09:18 2",
-   "line": 911
-  },
-  {
-   "t": "p",
-   "text": "The second command splits the timestamp field `[07/Oct/2026:09:14:08` on colons, so `t[2]` is the hour and `t[3]` the minute. The key `09:14` collects every request in that minute.",
-   "line": 917
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Parsing ping output",
-   "id": "parsing-ping-output",
-   "line": 919
-  },
-  {
-   "t": "p",
-   "text": "`ping.log` holds ten probes, one lost. The summary line carries what you need, and the per-probe lines let you compute your own numbers:",
-   "line": 921
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ grep -c 'time=' ping.log\n9\n$ grep 'time=' ping.log | sed -E 's/.*time=([0-9.]+) ms/\\1/' | sort -n | sed -n '1p;$p'\n11.205\n16.102\n$ awk '/time=/ {split($7,a,\"=\"); s+=a[2]; n++} END {printf \"avg %.2f ms over %d replies\\n\", s/n, n}' ping.log\navg 12.94 ms over 9 replies\n$ awk '/packet loss/ {print $7}' ping.log\n10.0%",
-   "line": 923
-  },
-  {
-   "t": "p",
-   "text": "The `sed -n '1p;$p'` stage prints the first and last line of the sorted values, which is the minimum and maximum.",
-   "line": 931
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Extracting IPs from messy text",
-   "id": "extracting-ips-from-messy-text",
-   "line": 933
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ grep -Eoh '([0-9]{1,3}\\.){3}[0-9]{1,3}' notes.txt scan.txt | sort -u\n192.168.1.1\n192.168.1.50\n192.168.1.60\n192.168.1.70\n192.168.1.90\n$ grep -Eoh '[a-z0-9.-]+\\.lan' scan.txt notes.txt | sort | uniq -c\n   1 homeassistant.lan\n   2 nas.lan\n   3 pi.lan\n   2 printer.lan\n   1 router.lan",
-   "line": 935
-  },
-  {
-   "t": "p",
-   "text": "Remember that this regex matches anything that looks like four numbers, including `999.999.999.999`. For strict validation use Python's `ipaddress` module ([Python files and pipelines](#py-files)).",
-   "line": 941
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "CSV math",
-   "id": "csv-math",
-   "line": 943
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ awk -F, 'NR > 1 {s[$2] += $4; n[$2]++} END {for (r in s) printf \"%-6s %d users, port sum %d\\n\", r, n[r], s[r]}' users.csv | sort\nadmin  2 users, port sum 465\ndev    4 users, port sum 16545\nguest  2 users, port sum 160\nops    2 users, port sum 5877\n$ awk -F, 'NR > 1 && $2 > 1250 {print $1, $2}' data/report-2026-09.csv\n2 1315\n4 1402\n5 1290\n$ awk -F, 'NR > 1 {e += $3; r += $2} END {printf \"error rate %.2f%%\\n\", 100 * e / r}' data/report-2026-09.csv\nerror rate 1.16%",
-   "line": 945
-  },
-  {
-   "t": "p",
-   "text": "Plain `-F,` does not handle commas inside quoted CSV fields. For real-world CSV with quotes, use Python's `csv` module or a CSV-aware tool. The lab files have no quoted commas, so `-F,` is safe here.",
-   "line": 952
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Finding duplicates",
-   "id": "finding-duplicates",
-   "line": 954
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ sort ips.txt | uniq -d\n1.1.1.1\n10.0.0.12\n10.0.0.5\n172.16.0.9\n192.168.1.1\n192.168.1.50\n$ awk 'seen[$0]++' ips.txt | head -3\n10.0.0.5\n192.168.1.50\n10.0.0.12\n$ sort ips.txt | uniq -c | awk '$1 > 2 {print $2, $1}'\n10.0.0.12 3\n10.0.0.5 4\n192.168.1.50 3",
-   "line": 956
-  },
-  {
-   "t": "p",
-   "text": "`uniq -d` shows each repeated line once. `awk 'seen[$0]++'` prints each *extra* occurrence, because the post-increment returns the old count: 0 (false) the first time, positive afterwards.",
-   "line": 963
-  },
-  {
-   "t": "widget",
-   "name": "pipelab",
-   "args": {},
-   "line": 965
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Common mistakes",
-   "id": "mistakes",
-   "line": 967
-  },
-  {
-   "t": "table",
-   "head": [
-    "Symptom",
-    "Cause",
-    "Fix"
-   ],
-   "rows": [
-    [
-     "`uniq -c` shows duplicates",
-     "input was not sorted",
-     "`sort | uniq -c`"
-    ],
-    [
-     "`sort` puts 10 before 9",
-     "forgot `-n`",
-     "`sort -n`, or `-k2,2n` for one field"
-    ],
-    [
-     "`grep 'a+'` matches nothing",
-     "BRE treats `+` literally",
-     "`grep -E 'a+'`"
-    ],
-    [
-     "`sed -i` errors with \"invalid command code\"",
-     "BSD sed needs a suffix",
-     "`sed -i '' ...`"
-    ],
-    [
-     "`awk '{print $1}'` prints the whole line",
-     "the shell expanded `$1` inside double quotes",
-     "use single quotes around the program"
-    ],
-    [
-     "`cut -d' '` returns blank fields",
-     "repeated spaces",
-     "`awk` or `tr -s ' '` first"
-    ],
-    [
-     "`join` prints too few lines",
-     "inputs not sorted on the key",
-     "sort both files on the join field"
-    ],
-    [
-     "a regex matches too much",
-     "greedy `.*`",
-     "use `[^\"]*` or a tighter pattern"
-    ],
-    [
-     "`wc -l` comparison fails",
-     "macOS pads the number",
-     "`tr -d ' '` or `-eq`"
-    ]
-   ],
-   "title": "",
-   "line": 969
-  },
-  {
-   "t": "callout",
-   "kind": "warn",
-   "title": "Test destructive sed on a copy",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "`sed -i` rewrites the file in place with no undo. Run the substitution without `-i` first and check the output, then repeat with `-i '.bak'` so that a backup exists. Never run `sed -i` against a file you cannot recreate.",
-     "line": 1
-    }
-   ],
-   "line": 982
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Practice",
-   "id": "practice",
-   "line": 985
-  },
-  {
-   "t": "p",
-   "text": "Work in `~/lab`. Build each pipeline one stage at a time and look at the data after every `|`.",
-   "line": 987
-  },
-  {
-   "t": "exercise",
-   "id": "text-ex-distinct-roles",
-   "title": "Distinct roles",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Print each distinct `role` in `users.csv`, one per line, sorted. The header row must not appear.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "The role is field 2 and the delimiter is a comma.",
-    "`tail -n +2` starts at line 2, or use `awk -F, 'NR>1 ...'`."
-   ],
-   "solution": "tail -n +2 users.csv | cut -d, -f2 | sort -u",
-   "why": [
-    {
-     "t": "p",
-     "text": "`tail -n +2` removes the header, `cut` selects the column and `sort -u` sorts and de-duplicates in one stage.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "[[ $(tail -n +2 users.csv | cut -d, -f2 | sort -u | wc -l | tr -d ' ') == 4 ]] && echo OK",
-   "stdin": "",
-   "page": "",
-   "line": 989
-  },
-  {
-   "t": "exercise",
-   "id": "text-ex-status-code-histogram",
-   "title": "Status code histogram",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Count the responses for each HTTP status code in `access.log`, most common first, as aligned columns.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "The status is field 9 of each line.",
-    "`sort | uniq -c | sort -rn`, then `column -t`."
-   ],
-   "solution": "awk '{print $9}' access.log | sort | uniq -c | sort -rn | column -t",
-   "why": [
-    {
-     "t": "p",
-     "text": "Extract, group, count, rank, format. This is the shape of most log questions: swap the extracted field to get paths, agents or methods.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1004
-  },
-  {
-   "t": "exercise",
-   "id": "text-ex-the-noisiest-hour",
-   "title": "The noisiest hour",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Which minute of the day contains the most requests in `access.log`? Print the minute (`HH:MM`) and its count.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Field 4 looks like `[07/Oct/2026:09:14:08`. Split it on `:`.",
-    "Use an array keyed by hour and minute, then rank with `sort -k2 -rn | head -1`."
-   ],
-   "solution": "awk '{split($4, t, \":\"); m[t[2] \":\" t[3]]++} END {for (k in m) print k, m[k]}' access.log | sort -k2 -rn | head -1",
-   "why": [
-    {
-     "t": "p",
-     "text": "`split` breaks the timestamp into parts, the array counts per key, and the final `sort` ranks the aggregate that `awk` produced.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1017
-  },
-  {
-   "t": "exercise",
-   "id": "text-ex-bytes-by-status-class",
-   "title": "Bytes by status class",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Sum the bytes (field 10) of `access.log` separately for each first digit of the status code (2xx, 3xx, 4xx, 5xx) and print one line per class such as `2xx 1234567`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`substr($9, 1, 1)` is the first digit.",
-    "Build the key with `substr($9,1,1) \"xx\"` and add `$10` to that array element."
-   ],
-   "solution": "awk '{k = substr($9, 1, 1) \"xx\"; b[k] += $10} END {for (k in b) print k, b[k]}' access.log | sort",
-   "why": [
-    {
-     "t": "p",
-     "text": "Any expression can be an array key. Concatenating a literal turns a digit into a readable label.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1030
-  },
-  {
-   "t": "exercise",
-   "id": "text-ex-rewrite-a-hostname-list",
-   "title": "Rewrite a hostname list",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Print `hosts.txt` with every `.org` replaced by `.example` and every `.com` replaced by `.test`, without changing the file.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "One `sed` can take two `-e` expressions."
-   ],
-   "solution": "sed -e 's/\\.org/.example/' -e 's/\\.com/.test/' hosts.txt",
-   "why": [
-    {
-     "t": "p",
-     "text": "`sed` applies each expression to every line in order. Escape the dot, otherwise it matches any character.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1043
-  },
-  {
-   "t": "exercise",
-   "id": "text-ex-break-it-on-purpose-the-unsorted-uniq",
-   "title": "Break it on purpose: the unsorted uniq",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Run `uniq -c ips.txt` and note that many duplicate addresses still appear. Then fix the pipeline so each address appears once with its correct count, and explain why the first version was wrong.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`uniq` only merges lines that are next to each other."
-   ],
-   "solution": "uniq -c ips.txt | head -5\nsort ips.txt | uniq -c | sort -rn | head -5",
-   "why": [
-    {
-     "t": "p",
-     "text": "Without `sort`, equal addresses are scattered through the file and `uniq` sees each one as a new line. Sorting makes equal lines adjacent.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1055
-  },
-  {
-   "t": "exercise",
-   "id": "text-ex-find-the-quiet-clients",
-   "title": "Find the quiet clients",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "List the client IPs in `access.log` that made fewer than five requests, with their counts, sorted by IP.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Count first with an array, filter in the `END` loop."
-   ],
-   "solution": "awk '{c[$1]++} END {for (ip in c) if (c[ip] < 5) print ip, c[ip]}' access.log | sort",
-   "why": [
-    {
-     "t": "p",
-     "text": "Aggregating inside `awk` lets you filter on the count, which `uniq -c | grep` can only do with fragile pattern matching.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1068
-  },
-  {
-   "t": "exercise",
-   "id": "text-ex-ips-in-the-log-but-not-in-the-inventory",
-   "title": "IPs in the log but not in the inventory",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "`ips.txt` is your inventory. Print the client addresses in `access.log` that are **not** listed in it, one per line.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Both lists must be sorted and unique before `comm`.",
-    "Use process substitution so you need no temporary files. `comm -23` keeps lines only in the first input."
-   ],
-   "solution": "comm -23 <(awk '{print $1}' access.log | sort -u) <(sort -u ips.txt)",
-   "why": [
-    {
-     "t": "p",
-     "text": "`comm` is a set operation. Column 1 holds lines unique to the first input; suppressing columns 2 and 3 leaves exactly the set difference.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1080
-  },
-  {
-   "t": "exercise",
-   "id": "text-ex-average-and-worst-ping",
-   "title": "Average and worst ping",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "From `ping.log`, print the average and the maximum round-trip time of the replies that arrived, in the form `avg=12.94 max=16.102`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "The time is field 7 and looks like `time=11.842`.",
-    "`split($7, a, \"=\")` gives the number as `a[2]`. Track the largest in a variable."
-   ],
-   "solution": "awk '/time=/ {split($7, a, \"=\"); v = a[2] + 0; s += v; n++; if (v > m) m = v} END {printf \"avg=%.2f max=%s\\n\", s / n, m}' ping.log",
-   "why": [
-    {
-     "t": "p",
-     "text": "`+ 0` forces a numeric comparison. The `END` block turns accumulated totals into the report.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1093
-  },
-  {
-   "t": "exercise",
-   "id": "text-ex-strict-ip-extraction",
-   "title": "Strict IP extraction",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "From `notes.txt` and `scan.txt` together, print every distinct IPv4-looking token once, then count how many there are.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`grep -Eo` with the dotted pattern prints one match per line.",
-    "End with `sort -u | wc -l` to count."
-   ],
-   "solution": "grep -Eoh '([0-9]{1,3}\\.){3}[0-9]{1,3}' notes.txt scan.txt | sort -u\ngrep -Eoh '([0-9]{1,3}\\.){3}[0-9]{1,3}' notes.txt scan.txt | sort -u | wc -l",
-   "why": [
-    {
-     "t": "p",
-     "text": "`-h` removes file-name prefixes that would otherwise break `sort -u`, and `-o` emits each match on its own line.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1106
-  },
-  {
-   "t": "exercise",
-   "id": "text-ex-convert-a-table-to-csv",
-   "title": "Convert a table to CSV",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Turn the output of `awk '{print $1, $9, $10}' access.log | head -5` into comma-separated lines using one more pipeline stage of your choice.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "You can change the output separator, or translate spaces to commas."
-   ],
-   "solution": "awk 'BEGIN {OFS=\",\"} {print $1, $9, $10}' access.log | head -5\nawk '{print $1, $9, $10}' access.log | head -5 | tr ' ' ','",
-   "why": [
-    {
-     "t": "p",
-     "text": "Setting `OFS` changes how `print a, b` joins its arguments. `tr` does the same change after the fact, but breaks if a field itself contains spaces.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1120
-  },
-  {
-   "t": "checkpoint",
-   "id": "text-ch-awk-and-regex-checkpoint",
-   "title": "awk and regex checkpoint",
-   "questions": [
-    {
-     "q": "What does `awk -F, 'NR>1 {s+=$3} END {print s}' data.csv` print?",
-     "options": [
-      {
-       "text": "The third field of the last line",
-       "ok": false
-      },
-      {
-       "text": "The sum of column 3, skipping the header",
-       "ok": true
-      },
-      {
-       "text": "The number of lines",
-       "ok": false
-      },
-      {
-       "text": "The sum of column 3 including the header",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "`NR>1` skips line 1, the action accumulates field 3, and `END` prints the total once all input has been read.",
-     "line": 1135
-    },
-    {
-     "q": "Which grep invocation extracts only the matched part of each line?",
-     "options": [
-      {
-       "text": "`grep -c`",
-       "ok": false
-      },
-      {
-       "text": "`grep -v`",
-       "ok": false
-      },
-      {
-       "text": "`grep -o`",
-       "ok": true
-      },
-      {
-       "text": "`grep -l`",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "`-o` prints only the matching text, one match per line. `-c` counts lines, `-v` inverts and `-l` lists file names.",
-     "line": 1141
-    },
-    {
-     "q": "In `awk '{c[$9]++} END {for (k in c) print k, c[k]}'`, what does `k` hold inside the loop?",
-     "options": [
-      {
-       "text": "The count",
-       "ok": false
-      },
-      {
-       "text": "The key, here the status code",
-       "ok": true
-      },
-      {
-       "text": "The line number",
-       "ok": false
-      },
-      {
-       "text": "The whole line",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "In `for (k in arr)` the loop variable receives each key. The value is `arr[k]`.",
-     "line": 1147
-    },
-    {
-     "q": "The pattern `\".*\"` is run on `\"GET /a\" 200 \"-\"`. How much does it match?",
-     "options": [
-      {
-       "text": "Only `\"GET /a\"`",
-       "ok": false
-      },
-      {
-       "text": "From the first quote to the last quote of the line",
-       "ok": true
-      },
-      {
-       "text": "Only `\"-\"`",
-       "ok": false
-      },
-      {
-       "text": "Nothing",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "`.*` is greedy and takes as much as it can while still letting the final `\"` match. Use `\"[^\"]*\"` to stop at the next quote.",
-     "line": 1153
-    },
-    {
-     "q": "Which flag makes `sed` edit a file in place on macOS without keeping a backup?",
-     "options": [],
-     "answers": [
-      "-i ''",
-      "-i \"\""
-     ],
-     "why": "BSD `sed` requires an argument after `-i`. An empty string means no backup; `-i .bak` keeps one. GNU `sed -i` takes no argument, which is the difference that breaks Linux scripts on a Mac.",
-     "line": 1159
-    },
-    {
-     "q": "Why does `grep 'a|b' file` find nothing on lines containing `a`?",
-     "options": [
-      {
-       "text": "`|` is a shell character",
-       "ok": false
-      },
-      {
-       "text": "Without `-E`, `|` is a literal character in a basic regex",
-       "ok": true
-      },
-      {
-       "text": "grep does not support alternation",
-       "ok": false
-      },
-      {
-       "text": "The quotes hide the pipe",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "In BRE, `|` has no special meaning (some implementations use `\\|`). `grep -E 'a|b'` enables alternation.",
-     "line": 1163
-    }
-   ],
-   "line": 1133
-  },
-  {
-   "t": "h",
-   "level": 2,
    "text": "Try it in the practice terminal",
    "id": "sim",
    "line": 1184
   },
   {
    "t": "p",
-   "text": "The terminal runs the same text tools against the lab files. Missions check your output, so any correct pipeline passes. Try the awk idioms from the table above, then rebuild the recipes from memory.",
+   "text": "The terminal runs the same text tools against the lab files. Missions check your output, so any correct pipeline passes. Try the [awk one-liner idioms](#text/one-liner-idioms), then rebuild the recipes from memory.",
    "line": 1186
   },
   {
@@ -3395,8 +3592,15 @@
    "line": 1188
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next",
+   "line": 1190
+  },
+  {
    "t": "p",
-   "text": "**Next:** [Shell Scripting](#scripting) turns these pipelines into scripts with variables, tests, loops and functions, and builds `netcheck.zsh`, your first network tool.",
+   "text": "You can now select, reshape, count and compare text with a pipeline typed at the prompt. To run the same pipeline tomorrow against another log, it needs a name, arguments and a way to fail safely. [Shell Scripting](#scripting) turns these pipelines into scripts with variables, tests, loops and functions, and builds `netcheck.zsh`, your first network tool.",
    "line": 1190
   }
  ],
@@ -3461,5 +3665,18 @@
    "def": "A sort that keeps lines with equal keys in their original order",
    "line": 1182
   }
+ ],
+ "needs": [
+  "setup",
+  "zsh-basics",
+  "pipes"
+ ],
+ "summary": [
+  "The text tools read records, usually lines, split into fields by a delimiter, and you choose a tool by the operation you need on the stream.",
+  "`grep` selects lines; use `-E` for extended regular expressions, prefer a negated class to a greedy `.*`, and remember that macOS has no `grep -P`.",
+  "`sort | uniq -c | sort -rn` builds a frequency table, while `cut`, `tr`, `paste`, `join`, `comm` and `diff` reshape and compare lines.",
+  "`sed` edits a stream one line at a time, and on macOS `sed -i` needs an argument such as `''` or `'.bak'`.",
+  "`awk` runs pattern and action pairs over fields, and its associative arrays count, sum and group by any key.",
+  "`jq` handles JSON, `xxd` and `base64` handle bytes, and every recipe is built one stage at a time."
  ]
 }
