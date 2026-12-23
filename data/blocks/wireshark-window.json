@@ -15,7 +15,7 @@
   "t": "ul",
   "items": [
    {
-    "text": "**Packet list** (top): one row per packet with number, time, source, destination, protocol and a summary. Colors mark protocol types; black with red text marks problems such as resets and retransmissions.",
+    "text": "**Packet list** (top): one row per packet with number, time, source, destination, protocol and a summary. Colors mark protocol types and problems.",
     "children": []
    },
    {
@@ -31,7 +31,7 @@
  },
  {
   "t": "p",
-  "text": "The **display filter bar** above the packet list decides which rows are shown. It is green when the filter is valid and red when it is not. Typing `tcp.` pops up every TCP field you can filter on, which is the fastest way to learn the field names.",
+  "text": "The **display filter bar** above the packet list decides which rows are shown. Typing `tcp.` pops up every TCP field you can filter on.",
   "line": 429
  },
  {
@@ -47,11 +47,7 @@
     "children": []
    },
    {
-    "text": "**Statistics, Conversations:** lists every pair of endpoints with bytes and packets, so a top-talkers table is two clicks. **Protocol Hierarchy** shows the percentage of each protocol. **I/O Graphs** plots packets or bytes over time.",
-    "children": []
-   },
-   {
-    "text": "**Analyze, Expert Information:** lists retransmissions, resets, zero windows and other anomalies Wireshark spotted for you.",
+    "text": "**Statistics and Expert Information:** who talks to whom, which protocols, and what Wireshark itself finds odd. [Conversations and statistics](#wireshark/stats) goes through these menus.",
     "children": []
    },
    {

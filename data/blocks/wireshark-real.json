@@ -74,7 +74,7 @@
  },
  {
   "t": "p",
-  "text": "Try the same with `https://` instead and you will see only the handshake and encrypted records: *Wireshark and tshark* above and [TLS: Encryption in Transit](#tls) explain why. Delete the files when you are done: `rm -r ~/http-real.pcap ~/http-objects`.",
+  "text": "Try the same with `https://` instead and you will see only the handshake and encrypted records: [the case on encrypted traffic](#wireshark/tls) and [TLS: Encryption in Transit](#tls) explain why. Delete the files when you are done: `rm -r ~/http-real.pcap ~/http-objects`.",
   "line": 791
  }
 ]

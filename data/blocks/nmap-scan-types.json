@@ -20,7 +20,7 @@
  },
  {
   "t": "p",
-  "text": "Both give the same open/closed answer. The connect scan is noisier because services see a full connection, but it needs no privileges. The scan in `scan.txt` is of this kind (`closed tcp ports (conn-refused)`).",
+  "text": "Both give the same open/closed answer. The connect scan is noisier because services see a full connection, but it needs no privileges. The saved scan `scan.txt`, which you [read further down](#nmap/reading-a-scan), is of this kind (`closed tcp ports (conn-refused)`).",
   "line": 414
  }
 ]

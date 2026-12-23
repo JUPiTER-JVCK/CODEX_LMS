@@ -1,0 +1,221 @@
+{
+ "unit": "G05",
+ "task": "3.3 G05: C5, C6, C36 (pcap format), C37 (bufferbloat, TIME_WAIT), C44 (TLS key log)",
+ "ledger": "docs/restructure/notes/G05.csv (append the rows to ledger.csv)",
+ "ledger_changes": [
+  "Rows that stand in ledger.csv already and whose place has moved: cmd-nmap nmap (card): to nmap/phases, else check says there is no place ports/nmap. ports-pr-lan-inventory-your-network-as-a-csv (project) and dcb9827cee89 (callout): to nmap/practice; the reasons stay true."
+ ],
+ "follow": [
+  {
+   "file": "data/book.json",
+   "old": "\"id\": \"ports-open-ports\",\n   \"ch\": \"ports\",",
+   "new": "\"id\": \"ports-open-ports\",\n   \"ch\": \"nmap\",",
+   "why": "C5: the mission reads scan.txt, whose home is nmap now"
+  },
+  {
+   "file": "data/base/setup.json",
+   "old": "\"Discover hosts and open ports\",\n     \"[Ports and scanning](#ports)\"",
+   "new": "\"Discover hosts and open ports\",\n     \"[Scanning with Nmap](#nmap)\"",
+   "why": "C5: the nmap row of the tool table"
+  },
+  {
+   "file": "data/base/setup.json",
+   "old": "\"Measure throughput between two machines\",\n     \"[Ports and scanning](#ports)\"",
+   "new": "\"Measure throughput between two machines\",\n     \"[Ports and Sockets](#ports)\"",
+   "why": "C5: new title; the card iperf3 stays in ports"
+  },
+  {
+   "file": "data/base/setup.json",
+   "old": "\"Packet capture with `tshark`\",\n     \"[Packet capture](#capture)\"",
+   "new": "\"Packet capture with `tshark`\",\n     \"[Wireshark](#wireshark)\"",
+   "why": "C6: tshark has its home in wireshark"
+  },
+  {
+   "file": "data/base/networks.json",
+   "old": "[Ports and scanning](#ports) lists the connection states",
+   "new": "[Ports and Sockets](#ports) lists the connection states",
+   "why": "C5: new title"
+  },
+  {
+   "file": "data/base/networks.json",
+   "old": "\"`lsof -i`, `netstat -an`, `nc`, `nmap`\",\n     \"[Ports and scanning](#ports)\"",
+   "new": "\"`lsof -i`, `netstat -an`, `nc`, `nmap`\",\n     \"[Ports and Sockets](#ports), [Scanning with Nmap](#nmap)\"",
+   "why": "C5: the row names nmap"
+  },
+  {
+   "file": "data/base/networks.json",
+   "old": "\"`tcpdump`, `tshark`, Wireshark\",\n     \"[Packet capture](#capture)\"",
+   "new": "\"`tcpdump`, `tshark`, Wireshark\",\n     \"[Packet capture](#capture), [Wireshark](#wireshark)\"",
+   "why": "C6: tshark and Wireshark are in wireshark"
+  },
+  {
+   "file": "data/base/next.json",
+   "old": "\"`lsof -i`, `nc -z`, `nmap` on your own LAN\",\n     \"[Ports](#ports)\"",
+   "new": "\"`lsof -i`, `nc -z`, `nmap` on your own LAN\",\n     \"[Ports](#ports), [Nmap](#nmap)\"",
+   "why": "C5"
+  },
+  {
+   "file": "data/base/next.json",
+   "old": "\"`tcpdump` filters, Wireshark follow stream\",\n     \"[Capture](#capture)\"",
+   "new": "\"`tcpdump` filters, Wireshark follow stream\",\n     \"[Capture](#capture), [Wireshark](#wireshark)\"",
+   "why": "C6"
+  },
+  {
+   "file": "data/base/next.json",
+   "old": "Capture reading, [Capture](#capture)",
+   "new": "Capture reading, [Wireshark](#wireshark)",
+   "why": "C6: reading a public capture file is done in wireshark"
+  },
+  {
+   "file": "data/base/cheats.json",
+   "old": "[Ports](#ports) and [Packet capture](#capture). Everything here",
+   "new": "[Ports](#ports), [Nmap](#nmap), [Packet capture](#capture) and [Wireshark](#wireshark). Everything here",
+   "why": "C5 and C6: the tables below have nmap commands and captures"
+  },
+  {
+   "file": "data/base/web-capstone.json",
+   "old": "The rules from [Ports and sockets](#ports) apply",
+   "new": "The rules from [Scanning with Nmap](#nmap/ethics) apply",
+   "why": "C5: the rules for scanning moved"
+  },
+  {
+   "file": "data/base/net-local.json",
+   "old": "[Ports and services](#ports) adds scanning.",
+   "new": "[Scanning with Nmap](#nmap/ports-pr-lan-inventory-your-network-as-a-csv) adds scanning.",
+   "why": "C5: the project lan-inventory.zsh moved to nmap"
+  },
+  {
+   "file": "data/base/net-reach.json",
+   "old": "Next: [Ports and Scanning](#ports) finds out",
+   "new": "Next: [Ports and Sockets](#ports) finds out",
+   "why": "C5: new title"
+  },
+  {
+   "file": "data/base/net-reach.json",
+   "old": "if its buffers fill under load (bufferbloat), which",
+   "new": "if its buffers fill under load ([bufferbloat](#tcp/congestion)), which",
+   "why": "C37 (F6): nq points ahead to the home of bufferbloat; tcp/congestion links back"
+  },
+  {
+   "file": "data/base/net-reach.json",
+   "old": ",\n  {\n   \"term\": \"bufferbloat\",\n   \"def\": \"Excess latency under load caused by oversized queues in network equipment\",\n   \"line\": 749\n  }",
+   "new": "",
+   "why": "C37 (F6): the glossary term bufferbloat belongs to tcp, which defines it already"
+  },
+  {
+   "file": "data/base/http.json",
+   "old": "[Ports and Scanning](#ports) covers `nc` in depth.",
+   "new": "[Ports and Sockets](#ports) covers `nc` in depth.",
+   "why": "C5: new title"
+  },
+  {
+   "file": "chapters/ch_hack_01_rules.py",
+   "old": "([Packet Capture](#capture), [Ports and Scanning](#ports), TLS, firewalls)",
+   "new": "([Packet Capture with tcpdump](#capture), [Ports and Sockets](#ports), [Scanning with Nmap](#nmap), TLS, firewalls)",
+   "why": "C5 and C6: new titles; scanning is in nmap"
+  },
+  {
+   "file": "chapters/ch_hack_04_enum.py",
+   "old": "The [Ports and Scanning](#ports) chapter found the open ports (and [Nmap](#nmap) goes much deeper)",
+   "new": "The [Scanning with Nmap](#nmap) chapter found the open ports",
+   "why": "C5: scanning is in nmap"
+  },
+  {
+   "file": "chapters/ch_hack_04_enum.py",
+   "old": "`nmap -sV` in [Ports and Scanning](#ports) reads banners at all",
+   "new": "`nmap -sV` in [Scanning with Nmap](#nmap/versions) reads banners at all",
+   "why": "C5"
+  },
+  {
+   "file": "chapters/ch_hack_04_enum.py",
+   "old": "in the [Ports and Scanning](#ports) chapter. `nmap -sV`",
+   "new": "in the [Ports and Sockets](#ports) chapter. `nmap -sV`",
+   "why": "C5: new title; nc stays in ports"
+  },
+  {
+   "file": "chapters/ch_7_wsref.py",
+   "old": "the case files are in [Packet Capture](#capture) and",
+   "new": "the case files are in [Packet Capture with tcpdump](#capture) and",
+   "why": "C6: new title"
+  },
+  {
+   "file": "chapters/ch_net_02_webproto.py",
+   "old": "Next: [Packet Capture](#capture), to see all of this",
+   "new": "Next: [Packet Capture with tcpdump](#capture), to see all of this",
+   "why": "C6: new title"
+  },
+  {
+   "file": "chapters/ch_pr_11_siem.py",
+   "old": "[SQL for Analysis](#sql-analytics), [Packet Capture](#capture)'",
+   "new": "[SQL for Analysis](#sql-analytics), [Packet Capture with tcpdump](#capture)'",
+   "why": "C6: new title"
+  },
+  {
+   "file": "chapters/ch_rf_02_wifimon.py",
+   "old": "[Capture and Traffic Analysis](#capture/files) covers files in general.",
+   "new": "[Packet Capture with tcpdump](#capture/files) covers files in general.",
+   "why": "C6: title"
+  },
+  {
+   "file": "chapters/ch_rf_06_capstone.py",
+   "old": "[Capture and Traffic Analysis](#capture/files) shows them.",
+   "new": "[Wireshark Packet Analysis](#wireshark/pcap-format) shows them.",
+   "why": "C6: the card editcap and tshark are in wireshark"
+  }
+ ],
+ "placements": "No change. The lab timewait stays under ports/states, the project box of wireshark stays at its glossary, no moved section has a lab.",
+ "redirects": {
+  "ports/ethics": "nmap/ethics",
+  "ports/nmap": "nmap/phases",
+  "ports/two-questions-two-phases": "nmap/two-questions-two-phases",
+  "ports/connect-scan-versus-syn-scan": "nmap/connect-scan-versus-syn-scan",
+  "ports/cmd-nmap": "nmap/cmd-nmap",
+  "ports/reading-a-scan": "nmap/reading-a-scan",
+  "ports/a-short-list-of-safe-nse-scripts": "nmap/nse",
+  "ports/output-formats": "nmap/output",
+  "ports/footprint": "nmap/defender",
+  "ports/recipes": "nmap/pipe-recipes",
+  "ports/diff-two-scans": "nmap/diff-two-scans",
+  "ports/ports-ex-parse-the-saved-scan": "nmap/ports-ex-parse-the-saved-scan",
+  "ports/ports-ex-map-your-own-lan": "nmap/ports-ex-map-your-own-lan",
+  "ports/ports-pr-lan-inventory-your-network-as-a-csv": "nmap/ports-pr-lan-inventory-your-network-as-a-csv",
+  "ports/step-1-wake-the-arp-table": "nmap/step-1-wake-the-arp-table",
+  "ports/step-2-extract-live-hosts": "nmap/step-2-extract-live-hosts",
+  "ports/step-3-the-script": "nmap/step-3-the-script",
+  "ports/step-4-use-the-csv": "nmap/step-4-use-the-csv",
+  "capture/wireshark": "wireshark/setup",
+  "capture/a-tour-of-the-wireshark-window": "wireshark/a-tour-of-the-wireshark-window",
+  "capture/two-filter-languages": "wireshark/two-filter-languages",
+  "capture/cmd-tshark": "wireshark/cmd-tshark",
+  "capture/cmd-capinfos": "wireshark/cmd-capinfos",
+  "capture/cmd-editcap": "wireshark/cmd-editcap",
+  "capture/capture-ex-from-pcap-to-a-ranked-list-with-tshark": "wireshark/capture-ex-from-pcap-to-a-ranked-list-with-tshark",
+  "capture/real": "wireshark/real"
+ },
+ "locked": [],
+ "errata": [
+  "nmap/phases, card cmd-nmap (was in ports): the anatomy of `sudo nmap -sn {{subnet}}` hangs on the example `nmap -F scanme.nmap.org`. Moved unchanged."
+ ],
+ "errata_touched": [
+  "E108 is settled by the move: the pointer in the ethics list is now a link to nmap/defender, where the logs are.",
+  "E109: the sentence is left out (ledger 9613370203f2).",
+  "E117: the clause on the colour of resets is left out of the window tour (ledger 90c853a7fec3). wireshark/lab and wireshark-ref still differ.",
+  "E207: the curl command left with the trim of tls/real (ledger 0c6cfbdf0f55).",
+  "E120: moved unchanged and still there (exercise capture-ex-from-pcap-to-a-ranked-list-with-tshark, card tshark), now in the same chapter as the sentence it contradicts.",
+  "E121, E122, E208 untouched."
+ ],
+ "questions": [
+  "follow removes the term bufferbloat from net-reach (F6 counts one glossary entry). Say if net-reach should keep it."
+ ],
+ "phase4": [
+  "capture/files, tip \"Read a capture byte by byte\": the link title says \"P03: What Is Actually on the Wire?\", the chapter is \"P03: What Happened on the Wire?\". The box could go: wireshark ends with the project box.",
+  "itp-pcap/next: \"To go further with captures, Wireshark Packet Analysis covers ...\" points back at a chapter the student has read.",
+  "ports/others: retitle as U08 proposes (the firewall hides under \"Other tools for the toolbox\").",
+  "Terms defined twice, as before the merge: banner and filtered (ports, nmap), capture filter and SNI (capture, wireshark).",
+  "Stated times of tcp (100, formula 95), tls (110, formula 66) and itp-pcap (75, formula 42, a project) were left: these chapters changed by a few sentences."
+ ],
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (map and hours in welcome, new titles and study times)",
+  "python3.12 tools/sync_docs.py (wiki tables: titles of ports and capture, counts per chapter)"
+ ]
+}

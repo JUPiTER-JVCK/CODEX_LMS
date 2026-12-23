@@ -28,7 +28,7 @@
   "t": "ul",
   "items": [
    {
-    "text": "**Authorization.** Scan only networks you own or have explicit written permission to test. \"It was open\" and \"I was curious\" are not permission. Laws such as the US Computer Fraud and Abuse Act and the UK Computer Misuse Act turn on authorization and intent, and you can still receive a complaint or lose your internet service even when no law is broken.",
+    "text": "**Authorization.** \"It was open\" and \"I was curious\" are not permission. Laws such as the US Computer Fraud and Abuse Act and the UK Computer Misuse Act turn on authorization and intent, and you can still receive a complaint or lose your internet service even when no law is broken.",
     "children": []
    },
    {
@@ -44,7 +44,7 @@
     "children": []
    },
    {
-    "text": "**You leave a footprint.** A scan is visible. A router's log shows a burst of connection attempts from your IP to many ports in sequence, an IDS flags it, and your own firewall may record it. Scanning your own gear is a good way to see what that footprint looks like (see the logs section below).",
+    "text": "**You leave a footprint.** A scan is visible. A router's log shows a burst of connection attempts from your IP to many ports in sequence, an IDS flags it, and your own firewall may record it. Scanning your own gear is a good way to see what that footprint looks like (see [Seeing a scan from the other side](#nmap/defender)).",
     "children": []
    },
    {

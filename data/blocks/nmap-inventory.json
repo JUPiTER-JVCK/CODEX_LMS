@@ -16,7 +16,7 @@
   "blocks": [
    {
     "t": "p",
-    "text": "Build `lan-inventory.zsh`: it sweeps your own /24, finds the live hosts from the ARP table, scans their most common ports with nmap, and writes `ip,mac,port,service` rows to a CSV. It uses everything from the last chapters: `ipconfig`, `ping`, `arp`, `xargs`, `awk`, `nmap` and `comm`.",
+    "text": "Build `lan-inventory.zsh`: it sweeps your own /24, finds the live hosts from the ARP table, scans their most common ports with nmap, and writes `ip,mac,port,service` rows to a CSV. It uses what this chapter and the ones before it taught: `ipconfig`, `ping`, `arp`, `xargs`, `awk`, `nmap` and `comm`.",
     "line": 844
    },
    {

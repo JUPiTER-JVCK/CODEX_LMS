@@ -1,17 +1,5 @@
 [
  {
-  "t": "h",
-  "level": 2,
-  "text": "Wireshark and tshark",
-  "id": "wireshark",
-  "line": 410
- },
- {
-  "t": "p",
-  "text": "`tcpdump` is the right tool for a quick look and for remote machines. For serious reading you want **Wireshark**: the same capture engine with a graphical interface that decodes thousands of protocols, colors by type, and lets you click a packet and see every field. **tshark** is its command-line twin, built for pipes.",
-  "line": 412
- },
- {
   "t": "code",
   "lang": "sh",
   "attrs": {},

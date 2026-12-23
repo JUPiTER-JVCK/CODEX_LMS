@@ -2,7 +2,7 @@ from lib import *
 import corkami
 
 blocks = [
-    P('''[Packet Capture](#capture) showed you how to capture packets and read them. This chapter turns that into a security skill:
+    P('''[Packet Capture with tcpdump](#capture) showed you how to capture packets and read them. This chapter turns that into a security skill:
     asking precise questions of a capture and proving the answers. You will master Wireshark's display-filter language, follow
     conversations, use the statistics that show the shape of traffic at a glance, and work through five case files of the kind
     defenders meet every week: credentials sent in clear text, a port scan, ARP spoofing, data smuggled out through DNS and encrypted
@@ -13,9 +13,10 @@ blocks = [
     captures in this chapter, or a lab you were given permission to test. When you capture at work, get the scope in writing first.'''),
 
     H2('Wireshark on your Mac', 'setup'),
+    *BLOCKS('wireshark-intro'),
+    P('Install the app with Homebrew ([the setup chapter](#setup) explains casks):'),
     *BLOCKS('wireshark-app'),
-    P('''Install the app with Homebrew ([the setup chapter](#setup) explains casks): `brew install --cask wireshark-app`. The cask also installs
-    the command-line tools (`tshark`, `dumpcap`, `capinfos`, `editcap`, `mergecap`) and **ChmodBPF**, a small launch daemon that lets
+    P('''**ChmodBPF** is a small launch daemon that lets
     members of the `access_bpf` group open the packet-capture devices `/dev/bpf*`. That is what lets you capture without running Wireshark
     as root, which matters: Wireshark's protocol dissectors parse untrusted bytes from the network, and you do not want that code running
     with full privileges. Since the end of 2026 the current series is Wireshark 5.0; the output below was produced with 4.2, and the formats are the
@@ -39,7 +40,7 @@ blocks = [
         'dumpcap -i IFACE [-f "CAPTURE FILTER"] -w FILE [-b filesize:KB -b files:N] [-a duration:SEC]',
         ['`dumpcap` is the small program that Wireshark and `tshark` themselves run to capture. It does no dissection at all, so it is fast, uses little memory and is the safest thing to leave running: it only copies bytes to a file. Analyse the file afterwards in Wireshark or with `tshark -r`.',
          'For long captures use a **ring buffer**: `-b filesize:20000 -b files:10` writes up to ten files of about 20 MB each and then overwrites the oldest, so a capture that runs for days never fills the disk. `-a duration:600` stops after ten minutes.',
-         'The `-f` option takes a **capture filter** in BPF syntax (the tcpdump language from [Packet Capture](#capture)), which decides what gets written at all. It is a different language from the display filters in this chapter.'],
+         'The `-f` option takes a **capture filter** in BPF syntax (the tcpdump language from [Packet Capture with tcpdump](#capture)), which decides what gets written at all. It is a different language from the display filters in this chapter.'],
         flags=[('-D', 'list interfaces'), ('-i IFACE', 'interface to capture on (repeat for several)'), ('-f "FILTER"', 'BPF capture filter, such as "port 53"'),
                ('-w FILE', 'write to a file; pcapng format by default'), ('-b filesize:KB -b files:N', 'ring buffer of N files'), ('-a duration:SEC', 'stop after SEC seconds'),
                ('-q', 'quiet: do not print the packet count')],
@@ -63,7 +64,7 @@ blocks = [
     same packets in both places: the lab's filter engine is checked against real `tshark` on these files.'''),
     H3('What is inside a .pcap file', 'pcap-format'),
     P('''The file you download is itself a simple format ([File Formats](#formats) shows dozens more). A classic **pcap** file is a 24-byte global header, then one record per packet: a 16-byte header with the capture time (seconds and microseconds), the number of bytes saved and the packet's original length, followed by the raw bytes exactly as they crossed the wire.
-    The global header's magic number (`D4 C3 B2 A1` read on disk) tells the reader the byte order of every field after it, and its **link type** (1 = Ethernet) says how to decode each packet's first byte. Here is the smallest useful one, 98 bytes holding one TCP packet:'''),
+    The global header's magic number (`D4 C3 B2 A1` read on disk) is written in the byte order of the machine that wrote the file, so it tells the reader the byte order of every field after it, and its **link type** (1 = Ethernet) says how to decode each packet's first byte. Here is the smallest useful one, 98 bytes holding one TCP packet:'''),
     WIDGET('fmtanat', samples=corkami.samples('pcap'), title='One packet, byte by byte', sub='A complete pcap file with a single Ethernet, IPv4 and TCP packet whose payload is the four letters PCAP (from corkami\'s collection of minimal files). Click a byte to see which header it belongs to.'),
     TABLE(['', 'pcap (libpcap, 1980s)', 'pcapng (Wireshark\'s default since 1.8)'], [
         ['Signature', '`D4 C3 B2 A1` (or `A1 B2 C3 D4` big-endian; `4D 3C B2 A1` for nanosecond times)', '`0A 0D 0D 0A`, a section header block'],
@@ -76,6 +77,7 @@ blocks = [
 
     H2('Display filters in depth', 'filters'),
     *BLOCKS('wireshark-filter-languages'),
+    H3('The display filter language', 'display-filter-language'),
     P('''A display filter is a boolean expression evaluated against every dissected packet. Packets for which it is true stay in the
     list; the others are hidden, not deleted. The building blocks are **fields** (named values such as `ip.src` or `http.request.method`)
     and **protocols** (`dns`, `tls`), combined with comparisons and logic. When you type in Wireshark's filter bar it turns green for
@@ -155,10 +157,12 @@ blocks = [
         ['Statistics, Protocol Hierarchy', 'which protocols, how many frames and bytes each', '`-q -z io,phs`'],
         ['Statistics, Conversations', 'every pair of endpoints, with packets, bytes and duration', '`-q -z conv,ip` (or `conv,tcp`)'],
         ['Statistics, Endpoints', 'every address, with traffic sent and received', '`-q -z endpoints,ip`'],
-        ['Analyze, Expert Information', 'warnings Wireshark raised: retransmissions, resets, duplicate IPs', '`-q -z expert`'],
+        ['Statistics, I/O Graphs', 'packets or bytes over time', '`-q -z io,stat,1`'],
+        ['Analyze, Expert Information', 'warnings Wireshark raised: retransmissions, resets, zero windows, duplicate IPs', '`-q -z expert`'],
         ['Analyze, Follow, TCP Stream', 'the payload of one connection as text, client in red, server in blue', '`-q -z follow,tcp,ascii,N`'],
         ['Statistics, HTTP, Packet Counter', 'HTTP requests and response codes', '`-q -z http,tree`'],
     ]),
+    P('For one TCP connection, **Statistics, TCP Stream Graphs** draws how its data moved over time. The project [Read a real transfer](#tcp/tcp-project) uses it.'),
     TERM('''
     $ tshark -r lab-browse.pcap -q -z io,phs
 
@@ -489,7 +493,7 @@ blocks = [
     CMD('mergecap', 'sec-pcap', 'wireshark', 'Merge several capture files into one, in timestamp order.',
         'mergecap -w OUT.pcapng FILE1 FILE2 … [-a]',
         ['`mergecap` combines captures, interleaving packets by timestamp, so traffic recorded on two machines or two interfaces at the same time becomes one timeline. With `-a` it simply concatenates the files instead, which is what you want for the parts of a ring buffer.',
-         'Pair it with `editcap` (from [Packet Capture](#capture)) to cut files down by time or count, and `capinfos` to check what you have.'],
+         'Pair it with [`editcap`](#wireshark/pcap-format) to cut files down by time or count, and `capinfos` to check what you have.'],
         flags=[('-w FILE', 'output file'), ('-a', 'concatenate in the given order instead of merging by time'), ('-F pcap', 'write classic pcap instead of pcapng')],
         examples=[('ex', 'Merge the lab captures into one file', 'mergecap -w all.pcap lab-*.pcap'),
                   ('pipe', 'Join a ring buffer, then summarise the result', "mergecap -a -w week.pcapng ring_*.pcapng && capinfos -c -d -u week.pcapng")],
@@ -790,6 +794,7 @@ blocks = [
         ['Tap (listener)', '`Listener.new("frame", "labp")`', 'sees every packet that passes a filter and can print totals when the capture ends, which is what the Statistics menu does'],
     ], 'Other things a script can do'),
 
+    H2('Practice', 'practice'),
     EX('wireshark-ex-write-the-filters', 'Write the filters', 'think',
        '''Write a display filter for each question, then test them in the lab or in Wireshark: (a) every packet to or from the NAS
        `192.168.1.60` except ARP; (b) only DNS questions, never answers, for names containing `apple`; (c) TCP packets that carry data
@@ -900,15 +905,17 @@ terms = [
     ('ProtoField', 'a typed, named value a dissector declares, such as labp.seq; its name is what display filters and tshark -e use'),
     ('heuristic dissector', 'a dissector that inspects the bytes of any packet on a transport and claims it if it looks right, whatever the port'),
     ('expert information', 'Wireshark\'s list of anomalies it noticed while dissecting, by severity'),
+    ('tshark', "Wireshark's command-line analyzer, able to print chosen fields for use in pipes"),
 ]
 
 CHAPTER = chapter('wireshark', 'Wireshark Packet Analysis',
                   'Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector',
-                  'cloud', 170,
+                  'cloud', 145,
                   ['Capture safely on macOS without root, with ring buffers for long captures',
                    'Write precise display filters, including multi-value fields, sets, CIDR, contains and matches',
                    'Use Follow TCP Stream, Conversations, Endpoints, Protocol Hierarchy and Expert Information, in Wireshark and tshark',
                    'Recognise clear-text credentials, port scans, ARP spoofing and DNS exfiltration in a capture, and write detectors for them',
                    'Decrypt your own TLS traffic with a key log, and explain what remains visible when you cannot',
-                   'Write a Lua dissector that turns an unknown UDP protocol into named, filterable fields, and make it safe against packets that lie'],
+                   'Write a Lua dissector that turns an unknown UDP protocol into named, filterable fields, and make it safe against packets that lie',
+                   'Turn a capture into counts and lists with tshark fields and pipes'],
                   blocks, terms, part='proj', file='43p-1-wireshark.gm', section='Tools and hardening')

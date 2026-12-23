@@ -1,18 +1,6 @@
 [
  {
   "t": "h",
-  "level": 2,
-  "text": "nmap: the network mapper",
-  "id": "nmap",
-  "line": 377
- },
- {
-  "t": "p",
-  "text": "`nmap` is the standard tool for host discovery, port scanning, service identification and basic fingerprinting. It is not part of macOS. Install it with Homebrew (`brew install nmap`), and check with `nmap --version`.",
-  "line": 379
- },
- {
-  "t": "h",
   "level": 3,
   "text": "Two questions, two phases",
   "id": "two-questions-two-phases",
@@ -39,45 +27,8 @@
  },
  {
   "t": "p",
-  "text": "Each port is reported in one of these states:",
+  "text": "The port scan gives each port one of six states. [Port states and scan types](#nmap/scans) lists them.",
   "line": 388
- },
- {
-  "t": "table",
-  "head": [
-   "State",
-   "What nmap saw",
-   "Typical meaning"
-  ],
-  "rows": [
-   [
-    "`open`",
-    "the port accepted a connection (SYN/ACK)",
-    "a service is listening"
-   ],
-   [
-    "`closed`",
-    "the port answered with a reset (RST)",
-    "reachable, but nothing listens"
-   ],
-   [
-    "`filtered`",
-    "no answer, or an ICMP error",
-    "a firewall drops the probes"
-   ],
-   [
-    "`open|filtered`",
-    "no answer; cannot tell",
-    "common for UDP"
-   ],
-   [
-    "`unfiltered`",
-    "reachable but state unknown",
-    "seen only with ACK scans"
-   ]
-  ],
-  "title": "",
-  "line": 390
  },
  {
   "t": "cmd",

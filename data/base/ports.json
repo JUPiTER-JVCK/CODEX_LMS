@@ -1,24 +1,22 @@
 {
  "id": "ports",
- "title": "Ports and Scanning",
- "sub": "See which programs listen on your Mac, test ports with nc, and map your own LAN with nmap, ethically",
+ "title": "Ports and Sockets",
+ "sub": "See which programs listen on your Mac, read TCP states, and test and use ports with nc",
  "part": "net",
  "num": "",
- "time": 75,
+ "time": 70,
  "level": "core",
  "goals": [
   "Explain sockets, ports and the five-part tuple that identifies a connection",
   "Read TCP states in netstat output and say what CLOSE_WAIT or TIME_WAIT piles mean",
   "Find which process owns a port with lsof, and free the port safely",
-  "Test, listen on and transfer data over a port with nc",
-  "Run host-discovery and port scans with nmap on networks you own, and parse the results with awk",
-  "Build lan-inventory, a script that turns your LAN into a CSV of hosts and services"
+  "Test, listen on and transfer data over a port with nc"
  ],
  "file": "16-ports.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "An IP address gets a packet to the right machine; a **port** gets it to the right program on that machine. Every service you run, every server you reach and every tool in this book that talks over a network is a story about ports. In this chapter you will list what is listening on your Mac, open and close ports yourself with `nc`, learn the TCP states that `netstat` prints, and then use `nmap` to survey your own network the way an administrator or an attacker would, which is the best way to understand what your devices expose. The chapter ends with `lan-inventory`, a script that finds every device on your LAN and records its open services.",
+   "text": "An IP address gets a packet to the right machine; a **port** gets it to the right program on that machine. Every service you run, every server you reach and every tool in this book that talks over a network is a story about ports. In this chapter you will list what is listening on your Mac, open and close ports yourself with `nc`, and learn the TCP states that `netstat` prints. Scanning a whole network comes later, in [Scanning with Nmap](#nmap).",
    "line": 14
   },
   {
@@ -225,7 +223,7 @@
   },
   {
    "t": "p",
-   "text": "**TIME_WAIT** exists so that stray delayed packets from the old connection cannot be mistaken for a new one that reuses the same 5-tuple. The side that closes first holds the entry for a short multiple of the maximum segment lifetime, which macOS exposes as `sysctl net.inet.tcp.msl` (15000 ms by default). Thousands of TIME_WAIT lines after a burst of short requests are normal. Thousands of **CLOSE_WAIT** lines are not: the kernel is waiting for your program to finish closing, and the number grows until it runs out of file descriptors.",
+   "text": "**TIME_WAIT** exists so that stray delayed packets from the old connection cannot be mistaken for a new one that reuses the same 5-tuple, and in case the last answer of the closing side was lost. The side that closes first holds the entry for a short multiple of the maximum segment lifetime, which macOS exposes as `sysctl net.inet.tcp.msl` (15000 ms by default). That is half a minute on a Mac and a minute on Linux. Thousands of TIME_WAIT lines after a burst of short requests are normal and are not an attack. They come from a program that opens a new connection for every request instead of reusing one. A busy proxy, a program that passes requests on for others, can run out of ports that way. Thousands of **CLOSE_WAIT** lines are not normal: the kernel is waiting for your program to finish closing, and the number grows until it runs out of file descriptors.",
    "line": 97
   },
   {
@@ -731,7 +729,7 @@
   },
   {
    "t": "p",
-   "text": "`nc` (netcat) is the TCP/UDP Swiss army knife: it connects a socket to your standard input and output. That makes it a port tester, a banner grabber, a one-line server, a file mover and, because everything is text, a way to speak a protocol by hand. The macOS `nc` is a BSD netcat; its flags differ from the GNU or Nmap versions, and `man nc` on your Mac is the authority.",
+   "text": "`nc` (netcat) is the TCP/UDP Swiss army knife: it connects a socket to your standard input and output. That makes it a port tester, a banner grabber, a one-line server, a file mover and, because everything is text, a way to speak a protocol by hand. The macOS `nc` is a BSD netcat; its flags differ from the GNU or Nmap versions, and `man nc` on your Mac is the authority. Only scan hosts you own or have permission to test; [Scanning with Nmap](#nmap/ethics) has the rules.",
    "line": 280
   },
   {
@@ -1226,22 +1224,6 @@
    "t": "ul",
    "items": [
     {
-     "text": "**Scanning something you do not own.** The most serious mistake. See the rules above.",
-     "children": []
-    },
-    {
-     "text": "**Reading `filtered` as \"safe\".** A filtered port is hidden, not closed; the service may still run behind the firewall.",
-     "children": []
-    },
-    {
-     "text": "**Reading `closed` as \"no service\".** The service may use another port, or listen only on loopback.",
-     "children": []
-    },
-    {
-     "text": "**Trusting `SERVICE` names.** nmap names a port from its number. Port 80 can run anything; `-sV` checks.",
-     "children": []
-    },
-    {
      "text": "**`netstat -p PID` and `ss`.** Those are Linux. On macOS use `lsof -i` and `netstat -an -p tcp`.",
      "children": []
     },
@@ -1250,7 +1232,7 @@
      "children": []
     },
     {
-     "text": "**Forgetting `-n`.** Without it nmap and `lsof` do reverse DNS lookups on each address and pause on every one.",
+     "text": "**Forgetting `-n`.** Without it `lsof` does reverse DNS lookups on each address and pauses on every one.",
      "children": []
     },
     {
@@ -1435,7 +1417,7 @@
   {
    "t": "checkpoint",
    "id": "ports-ch-ports-and-scanning-checkpoint",
-   "title": "Ports and scanning checkpoint",
+   "title": "Ports and sockets checkpoint",
    "questions": [
     {
      "q": "A connection to a port fails instantly with \"Connection refused\". What does that tell you?",
@@ -1588,7 +1570,7 @@
   },
   {
    "t": "p",
-   "text": "Compare nmap's open ports with the `lsof` list. A port that appears in one and not the other is worth explaining. Scan only your own machine, your own network or `scanme.nmap.org`.",
+   "text": "Compare the answer with the `lsof` list. A port that appears in one and not the other is worth explaining. Test only your own machine, your own network or `scanme.nmap.org`.",
    "line": 838
   },
   {
@@ -1600,7 +1582,7 @@
   },
   {
    "t": "p",
-   "text": "The simulator has a canned LAN (`192.168.1.0/24`) and the saved `scan.txt`. Its `nmap`, `nc`, `lsof` and `netstat` give fixed output, so you can rehearse the pipelines from this chapter safely, then run them on your real network.",
+   "text": "The simulator has a canned LAN (`192.168.1.0/24`). Its `nc`, `lsof` and `netstat` give fixed output, so you can rehearse the commands from this chapter safely, then run them on your own Mac.",
    "line": 953
   },
   {
@@ -1621,7 +1603,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [TCP](#tcp) opens the connection you just probed and shows how a reliable stream is made from packets that get lost. Later, [Packet Capture](#capture) shows the same traffic from the inside: you will watch the SYN, SYN+ACK and ACK of a real connection, and the DNS lookup before it, in tcpdump and Wireshark.",
+   "text": "Next: [TCP](#tcp) opens the connection you just probed and shows how a reliable stream is made from packets that get lost. Later, [Packet Capture with tcpdump](#capture) shows the same traffic from the inside: you will watch the SYN, SYN+ACK and ACK of a real connection, and the DNS lookup before it, in `tcpdump` and then in [Wireshark](#wireshark). [Scanning with Nmap](#nmap) asks which ports are open on a whole network.",
    "line": 974
   }
  ],
@@ -1672,24 +1654,9 @@
    "line": 967
   },
   {
-   "term": "port scan",
-   "def": "Probing many ports on a host to see which answer; legal only with authorization",
-   "line": 968
-  },
-  {
-   "term": "host discovery",
-   "def": "The nmap phase that decides which addresses are alive",
-   "line": 969
-  },
-  {
    "term": "filtered",
    "def": "An nmap port state meaning probes get no answer, usually because a firewall drops them",
    "line": 970
-  },
-  {
-   "term": "NSE",
-   "def": "Nmap Scripting Engine: scripts that extend nmap with checks such as http-title and ssl-cert",
-   "line": 971
   },
   {
    "term": "netcat",

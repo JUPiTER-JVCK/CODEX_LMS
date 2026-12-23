@@ -1,24 +1,24 @@
 {
  "id": "capture",
- "title": "Packet Capture",
- "sub": "Record your own traffic with tcpdump and Wireshark, read it line by line, and filter it down to the packets you care about",
+ "title": "Packet Capture with tcpdump",
+ "sub": "Record your own traffic with tcpdump, read it line by line, and filter it down to the packets you care about",
  "part": "net",
  "num": "",
- "time": 65,
+ "time": 90,
  "level": "intermediate",
  "goals": [
   "Capture and read your own traffic with tcpdump, including the handshake, DNS and ARP",
-  "Write BPF capture filters and display filters, and say which tool uses which",
+  "Write BPF capture filters for the traffic you ask about most",
   "Decode a tcpdump line field by field: timestamp, endpoints, flags, sequence numbers, window, length",
-  "Save a capture to a .pcap file and analyze it later with tcpdump, tshark and Wireshark",
-  "Turn live or saved packets into counts and lists with grep, awk and tshark fields",
+  "Save a capture to a .pcap file and analyze it later with tcpdump, without root",
+  "Turn live or saved packets into counts and lists with grep and awk",
   "Annotate a packet trace and explain what each packet is doing"
  ],
  "file": "17-capture.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Every tool so far reported what a program saw: `curl` told you the status code, `ping` told you the round trip, `nmap` told you the port state. A packet capture shows what actually crossed the wire, byte for byte, including the parts no tool summarizes: the SYN that never got an answer, the DNS query that fired twice, the retransmission that explains why a page took four seconds. When a network problem resists every higher-level tool, a capture settles the argument. In this chapter you will capture the traffic of your own Mac, read it, save it, and filter it down to exactly the packets that matter.",
+   "text": "Every tool so far reported what a program saw: `curl` told you the status code, `ping` told you the round trip, `nc` told you whether a port answered. A packet capture shows what actually crossed the wire, byte for byte, including the parts no tool summarizes: the SYN that never got an answer, the DNS query that fired twice, the retransmission that explains why a page took four seconds. When a network problem resists every higher-level tool, a capture settles the argument. In this chapter you will capture the traffic of your own Mac, read it, save it, and filter it down to exactly the packets that matter.",
    "line": 14
   },
   {
@@ -98,7 +98,7 @@
   },
   {
    "t": "p",
-   "text": "Capturing needs access to the kernel's **BPF** (Berkeley Packet Filter) devices, `/dev/bpf0` and friends, which only root can open by default. So `tcpdump` needs `sudo`. Wireshark's installer adds a helper (ChmodBPF) that lets members of an admin-style group capture without `sudo`; see the Wireshark section below.",
+   "text": "Capturing needs access to the kernel's **BPF** (Berkeley Packet Filter) devices, `/dev/bpf0` and friends, which only root can open by default. So `tcpdump` needs `sudo`. Wireshark's installer adds a helper (ChmodBPF) that lets members of an admin-style group capture without `sudo`; the next chapter, [Wireshark](#wireshark/setup), installs it.",
    "line": 38
   },
   {
@@ -743,7 +743,7 @@
     },
     {
      "t": "p",
-     "text": "Capture filters differ from Wireshark **display filters**: they use a different, older syntax, and they decide what is recorded, while display filters decide what is shown from what was already recorded. Mixing the two syntaxes is the most common beginner error (see the table later in the chapter).",
+     "text": "Capture filters differ from Wireshark **display filters**: they use a different, older syntax, and they decide what is recorded, while display filters decide what is shown from what was already recorded. Mixing the two syntaxes is the most common beginner error (the next chapter has a [table of both](#wireshark/two-filter-languages)).",
      "line": 3
     }
    ],
@@ -999,7 +999,7 @@
   },
   {
    "t": "p",
-   "text": "The file is in pcap format. Wireshark opens it by double-click, `tcpdump -r` and `tshark -r` read it, and `capinfos trace.pcap` (installed with Wireshark) summarises it: packet count, duration, data rate. `editcap -c 1000 trace.pcap part.pcap` splits a big file into pieces of 1000 packets, and `mergecap` joins files.",
+   "text": "The file is in pcap format. Wireshark opens it by double-click, `tcpdump -r` and `tshark -r` read it, and `capinfos trace.pcap` (installed with [Wireshark](#wireshark/pcap-format)) summarises it: packet count, duration, data rate. `editcap -c 1000 trace.pcap part.pcap` splits a big file into pieces of 1000 packets, and `mergecap` joins files.",
    "line": 400
   },
   {
@@ -1634,7 +1634,7 @@
     },
     {
      "t": "p",
-     "text": "Double-click the pcap. Right-click the first TCP packet and choose Follow, TCP Stream to read the HTTP exchange. Then try the display filter `tcp.analysis.retransmission` (it is empty on a healthy connection) and Statistics, Conversations.",
+     "text": "This step uses [Wireshark](#wireshark), the next chapter. Double-click the pcap. Right-click the first TCP packet and choose Follow, TCP Stream to read the HTTP exchange. Then try the display filter `tcp.analysis.retransmission` (it is empty on a healthy connection) and Statistics, Conversations.",
      "line": 871
     },
     {
@@ -1644,7 +1644,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Add an option for a port other than 80 (and use `tshark -z follow,tcp,ascii,0` to print the stream). Print the time from the `[P.]` request to the first `[P.]` response, which is the server wait. Compare the numbers with `curl -w '%{time_connect} %{time_starttransfer}'` and explain any difference.",
+       "text": "Add an option for a port other than 80 (and use `tshark -z follow,tcp,ascii,0` from [the next chapter](#wireshark/setup) to print the stream). Print the time from the `[P.]` request to the first `[P.]` response, which is the server wait. Compare the numbers with `curl -w '%{time_connect} %{time_starttransfer}'` and explain any difference.",
        "line": 1
       }
      ],
@@ -1683,7 +1683,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [Wireshark Packet Analysis](#wireshark) reads the captures you can now make, field by field, and [Scanning with Nmap](#nmap) asks the questions that show up in them. Then [Remote Access with SSH](#ssh) takes you from watching packets to controlling machines across them, with keys, config files and tunnels.",
+   "text": "Next: [Wireshark Packet Analysis](#wireshark) opens the captures you can now make in a window, where a second filter language searches them, and [Scanning with Nmap](#nmap) asks the questions that show up in them. Then [Remote Access with SSH](#ssh) takes you from watching packets to controlling machines across them, with keys, config files and tunnels.",
    "line": 900
   }
  ],
@@ -1702,11 +1702,6 @@
    "term": "capture filter",
    "def": "A BPF expression that decides which packets are recorded",
    "line": 887
-  },
-  {
-   "term": "display filter",
-   "def": "A Wireshark expression that decides which already-captured packets are shown",
-   "line": 888
   },
   {
    "term": "promiscuous mode",
@@ -1742,16 +1737,6 @@
    "term": "SNI",
    "def": "The server name sent in clear text in a TLS ClientHello",
    "line": 895
-  },
-  {
-   "term": "ChmodBPF",
-   "def": "The Wireshark helper that lets an admin account read the BPF devices without sudo",
-   "line": 896
-  },
-  {
-   "term": "tshark",
-   "def": "Wireshark's command-line analyzer, able to print chosen fields for use in pipes",
-   "line": 897
   },
   {
    "term": "pktap",

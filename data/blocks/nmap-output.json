@@ -1,24 +1,5 @@
 [
  {
-  "t": "h",
-  "level": 3,
-  "text": "Output formats",
-  "id": "output-formats",
-  "line": 520
- },
- {
-  "t": "p",
-  "text": "Humans read the normal output. Programs should read **XML** (`-oX`), which is stable and complete. The **greppable** format (`-oG`) is deprecated but convenient for one-liners, and one host fits on one line:",
-  "line": 522
- },
- {
-  "t": "code",
-  "lang": "text",
-  "attrs": {},
-  "code": "Host: 192.168.1.50 (pi.lan)\tStatus: Up\nHost: 192.168.1.50 (pi.lan)\tPorts: 22/open/tcp//ssh///, 80/open/tcp//http///, 8080/open/tcp//http-proxy///\tIgnored State: closed (997)",
-  "line": 524
- },
- {
   "t": "anatomy",
   "title": "Turn greppable nmap output into CSV",
   "tokens": [
@@ -63,7 +44,7 @@
  },
  {
   "t": "p",
-  "text": "The fields are separated by tabs. In the `Ports:` field each port is `port/state/protocol/owner/service/rpc/version`, so splitting on `/` gives the port number at position 1, the state at 2 and the service at 5. The awk in the card above relies on exactly this.",
+  "text": "The fields are separated by tabs. In the `Ports:` field each port is `port/state/protocol/owner/service/rpc/version`, so splitting on `/` gives the port number at position 1, the state at 2 and the service at 5. The awk in [the `nmap` card](#nmap/cmd-nmap) relies on exactly this.",
   "line": 541
  }
 ]
