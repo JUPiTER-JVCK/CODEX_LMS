@@ -1,0 +1,142 @@
+[
+ {
+  "t": "project",
+  "id": "thinking-pr-hello-repo-a-first-repository",
+  "title": "hello-repo, a first repository",
+  "level": "basics",
+  "time": 25,
+  "skills": [
+   "git init",
+   "commit",
+   "branch",
+   "merge",
+   "remote",
+   "gitignore"
+  ],
+  "blocks": [
+   {
+    "t": "p",
+    "text": "You will version a tiny script from scratch and practice the entire everyday git loop against a \"remote\" that is only a folder on your disk, so nothing needs a network or an account. The same commands work unchanged against GitHub later.",
+    "line": 1123
+   },
+   {
+    "t": "h",
+    "level": 3,
+    "text": "Step 1: Create the repo and the first commit",
+    "id": "step-1-create-the-repo-and-the-first-commit",
+    "line": 1125
+   },
+   {
+    "t": "code",
+    "lang": "sh",
+    "attrs": {},
+    "code": "mkdir -p ~/lab/hello-repo && cd ~/lab/hello-repo\ngit init -b main",
+    "line": 1127
+   },
+   {
+    "t": "p",
+    "text": "Create the script (in PyCharm, or with `nano check.zsh`):",
+    "line": 1132
+   },
+   {
+    "t": "code",
+    "lang": "file",
+    "attrs": {
+     "name": "check.zsh"
+    },
+    "code": "#!/bin/zsh\n# check.zsh: report whether a host answers ping\nhost=${1:-example.com}\nif ping -c 1 -t 2 \"$host\" > /dev/null 2>&1; then\n  echo \"$host is up\"\nelse\n  echo \"$host is down\"\nfi",
+    "line": 1134
+   },
+   {
+    "t": "code",
+    "lang": "sh",
+    "attrs": {},
+    "code": "chmod +x check.zsh\ngit status\ngit add check.zsh\ngit commit -m \"Add check.zsh\"\ngit log --oneline",
+    "line": 1145
+   },
+   {
+    "t": "h",
+    "level": 3,
+    "text": "Step 2: Ignore what does not belong",
+    "id": "step-2-ignore-what-does-not-belong",
+    "line": 1153
+   },
+   {
+    "t": "code",
+    "lang": "sh",
+    "attrs": {},
+    "code": "printf '*.log\\n.DS_Store\\n' > .gitignore\ntouch debug.log\ngit status -s",
+    "line": 1155
+   },
+   {
+    "t": "p",
+    "text": "You should see only `?? .gitignore`: `debug.log` is ignored. Commit the ignore file: `git add .gitignore && git commit -m \"Ignore logs\"`.",
+    "line": 1161
+   },
+   {
+    "t": "h",
+    "level": 3,
+    "text": "Step 3: Change on a branch, then merge",
+    "id": "step-3-change-on-a-branch-then-merge",
+    "line": 1163
+   },
+   {
+    "t": "code",
+    "lang": "sh",
+    "attrs": {},
+    "code": "git switch -c feature/retries\nsed -i '' 's/-c 1/-c 3/' check.zsh\ngit diff\ngit commit -am \"Send three probes\"\ngit switch main\ngit merge feature/retries\ngit log --oneline --graph --decorate --all",
+    "line": 1165
+   },
+   {
+    "t": "p",
+    "text": "Because `main` did not move while the branch existed, git fast-forwards. The graph is a single line. Repeat with a change on both branches and use `git merge --no-ff` to see a real merge commit.",
+    "line": 1175
+   },
+   {
+    "t": "h",
+    "level": 3,
+    "text": "Step 4: Add a remote, push, clone and pull",
+    "id": "step-4-add-a-remote-push-clone-and-pull",
+    "line": 1177
+   },
+   {
+    "t": "code",
+    "lang": "sh",
+    "attrs": {},
+    "code": "git init --bare ~/lab/remote.git\ngit remote add origin ~/lab/remote.git\ngit push -u origin main\ngit clone ~/lab/remote.git ~/lab/copy\ncd ~/lab/copy && echo \"# notes\" > NOTES.md\ngit add NOTES.md && git commit -m \"Add notes\" && git push\ncd ~/lab/hello-repo && git pull\ngit log --oneline",
+    "line": 1179
+   },
+   {
+    "t": "p",
+    "text": "You now have two working copies and a shared repository, and have moved a commit between them in both directions.",
+    "line": 1190
+   },
+   {
+    "t": "h",
+    "level": 3,
+    "text": "Step 5: Break it and recover",
+    "id": "step-5-break-it-and-recover",
+    "line": 1192
+   },
+   {
+    "t": "p",
+    "text": "Edit `check.zsh` badly, run `git diff`, then recover with `git restore check.zsh`. Make a commit you regret and undo it by keeping the work but un-committing: `git reset --soft HEAD~1`, which moves the branch back one commit and leaves the changes staged.",
+    "line": 1194
+   },
+   {
+    "t": "callout",
+    "kind": "tip",
+    "title": "Stretch goals",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Add `git config --global alias.lg \"log --oneline --graph --decorate --all\"` and use `git lg`. Put `check.zsh` into `~/bin` by symlink so it is on your `PATH`, as you learned in [Files, Folders & Permissions](#files).",
+      "line": 1
+     }
+    ],
+    "line": 1196
+   }
+  ],
+  "line": 1117
+ }
+]

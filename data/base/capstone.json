@@ -23,7 +23,7 @@
   },
   {
    "t": "p",
-   "text": "This is a long build. Plan two hours, commit to git after every step ([Thinking](#thinking) covers the commands), and run the checkpoint at the end of each step before continuing. When a test fails, read the failure before you change anything.",
+   "text": "This is a long build. Plan two hours, commit to git after every step ([Git and GitHub](#github) covers the commands), and run the checkpoint at the end of each step before continuing. When a test fails, read the failure before you change anything.",
    "line": 16
   },
   {

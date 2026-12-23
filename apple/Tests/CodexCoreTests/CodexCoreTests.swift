@@ -49,6 +49,20 @@ final class CodexCoreTests: XCTestCase {
         }
     }
 
+    func testOldRoutesLeadToTheNewPlace() throws {
+        var toc = try loadTOC()
+        XCTAssertNotNil(toc.redirects)
+        toc.redirects = ["old": "ssh", "old/part": "dns/practice", "dns/moved": "ssh/practice"]
+        XCTAssertEqual(toc.resolve("old"), "ssh")
+        XCTAssertEqual(toc.resolve("old/practice"), "ssh/practice")
+        XCTAssertEqual(toc.resolve("old/part"), "dns/practice")
+        XCTAssertEqual(toc.resolve("dns/moved"), "ssh/practice")
+        XCTAssertEqual(toc.resolve("dns/practice"), "dns/practice")
+        XCTAssertEqual(toc.resolve("atlas"), "atlas")
+        toc.redirects = nil
+        XCTAssertEqual(toc.resolve("old/part"), "old/part")
+    }
+
     func testRowsOfAPartListOwnChaptersThenTheListedOnes() throws {
         let toc = try loadTOC()
         let net = try XCTUnwrap(toc.parts.first { $0.id == "net" })

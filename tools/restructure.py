@@ -816,7 +816,7 @@ def unit_check(branch, base=None, root=ROOT, names=None, old=None):
         r = subprocess.run(['git', '-C', root, 'show', f'{ref}:{path}'], capture_output=True, text=True)
         return r.stdout if r.returncode == 0 else ''
 
-    own = {f'{DOCS}/notes/{name}.json', f'{DOCS}/changes/{name}.md', f'{DOCS}/audit/{name}.md'}
+    own = {f'{DOCS}/notes/{name}.json', f'{DOCS}/notes/{name}.csv', f'{DOCS}/changes/{name}.md', f'{DOCS}/audit/{name}.md'}
     ids = lambda ref, path: set(re.findall(r"\bchapter\(\s*['\"]([\w-]+)['\"]", show(ref, path)))
     changed = git('diff', '--name-only', '--no-renames', start, branch, root=root).splitlines()
     if not changed:

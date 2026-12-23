@@ -4,7 +4,7 @@
  "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
  "part": "zsh",
  "num": "",
- "time": 60,
+ "time": 70,
  "level": "core",
  "goals": [
   "Take a command line apart into command, options and arguments, and say which part the shell handles",
@@ -12,7 +12,8 @@
   "Predict the result of quoting, globbing, brace, tilde and parameter expansion before pressing Return",
   "Use glob qualifiers and extended globs to select files by type, age and size",
   "Edit and recall command lines with emacs keys, history expansion and search",
-  "Build a ~/.zshrc with options, history, prompt, completion, aliases and a function"
+  "Build a ~/.zshrc with options, history, prompt, completion, aliases and a function",
+  "Edit a file with nano and get out of vim alive"
  ],
  "file": "06-zsh-basics.gm",
  "blocks": [
@@ -2074,6 +2075,179 @@
   {
    "t": "h",
    "level": 2,
+   "text": "Editors: nano and vim survival",
+   "id": "editors",
+   "line": 852
+  },
+  {
+   "t": "p",
+   "text": "You need a terminal text editor for config files such as `~/.zshrc`, and later for `git commit` messages and quick fixes on other machines over SSH. **nano** is the gentle one. **vim** is on every machine you will ever SSH into, so learn the escape route even if you never love it. (You will write most code in PyCharm; see [PyCharm in practice](#py-start/pycharm).)",
+   "line": 854
+  },
+  {
+   "t": "cmd",
+   "name": "nano",
+   "cat": "edit",
+   "os": "mac",
+   "sum": "A simple terminal text editor whose commands are listed at the bottom of the screen.",
+   "syntax": "nano [+line] file",
+   "how": [
+    {
+     "t": "p",
+     "text": "`nano file` opens the file (creating it when you save) and you type directly: there are no modes. The bottom two lines list the commands, where `^` means the Control key: `^O` is Control+O. After `^O` it asks for the file name; press Return to confirm. Since macOS 12.3 the `nano` command on a Mac is actually `pico`, the smaller editor nano was cloned from, so stick to the basics below, which are the same in both. `brew install nano` gives you a current one.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "editor"
+   ],
+   "see": [
+    "vim"
+   ],
+   "flags": [
+    {
+     "f": "^O",
+     "d": "Write Out: save the file."
+    },
+    {
+     "f": "^X",
+     "d": "Exit (asks to save if there are unsaved changes)."
+    },
+    {
+     "f": "^K",
+     "d": "Cut the current line into the buffer."
+    },
+    {
+     "f": "^U",
+     "d": "Paste (uncut) the buffer."
+    },
+    {
+     "f": "^W",
+     "d": "Where is: search for text."
+    },
+    {
+     "f": "^G",
+     "d": "Show the built-in help."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Create and edit a script",
+     "code": "nano check.zsh",
+     "out": "",
+     "anat": null,
+     "line": 870
+    },
+    {
+     "kind": "ex",
+     "desc": "Open at line 12",
+     "code": "nano +12 check.zsh",
+     "out": "",
+     "anat": null,
+     "line": 872
+    },
+    {
+     "kind": "pipe",
+     "desc": "Edit every file that mentions a hostname (nano opens them one after another)",
+     "code": "grep -l 'example.com' *.zsh | xargs nano",
+     "out": "",
+     "anat": null,
+     "line": 874
+    }
+   ],
+   "gotchas": [
+    "Terminal.app sometimes sends Option-key combinations that nano does not understand. Stick to the Control shortcuts."
+   ],
+   "notes": [],
+   "line": 856
+  },
+  {
+   "t": "cmd",
+   "name": "vim",
+   "cat": "edit",
+   "os": "mac",
+   "sum": "A modal text editor: keys do different things depending on the mode.",
+   "syntax": "vim [+line] file",
+   "how": [
+    {
+     "t": "p",
+     "text": "Vim has **modes**. You start in **normal mode**, where keys are commands (`dd` deletes a line), not text. Press `i` to enter **insert mode**, where typing inserts text; press `Esc` to return to normal mode. Press `:` in normal mode to type a command such as `:wq` at the bottom. Nearly every vim panic is \"I typed and nothing happened\" (you are in normal mode) or \"I cannot get out\". The cure for both is `Esc`, then a colon command.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "editor",
+    "modes"
+   ],
+   "see": [
+    "nano"
+   ],
+   "flags": [
+    {
+     "f": "i",
+     "d": "Enter insert mode before the cursor."
+    },
+    {
+     "f": "Esc",
+     "d": "Leave insert mode, back to normal mode."
+    },
+    {
+     "f": ":w",
+     "d": "Write (save) the file."
+    },
+    {
+     "f": ":q",
+     "d": "Quit (fails if there are unsaved changes)."
+    },
+    {
+     "f": ":wq",
+     "d": "Save and quit (also `ZZ` in normal mode)."
+    },
+    {
+     "f": ":q!",
+     "d": "Quit and discard changes."
+    },
+    {
+     "f": "dd",
+     "d": "Delete the current line (and keep it in the register for `p`)."
+    },
+    {
+     "f": "u",
+     "d": "Undo."
+    },
+    {
+     "f": "/text",
+     "d": "Search forward; `n` jumps to the next match."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Open a file, add a line, save and quit",
+     "code": "vim notes.txt\n(press i, type text, press Esc, type :wq and Return)",
+     "out": "",
+     "anat": null,
+     "line": 897
+    },
+    {
+     "kind": "pipe",
+     "desc": "Open the first file that matches a search",
+     "code": "grep -l 'TODO' *.txt | head -1 | xargs vim",
+     "out": "",
+     "anat": null,
+     "line": 900
+    }
+   ],
+   "gotchas": [
+    "A trapped terminal that does not respond to `:q` may be in insert mode: press `Esc` first. `⌃Z` suspends vim to the background; `fg` brings it back."
+   ],
+   "notes": [],
+   "line": 880
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "Options: setopt, unsetopt and set",
    "id": "options",
    "line": 698
@@ -3365,6 +3539,11 @@
    "term": "environment variable",
    "def": "An exported NAME=value pair that child processes inherit",
    "line": 1174
+  },
+  {
+   "term": "modal editor",
+   "def": "An editor, like vim, in which the same key does different things depending on the current mode",
+   "line": 1213
   }
  ]
 }

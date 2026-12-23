@@ -16,6 +16,8 @@ export interface Book {
   vars: Record<string, VarDef>;
   groups: { id: string; label: string }[];
   missions: any[];
+  /** Old places and where their content stands now (data/redirects.json), both written "chapter" or "chapter/section". */
+  redirects: Record<string, string>;
 }
 
 const DEFAULT_PARTS: [string, string][] = [
@@ -80,7 +82,18 @@ export function parseBook(source: string): Book {
   return {
     chapters, byId: new Map(chapters.map((c) => [c.id, c])),
     parts: parts.map(([id, title]) => ({ id, title })), vars, groups: raw.vars?.groups || [], missions: raw.missions || [],
+    redirects: raw.redirects || {},
   };
+}
+
+/** Where a route ("chapter" or "chapter#anchor") leads today: the whole address is looked up first, then its chapter, keeping the anchor. */
+export function redirected(book: Book, route: string): string {
+  const [id, anchor] = route.split("#");
+  const to = (key: string) => (Object.hasOwn(book.redirects, key) ? book.redirects[key].replace("/", "#") : undefined);
+  const whole = to(anchor ? id + "/" + anchor : id);
+  if (whole !== undefined) return whole;
+  const chapter = to(id)?.split("#")[0];
+  return chapter && anchor ? chapter + "#" + anchor : route;
 }
 
 // ---------- search ----------

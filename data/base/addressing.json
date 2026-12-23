@@ -4,7 +4,7 @@
  "sub": "Read any IP, mask, MAC or routing-table line and do the subnet maths in your head and in Python",
  "part": "found",
  "num": "",
- "time": 60,
+ "time": 155,
  "level": "core",
  "goals": [
   "Convert between dotted decimal, binary, hex and prefix-length forms of an address and a mask",
@@ -1673,6 +1673,38 @@
    "stdin": "",
    "page": "",
    "line": 780
+  },
+  {
+   "t": "exercise",
+   "id": "thinking-ex-fix-the-host-counter",
+   "title": "Fix the host counter",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "`usable_hosts(prefix)` should return the number of usable host addresses in an IPv4 network with the given prefix length (a /24 gives 254). It has bugs. Reproduce each failing case, isolate it, and fix the function. Remember that a /31 has 2 usable addresses and a /32 has 1.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Run `usable_hosts(24)` and compare with 254. How many bits are in the host part?",
+    "Host bits are `32 - prefix`. Then handle 31 and 32 before the general formula."
+   ],
+   "solution": "def usable_hosts(prefix):\n    if prefix >= 32:\n        return 1\n    if prefix == 31:\n        return 2\n    return 2 ** (32 - prefix) - 2",
+   "why": [
+    {
+     "t": "p",
+     "text": "The first bug is the exponent: the number of addresses is 2 to the power of the **host** bits, not the prefix bits. The second is the edge cases, where subtracting 2 is wrong. Bugs sit at edges, so test the smallest and largest inputs.",
+     "line": 1
+    }
+   ],
+   "starter": "def usable_hosts(prefix):\n    return 2 ** prefix - 2",
+   "check": "assert usable_hosts(24) == 254, \"usable_hosts(24) should be 254\"\nassert usable_hosts(26) == 62, \"usable_hosts(26) should be 62\"\nassert usable_hosts(30) == 2, \"usable_hosts(30) should be 2\"\nassert usable_hosts(31) == 2, \"a /31 has 2 usable addresses (point-to-point links)\"\nassert usable_hosts(32) == 1, \"a /32 is a single host\"\nassert usable_hosts(8) == 16777214, \"usable_hosts(8) should be 16777214\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 944
   },
   {
    "t": "exercise",

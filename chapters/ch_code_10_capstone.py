@@ -184,7 +184,7 @@ blocks = [
     H2('Where to go next', 'next'),
     P('''You can now read and write small programs in two languages, and you know the ideas well enough to learn a third in a weekend. Where next depends on what you are after.'''),
     TABLE(['If you want to', 'Go to', 'Why'], [
-        ['carry on through the book in order', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts, debugging and git: the work around the code'],
+        ['carry on through the book in order', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts, algorithms and data structures: the work around the code'],
         ['go deeper in Python', '[Getting Started with Python](#py-start)', 'a full tour of the language, with the exercises that tell you whether you really have it'],
         ['build things for the browser', '[How the Web Works](#web-intro)', 'HTML and CSS give the JavaScript something to control'],
         ['understand what is behind a website', '[Server Basics](#servers) and [APIs](#apis)', 'servers are programs; APIs are functions called over a network'],
@@ -230,7 +230,7 @@ blocks = [
           Q('Which statement about Python and JavaScript, from Bit’s chapters, is true?',
             [('The ideas (boxes, decisions, loops, functions, collections, objects) are the same; the spelling differs', True), ('They have nothing in common', False), ('Only Python has loops', False), ('Only JavaScript can have functions', False)],
             'You wrote every example twice with the same structure. Learning a second language is mostly learning new spelling for ideas you already have.')),
-    P('In this chapter the plan was given to you. In your own programs you have to find it first, and later you want to know what you changed and why. Next: [Thinking Like a Programmer](#thinking) is about both: breaking a task apart, and keeping its history with git.'),
+    P('In this chapter the plan was given to you. In your own programs you have to find it first, and later you want to know what you changed and why. Next: [Thinking Like a Programmer](#thinking) shows how to break a task apart, and [Git and GitHub](#github) after it keeps the history.'),
 ]
 
 terms = [

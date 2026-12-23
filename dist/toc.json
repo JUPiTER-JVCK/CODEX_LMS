@@ -416,7 +416,7 @@
    "title": "zsh Fundamentals",
    "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
    "part": "zsh",
-   "time": 60,
+   "time": 70,
    "level": "core",
    "sections": [
     {
@@ -467,6 +467,11 @@
     {
      "id": "editing",
      "text": "Line editing and history",
+     "level": 2
+    },
+    {
+     "id": "editors",
+     "text": "Editors: nano and vim survival",
      "level": 2
     },
     {
@@ -606,6 +611,18 @@
      "name": "fc",
      "sum": "List, edit and re-run history entries.",
      "cat": "shell"
+    },
+    {
+     "id": "cmd-nano",
+     "name": "nano",
+     "sum": "A simple terminal text editor whose commands are listed at the bottom of the screen.",
+     "cat": "edit"
+    },
+    {
+     "id": "cmd-vim",
+     "name": "vim",
+     "sum": "A modal text editor: keys do different things depending on the mode.",
+     "cat": "edit"
     },
     {
      "id": "cmd-setopt",
@@ -2421,7 +2438,7 @@
    "sub": "The three kinds of problem, reading error messages, the off-by-one error, a method for finding bugs, and tests that catch them for you",
    "part": "code",
    "section": "First programs",
-   "time": 50,
+   "time": 80,
    "level": "basics",
    "sections": [
     {
@@ -2612,10 +2629,10 @@
    "id": "thinking",
    "num": 19,
    "title": "Thinking Like a Programmer",
-   "sub": "Decompose problems, pick the right algorithm and data structure, debug on purpose and keep history with git",
+   "sub": "Decompose problems, trace a program by hand, and pick the right algorithm and data structure",
    "part": "code",
    "section": "Working like a programmer",
-   "time": 50,
+   "time": 70,
    "level": "core",
    "sections": [
     {
@@ -2644,166 +2661,55 @@
      "level": 2
     },
     {
-     "id": "debugging",
-     "text": "Debugging as a method",
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
+    {
+     "id": "next",
+     "text": "Where this goes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "thinking-ex-trace-the-loop",
+    "thinking-ex-binary-search",
+    "thinking-ex-plan-before-you-code",
+    "thinking-ex-fix-the-broken-pipeline",
+    "thinking-ch-thinking-checkpoint"
+   ]
+  },
+  {
+   "id": "github",
+   "num": 20,
+   "title": "Git and GitHub",
+   "sub": "Keep the history of your work with git, then take a commit through review and repeatable checks on GitHub",
+   "part": "code",
+   "section": "Working like a programmer",
+   "time": 110,
+   "level": "core",
+   "sections": [
     {
      "id": "git",
      "text": "Version control with git",
      "level": 2
     },
     {
-     "id": "editors",
-     "text": "Editors: nano and vim survival",
+     "id": "commits",
+     "text": "Commits: save a snapshot",
      "level": 2
     },
     {
-     "id": "mistakes",
-     "text": "Common mistakes",
+     "id": "branches",
+     "text": "Branches: work in parallel, then merge",
      "level": 2
     },
     {
-     "id": "practice",
-     "text": "Practice",
+     "id": "remotes",
+     "text": "Remotes: share your commits",
      "level": 2
-    }
-   ],
-   "cards": [
-    {
-     "id": "cmd-git-init",
-     "name": "git init",
-     "sum": "Turn the current folder into a git repository.",
-     "cat": "git"
     },
-    {
-     "id": "cmd-git-status",
-     "name": "git status",
-     "sum": "Show which files are modified, staged, untracked or in conflict.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-add",
-     "name": "git add",
-     "sum": "Stage changes so that the next commit includes them.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-commit",
-     "name": "git commit",
-     "sum": "Record the staged changes as a new commit with a message.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-log",
-     "name": "git log",
-     "sum": "Show the commit history.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-diff",
-     "name": "git diff",
-     "sum": "Show exactly which lines changed between two states.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-branch",
-     "name": "git branch",
-     "sum": "List, create or delete branches.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-switch",
-     "name": "git switch",
-     "sum": "Move to another branch, or create and move to a new one.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-merge",
-     "name": "git merge",
-     "sum": "Bring the commits of another branch into the current one.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-clone",
-     "name": "git clone",
-     "sum": "Copy an entire repository, history included, from a remote or a local path.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-remote",
-     "name": "git remote",
-     "sum": "Manage the named remote repositories your repository talks to.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-push",
-     "name": "git push",
-     "sum": "Upload your commits to a remote branch.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-pull",
-     "name": "git pull",
-     "sum": "Fetch new commits from the remote and merge them into the current branch.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-stash",
-     "name": "git stash",
-     "sum": "Put uncommitted changes on a shelf so you can switch tasks, then bring them back.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-git-restore",
-     "name": "git restore",
-     "sum": "Discard working-tree changes or unstage files.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-gitignore-file",
-     "name": ".gitignore",
-     "sum": "A file listing patterns of files git should not track.",
-     "cat": "git"
-    },
-    {
-     "id": "cmd-nano",
-     "name": "nano",
-     "sum": "A simple terminal text editor whose commands are listed at the bottom of the screen.",
-     "cat": "edit"
-    },
-    {
-     "id": "cmd-vim",
-     "name": "vim",
-     "sum": "A modal text editor: keys do different things depending on the mode.",
-     "cat": "edit"
-    }
-   ],
-   "items": [
-    "thinking-ex-trace-the-loop",
-    "thinking-ex-fix-the-host-counter",
-    "thinking-ex-binary-search",
-    "thinking-ex-plan-before-you-code",
-    "thinking-ex-fix-the-broken-pipeline",
-    "thinking-ex-a-git-workflow-with-a-deliberate-conflict",
-    "thinking-ch-thinking-checkpoint",
-    "thinking-pr-hello-repo-a-first-repository#0",
-    "thinking-pr-hello-repo-a-first-repository#1",
-    "thinking-pr-hello-repo-a-first-repository#2",
-    "thinking-pr-hello-repo-a-first-repository#3",
-    "thinking-pr-hello-repo-a-first-repository#4"
-   ]
-  },
-  {
-   "id": "github",
-   "num": 20,
-   "title": "GitHub: Pull Requests, Collaboration & Actions",
-   "sub": "Take a local commit through review and repeatable checks.",
-   "part": "code",
-   "section": "Working like a programmer",
-   "time": 85,
-   "level": "core",
-   "sections": [
     {
      "id": "places-and-pointers",
      "text": "Where does a change live?",
@@ -2850,6 +2756,11 @@
      "level": 2
     },
     {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
@@ -2867,6 +2778,102 @@
    ],
    "cards": [
     {
+     "id": "cmd-git-init",
+     "name": "git init",
+     "sum": "Turn the current folder into a git repository.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-status",
+     "name": "git status",
+     "sum": "Show which files are modified, staged, untracked or in conflict.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-add",
+     "name": "git add",
+     "sum": "Stage changes so that the next commit includes them.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-diff",
+     "name": "git diff",
+     "sum": "Show exactly which lines changed between two states.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-commit",
+     "name": "git commit",
+     "sum": "Record the staged changes as a new commit with a message.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-log",
+     "name": "git log",
+     "sum": "Show the commit history.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-restore",
+     "name": "git restore",
+     "sum": "Discard working-tree changes or unstage files.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-gitignore-file",
+     "name": ".gitignore",
+     "sum": "A file listing patterns of files git should not track.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-branch",
+     "name": "git branch",
+     "sum": "List, create or delete branches.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-switch",
+     "name": "git switch",
+     "sum": "Move to another branch, or create and move to a new one.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-stash",
+     "name": "git stash",
+     "sum": "Put uncommitted changes on a shelf so you can switch tasks, then bring them back.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-merge",
+     "name": "git merge",
+     "sum": "Bring the commits of another branch into the current one.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-clone",
+     "name": "git clone",
+     "sum": "Copy an entire repository, history included, from a remote or a local path.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-remote",
+     "name": "git remote",
+     "sum": "Manage the named remote repositories your repository talks to.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-push",
+     "name": "git push",
+     "sum": "Upload your commits to a remote branch.",
+     "cat": "git"
+    },
+    {
+     "id": "cmd-git-pull",
+     "name": "git pull",
+     "sum": "Fetch new commits from the remote and merge them into the current branch.",
+     "cat": "git"
+    },
+    {
      "id": "cmd-gh",
      "name": "gh",
      "sum": "Work with GitHub repositories, pull requests, issues, runs and releases.",
@@ -2874,10 +2881,16 @@
     }
    ],
    "items": [
+    "thinking-ex-a-git-workflow-with-a-deliberate-conflict",
     "github-ex-diff",
     "github-ex-workflow",
     "github-ex-rules",
     "github-check",
+    "thinking-pr-hello-repo-a-first-repository#0",
+    "thinking-pr-hello-repo-a-first-repository#1",
+    "thinking-pr-hello-repo-a-first-repository#2",
+    "thinking-pr-hello-repo-a-first-repository#3",
+    "thinking-pr-hello-repo-a-first-repository#4",
     "github-project#0",
     "github-project#1",
     "github-project#2"
@@ -4426,7 +4439,7 @@
    "sub": "Handle failures on purpose, read any traceback, step through code with pdb and PyCharm, and prove your functions work with tests",
    "part": "code",
    "section": "Python",
-   "time": 55,
+   "time": 175,
    "level": "core",
    "sections": [
     {
@@ -5637,7 +5650,7 @@
    "sub": "Read any IP, mask, MAC or routing-table line and do the subnet maths in your head and in Python",
    "part": "net",
    "section": "How networks work",
-   "time": 60,
+   "time": 155,
    "level": "core",
    "sections": [
     {
@@ -5770,6 +5783,7 @@
    ],
    "items": [
     "addressing-ex-ten-subnetting-problems",
+    "thinking-ex-fix-the-host-counter",
     "addressing-ex-summarize-four-24s",
     "addressing-ex-a-vlsm-plan-for-five-departments",
     "addressing-ex-break-it-on-purpose-then-fix-it",
@@ -7417,7 +7431,7 @@
    "sub": "Find the broken layer in five minutes, fix it, and build netdoctor.zsh to do the walking for you",
    "part": "net",
    "section": "Putting it to work",
-   "time": 55,
+   "time": 90,
    "level": "core",
    "sections": [
     {
@@ -19953,5 +19967,45 @@
    "title": "My Values",
    "sub": "Fill the yellow placeholders once"
   }
- ]
+ ],
+ "redirects": {
+  "thinking/where-bugs-live": "py-errors/where-bugs-live",
+  "thinking/git": "github/git",
+  "thinking/cmd-git-init": "github/cmd-git-init",
+  "thinking/cmd-git-status": "github/cmd-git-status",
+  "thinking/cmd-git-add": "github/cmd-git-add",
+  "thinking/cmd-git-commit": "github/cmd-git-commit",
+  "thinking/cmd-git-log": "github/cmd-git-log",
+  "thinking/cmd-git-diff": "github/cmd-git-diff",
+  "thinking/cmd-git-branch": "github/cmd-git-branch",
+  "thinking/cmd-git-switch": "github/cmd-git-switch",
+  "thinking/cmd-git-merge": "github/cmd-git-merge",
+  "thinking/cmd-git-clone": "github/cmd-git-clone",
+  "thinking/cmd-git-remote": "github/cmd-git-remote",
+  "thinking/cmd-git-push": "github/cmd-git-push",
+  "thinking/cmd-git-pull": "github/cmd-git-pull",
+  "thinking/cmd-git-stash": "github/cmd-git-stash",
+  "thinking/cmd-git-restore": "github/cmd-git-restore",
+  "thinking/gitignore": "github/gitignore",
+  "thinking/gitignore-file": "github/gitignore-file",
+  "thinking/cmd-gitignore-file": "github/cmd-gitignore-file",
+  "thinking/resolving-a-merge-conflict": "github/resolving-a-merge-conflict",
+  "thinking/lab-gitobjects": "github/lab-gitobjects",
+  "thinking/editors": "zsh-basics/editors",
+  "thinking/cmd-nano": "zsh-basics/cmd-nano",
+  "thinking/cmd-vim": "zsh-basics/cmd-vim",
+  "thinking/mistakes": "github/mistakes",
+  "thinking/thinking-ex-fix-the-host-counter": "addressing/thinking-ex-fix-the-host-counter",
+  "thinking/thinking-ex-a-git-workflow-with-a-deliberate-conflict": "github/thinking-ex-a-git-workflow-with-a-deliberate-conflict",
+  "thinking/thinking-pr-hello-repo-a-first-repository": "github/thinking-pr-hello-repo-a-first-repository",
+  "thinking/step-1-create-the-repo-and-the-first-commit": "github/step-1-create-the-repo-and-the-first-commit",
+  "thinking/step-2-ignore-what-does-not-belong": "github/step-2-ignore-what-does-not-belong",
+  "thinking/step-3-change-on-a-branch-then-merge": "github/step-3-change-on-a-branch-then-merge",
+  "thinking/step-4-add-a-remote-push-clone-and-pull": "github/step-4-add-a-remote-push-clone-and-pull",
+  "thinking/step-5-break-it-and-recover": "github/step-5-break-it-and-recover",
+  "thinking/debugging": "code-debug/loop",
+  "thinking/read-the-error-message-bottom-first": "code-debug/read",
+  "thinking/print-debugging-and-the-rubber-duck": "code-debug/loop",
+  "thinking/the-same-method-on-a-network-problem": "troubleshoot/method"
+ }
 }

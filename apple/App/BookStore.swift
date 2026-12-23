@@ -56,7 +56,7 @@ final class BookStore {
         let data = (try? Data(contentsOf: stateURL)) ?? Data("{}".utf8)
         // Work with locals: @Observable properties can't be read until every one is set.
         let saved = BookState.decode(data)
-        let page = saved.last.isEmpty ? (toc.chapters.first?.id ?? "welcome") : saved.last
+        let page = saved.last.isEmpty ? (toc.chapters.first?.id ?? "welcome") : toc.resolve(saved.last)
         rawState = String(decoding: data, as: UTF8.self)
         state = saved
         currentPage = page
@@ -88,7 +88,8 @@ final class BookStore {
     // MARK: navigation
 
     /// Shows a chapter, special page or `chapter/anchor`.
-    func open(_ route: String) {
+    func open(_ asked: String) {
+        let route = toc.resolve(asked)
         let id = String(route.split(separator: "/", maxSplits: 1).first ?? "")
         guard !id.isEmpty else { return }
         listedPage = nil

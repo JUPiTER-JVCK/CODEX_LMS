@@ -473,3 +473,26 @@ test("the chapter header names the other part", () => {
   assert.doesNotMatch(screen(), /ALSO IN/);
   assert.match(dumpChapter(book, "wifi", 100), /ALSO IN NETWORKING/);
 });
+
+// ---------- places that have moved ----------
+
+test("an old address opens the place its content has now", () => {
+  const { app } = mk();
+  const real = book.redirects;
+  book.redirects = { old: "ssh", "old/part": "dns/practice", "dns/moved": "ssh/practice" };
+  try {
+    const at = (route: string) => { app.go("welcome"); app.go(route); return [app.chapterId, app.scroll > 0]; };
+    assert.deepEqual(at("old"), ["ssh", false], "an absorbed chapter");
+    assert.deepEqual(at("old#practice"), ["ssh", true], "a section that kept its name in the new chapter");
+    assert.deepEqual(at("old#part"), ["dns", true], "a section with a redirect of its own");
+    assert.deepEqual(at("dns#moved"), ["ssh", true], "a section that left a chapter which is still there");
+    assert.deepEqual(at("dns#practice"), ["dns", true], "a live place stays");
+    app.go("welcome"); app.go("nowhere");
+    assert.equal(app.chapterId, "welcome", "an unknown page opens nothing");
+    const store = new Store(null); store.last = "old";
+    const again = new App(book, store, { copy() {}, quit() {} }, { cols: 130, rows: 40, splash: false });
+    assert.equal(again.chapterId, "ssh", "a saved last page that is gone");
+    assert.equal(store.last, "ssh");
+    assert.equal(dumpChapter(book, "old", 80), dumpChapter(book, "ssh", 80), "--dump follows too");
+  } finally { book.redirects = real; }
+});

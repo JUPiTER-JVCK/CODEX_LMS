@@ -16,7 +16,7 @@ They run offline like everything else in the book. The source is in [packages/ap
 
 | Lab | Chapter |
 | --- | --- |
-| How Git stores your code | `#thinking` |
+| How Git stores your code | `#github` |
 | How diff works (git diff, code review) | `#github` |
 
 ## Data Representation and Algorithms

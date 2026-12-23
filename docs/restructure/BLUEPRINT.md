@@ -140,3 +140,32 @@ Minutes = words / 200 + lines of code / 6 + 0.5 for each program to run + 12 for
 - To core: `py-basics`, `web-intro`, `cheats`, `hack-rules`, `sql`, `crypto`, `sec-threat`, `ai-foundations`, `ai-context`.
 - To intermediate: `formats`, `cisco`, `wireshark-ref`, `pr-ship`, `rfdev-alfa`, `itp-magic`, `itp-slow`.
 - To advanced: `distributed`, `rfdev-stack`, `ipsec`.
+
+## 7. Merge groups, sorted again
+
+This table replaces the one in Task 3.3 of the plan. Inside a wave no two groups share a chapter, so they can run at the same time. The lead brings each wave into the book with one pull request. The pattern is the pilot, which Gotti approved at Gate 3 on 23 December 2026. C21 is rejected and C22 is Task 3.5.
+
+A group changes only its own chapters. A link or a sentence in another chapter that has to follow goes into its notes, and the lead changes it while bringing the group in.
+
+| Group | Wave | Rows | Chapters | Sceptic |
+| --- | --- | --- | --- | --- |
+| G01 | pilot | C1, C30 (pilot, done) | `thinking`, `github`, `zsh-basics`, `code-debug`, `py-errors`, `addressing`, `troubleshoot` | C |
+| G02 | 1 | C4, C7, C8, C9, C25, C37 (MAC addresses) | `networks`, `addressing`, `net-local`, `net-reach`, `http`, `troubleshoot`, `vpn`, `ipsec` | F, H |
+| G03 | 1 | C2, C24, C33, C34 | `computers`, `zsh-basics`, `pipes`, `files`, `system`, `machine`, `py-basics`, `py-data` | A, B |
+| G04 | 2 | C3, C46 (`setup`, `code-vars`), journal tip and My Values lab | `setup`, `welcome`, `py-start`, `py-modules`, `code-vars` | A, C |
+| G05 | 2 | C5, C6, C36 (pcap), C37 (bufferbloat, TIME_WAIT), C44 (TLS key log) | `ports`, `nmap`, `capture`, `wireshark`, `tcp`, `tls`, `itp-pcap` | E1, F, G, H |
+| G06 | 2 | C10, C11 | `cloud`, `containers`, `terraform`, `servers` | D, M |
+| G07 | 3 | C12 | `ai-foundations`, `ai-transformer`, `ai-inference`, `ai-rag` | O |
+| G08 | 3 | C13, C43 | `ai-systems`, `ai-evals`, `ai-agents`, `ai-mcp` | O |
+| G09 | 1 | C14, C44 (envelope lab, secret sharing), C46 (`crypto-hashing`) | `crypto-hashing`, `crypto-symmetric`, `crypto-asymmetric`, `crypto-pki`, `crypto-modern` | H |
+| G10 | 1 | C15, C16, S3 | `sec-identity`, `sec-access`, `hack-identity`, `hack-modern`, `hack-priv`, `sec-supply` | P |
+| G11 | 2 | C17 | `hack-web`, `sec-web` | K |
+| G12 | 3 | C18, C31, C32, C35, C36 (dataclasses, `struct`) | `formats`, `sec-files`, `codes`, `algorithms`, `routing`, `files`, `system`, `py-data`, `py-oop`, `py-files`, `py-net` | D, E1; U06 |
+| G13 | 1 | C19, C20, C23, C45 | `rf-physics`, `wifi`, `rfdev-alfa`, `rfdev-wifimon`, `ble`, `lowpower`, `rfdev-layers`, `wltest`, `rf-capstone` | R |
+| G14 | 3 | C38 | `sql`, `sql-analytics`, `db-engine`, `db-tx`, `distributed`, `datamining`, `ml-unsup` | J |
+| G15 | 3 | C42, C46 (`ml`) | `ml`, `ml-linear`, `ml-neural`, `opencv`, `ai-train` | N |
+| G16 | 2 | C26 | `ssh`, `hack-ssh`, `itp-tunnels` | F |
+| G17 | 1 | C27, C28, C29 | `netsec`, `sec-detect`, `sec-threat`, `defend` | Q |
+| G18 | 2 | S1, S4, S6, C40, C41 | `js-basics`, `js-data`, `js-deeper`, `js-async`, `node`, `node-servers`, `apis`, `reliability` | L, M |
+| G19 | 3 | S2 | `httpclient`, `httpclient-explore` | S |
+| G20 | 3 | C39, C46 (`typescript`, `react`) | `web-intro`, `html`, `css`, `devtools`, `dom`, `cookies`, `typescript`, `react` | K, M |

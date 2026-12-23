@@ -455,7 +455,11 @@ shared = lambda sets: [c for c, n in collections.Counter(c for v in sets.values(
 expect(units and not shared(units), f'the {len(units)} units share no chapter')
 expect(order and len(set(order)) == len(order), f'the target order names every chapter once ({len(order)}, those that a split will make included)')
 expect(sorted(c for v in units.values() for c in v) == sorted(order), 'every chapter of the target order is in one unit')
-expect(groups and not shared(groups), f'the {len(groups)} merge groups share no chapter, so they can run side by side {shared(groups)}')
+head, rows = R.table('Group', 'Chapters')
+wave_of = {row[0].split()[0]: row[head.index('Wave')] for row in rows}
+for wave in sorted(set(wave_of.values())):
+    side_by_side = {g: v for g, v in groups.items() if wave_of[g] == wave}
+    expect(side_by_side and not shared(side_by_side), f'wave {wave}: {len(side_by_side)} merge groups that run at the same time share no chapter {shared(side_by_side)}')
 in_book = {c['id'] for c in BOOK['chapters']}
 expect(in_book <= set(order), f'every chapter of the book has a place in the target order {sorted(in_book - set(order))}')
 
@@ -594,6 +598,21 @@ expect(also({'net': {'Projects': ['two']}}) == {'one': None, 'two': {'part': 'ne
 for plan, word in (({'nowhere': {'P': ['two']}}, 'unknown part'), ({'net': {'P': ['three']}}, 'unknown chapter'), ({'net': {'P': ['one']}}, 'its own part'),
                    ({'net': {'P': ['two']}, 'web': {'P': ['two']}}, 'listed twice')):
     expect(word in str(also(plan)), 'the build stops at an entry under "also" with: ' + word)
+
+
+# ---- data/redirects.json: the build stops at an old place that is still there and at a new one that does not exist
+def redirects(plan):
+    book = {'chapters': [{'id': i, 'title': i, 'blocks': [{'t': 'h', 'level': 2, 'id': 'real', 'text': 'Real'}]} for i in ('one', 'two')]}
+    try:
+        return build.checked_redirects(plan, book)
+    except SystemExit as e:
+        return str(e)
+
+
+good = {'gone': 'one', 'gone/real': 'two/real', 'one/moved': 'two'}
+expect(redirects(good) == good, 'redirects to live places pass')
+for plan, word in (({'one': 'two'}, 'still live'), ({'one/real': 'two'}, 'still live'), ({'gone': 'three'}, 'does not exist'), ({'gone': 'one/nowhere'}, 'does not exist')):
+    expect(word in str(redirects(plan)), f'the build stops at the redirect {plan}: {word}')
 
 print('problems:', len(problems))
 sys.exit(1 if problems else 0)

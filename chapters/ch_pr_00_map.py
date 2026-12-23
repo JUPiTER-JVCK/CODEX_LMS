@@ -33,7 +33,7 @@ blocks = [
     H2('How to get to the end', 'finish'),
     OL('**Write one sentence** about what it does when it is finished. “I type three words and see the right note.” Everything else can wait.',
        '**Build a poor version first**, from one end to the other. A search without ranking, a game with one rock. Then improve what hurts most.',
-       '**Commit after every step that works.** Then you can try things without fear. See [Version control](#thinking/git).',
+       '**Commit after every step that works.** Then you can try things without fear. See [Version control](#github/git).',
        '**Write a test for every mistake** you find, before you repair it.',
        '**Stop when the sentence is true.** Write new ideas on a list. Do not let them in.',
        '**Show it to somebody.** Only then do you notice what is missing.'),
