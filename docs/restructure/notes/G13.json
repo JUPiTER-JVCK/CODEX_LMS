@@ -42,7 +42,7 @@
   {
    "file": "chapters/ch_rf_05_nrf.py",
    "old": "What the sniffer *delivers* you read in [BLE and 802.15.4, Layer by Layer](#rfdev-layers), from the chips on the air up to the door lock’s command.",
-   "new": "What the sniffer *delivers* you read in [Bluetooth and Bluetooth Low Energy](#ble) and [Zigbee, Thread and Matter](#lowpower), from the chips on the air up to the door lock’s command.",
+   "new": "What the sniffer *delivers* you have read in [Bluetooth and Bluetooth Low Energy](#ble) and [Zigbee, Thread and Matter](#lowpower), from the chips on the air up to the door lock’s command.",
    "why": "C19; Next: wltest stays right"
   },
   {

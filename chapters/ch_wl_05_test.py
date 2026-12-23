@@ -52,7 +52,7 @@ blocks = [
     ], 'The same five questions for each protocol'),
 
     H2('Which layer is it?', 'diagnose'),
-    P('''The table above compares the protocols. The second view goes through one protocol layer by layer, and it finds faults as well as weaknesses. Begin at the bottom and stop at the first “no”:'''),
+    P('''The table above compares the protocols. The second view goes layer by layer, with Bluetooth LE and 802.15.4 as the examples, and it finds faults as well as weaknesses. Begin at the bottom and stop at the first “no”:'''),
     TABLE(['Layer', 'Question', 'Evidence in a capture', 'If not'], [
         ['Radio', 'is there energy on the channel?', 'any frame, even a damaged one', 'channel, antenna, distance, PHY'],
         ['Radio', 'do the checksums pass?', 'the share of frames with a wrong CRC', 'interference; move the device or change the channel'],
@@ -151,7 +151,7 @@ blocks = [
         ['Where', 'device, protocol and version, firmware', 'BLE lock "LabLock", LE legacy pairing, Just Works'],
         ['Evidence', 'what you captured or measured; the file, the packet numbers, the fields', '`ble-pairing.pcap` packets 5 and 6: IO capability `NoInputNoOutput`, AuthReq `0x01` (no MITM)'],
         ['Impact', 'what an attacker could do, and what they would need first', 'anyone who records one pairing can derive the link key, or pair with the phone and the lock separately; needs proximity and the pairing moment'],
-        ['Severity', 'how bad, in your agreed scale, and why', 'medium for this lock; the reasons are under [How serious is it?](#wltest/severity)'],
+        ['Severity', 'how bad, in your agreed scale, and why', 'medium for this lock: somebody must be in range at the moment of pairing, and you can pair at home and watch ([How serious is it?](#wltest/severity))'],
         ['Fix', 'the change that removes the problem, and the cheaper one that reduces it', 'require LE Secure Connections with out-of-band data (QR code on the box); at least use Passkey with a display'],
         ['Retest', 'how you will check the fix', 'repeat the pairing capture; the Pairing Request must show MITM and Secure Connections set and an authenticated method'],
     ], 'Parts of a finding'),
