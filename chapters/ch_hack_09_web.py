@@ -1,7 +1,7 @@
 from lib import *
 
 # Ethical Hacking, chapter 8 of 10. Uses access.log mission: hack-web-scanners (already defined).
-# XSS and CSRF mechanics already have full treatment in the DOM and Cookies chapters; this chapter
+# XSS and CSRF mechanics already have full treatment in dom/xss and sec-web; this chapter
 # cross-references them rather than repeating, and spends its weight on topics the book has not yet
 # covered: SQL injection, IDOR/BOLA, SSRF, and API-specific weaknesses. All code is detection/validation
 # logic run on data given in the exercise, never a live exploit against a server.
@@ -79,6 +79,7 @@ blocks = [
     all the identical mistake in a different interpreter: data that is allowed to change the structure of a command, instead of being treated as an inert value inside one. Looking for "a place where my input and the application\'s own logic are parsed by the same interpreter" finds most of them.'''),
 
     H2('Cross-site scripting and forged requests: a quick recap from the other side', 'xss-csrf'),
+    P('Go back to cross-site scripting (XSS), [in the page](#dom/xss) and [in its three kinds](#sec-web/injection), with the attacker’s question: *where does this application print something a user typed, without escaping it first?* One such place also beats the [defences against forged requests](#sec-web/csrf): a site with perfect CSRF tokens and one reflected XSS bug has, for an attacker’s purposes, no CSRF protection at all.'),
     CALLOUT('deep', 'Protocol lens: a token proves possession, not intent',
             'An anti-CSRF token, a JWT and a session cookie all answer the same question a slightly different way: *does this request carry proof that the user meant to send it?* The trust questions from [Rules, Law and Your Lab](#hack-rules) and [the SSH chapter](#hack-ssh) reappear here in miniature: a token is only as good as how it was issued, '
             'how long it lives, and who else can read it. The `jwt` lab in the [APIs chapter](#apis) is worth revisiting now: notice that editing the payload breaks the signature, and ask yourself what would happen if the server never checked the `alg` field in the header at all, or accepted a signature made '
@@ -404,8 +405,6 @@ grep -iE 'content-security-policy|x-frame-options|strict-transport-security' /tm
 terms = [
     ('SQL injection', 'user input that changes the structure of a database query because data and query text were never kept apart'),
     ('parameterised query / prepared statement', 'a query sent as fixed text with values bound separately, so input can never alter the query\'s structure'),
-    ('cross-site scripting (XSS)', 'unsanitised input that runs as script in another user\'s browser; reflected, stored or DOM-based'),
-    ('CSRF (cross-site request forgery)', 'a forged request that rides on a victim\'s existing session cookie'),
     ('IDOR', 'insecure direct object reference: a resource named by an ID that the server serves without checking the caller owns it'),
     ('BOLA', 'broken object-level authorisation: the API-specific name for the same weakness as IDOR'),
     ('SSRF', 'server-side request forgery: tricking a server into fetching a URL the attacker could not reach directly'),
@@ -417,10 +416,10 @@ terms = [
 ]
 
 CHAPTER = chapter('hack-web', 'Web and API Attacks',
-                  'SQL injection as text, not magic, a recap of XSS and CSRF from the attacker\'s side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses',
-                  'hack-spoof', 110,
+                  'SQL injection as text, not magic, XSS and CSRF from the attacker\'s side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses',
+                  'hack-spoof', 120,
                   ['Explain SQL injection as a confusion between data and structure, and why parameterised queries remove it rather than filter it',
-                   'Connect XSS and CSRF from the defender\'s chapters to the attacker\'s question of where unescaped input is printed',
+                   'Look for the places where a page prints unescaped input, and say why one XSS bug undoes a site\'s CSRF protection',
                    'Find IDOR/BOLA findings by comparing who is asking against who should be allowed, and state the server-side fix',
                    'Validate a fetch target against private, loopback and link-local ranges, and explain how DNS rebinding defeats a check-then-fetch design',
                    'Recognise mass assignment, excessive data exposure and missing rate limits as API-shaped versions of access-control and guessing problems already covered'],

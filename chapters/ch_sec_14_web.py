@@ -23,9 +23,7 @@ blocks = [
     print("in a script: ", json.dumps(name).replace("<", "\\\\u003c"))
     '''),
     P('Three places, three different encodings. That is why “clean the input” is the wrong idea. The same name is harmless in a database, dangerous in a page and dangerous in another way in a script. Encode at the **output**, for the place where the text is going. At the input, check only what you can state clearly: a quantity is a number from 1 to 99.'),
-    P('''[The DOM](#dom) and [Cookies, Tracking and Privacy](#cookies) already covered **cross-site scripting (XSS)**, in depth and from the defender\'s chair: how `HttpOnly` stops a stolen cookie, what a `Content-Security-Policy` blocks, and why escaping output by context is the real fix.
-    Read them again with the attacker\'s question in mind: *where does this application print something a user typed, without escaping it first?* Reflected XSS answers immediately in the response to one request; stored XSS persists the payload (a comment, a profile field, a support ticket) so it
-    runs in **every** visitor\'s browser, including an administrator\'s; DOM-based XSS never touches the server at all, because the vulnerable code is JavaScript that writes `location.hash` or similar straight into the page.'''),
+    P('When glued text lands in a web page and runs as script in another user’s browser, that is **cross-site scripting** (XSS). [The DOM](#dom/xss) shows how it happens. There are three kinds. *Reflected* XSS answers at once, in the response to one request. *Stored* XSS keeps the payload (a comment, a profile field, a support ticket), so it runs in **every** visitor’s browser, an administrator’s included. *DOM-based* XSS never touches the server at all, because the vulnerable code is JavaScript that writes `location.hash` or similar straight into the page.'),
     H2('If a script gets in anyway: CSP', 'csp'),
     P('Somebody will forget to escape one field. A **Content Security Policy** is a header that tells the browser which scripts the page may run. An injected script is not on the list.'),
     LAB('csp', 'Start with no policy and watch the injected script run. Then allow only your own files. Then see what `unsafe-inline` gives back to the attacker.'),
@@ -52,9 +50,8 @@ blocks = [
     P('The browser adds your cookies to a request according to where it goes, not where it comes from. So a page about cat pictures can submit a hidden form to your bank, and your bank sees a request with your valid session.'),
     LAB('csrf', 'Run the forged transfer. Then try SameSite=Lax and see which kind of request still carries the cookie. Then add a token the other page cannot know.'),
     P('Modern browsers treat cookies without a `SameSite` attribute as `Lax`, which stops the classic form. State it yourself anyway, never change anything in answer to a GET request, and check the `Origin` or `Sec-Fetch-Site` header on everything that changes data.'),
-    P('''[Cookies, Tracking and Privacy](#cookies) also covered **CSRF**: a forged request that rides on a victim\'s existing session cookie, and the defences (`SameSite`, anti-CSRF tokens, checking `Origin`). The one addition worth making here is how the two attacks compose: XSS defeats most
-    CSRF defences outright, because a script running inside the real page can read a page\'s own anti-CSRF token and attach it to a forged request itself. That is the strongest practical reason escaping output is treated as foundational rather than optional: a site with perfect CSRF tokens and
-    one reflected XSS bug has, for an attacker\'s purposes, no CSRF protection at all.'''),
+    P('The token in the lab is an **anti-CSRF token**: a secret value that your server puts into its own pages and expects back with every request that changes something. A foreign page can make the browser send your cookie, but it cannot read your pages, so it does not know the value.'),
+    P('A script that runs **inside** the real page can. It reads the page’s own anti-CSRF token and attaches it to a forged request itself, so [cross-site scripting](#sec-web/injection) defeats most CSRF defences outright. That is the strongest practical reason why escaping output is foundational and not optional.'),
     H2('Pages inside pages', 'framing'),
     LAB('clickjack', 'Pull the slider and look under the decoy. Then forbid framing and see the trick collapse.'),
     P('`frame-ancestors` in the policy says who may put your page into a frame. For a login or a payment page the answer is nobody.'),
@@ -169,6 +166,7 @@ CHAPTER = chapter('sec-web', 'The Browser’s Defences',
                            ('nonce', 'a random value used once, here to mark the scripts you wrote'),
                            ('CORS', 'headers through which a server lets foreign pages read its answers'),
                            ('CSRF', 'a foreign page making your browser send a request with your cookies'),
+                           ('cross-site scripting (XSS)', 'unsanitised input that runs as script in another user\'s browser; reflected, stored or DOM-based'),
                            ('HSTS', 'a header that makes a browser use only encrypted connections to a site'),
                            ('subresource integrity', 'stating the hash a loaded script must have'),
                            ('ReDoS', 'stopping a server with a text on which a regular expression takes exponential time')],
