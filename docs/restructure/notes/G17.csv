@@ -8,3 +8,4 @@ dbd1ded95ad2,paragraph,defend,defend,merged,"Same opening; it promises the stage
 5f67114f8b9b,paragraph,defend/threats,sec-threat/questions,merged,"C28: the three questions with assets, attackers and attack surface stand there; the FileVault example stays in defend/threats with the link"
 40cb3b9c682a,list,defend/ir,defend/ir,merged,"C29: the same six steps, with what only sec-detect/triage said"
 17e7ab6879a5,paragraph,defend/glossary-and-next-steps,defend/glossary-and-next-steps,merged,Same summary; a control for each stage instead of a simple threat model (C28)
+defend-ex-first-hour,exercise,defend/ir,defend/ir,changed,"C29: in the solution, find the entry point before rebuilding, in the order of defend/ir"

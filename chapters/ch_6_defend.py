@@ -339,8 +339,8 @@ blocks = [
 3. Collect: the plist, a copy of ~/.cache/.u/agent (zip it, do not run it), ps -o pid,ppid,user,command -p <pid>, lsof -p <pid>, the audit output, and log show --last 24h for the process.
 4. Check the binary: codesign -dv and spctl --assess (almost certainly unsigned), and shasum -a 256 to search the hash on a malware database from another device.
 5. From a different, clean device: change the passwords of accounts used on this Mac, starting with email and the password manager; revoke SSH keys and API tokens stored on it.
-6. Unload and remove the agent (launchctl bootout gui/$(id -u)/com.apple.updater), but plan to back up your data, erase the Mac and reinstall macOS, then restore only data, not apps or settings.
-7. Find the entry point (a downloaded app? a pasted Terminal command?) and fix that, so it does not happen again.''',
+6. Find the entry point (a downloaded app? a pasted Terminal command?) and fix that, so it does not happen again.
+7. Unload and remove the agent (launchctl bootout gui/$(id -u)/com.apple.updater), but plan to back up your data, erase the Mac and reinstall macOS, then restore only data, not apps or settings.''',
        hints=['Contain before you clean, and collect before you contain destroys anything.', 'Assume credentials typed on the machine are stolen.'],
        why='''The order protects two things: your other accounts (contain quickly, from a clean device) and your ability to understand
        what happened (collect before deleting). Rebuilding instead of cleaning is standard practice, because you can never be sure you found

@@ -36,7 +36,7 @@ blocks = [
         ['**Host firewall**', 'traffic to and from one machine, often per program', 'works wherever the machine goes (macOS Application Firewall, Windows Defender Firewall, `ufw`)', 'only as strong as the machine; malware can disable it'],
     ], 'Kinds of firewall'),
     P('''Three rules govern a good rule set. Rules are evaluated **in order and the first match wins**, so specific rules go before general ones. The last rule is **default deny**: anything not explicitly allowed is dropped. And control **egress** (outbound) as well as ingress: most malware needs to call home, and a server that can reach only what it must is a server that cannot exfiltrate easily. (NAT, by the way, is not a firewall: it rewrites addresses; the stateful behaviour that makes it *look* protective is a side effect.)'''),
-    P('Whoever puts a general permission above a special prohibition has no prohibition. The first lab starts with exactly this mistake:'),
+    P('Whoever puts a general permission above a special prohibition has no prohibition. The first lab uses `iptables`, the older rule language of Linux, and starts with exactly this mistake:'),
     LAB('firewall', 'The attacker gets in although a rule forbids it. Find out why, and repair it by moving one line. Then let the normal traffic through again.'),
     P('''In the second lab, change the rule order, switch the firewall between stateless and stateful, and send packets at it. Pay attention to which rule matched, and to what happens to the *reply* of an allowed connection:'''),
     WIDGET('fwlab'),
