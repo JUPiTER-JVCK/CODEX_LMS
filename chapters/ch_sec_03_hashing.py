@@ -22,7 +22,7 @@ blocks = [
     P('''Hashing is not encryption: there is no key and no way to run it backwards, so you cannot "decrypt" a hash. You can only **guess** inputs and compare. That distinction drives the password half of this chapter: an attacker with a stolen hash is not decrypting anything, only guessing very fast.'''),
 
     H2('Hashes: fingerprints for data', 'hashes'),
-    P('''One changed bit in the input changes about half of the output bits. This **avalanche effect** is what makes a hash a reliable fingerprint:'''),
+    P('''Any change to the input, even a single bit, changes about half of the output bits. This **avalanche effect** is what makes a hash a reliable fingerprint:'''),
     RUN('''
     import hashlib
 

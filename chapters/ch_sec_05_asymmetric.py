@@ -355,7 +355,7 @@ blocks = [
     ''', browser=True),
 
     H2('Quantum computers and post-quantum cryptography', 'pqc'),
-    P('''Shor's algorithm on a large quantum computer would solve factoring and discrete logarithms, the two problems this chapter rests on, at any key size, and traffic recorded today could then be read. The **post-quantum** replacements rest on other problems, such as lattices: ML-KEM for agreeing on a key, which browsers already combine with X25519 as `X25519MLKEM768`, and ML-DSA for signatures. [Modern Cryptography](#crypto-modern) explains them.'''),
+    P('''Shor's algorithm on a large quantum computer would solve factoring and discrete logarithms, the two problems this chapter rests on, at any key size, and traffic recorded today could then be read. The **post-quantum** replacements rest on other problems, believed hard even for quantum computers, for example on finding points in a **lattice**, a regular grid in hundreds of dimensions: ML-KEM for agreeing on a key, which browsers already combine with X25519 in a **hybrid** key exchange, `X25519MLKEM768`, and ML-DSA for signatures. [Modern Cryptography](#crypto-modern) explains them.'''),
 
     H2('Generating and inspecting keys on your Mac', 'tools'),
     P('''`openssl genpkey` makes keys of any type and `openssl pkey` prints them. Compare the sizes the chapter has been talking about. (The transcript uses OpenSSL 3 from Homebrew; macOS's own `openssl` is LibreSSL and has slightly different output.)'''),

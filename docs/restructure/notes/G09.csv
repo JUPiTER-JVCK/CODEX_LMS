@@ -20,3 +20,4 @@ e192691f8243,paragraph,crypto-modern/lattice,crypto-modern/lattice,merged,Same p
 shamir's secret sharing,term,crypto-pki,crypto-modern,merged,C44 (H5): the term secret sharing in crypto-modern names it
 secret sharing,term,crypto-modern,crypto-modern,changed,"C44 (H5): the definition says n and k, and names Shamir"
 bce6398d1891,callout,crypto/keylength,crypto/keylength,merged,Same box; the link to the post-quantum standards leads to crypto-modern (C14)
+8b35b07e2efc,paragraph,crypto-pki/hardware,crypto-pki/lifecycle-keys,merged,"C44: same CA ceremony; it opens with its own subject because the program before it moved to crypto-modern"
