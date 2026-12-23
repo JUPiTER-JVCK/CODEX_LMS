@@ -251,7 +251,7 @@ blocks = [
     ], 'More controls'),
 
     H2('Which control stops which attack?', 'matrix'),
-    P('''Here is the whole map in one table. Each row is an attack from earlier chapters of the book, the weakness that makes it work, and the control that closes it. Follow the links for the demonstration:'''),
+    P('''Here is the whole map in one table. Each row is an attack from another chapter of the book, the weakness that makes it work, and the control that closes it. Follow the links for the demonstration:'''),
     TABLE(['Attack', 'Why it works', 'Controls', 'Where it is shown'], [
         ['**Clear-text credentials** on the wire', 'HTTP, FTP, Telnet send passwords unprotected', 'TLS or SSH everywhere; HSTS', '[Wireshark, case 1](#wireshark); [TLS](#tls)'],
         ['**ARP spoofing**', 'ARP has no authentication', 'dynamic ARP inspection, port security, 802.1X; encrypted protocols limit the damage', '[Wireshark](#wireshark); [Spoofing and MITM](#hack-spoof)'],

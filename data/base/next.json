@@ -17,7 +17,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "You started with a terminal prompt and a question about what a packet is. You now read `tcpdump` output, resolve names by hand, write zsh scripts, parse logs with `awk`, talk to servers in Python, and ship a tested package. If you also worked through the later parts, you write small programs in two languages, answer questions with SQL, train a model and judge it honestly, give a language model tools and limits, call and build web APIs, use cryptography correctly, read a TLS handshake and test a system the way an attacker would, with permission and in your own lab. This chapter does not teach anything new. It shows where each road leads, what to read, where to practice safely, and how to keep going without a schedule that depends on motivation.",
+   "text": "You started with a terminal prompt and a question about what a packet is. You now read `tcpdump` output, resolve names by hand, write zsh scripts, parse logs with `awk`, talk to servers in Python, and ship a tested package. If you also worked through the other parts, you write small programs in two languages, answer questions with SQL, train a model and judge it honestly, give a language model tools and limits, call and build web APIs, use cryptography correctly, read a TLS handshake and test a system the way an attacker would, with permission and in your own lab. This chapter does not teach anything new. It shows where each road leads, what to read, where to practice safely, and how to keep going without a schedule that depends on motivation.",
    "line": 13
   },
   {
@@ -665,7 +665,7 @@
      "children": []
     },
     {
-     "text": "**Deployment**: a reverse proxy (Caddy or nginx) with TLS on a Pi in your lab, a process manager, logs ([Server Basics](#servers), [Cloud Computing](#cloud) and [Ship It](#pr-ship) are the starting points). The Networking part of this book is exactly what you need to debug it.",
+     "text": "**Deployment**: a reverse proxy (Caddy or nginx) with TLS on a Pi in your lab, a process manager, logs ([Server Basics](#servers), [Cloud Computing](#cloud) and [Ship It](#pr-ship) are the starting points). The networking part of this book is exactly what you need to debug it.",
      "children": []
     }
    ],

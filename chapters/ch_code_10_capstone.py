@@ -170,7 +170,7 @@ blocks = [
                'Write a function that returns the label of the *first* late delivery, or nothing if there are none.')),
 
     H2('What you can read now', 'read'),
-    P('''Everything in the book is built from the pieces you have just used. This table says where each idea appears, in the shell you have already worked through and in the Python and JavaScript parts still to come, so you can see the whole book as the same few ideas in different places.'''),
+    P('''Everything in the book is built from the pieces you have just used. This table says where each idea appears, in the shell you have already worked through and in the Python and JavaScript chapters still to come, so you can see the whole book as the same few ideas in different places.'''),
     TABLE(['Idea', 'In the shell (earlier)', 'In Python (later)', 'In JavaScript and the web (later)'], [
         ['Boxes and values', '[Shell variables](#zsh-basics)', '[Python Basics](#py-basics)', '[JavaScript Fundamentals](#js-basics)'],
         ['Decisions', '`if [[ ... ]]` in [Shell Scripting](#scripting)', '[Python Control Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
