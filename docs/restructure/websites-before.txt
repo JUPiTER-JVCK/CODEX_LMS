@@ -1,0 +1,11 @@
+2026-12-23 UTC, Cloud observation only. Phase 0 book 42ea202 (dist identical to 2cefb87).
+python3.12 tools/chapters.py followed by python3.12 test/links.py --static --outside
+ok   1738 internal links resolve []
+ok   17 links into this repository name files that exist []
+ok   links to the outside use https []
+      403 https://bgp.tools/ (in routing)
+      403 https://netflixtechblog.com/linux-performance-analysis-in-60-000-milliseconds-accc10403c55 (in os-internals)
+      403 https://eprint.iacr.org/2020/1456 (in sec-files)
+      503 https://nlp.stanford.edu/IR-book/ (in pr-search)
+      000 https://picoctf.org/ (in next)
+problems: 0
