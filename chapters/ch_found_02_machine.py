@@ -26,7 +26,7 @@ blocks = [
     H2('One switch', 'switch'),
     P('A **transistor** is a switch without moving parts. A voltage on one wire, the gate, decides whether current may flow between two others. A modern phone chip contains around twenty billion of them, each a few dozen atoms wide in its smallest dimension, and each can switch billions of times a second.'),
     P('There are two kinds, and the trick is to use them as a pair: one conducts when its gate is high, the other when it is low. Join them and you get an output that is always connected to exactly one side, high or low, never to both. That is why a chip that is doing nothing uses almost no power.'),
-    P('Wire a few transistors together and you get a **logic gate**, a small circuit that takes one or two inputs and answers with 0 or 1. Pick a gate, flip its inputs and see what it answers. NAND is AND with the answer turned round. Remember it, because the lab after this one builds the others from it. On the web page, the Adders tab looks ahead to the next section.'),
+    P('Wire a few transistors together and you get a **logic gate**, a small circuit that takes one or two inputs and answers with 0 or 1. Pick a gate, flip its inputs and see what it answers. NAND is AND with the answer turned round. Remember it, because in the next lab you build AND, OR and XOR from it alone. On the web page, the Adders tab looks ahead to the next section.'),
     WIDGET('gates'),
     LAB('transistor', 'Toggle the input of the inverter and watch which switch conducts. Then build AND, OR and XOR using only NAND gates.'),
     RUN('''

@@ -208,7 +208,7 @@
   },
   {
    "t": "p",
-   "text": "`$PATH` is a list of folders with colons between them. A word that contains a slash (`./run.sh`, `/bin/ls`) skips the search and names the file directly.",
+   "text": "In `$PATH`, colons separate the folders. A word that contains a slash (`./run.sh`, `/bin/ls`) skips the search and names the file directly.",
    "line": 82
   },
   {
@@ -2379,7 +2379,7 @@
   },
   {
    "t": "p",
-   "text": "Every process has an **environment**: a set of `NAME=value` strings it inherits from its parent. Programs read it for their configuration (`HOME`, `USER`, `LANG`, `PATH`, `EDITOR`). These variables work everywhere because the shell exported them.",
+   "text": "Every process has an **environment**: a set of `NAME=value` strings it inherits from its parent. Programs read it for their configuration (`HOME`, `USER`, `LANG`, `PATH`, `EDITOR`). These variables work everywhere because the shell **exports** them: it hands them on to every program it starts. Look at yours with `printenv`.",
    "line": 732
   },
   {

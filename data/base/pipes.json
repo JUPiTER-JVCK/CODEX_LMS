@@ -1087,7 +1087,7 @@
   },
   {
    "t": "p",
-   "text": "The convention is older than the shell itself. The control operators are built on it, and so is the `if` of [Scripting](#scripting):",
+   "text": "The convention is older than the shell itself. The `if` of [Scripting](#scripting) is built on it, and so are the control operators:",
    "line": 327
   },
   {

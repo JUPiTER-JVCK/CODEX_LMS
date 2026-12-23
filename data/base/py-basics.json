@@ -753,7 +753,7 @@
   },
   {
    "t": "p",
-   "text": "Try both on a single byte. Flip bits, change the operator, and read the result as a flag byte of TCP:",
+   "text": "Try both on a single byte. Flip bits and change the operator. The lab also shows how a byte reads as TCP flags:",
    "line": 386
   },
   {

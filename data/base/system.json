@@ -55,7 +55,7 @@
   },
   {
    "t": "p",
-   "text": "The parent copies itself with `fork`, and the copy becomes the new program with `exec`. That is why the shell can set up redirections between the two steps, as described in [Pipes](#pipes), and why a child cannot change its parent's variables or working directory.",
+   "text": "A new process is made in two steps: the parent copies itself with `fork`, and the copy becomes the new program with `exec`. That is why the shell can set up redirections between the two steps, as described in [Pipes](#pipes), and why a child cannot change its parent's variables or working directory.",
    "line": 36
   },
   {

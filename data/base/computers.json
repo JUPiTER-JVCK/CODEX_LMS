@@ -301,7 +301,7 @@
   },
   {
    "t": "p",
-   "text": "`ord(c)` turns a character into its number and `chr(n)` goes back. The last line uses `^` (XOR) with `0x20` to flip case. A line ending is also just bytes: macOS and Linux end lines with LF (`0a`), Windows files use CR LF (`0d 0a`), and HTTP uses CR LF too, which you will see when you speak HTTP by hand.",
+   "text": "`ord(c)` turns a character into its number and `chr(n)` goes back. The last line uses `^` (XOR) with `0x20`, which turns bit 5 over and so changes the case. A line ending is also just bytes: macOS and Linux end lines with LF (`0a`), Windows files use CR LF (`0d 0a`), and HTTP uses CR LF too, which you will see when you speak HTTP by hand.",
    "line": 146
   },
   {
@@ -1348,7 +1348,7 @@
   },
   {
    "t": "p",
-   "text": "The **exit status** is a number from 0 to 255, which the shell keeps in the variable `$?`: 0 means success and any other number failure, for example 127 when the shell does not find the command. [Streams, Redirection & Pipes](#pipes/control) builds chains of commands on it.",
+   "text": "That exit status is a number from 0 to 255, which the shell keeps in the variable `$?`: 0 means success and any other number failure, for example 127 when the shell does not find the command. [Streams, Redirection & Pipes](#pipes/control) builds chains of commands on it.",
    "line": 600
   },
   {
