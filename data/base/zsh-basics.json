@@ -4,7 +4,7 @@
  "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
  "part": "zsh",
  "num": "",
- "time": 91,
+ "time": 94,
  "level": "core",
  "goals": [
   "Take a command line apart into command, options and arguments, and say which part the shell handles",
@@ -20,7 +20,12 @@
  "blocks": [
   {
    "t": "p",
-   "text": "You type text, press Return, and something happens. Between those two moments the shell does a surprising amount of work: it splits your line into words, rewrites parts of it (aliases, variables, wildcards), decides what each command name means, starts a process and wires up its input and output. Almost every confusing shell moment, such as a wildcard that did not match, a space that split a file name, or a command that is not the one you expected, is a misunderstanding of that sequence. In this chapter you will learn the sequence precisely, then tune zsh until it works for you.",
+   "text": "In [How Computers Work](#computers) the shell was one of three parts between your keyboard and a program. Now follow it through a single line. You type text, press Return, and something happens. Between those two moments the shell does a surprising amount of work: it splits your line into words, rewrites parts of it (aliases, variables, wildcards), decides what each command name means, starts a process and wires up its input and output.",
+   "line": 14
+  },
+  {
+   "t": "p",
+   "text": "Almost every confusing shell moment, such as a wildcard that did not match, a space that split a file name, or a command that is not the one you expected, is a misunderstanding of that sequence. In this chapter you will learn the sequence precisely, then tune zsh until it works for you.",
    "line": 14
   },
   {
@@ -79,7 +84,7 @@
   },
   {
    "t": "p",
-   "text": "`$0` is the name of the running shell, `$SHELL` is your login shell as recorded in the system, and `$PATH` is the list of directories searched for programs. On a real Mac, `echo $ZSH_VERSION` prints the exact zsh version (5.9 on current macOS releases).",
+   "text": "`$0` is the name of the running shell, `$SHELL` is your login shell as recorded in the system, and `$PATH` is the list of directories searched for programs. In a new Terminal tab `echo $0` prints `-zsh`: the leading hyphen marks a login shell, as [Setting Up Your Lab](#setup) explained. On a real Mac, `echo $ZSH_VERSION` prints the exact zsh version (5.9 on current macOS releases).",
    "line": 42
   },
   {
@@ -262,312 +267,14 @@
    "line": 93
   },
   {
-   "t": "cmd",
-   "name": "type",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Show what a name resolves to: alias, function, builtin, reserved word or file.",
-   "syntax": "type [-a] name ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "In zsh, `type` is the builtin `whence -v`. It applies the lookup order from the previous section and reports the first match. `-a` reports **every** match in order, which is how you discover that Homebrew's program shadows the system one. It is read-only and safe to run on anything.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "resolve"
-   ],
-   "see": [
-    "which",
-    "whence",
-    "command"
-   ],
-   "flags": [
-    {
-     "f": "-a",
-     "d": "Show all matches, not just the first."
-    },
-    {
-     "f": "-w",
-     "d": "Print only the kind of word (alias, builtin, command, function, reserved)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "What is `cd`?",
-     "code": "type cd",
-     "out": "cd is a shell builtin",
-     "anat": null,
-     "line": 105
-    },
-    {
-     "kind": "ex",
-     "desc": "Everything named python3 on the PATH",
-     "code": "type -a python3",
-     "out": "python3 is /opt/homebrew/bin/python3\npython3 is /usr/bin/python3",
-     "anat": null,
-     "line": 109
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print only the paths of all matches",
-     "code": "type -a python3 | awk '{print $NF}'",
-     "out": "",
-     "anat": null,
-     "line": 114
-    },
-    {
-     "kind": "pipe",
-     "desc": "Test whether a tool is installed",
-     "code": "type jq > /dev/null 2>&1 && echo \"jq is installed\" || echo \"jq is missing\"",
-     "out": "",
-     "anat": null,
-     "line": 116
-    }
-   ],
-   "gotchas": [
-    "`type -a` lists the match the shell uses *first*. Seeing the same program twice usually means it exists in two PATH directories, such as `/bin/ls` and `/usr/bin/ls`."
-   ],
-   "notes": [],
-   "line": 95
+   "t": "p",
+   "text": "Four builtins answer the question \"what is this name?\" in different forms. `type` prints a sentence for the first match, and `type -a` for every match. `which` also prints the definition of an alias or a function. `whence -w` prints only the kind of word, such as `builtin` or `command`. In a script that must also run in bash, use `command -v` instead, which reports success or failure in its exit status.",
+   "line": 93
   },
   {
-   "t": "cmd",
-   "name": "which",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Show how a command name will be resolved; in zsh it is a builtin that also prints aliases and function bodies.",
-   "syntax": "which [-a] name ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "In zsh, `which` is a builtin equal to `whence -c`. It prints the path for a file command, the definition for an alias or function, and `name: shell built-in command` for builtins. Do not confuse it with the external `/usr/bin/which` that macOS also ships, which searches only `$PATH` and prints just a path. In an interactive zsh the builtin wins.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "resolve"
-   ],
-   "see": [
-    "type",
-    "whence",
-    "command"
-   ],
-   "flags": [
-    {
-     "f": "-a",
-     "d": "Print all matches in `$PATH`, not just the first."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Where is awk?",
-     "code": "which awk",
-     "out": "/usr/bin/awk",
-     "anat": null,
-     "line": 131
-    },
-    {
-     "kind": "ex",
-     "desc": "Show the body of a function you defined",
-     "code": "which mkcd",
-     "out": "mkcd () {\n\tmkdir -p -- \"$1\" && cd -- \"$1\"\n}",
-     "anat": null,
-     "line": 135
-    },
-    {
-     "kind": "pipe",
-     "desc": "Open the script behind a command in your editor, if it is a file",
-     "code": "nano $(command -v {{cmd}})",
-     "out": "",
-     "anat": null,
-     "line": 141
-    }
-   ],
-   "gotchas": [
-    "`which` in a shell *script* run by `sh` or bash uses the external program with different output. In scripts use `command -v`."
-   ],
-   "notes": [],
-   "line": 122
-  },
-  {
-   "t": "cmd",
-   "name": "whence",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "zsh's lookup builtin: report how names are resolved, in terse or verbose form.",
-   "syntax": "whence [-vacwfp] name ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "`whence name` prints the path of a file command, or the name itself for builtins and reserved words. `-v` gives a sentence (this is what `type` does), `-c` prints the definition of aliases and functions (what `which` does), `-a` lists all matches, `-w` prints just the word type, and `-p` considers only files in `$PATH`, skipping aliases, functions and builtins.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "resolve"
-   ],
-   "see": [
-    "type",
-    "which",
-    "command"
-   ],
-   "flags": [
-    {
-     "f": "-v",
-     "d": "Verbose, one sentence per name."
-    },
-    {
-     "f": "-a",
-     "d": "Show every match along the path."
-    },
-    {
-     "f": "-w",
-     "d": "Print the word type: `alias`, `builtin`, `command`, `function`, `reserved`."
-    },
-    {
-     "f": "-p",
-     "d": "Look only in `$PATH`."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Classify a list of words",
-     "code": "whence -w ls cd if echo",
-     "out": "ls: command\ncd: builtin\nif: reserved\necho: builtin",
-     "anat": null,
-     "line": 159
-    },
-    {
-     "kind": "pipe",
-     "desc": "List which of several tools are missing",
-     "code": "for t in jq nmap wget tree; do whence -p $t > /dev/null || echo \"missing: $t\"; done",
-     "out": "",
-     "anat": null,
-     "line": 166
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 147
-  },
-  {
-   "t": "cmd",
-   "name": "command",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Run a command bypassing aliases and functions, or ask how a name would resolve.",
-   "syntax": "command [-v | -V | -p] name [args...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`command name args` runs `name` while skipping any alias or function of that name. That is how a function named `ls` can still call the real one without recursing. `command -v name` prints how the name resolves and **succeeds or fails by exit status**, which makes it the portable way to test whether something exists in scripts that must work in bash and zsh. `-p` searches a default `PATH` that is guaranteed to find the system utilities.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "resolve"
-   ],
-   "see": [
-    "type",
-    "builtin"
-   ],
-   "flags": [
-    {
-     "f": "-v",
-     "d": "Print how the name would be used (a path, an alias, a builtin name); exit status 1 if it is not found."
-    },
-    {
-     "f": "-V",
-     "d": "Verbose version of `-v`."
-    },
-    {
-     "f": "-p",
-     "d": "Use a default PATH, to find the standard utilities."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Test for a tool in a script",
-     "code": "command -v jq > /dev/null || { echo \"install jq first\" >&2; exit 1; }",
-     "out": "",
-     "anat": null,
-     "line": 182
-    },
-    {
-     "kind": "ex",
-     "desc": "Run the real ls even if you aliased it",
-     "code": "command ls",
-     "out": "",
-     "anat": null,
-     "line": 184
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print only the paths of several commands that exist",
-     "code": "for t in git curl dig; do command -v $t; done",
-     "out": "",
-     "anat": null,
-     "line": 186
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 171
-  },
-  {
-   "t": "cmd",
-   "name": "builtin",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Force the shell's own builtin version of a command, skipping functions and external files.",
-   "syntax": "builtin name [args...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "Some names exist both as builtins and as files (`echo`, `printf`, `kill`, `test`). A function or alias of the same name hides the builtin. `builtin name` calls the builtin directly. It is mainly used inside a function that wraps a builtin, for example a `cd` function that logs directories and then calls `builtin cd \"$@\"`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "resolve"
-   ],
-   "see": [
-    "command",
-    "type"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Wrap cd without recursing",
-     "code": "cd() { builtin cd \"$@\" && echo \"now in $PWD\"; }",
-     "out": "",
-     "anat": null,
-     "line": 199
-    },
-    {
-     "kind": "ex",
-     "desc": "Force the builtin echo",
-     "code": "builtin echo hello",
-     "out": "",
-     "anat": null,
-     "line": 201
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 191
+   "t": "p",
+   "text": "Two builtins run a name while skipping part of the search. `command ls` runs `ls` while skipping any alias or function of that name, and `builtin cd` runs the builtin `cd` even when a function hides it. The [command reference](#zsh-basics/find-commands) has the options and examples for all five.",
+   "line": 93
   },
   {
    "t": "h",
@@ -609,209 +316,9 @@
    "line": 215
   },
   {
-   "t": "cmd",
-   "name": "man",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Open the manual page for a command in a pager.",
-   "syntax": "man [section] name      man -k keyword      man -f name",
-   "how": [
-    {
-     "t": "p",
-     "text": "`man name` finds the page in the manual path and shows it through `less`. Pages are grouped by **section**: 1 user commands, 2 system calls, 3 library functions, 5 file formats, 8 system administration. The same name may exist in several sections, as with `man 5 crontab` (the file format) versus `man 1 crontab` (the command), so you choose with the section number. Read the SYNOPSIS first: square brackets mean optional, `|` means choose one, and `...` means repeatable.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "help",
-    "manual"
-   ],
-   "see": [
-    "apropos",
-    "whatis",
-    "run-help"
-   ],
-   "flags": [
-    {
-     "f": "-k WORD",
-     "d": "Search page names and one-line descriptions for WORD (same as `apropos`)."
-    },
-    {
-     "f": "-f NAME",
-     "d": "Show the one-line description of NAME (same as `whatis`)."
-    },
-    {
-     "f": "-P CMD",
-     "d": "Use CMD instead of `less` as the pager (`man -P cat ls` dumps the whole page)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "The manual for ls",
-     "code": "man ls",
-     "out": "",
-     "anat": null,
-     "line": 228
-    },
-    {
-     "kind": "ex",
-     "desc": "A page from a specific section",
-     "code": "man 5 crontab",
-     "out": "",
-     "anat": null,
-     "line": 230
-    },
-    {
-     "kind": "pipe",
-     "desc": "Save a page as plain text for searching, stripping the bold formatting",
-     "code": "man ls | col -b > ls-man.txt",
-     "out": "",
-     "anat": null,
-     "line": 232
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find which man pages mention a word, then count them",
-     "code": "man -k 'packet' | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 234
-    }
-   ],
-   "gotchas": [
-    "macOS man pages describe BSD behaviour. A flag you found on a Linux blog may not exist; the page is the truth for your machine."
-   ],
-   "notes": [],
-   "line": 217
-  },
-  {
-   "t": "cmd",
-   "name": "apropos",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Search the one-line descriptions of all manual pages for a keyword.",
-   "syntax": "apropos keyword ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "`apropos` (also `man -k`) consults an index of every page's NAME line. It is how you answer \"what is the command that does X?\" when you do not know the name. Results look like `name(section) - description`. Search with one or two plain words and narrow from there. If it prints nothing for something that should exist, the index may be stale or missing on your system.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "help",
-    "manual"
-   ],
-   "see": [
-    "man",
-    "whatis"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Which commands deal with checksums?",
-     "code": "apropos checksum",
-     "out": "",
-     "anat": null,
-     "line": 248
-    },
-    {
-     "kind": "pipe",
-     "desc": "List only the command names that match",
-     "code": "apropos checksum | awk '{print $1}' | head",
-     "out": "",
-     "anat": null,
-     "line": 250
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 240
-  },
-  {
-   "t": "cmd",
-   "name": "whatis",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Print the one-line description of a command.",
-   "syntax": "whatis name ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "`whatis` looks up the NAME line of the manual page. Use it for a quick reminder of what an unfamiliar program does without opening the full page.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "help",
-    "manual"
-   ],
-   "see": [
-    "man",
-    "apropos"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "What are these?",
-     "code": "whatis ls dig awk",
-     "out": "",
-     "anat": null,
-     "line": 263
-    },
-    {
-     "kind": "pipe",
-     "desc": "Describe every program in a folder on your PATH",
-     "code": "ls /usr/bin | head -5 | xargs whatis 2>/dev/null",
-     "out": "",
-     "anat": null,
-     "line": 265
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 255
-  },
-  {
-   "t": "cmd",
-   "name": "run-help",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Show help for the command under the cursor; zsh's answer to bash's help builtin.",
-   "syntax": "run-help name      (or press Esc then h while typing a command)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Bash has a `help` builtin; **zsh has no `help` command**. In an interactive zsh, `run-help` is by default just an alias for `man`. If you run `unalias run-help` and `autoload -Uz run-help`, it becomes smarter: it opens the page for external commands, and for builtins and reserved words it shows the right section of the zsh manual. Bound to `Esc` then `h`, it works on a half-typed line: type `git commit`, press `Esc` `h`, and the page opens; when you leave it your line is still there.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "help",
-    "zsh"
-   ],
-   "see": [
-    "man"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Make run-help smart, then use it on a builtin",
-     "code": "unalias run-help 2>/dev/null; autoload -Uz run-help; run-help setopt",
-     "out": "",
-     "anat": null,
-     "line": 278
-    }
-   ],
-   "gotchas": [
-    "Typing `help` in zsh gives `zsh: command not found: help`. Use `man zshbuiltins` for builtins."
-   ],
-   "notes": [],
-   "line": 270
+   "t": "p",
+   "text": "When you do not know the name of a command, `apropos` (the same as `man -k`) searches the one-line descriptions of all manual pages for a keyword. zsh has no `help` command. `run-help` takes its place: by default it opens the manual page, and its card shows how to make it open the right part of the zsh manual for builtins. The [command reference](#zsh-basics/help-commands) has all four cards.",
+   "line": 215
   },
   {
    "t": "h",
@@ -826,220 +333,19 @@
    "line": 286
   },
   {
-   "t": "cmd",
-   "name": "echo",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Print its arguments separated by spaces, followed by a newline.",
-   "syntax": "echo [-n] [-e] [string ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`echo` joins its arguments with single spaces and adds a newline. **zsh's builtin `echo` interprets backslash escapes by default** (`\\t` becomes a tab, `\\n` a newline), unlike bash. `-n` omits the trailing newline. Because behaviour differs between zsh, bash and `/bin/echo`, avoid `echo` for anything with backslashes or text beginning with `-`; use `print -r --` or `printf` there.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "output"
-   ],
-   "see": [
-    "print",
-    "printf"
-   ],
-   "flags": [
-    {
-     "f": "-n",
-     "d": "Do not print the trailing newline."
-    },
-    {
-     "f": "-e",
-     "d": "Interpret escapes (already the default in zsh builtin)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "See the shell variables at work",
-     "code": "echo \"user=$USER shell=$SHELL\"",
-     "out": "",
-     "anat": null,
-     "line": 298
-    },
-    {
-     "kind": "ex",
-     "desc": "Escapes are interpreted in zsh",
-     "code": "echo \"a\\tb\"",
-     "out": "a\tb",
-     "anat": null,
-     "line": 300
-    },
-    {
-     "kind": "pipe",
-     "desc": "Append a timestamped line to a log",
-     "code": "echo \"$(date '+%F %T') backup finished\" | tee -a {{logfile}}",
-     "out": "",
-     "anat": null,
-     "line": 304
-    }
-   ],
-   "gotchas": [
-    "`echo -n` and `echo -e` are not portable across shells. `echo \"$var\"` misbehaves if `$var` starts with `-`."
-   ],
-   "notes": [],
-   "line": 288
+   "t": "p",
+   "text": "`echo` joins its arguments with single spaces and adds a newline. zsh's builtin `echo` also turns backslash escapes into characters, so `echo \"a\\tb\"` prints a tab in zsh where bash prints the backslash and the `t`.",
+   "line": 286
   },
   {
-   "t": "cmd",
-   "name": "print",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "zsh's richer builtin for printing: raw mode, one item per line, prompt escapes and variable output.",
-   "syntax": "print [-rlnP] [--] [arg ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`print` is the zsh builtin you want in scripts. `-r` prints arguments raw (no escape interpretation), `-l` prints **one argument per line** (a quick way to inspect a list or an array), `-n` suppresses the newline, and `-P` expands **prompt escapes** such as `%~` and `%F{blue}`, which is how you test a prompt. `--` ends options so text beginning with `-` prints safely.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "output"
-   ],
-   "see": [
-    "echo",
-    "printf"
-   ],
-   "flags": [
-    {
-     "f": "-r",
-     "d": "Raw: do not interpret backslashes."
-    },
-    {
-     "f": "-l",
-     "d": "Print each argument on its own line."
-    },
-    {
-     "f": "-n",
-     "d": "No trailing newline."
-    },
-    {
-     "f": "-P",
-     "d": "Perform prompt expansion (`%~`, `%n`, colors)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "One file per line from a glob",
-     "code": "print -l ~/lab/*.txt",
-     "out": "",
-     "anat": null,
-     "line": 322
-    },
-    {
-     "kind": "ex",
-     "desc": "Test a prompt string without changing your prompt",
-     "code": "print -P '%F{blue}%~%f %# '",
-     "out": "",
-     "anat": null,
-     "line": 324
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count the entries in your PATH",
-     "code": "print -l $path | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 326
-    },
-    {
-     "kind": "pipe",
-     "desc": "Number the PATH entries",
-     "code": "print -l $path | nl",
-     "out": "",
-     "anat": null,
-     "line": 328
-    }
-   ],
-   "gotchas": [
-    "`print` is zsh-only. A script that must also run in bash or `sh` should use `printf`."
-   ],
-   "notes": [],
-   "line": 310
+   "t": "p",
+   "text": "`print` is zsh's own builtin. `print -l` prints one argument per line, `print -r` leaves backslashes alone, and `print -P` expands prompt escapes such as `%~`, which is how you test a prompt.",
+   "line": 286
   },
   {
-   "t": "cmd",
-   "name": "printf",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Print formatted text using a format string, with no surprises.",
-   "syntax": "printf format [argument ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`printf` copies the format string to the output, replacing each conversion such as `%s` (string), `%d` (integer), `%5.1f` (float) and `%x` (hex) with the next argument. It never adds a newline unless the format contains `\\n`, and it **reuses the format** while arguments remain, so `printf '%s\\n' a b c` prints three lines. It behaves the same in every shell, which makes it the right tool for portable scripts. Numeric conversions are covered in [How computers work](#computers).",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "output"
-   ],
-   "see": [
-    "echo",
-    "print"
-   ],
-   "flags": [
-    {
-     "f": "%s",
-     "d": "A string argument."
-    },
-    {
-     "f": "%d",
-     "d": "A decimal integer."
-    },
-    {
-     "f": "%-12s",
-     "d": "A string left-aligned in a 12-character column."
-    },
-    {
-     "f": "\\n",
-     "d": "Newline (also \\t tab)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Print one item per line",
-     "code": "printf '%s\\n' alpha beta gamma",
-     "out": "",
-     "anat": null,
-     "line": 346
-    },
-    {
-     "kind": "ex",
-     "desc": "A two-column table",
-     "code": "printf '%-12s %s\\n' host status example.com up",
-     "out": "",
-     "anat": null,
-     "line": 348
-    },
-    {
-     "kind": "pipe",
-     "desc": "Format the first three hosts as a table",
-     "code": "head -3 hosts.txt | xargs printf '%-20s ok\\n'",
-     "out": "",
-     "anat": null,
-     "line": 350
-    }
-   ],
-   "gotchas": [
-    "Always give a format string: `printf \"$var\"` treats the contents of `$var` as a format and breaks on `%`. Use `printf '%s\\n' \"$var\"`."
-   ],
-   "notes": [],
-   "line": 334
+   "t": "p",
+   "text": "`printf` fills a format string such as `'%s\\n'` with its arguments and adds no newline unless the format asks for one. It behaves the same in every shell. For text that may contain backslashes or start with `-`, use `print -r --` or `printf` instead of `echo`. The [command reference](#zsh-basics/print-commands) compares the three in detail.",
+   "line": 286
   },
   {
    "t": "h",
@@ -1250,7 +556,7 @@
     ],
     [
      "`{a,b}`",
-     "not a glob but brace expansion, applied first",
+     "not a glob but brace expansion, applied before globbing",
      "`*.{txt,log}`"
     ]
    ],
@@ -1462,7 +768,7 @@
   },
   {
    "t": "p",
-   "text": "You assign with `name=value`, with **no spaces around `=`**, and read with `$name`. A variable you want child programs to see must be exported (see the `export` card below). Parameter expansion has modifiers for defaults and trimming that you will use constantly; the full set is covered in [Scripting](#scripting).",
+   "text": "You assign with `name=value`, with **no spaces around `=`**, and read with `$name`. A variable you want child programs to see must be exported (see [Environment variables](#zsh-basics/env)). Parameter expansion has modifiers for defaults and trimming that you will use constantly; the full set is covered in [Scripting](#scripting).",
    "line": 505
   },
   {
@@ -1680,68 +986,6 @@
    "line": 577
   },
   {
-   "t": "cmd",
-   "name": "autoload",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Mark a function to be loaded from a file on first use, instead of defined up front.",
-   "syntax": "autoload [-Uz] name ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "zsh ships many functions as files in directories listed in the array `$fpath`. `autoload -Uz name` declares the name; the file is read the first time you call it, which keeps start-up fast. `-U` stops alias expansion inside the function and `-z` selects zsh-style loading. You will meet it in `autoload -Uz compinit && compinit` (the completion system) and `autoload -Uz colors && colors`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "functions"
-   ],
-   "see": [
-    "alias",
-    "source"
-   ],
-   "flags": [
-    {
-     "f": "-U",
-     "d": "Suppress alias expansion while loading the function."
-    },
-    {
-     "f": "-z",
-     "d": "Load the function in zsh style."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Turn on the completion system",
-     "code": "autoload -Uz compinit && compinit",
-     "out": "",
-     "anat": null,
-     "line": 589
-    },
-    {
-     "kind": "ex",
-     "desc": "Make your own functions loadable from a folder",
-     "code": "fpath=(~/.zfunc $fpath); autoload -Uz ~/.zfunc/*(.:t)",
-     "out": "",
-     "anat": null,
-     "line": 591
-    },
-    {
-     "kind": "pipe",
-     "desc": "See which directories zsh searches for functions",
-     "code": "print -l $fpath",
-     "out": "",
-     "anat": null,
-     "line": 593
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 579
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Line editing and history",
@@ -1894,19 +1138,19 @@
    "line": 628
   },
   {
+   "t": "p",
+   "text": "Press [[Tab]] after typing `!!` or `!$` and zsh shows the expansion in your line so you can check it before pressing Return. Make that your habit with `sudo !!`.",
+   "line": 640
+  },
+  {
    "t": "ul",
    "items": [
     {
-     "text": "**The `history` and `fc` builtins**, below, to list or edit.",
+     "text": "**The `history` and `fc` builtins** list earlier commands, and `fc` can also open one in your editor and run it again when you save and quit. Their cards follow.",
      "children": []
     }
    ],
    "line": 638
-  },
-  {
-   "t": "p",
-   "text": "Press [[Tab]] after typing `!!` or `!$` and zsh shows the expansion in your line so you can check it before pressing Return. Make that your habit with `sudo !!`.",
-   "line": 640
   },
   {
    "t": "cmd",
@@ -2101,7 +1345,12 @@
   },
   {
    "t": "p",
-   "text": "You need a terminal text editor for config files such as `~/.zshrc`, and later for `git commit` messages and quick fixes on other machines over SSH. **nano** is the gentle one. **vim** is on every machine you will ever SSH into, so learn the escape route even if you never love it. (You will write most code in PyCharm; see [PyCharm in practice](#py-start/pycharm).)",
+   "text": "You need a terminal text editor for configuration files such as `~/.zshrc`, and later for `git commit` messages and quick fixes on other machines over SSH. You will write most code in PyCharm (see [PyCharm in practice](#py-start/pycharm)), but these two editors work in any terminal.",
+   "line": 854
+  },
+  {
+   "t": "p",
+   "text": "**nano** is the gentle one. You type straight into the file, and the bottom two lines list the commands: [[Ctrl+O]] followed by Return saves the file, and [[Ctrl+X]] exits.",
    "line": 854
   },
   {
@@ -2181,6 +1430,11 @@
    ],
    "notes": [],
    "line": 856
+  },
+  {
+   "t": "p",
+   "text": "**vim** is on every machine you will ever SSH into, so learn the escape route even if you never love it. You start in normal mode, where keys are commands. Press `i` to type, Esc to stop typing, then `:wq` and Return to save and quit, or `:q!` to quit without saving.",
+   "line": 854
   },
   {
    "t": "cmd",
@@ -2430,261 +1684,9 @@
    "line": 736
   },
   {
-   "t": "cmd",
-   "name": "export",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Mark a variable so programs started from this shell receive it in their environment.",
-   "syntax": "export NAME[=value] ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "`export NAME=value` sets the variable and marks it for export. From then on, every child process inherits a copy; changes the child makes are not seen by the parent. `export` alone lists the exported variables. A one-shot form, `NAME=value command`, sets the variable only for that single command. Exports last for the shell session, so put the ones you want everywhere into `~/.zprofile` (for `PATH`) or `~/.zshrc`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "environment"
-   ],
-   "see": [
-    "env",
-    "source"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Add a folder of your own scripts to the front of the path",
-     "code": "export PATH=\"$HOME/bin:$PATH\"",
-     "out": "",
-     "anat": null,
-     "line": 742
-    },
-    {
-     "kind": "ex",
-     "desc": "Set a variable for one command only",
-     "code": "LANG=C sort ips.txt | head -3",
-     "out": "",
-     "anat": null,
-     "line": 744
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show which exported variables mention your home folder",
-     "code": "export | grep \"$HOME\"",
-     "out": "",
-     "anat": [
-      {
-       "tok": "export",
-       "exp": "mark for export"
-      },
-      {
-       "tok": "PATH",
-       "exp": "the variable name, no dollar sign when assigning"
-      },
-      {
-       "tok": "=",
-       "exp": "assignment; no spaces on either side"
-      },
-      {
-       "tok": "\"$HOME/bin:$PATH\"",
-       "exp": "new value: the old PATH is appended after your folder, quoted to keep it one word"
-      }
-     ],
-     "line": 746
-    }
-   ],
-   "gotchas": [
-    "`export PATH=...` replaces the whole path. Always include `$PATH` (or `$path` in zsh array form) unless you mean to remove everything else."
-   ],
-   "notes": [],
-   "line": 734
-  },
-  {
-   "t": "cmd",
-   "name": "printenv",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Print environment variables, one named variable or all of them.",
-   "syntax": "printenv [name ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`printenv` shows the environment of the process it runs in, which is inherited from your shell. Given a name it prints only that variable's value (and exits non-zero if it is not set); with no arguments it prints every `NAME=value` pair. It prints only **exported** variables. A shell variable you set without `export` is not part of the environment and does not appear.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "env",
-    "echo"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "One variable",
-     "code": "printenv HOME",
-     "out": "/Users/you",
-     "anat": null,
-     "line": 705
-    },
-    {
-     "kind": "ex",
-     "desc": "Everything, sorted",
-     "code": "printenv | sort",
-     "out": "",
-     "anat": null,
-     "line": 709
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find every variable whose value mentions a folder",
-     "code": "printenv | grep -i 'homebrew'",
-     "out": "",
-     "anat": null,
-     "line": 711
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show variables as names only",
-     "code": "printenv | cut -d= -f1 | sort",
-     "out": "",
-     "anat": null,
-     "line": 713
-    }
-   ],
-   "gotchas": [
-    "`printenv NAME` exits with status 1 when the variable is unset, which makes it usable in `if` tests in scripts."
-   ],
-   "notes": [],
-   "line": 698,
-   "id": "printenv-first"
-  },
-  {
-   "t": "cmd",
-   "name": "env (first look)",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Run a program with a modified environment, or print the environment when given no program.",
-   "syntax": "env [-i] [name=value ...] [command [argument ...]]",
-   "how": [
-    {
-     "t": "p",
-     "text": "With no command, `env` prints the environment, like `printenv`. With a command, it first changes the environment for that one command and then runs it: `name=value` sets or overrides a variable, and `-i` starts from an empty environment. It leaves your shell untouched, which makes it the right tool to test how a program behaves under different settings.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "printenv",
-    "export"
-   ],
-   "flags": [
-    {
-     "f": "-i",
-     "d": "Start with an empty environment."
-    },
-    {
-     "f": "-u NAME",
-     "d": "Remove NAME from the environment for this command (BSD and GNU)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Run one command with a changed variable",
-     "code": "env LANG=C date",
-     "out": "",
-     "anat": null,
-     "line": 728
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check what a clean environment contains",
-     "code": "env -i /usr/bin/env | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 730
-    }
-   ],
-   "gotchas": [
-    "`env -i` removes `PATH` too, so inside it you must name programs by their full paths."
-   ],
-   "notes": [],
-   "line": 719,
-   "id": "env-first"
-  },
-  {
-   "t": "cmd",
-   "name": "env",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Print the environment, or run a command with a modified one.",
-   "syntax": "env [-i] [NAME=value ...] [command [args ...]]",
-   "how": [
-    {
-     "t": "p",
-     "text": "With no arguments `env` prints every exported variable, one `NAME=value` per line. With assignments and a command, it runs the command with those variables set. `-i` starts the command with an **empty** environment, the best way to test whether a script depends on something it did not declare. `printenv NAME` prints just the value of one variable and exits non-zero if it is not set.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "environment"
-   ],
-   "see": [
-    "export",
-    "printenv"
-   ],
-   "flags": [
-    {
-     "f": "-i",
-     "d": "Start with an empty environment."
-    },
-    {
-     "f": "-u NAME",
-     "d": "Remove NAME from the command's environment."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "See the values the shell passes down",
-     "code": "env | sort | head",
-     "out": "",
-     "anat": null,
-     "line": 768
-    },
-    {
-     "kind": "ex",
-     "desc": "Run a command in a clean environment",
-     "code": "env -i /bin/sh -c 'echo \"PATH is [$PATH]\"'",
-     "out": "",
-     "anat": null,
-     "line": 770
-    },
-    {
-     "kind": "pipe",
-     "desc": "Get one value for use in another command",
-     "code": "printenv HOME | xargs ls",
-     "out": "",
-     "anat": null,
-     "line": 772
-    },
-    {
-     "kind": "pipe",
-     "desc": "Number of exported variables",
-     "code": "env | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 774
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 757,
-   "id": "zsh-env"
+   "t": "p",
+   "text": "To inspect the environment, `printenv NAME` prints one variable and `printenv` alone prints them all. `env` runs a single command with a changed environment, and prints the whole environment when you give it no command. The [command reference](#zsh-basics/env-commands) has the cards for `export`, `printenv` and `env`.",
+   "line": 736
   },
   {
    "t": "h",
@@ -2761,225 +1763,9 @@
    "line": 800
   },
   {
-   "t": "cmd",
-   "name": "source",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Run the commands in a file inside the current shell, so its variables, aliases and functions stay.",
-   "syntax": "source file [args]      . file [args]",
-   "how": [
-    {
-     "t": "p",
-     "text": "Running `./script.zsh` starts a **child** process, which cannot change your shell. `source file` (or its short form `. file`) reads the file and executes each line *in your shell*, so assignments, `cd`, aliases, functions and options take effect. It is how you reload `~/.zshrc` after editing it, and how a project can provide a set of environment variables.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "config"
-   ],
-   "see": [
-    "export",
-    "alias"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Reload your configuration",
-     "code": "source ~/.zshrc",
-     "out": "",
-     "anat": null,
-     "line": 811
-    },
-    {
-     "kind": "ex",
-     "desc": "Load variables from a file for this session",
-     "code": "source {{file}}",
-     "out": "",
-     "anat": null,
-     "line": 813
-    },
-    {
-     "kind": "pipe",
-     "desc": "Load only the alias lines from a file",
-     "code": "source <(grep '^alias ' {{file}})",
-     "out": "",
-     "anat": null,
-     "line": 815
-    }
-   ],
-   "gotchas": [
-    "A syntax error in `.zshrc` stops the rest of the file from loading. Test with `zsh -n ~/.zshrc` (syntax check only, nothing is run) before opening a new tab."
-   ],
-   "notes": [],
-   "line": 803
-  },
-  {
-   "t": "cmd",
-   "name": "zsh",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Start a new zsh shell, run a command or script with it, or check its syntax.",
-   "syntax": "zsh [-fnixl] [-c command] [script [args]]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`zsh` with no arguments starts a nested interactive shell; `exit` returns to the previous one. `zsh -c 'command'` runs one command string and exits, which is how you try snippets in isolation. `zsh script.zsh` runs a file without needing the execute bit. `-f` starts with **no startup files**, a clean shell to test whether a problem comes from your own configuration. `-n` only checks syntax. `-x` prints each command as it runs, with expansions applied.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "shell",
-    "start"
-   ],
-   "see": [
-    "source",
-    "exit"
-   ],
-   "flags": [
-    {
-     "f": "-c CMD",
-     "d": "Run CMD and exit."
-    },
-    {
-     "f": "-n",
-     "d": "Read the commands but do not execute them (syntax check)."
-    },
-    {
-     "f": "-x",
-     "d": "Trace: print each command before it runs."
-    },
-    {
-     "f": "-f",
-     "d": "Do not read startup files (clean shell for debugging)."
-    },
-    {
-     "f": "-i",
-     "d": "Force interactive mode."
-    },
-    {
-     "f": "-l",
-     "d": "Act as a login shell."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Test a command in a clean shell",
-     "code": "zsh -f -c 'print -l ~/lab/*.txt'",
-     "out": "",
-     "anat": null,
-     "line": 835
-    },
-    {
-     "kind": "ex",
-     "desc": "Syntax-check your configuration",
-     "code": "zsh -n ~/.zshrc && echo \"syntax ok\"",
-     "out": "",
-     "anat": null,
-     "line": 837
-    },
-    {
-     "kind": "pipe",
-     "desc": "Time how long your shell takes to start",
-     "code": "time zsh -i -c exit",
-     "out": "",
-     "anat": null,
-     "line": 839
-    },
-    {
-     "kind": "pipe",
-     "desc": "See every command a script runs",
-     "code": "zsh -x ./{{script}} 2>&1 | head -20",
-     "out": "",
-     "anat": null,
-     "line": 841
-    }
-   ],
-   "gotchas": [
-    "`zsh -f` is the first thing to try when \"it works on my machine\" fails: if the problem disappears, a line in your own `~/.zshrc` or `~/.zshenv` is the cause."
-   ],
-   "notes": [],
-   "line": 821
-  },
-  {
-   "t": "cmd",
-   "name": "exit",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Leave the current shell (or script) with an exit status.",
-   "syntax": "exit [status]",
-   "how": [
-    {
-     "t": "p",
-     "text": "In an interactive shell `exit` (or [[Ctrl+D]] on an empty line) ends the session and closes the tab if it was the last one. In a script `exit N` stops the script and reports status `N` (0 means success) to whoever ran it. If you have stopped or background jobs, zsh warns once (\"you have suspended jobs\") and exits if you repeat it. Inside a nested shell started with `zsh`, `exit` only returns to the parent.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin"
-   ],
-   "see": [
-    "zsh"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Leave with a failure status in a script",
-     "code": "[[ -f config.txt ]] || { echo \"config.txt missing\" >&2; exit 1; }",
-     "out": "",
-     "anat": null,
-     "line": 855
-    },
-    {
-     "kind": "ex",
-     "desc": "See the status of the last command",
-     "code": "ls /nonexistent; echo $?",
-     "out": "",
-     "anat": null,
-     "line": 857
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 847
-  },
-  {
-   "t": "cmd",
-   "name": "clear",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Clear the terminal screen.",
-   "syntax": "clear",
-   "how": [
-    {
-     "t": "p",
-     "text": "`clear` asks the terminal to erase the visible text and move the prompt to the top. In Terminal.app, [[Cmd+K]] also clears the scrollback, and [[Ctrl+L]] clears the screen but keeps the line you are typing and the scrollback, which makes it the one to use while editing a command. Clearing hides output; it does not delete history or files.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "terminal"
-   ],
-   "see": [
-    "exit"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Clear the screen",
-     "code": "clear",
-     "out": "",
-     "anat": null,
-     "line": 870
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 862
+   "t": "p",
+   "text": "After you edit `~/.zshrc`, `source ~/.zshrc` runs it in the current shell, so its variables, aliases and functions take effect without a new tab. `zsh -n file` checks a file's syntax without running it, and `exit` leaves the current shell. The [command reference](#zsh-basics/session-commands) has these cards with `clear` and `autoload`.",
+   "line": 800
   },
   {
    "t": "h",
@@ -3002,13 +1788,18 @@
   },
   {
    "t": "p",
+   "text": "`autoload -Uz compinit` marks `compinit` as a function to load from its file in `$fpath` the first time it is called, which keeps start-up fast. `&& compinit` then calls it.",
+   "line": 879
+  },
+  {
+   "t": "p",
    "text": "`zstyle` configures completion by *context*. The first line after `compinit` makes repeated [[Tab]] presses open a selectable menu; the second makes lower-case input match upper-case names. After `brew install` of a tool, completion scripts are installed to `$(brew --prefix)/share/zsh/site-functions`; add it to `fpath` before `compinit`: `fpath=($(brew --prefix)/share/zsh/site-functions $fpath)`.",
    "line": 885
   },
   {
    "t": "h",
    "level": 2,
-   "text": "Prompt customization",
+   "text": "Prompt customisation",
    "id": "prompt",
    "line": 887
   },
@@ -3054,7 +1845,7 @@
     ],
     [
      "`%F{blue}` ... `%f`",
-     "start and stop a foreground color (names or numbers 0-255)"
+     "start and stop a foreground colour (names or numbers 0-255)"
     ],
     [
      "`%B` ... `%b`",
@@ -3070,7 +1861,7 @@
   },
   {
    "t": "anatomy",
-   "title": "A prompt with a status-colored symbol",
+   "title": "A prompt with a status-coloured symbol",
    "tokens": [
     {
      "tok": "PROMPT='",
@@ -3078,7 +1869,7 @@
     },
     {
      "tok": "%F{green}%n@%m%f",
-     "exp": "green user@host, then reset color"
+     "exp": "green user@host, then reset colour"
     },
     {
      "tok": "%F{blue}%~%f",
@@ -3090,7 +1881,7 @@
     },
     {
      "tok": "%#%f",
-     "exp": "the % or # symbol, then reset the color"
+     "exp": "the % or # symbol, then reset the colour"
     },
     {
      "tok": "' '",
@@ -3312,7 +2103,7 @@
     }
    ],
    "hints": [
-    "zsh does not split unquoted variables. Braces expand before anything else."
+    "zsh does not split unquoted variables. Braces expand into separate words, combined left to right."
    ],
    "solution": "[a b]\na1 a2 b1 b2\n$HOME 5\nx z 3\n/Users/yourname/lab",
    "why": [
@@ -3678,7 +2469,7 @@
     },
     {
      "t": "p",
-     "text": "`CLICOLOR=1` turns on colors in macOS `ls` for every call, so you do not need an alias for `ls -G`.",
+     "text": "`CLICOLOR=1` turns on colours in macOS `ls` for every call, so you do not need an alias for `ls -G`.",
      "line": 1131
     },
     {
@@ -3747,6 +2538,1317 @@
   {
    "t": "h",
    "level": 2,
+   "text": "Command reference",
+   "id": "commands",
+   "line": 1176
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Finding commands",
+   "id": "find-commands",
+   "line": 1176
+  },
+  {
+   "t": "cmd",
+   "name": "type",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Show what a name resolves to: alias, function, builtin, reserved word or file.",
+   "syntax": "type [-a] name ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "In zsh, `type` is the builtin `whence -v`. It applies the lookup order from [How zsh finds a command](#zsh-basics/resolve) and reports the first match. `-a` reports **every** match in order, which is how you discover that Homebrew's program shadows the system one. It is read-only and safe to run on anything.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "resolve"
+   ],
+   "see": [
+    "which",
+    "whence",
+    "command"
+   ],
+   "flags": [
+    {
+     "f": "-a",
+     "d": "Show all matches, not just the first."
+    },
+    {
+     "f": "-w",
+     "d": "Print only the kind of word (alias, builtin, command, function, reserved)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "What is `cd`?",
+     "code": "type cd",
+     "out": "cd is a shell builtin",
+     "anat": null,
+     "line": 105
+    },
+    {
+     "kind": "ex",
+     "desc": "Everything named python3 on the PATH",
+     "code": "type -a python3",
+     "out": "python3 is /opt/homebrew/bin/python3\npython3 is /usr/bin/python3",
+     "anat": null,
+     "line": 109
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print only the paths of all matches",
+     "code": "type -a python3 | awk '{print $NF}'",
+     "out": "",
+     "anat": null,
+     "line": 114
+    },
+    {
+     "kind": "pipe",
+     "desc": "Test whether a tool is installed",
+     "code": "type jq > /dev/null 2>&1 && echo \"jq is installed\" || echo \"jq is missing\"",
+     "out": "",
+     "anat": null,
+     "line": 116
+    }
+   ],
+   "gotchas": [
+    "`type -a` lists the match the shell uses *first*. Seeing the same program twice usually means it exists in two PATH directories, such as `/bin/ls` and `/usr/bin/ls`."
+   ],
+   "notes": [],
+   "line": 95
+  },
+  {
+   "t": "cmd",
+   "name": "which",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Show how a command name will be resolved; in zsh it is a builtin that also prints aliases and function bodies.",
+   "syntax": "which [-a] name ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "In zsh, `which` is a builtin equal to `whence -c`. It prints the path for a file command, the definition for an alias or function, and `name: shell built-in command` for builtins. Do not confuse it with the external `/usr/bin/which` that macOS also ships, which searches only `$PATH` and prints just a path. In an interactive zsh the builtin wins.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "resolve"
+   ],
+   "see": [
+    "type",
+    "whence",
+    "command"
+   ],
+   "flags": [
+    {
+     "f": "-a",
+     "d": "Print all matches in `$PATH`, not just the first."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Where is awk?",
+     "code": "which awk",
+     "out": "/usr/bin/awk",
+     "anat": null,
+     "line": 131
+    },
+    {
+     "kind": "ex",
+     "desc": "Show the body of a function you defined",
+     "code": "which mkcd",
+     "out": "mkcd () {\n\tmkdir -p -- \"$1\" && cd -- \"$1\"\n}",
+     "anat": null,
+     "line": 135
+    },
+    {
+     "kind": "pipe",
+     "desc": "Open the script behind a command in your editor, if it is a file",
+     "code": "nano $(command -v {{cmd}})",
+     "out": "",
+     "anat": null,
+     "line": 141
+    }
+   ],
+   "gotchas": [
+    "`which` in a shell *script* run by `sh` or bash uses the external program with different output. In scripts use `command -v`."
+   ],
+   "notes": [],
+   "line": 122
+  },
+  {
+   "t": "cmd",
+   "name": "whence",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "zsh's lookup builtin: report how names are resolved, in terse or verbose form.",
+   "syntax": "whence [-vacwfp] name ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "`whence name` prints the path of a file command, or the name itself for builtins and reserved words. `-v` gives a sentence (this is what `type` does), `-c` prints the definition of aliases and functions (what `which` does), `-a` lists all matches, `-w` prints just the word type, and `-p` considers only files in `$PATH`, skipping aliases, functions and builtins.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "resolve"
+   ],
+   "see": [
+    "type",
+    "which",
+    "command"
+   ],
+   "flags": [
+    {
+     "f": "-v",
+     "d": "Verbose, one sentence per name."
+    },
+    {
+     "f": "-a",
+     "d": "Show every match along the path."
+    },
+    {
+     "f": "-w",
+     "d": "Print the word type: `alias`, `builtin`, `command`, `function`, `reserved`."
+    },
+    {
+     "f": "-p",
+     "d": "Look only in `$PATH`."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Classify a list of words",
+     "code": "whence -w ls cd if echo",
+     "out": "ls: command\ncd: builtin\nif: reserved\necho: builtin",
+     "anat": null,
+     "line": 159
+    },
+    {
+     "kind": "pipe",
+     "desc": "List which of several tools are missing",
+     "code": "for t in jq nmap wget tree; do whence -p $t > /dev/null || echo \"missing: $t\"; done",
+     "out": "",
+     "anat": null,
+     "line": 166
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 147
+  },
+  {
+   "t": "cmd",
+   "name": "command",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Run a command bypassing aliases and functions, or ask how a name would resolve.",
+   "syntax": "command [-v | -V | -p] name [args...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`command name args` runs `name` while skipping any alias or function of that name. That is how a function named `ls` can still call the real one without recursing. `command -v name` prints how the name resolves and **succeeds or fails by exit status**, which makes it the portable way to test whether something exists in scripts that must work in bash and zsh. `-p` searches a default `PATH` that is guaranteed to find the system utilities.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "resolve"
+   ],
+   "see": [
+    "type",
+    "builtin"
+   ],
+   "flags": [
+    {
+     "f": "-v",
+     "d": "Print how the name would be used (a path, an alias, a builtin name); exit status 1 if it is not found."
+    },
+    {
+     "f": "-V",
+     "d": "Verbose version of `-v`."
+    },
+    {
+     "f": "-p",
+     "d": "Use a default PATH, to find the standard utilities."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Test for a tool in a script",
+     "code": "command -v jq > /dev/null || { echo \"install jq first\" >&2; exit 1; }",
+     "out": "",
+     "anat": null,
+     "line": 182
+    },
+    {
+     "kind": "ex",
+     "desc": "Run the real ls even if you aliased it",
+     "code": "command ls",
+     "out": "",
+     "anat": null,
+     "line": 184
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print only the paths of several commands that exist",
+     "code": "for t in git curl dig; do command -v $t; done",
+     "out": "",
+     "anat": null,
+     "line": 186
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 171
+  },
+  {
+   "t": "cmd",
+   "name": "builtin",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Force the shell's own builtin version of a command, skipping functions and external files.",
+   "syntax": "builtin name [args...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Some names exist both as builtins and as files (`echo`, `printf`, `kill`, `test`). A function or alias of the same name hides the builtin. `builtin name` calls the builtin directly. It is mainly used inside a function that wraps a builtin, for example a `cd` function that logs directories and then calls `builtin cd \"$@\"`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "resolve"
+   ],
+   "see": [
+    "command",
+    "type"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Wrap cd without recursing",
+     "code": "cd() { builtin cd \"$@\" && echo \"now in $PWD\"; }",
+     "out": "",
+     "anat": null,
+     "line": 199
+    },
+    {
+     "kind": "ex",
+     "desc": "Force the builtin echo",
+     "code": "builtin echo hello",
+     "out": "",
+     "anat": null,
+     "line": 201
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 191
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Getting help",
+   "id": "help-commands",
+   "line": 1176
+  },
+  {
+   "t": "cmd",
+   "name": "man",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Open the manual page for a command in a pager.",
+   "syntax": "man [section] name      man -k keyword      man -f name",
+   "how": [
+    {
+     "t": "p",
+     "text": "`man name` finds the page in the manual path and shows it through `less`. Pages are grouped by **section**: 1 user commands, 2 system calls, 3 library functions, 5 file formats, 8 system administration. The same name may exist in several sections, as with `man 5 crontab` (the file format) versus `man 1 crontab` (the command), so you choose with the section number. Read the SYNOPSIS first: square brackets mean optional, `|` means choose one, and `...` means repeatable.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "help",
+    "manual"
+   ],
+   "see": [
+    "apropos",
+    "whatis",
+    "run-help"
+   ],
+   "flags": [
+    {
+     "f": "-k WORD",
+     "d": "Search page names and one-line descriptions for WORD (same as `apropos`)."
+    },
+    {
+     "f": "-f NAME",
+     "d": "Show the one-line description of NAME (same as `whatis`)."
+    },
+    {
+     "f": "-P CMD",
+     "d": "Use CMD instead of `less` as the pager (`man -P cat ls` dumps the whole page)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "The manual for ls",
+     "code": "man ls",
+     "out": "",
+     "anat": null,
+     "line": 228
+    },
+    {
+     "kind": "ex",
+     "desc": "A page from a specific section",
+     "code": "man 5 crontab",
+     "out": "",
+     "anat": null,
+     "line": 230
+    },
+    {
+     "kind": "pipe",
+     "desc": "Save a page as plain text for searching, stripping the bold formatting",
+     "code": "man ls | col -b > ls-man.txt",
+     "out": "",
+     "anat": null,
+     "line": 232
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find which man pages mention a word, then count them",
+     "code": "man -k 'packet' | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 234
+    }
+   ],
+   "gotchas": [
+    "macOS man pages describe BSD behaviour. A flag you found on a Linux blog may not exist; the page is the truth for your machine."
+   ],
+   "notes": [],
+   "line": 217
+  },
+  {
+   "t": "cmd",
+   "name": "apropos",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Search the one-line descriptions of all manual pages for a keyword.",
+   "syntax": "apropos keyword ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "`apropos` (also `man -k`) consults an index of every page's NAME line. It is how you answer \"what is the command that does X?\" when you do not know the name. Results look like `name(section) - description`. Search with one or two plain words and narrow from there. If it prints nothing for something that should exist, the index may be stale or missing on your system.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "help",
+    "manual"
+   ],
+   "see": [
+    "man",
+    "whatis"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Which commands deal with checksums?",
+     "code": "apropos checksum",
+     "out": "",
+     "anat": null,
+     "line": 248
+    },
+    {
+     "kind": "pipe",
+     "desc": "List only the command names that match",
+     "code": "apropos checksum | awk '{print $1}' | head",
+     "out": "",
+     "anat": null,
+     "line": 250
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 240
+  },
+  {
+   "t": "cmd",
+   "name": "whatis",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Print the one-line description of a command.",
+   "syntax": "whatis name ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "`whatis` looks up the NAME line of the manual page. Use it for a quick reminder of what an unfamiliar program does without opening the full page.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "help",
+    "manual"
+   ],
+   "see": [
+    "man",
+    "apropos"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "What are these?",
+     "code": "whatis ls dig awk",
+     "out": "",
+     "anat": null,
+     "line": 263
+    },
+    {
+     "kind": "pipe",
+     "desc": "Describe every program in a folder on your PATH",
+     "code": "ls /usr/bin | head -5 | xargs whatis 2>/dev/null",
+     "out": "",
+     "anat": null,
+     "line": 265
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 255
+  },
+  {
+   "t": "cmd",
+   "name": "run-help",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Show help for the command under the cursor; zsh's answer to bash's help builtin.",
+   "syntax": "run-help name      (or press Esc then h while typing a command)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Bash has a `help` builtin; **zsh has no `help` command**. In an interactive zsh, `run-help` is by default just an alias for `man`. If you run `unalias run-help` and `autoload -Uz run-help`, it becomes smarter: it opens the page for external commands, and for builtins and reserved words it shows the right section of the zsh manual. Bound to `Esc` then `h`, it works on a half-typed line: type `git commit`, press `Esc` `h`, and the page opens; when you leave it your line is still there.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "help",
+    "zsh"
+   ],
+   "see": [
+    "man"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Make run-help smart, then use it on a builtin",
+     "code": "unalias run-help 2>/dev/null; autoload -Uz run-help; run-help setopt",
+     "out": "",
+     "anat": null,
+     "line": 278
+    }
+   ],
+   "gotchas": [
+    "Typing `help` in zsh gives `zsh: command not found: help`. Use `man zshbuiltins` for builtins."
+   ],
+   "notes": [],
+   "line": 270
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Printing text",
+   "id": "print-commands",
+   "line": 1176
+  },
+  {
+   "t": "cmd",
+   "name": "echo",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Print its arguments separated by spaces, followed by a newline.",
+   "syntax": "echo [-n] [-e] [string ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`echo` joins its arguments with single spaces and adds a newline. **zsh's builtin `echo` interprets backslash escapes by default** (`\\t` becomes a tab, `\\n` a newline), unlike bash. `-n` omits the trailing newline. Because behaviour differs between zsh, bash and `/bin/echo`, avoid `echo` for anything with backslashes or text beginning with `-`; use `print -r --` or `printf` there.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "output"
+   ],
+   "see": [
+    "print",
+    "printf"
+   ],
+   "flags": [
+    {
+     "f": "-n",
+     "d": "Do not print the trailing newline."
+    },
+    {
+     "f": "-e",
+     "d": "Interpret escapes (already the default in zsh builtin)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "See the shell variables at work",
+     "code": "echo \"user=$USER shell=$SHELL\"",
+     "out": "",
+     "anat": null,
+     "line": 298
+    },
+    {
+     "kind": "ex",
+     "desc": "Escapes are interpreted in zsh",
+     "code": "echo \"a\\tb\"",
+     "out": "a\tb",
+     "anat": null,
+     "line": 300
+    },
+    {
+     "kind": "pipe",
+     "desc": "Append a timestamped line to a log",
+     "code": "echo \"$(date '+%F %T') backup finished\" | tee -a {{logfile}}",
+     "out": "",
+     "anat": null,
+     "line": 304
+    }
+   ],
+   "gotchas": [
+    "`echo -n` and `echo -e` are not portable across shells. `echo \"$var\"` misbehaves if `$var` starts with `-`."
+   ],
+   "notes": [],
+   "line": 288
+  },
+  {
+   "t": "cmd",
+   "name": "print",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "zsh's richer builtin for printing: raw mode, one item per line, prompt escapes and variable output.",
+   "syntax": "print [-rlnP] [--] [arg ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`print` is the zsh builtin you want in scripts. `-r` prints arguments raw (no escape interpretation), `-l` prints **one argument per line** (a quick way to inspect a list or an array), `-n` suppresses the newline, and `-P` expands **prompt escapes** such as `%~` and `%F{blue}`, which is how you test a prompt. `--` ends options so text beginning with `-` prints safely.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "output"
+   ],
+   "see": [
+    "echo",
+    "printf"
+   ],
+   "flags": [
+    {
+     "f": "-r",
+     "d": "Raw: do not interpret backslashes."
+    },
+    {
+     "f": "-l",
+     "d": "Print each argument on its own line."
+    },
+    {
+     "f": "-n",
+     "d": "No trailing newline."
+    },
+    {
+     "f": "-P",
+     "d": "Perform prompt expansion (`%~`, `%n`, colours)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "One file per line from a glob",
+     "code": "print -l ~/lab/*.txt",
+     "out": "",
+     "anat": null,
+     "line": 322
+    },
+    {
+     "kind": "ex",
+     "desc": "Test a prompt string without changing your prompt",
+     "code": "print -P '%F{blue}%~%f %# '",
+     "out": "",
+     "anat": null,
+     "line": 324
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count the entries in your PATH",
+     "code": "print -l $path | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 326
+    },
+    {
+     "kind": "pipe",
+     "desc": "Number the PATH entries",
+     "code": "print -l $path | nl",
+     "out": "",
+     "anat": null,
+     "line": 328
+    }
+   ],
+   "gotchas": [
+    "`print` is zsh-only. A script that must also run in bash or `sh` should use `printf`."
+   ],
+   "notes": [],
+   "line": 310
+  },
+  {
+   "t": "cmd",
+   "name": "printf",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Print formatted text using a format string, with no surprises.",
+   "syntax": "printf format [argument ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`printf` copies the format string to the output, replacing each conversion such as `%s` (string), `%d` (integer), `%5.1f` (float) and `%x` (hex) with the next argument. It never adds a newline unless the format contains `\\n`, and it **reuses the format** while arguments remain, so `printf '%s\\n' a b c` prints three lines. It behaves the same in every shell, which makes it the right tool for portable scripts. Numeric conversions are covered in [How computers work](#computers).",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "output"
+   ],
+   "see": [
+    "echo",
+    "print"
+   ],
+   "flags": [
+    {
+     "f": "%s",
+     "d": "A string argument."
+    },
+    {
+     "f": "%d",
+     "d": "A decimal integer."
+    },
+    {
+     "f": "%-12s",
+     "d": "A string left-aligned in a 12-character column."
+    },
+    {
+     "f": "\\n",
+     "d": "Newline (also \\t tab)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Print one item per line",
+     "code": "printf '%s\\n' alpha beta gamma",
+     "out": "",
+     "anat": null,
+     "line": 346
+    },
+    {
+     "kind": "ex",
+     "desc": "A two-column table",
+     "code": "printf '%-12s %s\\n' host status example.com up",
+     "out": "",
+     "anat": null,
+     "line": 348
+    },
+    {
+     "kind": "pipe",
+     "desc": "Format the first three hosts as a table",
+     "code": "head -3 hosts.txt | xargs printf '%-20s ok\\n'",
+     "out": "",
+     "anat": null,
+     "line": 350
+    }
+   ],
+   "gotchas": [
+    "Always give a format string: `printf \"$var\"` treats the contents of `$var` as a format and breaks on `%`. Use `printf '%s\\n' \"$var\"`."
+   ],
+   "notes": [],
+   "line": 334
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Variables and the environment",
+   "id": "env-commands",
+   "line": 1176
+  },
+  {
+   "t": "cmd",
+   "name": "export",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Mark a variable so programs started from this shell receive it in their environment.",
+   "syntax": "export NAME[=value] ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "`export NAME=value` sets the variable and marks it for export. From then on, every child process inherits a copy; changes the child makes are not seen by the parent. `export` alone lists the exported variables. A one-shot form, `NAME=value command`, sets the variable only for that single command. Exports last for the shell session, so put the ones you want everywhere into `~/.zprofile` (for `PATH`) or `~/.zshrc`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "environment"
+   ],
+   "see": [
+    "env",
+    "source"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Add a folder of your own scripts to the front of the path",
+     "code": "export PATH=\"$HOME/bin:$PATH\"",
+     "out": "",
+     "anat": null,
+     "line": 742
+    },
+    {
+     "kind": "ex",
+     "desc": "Set a variable for one command only",
+     "code": "LANG=C sort ips.txt | head -3",
+     "out": "",
+     "anat": null,
+     "line": 744
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show which exported variables mention your home folder",
+     "code": "export | grep \"$HOME\"",
+     "out": "",
+     "anat": [
+      {
+       "tok": "export",
+       "exp": "mark for export"
+      },
+      {
+       "tok": "PATH",
+       "exp": "the variable name, no dollar sign when assigning"
+      },
+      {
+       "tok": "=",
+       "exp": "assignment; no spaces on either side"
+      },
+      {
+       "tok": "\"$HOME/bin:$PATH\"",
+       "exp": "new value: the old PATH is appended after your folder, quoted to keep it one word"
+      }
+     ],
+     "line": 746
+    }
+   ],
+   "gotchas": [
+    "`export PATH=...` replaces the whole path. Always include `$PATH` (or `$path` in zsh array form) unless you mean to remove everything else."
+   ],
+   "notes": [],
+   "line": 734
+  },
+  {
+   "t": "cmd",
+   "name": "printenv",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Print environment variables, one named variable or all of them.",
+   "syntax": "printenv [name ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`printenv` shows the environment of the process it runs in, which is inherited from your shell. Given a name it prints only that variable's value (and exits non-zero if it is not set); with no arguments it prints every `NAME=value` pair. It prints only **exported** variables. A shell variable you set without `export` is not part of the environment and does not appear.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "env",
+    "echo"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "One variable",
+     "code": "printenv HOME",
+     "out": "/Users/you",
+     "anat": null,
+     "line": 705
+    },
+    {
+     "kind": "ex",
+     "desc": "Everything, sorted",
+     "code": "printenv | sort",
+     "out": "",
+     "anat": null,
+     "line": 709
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find every variable whose value mentions a folder",
+     "code": "printenv | grep -i 'homebrew'",
+     "out": "",
+     "anat": null,
+     "line": 711
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show variables as names only",
+     "code": "printenv | cut -d= -f1 | sort",
+     "out": "",
+     "anat": null,
+     "line": 713
+    }
+   ],
+   "gotchas": [
+    "`printenv NAME` exits with status 1 when the variable is unset, which makes it usable in `if` tests in scripts."
+   ],
+   "notes": [],
+   "line": 698,
+   "id": "printenv-first"
+  },
+  {
+   "t": "cmd",
+   "name": "env (first look)",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Run a program with a modified environment, or print the environment when given no program.",
+   "syntax": "env [-i] [name=value ...] [command [argument ...]]",
+   "how": [
+    {
+     "t": "p",
+     "text": "With no command, `env` prints the environment, like `printenv`. With a command, it first changes the environment for that one command and then runs it: `name=value` sets or overrides a variable, and `-i` starts from an empty environment. It leaves your shell untouched, which makes it the right tool to test how a program behaves under different settings.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "printenv",
+    "export"
+   ],
+   "flags": [
+    {
+     "f": "-i",
+     "d": "Start with an empty environment."
+    },
+    {
+     "f": "-u NAME",
+     "d": "Remove NAME from the environment for this command (BSD and GNU)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Run one command with a changed variable",
+     "code": "env LANG=C date",
+     "out": "",
+     "anat": null,
+     "line": 728
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check what a clean environment contains",
+     "code": "env -i /usr/bin/env | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 730
+    }
+   ],
+   "gotchas": [
+    "`env -i` removes `PATH` too, so inside it you must name programs by their full paths."
+   ],
+   "notes": [],
+   "line": 719,
+   "id": "env-first"
+  },
+  {
+   "t": "cmd",
+   "name": "env",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Print the environment, or run a command with a modified one.",
+   "syntax": "env [-i] [NAME=value ...] [command [args ...]]",
+   "how": [
+    {
+     "t": "p",
+     "text": "With no arguments `env` prints every exported variable, one `NAME=value` per line. With assignments and a command, it runs the command with those variables set. `-i` starts the command with an **empty** environment, the best way to test whether a script depends on something it did not declare. `printenv NAME` prints just the value of one variable and exits non-zero if it is not set.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "environment"
+   ],
+   "see": [
+    "export",
+    "printenv"
+   ],
+   "flags": [
+    {
+     "f": "-i",
+     "d": "Start with an empty environment."
+    },
+    {
+     "f": "-u NAME",
+     "d": "Remove NAME from the command's environment."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "See the values the shell passes down",
+     "code": "env | sort | head",
+     "out": "",
+     "anat": null,
+     "line": 768
+    },
+    {
+     "kind": "ex",
+     "desc": "Run a command in a clean environment",
+     "code": "env -i /bin/sh -c 'echo \"PATH is [$PATH]\"'",
+     "out": "",
+     "anat": null,
+     "line": 770
+    },
+    {
+     "kind": "pipe",
+     "desc": "Get one value for use in another command",
+     "code": "printenv HOME | xargs ls",
+     "out": "",
+     "anat": null,
+     "line": 772
+    },
+    {
+     "kind": "pipe",
+     "desc": "Number of exported variables",
+     "code": "env | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 774
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 757,
+   "id": "zsh-env"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Shells and startup files",
+   "id": "session-commands",
+   "line": 1176
+  },
+  {
+   "t": "cmd",
+   "name": "source",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Run the commands in a file inside the current shell, so its variables, aliases and functions stay.",
+   "syntax": "source file [args]      . file [args]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Running `./script.zsh` starts a **child** process, which cannot change your shell. `source file` (or its short form `. file`) reads the file and executes each line *in your shell*, so assignments, `cd`, aliases, functions and options take effect. It is how you reload `~/.zshrc` after editing it, and how a project can provide a set of environment variables.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "config"
+   ],
+   "see": [
+    "export",
+    "alias"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Reload your configuration",
+     "code": "source ~/.zshrc",
+     "out": "",
+     "anat": null,
+     "line": 811
+    },
+    {
+     "kind": "ex",
+     "desc": "Load variables from a file for this session",
+     "code": "source {{file}}",
+     "out": "",
+     "anat": null,
+     "line": 813
+    },
+    {
+     "kind": "pipe",
+     "desc": "Load only the alias lines from a file",
+     "code": "source <(grep '^alias ' {{file}})",
+     "out": "",
+     "anat": null,
+     "line": 815
+    }
+   ],
+   "gotchas": [
+    "A syntax error in `.zshrc` stops the rest of the file from loading. Test with `zsh -n ~/.zshrc` (syntax check only, nothing is run) before opening a new tab."
+   ],
+   "notes": [],
+   "line": 803
+  },
+  {
+   "t": "cmd",
+   "name": "zsh",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Start a new zsh shell, run a command or script with it, or check its syntax.",
+   "syntax": "zsh [-fnixl] [-c command] [script [args]]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`zsh` with no arguments starts a nested interactive shell; `exit` returns to the previous one. `zsh -c 'command'` runs one command string and exits, which is how you try snippets in isolation. `zsh script.zsh` runs a file without needing the execute bit. `-f` starts with **no startup files**, a clean shell to test whether a problem comes from your own configuration. `-n` only checks syntax. `-x` prints each command as it runs, with expansions applied.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "shell",
+    "start"
+   ],
+   "see": [
+    "source",
+    "exit"
+   ],
+   "flags": [
+    {
+     "f": "-c CMD",
+     "d": "Run CMD and exit."
+    },
+    {
+     "f": "-n",
+     "d": "Read the commands but do not execute them (syntax check)."
+    },
+    {
+     "f": "-x",
+     "d": "Trace: print each command before it runs."
+    },
+    {
+     "f": "-f",
+     "d": "Do not read startup files (clean shell for debugging)."
+    },
+    {
+     "f": "-i",
+     "d": "Force interactive mode."
+    },
+    {
+     "f": "-l",
+     "d": "Act as a login shell."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Test a command in a clean shell",
+     "code": "zsh -f -c 'print -l ~/lab/*.txt'",
+     "out": "",
+     "anat": null,
+     "line": 835
+    },
+    {
+     "kind": "ex",
+     "desc": "Syntax-check your configuration",
+     "code": "zsh -n ~/.zshrc && echo \"syntax ok\"",
+     "out": "",
+     "anat": null,
+     "line": 837
+    },
+    {
+     "kind": "pipe",
+     "desc": "Time how long your shell takes to start",
+     "code": "time zsh -i -c exit",
+     "out": "",
+     "anat": null,
+     "line": 839
+    },
+    {
+     "kind": "pipe",
+     "desc": "See every command a script runs",
+     "code": "zsh -x ./{{script}} 2>&1 | head -20",
+     "out": "",
+     "anat": null,
+     "line": 841
+    }
+   ],
+   "gotchas": [
+    "`zsh -f` is the first thing to try when \"it works on my machine\" fails: if the problem disappears, a line in your own `~/.zshrc` or `~/.zshenv` is the cause."
+   ],
+   "notes": [],
+   "line": 821
+  },
+  {
+   "t": "cmd",
+   "name": "exit",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Leave the current shell (or script) with an exit status.",
+   "syntax": "exit [status]",
+   "how": [
+    {
+     "t": "p",
+     "text": "In an interactive shell `exit` (or [[Ctrl+D]] on an empty line) ends the session and closes the tab if it was the last one. In a script `exit N` stops the script and reports status `N` (0 means success) to whoever ran it. If you have stopped or background jobs, zsh warns once (\"you have suspended jobs\") and exits if you repeat it. Inside a nested shell started with `zsh`, `exit` only returns to the parent.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin"
+   ],
+   "see": [
+    "zsh"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Leave with a failure status in a script",
+     "code": "[[ -f config.txt ]] || { echo \"config.txt missing\" >&2; exit 1; }",
+     "out": "",
+     "anat": null,
+     "line": 855
+    },
+    {
+     "kind": "ex",
+     "desc": "See the status of the last command",
+     "code": "ls /nonexistent; echo $?",
+     "out": "",
+     "anat": null,
+     "line": 857
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 847
+  },
+  {
+   "t": "cmd",
+   "name": "clear",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Clear the terminal screen.",
+   "syntax": "clear",
+   "how": [
+    {
+     "t": "p",
+     "text": "`clear` asks the terminal to erase the visible text and move the prompt to the top. In Terminal.app, [[Cmd+K]] also clears the scrollback, and [[Ctrl+L]] clears the screen but keeps the line you are typing and the scrollback, which makes it the one to use while editing a command. Clearing hides output; it does not delete history or files.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "terminal"
+   ],
+   "see": [
+    "exit"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Clear the screen",
+     "code": "clear",
+     "out": "",
+     "anat": null,
+     "line": 870
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 862
+  },
+  {
+   "t": "cmd",
+   "name": "autoload",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Mark a function to be loaded from a file on first use, instead of defined up front.",
+   "syntax": "autoload [-Uz] name ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "zsh ships many functions as files in directories listed in the array `$fpath`. `autoload -Uz name` declares the name; the file is read the first time you call it, which keeps start-up fast. `-U` stops alias expansion inside the function and `-z` selects zsh-style loading. You will meet it in `autoload -Uz compinit && compinit` (the completion system) and `autoload -Uz colors && colors`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "functions"
+   ],
+   "see": [
+    "alias",
+    "source"
+   ],
+   "flags": [
+    {
+     "f": "-U",
+     "d": "Suppress alias expansion while loading the function."
+    },
+    {
+     "f": "-z",
+     "d": "Load the function in zsh style."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Turn on the completion system",
+     "code": "autoload -Uz compinit && compinit",
+     "out": "",
+     "anat": null,
+     "line": 589
+    },
+    {
+     "kind": "ex",
+     "desc": "Make your own functions loadable from a folder",
+     "code": "fpath=(~/.zfunc $fpath); autoload -Uz ~/.zfunc/*(.:t)",
+     "out": "",
+     "anat": null,
+     "line": 591
+    },
+    {
+     "kind": "pipe",
+     "desc": "See which directories zsh searches for functions",
+     "code": "print -l $fpath",
+     "out": "",
+     "anat": null,
+     "line": 593
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 579
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "Try it in the practice terminal",
    "id": "sim",
    "line": 1176
@@ -3766,8 +3868,15 @@
    "line": 1180
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next",
+   "line": 1182
+  },
+  {
    "t": "p",
-   "text": "Next: [Files, folders and permissions](#files) shows you where everything lives on a Mac and how to create, find, move, compress and protect it.",
+   "text": "You can now predict what zsh does to a pattern such as `*.log` before any program sees it. Next, [Files, Folders & Permissions](#files) puts those patterns to work on real files: where everything lives on a Mac and how to create, find, move, compress and protect it.",
    "line": 1182
   }
  ],
@@ -3842,5 +3951,17 @@
    "def": "An editor, like vim, in which the same key does different things depending on the current mode",
    "line": 1213
   }
+ ],
+ "needs": [
+  "setup",
+  "computers"
+ ],
+ "summary": [
+  "Before a command runs, zsh splits the line into words, applies its expansions in a fixed order and removes the quotes, so your quoting decides what reaches the program.",
+  "zsh looks up the first word as an alias, a reserved word, a function, a builtin and finally a file in `PATH`, searched from left to right; `type -a` shows every match.",
+  "zsh differs from bash where it matters: unquoted variables are not split, arrays start at 1, and a pattern that matches nothing is an error.",
+  "Glob qualifiers select files by type, age and size, and history expansion and [[Ctrl+R]] reuse earlier commands without retyping.",
+  "Only exported variables reach the programs the shell starts, and no child can change its parent's environment.",
+  "Terminal starts a login shell, so `~/.zprofile` holds `PATH` and the Homebrew setup, and `~/.zshrc` holds options, history, prompt, aliases and completion."
  ]
 }
