@@ -18,7 +18,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "In [Pipes](#pipes) you saved three one-liners in `triage.zsh`, and the [Text-Processing Toolkit](#text) gave you the tools to answer most questions about a log. Each pipeline still answers one question, once, with the values you typed. Now suppose the network fails in the middle of the night. You want one command that checks each step of the connection, says which step failed and leaves a status that another program can act on.",
+   "text": "The log triage project in [Pipes](#pipes) saves its one-liners in `triage.zsh`, and the [Text-Processing Toolkit](#text) gave you the tools to answer most questions about a log. Each pipeline still answers one question, once, with the values you typed. Now suppose the network fails in the middle of the night. You want one command that checks each step of the connection, says which step failed and leaves a status that another program can act on.",
    "line": 14
   },
   {
@@ -436,7 +436,7 @@
   },
   {
    "t": "p",
-   "text": "`typeset` declares a variable and gives it attributes: `-A` for an associative array, `-i` for an integer, `-r` for read-only and more. The card lists them all.",
+   "text": "`typeset` declares a variable and gives it attributes: `-A` for an associative array, `-i` for an integer, `-r` for read-only and more. The card below lists the common ones.",
    "line": 177
   },
   {
@@ -1586,7 +1586,7 @@
   },
   {
    "t": "p",
-   "text": "`plutil -lint` checks the file's syntax, `bootstrap` loads the job, `print` shows its state, `kickstart -k` restarts it now and `bootout` unloads it. The cards give the options of `crontab` and `launchctl`.",
+   "text": "`plutil -lint` checks the file's syntax, `bootstrap` loads the job, `print` shows its state, `kickstart -k` restarts it now and `bootout` unloads it. The `crontab` card lists its options, and the `launchctl` card shows the property-list keys that schedule a job and how to find out why one failed.",
    "line": 879
   },
   {
@@ -2171,7 +2171,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`netcheck.zsh` answers \"is my network healthy?\" in two seconds. It checks, in order: the default route and interface, your IP address, the gateway, a DNS lookup, an internet host, and an HTTP request. Each check prints a coloured `OK` or `FAIL` line, and the script's **exit status is the number of failures**, so other scripts and launchd can use it. Every command it runs is read-only. You met `route -n get default` and `ipconfig getifaddr` in [My Values](#setup/myvalues) and `ping` in [Pipes](#pipes). `dig` and `curl -w` are new: Steps 3 and 4 explain them. The networking chapters in the table explain the output in detail.",
+     "text": "`netcheck.zsh` answers \"is my network healthy?\" in two seconds. It checks, in order: the default route and interface, your IP address, the gateway, a DNS lookup, an internet host, and an HTTP request. Each check prints a coloured `OK` or `FAIL` line, and the script's **exit status is the number of failures**, so other scripts and launchd can use it. Every command it runs is read-only. [Setting Up Your Lab](#setup) ran `ping` in its [tour](#setup/tour) and `route -n get default` and `ipconfig getifaddr` in [My Values](#setup/myvalues). `dig` has appeared so far only by name, for example among the read-only commands in [Welcome](#welcome/rule-2-start-with-read-only-commands); Step 3 explains how the check uses it. `curl` downloaded the Homebrew installer in Setup, but its `-w` option is new; Step 4 explains it and the other options the check uses. The networking chapters in the table explain the output in detail.",
      "line": 1002
     },
     {
@@ -2316,7 +2316,7 @@
     },
     {
      "t": "p",
-     "text": "The HTTP check uses `curl -w` to print the status code and total time. It counts any 2xx (success) or 3xx (redirect) status as a pass. Then the main section runs the checks and turns the failure count into the exit status.",
+     "text": "The HTTP check runs `curl` with four options: `-s` hides the progress meter, `-o /dev/null` throws the page away, `-m 6` gives up after six seconds and `-w` prints the status code and total time. It counts any 2xx (success) or 3xx (redirect) status as a pass. Then the main section runs the checks and turns the failure count into the exit status.",
      "line": 1128
     },
     {
@@ -2408,7 +2408,7 @@
      "attrs": {
       "name": "backup.zsh"
      },
-     "code": "#!/bin/zsh\n# backup.zsh - tar a folder into a dated archive and keep only the newest N\n# Usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]\nsetopt ERR_EXIT NO_UNSET PIPE_FAIL\n\nsrc=${1:?usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]}\ndest=${2:-$HOME/backups}\nkeep=${3:-5}\n\n[[ -d $src ]] || { print -u2 \"backup: $src is not a directory\"; exit 1 }\n[[ $keep == <-> && $keep -ge 1 ]] || { print -u2 \"backup: KEEP must be a positive integer\"; exit 1 }\nmkdir -p $dest\n\nname=${src:A:t}                                  # absolute path, then last component\nstamp=$(date +%Y%m%d-%H%M%S)\narchive=$dest/$name-$stamp.tgz\n\ntrap 'rm -f $archive; print -u2 \"backup: interrupted, removed partial archive\"; exit 130' INT TERM\ntar -czf $archive -C ${src:A:h} $name\ntrap - INT TERM\nprint \"created $archive ($(du -h $archive | awk '{print $1}'))\"\n\n# rotation: list this folder's archives newest first, delete everything after the first $keep\nold=($dest/$name-*.tgz(N.om[$((keep + 1)),-1]))\nif (( $#old )); then\n  rm -- $old\n  print \"removed ${#old} old archive(s)\"\nfi",
+     "code": "#!/bin/zsh\n# backup.zsh - tar a folder into a dated archive and keep only the newest N\n# Usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]\nsetopt ERR_EXIT NO_UNSET PIPE_FAIL\n\nsrc=${1:?usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]}\ndest=${2:-$HOME/backups}\nkeep=${3:-5}\n\n[[ -d $src ]] || { print -u2 \"backup: $src is not a directory\"; exit 1 }\n[[ $keep == <-> && $keep -ge 1 ]] || { print -u2 \"backup: KEEP must be a positive integer\"; exit 1 }\nmkdir -p $dest\n\nname=${src:A:t}                                  # absolute path, then last component\nstamp=$(date +%Y%m%d-%H%M%S)\narchive=$dest/$name-$stamp.tgz\n\ntrap 'rm -f $archive; print -u2 \"backup: interrupted, removed partial archive\"; exit 130' INT\ntrap 'rm -f $archive; print -u2 \"backup: terminated, removed archive\"; exit 143' TERM\ntar -czf $archive -C ${src:A:h} $name\ntrap - INT TERM\nprint \"created $archive ($(du -h $archive | awk '{print $1}'))\"\n\n# rotation: list this folder's archives newest first, delete everything after the first $keep\nold=($dest/$name-*.tgz(N.om[$((keep + 1)),-1]))\nif (( $#old )); then\n  rm -- $old\n  print \"removed ${#old} old archive(s)\"\nfi",
      "line": 1195
     },
     {
@@ -2418,7 +2418,7 @@
     },
     {
      "t": "p",
-     "text": "If the script is interrupted while `tar` runs, the trap on `INT` and `TERM` removes the half-written archive and ends the script with `exit 130`, so the rotation never runs after an interrupted backup. `trap - INT TERM` restores the default handling once `tar` has finished.",
+     "text": "Ctrl-C while `tar` runs stops `tar` as well, because both run in the foreground. The trap on `INT` then removes the half-written archive and ends the script with status 130: 128 plus 2, the signal number of `INT`. A `TERM` sent to the script alone, for example with `kill PID`, lets `tar` finish, because by default zsh runs a trap only after the foreground command has ended. The trap on `TERM` then removes the complete archive and ends with 143: 128 plus 15, the signal number of `TERM`. Either way the rotation never runs after an interrupted backup. `trap - INT TERM` restores the default handling once `tar` has finished.",
      "line": 1226
     },
     {
@@ -3496,7 +3496,7 @@
  "summary": [
   "A script is a file of commands whose shebang names its interpreter: run it as `./name` after `chmod +x`, or put it in a directory on `PATH`.",
   "zsh arrays start at 1, an unquoted empty variable disappears, and parameter expansion trims, replaces and splits strings without a subprocess.",
-  "`if`, `case` and the loops act on exit statuses, and a function reports success with `return` and hands data back on standard output.",
+  "`if`, `while` and `until` act on exit statuses, `case` matches a word against patterns, and a function reports success with `return` and hands data back on standard output.",
   "`getopts` and `zparseopts` turn options into variables, while `setopt ERR_EXIT NO_UNSET PIPE_FAIL` and a `trap` on `EXIT` make a script stop and clean up when something fails.",
   "cron and launchd run scripts on a schedule, and both need absolute paths."
  ]
