@@ -27,18 +27,13 @@ jobs:
 WORKFLOW = WORKFLOW.replace('{{MATRIX}}', '$' + '{{ matrix.node }}')
 
 blocks = [
-    P("You changed a file locally and committed it. Another person is changing the same project. GitHub gives both of you a place to propose a branch, inspect the difference, discuss a particular line and run the same checks before the change joins the shared branch."),
-    CALLOUT('tip', 'Start with a small change', 'Use a repository you own for the examples. A one-line change with a focused check makes it easier to see what a pull request records.'),
-    TABLE(['Object', 'Question it answers', 'Starting point'], [
-        ['Repository', 'Where do the commits, branches and permissions live?', 'git remote -v'],
-        ['Issue', 'What problem are we deciding to solve?', 'gh issue list'],
-        ['Pull request', 'What would this branch change against its base?', 'gh pr diff'],
-        ['Workflow run', 'What did the checks do on this revision?', 'gh run view'],
-    ]),
+    P('In [zsh Fundamentals](#zsh-basics) you copied `~/.zshrc` to `~/.zshrc.bak` before you changed it, so that you could go back. One copy is enough for one change. A project changes every day, often in several places at once, and copies of files soon stop telling you what changed and why. Git keeps every version you save together with a message, so you can try things freely and go back. GitHub puts the same history where other people can see a change, discuss it line by line and check it before it joins the rest.'),
+    P('The first half of this chapter needs only your Mac: you record commits, work on branches, resolve a merge conflict and exchange commits with a remote. The second half takes the same history to GitHub, with pull requests, reviews and automatic checks.'),
     *BLOCKS('github-git'),
     H2('Where does a change live?', 'places-and-pointers'),
+    P("You changed a file locally and committed it. Another person is changing the same project. GitHub gives both of you a place to propose a branch, inspect the difference, discuss a particular line and run the same checks before the change joins the shared branch."),
     P('Open a catalogue in your editor and fix a misspelt heading. Then ask a teammate to look at the repository on GitHub. They still see the old heading. Save the file, stage it and make a commit. They refresh the page. Still the old heading. Which of those actions contacted GitHub?'),
-    P('Start by drawing two boxes, one for your computer and one for the shared repository. Inside your box draw three smaller compartments. The working tree holds the files you can open. The index holds the proposed contents of the next ordinary commit. The local repository holds saved snapshots and the names you use to find them. A perfectly usable project history can exist inside that first box while the computer is offline.'),
+    P('Start by drawing two boxes, one for your computer and one for the shared repository. Inside your box draw the three places from [Version control with git](#github/git): the working tree, the staging area, which many messages call the index, and the local repository. A perfectly usable project history can exist inside that first box while the computer is offline.'),
     TABLE(['Action', 'Where the corrected title now exists'], [
         ['Save in editor', 'Working tree'],
         ['Stage the file', 'Working tree and index'],
@@ -51,6 +46,14 @@ blocks = [
     P('An ordinary `git fetch origin` under the usual clone configuration downloads the missing history and moves the remote-tracking label to B. Your checked-out files can stay exactly as you left them. This separation lets you read someone else’s work before deciding how to combine it with yours. A pull goes further by fetching and then integrating according to your settings.'),
     P('Try explaining why a teammate can see your new branch on GitHub while the repository’s front page still shows the old heading. The front page usually opens the default branch. Publishing another branch makes its commits available under another name. Someone still has to decide whether those changes belong in the default view.'),
     H2('Repositories, forks and authentication', 'repository'),
+    P('GitHub adds three things around a repository, and each answers a question of its own. The commands that start with `gh` belong to GitHub’s command-line tool, which [the section on the GitHub CLI](#github/real) describes.'),
+    TABLE(['Object', 'Question it answers', 'Starting point'], [
+        ['Repository', 'Where do the commits, branches and permissions live?', 'git remote -v'],
+        ['Issue', 'What problem are we deciding to solve?', 'gh issue list'],
+        ['Pull request', 'What would this branch change against its base?', 'gh pr diff'],
+        ['Workflow run', 'What did the checks do on this revision?', 'gh run view'],
+    ]),
+    CALLOUT('tip', 'Start with a small change', 'Use a repository you own for the examples. A one-line change with a focused check makes it easier to see what a pull request records.'),
     P('''Clone the upstream repository directly if you already have write access. Otherwise, fork it into your own namespace and clone that fork. A typical setup calls your fork origin and the original repository upstream. Fetch upstream, then update your topic branch before opening or updating the pull request.'''),
     TABLE(['Credential', 'What it is for', 'Keep it scoped'], [
         ['SSH key', 'Git over SSH', 'Keep the private key local and register only the public key'],
@@ -71,6 +74,7 @@ blocks = [
     git log -3 --oneline --decorate
     git branch -vv
     '''),
+    P('`--cached` and `--staged` are two names for the same option. The table shows what each clue means.'),
     TABLE(['Clue', 'Where the title lives', 'What to inspect'], [
         ['` M catalogue.md`', 'Only the working copy has this edit', 'Read the unstaged diff'],
         ['`M  catalogue.md`', 'The staged snapshot differs from HEAD', 'Read the cached diff'],
@@ -120,7 +124,7 @@ blocks = [
     title: Station log
     >>>>>>> origin/main
     '''),
-    P('During a merge into your topic branch, the top section is your checked-out version. The bottom is the incoming change. Check the issue and ask why both titles changed. If “Station journal” is the agreed result, replace the whole marked region with that line, stage just the resolved file, inspect the cached diff and run the title checks before finishing the merge.'),
+    P('[Resolving a merge conflict](#github/resolving-a-merge-conflict) says which side is yours and how to finish. It cannot say which title is right. Check the issue and ask why both titles changed. If “Station journal” is the agreed result, replace the whole marked region with that line, stage just the resolved file, inspect the cached diff and run the title checks before finishing the merge.'),
     H2('When a clean merge breaks the catalogue', 'semantic-conflict'),
     P('Two people work from the same catalogue. One changes the price exporter to store whole cents so that arithmetic avoids fractional currency values. A second adds a page showing the total cost of the catalogue in dollars. Each works in a different file. Both branches pass the tests that existed when their authors started. Git combines the files cleanly. A book that costs twelve dollars now appears to cost twelve hundred.'),
     P('A text merge can combine edits to separate regions without knowing what a number means. Follow one value across the boundary. The exporter used to write 12 for twelve dollars. The new exporter writes 1200 for the same amount. The new reader prints the number and prepends a currency symbol. Both edits make sense under their authors’ assumptions. The assumptions disagree.'),
@@ -201,14 +205,13 @@ blocks = [
     P('With rebase and merge on GitHub the individual changes are replayed on the receiving history. A commit records its parentage along with a snapshot and metadata. A different parent can therefore give an otherwise familiar change a different identifier. Searching only for the old identifier in main can miss incorporated work.'),
     P('Choose a strategy by imagining a later investigation. Would you want to test each intermediate commit? Is every intermediate state usable? Would you usually undo the whole feature together? For a small correction with several spelling fixes, one carefully described change may answer all three needs. For a long migration, preserving separate working stages can help someone isolate the first unexpected behaviour.'),
     H2('Common mistakes', 'mistakes'),
-    UL('**Optimizing before measuring.** Make it correct, then measure (`time`, `timeit`), then fix the slowest part.',
-       '**Debugging by random edits.** Without a hypothesis you are just shuffling code. Reproduce first.',
-       '**Committing with `git add .` without looking.** Run `git status` and `git diff --staged` every time.',
+    UL('**Committing with `git add .` without looking.** Run `git status` and `git diff --staged` every time.',
        '**Committing secrets or big binaries.** Use `.gitignore`; if a secret was pushed, rotate it.',
        '**Giant commits with a message of "stuff".** One logical change per commit, a message that finishes the sentence "This commit will...".',
        '**Leaving conflict markers in a file.** Search for `<<<<<<<` before committing a resolution.',
        '**Treating `git restore file` as undoable.** It throws away uncommitted edits for good.'),
     H2('Practice', 'practice'),
+    P('The exercises and the first project need only your Mac. The second project needs a repository of your own on GitHub. Plan about 25 minutes for the first project and 45 for the second, on top of the time stated for the chapter.'),
     *BLOCKS('github-conflict'),
     EX('github-ex-diff', 'Report the files in the proposed change', 'py',
        'Two dictionaries map paths to file contents at the common ancestor and the topic tip. Return a sorted list of added, changed and removed paths. A file can be empty.',
@@ -276,12 +279,12 @@ blocks = [
     P('''A semantic tag names a source revision. A release adds notes and downloadable artifacts to a tag. GitHub Pages serves documentation from a configured source or Actions deployment. Dependabot proposes dependency updates; secret scanning helps detect exposed credentials, which should be revoked even if the commit is later rewritten.'''),
     P('[Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) describes the event filters, job permissions and matrix settings.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Your changes now pass a review and automatic checks before they are merged. What you need next is more programs worth reviewing. Next: [Getting Started with Python](#py-start) sets up the interpreter, the editor and a clean environment for each project. Return to [Thinking Like a Programmer](#thinking) for local Git. Later, [Terraform](#terraform) applies the same review pattern to infrastructure plans, and the project [Ship It](#pr-ship) builds a complete release with Actions.'),
+    P('Your changes now pass a review and automatic checks before they are merged. What you need next is more programs worth reviewing. Next: [Getting Started with Python](#py-start) sets up the interpreter, the editor and a clean environment for each project. Later, [Terraform](#terraform) applies the same review pattern to infrastructure plans, and the project [Ship It](#pr-ship) builds a complete release with Actions.'),
 ]
 
-CHAPTER = chapter('github', 'GitHub: Pull Requests, Collaboration & Actions',
-                  'Take a local commit through review and repeatable checks.', 'thinking', 85,
-                  ['Track your work in a git repository with branches, merges and a remote', 'Set up a fork and identify base and head', 'Read review and merge rules', 'Trace a workflow run'],
+CHAPTER = chapter('github', 'Git and GitHub',
+                  'Keep the history of your work with git, then take a commit through review and repeatable checks on GitHub', 'thinking', 110,
+                  ['Track your work in a git repository with branches, merges and a remote', 'Resolve a merge conflict', 'Set up a fork and identify base and head', 'Read review and merge rules', 'Trace a workflow run'],
                   blocks, [('repository', 'A folder under version control, holding your files and their full history in a hidden .git directory'),
                            ('commit', 'A saved snapshot of the staged files with a message, author and pointer to its parent'),
                            ('branch', 'A movable label pointing at a commit, used to develop changes in parallel'),

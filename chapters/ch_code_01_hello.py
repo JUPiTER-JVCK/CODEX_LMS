@@ -242,7 +242,7 @@ blocks = [
     H2('Where this goes next', 'next'),
     P('''Bit needs a memory, so the next chapter is about boxes with labels. After that come decisions (`if`), repeats
     (loops), reusable skills (functions), lists, look-up tables, finding and fixing bugs, and building your own objects. The last of the ten chapters is a project that uses all of it. After it you will be ready for the rest of the book: the [Python chapters](#py-start) go much deeper into the language, the [networking chapters](#networks) put your shell skills and these ideas to work on a real network, and the [JavaScript chapters](#js-basics) take you into the browser.'''),
-    P('''If you want a different angle on planning programs (pseudocode and flowcharts), [Thinking Like a Programmer](#thinking), right after Bit’s ten chapters, covers them along with git. Next: [Variables and Values](#code-vars).'''),
+    P('''If you want a different angle on planning programs (pseudocode and flowcharts), [Thinking Like a Programmer](#thinking), right after Bit’s ten chapters, covers them. Next: [Variables and Values](#code-vars).'''),
 ]
 
 terms = [

@@ -4,7 +4,7 @@
  "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
  "part": "zsh",
  "num": "",
- "time": 60,
+ "time": 70,
  "level": "core",
  "goals": [
   "Take a command line apart into command, options and arguments, and say which part the shell handles",
@@ -2081,7 +2081,7 @@
   },
   {
    "t": "p",
-   "text": "You need a terminal text editor for `git commit` messages, config files and quick fixes over SSH. **nano** is the gentle one. **vim** is on every machine you will ever SSH into, so learn the escape route even if you never love it. (You will write most code in PyCharm; see [Setting up](#setup).)",
+   "text": "You need a terminal text editor for config files such as `~/.zshrc`, and later for `git commit` messages and quick fixes on other machines over SSH. **nano** is the gentle one. **vim** is on every machine you will ever SSH into, so learn the escape route even if you never love it. (You will write most code in PyCharm; see [PyCharm in practice](#py-start/pycharm).)",
    "line": 854
   },
   {

@@ -3630,7 +3630,7 @@
   },
   {
    "t": "p",
-   "text": "**Next:** [Meet Bit: Your First Program](#code-hello) starts the **Programming** part: you have been giving the Mac commands, and now you write the instructions yourself, in Python and JavaScript, with a robot you can watch, one idea at a time. If you already code, skip to [Thinking Like a Programmer](#thinking), which covers planning, debugging and git.",
+   "text": "**Next:** [Meet Bit: Your First Program](#code-hello) starts the **Programming** part: you have been giving the Mac commands, and now you write the instructions yourself, in Python and JavaScript, with a robot you can watch, one idea at a time. If you already code, skip to [Thinking Like a Programmer](#thinking), which covers planning, algorithms and data structures, with [Git and GitHub](#github) right after it.",
    "line": 1269
   }
  ],

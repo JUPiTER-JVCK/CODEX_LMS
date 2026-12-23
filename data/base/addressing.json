@@ -4,7 +4,7 @@
  "sub": "Read any IP, mask, MAC or routing-table line and do the subnet maths in your head and in Python",
  "part": "found",
  "num": "",
- "time": 60,
+ "time": 155,
  "level": "core",
  "goals": [
   "Convert between dotted decimal, binary, hex and prefix-length forms of an address and a mask",
@@ -1683,7 +1683,7 @@
    "task": [
     {
      "t": "p",
-     "text": "`usable_hosts(prefix)` should return the number of usable host addresses in an IPv4 network with the given prefix length (a /24 gives 254; [Addressing & Subnetting](#addressing) explains later where the number comes from). It has bugs. Reproduce each failing case, isolate it, and fix the function. Remember that a /31 has 2 usable addresses and a /32 has 1.",
+     "text": "`usable_hosts(prefix)` should return the number of usable host addresses in an IPv4 network with the given prefix length (a /24 gives 254). It has bugs. Reproduce each failing case, isolate it, and fix the function. Remember that a /31 has 2 usable addresses and a /32 has 1.",
      "line": 1
     }
    ],

@@ -1,22 +1,23 @@
 {
  "id": "thinking",
  "title": "Thinking Like a Programmer",
- "sub": "Decompose problems, pick the right algorithm and data structure, debug on purpose and keep history with git",
+ "sub": "Decompose problems, trace a program by hand, and pick the right algorithm and data structure",
  "part": "found",
  "num": "",
- "time": 50,
+ "time": 70,
  "level": "core",
  "goals": [
   "Break a vague task into steps and write it as pseudocode or an ASCII flowchart",
   "Explain linear versus binary search and what O(n) and O(log n) mean, with measurements",
   "Choose between a list, dictionary, set, stack, queue, tree and graph for a networking task",
-  "Debug with the loop reproduce, isolate, hypothesize, test, and read an error message from the bottom up"
+  "Trace a program by hand with one row per step and one column per variable",
+  "Isolate a fault by cutting a pipeline or a script in half"
  ],
  "file": "05-thinking.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Everything in the rest of this book, every pipeline, shell script and Python tool, is the same activity: turning a question into steps a machine can follow, then finding out why it does not do what you expected. That skill is separate from any language. In this chapter you will learn how a program is built, how to break a task apart, the handful of algorithms and data structures that account for most real code, a debugging method you can apply to anything, and git, the tool that lets you break things freely because you can always go back.",
+   "text": "Bit's tasks were laid out in squares: you could see the goal and count the steps. Real tasks arrive as a vague sentence. Between that sentence and a program stands a plan, and making a plan is a skill separate from any language. In this chapter you will learn how to break a task apart, how to write the plan down before the code, how to check code by hand, and how to choose among the handful of algorithms and data structures that account for most real code.",
    "line": 14
   },
   {
@@ -26,7 +27,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Most sections end with something to type. Make a folder for this chapter's experiments: `mkdir -p ~/lab/think && cd ~/lab/think`. The git sections use a repository you will create there.",
+     "text": "Most sections end with something to type. Make a folder for this chapter's experiments: `mkdir -p ~/lab/think && cd ~/lab/think`.",
      "line": 1
     }
    ],
@@ -46,25 +47,8 @@
   },
   {
    "t": "p",
-   "text": "You write instructions as **source code**, in text a human can read. The CPU only understands machine code, so something must translate. There are two common routes:",
+   "text": "You write a program as **source code**, and a compiler or an interpreter turns it into something the CPU can run, as [How Computers Work](#computers/programs) showed. The part you control is the source text: its logic is the same whichever route it takes.",
    "line": 23
-  },
-  {
-   "t": "code",
-   "lang": "ascii",
-   "attrs": {},
-   "code": " compiled (C, Rust, Go)                                  interpreted (zsh, Python)\n\n ⟪c:source⟫ ──▶ ⟪y:compiler⟫ ──▶ ⟪g:machine code file⟫ ──▶ CPU       ⟪c:source⟫ ──▶ ⟪y:interpreter⟫ ──▶ CPU\n   once, ahead of time        run many times             read and executed line by line, every run",
-   "line": 25
-  },
-  {
-   "t": "p",
-   "text": "A compiled program is translated once into a file of machine code (`ls` is one). An interpreted program is read by another program, the interpreter (`zsh`, `python3`), each time you run it. Interpreted languages start instantly and are easy to change, which is why this book uses them. The trade-off is raw speed, which rarely matters for the tasks here.",
-   "line": 32
-  },
-  {
-   "t": "p",
-   "text": "The part you control is the **source text**: its logic is the same whichever route it takes. When you type `python3 tool.py`, the shell starts `python3` as a process, hands it the file name as an argument, and the interpreter reads the file, executes it, and exits with a status code the shell stores in `$?` (see [Streams, Redirection & Pipes](#pipes)).",
-   "line": 34
   },
   {
    "t": "h",
@@ -260,13 +244,8 @@
   },
   {
    "t": "p",
-   "text": "A **type** matters because it decides what operations make sense: you can add two numbers, join two strings, but `\"80\" + 1` is an error in Python because one side is text. Most beginner bugs come from a value being a different type than you thought, such as a port number read from a file, which is always text until you convert it.",
+   "text": "You met all of these with Bit; the kinds of value are in [Variables and Values](#code-vars/kinds), and naming a step is in [Functions](#code-funcs). Good names make a program read almost like its pseudocode:",
    "line": 124
-  },
-  {
-   "t": "p",
-   "text": "A **function** is the most important tool for managing complexity. It gives a name to a step (`is_private(ip)`), so the rest of the program reads like the pseudocode. The inputs are **parameters**, the output is the **return value**, and variables created inside are **local**: they vanish when the function ends and cannot clobber the rest of the program.",
-   "line": 126
   },
   {
    "t": "code",
@@ -275,11 +254,6 @@
    "code": "def classify(ip):\n    first, second = (int(x) for x in ip.split(\".\")[:2])\n    if first == 10:\n        return \"private\"\n    if first == 172 and 16 <= second <= 31:\n        return \"private\"\n    if first == 192 and second == 168:\n        return \"private\"\n    if first == 127:\n        return \"loopback\"\n    return \"public\"\n\nfor addr in [\"10.0.0.5\", \"172.31.9.1\", \"172.32.0.1\", \"192.168.1.23\", \"127.0.0.1\", \"8.8.8.8\"]:\n    print(f\"{addr:<13} {classify(addr)}\")",
    "line": 128,
    "out": "10.0.0.5      private\n172.31.9.1    private\n172.32.0.1    public\n192.168.1.23  private\n127.0.0.1     loopback\n8.8.8.8       public"
-  },
-  {
-   "t": "p",
-   "text": "That is the whole vocabulary: variables hold state, decisions choose a path, loops repeat, functions name things. The rest of programming is combining them well.",
-   "line": 153
   },
   {
    "t": "h",
@@ -394,13 +368,18 @@
   },
   {
    "t": "p",
-   "text": "A million items cost the linear search a million looks and the binary search about twenty. That gap is why databases keep indexes sorted, why `git bisect` finds a bad commit among thousands in a dozen steps, and why you sort before you search.",
+   "text": "A million items cost the linear search a million looks and the binary search about twenty. That gap is why databases keep indexes sorted, why git, the subject of the [next chapter](#github), can find the change that broke a program among thousands in a dozen steps (`git bisect`), and why you sort before you search.",
    "line": 239
   },
   {
    "t": "widget",
    "name": "algoracer",
    "args": {},
+   "line": 239
+  },
+  {
+   "t": "p",
+   "text": "Halving also finds bugs: to **isolate** one, look at the data in the middle of a pipeline (cut it at a `|`, or put `tee debug.txt` between two stages) or comment out half of a script, and go on with the half that holds the fault. The whole method is [the debugging loop](#code-debug/loop) you used with Bit.",
    "line": 239
   },
   {
@@ -498,7 +477,7 @@
   },
   {
    "t": "p",
-   "text": "Measure rather than guess. This block times a membership test in a list (O(n): a scan) against a set (O(1): a hash lookup). The numbers differ on every machine, so run it and read your own result:",
+   "text": "Measure rather than guess, and optimize last: make the program correct, then measure it (`time`, `timeit`), then fix the slowest part. This block times a membership test in a list (O(n): a scan) against a set (O(1): a hash lookup). The numbers differ on every machine, so run it and read your own result:",
    "line": 290
   },
   {
@@ -599,124 +578,6 @@
    "t": "p",
    "text": "The graph is what routers are solving: find a good path through a web of links. The tree is how DNS organizes names, and why `www.example.com` is resolved right to left. You will use dictionaries and sets constantly in Python, covered properly in [Python data structures](#py-data).",
    "line": 364
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Debugging as a method",
-   "id": "debugging",
-   "line": 366
-  },
-  {
-   "t": "p",
-   "text": "Code that works the first time is luck. Debugging is the normal state of programming, and it goes much faster as a method than as flailing. The method is the same as in any experiment:",
-   "line": 368
-  },
-  {
-   "t": "ol",
-   "items": [
-    {
-     "text": "**Reproduce.** Find the smallest input and the exact steps that make the bug appear every time. If you cannot make it happen on demand, you cannot know when it is fixed.",
-     "children": []
-    },
-    {
-     "text": "**Isolate.** Shrink the problem. Cut the pipeline at each `|`. Comment out half the script. Replace real data with three lines. Keep halving (binary search again) until the bug lives in a few lines.",
-     "children": []
-    },
-    {
-     "text": "**Hypothesize.** Say out loud what you think is wrong: \"I think the second `sort` is missing, so `uniq` sees duplicates that are not adjacent.\" A hypothesis must predict something you can check.",
-     "children": []
-    },
-    {
-     "text": "**Test.** Run the experiment that would prove the hypothesis wrong. Change **one** thing at a time. If the result matches, fix it; if not, discard the hypothesis and form another.",
-     "children": []
-    }
-   ],
-   "line": 370
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Read the error message, bottom first",
-   "id": "read-the-error-message-bottom-first",
-   "line": 378
-  },
-  {
-   "t": "p",
-   "text": "Error messages are the most useful clue you will ever get and the most commonly skipped. In Python, read a traceback from the **bottom**: the last line is the exception type and message; the lines above are the chain of calls that led there, with file names and line numbers.",
-   "line": 380
-  },
-  {
-   "t": "code",
-   "lang": "text",
-   "attrs": {},
-   "code": "Traceback (most recent call last):\n  File \"ports.py\", line 9, in <module>\n    print(expand(\"80,443,8000-8003\"))\n  File \"ports.py\", line 5, in expand\n    lo, hi = part.split(\"-\")\nValueError: not enough values to unpack (expected 2, got 1)",
-   "line": 382
-  },
-  {
-   "t": "p",
-   "text": "Bottom line: a `ValueError`, \"expected 2, got 1\" while unpacking. The line above shows the code: `part.split(\"-\")` returned one piece, because the part `80` has no dash. The bug is that the code assumes every part is a range. Total time to understand: ten seconds, because you read the message.",
-   "line": 391
-  },
-  {
-   "t": "p",
-   "text": "Shell errors work the same way. `zsh: command not found: pnig` is a typo, `Permission denied` is the execute bit or ownership, `No such file or directory` is a wrong path or a wrong working directory. When a message uses words you do not know, search for the **exact text**, minus your own file names.",
-   "line": 393
-  },
-  {
-   "t": "p",
-   "text": "This block fails on purpose so you can read the error yourself, then fix it:",
-   "line": 395
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {
-    "raises": "1"
-   },
-   "code": "def average(nums):\n    return sum(nums) / len(nums)\n\nprint(average([4, 8, 6]))\nprint(average([]))",
-   "line": 397,
-   "out": "6.0"
-  },
-  {
-   "t": "p",
-   "text": "The first call prints `6.0`. The second raises `ZeroDivisionError: division by zero` because an empty list has length 0. Decide what an empty list should mean (return 0? raise a clearer error?) and handle it explicitly.",
-   "line": 408
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Print debugging and the rubber duck",
-   "id": "print-debugging-and-the-rubber-duck",
-   "line": 410
-  },
-  {
-   "t": "p",
-   "text": "The cheapest debugger is output. Print the values you assume: the variable before the failing line, the length of the list, the type. In the shell use `echo`, `set -x` (`setopt xtrace` in zsh, covered in [Scripting](#scripting)) or put `tee debug.txt` between pipeline stages. In Python, `print(repr(value), type(value))` shows exactly what you have, including invisible whitespace. Remove the prints when done.",
-   "line": 412
-  },
-  {
-   "t": "p",
-   "text": "**Rubber duck debugging** is explaining the code, line by line, to someone who knows nothing, even a rubber duck. You find the bug mid-sentence about half the time, because explaining forces you to state your assumptions, and a wrong assumption is the bug.",
-   "line": 414
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "The same method on a network problem",
-   "id": "the-same-method-on-a-network-problem",
-   "line": 426
-  },
-  {
-   "t": "p",
-   "text": "Reproduce, isolate, hypothesize and test apply unchanged to \"the internet is down\". The network is a stack of layers, so isolating means halving the stack: if you can ping your gateway, the cable or Wi-Fi link and your IP configuration work, and the fault is further out. If you can ping `1.1.1.1` but cannot resolve names, the fault is DNS. The flowchart below encodes that halving. Click through it with a real or imagined symptom, and note that every box asks a question one command can answer. [Troubleshooting a network](#troubleshoot) later builds the commands behind each box.",
-   "line": 428
-  },
-  {
-   "t": "widget",
-   "name": "trouble",
-   "args": {},
-   "line": 430
   },
   {
    "t": "h",
@@ -942,37 +803,20 @@
      "answers": [],
      "why": "A set answers membership tests in roughly constant time. A list needs a scan of up to a million items for every line.",
      "line": 1092
-    },
-    {
-     "q": "In a Python traceback, where is the most useful line?",
-     "options": [
-      {
-       "text": "The first line",
-       "ok": false
-      },
-      {
-       "text": "The middle",
-       "ok": false
-      },
-      {
-       "text": "The last line, giving the exception type and message",
-       "ok": true
-      },
-      {
-       "text": "The `Traceback` header",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "The bottom shows what went wrong; the lines above show the path of calls that led there.",
-     "line": 1098
     }
    ],
    "line": 1078
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Where this goes next",
+   "id": "next",
+   "line": 1214
+  },
+  {
    "t": "p",
-   "text": "Next: [GitHub](#github) takes the local history you just made to a place where others can see and review it. After it, [Getting Started with Python](#py-start) begins eight chapters that go much deeper into the language you used with Bit.",
+   "text": "You can now turn a vague sentence into a plan, and judge a method by how its cost grows. What is missing is a way to try an idea without losing the version that works. Next: [Git and GitHub](#github) keeps every version you save, so that you can compare them and go back. Its second half shows a change to other people before it joins the rest. After it, [Getting Started with Python](#py-start) begins eight chapters that go much deeper into the language you used with Bit.",
    "line": 1215
   }
  ],
@@ -1006,11 +850,6 @@
    "term": "hash map",
    "def": "A dictionary: a structure mapping keys to values with near-constant-time lookup",
    "line": 1205
-  },
-  {
-   "term": "traceback",
-   "def": "Python's report of the chain of calls leading to an error, with the error message on the last line",
-   "line": 1206
   }
  ]
 }

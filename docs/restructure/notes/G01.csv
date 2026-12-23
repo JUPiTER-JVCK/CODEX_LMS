@@ -1,0 +1,39 @@
+item,kind,from,to,action,reason
+64f3918e66e8,paragraph,thinking,thinking,merged,"New opening: it follows ten chapters of programming with Bit, and debugging and Git have left the chapter"
+2ea4482e4972,callout,thinking,thinking,merged,"Same box without the sentence on the git sections, which stand in github now"
+ff9ed90236f1,paragraph,thinking/build,computers/programs,merged,"C1: computers/programs explains source code, compiler and interpreter; one sentence and the link stay"
+917c7271e45d,code,thinking/build,computers/programs,merged,"The drawing of the two routes: computers/programs says in words what it shows, and more precisely for Python (E069)"
+af5a40af18c2,paragraph,thinking/build,computers/programs,merged,"C1: compiled and interpreted programs are explained there, with ls as the compiled example"
+dfb0375b238a,paragraph,thinking/build,thinking/build,merged,"Its first sentence stays, joined to the link; the exit status in $? is explained in pipes/control"
+57959e10600f,paragraph,thinking/blocks,code-vars/kinds,merged,C3 of the sceptic: the type decides what you can do with a value; that text from a file stays text is also in py-files
+1477228d76d6,paragraph,thinking/blocks,code-funcs,merged,"C3 of the sceptic: parameters, return value and local names are explained there"
+4b991aedff0a,paragraph,thinking/blocks,thinking/blocks,merged,It repeats the table above it
+b83d264507fa,paragraph,thinking/algorithms,thinking/algorithms,merged,Same paragraph; git bisect now looks ahead to the next chapter and says what it finds
+2414ba169a52,paragraph,thinking/algorithms,thinking/algorithms,merged,"Same paragraph, with the point ""Optimizing before measuring"" from the common mistakes"
+366f67739cc2,paragraph,thinking/debugging,code-debug,merged,C30: its opening says that debugging is the job and has a method
+9d591895c774,list,thinking/debugging,code-debug/loop,merged,"C30: the same loop; cutting a pipeline stays in thinking/algorithms, halving and the test of a hypothesis go to py-errors/loop"
+764450d7302b,paragraph,thinking/debugging,py-errors/traceback,merged,"C30: explained there in full, and gently in code-debug/read"
+747ae4d62bad,code,thinking/debugging,py-errors/traceback,merged,"C30: probe.py there ends with the same ValueError, expected 2, got 1"
+e0f6103b435f,paragraph,thinking/debugging,py-errors/traceback,merged,"C30: the same reading of the same message, step by step"
+1d5bb60dc33a,paragraph,thinking/debugging,welcome/errors,merged,"C30: the same three messages stand in the table there, with the advice to search for the exact text"
+afac87866cda,paragraph,thinking/debugging,py-errors/loop,merged,"C30: it introduced the program average, which avg.py replaces"
+8692825d6241,code,thinking/debugging,py-errors/loop,merged,C30: avg.py there fails with the same average([])
+17413dc783a8,paragraph,thinking/debugging,py-errors/loop,merged,C30: the ZeroDivisionError is in the transcript there; what an empty list should mean is a new paragraph after it
+7c859d1b1506,paragraph,thinking/debugging,py-errors/loop,merged,"C30: repr was there, type(x) is new there; xtrace is in scripting/debug, tee debug.txt stays in thinking/algorithms"
+fb3388679459,paragraph,thinking/debugging,code-debug/loop,merged,C30: the box Rubber duck debugging says the same
+50baa2b34dde,paragraph,thinking/debugging,troubleshoot/method,merged,C30: the layers and the halving are the method there; what a ping to the gateway proves is a new paragraph there
+a041ff901418,lab,thinking/debugging,troubleshoot/five,merged,C30: the same lab stood in both chapters
+535e4e95c14c,paragraph,thinking/git,github/commits,merged,"Cut in two: the commit opens its section, branch and HEAD open github/branches"
+561e1e69c27c,callout,thinking/git,github,merged,"The box led to GitHub, which is the same chapter now; its sentence is in the opening"
+e0e69689d2c9,paragraph,thinking/editors,zsh-basics/editors,merged,Same paragraph for a reader who does not know git commit and SSH yet; the PyCharm link goes to py-start/pycharm
+e27383bcb950,list,thinking/mistakes,github/mistakes,merged,"The five points on Git, word for word; measuring went to thinking/algorithms, random edits are in py-errors/mistakes"
+thinking-ch-thinking-checkpoint,checkpoint,thinking/practice,thinking/practice,changed,Two questions on Git went to github-check; the one on tracebacks is also in code-8-ch-checkpoint and py-errors-ch-errors-and-debugging-checkpoint
+github-check,checkpoint,github/practice,github/practice,changed,Two questions on Git came from thinking-ch-thinking-checkpoint
+1afb7bf461a8,paragraph,github/places-and-pointers,github/places-and-pointers,merged,The three places are explained in github/git; the two boxes and the offline history stay
+a0484c601132,paragraph,github/review,github/review,merged,Which side of the markers is whose is explained in github/resolving-a-merge-conflict; the rest stays
+88f0f2c82c4b,callout,scripting,scripting,merged,"Same box, only the link to the keys of nano leads to zsh-basics/editors"
+d2bf31866292,paragraph,py-start/venv,py-start/venv,merged,"Same paragraph, only the link to the git workflow leads to github/git"
+0b0fe2301347,paragraph,py-errors/loop,py-errors/loop,merged,"Same paragraph with type(x) next to repr(x), from thinking/debugging"
+d8180c23649b,table,pr-ship,pr-ship,merged,"Same table, only the title of github is new"
+7c434a7d374a,paragraph,capstone,capstone,merged,"Same paragraph, only the link to the git commands leads to github/git"
+d424226f9b0e,paragraph,cheats/git,cheats/git,merged,"Same sentence with one link, because Git is taught in one chapter now"

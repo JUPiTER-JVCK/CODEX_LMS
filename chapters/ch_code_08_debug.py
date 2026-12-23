@@ -256,7 +256,7 @@ terms = [
 
 CHAPTER = chapter('code-debug', 'Errors and Debugging',
                   'The three kinds of problem, reading error messages, the off-by-one error, a method for finding bugs, and tests that catch them for you',
-                  'code-dicts', 50,
+                  'code-dicts', 80,
                   ['Tell syntax errors, runtime errors and logic bugs apart',
                    'Read a Python or JavaScript error message and find the line it names',
                    'Recognise and fix an off-by-one error',

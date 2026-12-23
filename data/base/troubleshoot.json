@@ -4,7 +4,7 @@
  "sub": "Find the broken layer in five minutes, fix it, and build netdoctor.zsh to do the walking for you",
  "part": "net",
  "num": "",
- "time": 55,
+ "time": 90,
  "level": "core",
  "goals": [
   "Walk the stack bottom-up (link, address, gateway, internet, DNS, transport, application) with one command per layer",
@@ -78,6 +78,11 @@
   {
    "t": "p",
    "text": "The rule that makes this efficient: **the first failing test is the problem, and everything above it is noise until it is fixed.** If you cannot ping the gateway, DNS errors tell you nothing.",
+   "line": 42
+  },
+  {
+   "t": "p",
+   "text": "A test that succeeds tells you as much: if you can ping your gateway, the cable or Wi-Fi link and your IP configuration work, and the fault is further out. This is [the debugging loop](#py-errors/loop) again, with layers in place of lines of code.",
    "line": 42
   },
   {
