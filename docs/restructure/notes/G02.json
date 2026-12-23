@@ -1,0 +1,82 @@
+{
+ "unit": "G02",
+ "task": "3.3 Wave 1, pre-move inventory",
+ "base": "08b45fc",
+ "chapters": ["networks", "addressing", "net-local", "net-reach", "http", "troubleshoot", "vpn", "ipsec"],
+ "evidence": ["BLUEPRINT sections 3 and 7", "audit/U07.md", "audit/sceptics/F.md F1-F5", "audit/sceptics/H.md H1-H2", "python3.12 tools/restructure.py read --cards networks addressing net-local net-reach http troubleshoot vpn ipsec", "python3.12 tools/restructure.py read --cards dns/dig"],
+ "status": "Proposals only. No redirects, placements or ledger rows to apply yet. Start C4 before adding material to networks.",
+ "inventory": {
+  "C4": {
+   "compare": [
+    "networks/link and addressing/tools with net-local/names and net-local/ifconfig",
+    "networks/ip and addressing/routing with net-local/routing and net-reach/ping",
+    "networks/dhcp with net-local/ipconfig, networks/arp with net-local/neighbours",
+    "networks/naming with dns/dig, networks/web with http/curl"
+   ],
+   "preserve": [
+    "Explain yiaddr and lease time, the connected route for 192.168.1.50 versus default for 93.184.216.34 and how to read a link# gateway. The wdutil card already explains the retirement of airport.",
+    "Keep the curl -v transcript in networks/web for networks-ex-label-the-layers-in-a-curl-transcript. Keep four DNS roles, DORA, ARP question tree and program, TTL, drawings and labs. The Ethernet switch lab follows Hubs, switches and broadcast domains.",
+    "Keep longest-prefix match in addressing/routing. Introduce en0 in addressing/cidr before the new command home. Preserve the subnet widget link from the moved exercise."
+   ],
+   "card_targets": {
+    "networks/cmd-ifconfig-intro": "net-local/cmd-ifconfig",
+    "addressing/cmd-ifconfig-netmask": "net-local/cmd-ifconfig",
+    "networks/cmd-netstat-rn": "net-local/cmd-netstat",
+    "addressing/cmd-netstat-rn-reading": "net-local/cmd-netstat",
+    "addressing/cmd-route-get": "net-local/cmd-route",
+    "networks/cmd-arp-a": "net-local/cmd-arp",
+    "networks/cmd-dig-intro": "dns/cmd-dig",
+    "networks/cmd-curl-v": "http/curl"
+   },
+   "exercise_destinations": {
+    "net-local/practice": ["networks-ex-read-an-ifconfig-block", "networks-ex-find-your-gateway-s-mac-address", "addressing-ex-read-your-own-network"],
+    "net-reach/practice": ["networks-ex-estimate-the-hop-count-from-ttl"]
+   },
+   "references": [
+    "Check networks/hands-on-your-interfaces and networks/the-routing-table routes, moved exercise anchors and duplicate hex-mask checkpoint with the ledger. Keep checkpoint progress keys.",
+    "Update networks subtitle, opening, first box, goals, life and sim. Fix curl card cross-reference in http. Check net-local/neighbours back-link to networks/arp and the network practice terminal.",
+    "Lead owns setup/tour ping link to net-reach/ping and any dns/dig changes. G02 may only refer to dns. Leave the ports socket card alone."
+   ],
+   "locked": "Keep the ipconfig set warning in net-local/ipconfig unchanged."
+  },
+  "C7": {
+   "compare": ["networks/web (tls-in-one-page) with http/tls"],
+   "preserve": [
+    "Build the primer in networks/web around key pairs, signatures, leaf/intermediate/root and four checks including proof of private-key possession from http/tls. SSH and WireGuard use key pairs without certificates.",
+    "Move forward secrecy and visible metadata to http/tls. Retain its handshake, both openssl cards, exits 60 and 35, and a short pointer to the checks."
+   ],
+   "references": ["Keep the HTTP and TLS title, networks/life step 6 handshake explanation, request, response and lab. Check http practice, troubleshoot/signatures, servers and crypto-pki/real against existing card IDs."],
+   "locked": "Do not make -k a habit remains verbatim in http/tls."
+  },
+  "C8": {
+   "compare": ["troubleshoot/timing with http/timing"],
+   "preserve": ["Retain interception as a possible reason for slow TLS, the cumulative timing explanation, phase subtraction and unlabelled five-column transcript in troubleshoot. Compare time_pretransfer, timeout and output examples before merging the card."],
+   "card_targets": {"troubleshoot/cmd-curl-w": "http/cmd-curl-write-out"},
+   "references": ["Keep the exercise and checkpoint in troubleshoot. Leave web-intro/request and apis/rest whole. Lead can link Idempotent in apis/paging to http/methods. No new 422 material."],
+   "locked": "No warning edit proposed."
+  },
+  "C9": {
+   "compare": ["vpn/ipsec with ipsec/config and ipsec/safe"],
+   "preserve": ["Move the older Cisco example after strongSwan before the platform table, including the ACL trigger and QM_IDLE paragraph. Move the macOS 26 refusal to ipsec/safe. Keep the short IKEv2, ESP, NAT-T and router explanation with the macOS and iOS client sentence and cmd-scutil-nc in vpn."],
+   "references": ["Update vpn/ipsec tip to name Cisco. Keep vpn/ipsec live and verify references to the configuration point to ipsec/config."],
+   "locked": "No warning edit proposed. Keep the PPTP warning intact."
+  },
+  "C25": {
+   "compare": ["addressing/mtu, networks/encapsulation, troubleshoot/ladder and vpn/mtu with net-reach/mtu"],
+   "preserve": ["Check PPPoE 1492 and jumbo 9000 values. Keep the MSS 1460 derivation by the frame diagram and the ping 1472 calculation at the measurement. Keep the black-hole transcript and symptom in troubleshoot. Keep VPN overhead 60/80, the 28-byte subtraction for max_ping, calculator and clamping."],
+   "references": ["Redirect addressing/mtu to net-reach/mtu. Remove only the duplicate Probe the path MTU breakdown in troubleshoot/ladder. Keep dig and link troubleshoot/an-mtu-black-hole. Link ipsec/nat to vpn/mtu. Check routing/overlays, net-local/ifconfig, vpn-ex-wg-mtu and the MTU term."],
+   "locked": "Keep the dig warning in troubleshoot verbatim."
+  },
+  "C37-MAC": {
+   "compare": ["addressing/layer2 with networks/link and net-local/neighbours"],
+   "preserve": ["Bring I/G and U/L names, OUI expansion, Apple f0:18:98 example, locally administered multicast suffixes 3/7/b/f and phone vendor lookup limitation into networks/link. Record the duplicate describe program for the ledger. Keep EUI-64 in addressing and retain the short MAC spelling in mistakes."],
+   "references": ["Keep addressing/eui-64 live or redirect if promoted. Update addressing goal and subtitle, OUI term and net-local/practice OUI pointer. Bufferbloat and TIME_WAIT belong to G05."],
+   "locked": "Move macOS drops leading zeros in MACs verbatim to net-local/neighbours. No text change requested."
+  }
+ },
+ "lead_review": [
+  "Placement audit found add keys under networks/arp, dhcp, layers, link, nat, addressing/ipv6, net-reach/mtu, ping, traceroute, http/headers, vpn/handshakes, wireguard and ipsec/esp. Keep those headings. Recheck add and art against final moves.",
+  "Resolve any DNS card details outside G02 through lead notes. F4 keeps the Wi-Fi channel drawing in networks/link. Coordinate a wifi/air back-link with G13 through the lead.",
+  "No chapter retires. Search for final moved anchors, ledger rows and bindings again after the move. Recalculate study time before merging."
+ ]
+}
