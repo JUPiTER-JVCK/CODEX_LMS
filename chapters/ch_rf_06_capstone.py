@@ -133,16 +133,6 @@ blocks = [
         ['Software', 'vendor elements', 'names, manufacturer data', 'model', 'stack profile'],
     ], 'What to look at, asset by asset'),
     P('''An empty cell is information too. The 433 MHz sensor has no joining step at all, so any transmitter that knows the format can take its place. Write such a thing as a property of the design, not as an attack that you have carried out.'''),
-    H3('How serious is it?', 'severity'),
-    P('''A finding without a judgement leaves the reader alone, and a judgement without reasons is only a colour. Ask four questions and write the answers down:'''),
-    TABLE(['Question', 'Lock pairs with Just Works', 'Thermometer sends in the clear'], [
-        ['What can go wrong?', 'an active attacker present at pairing could sit in the middle', 'a neighbour can read, or imitate, a temperature'],
-        ['Who could do it?', 'somebody in radio range, at one particular moment, with some skill', 'anybody with a cheap receiver; imitation needs a transmitter'],
-        ['What would it cost you?', 'the key to a door', 'almost nothing, unless the heating obeys the sensor'],
-        ['What limits it?', 'it happens once; you can pair at home and watch', 'nothing technical'],
-        ['**Result**', '**medium**: pair in a controlled place; ask for a version with a passkey', '**low**; **medium** if it controls something'],
-    ], 'Two findings, judged with reasons'),
-    P('''The same missing protection is harmless in one device and serious in another. **Severity belongs to the use, not to the protocol.** [Defence, Detection and Reporting](#hack-blue/severity) goes further, with scoring systems.'''),
 
     H2('Evidence that can be repeated', 'chain'),
     P('''Hash a capture before you open it. If the hash still matches next month, you are discussing the same file. A hash does not show that the capture was made honestly or that the clock was right. Write those down separately.'''),

@@ -117,25 +117,6 @@ blocks = [
     P('''Look at the `break`. If the parser meets a bit whose size it does not know, it cannot find any later field, because everything after it would shift. A careful parser stops and says so. A careless one goes on and prints confident nonsense.'''),
     CALLOUT('why', 'What a dBm reading is worth', 'The number comes from the chip’s own estimate, made during the first microseconds of the frame, and passed through [firmware and driver](#rfdev-stack/traffic). Two adapters side by side can differ by 5 dB or more. Differences between readings of *one* adapter are useful. Absolute comparisons between adapters are not, unless you calibrated them against each other.'),
 
-    H2('The 802.11 header, byte by byte', 'machdr'),
-    P('''After the 15 bytes of Radiotap, the real frame begins. This is the header of the same beacon, 24 bytes:'''),
-    ANAT('The 802.11 header of packet 1', [('80 00', 'frame control: type 0 (management), subtype 8 (beacon), no flags'), ('00 00', 'duration: 0 µs, nothing is reserved'), ('ff ff ff ff ff ff', 'address 1, the receiver: everybody'), ('02 1a 11 00 00 01', 'address 2, the transmitter'), ('02 1a 11 00 00 01', 'address 3: the BSSID'), ('a0 00', 'sequence control: number 10, fragment 0')]),
-    P('''**Sequence control** packs two numbers into 16 bits. The low four bits are the fragment number and the high twelve are the **sequence number**, which the transmitter increases by one for each frame. That small counter is a free diagnostic tool. If you see 10, 11, 12, 15 from one station, you missed two frames. If two sources with the same address use two unrelated counters, there are probably two transmitters, which is how you found the forged frame in [Wi-Fi: 802.11 and Its Security](#wifi/capture).'''),
-    P('''**Duration** is a reservation. It tells everybody how many microseconds the exchange will still take, acknowledgement included, and stations that hear it stay silent for that time. A sniffer sees the reservation even when it cannot decode the fast frame that follows.'''),
-    TABLE(['Type', 'Subtype', 'First byte', 'Name', 'Usually encrypted?'], [
-        ['0 management', '0 / 1', '`00` / `10`', 'association request / response', 'no'],
-        ['0', '4 / 5', '`40` / `50`', 'probe request / response', 'no'],
-        ['0', '8', '`80`', 'beacon', 'no'],
-        ['0', '10 / 12', '`a0` / `c0`', 'disassociation / deauthentication', 'yes, if PMF is used'],
-        ['0', '11', '`b0`', 'authentication', 'no'],
-        ['0', '13', '`d0`', 'action', 'partly, if PMF is used'],
-        ['1 control', '11 / 12 / 13', '`b4` / `c4` / `d4`', 'RTS / CTS / acknowledgement', 'never'],
-        ['1', '8 / 9', '`84` / `94`', 'block acknowledgement request / answer', 'never'],
-        ['2 data', '0 / 8', '`08` / `88`', 'data / QoS data', 'yes'],
-        ['2', '4 / 12', '`48` / `c8`', 'null data: no contents, only the power-saving flag', 'nothing to encrypt'],
-    ], 'Frame types by their first byte'),
-    P('''This table shows what a passive listener learns even from a perfectly protected network: which stations exist, which vendor made them (unless the address is random), when they sleep, how much they send and when. Encryption protects contents, not the fact of communication. [Capture and Traffic Analysis](#capture/metadata) called this metadata.'''),
-
     H2('The tags of a beacon', 'tags'),
     P('''The body of a beacon begins with 12 fixed bytes: an 8-byte clock, the beacon interval and the capability bits. After that comes a list of **information elements**, also called tags. Each one has a number, a length and that many bytes of value. A real access point sends twenty or more:'''),
     TABLE(['Number', 'Element', 'What an analyst reads from it'], [
@@ -467,22 +448,6 @@ blocks = [
        assert loss([10, 10, 13]) == (2, 2)
        assert loss([4094, 4095, 0, 2]) == (4, 1)
        assert loss([]) == (0, 0) and loss([7]) == (1, 0)
-       '''),
-    EX('rfdev-wifimon-ex-type', 'Name a frame from its first byte', 'py',
-       '''Write `frame_type(first)` for the first byte of an 802.11 header. Return a pair: the type as `"management"`, `"control"`, `"data"` or `"extension"`, and the subtype as a number. Bits 2 and 3 are the type and bits 4 to 7 the subtype.''',
-       '''
-       def frame_type(first):
-           names = ("management", "control", "data", "extension")
-           return names[first >> 2 & 3], first >> 4
-       ''',
-       hints=['Shift right by two and keep two bits with `& 3`.'],
-       why='The type sits in the middle of the byte, which is why the hex values in the table look irregular.',
-       starter='def frame_type(first):\n    return "management", first',
-       check='''
-       assert frame_type(0x80) == ("management", 8)
-       assert frame_type(0xD4) == ("control", 13)
-       assert frame_type(0x88) == ("data", 8)
-       assert frame_type(0xC0) == ("management", 12)
        '''),
 
     CHECK('rfdev-wifimon-checkpoint', 'Capture and claims',

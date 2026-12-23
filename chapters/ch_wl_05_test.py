@@ -51,6 +51,27 @@ blocks = [
         ['**LoRaWAN 1.0.x**', 'the AppKey, proved by the MIC of the Join Request', 'two session keys from the AppKey and fresh nonces, per join', 'AES-CTR-style payload encryption plus AES-CMAC, 4-byte MIC', '32-bit counter per direction'],
     ], 'The same five questions for each protocol'),
 
+    H2('Which layer is it?', 'diagnose'),
+    P('''Now use the layers for what they are good at, finding faults. Begin at the bottom and stop at the first “no”:'''),
+    TABLE(['Layer', 'Question', 'Evidence in a capture', 'If not'], [
+        ['Radio', 'is there energy on the channel?', 'any frame, even a damaged one', 'channel, antenna, distance, PHY'],
+        ['Radio', 'do the checksums pass?', 'the share of frames with a wrong CRC', 'interference; move the device or change the channel'],
+        ['Link', 'are frames acknowledged?', 'BLE: NESN changes. 802.15.4: an acknowledgement with the same number', 'partner asleep, out of range or blocked'],
+        ['Link', 'does the connection live?', 'BLE: events at the interval; no `LL_TERMINATE_IND`', 'supervision timeout; read the reason'],
+        ['Network', 'does it reach the destination?', 'the same NWK sequence number seen at the next hop', 'routing; a router was unplugged'],
+        ['Security', 'is it accepted?', 'an answer from the application; the counter rises', 'old key, repeated counter, missing pairing'],
+        ['Application', 'was it carried out?', 'a report with the new state', 'wrong endpoint, wrong cluster, firmware'],
+    ], 'From the antenna to the lamp'),
+    P('''The same ladder is a **threat model**. For each step ask what an attacker nearby could do there, and what stops it:'''),
+    TABLE(['Layer', 'What a stranger in range can do', 'What limits the damage'], [
+        ['Radio', 'disturb the channel; notice that devices exist', 'nothing prevents it: design so that a lost link is *safe*, and raise an alarm'],
+        ['Link', 'read addresses, times and lengths; in BLE, follow the connection', 'changing private addresses; little else'],
+        ['Network', 'record encrypted frames; replay them', 'frame counters; keys that change'],
+        ['Joining', 'be there at the moment when keys are handed out', 'LE Secure Connections; install codes; keep joining closed except when needed'],
+        ['Application', 'write to an unprotected characteristic or cluster', 'demand encryption and authentication for every command'],
+    ], 'The same layers, seen by a defender'),
+    P('''The first row surprises people. No cryptography prevents interference. An alarm sensor that says nothing when its radio is disturbed has failed at the *design* level. Good products send a regular “I am here”, and the hub complains when it stops.'''),
+
     H2('What you need to capture each radio', 'hardware'),
     P('''You can learn from the lab files with nothing but a laptop. To look at real equipment you need a **receiver for the right radio**, and the receiver decides what you can see:'''),
     TABLE(['Radio', 'What captures it', 'What to remember'], [
@@ -135,6 +156,17 @@ blocks = [
         ['Retest', 'how you will check the fix', 'repeat the pairing capture; the Pairing Request must show MITM and Secure Connections set and an authenticated method'],
     ], 'Parts of a finding'),
     P('''Write what you *observed*, not what you assume. If you could not confirm a property (a device you could not make accept a replay in your tests, say), report it as not confirmed, with what you tried.'''),
+
+    H3('How serious is it?', 'severity'),
+    P('''A finding without a judgement leaves the reader alone, and a judgement without reasons is only a colour. Ask four questions and write the answers down:'''),
+    TABLE(['Question', 'Lock pairs with Just Works', 'Thermometer sends in the clear'], [
+        ['What can go wrong?', 'an active attacker present at pairing could sit in the middle', 'a neighbour can read, or imitate, a temperature'],
+        ['Who could do it?', 'somebody in radio range, at one particular moment, with some skill', 'anybody with a cheap receiver; imitation needs a transmitter'],
+        ['What would it cost you?', 'the key to a door', 'almost nothing, unless the heating obeys the sensor'],
+        ['What limits it?', 'it happens once; you can pair at home and watch', 'nothing technical'],
+        ['**Result**', '**medium**: pair in a controlled place; ask for a version with a passkey', '**low**; **medium** if it controls something'],
+    ], 'Two findings, judged with reasons'),
+    P('''The same missing protection is harmless in one device and serious in another. **Severity belongs to the use, not to the protocol.** [Defence, Detection and Reporting](#hack-blue/severity) goes further, with scoring systems.'''),
 
     H2('Where to go from here', 'next'),
     UL('Repeat each lab with **your own devices**: capture a join or a pairing of a spare device and use the same checks. The analysis steps, the filters and the checker scripts carry over.',

@@ -11,7 +11,6 @@ blocks = [
     no_hardware('The adapter reports below are written in the shape of real tool output.'),
 
     H2('How sure is each fact?', 'evidence'),
-    P(EVIDENCE),
     TABLE(['Fact about the AWUS036AXML', 'Evidence'], [
         ['MediaTek MT7921AUN chip; 802.11a/b/g/n/ac/ax, two streams; Bluetooth 5.2', '[DS] Alfa product page'],
         ['20 and 40 MHz channels at 2.4 GHz; 20, 40 and 80 MHz at 5 and 6 GHz', '[DS] Alfa product page'],

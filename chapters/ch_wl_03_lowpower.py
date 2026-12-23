@@ -1,5 +1,6 @@
 import os
 from lib import *
+from rf import permission
 from wl import *
 
 # Networking part, section "Wireless", chapter 3 of 5. Zigbee, Thread and Matter. Captures: zigbee-join, thread-mle, matter-pase (labs/wireless).
@@ -15,6 +16,8 @@ blocks = [
     CALLOUT('warn', 'Only test what is yours',
             'The captures in this chapter are made up. On real devices, only sniff and test your own network, in your own home or lab. A device that has joined a Zigbee, Thread or Matter network can be locked out or factory-reset by a wrong move, and you may not be able to put it back without the manufacturer\'s app. Test on spare devices.'),
 
+    permission('The captures here are synthetic. With live equipment, follow only your own peripherals and your own mesh.'),
+
     H2('Where they sit', 'stack'),
     TABLE(['Layer', 'Zigbee', 'Thread', 'Matter'], [
         ['Application', 'Zigbee Cluster Library (ZCL): "OnOff", "Level", ...', 'none: Thread is only a network', '**Matter**: data model of clusters, with commissioning and security'],
@@ -25,6 +28,93 @@ blocks = [
     ], 'The stacks side by side'),
     P('''**IEEE 802.15.4** is the shared base for Zigbee and Thread. Its frames are tiny (at most 127 bytes), addresses are either 16-bit **short** addresses assigned when a device joins or 64-bit **extended** addresses burned in at manufacture, and it can encrypt and authenticate each frame with `AES-CCM*` (a CCM variant that also allows "encrypt only" and "authenticate only"), with a **security level** from 0 (none) to 7 (encrypt and a 128-bit MIC). The level we meet most is **5**: encrypt, with a 4-byte MIC. Zigbee and Thread each build their own key management on top; the link layer only provides the cipher and a **frame counter** that goes into the nonce.
     The **Zigbee** and **Thread** protocols are *not* interoperable, because the layers above 802.15.4 differ; they share a radio chip. **Matter** is not a radio protocol at all. It sits on IP, so a Matter device is a Thread device, a Wi-Fi device or an Ethernet device with Matter on top, and a **border router** connects Thread to the home\'s IP network.'''),
+
+    P('''Zigbee and Thread are identical in the two lowest rows. That is why one sniffer firmware serves both, and why a Zigbee frame and a Thread frame can sit next to each other on the same channel. They separate only at the network layer. Bluetooth shares nothing with them except the frequency band.'''),
+    WIDGET('rflayers'),
+    P('''Choose a system and a message size. The bars show who uses the bytes, and the line below shows how long the radio is busy. With a message of one byte, the application is the smallest part of its own packet.'''),
+
+    H2('IEEE 802.15.4, the radio', 'wpan-phy'),
+    P('''The designers of this radio wanted something different: a sensor with a tiny battery should be heard by a neighbour through the noise of everything else at 2.4 GHz. They spend bandwidth to buy robustness. Four bits at a time are looked up in a table, and each group of four becomes a fixed pattern of **32 chips**. The receiver compares what it hears with all 16 patterns and takes the most similar one:'''),
+    RUN('''
+    import random
+
+    ZERO = "11011001110000110101001000101110"                             # the pattern for the value 0
+
+    def pattern(value):
+        turned = ZERO[-4 * (value %% 8):] + ZERO[:-4 * (value %% 8)] if value %% 8 else ZERO
+        if value >= 8:                                                     # the other eight: every second chip inverted
+            turned = "".join(c if i %% 2 == 0 else "10"[int(c)] for i, c in enumerate(turned))
+        return turned
+
+    TABLE = [pattern(v) for v in range(16)]
+    different = lambda a, b: sum(x != y for x, y in zip(a, b))
+    print("closest pair of patterns differs in", min(different(a, b) for a in TABLE for b in TABLE if a != b), "of 32 chips")
+
+    random.seed(15)
+    message = bytes.fromhex("%s") * 50                                     # the first Zigbee frame of the capture, 50 times
+    nibbles = [n for byte in message for n in (byte & 15, byte >> 4)]      # the low half goes first
+
+    for wrong in (0.05, 0.15, 0.25, 0.35):
+        heard = ["".join(c if random.random() > wrong else "10"[int(c)] for c in TABLE[n]) for n in nibbles]
+        best = [min(range(16), key=lambda v: different(TABLE[v], h)) for h in heard]
+        errors = sum(a != b for a, b in zip(best, nibbles))
+        print(f"{wrong:4.0%%} of the chips wrong: {errors:4} of {len(nibbles)} symbols wrong")
+    ''' % frame(Z, 1).hex()),
+    P('''Even with every seventh chip wrong, almost every symbol survives. That is where the good sensitivity in [the noise table](#rf-physics/noise) comes from. The price is speed: 2 million chips a second carry only 250,000 bits. The trick is a form of **spread spectrum**, the same family of ideas that lets a GPS receiver work with signals far below the noise.'''),
+    ASCII('''
+      ┌────────────────────┬──────┬────────┬─────────────────────────────────┐
+      │ ⟪d:preamble, 4 zero⟫   │ ⟪y:SFD⟫  │ ⟪b:length⟫ │ ⟪g:MAC frame⟫, at most 127 bytes    │
+      │ ⟪d:bytes⟫              │ ⟪y:A7⟫   │ 1 byte │ (the last 2 are the checksum)   │
+      └────────────────────┴──────┴────────┴─────────────────────────────────┘
+       ⟪d:32 µs for every byte⟫
+    '''),
+    P('''**127 bytes** is the hard limit for everything above, and it shapes both Zigbee and Thread. The channels are 5 MHz apart, from 11 (2405 MHz) to 26 (2480 MHz). A network stays on one of them for months. There is no hopping, so the choice matters: [look for the gaps between the Wi-Fi channels](#rf-physics/coexistence).'''),
+
+    H2('IEEE 802.15.4, the MAC', 'wpan-mac'),
+    P('''A frame begins with two bytes of **frame control**, and they decide the length of everything that follows. Addresses may be absent, short (2 bytes) or long (8 bytes), and network numbers may be left out. Here is a small decoder and four real frames:'''),
+    RUN('''
+    TYPES = {0: "beacon", 1: "data", 2: "acknowledgement", 3: "command"}
+
+    def mac(raw):
+        control = int.from_bytes(raw[:2], "little")
+        pos, out = 3, {"type": TYPES.get(control & 7, "?"), "seq": raw[2], "ack wanted": bool(control & 0x20), "secured": bool(control & 8)}
+        dst, src, same_pan = control >> 10 & 3, control >> 14 & 3, control & 0x40
+        def take(count):
+            nonlocal pos
+            value = raw[pos:pos + count][::-1].hex(); pos += count
+            return value
+        if dst:
+            out["pan"] = take(2); out["to"] = take(2 if dst == 2 else 8)
+        if src:
+            if not same_pan:
+                out["from pan"] = take(2)
+            out["from"] = take(2 if src == 2 else 8)
+        return out, pos
+
+    for text in ("%s", "%s",
+                 "%s", "%s"):
+        fields, size = mac(bytes.fromhex(text))
+        print(size, fields)
+    ''' % tuple(frame(Z, n).hex() for n in (1, 2, 3, 5))),
+    P('''Read them in order, and you see a device join. It asks everybody “which networks are here?”. The coordinator answers with a beacon. The newcomer introduces itself with its long factory address. From then on it uses a short one, because every byte costs 32 µs of battery. After joining, frames show the short address only, so note the pair *long and short address* while you can. It is sent openly in the association response, packet 4.'''),
+    CALLOUT('gotcha', '“Secured: False” does not mean unencrypted', 'The last frame is a normal Zigbee data frame, and its MAC layer says that it is not secured. That is true for *this* layer. Zigbee encrypts one floor higher, in the network layer. Thread and Matter do it the other way round: the MAC is secured. Always say **which layer** you mean when you write “encrypted”.'),
+    H3('Who may speak?', 'csma'),
+    P('''There is no conductor. Before sending, a device waits for a short random time and then listens for 128 µs. If the channel is busy, it waits again, for longer on average. This is **CSMA/CA**, the same politeness that [Wi-Fi uses](#rf-physics/sharing), with other numbers. The acknowledgement follows 192 µs after the frame and has no address at all, only the sequence number:'''),
+    RUN('''
+    BYTE = 32                                                    # microseconds
+
+    def exchange(frame_bytes):
+        wait = 3.5 * 320 + 128                                   # average first backoff, then listening
+        data = (6 + frame_bytes) * BYTE
+        return wait, data, 192, (6 + 5) * BYTE
+
+    for name, size in (("toggle a lamp", 48), ("largest frame", 127)):
+        parts = exchange(size)
+        print(f"{name:14}", [round(p) for p in parts], "=", round(sum(parts)), "us")
+    print("at best", round(1e6 / sum(exchange(127))), "full frames a second,", round(1e6 / sum(exchange(127)) * 127 * 8 / 1000), "of the nominal 250 kb/s")
+    '''),
+    P('''In a mesh every hop repeats this. A command that travels over three routers occupies the channel three times, with the acknowledgements. Large mesh networks therefore slow down through their own traffic long before the 250 kb/s are reached.
+    An acknowledgement here means only “the next hop received it”. Whether the lamp switched on is a question for the application layer, which has its own, optional confirmation. In a fault report, name the acknowledgement you mean.'''),
 
     H2('Zigbee', 'zigbee'),
     P('''A Zigbee network has one **coordinator** (it forms the network and is usually the **trust center**, which hands out keys), **routers** (mains-powered devices that relay) and **end devices** (battery sensors that sleep and talk to a parent router). It is identified by a 16-bit **PAN ID** and a 64-bit **extended PAN ID**, and each device gets a 16-bit network address when it joins.'''),
@@ -61,6 +151,41 @@ blocks = [
     H3('Replay, counters and the receiver'),
     P('''The receiver keeps, for every neighbour, the **highest frame counter** it has accepted. A frame with a lower or equal counter is dropped: that is the entire defence against replay. Packet 7 of the capture repeats packet 5 byte for byte 20 seconds later. Nothing in the cipher can notice: the MIC is valid, because it *is* the original. Only the counter says "I have seen this". The script at the end of the chapter prints this. Two consequences are worth stating: counters must **never go backwards** (a device that loses its counter at a power cycle, or a firmware reset that restores it, can be replayed against for a long time), and a device that does not check the counter at all accepts any recording.'''),
 
+    H2('Zigbee above the MAC', 'zigbee-up'),
+    P('''Packet 5 is a complete Zigbee message. Count the layers in it:'''),
+    DUMP(Z, 5, 0, 48, '''
+    61 88 03 2b 1a 00 00 4d 3c  MAC: data, network 0x1a2b, from 0x3c4d to 0x0000 (this hop)
+    48 02 00 00 4d 3c 1e 29  NWK: from 0x3c4d to 0x0000 (the whole way), radius 30
+    28 e8 03 00 00  security: network key, frame counter 1000
+    02 00 00 00 00 4b 12 00  the sender's long address, needed for the nonce
+    00  number of the network key
+    31 d7 82 fd 1b de 2e 82 08 7a 3c  encrypted: 8 bytes APS and 3 bytes ZCL
+    f9 d6 5d 25  MIC, 4 bytes
+    36 41  MAC checksum
+    '''),
+    P('''There are **two pairs of addresses**. The MAC pair belongs to this hop and changes at every router. The network pair stays the same from end to end. It is the same division of labour as [Ethernet and IP](#net-local). In a mesh capture, compare them: if they differ, you are looking at a router’s relay, not at the original sender.
+    What is inside the encrypted part? The **APS** header names an *endpoint* (which lamp of a double lamp), a *cluster* (which function) and a *profile*. Then the **ZCL** gives the command. Three bytes can switch a light:'''),
+    ANAT('A ZCL command', [('01', 'frame control: a command for this cluster, from client to server'), ('29', 'transaction number 41, repeated in the answer'), ('02', 'command 2 of the On/Off cluster (0x0006): toggle')]),
+    P('''Reports from sensors have the same frame with other numbers. A temperature is cluster `0x0402`, attribute 0, type `0x29` (signed 16 bits), in hundredths of a degree:'''),
+    RUN('''
+    def report(raw):
+        control, transaction, command = raw[:3]
+        if command != 0x0A:
+            raise ValueError("not an attribute report")
+        out, pos = [], 3
+        while pos < len(raw):
+            attribute, kind = int.from_bytes(raw[pos:pos + 2], "little"), raw[pos + 2]
+            size, signed = {0x10: (1, False), 0x20: (1, False), 0x21: (2, False), 0x29: (2, True)}[kind]
+            out.append((attribute, int.from_bytes(raw[pos + 3:pos + 3 + size], "little", signed=signed)))
+            pos += 3 + size
+        return out
+
+    for text in ("182a0a" "0000" "29" "5c08", "182b0a" "0000" "29" "a2fe"):
+        attribute, value = report(bytes.fromhex(text))[0]
+        print(f"attribute {attribute}: {value / 100:.2f} C")
+    '''),
+    P('''The **frame counter** in the security header is the protection against [replay](#sdr-signals/security). Every device remembers the last counter from each neighbour and drops anything that is not higher. So the counter must survive a loss of power. A device whose firmware starts again from zero after a battery change is ignored by its neighbours until the count passes the old value, or worse, the neighbours’ firmware has been made tolerant to avoid the complaint. Either is worth testing in your own lab, and visible in a capture without any key.'''),
+
     H2('Thread', 'thread'),
     P('''**Thread** is a mesh network that is simply IPv6: every device has an IP address, and standard tools and protocols (UDP, DTLS, DNS-SD) apply. The 802.15.4 frames carry **6LoWPAN**, a compression scheme that squeezes the 40-byte IPv6 header into a few bytes, so that an IPv6 packet fits in a 127-byte frame. Roles are **leader** (one per network, it manages router IDs and the network data), **routers**, **router-eligible end devices (REEDs)**, **end devices**, and **border routers** that connect to Wi-Fi or Ethernet. Routers elect themselves and form a mesh; if the leader leaves, another takes over, so the mesh itself has no single point of failure.'''),
     H3('Mesh Link Establishment'),
@@ -92,6 +217,55 @@ blocks = [
             'A real Thread network protects the 802.15.4 **MAC frames** with the MAC key too, so an eavesdropper sees even less. To keep the MLE layer easy to study, the lab capture leaves MAC security off and only protects the MLE messages. Wireshark can decrypt either with the same master key, once you add it in the 802.15.4 preferences with the "Thread hash" key type.'),
     H3('Joining a network: commissioning'),
     P('''A new device does not just receive the master key. Thread uses a **commissioning** step in which a **commissioner** (a phone app, or a border router) and the new **joiner** run **J-PAKE**, a *password-authenticated key exchange*, over **DTLS**, using a short **joining passphrase (PSKd)** printed on the device. J-PAKE gives a property that Matter relies on too (next section): an eavesdropper who records the whole exchange cannot try passphrases offline, because the exchange does not reveal anything to test a guess against; each guess needs a live run with the real device. If the exchange succeeds, the commissioner hands over the network credentials (master key, PAN ID, channel, network name) inside the DTLS session. The lab does not include this exchange (it would need a full DTLS implementation), so there is no capture of it; the protocol is described in the Thread specification.'''),
+
+    H2('Thread: the internet in 127 bytes', 'thread-up'),
+    P('''Thread carries real IPv6 packets. An IPv6 header has 40 bytes and UDP adds 8. Of the 127 bytes, 21 or more belong to the MAC with its security, so 48 bytes of header would leave little for the message. The adaptation layer **6LoWPAN** solves this by leaving out whatever the receiver can work out for itself:'''),
+    TABLE(['Field of the IPv6 header', 'Normal size', 'Compressed', 'Why it can go'], [
+        ['Version, traffic class, flow label', '4', '0', 'nearly always the same: 6, 0, 0'],
+        ['Payload length', '2', '0', 'follows from the length of the radio frame'],
+        ['Next header', '1', '0', 'the UDP part announces itself'],
+        ['Hop limit', '1', '0', 'two bits are enough for 1, 64 and 255'],
+        ['Source address', '16', '0', 'link-local addresses are built from the MAC address'],
+        ['Destination address', '16', '0 or 1', 'the same; common multicast addresses fit into one byte'],
+        ['UDP header', '8', '7', 'the length goes; the checksum stays'],
+    ], 'What 6LoWPAN leaves out in the best case'),
+    RUN('''
+    def compress(hop_limit, src_from_mac, dst_from_mac, dst_multicast_byte, sport, dport, checksum):
+        first = 0b011_11_1_00 | {1: 1, 64: 2, 255: 3}.get(hop_limit, 0)
+        second = (0b0011 if src_from_mac else 0) << 4
+        inline = b"" if hop_limit in (1, 64, 255) else bytes([hop_limit])
+        if dst_multicast_byte is not None:
+            second |= 0b1011
+            inline += bytes([dst_multicast_byte])
+        elif dst_from_mac:
+            second |= 0b0011
+        udp = bytes([0xF0]) + sport.to_bytes(2, "big") + dport.to_bytes(2, "big") + checksum
+        return bytes([first, second]) + inline + udp
+
+    small = compress(255, True, False, 0x02, 19788, 19788, bytes.fromhex("beab"))
+    print("fe80::... to ff02::2, UDP 19788")
+    print("uncompressed: 48 bytes, compressed:", len(small), "->", small.hex(" "))
+
+    LINK = 127 - 9 - 6 - 4 - 2                                   # MAC header, security header, MIC, checksum
+    print("room for data, uncompressed:", LINK - 1 - 48, "  compressed:", LINK - len(small))
+    '''),
+    P('''In our lab capture the header is sent uncompressed. The byte `41` at the beginning, the **dispatch**, says so, and it was chosen to make the packet easier to read. Look at real Thread traffic and you will usually find a first byte between `60` and `7f`: a compressed header.
+    IPv6 also demands that packets of 1280 bytes can be delivered. 6LoWPAN cuts them into **fragments**, up to thirteen or more for one packet. If a single fragment is lost, the whole packet is lost. With 2 per cent loss for each frame, a packet of 13 fragments fails 23 times out of a hundred. Large messages over a weak mesh are the usual cause of “it works, but updates never finish”.'''),
+    TABLE(['Above IPv6', 'Port', 'Purpose'], [
+        ['MLE', 'UDP 19788', 'Thread neighbours find each other and exchange link quality; protected by the network key'],
+        ['CoAP', 'UDP 5683, 61631 inside Thread', 'small requests and answers, like a tiny HTTP; Thread’s own management uses it'],
+        ['Matter', 'UDP 5540', 'commands to devices, with its own encryption from end to end'],
+        ['DNS-SD', 'through the border router', 'finding services'],
+    ], 'Who speaks on top of Thread'),
+    P('''Because the packets are IPv6, a **border router** can forward them without understanding them. That is the great difference from a Zigbee hub, which must translate every command and therefore sees everything in the clear. With Matter over Thread, the message is encrypted between phone and lamp, and once more on every radio hop. [Zigbee, Thread and Matter](#lowpower/matter) follows the keys.'''),
+
+    CHECK('rfdev-layers-checkpoint', 'Layer by layer',
+          Q('A sniffer joins a BLE connection in the middle, and every packet has a wrong CRC. Best explanation?', [('Strong interference', False), ('It does not know the CRC start value of this connection', True), ('The packets are encrypted', False)], 'The value was sent in CONNECT_IND.'),
+          Q('Does frequency hopping keep a listener out?', [('Yes, that is its purpose', False), ('No: the sequence is calculated from openly sent values', True)], 'It protects against interference.'),
+          Q('Why does a Zigbee frame contain two pairs of addresses?', [('One for this hop, one for the whole journey', True), ('One is a backup', False), ('One is encrypted', False)], 'As with Ethernet and IP.'),
+          Q('How can 802.15.4 decode a symbol with several wrong chips?', [('It picks the most similar of 16 patterns', True), ('It asks for a repeat of each chip', False), ('It uses AES', False)], 'The patterns differ in many places.'),
+          Q('A lamp’s hub got an 802.15.4 acknowledgement. What is certain?', [('The lamp is on', False), ('The next hop received the frame intact', True), ('The command was decrypted', False)], 'Only the application can say more.'),
+          Q('Thread’s first byte after the MAC is `0x7e`. What is it?', [('A compressed IPv6 header', True), ('An uncompressed IPv6 header', False), ('A Zigbee network header', False)], '0x60 to 0x7f is the compressed form.')),
 
     H2('Matter', 'matter'),
     P('''**Matter** (from the Connectivity Standards Alliance, the group behind Zigbee) is an application layer that lets a bulb from one maker be controlled by a hub from another. A device is modelled as **endpoints** with **clusters**; a cluster is a set of **attributes** (state), **commands** and **events**. Cluster `0x0006` is *On/Off*, and its command number 2 is *Toggle*. Messages are carried in **UDP, port 5540**, over IPv6. A Matter message has two headers and a payload:'''),
@@ -185,6 +359,28 @@ blocks = [
        '**Hubs and bridges:** how are the border router or hub, the phone app and the cloud account protected?',
        '**Updates:** are over-the-air updates signed, and how long are devices supported?'),
     P('''A very different radio, for devices that must reach kilometres on a battery, comes later: [LoRa and LoRaWAN](#lora).'''),
+
+    EX('rfdev-layers-ex-fcf', 'How long is the MAC header?', 'py',
+       '''Write `header_length(raw)` for the classic 802.15.4 frame format. The frame control field is the first two bytes, little-endian. Bits 10 and 11 give the destination address mode and bits 14 and 15 the source mode: 0 is none, 2 is short (2 bytes) and 3 is long (8 bytes). Each present address is preceded by a 2-byte PAN number, but the source PAN is left out when bit 6 is set. Do not forget the 2 bytes of frame control and the sequence number.''',
+       '''
+       def header_length(raw):
+           control = raw[0] | raw[1] << 8
+           size = {0: 0, 2: 2, 3: 8}
+           dst, src = control >> 10 & 3, control >> 14 & 3
+           total = 3
+           if dst:
+               total += 2 + size[dst]
+           if src:
+               total += size[src] + (0 if control & 0x40 else 2)
+           return total
+       ''',
+       hints=['Start with 3 and add for each address that is present.'],
+       why='Everything above the MAC begins at this offset. If it is wrong by two bytes, Zigbee looks like garbage.',
+       starter='def header_length(raw):\n    return 9',
+       check='''
+       _z = [bytes.fromhex(h) for h in ("%s", "%s", "%s", "%s", "%s")]
+       assert [header_length(f) for f in _z] == [7, 7, 17, 21, 9]
+       ''' % tuple(frame(Z, n)[:12].hex() for n in range(1, 6))),
 
     EX('lowpower-ex-replay', 'A replay detector', 'py',
        '''A receiver keeps the highest frame counter it has accepted from each sender and drops anything not higher. Write `class Receiver` with a method `accept(sender, counter)` that returns `True` and records the counter if it is higher than any seen from that sender, and `False` otherwise. Feed it the counters from the Zigbee capture: sender `"3c4d"`, counters 1000, 1001, 1000, and print the three answers.''',

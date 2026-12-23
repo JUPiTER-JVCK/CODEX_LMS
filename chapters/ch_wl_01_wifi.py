@@ -49,6 +49,25 @@ blocks = [
     CALLOUT('try', 'Read a Frame Control field by hand',
             'The first Beacon in the capture starts, after the 8 Radiotap bytes, with `80 00`. Write the bits of the first byte: `1000 0000`. Reading from the left, bits 7 to 4 are the **subtype** (`1000` = 8, Beacon) and bits 3 to 2 are the **type** (`00` = management). Bits 1 to 0 are the protocol version (0). The second byte holds the flags; `00` means: not To DS, not From DS, not retried, **not protected**. A beacon is always in the clear. The first exercise at the end of the chapter has you write that decoder.'),
 
+    H2('The 802.11 header, byte by byte', 'machdr'),
+    P('''After the 15 bytes of Radiotap, the real frame begins. This is the header of the same beacon, 24 bytes:'''),
+    ANAT('The 802.11 header of packet 1', [('80 00', 'frame control: type 0 (management), subtype 8 (beacon), no flags'), ('00 00', 'duration: 0 µs, nothing is reserved'), ('ff ff ff ff ff ff', 'address 1, the receiver: everybody'), ('02 1a 11 00 00 01', 'address 2, the transmitter'), ('02 1a 11 00 00 01', 'address 3: the BSSID'), ('a0 00', 'sequence control: number 10, fragment 0')]),
+    P('''**Sequence control** packs two numbers into 16 bits. The low four bits are the fragment number and the high twelve are the **sequence number**, which the transmitter increases by one for each frame. That small counter is a free diagnostic tool. If you see 10, 11, 12, 15 from one station, you missed two frames. If two sources with the same address use two unrelated counters, there are probably two transmitters, which is how you found the forged frame in [Wi-Fi: 802.11 and Its Security](#wifi/capture).'''),
+    P('''**Duration** is a reservation. It tells everybody how many microseconds the exchange will still take, acknowledgement included, and stations that hear it stay silent for that time. A sniffer sees the reservation even when it cannot decode the fast frame that follows.'''),
+    TABLE(['Type', 'Subtype', 'First byte', 'Name', 'Usually encrypted?'], [
+        ['0 management', '0 / 1', '`00` / `10`', 'association request / response', 'no'],
+        ['0', '4 / 5', '`40` / `50`', 'probe request / response', 'no'],
+        ['0', '8', '`80`', 'beacon', 'no'],
+        ['0', '10 / 12', '`a0` / `c0`', 'disassociation / deauthentication', 'yes, if PMF is used'],
+        ['0', '11', '`b0`', 'authentication', 'no'],
+        ['0', '13', '`d0`', 'action', 'partly, if PMF is used'],
+        ['1 control', '11 / 12 / 13', '`b4` / `c4` / `d4`', 'RTS / CTS / acknowledgement', 'never'],
+        ['1', '8 / 9', '`84` / `94`', 'block acknowledgement request / answer', 'never'],
+        ['2 data', '0 / 8', '`08` / `88`', 'data / QoS data', 'yes'],
+        ['2', '4 / 12', '`48` / `c8`', 'null data: no contents, only the power-saving flag', 'nothing to encrypt'],
+    ], 'Frame types by their first byte'),
+    P('''This table shows what a passive listener learns even from a perfectly protected network: which stations exist, which vendor made them (unless the address is random), when they sleep, how much they send and when. Encryption protects contents, not the fact of communication. [Capture and Traffic Analysis](#capture/metadata) called this metadata.'''),
+
     H2('Hands on: open the capture', 'capture'),
     P('''The workbench below holds **`wifi-wpa2.pcap`**, 13 frames from a made-up network named `LabNet` at made-up addresses. It is a real capture file in the real format: **Download .pcap** gives you the same bytes, which open in Wireshark on your Mac or Linux machine, and **Copy packet as hex** gives you one frame to feed to `xxd -r -p` or any hex editor. Click a field on the left and its bytes light up on the right; click a byte and the field it belongs to is selected. The **Bits** button shows every byte as eight binary digits, which is the form Frame Control flags and Key Information are defined in.'''),
     WCAP(C, [
@@ -272,6 +291,22 @@ blocks = [
     ], 'Wi-Fi weaknesses and what answers them'),
     P('''All of these can be **checked without attacking anyone**: read your own access point\'s beacon, check whether its RSN element advertises PMF as *required* and the AKM as SAE or 802.1X, and look at your own captures. [Testing Wireless Security](#wltest) turns that into a repeatable assessment. [Bluetooth and Bluetooth Low Energy](#ble) moves from the 100 metres of Wi-Fi to the 10 metres of Bluetooth, where the problem is the same but the answers are different: a different pairing model, a link layer with its own key hierarchy, and devices with no screen at all.'''),
 
+    EX('rfdev-wifimon-ex-type', 'Name a frame from its first byte', 'py',
+       '''Write `frame_type(first)` for the first byte of an 802.11 header. Return a pair: the type as `"management"`, `"control"`, `"data"` or `"extension"`, and the subtype as a number. Bits 2 and 3 are the type and bits 4 to 7 the subtype.''',
+       '''
+       def frame_type(first):
+           names = ("management", "control", "data", "extension")
+           return names[first >> 2 & 3], first >> 4
+       ''',
+       hints=['Shift right by two and keep two bits with `& 3`.'],
+       why='The type sits in the middle of the byte, which is why the hex values in the table look irregular.',
+       starter='def frame_type(first):\n    return "management", first',
+       check='''
+       assert frame_type(0x80) == ("management", 8)
+       assert frame_type(0xD4) == ("control", 13)
+       assert frame_type(0x88) == ("data", 8)
+       assert frame_type(0xC0) == ("management", 12)
+       '''),
     EX('wifi-ex-fc', 'Decode a Frame Control field', 'py',
        '''Write `decode_fc(b0, b1)` that takes the two bytes of an 802.11 Frame Control field and returns a dict with `type` (`"management"`, `"control"` or `"data"`), `subtype` (the number 0 to 15), `to_ds`, `from_ds`, `retry` and `protected` (all booleans). Print the result for a beacon (`0x80, 0x00`) and for the QoS data frame in packet 10 (`0x88, 0x41`).''',
        '''

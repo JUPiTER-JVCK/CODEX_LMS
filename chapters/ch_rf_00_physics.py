@@ -7,6 +7,7 @@ blocks = [
     The [Wi-Fi](#wifi), [Bluetooth](#ble), [Zigbee and Thread](#lowpower) and [LoRa](#lora) chapters start at the frame. This one starts underneath and stops where they begin. You need arithmetic with logarithms, which the chapter teaches, and nothing else. The chapters after it put the same ideas to work with three instruments: a Wi-Fi adapter, a software-defined radio (SDR) and a small Bluetooth and 802.15.4 dongle.'''),
     permission('This chapter only calculates. When you do experiment, a receiver is almost always harmless and a transmitter is always regulated.'),
     no_hardware('Every example is a calculation that you can run and change.'),
+    P(EVIDENCE),
 
     H2('Waves, frequency and size', 'waves'),
     P('''A transmitter pushes electrons up and down an antenna. That makes an electric and a magnetic field which leave the antenna and travel outward at the speed of light. Another antenna in their path has *its* electrons pushed up and down, a tiny amount. That is the whole link. Everything else in this part of the book is about doing it on purpose and reading the result.
