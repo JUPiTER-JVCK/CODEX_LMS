@@ -4,7 +4,7 @@
  "sub": "How commands pass data to each other, and how you wire them together",
  "part": "zsh",
  "num": "",
- "time": 90,
+ "time": 65,
  "level": "core",
  "goals": [
   "Explain stdin, stdout and stderr and redirect each one on its own",
@@ -986,55 +986,43 @@
   },
   {
    "t": "p",
-   "text": "Every command finishes with an **exit status**: a number from 0 to 255 that the shell stores in `$?`. **Zero means success; anything else means failure.** The convention is older than the shell itself, and the control operators are built on it.",
+   "text": "Every command finishes with an **exit status**: a number from 0 to 255 that the shell stores in `$?`. **Zero means success; anything else means failure.** Which number stands for which failure is up to the program, but these are common:",
    "line": 327
   },
   {
    "t": "table",
    "head": [
-    "Operator",
-    "Name",
-    "Right side runs when..."
+    "Status",
+    "Meaning"
    ],
    "rows": [
     [
-     "`a ; b`",
-     "sequence",
-     "always, after `a` finishes"
+     "0",
+     "Success"
     ],
     [
-     "`a && b`",
-     "AND",
-     "`a` succeeded (status 0)"
+     "1",
+     "General failure (for `grep`: no lines matched)"
     ],
     [
-     "`a || b`",
-     "OR",
-     "`a` failed (non-zero status)"
+     "2",
+     "Misuse of the command, such as an invalid option"
     ],
     [
-     "`a &`",
-     "background",
-     "immediately; `a` keeps running in the background"
+     "126",
+     "The file was found but is not executable"
     ],
     [
-     "`( a; b )`",
-     "subshell",
-     "groups commands in a child shell, so `cd` and variable changes do not leak out"
+     "127",
+     "Command not found"
     ],
     [
-     "`{ a; b; }`",
-     "group",
-     "groups commands in the current shell (needs the trailing `;` and the spaces)"
+     "130",
+     "Interrupted with [[⌃C]] (128 + signal 2)"
     ]
    ],
    "title": "",
-   "line": 329
-  },
-  {
-   "t": "p",
-   "text": "Common statuses: `0` success, `1` general failure, `2` misuse of a command, `126` found but not executable, `127` command not found, `130` stopped with Ctrl-C (128 + signal 2).",
-   "line": 339
+   "line": 836
   },
   {
    "t": "cmd",
@@ -1091,46 +1079,58 @@
     }
    ],
    "gotchas": [
-    "In a pipeline `$?` holds only the last command's status. zsh's `pipestatus` array has every stage, covered in [Streams, redirection and pipes](#pipes)."
+    "In a pipeline `$?` holds only the last command's status. zsh's `pipestatus` array has every stage, covered in [The status of a pipeline](#pipes/the-status-of-a-pipeline)."
    ],
    "notes": [],
    "line": 810,
    "id": "exit-status"
   },
   {
+   "t": "p",
+   "text": "The convention is older than the shell itself. The control operators are built on it, and so is the `if` of [Scripting](#scripting):",
+   "line": 327
+  },
+  {
    "t": "table",
    "head": [
-    "Status",
-    "Meaning"
+    "Operator",
+    "Name",
+    "Right side runs when..."
    ],
    "rows": [
     [
-     "0",
-     "Success"
+     "`a ; b`",
+     "sequence",
+     "always, after `a` finishes"
     ],
     [
-     "1",
-     "General failure (for `grep`: no lines matched)"
+     "`a && b`",
+     "AND",
+     "`a` succeeded (status 0)"
     ],
     [
-     "2",
-     "Misuse of the command, such as an invalid option"
+     "`a || b`",
+     "OR",
+     "`a` failed (non-zero status)"
     ],
     [
-     "126",
-     "The file was found but is not executable"
+     "`a &`",
+     "background",
+     "immediately; `a` keeps running in the background"
     ],
     [
-     "127",
-     "Command not found"
+     "`( a; b )`",
+     "subshell",
+     "groups commands in a child shell, so `cd` and variable changes do not leak out"
     ],
     [
-     "130",
-     "Interrupted with [[⌃C]] (128 + signal 2)"
+     "`{ a; b; }`",
+     "group",
+     "groups commands in the current shell (needs the trailing `;` and the spaces)"
     ]
    ],
    "title": "",
-   "line": 836
+   "line": 329
   },
   {
    "t": "code",
@@ -1594,6 +1594,15 @@
      ],
      "why": "`-I {}` (any replacement string works) substitutes each line for the placeholder and runs the command once per line.",
      "line": 516
+    },
+    {
+     "q": "Which exit status means \"command not found\"?",
+     "options": [],
+     "answers": [
+      "127"
+     ],
+     "why": "The shell uses 127 for a command that does not exist in `PATH` and 126 for a file that is found but not executable. 130 is a command killed with Ctrl-C.",
+     "line": 1007
     },
     {
      "q": "A pipeline `false | true` reports status 0 in zsh. Which option makes it report the failure?",

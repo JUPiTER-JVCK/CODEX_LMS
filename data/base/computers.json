@@ -1,23 +1,23 @@
 {
  "id": "computers",
  "title": "How Computers Work",
- "sub": "Bits, bytes, text encodings, processes, system calls and how the shell finds a command",
+ "sub": "Bits, bytes, text encodings, processes, system calls and the terminal",
  "part": "found",
  "num": "",
- "time": 45,
+ "time": 75,
  "level": "basics",
  "goals": [
-  "Convert numbers between binary, decimal and hexadecimal by hand and in code",
+  "Convert numbers between binary, decimal and hexadecimal by hand",
   "Explain how text is stored as bytes in ASCII and UTF-8",
   "Describe what the kernel, a process, a system call and a file descriptor are",
   "Tell a terminal from a shell and a compiled program from a script",
-  "Predict which program runs when you type a command, using PATH and exit status"
+  "Say what a process inherits from its parent and what its exit status means"
  ],
  "file": "02-computers.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Everything you will do in this book, from reading a packet capture to scanning a port, comes down to bytes moving between programs, and every program is a process asking a kernel to do things on its behalf. In this chapter you will learn to read and write those bytes in binary and hexadecimal, dump a file as hex to see what is really inside it, and follow the path from the key you press to the program that runs. By the end you will predict which `python3` will start before you type it.",
+   "text": "Everything you will do in this book, from reading a packet capture to scanning a port, comes down to bytes moving between programs, and every program is a process asking a kernel to do things on its behalf. In this chapter you will learn to read and write those bytes in binary and hexadecimal, dump a file as hex to see what is really inside it, and follow the path from the key you press to the program that runs. By the end you will know what a process is, what it asks of the kernel, and what stands between your keyboard and the shell.",
    "line": 13
   },
   {
@@ -247,21 +247,8 @@
   },
   {
    "t": "p",
-   "text": "An IPv4 address such as `192.168.1.23` is four octets written in decimal and separated by dots, which is a convenience for people. The network sees one 32-bit number. Shift each octet into its place and combine them:",
+   "text": "An IPv4 address such as `192.168.1.23` is four octets written in decimal and separated by dots, which is a convenience for people. In hexadecimal the four bytes are `c0 a8 01 17`, and the network sees them as one 32-bit number, `0xc0a80117`. That number is what appears in a packet dump. [Python Basics](#py-basics/bitwise-operators-and-network-masks) puts it together from the four octets, and [Addressing and subnets](#addressing) builds subnetting on it.",
    "line": 97
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "ip = \"192.168.1.23\"\noctets = [int(x) for x in ip.split(\".\")]\nprint(octets)\nprint(\" \".join(f\"{o:08b}\" for o in octets))\nprint(\".\".join(f\"{o:02x}\" for o in octets))\nvalue = (octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]\nprint(value, hex(value))",
-   "line": 99,
-   "out": "[192, 168, 1, 23]\n11000000 10101000 00000001 00010111\nc0.a8.01.17\n3232235799 0xc0a80117"
-  },
-  {
-   "t": "p",
-   "text": "`<<` shifts bits left (a shift by 8 multiplies by 256, moving an octet one place up) and `|` combines bits. The same number, `0xc0a80117`, is what appears in a packet dump. [Addressing and subnets](#addressing) builds subnetting on exactly these operations.",
-   "line": 115
   },
   {
    "t": "h",
@@ -410,7 +397,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Signed numbers, byte order and bit operations",
+   "text": "Signed numbers and byte order",
    "id": "numbers",
    "line": 184
   },
@@ -425,6 +412,11 @@
    "t": "p",
    "text": "Hardware has no minus sign, so signed integers reuse the same bits. In **two's complement** the top bit counts as a large negative weight: in 8 bits, the weights are -128, 64, 32, 16, 8, 4, 2, 1. The pattern `11111111` is therefore -128 + 127 = -1, and the range of a signed byte is -128 to 127. To negate a number, invert all bits and add 1. Addition then works the same for signed and unsigned values, which is why every modern CPU uses this scheme.",
    "line": 188
+  },
+  {
+   "t": "p",
+   "text": "In the program below, `n & 0xFF` compares the number `n` bit by bit with `0xFF`, which is eight ones, and keeps only the last eight bits. A number used like this is called a **mask**, and [Python Basics](#py-basics/bitwise-operators-and-network-masks) explains `&` and the five other operators that work on bits.",
+   "line": 190
   },
   {
    "t": "code",
@@ -475,13 +467,6 @@
    "t": "p",
    "text": "Reading `1f90` as little-endian would give `0x901f`, or 36895, a classic bug when parsing packets by hand. In [Python for networking](#py-net) the `struct` module's `!` format character means network byte order.",
    "line": 235
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Bit operations",
-   "id": "bit-operations",
-   "line": 237
   },
   {
    "t": "h",
@@ -1341,7 +1326,7 @@
   },
   {
    "t": "p",
-   "text": "Every process has a **parent**: the process that created it. When you type a command, your shell uses `fork` to make a copy of itself, the copy uses `execve` to replace its program with the one you asked for, and the original waits. When the child finishes, it returns an **exit status** that the shell stores. Two variables expose this: `$$` is the shell's own PID and `$PPID` is its parent's.",
+   "text": "Every process has a **parent**: the process that created it. When you type a command, your shell uses `fork` to make a copy of itself, the copy uses `execve` to replace its program with the one you asked for, and the original waits. When the child finishes, it returns an **exit status** that the shell stores. Two variables show who is who: `$$` is the shell's own PID and `$PPID` is its parent's.",
    "line": 591
   },
   {
@@ -1354,6 +1339,16 @@
   {
    "t": "p",
    "text": "(Your PIDs will differ.) The child's parent is the shell that launched it, which shows the rule: each command you run is a child of your shell.",
+   "line": 600
+  },
+  {
+   "t": "p",
+   "text": "A child also inherits its parent's **environment**, a set of `NAME=value` strings such as `HOME`, your home folder, and `PATH`, the folders in which the shell looks for programs. [zsh Fundamentals](#zsh-basics/env) shows how to read and change these variables.",
+   "line": 600
+  },
+  {
+   "t": "p",
+   "text": "The **exit status** is a number from 0 to 255, which the shell keeps in the variable `$?`: 0 means success and any other number failure, for example 127 when the shell does not find the command. [Streams, Redirection & Pipes](#pipes/control) builds chains of commands on it.",
    "line": 600
   },
   {
@@ -1469,7 +1464,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "The **terminal emulator** (the Terminal app) is only a window. It draws text and turns key presses into bytes.",
+     "text": "The **terminal emulator** (the Terminal app, or another one such as iTerm2) is only a window. It knows about fonts, colors and tabs, draws text and turns key presses into bytes. It knows nothing about commands.",
      "children": []
     },
     {
@@ -1565,30 +1560,6 @@
    "t": "p",
    "text": "`README.txt` is plain text, `/bin/ls` is compiled, and the script is text that names an interpreter. Your Mac's exact wording may differ. Intel-only programs run on Apple Silicon through Rosetta translation (macOS 27 is the last version that includes it), which is why `uname -m` and `arch` matter when a tool misbehaves (the [Common Mac Errors and Fixes](#fixes) chapter has the details).",
    "line": 692
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Environment variables and PATH",
-   "id": "env",
-   "line": 694
-  },
-  {
-   "t": "p",
-   "text": "Each process carries an **environment**: a set of `NAME=value` strings the kernel copies into every child it starts. Programs read it for configuration (`HOME`, `USER`, `LANG`, `PATH`, `EDITOR`). Look at yours:",
-   "line": 696
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Exit status",
-   "id": "exit",
-   "line": 806
-  },
-  {
-   "t": "p",
-   "text": "When a process ends, it hands the kernel a number from 0 to 255, its **exit status**. The shell keeps the last one in the variable `$?`. By long convention **0 means success** and any non-zero value means failure, with the specific number free for the program to choose. `&&`, `||` and `if` all branch on it.",
-   "line": 808
   },
   {
    "t": "h",
@@ -1707,63 +1678,6 @@
      "answers": [],
      "why": "Network byte order is big-endian: the most significant byte goes first, so `1f` then `90`. A little-endian machine stores it as `90 1f` in memory and must swap it when building packets.",
      "line": 995
-    },
-    {
-     "q": "In zsh you run `MY_VAR=hello` and then `zsh -c 'echo $MY_VAR'`. What prints?",
-     "options": [
-      {
-       "text": "hello",
-       "ok": false
-      },
-      {
-       "text": "An empty line, because the variable was not exported",
-       "ok": true
-      },
-      {
-       "text": "An error",
-       "ok": false
-      },
-      {
-       "text": "MY_VAR",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Only exported variables are copied into a child's environment. `export MY_VAR` would change the result, and `MY_VAR=hello zsh -c ...` sets it for that single command.",
-     "line": 1001
-    },
-    {
-     "q": "Which exit status means \"command not found\"?",
-     "options": [],
-     "answers": [
-      "127"
-     ],
-     "why": "The shell uses 127 for a command that does not exist in `PATH` and 126 for a file that is found but not executable. 130 is a command killed with Ctrl-C.",
-     "line": 1007
-    },
-    {
-     "q": "When you type `python3`, in what order does zsh look?",
-     "options": [
-      {
-       "text": "PATH folders first, then aliases",
-       "ok": false
-      },
-      {
-       "text": "Builtins, then PATH, then aliases",
-       "ok": false
-      },
-      {
-       "text": "Aliases, reserved words, functions, builtins, and finally PATH folders from left to right",
-       "ok": true
-      },
-      {
-       "text": "Alphabetically through all folders on the disk",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Aliases and functions take priority over builtins, which take priority over external programs. Among external programs the first match in `PATH` wins, which is why folder order decides which `python3` runs.",
-     "line": 1010
     }
    ],
    "line": 984
@@ -1777,7 +1691,7 @@
   },
   {
    "t": "p",
-   "text": "You now know what is inside a file, a process and a command line. What is still open is how the shell turns the line you type into a running program. Next: [zsh Fundamentals](#zsh-basics) follows one line through that sequence, step by step. Later, [Inside the Machine](#machine) builds a small computer out of switches, and [How Networks Work](#networks) follows your bytes across a wire, from an Ethernet frame to a web page.",
+   "text": "You now know what is inside a file and a process, and what stands between your keyboard and the shell. What is still open is how the shell turns the line you type into a running program. Next: [zsh Fundamentals](#zsh-basics) follows one line through that sequence, step by step. Later, [Inside the Machine](#machine) builds a small computer out of switches, and [How Networks Work](#networks) follows your bytes across a wire, from an Ethernet frame to a web page.",
    "line": 1020
   }
  ],
@@ -1848,6 +1762,11 @@
    "line": 1034
   },
   {
+   "term": "terminal emulator",
+   "def": "The window application (Terminal.app, iTerm2) that displays the shell's text and sends your keystrokes",
+   "line": 1162
+  },
+  {
    "term": "TTY",
    "def": "The kernel's terminal device, a pseudo-terminal such as /dev/ttys000 when you use Terminal",
    "line": 1035
@@ -1856,16 +1775,6 @@
    "term": "shebang",
    "def": "The #! at the start of a script that names the interpreter to run it",
    "line": 1036
-  },
-  {
-   "term": "environment variable",
-   "def": "A NAME=value string inherited by child processes",
-   "line": 1037
-  },
-  {
-   "term": "exit status",
-   "def": "The 0 to 255 number a finished process returns; 0 means success",
-   "line": 1038
   }
  ]
 }

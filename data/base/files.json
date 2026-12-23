@@ -4,7 +4,7 @@
  "sub": "Navigate the macOS filesystem, move and find things, archive and verify them, and control who can touch what",
  "part": "zsh",
  "num": "",
- "time": 60,
+ "time": 73,
  "level": "core",
  "goals": [
   "Explain what lives where on a Mac and read any absolute or relative path",

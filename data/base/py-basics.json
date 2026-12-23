@@ -4,7 +4,7 @@
  "sub": "Values, types, strings, bytes and the operators that connect them, with a reference card for every built-in and string method",
  "part": "code",
  "num": "",
- "time": 70,
+ "time": 159,
  "level": "basics",
  "goals": [
   "Choose the right numeric type and predict the result of //, %, ** and rounding",
@@ -721,9 +721,14 @@
    "t": "code",
    "lang": "run",
    "attrs": {},
-   "code": "parts = \"192.168.1.10\".split(\".\")\nip = (int(parts[0]) << 24) | (int(parts[1]) << 16) | (int(parts[2]) << 8) | int(parts[3])\nprefix = 24\nmask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\nnetwork = ip & mask\nwildcard = ~mask & 0xFFFFFFFF\nbroadcast = network | wildcard\n\ndef dotted(n):\n    return \".\".join(str((n >> shift) & 0xFF) for shift in (24, 16, 8, 0))\n\nprint(ip, hex(ip), f\"{ip:032b}\")\nprint(\"mask     \", dotted(mask))\nprint(\"network  \", dotted(network))\nprint(\"broadcast\", dotted(broadcast))\nprint(\"hosts    \", broadcast - network - 1)",
+   "code": "parts = \"192.168.1.10\".split(\".\")\nip = (int(parts[0]) << 24) | (int(parts[1]) << 16) | (int(parts[2]) << 8) | int(parts[3])\nprefix = 24\nmask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\nnetwork = ip & mask\nwildcard = ~mask & 0xFFFFFFFF\nbroadcast = network | wildcard\n\ndef dotted(n):\n    return \".\".join(str((n >> shift) & 0xFF) for shift in (24, 16, 8, 0))\n\nprint(ip, hex(ip), f\"{ip:032b}\")\nprint(\"mask     \", dotted(mask))\nprint(\"network  \", dotted(network))\nprint(\"broadcast\", dotted(broadcast))\nprint(\"hosts    \", broadcast - network - 1)\nprint(\"host part\", ip & wildcard)\nprint(\"prefix   \", bin(mask).count(\"1\"))",
    "line": 358,
-   "out": "3232235786 0xc0a8010a 11000000101010000000000100001010\nmask      255.255.255.0\nnetwork   192.168.1.0\nbroadcast 192.168.1.255\nhosts     254"
+   "out": "3232235786 0xc0a8010a 11000000101010000000000100001010\nmask      255.255.255.0\nnetwork   192.168.1.0\nbroadcast 192.168.1.255\nhosts     254\nhost part 10\nprefix    24"
+  },
+  {
+   "t": "p",
+   "text": "A shift by 8 multiplies by 256 and moves an octet one place up, and `|` puts the four octets together. The mask keeps the network part of the address and `wildcard`, the inverted mask, keeps the host part, here 10. The mask has 24 leading ones, so it is written `/24`. Every subnet calculation in the book is this operation.",
+   "line": 358
   },
   {
    "t": "widget",
@@ -747,6 +752,17 @@
    "out": "0x12 True False\n0x10 True\nTrue"
   },
   {
+   "t": "p",
+   "text": "Try both on a single byte. Flip bits, change the operator, and read the result as a flag byte of TCP:",
+   "line": 386
+  },
+  {
+   "t": "widget",
+   "name": "bitmask",
+   "args": {},
+   "line": 261
+  },
+  {
    "t": "callout",
    "kind": "note",
    "title": "Python differs from C here",
@@ -758,111 +774,6 @@
     }
    ],
    "line": 400
-  },
-  {
-   "t": "p",
-   "text": "Six operators work on individual bits, and they are how masks, flags and addresses are manipulated:",
-   "line": 239
-  },
-  {
-   "t": "table",
-   "head": [
-    "Operator",
-    "Name",
-    "Rule",
-    "Example"
-   ],
-   "rows": [
-    [
-     "`&`",
-     "AND",
-     "1 only where both bits are 1",
-     "`0b1100 & 0b1010` is `0b1000`"
-    ],
-    [
-     "`|`",
-     "OR",
-     "1 where either bit is 1",
-     "`0b1100 | 0b1010` is `0b1110`"
-    ],
-    [
-     "`^`",
-     "XOR",
-     "1 where the bits differ",
-     "`0b1100 ^ 0b1010` is `0b0110`"
-    ],
-    [
-     "`~`",
-     "NOT",
-     "flip every bit",
-     "`~0b0101` flips all bits"
-    ],
-    [
-     "`<<`",
-     "shift left",
-     "move bits up, filling with 0",
-     "`1 << 3` is 8"
-    ],
-    [
-     "`>>`",
-     "shift right",
-     "move bits down",
-     "`0xff >> 4` is `0x0f`"
-    ]
-   ],
-   "title": "",
-   "line": 241
-  },
-  {
-   "t": "anatomy",
-   "title": "A bit mask in Python",
-   "tokens": [
-    {
-     "tok": "net",
-     "exp": "the result: the network part"
-    },
-    {
-     "tok": "=",
-     "exp": "assign"
-    },
-    {
-     "tok": "addr",
-     "exp": "the address as one 32-bit number"
-    },
-    {
-     "tok": "&",
-     "exp": "AND: keep a bit only where both operands have a 1"
-    },
-    {
-     "tok": "mask",
-     "exp": "255.255.255.0 as a number, 24 ones followed by 8 zeros"
-    }
-   ],
-   "line": 251
-  },
-  {
-   "t": "p",
-   "text": "The classic use is a **mask**. ANDing an address with a netmask keeps the network part and zeroes the host part. Using the number from earlier:",
-   "line": 259
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "addr = 0xC0A80117\nmask = 0xFFFFFF00\nnet = addr & mask\nprint(hex(net), \".\".join(str((net >> s) & 0xFF) for s in (24, 16, 8, 0)))\nprint(f\"{mask:032b}\")\nprint(bin(mask).count(\"1\"))\nprint(addr & ~mask & 0xFFFFFFFF)",
-   "line": 261,
-   "out": "0xc0a80100 192.168.1.0\n11111111111111111111111100000000\n24\n23"
-  },
-  {
-   "t": "widget",
-   "name": "bitmask",
-   "args": {},
-   "line": 261
-  },
-  {
-   "t": "p",
-   "text": "`192.168.1.23` with mask `255.255.255.0` gives network `192.168.1.0`. The mask has 24 leading ones, so it is written `/24`, and inverting it and ANDing gives the host part, 23. Every subnet calculation in the book is this operation.",
-   "line": 277
   },
   {
    "t": "h",

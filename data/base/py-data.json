@@ -4,7 +4,7 @@
  "sub": "Store, group, count and sort data with the right container, then summarize a web log in a few lines",
  "part": "code",
  "num": "",
- "time": 75,
+ "time": 156,
  "level": "core",
  "goals": [
   "Choose between list, tuple, dict, set and frozenset by asking about order, mutability and lookup",
@@ -3414,6 +3414,11 @@
    "stdin": "",
    "page": "",
    "line": 1836
+  },
+  {
+   "t": "p",
+   "text": "The next exercise goes back to the permission bits of [Files, Folders & Permissions](#files/perms) and takes them apart with the shifts and masks of [Python Basics](#py-basics/bitwise-operators-and-network-masks).",
+   "line": 1283
   },
   {
    "t": "exercise",

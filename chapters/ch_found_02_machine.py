@@ -26,6 +26,7 @@ blocks = [
     H2('One switch', 'switch'),
     P('A **transistor** is a switch without moving parts. A voltage on one wire, the gate, decides whether current may flow between two others. A modern phone chip contains around twenty billion of them, each a few dozen atoms wide in its smallest dimension, and each can switch billions of times a second.'),
     P('There are two kinds, and the trick is to use them as a pair: one conducts when its gate is high, the other when it is low. Join them and you get an output that is always connected to exactly one side, high or low, never to both. That is why a chip that is doing nothing uses almost no power.'),
+    P('Wire a few transistors together and you get a **logic gate**, a small circuit that takes one or two inputs and answers with 0 or 1. Pick a gate, flip its inputs and see what it answers. NAND is AND with the answer turned round. Remember it, because the lab after this one builds the others from it. On the web page, the Adders tab looks ahead to the next section.'),
     WIDGET('gates'),
     LAB('transistor', 'Toggle the input of the inverter and watch which switch conducts. Then build AND, OR and XOR using only NAND gates.'),
     RUN('''
@@ -210,7 +211,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('machine', 'Inside the Machine: From One Switch to a Program',
-                  'Build a computer from a single kind of switch, program it, and learn why memory decides how fast it is.', 'computers', 110,
+                  'Build a computer from a single kind of switch, program it, and learn why memory decides how fast it is.', 'computers', 132,
                   ['Build logic, an adder and a memory cell from one gate', 'Trace a program through fetch, decode, execute', 'Write a small program in machine code', 'Explain why the order in which data are read decides the speed'],
                   blocks, [('transistor', 'a switch controlled by a voltage, the basic part of every chip'),
                            ('logic gate', 'a small circuit that computes a yes-or-no function such as NAND'),
