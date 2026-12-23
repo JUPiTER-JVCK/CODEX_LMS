@@ -297,7 +297,7 @@ def identity(pg):
     steps(l, 6)
     expect(has(l, 'taken over', 'just a number'), 'hkrelay: a code is relayed within its validity window')
     chip(l, 'A passkey or security key'); steps(l, 6)
-    expect(has(l, 'login refused', 'exact-match'), 'hkrelay: the passkey is bound to the real origin, so the relay gets nothing')
+    expect(has(l, 'login refused', 'look-alike'), 'hkrelay: the passkey is bound to the real origin, so the relay gets nothing')
     chip(l, 'Password only'); steps(l, 3)
     expect(has(l, 'taken over', 'one thing to phish'), 'hkrelay: a password alone is one thing to phish')
 
