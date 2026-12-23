@@ -18,7 +18,12 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Everything on a Unix system is reachable as a path in one tree, and almost every command you will run in this book takes a path or produces one. In this chapter you will learn the layout of the macOS tree, how paths work, the commands that create, move, inspect, find, pack and protect files, and the permission model that decides who may read, write or run each one. You will also meet the extra layers macOS adds on top of classic Unix: extended attributes, quarantine, ACLs, System Integrity Protection and privacy permissions.",
+   "text": "You have used zsh to expand a pattern such as `*.log`. Now a colleague wants a copy of the logs in your lab directory. Which files will that pattern miss? Can you send the right files, check that the copy arrived intact and keep everyone else out?",
+   "line": 14
+  },
+  {
+   "t": "p",
+   "text": "Start by finding your way around the Mac. You will inspect files, make a working copy, search inside directories and pack the results into an archive. Then you will see how Unix permissions and the extra checks macOS makes determine who can read, write or run each file. The [command reference](#files/commands) gives the options and examples for each step.",
    "line": 14
   },
   {
@@ -43,14 +48,14 @@
   },
   {
    "t": "p",
-   "text": "macOS has one tree rooted at `/`. Its layout is a mix of classic Unix directories, Apple's own, and Homebrew's. These are the ones you will touch:",
+   "text": "The **file system** arranges files and directories in a single tree. Its root is `/`. Follow the branches down from the root to find your home directory under `Users`. Next, find the directories that macOS, Unix tools and Homebrew use.",
    "line": 21
   },
   {
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  /\n  ├── ⟪c:Users⟫/learner/          your home: Desktop, Documents, Downloads, lab, .zshrc, .ssh\n  ├── ⟪c:Applications⟫/           apps for all users (Safari.app, PyCharm.app ...)\n  ├── ⟪c:Library⟫/                system-wide support files, preferences, launch daemons\n  ├── ⟪d:System⟫/                 the operating system itself (read-only, sealed)\n  ├── ⟪g:usr⟫/\n  │    ├── bin, sbin            system commands (ls, grep, ping ...) - do not modify\n  │    ├── lib, libexec, share  libraries and data for those commands\n  │    └── local/               traditional place for software you installed (Intel Homebrew uses it)\n  ├── ⟪g:opt⟫/homebrew/           Homebrew on Apple Silicon: bin, Cellar, etc\n  ├── bin, sbin                 more essential commands (sh, zsh, cp, mv ...)\n  ├── ⟪y:private⟫/                real home of etc, var and tmp\n  │    ├── etc                  system config: hosts, ssh, zshrc    (/etc is a symlink here)\n  │    ├── var                  logs, caches, databases             (/var is a symlink here)\n  │    └── tmp                  temporary files                     (/tmp is a symlink here)\n  ├── ⟪m:Volumes⟫/                mount points: external drives, disk images, network shares\n  └── dev                       device files: /dev/null, /dev/tty ...",
+   "code": "  /\n  ├── ⟪c:Users⟫/learner/          your home: Desktop, Documents, Downloads, lab, .zshrc, .ssh\n  ├── ⟪c:Applications⟫/           apps for all users (Safari.app, PyCharm.app ...)\n  ├── ⟪c:Library⟫/                system-wide support files, preferences, launch daemons\n  ├── ⟪d:System⟫/                 the operating system itself (read-only, sealed)\n  ├── ⟪g:usr⟫/\n  │    ├── bin, sbin            system commands (grep, awk ...) - do not modify\n  │    ├── lib, libexec, share  libraries and data for those commands\n  │    └── local/               traditional place for software you installed (Intel Homebrew uses it)\n  ├── ⟪g:opt⟫/homebrew/           Homebrew on Apple Silicon: bin, Cellar, etc\n  ├── bin, sbin                 more essential commands (ls, cp, mv, ping ...)\n  ├── ⟪y:private⟫/                real home of etc, var and tmp\n  │    ├── etc                  system config: hosts, ssh, zshrc    (/etc is a symlink here)\n  │    ├── var                  logs, caches, databases             (/var is a symlink here)\n  │    └── tmp                  temporary files                     (/tmp is a symlink here)\n  ├── ⟪m:Volumes⟫/                mount points: external drives, disk images, network shares\n  └── dev                       device files: /dev/null, /dev/tty ...",
    "line": 23
   },
   {
@@ -84,7 +89,7 @@
     [
      "`/usr/bin`, `/bin`",
      "Apple's command-line tools",
-     "protected by SIP; `ls`, `cat` and `grep` live here"
+     "System Integrity Protection (SIP) guards these tools, including `/bin/ls`, `/bin/cat` and `/usr/bin/grep`"
     ],
     [
      "`/usr/local`",
@@ -132,18 +137,18 @@
   },
   {
    "t": "p",
-   "text": "A **path** names a location. Two forms:",
+   "text": "A **path** names a location in that tree. You can describe the route from the root or from where you are working now.",
    "line": 61
   },
   {
    "t": "ul",
    "items": [
     {
-     "text": "**Absolute**: starts with `/` and means the same thing everywhere: `/Users/learner/lab/access.log`.",
+     "text": "An **absolute path** starts with `/`. The path `/Users/learner/lab/access.log` means the same thing wherever you start.",
      "children": []
     },
     {
-     "text": "**Relative**: does not start with `/` and is interpreted from the **current working directory**: `data/alpha.txt`.",
+     "text": "A **relative path** starts from your **current working directory**, the directory the shell uses as its starting point. From `~/lab`, the path `data/alpha.txt` leads to `~/lab/data/alpha.txt`.",
      "children": []
     }
    ],
@@ -151,7 +156,7 @@
   },
   {
    "t": "p",
-   "text": "Special names work in any path:",
+   "text": "Use `pwd` to print the current directory. Change it with `cd ~/lab`, then run `pwd` again. These shortcuts help you move around.",
    "line": 66
   },
   {
@@ -185,7 +190,7 @@
     [
      "`/`",
      "the root, or a separator between components",
-     "`/usr/bin/ls`"
+     "`/bin/ls`"
     ]
    ],
    "title": "",
@@ -193,7 +198,7 @@
   },
   {
    "t": "p",
-   "text": "Names that begin with `.` are **hidden**: globs skip them and `ls` omits them unless you add `-a`. Finder hides them too (press [[Cmd+Shift+.]] to toggle). Config files like `.zshrc`, `.ssh` and `.git` are hidden by convention.",
+   "text": "A file or directory whose name begins with `.` is **hidden**. By default, a pattern such as `*` skips it and `ls` leaves it out. Try `ls -a` and compare the lists. In Finder, press [[Cmd+Shift+.]] to toggle hidden items. Look for familiar names such as `.zshrc`, `.ssh` and `.git`.",
    "line": 77
   },
   {
@@ -211,7 +216,7 @@
   },
   {
    "t": "p",
-   "text": "Three small tools take paths apart and normalize them:",
+   "text": "Suppose you know the path to a log. Use `basename` to pick out the file name, optionally stripping a suffix, and `dirname` to get the directory. To follow symbolic links and obtain the absolute path, use `realpath`.",
    "line": 82
   },
   {
@@ -230,6 +235,11 @@
    "line": 90
   },
   {
+   "t": "p",
+   "text": "Now inspect the lab directory with `ls`. The option `-l` gives a long listing and `-S` puts the largest files first. The pipe `|` passes that listing to `head -4`, which keeps the first four lines. Count the total line as one of the four.",
+   "line": 90
+  },
+  {
    "t": "code",
    "lang": "term",
    "attrs": {
@@ -241,7 +251,7 @@
   },
   {
    "t": "p",
-   "text": "Every column of `ls -l` carries a fact. Read them left to right:",
+   "text": "Compare the last two listings. Adding `-d` shows the directory itself instead of its contents. Find its name at the right of the line, then read the columns of `ls -l` from left to right.",
    "line": 168
   },
   {
@@ -280,6 +290,16 @@
    "line": 170
   },
   {
+   "t": "p",
+   "text": "To practise, create a directory with `mkdir`, then use `touch` with a new name inside it to create an empty file. Make a copy with `cp` and rename the copy with `mv`. A **symbolic link** made with `ln -s` stores a path to its target. If you rename the target, the link still points to the old path.",
+   "line": 170
+  },
+  {
+   "t": "p",
+   "text": "Check the names with `ls` before you remove anything. Use `rm` for a file and `rmdir` for an empty directory.",
+   "line": 170
+  },
+  {
    "t": "callout",
    "kind": "danger",
    "title": "rm -rf has no undo",
@@ -300,6 +320,16 @@
    "line": 325
   },
   {
+   "t": "p",
+   "text": "A name tells you little about the contents. Try `file` to identify the format and `stat` to inspect details such as size and modification time. For a short text file, `cat -n` prints numbered lines. On a long log, `less` lets you search and page through it.",
+   "line": 325
+  },
+  {
+   "t": "p",
+   "text": "Compare `head` and `tail` on the same list of hosts. Predict the difference between asking for the last two lines and asking to start at line nine.",
+   "line": 325
+  },
+  {
    "t": "code",
    "lang": "term",
    "attrs": {
@@ -312,20 +342,30 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Size and space",
+   "text": "File size and free space",
    "id": "space",
+   "line": 482
+  },
+  {
+   "t": "p",
+   "text": "A short sample can come from a very large file. From `~/lab`, run `du -sh data` to see the disk space the directory and its contents use. The option `-s` gives a single total and `-h` chooses readable units. Compare that with `df -h .`, which reports space on the file system containing the current directory.",
+   "line": 482
+  },
+  {
+   "t": "p",
+   "text": "If you have `tree` installed, try `tree data`. Look for the archive directory. Would a pattern that matches log files in `data` also find a log inside that directory?",
    "line": 482
   },
   {
    "t": "h",
    "level": 2,
-   "text": "Finding things",
+   "text": "Finding files by name, type and size",
    "id": "find",
    "line": 543
   },
   {
    "t": "p",
-   "text": "You have three ways to find files, each suited to a job:",
+   "text": "When you need to search several levels of the tree, choose a tool according to what you know about the file. An **index** is a catalogue that lets Spotlight look up a file without walking the tree again.",
    "line": 545
   },
   {
@@ -360,6 +400,11 @@
    "line": 547
   },
   {
+   "t": "p",
+   "text": "In the first command the quotes around `'*.log'` leave the pattern for `find` to apply in every directory it visits. Compare the result with `ls *.log` in `~/lab`. Which extra paths appear? The later examples use `-exec` to give the matching paths to `wc`, which counts lines with `-l` and bytes with `-c`.",
+   "line": 547
+  },
+  {
    "t": "code",
    "lang": "term",
    "attrs": {
@@ -372,8 +417,18 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Opening, clipboard and path pieces",
+   "text": "Opening files and copying paths",
    "id": "helpers",
+   "line": 642
+  },
+  {
+   "t": "p",
+   "text": "Once you find a file, try `open ~/lab/notes.txt` to open it in its usual Mac app. To see what Spotlight knows about it, run `mdls ~/lab/notes.txt`. You can use those details in a search with `mdfind`.",
+   "line": 642
+  },
+  {
+   "t": "p",
+   "text": "To share the location, run `realpath ~/lab/notes.txt | pbcopy`. This replaces the contents of the Mac clipboard with the path. Check it with `pbpaste`. If your colleague needs the file itself, a path on your Mac will do them little good.",
    "line": 642
   },
   {
@@ -385,7 +440,17 @@
   },
   {
    "t": "p",
-   "text": "An **archive** bundles many files into one (`tar`, `zip`). **Compression** shrinks data (`gzip`). `tar.gz` does both, `zip` does both at once. A **checksum** is a short fingerprint of a file: if even one bit changes, the checksum changes, so comparing checksums proves two copies are identical.",
+   "text": "An **archive** bundles files into one file. **Compression** reduces the space needed to store data. You can combine `tar` for archiving with `gzip` for compression to make a `tar.gz` file. The `zip` command does both jobs in one step.",
+   "line": 746
+  },
+  {
+   "t": "p",
+   "text": "Before unpacking an archive, list its contents. For a compressed tar archive, `tar -tzf` followed by the archive path shows the names. Check where the files would land and use an empty directory for the restore.",
+   "line": 746
+  },
+  {
+   "t": "p",
+   "text": "A **checksum** is a short fingerprint calculated from the contents of a file. Run `shasum -a 256` on the archive before and after copying it. A difference tells you the bytes changed. Matching SHA-256 values give strong evidence that the copy arrived intact.",
    "line": 746
   },
   {
@@ -397,7 +462,12 @@
   },
   {
    "t": "p",
-   "text": "Every file and directory has an **owner**, a **group** and a set of **permission bits**. When a process tries to open a file, the kernel picks **one** class: if the process runs as the owner, the owner bits apply; otherwise, if it is in the file's group, the group bits; otherwise the \"others\" bits. Only the first matching class counts, so an owner with `---` cannot read their own file even if the group could.",
+   "text": "Your colleague has the archive. Can anyone else on the same Mac read it? Each file and directory has an **owner**, a **group** and nine **permission bits**, switches that control access.",
+   "line": 888
+  },
+  {
+   "t": "p",
+   "text": "For the ordinary Unix permission check, the kernel chooses **one** class. If the process runs as the owner, the owner bits apply. Otherwise, if the process belongs to the file’s group, the group bits apply. Everyone else gets the “others” bits. Only the first matching class counts. An owner with `---` gets no read permission from these bits even if the group can read the file.",
    "line": 888
   },
   {
@@ -429,17 +499,17 @@
   },
   {
    "t": "p",
-   "text": "The directory column explains puzzles. A directory with `r` but not `x` lets you see names but not open anything. A directory with `x` but not `r` lets you open a file whose name you already know but not list it. **Deleting a file needs write permission on its directory, not on the file.**",
+   "text": "On a directory, `r` lets you list names and `x` lets you reach an entry by name. With only `r` you can see the names but cannot open the files. With only `x` you can reach a file whose name you know, provided its own permissions allow access. Deleting a file changes the directory entry, so check write and search permissions on the containing directory. The file itself can be read-only.",
    "line": 897
   },
   {
    "t": "p",
-   "text": "Three classes times three bits gives nine bits. Writing each class as one octal digit (r=4, w=2, x=1, added together) gives the usual short form:",
+   "text": "An **octal digit** is a number from 0 to 7. Each class needs just one digit. Add 4 for read, 2 for write and 1 for execute. For example, read and execute together give 5.",
    "line": 899
   },
   {
    "t": "p",
-   "text": "Read one line of `ls -l` from left to right, then turn its permission string into the octal digits `chmod` takes:",
+   "text": "Read this line of `ls -l` from left to right. Write down one digit each for owner, group and others, then compare your three digits with the mode passed to `chmod`.",
    "line": 899
   },
   {
@@ -497,6 +567,11 @@
    "line": 901
   },
   {
+   "t": "p",
+   "text": "An SSH private key is a file that lets you prove your identity to a remote system. Look at the row for `600` and check who can read that file. To change just some permissions, use letters instead of digits.",
+   "line": 901
+  },
+  {
    "t": "anatomy",
    "title": "A symbolic chmod with two clauses",
    "tokens": [
@@ -539,7 +614,7 @@
   },
   {
    "t": "p",
-   "text": "A fourth leading octal digit (or an `s`/`t` in the `x` position) holds three special bits:",
+   "text": "The three digits cover ordinary permissions. A fourth leading octal digit holds three special bits. In a listing, look for `s` or `t` in an `x` position.",
    "line": 925
   },
   {
@@ -575,12 +650,12 @@
   },
   {
    "t": "p",
-   "text": "A lowercase `s` or `t` means the underlying `x` is also set; an uppercase `S` or `T` means it is not, which is usually a mistake.",
+   "text": "A lowercase `s` or `t` means the underlying `x` is also set. An uppercase `S` or `T` means it is not, which is usually a mistake.",
    "line": 934
   },
   {
    "t": "p",
-   "text": "Where the special bits show up in the string:",
+   "text": "Find the affected class in each example.",
    "line": 934
   },
   {
@@ -595,6 +670,16 @@
    "level": 3,
    "text": "Owners, groups and who you are",
    "id": "owners-groups-and-who-you-are",
+   "line": 936
+  },
+  {
+   "t": "p",
+   "text": "To decide which class applies to you, compare the owner and group in `ls -l` with the output of `id`. Use `whoami` for just your user name or `groups` for your group memberships.",
+   "line": 936
+  },
+  {
+   "t": "p",
+   "text": "Use `chmod` to change permissions, `chown` to change ownership and `chgrp` to change the group, subject to your own permissions. The **umask** is a set of permission bits the system removes from the mode requested when creating a file. Run `umask` to see the current mask. Before using `sudo` to run a command as another user, usually root, check why the command failed.",
    "line": 936
   },
   {
@@ -664,13 +749,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Recipes: files in pipelines",
+   "text": "Using files in pipelines",
    "id": "recipes",
    "line": 1132
   },
   {
    "t": "p",
-   "text": "Everything in this chapter produces text or paths that feed the pipelines from [Streams, Redirection & Pipes](#pipes):",
+   "text": "You can use a listing to answer a question without reading every line yourself. A **pipeline** connects the output of one command to the input of the next. In the first example, `find` prints one path per line for the lab files and `wc -l` counts the lines. In the second, `sort -rn` puts the largest counts first. Watch for the total in the first row.",
    "line": 1134
   },
   {
@@ -681,6 +766,11 @@
     "filled": true
    },
    "code": "$ cd ~/lab\n$ find . -type f | wc -l\n      14\n$ find . -name '*.log' -exec wc -l {} + | sort -rn | head -3\n     143 total\n     120 ./access.log\n      15 ./ping.log\n$ ls -lS data | head -3\ntotal 40\n-rw-r--r--  1 learner  staff  155 Sep 14 10:22 gamma.log\n-rw-r--r--  1 learner  staff  149 Sep 14 10:22 delta.log\n$ du -sh data\n24K\tdata",
+   "line": 1136
+  },
+  {
+   "t": "p",
+   "text": "Paths can contain spaces and even line breaks. The next example uses a zero byte, called NUL, to mark the end of each path. The option `-0` tells `xargs` to read those boundaries when passing names to a command. This example deletes matching files. Inspect the matches first and use a scratch copy.",
    "line": 1136
   },
   {
@@ -720,7 +810,7 @@
   },
   {
    "t": "p",
-   "text": "More patterns worth typing once:",
+   "text": "Try these patterns in your lab. The first sorts on column five with `sort -k5`. The last uses `awk` to pick out the text after the final dot and `uniq -c` to count consecutive copies of each line after sorting.",
    "line": 1154
   },
   {
@@ -787,9 +877,14 @@
    "line": 1185
   },
   {
+   "t": "p",
+   "text": "Work on a copy of the lab files. You can look up each option in the [command reference](#files/commands). The exercise “Permissions in code” uses a Python function, a loop and bit operations. If these are new to you, return to it after [Python Control Flow](#py-flow). In the project’s optional script, `setopt pipefail` lets you detect a failure earlier in a pipeline even if the final command succeeds.",
+   "line": 1185
+  },
+  {
    "t": "exercise",
    "id": "files-ex-reorganize-a-copy-with-globs",
-   "title": "Reorganize a copy with globs",
+   "title": "Reorganise a copy with globs",
    "type": "terminal",
    "lang": "sh",
    "task": [
@@ -1401,7 +1496,7 @@
     },
     {
      "f": "-G",
-     "d": "Colorize output."
+     "d": "Show colours in the output."
     }
    ],
    "examples": [
@@ -1626,7 +1721,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`cp source dest` writes a new file with the same contents; the copy gets the new timestamp and your default permissions unless you ask to preserve them. Copying a directory requires `-R` (recursive). When the destination is an existing directory, the source is copied into it. On macOS `-a` is archive mode (recursive, preserve permissions, times and symlinks), `-c` makes an instant copy-on-write clone on APFS, and `-n` refuses to overwrite.",
+     "text": "When `cp source dest` creates a new file, it copies the contents and normally gives the copy a new timestamp. It starts with the source permissions and removes the bits specified by your `umask`. An executable script can therefore stay executable. Copying a directory requires `-R` (recursive). When the destination is an existing directory, the source is copied into it. On macOS `-a` is archive mode (recursive, preserve permissions, times and symlinks), `-c` makes an instant copy-on-write clone on APFS, and `-n` refuses to overwrite.",
      "line": 1
     }
    ],
@@ -2012,7 +2107,7 @@
     },
     {
      "f": "-R",
-     "d": "Pass colors through (use with `ls -G` or colored `grep` output)."
+     "d": "Pass colours through (use with `ls -G` or coloured `grep` output)."
     },
     {
      "f": "+F",
@@ -2038,7 +2133,7 @@
     },
     {
      "kind": "pipe",
-     "desc": "Page colored grep output",
+     "desc": "Page coloured grep output",
      "code": "grep --color=always -n 404 access.log | less -R",
      "out": "",
      "anat": null,
@@ -4166,7 +4261,7 @@
   },
   {
    "t": "p",
-   "text": "The simulated terminal below has the lab files and supports the commands used in the `term sim` examples: `ls`, `find`, `cp`, `mv`, `rm`, `mkdir`, `touch`, `chmod`, `du` and the pipeline tools. Try the missions, and feel free to break things; reloading the page resets the lab.",
+   "text": "Try the missions with the lab files in the simulated terminal. It supports the commands in the `term sim` examples, including `ls`, `find`, `cp`, `mv`, `rm`, `mkdir`, `touch`, `chmod`, `du` and the pipeline tools. Reloading the page resets this simulation. It leaves files on your Mac alone.",
    "line": 1429
   },
   {
@@ -4187,7 +4282,7 @@
   },
   {
    "t": "p",
-   "text": "Look at a real file the way the chapter describes it, then verify a real download.",
+   "text": "Now switch to Terminal on your Mac. Find a PDF and a disk image in Downloads. If either pattern matches several files, use the path to one file in its place. If it matches none, skip that command.",
    "line": 1425
   },
   {
@@ -4213,7 +4308,7 @@
   },
   {
    "t": "p",
-   "text": "The first characters are the type and permission bits, then owner and group. `xattr -l` lists extended attributes; `com.apple.quarantine` is what makes macOS ask \"are you sure you want to open it?\" for a download.",
+   "text": "Read the file type and permissions first, then the owner and group. The command `xattr -l` lists extended attributes. Look for `com.apple.quarantine`, the attribute behind the warning macOS can show when you open a download.",
    "line": 1425
   },
   {
@@ -4221,6 +4316,11 @@
    "level": 3,
    "text": "Check a download",
    "id": "check-a-download",
+   "line": 1425
+  },
+  {
+   "t": "p",
+   "text": "Replace `some-file.dmg` with the name of your download. A checksum covers the file contents, so a change to the name alone will leave the result unchanged.",
    "line": 1425
   },
   {
@@ -4232,7 +4332,7 @@
   },
   {
    "t": "p",
-   "text": "Compare the result, character for character, with the checksum on the publisher's page, which must be a different channel from the download itself. One changed byte gives a completely different hash.",
+   "text": "Compare the result, character for character, with the publisher’s SHA-256 checksum. Obtain that value through a separate trusted channel. If you see a difference, stop and check that you have the right file and version.",
    "line": 1425
   },
   {
@@ -4244,13 +4344,8 @@
   },
   {
    "t": "p",
-   "text": "Next: [Streams, redirection and pipes](#pipes) shows how commands read and write text and how to chain them, and the [Text-processing toolkit](#text) (grep, sed, awk and friends) builds on that to reshape the text all these commands produce.",
+   "text": "You have already used a pipe to count files. Next, [Streams, Redirection & Pipes](#pipes) shows how the output of one command becomes the input of another and where error messages go. The [Text-Processing Toolkit](#text) then uses `grep`, `sed` and `awk` to reshape that text.",
    "line": 1425
-  },
-  {
-   "t": "p",
-   "text": "Next: [Streams, Redirection & Pipes](#pipes), where the output of one command becomes the input of another.",
-   "line": 1429
   }
  ],
  "terms": [
@@ -4334,5 +4429,15 @@
    "def": "A short fingerprint of data computed with a hash function; it changes if the data changes",
    "line": 1423
   }
+ ],
+ "needs": [
+  "setup",
+  "zsh-basics"
+ ],
+ "summary": [
+  "An absolute path starts at the root, while a relative path starts in the current directory.",
+  "Use `find` to check which files you have selected before acting on them.",
+  "An archive keeps files together, and a checksum helps you verify a copy.",
+  "Access depends on the permissions of the file and the directories leading to it, along with the additional checks macOS makes."
  ]
 }
