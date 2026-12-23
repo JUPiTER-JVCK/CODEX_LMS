@@ -232,6 +232,8 @@ blocks = [
             'const names = ["Bit", "Pip", "Dot"];\n\nfor (const name of names) {\n  say(name);\n}',
             hint='A `for` loop over `names`, and `say(name)` in the block.', tools=['say']),
 
+    H2('Common mistakes', 'mistakes'),
+
     H2('Practice', 'practice'),
     EX('code-6-ex-total', 'Total weight', 'py',
        'Write a function `total(numbers)` that returns the sum of a list of numbers using a loop (do not use the built-in `sum`). An empty list should give 0.',
@@ -275,7 +277,7 @@ blocks = [
             [('Start with an empty list, loop over the original, append the ones that pass', True), ('Loop over the original and delete the ones that fail', False), ('Make a copy and sort it', False), ('Use a while loop that never ends', False)],
             'Building a new list from the items you want leaves the original alone, which is almost always safer than editing it while you read it.')),
 
-    H2('Where this goes next', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''A list finds things by **position**, and often that is not what you have. You know the name of a thing, and you want its details: the weight of the parcel labelled `A`, the address for a name. That is a
     **look-up table**, the [next chapter](#code-dicts). Lists already appeared in the shell, where a list of words is what `for f in *.log` loops over ([Shell Scripting](#scripting)), and they carry on in the Python chapters ([Python Data Structures](#py-data): slicing, comprehensions, sorting) and in JavaScript ([JavaScript in Depth](#js-deeper): `map`, `filter`, `reduce`).'''),
 ]

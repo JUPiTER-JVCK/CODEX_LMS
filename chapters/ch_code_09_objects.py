@@ -221,6 +221,8 @@ blocks = [
             'class Robot {\n  constructor(name, energy) {\n    this.name = name;\n    this.energy = energy;\n  }\n\n  charge(amount) {\n    this.energy += amount;\n  }\n}\n\nconst fleet = [new Robot("Bit", 20), new Robot("Pip", 7), new Robot("Dot", 3)];\n\nfor (const robot of fleet) {\n  robot.charge(5);\n  say(`${robot.name}: ${robot.energy}`);\n}',
             hint='A `for` loop over `fleet`. Inside it, call `robot.charge(5)` and then say the sentence with `robot.name` and `robot.energy` in it.', tools=['say']),
 
+    H2('Common mistakes', 'mistakes'),
+
     H2('Practice', 'practice'),
     EX('code-9-ex-counter', 'A counter', 'py',
        'Write a class `Counter`. A new counter starts with `count` equal to 0. It has a method `increment()` that adds 1 to `count`. Two counters must not affect each other.',
@@ -263,7 +265,7 @@ blocks = [
             [('The functions all work on the same data and you want the rules in one place', True), ('Classes make programs run faster', False), ('Dictionaries cannot hold numbers', False), ('Classes are required by the language', False)],
             'Classes help organise code. If the data is just labelled data with no behaviour, a dictionary is simpler.')),
 
-    H2('Where this goes next', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''That completes the toolbox: boxes, decisions, loops, functions, lists, dictionaries, debugging and objects. Every program you will write from here is a combination of these. The [next chapter](#code-capstone) is a project that uses all of them at
     once. Classes go much further in [Classes and Idiomatic Python](#py-oop) (inheritance, special methods, dataclasses) and in [JavaScript in Depth](#js-deeper) (prototypes, modules, async).'''),
 ]
