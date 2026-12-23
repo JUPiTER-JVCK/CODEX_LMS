@@ -1,0 +1,18 @@
+{
+ "unit": "U02",
+ "chapter": "files",
+ "ledger": "Append notes/U02.csv without the header. The three E047 rows account for every missing hash from the Phase 4 check. The remaining four document edits under stable IDs.",
+ "errata": ["E046 and E047 addressed using the cited cp(1) mode rule and existing Mac transcripts in computers and zsh-basics. E045 stays locked. E048 still needs evidence from macOS."],
+ "placements": "None. Preserve the art, lab arguments and missions. Rebuild dist and sync the documents.",
+ "redirects": {},
+ "later": "The advanced Python permissions exercise remains in place under the Phase 4 freeze. C34 proposed py-data. Practice now points to py-flow for preparation.",
+ "facts": {
+   "opening and layout": "A lab pattern and a reference link motivate the chapter. The directory diagram and table correct E047. Fully qualified paths replace bare command names.",
+   "paths and view": "Reviewed the 21% and 48% reductions. All 44 cards remain, including all ls, cp and less options and examples under commands. Their spelling and E046 changes make facts list these three as removed and added. The two types of path and three path tools are explained individually. Four lines includes the total. Two and nine describe the head and tail transcript.",
+   "space, find and helpers": "New examples explain size, free space, names, metadata and clipboard use where runs of cards used to stand.",
+   "archives and real": "The archive and compression distinction remains. Avoid an absolute claim of proof from a matching digest. SHA-256 matches the existing shasum option. The imperative to obtain a trusted value separately preserves the old requirement.",
+   "perms": "Read and search are separate permissions. Nine bits are still grouped into three octal digits. The new example computes 4 + 1 = 5. The warning on sudo remains.",
+   "recipes and practice": "Column five and count ordering explain the existing commands. Links to pipes and text move to the single ending. Added pointers to commands and later Python preparation.",
+   "sim and next": "Reviewed the 21% reduction. All simulator commands, missions and reset behaviour remain. The repeated bridge moves to next."
+ }
+}

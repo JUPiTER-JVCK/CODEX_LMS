@@ -18,7 +18,12 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Everything on a Unix system is reachable as a path in one tree, and almost every command you will run in this book takes a path or produces one. In this chapter you will learn the layout of the macOS tree, how paths work, the commands that create, move, inspect, find, pack and protect files, and the permission model that decides who may read, write or run each one. You will also meet the extra layers macOS adds on top of classic Unix: extended attributes, quarantine, ACLs, System Integrity Protection and privacy permissions.",
+   "text": "You have used zsh to expand a pattern such as `*.log`. Now a colleague wants a copy of the logs in your lab directory. Which files will that pattern miss? Can you send the right files, check that the copy arrived intact and keep everyone else out?",
+   "line": 14
+  },
+  {
+   "t": "p",
+   "text": "On a Unix system you can reach files and directories by following paths through one tree. Many of the commands you will use take a path as input or print one as output. You will inspect files, make a working copy, search inside directories and pack the results into an archive. Then you will see how Unix permissions and the extra checks macOS makes determine who can read, write or run each file. The [command reference](#files/commands) gives the options and examples for each step.",
    "line": 14
   },
   {
@@ -43,14 +48,14 @@
   },
   {
    "t": "p",
-   "text": "macOS has one tree rooted at `/`. Its layout is a mix of classic Unix directories, Apple's own, and Homebrew's. These are the ones you will touch:",
+   "text": "The **file system** arranges files and directories in a single tree. Its root is `/`. Follow the branches down from the root to find your home directory under `Users`. Next, find the directories that macOS, Unix tools and Homebrew use.",
    "line": 21
   },
   {
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  /\n  ├── ⟪c:Users⟫/learner/          your home: Desktop, Documents, Downloads, lab, .zshrc, .ssh\n  ├── ⟪c:Applications⟫/           apps for all users (Safari.app, PyCharm.app ...)\n  ├── ⟪c:Library⟫/                system-wide support files, preferences, launch daemons\n  ├── ⟪d:System⟫/                 the operating system itself (read-only, sealed)\n  ├── ⟪g:usr⟫/\n  │    ├── bin, sbin            system commands (ls, grep, ping ...) - do not modify\n  │    ├── lib, libexec, share  libraries and data for those commands\n  │    └── local/               traditional place for software you installed (Intel Homebrew uses it)\n  ├── ⟪g:opt⟫/homebrew/           Homebrew on Apple Silicon: bin, Cellar, etc\n  ├── bin, sbin                 more essential commands (sh, zsh, cp, mv ...)\n  ├── ⟪y:private⟫/                real home of etc, var and tmp\n  │    ├── etc                  system config: hosts, ssh, zshrc    (/etc is a symlink here)\n  │    ├── var                  logs, caches, databases             (/var is a symlink here)\n  │    └── tmp                  temporary files                     (/tmp is a symlink here)\n  ├── ⟪m:Volumes⟫/                mount points: external drives, disk images, network shares\n  └── dev                       device files: /dev/null, /dev/tty ...",
+   "code": "  /\n  ├── ⟪c:Users⟫/learner/          your home: Desktop, Documents, Downloads, lab, .zshrc, .ssh\n  ├── ⟪c:Applications⟫/           apps for all users (Safari.app, PyCharm.app ...)\n  ├── ⟪c:Library⟫/                system-wide support files, preferences, launch daemons\n  ├── ⟪d:System⟫/                 the operating system itself (read-only, sealed)\n  ├── ⟪g:usr⟫/\n  │    ├── bin, sbin            system commands (grep, awk ...) - do not modify\n  │    ├── lib, libexec, share  libraries and data for those commands\n  │    └── local/               traditional place for software you installed (Intel Homebrew uses it)\n  ├── ⟪g:opt⟫/homebrew/           Homebrew on Apple Silicon: bin, Cellar, etc\n  ├── bin, sbin                 more essential commands (sh, zsh, ls, cp, mv, ping ...)\n  ├── ⟪y:private⟫/                real home of etc, var and tmp\n  │    ├── etc                  system config: hosts, ssh, zshrc    (/etc is a symlink here)\n  │    ├── var                  logs, caches, databases             (/var is a symlink here)\n  │    └── tmp                  temporary files                     (/tmp is a symlink here)\n  ├── ⟪m:Volumes⟫/                mount points: external drives, disk images, network shares\n  └── dev                       device files: /dev/null, /dev/tty ...",
    "line": 23
   },
   {
@@ -84,7 +89,7 @@
     [
      "`/usr/bin`, `/bin`",
      "Apple's command-line tools",
-     "protected by SIP; `ls`, `cat` and `grep` live here"
+     "System Integrity Protection (SIP) guards these tools, including `/bin/ls`, `/bin/cat` and `/usr/bin/grep`"
     ],
     [
      "`/usr/local`",
@@ -132,18 +137,18 @@
   },
   {
    "t": "p",
-   "text": "A **path** names a location. Two forms:",
+   "text": "A **path** names a location in that tree. You can describe the route from the root or from where you are working now.",
    "line": 61
   },
   {
    "t": "ul",
    "items": [
     {
-     "text": "**Absolute**: starts with `/` and means the same thing everywhere: `/Users/learner/lab/access.log`.",
+     "text": "An **absolute path** starts with `/`. The path `/Users/learner/lab/access.log` means the same thing wherever you start.",
      "children": []
     },
     {
-     "text": "**Relative**: does not start with `/` and is interpreted from the **current working directory**: `data/alpha.txt`.",
+     "text": "A **relative path** does not start with `/`. It starts from your **current working directory**, the directory the shell uses as its starting point. From `~/lab`, the path `data/alpha.txt` leads to `~/lab/data/alpha.txt`.",
      "children": []
     }
    ],
@@ -151,7 +156,7 @@
   },
   {
    "t": "p",
-   "text": "Special names work in any path:",
+   "text": "Use `pwd` to print the current directory. Change it with `cd ~/lab`, then run `pwd` again. These shortcuts help you move around.",
    "line": 66
   },
   {
@@ -185,7 +190,7 @@
     [
      "`/`",
      "the root, or a separator between components",
-     "`/usr/bin/ls`"
+     "`/bin/ls`"
     ]
    ],
    "title": "",
@@ -193,7 +198,7 @@
   },
   {
    "t": "p",
-   "text": "Names that begin with `.` are **hidden**: globs skip them and `ls` omits them unless you add `-a`. Finder hides them too (press [[Cmd+Shift+.]] to toggle). Config files like `.zshrc`, `.ssh` and `.git` are hidden by convention.",
+   "text": "A file or directory whose name begins with `.` is **hidden**. By default, a pattern such as `*` skips it and `ls` leaves it out. Try `ls -a` and compare the lists. In Finder, press [[Cmd+Shift+.]] to toggle hidden items. Look for familiar names such as `.zshrc`, `.ssh` and `.git`.",
    "line": 77
   },
   {
@@ -211,7 +216,7 @@
   },
   {
    "t": "p",
-   "text": "Three small tools take paths apart and normalize them:",
+   "text": "Suppose you know the path to a log. Use `basename` to pick out the file name, optionally stripping a suffix, and `dirname` to get the directory. To follow symbolic links and obtain the absolute path, use `realpath`.",
    "line": 82
   },
   {
@@ -228,6 +233,1097 @@
    "t": "p",
    "text": "zsh also has **history-style modifiers on variables**: with `f=~/lab/data/../access.log`, `${f:A}` gives the absolute, symlink-resolved path (`/Users/learner/lab/access.log`), `${f:t}` the tail (file name), `${f:h}` the head (directory), `${f:r}` the name without its extension, and `${f:e}` the extension only.",
    "line": 90
+  },
+  {
+   "t": "p",
+   "text": "Now inspect the lab directory with `ls`. The option `-l` gives a long listing and `-S` puts the largest files first. The pipe `|` passes that listing to `head -4`, which keeps the first four lines. Count the total line as one of the four.",
+   "line": 90
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ ls -lS | head -4\ntotal 88\n-rw-r--r--  1 learner  staff  13163 Sep 14 10:22 access.log\n-rw-r--r--  1 learner  staff   1153 Sep 14 10:22 scan.txt\n-rw-r--r--  1 learner  staff    798 Sep 14 10:22 ping.log\n$ ls -lhS data\ntotal 40\n-rw-r--r--  1 learner  staff  155B Sep 14 10:22 gamma.log\n-rw-r--r--  1 learner  staff  149B Sep 14 10:22 delta.log\n-rw-r--r--  1 learner  staff   68B Sep 14 10:22 report-2026-09.csv\n-rw-r--r--  1 learner  staff   32B Sep 14 10:22 alpha.txt\n-rw-r--r--  1 learner  staff   18B Sep 14 10:22 beta.txt\ndrwxr-xr-x  2 learner  staff   64B Sep 14 10:22 archive\n$ ls -ld data\ndrwxr-xr-x  3 learner  staff  64 Sep 14 10:22 data",
+   "line": 161
+  },
+  {
+   "t": "p",
+   "text": "Compare the last two listings. Adding `-d` shows the directory itself instead of its contents. Find its name at the right of the line, then read the columns of `ls -l` from left to right.",
+   "line": 168
+  },
+  {
+   "t": "anatomy",
+   "title": "One line of ls -l",
+   "tokens": [
+    {
+     "tok": "-rw-r--r--@",
+     "exp": "first character is the type (- file, d directory, l link); then three triples r/w/x for owner, group, others; @ means extended attributes, + means an ACL"
+    },
+    {
+     "tok": "1",
+     "exp": "number of hard links to this file"
+    },
+    {
+     "tok": "learner",
+     "exp": "owner (user)"
+    },
+    {
+     "tok": "staff",
+     "exp": "group"
+    },
+    {
+     "tok": "13163",
+     "exp": "size in bytes (-h shows 13K)"
+    },
+    {
+     "tok": "Sep 14 10:22",
+     "exp": "modification time (older than six months shows a year instead of the time)"
+    },
+    {
+     "tok": "access.log",
+     "exp": "name"
+    }
+   ],
+   "line": 170
+  },
+  {
+   "t": "p",
+   "text": "To practise, create a directory with `mkdir`, then use `touch` with a new name inside it to create an empty file. Make a copy with `cp` and rename the copy with `mv`. A **symbolic link** made with `ln -s` stores a path to its target. If you rename the target, the link still points to the old path.",
+   "line": 170
+  },
+  {
+   "t": "p",
+   "text": "Check the names with `ls` before you remove anything. Use `rm` for a file and `rmdir` for an empty directory.",
+   "line": 170
+  },
+  {
+   "t": "callout",
+   "kind": "danger",
+   "title": "rm -rf has no undo",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "`rm -rf path` deletes a whole tree without asking and without the Trash. The classic disasters are a stray space (`rm -rf ~/ lab`), an empty variable (`rm -rf \"$DIR\"/*`) and a glob that matches more than you expected. Build the habit: **run `ls` with the exact same arguments first**, read the list, then recall the line with the up arrow and change `ls` to `rm`. When learning, use `rm -i` or `mv file ~/.Trash/` instead. Try destructive commands in a scratch folder, never in your home folder.",
+     "line": 1
+    }
+   ],
+   "line": 303
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Looking inside files",
+   "id": "view",
+   "line": 325
+  },
+  {
+   "t": "p",
+   "text": "A name tells you little about the contents. Try `file` to identify the format and `stat` to inspect details such as size and modification time. For a short text file, `cat -n` prints numbered lines. On a long log, `less` lets you search and page through it.",
+   "line": 325
+  },
+  {
+   "t": "p",
+   "text": "Compare `head` and `tail` on the same list of hosts. Predict the difference between asking for the last two lines and asking to start at line nine.",
+   "line": 325
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ cat -n notes.txt | head -3\n     1\tLab notebook\n     2\t============\n     3\tTODO: replace the old router password\n$ head -n 2 hosts.txt\nexample.com\npython.org\n$ tail -n 2 hosts.txt\nopenbsd.org\niana.org\n$ tail -n +9 hosts.txt\nopenbsd.org\niana.org",
+   "line": 349
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "File size and free space",
+   "id": "space",
+   "line": 482
+  },
+  {
+   "t": "p",
+   "text": "A short sample can come from a very large file. From `~/lab`, run `du -sh data` to see the disk space the directory and its contents use. The option `-s` gives a single total and `-h` chooses readable units. Compare that with `df -h .`, which reports space on the file system containing the current directory.",
+   "line": 482
+  },
+  {
+   "t": "p",
+   "text": "If you have `tree` installed, try `tree data`. Look for the archive directory. Would a pattern that matches log files in `data` also find a log inside that directory?",
+   "line": 482
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Finding files by name, type and size",
+   "id": "find",
+   "line": 543
+  },
+  {
+   "t": "p",
+   "text": "When you need to search several levels of the tree, choose a tool according to what you know about the file. An **index** is a catalogue that lets Spotlight look up a file without walking the tree again.",
+   "line": 545
+  },
+  {
+   "t": "table",
+   "head": [
+    "Tool",
+    "Searches",
+    "Strength",
+    "Weakness"
+   ],
+   "rows": [
+    [
+     "zsh glob with `**/`",
+     "the live filesystem",
+     "short, no extra process, powerful qualifiers",
+     "zsh only; huge trees can be slow"
+    ],
+    [
+     "`find`",
+     "the live filesystem",
+     "portable, precise tests, runs commands on hits",
+     "verbose syntax"
+    ],
+    [
+     "`mdfind`",
+     "the Spotlight index",
+     "instant across the whole disk, searches content and metadata",
+     "only indexed locations; may lag behind recent changes"
+    ]
+   ],
+   "title": "",
+   "line": 547
+  },
+  {
+   "t": "p",
+   "text": "In the first command the quotes around `'*.log'` leave the pattern for `find` to apply in every directory it visits. Compare the result with `ls *.log` in `~/lab`. Which extra paths appear? The later examples use `-exec` to give the matching paths to `wc`, which counts lines with `-l` and bytes with `-c`.",
+   "line": 547
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ find . -name '*.log' -type f\n./access.log\n./data/archive/old.log\n./data/delta.log\n./data/gamma.log\n./ping.log\n$ find . -type f -size +1k\n./access.log\n./scan.txt\n$ find . -name '*.log' -exec wc -l {} +\n     120 ./access.log\n       1 ./data/archive/old.log\n       3 ./data/delta.log\n       4 ./data/gamma.log\n      15 ./ping.log\n     143 total\n$ find . -type f -exec wc -c {} + | sort -rn | head -4\n   17397 total\n   13163 ./access.log\n    1153 ./scan.txt\n     798 ./ping.log",
+   "line": 591
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Opening files and copying paths",
+   "id": "helpers",
+   "line": 642
+  },
+  {
+   "t": "p",
+   "text": "Once you find a file, try `open ~/lab/notes.txt` to open it in its usual Mac app. To see what Spotlight knows about it, run `mdls ~/lab/notes.txt`. You can use those details in a search with `mdfind`.",
+   "line": 642
+  },
+  {
+   "t": "p",
+   "text": "To share the location, run `realpath ~/lab/notes.txt | pbcopy`. This replaces the contents of the Mac clipboard with the path. Check it with `pbpaste`. If your colleague needs the file itself, a path on your Mac will do them little good.",
+   "line": 642
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Archives, compression and checksums",
+   "id": "archives",
+   "line": 744
+  },
+  {
+   "t": "p",
+   "text": "An **archive** bundles files into one file. **Compression** reduces the space needed to store data. You can combine `tar` for archiving with `gzip` for compression to make a `tar.gz` file. The `zip` command does both jobs in one step.",
+   "line": 746
+  },
+  {
+   "t": "p",
+   "text": "Before unpacking an archive, list its contents. For a compressed tar archive, `tar -tzf` followed by the archive path shows the names. Check where the files would land and use an empty directory for the restore.",
+   "line": 746
+  },
+  {
+   "t": "p",
+   "text": "A **checksum** is a short fingerprint calculated from the contents of a file. Run `shasum -a 256` on the archive before and after copying it. A difference tells you the bytes changed. Matching SHA-256 values give strong evidence that the copy arrived intact.",
+   "line": 746
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Permissions in depth",
+   "id": "perms",
+   "line": 886
+  },
+  {
+   "t": "p",
+   "text": "Your colleague has the archive. Can anyone else on the same Mac read it? Each file and directory has an **owner**, a **group** and nine **permission bits**, switches that control access.",
+   "line": 888
+  },
+  {
+   "t": "p",
+   "text": "For the ordinary Unix permission check, the kernel chooses **one** class. If the process runs as the owner, the owner bits apply. Otherwise, if the process belongs to the file’s group, the group bits apply. Everyone else gets the “others” bits. Only the first matching class counts. An owner with `---` gets no read permission from these bits even if the group can read the file.",
+   "line": 888
+  },
+  {
+   "t": "table",
+   "head": [
+    "Bit",
+    "On a **file**",
+    "On a **directory**"
+   ],
+   "rows": [
+    [
+     "`r` read (4)",
+     "read the contents",
+     "list the names inside (`ls`)"
+    ],
+    [
+     "`w` write (2)",
+     "change the contents",
+     "create, delete and rename entries inside (needs `x` too)"
+    ],
+    [
+     "`x` execute (1)",
+     "run it as a program",
+     "**enter** it and access things by name (`cd`, `cat dir/file`)"
+    ]
+   ],
+   "title": "",
+   "line": 890
+  },
+  {
+   "t": "p",
+   "text": "On a directory, `r` lets you list names and `x` lets you reach an entry by name. With only `r` you can see the names but cannot open the files. With only `x` you can reach a file whose name you know, provided its own permissions allow access. Deleting a file changes the directory entry, so check write and search permissions on the containing directory. The file itself can be read-only.",
+   "line": 897
+  },
+  {
+   "t": "p",
+   "text": "An **octal digit** is a number from 0 to 7. Each class needs just one digit. Add 4 for read, 2 for write and 1 for execute. For example, read and execute together give 5.",
+   "line": 899
+  },
+  {
+   "t": "p",
+   "text": "Read this line of `ls -l` from left to right. Write down one digit each for owner, group and others, then compare your three digits with the mode passed to `chmod`.",
+   "line": 899
+  },
+  {
+   "t": "code",
+   "lang": "ascii",
+   "attrs": {},
+   "code": "  $ ls -l backup.sh\n  -rwxr-xr--  1  ana  staff  2048  Nov 18 09:14  backup.sh\n  │└┬┘└┬┘└┬┘  │   │     │     │    └─────┬────┘  └──┬───┘\n  │ │  │  │   │   │     │     │          │          └── name\n  │ │  │  │   │   │     │     │          └── last modified\n  │ │  │  │   │   │     │     └── size in bytes\n  │ │  │  │   │   │     └── group that owns it\n  │ │  │  │   │   └── owner\n  │ │  │  │   └── hard links (for a folder: entries that point at it)\n  │ │  │  └── ⟪r:others⟫: everyone else\n  │ │  └── ⟪y:group⟫: members of staff\n  │ └── ⟪g:owner⟫: ana\n  └── type: - file, d directory, l symbolic link\n\n          ⟪g:owner⟫    ⟪y:group⟫    ⟪r:others⟫\n          r w x    r - x    r - -\n          4 2 1    4 0 1    4 0 0\n          ─────    ─────    ─────\n            7        5        4        chmod 754 backup.sh",
+   "line": 899
+  },
+  {
+   "t": "table",
+   "head": [
+    "Octal",
+    "Symbolic",
+    "Typical use"
+   ],
+   "rows": [
+    [
+     "`644`",
+     "`rw-r--r--`",
+     "ordinary file: owner writes, everyone reads"
+    ],
+    [
+     "`600`",
+     "`rw-------`",
+     "private file such as an SSH private key"
+    ],
+    [
+     "`755`",
+     "`rwxr-xr-x`",
+     "program or directory everyone may use but only the owner edits"
+    ],
+    [
+     "`700`",
+     "`rwx------`",
+     "private directory, such as `~/.ssh`"
+    ],
+    [
+     "`664`",
+     "`rw-rw-r--`",
+     "group-writable file"
+    ],
+    [
+     "`775`",
+     "`rwxrwxr-x`",
+     "group-writable directory"
+    ],
+    [
+     "`444`",
+     "`r--r--r--`",
+     "read-only for everyone"
+    ]
+   ],
+   "title": "",
+   "line": 901
+  },
+  {
+   "t": "p",
+   "text": "An SSH private key is a file that lets you prove your identity to a remote system. Look at the row for `600` and check who can read that file. To change just some permissions, use letters instead of digits.",
+   "line": 901
+  },
+  {
+   "t": "anatomy",
+   "title": "A symbolic chmod with two clauses",
+   "tokens": [
+    {
+     "tok": "chmod",
+     "exp": "the program"
+    },
+    {
+     "tok": "u+rwx",
+     "exp": "owner (u): add (+) read, write, execute"
+    },
+    {
+     "tok": ",go=rx",
+     "exp": "then group and others (go): set (=) exactly read and execute, removing anything else; the comma separates clauses"
+    },
+    {
+     "tok": "script.zsh",
+     "exp": "the file to change"
+    }
+   ],
+   "line": 912
+  },
+  {
+   "t": "widget",
+   "name": "chmod",
+   "args": {},
+   "line": 919
+  },
+  {
+   "t": "p",
+   "text": "Try the calculator above: set `755`, then toggle bits and watch the symbolic form and the `ls -l` string change together.",
+   "line": 921
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Special bits",
+   "id": "special-bits",
+   "line": 923
+  },
+  {
+   "t": "p",
+   "text": "The three digits cover ordinary permissions. A fourth leading octal digit holds three special bits. In a listing, look for `s` or `t` in an `x` position.",
+   "line": 925
+  },
+  {
+   "t": "table",
+   "head": [
+    "Bit",
+    "Octal",
+    "Effect",
+    "Where you see it"
+   ],
+   "rows": [
+    [
+     "setuid",
+     "`4000`",
+     "the program runs as its **owner**, not as the user who started it",
+     "`-r-s--x--x` on `/usr/bin/sudo` (owner root)"
+    ],
+    [
+     "setgid",
+     "`2000`",
+     "runs as the group; on a directory, new files inherit the directory's group",
+     "shared project folders"
+    ],
+    [
+     "sticky",
+     "`1000`",
+     "in a directory, only a file's owner (or root) can delete or rename it",
+     "`drwxrwxrwt` on `/private/tmp`"
+    ]
+   ],
+   "title": "",
+   "line": 927
+  },
+  {
+   "t": "p",
+   "text": "A lowercase `s` or `t` means the underlying `x` is also set. An uppercase `S` or `T` means it is not, which is usually a mistake.",
+   "line": 934
+  },
+  {
+   "t": "p",
+   "text": "Find the affected class in each example.",
+   "line": 934
+  },
+  {
+   "t": "code",
+   "lang": "ascii",
+   "attrs": {},
+   "code": "  -rws r-x r-x   setuid, x also set        runs as the file's owner           chmod 4755  u+s\n  -rwS r-- r--   setuid, no x: capital S   nothing can run it: a mistake\n  drwx rws r-x   setgid on a folder        new files get the folder's group   chmod 2775  g+s\n  drwx rwx rwt   sticky on a folder        only a file's owner may delete it  chmod 1777  +t\n     ▲   ▲   ▲\n     └───┴───┴── each special bit borrows the x slot of its class (ls -ld /private/tmp shows the t)",
+   "line": 934
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Owners, groups and who you are",
+   "id": "owners-groups-and-who-you-are",
+   "line": 936
+  },
+  {
+   "t": "p",
+   "text": "To decide which class applies to you, compare the owner and group in `ls -l` with the output of `id`. Use `whoami` for just your user name or `groups` for your group memberships.",
+   "line": 936
+  },
+  {
+   "t": "p",
+   "text": "Use `chmod` to change permissions, `chown` to change ownership and `chgrp` to change the group, subject to your own permissions. The **umask** is a set of permission bits the system removes from the mode requested when creating a file. Run `umask` to see the current mask. Before using `sudo` to run a command as another user, usually root, check why the command failed.",
+   "line": 936
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "title": "Think before sudo",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Root ignores permission bits. A mistyped path under `sudo rm` or `sudo chown -R` can wreck the system, and a program run with `sudo` writes root-owned files into your home folder that later fail with `Permission denied` for you. Run the command without `sudo` first: the error message usually shows what you need. Read any `curl ... | sudo sh` instructions in full before running them.",
+     "line": 1
+    }
+   ],
+   "line": 1094
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Extra macOS layers",
+   "id": "extra-macos-layers",
+   "line": 1097
+  },
+  {
+   "t": "p",
+   "text": "Classic permissions are only the first check on a Mac. When you get an error that `chmod` cannot explain, look at these:",
+   "line": 1099
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Extended attributes.** An `@` after the permissions in `ls -l` means the file carries xattrs. `ls -l@` or `xattr -l file` lists them. The best known is `com.apple.quarantine`, which the browser attaches to downloads.",
+     "children": []
+    },
+    {
+     "text": "**ACLs.** A `+` after the permissions means an access control list adds rules beyond the nine bits. `ls -le` shows them. Folders such as `~/Desktop` have a rule denying delete (`group:everyone deny delete`).",
+     "children": []
+    },
+    {
+     "text": "**File flags.** `ls -lO` shows flags such as `hidden`, `uchg` (user immutable: even the owner gets `Operation not permitted` until `chflags nouchg file`) and `restricted` (protected by SIP).",
+     "children": []
+    },
+    {
+     "text": "**System Integrity Protection (SIP).** Protects `/System`, `/usr` (except `/usr/local`), `/bin` and `/sbin` even from root. Check it with `csrutil status`. You will see `Operation not permitted` where `sudo` would normally work. Do not turn SIP off to work around a problem.",
+     "children": []
+    },
+    {
+     "text": "**Privacy permissions (TCC).** Even your own folders such as `~/Documents`, `~/Desktop`, `~/Downloads`, Mail data and Safari data are guarded per application. If Terminal prints `Operation not permitted` reading them, grant Terminal access under System Settings, Privacy & Security, Full Disk Access (or Files and Folders), then restart Terminal.",
+     "children": []
+    }
+   ],
+   "line": 1101
+  },
+  {
+   "t": "callout",
+   "kind": "gotcha",
+   "title": "Permission denied versus Operation not permitted",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "`Permission denied` means the classic bits, ownership or ACLs refuse you: inspect with `ls -ld`, `id` and fix with `chmod` or `chown`. `Operation not permitted` means something stronger said no: SIP, a file flag, or a privacy rule, and `sudo` will not help. The two messages point at different fixes.",
+     "line": 1
+    }
+   ],
+   "line": 1129
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Using files in pipelines",
+   "id": "recipes",
+   "line": 1132
+  },
+  {
+   "t": "p",
+   "text": "You can use a listing to answer a question without reading every line yourself. A **pipeline** connects the output of one command to the input of the next. In the first example, `find` prints one path per line for the lab files and `wc -l` counts the lines. In the second, `sort -rn` puts the largest counts first. Watch for the total in the first row.",
+   "line": 1134
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ find . -type f | wc -l\n      14\n$ find . -name '*.log' -exec wc -l {} + | sort -rn | head -3\n     143 total\n     120 ./access.log\n      15 ./ping.log\n$ ls -lS data | head -3\ntotal 40\n-rw-r--r--  1 learner  staff  155 Sep 14 10:22 gamma.log\n-rw-r--r--  1 learner  staff  149 Sep 14 10:22 delta.log\n$ du -sh data\n24K\tdata",
+   "line": 1136
+  },
+  {
+   "t": "p",
+   "text": "Paths can contain spaces and even line breaks. The next example uses a zero byte, called NUL, to mark the end of each path. The option `-0` tells `xargs` to read those boundaries when passing names to a command. This example deletes matching files. Inspect the matches first and use a scratch copy.",
+   "line": 1136
+  },
+  {
+   "t": "anatomy",
+   "title": "Find, then act safely on every hit",
+   "tokens": [
+    {
+     "tok": "find",
+     "exp": "the program"
+    },
+    {
+     "tok": "~/lab",
+     "exp": "where to start"
+    },
+    {
+     "tok": "-type f",
+     "exp": "keep regular files only"
+    },
+    {
+     "tok": "-name '*.tmp'",
+     "exp": "keep names ending in .tmp (quoted for the shell)"
+    },
+    {
+     "tok": "-print0",
+     "exp": "write names separated by NUL bytes instead of newlines"
+    },
+    {
+     "tok": "| xargs -0",
+     "exp": "read NUL-separated names and pass them as arguments"
+    },
+    {
+     "tok": "rm -v",
+     "exp": "the command to run on them, verbosely"
+    }
+   ],
+   "line": 1144
+  },
+  {
+   "t": "p",
+   "text": "Try these patterns in your lab. The first sorts on column five with `sort -k5`. The last uses `awk` to pick out the text after the final dot and `uniq -c` to count consecutive copies of each line after sorting.",
+   "line": 1154
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "# the five biggest files under a folder, size in bytes (column 5)\nfind ~/lab -type f -exec ls -l {} + | sort -k5 -rn | head -5\n\n# directory sizes, largest last\ndu -sh ~/lab/* | sort -h\n\n# the same with zsh only: five largest regular files, recursively\nprint -l ~/lab/**/*(.OL[1,5])\n\n# which files changed in the last hour\nfind ~/lab -type f -mmin -60\n\n# every file extension and how many of each\nfind ~/lab -type f | awk -F. 'NF>1 {print $NF}' | sort | uniq -c | sort -rn",
+   "line": 1156
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Common mistakes",
+   "id": "mistakes",
+   "line": 1173
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Unquoted `-name *.log`.** The shell expands it first. Quote the pattern.",
+     "children": []
+    },
+    {
+     "text": "**Reversed `ln -s`.** Target first, link name second.",
+     "children": []
+    },
+    {
+     "text": "**`mv file dir` with a missing `dir`** silently renames the file. Add a trailing slash.",
+     "children": []
+    },
+    {
+     "text": "**Deleting without looking.** Run the `ls` or `find -print` first.",
+     "children": []
+    },
+    {
+     "text": "**`sudo` as a first resort.** It creates root-owned files in your home that break later steps.",
+     "children": []
+    },
+    {
+     "text": "**`chmod 777`.** Grants everyone everything and fixes nothing.",
+     "children": []
+    },
+    {
+     "text": "**Forgetting the directory's `x` bit.** A file with perfect permissions is unreachable inside a directory without `x`.",
+     "children": []
+    },
+    {
+     "text": "**Extracting a tarball blindly.** List with `tar -tzf` first; some archives have no top-level folder and spill into the current directory.",
+     "children": []
+    },
+    {
+     "text": "**Trusting a downloaded file.** Compare checksums from the publisher's own site.",
+     "children": []
+    }
+   ],
+   "line": 1175
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Practice",
+   "id": "practice",
+   "line": 1185
+  },
+  {
+   "t": "p",
+   "text": "Work on a copy of the lab files. You can look up each option in the [command reference](#files/commands). The exercise “Permissions in code” uses a Python function, a loop and bit operations. If these are new to you, return to it after [Python Control Flow](#py-flow). In the project’s optional script, `setopt pipefail` lets you detect a failure earlier in a pipeline even if the final command succeeds.",
+   "line": 1185
+  },
+  {
+   "t": "exercise",
+   "id": "files-ex-reorganize-a-copy-with-globs",
+   "title": "Reorganise a copy with globs",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Make a working copy `~/lab/data-work` of `~/lab/data` (leave the original alone). Inside the copy, create the folders `logs`, `text` and `reports`, then move every `.log` file into `logs`, every `.txt` file into `text` and every `.csv` file into `reports`. Show the result as a tree or listing.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`cp -R` makes the copy. A brace expansion such as `{logs,text,reports}` creates the three folders at once.",
+    "Globs like `*.log` match only inside the current directory, so `cd` into the copy first. Keep `archive` where it is."
+   ],
+   "solution": "cp -R ~/lab/data ~/lab/data-work\ncd ~/lab/data-work\nmkdir -p {logs,text,reports}\nmv *.log logs/\nmv *.txt text/\nmv *.csv reports/\nls -R",
+   "why": [
+    {
+     "t": "p",
+     "text": "Brace expansion creates the folders, and globs expand to the matching names before `mv` runs, so one command moves many files. The trailing slash on the destination makes a missing folder an error rather than a rename.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "[[ -f ~/lab/data-work/logs/gamma.log && -f ~/lab/data-work/text/alpha.txt && -f ~/lab/data-work/reports/report-2026-09.csv ]] && echo OK",
+   "stdin": "",
+   "page": "",
+   "line": 1187
+  },
+  {
+   "t": "exercise",
+   "id": "files-ex-find-the-five-largest-files",
+   "title": "Find the five largest files",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "List the five largest regular files anywhere under `~/lab` with their sizes in bytes, largest first. Do it once with `find` and a pipeline, and once with a single zsh glob using qualifiers.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`find ... -exec wc -c {} +` prints sizes and a `total` line; filter that line out.",
+    "In zsh, `OL` orders by size descending and `[1,5]` keeps five results."
+   ],
+   "solution": "find ~/lab -type f -exec wc -c {} + | grep -v ' total$' | sort -rn | head -5\nprint -l ~/lab/**/*(.OL[1,5])",
+   "why": [
+    {
+     "t": "p",
+     "text": "`wc -c` is a portable way to get sizes that sorts numerically. The glob qualifier version does the finding, ordering and truncation in one expression, but works only in zsh.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1208
+  },
+  {
+   "t": "exercise",
+   "id": "files-ex-make-a-script-executable",
+   "title": "Make a script executable",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "In `~/lab/scratch` (create it), write a two-line zsh script `hello.zsh` that prints `hello from $PWD`. Run it with `./hello.zsh` and read the error. Fix it with `chmod`, run it again, and check its permissions with `ls -l` and `stat -f '%Lp'`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "The first run fails with `permission denied` because new files are not executable (`644`).",
+    "`chmod u+x hello.zsh` adds execute for you only."
+   ],
+   "solution": "mkdir -p ~/lab/scratch && cd ~/lab/scratch\nprintf '#!/bin/zsh\\necho \"hello from $PWD\"\\n' > hello.zsh\n./hello.zsh\nchmod u+x hello.zsh\n./hello.zsh\nls -l hello.zsh; stat -f '%Lp' hello.zsh",
+   "why": [
+    {
+     "t": "p",
+     "text": "The kernel refuses to execute a file without an `x` bit (shell exit status 126). `u+x` turns on exactly one bit. The permissions went from `644` to `744`.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "[[ -x ~/lab/scratch/hello.zsh ]] && ~/lab/scratch/hello.zsh | grep -q 'hello from' && echo OK",
+   "stdin": "",
+   "page": "",
+   "line": 1222
+  },
+  {
+   "t": "exercise",
+   "id": "files-ex-recover-from-permission-denied",
+   "title": "Recover from Permission denied",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Break it on purpose, then fix it. Create `~/lab/locked/secret.txt` and remove all permissions from the folder with `chmod 000 ~/lab/locked`. Try to `cat` the file and `ls` the folder. Diagnose with `ls -ld`, work out which bit is missing, and restore access with the **smallest** change that lets you read the file and list the folder.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Use `ls -ld ~/lab/locked` to see the mode, and think about what `r` and `x` each give you on a directory.",
+    "You need `x` to open the file inside and `r` to list the folder. As the owner, `u+rx` is enough."
+   ],
+   "solution": "mkdir -p ~/lab/locked && echo secret > ~/lab/locked/secret.txt\nchmod 000 ~/lab/locked\ncat ~/lab/locked/secret.txt\nls ~/lab/locked\nls -ld ~/lab/locked\nchmod u+rx ~/lab/locked\ncat ~/lab/locked/secret.txt",
+   "why": [
+    {
+     "t": "p",
+     "text": "Both commands fail because the directory has no `x` (cannot enter) and no `r` (cannot list). `ls -ld` shows `d---------`. Granting only the owner `r` and `x` fixes it without exposing the folder to others, unlike `chmod -R 777`.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "[[ \"$(cat ~/lab/locked/secret.txt)\" == secret ]] && echo OK",
+   "stdin": "",
+   "page": "",
+   "line": 1242
+  },
+  {
+   "t": "exercise",
+   "id": "files-ex-archive-verify-restore",
+   "title": "Archive, verify, restore",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Pack `~/lab/data` into `data.tgz` in `~/lab/scratch`, list the archive, record its SHA-256 in `data.tgz.sha256`, extract it into a new folder `~/lab/scratch/restore`, and prove with `diff -r` that the restored copy equals the original.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Use `-C ~/lab` so the archive holds relative paths like `data/alpha.txt`.",
+    "`diff -r original restored` prints nothing when the trees are identical."
+   ],
+   "solution": "cd ~/lab/scratch\ntar -czf data.tgz -C ~/lab data\ntar -tzf data.tgz\nshasum -a 256 data.tgz > data.tgz.sha256\nmkdir -p restore && tar -xzf data.tgz -C restore\ndiff -r ~/lab/data restore/data && echo identical",
+   "why": [
+    {
+     "t": "p",
+     "text": "`-C` keeps archive paths relative, so extraction cannot overwrite anything outside `restore`. A checksum proves the archive file itself was not altered, and `diff -r` proves the contents match.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "diff -r ~/lab/data ~/lab/scratch/restore/data > /dev/null && echo OK",
+   "stdin": "",
+   "page": "",
+   "line": 1263
+  },
+  {
+   "t": "exercise",
+   "id": "files-ex-permissions-in-code",
+   "title": "Permissions in code",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `symbolic(mode)` that takes an integer mode such as `0o755` and returns the 9-character permission string as `ls -l` shows it (`rwxr-xr-x`). Handle the special bits: setuid shows `s` (or `S` if the owner has no execute), setgid shows `s`/`S` in the group triple, and sticky shows `t`/`T` in the others triple.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Shift the mode right by 6, 3 and 0 and mask with 7 to get the owner, group and other digits.",
+    "After building the nine characters, replace the `x` positions (indexes 2, 5, 8) according to the special bits."
+   ],
+   "solution": "def symbolic(mode):\n    out = []\n    for shift in (6, 3, 0):\n        bits = (mode >> shift) & 7\n        out.append(\"r\" if bits & 4 else \"-\")\n        out.append(\"w\" if bits & 2 else \"-\")\n        out.append(\"x\" if bits & 1 else \"-\")\n    if mode & 0o4000:\n        out[2] = \"s\" if out[2] == \"x\" else \"S\"\n    if mode & 0o2000:\n        out[5] = \"s\" if out[5] == \"x\" else \"S\"\n    if mode & 0o1000:\n        out[8] = \"t\" if out[8] == \"x\" else \"T\"\n    return \"\".join(out)",
+   "why": [
+    {
+     "t": "p",
+     "text": "This is exactly what `ls -l` does. Octal digits are three bits each, so shifts and masks pull them apart, and the special bits live in the fourth digit. It is the same bit arithmetic as subnet masks in [Addressing & Subnetting](#addressing).",
+     "line": 1
+    }
+   ],
+   "starter": "def symbolic(mode):\n    ...",
+   "check": "assert symbolic(0o755) == \"rwxr-xr-x\", \"755 should be rwxr-xr-x\"\nassert symbolic(0o644) == \"rw-r--r--\", \"644 should be rw-r--r--\"\nassert symbolic(0o600) == \"rw-------\", \"600 should be rw-------\"\nassert symbolic(0o4755) == \"rwsr-xr-x\", \"4755 is setuid with owner execute: rwsr-xr-x\"\nassert symbolic(0o1777) == \"rwxrwxrwt\", \"1777 is sticky: rwxrwxrwt\"\nassert symbolic(0o4644) == \"rwSr--r--\", \"setuid without owner execute shows S\"\nassert symbolic(0o2755) == \"rwxr-sr-x\", \"setgid with group execute shows s in the group triple\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1283
+  },
+  {
+   "t": "checkpoint",
+   "id": "files-ch-files-and-permissions-checkpoint",
+   "title": "Files and permissions checkpoint",
+   "questions": [
+    {
+     "q": "A directory has mode `r--r--r--`. As its owner, what can you do?",
+     "options": [
+      {
+       "text": "List its files and open them",
+       "ok": false
+      },
+      {
+       "text": "List the file names but not open files or enter it",
+       "ok": true
+      },
+      {
+       "text": "Create new files in it",
+       "ok": false
+      },
+      {
+       "text": "Nothing at all",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Without `x` on a directory you cannot enter it or access things inside by name. With only `r` you can read the names with `ls`, but `cd` and opening files fail. Creating files needs `w` and `x`.",
+     "line": 1322
+    },
+    {
+     "q": "What does `chmod 640 notes.txt` produce?",
+     "options": [
+      {
+       "text": "`rwxr-----`",
+       "ok": false
+      },
+      {
+       "text": "`rw-rw----`",
+       "ok": false
+      },
+      {
+       "text": "`rw-r-----`",
+       "ok": true
+      },
+      {
+       "text": "`r--rw----`",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "6 is rw- for the owner, 4 is r-- for the group, 0 is --- for others.",
+     "line": 1328
+    },
+    {
+     "q": "Which command lists the five most recently modified entries?",
+     "options": [
+      {
+       "text": "`ls -S | head -5`",
+       "ok": false
+      },
+      {
+       "text": "`ls -t | head -5`",
+       "ok": true
+      },
+      {
+       "text": "`ls -r | head -5`",
+       "ok": false
+      },
+      {
+       "text": "`ls -l | tail -5`",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "`-t` sorts by modification time, newest first. `-S` sorts by size and `-r` only reverses the current order.",
+     "line": 1334
+    },
+    {
+     "q": "Why does `sudo echo \"x\" > /etc/hosts` fail with permission denied?",
+     "options": [
+      {
+       "text": "echo does not work with sudo",
+       "ok": false
+      },
+      {
+       "text": "The redirection is performed by your shell as you, before sudo starts",
+       "ok": true
+      },
+      {
+       "text": "/etc/hosts cannot be edited at all",
+       "ok": false
+      },
+      {
+       "text": "sudo only works for programs, not for files",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "The shell opens the output file as you. Use `echo x | sudo tee -a /etc/hosts` so a root process opens it.",
+     "line": 1340
+    },
+    {
+     "q": "Which `find` option, placed correctly, deletes matching files?",
+     "options": [],
+     "answers": [
+      "-delete"
+     ],
+     "why": "`-delete` removes each match. Always run the same `find` with `-print` first and read the list.",
+     "line": 1346
+    },
+    {
+     "q": "A message says `Operation not permitted` while you are root. What is the likely cause?",
+     "options": [
+      {
+       "text": "The file is read-only for others",
+       "ok": false
+      },
+      {
+       "text": "System Integrity Protection, a file flag, or a privacy (TCC) rule",
+       "ok": true
+      },
+      {
+       "text": "A typo in the file name",
+       "ok": false
+      },
+      {
+       "text": "The umask is too strict",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Classic permission problems produce `Permission denied`. `Operation not permitted` points to SIP, flags like `uchg`, or macOS privacy protections, which `chmod` and `sudo` do not override.",
+     "line": 1349
+    }
+   ],
+   "line": 1320
+  },
+  {
+   "t": "project",
+   "id": "files-pr-tidy-archive-and-verify",
+   "title": "Tidy, archive and verify",
+   "level": "core",
+   "time": 25,
+   "skills": [
+    "find",
+    "tar",
+    "shasum",
+    "globs",
+    "permissions"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "You will make a small reproducible backup of the lab: select what to keep, pack it with a dated name, fingerprint it, and prove it restores, with permissions that suit a backup.",
+     "line": 1363
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 1: Decide what goes in",
+     "id": "step-1-decide-what-goes-in",
+     "line": 1365
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "cd ~/lab\nfind . -type f ! -name '.DS_Store' | sort | head -20\ndu -sh .",
+     "line": 1367
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 2: Create the dated archive",
+     "id": "step-2-create-the-dated-archive",
+     "line": 1373
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "mkdir -p ~/lab/backups\nstamp=$(date +%F)\ntar -czf ~/lab/backups/lab-$stamp.tgz --exclude './backups' --exclude '.DS_Store' -C ~/lab .\ntar -tzf ~/lab/backups/lab-$stamp.tgz | head",
+     "line": 1375
+    },
+    {
+     "t": "p",
+     "text": "`--exclude './backups'` stops the backup from containing itself.",
+     "line": 1382
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 3: Fingerprint and protect it",
+     "id": "step-3-fingerprint-and-protect-it",
+     "line": 1384
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "cd ~/lab/backups\nshasum -a 256 lab-$stamp.tgz > lab-$stamp.tgz.sha256\nchmod 400 lab-$stamp.tgz lab-$stamp.tgz.sha256\nls -l",
+     "line": 1386
+    },
+    {
+     "t": "p",
+     "text": "Read-only (`400`) is a guard against accidental overwrite; remove it with `chmod u+w` when you want to delete old backups.",
+     "line": 1393
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 4: Verify and restore",
+     "id": "step-4-verify-and-restore",
+     "line": 1395
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "shasum -c lab-$stamp.tgz.sha256\nrm -rf /tmp/lab-restore && mkdir -p /tmp/lab-restore\ntar -xzf lab-$stamp.tgz -C /tmp/lab-restore\ndiff -r --exclude backups ~/lab /tmp/lab-restore && echo \"restore matches\"",
+     "line": 1397
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Stretch goals",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Put the four steps into a `backup.zsh` script with `setopt pipefail`, take the source folder as an argument, and keep only the newest five archives with `ls -t lab-*.tgz | tail -n +6 | xargs rm -f`. You will do this properly in [Scripting](#scripting).",
+       "line": 1
+      }
+     ],
+     "line": 1404
+    }
+   ],
+   "line": 1357
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "commands",
+   "line": 1425
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Navigating and managing files",
+   "id": "manage",
+   "line": 1425
   },
   {
    "t": "cmd",
@@ -400,7 +1496,7 @@
     },
     {
      "f": "-G",
-     "d": "Colorize output."
+     "d": "Show colours in the output."
     }
    ],
    "examples": [
@@ -450,56 +1546,6 @@
    ],
    "notes": [],
    "line": 130
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ ls -lS | head -4\ntotal 88\n-rw-r--r--  1 learner  staff  13163 Sep 14 10:22 access.log\n-rw-r--r--  1 learner  staff   1153 Sep 14 10:22 scan.txt\n-rw-r--r--  1 learner  staff    798 Sep 14 10:22 ping.log\n$ ls -lhS data\ntotal 40\n-rw-r--r--  1 learner  staff  155B Sep 14 10:22 gamma.log\n-rw-r--r--  1 learner  staff  149B Sep 14 10:22 delta.log\n-rw-r--r--  1 learner  staff   68B Sep 14 10:22 report-2026-09.csv\n-rw-r--r--  1 learner  staff   32B Sep 14 10:22 alpha.txt\n-rw-r--r--  1 learner  staff   18B Sep 14 10:22 beta.txt\ndrwxr-xr-x  2 learner  staff   64B Sep 14 10:22 archive\n$ ls -ld data\ndrwxr-xr-x  3 learner  staff  64 Sep 14 10:22 data",
-   "line": 161
-  },
-  {
-   "t": "p",
-   "text": "Every column of `ls -l` carries a fact. Read them left to right:",
-   "line": 168
-  },
-  {
-   "t": "anatomy",
-   "title": "One line of ls -l",
-   "tokens": [
-    {
-     "tok": "-rw-r--r--@",
-     "exp": "first character is the type (- file, d directory, l link); then three triples r/w/x for owner, group, others; @ means extended attributes, + means an ACL"
-    },
-    {
-     "tok": "1",
-     "exp": "number of hard links to this file"
-    },
-    {
-     "tok": "learner",
-     "exp": "owner (user)"
-    },
-    {
-     "tok": "staff",
-     "exp": "group"
-    },
-    {
-     "tok": "13163",
-     "exp": "size in bytes (-h shows 13K)"
-    },
-    {
-     "tok": "Sep 14 10:22",
-     "exp": "modification time (older than six months shows a year instead of the time)"
-    },
-    {
-     "tok": "access.log",
-     "exp": "name"
-    }
-   ],
-   "line": 170
   },
   {
    "t": "cmd",
@@ -675,7 +1721,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`cp source dest` writes a new file with the same contents; the copy gets the new timestamp and your default permissions unless you ask to preserve them. Copying a directory requires `-R` (recursive). When the destination is an existing directory, the source is copied into it. On macOS `-a` is archive mode (recursive, preserve permissions, times and symlinks), `-c` makes an instant copy-on-write clone on APFS, and `-n` refuses to overwrite.",
+     "text": "When `cp source dest` creates a new file, it copies the contents and normally gives the copy a new timestamp. It starts with the source permissions and removes the bits specified by your `umask`. An executable script can therefore stay executable. Copying a directory requires `-R` (recursive). When the destination is an existing directory, the source is copied into it. On macOS `-a` is archive mode (recursive, preserve permissions, times and symlinks), `-c` makes an instant copy-on-write clone on APFS, and `-n` refuses to overwrite.",
      "line": 1
     }
    ],
@@ -890,19 +1936,6 @@
    "line": 278
   },
   {
-   "t": "callout",
-   "kind": "danger",
-   "title": "rm -rf has no undo",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "`rm -rf path` deletes a whole tree without asking and without the Trash. The classic disasters are a stray space (`rm -rf ~/ lab`), an empty variable (`rm -rf \"$DIR\"/*`) and a glob that matches more than you expected. Build the habit: **run `ls` with the exact same arguments first**, read the list, then recall the line with the up arrow and change `ls` to `rm`. When learning, use `rm -i` or `mv file ~/.Trash/` instead. Try destructive commands in a scratch folder, never in your home folder.",
-     "line": 1
-    }
-   ],
-   "line": 303
-  },
-  {
    "t": "cmd",
    "name": "ln",
    "cat": "files",
@@ -963,10 +1996,10 @@
   },
   {
    "t": "h",
-   "level": 2,
-   "text": "Looking inside files",
-   "id": "view",
-   "line": 325
+   "level": 3,
+   "text": "Inspecting files",
+   "id": "inspect",
+   "line": 1425
   },
   {
    "t": "cmd",
@@ -1041,16 +2074,6 @@
    "line": 327
   },
   {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ cat -n notes.txt | head -3\n     1\tLab notebook\n     2\t============\n     3\tTODO: replace the old router password\n$ head -n 2 hosts.txt\nexample.com\npython.org\n$ tail -n 2 hosts.txt\nopenbsd.org\niana.org\n$ tail -n +9 hosts.txt\nopenbsd.org\niana.org",
-   "line": 349
-  },
-  {
    "t": "cmd",
    "name": "less",
    "cat": "view",
@@ -1084,7 +2107,7 @@
     },
     {
      "f": "-R",
-     "d": "Pass colors through (use with `ls -G` or colored `grep` output)."
+     "d": "Pass colours through (use with `ls -G` or coloured `grep` output)."
     },
     {
      "f": "+F",
@@ -1110,7 +2133,7 @@
     },
     {
      "kind": "pipe",
-     "desc": "Page colored grep output",
+     "desc": "Page coloured grep output",
      "code": "grep --color=always -n 404 access.log | less -R",
      "out": "",
      "anat": null,
@@ -1442,10 +2465,10 @@
   },
   {
    "t": "h",
-   "level": 2,
-   "text": "Size and space",
-   "id": "space",
-   "line": 482
+   "level": 3,
+   "text": "Measuring space and finding files",
+   "id": "search",
+   "line": 1425
   },
   {
    "t": "cmd",
@@ -1638,49 +2661,6 @@
    "line": 524
   },
   {
-   "t": "h",
-   "level": 2,
-   "text": "Finding things",
-   "id": "find",
-   "line": 543
-  },
-  {
-   "t": "p",
-   "text": "You have three ways to find files, each suited to a job:",
-   "line": 545
-  },
-  {
-   "t": "table",
-   "head": [
-    "Tool",
-    "Searches",
-    "Strength",
-    "Weakness"
-   ],
-   "rows": [
-    [
-     "zsh glob with `**/`",
-     "the live filesystem",
-     "short, no extra process, powerful qualifiers",
-     "zsh only; huge trees can be slow"
-    ],
-    [
-     "`find`",
-     "the live filesystem",
-     "portable, precise tests, runs commands on hits",
-     "verbose syntax"
-    ],
-    [
-     "`mdfind`",
-     "the Spotlight index",
-     "instant across the whole disk, searches content and metadata",
-     "only indexed locations; may lag behind recent changes"
-    ]
-   ],
-   "title": "",
-   "line": 547
-  },
-  {
    "t": "cmd",
    "name": "find",
    "cat": "files",
@@ -1806,16 +2786,6 @@
    ],
    "notes": [],
    "line": 554
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ find . -name '*.log' -type f\n./access.log\n./data/archive/old.log\n./data/delta.log\n./data/gamma.log\n./ping.log\n$ find . -type f -size +1k\n./access.log\n./scan.txt\n$ find . -name '*.log' -exec wc -l {} +\n     120 ./access.log\n       1 ./data/archive/old.log\n       3 ./data/delta.log\n       4 ./data/gamma.log\n      15 ./ping.log\n     143 total\n$ find . -type f -exec wc -c {} + | sort -rn | head -4\n   17397 total\n   13163 ./access.log\n    1153 ./scan.txt\n     798 ./ping.log",
-   "line": 591
   },
   {
    "t": "cmd",
@@ -1961,10 +2931,10 @@
   },
   {
    "t": "h",
-   "level": 2,
-   "text": "Opening, clipboard and path pieces",
-   "id": "helpers",
-   "line": 642
+   "level": 3,
+   "text": "Opening files and handling paths",
+   "id": "path-tools",
+   "line": 1425
   },
   {
    "t": "cmd",
@@ -2273,15 +3243,10 @@
   },
   {
    "t": "h",
-   "level": 2,
-   "text": "Archives, compression and checksums",
-   "id": "archives",
-   "line": 744
-  },
-  {
-   "t": "p",
-   "text": "An **archive** bundles many files into one (`tar`, `zip`). **Compression** shrinks data (`gzip`). `tar.gz` does both, `zip` does both at once. A **checksum** is a short fingerprint of a file: if even one bit changes, the checksum changes, so comparing checksums proves two copies are identical.",
-   "line": 746
+   "level": 3,
+   "text": "Packing and verifying files",
+   "id": "pack",
+   "line": 1425
   },
   {
    "t": "cmd",
@@ -2733,212 +3698,10 @@
   },
   {
    "t": "h",
-   "level": 2,
-   "text": "Permissions in depth",
-   "id": "perms",
-   "line": 886
-  },
-  {
-   "t": "p",
-   "text": "Every file and directory has an **owner**, a **group** and a set of **permission bits**. When a process tries to open a file, the kernel picks **one** class: if the process runs as the owner, the owner bits apply; otherwise, if it is in the file's group, the group bits; otherwise the \"others\" bits. Only the first matching class counts, so an owner with `---` cannot read their own file even if the group could.",
-   "line": 888
-  },
-  {
-   "t": "table",
-   "head": [
-    "Bit",
-    "On a **file**",
-    "On a **directory**"
-   ],
-   "rows": [
-    [
-     "`r` read (4)",
-     "read the contents",
-     "list the names inside (`ls`)"
-    ],
-    [
-     "`w` write (2)",
-     "change the contents",
-     "create, delete and rename entries inside (needs `x` too)"
-    ],
-    [
-     "`x` execute (1)",
-     "run it as a program",
-     "**enter** it and access things by name (`cd`, `cat dir/file`)"
-    ]
-   ],
-   "title": "",
-   "line": 890
-  },
-  {
-   "t": "p",
-   "text": "The directory column explains puzzles. A directory with `r` but not `x` lets you see names but not open anything. A directory with `x` but not `r` lets you open a file whose name you already know but not list it. **Deleting a file needs write permission on its directory, not on the file.**",
-   "line": 897
-  },
-  {
-   "t": "p",
-   "text": "Three classes times three bits gives nine bits. Writing each class as one octal digit (r=4, w=2, x=1, added together) gives the usual short form:",
-   "line": 899
-  },
-  {
-   "t": "p",
-   "text": "Read one line of `ls -l` from left to right, then turn its permission string into the octal digits `chmod` takes:",
-   "line": 899
-  },
-  {
-   "t": "code",
-   "lang": "ascii",
-   "attrs": {},
-   "code": "  $ ls -l backup.sh\n  -rwxr-xr--  1  ana  staff  2048  Nov 18 09:14  backup.sh\n  │└┬┘└┬┘└┬┘  │   │     │     │    └─────┬────┘  └──┬───┘\n  │ │  │  │   │   │     │     │          │          └── name\n  │ │  │  │   │   │     │     │          └── last modified\n  │ │  │  │   │   │     │     └── size in bytes\n  │ │  │  │   │   │     └── group that owns it\n  │ │  │  │   │   └── owner\n  │ │  │  │   └── hard links (for a folder: entries that point at it)\n  │ │  │  └── ⟪r:others⟫: everyone else\n  │ │  └── ⟪y:group⟫: members of staff\n  │ └── ⟪g:owner⟫: ana\n  └── type: - file, d directory, l symbolic link\n\n          ⟪g:owner⟫    ⟪y:group⟫    ⟪r:others⟫\n          r w x    r - x    r - -\n          4 2 1    4 0 1    4 0 0\n          ─────    ─────    ─────\n            7        5        4        chmod 754 backup.sh",
-   "line": 899
-  },
-  {
-   "t": "table",
-   "head": [
-    "Octal",
-    "Symbolic",
-    "Typical use"
-   ],
-   "rows": [
-    [
-     "`644`",
-     "`rw-r--r--`",
-     "ordinary file: owner writes, everyone reads"
-    ],
-    [
-     "`600`",
-     "`rw-------`",
-     "private file such as an SSH private key"
-    ],
-    [
-     "`755`",
-     "`rwxr-xr-x`",
-     "program or directory everyone may use but only the owner edits"
-    ],
-    [
-     "`700`",
-     "`rwx------`",
-     "private directory, such as `~/.ssh`"
-    ],
-    [
-     "`664`",
-     "`rw-rw-r--`",
-     "group-writable file"
-    ],
-    [
-     "`775`",
-     "`rwxrwxr-x`",
-     "group-writable directory"
-    ],
-    [
-     "`444`",
-     "`r--r--r--`",
-     "read-only for everyone"
-    ]
-   ],
-   "title": "",
-   "line": 901
-  },
-  {
-   "t": "anatomy",
-   "title": "A symbolic chmod with two clauses",
-   "tokens": [
-    {
-     "tok": "chmod",
-     "exp": "the program"
-    },
-    {
-     "tok": "u+rwx",
-     "exp": "owner (u): add (+) read, write, execute"
-    },
-    {
-     "tok": ",go=rx",
-     "exp": "then group and others (go): set (=) exactly read and execute, removing anything else; the comma separates clauses"
-    },
-    {
-     "tok": "script.zsh",
-     "exp": "the file to change"
-    }
-   ],
-   "line": 912
-  },
-  {
-   "t": "widget",
-   "name": "chmod",
-   "args": {},
-   "line": 919
-  },
-  {
-   "t": "p",
-   "text": "Try the calculator above: set `755`, then toggle bits and watch the symbolic form and the `ls -l` string change together.",
-   "line": 921
-  },
-  {
-   "t": "h",
    "level": 3,
-   "text": "Special bits",
-   "id": "special-bits",
-   "line": 923
-  },
-  {
-   "t": "p",
-   "text": "A fourth leading octal digit (or an `s`/`t` in the `x` position) holds three special bits:",
-   "line": 925
-  },
-  {
-   "t": "table",
-   "head": [
-    "Bit",
-    "Octal",
-    "Effect",
-    "Where you see it"
-   ],
-   "rows": [
-    [
-     "setuid",
-     "`4000`",
-     "the program runs as its **owner**, not as the user who started it",
-     "`-r-s--x--x` on `/usr/bin/sudo` (owner root)"
-    ],
-    [
-     "setgid",
-     "`2000`",
-     "runs as the group; on a directory, new files inherit the directory's group",
-     "shared project folders"
-    ],
-    [
-     "sticky",
-     "`1000`",
-     "in a directory, only a file's owner (or root) can delete or rename it",
-     "`drwxrwxrwt` on `/private/tmp`"
-    ]
-   ],
-   "title": "",
-   "line": 927
-  },
-  {
-   "t": "p",
-   "text": "A lowercase `s` or `t` means the underlying `x` is also set; an uppercase `S` or `T` means it is not, which is usually a mistake.",
-   "line": 934
-  },
-  {
-   "t": "p",
-   "text": "Where the special bits show up in the string:",
-   "line": 934
-  },
-  {
-   "t": "code",
-   "lang": "ascii",
-   "attrs": {},
-   "code": "  -rws r-x r-x   setuid, x also set        runs as the file's owner           chmod 4755  u+s\n  -rwS r-- r--   setuid, no x: capital S   nothing can run it: a mistake\n  drwx rws r-x   setgid on a folder        new files get the folder's group   chmod 2775  g+s\n  drwx rwx rwt   sticky on a folder        only a file's owner may delete it  chmod 1777  +t\n     ▲   ▲   ▲\n     └───┴───┴── each special bit borrows the x slot of its class (ls -ld /private/tmp shows the t)",
-   "line": 934
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Owners, groups and who you are",
-   "id": "owners-groups-and-who-you-are",
-   "line": 936
+   "text": "Checking and changing access",
+   "id": "access",
+   "line": 1425
   },
   {
    "t": "cmd",
@@ -3417,57 +4180,6 @@
    "line": 1072
   },
   {
-   "t": "callout",
-   "kind": "warn",
-   "title": "Think before sudo",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "Root ignores permission bits. A mistyped path under `sudo rm` or `sudo chown -R` can wreck the system, and a program run with `sudo` writes root-owned files into your home folder that later fail with `Permission denied` for you. Run the command without `sudo` first: the error message usually shows what you need. Read any `curl ... | sudo sh` instructions in full before running them.",
-     "line": 1
-    }
-   ],
-   "line": 1094
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Extra macOS layers",
-   "id": "extra-macos-layers",
-   "line": 1097
-  },
-  {
-   "t": "p",
-   "text": "Classic permissions are only the first check on a Mac. When you get an error that `chmod` cannot explain, look at these:",
-   "line": 1099
-  },
-  {
-   "t": "ul",
-   "items": [
-    {
-     "text": "**Extended attributes.** An `@` after the permissions in `ls -l` means the file carries xattrs. `ls -l@` or `xattr -l file` lists them. The best known is `com.apple.quarantine`, which the browser attaches to downloads.",
-     "children": []
-    },
-    {
-     "text": "**ACLs.** A `+` after the permissions means an access control list adds rules beyond the nine bits. `ls -le` shows them. Folders such as `~/Desktop` have a rule denying delete (`group:everyone deny delete`).",
-     "children": []
-    },
-    {
-     "text": "**File flags.** `ls -lO` shows flags such as `hidden`, `uchg` (user immutable: even the owner gets `Operation not permitted` until `chflags nouchg file`) and `restricted` (protected by SIP).",
-     "children": []
-    },
-    {
-     "text": "**System Integrity Protection (SIP).** Protects `/System`, `/usr` (except `/usr/local`), `/bin` and `/sbin` even from root. Check it with `csrutil status`. You will see `Operation not permitted` where `sudo` would normally work. Do not turn SIP off to work around a problem.",
-     "children": []
-    },
-    {
-     "text": "**Privacy permissions (TCC).** Even your own folders such as `~/Documents`, `~/Desktop`, `~/Downloads`, Mail data and Safari data are guarded per application. If Terminal prints `Operation not permitted` reading them, grant Terminal access under System Settings, Privacy & Security, Full Disk Access (or Files and Folders), then restart Terminal.",
-     "children": []
-    }
-   ],
-   "line": 1101
-  },
-  {
    "t": "cmd",
    "name": "xattr",
    "cat": "perm",
@@ -3541,577 +4253,25 @@
    "line": 1107
   },
   {
-   "t": "callout",
-   "kind": "gotcha",
-   "title": "Permission denied versus Operation not permitted",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "`Permission denied` means the classic bits, ownership or ACLs refuse you: inspect with `ls -ld`, `id` and fix with `chmod` or `chown`. `Operation not permitted` means something stronger said no: SIP, a file flag, or a privacy rule, and `sudo` will not help. The two messages point at different fixes.",
-     "line": 1
-    }
-   ],
-   "line": 1129
-  },
-  {
    "t": "h",
    "level": 2,
-   "text": "Recipes: files in pipelines",
-   "id": "recipes",
-   "line": 1132
+   "text": "Try it in the practice terminal",
+   "id": "sim",
+   "line": 1427
   },
   {
    "t": "p",
-   "text": "Everything in this chapter produces text or paths that feed the pipelines from [Streams, Redirection & Pipes](#pipes):",
-   "line": 1134
+   "text": "Try the missions with the lab files in the simulated terminal. It supports the commands in the `term sim` examples, including `ls`, `find`, `cp`, `mv`, `rm`, `mkdir`, `touch`, `chmod`, `du` and the pipeline tools. Reloading the page resets this simulation. It leaves files on your Mac alone.",
+   "line": 1429
   },
   {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
+   "t": "widget",
+   "name": "sim",
+   "args": {
+    "cwd": "~/lab",
+    "chapter": "files"
    },
-   "code": "$ cd ~/lab\n$ find . -type f | wc -l\n      14\n$ find . -name '*.log' -exec wc -l {} + | sort -rn | head -3\n     143 total\n     120 ./access.log\n      15 ./ping.log\n$ ls -lS data | head -3\ntotal 40\n-rw-r--r--  1 learner  staff  155 Sep 14 10:22 gamma.log\n-rw-r--r--  1 learner  staff  149 Sep 14 10:22 delta.log\n$ du -sh data\n24K\tdata",
-   "line": 1136
-  },
-  {
-   "t": "anatomy",
-   "title": "Find, then act safely on every hit",
-   "tokens": [
-    {
-     "tok": "find",
-     "exp": "the program"
-    },
-    {
-     "tok": "~/lab",
-     "exp": "where to start"
-    },
-    {
-     "tok": "-type f",
-     "exp": "keep regular files only"
-    },
-    {
-     "tok": "-name '*.tmp'",
-     "exp": "keep names ending in .tmp (quoted for the shell)"
-    },
-    {
-     "tok": "-print0",
-     "exp": "write names separated by NUL bytes instead of newlines"
-    },
-    {
-     "tok": "| xargs -0",
-     "exp": "read NUL-separated names and pass them as arguments"
-    },
-    {
-     "tok": "rm -v",
-     "exp": "the command to run on them, verbosely"
-    }
-   ],
-   "line": 1144
-  },
-  {
-   "t": "p",
-   "text": "More patterns worth typing once:",
-   "line": 1154
-  },
-  {
-   "t": "code",
-   "lang": "sh",
-   "attrs": {},
-   "code": "# the five biggest files under a folder, size in bytes (column 5)\nfind ~/lab -type f -exec ls -l {} + | sort -k5 -rn | head -5\n\n# directory sizes, largest last\ndu -sh ~/lab/* | sort -h\n\n# the same with zsh only: five largest regular files, recursively\nprint -l ~/lab/**/*(.OL[1,5])\n\n# which files changed in the last hour\nfind ~/lab -type f -mmin -60\n\n# every file extension and how many of each\nfind ~/lab -type f | awk -F. 'NF>1 {print $NF}' | sort | uniq -c | sort -rn",
-   "line": 1156
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Common mistakes",
-   "id": "mistakes",
-   "line": 1173
-  },
-  {
-   "t": "ul",
-   "items": [
-    {
-     "text": "**Unquoted `-name *.log`.** The shell expands it first. Quote the pattern.",
-     "children": []
-    },
-    {
-     "text": "**Reversed `ln -s`.** Target first, link name second.",
-     "children": []
-    },
-    {
-     "text": "**`mv file dir` with a missing `dir`** silently renames the file. Add a trailing slash.",
-     "children": []
-    },
-    {
-     "text": "**Deleting without looking.** Run the `ls` or `find -print` first.",
-     "children": []
-    },
-    {
-     "text": "**`sudo` as a first resort.** It creates root-owned files in your home that break later steps.",
-     "children": []
-    },
-    {
-     "text": "**`chmod 777`.** Grants everyone everything and fixes nothing.",
-     "children": []
-    },
-    {
-     "text": "**Forgetting the directory's `x` bit.** A file with perfect permissions is unreachable inside a directory without `x`.",
-     "children": []
-    },
-    {
-     "text": "**Extracting a tarball blindly.** List with `tar -tzf` first; some archives have no top-level folder and spill into the current directory.",
-     "children": []
-    },
-    {
-     "text": "**Trusting a downloaded file.** Compare checksums from the publisher's own site.",
-     "children": []
-    }
-   ],
-   "line": 1175
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Practice",
-   "id": "practice",
-   "line": 1185
-  },
-  {
-   "t": "exercise",
-   "id": "files-ex-reorganize-a-copy-with-globs",
-   "title": "Reorganize a copy with globs",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Make a working copy `~/lab/data-work` of `~/lab/data` (leave the original alone). Inside the copy, create the folders `logs`, `text` and `reports`, then move every `.log` file into `logs`, every `.txt` file into `text` and every `.csv` file into `reports`. Show the result as a tree or listing.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`cp -R` makes the copy. A brace expansion such as `{logs,text,reports}` creates the three folders at once.",
-    "Globs like `*.log` match only inside the current directory, so `cd` into the copy first. Keep `archive` where it is."
-   ],
-   "solution": "cp -R ~/lab/data ~/lab/data-work\ncd ~/lab/data-work\nmkdir -p {logs,text,reports}\nmv *.log logs/\nmv *.txt text/\nmv *.csv reports/\nls -R",
-   "why": [
-    {
-     "t": "p",
-     "text": "Brace expansion creates the folders, and globs expand to the matching names before `mv` runs, so one command moves many files. The trailing slash on the destination makes a missing folder an error rather than a rename.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "[[ -f ~/lab/data-work/logs/gamma.log && -f ~/lab/data-work/text/alpha.txt && -f ~/lab/data-work/reports/report-2026-09.csv ]] && echo OK",
-   "stdin": "",
-   "page": "",
-   "line": 1187
-  },
-  {
-   "t": "exercise",
-   "id": "files-ex-find-the-five-largest-files",
-   "title": "Find the five largest files",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "List the five largest regular files anywhere under `~/lab` with their sizes in bytes, largest first. Do it once with `find` and a pipeline, and once with a single zsh glob using qualifiers.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`find ... -exec wc -c {} +` prints sizes and a `total` line; filter that line out.",
-    "In zsh, `OL` orders by size descending and `[1,5]` keeps five results."
-   ],
-   "solution": "find ~/lab -type f -exec wc -c {} + | grep -v ' total$' | sort -rn | head -5\nprint -l ~/lab/**/*(.OL[1,5])",
-   "why": [
-    {
-     "t": "p",
-     "text": "`wc -c` is a portable way to get sizes that sorts numerically. The glob qualifier version does the finding, ordering and truncation in one expression, but works only in zsh.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1208
-  },
-  {
-   "t": "exercise",
-   "id": "files-ex-make-a-script-executable",
-   "title": "Make a script executable",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "In `~/lab/scratch` (create it), write a two-line zsh script `hello.zsh` that prints `hello from $PWD`. Run it with `./hello.zsh` and read the error. Fix it with `chmod`, run it again, and check its permissions with `ls -l` and `stat -f '%Lp'`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "The first run fails with `permission denied` because new files are not executable (`644`).",
-    "`chmod u+x hello.zsh` adds execute for you only."
-   ],
-   "solution": "mkdir -p ~/lab/scratch && cd ~/lab/scratch\nprintf '#!/bin/zsh\\necho \"hello from $PWD\"\\n' > hello.zsh\n./hello.zsh\nchmod u+x hello.zsh\n./hello.zsh\nls -l hello.zsh; stat -f '%Lp' hello.zsh",
-   "why": [
-    {
-     "t": "p",
-     "text": "The kernel refuses to execute a file without an `x` bit (shell exit status 126). `u+x` turns on exactly one bit. The permissions went from `644` to `744`.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "[[ -x ~/lab/scratch/hello.zsh ]] && ~/lab/scratch/hello.zsh | grep -q 'hello from' && echo OK",
-   "stdin": "",
-   "page": "",
-   "line": 1222
-  },
-  {
-   "t": "exercise",
-   "id": "files-ex-recover-from-permission-denied",
-   "title": "Recover from Permission denied",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Break it on purpose, then fix it. Create `~/lab/locked/secret.txt` and remove all permissions from the folder with `chmod 000 ~/lab/locked`. Try to `cat` the file and `ls` the folder. Diagnose with `ls -ld`, work out which bit is missing, and restore access with the **smallest** change that lets you read the file and list the folder.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Use `ls -ld ~/lab/locked` to see the mode, and think about what `r` and `x` each give you on a directory.",
-    "You need `x` to open the file inside and `r` to list the folder. As the owner, `u+rx` is enough."
-   ],
-   "solution": "mkdir -p ~/lab/locked && echo secret > ~/lab/locked/secret.txt\nchmod 000 ~/lab/locked\ncat ~/lab/locked/secret.txt\nls ~/lab/locked\nls -ld ~/lab/locked\nchmod u+rx ~/lab/locked\ncat ~/lab/locked/secret.txt",
-   "why": [
-    {
-     "t": "p",
-     "text": "Both commands fail because the directory has no `x` (cannot enter) and no `r` (cannot list). `ls -ld` shows `d---------`. Granting only the owner `r` and `x` fixes it without exposing the folder to others, unlike `chmod -R 777`.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "[[ \"$(cat ~/lab/locked/secret.txt)\" == secret ]] && echo OK",
-   "stdin": "",
-   "page": "",
-   "line": 1242
-  },
-  {
-   "t": "exercise",
-   "id": "files-ex-archive-verify-restore",
-   "title": "Archive, verify, restore",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Pack `~/lab/data` into `data.tgz` in `~/lab/scratch`, list the archive, record its SHA-256 in `data.tgz.sha256`, extract it into a new folder `~/lab/scratch/restore`, and prove with `diff -r` that the restored copy equals the original.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Use `-C ~/lab` so the archive holds relative paths like `data/alpha.txt`.",
-    "`diff -r original restored` prints nothing when the trees are identical."
-   ],
-   "solution": "cd ~/lab/scratch\ntar -czf data.tgz -C ~/lab data\ntar -tzf data.tgz\nshasum -a 256 data.tgz > data.tgz.sha256\nmkdir -p restore && tar -xzf data.tgz -C restore\ndiff -r ~/lab/data restore/data && echo identical",
-   "why": [
-    {
-     "t": "p",
-     "text": "`-C` keeps archive paths relative, so extraction cannot overwrite anything outside `restore`. A checksum proves the archive file itself was not altered, and `diff -r` proves the contents match.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "diff -r ~/lab/data ~/lab/scratch/restore/data > /dev/null && echo OK",
-   "stdin": "",
-   "page": "",
-   "line": 1263
-  },
-  {
-   "t": "exercise",
-   "id": "files-ex-permissions-in-code",
-   "title": "Permissions in code",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `symbolic(mode)` that takes an integer mode such as `0o755` and returns the 9-character permission string as `ls -l` shows it (`rwxr-xr-x`). Handle the special bits: setuid shows `s` (or `S` if the owner has no execute), setgid shows `s`/`S` in the group triple, and sticky shows `t`/`T` in the others triple.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Shift the mode right by 6, 3 and 0 and mask with 7 to get the owner, group and other digits.",
-    "After building the nine characters, replace the `x` positions (indexes 2, 5, 8) according to the special bits."
-   ],
-   "solution": "def symbolic(mode):\n    out = []\n    for shift in (6, 3, 0):\n        bits = (mode >> shift) & 7\n        out.append(\"r\" if bits & 4 else \"-\")\n        out.append(\"w\" if bits & 2 else \"-\")\n        out.append(\"x\" if bits & 1 else \"-\")\n    if mode & 0o4000:\n        out[2] = \"s\" if out[2] == \"x\" else \"S\"\n    if mode & 0o2000:\n        out[5] = \"s\" if out[5] == \"x\" else \"S\"\n    if mode & 0o1000:\n        out[8] = \"t\" if out[8] == \"x\" else \"T\"\n    return \"\".join(out)",
-   "why": [
-    {
-     "t": "p",
-     "text": "This is exactly what `ls -l` does. Octal digits are three bits each, so shifts and masks pull them apart, and the special bits live in the fourth digit. It is the same bit arithmetic as subnet masks in [Addressing & Subnetting](#addressing).",
-     "line": 1
-    }
-   ],
-   "starter": "def symbolic(mode):\n    ...",
-   "check": "assert symbolic(0o755) == \"rwxr-xr-x\", \"755 should be rwxr-xr-x\"\nassert symbolic(0o644) == \"rw-r--r--\", \"644 should be rw-r--r--\"\nassert symbolic(0o600) == \"rw-------\", \"600 should be rw-------\"\nassert symbolic(0o4755) == \"rwsr-xr-x\", \"4755 is setuid with owner execute: rwsr-xr-x\"\nassert symbolic(0o1777) == \"rwxrwxrwt\", \"1777 is sticky: rwxrwxrwt\"\nassert symbolic(0o4644) == \"rwSr--r--\", \"setuid without owner execute shows S\"\nassert symbolic(0o2755) == \"rwxr-sr-x\", \"setgid with group execute shows s in the group triple\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1283
-  },
-  {
-   "t": "checkpoint",
-   "id": "files-ch-files-and-permissions-checkpoint",
-   "title": "Files and permissions checkpoint",
-   "questions": [
-    {
-     "q": "A directory has mode `r--r--r--`. As its owner, what can you do?",
-     "options": [
-      {
-       "text": "List its files and open them",
-       "ok": false
-      },
-      {
-       "text": "List the file names but not open files or enter it",
-       "ok": true
-      },
-      {
-       "text": "Create new files in it",
-       "ok": false
-      },
-      {
-       "text": "Nothing at all",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Without `x` on a directory you cannot enter it or access things inside by name. With only `r` you can read the names with `ls`, but `cd` and opening files fail. Creating files needs `w` and `x`.",
-     "line": 1322
-    },
-    {
-     "q": "What does `chmod 640 notes.txt` produce?",
-     "options": [
-      {
-       "text": "`rwxr-----`",
-       "ok": false
-      },
-      {
-       "text": "`rw-rw----`",
-       "ok": false
-      },
-      {
-       "text": "`rw-r-----`",
-       "ok": true
-      },
-      {
-       "text": "`r--rw----`",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "6 is rw- for the owner, 4 is r-- for the group, 0 is --- for others.",
-     "line": 1328
-    },
-    {
-     "q": "Which command lists the five most recently modified entries?",
-     "options": [
-      {
-       "text": "`ls -S | head -5`",
-       "ok": false
-      },
-      {
-       "text": "`ls -t | head -5`",
-       "ok": true
-      },
-      {
-       "text": "`ls -r | head -5`",
-       "ok": false
-      },
-      {
-       "text": "`ls -l | tail -5`",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "`-t` sorts by modification time, newest first. `-S` sorts by size and `-r` only reverses the current order.",
-     "line": 1334
-    },
-    {
-     "q": "Why does `sudo echo \"x\" > /etc/hosts` fail with permission denied?",
-     "options": [
-      {
-       "text": "echo does not work with sudo",
-       "ok": false
-      },
-      {
-       "text": "The redirection is performed by your shell as you, before sudo starts",
-       "ok": true
-      },
-      {
-       "text": "/etc/hosts cannot be edited at all",
-       "ok": false
-      },
-      {
-       "text": "sudo only works for programs, not for files",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "The shell opens the output file as you. Use `echo x | sudo tee -a /etc/hosts` so a root process opens it.",
-     "line": 1340
-    },
-    {
-     "q": "Which `find` option, placed correctly, deletes matching files?",
-     "options": [],
-     "answers": [
-      "-delete"
-     ],
-     "why": "`-delete` removes each match. Always run the same `find` with `-print` first and read the list.",
-     "line": 1346
-    },
-    {
-     "q": "A message says `Operation not permitted` while you are root. What is the likely cause?",
-     "options": [
-      {
-       "text": "The file is read-only for others",
-       "ok": false
-      },
-      {
-       "text": "System Integrity Protection, a file flag, or a privacy (TCC) rule",
-       "ok": true
-      },
-      {
-       "text": "A typo in the file name",
-       "ok": false
-      },
-      {
-       "text": "The umask is too strict",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Classic permission problems produce `Permission denied`. `Operation not permitted` points to SIP, flags like `uchg`, or macOS privacy protections, which `chmod` and `sudo` do not override.",
-     "line": 1349
-    }
-   ],
-   "line": 1320
-  },
-  {
-   "t": "project",
-   "id": "files-pr-tidy-archive-and-verify",
-   "title": "Tidy, archive and verify",
-   "level": "core",
-   "time": 25,
-   "skills": [
-    "find",
-    "tar",
-    "shasum",
-    "globs",
-    "permissions"
-   ],
-   "blocks": [
-    {
-     "t": "p",
-     "text": "You will make a small reproducible backup of the lab: select what to keep, pack it with a dated name, fingerprint it, and prove it restores, with permissions that suit a backup.",
-     "line": 1363
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 1: Decide what goes in",
-     "id": "step-1-decide-what-goes-in",
-     "line": 1365
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "cd ~/lab\nfind . -type f ! -name '.DS_Store' | sort | head -20\ndu -sh .",
-     "line": 1367
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 2: Create the dated archive",
-     "id": "step-2-create-the-dated-archive",
-     "line": 1373
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "mkdir -p ~/lab/backups\nstamp=$(date +%F)\ntar -czf ~/lab/backups/lab-$stamp.tgz --exclude './backups' --exclude '.DS_Store' -C ~/lab .\ntar -tzf ~/lab/backups/lab-$stamp.tgz | head",
-     "line": 1375
-    },
-    {
-     "t": "p",
-     "text": "`--exclude './backups'` stops the backup from containing itself.",
-     "line": 1382
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 3: Fingerprint and protect it",
-     "id": "step-3-fingerprint-and-protect-it",
-     "line": 1384
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "cd ~/lab/backups\nshasum -a 256 lab-$stamp.tgz > lab-$stamp.tgz.sha256\nchmod 400 lab-$stamp.tgz lab-$stamp.tgz.sha256\nls -l",
-     "line": 1386
-    },
-    {
-     "t": "p",
-     "text": "Read-only (`400`) is a guard against accidental overwrite; remove it with `chmod u+w` when you want to delete old backups.",
-     "line": 1393
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 4: Verify and restore",
-     "id": "step-4-verify-and-restore",
-     "line": 1395
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "shasum -c lab-$stamp.tgz.sha256\nrm -rf /tmp/lab-restore && mkdir -p /tmp/lab-restore\ntar -xzf lab-$stamp.tgz -C /tmp/lab-restore\ndiff -r --exclude backups ~/lab /tmp/lab-restore && echo \"restore matches\"",
-     "line": 1397
-    },
-    {
-     "t": "callout",
-     "kind": "tip",
-     "title": "Stretch goals",
-     "blocks": [
-      {
-       "t": "p",
-       "text": "Put the four steps into a `backup.zsh` script with `setopt pipefail`, take the source folder as an argument, and keep only the newest five archives with `ls -t lab-*.tgz | tail -n +6 | xargs rm -f`. You will do this properly in [Scripting](#scripting).",
-       "line": 1
-      }
-     ],
-     "line": 1404
-    }
-   ],
-   "line": 1357
-  },
-  {
-   "t": "p",
-   "text": "Next: [Streams, redirection and pipes](#pipes) shows how commands read and write text and how to chain them, and the [Text-processing toolkit](#text) (grep, sed, awk and friends) builds on that to reshape the text all these commands produce.",
-   "line": 1425
+   "line": 1431
   },
   {
    "t": "h",
@@ -4122,7 +4282,7 @@
   },
   {
    "t": "p",
-   "text": "Look at a real file the way the chapter describes it, then verify a real download.",
+   "text": "Now switch to Terminal on your Mac. Find a PDF and a disk image in Downloads. If either pattern matches several files, use the path to one file in its place. If it matches none, skip that command.",
    "line": 1425
   },
   {
@@ -4148,7 +4308,7 @@
   },
   {
    "t": "p",
-   "text": "The first characters are the type and permission bits, then owner and group. `xattr -l` lists extended attributes; `com.apple.quarantine` is what makes macOS ask \"are you sure you want to open it?\" for a download.",
+   "text": "Read the file type and permissions first, then the owner and group. The command `xattr -l` lists extended attributes. Look for `com.apple.quarantine`, the attribute behind the warning macOS can show when you open a download.",
    "line": 1425
   },
   {
@@ -4156,6 +4316,11 @@
    "level": 3,
    "text": "Check a download",
    "id": "check-a-download",
+   "line": 1425
+  },
+  {
+   "t": "p",
+   "text": "Replace `some-file.dmg` with the name of your download. A checksum covers the file contents, so a change to the name alone will leave the result unchanged.",
    "line": 1425
   },
   {
@@ -4167,29 +4332,20 @@
   },
   {
    "t": "p",
-   "text": "Compare the result, character for character, with the checksum on the publisher's page, which must be a different channel from the download itself. One changed byte gives a completely different hash.",
+   "text": "Compare the result, character for character, with the publisher’s SHA-256 checksum. Obtain that value through a separate trusted channel. If you see a difference, stop and check that you have the right file and version.",
    "line": 1425
   },
   {
    "t": "h",
    "level": 2,
-   "text": "Try it in the practice terminal",
-   "id": "sim",
-   "line": 1427
+   "text": "Key terms and what comes next",
+   "id": "next",
+   "line": 1425
   },
   {
    "t": "p",
-   "text": "The simulated terminal below has the lab files and supports the commands used in the `term sim` examples: `ls`, `find`, `cp`, `mv`, `rm`, `mkdir`, `touch`, `chmod`, `du` and the pipeline tools. Try the missions, and feel free to break things; reloading the page resets the lab. Next: [Streams, Redirection & Pipes](#pipes), where the output of one command becomes the input of another.",
-   "line": 1429
-  },
-  {
-   "t": "widget",
-   "name": "sim",
-   "args": {
-    "cwd": "~/lab",
-    "chapter": "files"
-   },
-   "line": 1431
+   "text": "You have already used a pipe to count files. Next, [Streams, Redirection & Pipes](#pipes) shows how the output of one command becomes the input of another and where error messages go. The [Text-Processing Toolkit](#text) then uses `grep`, `sed` and `awk` to reshape that text.",
+   "line": 1425
   }
  ],
  "terms": [
@@ -4273,5 +4429,15 @@
    "def": "A short fingerprint of data computed with a hash function; it changes if the data changes",
    "line": 1423
   }
+ ],
+ "needs": [
+  "setup",
+  "zsh-basics"
+ ],
+ "summary": [
+  "An absolute path starts at the root, while a relative path starts in the current directory.",
+  "Use `find` to check which files you have selected before acting on them.",
+  "An archive keeps files together, and a checksum helps you verify a copy.",
+  "Access depends on the permissions of the file and the directories leading to it, along with the additional checks macOS makes."
  ]
 }
