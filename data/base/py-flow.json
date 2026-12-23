@@ -2,7 +2,7 @@
  "id": "py-flow",
  "title": "Python Control Flow",
  "sub": "Make programs choose, repeat and reuse code, and package it as a command-line script",
- "part": "py",
+ "part": "code",
  "num": "",
  "time": 70,
  "level": "core",

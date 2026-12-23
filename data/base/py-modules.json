@@ -2,7 +2,7 @@
  "id": "py-modules",
  "title": "Modules and Packages",
  "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
- "part": "py",
+ "part": "code",
  "num": "",
  "time": 65,
  "level": "core",

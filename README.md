@@ -2,7 +2,7 @@
 
 CODEX_LMS is an offline, hands-on course in computing, from the shell and your first program to networking, security, data, and AI engineering. Read it in a browser, work through it in a terminal, or use the native Apple app.
 
-**15 parts** · **187 chapters** · **916 command cards**
+**18 parts** · **188 chapters** · **916 command cards**
 
 [Download the latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest) · [Newest builds](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
@@ -31,20 +31,23 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Part | Chapters | Count | Focus |
 | --- | --- | ---: | --- |
 | Start here | 000–001 | 2 | Course orientation and lab setup |
-| Foundations | 002–009 | 8 | A computer from the first switch up, files, codes, networks, addresses, problem-solving, and GitHub |
-| The shell (zsh) | 010–015 | 6 | Navigation, permissions, pipes, scripts, and macOS tools |
-| Learn to Code | 016–025 | 10 | Program Bit the robot in Python and JavaScript |
-| Networking | 026–044 | 19 | DNS, HTTP, TCP, QUIC, routing, packet capture, Wireshark, Nmap, SSH, VPNs, and wireless |
-| Python | 045–055 | 11 | Python basics, files, testing, data structures, algorithms, and networking |
-| Data, SQL & Machine Learning | 056–070 | 15 | CSV, SQL on a real engine in the page, the inside of a database, statistics, data mining, streams, models from scratch, and OpenCV |
-| Web development | 071–084 | 14 | HTML, CSS, JavaScript, browser tools, cookies, Node.js, Web Studio, TypeScript, and React |
-| Servers & Cloud | 085–091 | 7 | Servers, the inside of an operating system, cloud, containers and Kubernetes, Terraform, distributed systems, and reliability |
-| AI Engineering & Agents | 092–104 | 13 | Transformers, inference, APIs, context, retrieval, agents, MCP, evaluation, attack and defence, training, and images |
-| Security | 105–127 | 23 | Cryptography up to post-quantum, network protection, threat modelling, identity, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
-| RF & Wireless Instruments | 128–137 | 10 | Radio physics, Wi-Fi adapters, firmware and drivers, software-defined radio, BLE and 802.15.4 sniffers, protocols layer by layer, and evidence-based reports |
+| Computers and the Command Line | 002–008 | 7 | How a computer works, then navigation, permissions, pipes, text tools, scripts, and macOS tools |
+| Programming | 009–028 | 20 | Program Bit the robot in Python and JavaScript, solve problems, use Git and GitHub, then Python from the basics to classes |
+| Data Representation and Algorithms | 029–032 | 4 | Data structures, algorithms, file formats, and codes that shorten or repair data |
+| Hardware and Operating Systems | 033–035 | 3 | From one switch to a processor, and the operating system on top of it |
+| Networking | 036–052 | 17 | Addresses, ports, TCP, DNS, HTTP, QUIC, packet capture, Wireshark, Nmap, SSH, VPNs, routing, troubleshooting, and Python for networking |
+| Databases and Data Analysis | 053–061 | 9 | CSV, SQL on a real engine in the page, the inside of a database, statistics, data mining, and streams |
+| Web Development | 062–074 | 13 | HTML, CSS, JavaScript, browser tools, cookies, XML, Node.js, web APIs, TypeScript, and React |
+| Servers and Cloud | 075–080 | 6 | Servers, containers and Kubernetes, cloud, Terraform, distributed systems, and reliability |
+| Machine Learning | 081–086 | 6 | Models from scratch: linear models, trees, clusters, OpenCV, and neural networks |
+| AI Engineering | 087–099 | 13 | Transformers, training, inference, images, APIs, context, retrieval, agents, MCP, evaluation, attack and defence |
+| Cryptography | 100–112 | 13 | Ciphers, hashes, signatures, certificates, TLS, IPsec, private messages, post-quantum cryptography, and blockchain |
+| Defensive Security | 113–122 | 10 | Threat modelling, network protection, identity, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
+| Wireless and Radio | 123–137 | 15 | Radio physics, software-defined radio, Wi-Fi and its adapters, Bluetooth, Zigbee, Thread, LoRa, testing, and evidence-based reports |
 | Ethical Hacking | 138–149 | 12 | Authorized lab work, detection, mitigation, and reporting |
-| Projects | 150–181 | 32 | Fourteen build projects with tested code, thirteen Field Projects, and two capstones |
-| Reference | 182–186 | 5 | Cheat sheets from the shell to SQL, servers, certificates, and AI; references for Cisco IOS and Wireshark; a gallery of file-format posters; and troubleshooting |
+| Field Projects (iTERMiNAL) | 150–164 | 15 | Web Studio and thirteen projects for the terminal, with practice files |
+| Build Projects and Capstones | 165–182 | 18 | Fourteen build projects with tested code, and two capstones |
+| Reference | 183–187 | 5 | Cheat sheets from the shell to SQL, servers, certificates, and AI; references for Cisco IOS and Wireshark; a gallery of file-format posters; and troubleshooting |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 

@@ -50,7 +50,7 @@ body{background:var(--bg);color:var(--fg);margin:0;-webkit-text-size-adjust:100%
 a{color:var(--accent)}
 code,kbd,pre,.mono{font-family:var(--font-mono)}
 button{font:inherit;color:inherit}
-.card,.dom-start,.dom-found,.dom-zsh,.dom-code,.dom-net,.dom-py,.dom-data,.dom-web,.dom-srv,.dom-ai,.dom-sec,.dom-hack,.dom-proj,.dom-ref,.dom-rf{--dom:var(--mute)}
+.card,.dom-start,.dom-found,.dom-zsh,.dom-code,.dom-net,.dom-py,.dom-data,.dom-web,.dom-srv,.dom-ai,.dom-sec,.dom-hack,.dom-proj,.dom-ref,.dom-rf,.dom-algo,.dom-field,.dom-mlearn,.dom-cry{--dom:var(--mute)}
 
 /* shell */
 #app{display:grid;min-height:100vh}

@@ -2,7 +2,7 @@
  "id": "py-errors",
  "title": "Errors, Debugging & Testing",
  "sub": "Handle failures on purpose, read any traceback, step through code with pdb and PyCharm, and prove your functions work with tests",
- "part": "py",
+ "part": "code",
  "num": "",
  "time": 55,
  "level": "core",

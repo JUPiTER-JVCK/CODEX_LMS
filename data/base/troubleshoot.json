@@ -503,7 +503,7 @@
   },
   {
    "t": "p",
-   "text": "`ipconfig getifaddr en0` prints `169.254.87.201`. DHCP got no reply: the router's DHCP server is off, its lease pool is full, or the link drops frames. Fix: renew the lease (see [Fixes](#fixes)), then look at the router. `ipconfig getpacket en0` shows the last DHCP reply when there was one.",
+   "text": "`ipconfig getifaddr en0` prints `169.254.87.201`. DHCP got no reply: the router's DHCP server is off, its lease pool is full, or the link drops frames. Fix: renew the lease (see [Common Mac Errors and Fixes](#fixes)), then look at the router. `ipconfig getpacket en0` shows the last DHCP reply when there was one.",
    "line": 224
   },
   {

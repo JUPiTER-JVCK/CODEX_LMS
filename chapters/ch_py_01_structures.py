@@ -207,4 +207,4 @@ CHAPTER = chapter('structures', 'Data Structures: Shape Decides Speed',
                            ('union-find', 'a structure that joins groups and answers whether two elements belong together'),
                            ('stable sort', 'sorting that keeps the order of equal elements'),
                            ('amortised cost', 'the average cost per operation when a few expensive ones are spread over many cheap ones')],
-                  part='py', file='27a-structures.gm')
+                  part='code', file='27a-structures.gm')

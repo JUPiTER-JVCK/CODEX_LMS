@@ -276,7 +276,7 @@
   },
   {
    "t": "p",
-   "text": "Quote a glob when you want the literal characters (`find . -name '*.log'`). An unquoted glob that matches nothing is an error in zsh: `zsh: no matches found`. See [Fixes](#fixes).",
+   "text": "Quote a glob when you want the literal characters (`find . -name '*.log'`). An unquoted glob that matches nothing is an error in zsh: `zsh: no matches found`. See [Common Mac Errors and Fixes](#fixes).",
    "line": 73
   },
   {
@@ -2874,7 +2874,7 @@
   },
   {
    "t": "p",
-   "text": "Taught in [Python: modules and packages](#py-modules). Homebrew Python refuses global installs (PEP 668), so work inside a virtual environment. See [Fixes](#fixes).",
+   "text": "Taught in [Python: modules and packages](#py-modules). Homebrew Python refuses global installs (PEP 668), so work inside a virtual environment. See [Common Mac Errors and Fixes](#fixes).",
    "line": 777
   },
   {
@@ -4839,7 +4839,7 @@
   },
   {
    "t": "p",
-   "text": "Next: if a command misbehaves, go to [Fixes](#fixes).",
+   "text": "Next: if a command misbehaves, go to [Common Mac Errors and Fixes](#fixes).",
    "line": 1077
   }
  ],

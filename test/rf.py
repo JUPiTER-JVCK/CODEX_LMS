@@ -1,4 +1,4 @@
-"""RF & Wireless Instruments: placement, cards and lab files. Needs a built dist/, but no browser and no radio.
+"""Wireless and Radio: placement, cards and lab files. Needs a built dist/, but no browser and no radio.
 
 usage: python3 test/rf.py
 """
@@ -20,7 +20,7 @@ def read(*path):
 
 
 # Placement. The 119 chapters that existed before the part was added: none may disappear, because readers have bookmarks and
-# saved progress under these ids. (Four of them stand in another part since the book was reordered in December 2026.)
+# saved progress under these ids. (Many of them stand in another part since the book was reordered in December 2026.)
 EXISTING = """
 welcome setup computers formats networks addressing thinking github zsh-basics files pipes text scripting system
 code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone
@@ -33,19 +33,22 @@ hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern h
 defend itp-intro itp-magic itp-cert itp-pcap itp-binary itp-decode itp-inventory itp-tunnels itp-api itp-extract
 itp-triage capstone web-capstone next cheats cisco wireshark-ref fixes
 """.split()
+# the ten chapters that came with the instruments
 NEW = ['rf-physics', 'rfdev-alfa', 'rfdev-stack', 'rfdev-wifimon', 'sdr-basics', 'sdr-signals', 'sdr-decode', 'rfdev-nrf', 'rfdev-layers', 'rf-capstone']
+# the part Wireless and Radio, in the order of docs/restructure/BLUEPRINT.md
+PART = ['rf-physics', 'sdr-basics', 'sdr-signals', 'sdr-decode', 'wifi', 'rfdev-alfa', 'rfdev-stack', 'rfdev-wifimon', 'ble', 'lowpower', 'rfdev-layers', 'lora',
+        'rfdev-nrf', 'wltest', 'rf-capstone']
 toc = json.loads(read('dist', 'toc.json'))
 chapters = toc['chapters']
-old = [c['id'] for c in chapters if c['part'] != 'rf']
-check(len(EXISTING) == 119 and not set(EXISTING) - set(old), 'the 119 older chapters keep their ids')
+check(len(EXISTING) == 119 and not set(EXISTING) - {c['id'] for c in chapters}, 'the 119 older chapters keep their ids')
 first = next(c['num'] for c in chapters if c['part'] == 'rf')
-check([(c['num'], c['id']) for c in chapters if c['part'] == 'rf'] == list(enumerate(NEW, first)), 'the RF part is %03d to %03d, in order' % (first, first + 9))
+check([(c['num'], c['id']) for c in chapters if c['part'] == 'rf'] == list(enumerate(PART, first)), 'the part is %03d to %03d, in order' % (first, first + len(PART) - 1))
 parts = [p['id'] for p in toc['parts']]
-check(parts[parts.index('rf') - 1:parts.index('rf') + 2] == ['sec', 'rf', 'hack'], 'the RF part sits between Security and Ethical Hacking')
+check(parts[parts.index('rf') - 1:parts.index('rf') + 2] == ['sec', 'rf', 'hack'], 'the part sits between Defensive Security and Ethical Hacking')
 check(len({c['id'] for c in chapters}) == len(chapters), 'chapter ids are unique')
 ids = [card['id'] for c in chapters for card in c['cards']]
-new = [card['id'] for c in chapters if c['part'] == 'rf' for card in c['cards']]
-check(len(new) == 25 and all(ids.count(i) == 1 for i in new), 'the 25 command cards of the RF part have ids of their own')
+new = [card['id'] for c in chapters if c['id'] in NEW for card in c['cards']]
+check(len(new) == 25 and all(ids.count(i) == 1 for i in new), 'the 25 command cards of the ten instrument chapters have ids of their own')
 
 # The book itself.
 book = json.loads(re.search(r'<script id="book-data"[^>]*>(.*?)</script>', read('dist', 'index.html'), re.S)[1])

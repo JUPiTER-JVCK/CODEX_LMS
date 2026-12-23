@@ -36,7 +36,7 @@
     let shown = 12;
     function filtered() {
       const q = text.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      return list.filter(p => (!part.value || p.part === part.value) && (!level.value || p.level === level.value) && p.time <= time.value && (!big.checked || p.part === 'proj') &&
+      return list.filter(p => (!part.value || p.part === part.value) && (!level.value || p.level === level.value) && p.time <= time.value && (!big.checked || p.part === 'field' || p.part === 'proj') &&
         (!fresh.checked || !p.steps || progress(p) < p.steps) && q.every(w => (p.title + ' ' + p.from + ' ' + p.skills.join(' ')).toLowerCase().includes(w)));
     }
     function card(p) {

@@ -11,7 +11,7 @@ from served import BASE
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAPS = json.load(open(os.path.join(ROOT, 'data/placements.json'), encoding='utf-8'))['art']
 PARTS = {c['id']: c['part'] for c in json.load(open(os.path.join(ROOT, 'dist/toc.json'), encoding='utf-8'))['chapters']}
-COLOUR = {'start': 'found', 'proj': 'found', 'rf': 'net'}  # parts that share the colour of another one, as in src/engine.js
+COLOUR = {'start': 'found', 'proj': 'found', 'algo': 'found', 'field': 'found', 'rf': 'net', 'mlearn': 'ai', 'cry': 'sec'}  # parts that share the colour of another one, as in src/engine.js
 SHOTS = sys.argv[sys.argv.index('--shots') + 1] if '--shots' in sys.argv else ''
 bad = 0
 

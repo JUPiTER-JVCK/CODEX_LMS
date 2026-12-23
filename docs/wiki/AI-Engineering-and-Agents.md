@@ -6,7 +6,9 @@ Follow the thirteen AI chapters in the [curriculum map](Curriculum-and-Book-Map.
 | --- | --- |
 | AI Foundations | Tokens, context window, weights, inference, open weights, GGUF, quantisation, prompt templates, embedding, attention, softmax, temperature, retrieval-augmented generation |
 | Inside a Transformer | Query, key, value, heads, position, residual, logits, perplexity |
+| Training and Fine-Tuning | Pretraining, LoRA, preference, distillation, overfitting |
 | Running Models | Prefill, decode, KV cache, quantisation, speculative decoding, batching |
+| Images from Noise | Diffusion, noise, guidance, latent |
 | AI APIs | Requests, responses, streaming, event stream, gateways, router, rate limit, Retry-After |
 | Prompts, Structured Output and Context | Examples, schema, context budget, compaction, regression |
 | Retrieval | Chunks, embeddings, BM25, hybrid search, reranker, recall, citation |
@@ -15,8 +17,6 @@ Follow the thirteen AI chapters in the [curriculum map](Curriculum-and-Book-Map.
 | AI Systems | SDK, agent harness, orchestration, workers, A2A, observability, telemetry, evaluation |
 | Evaluating AI | Held-out set, interval, paired comparison, judge, contamination, cost |
 | Attacking and Defending AI Systems | Prompt injection, lethal trifecta, exfiltration, least privilege, red team |
-| Training and Fine-Tuning | Pretraining, LoRA, preference, distillation, overfitting |
-| Images from Noise | Diffusion, noise, guidance, latent |
 
 ## Experiments to try offline
 

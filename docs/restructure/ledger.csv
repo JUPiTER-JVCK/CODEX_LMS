@@ -1,1 +1,6 @@
 item,kind,from,to,action,reason
+a3b342033139,table,welcome/needs,welcome/needs,merged,"Same table, only the hours in the row Time are new: Field Projects count as projects since they are a part of their own"
+6e2b3f5483f1,paragraph,welcome/map,welcome/map,merged,"Same paragraph, with eighteen parts instead of fifteen"
+05847b37e21f,code,welcome/map,welcome/map,merged,"The map, written again by tools/add_v3_updates.py for the 18 parts"
+4ac16fa172ad,table,welcome/map,welcome/map,merged,"The table of the parts, written again by tools/add_v3_updates.py for the 18 parts"
+f22da2366774,paragraph,welcome/map,welcome/map,merged,"Same paragraph, with the new names of two parts: shell and networking, and the Python chapters"

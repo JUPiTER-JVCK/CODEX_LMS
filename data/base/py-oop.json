@@ -2,7 +2,7 @@
  "id": "py-oop",
  "title": "Classes and Idiomatic Python",
  "sub": "Model hosts, ports and networks as types, then use dunder methods, dataclasses, generators, decorators and context managers",
- "part": "py",
+ "part": "code",
  "num": "",
  "time": 70,
  "level": "intermediate",

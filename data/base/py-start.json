@@ -2,7 +2,7 @@
  "id": "py-start",
  "title": "Getting Started with Python",
  "sub": "Install, run, isolate and debug your first Python programs in Terminal and PyCharm",
- "part": "py",
+ "part": "code",
  "num": "",
  "time": 50,
  "level": "basics",

@@ -62,12 +62,13 @@ test("search finds chapters, sections, commands and glossary terms", () => {
   assert.equal(search(idx, "how computers work")[0].kind, "chapter");
 });
 
-test("the RF part sits between Security and Ethical Hacking, and search finds its cards", () => {
+test("Wireless and Radio sits between Defensive Security and Ethical Hacking, and search finds its cards", () => {
   const rf = book.chapters.filter((c) => c.part === "rf");
-  assert.equal(rf.length, 10);
-  assert.deepEqual(rf.map((c) => c.num - rf[0].num), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  assert.deepEqual(rf.map((c) => c.id), ["rf-physics", "sdr-basics", "sdr-signals", "sdr-decode", "wifi", "rfdev-alfa", "rfdev-stack", "rfdev-wifimon", "ble", "lowpower",
+    "rfdev-layers", "lora", "rfdev-nrf", "wltest", "rf-capstone"]);
+  assert.deepEqual(rf.map((c) => c.num - rf[0].num), rf.map((_, i) => i));
   assert.equal(book.chapters.find((c) => c.id === "defend")!.num, rf[0].num - 1);
-  assert.equal(book.chapters.find((c) => c.id === "hack-rules")!.num, rf[9].num + 1);
+  assert.equal(book.chapters.find((c) => c.id === "hack-rules")!.num, rf[rf.length - 1].num + 1);
   const hit = search(buildIndex(book), "rtl_433")[0];
   assert.equal(hit.kind, "cmd");
   assert.ok(hit.route.startsWith("sdr-decode#"), hit.route);

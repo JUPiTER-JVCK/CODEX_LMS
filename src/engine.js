@@ -3,7 +3,7 @@
   'use strict';
   var B = window.__BOOK || (window.__BOOK = JSON.parse(document.getElementById('book-data').textContent));
   var VARS = B.vars.vars, GROUPS = B.vars.groups, CH = B.chapters;
-  var PARTS = window.__PARTS || [['start', 'Start here'], ['found', 'Foundations'], ['zsh', 'The shell (zsh)'], ['code', 'Learn to Code'], ['net', 'Networking'], ['py', 'Python'], ['data', 'Data, SQL & Machine Learning'], ['web', 'Web development'], ['srv', 'Servers & Cloud'], ['ai', 'AI Engineering & Agents'], ['sec', 'Security'], ['rf', 'RF & Wireless Instruments'], ['hack', 'Ethical Hacking'], ['proj', 'Projects'], ['ref', 'Reference']];
+  var PARTS = window.__PARTS || [['start', 'Start here'], ['zsh', 'Computers and the Command Line'], ['code', 'Programming'], ['algo', 'Data Representation and Algorithms'], ['found', 'Hardware and Operating Systems'], ['net', 'Networking'], ['data', 'Databases and Data Analysis'], ['web', 'Web Development'], ['srv', 'Servers and Cloud'], ['mlearn', 'Machine Learning'], ['ai', 'AI Engineering'], ['cry', 'Cryptography'], ['sec', 'Defensive Security'], ['rf', 'Wireless and Radio'], ['hack', 'Ethical Hacking'], ['field', 'Field Projects (iTERMiNAL)'], ['proj', 'Build Projects and Capstones'], ['ref', 'Reference']];
   var KEY = 'ppp-v1';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -380,7 +380,7 @@
 
   /* ---------- index + navigation ---------- */
   var BYID = {}, partIndex = new Map(PARTS.map(function (p, i) { return [p[0], i]; }));
-  var DOM = { start: 'found', found: 'found', code: 'code', zsh: 'zsh', net: 'net', py: 'py', data: 'data', web: 'web', srv: 'srv', ai: 'ai', sec: 'sec', hack: 'sec', proj: 'found', ref: 'ref', rf: 'net' };
+  var DOM = { start: 'found', found: 'found', code: 'code', zsh: 'zsh', net: 'net', py: 'py', data: 'data', web: 'web', srv: 'srv', ai: 'ai', sec: 'sec', hack: 'sec', proj: 'found', ref: 'ref', rf: 'net', algo: 'found', field: 'found', mlearn: 'ai', cry: 'sec' };
   CH.forEach(function (c) { BYID[c.id] = c; });
   CH.sort(function (a, b) {
     var ap = partIndex.get(a.part || 'found'), bp = partIndex.get(b.part || 'found');

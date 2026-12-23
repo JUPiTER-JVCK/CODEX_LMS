@@ -2,7 +2,7 @@
  "id": "py-net",
  "title": "Python for Networking",
  "sub": "Sockets, struct, threads and subprocess: write your own client, server, scanner and monitor",
- "part": "py",
+ "part": "code",
  "num": "",
  "time": 90,
  "level": "intermediate",

@@ -254,4 +254,4 @@ CHAPTER = chapter('algorithms', 'Algorithms: Eight Ideas That Keep Coming Back',
                            ('edit distance', 'the least number of changes that turn one text into another'),
                            ('minimax', 'choosing the move that is best if the opponent also plays best'),
                            ('NP-hard', 'belonging to a large family of problems for which nobody knows a fast exact method')],
-                  part='py', file='27b-algorithms.gm')
+                  part='code', file='27b-algorithms.gm')

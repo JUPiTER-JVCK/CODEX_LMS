@@ -2,7 +2,7 @@
  "id": "py-data",
  "title": "Python Data Structures",
  "sub": "Store, group, count and sort data with the right container, then summarize a web log in a few lines",
- "part": "py",
+ "part": "code",
  "num": "",
  "time": 75,
  "level": "core",

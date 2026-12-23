@@ -1,42 +1,995 @@
 {
  "move": {
+  "welcome": {
+   "part": "start",
+   "file": "0010",
+   "section": ""
+  },
+  "setup": {
+   "part": "start",
+   "file": "0020",
+   "section": ""
+  },
+  "computers": {
+   "part": "zsh",
+   "file": "0030",
+   "section": ""
+  },
+  "zsh-basics": {
+   "part": "zsh",
+   "file": "0040",
+   "section": ""
+  },
+  "files": {
+   "part": "zsh",
+   "file": "0050",
+   "section": ""
+  },
+  "pipes": {
+   "part": "zsh",
+   "file": "0060",
+   "section": ""
+  },
+  "text": {
+   "part": "zsh",
+   "file": "0070",
+   "section": ""
+  },
+  "scripting": {
+   "part": "zsh",
+   "file": "0080",
+   "section": ""
+  },
+  "system": {
+   "part": "zsh",
+   "file": "0090",
+   "section": ""
+  },
+  "code-hello": {
+   "part": "code",
+   "file": "0100",
+   "section": ""
+  },
+  "code-vars": {
+   "part": "code",
+   "file": "0110",
+   "section": ""
+  },
+  "code-decide": {
+   "part": "code",
+   "file": "0120",
+   "section": ""
+  },
+  "code-loops": {
+   "part": "code",
+   "file": "0130",
+   "section": ""
+  },
+  "code-funcs": {
+   "part": "code",
+   "file": "0140",
+   "section": ""
+  },
+  "code-lists": {
+   "part": "code",
+   "file": "0150",
+   "section": ""
+  },
+  "code-dicts": {
+   "part": "code",
+   "file": "0160",
+   "section": ""
+  },
+  "code-debug": {
+   "part": "code",
+   "file": "0170",
+   "section": ""
+  },
+  "code-objects": {
+   "part": "code",
+   "file": "0180",
+   "section": ""
+  },
+  "code-capstone": {
+   "part": "code",
+   "file": "0190",
+   "section": ""
+  },
+  "thinking": {
+   "part": "code",
+   "file": "0200",
+   "section": ""
+  },
+  "github": {
+   "part": "code",
+   "file": "0210",
+   "section": ""
+  },
+  "py-start": {
+   "part": "code",
+   "file": "0220",
+   "section": ""
+  },
+  "py-basics": {
+   "part": "code",
+   "file": "0230",
+   "section": ""
+  },
+  "py-flow": {
+   "part": "code",
+   "file": "0240",
+   "section": ""
+  },
+  "py-data": {
+   "part": "code",
+   "file": "0250",
+   "section": ""
+  },
+  "py-files": {
+   "part": "code",
+   "file": "0260",
+   "section": ""
+  },
+  "py-errors": {
+   "part": "code",
+   "file": "0270",
+   "section": ""
+  },
+  "py-modules": {
+   "part": "code",
+   "file": "0280",
+   "section": ""
+  },
+  "py-oop": {
+   "part": "code",
+   "file": "0290",
+   "section": ""
+  },
+  "structures": {
+   "part": "algo",
+   "file": "0300",
+   "section": ""
+  },
+  "algorithms": {
+   "part": "algo",
+   "file": "0310",
+   "section": ""
+  },
+  "formats": {
+   "part": "algo",
+   "file": "0320",
+   "section": ""
+  },
+  "codes": {
+   "part": "algo",
+   "file": "0330",
+   "section": ""
+  },
+  "machine": {
+   "part": "found",
+   "file": "0340",
+   "section": ""
+  },
+  "hardware": {
+   "part": "found",
+   "file": "0350",
+   "section": ""
+  },
+  "os-internals": {
+   "part": "found",
+   "file": "0360",
+   "section": ""
+  },
+  "networks": {
+   "part": "net",
+   "file": "0370",
+   "section": ""
+  },
+  "addressing": {
+   "part": "net",
+   "file": "0380",
+   "section": ""
+  },
+  "net-local": {
+   "part": "net",
+   "file": "0390",
+   "section": ""
+  },
+  "net-reach": {
+   "part": "net",
+   "file": "0400",
+   "section": ""
+  },
+  "ports": {
+   "part": "net",
+   "file": "0410",
+   "section": ""
+  },
+  "tcp": {
+   "part": "net",
+   "file": "0420",
+   "section": ""
+  },
+  "dns": {
+   "part": "net",
+   "file": "0430",
+   "section": ""
+  },
+  "http": {
+   "part": "net",
+   "file": "0440",
+   "section": ""
+  },
+  "webproto": {
+   "part": "net",
+   "file": "0450",
+   "section": ""
+  },
+  "capture": {
+   "part": "net",
+   "file": "0460",
+   "section": ""
+  },
   "wireshark": {
    "part": "net",
-   "file": "17b-wireshark.gm",
+   "file": "0470",
    "section": ""
   },
   "nmap": {
    "part": "net",
-   "file": "17c-nmap.gm",
+   "file": "0480",
    "section": ""
   },
-  "httpclient": {
+  "ssh": {
+   "part": "net",
+   "file": "0490",
+   "section": ""
+  },
+  "vpn": {
+   "part": "net",
+   "file": "0500",
+   "section": ""
+  },
+  "routing": {
+   "part": "net",
+   "file": "0510",
+   "section": ""
+  },
+  "troubleshoot": {
+   "part": "net",
+   "file": "0520",
+   "section": ""
+  },
+  "py-net": {
+   "part": "net",
+   "file": "0530",
+   "section": ""
+  },
+  "csv": {
+   "part": "data",
+   "file": "0540",
+   "section": ""
+  },
+  "sql": {
+   "part": "data",
+   "file": "0550",
+   "section": ""
+  },
+  "sql-analytics": {
+   "part": "data",
+   "file": "0560",
+   "section": ""
+  },
+  "db-engine": {
+   "part": "data",
+   "file": "0570",
+   "section": ""
+  },
+  "db-tx": {
+   "part": "data",
+   "file": "0580",
+   "section": ""
+  },
+  "datascience": {
+   "part": "data",
+   "file": "0590",
+   "section": ""
+  },
+  "stats": {
+   "part": "data",
+   "file": "0600",
+   "section": ""
+  },
+  "datamining": {
+   "part": "data",
+   "file": "0610",
+   "section": ""
+  },
+  "data-stream": {
+   "part": "data",
+   "file": "0620",
+   "section": ""
+  },
+  "web-intro": {
    "part": "web",
-   "file": "38-httpclient.gm",
+   "file": "0630",
+   "section": ""
+  },
+  "html": {
+   "part": "web",
+   "file": "0640",
+   "section": ""
+  },
+  "css": {
+   "part": "web",
+   "file": "0650",
+   "section": ""
+  },
+  "js-basics": {
+   "part": "web",
+   "file": "0660",
+   "section": ""
+  },
+  "js-deeper": {
+   "part": "web",
+   "file": "0670",
+   "section": ""
+  },
+  "devtools": {
+   "part": "web",
+   "file": "0680",
+   "section": ""
+  },
+  "dom": {
+   "part": "web",
+   "file": "0690",
+   "section": ""
+  },
+  "cookies": {
+   "part": "web",
+   "file": "0700",
+   "section": ""
+  },
+  "xml": {
+   "part": "web",
+   "file": "0710",
+   "section": ""
+  },
+  "node": {
+   "part": "web",
+   "file": "0720",
+   "section": ""
+  },
+  "apis": {
+   "part": "web",
+   "file": "0730",
+   "section": ""
+  },
+  "typescript": {
+   "part": "web",
+   "file": "0740",
+   "section": ""
+  },
+  "react": {
+   "part": "web",
+   "file": "0750",
+   "section": ""
+  },
+  "servers": {
+   "part": "srv",
+   "file": "0760",
+   "section": ""
+  },
+  "containers": {
+   "part": "srv",
+   "file": "0770",
+   "section": ""
+  },
+  "cloud": {
+   "part": "srv",
+   "file": "0780",
+   "section": ""
+  },
+  "terraform": {
+   "part": "srv",
+   "file": "0790",
+   "section": ""
+  },
+  "distributed": {
+   "part": "srv",
+   "file": "0800",
+   "section": ""
+  },
+  "reliability": {
+   "part": "srv",
+   "file": "0810",
+   "section": ""
+  },
+  "ml": {
+   "part": "mlearn",
+   "file": "0820",
+   "section": ""
+  },
+  "ml-linear": {
+   "part": "mlearn",
+   "file": "0830",
+   "section": ""
+  },
+  "ml-trees": {
+   "part": "mlearn",
+   "file": "0840",
+   "section": ""
+  },
+  "ml-unsup": {
+   "part": "mlearn",
+   "file": "0850",
+   "section": ""
+  },
+  "opencv": {
+   "part": "mlearn",
+   "file": "0860",
+   "section": ""
+  },
+  "ml-neural": {
+   "part": "mlearn",
+   "file": "0870",
+   "section": ""
+  },
+  "ai-foundations": {
+   "part": "ai",
+   "file": "0880",
+   "section": ""
+  },
+  "ai-transformer": {
+   "part": "ai",
+   "file": "0890",
+   "section": ""
+  },
+  "ai-train": {
+   "part": "ai",
+   "file": "0900",
+   "section": ""
+  },
+  "ai-inference": {
+   "part": "ai",
+   "file": "0910",
+   "section": ""
+  },
+  "ai-images": {
+   "part": "ai",
+   "file": "0920",
+   "section": ""
+  },
+  "ai-apis": {
+   "part": "ai",
+   "file": "0930",
+   "section": ""
+  },
+  "ai-context": {
+   "part": "ai",
+   "file": "0940",
+   "section": ""
+  },
+  "ai-rag": {
+   "part": "ai",
+   "file": "0950",
+   "section": ""
+  },
+  "ai-agents": {
+   "part": "ai",
+   "file": "0960",
+   "section": ""
+  },
+  "ai-mcp": {
+   "part": "ai",
+   "file": "0970",
+   "section": ""
+  },
+  "ai-systems": {
+   "part": "ai",
+   "file": "0980",
+   "section": ""
+  },
+  "ai-evals": {
+   "part": "ai",
+   "file": "0990",
+   "section": ""
+  },
+  "ai-security": {
+   "part": "ai",
+   "file": "1000",
+   "section": ""
+  },
+  "crypto": {
+   "part": "cry",
+   "file": "1010",
+   "section": ""
+  },
+  "crypto-classical": {
+   "part": "cry",
+   "file": "1020",
+   "section": ""
+  },
+  "crypto-hashing": {
+   "part": "cry",
+   "file": "1030",
+   "section": ""
+  },
+  "crypto-collisions": {
+   "part": "cry",
+   "file": "1040",
+   "section": ""
+  },
+  "crypto-symmetric": {
+   "part": "cry",
+   "file": "1050",
+   "section": ""
+  },
+  "crypto-asymmetric": {
+   "part": "cry",
+   "file": "1060",
+   "section": ""
+  },
+  "crypto-signatures": {
+   "part": "cry",
+   "file": "1070",
+   "section": ""
+  },
+  "crypto-pki": {
+   "part": "cry",
+   "file": "1080",
+   "section": ""
+  },
+  "tls": {
+   "part": "cry",
+   "file": "1090",
+   "section": ""
+  },
+  "ipsec": {
+   "part": "cry",
+   "file": "1100",
+   "section": ""
+  },
+  "sec-privacy": {
+   "part": "cry",
+   "file": "1110",
+   "section": ""
+  },
+  "crypto-modern": {
+   "part": "cry",
+   "file": "1120",
+   "section": ""
+  },
+  "blockchain": {
+   "part": "cry",
+   "file": "1130",
+   "section": ""
+  },
+  "sec-threat": {
+   "part": "sec",
+   "file": "1140",
+   "section": ""
+  },
+  "netsec": {
+   "part": "sec",
+   "file": "1150",
+   "section": ""
+  },
+  "sec-identity": {
+   "part": "sec",
+   "file": "1160",
+   "section": ""
+  },
+  "sec-web": {
+   "part": "sec",
+   "file": "1170",
+   "section": ""
+  },
+  "sec-memory": {
+   "part": "sec",
+   "file": "1180",
+   "section": ""
+  },
+  "sec-sandbox": {
+   "part": "sec",
+   "file": "1190",
+   "section": ""
+  },
+  "sec-supply": {
+   "part": "sec",
+   "file": "1200",
+   "section": ""
+  },
+  "sec-files": {
+   "part": "sec",
+   "file": "1210",
+   "section": ""
+  },
+  "sec-detect": {
+   "part": "sec",
+   "file": "1220",
    "section": ""
   },
   "defend": {
    "part": "sec",
-   "file": "42.90-defend.gm",
+   "file": "1230",
    "section": ""
   },
-  "opencv": {
-   "part": "data",
-   "file": "28.90-opencv.gm",
+  "rf-physics": {
+   "part": "rf",
+   "file": "1240",
+   "section": ""
+  },
+  "sdr-basics": {
+   "part": "rf",
+   "file": "1250",
+   "section": ""
+  },
+  "sdr-signals": {
+   "part": "rf",
+   "file": "1260",
+   "section": ""
+  },
+  "sdr-decode": {
+   "part": "rf",
+   "file": "1270",
+   "section": ""
+  },
+  "wifi": {
+   "part": "rf",
+   "file": "1280",
+   "section": ""
+  },
+  "rfdev-alfa": {
+   "part": "rf",
+   "file": "1290",
+   "section": ""
+  },
+  "rfdev-stack": {
+   "part": "rf",
+   "file": "1300",
+   "section": ""
+  },
+  "rfdev-wifimon": {
+   "part": "rf",
+   "file": "1310",
+   "section": ""
+  },
+  "ble": {
+   "part": "rf",
+   "file": "1320",
+   "section": ""
+  },
+  "lowpower": {
+   "part": "rf",
+   "file": "1330",
+   "section": ""
+  },
+  "rfdev-layers": {
+   "part": "rf",
+   "file": "1340",
+   "section": ""
+  },
+  "lora": {
+   "part": "rf",
+   "file": "1350",
+   "section": ""
+  },
+  "rfdev-nrf": {
+   "part": "rf",
+   "file": "1360",
+   "section": ""
+  },
+  "wltest": {
+   "part": "rf",
+   "file": "1370",
+   "section": ""
+  },
+  "rf-capstone": {
+   "part": "rf",
+   "file": "1380",
+   "section": ""
+  },
+  "hack-rules": {
+   "part": "hack",
+   "file": "1390",
+   "section": ""
+  },
+  "hack-osint": {
+   "part": "hack",
+   "file": "1400",
+   "section": ""
+  },
+  "hack-dns": {
+   "part": "hack",
+   "file": "1410",
+   "section": ""
+  },
+  "hack-enum": {
+   "part": "hack",
+   "file": "1420",
+   "section": ""
+  },
+  "hack-physical": {
+   "part": "hack",
+   "file": "1430",
+   "section": ""
+  },
+  "hack-identity": {
+   "part": "hack",
+   "file": "1440",
+   "section": ""
+  },
+  "hack-ssh": {
+   "part": "hack",
+   "file": "1450",
+   "section": ""
+  },
+  "hack-spoof": {
+   "part": "hack",
+   "file": "1460",
+   "section": ""
+  },
+  "hack-web": {
+   "part": "hack",
+   "file": "1470",
+   "section": ""
+  },
+  "hack-priv": {
+   "part": "hack",
+   "file": "1480",
+   "section": ""
+  },
+  "hack-modern": {
+   "part": "hack",
+   "file": "1490",
+   "section": ""
+  },
+  "hack-blue": {
+   "part": "hack",
+   "file": "1500",
+   "section": ""
+  },
+  "itp-intro": {
+   "part": "field",
+   "file": "1510",
+   "section": ""
+  },
+  "httpclient": {
+   "part": "field",
+   "file": "1520",
+   "section": ""
+  },
+  "itp-magic": {
+   "part": "field",
+   "file": "1530",
+   "section": ""
+  },
+  "itp-cert": {
+   "part": "field",
+   "file": "1540",
+   "section": ""
+  },
+  "itp-pcap": {
+   "part": "field",
+   "file": "1550",
+   "section": ""
+  },
+  "itp-binary": {
+   "part": "field",
+   "file": "1560",
+   "section": ""
+  },
+  "itp-decode": {
+   "part": "field",
+   "file": "1570",
+   "section": ""
+  },
+  "itp-inventory": {
+   "part": "field",
+   "file": "1580",
+   "section": ""
+  },
+  "itp-tunnels": {
+   "part": "field",
+   "file": "1590",
+   "section": ""
+  },
+  "itp-api": {
+   "part": "field",
+   "file": "1600",
+   "section": ""
+  },
+  "itp-extract": {
+   "part": "field",
+   "file": "1610",
+   "section": ""
+  },
+  "itp-triage": {
+   "part": "field",
+   "file": "1620",
+   "section": ""
+  },
+  "itp-site": {
+   "part": "field",
+   "file": "1630",
+   "section": ""
+  },
+  "itp-phone": {
+   "part": "field",
+   "file": "1640",
+   "section": ""
+  },
+  "itp-slow": {
+   "part": "field",
+   "file": "1650",
+   "section": ""
+  },
+  "pr-map": {
+   "part": "proj",
+   "file": "1660",
+   "section": ""
+  },
+  "pr-backup": {
+   "part": "proj",
+   "file": "1670",
+   "section": ""
+  },
+  "pr-game": {
+   "part": "proj",
+   "file": "1680",
+   "section": ""
+  },
+  "pr-dns": {
+   "part": "proj",
+   "file": "1690",
+   "section": ""
+  },
+  "pr-search": {
+   "part": "proj",
+   "file": "1700",
+   "section": ""
+  },
+  "pr-climate": {
+   "part": "proj",
+   "file": "1710",
+   "section": ""
+  },
+  "pr-kv": {
+   "part": "proj",
+   "file": "1720",
+   "section": ""
+  },
+  "pr-digits": {
+   "part": "proj",
+   "file": "1730",
+   "section": ""
+  },
+  "pr-agent": {
+   "part": "proj",
+   "file": "1740",
+   "section": ""
+  },
+  "pr-watch": {
+   "part": "proj",
+   "file": "1750",
+   "section": ""
+  },
+  "pr-ca": {
+   "part": "proj",
+   "file": "1760",
+   "section": ""
+  },
+  "pr-siem": {
+   "part": "proj",
+   "file": "1770",
+   "section": ""
+  },
+  "pr-poster": {
+   "part": "proj",
+   "file": "1780",
+   "section": ""
+  },
+  "pr-chat": {
+   "part": "proj",
+   "file": "1790",
+   "section": ""
+  },
+  "pr-ship": {
+   "part": "proj",
+   "file": "1800",
+   "section": ""
+  },
+  "capstone": {
+   "part": "proj",
+   "file": "1810",
+   "section": ""
+  },
+  "web-capstone": {
+   "part": "proj",
+   "file": "1820",
+   "section": ""
+  },
+  "next": {
+   "part": "proj",
+   "file": "1830",
+   "section": ""
+  },
+  "cheats": {
+   "part": "ref",
+   "file": "1840",
+   "section": ""
+  },
+  "cisco": {
+   "part": "ref",
+   "file": "1850",
+   "section": ""
+  },
+  "wireshark-ref": {
+   "part": "ref",
+   "file": "1860",
+   "section": ""
+  },
+  "posters": {
+   "part": "ref",
+   "file": "1870",
+   "section": ""
+  },
+  "fixes": {
+   "part": "ref",
+   "file": "1880",
    "section": ""
   }
  },
  "sections": {
-  "Everyday networking": [
+  "First programs": [
+   "code-hello",
+   "code-vars",
+   "code-decide",
+   "code-loops",
+   "code-funcs",
+   "code-lists",
+   "code-dicts",
+   "code-debug",
+   "code-objects",
+   "code-capstone"
+  ],
+  "Working like a programmer": [
+   "thinking",
+   "github"
+  ],
+  "Python": [
+   "py-start",
+   "py-basics",
+   "py-flow",
+   "py-data",
+   "py-files",
+   "py-errors",
+   "py-modules",
+   "py-oop"
+  ],
+  "Data structures and algorithms": [
+   "structures",
+   "algorithms"
+  ],
+  "Representing data": [
+   "formats",
+   "codes"
+  ],
+  "How networks work": [
+   "networks",
+   "addressing",
    "net-local",
-   "net-reach",
+   "net-reach"
+  ],
+  "Transport, names and the web": [
+   "ports",
+   "tcp",
    "dns",
    "http",
-   "ports"
+   "webproto"
   ],
-  "Protocols and packets": [
-   "tcp",
-   "webproto",
+  "Seeing traffic": [
    "capture",
    "wireshark",
    "nmap"
@@ -44,8 +997,11 @@
   "Connecting networks": [
    "ssh",
    "vpn",
-   "routing",
-   "troubleshoot"
+   "routing"
+  ],
+  "Putting it to work": [
+   "troubleshoot",
+   "py-net"
   ],
   "Tables and databases": [
    "csv",
@@ -59,14 +1015,6 @@
    "stats",
    "datamining",
    "data-stream"
-  ],
-  "Machine learning": [
-   "ml",
-   "ml-linear",
-   "ml-trees",
-   "ml-unsup",
-   "ml-neural",
-   "opencv"
   ],
   "The page": [
    "web-intro",
@@ -83,17 +1031,28 @@
   "Data and services": [
    "xml",
    "node",
-   "apis",
-   "httpclient"
+   "apis"
   ],
   "Larger front ends": [
    "typescript",
    "react"
   ],
-  "Models": [
+  "Running services": [
+   "servers",
+   "containers",
+   "cloud",
+   "terraform"
+  ],
+  "Systems at scale": [
+   "distributed",
+   "reliability"
+  ],
+  "Large models": [
    "ai-foundations",
    "ai-transformer",
-   "ai-inference"
+   "ai-train",
+   "ai-inference",
+   "ai-images"
   ],
   "Building with models": [
    "ai-apis",
@@ -107,40 +1066,87 @@
    "ai-evals",
    "ai-security"
   ],
-  "Training": [
-   "ai-train",
-   "ai-images"
-  ],
-  "Cryptography": [
+  "Foundations": [
    "crypto",
-   "crypto-classical",
+   "crypto-classical"
+  ],
+  "Algorithms": [
    "crypto-hashing",
    "crypto-collisions",
    "crypto-symmetric",
    "crypto-asymmetric",
-   "crypto-signatures",
-   "crypto-pki",
-   "blockchain",
-   "crypto-modern"
+   "crypto-signatures"
   ],
-  "Networks": [
-   "netsec",
+  "Protocols": [
+   "crypto-pki",
    "tls",
-   "ipsec"
+   "ipsec",
+   "sec-privacy"
+  ],
+  "Further topics": [
+   "crypto-modern",
+   "blockchain"
+  ],
+  "Planning": [
+   "sec-threat",
+   "netsec",
+   "sec-identity"
   ],
   "Systems and applications": [
-   "sec-threat",
-   "sec-identity",
    "sec-web",
    "sec-memory",
    "sec-sandbox",
    "sec-supply",
    "sec-files"
   ],
-  "Defence": [
-   "sec-privacy",
+  "Watching and responding": [
    "sec-detect",
    "defend"
+  ],
+  "Radio": [
+   "rf-physics",
+   "sdr-basics",
+   "sdr-signals",
+   "sdr-decode"
+  ],
+  "Wi-Fi": [
+   "wifi",
+   "rfdev-alfa",
+   "rfdev-stack",
+   "rfdev-wifimon"
+  ],
+  "Low-power networks": [
+   "ble",
+   "lowpower",
+   "rfdev-layers",
+   "lora",
+   "rfdev-nrf"
+  ],
+  "Testing and reporting": [
+   "wltest",
+   "rf-capstone"
+  ],
+  "Build projects": [
+   "pr-map",
+   "pr-backup",
+   "pr-game",
+   "pr-dns",
+   "pr-search",
+   "pr-climate",
+   "pr-kv",
+   "pr-digits",
+   "pr-agent",
+   "pr-watch",
+   "pr-ca",
+   "pr-siem",
+   "pr-poster",
+   "pr-chat",
+   "pr-ship"
+  ],
+  "Capstones and next steps": [
+   "capstone",
+   "web-capstone",
+   "next"
   ]
  },
  "art": {
