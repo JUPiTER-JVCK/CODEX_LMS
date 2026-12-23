@@ -6,9 +6,9 @@ Updated 2026-12-23 UTC by the Codex lead. The lead owns this file and the shared
 
 Integration is `origin/restructure/v2` at 0e603b6. The lead branch is `codex/restructure-continuation`. The only extra commit on `claude/wonderful-newton-kegzrp` was 89f3688, recovered as 08b45fc (E334, no change to the CA project). The other divergent head `claude/sharp-brahmagupta-cii00z` belongs to the old icon work. No open PRs at takeover. Both main and backup/pre-restructure point to 2cefb87. Leave both untouched.
 
-**Direction change, 2026-12-23** — Gotti instructed “no start at phase 4”. Start 4.1 now. No further cross-chapter moves. Phase 3 is incomplete. The phase3.json snapshot records the actual cutoff at 08b45fc for loss detection, not completion of 3.5. The Phase 4 check already reports 234 repeated terms before editing. Preserve that evidence and compare new findings separately. Do not suppress the check.
+**Direction change, 2026-12-23** — Gotti instructed “no start at phase 4”. 4.1 and 4.2 are implemented. Next complete 4.3 and stop for Gate 4. No further cross-chapter moves. Phase 3 is incomplete. The phase3.json snapshot records the actual cutoff at 08b45fc for loss detection, not completion of 3.5. The Phase 4 check already reports 234 repeated terms before editing. Preserve that evidence and compare new findings separately. Do not suppress the check.
 
-The Codex lead owns web, build, validation and coordination. Pilot owns terminal features, audit and g02 are drafting opener text for parts 1–13 and 14–18 respectively. The following Phase 3 assignments are closed and deferred. No chapter changes were made.
+The Codex lead owns web, build, validation and coordination. Pilot delivered terminal features (92249ea). Audit and g02 drafted and cross-reviewed the 18 part openers (42f54b3). STYLE draft 38a4e22. Active pilot editors are audit on unit/U02 (files) and g02 on unit/U03 (code-hello and code-vars). The following Phase 3 assignments are closed and deferred. No chapter changes were made.
 
 | Unit | Scope from Blueprint §7 | Assignment and state |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Use isolated unit worktrees based on 08b45fc for the first three inventories. Ve
 | 1 · [#52](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/52) a534d14 | 1.1 U06 pilot 8b15fdb and 34 audit records covering 2,006 sections of 187 chapters. 1.2–1.3 proposal and map review by 18 sceptics. 1.4 time formula 5543b67. 1.5 blueprint aeab5a2. Complete. |
 | 2 · [#53](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/53) b3f5d80 | 2.1–2.2 order and consumers b6b0a5b. 2.3 transitions through e2c4ae4. 2.4 secondary listings and project boxes. 2.5 collapsible parts and navigation tests. Complete in one PR. See STATUS for exceptions and transition follow-ups. |
 | 3 · [#54](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/54) 0e603b6 | 3.1 redirects 5ba2fc0. 3.2 G01 C1/C30 through 7506b15, 39 ledger rows and 38 redirects reconciled. 3.3 deferred above. C21 rejected. 3.4 pending within G10 (S3), G18 (S1/S4/S6), G19 (S2). 3.5 C22 and terms including branch (Git) deferred, early snapshot above. |
-| 4 | 4.1 reader features underway, 4.2 STYLE and editing rules, 4.3 files/code-hello/code-vars pilot and claims, Gate 4, 4.4 remaining units in waves. Include Q5–8 and G01 headings. |
+| 4 | 4.1 reader features built, 4.2 STYLE drafted, 4.3 files/code-hello/code-vars pilot and claims underway, Gate 4, 4.4 remaining units in waves. Include Q5–8 and G01 headings. |
 | 5 | Pending. Match links, saved progress, readers, README, wiki and leftovers. Integrate and retest. |
 | 6 | Pending. 6.1 full CI, three fresh readers, decisions on errata and warnings, urgent main changes. 6.2 REPORT and Gate 5. 6.3 only after authorized merge, verify wiki, prerelease and readers, review metadata, clean up and hand over later.md. Hardware remains Gotti’s. |
 
@@ -56,3 +56,5 @@ Each merged PR head had 16 successful checks and two skipped. On 08b45fc the reg
 Playwright 1.63.0 test/links.py passed (6,085 baseline destinations checked, 38 redirects opened). Unit ownership checks passed on all three inventory commits.
 
 Task 0.5 — [website observations](websites-before.txt) are provisional. The static test at #51 checks the same dist as 2cefb87. Five sites returned non-200 or no response from Cloud. Verify from ordinary internet before classifying dead links in Phase 5.
+
+Reader checks at 38a4e22 plus the assembly fix passed in Chromium at 390 and 1180 px in light and dark mode. A mismatch in 143 closing headings was fixed by normalising them in assemble(). Consistency passed again, phase 3 conservation passed and Phase 4 findings matched the initial 234 exactly.
