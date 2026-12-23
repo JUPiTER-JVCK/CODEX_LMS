@@ -5,6 +5,8 @@ export interface Term { term: string; def: string }
 export interface Chapter {
   id: string; title: string; sub: string; part: string; num: number; time: number; level: string;
   goals: string[]; blocks: Block[]; terms: Term[]; file: string; section?: string;
+  /** A second part that lists the chapter too. Its home stays `part`: numbers, counts and previous/next follow that. */
+  also?: { part: string; group: string };
 }
 export interface VarDef { g?: string; label: string; default: string; desc?: string }
 export interface Book {

@@ -6,8 +6,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseBook, type Chapter } from "../src/book.ts";
+import { itemIds, parseBook, type Chapter } from "../src/book.ts";
 import { App, MIN_COLS, MIN_ROWS } from "../src/app.ts";
+import { dumpChapter } from "../src/cli.ts";
 import { flowLabels, layoutChapter, newUi, PROSE_W } from "../src/blocks.ts";
 import { InputParser, type InputEvent } from "../src/input.ts";
 import { A_DIM, A_INV } from "../src/screen.ts";
@@ -46,7 +47,7 @@ test("below the minimum size the app says so instead of drawing a broken page", 
 test("no line of any chapter, header included, is wider than the page, down to the smallest supported window", () => {
   for (const width of [24, 30, 45]) {
     for (const c of book.chapters) {
-      const doc = layoutChapter(c, { width, vars: (k) => k, ui: newUi(), isDone: () => false, labRows: () => undefined, partTitle: book.parts.find((p) => p.id === c.part)?.title });
+      const doc = layoutChapter(c, { width, vars: (k) => k, ui: newUi(), isDone: () => false, labRows: () => undefined, partTitle: book.parts.find((p) => p.id === c.part)?.title, alsoTitle: book.parts.find((p) => p.id === c.also?.part)?.title });
       doc.lines.forEach((l, i) => { if (!l.pre) assert.ok(spansWidth(l.spans) <= Math.max(24, width), `${c.id}@${width} line ${i} is ${spansWidth(l.spans)} wide`); });
     }
   }
@@ -341,4 +342,134 @@ test("a lab the terminal cannot run still shows what it holds: the query and its
   assert.match(sql, /Your turn/);
   assert.match(text("sec-identity"), /Logging in with another service/);
   assert.match(text("tcp"), /⚙ Lab {2}[A-Z]/);
+});
+
+// ---------- chapters listed in a second part ----------
+
+const listed = book.chapters.filter((c) => c.also);
+const sbRows = (priv: any): any[] => priv.sbRows();
+/** The rows under one part's header, up to the next part. */
+function partRows(priv: any, part: string): any[] {
+  const rows = sbRows(priv), from = rows.findIndex((r) => r.kind === "part" && r.id === part);
+  const to = rows.findIndex((r, i) => i > from && (r.kind === "part" || r.kind === "head"));
+  return rows.slice(from + 1, to);
+}
+const rowOf = (priv: any, id: string, also: boolean) => sbRows(priv).findIndex((r) => r.kind === "chapter" && r.id === id && !!r.also === also);
+/** Scroll the contents list so that row `i` is on screen, and click it. */
+function clickRow(t: ReturnType<typeof mk>, i: number) {
+  t.priv.sbTop = Math.max(0, i - 5);
+  t.app.render();
+  t.click(8, 2 + i - t.priv.sbTop);
+}
+
+test("a listed chapter follows its second part's own chapters, under its heading, with its real number", () => {
+  const { priv } = mk();
+  assert.ok(listed.length > 0);
+  for (const part of new Set(listed.map((c) => c.also!.part))) {
+    const rows = partRows(priv, part), first = rows.findIndex((r) => r.also);
+    assert.ok(first > 0, part);
+    assert.ok(rows.slice(first).every((r) => r.kind === "group" || r.also), `${part}: own chapters come first`);
+    let group = "";
+    const got: string[] = [], want = listed.filter((c) => c.also!.part === part);
+    for (const r of rows.slice(first - 1)) {
+      if (r.kind === "group") group = r.text;
+      else if (r.also) {
+        const c = book.byId.get(r.id)!;
+        assert.equal(group, c.also!.group, c.id);
+        assert.equal(r.num, c.num);
+        got.push(c.id);
+      }
+    }
+    assert.deepEqual(got.sort(), want.map((c) => c.id).sort(), part);
+    const headings = rows.slice(first - 1).filter((r) => r.kind === "group" && want.some((c) => c.also!.group === r.text)).map((r) => r.text);
+    assert.equal(headings.length, new Set(want.map((c) => c.also!.group)).size, `${part}: each heading once`);
+  }
+});
+
+test("the listing adds no chapter, number or practice item: those follow the home part", () => {
+  const { app, priv } = mk();
+  const home = sbRows(priv).filter((r) => r.kind === "chapter" && !r.also).map((r) => r.id);
+  assert.deepEqual(home, book.chapters.map((c) => c.id));
+  assert.equal(priv.totalProgress()[1], book.chapters.reduce((n, c) => n + itemIds(c).length, 0));
+  app.go("wifi");
+  app.handle({ type: "key", key: "n", ctrl: false, alt: false, shift: false, text: "n" });
+  assert.equal(app.chapterId, book.chapters[book.byId.get("wifi")!.num + 1].id, "next is the next chapter of the home part");
+});
+
+test("both rows open the same page and show the same progress; the outline is under the home row only", () => {
+  const t = mk();
+  const c = book.byId.get("wifi")!;
+  t.app.store.mark(itemIds(c)[0], true);
+  for (const also of [true, false]) {
+    t.app.go("welcome");
+    clickRow(t, rowOf(t.priv, "wifi", also));
+    assert.equal(t.app.chapterId, "wifi");
+    const rows = sbRows(t.priv), sections = rows.map((r, i) => ({ r, i })).filter((x) => x.r.kind === "section");
+    assert.ok(sections.length > 0);
+    assert.equal(sections[0].i, rowOf(t.priv, "wifi", false) + 1);
+    assert.equal(rows[rowOf(t.priv, "wifi", true) + 1].kind === "section", false);
+  }
+  const line = (also: boolean) => {
+    t.priv.sbTop = rowOf(t.priv, "wifi", also);
+    return t.screen().split("\n")[2].slice(0, 30);
+  };
+  assert.equal(line(true), line(false), "same mark, progress glyph, number and title");
+  assert.match(line(true), /▌ ◐/);
+});
+
+test("opening the second row leaves the contents list where it was", () => {
+  const t = mk();
+  t.app.go("tls"); // its outline sits above the Networking list or below it; either way the row must stay under the pointer
+  const i = rowOf(t.priv, "wifi", true);
+  t.priv.sbTop = i - 5;
+  t.app.render();
+  t.click(8, 2 + 5);
+  assert.equal(t.app.chapterId, "wifi");
+  assert.equal(t.priv.sbCur, rowOf(t.priv, "wifi", true));
+  assert.equal(t.priv.sbCur - t.priv.sbTop, 5);
+});
+
+test("the keyboard opens the second row too", () => {
+  const { app, send, priv } = mk();
+  send("s");
+  priv.sbCur = rowOf(priv, "pr-backup", true);
+  send("\r");
+  assert.equal(app.chapterId, "pr-backup");
+  assert.equal(priv.sbFocus, false);
+});
+
+test("opening a chapter from elsewhere puts the cursor on its home row", () => {
+  const { app, priv } = mk();
+  for (const id of ["wifi", "pr-backup", "capstone"]) {
+    app.go(id);
+    assert.equal(priv.sbCur, rowOf(priv, id, false), id);
+  }
+});
+
+test("with the home part collapsed, the contents list does not jump to the second listing", () => {
+  const { app, priv, screen } = mk();
+  priv.collapsed.add("rf");
+  app.go("welcome");
+  const before = [priv.sbCur, priv.sbTop];
+  app.go("wifi");
+  assert.deepEqual([priv.sbCur, priv.sbTop], before);
+  assert.ok(sbRows(priv).every((r) => r.kind !== "section"), "no outline under the second row");
+  priv.sbTop = rowOf(priv, "wifi", true);
+  assert.match(screen().split("\n")[2], /^▌/, "the second row still says where you are");
+});
+
+test("collapsing the second part hides its listing and keeps the home rows", () => {
+  const { priv } = mk();
+  priv.collapsed.add("net");
+  assert.equal(rowOf(priv, "wifi", true), -1);
+  assert.ok(rowOf(priv, "wifi", false) >= 0);
+});
+
+test("the chapter header names the other part", () => {
+  const { app, screen } = mk();
+  app.go("wifi");
+  assert.match(screen(), /WIRELESS AND RADIO +· +ALSO IN NETWORKING/);
+  app.go("welcome");
+  assert.doesNotMatch(screen(), /ALSO IN/);
+  assert.match(dumpChapter(book, "wifi", 100), /ALSO IN NETWORKING/);
 });
