@@ -1,3 +1,4 @@
 item,kind,from,to,action,reason
 a9396f54f47a,paragraph,hack-web/xss-csrf,sec-web/injection,merged,"C17: the three kinds of XSS stand in sec-web/injection, how text becomes code in dom/xss, HttpOnly in cookies/guard, CSP in sec-web/csp; hack-web keeps the attacker's question with links"
 2f7af50d7867,paragraph,hack-web/xss-csrf,sec-web/csrf,merged,"C17: CSRF and its defences stand in sec-web/csrf, which now says what an anti-CSRF token is and that XSS reads it; hack-web keeps one sentence and a link"
+8daad05fbe91,paragraph,sec-web/csrf,sec-web/csrf,merged,"C17: same paragraph; a last sentence gives the full name, cross-site request forgery, which stood in the glossary of hack-web"

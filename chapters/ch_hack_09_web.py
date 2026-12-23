@@ -79,7 +79,7 @@ blocks = [
     all the identical mistake in a different interpreter: data that is allowed to change the structure of a command, instead of being treated as an inert value inside one. Looking for "a place where my input and the application\'s own logic are parsed by the same interpreter" finds most of them.'''),
 
     H2('Cross-site scripting and forged requests: a quick recap from the other side', 'xss-csrf'),
-    P('Go back to cross-site scripting (XSS), [in the page](#dom/xss) and [in its three kinds](#sec-web/injection), with the attacker’s question: *where does this application print something a user typed, without escaping it first?* One such place also beats the [defences against forged requests](#sec-web/csrf): a site with perfect CSRF tokens and one reflected XSS bug has, for an attacker’s purposes, no CSRF protection at all.'),
+    P('Go back to cross-site scripting (XSS), [in the page](#dom/xss) and [in its three kinds](#sec-web/injection), and to what [`HttpOnly`](#cookies/guard) and a [Content Security Policy](#sec-web/csp) stop, with the attacker’s question: *where does this application print something a user typed, without escaping it first?* One such place also beats most [defences against forged requests](#sec-web/csrf), because a script inside the real page can read the page’s own token: a site with perfect CSRF tokens and one reflected XSS bug has, for an attacker’s purposes, no CSRF protection at all.'),
     CALLOUT('deep', 'Protocol lens: a token proves possession, not intent',
             'An anti-CSRF token, a JWT and a session cookie all answer the same question a slightly different way: *does this request carry proof that the user meant to send it?* The trust questions from [Rules, Law and Your Lab](#hack-rules) and [the SSH chapter](#hack-ssh) reappear here in miniature: a token is only as good as how it was issued, '
             'how long it lives, and who else can read it. The `jwt` lab in the [APIs chapter](#apis) is worth revisiting now: notice that editing the payload breaks the signature, and ask yourself what would happen if the server never checked the `alg` field in the header at all, or accepted a signature made '
@@ -416,7 +416,7 @@ terms = [
 ]
 
 CHAPTER = chapter('hack-web', 'Web and API Attacks',
-                  'SQL injection as text, not magic, XSS and CSRF from the attacker\'s side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses',
+                  'SQL injection as text, not magic, a short return to XSS and CSRF from the attacker\'s side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses',
                   'hack-spoof', 120,
                   ['Explain SQL injection as a confusion between data and structure, and why parameterised queries remove it rather than filter it',
                    'Look for the places where a page prints unescaped input, and say why one XSS bug undoes a site\'s CSRF protection',

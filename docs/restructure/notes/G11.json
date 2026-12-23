@@ -14,7 +14,7 @@
   {
    "file": "data/base/next.json",
    "old": "[Web and API Attacks](#hack-web) walks through them against your own lab",
-   "new": "[The Browser’s Defences](#sec-web) covers scripting and forged requests, [Web and API Attacks](#hack-web) attacks your own lab",
+   "new": "[The Browser’s Defences](#sec-web) covers scripting and forged requests, and [Web and API Attacks](#hack-web) walks through injection and broken access control against your own lab",
    "why": "C17: hack-web no longer walks through cross-site scripting and request forgery"
   }
  ],
