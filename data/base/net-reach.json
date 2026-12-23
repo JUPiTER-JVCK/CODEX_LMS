@@ -4,7 +4,7 @@
  "sub": "Measure whether a host answers, how long it takes, where the packets travel and how big they can be",
  "part": "net",
  "num": "",
- "time": 55,
+ "time": 110,
  "level": "core",
  "goals": [
   "Read ping output and statistics and explain every number in them",
@@ -1046,7 +1046,7 @@
   },
   {
    "t": "p",
-   "text": "Every link has a **maximum transmission unit (MTU)**, the largest IP packet it carries. Ethernet is 1500 bytes. VPNs, PPPoE (a common DSL encapsulation) and tunnels add headers and therefore have smaller MTUs (1492, 1420, 1380 are common). If a packet is larger than a link's MTU, a router either **fragments** it into pieces or, if the packet has the **Don't Fragment (DF)** bit set, drops it and sends back ICMP type 3 code 4 (*fragmentation needed*) with the MTU it could take. TCP sets DF on its segments and relies on those ICMP messages to learn the **path MTU**. Firewalls that drop all ICMP break that mechanism, and large transfers then stall while small ones work: the \"MTU black hole\".",
+   "text": "Every link has a **maximum transmission unit (MTU)**, the largest IP packet it carries. Ethernet and normal Wi-Fi carry 1500 bytes, and a LAN set up for jumbo frames up to 9000. VPNs, PPPoE (a common DSL encapsulation) and tunnels add headers and therefore have smaller MTUs (1492, 1420, 1380 are common). If a packet is larger than a link's MTU, a router either **fragments** it into pieces or, if the packet has the **Don't Fragment (DF)** bit set, drops it and sends back ICMP type 3 code 4 (*fragmentation needed*) with the MTU it could take. TCP sets DF on its segments and relies on those ICMP messages to learn the **path MTU**. Firewalls that drop all ICMP break that mechanism, and large transfers then stall while small ones work: the \"MTU black hole\".",
    "line": 400
   },
   {
@@ -1115,7 +1115,7 @@
   },
   {
    "t": "p",
-   "text": "If 1472 works, you have a standard 1500-byte path. If only a smaller size works, a tunnel or PPPoE link is reducing it, and your VPN or router may need an explicit MSS clamp or MTU setting.",
+   "text": "If 1472 works, you have a standard 1500-byte path. If only a smaller size works, a tunnel or PPPoE link is reducing it, and your VPN or router may need an explicit MSS clamp or MTU setting. An MSS clamp lowers the [segment size](#networks/encapsulation) that the two ends of a TCP connection agree on, so that their packets fit through the smaller link.",
    "line": 448
   },
   {
@@ -1338,7 +1338,7 @@
    "why": [
     {
      "t": "p",
-     "text": "The gateway replies with `ttl=64` because nothing decremented it. If `example.com` shows, say, `ttl=56`, then with a start of 64 the reply crossed about 8 routers. The assumption is that the server started at 64; if it started at 128, the same reading would imply 72 hops, which is implausible, so the smallest plausible start is used. It is an estimate, and `traceroute` gives the real path in [Reachability and path](#net-reach).",
+     "text": "The gateway replies with `ttl=64` because nothing decremented it. If `example.com` shows, say, `ttl=56`, then with a start of 64 the reply crossed about 8 routers. The assumption is that the server started at 64; if it started at 128, the same reading would imply 72 hops, which is implausible, so the smallest plausible start is used. It is an estimate, and [`traceroute`](#net-reach/traceroute) shows the real path.",
      "line": 1
     }
    ],

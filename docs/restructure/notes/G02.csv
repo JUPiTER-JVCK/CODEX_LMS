@@ -1,0 +1,89 @@
+item,kind,from,to,action,reason
+5a3d21a58a40,paragraph,networks,networks,merged,New opening: it names the TLS primer and says that the commands for your own Mac come in Your Local Network
+2ebdfcfed2d2,callout,networks,networks,merged,Same box about the example network; the call to run the commands left with the commands (C4)
+9ec9a015be2d,paragraph,networks/link,networks/link,merged,Same paragraph with the full name of OUI (F3)
+f71aed37fa11,list,networks/link,networks/link,merged,"Same list, joined with the list of addressing/layer2: the names I/G and U/L and the digits 2, 6, a and e (F3)"
+bdd90035855b,paragraph,networks/link,networks/link,merged,"Same paragraph, joined with the paragraph on randomized addresses from addressing/layer2 (F3)"
+723373ff0ce2,paragraph,networks/link,wifi/wpa2,merged,"F4: wifi/wpa2 and wifi/wpa3 explain the two; what is broken or obsolete stays here in one sentence, with the link"
+704dcfe6d910,paragraph,networks/link,networks/link,merged,Its definition of an interface stays; networksetup and the list of interfaces are in net-local/names (C4)
+a42886e4b338,code,networks/link,net-local/names,merged,C4: the same transcript stands there in full
+259b55f5a1a0,paragraph,networks/link,net-local/ifconfig,merged,C4: ifconfig is explained there
+bab40df7dc3e,code,networks/link,net-local/ifconfig,merged,C4: the same transcript stands there
+cmd-ifconfig-intro ifconfig (intro),card,networks/link,net-local/ifconfig,merged,"C4: second card of one command; its text, examples and traps are in the card ifconfig"
+2a2b5292700c,paragraph,networks/link,net-local/ifconfig,merged,C4: the inet line is read there and in addressing/cidr
+1817884136a7,anatomy,networks/link,addressing/cidr,merged,C4: the line inet with its hex mask is taken apart there
+f449f1131115,paragraph,networks/link,addressing/cidr,merged,C4: what the mask decides and how hex becomes a prefix length is explained there
+311682534033,code,networks/link,addressing/practice,merged,C4: the project subnet writes the same two conversions as functions
+1cb8c6c7c1ef,paragraph,networks/ip,networks/ip,merged,Same paragraph; it points to net-local/routing for the routing table of the Mac (C4)
+f58181f0769e,paragraph,networks/ip,networks/ip,merged,"Same paragraph, with the sentence that a router one hop away shows ttl=64"
+ac87621bac8d,code,networks/ip,net-reach/ping,merged,C4: ping with a transcript line by line is explained there
+e037f29ad132,paragraph,networks/ip,networks/ip,merged,Its first sentence is in the paragraph on ICMP; estimating the hops is in net-reach with the exercise
+90124dbb3a0d,paragraph,networks/ip,net-local/routing,merged,C4: the routing table is read there
+0e6e78a59f3c,code,networks/ip,net-local/routing,merged,C4: the same table stands there
+cmd-netstat-rn netstat -rn,card,networks/ip,net-local/routing,merged,C4: second card of one command; its text and examples are in the card netstat
+22c1767bebed,paragraph,networks/ip,net-local/routing,merged,C4: the paragraph on how to read the table was moved there and joined with the text on the spot
+eecf560632f6,code,networks/ip,net-local/routing,merged,C4: route -n get default with its output is in the card route and in the text
+a7abc8a32b9e,paragraph,networks/dhcp,networks/dhcp,merged,"Same paragraph; it points to net-local/ipconfig, where you read the answer of your own router"
+e9f3d0a20333,paragraph,networks/dhcp,net-local/ipconfig,merged,C4: ipconfig getpacket is explained there
+f26d54c74724,code,networks/dhcp,net-local/ipconfig,merged,C4: the same transcript stands there in full
+c87c51807b89,paragraph,networks/dhcp,net-local/ipconfig,merged,C4: moved there; the lease time in seconds was explained there already
+2beebabe2f65,paragraph,networks/arp,networks/arp,merged,Same paragraph; it points to net-local/neighbours for arp and ndp
+cmd-arp-a arp -a,card,networks/arp,net-local/neighbours,merged,C4: second card of one command; its examples and traps are in the card arp
+3aeb89efffbe,paragraph,networks/naming,networks/naming,merged,Same paragraph; the sentence that led to dig is now a link to dns
+ed2cd07eb1ce,code,networks/naming,dns/dig,merged,C4: a full answer of dig is read there line by line
+7f2e2795619c,paragraph,networks/naming,dns/dig,merged,"C4: header, status, question, answer, TTL and server are explained there"
+cmd-dig-intro dig (intro),card,networks/naming,dns/dig,merged,C4: second card of one command; what the card dig of dns lacks is in the notes under follow
+6f3d31dc7524,list,networks/web,networks/web,merged,"C7: the four messages are in the new primer, TLS in one page; the messages in full are in tls/handshake"
+bd020c65f8ba,paragraph,networks/web,networks/web,merged,C7: one round trip is in the primer; that a returning client needs less is in http/tls
+cmd-curl-v curl -v,card,networks/web,http/curl,merged,C4: second card of one command; -v with an example is in the card curl
+3d5ef8d5d2b1,paragraph,networks/web,networks/web,merged,"Same paragraph, with the link to http/curl for the rest of curl"
+5a81edd82756,list,networks/life,networks/life,merged,Same list; the step on TLS names the four checks of the primer
+networks-ex-read-an-ifconfig-block,exercise,networks/practice,net-local/practice,changed,C4: moved to the chapter that explains the output; the links in the solution are new
+networks-ex-find-your-gateway-s-mac-address,exercise,networks/practice,net-local/practice,changed,C4: moved to the chapter that explains arp; the links in the solution are new
+networks-ex-estimate-the-hop-count-from-ttl,exercise,networks/practice,net-reach/practice,changed,C4: moved to the chapter that explains ttl and traceroute; the link in the solution is new
+networks-ch-networks-checkpoint,checkpoint,networks/practice,networks/practice,changed,C4: the question on the mask 0xffffff00 is gone; the checkpoints of net-local and addressing ask it
+9d2e4d4c7910,paragraph,networks/sim,networks/sim,merged,Same paragraph; it says that the next chapters explain the commands
+1111fca60f54,paragraph,networks/next,networks/next,merged,Same paragraph; it names what the next chapters add
+f390e991638a,paragraph,addressing/cidr,addressing/cidr,merged,Same paragraph; the link leads to the section of net-local that shows the hex mask
+cmd-netstat-rn-reading netstat -rn reading,card,addressing/routing,net-local/routing,merged,F1: second card of one command; its text and traps are in the card netstat
+cmd-route-get route -n get,card,addressing/routing,net-local/routing,merged,"F1: second card of one command; its text, example and trap are in the card route"
+fd970a3e4d19,paragraph,addressing/layer2,networks/link,merged,F3: networks explains the MAC address; two sentences and the link stay
+0d6b40f70c21,list,addressing/layer2,networks/link,merged,"F3: the two bits are explained there, with the names I/G and U/L"
+f97470b2b4a9,paragraph,addressing/layer2,networks/link,merged,"F3: randomized addresses are explained there, with phones as an example"
+54cf3df78d0d,code,addressing/layer2,networks/link,merged,F3: the program there reads the same two bits
+d009cb241984,paragraph,addressing/layer2,net-local/neighbours,merged,F3: reading your own MAC and arp are explained there
+d00d346888d8,code,addressing/layer2,net-local/neighbours,merged,F3: the transcript of arp -a was moved there; the line ether is in the output of ifconfig
+512644b97247,paragraph,addressing/layer2,addressing/layer2,merged,"Same paragraph; it repeats what a flipped U/L bit is, with the link to networks"
+7858de987f32,paragraph,addressing/layer2,net-reach/mtu,merged,"F3: the MTU is explained there, with ping -D, tunnels and jumbo frames; 1460 bytes of TCP data is in networks/encapsulation"
+cmd-ifconfig-netmask ifconfig netmask,card,addressing/tools,net-local/ifconfig,merged,F1: second card of one command; its examples and traps are in the card ifconfig
+addressing-ex-read-your-own-network,exercise,addressing/practice,net-local/practice,changed,C4: moved to the chapter that explains the commands; the introduction of the solution is new
+cmd-ifconfig ifconfig,card,net-local/ifconfig,net-local/ifconfig,changed,Takes in examples and traps of the cards ifconfig (intro) and ifconfig netmask
+cmd-route route,card,net-local/routing,net-local/routing,changed,Takes in the example and the trap of the card route -n get
+cmd-netstat netstat,card,net-local/routing,net-local/routing,changed,"Takes in text, example and trap of the cards netstat -rn and netstat -rn reading"
+d96d98600f01,paragraph,net-local/neighbours,net-local/neighbours,merged,"Same paragraph; networks explains ARP, so one sentence and the link stay (C4)"
+cmd-arp arp,card,net-local/neighbours,net-local/neighbours,changed,Takes in two examples of the card arp -a
+net-local-pr-netinfo-zsh-and-the-first-lan-inventory,project,net-local/practice,net-local/practice,changed,"The tip on the vendor links to networks/link, where the OUI is explained now"
+6ddd5f403a72,callout,net-local/practice,net-local/practice,merged,Same tip with the new link to networks/link
+40220f96014a,paragraph,net-reach/mtu,net-reach/mtu,merged,"Same paragraph, with jumbo frames from addressing/layer2"
+54d1f8beca6f,paragraph,net-reach/mtu,net-reach/mtu,merged,"Same paragraph, with the sentence on MSS clamping from vpn/mtu"
+8a62d735bc02,paragraph,http/curl,http/curl,merged,Same paragraph; the link leads to the first transcript of curl -v in networks/web
+cmd-curl curl,card,http/curl,http/curl,changed,The list See names no card curl -v any more
+af2e4f23a14c,paragraph,http/tls,http/tls,merged,Same paragraph; it points to the primer in networks/web (C7)
+3b99051d7a93,paragraph,http/tls,http/tls,merged,"Same paragraph, with forward secrecy and what an observer still sees"
+f79bce2da2a3,paragraph,http/tls,networks/web,merged,C7: the primer says what a certificate and a CA are; the chain and the root store stay in http/tls
+7cdd8d2b181f,list,http/tls,networks/web,merged,C7: the four checks stand in the primer
+a65aa12f89a9,paragraph,vpn/mtu,net-reach/mtu,merged,C25: probing the path is explained there; the numbers of the tunnel stay here
+040c9bfe3723,paragraph,vpn/wireguard,vpn/wireguard,merged,Same paragraph; the key pair links to the primer
+cf5e43077433,paragraph,vpn/ipsec,ipsec/where,merged,C8: the parts of IPsec are listed there; one paragraph stays
+4f2f222ed244,callout,vpn/ipsec,vpn/ipsec,merged,"Same tip; it names the two examples, strongSwan and Cisco"
+eb60fe650483,list,vpn/ipsec,ipsec/modes,merged,"C8: tunnel mode, transport mode and security associations are explained there and in ipsec/sa"
+ec27dffe4e96,paragraph,vpn/ipsec,ipsec/config,merged,C8: the Cisco example and its introduction were moved there
+48dc72b30e92,paragraph,vpn/ipsec,ipsec/safe,merged,C8: which old algorithms Apple refuses stands there; the sentence on the built-in clients stays in vpn/ipsec
+c9d810fae98c,paragraph,vpn/openvpn,vpn/openvpn,merged,Same paragraph; the certificates link to the primer
+eb6b8c6ba000,anatomy,troubleshoot/ladder,net-reach/mtu,merged,C25: ping -D -s 1472 is explained there and in the card ping -D
+033412c23c25,paragraph,troubleshoot/signatures,net-reach/mtu,merged,C25: payload plus 28 bytes is explained there; the fix and the link stay
+746df9cb840f,paragraph,troubleshoot/timing,troubleshoot/timing,merged,C9: http/timing explains the variables; the list of what each slow column means stays
+cmd-curl-w curl -w,card,troubleshoot/timing,http/timing,merged,C9: second card of one command; http/timing has the card curl -w with every variable
+a9182b32dc50,paragraph,ipsec,ipsec,merged,"New opening: the chapter takes in the Cisco example, and the link leads to vpn"
+2bb32ffb606a,paragraph,ipsec/config,ipsec/config,merged,Same paragraph; it announces the second example
+security association,term,vpn,ipsec,dropped,C8: ipsec defines SA (security association) in its glossary

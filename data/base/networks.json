@@ -1,33 +1,34 @@
 {
  "id": "networks",
  "title": "How Networks Work",
- "sub": "Layers, encapsulation, Ethernet, IP, TCP, DHCP, ARP, DNS, NAT, HTTP and TLS, with a read-only command at every step",
+ "sub": "Layers, encapsulation, Ethernet, IP, TCP, DHCP, ARP, DNS, NAT, HTTP and TLS, and how they work together in one web request",
  "part": "found",
  "num": "",
- "time": 55,
+ "time": 145,
  "level": "basics",
  "goals": [
   "Name the layers of the TCP/IP and OSI models and the unit of data at each one",
   "Explain how a packet is wrapped at each layer and what changes at every hop",
   "Describe what DHCP, ARP, DNS, NAT and the TCP handshake each do, and in what order",
   "Walk through a web request from URL to page and name the tool that observes each step",
-  "Read ifconfig, arp, netstat -rn, dig and curl -v output and label the layers in it"
+  "Say what a certificate proves, and which four checks a client makes before it trusts a server",
+  "Read the output of curl -v and name the layer behind each line"
  ],
  "file": "03-networks.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "A network moves bytes between programs on different machines, and it manages that with a stack of cooperating protocols, each solving one problem. In this chapter you will build the whole picture in one pass: how a frame leaves your Mac, how routers forward it, how names become addresses, how a connection opens, and how a web page arrives. You will run read-only commands at every step, so by the end each protocol is something you have seen on your own machine, not only a box on a diagram. Later chapters take each layer apart in depth; this one gives you the map.",
+   "text": "A network moves bytes between programs on different machines, and it manages that with a stack of cooperating protocols, each solving one problem. In this chapter you will build the whole picture in one pass: how a frame leaves your Mac, how routers forward it, how names become addresses, how a connection opens, and how a web page arrives. Near the end you will watch one real web request with `curl -v` and name the layer behind each line. This chapter gives you the map. Later chapters take each layer apart in depth, and show the commands that let you watch it on your own Mac.",
    "line": 13
   },
   {
    "t": "callout",
-   "kind": "try",
-   "title": "Keep a Terminal open",
+   "kind": "note",
+   "title": "The network in the examples",
    "blocks": [
     {
      "t": "p",
-     "text": "Every command in this chapter only displays information. Run them as you read. Transcripts marked as simulator output match the practice lab; transcripts marked as sample output come from a typical Mac, and yours will show your own addresses.",
+     "text": "All examples use the same practice network, `192.168.1.0/24`: your Mac is `192.168.1.23` and the router is `192.168.1.1`. The practice terminal at the end of the chapter knows this network too, so its output matches the transcript of `curl -v` below. On your own Mac you will see your own addresses.",
      "line": 1
     }
    ],
@@ -202,6 +203,10 @@
    "line": 96
   },
   {
+   "t": "p",
+   "text": "Each network connection of a machine is an **interface** with a name. On a Mac laptop `en0` is usually Wi-Fi, and `lo0` is the loopback interface: the machine talking to itself, at `127.0.0.1`. [See your own network](#net-local/ifconfig) shows all of them and reads their settings."
+  },
+  {
    "t": "h",
    "level": 3,
    "text": "MAC addresses",
@@ -210,18 +215,18 @@
   },
   {
    "t": "p",
-   "text": "A MAC (media access control) address is 48 bits, written as six hex bytes: `f0:18:98:3a:6d:21`. It identifies a network interface, not a person or a place. The first three bytes are the **OUI**, a vendor prefix registered with the IEEE; the last three are assigned by the vendor. Two bits of the first byte carry meaning:",
+   "text": "A MAC (media access control) address is 48 bits, written as six hex bytes: `f0:18:98:3a:6d:21`. It identifies a network interface, not a person or a place. The first three bytes are the **OUI** (Organizationally Unique Identifier), a vendor prefix registered with the IEEE: `f0:18:98` is Apple. The last three are assigned by the vendor, like a serial number. Two bits of the first byte carry meaning:",
    "line": 100
   },
   {
    "t": "ul",
    "items": [
     {
-     "text": "**Bit 0** (value `01`): 0 means a **unicast** frame for one interface, 1 means **multicast**. The all-ones address `ff:ff:ff:ff:ff:ff` is the **broadcast** address that every interface on the local network accepts.",
+     "text": "**Bit 0, I/G** (value `01`): 0 means a **unicast** frame for one interface, 1 means **multicast**. The all-ones address `ff:ff:ff:ff:ff:ff` is the **broadcast** address that every interface on the local network accepts.",
      "children": []
     },
     {
-     "text": "**Bit 1** (value `02`): 0 means the address was assigned by the vendor, 1 means it is **locally administered**, set by software.",
+     "text": "**Bit 1, U/L** (value `02`): 0 means the address was assigned by the vendor, 1 means it is **locally administered**, set by software.",
      "children": []
     }
    ],
@@ -237,7 +242,7 @@
   },
   {
    "t": "p",
-   "text": "The last address is the multicast MAC for IPv4 address `224.0.0.251`, which Bonjour (mDNS) uses to find printers and Macs on your LAN. The second address is the kind macOS generates when **Private Wi-Fi Address** is on: the Mac presents a different, random, locally administered MAC to each Wi-Fi network, so your hardware address cannot be tracked between networks. The first digit pair of such an address ends in 2, 6, a or e, which is how you spot one.",
+   "text": "The last address is the multicast MAC for IPv4 address `224.0.0.251`, which Bonjour (mDNS) uses to find printers and Macs on your LAN. The second address is the kind macOS generates when **Private Wi-Fi Address** is on: the Mac presents a different, random, locally administered MAC to each Wi-Fi network, so your hardware address cannot be tracked between networks. The first digit pair of such an address ends in 2, 6, a or e, which is how you spot one. (3, 7, b or f marks a locally administered multicast address.) iPhones and Android phones use random addresses too. So the OUI of a phone on your LAN often matches no vendor, and its MAC may change when you make it forget the network and join again.",
    "line": 119
   },
   {
@@ -349,7 +354,7 @@
   },
   {
    "t": "p",
-   "text": "**Security** has improved in steps. WEP is broken and WPA (with TKIP) is obsolete. **WPA2-Personal** uses a shared passphrase and AES encryption and is still common. **WPA3-Personal** replaces the passphrase handshake with SAE, which resists offline guessing of captured handshakes and gives each session forward secrecy. Enterprise networks use 802.1X with per-user credentials.",
+   "text": "**Security** has improved in steps: WEP is broken and WPA (with TKIP) is obsolete, so use WPA2 or WPA3. [Wi-Fi](#wifi) explains how they protect a network and where they fail.",
    "line": 158
   },
   {
@@ -408,176 +413,6 @@
   },
   {
    "t": "h",
-   "level": 3,
-   "text": "Hands-on: your interfaces",
-   "id": "hands-on-your-interfaces",
-   "line": 176
-  },
-  {
-   "t": "p",
-   "text": "Each network connection is an **interface** with a name: `en0` is usually Wi-Fi on a laptop, `lo0` is the loopback interface (the machine talking to itself, `127.0.0.1`), and others such as `utun` (VPN tunnels), `awdl0` (AirDrop) and `bridge0` are virtual. `networksetup` maps the friendly name to the device name:",
-   "line": 178
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sample": "1"
-   },
-   "code": "$ networksetup -listallhardwareports\n\nHardware Port: Wi-Fi\nDevice: en0\nEthernet Address: f0:18:98:3a:6d:21\n\nHardware Port: Thunderbolt Bridge\nDevice: bridge0\nEthernet Address: N/A",
-   "line": 180
-  },
-  {
-   "t": "p",
-   "text": "`ifconfig` shows what each interface is doing, including its addresses:",
-   "line": 192
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": "1",
-    "filled": true
-   },
-   "code": "$ ifconfig en0\nen0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500\n\toptions=6460<TSO4,TSO6,CHANNEL_IO,PARTIAL_CSUM,ZEROINVERT_CSUM>\n\tether f0:18:98:3a:6d:21\n\tinet6 fe80::1c3a:7d4e:9f21:5a6b%en0 prefixlen 64 secured scopeid 0xe\n\tinet 192.168.1.23 netmask 0xffffff00 broadcast 192.168.1.255\n\tnd6 options=201<PERFORMNUD,DAD>\n\tmedia: autoselect\n\tstatus: active",
-   "line": 194
-  },
-  {
-   "t": "cmd",
-   "name": "ifconfig (intro)",
-   "cat": "net-info",
-   "os": "mac",
-   "sum": "Show the configuration and status of network interfaces: addresses, MAC, MTU and link state.",
-   "syntax": "ifconfig [-a] [-l] [-u] [-d] [interface]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`ifconfig` asks the kernel for each interface's settings. For one interface it prints a block: `flags` (state bits such as `UP`, `RUNNING`, `BROADCAST`), `mtu` (largest frame payload), `ether` (the MAC), one `inet` line per IPv4 address, one `inet6` line per IPv6 address, the media type and `status`. On macOS the IPv4 netmask is printed in hex: `0xffffff00` is `255.255.255.0`, a `/24`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Run alone it is read-only. The same command can also change settings (`ifconfig en0 down`), which needs `sudo` and can cut your connection; this book only reads. [See your own network](#net-local) covers every field.",
-     "line": 3
-    }
-   ],
-   "tags": [],
-   "see": [
-    "networksetup",
-    "arp -a"
-   ],
-   "flags": [
-    {
-     "f": "-a",
-     "d": "Show all interfaces, including those that are down."
-    },
-    {
-     "f": "-l",
-     "d": "List only the interface names, on one line."
-    },
-    {
-     "f": "-u",
-     "d": "Show only interfaces that are up."
-    },
-    {
-     "f": "-d",
-     "d": "Show only interfaces that are down."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Show the Wi-Fi interface",
-     "code": "ifconfig {{iface}}",
-     "out": "",
-     "anat": [
-      {
-       "tok": "ifconfig",
-       "exp": "display interface configuration"
-      },
-      {
-       "tok": "{{iface}}",
-       "exp": "the interface name; Wi-Fi is usually en0"
-      }
-     ],
-     "line": 211
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print just the IPv4 address of an interface",
-     "code": "ifconfig {{iface}} | awk '/inet / {print $2}'",
-     "out": "",
-     "anat": null,
-     "line": 216
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print just the MAC address",
-     "code": "ifconfig {{iface}} | awk '/ether/ {print $2}'",
-     "out": "",
-     "anat": null,
-     "line": 218
-    },
-    {
-     "kind": "pipe",
-     "desc": "List every interface name on its own line",
-     "code": "ifconfig -l | tr ' ' '\\n'",
-     "out": "",
-     "anat": null,
-     "line": 220
-    }
-   ],
-   "gotchas": [
-    "The netmask is hex. `0xffffff00` is 24 one-bits then 8 zero-bits, so `/24`; count the `f` digits (each is 4 bits).",
-    "A line `status: inactive` means no link. `UP` in the flags only means the interface is enabled, not that it has a connection."
-   ],
-   "notes": [],
-   "line": 198,
-   "id": "ifconfig-intro"
-  },
-  {
-   "t": "p",
-   "text": "Read the `inet` line piece by piece:",
-   "line": 227
-  },
-  {
-   "t": "anatomy",
-   "title": "An ifconfig inet line",
-   "tokens": [
-    {
-     "tok": "inet",
-     "exp": "address family: IPv4"
-    },
-    {
-     "tok": "192.168.1.23",
-     "exp": "this interface's address"
-    },
-    {
-     "tok": "netmask 0xffffff00",
-     "exp": "the subnet mask in hex: 24 one-bits, so a /24 network"
-    },
-    {
-     "tok": "broadcast 192.168.1.255",
-     "exp": "the address that reaches every host on this subnet"
-    }
-   ],
-   "line": 229
-  },
-  {
-   "t": "p",
-   "text": "The mask tells your Mac which addresses are on the local network and which need a router. Check the arithmetic with the bit operations from [How computers work](#computers):",
-   "line": 236
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "mask = 0xFFFFFF00\nprint(bin(mask).count(\"1\"))\nprint(\".\".join(str((mask >> s) & 0xFF) for s in (24, 16, 8, 0)))",
-   "line": 238,
-   "out": "24\n255.255.255.0"
-  },
-  {
-   "t": "h",
    "level": 2,
    "text": "The Internet layer: IP, routers and TTL",
    "id": "ip",
@@ -590,7 +425,7 @@
   },
   {
    "t": "p",
-   "text": "A **router** connects two or more networks. It receives a packet, reads the destination IP, looks it up in its **routing table**, and forwards it to the next router (the **next hop**) closer to the destination. Your Mac does the same decision for its own packets, and the entry used when nothing more specific matches is the **default route**, whose next hop is the **default gateway**, normally your home router.",
+   "text": "A **router** connects two or more networks. It receives a packet, reads the destination IP, looks it up in its **routing table**, and forwards it to the next router (the **next hop**) closer to the destination. Your Mac does the same decision for its own packets, and the entry used when nothing more specific matches is the **default route**, whose next hop is the **default gateway**, normally your home router. When several entries match, the most specific one wins. [Addressing](#addressing/routing) explains that rule, and [See your own network](#net-local/routing) reads the table of your Mac.",
    "line": 252
   },
   {
@@ -656,135 +491,8 @@
   },
   {
    "t": "p",
-   "text": "**ICMP** (Internet Control Message Protocol) is IP's companion for error and test messages. `ping` sends an ICMP **echo request** (type 8) and waits for an **echo reply** (type 0). The `ttl` in each reply line is the value the *reply* had when it arrived, so if the remote started at 64 and the reply shows 56, it crossed about 8 routers. Try it on the lab gateway:",
+   "text": "**ICMP** (Internet Control Message Protocol) is IP's companion for error and test messages. `ping` sends an ICMP **echo request** (type 8) and waits for an **echo reply** (type 0). The `ttl` in each reply line is the value the *reply* had when it arrived, so if the remote started at 64 and the reply shows 56, it crossed about 8 routers. Your own router, one hop away, answers with `ttl=64`, since nothing decremented it. [Reachability and path](#net-reach/ping) works with both tools.",
    "line": 265
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": "1",
-    "filled": true
-   },
-   "code": "$ ping -c 3 192.168.1.1\nPING 192.168.1.1 (192.168.1.1): 56 data bytes\n64 bytes from 192.168.1.1: icmp_seq=0 ttl=64 time=2.100 ms\n64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=2.470 ms\n64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=1.890 ms\n\n--- 192.168.1.1 ping statistics ---\n3 packets transmitted, 3 packets received, 0.0% packet loss\nround-trip min/avg/max/stddev = 1.890/2.153/2.470/0.240 ms",
-   "line": 267
-  },
-  {
-   "t": "p",
-   "text": "The router one hop away shows `ttl=64`, since nothing decremented it. A host across the internet shows less, because every router on the way subtracted 1.",
-   "line": 271
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "The routing table",
-   "id": "the-routing-table",
-   "line": 273
-  },
-  {
-   "t": "p",
-   "text": "`netstat -rn` prints the kernel's routing table. Each row says \"to reach addresses matching Destination, send the packet to Gateway through interface Netif\". When several rows match, the most specific (longest prefix) wins; `default` matches everything and is the last resort.",
-   "line": 275
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": "1",
-    "filled": true
-   },
-   "code": "$ netstat -rn\nRouting tables\n\nInternet:\nDestination        Gateway            Flags               Netif Expire\ndefault            192.168.1.1        UGScg                 en0       \n127                127.0.0.1          UCS                   lo0       \n127.0.0.1          127.0.0.1          UH                    lo0       \n169.254            link#14            UCS                   en0      !\n192.168.1          link#14            UCS                   en0      !\n192.168.1.1/32     link#14            UCS                   en0      !\n192.168.1.1        a4:2b:b0:5c:11:9   UHLWIir               en0   1198\n192.168.1.23/32    link#14            UCS                   en0      !\n192.168.1.255      ff:ff:ff:ff:ff:ff  UHLWbI                en0      !",
-   "line": 277
-  },
-  {
-   "t": "cmd",
-   "name": "netstat -rn",
-   "cat": "net-info",
-   "os": "mac",
-   "sum": "Print the routing table: where the kernel sends packets for each destination.",
-   "syntax": "netstat -rn [-f inet | -f inet6]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`-r` selects the routing tables and `-n` prints numeric addresses instead of looking up host names, which keeps the output fast and unambiguous. The table has an IPv4 section (`Internet:`) and an IPv6 section (`Internet6:`). Use `-f inet` to see only IPv4.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Each row has a **Destination** (a network, a host or `default`), a **Gateway** (the next hop, or `link#N` for directly attached networks, meaning \"deliver on that interface using ARP\"), **Flags** and the interface (**Netif**). The flags you need first: `U` the route is up, `G` it goes through a gateway, `H` the destination is a single host, `S` it was added statically, and `L` it holds a link-layer (MAC) address, which marks an ARP entry. The other letters describe cloning and interface scoping, and `man netstat` lists them all.",
-     "line": 3
-    }
-   ],
-   "tags": [],
-   "see": [
-    "ifconfig (intro)",
-    "arp -a"
-   ],
-   "flags": [
-    {
-     "f": "-r",
-     "d": "Show routing tables."
-    },
-    {
-     "f": "-n",
-     "d": "Show numbers, not names."
-    },
-    {
-     "f": "-f inet",
-     "d": "Only IPv4 routes (`inet6` for IPv6)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Show the routing table",
-     "code": "netstat -rn",
-     "out": "",
-     "anat": null,
-     "line": 293
-    },
-    {
-     "kind": "ex",
-     "desc": "Show only IPv4",
-     "code": "netstat -rn -f inet",
-     "out": "",
-     "anat": null,
-     "line": 295
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print only the default gateway",
-     "code": "netstat -rn -f inet | awk '/^default/ {print $2}'",
-     "out": "",
-     "anat": null,
-     "line": 297
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print the interface used for the default route",
-     "code": "netstat -rn -f inet | awk '/^default/ {print $4}'",
-     "out": "",
-     "anat": null,
-     "line": 299
-    }
-   ],
-   "gotchas": [
-    "A row labeled `192.168.1` stands for `192.168.1.0/24`; netstat drops trailing zero octets. `192.168.1.1/32` is a host route.",
-    "The first column prints `default`, but IPv6 also has a `default` row. Without `-f inet` an `awk '/^default/'` filter prints both."
-   ],
-   "notes": [],
-   "line": 281,
-   "id": "netstat-rn"
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": "1",
-    "filled": true
-   },
-   "code": "$ route -n get default\n   route to: default\ndestination: default\n       mask: default\n    gateway: 192.168.1.1\n  interface: en0\n      flags: <UP,GATEWAY,DONE,STATIC,PRCLONING,GLOBAL>\n recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire\n       0         0         0         0         0         0      1500         0 ",
-   "line": 308
   },
   {
    "t": "h",
@@ -924,22 +632,8 @@
   },
   {
    "t": "p",
-   "text": "The client has no IP address yet, so the first message goes to the broadcast address from source `0.0.0.0`, clients use UDP port 68 and servers port 67. The ACK carries the settings that matter: the **subnet mask**, the **default gateway** (router), the **DNS servers**, a **search domain**, and the **lease time**. The client starts renewing at half the lease. If no server answers, macOS gives itself a **link-local** address in `169.254.0.0/16`, a sign that DHCP failed, and one you will learn to recognize in [Troubleshooting](#troubleshoot).",
+   "text": "The client has no IP address yet, so the first message goes to the broadcast address from source `0.0.0.0`, clients use UDP port 68 and servers port 67. The ACK carries the settings that matter: the **subnet mask**, the **default gateway** (router), the **DNS servers**, a **search domain**, and the **lease time**. The client starts renewing at half the lease. If no server answers, macOS gives itself a **link-local** address in `169.254.0.0/16`, a sign that DHCP failed, and one you will learn to recognize in [Troubleshooting](#troubleshoot). [See your own network](#net-local/ipconfig) reads the ACK that your Mac received.",
    "line": 366
-  },
-  {
-   "t": "p",
-   "text": "On a Mac you can read the ACK your interface received:",
-   "line": 368
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sample": "1"
-   },
-   "code": "$ ipconfig getpacket en0\nop = BOOTREPLY\nyiaddr = 192.168.1.23\nchaddr = f0:18:98:3a:6d:21\noptions:\nOptions count is 8\ndhcp_message_type (uint8): ACK 0x5\nserver_identifier (ip): 192.168.1.1\nlease_time (uint32): 0x15180\nsubnet_mask (ip): 255.255.255.0\nrouter (ip_mult): {192.168.1.1}\ndomain_name_server (ip_mult): {192.168.1.1}",
-   "line": 370
   },
   {
    "t": "h",
@@ -1020,100 +714,8 @@
   },
   {
    "t": "p",
-   "text": "IPv6 does the same job with **NDP** (Neighbor Discovery), seen with `ndp -an`. Look at your own cache:",
+   "text": "IPv6 does the same job with **NDP** (Neighbor Discovery). [See your own network](#net-local/neighbours) shows both caches on your Mac.",
    "line": 430
-  },
-  {
-   "t": "cmd",
-   "name": "arp -a",
-   "cat": "net-info",
-   "os": "mac",
-   "sum": "Show the ARP cache: the IP-to-MAC mappings your Mac has learned on the local network.",
-   "syntax": "arp [-a] [-n] [-i interface] [host]    arp -d host",
-   "how": [
-    {
-     "t": "p",
-     "text": "`arp -a` lists every entry. Each line gives a host name (or `?` when there is none), the IP address in parentheses, the MAC address, the interface and flags such as `ifscope` and `[ethernet]`. Only addresses your Mac has recently talked to appear, so an empty-looking cache just means it has been quiet. Pinging a host first forces an entry. `-n` skips the reverse DNS lookups that can make `arp -a` slow.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "ifconfig (intro)",
-    "netstat -rn"
-   ],
-   "flags": [
-    {
-     "f": "-a",
-     "d": "Display all entries."
-    },
-    {
-     "f": "-n",
-     "d": "Show numeric addresses, with no name lookups."
-    },
-    {
-     "f": "-i IF",
-     "d": "Limit to one interface."
-    },
-    {
-     "f": "-d HOST",
-     "d": "Delete the entry for a host (needs `sudo`; it is simply relearned)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Show the whole cache without name lookups",
-     "code": "arp -an",
-     "out": "",
-     "anat": null,
-     "line": 447
-    },
-    {
-     "kind": "ex",
-     "desc": "Show the entry for one host",
-     "code": "arp -n {{gateway}}",
-     "out": "",
-     "anat": null,
-     "line": 449
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the IP and MAC pairs",
-     "code": "arp -an | awk '{print $2, $4}' | tr -d '()'",
-     "out": "",
-     "anat": null,
-     "line": 451
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count the neighbors your Mac currently knows",
-     "code": "arp -an | grep -vc incomplete",
-     "out": "",
-     "anat": [
-      {
-       "tok": "arp",
-       "exp": "show or change the ARP cache"
-      },
-      {
-       "tok": "-a",
-       "exp": "all entries"
-      },
-      {
-       "tok": "-n",
-       "exp": "numeric: no host name lookups"
-      }
-     ],
-     "line": 453
-    }
-   ],
-   "gotchas": [
-    "macOS prints MAC octets without leading zeros: `a4:2b:b0:5c:11:9` is `a4:2b:b0:5c:11:09`. Matching a MAC with a pattern needs to allow one-digit octets.",
-    "The broadcast entry `ff:ff:ff:ff:ff:ff` is normal. Entries marked `(incomplete)` mean nobody answered the ARP request."
-   ],
-   "notes": [],
-   "line": 436,
-   "id": "arp-a"
   },
   {
    "t": "h",
@@ -1167,131 +769,8 @@
   },
   {
    "t": "p",
-   "text": "DNS usually travels over **UDP port 53** (TCP is used for large answers), and the resolver also supports encrypted forms, DoT and DoH. A name can have several kinds of **record**: `A` (IPv4 address), `AAAA` (IPv6), `CNAME` (alias to another name), `MX` (mail servers), `NS` (the domain's name servers) and `TXT` (free text, widely used for verification and email policy). [DNS](#dns) gives each of them a chapter section. Ask for one now:",
+   "text": "DNS usually travels over **UDP port 53** (TCP is used for large answers), and the resolver also supports encrypted forms, DoT and DoH. A name can have several kinds of **record**: `A` (IPv4 address), `AAAA` (IPv6), `CNAME` (alias to another name), `MX` (mail servers), `NS` (the domain's name servers) and `TXT` (free text, widely used for verification and email policy). [DNS](#dns) gives each of them a chapter section. It also shows how to ask for one with `dig`.",
    "line": 479
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": "1",
-    "filled": true
-   },
-   "code": "$ dig example.com\n\n; <<>> DiG 9.10.6 <<>> example.com\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 41872\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;example.com.\t\t\tIN\tA\n\n;; ANSWER SECTION:\nexample.com.\t\t300\tIN\tA\t93.184.216.34\n\n;; Query time: 14 msec\n;; SERVER: 192.168.1.1#53(192.168.1.1)\n;; WHEN: Thu Oct 08 09:41:00 BST 2026\n;; MSG SIZE  rcvd: 76\n",
-   "line": 481
-  },
-  {
-   "t": "p",
-   "text": "Read the output top to bottom: the header says the query succeeded (`status: NOERROR`) and how many records came back; the **QUESTION** section echoes what was asked (the name, class `IN`, type `A`); the **ANSWER** section holds the record, with `300` as its TTL in seconds, then the address; and the footer shows how long it took and which server answered (`SERVER: 192.168.1.1#53`, your resolver). A second query for the same name within five minutes is answered from the resolver's cache, and the TTL shown counts down.",
-   "line": 485
-  },
-  {
-   "t": "cmd",
-   "name": "dig (intro)",
-   "cat": "net-dns",
-   "os": "mac",
-   "sum": "Ask a DNS server a question and print the full answer.",
-   "syntax": "dig [@server] name [type] [+option ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`dig` sends a DNS query to a server you choose (`@1.1.1.1`) or to the resolver your Mac is configured with, and prints the whole reply: header flags, question, answer, authority and additional sections, and statistics. `type` selects the record (`A` by default, or `AAAA`, `MX`, `NS`, `TXT`). Options starting with `+` control the output: `+short` prints only the answer data, and `+noall +answer` prints only the answer section with its TTLs.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Because `dig` talks to a resolver directly, it shows what DNS says, which can differ from what the system resolver in your applications uses (a hosts file entry, or an mDNS name). [DNS](#dns) covers `dig` in full.",
-     "line": 3
-    }
-   ],
-   "tags": [],
-   "see": [
-    "curl -v",
-    "ifconfig (intro)"
-   ],
-   "flags": [
-    {
-     "f": "+short",
-     "d": "Print only the answer data, one record per line."
-    },
-    {
-     "f": "+noall +answer",
-     "d": "Print only the answer section, with TTLs."
-    },
-    {
-     "f": "@SERVER",
-     "d": "Ask this server instead of the configured resolver."
-    },
-    {
-     "f": "-x ADDR",
-     "d": "Reverse lookup: the name for an IP address."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Look up an IPv4 address",
-     "code": "dig {{domain}}",
-     "out": "",
-     "anat": null,
-     "line": 500
-    },
-    {
-     "kind": "ex",
-     "desc": "Ask a specific public resolver for the address only",
-     "code": "dig @1.1.1.1 +short {{domain}}",
-     "out": "",
-     "anat": null,
-     "line": 502
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print the first address only",
-     "code": "dig +short {{domain}} | head -1",
-     "out": "",
-     "anat": null,
-     "line": 504
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print the TTL of the answer",
-     "code": "dig +noall +answer {{domain}} | awk '{print $2}'",
-     "out": "",
-     "anat": null,
-     "line": 506
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find your public IP address by asking a resolver that echoes it",
-     "code": "dig +short myip.opendns.com @resolver1.opendns.com",
-     "out": "",
-     "anat": [
-      {
-       "tok": "dig",
-       "exp": "the DNS lookup tool"
-      },
-      {
-       "tok": "@1.1.1.1",
-       "exp": "ask this server directly"
-      },
-      {
-       "tok": "+short",
-       "exp": "print only the answer data"
-      },
-      {
-       "tok": "{{domain}}",
-       "exp": "the name to look up"
-      }
-     ],
-     "line": 508
-    }
-   ],
-   "gotchas": [
-    "`dig` does not use macOS's own resolver, so it ignores `/etc/hosts` and `.local` names. If `dig` works and an app fails, the problem is in the system resolver path, not in DNS."
-   ],
-   "notes": [],
-   "line": 487,
-   "id": "dig-intro"
   },
   {
    "t": "h",
@@ -1383,35 +862,62 @@
    "line": 568
   },
   {
+   "t": "p",
+   "text": "Encryption alone is not enough. Your Mac must also know that the other end is the real `example.com`, and not somebody in between. Four ideas, each built on the one before, solve this:"
+  },
+  {
    "t": "ol",
    "items": [
     {
-     "text": "**ClientHello**: the client lists the TLS versions and cipher suites it supports, sends a fresh random value and a key-exchange share, and names the site it wants in the **SNI** field (so a server with many sites can pick the right certificate).",
+     "text": "A **key pair** is two keys that belong together. The server keeps the **private key** secret and gives the **public key** to everyone.",
      "children": []
     },
     {
-     "text": "**ServerHello and certificate**: the server picks the parameters, sends its own key share and a **certificate** chain. The certificate binds a host name to a public key and is signed by a certificate authority (CA).",
+     "text": "A **signature** is made with the private key, and anyone can check it with the public key. If it fits, the owner of the private key signed exactly this text, and nobody has changed it since.",
      "children": []
     },
     {
-     "text": "**Verification**: the client checks that the chain leads to a CA it trusts (macOS keeps a list in the system keychain), that the certificate has not expired, and that the host name matches.",
+     "text": "A **certificate** is a signed document. It says which public key belongs to which host name, and from when until when.",
      "children": []
     },
     {
-     "text": "**Key derivation**: both sides combine key shares (an ephemeral Diffie-Hellman exchange) into the same secret key without ever sending it. Because the key is ephemeral, recording the traffic and stealing the server's key later does not decrypt it (**forward secrecy**).",
-     "children": []
-    },
-    {
-     "text": "**Encrypted data**: everything after the handshake, HTTP included, is encrypted and integrity-protected with a fast symmetric cipher.",
+     "text": "A **certificate authority** (CA) signs certificates. macOS keeps a list of the CAs that it trusts in the system keychain. A CA seldom signs with its own **root** certificate: the root signs an **intermediate** certificate, and the intermediate signs the certificate of the server, the **leaf**. This line of signatures is the **chain**.",
      "children": []
     }
-   ],
-   "line": 570
+   ]
   },
   {
    "t": "p",
-   "text": "TLS 1.3 needs one round trip for this, and a returning client can resume with less. An observer on the path still sees the IP addresses, the connection timing and size, and normally the SNI host name, but not the URL path, the headers or the content.",
-   "line": 576
+   "text": "When your Mac opens the connection, the server sends its leaf and the intermediate certificates. Your Mac then makes four checks:"
+  },
+  {
+   "t": "ol",
+   "items": [
+    {
+     "text": "The chain leads to a CA that it trusts, and every signature in the chain is valid.",
+     "children": []
+    },
+    {
+     "text": "The host name that you asked for is one of the names in the certificate.",
+     "children": []
+    },
+    {
+     "text": "Today lies between the first and the last day of the certificate.",
+     "children": []
+    },
+    {
+     "text": "The server has the private key that belongs to the certificate. It proves this by signing the messages of this connection.",
+     "children": []
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "If one check fails, the client stops. If all four pass, both sides agree on a fresh secret key, and everything after that is encrypted, HTTP included. This opening exchange is the **TLS handshake**. With TLS 1.3 it takes one round trip."
+  },
+  {
+   "t": "p",
+   "text": "SSH and WireGuard, later in this part, also use key pairs, but no certificates: there you tell each side yourself which public key to trust. [HTTP and TLS](#http/tls) shows the handshake message by message and looks at real certificates. [TLS](#tls) and [Digital Certificates and PKI](#crypto-pki) go deeper."
   },
   {
    "t": "p",
@@ -1429,121 +935,8 @@
    "line": 580
   },
   {
-   "t": "cmd",
-   "name": "curl -v",
-   "cat": "net-http",
-   "os": "mac",
-   "sum": "Fetch a URL and print the details of the exchange: connection steps, request headers and response headers.",
-   "syntax": "curl [-v] [-I] [-s] [-o file] [-L] url",
-   "how": [
-    {
-     "t": "p",
-     "text": "`curl` performs the whole stack in one command: it resolves the name, opens a TCP connection, optionally runs a TLS handshake, sends an HTTP request and prints the response body to stdout. With `-v` (verbose) it also prints the conversation on stderr, each line starting with a marker: `*` for curl's own notes (DNS, connecting, TLS), `>` for lines it **sent**, and `<` for lines it **received**. Everything without a marker is the body.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Because the diagnostics go to stderr and the body to stdout, you can separate them in a pipeline. [HTTP and TLS](#http) covers curl in depth.",
-     "line": 3
-    }
-   ],
-   "tags": [],
-   "see": [
-    "dig (intro)",
-    "arp -a"
-   ],
-   "flags": [
-    {
-     "f": "-v",
-     "d": "Verbose: show connection details, request and response headers."
-    },
-    {
-     "f": "-I",
-     "d": "Send a HEAD request and print only the response headers."
-    },
-    {
-     "f": "-s",
-     "d": "Silent: no progress meter (add `-S` to still show errors)."
-    },
-    {
-     "f": "-o FILE",
-     "d": "Write the body to FILE instead of the terminal (`-o /dev/null` discards it)."
-    },
-    {
-     "f": "-L",
-     "d": "Follow redirects."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Watch a request and its response",
-     "code": "curl -v http://{{host}}",
-     "out": "",
-     "anat": null,
-     "line": 598
-    },
-    {
-     "kind": "ex",
-     "desc": "Fetch only the response headers",
-     "code": "curl -sI http://{{host}}",
-     "out": "",
-     "anat": null,
-     "line": 600
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show only the conversation lines, hiding the page",
-     "code": "curl -sv http://{{host}} -o /dev/null 2>&1 | grep '^[<>*]'",
-     "out": "",
-     "anat": null,
-     "line": 602
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print only the status line",
-     "code": "curl -sI http://{{host}} | head -1",
-     "out": "",
-     "anat": [
-      {
-       "tok": "curl",
-       "exp": "the HTTP client"
-      },
-      {
-       "tok": "-sv",
-       "exp": "silent progress meter, but verbose conversation"
-      },
-      {
-       "tok": "http://{{host}}",
-       "exp": "the URL: scheme, then host"
-      },
-      {
-       "tok": "-o /dev/null",
-       "exp": "throw the body away"
-      },
-      {
-       "tok": "2>&1",
-       "exp": "send stderr (where -v writes) into the pipe"
-      },
-      {
-       "tok": "| grep '^[<>*]'",
-       "exp": "keep lines that begin with *, > or <"
-      }
-     ],
-     "line": 604
-    }
-   ],
-   "gotchas": [
-    "`curl -v | grep` sees nothing useful, because `-v` writes to stderr. Add `2>&1`, and discard the body with `-o /dev/null` so it does not flood the output.",
-    "Exact wording of the `*` lines varies between curl versions and between the TLS libraries curl was built with. The `>` and `<` lines are protocol text and do not change."
-   ],
-   "notes": [],
-   "line": 584,
-   "id": "curl-v"
-  },
-  {
    "t": "p",
-   "text": "Label the transcript. The `*` lines before the first `>` are the lower layers working: the name was resolved (DNS), a TCP connection was opened to port 80 (transport). The `>` lines are the HTTP request your Mac sent, and the `<` lines are the server's reply. Everything after the blank `<` line is the page.",
+   "text": "Label the transcript. The `*` lines before the first `>` are the lower layers working: the name was resolved (DNS), a TCP connection was opened to port 80 (transport). The `>` lines are the HTTP request your Mac sent, and the `<` lines are the server's reply. Everything after the blank `<` line is the page. [HTTP and TLS](#http/curl) covers `curl` in depth.",
    "line": 618
   },
   {
@@ -1651,7 +1044,7 @@
      "children": []
     },
     {
-     "text": "**Negotiate TLS.** ClientHello with SNI, the server's certificate, key exchange, then encrypted data. *Application/transport boundary. Tools: `curl -v`, `openssl s_client`.*",
+     "text": "**Negotiate TLS.** The browser names the host that it wants, the server sends its certificate, the browser makes the four checks, and both agree on a key. From here on everything is encrypted. *Application/transport boundary. Tools: `curl -v`, `openssl s_client`.*",
      "children": []
     },
     {
@@ -1980,17 +1373,6 @@
      "line": 875
     },
     {
-     "q": "What does the netmask `0xffffff00` in an ifconfig line mean?",
-     "options": [],
-     "answers": [
-      "/24",
-      "24",
-      "255.255.255.0"
-     ],
-     "why": "Six `f` digits are 24 one-bits, a /24 network, written 255.255.255.0 in dotted form.",
-     "line": 881
-    },
-    {
      "q": "A reply from a host shows `ttl=56`. Assuming it started at 64, about how many routers did it cross?",
      "options": [
       {
@@ -2050,7 +1432,7 @@
   },
   {
    "t": "p",
-   "text": "The practice terminal knows the lab network (`192.168.1.0/24`) and answers `ifconfig`, `arp`, `netstat`, `route`, `dig`, `curl` and `ping` with canned output. Repeat the commands from this chapter there, then combine them with `awk` and `grep` as you will in [See your own network](#net-local).",
+   "text": "The practice terminal knows the lab network (`192.168.1.0/24`) and answers with canned output. Run `curl -v http://example.com` there and name the layer behind each line, as in the first exercise. The chapters after this one use the same terminal for `ifconfig`, `netstat`, `arp`, `ping` and `dig`.",
    "line": 902
   },
   {
@@ -2070,7 +1452,7 @@
   },
   {
    "t": "p",
-   "text": "You have the whole stack in outline. Continue to [Addressing and subnets](#addressing), where the IP addresses and masks you just read become something you can calculate by hand.",
+   "text": "You have the whole stack in outline. Continue to [Addressing and subnets](#addressing), where the IP addresses and masks from this chapter become something you can calculate by hand.",
    "line": 908
   }
  ],
@@ -2179,6 +1561,10 @@
    "term": "TLS",
    "def": "Transport Layer Security: encryption and server authentication on top of TCP",
    "line": 929
+  },
+  {
+   "term": "key pair",
+   "def": "A private key that its owner keeps secret and a public key that everyone may have; what one signs, the other can check"
   },
   {
    "term": "certificate",
