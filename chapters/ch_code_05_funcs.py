@@ -45,13 +45,16 @@ blocks = [
           5: 'A second call: the same instructions run again from the top.',
           ('ret', 2): 'The function has no more lines, so it is finished. The frame goes away and the arrow goes back to where the call was made.',
           'end': 'Two calls, one definition. If you change the message in the function, both calls change.'}),
+    CALLOUT('gotcha', 'Common mistakes with define and call', '''Defining a function and never calling it: nothing happens, and it can look as if the program is broken. Writing the name without brackets (`greet` instead of `greet()`) does not call it.
+    Calling a function before it is defined (in Python, above the `def`) is an error. In Python, forgetting the indent on the body, or the colon after the brackets.'''),
 
     H2('Inputs: parameters', 'params'),
     P('''A function that always does exactly the same thing is limited. `move()` moves one square, but what if you wanted to walk
     *n* squares? A function can receive values. In the definition, the names in the brackets are its **parameters**: placeholder
     boxes that don’t hold anything yet.'''),
     P('''In the call, the values you put in the brackets are the **arguments**. When the call starts, each parameter receives the
-    value of the matching argument and keeps it for the length of the call. Watch the boxes `robot` and `energy` appear inside the
+    value of the matching argument. From then on the parameter is an ordinary box that belongs to the call: the function can read
+    it or put a new value in it, and the box disappears when the call ends. Watch the boxes `robot` and `energy` appear inside the
     function, with different contents each time.'''),
     STEP('Calling with different values',
          '''
@@ -259,8 +262,10 @@ blocks = [
     CALLOUT('deep', 'The rule of three', '''If you copy the same lines for the third time, make them a function. Once is a draft, twice is a coincidence, three times is a pattern, and a pattern wants a name.'''),
 
     H2('Common mistakes', 'mistakes'),
-    CALLOUT('gotcha', 'Common mistakes with define and call', '''Defining a function and never calling it: nothing happens, and it can look as if the program is broken. Writing the name without brackets (`greet` instead of `greet()`) does not call it.
-    Calling a function before it is defined (in Python, above the `def`) is an error. In Python, forgetting the indent on the body, or the colon after the brackets.'''),
+    P('''Two boxes earlier in this chapter list the slips that catch most people: "Common mistakes with define and call", next to
+    the first stepper, and "Printing is not returning", in the section on `return`. When a mission fails, start with them. If a
+    function you wrote seems to do nothing, check that the program calls it, with brackets. If its answer seems to disappear,
+    check that the function uses `return` rather than `print` or `say`.'''),
 
     H2('Practice', 'practice'),
     EX('code-5-ex-area', 'An area function', 'py',

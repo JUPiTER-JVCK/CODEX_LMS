@@ -58,7 +58,9 @@ blocks = [
     P('''Change the 3 to 5, then to 0. What do you expect, and what happens? A loop that runs zero times is legal, and very often
     it’s exactly right.'''),
     P('''`range` can also take two numbers: where to start and where to stop. `range(1, 6)` starts at 1 and stops *before* 6, so it
-    gives 1, 2, 3, 4 and 5. You’ll use that form later in this chapter.'''),
+    gives 1, 2, 3, 4 and 5. In JavaScript the start and the stop are written into the loop itself:
+    `for (let n = 1; n < 6; n++)` gives the same five numbers, and so does `n <= 5`. The accumulator stepper later in this chapter
+    uses `range(1, 6)` in Python and `n <= 5` in JavaScript.'''),
 
     H2('The while loop: repeat while something is true', 'while'),
     P('''Sometimes you don’t know in advance how many rounds you need. Bit should keep moving *while the way ahead is clear*,
@@ -282,7 +284,7 @@ blocks = [
     CHECK('code-4-ch-checkpoint', 'Loops checkpoint',
           Q('How many values does `range(4)` produce, and what are they?',
             [('Four: 0, 1, 2, 3', True), ('Four: 1, 2, 3, 4', False), ('Five: 0, 1, 2, 3, 4', False), ('Three: 1, 2, 3', False)],
-            'Counting starts at zero and stops *before* the number you give. `range(n)` always produces n values.'),
+            'Counting starts at zero and stops *before* the number you give. For any positive whole number n, `range(n)` produces n values.'),
           Q('When should you choose `while` over `for`?',
             [('When you repeat until something happens and do not know how many rounds that takes', True), ('Whenever you want the program to run faster', False), ('When you have more than ten rounds', False), ('Never: `for` can always do it better', False)],
             '`for` suits a known count or a collection; `while` suits "keep going until". Bit walking until the wall is in front of it is the classic `while`.'),
@@ -295,7 +297,7 @@ blocks = [
 
     H2('Key terms and what comes next', 'next'),
     P('''Loops will show up in everything from here. They’re how you go through the lines of a file, the packets in a capture and
-    the devices on a network. The [Shell Scripting](#scripting) chapter has `for` and `while` loops that read much like these.'''),
+    the devices on a network. The [Shell Scripting](#scripting) chapter already has `for` and `while` loops that read much like these.'''),
     P('''The battery trail put a decision inside a loop, and that combination is where most real programs live. [Python Control Flow](#py-flow)
     takes everything here further. If a loop in the Python chapters looks odd, that chapter explains `enumerate` and `zip`, and
     [Python Data Structures](#py-data) explains comprehensions.'''),
@@ -329,7 +331,7 @@ CHAPTER = chapter('code-loops', 'Loops',
 CHAPTER['needs'] = ['code-vars', 'code-decide']
 CHAPTER['summary'] = [
     'A `for` loop repeats a block a known number of times or once for each item, and a `while` loop repeats it as long as its condition is true.',
-    '`range(n)` gives n values starting at 0, so the last one is n - 1.',
+    'For a positive whole number n, `range(n)` gives n values starting at 0, so the last one is n - 1. `range(0)` gives none.',
     'A `while` loop needs something in its block that moves it towards its end, or it never stops.',
     'An accumulator starts at a neutral value and is updated in every round to build up a sum, a count or another result.',
     'A nested loop runs completely for every round of the outer loop, so the numbers of rounds multiply.',

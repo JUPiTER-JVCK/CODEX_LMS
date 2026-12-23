@@ -314,7 +314,7 @@ blocks = [
             'That is what a decision is for: the same instructions give the right answer when the situation changes.')),
 
     H2('Key terms and what comes next', 'next'),
-    P('''You can see the same `if` in [Shell Scripting](#scripting), which writes it as `if [[ ... ]]; then`. It comes back in
+    P('''You have already met the same `if` in [Shell Scripting](#scripting), which writes it as `if [[ ... ]]; then`. It comes back in
     [Python Control Flow](#py-flow), which covers `match` and conditional expressions on top of what you’ve learned here.'''),
     P('''Decisions let one program handle many situations, but you still have to tell Bit to move every single square. Moving
     forty squares takes forty `move()` lines, unless the program can do something **again and again**. In the
