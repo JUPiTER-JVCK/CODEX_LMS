@@ -70,20 +70,20 @@ net-local-pr-netinfo-zsh-and-the-first-lan-inventory,project,net-local/practice,
 cmd-curl curl,card,http/curl,http/curl,changed,The list See names no card curl -v any more
 af2e4f23a14c,paragraph,http/tls,http/tls,merged,Same paragraph; it points to the primer in networks/web (C7)
 3b99051d7a93,paragraph,http/tls,http/tls,merged,"Same paragraph, with forward secrecy and what an observer still sees"
-f79bce2da2a3,paragraph,http/tls,networks/web,merged,C7: the primer says what a certificate and a CA are; the chain and the root store stay in http/tls
+f79bce2da2a3,paragraph,http/tls,networks/web,merged,"C7: the primer says what a certificate, a CA, the chain and the root store are; http/tls keeps one sentence on certificate and CA, the SAN rule and the exit statuses"
 7cdd8d2b181f,list,http/tls,networks/web,merged,C7: the four checks stand in the primer
 a65aa12f89a9,paragraph,vpn/mtu,net-reach/mtu,merged,C25: probing the path is explained there; the numbers of the tunnel stay here
 040c9bfe3723,paragraph,vpn/wireguard,vpn/wireguard,merged,Same paragraph; the key pair links to the primer
-cf5e43077433,paragraph,vpn/ipsec,ipsec/where,merged,C8: the parts of IPsec are listed there; one paragraph stays
+cf5e43077433,paragraph,vpn/ipsec,ipsec/where,merged,C9: the parts of IPsec are listed there; one paragraph stays
 4f2f222ed244,callout,vpn/ipsec,vpn/ipsec,merged,"Same tip; it names the two examples, strongSwan and Cisco"
-eb60fe650483,list,vpn/ipsec,ipsec/modes,merged,"C8: tunnel mode, transport mode and security associations are explained there and in ipsec/sa"
-ec27dffe4e96,paragraph,vpn/ipsec,ipsec/config,merged,C8: the Cisco example and its introduction were moved there
-48dc72b30e92,paragraph,vpn/ipsec,ipsec/safe,merged,C8: which old algorithms Apple refuses stands there; the sentence on the built-in clients stays in vpn/ipsec
+eb60fe650483,list,vpn/ipsec,ipsec/modes,merged,"C9: tunnel mode, transport mode and security associations are explained there and in ipsec/sa"
+ec27dffe4e96,paragraph,vpn/ipsec,ipsec/config,merged,C9: the Cisco example and its introduction were moved there
+48dc72b30e92,paragraph,vpn/ipsec,ipsec/safe,merged,C9: which old algorithms Apple refuses stands there; the sentence on the built-in clients stays in vpn/ipsec
 c9d810fae98c,paragraph,vpn/openvpn,vpn/openvpn,merged,Same paragraph; the certificates link to the primer
 eb6b8c6ba000,anatomy,troubleshoot/ladder,net-reach/mtu,merged,C25: ping -D -s 1472 is explained there and in the card ping -D
 033412c23c25,paragraph,troubleshoot/signatures,net-reach/mtu,merged,C25: payload plus 28 bytes is explained there; the fix and the link stay
-746df9cb840f,paragraph,troubleshoot/timing,troubleshoot/timing,merged,C9: http/timing explains the variables; the list of what each slow column means stays
-cmd-curl-w curl -w,card,troubleshoot/timing,http/timing,merged,C9: second card of one command; http/timing has the card curl -w with every variable
+746df9cb840f,paragraph,troubleshoot/timing,troubleshoot/timing,merged,C8: http/timing explains the variables; the list of what each slow column means stays
+cmd-curl-w curl -w,card,troubleshoot/timing,http/timing,merged,C8: second card of one command; http/timing has the card curl -w with every variable
 a9182b32dc50,paragraph,ipsec,ipsec,merged,"New opening: the chapter takes in the Cisco example, and the link leads to vpn"
 2bb32ffb606a,paragraph,ipsec/config,ipsec/config,merged,Same paragraph; it announces the second example
-security association,term,vpn,ipsec,dropped,C8: ipsec defines SA (security association) in its glossary
+security association,term,vpn,ipsec,dropped,C9: ipsec defines SA (security association) in its glossary

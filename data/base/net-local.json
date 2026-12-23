@@ -576,7 +576,7 @@
   },
   {
    "t": "p",
-   "text": "Current macOS releases can use a **private Wi-Fi address**: a random MAC address per network, instead of the factory-burned one. You see this when `ifconfig en0` shows an `ether` value that does not match the one in `networksetup -listallhardwareports`. It matters in three places: DHCP reservations on your router (the reservation must use the private MAC), MAC filtering, and every `arp` table on the network, which shows the private address.",
+   "text": "Current macOS releases can use a **private Wi-Fi address** ([MAC addresses](#networks/mac-addresses)): a random MAC address per network, instead of the factory-burned one. You see this when `ifconfig en0` shows an `ether` value that does not match the one in `networksetup -listallhardwareports`. It matters in three places: DHCP reservations on your router (the reservation must use the private MAC), MAC filtering, and every `arp` table on the network, which shows the private address.",
    "line": 205
   },
   {
@@ -985,7 +985,7 @@
     },
     {
      "kind": "pipe",
-     "desc": "Which interface would reach a given address?",
+     "desc": "Print only the interface that would reach an address",
      "code": "route -n get {{ip}} | awk '/interface:/ {print $2}'",
      "out": "",
      "anat": [

@@ -28,7 +28,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Open Terminal and run `ifconfig en0 | grep 'inet '`. You will see something like `inet 192.168.1.23 netmask 0xffffff00 broadcast 192.168.1.255`. By the end of this chapter you will be able to say, from that one line, how many hosts the network holds, what its first and last usable addresses are, and why `broadcast` is what it is.",
+     "text": "Open Terminal and run `ifconfig en0 | grep 'inet '`. `ifconfig` prints the settings of a network interface, and `grep` keeps the line with your IPv4 address. You will see something like `inet 192.168.1.23 netmask 0xffffff00 broadcast 192.168.1.255`. By the end of this chapter you will be able to say, from that one line, how many hosts the network holds, what its first and last usable addresses are, and why `broadcast` is what it is.",
      "line": 1
     }
    ],

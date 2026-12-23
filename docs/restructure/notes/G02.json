@@ -47,21 +47,21 @@
   },
   {
    "file": "data/base/dns.json",
-   "old": "A missing name is a quick reply with status NXDOMAIN.\"\n   ],",
-   "new": "A missing name is a quick reply with status NXDOMAIN.\",\n    \"`dig` does not use macOS's own resolver, so it ignores `/etc/hosts` and `.local` names. If `dig` works and an app fails, the problem is in the system resolver path, not in DNS.\"\n   ],",
-   "why": "C4: the trap of the card dig (intro), word for word. The second trap of dig says the first half of it; the names in .local and the second sentence are new there"
+   "old": "`dig` does not read `/etc/hosts` and does not append search domains (`+nosearch` is the default). A short name like `pi` returns nothing even though `ping pi` works.",
+   "new": "`dig` does not use macOS's own resolver: it does not read `/etc/hosts`, knows no `.local` names and does not append search domains (`+nosearch` is the default). A short name like `pi` returns nothing even though `ping pi` works. If `dig` works and an app fails, the problem is in the system resolver path, not in DNS.",
+   "why": "C4: the trap of the card dig (intro), joined with the second trap of dig, which says the first half of it"
   },
   {
    "file": "chapters/ch_wl_01_wifi.py",
    "old": "Every device in range on a channel shares it, and only one can transmit at a time,",
-   "new": "[How Networks Work](#networks/link) draws the channels to scale. Every device in range on a channel shares it, and only one can transmit at a time,",
+   "new": "[How Networks Work](#networks/wi-fi-in-one-section) draws the channels to scale. Every device in range on a channel shares it, and only one can transmit at a time,",
    "why": "F4: the drawing of the channels stays in networks, and wifi had no link to it"
   },
   {
    "file": "chapters/ch_2_apis.py",
    "old": "has the same effect as doing it once. `GET`, `PUT` and `DELETE` are idempotent by design,",
    "new": "has the same effect as doing it once. The [table of methods](#http/methods) in HTTP and TLS marks which ones are. `GET`, `PUT` and `DELETE` are idempotent by design,",
-   "why": "C9: the home of the methods is http/methods"
+   "why": "C8: the home of the methods is http/methods"
   },
   {
    "file": "data/base/ssh.json",
@@ -71,8 +71,8 @@
   },
   {
    "file": "chapters/ch_8_nmap.py",
-   "old": "'subject, issuer and expiry of a TLS certificate'",
-   "new": "'subject, issuer and expiry of a [TLS certificate](#networks/tls-in-one-page)'",
+   "old": "list a TLS certificate\\'s names",
+   "new": "list a [TLS certificate](#networks/tls-in-one-page)\\'s names",
    "why": "C7: first use of the word certificate in nmap"
   },
   {
@@ -86,6 +86,12 @@
    "old": "See the [MTU problem](#vpn).",
    "new": "See the [MTU problem](#vpn/mtu).",
    "why": "C25: the link leads to the section that is meant"
+  },
+  {
+   "file": "chapters/ch_1_servers.py",
+   "old": "TLS certificates, logs and two-factor codes all depend on a correct clock.",
+   "new": "[TLS certificates](#networks/tls-in-one-page), logs and two-factor codes all depend on a correct clock.",
+   "why": "C7: first use of the word certificate in servers"
   }
  ],
  "placements": {
@@ -155,7 +161,8 @@
    "chapter": "networks",
    "place": "all",
    "text": "E103 (sample addresses) is unchanged. The dig transcript with 93.184.216.34 is gone from networks, and the address stays in other examples there."
-  }
+  },
+  "net-local card netstat: the example runs {print $NF}, but its breakdown says {print $2; exit}, 'Gateway column'. Card ifconfig: it says -u and -d work 'With -l', while the old intro card gave -d on its own."
  ],
  "phase4": [
   "net-local/routing: the table of flags does not explain i and r, which are in the transcripts (UHLWIir). A sentence points to man netstat.",
@@ -182,7 +189,7 @@
   "1318d3ab89ef,paragraph,ssh/how,ssh/how,merged,\"Same paragraph, with a link from host key to the primer (C7)\"",
   "76024d4208bd,paragraph,wifi/air,wifi/air,merged,\"Same paragraph, with a link to the drawing of the channels in networks (F4)\"",
   "cmd-curl-c curl -c,card,cookies/inspect,cookies/inspect,changed,The list See names no card curl -v any more (C4)",
-  "e69caf0e21b4,paragraph,apis/paging,apis/paging,merged,\"Same paragraph, with a link to the methods in http (C9)\"",
+  "e69caf0e21b4,paragraph,apis/paging,apis/paging,merged,\"Same paragraph, with a link to the methods in http (C8)\"",
   "3d8f14fcc373,table,containers/kubernetes,containers/kubernetes,merged,\"Same table, with a link from certificates to the primer (C7)\""
  ]
 }

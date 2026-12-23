@@ -1442,7 +1442,7 @@
   },
   {
    "t": "p",
-   "text": "**TLS** (Transport Layer Security) wraps a TCP connection so that nobody on the path can read or alter the traffic, and so that the client can verify which server it reached. `https` is HTTP inside TLS. The handshake in TLS 1.3 takes one round trip, and a returning client can resume with less:",
+   "text": "**TLS** (Transport Layer Security) wraps a TCP connection so that nobody on the path can read or alter the traffic, and so that the client can verify which server it reached. `https` is HTTP inside TLS. Each side puts a fresh random value in its hello. The handshake in TLS 1.3 takes one round trip, and a returning client can resume with less:",
    "line": 611
   },
   {
