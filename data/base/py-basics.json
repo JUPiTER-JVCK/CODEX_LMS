@@ -760,6 +760,111 @@
    "line": 400
   },
   {
+   "t": "p",
+   "text": "Six operators work on individual bits, and they are how masks, flags and addresses are manipulated:",
+   "line": 239
+  },
+  {
+   "t": "table",
+   "head": [
+    "Operator",
+    "Name",
+    "Rule",
+    "Example"
+   ],
+   "rows": [
+    [
+     "`&`",
+     "AND",
+     "1 only where both bits are 1",
+     "`0b1100 & 0b1010` is `0b1000`"
+    ],
+    [
+     "`|`",
+     "OR",
+     "1 where either bit is 1",
+     "`0b1100 | 0b1010` is `0b1110`"
+    ],
+    [
+     "`^`",
+     "XOR",
+     "1 where the bits differ",
+     "`0b1100 ^ 0b1010` is `0b0110`"
+    ],
+    [
+     "`~`",
+     "NOT",
+     "flip every bit",
+     "`~0b0101` flips all bits"
+    ],
+    [
+     "`<<`",
+     "shift left",
+     "move bits up, filling with 0",
+     "`1 << 3` is 8"
+    ],
+    [
+     "`>>`",
+     "shift right",
+     "move bits down",
+     "`0xff >> 4` is `0x0f`"
+    ]
+   ],
+   "title": "",
+   "line": 241
+  },
+  {
+   "t": "anatomy",
+   "title": "A bit mask in Python",
+   "tokens": [
+    {
+     "tok": "net",
+     "exp": "the result: the network part"
+    },
+    {
+     "tok": "=",
+     "exp": "assign"
+    },
+    {
+     "tok": "addr",
+     "exp": "the address as one 32-bit number"
+    },
+    {
+     "tok": "&",
+     "exp": "AND: keep a bit only where both operands have a 1"
+    },
+    {
+     "tok": "mask",
+     "exp": "255.255.255.0 as a number, 24 ones followed by 8 zeros"
+    }
+   ],
+   "line": 251
+  },
+  {
+   "t": "p",
+   "text": "The classic use is a **mask**. ANDing an address with a netmask keeps the network part and zeroes the host part. Using the number from earlier:",
+   "line": 259
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "addr = 0xC0A80117\nmask = 0xFFFFFF00\nnet = addr & mask\nprint(hex(net), \".\".join(str((net >> s) & 0xFF) for s in (24, 16, 8, 0)))\nprint(f\"{mask:032b}\")\nprint(bin(mask).count(\"1\"))\nprint(addr & ~mask & 0xFFFFFFFF)",
+   "line": 261,
+   "out": "0xc0a80100 192.168.1.0\n11111111111111111111111100000000\n24\n23"
+  },
+  {
+   "t": "widget",
+   "name": "bitmask",
+   "args": {},
+   "line": 261
+  },
+  {
+   "t": "p",
+   "text": "`192.168.1.23` with mask `255.255.255.0` gives network `192.168.1.0`. The mask has 24 leading ones, so it is written `/24`, and inverting it and ANDing gives the host part, 23. Every subnet calculation in the book is this operation.",
+   "line": 277
+  },
+  {
    "t": "h",
    "level": 3,
    "text": "Membership and identity",
@@ -3705,6 +3810,38 @@
   },
   {
    "t": "exercise",
+   "id": "computers-ex-dotted-address-to-binary",
+   "title": "Dotted address to binary",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `ip_to_bin(ip)` that converts a dotted IPv4 address into its four 8-bit binary groups joined by dots, for example `\"192.168.1.23\"` becomes `\"11000000.10101000.00000001.00010111\"`. Then write `ip_to_int(ip)` that returns the same address as one integer.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`ip.split(\".\")` gives four strings. `f\"{int(part):08b}\"` writes one of them as eight binary digits.",
+    "For the integer, shift what you have eight places to the left and put the next part into the gap: `(value << 8) | int(part)`."
+   ],
+   "solution": "def ip_to_bin(ip):\n    return \".\".join(f\"{int(part):08b}\" for part in ip.split(\".\"))\n\ndef ip_to_int(ip):\n    value = 0\n    for part in ip.split(\".\"):\n        value = (value << 8) | int(part)\n    return value",
+   "why": [
+    {
+     "t": "p",
+     "text": "Splitting on dots gives four decimal strings. `int()` converts each to a number and the format spec `08b` renders it as 8 binary digits padded with zeros. For the single integer, each step shifts what you have so far left by 8 bits and ORs in the next octet, which is the same positional rule as building a decimal number digit by digit.",
+     "line": 1
+    }
+   ],
+   "starter": "def ip_to_bin(ip):\n    ...\n\ndef ip_to_int(ip):\n    ...",
+   "check": "assert ip_to_bin(\"192.168.1.23\") == \"11000000.10101000.00000001.00010111\", \"ip_to_bin('192.168.1.23') is wrong\"\nassert ip_to_bin(\"0.0.0.0\") == \"00000000.00000000.00000000.00000000\", \"zero-pad every octet to 8 bits\"\nassert ip_to_bin(\"255.255.255.255\") == \".\".join([\"11111111\"] * 4), \"255 is 11111111\"\nassert ip_to_int(\"192.168.1.23\") == 3232235799, \"ip_to_int('192.168.1.23') should be 3232235799\"\nassert ip_to_int(\"0.0.1.0\") == 256, \"0.0.1.0 is 256\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 848
+  },
+  {
+   "t": "exercise",
    "id": "py-basics-ex-apply-a-prefix-to-an-address",
    "title": "Apply a prefix to an address",
    "type": "py",
@@ -3734,6 +3871,38 @@
    "stdin": "",
    "page": "",
    "line": 1642
+  },
+  {
+   "t": "exercise",
+   "id": "computers-ex-flip-the-case-with-one-bit",
+   "title": "Flip the case with one bit",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `flip_case(text)` that swaps upper and lower case for every ASCII letter and leaves every other character unchanged, using only `ord`, `chr` and the XOR operator (`^`), not `str.swapcase`. For example `flip_case(\"Hello, Net 42!\")` is `\"hELLO, nET 42!\"`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Compare `format(ord(\"A\"), \"08b\")` with `format(ord(\"a\"), \"08b\")`. Exactly one digit differs.",
+    "That digit is worth 32, or `0x20`. `^ 0x20` flips it and leaves all others alone. Do it only for letters."
+   ],
+   "solution": "def flip_case(text):\n    out = []\n    for ch in text:\n        if \"a\" <= ch <= \"z\" or \"A\" <= ch <= \"Z\":\n            out.append(chr(ord(ch) ^ 0x20))\n        else:\n            out.append(ch)\n    return \"\".join(out)",
+   "why": [
+    {
+     "t": "p",
+     "text": "Letters differ in case by exactly bit 5 (value 32), so XOR with `0x20` toggles it. XOR only on the letter ranges, because `@`, `[`, backtick and `{` sit next to those ranges and would be turned into other symbols. Testing the boundaries (the last assertion) is a habit worth building.",
+     "line": 1
+    }
+   ],
+   "starter": "def flip_case(text):\n    ...",
+   "check": "assert flip_case(\"Hello, Net 42!\") == \"hELLO, nET 42!\", \"flip_case('Hello, Net 42!') should be 'hELLO, nET 42!'\"\nassert flip_case(\"\") == \"\", \"empty string stays empty\"\nassert flip_case(\"abcXYZ\") == \"ABCxyz\", \"abcXYZ becomes ABCxyz\"\nassert flip_case(\"@[`{\") == \"@[`{\", \"characters next to the letter ranges must not change\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 878
   },
   {
    "t": "exercise",

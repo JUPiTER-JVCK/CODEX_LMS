@@ -1037,6 +1037,102 @@
    "line": 339
   },
   {
+   "t": "cmd",
+   "name": "echo $?",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Print the exit status of the previous command: 0 for success, non-zero for failure.",
+   "syntax": "command ; echo $?",
+   "how": [
+    {
+     "t": "p",
+     "text": "After every foreground command the shell stores its exit status in the special parameter `$?`. Because `echo $?` is itself a command, it sets `$?` again, so read the status immediately after the command you care about, or copy it first with `rc=$?`. Programs choose their codes, but a few are conventional, and the shell reserves some: 126 means found but not executable, 127 means command not found, and 128 plus N means killed by signal N, so 130 is [[⌃C]].",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "ps",
+    "printenv"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "A command that succeeds, and one that fails",
+     "code": "grep -q root /etc/passwd; echo $?\ngrep -q zzzzz /etc/passwd; echo $?",
+     "out": "0\n1",
+     "anat": null,
+     "line": 817
+    },
+    {
+     "kind": "ex",
+     "desc": "A command the shell cannot find",
+     "code": "nosuchcommand; echo $?",
+     "out": "zsh: command not found: nosuchcommand\n127",
+     "anat": null,
+     "line": 823
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print a verdict from the status",
+     "code": "grep -q {{pattern}} {{logfile}} && echo found || echo missing",
+     "out": "",
+     "anat": null,
+     "line": 828
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep the status for later, after printing something else",
+     "code": "ping -c 1 -t 2 {{host}} > /dev/null; rc=$?; echo \"ping exited with $rc\"",
+     "out": "",
+     "anat": null,
+     "line": 830
+    }
+   ],
+   "gotchas": [
+    "In a pipeline `$?` holds only the last command's status. zsh's `pipestatus` array has every stage, covered in [Streams, redirection and pipes](#pipes)."
+   ],
+   "notes": [],
+   "line": 810,
+   "id": "exit-status"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Status",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "0",
+     "Success"
+    ],
+    [
+     "1",
+     "General failure (for `grep`: no lines matched)"
+    ],
+    [
+     "2",
+     "Misuse of the command, such as an invalid option"
+    ],
+    [
+     "126",
+     "The file was found but is not executable"
+    ],
+    [
+     "127",
+     "Command not found"
+    ],
+    [
+     "130",
+     "Interrupted with [[⌃C]] (128 + signal 2)"
+    ]
+   ],
+   "title": "",
+   "line": 836
+  },
+  {
    "t": "code",
    "lang": "term",
    "attrs": {},

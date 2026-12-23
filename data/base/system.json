@@ -3215,6 +3215,38 @@
   },
   {
    "t": "exercise",
+   "id": "computers-ex-walk-up-the-process-tree",
+   "title": "Walk up the process tree",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Starting from your shell (`$$`), print the PID, parent PID and command name of each ancestor, one line per process, until you reach PID 1. Use a loop and `ps -o` with headings suppressed.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`ps -o pid=,ppid=,comm= -p N` prints one line for process N with no heading.",
+    "Update the variable with `pid=$(ps -o ppid= -p $pid | tr -d ' ')` each time round, and stop when `pid` reaches 1."
+   ],
+   "solution": "pid=$$\nwhile [[ $pid -gt 1 ]]; do ps -o pid=,ppid=,comm= -p $pid; pid=$(ps -o ppid= -p $pid | tr -d ' '); done\nps -o pid=,ppid=,comm= -p 1",
+   "why": [
+    {
+     "t": "p",
+     "text": "Each line gives the parent of the previous one: your shell, the `login` process that started it, the Terminal app, and finally `launchd`, PID 1, the ancestor of everything. `ps -o ppid=` prints only the parent's PID, `tr -d ' '` strips the padding BSD `ps` adds, and the loop follows the chain. Seeing the tree makes \"every command is a child of your shell\" concrete.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 969
+  },
+  {
+   "t": "exercise",
    "id": "system-ex-who-holds-the-port",
    "title": "Who holds the port",
    "type": "terminal",
