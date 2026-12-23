@@ -263,7 +263,7 @@
    "title": "How Computers Work",
    "sub": "Bits, bytes, text encodings, processes, system calls and the terminal",
    "part": "zsh",
-   "time": 75,
+   "time": 77,
    "level": "basics",
    "sections": [
     {
@@ -298,7 +298,7 @@
     },
     {
      "id": "everything-file",
-     "text": "Everything is a file",
+     "text": "File descriptors: everything is a file",
      "level": 2
     },
     {
@@ -312,13 +312,23 @@
      "level": 2
     },
     {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
     },
     {
+     "id": "commands",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "next",
-     "text": "Next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -383,7 +393,7 @@
    "title": "zsh Fundamentals",
    "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
    "part": "zsh",
-   "time": 91,
+   "time": 94,
    "level": "core",
    "sections": [
     {
@@ -463,7 +473,7 @@
     },
     {
      "id": "prompt",
-     "text": "Prompt customization",
+     "text": "Prompt customisation",
      "level": 2
     },
     {
@@ -477,12 +487,58 @@
      "level": 2
     },
     {
+     "id": "commands",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "sim",
      "text": "Try it in the practice terminal",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
    "cards": [
+    {
+     "id": "cmd-alias",
+     "name": "alias",
+     "sum": "Define a shorthand for a command line, or list the aliases that exist.",
+     "cat": "shell"
+    },
+    {
+     "id": "cmd-history",
+     "name": "history",
+     "sum": "List the commands you have run; in zsh it is shorthand for `fc -l`.",
+     "cat": "shell"
+    },
+    {
+     "id": "cmd-fc",
+     "name": "fc",
+     "sum": "List, edit and re-run history entries.",
+     "cat": "shell"
+    },
+    {
+     "id": "cmd-nano",
+     "name": "nano",
+     "sum": "A simple terminal text editor whose commands are listed at the bottom of the screen.",
+     "cat": "edit"
+    },
+    {
+     "id": "cmd-vim",
+     "name": "vim",
+     "sum": "A modal text editor: keys do different things depending on the mode.",
+     "cat": "edit"
+    },
+    {
+     "id": "cmd-setopt",
+     "name": "setopt",
+     "sum": "Turn zsh options on (setopt) or off (unsetopt); with no arguments setopt lists the ones that differ from the defaults.",
+     "cat": "shell"
+    },
     {
      "id": "cmd-type",
      "name": "type",
@@ -556,48 +612,6 @@
      "cat": "shell"
     },
     {
-     "id": "cmd-alias",
-     "name": "alias",
-     "sum": "Define a shorthand for a command line, or list the aliases that exist.",
-     "cat": "shell"
-    },
-    {
-     "id": "cmd-autoload",
-     "name": "autoload",
-     "sum": "Mark a function to be loaded from a file on first use, instead of defined up front.",
-     "cat": "shell"
-    },
-    {
-     "id": "cmd-history",
-     "name": "history",
-     "sum": "List the commands you have run; in zsh it is shorthand for `fc -l`.",
-     "cat": "shell"
-    },
-    {
-     "id": "cmd-fc",
-     "name": "fc",
-     "sum": "List, edit and re-run history entries.",
-     "cat": "shell"
-    },
-    {
-     "id": "cmd-nano",
-     "name": "nano",
-     "sum": "A simple terminal text editor whose commands are listed at the bottom of the screen.",
-     "cat": "edit"
-    },
-    {
-     "id": "cmd-vim",
-     "name": "vim",
-     "sum": "A modal text editor: keys do different things depending on the mode.",
-     "cat": "edit"
-    },
-    {
-     "id": "cmd-setopt",
-     "name": "setopt",
-     "sum": "Turn zsh options on (setopt) or off (unsetopt); with no arguments setopt lists the ones that differ from the defaults.",
-     "cat": "shell"
-    },
-    {
      "id": "cmd-export",
      "name": "export",
      "sum": "Mark a variable so programs started from this shell receive it in their environment.",
@@ -643,6 +657,12 @@
      "id": "cmd-clear",
      "name": "clear",
      "sum": "Clear the terminal screen.",
+     "cat": "shell"
+    },
+    {
+     "id": "cmd-autoload",
+     "name": "autoload",
+     "sum": "Mark a function to be loaded from a file on first use, instead of defined up front.",
      "cat": "shell"
     }
    ],
@@ -1032,7 +1052,7 @@
    "title": "Streams, Redirection & Pipes",
    "sub": "How commands pass data to each other, and how you wire them together",
    "part": "zsh",
-   "time": 65,
+   "time": 72,
    "level": "core",
    "sections": [
     {
@@ -1052,17 +1072,22 @@
     },
     {
      "id": "toolbox",
-     "text": "The toolbox you pipe through",
+     "text": "Pipeline stages: the toolbox you pipe through",
      "level": 2
     },
     {
      "id": "handover",
-     "text": "Output as input: three ways to hand data over",
+     "text": "xargs, `$( )` and `<( )`: output as input",
      "level": 2
     },
     {
      "id": "control",
-     "text": "Exit codes and control operators",
+     "text": "Exit status and control operators",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
      "level": 2
     },
     {
@@ -1071,8 +1096,18 @@
      "level": 2
     },
     {
+     "id": "commands",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "sim",
      "text": "Try it in the practice terminal",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -1099,6 +1134,12 @@
      "id": "cmd-op-dup-stderr",
      "name": "2>&1",
      "sum": "Point stderr at wherever stdout currently points, so both streams travel together.",
+     "cat": "ops"
+    },
+    {
+     "id": "cmd-op-heredoc",
+     "name": "<<",
+     "sum": "Feed a block of literal text to a command's stdin (here-document), or a single string with <<<.",
      "cat": "ops"
     },
     {
@@ -1136,12 +1177,6 @@
      "name": "&& ||",
      "sum": "Run the next command only if the previous one succeeded (&&) or failed (||).",
      "cat": "ops"
-    },
-    {
-     "id": "cmd-op-heredoc",
-     "name": "<<",
-     "sum": "Feed a block of literal text to a command's stdin (here-document), or a single string with <<<.",
-     "cat": "ops"
     }
    ],
    "items": [
@@ -1164,7 +1199,7 @@
    "title": "The Text-Processing Toolkit",
    "sub": "grep, sort, sed, awk, jq and friends: reshape any text into the answer you need",
    "part": "zsh",
-   "time": 75,
+   "time": 132,
    "level": "core",
    "sections": [
     {
@@ -1223,8 +1258,18 @@
      "level": 2
     },
     {
+     "id": "commands",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "sim",
      "text": "Try it in the practice terminal",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -1233,6 +1278,12 @@
      "id": "cmd-grep",
      "name": "grep",
      "sum": "Print the lines of its input that match a pattern, or the matching text itself with -o.",
+     "cat": "text"
+    },
+    {
+     "id": "cmd-sed",
+     "name": "sed",
+     "sum": "Apply editing commands such as substitute, delete and print to every selected line of a stream.",
      "cat": "text"
     },
     {
@@ -1320,12 +1371,6 @@
      "cat": "text"
     },
     {
-     "id": "cmd-sed",
-     "name": "sed",
-     "sum": "Apply editing commands such as substitute, delete and print to every selected line of a stream.",
-     "cat": "text"
-    },
-    {
      "id": "cmd-awk",
      "name": "awk",
      "sum": "Run a small program over each line of text, with automatic field splitting, patterns, arrays and printf.",
@@ -1389,12 +1434,12 @@
    "title": "Shell Scripting in zsh",
    "sub": "Variables, tests, loops, functions and options: turn one-liners into tools, and build netcheck.zsh",
    "part": "zsh",
-   "time": 75,
+   "time": 101,
    "level": "core",
    "sections": [
     {
      "id": "first",
-     "text": "From command to script",
+     "text": "Script files: from command to script",
      "level": 2
     },
     {
@@ -1414,22 +1459,22 @@
     },
     {
      "id": "arith",
-     "text": "Arithmetic",
+     "text": "Arithmetic: integers and floating point",
      "level": 2
     },
     {
      "id": "tests",
-     "text": "Tests and branching",
+     "text": "Tests and branching: [[ ]], if and case",
      "level": 2
     },
     {
      "id": "loops",
-     "text": "Loops",
+     "text": "Loops: for, while, until, repeat and select",
      "level": 2
     },
     {
      "id": "functions",
-     "text": "Functions",
+     "text": "Functions: name a block of commands",
      "level": 2
     },
     {
@@ -1439,7 +1484,7 @@
     },
     {
      "id": "safe",
-     "text": "Failing safely",
+     "text": "Error handling: failing safely with setopt and trap",
      "level": 2
     },
     {
@@ -1449,12 +1494,12 @@
     },
     {
      "id": "schedule",
-     "text": "Running scripts on a schedule",
+     "text": "Scheduling scripts: cron and launchd",
      "level": 2
     },
     {
-     "id": "netcheck-intro",
-     "text": "Project: netcheck.zsh",
+     "id": "common-mistakes",
+     "text": "Common mistakes",
      "level": 2
     },
     {
@@ -1463,8 +1508,23 @@
      "level": 2
     },
     {
+     "id": "netcheck-intro",
+     "text": "Projects: netcheck.zsh and a backup with rotation",
+     "level": 2
+    },
+    {
+     "id": "commands",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "sim",
      "text": "Try it in the practice terminal",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -1480,6 +1540,42 @@
      "name": "${ }",
      "sum": "Expand a variable with a default, a trim, a replacement, a case change or a split.",
      "cat": "shell"
+    },
+    {
+     "id": "cmd-getopts",
+     "name": "getopts",
+     "sum": "Parse short options (-v, -n 5) one at a time inside a while loop.",
+     "cat": "shell"
+    },
+    {
+     "id": "cmd-zparseopts",
+     "name": "zparseopts",
+     "sum": "zsh's option parser: pull options out of $@ into variables or arrays, in any position.",
+     "cat": "shell"
+    },
+    {
+     "id": "cmd-trap",
+     "name": "trap",
+     "sum": "Run commands when the shell receives a signal or exits.",
+     "cat": "shell"
+    },
+    {
+     "id": "cmd-mktemp",
+     "name": "mktemp",
+     "sum": "Create a uniquely named temporary file or directory and print its path.",
+     "cat": "files"
+    },
+    {
+     "id": "cmd-crontab",
+     "name": "crontab",
+     "sum": "Edit, list or remove your table of scheduled jobs.",
+     "cat": "sys"
+    },
+    {
+     "id": "cmd-launchctl-schedule",
+     "name": "launchctl",
+     "sum": "Load, start, inspect and unload launchd jobs, the macOS scheduler for scripts and daemons.",
+     "cat": "sys"
     },
     {
      "id": "cmd-kw-dbl-bracket",
@@ -1566,42 +1662,6 @@
      "cat": "shell"
     },
     {
-     "id": "cmd-getopts",
-     "name": "getopts",
-     "sum": "Parse short options (-v, -n 5) one at a time inside a while loop.",
-     "cat": "shell"
-    },
-    {
-     "id": "cmd-zparseopts",
-     "name": "zparseopts",
-     "sum": "zsh's option parser: pull options out of $@ into variables or arrays, in any position.",
-     "cat": "shell"
-    },
-    {
-     "id": "cmd-trap",
-     "name": "trap",
-     "sum": "Run commands when the shell receives a signal or exits.",
-     "cat": "shell"
-    },
-    {
-     "id": "cmd-mktemp",
-     "name": "mktemp",
-     "sum": "Create a uniquely named temporary file or directory and print its path.",
-     "cat": "files"
-    },
-    {
-     "id": "cmd-crontab",
-     "name": "crontab",
-     "sum": "Edit, list or remove your table of scheduled jobs.",
-     "cat": "sys"
-    },
-    {
-     "id": "cmd-launchctl-schedule",
-     "name": "launchctl",
-     "sum": "Load, start, inspect and unload launchd jobs, the macOS scheduler for scripts and daemons.",
-     "cat": "sys"
-    },
-    {
      "id": "cmd-date",
      "name": "date",
      "sum": "Print or compute dates and times, with the BSD options macOS provides.",
@@ -1627,13 +1687,6 @@
     }
    ],
    "items": [
-    "scripting-pr-netcheck-zsh-a-network-health-report#0",
-    "scripting-pr-netcheck-zsh-a-network-health-report#1",
-    "scripting-pr-netcheck-zsh-a-network-health-report#2",
-    "scripting-pr-netcheck-zsh-a-network-health-report#3",
-    "scripting-pr-backup-with-rotation#0",
-    "scripting-pr-backup-with-rotation#1",
-    "scripting-pr-backup-with-rotation#2",
     "scripting-ex-count-lines-per-log",
     "scripting-ex-break-it-on-purpose-the-space-in-the-assignment",
     "scripting-ex-argument-parser",
@@ -1641,7 +1694,14 @@
     "scripting-ex-log-rotator",
     "scripting-ex-status-code-reporter",
     "scripting-ex-safe-temp-work",
-    "scripting-ch-scripting-checkpoint"
+    "scripting-ch-scripting-checkpoint",
+    "scripting-pr-netcheck-zsh-a-network-health-report#0",
+    "scripting-pr-netcheck-zsh-a-network-health-report#1",
+    "scripting-pr-netcheck-zsh-a-network-health-report#2",
+    "scripting-pr-netcheck-zsh-a-network-health-report#3",
+    "scripting-pr-backup-with-rotation#0",
+    "scripting-pr-backup-with-rotation#1",
+    "scripting-pr-backup-with-rotation#2"
    ]
   },
   {
@@ -2101,7 +2161,7 @@
    "sub": "Making a program choose: comparisons, if, else, elif, and, or, not, and a robot that looks before it steps",
    "part": "code",
    "section": "First programs",
-   "time": 45,
+   "time": 85,
    "level": "basics",
    "sections": [
     {
@@ -2111,7 +2171,7 @@
     },
     {
      "id": "questions",
-     "text": "Questions with yes/no answers",
+     "text": "Comparisons: questions with yes/no answers",
      "level": 2
     },
     {
@@ -2126,17 +2186,22 @@
     },
     {
      "id": "elif",
-     "text": "Several branches: elif",
+     "text": "Several branches: elif and else if",
      "level": 2
     },
     {
      "id": "logic",
-     "text": "And, or, not",
+     "text": "Combining conditions: and, or, not",
      "level": 2
     },
     {
      "id": "sensors",
-     "text": "Bit looks before it steps",
+     "text": "Sensors: Bit looks before it steps",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
      "level": 2
     },
     {
@@ -2146,7 +2211,7 @@
     },
     {
      "id": "next",
-     "text": "Where this goes next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -2165,7 +2230,7 @@
    "sub": "Repeating instructions with for and while, counting and adding up, nesting loops, stopping early, and making one short program cover any size of corridor",
    "part": "code",
    "section": "First programs",
-   "time": 50,
+   "time": 102,
    "level": "basics",
    "sections": [
     {
@@ -2175,22 +2240,22 @@
     },
     {
      "id": "for",
-     "text": "Repeat a known number of times: for",
+     "text": "The for loop: repeat a known number of times",
      "level": 2
     },
     {
      "id": "while",
-     "text": "Repeat while something is true: while",
+     "text": "The while loop: repeat while something is true",
      "level": 2
     },
     {
      "id": "total",
-     "text": "Adding things up",
+     "text": "Accumulators: adding things up",
      "level": 2
     },
     {
      "id": "nested",
-     "text": "Loops inside loops",
+     "text": "Nested loops: loops inside loops",
      "level": 2
     },
     {
@@ -2204,13 +2269,18 @@
      "level": 2
     },
     {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
     },
     {
      "id": "next",
-     "text": "Where this goes next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -2230,7 +2300,7 @@
    "sub": "Naming a group of instructions: defining and calling, parameters, return values, scope and the call stack, and why good programs are built from small named pieces",
    "part": "code",
    "section": "First programs",
-   "time": 50,
+   "time": 97,
    "level": "basics",
    "sections": [
     {
@@ -2240,7 +2310,7 @@
     },
     {
      "id": "define",
-     "text": "Define it, then call it",
+     "text": "Defining and calling: define it, then call it",
      "level": 2
     },
     {
@@ -2255,12 +2325,12 @@
     },
     {
      "id": "scope",
-     "text": "Where boxes live",
+     "text": "Scope: where boxes live",
      "level": 2
     },
     {
      "id": "stack",
-     "text": "Functions that call functions",
+     "text": "The call stack: functions that call functions",
      "level": 2
     },
     {
@@ -2274,13 +2344,18 @@
      "level": 2
     },
     {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
     },
     {
      "id": "next",
-     "text": "Where this goes next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -2300,17 +2375,17 @@
    "sub": "Collections in code: indexes, adding and removing, going through every item, building new lists, why two names can share one list, and a robot driven by a list",
    "part": "code",
    "section": "First programs",
-   "time": 50,
+   "time": 107,
    "level": "basics",
    "sections": [
     {
      "id": "why",
-     "text": "Many values, one name",
+     "text": "Lists: many values, one name",
      "level": 2
     },
     {
      "id": "shelf",
-     "text": "A shelf of boxes",
+     "text": "Indexes: a shelf of boxes",
      "level": 2
     },
     {
@@ -2320,27 +2395,32 @@
     },
     {
      "id": "each",
-     "text": "Doing something with every item",
+     "text": "Looping over a list: every item in turn",
      "level": 2
     },
     {
      "id": "filter",
-     "text": "Searching and filtering",
+     "text": "Filtering: a new list from the items that pass",
      "level": 2
     },
     {
      "id": "alias",
-     "text": "Two names, one list",
+     "text": "Aliases and copies: two names, one list",
      "level": 2
     },
     {
      "id": "nested",
-     "text": "Lists of lists",
+     "text": "Nested lists: lists of lists",
      "level": 2
     },
     {
      "id": "bit",
      "text": "Bit follows a list",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
      "level": 2
     },
     {
@@ -2350,7 +2430,7 @@
     },
     {
      "id": "next",
-     "text": "Where this goes next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -2370,27 +2450,27 @@
    "sub": "Storing and finding data by name: dictionaries, counting, nested data, JSON and sets, and choosing the right collection",
    "part": "code",
    "section": "First programs",
-   "time": 50,
+   "time": 113,
    "level": "basics",
    "sections": [
     {
      "id": "why",
-     "text": "Looking things up by name",
+     "text": "Dictionaries: looking things up by name",
      "level": 2
     },
     {
      "id": "lookup",
-     "text": "Labels instead of positions",
+     "text": "Keys and values: labels instead of positions",
      "level": 2
     },
     {
      "id": "change",
-     "text": "Adding, changing, removing",
+     "text": "Adding, changing and removing entries",
      "level": 2
     },
     {
      "id": "loop",
-     "text": "Going through a dictionary",
+     "text": "Looping over a dictionary",
      "level": 2
     },
     {
@@ -2400,7 +2480,7 @@
     },
     {
      "id": "nested",
-     "text": "Data inside data",
+     "text": "Nested data and JSON: data inside data",
      "level": 2
     },
     {
@@ -2409,13 +2489,18 @@
      "level": 2
     },
     {
+     "id": "choose",
+     "text": "Choosing a collection: list, dictionary or set",
+     "level": 2
+    },
+    {
      "id": "bit",
      "text": "Bit keeps records",
      "level": 2
     },
     {
-     "id": "choose",
-     "text": "List or dictionary?",
+     "id": "mistakes",
+     "text": "Common mistakes",
      "level": 2
     },
     {
@@ -2425,7 +2510,7 @@
     },
     {
      "id": "next",
-     "text": "Where this goes next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -2509,22 +2594,22 @@
    "sub": "Keeping data and actions together: classes and objects, attributes, methods, self and this, and when a class is better than a dictionary",
    "part": "code",
    "section": "First programs",
-   "time": 50,
+   "time": 86,
    "level": "basics",
    "sections": [
     {
      "id": "why",
-     "text": "Data and actions that belong together",
+     "text": "Objects: data and actions that belong together",
      "level": 2
     },
     {
      "id": "problem",
-     "text": "The problem: things in pieces",
+     "text": "Dictionaries and separate functions: things in pieces",
      "level": 2
     },
     {
      "id": "class",
-     "text": "A class is a blueprint; an object is the thing built",
+     "text": "Classes and objects: a blueprint and the things built from it",
      "level": 2
     },
     {
@@ -2534,17 +2619,22 @@
     },
     {
      "id": "many",
-     "text": "Many objects, one blueprint",
+     "text": "Instances: many objects, one blueprint",
      "level": 2
     },
     {
      "id": "choose",
-     "text": "Dictionary or class?",
+     "text": "Choosing between a dictionary and a class",
      "level": 2
     },
     {
      "id": "bit",
      "text": "Bit’s fleet",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
      "level": 2
     },
     {
@@ -2554,7 +2644,7 @@
     },
     {
      "id": "next",
-     "text": "Where this goes next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],

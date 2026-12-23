@@ -464,3 +464,19 @@ The rows above keep the address they were found at. This is where they stand now
 - **E275, E276:** `hack-priv`. **E279, E280:** now `hack-priv/containers`. **E224, E225:** `sec-supply`.
 - **E043:** the card moved to `zsh-basics/env`.
 
+
+## Found in Phase 4, wave 1
+
+The editors of U02b, U02c, U02d, U03b and U03c found these and left them. The errata they fixed, and how each fix was proved, are in `changes/U02b.md` to `changes/U03c.md`: E002, E003, E040, E041, E044, E049, E050, E052, E053, E054, E061, E062, E063, E064. E060 (locked) has proposed new words in `changes/U03b.md`.
+
+| No. | Chapter and section | What looks wrong | Answer |
+| --- | --- | --- | --- |
+| E340 | `zsh-basics/expansion` | The numbered list presents expansion as ten separate stages. By zshexpn(1), process substitution, parameter, command and arithmetic expansion and brace expansion are done together in one left-to-right pass. The conclusion the chapter draws (`{$a..$b}` works as a range) stays true. From memory. | |
+| E341 | `pipes/practice`, project `pipes-pr-log-triage-kit` | Step 4 says "Put the three commands in triage.zsh", but the script holds two (top clients, status codes); the suspicious probes of step 3 are missing. The skills list names `xargs`, which the project never uses. Read in the chapter. | |
+| E342 | `pipes`, card `op-redirect-out` | Example "Create an empty file, or empty an existing one": `> {{outfile}}`. In zsh a redirection with no command runs `$NULLCMD` (`cat`) and waits for input, and with NO_CLOBBER on it refuses an existing file. Suggested: `: > {{outfile}}`, `: >| {{outfile}}` under NO_CLOBBER. zsh manual, Redirection; not run in zsh. The lesson text in `pipes/redirection` now teaches `: > file`. | |
+| E343 | `text`, card `tr`, flag `-s` | "Squeeze repeated characters in set1". With two sets the squeeze applies to the last set (BSD tr(1)); GNU tr 9.4: `echo 'aabb  c' \| tr -s 'a' 'b'` prints `b  c`. Suggested: "in the last set given (set1 when there is only one)". | |
+| E344 | `pipes`, checkpoint `pipes-ch-streams-and-pipes-checkpoint` | `sort data.txt > data.txt` "Empties the file" holds with zsh's default options. With NO_CLOBBER from the zsh-basics project zsh says "file exists" and leaves the file alone. Suggested: name the option in the question or the explanation. | |
+| E345 | `pipes/practice`, exercise `pipes-ex-silence-the-noise` | The task hides every "Permission denied"; under `~/Library` macOS mostly says "Operation not permitted". `2> /dev/null` hides both, so the solution stands; only the task's wording is narrow. | |
+| E346 | `scripting`, netcheck sample output | `DNS example.com 93.184.216.34`: example.com has had other addresses since 2024 or 2025. Sample output only. From memory. | |
+| E347 | `code-loops/bit` | "Each mission has several maps, and each has a different length." Mission `code-4-lap` has one map. Read in the chapter. | |
+| E348 | `code-funcs/practice`, checkpoint, third question | The option "It prints total" is marked wrong, but the function prints `total` before the addition fails, in Python 3.12 and Node 22. Changing which answer is right needs a ledger row. | |

@@ -2,6 +2,26 @@
 
 Updated 2026-12-23 UTC by the Codex lead. The lead owns this file and the shared files in [CLAUDE.md](../../CLAUDE.md). Use [PLAN](PLAN.md) with [BLUEPRINT](BLUEPRINT.md) §§2–7 overriding the original order, consolidation map and wave table. Keep [STATUS](STATUS.md) as the gate summary.
 
+## Phase 4, wave 1
+
+Updated 2026-12-23 by the Claude lead of `claude/phase4-wave1`, which starts from 8918d28 (#55 with wave 1 of Phase 3). Gotti's direction, 22:42 UTC: "phase 3 is being completed by another agent, i want you to continue phase 4 that is in draft". Gate 4 has no answer yet; this wave follows STYLE.md as drafted.
+
+| Unit | Chapters | Edit | Second reader answered | Changed claims |
+| --- | --- | --- | --- | --- |
+| U02b | computers, zsh-basics | b367460, 7dc8386, 36a80f7 | 57e5991 | [U02b](changes/U02b.md) |
+| U02c | pipes, text | dd3e72e, aea3574 | 35841dd | [U02c](changes/U02c.md) |
+| U02d | scripting | 1f410d1, a0f5f23 | 2e85ff6 | [U02d](changes/U02d.md) |
+| U03b | code-decide, code-loops, code-funcs | 9f30a31, 197db16 | dab0ea3 | [U03b](changes/U03b.md) |
+| U03c | code-lists, code-dicts, code-objects | b6d1536, 01d9802 | 2daf5b0 | [U03c](changes/U03c.md) |
+
+Lead: 14 ledger rows from the notes, 176 rows for prose rewritten in place (so the Phase 3 check in CI stays clean), E340 to E348 in errata.md, 13 lines in later.md, Welcome map and times by `add_v3_updates.py`, dist rebuilt.
+
+Checks on the integrated branch: `check --phase 3` nothing missing; `check --phase 4` 230 findings, the same as at 8918d28; test/sources.py, test/code_pairs.py (70 pairs), test/restructure.py, sync_docs --check pass; consistency.py passes except M11, which needs `npm ci`. Not run here: test/blocks.py and the browser tests (no Playwright browser can be downloaded in this environment) and every zsh example (no zsh). CI runs the browser tests.
+
+Waiting for Gotti: Gate 4; E060 has proposed words for its locked box in changes/U03b.md; a zsh run of the `scripting` trap fixes (E002, E003) on a Mac.
+
+Next waves, in reading order: code-debug and code-capstone, thinking and github (U04), then the Python chapters that Phase 3 no longer touches.
+
 ## Gate 4 handoff
 
 [PR #55](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/55) is open into restructure/v2. No merge performed. Next task for the lead is to collect Gotti’s explicit review of the shape and voice in the browser at `#files`, `#code-hello`, `#code-vars` and the claims below. Review the latest PR checks. Apply corrections to the pilots and STYLE.md, rerun affected tests and record the decision here. Do not start 4.4 before approval. Do not infer permission to merge. Reconcile any remaining PR work before opening another integration PR.

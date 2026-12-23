@@ -4,8 +4,9 @@
 
 - **Done:** Phases 0, 1 and 2, the redirects (Task 3.1) and the pilot G01 (Task 3.2). Gotti approved the pilot at Gate 3 on 23 December 2026.
 - **Done:** wave 1 of the other merges (G02, G03, G09, G10, G13, G17), each read a second time by another agent, merged in PR #56.
-- **Gate 4 pending:** Gotti directed the team to start Phase 4 on 23 December. [PR #55](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/55) contains the reader features (4.1), STYLE (4.2) and the three edited pilots (4.3). Review files, code-hello and code-vars alongside [U02](changes/U02.md) and [U03](changes/U03.md). Stop until Gotti answers.
-- **Phase 3:** waves 2 and 3 and Task 3.5 are not in PR #55. [PROGRESS](PROGRESS.md), written before wave 1 was merged, defers them and records the snapshot cutoff; the wave 2 work (G04, G05, G06, G11, G16, G18) is under way on `claude/wonderful-newton-kegzrp`. Which of the two goes first waits for Gotti.
+- **Gate 4:** Gotti has not yet reviewed the three pilots (files, code-hello, code-vars; [U02](changes/U02.md), [U03](changes/U03.md)). On 23 December (22:42 UTC) he wrote: "phase 3 is being completed by another agent, i want you to continue phase 4 that is in draft". Phase 4 therefore goes on before his review; his corrections go into STYLE.md and are carried into every chapter already edited.
+- **Phase 4, wave 1 (draft, branch `claude/phase4-wave1`, no pull request yet):** computers, zsh-basics, pipes, text, scripting (U02b to U02d) and code-decide to code-objects without code-debug (U03b, U03c). Each unit was edited, compared by a second reader and answered; the changed claims are in changes/U02b.md to changes/U03c.md. Chosen because no group of Phase 3 waves 2 and 3 touches them. `files` (G12), `code-vars` (G04), `system` (G12) and `welcome`/`setup` (G04) wait for those groups.
+- **Phase 3:** waves 2 and 3 and Task 3.5 are being done by another agent, not in PR #55 or in Phase 4 wave 1. Task 3.5 changes cards and terms in many chapters, so it will meet the Phase 4 edits when both come in.
 
 ## Open
 

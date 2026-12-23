@@ -553,3 +553,193 @@ dadef4b8104b,list,servers/linux,servers/linux,merged,"C7: same list, with a link
 secsup-check,checkpoint,sec-supply/practice,sec-supply/practice,changed,C16: one answer says why dependency confusion needs no typing mistake
 fc530cd6468d,paragraph,rfdev-layers/ble-link,ble/ble-ad,merged,C19: the 31 bytes of the old advertising packet stand with the list of advertising data
 hack-priv-checkpoint,checkpoint,hack-priv/post,hack-priv/post,changed,"C16: the question names the privilege-escalation checklist, because the chapter has several tables now"
+f96ce560af4d,table,computers/kernel,computers/kernel,merged,"E041: the kill row says run kill or killall instead of press Ctrl-C, which the TTY turns into SIGINT without a kill call"
+3733ccb79d7b,table,zsh-basics/expansion,zsh-basics/expansion,merged,"E044: brace expansion is applied before globbing, not first"
+439b15314287,table,zsh-basics/prompt,zsh-basics/prompt,merged,"British spelling: foreground colour"
+cmd-type type,card,zsh-basics/resolve,zsh-basics/commands,changed,"The lookup order links to How zsh finds a command instead of the previous section, which the card no longer follows"
+cmd-print print,card,zsh-basics/output,zsh-basics/commands,changed,"British spelling in the -P flag"
+zsh-basics-ex-predict-then-check,exercise,zsh-basics/practice,zsh-basics/practice,changed,"E044: the hint says braces expand into separate words, combined left to right, instead of before anything else"
+zsh-basics-pr-a-tidy-zshrc,project,zsh-basics/practice,zsh-basics/practice,changed,"British spelling: colours in macOS ls"
+f9a63c95928c,table,text/mistakes,text/mistakes,merged,E052 the symptom row now shows awk with the program in double quotes
+pipes-ex-silence-the-noise,exercise,pipes/practice,pipes/practice,changed,E049 the explanation says the pipe is connected before 2> /dev/null applies
+pipes-pr-log-triage-kit,project,pipes/practice,pipes/practice,changed,Step 4 explains the ${1:?usage} line and links to scripting
+text-ex-status-code-histogram,exercise,text/practice,text/practice,changed,The task says the recipes built this pipeline once and asks the reader to rebuild it
+cmd-grep grep,card,text/grep,text/commands,changed,British spelling for colour in prose only
+cmd-trap trap,card,scripting/safe,scripting/safe,changed,E003 the example adds trap 'exit 130' INT TERM so an interrupted script ends and its EXIT trap removes the file
+78a8d70a670a,code,scripting/netcheck-intro,scripting/netcheck-intro,merged,E002 backup.zsh traps INT and TERM separately and ends them with exit 130 and exit 143 so the rotation never runs after an interrupted tar
+00f13a3de5c8,paragraph,computers,computers,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+47cc9f99bb6b,paragraph,computers/bits,computers/bits,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+5f57d02d6a17,paragraph,computers/bits,computers/bits,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+6cbe24da679a,paragraph,computers/bits,computers/bits,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+8de879fc0115,paragraph,computers/encoding,computers/encoding,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+eed5af2a0ec4,paragraph,computers/encoding,computers/encoding,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+8b271d2c03b8,paragraph,computers/tools,computers/tools,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+24c8fd90b6c5,paragraph,computers/hardware,computers/hardware,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+be6f903b3cd7,paragraph,computers/hardware,computers/hardware,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+877dd01a320e,paragraph,computers/kernel,computers/kernel,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+96159d89e318,paragraph,computers/kernel,computers/kernel,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+40a179636cf6,paragraph,computers/everything-file,computers/everything-file,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+b2e06f87b470,paragraph,computers/programs,computers/programs,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+506be40be280,paragraph,computers/programs,computers/programs,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+72b3597d2d19,paragraph,zsh-basics,zsh-basics,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+fc3d9b21c599,paragraph,zsh-basics/layers,zsh-basics/layers,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+f0a0233f0f11,paragraph,zsh-basics/params,zsh-basics/params,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+cb0be920951a,list,zsh-basics/editing,zsh-basics/editing,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+919824094bd2,anatomy,zsh-basics/prompt,zsh-basics/prompt,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+7b6f5af245d4,paragraph,zsh-basics/sim,zsh-basics/sim,merged,Phase 4 line edit of U02b: rewritten in the same chapter; changed claims in changes/U02b.md
+c60d524fb944,paragraph,pipes,pipes,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+d2b4498b8453,callout,pipes,pipes,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+4bb1549a66fe,paragraph,pipes/streams,pipes/streams,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+89660f288236,paragraph,pipes/streams,pipes/streams,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+e5633cf52216,paragraph,pipes/redirection,pipes/redirection,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+842cf2f39da7,paragraph,pipes/redirection,pipes/redirection,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+ac323625ddb0,paragraph,pipes/redirection,pipes/redirection,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+5d893a69c30c,paragraph,pipes/redirection,pipes/redirection,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+0fdf3513f559,callout,pipes/redirection,pipes/redirection,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+dc5d58c83141,paragraph,pipes/pipes,pipes/pipes,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+c6c260c18038,list,pipes/pipes,pipes/pipes,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+8f797dc967e2,paragraph,pipes/pipes,pipes/pipes,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+ddf4aa4e1e38,paragraph,pipes/toolbox,pipes/toolbox,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+d7bbc73f4269,paragraph,pipes/toolbox,pipes/toolbox,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+20208b5b845c,paragraph,pipes/toolbox,pipes/toolbox,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+034ace6132a3,paragraph,pipes/toolbox,pipes/toolbox,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+68f06f27ff7a,paragraph,pipes/handover,pipes/handover,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+867845782a19,paragraph,pipes/control,pipes/control,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+741c4846e310,paragraph,pipes/sim,pipes/sim,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+ff67cce0fb17,paragraph,text,text,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+12178fca50d5,callout,text/model,text/model,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+41a3ff569843,paragraph,text/model,text/model,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+acb8d1d3bddf,paragraph,text/grep,text/grep,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+8da57cb58ff3,paragraph,text/regex,text/regex,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+bc22bc6eae83,paragraph,text/regex,text/regex,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+cce67486845e,paragraph,text/regex,text/regex,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+8fbdb5a6df4a,paragraph,text/order,text/order,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+ad6cb346a681,paragraph,text/shape,text/shape,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+cc63614fcd86,paragraph,text/sed,text/sed,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+8436e3f5ea4d,paragraph,text/awk,text/awk,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+3aca7b69ad27,paragraph,text/awk,text/awk,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+4785cf1e25fc,paragraph,text/tools,text/tools,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+c48dca91c502,paragraph,text/recipes,text/recipes,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+3bd645a074af,paragraph,text/recipes,text/recipes,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+b6973d87ec9f,paragraph,text/sim,text/sim,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+f0f47a2b25c7,paragraph,text/sim,text/sim,merged,Phase 4 line edit of U02c: rewritten in the same chapter; changed claims in changes/U02c.md
+272e522c3da4,paragraph,scripting,scripting,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+a2971b3e1294,paragraph,scripting/first,scripting/first,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+728b6d271475,paragraph,scripting/first,scripting/first,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+fd65074e2261,paragraph,scripting/first,scripting/first,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+924975e3d72f,callout,scripting/first,scripting/first,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+c7784f393278,paragraph,scripting/first,scripting/first,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+417eb418df04,paragraph,scripting/first,scripting/first,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+562d9d2cbe70,paragraph,scripting/vars,scripting/vars,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+a89605953cdc,paragraph,scripting/vars,scripting/vars,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+c3eaa20399c2,paragraph,scripting/vars,scripting/vars,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+9c692186f9ba,paragraph,scripting/vars,scripting/vars,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+251485220b37,list,scripting/vars,scripting/vars,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+4ae9c681d4d8,anatomy,scripting/vars,scripting/vars,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+dbbf80abe1f6,paragraph,scripting/arrays,scripting/arrays,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+88193e36b8cf,paragraph,scripting/arrays,scripting/arrays,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+377d7957e81c,paragraph,scripting/arrays,scripting/arrays,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+b9068de9f53e,paragraph,scripting/expansion,scripting/expansion,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+f99b56127381,paragraph,scripting/expansion,scripting/expansion,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+a25c2109557c,paragraph,scripting/arith,scripting/arith,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+9887996c1d71,list,scripting/arith,scripting/arith,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+245a979508c5,paragraph,scripting/arith,scripting/arith,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+65ce43c96693,paragraph,scripting/tests,scripting/tests,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+f8e8a90ccac7,paragraph,scripting/tests,scripting/tests,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+7522fedf14bd,paragraph,scripting/loops,scripting/loops,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+28513ad7589b,paragraph,scripting/loops,scripting/loops,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+173e796c3d5d,paragraph,scripting/loops,scripting/loops,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+b470e0ca2040,paragraph,scripting/functions,scripting/functions,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+0b63799b8171,paragraph,scripting/functions,scripting/functions,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+f1e4f80c8547,paragraph,scripting/options,scripting/options,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+f89f3ff1fe89,paragraph,scripting/options,scripting/options,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+2f711b3191f3,paragraph,scripting/safe,scripting/safe,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+0a355a58f43f,paragraph,scripting/safe,scripting/safe,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+a355be94ed0e,paragraph,scripting/safe,scripting/safe,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+12a33efa7b39,paragraph,scripting/safe,scripting/safe,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+a71e75b220d0,paragraph,scripting/schedule,scripting/schedule,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+9f77091423cc,paragraph,scripting/schedule,scripting/schedule,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+fe2daea01840,paragraph,scripting/schedule,scripting/schedule,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+bef3e7335e22,paragraph,scripting/schedule,scripting/schedule,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+1f98b822b7d4,paragraph,scripting/schedule,scripting/schedule,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+cmd-time time,card,scripting/schedule,scripting/schedule,changed,U02d: British spelling in the card text
+scripting-pr-netcheck-zsh-a-network-health-report,project,scripting/netcheck-intro,scripting/netcheck-intro,changed,"U02d: E054: the introduction says which commands earlier chapters taught; step 4 explains -s, -o /dev/null, -m 6 and -w"
+scripting-pr-backup-with-rotation,project,scripting/netcheck-intro,scripting/netcheck-intro,changed,"U02d: E002: backup.zsh traps INT and TERM separately (exit 130 and 143), so the rotation never runs after an interrupted tar"
+d4f79c0764cd,paragraph,scripting/sim,scripting/sim,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+1533e23c315e,paragraph,scripting/sim,scripting/sim,merged,Phase 4 line edit of U02d: rewritten in the same chapter; changed claims in changes/U02d.md
+0b20e9bca9e8,paragraph,code-decide,code-decide,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+1a9749d2d3f3,paragraph,code-decide/why,code-decide/why,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+2922e408e703,callout,code-decide/why,code-decide/why,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+47a8960e4f6e,paragraph,code-decide/questions,code-decide/questions,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+07adb0d76bf8,paragraph,code-decide/if,code-decide/if,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+2f900dcece50,callout,code-decide/if,code-decide/if,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+f9d905d90df7,paragraph,code-decide/else,code-decide/else,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+f17f480e44df,paragraph,code-decide/elif,code-decide/elif,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+fa6cf00b630a,paragraph,code-decide/elif,code-decide/elif,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+5352a1fa7cf1,paragraph,code-decide/logic,code-decide/logic,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+975f363ca294,callout,code-decide/logic,code-decide/logic,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+39894cea4110,paragraph,code-decide/sensors,code-decide/sensors,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+1f6c5fc1d2c9,paragraph,code-decide/sensors,code-decide/sensors,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+9b538ae3f622,paragraph,code-decide/next,code-decide/next,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+4dc7ba0ac8a3,paragraph,code-loops,code-loops,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+60559f88020c,callout,code-loops/why,code-loops/why,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+615de9e397bc,paragraph,code-loops/why,code-loops/why,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+f211dc17ea15,paragraph,code-loops/for,code-loops/for,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+5c6019e9229e,paragraph,code-loops/for,code-loops/for,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+a2b6846bd545,paragraph,code-loops/for,code-loops/for,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+f95ddff9bfd6,paragraph,code-loops/while,code-loops/while,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+5b019eed2b87,paragraph,code-loops/total,code-loops/total,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+ad989fc01d9d,callout,code-loops/total,code-loops/total,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+9c3c557b831c,paragraph,code-loops/nested,code-loops/nested,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+f21a00acee81,paragraph,code-loops/nested,code-loops/nested,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+9b1178f77e52,paragraph,code-loops/break,code-loops/break,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+630f4747141a,paragraph,code-loops/bit,code-loops/bit,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+code-4-ch-checkpoint,checkpoint,code-loops/practice,code-loops/practice,changed,"U03b: The feedback says range(n) gives n values, the last n - 1, for a positive whole n; answers unchanged"
+a41b42078982,paragraph,code-funcs,code-funcs,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+1c7635e97918,paragraph,code-funcs/why,code-funcs/why,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+7b8ad74f0fed,callout,code-funcs/why,code-funcs/why,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+318d5af2323d,paragraph,code-funcs/define,code-funcs/define,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+3c124a6ffb07,paragraph,code-funcs/params,code-funcs/params,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+6585ca9e85ca,paragraph,code-funcs/return,code-funcs/return,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+599758958c81,paragraph,code-funcs/return,code-funcs/return,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+45b70a967c4b,paragraph,code-funcs/scope,code-funcs/scope,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+1b0436971361,callout,code-funcs/scope,code-funcs/scope,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+e6c3d2ea0306,paragraph,code-funcs/stack,code-funcs/stack,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+2755cbcd7d93,paragraph,code-funcs/stack,code-funcs/stack,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+b23952fedc37,paragraph,code-funcs/bit,code-funcs/bit,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+code-5-ex-area,exercise,code-funcs/practice,code-funcs/practice,changed,"U03b: The task says that ... in the starter is a placeholder; starter, solution and check unchanged"
+code-5-ch-checkpoint,checkpoint,code-funcs/practice,code-funcs/practice,changed,U03b: E062: the third question asks about a Python function and the explanation adds that JavaScript gives NaN; answers unchanged
+9fb1b8210b87,paragraph,code-funcs/next,code-funcs/next,merged,Phase 4 line edit of U03b: rewritten in the same chapter; changed claims in changes/U03b.md
+76587d1ed27d,paragraph,code-lists,code-lists,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+368ca38beda5,callout,code-lists/why,code-lists/why,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+940709c05f21,paragraph,code-lists/change,code-lists/change,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+4cf561b00baa,callout,code-lists/change,code-lists/change,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+12cea9f9b842,paragraph,code-lists/each,code-lists/each,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+5c1a002a9e6b,paragraph,code-lists/each,code-lists/each,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+6cbffb7badad,paragraph,code-lists/filter,code-lists/filter,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+9b81ffc4af7a,paragraph,code-lists/alias,code-lists/alias,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+0e795511b8bd,paragraph,code-lists/alias,code-lists/alias,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+dc28f55fbc71,callout,code-lists/alias,code-lists/alias,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+bd8390b5636d,paragraph,code-lists/nested,code-lists/nested,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+db63dfa4b1fa,paragraph,code-lists/bit,code-lists/bit,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+3de888dcea44,paragraph,code-dicts,code-dicts,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+8da9de557007,callout,code-dicts/why,code-dicts/why,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+764535aca160,paragraph,code-dicts/lookup,code-dicts/lookup,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+6924ff8e908c,paragraph,code-dicts/change,code-dicts/change,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+0aa5bc977148,paragraph,code-dicts/loop,code-dicts/loop,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+a92e47c30804,paragraph,code-dicts/count,code-dicts/count,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+9d8533614e76,callout,code-dicts/count,code-dicts/count,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+14c5d0942bd8,paragraph,code-dicts/nested,code-dicts/nested,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+a0a934c7a664,paragraph,code-dicts/nested,code-dicts/nested,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+907c7b11b1ea,paragraph,code-dicts/sets,code-dicts/sets,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+9f8d56d8ff05,paragraph,code-dicts/bit,code-dicts/bit,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+65ae280ac517,paragraph,code-dicts/next,code-dicts/next,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+493048ae694f,paragraph,code-objects,code-objects,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+90444e449b49,callout,code-objects/why,code-objects/why,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+70610f272b7e,paragraph,code-objects/problem,code-objects/problem,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+20763f39ae60,paragraph,code-objects/class,code-objects/class,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+3dafbc9b43ad,callout,code-objects/class,code-objects/class,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+809ba220bded,paragraph,code-objects/methods,code-objects/methods,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+7f9352c72e63,paragraph,code-objects/many,code-objects/many,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+704697a4513c,paragraph,code-objects/many,code-objects/many,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
+b254cf9225ef,paragraph,code-objects/choose,code-objects/choose,merged,Phase 4 line edit of U03c: rewritten in the same chapter; changed claims in changes/U03c.md
