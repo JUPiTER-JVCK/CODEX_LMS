@@ -66,6 +66,8 @@ jobs:
           python tools/build.py
       - name: dist is up to date
         run: git diff --exit-code -- dist/index.html dist/toc.json
+      - name: The restructure tool finds every kind of loss
+        run: python test/restructure.py
       - name: Every Apex lab has a place
         run: python tools/apex_labs.py --check
       - name: The README and the wiki pages match the book
