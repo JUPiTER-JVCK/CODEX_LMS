@@ -160,7 +160,7 @@ blocks = [
         ['Leaked private key', 'committed to a repository, left in a backup, copied to a laptop that is later stolen', 'the scanning habits in [OSINT](#hack-osint); revoke and rotate the moment one leaks'],
         ['Unlimited agent forwarding', 'see the next section', 'forward only to hosts you trust, or use `ProxyJump` instead'],
     ], 'Where key-based authentication still goes wrong'),
-    P('''**Agent forwarding** (`ssh -A`, see [ssh-agent](#ssh/agent)) lets a second hop use the keys loaded in *your* local `ssh-agent`, without ever copying the private key to the first hop. That is the feature\'s whole point: you can jump from your laptop through a bastion to an internal server using one key that
+    P('''**Agent forwarding** (`ssh -A`, see [ssh-agent](#ssh/cmd-ssh-agent)) lets a second hop use the keys loaded in *your* local `ssh-agent`, without ever copying the private key to the first hop. That is the feature\'s whole point: you can jump from your laptop through a bastion to an internal server using one key that
     never leaves your laptop. The risk is who else can ask your agent. Anyone with root, or your own user\'s privileges, on the **first hop** can use your forwarded agent for the few seconds your session is open, to authenticate as you to anything your key opens, including hosts you never
     intended to reach from there. `ssh-add -l` shows what is currently loaded and forwardable; a server administrator can see that an incoming connection is carrying a forwarded agent in `SSH_AUTH_SOCK`.'''),
     CMD('ssh-add', 'net-remote', 'mac', 'List, add or remove the keys held by your running SSH agent.',
@@ -180,8 +180,8 @@ blocks = [
     H2('Pivoting: SSH as a tunnel', 'pivot'),
     P('''An SSH connection carries more than a shell. **Port forwarding** turns it into a tunnel for other TCP traffic, and the direction of each kind decides what becomes reachable from where. This is a legitimate, everyday administration technique (reaching a database that only
     listens on a server\'s loopback, demoing a local web server to a colleague) and it is also exactly how an intruder, once established on one machine, reaches machines that were never exposed to begin with. The mechanism does not know the difference; only the authorisation does.'''),
-    P('''[SSH tunnels](#ssh/tunnels) shows how to build the `-L`, `-R` and `-D` forwards, and [jump hosts](#ssh/jump-hosts-reaching-a-machine-behind-another) covers `-J`. From across the table the difference is the direction: a local forward
-    makes something *beyond* the server reachable from you, and a remote forward makes something *on you* reachable from the server’s side. A remote forward is the shape of a classic "phone home" tunnel:
+    P('''[SSH tunnels](#ssh/tunnels) shows how to build the `-L`, `-R` and `-D` forwards, and [jump hosts](#ssh/jump-hosts-reaching-a-machine-behind-another) covers `-J`. From across the table the difference is the direction: a local forward (`-L`)
+    makes something *beyond* the server reachable from you, a remote forward (`-R`) makes something *on you* reachable on the server (by default only from the server itself), and a dynamic forward (`-D`) lets you reach whatever the server can. A remote forward is the shape of a classic "phone home" tunnel:
     a foothold on one machine opens a port on a second machine that leads straight back to the attacker\'s own box, through a connection the attacker made outbound (so it crosses NAT and most firewalls without any inbound rule at all).'''),
     WIDGET('hkpivot'),
     EX('hack-ssh-ex-forward', 'Which forward reaches what?', 'py',

@@ -11,6 +11,11 @@
   {
    "chapter": "hack-ssh",
    "place": "pivot",
+   "text": "E011: this merge leaves out the claim. The table with *:RPORT and the drawing with \"anyone who reaches bastion:8080 now reaches your :3000\" are gone, and the paragraph that compared them no longer says \"from anyone who can reach the server\": it says a remote forward is reachable on the server, by default only from the server itself."
+  },
+  {
+   "chapter": "hack-ssh",
+   "place": "pivot",
    "text": "\"a foothold on one machine opens a port on a second machine that leads straight back to the attacker's own box, through a connection the attacker made outbound\". With -R run from a foothold to the attacker's machine, the port opens on the attacker's machine and leads back to the foothold's side, not to the attacker's own box. The sentence is unclear about which machine is which. From reading, not tried."
   },
   {
@@ -20,7 +25,7 @@
   }
  ],
  "questions": [
-  "E011: the table and the drawing that had the wrong -R claim are gone. The paragraph between them made the same claim (\"reachable from anyone who can reach the server\"); it was rewritten anyway and now says \"from the server's side\", the words of the lab hkpivot. E011 can be closed for hack-ssh/pivot if the lead agrees.",
+  "E011 can be closed for hack-ssh/pivot if the lead agrees (see errata). The wording of the new comparing sentence is the second reader's.",
   "itp-tunnels keeps time 90 (the project's time, like the other field projects); the formula without the project gives 45."
  ],
  "phase4": [

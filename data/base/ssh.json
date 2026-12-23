@@ -1228,7 +1228,7 @@
   },
   {
    "t": "p",
-   "text": "Servers on a private network are often reachable only via a **bastion** or jump host. `ProxyJump` (or `-J`) opens an SSH connection to the jump host, asks it to open a TCP connection to the target, and runs a *second, end-to-end encrypted* SSH session through that pipe. The jump host sees only ciphertext and never holds your keys, which is why it is safer than [agent forwarding](#ssh/agent).",
+   "text": "Servers on a private network are often reachable only via a **bastion** or jump host. `ProxyJump` (or `-J`) opens an SSH connection to the jump host, asks it to open a TCP connection to the target, and runs a *second, end-to-end encrypted* SSH session through that pipe. The jump host sees only ciphertext and never holds your keys, which is why it is safer than [agent forwarding](#ssh/cmd-ssh-agent).",
    "line": 496
   },
   {
