@@ -1,6 +1,6 @@
 # Blueprint: what Phases 2 to 6 will build
 
-After Gate 1 this file replaces sections 4 and 5 of [PLAN.md](PLAN.md). Everything else in the plan stays.
+**Approved by Gotti at Gate 1 on 23 December 2026, with the recommendation for all eight questions in section 1.** This file replaces sections 4 and 5 of [PLAN.md](PLAN.md). Everything else in the plan stays.
 
 **How it came about.** 34 reviewers read all 2,006 main sections ([audit/](audit/)). 18 sceptics then tried to refute every proposal and every row of section 5 ([audit/sceptics/](audit/sceptics/)). The sceptic's report has the exact wording and all the places that have to follow. It is the working paper of whoever does the merge. Where two reports disagree, this file wins.
 
