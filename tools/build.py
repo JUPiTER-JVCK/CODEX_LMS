@@ -253,6 +253,11 @@ def assemble(new=None):
     if not new:
         sys.exit('data/new/ is empty. Run python3 tools/chapters.py first: it writes the chapters from chapters/.')
     book['chapters'] = place(merge_chapters(book['chapters'], new, parts), parts)
+    # Normalise the displayed heading before all readers and checks consume the book.
+    for c in book['chapters']:
+        for block in c['blocks']:
+            if block['t'] == 'h' and block['text'] == 'Glossary and next steps':
+                block['text'] = 'Key terms and what comes next'
     book['new'] = len(new)
     return book
 
@@ -280,9 +285,6 @@ def reader_features(chapters, openers):
             if (not isinstance(lines, list) or not 3 <= len(lines) <= 6
                     or any(not isinstance(line, str) or not line.strip() for line in lines)):
                 raise SystemExit(f"{c['id']}: expected three to six summary sentences")
-        for block in c['blocks']:
-            if block['t'] == 'h' and block['text'] == 'Glossary and next steps':
-                block['text'] = 'Key terms and what comes next'
     if seen != set(openers):
         raise SystemExit(f'Openers without chapters: {sorted(set(openers) - seen)}')
 

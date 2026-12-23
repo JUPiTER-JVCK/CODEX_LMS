@@ -78,5 +78,22 @@ files = {s['id']: s for s in [*samples.samples(*samples.FILES), *corkami.samples
 old = [f"{ident}: {s['id']}" for ident, a in labs['fmtanat'] for s in a['samples'] if s != files.get(s['id'])]
 expect(labs['fmtanat'] and not old, f"the {len(labs['fmtanat'])} format labs show the files of data/samples/ and data/corkami/ {old}")
 
+# Reader metadata must use reading order, not source file order.
+intros = {'a': 'first ' * 120, 'b': 'last ' * 200}
+sample = [{'id': 'first', 'part': 'a'}, {'id': 'next', 'part': 'a', 'needs': ['first']},
+          {'id': 'last', 'part': 'b', 'summary': ['One.', 'Two.', 'Three.']}]
+build.reader_features(sample, intros)
+expect([c.get('opener') for c in sample] == [intros['a'], None, intros['b']],
+       'only the first chapter of each part gets the opener')
+for label, patch in [('future chapter', {'needs': ['last']}), ('missing chapter', {'needs': ['absent']}),
+                     ('duplicate', {'needs': ['first', 'first']}), ('short summary', {'summary': ['One.']}),
+                     ('empty sentence', {'summary': ['One.', ' ', 'Three.']})]:
+    try:
+        build.reader_features([sample[0], {**sample[1], **patch}, sample[2]], intros)
+    except SystemExit as exc:
+        expect(str(exc).startswith('next:'), f'reader validation identifies the chapter for {label}')
+    else:
+        expect(False, f'reader validation missed {label}')
+
 print('problems:', len(problems))
 sys.exit(1 if problems else 0)
