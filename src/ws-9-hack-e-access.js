@@ -1,4 +1,4 @@
-/* Ethical Hacking, chapters 5 to 7: physical and local access; user and identity security; SSH. Eleven widgets:
+/* Physical and local access and SSH (Ethical Hacking), authentication and sessions (sec-identity, sec-access). Eleven widgets:
    hkboot     three ways to reach a laptop's data, and which of firmware password, Secure Boot and full-disk encryption stops each
    hkusb      the chapter's USB log as a timeline: what an attach-and-vanish keyboard looks like, and what an allow-list does
    hkmfa      which factor resists which attack, as a matrix with a reason in every cell
@@ -139,7 +139,7 @@
         { f: 1, t: 0, label: 'challenge, passed to your browser', kind: 'data', note: 'The proxy hands the challenge to your browser.' },
         { f: 0, t: 1, label: 'no passkey for this origin', kind: 'none', note: 'Your browser knows it is on `lab-test.example`. The credential is bound to `https://lab.test` and the browser will not use it anywhere else, however good the page looks. A person cannot be fooled here, because a person is not the one checking.' },
         { f: 1, t: 2, label: 'nothing to relay', kind: 'none', note: 'The proxy has no valid signature, so the real site never issues a session.' }];
-      V = { cls: 'ok', head: 'login refused', text: 'WebAuthn enforces the exact-match idea cryptographically, at the browser, for every login.' };
+      V = { cls: 'ok', head: 'login refused', text: 'The browser checks which site it is really on, at every login. A look-alike address gets nothing.' };
     }
     return { actors: A, steps: S, verdict: V };
   }
@@ -193,7 +193,7 @@
   /* ================= hkphish ================= */
   var PH = [
     { k: 'from', t: 'The name and the address disagree', d: 'The friendly name says "IT Support"; the actual address is <code>support-noreply@mail-secure-alerts.net</code>, a domain that is not yours. Read past the display name to the address.' },
-    { k: 'link', t: 'The link text and the real destination disagree', d: 'The text shows <code>https://app.lab.test/reset</code>, but the link goes to <code>https://app.lab.test.attacker.example/reset</code>. Read the host from the <strong>right</strong>: the owner is <code>attacker.example</code>. The real name only <em>starts</em> the same way, which is the exact-match lesson again.' },
+    { k: 'link', t: 'The link text and the real destination disagree', d: 'The text shows <code>https://app.lab.test/reset</code>, but the link goes to <code>https://app.lab.test.attacker.example/reset</code>. Read the host from the <strong>right</strong>: the owner is <code>attacker.example</code>. The real name only <em>starts</em> the same way: compare the whole host.' },
     { k: 'urg', t: 'Urgency and consequence are stacked', d: '"Within 2 hours or your account will be suspended" exists to make a careful second look feel too slow to afford.' },
     { k: 'ask', t: 'It asks for something a real reset never would', d: 'A genuine recovery flow never asks you to read a code to someone who contacted you. That is the shape of a real-time relay run against a person instead of a browser.' }
   ];
@@ -224,7 +224,7 @@
 
   /* ================= hkrecovery ================= */
   var RF = [['pw', 'Password only', 1, 'One guessable factor.'], ['sms', 'Password + SMS code', 2, 'The code can be hijacked with the phone number.'], ['totp', 'Password + authenticator app', 3, 'Strong against guessing, but a relay can still catch the code.'], ['key', 'Password + passkey', 5, 'Bound to the real site: phishing-resistant.']];
-  var RR = [['q', 'Security questions', 1, 'The answers are on social media and in the OSINT chapter\'s sources.'], ['sms', 'A code sent to the phone number', 2, 'Weak against a SIM swap.'], ['mail', 'A link sent to the email address', 3, 'As strong as the mailbox it goes to.'], ['mailmfa', 'A link to the email, then MFA again', 4, 'Needs the mailbox and a second factor.'], ['codes', 'Printed recovery codes, kept offline', 4, 'Nothing to intercept; depends on where you keep the paper.'], ['id', 'Identity check in person', 5, 'Slow and costly, and very hard to forge remotely.']];
+  var RR = [['q', 'Security questions', 1, 'The answers are on social media and in other public sources.'], ['sms', 'A code sent to the phone number', 2, 'Weak against a SIM swap.'], ['mail', 'A link sent to the email address', 3, 'As strong as the mailbox it goes to.'], ['mailmfa', 'A link to the email, then MFA again', 4, 'Needs the mailbox and a second factor.'], ['codes', 'Printed recovery codes, kept offline', 4, 'Nothing to intercept; depends on where you keep the paper.'], ['id', 'Identity check in person', 5, 'Slow and costly, and very hard to forge remotely.']];
   W.hkrecovery = function () {
     var r = HK.wrap('Two doors into one account', 'The login is reviewed carefully; the "forgot your password" flow next to it often is not. An account is only as strong as the weaker door. The scores are a relative scale for comparing, not a measurement.');
     var st = { f: 'totp', r: 'q', open: false }, ctl = h('div', { class: 'hk-ctl' }), out = h('div', { 'aria-live': 'polite' });

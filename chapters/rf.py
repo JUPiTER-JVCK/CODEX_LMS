@@ -36,6 +36,3 @@ def permission(*rules):
 def no_hardware(what):
     return CALLOUT('note', 'You do not need the hardware',
                    'Every exercise and check on this page runs offline on synthetic lab files. ' + what + ' The command cards are for readers who own the device.')
-
-
-EVIDENCE = '''Hardware claims in these chapters carry a label. **[DS]** comes from a datasheet or official technical documentation. **[VM]** is vendor marketing. **[CR]** was reported by users, distributors or developers on public lists. **[LD]** depends on your lab: the kernel, firmware, country or room. The sources were read in December 2026. A [DS] line can go in a report with its source. A [CR] or [LD] line needs your own test first.'''

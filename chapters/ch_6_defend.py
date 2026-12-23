@@ -33,15 +33,12 @@ softwareupdate --list 2>&1 | grep -E '^\s*\*|No new software' || true
 blocks = [
     P('''Packet analysis tells you what happened on the wire. This chapter is about the machines at either end: making your Mac and
     your Linux servers hard to attack, knowing what "normal" looks like on them, and noticing quickly when something changes. You will
-    learn to think in threats rather than tools, check every built-in macOS protection from Terminal, write an audit script you can run
+    learn to read an attack stage by stage, check every built-in macOS protection from Terminal, write an audit script you can run
     any time, harden and watch a Linux server, triage log lines like an analyst, and follow a calm incident-response routine when
     something does go wrong.'''),
 
     H2('Think like a defender: threats before tools', 'threats'),
-    P('''Security is not a list of settings. It starts with three questions: **what am I protecting** (assets: your files, accounts,
-    keys, the NAS backups), **from whom** (an opportunistic scanner, a thief who steals the laptop, someone on the same Wi-Fi, a phishing
-    email) and **how would they get in** (the attack surface: open ports, installed software, reused passwords, people). The answers decide
-    what is worth doing. Full-disk encryption beats the laptop thief; it does nothing against a phished password.'''),
+    P('Which control is worth the effort depends on what you protect and from whom, as [Threat Modelling](#sec-threat/questions) explains. Full-disk encryption beats the laptop thief; it does nothing against a phished password.'),
     TABLE(['Stage (MITRE ATT&CK tactic)', 'What the attacker does', 'Where you see it', 'Control that helps'], [
         ['Reconnaissance', 'scans ports, collects names and emails', 'firewall logs, the scan in [the Wireshark chapter](#wireshark)', 'expose less; nothing listening that does not need to'],
         ['Initial access', 'phishing, a weak password, an unpatched service', 'auth logs, mail filters', 'MFA, updates, password manager'],
@@ -330,10 +327,10 @@ blocks = [
     '''),
     OL('**Do not power it off yet** if you can avoid it: memory holds running processes and connections. Disconnect the network instead (Wi-Fi off, cable out).',
        '**Write things down** as you go: times, what you saw, what you ran. Your notes are the timeline later.',
-       '**Collect before you clean**: the audit script\'s output, `ps aux`, `lsof -i`, the suspicious files (copy them, do not open them), and the relevant logs.',
-       '**Contain**: change passwords and revoke keys and tokens *from a different, clean device*, and assume anything typed on the affected machine was seen.',
-       '**Eradicate and recover**: for anything beyond a trivial case, rebuild from a clean install and restore data from a backup made before the incident, rather than trying to clean in place.',
-       '**Learn**: write down the cause and the one or two changes that would have stopped it, and make them.'),
+       '**Collect before you clean**: the audit script\'s output, `ps aux`, `lsof -i`, the suspicious files (copy them, do not open them), and the relevant logs. Then ask how far it reaches: which account, which machines, since when? Search for the same address and the same file everywhere.',
+       '**Contain**: lock the account concerned, then change every password and revoke every key and token that was within reach, *from a different, clean device*, and assume anything typed on the affected machine was seen.',
+       '**Eradicate and recover**: find the way in and close it, otherwise they will be back tomorrow. For anything beyond a trivial case, rebuild from a clean install and restore data from a backup made before the incident, rather than trying to clean in place.',
+       '**Learn**: write down the cause, what was noticed when, and the one or two changes that would have stopped it, and make them. Blame nobody.'),
     EX('defend-ex-first-hour', 'Plan the first hour', 'think',
        '''Your audit script shows a new LaunchAgent `com.apple.updater.plist` in `~/Library/LaunchAgents` that runs `~/.cache/.u/agent`, and
        `lsof` shows that process connected to an unfamiliar address on port 443. List, in order, what you do in the first hour and why.''',
@@ -342,8 +339,8 @@ blocks = [
 3. Collect: the plist, a copy of ~/.cache/.u/agent (zip it, do not run it), ps -o pid,ppid,user,command -p <pid>, lsof -p <pid>, the audit output, and log show --last 24h for the process.
 4. Check the binary: codesign -dv and spctl --assess (almost certainly unsigned), and shasum -a 256 to search the hash on a malware database from another device.
 5. From a different, clean device: change the passwords of accounts used on this Mac, starting with email and the password manager; revoke SSH keys and API tokens stored on it.
-6. Unload and remove the agent (launchctl bootout gui/$(id -u)/com.apple.updater), but plan to back up your data, erase the Mac and reinstall macOS, then restore only data, not apps or settings.
-7. Find the entry point (a downloaded app? a pasted Terminal command?) and fix that, so it does not happen again.''',
+6. Find the entry point (a downloaded app? a pasted Terminal command?) and fix that, so it does not happen again.
+7. Unload and remove the agent (launchctl bootout gui/$(id -u)/com.apple.updater), but plan to back up your data, erase the Mac and reinstall macOS, then restore only data, not apps or settings.''',
        hints=['Contain before you clean, and collect before you contain destroys anything.', 'Assume credentials typed on the machine are stolen.'],
        why='''The order protects two things: your other accounts (contain quickly, from a clean device) and your ability to understand
        what happened (collect before deleting). Rebuilding instead of cleaning is standard practice, because you can never be sure you found
@@ -402,14 +399,12 @@ blocks += [
     P("Anything in the launch folders that you did not install, or cannot explain, deserves a closer look."),
 
     H2('Glossary and next steps'),
-    P("You can now describe an attack in ATT&CK stages and choose controls from a simple threat model; check FileVault, SIP, Gatekeeper, the firewall and code signatures from Terminal; audit a Mac for persistence, listening services and administrators and detect changes against a baseline; harden and watch an internet-facing Linux server; and triage log lines and follow an incident-response routine without destroying evidence."),
+    P("You can now describe an attack in ATT&CK stages and name a control for each; check FileVault, SIP, Gatekeeper, the firewall and code signatures from Terminal; audit a Mac for persistence, listening services and administrators and detect changes against a baseline; harden and watch an internet-facing Linux server; and triage log lines and follow an incident-response routine without destroying evidence."),
     P('''The [Field Projects](#itp-intro), a part of their own later in the book, put this chapter to work: thirteen short investigations, each answering one real question from start to report, such as [what is listening on my machines](#itp-inventory) and [something is wrong on this machine](#itp-triage).'''),
     P("So far you have guarded what goes in and out through a socket. Radio goes through the wall. Next: [Radio from the Ground Up](#rf-physics) opens Wireless and Radio: the waves themselves, Wi-Fi and the low-power networks, receivers with their firmware and drivers, and what their evidence can prove. If radio is not your subject, go on to [Rules, Law and Your Lab](#hack-rules). For the attacker's view of what you just hardened, the Ethical Hacking course attacks the same controls from the other side, and its last chapter, [Defence and Reporting](#hack-blue), turns detection into a report."),
 ]
 
 terms = [
-    ('threat model', 'a description of what you protect, from whom, and how they could get in, used to choose defences'),
-    ('attack surface', 'everything an attacker can try to interact with: open ports, software, accounts, people'),
     ('MITRE ATT&CK', 'a public catalogue of real attacker tactics and techniques, used as a shared defensive vocabulary'),
     ('persistence', 'how an attacker makes their access survive reboots and logouts, such as a launch agent or cron job'),
     ('Gatekeeper', 'the macOS check that apps are signed and notarized before they first run'),
@@ -422,9 +417,9 @@ terms = [
 ]
 
 CHAPTER = chapter('defend', 'Defending Your Mac and Servers',
-                  'Think in threats, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents',
-                  'wireshark', 110,
-                  ['Describe an attack in ATT&CK stages and choose controls from a simple threat model',
+                  'Read an attack stage by stage, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents',
+                  'wireshark', 60,
+                  ['Describe an attack in ATT&CK stages and name a control for each',
                    'Check FileVault, SIP, Gatekeeper, the firewall and code signatures from Terminal',
                    'Audit a Mac for persistence, listening services and administrators, and detect changes against a baseline',
                    'Harden and watch an internet-facing Linux server with fail2ban, Lynis and its logs',

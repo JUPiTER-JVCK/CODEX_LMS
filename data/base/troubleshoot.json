@@ -413,33 +413,6 @@
    "line": 177
   },
   {
-   "t": "anatomy",
-   "title": "Probe the path MTU",
-   "tokens": [
-    {
-     "tok": "ping",
-     "exp": "the program: ICMP echo requests"
-    },
-    {
-     "tok": "-c 1",
-     "exp": "one probe is enough for a yes/no answer"
-    },
-    {
-     "tok": "-D",
-     "exp": "set the Don't Fragment bit, so oversized packets are dropped, not split"
-    },
-    {
-     "tok": "-s 1472",
-     "exp": "payload bytes; 1472 + 8 ICMP + 20 IP = 1500"
-    },
-    {
-     "tok": "{{host}}",
-     "exp": "a far-away target whose path you want to test"
-    }
-   ],
-   "line": 186
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "The five-minute diagnosis",
@@ -636,7 +609,7 @@
   },
   {
    "t": "p",
-   "text": "The largest payload that passes plus 28 bytes of headers (20 IP + 8 ICMP) is the path MTU: here 1452 + 28 = 1480. The usual fix lives in the router or tunnel (MSS clamping), not on the Mac.",
+   "text": "The largest payload that passes plus 28 bytes of headers (20 IP + 8 ICMP) is the path MTU: here 1452 + 28 = 1480. The usual fix lives in the router or tunnel (MSS clamping), not on the Mac. [MTU: how big can a packet be](#net-reach/mtu) explains the mechanism and searches for the size with a loop.",
    "line": 297
   },
   {
@@ -698,113 +671,12 @@
   },
   {
    "t": "p",
-   "text": "When something works but takes too long, the question changes from \"which layer fails\" to \"which phase is slow\". `curl -w` prints the elapsed time at each milestone of one request. The values are **cumulative** from the start, so you subtract neighbours to get the cost of each phase.",
+   "text": "When something works but takes too long, the question changes from \"which layer fails\" to \"which phase is slow\". `curl -w` prints the elapsed time at each milestone of one request. The values are **cumulative** from the start, so you subtract neighbours to get the cost of each phase. [HTTP and TLS](#http/timing) lists all the variables.",
    "line": 329
   },
   {
-   "t": "cmd",
-   "name": "curl -w",
-   "cat": "net-http",
-   "os": "mac",
-   "sum": "Print timing and status variables after a request finishes, to see where the time goes.",
-   "syntax": "curl -sS -o /dev/null -w 'format' URL",
-   "how": [
-    {
-     "t": "p",
-     "text": "The `-w` (write-out) string is printed after the transfer, with `%{variable}` placeholders replaced. The timing variables are cumulative seconds since the request began: `time_namelookup` (DNS done), `time_connect` (TCP handshake done), `time_appconnect` (TLS handshake done, 0 for plain HTTP), `time_pretransfer` (ready to send), `time_starttransfer` (first byte of the response arrived) and `time_total`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Subtracting neighbours gives the phases: DNS = `namelookup`; TCP = `connect - namelookup`; TLS = `appconnect - connect`; server wait = `starttransfer - appconnect`; download = `total - starttransfer`. The large value is where to look: DNS (resolver), TCP (path latency or loss), TLS (CPU or interception), wait (the application), download (bandwidth).",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "timing",
-    "latency",
-    "debugging"
-   ],
-   "see": [
-    "curl",
-    "dig",
-    "ping"
-   ],
-   "flags": [
-    {
-     "f": "-o /dev/null",
-     "d": "Discard the body so only the `-w` text is printed."
-    },
-    {
-     "f": "-s",
-     "d": "Silent: no progress meter."
-    },
-    {
-     "f": "-S",
-     "d": "With `-s`, still show errors."
-    },
-    {
-     "f": "-m SECONDS",
-     "d": "Give up after this many seconds in total."
-    },
-    {
-     "f": "-w '%{...}'",
-     "d": "The write-out format; `\\n` adds a newline."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Time the phases of one HTTPS request",
-     "code": "curl -sS -o /dev/null -w 'dns %{time_namelookup}  tcp %{time_connect}  tls %{time_appconnect}  ttfb %{time_starttransfer}  total %{time_total}\\n' https://{{domain}}",
-     "out": "dns 0.031204  tcp 0.044871  tls 0.093020  ttfb 0.141558  total 0.142310",
-     "anat": null,
-     "line": 347
-    },
-    {
-     "kind": "pipe",
-     "desc": "Turn the cumulative values into per-phase milliseconds with awk",
-     "code": "curl -sS -o /dev/null -w '%{time_namelookup} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total}' https://{{domain}} | awk '{printf \"dns %.0f  tcp %.0f  tls %.0f  wait %.0f  download %.0f (ms)\\n\", $1*1000, ($2-$1)*1000, ($3-$2)*1000, ($4-$3)*1000, ($5-$4)*1000}'",
-     "out": "",
-     "anat": null,
-     "line": 351
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show only the status code and a failure reason in a script",
-     "code": "curl -sS -o /dev/null -m 8 -w '%{http_code}' https://{{domain}} 2>&1",
-     "out": "",
-     "anat": [
-      {
-       "tok": "curl",
-       "exp": "the program"
-      },
-      {
-       "tok": "-sS",
-       "exp": "silent progress, but keep error messages"
-      },
-      {
-       "tok": "-o /dev/null",
-       "exp": "throw the body away"
-      },
-      {
-       "tok": "-w '%{http_code} %{time_total}\\n'",
-       "exp": "print the status code and total time after the transfer"
-      },
-      {
-       "tok": "https://{{domain}}",
-       "exp": "the URL to time"
-      }
-     ],
-     "line": 353
-    }
-   ],
-   "gotchas": [
-    "For `http://` URLs `time_appconnect` is 0, so the TLS subtraction goes negative. Check for 0 first."
-   ],
-   "notes": [],
-   "line": 331,
-   "id": "curl-w"
+   "t": "p",
+   "text": "The transcript below prints five of these times per request: `time_namelookup` (DNS done), `time_connect` (TCP done), `time_appconnect` (TLS done), `time_starttransfer` (first byte of the response) and `time_total`. The largest step between two neighbours says where to look: DNS at the resolver, TCP at the latency or loss of the path, TLS at the CPU or at something that intercepts the connection, the wait for the first byte at the application, and the download at the bandwidth."
   },
   {
    "t": "code",

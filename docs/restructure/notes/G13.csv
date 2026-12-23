@@ -1,0 +1,52 @@
+item,kind,from,to,action,reason
+281f385c5890,callout,wifi/frames,wifi/frames,merged,"C20: same box; the decoder is written in two exercises now, because rfdev-wifimon-ex-type stands in front of wifi-ex-fc"
+15738a7458c3,paragraph,ble/adv,ble/adv,merged,C19: same paragraph with the link to rf-physics/sharing that rfdev-layers/ble-phy had
+191060523a57,paragraph,ble/connect,ble/connect,merged,C19: same paragraph; the two sentences of rfdev-layers/ble-link on what the link layer does stand in front of it
+ca4897f4e007,paragraph,ble/connect,ble/connect,merged,"C19: cut in four. The event and the access address stay in connect; the first hopping rule and the RF channel index open ble-hop, the 2-byte header opens ble-seq, the CRC sentence opens ble-crc"
+ble-ex-ad,exercise,ble/check,ble/check,changed,C19: takes over the rejection of a cut-off structure and three checks from rfdev-layers-ex-ad
+ble-checkpoint,checkpoint,ble/check,ble/check,changed,"C19: two questions (wrong CRC, hopping against a listener) came from rfdev-layers-checkpoint"
+99ebfa62062c,paragraph,ble/glossary-and-next-steps,ble/glossary-and-next-steps,merged,"C19: the summary names airtime, hops, sequence bits and ATT messages too; the next chapter is the same"
+def86ebb9a20,code,lowpower/zigbee,lowpower/zigbee,merged,"C19: same dump of packet 5 with ""this hop"", ""the whole way"", ""8 bytes APS"", ""3 bytes ZCL"" and ""needed for the nonce"" from rfdev-layers/zigbee-up"
+dd0fafe35253,paragraph,lowpower/zigbee,lowpower/replay-counters-and-the-receiver,merged,C19: cut in two; the sender that starts from zero came from rfdev-layers/zigbee-up and is kept apart from the receiver that forgot
+93601a82af5a,paragraph,rfdev-alfa/evidence,rf-physics,merged,C45: the legend stands in the opening of rf-physics; the rule for reports and the date stay in rfdev-alfa/evidence
+7872b66ec88e,paragraph,rfdev-stack,rfdev-stack,merged,"C45: same paragraph, the link leads to rf-physics"
+6a814b54bbeb,paragraph,sdr-basics/inside,sdr-basics/inside,merged,"C45: same sentence, the link leads to rf-physics"
+58d67696fe27,paragraph,rfdev-nrf/board,rfdev-nrf/board,merged,"C45: same sentence, the link leads to rf-physics"
+e296a91645ac,paragraph,rfdev-wifimon,rfdev-wifimon,merged,"C20: same paragraph without the 802.11 header, which is taken apart in wifi/machdr"
+d205f9879450,paragraph,rfdev-wifimon/machdr,wifi/machdr,merged,"C20: the sentence that leads into the header, for the capture of wifi"
+f1dc203a51bb,anatomy,rfdev-wifimon/machdr,wifi/machdr,merged,"C20: the same 24 bytes from packet 1 of wifi-wpa2.pcap, the capture that wifi has; only the address and the number differ"
+16ae3ae179c9,paragraph,rfdev-wifimon/machdr,wifi/machdr,merged,C20: same paragraph with the condition from hopping/loss (separate counters for the priority classes); the forged frame comes later now
+bde778258660,paragraph,rfdev-wifimon/machdr,wifi/machdr,merged,"C20: same paragraph; the wrong reference to capture/metadata (E238) is gone, the word metadata stays"
+c96f62ffbf53,paragraph,rfdev-wifimon/tags,rfdev-wifimon/tags,merged,C20: same paragraph with one sentence in front of it on the 24 bytes that come first
+55d75ddbc551,paragraph,rfdev-wifimon/hopping,rfdev-wifimon/hopping,merged,C20: same paragraph with a link to the explanation of the sequence number
+e0fac2d1cffd,paragraph,sdr-signals/timing,sdr-signals/timing,merged,"C19: same paragraph, the link leads to the two chapters that take over"
+669e4c18eaf1,lab,rfdev-layers,lowpower/stack,merged,C19: the opening picture of the absorbed chapter. The lab rflayers shows the same bytes for each layer; the picture counted 27 bytes and 216 µs instead of 28 and 224 (E244)
+800e29c01559,callout,rfdev-layers,lowpower,merged,C19: ble and lowpower offer their captures themselves and have no command cards
+fb3b3a30c6c1,code,rfdev-layers/stacks,lowpower/stack,merged,"C19: the columns Zigbee and Thread are the table there, the column Bluetooth is the drawing in ble/stack; O-QPSK stands in lowpower/wpan-phy, GFSK in ble/ble-phy"
+17c036b6e43a,paragraph,rfdev-layers/stacks,lowpower/stack,merged,C19: same paragraph for the table there; its last sentence leads to the lab
+ea7f4fd1a1d6,paragraph,rfdev-layers/ble-phy,ble/ble-phy,merged,"C19: the 40 channels are in ble/family and ble/adv, the reason for 37, 38 and 39 too; GFSK and the PHYs stay"
+92bdbc81a12b,paragraph,rfdev-layers/ble-phy,ble/ble-phy,merged,"C19: same sentence, PDU is explained"
+eec92ed6b3d4,paragraph,rfdev-layers/ble-phy,ble/ble-crc,merged,C19: same paragraph with the CRC sentence from ble/connect
+b9de7271a4de,paragraph,rfdev-layers/ble-link,ble/connect,merged,C19: its two sentences open ble/connect
+7272386e6081,paragraph,rfdev-layers/ble-link,ble/ble-ad,merged,"C19: the list is explained in ble/adv; that the length includes the type byte stays, with a link to the elements of Wi-Fi"
+0d84bb974f8c,code,rfdev-layers/ble-link,ble/ble-ex-ad,merged,C19: the program is the solution of ble-ex-ad; three more types from its table stand in ble/ble-ad
+79aef0b25dd0,paragraph,rfdev-layers/ble-link,ble/ble-seq,merged,"C19: same paragraph; says who is central and who is peripheral, and what else the 2-byte header holds"
+84fa8afbe4c4,paragraph,rfdev-layers/ble-link,ble/ble-hop,merged,C19: both rules as before; the first one with the numbers of the capture from ble/connect
+fe05ffd867e4,paragraph,rfdev-layers/ble-att,ble/ble-att,merged,C19: same paragraph; the handle is explained directly above
+583aaf477c91,paragraph,rfdev-layers/ble-att,ble/ble-att,merged,"C19: same paragraph; the permissions stand directly above, the pairing follows in the next section"
+db197fb444c9,paragraph,rfdev-layers/ble-att,ble/encrypt,merged,"C19: same paragraph, behind the explanation of the 4-byte MIC; ""the whole ATT layer"""
+acb066b8d50b,paragraph,rfdev-layers/wpan-phy,lowpower/wpan-phy,merged,"C19: same paragraph; ""something different"" compared it with Bluetooth; O-QPSK came from the drawing of the stacks"
+9d6efd9842ae,paragraph,rfdev-layers/wpan-mac,lowpower/wpan-mac,merged,"C19: same paragraph; ""After joining, frames show the short address only"" (E240) is left out, because packet 5 carries the long one"
+4fda2d679f6b,paragraph,rfdev-layers/zigbee-up,lowpower/zigbee,merged,C19: the layers of packet 5 are counted in the field map there
+19a884b08aac,code,rfdev-layers/zigbee-up,lowpower/zigbee,merged,C19: the same 48 bytes with the same field map; what only this one said went into that one
+c7dbdbd3ea91,paragraph,rfdev-layers/zigbee-up,lowpower/zigbee-up,merged,"C19: cut in two; ""if they differ, you are looking at a router's relay"" (E241) is left out, because only the two source addresses show that"
+28c8b361b240,paragraph,rfdev-layers/zigbee-up,lowpower/replay-counters-and-the-receiver,merged,"C19: the counter was explained there; the sender that starts from zero, the tolerant neighbours and the test without a key stay"
+951822de45b9,paragraph,rfdev-layers/thread-up,lowpower/thread-up,merged,C19: same paragraph; 6LoWPAN is introduced directly above
+c3bac53d065a,paragraph,rfdev-layers/thread-up,lowpower/thread-up,merged,"C19: same paragraph; ""the lab capture below"""
+1c45ef1e6937,paragraph,rfdev-layers/thread-up,lowpower/thread-up,merged,C19: same paragraph; Matter is a section of the same chapter now
+1759d120e82f,paragraph,rfdev-layers/diagnose,wltest/diagnose,merged,"C19: a new lead for its new place behind the table of protocols; ""stop at the first no"" stays"
+rfdev-layers-ex-ad,exercise,rfdev-layers/practice,ble/ble-ex-ad,merged,C19: the same exercise; ble-ex-ad now rejects a cut-off structure too
+rfdev-layers-checkpoint,checkpoint,rfdev-layers/practice,lowpower/thread,changed,C19: its two questions on Bluetooth went to ble-checkpoint; the other four stand between Thread and Matter
+7538b5df9adc,paragraph,rf-capstone/layers,rf-capstone/layers,merged,C23: same paragraph with one sentence and the link to wltest/severity
+8afc3cb77df9,paragraph,rf-capstone/layers,wltest/severity,merged,C23: same paragraph without the link forward to hack-blue/severity
+27d3ec8d1b7c,paragraph,rf-capstone/sources,rf-capstone/sources,merged,C19: same paragraph without the absorbed chapter

@@ -92,6 +92,7 @@
 "5ff74225b4f91a54": "wifi-ch36.pcap 13 635988771d4fbb15 chain 43ff1d328487cb4c\nwifi-ch36-2.pcap 17 1d297125b34cb7e7 chain 9595063340d8d1d1",
 "6104aa4e8886e4bc": "knows x:       True\ndoes not know: False  single rounds passed: 509 of 1000",
 "6124eb7412d10072": "first weights:  [0.2576, 0.2899, 0.0133, -0.1529, -0.2184]\nas bytes:       [55, 62, 3, -33, -47]\nand back:       [0.2565, 0.2891, 0.014, -0.1539, -0.2192]\nsum in a neuron: -1.2434 exact, -1.2461 from bytes",
+"6125b7cce07be2f1": "share 1: 18736546252593728584315544962186595325\nshare 2: 164827654422318551489753036383447772455\nshare 3: 79960371150524373894625094900823512820\nshare 4: 104417063358149659262306327946082027874\nshare 5: 68056547584725175861109431803339211890",
 "626528551c90d78e": "ciphertext: 0574d67dbeadd18c2467d8\nwith the right pad  : b'ATTACK NOW!'\nwith a different pad: b'RETREAT NOW'  <- equally valid, so the ciphertext proves nothing",
 "63a4b8b28ccb714a": "each in its own order   stuck in 508 of 1000 runs\nboth in the same order  stuck in 0 of 1000 runs",
 "63d471291781752c": "today       3361182e4eca5619\ntomorrow    ca6113e8bd30e4d4\nfixed date  ba66b242df3d9828 ba66b242df3d9828",

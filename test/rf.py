@@ -19,8 +19,8 @@ def read(*path):
         return f.read()
 
 
-# Placement. The 119 chapters that existed before the part was added: none may disappear, because readers have bookmarks and
-# saved progress under these ids. (Many of them stand in another part since the book was reordered in December 2026.)
+# Placement. 117 of the 119 chapters that existed before the part was added: none may disappear, because readers have bookmarks and
+# saved progress under these ids. The other two were absorbed in Phase 3 and have redirects. (Many of them stand in another part since the book was reordered in December 2026.)
 EXISTING = """
 welcome setup computers formats networks addressing thinking github zsh-basics files pipes text scripting system
 code-hello code-vars code-decide code-loops code-funcs code-lists code-dicts code-debug code-objects code-capstone
@@ -29,18 +29,18 @@ py-flow py-data py-files py-errors py-modules py-oop py-net csv sql datascience 
 css js-basics js-deeper devtools dom cookies xml node apis typescript react servers cloud terraform ai-foundations
 ai-apis ai-agents ai-systems crypto crypto-classical crypto-hashing crypto-collisions crypto-symmetric
 crypto-asymmetric crypto-signatures crypto-pki blockchain netsec tls ipsec hack-rules hack-osint hack-dns hack-enum
-hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue wireshark nmap httpclient
+hack-physical hack-ssh hack-spoof hack-web hack-priv hack-blue wireshark nmap httpclient
 defend itp-intro itp-magic itp-cert itp-pcap itp-binary itp-decode itp-inventory itp-tunnels itp-api itp-extract
 itp-triage capstone web-capstone next cheats cisco wireshark-ref fixes
 """.split()
-# the ten chapters that came with the instruments
-NEW = ['rf-physics', 'rfdev-alfa', 'rfdev-stack', 'rfdev-wifimon', 'sdr-basics', 'sdr-signals', 'sdr-decode', 'rfdev-nrf', 'rfdev-layers', 'rf-capstone']
+# the nine chapters that came with the instruments and are still chapters
+NEW = ['rf-physics', 'rfdev-alfa', 'rfdev-stack', 'rfdev-wifimon', 'sdr-basics', 'sdr-signals', 'sdr-decode', 'rfdev-nrf', 'rf-capstone']
 # the part Wireless and Radio, in the order of docs/restructure/BLUEPRINT.md
-PART = ['rf-physics', 'sdr-basics', 'sdr-signals', 'sdr-decode', 'wifi', 'rfdev-alfa', 'rfdev-stack', 'rfdev-wifimon', 'ble', 'lowpower', 'rfdev-layers', 'lora',
+PART = ['rf-physics', 'sdr-basics', 'sdr-signals', 'sdr-decode', 'wifi', 'rfdev-alfa', 'rfdev-stack', 'rfdev-wifimon', 'ble', 'lowpower', 'lora',
         'rfdev-nrf', 'wltest', 'rf-capstone']
 toc = json.loads(read('dist', 'toc.json'))
 chapters = toc['chapters']
-check(len(EXISTING) == 119 and not set(EXISTING) - {c['id'] for c in chapters}, 'the 119 older chapters keep their ids')
+check(len(EXISTING) == 117 and not set(EXISTING) - {c['id'] for c in chapters}, 'the 117 older chapters keep their ids')
 first = next(c['num'] for c in chapters if c['part'] == 'rf')
 check([(c['num'], c['id']) for c in chapters if c['part'] == 'rf'] == list(enumerate(PART, first)), 'the part is %03d to %03d, in order' % (first, first + len(PART) - 1))
 parts = [p['id'] for p in toc['parts']]
@@ -48,7 +48,7 @@ check(parts[parts.index('rf') - 1:parts.index('rf') + 2] == ['sec', 'rf', 'hack'
 check(len({c['id'] for c in chapters}) == len(chapters), 'chapter ids are unique')
 ids = [card['id'] for c in chapters for card in c['cards']]
 new = [card['id'] for c in chapters if c['id'] in NEW for card in c['cards']]
-check(len(new) == 25 and all(ids.count(i) == 1 for i in new), 'the 25 command cards of the ten instrument chapters have ids of their own')
+check(len(new) == 25 and all(ids.count(i) == 1 for i in new), 'the 25 command cards of the nine instrument chapters have ids of their own')
 
 # The book itself.
 book = json.loads(re.search(r'<script id="book-data"[^>]*>(.*?)</script>', read('dist', 'index.html'), re.S)[1])
@@ -68,19 +68,19 @@ for cid, c in mine.items():
             check('**Platform.**' in json.dumps(b['how']) and warn.search(' '.join(b['notes'])), '%s: %s has platform and safety notes' % (cid, b['name']))
     check(not re.search(r'aireplay|mdk[34]\b|--deauth', raw), cid + ': no deauthentication or injection commands')
 
-# Code printed in "BLE and 802.15.4, Layer by Layer", run against published sample values.
+# Code printed in the chapters on Bluetooth LE and on Zigbee, Thread and Matter, run against published sample values.
 import contextlib, io
-def lesson(marker):
-    code = next(b['code'] for b in mine['rfdev-layers']['blocks'] if b['t'] == 'code' and b['lang'] == 'run' and marker in b['code'])
+def lesson(chapter, marker):
+    code = next(b['code'] for b in next(c for c in book['chapters'] if c['id'] == chapter)['blocks'] if b['t'] == 'code' and b['lang'] == 'run' and marker in b['code'])
     scope = {}
     with contextlib.redirect_stdout(io.StringIO()):
         exec(code, scope)
     return scope
-hop = lesson('def rule2')
+hop = lesson('ble', 'def rule2')
 used = [9, 10, 21, 22, 23, 33, 34, 35, 36]
 check([hop['rule2'](e, 0x8E89BED6, list(range(37))) for e in range(4)] == [25, 20, 6, 21], 'channel selection 2, all channels: Bluetooth Core sample data')
 check([hop['rule2'](e, 0x8E89BED6, used) for e in (6, 7, 8)] == [23, 9, 34], 'channel selection 2, nine channels: Bluetooth Core sample data')
-chips = lesson('def pattern')
+chips = lesson('lowpower', 'def pattern')
 check(chips['TABLE'][1] == '11101101100111000011010100100010' and chips['TABLE'][8] == '10001100100101100000011101111011', 'chip patterns 1 and 8: IEEE 802.15.4 table')
 
 # Lab files.

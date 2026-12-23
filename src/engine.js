@@ -336,7 +336,7 @@
   }
   function checkpointHTML(b) {
     var id = b.id, best = S.done[id];
-    var o = '<div class="cq" id="' + esc(id) + '" data-cq="' + esc(id) + '"><div class="eh"><span class="tag">Checkpoint</span><h4>' + inl(b.title) + '</h4><span class="badge" data-score>' + (best !== undefined ? 'best: ' + best + '/' + b.questions.length : 'not taken') + '</span></div>';
+    var o = '<div class="cq" id="' + esc(id) + '" data-cq="' + esc(id) + '"><div class="eh"><span class="tag">Checkpoint</span><h4>' + inl(b.title) + '</h4><span class="badge" data-score>' + (best !== undefined ? 'best: ' + Math.min(best, b.questions.length) + '/' + b.questions.length : 'not taken') + '</span></div>';
     b.questions.forEach(function (q, qi) {
       o += '<div class="q" data-q="' + qi + '"><div><strong>' + (qi + 1) + '.</strong> ' + inl(q.q) + '</div>';
       if (q.options && q.options.length) q.options.forEach(function (op, oi) { o += '<button class="opt" data-opt="' + oi + '" data-ok="' + (op.ok ? 1 : 0) + '">' + inl(op.text) + '</button>'; });
@@ -711,7 +711,7 @@
     var ok = qs.filter(function (q) { return q.getAttribute('data-done') === 'ok'; }).length, id = cq.getAttribute('data-cq');
     if (S.done[id] === undefined || S.done[id] === false || ok > S.done[id]) { S.done[id] = ok; save(); updateProgress(); }
     var r = $('[data-final]', cq); r.className = 'res show ' + (ok === qs.length ? 'pass' : 'fail'); r.innerHTML = '<span class="okk">Score: ' + ok + ' / ' + qs.length + '</span> ' + (ok === qs.length ? 'Every answer correct.' : 'Read the explanations above, then click Try again.') + ' <button class="btn sec" data-act="cqreset">Try again</button>';
-    $('[data-score]', cq).textContent = 'best: ' + S.done[id] + '/' + qs.length;
+    $('[data-score]', cq).textContent = 'best: ' + Math.min(S.done[id], qs.length) + '/' + qs.length;
   }
   function norm(s) { return String(s).trim().toLowerCase().replace(/\s+/g, ' '); }
   function doAct(btn) {

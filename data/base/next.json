@@ -661,7 +661,7 @@
      "children": []
     },
     {
-     "text": "**Web security**: the OWASP Top 10, cookies (`HttpOnly`, `Secure`, `SameSite`; see [Cookies, Tracking and Privacy](#cookies)), Content Security Policy ([The Browser’s Defences](#sec-web)), sessions and tokens ([Identity](#sec-identity)). Practise on deliberately vulnerable apps such as OWASP Juice Shop, run locally as [Rules, Law and Your Lab](#hack-rules) sets up.",
+     "text": "**Web security**: the OWASP Top 10, cookies (`HttpOnly`, `Secure`, `SameSite`; see [Cookies, Tracking and Privacy](#cookies)), Content Security Policy ([The Browser’s Defences](#sec-web)), sessions and tokens ([Authorisation and Sessions](#sec-access)). Practise on deliberately vulnerable apps such as OWASP Juice Shop, run locally as [Rules, Law and Your Lab](#hack-rules) sets up.",
      "children": []
     },
     {

@@ -122,8 +122,8 @@ b78b532308aa,paragraph,rfdev-alfa/enumeration,rfdev-alfa/enumeration,merged,"Blu
 656d4e0ba027,paragraph,sdr-decode/glossary-and-next-steps,sdr-decode/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Wi-Fi: 802.11 and Its Security"
 5f9f9f23cc2f,callout,rfdev-nrf,rfdev-nrf,merged,The two chapters with the captures are named; they no longer belong to Networking
 1027062dc0d6,paragraph,rfdev-nrf/glossary-and-next-steps,rfdev-nrf/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to Testing Wireless Security"
-9bf88ab4d073,paragraph,rfdev-layers,rfdev-layers,merged,"The sniffer comes later now: ""a sniffer"" instead of ""your sniffer"""
-c7531d020d52,paragraph,rfdev-layers/glossary-and-next-steps,rfdev-layers/glossary-and-next-steps,merged,"Closing paragraph, written for the new order: it leads to LoRa and LoRaWAN"
+9bf88ab4d073,paragraph,rfdev-layers,ble/ble-att,merged,"C19: its first half opens the subsection on ATT; the second half introduced the absorbed chapter"
+c7531d020d52,paragraph,rfdev-layers/glossary-and-next-steps,lowpower/glossary-and-next-steps,merged,"C19: the way to LoRa and the first sentence stand there; ""leave out what you cannot support"" is the theme of rf-capstone itself"
 04b167e432ff,callout,rf-capstone,rf-capstone,merged,"""the earlier chapters on radio and its three instruments"" instead of ""the previous nine chapters"""
 0e395cdab1d7,paragraph,hack-rules,hack-rules,merged,The new part names Cryptography and Defensive Security
 a82e5a9008c0,paragraph,hack-blue/next,hack-blue/next,merged,"Closing paragraph, written for the new order: it leads to Field Projects: How They Work"
@@ -256,3 +256,300 @@ f11aebc8e6ac,list,code-vars/names,code-vars/names,merged,E058 distinguish reserv
 74fab17ca92d,paragraph,code-vars/bit,code-vars/bit,merged,Use readings before and after Bit moves
 b4e37d28ef39,paragraph,code-vars/bit,code-vars/use,merged,Move the explanation with the conversion examples
 3a6098d82220,paragraph,code-vars/next,code-vars/next,merged,Connect the fixed sequence to a choice based on remaining energy
+49491feeb3f3,paragraph,netsec/firewalls,netsec/firewalls,merged,"Same paragraph; it says ""the second lab"", because the lab on rule order from sec-detect stands before it (C27)"
+b31a9baa4953,paragraph,netsec/ids,netsec/ids,merged,"Same paragraph; for what to look for it names sec-detect first, which comes sooner than hack-blue (C27)"
+1b5a672a2cd1,paragraph,sec-detect/firewall,netsec/firewalls,merged,"C27: netsec explains the order of rules and the first match; the sentence on the general permission above the special prohibition stands there now. ""The first detector"" went: a firewall enforces policy, it does not detect (sceptic Q1)"
+19c3584dbe53,paragraph,sec-detect/ids,netsec/ids,merged,C27: signature and anomaly are explained there; two sentences with the examples and a link stay
+c2a5b12fc6e8,list,sec-detect/triage,defend/ir,merged,"C29: the routine stands there, with the search for the same address and file, lock the account, close the way in and blame nobody added; raw events, leave it running and the missing rule stay in sec-detect/triage"
+dbd1ded95ad2,paragraph,defend,defend,merged,"Same opening; it promises the stages of an attack instead of thinking in threats, which sec-threat teaches (C28)"
+5f67114f8b9b,paragraph,defend/threats,sec-threat/questions,merged,"C28: the three questions with assets, attackers and attack surface stand there; the FileVault example stays in defend/threats with the link"
+40cb3b9c682a,list,defend/ir,defend/ir,merged,"C29: the same six steps, with what only sec-detect/triage said"
+17e7ab6879a5,paragraph,defend/glossary-and-next-steps,defend/glossary-and-next-steps,merged,Same summary; a control for each stage instead of a simple threat model (C28)
+defend-ex-first-hour,exercise,defend/ir,defend/ir,changed,"C29: in the solution, find the entry point before rebuilding, in the order of defend/ir"
+c5d088eaf475,paragraph,crypto-hashing/hashes,crypto-hashing/properties,merged,"C46 (H8): the section before it defines digest, one-wayness and collisions; one sentence on the avalanche effect stays"
+31fabf4041d1,table,crypto-hashing/hashes,crypto-hashing/broken,merged,"C46 (H8): one status table of the hashes instead of two; digest sizes and ""Use for"" are columns there"
+8acf25ae2a95,table,crypto-hashing/hashes,crypto-hashing/broken,merged,"C46 (H8): same table, with the columns Digest, Status and Use for from the first one; what was under Impact stands under What happened"
+e4d35795a741,table,crypto-hashing/passwords,crypto-hashing/passwords,merged,"C46 (H8): one password table instead of two, here before the PBKDF2 program; the columns of both"
+888e3c821b45,table,crypto-hashing/passwords,crypto-hashing/passwords,merged,C46 (H8): its OWASP minimum is a column of the one table before the PBKDF2 program
+1b6c903ff875,paragraph,crypto-hashing/passwords,crypto-hashing/salt,merged,"Same paragraph; it names the four functions, because the table no longer stands above it"
+c8740899dc81,paragraph,crypto-asymmetric,crypto-asymmetric,merged,Same opening without the half-sentence on quantum computers (C14)
+72ccc9dd153e,paragraph,crypto-asymmetric/pqc,crypto-modern/quantum,merged,"C14: Shor, the two problems and ""at any key size"" stand in quantum, Grover, recorded traffic and AES-256 with SHA-384 in harvest; two sentences stay"
+a52500eeb123,paragraph,crypto-asymmetric/pqc,crypto-modern/lattice,merged,"C14: same introduction to the table, joined to ML-KEM, with one sentence on module lattices"
+e39546197c1b,paragraph,crypto-asymmetric/pqc,crypto-modern/lattice,merged,"C14: sizes and HQC after the table, hybrid key exchange and browsers after the ML-KEM lab, the dates of IR 8547 in harvest, crypto-agility in advice"
+b11411177ca1,paragraph,crypto-asymmetric/glossary-and-next-steps,crypto-asymmetric/glossary-and-next-steps,merged,Same summary without quantum computers (C14)
+565bb02554f6,paragraph,crypto-pki/real,crypto-pki/real,merged,Same paragraph with links to the two openssl cards in http (H7)
+d82190ce6710,paragraph,crypto-pki/real,http/in-a-browser,merged,H7: the menu paths of the three browsers stand in http; Keychain Access and crt.sh stay
+7e00dd63a513,paragraph,crypto-pki/hardware,crypto-modern/sharing,merged,"C44 (H5): the polynomial is explained in the home; escrow, k of n and a link stay"
+eb606c421a42,code,crypto-pki/hardware,crypto-modern/sharing,merged,"C44 (H5): split is a short program there; combine is the solution of crymod-ex-shamir, and its check asserts that two shares are not enough"
+673474b16c76,paragraph,crypto-modern/quantum,crypto-modern/quantum,merged,"Same paragraph with Diffie-Hellman, the two problems and ""at any key size"" from crypto-asymmetric/pqc (C14)"
+96ea30f955a6,paragraph,crypto-modern/harvest,crypto-modern/harvest,merged,"Same paragraph; the dates of the final IR 8547 replace the sentence on the draft (C14, E212)"
+e192691f8243,paragraph,crypto-modern/lattice,crypto-modern/lattice,merged,Same paragraph with the word hybrid and the state of the browsers from crypto-asymmetric/pqc (C14)
+shamir's secret sharing,term,crypto-pki,crypto-modern,merged,C44 (H5): the term secret sharing in crypto-modern names it
+secret sharing,term,crypto-modern,crypto-modern,changed,"C44 (H5): the definition says n and k, and names Shamir"
+bce6398d1891,callout,crypto/keylength,crypto/keylength,merged,Same box; the link to the post-quantum standards leads to crypto-modern (C14)
+8b35b07e2efc,paragraph,crypto-pki/hardware,crypto-pki/lifecycle-keys,merged,"C44: same CA ceremony; it opens with its own subject because the program before it moved to crypto-modern"
+40ca0fe0aa0a,paragraph,computers,computers,merged,"Same opening; its last sentence promised the choice of python3, which is explained in zsh-basics/resolve now"
+68aa5b67b442,paragraph,computers/bits,computers/bits,merged,Same paragraph without the lead-in to the program; the four bytes in hexadecimal and the one number come from its output
+acee5647c7cd,code,computers/bits,py-basics/bitwise-operators-and-network-masks,merged,"C33: the program there builds the number from the four octets with the same shifts; the octets in binary are the exercise ""Dotted address to binary"", which follows there"
+e6ee866c339a,paragraph,computers/bits,py-basics/bitwise-operators-and-network-masks,merged,"C33: ""a shift by 8 multiplies by 256 and moves an octet one place up"" stands after the program there; the packet dump and the link to addressing stay in computers"
+08c47fbd23a4,paragraph,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,C33: the opening paragraph there says what the operators are for
+aa0dc3d72d01,table,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,"C33: the same six operators with the same examples for AND, OR and XOR"
+a17af4e6fe3c,anatomy,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,"C33: ""Apply a mask to an address"" there explains the same line"
+6fd53511640f,paragraph,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,"C33: two sentences on masks stay in computers/numbers, the network and the host part are explained there"
+6ba7d6056306,code,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,C33: the program there calculates the network too; counting the ones of the mask and the host part are two new lines in it; the drawing there shows the mask in binary
+8a93366ac3a7,paragraph,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,"C33: /24 as the number of leading ones, the host part and ""every subnet calculation in the book"" stand after the program there"
+9ac04cb5dfcc,paragraph,computers/kernel,computers/kernel,merged,"Same paragraph; ""expose this"" became ""show who is who"", because a paragraph on the exit status follows now"
+689cdc151ad0,list,computers/tty,computers/tty,merged,"Same list; the first point also has what zsh-basics/layers said about the terminal emulator (iTerm2, fonts, tabs, nothing about commands)"
+7fe5e5ef22f1,paragraph,computers/env,zsh-basics/env,merged,C2: the opening there; one sentence and a link stay in computers/kernel
+2327867a65c8,paragraph,computers/env,zsh-basics/shell-variables-versus-environment-variables,merged,C2: the same three points under the same heading
+c4465098fec0,paragraph,computers/env,zsh-basics/resolve,merged,C2: the opening there says the same
+cfd86f46dc67,code,computers/env,zsh-basics/resolve,merged,C2: the numbered list there has the same five steps with examples
+154dc1550d5b,paragraph,computers/env,zsh-basics/resolve,merged,"C2: the slash, the colons of PATH and the table that is emptied when PATH changes are new there"
+a33aac19866a,code,computers/env,zsh-basics/resolve,merged,"C2: the transcripts in zsh-basics/layers (echo $PATH) and /resolve (type ls, which awk) show the same"
+28cf8abd9260,paragraph,computers/env,zsh-basics/resolve,merged,C2: the card type explains type and type -a; one sentence introduces the transcript
+d1ef9a5bca32,paragraph,computers/env,zsh-basics/resolve,merged,C2: that Homebrew comes first stood there already; the sentence on the wrong python3 has moved
+e56e53da77f6,callout,computers/env,zsh-basics/startup,merged,C2: path_helper is explained there; the sentence on apps from the Dock or Finder has moved into the Mac box
+13b00840484f,paragraph,computers/exit,pipes/control,merged,C2: the opening there; one sentence and a link stay in computers/kernel
+cmd-exit-status echo $?,card,computers/exit,pipes/control,changed,Only the link in its gotcha: it led to the chapter in which the card stands now
+computers-ch-computers-checkpoint,checkpoint,computers/practice,computers/practice,changed,"C2: the question on MY_VAR went to zsh-basics, the one on 127 to pipes, and the one on the search order is the first question in zsh-basics"
+bb38bed70d81,paragraph,zsh-basics/layers,zsh-basics/layers,merged,C33: computers/tty explains the three parts; one sentence and the link stay
+346d4615165c,code,zsh-basics/layers,computers/tty,merged,C33: nearly the same drawing; fork and exec are in the paragraph below it
+0824f2773d6d,list,zsh-basics/layers,zsh-basics/layers,merged,C33: shell and prompt stay word for word; the point on the terminal emulator is in computers/tty
+1e5e9854775a,paragraph,zsh-basics/resolve,zsh-basics/resolve,merged,Same paragraph with one sentence from computers/env: the table is emptied when PATH changes
+47776e4c35ef,paragraph,zsh-basics/help,welcome/man,merged,C24: the table of keys there has them all
+d0a055810e49,paragraph,zsh-basics/env,zsh-basics/env,merged,"C2: cut in two, the second half opens the subsection on shell variables"
+5e03752999dd,callout,zsh-basics/startup,zsh-basics/startup,merged,Same Mac box with the sentence on apps from the Dock or Finder from computers/env
+zsh-basics-ch-zsh-fundamentals-checkpoint,checkpoint,zsh-basics/practice,zsh-basics/practice,changed,C2: the question on MY_VAR came from computers; the explanation of the first one also names the order of the folders
+8e71fc131f11,paragraph,pipes/control,pipes/control,merged,Same paragraph; its last sentence now stands before the table of operators
+44e5dc6dda4e,paragraph,pipes/control,pipes/control,merged,C2: the table from computers/exit has the same six numbers and says more
+pipes-ch-streams-and-pipes-checkpoint,checkpoint,pipes/practice,pipes/practice,changed,C2: the question on exit status 127 came from computers
+56fdb9645883,paragraph,system/procs,computers/kernel,merged,"C33: what a process is stands there; the parent, the PPID and the shell stay"
+2f12baee45f4,paragraph,system/procs,computers/kernel,merged,C33: fork and exec are explained there; what follows from the two steps stays
+2d2fdc455aa5,code,py-basics/operators,py-basics/operators,merged,"Same program with two more lines: the host part and the number of ones in the mask, from computers/numbers"
+setup-ex-which-python3-wins,exercise,setup/practice,setup/practice,changed,"C2, applied by the lead: the link to the search order leads to zsh-basics/resolve"
+45e1f7fb681b,paragraph,setup/next,setup/next,merged,"C2, applied by the lead: same paragraph, PATH is no longer in computers"
+1d6c91f0c109,list,crypto-classical/xor,crypto-classical/xor,merged,"C33, applied by the lead: same list, the Bit mask lab stands in Python Basics now"
+fc5c975c217d,paragraph,computers/encoding,computers/encoding,merged,"C33: same paragraph; it says what XOR with 0x20 does, because XOR is explained later now"
+5a3d21a58a40,paragraph,networks,networks,merged,New opening: it names the TLS primer and says that the commands for your own Mac come in Your Local Network
+2ebdfcfed2d2,callout,networks,networks,merged,Same box about the example network; the call to run the commands left with the commands (C4)
+9ec9a015be2d,paragraph,networks/link,networks/link,merged,Same paragraph with the full name of OUI (F3)
+f71aed37fa11,list,networks/link,networks/link,merged,"Same list, joined with the list of addressing/layer2: the names I/G and U/L and the digits 2, 6, a and e (F3)"
+bdd90035855b,paragraph,networks/link,networks/link,merged,"Same paragraph, joined with the paragraph on randomized addresses from addressing/layer2 (F3)"
+723373ff0ce2,paragraph,networks/link,wifi/wpa2,merged,"F4: wifi/wpa2 and wifi/wpa3 explain the two; what is broken or obsolete stays here in one sentence, with the link"
+704dcfe6d910,paragraph,networks/link,networks/link,merged,Its definition of an interface stays; networksetup and the list of interfaces are in net-local/names (C4)
+a42886e4b338,code,networks/link,net-local/names,merged,C4: the same transcript stands there in full
+259b55f5a1a0,paragraph,networks/link,net-local/ifconfig,merged,C4: ifconfig is explained there
+bab40df7dc3e,code,networks/link,net-local/ifconfig,merged,C4: the same transcript stands there
+cmd-ifconfig-intro ifconfig (intro),card,networks/link,net-local/ifconfig,merged,"C4: second card of one command; its text, examples and traps are in the card ifconfig"
+2a2b5292700c,paragraph,networks/link,net-local/ifconfig,merged,C4: the inet line is read there and in addressing/cidr
+1817884136a7,anatomy,networks/link,addressing/cidr,merged,C4: the line inet with its hex mask is taken apart there
+f449f1131115,paragraph,networks/link,addressing/cidr,merged,C4: what the mask decides and how hex becomes a prefix length is explained there
+311682534033,code,networks/link,addressing/practice,merged,C4: the project subnet writes the same two conversions as functions
+1cb8c6c7c1ef,paragraph,networks/ip,networks/ip,merged,Same paragraph; it points to net-local/routing for the routing table of the Mac (C4)
+f58181f0769e,paragraph,networks/ip,networks/ip,merged,"Same paragraph, with the sentence that a router one hop away shows ttl=64"
+ac87621bac8d,code,networks/ip,net-reach/ping,merged,C4: ping with a transcript line by line is explained there
+e037f29ad132,paragraph,networks/ip,networks/ip,merged,Its first sentence is in the paragraph on ICMP; estimating the hops is in net-reach with the exercise
+90124dbb3a0d,paragraph,networks/ip,net-local/routing,merged,C4: the routing table is read there
+0e6e78a59f3c,code,networks/ip,net-local/routing,merged,C4: the same table stands there
+cmd-netstat-rn netstat -rn,card,networks/ip,net-local/routing,merged,C4: second card of one command; its text and examples are in the card netstat
+22c1767bebed,paragraph,networks/ip,net-local/routing,merged,C4: the paragraph on how to read the table was moved there and joined with the text on the spot
+eecf560632f6,code,networks/ip,net-local/routing,merged,C4: route -n get default with its output is in the card route and in the text
+a7abc8a32b9e,paragraph,networks/dhcp,networks/dhcp,merged,"Same paragraph; it points to net-local/ipconfig, where you read the answer of your own router"
+e9f3d0a20333,paragraph,networks/dhcp,net-local/ipconfig,merged,C4: ipconfig getpacket is explained there
+f26d54c74724,code,networks/dhcp,net-local/ipconfig,merged,C4: the same transcript stands there in full
+c87c51807b89,paragraph,networks/dhcp,net-local/ipconfig,merged,C4: moved there; the lease time in seconds was explained there already
+2beebabe2f65,paragraph,networks/arp,networks/arp,merged,Same paragraph; it points to net-local/neighbours for arp and ndp
+cmd-arp-a arp -a,card,networks/arp,net-local/neighbours,merged,C4: second card of one command; its examples and traps are in the card arp
+3aeb89efffbe,paragraph,networks/naming,networks/naming,merged,Same paragraph; the sentence that led to dig is now a link to dns
+ed2cd07eb1ce,code,networks/naming,dns/dig,merged,C4: a full answer of dig is read there line by line
+7f2e2795619c,paragraph,networks/naming,dns/dig,merged,"C4: header, status, question, answer, TTL and server are explained there"
+cmd-dig-intro dig (intro),card,networks/naming,dns/dig,merged,C4: second card of one command; what the card dig of dns lacks is in the notes under follow
+6f3d31dc7524,list,networks/web,networks/web,merged,"C7: the four messages are in the new primer, TLS in one page; the messages in full are in tls/handshake"
+bd020c65f8ba,paragraph,networks/web,networks/web,merged,C7: one round trip is in the primer; that a returning client needs less is in http/tls
+cmd-curl-v curl -v,card,networks/web,http/curl,merged,C4: second card of one command; -v with an example is in the card curl
+3d5ef8d5d2b1,paragraph,networks/web,networks/web,merged,"Same paragraph, with the link to http/curl for the rest of curl"
+5a81edd82756,list,networks/life,networks/life,merged,Same list; the step on TLS names the four checks of the primer
+networks-ex-read-an-ifconfig-block,exercise,networks/practice,net-local/practice,changed,C4: moved to the chapter that explains the output; the links in the solution are new
+networks-ex-find-your-gateway-s-mac-address,exercise,networks/practice,net-local/practice,changed,C4: moved to the chapter that explains arp; the links in the solution are new
+networks-ex-estimate-the-hop-count-from-ttl,exercise,networks/practice,net-reach/practice,changed,C4: moved to the chapter that explains ttl and traceroute; the link in the solution is new
+networks-ch-networks-checkpoint,checkpoint,networks/practice,networks/practice,changed,C4: the question on the mask 0xffffff00 is gone; the checkpoints of net-local and addressing ask it
+9d2e4d4c7910,paragraph,networks/sim,networks/sim,merged,Same paragraph; it says that the next chapters explain the commands
+1111fca60f54,paragraph,networks/next,networks/next,merged,Same paragraph; it names what the next chapters add
+f390e991638a,paragraph,addressing/cidr,addressing/cidr,merged,Same paragraph; the link leads to the section of net-local that shows the hex mask
+cmd-netstat-rn-reading netstat -rn reading,card,addressing/routing,net-local/routing,merged,F1: second card of one command; its text and traps are in the card netstat
+cmd-route-get route -n get,card,addressing/routing,net-local/routing,merged,"F1: second card of one command; its text, example and trap are in the card route"
+fd970a3e4d19,paragraph,addressing/layer2,networks/link,merged,F3: networks explains the MAC address; two sentences and the link stay
+0d6b40f70c21,list,addressing/layer2,networks/link,merged,"F3: the two bits are explained there, with the names I/G and U/L"
+f97470b2b4a9,paragraph,addressing/layer2,networks/link,merged,"F3: randomized addresses are explained there, with phones as an example"
+54cf3df78d0d,code,addressing/layer2,networks/link,merged,F3: the program there reads the same two bits
+d009cb241984,paragraph,addressing/layer2,net-local/neighbours,merged,F3: reading your own MAC and arp are explained there
+d00d346888d8,code,addressing/layer2,net-local/neighbours,merged,F3: the transcript of arp -a was moved there; the line ether is in the output of ifconfig
+512644b97247,paragraph,addressing/layer2,addressing/layer2,merged,"Same paragraph; it repeats what a flipped U/L bit is, with the link to networks"
+7858de987f32,paragraph,addressing/layer2,net-reach/mtu,merged,"F3: the MTU is explained there, with ping -D, tunnels and jumbo frames; 1460 bytes of TCP data is in networks/encapsulation"
+cmd-ifconfig-netmask ifconfig netmask,card,addressing/tools,net-local/ifconfig,merged,F1: second card of one command; its examples and traps are in the card ifconfig
+addressing-ex-read-your-own-network,exercise,addressing/practice,net-local/practice,changed,C4: moved to the chapter that explains the commands; the introduction of the solution is new
+cmd-ifconfig ifconfig,card,net-local/ifconfig,net-local/ifconfig,changed,Takes in examples and traps of the cards ifconfig (intro) and ifconfig netmask
+cmd-route route,card,net-local/routing,net-local/routing,changed,Takes in the example and the trap of the card route -n get
+cmd-netstat netstat,card,net-local/routing,net-local/routing,changed,"Takes in text, example and trap of the cards netstat -rn and netstat -rn reading"
+d96d98600f01,paragraph,net-local/neighbours,net-local/neighbours,merged,"Same paragraph; networks explains ARP, so one sentence and the link stay (C4)"
+cmd-arp arp,card,net-local/neighbours,net-local/neighbours,changed,Takes in two examples of the card arp -a
+net-local-pr-netinfo-zsh-and-the-first-lan-inventory,project,net-local/practice,net-local/practice,changed,"The tip on the vendor links to networks/link, where the OUI is explained now"
+6ddd5f403a72,callout,net-local/practice,net-local/practice,merged,Same tip with the new link to networks/link
+40220f96014a,paragraph,net-reach/mtu,net-reach/mtu,merged,"Same paragraph, with jumbo frames from addressing/layer2"
+54d1f8beca6f,paragraph,net-reach/mtu,net-reach/mtu,merged,"Same paragraph, with the sentence on MSS clamping from vpn/mtu"
+8a62d735bc02,paragraph,http/curl,http/curl,merged,Same paragraph; the link leads to the first transcript of curl -v in networks/web
+cmd-curl curl,card,http/curl,http/curl,changed,The list See names no card curl -v any more
+af2e4f23a14c,paragraph,http/tls,http/tls,merged,Same paragraph; it points to the primer in networks/web (C7)
+3b99051d7a93,paragraph,http/tls,http/tls,merged,"Same paragraph, with forward secrecy and what an observer still sees"
+f79bce2da2a3,paragraph,http/tls,networks/web,merged,"C7: the primer says what a certificate, a CA, the chain and the root store are; http/tls keeps one sentence on certificate and CA, the SAN rule and the exit statuses"
+7cdd8d2b181f,list,http/tls,networks/web,merged,C7: the four checks stand in the primer
+a65aa12f89a9,paragraph,vpn/mtu,net-reach/mtu,merged,C25: probing the path is explained there; the numbers of the tunnel stay here
+040c9bfe3723,paragraph,vpn/wireguard,vpn/wireguard,merged,Same paragraph; the key pair links to the primer
+cf5e43077433,paragraph,vpn/ipsec,ipsec/where,merged,C9: the parts of IPsec are listed there; one paragraph stays
+4f2f222ed244,callout,vpn/ipsec,vpn/ipsec,merged,"Same tip; it names the two examples, strongSwan and Cisco"
+eb60fe650483,list,vpn/ipsec,ipsec/modes,merged,"C9: tunnel mode, transport mode and security associations are explained there and in ipsec/sa"
+ec27dffe4e96,paragraph,vpn/ipsec,ipsec/config,merged,C9: the Cisco example and its introduction were moved there
+48dc72b30e92,paragraph,vpn/ipsec,ipsec/safe,merged,C9: which old algorithms Apple refuses stands there; the sentence on the built-in clients stays in vpn/ipsec
+c9d810fae98c,paragraph,vpn/openvpn,vpn/openvpn,merged,Same paragraph; the certificates link to the primer
+eb6b8c6ba000,anatomy,troubleshoot/ladder,net-reach/mtu,merged,C25: ping -D -s 1472 is explained there and in the card ping -D
+033412c23c25,paragraph,troubleshoot/signatures,net-reach/mtu,merged,C25: payload plus 28 bytes is explained there; the fix and the link stay
+746df9cb840f,paragraph,troubleshoot/timing,troubleshoot/timing,merged,C8: http/timing explains the variables; the list of what each slow column means stays
+cmd-curl-w curl -w,card,troubleshoot/timing,http/timing,merged,C8: second card of one command; http/timing has the card curl -w with every variable
+a9182b32dc50,paragraph,ipsec,ipsec,merged,"New opening: the chapter takes in the Cisco example, and the link leads to vpn"
+2bb32ffb606a,paragraph,ipsec/config,ipsec/config,merged,Same paragraph; it announces the second example
+security association,term,vpn,ipsec,dropped,C9: ipsec defines SA (security association) in its glossary
+c44f0a4989a9,paragraph,setup/tour,setup/tour,merged,Same paragraph; the link leads to ping in net-reach (C4)
+cmd-dig dig,card,dns/dig,dns/dig,changed,"Takes in an example and a trap of the card dig (intro) of networks (C4)"
+cmd-netstat-sockets netstat,card,ports/local,ports/local,changed,The link on the routing table leads to net-local; See names route (C4 and F1)
+cmd-nmap nmap,card,ports/nmap,ports/nmap,changed,See names the card arp instead of arp -a (C4)
+cmd-nmap-sn nmap -sn,card,nmap/discovery,nmap/discovery,changed,See names the card arp instead of arp -a (C4)
+1318d3ab89ef,paragraph,ssh/how,ssh/how,merged,"Same paragraph, with a link from host key to the primer (C7)"
+76024d4208bd,paragraph,wifi/air,wifi/air,merged,"Same paragraph, with a link to the drawing of the channels in networks (F4)"
+cmd-curl-c curl -c,card,cookies/inspect,cookies/inspect,changed,The list See names no card curl -v any more (C4)
+e69caf0e21b4,paragraph,apis/paging,apis/paging,merged,"Same paragraph, with a link to the methods in http (C8)"
+3d8f14fcc373,table,containers/kubernetes,containers/kubernetes,merged,"Same table, with a link from certificates to the primer (C7)"
+281f385c5890,callout,wifi/frames,wifi/frames,merged,"C20: same box; the decoder is written in two exercises now, because rfdev-wifimon-ex-type stands in front of wifi-ex-fc"
+15738a7458c3,paragraph,ble/adv,ble/adv,merged,C19: same paragraph with the link to rf-physics/sharing that rfdev-layers/ble-phy had
+191060523a57,paragraph,ble/connect,ble/connect,merged,C19: same paragraph; the two sentences of rfdev-layers/ble-link on what the link layer does stand in front of it
+ca4897f4e007,paragraph,ble/connect,ble/connect,merged,"C19: cut in four. The event and the access address stay in connect; the first hopping rule and the RF channel index open ble-hop, the 2-byte header opens ble-seq, the CRC sentence opens ble-crc"
+ble-ex-ad,exercise,ble/check,ble/check,changed,C19: takes over the rejection of a cut-off structure and three checks from rfdev-layers-ex-ad
+ble-checkpoint,checkpoint,ble/check,ble/check,changed,"C19: two questions (wrong CRC, hopping against a listener) came from rfdev-layers-checkpoint"
+99ebfa62062c,paragraph,ble/glossary-and-next-steps,ble/glossary-and-next-steps,merged,"C19: the summary names airtime, hops, sequence bits and ATT messages too; the next chapter is the same"
+def86ebb9a20,code,lowpower/zigbee,lowpower/zigbee,merged,"C19: same dump of packet 5 with ""this hop"", ""the whole way"", ""8 bytes APS"", ""3 bytes ZCL"" and ""needed for the nonce"" from rfdev-layers/zigbee-up"
+dd0fafe35253,paragraph,lowpower/zigbee,lowpower/replay-counters-and-the-receiver,merged,C19: cut in two; the sender that starts from zero came from rfdev-layers/zigbee-up and is kept apart from the receiver that forgot
+93601a82af5a,paragraph,rfdev-alfa/evidence,rf-physics,merged,C45: the legend stands in the opening of rf-physics; the rule for reports and the date stay in rfdev-alfa/evidence
+7872b66ec88e,paragraph,rfdev-stack,rfdev-stack,merged,"C45: same paragraph, the link leads to rf-physics"
+6a814b54bbeb,paragraph,sdr-basics/inside,sdr-basics/inside,merged,"C45: same sentence, the link leads to rf-physics"
+58d67696fe27,paragraph,rfdev-nrf/board,rfdev-nrf/board,merged,"C45: same sentence, the link leads to rf-physics"
+e296a91645ac,paragraph,rfdev-wifimon,rfdev-wifimon,merged,"C20: same paragraph without the 802.11 header, which is taken apart in wifi/machdr"
+d205f9879450,paragraph,rfdev-wifimon/machdr,wifi/machdr,merged,"C20: the sentence that leads into the header, for the capture of wifi"
+f1dc203a51bb,anatomy,rfdev-wifimon/machdr,wifi/machdr,merged,"C20: the same 24 bytes from packet 1 of wifi-wpa2.pcap, the capture that wifi has; only the address and the number differ"
+16ae3ae179c9,paragraph,rfdev-wifimon/machdr,wifi/machdr,merged,C20: same paragraph with the condition from hopping/loss (separate counters for the priority classes); the forged frame comes later now
+bde778258660,paragraph,rfdev-wifimon/machdr,wifi/machdr,merged,"C20: same paragraph; the wrong reference to capture/metadata (E238) is gone, the word metadata stays"
+c96f62ffbf53,paragraph,rfdev-wifimon/tags,rfdev-wifimon/tags,merged,C20: same paragraph with one sentence in front of it on the 24 bytes that come first
+55d75ddbc551,paragraph,rfdev-wifimon/hopping,rfdev-wifimon/hopping,merged,C20: same paragraph with a link to the explanation of the sequence number
+e0fac2d1cffd,paragraph,sdr-signals/timing,sdr-signals/timing,merged,"C19: same paragraph, the link leads to the two chapters that take over"
+669e4c18eaf1,lab,rfdev-layers,lowpower/stack,merged,C19: the opening picture of the absorbed chapter. The lab rflayers shows the same bytes for each layer; the picture counted 27 bytes and 216 µs instead of 28 and 224 (E244)
+800e29c01559,callout,rfdev-layers,lowpower,merged,C19: ble and lowpower offer their captures themselves and have no command cards
+fb3b3a30c6c1,code,rfdev-layers/stacks,lowpower/stack,merged,"C19: the columns Zigbee and Thread are the table there, the column Bluetooth is the drawing in ble/stack; O-QPSK stands in lowpower/wpan-phy, GFSK in ble/ble-phy"
+17c036b6e43a,paragraph,rfdev-layers/stacks,lowpower/stack,merged,C19: same paragraph for the table there; its last sentence leads to the lab
+ea7f4fd1a1d6,paragraph,rfdev-layers/ble-phy,ble/ble-phy,merged,"C19: the 40 channels are in ble/family and ble/adv, the reason for 37, 38 and 39 too; GFSK and the PHYs stay"
+92bdbc81a12b,paragraph,rfdev-layers/ble-phy,ble/ble-phy,merged,"C19: same sentence, PDU is explained"
+eec92ed6b3d4,paragraph,rfdev-layers/ble-phy,ble/ble-crc,merged,C19: same paragraph with the CRC sentence from ble/connect
+b9de7271a4de,paragraph,rfdev-layers/ble-link,ble/connect,merged,C19: its two sentences open ble/connect
+7272386e6081,paragraph,rfdev-layers/ble-link,ble/ble-ad,merged,"C19: the list is explained in ble/adv; that the length includes the type byte stays, with a link to the elements of Wi-Fi"
+0d84bb974f8c,code,rfdev-layers/ble-link,ble/ble-ex-ad,merged,C19: the program is the solution of ble-ex-ad; three more types from its table stand in ble/ble-ad
+79aef0b25dd0,paragraph,rfdev-layers/ble-link,ble/ble-seq,merged,"C19: same paragraph; says who is central and who is peripheral, and what else the 2-byte header holds"
+84fa8afbe4c4,paragraph,rfdev-layers/ble-link,ble/ble-hop,merged,C19: both rules as before; the first one with the numbers of the capture from ble/connect
+fe05ffd867e4,paragraph,rfdev-layers/ble-att,ble/ble-att,merged,C19: same paragraph; the handle is explained directly above
+583aaf477c91,paragraph,rfdev-layers/ble-att,ble/ble-att,merged,"C19: same paragraph; the permissions stand directly above, the pairing follows in the next section"
+db197fb444c9,paragraph,rfdev-layers/ble-att,ble/encrypt,merged,"C19: same paragraph, behind the explanation of the 4-byte MIC; ""the whole ATT layer"""
+acb066b8d50b,paragraph,rfdev-layers/wpan-phy,lowpower/wpan-phy,merged,"C19: same paragraph; ""something different"" compared it with Bluetooth; O-QPSK came from the drawing of the stacks"
+9d6efd9842ae,paragraph,rfdev-layers/wpan-mac,lowpower/wpan-mac,merged,"C19: same paragraph; ""After joining, frames show the short address only"" (E240) is left out, because packet 5 carries the long one"
+4fda2d679f6b,paragraph,rfdev-layers/zigbee-up,lowpower/zigbee,merged,C19: the layers of packet 5 are counted in the field map there
+19a884b08aac,code,rfdev-layers/zigbee-up,lowpower/zigbee,merged,C19: the same 48 bytes with the same field map; what only this one said went into that one
+c7dbdbd3ea91,paragraph,rfdev-layers/zigbee-up,lowpower/zigbee-up,merged,"C19: cut in two; ""if they differ, you are looking at a router's relay"" (E241) is left out, because only the two source addresses show that"
+28c8b361b240,paragraph,rfdev-layers/zigbee-up,lowpower/replay-counters-and-the-receiver,merged,"C19: the counter was explained there; the sender that starts from zero, the tolerant neighbours and the test without a key stay"
+951822de45b9,paragraph,rfdev-layers/thread-up,lowpower/thread-up,merged,C19: same paragraph; 6LoWPAN is introduced directly above
+c3bac53d065a,paragraph,rfdev-layers/thread-up,lowpower/thread-up,merged,"C19: same paragraph; ""the lab capture below"""
+1c45ef1e6937,paragraph,rfdev-layers/thread-up,lowpower/thread-up,merged,C19: same paragraph; Matter is a section of the same chapter now
+1759d120e82f,paragraph,rfdev-layers/diagnose,wltest/diagnose,merged,"C19: a new lead for its new place behind the table of protocols; ""stop at the first no"" stays"
+rfdev-layers-ex-ad,exercise,rfdev-layers/practice,ble/ble-ex-ad,merged,C19: the same exercise; ble-ex-ad now rejects a cut-off structure too
+rfdev-layers-checkpoint,checkpoint,rfdev-layers/practice,lowpower/thread,changed,C19: its two questions on Bluetooth went to ble-checkpoint; the other four stand between Thread and Matter
+7538b5df9adc,paragraph,rf-capstone/layers,rf-capstone/layers,merged,C23: same paragraph with one sentence and the link to wltest/severity
+8afc3cb77df9,paragraph,rf-capstone/layers,wltest/severity,merged,C23: same paragraph without the link forward to hack-blue/severity
+27d3ec8d1b7c,paragraph,rf-capstone/sources,rf-capstone/sources,merged,C19: same paragraph without the absorbed chapter
+903e70fc9def,paragraph,sec-identity/glossary-and-next-steps,sec-identity/glossary-and-next-steps,merged,S3: the closing leads to sec-access; sec-access closes with sec-web
+d96a7c3bfd66,paragraph,sec-identity,sec-identity,merged,S3: same opening; it announces the content of this half and names sec-access for the second question
+684bb87bb1fc,paragraph,sec-identity/passkeys,sec-identity/passkeys,merged,"Same paragraph with the sentence on webauthn.guide, which stood in real"
+160e9bdea0b8,paragraph,sec-identity/kerberos,sec-identity/kerberos,merged,C15: same paragraph; it says what a service account is and that it must never log in interactively
+9963f17c16e1,paragraph,sec-identity/oauth,sec-access/oauth,merged,"S3, P6 of the sceptic: same paragraph with a link to apis/auth"
+5025aeb36bdb,paragraph,sec-identity/oauth,sec-access/oauth,merged,"S3, P6 of the sceptic: same paragraph with a link to apis/auth"
+eb3c4646299f,paragraph,sec-identity/ssh,sec-identity/ssh,merged,"S3: ""both questions"" meant the two questions of the old opening, and the text asks who somebody is twice"
+bf193bf60aaa,list,sec-identity/sessions,sec-access/sessions,merged,"C15: same list; the first point is one line, because fixation explains it just before"
+secid-check,checkpoint,sec-identity/practice,sec-access/practice,changed,"S3, P4 of the sceptic: the passkey question goes (hack-identity-checkpoint asks the same), the questions on session fixation and on startswith come"
+secid-project,project,sec-identity/practice,sec-access/practice,changed,"S3: an application of your own comes first, because the practice shop comes two parts later"
+6c8c1981ac3a,paragraph,sec-identity/real,sec-access/real,merged,S3: same paragraph; the sentence on webauthn.guide stands in sec-identity/passkeys
+3a76ec735eeb,table,sec-supply/less,sec-supply/less,merged,C16: same table; two half sentences from hack-modern/supply are new
+27eebb3ba0ac,table,hack-rules/maps,hack-rules/maps,merged,"C15, C16: same table without the two absorbed chapters; their questions stand under Gaining access and Post-exploitation"
+bf11f4bfbad4,table,hack-enum/doors,hack-enum/doors,merged,C15: same table; the row on logins leads to sec-identity and sec-access
+29bdd10d4054,paragraph,hack-enum/next,hack-enum/next,merged,C15: hack-identity is absorbed and stands two parts earlier
+e6b9beed880d,paragraph,hack-physical/next,hack-physical/next,merged,C15: hack-ssh comes next
+691fd169bc60,paragraph,apis/auth,apis/auth,merged,S3: same paragraph; the check of a token stands in sec-access
+cb182c4aaae9,paragraph,ai-agents/environment,ai-agents/environment,merged,C16: same paragraph with other links
+d665bd3cadb7,paragraph,hack-identity,sec-identity/mfa,merged,"C15: its question opens mfa, with the sentence that no real credential is guessed; the way through the old part is gone"
+fc18b4d1a8af,lab,hack-identity,sec-identity/recovery,merged,"C15: the opening picture ""two ways in"" says what the lab hkrecovery lets the reader try, and sec-identity has its own opening picture"
+533710f5a9c0,callout,hack-identity,sec-identity/recovery,merged,C15: the half on recovery is in the first paragraph there; that a stolen session cookie works like a password is in cookies
+900d6a0e54d6,paragraph,hack-identity/mfa,sec-identity/mfa,merged,C15: the three kinds of factor stand in sec-identity/factors; the rest stays
+fa5aa9b5a944,paragraph,hack-identity/mfa,sec-identity/mfa,merged,"C15: joined with sec-identity/passkeys; the exact match of a redirect URI stands in sec-access/redirect-uri. ""bound to one real origin"" is left out (E267)"
+8b2d2f2df03a,paragraph,hack-identity/recovery,sec-identity/recovery,merged,"C15: same paragraph with the half of the box ""Protocol lens"" on recovery"
+e32e41f4fd80,paragraph,hack-identity/recovery,sec-identity/recovery,merged,C15: entropy is known from codes/entropy; hack-osint comes later
+hack-identity-ex-tokens,exercise,hack-identity/recovery,sec-identity/recovery,changed,"C15: the first hint named hack-osint, which comes later"
+326a92591630,paragraph,hack-identity/phishing,sec-identity/phishing,merged,"C15: the attacker's side in hack-osint comes later, so the paragraph starts with the question"
+179423a51e0e,list,hack-identity/phishing,sec-identity/phishing,merged,"C15: same list; ""the same exact-match lesson again"" says now what to compare"
+hack-identity-ex-phish,exercise,hack-identity/phishing,sec-identity/phishing,changed,"C15: the solution text named the scope checker and the redirect check, which come later"
+ea52bdb9a783,paragraph,hack-identity/least-priv,sec-identity/kerberos,merged,"C15, P5 of the sceptic: the service account is in kerberos; least privilege is in sec-threat/principles and cloud/iam, the separate admin account in defend/audit"
+hack-identity-checkpoint,checkpoint,hack-identity/least-priv,sec-identity/practice,changed,"C15, P4 of the sceptic: the question on session fixation goes to secid-check; two answers no longer name later chapters"
+hack-identity-pr-review,project,hack-identity/least-priv,sec-identity/practice,changed,"C15: step 3 leads to sec-access/fixation and has the docker run line itself, because hack-rules comes later"
+8af019f57b77,paragraph,hack-identity/next,sec-identity/glossary-and-next-steps,merged,C15: it only led through the old part
+f73913dc4a4b,paragraph,hack-priv,hack-priv,merged,C16: same opening with one sentence on containers and the cloud
+3bc763ea6be5,paragraph,hack-priv/post,hack-priv/post,merged,"Same paragraph; ""actions on objectives"" is a stage of the kill chain in hack-rules/maps, not the next section"
+65a5be3a74c3,list,hack-priv/post,hack-priv/post,merged,"C16, P8 of the sceptic: same list with a link to the command that searches the history"
+hack-priv-ex-enumerate,exercise,hack-priv/post,hack-priv/post,changed,"C16: the chapter has several tables now, so the task names the checklist and links it"
+hack-priv-pr-escalate,project,hack-priv/post,hack-priv/post,changed,"C16: the chapter has several tables now, so step 1 names the checklist and links it"
+839ce8e2d411,paragraph,hack-priv/next,hack-priv/next,merged,"C16: the closing of hack-modern stands here word for word, because hack-blue comes next"
+2b770a185c18,paragraph,hack-modern,hack-priv/containers,merged,"C16: shortened, as the bridge from one machine to containers and the cloud"
+a83ec09720a4,lab,hack-modern,,dropped,"C16: the opening picture of an absorbed chapter. It joined five subjects that stand in three chapters now, and hack-priv has its own opening picture"
+55af3f39b3eb,callout,hack-modern,hack-priv/iam,merged,C16: same box; the clause on redirects looks back to sec-access
+6cf7f9ab18b1,paragraph,hack-modern/iam,hack-priv/iam,merged,"C16: role, action, resource and policy are explained in cloud/iam"
+hack-modern-ex-iam,exercise,hack-modern/iam,hack-priv/iam,changed,C16: the solution text leads to the checklist in the same chapter
+803c02c86370,table,hack-modern/iam,hack-priv/iam,merged,C16: same table; OIDC federation leads to its explanation
+0933aaa4be6c,paragraph,hack-modern/containers,hack-priv/containers,merged,C16: the safe flags stand in sec-sandbox/containers. The false half sentence on 127.0.0.1 is left out (E278)
+b630d3da3dde,paragraph,hack-modern/oauth,sec-access/redirect-uri,merged,C15: the flow stands just before it in sec-access/oauth and in apis/auth
+2909d9771d8b,paragraph,hack-modern/oauth,sec-access/redirect-uri,merged,"C15, P9 of the sceptic: same paragraph; the comparison is with the phishing link, because hack-rules comes later"
+hack-modern-ex-redirect,exercise,hack-modern/oauth,sec-access/redirect-uri,changed,"C15, P9 of the sceptic: the solution text no longer names the scope checker, and the false half sentence on the host is left out (E277)"
+e4c21d1de334,callout,hack-modern/oauth,sec-access/redirect-uri,merged,C15: same box; the link leads to sec-identity/phishing
+4ae5d64cd294,paragraph,hack-modern/supply,sec-supply/less,merged,C16: the same thought in fewer words
+6da1face5ccc,table,hack-modern/supply,sec-supply/less,merged,"C16: three rows stand in the table there, unsigned releases in sec-supply/sigstore; two half sentences were new"
+46e3e6c910e0,paragraph,hack-modern/supply,sec-supply/lock,merged,C16: the same statement in fewer words
+0a05cb1dff54,paragraph,hack-modern/supply,sec-supply/pipeline,merged,C16: OIDC federation is explained there. SSH certificates come later and are named in hack-modern-checkpoint
+hack-modern-checkpoint,checkpoint,hack-modern/supply,hack-priv/iam,changed,"C16, P4 of the sceptic: the question on startswith goes to secid-check; the one on dependency confusion goes, because secsup-check asks it"
+hack-modern-pr-audit,project,hack-modern/supply,hack-priv/post,changed,C16: steps 3 and 4 practise sec-access and sec-supply and lead there
+fd530305570d,paragraph,hack-modern/real,hack-priv/real,merged,C16: a second introduction in the middle of the section
+f874c98fedd0,table,hack-blue/detect,hack-blue/detect,merged,"C15, C16: same table; the last row is two rows now, because its exercises stand in two chapters"
+hack-blue-pr-capstone,project,hack-blue/capstone,hack-blue/capstone,changed,C16: step 3 leads to hack-priv/containers
+cf295c72ec66,paragraph,hack-blue/next,hack-blue/next,merged,C16: same paragraph; the list names the subjects of the ten chapters
+6577fdf495b0,list,next/tracks,next/tracks,merged,S3: same list; the link for sessions and tokens leads to sec-access
+linux capability,term,hack-modern,hack-priv/next,merged,"C16: hack-priv has the same term as ""capability (Linux)"""
+oauth,term,hack-modern,sec-access/glossary-and-next-steps,merged,"C15: sec-access has it as ""OAuth 2"""
+b831fa9180c9,callout,addressing,addressing,merged,"C4: the warm-up says what ifconfig and grep do, because networks no longer shows them first"
+7d1b017a168d,paragraph,net-local/ifconfig,net-local/ifconfig,merged,"C37: same paragraph, with a link to MAC addresses"
+f6a84ebf8f16,paragraph,nmap/nse,nmap/nse,merged,"C7: same paragraph, with a link to the TLS primer"
+bf9ff36e708d,paragraph,ble/stack,ble/stack,merged,"C19: same paragraph; it says that BLE has no network layer, which only the stacks drawing of rfdev-layers showed"
+b6efb90d10f5,paragraph,lowpower/zigbee,lowpower/zigbee,merged,C19: same paragraph; the join is named as the one decoded above
+94ea883964b7,paragraph,lowpower/thread,lowpower/thread,merged,"C19: 6LoWPAN is introduced once, in the subsection that follows"
+dadef4b8104b,list,servers/linux,servers/linux,merged,"C7: same list, with a link to the TLS primer"
+9f350ae96029,paragraph,sec-supply/sigstore,sec-supply/sigstore,merged,"C16: same paragraph; it names certificate transparency, as the absorbed text did"
+secsup-check,checkpoint,sec-supply/practice,sec-supply/practice,changed,C16: one answer says why dependency confusion needs no typing mistake
+fc530cd6468d,paragraph,rfdev-layers/ble-link,ble/ble-ad,merged,C19: the 31 bytes of the old advertising packet stand with the list of advertising data
+hack-priv-checkpoint,checkpoint,hack-priv/post,hack-priv/post,changed,"C16: the question names the privilege-escalation checklist, because the chapter has several tables now"

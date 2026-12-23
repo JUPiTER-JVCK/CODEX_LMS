@@ -1,0 +1,64 @@
+item,kind,from,to,action,reason
+903e70fc9def,paragraph,sec-identity/glossary-and-next-steps,sec-identity/glossary-and-next-steps,merged,S3: the closing leads to sec-access; sec-access closes with sec-web
+d96a7c3bfd66,paragraph,sec-identity,sec-identity,merged,S3: same opening; it announces the content of this half and names sec-access for the second question
+684bb87bb1fc,paragraph,sec-identity/passkeys,sec-identity/passkeys,merged,"Same paragraph with the sentence on webauthn.guide, which stood in real"
+160e9bdea0b8,paragraph,sec-identity/kerberos,sec-identity/kerberos,merged,C15: same paragraph; it says what a service account is and that it must never log in interactively
+9963f17c16e1,paragraph,sec-identity/oauth,sec-access/oauth,merged,"S3, P6 of the sceptic: same paragraph with a link to apis/auth"
+5025aeb36bdb,paragraph,sec-identity/oauth,sec-access/oauth,merged,"S3, P6 of the sceptic: same paragraph with a link to apis/auth"
+eb3c4646299f,paragraph,sec-identity/ssh,sec-identity/ssh,merged,"S3: ""both questions"" meant the two questions of the old opening, and the text asks who somebody is twice"
+bf193bf60aaa,list,sec-identity/sessions,sec-access/sessions,merged,"C15: same list; the first point is one line, because fixation explains it just before"
+secid-check,checkpoint,sec-identity/practice,sec-access/practice,changed,"S3, P4 of the sceptic: the passkey question goes (hack-identity-checkpoint asks the same), the questions on session fixation and on startswith come"
+secid-project,project,sec-identity/practice,sec-access/practice,changed,"S3: an application of your own comes first, because the practice shop comes two parts later"
+6c8c1981ac3a,paragraph,sec-identity/real,sec-access/real,merged,S3: same paragraph; the sentence on webauthn.guide stands in sec-identity/passkeys
+3a76ec735eeb,table,sec-supply/less,sec-supply/less,merged,C16: same table; two half sentences from hack-modern/supply are new
+27eebb3ba0ac,table,hack-rules/maps,hack-rules/maps,merged,"C15, C16: same table without the two absorbed chapters; their questions stand under Gaining access and Post-exploitation"
+bf11f4bfbad4,table,hack-enum/doors,hack-enum/doors,merged,C15: same table; the row on logins leads to sec-identity and sec-access
+29bdd10d4054,paragraph,hack-enum/next,hack-enum/next,merged,C15: hack-identity is absorbed and stands two parts earlier
+e6b9beed880d,paragraph,hack-physical/next,hack-physical/next,merged,C15: hack-ssh comes next
+691fd169bc60,paragraph,apis/auth,apis/auth,merged,S3: same paragraph; the check of a token stands in sec-access
+cb182c4aaae9,paragraph,ai-agents/environment,ai-agents/environment,merged,C16: same paragraph with other links
+d665bd3cadb7,paragraph,hack-identity,sec-identity/mfa,merged,"C15: its question opens mfa, with the sentence that no real credential is guessed; the way through the old part is gone"
+fc18b4d1a8af,lab,hack-identity,sec-identity/recovery,merged,"C15: the opening picture ""two ways in"" says what the lab hkrecovery lets the reader try, and sec-identity has its own opening picture"
+533710f5a9c0,callout,hack-identity,sec-identity/recovery,merged,C15: the half on recovery is in the first paragraph there; that a stolen session cookie works like a password is in cookies
+900d6a0e54d6,paragraph,hack-identity/mfa,sec-identity/mfa,merged,C15: the three kinds of factor stand in sec-identity/factors; the rest stays
+fa5aa9b5a944,paragraph,hack-identity/mfa,sec-identity/mfa,merged,"C15: joined with sec-identity/passkeys; the exact match of a redirect URI stands in sec-access/redirect-uri. ""bound to one real origin"" is left out (E267)"
+8b2d2f2df03a,paragraph,hack-identity/recovery,sec-identity/recovery,merged,"C15: same paragraph with the half of the box ""Protocol lens"" on recovery"
+e32e41f4fd80,paragraph,hack-identity/recovery,sec-identity/recovery,merged,C15: entropy is known from codes/entropy; hack-osint comes later
+hack-identity-ex-tokens,exercise,hack-identity/recovery,sec-identity/recovery,changed,"C15: the first hint named hack-osint, which comes later"
+326a92591630,paragraph,hack-identity/phishing,sec-identity/phishing,merged,"C15: the attacker's side in hack-osint comes later, so the paragraph starts with the question"
+179423a51e0e,list,hack-identity/phishing,sec-identity/phishing,merged,"C15: same list; ""the same exact-match lesson again"" says now what to compare"
+hack-identity-ex-phish,exercise,hack-identity/phishing,sec-identity/phishing,changed,"C15: the solution text named the scope checker and the redirect check, which come later"
+ea52bdb9a783,paragraph,hack-identity/least-priv,sec-identity/kerberos,merged,"C15, P5 of the sceptic: the service account is in kerberos; least privilege is in sec-threat/principles and cloud/iam, the separate admin account in defend/audit"
+hack-identity-checkpoint,checkpoint,hack-identity/least-priv,sec-identity/practice,changed,"C15, P4 of the sceptic: the question on session fixation goes to secid-check; two answers no longer name later chapters"
+hack-identity-pr-review,project,hack-identity/least-priv,sec-identity/practice,changed,"C15: step 3 leads to sec-access/fixation and has the docker run line itself, because hack-rules comes later"
+8af019f57b77,paragraph,hack-identity/next,sec-identity/glossary-and-next-steps,merged,C15: it only led through the old part
+f73913dc4a4b,paragraph,hack-priv,hack-priv,merged,C16: same opening with one sentence on containers and the cloud
+3bc763ea6be5,paragraph,hack-priv/post,hack-priv/post,merged,"Same paragraph; ""actions on objectives"" is a stage of the kill chain in hack-rules/maps, not the next section"
+65a5be3a74c3,list,hack-priv/post,hack-priv/post,merged,"C16, P8 of the sceptic: same list with a link to the command that searches the history"
+hack-priv-ex-enumerate,exercise,hack-priv/post,hack-priv/post,changed,"C16: the chapter has several tables now, so the task names the checklist and links it"
+hack-priv-pr-escalate,project,hack-priv/post,hack-priv/post,changed,"C16: the chapter has several tables now, so step 1 names the checklist and links it"
+839ce8e2d411,paragraph,hack-priv/next,hack-priv/next,merged,"C16: the closing of hack-modern stands here word for word, because hack-blue comes next"
+2b770a185c18,paragraph,hack-modern,hack-priv/containers,merged,"C16: shortened, as the bridge from one machine to containers and the cloud"
+a83ec09720a4,lab,hack-modern,,dropped,"C16: the opening picture of an absorbed chapter. It joined five subjects that stand in three chapters now, and hack-priv has its own opening picture"
+55af3f39b3eb,callout,hack-modern,hack-priv/iam,merged,C16: same box; the clause on redirects looks back to sec-access
+6cf7f9ab18b1,paragraph,hack-modern/iam,hack-priv/iam,merged,"C16: role, action, resource and policy are explained in cloud/iam"
+hack-modern-ex-iam,exercise,hack-modern/iam,hack-priv/iam,changed,C16: the solution text leads to the checklist in the same chapter
+803c02c86370,table,hack-modern/iam,hack-priv/iam,merged,C16: same table; OIDC federation leads to its explanation
+0933aaa4be6c,paragraph,hack-modern/containers,hack-priv/containers,merged,C16: the safe flags stand in sec-sandbox/containers. The false half sentence on 127.0.0.1 is left out (E278)
+b630d3da3dde,paragraph,hack-modern/oauth,sec-access/redirect-uri,merged,C15: the flow stands just before it in sec-access/oauth and in apis/auth
+2909d9771d8b,paragraph,hack-modern/oauth,sec-access/redirect-uri,merged,"C15, P9 of the sceptic: same paragraph; the comparison is with the phishing link, because hack-rules comes later"
+hack-modern-ex-redirect,exercise,hack-modern/oauth,sec-access/redirect-uri,changed,"C15, P9 of the sceptic: the solution text no longer names the scope checker, and the false half sentence on the host is left out (E277)"
+e4c21d1de334,callout,hack-modern/oauth,sec-access/redirect-uri,merged,C15: same box; the link leads to sec-identity/phishing
+4ae5d64cd294,paragraph,hack-modern/supply,sec-supply/less,merged,C16: the same thought in fewer words
+6da1face5ccc,table,hack-modern/supply,sec-supply/less,merged,"C16: three rows stand in the table there, unsigned releases in sec-supply/sigstore; two half sentences were new"
+46e3e6c910e0,paragraph,hack-modern/supply,sec-supply/lock,merged,C16: the same statement in fewer words
+0a05cb1dff54,paragraph,hack-modern/supply,sec-supply/pipeline,merged,C16: OIDC federation is explained there. SSH certificates come later and are named in hack-modern-checkpoint
+hack-modern-checkpoint,checkpoint,hack-modern/supply,hack-priv/iam,changed,"C16, P4 of the sceptic: the question on startswith goes to secid-check; the one on dependency confusion goes, because secsup-check asks it"
+hack-modern-pr-audit,project,hack-modern/supply,hack-priv/post,changed,C16: steps 3 and 4 practise sec-access and sec-supply and lead there
+fd530305570d,paragraph,hack-modern/real,hack-priv/real,merged,C16: a second introduction in the middle of the section
+f874c98fedd0,table,hack-blue/detect,hack-blue/detect,merged,"C15, C16: same table; the last row is two rows now, because its exercises stand in two chapters"
+hack-blue-pr-capstone,project,hack-blue/capstone,hack-blue/capstone,changed,C16: step 3 leads to hack-priv/containers
+cf295c72ec66,paragraph,hack-blue/next,hack-blue/next,merged,C16: same paragraph; the list names the subjects of the ten chapters
+6577fdf495b0,list,next/tracks,next/tracks,merged,S3: same list; the link for sessions and tokens leads to sec-access
+linux capability,term,hack-modern,hack-priv/next,merged,"C16: hack-priv has the same term as ""capability (Linux)"""
+oauth,term,hack-modern,sec-access/glossary-and-next-steps,merged,"C15: sec-access has it as ""OAuth 2"""

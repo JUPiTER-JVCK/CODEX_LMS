@@ -4,7 +4,7 @@
  "sub": "Read, send and time web requests by hand with curl, and inspect the certificates behind https",
  "part": "net",
  "num": "",
- "time": 70,
+ "time": 110,
  "level": "core",
  "goals": [
   "Read an HTTP request and response line by line and name the job of each header you meet",
@@ -326,7 +326,7 @@
   },
   {
    "t": "p",
-   "text": "`curl` transfers data to or from a URL using HTTP, HTTPS, FTP and many other protocols. It ships with macOS, so every example here works on a fresh Mac. [Network basics](#networks) introduced `curl -v`; this card is the working reference.",
+   "text": "`curl` transfers data to or from a URL using HTTP, HTTPS, FTP and many other protocols. It ships with macOS, so every example here works on a fresh Mac. [How networks work](#networks/web) introduced `curl -v`; this card is the working reference.",
    "line": 187
   },
   {
@@ -361,8 +361,7 @@
    ],
    "see": [
     "wget",
-    "http",
-    "curl -v"
+    "http"
    ],
    "flags": [
     {
@@ -1443,7 +1442,7 @@
   },
   {
    "t": "p",
-   "text": "**TLS** (Transport Layer Security) wraps a TCP connection so that nobody on the path can read or alter the traffic, and so that the client can verify which server it reached. `https` is HTTP inside TLS. The handshake in TLS 1.3 takes one round trip:",
+   "text": "**TLS** (Transport Layer Security) wraps a TCP connection so that nobody on the path can read or alter the traffic, and so that the client can verify which server it reached. `https` is HTTP inside TLS. Each side puts a fresh random value in its hello. The handshake in TLS 1.3 takes one round trip, and a returning client can resume with less:",
    "line": 611
   },
   {
@@ -1468,8 +1467,12 @@
   },
   {
    "t": "p",
-   "text": "The **SNI** (Server Name Indication) extension sends the hostname in clear text so the server can pick the right certificate when many sites share one IP. **ALPN** negotiates the application protocol in the same message, which is how `h2` (HTTP/2) is agreed. The key exchange produces a shared secret that no observer can derive, and everything after the handshake is encrypted.",
+   "text": "The **SNI** (Server Name Indication) extension sends the hostname in clear text so the server can pick the right certificate when many sites share one IP. **ALPN** negotiates the application protocol in the same message, which is how `h2` (HTTP/2) is agreed. The key shares are an ephemeral Diffie-Hellman exchange: both sides combine them into the same secret key without ever sending it. Because the key is ephemeral, recording the traffic and stealing the server's key later does not decrypt it (**forward secrecy**). Everything after the handshake is encrypted and integrity-protected with a fast symmetric cipher.",
    "line": 624
+  },
+  {
+   "t": "p",
+   "text": "An observer on the path still sees the IP addresses, the connection timing and size, and normally the SNI host name, but not the URL path, the headers or the content."
   },
   {
    "t": "h",
@@ -1480,30 +1483,8 @@
   },
   {
    "t": "p",
-   "text": "A **certificate** binds a public key to one or more names, and is signed by a **certificate authority** (CA). The server sends a chain: its own (leaf) certificate, then intermediates. Your Mac trusts a set of root CAs in the system keychain, and a certificate is accepted only when all of these hold:",
+   "text": "A **certificate** binds a public key to one or more names, and a **certificate authority** (CA) signs it. A client accepts it only when four checks pass: the chain, the host name, the dates (`notBefore` and `notAfter`) and the proof that the server holds the private key. [TLS in one page](#networks/tls-in-one-page) explains them. The host name must stand in the **Subject Alternative Name** list of the certificate. The old `CN` field is not used for this.",
    "line": 628
-  },
-  {
-   "t": "ol",
-   "items": [
-    {
-     "text": "The chain leads to a trusted root, and each signature verifies.",
-     "children": []
-    },
-    {
-     "text": "The hostname you asked for matches a name in the certificate's **Subject Alternative Name** list. The old `CN` field is not used for this.",
-     "children": []
-    },
-    {
-     "text": "Today's date lies between `notBefore` and `notAfter`.",
-     "children": []
-    },
-    {
-     "text": "The server proves it holds the private key (the signature in the handshake).",
-     "children": []
-    }
-   ],
-   "line": 630
   },
   {
    "t": "p",
@@ -2883,16 +2864,6 @@
    "term": "ALPN",
    "def": "Application-Layer Protocol Negotiation: the TLS extension that agrees whether to speak HTTP/1.1 or h2",
    "line": 1125
-  },
-  {
-   "term": "certificate",
-   "def": "A signed document that binds a public key to a name; the server's proof of identity",
-   "line": 1126
-  },
-  {
-   "term": "CA",
-   "def": "Certificate authority: an organization whose signature on certificates your OS trusts",
-   "line": 1127
   },
   {
    "term": "time to first byte",

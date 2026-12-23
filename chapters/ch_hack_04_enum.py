@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 4 of 12.
+# Ethical Hacking, chapter 4 of 10.
 
 BANNERS = '''
 BANNERS = [
@@ -237,7 +237,7 @@ grep "^$top " access.log | awk '{print $7}' | sort | uniq -c | sort -rn''',
     TABLE(['You are looking at', 'Is it a...', 'The door is...', 'Covered in'], [
         ['An address that answers on port 22, 80, 443...', 'service running on a **host**', 'a network credential or a flaw in that service', '[SSH](#hack-ssh), [Web and API](#hack-web)'],
         ['An address that answers on port 23, 80 or SNMP\'s 161, and is a gateway or switch', 'service running on **network infrastructure**', 'the same as above, but compromising it can expose every host behind it', 'this chapter\'s SNMP row, [Spoofing](#hack-spoof)'],
-        ['A login prompt you can reach, but have no credential for', 'an **authentication boundary**', 'a weak or reused credential, a session flaw, or a recovery-flow gap, never a cracked hash in this course', '[User and Identity Security](#hack-identity)'],
+        ['A login prompt you can reach, but have no credential for', 'an **authentication boundary**', 'a weak or reused credential, a session flaw, or a recovery-flow gap, never a cracked hash in this course', '[Authentication](#sec-identity), [Authorisation and Sessions](#sec-access/sessions)'],
         ['A machine you can physically touch, or a USB port you can reach', 'not a network question at all', 'an unlocked session, an unrestricted port, or an unencrypted disk', '[Physical and Local Access](#hack-physical)'],
         ['A foothold you already have, on one account or one host', 'a **post-access** question', 'a misconfigured permission, not a new door', '[Privilege Escalation](#hack-priv)'],
     ], 'From "what answered" to "which chapter"'),
@@ -281,7 +281,7 @@ grep "^$top " access.log | awk '{print $7}' | sort | uniq -c | sort -rn''',
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Glossary and next steps', 'next'),
-    P('''Next: the table above named three doors this course has not opened yet. [Physical and Local Access](#hack-physical) and [User and Identity Security](#hack-identity) cover the two that are not about a specific network protocol; after those, the course returns to the network vector in depth,
+    P('''Next: the table above named doors this course has not opened yet. [Physical and Local Access](#hack-physical) covers the one that has nothing to do with the network. The login itself you know from [Authentication](#sec-identity). After that, the course returns to the network vector in depth,
     starting with [SSH, Attack, Pivot and Defend](#hack-ssh).'''),
 ]
 

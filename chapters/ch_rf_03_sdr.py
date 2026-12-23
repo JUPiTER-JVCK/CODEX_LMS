@@ -8,7 +8,7 @@ blocks = [
     no_hardware('You will generate the samples yourself in Python.'),
 
     H2('What is in the receiver', 'inside'),
-    P('Evidence labels such as [DS] and [LD] are explained in [Know Your Wi-Fi Adapter](#rfdev-alfa/evidence).'),
+    P('Evidence labels such as [DS] and [LD] are explained in [Radio from the Ground Up](#rf-physics).'),
     ASCII('''
      ⟪y:antenna⟫ ─┬─▶ ⟪b:R860 tuner⟫ ─────▶ ⟪g:RTL2832U⟫ ─▶ USB ─▶ ⟪b:librtlsdr⟫ ─▶ your program
               │   ⟪d:shifts a slice⟫   ⟪d:8-bit samples⟫

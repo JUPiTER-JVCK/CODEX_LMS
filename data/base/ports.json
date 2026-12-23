@@ -333,7 +333,7 @@
    "see": [
     "lsof",
     "nettop",
-    "netstat -rn"
+    "route"
    ],
    "flags": [
     {
@@ -362,7 +362,7 @@
     },
     {
      "f": "-r",
-     "d": "Routing table (see [Addressing](#addressing))."
+     "d": "Routing table (see [Your Local Network](#net-local/routing))."
     },
     {
      "f": "-W",
@@ -1180,7 +1180,7 @@
    ],
    "see": [
     "nc",
-    "arp -a",
+    "arp",
     "ping"
    ],
    "flags": [

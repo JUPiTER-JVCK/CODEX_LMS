@@ -1,23 +1,23 @@
 {
  "id": "computers",
  "title": "How Computers Work",
- "sub": "Bits, bytes, text encodings, processes, system calls and how the shell finds a command",
+ "sub": "Bits, bytes, text encodings, processes, system calls and the terminal",
  "part": "found",
  "num": "",
- "time": 45,
+ "time": 75,
  "level": "basics",
  "goals": [
-  "Convert numbers between binary, decimal and hexadecimal by hand and in code",
+  "Convert numbers between binary, decimal and hexadecimal by hand",
   "Explain how text is stored as bytes in ASCII and UTF-8",
   "Describe what the kernel, a process, a system call and a file descriptor are",
   "Tell a terminal from a shell and a compiled program from a script",
-  "Predict which program runs when you type a command, using PATH and exit status"
+  "Say what a process inherits from its parent and what its exit status means"
  ],
  "file": "02-computers.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Everything you will do in this book, from reading a packet capture to scanning a port, comes down to bytes moving between programs, and every program is a process asking a kernel to do things on its behalf. In this chapter you will learn to read and write those bytes in binary and hexadecimal, dump a file as hex to see what is really inside it, and follow the path from the key you press to the program that runs. By the end you will predict which `python3` will start before you type it.",
+   "text": "Everything you will do in this book, from reading a packet capture to scanning a port, comes down to bytes moving between programs, and every program is a process asking a kernel to do things on its behalf. In this chapter you will learn to read and write those bytes in binary and hexadecimal, dump a file as hex to see what is really inside it, and follow the path from the key you press to the program that runs. By the end you will know what a process is, what it asks of the kernel, and what stands between your keyboard and the shell.",
    "line": 13
   },
   {
@@ -247,21 +247,8 @@
   },
   {
    "t": "p",
-   "text": "An IPv4 address such as `192.168.1.23` is four octets written in decimal and separated by dots, which is a convenience for people. The network sees one 32-bit number. Shift each octet into its place and combine them:",
+   "text": "An IPv4 address such as `192.168.1.23` is four octets written in decimal and separated by dots, which is a convenience for people. In hexadecimal the four bytes are `c0 a8 01 17`, and the network sees them as one 32-bit number, `0xc0a80117`. That number is what appears in a packet dump. [Python Basics](#py-basics/bitwise-operators-and-network-masks) puts it together from the four octets, and [Addressing and subnets](#addressing) builds subnetting on it.",
    "line": 97
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "ip = \"192.168.1.23\"\noctets = [int(x) for x in ip.split(\".\")]\nprint(octets)\nprint(\" \".join(f\"{o:08b}\" for o in octets))\nprint(\".\".join(f\"{o:02x}\" for o in octets))\nvalue = (octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]\nprint(value, hex(value))",
-   "line": 99,
-   "out": "[192, 168, 1, 23]\n11000000 10101000 00000001 00010111\nc0.a8.01.17\n3232235799 0xc0a80117"
-  },
-  {
-   "t": "p",
-   "text": "`<<` shifts bits left (a shift by 8 multiplies by 256, moving an octet one place up) and `|` combines bits. The same number, `0xc0a80117`, is what appears in a packet dump. [Addressing and subnets](#addressing) builds subnetting on exactly these operations.",
-   "line": 115
   },
   {
    "t": "h",
@@ -314,7 +301,7 @@
   },
   {
    "t": "p",
-   "text": "`ord(c)` turns a character into its number and `chr(n)` goes back. The last line uses `^` (XOR) with `0x20` to flip case. A line ending is also just bytes: macOS and Linux end lines with LF (`0a`), Windows files use CR LF (`0d 0a`), and HTTP uses CR LF too, which you will see when you speak HTTP by hand.",
+   "text": "`ord(c)` turns a character into its number and `chr(n)` goes back. The last line uses `^` (XOR) with `0x20`, which turns bit 5 over and so changes the case. A line ending is also just bytes: macOS and Linux end lines with LF (`0a`), Windows files use CR LF (`0d 0a`), and HTTP uses CR LF too, which you will see when you speak HTTP by hand.",
    "line": 146
   },
   {
@@ -410,7 +397,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Signed numbers, byte order and bit operations",
+   "text": "Signed numbers and byte order",
    "id": "numbers",
    "line": 184
   },
@@ -425,6 +412,11 @@
    "t": "p",
    "text": "Hardware has no minus sign, so signed integers reuse the same bits. In **two's complement** the top bit counts as a large negative weight: in 8 bits, the weights are -128, 64, 32, 16, 8, 4, 2, 1. The pattern `11111111` is therefore -128 + 127 = -1, and the range of a signed byte is -128 to 127. To negate a number, invert all bits and add 1. Addition then works the same for signed and unsigned values, which is why every modern CPU uses this scheme.",
    "line": 188
+  },
+  {
+   "t": "p",
+   "text": "In the program below, `n & 0xFF` compares the number `n` bit by bit with `0xFF`, which is eight ones, and keeps only the last eight bits. A number used like this is called a **mask**, and [Python Basics](#py-basics/bitwise-operators-and-network-masks) explains `&` and the five other operators that work on bits.",
+   "line": 190
   },
   {
    "t": "code",
@@ -475,118 +467,6 @@
    "t": "p",
    "text": "Reading `1f90` as little-endian would give `0x901f`, or 36895, a classic bug when parsing packets by hand. In [Python for networking](#py-net) the `struct` module's `!` format character means network byte order.",
    "line": 235
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Bit operations",
-   "id": "bit-operations",
-   "line": 237
-  },
-  {
-   "t": "p",
-   "text": "Six operators work on individual bits, and they are how masks, flags and addresses are manipulated:",
-   "line": 239
-  },
-  {
-   "t": "table",
-   "head": [
-    "Operator",
-    "Name",
-    "Rule",
-    "Example"
-   ],
-   "rows": [
-    [
-     "`&`",
-     "AND",
-     "1 only where both bits are 1",
-     "`0b1100 & 0b1010` is `0b1000`"
-    ],
-    [
-     "`|`",
-     "OR",
-     "1 where either bit is 1",
-     "`0b1100 | 0b1010` is `0b1110`"
-    ],
-    [
-     "`^`",
-     "XOR",
-     "1 where the bits differ",
-     "`0b1100 ^ 0b1010` is `0b0110`"
-    ],
-    [
-     "`~`",
-     "NOT",
-     "flip every bit",
-     "`~0b0101` flips all bits"
-    ],
-    [
-     "`<<`",
-     "shift left",
-     "move bits up, filling with 0",
-     "`1 << 3` is 8"
-    ],
-    [
-     "`>>`",
-     "shift right",
-     "move bits down",
-     "`0xff >> 4` is `0x0f`"
-    ]
-   ],
-   "title": "",
-   "line": 241
-  },
-  {
-   "t": "anatomy",
-   "title": "A bit mask in Python",
-   "tokens": [
-    {
-     "tok": "net",
-     "exp": "the result: the network part"
-    },
-    {
-     "tok": "=",
-     "exp": "assign"
-    },
-    {
-     "tok": "addr",
-     "exp": "the address as one 32-bit number"
-    },
-    {
-     "tok": "&",
-     "exp": "AND: keep a bit only where both operands have a 1"
-    },
-    {
-     "tok": "mask",
-     "exp": "255.255.255.0 as a number, 24 ones followed by 8 zeros"
-    }
-   ],
-   "line": 251
-  },
-  {
-   "t": "p",
-   "text": "The classic use is a **mask**. ANDing an address with a netmask keeps the network part and zeroes the host part. Using the number from earlier:",
-   "line": 259
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "addr = 0xC0A80117\nmask = 0xFFFFFF00\nnet = addr & mask\nprint(hex(net), \".\".join(str((net >> s) & 0xFF) for s in (24, 16, 8, 0)))\nprint(f\"{mask:032b}\")\nprint(bin(mask).count(\"1\"))\nprint(addr & ~mask & 0xFFFFFFFF)",
-   "line": 261,
-   "out": "0xc0a80100 192.168.1.0\n11111111111111111111111100000000\n24\n23"
-  },
-  {
-   "t": "widget",
-   "name": "bitmask",
-   "args": {},
-   "line": 261
-  },
-  {
-   "t": "p",
-   "text": "`192.168.1.23` with mask `255.255.255.0` gives network `192.168.1.0`. The mask has 24 leading ones, so it is written `/24`, and inverting it and ANDing gives the host part, 23. Every subnet calculation in the book is this operation.",
-   "line": 277
   },
   {
    "t": "h",
@@ -1273,12 +1153,6 @@
    "line": 523
   },
   {
-   "t": "widget",
-   "name": "gates",
-   "args": {},
-   "line": 523
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "The kernel, processes and system calls",
@@ -1452,7 +1326,7 @@
   },
   {
    "t": "p",
-   "text": "Every process has a **parent**: the process that created it. When you type a command, your shell uses `fork` to make a copy of itself, the copy uses `execve` to replace its program with the one you asked for, and the original waits. When the child finishes, it returns an **exit status** that the shell stores. Two variables expose this: `$$` is the shell's own PID and `$PPID` is its parent's.",
+   "text": "Every process has a **parent**: the process that created it. When you type a command, your shell uses `fork` to make a copy of itself, the copy uses `execve` to replace its program with the one you asked for, and the original waits. When the child finishes, it returns an **exit status** that the shell stores. Two variables show who is who: `$$` is the shell's own PID and `$PPID` is its parent's.",
    "line": 591
   },
   {
@@ -1465,6 +1339,16 @@
   {
    "t": "p",
    "text": "(Your PIDs will differ.) The child's parent is the shell that launched it, which shows the rule: each command you run is a child of your shell.",
+   "line": 600
+  },
+  {
+   "t": "p",
+   "text": "A child also inherits its parent's **environment**, a set of `NAME=value` strings such as `HOME`, your home folder, and `PATH`, the folders in which the shell looks for programs. [zsh Fundamentals](#zsh-basics/env) shows how to read and change these variables.",
+   "line": 600
+  },
+  {
+   "t": "p",
+   "text": "That exit status is a number from 0 to 255, which the shell keeps in the variable `$?`: 0 means success and any other number failure, for example 127 when the shell does not find the command. [Streams, Redirection & Pipes](#pipes/control) builds chains of commands on it.",
    "line": 600
   },
   {
@@ -1580,7 +1464,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "The **terminal emulator** (the Terminal app) is only a window. It draws text and turns key presses into bytes.",
+     "text": "The **terminal emulator** (the Terminal app, or another one such as iTerm2) is only a window. It knows about fonts, colors and tabs, draws text and turns key presses into bytes. It knows nothing about commands.",
      "children": []
     },
     {
@@ -1680,427 +1564,9 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Environment variables and PATH",
-   "id": "env",
-   "line": 694
-  },
-  {
-   "t": "p",
-   "text": "Each process carries an **environment**: a set of `NAME=value` strings the kernel copies into every child it starts. Programs read it for configuration (`HOME`, `USER`, `LANG`, `PATH`, `EDITOR`). Look at yours:",
-   "line": 696
-  },
-  {
-   "t": "cmd",
-   "name": "printenv",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Print environment variables, one named variable or all of them.",
-   "syntax": "printenv [name ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`printenv` shows the environment of the process it runs in, which is inherited from your shell. Given a name it prints only that variable's value (and exits non-zero if it is not set); with no arguments it prints every `NAME=value` pair. It prints only **exported** variables. A shell variable you set without `export` is not part of the environment and does not appear.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "env",
-    "echo"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "One variable",
-     "code": "printenv HOME",
-     "out": "/Users/you",
-     "anat": null,
-     "line": 705
-    },
-    {
-     "kind": "ex",
-     "desc": "Everything, sorted",
-     "code": "printenv | sort",
-     "out": "",
-     "anat": null,
-     "line": 709
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find every variable whose value mentions a folder",
-     "code": "printenv | grep -i 'homebrew'",
-     "out": "",
-     "anat": null,
-     "line": 711
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show variables as names only",
-     "code": "printenv | cut -d= -f1 | sort",
-     "out": "",
-     "anat": null,
-     "line": 713
-    }
-   ],
-   "gotchas": [
-    "`printenv NAME` exits with status 1 when the variable is unset, which makes it usable in `if` tests in scripts."
-   ],
-   "notes": [],
-   "line": 698,
-   "id": "printenv-first"
-  },
-  {
-   "t": "cmd",
-   "name": "env (first look)",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Run a program with a modified environment, or print the environment when given no program.",
-   "syntax": "env [-i] [name=value ...] [command [argument ...]]",
-   "how": [
-    {
-     "t": "p",
-     "text": "With no command, `env` prints the environment, like `printenv`. With a command, it first changes the environment for that one command and then runs it: `name=value` sets or overrides a variable, and `-i` starts from an empty environment. It leaves your shell untouched, which makes it the right tool to test how a program behaves under different settings.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "printenv",
-    "export"
-   ],
-   "flags": [
-    {
-     "f": "-i",
-     "d": "Start with an empty environment."
-    },
-    {
-     "f": "-u NAME",
-     "d": "Remove NAME from the environment for this command (BSD and GNU)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Run one command with a changed variable",
-     "code": "env LANG=C date",
-     "out": "",
-     "anat": null,
-     "line": 728
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check what a clean environment contains",
-     "code": "env -i /usr/bin/env | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 730
-    }
-   ],
-   "gotchas": [
-    "`env -i` removes `PATH` too, so inside it you must name programs by their full paths."
-   ],
-   "notes": [],
-   "line": 719,
-   "id": "env-first"
-  },
-  {
-   "t": "anatomy",
-   "title": "One-shot environment variable",
-   "tokens": [
-    {
-     "tok": "MY_VAR=temp",
-     "exp": "set MY_VAR to temp for this single command only"
-    },
-    {
-     "tok": "zsh",
-     "exp": "the program to run"
-    },
-    {
-     "tok": "-c",
-     "exp": "run the following string as commands and exit"
-    },
-    {
-     "tok": "'echo \"inline: [$MY_VAR]\"'",
-     "exp": "the command string; the single quotes keep the outer shell from expanding $MY_VAR, so the child shell does it"
-    }
-   ],
-   "line": 736
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Shell variables versus environment variables",
-   "id": "shell-variables-versus-environment-variables",
-   "line": 743
-  },
-  {
-   "t": "p",
-   "text": "Variables you set in the shell are private to it. To pass one to the programs you start, you must **export** it, which adds it to the environment those children inherit. A one-off assignment placed in front of a command sets it for that command only.",
-   "line": 745
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {},
-   "code": "$ MY_VAR=hello\n$ echo \"$MY_VAR\"\nhello\n$ zsh -c 'echo \"child sees: [$MY_VAR]\"'\nchild sees: []\n$ export MY_VAR\n$ zsh -c 'echo \"child sees: [$MY_VAR]\"'\nchild sees: [hello]\n$ MY_VAR=temp zsh -c 'echo \"inline: [$MY_VAR]\"'\ninline: [temp]\n$ echo \"$MY_VAR\"\nhello",
-   "line": 747
-  },
-  {
-   "t": "p",
-   "text": "The child process, a new copy of zsh, saw nothing until the variable was exported, and the inline form changed it for one command without touching the shell's own copy. Children cannot change their parent's environment, which is why `cd` and `export` inside a script do not affect your Terminal after the script ends.",
-   "line": 762
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "How the shell finds a command",
-   "id": "how-the-shell-finds-a-command",
-   "line": 764
-  },
-  {
-   "t": "p",
-   "text": "When you type a word at the start of a command line, zsh has to decide what it means. It checks, in this order:",
-   "line": 766
-  },
-  {
-   "t": "code",
-   "lang": "ascii",
-   "attrs": {},
-   "code": "   1. alias            alias ll='ls -l'\n   2. reserved word    if  for  while  [[  {  function\n   3. function         defined in your startup files or scripts\n   4. builtin          cd  echo  export  print  type  (run inside the shell itself)\n   5. external program searched in the PATH folders, left to right, first match wins",
-   "line": 768
-  },
-  {
-   "t": "p",
-   "text": "A word that contains a slash (`./run.sh`, `/bin/ls`) skips the search and names the file directly. External programs are found through **`PATH`**, a colon-separated list of folders. The shell remembers where it found each command in a hash table so that it need not search again, and it forgets when `PATH` changes.",
-   "line": 776
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": "1",
-    "filled": true
-   },
-   "code": "$ echo $PATH\n/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin\n$ type ls\nls is /bin/ls\n$ which ls\n/bin/ls",
-   "line": 778
-  },
-  {
-   "t": "p",
-   "text": "`type name` reports how the shell would interpret the name (alias, builtin, function or file). Where several matches exist, `type -a` lists all of them in search order:",
-   "line": 784
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sample": "1"
-   },
-   "code": "$ type -a python3\npython3 is /opt/homebrew/bin/python3\npython3 is /usr/bin/python3\n$ echo $PATH | tr ':' '\\n' | nl\n     1\t/opt/homebrew/bin\n     2\t/opt/homebrew/sbin\n     3\t/usr/local/bin\n     4\t/System/Cryptexes/App/usr/bin\n     5\t/usr/bin\n     6\t/bin\n     7\t/usr/sbin\n     8\t/sbin",
-   "line": 786
-  },
-  {
-   "t": "p",
-   "text": "Homebrew's folders come first, so Homebrew's `python3` wins over Apple's. The folder order is the entire explanation of \"why does `python3` run the wrong one\".",
-   "line": 801
-  },
-  {
-   "t": "widget",
-   "name": "pathlookup",
-   "args": {},
-   "line": 801
-  },
-  {
-   "t": "callout",
-   "kind": "mac",
-   "title": "Where macOS builds PATH",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "`/etc/zprofile` runs a helper called `path_helper` for login shells. It reads the folders listed in `/etc/paths` and every file in `/etc/paths.d/`, and puts them in `PATH`. Your own `~/.zprofile`, which runs afterward, adds Homebrew in front. Apps launched from the Dock or Finder do not inherit your shell's `PATH`, which is why a GUI app can fail to find a tool that works in Terminal.",
-     "line": 1
-    }
-   ],
-   "line": 803
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Exit status",
-   "id": "exit",
-   "line": 806
-  },
-  {
-   "t": "p",
-   "text": "When a process ends, it hands the kernel a number from 0 to 255, its **exit status**. The shell keeps the last one in the variable `$?`. By long convention **0 means success** and any non-zero value means failure, with the specific number free for the program to choose. `&&`, `||` and `if` all branch on it.",
-   "line": 808
-  },
-  {
-   "t": "cmd",
-   "name": "echo $?",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Print the exit status of the previous command: 0 for success, non-zero for failure.",
-   "syntax": "command ; echo $?",
-   "how": [
-    {
-     "t": "p",
-     "text": "After every foreground command the shell stores its exit status in the special parameter `$?`. Because `echo $?` is itself a command, it sets `$?` again, so read the status immediately after the command you care about, or copy it first with `rc=$?`. Programs choose their codes, but a few are conventional, and the shell reserves some: 126 means found but not executable, 127 means command not found, and 128 plus N means killed by signal N, so 130 is [[⌃C]].",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "ps",
-    "printenv"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "A command that succeeds, and one that fails",
-     "code": "grep -q root /etc/passwd; echo $?\ngrep -q zzzzz /etc/passwd; echo $?",
-     "out": "0\n1",
-     "anat": null,
-     "line": 817
-    },
-    {
-     "kind": "ex",
-     "desc": "A command the shell cannot find",
-     "code": "nosuchcommand; echo $?",
-     "out": "zsh: command not found: nosuchcommand\n127",
-     "anat": null,
-     "line": 823
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print a verdict from the status",
-     "code": "grep -q {{pattern}} {{logfile}} && echo found || echo missing",
-     "out": "",
-     "anat": null,
-     "line": 828
-    },
-    {
-     "kind": "pipe",
-     "desc": "Keep the status for later, after printing something else",
-     "code": "ping -c 1 -t 2 {{host}} > /dev/null; rc=$?; echo \"ping exited with $rc\"",
-     "out": "",
-     "anat": null,
-     "line": 830
-    }
-   ],
-   "gotchas": [
-    "In a pipeline `$?` holds only the last command's status. zsh's `pipestatus` array has every stage, covered in [Streams, redirection and pipes](#pipes)."
-   ],
-   "notes": [],
-   "line": 810,
-   "id": "exit-status"
-  },
-  {
-   "t": "table",
-   "head": [
-    "Status",
-    "Meaning"
-   ],
-   "rows": [
-    [
-     "0",
-     "Success"
-    ],
-    [
-     "1",
-     "General failure (for `grep`: no lines matched)"
-    ],
-    [
-     "2",
-     "Misuse of the command, such as an invalid option"
-    ],
-    [
-     "126",
-     "The file was found but is not executable"
-    ],
-    [
-     "127",
-     "Command not found"
-    ],
-    [
-     "130",
-     "Interrupted with [[⌃C]] (128 + signal 2)"
-    ]
-   ],
-   "title": "",
-   "line": 836
-  },
-  {
-   "t": "h",
-   "level": 2,
    "text": "Practice",
    "id": "practice",
    "line": 846
-  },
-  {
-   "t": "exercise",
-   "id": "computers-ex-dotted-address-to-binary",
-   "title": "Dotted address to binary",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `ip_to_bin(ip)` that converts a dotted IPv4 address into its four 8-bit binary groups joined by dots, for example `\"192.168.1.23\"` becomes `\"11000000.10101000.00000001.00010111\"`. Then write `ip_to_int(ip)` that returns the same address as one integer.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`ip.split(\".\")` gives four strings. `f\"{int(part):08b}\"` writes one of them as eight binary digits.",
-    "For the integer, shift what you have eight places to the left and put the next part into the gap: `(value << 8) | int(part)`."
-   ],
-   "solution": "def ip_to_bin(ip):\n    return \".\".join(f\"{int(part):08b}\" for part in ip.split(\".\"))\n\ndef ip_to_int(ip):\n    value = 0\n    for part in ip.split(\".\"):\n        value = (value << 8) | int(part)\n    return value",
-   "why": [
-    {
-     "t": "p",
-     "text": "Splitting on dots gives four decimal strings. `int()` converts each to a number and the format spec `08b` renders it as 8 binary digits padded with zeros. For the single integer, each step shifts what you have so far left by 8 bits and ORs in the next octet, which is the same positional rule as building a decimal number digit by digit.",
-     "line": 1
-    }
-   ],
-   "starter": "def ip_to_bin(ip):\n    ...\n\ndef ip_to_int(ip):\n    ...",
-   "check": "assert ip_to_bin(\"192.168.1.23\") == \"11000000.10101000.00000001.00010111\", \"ip_to_bin('192.168.1.23') is wrong\"\nassert ip_to_bin(\"0.0.0.0\") == \"00000000.00000000.00000000.00000000\", \"zero-pad every octet to 8 bits\"\nassert ip_to_bin(\"255.255.255.255\") == \".\".join([\"11111111\"] * 4), \"255 is 11111111\"\nassert ip_to_int(\"192.168.1.23\") == 3232235799, \"ip_to_int('192.168.1.23') should be 3232235799\"\nassert ip_to_int(\"0.0.1.0\") == 256, \"0.0.1.0 is 256\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 848
-  },
-  {
-   "t": "exercise",
-   "id": "computers-ex-flip-the-case-with-one-bit",
-   "title": "Flip the case with one bit",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `flip_case(text)` that swaps upper and lower case for every ASCII letter and leaves every other character unchanged, using only `ord`, `chr` and the XOR operator (`^`), not `str.swapcase`. For example `flip_case(\"Hello, Net 42!\")` is `\"hELLO, nET 42!\"`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Compare `format(ord(\"A\"), \"08b\")` with `format(ord(\"a\"), \"08b\")`. Exactly one digit differs.",
-    "That digit is worth 32, or `0x20`. `^ 0x20` flips it and leaves all others alone. Do it only for letters."
-   ],
-   "solution": "def flip_case(text):\n    out = []\n    for ch in text:\n        if \"a\" <= ch <= \"z\" or \"A\" <= ch <= \"Z\":\n            out.append(chr(ord(ch) ^ 0x20))\n        else:\n            out.append(ch)\n    return \"\".join(out)",
-   "why": [
-    {
-     "t": "p",
-     "text": "Letters differ in case by exactly bit 5 (value 32), so XOR with `0x20` toggles it. XOR only on the letter ranges, because `@`, `[`, backtick and `{` sit next to those ranges and would be turned into other symbols. Testing the boundaries (the last assertion) is a habit worth building.",
-     "line": 1
-    }
-   ],
-   "starter": "def flip_case(text):\n    ...",
-   "check": "assert flip_case(\"Hello, Net 42!\") == \"hELLO, nET 42!\", \"flip_case('Hello, Net 42!') should be 'hELLO, nET 42!'\"\nassert flip_case(\"\") == \"\", \"empty string stays empty\"\nassert flip_case(\"abcXYZ\") == \"ABCxyz\", \"abcXYZ becomes ABCxyz\"\nassert flip_case(\"@[`{\") == \"@[`{\", \"characters next to the letter ranges must not change\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 878
   },
   {
    "t": "exercise",
@@ -2150,129 +1616,6 @@
    "stdin": "",
    "page": "",
    "line": 904
-  },
-  {
-   "t": "exercise",
-   "id": "computers-ex-which-python3-runs",
-   "title": "Which python3 runs?",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Find out, using only shell commands, which `python3` your shell starts, which others exist and in what order the folders of `PATH` are searched. Then print the path of the interpreter from inside Python itself and check that it matches.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`type -a` lists every match in search order. `tr` can turn the colons of `PATH` into newlines.",
-    "Inside Python, `sys.executable` holds the path of the running interpreter."
-   ],
-   "solution": "type -a python3\necho $PATH | tr ':' '\\n' | nl\npython3 -c 'import sys; print(sys.executable)'",
-   "why": [
-    {
-     "t": "p",
-     "text": "The first match of `python3` along `PATH` wins, and `type -a` shows all of them. Python's own report should name the same file, or a file that `command -v python3` links to; if `sys.executable` points into a different folder, a symlink or a wrapper is involved. Checking this before debugging \"wrong version\" problems saves a lot of time.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "command -v python3 && python3 -c 'import sys; print(sys.executable)'",
-   "stdin": "",
-   "page": "",
-   "line": 927
-  },
-  {
-   "t": "anatomy",
-   "title": "A subshell with its own PATH",
-   "tokens": [
-    {
-     "tok": "(",
-     "exp": "start a subshell: a child shell, so changes die when it ends"
-    },
-    {
-     "tok": "PATH=/nonexistent",
-     "exp": "set PATH inside the subshell to a folder that holds nothing"
-    },
-    {
-     "tok": ";",
-     "exp": "then, in the same subshell"
-    },
-    {
-     "tok": "ls",
-     "exp": "look this command up using the new PATH"
-    },
-    {
-     "tok": ")",
-     "exp": "end of subshell; the real shell's PATH was never touched"
-    }
-   ],
-   "line": 944
-  },
-  {
-   "t": "exercise",
-   "id": "computers-ex-break-path-on-purpose-then-fix-it",
-   "title": "Break PATH on purpose, then fix it",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "In a subshell (parentheses start a child shell, so nothing leaks into your real one), set `PATH` to a folder that does not exist and run `ls`. Read the error and print its exit status. Then repeat with `PATH=/bin` so that it works, and once more with `PATH=/nonexistent` but calling `/bin/ls` by its full path.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`(PATH=/nonexistent; ls)` runs inside parentheses. Print the status with `echo $?` right after.",
-    "A command that contains a slash is never looked up in `PATH`."
-   ],
-   "solution": "(PATH=/nonexistent; ls); echo \"status=$?\"\n(PATH=/bin; ls ~/lab)\n(PATH=/nonexistent; /bin/ls ~/lab)",
-   "why": [
-    {
-     "t": "p",
-     "text": "With a bad `PATH` zsh finds no `ls` and prints `command not found: ls`, exit status 127. `/bin` contains `ls`, so setting it fixes the lookup. A full path bypasses the search entirely, which is the standard way to run a program when `PATH` is broken. (Do not add `| head` inside the subshell: `head` lives in `/usr/bin`, which the shortened `PATH=/bin` does not contain, so the pipeline would fail at its second stage.) The subshell is why the change vanishes at the closing parenthesis: a child's environment never reaches its parent.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "(PATH=/nonexistent; /bin/ls > /dev/null) && echo \"OK: full path ignores PATH\"",
-   "stdin": "",
-   "page": "",
-   "line": 952
-  },
-  {
-   "t": "exercise",
-   "id": "computers-ex-walk-up-the-process-tree",
-   "title": "Walk up the process tree",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Starting from your shell (`$$`), print the PID, parent PID and command name of each ancestor, one line per process, until you reach PID 1. Use a loop and `ps -o` with headings suppressed.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`ps -o pid=,ppid=,comm= -p N` prints one line for process N with no heading.",
-    "Update the variable with `pid=$(ps -o ppid= -p $pid | tr -d ' ')` each time round, and stop when `pid` reaches 1."
-   ],
-   "solution": "pid=$$\nwhile [[ $pid -gt 1 ]]; do ps -o pid=,ppid=,comm= -p $pid; pid=$(ps -o ppid= -p $pid | tr -d ' '); done\nps -o pid=,ppid=,comm= -p 1",
-   "why": [
-    {
-     "t": "p",
-     "text": "Each line gives the parent of the previous one: your shell, the `login` process that started it, the Terminal app, and finally `launchd`, PID 1, the ancestor of everything. `ps -o ppid=` prints only the parent's PID, `tr -d ' '` strips the padding BSD `ps` adds, and the loop follows the chain. Seeing the tree makes \"every command is a child of your shell\" concrete.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 969
   },
   {
    "t": "checkpoint",
@@ -2335,63 +1678,6 @@
      "answers": [],
      "why": "Network byte order is big-endian: the most significant byte goes first, so `1f` then `90`. A little-endian machine stores it as `90 1f` in memory and must swap it when building packets.",
      "line": 995
-    },
-    {
-     "q": "In zsh you run `MY_VAR=hello` and then `zsh -c 'echo $MY_VAR'`. What prints?",
-     "options": [
-      {
-       "text": "hello",
-       "ok": false
-      },
-      {
-       "text": "An empty line, because the variable was not exported",
-       "ok": true
-      },
-      {
-       "text": "An error",
-       "ok": false
-      },
-      {
-       "text": "MY_VAR",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Only exported variables are copied into a child's environment. `export MY_VAR` would change the result, and `MY_VAR=hello zsh -c ...` sets it for that single command.",
-     "line": 1001
-    },
-    {
-     "q": "Which exit status means \"command not found\"?",
-     "options": [],
-     "answers": [
-      "127"
-     ],
-     "why": "The shell uses 127 for a command that does not exist in `PATH` and 126 for a file that is found but not executable. 130 is a command killed with Ctrl-C.",
-     "line": 1007
-    },
-    {
-     "q": "When you type `python3`, in what order does zsh look?",
-     "options": [
-      {
-       "text": "PATH folders first, then aliases",
-       "ok": false
-      },
-      {
-       "text": "Builtins, then PATH, then aliases",
-       "ok": false
-      },
-      {
-       "text": "Aliases, reserved words, functions, builtins, and finally PATH folders from left to right",
-       "ok": true
-      },
-      {
-       "text": "Alphabetically through all folders on the disk",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Aliases and functions take priority over builtins, which take priority over external programs. Among external programs the first match in `PATH` wins, which is why folder order decides which `python3` runs.",
-     "line": 1010
     }
    ],
    "line": 984
@@ -2405,7 +1691,7 @@
   },
   {
    "t": "p",
-   "text": "You now know what is inside a file, a process and a command line. What is still open is how the shell turns the line you type into a running program. Next: [zsh Fundamentals](#zsh-basics) follows one line through that sequence, step by step. Later, [Inside the Machine](#machine) builds a small computer out of switches, and [How Networks Work](#networks) follows your bytes across a wire, from an Ethernet frame to a web page.",
+   "text": "You now know what is inside a file and a process, and what stands between your keyboard and the shell. What is still open is how the shell turns the line you type into a running program. Next: [zsh Fundamentals](#zsh-basics) follows one line through that sequence, step by step. Later, [Inside the Machine](#machine) builds a small computer out of switches, and [How Networks Work](#networks) follows your bytes across a wire, from an Ethernet frame to a web page.",
    "line": 1020
   }
  ],
@@ -2476,6 +1762,11 @@
    "line": 1034
   },
   {
+   "term": "terminal emulator",
+   "def": "The window application (Terminal.app, iTerm2) that displays the shell's text and sends your keystrokes",
+   "line": 1162
+  },
+  {
    "term": "TTY",
    "def": "The kernel's terminal device, a pseudo-terminal such as /dev/ttys000 when you use Terminal",
    "line": 1035
@@ -2484,16 +1775,6 @@
    "term": "shebang",
    "def": "The #! at the start of a script that names the interpreter to run it",
    "line": 1036
-  },
-  {
-   "term": "environment variable",
-   "def": "A NAME=value string inherited by child processes",
-   "line": 1037
-  },
-  {
-   "term": "exit status",
-   "def": "The 0 to 255 number a finished process returns; 0 means success",
-   "line": 1038
   }
  ]
 }

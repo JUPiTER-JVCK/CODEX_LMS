@@ -1,5 +1,5 @@
-/* Ethical Hacking, chapters 11 and 12: the modern attack surface; defence, reporting and a capstone. Seven widgets:
-   hkiam        cloud IAM as the same attack-path graph as chapter 10: roles instead of accounts, wildcards instead of SUID bits
+/* Containers and cloud (hack-priv), OAuth (sec-access), the supply chain (sec-supply); defence and reporting (hack-blue). Seven widgets:
+   hkiam        cloud IAM as the same attack-path graph as hkpath: roles instead of accounts, wildcards instead of SUID bits
    hkcontainer  one container, seven flags, and how far an attacker who owns the app can get
    hkoauth      the redirect URI handoff: a normal login, a prefix check that leaks the code, the exact-match fix, and consent phishing
    hksupply     a build pipeline with five attack shapes and five controls
@@ -15,7 +15,7 @@
 
   /* ================= hkiam ================= */
   var CLOUD = {
-    title: 'Cloud IAM drawn the way chapter 10 drew file permissions', h: 290, goal: 'data', starts: ['ci', 'dev'],
+    title: 'Cloud IAM drawn the way this chapter drew file permissions', h: 290, goal: 'data', starts: ['ci', 'dev'],
     sub: 'The same map, with roles instead of accounts and policies instead of SUID bits. Each finding is a permission that lets one identity act as another. Start as the build pipeline\'s access key or as a developer role, and find the smallest set of policy fixes that closes every route to the customer data.',
     hint: 'A wildcard is the cloud\'s world-writable SUID binary: it is convenient when written, and an invitation the day any credential that holds it leaks.',
     nodes: [{ id: 'ci', label: 'ci-bot', sub: 'CI access key', icon: 'key', x: 100, y: 145 }, { id: 'dev', label: 'dev-role', sub: 'for developers', icon: 'user', x: 330, y: 55 }, { id: 'deploy', label: 'deploy-role', sub: 'for releases', icon: 'gear', x: 330, y: 235 }, { id: 'data', label: 'customer-data', sub: 'a storage bucket', icon: 'db', x: 610, y: 145, w: 150 }],
@@ -74,7 +74,7 @@
         { f: 1, t: 0, label: 'sign in and consent (the real page)', kind: 'data', note: 'You sign in on the real provider\'s real page. Nothing about it is fake.' },
         { f: 1, t: 2, label: 'code, to attacker.example', kind: 'bad', note: 'The provider delivers the authorisation code to the address it was told to, which belongs to the attacker.' },
         { f: 2, t: 2, label: 'redeemed for a token', kind: 'none', note: 'With the code, the attacker obtains a token that acts as you. No password was phished and no look-alike login page was needed: only a validation mistake.' }];
-      V = { cls: 'bad', head: 'token delivered to the wrong place', text: 'A purely administrative way to steal a token, and the lesson is the same as the scope checker in chapter 1.' };
+      V = { cls: 'bad', head: 'token delivered to the wrong place', text: 'A purely administrative way to steal a token. A phishing link is judged by its host. A redirect URI must match as a whole, because a different path on the right host is already wrong.' };
     } else if (k === 'exact') {
       A = [{ label: 'You', sub: 'browser' }, { label: 'Identity provider', sub: 'exact match' }, { label: 'attacker.example', sub: 'a site they control' }];
       S = [{ f: 2, t: 0, label: 'the same link, same redirect_uri', kind: 'warn', note: 'The same crafted link to the real provider.' },
@@ -157,14 +157,14 @@
     { id: 'T1190', n: 'Exploit Public-Facing Application', t: ['Initial Access'], d: 'SQLi-pattern detector; IDOR/BOLA mismatch finder', ch: 'hack-web', src: true, log: 'web access and application logs' },
     { id: 'T1548', n: 'Abuse Elevation Control Mechanism', t: ['Privilege Escalation'], d: 'SUID and SGID baseline diff', ch: 'hack-priv', src: false, log: 'a scheduled inventory of privileged files' },
     { id: 'T1574', n: 'Hijack Execution Flow', t: ['Execution', 'Stealth'], d: 'PATH hijack-point finder', ch: 'hack-priv', src: true, log: 'script and PATH review' },
-    { id: 'T1078.004', n: 'Valid Accounts: Cloud Accounts', t: ['Initial Access', 'Persistence', 'Privilege Escalation', 'Stealth'], d: 'IAM wildcard-grant audit', ch: 'hack-modern', src: true, log: 'IAM policy export and cloud audit log' },
-    { id: 'T1611', n: 'Escape to Host', t: ['Privilege Escalation'], d: 'Container configuration audit', ch: 'hack-modern', src: false, log: 'container and pod specifications' },
-    { id: 'T1528', n: 'Steal Application Access Token', t: ['Credential Access'], d: 'Strict redirect-URI check', ch: 'hack-modern', src: true, log: 'identity provider configuration' }
+    { id: 'T1078.004', n: 'Valid Accounts: Cloud Accounts', t: ['Initial Access', 'Persistence', 'Privilege Escalation', 'Stealth'], d: 'IAM wildcard-grant audit', ch: 'hack-priv/iam', src: true, log: 'IAM policy export and cloud audit log' },
+    { id: 'T1611', n: 'Escape to Host', t: ['Privilege Escalation'], d: 'Container configuration audit', ch: 'hack-priv/containers', src: false, log: 'container and pod specifications' },
+    { id: 'T1528', n: 'Steal Application Access Token', t: ['Credential Access'], d: 'Strict redirect-URI check', ch: 'sec-access/redirect-uri', src: true, log: 'identity provider configuration' }
   ];
   var DET_X = [
-    { id: 'T1595', n: 'Active Scanning', t: ['Reconnaissance'], d: 'The access-log reader that spots a block of 404s from one address (chapter 4)', ch: 'hack-enum', src: true, log: 'web access log', extra: true },
-    { id: 'T1566', n: 'Phishing', t: ['Initial Access'], d: 'The sender-versus-address and link-versus-destination checks (chapter 6)', ch: 'hack-identity', src: true, log: 'mail gateway headers', extra: true },
-    { id: 'T1200', n: 'Hardware Additions', t: ['Initial Access'], d: 'The USB attach-and-vanish rule (chapter 5)', ch: 'hack-physical', src: true, log: 'USB device-control log', extra: true }
+    { id: 'T1595', n: 'Active Scanning', t: ['Reconnaissance'], d: 'The access-log reader that spots a block of 404s from one address', ch: 'hack-enum', src: true, log: 'web access log', extra: true },
+    { id: 'T1566', n: 'Phishing', t: ['Initial Access'], d: 'The sender-versus-address and link-versus-destination checks', ch: 'sec-identity/phishing', src: true, log: 'mail gateway headers', extra: true },
+    { id: 'T1200', n: 'Hardware Additions', t: ['Initial Access'], d: 'The USB attach-and-vanish rule', ch: 'hack-physical', src: true, log: 'USB device-control log', extra: true }
   ];
   W.hkcov = function () {
     var r = HK.wrap('Which tactics could you actually notice?', 'The detections this course built, laid against the 15 enterprise tactics of ATT&CK (version 19). A detection only counts if something in your own environment produces the log it needs: switch a data source off to see a green cell turn amber. IDs are pointers to look up, not fixed facts.');

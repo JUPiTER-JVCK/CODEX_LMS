@@ -1,3 +1,4 @@
+from apex import LAB
 from lib import *
 
 # Security part, section "Network Security", chapter 1 of 3 (then TLS and IPsec). The map of network defences:
@@ -5,7 +6,7 @@ from lib import *
 
 blocks = [
     P('''Cryptography protects data; **network security** decides who may reach it in the first place and what can be seen on the way. This chapter is the map of network security. It starts with the threats a network faces and the idea of **defence in depth**, shows which protection lives at which layer (where TLS, IPsec, Wi-Fi encryption and firewalls each sit), and then
-    covers the controls you will actually configure: **firewalls** (with a lab and a rule evaluator you write), **segmentation** and DMZs, **IDS and IPS**, **wireless** security, and **zero trust**. It ends with a table that maps each attack in the Ethical Hacking course to the control that stops it. Two chapters in Cryptography go deep on the two big protocols, [TLS](#tls) and [IPsec](#ipsec), and two tools from the Networking part show you what these controls look like on the wire: [Wireshark](#wireshark) and [Nmap](#nmap).'''),
+    covers the controls you will actually configure: **firewalls** (with two labs and a rule evaluator you write), **segmentation** and DMZs, **IDS and IPS**, **wireless** security, and **zero trust**. It ends with a table that maps each attack in the Ethical Hacking course to the control that stops it. Two chapters in Cryptography go deep on the two big protocols, [TLS](#tls) and [IPsec](#ipsec), and two tools from the Networking part show you what these controls look like on the wire: [Wireshark](#wireshark) and [Nmap](#nmap).'''),
 
     H2('Threats and the layers that stop them', 'model'),
     P('''Every network attack is an attack on one of the goals from [the foundations chapter](#crypto), carried out at some layer. Name the goal and the layer and the right control is usually obvious:'''),
@@ -35,7 +36,9 @@ blocks = [
         ['**Host firewall**', 'traffic to and from one machine, often per program', 'works wherever the machine goes (macOS Application Firewall, Windows Defender Firewall, `ufw`)', 'only as strong as the machine; malware can disable it'],
     ], 'Kinds of firewall'),
     P('''Three rules govern a good rule set. Rules are evaluated **in order and the first match wins**, so specific rules go before general ones. The last rule is **default deny**: anything not explicitly allowed is dropped. And control **egress** (outbound) as well as ingress: most malware needs to call home, and a server that can reach only what it must is a server that cannot exfiltrate easily. (NAT, by the way, is not a firewall: it rewrites addresses; the stateful behaviour that makes it *look* protective is a side effect.)'''),
-    P('''In the lab, change the rule order, switch the firewall between stateless and stateful, and send packets at it. Pay attention to which rule matched, and to what happens to the *reply* of an allowed connection:'''),
+    P('Whoever puts a general permission above a special prohibition has no prohibition. The first lab uses `iptables`, the older rule language of Linux, and starts with exactly this mistake:'),
+    LAB('firewall', 'The attacker gets in although a rule forbids it. Find out why, and repair it by moving one line. Then let the normal traffic through again.'),
+    P('''In the second lab, change the rule order, switch the firewall between stateless and stateful, and send packets at it. Pay attention to which rule matched, and to what happens to the *reply* of an allowed connection:'''),
     WIDGET('fwlab'),
     P('''Here is the same logic in about thirty lines. The `decide` function is what every packet filter does; the state table is what turns it into a stateful firewall:'''),
     RUN('''
@@ -219,7 +222,7 @@ blocks = [
     alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH brute force: 5 attempts in 60 seconds"; flow:to_server,established; \\
         threshold:type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000001; rev:1;)
     '''),
-    P('''Two honest limitations. First, **encryption blinds a network IDS**: since almost everything is TLS now, the payload is invisible, which is why detection moves towards metadata, endpoints and DNS. Second, **an alert is only useful if someone reads it**: tune out the noise, and send the rest to a place with an owner. The packet cases in [the Wireshark chapter](#wireshark), and [the detection and reporting chapter of the Ethical Hacking course](#hack-blue), show what to look for and how to write it up.'''),
+    P('''Two honest limitations. First, **encryption blinds a network IDS**: since almost everything is TLS now, the payload is invisible, which is why detection moves towards metadata, endpoints and DNS. Second, **an alert is only useful if someone reads it**: tune out the noise, and send the rest to a place with an owner. The packet cases in [the Wireshark chapter](#wireshark) and [Detection: Notice in Time](#sec-detect), later in this part, show what to look for. [The detection and reporting chapter of the Ethical Hacking course](#hack-blue) does the same for the attacks of that course, and shows how to write it up.'''),
 
     H2('Who may join the network: Wi-Fi and 802.1X', 'access'),
     P('''Wireless is the easiest network to attack, because the "cable" is the air. Its security has been rebuilt several times, and the history is a lesson in cipher failure:'''),
@@ -304,7 +307,7 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now map a threat to the layer where it happens and the control that stops it; compare packet filters, stateful firewalls, NGFWs and WAFs and order firewall rules with default deny; design a segmented network with a DMZ; explain what IDS and IPS can and cannot see; and compare Wi-Fi security standards, 802.1X and zero trust."),
-    P("A firewall decides which machine may connect. It does not know which person is sitting there, and zero trust asks exactly that. Next: [Identity: Passkeys, Tickets, Tokens and Permissions](#sec-identity) is about proving who you are, and about what you may do afterwards. [TLS](#tls) is the control an IDS runs into at the edge of what it can see, [IPsec in Depth](#ipsec) does a similar job one layer lower, and [Wireshark](#wireshark) and [Nmap](#nmap), from the Networking part, show what these controls look like on the wire."),
+    P("A firewall decides which machine may connect. It does not know which person is sitting there, and zero trust asks exactly that. Next: [Authentication: Passwords, Passkeys and Tickets](#sec-identity) is about proving who you are, and the chapter after it about what you may do then. [TLS](#tls) is the control an IDS runs into at the edge of what it can see, [IPsec in Depth](#ipsec) does a similar job one layer lower, and [Wireshark](#wireshark) and [Nmap](#nmap), from the Networking part, show what these controls look like on the wire."),
 ]
 
 terms = [
@@ -318,6 +321,8 @@ terms = [
     ('DMZ', 'demilitarized zone or screened subnet: a segment for services reachable from outside, isolated from the inside'),
     ('segmentation', 'splitting a network into zones separated by firewalls so a breach stays contained'),
     ('IDS / IPS', 'intrusion detection system, and an intrusion prevention system that sits in line and can block'),
+    ('signature', 'a rule that matches something already known'),
+    ('anomaly', 'a deviation from what was learned as normal'),
     ('SPAN port', 'a switch port that mirrors other ports\' traffic to a monitoring system'),
     ('802.1X', 'port-based network access control: a device authenticates (via EAP and RADIUS) before it gets network access'),
     ('WPA3', 'the current Wi-Fi security standard, using SAE for password authentication with forward secrecy'),
@@ -327,7 +332,7 @@ terms = [
 
 CHAPTER = chapter('netsec', 'Network Security Fundamentals',
                   'Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes',
-                  'blockchain', 100,
+                  'blockchain', 75,
                   ['Map threats to the layer where they happen and the control that stops them, and explain defence in depth',
                    'Compare packet filters, stateful firewalls, NGFWs and WAFs, and write and order firewall rules with default deny',
                    'Design a segmented network with a DMZ and explain how segmentation limits the blast radius',

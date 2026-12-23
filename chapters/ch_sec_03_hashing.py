@@ -22,9 +22,7 @@ blocks = [
     P('''Hashing is not encryption: there is no key and no way to run it backwards, so you cannot "decrypt" a hash. You can only **guess** inputs and compare. That distinction drives the password half of this chapter: an attacker with a stolen hash is not decrypting anything, only guessing very fast.'''),
 
     H2('Hashes: fingerprints for data', 'hashes'),
-    P('''A cryptographic **hash** turns any input into a fixed-size digest (32 bytes for SHA-256) so that you cannot run it backwards,
-    cannot find two inputs with the same digest, and any change to the input, even one bit, changes about half the output bits. That last
-    property is the **avalanche effect**, and it is what makes a hash a reliable fingerprint:'''),
+    P('''Any change to the input, even a single bit, changes about half of the output bits. This **avalanche effect** is what makes a hash a reliable fingerprint:'''),
     RUN('''
     import hashlib
 
@@ -53,12 +51,6 @@ blocks = [
     a.txt: FAILED
     shasum: WARNING: 1 computed checksum did NOT match
     '''),
-    TABLE(['Algorithm', 'Digest', 'Status', 'Use for'], [
-        ['MD5', '128 bits', 'broken: collisions take seconds', 'nothing security-related; non-adversarial checksums only'],
-        ['SHA-1', '160 bits', 'broken: practical collisions since 2017', 'legacy only (Git is migrating away from it)'],
-        ['SHA-256 / SHA-512 (SHA-2)', '256 / 512 bits', 'secure', 'the default everywhere: TLS, downloads, signatures'],
-        ['SHA-3, BLAKE2, BLAKE3', '256+ bits', 'secure', 'alternatives; BLAKE2 and BLAKE3 are very fast in software'],
-    ], 'Which hash'),
     CALLOUT('gotcha', 'A hash proves integrity, not origin', '''If an attacker can replace the download, they can replace the checksum on the same page too. A hash only helps when you get
     it through a channel you trust more than the file: a signed release, a different site, or a package manager that checks signatures for
     you (Homebrew and pip verify hashes of what they download).'''),
@@ -86,12 +78,12 @@ blocks = [
     P('''Each added 8 bits multiplies the work by 16, not 256, and nothing about the method changes with size: it is the same attack. Real collisions in broken hashes (MD5, SHA-1) exploit *structural* weaknesses to do better than the birthday bound, which is why those two are retired.'''),
     H3('Broken hashes in practice', 'broken'),
     P('''A "broken" hash is one where collisions can be found faster than the birthday bound. That does not mean every use breaks at once, but it does mean an attacker can make two files with the same digest, and that is enough to forge a signature on one of them:'''),
-    TABLE(['Hash', 'What happened', 'Impact'], [
-        ['**MD5** (128-bit)', 'collisions found in 2004 and now take seconds; chosen-prefix collisions since 2007', 'a rogue CA certificate was forged from an MD5-signed one (2008); the Flame malware (2012) forged a Microsoft code-signing certificate this way'],
-        ['**SHA-1** (160-bit)', 'first practical collision, **SHAttered**, 2017 (about 2⁶³ work); chosen-prefix collision in 2020', 'browsers and CAs retired it; Git is moving to SHA-256; do not use it for new signatures'],
-        ['**SHA-256 / SHA-512** (SHA-2)', 'no attack better than brute force on the full function', 'the default today'],
-        ['**SHA-3, BLAKE2, BLAKE3**', 'no known weaknesses; different internal designs from SHA-2', 'good alternatives; BLAKE2 and BLAKE3 are very fast in software'],
-    ], 'Hash history'),
+    TABLE(['Hash', 'Digest', 'Status', 'What happened', 'Use for'], [
+        ['**MD5**', '128 bits', 'broken', 'collisions found in 2004 and now take seconds; chosen-prefix collisions since 2007. A rogue CA certificate was forged from an MD5-signed one (2008), and the Flame malware (2012) forged a Microsoft code-signing certificate this way', 'nothing security-related; non-adversarial checksums only'],
+        ['**SHA-1**', '160 bits', 'broken', 'first practical collision, **SHAttered**, 2017 (about 2⁶³ work); chosen-prefix collision in 2020. Browsers and CAs retired it, and Git is moving to SHA-256', 'legacy only; not for new signatures'],
+        ['**SHA-256 / SHA-512** (SHA-2)', '256 / 512 bits', 'secure', 'no attack better than brute force on the full function', 'the default everywhere today: TLS, downloads, signatures'],
+        ['**SHA-3, BLAKE2, BLAKE3**', '256+ bits', 'secure', 'no known weaknesses; different internal designs from SHA-2', 'good alternatives; BLAKE2 and BLAKE3 are very fast in software'],
+    ], 'Which hash, and what happened to it'),
     CALLOUT('gotcha', 'Do not use MD5 or SHA-1 where an attacker can choose the input', '''Using MD5 to detect accidental corruption is fine. Using it to prove that a *file an attacker may have crafted* is the one you reviewed is not: someone who can choose both documents can arrange a collision. The same warning applies to SHA-1 in new signatures, certificates and Git
     trust decisions.'''),
     CALLOUT('note', 'See a collision byte by byte', '''[Hash Collisions](#crypto-collisions) makes this concrete: you verify Wang's 2004 MD5 collision, watch the internal state of two inputs converge block by block, and switch between two real PNGs (and two PDFs) that show different pictures with the same MD5, built from a single changed length byte.'''),
@@ -134,12 +126,12 @@ blocks = [
     together: a random **salt** per user (so identical passwords give different hashes and precomputed tables are useless) and a
     deliberately **slow, memory-hard** function, so each guess costs real time and memory.'''),
     WIDGET('crackcalc'),
-    TABLE(['Function', 'Tunable cost', 'Recommendation'], [
-        ['Argon2id', 'time, memory, parallelism', 'the first choice for new systems (winner of the Password Hashing Competition, RFC 9106)'],
-        ['scrypt', 'CPU and memory', 'good; built into Python\'s `hashlib` wherever Python was built with OpenSSL'],
-        ['bcrypt', 'cost factor', 'fine and very widely supported; truncates passwords at 72 bytes'],
-        ['PBKDF2-HMAC-SHA256', 'iteration count', 'acceptable when you need FIPS compliance; OWASP suggests 600,000 iterations'],
-    ], 'Password hashing'),
+    TABLE(['Function', 'Cost it imposes', 'OWASP minimum (2025 guidance)', 'Recommendation'], [
+        ['**Argon2id**', 'memory, time and parallelism', '19 MiB memory, 2 iterations, 1 lane (and more if your server can afford it)', 'the first choice for new systems (winner of the Password Hashing Competition, RFC 9106)'],
+        ['**scrypt**', 'CPU and memory', 'N = 2¹⁷, r = 8, p = 1', 'good; built into Python\'s `hashlib` wherever Python was built with OpenSSL'],
+        ['**bcrypt**', 'a tunable work factor', 'cost 10 or more', 'fine and very widely supported; truncates passwords at 72 bytes'],
+        ['**PBKDF2-HMAC-SHA256**', 'iterations only (no memory cost)', '600,000 iterations', 'only where compliance (FIPS) requires it'],
+    ], 'Password hashing functions'),
     P('''The browser has PBKDF2 built in. Run this and change the iteration count: the time grows in proportion, which is the whole
     point. The fixed salt is only so the output is the same every time; real code generates a random one per password and stores it next
     to the hash.'''),
@@ -208,13 +200,7 @@ blocks = [
     '''),
     P('''The salted version still falls to an attacker who guesses passwords one user at a time, which is why the second ingredient is **slowness**. A **pepper** is an extra secret, the same for every user, kept *outside* the database (in application configuration, a secret manager or an HSM) and mixed in with an HMAC, so a stolen database alone is not enough to start guessing. It is a useful
     extra layer, not a replacement for a salt and a slow hash.'''),
-    TABLE(['Function', 'Cost it imposes', 'OWASP minimum (2025 guidance)'], [
-        ['**Argon2id**', 'memory, time and parallelism', '19 MiB memory, 2 iterations, 1 lane (and more if your server can afford it)'],
-        ['**scrypt**', 'CPU and memory', 'N = 2¹⁷, r = 8, p = 1'],
-        ['**bcrypt**', 'a tunable work factor', 'cost 10 or more; passwords longer than 72 bytes are truncated'],
-        ['**PBKDF2-HMAC-SHA256**', 'iterations only (no memory cost)', '600,000 iterations; use it only where compliance requires it'],
-    ], 'Password hashing parameters'),
-    P('''These functions do **key stretching**: they turn a short, guessable password into a hash that costs the attacker real time and (for the memory-hard ones) real memory *per guess*, which wrecks the economics of GPUs and custom chips. Tune the cost so one login takes roughly 100 to 500 ms on your server, and raise it as hardware gets faster.
+    P('''Argon2id, scrypt, bcrypt and PBKDF2 do **key stretching**: they turn a short, guessable password into a hash that costs the attacker real time and (for the memory-hard ones) real memory *per guess*, which wrecks the economics of GPUs and custom chips. Tune the cost so one login takes roughly 100 to 500 ms on your server, and raise it as hardware gets faster.
     Because the parameters are part of the result, store them with it; the standard layout does:'''),
     ANAT('A stored Argon2id password hash, piece by piece', [
         ('$argon2id', 'the algorithm and variant. Argon2**id** mixes the data-dependent and data-independent modes, and is the recommended one'),
@@ -504,7 +490,7 @@ terms = [
 
 CHAPTER = chapter('crypto-hashing', 'Hashing and MACs',
                   'What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder',
-                  'crypto-classical', 100,
+                  'crypto-classical', 120,
                   ['State the three properties of a cryptographic hash, and use the birthday bound to size a digest',
                    'Say why MD5 and SHA-1 are retired, what a length-extension attack is and why HMAC avoids it',
                    'Verify downloads and manifests with SHA-256, and store passwords with a salted, memory-hard hash with sensible parameters',

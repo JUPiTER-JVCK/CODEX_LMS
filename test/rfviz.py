@@ -39,7 +39,7 @@ def parity(page):
     for name, size, total in (('ble', 7, 28), ('zigbee', 0, 54), ('thread', 96, 133), ('zigbee', 79, 133), ('plain', 57, 133)):
         assert call('overhead', name, size)['total'] == total, name       # 133 = 6 bytes of PHY and a full 127-byte frame
     # the reader: navigation, search and the Atlas
-    ids = ['rf-physics', 'rfdev-alfa', 'rfdev-stack', 'rfdev-wifimon', 'sdr-basics', 'sdr-signals', 'sdr-decode', 'rfdev-nrf', 'rfdev-layers', 'rf-capstone']
+    ids = ['rf-physics', 'rfdev-alfa', 'rfdev-stack', 'rfdev-wifimon', 'sdr-basics', 'sdr-signals', 'sdr-decode', 'rfdev-nrf', 'rf-capstone']
     for cid in ids:
         assert page.locator(f'#side a[href="#{cid}"]').count(), cid
     for query, route in (('rtl_433', '#sdr-decode/cmd-rtl-433'), ('nrfutil', '#rfdev-nrf/cmd-'), ('modinfo', '#rfdev-stack/cmd-modinfo'), ('Link Budgets', '#rf-physics'), ('RF Capstone', '#rf-capstone'), ('bias tee', '#sdr-basics')):
@@ -167,7 +167,7 @@ def layers(lab, _):
 
 
 if __name__ == '__main__':
-    run([('rf-physics', 'rflink', budget), ('rfdev-stack', 'rfstack', stack), ('sdr-signals', 'rflinecode', codes), ('rfdev-layers', 'rflayers', layers),
+    run([('rf-physics', 'rflink', budget), ('rfdev-stack', 'rfstack', stack), ('sdr-signals', 'rflinecode', codes), ('lowpower', 'rflayers', layers),
          ('rfdev-alfa', 'rfadapter', adapter), ('sdr-basics', 'rfiq', iq), ('sdr-basics', 'rffold', fold),
          ('sdr-decode', 'rfadsb', adsb), ('sdr-decode', 'rfsweep', sweep), ('rfdev-nrf', 'rfpins', pins),
          ('rfdev-nrf', 'rfchannel', channel), ('rf-capstone', 'rfreport', report)], parity)

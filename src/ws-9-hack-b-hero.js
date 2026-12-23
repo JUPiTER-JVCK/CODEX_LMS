@@ -48,13 +48,6 @@
         HK.node({ x: 480, y: 88, w: 150, h: 56, label: 'Full-disk encryption', icon: 'lock', tone: 'ok' }) +
         HK.link({ x1: 580, y1: 88, x2: 594, y2: 88, tone: 'ok', id: id }) + HK.node({ x: 650, y: 88, w: 90, h: 56, label: 'Data', sub: 'unreadable', icon: 'disk', tone: 'ok' });
     },
-    identity: function (id) {
-      return HK.node({ x: 70, y: 88, w: 100, h: 50, label: 'Account', icon: 'user', tone: 'acc' }) +
-        HK.link({ x1: 122, y1: 78, x2: 280, y2: 46, tone: 'ok', id: id, arrow: true }) + HK.node({ x: 360, y: 44, w: 150, h: 46, label: 'Login', sub: 'password + MFA', icon: 'lock', tone: 'ok' }) +
-        HK.link({ x1: 122, y1: 100, x2: 280, y2: 132, tone: 'bad', id: id, arrow: true, dash: true }) + HK.node({ x: 360, y: 132, w: 150, h: 46, label: 'Recovery', sub: 'the door beside it', icon: 'mail', tone: 'bad' }) +
-        HK.link({ x1: 436, y1: 44, x2: 560, y2: 80, tone: 'ok', id: id, arrow: true }) + HK.link({ x1: 436, y1: 132, x2: 560, y2: 98, tone: 'bad', id: id, arrow: true, dash: true }) +
-        HK.node({ x: 630, y: 88, w: 120, h: 50, label: 'Your data', icon: 'shield', tone: 'warn' }) + HK.text(580, 156, 'only as strong as the weaker door', 'hk-cap');
-    },
     ssh: function (id) {
       return HK.node({ x: 80, y: 78, w: 120, h: 50, label: 'You', sub: ':9000', icon: 'laptop', tone: 'acc' }) +
         HK.link({ x1: 142, y1: 78, x2: 300, y2: 78, tone: 'ok', thick: true, flow: true, id: id }) + HK.text(222, 62, 'ssh tunnel', 'hk-cap') +
@@ -82,13 +75,6 @@
       return HK.link({ x1: 150, y1: 128, x2: 245, y2: 112, tone: 'warn', id: id, arrow: true }) + HK.link({ x1: 340, y1: 86, x2: 435, y2: 70, tone: 'warn', id: id, arrow: true }) + HK.link({ x1: 530, y1: 46, x2: 598, y2: 30, tone: 'warn', id: id, arrow: true }) +
         HK.link({ d: 'M165 130 C 330 150, 560 90, 622 36', tone: 'bad', dash: true, flow: true, arrow: true, id: id }) + HK.text(420, 160, 'one over-wide permission is a shortcut', 'hk-cap') + o;
     },
-    modern: function (id) {
-      return HK.node({ x: 110, y: 40, w: 150, h: 44, label: 'Identity provider', sub: 'one token, many doors', icon: 'key', tone: 'acc' }) + HK.node({ x: 360, y: 40, w: 150, h: 44, label: 'Cloud account', sub: 'roles and policies', icon: 'cloud', tone: 'warn' }) +
-        HK.node({ x: 610, y: 40, w: 150, h: 44, label: 'Containers', sub: 'one flag, the host', icon: 'box', tone: 'warn' }) + HK.node({ x: 235, y: 134, w: 170, h: 44, label: 'Build pipeline', sub: 'secrets + dependencies', icon: 'gear', tone: 'bad' }) +
-        HK.node({ x: 485, y: 134, w: 170, h: 44, label: 'Other people\'s code', sub: 'packages you trust', icon: 'file', tone: 'bad' }) +
-        HK.link({ x1: 186, y1: 40, x2: 284, y2: 40, tone: 'acc', arrow: true, flow: true, id: id }) + HK.link({ x1: 436, y1: 40, x2: 534, y2: 40, tone: 'warn', arrow: true, id: id }) +
-        HK.link({ x1: 268, y1: 112, x2: 330, y2: 64, tone: 'bad', arrow: true, id: id }) + HK.link({ x1: 485, y1: 112, x2: 420, y2: 64, tone: 'bad', arrow: true, id: id }) + HK.link({ x1: 320, y1: 134, x2: 400, y2: 134, tone: 'bad', arrow: true, id: id });
-    },
     blue: function (id) {
       return HK.node({ x: 90, y: 88, w: 120, h: 50, label: 'Logs', sub: 'what happened', icon: 'file', tone: 'acc' }) + HK.link({ x1: 150, y1: 88, x2: 230, y2: 88, tone: 'ok', arrow: true, flow: true, id: id }) +
         HK.node({ x: 300, y: 88, w: 130, h: 50, label: 'Detection', sub: 'ATT&CK mapped', icon: 'search', tone: 'ok' }) + HK.link({ x1: 366, y1: 88, x2: 440, y2: 88, tone: 'ok', arrow: true, flow: true, id: id }) +
@@ -102,12 +88,10 @@
     dns: ['DNS through an attacker\'s eyes', 'A name server answers anyone, so it is at once a map, a tunnel and, when a record outlives its service, a takeover target.'],
     enum: ['Active reconnaissance and enumeration', 'Replace each rumour (an open port) with a fact, one polite question at a time, and keep the answers.'],
     physical: ['Physical and local access', 'The hardware is the trust boundary: once someone controls what boots, only encryption still protects the data.'],
-    identity: ['User and identity security', 'An account has two ways in, the login and the recovery flow beside it. It is only as strong as the weaker one.'],
     ssh: ['SSH: attack, pivot, defend', 'One connection can carry many others. The forwarding flag decides what becomes reachable from where.'],
     spoof: ['Spoofing and man-in-the-middle', 'On a local network the first believable answer wins, so whoever answers first sits in the middle.'],
     web: ['Web and API attacks', 'Every field of a request is written by the client. Nearly every web flaw is the server believing one of them.'],
     priv: ['Privilege escalation', 'Escalation is rarely a break-in. It is a permission granted a little too widely, found by reading what is already readable.'],
-    modern: ['The modern attack surface', 'Delegated trust: one token, one role or one pipeline can open every door it was scoped to.'],
     blue: ['Defence, reporting and a capstone', 'A finding nobody can act on changes nothing. Detect it, rank it honestly, write it so someone can fix it on Monday.']
   };
 
