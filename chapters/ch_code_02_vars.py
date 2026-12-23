@@ -77,7 +77,7 @@ blocks = [
           6: 'Only text is printed here, but all five boxes stay in memory.'}),
     CALLOUT('deep', 'Text that looks like a number', '''`"5"` (with quotation marks) is **text** that happens to be the character 5. `5` is the number. They look alike on the screen and
     behave differently: adding two numbers gives a number, and the two languages disagree about what happens when you mix them. See
-    the "Python refuses; JavaScript guesses" box after the missions.'''),
+    the "Python refuses; JavaScript guesses" box in the next section.'''),
 
     H2('Using the boxes', 'use'),
     P('''Once a value is in a box you use it by writing the name. Anywhere you could write a value you can write a box: the computer
@@ -143,6 +143,25 @@ blocks = [
         console.log(`After one move: ${energy - 1}`);
         '''),
     P('''Inside the braces you can put a whole expression, not just a name, as the second line shows.'''),
+
+    CALLOUT('gotcha', 'Python refuses; JavaScript guesses', '''What should `"5" + 1` do: add, or join? Python says it does not know and stops with a **TypeError**. JavaScript guesses
+    and gives the text `"51"`. Neither is wrong, but the difference catches people who learn one language and move to the other. The safe habit in both is to **convert on purpose**
+    (`int("5")` in Python, `Number("5")` in JavaScript) and to keep numbers and text apart.'''),
+    TRY('Convert on purpose',
+        '''
+        text = "5"
+        number = int(text) + 1
+        print(number)
+        print(text + "1")
+        ''',
+        '''
+        const text = "5";
+        const number = Number(text) + 1;
+        console.log(number);
+        console.log(text + "1");
+        '''),
+    P('''The first `print` adds, because the text was turned into a number first. The second joins, because both are text. In both
+    languages, `+` on two pieces of text means "stick them together".'''),
 
     H2('Changing a box', 'change'),
     P('''The word *variable* means that the contents can **vary**. Put a new value in a box and the old one is gone. The common pattern
@@ -225,24 +244,9 @@ blocks = [
             hint='Ask for the battery level *before* the first move and keep it in `start`. After the last move, subtract the new level from `start`.',
             tools=['move', 'say', 'battery']),
 
-    CALLOUT('gotcha', 'Python refuses; JavaScript guesses', '''What should `"5" + 1` do: add, or join? Python says it does not know and stops with a **TypeError**. JavaScript guesses
-    and gives the text `"51"`. Neither is wrong, but the difference catches people who learn one language and move to the other. The safe habit in both is to **convert on purpose**
-    (`int("5")` in Python, `Number("5")` in JavaScript) and to keep numbers and text apart.'''),
-    TRY('Convert on purpose',
-        '''
-        text = "5"
-        number = int(text) + 1
-        print(number)
-        print(text + "1")
-        ''',
-        '''
-        const text = "5";
-        const number = Number(text) + 1;
-        console.log(number);
-        console.log(text + "1");
-        '''),
-    P('''The first `print` adds, because the text was turned into a number first. The second joins, because both are text. In both
-    languages, `+` on two pieces of text means "stick them together".'''),
+    H2('Common mistakes', 'mistakes'),
+    P('''If Bit reports no energy used, check when you took the first reading. You need the value from before the first move.
+    Keep it in a separate box so that you can compare it with the reading after the last move.'''),
 
     H2('Practice', 'practice'),
     EX('code-2-ex-swap', 'Swap two boxes', 'py',

@@ -185,10 +185,6 @@ blocks = [
             'move()\nmove()\nmove()\nturn_right()\nmove()\nmove()\n', 'move();\nmove();\nmove();\nturnRight();\nmove();\nmove();\n',
             'move()\nmove()\nturn_right()\nmove()\nmove()', 'move();\nmove();\nturnRight();\nmove();\nmove();',
             hint='Follow Bit square by square with your finger. After the third `move()` where is Bit, and what is in front of it?', tools=['move', 'turn']),
-    CALLOUT('gotcha', 'Common first mistakes', '''Leaving off the brackets (`move` instead of `move()`). Mixing up left and right: Bit turns from *its own* point of view, not yours.
-    Counting squares from the wrong place: count the squares Bit will *move into*, not the one it is standing on.
-    In JavaScript, a missing semicolon usually works but a missing bracket or quote does not. Python is strict about
-    **indentation**: every line of a simple program starts in the first column, and an accidental space at the start is an error.'''),
 
     H2('Two languages, one idea', 'two'),
     P('''You have now written the same ideas twice: a list of instructions, run top to bottom, one thing at a time. The two languages
@@ -203,6 +199,13 @@ blocks = [
     ], 'Which one first?'),
     P('''If you are unsure, start with Python: it has less punctuation to trip over. If your goal is web pages, start with JavaScript.
     Either way you can switch any time at the top of an example, and you will lose nothing.'''),
+
+
+    H2('Common mistakes', 'mistakes'),
+    CALLOUT('gotcha', 'Common first mistakes', '''Leaving off the brackets (`move` instead of `move()`). Mixing up left and right: Bit turns from *its own* point of view, not yours.
+    Counting squares from the wrong place: count the squares Bit will *move into*, not the one it is standing on.
+    In JavaScript, a missing semicolon usually works but a missing bracket or quote does not. Python is strict about
+    **indentation**: every line of a simple program starts in the first column, and an accidental space at the start is an error.'''),
 
     H2('Practice', 'practice'),
     EX('code-1-ex-three-lines', 'Print three lines', 'py',
