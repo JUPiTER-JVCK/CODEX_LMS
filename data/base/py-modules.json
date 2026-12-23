@@ -4,12 +4,12 @@
  "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
  "part": "code",
  "num": "",
- "time": 65,
+ "time": 140,
  "level": "core",
  "goals": [
   "Explain what import does, where Python looks for modules, and fix ModuleNotFoundError and shadowing",
   "Build a package with __init__.py, relative imports and a __main__.py",
-  "Create a virtual environment, install packages on macOS under PEP 668, and pin them in requirements.txt or pyproject.toml",
+  "Explain what a virtual environment contains, install packages on macOS under PEP 668, and pin them in requirements.txt or pyproject.toml",
   "Use the standard library confidently by knowing which module solves which problem",
   "Write command-line tools with argparse: arguments, types, choices, flags, subcommands, exit codes",
   "Turn a subnet calculator into an installable package with its own command and tests"
@@ -435,13 +435,8 @@
   },
   {
    "t": "p",
-   "text": "[Python: getting started](#py-start) introduced `python3 -m venv .venv`. The reasons are worth repeating once, now that you install real packages: every project gets its own `site-packages`, so one project's `requests 2.31` cannot break another that needs `2.32`, and your system Python stays clean.",
+   "text": "[Python: getting started](#py-start/venv) shows why each project gets its own environment, what activation does and how to rebuild one from `requirements.txt`. This is what the command creates:",
    "line": 244
-  },
-  {
-   "t": "p",
-   "text": "What the command creates:",
-   "line": 246
   },
   {
    "t": "code",
@@ -459,8 +454,8 @@
   },
   {
    "t": "p",
-   "text": "**Activation** is a convenience script, not magic: `source .venv/bin/activate` prepends `.venv/bin` to `PATH` (so `python3` and `pip` resolve there), sets `VIRTUAL_ENV`, and changes the prompt to `(.venv)`. `deactivate` undoes it. You never have to activate: running `.venv/bin/python3 script.py` uses the environment directly, which is what scheduled jobs and PyCharm do.",
-   "line": 264
+   "text": "`sys.prefix != sys.base_prefix` is the programmatic test for \"am I in a virtual environment?\":",
+   "line": 277
   },
   {
    "t": "code",
@@ -468,13 +463,8 @@
    "attrs": {
     "sample": true
    },
-   "code": "$ source .venv/bin/activate\n(.venv) $ which python3\n/Users/you/lab/modules/.venv/bin/python3\n(.venv) $ python3 -c 'import sys; print(sys.prefix != sys.base_prefix)'\nTrue\n(.venv) $ deactivate\n$ which python3\n/opt/homebrew/bin/python3",
+   "code": "$ .venv/bin/python3 -c 'import sys; print(sys.prefix != sys.base_prefix)'\nTrue",
    "line": 266
-  },
-  {
-   "t": "p",
-   "text": "`sys.prefix != sys.base_prefix` is the programmatic test for \"am I in a virtual environment?\".",
-   "line": 277
   },
   {
    "t": "callout",
@@ -513,18 +503,14 @@
   },
   {
    "t": "p",
-   "text": "Three habits keep environments painless:",
+   "text": "Two habits keep environments painless:",
    "line": 287
   },
   {
    "t": "ul",
    "items": [
     {
-     "text": "**Recreate, do not repair.** A venv is disposable: `rm -rf .venv && python3 -m venv .venv && python3 -m pip install -r requirements.txt` takes seconds.",
-     "children": []
-    },
-    {
-     "text": "**After `brew upgrade` moves Python to a new minor version** (for example 3.14 to 3.15), the symlinks in old environments point at a Cellar folder that Homebrew removed. Recreate them.",
+     "text": "**After `brew upgrade` moves Python to a new minor version** (for example 3.14 to 3.15), the symlinks in old environments point at a Cellar folder that Homebrew removed. [Recreate them](#py-start/recording-what-a-project-needs).",
      "children": []
     },
     {
@@ -1800,30 +1786,18 @@
   },
   {
    "t": "p",
-   "text": "PyCharm automates the pieces above, and it is useful to know what it does behind the buttons.",
+   "text": "[Python: getting started](#py-start/pycharm) covers interpreters, tool windows and run configurations. With a package like the one in this chapter, three more things matter:",
    "line": 1027
   },
   {
    "t": "ul",
    "items": [
     {
-     "text": "**Interpreter per project.** When you create a project, the dialog offers a new virtual environment (a `.venv` in the project) or an existing interpreter. The choice lives in Settings (`⌘,`), Project, Python Interpreter. If imports show red or `ModuleNotFoundError` appears only in PyCharm, this setting points at the wrong environment.",
-     "children": []
-    },
-    {
-     "text": "**Python Packages** tool window (View, Tool Windows) lists installed packages, searches PyPI and installs into the project's interpreter. It runs `pip` for you; the terminal commands in this chapter produce the same result.",
-     "children": []
-    },
-    {
-     "text": "**Terminal tool window.** New tabs activate the project's venv automatically (Settings, Tools, Terminal), so `python3` and `pip` there are the project's. Check with `which python3`.",
-     "children": []
-    },
-    {
      "text": "**Mark directories.** Right-click a folder, Mark Directory as: **Sources Root** (blue) tells PyCharm that imports start inside it. Mark `src/` as Sources Root in the src layout so the editor resolves `import ipcalc`. **Test Sources Root** (green) is for `tests/`, **Excluded** (orange or red) hides `.venv`, build output and caches from indexing and search.",
      "children": []
     },
     {
-     "text": "**Run configurations.** Run, Edit Configurations holds the script path (or a **Module name** field, which runs `python3 -m package.module`), **Parameters** (the command-line arguments, for example `info 192.168.1.23/26`), **Working directory** and **Environment variables**. Set Parameters when you debug an `argparse` tool; the debugger then starts with that argv.",
+     "text": "**Run configurations.** In Run, Edit Configurations, the **Module name** field runs `python3 -m package.module` instead of a script path. For an `argparse` tool, **Parameters** holds the arguments, for example `info 192.168.1.23/26`.",
      "children": []
     },
     {

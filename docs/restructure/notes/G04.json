@@ -1,0 +1,83 @@
+{
+ "unit": "G04",
+ "task": "3.3: C3, C46 (setup, code-vars), journal tip, My Values lab",
+ "ledger": "docs/restructure/notes/G04.csv (append the rows to ledger.csv). The last two rows (py-errors/testing and cheats/pip) belong to 'follow': check --phase 3 accepts them only after the follow edits are applied.",
+ "follow": [
+  {
+   "file": "data/base/py-errors.json",
+   "old": "(the next chapter explains why)",
+   "new": "([why](#py-start/venv))",
+   "why": "C3: py-modules, the next chapter, no longer explains why there is an environment; py-start/venv does."
+  },
+  {
+   "file": "data/base/py-errors.json",
+   "old": "(the next chapter explains it; for now",
+   "new": "(see [Packages and virtual environments](#py-start/venv); for now",
+   "why": "C3: the same."
+  },
+  {
+   "file": "data/base/cheats.json",
+   "old": "Taught in [Python: modules and packages](#py-modules). Homebrew",
+   "new": "Taught in [Python: getting started](#py-start/venv) and [Python: modules and packages](#py-modules/pip). Homebrew",
+   "why": "C3: creating and activating an environment, the first rows of this table, is taught in py-start only now."
+  },
+  {
+   "file": "src/ws-9-art-e.js",
+   "old": "'in this order, in about 40 minutes'",
+   "new": "'in this order, in about 75 minutes'",
+   "why": "The opening picture of setup names the study time."
+  }
+ ],
+ "placements": "Nothing to change. No lab hung on a heading that has gone, and the captions of welcome, setup, py-start, py-modules and code-vars still fit.",
+ "redirects": {
+  "setup/your-first-project": "py-start/create-a-project",
+  "setup/why-pip-install-fails-globally": "py-start/venv",
+  "setup/setup-ex-one-python-file-two-ways": "py-start/setup-ex-one-python-file-two-ways"
+ },
+ "locked": [],
+ "locked_note": "No box has changed. 'Do not create ~/lab yourself' stands where it stood. 'Python refuses; JavaScript guesses' has moved from code-vars/bit to code-vars/use, word for word. Both PEP 668 boxes stay.",
+ "errata": [
+  {
+   "chapter": "py-start",
+   "place": "practice, setup-ex-one-python-file-two-ways",
+   "text": "E038 (title says two ways, task says three) has moved here with the exercise. The goal of setup that also said two ways is gone."
+  }
+ ],
+ "questions": [
+  "welcome: the formula gives 75 minutes, stated was 10. I wrote 75 and took the number out of 'This chapter is ten minutes that save hours later'. Orientation chapters are exempt from rule 6, so 10 could also stay, with the old sentence.",
+  "The locked PEP 668 box of py-modules/venv says 'A virtual environment per project (this chapter)'. The chapter still has the section, but py-start teaches it first now. Left as it is.",
+  "setup keeps the glossary terms 'virtual environment' and 'PEP 668', although U01 says they leave: by the sceptic (A1) setup keeps the sentence on PEP 668 and the checkpoint question on pip install. For Task 3.5.",
+  "setup/pycharm: sceptic A1 asks for two sentences on the first project; I needed two for the steps and one for the link."
+ ],
+ "phase4": [
+  "welcome/copy-buttons: the transcript with 'cd ~/lab' comes before the folder exists (U01: 'after setup, or in a practice terminal').",
+  "setup/brew: PATH is used before a sentence says what it is (U01).",
+  "py-start/run-and-debug: the lead-in and the first row of the shortcut table both name the green triangle."
+ ],
+ "times": {
+  "welcome": [
+   10,
+   75
+  ],
+  "setup": [
+   40,
+   75
+  ],
+  "py-start": [
+   50,
+   100
+  ],
+  "py-modules": [
+   65,
+   140
+  ],
+  "code-vars": [
+   45,
+   90
+  ]
+ },
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (hours in welcome: about 240 becomes 245 on this branch)",
+  "python3.12 tools/sync_docs.py (docs/wiki/Learn-to-Code-and-Interactive-Labs.md: myvalues no longer under #welcome); tools/audit_phase9.py passes again after it"
+ ]
+}

@@ -4,7 +4,7 @@
  "sub": "Install, run, isolate and debug your first Python programs in Terminal and PyCharm",
  "part": "code",
  "num": "",
- "time": 50,
+ "time": 100,
  "level": "basics",
  "goals": [
   "Identify which Python your Mac runs and why, and avoid touching Apple's copy",
@@ -99,7 +99,7 @@
     [
      "python.org installer",
      "`/Library/Frameworks/Python.framework/Versions/3.x/bin/python3`",
-     "Official builds, bundled Tcl/Tk for `tkinter`, includes `Install Certificates.command`"
+     "Official builds, bundled Tcl/Tk for `tkinter`. Run its `Install Certificates.command` once so HTTPS works"
     ],
     [
      "Homebrew (`brew install python`)",
@@ -398,7 +398,7 @@
   },
   {
    "t": "p",
-   "text": "Python ships with a large standard library (`json`, `socket`, `re`, `ipaddress` and more), and the rest of the world lives on **PyPI**, the Python Package Index. `pip` downloads packages from PyPI. The problem: if every project installs into one shared place, `project A` wants `requests 2.28`, `project B` wants `2.32`, and one of them breaks. A **virtual environment** (venv) fixes that by giving each project its own private `site-packages` folder and its own copy of the interpreter link.",
+   "text": "Python ships with a large standard library (`json`, `socket`, `re`, `ipaddress` and more), and the rest of the world lives on **PyPI**, the Python Package Index. `pip` downloads packages from PyPI. The problem: if every project installs into one shared place, `project A` wants `requests 2.28`, `project B` wants `2.32`, and one of them breaks. A **virtual environment** (venv) fixes that by giving each project its own private `site-packages` folder and its own copy of the interpreter link, and your system Python stays clean.",
    "line": 165
   },
   {
@@ -805,7 +805,7 @@
   },
   {
    "t": "p",
-   "text": "PyCharm is an IDE (integrated development environment): an editor that understands Python, plus a runner, debugger, terminal, package manager and version control in one window. Install it as described in [Setup](#setup). The free tier is enough for everything in this book. Menu names change slightly between releases, but the ideas below do not.",
+   "text": "PyCharm is an IDE (integrated development environment): an editor that understands Python, plus a runner, debugger, terminal, package manager and version control in one window. Install it as described in [Setup](#setup/pycharm). The free tier is enough for everything in this book. Menu names change slightly between releases, but the ideas below do not.",
    "line": 331
   },
   {
@@ -823,11 +823,11 @@
      "children": []
     },
     {
-     "text": "Set **Location** to a folder, for example `~/lab/hello-py`. The project is named after the folder.",
+     "text": "Set **Location** to a folder, for example `~/projects/hello-py`. The project is named after the folder. If you made that one in [Setup](#setup/pycharm), open it with **File | Open** instead.",
      "children": []
     },
     {
-     "text": "Under the interpreter options choose **Project venv**. PyCharm runs `python -m venv .venv` inside the project for you and selects it. (Other options are **uv**, **Conda** and **Custom environment** for an interpreter you already have.) On macOS the dialog can also download a Python build for you.",
+     "text": "Under the interpreter options choose **Project venv**. PyCharm runs `python -m venv .venv` inside the project for you, with a Python it finds, preferably the Homebrew one, and selects it. (Other options are **uv**, **Conda** and **Custom environment** for an interpreter you already have.) On macOS the dialog can also download a Python build for you.",
      "children": []
     },
     {
@@ -839,7 +839,7 @@
   },
   {
    "t": "p",
-   "text": "Look at the bottom-right corner of the window: it shows the active interpreter (for example `Python 3.13 (hello-py)`). Click it to switch interpreters or **Add New Interpreter**. The same settings live in **Settings | Project | Python Interpreter** (`⌘,`), where the list of installed packages is also shown and edited.",
+   "text": "Look at the bottom-right corner of the window: it shows the active interpreter (for example `Python 3.13 (hello-py)`). Click it to switch interpreters or **Add New Interpreter**. The same settings live in **Settings | Project | Python Interpreter** (`⌘,`), where the list of installed packages is also shown and edited. If imports show red, or `ModuleNotFoundError` appears only in PyCharm, this setting points at the wrong environment.",
    "line": 340
   },
   {
@@ -895,6 +895,11 @@
      "Type what you want to do (\"reformat\", \"interpreter\")"
     ],
     [
+     "Settings",
+     "`⌘,`",
+     ""
+    ],
+    [
      "Reformat code",
      "`⌥⌘L`",
      "Applies PEP 8 layout"
@@ -920,7 +925,7 @@
   },
   {
    "t": "p",
-   "text": "The first run creates a **run configuration** (the drop-down at the top right). Open **Edit Configurations** to see what it stores: the script path, **Parameters** (the words that become `sys.argv`), **Working directory**, **Environment variables** and which interpreter to use. When a program behaves differently in PyCharm and in Terminal, the cause is almost always a different interpreter or working directory in this dialog.",
+   "text": "The first run creates a **run configuration** (the drop-down at the top right). Open **Edit Configurations** to see what it stores: the script path, **Parameters** (the words that become `sys.argv`), **Working directory**, **Environment variables** and which interpreter to use. When a program behaves differently in PyCharm and in Terminal, the cause is almost always a different interpreter or working directory in this dialog. To debug a program that takes arguments, type them into **Parameters** first (`one two three` for the `hello.py` above); the debugger then starts with that `sys.argv`.",
    "line": 357
   },
   {
@@ -934,15 +939,15 @@
    "t": "ul",
    "items": [
     {
-     "text": "**Terminal**: a real zsh session opened in the project folder. When the project has a venv, PyCharm activates it for you, so `python3 -m pip install` and `python3 file.py` use the project's environment. Use this for everything shell-shaped in this book.",
+     "text": "**Terminal**: a real zsh session opened in the project folder. When the project has a venv, PyCharm activates it in new tabs (Settings, Tools, Terminal), so the prompt starts with `(.venv)` and `python3 -m pip install` and `python3 file.py` use the project's environment; `which python3` confirms it. Use this for everything shell-shaped in this book.",
      "children": []
     },
     {
-     "text": "**Python Console**: a REPL attached to the project interpreter. Select code in the editor, right-click, **Execute Selection in Python Console**, then keep exploring the variables in the console and the variable viewer next to it. If you cannot see it, use **View | Tool Windows | Python Console**.",
+     "text": "**Python Console**: a REPL attached to the project interpreter, useful for trying a line before writing it into a file. Select code in the editor, right-click, **Execute Selection in Python Console**, then keep exploring the variables in the console and the variable viewer next to it. If you cannot see it, use **View | Tool Windows | Python Console**.",
      "children": []
     },
     {
-     "text": "**Python Packages**: search PyPI, install and uninstall into the active interpreter without typing `pip`. It does the same thing as the Terminal commands; knowing both helps when one fails.",
+     "text": "**Python Packages** (**View | Tool Windows**): list what is installed, search PyPI, and install and uninstall into the active interpreter without typing `pip`. It does the same thing as the Terminal commands; knowing both helps when one fails.",
      "children": []
     },
     {

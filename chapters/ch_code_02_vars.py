@@ -77,7 +77,7 @@ blocks = [
           6: 'Only text is printed here, but all five boxes stay in memory.'}),
     CALLOUT('deep', 'Text that looks like a number', '''`"5"` (with quotation marks) is **text** that happens to be the character 5. `5` is the number. They look alike on the screen and
     behave differently: adding two numbers gives a number, and the two languages disagree about what happens when you mix them. See
-    the "Python refuses; JavaScript guesses" box after the missions.'''),
+    the "Python refuses; JavaScript guesses" box at the end of the next section.'''),
 
     H2('Using the boxes', 'use'),
     P('''Once a value is in a box you use it by writing the name. Anywhere you could write a value you can write a box: the computer
@@ -305,7 +305,7 @@ terms = [
 
 CHAPTER = chapter('code-vars', 'Variables and Values',
                   'Giving a program a memory: variables, the kinds of value, arithmetic, joining text and choosing good names',
-                  'code-hello', 45,
+                  'code-hello', 90,
                   ['Store a value in a named box and change it later',
                    'Tell numbers, text and true/false apart, and say why the kind matters',
                    'Do arithmetic and build sentences from the values in boxes',
