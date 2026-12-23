@@ -28,7 +28,7 @@ type Overlay =
   | { kind: "help"; top: number }
   | { kind: "prompt"; f: TextField; label: string; desc: string; hint: string; submit: (text: string) => void };
 
-interface SbRow { kind: "head" | "part" | "group" | "chapter" | "section" | "special"; id: string; anchor?: string; text: string; num?: number }
+interface SbRow { kind: "head" | "part" | "group" | "chapter" | "section" | "special"; id: string; anchor?: string; text: string; num?: number; also?: boolean }
 
 const KIND_BADGE: Record<Entry["kind"], [string, string]> = {
   chapter: ["CH", "accent"], section: [" §", "mute"], cmd: [" $", "shCmd"], term: ["Aa", "an5"],
@@ -166,6 +166,7 @@ export class App {
       labRows: (key, name, args, w) => { const lab = LABS[name]; return lab ? lab.rows(w, this.labState(key, name, args)) : undefined; },
       prev: i > 0 ? nav(this.book.chapters[i - 1]) : undefined, next: i >= 0 ? nav(this.book.chapters[i + 1]) : undefined,
       partTitle: this.book.parts.find((p) => p.id === c.part)?.title,
+      alsoTitle: this.book.parts.find((p) => p.id === c.also?.part)?.title,
     });
     this.layoutW = this.contentW();
     this.widgets = [];
@@ -226,6 +227,8 @@ export class App {
     for (const part of this.book.parts) {
       const chs = this.book.chapters.filter((c) => c.part === part.id);
       if (!chs.length) continue;
+      // Chapters that live elsewhere and are listed here too, kept together under their headings.
+      const also = this.book.chapters.filter((c) => c.also?.part === part.id);
       rows.push({ kind: "part", id: part.id, text: part.title });
       if (this.collapsed.has(part.id)) continue;
       let group: string | undefined;
@@ -235,6 +238,10 @@ export class App {
         rows.push({ kind: "chapter", id: c.id, text: c.title, num: c.num });
         if (c.id === this.chapterId) for (const s of this.chapter.blocks) if (s.t === "h" && s.level === 2) rows.push({ kind: "section", id: c.id, anchor: s.id, text: s.text });
       }
+      for (const heading of new Set(also.map((c) => c.also!.group))) {
+        rows.push({ kind: "group", id: part.id, text: heading });
+        for (const c of also) if (c.also!.group === heading) rows.push({ kind: "chapter", id: c.id, text: c.title, num: c.num, also: true });
+      }
     }
     rows.push({ kind: "head", id: "tools", text: "Tools" });
     for (const id of SPECIAL_IDS) rows.push({ kind: "special", id, text: SPECIAL_TITLES[id].title });
@@ -242,13 +249,22 @@ export class App {
   }
   private syncSidebar() {
     const rows = this.sbRows();
-    const i = rows.findIndex((r) => (r.kind === "chapter" || r.kind === "special") && r.id === this.chapterId);
+    const i = rows.findIndex((r) => (r.kind === "chapter" || r.kind === "special") && !r.also && r.id === this.chapterId); // the home row, never a second listing
     if (i >= 0) { this.sbCur = i; const h = Math.max(1, this.rows - 4); if (i < this.sbTop || i >= this.sbTop + h) this.sbTop = Math.max(0, i - 3); }
   }
   private openRow(r: SbRow) {
     if (r.kind === "part") { if (this.collapsed.has(r.id)) this.collapsed.delete(r.id); else this.collapsed.add(r.id); }
-    else if (r.kind === "chapter" || r.kind === "special") { this.go(r.id); this.closeDrawer(); }
+    else if (r.kind === "chapter" || r.kind === "special") { if (r.also) this.openListing(r.id); else this.go(r.id); this.closeDrawer(); }
     else if (r.kind === "section") { this.go(r.id, r.anchor); this.closeDrawer(); }
+  }
+
+  /** Open a chapter from its second listing: the list stays with that row, on the same screen line, instead of going to the home row. */
+  private openListing(id: string) {
+    const find = () => this.sbRows().findIndex((r) => r.also && r.id === id);
+    const line = find() - this.sbTop;
+    this.go(id);
+    this.sbCur = find();
+    this.sbTop = Math.max(0, this.sbCur - line);
   }
 
   private closeDrawer() { if (this.drawer) { this.sbOpen = false; this.sbFocus = false; this.relayout(); } }
