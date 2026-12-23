@@ -24,7 +24,7 @@
  "questions": [
   "Nothing before containers says how to install Docker on a Mac (colima is installed in hack-rules, much later). cloud/containers did not say it either.",
   "No step of containers builds the image hello:1 or starts a container called hello, yet images (docker save), rollout (docker stop hello), real (docker history hello:1) and the project use them. The files are in labs/containers/hello. It was so before.",
-  "Two section titles follow the moved content: containers/real is now 'See it for real: a container and its image', cloud/real 'See it for real: the cloud from your terminal'. The new section is 'Docker: your first container'.",
+  "Two section titles follow the moved content: containers/real is now 'See it for real: look into a container and an image', cloud/real 'See it for real: the cloud from your terminal'. The new section is 'Docker: your first container'.",
   "Study times are the formula of Task 1.4: cloud 130 to 65, containers 120 to 100, servers 110 to 100, terraform 110 to 90. Terraform only got an opening sentence and a corrected link, so the lead may prefer to leave its 110."
  ],
  "for_other_groups": [

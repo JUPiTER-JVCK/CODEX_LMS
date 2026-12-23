@@ -261,8 +261,9 @@ blocks = [
     when they fail, collects their output into a log, and runs them as a dedicated user with only the permissions they need. macOS uses
     **launchd**. Almost every Linux server uses **systemd**. They solve the same problem with different files.'''),
     H3('On your Mac: a LaunchAgent', 'launchd'),
-    P('''For a lab server a **LaunchAgent** is right: a job that runs as you, while you are logged in. You met the job file in
-    [Running scripts on a schedule](#scripting/schedule), and [Services](#system/services) lists the folders it can live in.
+    P('''A **LaunchAgent** runs as you, while you are logged in. A **LaunchDaemon** runs as root at boot, for every user. For a lab
+    server an agent is right. Its job file is a property list in `~/Library/LaunchAgents/`. You met this kind of file in
+    [Running scripts on a schedule](#scripting/schedule), and [Services](#system/services) lists the other folders.
     Replace `learner` with your account name (`whoami` prints it) and check the Python path with `which python3`:'''),
     FILE('lab.api.plist', '''
     <?xml version="1.0" encoding="UTF-8"?>
@@ -296,7 +297,7 @@ blocks = [
     launchctl print gui/$(id -u)/lab.api | grep -E 'state|pid|last exit'
     curl -s http://127.0.0.1:8080/health
     '''),
-    P('''`launchd` also reads a **binary** property list, which starts with `bplist00`. [System, Processes & macOS Tools](#system/mac-formats) takes one apart byte by byte.'''),
+    P('''`launchd` also reads a **binary** property list, which starts with `bplist00`; macOS writes most of its own that way. [System, Processes & macOS Tools](#system/mac-formats) takes one apart byte by byte.'''),
     P('''`KeepAlive` means launchd restarts the process whenever it exits, so `kill` it and watch a new PID appear in `launchctl print`.
     To stop it for good, unload it with `launchctl bootout gui/$(id -u)/lab.api` and delete the plist. `launchd` paths must be absolute:
     there is no `~` expansion and no shell `PATH`, which is the cause of most "it works in Terminal but not as a service" problems.'''),
