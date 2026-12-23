@@ -1,13 +1,13 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 4 of 10. Capture: labs/wireless/wifi-beacons.pcap (tools/wireless_caps.py).
+# Capture: labs/wireless/wifi-beacons.pcap (tools/wireless_caps.py).
 # test/wireless.py runs every `$ command` transcript in this file with a real tshark.
 C = 'wifi-beacons'
 CAP24 = pcap_bytes(C)[:24].hex()
 
 blocks = [
     P('''“Supports monitor mode and injection” is printed on many adapter boxes. It sounds like a property of the hardware. For the adapter that you [took apart](#rfdev-alfa) the answer has changed from one Linux release to another while the hardware stayed the same.
-    In this chapter you read a small capture as an instrument reading, first with tools and then byte by byte. You take apart the Radiotap header, the 802.11 header and the tags of a beacon, work out how much a hopping receiver must miss, and learn how to test a capability without claiming more than you saw. The frames themselves were introduced in [Wi-Fi: 802.11 and Its Security](#wifi).'''),
+    In this chapter you read a small capture as an instrument reading, first with tools and then byte by byte. You take apart the Radiotap header and the tags of a beacon, work out how much a hopping receiver must miss, and learn how to test a capability without claiming more than you saw. The frames themselves were introduced in [Wi-Fi: 802.11 and Its Security](#wifi).'''),
     permission('**Injection transmits.** Deauthentication, jamming and injection against networks you do not own can break interception, computer-misuse and interference laws. This course gives no injection steps. Test injection only on your own equipment, in a shielded or isolated room, within your country’s radio rules.'),
     no_hardware('The capture has six beacons and is small enough to read completely.'),
 
@@ -117,27 +117,8 @@ blocks = [
     P('''Look at the `break`. If the parser meets a bit whose size it does not know, it cannot find any later field, because everything after it would shift. A careful parser stops and says so. A careless one goes on and prints confident nonsense.'''),
     CALLOUT('why', 'What a dBm reading is worth', 'The number comes from the chip’s own estimate, made during the first microseconds of the frame, and passed through [firmware and driver](#rfdev-stack/traffic). Two adapters side by side can differ by 5 dB or more. Differences between readings of *one* adapter are useful. Absolute comparisons between adapters are not, unless you calibrated them against each other.'),
 
-    H2('The 802.11 header, byte by byte', 'machdr'),
-    P('''After the 15 bytes of Radiotap, the real frame begins. This is the header of the same beacon, 24 bytes:'''),
-    ANAT('The 802.11 header of packet 1', [('80 00', 'frame control: type 0 (management), subtype 8 (beacon), no flags'), ('00 00', 'duration: 0 µs, nothing is reserved'), ('ff ff ff ff ff ff', 'address 1, the receiver: everybody'), ('02 1a 11 00 00 01', 'address 2, the transmitter'), ('02 1a 11 00 00 01', 'address 3: the BSSID'), ('a0 00', 'sequence control: number 10, fragment 0')]),
-    P('''**Sequence control** packs two numbers into 16 bits. The low four bits are the fragment number and the high twelve are the **sequence number**, which the transmitter increases by one for each frame. That small counter is a free diagnostic tool. If you see 10, 11, 12, 15 from one station, you missed two frames. If two sources with the same address use two unrelated counters, there are probably two transmitters, which is how you found the forged frame in [Wi-Fi: 802.11 and Its Security](#wifi/capture).'''),
-    P('''**Duration** is a reservation. It tells everybody how many microseconds the exchange will still take, acknowledgement included, and stations that hear it stay silent for that time. A sniffer sees the reservation even when it cannot decode the fast frame that follows.'''),
-    TABLE(['Type', 'Subtype', 'First byte', 'Name', 'Usually encrypted?'], [
-        ['0 management', '0 / 1', '`00` / `10`', 'association request / response', 'no'],
-        ['0', '4 / 5', '`40` / `50`', 'probe request / response', 'no'],
-        ['0', '8', '`80`', 'beacon', 'no'],
-        ['0', '10 / 12', '`a0` / `c0`', 'disassociation / deauthentication', 'yes, if PMF is used'],
-        ['0', '11', '`b0`', 'authentication', 'no'],
-        ['0', '13', '`d0`', 'action', 'partly, if PMF is used'],
-        ['1 control', '11 / 12 / 13', '`b4` / `c4` / `d4`', 'RTS / CTS / acknowledgement', 'never'],
-        ['1', '8 / 9', '`84` / `94`', 'block acknowledgement request / answer', 'never'],
-        ['2 data', '0 / 8', '`08` / `88`', 'data / QoS data', 'yes'],
-        ['2', '4 / 12', '`48` / `c8`', 'null data: no contents, only the power-saving flag', 'nothing to encrypt'],
-    ], 'Frame types by their first byte'),
-    P('''This table shows what a passive listener learns even from a perfectly protected network: which stations exist, which vendor made them (unless the address is random), when they sleep, how much they send and when. Encryption protects contents, not the fact of communication. [Capture and Traffic Analysis](#capture/metadata) called this metadata.'''),
-
     H2('The tags of a beacon', 'tags'),
-    P('''The body of a beacon begins with 12 fixed bytes: an 8-byte clock, the beacon interval and the capability bits. After that comes a list of **information elements**, also called tags. Each one has a number, a length and that many bytes of value. A real access point sends twenty or more:'''),
+    P('''Behind the Radiotap header come the [24 bytes of the 802.11 header](#wifi/machdr), and behind them the body. The body of a beacon begins with 12 fixed bytes: an 8-byte clock, the beacon interval and the capability bits. After that comes a list of **information elements**, also called tags. Each one has a number, a length and that many bytes of value. A real access point sends twenty or more:'''),
     TABLE(['Number', 'Element', 'What an analyst reads from it'], [
         ['0', 'SSID', 'the name; length 0 means “hidden”, which hides nothing useful'],
         ['1, 50', 'supported rates', 'whether very old devices are still allowed'],
@@ -232,7 +213,7 @@ blocks = [
         ['Removed by your own filter', 'no', 'save everything first and filter a copy'],
     ], 'Six ways to miss a frame'),
     H3('Measure your own loss', 'loss'),
-    P('''Sequence numbers turn “it seems complete” into a figure. Take the numbers from one transmitter, look at the gaps, and remember that the counter returns to 0 after 4095:'''),
+    P('''[Sequence numbers](#wifi/machdr) turn “it seems complete” into a figure. Take the numbers from one transmitter, look at the gaps, and remember that the counter returns to 0 after 4095:'''),
     RUN('''
     def missing(numbers):
         lost = 0
@@ -468,22 +449,6 @@ blocks = [
        assert loss([4094, 4095, 0, 2]) == (4, 1)
        assert loss([]) == (0, 0) and loss([7]) == (1, 0)
        '''),
-    EX('rfdev-wifimon-ex-type', 'Name a frame from its first byte', 'py',
-       '''Write `frame_type(first)` for the first byte of an 802.11 header. Return a pair: the type as `"management"`, `"control"`, `"data"` or `"extension"`, and the subtype as a number. Bits 2 and 3 are the type and bits 4 to 7 the subtype.''',
-       '''
-       def frame_type(first):
-           names = ("management", "control", "data", "extension")
-           return names[first >> 2 & 3], first >> 4
-       ''',
-       hints=['Shift right by two and keep two bits with `& 3`.'],
-       why='The type sits in the middle of the byte, which is why the hex values in the table look irregular.',
-       starter='def frame_type(first):\n    return "management", first',
-       check='''
-       assert frame_type(0x80) == ("management", 8)
-       assert frame_type(0xD4) == ("control", 13)
-       assert frame_type(0x88) == ("data", 8)
-       assert frame_type(0xC0) == ("management", 12)
-       '''),
 
     CHECK('rfdev-wifimon-checkpoint', 'Capture and claims',
           Q('Who writes the signal strength in a Radiotap header?', [('The access point', False), ('The capturing receiver', True), ('Wireshark, when it opens the file', False)], 'It is metadata from your own radio, so it changes when you move.'),
@@ -501,9 +466,9 @@ blocks = [
 
 CHAPTER = chapter('rfdev-wifimon', 'Capture, Monitor Mode and Injection: Capabilities and Limits',
                   'Read a beacon capture as an instrument reading, test what an adapter really does on your kernel, and write claims that survive review',
-                  'rfdev-stack', 120,
-                  ['Tell managed, monitor and active monitor mode and injection apart', 'Decode a Radiotap header, an 802.11 header and the tags of a beacon by hand', 'Calculate what a hopping receiver misses, and measure loss from sequence numbers', 'Choose between capture and display filters', 'Explain why capture and injection depend on the kernel', 'Write a capture report with versions, hashes, scope and limits'],
+                  'rfdev-stack', 105,
+                  ['Tell managed, monitor and active monitor mode and injection apart', 'Decode a Radiotap header and the tags of a beacon by hand', 'Calculate what a hopping receiver misses, and measure loss from sequence numbers', 'Choose between capture and display filters', 'Explain why capture and injection depend on the kernel', 'Write a capture report with versions, hashes, scope and limits'],
                   blocks, [('active monitor', 'a monitor mode in which the radio also acknowledges frames sent to its address'), ('channel context', 'mac80211’s record of the channel a radio is using; often written chanctx'), ('Radiotap', 'receiver notes such as frequency and signal, stored in front of each captured frame'),
-                           ('injection', 'handing the kernel a complete 802.11 frame to transmit'), ('regression', 'something that used to work and was broken by a later change'), ('information element', 'a numbered field with a length in a management frame; also called a tag'), ('sequence number', 'a 12-bit counter in each 802.11 frame, increased by the transmitter'),
+                           ('injection', 'handing the kernel a complete 802.11 frame to transmit'), ('regression', 'something that used to work and was broken by a later change'), ('information element', 'a numbered field with a length in a management frame; also called a tag'),
                            ('SIFS', 'the shortest pause in Wi-Fi, 10 or 16 µs, before an acknowledgement'), ('link type', 'the number in a capture file that says how each packet begins'), ('snapshot length', 'the largest number of bytes stored for each packet'), ('dwell time', 'how long a hopping receiver stays on one channel'), ('transition mode', 'a network that accepts both WPA2 and WPA3 clients')],
                   part='rf', file='92b-rfdev-wifimon.gm')
