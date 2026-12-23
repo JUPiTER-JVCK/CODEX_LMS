@@ -1,6 +1,6 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 10 of 10. Lab: rfreport. It cites the fixtures and captures of chapters 1 to 9.
+# The last chapter of Wireless and Radio. Lab: rfreport. It cites the fixtures and captures of the chapters before it.
 ITEMS = [
     ('LabNet-6 requires protected management frames.', True, 'In scope. wifi-beacons.pcap, packets 3 and 6, wlan.rsn.capabilities.mfpr = 1.'),
     ('NextDoor uses WPA2.', False, 'The BSSID 02:99:99:00:00:09 is not on the asset list. Leave the neighbour out, even if the statement is true.'),
@@ -123,7 +123,7 @@ blocks = [
     P('''The most dangerous line is the one about the 6 GHz access point. It joins two correct facts, a silent receiver and a missing access point, with a “because” that nobody tested.'''),
 
     H2('Work through the layers', 'layers'),
-    P('''How do you know that you have not forgotten something? Walk up the stack for each asset. The table is the [layer-by-layer threat model](#rfdev-layers/diagnose) turned into a checklist, with the evidence that a *passive* observer can get:'''),
+    P('''How do you know that you have not forgotten something? Walk up the stack for each asset. The table is the [layer-by-layer threat model](#wltest/diagnose) turned into a checklist, with the evidence that a *passive* observer can get:'''),
     TABLE(['Layer', 'Wi-Fi access point', 'BLE lock', 'Sensor at 433 MHz', 'Zigbee network'], [
         ['Radio', 'channel, width, level', 'PHY, advertising interval', 'frequency, drift, line code', 'channel 11 to 26'],
         ['Identity', 'BSSID, SSID', 'address type: fixed or changing?', 'ID: does it survive a battery change?', 'PAN ID, extended PAN ID'],
@@ -132,7 +132,7 @@ blocks = [
         ['Behaviour', 'which stations, when', 'lengths and times', 'interval, gaps', 'who reports to whom'],
         ['Software', 'vendor elements', 'names, manufacturer data', 'model', 'stack profile'],
     ], 'What to look at, asset by asset'),
-    P('''An empty cell is information too. The 433 MHz sensor has no joining step at all, so any transmitter that knows the format can take its place. Write such a thing as a property of the design, not as an attack that you have carried out.'''),
+    P('''An empty cell is information too. The 433 MHz sensor has no joining step at all, so any transmitter that knows the format can take its place. Write such a thing as a property of the design, not as an attack that you have carried out. How serious a finding is, you judge with the [four questions](#wltest/severity) from Testing Wireless Security.'''),
 
     H2('Evidence that can be repeated', 'chain'),
     P('''Hash a capture before you open it. If the hash still matches next month, you are discussing the same file. A hash does not show that the capture was made honestly or that the clock was right. Write those down separately.'''),
@@ -360,13 +360,13 @@ The sentence about the neighbour is removed. It is outside the permission, wheth
 
     H2('Sources and next steps', 'sources'),
     P('''The hardware statements come from Alfa’s product pages, the RTL-SDR Blog V3 datasheet, Nordic’s sniffer guides, the published source code of Linux, librtlsdr and Nordic’s update tool, the Zephyr board pages, Raytac’s user manual, and public driver discussions, all read in December 2026. Datasheets change and drivers change faster, so check before you quote a number.'''),
-    P('''To go deeper into the protocols, return to [BLE and 802.15.4, Layer by Layer](#rfdev-layers), [Wi-Fi](#wifi), [Bluetooth and BLE](#ble) and [Zigbee, Thread and Matter](#lowpower). To design protection tests, use [Testing Wireless Security](#wltest).
+    P('''To go deeper into the protocols, return to [Wi-Fi](#wifi), [Bluetooth and BLE](#ble) and [Zigbee, Thread and Matter](#lowpower). To design protection tests, use [Testing Wireless Security](#wltest).
     Next in the book is Ethical Hacking. It starts with [Rules, Law and Your Lab](#hack-rules), where the scope and permission you practised here become formal rules of engagement.'''),
 ]
 
 CHAPTER = chapter('rf-capstone', 'RF Capstone: Scope, Evidence and a Wireless Report',
                   'Combine three instruments, keep to the asset list, separate findings from guesses, and write a report that can be repeated',
-                  'rfdev-layers', 150,
-                  ['Choose an instrument by its blind spot', 'Filter evidence by an authorised asset list', 'Correct offset and drift, and order events only where the accuracy allows it', 'Say how strong a negative result is', 'Judge severity from use, not from protocol names', 'Reject claims that are out of scope or larger than the evidence', 'Write findings with citations, confidence and limits', 'Name the kinds of law that apply to radio work'],
-                  blocks, [('asset list', 'the devices and networks you are authorised to observe'), ('evidence citation', 'a pointer to the exact file and field that support a statement'), ('confidence', 'how strongly the evidence supports a claim'), ('blind spot', 'what an instrument cannot observe'), ('clock offset', 'a constant difference between two clocks'), ('clock drift', 'a difference between two clocks that grows with time'), ('severity', 'how much harm a weakness could do in its actual use'), ('data minimisation', 'collecting and keeping only what the question needs')],
+                  'rfdev-nrf', 105,
+                  ['Choose an instrument by its blind spot', 'Filter evidence by an authorised asset list', 'Correct offset and drift, and order events only where the accuracy allows it', 'Say how strong a negative result is', 'Reject claims that are out of scope or larger than the evidence', 'Write findings with citations, confidence and limits', 'Name the kinds of law that apply to radio work'],
+                  blocks, [('asset list', 'the devices and networks you are authorised to observe'), ('evidence citation', 'a pointer to the exact file and field that support a statement'), ('confidence', 'how strongly the evidence supports a claim'), ('blind spot', 'what an instrument cannot observe'), ('clock offset', 'a constant difference between two clocks'), ('clock drift', 'a difference between two clocks that grows with time'), ('data minimisation', 'collecting and keeping only what the question needs')],
                   part='rf', file='92f-rf-capstone.gm')

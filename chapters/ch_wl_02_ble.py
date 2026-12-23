@@ -2,8 +2,9 @@ from lib import *
 import os
 from wl import *
 
-# Networking part, section "Wireless", chapter 2 of 5. Bluetooth and Bluetooth Low Energy. Capture: labs/wireless/ble-pairing.pcap.
-# The pairing confirm function c1 and the session key are checked against the Bluetooth Core specification samples in test/wireless.py.
+# Bluetooth and Bluetooth Low Energy, from the radio to an encrypted command. Capture: labs/wireless/ble-pairing.pcap.
+# The pairing confirm function c1 and the session key are checked against the Bluetooth Core specification samples in test/wireless.py,
+# the second hopping rule against its sample values in test/rf.py.
 C = 'ble-pairing'
 HDRS = ', '.join('(%d, 0x%02x, %d)' % (n, frame(C, n)[14], frame(C, n)[15]) for n in range(5, 13))
 
@@ -37,16 +38,15 @@ blocks = [
     '''),
     P('''The capture below is taken **at the link layer** (Wireshark link type 256, "Bluetooth LE Link Layer with a pseudo-header"), the way a sniffer dongle records what is on the air. The **pseudo-header** (10 bytes before the link-layer packet) is capture metadata, like Radiotap in [the Wi-Fi chapter](#wifi): the radio channel, signal strength, the access address the sniffer followed, and flags saying the packet was dewhitened and its CRC checked.'''),
 
-    H2('Bluetooth LE, the radio', 'ble-phy'),
-    P('''BLE uses 40 channels, each 2 MHz wide. Three of them, 37, 38 and 39, are for advertising. They were placed at 2402, 2426 and 2480 MHz to [avoid the three usual Wi-Fi channels](#rf-physics/sharing). The other 37 carry connections. Bits are sent as [GFSK](#sdr-signals/demod): a little above the centre for a 1, a little below for a 0.
-    There are four ways to send, called **PHYs**. They use the same channels and differ in speed and reach:'''),
+    H2('The radio: four ways to send', 'ble-phy'),
+    P('''BLE sends its bits as [GFSK](#sdr-signals/demod): a little above the centre of the channel for a 1, a little below for a 0. There are four ways to do it, called **PHYs**. They use the same 40 channels and differ in speed and reach:'''),
     TABLE(['PHY', 'Symbols per second', 'Data', 'Idea'], [
         ['LE 1M', '1 million', '1 Mb/s', 'the original; every device has it'],
         ['LE 2M', '2 million', '2 Mb/s', 'half the time on air, slightly less range'],
         ['LE Coded, S=2', '1 million', '500 kb/s', 'two symbols for each bit'],
         ['LE Coded, S=8', '1 million', '125 kb/s', 'eight symbols for each bit; about four times the range outdoors at best'],
     ], 'One radio, four speeds'),
-    P('''An uncoded packet has a simple shape. Everything before the PDU exists only for the radio:'''),
+    P('''An uncoded packet has a simple shape. Everything before the **PDU** (protocol data unit: here the header and the payload) exists only for the radio:'''),
     ASCII('''
       ┌──────────┬────────────────┬────────┬───────────────────────────┬────────┐
       │ ⟪d:preamble⟫ │ ⟪y:access address⟫ │ ⟪b:header⟫ │ ⟪g:payload⟫, 0 to 255 bytes   │ ⟪m:CRC-24⟫ │
@@ -71,7 +71,7 @@ blocks = [
     In a coded packet the receiver learns from a small field near the beginning whether S=2 or S=8 follows. A sniffer that does not support the coded PHY sees nothing at all, not even an error. When your capture is silent, ask which PHYs your firmware knows.'''),
 
     H2('Advertising: how a device says "I am here"', 'adv'),
-    P('''A BLE peripheral that wants to be found sends **advertising packets** on three fixed channels (37, 38 and 39, at 2402, 2426 and 2480 MHz, chosen to sit between the busiest Wi-Fi channels). Every advertising packet uses the same **access address**, `0x8e89bed6`, and starts with a two-byte header: the packet type, a flag for whether the sender\'s address is random, and a length. The types that matter here:'''),
+    P('''A BLE peripheral that wants to be found sends **advertising packets** on three fixed channels (37, 38 and 39, at 2402, 2426 and 2480 MHz, chosen to sit between [the busiest Wi-Fi channels](#rf-physics/sharing)). Every advertising packet uses the same **access address**, `0x8e89bed6`, and starts with a two-byte header: the packet type, a flag for whether the sender\'s address is random, and a length. The types that matter here:'''),
     TABLE(['PDU type', 'Name', 'What it is'], [
         ['0', '**ADV_IND**', 'a connectable device advertising to anyone'],
         ['3', '**SCAN_REQ**', 'a scanner asks for more data'],
@@ -96,28 +96,11 @@ blocks = [
     P('''A resolvable address is a 24-bit random number *prand* followed by a 24-bit hash computed from *prand* with the IRK using AES. A bonded phone recomputes the hash for every address it sees and recognises its own lock; nobody else can link two sightings. Advertising data is **always unencrypted**, so anything a device puts in its name or manufacturer data is public. Designs that put a serial number or a state ("door unlocked") in the advertisement leak it to every phone in range.'''),
 
     H3('Advertising data is a list', 'ble-ad'),
-    P('''The payload of an advertising packet is a chain of small structures: length, type, value. By now this should look familiar. Beware of the difference, though. Here the length **includes the type byte**:'''),
-    RUN('''
-    data = bytes.fromhex("%s")
-
-    TYPES = {0x01: "flags", 0x03: "16-bit services", 0x09: "complete name", 0x0A: "transmit power", 0x16: "service data", 0xFF: "manufacturer data"}
-
-    def structures(raw):
-        while raw and raw[0]:
-            size = raw[0]
-            if size + 1 > len(raw):
-                raise ValueError("structure is cut off")
-            yield raw[1], raw[2:1 + size]
-            raw = raw[1 + size:]
-
-    for kind, value in structures(data):
-        shown = value.decode() if kind == 9 else value[::-1].hex() if kind == 3 else value.hex()
-        print(f"{kind:#04x} {TYPES.get(kind, 'unknown'):18} {shown}")
-    ''' % frame(C, 1)[22:38].hex()),
+    P('''The chain of length, type and value may look familiar from the elements of a [Wi-Fi beacon](#wifi/join). Beware of the difference, though. Here the length **includes the type byte**. The lock sends flags, a name and a service. Other types that you will meet are `0x0a` (transmit power), `0x16` (service data) and `0xff` (manufacturer data). [An exercise at the end](#ble/ble-ex-ad) has you write the parser.'''),
     P('''The old advertising packet has room for only 31 bytes of this. Therefore a device may offer a second helping: a scanner sends a **scan request**, and the device answers with a **scan response**. Note what this means for you. Asking is a transmission. A *passive* scanner never asks and may miss the name that a phone shows. Since Bluetooth 5, **extended advertising** puts a short pointer on channels 37 to 39 and the full data on one of the other channels. A simple sniffer sees the pointer and not the data.'''),
 
     H2('Connecting: one packet carries the whole link', 'connect'),
-    P('''Packet 4 is the `CONNECT_IND` the phone sends in answer to the advertisement. After it, the two devices leave the advertising channels and follow a pre-agreed schedule on the data channels, which is why **catching this one packet is essential for sniffing a connection**: it carries everything needed to follow along.'''),
+    P('''The **link layer** finds partners, keeps two devices in step, repeats lost packets and encrypts. It is the layer that a sniffer shows best. Packet 4 is the `CONNECT_IND` the phone sends in answer to the advertisement. After it, the two devices leave the advertising channels and follow a pre-agreed schedule on the data channels, which is why **catching this one packet is essential for sniffing a connection**: it carries everything needed to follow along.'''),
     DUMP(C, 4, 14, 38, '''
     c5 22                          header: type 5 (CONNECT_IND), TxAdd 1, RxAdd 1, length 34
     02 00 00 10 5e d2              initiator address (the phone): d2:5e:10:00:00:02
@@ -132,11 +115,8 @@ blocks = [
     ff ff ff ff 1f                channel map: all 37 data channels usable
     05                             hop increment 5, sleep clock accuracy 0
     '''),
-    P('''Everything after this packet is a **connection event**: once per interval the two devices meet on a channel and exchange one or more packets. The channel is chosen by **channel selection algorithm #1**: `next = (last + hop) mod 37`, and if that channel is marked unused in the channel map, it is replaced by a used one chosen by index. The hop increment here is 5, so the unmapped channel goes 5, 10, 15, 20, 25, 30, 35, then 40 mod 37 = 3, 8, 13, and so on. The capture starts at the third connection event (the first two, on data channels 5 and 10, are not in the file), so its first packet, 5, is on data channel 15. The pseudo-header records the **RF channel index** (the frequency, `(MHz - 2402) / 2`), which is the data channel number plus one for channels 0 to 10 and plus two above that, because the advertising channel 38 sits at RF index 12 between them. So packets 5 to 9 are on RF channels 17, 22, 27, 32 and 37, and packet 10 wraps to RF channel 4 (data channel 3). You can read this straight from the first byte of each frame in the hex view. The access address makes this connection\'s packets unmistakable and is, with the CRC initial value, the **only protection against someone injecting packets into the link before encryption starts**: both are random per connection and visible to anyone who heard the `CONNECT_IND`.
-    Each data packet then carries a 2-byte header (the LLID, sequence bits **NESN** and **SN** for acknowledgement and retransmission, a "more data" bit, and a length), a payload, and a **CRC-24**. The CRC catches radio errors; it is **not** a security feature, because it is unkeyed (compare the MIC below).'''),
+    P('''Everything after this packet is a **connection event**: once per interval the two devices meet on a channel and exchange one or more packets. The access address makes this connection\'s packets unmistakable and is, with the CRC initial value, the **only protection against someone injecting packets into the link before encryption starts**: both are random per connection and visible to anyone who heard the `CONNECT_IND`.'''),
 
-    H2('Bluetooth LE, the link layer', 'ble-link'),
-    P('''This layer finds partners, keeps two devices in step, repeats lost packets and encrypts. It is the layer that a sniffer shows best.'''),
     H3('When does the link give up?', 'ble-timing'),
     P('''Three numbers from `CONNECT_IND` shape the life of a connection. The **interval** is the time between events. The **latency** says how many events the peripheral may sleep through. The **supervision timeout** says how long silence is tolerated:'''),
     RUN('''
@@ -150,7 +130,7 @@ blocks = [
     ''' % frame(C, 4)[38:44].hex()),
     P('''An interval is a compromise between reaction time and battery life, and it is a decision of the product’s firmware. If a device “feels slow” or empties its battery in a week, look here first.'''),
     H3('Sequence numbers with two bits', 'ble-seq'),
-    P('''In a connection, the central device speaks at every event, and the peripheral answers after exactly 150 µs. How do both know that nothing was lost? Each data packet carries two bits. **SN** is the number of this packet, 0 or 1. **NESN** is the number that the sender expects *next* from the other side. One bit is enough, because there is never more than one packet under way in each direction. Read the real headers of the capture:'''),
+    P('''In a connection, the **central** (here the phone) speaks at every event, and the **peripheral** (the lock) answers after exactly 150 µs. How do both know that nothing was lost? Each data packet begins with a 2-byte header: the LLID, two sequence bits, a “more data” bit and a length. **SN** is the number of this packet, 0 or 1. **NESN** is the number that the sender expects *next* from the other side. One bit is enough, because there is never more than one packet under way in each direction. Read the real headers of the capture:'''),
     RUN('''
     packets = [%s]          # number, first header byte, length
 
@@ -170,7 +150,9 @@ blocks = [
         ['`LL_TERMINATE_IND`', 'goodbye, with a reason', 'the difference between “ended” and “lost”'],
     ], 'Link-layer control messages to look for'),
     H3('Where next? Two hopping rules', 'ble-hop'),
-    P('''Both devices calculate the next channel, and nobody announces it. Rule 1 adds a fixed step. Rule 2, introduced with Bluetooth 5, mixes the event number with a value from the access address and gives a sequence without a visible pattern. If the result is a channel that is switched off in the **channel map**, it is mapped to one that is allowed:'''),
+    P('''Both devices calculate the next channel, and nobody announces it. There are two rules. Rule 1, **channel selection algorithm #1**, adds a fixed step: `next = (last + hop) mod 37`. If the result is a channel that is switched off in the **channel map**, it is replaced by an allowed one, chosen by index. The hop increment here is 5, so the unmapped channel goes 5, 10, 15, 20, 25, 30, 35, then 40 mod 37 = 3, 8, 13, and so on. The capture starts at the third connection event (the first two, on data channels 5 and 10, are not in the file), so its first packet, 5, is on data channel 15.'''),
+    P('''The pseudo-header records the **RF channel index** (the frequency, `(MHz - 2402) / 2`), which is the data channel number plus one for channels 0 to 10 and plus two above that, because the advertising channel 38 sits at RF index 12 between them. So packets 5 to 9 are on RF channels 17, 22, 27, 32 and 37, and packet 10 wraps to RF channel 4 (data channel 3). You can read this straight from the first byte of each frame in the hex view.'''),
+    P('''Rule 2, introduced with Bluetooth 5, mixes the event number with a value from the access address and gives a sequence without a visible pattern. It respects the channel map too. This program calculates both:'''),
     RUN('''
     def rule1(event, hop, allowed):
         channel = (event + 1) * hop % 37
@@ -199,7 +181,7 @@ blocks = [
     P('''Switching bad channels off is called **adaptive frequency hopping**. It is the reason why Bluetooth earphones survive next to a busy Wi-Fi network. In a capture you can see it happen: one `LL_CHANNEL_MAP_IND`, and from the announced event on, ten channels are never used again.
     Neither rule is a security feature. Everything they need is sent openly at the start of the connection, or can be worked out by watching for a while. **Hopping protects against interference, not against listeners.**'''),
     H3('Check the CRC yourself', 'ble-crc'),
-    P('''The last three bytes of every packet are the CRC. On advertising channels its starting value is the published `0x555555`. In a connection it is a value from `CONNECT_IND`. Here is the first packet of the lab capture, checked by hand:'''),
+    P('''The last three bytes of every packet are the **CRC-24**. It catches radio errors. It is **not** a security feature, because it is unkeyed (compare the MIC [below](#ble/encrypt)). On advertising channels its starting value is the published `0x555555`. In a connection it is a value from `CONNECT_IND`. Here is the first packet of the lab capture, checked by hand:'''),
     RUN('''
     def crc24(data, start):
         reg = start
@@ -256,9 +238,10 @@ blocks = [
     P('''Once connected, a peripheral exposes its data as **attributes**: numbered entries (a 16-bit **handle**) with a type (a **UUID**) and a value. The **Attribute Protocol (ATT)** reads and writes them; **GATT** organises them into **services** (a group, such as *Battery Service*, UUID `0x180f`) containing **characteristics** (a value, such as *Battery Level*) with optional **descriptors**. Standard services have 16-bit UUIDs assigned by the Bluetooth SIG; anything custom (a lock\'s "command" characteristic) uses a random 128-bit UUID.
     A characteristic\'s **properties** say what may be done to it (read, write, write without response, notify, indicate), and a separate **permission** says what security the link must have first: *no security*, *encrypted*, or *authenticated encryption*. That permission is the point where GATT and the security manager meet, and a very common design error is to make a "lock" or "settings" characteristic writable at the lowest level. In the capture the phone writes the value `01 "UNLOCK"` to handle `0x0012` in an ATT **Write Request** (opcode `0x12`), and the lock answers with a **Write Response** (`0x13`). On an unencrypted link, anyone in range who followed the connection could have read it; here both are encrypted.'''),
 
-    H2('Bluetooth LE, L2CAP and ATT', 'ble-att'),
+    H3('ATT: a table with numbered rows', 'ble-att'),
+    P('''You press “unlock” on a phone. The word is six letters long. What crosses the air is more than four times as many bytes, on a channel that nobody chose by hand, inside a packet that was numbered, checked, encrypted and acknowledged. Each of these jobs belongs to a **layer**, and each layer is a place where something can be measured, can fail, or can be attacked.'''),
     P('''Above the link layer, a tiny header of 4 bytes, **L2CAP**, says how long the message is and who should get it. Channel 4 is the attribute protocol **ATT**, 5 is signalling, and 6 is the security manager that does the pairing. If a message is longer than one packet, L2CAP continues it in the next, marked with LLID 1.
-    ATT itself is astonishingly simple. The device has a numbered table, and the partner reads or writes rows by their number, the **handle**:'''),
+    ATT itself is astonishingly simple. The attributes form a numbered table, and the partner reads or writes rows by their handle:'''),
     ASCII('''
       handle   type                              value                 allowed
       ⟪b:0x0010⟫   "service begins here"             Lab lock              read
@@ -289,8 +272,7 @@ blocks = [
                  "0a000400" "121200" "01554e4c4f434b", "01000400" "13", "04000400" "1b1500" "00"):
         print(*att(bytes.fromhex(text)))
     '''),
-    P('''This is a synthetic conversation. Read it as a story. The phone writes the value `01 "UNLOCK"`. The lock refuses, “not encrypted”. The phone pairs, encrypts and tries again, and now the lock accepts and notifies the new state. **The single most important security decision of a BLE product is that one entry in the “allowed” column.** If the firmware’s author forgot it, any phone in range can write to handle `0x0012`, and no pairing in the world helps. [Bluetooth and BLE](#ble/gatt) has the details of permissions and [the pairing itself](#ble/pairing).'''),
-    P('''After encryption starts, this whole layer disappears from your view. Compare packets 16 and 17 of the capture: you see the lengths 18 and 9 and nothing else. Subtract 4 bytes of MIC and 4 of L2CAP and you still know how long the ATT messages were: 10 and 1. A command and a bare acknowledgement. **Encryption hides contents and leaves shapes.**'''),
+    P('''This is a synthetic conversation. The phone writes the value `01 "UNLOCK"`. The lock refuses, “not encrypted”. The phone pairs, encrypts and tries again, and now the lock accepts and notifies the new state. **The single most important security decision of a BLE product is that one entry in the “allowed” column.** If the firmware’s author forgot it, any phone in range can write to handle `0x0012`, and no pairing in the world helps. How the phone pairs is the subject of [the next section](#ble/pairing).'''),
 
     H2('Pairing: agreeing a secret with a device that has no screen', 'pairing'),
     P('''Pairing is the **Security Manager Protocol (SMP)** exchange on L2CAP channel 6. It has three phases:'''),
@@ -358,6 +340,7 @@ blocks = [
        '`LL_START_ENC_REQ` (peripheral), then `LL_START_ENC_RSP` from each side, both already encrypted: this proves both sides derived the same key. From then on every data packet (including the empty keep-alive packets) is encrypted.'),
     P('''Each encrypted packet uses **AES-128 in CCM mode** with a **13-byte nonce** made of a 39-bit **packet counter**, a **direction bit** (1 for central to peripheral, 0 the other way) and the 8-byte **IV**; the authenticated header is the first header byte with the changing bits (NESN, SN, MD) masked to zero; and the **MIC is 4 bytes**. Two consequences: the same key never meets the same nonce twice, because the counter increases and the IVs are fresh for each encryption start; and a captured packet cannot be replayed into the link, because the receiver\'s counter has moved on. The **session key is new every connection** even when the long-term key is reused, because of the fresh SKD.
     The 4-byte MIC is a deliberate trade-off for small packets: it gives an attacker who can guess blindly a 1 in 4 billion chance per forged packet, which is tolerable for a link that drops after a failed MIC, and not for a bulk data protocol.'''),
+    P('''After encryption starts, the whole ATT layer disappears from your view. Compare packets 16 and 17 of the capture: you see the lengths 18 and 9 and nothing else. Subtract 4 bytes of MIC and 4 of L2CAP and you still know how long the ATT messages were: 10 and 1. A command and a bare acknowledgement. **Encryption hides contents and leaves shapes.**'''),
     CALLOUT('why', 'Why Just Works is not "secure by default"',
             'In Just Works the temporary key is a public constant, zero. Everything else in legacy pairing is derived from values that cross the air in clear (the two random numbers and the pairing messages), so **anyone who records the whole pairing can derive the same keys the devices do**, then read or inject on the encrypted link. And an **active** attacker who stands between the devices can pair with each separately, because nothing authenticates either end. That is what the *Protects against a man in the middle?* column in the table above means. Passkey Entry in the legacy mode is better against an active attacker but still weak against a recorder, because a 6-digit passkey has only a million possibilities; this was shown in public research in 2013. **LE Secure Connections** (below) was designed to close the recording problem. Whether a given design needs more than Just Works is a risk decision: a lock that anyone can open by recording one pairing needs authentication, a temperature sensor may not.'),
 
@@ -395,12 +378,14 @@ blocks = [
     P('''[The testing chapter](#wltest) turns these into a checklist and a method. Next: the low-power mesh protocols that sit in smart homes, [Zigbee, Thread and Matter](#lowpower), which solve the same problems with a different radio, IP networking, and a commissioning step that is even more important, because the devices are meant to stay in a house for ten years.'''),
 
     EX('ble-ex-ad', 'Parse the advertising data', 'py',
-       '''Advertising data is a list of AD structures, each `length, type, value` where `length` counts the type byte plus the value. Write `parse_ad(data)` that returns a list of `(type, value_bytes)` and use it on the lock\'s advertising data, `02 01 06 08 09 4c 61 62 4c 6f 63 6b 03 03 0f 18`. Print the device name (type `0x09`) decoded as text.''',
+       '''Advertising data is a list of AD structures, each `length, type, value` where `length` counts the type byte plus the value. A length of 0 ends the list. Write `parse_ad(data)` that returns a list of `(type, value_bytes)` and raises `ValueError` if a structure runs past the end. Use it on the lock\'s advertising data, `02 01 06 08 09 4c 61 62 4c 6f 63 6b 03 03 0f 18`. Print the device name (type `0x09`) decoded as text.''',
        '''
        def parse_ad(data):
            out, i = [], 0
            while i < len(data) and data[i]:
                n = data[i]
+               if i + 1 + n > len(data):
+                   raise ValueError("structure is cut off")
                out.append((data[i + 1], data[i + 2:i + 1 + n]))
                i += 1 + n
            return out
@@ -410,8 +395,8 @@ blocks = [
            if t == 0x09:
                print(v.decode())
        ''',
-       hints=['`length` counts the type byte and the value, so the whole structure takes `length + 1` bytes: step by that.', 'A length of 0 ends the list (padding).'],
-       why='''Every BLE scanner starts with this loop. Note what it shows: the name, the services and the flags are all in the clear, so anything a device advertises is public. In a security review, reading the advertisement of a real device is the first, passive, step, and the question to ask is "what here should not be public?".''',
+       hints=['`length` counts the type byte and the value, so the whole structure takes `length + 1` bytes: step by that. The value is one byte shorter than the length says.', 'A length of 0 ends the list (padding).', 'Compare the end of the structure with `len(data)` before you slice: a slice that runs past the end raises nothing.'],
+       why='''Every BLE scanner starts with this loop. These bytes come from strangers, and a parser that trusts the length byte reads beyond the packet. Note what it shows: the name, the services and the flags are all in the clear, so anything a device advertises is public. In a security review, reading the advertisement of a real device is the first, passive, step, and the question to ask is "what here should not be public?".''',
        starter='''
        def parse_ad(data):
            return []
@@ -421,35 +406,14 @@ blocks = [
        r = parse_ad(ad)
        assert r == [(1, b"\\x06"), (9, b"LabLock"), (3, b"\\x0f\\x18")], "Expected flags, name and service UUIDs. Got " + str(r)
        assert parse_ad(bytes.fromhex("020106 00 ffff")) == [(1, b"\\x06")], "A zero length ends the list"
-       '''),
-    EX('rfdev-layers-ex-ad', 'Parse advertising data', 'py',
-       '''Write `ad(raw)` that returns a list of `(type, value)` pairs from advertising data. Each structure is one length byte, one type byte and `length - 1` bytes of value. A length of 0 ends the list. Raise `ValueError` if a structure runs past the end.''',
-       '''
-       def ad(raw):
-           out, pos = [], 0
-           while pos < len(raw) and raw[pos]:
-               size = raw[pos]
-               if pos + 1 + size > len(raw):
-                   raise ValueError("structure is cut off")
-               out.append((raw[pos + 1], raw[pos + 2:pos + 1 + size]))
-               pos += 1 + size
-           return out
-       ''',
-       hints=['The next structure begins `1 + length` bytes later.', 'The value is one byte shorter than the length says, because the type is counted too.'],
-       why='These bytes come from strangers. A parser that trusts the length byte reads beyond the packet.',
-       starter='def ad(raw):\n    return [(raw[1], raw[2:])]',
-       check='''
-       assert ad(bytes.fromhex("%s")) == [(1, b"\\x06"), (9, b"LabLock"), (3, b"\\x0f\\x18")]
-       assert ad(bytes.fromhex("020106" "0000")) == [(1, b"\\x06")] and ad(b"") == []
-       assert ad(b"\\x01\\x0a") == [(10, b"")]
+       assert parse_ad(b"") == [] and parse_ad(b"\\x01\\x0a") == [(10, b"")], "A structure may have a type and no value"
        try:
-           ad(bytes.fromhex("0509" "4142"))
+           parse_ad(bytes.fromhex("0509 4142"))
        except ValueError:
            pass
        else:
            raise AssertionError("Reject a structure that is cut off")
-       ''' % frame(C, 1)[22:38].hex()),
-
+       '''),
     EX('ble-ex-hop', 'Channel selection algorithm 1', 'py',
        '''Write `next_channel(last, hop, used)` for channel selection algorithm #1. `used` is the sorted list of usable data channels (0 to 36). The unmapped channel is `(last + hop) % 37`. If it is in `used`, that is the answer; otherwise remap it: `used[unmapped % len(used)]`. Print the first seven channels used when the first channel is 0, the hop is 5 and every channel is usable.''',
        '''
@@ -511,6 +475,8 @@ Not known: whether it was “lock” or “unlock”, which characteristic was w
     CHECK('ble-checkpoint', 'Bluetooth checkpoint',
           Q('Why must advertising data be treated as public?', [('It is encrypted with a shared key', False), ('It is sent in clear on fixed channels to anyone who listens, before any pairing', True), ('It only reaches paired devices', False), ('It is hashed', False)],
             'Advertising happens before any connection or key exists, so every scanner in range reads it.'),
+          Q('A sniffer joins a BLE connection in the middle, and every packet has a wrong CRC. Best explanation?', [('Strong interference', False), ('It does not know the CRC start value of this connection', True), ('The packets are encrypted', False)], 'The value was sent in CONNECT_IND.'),
+          Q('Does frequency hopping keep a listener out?', [('Yes, that is its purpose', False), ('No: the sequence is calculated from openly sent values', True)], 'It protects against interference.'),
           Q('A lock has no display and no keyboard. Which pairing method does it get, and what does that give up?', [('Numeric Comparison; nothing', False), ('Just Works; it does not authenticate the other end, so it cannot detect a man in the middle', True), ('Passkey Entry; nothing', False), ('Out of Band; a longer key', False)],
             'With NoInputNoOutput on a side, the method is Just Works. Only a separate channel (out of band) can fix that.'),
           Q('Why does flipping one bit of the Pairing Request break the pairing in the lab?', [('The CRC fails', False), ('The pairing messages are inputs to the confirm values, so an altered feature exchange makes the commitments mismatch: downgrade protection', True), ('The request is encrypted', False), ('The lock rejects unknown bits', False)],
@@ -523,7 +489,7 @@ Not known: whether it was “lock” or “unlock”, which characteristic was w
     CALLOUT('tip', 'With a real sniffer', '[BLE and 802.15.4 with an nRF52840 Dongle](#rfdev-nrf) covers the boards, the firmware and the limits of a sniffer with one radio.'),
 
     H2('Glossary and next steps'),
-    P('''You can now read a BLE advertisement and a `CONNECT_IND`, follow a pairing exchange and its confirm values, explain how the link is encrypted and how replay and tampering are caught, choose and judge a pairing method, and name the classes of Bluetooth weaknesses and what each teaches. Next: [Zigbee, Thread and Matter](#lowpower).'''),
+    P('''You can now calculate how long a BLE packet occupies the air, read an advertisement and a `CONNECT_IND`, follow the hops, the sequence bits and the ATT messages of a connection, follow a pairing exchange and its confirm values, explain how the link is encrypted and how replay and tampering are caught, choose and judge a pairing method, and name the classes of Bluetooth weaknesses and what each teaches. Next: [Zigbee, Thread and Matter](#lowpower).'''),
 ]
 
 terms = [
@@ -540,12 +506,20 @@ terms = [
     ('MIC (BLE)', 'the 4-byte AES-CCM tag on each encrypted link-layer packet'),
     ('bonding', 'storing the keys from pairing so the devices can re-encrypt on reconnection'),
     ('HCI', 'Host Controller Interface: the boundary between a Bluetooth host and its controller'),
+    ('PDU', 'protocol data unit: the message of one layer, header and contents'),
+    ('LE Coded PHY', 'a slower Bluetooth LE mode with error correction and longer range'),
+    ('SN and NESN', 'one-bit packet number and expected number in a BLE connection'),
+    ('channel map', 'the list of channels that a BLE connection may use'),
+    ('supervision timeout', 'how long a BLE link may be silent before it counts as lost'),
+    ('handle', 'the number of a row in a device’s attribute table'),
 ]
 
 CHAPTER = chapter('ble', 'Bluetooth and Bluetooth Low Energy',
-                  'BLE advertising, connections and the stack, GATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer',
-                  'wifi', 100,
-                  ['Read a BLE advertisement and a CONNECT_IND, and follow channel hopping',
+                  'The BLE radio and stack, advertising, connections and hopping, GATT and ATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer',
+                  'wifi', 125,
+                  ['Calculate the airtime of the four BLE PHYs',
+                   'Read a BLE advertisement and a CONNECT_IND, check a CRC, and compute both hopping rules',
+                   'Decode ATT messages, and say what stays visible after encryption',
                    'Explain pairing phases and methods, and why Just Works gives no protection against a man in the middle',
                    'Verify pairing confirm values and decrypt and authenticate link-layer packets with a given key',
                    'Explain how replay, tampering and downgrade are detected, and what LE Secure Connections changes',

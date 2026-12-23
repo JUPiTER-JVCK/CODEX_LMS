@@ -1,13 +1,13 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 1 of 10. The physics that the other nine rely on. Lab: rflink (src/ws-9-rf-b.js).
+# The physics that the other chapters of Wireless and Radio rely on, and the evidence labels they use. Lab: rflink (src/ws-9-rf-b.js).
 
 blocks = [
     P('''A phone shows full bars and the page will not load. A sensor works on the desk and dies in the garden. A sniffer hears a device in the next room and misses the one beside it. None of these is a protocol problem, and no packet capture will explain them. The explanation is in the layer below the first header: how a radio wave gets from one antenna to another, and what is left of it when it arrives.
     The [Wi-Fi](#wifi), [Bluetooth](#ble), [Zigbee and Thread](#lowpower) and [LoRa](#lora) chapters start at the frame. This one starts underneath and stops where they begin. You need arithmetic with logarithms, which the chapter teaches, and nothing else. The chapters after it put the same ideas to work with three instruments: a Wi-Fi adapter, a software-defined radio (SDR) and a small Bluetooth and 802.15.4 dongle.'''),
     permission('This chapter only calculates. When you do experiment, a receiver is almost always harmless and a transmitter is always regulated.'),
     no_hardware('Every example is a calculation that you can run and change.'),
-    P(EVIDENCE),
+    P('''Claims about hardware carry a label in this part of the book. **[DS]** comes from a datasheet or official technical documentation. **[VM]** is vendor marketing. **[CR]** was reported by users, distributors or developers on public lists. **[LD]** depends on your lab: the kernel, firmware, country or room. This chapter needs only the first. The others come up with the instruments. The sources were read in December 2026.'''),
 
     H2('Waves, frequency and size', 'waves'),
     P('''A transmitter pushes electrons up and down an antenna. That makes an electric and a magnetic field which leave the antenna and travel outward at the speed of light. Another antenna in their path has *its* electrons pushed up and down, a tiny amount. That is the whole link. Everything else in this part of the book is about doing it on purpose and reading the result.
@@ -230,8 +230,8 @@ blocks = [
         ['OOK, on-off keying', 'amplitude: on or off', 'doorbells, many 433 MHz sensors', '[Signals and Line Codes](#sdr-signals)'],
         ['PPM, pulse position', 'when a short pulse occurs', 'ADS-B aircraft broadcasts', '[RF Decoding](#sdr-decode/adsb)'],
         ['FM', 'frequency, continuously', 'broadcast radio', '[RF Decoding](#sdr-decode/fm)'],
-        ['FSK, GFSK', 'frequency, in steps; G means smoothed', 'Bluetooth LE, many sensors', '[BLE and 802.15.4, Layer by Layer](#rfdev-layers/ble-phy)'],
-        ['O-QPSK with spreading', 'phase, and 32 chips for each 4 bits', 'Zigbee, Thread', '[BLE and 802.15.4, Layer by Layer](#rfdev-layers/wpan-phy)'],
+        ['FSK, GFSK', 'frequency, in steps; G means smoothed', 'Bluetooth LE, many sensors', '[Bluetooth and Bluetooth Low Energy](#ble/ble-phy)'],
+        ['O-QPSK with spreading', 'phase, and 32 chips for each 4 bits', 'Zigbee, Thread', '[Zigbee, Thread and Matter](#lowpower/wpan-phy)'],
         ['CSS, chirp spread spectrum', 'a sweep that starts at different points', 'LoRa', '[LoRa and LoRaWAN](#lora)'],
         ['QAM on OFDM carriers', 'amplitude and phase together, on many carriers at once', 'Wi-Fi', '[Know Your Wi-Fi Adapter](#rfdev-alfa/phy)'],
     ], 'How each system in this book puts bits on the air'),
@@ -390,7 +390,7 @@ So look for something the budget left out: the sensor’s antenna is probably fa
 
 CHAPTER = chapter('rf-physics', 'Radio from the Ground Up: Waves, Decibels and Link Budgets',
                   'Work out whether a signal should be there: wavelength, dBm, antennas, path loss, noise, interference and the ways bits ride on a wave',
-                  'ipsec', 90,
+                  'ipsec', 95,
                   ['Convert between frequency, wavelength, milliwatts and dBm', 'Build a link budget and find the margin', 'Explain why speed, range and bandwidth trade against each other', 'Tell weakness, interference, overload and multipath apart', 'Name the modulation and sharing rule behind each wireless system in this book'],
                   blocks, [('wavelength', 'the distance a wave travels in one cycle; about 300 divided by the frequency in MHz, in metres'), ('decibel (dB)', 'a ratio on a logarithmic scale: +10 dB is ten times the power, +3 dB twice'), ('dBm', 'power compared with one milliwatt'), ('dBi', 'antenna gain compared with an antenna that radiates equally in every direction'),
                            ('EIRP', 'effective radiated power in the antenna’s best direction: transmit power plus gain'), ('path loss', 'how much weaker a signal is after crossing a distance'), ('noise floor', 'the noise power in the receiver’s bandwidth, below which most signals cannot be decoded'), ('SNR', 'signal-to-noise ratio: how far a signal stands above the noise, in dB'),

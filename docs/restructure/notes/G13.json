@@ -1,0 +1,291 @@
+{
+ "unit": "G13",
+ "task": "3.3, rows C19, C20 (only machdr), C23 (only severity), C45",
+ "ledger": "docs/restructure/notes/G13.csv (append the rows to ledger.csv)",
+ "follow": [
+  {
+   "file": "chapters/ch_rf_03_sdr.py",
+   "old": "explained in [Know Your Wi-Fi Adapter](#rfdev-alfa/evidence)",
+   "new": "explained in [Radio from the Ground Up](#rf-physics)",
+   "why": "C45: the legend stands in the opening of rf-physics"
+  },
+  {
+   "file": "chapters/ch_rf_01b_stack.py",
+   "old": "explained in [Know Your Wi-Fi Adapter](#rfdev-alfa/evidence)",
+   "new": "explained in [Radio from the Ground Up](#rf-physics)",
+   "why": "C45"
+  },
+  {
+   "file": "chapters/ch_rf_05_nrf.py",
+   "old": "explained in [Know Your Wi-Fi Adapter](#rfdev-alfa/evidence)",
+   "new": "explained in [Radio from the Ground Up](#rf-physics)",
+   "why": "C45"
+  },
+  {
+   "file": "chapters/ch_rf_03b_signals.py",
+   "old": "In [BLE and 802.15.4, Layer by Layer](#rfdev-layers) you will find each of them again.",
+   "new": "In [Bluetooth and Bluetooth Low Energy](#ble/ble-phy) and [Zigbee, Thread and Matter](#lowpower/wpan-phy) you will find the first two again.",
+   "why": "C19: two chapters now; neither of them shows the sync word of Ethernet"
+  },
+  {
+   "file": "chapters/ch_rf_03b_signals.py",
+   "old": "[eight symbols for a bit](#rfdev-layers/ble-phy)",
+   "new": "[eight symbols for a bit](#ble/ble-phy)",
+   "why": "C19"
+  },
+  {
+   "file": "chapters/ch_rf_05_nrf.py",
+   "old": "The newer rule looks random but is also computed from values in the connection. [BLE and 802.15.4, Layer by Layer](#rfdev-layers/ble-hop) calculates both.",
+   "new": "The newer rule looks random but is also computed from values in the connection. [Bluetooth and Bluetooth Low Energy](#ble/ble-hop) calculates both.",
+   "why": "C19"
+  },
+  {
+   "file": "chapters/ch_rf_05_nrf.py",
+   "old": "What the sniffer *delivers* you read in [BLE and 802.15.4, Layer by Layer](#rfdev-layers), from the chips on the air up to the door lock’s command.",
+   "new": "What the sniffer *delivers* you read in [Bluetooth and Bluetooth Low Energy](#ble) and [Zigbee, Thread and Matter](#lowpower), from the chips on the air up to the door lock’s command.",
+   "why": "C19; Next: wltest stays right"
+  },
+  {
+   "file": "chapters/rf.py",
+   "old": "\n\n\nEVIDENCE = '''Hardware claims in these chapters carry a label. **[DS]** comes from a datasheet or official technical documentation. **[VM]** is vendor marketing. **[CR]** was reported by users, distributors or developers on public lists. **[LD]** depends on your lab: the kernel, firmware, country or room. The sources were read in December 2026. A [DS] line can go in a report with its source. A [CR] or [LD] line needs your own test first.'''\n",
+   "new": "\n",
+   "why": "C45: nobody uses the constant any more, the legend is written out in rf-physics"
+  },
+  {
+   "file": "src/ws-9-art-i.js",
+   "old": "  SC['rfdev-layers'] = function () {\n    // a write of six letters on an encrypted BLE link, byte by byte\n    var L = [['radio', 5, 'mu3'], ['link', 2, 'c'], ['L2CAP', 4, 'ok'], ['ATT', 3, 'b'], ['', 6, 'a'], ['MIC', 4, 'warn'], ['CRC', 3, 'mu3']], o = '', x = 34, k = 0, mid = 0;\n    L.forEach(function (l, q) { var x0 = x; range(l[1]).forEach(function (i) { o += group(box(x, 96, 23.5, 34, l[2], 4, l[2] === 'warn' ? 'opacity=\".75\"' : '') + (q === 4 ? text(x + 11.7, 118, 'unlock'[i], 'tp mid', 'style=\"font-size:16px\"') : ''), 'pop', delay(k * 0.05)); x += 25.6; k++; }); if (q === 4) mid = (x0 + x) / 2; else o += text((x0 + x - 2) / 2, 148, l[0], 'tx mid', 'style=\"font-size:12px\"') + text((x0 + x - 2) / 2, 164, l[1], 'tb mid', 'style=\"font-size:12px\"'); });\n    o += box(mid - 62, 18, 124, 40, 'a', 20) + text(mid, 43, 'unlock', 'tp mid', 'style=\"font-size:17px\"') + path('M' + n(mid) + ' 60V90', 'sa w3 flow') + text(mid, 148, 'the message', 'ta mid', 'style=\"font-size:12px\"') + text(mid, 164, 6, 'ta mid', 'style=\"font-size:12px\"');\n    return o + text(34, 34, 'six letters,', 'tb', 'style=\"font-size:15px\"') + text(34, 54, '27 bytes on the air', 'tb', 'style=\"font-size:15px\"') + text(726, 34, '216 µs of radio time', 'tx end');\n  };\n\n",
+   "new": "",
+   "why": "C19: the drawing is dropped, see \"art\"; test/artviz.py wants a caption for every scene"
+  },
+  {
+   "file": "test/wireless.py",
+   "old": "'ch_rf_05_nrf', 'ch_rf_05b_layers', 'ch_rf_06_capstone'",
+   "new": "'ch_rf_05_nrf', 'ch_rf_06_capstone'",
+   "why": "C19: the file is gone"
+  },
+  {
+   "file": "test/rf.py",
+   "old": "# the ten chapters that came with the instruments\nNEW = ['rf-physics', 'rfdev-alfa', 'rfdev-stack', 'rfdev-wifimon', 'sdr-basics', 'sdr-signals', 'sdr-decode', 'rfdev-nrf', 'rfdev-layers', 'rf-capstone']",
+   "new": "# the nine chapters that came with the instruments and are still chapters\nNEW = ['rf-physics', 'rfdev-alfa', 'rfdev-stack', 'rfdev-wifimon', 'sdr-basics', 'sdr-signals', 'sdr-decode', 'rfdev-nrf', 'rf-capstone']",
+   "why": "C19"
+  },
+  {
+   "file": "test/rf.py",
+   "old": "'ble', 'lowpower', 'rfdev-layers', 'lora',",
+   "new": "'ble', 'lowpower', 'lora',",
+   "why": "C19"
+  },
+  {
+   "file": "test/rf.py",
+   "old": "the 25 command cards of the ten instrument chapters",
+   "new": "the 25 command cards of the nine instrument chapters",
+   "why": "C19: the absorbed chapter had no card"
+  },
+  {
+   "file": "test/rf.py",
+   "old": "# Code printed in \"BLE and 802.15.4, Layer by Layer\", run against published sample values.",
+   "new": "# Code printed in the chapters on Bluetooth LE and on Zigbee, Thread and Matter, run against published sample values.",
+   "why": "C19"
+  },
+  {
+   "file": "test/rf.py",
+   "old": "def lesson(marker):\n    code = next(b['code'] for b in mine['rfdev-layers']['blocks']",
+   "new": "def lesson(chapter, marker):\n    code = next(b['code'] for b in next(c for c in book['chapters'] if c['id'] == chapter)['blocks']",
+   "why": "C19"
+  },
+  {
+   "file": "test/rf.py",
+   "old": "hop = lesson('def rule2')",
+   "new": "hop = lesson('ble', 'def rule2')",
+   "why": "C19"
+  },
+  {
+   "file": "test/rf.py",
+   "old": "chips = lesson('def pattern')",
+   "new": "chips = lesson('lowpower', 'def pattern')",
+   "why": "C19"
+  },
+  {
+   "file": "test/rfviz.py",
+   "old": "'sdr-decode', 'rfdev-nrf', 'rfdev-layers', 'rf-capstone']",
+   "new": "'sdr-decode', 'rfdev-nrf', 'rf-capstone']",
+   "why": "C19"
+  },
+  {
+   "file": "test/rfviz.py",
+   "old": "('rfdev-layers', 'rflayers', layers)",
+   "new": "('lowpower', 'rflayers', layers)",
+   "why": "C19: the lab stands in lowpower/stack"
+  },
+  {
+   "file": "apps/tui/test/core.test.ts",
+   "old": "\"ble\", \"lowpower\",\n    \"rfdev-layers\", \"lora\",",
+   "new": "\"ble\", \"lowpower\",\n    \"lora\",",
+   "why": "C19"
+  },
+  {
+   "file": "test/navviz.py",
+   "old": "ITEMS = 1343",
+   "new": "ITEMS = 1342",
+   "why": "One practice item fewer: rfdev-layers-ex-ad is merged into ble-ex-ad. Subtract one from whatever stands there if another group has changed the number."
+  }
+ ],
+ "placements": {
+  "file": "data/placements.json",
+  "remove": [
+   [
+    "move",
+    "rfdev-layers"
+   ],
+   [
+    "art",
+    "rfdev-layers"
+   ]
+  ],
+  "sections": {
+   "Low-power networks": [
+    "ble",
+    "lowpower",
+    "lora",
+    "rfdev-nrf"
+   ]
+  },
+  "add": {},
+  "also": "nothing changes",
+  "why": "The chapter is absorbed. The build stops until the entries are gone. No lab under add changes: the ones of wifi stand under wpa2 and enterprise, which keep their place."
+ },
+ "redirects": {
+  "rfdev-layers": "lowpower",
+  "rfdev-layers/stacks": "lowpower/stack",
+  "rfdev-layers/ble-link": "ble/connect",
+  "rfdev-layers/ble-phy": "ble/ble-phy",
+  "rfdev-layers/ble-crc": "ble/ble-crc",
+  "rfdev-layers/ble-ad": "ble/ble-ad",
+  "rfdev-layers/ble-seq": "ble/ble-seq",
+  "rfdev-layers/ble-hop": "ble/ble-hop",
+  "rfdev-layers/ble-timing": "ble/ble-timing",
+  "rfdev-layers/ble-att": "ble/ble-att",
+  "rfdev-layers/wpan-phy": "lowpower/wpan-phy",
+  "rfdev-layers/wpan-mac": "lowpower/wpan-mac",
+  "rfdev-layers/csma": "lowpower/csma",
+  "rfdev-layers/zigbee-up": "lowpower/zigbee-up",
+  "rfdev-layers/thread-up": "lowpower/thread-up",
+  "rfdev-layers/diagnose": "wltest/diagnose",
+  "rfdev-layers/practice": "lowpower/check",
+  "rfdev-layers/rfdev-layers-ex-ad": "ble/ble-ex-ad",
+  "rfdev-layers/rfdev-layers-ex-resend": "ble/rfdev-layers-ex-resend",
+  "rfdev-layers/rfdev-layers-ex-shape": "ble/rfdev-layers-ex-shape",
+  "rfdev-layers/rfdev-layers-ex-fcf": "lowpower/rfdev-layers-ex-fcf",
+  "rfdev-layers/rfdev-layers-checkpoint": "lowpower/rfdev-layers-checkpoint",
+  "rfdev-layers/glossary-and-next-steps": "lowpower/glossary-and-next-steps",
+  "rfdev-wifimon/machdr": "wifi/machdr",
+  "rfdev-wifimon/rfdev-wifimon-ex-type": "wifi/rfdev-wifimon-ex-type",
+  "rf-capstone/severity": "wltest/severity"
+ },
+ "ledger_changes": [
+  {
+   "old": "9bf88ab4d073,paragraph,rfdev-layers,rfdev-layers,merged,\"The sniffer comes later now: \"\"a sniffer\"\" instead of \"\"your sniffer\"\"\"",
+   "new": "9bf88ab4d073,paragraph,rfdev-layers,ble/ble-att,merged,\"C19: its first half opens the subsection on ATT; the second half introduced the absorbed chapter\""
+  },
+  {
+   "old": "c7531d020d52,paragraph,rfdev-layers/glossary-and-next-steps,rfdev-layers/glossary-and-next-steps,merged,\"Closing paragraph, written for the new order: it leads to LoRa and LoRaWAN\"",
+   "new": "c7531d020d52,paragraph,rfdev-layers/glossary-and-next-steps,lowpower/glossary-and-next-steps,merged,\"C19: the way to LoRa and the first sentence stand there; \"\"leave out what you cannot support\"\" is the theme of rf-capstone itself\""
+  }
+ ],
+ "art": [
+  {
+   "lab": "669e4c18eaf1",
+   "chapter": "rfdev-layers",
+   "decision": "dropped",
+   "why": "The scene SC['rfdev-layers'] showed the same layers as the lab rflayers, which stands in lowpower/stack now, and counted 27 bytes and 216 µs where the lab and the text count 28 and 224 (E244). test/artviz.py wants a scene for each caption, so the follow entries take the scene out of src/ws-9-art-i.js together with the caption in data/placements.json."
+  }
+ ],
+ "locked": [
+  {
+   "box": "danger 'Receive only what you may receive' (baseline 2d1c21a88b7f, from the opening of rfdev-layers)",
+   "chapter": "lowpower",
+   "old": "stood in the opening of rfdev-layers",
+   "new": "stands in the opening of lowpower, word for word",
+   "why": "The blueprint proposes to delete it, because the warn box of lowpower and the other radio chapters say the same. lowpower therefore has two boxes on permission in a row now. Deleting one needs Gotti's yes (D13). Proposal: keep the warn box of lowpower, delete this one."
+  },
+  {
+   "box": "gotcha '“Secured: False” does not mean unencrypted' (6c40bb832146)",
+   "chapter": "lowpower",
+   "old": "rfdev-layers/wpan-mac",
+   "new": "lowpower/wpan-mac, word for word",
+   "why": "Only the place changed. E242 is about its text and still waits."
+  }
+ ],
+ "errata": [
+  {
+   "id": "E234",
+   "where": "wifi/pmf",
+   "note": "wifi/machdr now says that real stations keep separate counters for the priority classes. The passage in wifi/pmf that E234 names still reads as if there were one counter, so the two places disagree until E234 is corrected."
+  },
+  {
+   "id": "E238",
+   "where": "was rfdev-wifimon/machdr, now wifi/machdr",
+   "note": "The wrong reference is left out in the merge, with a ledger row. Can be closed."
+  },
+  {
+   "id": "E239",
+   "where": "lowpower/replay-counters-and-the-receiver",
+   "note": "The sentence with '20 seconds' stays where it was, unchanged."
+  },
+  {
+   "id": "E240",
+   "where": "was rfdev-layers/wpan-mac",
+   "note": "The sentence is left out. Packet 5 of the capture carries the long source address in the network header."
+  },
+  {
+   "id": "E241",
+   "where": "was rfdev-layers/zigbee-up",
+   "note": "The sentence is left out. Correct would be: only the two source addresses (MAC and network) show that a router has relayed the frame."
+  },
+  {
+   "id": "E242",
+   "where": "now lowpower/wpan-mac",
+   "note": "Locked box, moved word for word, not corrected."
+  },
+  {
+   "id": "E243",
+   "where": "now lowpower/thread-up",
+   "note": "Table moved unchanged, not corrected."
+  },
+  {
+   "id": "E244",
+   "where": "was the drawing of rfdev-layers",
+   "note": "The drawing is gone. Can be closed."
+  },
+  {
+   "id": "E246",
+   "where": "wltest/report",
+   "note": "The example cell no longer says 'High ... opens with the recorded session'. It says medium and links to wltest/severity. Can be closed."
+  },
+  {
+   "id": "E247",
+   "where": "now wltest/severity",
+   "note": "The two judgements agree now (medium). The table moved unchanged: 'An active attacker present at pairing' is too narrow: with Just Works in LE Legacy pairing a passive recording is enough."
+  },
+  {
+   "id": "E249",
+   "where": "wltest/matrix",
+   "note": "Unchanged."
+  }
+ ],
+ "questions": [
+  "lowpower has two boxes on permission in a row now. May the danger box that came from rfdev-layers go? It is locked, see 'locked'.",
+  "wltest/report gave the lock 'High ... opens with the recorded session' as its example, and wltest/severity (from rf-capstone) judges the same lock 'medium'. The example now follows the table. Which severity should the book teach? It depends on E247.",
+  "wltest measures 55 minutes, half of its old 100, although two sections came in. The old figure was not measured. Keep it as a chapter of its own?"
+ ],
+ "phase4": [
+  "lowpower/joining-in-the-capture says 'the secret arrives next', but the capture has no transport key message. One sentence should say so.",
+  "lowpower: 6LoWPAN is introduced in the opening of thread and again in thread-up. One of the two could be shorter.",
+  "lowpower: the join is told in wpan-mac (decoder) and in joining-in-the-capture (field map). Both are needed, but the second could refer back.",
+  "AES-CMAC and 'Sigma-style' are used without an explanation."
+ ],
+ "generated": [
+  "README.md and docs/wiki: the number of chapters goes from 188 to 187 and rfdev-layers leaves the tables (docs/wiki/Curriculum-and-Book-Map.md, docs/wiki/Learn-to-Code-and-Interactive-Labs.md). tools/sync_docs.py writes them.",
+  "The map in the Welcome chapter (consistency M11): tools/consistency.py --fix, or tools/add_v3_updates.py."
+ ]
+}

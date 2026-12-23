@@ -1,6 +1,6 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 2 of 10. Fixture: labs/rf/adapter_reports.json. Lab: rfadapter (src/ws-9-rf.js).
+# Fixture: labs/rf/adapter_reports.json. Lab: rfadapter (src/ws-9-rf.js).
 R = data('adapter_reports.json')['reports']
 LS = R[0]['lsusb']
 
@@ -11,6 +11,7 @@ blocks = [
     no_hardware('The adapter reports below are written in the shape of real tool output.'),
 
     H2('How sure is each fact?', 'evidence'),
+    P('''You know the labels [DS], [VM], [CR] and [LD] from [Radio from the Ground Up](#rf-physics). Here they decide what you may claim about this adapter. The sources were read in December 2026. A [DS] line can go in a report with its source. A [CR] or [LD] line needs your own test first.'''),
     TABLE(['Fact about the AWUS036AXML', 'Evidence'], [
         ['MediaTek MT7921AUN chip; 802.11a/b/g/n/ac/ax, two streams; Bluetooth 5.2', '[DS] Alfa product page'],
         ['20 and 40 MHz channels at 2.4 GHz; 20, 40 and 80 MHz at 5 and 6 GHz', '[DS] Alfa product page'],
@@ -408,7 +409,7 @@ On 5.15 the USB layer sees the device, so lsusb works, but the mt7921u driver on
 
 CHAPTER = chapter('rfdev-alfa', 'Know Your Wi-Fi Adapter: Alfa AWUS036AXML',
                   'Take a Wi-Fi 6E adapter apart: radio, link rates, channels, USB identity and declared modes, and tell a claim from a proven capability',
-                  'rf-physics', 110,
+                  'rf-physics', 120,
                   ['Trace a frame through the adapter and name the places where it can be lost', 'Work out an 802.11ax link rate and test a marketing number', 'Identify a Wi-Fi chip family from its USB ID, and say what the ID does not prove', 'Follow the layers from USB to iw and find the one that is broken', 'Read interface modes and the regulatory domain', 'Label a hardware claim by the evidence behind it'],
                   blocks, [('VID:PID', 'the USB vendor and product numbers a device reports'), ('regulatory domain', 'the kernel’s table of channels and power allowed in a country'), ('no-IR', 'a channel flag: listen, but do not transmit until an access point has been heard'),
                            ('nl80211', 'the Linux interface that iw and other tools use to talk to Wi-Fi drivers'), ('mac80211', 'the Linux code that handles 802.11 frames for many Wi-Fi drivers'), ('firmware blob', 'a program file the driver loads into a chip when it starts'), ('OFDM', 'sending many slow streams side by side on narrow subcarriers'), ('MCS', 'modulation and coding scheme: a number that fixes bits per subcarrier and error correction'), ('spatial stream', 'one of several independent signals sent at once from different antennas'), ('resource unit', 'a group of subcarriers given to one station in Wi-Fi 6'),
