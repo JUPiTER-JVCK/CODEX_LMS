@@ -1,0 +1,65 @@
+{
+ "unit": "U02c",
+ "chapters": ["pipes", "text"],
+ "ledger": [
+  "f9a63c95928c,table,text/mistakes,text/mistakes,merged,E052 the symptom row now shows awk with the program in double quotes",
+  "pipes-ex-silence-the-noise,exercise,pipes/practice,pipes/practice,changed,E049 the explanation says the pipe is connected before 2> /dev/null applies",
+  "pipes-pr-log-triage-kit,project,pipes/practice,pipes/practice,changed,Step 4 explains the ${1:?usage} line and links to scripting",
+  "text-ex-status-code-histogram,exercise,text/practice,text/practice,changed,The task says the recipes built this pipeline once and asks the reader to rebuild it",
+  "cmd-grep grep,card,text/grep,text/commands,changed,British spelling for colour in prose only"
+ ],
+ "errata": {
+  "fixed": [
+   "E049 (pipes/practice, Silence the noise): proved by POSIX Shell Command Language 2.9.2 (the pipeline is assigned before any redirection) and a test run: `ls nothing.txt 2>&1 | wc -l` prints 1 in bash and in sh, so 2>&1 is applied after the pipe exists. The explanation now says the pipe is connected first.",
+   "E050 (pipes/pipes): proved by a test run, `(printf 'b\\n'; sleep 2; printf 'a\\n') | sort` prints both lines together after two seconds, and by the sort card in text. The bullet now limits the one-buffer rule to the pipes and says that sort must read all of its input.",
+   "E052 (text/mistakes): proved by a test run, `echo 'a b' | awk \"{print $1}\"` prints the whole line when $1 is empty, while single quotes print `a`. The symptom now shows double quotes. Ledger row above.",
+   "E053 (text/model, mac box, not locked): proved by a test run with GNU cut 9.4, `cut -d'::'` fails with 'the delimiter must be a single character'. The point leaves the list of differences and a sentence says both systems accept only one character."
+  ],
+  "left": [
+   "E031 (text, card xxd, Windows line endings): not fixed. xxd is not installed here, so no test run. The computers card (pairs of bytes) supports the suspicion. Suggested fix, untested: `xxd -p -c 1 {{file}} | grep -c '^0d$'` counts carriage returns.",
+   "E051 (text-ex-the-noisiest-hour): not fixed, because the right fix is a choice. Run against the lab access.log with mawk, four minutes tie at 4 requests (09:21, 09:32, 09:40, 09:44), so 'which minute' has no single answer and head -1 picks one by sort order. Per hour the answer is unique (09 with 92 requests, 10 with 28). Suggest changing the task to the hour and keeping the title, or keeping the minute and asking for all minutes with the highest count."
+  ],
+  "new": [
+   "pipes/practice, project pipes-pr-log-triage-kit, step 4: 'Put the three commands in triage.zsh', but the script holds only the first two (top clients, status codes); step 3 (suspicious probes) is missing. The skills list names xargs, which the project never uses. Read in the chapter.",
+   "pipes/redirection, mac box: the new sentence says zsh stops with a 'file exists' error when NO_CLOBBER is on. The exact message (zsh: file exists: good.txt) is from memory; zsh is not installed here."
+  ]
+ },
+ "placements": "None. The art and labs keep their section IDs. Rebuild dist and sync the documents: time, sections and cards of pipes and text changed in toc.json.",
+ "redirects": {},
+ "glossary": "No terms added. New bold terms explained in the text that the lead may want in the glossary: pipes: redirection, here-document, here-string, status code (also in http), control operator (exists); text: locale, quantifier, JSON (home is code-dicts), PCRE.",
+ "later": [
+  "pipes and text have no See it for real section.",
+  "C22: the xxd card in text still stands (cmd-xxd-text). The audit proposes a link to computers/tools instead; the prose now links there. The card's carriage-return hint and its example (E031) would need a home if the card goes.",
+  "scripting: an exercise that turns triage.zsh from pipes into a tool with options (U02b Later).",
+  "text/shape covers eleven tools but its heading names six."
+ ],
+ "headings": {
+  "pipes/order-matters": "Order matters -> Redirection order: left to right",
+  "pipes/toolbox": "The toolbox you pipe through -> Pipeline stages: the toolbox you pipe through",
+  "pipes/the-five-stage-recipe": "The five-stage recipe -> The five-stage recipe: produce, filter, extract, count, rank",
+  "pipes/why-the-leading-spaces": "Why the leading spaces? -> Padded counts: why the leading spaces?",
+  "pipes/handover": "Output as input: three ways to hand data over -> xargs, `$( )` and `<( )`: output as input (U02a audit)",
+  "pipes/control": "Exit codes and control operators -> Exit status and control operators (one word for one thing)",
+  "text/the-pieces": "The pieces -> Regex syntax: the pieces",
+  "text/greedy-and-lazy": "Greedy and lazy -> Greedy and lazy quantifiers",
+  "text/the-three-flavours-you-will-meet": "The three flavours you will meet -> Regex flavours: the three you will meet",
+  "text/one-liner-idioms": "One-liner idioms -> awk one-liner idioms",
+  "text/csv-math": "CSV math -> Arithmetic on CSV columns"
+ },
+ "facts": {
+  "pipes/opening": "New situation from the end of files: find with Permission denied noise. The three channels and the claim about the most valuable skill stay.",
+  "pipes/redirection": "The truncation of > (sort data.txt > data.txt), >> for logs, < keeping the name out of wc, here-documents and here-strings, &> and |& now stand in the lesson; all come from the cards, which remain in Command reference. The NO_CLOBBER bullet says what a reader with the zsh-basics options sees.",
+  "pipes/pipes": "E050. Status code classes explained at first use (U02b audit, model row); 404 example.",
+  "pipes/toolbox": "awk '{print $7}' and sort -rn explained where first used (U02a audit). The rule that uniq merges adjacent duplicates stays.",
+  "pipes/handover": "xargs (-0 with -print0, -n 1, -I {}, -t), $( ) with quoting, <( ) with /dev/fd and tee -a now taught in prose from the cards. 'three' survives in 'three adapters'; the heading lost 'three ways'.",
+  "pipes/control": "echo $? and rc=$? from the card, && stopping cd after a failed mkdir, equal precedence of && and ||. The warn box is unchanged.",
+  "pipes/practice": "E049 is the only lost 'before', on purpose.",
+  "pipes/sim and next": "Reviewed the 43% reduction of sim: the closing link moved to Key terms and what comes next. 'only named' is now 'came from the toolbox table with little explanation'.",
+  "text/model": "E053 is the only lost 'not'. Field 9 and 10 explained with a link to pipes/reading-a-pipeline.",
+  "text/grep": "Reviewed the 44% reduction: it is the grep card, now in Command reference with every flag, example and caveat. The prose teaches -i -n -c -v (from the example), -o -w -F -f -h -l -r, the three exit statuses, -q and the lines-not-matches rule of -c. The context flags -A -B -C, --include, -- and --color stay in the card only.",
+  "text/order, shape, sed, awk, tools": "Each moved card is summarised in prose; all options and examples remain in the cards. New limiting words (only, never, must, unless) come from the card texts.",
+  "text/mistakes": "E052 is the only lost code.",
+  "text/sim and next": "Reviewed the 37% reduction: the closing link and netcheck.zsh moved to Key terms and what comes next."
+ },
+ "time": "pipes 65 -> 71, text 75 -> 132 by tools/restructure.py time after the edit (text was 123 before the edit; the prose that replaces inline cards adds nine minutes)."
+}

@@ -4,7 +4,7 @@
  "sub": "grep, sort, sed, awk, jq and friends: reshape any text into the answer you need",
  "part": "zsh",
  "num": "",
- "time": 75,
+ "time": 132,
  "level": "core",
  "goals": [
   "Select lines with grep and write regular expressions in BRE, ERE and Python-style flavours",
@@ -18,7 +18,17 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Almost everything a computer tells you arrives as text: logs, command output, configuration files, CSV exports, API responses. The tools in this chapter treat that text as data. You will select the lines you care about, cut out the fields that matter, count and rank them, and print the result in the shape the next command expects. By the end you will be able to answer questions like \"which client hammered the server, how many bytes did it pull, and in which minute?\" with one line of shell, and you will know which tool to reach for first.",
+   "text": "In [Streams, Redirection & Pipes](#pipes) you ranked the paths behind the 404 errors in one line, with `grep`, `awk`, `sort` and `uniq` doing the work unexplained. Now ask a harder question of the same log: which client hammered the server, how many bytes did it pull, and in which minute?",
+   "line": 14
+  },
+  {
+   "t": "p",
+   "text": "Almost everything a computer tells you arrives as text: logs, command output, configuration files, CSV exports and API responses. The tools in this chapter treat that text as data. You will select the lines you care about, cut out the fields that matter, count and rank them, and print the result in the shape the next command expects.",
+   "line": 14
+  },
+  {
+   "t": "p",
+   "text": "By the end you will be able to answer questions like the one above with one line of shell, and you will know which tool to reach for first.",
    "line": 14
   },
   {
@@ -51,6 +61,11 @@
    "lang": "ascii",
    "attrs": {},
    "code": " access.log  (one record per line)\n ┌────────────────────────────────────────────────────────────────────────────────────────────┐\n │ 45.33.32.156 - - [07/Oct/2026:09:14:08 +0000] \"GET /api/v1/orders HTTP/1.1\" 404 782 \"-\" ...│ \n └────────────────────────────────────────────────────────────────────────────────────────────┘\n     $1           $2 $3 $4                $5      $6   $7               $8      $9  $10\n   client IP                    time     tz     method  path             proto  status bytes\n\n awk splits on runs of whitespace:  $1=45.33.32.156   $7=/api/v1/orders   $9=404   $10=782\n cut -d' ' counts every single space, so empty fields appear if there are doubled spaces",
+   "line": 23
+  },
+  {
+   "t": "p",
+   "text": "Field 9 holds the status code, the web server's verdict on the request, explained in [Reading a pipeline](#pipes/reading-a-pipeline). Field 10 holds the number of bytes the server sent back.",
    "line": 23
   },
   {
@@ -112,7 +127,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "macOS ships the BSD versions of these programs. Most flags in this chapter work on Linux too, but a few differ: `sed -i` needs an empty suffix argument (`sed -i '' ...`), `grep -P` does not exist, `cut` cannot split on a multi-character delimiter, and `awk` is the minimalist \"one true awk\", which lacks GNU extras such as `gensub`, `asort` and `strftime`. Everything below is written for the macOS versions. If you install GNU tools with Homebrew they appear with a `g` prefix (`gsed`, `gawk`, `ggrep`) so that they never shadow the system ones.",
+     "text": "macOS ships the BSD versions of these programs. Most flags in this chapter work on Linux too, but a few differ: `sed -i` needs an empty suffix argument (`sed -i '' ...`), `grep -P` does not exist, and `awk` is the minimalist \"one true awk\", which lacks GNU extras such as `gensub`, `asort` and `strftime`. On both systems `cut` accepts only a single-character delimiter. Everything below is written for the macOS versions. If you install GNU tools with Homebrew they appear with a `g` prefix (`gsed`, `gawk`, `ggrep`) so that they never shadow the system ones.",
      "line": 1
     }
    ],
@@ -127,7 +142,12 @@
   },
   {
    "t": "p",
-   "text": "`sort`, `grep -i` and character ranges all consult the locale. In a UTF-8 locale `sort` compares according to language rules (case is mostly ignored at first, punctuation may be skipped). In the **C locale** it compares raw byte values, which is faster and predictable. Prefix a command with `LC_ALL=C` to switch for that one command: `LC_ALL=C sort file`. Use it when the order must be identical across machines or when a script behaves differently in Terminal and in `cron`.",
+   "text": "The **locale** is the set of language and character settings that programs read from variables such as `LANG` and `LC_ALL`. `sort`, `grep -i` and character ranges all consult it. In a UTF-8 locale `sort` compares according to language rules: case is mostly ignored at first, and punctuation may be skipped.",
+   "line": 53
+  },
+  {
+   "t": "p",
+   "text": "In the **C locale** `sort` compares raw byte values, which is faster and predictable. Prefix a command with `LC_ALL=C` to switch for that one command: `LC_ALL=C sort file`. Use it when the order must be identical across machines, or when a script behaves differently in Terminal and in `cron`.",
    "line": 53
   },
   {
@@ -154,7 +174,12 @@
   },
   {
    "t": "p",
-   "text": "`grep` has three pattern dialects, chosen by flag, and mixing them up is the number one cause of \"my regex does nothing\":",
+   "text": "`-i` ignores case, `-n` puts the line number in front of each match, `-c` prints only the number of matching lines and `-v` inverts the test, keeping the lines that do not match. The last command combines `-v` with an extended pattern to drop the underline and the blank lines of `notes.txt`.",
+   "line": 59
+  },
+  {
+   "t": "p",
+   "text": "`grep` has three pattern dialects, chosen by flag. Mixing them up is the most common cause of \"my regex does nothing\":",
    "line": 67
   },
   {
@@ -190,6 +215,16 @@
    "line": 76
   },
   {
+   "t": "p",
+   "text": "A few more flags turn `grep` from a filter into an extractor and a search tool. `-o` prints only the matching part of each line, one match per line, which pulls addresses, URLs or numbers out of messy text. `-w` matches whole words only. `-F -f ips.txt` reads fixed strings from a file and keeps every line that contains any of them. With several files `grep` names the file in front of each line: `-h` drops the names, `-l` prints only the names of files that match, and `-r` searches a whole directory tree.",
+   "line": 76
+  },
+  {
+   "t": "p",
+   "text": "`grep` also answers through its exit status: 0 when a line matched, 1 when none did and 2 on an error such as an unreadable file. `-q` prints nothing at all, so `grep -q ERROR notes.txt && echo \"problems found\"` uses `grep` purely as a test. Remember that `-c` counts matching lines, not matches: a line with three hits counts once.",
+   "line": 76
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Regular expressions",
@@ -198,13 +233,13 @@
   },
   {
    "t": "p",
-   "text": "A **regular expression** (regex) is a small language for describing sets of strings. `grep`, `sed`, `awk`, `less`, your editor and Python's `re` module all use it, with minor dialect differences. Learn it once and it pays off for the rest of your career.",
+   "text": "A **regular expression** (regex) is a small language for describing sets of strings. `grep`, `sed`, `awk`, `less`, your editor and Python's `re` module all use it, with minor differences of dialect. Learn it once and it pays off for the rest of your career.",
    "line": 134
   },
   {
    "t": "h",
    "level": 3,
-   "text": "The pieces",
+   "text": "Regex syntax: the pieces",
    "id": "the-pieces",
    "line": 136
   },
@@ -301,7 +336,7 @@
   },
   {
    "t": "p",
-   "text": "Precedence works the way arithmetic does: repetition binds tightest, then concatenation, then alternation. `ab|cd` means `(ab)|(cd)`, and `ab*` means `a(b*)`. Use parentheses to group.",
+   "text": "Precedence works the way arithmetic does: repetition binds tightest, then concatenation, then alternation. `ab|cd` means `(ab)|(cd)`, and `ab*` means `a(b*)`. Use parentheses to group. The anatomy below reads the address pattern that appears later in this chapter.",
    "line": 155
   },
   {
@@ -322,20 +357,30 @@
   {
    "t": "h",
    "level": 3,
-   "text": "Greedy and lazy",
+   "text": "Greedy and lazy quantifiers",
    "id": "greedy-and-lazy",
    "line": 162
   },
   {
    "t": "p",
-   "text": "Quantifiers are **greedy**: they take as much as they can and give back only if the rest of the pattern fails. On the line `\"GET /a HTTP/1.1\" 200 \"-\"`, the pattern `\".*\"` matches from the first quote to the **last** one, not to the next one. Fixes that work everywhere: exclude the delimiter with a negated class, `\"[^\"]*\"`. In Python and PCRE you can also use the lazy form `\".*?\"`. BRE and ERE have no lazy quantifier, which is one more reason to prefer negated classes.",
+   "text": "A **quantifier** such as `*`, `+` or `{1,3}` says how often the item before it may repeat. Quantifiers are **greedy**: they take as much as they can and give back only if the rest of the pattern fails. On the line `\"GET /a HTTP/1.1\" 200 \"-\"`, the pattern `\".*\"` matches from the first quote to the **last** one, not to the next one.",
+   "line": 164
+  },
+  {
+   "t": "p",
+   "text": "The fix that works everywhere is to exclude the delimiter with a negated class: `\"[^\"]*\"`. In Python and PCRE you can also use the lazy form `\".*?\"`. BRE and ERE have no lazy quantifier, which is one more reason to prefer negated classes.",
    "line": 164
   },
   {
    "t": "h",
    "level": 3,
-   "text": "The three flavours you will meet",
+   "text": "Regex flavours: the three you will meet",
    "id": "the-three-flavours-you-will-meet",
+   "line": 166
+  },
+  {
+   "t": "p",
+   "text": "Three dialects cover nearly every pattern you will see: BRE and ERE, both defined by POSIX, and the Perl-compatible style (**PCRE**) that Python's `re` module also follows closely.",
    "line": 166
   },
   {
@@ -440,7 +485,7 @@
   },
   {
    "t": "p",
-   "text": "Counting things is the most common reason to reach for these tools. The core trio is `sort`, `uniq -c` and `wc -l`, and `uniq` needs sorted input because it only merges adjacent duplicates (see the gotcha in [Streams, Redirection & Pipes](#pipes)).",
+   "text": "Counting things is the most common reason to reach for these tools. The core trio is `sort`, `uniq -c` and `wc -l`. `uniq` needs sorted input because it merges only adjacent duplicates (see the gotcha in [The five-stage recipe](#pipes/the-five-stage-recipe)).",
    "line": 190
   },
   {
@@ -454,6 +499,26 @@
    "line": 192
   },
   {
+   "t": "p",
+   "text": "Read the four commands in turn. The first builds a frequency table: `uniq -c` puts the length of each run in front of the line, and `sort -rn` ranks those counts. The second uses `uniq -d`, which prints one copy of each line that occurs more than once; `-u` would print the lines that occur exactly once. The third takes the port column of `users.csv`, drops the header with `tail -n +2`, sorts the numbers and keeps the three highest. The fourth counts the lines of three files and adds a total.",
+   "line": 192
+  },
+  {
+   "t": "p",
+   "text": "`sort` compares whole lines as text unless you say otherwise, so `10` sorts before `9`; `-n` compares numbers. `-k` chooses the sort key: `-k2,2` means \"from field 2 to the end of field 2\", while `-k2` alone runs to the end of the line. `-t,` sets the field separator, `-r` reverses the order, and `-u` keeps the first line of each group of equal keys. `sort` must read all of its input before it prints the first line, so it is the one stage in a pipeline that cannot stream.",
+   "line": 192
+  },
+  {
+   "t": "p",
+   "text": "IP addresses need one numeric key per part: `sort -t. -k1,1n -k2,2n -k3,3n -k4,4n -u ips.txt`. Plain `sort -n` reads only the leading `10` of `10.0.0.5`.",
+   "line": 192
+  },
+  {
+   "t": "p",
+   "text": "`wc -l` counts newline characters, so a last line without a newline is not counted. `-w` counts words and `-c` bytes. `-m` counts characters, which differ from bytes for text such as `é`: one character, two bytes in UTF-8.",
+   "line": 192
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Shaping lines: cut, tr, paste, join, comm, diff",
@@ -462,7 +527,32 @@
   },
   {
    "t": "p",
-   "text": "These tools each do one small job. They matter because they are fast, predictable and available on every Unix machine you will ever log into, including the ones that have no `awk` scripts or Python installed.",
+   "text": "These tools each do one small job. They matter because they are fast, predictable and available on every Unix machine you will ever sign in to, including the ones that have no `awk` scripts or Python installed.",
+   "line": 302
+  },
+  {
+   "t": "p",
+   "text": "`cut` selects columns. `-d` names a single-character delimiter, such as `-d,` for a comma, and `-f` lists the fields to keep, such as `-f1,4` or `-f2-`; `-c` selects character positions instead. `cut` never merges repeated delimiters, so in text aligned with several spaces each extra space starts an empty field. Use `awk` for such text, or squeeze the spaces first with `tr -s ' '`.",
+   "line": 302
+  },
+  {
+   "t": "p",
+   "text": "`tr` works on single characters and reads only stdin. It maps each character of its first set to the character in the same position of the second, as in `tr '[:lower:]' '[:upper:]' < hosts.txt`. `-d` deletes characters, as in `tr -d '\\r'` for Windows line endings, and `-s` squeezes each run of a character into one. `tr abc xyz` maps three characters; it never replaces the word `abc`, which is a job for `sed`.",
+   "line": 302
+  },
+  {
+   "t": "p",
+   "text": "`paste` puts the lines of its inputs side by side, with a tab between them unless `-d` names another delimiter; `paste -sd, ips.txt` turns a whole file into one comma-separated line. `join` matches two inputs on a key field, like a database join. Both inputs must be sorted on that field, or `join` silently drops matches.",
+   "line": 302
+  },
+  {
+   "t": "p",
+   "text": "`comm` compares two sorted lists and prints three columns: lines only in the first, lines only in the second and lines in both. Each flag hides a column, so `comm -12` prints the lines the inputs share and `comm -23` the lines found only in the first. `diff -u` shows how to turn one file into another, in the unified format that `git diff` also uses: `-` marks a removed line and `+` an added one.",
+   "line": 302
+  },
+  {
+   "t": "p",
+   "text": "The remaining tools change how text looks. `column -t` aligns fields into a table, `rev` reverses each line, `nl` numbers lines, `fold` breaks long lines at a fixed width and `fmt` reflows paragraphs. `rev`, `cut` and `rev` again extract the last field when lines have different numbers of fields. Keep `column` for the end of a pipeline, because its padding confuses any program that reads the result. The [command reference](#text/shape-tools) has the options and examples.",
    "line": 302
   },
   {
@@ -518,7 +608,7 @@
   },
   {
    "t": "p",
-   "text": "The part before the command is an **address**: which lines the command applies to. With no address a command applies to every line.",
+   "text": "The part before a command is its **address**: the lines the command applies to. With no address a command applies to every line.",
    "line": 555
   },
   {
@@ -574,6 +664,21 @@
    "line": 567
   },
   {
+   "t": "p",
+   "text": "Read the four commands in turn: a substitution, a range of lines printed with `-n`, a substitution that keeps only capture group 1, and two deletions joined with `;`. `-n` turns off automatic printing, so only `p` prints; `sed -n '/x/p'` behaves like `grep x`.",
+   "line": 567
+  },
+  {
+   "t": "p",
+   "text": "`s` replaces only the first match on a line unless you add the `g` flag. In the replacement, `&` stands for the whole match and `\\1` to `\\9` for the capture groups. Any character can replace `/` as the delimiter, which saves escaping slashes: `s|/usr/local|/opt/homebrew|`. Without `-E`, `+`, `?`, `|` and `( )` are ordinary characters, which is the usual reason a substitution does nothing.",
+   "line": 567
+  },
+  {
+   "t": "p",
+   "text": "macOS `sed -i` edits a file in place and needs an argument after it: `sed -i '' ...` keeps no backup and `sed -i '.bak' ...` keeps one. GNU `sed` on Linux differs here, so scripts shared between the two need care. BSD `sed` also does not understand `\\n` or `\\t` in the replacement; write a tab with zsh's `$'\\t'` quoting.",
+   "line": 567
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "awk: a language for fields",
@@ -582,7 +687,7 @@
   },
   {
    "t": "p",
-   "text": "`awk` is a small programming language built for line-oriented data. A program is a list of **pattern { action }** pairs. For every input line `awk` splits the record into fields, then runs the action of each pair whose pattern matches. If you leave out the pattern the action runs for every line; if you leave out the action the default is `{ print }`.",
+   "text": "`awk` is a small programming language built for line-oriented data. A program is a list of **pattern { action }** pairs. For every input line `awk` splits the record into fields, then runs the action of each pair whose pattern matches. If you leave out the pattern, the action runs for every line; if you leave out the action, the default is `{ print }`.",
    "line": 628
   },
   {
@@ -707,6 +812,11 @@
    "line": 666
   },
   {
+   "t": "p",
+   "text": "Two pieces of syntax carry the examples below. `c[$9]++` adds one to the array element whose key is the status code, creating it at 0 the first time. `for (k in c)` runs its statement once for every key in `c`, with `k` holding the key, so `print k, c[k]` prints each status code with its count. In the third example, `p[$2] \" \" $4` joins strings simply by writing them next to each other.",
+   "line": 666
+  },
+  {
    "t": "code",
    "lang": "term",
    "attrs": {
@@ -738,13 +848,23 @@
   },
   {
    "t": "p",
-   "text": "`print a, b` joins with `OFS` and ends with a newline. `printf \"format\", args...` gives full control and prints no newline unless you add `\\n`, like the `printf` of [zsh basics](#zsh-basics): `%s` string, `%d` integer, `%.2f` two decimals, `%-15s` left-aligned in 15 columns, `%5d` right-aligned in 5.",
+   "text": "`print a, b` joins its arguments with `OFS` and ends with a newline. `printf \"format\", args...` gives full control and prints no newline unless you add `\\n`, like the `printf` of [zsh basics](#zsh-basics): `%s` string, `%d` integer, `%.2f` two decimals, `%-15s` left-aligned in 15 columns, `%5d` right-aligned in 5.",
+   "line": 681
+  },
+  {
+   "t": "p",
+   "text": "The built-in functions handle strings and numbers. String positions count from 1. `length(s)` gives the length, `substr(s, i, n)` the n characters from position i, and `split(s, arr, sep)` cuts a string into `arr[1]` to `arr[n]` and returns n; the recipes below use it to take a timestamp apart. `sub` and `gsub` replace the first or every match in place, and `match` finds a regex and sets `RSTART` and `RLENGTH`. `tolower`, `toupper` and `sprintf` work on strings, `int` and `sqrt` on numbers.",
+   "line": 681
+  },
+  {
+   "t": "p",
+   "text": "macOS ships the minimal \"one true awk\", which lacks GNU additions such as `gensub`, `asort` and `strftime`; `brew install gawk` gives you `gawk` if you need them. To pass a shell variable into a program, use `-v name=\"$value\"` instead of splicing it into the program text. The [command reference](#text/awk-tools) has examples of each.",
    "line": 681
   },
   {
    "t": "h",
    "level": 3,
-   "text": "One-liner idioms",
+   "text": "awk one-liner idioms",
    "id": "one-liner-idioms",
    "line": 759
   },
@@ -839,7 +959,27 @@
   },
   {
    "t": "p",
-   "text": "Line tools break down on nested or binary data. The tools below fill those gaps and slot into the same pipelines.",
+   "text": "Line tools break down on nested or binary data. The tools in this section fill those gaps and slot into the same pipelines.",
+   "line": 782
+  },
+  {
+   "t": "p",
+   "text": "**JSON** (JavaScript Object Notation) writes structured data as text: names and values inside curly brackets, as in `{\"host\":\"pi.lan\"}`, and lists inside square brackets. `jq` reads JSON and applies a **filter** written in its own small language. `.` is the whole document, `.name` selects a key, `.[]` unpacks every element of a list, `select(cond)` keeps the values for which a condition is true, and `|` inside the quotes passes results on, just like the shell pipe: `jq -r '.[] | select(.p == 22) | .n'`.",
+   "line": 782
+  },
+  {
+   "t": "p",
+   "text": "Use `jq -r` whenever the result feeds another command: it prints strings without their JSON quotes. Recent macOS releases may include a `jq`; `which jq` shows whether you have one, and `brew install jq` installs the current version.",
+   "line": 782
+  },
+  {
+   "t": "p",
+   "text": "`xxd`, which [How Computers Work](#computers/tools) introduced, shows the bytes of a file in hexadecimal beside their printable characters. It reveals invisible characters, such as carriage returns or a byte-order mark, that break a script. `base64` writes any bytes as printable text so that they survive channels built for text, such as HTTP headers; `base64 -d` reverses it. It is an encoding, not encryption: anyone can decode it.",
+   "line": 782
+  },
+  {
+   "t": "p",
+   "text": "`rg` (ripgrep) searches a directory tree recursively by default and skips hidden files and anything your `.gitignore` excludes. Its patterns include `\\d` and lazy quantifiers. `fzf` turns any list into an interactive menu: type to narrow it and press Enter to pass the chosen line on, as in `ping -c 2 \"$(cat hosts.txt | fzf)\"`.",
    "line": 782
   },
   {
@@ -851,7 +991,7 @@
   },
   {
    "t": "p",
-   "text": "Each recipe below is a pipeline you can build one stage at a time. Run them after every `|` until they look right.",
+   "text": "Each recipe below is a pipeline you can build one stage at a time. Run it after every `|` until the output looks right.",
    "line": 897
   },
   {
@@ -859,6 +999,11 @@
    "level": 3,
    "text": "Top talkers and a status histogram",
    "id": "top-talkers-and-a-status-histogram",
+   "line": 899
+  },
+  {
+   "t": "p",
+   "text": "Both commands follow the count-and-rank shape: extract a field, sort, count each run with `uniq -c` and rank with `sort -rn`. `column -t` aligns the second table.",
    "line": 899
   },
   {
@@ -880,7 +1025,7 @@
   },
   {
    "t": "p",
-   "text": "Counting lines is `uniq -c`. Adding a column per key needs an array:",
+   "text": "Counting lines is a job for `uniq -c`. Adding up a column for each key needs an array:",
    "line": 909
   },
   {
@@ -933,6 +1078,11 @@
    "line": 933
   },
   {
+   "t": "p",
+   "text": "`-o` prints each match on its own line and `-h` drops the file names, so `sort` sees only the matches.",
+   "line": 933
+  },
+  {
    "t": "code",
    "lang": "term",
    "attrs": {
@@ -950,8 +1100,13 @@
   {
    "t": "h",
    "level": 3,
-   "text": "CSV math",
+   "text": "Arithmetic on CSV columns",
    "id": "csv-math",
+   "line": 943
+  },
+  {
+   "t": "p",
+   "text": "The first command keeps two arrays keyed by role: the sum of the ports and the number of users. The second filters rows by a numeric field, and the third turns two column totals into a percentage.",
    "line": 943
   },
   {
@@ -1033,7 +1188,7 @@
      "`sed -i '' ...`"
     ],
     [
-     "`awk '{print $1}'` prints the whole line",
+     "`awk \"{print $1}\"` prints the whole line",
      "the shell expanded `$1` inside double quotes",
      "use single quotes around the program"
     ],
@@ -1127,7 +1282,7 @@
    "task": [
     {
      "t": "p",
-     "text": "Count the responses for each HTTP status code in `access.log`, most common first, as aligned columns.",
+     "text": "Count the responses for each HTTP status code in `access.log`, most common first, as aligned columns. The recipes built this pipeline once; rebuild it without looking.",
      "line": 1
     }
    ],
@@ -1752,7 +1907,7 @@
     "The pattern can start with `-`. Protect it with `--`: `grep -- '-v' file`."
    ],
    "notes": [
-    "macOS `grep` also understands `--color=auto`; `alias grep='grep --color=auto'` is a common `.zshrc` line, and `GREP_COLOR` changes the color (`GREP_COLORS`, with an S, is the GNU name)."
+    "macOS `grep` also understands `--color=auto`; `alias grep='grep --color=auto'` is a common `.zshrc` line, and `GREP_COLOR` changes the colour (`GREP_COLORS`, with an S, is the GNU name)."
    ],
    "line": 78
   },
@@ -3424,7 +3579,7 @@
   },
   {
    "t": "p",
-   "text": "The terminal runs the same text tools against the lab files. Missions check your output, so any correct pipeline passes. Try the awk idioms from the table above, then rebuild the recipes from memory.",
+   "text": "The terminal runs the same text tools against the lab files. Missions check your output, so any correct pipeline passes. Try the [awk one-liner idioms](#text/one-liner-idioms), then rebuild the recipes from memory.",
    "line": 1186
   },
   {
@@ -3445,7 +3600,7 @@
   },
   {
    "t": "p",
-   "text": "**Next:** [Shell Scripting](#scripting) turns these pipelines into scripts with variables, tests, loops and functions, and builds `netcheck.zsh`, your first network tool.",
+   "text": "You can now select, reshape, count and compare text with a pipeline typed at the prompt. To run the same pipeline tomorrow against another log, it needs a name, arguments and a way to fail safely. [Shell Scripting](#scripting) turns these pipelines into scripts with variables, tests, loops and functions, and builds `netcheck.zsh`, your first network tool.",
    "line": 1190
   }
  ],
@@ -3510,5 +3665,18 @@
    "def": "A sort that keeps lines with equal keys in their original order",
    "line": 1182
   }
+ ],
+ "needs": [
+  "setup",
+  "zsh-basics",
+  "pipes"
+ ],
+ "summary": [
+  "The text tools read records, usually lines, split into fields by a delimiter, and you choose a tool by the operation you need on the stream.",
+  "`grep` selects lines; use `-E` for extended regular expressions, prefer a negated class to a greedy `.*`, and remember that macOS has no `grep -P`.",
+  "`sort | uniq -c | sort -rn` builds a frequency table, while `cut`, `tr`, `paste`, `join`, `comm` and `diff` reshape and compare lines.",
+  "`sed` edits a stream one line at a time, and on macOS `sed -i` needs an argument such as `''` or `'.bak'`.",
+  "`awk` runs pattern and action pairs over fields, and its associative arrays count, sum and group by any key.",
+  "`jq` handles JSON, `xxd` and `base64` handle bytes, and every recipe is built one stage at a time."
  ]
 }
