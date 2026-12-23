@@ -4,3 +4,6 @@ a3b342033139,table,welcome/needs,welcome/needs,merged,"Same table, only the hour
 05847b37e21f,code,welcome/map,welcome/map,merged,"The map, written again by tools/add_v3_updates.py for the 18 parts"
 4ac16fa172ad,table,welcome/map,welcome/map,merged,"The table of the parts, written again by tools/add_v3_updates.py for the 18 parts"
 f22da2366774,paragraph,welcome/map,welcome/map,merged,"Same paragraph, with the new names of two parts: shell and networking, and the Python chapters"
+7ef21a8cd928,table,pr-map/large,pr-map/large,merged,"Same table with a new column: the chapter after which the project fits"
+6ce09635b3e0,table,itp-intro/map,itp-intro/map,merged,"Same table with a new column: the chapter after which the project fits"
+cdc86930a9d8,table,pr-ca,pr-ca,merged,"Same table, only Identity is now named as helpful and no longer as needed: it comes one part later"

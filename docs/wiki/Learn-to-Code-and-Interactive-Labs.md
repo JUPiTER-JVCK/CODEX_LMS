@@ -155,7 +155,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Ethical Hacking | `#hack-priv` | `hkhero`, `sim`, `hkbaseline`, `hkpath` |
 | Ethical Hacking | `#hack-modern` | `hkhero`, `hkiam`, `hkcontainer`, `hkoauth`, `apex`, `hksupply` |
 | Ethical Hacking | `#hack-blue` | `hkhero`, `hkcov`, `hkrisk`, `hkfinding`, `hkmap` |
-| Field Projects (iTERMiNAL) | `#itp-intro` | `art`, `itpmap` |
+| Field Projects (iTERMiNAL) | `#itp-intro` | `art`, `itpmap`, `projfinder` |
 | Field Projects (iTERMiNAL) | `#httpclient` | `art`, `hcpolicy`, `hcresolve`, `hcheaders`, `hcmap`, `hcwho` |
 | Field Projects (iTERMiNAL) | `#itp-magic` | `art`, `itpkit`, `itpmagic`, `itphilbert`, `poster`, `itpcrc`, `itpdsstore` |
 | Field Projects (iTERMiNAL) | `#itp-cert` | `art`, `itpkit`, `itpchain`, `itpder`, `itpfp` |
