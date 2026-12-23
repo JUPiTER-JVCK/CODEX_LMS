@@ -41,3 +41,4 @@ setup-ex-which-python3-wins,exercise,setup/practice,setup/practice,changed,"C2, 
 45e1f7fb681b,paragraph,setup/next,setup/next,merged,"C2, applied by the lead: same paragraph, PATH is no longer in computers"
 f449f1131115,paragraph,networks/link,networks/link,merged,"C33, applied by the lead: same paragraph, only the link to the bit operations leads to py-basics"
 1d6c91f0c109,list,crypto-classical/xor,crypto-classical/xor,merged,"C33, applied by the lead: same list, the Bit mask lab stands in Python Basics now"
+fc5c975c217d,paragraph,computers/encoding,computers/encoding,merged,"C33: same paragraph; it says what XOR with 0x20 does, because XOR is explained later now"
