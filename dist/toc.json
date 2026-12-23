@@ -15115,6 +15115,10 @@
    "sub": "Frames and Frame Control, joining a network, the WPA2 four-way handshake and CCMP, WPA3 (SAE, PMF, OWE), 802.1X, and a real capture to open in Wireshark and a hex viewer",
    "part": "rf",
    "section": "Wi-Fi",
+   "also": {
+    "part": "net",
+    "group": "Wireless (after Cryptography)"
+   },
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -15421,6 +15425,10 @@
    "sub": "Read a beacon capture as an instrument reading, test what an adapter really does on your kernel, and write claims that survive review",
    "part": "rf",
    "section": "Wi-Fi",
+   "also": {
+    "part": "hack",
+    "group": "Wireless"
+   },
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -15532,6 +15540,10 @@
    "sub": "BLE advertising, connections and the stack, GATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer",
    "part": "rf",
    "section": "Low-power networks",
+   "also": {
+    "part": "net",
+    "group": "Wireless (after Cryptography)"
+   },
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -15611,6 +15623,10 @@
    "sub": "The 802.15.4 mesh protocols and Matter: joining, keys, AES-CCM message protection and replay defence, with three captures to open in Wireshark and a script that decrypts, tampers and detects replay",
    "part": "rf",
    "section": "Low-power networks",
+   "also": {
+    "part": "net",
+    "group": "Wireless (after Cryptography)"
+   },
    "time": 110,
    "level": "intermediate",
    "sections": [
@@ -15745,6 +15761,10 @@
    "sub": "Long-range low-power radio: what LoRa and LoRaWAN each provide, the join and its derived keys, MIC and payload encryption, frame counters and replay, with a capture to open in Wireshark and a script that verifies it",
    "part": "rf",
    "section": "Low-power networks",
+   "also": {
+    "part": "net",
+    "group": "Wireless (after Cryptography)"
+   },
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -15914,6 +15934,10 @@
    "sub": "A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up findings",
    "part": "rf",
    "section": "Testing and reporting",
+   "also": {
+    "part": "hack",
+    "group": "Wireless"
+   },
    "time": 100,
    "level": "intermediate",
    "sections": [
@@ -16978,6 +17002,10 @@
    "title": "P01: What Is Really on This USB Stick?",
    "sub": "Identify files by their bytes, not their names; find a file hidden inside another; read a file’s shape as a picture; repair a damaged PNG from its own CRC; and read the names a folder remembers after the files are gone",
    "part": "field",
+   "also": {
+    "part": "algo",
+    "group": "Projects"
+   },
    "time": 90,
    "level": "core",
    "sections": [
@@ -17038,6 +17066,10 @@
    "title": "P02: Why Does This HTTPS Connection Fail?",
    "sub": "Build a private CA, serve one good and five broken certificates on localhost, read them as DER, and say exactly which check fails, why two tools word it differently, and what the fix on the server is; without ever turning a check off",
    "part": "field",
+   "also": {
+    "part": "cry",
+    "group": "Projects"
+   },
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -17091,6 +17123,10 @@
    "title": "P03: What Happened on the Wire?",
    "sub": "Read a short capture field by field and byte by byte: the pcap and pcapng containers, Ethernet, IPv4, UDP, DNS and TCP, the timing of each phase, and the IPv4 checksum worked by hand",
    "part": "field",
+   "also": {
+    "part": "net",
+    "group": "Projects"
+   },
    "time": 75,
    "level": "intermediate",
    "sections": [
@@ -17140,6 +17176,10 @@
    "title": "P04: What Will This Program Load and Do?",
    "sub": "Read ELF, Mach-O and PE files without running them: what each will load, which sections are code and which are data, where something is packed, what an ad-hoc signature proves, and what mangled names reveal; then find what a tampered copy changes",
    "part": "field",
+   "also": {
+    "part": "sec",
+    "group": "Projects"
+   },
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -17189,6 +17229,10 @@
    "title": "P05: What Does This Phishing Kit Hide?",
    "sub": "Read a phishing email as a mail server, its link as a browser, and its attachment as its author hoped nobody would: authentication results, a user-info and Punycode trick, four layers of encoding, a single-byte XOR, and a JWT signed with the kit’s own secret",
    "part": "field",
+   "also": {
+    "part": "hack",
+    "group": "Projects"
+   },
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -17242,6 +17286,10 @@
    "title": "P06: What Is Listening, and Who Can Reach It?",
    "sub": "List every listening port on your own Mac, containers and lab hosts, read its bind address as a reach, compare what is with what should be, and fix the gaps; with an optional Proxmox layer",
    "part": "field",
+   "also": {
+    "part": "sec",
+    "group": "Projects"
+   },
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -17291,6 +17339,10 @@
    "title": "P07: How Do I Reach the Machine I Cannot Reach?",
    "sub": "Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg",
    "part": "field",
+   "also": {
+    "part": "net",
+    "group": "Projects"
+   },
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -17350,6 +17402,10 @@
    "title": "P08: Make the Terminal Do the Boring Part",
    "sub": "Drive iTERMiNAL from a dependency-free Python client over its local socket API, record its events, write a browser smoke test, and account for every lock that keeps the API safe",
    "part": "field",
+   "also": {
+    "part": "web",
+    "group": "Projects"
+   },
    "time": 120,
    "level": "advanced",
    "sections": [
@@ -17404,6 +17460,10 @@
    "title": "P09: Get the Data Out of the Page",
    "sub": "Extract a catalogue from a lab bookshop on your own Mac: read robots.txt and the sitemap, select fields with CSS and XPath, prefer structured data, crawl within stated bounds, and deliver a checked table",
    "part": "field",
+   "also": {
+    "part": "web",
+    "group": "Projects"
+   },
    "time": 90,
    "level": "intermediate",
    "sections": [
@@ -17453,6 +17513,10 @@
    "title": "P10: Something Is Wrong on This Machine",
    "sub": "Work a two-part incident from start to finish: a password spray that succeeded, read from a synthetic sshd log, and a PATH hijack rebuilt safely in your own lab account; preserve, scope, contain, recover and report",
    "part": "field",
+   "also": {
+    "part": "hack",
+    "group": "Projects"
+   },
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -17507,6 +17571,10 @@
    "title": "P11: Who Changed This Website, and What?",
    "sub": "A shop that works perfectly and steals cards: compare it with its release, find the time zone nobody remembers, and count exactly who has to be told",
    "part": "field",
+   "also": {
+    "part": "sec",
+    "group": "Projects"
+   },
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -17562,6 +17630,10 @@
    "title": "P12: What Does This Phone Still Remember?",
    "sub": "A message database from a drowned phone: the last evening that hides in a second file, times from three calendars, and a deleted message that is still there",
    "part": "field",
+   "also": {
+    "part": "data",
+    "group": "Projects"
+   },
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -17611,6 +17683,10 @@
    "title": "P13: Why Is This Page So Slow?",
    "sub": "Six pages with the same symptom and six different illnesses: split each request into its phases, measure often enough, and find the treatment that fits",
    "part": "field",
+   "also": {
+    "part": "srv",
+    "group": "Projects"
+   },
    "time": 90,
    "level": "core",
    "sections": [
@@ -17711,6 +17787,10 @@
    "sub": "Encrypted copies in two places, every day by themselves, with a restore test that proves they work.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "zsh",
+    "group": "Projects"
+   },
    "time": 120,
    "level": "basics",
    "sections": [
@@ -17789,6 +17869,10 @@
    "sub": "Three hundred lines, no library: a ship, drifting rocks, sound from nothing, and tests that play by themselves.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "web",
+    "group": "Projects"
+   },
    "time": 180,
    "level": "intermediate",
    "sections": [
@@ -17878,6 +17962,10 @@
    "sub": "Block advertising for the whole home, name your own devices and encrypt the rest, in two hundred lines.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "net",
+    "group": "Projects"
+   },
    "time": 150,
    "level": "intermediate",
    "sections": [
@@ -17952,6 +18040,10 @@
    "sub": "An index, a formula from 1994, and twenty questions that tell you whether it is any good.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "algo",
+    "group": "Projects"
+   },
    "time": 150,
    "level": "intermediate",
    "sections": [
@@ -18030,6 +18122,10 @@
    "sub": "Two hundred years of thermometer readings, one honest number, and a picture that needs no words.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "data",
+    "group": "Projects"
+   },
    "time": 150,
    "level": "intermediate",
    "sections": [
@@ -18103,6 +18199,10 @@
    "sub": "Log, tables, tombstones and merging: a small store that is tested with 121 power cuts.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "data",
+    "group": "Projects"
+   },
    "time": 240,
    "level": "advanced",
    "sections": [
@@ -18181,6 +18281,10 @@
    "sub": "Train a small network, pack it into one byte per number, and let it read what a finger draws.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "mlearn",
+    "group": "Projects"
+   },
    "time": 180,
    "level": "intermediate",
    "sections": [
@@ -18245,6 +18349,10 @@
    "sub": "A helper on your own computer that reads freely, asks before it changes anything, and cannot be talked into sending your data away.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "ai",
+    "group": "Projects"
+   },
    "time": 210,
    "level": "intermediate",
    "sections": [
@@ -18313,6 +18421,10 @@
    "sub": "Prometheus, Grafana, an exporter of your own, and alarms that are tested before they wake anybody.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "srv",
+    "group": "Projects"
+   },
    "time": 150,
    "level": "intermediate",
    "sections": [
@@ -18382,6 +18494,10 @@
    "sub": "Your own certificate authority, papers on both sides, and certificates that renew themselves every hour.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "cry",
+    "group": "Projects"
+   },
    "time": 180,
    "level": "advanced",
    "sections": [
@@ -18451,6 +18567,10 @@
    "sub": "Eight hours of traffic, three intruders: find them with SQL, then build the desk that finds the next ones.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "sec",
+    "group": "Projects"
+   },
    "time": 180,
    "level": "intermediate",
    "sections": [
@@ -18523,6 +18643,10 @@
    "sub": "A program that turns any PNG, GIF, WAV, ZIP or ELF file into a poster, and finds what stands behind its end.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "algo",
+    "group": "Projects"
+   },
    "time": 150,
    "level": "intermediate",
    "sections": [
@@ -18586,6 +18710,10 @@
    "sub": "A chat for your home, with a WebSocket server written by hand and tested by a client that breaks the rules.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "web",
+    "group": "Projects"
+   },
    "time": 210,
    "level": "advanced",
    "sections": [
@@ -18655,6 +18783,10 @@
    "sub": "Build, check, open in a browser, publish: an assembly line that puts your projects on the internet and lets nothing broken through.",
    "part": "proj",
    "section": "Build projects",
+   "also": {
+    "part": "srv",
+    "group": "Projects"
+   },
    "time": 120,
    "level": "basics",
    "sections": [
@@ -18724,6 +18856,10 @@
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
    "section": "Capstones and next steps",
+   "also": {
+    "part": "net",
+    "group": "Projects"
+   },
    "time": 120,
    "level": "intermediate",
    "sections": [
@@ -18816,6 +18952,10 @@
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
    "section": "Capstones and next steps",
+   "also": {
+    "part": "web",
+    "group": "Projects"
+   },
    "time": 180,
    "level": "intermediate",
    "sections": [

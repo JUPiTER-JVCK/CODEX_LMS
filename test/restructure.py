@@ -572,5 +572,28 @@ expect(set(longer) == {c['id'] for c in BOOK['chapters']} and all(v % 5 == 0 and
 r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/restructure.py'), 'time', 'dns', 'dns/' + next(s for s, _ in R.sections(chapter(BOOK, 'dns')) if s)], capture_output=True, text=True)
 expect(r.returncode == 0 and r.stdout.count('dns') == 2, 'time takes chapters and sections, to weigh a split')
 
+
+# ---- a chapter listed in a second part (`also` in data/placements.json): the build marks it, and stops at every wrong entry
+import build
+
+
+def also(plan):
+    """The chapters of a small book after build.place(), or the message with which it stops."""
+    chapters = [{'id': i, 'part': p, 'file': i, 'blocks': []} for i, p in (('one', 'net'), ('two', 'proj'))]
+    whole, read = json.dumps({'move': {}, 'sections': {}, 'art': {}, 'add': {}, 'also': plan}), build.rd
+    build.rd = lambda path: whole if path == 'data/placements.json' else read(path)
+    try:
+        return {c['id']: c.get('also') for c in build.place(chapters, [('net', 'Networking'), ('web', 'Web'), ('proj', 'Projects')])}
+    except SystemExit as e:
+        return str(e)
+    finally:
+        build.rd = read
+
+
+expect(also({'net': {'Projects': ['two']}}) == {'one': None, 'two': {'part': 'net', 'group': 'Projects'}}, 'the build marks a chapter that is also listed in another part')
+for plan, word in (({'nowhere': {'P': ['two']}}, 'unknown part'), ({'net': {'P': ['three']}}, 'unknown chapter'), ({'net': {'P': ['one']}}, 'its own part'),
+                   ({'net': {'P': ['two']}, 'web': {'P': ['two']}}, 'listed twice')):
+    expect(word in str(also(plan)), 'the build stops at an entry under "also" with: ' + word)
+
 print('problems:', len(problems))
 sys.exit(1 if problems else 0)

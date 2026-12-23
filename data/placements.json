@@ -1149,6 +1149,91 @@
    "next"
   ]
  },
+ "also": {
+  "zsh": {
+   "Projects": [
+    "pr-backup"
+   ]
+  },
+  "algo": {
+   "Projects": [
+    "itp-magic",
+    "pr-search",
+    "pr-poster"
+   ]
+  },
+  "net": {
+   "Wireless (after Cryptography)": [
+    "wifi",
+    "ble",
+    "lowpower",
+    "lora"
+   ],
+   "Projects": [
+    "itp-pcap",
+    "itp-tunnels",
+    "pr-dns",
+    "capstone"
+   ]
+  },
+  "data": {
+   "Projects": [
+    "itp-phone",
+    "pr-climate",
+    "pr-kv"
+   ]
+  },
+  "web": {
+   "Projects": [
+    "itp-api",
+    "itp-extract",
+    "pr-game",
+    "pr-chat",
+    "web-capstone"
+   ]
+  },
+  "srv": {
+   "Projects": [
+    "itp-slow",
+    "pr-watch",
+    "pr-ship"
+   ]
+  },
+  "mlearn": {
+   "Projects": [
+    "pr-digits"
+   ]
+  },
+  "ai": {
+   "Projects": [
+    "pr-agent"
+   ]
+  },
+  "cry": {
+   "Projects": [
+    "itp-cert",
+    "pr-ca"
+   ]
+  },
+  "sec": {
+   "Projects": [
+    "itp-binary",
+    "itp-inventory",
+    "itp-site",
+    "pr-siem"
+   ]
+  },
+  "hack": {
+   "Wireless": [
+    "rfdev-wifimon",
+    "wltest"
+   ],
+   "Projects": [
+    "itp-decode",
+    "itp-triage"
+   ]
+  }
+ },
  "art": {
   "welcome": "The loop of this book. The error in the middle belongs to it: read the message, change one thing, run it again.",
   "setup": "Eight things for the workbench, in the order of this chapter. The last one is a folder full of files to practice on.",

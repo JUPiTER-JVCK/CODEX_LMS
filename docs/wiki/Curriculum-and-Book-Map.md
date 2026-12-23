@@ -33,6 +33,8 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 007 | Shell Scripting in zsh | `#scripting` |
 | 008 | System, Processes & macOS Tools | `#system` |
 
+Also listed here, Projects: B01: A Backup You Have Tested (`#pr-backup`).
+
 ## Programming
 
 | No. | Chapter | Route |
@@ -67,6 +69,8 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 031 | File Formats | `#formats` |
 | 032 | Codes: Shorter, Safer, Repairable | `#codes` |
 
+Also listed here, Projects: P01: What Is Really on This USB Stick? (`#itp-magic`), B04: A Search Engine for Your Notes (`#pr-search`), B12: Draw a File (`#pr-poster`).
+
 ## Hardware and Operating Systems
 
 | No. | Chapter | Route |
@@ -97,6 +101,10 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 051 | Troubleshooting a Network | `#troubleshoot` |
 | 052 | Python for Networking | `#py-net` |
 
+Also listed here, Wireless (after Cryptography): Wi-Fi: 802.11 and Its Security (`#wifi`), Bluetooth and Bluetooth Low Energy (`#ble`), Zigbee, Thread and Matter (`#lowpower`), LoRa and LoRaWAN (`#lora`).
+
+Also listed here, Projects: P03: What Happened on the Wire? (`#itp-pcap`), P07: How Do I Reach the Machine I Cannot Reach? (`#itp-tunnels`), B03: A DNS Server That Says No (`#pr-dns`), Capstone: netkit (`#capstone`).
+
 ## Databases and Data Analysis
 
 | No. | Chapter | Route |
@@ -110,6 +118,8 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 059 | Probability and Statistics You Can Watch | `#stats` |
 | 060 | Data Mining and Pattern Discovery | `#datamining` |
 | 061 | Streams and Sketches: Too Much to Keep | `#data-stream` |
+
+Also listed here, Projects: P12: What Does This Phone Still Remember? (`#itp-phone`), B05: One Question, Real Data (`#pr-climate`), B06: A Database That Survives the Plug (`#pr-kv`).
 
 ## Web Development
 
@@ -129,6 +139,8 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 073 | TypeScript: Types, Narrowing & Contracts | `#typescript` |
 | 074 | React and JSX: Components, State & Effects | `#react` |
 
+Also listed here, Projects: P08: Make the Terminal Do the Boring Part (`#itp-api`), P09: Get the Data Out of the Page (`#itp-extract`), B02: A Game in the Browser (`#pr-game`), B13: Chat from Scratch (`#pr-chat`), Capstone: a LAN Dashboard (`#web-capstone`).
+
 ## Servers and Cloud
 
 | No. | Chapter | Route |
@@ -140,6 +152,8 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 079 | Distributed Systems: Agreeing Without a Clock | `#distributed` |
 | 080 | Reliability: Keep Small Problems Small | `#reliability` |
 
+Also listed here, Projects: P13: Why Is This Page So Slow? (`#itp-slow`), B09: Watch Your Own Systems (`#pr-watch`), B14: Ship It (`#pr-ship`).
+
 ## Machine Learning
 
 | No. | Chapter | Route |
@@ -150,6 +164,8 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 084 | Clusters, Components and Links | `#ml-unsup` |
 | 085 | Computer Vision with OpenCV | `#opencv` |
 | 086 | Neural Networks from Scratch | `#ml-neural` |
+
+Also listed here, Projects: B07: Teach a Page to Read Digits (`#pr-digits`).
 
 ## AI Engineering
 
@@ -169,6 +185,8 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 098 | Evaluating AI: Is It Good, Is It Better? | `#ai-evals` |
 | 099 | Attacking and Defending AI Systems | `#ai-security` |
 
+Also listed here, Projects: B08: An Assistant on a Leash (`#pr-agent`).
+
 ## Cryptography
 
 | No. | Chapter | Route |
@@ -187,6 +205,8 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 111 | Modern Cryptography: Post-Quantum, Shares and Proofs | `#crypto-modern` |
 | 112 | Blockchain | `#blockchain` |
 
+Also listed here, Projects: P02: Why Does This HTTPS Connection Fail? (`#itp-cert`), B10: Two Services That Trust Nobody (`#pr-ca`).
+
 ## Defensive Security
 
 | No. | Chapter | Route |
@@ -201,6 +221,8 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 120 | Strange Files: Polyglots, Mocks and Bombs | `#sec-files` |
 | 121 | Detection: Notice in Time | `#sec-detect` |
 | 122 | Defending Your Mac and Servers | `#defend` |
+
+Also listed here, Projects: P04: What Will This Program Load and Do? (`#itp-binary`), P06: What Is Listening, and Who Can Reach It? (`#itp-inventory`), P11: Who Changed This Website, and What? (`#itp-site`), B11: A Detective’s Desk (`#pr-siem`).
 
 ## Wireless and Radio
 
@@ -238,6 +260,10 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 | 147 | Privilege Escalation | `#hack-priv` |
 | 148 | The Modern Attack Surface | `#hack-modern` |
 | 149 | Defence and Reporting | `#hack-blue` |
+
+Also listed here, Wireless: Capture, Monitor Mode and Injection: Capabilities and Limits (`#rfdev-wifimon`), Testing Wireless Security (`#wltest`).
+
+Also listed here, Projects: P05: What Does This Phishing Kit Hide? (`#itp-decode`), P10: Something Is Wrong on This Machine (`#itp-triage`).
 
 ## Field Projects (iTERMiNAL)
 

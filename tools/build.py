@@ -92,6 +92,7 @@ def toc(book, parts):
         out.append({
             'id': c['id'], 'num': i, 'title': c['title'], 'sub': c.get('sub', ''), 'part': c.get('part', 'found'),
             **({'section': c['section']} if c.get('section') else {}),
+            **({'also': c['also']} if c.get('also') else {}),
             'time': c.get('time') or 0, 'level': c.get('level', ''),
             'sections': [{'id': b['id'], 'text': b['text'], 'level': b['level']}
                          for b in c['blocks'] if b['t'] == 'h' and b.get('level') == 2],
@@ -160,6 +161,17 @@ def place(chapters, parts):
         at = order.index(idents[0])
         if order[at:at + len(idents)] != idents:
             raise SystemExit(f'placements.json: {title!r} is not {idents} in the book, but {order[at:at + len(idents)]}')
+    # chapters that are listed in a second part as well: they stay where they are, and the readers show a second entry
+    names, seen = dict(parts), set()
+    for part, groups in plan.get('also', {}).items():
+        for group, idents in groups.items():
+            for ident in idents:
+                wrong = ('unknown part' if part not in names else 'unknown chapter' if ident not in by_id else 'its own part' if by_id[ident]['part'] == part
+                         else 'listed twice' if ident in seen else '')
+                if wrong:
+                    raise SystemExit(f'placements.json: also {part}/{group}/{ident}: {wrong}')
+                seen.add(ident)
+                by_id[ident]['also'] = {'part': part, 'group': group}
     for ident, caption in plan['art'].items():
         # an opening picture follows the first paragraphs of a chapter; src/ws-9-art-a.js draws it
         blocks = by_id[ident]['blocks']
