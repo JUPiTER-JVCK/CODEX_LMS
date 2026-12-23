@@ -23,6 +23,9 @@ blocks = [
     print("in a script: ", json.dumps(name).replace("<", "\\\\u003c"))
     '''),
     P('Three places, three different encodings. That is why “clean the input” is the wrong idea. The same name is harmless in a database, dangerous in a page and dangerous in another way in a script. Encode at the **output**, for the place where the text is going. At the input, check only what you can state clearly: a quantity is a number from 1 to 99.'),
+    P('''[The DOM](#dom) and [Cookies, Tracking and Privacy](#cookies) already covered **cross-site scripting (XSS)**, in depth and from the defender\'s chair: how `HttpOnly` stops a stolen cookie, what a `Content-Security-Policy` blocks, and why escaping output by context is the real fix.
+    Read them again with the attacker\'s question in mind: *where does this application print something a user typed, without escaping it first?* Reflected XSS answers immediately in the response to one request; stored XSS persists the payload (a comment, a profile field, a support ticket) so it
+    runs in **every** visitor\'s browser, including an administrator\'s; DOM-based XSS never touches the server at all, because the vulnerable code is JavaScript that writes `location.hash` or similar straight into the page.'''),
     H2('If a script gets in anyway: CSP', 'csp'),
     P('Somebody will forget to escape one field. A **Content Security Policy** is a header that tells the browser which scripts the page may run. An injected script is not on the list.'),
     LAB('csp', 'Start with no policy and watch the injected script run. Then allow only your own files. Then see what `unsafe-inline` gives back to the attacker.'),
@@ -49,6 +52,9 @@ blocks = [
     P('The browser adds your cookies to a request according to where it goes, not where it comes from. So a page about cat pictures can submit a hidden form to your bank, and your bank sees a request with your valid session.'),
     LAB('csrf', 'Run the forged transfer. Then try SameSite=Lax and see which kind of request still carries the cookie. Then add a token the other page cannot know.'),
     P('Modern browsers treat cookies without a `SameSite` attribute as `Lax`, which stops the classic form. State it yourself anyway, never change anything in answer to a GET request, and check the `Origin` or `Sec-Fetch-Site` header on everything that changes data.'),
+    P('''[Cookies, Tracking and Privacy](#cookies) also covered **CSRF**: a forged request that rides on a victim\'s existing session cookie, and the defences (`SameSite`, anti-CSRF tokens, checking `Origin`). The one addition worth making here is how the two attacks compose: XSS defeats most
+    CSRF defences outright, because a script running inside the real page can read a page\'s own anti-CSRF token and attach it to a forged request itself. That is the strongest practical reason escaping output is treated as foundational rather than optional: a site with perfect CSRF tokens and
+    one reflected XSS bug has, for an attacker\'s purposes, no CSRF protection at all.'''),
     H2('Pages inside pages', 'framing'),
     LAB('clickjack', 'Pull the slider and look under the decoy. Then forbid framing and see the trick collapse.'),
     P('`frame-ancestors` in the policy says who may put your page into a frame. For a login or a payment page the answer is nobody.'),
