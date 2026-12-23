@@ -435,3 +435,11 @@ table{font:13.5px/1.45 var(--font-ui)}th{font-size:11px}th,td{padding:6px 11px}
 @media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]),select,textarea{font-size:max(16px,1em)!important}}
 
 .navsec{margin:8px 0 2px;padding:0 8px 0 21px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600}
+
+/* Chapter introductions and end matter */
+.part-opener { white-space: pre-line; line-height: 1.6; margin: 1em 0 1.5em; max-width: 74ch; }
+.needs, .in-short, .key-terms, .part-opener { overflow-wrap: anywhere; }
+.needs { margin-top: 1em; }
+.needs ul { margin: .4em 0; padding-left: 1.3em; }
+.key-terms dt { font-weight: 700; margin-top: .8em; }
+.key-terms dd { margin: .15em 0 .6em; }

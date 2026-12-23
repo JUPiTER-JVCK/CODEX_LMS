@@ -358,6 +358,36 @@
   /* A lab with a title can be linked to and is found by the search. */
   function labId(b) { return b.args && b.args.title ? 'lab-' + (typeof b.args.id === 'string' ? b.args.id : slug(b.args.title)) : ''; }
   function widgetHTML(b) { return '<div class="wmount"' + (labId(b) ? ' id="' + esc(labId(b)) + '"' : '') + ' data-w="' + esc(b.name) + '" data-args="' + esc(JSON.stringify(b.args || {})) + '"></div>'; }
+  function openerHTML(c) {
+    return c.opener ? '<aside class="part-opener">' + esc(c.opener) + '</aside>' : '';
+  }
+
+  function needsHTML(c) {
+    if (!c.needs || !c.needs.length) return '';
+    return '<div class="needs"><h4>Before this chapter</h4><ul>' + c.needs.map(function (id) {
+      return '<li><a href="#' + esc(id) + '">' + esc(BYID[id].title) + '</a></li>';
+    }).join('') + '</ul></div>';
+  }
+
+  function chapterHTML(c) {
+    var closing = c.blocks.find(function (b) { return b.t === 'h' && b.text === 'Key terms and what comes next'; });
+    var practice = c.blocks.find(function (b) { return b.t === 'h' && b.id === 'practice'; });
+    var terms = (c.terms || []).map(function (t) {
+      return '<dt>' + esc(t.term) + '</dt><dd>' + inl(t.def) + '</dd>';
+    }).join('');
+    var summary = c.summary && c.summary.length ?
+      '<section class="in-short"><h2>In short</h2><p>' + c.summary.map(inl).join(' ') + '</p></section>' : '';
+    var html = c.blocks.map(function (b) {
+      var block = renderBlocks([b], { ch: c.id });
+      if (b === (practice || closing)) block = summary + block;
+      if (b === closing && terms) block += '<dl class="key-terms">' + terms + '</dl>';
+      return block;
+    }).join('\n');
+    if (!practice && !closing) html += summary;
+    if (!closing && terms) html += '<h2>Key terms</h2><dl class="key-terms">' + terms + '</dl>';
+    return html;
+  }
+
   function renderBlocks(blocks, ctx) {
     return (blocks || []).map(function (b) {
       switch (b.t) {
@@ -511,9 +541,9 @@
     var html;
     if (c.special) html = specialPage(c);
     else {
-      var head = '<header class="chead dom-' + dom + '"><div class="eyebrow">' + esc((PARTS.filter(function (p) { return p[0] === c.part; })[0] || ['', ''])[1] + (c.section ? ' · ' + c.section : '')) + (c.idx !== undefined ? ' · Chapter ' + c.idx : '') + (c.also ? ' · <a href="#contents/' + c.also.part + '">also in ' + esc(PARTS[partIndex.get(c.also.part)][1]) + '</a>' : '') + '</div><h1 class="ct">' + inl(c.title) + '</h1>' + (c.sub ? '<p class="csub">' + inl(c.sub) + '</p>' : '') + '<div class="meta">' + (c.time ? '<span>' + c.time + ' min</span>' : '') + (c.level ? '<span>' + esc(c.level) + '</span>' : '') + '</div>' + (c.goals && c.goals.length ? '<div class="goals"><h4>After this chapter you can</h4><ul>' + c.goals.map(function (g) { return '<li>' + inl(g) + '</li>'; }).join('') + '</ul></div>' : '') + '</header>';
+      var head = '<header class="chead dom-' + dom + '"><div class="eyebrow">' + esc((PARTS.filter(function (p) { return p[0] === c.part; })[0] || ['', ''])[1] + (c.section ? ' · ' + c.section : '')) + (c.idx !== undefined ? ' · Chapter ' + c.idx : '') + (c.also ? ' · <a href="#contents/' + c.also.part + '">also in ' + esc(PARTS[partIndex.get(c.also.part)][1]) + '</a>' : '') + '</div><h1 class="ct">' + inl(c.title) + '</h1>' + (c.sub ? '<p class="csub">' + inl(c.sub) + '</p>' : '') + '<div class="meta">' + (c.time ? '<span>' + c.time + ' min</span>' : '') + (c.level ? '<span>' + esc(c.level) + '</span>' : '') + '</div>' + (c.goals && c.goals.length ? '<div class="goals"><h4>After this chapter you can</h4><ul>' + c.goals.map(function (g) { return '<li>' + inl(g) + '</li>'; }).join('') + '</ul></div>' : '') + needsHTML(c) + '</header>';
       var prev = CH[c.idx - 1], next = CH[c.idx + 1];
-      html = head + renderBlocks(c.blocks, { ch: c.id }) + '<nav class="pnav">' + (prev ? '<a href="#' + prev.id + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#' + next.id + '"><small>Next</small>' + esc(next.title) + '</a>' : '<a class="nx" href="#atlas"><small>Keep going</small>Command Atlas</a>') + '</nav>';
+      html = openerHTML(c) + head + chapterHTML(c) + '<nav class="pnav">' + (prev ? '<a href="#' + prev.id + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#' + next.id + '"><small>Next</small>' + esc(next.title) + '</a>' : '<a class="nx" href="#atlas"><small>Keep going</small>Command Atlas</a>') + '</nav>';
     }
     pg.className = 'dom-' + dom; pg.innerHTML = html;
     hydrate(pg, c); if (c.id === 'contents') wireContents(pg);
@@ -533,9 +563,9 @@
       '<div class="toc-go">' + (last && last !== first ? '<a class="btn" href="#' + last.id + '">Continue: ' + esc(last.title) + '</a><a class="btn sec" href="#' + first.id + '">Start from the beginning</a>' : '<a class="btn" href="#' + first.id + '">Start with ' + esc(first.title) + '</a>') + '<a class="btn sec" href="#atlas">Command Atlas</a><a class="btn sec" href="#practice">Practice Hub</a></div>' +
       '<input type="search" id="tocq" class="toc-q" placeholder="Filter chapters" aria-label="Filter chapters" autocomplete="off" spellcheck="false"></header><div id="toclist">';
     PARTS.forEach(function (p, pi) {
-      var own = CH.filter(function (c) { return c.part === p[0]; }).length;
+      var home = CH.filter(function (c) { return c.part === p[0]; }), own = home.length;
       if (!own) return;
-      o += '<section class="toc-part" id="contents/' + p[0] + '" style="--dom:var(--c-' + DOM[p[0]] + ')"><h2 class="toc-ph"><span class="toc-pn">' + (pi + 1) + '</span>' + esc(p[1]) + '<small>' + own + (own === 1 ? ' chapter' : ' chapters') + '</small></h2><ol class="toc-ol">';
+      o += '<section class="toc-part" id="contents/' + p[0] + '" style="--dom:var(--c-' + DOM[p[0]] + ')"><h2 class="toc-ph"><span class="toc-pn">' + (pi + 1) + '</span>' + esc(p[1]) + '<small>' + own + (own === 1 ? ' chapter' : ' chapters') + '</small></h2>' + openerHTML(home[0]) + '<ol class="toc-ol">';
       o += partRows(p[0], CH, function (sec) { return '<li class="toc-sec">' + esc(sec) + '</li>'; }, function (c) {
         var ids = itemIds(c), d = ids.filter(isDone).length;
         return '<li class="toc-li"><a href="#' + c.id + '"><span class="toc-n">' + String(c.idx).padStart(2, '0') + '</span><span class="toc-t"><b>' + inl(c.title) + '</b>' + (c.sub ? '<em>' + inl(c.sub) + '</em>' : '') + '</span><span class="toc-m">' + (ids.length && d === ids.length ? '✓' : (d ? d + '/' + ids.length : (c.time ? c.time + ' min' : ''))) + '</span></a></li>';

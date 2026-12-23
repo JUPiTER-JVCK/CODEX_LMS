@@ -257,9 +257,40 @@ def assemble(new=None):
     return book
 
 
+def reader_features(chapters, openers):
+    """Attach each introduction to its first home chapter, never a secondary listing."""
+    earlier = set()
+    seen = set()
+    for c in chapters:
+        part = c['part']
+        if part not in seen:
+            text = openers.get(part)
+            if not isinstance(text, str) or not 120 <= len(text.split()) <= 200:
+                raise SystemExit(f'{part}: expected a part opener of 120 to 200 words')
+            c['opener'] = text
+            seen.add(part)
+        needs = c.get('needs', [])
+        if (not isinstance(needs, list) or len(needs) > 3
+                or any(not isinstance(key, str) or key not in earlier for key in needs)
+                or len(set(needs)) != len(needs)):
+            raise SystemExit(f"{c['id']}: needs must name up to three distinct earlier chapters")
+        earlier.add(c['id'])
+        if 'summary' in c:
+            lines = c['summary']
+            if (not isinstance(lines, list) or not 3 <= len(lines) <= 6
+                    or any(not isinstance(line, str) or not line.strip() for line in lines)):
+                raise SystemExit(f"{c['id']}: expected three to six summary sentences")
+        for block in c['blocks']:
+            if block['t'] == 'h' and block['text'] == 'Glossary and next steps':
+                block['text'] = 'Key terms and what comes next'
+    if seen != set(openers):
+        raise SystemExit(f'Openers without chapters: {sorted(set(openers) - seen)}')
+
+
 def build():
     book = assemble()
     parts = json.loads(rd('data/parts.json'))
+    reader_features(in_order(book['chapters'], parts), json.loads(rd('data/part_openers.json')))
     new = [None] * book.pop('new')
     book['redirects'] = checked_redirects(json.loads(rd('data/redirects.json')), book)
     css = font_css() + rd('src/style.css')
