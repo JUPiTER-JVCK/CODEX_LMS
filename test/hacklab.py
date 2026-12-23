@@ -1,17 +1,18 @@
 """The Ethical Hacking course's lab files and practice-terminal missions, run in the real page's simulated shell.
 
 Every mission's solution must run without an error and print something; the fixtures must exist; the lab must not have
-disturbed the older chapters' globs. Needs dist/ served on http://localhost:8765.
+disturbed the older chapters' globs. Needs dist/ served, see test/served.py.
 usage: python3 test/hacklab.py
 """
 import json, sys
 from playwright.sync_api import sync_playwright
+from served import BASE
 
 bad = 0
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto('http://localhost:8765/index.html#welcome'); pg.wait_for_timeout(800)
+    pg.goto(BASE + 'welcome'); pg.wait_for_timeout(800)
     res = pg.evaluate("""() => {
       const out = [], files = window.__BOOK.fixtures.files;
       const sh0 = () => new SIM.Shell({ files });

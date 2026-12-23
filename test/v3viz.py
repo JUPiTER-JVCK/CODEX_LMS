@@ -1,7 +1,7 @@
 """Shared browser contracts for the v3 labs."""
 from playwright.sync_api import sync_playwright
+from served import ORIGIN
 
-ORIGIN = 'http://localhost:8765/'
 PAGE = ORIGIN + 'index.html#'
 
 

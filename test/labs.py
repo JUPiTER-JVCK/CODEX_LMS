@@ -1,9 +1,10 @@
 """Browser tests for the interactive labs: each one is placed in context, responds to input, and logs no errors.
 
-usage: python3 test/labs.py [WIDGET ...]     (needs dist/ served on http://localhost:8765)
+usage: python3 test/labs.py [WIDGET ...]     (needs dist/ served, see test/served.py)
 """
 import sys
 from playwright.sync_api import sync_playwright
+from served import BASE
 
 # (chapter, widget, steps) where a step is a function (lab locator, page) -> None that asserts with `expect`
 def expect(cond, msg):
@@ -176,7 +177,7 @@ def main():
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-        pg.goto('http://localhost:8765/index.html#welcome'); pg.wait_for_timeout(600)
+        pg.goto(BASE + 'welcome'); pg.wait_for_timeout(600)
         for cid, name, nth, fn in TESTS:
             if only and name not in only: continue
             try:

@@ -4,12 +4,12 @@ Each lab is found in its chapter and driven with real clicks; what it answers is
 (which requests carry which cookie, who sees what, how a crowd shrinks). Also checks both themes, that nothing overflows a phone-width
 screen, and that nothing logs an error. The rules behind the labs are compared with a real Chromium by test/cookie_rules.py.
 
-usage: python3 test/cookieviz.py          (needs dist/ served on http://localhost:8765)
+usage: python3 test/cookieviz.py          (needs dist/ served, see test/served.py)
 """
 import sys
 from playwright.sync_api import sync_playwright
+from served import BASE
 
-BASE = 'http://localhost:8765/index.html#'
 problems = []
 
 

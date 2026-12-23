@@ -8,17 +8,17 @@ data/samples open with Python's own readers (wave, tarfile, zipfile, plistlib), 
 Then, in the page: each lab is found in its chapter, driven with clicks and typing, and its answers are checked against
 values computed here; both themes, a phone-width screen and the console are checked too.
 
-usage: python3 test/formatsviz.py [lab ...]          (needs dist/ served on http://localhost:8765)
+usage: python3 test/formatsviz.py [lab ...]          (needs dist/ served, see test/served.py)
 """
 import hashlib, io, os, plistlib, re, struct, sys, tarfile, wave, zipfile
 from playwright.sync_api import sync_playwright
+from served import BASE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'chapters'))
 import corkami  # noqa: E402
 import samples  # noqa: E402
 
-BASE = 'http://localhost:8765/index.html#'
 problems = []
 CHAPTERS = ('formats', 'crypto-collisions', 'crypto-symmetric', 'wireshark', 'networks', 'capture', 'system', 'hack-osint')
 

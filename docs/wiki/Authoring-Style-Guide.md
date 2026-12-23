@@ -32,7 +32,7 @@ State versions and dates for anything that ages, such as a program, a price, a l
 
 ## Diagrams and widgets
 
-Keep ASCII boxes aligned on a monospace grid and run `python3 tools/lint_ascii.py --quiet`. For shared widgets, put logic in `packages/widgets`, register browser views in `packages/labs`, then rebuild with `npm run labs`. Use the existing placement scripts, or `data/placements.json` for a lab that belongs at the end of a section. Give each widget keyboard controls and readable feedback, and look at it in both themes and at 390 px.
+Keep ASCII boxes aligned on a monospace grid and run `python3 tools/lint_ascii.py --quiet`. For shared widgets, put logic in `packages/widgets`, register browser views in `packages/labs`, then rebuild with `npm run labs`. Write a lab into its chapter, or into `data/placements.json` if it belongs at the end of a section. Give each widget keyboard controls and readable feedback, and look at it in both themes and at 390 px.
 
 ## Before you commit
 

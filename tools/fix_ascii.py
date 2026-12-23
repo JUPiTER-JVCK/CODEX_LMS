@@ -6,14 +6,14 @@ and added on the other, so no word moves and no character is added or lost. Diag
 (text overflowing a box) are reported for a manual edit. Every change is verified: the sequence of non-space
 characters must be identical before and after.
 
-usage: python3 tools/fix_ascii.py          dry run on data/book.json
-       python3 tools/fix_ascii.py --write  rewrite data/book.json in place
+usage: python3 tools/fix_ascii.py          dry run on the chapters in data/base/
+       python3 tools/fix_ascii.py --write  rewrite those files in place
 """
-import json, os, re, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lint_ascii as L
+from build import load_base, save_base
 
-ROOT = L.ROOT
 MARK = re.compile(r'⟪([rgybcmwd]):([^⟫]*)⟫')
 
 
@@ -116,10 +116,9 @@ def squeeze(s):
 
 def main():
     write = '--write' in sys.argv
-    path = os.path.join(ROOT, 'data/book.json')
-    book = json.load(open(path, encoding='utf-8'))
     fixed = left = 0
-    for c in book['chapters']:
+    for c in load_base()['chapters']:
+        changed = False
         for b in L.walk(c['blocks']):
             if b.get('t') != 'code' or b.get('lang') not in ('ascii', 'out', 'text'):
                 continue
@@ -135,9 +134,10 @@ def main():
                 print(f"fixed:  {c['id']} line {b.get('line')}")
             if new != b['code'] and write and not L.check(new):
                 b['code'] = new
+                changed = True
+        if changed:
+            save_base(c)
     print(f'{fixed} fixed, {left} need a manual edit')
-    if write:
-        json.dump(book, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':

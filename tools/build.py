@@ -13,7 +13,8 @@ Inputs (all under the project root):
   src/ws-*.js       widgets for the chapters (one <script> each, in name order)
   src/packs/*.gz    large parts that only some chapters need, embedded compressed and unpacked by src/ws-0-packs.js
   data/posters/     corkami posters as AVIF, one inert element each (tools/posters.py)
-  data/book.json    existing chapters, vars, fixtures, missions
+  data/base/*.json  the older chapters, one file each, named after the chapter
+  data/book.json    vars, fixtures, missions
   data/parts.json   canonical part order and titles
   data/new/*.json   new chapters (built by chapters/*.py); each has an "after" key naming
                     the chapter it follows
@@ -201,14 +202,29 @@ def packs():
     return big, posters
 
 
-def assemble():
-    """The whole book: data/book.json, the generated chapters and the placements."""
-    book = json.loads(rd('data/book.json'))
-    parts = json.loads(rd('data/parts.json'))
-    new = []
-    for p in sorted(glob.glob(os.path.join(ROOT, 'data/new/*.json'))):
+def load_base():
+    """The chapters of data/base/ in the order of their file names, with the vars, fixtures and missions of data/book.json."""
+    chapters = []
+    for p in glob.glob(os.path.join(ROOT, 'data/base/*.json')):
         with open(p, encoding='utf-8') as f:
-            new.append(json.load(f))
+            chapters.append(json.load(f))
+    return {'chapters': sorted(chapters, key=lambda c: c['file']), **json.loads(rd('data/book.json'))}
+
+
+def save_base(chapter):
+    with open(os.path.join(ROOT, 'data/base', chapter['id'] + '.json'), 'w', encoding='utf-8') as f:
+        f.write(json.dumps(chapter, ensure_ascii=False, indent=1) + '\n')
+
+
+def assemble(new=None):
+    """The whole book: the chapters of data/base/, the generated ones (of data/new/, unless given) and the placements."""
+    book = load_base()
+    parts = json.loads(rd('data/parts.json'))
+    if new is None:
+        new = []
+        for p in sorted(glob.glob(os.path.join(ROOT, 'data/new/*.json'))):
+            with open(p, encoding='utf-8') as f:
+                new.append(json.load(f))
     if not new:
         sys.exit('data/new/ is empty. Run python3 tools/chapters.py first: it writes the chapters from chapters/.')
     book['chapters'] = place(merge_chapters(book['chapters'], new, parts), parts)

@@ -65,6 +65,12 @@ def main():
     for _, title, chs in parts:
         rows, section = [f'## {title}', '', '| No. | Chapter | Route |', '| ---: | --- | --- |'], None
         rows += [f'| {c["num"]:03} | {c["title"]} | `#{c["id"]}` |' for c in chs]
+        # chapters whose home is another part and that are listed here as well (`also` in data/placements.json)
+        here = {}
+        for c in chapters:
+            if titles.get(c.get('also', {}).get('part')) == title:
+                here.setdefault(c['also']['group'], []).append(f'{c["title"]} (`#{c["id"]}`)')
+        rows += [line for group, names in here.items() for line in ('', f'Also listed here, {group}: ' + ', '.join(names) + '.')]
         lists.append('\n'.join(rows))
     files[p] = s[:s.index('## Start here\n')] + '\n\n'.join(lists) + '\n'
 
@@ -101,6 +107,19 @@ def main():
                 raise SystemExit(f'sync_docs: {c["id"]} has no folder labs/projects/{folder}')
             rows.append(f'| {c["title"]} | `#{c["id"]}` | [labs/projects/{folder}](../../labs/projects/{folder}) |')
     files[p] = replace(rd(p), r'\| Project \| Route \| Code and tests \|\n(?:\|[^\n]*\n?)+', '\n'.join(rows) + '\n', p)
+
+    # the Field Projects: numbers, order and routes come from the book, the work product is written by hand
+    p = 'docs/wiki/Field-Projects-and-iTERMiNAL.md'
+    s = rd(p)
+    product = dict(re.findall(r'^\| P\d+ \| `#([\w-]+)` \| (.*) \|$', s, re.M))
+    home = 'field' if 'field' in titles else 'proj'
+    rows = ['| Project | Route | Work product |', '| --- | --- | --- |']
+    for c in chapters:
+        if c['part'] == home and c['id'].startswith('itp-') and c['id'] != 'itp-intro':
+            if c['id'] not in product:
+                raise SystemExit(f'sync_docs: {p} has no row for `#{c["id"]}`. Add one with its work product')
+            rows.append(f'| {re.match(r"P[0-9]+", c["title"])[0]} | `#{c["id"]}` | {product[c["id"]]} |')
+    files[p] = replace(s, r'\| Project \| Route \| Work product \|\n(?:\|[^\n]*\n?)+', '\n'.join(rows) + '\n', p)
 
     changed = [p for p, s in files.items() if s != rd(p)]
     if '--check' in sys.argv:

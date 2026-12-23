@@ -1,6 +1,6 @@
 """Browser tests for the Learn to Code part: the code stepper, the paired editors and Bit's grid world.
 
-usage: python3 test/codeviz.py        (needs dist/ served on http://localhost:8765)
+usage: python3 test/codeviz.py        (needs dist/ served, see test/served.py)
 
   - every mission's solution wins on every map, in Python and in JavaScript, and both leave the same log of events
   - every mission's starter code does not already win (so the mission is a real task)
@@ -10,6 +10,7 @@ usage: python3 test/codeviz.py        (needs dist/ served on http://localhost:87
 """
 import sys
 from playwright.sync_api import sync_playwright
+from served import BASE
 
 bad = 0
 
@@ -27,13 +28,13 @@ with sync_playwright() as p:
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-    pg.goto('http://localhost:8765/index.html#welcome')
+    pg.goto(BASE + 'welcome')
     pg.wait_for_timeout(800)
     chapters = pg.evaluate("window.__BOOK.chapters.filter(c => c.part === 'code').map(c => c.id)")
     check(len(chapters) >= 1, 'the code part has chapters')
     nmissions = nsteps = ntries = 0
     for cid in chapters:
-        pg.goto('http://localhost:8765/index.html#' + cid)
+        pg.goto(BASE + cid)
         pg.wait_for_timeout(500)
         # ---- missions ----
         missions = pg.evaluate("""(cid) => window.__BOOK.chapters.find(c => c.id === cid).blocks
@@ -87,7 +88,7 @@ with sync_playwright() as p:
             ct.locator('.cxt-cmp.ok').wait_for(timeout=30000)
             check('Same output' in ct.locator('.cxt-cmp').inner_text(), '%s editor %d: both languages agree' % (cid, k))
     # ---- grid controls, on the first mission of the first chapter ----
-    pg.goto('http://localhost:8765/index.html#code-hello'); pg.wait_for_timeout(500)
+    pg.goto(BASE + 'code-hello'); pg.wait_for_timeout(500)
     bg = pg.locator('.cxg').first
     bg.scroll_into_view_if_needed()
     pg.evaluate("window.__code.lang.set('py')")
@@ -111,7 +112,7 @@ with sync_playwright() as p:
     for theme in ('light', 'dark'):
         pg.evaluate("t => document.documentElement.setAttribute('data-theme', t)", theme)
         for cid in chapters:
-            pg.goto('http://localhost:8765/index.html#' + cid)
+            pg.goto(BASE + cid)
             pg.wait_for_timeout(300)
             pg.evaluate("window.__code.lang.set('both')")
             wide = pg.evaluate("""() => [...document.querySelectorAll('.cxs, .cxt, .cxg')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).length""")
