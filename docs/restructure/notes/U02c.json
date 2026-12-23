@@ -21,7 +21,11 @@
   ],
   "new": [
    "pipes/practice, project pipes-pr-log-triage-kit, step 4: 'Put the three commands in triage.zsh', but the script holds only the first two (top clients, status codes); step 3 (suspicious probes) is missing. The skills list names xargs, which the project never uses. Read in the chapter.",
-   "pipes/redirection, mac box: the new sentence says zsh stops with a 'file exists' error when NO_CLOBBER is on. The exact message (zsh: file exists: good.txt) is from memory; zsh is not installed here."
+   "pipes/redirection, mac box: the new sentence says zsh stops with a 'file exists' error when NO_CLOBBER is on. The exact message (zsh: file exists: good.txt) is from memory; zsh is not installed here.",
+   "pipes, card op-redirect-out (`>`), example 'Create an empty file, or empty an existing one': `> {{outfile}}`. Wrong for zsh, the shell the book teaches: a redirection with no command runs $NULLCMD (cat by default), so it waits for keyboard input until Ctrl-D, and with NO_CLOBBER on (zsh-basics project) it refuses an existing file. Suggested fix: `: > {{outfile}}`, with `: >| {{outfile}}` under NO_CLOBBER. Source: zsh manual, Redirection, 'Redirections with no command'; zsh is not installed here, so no test run. bash 5 accepts the bare form, and `: > f` empties f in bash (test run). The card is left as it is; the lesson prose (pipes/redirection) now teaches `: > file` and explains the bare form. Found by the second reader.",
+   "text, card tr, flag -s and its how text: 'Squeeze repeated characters in set1 into a single one'. With two sets the squeeze applies to the last set (BSD tr(1): 'the characters listed in the last operand'). Test run with GNU tr 9.4: `echo 'aabb  c' | tr -s 'a' 'b'` prints `b  c`, so the b's of set2 are squeezed and the spaces are not. Suggested fix: 'in the last set given (set1 when there is only one)'. The lesson prose (text/shape) now says 'listed in the last set'.",
+   "pipes, checkpoint pipes-ch-streams-and-pipes-checkpoint, question 'What does `sort data.txt > data.txt` do?': the answer 'Empties the file' holds with zsh's default options. A reader whose ~/.zshrc has NO_CLOBBER from the zsh-basics project gets 'file exists' and an untouched file. Suggest adding 'with NO_CLOBBER off' to the question or the explanation. Not changed: checkpoint content needs a ledger row and is outside this review.",
+   "pipes, exercise pipes-ex-silence-the-noise: the task says to hide every 'Permission denied' message, but on macOS most refusals under ~/Library read 'Operation not permitted' (privacy protection). `2> /dev/null` hides both, so the solution stands; only the wording of the task is narrower than what the reader sees. Not changed (exercise content). The opening of pipes now names both messages."
   ]
  },
  "placements": "None. The art and labs keep their section IDs. Rebuild dist and sync the documents: time, sections and cards of pipes and text changed in toc.json.",
@@ -48,7 +52,7 @@
  },
  "facts": {
   "pipes/opening": "New situation from the end of files: find with Permission denied noise. The three channels and the claim about the most valuable skill stay.",
-  "pipes/redirection": "The truncation of > (sort data.txt > data.txt), >> for logs, < keeping the name out of wc, here-documents and here-strings, &> and |& now stand in the lesson; all come from the cards, which remain in Command reference. The NO_CLOBBER bullet says what a reader with the zsh-basics options sees.",
+  "pipes/redirection": "The truncation of > (sort data.txt > data.txt), >> for logs, < keeping the name out of wc, here-documents and here-strings, &> and |& now stand in the lesson; all come from the cards, which remain in Command reference. After the second reading: the sort example names the NO_CLOBBER exception, and the card example `> file` is replaced in the prose by `: > file`, with the zsh $NULLCMD behaviour of a bare redirection. The NO_CLOBBER bullet says what a reader with the zsh-basics options sees.",
   "pipes/pipes": "E050. Status code classes explained at first use (U02b audit, model row); 404 example.",
   "pipes/toolbox": "awk '{print $7}' and sort -rn explained where first used (U02a audit). The rule that uniq merges adjacent duplicates stays.",
   "pipes/handover": "xargs (-0 with -print0, -n 1, -I {}, -t), $( ) with quoting, <( ) with /dev/fd and tee -a now taught in prose from the cards. 'three' survives in 'three adapters'; the heading lost 'three ways'.",
@@ -61,5 +65,5 @@
   "text/mistakes": "E052 is the only lost code.",
   "text/sim and next": "Reviewed the 37% reduction: the closing link and netcheck.zsh moved to Key terms and what comes next."
  },
- "time": "pipes 65 -> 71, text 75 -> 132 by tools/restructure.py time after the edit (text was 123 before the edit; the prose that replaces inline cards adds nine minutes)."
+ "time": "pipes 65 -> 72, text 75 -> 132, each the figure printed by tools/restructure.py time after the review edits. The text jump is mostly a stale stated time: at the base 8918d28 the formula already gave 123 (11 exercises 55, four labs 20, code 27.5, checkpoint 6, prose 14.5; cards count nothing). The edit adds about 1,750 words of prose, 8.9 minutes at 200 words a minute. pipes was 65.2 at the base and is 71.7 now (prose 9.5 -> 16.1)."
 }

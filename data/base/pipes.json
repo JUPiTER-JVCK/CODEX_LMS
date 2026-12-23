@@ -4,7 +4,7 @@
  "sub": "How commands pass data to each other, and how you wire them together",
  "part": "zsh",
  "num": "",
- "time": 71,
+ "time": 72,
  "level": "core",
  "goals": [
   "Explain stdin, stdout and stderr and redirect each one on its own",
@@ -17,7 +17,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "In [Files, Folders & Permissions](#files) you sent a listing through `|` to another command and counted the lines. Now try a bigger search. `find ~ -name '*.log'` prints every log file in your home folder, mixed with `Permission denied` messages for the folders it may not enter. How do you keep the results, throw the complaints away and count what is left?",
+   "text": "In [Files, Folders & Permissions](#files) you sent a listing through `|` to another command and counted the lines. Now try a bigger search. `find ~ -name '*.log'` prints every log file in your home folder, mixed with error messages for the folders it may not enter: `Permission denied`, or `Operation not permitted` where macOS privacy protection guards a folder, as it does parts of `~/Library`. How do you keep the results, throw the complaints away and count what is left?",
    "line": 13
   },
   {
@@ -197,7 +197,12 @@
   },
   {
    "t": "p",
-   "text": "The shell opens the file for `>` and empties it before the command runs. That is why `sort data.txt > data.txt` leaves an empty file: `sort` reads `data.txt` only after the shell has truncated it. Write to a new file, then `mv` it over the original. `> file` on its own creates an empty file, or empties an existing one.",
+   "text": "The shell opens the file for `>` and empties it before the command runs. That is why `sort data.txt > data.txt` leaves an empty file: `sort` reads `data.txt` only after the shell has truncated it. With the NO_CLOBBER option from the zsh notes below, zsh refuses to run the command instead, because `data.txt` already exists, and the file survives. Either way, write to a new file, then `mv` it over the original.",
+   "line": 67
+  },
+  {
+   "t": "p",
+   "text": "To create an empty file, or empty an existing one, write `: > file`. `:` is a command that does nothing, so the redirection is all that happens. A bare `> file` with no command is different in zsh: it runs the command in `$NULLCMD`, which is `cat` unless you change it, so zsh waits for you to type the contents and end them with [[⌃D]]. Under NO_CLOBBER, `: >| file` empties a file that already exists.",
    "line": 67
   },
   {
@@ -468,7 +473,7 @@
   },
   {
    "t": "p",
-   "text": "Two of the stages are new. `awk '{print $7}'` prints the seventh field of each line, with fields separated by runs of spaces; the next chapter explains `awk` properly. `sort -rn` sorts numerically (`-n`) and in reverse (`-r`), so the largest count comes first.",
+   "text": "Two of the stages are new. `awk '{print $7}'` prints the seventh field of each line, with fields separated by runs of spaces or tabs; the next chapter explains `awk` properly. `sort -rn` sorts numerically (`-n`) and in reverse (`-r`), so the largest count comes first.",
    "line": 215
   },
   {
@@ -563,7 +568,7 @@
   },
   {
    "t": "p",
-   "text": "Three flags of `xargs` cover most other needs. `-n 1` runs the command once per item. `-I {}` replaces `{}` in the command with each input line, one call per line. `-t` prints each command before it runs it, which helps when a pipeline misbehaves.",
+   "text": "Three flags of `xargs` cover most other needs. `-n 1` runs the command once per item. `-I {}` replaces `{}` in the command with each input line, one call per line. `-t` prints each command to stderr before it runs it, which helps when a pipeline misbehaves.",
    "line": 230
   },
   {
@@ -635,7 +640,7 @@
   },
   {
    "t": "p",
-   "text": "The convention is older than the shell itself. The `if` of [Scripting](#scripting) is built on it, and so are the **control operators**, symbols that decide whether and when the next command runs:",
+   "text": "The convention is older than the shell itself. The `if` of [Scripting](#scripting) is built on it, and so are `&&` and `||`. Both are **control operators**, symbols that decide whether and when the next command runs. The table lists them with the other control operators and with the two ways to group commands:",
    "line": 327
   },
   {
@@ -740,7 +745,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "**`sort data.txt > data.txt`.** The shell truncates the file before `sort` reads it, so the file ends up empty. Write to a new file, then `mv` it over the original.",
+     "text": "**`sort data.txt > data.txt`.** The shell truncates the file before `sort` reads it, so the file ends up empty, unless NO_CLOBBER makes zsh refuse the command. Write to a new file, then `mv` it over the original.",
      "children": []
     },
     {
@@ -764,7 +769,7 @@
      "children": []
     },
     {
-     "text": "**Names with spaces through `xargs` or `$( )`.** Both split on whitespace. Use `find -print0 | xargs -0` for file names.",
+     "text": "**Names with spaces through `xargs` or an unquoted `$( )`.** Both split on whitespace. For file names, use `find -print0 | xargs -0`; for `$( )`, put double quotes around it, as in `\"$(pwd)\"`.",
      "children": []
     },
     {
@@ -2021,10 +2026,10 @@
  ],
  "summary": [
   "Every process starts with three streams, stdin (fd 0), stdout (fd 1) and stderr (fd 2), so results and error messages can go to different places.",
-  "The shell sets up redirections from left to right before the program starts, which is why `> file 2>&1` captures both streams and `sort f > f` empties the file.",
+  "The shell sets up redirections from left to right before the program starts, which is why `> file 2>&1` captures both streams and, unless NO_CLOBBER is on, `sort f > f` empties the file.",
   "A pipe feeds the stdout of one command into the stdin of the next; build a pipeline one stage at a time and check the output after every `|`.",
   "Most questions about a log fit the shape produce, filter, extract, count, rank, and `uniq` needs sorted input.",
   "`xargs`, `$( )` and `<( )` turn output into arguments or file names for commands that do not read stdin.",
-  "Every command leaves an exit status in `$?`; `&&` and `||` act on it, and `setopt pipefail` with `$pipestatus` shows which stage of a pipeline failed."
+  "Every command leaves an exit status in `$?`, and `&&` and `||` act on it; `setopt pipefail` makes a pipeline report a failure in any stage, and `$pipestatus` holds the status of every stage, with or without that option."
  ]
 }

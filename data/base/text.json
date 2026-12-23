@@ -18,7 +18,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "In [Streams, Redirection & Pipes](#pipes) you ranked the paths behind the 404 errors in one line, with `grep`, `awk`, `sort` and `uniq` doing the work unexplained. Now ask a harder question of the same log: which client hammered the server, how many bytes did it pull, and in which minute?",
+   "text": "In [Streams, Redirection & Pipes](#pipes) you ranked the paths behind the 404 errors in one line, with `grep`, `awk`, `sort` and `uniq` introduced in a sentence or two each. Now ask a harder question of the same log: which client hammered the server, how many bytes did it pull, and in which minute?",
    "line": 14
   },
   {
@@ -537,7 +537,7 @@
   },
   {
    "t": "p",
-   "text": "`tr` works on single characters and reads only stdin. It maps each character of its first set to the character in the same position of the second, as in `tr '[:lower:]' '[:upper:]' < hosts.txt`. `-d` deletes characters, as in `tr -d '\\r'` for Windows line endings, and `-s` squeezes each run of a character into one. `tr abc xyz` maps three characters; it never replaces the word `abc`, which is a job for `sed`.",
+   "text": "`tr` works on single characters and reads only stdin. It maps each character of its first set to the character in the same position of the second, as in `tr '[:lower:]' '[:upper:]' < hosts.txt`. `-d` deletes characters, as in `tr -d '\\r'` for Windows line endings, and `-s` squeezes each run of a character listed in the last set into one, so `tr -s ' '` turns every run of spaces into a single space. `tr abc xyz` maps three characters; it never replaces the word `abc`, which is a job for `sed`.",
    "line": 302
   },
   {
