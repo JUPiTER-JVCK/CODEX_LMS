@@ -9,7 +9,7 @@ TOKENS = {
 '''
 
 blocks = [
-    P('Who are you? May you do this? Two questions, asked thousands of times a day by every system, and most break-ins are a wrong answer to one of them. The first is **authentication**, the second **authorisation**. This chapter is about the first. It goes from the code in your authenticator app to passkeys and compares what each factor stops. Then it looks at the ways around a good login, a weak recovery and a well-made phishing mail, and at the tickets that let one login open many doors. The second question has the next chapter to itself: [Authorisation and Sessions](#sec-access).'),
+    P('Who are you? May you do this? Two questions, asked thousands of times a day by every system, and most break-ins are a wrong answer to one of them. The first is **authentication**, the second **authorisation**. This chapter is about the first. It goes from the code in your authenticator app to passkeys and compares what each factor stops. Then it looks at the ways around a good login, a weak recovery and a well-made phishing mail, and at the tickets that let one login open many doors. The second question has the next chapter to itself: [Authorisation and Sessions](#sec-access). Nothing in this chapter guesses a real credential. It asks where the design around a login is weak.'),
     H2('Prove it: know, have, are', 'factors'),
     TABLE(['Factor', 'Example', 'How it is stolen'], [
         ['Something you know', 'password, PIN', 'guessed, reused from a leak, typed into a false page'],
@@ -42,8 +42,8 @@ blocks = [
     P('There is nothing you could type into the wrong page, and nothing worth stealing from the server’s database. This is why passkeys are called phishing-resistant. The weak spot moves to recovery: a site that lets you in with an e-mail after “I lost my device” is as strong as that mailbox. The site [webauthn.guide](https://webauthn.guide/) explains passkeys with a live demonstration.'),
 
     H2('Multi-factor authentication: which factor resists which attack', 'mfa'),
-    P('''Once an account exists, what makes it hard to take over, however strong its password is? The usual answer is **multi-factor authentication** (MFA), a second proof of a different kind. The kind a factor belongs to matters less in practice than **which specific attack it resists**, because the
-    popular factors do not all resist the same ones, and choosing between them is a real, consequential decision rather than a checkbox. Nothing in this chapter guesses a real credential. It asks where the design around a login is weak.'''),
+    P('''Which factor stops which attack? **Multi-factor authentication** (MFA) asks for a second proof of a different kind. The kind a factor belongs to matters less in practice than **which specific attack it resists**, because the
+    popular factors do not all resist the same ones, and choosing between them is a real, consequential decision rather than a checkbox.'''),
     TABLE(['Factor', 'Resists password guessing', 'Resists SIM swap', 'Resists real-time phishing', 'Resists prompt spam'], [
         ['SMS one-time code', 'yes', 'no: the code goes to whoever controls the number', 'no: a victim can be tricked into relaying it', 'n/a'],
         ['App-based TOTP code', 'yes', 'yes: not tied to a phone number', 'no: a proxying phishing site relays the code within its short validity window', 'n/a'],
@@ -274,7 +274,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
             H3('2. Read one recovery flow carefully'),
             P('''Start (but do not complete) a password reset on one account you own. Note whether the response differs for an email you know is registered versus one you are confident is not (test with an email you also own, never someone else\'s), and how long and random the reset link\'s token looks.'''),
             H3('3. Check session rotation on a site you run or administer'),
-            P('''If you run or test a web application in your own lab, log in and compare the session cookie before and after authentication. [Session fixation](#sec-access/fixation), in the next chapter, says why the two must differ. If you do not run one, use the practice shop Juice Shop instead: `docker run --rm -d --name juice -p 127.0.0.1:3000:3000 bkimminich/juice-shop` starts it so that only your Mac can reach it.'''),
+            P('''If you run or test a web application in your own lab, log in and compare the session cookie before and after authentication. The two must differ, or an ID that somebody planted before your login becomes valid with it ([Session fixation](#sec-access/fixation), next chapter). If you do not run one, use the practice shop Juice Shop instead: `docker run --rm -d --name juice -p 127.0.0.1:3000:3000 bkimminich/juice-shop` starts it so that only your Mac can reach it.'''),
             H3('4. Audit one real message'),
             P('''Find a genuine marketing or notification email in your own inbox (not a test, a real one) and run it through this chapter\'s checklist: sender address versus display name, link text versus real destination. Write down what you found either way, including "no mismatch, and here is why I checked".''')),
     H2("See it for real: who and what is on this Mac", "real-accounts"),

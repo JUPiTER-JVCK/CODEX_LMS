@@ -98,7 +98,7 @@
   {
    "file": "chapters/ch_hack_01_rules.py",
    "old": "'[Physical access](#hack-physical), [Identity](#hack-identity), [SSH](#hack-ssh), [Spoofing](#hack-spoof), [Web](#hack-web)'],",
-   "new": "'[Physical access](#hack-physical), [SSH](#hack-ssh), [Spoofing](#hack-spoof), [Web](#hack-web); from Defensive Security, [Authentication](#sec-identity)'],",
+   "new": "'[Physical access](#hack-physical), [SSH](#hack-ssh), [Spoofing](#hack-spoof), [Web](#hack-web); from Defensive Security, [Authentication](#sec-identity) and [the supply chain](#sec-supply)'],",
    "why": "C15: hack-identity is absorbed"
   },
   {
@@ -469,15 +469,9 @@
   },
   {
    "file": "tools/restructure.py",
-   "old": "    for old, new in redirects.items():\n        if old in live:\n            yield f'redirect {old}: the old place is still live'",
-   "new": "    left = collections.Counter(old.split('/', 1)[1] for old in base['routes'] if '/' in old and old not in live)\n    for old, new in redirects.items():\n        if old in live:\n            yield f'redirect {old}: the old place is still live'",
-   "why": "see the next entry"
-  },
-  {
-   "file": "tools/restructure.py",
-   "old": "home = homes[place][0] if len(homes[place]) == 1 else ''",
-   "new": "home = homes[place][0] if len(homes[place]) == 1 and left[place] == 1 else ''",
-   "why": "If two chapters lose a place with the same ID, the one new place of that name cannot be the home of both. Without this, check reports hack-identity/real (goes to sec-identity/real-accounts, P7) and hack-modern/oauth (goes to sec-access/redirect-uri, P6)"
+   "old": "        if old in redirects:\n            if home and redirects[old] != home:",
+   "new": "        taken = {n for o, n in redirects.items() if o != old and o.partition('/')[2] == place}   # that place already is the home of another old place\n        if old in redirects:\n            if home and redirects[old] != home and home not in taken:",
+   "why": "two chapters lose a place of the same name, so the one new place cannot be the home of both"
   },
   {
    "file": "src/engine.js",
@@ -490,6 +484,36 @@
    "old": "'best: ' + S.done[id] + '/' + qs.length",
    "new": "'best: ' + Math.min(S.done[id], qs.length) + '/' + qs.length",
    "why": "P4"
+  },
+  {
+   "file": "src/ws-9-hack-e-access.js",
+   "old": "WebAuthn enforces the exact-match idea cryptographically, at the browser, for every login.",
+   "new": "The browser checks which site it is really on, at every login. A look-alike address gets nothing.",
+   "why": "C15: the exact-match idea comes later now"
+  },
+  {
+   "file": "src/ws-9-hack-e-access.js",
+   "old": "The real name only <em>starts</em> the same way, which is the exact-match lesson again.",
+   "new": "The real name only <em>starts</em> the same way: compare the whole host.",
+   "why": "C15: the exact-match idea comes later now"
+  },
+  {
+   "file": "chapters/ch_pr_10_ca.py",
+   "old": "helpful: [Identity](#sec-identity)",
+   "new": "helpful: [Authentication](#sec-identity)",
+   "why": "S3: new title"
+  },
+  {
+   "file": "src/ws-9-hack-f-spoof.js",
+   "old": "/* Ethical Hacking, chapter 8:",
+   "new": "/* Ethical Hacking, chapter 7:",
+   "why": "the part has one chapter less before it"
+  },
+  {
+   "file": "src/ws-9-hack-g-web.js",
+   "old": "/* Ethical Hacking, chapters 9 and 10:",
+   "new": "/* Ethical Hacking, chapters 8 and 9:",
+   "why": "the part has one chapter less before it"
   }
  ],
  "placements": {
