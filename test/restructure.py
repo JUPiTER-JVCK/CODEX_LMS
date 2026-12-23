@@ -3,7 +3,7 @@ must report it. An unchanged book must pass.
 
 usage: python3 test/restructure.py        (needs no server; reads the chapters as tools/build.py does)
 """
-import collections, copy, json, os, re, subprocess, sys, tempfile
+import collections, copy, json, os, pickle, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -42,12 +42,12 @@ def every(book, kind):
                 yield c['blocks'], i, b, c
 
 
-before = {}
+before, FROZEN = {}, pickle.dumps(BOOK)       # much quicker to copy than with deepcopy
 
 
 def new_problems(change, phase, **given):
     """What check reports for a changed book and not for the book as it is, so the test keeps its meaning while the book changes."""
-    book = copy.deepcopy(BOOK)
+    book = pickle.loads(FROZEN)
     change(book)
     key = (phase, repr(given))
     if key not in before:
@@ -445,6 +445,10 @@ with tempfile.TemporaryDirectory() as tmp:
     expect([p for p in audit(head + '| a | keep | |\n| b | drop | |\n') if 'dns/b' in p and 'note' in p] != [], 'a drop without a reason is reported')
     expect([p for p in audit(head + '| a | keep | |\n| b | keep | |\n| c | keep | |\n') if 'dns/c' in p] != [], 'a verdict for a section that does not exist is reported')
 
+    whole = head + '| a | keep | |\n| b | keep | |\n'
+    expect(audit(whole + '\n## Consolidation map\n\n| Row | Change | Why |\n| --- | --- | --- |\n| C18 | stays | x |\n') == [], 'a table after the chapters is not read as verdicts of the last one')
+    expect([p for p in audit(head + '| a | retitle | |\n| b | keep | |\n') if 'dns/a' in p and 'note' in p] != [], 'a retitle without the new title is reported')
+
 # ---- the tables of the plan
 units, groups, order = R.units(), R.groups(), R.target_order()
 shared = lambda sets: [c for c, n in collections.Counter(c for v in sets.values() for c in v).items() if n > 1]
@@ -545,7 +549,28 @@ listed = R.concepts(BOOK, order)
 expect(len(listed) > 1500 and all(v['defined'] for v in listed.values()), f'every glossary term is listed with the chapters that define it ({len(listed)})')
 aes = listed.get('aes') or next(v for k, v in listed.items() if k.startswith('aes'))
 expect(aes['first'].split('/')[0] in in_book, 'with the place where it first appears')
+lone = small()
+lone['chapters'][0]['terms'] = []
+lone['chapters'][0]['blocks'][:0] = [{'t': 'p', 'text': 'Open [the page](https://example.com/rest) on a Mac. Take big strides.', 'line': 1},
+                                     {'t': 'code', 'lang': 'sh', 'attrs': {}, 'code': 'switch node', 'line': 1}, {'t': 'p', 'text': 'A STRIDE table and a REST call.', 'line': 1}]
+lone['chapters'][1]['terms'] = [{'term': t, 'def': 'x', 'line': 1} for t in ('HTTPS', 'MAC', 'STRIDE', 'REST', 'node', 'page')]
+early = {v['term'] for v in R.concepts(lone, ['dns', 'html', 'pr-one']).values() if v['early']}
+expect(early == {'STRIDE', 'REST', 'page'}, f'an address, a word in code or "Mac" for MAC is no use of a term {sorted(early)}')
+told = R.brief('U06')
+for what, words in (('what the student has read', 'Part 3, Programming'), ('the rows of the plan', 'C18'), ('links that turn round', '#routing/learning'), ('links from other chapters', 'crypto-collisions (later)'),
+                    ('the end of each chapter', 'Its own last paragraph'), ('the opening picture', 'Merge sort'), ('the empty chapter', 'hardware')):
+    expect(words in told, f'the brief of a unit names {what}')
 expect(R.plain(chapter(BOOK, 'files')).count('\n') > 200 and len(R.plain(chapter(BOOK, 'files'), cards=True)) > len(R.plain(chapter(BOOK, 'files'))), 'read prints a chapter as text, and the whole cards when asked')
+
+# ---- study time: one formula for every chapter
+probe = [{'t': 'p', 'text': 'word ' * 400}, {'t': 'code', 'lang': 'run', 'attrs': {}, 'code': 'a = 1\n\nb = 2\n' * 3},
+         {'t': 'callout', 'kind': 'note', 'title': '', 'blocks': [{'t': 'p', 'text': 'word ' * 200}]}]
+expect(R.minutes(probe) == 200 * 3 / R.PACE['words'] + 6 / R.PACE['code'] + R.EACH['run'], 'study time counts words, lines of code without the empty ones, and what stands inside a box')
+expect(R.minutes([{'t': 'exercise', 'type': 'py', 'prompt': 'word ' * 90}]) == R.EACH['py'], 'an exercise counts once, not by its words')
+longer = R.study_times(BOOK)
+expect(set(longer) == {c['id'] for c in BOOK['chapters']} and all(v % 5 == 0 and v > 0 for v in longer.values()), 'every chapter gets a time in steps of five minutes')
+r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/restructure.py'), 'time', 'dns', 'dns/' + next(s for s, _ in R.sections(chapter(BOOK, 'dns')) if s)], capture_output=True, text=True)
+expect(r.returncode == 0 and r.stdout.count('dns') == 2, 'time takes chapters and sections, to weigh a split')
 
 print('problems:', len(problems))
 sys.exit(1 if problems else 0)

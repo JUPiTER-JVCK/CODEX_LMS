@@ -14,7 +14,13 @@ together with the section before and after each. Then ask:
   Rule 4 in section 3 of docs/restructure/PLAN.md says what is not a duplicate.
 - What does only the old place say, and would it survive?
 - What stands in between and relies on it? Which exercise, lab or project would lose its preparation?
+- Which chapters link to the old place, and do they come before or after the new one? The order is in section 4
+  of docs/restructure/PLAN.md. Look for a third chapter that explains the same thing.
+- What else names it: goals, subtitle, checkpoint questions, glossary, the caption of the opening picture
+  (`art` in data/placements.json), the texts of the labs?
+- Do the two places contradict each other? Then say which one is right.
 - Would the new chapter still take 45 to 180 minutes?
 
 Report one line first: KEEP the proposal, CHANGE it (how), or REJECT it. Then the reason, with the words
-from the text that decide it. If you find nothing against it, say so. Do not look for praise either.
+from the text that decide it, and every place that has to change with it. At most 400 words. If you find
+nothing against the proposal, say so.
