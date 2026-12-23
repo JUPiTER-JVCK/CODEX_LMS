@@ -1,0 +1,38 @@
+{
+ "unit": "U02d",
+ "chapter": "scripting",
+ "ledger": [
+  "cmd-trap trap,card,scripting/safe,scripting/safe,changed,E003 the example adds trap 'exit 130' INT TERM so an interrupted script ends and its EXIT trap removes the file",
+  "78a8d70a670a,code,scripting/netcheck-intro,scripting/netcheck-intro,merged,E002 backup.zsh traps INT and TERM separately and ends them with exit 130 and exit 143 so the rotation never runs after an interrupted tar"
+ ],
+ "errata": [
+  "E002 fixed: backup.zsh now traps INT (exit 130) and TERM (exit 143) separately, and Step 1 explains both cases: Ctrl-C kills tar too and the trap removes the half-written archive; a TERM sent to the script alone waits for tar (zsh runs traps after the foreground child by default, TRAPS_ASYNC off), so the trap removes a complete archive, and its message no longer calls it partial. Proof: the zsh 5.9 run recorded in errata.md, the chapter's own trap-card gotcha, the zsh manual on TRAPS_ASYNC, and the same lines with an external sleep in place of tar under bash 5.2 (no zsh in this environment): Ctrl-C to the process group gave status 130 after 0.5 s, nothing more printed and no file; kill -TERM to the script gave status 143 only after the 2 s child had finished, and no file; no signal gave 'created' and the rotation line. Worth one run with zsh on a Mac by the lead.",
+  "E003 fixed: the trap card example is now `tmp=$(mktemp); trap 'rm -f \"$tmp\"' EXIT; trap 'exit 130' INT TERM`, the pattern of the chapter's own safe.zsh text and the safe-temp-work solution. Proof as for E002; under bash the old line ran on after TERM with status 0, the new one stops with 130 and the EXIT trap removes the file.",
+  "E054 fixed from the book itself: setup runs `ping` in its tour (anatomy 'A first ping') and introduces `route -n get default` and `ipconfig getifaddr` in myvalues; welcome lists `dig` among the read-only commands and zsh-basics and pipes use it only in card examples; setup's Homebrew anatomy introduces `curl` but not `-w`. The project now says so, and Step 4 explains all four curl options (-s, -o /dev/null, -m 6, -w).",
+  "New, not fixed (from memory): the netcheck sample output shows `DNS example.com 93.184.216.34`. That address of example.com changed in 2024 or 2025; a reader will see another one. Sample output only.",
+  "Doubtful, kept as written: netcheck Step 3 says a failed internet ping 'with a working gateway but a *working* DNS check tells you the problem is upstream'. The emphasis on the second 'working' reads as if 'failing' was meant. The logic holds either way (the ping needs no DNS), so the sentence was only split."
+ ],
+ "placements": "None. Rebuild dist and sync the documents. The new time is 101 minutes (formula), projects 65 minutes on top.",
+ "redirects": {},
+ "glossary": "No term added or changed. The chapter now defines interpreter, hash table, subprocess, builtin, signal, property list, routing table, default route, gateway, DHCP, link-local, resolver and A record in the text where they first appear. 'exit status', 'shebang' and 'associative array' remain defined in several chapters as before (check --terms).",
+ "later": [
+  "Audit U02b asks for an exercise that turns pipes' triage.zsh into a tool with options; pipes promises it ('You will turn the script into a proper tool in Scripting'). The opening now names triage.zsh, but no exercise does it. Adding one is new content.",
+  "Audit U02b asks for a note on which sections suffice for a first reading (first, vars, tests, loops). Not added.",
+  "The anatomy 'Calling a script with arguments, annotated' stands at the end of the quoting rules; it belongs after the args.zsh transcript in the-special-parameters. Same section, not moved in this edit.",
+  "The loops table still says 'see the card' for select; the card is now in Command reference (#scripting/looping). Table text left unchanged to keep the baseline hash; the paragraph below the table links there.",
+  "The schedule section's cron and launchd examples run netcheck.zsh and backup.zsh, which the reader builds only in the projects after Practice (same order as before)."
+ ],
+ "facts": {
+  "opening": "New situation sentence from pipes and text; 'three' is the three one-liners of triage.zsh and the existing 'three in the morning'. New links to pipes, text and the command reference. Second reading: 'you saved three one-liners' became 'the log triage project saves its one-liners', since the saved triage.zsh holds two of the three pipelines and not every reader did the project.",
+  "first": "'Three ways' became 'three ways'. chmod +x and ./ are now named in the sentence before the transcript that shows them.",
+  "arrays, expansion, arith": "Added the definition of an associative array and a sentence that teaches typeset before its card; '-A', '-i' and '-r' come from that card. 'Two' only changed case. No number or option lost. Second reading: 'The card lists them all' became 'the card below lists the common ones'.",
+  "tests": "0 and 255 come from the exit status glossary entry. if, elif, else, fi and case are now taught in text because their cards moved to Command reference; every claim comes from those cards.",
+  "loops and functions": "Links to the reference subsections; return and shift sentences come from their cards.",
+  "safe": "Retitled per audit U02b. New sentence on signals with a link to system/signals (audit request). 130 is the existing trap 'exit 130'.",
+  "debug": "Lost the Common mistakes table to its own section; added one sentence that reads the trace output. Not shorter after the edit.",
+  "schedule": "The time card's TIMEFMT, /usr/bin/time -l and sample output moved with the timing cards to Command reference. Added the property-list sentence the audit asked for and one sentence on the launchctl verbs from the card. Second reading: the closing sentence now says what each card gives (crontab options; launchctl schedule keys and failure diagnosis), since the launchctl card has no option list.",
+  "netcheck-intro": "Retitled per audit U02b. The link to #net-local became #net-local/routing and #net-local/ipconfig in a new table of the six checks (audit request), with net-reach/ping, dns/dig and http/timing. New terms explained where they appear. 'read-only', 'only on the local link' and 'only a line' are the limiting words flagged; the first restates the old claim, the second defines link-local. 3, 4, 130 and 'half' come from step numbers, the E002 fix and 'half-written'. Second reading: the intro now names setup/tour for ping and welcome/rule-2 for dig; Step 4 explains -s, -o /dev/null, -m 6 and -w (6 is the existing -m 6). The backup trap is split: 128 + 2 = 130 for INT, 128 + 15 = 143 for TERM; 'half-written' now applies to Ctrl-C only.",
+  "sim and next": "Reviewed the 33% reduction: only the closing link moved to Key terms and what comes next; the simulator sentence is unchanged in substance.",
+  "summary": "Second reading: the third summary sentence said 'if, case and the loops act on exit statuses'; now 'if, while and until act on exit statuses, case matches a word against patterns'."
+ }
+}
