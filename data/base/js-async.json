@@ -4,7 +4,7 @@
  "sub": "The event loop, promises, async and await, and fetch with status checks, timeouts and retries",
  "part": "web",
  "num": "",
- "time": 0,
+ "time": 105,
  "level": "intermediate",
  "goals": [
   "Predict the output order of synchronous code, microtasks and timers",
@@ -12,6 +12,10 @@
  ],
  "file": "33a-js-async.gm",
  "blocks": [
+  {
+   "t": "p",
+   "text": "Web pages and Node servers spend much of their time waiting: for a network, a disk or a user. This chapter shows how JavaScript waits without stopping: the event loop that takes turns, promises for results that are not there yet, `async` and `await`, and `fetch` with status checks, timeouts and retries against the practice server. Every output below is exact; run the boxes, then change them."
+  },
   {
    "t": "h",
    "level": 2,
@@ -21,7 +25,7 @@
   },
   {
    "t": "p",
-   "text": "JavaScript runs your code on **one thread**. There is never a second line of your code running at the same moment, so there are no data races, and also nothing that waits: a network request or a timer is handed to the host (the browser, or libuv in Node), and your code keeps going. When the host finishes, it queues a callback, and the **event loop** runs it when the call stack is empty.",
+   "text": "JavaScript runs your code on **one thread**. There is never a second line of your code running at the same moment, so there are no data races, and also nothing that waits: a network request or a timer is handed to the host (the browser, or libuv in Node, which [asks the operating system what is ready](#os-internals/io)), and your code keeps going. When the host finishes, it queues a callback, and the **event loop** runs it when the call stack is empty.",
    "line": 1128
   },
   {

@@ -1,10 +1,10 @@
 {
  "id": "js-deeper",
  "title": "JavaScript in Depth",
- "sub": "Closures, this, prototypes and classes, iterators, errors, modules, the event loop, promises, fetch and regular expressions",
+ "sub": "Closures, this, prototypes and classes, iterators, errors, modules and regular expressions",
  "part": "web",
  "num": "",
- "time": 150,
+ "time": 135,
  "level": "intermediate",
  "goals": [
   "Explain closures and predict what this refers to in any call",
@@ -16,7 +16,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "The previous chapter covered values and the built-in methods that shape them. This one covers the parts of JavaScript that make it a different language from Python rather than Python with braces: functions that remember where they were created, a `this` decided at call time, objects that inherit from other objects, modules loaded over the network, and a single thread that never waits, which is why almost every web API returns a promise. You will build a `Device` class with private fields, an iterable `Subnet`, a fetch wrapper with a timeout and retries against the practice server, and a log parser with named regex groups. Every output below is exact; run the boxes, then change them.",
+   "text": "The last two chapters covered values and the collections that hold them. This one covers the parts of JavaScript that make it a different language from Python rather than Python with braces: functions that remember where they were created, a `this` decided at call time, objects that inherit from other objects, and modules loaded over the network. You will build a `Device` class with private fields, an iterable `Subnet` and a log parser with named regex groups. Every output below is exact; run the boxes, then change them.",
    "line": 14
   },
   {
@@ -1418,7 +1418,7 @@
   },
   {
    "t": "p",
-   "text": "Module scripts are always fetched in CORS mode, and a page opened from `file://` has the opaque origin `null`, so the browser will not read the file. Serve the folder over HTTP instead, in one Terminal tab:",
+   "text": "Module scripts are always fetched in CORS mode, and a page opened from `file://` has the opaque origin `null` ([How the web works](#web-intro/why-file-pages-are-limited)), so the browser will not read the file. Serve the folder over HTTP instead, in one Terminal tab:",
    "line": 1009
   },
   {
@@ -1458,7 +1458,7 @@
   },
   {
    "t": "p",
-   "text": "**Dynamic `import()`** loads a module at run time and returns a promise for its namespace. Use it to load heavy code only when needed:",
+   "text": "**Dynamic `import()`** loads a module at run time and returns a [promise](#js-async/promises) for its namespace. Use it to load heavy code only when needed:",
    "line": 1042
   },
   {
@@ -2163,7 +2163,7 @@
   },
   {
    "t": "p",
-   "text": "The JavaScript exercises are checked in the page. They run as classic scripts: async code goes in an `async function main()` that the program calls.",
+   "text": "The first two exercises are checked in the page, where they run as classic scripts. The third runs in Terminal and the browser.",
    "line": 2130
   },
   {
@@ -2394,6 +2394,10 @@
     }
    ],
    "line": 2450
+  },
+  {
+   "t": "p",
+   "text": "Next: [Asynchronous JavaScript](#js-async) shows how the one thread that runs all of this avoids waiting: the event loop, promises, `async` and `await`, and `fetch`."
   }
  ],
  "terms": [

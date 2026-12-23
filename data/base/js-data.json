@@ -4,13 +4,19 @@
  "sub": "Arrays and objects with their methods, JSON, dates, and JavaScript beside Python",
  "part": "web",
  "num": "",
- "time": 0,
+ "time": 90,
  "level": "core",
  "goals": [
-  "Convert data to and from JSON and say what does not survive the trip"
+  "Process arrays and objects with built-in methods chained into pipelines",
+  "Convert data to and from JSON and say what does not survive the trip",
+  "Read and write dates without the traps of months and time zones"
  ],
  "file": "32a-js-data.gm",
  "blocks": [
+  {
+   "t": "p",
+   "text": "[JavaScript Fundamentals](#js-basics) worked with single values. This chapter is about collections of them: arrays and the methods that turn one list into another, objects, JSON (the text format of web APIs) and dates. The data is again the home LAN, the six devices of the book's practice server. At the end, a table sets Python and JavaScript side by side."
+  },
   {
    "t": "h",
    "level": 2,
@@ -72,7 +78,7 @@
   },
   {
    "t": "p",
-   "text": "The workhorse methods take a callback, call it for each element with `(value, index, array)`, and do something with the results. The data below comes from the book's practice server (`fetch` is explained in [JavaScript in Depth](#js-deeper/fetch); here it just loads the six LAN devices).",
+   "text": "The workhorse methods take a callback, call it for each element with `(value, index, array)`, and do something with the results. The data below comes from the book's practice server (`fetch` is explained in [a later chapter](#js-async/fetch); here it just loads the six LAN devices).",
    "line": 1486
   },
   {
@@ -152,7 +158,7 @@
   },
   {
    "t": "p",
-   "text": "`ipKey` uses multiplication instead of `<<` so the result stays a positive number (the bitwise version would need `>>> 0`, as shown in the operators section).",
+   "text": "`ipKey` uses multiplication instead of `<<` so the result stays a positive number (the bitwise version would need [`>>> 0`](#js-basics/bitwise-operators-work-on-32-bit-integers)).",
    "line": 1567
   },
   {
@@ -1191,7 +1197,7 @@
   },
   {
    "t": "p",
-   "text": "Every `fetch` that sends JSON uses `JSON.stringify` for the body, and `response.json()` is `JSON.parse` applied to the response body; [JavaScript in Depth](#js-deeper/fetch) builds on both.",
+   "text": "Every `fetch` that sends JSON uses `JSON.stringify` for the body, and `response.json()` is `JSON.parse` applied to the response body; [Asynchronous JavaScript](#js-async/fetch) builds on both.",
    "line": 2133
   },
   {
@@ -1813,7 +1819,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [JavaScript in Depth](#js-deeper) takes these values into closures, `this`, classes, modules and the asynchronous code that every web page and Node server depends on.",
+   "text": "Next: [JavaScript in Depth](#js-deeper) takes these values into closures, `this`, classes, iterators and modules. The asynchronous code that every web page and Node server depends on follows in [Asynchronous JavaScript](#js-async).",
    "line": 2573
   }
  ],

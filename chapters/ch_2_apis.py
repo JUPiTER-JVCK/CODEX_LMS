@@ -86,19 +86,9 @@ blocks = [
     pattern. (5) Send `GET /api/me` without and then with the token: which response header tells a client how to authenticate?'''),
 
     H2('Calling an API from code', 'fetch'),
-    P('''In JavaScript, `fetch` returns a `Response` as soon as the headers arrive. Two details trip everyone up: `fetch` only rejects
-    when the network fails, so a `404` or `500` still *resolves*, and the body is a stream you read once with `.json()` or `.text()`.
-    These boxes run against `lab.local`; relative URLs like `/api/devices` go to it.'''),
-    JSRUN('''
-    const res = await fetch('/api/devices?type=server');
-    console.log(res.status, res.ok, res.headers.get('content-type'));
-    console.log('total:', res.headers.get('x-total-count'));
-    const servers = await res.json();
-    for (const d of servers) console.log(`${d.id}  ${d.name.padEnd(14)} ${d.ip}`);
-
-    const missing = await fetch('/api/devices/99');
-    console.log(missing.status, missing.ok, await missing.json());
-    ''', browser=True),
+    P('''`fetch` resolves for every answer the browser lets you read, `404` and `500` included, so check `res.ok` yourself;
+    [Asynchronous JavaScript](#js-async/fetch) shows both cases. The boxes here run against `lab.local`, so relative
+    URLs like `/api/devices` go to it.'''),
     P('Creating a resource means sending a body and saying what format it is in. The server answers `201` and a `Location` header:'),
     JSRUN('''
     const res = await fetch('/api/devices', {
@@ -334,7 +324,8 @@ blocks = [
     WIDGET('ratelimit'),
     P('''Good clients retry only what is worth retrying (network errors, `429`, `502`, `503`, `504`), wait longer after each failure
     (**exponential backoff**), add randomness so a thousand clients do not retry in lockstep (**jitter**), honour `Retry-After`, and give
-    up after a few attempts. The practice server's `/api/flaky` fails every other call, which makes the pattern visible:'''),
+    up after a few attempts. [Reliability: Keep Small Problems Small](#reliability/bulkheads) adds the circuit breaker. The practice server's `/api/flaky` fails
+    every other call, which shows retrying with backoff at work:'''),
     JSRUN('''
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const RETRY = new Set([429, 502, 503, 504]);
@@ -587,7 +578,7 @@ terms = [
 
 CHAPTER = chapter('apis', 'Web APIs',
                   'Call REST APIs from curl, JavaScript and Python, read every status and header, authenticate safely, page, retry and rate-limit, and verify webhooks',
-                  'servers', 120,
+                  'servers', 110,
                   ['Read any API response by its status class, headers and body, and choose the right status for your own endpoints',
                    'Call APIs from JavaScript and Python with error handling that refuses to ignore failures',
                    'Explain API keys, bearer tokens, JWTs and OAuth with PKCE, and keep secrets out of code and history',

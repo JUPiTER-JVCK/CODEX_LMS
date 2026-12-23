@@ -1,17 +1,33 @@
 {
  "id": "node-servers",
  "title": "Building Servers with Node",
- "sub": "A web server from scratch, then Express, configuration, CORS, debugging, tests, TypeScript, SQLite and event streams",
+ "sub": "A web server from scratch, then Express, configuration, CORS, debugging, tests and event streams",
  "part": "web",
  "num": "",
- "time": 0,
+ "time": 120,
  "level": "intermediate",
  "goals": [
   "Build a JSON API on node:http, then rebuild it with Express middleware",
-  "Configure a server with .env, answer CORS preflights, debug with --inspect and test with node --test"
+  "Configure a server with .env, answer CORS preflights, debug with --inspect and test with node --test",
+  "Send server-sent events and clean up when a visitor leaves"
  ],
  "file": "37a-node-servers.gm",
  "blocks": [
+  {
+   "t": "p",
+   "text": "[Node.js](#node) used Node as a scripting tool. Here it answers requests. You build a JSON API twice, first on the bare `node:http` module and then with Express, and add `.env` files, CORS, the inspector and the built-in test runner. The chapter ends with TypeScript, SQLite and server-sent events. Every server below was started for real, and every transcript is what `curl` printed."
+  },
+  {
+   "t": "callout",
+   "kind": "try",
+   "title": "The same workspace",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Keep working in `~/lab/node` from the last chapter. Its `package.json` says `\"type\": \"module\"`, `lib/netutil.js` is there, and Express is installed (`npm install express` if you skipped that). Keep one Terminal tab for servers and one for `curl`, as in the loopback lab of [Python for networking](#py-net)."
+    }
+   ]
+  },
   {
    "t": "h",
    "level": 2,
@@ -331,7 +347,7 @@
   },
   {
    "t": "p",
-   "text": "`scripts` turns long commands into short names, and npm adds `node_modules/.bin` to `PATH` while they run, so tools installed in the project work without `npx`. Add three scripts with `npm pkg set`:",
+   "text": "The `scripts` field of `package.json` turns long commands into short names, and npm adds `node_modules/.bin` to `PATH` while they run, so tools installed in the project work without `npx`. Add three scripts with `npm pkg set`:",
    "line": 1445
   },
   {
@@ -973,12 +989,12 @@
   },
   {
    "t": "p",
-   "text": "In [How the web works](#web-intro) you met the **same-origin policy**: a page from `http://localhost:8000` may send a request to `http://localhost:3000` (a different port is a different origin), but the browser will not let the page's JavaScript **read** the response unless the server says it may, with `Access-Control-Allow-Origin`. CORS is enforced by browsers only. `curl`, Python and Node's `fetch` ignore it, which is why an API \"works in curl but not in the page\".",
+   "text": "A page from `http://localhost:8000` and this API on port 3000 are two different origins, so the browser lets the page read an answer only if the API allows it with `Access-Control-Allow-Origin`. [How the web works](#web-intro/origins) explains the same-origin policy, CORS and the **preflight** that comes before some requests.",
    "line": 1968
   },
   {
    "t": "p",
-   "text": "For requests that could change data or use non-simple headers (a `PUT`, a `DELETE`, a `POST` with `Content-Type: application/json`), the browser first sends a **preflight**: an `OPTIONS` request asking permission. The CORS middleware in `express-server.js` answers both kinds:",
+   "text": "The CORS middleware in `express-server.js` answers both kinds, the preflight and the real request:",
    "line": 1970
   },
   {
@@ -1001,23 +1017,6 @@
    "t": "p",
    "text": "CORS is **not authentication**: anyone with `curl` can still call your API. `Access-Control-Allow-Origin: *` suits public read-only data; for an API that changes things, list the origins you serve. A page and API from the same server, as in the capstone, need no CORS headers at all.",
    "line": 2002
-  },
-  {
-   "t": "p",
-   "text": "The playground below has the two practice hosts from earlier chapters: `cors.example` sends the header, `nocors.example` does not. Click both buttons and compare the Console with the response headers in the Network pane.",
-   "line": 2004
-  },
-  {
-   "t": "code",
-   "lang": "webplay",
-   "attrs": {
-    "title": "CORS from the browser's side",
-    "height": "170",
-    "devtools": "console,network",
-    "open": "network"
-   },
-   "code": "<p>Same data, two hosts. Only one sends <code>Access-Control-Allow-Origin</code>.</p>\n<button id=\"ok\">fetch cors.example</button>\n<button id=\"blocked\">fetch nocors.example</button>\n<pre id=\"out\"></pre>\n--- js\nconst out = document.querySelector('#out');\nasync function load(host) {\n  try {\n    const res = await fetch(`https://${host}/api/status`);\n    const data = await res.json();\n    out.textContent = `${host}: ${res.status}, ${data.devices} devices`;\n  } catch (err) {\n    out.textContent = `${host}: ${err.name}: ${err.message}`;\n  }\n}\ndocument.querySelector('#ok').addEventListener('click', () => load('cors.example'));\ndocument.querySelector('#blocked').addEventListener('click', () => load('nocors.example'));",
-   "line": 2006
   },
   {
    "t": "cmd",
@@ -1499,15 +1498,8 @@
    "line": 17
   },
   {
-   "t": "code",
-   "lang": "js",
-   "code": "console.log(\"start\");\nsetTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"end\");",
-   "attrs": {},
-   "line": 18
-  },
-  {
    "t": "p",
-   "text": "Save these four lines as `order.mjs` and run `node order.mjs`. Start and end print first because the current piece of JavaScript runs to completion. The reaction to the resolved promise runs as a microtask before the timer callback gets its turn. A delay of zero requests an early opportunity to run. It cannot interrupt the line of code already executing.",
+   "text": "A timer or a settled promise never interrupts the callback that is running: it waits until that code returns, and promise reactions then run before the next timer. [The event loop](#js-async/event-loop) shows the two queues.",
    "line": 19
   },
   {
@@ -1880,11 +1872,6 @@
    "term": "middleware",
    "def": "A function `(req, res, next)` in a chain that may end the response or pass the request on with `next()`",
    "line": 2666
-  },
-  {
-   "term": "preflight",
-   "def": "The `OPTIONS` request a browser sends to ask a server's permission before a cross-origin request that is not simple",
-   "line": 2669
   },
   {
    "term": ".env file",

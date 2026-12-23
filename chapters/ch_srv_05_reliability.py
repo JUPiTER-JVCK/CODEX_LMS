@@ -162,7 +162,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('reliability', 'Reliability: Keep Small Problems Small',
-                  'Error budgets, percentiles, overload, retries, traces and planned accidents.', 'distributed', 105,
+                  'Error budgets, percentiles, overload, retries, traces and planned accidents.', 'distributed', 110,
                   ['Turn “reliable” into a number and an alarm', 'Protect a service against overload and slow neighbours', 'Repeat requests without making things worse', 'Find the slow part of a request that crosses many services'],
                   blocks, [('SLO', 'the agreed share of requests that should be good'),
                            ('error budget', 'the share of failures that the target allows'),

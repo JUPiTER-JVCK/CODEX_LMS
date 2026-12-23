@@ -1,22 +1,22 @@
 {
  "id": "node",
  "title": "Node.js",
- "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files and processes, a web server from scratch, npm, Express and tests",
+ "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files, processes and npm packages",
  "part": "web",
  "num": "",
- "time": 130,
+ "time": 100,
  "level": "intermediate",
  "goals": [
   "Install a current Node LTS on the Mac and use the REPL, scripts, arguments, environment variables and exit codes",
   "Tell ES modules from CommonJS and fix the errors each one produces",
   "Read and write files, stream a log through a Node script inside a zsh pipeline, and run other programs without shell injection",
-  "Manage packages and scripts with npm, and read semver ranges and the lockfile"
+  "Manage packages with npm, and read semver ranges and the lockfile"
  ],
  "file": "37-node.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "The JavaScript you wrote in the browser chapters ran inside a page, with a DOM and a sandbox around it. Node.js takes the same language and the same engine, removes the page, and gives you the operating system instead: files, processes, sockets, environment variables, exit codes. In this chapter you will use Node as a scripting tool that sits in zsh pipelines like `awk` does, then build a JSON API twice, first on the bare `node:http` module and then with Express, and finish with the tooling that keeps a server project healthy: npm, `.env` files, CORS, the inspector and the built-in test runner. Every server below was started for real, and every transcript is what `curl` printed.",
+   "text": "The JavaScript you wrote in the browser chapters ran inside a page, with a DOM and a sandbox around it. Node.js takes the same language and the same engine, removes the page, and gives you the operating system instead: files, processes, sockets, environment variables, exit codes. In this chapter you will use Node as a scripting tool that sits in zsh pipelines like `awk` does, run other programs safely and manage packages with npm. Building servers is the subject of [the next chapter](#node-servers).",
    "line": 14
   },
   {
@@ -26,7 +26,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`mkdir -p ~/lab/node && cd ~/lab/node`, and keep every file from this chapter there. Open the folder in VS Code or PyCharm (since 2026.1 the free PyCharm tier edits JavaScript well; Node.js run configurations and the debugger need the Pro subscription). Keep one Terminal tab for servers and one for `curl`, as in the loopback lab of [Python for networking](#py-net).",
+     "text": "`mkdir -p ~/lab/node && cd ~/lab/node`, and keep every file from this chapter there. Open the folder in VS Code or PyCharm (since 2026.1 the free PyCharm tier edits JavaScript well; Node.js run configurations and the debugger need the Pro subscription).",
      "line": 1
     }
    ],
@@ -53,7 +53,7 @@
   },
   {
    "t": "p",
-   "text": "The concurrency model is the one you met in [JavaScript in depth](#js-deeper): **one thread runs your JavaScript**, and everything slow (a socket read, a file read, a timer) is started, handed to the operating system or to libuv's small thread pool (4 threads by default), and finished later by a callback that the event loop runs when the call stack is empty. A Node web server handles thousands of idle connections on one thread because waiting costs nothing. The price is the same as in the browser: a CPU-heavy loop blocks every request until it ends.",
+   "text": "The concurrency model is the one you met in [Asynchronous JavaScript](#js-async/event-loop): **one thread runs your JavaScript**, and everything slow (a socket read, a file read, a timer) is started, handed to the operating system or to libuv's small thread pool (4 threads by default), and finished later by a callback that the event loop runs when the call stack is empty. A Node web server handles thousands of idle connections on one thread because waiting costs nothing. The price is the same as in the browser: a CPU-heavy loop blocks every request until it ends.",
    "line": 37
   },
   {
@@ -1849,7 +1849,7 @@
   },
   {
    "t": "p",
-   "text": "Install Express and look at what happened:",
+   "text": "Express is a library for web servers, and [the next chapter](#node-servers) builds with it. Install it and look at what happened:",
    "line": 1337
   },
   {
@@ -2388,7 +2388,7 @@
   },
   {
    "t": "p",
-   "text": "Do these in `~/lab/node`. Every Terminal exercise ends with something you can check, usually a `curl` or a test run.",
+   "text": "Do these in `~/lab/node`. The Terminal exercise ends with a command that checks your result.",
    "line": 2290
   },
   {
@@ -2548,6 +2548,10 @@
    "text": "Glossary and next steps",
    "id": "glossary-and-next-steps",
    "line": 2655
+  },
+  {
+   "t": "p",
+   "text": "Next: [Building Servers with Node](#node-servers) keeps this folder and Express and turns them into a server: routes, configuration, CORS, debugging and tests."
   }
  ],
  "terms": [

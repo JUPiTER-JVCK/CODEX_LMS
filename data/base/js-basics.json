@@ -1,22 +1,22 @@
 {
  "id": "js-basics",
  "title": "JavaScript Fundamentals",
- "sub": "Values, types, operators, strings, arrays, objects and JSON, with the traps that catch Python programmers",
+ "sub": "Values, types, operators, strings, numbers, control flow and functions, with the traps that catch Python programmers",
  "part": "web",
  "num": "",
- "time": 120,
+ "time": 100,
  "level": "core",
  "goals": [
   "Run JavaScript in a jsrun box, the browser console and Node.js in Terminal",
   "Predict how JavaScript stores numbers, compares values with == and ===, and decides truthiness",
   "Declare variables with let and const and explain block scope, hoisting and the temporal dead zone",
-  "Process strings, arrays and objects with built-in methods chained into pipelines"
+  "Take strings apart with their methods and convert text to numbers"
  ],
  "file": "32-js-basics.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "JavaScript is the one language every browser runs, and with Node.js it runs on servers and in your Terminal too. In this chapter you will learn its core: how values and types work (including the ones that surprise Python programmers), how to declare variables safely, how operators convert between types, and how to shape strings, arrays, objects and JSON with built-in methods chained like a shell pipeline. You already program in Python, so the chapter moves quickly over familiar ideas and slows down wherever JavaScript behaves differently. The data is the book's home LAN: the router at 192.168.1.1, the Raspberry Pi at .50, the NAS at .60 that is always offline.",
+   "text": "JavaScript is the one language every browser runs, and with Node.js it runs on servers and in your Terminal too. In this chapter you will learn its core: how values and types work (including the ones that surprise Python programmers), how to declare variables safely, how operators convert between types, how to take strings apart and turn text into numbers, and how to write functions. Arrays, objects and JSON follow in [the next chapter](#js-data). You already program in Python, so the chapter moves quickly over familiar ideas and slows down wherever JavaScript behaves differently. The data is the book's home LAN: the router at 192.168.1.1, the Raspberry Pi at .50, the NAS at .60 that is always offline.",
    "line": 13
   },
   {
@@ -174,7 +174,7 @@
   },
   {
    "t": "p",
-   "text": "Three of those answers look odd to a Python programmer; this chapter explains each. The `undefined` after the `const` line appears because a declaration has no value.",
+   "text": "Three of those answers look odd to a Python programmer. This chapter explains two of them, and [the next chapter](#js-data/arrays) explains the third, the order of the sorted array. The `undefined` after the `const` line appears because a declaration has no value.",
    "line": 85
   },
   {
@@ -1027,7 +1027,7 @@
   },
   {
    "t": "p",
-   "text": "`JSON.stringify` prints `undefined` and `NaN` as `null`, which is why two rows look like `[null,null]`; the comparisons themselves used the real values. The last line covers the relational operators: two strings compare by UTF-16 code unit, so `'10' < '9'` is true and uppercase sorts before lowercase, while a string against a number compares numerically.",
+   "text": "`JSON.stringify`, which turns a value into JSON text ([next chapter](#js-data/json)), prints `undefined` and `NaN` as `null`, which is why two rows look like `[null,null]`; the comparisons themselves used the real values. The last line covers the relational operators: two strings compare by UTF-16 code unit, so `'10' < '9'` is true and uppercase sorts before lowercase, while a string against a number compares numerically. `const [a, b]` in the loop takes each pair apart into two names, which is called destructuring ([next chapter](#js-data/arrays)).",
    "line": 589
   },
   {
@@ -1258,7 +1258,7 @@
   },
   {
    "t": "p",
-   "text": "Three dots do two opposite jobs. As **spread**, `...` unpacks an iterable or object into a surrounding array literal, object literal or argument list. As **rest**, in a parameter list or destructuring pattern, it collects the remaining items into a new array or object.",
+   "text": "Three dots do two opposite jobs. As **spread**, `...` unpacks an iterable or object into a surrounding array literal, object literal or argument list. As **rest**, in a parameter list or a destructuring pattern, it collects the remaining items into a new array or object.",
    "line": 702
   },
   {
@@ -2318,7 +2318,7 @@
   },
   {
    "t": "p",
-   "text": "`for...in` on the array produced the string keys `'0'`, `'1'` and the stray `'note'`; `for...of` produced the numbers. On a plain object `for...in` is fine, though `Object.entries` (below) is usually clearer.",
+   "text": "`for...in` on the array produced the string keys `'0'`, `'1'` and the stray `'note'`; `for...of` produced the numbers. On a plain object `for...in` is fine, though [`Object.entries`](#js-data/objects) is usually clearer.",
    "line": 1261
   },
   {
@@ -2535,7 +2535,7 @@
   },
   {
    "t": "p",
-   "text": "Functions are values: you pass them to other functions (**callbacks**), return them and store them. Every array method in the next section takes a callback. Arrow functions also treat `this` differently, which [JavaScript in Depth](#js-deeper/this) explains.",
+   "text": "Functions are values: you pass them to other functions (**callbacks**), return them and store them. The array methods `map`, `filter` and `reduce` in [the next chapter](#js-data/arrays) all take a callback. Arrow functions also treat `this` differently, which [JavaScript in Depth](#js-deeper/this) explains.",
    "line": 1389
   },
   {
@@ -2723,7 +2723,7 @@
   },
   {
    "t": "p",
-   "text": "The JavaScript exercises run in the page and are checked automatically. They run as classic scripts, so there is no top-level `await`; code that fetches is wrapped in an `async function main()` that is then called.",
+   "text": "The first exercise runs in your Terminal and the second on paper. The exercises that the page checks by itself start in [the next chapter](#js-data).",
    "line": 2296
   },
   {
@@ -2755,7 +2755,7 @@
    ],
    "hints": [
     "`process.argv.slice(2)` gives just your arguments, as strings.",
-    "Convert with `.map(Number)` and sort with a comparator, `(a, b) => a - b`."
+    "Convert with `.map(Number)` and sort with a [comparator](#js-data/sorting-needs-a-comparator), `(a, b) => a - b`."
    ],
    "solution": "mkdir -p ~/lab/web/js && cd ~/lab/web/js\necho 'console.log(process.argv.slice(2).map(Number).toSorted((a, b) => a - b))' > ports.js\nnode ports.js 8080 22 443",
    "why": [
@@ -2903,6 +2903,10 @@
     }
    ],
    "line": 2518
+  },
+  {
+   "t": "p",
+   "text": "Next: [JavaScript Data: Arrays, Objects and JSON](#js-data) goes from single values and functions to collections of them: array methods chained into pipelines, objects, JSON and dates."
   }
  ],
  "terms": [
