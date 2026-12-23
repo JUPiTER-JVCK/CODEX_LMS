@@ -469,7 +469,7 @@
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  Start here                          000–001\n  ↓\n  Computers and the Command Line      002–008\n  ↓\n  Programming                         009–028\n  ↓\n  Data Representation and Algorithms  029–032\n  ↓\n  Hardware and Operating Systems      033–035\n  ↓\n  Networking                          036–052\n  ↓\n  Databases and Data Analysis         053–061\n  ↓\n  Web Development                     062–074\n  ↓\n  Servers and Cloud                   075–080\n  ↓\n  Machine Learning                    081–086\n  ↓\n  AI Engineering                      087–099\n  ↓\n  Cryptography                        100–112\n  ↓\n  Defensive Security                  113–122\n  ↓\n  Wireless and Radio                  123–137\n  ↓\n  Ethical Hacking                     138–149\n  ↓\n  Field Projects (iTERMiNAL)          150–164\n  ↓\n  Build Projects and Capstones        165–182\n  ↓\n  Reference                           183–187",
+   "code": "  Start here                          000–001\n  ↓\n  Computers and the Command Line      002–008\n  ↓\n  Programming                         009–028\n  ↓\n  Data Representation and Algorithms  029–032\n  ↓\n  Hardware and Operating Systems      033–035\n  ↓\n  Networking                          036–052\n  ↓\n  Databases and Data Analysis         053–061\n  ↓\n  Web Development                     062–074\n  ↓\n  Servers and Cloud                   075–080\n  ↓\n  Machine Learning                    081–086\n  ↓\n  AI Engineering                      087–099\n  ↓\n  Cryptography                        100–112\n  ↓\n  Defensive Security                  113–123\n  ↓\n  Wireless and Radio                  124–137\n  ↓\n  Ethical Hacking                     138–147\n  ↓\n  Field Projects (iTERMiNAL)          148–162\n  ↓\n  Build Projects and Capstones        163–180\n  ↓\n  Reference                           181–185",
    "line": 139
   },
   {
@@ -542,32 +542,32 @@
     ],
     [
      "Defensive Security",
-     "113–122 · [Open Defensive Security](#sec-threat)",
+     "113–123 · [Open Defensive Security](#sec-threat)",
      "Plan, harden, watch and defend systems, and respond when something goes wrong."
     ],
     [
      "Wireless and Radio",
-     "123–137 · [Open Wireless and Radio](#rf-physics)",
+     "124–137 · [Open Wireless and Radio](#rf-physics)",
      "Explain radio from the antenna to the protocol, and report only what the evidence supports."
     ],
     [
      "Ethical Hacking",
-     "138–149 · [Open Ethical Hacking](#hack-rules)",
+     "138–147 · [Open Ethical Hacking](#hack-rules)",
      "Apply rules of engagement and learn to check defensive controls in a lab."
     ],
     [
      "Field Projects (iTERMiNAL)",
-     "150–164 · [Open Field Projects (iTERMiNAL)](#itp-intro)",
+     "148–162 · [Open Field Projects (iTERMiNAL)](#itp-intro)",
      "Answer real questions about files, networks and machines from your terminal, with evidence."
     ],
     [
      "Build Projects and Capstones",
-     "165–182 · [Open Build Projects and Capstones](#pr-map)",
+     "163–180 · [Open Build Projects and Capstones](#pr-map)",
      "Choose from fourteen build projects and two capstones, and finish one."
     ],
     [
      "Reference",
-     "183–187 · [Open Reference](#atlas)",
+     "181–185 · [Open Reference](#atlas)",
      "Look up commands, values and terms while practising."
     ]
    ],

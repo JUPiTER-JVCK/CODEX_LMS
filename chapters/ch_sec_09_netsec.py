@@ -307,7 +307,7 @@ blocks += [
 
     H2('Glossary and next steps'),
     P("You can now map a threat to the layer where it happens and the control that stops it; compare packet filters, stateful firewalls, NGFWs and WAFs and order firewall rules with default deny; design a segmented network with a DMZ; explain what IDS and IPS can and cannot see; and compare Wi-Fi security standards, 802.1X and zero trust."),
-    P("A firewall decides which machine may connect. It does not know which person is sitting there, and zero trust asks exactly that. Next: [Identity: Passkeys, Tickets, Tokens and Permissions](#sec-identity) is about proving who you are, and about what you may do afterwards. [TLS](#tls) is the control an IDS runs into at the edge of what it can see, [IPsec in Depth](#ipsec) does a similar job one layer lower, and [Wireshark](#wireshark) and [Nmap](#nmap), from the Networking part, show what these controls look like on the wire."),
+    P("A firewall decides which machine may connect. It does not know which person is sitting there, and zero trust asks exactly that. Next: [Authentication: Passwords, Passkeys and Tickets](#sec-identity) is about proving who you are, and the chapter after it about what you may do then. [TLS](#tls) is the control an IDS runs into at the edge of what it can see, [IPsec in Depth](#ipsec) does a similar job one layer lower, and [Wireshark](#wireshark) and [Nmap](#nmap), from the Networking part, show what these controls look like on the wire."),
 ]
 
 terms = [

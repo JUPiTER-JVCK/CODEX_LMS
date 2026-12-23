@@ -8,7 +8,7 @@ blocks = [
     There is a better way, because the path is a fixed sequence of about ten steps, each step leaves a trace, and the first missing trace tells you where to look. This chapter walks the path from the [adapter you met](#rfdev-alfa) up to the program on your screen: firmware, driver, kernel frameworks, the messages between them, and the daemons on top. It then compares all three instruments of this part, because each of them treats firmware in a completely different way.'''),
     permission('This chapter reads and explains. Nothing in it transmits, and it never asks you to modify firmware.'),
     no_hardware('Firmware headers, kernel messages and netlink messages are built in Python on the page.'),
-    P('Evidence labels such as [DS] and [CR] are explained in [Know Your Wi-Fi Adapter](#rfdev-alfa/evidence). Here **[DS]** often means the published source code of Linux or of Nordic’s tools, which is the most direct documentation there is.'),
+    P('Evidence labels such as [DS] and [CR] are explained in [Radio from the Ground Up](#rf-physics). Here **[DS]** often means the published source code of Linux or of Nordic’s tools, which is the most direct documentation there is.'),
 
     H2('The whole path on one page', 'path'),
     ASCII('''

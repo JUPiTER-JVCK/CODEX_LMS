@@ -1,7 +1,7 @@
 from lib import *
 import samples
 
-# Ethical Hacking, chapter 2 of 12.
+# Ethical Hacking, chapter 2 of 10.
 
 CT = '''
 CT = [

@@ -14,7 +14,7 @@ from served import BASE
 
 problems = []
 
-CHAPTERS = ['hack-rules', 'hack-osint', 'hack-dns', 'hack-enum', 'hack-physical', 'hack-identity', 'hack-ssh', 'hack-spoof', 'hack-web', 'hack-priv', 'hack-modern', 'hack-blue']
+CHAPTERS = ['hack-rules', 'hack-osint', 'hack-dns', 'hack-enum', 'hack-physical', 'hack-ssh', 'hack-spoof', 'hack-web', 'hack-priv', 'hack-blue']
 # where each widget lives, so the test also proves the placement
 WHERE = {
     'hack-rules': ['hkhero', 'hkscope', 'hkmap', 'hkchain', 'hklab'],
@@ -22,13 +22,17 @@ WHERE = {
     'hack-dns': ['hkhero', 'hkzone', 'hkdnslog', 'hkpoison', 'hkmail'],
     'hack-enum': ['hkhero', 'hkloop', 'hkweblayers', 'hkdoors'],
     'hack-physical': ['hkhero', 'hkusb', 'hkboot'],
-    'hack-identity': ['hkhero', 'hkmfa', 'hkrelay', 'hkrecovery', 'hkfix', 'hkphish'],
     'hack-ssh': ['hkhero', 'hktofu', 'hkspray', 'hkauthlog', 'hkpivot'],
     'hack-spoof': ['hkhero', 'hkarp', 'hktls', 'hkreflect'],
     'hack-web': ['hkhero', 'hksqli', 'hkidor', 'hkssrf', 'hkapi'],
-    'hack-priv': ['hkhero', 'hkbaseline', 'hkpath'],
-    'hack-modern': ['hkhero', 'hkiam', 'hkcontainer', 'hkoauth', 'hksupply'],
+    'hack-priv': ['hkhero', 'hkbaseline', 'hkpath', 'hkcontainer', 'hkiam'],
     'hack-blue': ['hkhero', 'hkcov', 'hkrisk', 'hkfinding', 'hkmap'],
+}
+# models of this kind in Defensive Security, whose chapters open with another picture (test/artviz.py)
+ELSEWHERE = {
+    'sec-identity': ['hkmfa', 'hkrelay', 'hkrecovery', 'hkphish'],
+    'sec-access': ['hkoauth', 'hkfix'],
+    'sec-supply': ['hksupply'],
 }
 
 
@@ -84,13 +88,15 @@ def slide(l, sel, value):
 
 # ---------------------------------------------------------------- placement
 def placement(pg):
-    for ch in CHAPTERS:
+    for ch in CHAPTERS + list(ELSEWHERE):
         pg.goto(BASE + ch)
         pg.wait_for_timeout(450)
         got = pg.eval_on_selector_all('.wmount', "els => els.map(e => e.getAttribute('data-w')).filter(n => n.indexOf('hk') === 0)")
-        expect(sorted(got) == sorted(WHERE[ch]), '%s carries exactly its pictures and models: %s' % (ch, ', '.join(sorted(set(got)))))
+        expect(sorted(got) == sorted((WHERE | ELSEWHERE)[ch]), '%s carries exactly its pictures and models: %s' % (ch, ', '.join(sorted(set(got)))))
         bad = pg.locator('.wmount .co-danger, .wmount .co-warn').count()
         expect(bad == 0, '%s: no widget reports an error or is missing (%d)' % (ch, bad))
+        if ch in ELSEWHERE:
+            continue
         hero = pg.locator('.hk-hero').first
         expect(hero.locator('svg').count() == 1 and len(txt(hero.locator('figcaption'))) > 40, '%s opens with its picture and a caption' % ch)
 
@@ -135,7 +141,7 @@ def rules(pg):
     expect(has(l, 'Lab 0 passes'), 'hklab: and back to passing')
 
     l = lab(pg, 'hack-rules', 'hkmap')
-    expect(l.locator('.hk-route li li').count() == 12 and l.locator('a[href="#hack-ssh"]').count() == 1, 'hkmap: twelve stops, each a link')
+    expect(l.locator('.hk-route li li').count() == 10 and l.locator('a[href="#hack-ssh"]').count() == 1, 'hkmap: ten stops, each a link')
     expect(has(l, 'you are here'), 'hkmap: the current chapter is marked')
     pg.evaluate("window.__core.S.done['hack-rules-ex-scope'] = 1")
     pg.goto(BASE + 'hack-osint'); pg.goto(BASE + 'hack-rules'); pg.wait_for_timeout(450)
@@ -277,7 +283,7 @@ def physical(pg):
 
 # ---------------------------------------------------------------- chapter 6
 def identity(pg):
-    l = lab(pg, 'hack-identity', 'hkmfa')
+    l = lab(pg, 'sec-identity', 'hkmfa')
     expect(l.locator('.hk-mc').count() == 30, 'hkmfa: six factors against five attacks')
     expect(has(l, 'Passkey or security key: resists', 'real-time phishing relay'), 'hkmfa: a passkey resists the real-time relay')
     l.locator('[data-f="sms"][data-c="swap"]').click()
@@ -287,7 +293,7 @@ def identity(pg):
     l.locator('[data-f="num"][data-c="spam"]').click()
     expect(has(l, 'Push with number matching: resists'), 'hkmfa: number matching closes prompt spam')
 
-    l = lab(pg, 'hack-identity', 'hkrelay')
+    l = lab(pg, 'sec-identity', 'hkrelay')
     steps(l, 6)
     expect(has(l, 'taken over', 'just a number'), 'hkrelay: a code is relayed within its validity window')
     chip(l, 'A passkey or security key'); steps(l, 6)
@@ -295,20 +301,20 @@ def identity(pg):
     chip(l, 'Password only'); steps(l, 3)
     expect(has(l, 'taken over', 'one thing to phish'), 'hkrelay: a password alone is one thing to phish')
 
-    l = lab(pg, 'hack-identity', 'hkrecovery')
+    l = lab(pg, 'sec-identity', 'hkrecovery')
     expect(has(l, 'the side door wins'), 'hkrecovery: an authenticator-app login beside security-question recovery is as weak as the questions')
     chip(l, 'Password + passkey'); chip(l, 'Identity check in person')
     expect(has(l, 'balanced and strong'), 'hkrecovery: both doors strong is balanced and strong')
     tick(l, 'data-open', 'open')
     expect(has(l, 'the side door wins'), 'hkrecovery: an unconfirmed recovery-channel change makes the recovery door weak again')
 
-    l = lab(pg, 'hack-identity', 'hkfix')
+    l = lab(pg, 'sec-access', 'hkfix')
     steps(l, 6)
     expect(has(l, 'account taken over'), 'hkfix: keeping the session ID at login hands the account to whoever planted it')
     chip(l, 'issues a new session ID'); steps(l, 6)
     expect(has(l, 'closed', '401'), 'hkfix: a new ID at login makes the planted ID worthless')
 
-    l = lab(pg, 'hack-identity', 'hkphish')
+    l = lab(pg, 'sec-identity', 'hkphish')
     expect(has(l, '0 of 4 signals found'), 'hkphish: starts with nothing found')
     for k in ['from', 'link', 'urg', 'ask']:
         l.locator('[data-h="%s"]' % k).first.click()
@@ -461,13 +467,13 @@ def priv(pg):
 
 # ---------------------------------------------------------------- chapter 11
 def modern(pg):
-    l = lab(pg, 'hack-modern', 'hkiam')
+    l = lab(pg, 'hack-priv', 'hkiam')
     expect(has(l, '4 routes to customer-data', '3 fixes'), 'hkiam: four routes to the data from the CI key; three fixes close them')
     for k in ['s3star', 'admin', 'devread']:
         l.locator('input[data-fx="%s"]' % k).check()
     expect(has(l, 'no route to customer-data'), 'hkiam: the wildcard grant, the admin policy and the open bucket policy are the three that matter')
 
-    l = lab(pg, 'hack-modern', 'hkcontainer')
+    l = lab(pg, 'hack-priv', 'hkcontainer')
     expect(has(l, 'blast radius 0 of 4'), 'hkcontainer: no flags: the attacker is still in the container')
     tick(l, 'data-fl', 'priv')
     expect(has(l, 'blast radius 4 of 4', 'the whole host'), 'hkcontainer: privileged means the whole host')
@@ -478,7 +484,7 @@ def modern(pg):
     chip(l, 'Safe default')
     expect(has(l, 'blast radius 0 of 4'), 'hkcontainer: the safe default is contained')
 
-    l = lab(pg, 'hack-modern', 'hkoauth')
+    l = lab(pg, 'sec-access', 'hkoauth')
     steps(l, 6)
     expect(has(l, 'token delivered to the wrong place'), 'hkoauth: a startswith check delivers the code to the attacker')
     chip(l, 'Same attack: exact match'); steps(l, 4)
@@ -486,7 +492,7 @@ def modern(pg):
     chip(l, 'Consent phishing'); steps(l, 4)
     expect(has(l, 'granted on purpose'), 'hkoauth: consent phishing needs no validation bug')
 
-    l = lab(pg, 'hack-modern', 'hksupply')
+    l = lab(pg, 'sec-supply', 'hksupply')
     expect(has(l, '0 of 5 closed') and l.locator('.hk-sbd').count() == 5, 'hksupply: five attack shapes, none closed')
     tick(l, 'data-c', 'lock')
     expect(has(l, '1 of 5 closed') and l.locator('.hk-sab.partial').count() == 1, 'hksupply: a lockfile closes typosquatting and only partly closes a compromised maintainer')
@@ -550,7 +556,7 @@ def phone(b):
     errs = []
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    for ch in CHAPTERS:
+    for ch in CHAPTERS + list(ELSEWHERE):
         pg.goto(BASE + ch); pg.wait_for_timeout(450)
         wide = pg.evaluate("""() => [...document.querySelectorAll('.wmount .hk, .hk-hero')].filter(e => e.getBoundingClientRect().right > window.innerWidth + 1).map(e => e.closest('.wmount').getAttribute('data-w'))""")
         expect(not wide, '%s on a 390 px screen: no picture is wider than the screen %s' % (ch, wide or ''))

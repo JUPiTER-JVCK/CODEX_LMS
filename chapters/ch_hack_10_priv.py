@@ -82,7 +82,7 @@ blocks = [
        '''),
 
     H2('PATH: trusting a name instead of a place', 'path'),
-    P('''[How Computers Work](#computers) and [Modules and Packages](#py-modules) already covered `PATH`: when you type a bare command name, the shell searches each directory listed in `PATH`, in order, and runs the **first** match. That is convenient and, when a privileged process does
+    P('''[zsh Fundamentals](#zsh-basics/resolve) and [Modules and Packages](#py-modules) already covered `PATH`: when you type a bare command name, the shell searches each directory listed in `PATH`, in order, and runs the **first** match. That is convenient and, when a privileged process does
     the same search, dangerous: if a root cron job or a SUID program calls `tar`, `python3` or any other command **by name, without a full path**, and if any directory earlier in that process\'s `PATH` is writable by a lower-privileged user, that user can drop their own program with the same name there
     and have it run as root the next time the job fires.'''),
     EX('hack-priv-ex-path', 'Is this PATH exploitable?', 'py',

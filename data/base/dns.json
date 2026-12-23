@@ -583,11 +583,19 @@
      "out": "",
      "anat": null,
      "line": 213
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find your public IP address by asking a resolver that echoes it",
+     "code": "dig +short myip.opendns.com @resolver1.opendns.com",
+     "out": "",
+     "anat": null,
+     "line": 215
     }
    ],
    "gotchas": [
     "`dig +short` on an alias prints the **CNAME target first**, then the addresses. To get only IPs, filter with `grep -E '^[0-9.]+$'` or ask for the final answer with `awk`.",
-    "`dig` does not read `/etc/hosts` and does not append search domains (`+nosearch` is the default). A short name like `pi` returns nothing even though `ping pi` works.",
+    "`dig` does not use macOS's own resolver: it does not read `/etc/hosts`, knows no `.local` names and does not append search domains (`+nosearch` is the default). A short name like `pi` returns nothing even though `ping pi` works. If `dig` works and an app fails, the problem is in the system resolver path, not in DNS.",
     "A reply that never comes ends with `;; connection timed out; no servers could be reached`. That is a network or firewall problem, not a missing name. A missing name is a quick reply with status NXDOMAIN."
    ],
    "notes": [

@@ -55,7 +55,7 @@
   },
   {
    "t": "p",
-   "text": "**Layer 1, transport.** Both sides announce their software version and lists of algorithms they support, then agree on a key exchange. Both ends contribute secret values and derive the same session keys without ever sending them (a Diffie-Hellman style exchange; since OpenSSH 10 the default is `mlkem768x25519-sha256`, which adds a post-quantum method to the elliptic curve `curve25519-sha256` that was the standard before). The server proves who it is by **signing** the exchange with its **host key**. From that point every byte is encrypted and integrity-checked, typically with `chacha20-poly1305` or AES-GCM.",
+   "text": "**Layer 1, transport.** Both sides announce their software version and lists of algorithms they support, then agree on a key exchange. Both ends contribute secret values and derive the same session keys without ever sending them (a Diffie-Hellman style exchange; since OpenSSH 10 the default is `mlkem768x25519-sha256`, which adds a post-quantum method to the elliptic curve `curve25519-sha256` that was the standard before). The server proves who it is by **signing** the exchange with its **host key**, a key pair as in the [TLS primer](#networks/tls-in-one-page). From that point every byte is encrypted and integrity-checked, typically with `chacha20-poly1305` or AES-GCM.",
    "line": 40
   },
   {

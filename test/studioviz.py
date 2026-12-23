@@ -188,7 +188,7 @@ def injection(p):
 
 
 def sequences(p):
-    for chapter in ('ai-mcp', 'sec-identity', 'pr-ca'):
+    for chapter in ('ai-mcp', 'sec-access', 'pr-ca'):
         l = lab(p, chapter, 'seqview')
         for _ in range(3):
             l.get_by_label('Next step').click()

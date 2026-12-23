@@ -1392,7 +1392,7 @@
   },
   {
    "t": "p",
-   "text": "Each reply line shows the probe number (`icmp_seq`), how many routers the packet may still cross (`ttl`) and the round-trip time in milliseconds. The last line summarizes minimum, average, maximum and standard deviation. [How networks work](#networks) explains where each number comes from.",
+   "text": "Each reply line shows the probe number (`icmp_seq`), how many routers the packet may still cross (`ttl`) and the round-trip time in milliseconds. The last line summarizes minimum, average, maximum and standard deviation. [Reachability and path](#net-reach/ping) explains where each number comes from.",
    "line": 529
   },
   {
@@ -1643,7 +1643,7 @@
    "why": [
     {
      "t": "p",
-     "text": "The shell walks `PATH` left to right and runs the first match, so order is everything. Several installers (python.org, Homebrew, version managers) each add a folder to the front, and the last one to run wins. `type -a python3` shows the same list. [How computers work](#computers) explains the lookup in detail.",
+     "text": "The shell walks `PATH` left to right and runs the first match, so order is everything. Several installers (python.org, Homebrew, version managers) each add a folder to the front, and the last one to run wins. `type -a python3` shows the same list. [zsh Fundamentals](#zsh-basics/resolve) explains the lookup in detail.",
      "line": 1
     }
    ],
@@ -1821,7 +1821,7 @@
   },
   {
    "t": "p",
-   "text": "Your lab is ready. Continue to [How computers work](#computers) to see what a command really is underneath: bytes, processes and the environment variable that decides which program runs.",
+   "text": "Your lab is ready. Continue to [How computers work](#computers) to see what a command really is underneath: bytes, processes and what stands between your keyboard and the shell.",
    "line": 687
   }
  ],

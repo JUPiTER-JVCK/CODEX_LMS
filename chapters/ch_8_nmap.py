@@ -83,7 +83,7 @@ blocks = [
             192.168.1.50''')],
         gotchas=['Your own machine is listed as "Host is up." with no MAC address, because it needs no probe.',
                  'On a different network from the target (across a router) ARP is not used, so a firewall that drops ICMP and probed ports makes a live host look down.'],
-        see=['nmap', 'arp -a', 'ping'], tags=['scan', 'discovery', 'sudo']),
+        see=['nmap', 'arp', 'ping'], tags=['scan', 'discovery', 'sudo']),
 
     H2('Port states and scan types', 'scans'),
     P('''Every port ends up in one of six states. Four are decisive; two admit nmap could not tell. The **reason** nmap records tells you what it actually saw, and `--reason` prints it. Nearly every confusing result comes from forgetting that the state is an
@@ -239,7 +239,7 @@ blocks = [
         see=['nmap -sV', 'tcpdump', 'nmap'], tags=['scan', 'os', 'sudo']),
 
     H2('The Nmap Scripting Engine', 'nse'),
-    P('''Nmap carries hundreds of small Lua programs, the **Nmap Scripting Engine** (NSE). A script can ask a web server for its title, list a TLS certificate\'s names, check an SMB server\'s security mode, or, at the other end, guess passwords or try an exploit.
+    P('''Nmap carries hundreds of small Lua programs, the **Nmap Scripting Engine** (NSE). A script can ask a web server for its title, list a [TLS certificate](#networks/tls-in-one-page)\'s names, check an SMB server\'s security mode, or, at the other end, guess passwords or try an exploit.
     Every script belongs to one or more **categories**, and the category is the single most useful thing to read before running it. Click through the categories below: the bars are the real script counts in Nmap 7.94, and the colour is how careful you must be.'''),
     WIDGET('nmnse'),
     TABLE(['Script', 'Categories', 'What it tells you'], [

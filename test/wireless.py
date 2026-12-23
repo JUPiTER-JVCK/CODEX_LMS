@@ -136,7 +136,7 @@ import contextlib, importlib.util, io
 sys.path.insert(0, os.path.join(ROOT, 'chapters'))
 CH = ['ch_wl_01_wifi', 'ch_wl_02_ble', 'ch_wl_03_lowpower', 'ch_wl_04_lora', 'ch_wl_05_test',
       'ch_rf_00_physics', 'ch_rf_01_alfa', 'ch_rf_01b_stack', 'ch_rf_02_wifimon', 'ch_rf_03_sdr', 'ch_rf_03b_signals',
-      'ch_rf_04_decode', 'ch_rf_05_nrf', 'ch_rf_05b_layers', 'ch_rf_06_capstone']
+      'ch_rf_04_decode', 'ch_rf_05_nrf', 'ch_rf_06_capstone']
 mods = {}
 for n in CH:
     spec = importlib.util.spec_from_file_location(n, os.path.join(ROOT, 'chapters', n + '.py'))

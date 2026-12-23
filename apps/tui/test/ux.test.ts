@@ -340,7 +340,7 @@ test("a lab the terminal cannot run still shows what it holds: the query and its
   assert.match(sql, /Six questions about the campus/);
   assert.match(sql, /SELECT \* FROM inspections;/);
   assert.match(sql, /Your turn/);
-  assert.match(text("sec-identity"), /Logging in with another service/);
+  assert.match(text("sec-access"), /Logging in with another service/);
   assert.match(text("tcp"), /⚙ Lab {2}[A-Z]/);
 });
 

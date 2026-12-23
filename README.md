@@ -2,7 +2,7 @@
 
 CODEX_LMS is an offline, hands-on course in computing, from the shell and your first program to networking, security, data, and AI engineering. Read it in a browser, work through it in a terminal, or use the native Apple app.
 
-**18 parts** · **188 chapters** · **916 command cards**
+**18 parts** · **186 chapters** · **907 command cards**
 
 [Download the latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest) · [Newest builds](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
@@ -42,12 +42,12 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Machine Learning | 081–086 | 6 | Models from scratch: linear models, trees, clusters, OpenCV, and neural networks |
 | AI Engineering | 087–099 | 13 | Transformers, training, inference, images, APIs, context, retrieval, agents, MCP, evaluation, attack and defence |
 | Cryptography | 100–112 | 13 | Ciphers, hashes, signatures, certificates, TLS, IPsec, private messages, post-quantum cryptography, and blockchain |
-| Defensive Security | 113–122 | 10 | Threat modelling, network protection, identity, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
-| Wireless and Radio | 123–137 | 15 | Radio physics, software-defined radio, Wi-Fi and its adapters, Bluetooth, Zigbee, Thread, LoRa, testing, and evidence-based reports |
-| Ethical Hacking | 138–149 | 12 | Authorized lab work, detection, mitigation, and reporting |
-| Field Projects (iTERMiNAL) | 150–164 | 15 | Web Studio and thirteen projects for the terminal, with practice files |
-| Build Projects and Capstones | 165–182 | 18 | Fourteen build projects with tested code, and two capstones |
-| Reference | 183–187 | 5 | Cheat sheets from the shell to SQL, servers, certificates, and AI; references for Cisco IOS and Wireshark; a gallery of file-format posters; and troubleshooting |
+| Defensive Security | 113–123 | 11 | Threat modelling, network protection, identity, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
+| Wireless and Radio | 124–137 | 14 | Radio physics, software-defined radio, Wi-Fi and its adapters, Bluetooth, Zigbee, Thread, LoRa, testing, and evidence-based reports |
+| Ethical Hacking | 138–147 | 10 | Authorized lab work, detection, mitigation, and reporting |
+| Field Projects (iTERMiNAL) | 148–162 | 15 | Web Studio and thirteen projects for the terminal, with practice files |
+| Build Projects and Capstones | 163–180 | 18 | Fourteen build projects with tested code, and two capstones |
+| Reference | 181–185 | 5 | Cheat sheets from the shell to SQL, servers, certificates, and AI; references for Cisco IOS and Wireshark; a gallery of file-format posters; and troubleshooting |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 

@@ -261,9 +261,9 @@
    "id": "computers",
    "num": 2,
    "title": "How Computers Work",
-   "sub": "Bits, bytes, text encodings, processes, system calls and how the shell finds a command",
+   "sub": "Bits, bytes, text encodings, processes, system calls and the terminal",
    "part": "zsh",
-   "time": 45,
+   "time": 75,
    "level": "basics",
    "sections": [
     {
@@ -278,7 +278,7 @@
     },
     {
      "id": "numbers",
-     "text": "Signed numbers, byte order and bit operations",
+     "text": "Signed numbers and byte order",
      "level": 2
     },
     {
@@ -309,16 +309,6 @@
     {
      "id": "programs",
      "text": "Programs: compiled, interpreted, scripts",
-     "level": 2
-    },
-    {
-     "id": "env",
-     "text": "Environment variables and PATH",
-     "level": 2
-    },
-    {
-     "id": "exit",
-     "text": "Exit status",
      "level": 2
     },
     {
@@ -380,33 +370,10 @@
      "name": "ps (first look)",
      "sum": "List processes: their IDs, parents, owners and commands.",
      "cat": "proc"
-    },
-    {
-     "id": "cmd-printenv-first",
-     "name": "printenv",
-     "sum": "Print environment variables, one named variable or all of them.",
-     "cat": "shell"
-    },
-    {
-     "id": "cmd-env-first",
-     "name": "env (first look)",
-     "sum": "Run a program with a modified environment, or print the environment when given no program.",
-     "cat": "shell"
-    },
-    {
-     "id": "cmd-exit-status",
-     "name": "echo $?",
-     "sum": "Print the exit status of the previous command: 0 for success, non-zero for failure.",
-     "cat": "shell"
     }
    ],
    "items": [
-    "computers-ex-dotted-address-to-binary",
-    "computers-ex-flip-the-case-with-one-bit",
     "computers-ex-decode-a-hex-dump-of-hello",
-    "computers-ex-which-python3-runs",
-    "computers-ex-break-path-on-purpose-then-fix-it",
-    "computers-ex-walk-up-the-process-tree",
     "computers-ch-computers-checkpoint"
    ]
   },
@@ -416,12 +383,12 @@
    "title": "zsh Fundamentals",
    "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
    "part": "zsh",
-   "time": 70,
+   "time": 91,
    "level": "core",
    "sections": [
     {
      "id": "layers",
-     "text": "Terminal, shell and prompt",
+     "text": "The shell and its prompt",
      "level": 2
     },
     {
@@ -637,6 +604,18 @@
      "cat": "shell"
     },
     {
+     "id": "cmd-printenv-first",
+     "name": "printenv",
+     "sum": "Print environment variables, one named variable or all of them.",
+     "cat": "shell"
+    },
+    {
+     "id": "cmd-env-first",
+     "name": "env (first look)",
+     "sum": "Run a program with a modified environment, or print the environment when given no program.",
+     "cat": "shell"
+    },
+    {
      "id": "cmd-zsh-env",
      "name": "env",
      "sum": "Print the environment, or run a command with a modified one.",
@@ -669,6 +648,8 @@
    ],
    "items": [
     "zsh-basics-ex-which-one-runs",
+    "computers-ex-which-python3-runs",
+    "computers-ex-break-path-on-purpose-then-fix-it",
     "zsh-basics-ex-predict-then-check",
     "zsh-basics-ex-glob-qualifiers-on-the-lab",
     "zsh-basics-ex-break-the-quoting-then-fix-it",
@@ -687,7 +668,7 @@
    "title": "Files, Folders & Permissions",
    "sub": "Navigate the macOS filesystem, move and find things, archive and verify them, and control who can touch what",
    "part": "zsh",
-   "time": 60,
+   "time": 73,
    "level": "core",
    "sections": [
     {
@@ -1028,7 +1009,6 @@
     "files-ex-make-a-script-executable",
     "files-ex-recover-from-permission-denied",
     "files-ex-archive-verify-restore",
-    "files-ex-permissions-in-code",
     "files-ch-files-and-permissions-checkpoint",
     "files-pr-tidy-archive-and-verify#0",
     "files-pr-tidy-archive-and-verify#1",
@@ -1042,7 +1022,7 @@
    "title": "Streams, Redirection & Pipes",
    "sub": "How commands pass data to each other, and how you wire them together",
    "part": "zsh",
-   "time": 90,
+   "time": 65,
    "level": "core",
    "sections": [
     {
@@ -1134,6 +1114,12 @@
      "name": "tee",
      "sum": "Copy stdin to stdout and to one or more files at the same time.",
      "cat": "ops"
+    },
+    {
+     "id": "cmd-exit-status",
+     "name": "echo $?",
+     "sum": "Print the exit status of the previous command: 0 for success, non-zero for failure.",
+     "cat": "shell"
     },
     {
      "id": "cmd-op-and-or",
@@ -1654,12 +1640,12 @@
    "title": "System, Processes & macOS Tools",
    "sub": "See what your Mac is running, stop it safely, and query hardware, disks, logs and settings from the shell",
    "part": "zsh",
-   "time": 55,
+   "time": 75,
    "level": "core",
    "sections": [
     {
      "id": "procs",
-     "text": "What a process is",
+     "text": "The process tree and process states",
      "level": 2
     },
     {
@@ -1948,6 +1934,7 @@
    ],
    "items": [
     "system-ex-start-find-and-stop-a-background-process",
+    "computers-ex-walk-up-the-process-tree",
     "system-ex-who-holds-the-port",
     "system-ex-stop-and-resume",
     "system-ex-one-line-status",
@@ -3033,7 +3020,7 @@
    "sub": "Values, types, strings, bytes and the operators that connect them, with a reference card for every built-in and string method",
    "part": "code",
    "section": "Python",
-   "time": 70,
+   "time": 159,
    "level": "basics",
    "sections": [
     {
@@ -3468,7 +3455,9 @@
     }
    ],
    "items": [
+    "computers-ex-dotted-address-to-binary",
     "py-basics-ex-apply-a-prefix-to-an-address",
+    "computers-ex-flip-the-case-with-one-bit",
     "py-basics-ex-parse-key-value-pairs",
     "py-basics-ex-format-a-host-table",
     "py-basics-ex-normalise-a-mac-address",
@@ -3696,7 +3685,7 @@
    "sub": "Store, group, count and sort data with the right container, then summarize a web log in a few lines",
    "part": "code",
    "section": "Python",
-   "time": 75,
+   "time": 156,
    "level": "core",
    "sections": [
     {
@@ -4117,6 +4106,7 @@
     "py-data-ex-ports-per-host",
     "py-data-ex-what-changed",
     "py-data-ex-parse-ps-lines",
+    "files-ex-permissions-in-code",
     "py-data-ex-break-the-grid-then-fix-it",
     "py-data-ch-data-structures-checkpoint",
     "py-data-pr-loganalyzer-py-step-1-parse-and-summarize#0",
@@ -5358,7 +5348,7 @@
    "title": "Inside the Machine: From One Switch to a Program",
    "sub": "Build a computer from a single kind of switch, program it, and learn why memory decides how fast it is.",
    "part": "found",
-   "time": 110,
+   "time": 132,
    "level": "intermediate",
    "sections": [
     {
@@ -5524,10 +5514,10 @@
    "id": "networks",
    "num": 36,
    "title": "How Networks Work",
-   "sub": "Layers, encapsulation, Ethernet, IP, TCP, DHCP, ARP, DNS, NAT, HTTP and TLS, with a read-only command at every step",
+   "sub": "Layers, encapsulation, Ethernet, IP, TCP, DHCP, ARP, DNS, NAT, HTTP and TLS, and how they work together in one web request",
    "part": "net",
    "section": "How networks work",
-   "time": 55,
+   "time": 145,
    "level": "basics",
    "sections": [
     {
@@ -5601,43 +5591,9 @@
      "level": 2
     }
    ],
-   "cards": [
-    {
-     "id": "cmd-ifconfig-intro",
-     "name": "ifconfig (intro)",
-     "sum": "Show the configuration and status of network interfaces: addresses, MAC, MTU and link state.",
-     "cat": "net-info"
-    },
-    {
-     "id": "cmd-netstat-rn",
-     "name": "netstat -rn",
-     "sum": "Print the routing table: where the kernel sends packets for each destination.",
-     "cat": "net-info"
-    },
-    {
-     "id": "cmd-arp-a",
-     "name": "arp -a",
-     "sum": "Show the ARP cache: the IP-to-MAC mappings your Mac has learned on the local network.",
-     "cat": "net-info"
-    },
-    {
-     "id": "cmd-dig-intro",
-     "name": "dig (intro)",
-     "sum": "Ask a DNS server a question and print the full answer.",
-     "cat": "net-dns"
-    },
-    {
-     "id": "cmd-curl-v",
-     "name": "curl -v",
-     "sum": "Fetch a URL and print the details of the exchange: connection steps, request headers and response headers.",
-     "cat": "net-http"
-    }
-   ],
+   "cards": [],
    "items": [
     "networks-ex-label-the-layers-in-a-curl-transcript",
-    "networks-ex-read-an-ifconfig-block",
-    "networks-ex-find-your-gateway-s-mac-address",
-    "networks-ex-estimate-the-hop-count-from-ttl",
     "networks-ex-transfer-time-and-the-speed-of-light",
     "networks-ex-break-each-layer-on-purpose",
     "networks-ch-networks-checkpoint"
@@ -5647,10 +5603,10 @@
    "id": "addressing",
    "num": 37,
    "title": "Addressing & Subnetting",
-   "sub": "Read any IP, mask, MAC or routing-table line and do the subnet maths in your head and in Python",
+   "sub": "Read any IP address, mask or routing-table line and do the subnet maths in your head and in Python",
    "part": "net",
    "section": "How networks work",
-   "time": 155,
+   "time": 140,
    "level": "core",
    "sections": [
     {
@@ -5695,7 +5651,7 @@
     },
     {
      "id": "layer2",
-     "text": "MAC addresses, OUIs, EUI-64 and MTU",
+     "text": "EUI-64: an IPv6 address from a MAC address",
      "level": 2
     },
     {
@@ -5721,18 +5677,6 @@
    ],
    "cards": [
     {
-     "id": "cmd-netstat-rn-reading",
-     "name": "netstat -rn reading",
-     "sum": "Print the kernel routing table numerically so you can see which prefix and gateway each destination uses.",
-     "cat": "net-info"
-    },
-    {
-     "id": "cmd-route-get",
-     "name": "route -n get",
-     "sum": "Ask the kernel which route, gateway and interface it would use to reach a destination.",
-     "cat": "net-info"
-    },
-    {
      "id": "cmd-ipcalc",
      "name": "ipcalc",
      "sum": "Print network, broadcast, host range and binary breakdown for an address and mask.",
@@ -5742,12 +5686,6 @@
      "id": "cmd-sipcalc",
      "name": "sipcalc",
      "sum": "A calculator for IPv4 and IPv6 subnets that prints addresses in decimal, hex and binary.",
-     "cat": "net-info"
-    },
-    {
-     "id": "cmd-ifconfig-netmask",
-     "name": "ifconfig netmask",
-     "sum": "Read an interface's address, hex netmask and broadcast address, and convert them to a prefix length.",
      "cat": "net-info"
     },
     {
@@ -5787,7 +5725,6 @@
     "addressing-ex-summarize-four-24s",
     "addressing-ex-a-vlsm-plan-for-five-departments",
     "addressing-ex-break-it-on-purpose-then-fix-it",
-    "addressing-ex-read-your-own-network",
     "addressing-ex-which-route-wins",
     "addressing-ch-addressing-checkpoint",
     "addressing-pr-ipcalc-py-a-subnet-calculator#0",
@@ -5803,7 +5740,7 @@
    "sub": "Read every field macOS tells you about interfaces, addresses, routes, neighbours and DNS, and pipe it into variables",
    "part": "net",
    "section": "How networks work",
-   "time": 60,
+   "time": 100,
    "level": "core",
    "sections": [
     {
@@ -5936,10 +5873,13 @@
     }
    ],
    "items": [
+    "networks-ex-read-an-ifconfig-block",
     "net-local-ex-label-a-real-ifconfig-block",
     "net-local-ex-three-facts-from-three-commands",
     "net-local-ex-hex-mask-to-prefix",
+    "addressing-ex-read-your-own-network",
     "net-local-ex-break-it-on-purpose",
+    "networks-ex-find-your-gateway-s-mac-address",
     "net-local-ex-neighbours-as-numbers",
     "net-local-ex-which-way-does-this-packet-go",
     "net-local-ch-local-network-checkpoint",
@@ -5956,7 +5896,7 @@
    "sub": "Measure whether a host answers, how long it takes, where the packets travel and how big they can be",
    "part": "net",
    "section": "How networks work",
-   "time": 55,
+   "time": 110,
    "level": "core",
    "sections": [
     {
@@ -6052,6 +5992,7 @@
     }
    ],
    "items": [
+    "networks-ex-estimate-the-hop-count-from-ttl",
     "net-reach-ex-loss-from-a-saved-run",
     "net-reach-ex-five-numbers-from-ping-log",
     "net-reach-ex-path-mtu-on-purpose",
@@ -6444,7 +6385,7 @@
    "sub": "Read, send and time web requests by hand with curl, and inspect the certificates behind https",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 70,
+   "time": 110,
    "level": "core",
    "sections": [
     {
@@ -7227,7 +7168,7 @@
    "sub": "What a VPN protects and what it does not, how a tunnel wraps and sizes packets, and how to build, read and check a WireGuard tunnel from your Mac",
    "part": "net",
    "section": "Connecting networks",
-   "time": 80,
+   "time": 130,
    "level": "intermediate",
    "sections": [
     {
@@ -7496,12 +7437,6 @@
     }
    ],
    "cards": [
-    {
-     "id": "cmd-curl-w",
-     "name": "curl -w",
-     "sum": "Print timing and status variables after a request finishes, to see where the time goes.",
-     "cat": "net-http"
-    },
     {
      "id": "cmd-ipconfig-set",
      "name": "ipconfig set",
@@ -13157,7 +13092,7 @@
    "sub": "What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder",
    "part": "cry",
    "section": "Algorithms",
-   "time": 100,
+   "time": 120,
    "level": "intermediate",
    "sections": [
     {
@@ -13275,7 +13210,7 @@
    "sub": "DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs",
    "part": "cry",
    "section": "Algorithms",
-   "time": 120,
+   "time": 150,
    "level": "intermediate",
    "sections": [
     {
@@ -13336,10 +13271,10 @@
    "id": "crypto-asymmetric",
    "num": 105,
    "title": "Asymmetric Cryptography",
-   "sub": "Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves, hybrid encryption and the post-quantum algorithms that replace them",
+   "sub": "Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves and hybrid encryption",
    "part": "cry",
    "section": "Algorithms",
-   "time": 120,
+   "time": 135,
    "level": "intermediate",
    "sections": [
     {
@@ -13476,7 +13411,7 @@
    "sub": "Binding keys to names: the anatomy of an X.509 certificate, chains of trust, trust stores, issuing and revoking certificates, how the system has failed and how it is guarded, key storage in hardware, and a private CA of your own",
    "part": "cry",
    "section": "Protocols",
-   "time": 130,
+   "time": 95,
    "level": "intermediate",
    "sections": [
     {
@@ -13642,10 +13577,10 @@
    "id": "ipsec",
    "num": 109,
    "title": "IPsec in Depth",
-   "sub": "Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, strongSwan configuration and troubleshooting",
+   "sub": "Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, configuration on strongSwan and Cisco, and troubleshooting",
    "part": "cry",
    "section": "Protocols",
-   "time": 120,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
@@ -13797,7 +13732,7 @@
    "sub": "Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.",
    "part": "cry",
    "section": "Further topics",
-   "time": 110,
+   "time": 105,
    "level": "intermediate",
    "sections": [
     {
@@ -13948,7 +13883,7 @@
    "sub": "Draw a system, walk round it with six nasty questions, and decide what to fix first.",
    "part": "sec",
    "section": "Planning",
-   "time": 75,
+   "time": 35,
    "level": "intermediate",
    "sections": [
     {
@@ -14018,7 +13953,7 @@
    "sub": "Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes",
    "part": "sec",
    "section": "Planning",
-   "time": 100,
+   "time": 75,
    "level": "intermediate",
    "sections": [
     {
@@ -14082,11 +14017,11 @@
   {
    "id": "sec-identity",
    "num": 115,
-   "title": "Identity: Passkeys, Tickets, Tokens and Permissions",
-   "sub": "Prove who you are without handing over a secret, and check what you may do every single time.",
+   "title": "Authentication: Passwords, Passkeys and Tickets",
+   "sub": "Prove who you are without handing over a secret, and keep the way back in as strong as the front door.",
    "part": "sec",
    "section": "Planning",
-   "time": 100,
+   "time": 95,
    "level": "intermediate",
    "sections": [
     {
@@ -14105,13 +14040,23 @@
      "level": 2
     },
     {
-     "id": "kerberos",
-     "text": "One login for a whole network: Kerberos",
+     "id": "mfa",
+     "text": "Multi-factor authentication: which factor resists which attack",
      "level": 2
     },
     {
-     "id": "oauth",
-     "text": "“Log in with …”: OAuth and OpenID Connect",
+     "id": "recovery",
+     "text": "Account recovery: the door built for when the main one fails",
+     "level": 2
+    },
+    {
+     "id": "phishing",
+     "text": "Phishing, read from the receiving end",
+     "level": 2
+    },
+    {
+     "id": "kerberos",
+     "text": "One login for a whole network: Kerberos",
      "level": 2
     },
     {
@@ -14120,8 +14065,56 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real-accounts",
+     "text": "See it for real: who and what is on this Mac",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "hack-identity-ex-mfa",
+    "hack-identity-ex-tokens",
+    "hack-identity-ex-phish",
+    "hack-identity-checkpoint",
+    "hack-identity-pr-review#0",
+    "hack-identity-pr-review#1",
+    "hack-identity-pr-review#2",
+    "hack-identity-pr-review#3"
+   ]
+  },
+  {
+   "id": "sec-access",
+   "num": 116,
+   "title": "Authorisation and Sessions",
+   "sub": "Check what somebody may do every single time, and hand out access that you can take back.",
+   "part": "sec",
+   "section": "Planning",
+   "time": 75,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "oauth",
+     "text": "“Log in with …”: OAuth and OpenID Connect",
+     "level": 2
+    },
+    {
      "id": "authorisation",
      "text": "And is it yours?",
+     "level": 2
+    },
+    {
+     "id": "fixation",
+     "text": "Session fixation: stealing a seat before it is taken",
      "level": 2
     },
     {
@@ -14148,6 +14141,8 @@
    "cards": [],
    "items": [
     "secid-ex-jwt",
+    "hack-modern-ex-redirect",
+    "hack-identity-ex-fixation",
     "secid-check",
     "secid-project#0",
     "secid-project#1",
@@ -14156,7 +14151,7 @@
   },
   {
    "id": "sec-web",
-   "num": 116,
+   "num": 117,
    "title": "The Browser’s Defences",
    "sub": "Headers, attributes and habits that make the classic web attacks fail, each tried out in a lab.",
    "part": "sec",
@@ -14249,7 +14244,7 @@
   },
   {
    "id": "sec-memory",
-   "num": 117,
+   "num": 118,
    "title": "Memory Safety: Thirty-Eight Years of One Bug",
    "sub": "Play every round of the arms race between overflows and defences, down to the processor.",
    "part": "sec",
@@ -14326,7 +14321,7 @@
   },
   {
    "id": "sec-sandbox",
-   "num": 118,
+   "num": 119,
    "title": "Sandboxes: Make a Break-In Boring",
    "sub": "Take away everything a program does not need, so that taking it over is worth little.",
    "part": "sec",
@@ -14401,12 +14396,12 @@
   },
   {
    "id": "sec-supply",
-   "num": 119,
+   "num": 120,
    "title": "The Software Supply Chain",
    "sub": "Most of your program was written by strangers. Take in less, check it, and prove what you ship.",
    "part": "sec",
    "section": "Systems and applications",
-   "time": 80,
+   "time": 50,
    "level": "intermediate",
    "sections": [
     {
@@ -14476,7 +14471,7 @@
   },
   {
    "id": "sec-files",
-   "num": 120,
+   "num": 121,
    "title": "Strange Files: Polyglots, Mocks and Bombs",
    "sub": "Build a file that is two files, let real parsers open it, and design a check it cannot pass.",
    "part": "sec",
@@ -14556,22 +14551,17 @@
   },
   {
    "id": "sec-detect",
-   "num": 121,
+   "num": 122,
    "title": "Detection: Notice in Time",
    "sub": "Write rules that find three hidden attackers in an ordinary day without crying wolf.",
    "part": "sec",
    "section": "Watching and responding",
-   "time": 85,
+   "time": 50,
    "level": "intermediate",
    "sections": [
     {
      "id": "sources",
      "text": "Notice what?",
-     "level": 2
-    },
-    {
-     "id": "firewall",
-     "text": "The gate: firewall rules",
      "level": 2
     },
     {
@@ -14636,12 +14626,12 @@
   },
   {
    "id": "defend",
-   "num": 122,
+   "num": 123,
    "title": "Defending Your Mac and Servers",
-   "sub": "Think in threats, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
+   "sub": "Read an attack stage by stage, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
    "part": "sec",
    "section": "Watching and responding",
-   "time": 110,
+   "time": 60,
    "level": "intermediate",
    "sections": [
     {
@@ -14743,12 +14733,12 @@
   },
   {
    "id": "rf-physics",
-   "num": 123,
+   "num": 124,
    "title": "Radio from the Ground Up: Waves, Decibels and Link Budgets",
    "sub": "Work out whether a signal should be there: wavelength, dBm, antennas, path loss, noise, interference and the ways bits ride on a wave",
    "part": "rf",
    "section": "Radio",
-   "time": 90,
+   "time": 95,
    "level": "core",
    "sections": [
     {
@@ -14828,7 +14818,7 @@
   },
   {
    "id": "sdr-basics",
-   "num": 124,
+   "num": 125,
    "title": "SDR Fundamentals: RTL-SDR V3 and IQ Samples",
    "sub": "Turn raw receiver bytes into complex samples, find a tone, choose a sample rate, and recognise an alias",
    "part": "rf",
@@ -14946,7 +14936,7 @@
   },
   {
    "id": "sdr-signals",
-   "num": 125,
+   "num": 126,
    "title": "Signals and Line Codes: From Samples to Bits",
    "sub": "Demodulate OOK and FSK, find the timing, undo PWM, PPM and Manchester, and work out the frame format and checksum of an unknown sensor",
    "part": "rf",
@@ -15028,7 +15018,7 @@
   },
   {
    "id": "sdr-decode",
-   "num": 126,
+   "num": 127,
    "title": "RF Decoding and Spectrum Measurements",
    "sub": "Follow FM stereo, decode and check aircraft positions, clean sensor data, measure drift against receiver error, and report what the evidence supports",
    "part": "rf",
@@ -15124,7 +15114,7 @@
   },
   {
    "id": "wifi",
-   "num": 127,
+   "num": 128,
    "title": "Wi-Fi: 802.11 and Its Security",
    "sub": "Frames and Frame Control, joining a network, the WPA2 four-way handshake and CCMP, WPA3 (SAE, PMF, OWE), 802.1X, and a real capture to open in Wireshark and a hex viewer",
    "part": "rf",
@@ -15133,7 +15123,7 @@
     "part": "net",
     "group": "Wireless (after Cryptography)"
    },
-   "time": 90,
+   "time": 100,
    "level": "intermediate",
    "sections": [
     {
@@ -15194,6 +15184,7 @@
    ],
    "cards": [],
    "items": [
+    "rfdev-wifimon-ex-type",
     "wifi-ex-fc",
     "wifi-ex-replay",
     "wifi-ex-capture",
@@ -15202,12 +15193,12 @@
   },
   {
    "id": "rfdev-alfa",
-   "num": 128,
+   "num": 129,
    "title": "Know Your Wi-Fi Adapter: Alfa AWUS036AXML",
    "sub": "Take a Wi-Fi 6E adapter apart: radio, link rates, channels, USB identity and declared modes, and tell a claim from a proven capability",
    "part": "rf",
    "section": "Wi-Fi",
-   "time": 110,
+   "time": 120,
    "level": "core",
    "sections": [
     {
@@ -15330,7 +15321,7 @@
   },
   {
    "id": "rfdev-stack",
-   "num": 129,
+   "num": 130,
    "title": "Firmware, Drivers and the Kernel: From USB Plug to Packet",
    "sub": "Follow a radio device through driver matching, firmware loading, mac80211, nl80211 and the programs on top, and find the first step that failed",
    "part": "rf",
@@ -15434,7 +15425,7 @@
   },
   {
    "id": "rfdev-wifimon",
-   "num": 130,
+   "num": 131,
    "title": "Capture, Monitor Mode and Injection: Capabilities and Limits",
    "sub": "Read a beacon capture as an instrument reading, test what an adapter really does on your kernel, and write claims that survive review",
    "part": "rf",
@@ -15443,7 +15434,7 @@
     "part": "hack",
     "group": "Wireless"
    },
-   "time": 120,
+   "time": 105,
    "level": "intermediate",
    "sections": [
     {
@@ -15459,11 +15450,6 @@
     {
      "id": "tapbytes",
      "text": "Radiotap, byte by byte",
-     "level": 2
-    },
-    {
-     "id": "machdr",
-     "text": "The 802.11 header, byte by byte",
      "level": 2
     },
     {
@@ -15543,22 +15529,21 @@
     "rfdev-wifimon-ex-claim",
     "rfdev-wifimon-ex-elements",
     "rfdev-wifimon-ex-loss",
-    "rfdev-wifimon-ex-type",
     "rfdev-wifimon-checkpoint"
    ]
   },
   {
    "id": "ble",
-   "num": 131,
+   "num": 132,
    "title": "Bluetooth and Bluetooth Low Energy",
-   "sub": "BLE advertising, connections and the stack, GATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer",
+   "sub": "The BLE radio and stack, advertising, connections and hopping, GATT and ATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer",
    "part": "rf",
    "section": "Low-power networks",
    "also": {
     "part": "net",
     "group": "Wireless (after Cryptography)"
    },
-   "time": 100,
+   "time": 125,
    "level": "intermediate",
    "sections": [
     {
@@ -15569,6 +15554,11 @@
     {
      "id": "stack",
      "text": "The BLE stack",
+     "level": 2
+    },
+    {
+     "id": "ble-phy",
+     "text": "The radio: four ways to send",
      "level": 2
     },
     {
@@ -15626,27 +15616,39 @@
    "items": [
     "ble-ex-ad",
     "ble-ex-hop",
+    "rfdev-layers-ex-resend",
     "ble-ex-method",
+    "rfdev-layers-ex-shape",
     "ble-checkpoint"
    ]
   },
   {
    "id": "lowpower",
-   "num": 132,
+   "num": 133,
    "title": "Zigbee, Thread and Matter",
-   "sub": "The 802.15.4 mesh protocols and Matter: joining, keys, AES-CCM message protection and replay defence, with three captures to open in Wireshark and a script that decrypts, tampers and detects replay",
+   "sub": "The 802.15.4 radio and its mesh protocols, and Matter: frames, joining, keys, AES-CCM message protection and replay defence, with three captures to open in Wireshark and a script that decrypts, tampers and detects replay",
    "part": "rf",
    "section": "Low-power networks",
    "also": {
     "part": "net",
     "group": "Wireless (after Cryptography)"
    },
-   "time": 110,
+   "time": 130,
    "level": "intermediate",
    "sections": [
     {
      "id": "stack",
      "text": "Where they sit",
+     "level": 2
+    },
+    {
+     "id": "wpan-phy",
+     "text": "The 802.15.4 radio: chips against noise",
+     "level": 2
+    },
+    {
+     "id": "wpan-mac",
+     "text": "The 802.15.4 MAC: who sends to whom",
      "level": 2
     },
     {
@@ -15687,85 +15689,12 @@
    ],
    "cards": [],
    "items": [
+    "rfdev-layers-checkpoint",
+    "rfdev-layers-ex-fcf",
     "lowpower-ex-replay",
     "lowpower-ex-thread",
     "lowpower-ex-compare",
     "lowpower-checkpoint"
-   ]
-  },
-  {
-   "id": "rfdev-layers",
-   "num": 133,
-   "title": "BLE and 802.15.4, Layer by Layer",
-   "sub": "Read Bluetooth LE, Zigbee and Thread packets from the radio up: chips, CRCs, hopping, acknowledgements, addresses, attributes and compressed IPv6",
-   "part": "rf",
-   "section": "Low-power networks",
-   "time": 130,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "stacks",
-     "text": "Two stacks side by side",
-     "level": 2
-    },
-    {
-     "id": "ble-phy",
-     "text": "Bluetooth LE, the radio",
-     "level": 2
-    },
-    {
-     "id": "ble-link",
-     "text": "Bluetooth LE, the link layer",
-     "level": 2
-    },
-    {
-     "id": "ble-att",
-     "text": "Bluetooth LE, L2CAP and ATT",
-     "level": 2
-    },
-    {
-     "id": "wpan-phy",
-     "text": "IEEE 802.15.4, the radio",
-     "level": 2
-    },
-    {
-     "id": "wpan-mac",
-     "text": "IEEE 802.15.4, the MAC",
-     "level": 2
-    },
-    {
-     "id": "zigbee-up",
-     "text": "Zigbee above the MAC",
-     "level": 2
-    },
-    {
-     "id": "thread-up",
-     "text": "Thread: the internet in 127 bytes",
-     "level": 2
-    },
-    {
-     "id": "diagnose",
-     "text": "Which layer is it?",
-     "level": 2
-    },
-    {
-     "id": "practice",
-     "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "glossary-and-next-steps",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "rfdev-layers-ex-ad",
-    "rfdev-layers-ex-resend",
-    "rfdev-layers-ex-fcf",
-    "rfdev-layers-ex-shape",
-    "rfdev-layers-checkpoint"
    ]
   },
   {
@@ -15945,14 +15874,14 @@
    "id": "wltest",
    "num": 136,
    "title": "Testing Wireless Security",
-   "sub": "A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up findings",
+   "sub": "A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up and judge findings",
    "part": "rf",
    "section": "Testing and reporting",
    "also": {
     "part": "hack",
     "group": "Wireless"
    },
-   "time": 100,
+   "time": 55,
    "level": "intermediate",
    "sections": [
     {
@@ -15963,6 +15892,11 @@
     {
      "id": "matrix",
      "text": "The properties to check, side by side",
+     "level": 2
+    },
+    {
+     "id": "diagnose",
+     "text": "Which layer is it?",
      "level": 2
     },
     {
@@ -16016,7 +15950,7 @@
    "sub": "Combine three instruments, keep to the asset list, separate findings from guesses, and write a report that can be repeated",
    "part": "rf",
    "section": "Testing and reporting",
-   "time": 150,
+   "time": 105,
    "level": "intermediate",
    "sections": [
     {
@@ -16457,66 +16391,8 @@
    ]
   },
   {
-   "id": "hack-identity",
-   "num": 143,
-   "title": "User and Identity Security",
-   "sub": "Which MFA factor resists which attack, account-recovery weaknesses measured the same way a leaked secret is, session fixation, phishing read from the inbox, and least privilege at the account level",
-   "part": "hack",
-   "time": 90,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "mfa",
-     "text": "Multi-factor authentication: which factor resists which attack",
-     "level": 2
-    },
-    {
-     "id": "recovery",
-     "text": "Account recovery: the door built for when the main one fails",
-     "level": 2
-    },
-    {
-     "id": "fixation",
-     "text": "Session fixation: stealing a seat before it is taken",
-     "level": 2
-    },
-    {
-     "id": "phishing",
-     "text": "Phishing, read from the receiving end",
-     "level": 2
-    },
-    {
-     "id": "least-priv",
-     "text": "Least privilege, at the account level",
-     "level": 2
-    },
-    {
-     "id": "real",
-     "text": "See it for real: who and what is on this Mac",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "hack-identity-ex-mfa",
-    "hack-identity-ex-tokens",
-    "hack-identity-ex-fixation",
-    "hack-identity-ex-phish",
-    "hack-identity-checkpoint",
-    "hack-identity-pr-review#0",
-    "hack-identity-pr-review#1",
-    "hack-identity-pr-review#2",
-    "hack-identity-pr-review#3"
-   ]
-  },
-  {
    "id": "hack-ssh",
-   "num": 144,
+   "num": 143,
    "title": "SSH, Attack, Pivot, Defend",
    "sub": "Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist",
    "part": "hack",
@@ -16585,7 +16461,7 @@
   },
   {
    "id": "hack-spoof",
-   "num": 145,
+   "num": 144,
    "title": "Spoofing and Man-in-the-Middle",
    "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
    "part": "hack",
@@ -16636,7 +16512,7 @@
   },
   {
    "id": "hack-web",
-   "num": 146,
+   "num": 145,
    "title": "Web and API Attacks",
    "sub": "SQL injection as text, not magic, a recap of XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
    "part": "hack",
@@ -16702,11 +16578,11 @@
   },
   {
    "id": "hack-priv",
-   "num": 147,
+   "num": 146,
    "title": "Privilege Escalation",
-   "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, and local credential hunting, lateral movement and persistence on your own scope",
+   "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, risky container flags, over-broad cloud IAM policies, and local credential hunting, lateral movement and persistence on your own scope",
    "part": "hack",
-   "time": 100,
+   "time": 105,
    "level": "intermediate",
    "sections": [
     {
@@ -16722,6 +16598,16 @@
     {
      "id": "windows",
      "text": "Windows, briefly",
+     "level": 2
+    },
+    {
+     "id": "containers",
+     "text": "Containers: one misconfigured flag, the whole host",
+     "level": 2
+    },
+    {
+     "id": "iam",
+     "text": "Cloud IAM: the SUID binary of the cloud",
      "level": 2
     },
     {
@@ -16757,60 +16643,15 @@
    "items": [
     "hack-priv-ex-suid-diff",
     "hack-priv-ex-path",
+    "hack-modern-ex-container",
+    "hack-modern-ex-iam",
+    "hack-modern-checkpoint",
     "hack-priv-ex-enumerate",
     "hack-priv-checkpoint",
     "hack-priv-pr-escalate#0",
     "hack-priv-pr-escalate#1",
     "hack-priv-pr-escalate#2",
-    "hack-priv-pr-escalate#3"
-   ]
-  },
-  {
-   "id": "hack-modern",
-   "num": 148,
-   "title": "The Modern Attack Surface",
-   "sub": "Cloud IAM read as the SUID binary of the cloud, container and Kubernetes misconfiguration, OAuth redirect validation and consent phishing, and supply-chain and CI/CD risk",
-   "part": "hack",
-   "time": 100,
-   "level": "intermediate",
-   "sections": [
-    {
-     "id": "iam",
-     "text": "Cloud IAM: the SUID binary of the cloud",
-     "level": 2
-    },
-    {
-     "id": "containers",
-     "text": "Containers: one misconfigured flag, the whole host",
-     "level": 2
-    },
-    {
-     "id": "oauth",
-     "text": "Identity, delegated: OAuth and SSO",
-     "level": 2
-    },
-    {
-     "id": "supply",
-     "text": "The software supply chain",
-     "level": 2
-    },
-    {
-     "id": "real",
-     "text": "See it for real: containers, packages and secrets",
-     "level": 2
-    },
-    {
-     "id": "next",
-     "text": "Glossary and next steps",
-     "level": 2
-    }
-   ],
-   "cards": [],
-   "items": [
-    "hack-modern-ex-iam",
-    "hack-modern-ex-container",
-    "hack-modern-ex-redirect",
-    "hack-modern-checkpoint",
+    "hack-priv-pr-escalate#3",
     "hack-modern-pr-audit#0",
     "hack-modern-pr-audit#1",
     "hack-modern-pr-audit#2",
@@ -16819,7 +16660,7 @@
   },
   {
    "id": "hack-blue",
-   "num": 149,
+   "num": 147,
    "title": "Defence and Reporting",
    "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
    "part": "hack",
@@ -16871,7 +16712,7 @@
   },
   {
    "id": "itp-intro",
-   "num": 150,
+   "num": 148,
    "title": "Field Projects: How They Work",
    "sub": "Thirteen real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report",
    "part": "field",
@@ -16916,7 +16757,7 @@
   },
   {
    "id": "httpclient",
-   "num": 151,
+   "num": 149,
    "title": "Web Studio: HTTP, Site Explorer & Network",
    "sub": "Send and read requests, keep them in shareable collections with safe secrets, read the connection and the certificate, map a site from what it publishes, and look up what a name or an address is: the three modes of iTERMiNAL’s HTTP client, and the real work each is for",
    "part": "field",
@@ -17012,7 +16853,7 @@
   },
   {
    "id": "itp-magic",
-   "num": 152,
+   "num": 150,
    "title": "P01: What Is Really on This USB Stick?",
    "sub": "Identify files by their bytes, not their names; find a file hidden inside another; read a file’s shape as a picture; repair a damaged PNG from its own CRC; and read the names a folder remembers after the files are gone",
    "part": "field",
@@ -17076,7 +16917,7 @@
   },
   {
    "id": "itp-cert",
-   "num": 153,
+   "num": 151,
    "title": "P02: Why Does This HTTPS Connection Fail?",
    "sub": "Build a private CA, serve one good and five broken certificates on localhost, read them as DER, and say exactly which check fails, why two tools word it differently, and what the fix on the server is; without ever turning a check off",
    "part": "field",
@@ -17133,7 +16974,7 @@
   },
   {
    "id": "itp-pcap",
-   "num": 154,
+   "num": 152,
    "title": "P03: What Happened on the Wire?",
    "sub": "Read a short capture field by field and byte by byte: the pcap and pcapng containers, Ethernet, IPv4, UDP, DNS and TCP, the timing of each phase, and the IPv4 checksum worked by hand",
    "part": "field",
@@ -17186,7 +17027,7 @@
   },
   {
    "id": "itp-binary",
-   "num": 155,
+   "num": 153,
    "title": "P04: What Will This Program Load and Do?",
    "sub": "Read ELF, Mach-O and PE files without running them: what each will load, which sections are code and which are data, where something is packed, what an ad-hoc signature proves, and what mangled names reveal; then find what a tampered copy changes",
    "part": "field",
@@ -17239,7 +17080,7 @@
   },
   {
    "id": "itp-decode",
-   "num": 156,
+   "num": 154,
    "title": "P05: What Does This Phishing Kit Hide?",
    "sub": "Read a phishing email as a mail server, its link as a browser, and its attachment as its author hoped nobody would: authentication results, a user-info and Punycode trick, four layers of encoding, a single-byte XOR, and a JWT signed with the kit’s own secret",
    "part": "field",
@@ -17296,7 +17137,7 @@
   },
   {
    "id": "itp-inventory",
-   "num": 157,
+   "num": 155,
    "title": "P06: What Is Listening, and Who Can Reach It?",
    "sub": "List every listening port on your own Mac, containers and lab hosts, read its bind address as a reach, compare what is with what should be, and fix the gaps; with an optional Proxmox layer",
    "part": "field",
@@ -17349,7 +17190,7 @@
   },
   {
    "id": "itp-tunnels",
-   "num": 158,
+   "num": 156,
    "title": "P07: How Do I Reach the Machine I Cannot Reach?",
    "sub": "Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg",
    "part": "field",
@@ -17412,7 +17253,7 @@
   },
   {
    "id": "itp-api",
-   "num": 159,
+   "num": 157,
    "title": "P08: Make the Terminal Do the Boring Part",
    "sub": "Drive iTERMiNAL from a dependency-free Python client over its local socket API, record its events, write a browser smoke test, and account for every lock that keeps the API safe",
    "part": "field",
@@ -17470,7 +17311,7 @@
   },
   {
    "id": "itp-extract",
-   "num": 160,
+   "num": 158,
    "title": "P09: Get the Data Out of the Page",
    "sub": "Extract a catalogue from a lab bookshop on your own Mac: read robots.txt and the sitemap, select fields with CSS and XPath, prefer structured data, crawl within stated bounds, and deliver a checked table",
    "part": "field",
@@ -17523,7 +17364,7 @@
   },
   {
    "id": "itp-triage",
-   "num": 161,
+   "num": 159,
    "title": "P10: Something Is Wrong on This Machine",
    "sub": "Work a two-part incident from start to finish: a password spray that succeeded, read from a synthetic sshd log, and a PATH hijack rebuilt safely in your own lab account; preserve, scope, contain, recover and report",
    "part": "field",
@@ -17581,7 +17422,7 @@
   },
   {
    "id": "itp-site",
-   "num": 162,
+   "num": 160,
    "title": "P11: Who Changed This Website, and What?",
    "sub": "A shop that works perfectly and steals cards: compare it with its release, find the time zone nobody remembers, and count exactly who has to be told",
    "part": "field",
@@ -17640,7 +17481,7 @@
   },
   {
    "id": "itp-phone",
-   "num": 163,
+   "num": 161,
    "title": "P12: What Does This Phone Still Remember?",
    "sub": "A message database from a drowned phone: the last evening that hides in a second file, times from three calendars, and a deleted message that is still there",
    "part": "field",
@@ -17693,7 +17534,7 @@
   },
   {
    "id": "itp-slow",
-   "num": 164,
+   "num": 162,
    "title": "P13: Why Is This Page So Slow?",
    "sub": "Six pages with the same symptom and six different illnesses: split each request into its phases, measure often enough, and find the treatment that fits",
    "part": "field",
@@ -17750,7 +17591,7 @@
   },
   {
    "id": "pr-map",
-   "num": 165,
+   "num": 163,
    "title": "Projects: Find Yours",
    "sub": "Every project in the book in one place, fourteen large ones, and how to bring one to the end.",
    "part": "proj",
@@ -17796,7 +17637,7 @@
   },
   {
    "id": "pr-backup",
-   "num": 166,
+   "num": 164,
    "title": "B01: A Backup You Have Tested",
    "sub": "Encrypted copies in two places, every day by themselves, with a restore test that proves they work.",
    "part": "proj",
@@ -17878,7 +17719,7 @@
   },
   {
    "id": "pr-game",
-   "num": 167,
+   "num": 165,
    "title": "B02: A Game in the Browser",
    "sub": "Three hundred lines, no library: a ship, drifting rocks, sound from nothing, and tests that play by themselves.",
    "part": "proj",
@@ -17971,7 +17812,7 @@
   },
   {
    "id": "pr-dns",
-   "num": 168,
+   "num": 166,
    "title": "B03: A DNS Server That Says No",
    "sub": "Block advertising for the whole home, name your own devices and encrypt the rest, in two hundred lines.",
    "part": "proj",
@@ -18049,7 +17890,7 @@
   },
   {
    "id": "pr-search",
-   "num": 169,
+   "num": 167,
    "title": "B04: A Search Engine for Your Notes",
    "sub": "An index, a formula from 1994, and twenty questions that tell you whether it is any good.",
    "part": "proj",
@@ -18131,7 +17972,7 @@
   },
   {
    "id": "pr-climate",
-   "num": 170,
+   "num": 168,
    "title": "B05: One Question, Real Data",
    "sub": "Two hundred years of thermometer readings, one honest number, and a picture that needs no words.",
    "part": "proj",
@@ -18208,7 +18049,7 @@
   },
   {
    "id": "pr-kv",
-   "num": 171,
+   "num": 169,
    "title": "B06: A Database That Survives the Plug",
    "sub": "Log, tables, tombstones and merging: a small store that is tested with 121 power cuts.",
    "part": "proj",
@@ -18290,7 +18131,7 @@
   },
   {
    "id": "pr-digits",
-   "num": 172,
+   "num": 170,
    "title": "B07: Teach a Page to Read Digits",
    "sub": "Train a small network, pack it into one byte per number, and let it read what a finger draws.",
    "part": "proj",
@@ -18358,7 +18199,7 @@
   },
   {
    "id": "pr-agent",
-   "num": 173,
+   "num": 171,
    "title": "B08: An Assistant on a Leash",
    "sub": "A helper on your own computer that reads freely, asks before it changes anything, and cannot be talked into sending your data away.",
    "part": "proj",
@@ -18430,7 +18271,7 @@
   },
   {
    "id": "pr-watch",
-   "num": 174,
+   "num": 172,
    "title": "B09: Watch Your Own Systems",
    "sub": "Prometheus, Grafana, an exporter of your own, and alarms that are tested before they wake anybody.",
    "part": "proj",
@@ -18503,7 +18344,7 @@
   },
   {
    "id": "pr-ca",
-   "num": 175,
+   "num": 173,
    "title": "B10: Two Services That Trust Nobody",
    "sub": "Your own certificate authority, papers on both sides, and certificates that renew themselves every hour.",
    "part": "proj",
@@ -18576,7 +18417,7 @@
   },
   {
    "id": "pr-siem",
-   "num": 176,
+   "num": 174,
    "title": "B11: A Detective’s Desk",
    "sub": "Eight hours of traffic, three intruders: find them with SQL, then build the desk that finds the next ones.",
    "part": "proj",
@@ -18652,7 +18493,7 @@
   },
   {
    "id": "pr-poster",
-   "num": 177,
+   "num": 175,
    "title": "B12: Draw a File",
    "sub": "A program that turns any PNG, GIF, WAV, ZIP or ELF file into a poster, and finds what stands behind its end.",
    "part": "proj",
@@ -18719,7 +18560,7 @@
   },
   {
    "id": "pr-chat",
-   "num": 178,
+   "num": 176,
    "title": "B13: Chat from Scratch",
    "sub": "A chat for your home, with a WebSocket server written by hand and tested by a client that breaks the rules.",
    "part": "proj",
@@ -18792,7 +18633,7 @@
   },
   {
    "id": "pr-ship",
-   "num": 179,
+   "num": 177,
    "title": "B14: Ship It",
    "sub": "Build, check, open in a browser, publish: an assembly line that puts your projects on the internet and lets nothing broken through.",
    "part": "proj",
@@ -18865,7 +18706,7 @@
   },
   {
    "id": "capstone",
-   "num": 180,
+   "num": 178,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -18961,7 +18802,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 181,
+   "num": 179,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -19043,7 +18884,7 @@
   },
   {
    "id": "next",
-   "num": 182,
+   "num": 180,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -19130,7 +18971,7 @@
   },
   {
    "id": "cheats",
-   "num": 183,
+   "num": 181,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables: shell, networking, HTTP, Python, git, the web, SQL, containers, certificates, regular expressions and AI",
    "part": "ref",
@@ -19263,7 +19104,7 @@
   },
   {
    "id": "cisco",
-   "num": 184,
+   "num": 182,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -19783,7 +19624,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 185,
+   "num": 183,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -19860,7 +19701,7 @@
   },
   {
    "id": "posters",
-   "num": 186,
+   "num": 184,
    "title": "Poster Gallery: File Formats",
    "sub": "126 file formats, drawn byte by byte by Ange Albertini.",
    "part": "ref",
@@ -19890,7 +19731,7 @@
   },
   {
    "id": "fixes",
-   "num": 187,
+   "num": 185,
    "title": "Common Mac Errors and Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",
@@ -20006,6 +19847,103 @@
   "thinking/debugging": "code-debug/loop",
   "thinking/read-the-error-message-bottom-first": "code-debug/read",
   "thinking/print-debugging-and-the-rubber-duck": "code-debug/loop",
-  "thinking/the-same-method-on-a-network-problem": "troubleshoot/method"
+  "thinking/the-same-method-on-a-network-problem": "troubleshoot/method",
+  "sec-detect/firewall": "netsec/firewalls",
+  "sec-detect/lab-firewall": "netsec/lab-firewall",
+  "crypto-asymmetric/lab-envelope": "crypto-symmetric/lab-envelope",
+  "computers/bit-operations": "py-basics/bitwise-operators-and-network-masks",
+  "computers/lab-float": "py-basics/lab-float",
+  "computers/env": "zsh-basics/env",
+  "computers/how-the-shell-finds-a-command": "zsh-basics/resolve",
+  "computers/exit": "pipes/control",
+  "computers/printenv-first": "zsh-basics/printenv-first",
+  "computers/cmd-printenv-first": "zsh-basics/cmd-printenv-first",
+  "computers/env-first": "zsh-basics/env-first",
+  "computers/cmd-env-first": "zsh-basics/cmd-env-first",
+  "computers/shell-variables-versus-environment-variables": "zsh-basics/shell-variables-versus-environment-variables",
+  "computers/computers-ex-which-python3-runs": "zsh-basics/computers-ex-which-python3-runs",
+  "computers/computers-ex-break-path-on-purpose-then-fix-it": "zsh-basics/computers-ex-break-path-on-purpose-then-fix-it",
+  "computers/exit-status": "pipes/exit-status",
+  "computers/cmd-exit-status": "pipes/cmd-exit-status",
+  "computers/computers-ex-dotted-address-to-binary": "py-basics/computers-ex-dotted-address-to-binary",
+  "computers/computers-ex-flip-the-case-with-one-bit": "py-basics/computers-ex-flip-the-case-with-one-bit",
+  "computers/computers-ex-walk-up-the-process-tree": "system/computers-ex-walk-up-the-process-tree",
+  "files/files-ex-permissions-in-code": "py-data/files-ex-permissions-in-code",
+  "networks/hands-on-your-interfaces": "net-local/ifconfig",
+  "networks/ifconfig-intro": "net-local/cmd-ifconfig",
+  "networks/cmd-ifconfig-intro": "net-local/cmd-ifconfig",
+  "networks/the-routing-table": "net-local/routing",
+  "networks/netstat-rn": "net-local/cmd-netstat",
+  "networks/cmd-netstat-rn": "net-local/cmd-netstat",
+  "networks/arp-a": "net-local/cmd-arp",
+  "networks/cmd-arp-a": "net-local/cmd-arp",
+  "networks/dig-intro": "dns/cmd-dig",
+  "networks/cmd-dig-intro": "dns/cmd-dig",
+  "networks/curl-v": "http/cmd-curl",
+  "networks/cmd-curl-v": "http/cmd-curl",
+  "networks/networks-ex-read-an-ifconfig-block": "net-local/networks-ex-read-an-ifconfig-block",
+  "networks/networks-ex-find-your-gateway-s-mac-address": "net-local/networks-ex-find-your-gateway-s-mac-address",
+  "networks/networks-ex-estimate-the-hop-count-from-ttl": "net-reach/networks-ex-estimate-the-hop-count-from-ttl",
+  "addressing/netstat-rn-reading": "net-local/cmd-netstat",
+  "addressing/cmd-netstat-rn-reading": "net-local/cmd-netstat",
+  "addressing/route-get": "net-local/cmd-route",
+  "addressing/cmd-route-get": "net-local/cmd-route",
+  "addressing/ifconfig-netmask": "net-local/cmd-ifconfig",
+  "addressing/cmd-ifconfig-netmask": "net-local/cmd-ifconfig",
+  "addressing/eui-64": "addressing/layer2",
+  "addressing/mtu": "net-reach/mtu",
+  "addressing/addressing-ex-read-your-own-network": "net-local/addressing-ex-read-your-own-network",
+  "troubleshoot/curl-w": "http/cmd-curl-write-out",
+  "troubleshoot/cmd-curl-w": "http/cmd-curl-write-out",
+  "rfdev-layers": "lowpower",
+  "rfdev-layers/stacks": "lowpower/stack",
+  "rfdev-layers/ble-link": "ble/connect",
+  "rfdev-layers/ble-phy": "ble/ble-phy",
+  "rfdev-layers/ble-crc": "ble/ble-crc",
+  "rfdev-layers/ble-ad": "ble/ble-ad",
+  "rfdev-layers/ble-seq": "ble/ble-seq",
+  "rfdev-layers/ble-hop": "ble/ble-hop",
+  "rfdev-layers/ble-timing": "ble/ble-timing",
+  "rfdev-layers/ble-att": "ble/ble-att",
+  "rfdev-layers/wpan-phy": "lowpower/wpan-phy",
+  "rfdev-layers/wpan-mac": "lowpower/wpan-mac",
+  "rfdev-layers/csma": "lowpower/csma",
+  "rfdev-layers/zigbee-up": "lowpower/zigbee-up",
+  "rfdev-layers/thread-up": "lowpower/thread-up",
+  "rfdev-layers/diagnose": "wltest/diagnose",
+  "rfdev-layers/practice": "lowpower/check",
+  "rfdev-layers/rfdev-layers-ex-ad": "ble/ble-ex-ad",
+  "rfdev-layers/rfdev-layers-ex-resend": "ble/rfdev-layers-ex-resend",
+  "rfdev-layers/rfdev-layers-ex-shape": "ble/rfdev-layers-ex-shape",
+  "rfdev-layers/rfdev-layers-ex-fcf": "lowpower/rfdev-layers-ex-fcf",
+  "rfdev-layers/rfdev-layers-checkpoint": "lowpower/rfdev-layers-checkpoint",
+  "rfdev-layers/glossary-and-next-steps": "lowpower/glossary-and-next-steps",
+  "rfdev-wifimon/machdr": "wifi/machdr",
+  "rfdev-wifimon/rfdev-wifimon-ex-type": "wifi/rfdev-wifimon-ex-type",
+  "rf-capstone/severity": "wltest/severity",
+  "hack-identity": "sec-identity",
+  "hack-modern": "hack-priv",
+  "sec-identity/oauth": "sec-access/oauth",
+  "sec-identity/authorisation": "sec-access/authorisation",
+  "sec-identity/sessions": "sec-access/sessions",
+  "sec-identity/real": "sec-access/real",
+  "sec-identity/lab-logging-in-with-another-service": "sec-access/lab-logging-in-with-another-service",
+  "sec-identity/lab-jwt": "sec-access/lab-jwt",
+  "sec-identity/secid-ex-jwt": "sec-access/secid-ex-jwt",
+  "sec-identity/secid-check": "sec-access/secid-check",
+  "sec-identity/secid-project": "sec-access/secid-project",
+  "sec-identity/take-an-application": "sec-access/take-an-application",
+  "sec-identity/make-a-table": "sec-access/make-a-table",
+  "sec-identity/test-the-table": "sec-access/test-the-table",
+  "hack-identity/hack-identity-ex-fixation": "sec-access/hack-identity-ex-fixation",
+  "hack-modern/hack-modern-ex-redirect": "sec-access/hack-modern-ex-redirect",
+  "hack-modern/lab-identity": "sec-access/lab-identity",
+  "hack-identity/real": "sec-identity/real-accounts",
+  "hack-identity/fixation": "sec-access/fixation",
+  "hack-identity/least-priv": "sec-identity/kerberos",
+  "hack-identity/next": "sec-identity/glossary-and-next-steps",
+  "hack-modern/oauth": "sec-access/redirect-uri",
+  "hack-modern/supply": "sec-supply/less",
+  "hack-modern/packages": "sec-supply/packages"
  }
 }

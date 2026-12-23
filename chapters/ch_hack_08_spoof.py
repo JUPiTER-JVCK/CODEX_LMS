@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 8 of 12. Uses ~/lab/sec/arp.txt mission: hack-spoof-arp.
+# Ethical Hacking, chapter 7 of 10. Uses ~/lab/sec/arp.txt mission: hack-spoof-arp.
 # Detection and defence focused throughout: no working interception tooling, only protocol mechanics (as
 # inert example data), log/table analysis, and hardening. See chapters/ch_hack_05_ssh.py for the trust
 # questions this chapter explains the mechanism behind.

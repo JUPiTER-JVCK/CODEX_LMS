@@ -1,4 +1,4 @@
-/* Ethical Hacking, chapters 9 and 10: web and API attacks; privilege escalation. Six widgets and one shared engine:
+/* Ethical Hacking, chapters 8 and 9: web and API attacks; privilege escalation. Six widgets and one shared engine:
    hksqli      a query built from text, tokenised: which tokens came from the application and which from the user
    hkidor      "logged in" is not "allowed": invoices, owners and what each server check lets through
    hkssrf      a server asked to fetch a URL: four validators, six URLs, and DNS rebinding
@@ -169,7 +169,7 @@
     return r;
   };
 
-  /* ================= the attack-path graph (shared with chapter 11) ================= */
+  /* ================= the attack-path graph (shared with hkiam) ================= */
   // cfg: {title, sub, nodes:[{id,label,sub,icon,x,y,w}], edges:[{id,from,to,label,fix}], starts:[ids], goal, hint}
   HK.pathgraph = function (cfg) {
     var r = HK.wrap(cfg.title, cfg.sub), st = { start: cfg.starts[0], fixed: {} }, ctl = h('div', { class: 'hk-ctl' }), fig = h('div'), out = h('div', { 'aria-live': 'polite' });

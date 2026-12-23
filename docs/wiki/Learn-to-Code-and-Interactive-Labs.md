@@ -8,8 +8,8 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | --- | --- | --- |
 | Start here | `#welcome` | `art`, `myvalues` |
 | Start here | `#setup` | `art`, `labkit`, `myvalues`, `sim` |
-| Computers and the Command Line | `#computers` | `art`, `baseconv`, `bitswitches`, `ascii`, `utf8`, `bitmask`, `apex`, `latencyladder`, `gates`, `pathlookup` |
-| Computers and the Command Line | `#zsh-basics` | `art`, `sim` |
+| Computers and the Command Line | `#computers` | `art`, `baseconv`, `bitswitches`, `ascii`, `utf8`, `latencyladder`, `apex` |
+| Computers and the Command Line | `#zsh-basics` | `art`, `pathlookup`, `sim` |
 | Computers and the Command Line | `#files` | `art`, `chmod`, `sim` |
 | Computers and the Command Line | `#pipes` | `art`, `pipelab`, `sim` |
 | Computers and the Command Line | `#text` | `art`, `regex`, `apex`, `pipelab`, `sim` |
@@ -28,7 +28,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Programming | `#thinking` | `art`, `algoracer` |
 | Programming | `#github` | `art`, `apex`, `ghdiff`, `ghflow`, `ghactions`, `codestep` |
 | Programming | `#py-start` | `art`, `playground` |
-| Programming | `#py-basics` | `art`, `playground`, `baseconv`, `bitmask` |
+| Programming | `#py-basics` | `art`, `playground`, `apex`, `baseconv`, `bitmask` |
 | Programming | `#py-flow` | `art`, `playground` |
 | Programming | `#py-data` | `art`, `playground` |
 | Programming | `#py-files` | `art`, `playground`, `regex` |
@@ -39,7 +39,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Data Representation and Algorithms | `#algorithms` | `art`, `apex` |
 | Data Representation and Algorithms | `#formats` | `art`, `ppmlab`, `charsets`, `magicid`, `fmtanat`, `poster`, `jpegdct`, `jpegscans`, `exifmap`, `polyglot` |
 | Data Representation and Algorithms | `#codes` | `art`, `apex`, `poster` |
-| Hardware and Operating Systems | `#machine` | `art`, `apex` |
+| Hardware and Operating Systems | `#machine` | `art`, `gates`, `apex` |
 | Hardware and Operating Systems | `#os-internals` | `art`, `apex` |
 | Networking | `#networks` | `art`, `layers`, `apex`, `hdrgrid`, `handshake`, `dns`, `http`, `sim` |
 | Networking | `#addressing` | `art`, `baseconv`, `subnet`, `cidrquiz`, `apex` |
@@ -119,12 +119,13 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Cryptography | `#crypto-modern` | `art`, `apex` |
 | Cryptography | `#blockchain` | `art`, `chainlab`, `apex`, `merkle`, `forklab` |
 | Defensive Security | `#sec-threat` | `art`, `threatlab` |
-| Defensive Security | `#netsec` | `art`, `fwlab`, `segmentlab`, `apex` |
-| Defensive Security | `#sec-identity` | `art`, `apex`, `seqview` |
+| Defensive Security | `#netsec` | `art`, `apex`, `fwlab`, `segmentlab` |
+| Defensive Security | `#sec-identity` | `art`, `apex`, `hkmfa`, `hkrelay`, `hkrecovery`, `hkphish` |
+| Defensive Security | `#sec-access` | `art`, `seqview`, `apex`, `hkoauth`, `hkfix` |
 | Defensive Security | `#sec-web` | `art`, `apex` |
 | Defensive Security | `#sec-memory` | `art`, `apex` |
 | Defensive Security | `#sec-sandbox` | `art`, `apex` |
-| Defensive Security | `#sec-supply` | `art`, `apex` |
+| Defensive Security | `#sec-supply` | `art`, `hksupply`, `apex` |
 | Defensive Security | `#sec-files` | `art`, `polybuild`, `poster` |
 | Defensive Security | `#sec-detect` | `art`, `apex`, `detectlab` |
 | Defensive Security | `#defend` | `art`, `triage` |
@@ -137,8 +138,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Wireless and Radio | `#rfdev-stack` | `art`, `rfstack` |
 | Wireless and Radio | `#rfdev-wifimon` | `art`, `wcap` |
 | Wireless and Radio | `#ble` | `art`, `wcap` |
-| Wireless and Radio | `#lowpower` | `art`, `wcap` |
-| Wireless and Radio | `#rfdev-layers` | `art`, `rflayers` |
+| Wireless and Radio | `#lowpower` | `art`, `rflayers`, `wcap` |
 | Wireless and Radio | `#lora` | `art`, `wcap` |
 | Wireless and Radio | `#rfdev-nrf` | `art`, `rfpins`, `poster`, `wcap`, `rfchannel` |
 | Wireless and Radio | `#wltest` | `art` |
@@ -148,12 +148,10 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Ethical Hacking | `#hack-dns` | `hkhero`, `sim`, `hkzone`, `apex`, `hkdnslog`, `hkpoison`, `hkmail` |
 | Ethical Hacking | `#hack-enum` | `hkhero`, `hkloop`, `hkweblayers`, `hkdoors` |
 | Ethical Hacking | `#hack-physical` | `hkhero`, `hkusb`, `poster`, `hkboot` |
-| Ethical Hacking | `#hack-identity` | `hkhero`, `hkmfa`, `hkrelay`, `hkrecovery`, `hkfix`, `hkphish` |
 | Ethical Hacking | `#hack-ssh` | `hkhero`, `hktofu`, `hkspray`, `sim`, `hkauthlog`, `hkpivot` |
 | Ethical Hacking | `#hack-spoof` | `hkhero`, `hkarp`, `sim`, `apex`, `hktls`, `hkreflect` |
 | Ethical Hacking | `#hack-web` | `hkhero`, `hksqli`, `hkidor`, `hkssrf`, `apex`, `hkapi` |
-| Ethical Hacking | `#hack-priv` | `hkhero`, `sim`, `hkbaseline`, `hkpath` |
-| Ethical Hacking | `#hack-modern` | `hkhero`, `hkiam`, `hkcontainer`, `hkoauth`, `apex`, `hksupply` |
+| Ethical Hacking | `#hack-priv` | `hkhero`, `sim`, `hkbaseline`, `hkpath`, `hkcontainer`, `hkiam` |
 | Ethical Hacking | `#hack-blue` | `hkhero`, `hkcov`, `hkrisk`, `hkfinding`, `hkmap` |
 | Field Projects (iTERMiNAL) | `#itp-intro` | `art`, `itpmap`, `projfinder` |
 | Field Projects (iTERMiNAL) | `#httpclient` | `art`, `hcpolicy`, `hcresolve`, `hcheaders`, `hcmap`, `hcwho` |

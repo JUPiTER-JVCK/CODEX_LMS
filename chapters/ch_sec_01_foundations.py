@@ -175,7 +175,7 @@ blocks = [
     threat: AES-256 does not protect a message if the password that unlocks it is `summer2026`.'''),
     CALLOUT('deep', 'What quantum computers change, and what they do not', '''Two quantum algorithms matter. **Grover's algorithm** speeds up exhaustive search by a square root, so it halves the strength of symmetric keys and hashes: AES-128 drops to about 64 bits
     against a large quantum computer, AES-256 to about 128. The fix is simply to use 256-bit keys for long-lived secrets. **Shor's algorithm** is much worse: it solves factoring and discrete logarithms in polynomial
-    time, which would break RSA, Diffie-Hellman and elliptic-curve cryptography *at any key size*. That is a replacement problem, not a lengthening problem, and it is the reason for the post-quantum standards in [the asymmetric chapter](#crypto-asymmetric).
+    time, which would break RSA, Diffie-Hellman and elliptic-curve cryptography *at any key size*. That is a replacement problem, not a lengthening problem, and it is the reason for the post-quantum standards in [Modern Cryptography](#crypto-modern/lattice).
     Because attackers can record encrypted traffic today and decrypt it later ("harvest now, decrypt later"), anything that must stay secret for decades is already affected.'''),
     H3('Block size, digest size and the other sizes', 'sizes'),
     P('''"Size" in cryptography means several different things, and each one has its own limit and its own cost:'''),
