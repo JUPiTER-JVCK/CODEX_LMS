@@ -53,60 +53,6 @@ blocks = [
     (Ubuntu, Debian, Amazon Linux), a size (CPUs and memory), a disk and a network, and you get SSH access. Everything from [the Server Basics
     chapter](#servers) applies unchanged. A **container** packages an application with its dependencies so it runs the same on your Mac and in the cloud.
     A **function** is a single handler that the platform runs on demand.'''),
-    H3('Containers', 'containers'),
-    P('''A container image is a stack of read-only filesystem layers plus metadata (which command to run, which port it listens on). A
-    container is a running process from that image, isolated with Linux namespaces and limited with cgroups. It is not a VM: it shares the
-    host's kernel, starts in milliseconds and adds almost no overhead. On a Mac, containers run inside a small Linux VM that Docker Desktop,
-    OrbStack or colima manages for you. Here is a `Dockerfile` for the API from [Server Basics](#servers):'''),
-    FILE('Dockerfile', '''
-    # Small official Python base image
-    FROM python:3.13-slim
-
-    # Don't run as root inside the container
-    RUN useradd --create-home app
-    WORKDIR /app
-    COPY api_server.py .
-    USER app
-
-    # The server must listen on all interfaces inside the container,
-    # so change its bind address from 127.0.0.1 to 0.0.0.0 (or read it from an env var).
-    ENV HOST=0.0.0.0 PORT=8080
-    EXPOSE 8080
-    HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)" || exit 1
-    CMD ["python", "api_server.py"]
-    '''),
-    SH('''
-    docker build -t labapi:1.0 .
-    docker run -d --name labapi -p 127.0.0.1:8080:8080 labapi:1.0
-    docker ps
-    curl -s http://127.0.0.1:8080/health
-    docker logs -f labapi
-    docker stop labapi && docker rm labapi
-    '''),
-    ANAT('Publishing a container port', [
-        ('docker run', 'create and start a container'),
-        ('-d', 'detached: run in the background and print the container ID'),
-        ('--name labapi', 'a name to use instead of the ID in later commands'),
-        ('-p 127.0.0.1:8080:8080', 'host address : host port : container port. Without the address, Docker publishes on every interface'),
-        ('labapi:1.0', 'image name and tag: never deploy `latest`, you cannot tell what it was'),
-    ]),
-    CALLOUT('gotcha', 'Inside a container, 127.0.0.1 is the container', '''`api_server.py` binds to `127.0.0.1`, which inside the container means "only programs in this container". Docker forwards
-    published ports to the container's network interface, so the server must bind to `0.0.0.0`. Change the two lines in `__main__` to read
-    `os.environ.get("HOST", "127.0.0.1")` and `int(os.environ.get("PORT", 8080))`. This is the most common "works locally, not in Docker"
-    problem.'''),
-    CMD('docker', 'srv-ctr', 'docker', 'Build container images and run, inspect, log and stop containers.',
-        'docker build -t NAME:TAG DIR        docker run [OPTIONS] IMAGE [CMD]        docker ps | logs | exec | stop | rm',
-        ['`docker` is a client for a daemon that builds images and runs containers. `build` reads a `Dockerfile` and produces an image, caching each instruction as a layer so unchanged steps are instant next time (order instructions from least to most frequently changing). `run` creates a container from an image; `exec` runs another command inside a running one.',
-         'Images are referenced as `registry/name:tag`. Cloud platforms pull images from a registry such as Docker Hub, GitHub Container Registry, Amazon ECR or Google Artifact Registry, so deploying usually means `docker push` followed by telling the platform the new tag.',
-         'On macOS, Docker Desktop, OrbStack and colima all provide the `docker` command and a Linux VM to run it in. Check the licence terms of Docker Desktop for work use.'],
-        flags=[('-t NAME:TAG', 'name the image you build'), ('-d', 'run detached'), ('-p HOSTIP:HOST:CONTAINER', 'publish a port'), ('-e KEY=VALUE', 'set an environment variable'),
-               ('-v HOSTDIR:CONTAINERDIR', 'mount a directory'), ('--rm', 'delete the container when it exits'), ('exec -it NAME sh', 'open a shell in a running container')],
-        examples=[('ex', 'Build and run the lab API, reachable from this Mac only', 'docker build -t labapi:1.0 . && docker run -d --rm --name labapi -p 127.0.0.1:8080:8080 labapi:1.0'),
-                  ('ex', 'Look inside a running container', 'docker exec -it labapi sh'),
-                  ('pipe', 'Show the size of every local image, largest first', "docker images --format '{{.Size}}\\t{{.Repository}}:{{.Tag}}' | sort -hr")],
-        gotchas=['Secrets passed with `-e` or written in a `Dockerfile` end up in `docker inspect` output or in image layers. Use your platform\'s secret store.',
-                 'On Linux hosts, published ports bypass `ufw` rules (see [Server Basics](#servers)). Publish to `127.0.0.1` when a reverse proxy sits in front.'],
-        see=['systemctl', 'curl'], tags=['containers']),
     H3('Functions', 'functions'),
     P('''With **FaaS** you upload a handler, and the platform runs it when an event arrives: an HTTP request, a file landing in storage,
     a message on a queue, a timer. You pay per invocation and per millisecond, and nothing runs (or costs) when there are no events. The
@@ -414,8 +360,6 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
             'Stateful filters track connections. Network ACLs are stateless and do need rules for both directions.'),
           Q('A policy allows `s3:*` on a bucket, and another attached policy denies `s3:DeleteObject`. Can the user delete objects?', [('Yes, the Allow came first', False), ('Yes, because s3:* is more general', False), ('No: an explicit Deny overrides any Allow', True), ('Only with MFA', False)],
             'Order never matters in IAM. One matching Deny wins.'),
-          Q('Why should a container\'s server bind to 0.0.0.0 rather than 127.0.0.1?', [('It is faster', False), ('Published ports arrive on the container\'s network interface, not its loopback', True), ('Docker requires it for TLS', False), ('127.0.0.1 is reserved for the host', False)],
-            'Inside the container, loopback is the container itself. Port publishing forwards to the container\'s own interface.'),
           Q('Which command should you read carefully before every infrastructure change?', [('terraform init', False), ('terraform plan', True), ('terraform fmt', False), ('terraform output', False)],
             '`plan` shows every create, change and destroy before it happens. Lines saying a resource must be replaced deserve extra attention.')),
 
@@ -445,13 +389,6 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
 
 blocks += [
     H2("See it for real: a container on your own machine", "real"),
-    P("With Docker installed you can look at a container from the inside and the outside, which is most of what cloud computing builds on."),
-    SH("docker run --rm -d --name web -p 8080:80 nginx"),
-    SH("curl -sI http://localhost:8080 | head -3"),
-    SH("docker ps"),
-    SH("docker exec web nginx -v"),
-    SH("docker stop web"),
-    P("The container answers on a port of your Mac, appears in `docker ps` and can be entered and inspected; `--rm` removes it when stopped."),
     H3("Your cloud account"),
     SH("aws sts get-caller-identity"),
     SH("gcloud config list"),
@@ -466,7 +403,6 @@ terms = [
     ('IaaS / PaaS / SaaS', 'infrastructure, platform and software as a service: how much of the stack the provider runs for you'),
     ('region', 'a geographic area containing several availability zones'),
     ('availability zone', 'one or more data centres in a region with independent power and networking'),
-    ('container', 'an isolated process started from an image of filesystem layers, sharing the host kernel'),
     ('cold start', 'the extra delay when a serverless platform must start a fresh environment for a function'),
     ('object storage', 'a service that stores whole files as objects addressed by key in buckets, over an HTTP API'),
     ('presigned URL', 'a time-limited link to one private object, authorised by a signature in its query string'),
@@ -482,7 +418,6 @@ CHAPTER = chapter('cloud', 'Cloud Computing',
                   'Choose between VMs, containers and functions, plan a VPC, lock down access with IAM, describe it all as code and keep the bill under control',
                   'apis', 130,
                   ['Explain IaaS, PaaS, SaaS and functions, and where the shared-responsibility line falls for each',
-                   'Containerise a service and run it locally with the right port and bind address',
                    'Plan VPC address space and predict reachability from routes, public IPs and security groups',
                    'Read and write IAM policies, and explain how explicit deny, allow and default deny combine',
                    'Describe infrastructure as code with Terraform or OpenTofu, and keep a learning account safe and cheap'],
