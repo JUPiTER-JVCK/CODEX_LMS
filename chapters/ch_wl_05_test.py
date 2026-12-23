@@ -199,7 +199,7 @@ Finding 2. Title: replayed command accepted. Evidence: capture of the original t
           Q('What belongs in the "Evidence" part of a finding?', [('Your opinion', False), ('The capture file, packet numbers and field values you saw, so the maker can reproduce it', True), ('The attacker\'s name', False), ('A copy of the specification', False)],
             'Evidence is observed fact, reproducible by someone else.')),
 
-    H2('Glossary and the end of the section'),
+    H2('Glossary and next steps', 'glossary-and-the-end-of-the-section'),
     P('''You have now followed Wi-Fi, Bluetooth LE, Zigbee, Thread, Matter and LoRaWAN from the first packet to the encrypted command, with captures you can open in Wireshark and a hex viewer, scripts that verify and tamper, and a method for testing real equipment safely. The properties repeat: **who may join, how keys are made, how packets are protected, and how replay is stopped**. Once you can ask those four questions of a protocol, you can read its documentation and its captures. What is still missing is a whole case. Next: the [RF Capstone](#rf-capstone) gives you evidence from three instruments and a list of what you may look at, and asks for a report.'''),
 ]
 

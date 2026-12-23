@@ -2547,7 +2547,7 @@
    "id": "code-capstone",
    "num": 18,
    "title": "Capstone: Bit’s Delivery Run",
-   "sub": "Use every idea from the part together: three delivery runs for Bit and a small project that builds a delivery report with a class, a list, a dictionary and tests",
+   "sub": "Use every idea from Bit’s chapters together: three delivery runs for Bit and a small project that builds a delivery report with a class, a list, a dictionary and tests",
    "part": "code",
    "section": "First programs",
    "time": 70,
@@ -15983,7 +15983,7 @@
     },
     {
      "id": "glossary-and-the-end-of-the-section",
-     "text": "Glossary and the end of the section",
+     "text": "Glossary and next steps",
      "level": 2
     }
    ],

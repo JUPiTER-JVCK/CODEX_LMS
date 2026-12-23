@@ -443,3 +443,4 @@ The exercise, command or project step fails, or it cannot reach the result that 
 | --- | --- | --- | --- |
 | E330 | (several) | Old names of the app: lab `hcmap`, "Settings → HTTP Client" (the chapter: "Settings → Web Studio"); extract/queries, "Explore adds the ones on the same site to its map"; lookup/intel, "Lookup makes you choose"; reference, row "Ask…" (now "AI Extraction…"). | |
 | E331 | (several) | Stray apostrophes in two explanations: `hc-ex-fill`, "a ten-second fix. ' The host check", and `hc-ex-jsonpath`, "run code on your Mac. ' Returning". | |
+| E332 | `formats/glossary-and-next-steps` | The link to `itp-magic` reads "P01: What Is This File, Really?". The chapter is called "P01: What Is Really on This USB Stick?". The sentence also says the same as the project box below it. | |

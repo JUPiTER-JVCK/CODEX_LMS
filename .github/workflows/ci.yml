@@ -67,7 +67,7 @@ jobs:
         run: python test/restructure.py
       # the lead raises the number when a phase is finished; docs/restructure/PLAN.md, Task 0.2 lists what each one adds
       - name: Nothing of the old book is lost
-        run: python tools/restructure.py check --phase 1
+        run: python tools/restructure.py check --phase 2
       - name: Every Apex lab has a place
         run: python tools/apex_labs.py --check
       - name: Links, titles, lists, README and wiki match the book

@@ -212,7 +212,7 @@ blocks = [
        'Boxes: `highest`, `lowest` (start both at the first reading), `above` (starts at 0). One loop over the list. In the loop: if a reading is greater than `highest`, replace it; if lower than `lowest`, replace it; if above 20, add one to `above`. Three functions would help: `highest(readings)`, `lowest(readings)`, `count_above(readings, limit)`. Edge cases: an empty list (what should happen?), and a list of one.',
        hints=['Each question ("highest?", "lowest?", "how many above?") is one of the patterns you have met: a champion-so-far or a counter.'],
        why='Almost every program is a few of the patterns from Bit’s chapters, arranged for a purpose. Naming the patterns first makes the code short.'),
-    CHECK('code-10-ch-checkpoint', 'Learn to Code review',
+    CHECK('code-10-ch-checkpoint', 'First programs review',
           Q('You need to repeat something until the way ahead is blocked, and you do not know how many steps that takes. Which tool fits?',
             [('A `while` loop that asks the sensor each time round', True), ('A `for` loop with a number you count by hand', False), ('Copying the same line many times', False), ('A dictionary', False)],
             '`while` repeats as long as something is true, which is exactly "until the way is blocked".'),
