@@ -14,7 +14,7 @@ blocks = [
     ]),
     P('And set the clocks. If two machines disagree by three minutes, you will put cause after effect.'),
     H2('Known evil and strange behaviour', 'ids'),
-    P('There are two basic ways to recognise an attack. A **signature** describes something known: this byte sequence, this file hash, this tool. It is precise and blind to anything new. **Anomaly detection** learns what is normal and reports the rest. It finds the new, and also the colleague who works late for the first time.'),
+    P('You know signatures and anomalies from [Network Security Fundamentals](#netsec/ids). A **signature** describes something known, such as a byte sequence or a file hash, and is precise and blind to anything new; **anomaly detection** learns what is normal and reports the rest, which is the new, and also the colleague who works late for the first time.'),
     LAB('ids', 'Let both look at the same traffic. Count what each misses and how often each cries wolf.'),
     P('Between the two lies the most useful kind, and it asks about **behaviour**. Not “is this the program Mimikatz?”, which an attacker renames in a second, but “did a process read the memory in which Windows keeps passwords?”. The more a rule describes what the attacker **has to** do, the harder it is to avoid.'),
     ASCII('''
@@ -77,7 +77,7 @@ blocks = [
     LAB('portknock', 'Knock in the right order and the door opens. Then listen on the wire and ask how secret the sequence is.'),
     P('Port knocking keeps the noise out of your logs, and it is not a lock. A service that is reachable only through a [VPN](#vpn) is a better solution with the same effect.'),
     H2('From an alarm to an answer', 'triage'),
-    P('The last step closes the circle. The attack exercises in [Ethical Hacking](#hack-blue), later in the book, end the same way: every successful attack becomes a detection that would have caught it.'),
+    P('An alarm is not yet an answer. Look at the raw events, not only at the alarm text, and write down what you see and when. If it is real, disconnect the machine from the network, but do not switch it off, because memory is evidence. The whole routine, from the first hour to the clean restore, is in [Defending Your Mac and Servers](#defend/ir), the next chapter. When it is over, write the rule that was missing. That last step closes the circle. The attack exercises in [Ethical Hacking](#hack-blue), later in the book, end the same way: every successful attack becomes a detection that would have caught it.'),
     H2('Practice', 'practice'),
     CHECK('secdet-check', 'Check your understanding',
           Q('Which detail costs an attacker the most to change?', [('The way they work', True), ('The IP address', False), ('The hash of their tool', False)], 'Addresses and hashes change in seconds, habits do not.'),
@@ -102,11 +102,9 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-detect', 'Detection: Notice in Time',
-                  'Write rules that find three hidden attackers in an ordinary day without crying wolf.', 'sec-privacy', 85,
+                  'Write rules that find three hidden attackers in an ordinary day without crying wolf.', 'sec-privacy', 50,
                   ['Choose the right log for a question', 'Tune a rule for precision and recall', 'Explain why behaviour beats signatures', 'Set a trap that has no false alarms'],
                   blocks, [('detection rule', 'a description of events that should raise an alarm'),
-                           ('signature', 'a rule that matches something already known'),
-                           ('anomaly', 'a deviation from what was learned as normal'),
                            ('SIEM', 'a system that collects events from many machines and searches for combinations'),
                            ('Sigma', 'an open text format for detection rules'),
                            ('password spraying', 'trying one common password on many accounts'),

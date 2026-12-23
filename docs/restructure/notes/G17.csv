@@ -1,0 +1,10 @@
+item,kind,from,to,action,reason
+49491feeb3f3,paragraph,netsec/firewalls,netsec/firewalls,merged,"Same paragraph; it says ""the second lab"", because the lab on rule order from sec-detect stands before it (C27)"
+b31a9baa4953,paragraph,netsec/ids,netsec/ids,merged,"Same paragraph; for what to look for it names sec-detect first, which comes sooner than hack-blue (C27)"
+1b5a672a2cd1,paragraph,sec-detect/firewall,netsec/firewalls,merged,"C27: netsec explains the order of rules and the first match; the sentence on the general permission above the special prohibition stands there now. ""The first detector"" went: a firewall enforces policy, it does not detect (sceptic Q1)"
+19c3584dbe53,paragraph,sec-detect/ids,netsec/ids,merged,C27: signature and anomaly are explained there; two sentences with the examples and a link stay
+c2a5b12fc6e8,list,sec-detect/triage,defend/ir,merged,"C29: the routine stands there, with the search for the same address and file, lock the account, close the way in and blame nobody added; raw events, leave it running and the missing rule stay in sec-detect/triage"
+dbd1ded95ad2,paragraph,defend,defend,merged,"Same opening; it promises the stages of an attack instead of thinking in threats, which sec-threat teaches (C28)"
+5f67114f8b9b,paragraph,defend/threats,sec-threat/questions,merged,"C28: the three questions with assets, attackers and attack surface stand there; the FileVault example stays in defend/threats with the link"
+40cb3b9c682a,list,defend/ir,defend/ir,merged,"C29: the same six steps, with what only sec-detect/triage said"
+17e7ab6879a5,paragraph,defend/glossary-and-next-steps,defend/glossary-and-next-steps,merged,Same summary; a control for each stage instead of a simple threat model (C28)
