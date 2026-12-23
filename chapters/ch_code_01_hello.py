@@ -1,17 +1,18 @@
 from lib import *
 
 blocks = [
-    P('''You’ve seen how the Mac runs a program. Now imagine giving a delivery robot directions. You tell it to walk to the
+    P('''The previous chapter showed how a Mac runs a program. Now imagine giving a delivery robot directions. You tell it to walk to the
     corner and turn left. Which square is the corner? Whose left? **Bit**, the robot in Gridtown, follows your instructions exactly.
     You can watch it take each step and see where your directions let it down.'''),
 
     P('''You can start here even if you’ve never written code. If you tried [Shell Scripting](#scripting), you’ve already written a
-    small program. Variables, `if`, `for` and functions will look familiar. Each gets a chapter of its own in these first ten chapters.'''),
+    small program. Variables, `if`, `for` and functions may look familiar. Each gets a chapter of its own in two languages you can
+    use well beyond the command line.'''),
 
-    P('''Over those ten chapters you’ll teach Bit to remember things, make decisions, repeat actions, reuse a skill, keep lists
+    P('''Over the next ten chapters, including this one, you’ll teach Bit to remember things, make decisions, repeat actions, reuse a skill, keep lists
     and look things up. For each idea you’ll see the problem it solves, watch a program run one line at a time in a **stepper**
-    and try changing the code yourself. The rules for writing code are called *syntax*. You can look them up. Knowing when to use
-    an idea takes practice.'''),
+    and try changing the code yourself. The rules for writing code are called *syntax*. You can look them up. The most important skill is recognising
+    which idea will solve the problem in front of you. That takes practice.'''),
 
     CALLOUT('try', 'Two languages, one idea', '''The paired examples show **Python** and **JavaScript** line for line. Use the switch above
     an example to choose **Python**, **JavaScript** or **Both** side by side. The book remembers your choice across examples.
@@ -50,7 +51,7 @@ blocks = [
     ], 'The things in Bit’s world'),
 
     H2('Your first program with `print` and `console.log`', 'first'),
-    P('''Before you ask Bit to move, try an instruction whose result you can read on the screen. Python uses `print` to show text
+    P('''A useful first step in a new language is to make the computer display a message. Python uses `print` to show text
     and JavaScript uses `console.log`. The text between the quotation marks is a **string**, a sequence of characters.
     Press **Run**. Then change the words and run the program again.'''),
     TRY('Say hello',
@@ -64,7 +65,8 @@ blocks = [
         '''),
     P('''Read those two instructions from the top down. The first line runs before the second. The brackets after `print` and
     `console.log` hold what you want the program to show. In these examples a semicolon marks the end of each JavaScript
-    instruction. In Python each instruction ends at the end of its line.'''),
+    instruction. In Python each of these instructions ends at the end of its line. For this chapter you can follow the lines
+    straight down the page. Later you’ll learn to skip a step or repeat it.'''),
     CALLOUT('try', 'Break it on purpose', '''Delete one of the closing quotation marks and run it. You get an error message that names the line. Errors are the computer
     telling you exactly where it got confused, and reading them is a skill you will practise in [Errors and Debugging](#code-debug). Put the
     quotation mark back and run it again. Changing things to see what happens is the fastest way to learn.'''),
@@ -79,7 +81,8 @@ blocks = [
     P('''You do not need to memorise that table. You will see every row again, with pictures, in the chapters that follow.'''),
 
     H2('Watch a program run', 'watch'),
-    P('''When you pressed **Run**, both lines appeared almost at once. How can you check the order? Use the **stepper** that
+    P('''Reading code is half the skill. Pressing **Run** shows you the result, but the output alone can hide the steps
+    that produced it. How can you check what happened one line at a time? Use the **stepper** that
     accompanies each idea in these ten chapters. Press **Next** to run the highlighted line. The sentence beneath the code
     explains what just happened or what’s about to happen.'''),
     P('''Watch the **Screen** panel for the program’s output. It marks the new text each time. The **Memory** panel shows the
@@ -172,7 +175,8 @@ blocks = [
 
     H2('Bugs happen', 'bugs'),
     P('''Even a carefully planned route can go wrong when you type it in. A **bug** is a mistake in a program. Bit can follow
-    every instruction exactly and still crash into a wall because you gave it one move too many.'''),
+    every instruction exactly and still crash into a wall. The computer didn’t misread your instructions. Somewhere
+    they said something different from what you meant.'''),
     P('''Try **debugging**, the work of finding and fixing a bug. Predict what the broken program below will do *before* you
     press **Run**. Compare what Bit does with your prediction, then fix the instructions. Practise that sequence of
     **predict, run, compare, fix** each time a program surprises you.'''),
@@ -250,7 +254,7 @@ blocks = [
     P('''A route written out one step at a time works for one grid. Soon Bit will need to remember a value, make decisions
     (`if`), repeat instructions in loops and reuse skills called functions. You’ll also work with lists and look-up tables,
     find and fix bugs and build your own objects. The last of the ten chapters brings these skills together in a project.'''),
-    P('''After the project, [Thinking Like a Programmer](#thinking) shows how to plan with pseudocode and flowcharts.
+    P('''The project prepares you to use those skills in the rest of the book. After the project, [Thinking Like a Programmer](#thinking) shows how to plan with pseudocode and flowcharts.
     The [Python chapters](#py-start) take the language further, [Networking](#networks) puts your shell and programming
     skills to work on a real network and the [JavaScript chapters](#js-basics) take you into the browser.'''),
     P('''First, how can Bit remember how much energy it had at the start of a journey? Give that number a name in

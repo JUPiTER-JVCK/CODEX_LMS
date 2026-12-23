@@ -1,10 +1,10 @@
 from lib import *
 
 blocks = [
-    P('''In the last chapter you could count the squares Bit crossed. Suppose you want Bit to report how much energy it used.
+    P('''In the last chapter Bit could cross a corridor without remembering where it started. Suppose you want Bit to report how much energy it used.
     It can tell you how much it has left, but how much did it have when it set off? You need to keep that first reading
     until the end of the journey.'''),
-    P('''The same problem comes up when a program needs to remember the starting square or what a user typed. A **variable**
+    P('''A program might also need to remember the starting square or what a user typed. One of the most useful ideas in programming helps here. A **variable**
     gives a value a name so the program can use it again. Picture a box with a label on it.'''),
 
     H2('Why programs need memory', 'why'),
@@ -84,8 +84,8 @@ blocks = [
     to see where Python and JavaScript disagree.'''),
 
     H2('Arithmetic, f-strings and template literals', 'use'),
-    P('''Once you know which boxes contain numbers, you can calculate with them. Write the name and the computer looks up
-    the value. The symbols `+`, `-` and `*` are **operators**. Each tells the computer what to do with the values on either side.'''),
+    P('''Once you know which boxes contain numbers, you can calculate with them. Wherever an expression needs a value,
+    you can write the variable’s name and the computer will look up its value. The symbols `+`, `-` and `*` are **operators**. Each tells the computer what to do with the values on either side.'''),
     P('''An **expression** is something the computer can work out to give a value. For example, `parcels * weight` gives you
     the total weight of a load of identical parcels. You can store that result in another box. Try the program, then change
     the numbers and run it again.'''),
@@ -202,7 +202,7 @@ blocks = [
     written, often by you three weeks later. Give yourself a clue about what you meant.'''),
     UL('Use letters, digits and underscores without spaces. Do not start with a digit (`2fast` is an error).',
        'Names are **case sensitive**. The computer treats `energy`, `Energy` and `ENERGY` as three different names. Mixing them up is a common source of bugs.',
-       'Python programmers usually join words with underscores, as in `max_energy` (**snake_case**). JavaScript programmers usually capitalise each word after the first, as in `maxEnergy` (**camelCase**). These are conventions you can follow to help other readers.',
+       'Python programmers usually join words with underscores, as in `max_energy` (`snake_case`). JavaScript programmers usually capitalise each word after the first, as in `maxEnergy` (`camelCase`). These are conventions you can follow to help other readers.',
        'Both languages reserve words such as `class`, `for` and `if`. Trying to use one as a variable name gives you a syntax error.',
        'Python lets you name a variable `print`, but then that name hides the built-in function. This is called **shadowing**. Choose a different name so you can still use `print` to show a result.'),
     TABLE(['Poor', 'Better', 'Why'], [
@@ -215,8 +215,8 @@ blocks = [
 
     H2('Bit remembers', 'bit'),
     P('''Try your names on a journey with Bit. Ask for the battery level with `battery_level()` in Python or `batteryLevel()`
-    in JavaScript. Keep the answer in a variable. Bit can speak with `say(...)`, which displays text. To include the number
-    in Bit’s message, use an f-string or a template literal.'''),
+    in JavaScript. Keep the answer in a variable. Bit can speak with `say(...)`, which displays text. To include a number in a message,
+    you need to turn it into text first. An f-string or a template literal does that for you as it builds the message.'''),
     BITGRID('code-2-report', 'Mission 1: report in',
             'Bit must report its energy. Store the battery level in a box called `energy`, then make Bit say exactly `Energy: 20`.',
             '''
@@ -294,9 +294,9 @@ blocks = [
             '`Energy` and `energy` are different names. Spelling the capital letters wrongly is one of the most common bugs for new programmers.')),
 
     H2('Key terms and what comes next', 'next'),
-    P('''You’ve used the same idea in [Shell Scripting](#scripting) with `export PATH=...` and `name=Bit`.
+    P('''You can see the same idea in [Shell Scripting](#scripting) with `export PATH=...` and `name=Bit`.
     Later, [Python Basics](#py-basics) takes a closer look at numbers, text and their quirks.'''),
-    P('''So far, Bit runs each instruction regardless of how much energy it has left. What if the next move would take
+    P('''So far, your programs give Bit the same instructions every time. What if the next move would take
     its last unit? In [Decisions](#code-decide) you’ll use what’s in a box or in front of Bit to choose the next step.'''),
 ]
 
