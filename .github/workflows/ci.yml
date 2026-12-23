@@ -103,7 +103,7 @@ jobs:
       fail-fast: false
       matrix:
         suites:
-          - studioviz ascii netviz
+          - studioviz ascii netviz navviz
           - codeviz formatsviz labs
           - cryptoviz itpviz dataviz aiviz devviz theme offline hacklab
           - hackviz httpclientviz cookieviz links rfviz artviz sqlviz

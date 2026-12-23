@@ -1,4 +1,5 @@
 /* projfinder: every project in the book, collected from the chapters themselves, with filters and the reader's own progress.
+   args {title, about, part: the ID of a part that is chosen at the start}, all optional.
    shot: a screenshot of a finished project, args {src (data URI), w, h, alt, caption}. */
 (function () {
   'use strict';
@@ -23,7 +24,7 @@
     const progress = p => Array.from({ length: p.steps }, (_, i) => p.id + '#' + i).filter(k => done[k]).length;
     root.append(top, row);
     const used = [...new Map(list.map(p => [p.part, p.partName]))];
-    const part = V.select(top, 'Part', [['', 'All parts'], ...used], show, '');
+    const part = V.select(top, 'Part', [['', 'All parts'], ...used], show, used.some(([id]) => id === a.part) ? a.part : '');
     const level = V.select(top, 'Level', [['', 'Any'], ...ORDER.map(k => [k, LEVEL[k]])], show, '');
     const text = h('input', { type: 'search', placeholder: 'python, dns, backup …', 'aria-label': 'Search titles and skills' });
     top.append(h('label', {}, [h('span', { text: 'Search' }), text]));
