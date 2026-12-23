@@ -9,6 +9,8 @@ usage: python3.12 tools/restructure.py COMMAND
   read CHAPTER[/SECTION] ... [--cards]   print chapters or sections as plain text; --cards prints the command cards in full
   concepts                               write docs/restructure/concepts.json: where each glossary term first appears and where it is
                                          explained, in the target order
+  brief UNIT                             print what a reviewer of this unit has to know: what the student has read, rows of the plan,
+                                         terms, links and phrases that the new order makes early or false (run concepts first)
   audit                                  exit 1 and list every main section without a verdict in docs/restructure/audit/
   check [--phase N] [--terms]            exit 1 and list everything that breaks a rule of that phase (default: all rules);
                                          --terms looks only for terms that are defined twice
@@ -42,7 +44,7 @@ from chapters import load_chapters  # noqa: E402
 DOCS = 'docs/restructure'
 LOCKED = ('danger', 'warn', 'gotcha')           # D13: the text of these boxes changes only with Gotti's approval
 VERDICTS = ('keep', 'retitle', 'trim', 'move', 'merge', 'split', 'drop')
-NEEDS_NOTE = ('trim', 'move', 'merge', 'drop')  # these name a home, a target, a partner or a reason
+NEEDS_NOTE = ('retitle', 'trim', 'move', 'merge', 'split', 'drop')   # the new title, home, target, partner, parts or reason
 LIMITS = ('only', 'never', 'not', 'unless', 'except', 'must', 'before', 'after')
 REWRITTEN = ('paragraph', 'list', 'callout', 'anatomy')   # the edit of Phase 4 rewrites these; facts and the second reader take over
 NAMED = ('exercise', 'checkpoint', 'project', 'mission', 'puzzle', 'card')   # found again by their ID, not by their text
@@ -251,11 +253,24 @@ def texts(value):
             yield from texts(v)
 
 
+SEEN = {}      # (chapter as text, titles, fresh titles) -> its records; a check of a changed book reads only the changed chapters again
+
+
 def items(book, titles, fresh=frozenset()):
     """One record for everything the reader can meet. Items with an ID are found again by it, the others by the hash of their content.
 
     titles are those of the old book. fresh are the ones that came later: a link whose text is one of them may have been updated after a
     retitle, or may always have read like that, so the record then has a hash for each case (`any`)."""
+    titles, fresh, out = frozenset(titles), frozenset(fresh), []
+    for part in [*({'chapters': [c], 'missions': []} for c in book['chapters']), {'chapters': [], 'missions': book['missions']}]:
+        key = json.dumps(part, ensure_ascii=False), titles, fresh
+        if key not in SEEN:
+            SEEN[key] = records(part, titles, fresh)
+        out += SEEN[key]
+    return out
+
+
+def records(book, titles, fresh):
     out = []
 
     def add(kind, key, b, ch, sec, text, parent=''):
@@ -442,6 +457,8 @@ def lost(book, base, phase, ledger, approved, now):
 
 
 def ledger_rows(book, bases, ledger, now):
+    if not ledger:
+        return
     known = collections.Counter()
     for base in bases:
         known |= collections.Counter((i['kind'], i['key']) for i in base['items'])
@@ -834,8 +851,9 @@ def audit(book, folder):
         with open(os.path.join(folder, name), encoding='utf-8') as f:
             chapter = None
             for line in f:
-                if m := re.match(r'## ([\w-]+):', line):
-                    chapter = m[1]
+                if line.startswith('## '):          # "## Consolidation map" ends the last chapter
+                    m = re.match(r'## ([\w-]+):', line)
+                    chapter = m and m[1]
                 elif chapter and line.startswith('|'):
                     cells = [c.strip() for c in line.strip()[1:].split('|')]
                     if len(cells) >= 3 and cells[0] != 'Section' and not cells[0].startswith('--'):
@@ -862,6 +880,12 @@ def stem(word):
     return word[:-1] if len(word) > 3 and word.endswith('s') and not word.endswith('ss') else word
 
 
+def prose(blocks):
+    """The text of blocks without code and addresses: `switch` in a program and `https` in a link are not the terms of that name."""
+    text = LINK.sub(lambda m: m[1], text_of([b for b in blocks if b['t'] != 'code']))
+    return re.sub(r'https?://\S+', ' ', text)
+
+
 def concepts(book, order):
     """{term: where it is defined, where it first appears, where it is explained}, reading the chapters in the target order."""
     by_id = {c['id']: c for c in book['chapters']}
@@ -877,12 +901,14 @@ def concepts(book, order):
             starts[words[0]].append((words, name))
     for c in chapters:
         for sec, blocks in sections(c):
-            words = [stem(w) for w in WORD.findall(text_of(blocks).casefold())]
+            written = WORD.findall(prose(blocks))
+            words = [stem(w.casefold()) for w in written]
             bold = ' '.join(re.findall(r'\*\*([^*]+)\*\*', text_of(blocks, False)) + [b['text'] for b in blocks if b['t'] == 'h']).casefold()
             place = f"{c['id']}/{sec}" if sec else c['id']
             for i, w in enumerate(words):
                 for wanted, name in starts.get(w, ()):
-                    if tuple(words[i:i + len(wanted)]) == wanted:
+                    # MAC is not the Mac, and REST is not the rest
+                    if tuple(words[i:i + len(wanted)]) == wanted and not (out[name]['term'].isupper() and not w[:2].isdigit() and not written[i][:2].isupper()):
                         entry = out[name]
                         entry['first'] = entry['first'] or place
                         entry['uses'][c['id']] = entry['uses'].get(c['id'], 0) + 1
@@ -897,6 +923,62 @@ def concepts(book, order):
         entry['early'] = [i for i in entry['uses'] if rank[i] < rank[entry['defined'][0]]]
         entry['uses'] = sum(entry['uses'].values())
     return dict(sorted(out.items()))
+
+
+# glossary terms of one field that are everyday words in every other text
+EVERYDAY = set('this never open build page plan rest task collection feature finding image engine power promise state site tag window valid origin listen trace key value'.split())
+
+
+def brief(unit):
+    """What the scripts know about the chapters of a unit, in the target order. The lists are made by word matching: a reviewer checks them."""
+    import consistency as C
+    order, book_ = target_order(), {c['id']: c for c in load()['chapters']}
+    rank, mine, out = {c: i for i, c in enumerate(order)}, units()[unit], []
+    with open(os.path.join(ROOT, DOCS, 'concepts.json'), encoding='utf-8') as f:
+        known = json.load(f)
+    say = out.append
+    first = min(rank[c] for c in mine)
+    say(f"# Brief for {unit}: {', '.join(mine)}\n\n## What the student has read before this unit, in this order\n")
+    for number, _, title, groups_ in plan_parts():
+        before = [c for chapters in groups_.values() for c in chapters if rank[c] < first]
+        if before:
+            say(f"- Part {number}, {title}: {', '.join(before)}")
+    say('\n## Rows of the plan that name these chapters\n')
+    for name in ('BLUEPRINT.md', 'PLAN.md'):
+        if os.path.exists(os.path.join(ROOT, DOCS, name)):
+            for line in rd(f'{DOCS}/{name}').splitlines():
+                if re.match(r'\| [CSD]\d+ \|', line) and any(re.search(rf'`{re.escape(c)}[`/]', line) for c in mine):
+                    say('- ' + line.strip('| '))
+            break
+    turned, into = collections.defaultdict(list), collections.defaultdict(list)
+    for ch, target, around_ in C.turned(order):
+        turned[ch].append(f'- #{target}: …{short(around_, 170)}…')
+    for ch, _, target, _ in C.links():
+        into[target.split('/')[0]].append((ch, target))
+    for ident in mine:
+        say(f'\n## {ident}\n')
+        if ident not in book_:
+            say('Not in the book yet: Phase 2 or 3 makes it. It gets no record.')
+            continue
+        c, before, after = book_[ident], order[max(0, rank[ident] - 1)], next((x for x in order[rank[ident] + 1:] if x in book_), '')
+        ends = [b['text'].strip() for b in c['blocks'] if b['t'] == 'p'][-2:]
+        say(f"Stated: {c['time']} minutes, {c['level']}. Before it: {before}. After it: {after or 'nothing'}.")
+        picture = next((b['args']['cap'] for b in c['blocks'] if b['t'] == 'widget' and b['name'] == 'art'), '')
+        say(f"Caption of the opening picture: {picture or 'none'}")
+        if before in book_ and before != ident:
+            say(f"Last paragraph of {before}: {[b['text'] for b in book_[before]['blocks'] if b['t'] == 'p'][-1].strip()}")
+        say(f"The one before its own last paragraph: {ends[0]}\nIts own last paragraph: {ends[-1]}")
+        early = [f"{v['term']} ({v['defined'][0]})" for k, v in known.items() if ident in v['early'] and k not in EVERYDAY]
+        say('\nTerms in the text whose glossary entry stands only in a later chapter; the text may explain them itself:\n' + (', '.join(early) or 'none'))
+        shared = [f"{v['term']}: also {', '.join(d for d in v['defined'] if d != ident)}" for v in known.values() if ident in v['defined'] and len(v['defined']) > 1]
+        say('\nTerms that this chapter defines and others define too:\n' + ('; '.join(shared) or 'none'))
+        say('\nLinks that point back today and forward in the new order:\n' + ('\n'.join(turned[ident]) or 'none'))
+        ahead = sorted({t.split('/')[0] for ch, _, t, _ in C.links() if ch == ident and rank.get(t.split('/')[0], -1) > rank[ident]} - {after}, key=rank.get)
+        say('\nAll later chapters it links to: ' + (', '.join(ahead) or 'none'))
+        say('\nLinks from other chapters to this one: ' + ('; '.join(f"{ch} ({'earlier' if rank[ch] < rank[ident] else 'later'}) to #{t}" for ch, t in into[ident] if ch != ident) or 'none'))
+        phrases = [short(s[max(0, m.start() - 90):m.end() + 90], 200) for s in C.strings(c) for m in [*C.POSITION.finditer(s), *C.CLAIM.finditer(s)]]
+        say('\nPhrases about position, or about what the reader has seen:\n' + ('\n'.join('- ' + p for p in phrases) or 'none'))
+    return '\n'.join(out)
 
 
 # ---------------------------------------------------------------------------------------------------------------- the commands
@@ -919,6 +1001,8 @@ def main():
     p.add_argument('--cards', action='store_true')
     sub.add_parser('concepts')
     sub.add_parser('audit')
+    p = sub.add_parser('brief')
+    p.add_argument('unit')
     p = sub.add_parser('check')
     p.add_argument('--phase', type=int, default=6)
     p.add_argument('--terms', action='store_true')
@@ -964,6 +1048,9 @@ def main():
         with open(os.path.join(ROOT, DOCS, 'concepts.json'), 'w', encoding='utf-8') as f:
             f.write('{\n' + ',\n'.join(f' {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)}' for k, v in found.items()) + '\n}\n')
         print(f"{len(found)} terms, {sum(len(v['defined']) > 1 for v in found.values())} defined more than once, {sum(bool(v['early']) for v in found.values())} used in a chapter before the one that defines them; order from {SOURCE['Part']}")
+        return 0
+    if args.command == 'brief':
+        print(brief(args.unit))
         return 0
     if args.command == 'audit':
         return report(audit(load(), os.path.join(ROOT, DOCS, 'audit')), 'every main section has a verdict')
