@@ -1,18 +1,23 @@
 from lib import *
 
 blocks = [
-    P('''Bit has five parcels to deliver. With the tools so far, that is five boxes called `parcel1`, `parcel2` ... `parcel5`, and then a different line of code for each one when
-    it is time to deliver. Now imagine a thousand parcels. The problem is that Bit has **many things of the same kind**, and a program needs to handle them as a group. The tool is a
-    **list** (JavaScript calls it an **array**): one box that holds many values in order.'''),
+    P('''At the end of [Functions](#code-funcs) Bit could remember, decide, repeat and use skills you had named, but each box still held
+    one value. Now Bit has five parcels to deliver. With the tools so far that means five boxes, `parcel1`, `parcel2` and so on up to
+    `parcel5`, and a separate line of code for each one when it is time to deliver. Now imagine a thousand parcels.'''),
+    P('''The problem is that Bit has **many things of the same kind**, and the program needs to handle them as a group. The tool for
+    that is a **list**: one box that holds many values in order. JavaScript calls it an **array**.'''),
 
-    H2('Many values, one name', 'why'),
-    CALLOUT('why', 'Why lists exist', '''Real data comes in collections. The files in a folder, the devices on your Wi-Fi, the packets in a capture, the lines in a log file, the messages in an inbox, the squares on Bit's route. A list lets you give the whole
-    collection one name and then deal with it as a unit: how many are there, what is the third, go through every one. Put a list and a loop together and the **same few lines of code
-    handle ten items or ten million**. That combination is probably the most used pattern in all of programming.'''),
+    H2('Lists: many values, one name', 'why'),
+    CALLOUT('why', 'Why lists exist', '''Real data comes in collections: the files in a folder, the devices on your Wi-Fi, the packets in a capture,
+    the lines in a log file, the messages in an inbox, the squares on Bit’s route. A list gives the whole collection one name, so you can deal
+    with it as a unit. You can ask how many items there are or which one is third, or go through every one.''',
+    '''Put a list and a loop together and the **same few lines of code handle ten items or ten million**. That combination is probably the
+    most used pattern in all of programming.'''),
 
-    H2('A shelf of boxes', 'shelf'),
-    P('''Think of a shelf with numbered slots. A list is a row of boxes, and each one has a **position number**, called its **index**. You read one by writing the list's name and the index in square brackets. As in
-    [Loops](#code-loops), counting starts at **zero**: the first item is index 0. In the stepper the numbers are drawn above each slot, so you can see them.'''),
+    H2('Indexes: a shelf of boxes', 'shelf'),
+    P('''Picture a shelf with numbered slots. A list is a row of boxes, and each box has a **position number**, called its **index**.
+    To read one item, write the list’s name followed by the index in square brackets. As in [Loops](#code-loops), counting starts at
+    **zero**, so the first item is at index 0. The stepper draws the numbers above the slots so that you can see them.'''),
     STEP('Reading items by position',
          '''
          route = ["north", "east", "east"]
@@ -35,7 +40,8 @@ blocks = [
     This "one too far" mistake is the most common bug in the whole subject, which is why [Errors and Debugging](#code-debug) has a name for it (the off-by-one error). Python also lets you count **from the end**: `route[-1]` is the last item.'''),
 
     H2('Changing a list', 'change'),
-    P('''Unlike the numbers and text you have seen so far, a list can be **changed in place**. You can add to the end, take from the end, or replace one item. The Memory panel flashes when the list changes.'''),
+    P('''Unlike the numbers and text you have used so far, a list can be **changed in place**. You can add an item to the end, take one
+    off the end or replace one item, and the box still holds the same list. The Memory panel flashes each time the list changes.'''),
     STEP('Adding, replacing and removing',
          '''
          stops = ["depot", "cafe"]
@@ -54,6 +60,7 @@ blocks = [
          {1: 'Two stops.', 2: 'Add `"park"` to the end (Python `append`, JavaScript `push`). The list grows to three.',
           3: 'Put a new value in slot 0. The old one, `"depot"`, is gone.', 4: 'Remove the **last** item and hand it back, so it can be stored in `last`. The list is back to two.',
           5: 'Two items are left: the garage and the cafe.'}),
+    P('''The table collects these operations together with two more: checking whether a value is in the list, and writing an empty list.'''),
     TABLE(['You want to', 'Python', 'JavaScript'], [
         ['read item i', '`xs[i]`', '`xs[i]`'],
         ['replace item i', '`xs[i] = value`', '`xs[i] = value`'],
@@ -63,12 +70,15 @@ blocks = [
         ['is it in the list?', '`v in xs`', '`xs.includes(v)`'],
         ['an empty list', '`[]`', '`[]`'],
     ], 'The everyday list operations'),
-    CALLOUT('deep', 'A `const` list can still change', '''In JavaScript `const` means the **box** can never be pointed at another list, not that the list's contents are frozen. Pushing to a `const` array is fine; assigning a different array to it is an error.
+    CALLOUT('deep', 'A `const` list can still change', '''In JavaScript, `const` means that the **box** can never be pointed at another list.
+    It does not freeze the list’s contents. Pushing to a `const` array is fine; assigning a different array to it is an error.
     Python has no `const`, so the question does not arise.'''),
 
-    H2('Doing something with every item', 'each'),
-    P('''To visit each item in turn, use a loop that goes through the list directly: Python's `for item in list` and JavaScript's `for (const item of list)`. You do not need an index at all. The box `w`
-    receives each item in order, and this is the accumulator from [the chapter on loops](#code-loops), now fed from a list.'''),
+    H2('Looping over a list: every item in turn', 'each'),
+    P('''To visit each item in turn, loop over the list itself: `for item in list` in Python and `for (const item of list)` in
+    JavaScript. You need no index at all. In the next stepper the box `w` receives each weight in order.'''),
+    P('''The running total is the **accumulator** from [Loops](#code-loops), a box that collects a result one round at a time.
+    Here it is fed from a list.'''),
     STEP('Add up every weight',
          '''
          weights = [4, 9, 2]
@@ -107,11 +117,12 @@ blocks = [
         }
         console.log("Heaviest:", heaviest);
         '''),
-    P('''Loops, decisions and boxes working together: start with the first item as the champion, and replace it whenever a bigger one turns up. Try other weights, and an empty list too. What goes wrong, and why?'''),
+    P('''That program puts loops, decisions and boxes to work together. It starts with the first item as the champion and replaces it
+    whenever a bigger one turns up. Try other weights, then an empty list. What goes wrong, and why?'''),
 
-    H2('Searching and filtering', 'filter'),
-    P('''A very common job is to build a **new** list from the items that pass a test. Start with an empty list, go through the original, and `append` the ones you want. It is the accumulator again, with a list as the
-    accumulator instead of a number.'''),
+    H2('Filtering: a new list from the items that pass', 'filter'),
+    P('''A very common job is to build a **new** list from the items that pass a test. Start with an empty list, go through the
+    original and `append` the ones you want. It is the accumulator again, with a list collecting the results instead of a number.'''),
     STEP('Keep only the heavy parcels',
          '''
          weights = [4, 9, 2, 7]
@@ -135,9 +146,13 @@ blocks = [
           3: LOOP('First item: {w}.', 'Next item: {w}.', 'No more items.', 4),
           4: 'Is {w} above 5?', 5: 'Yes, so it joins the new list. Watch the new list grow.', 6: 'Two items passed the test.'}),
 
-    H2('Two names, one list', 'alias'),
-    P('''Here is the surprise that catches nearly everyone. When you write `b = a` and `a` holds a number, `b` gets its own copy of the number. But when `a` holds a **list**, `b` does not get a copy: it gets
-    **the same list**. The two names are two labels on one shelf. Change the list through either name and both see it. The stepper marks this with *"same object as ..."*.'''),
+    H2('Aliases and copies: two names, one list', 'alias'),
+    P('''Here is the surprise that catches nearly everyone. Suppose `a` holds a number and you write `b = a`. A number cannot be
+    changed in place, so the only way to change `a` is to give it a new value, as in `a = a + 1`. That puts a new number in `a`,
+    and `b` keeps the old one.'''),
+    P('''A list can be changed in place, and that makes the difference. When `a` holds a **list**, `b = a` does not copy it. It puts
+    a second label on **the same list**: two labels on one shelf. Change the list through either name and both names see the change.
+    The stepper marks this with *"same object as ..."*.'''),
     STEP('Two labels, one shelf',
          '''
          a = [1, 2, 3]
@@ -153,7 +168,8 @@ blocks = [
          ''',
          {1: 'A list with three numbers.', 2: 'This does **not** copy the list. It puts a second label on the same one: Memory says so.',
           3: 'We add to the list through `b`...', 4: '...and `a` has four items. There is only one list, and both names point at it.'}),
-    P('''If you want an independent copy, ask for one: `list(a)` or `a.copy()` in Python, `[...a]` in JavaScript. Then the two lists go their separate ways.'''),
+    P('''If you want an independent copy, ask for one: `list(a)` or `a.copy()` in Python, `[...a]` in JavaScript. The two lists then
+    go their separate ways.'''),
     STEP('Making a real copy',
          '''
          a = [1, 2, 3]
@@ -168,11 +184,14 @@ blocks = [
          console.log(a.length);
          ''',
          {2: 'A **copy**: a new list with the same items. Memory no longer says "same object".', 3: 'Only the copy grows.', 4: '`a` is untouched, with its three items.'}),
-    CALLOUT('why', 'Why lists are shared', '''Copying a large list every time you pass it to a function or put it in another box would be slow, so languages hand out a second label instead. It is fast and usually what you want, but it
-    means a function that changes its list parameter changes the caller's list too. Remember "same object as" whenever a list changes and you did not expect it.'''),
+    CALLOUT('why', 'Why lists are shared', '''Copying a large list every time you pass it to a function or put it in another box would be slow,
+    so languages hand out a second label instead. That is fast and usually what you want. It also means that a function that changes its
+    list parameter changes the caller’s list too. Whenever a list changes and you did not expect it, remember "same object as".'''),
 
-    H2('Lists of lists', 'nested'),
-    P('''A list can hold anything, including more lists. Bit's own map is exactly that: a list of rows, each row a list (or a string, which can be indexed the same way) of squares. To get one square you index twice: row first, then column.'''),
+    H2('Nested lists: lists of lists', 'nested'),
+    P('''A list can hold anything, including other lists. Bit’s own map is built that way: a list of rows, where each row is a list of
+    squares. A row can also be a string, because you can index a string the same way. To get one square you index twice, row first
+    and then column.'''),
     STEP('A map in code',
          '''
          rows = ["#.#", "..G"]
@@ -189,8 +208,9 @@ blocks = [
          {1: 'Two rows of three squares: wall, floor, wall, then floor, floor, goal.', 2: 'The row at index 1: the second row.', 3: 'The square at index 2 in that row: the third one, the goal pad.', 4: 'You can combine the last three steps as `rows[1][2]`.'}),
 
     H2('Bit follows a list', 'bit'),
-    P('''The most interesting use of a list is as **data that drives the program**. Instead of a program that is a series of moves, you write a short program that reads a list of moves, and now the list is
-    what changes. Each of these missions gives you a list: your job is the loop that makes sense of it.'''),
+    P('''The most interesting use of a list is as **data that drives the program**. Until now each program was the series of moves
+    itself. Now you write a short program that reads a list of moves, and the list is the part that changes from one route to the next.
+    Each mission below gives you a list. Your job is the loop that makes sense of it.'''),
     BITGRID('code-6-route', 'Mission 1: follow the route',
             'The list `route` holds one letter per instruction: `"F"` means forward one square, `"R"` turn right, `"L"` turn left. Write a loop that goes through the list and does what each letter says.',
             '''
@@ -231,6 +251,16 @@ blocks = [
             'names = ["Bit", "Pip", "Dot"]\n\nfor name in names:\n    say(name)',
             'const names = ["Bit", "Pip", "Dot"];\n\nfor (const name of names) {\n  say(name);\n}',
             hint='A `for` loop over `names`, and `say(name)` in the block.', tools=['say']),
+
+    H2('Common mistakes', 'mistakes'),
+    P('''Count from zero. The index of the last item is the length minus one, and one step further runs off the end of the list.
+    The box on counting from zero, in the section on indexes, shows what each language does then.'''),
+    P('''Remember that `b = a` shares a list instead of copying it. If a list changes although no line seemed to touch it, check
+    whether another name points at the same list. Ask for a copy with `list(a)`, `a.copy()` or `[...a]` when you need one.'''),
+    P('''Keep the two languages’ spellings apart. Python uses `xs.append(v)` and `len(xs)`; JavaScript uses `xs.push(v)` and
+    `xs.length`. Borrow a word from the other language and you get an error: `push` or `.length` in Python gives an
+    **AttributeError**, `append` in JavaScript a **TypeError** and `len` a **ReferenceError**. The table of everyday list
+    operations shows both spellings side by side.'''),
 
     H2('Practice', 'practice'),
     EX('code-6-ex-total', 'Total weight', 'py',
@@ -275,9 +305,14 @@ blocks = [
             [('Start with an empty list, loop over the original, append the ones that pass', True), ('Loop over the original and delete the ones that fail', False), ('Make a copy and sort it', False), ('Use a while loop that never ends', False)],
             'Building a new list from the items you want leaves the original alone, which is almost always safer than editing it while you read it.')),
 
-    H2('Where this goes next', 'next'),
-    P('''A list finds things by **position**, and often that is not what you have. You know the name of a thing, and you want its details: the weight of the parcel labelled `A`, the address for a name. That is a
-    **look-up table**, the [next chapter](#code-dicts). Lists already appeared in the shell, where a list of words is what `for f in *.log` loops over ([Shell Scripting](#scripting)), and they carry on in the Python chapters ([Python Data Structures](#py-data): slicing, comprehensions, sorting) and in JavaScript ([JavaScript in Depth](#js-deeper): `map`, `filter`, `reduce`).'''),
+    H2('Key terms and what comes next', 'next'),
+    P('''You have met lists before in the shell, where a list of words is what `for f in *.log` loops over
+    ([Shell Scripting](#scripting)). They carry on in the Python chapters, with slicing, comprehensions and sorting in
+    [Python Data Structures](#py-data), and in JavaScript, with `map`, `filter` and `reduce` in
+    [JavaScript Fundamentals](#js-basics/arrays).'''),
+    P('''A list finds things by **position**, and often that is not what you have. You know the name of a thing and you want its
+    details: the weight of the parcel labelled `A`, or the address that goes with a name. That calls for a **look-up table**,
+    the subject of [Dictionaries](#code-dicts).'''),
 ]
 
 terms = [
@@ -296,10 +331,19 @@ terms = [
 
 CHAPTER = chapter('code-lists', 'Lists',
                   'Collections in code: indexes, adding and removing, going through every item, building new lists, why two names can share one list, and a robot driven by a list',
-                  'code-funcs', 50,
+                  'code-funcs', 107,
                   ['Make a list and read its items by position',
                    'Add, replace, remove and count items',
                    'Go through a list with a loop to total, search and filter',
                    'Explain why two names can refer to the same list, and make a real copy',
                    'Drive a program from a list of instructions'],
                   blocks, terms, level='basics', part='code', file='11.06-code-lists.gm')
+
+CHAPTER['needs'] = ['code-loops', 'code-funcs']
+CHAPTER['summary'] = [
+    'A list keeps many values in order under one name, and an index that counts from zero picks out one of them.',
+    'You can add, replace and remove items in place, and a loop over the list visits every item without an index.',
+    'The accumulator and filter patterns total, search and build new lists with the same few lines, whatever the length of the list.',
+    'Assigning a list to a second name shares it instead of copying it, so ask for a copy when you need an independent list.',
+    'A list of instructions can drive a program, so that the data changes instead of the code.',
+]
