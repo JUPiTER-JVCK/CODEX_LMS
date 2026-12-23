@@ -23,7 +23,7 @@
   },
   {
    "t": "p",
-   "text": "Start by finding your way around the Mac. You will inspect files, make a working copy, search inside directories and pack the results into an archive. Then you will see how Unix permissions and the extra checks macOS makes determine who can read, write or run each file. The [command reference](#files/commands) gives the options and examples for each step.",
+   "text": "On a Unix system you can reach files and directories by following paths through one tree. Many of the commands you will use take a path as input or print one as output. You will inspect files, make a working copy, search inside directories and pack the results into an archive. Then you will see how Unix permissions and the extra checks macOS makes determine who can read, write or run each file. The [command reference](#files/commands) gives the options and examples for each step.",
    "line": 14
   },
   {
@@ -55,7 +55,7 @@
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  /\n  ├── ⟪c:Users⟫/learner/          your home: Desktop, Documents, Downloads, lab, .zshrc, .ssh\n  ├── ⟪c:Applications⟫/           apps for all users (Safari.app, PyCharm.app ...)\n  ├── ⟪c:Library⟫/                system-wide support files, preferences, launch daemons\n  ├── ⟪d:System⟫/                 the operating system itself (read-only, sealed)\n  ├── ⟪g:usr⟫/\n  │    ├── bin, sbin            system commands (grep, awk ...) - do not modify\n  │    ├── lib, libexec, share  libraries and data for those commands\n  │    └── local/               traditional place for software you installed (Intel Homebrew uses it)\n  ├── ⟪g:opt⟫/homebrew/           Homebrew on Apple Silicon: bin, Cellar, etc\n  ├── bin, sbin                 more essential commands (ls, cp, mv, ping ...)\n  ├── ⟪y:private⟫/                real home of etc, var and tmp\n  │    ├── etc                  system config: hosts, ssh, zshrc    (/etc is a symlink here)\n  │    ├── var                  logs, caches, databases             (/var is a symlink here)\n  │    └── tmp                  temporary files                     (/tmp is a symlink here)\n  ├── ⟪m:Volumes⟫/                mount points: external drives, disk images, network shares\n  └── dev                       device files: /dev/null, /dev/tty ...",
+   "code": "  /\n  ├── ⟪c:Users⟫/learner/          your home: Desktop, Documents, Downloads, lab, .zshrc, .ssh\n  ├── ⟪c:Applications⟫/           apps for all users (Safari.app, PyCharm.app ...)\n  ├── ⟪c:Library⟫/                system-wide support files, preferences, launch daemons\n  ├── ⟪d:System⟫/                 the operating system itself (read-only, sealed)\n  ├── ⟪g:usr⟫/\n  │    ├── bin, sbin            system commands (grep, awk ...) - do not modify\n  │    ├── lib, libexec, share  libraries and data for those commands\n  │    └── local/               traditional place for software you installed (Intel Homebrew uses it)\n  ├── ⟪g:opt⟫/homebrew/           Homebrew on Apple Silicon: bin, Cellar, etc\n  ├── bin, sbin                 more essential commands (sh, zsh, ls, cp, mv, ping ...)\n  ├── ⟪y:private⟫/                real home of etc, var and tmp\n  │    ├── etc                  system config: hosts, ssh, zshrc    (/etc is a symlink here)\n  │    ├── var                  logs, caches, databases             (/var is a symlink here)\n  │    └── tmp                  temporary files                     (/tmp is a symlink here)\n  ├── ⟪m:Volumes⟫/                mount points: external drives, disk images, network shares\n  └── dev                       device files: /dev/null, /dev/tty ...",
    "line": 23
   },
   {
@@ -148,7 +148,7 @@
      "children": []
     },
     {
-     "text": "A **relative path** starts from your **current working directory**, the directory the shell uses as its starting point. From `~/lab`, the path `data/alpha.txt` leads to `~/lab/data/alpha.txt`.",
+     "text": "A **relative path** does not start with `/`. It starts from your **current working directory**, the directory the shell uses as its starting point. From `~/lab`, the path `data/alpha.txt` leads to `~/lab/data/alpha.txt`.",
      "children": []
     }
    ],
