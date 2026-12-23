@@ -154,8 +154,8 @@ def t_dissect(l, p):
     expect('53 = DNS' in txt(l), 'DNS sample')
 
 TESTS = [
-    ('computers', 'bitswitches', 0, t_bitswitches), ('computers', 'utf8', 0, t_utf8), ('computers', 'bitmask', 0, t_bitmask_byte),
-    ('computers', 'gates', 0, t_gates), ('computers', 'latencyladder', 0, t_latency), ('computers', 'pathlookup', 0, t_pathlookup),
+    ('computers', 'bitswitches', 0, t_bitswitches), ('computers', 'utf8', 0, t_utf8), ('py-basics', 'bitmask', 1, t_bitmask_byte),
+    ('machine', 'gates', 0, t_gates), ('computers', 'latencyladder', 0, t_latency), ('zsh-basics', 'pathlookup', 0, t_pathlookup),
     ('py-basics', 'bitmask', 0, t_bitmask_ip), ('py-modules', 'pathlookup', 0, t_pathlookup_py), ('thinking', 'algoracer', 0, t_algo),
     ('scripting', 'cron', 0, t_cron), ('system', 'procsim', 0, t_proc), ('ssh', 'sshconfig', 0, t_ssh), ('html', 'domtree', 0, t_domtree),
     ('js-basics', 'jswat', 0, t_jswat), ('devtools', 'netwaterfall', 0, t_waterfall), ('node', 'semver', 0, t_semver),

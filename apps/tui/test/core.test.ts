@@ -65,7 +65,7 @@ test("search finds chapters, sections, commands and glossary terms", () => {
 test("Wireless and Radio sits between Defensive Security and Ethical Hacking, and search finds its cards", () => {
   const rf = book.chapters.filter((c) => c.part === "rf");
   assert.deepEqual(rf.map((c) => c.id), ["rf-physics", "sdr-basics", "sdr-signals", "sdr-decode", "wifi", "rfdev-alfa", "rfdev-stack", "rfdev-wifimon", "ble", "lowpower",
-    "rfdev-layers", "lora", "rfdev-nrf", "wltest", "rf-capstone"]);
+    "lora", "rfdev-nrf", "wltest", "rf-capstone"]);
   assert.deepEqual(rf.map((c) => c.num - rf[0].num), rf.map((_, i) => i));
   assert.equal(book.chapters.find((c) => c.id === "defend")!.num, rf[0].num - 1);
   assert.equal(book.chapters.find((c) => c.id === "hack-rules")!.num, rf[rf.length - 1].num + 1);

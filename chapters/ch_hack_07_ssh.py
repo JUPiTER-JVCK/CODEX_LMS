@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 7 of 12. Uses ~/lab/sec/auth.txt missions: hack-ssh-top-source, hack-ssh-who-got-in, hack-ssh-spray.
+# Ethical Hacking, chapter 6 of 10. Uses ~/lab/sec/auth.txt missions: hack-ssh-top-source, hack-ssh-who-got-in, hack-ssh-spray.
 
 blocks = [
     P('''[Remote Access with SSH](#ssh) showed how to set up and use SSH. This chapter looks at the same protocol from across the table: what an attacker sees when they reach an SSH service, which of its design decisions get abused, how an SSH connection becomes a path
@@ -361,7 +361,7 @@ terms = [
 
 CHAPTER = chapter('hack-ssh', 'SSH, Attack, Pivot, Defend',
                   'Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist',
-                  'hack-identity', 100,
+                  'hack-physical', 100,
                   ['Read what an SSH server offers before authenticating, and treat it as a hypothesis the way a banner is one',
                    'Explain the two trust questions SSH asks, and verify a changed host key instead of dismissing the warning',
                    'Tell brute force and password spraying apart in a log, and name the signal that catches both',

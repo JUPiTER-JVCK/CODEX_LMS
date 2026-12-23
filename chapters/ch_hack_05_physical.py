@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 5 of 12 (inserted between Enumeration and SSH).
+# Ethical Hacking, chapter 5 of 10 (inserted between Enumeration and SSH).
 # Answers the "ports on a host vs a router, a shell vs SSH vs a USB cable" question from chapter 4 directly:
 # this is the physical/local half of "how do you get access", as opposed to the network half.
 # No payload or boot-bypass code is given; every exercise classifies or reads given, inert data.
@@ -212,8 +212,7 @@ sudo bputil -d | grep 'Security Mode' | tee ~/lab/engagement/recon/startup-secur
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Glossary and next steps', 'next'),
-    P('''Next: [User and Identity Security](#hack-identity) finishes the "how do you actually get access" question from the other end: not the machine\'s hardware, but the account itself, and what makes one resistant to being taken over regardless of how it is reached. After that, the course returns to
-    specific network vectors in depth, starting with [SSH](#hack-ssh).'''),
+    P('''Next: [SSH, Attack, Pivot, Defend](#hack-ssh) goes from the machine you can touch back to the one you reach over the network. What makes an account resistant to being taken over, regardless of how it is reached, you know from [Authentication](#sec-identity).'''),
 ]
 
 terms = [

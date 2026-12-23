@@ -123,7 +123,7 @@ blocks = [
     LAB('mpls', 'Push, swap, pop. Follow the label from hop to hop.'),
     P('Data centres have the opposite problem. Ten thousand customers each want their private network, with the same addresses, on the same cables. The solution is a packet in a packet, with the number of the customer on the envelope.'),
     LAB('vxlan', 'Send a frame from one customer’s machine to another across the building. Compare the outer and the inner addresses.'),
-    P('The private network you click together in a [cloud](#cloud) is made of such envelopes. Remember that each costs 50 bytes, which is why large packets sometimes get lost there. See the [MTU problem](#vpn).'),
+    P('The private network you click together in a [cloud](#cloud) is made of such envelopes. Remember that each costs 50 bytes, which is why large packets sometimes get lost there. See the [MTU problem](#vpn/mtu).'),
     H2('What time is it?', 'time'),
     P('Routers, logs, certificates and one-time codes all need the right time. The network supplies that too, and the question is trickier than it looks: the answer “it is 12:00:00” is already out of date when it arrives, and you do not know by how much.'),
     LAB('ntp', 'Move the delays of both directions. As long as they are equal, the error is zero, however large they are. Make them different and see what remains.'),

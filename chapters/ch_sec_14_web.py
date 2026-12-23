@@ -156,7 +156,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-web', 'The Browser’s Defences',
-                  'Headers, attributes and habits that make the classic web attacks fail, each tried out in a lab.', 'sec-identity', 105,
+                  'Headers, attributes and habits that make the classic web attacks fail, each tried out in a lab.', 'sec-access', 105,
                   ['Encode text for the place it is going to', 'Write a content security policy that means something', 'Explain what CORS and SameSite do and do not protect', 'Limit the work a single request can cause'],
                   blocks, [('origin', 'the combination of scheme, host and port that separates one site from another'),
                            ('Content Security Policy', 'a header that lists what a page may load and run'),

@@ -8,7 +8,6 @@ They run offline like everything else in the book. The source is in [packages/ap
 
 | Lab | Chapter |
 | --- | --- |
-| How a computer stores a fraction | `#computers` |
 | How a syscall enters the kernel | `#computers` |
 | Finite automata (DFA) | `#text` |
 
@@ -18,6 +17,7 @@ They run offline like everything else in the book. The source is in [packages/ap
 | --- | --- |
 | How Git stores your code | `#github` |
 | How diff works (git diff, code review) | `#github` |
+| How a computer stores a fraction | `#py-basics` |
 
 ## Data Representation and Algorithms
 
@@ -280,11 +280,11 @@ They run offline like everything else in the book. The source is in [packages/ap
 | The padding-oracle attack | `#crypto-symmetric` |
 | ChaCha20 | `#crypto-symmetric` |
 | CTR, nonce reuse & AEAD | `#crypto-symmetric` |
+| Envelope encryption (KMS) | `#crypto-symmetric` |
 | RSA | `#crypto-asymmetric` |
 | Diffie–Hellman key agreement | `#crypto-asymmetric` |
 | DH man-in-the-middle | `#crypto-asymmetric` |
 | Elliptic curves & ECDH | `#crypto-asymmetric` |
-| Envelope encryption (KMS) | `#crypto-asymmetric` |
 | ECDSA & nonce reuse | `#crypto-signatures` |
 | Certificates & PKI | `#crypto-pki` |
 | Revocation & Certificate Transparency | `#crypto-pki` |
@@ -322,12 +322,14 @@ They run offline like everything else in the book. The source is in [packages/ap
 
 | Lab | Chapter |
 | --- | --- |
+| Firewall rules (iptables) | `#netsec` |
 | Attacks, made visible | `#netsec` |
 | How your 2FA code works (TOTP) | `#sec-identity` |
 | Passkeys (WebAuthn / FIDO2) | `#sec-identity` |
 | Kerberos | `#sec-identity` |
-| JWT & the alg=none attack | `#sec-identity` |
 | SSH transport | `#sec-identity` |
+| JWT & the alg=none attack | `#sec-access` |
+| Identity & Auth | `#sec-access` |
 | Injection — SQLi & XSS | `#sec-web` |
 | Content-Security-Policy | `#sec-web` |
 | CORS & the Same-Origin Policy | `#sec-web` |
@@ -357,7 +359,6 @@ They run offline like everything else in the book. The source is in [packages/ap
 | eBPF & the verifier — safe kernel programs | `#sec-sandbox` |
 | Sigstore — keyless software signing | `#sec-supply` |
 | Remote attestation — trusting a machine you don’t control | `#sec-supply` |
-| Firewall rules (iptables) | `#sec-detect` |
 | IDS / IPS detection | `#sec-detect` |
 | SIEM log correlation | `#sec-detect` |
 | Honeypot & honeytokens | `#sec-detect` |
@@ -385,4 +386,3 @@ They run offline like everything else in the book. The source is in [packages/ap
 | ARP spoofing (LAN MITM) | `#hack-spoof` |
 | SSRF — server-side request forgery | `#hack-web` |
 | HTTP request smuggling | `#hack-web` |
-| Identity & Auth | `#hack-modern` |

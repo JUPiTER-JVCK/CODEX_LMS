@@ -1,4 +1,4 @@
-/* Ethical Hacking, chapter 8: spoofing and man-in-the-middle. Three widgets:
+/* Ethical Hacking, chapter 7: spoofing and man-in-the-middle. Three widgets:
    hkarp      ARP on one network segment: normal, poisoned, and two defences, with the ARP caches changing step by step
    hktls      one packet drawn as nested layers: what an on-path observer can read under plain HTTP, HTTPS, encrypted DNS, ECH and a VPN
    hkreflect  a forged source address turning a small request into a large reply, and the one fix at the network edge

@@ -110,7 +110,7 @@ blocks = [
       ─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘ └─┘       └─┘ └───┘ └─┘   └─┘ └─
         ⟪d:"here is my speed"⟫             ⟪d:"the message starts now"⟫
     '''),
-    P('''The **sync word** answers the second question: where does the first bit of data begin? Bluetooth calls it the *access address*, 802.15.4 the *start of frame delimiter*, and Ethernet has one as well. In [BLE and 802.15.4, Layer by Layer](#rfdev-layers) you will find each of them again.
+    P('''The **sync word** answers the second question: where does the first bit of data begin? Bluetooth calls it the *access address*, 802.15.4 the *start of frame delimiter*, and Ethernet has one as well. In [Bluetooth and Bluetooth Low Energy](#ble/ble-phy) and [Zigbee, Thread and Matter](#lowpower/wpan-phy) you will find the first two again.
     Simple sensors often have no preamble. Then you find the timing by sorting: collect all lengths of a recording and see how they group. Here are the first lengths of our unknown sensor, in microseconds, on and off in turn:'''),
     TEXT(SHOW),
     RUN('''
@@ -261,7 +261,7 @@ blocks = [
         voted = sum(vote([damage(truth, chance) for _ in range(3)]) == truth for _ in range(trials)) / trials
         print(f"{chance:4.0%} of the bits wrong: one copy intact {single:4.0%}, after voting {voted:4.0%}")
     '''),
-    P('''Voting is a tiny **error-correcting code**, and an inefficient one: three times the airtime. Better codes reach the same with less. Wi-Fi’s coding rate of 5/6 adds one check bit to every five data bits. Bluetooth’s long-range mode uses [eight symbols for a bit](#rfdev-layers/ble-phy). The bargain is always the same: more airtime, more reach.
+    P('''Voting is a tiny **error-correcting code**, and an inefficient one: three times the airtime. Better codes reach the same with less. Wi-Fi’s coding rate of 5/6 adds one check bit to every five data bits. Bluetooth’s long-range mode uses [eight symbols for a bit](#ble/ble-phy). The bargain is always the same: more airtime, more reach.
     A voted frame that passes the CRC is good evidence. A voted frame without any check is a guess with a nice procedure, so say in your report which one you had.'''),
 
     H2('Let the tools help', 'tools'),

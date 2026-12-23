@@ -1,0 +1,163 @@
+{
+ "unit": "G03",
+ "task": "3.3: C2, C24, C33, C34",
+ "ledger": "docs/restructure/notes/G03.csv (append the rows to ledger.csv)",
+ "follow": [
+  {
+   "file": "data/base/setup.json",
+   "old": "[How computers work](#computers) explains the lookup in detail.",
+   "new": "[zsh Fundamentals](#zsh-basics/resolve) explains the lookup in detail.",
+   "why": "C2: the search order has moved. G04 owns the chapter from wave 2 on."
+  },
+  {
+   "file": "data/base/setup.json",
+   "old": "bytes, processes and the environment variable that decides which program runs.",
+   "new": "bytes, processes and what stands between your keyboard and the shell.",
+   "why": "C2: PATH is explained one chapter later now."
+  },
+  {
+   "file": "data/base/networks.json",
+   "old": "bit operations from [How computers work](#computers)",
+   "new": "bit operations from [Python Basics](#py-basics/bitwise-operators-and-network-masks)",
+   "why": "C33: G02 works on this chapter in the same wave; only this piece of the sentence changes."
+  },
+  {
+   "file": "chapters/ch_hack_10_priv.py",
+   "old": "[How Computers Work](#computers) and [Modules and Packages](#py-modules) already covered `PATH`",
+   "new": "[zsh Fundamentals](#zsh-basics/resolve) and [Modules and Packages](#py-modules) already covered `PATH`",
+   "why": "C2: G10 works on this chapter in the same wave."
+  },
+  {
+   "file": "chapters/ch_sec_02_classical.py",
+   "old": "the Bit mask lab in *How Computers Work* shows this on a byte",
+   "new": "the Bit mask lab in *Python Basics* shows this on a byte",
+   "why": "C33: the lab in its general form has moved."
+  },
+  {
+   "file": "test/labs.py",
+   "old": "('computers', 'bitmask', 0, t_bitmask_byte)",
+   "new": "('py-basics', 'bitmask', 1, t_bitmask_byte)",
+   "why": "C33: the second bitmask lab of py-basics, after the one for addresses."
+  },
+  {
+   "file": "test/labs.py",
+   "old": "('computers', 'gates', 0, t_gates)",
+   "new": "('machine', 'gates', 0, t_gates)",
+   "why": "C34"
+  },
+  {
+   "file": "test/labs.py",
+   "old": "('computers', 'pathlookup', 0, t_pathlookup)",
+   "new": "('zsh-basics', 'pathlookup', 0, t_pathlookup)",
+   "why": "C2"
+  }
+ ],
+ "placements": {
+  "file": "data/placements.json",
+  "remove": [
+   "add",
+   "computers",
+   "numbers"
+  ],
+  "add": {
+   "py-basics": {
+    "floats-are-binary-fractions": "the entry float of add/computers/numbers, unchanged"
+   }
+  },
+  "art": "Nothing changes. The caption of computers (eight switches), zsh-basics, pipes, system, machine and py-basics still fit.",
+  "why": "C34: here a text speaks of fractions. In computers no text did. The build would not stop without this change, but the lab would stay at the end of byte order."
+ },
+ "redirects": {
+  "computers/bit-operations": "py-basics/bitwise-operators-and-network-masks",
+  "computers/lab-float": "py-basics/lab-float",
+  "computers/env": "zsh-basics/env",
+  "computers/how-the-shell-finds-a-command": "zsh-basics/resolve",
+  "computers/exit": "pipes/control",
+  "computers/printenv-first": "zsh-basics/printenv-first",
+  "computers/cmd-printenv-first": "zsh-basics/cmd-printenv-first",
+  "computers/env-first": "zsh-basics/env-first",
+  "computers/cmd-env-first": "zsh-basics/cmd-env-first",
+  "computers/shell-variables-versus-environment-variables": "zsh-basics/shell-variables-versus-environment-variables",
+  "computers/computers-ex-which-python3-runs": "zsh-basics/computers-ex-which-python3-runs",
+  "computers/computers-ex-break-path-on-purpose-then-fix-it": "zsh-basics/computers-ex-break-path-on-purpose-then-fix-it",
+  "computers/exit-status": "pipes/exit-status",
+  "computers/cmd-exit-status": "pipes/cmd-exit-status",
+  "computers/computers-ex-dotted-address-to-binary": "py-basics/computers-ex-dotted-address-to-binary",
+  "computers/computers-ex-flip-the-case-with-one-bit": "py-basics/computers-ex-flip-the-case-with-one-bit",
+  "computers/computers-ex-walk-up-the-process-tree": "system/computers-ex-walk-up-the-process-tree",
+  "files/files-ex-permissions-in-code": "py-data/files-ex-permissions-in-code"
+ },
+ "locked": [],
+ "locked_note": "No box has changed. In the card \"echo $?\" (pipes/control) the gotcha linked to its own chapter; only link target and link title have changed, to the subsection \"The status of a pipeline\".",
+ "errata": [
+  {
+   "chapter": "zsh-basics",
+   "place": "env, card env (first look)",
+   "text": "E043 (env -i and full paths) stands here now: the card has moved with its locked gotcha, word for word. It goes when C22 merges the two env cards."
+  },
+  {
+   "chapter": "zsh-basics",
+   "place": "layers and resolve",
+   "text": "E042: two different values of PATH and echo $0 without the hyphen. Both now stand in zsh-basics, one in each section; the transcript of computers with a third PATH is gone."
+  },
+  {
+   "chapter": "system",
+   "place": "procs, drawing, and practice, \"Walk up the process tree\"",
+   "text": "New: the drawing shows zsh as a direct child of Terminal.app. The solution of the exercise names a login process between the two (\"your shell, the login process that started it, the Terminal app\"), and the sample of ps in computers/kernel shows a parent 611 without a name. The solution is probably right for Terminal.app. From memory, not tried on a Mac. The two stood in different chapters before."
+  }
+ ],
+ "c22_for_the_lead": {
+  "why": "C22 is Task 3.5, so I have not merged cards. After C2 two pairs stand closer together.",
+  "env": "zsh-basics/env holds \"env (first look)\" (cmd-env-first) directly before \"env\" (cmd-zsh-env). Keep cmd-zsh-env and add the example \"env LANG=C date\" (sceptic A5). Its only other point is the gotcha of E043, which must not survive as it is. Then computers/cmd-env-first and computers/env-first lead to the card that stays.",
+  "printenv": "\"printenv\" has the ID printenv-first but there is no second card. Nothing to do.",
+  "man": "zsh-basics/help still has its card man. The sentence with the pager keys is gone (C24), as decided."
+ },
+ "terms": "\"environment variable\" is defined only in zsh-basics now and \"exit status\" no longer in computers; \"terminal emulator\" has moved from zsh-basics to computers with the same definition.",
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (hours in welcome, because of the new study times)",
+  "python3.12 tools/sync_docs.py (tables of labs in docs/wiki; tools/audit_phase9.py passes again after it)",
+  "test/blocks.py --update, if data/outcache.json is to know the two new lines of the address program in py-basics"
+ ],
+ "times": {
+  "computers": [
+   45,
+   75
+  ],
+  "zsh-basics": [
+   70,
+   91
+  ],
+  "pipes": [
+   90,
+   65
+  ],
+  "files": [
+   60,
+   73
+  ],
+  "system": [
+   55,
+   75
+  ],
+  "machine": [
+   110,
+   132
+  ],
+  "py-basics": [
+   70,
+   159
+  ],
+  "py-data": [
+   75,
+   156
+  ]
+ },
+ "ledger_note": "The last four rows belong to the changes under follow in setup, networks and crypto-classical. If G02 changes the paragraph in networks/link too, one row is enough.",
+ "questions": [],
+ "phase4": [
+  "Exercise titles (U02a): \"Break PATH on purpose, then fix it\" stands in setup and in zsh-basics, and \"Which one runs?\" is followed by \"Which python3 runs?\". The IDs differ. U02a wants new titles for the two that have moved.",
+  "computers has one exercise left, \"Decode a hex dump of Hello\". Two or three conversions with pencil and paper are missing, because goal 1 now says \"by hand\" (U02a, Later).",
+  "computers still has eight Python programs that the student cannot read yet. U02a asks for one sentence before the first one.",
+  "The terminal reader shows the gates lab without the Adders tab, so the sentence in machine/switch says \"On the web page\"."
+ ]
+}

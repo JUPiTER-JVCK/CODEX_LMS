@@ -219,7 +219,7 @@ blocks = [
     P('''**XOR** (exclusive or, written `^` in Python and JavaScript and ⊕ in textbooks) compares two bits and answers 1 when they *differ*. It is the one operation that you will find inside AES-GCM, ChaCha20, IPsec's ESP, TLS, hash functions and a good share of malware. Four properties explain why:'''),
     TABLE(['A', 'B', 'A ⊕ B'], [['0', '0', '0'], ['0', '1', '1'], ['1', '0', '1'], ['1', '1', '0']], 'XOR truth table'),
     UL('**It undoes itself:** `(A ⊕ K) ⊕ K = A`. The same operation encrypts and decrypts.',
-       '**Zero does nothing and a bit of 1 flips:** `A ⊕ 0 = A` and `A ⊕ 1 = ¬A`. XOR with a mask flips exactly the bits where the mask has a 1 (the Bit mask lab in *How Computers Work* shows this on a byte).',
+       '**Zero does nothing and a bit of 1 flips:** `A ⊕ 0 = A` and `A ⊕ 1 = ¬A`. XOR with a mask flips exactly the bits where the mask has a 1 (the Bit mask lab in *Python Basics* shows this on a byte).',
        '**It is its own difference:** `A ⊕ A = 0`. XOR two copies of the same key and it cancels, which is both the strength of the one-time pad and the root of the key-reuse attacks below.',
        '**A uniformly random bit XOR anything is uniformly random.** If the key bits are random, the ciphertext bits are random whatever the plaintext is. This is *perfect secrecy*, and it is only true if the key really is random, used once, and as long as the message.'),
     WIDGET('xorlab', tab='bits'),

@@ -1,10 +1,10 @@
 from lib import *
 
-# Ethical Hacking, chapter 1 of 12 (Ethical Hacking part, between Security and Projects).
+# Ethical Hacking, chapter 1 of 10 (Ethical Hacking part, between Security and Projects).
 # Lab files used later in the course live in ~/lab/sec (tools/add_hack_lab.py).
 
 blocks = [
-    P('''This is the first of twelve chapters on **ethical hacking**: finding weaknesses in systems the way an attacker would, with the owner\'s permission, so that they can be fixed before someone else finds them.
+    P('''This is the first of ten chapters on **ethical hacking**: finding weaknesses in systems the way an attacker would, with the owner\'s permission, so that they can be fixed before someone else finds them.
     The Networking, Cryptography and Defensive Security parts ([Packet Capture](#capture), [Ports and Scanning](#ports), TLS, firewalls) showed you how a network is meant to behave and how it is protected, from the defender\'s chair. This course turns the chair around for a while, and then turns it back,
     because the only reason to learn an attack is to understand what stops it and what reveals it. You have already met the defender\'s side of the same tools: [Wireshark](#wireshark) and [Nmap](#nmap) in Networking, [Defending Your Mac and Servers](#defend) at the end of Defensive Security. Keep those three within reach; every chapter here comes back to them.'''),
     WIDGET('hkhero', ch='rules'),
@@ -91,9 +91,8 @@ blocks = [
     TABLE(['Phase', 'Question it answers', 'Chapters'], [
         ['Intelligence gathering', 'what can I learn without touching the target?', '[OSINT](#hack-osint), [DNS](#hack-dns)'],
         ['Scanning and enumeration', 'what is running, and what does each service tell me?', '[Active recon](#hack-enum)'],
-        ['Gaining access', 'which door opens: a weak credential, a flaw, a trusted channel?', '[Physical access](#hack-physical), [Identity](#hack-identity), [SSH](#hack-ssh), [Spoofing](#hack-spoof), [Web](#hack-web)'],
-        ['Post-exploitation', 'what can I reach from here, and could I stay?', '[Privilege escalation](#hack-priv)'],
-        ['The whole picture', 'where is the real exposure today: identity, cloud, supply chain?', '[Modern attack surface](#hack-modern)'],
+        ['Gaining access', 'which door opens: a weak credential, a flaw, a trusted channel?', '[Physical access](#hack-physical), [SSH](#hack-ssh), [Spoofing](#hack-spoof), [Web](#hack-web); from Defensive Security, [Authentication](#sec-identity) and [the supply chain](#sec-supply)'],
+        ['Post-exploitation', 'what can I reach from here, on the machine, from a container and in the cloud, and could I stay?', '[Privilege escalation](#hack-priv)'],
         ['Detection, response, reporting', 'who noticed, what would have stopped it, and how do I tell the owner?', '[Defence and reporting](#hack-blue)'],
     ], 'The course in the order of a test'),
     WIDGET('hkmap', cur='hack-rules'),

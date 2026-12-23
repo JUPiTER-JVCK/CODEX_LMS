@@ -4,11 +4,12 @@
  "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
  "part": "zsh",
  "num": "",
- "time": 70,
+ "time": 91,
  "level": "core",
  "goals": [
   "Take a command line apart into command, options and arguments, and say which part the shell handles",
   "Find out what a name resolves to (alias, function, builtin or file) and why one thing shadows another",
+  "Set, export and inspect environment variables, and say why a child process cannot change its parent's",
   "Predict the result of quoting, globbing, brace, tilde and parameter expansion before pressing Return",
   "Use glob qualifiers and extended globs to select files by type, age and size",
   "Edit and recall command lines with emacs keys, history expansion and search",
@@ -38,29 +39,18 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Terminal, shell and prompt",
+   "text": "The shell and its prompt",
    "id": "layers",
    "line": 19
   },
   {
    "t": "p",
-   "text": "Three things get confused. They are separate programs with separate jobs:",
+   "text": "Between your keyboard and a running program stand the terminal emulator, the TTY and the shell, as [How Computers Work](#computers/tty) showed. This chapter is about the shell. Do not confuse it with the prompt, which is only a text it prints:",
    "line": 21
-  },
-  {
-   "t": "code",
-   "lang": "ascii",
-   "attrs": {},
-   "code": "  you ──keys──▶ ⟪c:Terminal.app⟫ ──────▶ ⟪y:pseudo-terminal⟫ ───▶ ⟪g:zsh⟫ ──────fork + exec───────▶ ⟪m:ls, ping, python3 ...⟫\n                draws the window,    a kernel device,     reads lines, expands them,    ordinary programs\n                sends your keys,     the two ends of a    runs commands, keeps          with stdin, stdout,\n                shows the output     fake serial cable    variables and history         stderr",
-   "line": 23
   },
   {
    "t": "ul",
    "items": [
-    {
-     "text": "The **terminal emulator** (Terminal.app, iTerm2) is a window. It knows about fonts, colors and tabs. It knows nothing about commands.",
-     "children": []
-    },
     {
      "text": "The **shell** (`zsh`) is a program that reads lines of text and runs them. It is the default login shell on macOS since Catalina (10.15). It is just a program: you can start another one by typing `zsh`, and leave it with `exit`.",
      "children": []
@@ -218,12 +208,42 @@
   },
   {
    "t": "p",
+   "text": "In `$PATH`, colons separate the folders. A word that contains a slash (`./run.sh`, `/bin/ls`) skips the search and names the file directly.",
+   "line": 82
+  },
+  {
+   "t": "p",
    "text": "Because `$PATH` is searched left to right, order matters. On an Apple Silicon Mac with Homebrew, `/opt/homebrew/bin` comes before `/usr/bin`, so `brew install python` shadows Apple's `/usr/bin/python3`. When a command behaves strangely, the first question is always \"which one am I actually running?\"",
    "line": 82
   },
   {
    "t": "p",
-   "text": "Once zsh has found a file it **remembers** the location in an internal hash table so it does not search again. If you install a new program and the shell says \"command not found\" or still runs the old one, run `hash -r` (or `rehash`) to clear the table. `hash` alone lists the remembered paths.",
+   "text": "`type -a` lists every match in search order, and the second command prints the folders of `PATH` one per line:",
+   "line": 82
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sample": "1"
+   },
+   "code": "$ type -a python3\npython3 is /opt/homebrew/bin/python3\npython3 is /usr/bin/python3\n$ echo $PATH | tr ':' '\\n' | nl\n     1\t/opt/homebrew/bin\n     2\t/opt/homebrew/sbin\n     3\t/usr/local/bin\n     4\t/System/Cryptexes/App/usr/bin\n     5\t/usr/bin\n     6\t/bin\n     7\t/usr/sbin\n     8\t/sbin",
+   "line": 786
+  },
+  {
+   "t": "p",
+   "text": "The folder order is the entire explanation of \"why does `python3` run the wrong one\".",
+   "line": 82
+  },
+  {
+   "t": "widget",
+   "name": "pathlookup",
+   "args": {},
+   "line": 801
+  },
+  {
+   "t": "p",
+   "text": "Once zsh has found a file it **remembers** the location in an internal hash table so it does not search again. The table is emptied when `PATH` changes. If you install a new program and the shell says \"command not found\" or still runs the old one, run `hash -r` (or `rehash`) to clear the table. `hash` alone lists the remembered paths.",
    "line": 84
   },
   {
@@ -585,7 +605,7 @@
   },
   {
    "t": "p",
-   "text": "Inside a man page the pager is `less`: **Space** next page, **b** back, **/word** search forward (`n` next match, `N` previous), **g** top, **G** bottom, **q** quit.",
+   "text": "[Reading a man page](#welcome/man) has the keys that move you around in a page and shows how to read its SYNOPSIS.",
    "line": 215
   },
   {
@@ -2359,8 +2379,55 @@
   },
   {
    "t": "p",
-   "text": "Every process has an **environment**: a set of `NAME=value` strings it inherits from its parent. The shell keeps ordinary **shell variables** to itself, and passes only **exported** ones to the programs it starts. That is why `PATH`, `HOME`, `EDITOR` and `LANG` work everywhere: the shell exported them.",
+   "text": "Every process has an **environment**: a set of `NAME=value` strings it inherits from its parent. Programs read it for their configuration (`HOME`, `USER`, `LANG`, `PATH`, `EDITOR`). These variables work everywhere because the shell **exports** them: it hands them on to every program it starts. Look at yours with `printenv`.",
    "line": 732
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Shell variables versus environment variables",
+   "id": "shell-variables-versus-environment-variables",
+   "line": 743
+  },
+  {
+   "t": "p",
+   "text": "The shell keeps ordinary **shell variables** to itself and passes only **exported** ones to the programs it starts. To pass on a variable of your own, **export** it. An assignment placed in front of a command sets the variable for that command only.",
+   "line": 732
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {},
+   "code": "$ MY_VAR=hello\n$ echo \"$MY_VAR\"\nhello\n$ zsh -c 'echo \"child sees: [$MY_VAR]\"'\nchild sees: []\n$ export MY_VAR\n$ zsh -c 'echo \"child sees: [$MY_VAR]\"'\nchild sees: [hello]\n$ MY_VAR=temp zsh -c 'echo \"inline: [$MY_VAR]\"'\ninline: [temp]\n$ echo \"$MY_VAR\"\nhello",
+   "line": 747
+  },
+  {
+   "t": "p",
+   "text": "The child process, a new copy of zsh, saw nothing until the variable was exported, and the inline form changed it for one command without touching the shell's own copy. Children cannot change their parent's environment, which is why `cd` and `export` inside a script do not affect your Terminal after the script ends.",
+   "line": 762
+  },
+  {
+   "t": "anatomy",
+   "title": "One-shot environment variable",
+   "tokens": [
+    {
+     "tok": "MY_VAR=temp",
+     "exp": "set MY_VAR to temp for this single command only"
+    },
+    {
+     "tok": "zsh",
+     "exp": "the program to run"
+    },
+    {
+     "tok": "-c",
+     "exp": "run the following string as commands and exit"
+    },
+    {
+     "tok": "'echo \"inline: [$MY_VAR]\"'",
+     "exp": "the command string; the single quotes keep the outer shell from expanding $MY_VAR, so the child shell does it"
+    }
+   ],
+   "line": 736
   },
   {
    "t": "cmd",
@@ -2433,6 +2500,121 @@
    ],
    "notes": [],
    "line": 734
+  },
+  {
+   "t": "cmd",
+   "name": "printenv",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Print environment variables, one named variable or all of them.",
+   "syntax": "printenv [name ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`printenv` shows the environment of the process it runs in, which is inherited from your shell. Given a name it prints only that variable's value (and exits non-zero if it is not set); with no arguments it prints every `NAME=value` pair. It prints only **exported** variables. A shell variable you set without `export` is not part of the environment and does not appear.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "env",
+    "echo"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "One variable",
+     "code": "printenv HOME",
+     "out": "/Users/you",
+     "anat": null,
+     "line": 705
+    },
+    {
+     "kind": "ex",
+     "desc": "Everything, sorted",
+     "code": "printenv | sort",
+     "out": "",
+     "anat": null,
+     "line": 709
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find every variable whose value mentions a folder",
+     "code": "printenv | grep -i 'homebrew'",
+     "out": "",
+     "anat": null,
+     "line": 711
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show variables as names only",
+     "code": "printenv | cut -d= -f1 | sort",
+     "out": "",
+     "anat": null,
+     "line": 713
+    }
+   ],
+   "gotchas": [
+    "`printenv NAME` exits with status 1 when the variable is unset, which makes it usable in `if` tests in scripts."
+   ],
+   "notes": [],
+   "line": 698,
+   "id": "printenv-first"
+  },
+  {
+   "t": "cmd",
+   "name": "env (first look)",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Run a program with a modified environment, or print the environment when given no program.",
+   "syntax": "env [-i] [name=value ...] [command [argument ...]]",
+   "how": [
+    {
+     "t": "p",
+     "text": "With no command, `env` prints the environment, like `printenv`. With a command, it first changes the environment for that one command and then runs it: `name=value` sets or overrides a variable, and `-i` starts from an empty environment. It leaves your shell untouched, which makes it the right tool to test how a program behaves under different settings.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "printenv",
+    "export"
+   ],
+   "flags": [
+    {
+     "f": "-i",
+     "d": "Start with an empty environment."
+    },
+    {
+     "f": "-u NAME",
+     "d": "Remove NAME from the environment for this command (BSD and GNU)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Run one command with a changed variable",
+     "code": "env LANG=C date",
+     "out": "",
+     "anat": null,
+     "line": 728
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check what a clean environment contains",
+     "code": "env -i /usr/bin/env | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 730
+    }
+   ],
+   "gotchas": [
+    "`env -i` removes `PATH` too, so inside it you must name programs by their full paths."
+   ],
+   "notes": [],
+   "line": 719,
+   "id": "env-first"
   },
   {
    "t": "cmd",
@@ -2568,6 +2750,11 @@
     {
      "t": "p",
      "text": "On macOS, `/etc/zprofile` runs `/usr/libexec/path_helper`, which rebuilds `PATH` from `/etc/paths` and `/etc/paths.d` and runs *after* `~/.zshenv`. A `PATH` you set in `.zshenv` can therefore be reordered. Setting it in `~/.zprofile` (read after `/etc/zprofile`) is reliable. Scripts that you run with `./script.zsh` skip `.zshrc` entirely, which is why aliases from `.zshrc` do not exist inside scripts.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Apps launched from the Dock or Finder do not inherit your shell's `PATH`, which is why a GUI app can fail to find a tool that works in Terminal.",
      "line": 1
     }
    ],
@@ -3015,6 +3202,97 @@
   },
   {
    "t": "exercise",
+   "id": "computers-ex-which-python3-runs",
+   "title": "Which python3 runs?",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Find out, using only shell commands, which `python3` your shell starts, which others exist and in what order the folders of `PATH` are searched. Then print the path of the interpreter from inside Python itself and check that it matches.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`type -a` lists every match in search order. `tr` can turn the colons of `PATH` into newlines.",
+    "Inside Python, `sys.executable` holds the path of the running interpreter."
+   ],
+   "solution": "type -a python3\necho $PATH | tr ':' '\\n' | nl\npython3 -c 'import sys; print(sys.executable)'",
+   "why": [
+    {
+     "t": "p",
+     "text": "The first match of `python3` along `PATH` wins, and `type -a` shows all of them. Python's own report should name the same file, or a file that `command -v python3` links to; if `sys.executable` points into a different folder, a symlink or a wrapper is involved. Checking this before debugging \"wrong version\" problems saves a lot of time.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "command -v python3 && python3 -c 'import sys; print(sys.executable)'",
+   "stdin": "",
+   "page": "",
+   "line": 927
+  },
+  {
+   "t": "anatomy",
+   "title": "A subshell with its own PATH",
+   "tokens": [
+    {
+     "tok": "(",
+     "exp": "start a subshell: a child shell, so changes die when it ends"
+    },
+    {
+     "tok": "PATH=/nonexistent",
+     "exp": "set PATH inside the subshell to a folder that holds nothing"
+    },
+    {
+     "tok": ";",
+     "exp": "then, in the same subshell"
+    },
+    {
+     "tok": "ls",
+     "exp": "look this command up using the new PATH"
+    },
+    {
+     "tok": ")",
+     "exp": "end of subshell; the real shell's PATH was never touched"
+    }
+   ],
+   "line": 944
+  },
+  {
+   "t": "exercise",
+   "id": "computers-ex-break-path-on-purpose-then-fix-it",
+   "title": "Break PATH on purpose, then fix it",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "In a subshell (parentheses start a child shell, so nothing leaks into your real one), set `PATH` to a folder that does not exist and run `ls`. Read the error and print its exit status. Then repeat with `PATH=/bin` so that it works, and once more with `PATH=/nonexistent` but calling `/bin/ls` by its full path.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`(PATH=/nonexistent; ls)` runs inside parentheses. Print the status with `echo $?` right after.",
+    "A command that contains a slash is never looked up in `PATH`."
+   ],
+   "solution": "(PATH=/nonexistent; ls); echo \"status=$?\"\n(PATH=/bin; ls ~/lab)\n(PATH=/nonexistent; /bin/ls ~/lab)",
+   "why": [
+    {
+     "t": "p",
+     "text": "With a bad `PATH` zsh finds no `ls` and prints `command not found: ls`, exit status 127. `/bin` contains `ls`, so setting it fixes the lookup. A full path bypasses the search entirely, which is the standard way to run a program when `PATH` is broken. (Do not add `| head` inside the subshell: `head` lives in `/usr/bin`, which the shortened `PATH=/bin` does not contain, so the pipeline would fail at its second stage.) The subshell is why the change vanishes at the closing parenthesis: a child's environment never reaches its parent.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "(PATH=/nonexistent; /bin/ls > /dev/null) && echo \"OK: full path ignores PATH\"",
+   "stdin": "",
+   "page": "",
+   "line": 952
+  },
+  {
+   "t": "exercise",
    "id": "zsh-basics-ex-predict-then-check",
    "title": "Predict, then check",
    "type": "think",
@@ -3184,8 +3462,32 @@
       }
      ],
      "answers": [],
-     "why": "Aliases and reserved words are checked first, then functions and builtins, and only then the directories in `$PATH`. That is why an alias or function can hide a program of the same name.",
+     "why": "Aliases and reserved words are checked first, then functions and builtins, and only then the directories in `$PATH`. That is why an alias or function can hide a program of the same name. Among the files the first match in `PATH` wins, so the order of the folders decides which `python3` runs.",
      "line": 1044
+    },
+    {
+     "q": "In zsh you run `MY_VAR=hello` and then `zsh -c 'echo $MY_VAR'`. What prints?",
+     "options": [
+      {
+       "text": "hello",
+       "ok": false
+      },
+      {
+       "text": "An empty line, because the variable was not exported",
+       "ok": true
+      },
+      {
+       "text": "An error",
+       "ok": false
+      },
+      {
+       "text": "MY_VAR",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Only exported variables are copied into a child's environment. `export MY_VAR` would change the result, and `MY_VAR=hello zsh -c ...` sets it for that single command.",
+     "line": 1001
     },
     {
      "q": "What happens when you run `echo *.zzz` in zsh and nothing matches?",
@@ -3474,11 +3776,6 @@
    "term": "shell",
    "def": "A program that reads commands, expands them and starts other programs (zsh on macOS)",
    "line": 1161
-  },
-  {
-   "term": "terminal emulator",
-   "def": "The window application (Terminal.app, iTerm2) that displays the shell's text and sends your keystrokes",
-   "line": 1162
   },
   {
    "term": "prompt",

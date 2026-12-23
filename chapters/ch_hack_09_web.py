@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 9 of 12. Uses access.log mission: hack-web-scanners (already defined).
+# Ethical Hacking, chapter 8 of 10. Uses access.log mission: hack-web-scanners (already defined).
 # XSS and CSRF mechanics already have full treatment in the DOM and Cookies chapters; this chapter
 # cross-references them rather than repeating, and spends its weight on topics the book has not yet
 # covered: SQL injection, IDOR/BOLA, SSRF, and API-specific weaknesses. All code is detection/validation

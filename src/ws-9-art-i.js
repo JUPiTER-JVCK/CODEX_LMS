@@ -85,14 +85,6 @@
     return o + box(560, 26, 116, 34, 'ink', 6) + box(676, 32, 34, 22, 'mu3', 2) + box(686, 36, 6, 4, 'panel', 1) + box(686, 46, 6, 4, 'panel', 1) + path('M572 34h16v8h-16v8h16', 'sb w2') + dot(604, 43, 4, 'ok pulse') + screen(642, 48, 'nRF52840', 'panel', ';text-anchor:middle;font-size:11px') + waves(556, 43, 3, 'sb w2 pulse', 130, 230, 9);
   };
 
-  SC['rfdev-layers'] = function () {
-    // a write of six letters on an encrypted BLE link, byte by byte
-    var L = [['radio', 5, 'mu3'], ['link', 2, 'c'], ['L2CAP', 4, 'ok'], ['ATT', 3, 'b'], ['', 6, 'a'], ['MIC', 4, 'warn'], ['CRC', 3, 'mu3']], o = '', x = 34, k = 0, mid = 0;
-    L.forEach(function (l, q) { var x0 = x; range(l[1]).forEach(function (i) { o += group(box(x, 96, 23.5, 34, l[2], 4, l[2] === 'warn' ? 'opacity=".75"' : '') + (q === 4 ? text(x + 11.7, 118, 'unlock'[i], 'tp mid', 'style="font-size:16px"') : ''), 'pop', delay(k * 0.05)); x += 25.6; k++; }); if (q === 4) mid = (x0 + x) / 2; else o += text((x0 + x - 2) / 2, 148, l[0], 'tx mid', 'style="font-size:12px"') + text((x0 + x - 2) / 2, 164, l[1], 'tb mid', 'style="font-size:12px"'); });
-    o += box(mid - 62, 18, 124, 40, 'a', 20) + text(mid, 43, 'unlock', 'tp mid', 'style="font-size:17px"') + path('M' + n(mid) + ' 60V90', 'sa w3 flow') + text(mid, 148, 'the message', 'ta mid', 'style="font-size:12px"') + text(mid, 164, 6, 'ta mid', 'style="font-size:12px"');
-    return o + text(34, 34, 'six letters,', 'tb', 'style="font-size:15px"') + text(34, 54, '27 bytes on the air', 'tb', 'style="font-size:15px"') + text(726, 34, '216 µs of radio time', 'tx end');
-  };
-
   SC['rf-capstone'] = function () {
     // three clocks that disagree, and the same marks on one timeline
     var E = [0.06, 0.38, 0.55, 0.9], own = [[0, 1], [0.13, 1], [-0.05, 0.86]], C = ['a', 'b', 'c'], names = ['Wi-Fi', 'sensor', 'dongle'], o = '';

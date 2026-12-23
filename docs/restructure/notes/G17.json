@@ -1,0 +1,48 @@
+{
+ "unit": "G17",
+ "task": "3.3, C27, C28 and C29",
+ "ledger": "docs/restructure/notes/G17.csv (append the rows to ledger.csv)",
+ "follow": [],
+ "follow_note": "Searched chapters, data, labs, src, README, docs/wiki, test, tools, apps and apple: no link points at sec-detect/firewall, sec-detect/triage, sec-detect/ids or defend/threats. The link in hack-blue to defend/ir stays right.",
+ "placements": [],
+ "placements_note": "Nothing changes. The lab firewall is called in chapters/ch_sec_09_netsec.py itself, because add can only put a lab at the end of a section and this one has to stand before fwlab.",
+ "art": "Nothing changes. The four captions still fit.",
+ "redirects": {
+  "sec-detect/firewall": "netsec/firewalls",
+  "sec-detect/lab-firewall": "netsec/lab-firewall"
+ },
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (hours in welcome, because of the new study times)",
+  "python3.12 tools/sync_docs.py (docs/wiki: the lab firewall stands under #netsec now); tools/audit_phase9.py passes again after it"
+ ],
+ "times": {
+  "netsec": "100 -> 75",
+  "sec-detect": "85 -> 50",
+  "sec-threat": "75 -> 35 (exception to rule 6)",
+  "defend": "110 -> 60"
+ },
+ "terms": [
+  "signature and anomaly go from sec-detect to netsec (C27)",
+  "attack surface goes from defend to sec-threat (C28)",
+  "threat model leaves defend; sec-threat owns it"
+ ],
+ "locked": [],
+ "errata": [
+  {
+   "chapter": "netsec",
+   "place": "firewalls",
+   "text": "E005 (first match, but pf takes the last) and E215 are untouched. The lab that moved here is about iptables, where the first match does win, so it does not repeat the error. The new sentence before it says nothing about pf."
+  }
+ ],
+ "for_other_groups": [
+  {
+   "group": "Task 3.5",
+   "text": "\"attack surface\" is also defined in nmap, \"threat model\" also in next, \"signature\" also in posters and \"anomaly\" also in pr-climate, both with another meaning."
+  }
+ ],
+ "phase4": [
+  "defend, opening: \"Packet analysis tells you what happened on the wire\" does not follow from sec-detect, which comes before it (U20).",
+  "The titles that U20 wants to change (defend/threats, sec-detect/ids and others) are unchanged."
+ ],
+ "questions": []
+}

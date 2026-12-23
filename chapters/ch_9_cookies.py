@@ -139,7 +139,7 @@ blocks = [
         gotchas=['`-c` and `-b` with different files means you read one jar and write another; use the same file for both when you want a session.',
                  'A jar is a credential. Do not paste it into a ticket or commit it: anyone with a copy can use the session until it expires.',
                  'curl, like browsers, accepts and sends `Secure` cookies over plain http to `localhost` and `127.0.0.1`. A localhost test therefore cannot show that your `Secure` flag works: check against a real HTTPS URL.'],
-        see=['curl', 'curl -I', 'curl -v'], tags=['cookies', 'session']),
+        see=['curl', 'curl -I'], tags=['cookies', 'session']),
 
     H2('A session cookie is a temporary password', 'guard'),
     P('''When you log in, the site gives your browser a cookie, and from then on the **cookie** is the proof that you are you. Anyone who copies it can act as you until it expires or the server forgets it, with no password and no

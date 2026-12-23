@@ -123,7 +123,7 @@ blocks = [
         ['Budget exhausted', 'Completed work and a checkpoint for a later attempt'],
     ]),
     H2('Control the execution environment', 'environment'),
-    P('A sandbox limits what a child process can read, write and reach. Containers package the runtime but need explicit mounts, working directories, identities and network settings. Give each tool only the necessary capabilities. To reduce the blast radius, use read-only inputs, a task-scoped output directory and separate approval for writes. See [Cloud](#cloud) and [Modern Attack Surface](#hack-modern).'),
+    P('A sandbox limits what a child process can read, write and reach. Containers package the runtime but need explicit mounts, working directories, identities and network settings. Give each tool only the necessary capabilities. To reduce the blast radius, use read-only inputs, a task-scoped output directory and separate approval for writes. See [Cloud](#cloud), [Containers](#containers) and, for the rights that are dangerous together, [AI Security](#ai-security/trifecta).'),
     H2('How six screens become eight on paper', 'consistent-reads'),
     P('At 09:00 East has four screens and West has two. A van takes two screens from East to West. In this simplified inventory the whole transfer is recorded at one instant, so the combined stock is always six. An agent reads East just before the update and West just afterwards. It reports eight. Every tool returned a truthful answer.'),
     TABLE(['Time', 'East in inventory', 'West in inventory', 'Observation'], [

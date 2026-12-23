@@ -491,7 +491,7 @@ blocks = [
        '**Turn off password logins**: in `/etc/ssh/sshd_config` (or a file in `/etc/ssh/sshd_config.d/`) set `PasswordAuthentication no` and `PermitRootLogin no`, check with `sudo sshd -t`, then `sudo systemctl reload ssh`. Keep your current session open until a new login works.',
        '**Turn on a firewall** that allows only what you serve: `sudo ufw allow OpenSSH`, `sudo ufw allow 443/tcp`, `sudo ufw enable`.',
        '**Install security updates automatically**: `sudo apt install unattended-upgrades` and confirm `/etc/apt/apt.conf.d/20auto-upgrades` enables them.',
-       '**Set the time zone and check the clock**: `timedatectl`. TLS certificates, logs and two-factor codes all depend on a correct clock.'),
+       '**Set the time zone and check the clock**: `timedatectl`. [TLS certificates](#networks/tls-in-one-page), logs and two-factor codes all depend on a correct clock.'),
     CALLOUT('danger', 'Do not lock yourself out', '''Changing SSH or firewall settings over SSH is the classic way to lose a server. Always allow SSH in the
     firewall *before* `ufw enable`, test a new login in a second Terminal tab *before* closing the first, and know your way back in: a
     monitor and keyboard for a Pi, or the provider's web console for a cloud machine.'''),

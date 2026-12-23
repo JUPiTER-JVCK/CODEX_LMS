@@ -4,10 +4,10 @@
  "sub": "See what your Mac is running, stop it safely, and query hardware, disks, logs and settings from the shell",
  "part": "zsh",
  "num": "",
- "time": 55,
+ "time": 75,
  "level": "core",
  "goals": [
-  "Explain what a process is and read ps, top and lsof output",
+  "Read the process tree, the state of a process and the output of ps, top and lsof",
   "Stop, pause and restart processes with signals, and manage background jobs in zsh",
   "Inspect services with launchctl and packages with brew",
   "Query hardware, OS, memory, disks and power with sysctl, system_profiler, diskutil, vm_stat and pmset",
@@ -37,13 +37,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "What a process is",
+   "text": "The process tree and process states",
    "id": "procs",
    "line": 19
   },
   {
    "t": "p",
-   "text": "A **process** is a running program: the kernel's record of its code, its memory, its open files and its identity. Each has a **process ID** (PID), a number the kernel assigns, and a **parent process ID** (PPID), the PID of the process that started it. The first process, **launchd**, has PID 1 and is the ancestor of everything else on macOS. Your Terminal window starts a shell, and the shell starts every command you type.",
+   "text": "[How Computers Work](#computers/kernel) explained what a **process** is: a running program with a **process ID** (PID), memory and open files of its own. Every process except the first was started by another one, whose number is its **parent process ID** (PPID). Your Terminal window starts a shell, and the shell starts every command you type:",
    "line": 21
   },
   {
@@ -55,7 +55,7 @@
   },
   {
    "t": "p",
-   "text": "A new process is made in two steps. The parent calls `fork`, which clones itself, and the child then calls `exec`, which replaces its code with the new program. That is why the shell can set up redirections between the two steps, as described in [Pipes](#pipes), and why a child cannot change its parent's variables or working directory.",
+   "text": "A new process is made in two steps: the parent copies itself with `fork`, and the copy becomes the new program with `exec`. That is why the shell can set up redirections between the two steps, as described in [Pipes](#pipes), and why a child cannot change its parent's variables or working directory.",
    "line": 36
   },
   {
@@ -3212,6 +3212,38 @@
    "stdin": "",
    "page": "",
    "line": 1025
+  },
+  {
+   "t": "exercise",
+   "id": "computers-ex-walk-up-the-process-tree",
+   "title": "Walk up the process tree",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Starting from your shell (`$$`), print the PID, parent PID and command name of each ancestor, one line per process, until you reach PID 1. Use a loop and `ps -o` with headings suppressed.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`ps -o pid=,ppid=,comm= -p N` prints one line for process N with no heading.",
+    "Update the variable with `pid=$(ps -o ppid= -p $pid | tr -d ' ')` each time round, and stop when `pid` reaches 1."
+   ],
+   "solution": "pid=$$\nwhile [[ $pid -gt 1 ]]; do ps -o pid=,ppid=,comm= -p $pid; pid=$(ps -o ppid= -p $pid | tr -d ' '); done\nps -o pid=,ppid=,comm= -p 1",
+   "why": [
+    {
+     "t": "p",
+     "text": "Each line gives the parent of the previous one: your shell, the `login` process that started it, the Terminal app, and finally `launchd`, PID 1, the ancestor of everything. `ps -o ppid=` prints only the parent's PID, `tr -d ' '` strips the padding BSD `ps` adds, and the loop follows the chain. Seeing the tree makes \"every command is a child of your shell\" concrete.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 969
   },
   {
    "t": "exercise",

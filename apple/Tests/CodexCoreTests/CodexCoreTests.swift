@@ -16,7 +16,7 @@ final class CodexCoreTests: XCTestCase {
         let toc = try loadTOC()
         XCTAssertEqual(toc.parts.first?.id, "start")
         XCTAssertEqual(toc.parts.count, 18)
-        XCTAssertGreaterThanOrEqual(toc.chapters.count, 188)
+        XCTAssertGreaterThanOrEqual(toc.chapters.count, 186)
         XCTAssertEqual(Set(toc.chapters.map(\.id)).count, toc.chapters.count, "chapter ids are unique")
         XCTAssertEqual(toc.chapters.first?.id, "welcome")
         XCTAssertEqual(toc.chapters.map(\.num), Array(0..<toc.chapters.count))
@@ -27,7 +27,7 @@ final class CodexCoreTests: XCTestCase {
         XCTAssertEqual(toc.chapter(id: "wifi")?.section, "Wi-Fi")
         let radio = try XCTUnwrap(toc.chapter(id: "rf-physics")).num
         XCTAssertEqual(toc.chapter(id: "defend")?.num, radio - 1, "Wireless and Radio follows Defensive Security")
-        XCTAssertEqual(toc.chapter(id: "hack-rules")?.num, radio + 15)
+        XCTAssertEqual(toc.chapter(id: "hack-rules")?.num, radio + 14)
         XCTAssertEqual(toc.chapter(id: "crypto")?.section, "Foundations")
         XCTAssertEqual(toc.chapter(id: "rf-capstone")?.part, "rf")
         XCTAssertEqual(toc.chapter(id: "itp-intro")?.part, "field")
@@ -80,7 +80,7 @@ final class CodexCoreTests: XCTestCase {
         let toc = try loadTOC()
         let rows = toc.parts.flatMap { toc.rows(in: $0) }
         XCTAssertEqual(Set(rows.map(\.id)).count, rows.count)
-        XCTAssertEqual(toc.chapters.count, 188)
+        XCTAssertEqual(toc.chapters.count, 186)
         XCTAssertEqual(rows.filter { !$0.isListing }.map(\.chapter.id), toc.chapters.map(\.id))
         XCTAssertEqual(rows.filter(\.isListing).count, 35)
         for row in rows {

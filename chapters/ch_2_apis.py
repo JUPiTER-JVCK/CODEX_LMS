@@ -268,7 +268,7 @@ blocks = [
     console.log('signature bytes:', b64urlDecode(signature).length, '(meaningless until a server verifies them)');
     '''),
     P('''Anyone could have written that token: decoding it proves nothing. [Hashing and MACs](#crypto-hashing) builds such a signature by hand with a shared key,
-    and in [Digital Identity](#sec-identity) you write the check a server has to make.'''),
+    and in [Authorisation and Sessions](#sec-access/oauth) you write the check a server has to make.'''),
     WIDGET('jwt'),
     ASCII('''
       ⟪w:OAuth 2.0 authorization code flow with PKCE⟫ ("Sign in with GitHub")
@@ -321,7 +321,7 @@ blocks = [
     print(names)
     print("first cursor:", list_devices()["next"])
     '''),
-    P('''**Idempotent** means doing it twice has the same effect as doing it once. `GET`, `PUT` and `DELETE` are idempotent by design,
+    P('''**Idempotent** means doing it twice has the same effect as doing it once. The [table of methods](#http/methods) in HTTP and TLS marks which ones are. `GET`, `PUT` and `DELETE` are idempotent by design,
     so a client may safely retry them after a timeout. `POST` is not: if a payment request times out, you cannot know whether it was
     charged. APIs solve this with an **idempotency key**: the client sends a unique `Idempotency-Key: 7c1e…` header, and the server
     stores the first response under that key and returns the same response for any repeat. Stripe and many payment APIs work this way.'''),

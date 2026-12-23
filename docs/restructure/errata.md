@@ -445,3 +445,22 @@ The exercise, command or project step fails, or it cannot reach the result that 
 | E331 | (several) | Stray apostrophes in two explanations: `hc-ex-fill`, "a ten-second fix. ' The host check", and `hc-ex-jsonpath`, "run code on your Mac. ' Returning". | |
 | E332 | `formats/glossary-and-next-steps` | The link to `itp-magic` reads "P01: What Is This File, Really?". The chapter is called "P01: What Is Really on This USB Stick?". The sentence also says the same as the project box below it. | |
 | E333 | `github/git` (from `thinking/git`) | `git config --global user.name "{{name}}"`: the placeholder `name` is meant for file names and shows "report". A reader who copies it signs every commit as "report". It needs a value of its own, such as "Your Name". | |
+| E334 | `pr-ca`, `labs/projects/ca/identity.py` (`renew`, `keep`) | The background thread reloads the certificate with `load_cert_chain` into a TLS context while another thread may be opening a connection with the same context. That is a race: rarely `SSLError: malloc failure` (seen in CI on 23 December 2026, test `test_renews_itself_and_dies_when_blocked`), and under load Python 3.12 crashes (reproduced three times). Tried and works: a small `SSLContext` subclass with a lock around `load_cert_chain`, `_wrap_socket` and `_wrap_bio`. | |
+| E335 | `net-local`, cards `netstat` and `ifconfig` | The `netstat` example runs `{print $NF}` but its breakdown explains `{print $2; exit}`, "Gateway column". The `ifconfig` card says `-u` and `-d` work "With `-l`", while the old intro card gave `-d` on its own. Both cards came with these texts; they are now the only copies. | |
+| E336 | `system/procs`, drawing, and the exercise "Walk up the process tree" | The drawing shows zsh as a direct child of Terminal. The solution names a `login` process between them. From memory, not tried on a Mac. | |
+| E337 | `crypto-modern/harvest` | The sentence before the table says AES-256 and SHA-256 stay safe (joined from two sentences that named SHA-384/512 and SHA-256). Not looked up. | |
+| E338 | `crypto-modern/harvest`, table | It says of AES-128 "weakened in theory, no practical attack in sight", the box in `crypto/keylength` says it "drops to about 64 bits". | |
+| E339 | `crypto-modern/lattice` | "Post-quantum keys and signatures are tens of times larger than elliptic-curve ones." By the table above it, the public key of SLH-DSA has 32 bytes, as many as Ed25519. | |
+
+## Moved or gone in the merges of wave 1
+
+The rows above keep the address they were found at. This is where they stand now.
+
+- **Gone, nothing left to correct:** E102, E212, E238, E244, E246, E277, E278. The sentences of E240 and E241 were left out rather than moved.
+- **E104:** now `net-local/practice`.
+- **E242, E243:** now `lowpower` (`wpan-mac`, `thread-up`).
+- **E247:** now `wltest/severity`; both judgements say "medium".
+- **E265, E266, E267:** now `sec-identity` (`mfa`, `recovery`).
+- **E275, E276:** `hack-priv`. **E279, E280:** now `hack-priv/containers`. **E224, E225:** `sec-supply`.
+- **E043:** the card moved to `zsh-basics/env`.
+

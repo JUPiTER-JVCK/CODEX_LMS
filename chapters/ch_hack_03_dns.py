@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 3 of 12. Uses ~/lab/sec/zone.txt and ~/lab/sec/dns.txt.
+# Ethical Hacking, chapter 3 of 10. Uses ~/lab/sec/zone.txt and ~/lab/sec/dns.txt.
 
 ZONE = '''
 ZONE = """

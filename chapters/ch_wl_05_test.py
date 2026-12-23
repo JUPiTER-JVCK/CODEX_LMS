@@ -2,7 +2,7 @@ import os
 from lib import *
 from wl import *
 
-# Networking part, section "Wireless", chapter 5 of 5. Testing wireless security, and the Wireshark module.
+# Testing wireless security, and the Wireshark module.
 # FILTERS is also read by test/wireless.py, which runs each one against the lab captures with a real tshark and compares the packet numbers.
 # (capture, display filter, packets it must match, extra tshark options)
 FILTERS = [
@@ -50,6 +50,27 @@ blocks = [
         ['**Matter**', 'a setup passcode through SPAKE2+, then device attestation and certificates', 'fresh keys per session from SPAKE2+ (first) or a certificate-based Diffie-Hellman exchange (CASE)', 'AES-CCM, 16-byte MIC', '32-bit message counter with a window'],
         ['**LoRaWAN 1.0.x**', 'the AppKey, proved by the MIC of the Join Request', 'two session keys from the AppKey and fresh nonces, per join', 'AES-CTR-style payload encryption plus AES-CMAC, 4-byte MIC', '32-bit counter per direction'],
     ], 'The same five questions for each protocol'),
+
+    H2('Which layer is it?', 'diagnose'),
+    P('''The table above compares the protocols. The second view goes layer by layer, with Bluetooth LE and 802.15.4 as the examples, and it finds faults as well as weaknesses. Begin at the bottom and stop at the first “no”:'''),
+    TABLE(['Layer', 'Question', 'Evidence in a capture', 'If not'], [
+        ['Radio', 'is there energy on the channel?', 'any frame, even a damaged one', 'channel, antenna, distance, PHY'],
+        ['Radio', 'do the checksums pass?', 'the share of frames with a wrong CRC', 'interference; move the device or change the channel'],
+        ['Link', 'are frames acknowledged?', 'BLE: NESN changes. 802.15.4: an acknowledgement with the same number', 'partner asleep, out of range or blocked'],
+        ['Link', 'does the connection live?', 'BLE: events at the interval; no `LL_TERMINATE_IND`', 'supervision timeout; read the reason'],
+        ['Network', 'does it reach the destination?', 'the same NWK sequence number seen at the next hop', 'routing; a router was unplugged'],
+        ['Security', 'is it accepted?', 'an answer from the application; the counter rises', 'old key, repeated counter, missing pairing'],
+        ['Application', 'was it carried out?', 'a report with the new state', 'wrong endpoint, wrong cluster, firmware'],
+    ], 'From the antenna to the lamp'),
+    P('''The same ladder is a **threat model**. For each step ask what an attacker nearby could do there, and what stops it:'''),
+    TABLE(['Layer', 'What a stranger in range can do', 'What limits the damage'], [
+        ['Radio', 'disturb the channel; notice that devices exist', 'nothing prevents it: design so that a lost link is *safe*, and raise an alarm'],
+        ['Link', 'read addresses, times and lengths; in BLE, follow the connection', 'changing private addresses; little else'],
+        ['Network', 'record encrypted frames; replay them', 'frame counters; keys that change'],
+        ['Joining', 'be there at the moment when keys are handed out', 'LE Secure Connections; install codes; keep joining closed except when needed'],
+        ['Application', 'write to an unprotected characteristic or cluster', 'demand encryption and authentication for every command'],
+    ], 'The same layers, seen by a defender'),
+    P('''The first row surprises people. No cryptography prevents interference. An alarm sensor that says nothing when its radio is disturbed has failed at the *design* level. Good products send a regular “I am here”, and the hub complains when it stops.'''),
 
     H2('What you need to capture each radio', 'hardware'),
     P('''You can learn from the lab files with nothing but a laptop. To look at real equipment you need a **receiver for the right radio**, and the receiver decides what you can see:'''),
@@ -130,11 +151,22 @@ blocks = [
         ['Where', 'device, protocol and version, firmware', 'BLE lock "LabLock", LE legacy pairing, Just Works'],
         ['Evidence', 'what you captured or measured; the file, the packet numbers, the fields', '`ble-pairing.pcap` packets 5 and 6: IO capability `NoInputNoOutput`, AuthReq `0x01` (no MITM)'],
         ['Impact', 'what an attacker could do, and what they would need first', 'anyone who records one pairing can derive the link key, or pair with the phone and the lock separately; needs proximity and the pairing moment'],
-        ['Severity', 'how bad, in your agreed scale, and why', 'High for a door lock; the lock opens with the recorded session'],
+        ['Severity', 'how bad, in your agreed scale, and why', 'medium for this lock: somebody must be in range at the moment of pairing, and you can pair at home and watch ([How serious is it?](#wltest/severity))'],
         ['Fix', 'the change that removes the problem, and the cheaper one that reduces it', 'require LE Secure Connections with out-of-band data (QR code on the box); at least use Passkey with a display'],
         ['Retest', 'how you will check the fix', 'repeat the pairing capture; the Pairing Request must show MITM and Secure Connections set and an authenticated method'],
     ], 'Parts of a finding'),
     P('''Write what you *observed*, not what you assume. If you could not confirm a property (a device you could not make accept a replay in your tests, say), report it as not confirmed, with what you tried.'''),
+
+    H3('How serious is it?', 'severity'),
+    P('''A finding without a judgement leaves the reader alone, and a judgement without reasons is only a colour. Ask four questions and write the answers down:'''),
+    TABLE(['Question', 'Lock pairs with Just Works', 'Thermometer sends in the clear'], [
+        ['What can go wrong?', 'an active attacker present at pairing could sit in the middle', 'a neighbour can read, or imitate, a temperature'],
+        ['Who could do it?', 'somebody in radio range, at one particular moment, with some skill', 'anybody with a cheap receiver; imitation needs a transmitter'],
+        ['What would it cost you?', 'the key to a door', 'almost nothing, unless the heating obeys the sensor'],
+        ['What limits it?', 'it happens once; you can pair at home and watch', 'nothing technical'],
+        ['**Result**', '**medium**: pair in a controlled place; ask for a version with a passkey', '**low**; **medium** if it controls something'],
+    ], 'Two findings, judged with reasons'),
+    P('''The same missing protection is harmless in one device and serious in another. **Severity belongs to the use, not to the protocol.**'''),
 
     H2('Where to go from here', 'next'),
     UL('Repeat each lab with **your own devices**: capture a join or a pairing of a spare device and use the same checks. The analysis steps, the filters and the checker scripts carry over.',
@@ -212,15 +244,18 @@ terms = [
     ('text2pcap', 'a Wireshark tool that builds a capture file from a hex dump'),
     ('scope', 'the written list of what may be tested, where and when'),
     ('finding', 'one reported problem, with evidence, impact, severity, fix and retest'),
+    ('severity', 'how much harm a weakness could do in its actual use'),
     ('coordinated disclosure', 'telling the maker about a flaw and agreeing a time before publishing it'),
 ]
 
 CHAPTER = chapter('wltest', 'Testing Wireless Security',
-                  'A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up findings',
-                  'lora', 100,
+                  'A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up and judge findings',
+                  'lora', 55,
                   ['Plan a wireless assessment: scope, inventory, capture, analysis, verification and report',
                    'Check the same four properties (join, keys, protection, replay) in any protocol',
+                   'Find faults and threats one layer at a time',
                    'Choose capture hardware and link types, and use display filters to find the packets that matter',
                    'Move between a packet, its hex and bits, and a capture file, and use a Lua post-dissector in Wireshark',
-                   'Write a finding with evidence, impact, severity, fix and retest'],
+                   'Write a finding with evidence, impact, severity, fix and retest',
+                   'Judge severity from use, not from protocol names'],
                   blocks, terms, part='net', file='19e-wltest.gm', section='Wireless')

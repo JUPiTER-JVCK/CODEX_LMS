@@ -1,7 +1,15 @@
 from more import *
 
+RESET_TOKENS = '''
+TOKENS = {
+    "legacy-reset":  "A1B2C3",                                    # six characters, one case, no symbols
+    "modern-reset":  "7fQ2kR9mP4xN1vZ8wL6tC3jH5bD0sA7e",           # 32 random-looking characters
+    "sequential-id": "100045",                                    # looks random, is actually a counter
+}
+'''
+
 blocks = [
-    P('Who are you? May you do this? Two questions, asked thousands of times a day by every system, and most break-ins are a wrong answer to one of them. The first is **authentication**, the second **authorisation**. This chapter goes from the code in your authenticator app to passkeys, then to tickets and tokens that let one login open many doors, and ends with the question that programs forget most often: is this record really yours?'),
+    P('Who are you? May you do this? Two questions, asked thousands of times a day by every system, and most break-ins are a wrong answer to one of them. The first is **authentication**, the second **authorisation**. This chapter is about the first. It goes from the code in your authenticator app to passkeys and compares what each factor stops. Then it looks at the ways around a good login, a weak recovery and a well-made phishing mail, and at the tickets that let one login open many doors. The second question has the next chapter to itself: [Authorisation and Sessions](#sec-access). Nothing in this chapter guesses a real credential. It asks where the design around a login is weak.'),
     H2('Prove it: know, have, are', 'factors'),
     TABLE(['Factor', 'Example', 'How it is stolen'], [
         ['Something you know', 'password, PIN', 'guessed, reused from a leak, typed into a false page'],
@@ -31,147 +39,273 @@ blocks = [
     H2('Passkeys: nothing to hand over', 'passkeys'),
     P('A **passkey** is a pair of keys made for one website. The private one never leaves your device. To log in, the site sends a random number, and your device signs it, together with **the address of the page it is really on**. The site checks the signature with the public key.'),
     LAB('webauthn', 'Register, log in, then try the same on the copied site. The person is fooled. The browser is not, because the address is part of what is signed.'),
-    P('There is nothing you could type into the wrong page, and nothing worth stealing from the server’s database. This is why passkeys are called phishing-resistant. The weak spot moves to recovery: a site that lets you in with an e-mail after “I lost my device” is as strong as that mailbox.'),
+    P('There is nothing you could type into the wrong page, and nothing worth stealing from the server’s database. This is why passkeys are called phishing-resistant. The weak spot moves to recovery: a site that lets you in with an e-mail after “I lost my device” is as strong as that mailbox. The site [webauthn.guide](https://webauthn.guide/) explains passkeys with a live demonstration.'),
+
+    H2('Multi-factor authentication: which factor resists which attack', 'mfa'),
+    P('''Which factor stops which attack? **Multi-factor authentication** (MFA) asks for a second proof of a different kind. The kind a factor belongs to matters less in practice than **which specific attack it resists**, because the
+    popular factors do not all resist the same ones, and choosing between them is a real, consequential decision rather than a checkbox.'''),
+    TABLE(['Factor', 'Resists password guessing', 'Resists SIM swap', 'Resists real-time phishing', 'Resists prompt spam'], [
+        ['SMS one-time code', 'yes', 'no: the code goes to whoever controls the number', 'no: a victim can be tricked into relaying it', 'n/a'],
+        ['App-based TOTP code', 'yes', 'yes: not tied to a phone number', 'no: a proxying phishing site relays the code within its short validity window', 'n/a'],
+        ['Push notification ("approve this login?")', 'yes', 'yes', 'partly: a basic "tap to approve" can be approved by habit', 'no, unless it requires matching a number shown on the login screen'],
+        ['FIDO2 / WebAuthn hardware key or passkey', 'yes', 'yes', 'yes: the cryptographic challenge is bound to the real site\'s exact origin', 'yes'],
+    ], 'What each common factor actually resists'),
+    WIDGET('hkmfa'),
+    P('''The last row is the passkey from the section above. WebAuthn and FIDO2 are the names of the standards behind it, and a hardware key works the same way. The credential is bound to the real site, so a convincing look-alike domain simply cannot produce a valid signature, no matter how good the phishing
+    page looks to a human. SMS and TOTP codes have no such binding; a human reads a code and types it anywhere, including into a phishing site relaying it to the real one in real time. That single structural difference, not "more factors is always better", is why phishing-resistant MFA is treated as
+    a distinct, stronger category rather than just one more option on the list.'''),
+    WIDGET('hkrelay'),
+    P('''"**MFA fatigue**" (or prompt bombing) is the attack that the fourth column names directly: an attacker who already has a valid password sends repeated push prompts, often at an inconvenient hour, until the account holder approves one out of habit or irritation rather than genuine consent.
+    **Number matching** (the login page shows a number; the prompt is only approved by entering that same number on the phone) closes this, because approving requires reading something from the real session, not just tapping "yes".'''),
+    EX('hack-identity-ex-mfa', 'Which factor would stop this login?', 'py',
+       '''`ATTEMPTS` lists `(method, attack)` pairs. Using the resistance facts from the table above, write `would_stop(method, attack)` returning `True` when that factor resists that attack. Methods: `"sms"`, `"totp"`, `"push"`, `"webauthn"`. Attacks: `"password_guess"`, `"sim_swap"`, `"realtime_phish"`,
+       `"prompt_spam"` (prompt_spam only applies to `"push"`; treat it as not applicable, i.e. `True`, for every other method, since the attack does not target them). Print `METHOD vs ATTACK -> RESULT` for each.''',
+       '''
+       RESISTS = {
+           ("sms", "password_guess"): True,  ("sms", "sim_swap"): False, ("sms", "realtime_phish"): False, ("sms", "prompt_spam"): True,
+           ("totp", "password_guess"): True, ("totp", "sim_swap"): True,  ("totp", "realtime_phish"): False, ("totp", "prompt_spam"): True,
+           ("push", "password_guess"): True, ("push", "sim_swap"): True,  ("push", "realtime_phish"): True,  ("push", "prompt_spam"): False,
+           ("webauthn", "password_guess"): True, ("webauthn", "sim_swap"): True, ("webauthn", "realtime_phish"): True, ("webauthn", "prompt_spam"): True,
+       }
+
+       ATTEMPTS = [("sms", "sim_swap"), ("totp", "realtime_phish"), ("push", "prompt_spam"), ("webauthn", "realtime_phish")]
+
+       def would_stop(method, attack):
+           return RESISTS[(method, attack)]
+
+       for method, attack in ATTEMPTS:
+           print(f"{method} vs {attack} -> {would_stop(method, attack)}")
+       ''',
+       hints=['A dictionary keyed by `(method, attack)` is the direct translation of the table into code.', 'Push without number matching is exactly the one gap in the table: it resists everything except the attack built specifically to exploit a plain approve-button.'],
+       why='''`webauthn` is the only method that comes back `True` for every attack in `ATTEMPTS`, which is the entire point of calling it phishing-resistant rather than just "another factor": its defence does not depend on a human correctly judging a page, a phone number staying in the right hands,
+       or noticing a flood of prompts. Every other method has at least one gap a sufficiently motivated attacker can aim at directly.''',
+       starter='''
+       RESISTS = {
+           ("sms", "password_guess"): True,  ("sms", "sim_swap"): False, ("sms", "realtime_phish"): False, ("sms", "prompt_spam"): True,
+           ("totp", "password_guess"): True, ("totp", "sim_swap"): True,  ("totp", "realtime_phish"): False, ("totp", "prompt_spam"): True,
+           ("push", "password_guess"): True, ("push", "sim_swap"): True,  ("push", "realtime_phish"): True,  ("push", "prompt_spam"): False,
+           ("webauthn", "password_guess"): True, ("webauthn", "sim_swap"): True, ("webauthn", "realtime_phish"): True, ("webauthn", "prompt_spam"): True,
+       }
+
+       ATTEMPTS = [("sms", "sim_swap"), ("totp", "realtime_phish"), ("push", "prompt_spam"), ("webauthn", "realtime_phish")]
+
+       def would_stop(method, attack):
+           return True
+
+       for method, attack in ATTEMPTS:
+           print(f"{method} vs {attack} -> {would_stop(method, attack)}")
+       ''',
+       check='''
+       assert would_stop("sms", "sim_swap") is False
+       assert would_stop("webauthn", "realtime_phish") is True
+       out_lines = out.strip().split("\\n")
+       assert out_lines == ["sms vs sim_swap -> False", "totp vs realtime_phish -> False", "push vs prompt_spam -> False", "webauthn vs realtime_phish -> True"], out_lines
+       '''),
+
+    H2('Account recovery: the door built for when the main one fails', 'recovery'),
+    P('''A login form is usually reviewed carefully. The "forgot your password?" flow next to it is frequently an afterthought, and that asymmetry is exactly where testers look. Yet it is **a second way into every account**, built for the case where the password or key is already lost: a backdoor
+    by design, and a necessary one. The account is only as strong as the weaker of the two doors. Three concrete weaknesses cover most of what is found in practice.'''),
+    TABLE(['Weakness', 'What it looks like', 'Fix'], [
+        ['**Account enumeration**', 'login says "incorrect password" for a real account but "no such account" for a fake one, confirming which emails are registered before an attacker tries anything else', 'one identical message for both cases, on login and on password reset alike'],
+        ['**Weak reset tokens**', 'a token that is short, predictable, or reused, instead of long, random and single-use', 'a high-entropy token generated fresh per request, invalidated after one use or a short expiry'],
+        ['**Unverified recovery channel changes**', 'an attacker who briefly controls a session can add their own email or phone as a recovery method with no re-confirmation of the account owner\'s identity', 'require re-authentication, and a confirmation sent to the **old** channel, before adding a new one'],
+    ], 'Recovery-flow weaknesses'),
+    WIDGET('hkrecovery'),
+    P('''The second row reuses a tool you already have. [Codes: Shorter, Safer, Repairable](#codes/entropy) measured **entropy**, the average surprise in each character of a text. The identical measurement answers a defensive question here: *if I were
+    issuing this reset token, would it be guessable?*'''),
+    RUN(RESET_TOKENS.strip() + '''
+
+import math
+from collections import Counter
+
+def entropy(s):
+    counts = Counter(s)
+    return -sum(c / len(s) * math.log2(c / len(s)) for c in counts.values())
+
+for name, token in TOKENS.items():
+    bits = entropy(token) * len(token)
+    print(f"{name:14} {len(token):3} chars, ~{bits:5.1f} bits total   {token}")
+'''),
+    P('''`sequential-id` is the instructive one: its **per-character** entropy is low because digits repeat the same small alphabet, but the more important flaw does not show up in the entropy number at all. A six-digit counter is not merely short; it is **predictable**, because the next token
+    issued is one more than the last. Entropy measures randomness within a fixed alphabet and length; it says nothing about whether the generation process itself is random, which is exactly why a security review reads the code that produces a token, and treats a raw entropy number as one input to
+    that judgement rather than the whole answer.'''),
+    EX('hack-identity-ex-tokens', 'Audit a reset-token scheme, not a real token', 'py',
+       '''Write `assess(name, token)`, returning `"adequate"` when the token is at least 20 characters **and** has at least 3.5 bits of entropy per character; otherwise `"weak"`. Then write `likely_sequential(samples)`, which takes a list of tokens **issued in order** and returns `True` when every
+       consecutive pair differs by exactly 1 when read as integers (a dead giveaway of a counter, regardless of entropy). Print the assessment for each entry in `TOKENS`, then whether `SEQUENCE` looks sequential.''',
+       RESET_TOKENS.strip() + '''
+
+import math
+from collections import Counter
+
+SEQUENCE = ["100045", "100046", "100047"]
+
+def entropy(s):
+    return -sum(c / len(s) * math.log2(c / len(s)) for c in Counter(s).values())
+
+def assess(name, token):
+    return "adequate" if len(token) >= 20 and entropy(token) >= 3.5 else "weak"
+
+def likely_sequential(samples):
+    nums = [int(s) for s in samples]
+    return all(b - a == 1 for a, b in zip(nums, nums[1:]))
+
+for name, token in TOKENS.items():
+    print(name, assess(name, token))
+print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
+''',
+       hints=['Reuse the entropy function from the program above, unchanged.', '`zip(nums, nums[1:])` pairs each token with the one issued right after it.'],
+       why='''`modern-reset` passes on both length and entropy; `legacy-reset` fails on both; `sequential-id` could pass a naive entropy-only check (digits still vary) and still be the worst token of the three, which is the entire reason the second function exists: a counter is predictable in a way
+       entropy alone cannot see, because entropy only looks at one token at a time, never at the relationship between tokens issued in sequence.''',
+       starter=RESET_TOKENS.strip() + '''
+
+import math
+from collections import Counter
+
+SEQUENCE = ["100045", "100046", "100047"]
+
+def entropy(s):
+    return -sum(c / len(s) * math.log2(c / len(s)) for c in Counter(s).values())
+
+def assess(name, token):
+    return "weak"
+
+def likely_sequential(samples):
+    return False
+
+for name, token in TOKENS.items():
+    print(name, assess(name, token))
+print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
+''',
+       check='''
+       assert assess("modern-reset", TOKENS["modern-reset"]) == "adequate"
+       assert assess("legacy-reset", TOKENS["legacy-reset"]) == "weak"
+       assert likely_sequential(SEQUENCE) is True
+       assert likely_sequential(["5", "9", "14"]) is False
+       lines = out.strip().split("\\n")
+       assert lines[-1] == "SEQUENCE sequential: True", lines
+       '''),
+
+    H2('Phishing, read from the receiving end', 'phishing'),
+    P('''The other way around a good login is to ask its owner. What makes a message recognisable as a forgery? Here is the answer as a short, checkable list rather than a feeling. How an attacker collects the names and addresses for such a message comes later, in
+    [OSINT and Passive Reconnaissance](#hack-osint).'''),
+    UL('**The visible sender name and the actual address disagree.** "IT Support" displayed over `support-noreply@mail-secure-alerts.net` is a mismatch worth reading past the friendly name for.',
+       '**The link text and the real destination disagree.** Compare the whole host, not how it begins: a displayed `https://app.lab.test/reset` that actually points to `https://app.lab.test.attacker.example/reset` fails because the real host is not `app.lab.test`, it merely starts with text that looks like it.',
+       '**Urgency and consequence are stacked together.** "Act within 2 hours or your account will be suspended" exists to make a careful second look feel too slow to afford.',
+       '**The request is one a legitimate recovery flow would not need to make.** A real password reset never asks you to read a code back over the phone to a stranger who called you; that is the exact shape of a real-time MFA relay attack from earlier in this chapter, run against a human instead of a browser.'),
+    WIDGET('hkphish'),
+    EX('hack-identity-ex-phish', 'Flag the mismatch, not the vibe', 'py',
+       '''`MESSAGES` lists dicts with `display_name`, `from_domain`, `link_text` (a URL as shown) and `link_href` (where it really goes). Write `flags(msg)`, returning a sorted list of short strings: `"domain-mismatch"` when the host in `link_href` is not exactly the host shown in `link_text`
+       (compare the host portion only, ignoring the path); `"display-name-mismatch"` when `display_name` contains a company or product word (`"Lab"`, `"Support"`, `"Bank"`) but `from_domain` is unrelated to `lab.test`. Use a simple helper `host_of(url)` that takes everything between `https://` and
+       the next `/`. Print each message\'s flags.''',
+       '''
+       MESSAGES = [
+           {"display_name": "Lab Support", "from_domain": "lab.test",
+            "link_text": "https://app.lab.test/reset", "link_href": "https://app.lab.test/reset?token=abc"},
+           {"display_name": "Lab Support", "from_domain": "mail-secure-alerts.net",
+            "link_text": "https://app.lab.test/reset", "link_href": "https://app.lab.test.attacker.example/reset"},
+       ]
+
+       def host_of(url):
+           return url.split("://", 1)[1].split("/", 1)[0]
+
+       def flags(msg):
+           out = []
+           if host_of(msg["link_href"]) != host_of(msg["link_text"]):
+               out.append("domain-mismatch")
+           if any(w in msg["display_name"] for w in ("Lab", "Support", "Bank")) and "lab.test" not in msg["from_domain"]:
+               out.append("display-name-mismatch")
+           return sorted(out)
+
+       for msg in MESSAGES:
+           print(msg["display_name"], "->", flags(msg))
+       ''',
+       hints=['`host_of` should ignore the query string and path entirely, since a mismatch in those is normal and expected.', 'The first message\'s `link_href` adds a query string but keeps the same host: that must not count as a mismatch.'],
+       why='''The first message is a deliberately clean negative case: its link adds a `?token=` parameter, which is completely normal, and `host_of` correctly ignores it. The second message\'s `link_href` host is `app.lab.test.attacker.example`, which **contains** the real host as a prefix but is not
+       equal to it. A check with "contains" or "starts with" would let it through. Only the comparison of the whole host finds it.''',
+       starter='''
+       MESSAGES = [
+           {"display_name": "Lab Support", "from_domain": "lab.test",
+            "link_text": "https://app.lab.test/reset", "link_href": "https://app.lab.test/reset?token=abc"},
+           {"display_name": "Lab Support", "from_domain": "mail-secure-alerts.net",
+            "link_text": "https://app.lab.test/reset", "link_href": "https://app.lab.test.attacker.example/reset"},
+       ]
+
+       def host_of(url):
+           return url.split("://", 1)[1].split("/", 1)[0]
+
+       def flags(msg):
+           return []
+
+       for msg in MESSAGES:
+           print(msg["display_name"], "->", flags(msg))
+       ''',
+       check='''
+       assert flags(MESSAGES[0]) == [], "a query string added to the same host is not a mismatch"
+       assert flags(MESSAGES[1]) == ["display-name-mismatch", "domain-mismatch"], flags(MESSAGES[1])
+       assert out.strip().split("\\n") == ["Lab Support -> []", "Lab Support -> ['display-name-mismatch', 'domain-mismatch']"], repr(out)
+       '''),
+
     H2('One login for a whole network: Kerberos', 'kerberos'),
     P('In a company with a hundred servers nobody wants to log in a hundred times, and no server should see your password. **Kerberos** uses a trusted third party that issues tickets, like a cinema: you show your identity once at the box office and get a day pass, and with the day pass you fetch a ticket for each film.'),
     LAB('kerberos', 'Follow the tickets. The client carries them without being able to read them. Ask at each step who could open this message.'),
-    P('Active Directory works this way, and its best-known attacks are attacks on tickets. If a service account has a weak password, anybody in the company can ask for a ticket to that service and guess the password at home (*Kerberoasting*). If somebody steals the key of the box office itself, they can print day passes for anyone (*golden ticket*). The answers are long random passwords for services, and guarding the domain controller like the safe it is.'),
-    H2('“Log in with …”: OAuth and OpenID Connect', 'oauth'),
-    P('A photo printing site wants your pictures from another service. The bad old way was to give it your password. **OAuth 2** gives it a limited, revocable permission instead. **OpenID Connect** adds a signed statement about who you are, which is what “Log in with …” buttons use.'),
-    SEQ('Logging in with another service', [('You', 'and your browser'), ('Photo printer', 'the application'), ('Account service', 'knows your password')], [
-        (0, 1, 'req', 'click “Log in with …”', 'The application makes a random secret, the **verifier**, keeps it, and computes its hash.'),
-        (1, 0, 'data', 'go to the account service', 'Your browser is sent on, with the application’s ID, what it wants (`scope`), a random `state`, and the hash.'),
-        (0, 2, 'req', 'log in and agree', 'You type your password at the account service and nowhere else. It shows what the application asks for.'),
-        (2, 0, 'data', 'back to the application, with a code', 'A code valid for a minute and for one use. It travels through your browser, so it is not very secret.'),
-        (0, 1, 'data', 'code and state', 'The application compares `state` with the one it sent. This stops others from slipping their login into your session.'),
-        (1, 2, 'req', 'code + verifier', 'Now directly from server to server. A thief who saw the code does not know the verifier. This part is called **PKCE**.'),
-        (2, 1, 'ok', 'access token, ID token', 'The access token opens the pictures. The ID token says who you are, and is signed.'),
-    ], ('ok', 'The application never saw your password', 'It can lose only what you allowed it, and you can withdraw that without changing your password.')),
-    LAB('jwt', 'Read a token: anybody can. Change a claim and see the signature fail. Then send one that says “no signature needed” to a careless server.'),
-    P('Tokens are often **JWTs**: three parts, separated by dots, readable by all, forgeable by none, if the receiver does its work. It has to check five things.'),
-    EX('secid-ex-jwt', 'Check a token properly', 'py',
-       'Write `verify(token, key, issuer, audience, now)` for tokens signed with HS256. Return the claims as a dictionary, or raise `ValueError`. Check: three parts; the header says exactly `HS256`; the signature is right, compared with `hmac.compare_digest`; `iss` and `aud` match; `exp` lies in the future. `b64` and `unb64` are given.',
-       '''
-       import base64, hashlib, hmac, json
-
-       def b64(data):
-           return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
-
-       def unb64(text):
-           return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
-
-       def verify(token, key, issuer, audience, now):
-           parts = token.split(".")
-           if len(parts) != 3:
-               raise ValueError("not a signed token")
-           head, body, signature = parts
-           if json.loads(unb64(head)).get("alg") != "HS256":
-               raise ValueError("wrong algorithm")
-           right = hmac.new(key, f"{head}.{body}".encode(), hashlib.sha256).digest()
-           if not hmac.compare_digest(right, unb64(signature)):
-               raise ValueError("bad signature")
-           claims = json.loads(unb64(body))
-           if claims.get("iss") != issuer or claims.get("aud") != audience:
-               raise ValueError("meant for somebody else")
-           if claims.get("exp", 0) <= now:
-               raise ValueError("expired")
-           return claims
-       ''',
-       hints=['The algorithm is your decision, not the token’s. Never look up the method by the name in the header.', 'Check the signature before you believe any claim.', 'A token without `exp` should not be valid for ever.'],
-       starter='''
-       import base64, hashlib, hmac, json
-
-       def b64(data):
-           return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
-
-       def unb64(text):
-           return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
-
-       def verify(token, key, issuer, audience, now):
-           return json.loads(unb64(token.split(".")[1]))
-       ''',
-       check='''
-       def make(claims, key=b"k", alg="HS256"):
-           h, b = b64(json.dumps({"alg": alg}).encode()), b64(json.dumps(claims).encode())
-           s = hmac.new(key, f"{h}.{b}".encode(), hashlib.sha256).digest() if alg == "HS256" else b""
-           return f"{h}.{b}.{b64(s)}"
-       good = {"iss": "accounts", "aud": "printer", "exp": 100, "sub": "dana"}
-       ok = lambda t: verify(t, b"k", "accounts", "printer", 50)
-       assert ok(make(good))["sub"] == "dana"
-       for name, bad in {"alg none": make(good, alg="none"), "wrong key": make(good, b"x"), "expired": make({**good, "exp": 50}), "other audience": make({**good, "aud": "bank"}),
-                         "other issuer": make({**good, "iss": "evil"}), "no expiry": make({"iss": "accounts", "aud": "printer"}), "two parts": "a.b"}.items():
-           try:
-               ok(bad)
-           except ValueError:
-               continue
-           raise AssertionError("accepted a token with: " + name)
-       ''',
-       why='The algorithm is fixed by you and not taken from the token, or an attacker would choose `none`. Nothing in the claims is believed before the signature is right. And without the check of `aud`, a token for one service would open the next.'),
-    P('In a real project use a maintained library and tell it which algorithm, issuer and audience to expect. The exercise shows what to look for in its settings.'),
+    P('Active Directory works this way, and its best-known attacks are attacks on tickets. A **service account** belongs to an application, not to a person, and should never be usable for an interactive login, because a credential nobody is watching is a credential nobody notices leaking. If such an account has a weak password, anybody in the company can ask for a ticket to that service and guess the password at home (*Kerberoasting*). If somebody steals the key of the box office itself, they can print day passes for anyone (*golden ticket*). The answers are long random passwords for services, and guarding the domain controller like the safe it is.'),
     H2('Remote access: SSH', 'ssh'),
-    P('SSH answers both questions in one connection. First the server proves who it is, with its host key. Then you prove who you are, with your key. Most people practise the second part and click the first away.'),
+    P('SSH asks “who are you?” twice in one connection. First the server proves who it is, with its host key. Then you prove who you are, with your key. Most people practise the second part and click the first away.'),
     LAB('ssh', 'Go as far as NEWKEYS, where everything becomes encrypted. Then let somebody stand in the middle and look at the warning you would get, and at the first visit, where you get none.'),
-    H2('And is it yours?', 'authorisation'),
-    P('Dana is logged in, really is Dana, and asks for invoice 1043. The program checks the login and returns the invoice, which belongs to somebody else. This is **broken access control**, number one on the OWASP list since 2021. No library prevents it, because only you know whose invoice it is.'),
-    TABLE(['Model', 'A rule looks like', 'Good for'], [
-        ['Roles (RBAC)', '“support may read orders”', 'most companies, a dozen roles'],
-        ['Attributes (ABAC)', '“a doctor may read records of patients on their own ward during their shift”', 'rules with conditions'],
-        ['Relations (ReBAC)', '“whoever may edit a folder may edit the files in it”', 'sharing, folders, teams'],
-    ]),
-    RUN('''
-    # relations as triples: (object, relation, subject). A subject can again be (object, relation).
-    FACTS = {("folder:plans", "editor", "ari"), ("folder:plans", "viewer", ("team:crane", "member")),
-             ("team:crane", "member", "leo"), ("doc:42", "parent", "folder:plans"), ("doc:42", "owner", "dana")}
-    IMPLIES = {"viewer": ["editor"], "editor": ["owner"]}           # an editor may also view, an owner may also edit
-
-    def may(user, relation, thing):
-        for obj, rel, sub in FACTS:
-            if obj == thing and rel == relation and (sub == user or isinstance(sub, tuple) and may(user, sub[1], sub[0])):
-                return True
-        if any(may(user, stronger, thing) for stronger in IMPLIES.get(relation, [])):
-            return True
-        return any(may(user, relation, sub) for obj, rel, sub in FACTS if obj == thing and rel == "parent")
-
-    for user in ["dana", "ari", "leo", "kim"]:
-        print(user, {r: may(user, r, "doc:42") for r in ("viewer", "editor")})
-    '''),
-    P('Leo may read document 42 because he is in a team that may view the folder that contains it. Three steps, and no list of names on the document itself. Google Drive and similar services work on this principle.'),
-    P('Whatever the model, put the check in **one** place, let the default be no, and write a test in which every user tries every other user’s record.'),
-    H2('Staying logged in', 'sessions'),
-    UL('Give the session a new ID at login. Otherwise an ID that was planted before the login becomes valid with it.',
-       'Put it into a cookie with `HttpOnly`, `Secure` and `SameSite=Lax`, so that scripts and foreign sites cannot use it. See [Cookies](#cookies).',
-       'Short-lived tokens limit the damage of theft. Pair them with a refresh token that can be revoked and is replaced at each use.',
-       'Ask again for the password or passkey before changing the address, the password or the second factor.',
-       'Show people where they are logged in, with a button that ends all other sessions.'),
     H2('Practice', 'practice'),
-    CHECK('secid-check', 'Check your understanding',
-          Q('Why does a passkey not work on a copied login page?', [('The device signs the address it is really on', True), ('The copy looks slightly different', False), ('The passkey expires after 30 seconds', False)], 'The real site receives a signature for the wrong address and rejects it. Usually the device does not even offer the key.'),
-          Q('A token’s header says `alg: none`. What should your server do?', [('Reject it, because it expects one fixed algorithm', True), ('Skip the signature check as told', False)], 'The sender of a token must not choose how it is checked.'),
-          Q('A user changes `/invoice/1042` to `/invoice/1043` and sees a stranger’s invoice. What is missing?', [('Authorisation: is this invoice theirs?', True), ('Authentication: are they logged in?', False)], 'The login worked. Nobody asked the second question.'),
-          Q('What does PKCE protect?', [('The code that travels through the browser', True), ('The password at the account service', False)], 'A stolen code is useless without the verifier.')),
-    PROJECT('secid-project', 'Every user, every door', 'intermediate', 60, ['access control', 'testing'],
-            H3('Take an application'), P('Use the practice shop from [Web and API Attacks](#hack-web), or an application of your own with at least two roles.'),
-            H3('Make a table'), P('Rows are requests such as “read invoice”, “change role”. Columns are nobody, user A, user B, support, admin. Fill in what should happen.'),
-            H3('Test the table'), P('Write a script that makes every request as every column and compares the result with the table. Include one request that nobody should be able to make. Keep the script: it is the test that catches the next forgotten check.')),
-    H2('See it for real: look at your own tokens', 'real'),
-    SH('''
-    # decode the middle part of a JWT without sending it to a website
-    pbpaste | cut -d. -f2 | tr '_-' '/+' | awk '{ while (length($0) % 4) $0 = $0 "="; print }' | base64 -d | jq .
-    '''),
-    P('Copy a token from the Network pane of your browser and run the line. Look at `exp`, `aud` and at what else the site writes into it. Never paste a real token into an online decoder: it is a key. The [OWASP cheat sheets](https://cheatsheetseries.owasp.org/) on authentication, authorisation and sessions are the best short checklists there are. The site [webauthn.guide](https://webauthn.guide/) explains passkeys with a live demonstration.'),
+    CHECK('hack-identity-checkpoint', 'User and identity checkpoint',
+          Q('Why is app-based TOTP described as not resisting real-time phishing, even though it resists SIM swapping?',
+            [('TOTP codes are always six digits', False), ('A phishing proxy can relay a human-read code to the real site within its short validity window, because the code itself is not bound to the real site', True), ('TOTP requires a phone number', False), ('TOTP codes never expire', False)],
+            'SIM swapping targets the phone number a code is sent to, which TOTP has no dependency on. Real-time phishing targets the fact that a human reads and retypes the code anywhere, which TOTP does nothing to prevent.'),
+          Q('What single property makes FIDO2/WebAuthn resist phishing where SMS, TOTP and basic push do not?',
+            [('It uses a longer code', False), ('The cryptographic proof is bound to the exact origin of the real site, so a look-alike domain cannot produce a valid signature', True), ('It requires a fingerprint', False), ('It is newer technology', False)],
+            'Binding the credential to the real site removes the human judgement call entirely. On a copied page the device usually does not even offer the key.'),
+          Q('A six-digit password-reset token increments by one with every request. What does measuring its entropy miss?',
+            [('Nothing; entropy alone fully assesses it', False), ('Entropy measures randomness within a fixed alphabet and length; it says nothing about whether consecutive tokens are related, which a sequential counter clearly is', True), ('Entropy only applies to passwords', False), ('Six digits is always adequate', False)],
+            'A counter can have non-trivial per-character entropy while being completely predictable from one issued token to the next, which is why a scheme is audited by reading how tokens are generated, not only by scoring one in isolation.'),
+          Q('A phishing email\'s displayed link text is `https://app.lab.test/reset` but its real destination host is `app.lab.test.attacker.example`. What is the correct description?',
+            [('A safe link, since it starts with the right domain', False), ('A mismatch: the real host only shares a prefix with the legitimate one and is not equal to it', True), ('A broken link', False), ('Irrelevant without opening it', False)],
+            'A phishing link is judged by its whole host. A string beginning with the right text can still belong to an entirely different, untrusted host.')),
+    PROJECT('hack-identity-pr-review', 'Review your own accounts\' identity posture', 'intermediate', 70,
+            ['MFA factor selection', 'recovery-flow review', 'session rotation', 'phishing recognition'],
+            P('''Apply this chapter to accounts you actually hold. Everything here is observation of your own accounts and messages; do not attempt to test anyone else\'s.'''),
+            H3('1. Inventory your MFA'),
+            P('''List three accounts that matter to you (email, a password manager, one financial account) and which MFA method each uses, from this chapter\'s table. Note which, if any, offer a phishing-resistant option (a hardware key or passkey) and are not yet using it.'''),
+            H3('2. Read one recovery flow carefully'),
+            P('''Start (but do not complete) a password reset on one account you own. Note whether the response differs for an email you know is registered versus one you are confident is not (test with an email you also own, never someone else\'s), and how long and random the reset link\'s token looks.'''),
+            H3('3. Check session rotation on a site you run or administer'),
+            P('''If you run or test a web application in your own lab, log in and compare the session cookie before and after authentication. The two must differ, or an ID that somebody planted before your login becomes valid with it ([Session fixation](#sec-access/fixation), next chapter). If you do not run one, use the practice shop Juice Shop instead: `docker run --rm -d --name juice -p 127.0.0.1:3000:3000 bkimminich/juice-shop` starts it so that only your Mac can reach it.'''),
+            H3('4. Audit one real message'),
+            P('''Find a genuine marketing or notification email in your own inbox (not a test, a real one) and run it through this chapter\'s checklist: sender address versus display name, link text versus real destination. Write down what you found either way, including "no mismatch, and here is why I checked".''')),
+    H2("See it for real: who and what is on this Mac", "real-accounts"),
+    P("See your own identity as the system does."),
+    SH("id"),
+    SH("dscl . -list /Users | grep -v '^_'"),
+    SH("dscl . -read /Groups/admin GroupMembership"),
+    SH("sudo -l"),
+    SH("last | head"),
+    P("Your user and groups, the people with accounts, who is an administrator, what you may run with `sudo` and the recent logins."),
+    CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
+
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [The Browser’s Defences](#sec-web).'),
+    P('The system knows who you are now. Next: [Authorisation and Sessions](#sec-access) asks what you may do.'),
 ]
 
-CHAPTER = chapter('sec-identity', 'Identity: Passkeys, Tickets, Tokens and Permissions',
-                  'Prove who you are without handing over a secret, and check what you may do every single time.', 'sec-threat', 100,
-                  ['Compute a one-time code and say how it is phished', 'Explain why passkeys resist phishing', 'Follow a login through OAuth and Kerberos', 'Verify a token and design permission checks'],
+CHAPTER = chapter('sec-identity', 'Authentication: Passwords, Passkeys and Tickets',
+                  'Prove who you are without handing over a secret, and keep the way back in as strong as the front door.', 'sec-threat', 95,
+                  ['Compute a one-time code and say how it is phished',
+                   'Explain why passkeys resist phishing, and match every other factor to the attacks it does and does not resist',
+                   'Audit a password-reset or token scheme for low entropy or sequential predictability without ever guessing a real credential',
+                   'Judge a message by its sender address and by the whole host of its link',
+                   'Follow a login through Kerberos'],
                   blocks, [('authentication', 'establishing who somebody is'),
-                           ('authorisation', 'deciding what somebody may do'),
                            ('TOTP', 'one-time codes computed from a shared secret and the time'),
                            ('passkey', 'a key pair for one website, whose private half stays on your device'),
-                           ('OAuth 2', 'a protocol for giving an application limited, revocable access'),
-                           ('PKCE', 'proof that the one who redeems a login code is the one who asked for it'),
-                           ('JWT', 'a signed, readable token made of three parts'),
-                           ('ReBAC', 'permissions derived from relations between people and things')],
+                           ('multi-factor authentication (MFA)', 'requiring more than one kind of proof of identity to authenticate'),
+                           ('phishing-resistant MFA', 'a factor, such as FIDO2/WebAuthn, whose proof is cryptographically bound to the real site\'s exact origin'),
+                           ('SIM swap', 'transferring a victim\'s phone number to an attacker-controlled SIM, defeating SMS-based codes'),
+                           ('MFA fatigue / prompt bombing', 'sending repeated push-approval prompts until one is approved out of habit or irritation'),
+                           ('number matching', 'requiring a code shown on the real login screen to be entered in the approval prompt, defeating prompt bombing'),
+                           ('account enumeration', 'learning which accounts exist from differences in a login or recovery flow\'s responses'),
+                           ('service account', 'an account used by an application or automation rather than a person, which should never support interactive login')],
                   part='sec', file='42.05-identity.gm')

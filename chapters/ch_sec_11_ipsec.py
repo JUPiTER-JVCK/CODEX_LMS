@@ -1,11 +1,11 @@
 from lib import *
 
 # Security part, section "Network Security", chapter 3 of 3. IPsec in depth. The VPNs and Tunnels chapter (Networking part) introduces IPsec
-# next to WireGuard and OpenVPN and has the vendor configuration; this chapter is the detailed reference: packet formats, SAs, IKEv2, replay protection and algorithm choice.
+# next to WireGuard and OpenVPN; this chapter is the detailed reference: packet formats, SAs, IKEv2, replay protection, algorithm choice, and the configurations of strongSwan and Cisco.
 
 blocks = [
     P('''**IPsec** protects traffic at the IP layer itself, so every application above it is covered without knowing it. A web server, a database client and a backup job all send ordinary packets; IPsec wraps them. That is why it became the common language of site-to-site links between routers and firewalls from every vendor, and of the built-in VPN clients in macOS, iOS, Windows and Android.
-    It is also a *suite* of cooperating pieces rather than one protocol, which is why it has a reputation for being hard. This chapter takes the pieces one at a time: where IPsec sits, **transport and tunnel mode**, the **ESP** packet and its overhead, **security associations** and the databases behind them, the **IKEv2** exchange that sets up keys, anti-replay, authentication choices, NAT traversal and MTU, a working **strongSwan** configuration, troubleshooting, and the algorithm choices that matter. [The VPNs and Tunnels chapter](#vpn) compares IPsec with WireGuard and OpenVPN and shows the Cisco-style configuration; start there if you want the practical comparison first.'''),
+    It is also a *suite* of cooperating pieces rather than one protocol, which is why it has a reputation for being hard. This chapter takes the pieces one at a time: where IPsec sits, **transport and tunnel mode**, the **ESP** packet and its overhead, **security associations** and the databases behind them, the **IKEv2** exchange that sets up keys, anti-replay, authentication choices, NAT traversal and MTU, a working **strongSwan** configuration, an older one from a Cisco router, troubleshooting, and the algorithm choices that matter. [The VPNs and Tunnels chapter](#vpn) introduced IPsec next to WireGuard and OpenVPN, and compares them.'''),
 
     H2('Where IPsec sits and what it is made of', 'where'),
     P('''IPsec provides, for each IP packet: **confidentiality** (encryption), **integrity** and **data-origin authentication** (a MAC or AEAD tag), and **anti-replay** protection (sequence numbers). It does this with two protocols for the *data* and one for the *keys*:'''),
@@ -288,10 +288,10 @@ blocks = [
     H2('NAT traversal, MTU and keepalives', 'nat'),
     UL('**NAT-T.** ESP has no ports, so a NAT cannot track it. IKE detects a NAT in the first exchange and, if present, moves to **UDP 4500** and wraps ESP in UDP (a 4-byte marker lets IKE and ESP share the port). Remember to open UDP 500 *and* 4500, and ESP (protocol 50) for the non-NAT case, on any firewall in front of a gateway.',
        '**Keepalives.** A NAT drops idle UDP mappings, so peers send tiny keepalive packets (about every 20 seconds). **Dead peer detection (DPD)** uses IKE `INFORMATIONAL` exchanges to notice that the other side vanished and clean up the SA.',
-       '**MTU and MSS.** The encapsulation overhead (above) makes full-size packets too big. Set the tunnel interface MTU lower (about 1400 is a safe habit) and **clamp the TCP MSS** so connections never create segments that need fragmenting; [the VPN chapter](#vpn) has a lab for the arithmetic.'),
+       '**MTU and MSS.** The encapsulation overhead (above) makes full-size packets too big. Set the tunnel interface MTU lower (about 1400 is a safe habit) and **clamp the TCP MSS** so connections never create segments that need fragmenting; [the VPN chapter](#vpn/mtu) has a lab for the arithmetic.'),
 
     H2('Configuring and checking a tunnel', 'config'),
-    P('''Here is a site-to-site IKEv2 tunnel in **strongSwan**, the common open-source IPsec stack on Linux gateways (macOS, iOS and Cisco use different syntax for the same ideas; [the VPNs chapter](#vpn) has the Cisco one). It uses certificates, a modern AEAD with an elliptic-curve group, and shows each decision from this chapter as a line of configuration:'''),
+    P('''Here is a site-to-site IKEv2 tunnel in **strongSwan**, the common open-source IPsec stack on Linux gateways (macOS, iOS and Cisco use different syntax for the same ideas; a Cisco example follows below). It uses certificates, a modern AEAD with an elliptic-curve group, and shows each decision from this chapter as a line of configuration:'''),
     FILE('/etc/swanctl/conf.d/site-b.conf', '''
     connections {
       site-b {
@@ -336,6 +336,44 @@ blocks = [
     UL('**`ESTABLISHED`** is the IKE SA; **`INSTALLED, TUNNEL`** is the Child SA, with its traffic selectors; the SPIs match `ip xfrm state`. Counters that climb in only one direction mean one-way traffic: look at routes and firewall rules on the other end.',
        'On the wire you see **ESP** (or UDP 4500) with an SPI and a sequence number, and nothing else: no inner addresses, no ports, no protocol. In Wireshark use the filters `isakmp` and `esp` (and `udpencap` for NAT-T); the capture shows the IKE exchange, then only ciphertext.',
        'On a Mac, the built-in IKEv2 client (System Settings, VPN, or a configuration profile) and `scutil --nc list` drive the same protocol from the other side.'),
+    H3('An older tunnel on a Cisco router', 'config-cisco'),
+    P('''Below is a classic site-to-site configuration for a Cisco router, in the older IKEv1 crypto-map style that you will meet most often in existing networks. Read it as a checklist of the questions every IPsec tunnel must answer: how do we authenticate, which algorithms, which traffic, and which peer?'''),
+    CODE('ios', '''
+        ! 1. How the two routers agree on keys (IKE phase 1)
+        crypto isakmp policy 10
+         encryption aes 256
+         hash sha256
+         authentication pre-share
+         group 14
+         lifetime 86400
+        crypto isakmp key USE-A-LONG-RANDOM-SECRET address 203.0.113.2
+        !
+        ! 2. How the data is protected (IPsec phase 2)
+        crypto ipsec transform-set TS esp-aes 256 esp-sha256-hmac
+         mode tunnel
+        !
+        ! 3. Which traffic goes in the tunnel: HQ LAN to branch LAN
+        access-list 110 permit ip 10.1.0.0 0.0.255.255 10.2.0.0 0.0.255.255
+        !
+        ! 4. Tie it together and apply it to the outside interface
+        crypto map VPNMAP 10 ipsec-isakmp
+         set peer 203.0.113.2
+         set transform-set TS
+         match address 110
+        interface GigabitEthernet0/0
+         crypto map VPNMAP
+    '''),
+    P('''The same logic, which the [Cisco IOS Cheat Sheet](#cisco) lists in its VPN prompts, is mirrored on the other router with the two networks reversed. Use `show crypto isakmp sa` to see whether
+    phase 1 is up (state `QM_IDLE`), `show crypto ipsec sa` to see packets being encrypted and decrypted, and note that **the tunnel is only built when interesting traffic first matches the ACL**.
+    New designs should prefer IKEv2 with a virtual tunnel interface, which is simpler and routes normally.'''),
+    TABLE(['Idea', 'What it is', 'Cisco IOS', 'strongSwan (Linux)'], [
+        ['IKE SA (IKEv1 "phase 1")', 'the authenticated, encrypted control channel', '`show crypto isakmp sa` or `show crypto ikev2 sa`', '`swanctl --list-sas` (the IKE_SA)'],
+        ['Child SA (IKEv1 "phase 2")', 'the ESP tunnel for one pair of traffic selectors', '`show crypto ipsec sa`', '`swanctl --list-sas` (CHILD_SA lines)'],
+        ['What goes in the tunnel', 'source and destination ranges, as traffic selectors', 'an access list named by `match address`', '`local_ts` and `remote_ts`'],
+        ['Who the peer is', 'its address and how it proves itself', '`set peer`, `crypto isakmp key` or a trustpoint', '`remote_addrs`, `auth`'],
+        ['Which algorithms', 'the proposals both ends will accept', '`crypto isakmp policy`, the transform set', '`proposals` and `esp_proposals`'],
+        ['Reset it', 'clear a stuck tunnel', '`clear crypto sa`', '`swanctl --terminate --ike NAME`'],
+    ], 'IPsec vocabulary on two platforms'),
 
     H2('When a tunnel will not come up', 'trouble'),
     TABLE(['Symptom', 'Likely cause', 'Check'], [
@@ -359,6 +397,7 @@ blocks = [
         ['**certificates** or EAP-TLS; long random PSKs only if you must', 'short, human-chosen PSKs'],
         ['short SA lifetimes, rekeying with new keys; DPD on', 'SAs that live for days'],
     ], 'Safe IPsec settings'),
+    P('''The VPN clients of Apple enforce a part of this table. Since macOS 26 and iOS 26 the IKEv2 client [no longer accepts](https://support.apple.com/en-us/124963) DES, 3DES, SHA-1 or Diffie-Hellman groups below 14, so a tunnel to an old gateway can stop working after an update; the remedy is to change the proposals on the gateway.'''),
     P('''For when to prefer WireGuard or an OpenVPN/TLS-based VPN over IPsec, and what each costs to configure, see the comparison in [the VPNs and Tunnels chapter](#vpn). IPsec's strength is interoperability: when the other end is a vendor router, firewall or cloud VPN gateway, it is usually the common language, and now you can read both its configuration and its packets.'''),
 
     EX('ipsec-ex-symptoms', 'Read the symptom', 'think',
@@ -420,11 +459,11 @@ terms = [
 ]
 
 CHAPTER = chapter('ipsec', 'IPsec in Depth',
-                  'Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, strongSwan configuration and troubleshooting',
-                  'tls', 120,
+                  'Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, configuration on strongSwan and Cisco, and troubleshooting',
+                  'tls', 110,
                   ['Say what ESP, AH and IKE each do, and how the policy and association databases decide what is protected',
                    'Draw transport-mode and tunnel-mode packets, and calculate ESP overhead, padding and the inner MTU',
                    'Walk through the four-message IKEv2 exchange, derive keys from a shared secret, and negotiate a proposal',
                    'Explain the anti-replay window, NAT traversal, DPD, and why a tunnel can be up and still carry nothing',
-                   'Configure and read a strongSwan site-to-site tunnel, diagnose the usual failures, and choose safe algorithms and authentication'],
+                   'Configure and read a strongSwan site-to-site tunnel, read an older one on a Cisco router, diagnose the usual failures, and choose safe algorithms and authentication'],
                   blocks, terms, part='sec', file='42.03-ipsec.gm')

@@ -665,11 +665,6 @@
    "file": "1330",
    "section": ""
   },
-  "rfdev-layers": {
-   "part": "rf",
-   "file": "1340",
-   "section": ""
-  },
   "lora": {
    "part": "rf",
    "file": "1350",
@@ -715,11 +710,6 @@
    "file": "1430",
    "section": ""
   },
-  "hack-identity": {
-   "part": "hack",
-   "file": "1440",
-   "section": ""
-  },
   "hack-ssh": {
    "part": "hack",
    "file": "1450",
@@ -738,11 +728,6 @@
   "hack-priv": {
    "part": "hack",
    "file": "1480",
-   "section": ""
-  },
-  "hack-modern": {
-   "part": "hack",
-   "file": "1490",
    "section": ""
   },
   "hack-blue": {
@@ -939,6 +924,11 @@
    "part": "ref",
    "file": "1880",
    "section": ""
+  },
+  "sec-access": {
+   "part": "sec",
+   "file": "1165",
+   "section": ""
   }
  },
  "sections": {
@@ -1090,7 +1080,8 @@
   "Planning": [
    "sec-threat",
    "netsec",
-   "sec-identity"
+   "sec-identity",
+   "sec-access"
   ],
   "Systems and applications": [
    "sec-web",
@@ -1118,7 +1109,6 @@
   "Low-power networks": [
    "ble",
    "lowpower",
-   "rfdev-layers",
    "lora",
    "rfdev-nrf"
   ],
@@ -1371,7 +1361,6 @@
   "sdr-signals": "Strength becomes yes or no, and long and short pulses become ones and zeros. That is the way from a radio wave to data.",
   "sdr-decode": "One message from an aircraft, 28 hexadecimal digits long. The last six tell you whether you may believe the others.",
   "rfdev-nrf": "The memory of the dongle, to scale. The program that lies at 0x1000 decides what the dongle is.",
-  "rfdev-layers": "Six letters, and what every layer adds to them on an encrypted Bluetooth link.",
   "rf-capstone": "Three instruments, three clocks. Two events that all of them noticed are enough to put everything on one line.",
   "pr-backup": "Two places, every day, with the older copies thinned out. The arrow back is the part that most people never try.",
   "pr-dns": "Every device asks your server first. Most questions go on, encrypted. Some get their answer from you, and some get none.",
@@ -1402,16 +1391,11 @@
   "next": "Nine tracks begin where this book ends. One of them is enough to start with.",
   "cheats": "Fifteen small things from these pages. You do not have to know them by heart, only that they are here.",
   "cisco": "One switch, three networks. The colour of a port says where a device belongs, and the trunk carries all three to the router.",
-  "fixes": "A message tells you what you see, not what it means. The step between the two is what this chapter shows for every error."
+  "fixes": "A message tells you what you see, not what it means. The step between the two is what this chapter shows for every error.",
+  "sec-access": "The login is genuine. That does not make every invoice hers."
  },
  "add": {
   "computers": {
-   "numbers": [
-    {
-     "apex": "float",
-     "about": "Step through how 0.15625 becomes sign, exponent and mantissa. Then type 0.1 in the free-play box and compare it with the value the machine really stores."
-    }
-   ],
    "kernel": [
     {
      "apex": "syscall",
@@ -1426,7 +1410,7 @@
      "about": "Type a message and watch TCP, IP and Ethernet each wrap it in a header. The checksums are real, so change one letter and look for the bytes that move."
     }
    ],
-   "link": [
+   "hubs-switches-and-broadcast-domains": [
     {
      "apex": "switch",
      "about": "Send a frame to a machine the switch has never heard from, then send the reply. The first is flooded to every port; the second goes to one."
@@ -1752,6 +1736,12 @@
      "apex": "aead",
      "about": "Reuse a nonce and see two messages leak each other. Then change one ciphertext bit and see the tag catch it."
     }
+   ],
+   "keys": [
+    {
+     "apex": "envelope",
+     "about": "Encrypt a file with a data key and wrap that key with a master key. Then rotate the master key and see how little has to be rewritten."
+    }
    ]
   },
   "crypto-asymmetric": {
@@ -1775,12 +1765,6 @@
     {
      "apex": "ecc",
      "about": "Walk from the base point one step at a time. Going forward is easy. Finding how many steps led to a given point is the hard problem."
-    }
-   ],
-   "hybrid": [
-    {
-     "apex": "envelope",
-     "about": "Encrypt a file with a data key and wrap that key with a master key. Then rotate the master key and see how little has to be rewritten."
     }
    ]
   },
@@ -1947,14 +1931,6 @@
     {
      "apex": "killchain",
      "about": "An intrusion needs every stage to work. Defend any one of them and see where the attack stops."
-    }
-   ]
-  },
-  "hack-modern": {
-   "oauth": [
-    {
-     "apex": "identity",
-     "about": "Compare the tokens a site can hand you: what each contains, who can read it and what stops a copy from being used."
     }
    ]
   },
@@ -2312,6 +2288,14 @@
        "text": "[P10: Something Is Wrong on This Machine](#itp-triage) is an incident in two parts: a password spray that succeeded, and a hijacked `PATH`. You preserve, contain, recover and report, in about 120 minutes. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes. The app iTERMiNAL is optional: every step also has an ordinary command."
       }
      ]
+    }
+   ]
+  },
+  "py-basics": {
+   "floats-are-binary-fractions": [
+    {
+     "apex": "float",
+     "about": "Step through how 0.15625 becomes sign, exponent and mantissa. Then type 0.1 in the free-play box and compare it with the value the machine really stores."
     }
    ]
   }

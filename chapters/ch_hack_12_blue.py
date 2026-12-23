@@ -1,6 +1,6 @@
 from lib import *
 
-# Ethical Hacking, chapter 12 of 12 (final). No new lab fixtures; this chapter is synthesis,
+# Ethical Hacking, chapter 10 of 10 (final). No new lab fixtures; this chapter is synthesis,
 # reporting practice, and the course capstone.
 
 blocks = [
@@ -17,7 +17,8 @@ blocks = [
         ['ARP snapshot and history change detector', '[Spoofing](#hack-spoof)', 'T1557, Adversary-in-the-Middle', 'a device claiming an identity that was not previously its own'],
         ['SQLi-pattern detector; IDOR/BOLA mismatch finder', '[Web and API](#hack-web)', 'T1190, Exploit Public-Facing Application', 'web requests that try to change structure or reach another user\'s data'],
         ['SUID/SGID baseline diff; PATH hijack-point finder', '[Privilege Escalation](#hack-priv)', 'T1548 / T1574, Abuse Elevation Control Mechanism / Hijack Execution Flow', 'new privileged binaries, or a search order an attacker could exploit'],
-        ['IAM wildcard-grant audit; container config audit; strict redirect-URI check', '[Modern Attack Surface](#hack-modern)', 'T1078.004, T1611, T1528', 'an over-broad cloud identity, a container built to escape, a token delivered to the wrong place'],
+        ['IAM wildcard-grant audit; container config audit', '[Privilege Escalation](#hack-priv/iam)', 'T1078.004 / T1611, Valid Accounts: Cloud Accounts / Escape to Host', 'an over-broad cloud identity, a container built to escape'],
+        ['Strict redirect-URI check', '[Authorisation and Sessions](#sec-access/redirect-uri)', 'T1528, Steal Application Access Token', 'a token delivered to the wrong place'],
     ], 'This course\'s detections, as an inventory'),
     P('''Read the third column as a question, not a label: *does something in my own environment actually generate the log, metric or event this detector needs?* A detection you cannot run is a line in a slide deck, not a control. Every row above was built from data the course gave you directly
     (a saved log, a snapshot, a configuration); a real environment\'s version of the same row needs you to first confirm the underlying visibility exists at all.'''),
@@ -173,8 +174,8 @@ blocks = [
             H3('2. Reconnaissance and enumeration'),
             P('''Collect what [OSINT](#hack-osint), [DNS](#hack-dns) and [Active Reconnaissance](#hack-enum) taught you to collect, even against a lab target: certificate names if any exist, open ports and services, directories and endpoints. Save every command's output.'''),
             H3('3. Pick two attack classes and follow them through'),
-            P('''Choose two different chapters' techniques (for example: a web/API weakness from [Web and API Attacks](#hack-web), and either an access-control audit from [SSH](#hack-ssh) or [privilege escalation](#hack-priv) on a VM, or a cloud/container misconfiguration you deliberately introduced in
-            [The Modern Attack Surface](#hack-modern)). For each, show the finding, your evidence, and what an attacker could actually do with it, not just that a flag was technically true.'''),
+            P('''Choose two different chapters' techniques (for example: a web/API weakness from [Web and API Attacks](#hack-web), and either an access-control audit from [SSH](#hack-ssh) or [privilege escalation](#hack-priv) on a VM, or a cloud/container misconfiguration you deliberately introduced, of the
+            kind [Privilege Escalation](#hack-priv/containers) audits). For each, show the finding, your evidence, and what an attacker could actually do with it, not just that a flag was technically true.'''),
             H3('4. Detect your own attack'),
             P('''For at least one of your two findings, build or reuse a detector from this course (the SQLi pattern check, the IDOR finder, the IAM auditor, or one of your own) and show it firing on the evidence you just produced. This is the loop the whole course has been building toward: '''
               '''attack, then prove the defender could have noticed.'''),
@@ -193,7 +194,7 @@ blocks = [
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Glossary and where to go from here', 'next'),
-    P('''That is the course: scope and law, reconnaissance, DNS, enumeration, SSH, spoofing, web and API attacks, privilege escalation, the modern cloud and supply-chain surface, and, in this chapter, turning all of it into detections and a report anyone can act on. Every chapter pointed back to an
+    P('''That is the course: scope and law, reconnaissance, DNS, enumeration, SSH, spoofing, web and API attacks, privilege escalation on a machine, in containers and in the cloud, and, in this chapter, turning all of it into detections and a report anyone can act on. Every chapter pointed back to an
     earlier one on purpose: the same handful of ideas (an unauthenticated first answer, a scope checked by prefix instead of exactly, a privilege granted a little too widely, a credential that outlives its usefulness) kept reappearing in new clothing, because that repetition **is** the actual skill,
     more than any single tool\'s flags.'''),
     P('''Next in the book are the [Field Projects](#itp-intro). They put the tools and the defender\'s routine of this course to work on thirteen real questions. After them, [the map](#pr-map) helps you choose among fourteen build projects, and two capstones bring the whole book together. [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) go deep on the tools this course leaned on. From here: the book\'s own [Where to Go From Here](#next) chapter has a general routine for continuing past any one topic. For this course specifically, hosted ranges (TryHackMe, Hack The Box, PortSwigger's Web Security Academy, OverTheWire) let you keep practising legally and for free;
@@ -215,7 +216,7 @@ terms = [
 
 CHAPTER = chapter('hack-blue', 'Defence and Reporting',
                   'A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end',
-                  'hack-modern', 150,
+                  'hack-priv', 150,
                   ['Map a detection you built in this course to the ATT&CK technique it watches for, and say what data source it needs',
                    'Rate a finding\'s severity from impact and likelihood using a simple, defensible rubric',
                    'Write a finding that states evidence, business impact and a specific fix, and order a report by severity',
