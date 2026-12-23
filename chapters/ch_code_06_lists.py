@@ -277,8 +277,7 @@ blocks = [
 
     H2('Where this goes next', 'next'),
     P('''A list finds things by **position**, and often that is not what you have. You know the name of a thing, and you want its details: the weight of the parcel labelled `A`, the address for a name. That is a
-    **look-up table**, the [next chapter](#code-dicts). Lists already appeared in the shell, where a list of words is what `for f in *.log` loops over ([Shell Scripting](#scripting)), and they carry on in the Python part
-    ([Python Data Structures](#py-data): slicing, comprehensions, sorting) and in JavaScript ([JavaScript in Depth](#js-deeper): `map`, `filter`, `reduce`).'''),
+    **look-up table**, the [next chapter](#code-dicts). Lists already appeared in the shell, where a list of words is what `for f in *.log` loops over ([Shell Scripting](#scripting)), and they carry on in the Python chapters ([Python Data Structures](#py-data): slicing, comprehensions, sorting) and in JavaScript ([JavaScript in Depth](#js-deeper): `map`, `filter`, `reduce`).'''),
 ]
 
 terms = [

@@ -260,7 +260,7 @@ blocks = [
     P('''A semantic tag names a source revision. A release adds notes and downloadable artifacts to a tag. GitHub Pages serves documentation from a configured source or Actions deployment. Dependabot proposes dependency updates; secret scanning helps detect exposed credentials, which should be revoked even if the commit is later rewritten.'''),
     P('[Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) describes the event filters, job permissions and matrix settings.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [zsh Fundamentals](#zsh-basics) starts the shell part of the book. Return to [Thinking Like a Programmer](#thinking) for local Git. Later, [Terraform](#terraform) applies the same review pattern to infrastructure plans, and the project [Ship It](#pr-ship) builds a complete release with Actions.'),
+    P('Your changes now pass a review and automatic checks before they are merged. What you need next is more programs worth reviewing. Next: [Getting Started with Python](#py-start) sets up the interpreter, the editor and a clean environment for each project. Return to [Thinking Like a Programmer](#thinking) for local Git. Later, [Terraform](#terraform) applies the same review pattern to infrastructure plans, and the project [Ship It](#pr-ship) builds a complete release with Actions.'),
 ]
 
 CHAPTER = chapter('github', 'GitHub: Pull Requests, Collaboration & Actions',

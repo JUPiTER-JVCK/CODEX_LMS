@@ -82,7 +82,7 @@
   },
   {
    "t": "p",
-   "text": "Take \"tell me whether my internet connection is working\". That is vague. Decompose it by the layers you met in [Computer networks](#networks):",
+   "text": "Take \"tell me whether my internet connection is working\". That is vague. Decompose it by the layers of a network, which [How Networks Work](#networks) explains later:",
    "line": 40
   },
   {
@@ -113,7 +113,7 @@
   },
   {
    "t": "p",
-   "text": "Each step is now small, testable on its own and independent enough to run in a different order. That list is the design of `netcheck.zsh`, which you build in [Scripting](#scripting). Notice that the decomposition also tells you how to *diagnose*: the first failing step is where to look.",
+   "text": "Each step is now small, testable on its own and independent enough to run in a different order. That list is the design of `netcheck.zsh`, which you built in [Scripting](#scripting). Notice that the decomposition also tells you how to *diagnose*: the first failing step is where to look.",
    "line": 48
   },
   {
@@ -2134,7 +2134,7 @@
    "task": [
     {
      "t": "p",
-     "text": "`usable_hosts(prefix)` should return the number of usable host addresses in an IPv4 network with the given prefix length (from [Addressing & Subnetting](#addressing): a /24 gives 254). It has bugs. Reproduce each failing case, isolate it, and fix the function. Remember that a /31 has 2 usable addresses and a /32 has 1.",
+     "text": "`usable_hosts(prefix)` should return the number of usable host addresses in an IPv4 network with the given prefix length (a /24 gives 254; [Addressing & Subnetting](#addressing) explains later where the number comes from). It has bugs. Reproduce each failing case, isolate it, and fix the function. Remember that a /31 has 2 usable addresses and a /32 has 1.",
      "line": 1
     }
    ],
@@ -2561,7 +2561,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Add `git config --global alias.lg \"log --oneline --graph --decorate --all\"` and use `git lg`. Put `check.zsh` into `~/bin` by symlink so it is on your `PATH`; you will learn how in [Scripting](#scripting).",
+       "text": "Add `git config --global alias.lg \"log --oneline --graph --decorate --all\"` and use `git lg`. Put `check.zsh` into `~/bin` by symlink so it is on your `PATH`, as you learned in [Scripting](#scripting).",
        "line": 1
       }
      ],
@@ -2572,7 +2572,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [GitHub](#github) takes the local history you just made to a place where others can see and review it. Then [your first zsh session](#zsh-basics) starts the shell part of the book: how the shell reads a command line, finds programs and expands what you type. After the shell comes the **Learn to Code** part, where you write real programs in Python and JavaScript with a robot you can watch, one idea at a time.",
+   "text": "Next: [GitHub](#github) takes the local history you just made to a place where others can see and review it. After it, [Getting Started with Python](#py-start) begins eight chapters that go much deeper into the language you used with Bit.",
    "line": 1215
   }
  ],
