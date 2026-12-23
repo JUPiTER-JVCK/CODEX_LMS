@@ -434,7 +434,7 @@ blocks = [
           Q('Five peaks move by 8 kHz. Why does a constant receiver error not explain it?', [('It would move all five equally', True), ('Receivers have no error', False), ('8 kHz is too small to see', False)], 'A constant offset cancels when you subtract.')),
 
     H2('Glossary and next steps'),
-    P('''You have turned samples into fields and fields into cautious claims. Next, a small dongle that follows two protocols from the inside: [Firmware on the nRF52840 Dongle](#rfdev-nrf).'''),
+    P('''You have turned samples into fields and fields into cautious claims. From here on a chip does the receiving and hands you finished frames. Next: [Wi-Fi: 802.11 and Its Security](#wifi) begins with the network you use every day, and asks who may join it and what protects the data in the air.'''),
 ]
 
 CHAPTER = chapter('sdr-decode', 'RF Decoding and Spectrum Measurements',

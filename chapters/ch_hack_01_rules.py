@@ -5,8 +5,8 @@ from lib import *
 
 blocks = [
     P('''This is the first of twelve chapters on **ethical hacking**: finding weaknesses in systems the way an attacker would, with the owner\'s permission, so that they can be fixed before someone else finds them.
-    The Networking and Security parts ([Packet Capture](#capture), [Ports and Scanning](#ports), TLS, firewalls) showed you how a network is meant to behave and how it is protected, from the defender\'s chair. This course turns the chair around for a while, and then turns it back,
-    because the only reason to learn an attack is to understand what stops it and what reveals it. You have already met the defender\'s side of the same tools: [Wireshark](#wireshark) and [Nmap](#nmap) in Networking, [Defending Your Mac and Servers](#defend) at the end of Security. Keep those three within reach; every chapter here comes back to them.'''),
+    The Networking, Cryptography and Defensive Security parts ([Packet Capture](#capture), [Ports and Scanning](#ports), TLS, firewalls) showed you how a network is meant to behave and how it is protected, from the defender\'s chair. This course turns the chair around for a while, and then turns it back,
+    because the only reason to learn an attack is to understand what stops it and what reveals it. You have already met the defender\'s side of the same tools: [Wireshark](#wireshark) and [Nmap](#nmap) in Networking, [Defending Your Mac and Servers](#defend) at the end of Defensive Security. Keep those three within reach; every chapter here comes back to them.'''),
     WIDGET('hkhero', ch='rules'),
     P('''Every chapter follows the same rhythm. You learn **how a protocol or tool is meant to work**, then **what that design quietly trusts**, then **how an attacker uses that trust** in a small realistic scenario with real tools on your own lab,
     and finally **what the defender can see and do**. Most weaknesses are not clever. They are a protocol doing exactly what it was designed to do, in a place where nobody checked whether the other party deserved to be believed.

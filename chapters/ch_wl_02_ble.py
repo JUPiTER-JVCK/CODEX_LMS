@@ -214,7 +214,7 @@ blocks = [
        '**Bonding and reconnection:** can a bonded phone be removed? Does reconnecting re-authenticate? Is there a factory-reset path that exposes the device?',
        '**Firmware:** are updates signed and checked, over a link that needs authentication?',
        '**Behaviour on error:** does a failed pairing or an oversize packet crash the device?'),
-    P('''[The testing chapter](#wltest) at the end of this section turns these into a checklist and a method. Next: the low-power mesh protocols that sit in smart homes, [Zigbee, Thread and Matter](#lowpower), which solve the same problems with a different radio, IP networking, and a commissioning step that is even more important, because the devices are meant to stay in a house for ten years.'''),
+    P('''[The testing chapter](#wltest) turns these into a checklist and a method. Next: the low-power mesh protocols that sit in smart homes, [Zigbee, Thread and Matter](#lowpower), which solve the same problems with a different radio, IP networking, and a commissioning step that is even more important, because the devices are meant to stay in a house for ten years.'''),
 
     EX('ble-ex-ad', 'Parse the advertising data', 'py',
        '''Advertising data is a list of AD structures, each `length, type, value` where `length` counts the type byte plus the value. Write `parse_ad(data)` that returns a list of `(type, value_bytes)` and use it on the lock\'s advertising data, `02 01 06 08 09 4c 61 62 4c 6f 63 6b 03 03 0f 18`. Print the device name (type `0x09`) decoded as text.''',

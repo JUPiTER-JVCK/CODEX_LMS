@@ -496,7 +496,7 @@ blocks = [
           Q('Your 6 GHz capture is empty. What do you check first?', [('Whether this computer is allowed and able to listen there', True), ('Whether the access point is broken', False), ('Whether 6 GHz exists', False)], 'Test the instrument before the network.')),
 
     H2('Glossary and next steps'),
-    P('''Wi-Fi adapters give you frames and hide the radio signal. [SDR Fundamentals](#sdr-basics) goes one level down, to the samples.'''),
+    P('''You know what a Wi-Fi adapter hears, what it misses and what it only claims. Next: [Bluetooth and Bluetooth Low Energy](#ble) moves to devices with a tiny battery, no screen and no keyboard for a password. A Wi-Fi adapter hides the radio signal below its frames. [SDR Fundamentals](#sdr-basics) shows that level, the samples.'''),
 ]
 
 CHAPTER = chapter('rfdev-wifimon', 'Capture, Monitor Mode and Injection: Capabilities and Limits',
