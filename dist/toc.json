@@ -707,17 +707,17 @@
     },
     {
      "id": "space",
-     "text": "Size and space",
+     "text": "File size and free space",
      "level": 2
     },
     {
      "id": "find",
-     "text": "Finding things",
+     "text": "Finding files by name, type and size",
      "level": 2
     },
     {
      "id": "helpers",
-     "text": "Opening, clipboard and path pieces",
+     "text": "Opening files and copying paths",
      "level": 2
     },
     {
@@ -732,7 +732,7 @@
     },
     {
      "id": "recipes",
-     "text": "Recipes: files in pipelines",
+     "text": "Using files in pipelines",
      "level": 2
     },
     {
@@ -746,13 +746,23 @@
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real: permissions, attributes and a checksum",
+     "id": "commands",
+     "text": "Command reference",
      "level": 2
     },
     {
      "id": "sim",
      "text": "Try it in the practice terminal",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: permissions, attributes and a checksum",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -1971,17 +1981,17 @@
    "sections": [
     {
      "id": "code",
-     "text": "What code is, really",
+     "text": "Programs and instructions",
      "level": 2
     },
     {
      "id": "bit",
-     "text": "Meet Bit",
+     "text": "What Bit can do in Gridtown",
      "level": 2
     },
     {
      "id": "first",
-     "text": "Your first program",
+     "text": "Your first program with `print` and `console.log`",
      "level": 2
     },
     {
@@ -2005,13 +2015,18 @@
      "level": 2
     },
     {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
     },
     {
      "id": "next",
-     "text": "Where this goes next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -2040,22 +2055,22 @@
     },
     {
      "id": "box",
-     "text": "A box with a label",
+     "text": "Assignment and the labelled box",
      "level": 2
     },
     {
      "id": "kinds",
-     "text": "Kinds of values",
+     "text": "Types of value",
      "level": 2
     },
     {
      "id": "use",
-     "text": "Using the boxes",
+     "text": "Arithmetic, f-strings and template literals",
      "level": 2
     },
     {
      "id": "change",
-     "text": "Changing a box",
+     "text": "Updating a variable",
      "level": 2
     },
     {
@@ -2069,13 +2084,18 @@
      "level": 2
     },
     {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
     },
     {
      "id": "next",
-     "text": "Where this goes next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],

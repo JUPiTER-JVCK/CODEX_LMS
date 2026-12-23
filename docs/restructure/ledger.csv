@@ -200,3 +200,59 @@ thinking-ex-fix-the-broken-pipeline,exercise,thinking/practice,thinking/practice
 39405abde5c4,paragraph,github/repository,github/repository,merged,The same story stands in places-and-pointers; its question stays
 2287b596c084,code,github/repository,github/git,merged,The figure of the three places stands there and the table in places-and-pointers adds the push
 github-project,project,github/practice,github/practice,changed,Links the workflow that it needs
+413d53a93867,code,files/layout,files/layout,merged,E047 places ls and ping under /bin and /sbin in the Mac directory diagram
+c757d930da8b,table,files/layout,files/layout,merged,E047 names the full macOS paths for ls and cat and grep
+02477ad89d64,table,files/paths,files/paths,merged,E047 uses /bin/ls as the absolute path example
+cmd-cp cp,card,files/paths,files/commands,changed,E046 new destination permissions derive from the source mode and umask
+cmd-ls ls,card,files/paths,files/commands,changed,British spelling for colour in the flag explanation
+cmd-less less,card,files/view,files/commands,changed,British spelling for colour in prose only
+files-ex-reorganize-a-copy-with-globs,exercise,files/practice,files/practice,changed,British spelling in the exercise title with ID and task retained
+8d5c824276e3,paragraph,files,files,merged,Use a colleague’s log request to introduce paths and the lab
+ef63a6640f2c,paragraph,files/layout,files/layout,merged,Explain the single root through the Mac directory tree
+2192aa0bf446,paragraph,files/paths,files/paths,merged,Define a path before comparing the two forms
+2161879c0297,list,files/paths,files/paths,merged,Contrast leading slashes and current-directory resolution explicitly
+2f342cd45fb7,paragraph,files/paths,files/paths,merged,Connect special names to the examples in the table
+035d979bf20f,paragraph,files/paths,files/paths,merged,Explain hidden names alongside directory listings
+1e9ecec891db,paragraph,files/paths,files/paths,merged,Keep path manipulation with its tools
+05f06ec4cf27,paragraph,files/paths,files/paths,merged,Relate ls columns to the worked example
+ecf1b040062a,paragraph,files/find,files/find,merged,"Compare name search, metadata and indexing"
+6bf86710a33f,paragraph,files/archives,files/archives,merged,Separate archiving from compression and integrity checking
+3a7fb8a5e315,paragraph,files/perms,files/perms,merged,"Explain owner, group and other through the ordinary mode bits"
+f81415649ae1,paragraph,files/perms,files/perms,merged,Include search permission when explaining directory deletion
+1ea09fa1a669,paragraph,files/perms,files/perms,merged,Show how three bits give each octal digit
+4478a9ff170a,paragraph,files/perms,files/perms,merged,Read each permission group from the listing
+c5f159fee24b,paragraph,files/perms,files/perms,merged,Tie the fourth digit to the affected class
+93a38925d330,paragraph,files/perms,files/perms,merged,Distinguish the special bit from the execute bit
+7c6547110184,paragraph,files/perms,files/perms,merged,Locate the special bits in the mode string
+47fd793a0833,paragraph,files/recipes,files/recipes,merged,Explain the data that each stage actually produces
+7b77dd948071,paragraph,files/recipes,files/recipes,merged,Give the pipeline examples a concrete purpose
+1c922a9b812c,paragraph,files/practice,files/next,merged,Consolidate the links to pipes and text into one ending
+d43cca8e67f0,paragraph,files/real,files/real,merged,Use a matching local file and skip missing examples
+e2ba590cf8b0,paragraph,files/real,files/real,merged,Qualify quarantine behaviour and explain the observed metadata
+a718cd5eb75b,paragraph,files/real,files/real,merged,Check the digest against a separate trusted source
+05dc9574af98,paragraph,files/sim,files/sim,merged,Retain the simulation and move the transition to the ending
+653293460d07,paragraph,code-hello,code-hello,merged,Open with Bit’s ambiguous directions and preserve the beginner entry point
+f6ec135c6cf3,paragraph,code-hello,code-hello,merged,Use shell scripts as a comparison without assuming prior programming
+8dc2ad11de1a,callout,code-hello,code-hello,merged,Allow one language or a comparison of both
+be99b49f77d2,paragraph,code-hello/code,code-hello/code,merged,Distinguish the program from its written instructions
+94ba9e2e4ff3,paragraph,code-hello/first,code-hello/first,merged,Teach the first output without claiming everyone starts this way
+a9a16e0b9752,paragraph,code-hello/first,code-hello/first,merged,Contrast sequential execution with later control flow
+4a8b00ffdf3e,paragraph,code-hello/watch,code-hello/watch,merged,Explain why final output alone hides the steps
+6bbdd0da54d2,paragraph,code-hello/moves,code-hello/moves,merged,Give directions from Bit’s point of view
+7571aff74fce,paragraph,code-hello/bugs,code-hello/bugs,merged,Teach prediction without revealing the mission solution
+dfe0fe4af485,paragraph,code-hello/two,code-hello/two,merged,E057 allow comparison without assuming both programs were written
+2f4b1709950e,paragraph,code-hello/two,code-hello/two,merged,Preserve the language choice and readiness for the next example
+5e0d7913d293,paragraph,code-vars,code-vars,merged,Start from the energy reading that must be remembered
+6750a5994491,paragraph,code-vars/why,code-vars/why,merged,Connect the concrete example to storing a value
+12f26a547e8c,paragraph,code-vars/box,code-vars/box,merged,Explain assignment and the difference between let and const
+087b5431647b,paragraph,code-vars/kinds,code-vars/kinds,merged,E059 count all five entries and explain string concatenation
+df5ca9564161,callout,code-vars/kinds,code-vars/kinds,merged,Distinguish quoted numbers and point to conversion in the next section
+7e3424b52818,paragraph,code-vars/use,code-vars/use,merged,Explain variable lookup wherever a value fits
+2334ea2763c7,paragraph,code-vars/use,code-vars/use,merged,Contrast f-strings and JavaScript template literals
+2ce4402bae08,paragraph,code-vars/use,code-vars/use,merged,Show expression evaluation before formatting
+1a7712790fc1,paragraph,code-vars/change,code-vars/change,merged,Separate the displayed prediction from an actual update
+febf3ee2a361,paragraph,code-vars/names,code-vars/names,merged,Make readable names part of following the changing value
+f11aebc8e6ac,list,code-vars/names,code-vars/names,merged,E058 distinguish reserved words from shadowing a built-in
+74fab17ca92d,paragraph,code-vars/bit,code-vars/bit,merged,Use readings before and after Bit moves
+b4e37d28ef39,paragraph,code-vars/bit,code-vars/use,merged,Move the explanation with the conversion examples
+3a6098d82220,paragraph,code-vars/next,code-vars/next,merged,Connect the fixed sequence to a choice based on remaining energy
