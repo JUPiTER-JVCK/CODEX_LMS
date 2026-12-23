@@ -1,24 +1,27 @@
 from lib import *
 
 blocks = [
-    P('''In the last chapter Bit did what you said and then forgot all about it. That is fine for walking down a corridor and useless for
-    anything else. How much energy is left? What was the starting square? What did the user type? A program needs somewhere to keep
-    answers while it works. This chapter is about the oldest and most important idea in code: the **variable**, a box with a label on
-    it, where the program keeps a value so it can use it again.'''),
+    P('''In the last chapter Bit could cross a corridor without remembering where it started. Suppose you want Bit to report how much energy it used.
+    It can tell you how much it has left, but how much did it have when it set off? You need to keep that first reading
+    until the end of the journey.'''),
+    P('''A program might also need to remember the starting square or what a user typed. One of the most useful ideas in programming helps here. A **variable**
+    gives a value a name so the program can use it again. Picture a box with a label on it.'''),
 
     H2('Why programs need memory', 'why'),
-    P('''Think of the jars in a kitchen. The label on the jar says `sugar`. You do not need to remember where the sugar is or how much
-    there is: you ask for "the sugar" by name and take what is inside. Tomorrow the jar may hold different sugar, and the label
-    still works. A variable is a jar like that. The **name** is the label, and the **value** is what is inside right now.'''),
+    P('''Think of a jar labelled `sugar`. You can ask for the sugar by name without knowing where the jar is or how much it
+    contains. Refill it tomorrow and the same label still works. With a variable the **name** is the label and the **value**
+    is what’s inside right now.'''),
     CALLOUT('why', 'Why variables exist', '''Two jobs. First, **remembering**: a program works in steps, and the answer to step 3 is needed in step 9, so it has to be
     put somewhere. Second, **naming**: if the number 20 appears in forty places and the rule changes to 25, you have to find and
     change forty numbers and you will miss one. If the rule lives in one box called `energy`, you change one line. A good name also
     tells the next reader what the number *means*, which `20` never can.'''),
 
-    H2('A box with a label', 'box'),
-    P('''You make a variable by choosing a name and putting a value in it with `=`. This is called **assignment**. The step-through below
-    makes three boxes. Watch the Memory panel: each box appears the moment its line has run, and the picture of the value tells you
-    what *kind* of value it is (more on that in a moment).'''),
+    H2('Assignment and the labelled box', 'box'),
+    P('''Give the box a name and put a value in it with `=`. This instruction is called **assignment**. In Python,
+    `energy = 20` gives the name `energy` its first value. In JavaScript, `let energy = 20` introduces the name and sets
+    its value. With `let` you can assign a new value later. Use `const` instead when you want to prevent reassignment.'''),
+    P('''Step through the next program. Each of the three boxes appears in **Memory** as its line runs. Look at the
+    picture inside each one. What does it tell you about the kind of value the box holds?'''),
     STEP('Putting things in boxes',
          '''
          robot = "Bit"
@@ -44,9 +47,10 @@ blocks = [
     left*. Read it as "energy becomes 20". The arrow only goes one way, which is why `20 = energy` is an error. When you need to *ask* whether two things are
     equal, there is a different symbol (`==`, in [the next chapter](#code-decide)).'''),
 
-    H2('Kinds of values', 'kinds'),
-    P('''Every value has a **type**, a kind of thing it is, and the kind decides what you can do with it. You can add two numbers but
-    not two sentences. You can shout a piece of text but not a number. The four kinds you will use constantly:'''),
+    H2('Types of value', 'kinds'),
+    P('''Each picture gives you a clue about the **type** of a value. Its type tells you which operations make sense.
+    You can add two numbers to get a total or join two sentences to make a longer piece of text. You can turn text into
+    capital letters. What would that mean for a number? The table shows five kinds of value you’ll encounter.'''),
     TABLE(['Kind', 'What it holds', 'Python', 'JavaScript', 'Picture in Memory'], [
         ['Whole number', 'counting things: 0, 7, -3', '`7`', '`7`', 'a number tile'],
         ['Decimal number', 'measuring things: 2.5', '`2.5`', '`2.5`', 'a number tile'],
@@ -75,14 +79,16 @@ blocks = [
           3: 'Text. Quotation marks are what tell the computer "this is words, not a name".', 4: 'A yes/no value, drawn as a switch.',
           5: '"Nothing yet": the box exists but has no real value. Python calls it `None`, JavaScript `null`.',
           6: 'Only text is printed here, but all five boxes stay in memory.'}),
-    CALLOUT('deep', 'Text that looks like a number', '''`"5"` (with quotation marks) is **text** that happens to be the character 5. `5` is the number. They look alike on the screen and
-    behave differently: adding two numbers gives a number, and the two languages disagree about what happens when you mix them. See
-    the "Python refuses; JavaScript guesses" box after the missions.'''),
+    CALLOUT('deep', 'Text that looks like a number', '''With quotation marks, `"5"` is a piece of text containing the character 5.
+    Without them, `5` is a number. They look alike on the screen. Try mixing text and numbers in the next section
+    to see where Python and JavaScript disagree.'''),
 
-    H2('Using the boxes', 'use'),
-    P('''Once a value is in a box you use it by writing the name. Anywhere you could write a value you can write a box: the computer
-    swaps in what is inside. Combining values with operators (`+`, `-`, `*`) is called an **expression**; the computer works the
-    expression out and you can store the result in another box. Try the program, then change the numbers and run it again.'''),
+    H2('Arithmetic, f-strings and template literals', 'use'),
+    P('''Once you know which boxes contain numbers, you can calculate with them. Wherever an expression needs a value,
+    you can write the variable’s name and the computer will look up its value. The symbols `+`, `-` and `*` are **operators**. Each tells the computer what to do with the values on either side.'''),
+    P('''An **expression** is something the computer can work out to give a value. For example, `parcels * weight` gives you
+    the total weight of a load of identical parcels. You can store that result in another box. Try the program, then change
+    the numbers and run it again.'''),
     TRY('Arithmetic with boxes',
         '''
         parcels = 7
@@ -110,9 +116,9 @@ blocks = [
         ['power', '`**`', '`2 ** 3` is 8 in both'],
         ['whole-number division', '`//` in Python', 'JavaScript: `Math.floor(a / b)`'],
     ], 'Arithmetic'),
-    P('''Text has its own tools. The most useful is putting values *inside* a sentence. Python calls it an **f-string** (put an `f` in
-    front of the quotation marks) and JavaScript a **template literal** (use backticks). In both, a name in curly braces is replaced by
-    what is in the box.'''),
+    P('''How would you put the result inside a sentence? In Python, put an `f` before the quotation marks to make an
+    **f-string**. Write `{energy}` where you want the value of `energy` to appear. In JavaScript, use backticks to make
+    a **template literal** and write `${energy}`. Notice the dollar sign before the opening brace in JavaScript.'''),
     STEP('Building a sentence',
          '''
          robot = "Bit"
@@ -142,13 +148,34 @@ blocks = [
         console.log(`${robot} has ${energy} energy left`);
         console.log(`After one move: ${energy - 1}`);
         '''),
-    P('''Inside the braces you can put a whole expression, not just a name, as the second line shows.'''),
+    P('''The second line of output shows what happens when you put a whole expression inside the braces. The computer
+    does the subtraction before it puts the answer into the sentence. What happens if you try to add a number directly to text?'''),
 
-    H2('Changing a box', 'change'),
-    P('''The word *variable* means that the contents can **vary**. Put a new value in a box and the old one is gone. The common pattern
-    is to compute the new value *from* the old one: `energy = energy - 1`. This is not a claim that a number equals itself minus
-    one. It says: look in the box, subtract one, put the answer back in the same box. The shorter `energy -= 1` does the same and
-    works in both languages. Step through Bit's morning and watch the one box change.'''),
+    CALLOUT('gotcha', 'Python refuses; JavaScript guesses', '''What should `"5" + 1` do: add, or join? Python says it does not know and stops with a **TypeError**. JavaScript guesses
+    and gives the text `"51"`. Neither is wrong, but the difference catches people who learn one language and move to the other. The safe habit in both is to **convert on purpose**
+    (`int("5")` in Python, `Number("5")` in JavaScript) and to keep numbers and text apart.'''),
+    TRY('Convert on purpose',
+        '''
+        text = "5"
+        number = int(text) + 1
+        print(number)
+        print(text + "1")
+        ''',
+        '''
+        const text = "5";
+        const number = Number(text) + 1;
+        console.log(number);
+        console.log(text + "1");
+        '''),
+    P('''The first output line shows a sum because you converted the text to a number before adding. The second shows
+    two characters side by side. In both languages, `+` joins two pieces of text.'''),
+
+    H2('Updating a variable', 'change'),
+    P('''The sentence about Bit’s next move showed you what its energy would be. The value in `energy` stayed the same.
+    To change it, assign the result back to the same box. That’s why we call it a *variable*. The contents can **vary**.'''),
+    P('''Read `energy = energy - 1` from the right. Look up the current value, subtract one and put the answer back in
+    `energy`, replacing the old value. The line gives an instruction. It makes no claim that a number equals itself minus one.
+    The shorter `energy -= 1` works in both languages. Step through Bit’s morning and watch that one box change.'''),
     STEP('One box, many values',
          '''
          energy = 10
@@ -171,12 +198,13 @@ blocks = [
     can read code. When you are wrong, the stepper shows exactly which instruction did something you did not expect.'''),
 
     H2('Choosing good names', 'names'),
-    P('''The computer does not care what you call a box, as long as you follow a few rules. People do care. A program is read many more
-    times than it is written, mostly by you in three weeks' time, so the name is the best documentation you will ever write.'''),
-    UL('Use letters, digits and underscores; no spaces; do not start with a digit (`2fast` is an error).',
-       'Names are **case sensitive**: `energy`, `Energy` and `ENERGY` are three different boxes. This is a classic source of bugs.',
-       'Python programmers write `snake_case` (words joined by underscores, `max_energy`); JavaScript programmers write `camelCase` (`maxEnergy`). The language does not force it; everyone expects it.',
-       'Avoid words the language already uses (`print`, `class`, `for`, `if`), because shadowing them causes confusing errors.'),
+    P('''The name `energy` makes it easy to follow the changes in that box. A program is read many more times than it is
+    written, often by you three weeks later. Give yourself a clue about what you meant.'''),
+    UL('Use letters, digits and underscores without spaces. Do not start with a digit (`2fast` is an error).',
+       'Names are **case sensitive**. The computer treats `energy`, `Energy` and `ENERGY` as three different names. Mixing them up is a common source of bugs.',
+       'Python programmers usually join words with underscores, as in `max_energy` (`snake_case`). JavaScript programmers usually capitalise each word after the first, as in `maxEnergy` (`camelCase`). These are conventions you can follow to help other readers.',
+       'Both languages reserve words such as `class`, `for` and `if`. Trying to use one as a variable name gives you a syntax error.',
+       'Python lets you name a variable `print`, but then that name hides the built-in function. This is called **shadowing**. Choose a different name so you can still use `print` to show a result.'),
     TABLE(['Poor', 'Better', 'Why'], [
         ['`x`', '`energy`', 'says what it holds'],
         ['`e2`', '`energy_after_trip`', 'says which energy, and when'],
@@ -186,9 +214,9 @@ blocks = [
     ], 'Names that explain themselves'),
 
     H2('Bit remembers', 'bit'),
-    P('''Bit can tell you how much energy it has: `battery_level()` in Python, `batteryLevel()` in JavaScript, and it can speak with `say(...)`.
-    Both of these are used in the missions below. A `say` shows text, so numbers have to be turned into text first, and that is
-    exactly what an f-string or a template literal is for.'''),
+    P('''Try your names on a journey with Bit. Ask for the battery level with `battery_level()` in Python or `batteryLevel()`
+    in JavaScript. Keep the answer in a variable. Bit can speak with `say(...)`, which displays text. To include a number in a message,
+    you need to turn it into text first. An f-string or a template literal does that for you as it builds the message.'''),
     BITGRID('code-2-report', 'Mission 1: report in',
             'Bit must report its energy. Store the battery level in a box called `energy`, then make Bit say exactly `Energy: 20`.',
             '''
@@ -225,24 +253,9 @@ blocks = [
             hint='Ask for the battery level *before* the first move and keep it in `start`. After the last move, subtract the new level from `start`.',
             tools=['move', 'say', 'battery']),
 
-    CALLOUT('gotcha', 'Python refuses; JavaScript guesses', '''What should `"5" + 1` do: add, or join? Python says it does not know and stops with a **TypeError**. JavaScript guesses
-    and gives the text `"51"`. Neither is wrong, but the difference catches people who learn one language and move to the other. The safe habit in both is to **convert on purpose**
-    (`int("5")` in Python, `Number("5")` in JavaScript) and to keep numbers and text apart.'''),
-    TRY('Convert on purpose',
-        '''
-        text = "5"
-        number = int(text) + 1
-        print(number)
-        print(text + "1")
-        ''',
-        '''
-        const text = "5";
-        const number = Number(text) + 1;
-        console.log(number);
-        console.log(text + "1");
-        '''),
-    P('''The first `print` adds, because the text was turned into a number first. The second joins, because both are text. In both
-    languages, `+` on two pieces of text means "stick them together".'''),
+    H2('Common mistakes', 'mistakes'),
+    P('''If Bit reports no energy used, check when you took the first reading. You need the value from before the first move.
+    Keep it in a separate box so that you can compare it with the reading after the last move.'''),
 
     H2('Practice', 'practice'),
     EX('code-2-ex-swap', 'Swap two boxes', 'py',
@@ -280,11 +293,11 @@ blocks = [
             [('An error: names are case sensitive, so `energy` was never made', True), ('It prints 5', False), ('It prints 0', False), ('It prints nothing', False)],
             '`Energy` and `energy` are different names. Spelling the capital letters wrongly is one of the most common bugs for new programmers.')),
 
-    H2('Where this goes next', 'next'),
-    P('''Boxes can hold values, but so far every instruction runs no matter what. [The next chapter](#code-decide) teaches Bit to look at what
-    is in a box (or in front of it) and **decide**. You have already used variables in the shell, where `export PATH=...` and `name=Bit`
-    are the same idea ([Shell Scripting](#scripting)), and you will see them again in [Python Basics](#py-basics), which goes deeper into
-    numbers, text and their quirks.'''),
+    H2('Key terms and what comes next', 'next'),
+    P('''You can see the same idea in [Shell Scripting](#scripting) with `export PATH=...` and `name=Bit`.
+    Later, [Python Basics](#py-basics) takes a closer look at numbers, text and their quirks.'''),
+    P('''So far, your programs give Bit the same instructions every time. What if the next move would take
+    its last unit? In [Decisions](#code-decide) you’ll use what’s in a box or in front of Bit to choose the next step.'''),
 ]
 
 terms = [
@@ -312,3 +325,11 @@ CHAPTER = chapter('code-vars', 'Variables and Values',
                    'Choose clear names for boxes in the style each language expects',
                    'Read a program by tracking what each box holds after every line'],
                   blocks, terms, level='basics', part='code', file='11.02-code-vars.gm')
+
+CHAPTER['needs'] = ['code-hello']
+CHAPTER['summary'] = [
+    'A variable gives a value a name so you can use it again.',
+    'Assignment works out the expression on the right before putting the result in the box on the left.',
+    'Check the types of the values you combine and convert them deliberately when you need to.',
+    'Use an f-string in Python or a template literal in JavaScript to put a value into a sentence.',
+]
