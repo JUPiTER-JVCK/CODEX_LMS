@@ -267,195 +267,6 @@
    "line": 92
   },
   {
-   "t": "cmd",
-   "name": ">",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Redirect a command's standard output into a file, replacing whatever the file held.",
-   "syntax": "command > file",
-   "how": [
-    {
-     "t": "p",
-     "text": "The shell opens `file` for writing before the command starts, creating it or truncating it to zero bytes, and points fd 1 at it. Because the truncation happens first, `sort data.txt > data.txt` empties the file before `sort` reads a single line. Write to a new file, then `mv` it over the original.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Only stdout is captured. Anything the program prints to stderr still reaches the terminal unless you also redirect fd 2.",
-     "line": 3
-    }
-   ],
-   "tags": [],
-   "see": [
-    ">>",
-    "tee",
-    "2>&1"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Save a long listing to a file",
-     "code": "ls -l {{dir}} > {{outfile}}",
-     "out": "",
-     "anat": null,
-     "line": 106
-    },
-    {
-     "kind": "ex",
-     "desc": "Create an empty file, or empty an existing one",
-     "code": "> {{outfile}}",
-     "out": "",
-     "anat": null,
-     "line": 108
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show the five biggest files on screen and keep a copy",
-     "code": "ls -lS {{dir}} | head -5 | tee {{outfile}}",
-     "out": "",
-     "anat": null,
-     "line": 110
-    }
-   ],
-   "gotchas": [
-    "`>` overwrites without asking. `setopt NO_CLOBBER` in zsh turns that into an error; `>|` overrides the protection for one command."
-   ],
-   "notes": [],
-   "line": 97,
-   "id": "op-redirect-out"
-  },
-  {
-   "t": "cmd",
-   "name": ">>",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Append a command's standard output to the end of a file, creating it if needed.",
-   "syntax": "command >> file",
-   "how": [
-    {
-     "t": "p",
-     "text": "Same as `>` but the file is opened in append mode: existing contents stay, and every write lands at the current end of the file. This makes `>>` the right tool for logs and for building a file one command at a time.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Add a timestamped line to a log",
-     "code": "echo \"backup finished $(date)\" >> {{logfile}}",
-     "out": "",
-     "anat": null,
-     "line": 123
-    },
-    {
-     "kind": "pipe",
-     "desc": "Append only the failed requests from today's log to an archive",
-     "code": "grep ' 404 ' {{logfile}} >> not-found.txt",
-     "out": "",
-     "anat": null,
-     "line": 125
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 116,
-   "id": "op-redirect-append"
-  },
-  {
-   "t": "cmd",
-   "name": "<",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Feed a file to a command's standard input.",
-   "syntax": "command < file",
-   "how": [
-    {
-     "t": "p",
-     "text": "The shell opens `file` for reading and points fd 0 at it, so the command behaves as if you had typed the file's contents. Many tools accept a filename argument instead (`sort ips.txt`), but `<` works for programs that only read stdin, and it keeps the filename out of the output: `wc -l < ips.txt` prints just a number, while `wc -l ips.txt` also prints the name.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Count lines without the file name",
-     "code": "wc -l < {{file}}",
-     "out": "",
-     "anat": null,
-     "line": 136
-    },
-    {
-     "kind": "pipe",
-     "desc": "Sort a file and keep only unique lines",
-     "code": "sort < {{file}} | uniq",
-     "out": "",
-     "anat": null,
-     "line": 138
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 129,
-   "id": "op-redirect-in"
-  },
-  {
-   "t": "cmd",
-   "name": "2>&1",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Point stderr at wherever stdout currently points, so both streams travel together.",
-   "syntax": "command > file 2>&1      or      command 2>&1 | next",
-   "how": [
-    {
-     "t": "p",
-     "text": "`n>&m` duplicates file descriptor `m` onto `n`. With `2>&1`, fd 2 becomes a copy of fd 1 *as it is at that moment*, which is why it must come after `> file`. Without a file redirection it merges stderr into the pipe, so the next command sees errors too. zsh and bash also offer `|&` as shorthand for `2>&1 |`, and `&>` for `> file 2>&1`.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Log everything a script prints",
-     "code": "./backup.zsh > backup.log 2>&1",
-     "out": "",
-     "anat": null,
-     "line": 149
-    },
-    {
-     "kind": "ex",
-     "desc": "Same thing with the shorthand",
-     "code": "./backup.zsh &> backup.log",
-     "out": "",
-     "anat": null,
-     "line": 151
-    },
-    {
-     "kind": "pipe",
-     "desc": "Search errors and normal output together",
-     "code": "ping -c 1 {{host}} 2>&1 | grep -E -i 'unknown|cannot|ttl'",
-     "out": "",
-     "anat": null,
-     "line": 153
-    }
-   ],
-   "gotchas": [
-    "`cmd 2>&1 > file` does not do what it looks like: stderr is copied to the old stdout (the terminal) before stdout moves to the file."
-   ],
-   "notes": [],
-   "line": 142,
-   "id": "op-dup-stderr"
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Pipes: connecting stdout to stdin",
@@ -696,288 +507,6 @@
    "line": 230
   },
   {
-   "t": "cmd",
-   "name": "xargs",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Read items from stdin and run another command with those items as its arguments.",
-   "syntax": "xargs [-n max-args] [-I replstr] [-P max-procs] [-0] [-t] command [initial-args]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`xargs` is the adapter between \"lines on stdin\" and \"arguments on a command line\". It splits its input on whitespace (or newlines, with `-I`, or NUL bytes, with `-0`), then calls `command` with as many items as fit. With no command it runs `echo`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Three modes cover nearly all use: batch mode (default, many items per call), one-at-a-time (`-n 1`), and placeholder mode (`-I {}`, where each input line replaces `{}` in the command, one call per line).",
-     "line": 3
-    }
-   ],
-   "tags": [],
-   "see": [
-    "find",
-    "$( )",
-    "tee"
-   ],
-   "flags": [
-    {
-     "f": "-n N",
-     "d": "Use at most N arguments per command invocation (`-n 1` runs the command once per item)."
-    },
-    {
-     "f": "-I {}",
-     "d": "Replace every `{}` in the command with each input line; implies one line per call."
-    },
-    {
-     "f": "-0",
-     "d": "Input items are separated by NUL bytes, not whitespace. Pair it with `find -print0` so names with spaces survive."
-    },
-    {
-     "f": "-P N",
-     "d": "Run up to N commands in parallel. Output from parallel jobs can interleave."
-    },
-    {
-     "f": "-t",
-     "d": "Print each command to stderr before running it. Great for debugging a pipeline."
-    },
-    {
-     "f": "-p",
-     "d": "Ask for confirmation before each command."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Ping each host in a list once",
-     "code": "xargs -n 1 ping -c 1 < hosts.txt",
-     "out": "",
-     "anat": null,
-     "line": 252
-    },
-    {
-     "kind": "pipe",
-     "desc": "Delete every .tmp file under a folder, safely handling spaces in names",
-     "code": "find {{dir}} -name '*.tmp' -print0 | xargs -0 rm",
-     "out": "",
-     "anat": null,
-     "line": 254
-    },
-    {
-     "kind": "pipe",
-     "desc": "Resolve every domain in hosts.txt and show the first IP for each",
-     "code": "cat hosts.txt | xargs -I {} sh -c 'printf \"%s \" {}; dig +short {} | head -1'",
-     "out": "",
-     "anat": [
-      {
-       "tok": "xargs",
-       "exp": "the adapter program"
-      },
-      {
-       "tok": "-I {}",
-       "exp": "placeholder: each input line is substituted for {}"
-      },
-      {
-       "tok": "sh -c",
-       "exp": "a shell to run the quoted script, so the pipe inside works per item"
-      },
-      {
-       "tok": "'printf \"%s \" {}; dig +short {} | head -1'",
-       "exp": "the command template; {} becomes the host name"
-      }
-     ],
-     "line": 256
-    }
-   ],
-   "gotchas": [
-    "With empty input, macOS (BSD) `xargs` runs nothing, but GNU `xargs` on Linux runs the command once anyway unless you pass `-r`. Scripts meant for both should pass `-r`; macOS accepts it and ignores it.",
-    "Putting `{}` inside an `sh -c '...'` string splices the input text into shell code. Only do that with data you trust.",
-    "Names containing spaces or quotes split into several arguments unless you use `-0` with NUL-separated input."
-   ],
-   "notes": [],
-   "line": 238
-  },
-  {
-   "t": "cmd",
-   "name": "$( )",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Replace the expression with the stdout of a command, then use that text as part of a bigger command.",
-   "syntax": "command $(inner command)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The shell runs the inner command first, captures its stdout, strips trailing newlines and splices the result into the outer command line. Unquoted, the result is split into words on whitespace; quoted (`\"$(...)\"`), it stays one word. Backticks `` `cmd` `` do the same but nest badly; prefer `$( )`.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "xargs",
-    "<( )"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Put today's date in a file name",
-     "code": "cp {{file}} {{file}}.$(date +%F)",
-     "out": "",
-     "anat": null,
-     "line": 276
-    },
-    {
-     "kind": "ex",
-     "desc": "Store a result in a variable",
-     "code": "gw=$(route -n get default | awk '/gateway:/ {print $2}')",
-     "out": "",
-     "anat": null,
-     "line": 278
-    },
-    {
-     "kind": "pipe",
-     "desc": "Ping your gateway without looking up its address first",
-     "code": "ping -c 3 $(route -n get default | awk '/gateway:/ {print $2}')",
-     "out": "",
-     "anat": [
-      {
-       "tok": "ping",
-       "exp": "outer command"
-      },
-      {
-       "tok": "-c 3",
-       "exp": "flag: three probes"
-      },
-      {
-       "tok": "$(",
-       "exp": "start command substitution: run what follows, paste its output here"
-      },
-      {
-       "tok": "route -n get default",
-       "exp": "prints routing details for the default route"
-      },
-      {
-       "tok": "| awk '/gateway:/ {print $2}'",
-       "exp": "keeps the line containing \"gateway:\" and prints its second field"
-      },
-      {
-       "tok": ")",
-       "exp": "end of substitution"
-      }
-     ],
-     "line": 280
-    }
-   ],
-   "gotchas": [
-    "Quote it when the result may contain spaces: `ls -l \"$(pwd)\"`."
-   ],
-   "notes": [],
-   "line": 269,
-   "id": "op-cmd-subst"
-  },
-  {
-   "t": "cmd",
-   "name": "<( )",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Run a command and give its output to another command as if it were a file.",
-   "syntax": "command <(inner command) [<(inner command2)]",
-   "how": [
-    {
-     "t": "p",
-     "text": "The shell runs the inner command in the background, connects its stdout to a pipe, and substitutes a path like `/dev/fd/11` for the whole expression. The outer command opens that \"file\" normally. This is the answer when a command needs *files* but your data is the output of other commands, as with `diff` or `comm`. zsh also has `=( )`, which writes to a real temporary file when the program needs a seekable file, and `>( )` for the output side.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "$( )",
-    "tee"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Compare two commands' output",
-     "code": "diff <(ls {{dir}}) <(ls {{dir}}/data)",
-     "out": "",
-     "anat": null,
-     "line": 300
-    },
-    {
-     "kind": "pipe",
-     "desc": "Which IPs appear in both files?",
-     "code": "comm -12 <(sort ips.txt | uniq) <(awk '{print $1}' access.log | sort | uniq)",
-     "out": "",
-     "anat": null,
-     "line": 302
-    }
-   ],
-   "gotchas": [
-    "Plain `<( )` is not seekable; if a program complains it cannot rewind or seek, use zsh's `=( )` instead."
-   ],
-   "notes": [],
-   "line": 293,
-   "id": "op-proc-subst"
-  },
-  {
-   "t": "cmd",
-   "name": "tee",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Copy stdin to stdout and to one or more files at the same time.",
-   "syntax": "tee [-a] [-i] file ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "`tee` is a T-junction for a pipeline: it passes everything through unchanged while writing a copy to each named file. Use it to save an intermediate result without breaking the chain, or, with `sudo tee`, to write a root-owned file from a pipe, which `sudo cmd > file` cannot do because the redirection runs as *you*.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    ">",
-    ">>"
-   ],
-   "flags": [
-    {
-     "f": "-a",
-     "d": "Append to the files instead of truncating them."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Watch output and save it",
-     "code": "ping -c 5 {{host}} | tee {{outfile}}",
-     "out": "",
-     "anat": null,
-     "line": 315
-    },
-    {
-     "kind": "pipe",
-     "desc": "Save the raw 404 lines and keep processing them",
-     "code": "grep ' 404 ' {{logfile}} | tee not-found.txt | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 317
-    },
-    {
-     "kind": "pipe",
-     "desc": "Write a root-owned file from a pipe",
-     "code": "echo \"127.0.0.1 myapp.local\" | sudo tee -a /etc/hosts",
-     "out": "",
-     "anat": null,
-     "line": 319
-    }
-   ],
-   "gotchas": [
-    "`tee` truncates by default. Add `-a` to append to an existing file."
-   ],
-   "notes": [],
-   "line": 308
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Exit codes and control operators",
@@ -1023,67 +552,6 @@
    ],
    "title": "",
    "line": 836
-  },
-  {
-   "t": "cmd",
-   "name": "echo $?",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Print the exit status of the previous command: 0 for success, non-zero for failure.",
-   "syntax": "command ; echo $?",
-   "how": [
-    {
-     "t": "p",
-     "text": "After every foreground command the shell stores its exit status in the special parameter `$?`. Because `echo $?` is itself a command, it sets `$?` again, so read the status immediately after the command you care about, or copy it first with `rc=$?`. Programs choose their codes, but a few are conventional, and the shell reserves some: 126 means found but not executable, 127 means command not found, and 128 plus N means killed by signal N, so 130 is [[⌃C]].",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "ps",
-    "printenv"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "A command that succeeds, and one that fails",
-     "code": "grep -q root /etc/passwd; echo $?\ngrep -q zzzzz /etc/passwd; echo $?",
-     "out": "0\n1",
-     "anat": null,
-     "line": 817
-    },
-    {
-     "kind": "ex",
-     "desc": "A command the shell cannot find",
-     "code": "nosuchcommand; echo $?",
-     "out": "zsh: command not found: nosuchcommand\n127",
-     "anat": null,
-     "line": 823
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print a verdict from the status",
-     "code": "grep -q {{pattern}} {{logfile}} && echo found || echo missing",
-     "out": "",
-     "anat": null,
-     "line": 828
-    },
-    {
-     "kind": "pipe",
-     "desc": "Keep the status for later, after printing something else",
-     "code": "ping -c 1 -t 2 {{host}} > /dev/null; rc=$?; echo \"ping exited with $rc\"",
-     "out": "",
-     "anat": null,
-     "line": 830
-    }
-   ],
-   "gotchas": [
-    "In a pipeline `$?` holds only the last command's status. zsh's `pipestatus` array has every stage, covered in [The status of a pipeline](#pipes/the-status-of-a-pipeline)."
-   ],
-   "notes": [],
-   "line": 810,
-   "id": "exit-status"
   },
   {
    "t": "p",
@@ -1177,110 +645,49 @@
    "line": 366
   },
   {
-   "t": "cmd",
-   "name": "&& ||",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Run the next command only if the previous one succeeded (&&) or failed (||).",
-   "syntax": "command1 && command2        command1 || command2",
-   "how": [
-    {
-     "t": "p",
-     "text": "`&&` and `||` look at the exit status of the command to their left. They group left to right with equal precedence, short-circuit like boolean operators, and are the shell's cheapest conditionals. They also make scripts safe: `cd build && make` will not run `make` in the wrong directory when `cd` fails.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    ";",
-    "if"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Only continue if the directory was created",
-     "code": "mkdir {{newdir}} && cd {{newdir}}",
-     "out": "",
-     "anat": null,
-     "line": 375
-    },
-    {
-     "kind": "ex",
-     "desc": "Fall back to a message when a check fails",
-     "code": "ping -c 1 -t 2 {{host}} > /dev/null || echo \"{{host}} is unreachable\"",
-     "out": "",
-     "anat": null,
-     "line": 377
-    },
-    {
-     "kind": "pipe",
-     "desc": "Back up a file, then say so, but only if the copy worked",
-     "code": "cp {{file}} {{file}}.bak && echo \"saved {{file}}.bak\" | tee -a backup.log",
-     "out": "",
-     "anat": null,
-     "line": 379
-    }
-   ],
-   "gotchas": [
-    "`a && b || c` runs `c` when `a` fails *or* when `b` fails."
-   ],
-   "notes": [],
-   "line": 368,
-   "id": "op-and-or"
+   "t": "h",
+   "level": 2,
+   "text": "Common mistakes",
+   "id": "mistakes",
+   "line": 386
   },
   {
-   "t": "cmd",
-   "name": "<<",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Feed a block of literal text to a command's stdin (here-document), or a single string with <<<.",
-   "syntax": "command <<DELIM        (lines of text)        DELIM        command <<< \"string\"",
-   "how": [
+   "t": "ul",
+   "items": [
     {
-     "t": "p",
-     "text": "A **here-document** reads the lines that follow, up to a line containing only the delimiter, and sends them to stdin. Quote the delimiter (`<<'EOF'`) to stop the shell from expanding `$variables` and `$( )` inside the text. A **here-string** (`<<<`) sends one string plus a newline, which is a tidy way to run a command on a variable without `echo ... |`.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    ">",
-    "tee"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Write a small config file in one command",
-     "code": "cat <<EOF > {{outfile}}\nhost={{host}}\nport={{port}}\nEOF",
-     "out": "",
-     "anat": null,
-     "line": 392
+     "text": "**`sort data.txt > data.txt`.** The shell truncates the file before `sort` reads it, so the file ends up empty. Write to a new file, then `mv` it over the original.",
+     "children": []
     },
     {
-     "kind": "ex",
-     "desc": "Run a command on a string",
-     "code": "tr a-z A-Z <<< \"{{text}}\"",
-     "out": "",
-     "anat": null,
-     "line": 397
+     "text": "**`2>&1` before `> file`.** stderr copies the old destination of stdout, the terminal. Write `> file 2>&1`.",
+     "children": []
     },
     {
-     "kind": "pipe",
-     "desc": "Count the words in a variable",
-     "code": "wc -w <<< \"$PATH\"",
-     "out": "",
-     "anat": null,
-     "line": 399
+     "text": "**`uniq` on unsorted input.** `uniq` merges only neighbouring lines. Put `sort` in front of it, or use `sort -u` when you need no counts.",
+     "children": []
+    },
+    {
+     "text": "**Comparing padded counts as text.** macOS pads the numbers from `wc` and `uniq -c` with spaces. Compare with `-eq`, or strip the spaces with `tr -d ' '`.",
+     "children": []
+    },
+    {
+     "text": "**Reading `$?` too late.** Every command sets `$?`, `echo` included. Read it straight after the command you care about, or save it with `rc=$?`.",
+     "children": []
+    },
+    {
+     "text": "**Trusting the status of a pipeline.** By default only the last stage counts. Use `setopt pipefail`, and read `$pipestatus` to find the stage that failed.",
+     "children": []
+    },
+    {
+     "text": "**Names with spaces through `xargs` or `$( )`.** Both split on whitespace. Use `find -print0 | xargs -0` for file names.",
+     "children": []
+    },
+    {
+     "text": "**`a && b || c` used as if/else.** `c` also runs when `b` fails. See the warning in [Exit status and control operators](#pipes/control).",
+     "children": []
     }
    ],
-   "gotchas": [
-    "With plain `<<EOF` the shell still expands `$HOME` and backticks inside the body. Use `<<'EOF'` when the text must stay literal, such as when generating another script."
-   ],
-   "notes": [],
-   "line": 385,
-   "id": "op-heredoc"
+   "line": 387
   },
   {
    "t": "h",
@@ -1753,6 +1160,672 @@
   {
    "t": "h",
    "level": 2,
+   "text": "Command reference",
+   "id": "commands",
+   "line": 388
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Redirection operators",
+   "id": "redirect-ops",
+   "line": 389
+  },
+  {
+   "t": "cmd",
+   "name": ">",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Redirect a command's standard output into a file, replacing whatever the file held.",
+   "syntax": "command > file",
+   "how": [
+    {
+     "t": "p",
+     "text": "The shell opens `file` for writing before the command starts, creating it or truncating it to zero bytes, and points fd 1 at it. Because the truncation happens first, `sort data.txt > data.txt` empties the file before `sort` reads a single line. Write to a new file, then `mv` it over the original.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Only stdout is captured. Anything the program prints to stderr still reaches the terminal unless you also redirect fd 2.",
+     "line": 3
+    }
+   ],
+   "tags": [],
+   "see": [
+    ">>",
+    "tee",
+    "2>&1"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Save a long listing to a file",
+     "code": "ls -l {{dir}} > {{outfile}}",
+     "out": "",
+     "anat": null,
+     "line": 106
+    },
+    {
+     "kind": "ex",
+     "desc": "Create an empty file, or empty an existing one",
+     "code": "> {{outfile}}",
+     "out": "",
+     "anat": null,
+     "line": 108
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show the five biggest files on screen and keep a copy",
+     "code": "ls -lS {{dir}} | head -5 | tee {{outfile}}",
+     "out": "",
+     "anat": null,
+     "line": 110
+    }
+   ],
+   "gotchas": [
+    "`>` overwrites without asking. `setopt NO_CLOBBER` in zsh turns that into an error; `>|` overrides the protection for one command."
+   ],
+   "notes": [],
+   "line": 97,
+   "id": "op-redirect-out"
+  },
+  {
+   "t": "cmd",
+   "name": ">>",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Append a command's standard output to the end of a file, creating it if needed.",
+   "syntax": "command >> file",
+   "how": [
+    {
+     "t": "p",
+     "text": "Same as `>` but the file is opened in append mode: existing contents stay, and every write lands at the current end of the file. This makes `>>` the right tool for logs and for building a file one command at a time.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Add a timestamped line to a log",
+     "code": "echo \"backup finished $(date)\" >> {{logfile}}",
+     "out": "",
+     "anat": null,
+     "line": 123
+    },
+    {
+     "kind": "pipe",
+     "desc": "Append only the failed requests from today's log to an archive",
+     "code": "grep ' 404 ' {{logfile}} >> not-found.txt",
+     "out": "",
+     "anat": null,
+     "line": 125
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 116,
+   "id": "op-redirect-append"
+  },
+  {
+   "t": "cmd",
+   "name": "<",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Feed a file to a command's standard input.",
+   "syntax": "command < file",
+   "how": [
+    {
+     "t": "p",
+     "text": "The shell opens `file` for reading and points fd 0 at it, so the command behaves as if you had typed the file's contents. Many tools accept a filename argument instead (`sort ips.txt`), but `<` works for programs that only read stdin, and it keeps the filename out of the output: `wc -l < ips.txt` prints just a number, while `wc -l ips.txt` also prints the name.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Count lines without the file name",
+     "code": "wc -l < {{file}}",
+     "out": "",
+     "anat": null,
+     "line": 136
+    },
+    {
+     "kind": "pipe",
+     "desc": "Sort a file and keep only unique lines",
+     "code": "sort < {{file}} | uniq",
+     "out": "",
+     "anat": null,
+     "line": 138
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 129,
+   "id": "op-redirect-in"
+  },
+  {
+   "t": "cmd",
+   "name": "2>&1",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Point stderr at wherever stdout currently points, so both streams travel together.",
+   "syntax": "command > file 2>&1      or      command 2>&1 | next",
+   "how": [
+    {
+     "t": "p",
+     "text": "`n>&m` duplicates file descriptor `m` onto `n`. With `2>&1`, fd 2 becomes a copy of fd 1 *as it is at that moment*, which is why it must come after `> file`. Without a file redirection it merges stderr into the pipe, so the next command sees errors too. zsh and bash also offer `|&` as shorthand for `2>&1 |`, and `&>` for `> file 2>&1`.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Log everything a script prints",
+     "code": "./backup.zsh > backup.log 2>&1",
+     "out": "",
+     "anat": null,
+     "line": 149
+    },
+    {
+     "kind": "ex",
+     "desc": "Same thing with the shorthand",
+     "code": "./backup.zsh &> backup.log",
+     "out": "",
+     "anat": null,
+     "line": 151
+    },
+    {
+     "kind": "pipe",
+     "desc": "Search errors and normal output together",
+     "code": "ping -c 1 {{host}} 2>&1 | grep -E -i 'unknown|cannot|ttl'",
+     "out": "",
+     "anat": null,
+     "line": 153
+    }
+   ],
+   "gotchas": [
+    "`cmd 2>&1 > file` does not do what it looks like: stderr is copied to the old stdout (the terminal) before stdout moves to the file."
+   ],
+   "notes": [],
+   "line": 142,
+   "id": "op-dup-stderr"
+  },
+  {
+   "t": "cmd",
+   "name": "<<",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Feed a block of literal text to a command's stdin (here-document), or a single string with <<<.",
+   "syntax": "command <<DELIM        (lines of text)        DELIM        command <<< \"string\"",
+   "how": [
+    {
+     "t": "p",
+     "text": "A **here-document** reads the lines that follow, up to a line containing only the delimiter, and sends them to stdin. Quote the delimiter (`<<'EOF'`) to stop the shell from expanding `$variables` and `$( )` inside the text. A **here-string** (`<<<`) sends one string plus a newline, which is a tidy way to run a command on a variable without `echo ... |`.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    ">",
+    "tee"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Write a small config file in one command",
+     "code": "cat <<EOF > {{outfile}}\nhost={{host}}\nport={{port}}\nEOF",
+     "out": "",
+     "anat": null,
+     "line": 392
+    },
+    {
+     "kind": "ex",
+     "desc": "Run a command on a string",
+     "code": "tr a-z A-Z <<< \"{{text}}\"",
+     "out": "",
+     "anat": null,
+     "line": 397
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count the words in a variable",
+     "code": "wc -w <<< \"$PATH\"",
+     "out": "",
+     "anat": null,
+     "line": 399
+    }
+   ],
+   "gotchas": [
+    "With plain `<<EOF` the shell still expands `$HOME` and backticks inside the body. Use `<<'EOF'` when the text must stay literal, such as when generating another script."
+   ],
+   "notes": [],
+   "line": 385,
+   "id": "op-heredoc"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Handing output to other commands",
+   "id": "handover-ops",
+   "line": 390
+  },
+  {
+   "t": "cmd",
+   "name": "xargs",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Read items from stdin and run another command with those items as its arguments.",
+   "syntax": "xargs [-n max-args] [-I replstr] [-P max-procs] [-0] [-t] command [initial-args]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`xargs` is the adapter between \"lines on stdin\" and \"arguments on a command line\". It splits its input on whitespace (or newlines, with `-I`, or NUL bytes, with `-0`), then calls `command` with as many items as fit. With no command it runs `echo`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Three modes cover nearly all use: batch mode (default, many items per call), one-at-a-time (`-n 1`), and placeholder mode (`-I {}`, where each input line replaces `{}` in the command, one call per line).",
+     "line": 3
+    }
+   ],
+   "tags": [],
+   "see": [
+    "find",
+    "$( )",
+    "tee"
+   ],
+   "flags": [
+    {
+     "f": "-n N",
+     "d": "Use at most N arguments per command invocation (`-n 1` runs the command once per item)."
+    },
+    {
+     "f": "-I {}",
+     "d": "Replace every `{}` in the command with each input line; implies one line per call."
+    },
+    {
+     "f": "-0",
+     "d": "Input items are separated by NUL bytes, not whitespace. Pair it with `find -print0` so names with spaces survive."
+    },
+    {
+     "f": "-P N",
+     "d": "Run up to N commands in parallel. Output from parallel jobs can interleave."
+    },
+    {
+     "f": "-t",
+     "d": "Print each command to stderr before running it. Great for debugging a pipeline."
+    },
+    {
+     "f": "-p",
+     "d": "Ask for confirmation before each command."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Ping each host in a list once",
+     "code": "xargs -n 1 ping -c 1 < hosts.txt",
+     "out": "",
+     "anat": null,
+     "line": 252
+    },
+    {
+     "kind": "pipe",
+     "desc": "Delete every .tmp file under a folder, safely handling spaces in names",
+     "code": "find {{dir}} -name '*.tmp' -print0 | xargs -0 rm",
+     "out": "",
+     "anat": null,
+     "line": 254
+    },
+    {
+     "kind": "pipe",
+     "desc": "Resolve every domain in hosts.txt and show the first IP for each",
+     "code": "cat hosts.txt | xargs -I {} sh -c 'printf \"%s \" {}; dig +short {} | head -1'",
+     "out": "",
+     "anat": [
+      {
+       "tok": "xargs",
+       "exp": "the adapter program"
+      },
+      {
+       "tok": "-I {}",
+       "exp": "placeholder: each input line is substituted for {}"
+      },
+      {
+       "tok": "sh -c",
+       "exp": "a shell to run the quoted script, so the pipe inside works per item"
+      },
+      {
+       "tok": "'printf \"%s \" {}; dig +short {} | head -1'",
+       "exp": "the command template; {} becomes the host name"
+      }
+     ],
+     "line": 256
+    }
+   ],
+   "gotchas": [
+    "With empty input, macOS (BSD) `xargs` runs nothing, but GNU `xargs` on Linux runs the command once anyway unless you pass `-r`. Scripts meant for both should pass `-r`; macOS accepts it and ignores it.",
+    "Putting `{}` inside an `sh -c '...'` string splices the input text into shell code. Only do that with data you trust.",
+    "Names containing spaces or quotes split into several arguments unless you use `-0` with NUL-separated input."
+   ],
+   "notes": [],
+   "line": 238
+  },
+  {
+   "t": "cmd",
+   "name": "$( )",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Replace the expression with the stdout of a command, then use that text as part of a bigger command.",
+   "syntax": "command $(inner command)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The shell runs the inner command first, captures its stdout, strips trailing newlines and splices the result into the outer command line. Unquoted, the result is split into words on whitespace; quoted (`\"$(...)\"`), it stays one word. Backticks `` `cmd` `` do the same but nest badly; prefer `$( )`.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "xargs",
+    "<( )"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Put today's date in a file name",
+     "code": "cp {{file}} {{file}}.$(date +%F)",
+     "out": "",
+     "anat": null,
+     "line": 276
+    },
+    {
+     "kind": "ex",
+     "desc": "Store a result in a variable",
+     "code": "gw=$(route -n get default | awk '/gateway:/ {print $2}')",
+     "out": "",
+     "anat": null,
+     "line": 278
+    },
+    {
+     "kind": "pipe",
+     "desc": "Ping your gateway without looking up its address first",
+     "code": "ping -c 3 $(route -n get default | awk '/gateway:/ {print $2}')",
+     "out": "",
+     "anat": [
+      {
+       "tok": "ping",
+       "exp": "outer command"
+      },
+      {
+       "tok": "-c 3",
+       "exp": "flag: three probes"
+      },
+      {
+       "tok": "$(",
+       "exp": "start command substitution: run what follows, paste its output here"
+      },
+      {
+       "tok": "route -n get default",
+       "exp": "prints routing details for the default route"
+      },
+      {
+       "tok": "| awk '/gateway:/ {print $2}'",
+       "exp": "keeps the line containing \"gateway:\" and prints its second field"
+      },
+      {
+       "tok": ")",
+       "exp": "end of substitution"
+      }
+     ],
+     "line": 280
+    }
+   ],
+   "gotchas": [
+    "Quote it when the result may contain spaces: `ls -l \"$(pwd)\"`."
+   ],
+   "notes": [],
+   "line": 269,
+   "id": "op-cmd-subst"
+  },
+  {
+   "t": "cmd",
+   "name": "<( )",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Run a command and give its output to another command as if it were a file.",
+   "syntax": "command <(inner command) [<(inner command2)]",
+   "how": [
+    {
+     "t": "p",
+     "text": "The shell runs the inner command in the background, connects its stdout to a pipe, and substitutes a path like `/dev/fd/11` for the whole expression. The outer command opens that \"file\" normally. This is the answer when a command needs *files* but your data is the output of other commands, as with `diff` or `comm`. zsh also has `=( )`, which writes to a real temporary file when the program needs a seekable file, and `>( )` for the output side.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "$( )",
+    "tee"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Compare two commands' output",
+     "code": "diff <(ls {{dir}}) <(ls {{dir}}/data)",
+     "out": "",
+     "anat": null,
+     "line": 300
+    },
+    {
+     "kind": "pipe",
+     "desc": "Which IPs appear in both files?",
+     "code": "comm -12 <(sort ips.txt | uniq) <(awk '{print $1}' access.log | sort | uniq)",
+     "out": "",
+     "anat": null,
+     "line": 302
+    }
+   ],
+   "gotchas": [
+    "Plain `<( )` is not seekable; if a program complains it cannot rewind or seek, use zsh's `=( )` instead."
+   ],
+   "notes": [],
+   "line": 293,
+   "id": "op-proc-subst"
+  },
+  {
+   "t": "cmd",
+   "name": "tee",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Copy stdin to stdout and to one or more files at the same time.",
+   "syntax": "tee [-a] [-i] file ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "`tee` is a T-junction for a pipeline: it passes everything through unchanged while writing a copy to each named file. Use it to save an intermediate result without breaking the chain, or, with `sudo tee`, to write a root-owned file from a pipe, which `sudo cmd > file` cannot do because the redirection runs as *you*.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    ">",
+    ">>"
+   ],
+   "flags": [
+    {
+     "f": "-a",
+     "d": "Append to the files instead of truncating them."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Watch output and save it",
+     "code": "ping -c 5 {{host}} | tee {{outfile}}",
+     "out": "",
+     "anat": null,
+     "line": 315
+    },
+    {
+     "kind": "pipe",
+     "desc": "Save the raw 404 lines and keep processing them",
+     "code": "grep ' 404 ' {{logfile}} | tee not-found.txt | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 317
+    },
+    {
+     "kind": "pipe",
+     "desc": "Write a root-owned file from a pipe",
+     "code": "echo \"127.0.0.1 myapp.local\" | sudo tee -a /etc/hosts",
+     "out": "",
+     "anat": null,
+     "line": 319
+    }
+   ],
+   "gotchas": [
+    "`tee` truncates by default. Add `-a` to append to an existing file."
+   ],
+   "notes": [],
+   "line": 308
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Exit status and conditional operators",
+   "id": "status-ops",
+   "line": 391
+  },
+  {
+   "t": "cmd",
+   "name": "echo $?",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Print the exit status of the previous command: 0 for success, non-zero for failure.",
+   "syntax": "command ; echo $?",
+   "how": [
+    {
+     "t": "p",
+     "text": "After every foreground command the shell stores its exit status in the special parameter `$?`. Because `echo $?` is itself a command, it sets `$?` again, so read the status immediately after the command you care about, or copy it first with `rc=$?`. Programs choose their codes, but a few are conventional, and the shell reserves some: 126 means found but not executable, 127 means command not found, and 128 plus N means killed by signal N, so 130 is [[⌃C]].",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "ps",
+    "printenv"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "A command that succeeds, and one that fails",
+     "code": "grep -q root /etc/passwd; echo $?\ngrep -q zzzzz /etc/passwd; echo $?",
+     "out": "0\n1",
+     "anat": null,
+     "line": 817
+    },
+    {
+     "kind": "ex",
+     "desc": "A command the shell cannot find",
+     "code": "nosuchcommand; echo $?",
+     "out": "zsh: command not found: nosuchcommand\n127",
+     "anat": null,
+     "line": 823
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print a verdict from the status",
+     "code": "grep -q {{pattern}} {{logfile}} && echo found || echo missing",
+     "out": "",
+     "anat": null,
+     "line": 828
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep the status for later, after printing something else",
+     "code": "ping -c 1 -t 2 {{host}} > /dev/null; rc=$?; echo \"ping exited with $rc\"",
+     "out": "",
+     "anat": null,
+     "line": 830
+    }
+   ],
+   "gotchas": [
+    "In a pipeline `$?` holds only the last command's status. zsh's `pipestatus` array has every stage, covered in [The status of a pipeline](#pipes/the-status-of-a-pipeline)."
+   ],
+   "notes": [],
+   "line": 810,
+   "id": "exit-status"
+  },
+  {
+   "t": "cmd",
+   "name": "&& ||",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Run the next command only if the previous one succeeded (&&) or failed (||).",
+   "syntax": "command1 && command2        command1 || command2",
+   "how": [
+    {
+     "t": "p",
+     "text": "`&&` and `||` look at the exit status of the command to their left. They group left to right with equal precedence, short-circuit like boolean operators, and are the shell's cheapest conditionals. They also make scripts safe: `cd build && make` will not run `make` in the wrong directory when `cd` fails.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    ";",
+    "if"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Only continue if the directory was created",
+     "code": "mkdir {{newdir}} && cd {{newdir}}",
+     "out": "",
+     "anat": null,
+     "line": 375
+    },
+    {
+     "kind": "ex",
+     "desc": "Fall back to a message when a check fails",
+     "code": "ping -c 1 -t 2 {{host}} > /dev/null || echo \"{{host}} is unreachable\"",
+     "out": "",
+     "anat": null,
+     "line": 377
+    },
+    {
+     "kind": "pipe",
+     "desc": "Back up a file, then say so, but only if the copy worked",
+     "code": "cp {{file}} {{file}}.bak && echo \"saved {{file}}.bak\" | tee -a backup.log",
+     "out": "",
+     "anat": null,
+     "line": 379
+    }
+   ],
+   "gotchas": [
+    "`a && b || c` runs `c` when `a` fails *or* when `b` fails."
+   ],
+   "notes": [],
+   "line": 368,
+   "id": "op-and-or"
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "Try it in the practice terminal",
    "id": "sim",
    "line": 580
@@ -1770,6 +1843,13 @@
     "chapter": "pipes"
    },
    "line": 584
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next",
+   "line": 586
   },
   {
    "t": "p",
