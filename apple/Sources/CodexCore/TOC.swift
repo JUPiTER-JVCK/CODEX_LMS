@@ -23,6 +23,33 @@ public struct TOC: Codable, Hashable, Sendable {
         chapters.filter { $0.part == part.id }
     }
 
+    /// What the sidebar lists under a part: its own chapters, then those listed there as well,
+    /// group by group. Headings, groups and chapters keep the order of the book.
+    public func rows(in part: Part) -> [SidebarRow] {
+        var rows: [SidebarRow] = []
+        var section: String?
+        for c in chapters(in: part) {
+            rows.append(SidebarRow(chapter: c, heading: c.section == section ? nil : c.section, isListing: false))
+            section = c.section
+        }
+        let listed = chapters.filter { $0.also?.part == part.id }
+        var groups: [String] = []
+        for c in listed {
+            if let group = c.also?.group, !groups.contains(group) { groups.append(group) }
+        }
+        for group in groups {
+            for (index, c) in listed.filter({ $0.also?.group == group }).enumerated() {
+                rows.append(SidebarRow(chapter: c, heading: index == 0 ? group : nil, isListing: true))
+            }
+        }
+        return rows
+    }
+
+    /// The part a chapter or special page belongs to. Special pages are listed under Reference.
+    public func homePart(of id: String) -> String? {
+        chapter(id: id)?.part ?? (specialPage(id: id) == nil ? nil : "ref")
+    }
+
     public func chapter(id: String) -> Chapter? {
         chapters.first { $0.id == id }
     }
@@ -60,9 +87,38 @@ public struct Chapter: Codable, Hashable, Identifiable, Sendable {
     public var cards: [Card]
     /// Ids of exercises, checkpoints and project steps: the keys progress is saved under.
     public var items: [String]
+    /// A second part the chapter is listed in. Its home stays `part`.
+    public var also: Listing? = nil
 
     public var plainTitle: String { Inline.plain(title) }
     public var numberLabel: String { num < 10 ? "0\(num)" : "\(num)" }
+}
+
+public struct Listing: Codable, Hashable, Sendable {
+    public var part: String
+    /// Heading the chapter is listed under in that part.
+    public var group: String
+}
+
+/// One chapter row of the sidebar.
+public struct SidebarRow: Hashable, Identifiable, Sendable {
+    public let chapter: Chapter
+    /// Heading above the row, when it starts a new section or group.
+    public let heading: String?
+    /// True for the second entry of a chapter whose home is another part.
+    public let isListing: Bool
+
+    /// The row's list tag, unique in the whole sidebar.
+    public var id: String { isListing ? Self.listingPrefix + chapter.id : chapter.id }
+
+    static let listingPrefix = "also:"
+
+    /// The chapter a second entry opens, or nil when the tag is an ordinary route.
+    public static func listedChapter(tag: String) -> String? {
+        tag.hasPrefix(listingPrefix) ? String(tag.dropFirst(listingPrefix.count)) : nil
+    }
+
+    public static func listingTag(_ chapterID: String) -> String { listingPrefix + chapterID }
 }
 
 public struct ChapterSection: Codable, Hashable, Identifiable, Sendable {
