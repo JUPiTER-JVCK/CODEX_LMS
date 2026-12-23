@@ -49,15 +49,14 @@ The page carries larger pieces as compressed packs in `src/packs/` and opens the
 ## Check generated placements and pages
 
 ```sh
-for script in add_hack_lab add_v3_updates officelab apex_labs sqllab sync_docs; do
+for script in add_hack_lab officelab apex_labs sqllab; do
   python3 "tools/${script}.py" --check || exit
 done
-python3 tools/audit_phase9.py
+python3 tools/consistency.py
 python3 test/sources.py
-python3 test/restructure.py
 ```
 
-`tools/sync_docs.py` writes the counts and tables of the README, the [curriculum map](Curriculum-and-Book-Map.md), the [lab index](Learn-to-Code-and-Interactive-Labs.md), [Protocol and System Labs](Protocol-and-System-Labs.md), and [Projects](Projects.md). Run it without `--check` after a build. `tools/audit_phase9.py` checks the README counts, Welcome map, chapter and lab indexes, AI terms, documentation links, and iTERMiNAL version references.
+`tools/sync_docs.py` writes the counts and tables of the README, the [curriculum map](Curriculum-and-Book-Map.md), the [lab index](Learn-to-Code-and-Interactive-Labs.md), [Protocol and System Labs](Protocol-and-System-Labs.md), [Projects](Projects.md), and [Field Projects](Field-Projects-and-iTERMiNAL.md). Run it without `--check` after a build. `tools/consistency.py` runs that check and many more: links and their texts, chapter addresses in the wiki, tests and labs, old addresses, saved progress, the chapter lists of all readers, study times, and retired chapter IDs. It needs `npm ci`, because it asks the terminal reader for its list. With `--fix` it repairs link texts after a retitle, counts, and tables. `tools/audit_phase9.py` checks the README counts, Welcome map, chapter and lab indexes, AI terms, documentation links, and iTERMiNAL version references.
 
 ## GitHub Actions
 
@@ -66,7 +65,7 @@ The [CI workflow](../../.github/workflows/ci.yml) is the source for exact comman
 | Job | What it checks or makes |
 | --- | --- |
 | `version` | The version of this build, made from the number of the run. |
-| `classic-site` | Placement checks, Field Project samples, deterministic book build, documentation, Python/JavaScript output pairs, capture and filter fixtures, the restructure tool, and cookie rules in Chromium. |
+| `classic-site` | Placement checks, Field Project samples, deterministic book build, documentation, Python/JavaScript output pairs, capture and filter fixtures, the consistency of everything that names a chapter, the restructure tool, and cookie rules in Chromium. |
 | `browser` | The suites that drive the built page in Chromium, in four shares: labs, links, themes, and offline behavior. |
 | `examples` | Every runnable block prints what the chapter shows, every solution passes its check, and every starter fails it. |
 | `apex` | Every protocol and system lab starts, reacts, and fits its frame, in both themes, on a desktop and on a phone. |

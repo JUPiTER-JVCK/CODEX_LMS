@@ -31,6 +31,16 @@ python3.12 tools/chapters.py && python3.12 tools/build.py
 - Edit `chapters/` and `data/`. Never edit `data/new/`, `dist/` or `pub.html`: the build writes them. `data/new/` is ignored by git, so run `tools/chapters.py` first in a new checkout.
 - CI compares `dist/index.html` byte for byte. If it differs without a source change, read trap 1 at the end of the plan.
 - After a build, `python3.12 tools/sync_docs.py` writes the generated tables in `README.md` and `docs/wiki/`.
+- `data/base/CHAPTER.json` holds an older chapter, `chapters/ch_*.py` a newer one. `BLOCKS('NAME')` in a Python chapter reads `data/blocks/NAME.json`.
+
+## Restructure tools
+
+```bash
+python3.12 tools/restructure.py check --phase N    # nothing of the old book is lost
+python3.12 tools/consistency.py                    # everything that names a chapter matches the book
+```
+
+`python3.12 tools/restructure.py --help` lists the other commands: `read`, `concepts`, `audit`, `facts`, `snapshot`, `unit-check`.
 
 ## Test
 
@@ -40,6 +50,8 @@ python3.12 test/links.py
 python3.12 test/blocks.py CHAPTER
 npm test
 ```
+
+Two checkouts can test at the same time: give each server its own port and set `CODEX_PORT` for the tests.
 
 The browser tests need Playwright in the version that `.github/workflows/ci.yml` installs.
 

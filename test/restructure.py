@@ -3,7 +3,7 @@ must report it. An unchanged book must pass.
 
 usage: python3 test/restructure.py        (needs no server; reads the chapters as tools/build.py does)
 """
-import copy, json, os, subprocess, sys, tempfile
+import collections, copy, json, os, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -205,7 +205,7 @@ def small():
     def ch(ident, part, *blocks, **more):
         return {'id': ident, 'title': ident.title(), 'sub': '', 'part': part, 'time': 0, 'level': 'core', 'goals': [], 'terms': [], 'blocks': list(blocks), **more}
     say = lambda t: {'t': 'p', 'text': t, 'line': 1}
-    return {'parts': [['net', 'Networking'], ['web', 'Web'], ['proj', 'Projects']], 'missions': [], 'also': {'net': {'Projects': ['pr-one']}},
+    return {'parts': [['net', 'Networking'], ['web', 'Web'], ['proj', 'Projects']], 'missions': [], 'values': [], 'also': {'net': {'Projects': ['pr-one']}},
             'chapters': [ch('dns', 'net', say('Next: [Html](#html).'), copy.deepcopy({**box_after, 'blocks': [say('Ready for [one](#pr-one).')]})),
                          ch('html', 'web', say('Next: [One](#pr-one).')), ch('pr-one', 'proj', say('The end.'))]}
 
@@ -236,12 +236,15 @@ expect(any(p.startswith('redirect') and route in p and 'nowhere' in p for p in R
 expect(any(p.startswith('redirect') and route in p for p in R.check(BOOK, BASE, 3, redirects={route: 'welcome'})), 'a redirect from a place that is still live is reported')
 
 
+victim = BOOK['chapters'][-3]['id']
+
+
 def absorb(book):
-    book['chapters'] = [c for c in book['chapters'] if c['id'] != 'hack-modern']
+    book['chapters'] = [c for c in book['chapters'] if c['id'] != victim]
 
 
-expect(any('redirect hack-modern/' in p for p in new_problems(absorb, 3)), 'the sections of an absorbed chapter need redirects')
-expect(not any(p.startswith('redirect hack-modern') for p in new_problems(absorb, 3, redirects={'hack-modern': 'hack-priv'})), 'and the redirect of the chapter alone covers them')
+expect(any(f'redirect {victim}/' in p for p in new_problems(absorb, 3)), 'the sections of an absorbed chapter need redirects')
+expect(not any(p.startswith(f'redirect {victim}') for p in new_problems(absorb, 3, redirects={victim: 'welcome'})), 'and the redirect of the chapter alone covers them')
 term = next(c['terms'][0] for c in BOOK['chapters'] if c['terms'])['term']
 reported(lambda b: chapter(b, 'next')['terms'].append({'term': term.upper(), 'def': 'again', 'line': 1}), 4, ['term', term.lower()], 'a duplicate term is reported')
 expect(new_problems(lambda b: chapter(b, 'next')['terms'].append({'term': term, 'def': 'again', 'line': 1}), 3) == [], 'but not before Phase 4')
@@ -303,10 +306,11 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # ---- the tables of the plan
 units, groups, order = R.units(), R.groups(), R.target_order()
-expect(len(units) == 26 and sum(len(v) for v in units.values()) == len({c for v in units.values() for c in v}), 'the 26 units share no chapter')
-expect(len(order) == 192 and len(set(order)) == 192, f'the target order has the 187 chapters, the empty one and the four from splits ({len(order)})')
+shared = lambda sets: [c for c, n in collections.Counter(c for v in sets.values() for c in v).items() if n > 1]
+expect(units and not shared(units), f'the {len(units)} units share no chapter')
+expect(order and len(set(order)) == len(order), f'the target order names every chapter once ({len(order)}, those that a split will make included)')
 expect(sorted(c for v in units.values() for c in v) == sorted(order), 'every chapter of the target order is in one unit')
-expect(len(groups) == 20 and 'hack-modern' in groups['G10'], 'the 20 merge groups are read from the plan')
+expect(groups and not shared(groups), f'the {len(groups)} merge groups share no chapter, so they can run side by side {shared(groups)}')
 in_book = {c['id'] for c in BOOK['chapters']}
 expect(in_book <= set(order), f'every chapter of the book has a place in the target order {sorted(in_book - set(order))}')
 

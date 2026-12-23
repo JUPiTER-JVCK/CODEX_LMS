@@ -63,7 +63,7 @@ def git(*args, root=ROOT):
 def load():
     """The book in reading order, straight from the sources of this checkout. data/new/ may be stale, and another tool may be reading it."""
     book, parts = assemble([json.loads(json.dumps(c)) for _, c in load_chapters()]), json.loads(rd('data/parts.json'))
-    return {'parts': parts, 'chapters': in_order(book['chapters'], parts), 'missions': book['missions'],
+    return {'parts': parts, 'chapters': in_order(book['chapters'], parts), 'missions': book['missions'], 'values': sorted(book['vars']['vars']),
             'also': json.loads(rd('data/placements.json')).get('also', {})}
 
 
@@ -80,7 +80,7 @@ def load_at(name):
             tar.extractall(tmp, filter='data')
         subprocess.run([sys.executable, 'tools/chapters.py'], cwd=tmp, check=True, stdout=subprocess.DEVNULL)
         script = ("import json, sys; sys.path.insert(0, 'tools'); import build; b = build.assemble(); p = json.loads(build.rd('data/parts.json')); "
-                  "print(json.dumps({'parts': p, 'chapters': build.in_order(b['chapters'], p), 'missions': b['missions'], "
+                  "print(json.dumps({'parts': p, 'chapters': build.in_order(b['chapters'], p), 'missions': b['missions'], 'values': sorted(b['vars']['vars']), "
                   "'also': json.loads(build.rd('data/placements.json')).get('also', {})}))")
         out = subprocess.run([sys.executable, '-c', script], cwd=tmp, check=True, capture_output=True, text=True).stdout
     return {**json.loads(out), 'commit': commit}
@@ -321,7 +321,7 @@ def snapshot(book, name, commit):
               'locked boxes': len(top), 'locked boxes with those in projects': count['warning'], 'places': len(routes(book)),
               'terms': len({i['key'] for i in found if i['kind'] == 'term'}), 'definitions': count['term'],
               **{kind + 's': count[kind] for kind in ('lab', 'code', 'table', 'callout', 'list', 'paragraph')}}
-    return {'name': name, 'commit': commit, 'totals': totals, 'progress': keys, 'routes': routes(book),
+    return {'name': name, 'commit': commit, 'totals': totals, 'progress': keys, 'values': book['values'], 'routes': routes(book),
             'titles': sorted(set(titles_of(book).values())), 'items': found}
 
 

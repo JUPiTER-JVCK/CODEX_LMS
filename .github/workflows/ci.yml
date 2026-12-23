@@ -42,6 +42,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
+      # the terminal reader is asked for its list of chapters
+      - run: npm ci
       - name: Ethical Hacking lab files and missions are up to date
         run: python tools/add_hack_lab.py --check
       - name: The Welcome map matches the book
@@ -64,10 +67,10 @@ jobs:
         run: python test/restructure.py
       - name: Every Apex lab has a place
         run: python tools/apex_labs.py --check
-      - name: The README and the wiki pages match the book
-        run: |
-          python tools/sync_docs.py --check
-          python tools/audit_phase9.py
+      - name: Links, titles, lists, README and wiki match the book
+        run: python tools/consistency.py
+      - name: The consistency check finds one mistake of every kind
+        run: python test/consistency.py
       - name: RF chapters, cards and lab files
         run: python test/rf.py
       - name: Python and JavaScript examples print the same thing
