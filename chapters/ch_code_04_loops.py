@@ -228,6 +228,8 @@ blocks = [
                   #>BBBB#
                   #######
                   ''']),
+
+    H2('Common mistakes', 'mistakes'),
     CALLOUT('gotcha', 'Common mistakes with loops', '''Off by one: `range(3)` gives 3 values *starting at 0*, so it ends at 2. A `while` loop whose block never changes the thing it asks about, so it never ends. Changing a loop's own counter inside the block when you did not mean to.
     Putting a line inside the block that should be after the loop (check the indentation, or the braces). Forgetting that the loop's variable still exists after the loop ends, holding the last value it had.'''),
 
@@ -274,7 +276,7 @@ blocks = [
             [('12', True), ('7', False), ('4', False), ('3', False)],
             'The inner loop runs completely for every round of the outer loop: 3 x 4 = 12.')),
 
-    H2('Where this goes next', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Loops will show up in everything from here. They are how you go through the lines of a file, the packets in a capture and the devices on a network, and the
     [Shell Scripting](#scripting) chapter already has `for` and `while` loops that read much like these. In the [next chapter](#code-funcs),
     Bit learns to *name* a sequence of instructions, so a lap around the ring becomes a single word. Before long you will be reading a loop and a decision together: that is where most

@@ -259,6 +259,8 @@ blocks = [
                   #>##
                   ####
                   ''']),
+
+    H2('Common mistakes', 'mistakes'),
     CALLOUT('gotcha', 'Common mistakes with if', '''A missing colon after the condition (Python) or missing brackets and braces (JavaScript). Indenting the line after the `if` by the wrong amount. Writing `=` where you meant `==`.
     Writing two `if`s when you meant `if` and `else` (both blocks might run). Asking questions in the wrong order on an `elif` ladder. When a program takes the wrong branch, **print or step the value in the condition**:
     nine times out of ten the box holds something other than what you assumed.'''),
@@ -299,7 +301,7 @@ blocks = [
             [('To show that a good program works in every situation, not one lucky layout', True), ('To make the missions harder for no reason', False), ('Because Bit can only run on one map at a time', False), ('So you could write a different program for each map', False)],
             'That is what a decision is for: the same instructions give the right answer when the situation changes.')),
 
-    H2('Where this goes next', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Decisions let one program handle many situations, but Bit still has to be told to move every single square. Moving forty squares needs forty `move()` lines, unless the program can do something
     **again and again**. That is the [next chapter](#code-loops). You have already met the same `if` in the shell ([Shell Scripting](#scripting) writes it as `if [[ ... ]]; then`), and it comes back in [Python Control Flow](#py-flow), which covers `match`
     and conditional expressions on top of what you have just learned.'''),

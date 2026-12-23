@@ -37,8 +37,6 @@ blocks = [
           5: 'A second call: the same instructions run again from the top.',
           ('ret', 2): 'The function has no more lines, so it is finished. The frame goes away and the arrow goes back to where the call was made.',
           'end': 'Two calls, one definition. If you change the message in the function, both calls change.'}),
-    CALLOUT('gotcha', 'Common mistakes with define and call', '''Defining a function and never calling it: nothing happens, and it can look as if the program is broken. Writing the name without brackets (`greet` instead of `greet()`) does not call it.
-    Calling a function before it is defined (in Python, above the `def`) is an error. In Python, forgetting the indent on the body, or the colon after the brackets.'''),
 
     H2('Inputs: parameters', 'params'),
     P('''A function that always does the identical thing is limited. `move()` moves one square, but what if you wanted to walk *n* squares? A function can receive values, called **parameters**. In the definition they are
@@ -239,6 +237,10 @@ blocks = [
     ], 'Habits of good functions'),
     CALLOUT('deep', 'The rule of three', '''If you copy the same lines for the third time, make them a function. Once is a draft, twice is a coincidence, three times is a pattern, and a pattern wants a name.'''),
 
+    H2('Common mistakes', 'mistakes'),
+    CALLOUT('gotcha', 'Common mistakes with define and call', '''Defining a function and never calling it: nothing happens, and it can look as if the program is broken. Writing the name without brackets (`greet` instead of `greet()`) does not call it.
+    Calling a function before it is defined (in Python, above the `def`) is an error. In Python, forgetting the indent on the body, or the colon after the brackets.'''),
+
     H2('Practice', 'practice'),
     EX('code-5-ex-area', 'An area function', 'py',
        'Write a function `area(width, height)` that **returns** the area of a rectangle. (Return it; do not print it.)',
@@ -282,7 +284,7 @@ blocks = [
             [('When the call to the function ends', True), ('When the program ends', False), ('Never', False), ('When the next line runs', False)],
             'Boxes made inside a function are local to that call. That is why two functions can safely use the same name.')),
 
-    H2('Where this goes next', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''You can now write a program that remembers, decides, repeats and has its own named skills. What it still cannot do is deal with **many** things at once. Bit's route, a list of parcels, the
     devices on a network. That is the [next chapter](#code-lists). Functions already appeared in the shell ([Shell Scripting](#scripting) uses `name() { ... }`) and get a much fuller treatment in
     [Python Control Flow](#py-flow) (default arguments, `*args`, keyword arguments) and in [JavaScript in Depth](#js-deeper) (arrow functions, closures, `async`).'''),
