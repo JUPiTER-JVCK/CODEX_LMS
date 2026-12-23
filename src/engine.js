@@ -431,16 +431,16 @@
     menu.setAttribute('aria-expanded', String(open));
     if (wasOpen && !open) menu.focus();
   }
-  /* Scroll to an element and stay with it while labs and pictures above it take their size. The reader's own scrolling ends that at once. */
+  /* Scroll to an element and stay with it while labs and pictures above it take their size. The reader's own scrolling ends that at once. It also ends when nothing has moved for 3 seconds, and after 20 in any case. */
   function holdAt(t) {
-    var until = Date.now() + 3000, free = false, at = location.hash;
+    var last = Date.now() + 20000, until = Date.now() + 3000, free = false, at = location.hash;
     function let_go() { free = true; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { removeEventListener(n, let_go); }); }
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { addEventListener(n, let_go, { passive: true }); });
     t.scrollIntoView();
     var want = t.getBoundingClientRect().top;
     (function check() {
-      if (free || !t.isConnected || location.hash !== at || Date.now() > until) { let_go(); return; }
-      if (Math.abs(t.getBoundingClientRect().top - want) > 3) { t.scrollIntoView(); want = t.getBoundingClientRect().top; }
+      if (free || !t.isConnected || location.hash !== at || Date.now() > Math.min(until, last)) { let_go(); return; }
+      if (Math.abs(t.getBoundingClientRect().top - want) > 3) { t.scrollIntoView(); want = t.getBoundingClientRect().top; until = Date.now() + 3000; }
       setTimeout(check, 100);
     })();
   }
