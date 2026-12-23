@@ -388,7 +388,7 @@
   },
   {
    "t": "p",
-   "text": "Decoding bytes that are not valid UTF-8 raises an error. The program below the lab fails on purpose:",
+   "text": "Decoding bytes that are not valid UTF-8 raises an error. The program below the Text to bytes widget fails on purpose:",
    "line": 176
   },
   {
@@ -507,7 +507,7 @@
   },
   {
    "t": "p",
-   "text": "Files and network traffic are bytes, and a **hex dump** shows them as hexadecimal. All the tools in this section ship with macOS. They all read **standard input** (stdin), the input a program reads when you name no file. That lets them sit at the end of a pipeline, where the pipe `|` hands them the output of the command before it.",
+   "text": "Files and network traffic are bytes, and a **hex dump** shows them as hexadecimal. All the tools in this section come with macOS, except that `strings` needs Apple's Command Line Tools, which [Setting Up Your Lab](#setup) installed. `xxd`, `od`, `hexdump`, `bc` and `strings` read **standard input** (stdin), the input a program reads when you name no file. That lets them sit at the end of a pipeline, where the pipe `|` hands them the output of the command before it. `file` does the same only when you give it `-` as the file name, and `printf` reads no input at all: it formats its arguments.",
    "line": 281
   },
   {
@@ -530,7 +530,7 @@
   },
   {
    "t": "p",
-   "text": "Sometimes you need to convert just one number. `printf '%x\\n' 255` prints 255 in hex, and `printf '%d\\n' 0xff` reads the hex back as decimal. `bc` converts between any two bases with `obase` and `ibase`. zsh can also convert inside arithmetic expansion, the `$(( ))` form that calculates:",
+   "text": "Sometimes you need to convert just one number. `printf '%x\\n' 255` prints 255 in hex, and `printf '%d\\n' 0xff` reads the hex back as decimal. `bc` converts between bases with `ibase` and `obase`. zsh can also convert inside arithmetic expansion, the `$(( ))` form that calculates:",
    "line": 369
   },
   {
@@ -1912,6 +1912,6 @@
   "ASCII stores each character in one byte, and UTF-8 stores any Unicode code point in one to four bytes, leaving ASCII text unchanged.",
   "Signed integers use two's complement, and multi-byte numbers cross the network most significant byte first, in network byte order.",
   "A process is a running program that asks the kernel for every service through system calls and reaches files, devices, pipes and sockets through file descriptors.",
-  "The Terminal app draws the window, the TTY passes bytes and turns special keys into signals, and the shell reads your line and starts programs."
+  "The Terminal app draws the window, the TTY passes bytes and turns [[⌃C]] into a signal, and the shell reads your line and starts programs."
  ]
 }

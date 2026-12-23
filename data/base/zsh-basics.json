@@ -1138,19 +1138,152 @@
    "line": 628
   },
   {
+   "t": "p",
+   "text": "Press [[Tab]] after typing `!!` or `!$` and zsh shows the expansion in your line so you can check it before pressing Return. Make that your habit with `sudo !!`.",
+   "line": 640
+  },
+  {
    "t": "ul",
    "items": [
     {
-     "text": "**The `history` and `fc` builtins** list earlier commands, and `fc` can also open one in your editor and run it again when you save. Their cards are in the [command reference](#zsh-basics/history-commands).",
+     "text": "**The `history` and `fc` builtins** list earlier commands, and `fc` can also open one in your editor and run it again when you save and quit. Their cards follow.",
      "children": []
     }
    ],
    "line": 638
   },
   {
-   "t": "p",
-   "text": "Press [[Tab]] after typing `!!` or `!$` and zsh shows the expansion in your line so you can check it before pressing Return. Make that your habit with `sudo !!`.",
-   "line": 640
+   "t": "cmd",
+   "name": "history",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "List the commands you have run; in zsh it is shorthand for `fc -l`.",
+   "syntax": "history [-n | 0] [-E | -i]",
+   "how": [
+    {
+     "t": "p",
+     "text": "By default `history` shows only the **last 16** commands in zsh, which surprises people coming from bash. `history 0` shows everything in memory, `history -20` the last twenty. With the `EXTENDED_HISTORY` option set, `-i` adds ISO timestamps and `-E` European-style ones. Numbers on the left are event numbers you can use as `!123`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "history"
+   ],
+   "see": [
+    "fc",
+    "setopt"
+   ],
+   "flags": [
+    {
+     "f": "0",
+     "d": "Show all history, from event 1."
+    },
+    {
+     "f": "-N",
+     "d": "Show the last N events (for example `-20`)."
+    },
+    {
+     "f": "-i",
+     "d": "Show timestamps (requires EXTENDED_HISTORY)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "The last 20 commands",
+     "code": "history -20",
+     "out": "",
+     "anat": null,
+     "line": 653
+    },
+    {
+     "kind": "pipe",
+     "desc": "Your ten most used commands",
+     "code": "history 0 | awk '{print $2}' | sort | uniq -c | sort -rn | head",
+     "out": "",
+     "anat": null,
+     "line": 655
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find an earlier curl command",
+     "code": "history 0 | grep curl",
+     "out": "",
+     "anat": null,
+     "line": 657
+    }
+   ],
+   "gotchas": [
+    "The saved file (`$HISTFILE`) is only written under some options. Without `SHARE_HISTORY` or `INC_APPEND_HISTORY`, commands from one Terminal tab are saved only when that shell exits and can be overwritten by another tab. See the history options below."
+   ],
+   "notes": [],
+   "line": 642
+  },
+  {
+   "t": "cmd",
+   "name": "fc",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "List, edit and re-run history entries.",
+   "syntax": "fc [-l] [-n] [first [last]]      fc -e editor      fc -e - old=new",
+   "how": [
+    {
+     "t": "p",
+     "text": "`fc -l` lists history (the same as `history`); `-n` hides the numbers so the output can be fed to other commands. `fc` with no options opens the previous command in `$EDITOR`, lets you change it, and runs it when you save and quit, which is the right way to fix a long command. `fc -e - ` (zsh builtin `r`) re-runs the previous command immediately, optionally with a substitution.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "builtin",
+    "history"
+   ],
+   "see": [
+    "history"
+   ],
+   "flags": [
+    {
+     "f": "-l",
+     "d": "List instead of editing."
+    },
+    {
+     "f": "-n",
+     "d": "Omit event numbers."
+    },
+    {
+     "f": "-e -",
+     "d": "Re-run without editing (substitute with `old=new`)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Edit the last command in your editor",
+     "code": "fc",
+     "out": "",
+     "anat": null,
+     "line": 674
+    },
+    {
+     "kind": "ex",
+     "desc": "Re-run the last command with a substitution",
+     "code": "fc -e - 2026=2027",
+     "out": "",
+     "anat": null,
+     "line": 676
+    },
+    {
+     "kind": "pipe",
+     "desc": "Copy the last command to the clipboard",
+     "code": "fc -ln -1 | pbcopy",
+     "out": "",
+     "anat": null,
+     "line": 678
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 663
   },
   {
    "t": "h",
@@ -1631,7 +1764,7 @@
   },
   {
    "t": "p",
-   "text": "After you edit a startup file, `source ~/.zshrc` runs it in the current shell, so its variables, aliases and functions take effect without a new tab. `zsh -n file` checks a file's syntax without running it, and `exit` leaves the current shell. The [command reference](#zsh-basics/session-commands) has these cards with `clear` and `autoload`.",
+   "text": "After you edit `~/.zshrc`, `source ~/.zshrc` runs it in the current shell, so its variables, aliases and functions take effect without a new tab. `zsh -n file` checks a file's syntax without running it, and `exit` leaves the current shell. The [command reference](#zsh-basics/session-commands) has these cards with `clear` and `autoload`.",
    "line": 800
   },
   {
@@ -3158,146 +3291,6 @@
    ],
    "notes": [],
    "line": 334
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "History",
-   "id": "history-commands",
-   "line": 1176
-  },
-  {
-   "t": "cmd",
-   "name": "history",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "List the commands you have run; in zsh it is shorthand for `fc -l`.",
-   "syntax": "history [-n | 0] [-E | -i]",
-   "how": [
-    {
-     "t": "p",
-     "text": "By default `history` shows only the **last 16** commands in zsh, which surprises people coming from bash. `history 0` shows everything in memory, `history -20` the last twenty. With the `EXTENDED_HISTORY` option set, `-i` adds ISO timestamps and `-E` European-style ones. Numbers on the left are event numbers you can use as `!123`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "history"
-   ],
-   "see": [
-    "fc",
-    "setopt"
-   ],
-   "flags": [
-    {
-     "f": "0",
-     "d": "Show all history, from event 1."
-    },
-    {
-     "f": "-N",
-     "d": "Show the last N events (for example `-20`)."
-    },
-    {
-     "f": "-i",
-     "d": "Show timestamps (requires EXTENDED_HISTORY)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "The last 20 commands",
-     "code": "history -20",
-     "out": "",
-     "anat": null,
-     "line": 653
-    },
-    {
-     "kind": "pipe",
-     "desc": "Your ten most used commands",
-     "code": "history 0 | awk '{print $2}' | sort | uniq -c | sort -rn | head",
-     "out": "",
-     "anat": null,
-     "line": 655
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find an earlier curl command",
-     "code": "history 0 | grep curl",
-     "out": "",
-     "anat": null,
-     "line": 657
-    }
-   ],
-   "gotchas": [
-    "The saved file (`$HISTFILE`) is only written under some options. Without `SHARE_HISTORY` or `INC_APPEND_HISTORY`, commands from one Terminal tab are saved only when that shell exits and can be overwritten by another tab. See the history options below."
-   ],
-   "notes": [],
-   "line": 642
-  },
-  {
-   "t": "cmd",
-   "name": "fc",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "List, edit and re-run history entries.",
-   "syntax": "fc [-l] [-n] [first [last]]      fc -e editor      fc -e - old=new",
-   "how": [
-    {
-     "t": "p",
-     "text": "`fc -l` lists history (the same as `history`); `-n` hides the numbers so the output can be fed to other commands. `fc` with no options opens the previous command in `$EDITOR`, lets you change it, and runs it when you save and quit, which is the right way to fix a long command. `fc -e - ` (zsh builtin `r`) re-runs the previous command immediately, optionally with a substitution.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "builtin",
-    "history"
-   ],
-   "see": [
-    "history"
-   ],
-   "flags": [
-    {
-     "f": "-l",
-     "d": "List instead of editing."
-    },
-    {
-     "f": "-n",
-     "d": "Omit event numbers."
-    },
-    {
-     "f": "-e -",
-     "d": "Re-run without editing (substitute with `old=new`)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Edit the last command in your editor",
-     "code": "fc",
-     "out": "",
-     "anat": null,
-     "line": 674
-    },
-    {
-     "kind": "ex",
-     "desc": "Re-run the last command with a substitution",
-     "code": "fc -e - 2026=2027",
-     "out": "",
-     "anat": null,
-     "line": 676
-    },
-    {
-     "kind": "pipe",
-     "desc": "Copy the last command to the clipboard",
-     "code": "fc -ln -1 | pbcopy",
-     "out": "",
-     "anat": null,
-     "line": 678
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 663
   },
   {
    "t": "h",

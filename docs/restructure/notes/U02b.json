@@ -1,7 +1,14 @@
 {
  "unit": "U02b",
- "chapters": ["computers", "zsh-basics"],
- "commits": {"shape": "b367460", "edit": "7dc8386"},
+ "chapters": [
+  "computers",
+  "zsh-basics"
+ ],
+ "commits": {
+  "shape": "b367460",
+  "edit": "7dc8386",
+  "answer": "this commit: [edit] U02b: answer the second reader"
+ },
  "ledger": "Append these rows to ledger.csv. The three tables are the only items that restructure.py check --phase 4 reports for these chapters; the four changed rows record edits under stable IDs, as U02 did.",
  "ledger_rows": [
   "item,kind,from,to,action,reason",
@@ -14,36 +21,72 @@
   "zsh-basics-pr-a-tidy-zshrc,project,zsh-basics/practice,zsh-basics/practice,changed,\"British spelling: colours in macOS ls\""
  ],
  "errata": [
-  {"no": "E040", "place": "computers/encoding", "status": "fixed", "how": "Unicode now 'has room for 1,114,112 code points, from U+0000 to U+10FFFF' instead of assigning code points 'to over a million characters'. Proved with Python 3.12: chr(0x10FFFF) works, chr(0x110000) raises ValueError, 0x10FFFF + 1 = 1,114,112. The upper end matches the UTF-8 table of the same section. The number of assigned characters (159,801 in Unicode 17.0, per the erratum) is not stated, so nothing depends on a Unicode version."},
-  {"no": "E041", "place": "computers/kernel, table of system calls", "status": "fixed", "how": "The kill row now reads 'run `kill` or `killall`' instead of 'press Ctrl-C'. Test run on Linux (/tmp proof script with pty.fork): the byte 0x03 written to a pseudo-terminal reached the child as SIGINT with si_code 128 (SI_KERNEL) and si_pid 0; an explicit os.kill() arrived as si_code 0 (SI_USER) with the sender's PID; strace -e kill showed only the explicit call. The tty section already says the TTY turns Ctrl-C into the signal. Not run on a Mac; the line discipline behaves the same on BSD."},
-  {"no": "E042", "place": "zsh-basics/layers", "status": "explained, transcript unchanged", "how": "The transcript (simulator) still shows `zsh`; the paragraph now adds that a new Terminal tab prints `-zsh` because the hyphen marks a login shell, linking to setup, which says the same. The erratum calls it small, not wrong."},
-  {"no": "E043", "place": "zsh-basics, card env (first look), now in zsh-basics/commands", "status": "open", "how": "The text is a card gotcha and stays word for word. It still waits for C22 (merging cmd-env-first into cmd-zsh-env)."},
-  {"no": "E044", "place": "zsh-basics/practice, Predict, then check, hint; and the globbing table", "status": "fixed", "how": "The hint now says 'Braces expand into separate words, combined left to right', which is what the solution says ('Braces multiply left to right') and makes no claim about order. The globbing table says brace expansion is 'applied before globbing' instead of 'applied first'. Source: the chapter's own list in zsh-basics/expansion (brace expansion seventh, after parameter expansion) and zshexpn(1), section EXPANSION. Not run: zsh is not installed in the container. The reviewer should confirm."}
+  {
+   "no": "E040",
+   "place": "computers/encoding",
+   "status": "fixed",
+   "how": "Unicode now 'has room for 1,114,112 code points, from U+0000 to U+10FFFF' instead of assigning code points 'to over a million characters'. Proved with Python 3.12: chr(0x10FFFF) works, chr(0x110000) raises ValueError, 0x10FFFF + 1 = 1,114,112. The upper end matches the UTF-8 table of the same section. The number of assigned characters (159,801 in Unicode 17.0, per the erratum) is not stated, so nothing depends on a Unicode version."
+  },
+  {
+   "no": "E041",
+   "place": "computers/kernel, table of system calls",
+   "status": "fixed",
+   "how": "The kill row now reads 'run `kill` or `killall`' instead of 'press Ctrl-C'. Test run on Linux (/tmp proof script with pty.fork): the byte 0x03 written to a pseudo-terminal reached the child as SIGINT with si_code 128 (SI_KERNEL) and si_pid 0; an explicit os.kill() arrived as si_code 0 (SI_USER) with the sender's PID; strace -e kill showed only the explicit call. The tty section already says the TTY turns Ctrl-C into the signal. Not run on a Mac; the line discipline behaves the same on BSD."
+  },
+  {
+   "no": "E042",
+   "place": "zsh-basics/layers",
+   "status": "explained, transcript unchanged",
+   "how": "The transcript (simulator) still shows `zsh`; the paragraph now adds that a new Terminal tab prints `-zsh` because the hyphen marks a login shell, linking to setup, which says the same. The erratum calls it small, not wrong."
+  },
+  {
+   "no": "E043",
+   "place": "zsh-basics, card env (first look), now in zsh-basics/commands",
+   "status": "open",
+   "how": "The text is a card gotcha and stays word for word. It still waits for C22 (merging cmd-env-first into cmd-zsh-env)."
+  },
+  {
+   "no": "E044",
+   "place": "zsh-basics/practice, Predict, then check, hint; and the globbing table",
+   "status": "fixed",
+   "how": "The hint now says 'Braces expand into separate words, combined left to right', which is what the solution says ('Braces multiply left to right') and makes no claim about order. The globbing table says brace expansion is 'applied before globbing' instead of 'applied first'. Source: the chapter's own list in zsh-basics/expansion (brace expansion seventh, after parameter expansion) and zshexpn(1), section EXPANSION. Not run: zsh is not installed in the container. The reviewer should confirm."
+  }
  ],
  "errata_new": [
-  {"chapter": "computers", "place": "tools", "text": "'All of them ship with macOS' (before: '... except where noted', and nothing was noted). /usr/bin/strings on macOS belongs to the Command Line Tools; without them it is a stub that offers to install them. Readers who followed setup have the tools. From memory, not checked on a Mac."},
-  {"chapter": "zsh-basics", "place": "expansion", "text": "The numbered list presents expansion as ten separate stages. zshexpn(1) says process substitution, parameter expansion, command substitution, arithmetic expansion and brace expansion are done together in one left-to-right pass. The consequence the chapter draws ({$a..$b} works as a range) stays true. From memory."}
+  {
+   "chapter": "computers",
+   "place": "tools",
+   "status": "fixed by restoring the limit",
+   "text": "The edit had turned 'All of them ship with macOS except where noted' (nothing was noted) into an absolute. After the second reading the limit is back and names its exception: all the tools come with macOS, except that `strings` needs Apple's Command Line Tools, which setup installs. Without them /usr/bin/strings is a stub that offers to install them (the 'not a developer tool or in PATH' error). From memory and setup's xcode-select card, not run on a Mac; the lead may log it in errata.md as fixed."
+  },
+  {
+   "chapter": "zsh-basics",
+   "place": "expansion",
+   "text": "The numbered list presents expansion as ten separate stages. zshexpn(1) says process substitution, parameter expansion, command substitution, arithmetic expansion and brace expansion are done together in one left-to-right pass. The consequence the chapter draws ({$a..$b} works as a range) stays true. From memory."
+  }
  ],
  "locked": "No callout of kind danger, warn or gotcha and no card gotcha or note changed in either chapter; checked by comparing them with 8918d28.",
  "redirects": {},
  "placements": "None. The apex lab of computers/kernel and both art captions still fit; every section ID is unchanged.",
- "ids": "No ID changed. New headings: computers mistakes, commands, bytes, processes; zsh-basics commands, find-commands, help-commands, print-commands, history-commands, env-commands, session-commands, next. All 8 and 27 card IDs remain.",
+ "ids": "No ID changed. New headings: computers mistakes, commands, bytes, processes; zsh-basics commands, find-commands, help-commands, print-commands, env-commands, session-commands, next. The history-commands heading of the edit commit is gone again: after the second reading the history and fc cards stand inline in zsh-basics/history, as at 8918d28, so that the history card's locked gotcha 'See the history options below.' is true. All 8 and 27 card IDs remain.",
  "dist": "Rebuild dist and run tools/sync_docs.py: times change from 75 to 77 (computers) and 91 to 94 (zsh-basics). G03 noted that tools/add_v3_updates.py updates the hours in welcome after a time change.",
  "glossary": "Newly bold in computers: hex dump, standard input (stdin), signal. None is added to terms; the owners decide whether signal belongs to computers or system.",
  "later": "Nothing moved. The Python programs in computers come before the Programming part; a sentence now says to press Run and that Meet Bit teaches the language. When C22 merges the two env cards, the env paragraph in zsh-basics, which names the cards for export, printenv and env, needs one word changed.",
  "facts": {
   "computers/bits": "'08b' and '02x' are now explained as padding to 8 and 2 digits (flagged as 8 and 2 missing, '8 digits' and '2 digits' new). The prefixes sentence keeps C, bash, /usr/bin/printf and 'not in zsh arithmetic by default'. New link to code-hello and the 'do not need to read Python yet' sentence are additions.",
-  "computers/encoding": "'over a million characters' replaced by 1,114,112 code points, U+0000 to U+10FFFF (E040).",
-  "computers/tools": "'except where noted' dropped because nothing was noted (see errata_new). The new commands, numbers and 'not' come from the cards of xxd, od, hexdump, printf (numbers), bc, strings and file, which stay unchanged in Command reference; the printf and $(( )) examples were run in bash and print ff, 255, 255 and 5.",
+  "computers/encoding": "'over a million characters' replaced by 1,114,112 code points, U+0000 to U+10FFFF (E040). The pointer to the failing program names the Text to bytes widget instead of 'the lab'.",
+  "computers/tools": "'except where noted' (nothing was noted) is back as 'except that `strings` needs Apple's Command Line Tools' (see errata_new). 'they all read stdin' is now limited to the five that do: xxd, od, hexdump, bc and strings; file needs `-` and printf reads no input (second reading). 'any two bases' became 'between bases', since bc's ibase is limited to 2 to 16. The other new commands and numbers come from the cards of xxd, od, hexdump, printf (numbers), bc, strings and file, which stay unchanged in Command reference; the printf and $(( )) examples were run in bash and print ff, 255, 255 and 5.",
   "computers/kernel": "kill and killall replace Ctrl-C in the table (E041); the ps sentence restates the ps (first look) card summary; the signal sentence is new.",
   "computers/mistakes": "New section; every item restates a claim of the chapter or of its cards (1000 and 1024, 12.5 MB/s, cafe 4 and 5, six bytes from echo, 36895 for 0x901f, 2 to the 63rd, file and the extension, the three parts of tty). Checked in Python and bash.",
   "zsh-basics/resolve": "11% fewer words because five cards moved to Command reference; reread. The two new paragraphs restate the cards: type and type -a, which with definitions, whence -w, command -v for bash scripts, command and builtin. 'must' is the card's 'scripts that must work in bash and zsh'.",
   "zsh-basics/output": "26% fewer words because three cards moved; reread. The three new paragraphs restate the cards. 'print is zsh-only' and 'A script that must also run in bash or sh should use printf' stay in the print card; the paragraph says printf behaves the same in every shell (printf card). bash printing a\\tb literally was run.",
-  "zsh-basics/help, editing, editors, env, startup, completion": "New sentences restate the cards of apropos, run-help, history, fc, nano, vim, printenv, env, source, zsh, exit and autoload. The nano keys are the card's ^O and ^X; the vim keys are the card's i, Esc, :wq and :q!.",
+  "zsh-basics/help, editing, editors, env, startup, completion": "New sentences restate the cards of apropos, run-help, history, fc, nano, vim, printenv, env, source, zsh, exit and autoload. The fc bullet keeps the card's 'when you save and quit'. The source sentence names ~/.zshrc, the file it sources. The nano keys are the card's ^O and ^X; the vim keys are the card's i, Esc, :wq and :q!.",
   "zsh-basics/expansion": "'applied first' becomes 'applied before globbing' (E044).",
   "zsh-basics/practice": "'Braces expand before anything else' removed from the hint (E044).",
   "zsh-basics/sim and next": "30% fewer words in sim because the closing paragraph moved to the new next heading; its link to files remains.",
-  "zsh-basics/layers": "-zsh and the link to setup are new (E042)."
+  "zsh-basics/layers": "-zsh and the link to setup are new (E042).",
+  "computers (summary)": "The TTY sentence says it turns ⌃C into a signal, not 'special keys into signals': ⌃D becomes end-of-input (second reading)."
  },
- "checks": "tools/chapters.py and tools/build.py build 186 chapters; test/sources.py: 0 problems; tools/consistency.py: M11 fails on the terminal reader's missing node modules, as at 8918d28, and on dist/toc.json because dist is not committed; restructure.py check --phase 4 reports only the three tables above for these chapters. test/blocks.py was not run (no Playwright); no runnable block changed."
+ "checks": "tools/chapters.py and tools/build.py build 186 chapters; test/sources.py: 0 problems; tools/consistency.py: M11 fails on the terminal reader's missing node modules, as at 8918d28, and on dist/toc.json because dist is not committed; restructure.py check --phase 4 reports only the three tables above for these chapters. test/blocks.py was not run (no Playwright); no runnable block changed.",
+ "second_reading": "Answered in docs/restructure/changes/U02b.md: eight findings fixed, none kept; two remarks that asked for nothing (echo -n and the which warning stay on their cards) need no change."
 }
