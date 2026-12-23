@@ -1,0 +1,49 @@
+{
+  "unit": "G03",
+  "task": "3.3 wave 1, pre-move inventory",
+  "base": "08b45fc45131c8e9fcc27d79f755fca321e8725f",
+  "evidence": "BLUEPRINT sections 3 and 7, sceptics A2 and B1–5 and B7, U02a, U02b and U05a. Compared the source and destination sections with tools/restructure.py read.",
+  "minutes_before": {
+    "computers": 149, "zsh-basics": 70, "pipes": 64, "files": 85,
+    "system": 70, "machine": 127, "py-basics": 124, "py-data": 144
+  },
+  "rows": {
+    "C2": {
+      "computers/env to zsh-basics/env": "Keep the MY_VAR export transcript and anatomy, one-command override, why children cannot change their parent's shell, cmd-printenv-first and cmd-env-first. Leave card consolidation to C22.",
+      "computers/env to zsh-basics/resolve": "Keep slash bypass, hash invalidation, type versus which, numbered PATH and Homebrew example, pathlookup and Dock/Finder difference. The five-step search and path_helper already have homes in resolve and startup.",
+      "computers/exit to pipes/control": "Preserve cmd-exit-status, rc=$?, grep no matches and invalid option examples. Replace the card's link to its own chapter. Keep 0, nonzero and 127 in the computers summary. Keep both env and exit headings.",
+      "practice": "Move computers-ex-which-python3-runs and computers-ex-break-path-on-purpose-then-fix-it to zsh-basics with distinct titles. Move MY_VAR and status 127 questions to zsh-basics and pipes respectively. Merge the duplicate lookup-order question. Record all three checkpoint changes in the ledger.",
+      "references": "Revise computers subtitle, intro, goals and closing. Move environment variable and exit status terms to zsh-basics and pipes. Lead to coordinate setup exercise and closing with G02 and retarget test/labs.py pathlookup to zsh-basics. Keep the py-modules case."
+    },
+    "C24": {
+      "zsh-basics/help to welcome/man": "The pager keys already appear in welcome. Leave the four help steps, apropos, whatis, run-help and cards in zsh-basics. Replace only the repeated pager sentence with a link.",
+      "references": "welcome is read only. No redirect. Defer duplicate man cards to Task 3.5."
+    },
+    "C33": {
+      "computers/bits and numbers to py-basics/operators": "Retain the IP assembly and extraction program, the shift and OR explanation, mask anatomy, fixed-mask program, bit counts and host extraction, and the general byte bitmask lab alongside the IP variant. Keep the Python complement and shift rules, wildcard and broadcast, TCP flags and prefix program. Keep four octets, two's complement and byte order in computers with a short mask explanation before n & 0xFF.",
+      "zsh-basics/layers to computers/tty": "Preserve emulator examples and display role at home. Keep Catalina, nested shell, prompt, Return sequence and transcript in zsh-basics. Move the terminal emulator glossary entry.",
+      "system/procs to computers/kernel": "Keep PPID, tree, states, threads, wait and zombies in system and the reason redirections fit between fork and exec. Link to the existing process explanation. Check the procs title and goal.",
+      "references": "Retitle computers/numbers. Lead to update chapters/ch_sec_02_classical.py line 222 and test/labs.py byte and IP bitmask indices after ordering. No edits to thinking/build, outside G03."
+    },
+    "C34": {
+      "practice": {
+        "py-basics/practice": ["computers-ex-dotted-address-to-binary", "computers-ex-flip-the-case-with-one-bit"],
+        "system/practice": ["computers-ex-walk-up-the-process-tree"],
+        "py-data/practice": ["files-ex-permissions-in-code"]
+      },
+      "labs": "Move gates from computers/hardware to machine/switch before the Apex lab, with an introduction to the truth tables. Lead to move add.computers.numbers float in data/placements.json to py-basics/floats-are-binary-fractions and update test/labs.py gates.",
+      "references": "Keep the hex dump exercise in computers and adjust the first goal. Preserve all exercise IDs and progress. Recheck py-basics time after both C33 and C34. No art change proposed."
+    }
+  },
+  "redirect_candidates": {
+    "computers/shell-variables-versus-environment-variables": "zsh-basics/shell-variables-versus-environment-variables",
+    "computers/how-the-shell-finds-a-command": "zsh-basics/resolve",
+    "computers/cmd-printenv-first": "zsh-basics/cmd-printenv-first",
+    "computers/cmd-env-first": "zsh-basics/cmd-env-first",
+    "computers/cmd-exit-status": "pipes/cmd-exit-status",
+    "computers/bit-operations": "py-basics/bitwise-operators-and-network-masks"
+  },
+  "locked": "No warning changes requested. Preserve all danger, warn and gotcha boxes including pipes/control and py-basics/numbers.",
+  "errata": ["E043 on env -i already recorded. Preserve the card during the move."],
+  "questions": ["Coordinate setup with G02 and crypto-classical with its owner. Confirm the shared placements and lab tests at integration. Derive final redirects from retired routes after the move."]
+}
