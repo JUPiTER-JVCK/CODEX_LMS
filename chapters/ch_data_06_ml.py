@@ -134,7 +134,7 @@ blocks = [
     P('Once inspections begin, observed outcomes change. A high-risk machine that was repaired in time may appear as a successful shift in the next report. Keep track of interventions. Otherwise a well-targeted maintenance programme can make its own warning system look unreliable.'),
     H2('Generalisation, regularisation and networks', 'generalisation'),
     P('''Bias reflects errors caused by model assumptions that are too restrictive; variance describes how sensitive the fitted model is to the sample. Overfitting keeps training loss low while validation performance deteriorates. L1 penalises absolute weights and can make coefficients zero. L2 penalises squared weights and tends to shrink them. In k-fold cross-validation, each fold is held out once while fitting all preprocessing on the remaining folds.'''),
-    P('''A perceptron combines features and thresholds the resulting score. A neural layer combines many weighted values followed by activation functions. Stacking nonlinear layers lets the model represent more complex patterns. Backpropagation applies the chain rule to find how loss changes with each weight. Continue to [AI Foundations](#ai-foundations) for language models and model sizes.'''),
+    P('''A perceptron combines features and thresholds the resulting score. A neural layer combines many weighted values followed by activation functions. Stacking nonlinear layers lets the model represent more complex patterns. Backpropagation applies the chain rule to find how loss changes with each weight. [AI Foundations](#ai-foundations) comes to language models and model sizes later.'''),
     H3('Wire a network that can separate opposites'),
     P('Two door sensors should agree. Raise an alarm when exactly one is active. Plot the four possible inputs as corners of a square. The two alarms occupy opposite corners. Try drawing a single straight line with both alarms on one side and both quiet points on the other.'),
     ASCII('''
@@ -259,7 +259,7 @@ blocks = [
     P('A pipeline keeps preprocessing with the estimator so each cross-validation fold fits only its own training portion. This example uses a local scikit-learn installation. The browser labs and exercises use only bundled code.'),
     P('Read the feature selection example in [scikit-learn’s common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html). Find the first line that sees held-out examples. Then read [Tuning a decision threshold](https://scikit-learn.org/stable/modules/classification_threshold.html) and distinguish the data that fit the model from the data that set the operating point.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: four chapters build the models themselves, beginning with [Linear Models from Scratch](#ml-linear). Use [Data Mining](#datamining) for unlabeled patterns and [AI Foundations](#ai-foundations) for models trained on sequences.'),
+    P('Next: the models themselves, beginning with [Linear Models from Scratch](#ml-linear). Use [Data Mining](#datamining) for unlabeled patterns and [AI Foundations](#ai-foundations) for models trained on sequences.'),
 ]
 
 CHAPTER = chapter('ml', 'Machine Learning Fundamentals',

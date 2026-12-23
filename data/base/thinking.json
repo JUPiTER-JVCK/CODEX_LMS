@@ -2561,7 +2561,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Add `git config --global alias.lg \"log --oneline --graph --decorate --all\"` and use `git lg`. Put `check.zsh` into `~/bin` by symlink so it is on your `PATH`, as you learned in [Scripting](#scripting).",
+       "text": "Add `git config --global alias.lg \"log --oneline --graph --decorate --all\"` and use `git lg`. Put `check.zsh` into `~/bin` by symlink so it is on your `PATH`, as you learned in [Files, Folders & Permissions](#files).",
        "line": 1
       }
      ],

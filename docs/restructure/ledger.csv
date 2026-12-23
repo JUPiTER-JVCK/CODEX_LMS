@@ -138,3 +138,20 @@ e2c87000e17a,paragraph,next/tracks,next/tracks,merged,The new part names
 7be2a91e4b47,paragraph,next/tracks,next/tracks,merged,The two new parts instead of the old Data part
 93fde809db74,table,next/practice-sites,next/practice-sites,merged,The new part names
 62d30d9a3ef1,table,next/certs,next/certs,merged,The new part names
+4a17c30a7a48,paragraph,welcome,welcome,merged,The new order of the parts
+9a532e9c5c0f,callout,pipes/streams,pipes/streams,merged,The student has not written a Python script yet
+d9f11ee4cabf,paragraph,code-lists/shelf,code-lists/shelf,merged,Counting from zero was explained in code-loops
+e0ba9a04d1c4,table,code-capstone/next,code-capstone/next,merged,The next chapter is thinking
+py-flow-pr-menu-driven-mini-ipcalc,project,py-flow/practice,py-flow/practice,changed,Addressing comes later now
+a4048b96a8aa,paragraph,ml/generalisation,ml/generalisation,merged,AI Foundations and the number of model chapters in the new order
+9294cb30d4ed,paragraph,ml/glossary-and-next-steps,ml/glossary-and-next-steps,merged,AI Foundations and the number of model chapters in the new order
+b14801b87a74,paragraph,xml/build,xml/build,merged,Names the capstone that is meant
+cmd-eventemitter EventEmitter,card,node/streams,node/streams,changed,Names the capstone that is meant
+7745d973828f,paragraph,cloud,cloud,merged,REST APIs and TLS belong to earlier parts
+2ae60a0fd6f4,callout,crypto-classical/summary,crypto-classical/summary,merged,Links instead of a wrong number of chapters
+4897f34c8e49,paragraph,netsec/ids,netsec/ids,merged,"The exercises come later, in defend"
+c8ecff5aa6a8,paragraph,sec-detect/triage,sec-detect/triage,merged,Ethical Hacking comes later now
+2db6db7a6919,paragraph,rfdev-alfa/inside,rfdev-alfa/inside,merged,sdr-basics comes earlier now
+1848117d8612,table,sdr-signals/security,sdr-signals/security,merged,LoRaWAN and Zigbee come later now
+3bd5c1132bd5,paragraph,sdr-decode/fm,sdr-decode/fm,merged,WPA3 comes later now
+3cde02d1036b,paragraph,cheats/practice,cheats/practice,merged,fixes is not the next chapter

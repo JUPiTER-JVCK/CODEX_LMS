@@ -184,11 +184,10 @@ blocks = [
     H2('Where to go next', 'next'),
     P('''You can now read and write small programs in two languages, and you know the ideas well enough to learn a third in a weekend. Where next depends on what you are after.'''),
     TABLE(['If you want to', 'Go to', 'Why'], [
-        ['carry on through the book in order', '[See Your Own Network](#net-local)', 'you now have the shell and two languages, and networking is the first place you use them together; servers and security build on it'],
+        ['carry on through the book in order', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts, debugging and git: the work around the code'],
         ['go deeper in Python', '[Getting Started with Python](#py-start)', 'a full tour of the language, with the exercises that tell you whether you really have it'],
         ['build things for the browser', '[How the Web Works](#web-intro)', 'HTML and CSS give the JavaScript something to control'],
         ['understand what is behind a website', '[Server Basics](#servers) and [APIs](#apis)', 'servers are programs; APIs are functions called over a network'],
-        ['revisit the planning side', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts and git: the work around the code'],
     ], 'A map for your next step'),
     P('''Keep a habit that costs nothing: when you meet a new idea in the rest of the book, say which of Bit's chapters it is a version of. Most of the time the answer is "loops, with a different word".'''),
 

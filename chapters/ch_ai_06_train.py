@@ -150,7 +150,7 @@ blocks = [
     P('The third line is the interesting one. Making both answers more likely earns nothing. Only the difference counts. And since people prefer confident, friendly, long answers, a model trained this way may learn to be confident, friendly and long, whether or not it is right. Every way of measuring “good” teaches the model to please the measurement.'),
     H2('Learning by doing', 'rl'),
     P('For mathematics, code and tasks with tools there is a better judge than taste: the result. Let the model try a problem many times. Attempts that pass the tests are reinforced, the others weakened. With enough attempts, models discover habits nobody showed them: checking a result, trying another way, starting again. This is how today’s reasoning models came about.'),
-    P('The danger is again the measurement. A model rewarded for passing tests may learn to change the tests. [Evaluating AI](#ai-evals) explains the countermeasures later: hidden tests, reading transcripts, and never rewarding what you have not looked at.'),
+    P('The danger is again the measurement. A model rewarded for passing tests may learn to change the tests. The countermeasures are hidden tests, reading transcripts, and never rewarding what you have not looked at. [Evaluating AI](#ai-evals) comes back to tests that can no longer be trusted.'),
     H2('Good data, briefly', 'data'),
     UL('**A few hundred excellent examples beat ten thousand mediocre ones.** The model copies the average, including its mistakes.',
        '**Cover the edges.** Include questions it should refuse, answer with “I don’t know”, or answer with a question.',

@@ -17,7 +17,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "This book turns a Mac into a lab. You start at the command line, learn to program, and follow your own network traffic packet by packet. From there it goes on to databases and machine learning, websites, servers and containers, AI applications, security and radio. Nothing here is meant only to be read. Every section ends in something you type, operate or build, and the reading is kept short so that you start early.",
+   "text": "This book turns a Mac into a lab. You start at the command line, learn to program, and follow your own network traffic packet by packet. From there it goes on to databases, websites, servers and containers, machine learning and AI, security, radio and ethical hacking. Nothing here is meant only to be read. Every section ends in something you type, operate or build, and the reading is kept short so that you start early.",
    "line": 13
   },
   {
@@ -576,7 +576,7 @@
   },
   {
    "t": "p",
-   "text": "Running threads connect the chapters. The **shell tools** (`netcheck.zsh`, `lan-inventory`, `dnscheck`, `latency-log`) grow chapter by chapter in the shell and networking parts. The **Python tools** (`ipcalc.py`, `loganalyzer.py`, `portscan.py`) grow in the Python chapters. The first capstone merges both lines into `netkit`. The **web thread** builds a device dashboard: pages and styles, then JavaScript against the book's practice server, then a Node.js API, and the second capstone joins them into a working app on your LAN.",
+   "text": "Running threads connect the chapters. The **shell tools** (`netcheck.zsh`, `lan-inventory`, `dnscheck`, `latency-log`) grow chapter by chapter in the shell and networking parts. The **Python tools** (`ipcalc.py`, `loganalyzer.py`, `portscan.py`) grow in the Python chapters and in Networking. The first capstone merges both lines into `netkit`. The **web thread** builds a device dashboard: pages and styles, then JavaScript against the book's practice server, then a Node.js API, and the second capstone joins them into a working app on your LAN.",
    "line": 163
   },
   {

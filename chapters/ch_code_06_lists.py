@@ -12,7 +12,7 @@ blocks = [
 
     H2('A shelf of boxes', 'shelf'),
     P('''Think of a shelf with numbered slots. A list is a row of boxes, and each one has a **position number**, called its **index**. You read one by writing the list's name and the index in square brackets. As in
-    the last chapter, counting starts at **zero**: the first item is index 0. In the stepper the numbers are drawn above each slot, so you can see them.'''),
+    [Loops](#code-loops), counting starts at **zero**: the first item is index 0. In the stepper the numbers are drawn above each slot, so you can see them.'''),
     STEP('Reading items by position',
          '''
          route = ["north", "east", "east"]

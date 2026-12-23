@@ -42,7 +42,7 @@ blocks = [
         ['Microcontroller and firmware', 'scanning, power saving, rate choice, talking to the driver', 'wrong or missing firmware; a crash that needs a reset'],
         ['USB', 'move frames and commands to the computer', 'a slow port, a bad cable, too little power'],
     ], 'Seven places where a frame can be lost before your software sees it'),
-    P('''Compare that with the SDR you meet later, where only the first three rows are hardware. Here **five of the seven are out of your reach**. That is the price of a finished product, and it is the reason to be careful with the sentence “the adapter received nothing”.'''),
+    P('''Compare that with the [SDR](#sdr-basics) you have met, where only the first three rows are hardware. Here **five of the seven are out of your reach**. That is the price of a finished product, and it is the reason to be careful with the sentence “the adapter received nothing”.'''),
 
     H2('How Wi-Fi 6 gets its speed', 'phy'),
     P('''“802.11ax, two streams, 80 MHz” is a formula in disguise. Take it apart, and every speed on the box can be checked.

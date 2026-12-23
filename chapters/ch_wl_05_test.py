@@ -41,7 +41,7 @@ blocks = [
     ], 'Phases of a wireless assessment'),
 
     H2('The properties to check, side by side', 'matrix'),
-    P('''Every protocol in this part answers the same questions. Use this table as the checklist for a review, and the lab captures to see each answer.'''),
+    P('''Every protocol in this table answers the same questions. Use this table as the checklist for a review, and the lab captures to see each answer.'''),
     TABLE(['Protocol', 'What proves a new device may join', 'How session keys are made', 'Packet protection', 'Replay defence'], [
         ['**Wi-Fi WPA2-Personal**', 'the passphrase, proved by the MICs of the four-way handshake (a recording allows offline guessing)', 'PMK from the passphrase and SSID (PBKDF2), then a PTK from both nonces and addresses', 'CCMP: AES-CCM, 8-byte MIC', '48-bit packet number, increasing'],
         ['**Bluetooth LE**', 'depends on the pairing method: nothing (Just Works), a passkey, a number compared by the user, or out-of-band data', 'STK or LTK, then a session key from the LTK and fresh per-connection values', 'AES-CCM, 4-byte MIC', '39-bit counter in the nonce'],

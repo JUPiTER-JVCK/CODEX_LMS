@@ -1345,7 +1345,7 @@
    "how": [
     {
      "t": "p",
-     "text": "An emitter keeps a map from event name to an array of listeners. `emit` calls them synchronously, in order, with the arguments you pass, and returns whether there were any. Extend `EventEmitter` to give your own classes events, as the capstone's monitor does. More than 10 listeners for one event prints a possible-leak warning, because adding a listener per request and never removing it is a classic memory leak.",
+     "text": "An emitter keeps a map from event name to an array of listeners. `emit` calls them synchronously, in order, with the arguments you pass, and returns whether there were any. Extend `EventEmitter` to give your own classes events, as the monitor in the [web capstone](#web-capstone) does. More than 10 listeners for one event prints a possible-leak warning, because adding a listener per request and never removing it is a classic memory leak.",
      "line": 1
     }
    ],

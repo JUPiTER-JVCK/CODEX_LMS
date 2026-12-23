@@ -6,7 +6,7 @@ from wl import *
 C = 'wifi-wpa2'
 
 blocks = [
-    P('''Every network in this book so far ran over a cable you could point at. **Wireless** removes the cable and keeps everything else: addresses, frames, protocols. What changes is who can hear. A frame sent through the air is delivered to everybody in range, so the question every wireless protocol has to answer is *how do we keep the people who can hear us from reading, changing or imitating what we say?*
+    P('''The networks in the Networking part could all have run over a cable you can point at. **Wireless** removes the cable and keeps everything else: addresses, frames, protocols. What changes is who can hear. A frame sent through the air is delivered to everybody in range, so the question every wireless protocol has to answer is *how do we keep the people who can hear us from reading, changing or imitating what we say?*
     This chapter takes the most familiar wireless network, **Wi-Fi (IEEE 802.11)**, and follows one device from "there is a network here" to "my data is encrypted". It comes with a real capture file you can download and open in Wireshark and in a hex viewer, so every claim below is something you can check byte by byte. Later chapters do the same for [Bluetooth](#ble), for [Zigbee, Thread and Matter](#lowpower) and for [LoRa](#lora), and [Testing Wireless Security](#wltest) pulls the testing methods together.'''),
     CALLOUT('warn', 'Only test what is yours',
             'Everything in these chapters runs on **capture files that come with the book** or on equipment you own. Listening to, joining or interfering with someone else\'s wireless network is illegal in most places, even if it is "open". [Rules, Law and Your Lab](#hack-rules) explains scope and authorisation; the last chapter of this section shows what a proper wireless assessment looks like.'),
@@ -318,7 +318,7 @@ blocks = [
        print(accept(1, 1))
        ''',
        hints=['PN0 and PN1 come first in the header, then two bytes that are not part of the PN, then PN2 to PN5.', 'A replayed frame has the same PN as one already seen, so "higher" must be strictly higher.'],
-       why='''The first frame has PN 1, and playing the same frame again (`accept(1, 1)`) is rejected, because the counter did not go up. This is the whole of CCMP\'s replay protection: a counter that only goes up, authenticated along with the frame so an attacker cannot lower it. The same idea returns in every protocol in this part: BLE counts packets, Zigbee and Thread keep a frame counter, Matter a message counter, LoRaWAN a frame counter FCnt.''',
+       why='''The first frame has PN 1, and playing the same frame again (`accept(1, 1)`) is rejected, because the counter did not go up. This is the whole of CCMP\'s replay protection: a counter that only goes up, authenticated along with the frame so an attacker cannot lower it. The same idea returns in the protocols of the later chapters: BLE counts packets, Zigbee and Thread keep a frame counter, Matter a message counter, LoRaWAN a frame counter FCnt.''',
        starter='''
        def pn_from_header(h):
            return 0

@@ -181,7 +181,7 @@ blocks = [
     '''),
     P('`$=t` splits the text into words, which zsh does not do by itself. The [Zstandard documentation](https://facebook.github.io/zstd/) has a chart of speed against size, and the site [Reed–Solomon codes for coders](https://en.wikiversity.org/wiki/Reed%E2%80%93Solomon_codes_for_coders) builds a complete QR decoder in Python.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('You have seen what can be done with bits, but not what does it. Next: [Inside the Machine: From One Switch to a Program](#machine) builds a small computer that adds, compares and jumps, out of a single kind of switch. Later, in [How Networks Work](#networks), the codes of this chapter are at work in every packet.'),
+    P('You have seen what can be done with bits, but not what does it. Next: [Inside the Machine: From One Switch to a Program](#machine) builds a small computer that adds, subtracts and jumps, out of a single kind of switch. Later, in [How Networks Work](#networks), the codes of this chapter are at work in every packet.'),
 ]
 
 CHAPTER = chapter('codes', 'Codes: Shorter, Safer, Repairable',

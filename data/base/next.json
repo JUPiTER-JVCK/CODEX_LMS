@@ -153,7 +153,7 @@
     [
      "Explore data and judge a model honestly",
      "every excluded row accounted for; a baseline; a score on data the model never saw",
-     "[Data Science](#datascience) to [Neural Networks from Scratch](#ml-neural)"
+     "[Data Science](#datascience) to [Streams and Sketches](#data-stream), and [Machine Learning](#ml) to [Neural Networks from Scratch](#ml-neural)"
     ],
     [
      "Structure, test and ship a tool",

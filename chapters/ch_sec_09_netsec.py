@@ -214,7 +214,7 @@ blocks = [
        internet ──▶ [ firewall ] ──▶ ⟪r:[ IPS ]⟫ ──▶ [ core switch ] ──▶ servers
                                       ⟪d:can drop a packet: a false positive blocks real traffic⟫
     '''),
-    P('''A signature is a short rule. This Suricata rule raises an alert when a single source makes five SSH connection attempts to your network in a minute. It is the network version of the `fail2ban` and log-triage exercises you did earlier:'''),
+    P('''A signature is a short rule. This Suricata rule raises an alert when a single source makes five SSH connection attempts to your network in a minute. It is the network version of the `fail2ban` and log-triage exercises that you will do in [Defending Your Mac and Servers](#defend):'''),
     FILE('local.rules (Suricata)', '''
     alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH brute force: 5 attempts in 60 seconds"; flow:to_server,established; \\
         threshold:type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000001; rev:1;)

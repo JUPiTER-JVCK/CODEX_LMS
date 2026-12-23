@@ -218,7 +218,7 @@ blocks = [
             'AES(AppKey, label | JoinNonce | NetID | DevNonce) differs when the nonces differ, and the AppKey itself is never used on data.')),
 
     H2('Glossary and next steps'),
-    P('''You can now tell LoRa from LoRaWAN, read an uplink and a join at the byte level, derive the session keys, verify a MIC, decrypt a payload, explain the counter rule and why it matters, and describe the classes of LoRaWAN weakness. Every capture so far came ready-made. Next: [Firmware on the nRF52840 Dongle: Flash, Boot and Sniff](#rfdev-nrf) opens the small instrument that records Bluetooth and 802.15.4. After it, [Testing wireless security](#wltest) ties the wireless protocols together.'''),
+    P('''You can now tell LoRa from LoRaWAN, read an uplink and a join at the byte level, derive the session keys, verify a MIC, decrypt a payload, explain the counter rule and why it matters, and describe the classes of LoRaWAN weakness. The captures in the wireless chapters came ready-made. Next: [Firmware on the nRF52840 Dongle: Flash, Boot and Sniff](#rfdev-nrf) opens the small instrument that records Bluetooth and 802.15.4. After it, [Testing wireless security](#wltest) ties the wireless protocols together.'''),
 ]
 
 terms = [

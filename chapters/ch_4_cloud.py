@@ -1,8 +1,8 @@
 from lib import *
 
 blocks = [
-    P('''"The cloud" is other people's computers, rented by the minute through an API. That sentence is glib but useful: everything in
-    this part so far still applies. Cloud servers are Linux machines running services behind reverse proxies, managed through
+    P('''"The cloud" is other people's computers, rented by the minute through an API. That sentence is glib but useful: everything so far
+    still applies. Cloud servers are Linux machines running services behind reverse proxies, managed through
     REST APIs, protected with TLS and signed requests. What changes is that the network, the disks, the firewalls and even the
     permissions are now software you configure, mostly with JSON, and mistakes are one API call away from the whole internet. This chapter
     uses AWS names because they are the most common, and gives the Azure and Google Cloud equivalents. You do not need an account to do

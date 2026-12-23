@@ -283,7 +283,7 @@ blocks = [
         ['**Fixed code with a checksum**', 'identical bits', 'the same: a checksum has no secret'],
         ['**Rolling code**', 'a part that is different each time, and an ID that stays', 'a counter is mixed with a secret key; an old recording is refused, because its counter has been used'],
         ['**Challenge and response**', 'traffic in *both* directions, all of it different', 'the lock asks a new question every time; an old answer is worthless'],
-        ['**Encrypted and authenticated**', 'a visible counter and random-looking bytes', 'as in [LoRaWAN](#lora/protect) or [Zigbee](#lowpower/zigbee): judge the key handling'],
+        ['**Encrypted and authenticated**', 'a visible counter and random-looking bytes', 'as later in [LoRaWAN](#lora/protect) or [Zigbee](#lowpower/zigbee): judge the key handling'],
     ], 'The ladder from fixed code to authenticated messages'),
     P('''Sending a recorded message again is called **replay**, and doing it to a device that is not yours is an attack, not an experiment. For a written assessment you do not need it. Two recordings of *your own* remote control that turn out identical are enough to write: “The remote uses a fixed code. A recording of one use would contain everything needed to repeat it.”
     A rolling code is not magic either. The receiver must accept a counter that is slightly ahead, in case you pressed the button in your pocket. The quality depends on the cipher, on how large that window is and on how new remotes are taught in. These are questions to ask the manufacturer.'''),

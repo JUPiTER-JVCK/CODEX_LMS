@@ -6,6 +6,8 @@ usage: python3 test/consistency.py [ROW ...]        (needs npm ci, but neither a
 import concurrent.futures, json, os, queue, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import restructure as R
 WORKERS = 4
 problems = []
 
@@ -116,11 +118,15 @@ def places():
 
 
 def backward():
-    """(position of a paragraph in the last chapter of data/base/, the chapter it points back to): one that comes after `dns`."""
+    """(position of a paragraph in the last chapter of data/base/, the chapter it points back to): one that comes after `dns`.
+    The paragraph is one of the old book, word for word. The tool knows where such a text stood, and not where a new one belongs."""
     at = places()
+    with open(os.path.join(ROOT, 'docs/restructure/baseline.json'), encoding='utf-8') as f:
+        base = json.load(f)
+    old = {i['key'] for i in base['items']}
     with open(os.path.join(ROOT, NEXT), encoding='utf-8') as f:
         for i, b in enumerate(json.load(f)['blocks']):
-            if b['t'] == 'p':
+            if b['t'] == 'p' and {i['key'] for i in R.items({'chapters': [{'id': 'next', 'blocks': [b], 'terms': []}], 'missions': []}, base['titles'])} <= old:
                 for to in re.findall(r'\]\(#([\w-]+)\)', b['text']):
                     if at.get(to, 999) < at['next'] and at.get(to, 0) > at['dns']:
                         return i, to

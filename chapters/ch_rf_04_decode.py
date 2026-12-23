@@ -41,7 +41,7 @@ blocks = [
           0       15       19      23         38        53       57
           ⟪b:left + right⟫  ⟪y:pilot⟫        ⟪g:left − right⟫           ⟪m:RDS⟫
     '''),
-    P('''An old mono radio plays only the first block and needs to know nothing about the rest. A stereo radio looks for the **pilot tone** at 19 kHz, doubles it to 38 kHz, uses that to bring the difference signal down, and adds and subtracts. Whoever designed this in the 1950s solved a problem that every protocol designer has: **extend the system without breaking the old receivers**. Compare it with a WPA3 transition network, or with unknown elements in a beacon that old clients skip.
+    P('''An old mono radio plays only the first block and needs to know nothing about the rest. A stereo radio looks for the **pilot tone** at 19 kHz, doubles it to 38 kHz, uses that to bring the difference signal down, and adds and subtracts. Whoever designed this in the 1950s solved a problem that every protocol designer has: **extend the system without breaking the old receivers**. You will meet the same idea in a WPA3 transition network, and in the unknown elements of a beacon that old clients skip.
     At 57 kHz, three times the pilot, sits **RDS**, a small data channel of 1187.5 bits per second with the station name, the traffic flag and the text on the display. It has blocks of 16 data bits and 10 check bits. You will meet that structure, data plus check, in every protocol of this part.'''),
     RUN('''
     import math

@@ -2234,7 +2234,7 @@
     },
     {
      "t": "p",
-     "text": "The last command drives the menu from a pipe: your program is now a pipeline stage. Compare your answers with the in-page [subnet calculator](#addressing) and later with Python's `ipaddress` module.",
+     "text": "The last command drives the menu from a pipe: your program is now a pipeline stage. Compare your answers with the in-page subnet calculator in [Addressing & Subnetting](#addressing), and later with Python's `ipaddress` module.",
      "line": 1686
     },
     {

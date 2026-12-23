@@ -2824,7 +2824,7 @@
   },
   {
    "t": "p",
-   "text": "HTTP/1.1 answers one question at a time, and a page of today asks a hundred. Next: [HTTP/2, QUIC and HTTP/3](#webproto) follows the three attempts to make that fast.",
+   "text": "On one connection, HTTP/1.1 answers one question after the other. Next: [HTTP/2, QUIC and HTTP/3](#webproto) shows how a page gets around that queue.",
    "line": 1130
   }
  ],

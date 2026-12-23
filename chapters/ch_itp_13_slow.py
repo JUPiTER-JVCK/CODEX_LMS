@@ -123,7 +123,7 @@ blocks = [
     '''),
 
     H2('Glossary and next steps', 'next'),
-    P('''That is the last Field Project. In these projects you investigated. Next: [Projects: Find Yours](#pr-map) turns this round, and you build something that you will still be using in a year. If you want to know before your users do that a page has become slow, choose [Watch Your Own Systems](#pr-watch) there. The [map of all thirteen](#itp-intro) shows which Field Projects you skipped, and later the [capstone](#capstone) puts the tools of the whole book into one program of your own.'''),
+    P('''That is the last Field Project. In these projects you investigated. Next: [Projects: Find Yours](#pr-map) turns this round: now you build. If you want to know before your users do that a page has become slow, choose [Watch Your Own Systems](#pr-watch) there. The [map of all thirteen](#itp-intro) shows which Field Projects you skipped, and later the [capstone](#capstone) puts the tools of the whole book into one program of your own.'''),
 ]
 
 terms = [

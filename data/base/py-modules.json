@@ -2237,7 +2237,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "[Python Control Flow](#py-flow) ended with a subnet calculator in a single file that does the maths itself. Here you rebuild it as a package on top of the `ipaddress` module. [Addressing & Subnetting](#addressing) explains the maths later and checks that module against it. The split follows one rule: `core.py` holds pure functions that never print and never parse arguments, so they are easy to test and reuse in `netkit`; `cli.py` does the arguments and the printing. It gains three new subcommands: `split`, `contains` and `summarize`.",
+     "text": "[Python Control Flow](#py-flow) ended with a subnet calculator in a single file that does the maths itself. Here you rebuild it as a package on top of the `ipaddress` module. [Addressing & Subnetting](#addressing) explains the maths later and checks that module against it. The split follows one rule: `core.py` holds pure functions that never print and never parse arguments, so they are easy to test and reuse in `netkit`; `cli.py` does the arguments and the printing. The menu becomes subcommands, and two abilities are new: `split` and `summarize`.",
      "line": 1283
     },
     {
