@@ -562,5 +562,15 @@ for what, words in (('what the student has read', 'Part 3, Programming'), ('the 
     expect(words in told, f'the brief of a unit names {what}')
 expect(R.plain(chapter(BOOK, 'files')).count('\n') > 200 and len(R.plain(chapter(BOOK, 'files'), cards=True)) > len(R.plain(chapter(BOOK, 'files'))), 'read prints a chapter as text, and the whole cards when asked')
 
+# ---- study time: one formula for every chapter
+probe = [{'t': 'p', 'text': 'word ' * 400}, {'t': 'code', 'lang': 'run', 'attrs': {}, 'code': 'a = 1\n\nb = 2\n' * 3},
+         {'t': 'callout', 'kind': 'note', 'title': '', 'blocks': [{'t': 'p', 'text': 'word ' * 200}]}]
+expect(R.minutes(probe) == 200 * 3 / R.PACE['words'] + 6 / R.PACE['code'] + R.EACH['run'], 'study time counts words, lines of code without the empty ones, and what stands inside a box')
+expect(R.minutes([{'t': 'exercise', 'type': 'py', 'prompt': 'word ' * 90}]) == R.EACH['py'], 'an exercise counts once, not by its words')
+longer = R.study_times(BOOK)
+expect(set(longer) == {c['id'] for c in BOOK['chapters']} and all(v % 5 == 0 and v > 0 for v in longer.values()), 'every chapter gets a time in steps of five minutes')
+r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/restructure.py'), 'time', 'dns', 'dns/' + next(s for s, _ in R.sections(chapter(BOOK, 'dns')) if s)], capture_output=True, text=True)
+expect(r.returncode == 0 and r.stdout.count('dns') == 2, 'time takes chapters and sections, to weigh a split')
+
 print('problems:', len(problems))
 sys.exit(1 if problems else 0)

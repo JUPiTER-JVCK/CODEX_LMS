@@ -16,6 +16,7 @@ usage: python3.12 tools/restructure.py COMMAND
                                          --terms looks only for terms that are defined twice
   facts OLD NEW CHAPTER                  compare a chapter in two commits: numbers, code, commands, files, addresses, links and
                                          limiting words that are missing or new. OLD and NEW are commits, branches or snapshot names
+  time [CHAPTER[/SECTION] ...]           study time by the one formula of Task 1.4: every chapter with its stated time, or the parts named
   unit-check BRANCH [--base REF]         refuse a unit branch that touches chapters of another unit or shared files
 
 The target order, the work units and the merge groups are read from the tables of docs/restructure/BLUEPRINT.md, or of PLAN.md where
@@ -982,6 +983,57 @@ def brief(unit):
 
 
 # ---------------------------------------------------------------------------------------------------------------- the commands
+# Task 1.4: study time for somebody who reads the chapter and does what it asks. PACE is the amount for one minute, EACH the minutes for one.
+# Command cards are for looking things up, and a project states its own time, so both count nothing here.
+PACE = {'words': 200, 'code': 6}
+EACH = {'run': 0.5, 'py': 12, 'js': 12, 'terminal': 5, 'think': 5, 'question': 1, 'lab': 5, 'poster': 1}
+SHORT, LONG = 45, 180                           # rule 6
+FREE = ('start', 'field', 'proj', 'ref')        # parts whose chapters may be shorter or longer
+OUTSIDE = ('hardware',)                         # the placeholder
+
+
+def minutes(blocks):
+    total = 0
+    for b in blocks:
+        t = b['t']
+        if t == 'code':
+            total += sum(bool(x.strip()) for x in b['code'].splitlines()) / PACE['code'] + EACH['run'] * (b['lang'] in ('run', 'jsrun'))
+        elif t == 'exercise':
+            total += EACH[b['type']]
+        elif t == 'checkpoint':
+            total += EACH['question'] * len(b['questions'])
+        elif t == 'widget':
+            total += {'poster': EACH['poster'], 'art': 0}.get(b['name'], EACH['lab'])
+        elif t == 'callout':
+            total += minutes(b['blocks'])
+        elif t not in ('cmd', 'project'):
+            total += len(text_of([b]).split()) / PACE['words']
+    return total
+
+
+def in_fives(x):
+    return max(5, 5 * round(x / 5))
+
+
+def study_times(book):
+    return {c['id']: in_fives(minutes(c['blocks'])) for c in book['chapters']}
+
+
+def time_table(book):
+    by_id, times = {c['id']: c for c in book['chapters']}, study_times(book)
+    out, outliers = [], []
+    for number, ident, title, groups_ in plan_parts():
+        here = [c for chapters in groups_.values() for c in chapters if c in by_id]
+        out.append(f"\nPart {number}, {title}: {sum(times[c] for c in here) / 60:.0f} hours (stated {sum(by_id[c].get('time') or 0 for c in here) / 60:.0f})")
+        for c in here:
+            wrong = ident not in FREE and c not in OUTSIDE and not SHORT <= times[c] <= LONG
+            outliers += [f'{c} {times[c]}'] if wrong else []
+            projects = sum(b['time'] or 0 for b in walk(by_id[c]['blocks']) if b['t'] == 'project')
+            out.append(f"  {c:18} {times[c]:4}  stated {by_id[c].get('time') or 0:4}" + (f'  projects {projects}' if projects else '') + ('  OUTSIDE' if wrong else ''))
+    out.append(f"\nOutside {SHORT} to {LONG} minutes ({len(outliers)}): {', '.join(outliers) or 'none'}")
+    return '\n'.join(out)
+
+
 def report(found, good):
     for line in found:
         print(line)
@@ -1003,6 +1055,8 @@ def main():
     sub.add_parser('audit')
     p = sub.add_parser('brief')
     p.add_argument('unit')
+    p = sub.add_parser('time')
+    p.add_argument('route', nargs='*')
     p = sub.add_parser('check')
     p.add_argument('--phase', type=int, default=6)
     p.add_argument('--terms', action='store_true')
@@ -1042,6 +1096,18 @@ def main():
             if sec and sec not in found:
                 raise SystemExit(f'read: {ident} has no main section {sec}; it has {", ".join(s for s in found if s)}')
             print(text_of(found[sec], args.cards) if sec else plain(by_id[ident], args.cards), end='\n\n')
+        return 0
+    if args.command == 'time':
+        book = load()
+        by_id = {c['id']: c for c in book['chapters']}
+        for route in args.route:
+            ident, _, sec = route.partition('/')
+            found = dict(sections(by_id[ident])) if ident in by_id else {}
+            if not found or sec and sec not in found:
+                raise SystemExit(f'time: there is no {route}')
+            print(f"{minutes(found[sec] if sec else by_id[ident]['blocks']):5.0f}  {route}")
+        if not args.route:
+            print(time_table(book))
         return 0
     if args.command == 'concepts':
         found = concepts(load(), target_order())
