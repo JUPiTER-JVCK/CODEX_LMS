@@ -1,0 +1,57 @@
+{
+ "unit": "U03b",
+ "chapters": ["code-decide", "code-loops", "code-funcs"],
+ "base": "8918d28",
+ "ledger": "None. No exercise, checkpoint, mission or card changed its core (solution, starter, check, right answers). All IDs unchanged. tools/restructure.py check --phase 4 reports for these chapters only the eight glossary duplicates that already exist at 8918d28.",
+ "errata": {
+  "fixed": {
+   "E061": "code-loops/next now sends enumerate and zip to py-flow and comprehensions to py-data. Proved by restructure.py read: py-flow has 'enumerate and zip' [enumerate-and-zip], py-data has 'Comprehensions' [comprehensions].",
+   "E062": "code-funcs checkpoint question now says 'A Python function', the right answer names None only, and the explanation adds that JavaScript stores NaN without failing. Proved with Python 3.12 (TypeError: unsupported operand type(s) for +: 'NoneType' and 'int') and Node 22 (prints NaN, exit 0). Right and wrong answers unchanged.",
+   "E063": "code-funcs/params no longer says arguments are copied: each parameter receives the value of the matching argument for the length of the call. Proved with Python 3.12 and Node 22: a function that appends to its list parameter changes the caller's list, while reassigning a number parameter leaves the caller's number alone."
+  },
+  "locked": {
+   "E060": "Not changed: the sentence is in the locked box 'Common mistakes with loops'. Confirmed with Node 22: after for (let lap = 0; ...) {} reading lap throws 'lap is not defined'. Proposed words for locked-changes.md: replace the last sentence with 'In Python, forgetting that the loop's variable still exists after the loop ends, holding the last value it had (a JavaScript counter made with let is gone).'"
+  },
+  "new": [
+   "code-loops/bit: 'Each mission has several maps, and each has a different length'. Mission 2 (code-4-lap) has a single map and no length to vary. Read in the source (no more= argument). Wording kept.",
+   "code-funcs/practice, checkpoint (E062 question): the option 'It prints total' is marked wrong, but f() runs and prints total before the addition fails. Python 3.12 prints 3, then the TypeError. Left as is."
+  ]
+ },
+ "locked_boxes": "All seven gotcha boxes are word for word. Three moved: 'Common mistakes with if' (code-decide/sensors -> mistakes), 'Common mistakes with loops' (code-loops/bit -> mistakes), 'Common mistakes with define and call' (code-funcs/define -> mistakes).",
+ "placements": "None.",
+ "redirects": {},
+ "headings": {
+  "code-decide": {"questions": "Comparisons: questions with yes/no answers", "elif": "Several branches: elif and else if", "logic": "Combining conditions: and, or, not", "sensors": "Sensors: Bit looks before it steps", "mistakes": "Common mistakes (new)", "next": "Key terms and what comes next"},
+  "code-loops": {"for": "The for loop: repeat a known number of times", "while": "The while loop: repeat while something is true", "total": "Accumulators: adding things up", "nested": "Nested loops: loops inside loops", "mistakes": "Common mistakes (new)", "next": "Key terms and what comes next"},
+  "code-funcs": {"define": "Defining and calling: define it, then call it", "scope": "Scope: where boxes live", "stack": "The call stack: functions that call functions", "mistakes": "Common mistakes (new)", "next": "Key terms and what comes next"}
+ },
+ "time": "Updated by restructure.py time: code-decide 45 -> 85, code-loops 50 -> 102, code-funcs 50 -> 97. The pilot left code-hello (formula 78) and code-vars (formula 91) at their old times, so the part is now inconsistent until those are updated too.",
+ "later": [
+  "Mission hints spell out most of the solution in code: code-3-pick, code-3-wall, code-4-corridor, code-4-trail, code-5-there-back, code-5-walk, code-5-return. Left unchanged because they are part of the mission content; decide whether to reduce them.",
+  "code-funcs/next links async to js-deeper. After the Q1 split, async belongs to js-async.",
+  "code-loops opening picture shows roll(3), which Bit does not know (audit U03, Later)."
+ ],
+ "glossary": "Terms unchanged. Pre-existing duplicates the check reports: argument, local variable, branch, block, off-by-one error, parameter, scope, call stack (Task 3.5 owners). New inline definitions without a glossary entry: boundary (code-decide/elif), frame (code-funcs/define), return value (code-funcs/return), counter is now explained in code-loops/while.",
+ "changes": [
+  "code-decide opening: picks up from code-vars (Bit remembers its energy but still runs every line); thermostat, login and game examples kept.",
+  "code-decide/if: the 'step through twice' instruction now points to the two steppers; JavaScript 'does not care about spaces' becomes 'ignores the spaces'.",
+  "code-decide/elif: 'boundary' is defined where it appears.",
+  "code-decide/sensors: a sensor is defined against conditions on boxes.",
+  "code-decide/next: the shell and Python pointers come first, then the forty-square corridor leads to Loops.",
+  "code-loops/for: iteration defined at first use; new sentence on range(1, 6) (audit U03); the off-by-one error is defined in the text with its link to code-debug.",
+  "code-loops/while: a lead-in before the 'Choosing a loop' table defines the counter.",
+  "code-loops/total: accumulator and neutral value defined in the text.",
+  "code-loops/bit and next: 'Before long you will be reading a loop and a decision together' became past tense, because mission 3 already does it (audit U03 transition note). E061 fixed.",
+  "code-loops checkpoint explanation: 'toward' -> 'towards'.",
+  "code-funcs/define: frame defined, matching the stepper notes.",
+  "code-funcs/params: E063 fixed. code-funcs/return: return value named. code-funcs/stack: abstraction defined in the text.",
+  "code-funcs/good: one lead-in sentence before the habits table.",
+  "code-funcs/practice: code-5-ex-area prompt says that ... in the starter stands for the lines the reader writes (audit U03). E062 fixed."
+ ],
+ "facts": {
+  "code-decide": "Flags: 'not' 2->1 in why and 3->2 in if are contractions (didn't, isn't) and 'ignores' for 'does not care about'; 'twice' -> 'two steppers'; new code 'energy < 10', 'if', 'else' are inline examples of what the section already shows; mistakes section new (box moved). Sensors lost 21% of words only because its locked box moved to mistakes; re-read.",
+  "code-loops": "Flags in for (range, range(1, 6), numbers 1 to 6, 'before') all come from the new range(1, 6) sentence; verified with Python. 'before' 1->0 in next is the past-tense change above. New #py-data link is E061. Bit lost 23% only because its locked box moved; re-read.",
+  "code-funcs": "'not' in why is a contraction; 'Two'/'two' is capitalisation; new 'only' are reorderings ('works only with', 'existed only during'); practice flags are the E062 checkpoint fix and the ... note. Define lost 25% only because its locked box moved; re-read."
+ },
+ "verification": "Exercise solutions pass and starters fail for all eight checked exercises (code-3-ex-ladder, code-3-ex-can-deliver, code-4-ex-countdown, code-4-ex-table, code-4-ex-sum, code-5-ex-area, code-5-ex-grade, code-5-ex-even), run with Python 3.12 and Node 22. No example code changed. test/sources.py: 0 problems. test/code_pairs.py: 70 pairs, 0 problems. test/blocks.py not run (no Playwright)."
+}
