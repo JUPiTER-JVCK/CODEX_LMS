@@ -24,12 +24,11 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import restructure as R  # noqa: E402
-from build import item_ids, toc  # noqa: E402
+from add_v3_updates import NUMBERS  # noqa: E402
+from build import toc  # noqa: E402
 
 DOCS = 'docs/restructure'
 REPO = r'github(?:usercontent)?\.com/JUPiTER-JVCK/CODEX_LMS/(?:(?:blob|tree|raw)/)?main/'
-NUMBERS = ('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty '
-           'twenty-one twenty-two twenty-three twenty-four twenty-five twenty-six twenty-seven twenty-eight twenty-nine thirty').split()
 LEVELS = ('basics', 'core', 'intermediate', 'advanced')
 UNWRITTEN = ('hardware',)      # D7: stays empty until Gotti writes it
 
@@ -187,14 +186,52 @@ def m4():
         yield 'FAIL', line.removeprefix('redirect ')
 
 
+@functools.cache
+def came_from():
+    """(in which chapter of the old book a block stood, which old chapter a new one is made of). Moved text keeps its links, so they
+    count from where it stood."""
+    old = {r for r in base()['routes'] if '/' not in r}
+    stood, homes_of = collections.defaultdict(set), collections.defaultdict(set)
+    for i in base()['items']:
+        stood[i['kind'], i['key']].add(i['ch'])
+    for route in base()['routes']:
+        if '/' in route:
+            homes_of[route.split('/', 1)[1]].add(route.split('/')[0])
+    titles = set(base()['titles'])
+    fresh = set(R.titles_of(book()).values()) - titles
+
+    def items(blocks, ch):
+        return R.items({'chapters': [{'id': ch, 'blocks': blocks, 'terms': []}], 'missions': []}, titles, fresh)
+
+    @functools.cache
+    def mostly(ch):
+        if ch in old:
+            return ch
+        found = collections.Counter(was for c in book()['chapters'] if c['id'] == ch for i in items(c['blocks'], ch) for was in stood.get((i['kind'], i['key']), ()))
+        return found.most_common(1)[0][0] if found else ch
+
+    def origin(block, ch, sec):
+        first = next(iter(items([block], ch)), None)
+        homes = set().union(*(stood.get((first['kind'], key), set()) for key in first.get('any', [first['key']]))) if first else set()
+        if not homes and f'{ch}/{sec}' not in base()['routes'] and len(homes_of[sec]) == 1:
+            homes = homes_of[sec]           # the text was edited, but its section is an old one
+        return mostly(ch) if ch in homes or len(homes) != 1 else next(iter(homes))
+    return origin, mostly
+
+
 def turned(order):
     """Links that pointed back in the old book and point forward if the chapters stand in this order."""
     was = {r: i for i, r in enumerate(r for r in base()['routes'] if '/' not in r)}
     now = {c: i for i, c in enumerate(order)}
-    for ch, text, target, around in links():
-        to = target.split('/')[0]
-        if ch in was and to in was and ch in now and to in now and was[to] < was[ch] and now[to] > now[ch]:
-            yield ch, target, around
+    origin, mostly = came_from()
+    for c in book()['chapters']:
+        for sec, blocks in R.sections(c):
+            for b in blocks:
+                for s in strings(b):
+                    for m in re.finditer(r'\]\(#([\w/-]+)\)', s):
+                        to = m[1].split('/')[0]
+                        if c['id'] in now and now.get(to, -1) > now[c['id']] and was.get(mostly(to), len(was)) < was.get(origin(b, c['id'], sec), -1):
+                            yield c['id'], m[1], s[max(0, m.start() - 90):m.end() + 60]
 
 
 def m5():
@@ -228,11 +265,9 @@ def m8():
 
 
 def m9():
-    ledger = {(r['kind'], r['item']) for r in R.read_ledger()}
-    keys = {k for c in book()['chapters'] for k in item_ids(c)}
-    for key, ch in base()['progress'].items():
-        if key not in keys and not any((kind, key.split('#')[0]) in ledger for kind in ('exercise', 'checkpoint', 'project')):
-            yield 'FAIL', f'{key} ({ch}): readers who finished it lose their tick'
+    ledger = {(r['kind'], r['item']) for r in R.read_ledger() if r['action'] != 'changed'}
+    for line in R.progress_lost(book(), base(), R.read_ledger()):
+        yield 'FAIL', line.removeprefix('progress ')
     now = {(i['kind'], i['key']) for i in R.items(book(), set()) if i['kind'] in ('mission', 'puzzle')}
     for i in base()['items']:
         if i['kind'] in ('mission', 'puzzle') and (i['kind'], i['key']) not in now | ledger:
@@ -274,6 +309,20 @@ def m11():
         yield 'FAIL', f'the map in the Welcome chapter: {said.splitlines()[-1]}'
 
 
+@functools.cache
+def words_of(ch, introduced):
+    """The words of a chapter, or only those in bold and in headings, where a term is introduced."""
+    blocks = next(c['blocks'] for c in book()['chapters'] if c['id'] == ch)
+    text = R.text_of(blocks)
+    if introduced:
+        text = ' | '.join([*re.findall(r'\*\*([^*]+)\*\*', text), *(b['text'] for b in blocks if b['t'] == 'h')])
+    return ' ' + ' '.join(R.stem(w) for w in R.WORD.findall(text.casefold())) + ' '
+
+
+def says(ch, term, introduced=False):
+    return ' ' + ' '.join(R.stem(w) for w in R.WORD.findall(term)) + ' ' in words_of(ch, introduced)
+
+
 def m12():
     ids = {c['id'] for c in book()['chapters']}
     seen = {}
@@ -299,15 +348,23 @@ def m12():
     for line in lost():
         if line.split()[0] in ('card', 'term', 'exercise', 'checkpoint', 'project'):
             yield 'FAIL', line
-    # an entry leads to the chapter that defines the term; after a move that chapter has to use it
-    was = {(i['key'], i['ch']) for i in base()['items'] if i['kind'] == 'term'}
+    # The glossary sends readers to the chapter that defines a term. Where that is another choice than in the old book, the chapter has
+    # to explain the term and not only mention it.
+    was, now = collections.defaultdict(set), collections.defaultdict(list)
+    for i in base()['items']:
+        if i['kind'] == 'term':
+            was[i['key']].add(i['ch'])
     for c in book()['chapters']:
-        fresh = [t for t in c['terms'] if (R.term_key(t['term']), c['id']) not in was]
-        if fresh:
-            said = ' '.join(R.stem(w) for w in R.WORD.findall(R.text_of(c['blocks']).casefold()))
-            for t in fresh:
-                if ' '.join(R.stem(w) for w in R.WORD.findall(R.term_key(t['term']))) not in said:
-                    yield 'LOOK', f"{c['id']}: the glossary sends readers of \"{t['term']}\" here, but the text never uses these words"
+        for t in c['terms']:
+            now[R.term_key(t['term'])].append(c['id'])
+    for key, owners in now.items():
+        for ch in owners if len(owners) < len(was[key]) else [ch for ch in owners if ch not in was[key]]:
+            if not says(ch, key):
+                yield 'LOOK', f'{ch}: the glossary sends readers of "{key}" here, but the text never uses these words'
+            elif not says(ch, key, True):
+                better = [c for c in sorted(was[key]) if c != ch and c in ids and says(c, key, True)]
+                if better:
+                    yield 'LOOK', f'{ch}: the glossary sends readers of "{key}" here, but {better[0]} introduces the term'
 
 
 def m13():
@@ -325,17 +382,17 @@ def m13():
 
 
 def number_words():
-    """Written counts of projects and parts: (file, position, words as written, words as they should be)."""
+    """Written counts of projects: (file and line, or chapter; words as written; words as they should be)."""
     ids = list(contents()['chapters'])
     count = {'build projects': sum(c['id'].startswith('pr-') and c['id'] != 'pr-map' for c in ids), 'Field Projects': sum(c['id'].startswith('itp-') and c['id'] != 'itp-intro' for c in ids)}
     names = '|'.join(NUMBERS[2:])
-    for path in files('README.md', 'docs/wiki'):
-        s = rd(path)
+    said = [(path, rd(path)) for path in files('README.md', 'docs/wiki')] + [(c['id'], s) for c in book()['chapters'] for s in strings(c)]
+    for path, s in said:
         for m in re.finditer(rf'\b({names}|\d+)( )(build projects|Field Projects)\b', s, re.I):
             kind = next(k for k in count if k.lower() == m[3].lower())
             right = str(count[kind]) if m[1].isdigit() else NUMBERS[count[kind]]
             if m[1].lower() != right:
-                yield path, m.start(), m[0], (right.capitalize() if m[1][0].isupper() else right) + m[2] + m[3]
+                yield f'{path}:{line_of(s, m.start())}' if path.endswith('.md') else path, m[0], (right.capitalize() if m[1][0].isupper() else right) + m[2] + m[3]
 
 
 @functools.cache
@@ -351,8 +408,8 @@ def m15():
     for path in documents():
         if path == 'README.md':
             yield 'FAIL', 'README.md: counts or ranges are not those of the book; run tools/sync_docs.py'
-    for path, at, wrong, right in number_words():
-        yield 'FAIL', f'{path}:{line_of(rd(path), at)}: "{wrong}" should be "{right}"'
+    for where, wrong, right in number_words():
+        yield 'FAIL', f'{where}: "{wrong}" should be "{right}"'
 
 
 def m16():
@@ -403,7 +460,10 @@ def fix():
                 with open(os.path.join(ROOT, path), 'w', encoding='utf-8') as f:
                     f.write(new)
                 changed[path] += 1
-    for path, _, wrong, right in list(number_words()):
+    for where, wrong, right in list(number_words()):
+        path = where.split(':')[0]
+        if not path.endswith('.md'):
+            continue            # in a chapter it is left to a person
         s = rd(path)
         with open(os.path.join(ROOT, path), 'w', encoding='utf-8') as f:
             f.write(s.replace(wrong, right))
@@ -415,7 +475,7 @@ def fix():
         if code:
             raise SystemExit(f'{step} failed:\n{said[-800:]}')
         print(said.splitlines()[-1])
-    for cached in (book, contents, live, links, old_titles, lost, documents):
+    for cached in (book, contents, live, links, old_titles, lost, documents, came_from, words_of):
         cached.cache_clear()
 
 

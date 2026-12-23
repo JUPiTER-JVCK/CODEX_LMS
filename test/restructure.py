@@ -3,7 +3,7 @@ must report it. An unchanged book must pass.
 
 usage: python3 test/restructure.py        (needs no server; reads the chapters as tools/build.py does)
 """
-import collections, copy, json, os, subprocess, sys, tempfile
+import collections, copy, json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -89,6 +89,19 @@ reported(lambda b: chapter(b, home['id'])['blocks'][at].update(solution='true'),
 reported(lambda b: chapter(b, home['id'])['blocks'][at].update(solution='true'), 6, ['exercise', ex['id'], 'changed'], 'a changed solution is reported in Phase 4 and later too')
 expect(new_problems(lambda b: chapter(b, home['id'])['blocks'][at]['task'][0].update(text='The same task in better words.'), 4) == [],
        'the wording of a task may change from Phase 4 on')
+at_quiz, quiz, quizhome, q_at = next((i, b, c, n) for _, i, b, c in every(BOOK, 'checkpoint') for n, q in enumerate(b['questions']) if len(q['options']) > 1)
+
+
+def swap_answers(book):
+    options = chapter(book, quizhome['id'])['blocks'][at_quiz]['questions'][q_at]['options']
+    right, wrong = next(o for o in options if o['ok']), next(o for o in options if not o['ok'])
+    right['text'], wrong['text'] = wrong['text'], right['text']
+
+
+for phase in (3, 6):
+    reported(swap_answers, phase, ['checkpoint', quiz['id']], f'a wrong answer that is now called right is reported in Phase {phase}')
+expect(new_problems(lambda b: chapter(b, quizhome['id'])['blocks'][at_quiz]['questions'][q_at]['options'][0].update(text='The same option in better words'), 4) == [],
+       'an option may be reworded from Phase 4 on')
 reported(lambda b: b['missions'].pop(3), 1, ['mission', BOOK['missions'][3]['id']], 'a deleted mission is reported')
 _, _, grid, gridhome = next(x for x in every(BOOK, 'widget') if x[2]['name'] == 'bitgrid')
 
@@ -113,7 +126,8 @@ reported(swap_steps, 6, ['project', project['id'], 'steps'], 'project steps in a
 # ---- cards, labs, code, tables
 cards, at_card, card, cardhome = next(every(BOOK, 'cmd'))
 reported(lambda b: chapter(b, cardhome['id'])['blocks'][at_card].update(name=card['name'] + ' renamed'), 1, ['card', card['name']], 'a renamed card is reported')
-twice = next(n for n in (b['name'] for _, _, b, _ in every(BOOK, 'cmd')) if [b['name'] for _, _, b, _ in every(BOOK, 'cmd')].count(n) > 1)
+twin_key = next(k for k, n in collections.Counter(i['key'] for i in BASE['items'] if i['kind'] == 'card').items() if n > 1)      # the same ID and name in two chapters
+twice, twin_home = twin_key.split(' ', 1)[1], next(i['ch'] for i in BASE['items'] if i['key'] == twin_key)
 
 
 def drop_one_of_two(book):
@@ -134,6 +148,10 @@ _, at_p, para, phome = next(x for x in every(BOOK, 'p') if len(x[2]['text']) > 2
 reported(lambda b: chapter(b, phome['id'])['blocks'].pop(at_p), 3, ['paragraph', phome['id']], 'a deleted paragraph is reported up to Phase 3')
 expect(new_problems(lambda b: chapter(b, phome['id'])['blocks'][at_p].update(text='Edited.'), 4) == [], 'and may be rewritten from Phase 4 on')
 
+defined = next(c for c in BOOK['chapters'] if c['terms'])
+reported(lambda b: chapter(b, defined['id'])['terms'][0].update({'def': 'Wrong.'}), 3, ['term', R.term_key(defined['terms'][0]['term'])], 'a changed definition is reported up to Phase 3')
+expect(new_problems(lambda b: chapter(b, defined['id'])['terms'][0].update({'def': 'Better words.'}), 4) == [], 'and may be reworded from Phase 4 on')
+
 # ---- locked warning boxes
 at_box, box, boxhome = next((i, b, c) for _, i, b, c in every(BOOK, 'callout') if b['kind'] == 'danger')
 
@@ -151,7 +169,42 @@ def soften(book):
 for phase in (0, 3, 4, 6):
     found = reported(soften, phase, ['warning', boxhome['id']], f'one changed word in a warning box is reported in Phase {phase}')
 locked = next(k for k in (p.split()[1] for p in found if p.startswith('warning')))
-expect(new_problems(soften, 6, approved={locked}) == [], 'a warning box that Gotti has approved passes')
+softened = copy.deepcopy(BOOK)
+soften(softened)
+wish = R.cell(R.text_of([box_of(softened)]))
+expect(new_problems(soften, 6, approved=[(locked, wish)]) == [], 'a warning box that Gotti has approved passes')
+expect(any(locked in p for p in new_problems(soften, 6, approved=[(locked, wish.replace('perhaps', 'maybe'))])), 'but not with another text than the one he approved')
+drop_box = lambda b: chapter(b, boxhome['id'])['blocks'].pop(at_box)
+expect(any(locked in p for p in new_problems(drop_box, 6, approved=[(locked, wish)])), 'a yes to a new text is no yes to deleting the box')
+expect(new_problems(drop_box, 6, approved=[(locked, '(deleted)')]) == [], 'a box may go if the approved line says (deleted)')
+copies = collections.Counter(i['key'] for i in BASE['items'] if i['kind'] == 'warning')
+often = next(k for k, n in copies.items() if n > 1)
+
+
+def drop_two(book):
+    left = 2
+    for c in book['chapters']:
+        for b in [b for b in c['blocks'] if b['t'] == 'callout' and b['kind'] in R.LOCKED and R.digest(['warning', R.normal(b, set(BASE['titles']))]) == often]:
+            if left:
+                c['blocks'].remove(b)
+                left -= 1
+
+
+expect(any(often in p for p in new_problems(drop_two, 6, approved=[(often, '(deleted)')])), 'one yes covers one copy of a box that stands in several places')
+with tempfile.TemporaryDirectory() as tmp:
+    head = '| Box | Chapter | Old text | New text | Why | Answer |\n| --- | --- | --- | --- | --- | --- |\n'
+
+    def answers(text):
+        with open(os.path.join(tmp, 'locked-changes.md'), 'w', encoding='utf-8') as f:
+            f.write(head + text)
+        return R.read_approved(tmp)
+    expect(answers('| `abc` | files | old | ls \\| wc | shorter | yes, fine |\n| `def` | files | old | new | why | no |\n| `123` | files | old | new | why | |\n') == [('abc', 'ls | wc')],
+           'only lines with a yes count, and a pipe in the text is written \\|')
+    try:
+        answers('| `abc` | files | old | ls | wc | shorter | yes |\n')
+        expect(False, 'a line with a pipe too many is refused')
+    except SystemExit as e:
+        expect('abc' in str(e), 'a line with a pipe too many is refused, not skipped')
 nested = next((c['id'], p['id']) for _, _, p, c in every(BOOK, 'project') if any(b['t'] == 'callout' and b['kind'] in R.LOCKED for b in p['blocks']))
 
 
@@ -174,9 +227,53 @@ def retitle(book):
 
 expect(not [p for p in new_problems(retitle, 6) if p.startswith('warning')], 'the title inside a link of a warning box may follow the chapter')
 
+linked = next((c['id'], i, m[1], m[2]) for _, i, b, c in every(BOOK, 'p') for m in [re.search(r'\[([^\]]+)\]\(#([\w-]+)\)', b['text'])] if m and m[1] not in BASE['titles'])
+
+
+def title_like_a_link(book):
+    chapter(book, linked[3])['title'] = linked[2]
+
+
+expect(not [p for p in new_problems(title_like_a_link, 3) if p.startswith('paragraph')], 'an untouched paragraph is no loss when a chapter gets the title that a link in it already has')
+
 # ---- the ledger
 key = next(i['key'] for i in BASE['items'] if i['kind'] == 'table' and i['ch'] == tablehome['id'])
 drop_table = lambda b: chapter(b, tablehome['id'])['blocks'].pop(at_table)
+changed_row = {'item': ex['id'], 'kind': 'exercise', 'from': home['id'], 'to': home['id'], 'action': 'changed', 'reason': 'names the new chapter'}
+reword = lambda b: chapter(b, home['id'])['blocks'][at]['task'][0].update(text='Do it in the new chapter.')
+expect(new_problems(reword, 3, ledger=[changed_row]) == [], 'an exercise with the action "changed" may have other words')
+for change, what in ((drop_exercise, 'deleted'), (lambda b: b.update(chapters=[c for c in b['chapters'] if c['id'] != home['id']]), 'deleted with its chapter')):
+    found = new_problems(change, 6, ledger=[changed_row])
+    expect(any(p.startswith('exercise ' + ex['id']) for p in found) and any(p.startswith('progress ' + ex['id']) for p in found), f'but it may not be {what}')
+last_step = lambda b: next(x for x in chapter(b, projecthome['id'])['blocks'] if x.get('id') == project['id'])['blocks']
+project_row = {**changed_row, 'item': project['id'], 'kind': 'project'}
+
+
+def drop_step(book):
+    blocks = last_step(book)
+    del blocks[[i for i, x in enumerate(blocks) if x['t'] == 'h' and x['level'] == 3][-1]:]
+
+
+expect(any(p.startswith('progress ' + project['id'] + '#') for p in new_problems(drop_step, 6, ledger=[project_row])), 'nor may a project lose a step')
+expect(any('still' in p for p in R.check(BOOK, BASE, 1, ledger=[{**changed_row, 'action': 'dropped'}])), 'an exercise in the ledger as dropped that is still there is reported')
+expect(any('to' in p and ex['id'] in p for p in R.check(BOOK, BASE, 1, ledger=[{**changed_row, 'action': 'merged', 'to': ''}])), 'a merged item without the place it went to is reported')
+twin_row = {'item': twin_key, 'kind': 'card', 'from': '', 'to': 'files', 'action': 'merged', 'reason': 'C22: it stands twice'}
+
+
+def gut_twin(book):
+    drop_one_of_two(book)
+    next(b for _, _, b, _ in every(book, 'cmd') if b['name'] == twice).update(syntax='nothing', flags=[], examples=[])
+
+
+expect(new_problems(drop_one_of_two, 3, ledger=[twin_row], redirects={f"{twin_home}/{twin_key.split(' ')[0]}": 'files'}) == [], 'one of two equal cards may go into the ledger')
+for phase in (3, 6):
+    reported(gut_twin, phase, ['card', twice, 'changed'], f'the card that stays is still protected in Phase {phase}', ledger=[twin_row])
+reported(lambda b: chapter(b, cardhome['id'])['blocks'][at_card].update(gotchas=[]), 6, ['card', card['name']], 'the warnings of a card may not vanish in Phase 4') if card['gotchas'] else expect(False, 'the first card has a warning to test with')
+later = copy.deepcopy(BOOK)
+chapter(later, 'files')['blocks'].append({'t': 'code', 'lang': 'sh', 'attrs': {}, 'code': 'echo written in Phase 3', 'line': 1})
+LATER = R.snapshot(later, 'phase3', 'none')
+expect(any(p.startswith('code ') and 'phase3' in p for p in R.check(BOOK, BASE, 4, later=LATER)), 'from Phase 4 on, what Phase 3 has written is protected as well')
+expect(R.check(later, BASE, 1, later=LATER) == [], 'and it is no loss before')
 row = {'item': key, 'kind': 'table', 'from': tablehome['id'], 'to': '', 'action': 'dropped', 'reason': 'the same table stands in the next section'}
 expect(new_problems(drop_table, 3, ledger=[row]) == [], 'an item in the ledger with a reason may be gone')
 expect(any('reason' in p for p in R.check(BOOK, BASE, 1, ledger=[{**row, 'reason': ' '}])), 'a ledger line without a reason is reported')
@@ -194,6 +291,20 @@ def wrong_next(book):
     last['text'] = 'Next: [Something Else](#%s).' % ORDER[fine + 2]['id']
 
 
+def says_wrong_next(text):
+    def change(book):
+        last = [b for b in chapter(book, ORDER[fine]['id'])['blocks'] if b['t'] == 'p'][-1]
+        last['text'] = text.replace('NEXT', ORDER[fine + 1]['id']).replace('OTHER', ORDER[fine + 2]['id'])
+    return any(p.startswith('next ' + ORDER[fine]['id']) for p in new_problems(change, 2))
+
+
+expect(says_wrong_next('It is the base of [this one](#NEXT). Next: [Something Else](#OTHER).'), 'a paragraph that names the right chapter but announces another is reported')
+expect(says_wrong_next('After [this](#NEXT): next in the book is Projects: [the map](#OTHER).'), 'also in the middle of a sentence')
+expect(says_wrong_next('That is the [next chapter](#OTHER). See also [this](#NEXT).'), 'also when they are the text of the link')
+expect(says_wrong_next('Continue to [Something](#OTHER), the next chapter. See also [this](#NEXT).'), 'also when the words follow the link')
+for text in ('Next: [This](#NEXT), and later [That](#OTHER).', 'See [That](#OTHER). Next: [This](#NEXT).', 'Continue to [This](#NEXT), the next chapter, after [That](#OTHER).', 'See [That](#OTHER). Continue to [This](#NEXT).',
+             'Bit has to look: that is the [next chapter](#NEXT). You have met it in [That](#OTHER).'):
+    expect(not says_wrong_next(text), f'a right announcement passes: {text}')
 found = reported(wrong_next, 2, ['next', ORDER[fine]['id'], ORDER[fine + 1]['id']], 'a wrong "next" link is reported')
 expect(new_problems(wrong_next, 1) == [] or not any(p.startswith('next') for p in new_problems(wrong_next, 1)), 'but not before Phase 2')
 box_after = {'t': 'callout', 'kind': 'try', 'title': 'Project', 'blocks': [{'t': 'p', 'text': 'Ready for [it](#pr-dns).', 'line': 1}], 'line': 1}
@@ -244,7 +355,26 @@ def absorb(book):
 
 
 expect(any(f'redirect {victim}/' in p for p in new_problems(absorb, 3)), 'the sections of an absorbed chapter need redirects')
-expect(not any(p.startswith(f'redirect {victim}') for p in new_problems(absorb, 3, redirects={victim: 'welcome'})), 'and the redirect of the chapter alone covers them')
+expect(any(f'redirect {victim}/' in p for p in new_problems(absorb, 3, redirects={victim: 'welcome'})), 'and the redirect of the chapter alone does not cover them')
+
+
+def split_in_two(book):
+    """The chapter goes, half of it to one chapter and half to another, as hack-identity does in C15."""
+    blocks = chapter(book, victim)['blocks']
+    absorb(book)
+    heads = [i for i, b in enumerate(blocks) if b['t'] == 'h' and b['level'] == 2]
+    half = heads[len(heads) // 2]
+    book['chapters'][3]['blocks'] += blocks[:half]
+    book['chapters'][4]['blocks'] += blocks[half:]
+
+
+first_home, second_home = BOOK['chapters'][3]['id'], BOOK['chapters'][4]['id']
+two = new_problems(split_in_two, 3, redirects={victim: first_home})
+heads = [b['id'] for b in chapter(BOOK, victim)['blocks'] if b['t'] == 'h' and b['level'] == 2 and sum(r.endswith('/' + b['id']) for r in BASE['routes']) == 1]
+expect(any(p.startswith(f'redirect {victim}/{heads[-1]}:') and f'{second_home}/{heads[-1]}' in p for p in two), 'a section that went to the second home needs a redirect of its own, and the tool says where to')
+expect(not any(p.startswith(f'redirect {victim}/{heads[0]}:') for p in two), 'a section that has the same ID in the home of its chapter needs none')
+every_one = {r: f"{second_home if r.split('/')[1] in {b.get('id') for b in chapter(BOOK, victim)['blocks']} else first_home}/{r.split('/')[1]}" for r in BASE['routes'] if r.startswith(victim + '/')}
+expect(any(p.startswith(f'redirect {victim}/{heads[0]}:') and 'stands in' in p for p in new_problems(split_in_two, 3, redirects={victim: first_home, **{k: v for k, v in every_one.items() if v.split('/')[1] == heads[0]}, f'{victim}/{heads[0]}': f'{second_home}/{heads[-1]}'})), 'a redirect to another place than the one where the content stands is reported')
 term = next(c['terms'][0] for c in BOOK['chapters'] if c['terms'])['term']
 reported(lambda b: chapter(b, 'next')['terms'].append({'term': term.upper(), 'def': 'again', 'line': 1}), 4, ['term', term.lower()], 'a duplicate term is reported')
 expect(new_problems(lambda b: chapter(b, 'next')['terms'].append({'term': term, 'def': 'again', 'line': 1}), 3) == [], 'but not before Phase 4')
@@ -292,6 +422,17 @@ found = facts(version(('ports', TEXT, LONG), ('more', LONG), ('commands', CARD))
 expect(not any('missing' in f or 'words' in f for f in found) and any('moved' in f and 'curl' in f and 'commands' in f for f in found), 'a card that moves to another section of the chapter counts as moved, not as lost')
 expect(any('section' in f and 'more' in f for f in facts(version(('ports', TEXT, LONG)))), 'a section that is gone is reported')
 
+for before_, after_ in (('AES-128', 'AES-256'), ('SHA-256', 'SHA-1'), ('IPv4', 'IPv6'), ('WPA2', 'WPA3'), ('802.11ac', '802.11ax'), ('CVE-2021-44228', 'CVE-2021-44229'), ('10-20 seconds', '10-90 seconds'),
+                       ('−70 dBm', '70 dBm'), ('v3.12', 'v3.13'), ('0x1F', '0x2F'), ('three seconds', 'ten seconds'), ('TLS 1.2', 'TLS 1.3'), ('1,500 bytes', '1,400 bytes')):
+    found = facts(version(('ports', f'It uses {after_} here.')), version(('ports', f'It uses {before_} here.')))
+    expect(any('missing' in f for f in found) and any('new' in f for f in found), f'{before_} → {after_} is reported')
+rest = {**old, 'title': 'Demo', 'sub': 'Port 80', 'goals': ['Open port 80 only on your own machine'], 'terms': [{'term': 'port', 'def': 'A number from 0 to 65535 that never leaves the header.'}]}
+for part, new in (('definition', {'terms': [{'term': 'port', 'def': 'Wrong.'}]}), ('goal', {'goals': []}), ('subtitle', {'sub': 'Port 81'}), ('term', {'terms': []})):
+    expect(facts({**rest, **new}, rest) != [], f'a changed or missing {part} is reported')
+expect(facts(rest, rest) == [], 'and nothing if they are the same')
+question = lambda right, wrong: {'t': 'checkpoint', 'id': 'q', 'title': 'Check', 'line': 1, 'questions': [{'q': 'Which?', 'options': [{'text': right, 'ok': True}, {'text': wrong, 'ok': False}], 'answers': [], 'why': 'Because.', 'line': 1}]}
+expect(any('missing answer' in f for f in facts(version(('ports', question('closed', 'open'))), version(('ports', question('open', 'closed'))))), 'another right answer is reported')
+
 # ---- the audit of Phase 1
 with tempfile.TemporaryDirectory() as tmp:
     book = small()
@@ -313,6 +454,26 @@ expect(sorted(c for v in units.values() for c in v) == sorted(order), 'every cha
 expect(groups and not shared(groups), f'the {len(groups)} merge groups share no chapter, so they can run side by side {shared(groups)}')
 in_book = {c['id'] for c in BOOK['chapters']}
 expect(in_book <= set(order), f'every chapter of the book has a place in the target order {sorted(in_book - set(order))}')
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    kept, R.ROOT = R.ROOT, tmp
+    try:
+        os.makedirs(os.path.join(tmp, R.DOCS))
+
+        def orders(blueprint, plan='| Part | ID | Title | Chapters | Order |\n| ---: | --- | --- | ---: | --- |\n| 1 | `a` | Old | 1 | `old` |\n\ntext\n'):
+            for name, text in (('PLAN.md', plan), ('BLUEPRINT.md', blueprint)):
+                with open(os.path.join(tmp, R.DOCS, name), 'w', encoding='utf-8') as f:
+                    f.write(text)
+            try:
+                return R.target_order()
+            except SystemExit as e:
+                return str(e)
+        expect(orders('# B\n\n| Part | ID | Title | Chapters | Order |\n| --- | --- | --- | --- | --- |\n| 1 | `a` | New | 1 | `new` |\n') == ['new'], 'the order of the blueprint wins, also at the end of the file')
+        expect(orders('| Part | ID | Title | Chapters | Hours | Order |\n| --- | --- | --- | --- | --- | --- |\n| 1 | `a` | New | 1 | 3 | `new` |\n\nx') == ['new'], 'and with a column more')
+        expect('BLUEPRINT.md' in orders('# No table here\n'), 'a blueprint without an order stops the tool instead of being passed over')
+    finally:
+        R.ROOT = kept
 
 
 # ---- unit-check, in a repository of its own
@@ -354,15 +515,30 @@ with tempfile.TemporaryDirectory() as tmp:
     expect(any('dist/' in p for p in branch('unit/U07e', {'dist/index.html': 'x'})), 'a branch that commits dist/ is refused')
     expect(branch('unit/U07f', {'chapters/ch_jsd.py': "from lib import *\nblocks = [*BLOCKS('js-arrays')]\nCHAPTER = chapter('js-data', 'Data')\n", 'data/blocks/js-arrays.json': '[]'}) == [],
            'a new chapter of the unit may bring stored blocks')
+    git(tmp, 'checkout', '-q', 'lead')
+    put(tmp, 'chapters/ch_jsd.py', "blocks = [*BLOCKS('js-arrays')]\nCHAPTER = chapter('js-data', 'Data')\n")
+    put(tmp, 'data/blocks/js-arrays.json', '[]')
+    put(tmp, 'chapters/ch_other.py', "blocks = [*BLOCKS('others')]\nCHAPTER = chapter('css2', 'Data')\n")
+    put(tmp, 'data/blocks/others.json', '[]')
+    git(tmp, 'add', '-A'); git(tmp, 'commit', '-qm', 'stored blocks')
+    expect(branch('unit/U07k', {'data/blocks/js-arrays.json': '[1]'}) == [], 'stored blocks of a chapter of the unit may be edited alone')
+    expect(any('others' in p and 'css2' in p for p in branch('unit/U07l', {'data/blocks/others.json': '[1]'})), 'stored blocks of another unit may not')
+    git(tmp, 'branch', 'unit/U07m', 'lead')
+    expect(any('nothing' in p for p in R.unit_check('unit/U07m', base='lead', root=tmp, names=names)), 'a branch without a commit is reported, because the work may not have been committed')
     expect(any('stray' in p for p in branch('unit/U07g', {'data/blocks/stray.json': '[]'})), 'stored blocks that no chapter of the unit uses are refused')
     git(tmp, 'branch', 'unit/U07h', 'lead')
     git(tmp, 'commit', '-q', '--allow-empty', '-m', 'the new book begins')
     first = git(tmp, 'rev-parse', 'lead~1')
     expect(any('U07h' in p and 'old book' in p for p in R.unit_check('unit/U07h', base='lead', root=tmp, names=names, old=first)), 'a branch that starts from the old book is refused')
-    git(tmp, 'branch', 'unit/U07i', 'lead')
+    branch('unit/U07i', {'data/base/dns.json': '{"id": "dns", "x": 3}'})
     git(tmp, 'commit', '-q', '--allow-empty', '-m', 'the lead goes on')
     expect(R.unit_check('unit/U07i', base='lead', root=tmp, names=names, old=first) == [], 'a branch may be behind the lead by what was merged since')
     expect(any('unit/other' in p for p in R.unit_check('unit/other', base='lead', root=tmp, names=names)), 'a branch without a unit is refused')
+
+# ---- the baseline is not overwritten by accident
+kept = os.stat(os.path.join(ROOT, R.DOCS, 'baseline.json')).st_mtime_ns
+r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools/restructure.py'), 'snapshot'], capture_output=True, text=True)
+expect(r.returncode != 0 and 'baseline' in r.stderr and os.stat(os.path.join(ROOT, R.DOCS, 'baseline.json')).st_mtime_ns == kept, 'snapshot does not overwrite the baseline')
 
 # ---- the concept list
 listed = R.concepts(BOOK, order)

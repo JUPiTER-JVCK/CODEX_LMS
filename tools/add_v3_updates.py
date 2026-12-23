@@ -9,6 +9,8 @@ from build import load_base, merge_chapters, place, save_base, toc
 from chapters import load_chapters
 
 ROOT = Path(__file__).resolve().parents[1]
+NUMBERS = ('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty '
+           'twenty-one twenty-two twenty-three twenty-four twenty-five twenty-six twenty-seven twenty-eight twenty-nine thirty').split()
 
 OUTCOMES = {
     'start': ('welcome', 'Set up a lab and use the book’s practice loop.'),
@@ -51,7 +53,7 @@ def apply_welcome(book, related):
         if i:
             flow.append('  ↓')
         flow.append(f'  {label:<{width}}  {span}')
-    intro['text'] = 'The book has fifteen parts. Follow them in order or use this map to choose a starting point. The chapter numbers below match Contents, the web sidebar and the terminal reader.'
+    intro['text'] = f'The book has {NUMBERS[len(parts)]} parts. Follow them in order or use this map to choose a starting point. The chapter numbers below match Contents, the web sidebar and the terminal reader.'
     diagram['code'] = '\n'.join(flow)
     table['rows'] = [[title, f'{span} · [Open {title}](#{target})', outcome] for _, title, span, target, outcome in rows]
     # The time estimate follows the chapters' own numbers.

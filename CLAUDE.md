@@ -40,6 +40,10 @@ python3.12 tools/restructure.py check --phase N    # nothing of the old book is 
 python3.12 tools/consistency.py                    # everything that names a chapter matches the book
 ```
 
+In `docs/restructure/ledger.csv`, `merged` (with the place under `to`) and `dropped` say that an item is gone. `changed` says that an exercise, card, project or other item with an ID, or a glossary term, is still there with other content on purpose. Its ID and the readers' progress stay protected.
+
+In `data/redirects.json`, the redirect of a chapter alone covers only the places that have the same ID in the new chapter. A reader that follows it has to keep the section (Task 3.1). Every other place of the old chapter needs a redirect of its own, and `check` says where its content stands now.
+
 `python3.12 tools/restructure.py --help` lists the other commands: `read`, `concepts`, `audit`, `facts`, `snapshot`, `unit-check`.
 
 ## Test
