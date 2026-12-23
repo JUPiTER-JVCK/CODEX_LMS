@@ -1,0 +1,98 @@
+{
+ "unit": "G09",
+ "task": "3.3, C14, C44 (envelope lab, secret sharing), H7, C46 (crypto-hashing)",
+ "ledger": "docs/restructure/notes/G09.csv (append the rows to ledger.csv). The last row is for the box in crypto, which changes with \"follow\".",
+ "placements": {
+  "file": "data/placements.json",
+  "remove": [
+   "add",
+   "crypto-asymmetric",
+   "hybrid"
+  ],
+  "add": {
+   "crypto-symmetric": {
+    "keys": "the entry envelope of add/crypto-asymmetric/hybrid, unchanged"
+   }
+  },
+  "why": "C44 (H4). The lab shows a data key, a master key and a rotation, which keys explains. The section ends with the diagram of the key hierarchy, so the lab stands directly under it."
+ },
+ "art": "Nothing changes.",
+ "redirects": {
+  "crypto-asymmetric/lab-envelope": "crypto-symmetric/lab-envelope"
+ },
+ "follow": [
+  {
+   "file": "chapters/ch_sec_01_foundations.py",
+   "old": "post-quantum standards in [the asymmetric chapter](#crypto-asymmetric).",
+   "new": "post-quantum standards in [Modern Cryptography](#crypto-modern/lattice).",
+   "why": "C14: the standards stand in crypto-modern/lattice. The box (keylength, kind deep) is not locked."
+  }
+ ],
+ "outcache": {
+  "add": [
+   "6125b7cce07be2f1"
+  ],
+  "unused": [
+   "9775c2af8c6ad16b"
+  ],
+  "how": "CODEX_PORT=PORT python test/blocks.py crypto-modern --update, with this branch built and served, then build again. 6125b7cce07be2f1 is the short program with split in crypto-modern/sharing. Until then the page shows \"…\" as its output and blocks.py reports it. 9775c2af8c6ad16b belonged to the program with split and combine from crypto-pki; no block uses it any more. No other program changes."
+ },
+ "generated": [
+  "python3.12 tools/sync_docs.py (docs/wiki/Protocol-and-System-Labs.md: the lab envelope under #crypto-symmetric)",
+  "tools/add_v3_updates.py --check stays clean"
+ ],
+ "locked": [],
+ "errata": [
+  {
+   "chapter": "crypto-modern",
+   "place": "harvest",
+   "text": "E212 is repaired: the draft plan is gone, the dates of the final IR 8547 stand there."
+  },
+  {
+   "chapter": "crypto-modern",
+   "place": "harvest",
+   "text": "New: the sentence that came from crypto-asymmetric/pqc says that SHA-384 or SHA-512 stay comfortable against Grover, the table under it says SHA-256 is fine and needs nothing. Both are kept. One rule is needed. Not looked up."
+  },
+  {
+   "chapter": "crypto-modern",
+   "place": "harvest",
+   "text": "New: the table says of AES-128 \"weakened in theory, no practical attack in sight\", the box in crypto/keylength says it \"drops to about 64 bits\". Seen by U18, now one link apart."
+  },
+  {
+   "chapter": "crypto-modern",
+   "place": "lattice",
+   "text": "New, minor: \"Post-quantum keys and signatures are tens of times larger than elliptic-curve ones\". By the table above it, the public key of SLH-DSA has 32 bytes, as many as Ed25519. The sentence moved in unchanged."
+  }
+ ],
+ "questions": [
+  "crypto-pki/calab now links to crypto-asymmetric/pqc, not only to the chapter, because the group X25519MLKEM768 is named there.",
+  "The study time of crypto-pki falls from 130 to 95. Only about 4 minutes of that come from this merge, the rest is the formula."
+ ],
+ "phase4": [
+  "H9: a sentence on CBC-MAC and CMAC in crypto-symmetric/modes.",
+  "placements.json, add/crypto-hashing/hashes, lab hashint: \"which matters in the next section\" is wrong (U18). Better: \"which is what a length-extension attack continues from\".",
+  "crypto-asymmetric/pqc is now one paragraph under a heading of its own. The heading and its ID stay, as the blueprint says."
+ ],
+ "times": {
+  "crypto-hashing": [
+   100,
+   120
+  ],
+  "crypto-symmetric": [
+   120,
+   150
+  ],
+  "crypto-asymmetric": [
+   120,
+   135
+  ],
+  "crypto-pki": [
+   130,
+   95
+  ],
+  "crypto-modern": [
+   110,
+   105
+  ]
+ }
+}

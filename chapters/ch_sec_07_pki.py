@@ -75,7 +75,7 @@ blocks = [
     ], 'Certificate file formats'),
 
     H2('See it for real: live certificates and your own files', 'real'),
-    P('''Every field in the table above can be read from a real certificate. Fetch one from a public site (a handful of requests is harmless) and save it as a PEM file:'''),
+    P('''Every field in the table above can be read from a real certificate, with two commands whose cards stand in [HTTP and TLS](#http): [`openssl s_client`](#http/cmd-openssl-s-client) and [`openssl x509`](#http/cmd-openssl-x509). Fetch one from a public site (a handful of requests is harmless) and save it as a PEM file:'''),
     SH('openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -out ~/example.pem'),
     P('''Print all of it with `openssl x509 -in ~/example.pem -noout -text`, or one field at a time by adding a flag after `-noout`:'''),
     TABLE(['Field in the anatomy', 'Add after `openssl x509 -in ~/example.pem -noout`'], [
@@ -93,7 +93,7 @@ blocks = [
     SH('openssl s_client -connect example.com:443 -servername example.com -showcerts </dev/null'),
     P('''Each entry has an `s:` (subject) and an `i:` (issuer). A certificate's issuer is the subject of the next one, up to a root your Mac already trusts. Your Mac's trusted roots are in the system keychain, so you can read one the same way:'''),
     SH('security find-certificate -a -c "ISRG Root X1" -p /System/Library/Keychains/SystemRootCertificates.keychain | openssl x509 -noout -subject -dates'),
-    P('''Prefer a window? Open **Keychain Access**, choose **System Roots** and double-click a certificate; in a browser, Chrome's button at the left of the address (**Connection is secure**, **Certificate is valid**), Safari's menu (**Safari**, **Connection Security Details…**, **Show Certificate**) and Firefox's padlock (**Connection secure**, **More information**, **View Certificate**) show the same fields. To see every certificate ever issued for a name, including ones its owner did not ask for, search for the domain on **crt.sh**, a public search of the Certificate Transparency logs described later in this chapter.'''),
+    P('''Prefer a window? Open **Keychain Access**, choose **System Roots** and double-click a certificate; a browser shows the same fields, and [HTTP and TLS](#http/in-a-browser) has the clicks for Chrome, Safari and Firefox. To see every certificate ever issued for a name, including ones its owner did not ask for, search for the domain on **crt.sh**, a public search of the Certificate Transparency logs described later in this chapter.'''),
     CALLOUT('warn', 'Certificates are public, keys are not', '''`openssl x509` reads only a certificate, which is safe to share. Never paste, upload or email a `.key` file or the contents of a `-----BEGIN PRIVATE KEY-----` block.'''),
 
     H2('The parts of a PKI', 'components'),
@@ -304,7 +304,7 @@ blocks = [
     Verification: OK
     Negotiated TLS1.3 group: X25519MLKEM768
     '''),
-    UL('**`Negotiated TLS1.3 group: X25519MLKEM768`** is the key exchange, made for this connection only: steal the server key next year and you still cannot decrypt today\'s recording. That property is **forward secrecy**, and TLS 1.3 always has it. The group is the hybrid from [Asymmetric Cryptography](#crypto-asymmetric), an elliptic curve and a post-quantum lattice together. OpenSSL has chosen it by itself since version 3.5; older versions print `Server Temp Key: X25519`.',
+    UL('**`Negotiated TLS1.3 group: X25519MLKEM768`** is the key exchange, made for this connection only: steal the server key next year and you still cannot decrypt today\'s recording. That property is **forward secrecy**, and TLS 1.3 always has it. The group is the hybrid from [Asymmetric Cryptography](#crypto-asymmetric/pqc), an elliptic curve and a post-quantum lattice together. OpenSSL has chosen it by itself since version 3.5; older versions print `Server Temp Key: X25519`.',
        '**`Signature type: ecdsa_secp256r1_sha256`** is the server proving it holds the private key of the certificate, the CertificateVerify step in the widget.',
        '**Exit code 60** is curl\'s "certificate problem" code. Scripts should treat it as fatal, never retry with `-k`.',
        'A last line `unexpected eof while reading` is harmless here. Python\'s small server hangs up without the closing message that TLS asks for.'),
@@ -378,7 +378,7 @@ blocks = [
         ['**Destroy**', 'securely erase it. Destroying the only key to an encrypted store is **crypto-shredding**: the data is gone for good', 'keeping copies "just in case"'],
     ]),
     P('''**Key escrow** is the deliberate storing of a copy of a key with a trusted party so data can be recovered if the owner loses it: your FileVault recovery key escrowed to your organisation's MDM, or an enterprise holding copies of S/MIME decryption keys. The trade-off is plain: escrow protects against loss and against a departed employee, and creates a second place where the key can be stolen or compelled. Good escrow
-    splits the key so that **no single person** can use it. The classic way is **Shamir's secret sharing**: split a secret into *n* shares so that any *k* of them recover it, and any *k − 1* reveal nothing at all. It hides the secret as the constant term of a random polynomial of degree *k − 1*, and the shares are points on that polynomial:'''),
+    splits the key so that **no single person** can use it. The classic way is **Shamir's secret sharing**: split a secret into *n* shares so that any *k* of them recover it, and any *k − 1* reveal nothing at all. [Modern Cryptography](#crypto-modern/sharing) shows how it works.'''),
     P('''This is how a CA ceremony protects a root key: the HSM's activation secret is split among several officers, and no one of them can sign anything alone. The same *dual control and split knowledge* idea protects cryptocurrency keys (multisignature wallets) and the recovery of cloud KMS root keys.'''),
     CMD('security', 'sec-crypto', 'mac', 'Read and change the macOS keychain: certificates, trust settings and stored secrets.',
         'security find-certificate -a [-c NAME] [-p] [KEYCHAIN]\nsecurity verify-cert -c FILE [-p ssl] [-s HOST]\nsecurity add-trusted-cert -d -r trustRoot -k KEYCHAIN FILE\nsecurity add-generic-password -a ACCOUNT -s SERVICE -w\nsecurity find-generic-password -a ACCOUNT -s SERVICE -w',
@@ -480,13 +480,12 @@ terms = [
     ('TPM', 'trusted platform module: a secure chip that stores keys and measures the boot process'),
     ('Secure Enclave', 'the secure processor on Apple devices that holds keys and biometric data'),
     ('key escrow', 'storing a copy of a key with a trusted party so data can be recovered'),
-    ('Shamir\'s secret sharing', 'splitting a secret into n shares so that any k recover it and fewer reveal nothing'),
     ('crypto-shredding', 'destroying the only key to encrypted data so the data is unrecoverable'),
 ]
 
 CHAPTER = chapter('crypto-pki', 'Digital Certificates and PKI',
                   'Binding keys to names: the anatomy of an X.509 certificate, chains of trust, trust stores, issuing and revoking certificates, how the system has failed and how it is guarded, key storage in hardware, and a private CA of your own',
-                  'crypto-signatures', 130,
+                  'crypto-signatures', 95,
                   ['Read an X.509 certificate field by field, and say what each extension is for',
                    'Follow a chain from a leaf to a trusted root, name the roles in a PKI, and validate a chain step by step',
                    'Build your own certificate authority, issue a certificate with the right names and serve HTTPS with it',

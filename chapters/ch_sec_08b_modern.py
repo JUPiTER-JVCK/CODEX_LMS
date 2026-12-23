@@ -3,7 +3,7 @@ from more import *
 blocks = [
     P('Cryptography used to have one job: keep a message secret between two people. The tools of the last decades do things that sound impossible. Split a key so that any three of five directors can use it and no two can. Add up salaries nobody is allowed to see. Convince a doorman that you know the password without saying it. And, less pleasant, prepare for a machine that would open most of the locks from [Asymmetric Cryptography](#crypto-asymmetric). This chapter lets you try each of them with small numbers.'),
     H2('The machine that does not exist yet', 'quantum'),
-    P('RSA and elliptic curves rest on problems that take ordinary computers longer than the age of the universe. In 1994 Peter Shor showed that a **quantum computer** could solve both quickly. His trick is to turn “which numbers divide N?” into “after how many steps does this sequence repeat?”. Repetition is something waves are good at finding.'),
+    P('RSA, Diffie-Hellman and elliptic curves rest on two problems, factoring and discrete logarithms, that take ordinary computers longer than the age of the universe. In 1994 Peter Shor showed that a large, fault-tolerant **quantum computer** could solve both quickly, at any key size. His trick is to turn “which numbers divide N?” into “after how many steps does this sequence repeat?”. Repetition is something waves are good at finding.'),
     LAB('shor', 'Factor 15 by hand: choose a number, find the length of the repetition, and get the factors with a calculation from school. The quantum part only speeds up the middle step.'),
     RUN('''
     from math import gcd
@@ -24,7 +24,8 @@ blocks = [
     P('Today’s quantum computers have some hundreds to a few thousand unreliable building blocks. Breaking RSA-2048 is estimated to need around a million, and the estimates have been falling. Nobody knows the year. The trouble starts earlier, though.'),
     H2('Recorded today, read in 2035', 'harvest'),
     LAB('harvest', 'Enter how long your data must stay secret and how long your organisation takes to change its systems. For medical records and state secrets the answer is often: you are already late.'),
-    P('Whoever records encrypted traffic now can open it later. Key **agreement** is therefore urgent, and it is changing quickly: by the end of 2025 more than half of the human web traffic seen by Cloudflare was already protected this way. **Signatures** are less urgent, because nobody can forge a login in the past. NIST’s draft plan wants the old methods gone by 2035.'),
+    P('Whoever records encrypted traffic now can open it later. Key **agreement** is therefore urgent, and it is changing quickly: by the end of 2025 more than half of the human web traffic seen by Cloudflare was already protected this way. **Signatures** are less urgent, because nobody can forge a login in the past. NIST’s transition plan ([IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), final since October 2026) deprecates RSA and elliptic-curve public-key algorithms after 2030 and disallows them after 2035. Any system you build with a long life must therefore be able to swap its algorithms.'),
+    P('Symmetric encryption and hashes lose much less. Grover’s algorithm only halves the strength of a key ([Cryptography Foundations](#crypto/keylength)), so AES-256 and SHA-384 or SHA-512 stay comfortable:'),
     TABLE(['What you use', 'Against a quantum computer', 'Do'], [
         ['RSA, Diffie–Hellman, elliptic curves', 'broken', 'replace'],
         ['AES-128', 'weakened in theory, no practical attack in sight', 'prefer AES-256 for long secrets'],
@@ -56,16 +57,15 @@ blocks = [
     '''),
     P('The last line shows the price. **ML-KEM**, the standard from 2024, packs this much better by calculating with polynomials, and still needs 1,184 bytes for a public key where a curve needs 32.'),
     LAB('mlkem', 'The real algorithm. Generate keys, agree on a secret, then change one bit of the parcel and see that the receiver gets a different secret and no error message.'),
-    P('In practice it is used **together** with a classical curve, as `X25519MLKEM768`. An attacker has to break both. The new methods are young, and one of the finalists was broken in 2022 with an ordinary laptop over a weekend.'),
-    P('''In August 2024 NIST published the first **post-quantum** standards, built on problems believed hard even for quantum computers:'''),
+    P('In practice it is used **together** with a classical curve, as `X25519MLKEM768`. This is called **hybrid** key exchange, and an attacker has to break both. The new methods are young, and one of the finalists was broken in 2022 with an ordinary laptop over a weekend. The internet is moving to the hybrid: Chrome, Edge and Firefox already offer it in TLS, and Apple’s TLS stack, which Safari uses, has offered it since macOS 26 and iOS 26.'),
+    P('ML-KEM is one of the first three **post-quantum** standards, which NIST published in August 2024. All three rest on problems believed hard even for quantum computers. “Module lattices” in the table is the family that learning with errors belongs to, calculated with polynomials.'),
     TABLE(['Standard', 'Algorithm', 'Replaces', 'Based on', 'Public key', 'Ciphertext or signature'], [
         ['FIPS 203', '**ML-KEM** (Kyber)', 'ECDH, RSA key transport', 'module lattices', '1,184 bytes (ML-KEM-768)', '1,088 bytes'],
         ['FIPS 204', '**ML-DSA** (Dilithium)', 'ECDSA, RSA signatures', 'module lattices', '1,952 bytes (ML-DSA-65)', '3,309 bytes'],
         ['FIPS 205', '**SLH-DSA** (SPHINCS+)', 'a conservative backup for signatures', 'hash functions only', '32 bytes', '7,856 bytes (smallest variant) and up'],
         ['for comparison', 'X25519 / Ed25519', '', 'elliptic curves', '32 bytes', '32 bytes / 64 bytes'],
     ], 'Post-quantum standards and their sizes'),
-    P('''Look at the last two columns. Post-quantum keys and signatures are tens of times larger than elliptic-curve ones, which is a direct cost in TLS handshakes, certificates and DNSSEC. For key exchange, the internet is moving to **hybrid** key exchange: X25519 combined with ML-KEM, so a session is safe unless *both* are broken. Chrome, Edge and Firefox already offer `X25519MLKEM768` in TLS, and Apple's TLS stack, which Safari uses, has offered it since macOS 26 and iOS 26. NIST's transition
-    plan ([IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), final since October 2026) deprecates RSA and elliptic-curve public-key algorithms after 2030 and disallows them after 2035, so any system you build with a long life should be **crypto-agile**: able to swap algorithms without a redesign. A backup key-encapsulation method (HQC) was also selected in 2025.'''),
+    P('Look at the last two columns. Post-quantum keys and signatures are tens of times larger than elliptic-curve ones, which is a direct cost in TLS handshakes, certificates and DNSSEC. A backup for ML-KEM, called HQC, was also selected in 2025.'),
     H2('A key from physics', 'bb84'),
     P('There is another way, without mathematical assumptions. Send single particles of light. Whoever measures them on the way changes them, and the change can be noticed.'),
     LAB('bb84', 'Exchange a key without a listener and count the errors. Then let Eve measure. She cannot hide.'),
@@ -73,6 +73,7 @@ blocks = [
     H2('Three of five', 'sharing'),
     P('Who keeps the master key? One person can be ill, bribed or run over. Five copies are five places to steal it from. **Secret sharing** splits a key into five parts so that any three restore it, and two reveal nothing at all. Not “very little”: nothing.'),
     LAB('shamir', 'Collect two shares and look at the curves that would still fit: one for every possible secret. The third share picks one.'),
+    P('The lab shows **Shamir’s secret sharing**, the classic way to do it. It splits a secret into *n* shares so that any *k* of them restore it, and any *k − 1* reveal nothing. It hides the secret as the constant term of a random polynomial of degree *k − 1*, and the shares are points on that polynomial. Here five custodians share the passphrase of a certificate authority’s key, and any three can restore it:'),
     RUN('''
     import random
 
@@ -82,22 +83,9 @@ blocks = [
         coeffs = [secret] + [rng.randrange(P) for _ in range(k - 1)]      # a random polynomial whose value at 0 is the secret
         return [(x, sum(c * pow(x, i, P) for i, c in enumerate(coeffs)) % P) for x in range(1, n + 1)]
 
-    def combine(shares):                                              # Lagrange interpolation at x = 0
-        total = 0
-        for i, (xi, yi) in enumerate(shares):
-            num = den = 1
-            for j, (xj, _) in enumerate(shares):
-                if i != j:
-                    num = num * -xj % P
-                    den = den * (xi - xj) % P
-            total += yi * num * pow(den, -1, P)
-        return total % P
-
-    secret = int.from_bytes(b"root-ca-key-pass", 'big')              # the CA key's passphrase
-    shares = split(secret, k=3, n=5, rng=random.Random(7))           # five custodians, any three can recover
-    print("any 3 shares (1, 2, 3)  :", combine(shares[:3]).to_bytes(16, "big"))
-    print("any 3 shares (1, 3, 5)  :", combine([shares[0], shares[2], shares[4]]).to_bytes(16, "big"))
-    print("only 2 shares recover it:", combine(shares[:2]) == secret, " <- two points fit infinitely many polynomials")
+    secret = int.from_bytes(b"root-ca-key-pass", "big")              # the CA key's passphrase
+    for x, y in split(secret, k=3, n=5, rng=random.Random(7)):       # five custodians, any three can recover
+        print(f"share {x}: {y}")
     '''),
     EX('crymod-ex-shamir', 'Bring the shares together', 'py',
        'The secret is the value at x = 0 of a polynomial over the numbers modulo a prime p. A share is a point `(x, y)` on it. Write `combine(shares, p)` with Lagrange interpolation: for each share, multiply y by the product of `(0 - xj) / (xi - xj)` over all other shares, and add everything modulo p. To divide, multiply by `pow(d, -1, p)`.',
@@ -226,13 +214,15 @@ blocks = [
 ]
 
 CHAPTER = chapter('crypto-modern', 'Modern Cryptography: Post-Quantum, Shares and Proofs',
-                  'Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.', 'blockchain', 110,
-                  ['Explain what a quantum computer breaks and what it does not', 'Hide a bit in noise and find it again', 'Split a secret so that any k of n people can use it', 'Run a zero-knowledge proof and a joint calculation'],
+                  'Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.', 'blockchain', 105,
+                  ['Explain what a quantum computer breaks, what it does not, and which standards replace the broken methods', 'Hide a bit in noise and find it again', 'Split a secret so that any k of n people can use it', 'Run a zero-knowledge proof and a joint calculation'],
                   blocks, [('post-quantum cryptography', 'methods believed to resist quantum computers and run on ordinary ones'),
                            ('learning with errors', 'finding a secret from equations that are all slightly wrong'),
                            ('ML-KEM', 'the standard for post-quantum key agreement, FIPS 203'),
+                           ('ML-DSA', 'the standard for post-quantum signatures, FIPS 204'),
+                           ('SLH-DSA', 'a backup standard for post-quantum signatures that needs only hash functions, FIPS 205'),
                            ('harvest now, decrypt later', 'recording encrypted traffic in order to open it in the future'),
-                           ('secret sharing', 'splitting a secret so that a given number of parts restores it and fewer reveal nothing'),
+                           ('secret sharing', 'splitting a secret into n shares so that any k of them restore it and fewer reveal nothing (also Shamir’s secret sharing)'),
                            ('threshold signature', 'a signature made by several key holders without assembling the key'),
                            ('zero-knowledge proof', 'convincing somebody of a statement without revealing why it is true'),
                            ('multi-party computation', 'computing a result together while every input stays private')],

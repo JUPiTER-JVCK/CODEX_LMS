@@ -1,0 +1,22 @@
+item,kind,from,to,action,reason
+c5d088eaf475,paragraph,crypto-hashing/hashes,crypto-hashing/properties,merged,"C46 (H8): the section before it defines digest, one-wayness and collisions; one sentence on the avalanche effect stays"
+31fabf4041d1,table,crypto-hashing/hashes,crypto-hashing/broken,merged,"C46 (H8): one status table of the hashes instead of two; digest sizes and ""Use for"" are columns there"
+8acf25ae2a95,table,crypto-hashing/hashes,crypto-hashing/broken,merged,"C46 (H8): same table, with the columns Digest, Status and Use for from the first one; what was under Impact stands under What happened"
+e4d35795a741,table,crypto-hashing/passwords,crypto-hashing/passwords,merged,"C46 (H8): one password table instead of two, here before the PBKDF2 program; the columns of both"
+888e3c821b45,table,crypto-hashing/passwords,crypto-hashing/passwords,merged,C46 (H8): its OWASP minimum is a column of the one table before the PBKDF2 program
+1b6c903ff875,paragraph,crypto-hashing/passwords,crypto-hashing/salt,merged,"Same paragraph; it names the four functions, because the table no longer stands above it"
+c8740899dc81,paragraph,crypto-asymmetric,crypto-asymmetric,merged,Same opening without the half-sentence on quantum computers (C14)
+72ccc9dd153e,paragraph,crypto-asymmetric/pqc,crypto-modern/quantum,merged,"C14: Shor, the two problems and ""at any key size"" stand in quantum, Grover, recorded traffic and AES-256 with SHA-384 in harvest; two sentences stay"
+a52500eeb123,paragraph,crypto-asymmetric/pqc,crypto-modern/lattice,merged,"C14: same introduction to the table, joined to ML-KEM, with one sentence on module lattices"
+e39546197c1b,paragraph,crypto-asymmetric/pqc,crypto-modern/lattice,merged,"C14: sizes and HQC after the table, hybrid key exchange and browsers after the ML-KEM lab, the dates of IR 8547 in harvest, crypto-agility in advice"
+b11411177ca1,paragraph,crypto-asymmetric/glossary-and-next-steps,crypto-asymmetric/glossary-and-next-steps,merged,Same summary without quantum computers (C14)
+565bb02554f6,paragraph,crypto-pki/real,crypto-pki/real,merged,Same paragraph with links to the two openssl cards in http (H7)
+d82190ce6710,paragraph,crypto-pki/real,http/in-a-browser,merged,H7: the menu paths of the three browsers stand in http; Keychain Access and crt.sh stay
+7e00dd63a513,paragraph,crypto-pki/hardware,crypto-modern/sharing,merged,"C44 (H5): the polynomial is explained in the home; escrow, k of n and a link stay"
+eb606c421a42,code,crypto-pki/hardware,crypto-modern/sharing,merged,"C44 (H5): split is a short program there; combine is the solution of crymod-ex-shamir, and its check asserts that two shares are not enough"
+673474b16c76,paragraph,crypto-modern/quantum,crypto-modern/quantum,merged,"Same paragraph with Diffie-Hellman, the two problems and ""at any key size"" from crypto-asymmetric/pqc (C14)"
+96ea30f955a6,paragraph,crypto-modern/harvest,crypto-modern/harvest,merged,"Same paragraph; the dates of the final IR 8547 replace the sentence on the draft (C14, E212)"
+e192691f8243,paragraph,crypto-modern/lattice,crypto-modern/lattice,merged,Same paragraph with the word hybrid and the state of the browsers from crypto-asymmetric/pqc (C14)
+shamir's secret sharing,term,crypto-pki,crypto-modern,merged,C44 (H5): the term secret sharing in crypto-modern names it
+secret sharing,term,crypto-modern,crypto-modern,changed,"C44 (H5): the definition says n and k, and names Shamir"
+bce6398d1891,callout,crypto/keylength,crypto/keylength,merged,Same box; the link to the post-quantum standards leads to crypto-modern (C14)

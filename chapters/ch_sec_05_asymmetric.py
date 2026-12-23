@@ -1,11 +1,11 @@
 from lib import *
 
-# Security part, section "Encryption", chapter 2 of 2. Asymmetric cryptography: RSA, Diffie-Hellman, elliptic curves, hybrid encryption, post-quantum.
+# Security part, section "Encryption", chapter 2 of 2. Asymmetric cryptography: RSA, Diffie-Hellman, elliptic curves, hybrid encryption.
 # The Diffie-Hellman explanation, its lab and its code moved here from the old single crypto chapter.
 
 blocks = [
     P('''Symmetric encryption has one big problem: both sides need the same secret key, and you cannot send it over the network you are trying to protect. **Asymmetric** (or *public-key*) cryptography solves it with key **pairs**: a **private key** you never share and a **public key** you give to everyone. What one key does, only the other can undo. This chapter builds the three
-    big constructions from first principles, with code you can run: **RSA**, **Diffie-Hellman key exchange**, and **elliptic-curve** cryptography. It then shows how they combine with symmetric encryption (**hybrid** encryption, which is what every real protocol does) and what the arrival of quantum computers does to all of them. The next chapter covers the other thing key pairs do, digital signatures.'''),
+    big constructions from first principles, with code you can run: **RSA**, **Diffie-Hellman key exchange**, and **elliptic-curve** cryptography. It then shows how they combine with symmetric encryption (**hybrid** encryption, which is what every real protocol does). The next chapter covers the other thing key pairs do, digital signatures.'''),
 
     H2('The idea: two keys, one trapdoor', 'idea'),
     P('''Public-key cryptography rests on **one-way functions with a trapdoor**: operations that are easy in one direction and infeasible to reverse, unless you know a secret. Multiplying two large primes is easy; factoring the product is not (RSA). Raising a number to a power modulo a prime is easy; recovering the exponent is not (Diffie-Hellman). Adding a point to itself *k* times on an elliptic curve is easy; recovering *k* is not (ECC).
@@ -355,8 +355,8 @@ blocks = [
     ''', browser=True),
 
     H2('Quantum computers and post-quantum cryptography', 'pqc'),
-    P('''Everything in this chapter rests on two problems, factoring and discrete logarithms (in numbers or on a curve). In 1994 Peter Shor showed that a large, fault-tolerant **quantum computer** would solve both in polynomial time, which would break RSA, Diffie-Hellman and elliptic-curve cryptography **at any key size**. No machine today can do it, but the data you encrypt now can be recorded now
-    and decrypted later ("harvest now, decrypt later"), so the transition has already started. The symmetric side is much safer: Grover's algorithm only halves the strength of a key, so AES-256 and SHA-384 or SHA-512 stay comfortable.'''),
+    P('''Shor's algorithm on a large quantum computer would solve factoring and discrete logarithms, the two problems this chapter rests on, at any key size, and traffic recorded today could then be read. The **post-quantum** replacements rest on other problems, such as lattices: ML-KEM for agreeing on a key, which browsers already combine with X25519 as `X25519MLKEM768`, and ML-DSA for signatures. [Modern Cryptography](#crypto-modern) explains them.'''),
+
     H2('Generating and inspecting keys on your Mac', 'tools'),
     P('''`openssl genpkey` makes keys of any type and `openssl pkey` prints them. Compare the sizes the chapter has been talking about. (The transcript uses OpenSSL 3 from Homebrew; macOS's own `openssl` is LibreSSL and has slightly different output.)'''),
     TERM('''
@@ -480,7 +480,7 @@ blocks += [
     P("Only ever display `.pub` files."),
 
     H2('Glossary and next steps'),
-    P("You can now explain public and private keys and the three jobs they do (encrypting, signing and agreeing on a key); generate and use a toy RSA key by hand and say why textbook RSA needs padding; run a Diffie-Hellman exchange and show how a man in the middle defeats it; do scalar multiplication on an elliptic curve and compare P-256, X25519, Ed25519 and secp256k1; and describe hybrid encryption and what quantum computers change."),
+    P("You can now explain public and private keys and the three jobs they do (encrypting, signing and agreeing on a key); generate and use a toy RSA key by hand and say why textbook RSA needs padding; run a Diffie-Hellman exchange and show how a man in the middle defeats it; do scalar multiplication on an elliptic curve and compare P-256, X25519, Ed25519 and secp256k1; and describe hybrid encryption."),
     P("Next: [Digital Signatures](#crypto-signatures) uses the same key pairs in the other direction: the private key signs and anyone with the public key can check it. Diffie-Hellman's weakness, not knowing whose key you are talking to, is the problem that signatures and then [certificates](#crypto-pki) address."),
 ]
 
@@ -497,16 +497,14 @@ terms = [
     ('elliptic curve', 'a curve y² = x³ + ax + b over a finite field whose points form a group; the basis of ECDH, ECDSA and EdDSA'),
     ('ECDH', 'elliptic-curve Diffie-Hellman key agreement, for example X25519'),
     ('hybrid encryption', 'using a public-key method to agree on or wrap a symmetric key, which then encrypts the data'),
-    ('post-quantum cryptography', 'algorithms believed hard for quantum computers: ML-KEM, ML-DSA and SLH-DSA'),
-    ('harvest now, decrypt later', 'recording encrypted traffic today to decrypt it once quantum computers exist'),
 ]
 
 CHAPTER = chapter('crypto-asymmetric', 'Asymmetric Cryptography',
-                  'Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves, hybrid encryption and the post-quantum algorithms that replace them',
-                  'crypto-symmetric', 120,
+                  'Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves and hybrid encryption',
+                  'crypto-symmetric', 135,
                   ['Explain public and private keys, and the three things they are used for: encrypting, signing and agreeing on a key',
                    'Generate and use an RSA key by hand, and say why textbook RSA needs padding and why random primes matter',
                    'Run a Diffie-Hellman exchange, show how a man in the middle defeats it, and explain forward secrecy',
                    'Do scalar multiplication on an elliptic curve, and compare P-256, X25519, Ed25519 and secp256k1',
-                   'Describe hybrid encryption, and what Shor and Grover mean for key sizes and for the post-quantum standards'],
+                   'Describe hybrid encryption, and say why quantum computers make replacements for RSA and elliptic curves necessary'],
                   blocks, terms, part='sec', file='41.05-asymmetric.gm')
