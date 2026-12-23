@@ -99,7 +99,7 @@ blocks = [
        'Try the [Tor Browser](https://www.torproject.org/download/) for an hour and look at the circuit it shows next to the address.'),
     P('The specifications of the [double ratchet](https://signal.org/docs/specifications/doubleratchet/) and of [MLS](https://www.rfc-editor.org/rfc/rfc9420) are readable with what you know now.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Detection](#sec-detect), the art of noticing.'),
+    P('Whoever records your messages today may be able to open them one day, with a computer that does not exist yet. Next: [Modern Cryptography](#crypto-modern) has the locks for that day, and protocols that calculate with secrets nobody sees.'),
 ]
 
 CHAPTER = chapter('sec-privacy', 'Private Messages and Hidden Paths',

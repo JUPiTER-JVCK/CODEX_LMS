@@ -14,8 +14,8 @@ blocks = [
             'This chapter follows that chain: browser, cookie, event, profile, prediction. At each step you will see what is really happening, how to look at it yourself, and where the limits are.'),
     CALLOUT('why', 'Where this chapter belongs',
             'Cookies sit where three parts of the book meet, so you will find pointers to this chapter from all three. **Networking:** they are HTTP headers, `Set-Cookie` and `Cookie`, '
-            'which you met in [HTTP and TLS](#http). **Web development:** they are one of the browser’s storage areas, and you inspect them with the [DevTools](#devtools). '
-            '**Security:** a session cookie is a temporary password and tracking is a privacy question, so the second half of the chapter, and [Defending Your Mac and Servers](#defend), pick up from there.'),
+            'which you met in [HTTP and TLS](#http). **Web Development:** they are one of the browser’s storage areas, and you inspect them with the [DevTools](#devtools). '
+            '**Defensive Security:** a session cookie is a temporary password and tracking is a privacy question, so the second half of the chapter, and [Defending Your Mac and Servers](#defend), pick up from there.'),
 
     H2('What a cookie is', 'idea'),
     P('''HTTP is **stateless**: each request stands alone, and a server cannot tell that two requests came from the same browser. A cookie fixes that with one small agreement.

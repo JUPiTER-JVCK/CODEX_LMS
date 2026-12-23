@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('Cryptography used to have one job: keep a message secret between two people. The tools of the last decades do things that sound impossible. Split a key so that any three of five directors can use it and no two can. Add up salaries nobody is allowed to see. Convince a doorman that you know the password without saying it. And, less pleasant, prepare for a machine that would open most of the locks from the [chapter before last](#crypto-asymmetric). This chapter lets you try each of them with small numbers.'),
+    P('Cryptography used to have one job: keep a message secret between two people. The tools of the last decades do things that sound impossible. Split a key so that any three of five directors can use it and no two can. Add up salaries nobody is allowed to see. Convince a doorman that you know the password without saying it. And, less pleasant, prepare for a machine that would open most of the locks from [Asymmetric Cryptography](#crypto-asymmetric). This chapter lets you try each of them with small numbers.'),
     H2('The machine that does not exist yet', 'quantum'),
     P('RSA and elliptic curves rest on problems that take ordinary computers longer than the age of the universe. In 1994 Peter Shor showed that a **quantum computer** could solve both quickly. His trick is to turn “which numbers divide N?” into “after how many steps does this sequence repeat?”. Repetition is something waves are good at finding.'),
     LAB('shor', 'Factor 15 by hand: choose a number, find the length of the repetition, and get the factors with a calculation from school. The quantum part only speeds up the middle step.'),
@@ -187,7 +187,7 @@ blocks = [
     '''),
     P('Your browser can tell you as well: [pq.cloudflareresearch.com](https://pq.cloudflareresearch.com/) says whether this connection uses post-quantum key agreement. The standard itself is [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final).'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('That completes the cryptography half of the Security part, from plaintext and classical ciphers to locks for a machine that does not exist yet. Next: [Network Security Fundamentals](#netsec) applies these tools to a network: which protection lives at which layer, how firewalls decide, why we segment and what zero trust changes. [TLS](#tls) and [IPsec](#ipsec) then show cryptography protecting data in transit.'),
+    P('In this chapter the people who share a secret know each other. What if nobody does, and nobody is in charge? Next: [Blockchain](#blockchain) lets strangers agree on one history with hashes and signatures, and shows what that costs. Later, [Network Security Fundamentals](#netsec) applies the tools of this part to a network: which protection lives at which layer, how firewalls decide, why we segment and what zero trust changes.'),
 ]
 
 CHAPTER = chapter('crypto-modern', 'Modern Cryptography: Post-Quantum, Shares and Proofs',

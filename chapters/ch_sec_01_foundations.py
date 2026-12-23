@@ -11,8 +11,7 @@ blocks = [
     protocols. This first chapter is the foundation under all of it: what the words *plaintext*, *ciphertext* and *clear text* really mean, what
     an attacker is trying to do, what a **key length** buys you and why it is not the whole story, where **entropy** comes from and what
     happens when a "random" number can be **predicted**, and what cryptography costs in time, bytes and battery. The chapters after it
-    take each tool in turn: classical ciphers, hashing, symmetric and asymmetric encryption, signatures, certificates and PKI, then
-    blockchain, TLS and IPsec.'''),
+    take each tool in turn: classical ciphers, hashing, symmetric and asymmetric encryption, signatures, certificates and PKI, then TLS, IPsec and private messages, and at the end post-quantum cryptography and blockchain.'''),
     CALLOUT('danger', 'The first rule: do not invent your own', '''Every primitive in this part is easy to call and easy to misuse: a reused nonce, a missing authentication tag, a
     password stored with a fast hash, a key made from the clock. Use high-level, maintained tools and libraries (TLS, SSH, age, libsodium, your platform's
     crypto API) and treat home-made schemes as a learning exercise only, never as protection for anything real. Several chapters here have you
