@@ -38,10 +38,6 @@ blocks = [
     something does go wrong.'''),
 
     H2('Think like a defender: threats before tools', 'threats'),
-    P('''Security is not a list of settings. It starts with three questions: **what am I protecting** (assets: your files, accounts,
-    keys, the NAS backups), **from whom** (an opportunistic scanner, a thief who steals the laptop, someone on the same Wi-Fi, a phishing
-    email) and **how would they get in** (the attack surface: open ports, installed software, reused passwords, people). The answers decide
-    what is worth doing. Full-disk encryption beats the laptop thief; it does nothing against a phished password.'''),
     TABLE(['Stage (MITRE ATT&CK tactic)', 'What the attacker does', 'Where you see it', 'Control that helps'], [
         ['Reconnaissance', 'scans ports, collects names and emails', 'firewall logs, the scan in [the Wireshark chapter](#wireshark)', 'expose less; nothing listening that does not need to'],
         ['Initial access', 'phishing, a weak password, an unpatched service', 'auth logs, mail filters', 'MFA, updates, password manager'],
@@ -334,6 +330,12 @@ blocks = [
        '**Contain**: change passwords and revoke keys and tokens *from a different, clean device*, and assume anything typed on the affected machine was seen.',
        '**Eradicate and recover**: for anything beyond a trivial case, rebuild from a clean install and restore data from a backup made before the incident, rather than trying to clean in place.',
        '**Learn**: write down the cause and the one or two changes that would have stopped it, and make them.'),
+    OL('**Is it real?** Look at the raw events, not only at the alarm text. Write down what you see and when.',
+       '**How far does it reach?** Which account, which machines, since when? Search for the same address and the same file everywhere.',
+       '**Stop the bleeding.** Lock the account, isolate the machine. Do not switch it off, because memory is evidence.',
+       '**Find the way in** and close it, otherwise they will be back tomorrow.',
+       '**Clean up and restore**, from a state you trust, and change every secret that was within reach.',
+       '**Write it down.** What happened, what was noticed when, which rule was missing. Blame nobody. Then write the rule.'),
     EX('defend-ex-first-hour', 'Plan the first hour', 'think',
        '''Your audit script shows a new LaunchAgent `com.apple.updater.plist` in `~/Library/LaunchAgents` that runs `~/.cache/.u/agent`, and
        `lsof` shows that process connected to an unfamiliar address on port 443. List, in order, what you do in the first hour and why.''',
