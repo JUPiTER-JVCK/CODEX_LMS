@@ -45,7 +45,7 @@ test("every line of every chapter fits its width, at three widths, with every ca
   assert.equal(bad.length, 0, `${bad.length} lines too wide, e.g.\n` + bad.slice(0, 12).join("\n"));
 });
 
-test("the four generated pages build and lay out", () => {
+test("the generated pages build and lay out", () => {
   const store = new Store(null);
   for (const id of SPECIAL_IDS) {
     const c = buildSpecial(book, store, id)!;

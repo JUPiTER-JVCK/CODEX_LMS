@@ -164,6 +164,7 @@ export class App {
       width: this.contentW(), vars: this.vars, ui: this.ui, isDone: (id) => this.store.isDone(id),
       labRows: (key, name, args, w) => { const lab = LABS[name]; return lab ? lab.rows(w, this.labState(key, name, args)) : undefined; },
       prev: i > 0 ? nav(this.book.chapters[i - 1]) : undefined, next: i >= 0 ? nav(this.book.chapters[i + 1]) : undefined,
+      chapterTitle: (id) => this.book.byId.get(id)?.title,
       partTitle: this.book.parts.find((p) => p.id === c.part)?.title,
       alsoTitle: this.book.parts.find((p) => p.id === c.also?.part)?.title,
     });
@@ -222,7 +223,7 @@ export class App {
     return [d, t];
   }
   private sbRows(): SbRow[] {
-    const rows: SbRow[] = [];
+    const rows: SbRow[] = [{ kind: "special", id: "contents", text: SPECIAL_TITLES.contents.title }];
     for (const part of this.book.parts) {
       const chs = this.book.chapters.filter((c) => c.part === part.id);
       if (!chs.length) continue;
@@ -243,7 +244,7 @@ export class App {
       }
     }
     rows.push({ kind: "head", id: "tools", text: "Tools" });
-    for (const id of SPECIAL_IDS) rows.push({ kind: "special", id, text: SPECIAL_TITLES[id].title });
+    for (const id of SPECIAL_IDS) if (id !== "contents") rows.push({ kind: "special", id, text: SPECIAL_TITLES[id].title });
     return rows;
   }
   private syncSidebar() {

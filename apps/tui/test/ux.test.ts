@@ -496,3 +496,35 @@ test("an old address opens the place its content has now", () => {
     assert.equal(dumpChapter(book, "old", 80), dumpChapter(book, "ssh", 80), "--dump follows too");
   } finally { book.redirects = real; }
 });
+
+test("part openers appear on Contents and above the first chapter, with linked preparation and a recap", () => {
+  const sample = parseBook(JSON.stringify({ chapters: [
+    { id: "prep", title: "First steps", part: "start", blocks: [] },
+    { id: "lesson", title: "The lesson", part: "code", opener: "A part introduction.", goals: ["Reach the goal."],
+      needs: ["prep"], summary: ["Remember this.", "Also this."], terms: [{ term: "Unit", def: "A definition." }],
+      blocks: [
+        { t: "p", text: "Main text." },
+        { t: "h", level: 2, id: "practice", text: "Practice" },
+        { t: "h", level: 2, id: "glossary-and-next-steps", text: "Key terms and what comes next" },
+        { t: "p", text: "Continue reading." },
+      ] },
+  ] }));
+  for (const theme of ["light", "dark"]) {
+    const app = new App(sample, new Store(null), { copy() {}, quit() {} }, { cols: 110, rows: 40, splash: false, theme });
+    app.go("contents");
+    assert.equal(app.chapterId, "contents");
+    assert.match(app.render().toText(), /A part introduction\./);
+    assert.ok(app.doc.lines.some(l => l.spans.some(s => s.act === "go:lesson")));
+    app.go("lesson");
+    const text = app.doc.lines.map(l => l.spans.map(s => s.t).join("")).join("\n");
+    assert.match(text, /A part introduction.*The lesson.*Reach the goal.*Before this chapter.*First steps.*Main text.*In short.*Remember this.*Also this.*Practice.*Key terms and what comes next.*A definition.*Continue reading/s);
+    assert.ok(app.doc.anchors.has("glossary-and-next-steps"));
+    const line = app.doc.lines.find(l => l.spans.some(s => s.t === "First steps"));
+    assert.ok(line?.spans.some(s => s.act === "go:prep"));
+    app.go("prep");
+    assert.doesNotMatch(app.render().toText(), /Before this chapter|In short|A part introduction/);
+  }
+  const dump = dumpChapter(sample, "lesson", 24);
+  assert.match(dump, /Before this chapter\s+First steps/);
+  assert.ok(dump.split("\n").every(l => strWidth(l) <= 24));
+});

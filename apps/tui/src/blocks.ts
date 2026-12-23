@@ -37,6 +37,7 @@ export interface LayoutCtx {
   labRows(key: string, name: string, args: any, width: number): number | undefined;
   prev?: { id: string; title: string };
   next?: { id: string; title: string };
+  chapterTitle?(id: string): string | undefined;
   partTitle?: string;
   /** The second part that lists the chapter, if any. */
   alsoTitle?: string;
@@ -478,6 +479,11 @@ export function layoutChapter(c: Chapter, ctx: LayoutCtx): Doc {
   const done = ids.filter((i) => ctx.isDone(i)).length;
   const meta = flowLabels([c.num >= 0 ? `CHAPTER ${String(c.num).padStart(2, "0")}` : "TOOLS", ctx.partTitle?.toUpperCase() ?? "", ctx.alsoTitle ? `ALSO IN ${ctx.alsoTitle.toUpperCase()}` : "", c.time ? `${c.time} MIN` : "", c.level?.toUpperCase() ?? ""].filter(Boolean), w, w >= 60 ? "  ·  " : " · ");
   B.push({ spans: [] });
+  if (c.opener) {
+    if (ctx.partTitle) paragraph({ t: "p", text: ctx.partTitle }, w, ctx, B, { fg: "accent", b: true });
+    paragraph({ t: "p", text: c.opener }, w, ctx, B);
+    B.gap();
+  }
   for (const m of meta) B.push({ spans: [txt(m, { fg: "dim", b: true })] });
   for (const l of wrapSpans([txt(c.title, { fg: "fg", b: true })], w)) B.push({ spans: l });
   for (const l of wrapSpans([txt(c.sub || "", { fg: "mute" })], Math.min(w, PROSE_W))) B.push({ spans: l });
@@ -488,13 +494,32 @@ export function layoutChapter(c: Chapter, ctx: LayoutCtx): Doc {
     B.push({ spans: [txt("In this chapter", { fg: "dim", b: true })] });
     for (const g of c.goals) wrapSpans(inline(g, ctx.vars, { fg: "fg" }), Math.min(w, PROSE_W) - 2).forEach((l, j) => B.push({ spans: [txt(j === 0 ? "› " : "  ", { fg: "accent" }), ...l] }));
   }
-  c.blocks.forEach((b, i) => block(b, w, ctx, B, c.id + ":" + i));
-  if (c.terms.length) {
+  if (c.needs?.length) {
     B.gap();
+    B.push({ spans: [txt("Before this chapter", { fg: "dim", b: true })] });
+    for (const id of c.needs) block({ t: "link", left: ctx.chapterTitle?.(id) ?? id, route: id }, w, ctx, B, id);
+  }
+  const closing = c.blocks.find(b => b.t === "h" && b.text === "Key terms and what comes next");
+  const recap = c.blocks.find(b => b.t === "h" && b.id === "practice") ?? closing;
+  function summary() {
+    if (!c.summary?.length) return;
+    B.gap();
+    B.push({ spans: [txt("In short", { fg: "dim", b: true })] });
+    listLines(c.summary, false, w, ctx, B, 0);
+  }
+  function terms() {
     B.mark("terms");
-    B.push({ spans: [txt("▍", { fg: "accent", b: true }), txt(" Terms in this chapter", { fg: "fg", b: true })] });
-    B.push({ spans: [txt("─".repeat(w), { fg: "line" })] });
     for (const t of c.terms) wrapSpans([txt(t.term, { fg: "accent", b: true }), txt("  "), ...inline(t.def, ctx.vars, { fg: "mute" })], w, 2).forEach((l) => B.push({ spans: l }));
+  }
+  c.blocks.forEach((b, i) => {
+    if (b === recap) summary();
+    block(b, w, ctx, B, c.id + ":" + i);
+    if (b === closing && c.terms.length) terms();
+  });
+  if (!recap) summary();
+  if (!closing && c.terms.length) {
+    block({ t: "h", level: 2, text: "Key terms", id: "terms" }, w, ctx, B, "terms");
+    terms();
   }
   B.gap();
   const nav: Span[] = [];

@@ -4,6 +4,7 @@ export interface Block { t: string; [k: string]: any }
 export interface Term { term: string; def: string }
 export interface Chapter {
   id: string; title: string; sub: string; part: string; num: number; time: number; level: string;
+  needs?: string[]; summary?: string[]; opener?: string;
   goals: string[]; blocks: Block[]; terms: Term[]; file: string; section?: string;
   /** A second part that lists the chapter too. Its home stays `part`: numbers, counts and previous/next follow that. */
   also?: { part: string; group: string };
@@ -108,7 +109,7 @@ export function buildIndex(book: Book): Entry[] {
   const add = (kind: Entry["kind"], title: string, detail: string, route: string, chapter: string, weight: number, extra = "") =>
     out.push({ kind, title, detail, route, chapter, weight, hay: (title + " " + detail + " " + extra).toLowerCase() });
   for (const c of book.chapters) {
-    add("chapter", c.title, c.sub, c.id, c.id, 40, c.goals.join(" "));
+    add("chapter", c.title, c.sub, c.id, c.id, 40, [...c.goals, c.opener, ...(c.summary ?? [])].join(" "));
     for (const b of c.blocks) {
       if (b.t === "h" && (b.level === 2 || b.level === 3)) add("section", b.text, c.title, c.id + "#" + b.id, c.id, b.level === 2 ? 25 : 12);
       else if (b.t === "cmd") add("cmd", b.name, b.sum || "", c.id + "#" + anchorOf(b), c.id, 18, (b.syntax || "") + " " + (b.tags || []).join(" ") + " " + (b.cat || ""));

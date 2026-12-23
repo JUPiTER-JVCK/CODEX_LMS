@@ -1,10 +1,11 @@
-// The four generated pages (Command Atlas, Practice Hub, Glossary, My Values), built from the book as ordinary blocks.
+// The generated pages, built from the book as ordinary blocks.
 
 import { anchorOf, itemIds, type Block, type Book, type Chapter } from "./book.ts";
 import type { Store } from "./state.ts";
 
-export const SPECIAL_IDS = ["practice", "atlas", "glossary", "values"];
+export const SPECIAL_IDS = ["contents", "practice", "atlas", "glossary", "values"];
 export const SPECIAL_TITLES: Record<string, { title: string; sub: string }> = {
+  contents: { title: "Contents", sub: "Choose a chapter to start reading" },
   atlas: { title: "Command Atlas", sub: "Every command in the book, grouped by purpose" },
   practice: { title: "Practice Hub", sub: "Exercises, checkpoints and projects, with what you have finished" },
   glossary: { title: "Glossary", sub: "Every term, one line each" },
@@ -17,7 +18,15 @@ const base = (id: string, blocks: Block[]): Chapter => ({
 
 export function buildSpecial(book: Book, store: Store, id: string): Chapter | undefined {
   const blocks: Block[] = [];
-  if (id === "atlas") {
+  if (id === "contents") {
+    for (const part of book.parts) {
+      const chapters = book.chapters.filter(c => c.part === part.id);
+      if (!chapters.length) continue;
+      blocks.push({ t: "h", level: 2, text: part.title, id: part.id });
+      if (chapters[0].opener) blocks.push({ t: "p", text: chapters[0].opener });
+      for (const c of chapters) blocks.push({ t: "link", left: c.title, route: c.id });
+    }
+  } else if (id === "atlas") {
     const by = new Map<string, { name: string; sum: string; route: string }[]>();
     let n = 0;
     for (const c of book.chapters) for (const b of c.blocks) if (b.t === "cmd") {

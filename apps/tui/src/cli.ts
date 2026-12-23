@@ -81,6 +81,7 @@ export function dumpChapter(book: Book, id: string, width: number, open?: string
       width, vars: (k) => book.vars[k]?.default ?? k, ui, isDone: () => false, labRows: () => undefined,
       prev: book.chapters[i - 1] && { id: book.chapters[i - 1].id, title: book.chapters[i - 1].title },
       next: book.chapters[i + 1] && { id: book.chapters[i + 1].id, title: book.chapters[i + 1].title },
+      chapterTitle: (id) => book.byId.get(id)?.title,
       partTitle: book.parts.find((p) => p.id === c.part)?.title,
       alsoTitle: book.parts.find((p) => p.id === c.also?.part)?.title,
     });
