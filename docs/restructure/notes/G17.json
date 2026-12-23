@@ -1,0 +1,55 @@
+{
+  "unit": "G17",
+  "task": "3.3 wave 1, pre-move inventory at 08b45fc",
+  "chapters": ["netsec", "sec-detect", "sec-threat", "defend"],
+  "basis": "BLUEPRINT sections 3 and 7, audit/U20.md and audit/sceptics/Q.md. The limits in Q supersede U20.",
+  "rows": {
+    "C27": {
+      "read": ["netsec/firewalls", "sec-detect/firewall", "netsec/ids", "sec-detect/ids"],
+      "old_only": [
+        "The misplaced general permission defeats the specific prohibition. The iptables lab asks readers to repair the order and let normal traffic through.",
+        "Signature examples include a file hash and a tool. A colleague working late for the first time illustrates a false alarm."
+      ],
+      "home": "netsec/firewalls takes the firewall heading and lab before the introduction to fwlab so its Python follow-up stays adjacent. netsec/ids takes the examples of signature and anomaly detection.",
+      "retain": "sec-detect/ids links back and keeps the IDS lab, behaviour, pyramid of pain and the later cost and tuning material. Keep detectlab in place.",
+      "references": [
+        "netsec/ids currently points to hack-blue for reporting. Point to sec-detect/ids for the earlier detection practice too.",
+        "Regenerate the Firewall rules (iptables) entry in docs/wiki/Protocol-and-System-Labs.md and check lab totals and time estimates.",
+        "test/studioviz.py still exercises detectlab in sec-detect. src/ws-9-art-c.js still illustrates logins there. Neither depends on the firewall lab."
+      ]
+    },
+    "C28": {
+      "read": ["sec-threat/questions", "defend/threats"],
+      "old_only": [
+        "Files, accounts, keys and NAS backups are the assets. The examples are a scanner, laptop thief, neighbour on Wi-Fi and phishing email. The attack surface includes open ports, installed software, reused passwords and people. These choices determine which controls help."
+      ],
+      "home": "sec-threat/questions takes the examples below Shostack's table to prepare secth-project.",
+      "retain": "defend/threats links there and keeps the laptop theft versus phishing example as sentence two, the stages table, ATT&CK and the session cookie note.",
+      "references": [
+        "Keep the opening and goals of defend aligned with choosing controls and preserve the FileVault checkpoint in defend-ch-defence-checkpoint.",
+        "Move the attack surface term to sec-threat. Task 3.5 must also reconcile nmap's definition and the threat model definitions in sec-threat, defend and next."
+      ]
+    },
+    "C29": {
+      "read": ["defend/ir", "sec-detect/triage"],
+      "old_only": [
+        "Scope by account, machine and time. Search across machines for the same address and file after isolation (step 3). Lock the account (step 4). Review without blame (step 6).",
+        "Check raw events instead of trusting an alarm summary and write the missing detection rule after the review."
+      ],
+      "home": "defend/ir takes the three step additions. defend/triage remains about reading logs.",
+      "retain": "sec-detect/triage keeps one paragraph covering raw events, isolation with power on, and writing the missing rule. Link to defend/ir for the full routine.",
+      "references": [
+        "Keep the response prompt in secdet-project supported and the forward link to hack-blue meaningful. chapters/ch_hack_12_blue.py already links to defend/ir."
+      ]
+    }
+  },
+  "proposed_redirects": {
+    "sec-detect/firewall": "netsec/firewall",
+    "sec-detect/lab-firewall": "netsec/lab-firewall"
+  },
+  "placements": "No add or art move. The firewall lab is inline in ch_sec_20_detect.py. Preserve the separate firewall heading ID inside firewalls.",
+  "locked": "No warning text changes needed. Preserve the netsec warning Your own systems only.",
+  "questions": [],
+  "errata": ["E005 already records the pf rule order issue. Leave the sample untouched."],
+  "next": "Move unchanged blocks first. Record merged material in ledger notes, rerun chapter checks and obtain an independent second reading before integration."
+}
