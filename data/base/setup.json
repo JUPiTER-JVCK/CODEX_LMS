@@ -1088,18 +1088,6 @@
   },
   {
    "t": "p",
-   "text": "Run a file with the green triangle next to the code or the **Run** menu. The **Run** tool window at the bottom shows the exact command PyCharm used, which names the venv's Python, and ends with `Process finished with exit code 0`.",
-   "line": 390
-  },
-  {
-   "t": "code",
-   "lang": "ascii",
-   "attrs": {},
-   "code": "  ┌─ PyCharm ───────────────────────────────────────────────────────────────┐\n  │ Project tree │  editor: main.py                                         │\n  │  hello-py    │  print(\"hello\")                                          │\n  │   .venv      │                                                          │\n  │   main.py    ├──────────────────────────────────────────────────────────┤\n  │              │ Run | Terminal | Python Console | Packages               │\n  │              │ /Users/you/projects/hello-py/.venv/bin/python main.py    │\n  │              │ hello                                                    │\n  │              │ Process finished with exit code 0                        │\n  └──────────────┴──────────────────────────────────────────────────────────┘",
-   "line": 392
-  },
-  {
-   "t": "p",
    "text": "Three tool windows turn PyCharm into a complete workbench:",
    "line": 405
   },
@@ -1260,6 +1248,19 @@
    },
    "code": "$ cd ~/lab\n$ ls\nREADME.txt  access.log  data  hosts.txt  ips.txt  notes.txt  ping.log  scan.txt  users.csv\n$ wc -l access.log\n     120 access.log",
    "line": 464
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "title": "Keep a lab journal",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Keep a plain text file such as `~/lab/journal.txt` and append one line per thing you learned or broke: `echo \"2026-10-08 zsh does not split unquoted variables\" >> ~/lab/journal.txt`. The journal turns accidents into reference material, and searching it with `grep` is itself good practice.",
+     "line": 1
+    }
+   ],
+   "line": 30
   },
   {
    "t": "h",
@@ -1537,47 +1538,6 @@
    "stdin": "",
    "page": "",
    "line": 565
-  },
-  {
-   "t": "exercise",
-   "id": "setup-ex-one-python-file-two-ways",
-   "title": "One Python file, two ways",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Create `hello.py` in your PyCharm project with the content below. Run it three ways: with PyCharm's Run button, with `python3 hello.py` in PyCharm's Terminal tool window, and with `python3 hello.py` in a separate Terminal tab (after `cd ~/projects/hello-py`). Compare the `exe:` line in all three outputs and explain any differences.",
-     "line": 1
-    },
-    {
-     "t": "code",
-     "lang": "file",
-     "attrs": {
-      "name": "hello.py"
-     },
-     "code": "import sys, platform\nprint(\"python:\", sys.version.split()[0])\nprint(\"exe:   \", sys.executable)\nprint(\"mac:   \", platform.mac_ver()[0])",
-     "line": 3
-    }
-   ],
-   "hints": [
-    "`sys.executable` is the path of the interpreter that is running the code.",
-    "PyCharm runs your file with the venv's Python, and its Terminal tool window activates that venv. A separate Terminal tab does not."
-   ],
-   "solution": "cd ~/projects/hello-py\npython3 hello.py\n.venv/bin/python hello.py",
-   "why": [
-    {
-     "t": "p",
-     "text": "PyCharm's Run button and its Terminal tool window both use the project's `.venv/bin/python`. A fresh Terminal tab uses whichever `python3` comes first in `PATH`, normally Homebrew's. All three are Python, but they are different interpreters with different installed packages. Knowing which one is running explains most \"it works in PyCharm but not in Terminal\" problems. You can always check with `python3 -c 'import sys; print(sys.executable)'`.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 582
   },
   {
    "t": "exercise",

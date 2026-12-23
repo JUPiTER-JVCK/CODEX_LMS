@@ -144,6 +144,25 @@ blocks = [
         '''),
     P('''Inside the braces you can put a whole expression, not just a name, as the second line shows.'''),
 
+    CALLOUT('gotcha', 'Python refuses; JavaScript guesses', '''What should `"5" + 1` do: add, or join? Python says it does not know and stops with a **TypeError**. JavaScript guesses
+    and gives the text `"51"`. Neither is wrong, but the difference catches people who learn one language and move to the other. The safe habit in both is to **convert on purpose**
+    (`int("5")` in Python, `Number("5")` in JavaScript) and to keep numbers and text apart.'''),
+    TRY('Convert on purpose',
+        '''
+        text = "5"
+        number = int(text) + 1
+        print(number)
+        print(text + "1")
+        ''',
+        '''
+        const text = "5";
+        const number = Number(text) + 1;
+        console.log(number);
+        console.log(text + "1");
+        '''),
+    P('''The first `print` adds, because the text was turned into a number first. The second joins, because both are text. In both
+    languages, `+` on two pieces of text means "stick them together".'''),
+
     H2('Changing a box', 'change'),
     P('''The word *variable* means that the contents can **vary**. Put a new value in a box and the old one is gone. The common pattern
     is to compute the new value *from* the old one: `energy = energy - 1`. This is not a claim that a number equals itself minus
@@ -224,25 +243,6 @@ blocks = [
             'const start = batteryLevel();\nmove();\nmove();\nmove();\nmove();\nconst used = start - batteryLevel();\nsay(`Used: ${used}`);',
             hint='Ask for the battery level *before* the first move and keep it in `start`. After the last move, subtract the new level from `start`.',
             tools=['move', 'say', 'battery']),
-
-    CALLOUT('gotcha', 'Python refuses; JavaScript guesses', '''What should `"5" + 1` do: add, or join? Python says it does not know and stops with a **TypeError**. JavaScript guesses
-    and gives the text `"51"`. Neither is wrong, but the difference catches people who learn one language and move to the other. The safe habit in both is to **convert on purpose**
-    (`int("5")` in Python, `Number("5")` in JavaScript) and to keep numbers and text apart.'''),
-    TRY('Convert on purpose',
-        '''
-        text = "5"
-        number = int(text) + 1
-        print(number)
-        print(text + "1")
-        ''',
-        '''
-        const text = "5";
-        const number = Number(text) + 1;
-        console.log(number);
-        console.log(text + "1");
-        '''),
-    P('''The first `print` adds, because the text was turned into a number first. The second joins, because both are text. In both
-    languages, `+` on two pieces of text means "stick them together".'''),
 
     H2('Practice', 'practice'),
     EX('code-2-ex-swap', 'Swap two boxes', 'py',
