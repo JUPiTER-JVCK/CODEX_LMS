@@ -3,14 +3,15 @@
 23 December 2026. Update this file at every gate, and delete it at the release.
 
 - **Done:** Phases 0, 1 and 2, the redirects (Task 3.1) and the pilot G01 (Task 3.2). Gotti approved the pilot at Gate 3 on 23 December 2026.
-- **Now:** the other merges, in three waves (section 7 of the blueprint). Wave 1: G02, G03, G09, G10, G13, G17.
+- **Done:** wave 1 of the other merges (G02, G03, G09, G10, G13, G17), each read a second time by another agent.
+- **Now:** its pull request.
 - **Next:** waves 2 and 3, one pull request each, then Task 3.5.
 
 ## Open
 
 - `github` does not say how a project gets onto GitHub (account, sign-in, creating the repository), but its second project needs that. New text, waiting for Gotti.
 - One warning box in `wifi` waits for Gotti's answer in `docs/restructure/locked-changes.md`. It still points at "the last chapter of this section".
-- For Phase 3, from the transitions: when `rfdev-layers` is absorbed, the last paragraphs of `lowpower` and `rfdev-nrf` change. `hack-rules` says "the first of twelve chapters", which is true until `hack-identity` and `hack-modern` are absorbed. `sdr-basics` uses the labels [DS] and [LD] before C45 moves their explanation to `rf-physics`.
+- From wave 1, waiting for Gotti: two equal boxes in `hack-priv/real` and two permission boxes in a row in `lowpower` (`locked-changes.md`); the titles "Authentication: Passwords, Passkeys and Tickets" and "Authorisation and Sessions" for the two halves of `sec-identity`; "medium" as the severity of the unlocked lock in `wltest`; whether `wltest` (55 minutes) stays a chapter of its own.
 - `websites-before.txt` does not exist yet. It needs a normal computer and the old book: `git switch backup/pre-restructure`, then `python3.12 tools/chapters.py && python3.12 test/links.py --static --outside`. The output belongs in `docs/restructure/websites-before.txt` on `restructure/v2`.
 
 ## Where Phase 2 differs from the text of the plan
