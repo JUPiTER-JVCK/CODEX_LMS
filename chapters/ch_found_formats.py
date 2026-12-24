@@ -188,7 +188,7 @@ blocks = [
     *BLOCKS('formats-mac'),
 
     H2('Inside a JPEG', 'jpeg'),
-    P('''The JPEG segments above are only the wrapper. The picture itself is not stored as pixels at all. JPEG (1992) is built on two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves, and only one of them throws anything away:'''),
+    P('''The JPEG segments above are only the wrapper. The picture itself is not stored as pixels at all. JPEG (1992) is built on two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves. Two of them can throw data away: shrinking the colour, and rounding after the division:'''),
     ASCII('''
       RGB pixels
       ──▶ ⟪c:YCbCr⟫                 split brightness (Y) from colour (Cb, Cr)
