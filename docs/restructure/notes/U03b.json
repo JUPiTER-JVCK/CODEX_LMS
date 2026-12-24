@@ -17,7 +17,9 @@
   "E348": "Made true without changing which option is right: the wrong option is now 'It prints total, and the program carries on without an error', and the explanation says that total is printed first. Python 3.12 prints it, then raises TypeError."
  },
  "errata_new": [
-  "code-loops, checkpoint, first question: '`range(n)` always produces n values.' False for a negative n. Python 3.12: list(range(-2)) is []. Fixed in its own commit: 'For a whole number n of 0 or more, `range(n)` produces n values.' (The second reader of the old branch found it.)"
+  "code-loops, checkpoint, first question: '`range(n)` always produces n values.' False for a negative n. Python 3.12: list(range(-2)) is []. Fixed in its own commit: 'For a whole number n of 0 or more, `range(n)` produces n values.' (The second reader of the old branch found it.)",
+  "code-funcs/bit, Mission 2: 'four straight sections of different lengths'. The map and the task give 3, 2, 4 and 2. Fixed in its own commit: 'not all of the same length'. (Second reader, R11.)",
+  "code-loops/for, stepper 'Repeat three times' (and every other STEP with a loop): Memory is recorded from Python only (STEP in chapters/lib.py calls trace_python), so with JavaScript selected `lap` still stands in Memory after the loop. In JavaScript a `let` counter is gone, as the locked box now says. Not fixed, older than this unit. (Second reader, R5.)"
  ],
  "locked": [],
  "later": [
@@ -36,7 +38,7 @@
  "placements": [],
  "redirects": {},
  "terms": [
-  "Proposal: 'counter' in code-loops says 'a variable that a loop adds to as it goes'. The countdown of the same chapter subtracts, and the text now says 'the box that keeps track of the rounds'. Better: 'a variable that keeps track of the rounds of a loop'. Not changed.",
+  "counter (home code-loops): changed to 'a variable that keeps track of the rounds of a loop', ruling of the lead.",
   "Explained in the text without a glossary entry: boundary (code-decide/elif), frame (code-funcs/define), return value (code-funcs/return)."
  ],
  "headings": {
@@ -55,7 +57,9 @@
   "code-funcs": {
    "define": "Defining and calling: define it, then call it",
    "scope": "Scope: where boxes live",
-   "stack": "The call stack: functions that call functions"
+   "stack": "The call stack: functions that call functions",
+   "params": "Parameters: values that go in",
+   "return": "Return values: answers that come back"
   }
  },
  "port": {
@@ -73,7 +77,8 @@
    "why, 'not' 2 to 1: 'You do not need to know where the walls are in advance' became 'works without your knowing in advance where the walls are'",
    "if, 'twice' gone, 'two' new: there are two steppers, the old text told the reader to step through one program twice",
    "elif, 5 new: the value 5 is now in the list to try, because the sentence asks what happens at exactly 5",
-   "new code energy < 10, if, else: examples of what the section shows; new 'not' and 'Two' in elif: the first sentence"
+   "new code energy < 10, if, else: examples of what the section shows; new 'not' and 'Two' in elif: the first sentence",
+   "sensors: `front_is_clear()` named again, because only it looks ahead"
   ],
   "code-loops": [
    "for, all new numbers and code: the paragraph on range(1, 6), run with Python 3.12 and Node 22; 'three times' is the loop of the stepper",
@@ -87,7 +92,10 @@
   "code-funcs": [
    "return, new code print and console.log: the paragraph said 'The second line', now it names it",
    "scope, 'only' new: 'Parameters exist only during their call'; Two became two",
-   "practice: E062, E348 and the note on ..."
+   "practice: E062, E348 and the note on ...",
+   "scope, new code let and const: how JavaScript makes a local box",
+   "bit, 'not' new: Mission 2, 'not all of the same length'",
+   "return, ID and text the same, new heading"
   ]
  },
  "not_run": [

@@ -46,7 +46,7 @@ blocks = [
     CALLOUT('gotcha', 'Common mistakes with define and call', '''Defining a function and never calling it: nothing happens, and it can look as if the program is broken. Writing the name without brackets (`greet` instead of `greet()`) does not call it.
     Calling a function before it is defined (in Python, above the `def`) is an error. In Python, forgetting the indent on the body, or the colon after the brackets.'''),
 
-    H2('Inputs: parameters', 'params'),
+    H2('Parameters: values that go in', 'params'),
     P('''A function that always does the identical thing is limited. `move()` moves one square, but what if you wanted to walk *n*
     squares? A function can receive values. In the definition, the names in the brackets are its **parameters**: placeholder boxes
     that do not hold anything yet.'''),
@@ -79,7 +79,7 @@ blocks = [
         ['**Argument**', 'in the call: the real value', '`"Bit"` and `20` in `announce("Bit", 20)`'],
     ], 'Parameter or argument?'),
 
-    H2('Answers: return', 'return'),
+    H2('Return values: answers that come back', 'return'),
     P('''Parameters carry values into a function. A function can also give something back. `return` ends the function and hands a
     value, the **return value**, to the code that called it. That value takes the place of the call, like an answer written in the
     blank. Step through and watch the call `double(4)` turn into 8 and land in a box.'''),
@@ -126,8 +126,8 @@ blocks = [
     P('''The second `print` or `console.log` line uses one function call as the argument of another: the inner `double(3)` runs first, gives 6, and 6 is what the outer one receives.'''),
 
     H2('Scope: where boxes live', 'scope'),
-    P('''Parameters exist only during their call, and the same is true of any other box a function creates: it belongs to
-    **that call** and disappears when the call ends. The **scope** of a name is the part of the program where it can be used. A box
+    P('''Parameters exist only during their call, and the same is true of any other box a function creates (in
+    JavaScript, with `let` or `const`): it belongs to **that call** and disappears when the call ends. The **scope** of a name is the part of the program where it can be used. A box
     made inside a function has **local scope**. A box made outside every function has **global scope**.'''),
     P('''So two functions can use the same name for different boxes without colliding, and that is a feature: it means you can write
     one function without knowing every name used everywhere else. Step through and look at the **two** boxes called `energy` in Memory.'''),
@@ -331,5 +331,5 @@ CHAPTER = chapter('code-funcs', 'Functions',
                   summary=['Defining a function stores instructions under a name. Calling it, with brackets, runs them.',
                            'A parameter is the placeholder in the definition, and an argument is the value in the call.',
                            '`return` hands a value to the program. `print` and `console.log` only show it to a person.',
-                           'A box made inside a function belongs to that call, so two functions can use the same name for different boxes.',
+                           'A box made inside a function belongs to one call, so two functions can use the same name for different boxes.',
                            'The call stack holds one frame for each call that has not finished, and the top one is the one running.'])

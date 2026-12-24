@@ -1,7 +1,7 @@
 from lib import *
 
 blocks = [
-    P('''Bit can remember things now, but until now every program ran every line, top to bottom, no matter what the boxes held. Bit
+    P('''Bit can remember things now, but every program so far ran every line, top to bottom, no matter what the boxes held. Bit
     would happily roll straight into a wall because you told it to move and it had no way to look first.'''),
     P('''Real programs are not like that. A thermostat switches the heating on *if* the room is cold. A login page lets you in *if*
     the password matches. A game ends *if* your health reaches zero. This chapter is about the single idea behind all of them: a
@@ -222,7 +222,7 @@ blocks = [
     P('''So far every condition has asked about values in boxes. Bit can also ask about the grid. A **sensor** is a command that
     asks a question about Bit's surroundings and answers yes or no, and Bit has a few of them. `front_is_clear()` (JavaScript:
     `frontIsClear()`) is true when the square ahead is not a wall. `on_battery()` is true when Bit is standing on a battery, and
-    `on_goal()` when it is on the goal pad. Use a sensor as the condition of an `if` and Bit stops running into things.'''),
+    `on_goal()` when it is on the goal pad. Use `front_is_clear()` as the condition of an `if` and Bit stops running into walls.'''),
     P('''These missions have **several maps**. Use the buttons above the grid to switch between them, and press **Check all maps** when you think the program is ready.
     That is the point of a decision: one program that works on every map, not a different program for each.'''),
     BITGRID('code-3-pick', 'Mission 1: pick it up if it is there',

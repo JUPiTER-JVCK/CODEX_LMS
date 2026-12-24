@@ -15,8 +15,8 @@ blocks = [
     or once for each item". A **`while` loop** says "keep doing this for as long as something is true". You need both.'''),
 
     H2('The for loop: repeat a known number of times', 'for'),
-    P('''Start with a loop that runs three times. One round of a loop is called an **iteration**. Step through it and watch the
-    line with `for`, which is run again before every round: it hands the box `lap` its next value and checks whether any are left.
+    P('''Start with a loop that runs three times. One round of a loop is called an **iteration**. Step through the loop and
+    watch the line with `for`, which is run again before every round: it hands the box `lap` its next value and checks whether any are left.
     When none are, the loop is over and the program carries on with the line after the block.'''),
     STEP('Repeat three times',
          '''
@@ -58,8 +58,7 @@ blocks = [
     P('''Change the 3 to 5, then to 0. What do you expect, and what happens? A loop that runs zero times is legal and, very often, exactly right.'''),
     P('''`range` can also take two numbers: where to start and where to stop. `range(1, 6)` starts at 1 and stops *before* 6, so it
     gives 1, 2, 3, 4 and 5. JavaScript writes the start and the stop into the loop itself: `for (let n = 1; n < 6; n++)` goes
-    through the same five numbers, and so does the loop with `n <= 5` as its question. The stepper in
-    [Accumulators](#code-loops/total) uses `range(1, 6)` in Python and `n <= 5` in JavaScript.'''),
+    through the same five numbers, and so does the loop with `n <= 5` as its question.'''),
 
     H2('The while loop: repeat while something is true', 'while'),
     P('''A `for` loop suits a known number of rounds. Sometimes you do not know in advance how many are needed: Bit should keep
@@ -309,7 +308,7 @@ terms = [
     ('for loop', 'a loop that runs once for each value in a range or collection'),
     ('while loop', 'a loop that repeats as long as its condition is true'),
     ('iteration', 'one round of a loop'),
-    ('counter', 'a variable that a loop adds to as it goes'),
+    ('counter', 'a variable that keeps track of the rounds of a loop'),
     ('accumulator', 'a variable that a loop updates each round to build up a result such as a sum'),
     ('nested loop', 'a loop inside another loop'),
     ('infinite loop', 'a loop that never ends because its condition never becomes false'),
@@ -329,6 +328,6 @@ CHAPTER = chapter('code-loops', 'Loops',
                   summary=['A `for` loop repeats a block a known number of times or once for each item. A `while` loop repeats it as long as its condition is true.',
                            '`range(5)` gives five values, 0 to 4: counting starts at zero and stops before the number you give.',
                            'Something in the block of a `while` loop has to move it towards its end, or it never stops.',
-                           'An accumulator starts at a neutral value and is updated in every round, for a sum, a count or a joined text.',
+                           'An accumulator starts at a neutral value and is updated as the loop runs, for a sum, a count or a joined text.',
                            'A nested loop runs completely for every round of the outer loop, so the numbers of rounds multiply.',
                            '`break` leaves a loop at once.'])
