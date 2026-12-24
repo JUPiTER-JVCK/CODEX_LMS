@@ -2350,6 +2350,10 @@
      "line": 1165
     },
     {
+     "t": "p",
+     "text": "Your addresses and times will differ. The sample shows `93.184.216.34`, an address `example.com` no longer uses."
+    },
+    {
      "t": "callout",
      "kind": "try",
      "title": "Break it on purpose",
