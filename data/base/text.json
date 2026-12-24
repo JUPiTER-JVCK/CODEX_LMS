@@ -1890,7 +1890,7 @@
   {
    "t": "exercise",
    "id": "text-ex-the-noisiest-hour",
-   "title": "The noisiest hour",
+   "title": "The noisiest minute",
    "type": "terminal",
    "lang": "sh",
    "task": [
@@ -1908,7 +1908,7 @@
    "why": [
     {
      "t": "p",
-     "text": "`split` breaks the timestamp into parts, the array counts per key, and the final `sort` ranks the aggregate that `awk` produced.",
+     "text": "`split` breaks the timestamp into parts, the array counts per key, and the final `sort` ranks the aggregate that `awk` produced. Four minutes share the top count of 4 (09:21, 09:32, 09:40 and 09:44), and `head -1` shows only one of them; `head -4` shows them all.",
      "line": 1
     }
    ],
