@@ -19,7 +19,7 @@
   "files"
  ],
  "summary": [
-  "Every program reads from stdin (0) and writes results to stdout (1) and error messages to stderr (2). The shell decides where each of the three points.",
+  "Every program is started with three streams: stdin (0) for input, stdout (1) for results and stderr (2) for error messages. The shell decides where each of the three points.",
   "`>` replaces a file, `>>` adds to it, `<` reads from it and `2>` redirects the errors. Redirections are carried out from left to right, so `> file 2>&1` captures both streams and `2>&1 > file` does not.",
   "A pipe connects one program's stdout to the next one's stdin. Build a pipeline one stage at a time and look at the output after each.",
   "`sort | uniq -c | sort -rn` counts and ranks. `uniq` merges only neighbouring lines, so it needs sorted input.",
@@ -208,7 +208,7 @@
   },
   {
    "t": "p",
-   "text": "The shell opens the file for `>` and empties it before the command runs. That is why `sort data.txt > data.txt` leaves an empty file: by the time `sort` reads `data.txt`, the shell has already emptied it. Write to a new file, then `mv` it over the original. To create an empty file, or to empty an existing one, write `: > file`: the command `:` does nothing, so the redirection is all that happens."
+   "text": "The shell opens the file for `>` and empties it before the command runs. That is why `sort data.txt > data.txt` leaves an empty file: by the time `sort` reads `data.txt`, the shell has already emptied it. Write to a new file, then `mv` it over the original. To create an empty file, or to empty an existing one, write `: > file`: the command `:` does nothing, so the redirection is all that happens. If the option `NO_CLOBBER` is on (see the zsh notes below), zsh refuses both commands when the file already exists, and `: >| file` is the way to empty it."
   },
   {
    "t": "p",
@@ -473,7 +473,7 @@
   },
   {
    "t": "p",
-   "text": "Two of the stages are new. `awk '{print $7}'` prints the seventh field of each line, with fields separated by runs of spaces or tabs; the next chapter explains `awk` properly. `sort -rn` sorts numerically (`-n`) and in reverse (`-r`), so the largest count comes first."
+   "text": "Three of the stages are new. `awk '{print $7}'` prints the seventh field of each line, with fields separated by runs of spaces or tabs; the next chapter explains `awk` properly. `uniq -c` merges a run of identical lines into one and puts their number in front. `sort -rn` sorts numerically (`-n`) and in reverse (`-r`), so the largest count comes first."
   },
   {
    "t": "p",
@@ -561,7 +561,7 @@
   },
   {
    "t": "p",
-   "text": "`xargs` reads items from stdin and runs a command with those items as its arguments, as many per call as fit. It splits its input on whitespace, so a file name with a space in it becomes two arguments. For file names, let `find` separate them with NUL bytes and tell `xargs` to expect them: `find . -name '*.tmp' -print0 | xargs -0 rm`."
+   "text": "`xargs` reads items from stdin and runs a command with those items as its arguments, as many per call as fit. It splits its input on whitespace, so a file name with a space in it becomes two arguments. Quotes have a meaning of their own there, so a file name with an apostrophe can stop it with an error. For file names, let `find` separate them with NUL bytes and tell `xargs` to expect them: `find . -name '*.tmp' -print0 | xargs -0 rm`."
   },
   {
    "t": "p",
@@ -1139,7 +1139,7 @@
      "line": 510
     },
     {
-     "q": "Which `xargs` flag lets you place each input line anywhere in the command using `{}`?",
+     "q": "Which `xargs` option lets you place each input line anywhere in the command using `{}`?",
      "options": [],
      "answers": [
       "-I",
@@ -1427,7 +1427,7 @@
    "how": [
     {
      "t": "p",
-     "text": "The shell opens `file` for reading and points fd 0 at it, so the command behaves as if you had typed the file's contents. Many tools accept a filename argument instead (`sort ips.txt`), but `<` works for programs that only read stdin, and it keeps the filename out of the output: `wc -l < ips.txt` prints just a number, while `wc -l ips.txt` also prints the name.",
+     "text": "The shell opens `file` for reading and points fd 0 at it, so the command behaves as if you had typed the file's contents. Many tools accept a file name as an argument instead (`sort ips.txt`), but `<` works for programs that only read stdin, and it keeps the file name out of the output: `wc -l < ips.txt` prints just a number, while `wc -l ips.txt` also prints the name.",
      "line": 1
     }
    ],

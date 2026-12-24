@@ -228,7 +228,7 @@
   },
   {
    "t": "p",
-   "text": "`grep` also answers through its exit status: 0 when a line matched, 1 when none did and 2 on an error. With `-q` it prints nothing at all, so `grep -q ERROR notes.txt && echo \"problems found\"` uses `grep` purely as a test. The card lists the other options."
+   "text": "`grep` also answers through its exit status: 0 when a line matched, 1 when none did and 2 on an error. With `-q` it prints no lines, so `grep -q ERROR notes.txt && echo \"problems found\"` uses `grep` purely as a test. The card lists the other options."
   },
   {
    "t": "cmd",
@@ -409,7 +409,7 @@
   },
   {
    "t": "p",
-   "text": "A **regular expression** (regex) is a small language for describing sets of strings. `grep`, `sed`, `awk`, `less`, your editor and Python's `re` module all use it, with minor differences of dialect. Learn it once and it pays off for the rest of your career.",
+   "text": "A **regular expression** (regex) is a small language for describing sets of strings. `grep`, `sed`, `awk`, `less`, your editor and Python's `re` module all use it, with minor differences of dialect. Learn it once and it pays off for the rest of your career. Two names come up along the way. **POSIX** is the standard that says how Unix tools such as `grep` and `sed` have to behave. **PCRE** (Perl-compatible regular expressions) is a library for the richer patterns that began in the Perl language.",
    "line": 134
   },
   {
@@ -555,7 +555,7 @@
   },
   {
    "t": "p",
-   "text": "Three dialects cover nearly every pattern you will see: BRE and ERE, both defined by the POSIX standard, and the richer Perl style. **PCRE** (Perl-compatible regular expressions) is a library for the Perl style, and Python's `re` module writes patterns in largely the same way, so the two share a column."
+   "text": "Three dialects cover nearly every pattern you will see: BRE and ERE, both defined by POSIX, and the Perl style of PCRE. Python's `re` module writes patterns in largely the same way as PCRE, so the two share a column."
   },
   {
    "t": "table",
@@ -682,7 +682,7 @@
   },
   {
    "t": "p",
-   "text": "IP addresses need one numeric key per part: `sort -t. -k1,1n -k2,2n -k3,3n -k4,4n -u ips.txt`. Plain `sort -n` reads only the leading `10` of `10.0.0.5`."
+   "text": "IP addresses need one numeric key per part: `sort -t. -k1,1n -k2,2n -k3,3n -k4,4n -u ips.txt`. Plain `sort -n` takes `10.0.0.5` for the decimal number 10.0 and ignores the rest, so it puts `10.10.0.1` before `10.9.0.1`."
   },
   {
    "t": "p",
@@ -1158,7 +1158,7 @@
   },
   {
    "t": "p",
-   "text": "The built-in functions handle strings and numbers. String positions count from 1. `length(s)` gives the length, `substr(s, i, n)` the n characters from position i, and `split(s, arr, sep)` cuts a string into `arr[1]` to `arr[n]` and returns n; the recipes below use it to take a timestamp apart. `sub` and `gsub` replace the first or every match in place. The second card below has the full list, with examples."
+   "text": "The built-in functions handle strings and numbers. String positions count from 1. `length(s)` gives the length, `substr(s, i, n)` the n characters from position i, and `split(s, arr, sep)` cuts a string into `arr[1]` to `arr[n]` and returns n; the recipes below use it to take a timestamp apart. `sub` and `gsub` replace the first or every match in place. The second card below lists the most useful ones, with examples."
   },
   {
    "t": "cmd",
@@ -1967,7 +1967,7 @@
   {
    "t": "exercise",
    "id": "text-ex-rewrite-a-hostname-list",
-   "title": "Rewrite a hostname list",
+   "title": "Rewrite a host name list",
    "type": "terminal",
    "lang": "sh",
    "task": [
@@ -2286,7 +2286,7 @@
      "line": 1153
     },
     {
-     "q": "Which flag makes `sed` edit a file in place on macOS without keeping a backup?",
+     "q": "Which option makes `sed` edit a file in place on macOS without keeping a backup?",
      "options": [],
      "answers": [
       "-i ''",
@@ -2545,7 +2545,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`wc` makes one pass over its input and reports counts. With no flags it prints lines, words and bytes. `-l` counts newline characters, so a final line with no trailing newline is not counted. `-c` counts bytes and `-m` counts characters; they differ for UTF-8 text such as `é`, which is two bytes but one character.",
+     "text": "`wc` makes one pass over its input and reports counts. With no options it prints lines, words and bytes. `-l` counts newline characters, so a final line with no trailing newline is not counted. `-c` counts bytes and `-m` counts characters; they differ for UTF-8 text such as `é`, which is two bytes but one character.",
      "line": 1
     }
    ],
@@ -2685,7 +2685,7 @@
     },
     {
      "kind": "pipe",
-     "desc": "Pull usernames out of /etc/passwd",
+     "desc": "Pull user names out of /etc/passwd",
      "code": "cut -d: -f1 /etc/passwd | grep -v '^_' | head",
      "out": "",
      "anat": null,
@@ -2929,7 +2929,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`comm` prints three columns: lines only in file1, lines only in file2, and lines in both. Each flag **suppresses** a column, so `comm -12` shows only the common lines (set intersection), `comm -23` only those unique to file1 (set difference), and `comm -3` everything that differs. Both inputs must be sorted.",
+     "text": "`comm` prints three columns: lines only in file1, lines only in file2, and lines in both. Each option **suppresses** a column, so `comm -12` shows only the common lines (set intersection), `comm -23` only those unique to file1 (set difference), and `comm -3` everything that differs. Both inputs must be sorted.",
      "line": 1
     }
    ],
@@ -3306,7 +3306,7 @@
    "how": [
     {
      "t": "p",
-     "text": "Base64 represents arbitrary bytes with 64 printable characters so they survive text channels such as HTTP headers and JSON. It is an encoding, not encryption: anyone can reverse it. Basic auth in HTTP is the username and password joined by a colon, then base64 encoded.",
+     "text": "Base64 represents arbitrary bytes with 64 printable characters so they survive text channels such as HTTP headers and JSON. It is an encoding, not encryption: anyone can reverse it. Basic auth in HTTP is the user name and password joined by a colon, then base64 encoded.",
      "line": 1
     }
    ],
@@ -3362,7 +3362,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`rg` searches a directory tree recursively by default, skips hidden files and anything your `.gitignore` excludes, and uses Rust regex syntax, which includes `\\d`, lazy quantifiers and Unicode classes but no lookaround (the `-P` flag enables PCRE2 lookaround when your build includes it). It is the practical answer to \"find this string somewhere in my project\".",
+     "text": "`rg` searches a directory tree recursively by default, skips hidden files and anything your `.gitignore` excludes, and uses Rust regex syntax, which includes `\\d`, lazy quantifiers and Unicode classes but no lookaround (the `-P` option enables PCRE2 lookaround when your build includes it). It is the practical answer to \"find this string somewhere in my project\".",
      "line": 1
     }
    ],
