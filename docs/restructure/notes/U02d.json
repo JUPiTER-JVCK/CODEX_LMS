@@ -1,0 +1,56 @@
+{
+ "unit": "U02d",
+ "chapters": [
+  "scripting",
+  "system"
+ ],
+ "base": "38f610a",
+ "errata": {
+  "E002": "fixed. zsh 5.9, the script of the chapter with tar on 250 MB, KEEP=2, three good archives before. Old: Ctrl-C in a pseudo-terminal ended it (130); kill PID let tar finish, removed the new archive, printed \"created\" for it, removed one good older archive, status 0. New: Ctrl-C 130 at once, kill PID 143 after tar has finished, all three older archives there both times; without a signal it creates and rotates as before. The tested script is byte for byte the one in the chapter.",
+  "E003": "fixed. zsh 5.9: the old line ran on after Ctrl-C and after kill PID without its temporary file, status 0. The new one ends with 130 and the file is gone. An untrapped signal does not run the EXIT trap (tried), as the text says.",
+  "E054": "fixed. Read in the sources: the text of pipes has no route or ipconfig; setup/tour runs ping, setup/myvalues runs route and ipconfig.",
+  "E055": "fixed. Read in the chapter: signals teaches kill and killall, jobs starts and stops processes. The box is of kind try.",
+  "E056": "fixed. Read in the chapter: 612 was Terminal, its own parent and rapportd.",
+  "E269": "fixed in system only. OpenSSH 9.8 release notes (openssh.org/txt/release-9.8): \"some log messages will be tagged with as originating from a process named sshd-session rather than sshd\". Apple's source (apple-oss-distributions/OpenSSH, version.h) has OpenSSH 10.0p2. BEGINSWITH is a string comparison of log predicates (eclecticlight.co, 3 April 2025). Not run on a Mac. The glossary entry \"predicate\" keeps process == \"sshd\" as an example of the form. hack-ssh/real and hack-blue/real are open.",
+  "E336": "fixed. Apple's source of login(1) (apple-oss-distributions/system_cmds, login/login.c) forks, waits for the child and starts the shell as \"-zsh\"; Terminal.app uses /usr/bin/login (danpilch.github.io, 2 April 2025). The solution of the exercise already said so. Not run on a Mac.",
+  "E346": "fixed with a sentence after the sample; the sample itself stays, because setup says that the samples of the book use the old address. Looked up on 24 December 2026 through cloudflare-dns.com and dns.google: 172.66.147.243 and 104.20.23.154."
+ },
+ "errata_new": [
+  "scripting/netcheck-intro, backup.zsh (lost data): when tar fails on its own, ERR_EXIT ends the script but the partial archive stays, under the name of a good one. The next run counts it in the rotation and deletes a good older archive in its place. Tried in zsh 5.9 with a file size limit: status 2, a cut-off .tgz remains. A cure would be to write to a temporary name and rename it when tar has succeeded.",
+  "scripting/netcheck-intro: \"netcheck.zsh answers ... in two seconds\". ping -c 3 and ping -c 2 wait one second between packets, so the two pings alone take about three. Read in the code, not tried.",
+  "system/look, card pgrep (minor): \"Is the SSH daemon running?\" with pgrep -x sshd. On a Mac launchd starts sshd only when somebody connects, so the answer would be no although Remote Login is on. From memory.",
+  "system, project sysinfo.zsh (minor): \"using only tools from this chapter\". It also uses df, route and ipconfig, which other chapters explain. Read in the chapter.",
+  "system, project sysinfo.zsh, stretch goals (minor): \"plot free disk space over a week in [Python](#py-start)\". py-start does not teach plotting (audit U02b)."
+ ],
+ "locked": [],
+ "later": [
+  [
+   "`scripting`: an exercise that turns `triage.zsh` from `pipes` into a tool with options, as `pipes` promises.",
+   "Phase 4 wave 1, U02c, U02d"
+  ],
+  [
+   "`scripting`: a note on which sections are enough for a first reading (first, vars, tests, loops).",
+   "Phase 4 wave 1, U02d, audit U02b"
+  ],
+  [
+   "`scripting` and `system` have no \"See it for real\" section, and `system` has no practice terminal.",
+   "Phase 4 wave 1, U02d, audit U02b"
+  ]
+ ],
+ "placements": "None. The box for B01 stays at the end of Practice in system.",
+ "redirects": {},
+ "terms": "None added, changed or removed.",
+ "facts": {
+  "missing": "scripting: only the link #net-local (now #net-local/routing and /ipconfig) and \"Three\" (now \"three\"). system: the PIDs 612, 611 and 5120 of the samples (E056, E336) and process == \"sshd\" (E269). Everything else that is new comes from a card that moved, from the glossary, or stands in changes/U02d.md.",
+  "shorter": "scripting/debug 31%: the table of common mistakes has its own heading. scripting/sim 29%: the closing moved to next. system/look 17%: five cards moved to the reference. All read again.",
+  "new numbers": "130 and 143 are 128 plus the signal numbers 2 and 15; 300 seconds is the StartInterval of the sample; 16384, 4096, 256, 800 and 50 MB come from the cards."
+ },
+ "port": "Dropped from the old wave 1: its IDs commands, branching, looping, function-tools; \"directory\" for \"folder\"; the statement that dig appears in Welcome. The later entry on the anatomy of ./args.zsh is done (it stands after its transcript); the one on cron and launchd running scripts that come later is answered by a sentence in schedule. The only change of v2 since the old base, five glossary terms removed, is kept.",
+ "not_run": [
+  "Anything on a Mac: login in the process tree, log show with BEGINSWITH, netcheck.zsh, sysinfo.zsh, date -v.",
+  "npm test"
+ ],
+ "questions": [
+  "Should backup.zsh write to a temporary name first (first entry of errata_new)?"
+ ]
+}
