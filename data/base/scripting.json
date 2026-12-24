@@ -2172,8 +2172,59 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`netcheck.zsh` answers \"is my network healthy?\" in two seconds. It checks, in order: the default route and interface, your IP address, the gateway, a DNS lookup, an internet host, and an HTTP request. Each check prints a coloured `OK` or `FAIL` line, and the script's **exit status is the number of failures**, so other scripts and launchd can use it. The commands it relies on are the read-only ones you met in [Pipes](#pipes); [See your own network](#net-local) explains their output in detail.",
+     "text": "`netcheck.zsh` answers \"is my network healthy?\" in two seconds. It checks, in order: the default route and interface, your IP address, the gateway, a DNS lookup, an internet host, and an HTTP request. Each check prints a coloured `OK` or `FAIL` line, and the script's **exit status is the number of failures**, so other scripts and launchd can use it.",
      "line": 1002
+    },
+    {
+     "t": "p",
+     "text": "Every command it runs only reads. You ran `ping` in the [ten-minute tour](#setup/tour) of your setup, and [My Values](#setup/myvalues) used `route -n get default` and `ipconfig getifaddr`. What `dig` and the options of `curl` do here is explained in Steps 3 and 4. The networking part explains the output of all of them in detail:"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Check",
+      "Question it answers",
+      "Command",
+      "Explained in"
+     ],
+     "rows": [
+      [
+       "default route",
+       "Does traffic have a way out, and through which interface?",
+       "`route -n get default`",
+       "[See Your Own Network](#net-local/routing)"
+      ],
+      [
+       "IP address",
+       "Did this Mac get an address?",
+       "`ipconfig getifaddr`",
+       "[See Your Own Network](#net-local/ipconfig)"
+      ],
+      [
+       "gateway",
+       "Does the router answer?",
+       "`ping -c 3`",
+       "[Reachability, Latency & Path](#net-reach/ping)"
+      ],
+      [
+       "DNS",
+       "Can a name be turned into an address?",
+       "`dig +short`",
+       "[DNS](#dns/dig)"
+      ],
+      [
+       "internet",
+       "Does a public address answer?",
+       "`ping -c 2 1.1.1.1`",
+       "[Reachability, Latency & Path](#net-reach/ping)"
+      ],
+      [
+       "HTTP",
+       "Does a web server answer, and how fast?",
+       "`curl -w`",
+       "[HTTP and TLS](#http/timing)"
+      ]
+     ]
     },
     {
      "t": "code",
