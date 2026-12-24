@@ -511,8 +511,12 @@
   },
   {
    "t": "p",
-   "text": "Files and network traffic are bytes, and a **hex dump** shows them as hexadecimal. All of the tools in this section ship with macOS except where noted, and they all read stdin, so they sit at the end of pipelines. (In a pipeline, the sign `|` hands the output of one command to the next, which reads it as its standard input, stdin for short. [Streams, Redirection & Pipes](#pipes) explains it in full.)",
+   "text": "Files and network traffic are bytes, and a **hex dump** shows them as hexadecimal. All of the tools in this section ship with macOS except `strings`, which belongs to the Command Line Tools from [Setting Up Your Lab](#setup/clt).",
    "line": 281
+  },
+  {
+   "t": "p",
+   "text": "Most of them can sit at the end of a pipeline. There the sign `|` hands the output of one command to the next, which reads it as its standard input, stdin for short ([Streams, Redirection & Pipes](#pipes) explains it in full). `xxd`, `od`, `hexdump`, `bc` and `strings` read stdin when you name no file. `file` does so only when you write `-` in place of the file name, and `printf` never does: it works on its arguments."
   },
   {
    "t": "p",
