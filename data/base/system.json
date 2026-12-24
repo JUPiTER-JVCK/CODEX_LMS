@@ -18,8 +18,12 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Every program you run becomes a **process**, and macOS lets you list, measure, pause and stop all of them from the shell. This chapter covers processes and jobs first, then the macOS-specific command-line tools that report on your hardware, disks, services, logs and settings. Many of them are read-only and safe to try right now; the few that change things are marked. You will finish with `sysinfo.zsh`, a one-screen summary of your Mac built from the same pipes you learned in [Pipes](#pipes) and the scripting structure from [Shell Scripting](#scripting).",
+   "text": "[Shell Scripting](#scripting) ended with scripts that run on their own. This chapter shows what else is running on your Mac, and how to look at it, stop it and ask the system about itself. Every program you run becomes a **process**, and macOS lets you list, measure, pause and stop them from the shell.",
    "line": 14
+  },
+  {
+   "t": "p",
+   "text": "Processes and jobs come first, then the macOS command-line tools that report on your hardware, disks, services, logs and settings. Many of them are read-only and safe to try right now; the few that change things are marked. You will finish with `sysinfo.zsh`, a one-screen summary of your Mac, built from the pipes you learned in [Pipes](#pipes) and the script structure from [Shell Scripting](#scripting)."
   },
   {
    "t": "callout",
@@ -55,7 +59,7 @@
   },
   {
    "t": "p",
-   "text": "A new process is made in two steps: the parent copies itself with `fork`, and the copy becomes the new program with `exec`. That is why the shell can set up redirections between the two steps, as described in [Pipes](#pipes), and why a child cannot change its parent's variables or working directory.",
+   "text": "A new process is made in two steps: the parent copies itself with `fork`, and the copy becomes the new program with `exec`. That is why the shell can set up redirections between the two steps, as described in [Pipes](#pipes), and why a child cannot change its parent's variables or working folder.",
    "line": 36
   },
   {
@@ -107,12 +111,12 @@
   },
   {
    "t": "p",
-   "text": "A **thread** is a unit of execution inside a process; a process has one or more, all sharing its memory. `top` and Activity Monitor show thread counts.",
+   "text": "A **thread** is a unit of execution inside a process. A process has one or more, and all of them share its memory. `top` and Activity Monitor show thread counts.",
    "line": 50
   },
   {
    "t": "p",
-   "text": "When a process ends it leaves an **exit status** that the parent collects with `wait`. A zombie is only a leftover record and costs no CPU. It disappears when the parent exits, so you cannot kill a zombie; you kill its parent.",
+   "text": "When a process ends, it leaves an **exit status** that the parent collects with `wait`. Until the parent has done so, the process is a **zombie**: only a leftover record, which costs no CPU. It disappears when the parent exits, so you cannot kill a zombie; you kill its parent.",
    "line": 52
   },
   {
@@ -124,7 +128,7 @@
   },
   {
    "t": "p",
-   "text": "The BSD tools on macOS differ from Linux in flags and output. Learn the macOS spellings once.",
+   "text": "The BSD tools on macOS differ from their Linux versions in options and output. Learn the macOS spellings once. Three short commands say what you are working on:",
    "line": 56
   },
   {
@@ -139,8 +143,28 @@
   },
   {
    "t": "p",
-   "text": "The three commands above are the simplest \"who am I running on\" checks. The real tools of this section are below; the outputs shown are samples, and yours will list your own processes.",
+   "text": "`uname -s` names the kernel, `uname -m` the processor architecture, and `$SHELL` holds your login shell. The real tools of this section come next.",
    "line": 64
+  },
+  {
+   "t": "p",
+   "text": "**`ps`** prints a snapshot of the running processes. With no options it shows only those of your current terminal. `ps aux` shows every process of every user with its share of CPU and memory. `-A` also selects all processes, `-p PID` asks about one, and `-o` picks the columns you want. `-r` sorts by current CPU use and `-m` by memory; there is no `--sort` as on Linux. `-c` shortens the command to the name of the program."
+  },
+  {
+   "t": "p",
+   "text": "**`pgrep`** finds process IDs by name. `pgrep -x name` wants the name to match exactly, and `pgrep -fl pattern` searches the full command line and prints it next to the PID. `pgrep` never matches itself. `ps aux | grep name` does, because the `grep` is a process too and its command line contains the name. Writing the pattern as `'[n]ame'` avoids that."
+  },
+  {
+   "t": "p",
+   "text": "**`top`** shows a live table until you press **q**; `top -o mem` sorts it by memory. With `-l 2` it prints two samples as plain text and stops, which is the form for scripts. The CPU column is computed between two samples, so the first one is not valid: always read the second. `htop` (`brew install htop`) shows the same information with colours, a process tree and a way to stop processes."
+  },
+  {
+   "t": "p",
+   "text": "**`lsof`** lists open files and the processes that hold them. Network connections count as open files, so `lsof` also says which process uses a port. A **port** is a number under which a program can be reached over the network, and a program that waits for connections there is **listening**; [Ports and Sockets](#ports) explains both. `-i` selects network files, `-n` and `-P` keep addresses and ports as numbers, and `-sTCP:LISTEN` shows only the listening ones. `-t` prints nothing but the PIDs, ready for `kill`. Without `sudo` you do not see the processes of other users, so a port can look free when it is not."
+  },
+  {
+   "t": "p",
+   "text": "The outputs below are samples, and yours will list your own processes:"
   },
   {
    "t": "code",
@@ -203,8 +227,12 @@
   },
   {
    "t": "p",
-   "text": "Every tool in this chapter looks at one part of the machine. Placed on a map of the system, they show where to look first: a slow program is a question for the top rows, a full disk or a saturated link for the bottom ones. Linux names are listed where they differ, because the same picture holds there.",
+   "text": "The cards of `ps`, `top`, `htop`, `pgrep` and `lsof` are in [Looking at processes](#system/ref-look).",
    "line": 207
+  },
+  {
+   "t": "p",
+   "text": "Every tool in this chapter looks at one part of the machine. Placed on a map of the system, they show where to look first: a slow program is a question for the top rows, a full disk or a saturated link for the bottom ones. Linux names are listed where they differ, because the same picture holds there."
   },
   {
    "t": "code",
@@ -222,7 +250,7 @@
   },
   {
    "t": "p",
-   "text": "A **signal** is a small message the kernel delivers to a process. Programs install handlers for some signals; the rest have a default action. The `kill` command is misnamed: it **sends a signal**, and most signals do not kill.",
+   "text": "A **signal** is a small message that the kernel delivers to a process. In [Shell Scripting](#scripting/trap-clean-up-whatever-happens) a script caught some of them with `trap`. Programs install such handlers for some signals; the rest have a default action. The `kill` command is misnamed: it **sends a signal**, and most signals do not kill.",
    "line": 245
   },
   {
@@ -293,7 +321,7 @@
   },
   {
    "t": "p",
-   "text": "The escalation ladder for a process that will not quit:",
+   "text": "If a process will not quit, go up this ladder one step at a time:",
    "line": 261
   },
   {
@@ -304,7 +332,7 @@
      "children": []
     },
     {
-     "text": "`kill -HUP PID` if it is a daemon that should reload, or `kill -INT PID`.",
+     "text": "`kill -HUP PID` if it is a **daemon** (a program that runs in the background as a service) that should reload, or `kill -INT PID`.",
      "children": []
     },
     {
@@ -332,6 +360,10 @@
    "name": "procsim",
    "args": {},
    "line": 267
+  },
+  {
+   "t": "p",
+   "text": "`kill` wants a PID. Two relatives take a name. `killall NAME` signals every process of yours with exactly that name, and is the usual way to restart the Dock or the Finder (`killall Dock`). `pkill PATTERN` signals every process whose name matches the pattern, and takes the same options as `pgrep`. That reach is also the danger: `pkill python` ends *every* process with \"python\" in its name, so run `pgrep -fl PATTERN` first and read the list. `kill -0 PID` sends nothing and only tells you whether the process still exists."
   },
   {
    "t": "cmd",
@@ -554,12 +586,12 @@
   },
   {
    "t": "p",
-   "text": "Press [[Ctrl+Z]] while a foreground command runs and zsh prints `suspended` and returns the prompt; `bg` then continues it in the background and `fg` brings it back. A stopped job has state `T` in `ps`.",
+   "text": "Press [[Ctrl+Z]] while a foreground command runs: zsh prints `suspended` and returns the prompt. `bg` then continues the command in the background, and `fg` brings it back. A stopped job has state `T` in `ps`.",
    "line": 357
   },
   {
    "t": "p",
-   "text": "Jobs belong to the shell that started them. If you close the terminal tab, zsh sends HUP to its running jobs (the `HUP` option is on by default), which ends them. For a long download or a server that must survive, either start it with `nohup`, disown it, or use `tmux`, covered in [SSH](#ssh).",
+   "text": "Jobs belong to the shell that started them. If you close the terminal tab, zsh sends HUP to its running jobs (the `HUP` option is on by default), which ends them. For a long download or a server that must survive, start it with `nohup`, disown it, or use `tmux`, covered in [SSH](#ssh).",
    "line": 359
   },
   {
@@ -713,7 +745,7 @@
   },
   {
    "t": "p",
-   "text": "**launchd** (PID 1) is macOS's service manager. It starts daemons at boot, agents at login, and scheduled jobs. Definitions are property-list (`.plist`) files in these folders:",
+   "text": "**launchd** (PID 1) is macOS's service manager. It starts daemons at boot, **agents** (which run for one user) at login, and scheduled jobs at their time. Definitions are property-list (`.plist`) files in these folders:",
    "line": 411
   },
   {
@@ -750,7 +782,7 @@
   },
   {
    "t": "p",
-   "text": "The [Shell Scripting](#scripting) chapter showed how to *load* your own job. Here is how to *inspect* what is running.",
+   "text": "[Scheduling scripts](#scripting/schedule) showed how to *load* a job of your own. To *inspect* what is loaded, `launchctl list` prints three columns: the PID (a dash for a job that is loaded but not running), the status of its last run (0 is clean, a negative number is a signal) and its label. `launchctl print gui/$(id -u)/LABEL` shows one job in full, and `launchctl bootout gui/$(id -u)/LABEL` unloads it. Leave Apple's own jobs (`com.apple.*`) alone:",
    "line": 421
   },
   {
@@ -817,6 +849,10 @@
    "notes": [],
    "line": 423,
    "id": "launchctl-list"
+  },
+  {
+   "t": "p",
+   "text": "Homebrew, which you installed in [Setting Up Your Lab](#setup/brew), looks after the programs that macOS does not bring. `brew update` refreshes its list of what is available and `brew upgrade` installs newer versions of what you have; `brew outdated` shows first what that would change. `brew list` shows what is installed and `brew info NAME` describes one package. `brew services` runs a program such as a database as a launchd job, so it starts again at your next login. None of this needs `sudo`:"
   },
   {
    "t": "cmd",
@@ -946,9 +982,46 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Who and what is this Mac?",
+   "text": "System information: who and what is this Mac?",
    "id": "identity",
    "line": 481
+  },
+  {
+   "t": "p",
+   "text": "Before you install, compare or report anything, you often need facts about the machine itself. The commands of this section print them. They only read, with two exceptions that are named below."
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Which system?** `sw_vers` prints the name, version and build of macOS, and `sw_vers -productVersion` or `-buildVersion` just that one value, which is what a script wants. `uname -r` is something else, the version of the kernel. `uname -m` prints `arm64` on Apple Silicon and `x86_64` on an Intel Mac or inside a Rosetta shell.",
+     "children": []
+    },
+    {
+     "text": "**Which hardware?** `sysctl -n NAME` reads one value from the kernel: `machdep.cpu.brand_string` is the chip, `hw.model` the model, `hw.ncpu` the number of logical CPUs, `hw.memsize` the memory in bytes and `kern.boottime` the moment the system started. `sysctl -a` lists every name. `sudo sysctl -w` changes the running kernel; leave that alone unless a documented procedure asks for it. `system_profiler SPHardwareDataType` prints a readable report, which includes your serial number, so do not post it unedited.",
+     "children": []
+    },
+    {
+     "text": "**How busy is it?** `uptime` shows how long the Mac has been running and three **load averages**: the number of processes running or waiting to run, averaged over 1, 5 and 15 minutes. Compare them with `hw.ncpu`. A load near that number means fully busy; a much higher one means that work is queueing. `iostat -w 2 -c 3` shows what the disks are doing; its first line is an average since boot, so read the later ones.",
+     "children": []
+    },
+    {
+     "text": "**How much memory is free?** `vm_stat` counts memory in **pages**, blocks of 16384 bytes on Apple Silicon and 4096 on Intel, so multiply by `sysctl -n hw.pagesize`. Its numbers end in a period, which you strip before you calculate. A small number of free pages is normal, because macOS uses spare memory as a cache. What counts is memory pressure, and `memory_pressure` prints it.",
+     "children": []
+    },
+    {
+     "text": "**Who is logged in?** `w` lists the sessions with what each is running, `who` is the shorter list, and `last` shows earlier logins and restarts.",
+     "children": []
+    },
+    {
+     "text": "**What are the limits?** `ulimit -n` shows how many files a process may have open. The default of a macOS shell is 256, which is too low for a port scanner or many downloads at once. `ulimit -n 4096` raises it, for this shell and what it starts.",
+     "children": []
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "`cal` prints a calendar: `cal 10 2026` is October 2026. All ten cards are in [System information](#system/ref-identity)."
   },
   {
    "t": "h",
@@ -956,6 +1029,10 @@
    "text": "Disks, images and backups",
    "id": "disks",
    "line": 667
+  },
+  {
+   "t": "p",
+   "text": "macOS gives every disk an identifier such as `disk0`, and every part of a disk one such as `disk3s5`. Modern Macs use **APFS**, the Apple File System, in which several **volumes** share the free space of one container. The volume that holds your files is mounted at `/System/Volumes/Data`, and `/` is a read-only snapshot of the system. The command for all of this is `diskutil`, and it can also destroy:"
   },
   {
    "t": "callout",
@@ -971,6 +1048,22 @@
    "line": 669
   },
   {
+   "t": "p",
+   "text": "The forms you need are the reading ones. `diskutil list` shows every disk with its volumes, `diskutil info /` describes one, and `diskutil apfs list` shows how the containers are divided. `diskutil eject` releases an external drive before you unplug it, and `diskutil unmount` releases one volume."
+  },
+  {
+   "t": "p",
+   "text": "To practise, use a **disk image**, a file that acts as a disk. `hdiutil create -size 50m -fs APFS -volname Scratch ~/scratch.dmg` makes one of 50 MB, `hdiutil attach ~/scratch.dmg` mounts it under `/Volumes`, and `hdiutil detach /Volumes/Scratch` unmounts it. Whatever you do inside, no real disk is touched."
+  },
+  {
+   "t": "p",
+   "text": "Two more commands look after what is on the disks. `mdutil -s /` says whether Spotlight keeps an index of the volume, which `mdfind` and `mdls` from [Files](#files/find) depend on. `tmutil` asks Time Machine: `tmutil latestbackup` names the newest backup, `tmutil destinationinfo` the place where backups go, and `tmutil listlocalsnapshots /` the snapshots kept on the Mac itself. Your terminal needs [Full Disk Access](#system/protections) for some of these."
+  },
+  {
+   "t": "p",
+   "text": "The cards are in [Disks, images and backups](#system/ref-disks)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Power, settings and updates",
@@ -978,15 +1071,39 @@
    "line": 745
   },
   {
+   "t": "p",
+   "text": "These commands read and change how the Mac behaves. Each has a form that only reads. Use it first and note the old value, so that you can go back."
+  },
+  {
+   "t": "p",
+   "text": "**Sleep and power.** `caffeinate` keeps the Mac awake: `caffeinate -t 3600` for an hour, and `caffeinate -i COMMAND` for as long as the command runs, which suits long downloads and backups. `pmset -g` prints the power settings, `pmset -g batt` the battery level and `pmset -g assertions` what is keeping the Mac awake right now. To change a setting takes `sudo`, and the change stays. `displaysleep`, for example, is the number of minutes until the display sleeps. A short time protects a shared Mac only if System Settings also requires the password immediately after sleep, so check both."
+  },
+  {
+   "t": "p",
+   "text": "**Settings of apps.** Most apps and macOS itself keep their settings in **property lists**, the kind of file that also describes a launchd job. They exist as XML text and in a binary form, and `plutil` reads both: `plutil -p FILE` prints one, and `plutil -lint FILE` checks its syntax. You rarely open these files yourself, because `defaults` reads and writes them by name. The name of the app's list is its **domain**, such as `com.apple.dock`; `-g` stands for the settings all apps share."
+  },
+  {
+   "t": "p",
+   "text": "`defaults read DOMAIN KEY` prints one value. `defaults write DOMAIN KEY -bool true` sets one, and the type (`-bool`, `-int`, `-float`, `-string`) belongs to it: `-string true` is not the same as `-bool true`. `defaults delete DOMAIN KEY` goes back to the default. An app may notice the change only after a restart, for example with `killall Dock`."
+  },
+  {
+   "t": "p",
+   "text": "**Updates.** `softwareupdate -l` lists the macOS updates that are waiting and changes nothing. `softwareupdate -i -a` installs them all and can restart the Mac without further warning, so save your work first, or use System Settings."
+  },
+  {
+   "t": "p",
+   "text": "The cards are in [Power, settings and updates](#system/ref-settings)."
+  },
+  {
    "t": "h",
    "level": 2,
-   "text": "Logs",
+   "text": "Logs: reading the unified log",
    "id": "logs",
    "line": 857
   },
   {
    "t": "p",
-   "text": "macOS keeps one **unified log** for the kernel, system services and apps. `log show` reads history and `log stream` follows it live. Output is enormous, so you always filter, usually with a **predicate**: a small expression over fields such as `process`, `subsystem` and `eventMessage`.",
+   "text": "macOS keeps one **unified log** for the kernel, system services and apps. `log show` reads history and `log stream` follows it live until you press [[Ctrl+C]]. The output is enormous, so you always filter it. `--last 30m` limits the time; without a limit the command reads the whole history and takes very long. A **predicate**, a small expression over fields such as `process`, `subsystem` and `eventMessage`, picks the entries. Many system messages appear only with `sudo`.",
    "line": 859
   },
   {
@@ -1098,6 +1215,22 @@
    "line": 892
   },
   {
+   "t": "p",
+   "text": "A script does not have to stay inside the terminal. Four commands let it talk to you and to the apps on your screen."
+  },
+  {
+   "t": "p",
+   "text": "`osascript -e 'SCRIPT'` runs a line of AppleScript, the language in which macOS apps can be controlled. The most useful one shows a notification when a long command has finished: `osascript -e 'display notification \"build finished\" with title \"Terminal\"'`. The first time a script controls another app, macOS asks for the **Automation** permission. `say \"job finished\"` speaks the text instead."
+  },
+  {
+   "t": "p",
+   "text": "`screencapture shot.png` takes a picture of the screen, with `-x` silently and with `-i` of an area you select. The terminal needs the **Screen Recording** permission for it; without it you get only the desktop wallpaper. `sips` inspects, resizes and converts pictures: `sips -Z 800 IN --out OUT` makes a copy whose longest side is 800 pixels. Without `--out` it overwrites the original."
+  },
+  {
+   "t": "p",
+   "text": "[Protections](#system/protections), the next section, explains these permissions. The cards are in [Talking to the desktop](#system/ref-desktop)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Protections: SIP, TCC and Full Disk Access",
@@ -1106,7 +1239,7 @@
   },
   {
    "t": "p",
-   "text": "macOS adds several layers on top of Unix permissions, and they explain most \"Operation not permitted\" errors.",
+   "text": "macOS adds several layers of protection on top of the Unix permissions, and they explain most \"Operation not permitted\" errors.",
    "line": 964
   },
   {
@@ -1153,7 +1286,7 @@
   },
   {
    "t": "p",
-   "text": "The point of all these tools is that their output feeds something else. Four recipes you will reuse:",
+   "text": "The point of all these tools is that their output feeds something else. Here are four recipes you will use again:",
    "line": 976
   },
   {
@@ -1170,7 +1303,7 @@
   },
   {
    "t": "p",
-   "text": "If the first line prints something you did not expect, stop. The second line is the action, run only after you have read the list.",
+   "text": "If the first line prints something you did not expect, stop. The second line is the action, and you run it only after you have read the list.",
    "line": 985
   },
   {
@@ -1279,6 +1412,10 @@
    "text": "Practice",
    "id": "practice",
    "line": 1023
+  },
+  {
+   "t": "p",
+   "text": "Practise on processes that you start yourself. One exercise uses `python3 -m http.server 8000`, a small web server that offers the files of the current folder to a browser at `http://localhost:8000`; stop it when you are done."
   },
   {
    "t": "exercise",
@@ -2827,6 +2964,10 @@
    "id": "ref-disks"
   },
   {
+   "t": "p",
+   "text": "The box [diskutil can erase drives](#system/disks) applies to this group: some `diskutil` verbs destroy data immediately. Read it before you go beyond `list` and `info`, and practise with `hdiutil` images."
+  },
+  {
    "t": "cmd",
    "name": "diskutil",
    "cat": "sys",
@@ -3013,7 +3154,7 @@
    "how": [
     {
      "t": "p",
-     "text": "Read-only verbs tell you where backups go and which exist: `destinationinfo`, `latestbackup`, `listbackups`. `listlocalsnapshots /` shows APFS snapshots kept on the Mac itself. `startbackup` begins one now. Some verbs need `sudo`, and the terminal app needs Full Disk Access (see the protections section below).",
+     "text": "Read-only verbs tell you where backups go and which exist: `destinationinfo`, `latestbackup`, `listbackups`. `listlocalsnapshots /` shows APFS snapshots kept on the Mac itself. `startbackup` begins one now. Some verbs need `sudo`, and the terminal app needs Full Disk Access (see [Protections](#system/protections)).",
      "line": 1
     }
    ],
@@ -3650,7 +3791,7 @@
   },
   {
    "t": "p",
-   "text": "**Next:** [Meet Bit: Your First Program](#code-hello) starts the **Programming** part: you have been giving the Mac commands, and now you write the instructions yourself, in Python and JavaScript, with a robot you can watch, one idea at a time. If you already code, skip to [Thinking Like a Programmer](#thinking), which covers planning, algorithms and data structures, with [Git and GitHub](#github) right after it.",
+   "text": "Next: [Meet Bit: Your First Program](#code-hello) starts the **Programming** part. So far you have been giving the Mac commands. Now you write the instructions yourself, in Python and JavaScript, one idea at a time, with a robot you can watch. If you already write programs, go straight to [Thinking Like a Programmer](#thinking), which covers planning, algorithms and data structures, with [Git and GitHub](#github) right after it.",
    "line": 1269
   }
  ],
