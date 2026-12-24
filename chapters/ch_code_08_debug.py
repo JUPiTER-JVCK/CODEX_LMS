@@ -191,8 +191,11 @@ blocks = [
         console.assert(cost(0, 9) === 0, "a trip of zero squares costs nothing");
         console.log("all tests passed");
         '''),
-    P('''Change `*` to `+` and run it again: the first test fails, and the message says which. Every exercise in this book is checked this way: when you press **Check**, the page runs your code, then a handful of `assert`s that say what correct looks like.
-    Writing the test **before** the function is a well-known habit called test-driven development, covered in [Errors, Debugging and Testing](#py-errors).'''),
+    P('''Change `*` to `+` and run it again: the first test fails, and the message says which.'''),
+    P('''The Python and JavaScript exercises in this book are checked this way: when you press **Check my answer**, the page runs your code, then a
+    handful of `assert`s that say what correct looks like. Exercises for the terminal or for thinking have no such button. There you compare your
+    work with the solution, or run the command that some of them give you for checking.'''),
+    P('''Writing the test **before** the function is a well-known habit called test-driven development, covered in [Errors, Debugging and Testing](#py-errors).'''),
     CALLOUT('why', 'Why tests matter', '''A test is an executable example of what "correct" means. It catches the bug the moment you introduce it instead of next month, and it lets you change code without being afraid, because the tests tell you if you broke something.
     It is also a lovely way to think: if you cannot say what the right answer should be, you are not ready to write the function yet.'''),
 
