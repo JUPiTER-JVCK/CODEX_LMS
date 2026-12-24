@@ -564,4 +564,4 @@ The rows above keep the address they were found at. This is where they stand now
 - **E060:** corrected in `code-loops/bit`. The locked box says what Gotti approved on 24 December 2026.
 - **All others:** the column "Answer" of each row says what was done. Fixed: E002, E003, E028, E032, E035 to E037, E039 to E041, E044, E049 to E057, E061 to E070, E072 to E074, E336, E340 to E347, and E348 with a wording that Gotti has not seen. E269 is fixed in `system` only.
 - **New in this wave:** E366 to E411. PR 55 used the numbers E340 to E348, which stand above now.
-- **Open for Gotti:** one link title in `setup` (in `locked-changes.md`), E369, E371, E377, E378, E385, E396, E399, E400, E408, E409.
+- **Open for Gotti:** E369, E371, E377, E378, E385, E396, E399, E400, E408, E409.

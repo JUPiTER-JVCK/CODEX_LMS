@@ -496,7 +496,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The first two commands *append* to `~/.zprofile` with `>>`. A single `>` would replace the file and discard anything already in it. Copy the block exactly. Redirection is explained in [Streams, redirection and pipes](#pipes).",
+     "text": "The first two commands *append* to `~/.zprofile` with `>>`. A single `>` would replace the file and discard anything already in it. Copy the block exactly. Redirection is explained in [Streams, Redirection & Pipes](#pipes).",
      "line": 1
     }
    ],
