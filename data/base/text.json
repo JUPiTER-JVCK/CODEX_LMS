@@ -693,7 +693,7 @@
   },
   {
    "t": "p",
-   "text": "`tr` works on single characters and reads only stdin. It maps each character of its first set to the character in the same position of the second, as in `tr '[:lower:]' '[:upper:]' < hosts.txt`. `-d` deletes characters, as in `tr -d '\\r'` for Windows line endings. `-s` squeezes each run of a repeated character into one, so `tr -s ' '` turns every run of spaces into a single space. `tr abc xyz` maps three characters; it never replaces the word `abc`, which is a job for `sed`."
+   "text": "`tr` works on single characters and reads only stdin. It maps each character of its first set to the character in the same position of the second, as in `tr '[:lower:]' '[:upper:]' < hosts.txt`. `-d` deletes characters, as in `tr -d '\\r'` for Windows line endings. `-s` squeezes each run of a character from the last set given into one, so `tr -s ' '` turns every run of spaces into a single space. `tr abc xyz` maps three characters; it never replaces the word `abc`, which is a job for `sed`."
   },
   {
    "t": "p",
@@ -2695,7 +2695,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`tr` works on characters, not lines or patterns, and **only reads stdin**, so you always write `tr ... < file` or `cmd | tr ...`. With two sets it replaces each character of `set1` by the character in the same position of `set2`. With `-d` it deletes characters in `set1`. With `-s` it squeezes runs of a repeated character from `set1` into one.",
+     "text": "`tr` works on characters, not lines or patterns, and **only reads stdin**, so you always write `tr ... < file` or `cmd | tr ...`. With two sets it replaces each character of `set1` by the character in the same position of `set2`. With `-d` it deletes characters in `set1`. With `-s` it squeezes runs of a repeated character into one, looking at the characters of the last set given: `set1` when there is only one.",
      "line": 1
     },
     {
@@ -2719,7 +2719,7 @@
     },
     {
      "f": "-s",
-     "d": "Squeeze repeated characters in set1 into a single one."
+     "d": "Squeeze repeated characters of the last set given (set1 when there is only one) into a single one."
     },
     {
      "f": "-c",
