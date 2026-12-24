@@ -497,3 +497,7 @@ The rows above keep the address they were found at. This is where they stand now
 
 - **Gone, nothing left to correct:** E031 (the `0d0a` example went with the second `xxd` card), E043 (the claim about `PATH` went with the second `env` card), E113 (the `-r` flag stood on the second `whois` card, in `hack-osint`), E328 (`wireshark-ref` defines SNI no more).
 - **E306:** the glossary part is gone, `itp-slow` defines "time to first byte" no more. The table stands.
+
+## Fixed in Phase 4, pilot
+
+- **E046, E047:** corrected in `files`.

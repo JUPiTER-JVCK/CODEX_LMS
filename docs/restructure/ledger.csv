@@ -972,3 +972,8 @@ c757d930da8b,table,files/layout,files/layout,merged,"Same table; the column is c
 494365c3012b,table,files/perms,files/perms,merged,"Same table, ""folder"" for ""directory"" (Phase 4, one word for one thing)"
 9883e20070bc,table,files/perms,files/perms,merged,"Same table, ""folder"" for ""directory"" (Phase 4, one word for one thing)"
 233e79d79d22,table,files/perms,files/perms,merged,"Same table, ""folder"" for ""directory"" (Phase 4, one word for one thing)"
+413d53a93867,code,files/layout,files/layout,merged,"Same drawing; E047: ping is in /sbin and ls in /bin, so the examples of the two lines changed"
+02477ad89d64,table,files/paths,files/paths,merged,"Same table; E047: /bin/ls; ""folder"" for ""directory"""
+cmd-cp cp,card,files/paths,files/reference,changed,"E046: a copy gets the permissions of the original less the umask, not default permissions"
+cmd-ls ls,card,files/paths,files/reference,changed,"The card stands in the Command reference now, so ""below"" became a link to Paths; British spelling"
+cmd-less less,card,files/view,files/reference,changed,British spelling
