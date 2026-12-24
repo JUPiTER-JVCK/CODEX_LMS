@@ -5,9 +5,9 @@
 - **Done:** Phases 0, 1 and 2, the redirects (Task 3.1) and the pilot G01 (Task 3.2). Gotti approved the pilot at Gate 3 on 23 December 2026.
 - **Done:** all the merges of Task 3.3, each group read a second time by another agent. Waves 1 and 2 are merged.
 - **Done:** wave 3 (G07, G08, G12, G14, G15, G19, G20) and the warning boxes Gotti approved. PR 64 is merged. That ends Task 3.3.
-- **Done:** the pilot of Phase 4 (Task 4.1 and Task 4.3: `files`, `code-hello`, `code-vars`). Gotti approved it at Gate 4 on 24 December 2026, with no corrections to `STYLE.md`. CI checks for loss at phase 4 from this pilot on.
-- **Now:** PR 67 holds the pilot and waits to be merged. Gotti approved the new words of the locked box in `files` (E045), and the box has them.
-- **Next:** Task 4.4, the other units in waves. The first wave is U01 to U04, without the three chapters of the pilot.
+- **Done:** the pilot of Phase 4 (Task 4.1 and Task 4.3: `files`, `code-hello`, `code-vars`). Gotti approved it at Gate 4 on 24 December 2026, with no corrections to `STYLE.md`. PR 67 is merged. CI checks for loss at phase 4 from this pilot on.
+- **Now:** Task 4.4, wave 1 (U01 to U04, eight work units, 18 chapters) is in a draft pull request into `restructure/v2` and waits for Gotti. Each unit has [shape] and [edit] commits and was read a second time by another agent. The changed claims are in `changes/`, one file for each unit.
+- **Next:** wave 2, from U05, after Gotti has read wave 1.
 
 ## Open
 
@@ -22,6 +22,23 @@ On 24 December 2026 Gotti asked for the best option for quality on every open de
 - Kept as they are: the titles of `sec-identity`, `sec-access` and `ai-systems`; "medium" in `wltest`; `wltest` as a chapter of its own; `word-weighting` as a subsection; the sentences E238, E240 and E241 left out.
 
 For Phase 4: rename `node` to "Node.js Fundamentals". Say how to install Docker before `containers` first needs it, and add a step there that builds the image `hello:1` (both were so in the old book).
+
+Questions of Phase 4, wave 1 (details in `errata.md` and `locked-changes.md`):
+
+- Two locked boxes wait for an answer in `locked-changes.md`: "Comments and pasted text" in `welcome` (E034) and a link title in `setup`.
+- `files` is approved and was not touched. Three listings lack the folder `sec` (E370), and a stretch goal can delete archives of another folder (E403).
+- The workflow of `github-project` cannot turn green, because Node comes in part 8 (E400).
+- One look at a Mac: ⌘D in Terminal (E369), the two cards on `pgrep` (E408, E409).
+- The wording of one checkpoint option in `code-funcs` (E348).
+- `text` takes 130 minutes by the formula, not 75.
+- The practice terminal (`src/sim.js`) gets the order of redirections wrong. The text of `pipes` says so; the code is in `later.md`.
+
+For the next waves:
+
+- The old branch `claude/phase4-wave1` is ported as far as it still applied. Nothing more is to be taken from it.
+- New errata start at E410.
+- A Bit chapter ends with "Where this goes next", an older chapter with "Key terms and what comes next". Cards that left the text stand in a section with the ID `reference`, in groups `ref-SECTION`.
+- After the merge of the units the lead runs `tools/add_v3_updates.py` before the build: it writes the hours in `welcome`, and they need a ledger row.
 
 Still open:
 
