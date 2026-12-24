@@ -26,7 +26,7 @@ Still open:
 
 - `tools/restructure.py check` does not notice a checkpoint question lost from a chapter that is split, so compare the questions by their text.
 - `websites-before.txt` does not exist yet. It needs a normal computer and the old book: `git switch backup/pre-restructure`, then `python3.12 tools/chapters.py && python3.12 test/links.py --static --outside`. The output belongs in `docs/restructure/websites-before.txt` on `restructure/v2`.
-- Two words with the same meaning still have an entry each, so that a reader finds either: `venv` and "virtual environment", "TTFB" and "time to first byte".
+- `check --terms` sees only entries with the very same name. The second reader of Task 3.5 found the same thing under two spellings; those have one entry now, with the other spelling in its name. More may turn up in the edit of Phase 4.
 - K7, the sceptic's move of the `sqlite3` card from `cookies/forensics` to `sql/model`, is in no task of the plan and is not done.
 
 ## Where Phase 2 differs from the text of the plan
