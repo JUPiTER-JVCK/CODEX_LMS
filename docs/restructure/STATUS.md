@@ -7,8 +7,9 @@
 - **Done:** wave 3 (G07, G08, G12, G14, G15, G19, G20) and the warning boxes Gotti approved. PR 64 is merged. That ends Task 3.3.
 - **Done:** the pilot of Phase 4 (Task 4.1 and Task 4.3: `files`, `code-hello`, `code-vars`). Gotti approved it at Gate 4 on 24 December 2026, with no corrections to `STYLE.md`. PR 67 is merged. CI checks for loss at phase 4 from this pilot on.
 - **Done:** Task 4.4, wave 1 (U01 to U04). PR 69 is merged into `restructure/v2` at `963f544`.
-- **Now:** Task 4.4, wave 2 (U05a, U05b, U06, U07, U08: 23 chapters) is in a draft pull request into `restructure/v2` and waits for Gotti. Each unit has [shape] and [edit] commits and was read a second time by another agent. The changed claims are in `changes/`, one file for each unit. `hardware` stays empty.
-- **Next:** wave 3, after Gotti has read wave 2.
+- **Done:** Task 4.4, wave 2 (U05a, U05b, U06, U07, U08). Gotti merged PR 70 into `restructure/v2` at `e0e9e31` on 24 December 2026. The merge is not an answer to the wave 2 questions. Those questions stay open, including the locked `py-files` box `93881d6dde7b`, which was not changed.
+- **Now:** Task 4.4, wave 3 (U09, U10a, U10b, U11, U12: 22 chapters) is in a draft pull request into `restructure/v2` and waits for Gotti. Each unit has [shape] and [edit] commits and was read a second time by another agent. The changed claims and the numbered second-reader reports are in `changes/`. `css` stays one chapter of 205 minutes. A split is proposed and was not done.
+- **Next:** wave 4, after Gotti has read wave 3. Do not start it before that.
 
 ## Open
 
@@ -37,8 +38,9 @@ Questions of Phase 4, wave 1 (details in `errata.md` and `locked-changes.md`):
 For the next waves:
 
 - The old branch `claude/phase4-wave1` is ported as far as it still applied. Nothing more is to be taken from it.
-- New errata start at E413. E412 is the example.com certificate date left open in wave 2.
-- Carried items still open after wave 2: rename `node` to "Node.js Fundamentals" (U14); say how to install Docker before `containers` first needs it, and add a step that builds the image `hello:1` (U15).
+- New errata start at E414. E413 is the `db-tx` glossary entry for a database snapshot, left open in wave 3. E412 is the example.com certificate date left open in wave 2.
+- Carried items still open after wave 3: rename `node` to "Node.js Fundamentals" (U14); say how to install Docker before `containers` first needs it, and add a step that builds the image `hello:1` (U15). Neither chapter is in wave 3.
+- Wave 2 questions stay open. The merge of PR 70 did not answer them.
 - A Bit chapter ends with "Where this goes next", an older chapter with "Key terms and what comes next". Cards that left the text stand in a section with the ID `reference`, in groups `ref-SECTION`.
 - After the merge of the units the lead runs `tools/add_v3_updates.py` before the build: it writes the hours in `welcome`, and they need a ledger row.
 
