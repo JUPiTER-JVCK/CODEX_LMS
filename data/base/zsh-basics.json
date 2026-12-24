@@ -464,19 +464,23 @@
      "children": []
     },
     {
+     "text": "**Quote removal**: the quotes themselves are deleted, but what they protected stays protected.",
+     "children": []
+    },
+    {
      "text": "**Filename expansion**: `~`, `~user`, `=cmd`.",
      "children": []
     },
     {
      "text": "**Filename generation (globbing)**: `*`, `?`, `[...]`.",
      "children": []
-    },
-    {
-     "text": "**Quote removal**: the quotes themselves are deleted.",
-     "children": []
     }
    ],
    "line": 386
+  },
+  {
+   "t": "p",
+   "text": "Steps 3 to 6 are not four rounds over the line. zsh goes through each word once, from left to right, and carries out whichever of the four it meets. With `i=1`, `echo \"$((i++))-$i\"` therefore prints `1-2`: the calculation comes first in the word, so it has already raised `i` when zsh reaches `$i`. Brace expansion then works on the finished word."
   },
   {
    "t": "p",
