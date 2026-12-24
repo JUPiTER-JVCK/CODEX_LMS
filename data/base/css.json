@@ -4,7 +4,7 @@
  "sub": "Attach styles, target exactly the elements you mean, predict which rule wins, size boxes, and lay out a responsive dashboard with a dark theme",
  "part": "web",
  "num": "",
- "time": 145,
+ "time": 205,
  "level": "core",
  "goals": [
   "Attach CSS to a page and read any rule as selector, declarations, properties and values",
@@ -3023,7 +3023,7 @@
     },
     {
      "t": "p",
-     "text": "Compare it with `element.style`, which holds only the inline `style=\"\"` declarations and is empty for anything that came from a stylesheet. Calling `getComputedStyle` inside a loop that also writes styles forces a layout on each iteration, a performance trap covered in [DevTools](#devtools).",
+     "text": "Compare it with `element.style`, which holds only the inline `style=\"\"` declarations and is empty for anything that came from a stylesheet. Calling `getComputedStyle` inside a loop that also writes styles forces a layout on each iteration, a performance trap covered in [The DOM](#dom/perf).",
      "line": 3
     }
    ],
