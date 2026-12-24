@@ -5,7 +5,7 @@
 - **Done:** Phases 0, 1 and 2, the redirects (Task 3.1) and the pilot G01 (Task 3.2). Gotti approved the pilot at Gate 3 on 23 December 2026.
 - **Done:** all the merges of Task 3.3, each group read a second time by another agent. Waves 1 and 2 are merged.
 - **Done:** wave 3 (G07, G08, G12, G14, G15, G19, G20) and the warning boxes Gotti approved. PR 64 is merged. That ends Task 3.3.
-- **Now:** the pilot of Phase 4 (Task 4.1 and Task 4.3: `files`, `code-hello`, `code-vars`) waits at Gate 4. It builds on the pull request of Task 3.5, which has to be merged first. The changed claims and the open questions are in `changes/pilot.md`. CI checks for loss at phase 4 from this pilot on.
+- **Now:** the pilot of Phase 4 (Task 4.1 and Task 4.3: `files`, `code-hello`, `code-vars`) waits at Gate 4, in its own pull request. PR 65 (Task 3.5) is merged. The changed claims and the open questions are in `changes/pilot.md`. CI checks for loss at phase 4 from this pilot on.
 - **Next:** Task 4.4, the other units in waves, only after Gate 4. Gotti's corrections go into `STYLE.md` first.
 
 ## Open
