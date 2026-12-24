@@ -1034,7 +1034,7 @@
   },
   {
    "t": "p",
-   "text": "Other probes exist for special cases. `nping` (part of the `nmap` package) and `hping3` craft custom probes such as TCP SYN pings, and `arping` (`brew install arping`) pings at the ARP layer, which works even when ICMP is blocked. They are optional and used in [Ports and services](#ports); the three tools above cover nearly all daily work.",
+   "text": "Other probes exist for special cases. `nping` (part of the `nmap` package) and `hping3` craft custom probes such as TCP SYN pings, and `arping` (`brew install arping`) pings at the ARP layer, which works even when ICMP is blocked. They are optional. The three tools above cover nearly all daily work. [Where to Go From Here](#next) names `nping` and `hping3` among tools to learn later.",
    "line": 396
   },
   {

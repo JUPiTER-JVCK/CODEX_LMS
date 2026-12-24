@@ -769,7 +769,7 @@
   },
   {
    "t": "p",
-   "text": "DNS usually travels over **UDP port 53** (TCP is used for large answers), and the resolver also supports encrypted forms: DoT (DNS over TLS) and DoH (DNS over HTTPS). A name can have several kinds of **record**: `A` (IPv4 address), `AAAA` (IPv6), `CNAME` (alias to another name), `MX` (mail servers), `NS` (the domain's name servers) and `TXT` (free text, widely used for verification and email policy). [DNS](#dns) gives each of them a chapter section. It also shows how to ask for one with `dig`.",
+   "text": "DNS usually travels over **UDP port 53** (TCP is used for large answers), and the resolver also supports encrypted forms: DoT (DNS over TLS) and DoH (DNS over HTTPS). A name can have several kinds of **record**: `A` (IPv4 address), `AAAA` (IPv6), `CNAME` (alias to another name), `MX` (mail servers), `NS` (the domain's name servers) and `TXT` (free text, widely used for verification and email policy). [DNS](#dns/records) lists them in one table, Record types. It also shows how to ask for one with `dig`.",
    "line": 479
   },
   {

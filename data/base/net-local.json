@@ -422,11 +422,15 @@
     },
     {
      "f": "-l",
-     "d": "Print only the interface names on one line. Combine with `-u` for only those that are up, `-d` for only those that are down."
+     "d": "Print only the interface names on one line. Add `-u` for those that are up, or `-d` for those that are down."
     },
     {
      "f": "-u",
-     "d": "With `-l`: only interfaces that are up."
+     "d": "Only interfaces that are up. Works with the default listing, and with `-l`."
+    },
+    {
+     "f": "-d",
+     "d": "Only interfaces that are down. Works with the default listing, and with `-l`."
     },
     {
      "f": "-v",
@@ -1175,8 +1179,8 @@
        "exp": "restrict to the IPv4 address family"
       },
       {
-       "tok": "| awk '$1 == \"default\" {print $2; exit}'",
-       "exp": "keep the row whose first column is default and print its Gateway column"
+       "tok": "| awk '$1 == \"default\" {print $NF}'",
+       "exp": "keep the row whose first column is default and print its last column, the interface"
       }
      ],
      "line": 358
@@ -2006,7 +2010,7 @@
    "task": [
     {
      "t": "p",
-     "text": "On your Mac, find your interface's address and hex netmask with `ifconfig`, convert the mask to a prefix length by hand, then confirm with `brew install ipcalc` (or the calculator in [Addressing](#addressing/the-magic-number-method)). Write down: network address, broadcast, first and last usable host, number of hosts. Finally run `netstat -rn -f inet | head` and identify which line is your default route and which line is your own network.",
+     "text": "On your Mac, find your interface's address and hex netmask with `ifconfig`, convert the mask to a prefix length by hand, then confirm with Homebrew's `ipcalc` (`brew install ipcalc`, or the calculator in [Addressing](#addressing/the-magic-number-method)). The `ipcalc` from [Python Modules](#py-modules) needs a subcommand, so if that one comes first on your PATH, run `ipcalc info` and then the address. Write down: network address, broadcast, first and last usable host, number of hosts. Finally run `netstat -rn -f inet | head` and identify which line is your default route and which line is your own network.",
      "line": 1
     }
    ],
@@ -2014,7 +2018,7 @@
     "`ifconfig en0 | grep 'inet '` (use your interface name if it is not en0; `route -n get default | grep interface` tells you which).",
     "Convert the mask digit by digit: each `f` is 4 ones."
    ],
-   "solution": "ifconfig en0 | grep 'inet '\nipcalc 192.168.1.23/24\nnetstat -rn -f inet | head",
+   "solution": "ifconfig en0 | grep 'inet '\nipcalc 192.168.1.23/24\n# if your own ipcalc from Python Modules is first on PATH:\n# ipcalc info 192.168.1.23/24\nnetstat -rn -f inet | head",
    "why": [
     {
      "t": "p",
@@ -2309,7 +2313,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "You will build two small tools. `netinfo.zsh` prints a clean table of your own network facts. `lan-inventory.zsh` turns the ARP cache into a CSV file. Both grow in later chapters: [Reachability, Latency & Path](#net-reach) adds timing, [Scanning with Nmap](#nmap/ports-pr-lan-inventory-your-network-as-a-csv) adds scanning.",
+     "text": "You will build two small tools. `netinfo.zsh` prints a clean table of your own network facts. `lan-inventory.zsh` turns the ARP cache into a CSV file. `netinfo.zsh` stays as it is. [Scanning with Nmap](#nmap/ports-pr-lan-inventory-your-network-as-a-csv) writes a new `lan-inventory.zsh`, with the columns `ip,mac,port,service`.",
      "line": 857
     },
     {
