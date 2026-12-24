@@ -1831,7 +1831,7 @@
   },
   {
    "term": "wildcard mask",
-   "def": "The inverted subnet mask (0s where the mask has 1s); used in router access lists and OSPF",
+   "def": "The inverted subnet mask (0s where the mask has 1s); used in router access lists and OSPF: 0 bits must match, 1 bits are ignored",
    "line": 1202
   },
   {
@@ -1860,18 +1860,13 @@
    "line": 1207
   },
   {
-   "term": "NAT",
-   "def": "Network Address Translation: rewriting private addresses to a public one at the router and tracking the mapping",
-   "line": 1208
-  },
-  {
-   "term": "CGNAT",
-   "def": "Carrier-grade NAT: an ISP-level NAT using 100.64.0.0/10, so customers share public addresses",
+   "term": "carrier-grade NAT (CGNAT)",
+   "def": "NAT run by a provider, using 100.64.0.0/10, so that many customers share one public IPv4 address",
    "line": 1209
   },
   {
-   "term": "link-local",
-   "def": "An address valid only on one network segment: 169.254.0.0/16 for IPv4, fe80::/10 for IPv6",
+   "term": "link-local address",
+   "def": "An address valid only on one network segment: 169.254.0.0/16 for IPv4, from which a host picks one itself when DHCP fails, and fe80::/10 for IPv6",
    "line": 1210
   },
   {

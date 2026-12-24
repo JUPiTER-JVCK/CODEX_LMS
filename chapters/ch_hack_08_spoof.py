@@ -226,16 +226,14 @@ for name in spoofed_identities(ARP_TABLE):
 ]
 
 terms = [
-    ('man-in-the-middle (MITM)', 'intercepting, and optionally altering, traffic between two parties who believe they are talking directly'),
-    ('ARP spoofing / ARP poisoning', 'sending a forged ARP reply so that a device updates its cache with the wrong hardware address'),
+    ('ARP spoofing (ARP poisoning)', 'sending a forged ARP reply so that a device updates its cache with the wrong hardware address, and traffic for an IP address goes to the attacker'),
     ('gratuitous ARP', 'an ARP reply sent without a matching request; most systems accept it anyway'),
     ('CAM table', 'a switch\'s table mapping MAC addresses to ports; its limited size is what MAC flooding tries to exhaust'),
     ('MAC flooding', 'overwhelming a switch\'s address table so that it falls back to broadcasting traffic to every port'),
     ('port security', 'a switch setting that limits how many MAC addresses a port may use'),
     ('rogue DHCP server', 'an unauthorised DHCP server answering requests on a network, often to hand out a forged gateway or DNS address'),
-    ('DHCP snooping', 'a switch feature that only allows DHCP replies from ports configured as trusted'),
+    ('DHCP snooping', 'a switch feature that only allows DHCP replies from ports configured as trusted, and records which address belongs to which port'),
     ('SSL stripping', 'silently downgrading a connection from HTTPS to HTTP so its content can be read; largely defeated by HSTS'),
-    ('HSTS', 'a header (and browser preload list) that makes a browser refuse to ever connect to a site over plain HTTP'),
     ('IP spoofing', 'putting a false source address in a packet; possible on UDP because there is no handshake to disprove it'),
     ('reflection / amplification attack', 'using a forged source address so a service\'s large reply floods a victim who never sent the request'),
     ('BCP 38', 'a best-practice standard: network operators drop outgoing packets whose source address could not be theirs'),

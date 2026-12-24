@@ -3224,16 +3224,6 @@
  ],
  "terms": [
   {
-   "term": "shebang",
-   "def": "First line of a script, `#!` plus an interpreter path, that tells the kernel how to run the file",
-   "line": 1438
-  },
-  {
-   "term": "exit status",
-   "def": "Number from 0 to 255 a command leaves behind; 0 means success",
-   "line": 1439
-  },
-  {
    "term": "positional parameter",
    "def": "An argument passed to a script or function, available as $1, $2 and so on",
    "line": 1440
@@ -3249,19 +3239,9 @@
    "line": 1442
   },
   {
-   "term": "glob qualifier",
-   "def": "zsh suffix in parentheses after a glob that filters matches by type, age, size or order",
-   "line": 1443
-  },
-  {
    "term": "trap",
    "def": "A command registered to run when the shell receives a signal or exits",
    "line": 1444
-  },
-  {
-   "term": "launchd",
-   "def": "The macOS service manager that starts and schedules jobs from property-list files",
-   "line": 1445
   },
   {
    "term": "cron",
@@ -3277,11 +3257,6 @@
    "term": "local variable",
    "def": "A variable limited to the function that declares it",
    "line": 1448
-  },
-  {
-   "term": "associative array",
-   "def": "A map from string keys to values, declared in zsh with typeset -A",
-   "line": 1449
   }
  ]
 }

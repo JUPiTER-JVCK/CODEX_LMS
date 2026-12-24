@@ -156,7 +156,7 @@ blocks = [
 CHAPTER = chapter('ml-unsup', 'Clusters, Components and Links',
                   'Find structure in data without labels, and learn how to doubt what you find.', 'ml-trees', 75,
                   ['Choose between k-means, DBSCAN and a mixture', 'Reduce many columns to a few', 'Rank the nodes of a network', 'Test whether a cluster is real'],
-                  blocks, [('k-means', 'grouping by repeatedly assigning points to the nearest centre and moving the centres'),
+                  blocks, [
                            ('DBSCAN', 'grouping by density, with a category for noise'),
                            ('expectation maximisation', 'alternating between soft assignments and refitting a model'),
                            ('principal component', 'a direction along which the data spread most'),

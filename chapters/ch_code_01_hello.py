@@ -253,7 +253,6 @@ terms = [
     ('statement', 'one instruction in a program'),
     ('comment', 'a note in the code that the computer ignores'),
     ('bug', 'a place where the instructions do not say what the programmer meant'),
-    ('debugging', 'finding and fixing bugs'),
     ('stepper', 'a tool that runs a program one line at a time so you can watch what it does'),
 ]
 

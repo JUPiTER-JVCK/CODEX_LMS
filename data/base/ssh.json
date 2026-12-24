@@ -540,7 +540,7 @@
    "cat": "net-remote",
    "os": "mac",
    "sum": "Load private keys into the running agent, list them, or remove them.",
-   "syntax": "ssh-add [-l] [-L] [-t seconds] [-d | -D] [--apple-use-keychain] [keyfile ...]",
+   "syntax": "ssh-add [-c] [-l] [-L] [-t seconds] [-d | -D] [--apple-use-keychain] [keyfile ...]",
    "how": [
     {
      "t": "p",
@@ -551,6 +551,11 @@
      "t": "p",
      "text": "On macOS `--apple-use-keychain` also saves the passphrase in your login Keychain so a later `AddKeysToAgent` can unlock the key without a prompt.",
      "line": 3
+    },
+    {
+     "t": "p",
+     "text": "`-D` removes every key, which is the right thing to do before you forward your agent to a host you are not sure about. A key added with `ssh-add -c` asks for confirmation (a GUI prompt) every time it is used, including when a remote host asks through a forwarded agent; that turns an invisible use of your key into one you see.",
+     "line": 5
     }
    ],
    "tags": [],
@@ -582,6 +587,10 @@
     {
      "f": "--apple-use-keychain",
      "d": "macOS: store the passphrase in the Keychain as well."
+    },
+    {
+     "f": "-c",
+     "d": "Ask for confirmation at every use of the key."
     }
    ],
    "examples": [
@@ -608,6 +617,14 @@
      "out": "",
      "anat": null,
      "line": 258
+    },
+    {
+     "kind": "ex",
+     "desc": "Load a key for one hour only, with confirmation on every use",
+     "code": "ssh-add -t 3600 -c ~/.ssh/id_ed25519",
+     "out": "",
+     "anat": null,
+     "line": 260
     }
    ],
    "gotchas": [
@@ -2868,7 +2885,7 @@
    "line": 1105
   },
   {
-   "term": "fingerprint",
+   "term": "fingerprint (SSH key)",
    "def": "Short SHA-256 hash of a public key, used to compare keys without reading all of it",
    "line": 1106
   },
@@ -2884,7 +2901,7 @@
   },
   {
    "term": "bastion",
-   "def": "A hardened server that is the single entry point to a private network",
+   "def": "A hardened, monitored server that is the single entry point to a private network, through which SSH connections to the other hosts are routed",
    "line": 1109
   },
   {

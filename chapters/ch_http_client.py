@@ -91,7 +91,7 @@ blocks = [
        'An address with no scheme (`example.com`, `localhost:8080`) is sent as `https://…`. That includes `localhost:8080`: a plain-http dev server needs its scheme typed, `http://localhost:8080`.',
        'A redirect is held to the same rule. If an `https://` address answers with a redirect to plain `http://` anywhere but this Mac, the redirect is not followed and you see the `3xx` itself. When a redirect crosses to another site (another scheme, host or port), the headers that carry credentials, `Authorization`, `Proxy-Authorization` and `Cookie`, are dropped before it is followed.',
        '**Certificate trust is the system’s, unchanged.** No pinning, no exceptions, no “ignore certificate errors”. An expired or self-signed certificate cannot be used to send a request. It can only be *looked at*, in [Network → Host Lookup → Check Certificate](#httpclient-explore/checkcert).'),
-    P('''Try the rules below. The same address is judged two ways: as something you typed, and as a link inside a page you fetched. Start with the preset that is already there, `https://127.1/admin`, and read both answers before you change anything. Then try `http://127.0.0.1:8000/`, `http://localhost./x` and `http://127.1:8000/`: three ways to write this machine, and only the first is on the plain-http list.'''),
+    P('''Try the rules below. The same address is judged two ways: as something you typed, and as a link inside a page you fetched. Start with the preset that is already there, `https://127.1/admin`, and read both answers before you change anything. Then try `http://127.0.0.1:8000/`, `http://localhost./x` and `http://127.1:8000/`: three ways to write this machine, and only the first is on the plain-http list: the client sends plain http only to a host written exactly `localhost`, `127.0.0.1` or `::1`.'''),
     WIDGET('hcpolicy'),
     CALLOUT('why', 'Why no “ignore certificate errors”',
             'Turning off certificate checking is one of the most common ways encryption is quietly thrown away in real software: `curl -k`, `requests.get(url, verify=False)` and `NODE_TLS_REJECT_UNAUTHORIZED=0` are pasted into a script to get past an error, and then stay there when the script is promoted. '
@@ -536,18 +536,10 @@ terms = [
     ('collection', 'a folder of .http files holding related requests, kept in a repository and opened by other editors too'),
     ('.http file', 'a plain-text file of requests (###, a method and address, headers, a blank line, a body) shared by JetBrains’ HTTP Client and VS Code’s REST Client'),
     ('environment', 'a named set of values (dev, prod) from http-client.env.json that fills in a request’s variables'),
-    ('variable', 'a name in double braces that is filled in at send time; a name with no value stops the request'),
+    ('variable (Web Studio)', 'a name in double braces that is filled in at send time; a name with no value stops the request'),
     ('request chaining', 'using a value from an earlier response in a later request, such as a login token'),
     ('secret variable', 'a variable whose value is kept in the Keychain and sent only to the hosts listed for it'),
-    ('idempotent', 'a request that has the same effect whether it is sent once or many times, such as GET, PUT and DELETE'),
-    ('loopback', 'the address of this machine itself (127.0.0.0/8 and ::1); the client sends plain http only to a host written exactly localhost, 127.0.0.1 or ::1'),
-    ('SSRF', 'server-side request forgery: making a server or a tool fetch an address of the attacker’s choosing, often an internal one'),
-    ('DNS rebinding', 'a name that resolves to a public address when checked and to a private one when used'),
-    ('SNI', 'Server Name Indication: the host name a client sends in the TLS handshake so the server can choose the right certificate'),
-    ('HSTS', 'a header that tells a browser to use https only for a site, for a stated time'),
-    ('CSP', 'Content-Security-Policy: a header that lists where a page may load scripts, frames and other content from'),
     ('clickjacking', 'framing a page invisibly under another page’s button; stopped by X-Frame-Options or frame-ancestors'),
-    ('Certificate Transparency', 'public, append-only logs of issued certificates; a certificate may carry timestamps showing it was logged'),
 ]
 
 CHAPTER = chapter('httpclient', 'Web Studio: Requests',

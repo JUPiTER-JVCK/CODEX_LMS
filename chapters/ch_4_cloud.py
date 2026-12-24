@@ -409,7 +409,7 @@ terms = [
     ('VPC', 'virtual private cloud: a private network in a region, divided into subnets'),
     ('security group', 'a stateful, allow-only firewall attached to cloud instances'),
     ('NAT gateway', 'lets private instances make outbound connections without accepting inbound ones'),
-    ('IAM', 'identity and access management: principals, policies and the rules that evaluate requests'),
+    ('IAM (identity and access management)', "a cloud provider's system of principals (users and roles), policies and the rules that decide who may do what to which resource"),
     ('least privilege', 'granting only the permissions a task needs, on only the resources it needs'),
     ('infrastructure as code', 'describing cloud resources in versioned files that a tool such as Terraform applies'),
 ]

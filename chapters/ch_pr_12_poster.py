@@ -90,7 +90,6 @@ CHAPTER = chapter('pr-poster', 'B12: Draw a File',
                   'A program that turns any PNG, GIF, WAV, ZIP or ELF file into a poster, and finds what stands behind its end.', 'pr-siem', 150,
                   ['Write a parser that records what it reads', 'Prove that no byte is missing', 'Draw with SVG', 'Cope with damaged files'],
                   blocks, [('parser', 'a program that turns bytes into fields with a meaning'),
-                           ('chunk', 'a piece of a file with a type and a length in front'),
                            ('trailing data', 'bytes behind the official end of a file'),
-                           ('SVG', 'a picture format made of text that describes shapes')],
+                           ],
                   part='proj', file='43p-1-12-poster.gm', section=SECTION)

@@ -34,7 +34,7 @@ blocks = [
 CHAPTER = chapter('posters', 'Poster Gallery: File Formats',
                   f'{len(INDEX)} file formats, drawn byte by byte by Ange Albertini.', 'wireshark-ref', 30,
                   ['Recognise the building plan of a file', 'Compare formats of the same kind', 'Find places where something could hide'],
-                  blocks, [('signature', 'fixed bytes at a known place by which a format can be recognised'),
-                           ('header', 'the first part of a file, which describes the rest'),
+                  blocks, [
+                           ('header (file)', 'the first part of a file, which describes the rest'),
                            ('footer', 'the last part of a file, which some formats are read from')],
                   level='basics', part='ref', file='90b-posters.gm')

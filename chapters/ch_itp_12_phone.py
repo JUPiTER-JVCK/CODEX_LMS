@@ -179,10 +179,10 @@ blocks = [
 ]
 
 terms = [
-    ('write-ahead log (WAL)', 'a second file next to a SQLite database that holds the newest changes until they are merged'),
-    ('epoch', 'the moment from which a system counts time'),
+    ('write-ahead log (SQLite WAL file)', 'a second file next to a SQLite database that holds the newest changes until they are merged'),
+    ('epoch (time)', 'the moment from which a system counts time'),
     ('free page', 'a page of a database that no longer belongs to any table and still contains its old bytes'),
-    ('immutable', 'a promise to SQLite that a file will not change, so that it neither writes nor looks at the log'),
+    ('immutable (SQLite)', 'a promise to SQLite that a file will not change, so that it neither writes nor looks at the log'),
     ('scope of consent', 'what the owner of the data has allowed you to look at'),
 ]
 

@@ -288,7 +288,6 @@ grep "^$top " access.log | awk '{print $7}' | sort | uniq -c | sort -rn''',
 terms = [
     ('active reconnaissance', 'learning about a target by sending it traffic: scans, connections and requests'),
     ('enumeration', 'extracting detailed information from a service: version, users, shares, paths and settings'),
-    ('banner', 'text a service sends when you connect, usually naming the product and version'),
     ('banner grabbing', 'connecting to a port to read what the service announces'),
     ('backported fix', 'a security patch applied to an old version by a distribution, so the version number does not change'),
     ('directory brute force', 'requesting many paths from a wordlist and keeping the ones that exist'),
@@ -296,7 +295,6 @@ terms = [
     ('null session', 'an anonymous connection to a Windows or Samba service, with no user name or password'),
     ('community string', 'the shared "password" of SNMP versions 1 and 2c, sent in clear text'),
     ('SNMP', 'Simple Network Management Protocol: reads (and sometimes sets) the configuration of network devices'),
-    ('mDNS / Bonjour', 'multicast DNS: devices announce their names and services on the local network'),
     ('false positive', 'something flagged that is not a real finding'),
     ('playbook', 'a standard list of first steps for each kind of service'),
 ]

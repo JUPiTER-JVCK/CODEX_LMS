@@ -107,7 +107,7 @@ CHAPTER = chapter('sec-detect', 'Detection: Notice in Time',
                   blocks, [('detection rule', 'a description of events that should raise an alarm'),
                            ('SIEM', 'a system that collects events from many machines and searches for combinations'),
                            ('Sigma', 'an open text format for detection rules'),
-                           ('password spraying', 'trying one common password on many accounts'),
+                           ('password spraying', 'trying one or a few common passwords on many accounts, to stay under lockout limits'),
                            ('honeypot', 'a decoy that nobody has a legitimate reason to touch'),
                            ('pyramid of pain', 'a ranking of traces by how much it costs an attacker to change them')],
                   part='sec', file='42.12-detect.gm')

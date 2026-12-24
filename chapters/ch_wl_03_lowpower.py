@@ -460,7 +460,7 @@ terms = [
     ('CSMA/CA', 'listen first, wait a random time, then send'),
     ('APS', 'the Zigbee layer that addresses endpoints and clusters'),
     ('ZCL', 'Zigbee Cluster Library: the common commands and attributes'),
-    ('dispatch', 'the first byte of a 6LoWPAN frame, which says what follows'),
+    ('dispatch (6LoWPAN)', 'the first byte of a 6LoWPAN frame, which says what follows'),
 ]
 
 CHAPTER = chapter('lowpower', 'Zigbee, Thread and Matter',

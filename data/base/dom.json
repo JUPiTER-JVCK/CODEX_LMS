@@ -3556,18 +3556,13 @@
    "line": 2089
   },
   {
-   "term": "attribute",
-   "def": "A name/value string pair written in the markup, read with getAttribute",
-   "line": 2090
-  },
-  {
-   "term": "property",
+   "term": "property (DOM)",
    "def": "A field on the JavaScript element object; some reflect attributes, others (value, checked) hold live state",
    "line": 2091
   },
   {
-   "term": "XSS",
-   "def": "Cross-site scripting: attacker-controlled data parsed as markup or code inside your page's origin",
+   "term": "cross-site scripting (XSS)",
+   "def": "attacker-controlled data parsed as markup or code inside your page's origin, so that it runs in another user's browser; reflected, stored or DOM-based",
    "line": 2092
   },
   {

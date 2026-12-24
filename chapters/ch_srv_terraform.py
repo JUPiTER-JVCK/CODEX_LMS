@@ -298,6 +298,6 @@ CHAPTER = chapter('terraform', 'Terraform and OpenTofu: Infrastructure as Code',
                            ('moved block', 'a declaration mapping an earlier address to its new location'),
                            ('state lock', 'coordination that prevents concurrent writers from updating the same state'),
                            ('state', 'the stored binding between a resource address and a real object'),
-                           ('drift', 'an observed difference caused by a change outside configuration'),
+                           ('drift (infrastructure)', 'an observed difference caused by a change outside configuration'),
                            ('plan', 'the tool’s proposal for changes before applying')],
                   part='srv', file='40a-terraform.gm')

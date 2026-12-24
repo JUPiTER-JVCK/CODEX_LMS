@@ -3770,16 +3770,6 @@
    "line": 2148
   },
   {
-   "term": "hash table",
-   "def": "The structure behind dict and set: items stored at a position computed from their hash for constant-time lookup",
-   "line": 2149
-  },
-  {
-   "term": "alias",
-   "def": "A second name bound to the same object; changes through one name are visible through the other",
-   "line": 2150
-  },
-  {
    "term": "shallow copy",
    "def": "A new outer container whose items are the same objects as the original's",
    "line": 2151
@@ -3803,11 +3793,6 @@
    "term": "generator expression",
    "def": "A comprehension in round brackets that yields items lazily and can be consumed once",
    "line": 2155
-  },
-  {
-   "term": "stable sort",
-   "def": "A sort that keeps equal items in their original relative order",
-   "line": 2156
   },
   {
    "term": "key function",

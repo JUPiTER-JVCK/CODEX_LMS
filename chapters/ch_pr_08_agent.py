@@ -120,7 +120,5 @@ CHAPTER = chapter('pr-agent', 'B08: An Assistant on a Leash',
                   'A helper on your own computer that reads freely, asks before it changes anything, and cannot be talked into sending your data away.', 'pr-digits', 210,
                   ['Write the loop of an agent with limits and a log', 'Make tools from functions', 'Separate reading, changing and sending', 'Test permissions without a model and usefulness with one'],
                   blocks, [('agent loop', 'asking the model, carrying out its wishes, returning the results, until it answers'),
-                           ('tool schema', 'the description of a function that the model gets to see'),
-                           ('lethal trifecta', 'private data, foreign text and a way out in the same agent'),
                            ('taint', 'the mark that foreign text has been read, which restricts everything that follows')],
                   part='proj', file='43p-1-08-agent.gm', section=SECTION)

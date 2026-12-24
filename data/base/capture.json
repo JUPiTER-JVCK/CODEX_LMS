@@ -1690,7 +1690,7 @@
  "terms": [
   {
    "term": "pcap",
-   "def": "The standard file format for captured packets, read by tcpdump, Wireshark and tshark",
+   "def": "The standard file format for captured packets, read by tcpdump, Wireshark and tshark; its classic form is a 24-byte header and one record per captured frame",
    "line": 885
   },
   {
@@ -1722,21 +1722,6 @@
    "term": "RST",
    "def": "TCP flag that aborts or refuses a connection",
    "line": 892
-  },
-  {
-   "term": "sequence number",
-   "def": "Counter of bytes in a TCP stream, used to order data and acknowledge it",
-   "line": 893
-  },
-  {
-   "term": "ARP",
-   "def": "Address Resolution Protocol: asks \"who has this IP?\" on the local network to learn the MAC address",
-   "line": 894
-  },
-  {
-   "term": "SNI",
-   "def": "The server name sent in clear text in a TLS ClientHello",
-   "line": 895
   },
   {
    "term": "pktap",

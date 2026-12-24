@@ -1596,11 +1596,6 @@
  ],
  "terms": [
   {
-   "term": "package",
-   "def": "A folder of Python modules with an `__init__.py` that you can import by name",
-   "line": 1428
-  },
-  {
    "term": "src layout",
    "def": "Project layout with the package under `src/`, so tests import the installed copy",
    "line": 1429
@@ -1611,34 +1606,14 @@
    "line": 1430
   },
   {
-   "term": "entry point",
-   "def": "A name in `[project.scripts]` that becomes a command and points at a function",
-   "line": 1431
-  },
-  {
-   "term": "editable install",
-   "def": "`pip install -e`: links the project into the environment so edits apply without reinstalling",
-   "line": 1432
-  },
-  {
    "term": "subparser",
    "def": "An argparse parser for one subcommand, with its own options",
    "line": 1433
   },
   {
-   "term": "fixture",
-   "def": "A pytest helper object created for a test and cleaned up after it",
-   "line": 1434
-  },
-  {
    "term": "parametrized test",
    "def": "One test function run repeatedly with different inputs",
    "line": 1435
-  },
-  {
-   "term": "exit status",
-   "def": "The integer a process returns to the shell: 0 means success",
-   "line": 1436
   },
   {
    "term": "release check",

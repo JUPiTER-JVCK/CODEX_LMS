@@ -2926,11 +2926,6 @@
    "line": 2559
   },
   {
-   "term": "REPL",
-   "def": "Read-eval-print loop: the interactive prompt you get from `node` with no arguments",
-   "line": 2560
-  },
-  {
    "term": "ASI",
    "def": "Automatic semicolon insertion: the parser's rule for ending statements at some line breaks",
    "line": 2561
@@ -2974,11 +2969,6 @@
    "term": "truthy",
    "def": "A value that counts as true in a condition; in JavaScript everything except eight falsy values",
    "line": 2569
-  },
-  {
-   "term": "template literal",
-   "def": "A backtick string that can span lines and interpolate expressions with ${...}",
-   "line": 2570
   }
  ]
 }

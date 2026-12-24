@@ -127,8 +127,6 @@ blocks = [
 ]
 
 terms = [
-    ('time to first byte', 'the time from the request to the first byte of the answer; mostly the thinking time of the server'),
-    ('waterfall', 'the picture of all files of a page along a line of time'),
     ('median', 'the middle value: half of all measurements are quicker, half slower'),
     ('contention', 'waiting for something that only one can use at a time'),
 ]

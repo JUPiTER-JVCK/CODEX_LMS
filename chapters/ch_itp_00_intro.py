@@ -113,11 +113,9 @@ blocks = [
 ]
 
 terms = [
-    ('scope', 'the written limit of what you may examine or touch in a piece of work, agreed before you start'),
     ('evidence', 'the files, captures, logs and notes a finding rests on, kept unchanged and identified by their hashes'),
     ('chain of custody', 'the record of who had a piece of evidence, when, and what they did with it'),
     ('triage', 'deciding quickly what needs attention first, before a full examination'),
-    ('finding', 'one fact you can show, what it means, and what should be done about it'),
 ]
 
 CHAPTER = chapter('itp-intro', 'Field Projects: How They Work',

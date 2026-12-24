@@ -319,5 +319,5 @@ CHAPTER = chapter('sql', 'SQL and Relational Databases',
                            ('aggregate', 'a function that summarises a set of values, such as COUNT or SUM'),
                            ('foreign key', 'a constraint that references a key in another row'),
                            ('window function', 'a calculation over related rows that retains each row'),
-                           ('transaction', 'a unit of work that commits or rolls back together')],
+                           ],
                   part='data', file='28.02-sql.gm')

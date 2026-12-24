@@ -583,7 +583,7 @@
    ],
    "see": [
     "socket.connect()",
-    "nc -vz"
+    "nc"
    ],
    "flags": [],
    "examples": [
@@ -2610,11 +2610,6 @@
  ],
  "terms": [
   {
-   "term": "socket",
-   "def": "The kernel's endpoint for network communication, used through a file descriptor",
-   "line": 1601
-  },
-  {
    "term": "listening socket",
    "def": "A server socket in the LISTEN state that only accepts new connections",
    "line": 1602
@@ -2623,11 +2618,6 @@
    "term": "backlog",
    "def": "The kernel queue of connections that finished the handshake but have not been accepted",
    "line": 1603
-  },
-  {
-   "term": "TIME_WAIT",
-   "def": "TCP state after closing in which the port pair lingers to absorb late packets",
-   "line": 1604
   },
   {
    "term": "SO_REUSEADDR",
@@ -2673,11 +2663,6 @@
    "term": "raw socket",
    "def": "A socket that gives access to packet headers; needs root",
    "line": 1613
-  },
-  {
-   "term": "banner",
-   "def": "Text a service sends on connect that identifies it",
-   "line": 1614
   }
  ]
 }

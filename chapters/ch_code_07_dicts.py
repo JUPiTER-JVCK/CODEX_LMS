@@ -299,7 +299,7 @@ blocks = [
 terms = [
     ('dictionary', 'a collection that stores values under keys so you can look them up by name; dict in Python'),
     ('object (JavaScript)', 'the everyday JavaScript kind of dictionary: named properties with values'),
-    ('key', 'the label you use to look a value up'),
+    ('key (dictionary)', 'the label you use to look a value up'),
     ('entry', 'one key and its value'),
     ('KeyError', 'the Python error for asking a dictionary for a key it does not have'),
     ('default value', 'a value used when a key is missing'),

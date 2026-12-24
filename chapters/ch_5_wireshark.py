@@ -891,14 +891,11 @@ blocks += [
 
 terms = [
     ('display filter', 'a Wireshark expression that hides packets for which it is false; fields, protocols, comparisons and logic'),
-    ('capture filter', 'a BPF expression applied while capturing; packets it rejects are never saved'),
     ('dissector', 'the Wireshark code that decodes one protocol and produces its fields'),
     ('ChmodBPF', 'the macOS launch daemon that lets members of access_bpf capture without root'),
     ('ring buffer', 'a set of capture files of fixed size where the oldest is overwritten'),
     ('half-open scan', 'a port scan that sends SYN and answers SYN, ACK with RST, never completing the connection'),
-    ('ARP spoofing', 'sending forged ARP replies so traffic for one IP address goes to the attacker\'s MAC'),
     ('DNS exfiltration', 'smuggling data out of a network by encoding it in DNS query names'),
-    ('SNI', 'Server Name Indication: the host name in the TLS ClientHello, visible to observers'),
     ('JA4', 'a fingerprint of a TLS client computed from its ClientHello, used to identify client software'),
     ('SSLKEYLOGFILE', 'environment variable that makes clients write TLS session secrets so Wireshark can decrypt their traffic'),
     ('Lua dissector', 'a short script that teaches Wireshark a protocol: a name, a details tree and filterable fields, loaded at start-up or with -X lua_script'),

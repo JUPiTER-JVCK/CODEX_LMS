@@ -726,17 +726,13 @@ terms = [
     ('filtered', 'a port state: no answer or an ICMP refusal, so a filter hides the real state'),
     ('open|filtered', 'a state nmap uses when silence could mean either an open port or a dropped probe'),
     ('ARP scan', 'host discovery on a local Ethernet segment using ARP requests, which hosts cannot ignore'),
-    ('banner', 'text a service sends when you connect, usually naming the program and version'),
     ('version detection', 'identifying the program and version behind a port by talking to it (-sV)'),
     ('OS fingerprinting', 'guessing a host\'s operating system from the way its TCP/IP stack answers odd packets (-O)'),
     ('CPE', 'Common Platform Enumeration: a standard name for a product and version, used to look up vulnerabilities'),
     ('NSE', 'the Nmap Scripting Engine: Lua scripts for discovery, auditing and exploitation, grouped in categories'),
     ('timing template', 'one of -T0 to -T5, a bundle of delays and retries that sets how fast nmap runs'),
-    ('baseline', 'a saved scan of a known-good network, used to spot change later'),
     ('ndiff', 'a tool shipped with nmap that compares two XML scans and shows what changed'),
     ('idle scan', 'a stealthy scan that infers a target\'s open ports from a third host\'s predictable IP ID counter (-sI)'),
-    ('scope', 'the written list of what you may test, when and how'),
-    ('attack surface', 'everything on a system or network that an outsider can reach and try to abuse'),
 ]
 
 CHAPTER = chapter('nmap', 'Scanning with Nmap',

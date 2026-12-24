@@ -140,7 +140,7 @@ CHAPTER = chapter('sec-memory', 'Memory Safety: Thirty-Eight Years of One Bug',
                            ('NX / W^X', 'the rule that memory is writable or executable, not both'),
                            ('return-oriented programming', 'building an attack out of short pieces of existing code'),
                            ('ASLR', 'loading programs and libraries at random addresses'),
-                           ('canary', 'a random value in front of the return address that reveals an overflow'),
+                           ('canary (stack)', 'a random value in front of the return address that reveals an overflow'),
                            ('shadow stack', 'a protected second copy of return addresses'),
                            ('address sanitizer', 'a compiler option that stops a program at the first bad memory access')],
                   part='sec', file='42.07-memory.gm')

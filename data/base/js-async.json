@@ -1312,7 +1312,7 @@
  ],
  "terms": [
   {
-   "term": "event loop",
+   "term": "event loop (JavaScript)",
    "def": "The mechanism that runs queued callbacks one at a time whenever the call stack is empty",
    "line": 2500
   },

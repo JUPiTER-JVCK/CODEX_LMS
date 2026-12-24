@@ -676,13 +676,11 @@ blocks += [
 
 terms = [
     ('server', 'a process that listens on an address and port and answers requests from clients'),
-    ('bind address', 'the local address a listening socket accepts connections on: 127.0.0.1 for this machine only, 0.0.0.0 for every interface'),
     ('daemon', 'a long-running background process, usually started and supervised by the service manager'),
-    ('launchd', 'the macOS service manager and process 1; runs LaunchAgents and LaunchDaemons from plists'),
     ('systemd', 'the Linux service manager and process 1 on most distributions; runs units such as services and timers'),
     ('WSGI', 'the Python standard interface (PEP 3333) between a web server and an application function'),
     ('reverse proxy', 'a server that accepts client connections and forwards requests to applications behind it'),
-    ('upstream', 'in nginx, the application server a request is forwarded to'),
+    ('upstream (nginx)', 'in nginx, the application server a request is forwarded to'),
     ('502 Bad Gateway', 'status sent by a proxy when it cannot get a valid response from the upstream'),
     ('504 Gateway Timeout', 'status sent by a proxy when the upstream does not answer in time'),
     ('access log', 'one line per request: client, time, request line, status, size, referrer and user agent'),

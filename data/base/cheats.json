@@ -4843,41 +4843,5 @@
    "line": 1077
   }
  ],
- "terms": [
-  {
-   "term": "CIDR",
-   "def": "Classless Inter-Domain Routing, the /n prefix notation for networks",
-   "line": 1079
-  },
-  {
-   "term": "octal mode",
-   "def": "a chmod value where each digit sums read 4, write 2 and execute 1",
-   "line": 1080
-  },
-  {
-   "term": "ephemeral port",
-   "def": "a high, temporary source port the OS assigns to an outgoing connection",
-   "line": 1081
-  },
-  {
-   "term": "idempotent",
-   "def": "an operation that has the same effect whether run once or many times",
-   "line": 1082
-  },
-  {
-   "term": "venv",
-   "def": "a per-project folder holding its own Python interpreter link and installed packages",
-   "line": 1083
-  },
-  {
-   "term": "wildcard mask",
-   "def": "the inverse of a subnet mask, used in access lists",
-   "line": 1084
-  },
-  {
-   "term": "exit status",
-   "def": "the number a program leaves behind when it ends; 0 means success",
-   "line": 1
-  }
- ]
+ "terms": []
 }

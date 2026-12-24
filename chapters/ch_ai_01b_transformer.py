@@ -216,7 +216,7 @@ blocks = [
 CHAPTER = chapter('ai-transformer', 'Inside a Transformer',
                   'Open a working language model in this page: tokens, attention, layers, and how it learned.', 'ai-foundations', 85,
                   ['Follow a token from text to numbers and back', 'Count the weights of a model', 'Write one attention head', 'Read a training curve and tell learning from memorising'],
-                  blocks, [('embedding', 'the row of numbers that stands for a token'),
+                  blocks, [
                            ('attention head', 'one mechanism that lets each token collect content from earlier tokens'),
                            ('attention', 'a weighted mixture of values based on query and key comparisons'),
                            ('causal mask', 'the rule that a token cannot see later tokens'),

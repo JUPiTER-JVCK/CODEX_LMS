@@ -141,7 +141,6 @@ CHAPTER = chapter('sec-threat', 'Threat Modelling: Think Before You Build',
                            ('attack surface', 'everything an attacker can try to interact with: open ports, software, accounts, people'),
                            ('trust boundary', 'a line across which data come from somebody you do not control'),
                            ('STRIDE', 'six kinds of threat: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege'),
-                           ('least privilege', 'giving each part only the rights it needs'),
                            ('fail closed', 'refusing when a check cannot be carried out'),
                            ('abuse story', 'a requirement written from the attacker’s point of view')],
                   part='sec', file='42.04-threat.gm')

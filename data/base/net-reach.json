@@ -1979,7 +1979,7 @@
    "line": 741
   },
   {
-   "term": "round-trip time",
+   "term": "round-trip time (RTT)",
    "def": "The time between sending a probe and receiving its reply",
    "line": 742
   },

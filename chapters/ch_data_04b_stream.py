@@ -153,7 +153,7 @@ blocks = [
 CHAPTER = chapter('data-stream', 'Streams and Sketches: Too Much to Keep',
                   'Answer questions about endless data in one pass, with a few kilobytes and a known error.', 'datamining', 100,
                   ['Tell event time from arrival time', 'Choose a sketch for a question and name its error', 'Merge summaries from several machines', 'Publish statistics without exposing people'],
-                  blocks, [('stream', 'data that arrive without end and are seen once'),
+                  blocks, [('stream (data)', 'data that arrive without end and are seen once'),
                            ('watermark', 'a stream processor’s statement that nothing older is expected'),
                            ('sketch', 'a small summary that answers one kind of question approximately'),
                            ('Bloom filter', 'a bit array that can say “certainly not” or “probably” about membership'),

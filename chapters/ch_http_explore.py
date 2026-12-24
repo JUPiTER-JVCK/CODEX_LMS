@@ -622,21 +622,13 @@ blocks = [
 ]
 
 terms = [
-    ('robots.txt', 'a public file in which a site asks crawlers to avoid certain paths. A request, not access control; defined in RFC 9309'),
     ('sitemap', 'an XML file listing the URLs a site wants found; up to 50,000 URLs or 50 MB uncompressed per file, tied together by an index'),
     ('crawl delay', 'the pause a polite crawler leaves between requests to one site'),
     ('orphan page', 'a page that is declared (in a sitemap) but not linked from any other page'),
     ('CSV injection', 'putting a spreadsheet formula in an exported cell, so that opening the file runs it'),
-    ('prompt injection', 'text in the data a model reads that is written to give the model orders'),
-    ('link-local address', 'an address valid on one network segment only (169.254.0.0/16, fe80::/10); also where cloud servers keep their metadata'),
-    ('carrier-grade NAT', 'a provider sharing one public IPv4 address among many customers; uses the 100.64.0.0/10 range'),
     ('PTR record', 'a reverse-DNS record that maps an address to a name; set by the network’s owner'),
-    ('ASN', 'autonomous system number: the number of a network that announces address blocks to the internet'),
     ('RIR', 'regional internet registry: ARIN, RIPE NCC, APNIC, LACNIC or AFRINIC, which delegate address blocks'),
     ('MMDB', 'MaxMind DB: a compact file format for IP-to-location and IP-to-network databases that can be read locally'),
-    ('split DNS', 'answering a name differently inside a network (such as over a VPN) and outside it'),
-    ('ALPN', 'the part of the TLS handshake in which client and server agree on the application protocol, such as h2 or http/1.1'),
-    ('Encrypted Client Hello', 'a TLS feature that encrypts the server name in the handshake; advertised in an HTTPS DNS record'),
 ]
 
 CHAPTER = chapter('httpclient-explore', 'Web Studio: Extract, Site Explorer and Host Lookup',

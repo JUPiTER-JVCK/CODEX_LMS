@@ -2261,34 +2261,14 @@
  ],
  "terms": [
   {
-   "term": "block",
-   "def": "The indented group of statements that belongs to a line ending in a colon",
-   "line": 1692
-  },
-  {
    "term": "guard clause",
    "def": "An early `return` or `continue` that handles an unusual case so the main logic stays unindented",
    "line": 1693
   },
   {
-   "term": "parameter",
-   "def": "A name in a function definition that receives a value when the function is called",
-   "line": 1694
-  },
-  {
-   "term": "argument",
-   "def": "A value passed to a function in a call",
-   "line": 1695
-  },
-  {
    "term": "default argument",
    "def": "A parameter value used when the caller omits it; evaluated once, at definition time",
    "line": 1696
-  },
-  {
-   "term": "scope",
-   "def": "The region of a program in which a name is visible",
-   "line": 1697
   },
   {
    "term": "LEGB",
@@ -2297,7 +2277,7 @@
   },
   {
    "term": "closure",
-   "def": "An inner function that remembers variables of the function that created it",
+   "def": "An inner function that remembers variables of the function that created it, even after that function has returned",
    "line": 1699
   },
   {
@@ -2309,11 +2289,6 @@
    "term": "recursion",
    "def": "A function calling itself, which needs a base case to stop",
    "line": 1701
-  },
-  {
-   "term": "exit status",
-   "def": "The number a program returns to the shell: 0 for success, non-zero for failure",
-   "line": 1702
   },
   {
    "term": "sys.argv",

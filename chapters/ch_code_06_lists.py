@@ -289,7 +289,7 @@ terms = [
     ('length', 'how many items a list has; len(xs) in Python, xs.length in JavaScript'),
     ('iterate', 'to go through the items of a collection one at a time'),
     ('filter', 'build a new list from the items that pass a test'),
-    ('alias', 'a second name that refers to the same list instead of a copy'),
+    ('alias (programming)', 'a second name that refers to the same list or object instead of a copy; changes through one name are visible through the other'),
     ('copy', 'a new, independent list with the same items'),
     ('nested list', 'a list that contains other lists'),
 ]

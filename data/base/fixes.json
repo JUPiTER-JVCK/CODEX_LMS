@@ -1594,26 +1594,6 @@
  ],
  "terms": [
   {
-   "term": "PEP 668",
-   "def": "the Python standard that lets a distribution mark an interpreter as externally managed so pip will not modify it",
-   "line": 728
-  },
-  {
-   "term": "TCC",
-   "def": "Transparency, Consent and Control, the macOS system that gates app access to private folders and devices",
-   "line": 729
-  },
-  {
-   "term": "SIP",
-   "def": "System Integrity Protection, which keeps system folders read-only even for root",
-   "line": 730
-  },
-  {
-   "term": "Gatekeeper",
-   "def": "the macOS check that verifies downloaded apps before first launch",
-   "line": 731
-  },
-  {
    "term": "quarantine attribute",
    "def": "the extended attribute `com.apple.quarantine` set on downloaded files",
    "line": 732
@@ -1622,11 +1602,6 @@
    "term": "CRLF",
    "def": "the two-byte Windows line ending, carriage return plus line feed",
    "line": 733
-  },
-  {
-   "term": "known_hosts",
-   "def": "the file where SSH records each server's public key",
-   "line": 734
   }
  ]
 }

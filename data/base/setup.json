@@ -207,101 +207,9 @@
    "line": 78
   },
   {
-   "t": "cmd",
-   "name": "echo (first look)",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Print its arguments to the terminal, separated by single spaces, followed by a newline.",
-   "syntax": "echo [-n] [-e] [-E] [string ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`echo` is the simplest way to see what the shell has done to your command line. The shell expands variables (`$HOME`), command substitutions (`$(date)`), tildes and wildcards first, then passes the finished words to `echo`, which prints them. Because the shell splits the line into words before `echo` runs, multiple spaces between words collapse into one unless the argument is quoted.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "In zsh, `echo` is a builtin that interprets backslash escapes (`\\n`, `\\t`) by default. Other shells and the separate `/bin/echo` program differ, so use `printf` when a script has to behave identically everywhere.",
-     "line": 3
-    }
-   ],
-   "tags": [],
-   "see": [
-    "printf",
-    "echo $?"
-   ],
-   "flags": [
-    {
-     "f": "-n",
-     "d": "Do not print the trailing newline."
-    },
-    {
-     "f": "-e",
-     "d": "Interpret backslash escapes (already the default in zsh; accepted for bash compatibility)."
-    },
-    {
-     "f": "-E",
-     "d": "Do not interpret backslash escapes, printing `\\n` literally."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Print a variable and a command's output in one line",
-     "code": "echo \"Today is $(date +%A) and I am $USER\"",
-     "out": "",
-     "anat": null,
-     "line": 92
-    },
-    {
-     "kind": "ex",
-     "desc": "See exactly what a wildcard expands to",
-     "code": "echo ~/lab/*.txt",
-     "out": "",
-     "anat": null,
-     "line": 94
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show each folder in PATH on its own line",
-     "code": "echo \"$PATH\" | tr ':' '\\n'",
-     "out": "",
-     "anat": null,
-     "line": 96
-    },
-    {
-     "kind": "pipe",
-     "desc": "Create a small file from a pipeline, then count its lines",
-     "code": "echo \"host=example.com\" | tee {{outfile}} | wc -l",
-     "out": "",
-     "anat": [
-      {
-       "tok": "echo",
-       "exp": "the builtin that prints"
-      },
-      {
-       "tok": "\"$PATH\"",
-       "exp": "the variable's value, quoted so it stays one word"
-      },
-      {
-       "tok": "|",
-       "exp": "connect stdout to the next command's stdin"
-      },
-      {
-       "tok": "tr ':' '\\n'",
-       "exp": "replace every colon with a newline"
-      }
-     ],
-     "line": 98
-    }
-   ],
-   "gotchas": [
-    "Unquoted `echo $PATH` and quoted `echo \"$PATH\"` look the same, but quoting matters as soon as a value contains spaces or wildcard characters.",
-    "Whether `-e` and backslash escapes work depends on the shell and on whether you run the builtin or the separate `/bin/echo` program. A script that must behave the same everywhere should use `printf`."
-   ],
-   "notes": [],
-   "line": 80,
-   "id": "echo-first"
+   "t": "p",
+   "text": "`echo` prints its words after the shell has expanded them; [the card for `echo`](#zsh-basics/cmd-echo) has its flags and quirks.",
+   "line": 80
   },
   {
    "t": "h",
@@ -1673,19 +1581,9 @@
    "line": 693
   },
   {
-   "term": "login shell",
-   "def": "A shell started as the first shell of a session; it reads ~/.zprofile at startup",
-   "line": 694
-  },
-  {
-   "term": "PATH",
+   "term": "PATH (environment variable)",
    "def": "The list of folders, separated by colons, that the shell searches for a command",
    "line": 695
-  },
-  {
-   "term": "virtual environment",
-   "def": "A project-private folder holding its own Python interpreter and installed packages",
-   "line": 696
   },
   {
    "term": "PyCharm",
@@ -1701,11 +1599,6 @@
    "term": "here-document",
    "def": "Shell syntax (<<MARK) that feeds the following lines to a command as input",
    "line": 699
-  },
-  {
-   "term": "PEP 668",
-   "def": "The Python rule that stops pip from changing a system-managed Python; use a virtual environment",
-   "line": 700
   },
   {
    "term": "working directory",

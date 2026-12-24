@@ -101,6 +101,5 @@ CHAPTER = chapter('pr-digits', 'B07: Teach a Page to Read Digits',
                   ['Train a network and examine it honestly', 'Make training data harder on purpose', 'Carry a model from Python to JavaScript', 'Prepare the input exactly as in training'],
                   blocks, [('MNIST', 'a classic collection of 70,000 handwritten digits'),
                            ('augmentation', 'changing training examples at random in ways that do not change the answer'),
-                           ('quantisation', 'storing weights with fewer bits'),
                            ('training–serving skew', 'a difference between how data are prepared in training and in use')],
                   part='proj', file='43p-1-07-digits.gm', section=SECTION)

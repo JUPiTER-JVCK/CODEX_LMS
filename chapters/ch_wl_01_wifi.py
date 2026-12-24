@@ -398,7 +398,6 @@ tshark -r wifi-wpa2.pcap -Y 'wlan.fc.type_subtype == 0x000c' -T fields -e frame.
 
 terms = [
     ('802.11', 'the IEEE standard family for Wi-Fi'),
-    ('SSID / BSSID', 'the network name / the access point radio\'s own address'),
     ('beacon', 'a management frame an access point sends about every 102 ms to announce a network'),
     ('RSN element', 'the information element listing a network\'s ciphers and key-management methods (WPA2 and WPA3)'),
     ('PMK / PTK', 'pairwise master key (from the passphrase or 802.1X) / pairwise transient key (new for every association)'),
@@ -410,9 +409,8 @@ terms = [
     ('SAE', 'Simultaneous Authentication of Equals: WPA3\'s password-based key exchange, resistant to offline guessing'),
     ('PMF (802.11w)', 'protected management frames: authenticated and encrypted deauthentication and disassociation'),
     ('OWE', 'Opportunistic Wireless Encryption: unauthenticated Diffie-Hellman for open networks (Wi-Fi Enhanced Open)'),
-    ('802.1X / EAP', 'port-based authentication with a RADIUS server; EAP carries the login method (EAP-TLS, PEAP, ...)'),
     ('evil twin', 'a rogue access point imitating a real network\'s name to capture clients or credentials'),
-    ('sequence number', 'a 12-bit counter in each 802.11 frame, increased by the transmitter'),
+    ('sequence number (802.11)', 'a 12-bit counter in each 802.11 frame, increased by the transmitter'),
     ('Radiotap', 'the capture-only header added before an 802.11 frame with channel, signal strength and rate'),
 ]
 

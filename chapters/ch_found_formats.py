@@ -482,12 +482,12 @@ blocks += [
 
 terms = [
     ('file format', 'an agreement about what each byte of a file means, followed by every program that reads or writes it'),
-    ('magic number', 'a fixed byte sequence, usually at the start of a file, that identifies its format; also called a signature'),
+    ('magic number (file signature)', 'a fixed byte sequence, usually at the start of a file, that identifies its format; also called a signature'),
     ('character set', 'a table that maps byte values to characters; also called an encoding or code page'),
     ('mojibake', 'garbled text from decoding bytes with the wrong character set, such as cafÃ© for café'),
     ('EBCDIC', 'IBM\'s mainframe character set, unrelated to ASCII, still used in banking and airline systems'),
     ('TLV', 'type, length, value: the pattern most binary formats are built from, which lets readers skip pieces they do not understand'),
-    ('chunk', 'one TLV piece of a PNG (or RIFF) file: length, type, data and checksum'),
+    ('chunk (file format)', 'one TLV piece of a PNG (or RIFF) file: length, type, data and checksum'),
     ('ancillary chunk', 'a PNG chunk whose name starts with a lowercase letter; a reader may skip it'),
     ('end of central directory', 'the record at the end of a ZIP file where a reader starts; it points to the list of files'),
     ('xref table', 'the table near the end of a PDF that gives the byte offset of every object'),
@@ -504,7 +504,7 @@ terms = [
     ('YCbCr', 'brightness (Y) plus two colour differences (Cb, Cr): how JPEG and video store colour, so the colour can be kept at lower resolution'),
     ('chroma subsampling', 'storing colour at lower resolution than brightness; 4:2:0 keeps one colour sample per 2 × 2 pixels'),
     ('DCT', 'discrete cosine transform: rewrites an 8 × 8 block of pixels as the weights of 64 standard patterns'),
-    ('quantisation', 'dividing each DCT weight by a number from a table and rounding: the lossy step of JPEG, set by the quality'),
+    ('quantisation (JPEG)', 'dividing each DCT weight by a number from a table and rounding: the lossy step of JPEG, set by the quality'),
     ('progressive JPEG', 'a JPEG stored in several scans, coarse to fine, so a partial download shows the whole picture blurred'),
     ('Exif', 'camera metadata in a photo (camera, settings, time, GPS, thumbnail), stored as a small TIFF structure in a JPEG\'s APP1 segment'),
     ('IFD', 'image file directory: a list of 12-byte tag entries in TIFF and Exif, linked to other IFDs by offsets'),

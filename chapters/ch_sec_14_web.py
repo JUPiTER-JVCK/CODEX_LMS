@@ -161,13 +161,10 @@ blocks = [
 CHAPTER = chapter('sec-web', 'The Browser’s Defences',
                   'Headers, attributes and habits that make the classic web attacks fail, each tried out in a lab.', 'sec-access', 105,
                   ['Encode text for the place it is going to', 'Write a content security policy that means something', 'Explain what CORS and SameSite do and do not protect', 'Limit the work a single request can cause'],
-                  blocks, [('origin', 'the combination of scheme, host and port that separates one site from another'),
-                           ('Content Security Policy', 'a header that lists what a page may load and run'),
-                           ('nonce', 'a random value used once, here to mark the scripts you wrote'),
-                           ('CORS', 'headers through which a server lets foreign pages read its answers'),
+                  blocks, [
+                           ('Content Security Policy (CSP)', 'a header that lists what a page may load and run: where scripts, frames and other content may come from'),
+                           ('nonce (CSP)', 'a random value used once, here to mark the scripts you wrote'),
                            ('CSRF', 'a foreign page making your browser send a request with your cookies'),
-                           ('cross-site scripting (XSS)', 'unsanitised input that runs as script in another user\'s browser; reflected, stored or DOM-based'),
-                           ('HSTS', 'a header that makes a browser use only encrypted connections to a site'),
                            ('subresource integrity', 'stating the hash a loaded script must have'),
                            ('ReDoS', 'stopping a server with a text on which a regular expression takes exponential time')],
                   part='sec', file='42.06-web.gm')

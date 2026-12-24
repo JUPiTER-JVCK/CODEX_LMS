@@ -494,7 +494,7 @@ blocks += [
 
 terms = [
     ('blockchain', 'an append-only, tamper-evident, replicated log made of blocks linked by hashes and agreed by a consensus rule'),
-    ('block', 'a batch of transactions plus the hash of the previous block, a nonce and other header fields'),
+    ('block (blockchain)', 'a batch of transactions plus the hash of the previous block, a nonce and other header fields'),
     ('hash chain', 'records each containing the hash of the previous one, so any change breaks every later link'),
     ('Merkle tree', 'a tree of hashes whose root commits to a whole set of items and gives short inclusion proofs'),
     ('Merkle root', 'the single hash at the top of a Merkle tree, stored in the block header'),

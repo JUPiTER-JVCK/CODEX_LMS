@@ -191,7 +191,6 @@ CHAPTER = chapter('os-internals', 'Inside the Operating System',
                            ('virtual memory', 'a private view of memory for every process, translated by the hardware'),
                            ('page fault', 'an access to a page that is not in memory yet, or not allowed'),
                            ('copy-on-write', 'sharing memory until somebody changes it'),
-                           ('inode', 'the record that is the file itself, apart from its names'),
                            ('OOM killer', 'the mechanism that ends a process when Linux runs out of memory'),
-                           ('event loop', 'one thread that serves many connections by handling whichever is ready')],
+                           ('event loop (server)', 'one thread that serves many connections by handling whichever is ready')],
                   part='srv', file='39a-os.gm')

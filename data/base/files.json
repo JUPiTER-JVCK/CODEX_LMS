@@ -1299,70 +1299,9 @@
    "line": 411
   },
   {
-   "t": "cmd",
-   "name": "file",
-   "cat": "view",
-   "os": "mac",
-   "sum": "Tell you what kind of data a file contains, by looking at its content rather than its name.",
-   "syntax": "file [-bchiL] file ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "`file` reads the start of each file and compares it with a database of signatures (\"magic numbers\"), so it recognizes an image renamed to `.txt` or a script without an extension. `-b` omits the file name from the output and `-I` prints the MIME type (`text/plain; charset=us-ascii`).",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "inspect"
-   ],
-   "see": [
-    "stat",
-    "xxd"
-   ],
-   "flags": [
-    {
-     "f": "-b",
-     "d": "Brief: do not print the file name."
-    },
-    {
-     "f": "-I",
-     "d": "Print MIME type and encoding."
-    },
-    {
-     "f": "-L",
-     "d": "Follow symbolic links."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Identify a file",
-     "code": "file notes.txt",
-     "out": "notes.txt: ASCII text",
-     "anat": null,
-     "line": 446
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find which files in a folder are really shell scripts",
-     "code": "file -b ~/bin/* | sort | uniq -c",
-     "out": "",
-     "anat": null,
-     "line": 450
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find the compiled (Mach-O) programs in /usr/bin",
-     "code": "file /usr/bin/* | grep 'Mach-O' | head -3",
-     "out": "",
-     "anat": null,
-     "line": 452
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 434,
-   "id": "file-cmd"
+   "t": "p",
+   "text": "`file` names the kind of data a file holds by reading its content, not its name; [the card for `file`](#computers/cmd-file-cmd) is in How Computers Work.",
+   "line": 434
   },
   {
    "t": "cmd",

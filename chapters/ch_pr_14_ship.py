@@ -118,7 +118,6 @@ CHAPTER = chapter('pr-ship', 'B14: Ship It',
                   'Build, check, open in a browser, publish: an assembly line that puts your projects on the internet and lets nothing broken through.', 'pr-chat', 120,
                   ['Publish a site from a clean build', 'Check pages automatically for what visitors stumble over', 'Test in a real browser without a window', 'Give a workflow only the rights it needs'],
                   blocks, [('build', 'producing the files that are published from the files you work on'),
-                           ('smoke test', 'switching everything on once and looking whether anything obvious is wrong'),
                            ('artifact', 'a packed result that is passed from one job to the next'),
                            ('continuous deployment', 'publishing every checked change automatically')],
                   level='basics', part='proj', file='43p-1-14-ship.gm', section=SECTION)

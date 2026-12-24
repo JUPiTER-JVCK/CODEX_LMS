@@ -497,6 +497,11 @@
      "t": "p",
      "text": "Plain mode (`-p`) prints only hex with no offsets or ASCII, and `-r` reverses a dump back into raw bytes, so `xxd -p` and `xxd -r -p` convert in both directions. This is a convenient way to type binary data on the command line.",
      "line": 3
+    },
+    {
+     "t": "p",
+     "text": "It answers \"what bytes are really in this file?\", for example when invisible characters such as carriage returns or a byte-order mark break a script.",
+     "line": 5
     }
    ],
    "tags": [
@@ -981,22 +986,30 @@
   },
   {
    "t": "cmd",
-   "name": "file (first look)",
+   "name": "file",
    "cat": "files",
    "os": "mac",
    "sum": "Identify what kind of data a file contains by examining its contents, not its name.",
-   "syntax": "file [-b] [-L] [--mime-type] file ...",
+   "syntax": "file [-b] [-I] [-L] [--mime-type] file ...",
    "how": [
     {
      "t": "p",
      "text": "`file` compares the start of a file against a database of signatures called magic numbers (for example `#!` at the start of a script, or the Mach-O header at the start of a macOS program) and falls back to examining whether the bytes look like text. A file named `photo.jpg` that holds a script is reported as a script. The extension is only a hint to humans and to Finder.",
      "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`-b` leaves the file name out of the output, and `-I` prints the MIME type with the encoding (`text/plain; charset=us-ascii`).",
+     "line": 3
     }
    ],
-   "tags": [],
+   "tags": [
+    "inspect"
+   ],
    "see": [
     "strings",
-    "xxd"
+    "xxd",
+    "stat"
    ],
    "flags": [
     {
@@ -1010,6 +1023,10 @@
     {
      "f": "--mime-type",
      "d": "Print only the MIME type, such as `text/plain`."
+    },
+    {
+     "f": "-I",
+     "d": "Print MIME type and encoding."
     }
    ],
    "examples": [
@@ -1044,6 +1061,14 @@
      "out": "",
      "anat": null,
      "line": 472
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find the compiled (Mach-O) programs in /usr/bin",
+     "code": "file /usr/bin/* | grep 'Mach-O' | head -3",
+     "out": "",
+     "anat": null,
+     "line": 474
     }
    ],
    "gotchas": [
@@ -1051,7 +1076,7 @@
    ],
    "notes": [],
    "line": 452,
-   "id": "file-first"
+   "id": "file-cmd"
   },
   {
    "t": "callout",
@@ -1239,90 +1264,9 @@
    "line": 556
   },
   {
-   "t": "cmd",
-   "name": "ps (first look)",
-   "cat": "proc",
-   "os": "mac",
-   "sum": "List processes: their IDs, parents, owners and commands.",
-   "syntax": "ps [-A | -e] [-a] [-x] [-u] [-p pid,...] [-o field,...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`ps` reads the kernel's process table and prints a snapshot. With no options it shows only the processes attached to your current terminal. `-A` (or `-e`) selects every process, and `-o` chooses the columns: `pid`, `ppid` (parent PID), `user`, `comm` (the command name), `%cpu`, `%mem`, `etime` (time running). Appending `=` to a field name (`-o pid=`) removes its heading, which is useful when another command will read the output.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "macOS `ps` accepts both the BSD style (`ps aux`) and the System V style (`ps -ef`). The [System and processes](#system) chapter covers it in depth.",
-     "line": 3
-    }
-   ],
-   "tags": [],
-   "see": [
-    "kill"
-   ],
-   "flags": [
-    {
-     "f": "-A, -e",
-     "d": "Select every process, not just yours."
-    },
-    {
-     "f": "-p PID",
-     "d": "Select specific process IDs."
-    },
-    {
-     "f": "-o LIST",
-     "d": "Choose output columns, such as `pid,ppid,user,comm`."
-    },
-    {
-     "f": "-u",
-     "d": "User-oriented format (user, %cpu, %mem and so on)."
-    },
-    {
-     "f": "-x",
-     "d": "Include processes that have no controlling terminal."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "What is running in this terminal?",
-     "code": "ps",
-     "out": "  PID TTY           TIME CMD\n  612 ttys000    0:00.12 -zsh\n 1503 ttys000    0:00.00 ps",
-     "anat": null,
-     "line": 572
-    },
-    {
-     "kind": "ex",
-     "desc": "Your shell and its parent",
-     "code": "ps -o pid,ppid,comm -p $$",
-     "out": "  PID  PPID COMM\n  612   611 -zsh",
-     "anat": null,
-     "line": 578
-    },
-    {
-     "kind": "pipe",
-     "desc": "The five most common program names running right now",
-     "code": "ps -A -o comm= | sort | uniq -c | sort -rn | head -5",
-     "out": "",
-     "anat": null,
-     "line": 583
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check that process 1 is launchd",
-     "code": "ps -p 1 -o comm= | grep -c launchd",
-     "out": "",
-     "anat": null,
-     "line": 585
-    }
-   ],
-   "gotchas": [
-    "A `ps | grep name` also matches the `grep` itself. Use `pgrep name` (see [System and processes](#system)) or the bracket trick `grep '[n]ame'`."
-   ],
-   "notes": [],
-   "line": 558,
-   "id": "ps-first"
+   "t": "p",
+   "text": "`ps` lists processes with their IDs and parents; [the card for `ps`](#system/cmd-ps-procs) is in System, Processes & macOS Tools.",
+   "line": 558
   },
   {
    "t": "p",
@@ -1758,7 +1702,7 @@
   },
   {
    "term": "file descriptor",
-   "def": "A small integer naming an open file, device, pipe or socket within a process",
+   "def": "A small integer naming an open file, device, pipe or socket within a process; 0, 1 and 2 are stdin, stdout and stderr",
    "line": 1034
   },
   {

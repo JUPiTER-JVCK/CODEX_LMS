@@ -92,9 +92,8 @@ blocks = [
 CHAPTER = chapter('pr-dns', 'B03: A DNS Server That Says No',
                   'Block advertising for the whole home, name your own devices and encrypt the rest, in two hundred lines.', 'pr-game', 150,
                   ['Read and write a binary protocol', 'Serve many questions at once with asyncio', 'Build a memory that expires', 'Test a network program without a network'],
-                  blocks, [('resolver', 'the server that looks names up on behalf of your devices'),
-                           ('upstream', 'the server that is asked when one’s own does not know the answer'),
-                           ('TTL', 'the number of seconds for which an answer may be kept'),
-                           ('DNS over HTTPS', 'DNS questions as the content of encrypted web requests'),
+                  blocks, [
+                           ('upstream (DNS)', 'the server that is asked when one’s own does not know the answer'),
+                           ('TTL (DNS)', 'the number of seconds for which an answer may be kept'),
                            ('truncated', 'the mark on an answer that did not fit, so that the asker repeats the question over TCP')],
                   part='proj', file='43p-1-03-dns.gm', section=SECTION)

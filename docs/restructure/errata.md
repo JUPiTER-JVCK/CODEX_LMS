@@ -492,3 +492,8 @@ The rows above keep the address they were found at. This is where they stand now
 - **E094:** the tip is gone from `formats/polyglots` and the tip in `hack-web/uploads` now agrees with `sec-files`. The drawing in `hack-web/uploads` still says "from the bytes".
 - **E187:** `ai-agents-ex-rpc` is now in `ai-mcp/practice`, beside the text it conflicts with.
 - **E033, E288:** now `httpclient-explore`. **E330:** mostly `httpclient-explore`. **E286, E287, E331:** stay in `httpclient`.
+
+## Moved or gone in Task 3.5
+
+- **Gone, nothing left to correct:** E031 (the `0d0a` example went with the second `xxd` card), E043 (the claim about `PATH` went with the second `env` card), E113 (the `-r` flag stood on the second `whois` card, in `hack-osint`), E328 (`wireshark-ref` defines SNI no more).
+- **E306:** the glossary part is gone, `itp-slow` defines "time to first byte" no more. The table stands.

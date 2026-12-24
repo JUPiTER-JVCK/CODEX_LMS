@@ -163,16 +163,7 @@ blocks = [
     P('''**Agent forwarding** (`ssh -A`, see [ssh-agent](#ssh/cmd-ssh-agent)) lets a second hop use the keys loaded in *your* local `ssh-agent`, without ever copying the private key to the first hop. That is the feature\'s whole point: you can jump from your laptop through a bastion to an internal server using one key that
     never leaves your laptop. The risk is who else can ask your agent. Anyone with root, or your own user\'s privileges, on the **first hop** can use your forwarded agent for the few seconds your session is open, to authenticate as you to anything your key opens, including hosts you never
     intended to reach from there. `ssh-add -l` shows what is currently loaded and forwardable; a server administrator can see that an incoming connection is carrying a forwarded agent in `SSH_AUTH_SOCK`.'''),
-    CMD('ssh-add', 'net-remote', 'mac', 'List, add or remove the keys held by your running SSH agent.',
-        'ssh-add -l        ssh-add -D        ssh-add ~/.ssh/id_ed25519',
-        ['`ssh-agent` holds decrypted private keys in memory so you only type a passphrase once per session; `ssh-add` manages what it holds. `-l` lists the loaded keys by fingerprint (never the key itself); `-D` removes them all, which is the right thing to do before you '
-         'forward your agent to a host you are not sure about.',
-         'A key added with `ssh-add -c` asks for confirmation (a GUI prompt) every time it is used, including when a remote host asks through a forwarded agent; that turns an invisible use of your key into one you see.'],
-        flags=[('-l', 'list fingerprints of loaded keys'), ('-L', 'list full public keys'), ('-D', 'remove every key'), ('-t 3600', 'forget a key after this many seconds'), ('-c', 'confirm every use interactively')],
-        examples=[('ex', 'What is my agent currently holding?', 'ssh-add -l', '256 SHA256:4mVq1k0vP8nB2yTe6xWk1sVv5LmP2cUa9HfRoG4iEtU alice@mac (ED25519)'),
-                  ('ex', 'Load a key for one hour only, with confirmation on every use', 'ssh-add -t 3600 -c ~/.ssh/id_ed25519')],
-        gotchas=['`ssh -A` to a host you do not administer, or one shared with people you do not fully trust, is the one habit in this chapter worth breaking first.'],
-        see=['ssh', 'ssh-keygen'], tags=['keys', 'auth']),
+    P('`ssh -A` to a host you do not administer, or one shared with people you do not fully trust, is the one habit in this chapter worth breaking first. `ssh-add -D` removes every key from your agent, which is the right thing to do before you forward it to a host you are not sure about. [The card for `ssh-add`](#ssh/cmd-ssh-add) shows how to have each use of a key confirmed.'),
     P('''**SSH certificates** solve the "one key, many hosts, no expiry" problem directly: a certificate authority (itself just an SSH key pair, kept offline or in a vault) signs a short-lived certificate for a user or a host. Hosts trust the authority\'s public key once
     (`TrustedUserCAKeys` in `sshd_config`), and every certificate it signs is accepted without ever touching `authorized_keys` again. Because certificates expire in hours, a leaked one stops mattering on its own; because they are logged at issue time, "who had access when" becomes a
     database query instead of an audit of scattered key files. This is how large engineering organisations avoid the slow spread of `authorized_keys` entries that nobody remembers granting.'''),
@@ -323,17 +314,11 @@ blocks = [
 
 terms = [
     ('trust on first use (TOFU)', 'accepting a server\'s key the first time it is seen, with no outside authority to check it against'),
-    ('host key', 'the key pair that identifies an SSH server; checked against known_hosts on every connection'),
-    ('known_hosts', 'the file that records which host key was seen for each server, so a later change is noticed'),
-    ('brute force', 'trying many passwords against one account'),
-    ('password spraying', 'trying one or a few passwords across many accounts, to stay under lockout thresholds'),
-    ('ssh-agent', 'a background process that holds decrypted private keys in memory for the length of a session'),
     ('agent forwarding', 'letting a later SSH hop use the keys in your local agent, without copying the private key'),
     ('SSH certificate', 'a short-lived credential signed by a trusted authority key, used instead of a long-lived key in authorized_keys'),
-    ('local forward (-L)', 'a tunnel that makes something reachable from the server available on the client'),
-    ('remote forward (-R)', 'a tunnel that makes something on the client available from the server'),
-    ('dynamic forward (-D)', 'a SOCKS proxy over SSH that routes arbitrary connections through the server'),
-    ('jump host / bastion', 'a single, hardened, monitored host that SSH access to other hosts is routed through'),
+    ('local forward (-L)', 'ssh -L: a listener on your machine whose connections are opened from the SSH server, which makes something reachable from the server available on the client'),
+    ('remote forward (-R)', 'ssh -R: a listener on the SSH server whose connections are opened from your machine, which makes something on the client available from the server'),
+    ('dynamic forward (-D)', 'ssh -D: a SOCKS proxy on your machine whose connections go out from the SSH server, to any destination'),
     ('pivoting', 'using access to one machine to reach others that were not directly exposed'),
 ]
 

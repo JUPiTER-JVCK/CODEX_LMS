@@ -834,7 +834,7 @@
   },
   {
    "t": "cmd",
-   "name": "man (first look)",
+   "name": "man",
    "cat": "shell",
    "os": "mac",
    "sum": "Display the manual page for a command, file format or system call.",
@@ -851,10 +851,14 @@
      "line": 3
     }
    ],
-   "tags": [],
+   "tags": [
+    "help",
+    "manual"
+   ],
    "see": [
     "apropos",
-    "whatis"
+    "whatis",
+    "run-help"
    ],
    "flags": [
     {
@@ -868,6 +872,10 @@
     {
      "f": "-a",
      "d": "Show every matching page, one after another, instead of only the first."
+    },
+    {
+     "f": "-P CMD",
+     "d": "Use CMD instead of `less` as the pager (`man -P cat ls` dumps the whole page)."
     }
    ],
    "examples": [
@@ -915,16 +923,24 @@
       }
      ],
      "line": 265
+    },
+    {
+     "kind": "pipe",
+     "desc": "Save a page as plain text for searching, stripping the bold formatting",
+     "code": "man ls | col -b > ls-man.txt",
+     "out": "",
+     "anat": null,
+     "line": 267
     }
    ],
    "gotchas": [
-    "Piping `man` output without `col -b` leaves invisible overstrike characters that break `grep` and `awk` matches."
+    "Piping `man` output without `col -b` leaves invisible overstrike characters that break `grep` and `awk` matches.",
+    "macOS man pages describe BSD behaviour. A flag you found on a Linux blog may not exist; the page is the truth for your machine."
    ],
    "notes": [
     "BSD tools often reject `--help`, but the complaint they print includes a `usage:` line, which is a faster summary than the full page."
    ],
-   "line": 247,
-   "id": "man-first"
+   "line": 247
   },
   {
    "t": "callout",
@@ -1445,19 +1461,9 @@
    "line": 461
   },
   {
-   "term": "shell",
-   "def": "A program that reads the lines you type, expands them, and starts other programs; macOS uses zsh by default",
-   "line": 462
-  },
-  {
    "term": "zsh",
    "def": "The Z shell, the default interactive shell on macOS since Catalina",
    "line": 463
-  },
-  {
-   "term": "prompt",
-   "def": "The text the shell prints to show it is ready for a command, ending in `%` for a normal user",
-   "line": 464
   },
   {
    "term": "command",
@@ -1483,11 +1489,6 @@
    "term": "placeholder",
    "def": "A yellow chip in the book that stands for a value you choose, such as a host name",
    "line": 469
-  },
-  {
-   "term": "exit status",
-   "def": "The number a finished program returns to the shell: zero for success, non-zero for failure",
-   "line": 470
   },
   {
    "term": "read-only command",

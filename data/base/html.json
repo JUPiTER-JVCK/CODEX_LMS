@@ -2680,7 +2680,7 @@
  ],
  "terms": [
   {
-   "term": "element",
+   "term": "element (HTML)",
    "def": "A node in the DOM built from a start tag, its content and its end tag",
    "line": 1268
   },
@@ -2690,8 +2690,8 @@
    "line": 1269
   },
   {
-   "term": "attribute",
-   "def": "A name=\"value\" pair on a start tag that configures an element",
+   "term": "attribute (HTML)",
+   "def": "A name=\"value\" pair on a start tag that configures an element, read with getAttribute",
    "line": 1270
   },
   {

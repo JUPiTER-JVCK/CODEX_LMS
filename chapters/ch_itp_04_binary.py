@@ -106,10 +106,7 @@ blocks = [
 
 terms = [
     ('static analysis', 'examining a program’s file without running it'),
-    ('ELF', 'Executable and Linkable Format: the executable format of Linux and most Unix systems'),
-    ('Mach-O', 'the executable format of macOS and iOS'),
     ('universal binary', 'a Mach-O file holding a complete program for each of several CPUs (“fat” binary)'),
-    ('PE', 'Portable Executable: the executable format of Windows'),
     ('load command', 'an instruction in a Mach-O header telling dyld what to map or load'),
     ('rpath', 'a list of folders a program asks the loader to search for libraries named with @rpath'),
     ('dylib hijacking', 'getting a program to load an attacker’s library by placing it where the loader looks first'),

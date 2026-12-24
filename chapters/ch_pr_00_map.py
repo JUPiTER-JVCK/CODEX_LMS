@@ -70,6 +70,6 @@ CHAPTER = chapter('pr-map', 'Projects: Find Yours',
                   'Every project in the book in one place, fourteen large ones, and how to bring one to the end.', 'hack-blue', 25,
                   ['Choose a project that suits you', 'Cut it into steps that each work', 'Describe it so that others can use it'],
                   blocks, [('minimum version', 'the smallest thing that does the job from beginning to end'),
-                           ('scope', 'what belongs to the project, and above all what does not'),
+                           ('scope (project)', 'what belongs to the project, and above all what does not'),
                            ('README', 'the page that says what a project does, how to try it, and what it cannot do')],
                   level='basics', part='proj', file='43p-1-00-map.gm', section=SECTION)

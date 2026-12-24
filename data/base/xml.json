@@ -2561,7 +2561,7 @@
    "line": 1577
   },
   {
-   "term": "namespace",
+   "term": "namespace (XML)",
    "def": "A URI that qualifies element and attribute names so vocabularies can be mixed without collisions",
    "line": 1578
   },
@@ -2589,11 +2589,6 @@
    "term": "SVG",
    "def": "Scalable Vector Graphics: an XML vocabulary for 2-D drawings rendered natively by browsers",
    "line": 1583
-  },
-  {
-   "term": "property list",
-   "def": "Apple's plist format for settings and metadata, stored as XML, binary or JSON",
-   "line": 1584
   },
   {
    "term": "XXE",

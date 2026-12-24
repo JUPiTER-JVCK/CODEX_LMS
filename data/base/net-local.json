@@ -1710,6 +1710,14 @@
      "out": "",
      "anat": null,
      "line": 592
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pull out just the radio numbers",
+     "code": "sudo wdutil info | grep -E 'RSSI|Noise|Tx Rate|Channel'",
+     "out": "",
+     "anat": null,
+     "line": 594
     }
    ],
    "gotchas": [
@@ -1724,12 +1732,17 @@
    "cat": "net-info",
    "os": "mac",
    "sum": "Live per-process network usage: bytes in and out for each program and connection.",
-   "syntax": "nettop [-P] [-m tcp|udp|route] [-l samples] [-L samples] [-x]",
+   "syntax": "nettop [-n] [-P] [-m tcp|udp|route] [-l samples] [-L samples] [-x]",
    "how": [
     {
      "t": "p",
      "text": "`nettop` is `top` for the network. It groups traffic by process and, expanded, by connection, and shows bytes in, bytes out and retransmits updating live. It answers the question \"which program is using my bandwidth right now?\", which `ifconfig` and `netstat` cannot. The interactive display needs a real terminal and uses keys to expand and collapse processes; the logging modes (`-l`, `-L`) print samples as text so you can pipe them.",
      "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Press `q` to leave the interactive display.",
+     "line": 3
     }
    ],
    "tags": [
@@ -1761,6 +1774,10 @@
     {
      "f": "-x",
      "d": "Show raw numbers (bytes) instead of human-readable units."
+    },
+    {
+     "f": "-n",
+     "d": "Do not resolve addresses to names."
     }
    ],
    "examples": [
@@ -1779,6 +1796,14 @@
      "out": "",
      "anat": null,
      "line": 613
+    },
+    {
+     "kind": "ex",
+     "desc": "Interactive view of TCP only, numeric",
+     "code": "nettop -m tcp -n",
+     "out": "",
+     "anat": null,
+     "line": 615
     }
    ],
    "gotchas": [
@@ -2789,7 +2814,7 @@
   },
   {
    "term": "utun",
-   "def": "A user-space tunnel interface used by VPNs and system features",
+   "def": "A user-space tunnel interface, such as utun4, used by VPNs and system features",
    "line": 961
   },
   {
@@ -2823,8 +2848,8 @@
    "line": 967
   },
   {
-   "term": "SNR",
-   "def": "Signal-to-noise ratio: signal strength minus noise level, in dB",
+   "term": "signal-to-noise ratio (SNR)",
+   "def": "Signal strength minus noise level, in dB; a bigger gap means a cleaner link",
    "line": 968
   },
   {

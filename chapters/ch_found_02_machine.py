@@ -219,7 +219,7 @@ CHAPTER = chapter('machine', 'Inside the Machine: From One Switch to a Program',
                            ('ALU', 'the part of a processor that adds, subtracts and compares'),
                            ('program counter', 'the register that holds the address of the next instruction'),
                            ('cache line', 'the piece of memory, 64 or 128 bytes, that a cache loads at once'),
-                           ('pipeline', 'working on several instructions at once, each in a different stage'),
+                           ('pipeline (processor)', 'working on several instructions at once, each in a different stage'),
                            ('interrupt', 'a signal with which a device asks for the processor’s attention'),
                            ('DMA', 'a device copying data to memory without the processor’s help')],
                   part='found', file='020-machine.gm')

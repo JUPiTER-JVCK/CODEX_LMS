@@ -803,66 +803,21 @@
    "line": 412
   },
   {
-   "t": "cmd",
-   "name": "flush DNS cache",
-   "cat": "net-dns",
-   "os": "mac",
-   "sum": "Throw away cached DNS answers so the next lookup asks the network again.",
-   "syntax": "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder",
-   "how": [
-    {
-     "t": "p",
-     "text": "macOS caches answers in `mDNSResponder` (the system's DNS and Bonjour daemon) and a small directory-services cache. After you change a DNS server, edit `/etc/hosts` or a record is updated upstream, a stale answer can survive until its TTL expires. The two commands clear the directory-services cache and send `mDNSResponder` the `HUP` signal, which makes it empty its cache. Neither restarts your network.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Flushing fixes only stale or poisoned cache entries. If the resolver itself is down, a flush changes nothing.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "dns",
-    "cache",
-    "sudo"
-   ],
-   "see": [
-    "dig",
-    "scutil"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Flush and test the system resolver path",
-     "code": "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder",
-     "out": "",
-     "anat": null,
-     "line": 429
-    },
-    {
-     "kind": "ex",
-     "desc": "Confirm what the system resolver returns for a name",
-     "code": "dscacheutil -q host -a name {{domain}}",
-     "out": "",
-     "anat": null,
-     "line": 431
-    },
-    {
-     "kind": "pipe",
-     "desc": "Compare the system resolver with a direct query",
-     "code": "diff <(dscacheutil -q host -a name {{domain}} | awk '/^ip_address:/ {print $2}' | sort) <(dig +short @1.1.1.1 {{domain}} | sort)",
-     "out": "",
-     "anat": null,
-     "line": 433
-    }
-   ],
-   "gotchas": [
-    "Both commands are needed; there is no single supported \"flush\" command on current macOS. There is no output on success."
-   ],
-   "notes": [],
-   "line": 418,
-   "id": "flush-dns"
+   "t": "p",
+   "text": "After you change a DNS server or `/etc/hosts`, or a record changes upstream, throw away the cached answers:",
+   "line": 418
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder",
+   "line": 418
+  },
+  {
+   "t": "p",
+   "text": "If the resolver itself is down, a flush changes nothing. [The card for `flush DNS cache`](#dns/cmd-flush-dns) shows how to compare the system resolver with a direct query.",
+   "line": 418
   },
   {
    "t": "cmd",
@@ -977,135 +932,26 @@
    "id": "scutil-proxy"
   },
   {
-   "t": "cmd",
-   "name": "wdutil",
-   "cat": "net-info",
-   "os": "mac",
-   "sum": "Print a detailed report on the current Wi-Fi connection (signal, noise, channel, rates).",
-   "syntax": "sudo wdutil info",
-   "how": [
-    {
-     "t": "p",
-     "text": "`wdutil` is the command-line side of Wireless Diagnostics (it replaced the removed `airport` utility). `info` prints sections for Wi-Fi, Bluetooth, Thread and the network: RSSI (signal strength in dBm), noise, transmit rate, channel and width, security and the interface's addresses. RSSI close to 0 is stronger: `-50` is excellent, `-70` marginal, `-80` unusable. Subtract the noise figure to get the signal-to-noise ratio.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Recent macOS versions redact the SSID, BSSID and MAC address in this report, but the radio measurements still print.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "wifi",
-    "sudo"
-   ],
-   "see": [
-    "networkQuality",
-    "ifconfig"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Dump the Wi-Fi report",
-     "code": "sudo wdutil info",
-     "out": "",
-     "anat": null,
-     "line": 489
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pull out just the radio numbers",
-     "code": "sudo wdutil info | grep -E 'RSSI|Noise|Tx Rate|Channel'",
-     "out": "",
-     "anat": null,
-     "line": 491
-    }
-   ],
-   "gotchas": [
-    "Needs sudo. Field names can change between macOS releases, so print the whole report once and check the labels before scripting it."
-   ],
-   "notes": [],
+   "t": "p",
+   "text": "`sudo wdutil info` prints the radio measurements behind a Wi-Fi fault: signal, noise, channel and rate. [The card for `wdutil`](#net-local/cmd-wdutil) says how to read them.",
    "line": 479
   },
   {
-   "t": "cmd",
-   "name": "nc -vz",
-   "cat": "net-port",
-   "os": "mac",
-   "sum": "Test whether a TCP port accepts connections, without sending any data.",
-   "syntax": "nc -vz [-w seconds] host port",
-   "how": [
-    {
-     "t": "p",
-     "text": "`nc` (netcat) opens a TCP connection. `-z` means \"zero I/O\": connect, report, close, send nothing. `-v` prints the result. `-w` bounds the wait, which matters because a firewall that drops packets would otherwise leave you waiting for the system timeout. The exit status is 0 on success and non-zero on failure, so it works in `if` and `&&`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Read the failure type: an immediate `Connection refused` means the host is up and nothing listens on the port; a timeout after `-w` seconds means the packets are being dropped or the host is unreachable.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "tcp",
-    "ports",
-    "quick-test"
-   ],
-   "see": [
-    "curl",
-    "nmap"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Is HTTPS reachable?",
-     "code": "nc -vz -w 5 {{host}} 443",
-     "out": "Connection to example.com port 443 [tcp/https] succeeded!",
-     "anat": null,
-     "line": 508
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check several ports and print only the ones that open",
-     "code": "for p in 22 80 443 8080; do nc -z -w 2 {{host}} $p && echo \"$p open\"; done",
-     "out": "",
-     "anat": [
-      {
-       "tok": "nc",
-       "exp": "netcat"
-      },
-      {
-       "tok": "-v",
-       "exp": "verbose: print the result"
-      },
-      {
-       "tok": "-z",
-       "exp": "scan only: connect and close, no data"
-      },
-      {
-       "tok": "-w 5",
-       "exp": "give up after 5 seconds"
-      },
-      {
-       "tok": "{{host}}",
-       "exp": "the target host or IP"
-      },
-      {
-       "tok": "443",
-       "exp": "the TCP port"
-      }
-     ],
-     "line": 512
-    }
-   ],
-   "gotchas": [
-    "Only scan hosts you own or have permission to test, such as your own machines or `scanme.nmap.org`."
-   ],
-   "notes": [],
-   "line": 497,
-   "id": "nc-vz"
+   "t": "p",
+   "text": "Test whether the port accepts a connection at all, only on hosts you own or have permission to test:",
+   "line": 497
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "nc -vz -w 5 {{host}} 443",
+   "line": 497
+  },
+  {
+   "t": "p",
+   "text": "[The card for `nc`](#ports/cmd-nc) says how to read the answer.",
+   "line": 497
   },
   {
    "t": "cmd",
@@ -1888,11 +1734,6 @@
  ],
  "terms": [
   {
-   "term": "link-local address",
-   "def": "A self-assigned 169.254.x.x IPv4 address a host uses when DHCP fails; it only works on the local segment",
-   "line": 1007
-  },
-  {
    "term": "default route",
    "def": "The routing entry used when no more specific route matches; its gateway is the way out of the local network",
    "line": 1008
@@ -1903,39 +1744,14 @@
    "line": 1009
   },
   {
-   "term": "split DNS",
-   "def": "Sending queries for some domains to one resolver and everything else to another, as VPNs often do",
-   "line": 1010
-  },
-  {
-   "term": "path MTU",
-   "def": "The largest packet that crosses an entire path without fragmentation",
-   "line": 1011
-  },
-  {
    "term": "MTU black hole",
    "def": "A path that silently drops packets larger than some size, so small traffic works and large transfers stall",
    "line": 1012
   },
   {
-   "term": "Happy Eyeballs",
-   "def": "A client technique that tries IPv6 and IPv4 almost together and uses whichever connects first",
-   "line": 1013
-  },
-  {
    "term": "PAC file",
    "def": "A proxy auto-config script a browser downloads to decide which proxy, if any, each URL uses",
    "line": 1014
-  },
-  {
-   "term": "RSSI",
-   "def": "Received signal strength indicator, in dBm; closer to 0 is stronger",
-   "line": 1015
-  },
-  {
-   "term": "signal-to-noise ratio",
-   "def": "Signal strength minus noise floor in dB; a bigger gap means a cleaner Wi-Fi link",
-   "line": 1016
   },
   {
    "term": "time_appconnect",

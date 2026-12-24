@@ -132,8 +132,8 @@
    ],
    "cards": [
     {
-     "id": "cmd-man-first",
-     "name": "man (first look)",
+     "id": "cmd-man",
+     "name": "man",
      "sum": "Display the manual page for a command, file format or system call.",
      "cat": "shell"
     }
@@ -229,12 +229,6 @@
     }
    ],
    "cards": [
-    {
-     "id": "cmd-echo-first",
-     "name": "echo (first look)",
-     "sum": "Print its arguments to the terminal, separated by single spaces, followed by a newline.",
-     "cat": "shell"
-    },
     {
      "id": "cmd-xcode-select",
      "name": "xcode-select",
@@ -359,16 +353,10 @@
      "cat": "view"
     },
     {
-     "id": "cmd-file-first",
-     "name": "file (first look)",
+     "id": "cmd-file-cmd",
+     "name": "file",
      "sum": "Identify what kind of data a file contains by examining its contents, not its name.",
      "cat": "files"
-    },
-    {
-     "id": "cmd-ps-first",
-     "name": "ps (first look)",
-     "sum": "List processes: their IDs, parents, owners and commands.",
-     "cat": "proc"
     }
    ],
    "items": [
@@ -513,12 +501,6 @@
      "cat": "shell"
     },
     {
-     "id": "cmd-man",
-     "name": "man",
-     "sum": "Open the manual page for a command in a pager.",
-     "cat": "shell"
-    },
-    {
      "id": "cmd-apropos",
      "name": "apropos",
      "sum": "Search the one-line descriptions of all manual pages for a keyword.",
@@ -606,12 +588,6 @@
      "id": "cmd-printenv-first",
      "name": "printenv",
      "sum": "Print environment variables, one named variable or all of them.",
-     "cat": "shell"
-    },
-    {
-     "id": "cmd-env-first",
-     "name": "env (first look)",
-     "sum": "Run a program with a modified environment, or print the environment when given no program.",
      "cat": "shell"
     },
     {
@@ -825,12 +801,6 @@
      "id": "cmd-tail",
      "name": "tail",
      "sum": "Print the last lines of a file, or follow it as it grows.",
-     "cat": "view"
-    },
-    {
-     "id": "cmd-file-cmd",
-     "name": "file",
-     "sum": "Tell you what kind of data a file contains, by looking at its content rather than its name.",
      "cat": "view"
     },
     {
@@ -1330,12 +1300,6 @@
      "id": "cmd-jq",
      "name": "jq",
      "sum": "Read JSON and select, filter and reshape it with a small expression language.",
-     "cat": "text"
-    },
-    {
-     "id": "cmd-xxd-text",
-     "name": "xxd",
-     "sum": "Show data as a hex dump, or turn hex back into bytes.",
      "cat": "text"
     },
     {
@@ -6099,12 +6063,6 @@
      "cat": "net-port"
     },
     {
-     "id": "cmd-nettop",
-     "name": "nettop",
-     "sum": "A live, top-style view of network use per process or per connection.",
-     "cat": "net-port"
-    },
-    {
      "id": "cmd-nc",
      "name": "nc",
      "sum": "Open a TCP or UDP connection, or listen for one, and connect it to stdin and stdout.",
@@ -7437,12 +7395,6 @@
      "cat": "net-info"
     },
     {
-     "id": "cmd-flush-dns",
-     "name": "flush DNS cache",
-     "sum": "Throw away cached DNS answers so the next lookup asks the network again.",
-     "cat": "net-dns"
-    },
-    {
      "id": "cmd-route-flush",
      "name": "route flush",
      "sum": "Delete all gateway routes from the routing table so they are rebuilt.",
@@ -7453,18 +7405,6 @@
      "name": "scutil --proxy",
      "sum": "Show the proxy settings the system currently applies.",
      "cat": "net-info"
-    },
-    {
-     "id": "cmd-wdutil",
-     "name": "wdutil",
-     "sum": "Print a detailed report on the current Wi-Fi connection (signal, noise, channel, rates).",
-     "cat": "net-info"
-    },
-    {
-     "id": "cmd-nc-vz",
-     "name": "nc -vz",
-     "sum": "Test whether a TCP port accepts connections, without sending any data.",
-     "cat": "net-port"
     },
     {
      "id": "cmd-ping-mtu",
@@ -9793,12 +9733,6 @@
     }
    ],
    "cards": [
-    {
-     "id": "cmd-console-log",
-     "name": "console.log()",
-     "sum": "Print values to the console, optionally through a format string with %s, %d, %f, %o and %c specifiers.",
-     "cat": "web-tool"
-    },
     {
      "id": "cmd-console-table",
      "name": "console.table()",
@@ -16175,12 +16109,6 @@
    ],
    "cards": [
     {
-     "id": "cmd-whois",
-     "name": "whois",
-     "sum": "Ask a registry who holds a domain or an address block.",
-     "cat": "net-dns"
-    },
-    {
      "id": "cmd-exiftool",
      "name": "exiftool",
      "sum": "Read and remove metadata in photos, PDFs and Office documents.",
@@ -16404,14 +16332,7 @@
      "level": 2
     }
    ],
-   "cards": [
-    {
-     "id": "cmd-pmset",
-     "name": "pmset",
-     "sum": "Read and set macOS power and lock-related settings from Terminal, including how fast the screen locks.",
-     "cat": "sec-mac"
-    }
-   ],
+   "cards": [],
    "items": [
     "hack-physical-ex-usb-log",
     "hack-physical-ex-posture",
@@ -16473,14 +16394,7 @@
      "level": 2
     }
    ],
-   "cards": [
-    {
-     "id": "cmd-ssh-add",
-     "name": "ssh-add",
-     "sum": "List, add or remove the keys held by your running SSH agent.",
-     "cat": "net-remote"
-    }
-   ],
+   "cards": [],
    "items": [
     "hack-ssh-ex-classify",
     "hack-ssh-ex-forward",
@@ -19921,8 +19835,8 @@
   "computers/exit": "pipes/control",
   "computers/printenv-first": "zsh-basics/printenv-first",
   "computers/cmd-printenv-first": "zsh-basics/cmd-printenv-first",
-  "computers/env-first": "zsh-basics/env-first",
-  "computers/cmd-env-first": "zsh-basics/cmd-env-first",
+  "computers/env-first": "zsh-basics/zsh-env",
+  "computers/cmd-env-first": "zsh-basics/cmd-zsh-env",
   "computers/shell-variables-versus-environment-variables": "zsh-basics/shell-variables-versus-environment-variables",
   "computers/computers-ex-which-python3-runs": "zsh-basics/computers-ex-which-python3-runs",
   "computers/computers-ex-break-path-on-purpose-then-fix-it": "zsh-basics/computers-ex-break-path-on-purpose-then-fix-it",
@@ -20222,6 +20136,30 @@
   "httpclient/6-host-lookup": "httpclient-explore/6-host-lookup",
   "httpclient/7-write-it-up": "httpclient-explore/7-write-it-up",
   "httpclient/map": "httpclient-explore/map",
-  "httpclient/look-up-a-name-or-address": "httpclient-explore/look-up-a-name-or-address"
+  "httpclient/look-up-a-name-or-address": "httpclient-explore/look-up-a-name-or-address",
+  "welcome/man-first": "welcome/cmd-man",
+  "welcome/cmd-man-first": "welcome/cmd-man",
+  "setup/echo-first": "zsh-basics/cmd-echo",
+  "setup/cmd-echo-first": "zsh-basics/cmd-echo",
+  "computers/file-first": "computers/file-cmd",
+  "computers/cmd-file-first": "computers/cmd-file-cmd",
+  "files/file-cmd": "computers/file-cmd",
+  "files/cmd-file-cmd": "computers/cmd-file-cmd",
+  "computers/ps-first": "system/ps-procs",
+  "computers/cmd-ps-first": "system/cmd-ps-procs",
+  "zsh-basics/cmd-man": "welcome/cmd-man",
+  "text/xxd-text": "computers/cmd-xxd",
+  "text/cmd-xxd-text": "computers/cmd-xxd",
+  "ports/cmd-nettop": "net-local/cmd-nettop",
+  "troubleshoot/flush-dns": "dns/flush-dns",
+  "troubleshoot/cmd-flush-dns": "dns/cmd-flush-dns",
+  "troubleshoot/cmd-wdutil": "net-local/cmd-wdutil",
+  "troubleshoot/nc-vz": "ports/cmd-nc",
+  "troubleshoot/cmd-nc-vz": "ports/cmd-nc",
+  "devtools/console-log": "js-basics/cmd-console-log",
+  "devtools/cmd-console-log": "js-basics/cmd-console-log",
+  "hack-osint/cmd-whois": "dns/cmd-whois",
+  "hack-physical/cmd-pmset": "system/cmd-pmset",
+  "hack-ssh/cmd-ssh-add": "ssh/cmd-ssh-add"
  }
 }

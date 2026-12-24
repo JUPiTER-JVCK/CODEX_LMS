@@ -175,7 +175,7 @@ blocks = [
 CHAPTER = chapter('sec-files', 'Strange Files: Polyglots, Mocks and Bombs',
                   'Build a file that is two files, let real parsers open it, and design a check it cannot pass.', 'sec-supply', 38,
                   ['Explain why a file has no built-in type', 'Build and recognise a polyglot', 'Find places where two readers disagree', 'Design an upload check that holds'],
-                  blocks, [('polyglot', 'a file that is valid in two or more formats'),
+                  blocks, [
                            ('parasite', 'a foreign file inside a comment or private chunk of a host'),
                            ('cavity', 'unused space at the start of a format in which another file fits'),
                            ('mock', 'a file that carries a signature without being valid in that format'),

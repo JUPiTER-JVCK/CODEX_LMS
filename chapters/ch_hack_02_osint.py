@@ -60,16 +60,7 @@ blocks = [
         '''),
     P('''(The first and third outputs above are abridged and made up. Real registry output varies between registries. The second is the genuine shape of an RDAP answer.) The ASN is the key that unlocks **every address the organisation announces**: a query by AS number lists its prefixes,
     which is a scope list for a scanner and a map of where the organisation hosts things.'''),
-    CMD('whois', 'net-dns', 'mac', 'Ask a registry who holds a domain or an address block.',
-        'whois [-h SERVER] NAME_OR_ADDRESS',
-        ['`whois` sends the name to the right registry and prints the reply as text. For a domain you get the registrar, dates and name servers; for an address you get the network range, its owner and a contact. Use `-h` to pick a server, for example Team Cymru\'s `whois.cymru.com` '
-         'to map an address to its ASN.',
-         'The tool is passive from the *target\'s* point of view: it talks to the registry, never to the organisation. Do not use it to profile a private person; contact data is redacted for good reasons.'],
-        flags=[('-h HOST', 'ask a specific WHOIS server'), ('-p PORT', 'use another port'), ('-r', 'do not follow referrals (macOS)')],
-        examples=[('ex', 'Name servers and dates for a domain', "whois example.com | grep -iE 'name server|creation|expiry'"),
-                  ('ex', 'Which network owns this address?', 'whois 198.51.100.7 | grep -iE "netname|orgname|cidr|origin"')],
-        gotchas=['An address inside a cloud or hosting provider shows the provider, not the customer. Many unrelated sites share one address.'],
-        see=['dig', 'host'], tags=['recon', 'passive']),
+    P("A WHOIS query is passive from the *target's* point of view: it talks to the registry, never to the organisation. Do not use it to profile a private person; contact data is redacted for good reasons. An address inside a cloud or hosting provider shows the provider, not the customer. Many unrelated sites share one address. [The card for `whois`](#dns/cmd-whois) has the syntax."),
 
     H2('Certificate transparency: the guest list of the Internet', 'ct'),
     P('''When a browser trusts a certificate it checks more than a signature: public certificate authorities must write every certificate they issue to **public, append-only Certificate Transparency (CT) logs**. The logs exist so that a mistaken or malicious certificate for your domain cannot stay secret.
@@ -393,15 +384,12 @@ terms = [
     ('WHOIS', 'a plain-text protocol (TCP 43) that returns the registered holder of a domain or address block'),
     ('RDAP', 'the Registration Data Access Protocol: the JSON-over-HTTPS successor to WHOIS'),
     ('ASN', 'autonomous system number: the identifier of a network that announces address blocks on the Internet'),
-    ('Certificate Transparency', 'public, append-only logs to which certificate authorities must write every certificate they issue'),
     ('crt.sh', 'a free search site for Certificate Transparency logs, with a JSON output'),
     ('Google dork', 'a search query using operators such as site:, filetype: and inurl: to find exposed content'),
     ('Shodan / Censys', 'search engines that continuously scan the Internet and record the banners and certificates they find'),
-    ('robots.txt', 'a file that asks crawlers to skip paths; also a list of what the owner would rather not be found'),
+    ('robots.txt', 'a public file in which a site asks crawlers to avoid certain paths: a request, not access control (RFC 9309); also a list of what the owner would rather not be found'),
     ('security.txt', 'a file at /.well-known/security.txt (RFC 9116) that tells researchers how to report a flaw'),
-    ('entropy', 'a measure of randomness; high-entropy strings in code are likely to be keys or tokens'),
-    ('metadata', 'data about a file stored inside it: author, software, time and sometimes location'),
-    ('EXIF', 'the tag format cameras use to store settings, time and GPS position inside a photo'),
+    ('metadata (files)', 'data about a file stored inside it: author, software, time and sometimes location'),
     ('footprint', 'everything an outsider can learn about an organisation from public sources'),
 ]
 
