@@ -18,7 +18,7 @@
  "errata_new": [],
  "locked": [
   "Callouts of kind danger, warn and gotcha: same count and same words as the base in all four chapters.",
-  "The gotcha of the pip card said \"recognize\". It now says \"recognise\". That line is a card gotcha, not a callout. If card gotchas count as locked, the old spelling should return. Old: \"Install only packages you recognize\". New: \"Install only packages you recognise\"."
+  "The gotcha of the pip card said \"recognize\". It now says \"recognise\". That line is a card gotcha, not a callout. tools/restructure.py locks callouts of kind danger, warn and gotcha. A card's core keeps the number of gotchas, not their words, so check does not report the spelling. The British spelling stays. Old: \"Install only packages you recognize\". New: \"Install only packages you recognise\"."
  ],
  "later": [
   ["py-start, py-basics, py-flow and py-data still use addresses, ports and masks as the familiar examples. Networking now comes later. A non-network example in each chapter is still open.", "Audit U05a"],

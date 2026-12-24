@@ -29,7 +29,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "[Getting Started with Python](#py-start) ran programs on your Mac and read input as text. Every program is values and operations on values. In this chapter you will learn Python's core value types (numbers, booleans, `None`, text and raw bytes), the operators that combine them, and the cards you will keep reopening for the built-in functions and the string methods. Several examples use an IPv4 address, written as four numbers such as `192.168.1.10`, and a MAC address, twelve hexadecimal digits that name a network interface. [Addressing and subnetting](#addressing) explains both later; here they are data to take apart.",
+   "text": "[Getting Started with Python](#py-start) ran programs on your Mac and read input as text. Every program is values and operations on values. In this chapter you will learn Python's core value types (numbers, booleans, `None`, text and raw bytes), the operators that combine them, and the cards you will keep reopening for the built-in functions and the string methods. The running theme is networking data: addresses as integers, masks as bit patterns, MAC addresses as hex strings, protocol text as bytes. Several examples use an IPv4 address, written as four numbers such as `192.168.1.10`, and a MAC address, twelve hexadecimal digits that name a network interface. [Addressing and subnetting](#addressing) explains both later; here they are data to take apart.",
    "line": 13
   },
   {
@@ -1019,7 +1019,7 @@
   },
   {
    "t": "p",
-   "text": "The cards are in [String methods](#py-basics/ref-str-methods), grouped as case, trimming, splitting and joining, searching, testing, padding and alignment, and encoding and translation. A **tuple** is an ordered group of values, written with parentheses; `partition` returns three of them. A **generator expression**, such as `str(n) for n in octets`, produces values one at a time and does not build a list first. [Data structures](#py-data) is the home of both.",
+   "text": "The cards run in the page. They are in [String methods](#py-basics/ref-str-methods), grouped as case, trimming, splitting and joining, searching, testing, padding and alignment, and encoding and translation. A **tuple** is an ordered group of values, written with parentheses; `partition` returns three of them. A **generator expression**, such as `str(n) for n in octets`, produces values one at a time and does not build a list first. [Data structures](#py-data) is the home of both.",
    "line": 887
   },
   {
