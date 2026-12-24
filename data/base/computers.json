@@ -547,7 +547,7 @@
   },
   {
    "t": "p",
-   "text": "`od -A x -t x1` and `hexdump -C` show the same bytes in other layouts, and the exercise in Practice compares all three. `od -An -tu1` prints them as plain decimal numbers. Two habits of these tools surprise people. Both replace repeated rows with a single `*` unless you add `-v`. And without `-C`, `hexdump` prints 16-bit words, in which the two bytes of each pair change places."
+   "text": "`od -A x -t x1` and `hexdump -C` show the same bytes in other layouts, and the exercise in Practice compares all three. `od -An -tu1` prints them as plain decimal numbers. Two habits of these tools surprise people. `od` and `hexdump` both replace repeated rows with a single `*` unless you add `-v`. And without `-C`, `hexdump` prints 16-bit words, in which the two bytes of each pair change places."
   },
   {
    "t": "callout",
@@ -802,7 +802,7 @@
   },
   {
    "t": "p",
-   "text": "The exit status that a child returns is a number from 0 to 255, which the shell keeps in the variable `$?`: 0 means success and any other number failure, for example 127 when the shell does not find the command. [Streams, Redirection & Pipes](#pipes/control) builds chains of commands on it.",
+   "text": "The exit status is a number from 0 to 255, which the shell keeps in the variable `$?`: 0 means success and any other number failure, for example 127 when the shell does not find the command. [Streams, Redirection & Pipes](#pipes/control) builds chains of commands on it.",
    "line": 600
   },
   {
