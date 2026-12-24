@@ -2427,7 +2427,7 @@
      "attrs": {
       "name": "backup.zsh"
      },
-     "code": "#!/bin/zsh\n# backup.zsh - tar a folder into a dated archive and keep only the newest N\n# Usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]\nsetopt ERR_EXIT NO_UNSET PIPE_FAIL\n\nsrc=${1:?usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]}\ndest=${2:-$HOME/backups}\nkeep=${3:-5}\n\n[[ -d $src ]] || { print -u2 \"backup: $src is not a directory\"; exit 1 }\n[[ $keep == <-> && $keep -ge 1 ]] || { print -u2 \"backup: KEEP must be a positive integer\"; exit 1 }\nmkdir -p $dest\n\nname=${src:A:t}                                  # absolute path, then last component\nstamp=$(date +%Y%m%d-%H%M%S)\narchive=$dest/$name-$stamp.tgz\n\ntrap 'rm -f $archive; print -u2 \"backup: interrupted, removed partial archive\"; exit 130' INT\ntrap 'rm -f $archive; print -u2 \"backup: terminated, removed archive\"; exit 143' TERM\ntar -czf $archive -C ${src:A:h} $name\ntrap - INT TERM\nprint \"created $archive ($(du -h $archive | awk '{print $1}'))\"\n\n# rotation: list this folder's archives newest first, delete everything after the first $keep\nold=($dest/$name-*.tgz(N.om[$((keep + 1)),-1]))\nif (( $#old )); then\n  rm -- $old\n  print \"removed ${#old} old archive(s)\"\nfi",
+     "code": "#!/bin/zsh\n# backup.zsh - tar a folder into a dated archive and keep only the newest N\n# Usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]\nsetopt ERR_EXIT NO_UNSET PIPE_FAIL\n\nsrc=${1:?usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]}\ndest=${2:-$HOME/backups}\nkeep=${3:-5}\n\n[[ -d $src ]] || { print -u2 \"backup: $src is not a directory\"; exit 1 }\n[[ $keep == <-> && $keep -ge 1 ]] || { print -u2 \"backup: KEEP must be a positive integer\"; exit 1 }\nmkdir -p $dest\n\nname=${src:A:t}                                  # absolute path, then last component\nstamp=$(date +%Y%m%d-%H%M%S)\narchive=$dest/$name-$stamp.tgz\n\ntrap 'rm -f $archive; print -u2 \"backup: interrupted, removed partial archive\"; exit 130' INT\ntrap 'rm -f $archive; print -u2 \"backup: terminated, removed archive\"; exit 143' TERM\ntar -czf $archive -C ${src:A:h} $name\ntrap - INT TERM\nprint \"created $archive ($(du -h $archive | awk '{print $1}'))\"\n\n# rotation: list this folder's archives newest first, delete everything after the first $keep\nold=($dest/$name-<->-<->.tgz(N.om[$((keep + 1)),-1]))\nif (( $#old )); then\n  rm -- $old\n  print \"removed ${#old} old archive(s)\"\nfi",
      "line": 1195
     },
     {
@@ -2456,8 +2456,12 @@
     },
     {
      "t": "p",
-     "text": "`$dest/$name-*.tgz(N.om[4,-1])` is a glob with qualifiers in parentheses. `N` returns an empty list instead of an error when nothing matches, `.` keeps regular files only, `om` sorts by modification time, newest first, and `[4,-1]` selects the fourth element through the last. With `keep=3`, that is everything older than the three newest archives. Test it safely with `print -l` before you trust it with `rm`:",
+     "text": "`$dest/$name-<->-<->.tgz(N.om[4,-1])` is a glob with qualifiers in parentheses. Each `<->` stands for a run of digits, here the date and the time. That keeps the backups of other folders out of it: with a plain `*`, a backup of `lab` would also count the archives of a folder called `lab-old`, and delete some of them.",
      "line": 1230
+    },
+    {
+     "t": "p",
+     "text": "`N` returns an empty list instead of an error when nothing matches, `.` keeps regular files only, `om` sorts by modification time, newest first, and `[4,-1]` selects the fourth element through the last. With `keep=3`, that is everything older than the three newest archives. Test the qualifiers safely with `print -l` before you trust them with `rm`:"
     },
     {
      "t": "code",
