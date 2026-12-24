@@ -977,3 +977,4 @@ c757d930da8b,table,files/layout,files/layout,merged,"Same table; the column is c
 cmd-cp cp,card,files/paths,files/reference,changed,"E046: a copy gets the permissions of the original less the umask, not default permissions"
 cmd-ls ls,card,files/paths,files/reference,changed,"The card stands in the Command reference now, so ""below"" became a link to Paths; British spelling"
 cmd-less less,card,files/view,files/reference,changed,British spelling
+c1bffb82ff66,table,code-vars/kinds,code-vars/kinds,merged,"Same table; the column and the caption say Type, the chapter's word for it (Phase 4)"

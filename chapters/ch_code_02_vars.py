@@ -15,10 +15,11 @@ blocks = [
     change forty numbers and you will miss one. If the rule lives in one box called `energy`, you change one line. A good name also
     tells the next reader what the number *means*, which `20` never can.'''),
 
-    H2('A box with a label', 'box'),
-    P('''You make a variable by choosing a name and putting a value in it with `=`. This is called **assignment**. The step-through below
-    makes three boxes. Watch the Memory panel: each box appears the moment its line has run, and the picture of the value tells you
-    what *kind* of value it is (more on that in a moment).'''),
+    H2('Assignment: a box with a label', 'box'),
+    P('''So much for the idea; here is how you write it. You make a variable by choosing a name and putting a value in it with `=`.
+    This is called **assignment**. Python needs nothing more. JavaScript wants a word in front when the box is new: `let` for a box
+    whose contents may change, `const` for one that keeps its first value. The stepper below makes three boxes. Watch the Memory panel: each box appears the moment its line has run, and the picture of the value tells you
+    what **type** of value it is (more on that in a moment).'''),
     STEP('Putting things in boxes',
          '''
          robot = "Bit"
@@ -44,16 +45,17 @@ blocks = [
     left*. Read it as "energy becomes 20". The arrow only goes one way, which is why `20 = energy` is an error. When you need to *ask* whether two things are
     equal, there is a different symbol (`==`, in [the next chapter](#code-decide)).'''),
 
-    H2('Kinds of values', 'kinds'),
-    P('''Every value has a **type**, a kind of thing it is, and the kind decides what you can do with it. You can add two numbers but
-    not two sentences. You can shout a piece of text but not a number. The four kinds you will use constantly:'''),
-    TABLE(['Kind', 'What it holds', 'Python', 'JavaScript', 'Picture in Memory'], [
+    H2('Types: numbers, text, true and false', 'kinds'),
+    P('''Those three boxes held three different sorts of thing. Every value has a **type**, the kind of thing it is, and the type
+    decides what you can do with it. You can multiply two numbers but not two sentences. You can turn a piece of text into capitals
+    but not a number. These are the four types you will use constantly:'''),
+    TABLE(['Type', 'What it holds', 'Python', 'JavaScript', 'Picture in Memory'], [
         ['Whole number', 'counting things: 0, 7, -3', '`7`', '`7`', 'a number tile'],
         ['Decimal number', 'measuring things: 2.5', '`2.5`', '`2.5`', 'a number tile'],
         ['Text (string)', 'any characters in quotation marks', '`"Bit"`', '`"Bit"`', 'a text tile'],
         ['True/False (boolean)', 'a yes/no answer', '`True`, `False`', '`true`, `false`', 'a switch'],
         ['Nothing', '"no value yet"', '`None`', '`null`', 'an italic grey word'],
-    ], 'The basic kinds of value'),
+    ], 'The basic types of value'),
     STEP('Boxes of every kind',
          '''
          parcels = 3
@@ -79,8 +81,8 @@ blocks = [
     behave differently: adding two numbers gives a number, and the two languages disagree about what happens when you mix them. See
     the "Python refuses; JavaScript guesses" box at the end of the next section.'''),
 
-    H2('Using the boxes', 'use'),
-    P('''Once a value is in a box you use it by writing the name. Anywhere you could write a value you can write a box: the computer
+    H2('Arithmetic and f-strings: using the boxes', 'use'),
+    P('''A box is only worth having if you can use what is in it, and you do that by writing its name. Anywhere you could write a value you can write a box: the computer
     swaps in what is inside. Combining values with operators (`+`, `-`, `*`) is called an **expression**; the computer works the
     expression out and you can store the result in another box. Try the program, then change the numbers and run it again.'''),
     TRY('Arithmetic with boxes',
@@ -164,7 +166,7 @@ blocks = [
     languages, `+` on two pieces of text means "stick them together".'''),
 
     H2('Changing a box', 'change'),
-    P('''The word *variable* means that the contents can **vary**. Put a new value in a box and the old one is gone. The common pattern
+    P('''So far every box has kept the value it started with. The word *variable* means that the contents can **vary**. Put a new value in a box and the old one is gone. The common pattern
     is to compute the new value *from* the old one: `energy = energy - 1`. This is not a claim that a number equals itself minus
     one. It says: look in the box, subtract one, put the answer back in the same box. The shorter `energy -= 1` does the same and
     works in both languages. Step through Bit's morning and watch the one box change.'''),
@@ -190,7 +192,8 @@ blocks = [
     can read code. When you are wrong, the stepper shows exactly which instruction did something you did not expect.'''),
 
     H2('Choosing good names', 'names'),
-    P('''The computer does not care what you call a box, as long as you follow a few rules. People do care. A program is read many more
+    P('''You have been reading names such as `energy` without a second thought, which is what good names are for. The computer does
+    not care what you call a box, as long as you follow a few rules. People do care. A program is read many more
     times than it is written, mostly by you in three weeks' time, so the name is the best documentation you will ever write.'''),
     UL('Use letters, digits and underscores; no spaces; do not start with a digit (`2fast` is an error).',
        'Names are **case sensitive**: `energy`, `Energy` and `ENERGY` are three different boxes. This is a classic source of bugs.',
@@ -205,8 +208,8 @@ blocks = [
     ], 'Names that explain themselves'),
 
     H2('Bit remembers', 'bit'),
-    P('''Bit can tell you how much energy it has: `battery_level()` in Python, `batteryLevel()` in JavaScript, and it can speak with `say(...)`.
-    Both of these are used in the missions below. A `say` shows text, so numbers have to be turned into text first, and that is
+    P('''Now put boxes to work on the grid. Bit can tell you how much energy it has: `battery_level()` in Python, `batteryLevel()` in
+    JavaScript. It can also speak, with `say(...)`. Both are used in the missions below. A `say` shows text, so numbers have to be turned into text first, and that is
     exactly what an f-string or a template literal is for.'''),
     BITGRID('code-2-report', 'Mission 1: report in',
             'Bit must report its energy. Store the battery level in a box called `energy`, then make Bit say exactly `Energy: 20`.',
@@ -281,10 +284,11 @@ blocks = [
             '`Energy` and `energy` are different names. Spelling the capital letters wrongly is one of the most common bugs for new programmers.')),
 
     H2('Where this goes next', 'next'),
-    P('''Boxes can hold values, but so far every instruction runs no matter what. [The next chapter](#code-decide) teaches Bit to look at what
-    is in a box (or in front of it) and **decide**. You have already used variables in the shell, where `export PATH=...` and `name=Bit`
-    are the same idea ([Shell Scripting](#scripting)), and you will see them again in [Python Basics](#py-basics), which goes deeper into
-    numbers, text and their quirks.'''),
+    P('''You have met variables before: in the shell, `export PATH=...` and `name=Bit` are the same idea
+    ([Shell Scripting](#scripting)). You will see them again in [Python Basics](#py-basics), which goes deeper into numbers, text
+    and their quirks.'''),
+    P('''Boxes can hold values, but so far every instruction runs no matter what. [The next chapter](#code-decide) teaches Bit to
+    look at what is in a box (or in front of it) and **decide**.'''),
 ]
 
 terms = [
@@ -307,7 +311,7 @@ CHAPTER = chapter('code-vars', 'Variables and Values',
                   'Giving a program a memory: variables, the kinds of value, arithmetic, joining text and choosing good names',
                   'code-hello', 90,
                   ['Store a value in a named box and change it later',
-                   'Tell numbers, text and true/false apart, and say why the kind matters',
+                   'Tell numbers, text and true/false apart, and say why the type matters',
                    'Do arithmetic and build sentences from the values in boxes',
                    'Choose clear names for boxes in the style each language expects',
                    'Read a program by tracking what each box holds after every line'],

@@ -1,16 +1,17 @@
 from lib import *
 
 blocks = [
-    P('''This part of the book teaches you to write code, and you do not need to have written any before. You will meet one small
-    robot, **Bit**, who lives on a grid in a town called Gridtown and does *exactly* what your program says: nothing more, nothing
-    less. Over ten chapters Bit learns to remember things, make decisions, repeat itself, reuse its own skills, keep lists and look
-    things up. Each idea arrives three ways: **see it** (a stepper that shows the program running, one line at a time), **try it**
-    (code you can edit and run right here) and **why it exists** (the problem the idea was invented to solve). That last one matters
-    most. Syntax is easy to look up; knowing *when* to reach for an idea is the skill.'''),
+    P('''You have already given the Mac instructions from the shell, and a shell script is a small program. Variables, `if`, `for`
+    and functions all appeared in [Shell Scripting](#scripting), so some of what follows will feel familiar. Here the book starts
+    on programming itself, and you do not need to have written a program before. Each of those ideas gets a chapter of its own,
+    taken slowly, in two languages that work far beyond the command line.'''),
 
-    P('''You have already given the Mac instructions from the shell, and a shell script is a small program, so some of this will feel
-    familiar: variables, `if`, `for` and functions all appeared in [Shell Scripting](#scripting). Here each of those ideas gets a
-    chapter of its own, taken slowly, in two languages that work far beyond the command line.'''),
+    P('''Your guide is one small robot, **Bit**, who lives on a grid in a town called Gridtown and does *exactly* what your program
+    says: nothing more, nothing less. Over ten chapters Bit learns to remember things, make decisions, repeat itself, reuse its
+    own skills, keep lists and look things up. Each idea arrives in three ways. You **see it** in a stepper, which shows a program
+    running one line at a time. You **try it** in code that you can edit and run on this page. And you learn **why it exists**:
+    the problem the idea was invented to solve. That last one matters most. Syntax is easy to look up; knowing *when* to reach for
+    an idea is the skill.'''),
 
     CALLOUT('try', 'Two languages, one idea', '''Every example is shown in **Python** and in **JavaScript**, line for line. Use the switch at the top of any example:
     **Python**, **JavaScript** or **Both** side by side. Your choice is remembered and applies to every example in the book. If you are
@@ -29,13 +30,14 @@ blocks = [
         ['Do that for all of them.', 'Take the items one at a time and repeat these steps for each.'],
     ], 'Everyday instructions and the exact version'),
     CALLOUT('why', 'Why code exists', '''People are good at judgement and bad at repeating the same steps ten million times without one slip. Computers are the
-    opposite. Code is how you hand the exact, repetitive part of a job to a machine and keep the judgement for yourself. The router in
+    opposite. Code is how you hand the exact, repetitive part of a job to a machine and keep the judging for yourself. The router in
     your home, the page you are reading and the app that shows your bus times are all instructions of this kind, written by someone
     who had to spell everything out.'''),
 
-    H2('Meet Bit', 'bit'),
-    P('''Bit is a delivery robot. It lives in a grid of squares and it can do a handful of things: roll forward one square, turn on the
-    spot, pick something up and put it down, and answer a few questions about where it is. Every move costs one unit of **energy**,
+    H2('Gridtown: what Bit can do', 'bit'),
+    P('''Bit is a delivery robot, and that list of exact instructions is all it ever gets. It lives in a grid of squares and it can do a
+    handful of things: roll forward one square, turn on the spot, pick something up and put it down, and answer a few questions
+    about where it is. Every move costs one unit of **energy**,
     and a battery on the floor gives five back. Bit has no idea what you want. It only does the next instruction you gave it.
     Bit will be with you for all ten chapters, and the grid worlds in each chapter are where you try your ideas on something you can watch.'''),
     TABLE(['In the picture', 'What it is', 'What Bit can do with it'], [
@@ -47,9 +49,9 @@ blocks = [
         ['The blue robot', 'Bit', 'Faces the way its little nose points'],
     ], 'The things in Bit’s world'),
 
-    H2('Your first program', 'first'),
-    P('''The first thing every programmer teaches a new language is how to make it say something. In Python that is `print`, and in
-    JavaScript it is `console.log`. The words in quotation marks are a piece of **text** (programmers call it a *string*, a string of
+    H2('`print` and `console.log`: your first program', 'first'),
+    P('''Before Bit moves, make the computer say something. It is the traditional first program in every new language. In Python the
+    instruction is `print`, and in JavaScript it is `console.log`. The words in quotation marks are a piece of **text** (programmers call it a *string*, a string of
     characters). Press **Run**. Then change the words and run it again.'''),
     TRY('Say hello',
         '''
@@ -60,8 +62,8 @@ blocks = [
         console.log("Hello, Gridtown!");
         console.log("My name is Bit.");
         '''),
-    P('''Two instructions, run from the top down: first line one, then line two. That is the whole model of a program for this
-    chapter, and most of programming is about how to bend it. The brackets after `print` and `console.log` hold what you want shown.
+    P('''Those are two instructions, run from the top down: first line one, then line two. That is the whole model of a program for
+    this chapter, and most of programming is about how to bend it. The brackets after `print` and `console.log` hold what you want shown.
     The semicolons at the end of JavaScript lines mark where an instruction ends; Python uses the end of the line for that.'''),
     CALLOUT('try', 'Break it on purpose', '''Delete one of the closing quotation marks and run it. You get an error message that names the line. Errors are the computer
     telling you exactly where it got confused, and reading them is a skill you will practise in [Errors and Debugging](#code-debug). Put the
@@ -77,7 +79,8 @@ blocks = [
     P('''You do not need to memorise that table. You will see every row again, with pictures, in the chapters that follow.'''),
 
     H2('Watch a program run', 'watch'),
-    P('''Reading code is the other half of the skill, and a program that has already finished tells you nothing about how it got there.
+    P('''You have just run a program and seen only its result. Reading code is the other half of the skill, and a program that has
+    already finished tells you nothing about how it got there.
     So every idea in these ten chapters comes with a **stepper**: it runs a short program one line at a time. Press **Next** to run the
     highlighted line. Watch the **Screen** (what the program has printed so far; new text is marked) and the **Memory** (the boxes the
     program is keeping; you will meet them properly in the [next chapter](#code-vars)). The sentence underneath says in plain words what
@@ -118,7 +121,7 @@ blocks = [
           'end': 'One instruction, two different results, because the box changed in between. That is what **memory** is for.'}),
 
     H2('Bit’s first moves', 'moves'),
-    P('''Now you give the instructions to Bit. Bit understands `move()`, which rolls it one square in the direction its nose points, and
+    P('''You can read a program now. Time to write one for Bit. Bit understands `move()`, which rolls it one square in the direction its nose points, and
     `turn_left()` and `turn_right()` (in JavaScript `turnLeft()` and `turnRight()`), which turn it on the spot without moving it.
     The brackets matter: `move` on its own does nothing, and `move()` is a command. Write one command per line, press **Run**, and
     watch Bit act the program out. **Step** shows one command at a time. The mission box says what has to be true at the end.'''),
@@ -169,7 +172,8 @@ blocks = [
     better tools for writing those steps (boxes, decisions, repeats, reusable skills), so you will not have to type every single move.'''),
 
     H2('Bugs happen', 'bugs'),
-    P('''A **bug** is when the instructions do not say what you meant. Computers do not misread instructions. When a program does the
+    P('''Sooner or later a mission fails, and the reason is usually a **bug**: a place where the instructions do not say what you meant.
+    Computers do not misread instructions. When a program does the
     wrong thing, the computer did exactly what it was told, and the fault is in the telling. Bit makes this easy to see, because a
     mistake has a visible result: it rolls into a wall. The next program is broken. Predict what it will do *before* you press Run,
     then run it and compare. That habit of **predict, run, compare, fix** is the heart of debugging.'''),
@@ -191,8 +195,9 @@ blocks = [
     **indentation**: every line of a simple program starts in the first column, and an accidental space at the start is an error.'''),
 
     H2('Two languages, one idea', 'two'),
-    P('''You have now written the same ideas twice: a list of instructions, run top to bottom, one thing at a time. The two languages
-    spell them differently, but a Python programmer reading JavaScript, or the reverse, can follow the plan in a few minutes.
+    P('''Every example and mission so far came in two spellings of the same ideas: a list of instructions, run top to bottom, one thing
+    at a time. The two languages write them differently, but a Python programmer reading JavaScript, or the reverse, can follow
+    the plan in a few minutes.
     That is worth remembering whenever a new language looks strange: the *ideas* (boxes, decisions, repeats, reusable skills) carry
     over almost unchanged, and only the spelling is new.'''),
     TABLE(['', 'Python', 'JavaScript'], [
@@ -240,9 +245,11 @@ blocks = [
             'Computers are fast and exact but have no judgement. Code is how you pass on the steps and keep the thinking for yourself.')),
 
     H2('Where this goes next', 'next'),
-    P('''Bit needs a memory, so the next chapter is about boxes with labels. After that come decisions (`if`), repeats
-    (loops), reusable skills (functions), lists, look-up tables, finding and fixing bugs, and building your own objects. The last of the ten chapters is a project that uses all of it. After it you will be ready for the rest of the book: the [Python chapters](#py-start) go much deeper into the language, the [networking chapters](#networks) put your shell skills and these ideas to work on a real network, and the [JavaScript chapters](#js-basics) take you into the browser.'''),
-    P('''If you want a different angle on planning programs (pseudocode and flowcharts), [Thinking Like a Programmer](#thinking), right after Bit’s ten chapters, covers them. Next: [Variables and Values](#code-vars).'''),
+    P('''Ten chapters are Bit's. After this one come boxes with labels, then decisions (`if`), repeats (loops), reusable skills
+    (functions), lists, look-up tables, finding and fixing bugs, and building your own objects. The last is a project that uses
+    all of it. Further on, the [Python chapters](#py-start) go much deeper into the language, and the
+    [JavaScript chapters](#js-basics) take you into the browser.'''),
+    P('''Bit needs a memory first. Next: [Variables and Values](#code-vars).'''),
 ]
 
 terms = [
