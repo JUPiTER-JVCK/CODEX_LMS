@@ -244,230 +244,6 @@
    "line": 135
   },
   {
-   "t": "cmd",
-   "name": "file.read()",
-   "cat": "py-tool",
-   "os": "py",
-   "sum": "Read the rest of a file (or n characters) as one string.",
-   "syntax": "f.read(size=-1) -> str",
-   "how": [
-    {
-     "t": "p",
-     "text": "Loads everything from the current position to the end into memory. Fine for config files, risky for a multi-gigabyte log; loop over the file object instead. Returns an empty string at end of file.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "files"
-   ],
-   "see": [
-    "file.readline()",
-    "open()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import io\nf = io.StringIO('alpha\\nbeta\\ngamma\\n')\nprint(repr(f.read(5)), repr(f.read()), repr(f.read()))",
-     "out": "'alpha' '\\nbeta\\ngamma\\n' ''",
-     "anat": null,
-     "line": 145
-    },
-    {
-     "kind": "pipe",
-     "desc": "Read stdin completely and count its words",
-     "code": "seq 1 5 | python3 -c 'import sys; print(len(sys.stdin.read().split()))'",
-     "out": "",
-     "anat": null,
-     "line": 151
-    }
-   ],
-   "gotchas": [
-    "After `read()` the position is at the end, so a second `read()` returns `''` until you `seek(0)`."
-   ],
-   "notes": [],
-   "line": 137
-  },
-  {
-   "t": "cmd",
-   "name": "file.readline()",
-   "cat": "py-tool",
-   "os": "py",
-   "sum": "Read one line, including its newline character.",
-   "syntax": "f.readline() -> str",
-   "how": [
-    {
-     "t": "p",
-     "text": "Returns `''` at end of file, which is how a `while` loop knows to stop; a blank line in the file is `'\\n'`, not `''`. Iterating with `for line in f` is the usual and faster way.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "files"
-   ],
-   "see": [
-    "file.read()",
-    "open()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import io\nf = io.StringIO('one\\n\\nthree')\nprint(repr(f.readline()), repr(f.readline()), repr(f.readline()), repr(f.readline()))",
-     "out": "'one\\n' '\\n' 'three' ''",
-     "anat": null,
-     "line": 165
-    },
-    {
-     "kind": "pipe",
-     "desc": "Peel off a header line, then process the rest",
-     "code": "printf 'header\\nrow1\\nrow2\\n' | python3 -c 'import sys; print(\"skipped:\", sys.stdin.readline().strip()); print(sys.stdin.read().upper(), end=\"\")'",
-     "out": "",
-     "anat": null,
-     "line": 171
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 157
-  },
-  {
-   "t": "cmd",
-   "name": "file.write()",
-   "cat": "py-tool",
-   "os": "py",
-   "sum": "Write a string to a file and return the number of characters written.",
-   "syntax": "f.write(text) -> int",
-   "how": [
-    {
-     "t": "p",
-     "text": "Does not add a newline; you supply `'\\n'`. Text is buffered, so data may not reach the disk until `flush()` or `close()`; the `with` statement closes for you. `print(..., file=f)` also writes and adds the newline.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "files"
-   ],
-   "see": [
-    "print()",
-    "file.read()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import io\nf = io.StringIO()\nn = f.write('GET /\\n')\nprint('HEAD /', file=f)\nprint(n, repr(f.getvalue()))",
-     "out": "6 'GET /\\nHEAD /\\n'",
-     "anat": null,
-     "line": 184
-    },
-    {
-     "kind": "pipe",
-     "desc": "Write to stdout and let wc count the lines",
-     "code": "python3 -c 'import sys; sys.stdout.write(\"GET /\\n\"); print(\"HEAD /\", file=sys.stdout)' | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 192
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 176
-  },
-  {
-   "t": "cmd",
-   "name": "file.seek()",
-   "cat": "py-tool",
-   "os": "py",
-   "sum": "Move the read/write position inside a file.",
-   "syntax": "f.seek(offset, whence=0) -> int",
-   "how": [
-    {
-     "t": "p",
-     "text": "`whence` 0 is from the start, 1 from the current position, 2 from the end. `tell()` reports the position. Text files only allow seeking to positions returned by `tell()` or to 0; binary files allow any offset.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "files"
-   ],
-   "see": [
-    "file.read()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import io\nf = io.StringIO('abcdef')\nf.read(3)\nprint(f.tell())\nf.seek(0)\nprint(f.read(2), f.tell())",
-     "out": "3\nab 2",
-     "anat": null,
-     "line": 205
-    },
-    {
-     "kind": "pipe",
-     "desc": "A pipe cannot seek, so rewinding needs a real file",
-     "code": "echo abc | python3 -c 'import sys; print(sys.stdin.seekable())'",
-     "out": "",
-     "anat": null,
-     "line": 215
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 197
-  },
-  {
-   "t": "cmd",
-   "name": "io.StringIO",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Create an in-memory text file.",
-   "syntax": "io.StringIO(initial_value='') -> file-like",
-   "how": [
-    {
-     "t": "p",
-     "text": "Behaves like a file opened with `open()`: `read`, `readline`, `write`, iteration, `seek`. Nothing touches the disk, so it is the way to test file-reading code with a literal string. `getvalue()` returns everything written. `io.BytesIO` is the binary twin.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "files",
-    "testing"
-   ],
-   "see": [
-    "open()",
-    "csv.reader()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import io\nsrc = io.StringIO('a,1\\nb,2\\n')\nfor line in src:\n    print(line.rstrip().split(','))\nout = io.StringIO()\nout.write('done')\nprint(out.getvalue())",
-     "out": "['a', '1']\n['b', '2']\ndone",
-     "anat": null,
-     "line": 228
-    },
-    {
-     "kind": "pipe",
-     "desc": "Feed a function from a pipe the same way as from a test string",
-     "code": "seq 3 | python3 -c 'import sys; print([int(l) * 2 for l in sys.stdin])'",
-     "out": "",
-     "anat": null,
-     "line": 240
-    }
-   ],
-   "gotchas": [
-    "A function that takes a file object (not a filename) works with real files and StringIO alike. Design your parsers that way."
-   ],
-   "notes": [],
-   "line": 220
-  },
-  {
    "t": "h",
    "level": 3,
    "text": "Writing",
@@ -617,230 +393,6 @@
    "line": 314
   },
   {
-   "t": "cmd",
-   "name": "pathlib.Path",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Represent a file-system path as an object with methods.",
-   "syntax": "pathlib.Path(*parts) -> Path",
-   "how": [
-    {
-     "t": "p",
-     "text": "Replaces string juggling with `os.path`. The `/` operator joins parts, and properties split them: `name`, `stem`, `suffix`, `suffixes`, `parent`, `parts`. `Path.home()` and `Path.cwd()` give the common starting points. Creating a `Path` touches nothing; methods like `exists()` ask the file system. `PurePosixPath` does only string work, with no file system access.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "paths",
-    "files"
-   ],
-   "see": [
-    "os.path",
-    "Path.glob()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "from pathlib import PurePosixPath\np = PurePosixPath('/Users/me/lab') / 'data' / 'report-2026-09.csv.gz'\nprint(p.name, p.stem, p.suffix, p.suffixes)\nprint(p.parent, p.parts[-2:], p.with_suffix('.txt').name)\nprint(p.is_absolute(), PurePosixPath('a/../b').as_posix())",
-     "out": "report-2026-09.csv.gz report-2026-09.csv .gz ['.csv', '.gz']\n/Users/me/lab/data ('data', 'report-2026-09.csv.gz') report-2026-09.csv.txt\nTrue a/../b",
-     "anat": null,
-     "line": 338
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print the extension of each argument from the shell",
-     "code": "python3 -c 'import sys; from pathlib import Path; print(*(Path(a).suffix for a in sys.argv[1:]))' a.txt b.tar.gz",
-     "out": "",
-     "anat": null,
-     "line": 348
-    }
-   ],
-   "gotchas": [
-    "`Path('a') + 'b'` is a TypeError; use `Path('a') / 'b'`."
-   ],
-   "notes": [],
-   "line": 330
-  },
-  {
-   "t": "cmd",
-   "name": "Path.read_text()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Read a whole file as text in one call.",
-   "syntax": "Path.read_text(encoding=None, errors=None) -> str",
-   "how": [
-    {
-     "t": "p",
-     "text": "Opens, reads and closes the file for you. Pass `encoding='utf-8'` explicitly so behaviour does not depend on the Python version or, before 3.15, the machine's locale. `read_bytes()` is the binary twin. Use it for small files; loop over `open()` for large ones.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "files"
-   ],
-   "see": [
-    "Path.write_text()",
-    "open()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    p = Path(d) / 'hosts.txt'\n    p.write_text('example.com\\npython.org\\n', encoding='utf-8')\n    print(p.read_text(encoding='utf-8').splitlines())",
-     "out": "['example.com', 'python.org']",
-     "anat": null,
-     "line": 362
-    },
-    {
-     "kind": "pipe",
-     "desc": "Read the file named by the previous command",
-     "code": "echo /etc/hosts | python3 -c 'import sys; from pathlib import Path; print(len(Path(sys.stdin.read().strip()).read_text().splitlines()), \"lines\")'",
-     "out": "",
-     "anat": null,
-     "line": 371
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 354
-  },
-  {
-   "t": "cmd",
-   "name": "Path.write_text()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Write a string to a file, replacing its contents.",
-   "syntax": "Path.write_text(data, encoding=None) -> int",
-   "how": [
-    {
-     "t": "p",
-     "text": "Creates the file if needed and overwrites it otherwise, returning the number of characters written. For appending use `open(path, 'a')`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "files"
-   ],
-   "see": [
-    "Path.read_text()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    p = Path(d, 'notes.txt')\n    print(p.write_text('first\\n'), p.write_text('second\\n'))\n    print(p.read_text())",
-     "out": "6 7\nsecond",
-     "anat": null,
-     "line": 384
-    },
-    {
-     "kind": "pipe",
-     "desc": "Save what arrives on stdin, like tee, then check it",
-     "code": "seq 3 | python3 -c 'import sys; from pathlib import Path; Path(\"notes.txt\").write_text(sys.stdin.read())' && cat notes.txt",
-     "out": "",
-     "anat": null,
-     "line": 394
-    }
-   ],
-   "gotchas": [
-    "It truncates without asking, like shell `>`."
-   ],
-   "notes": [],
-   "line": 376
-  },
-  {
-   "t": "cmd",
-   "name": "Path.glob()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Yield the paths that match a glob pattern, optionally searching subfolders.",
-   "syntax": "Path.glob(pattern) / Path.rglob(pattern)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`glob('*.log')` matches in one folder; `rglob('*.log')` searches below it as well (it is the recursive form of `glob`). The patterns use shell wildcards `* ? [ab]`. The result is a generator in arbitrary order, so wrap it in `sorted()`. Unlike the shell, an unmatched pattern yields nothing instead of an error.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "files",
-    "search"
-   ],
-   "see": [
-    "glob.glob()",
-    "find"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / 'archive').mkdir()\n    for name in ['a.log', 'b.log', 'c.txt', 'archive/old.log']:\n        (root / name).write_text('x')\n    print(sorted(p.name for p in root.glob('*.log')))\n    print(sorted(str(p.relative_to(root)) for p in root.rglob('*.log')))",
-     "out": "['a.log', 'b.log']\n['a.log', 'archive/old.log', 'b.log']",
-     "anat": null,
-     "line": 408
-    },
-    {
-     "kind": "pipe",
-     "desc": "The shell equivalent of rglob",
-     "code": "find . -name '*.log'",
-     "out": "",
-     "anat": null,
-     "line": 421
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 400
-  },
-  {
-   "t": "cmd",
-   "name": "Path.mkdir()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Create a directory, optionally with missing parents.",
-   "syntax": "Path.mkdir(mode=0o777, parents=False, exist_ok=False)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`parents=True` is `mkdir -p`: it creates every missing level. `exist_ok=True` suppresses the error when the folder already exists. Without it, an existing folder raises `FileExistsError`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "files"
-   ],
-   "see": [
-    "os.makedirs()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    target = Path(d) / 'a' / 'b' / 'c'\n    target.mkdir(parents=True, exist_ok=True)\n    target.mkdir(parents=True, exist_ok=True)\n    print(target.is_dir(), target.exists(), (target / 'x').exists())",
-     "out": "True True False",
-     "anat": null,
-     "line": 434
-    },
-    {
-     "kind": "pipe",
-     "desc": "Create one directory tree per input line",
-     "code": "printf 'logs/2026\\nlogs/2027\\n' | python3 -c 'import sys; from pathlib import Path; [Path(l.strip()).mkdir(parents=True, exist_ok=True) for l in sys.stdin]' && ls logs",
-     "out": "",
-     "anat": null,
-     "line": 444
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 426
-  },
-  {
    "t": "p",
    "text": "A real-world snippet for Terminal: list the five biggest files under a folder, the Python version of `find ... | xargs ls -lS | head`.",
    "line": 451
@@ -876,188 +428,6 @@
    "t": "p",
    "text": "**CSV** (comma-separated values) looks easy and is not: fields can contain commas inside quotes, quotes inside quotes, and even line breaks. `line.split(\",\")` breaks on those. The `csv` module implements the rules. It takes any iterable of lines, so it works the same on a file or a `StringIO`.",
    "line": 467
-  },
-  {
-   "t": "cmd",
-   "name": "csv.reader()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Iterate over the rows of a CSV file as lists of strings.",
-   "syntax": "csv.reader(file, delimiter=',', quotechar='\"')",
-   "how": [
-    {
-     "t": "p",
-     "text": "Takes any iterable of lines, usually a file opened with `newline=''`. It handles quoted fields that contain commas or newlines, which `line.split(',')` gets wrong. Every value is a string, so convert numbers yourself.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "csv",
-    "parsing"
-   ],
-   "see": [
-    "csv.DictReader()",
-    "io.StringIO"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import csv, io\ndata = io.StringIO('name,role\\nalice,admin\\n\"smith, bob\",dev\\n')\nrows = list(csv.reader(data))\nprint(rows)\nprint(rows[2][0], 'a,b'.split(','))",
-     "out": "[['name', 'role'], ['alice', 'admin'], ['smith, bob', 'dev']]\nsmith, bob ['a', 'b']",
-     "anat": null,
-     "line": 477
-    },
-    {
-     "kind": "pipe",
-     "desc": "Compare with the shell, which splits on every comma",
-     "code": "python3 -c 'import csv, sys; print(len(next(csv.reader(sys.stdin))))' < users.csv",
-     "out": "",
-     "anat": null,
-     "line": 486
-    }
-   ],
-   "gotchas": [
-    "Open real files with `newline=''` so the csv module controls line endings."
-   ],
-   "notes": [],
-   "line": 469
-  },
-  {
-   "t": "cmd",
-   "name": "csv.DictReader()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Read CSV rows as dicts keyed by the header row.",
-   "syntax": "csv.DictReader(file, fieldnames=None)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The first row becomes the keys, so you write `row['ip']` instead of `row[2]` and the code survives column reordering. Missing fields become `None`, extras are collected under the key `None`. In Python 3.8 and later each row is a plain `dict`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "csv",
-    "parsing"
-   ],
-   "see": [
-    "csv.reader()",
-    "csv.DictWriter()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import csv, io\ndata = io.StringIO('name,role,ip,port\\nalice,admin,10.0.0.5,22\\nbob,dev,10.0.0.12,8080\\n')\nfor row in csv.DictReader(data):\n    print(row['name'], row['ip'], int(row['port']) < 1024)",
-     "out": "alice 10.0.0.5 True\nbob 10.0.0.12 False",
-     "anat": null,
-     "line": 500
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count admins in users.csv",
-     "code": "python3 -c 'import csv, sys; print(sum(r[\"role\"] == \"admin\" for r in csv.DictReader(sys.stdin)))' < users.csv",
-     "out": "",
-     "anat": null,
-     "line": 508
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 492
-  },
-  {
-   "t": "cmd",
-   "name": "csv.writer()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Write rows of values as CSV, quoting where needed.",
-   "syntax": "csv.writer(file, delimiter=',')",
-   "how": [
-    {
-     "t": "p",
-     "text": "`writerow` takes one sequence and `writerows` takes many. Values containing commas, quotes or newlines are quoted automatically. Numbers are converted with `str()`. On disk, open with `newline=''`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "csv",
-    "output"
-   ],
-   "see": [
-    "csv.DictWriter()",
-    "csv.reader()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import csv, io\nout = io.StringIO()\nw = csv.writer(out, lineterminator='\\n')\nw.writerow(['ip', 'hits'])\nw.writerows([['10.0.0.5', 40], ['smith, bob', 2]])\nprint(out.getvalue(), end='')",
-     "out": "ip,hits\n10.0.0.5,40\n\"smith, bob\",2",
-     "anat": null,
-     "line": 521
-    },
-    {
-     "kind": "pipe",
-     "desc": "Hand CSV to sort, ordered by the hits column",
-     "code": "python3 -c 'import csv, sys; csv.writer(sys.stdout, lineterminator=\"\\n\").writerows([[\"10.0.0.5\", 40], [\"10.0.0.9\", 7]])' | sort -t, -k2 -n",
-     "out": "",
-     "anat": null,
-     "line": 532
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 513
-  },
-  {
-   "t": "cmd",
-   "name": "csv.DictWriter()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Write dicts as CSV rows under a fixed header.",
-   "syntax": "csv.DictWriter(file, fieldnames)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`fieldnames` fixes the column order. Call `writeheader()` once, then `writerow(dict)`. A key not in `fieldnames` raises `ValueError` unless you pass `extrasaction='ignore'`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "csv",
-    "output"
-   ],
-   "see": [
-    "csv.writer()",
-    "csv.DictReader()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import csv, io\nout = io.StringIO()\nw = csv.DictWriter(out, fieldnames=['ip', 'hits'], lineterminator='\\n')\nw.writeheader()\nw.writerow({'ip': '10.0.0.5', 'hits': 40})\nprint(out.getvalue(), end='')",
-     "out": "ip,hits\n10.0.0.5,40",
-     "anat": null,
-     "line": 545
-    },
-    {
-     "kind": "pipe",
-     "desc": "Turn whitespace-separated text into CSV with a header",
-     "code": "printf '10.0.0.5 40\\n10.0.0.9 7\\n' | python3 -c 'import csv, sys; w = csv.DictWriter(sys.stdout, fieldnames=[\"ip\", \"hits\"], lineterminator=\"\\n\"); w.writeheader(); [w.writerow(dict(zip([\"ip\", \"hits\"], l.split()))) for l in sys.stdin]'",
-     "out": "",
-     "anat": null,
-     "line": 555
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 537
   },
   {
    "t": "anatomy",
@@ -1125,145 +495,6 @@
    "line": 596
   },
   {
-   "t": "cmd",
-   "name": "json.loads()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Parse a JSON string into Python objects.",
-   "syntax": "json.loads(s) -> object",
-   "how": [
-    {
-     "t": "p",
-     "text": "Objects become dicts, arrays lists, strings `str`, numbers `int` or `float`, and `true`, `false`, `null` become `True`, `False`, `None`. Invalid text raises `json.JSONDecodeError` (a `ValueError`) with the line and column. `json.load(f)` does the same from an open file.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "json",
-    "parsing"
-   ],
-   "see": [
-    "json.dumps()",
-    "json.load()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import json\ndoc = json.loads('{\"ip\": \"10.0.0.5\", \"ports\": [22, 80], \"up\": true, \"note\": null}')\nprint(doc['ports'][1], doc['up'], doc['note'])\ntry:\n    json.loads('{bad json}')\nexcept json.JSONDecodeError as e:\n    print('error at column', e.colno)",
-     "out": "80 True None\nerror at column 2",
-     "anat": null,
-     "line": 606
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pretty-print JSON from a pipe",
-     "code": "echo '{\"a\": [1, 2]}' | python3 -m json.tool",
-     "out": "",
-     "anat": null,
-     "line": 617
-    }
-   ],
-   "gotchas": [
-    "JSON needs double quotes and has no trailing commas, which is stricter than a Python literal."
-   ],
-   "notes": [],
-   "line": 598
-  },
-  {
-   "t": "cmd",
-   "name": "json.dumps()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Convert Python objects to a JSON string.",
-   "syntax": "json.dumps(obj, indent=None, sort_keys=False, default=None) -> str",
-   "how": [
-    {
-     "t": "p",
-     "text": "`indent=2` pretty-prints, `sort_keys=True` makes output stable for diffs, `separators=(',', ':')` is compact, and `ensure_ascii=False` keeps non-ASCII characters readable. Dict keys become strings. Types JSON lacks, such as `set` and `datetime`, raise `TypeError` unless `default=str` (or a function) converts them. `json.dump(obj, f)` writes to a file.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "json",
-    "output"
-   ],
-   "see": [
-    "json.loads()",
-    "json.dump()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import json\ndata = {'top': [['10.0.0.5', 40]], 'bad': 2, 'tags': {'b', 'a'}}\nprint(json.dumps({'ip': '10.0.0.5', 'n': 2}, sort_keys=True))\nprint(json.dumps(data, default=sorted, indent=2))",
-     "out": "{\"ip\": \"10.0.0.5\", \"n\": 2}\n{\n  \"top\": [\n    [\n      \"10.0.0.5\",\n      40\n    ]\n  ],\n  \"bad\": 2,\n  \"tags\": [\n    \"a\",\n    \"b\"\n  ]\n}",
-     "anat": null,
-     "line": 631
-    },
-    {
-     "kind": "pipe",
-     "desc": "Format a Counter result for another program",
-     "code": "python3 -c 'import json; print(json.dumps({\"requests\": 120}, indent=2))' | jq .requests",
-     "out": "",
-     "anat": null,
-     "line": 651
-    }
-   ],
-   "gotchas": [
-    "Tuples come back from `loads` as lists, and integer dict keys come back as strings."
-   ],
-   "notes": [],
-   "line": 623
-  },
-  {
-   "t": "cmd",
-   "name": "json.dump()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Write Python objects as JSON to an open file; json.load reads them back.",
-   "syntax": "json.dump(obj, fp, indent=None)  /  json.load(fp)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The file-object versions of `dumps` and `loads`. Open the file in text mode with `encoding='utf-8'`. For logs with one record per line (**JSON Lines**), write one `json.dumps(obj)` per line instead of one big document, so a crash never corrupts earlier records.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "json",
-    "files"
-   ],
-   "see": [
-    "json.dumps()",
-    "json.loads()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import json, io\nbuf = io.StringIO()\njson.dump({'hosts': ['gw', 'nas']}, buf)\nbuf.seek(0)\nprint(json.load(buf)['hosts'])",
-     "out": "['gw', 'nas']",
-     "anat": null,
-     "line": 665
-    },
-    {
-     "kind": "pipe",
-     "desc": "Write JSON to stdout and read it back from a pipe with json.load",
-     "code": "python3 -c 'import json, sys; json.dump({\"hosts\": [\"gw\", \"nas\"]}, sys.stdout)' | python3 -c 'import json, sys; print(json.load(sys.stdin)[\"hosts\"])'",
-     "out": "",
-     "anat": null,
-     "line": 673
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 657
-  },
-  {
    "t": "code",
    "lang": "run",
    "attrs": {},
@@ -1287,141 +518,6 @@
    "t": "p",
    "text": "Log files carry timestamps as text. The `datetime` module parses them into objects you can compare, subtract and reformat. A datetime is **aware** when it knows its UTC offset and **naive** when it does not; mixing the two in arithmetic raises `TypeError`. When in doubt, parse with the offset (`%z`) and convert to UTC.",
    "line": 713
-  },
-  {
-   "t": "cmd",
-   "name": "datetime.strptime()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Parse a string into a datetime using a format.",
-   "syntax": "datetime.strptime(text, format) -> datetime",
-   "how": [
-    {
-     "t": "p",
-     "text": "Each `%` code names a field: `%d` day, `%b` abbreviated month name, `%Y` four-digit year, `%H:%M:%S` time, `%z` UTC offset such as `+0000`. Raises `ValueError` when the text does not fit. Month names follow the current locale, so `%b` may fail on a non-English system.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "time",
-    "parsing"
-   ],
-   "see": [
-    "datetime.strftime()",
-    "timedelta"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "from datetime import datetime\nt = datetime.strptime('07/Oct/2026:09:14:08 +0000', '%d/%b/%Y:%H:%M:%S %z')\nprint(t, t.hour, t.weekday(), t.isoformat())",
-     "out": "2026-10-07 09:14:08+00:00 9 2 2026-10-07T09:14:08+00:00",
-     "anat": null,
-     "line": 723
-    },
-    {
-     "kind": "pipe",
-     "desc": "Normalise log timestamps from a pipe to ISO form",
-     "code": "printf '07/Oct/2026:09:14:08 +0000\\n' | python3 -c 'import sys; from datetime import datetime; [print(datetime.strptime(l.strip(), \"%d/%b/%Y:%H:%M:%S %z\").isoformat()) for l in sys.stdin]'",
-     "out": "",
-     "anat": null,
-     "line": 729
-    }
-   ],
-   "gotchas": [
-    "Without `%z` you get a naive datetime that has no time zone; subtracting naive from aware raises `TypeError`."
-   ],
-   "notes": [],
-   "line": 715
-  },
-  {
-   "t": "cmd",
-   "name": "datetime.strftime()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Format a datetime as text.",
-   "syntax": "datetime.strftime(format) -> str",
-   "how": [
-    {
-     "t": "p",
-     "text": "The inverse of `strptime`, using the same codes. `isoformat()` is the unambiguous standard (`2026-10-07T09:14:08+00:00`). Use `strftime('%Y-%m-%d %H:%M')` to build a per-minute bucket key for a log.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "time",
-    "output"
-   ],
-   "see": [
-    "datetime.strptime()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "from datetime import datetime, timezone\nt = datetime(2026, 10, 7, 9, 14, 8, tzinfo=timezone.utc)\nprint(t.strftime('%Y-%m-%d %H:%M'), t.strftime('%a %d %b'), t.isoformat())",
-     "out": "2026-10-07 09:14 Wed 07 Oct 2026-10-07T09:14:08+00:00",
-     "anat": null,
-     "line": 743
-    },
-    {
-     "kind": "pipe",
-     "desc": "Format the epoch seconds printed by date",
-     "code": "date +%s | python3 -c 'import sys; from datetime import datetime; print(datetime.fromtimestamp(int(sys.stdin.read())).strftime(\"%Y-%m-%d %H:%M\"))'",
-     "out": "",
-     "anat": null,
-     "line": 749
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 735
-  },
-  {
-   "t": "cmd",
-   "name": "timedelta",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Represent a span of time, usable in date arithmetic.",
-   "syntax": "datetime.timedelta(days=0, seconds=0, minutes=0, hours=0, weeks=0)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Subtracting two datetimes gives a `timedelta`; adding one to a datetime gives a datetime. `total_seconds()` converts to a float, which is what you want for rates and thresholds. `.days` and `.seconds` are components, not totals.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "time",
-    "arithmetic"
-   ],
-   "see": [
-    "datetime.strptime()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "from datetime import datetime, timedelta\na = datetime(2026, 10, 7, 9, 14, 8)\nb = datetime(2026, 10, 7, 9, 31, 2)\ngap = b - a\nprint(gap, gap.total_seconds(), a + timedelta(hours=36))",
-     "out": "0:16:54 1014.0 2026-10-08 21:14:08",
-     "anat": null,
-     "line": 762
-    },
-    {
-     "kind": "pipe",
-     "desc": "Subtract two timestamps arriving as lines",
-     "code": "printf '09:14:08\\n09:31:02\\n' | python3 -c 'import sys; from datetime import datetime as d; a, b = [d.strptime(l.strip(), \"%H:%M:%S\") for l in sys.stdin]; print((b - a).total_seconds())'",
-     "out": "",
-     "anat": null,
-     "line": 770
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 754
   },
   {
    "t": "anatomy",
@@ -1706,364 +802,6 @@
    "code": "import re\nlog = \"src=192.168.1.23 dst=93.184.216.34 bytes=1500\"\nprint(re.sub(r\"(\\d+)\\.(\\d+)\\.(\\d+)\\.\\d+\", r\"\\1.\\2.\\3.x\", log))\nprint(re.sub(r\"bytes=(\\d+)\", lambda m: f\"kb={int(m[1]) / 1000:.1f}\", log))\nprint(re.sub(r\"(?P<k>\\w+)=(?P<v>\\S+)\", r\"\\g<v>:\\g<k>\", log))\nprint(re.split(r\"\\s+\", \"a  b\\tc\\nd\"), re.split(r\"[:/]\", \"10:20/30\"))\nprint(re.subn(r\"\\d\", \"#\", \"a1b22\"))",
    "line": 934,
    "out": "src=192.168.1.x dst=93.184.216.x bytes=1500\nsrc=192.168.1.23 dst=93.184.216.34 kb=1.5\n192.168.1.23:src 93.184.216.34:dst 1500:bytes\n['a', 'b', 'c', 'd'] ['10', '20', '30']\n('a#b##', 3)"
-  },
-  {
-   "t": "cmd",
-   "name": "re.search()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Find the first place a pattern matches anywhere in a string.",
-   "syntax": "re.search(pattern, string, flags=0) -> Match | None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Scans left to right and returns a `Match` object for the first hit, or `None`. Always test the result before using it: `m = re.search(...)`, then `if m:`. `m.group(0)` is the whole match, `m.group(1)` the first group, `m.start()` and `m.end()` the position.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex"
-   ],
-   "see": [
-    "re.match()",
-    "re.findall()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import re\nm = re.search(r'time=([0-9.]+) ms', '64 bytes from 1.1.1.1: icmp_seq=0 ttl=58 time=11.842 ms')\nprint(m.group(0), '|', m.group(1), '|', m.span())\nprint(re.search(r'\\d+', 'no digits'))",
-     "out": "time=11.842 ms | 11.842 | (41, 55)\nNone",
-     "anat": null,
-     "line": 959
-    },
-    {
-     "kind": "pipe",
-     "desc": "The shell version: grep -o",
-     "code": "ping -c 3 localhost | grep -Eo 'time=[0-9.]+'",
-     "out": "",
-     "anat": null,
-     "line": 967
-    }
-   ],
-   "gotchas": [
-    "Calling `.group()` on `None` raises `AttributeError`. This is the most common regex bug."
-   ],
-   "notes": [],
-   "line": 951
-  },
-  {
-   "t": "cmd",
-   "name": "re.match()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Match a pattern only at the start of a string.",
-   "syntax": "re.match(pattern, string, flags=0) -> Match | None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Like `search`, but anchored at position 0 (not at the end). It is the check for \"does this line start with the pattern\". `re.fullmatch` demands the whole string match.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex"
-   ],
-   "see": [
-    "re.search()",
-    "re.fullmatch()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import re\nprint(bool(re.match(r'GET ', 'GET /')), bool(re.match(r'GET ', 'say GET')))\nprint(bool(re.match(r'\\d+$', '123abc')), bool(re.fullmatch(r'\\d+', '123abc')))",
-     "out": "True False\nFalse False",
-     "anat": null,
-     "line": 981
-    },
-    {
-     "kind": "pipe",
-     "desc": "Keep only lines that start with a pattern, like grep with ^",
-     "code": "printf 'GET /\\nsay GET\\nGET /x\\n' | python3 -c 'import re, sys; [print(l, end=\"\") for l in sys.stdin if re.match(r\"GET \", l)]'",
-     "out": "",
-     "anat": null,
-     "line": 988
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 973
-  },
-  {
-   "t": "cmd",
-   "name": "re.fullmatch()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Match a pattern against the entire string.",
-   "syntax": "re.fullmatch(pattern, string, flags=0) -> Match | None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Succeeds only if the pattern consumes every character, so it is the right tool for validation. It saves you from forgetting the `^` and `$` anchors.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex"
-   ],
-   "see": [
-    "re.match()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import re\nfor s in ['22', '8080', '80a', '']:\n    print(repr(s), bool(re.fullmatch(r'\\d{1,5}', s)))",
-     "out": "'22' True\n'8080' True\n'80a' False\n'' False",
-     "anat": null,
-     "line": 1001
-    },
-    {
-     "kind": "pipe",
-     "desc": "Keep only valid port numbers, like grep -x",
-     "code": "printf '22\\n8080\\n80a\\n\\n' | python3 -c 'import re, sys; [print(l.strip()) for l in sys.stdin if re.fullmatch(r\"\\d{1,5}\", l.strip())]'",
-     "out": "",
-     "anat": null,
-     "line": 1010
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 993
-  },
-  {
-   "t": "cmd",
-   "name": "re.findall()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Return all non-overlapping matches as a list.",
-   "syntax": "re.findall(pattern, string, flags=0) -> list",
-   "how": [
-    {
-     "t": "p",
-     "text": "With no groups the list holds the matched strings. With one group it holds that group's text. With several groups it holds **tuples** of the groups. If you need positions or named groups, use `finditer`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex"
-   ],
-   "see": [
-    "re.finditer()",
-    "re.search()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import re\ntext = 'gw 192.168.1.1, nas 192.168.1.20, bad 999.1.1'\nprint(re.findall(r'\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b', text))\nprint(re.findall(r'(\\w+) (\\d+\\.\\d+\\.\\d+\\.\\d+)', text))",
-     "out": "['192.168.1.1', '192.168.1.20']\n[('gw', '192.168.1.1'), ('nas', '192.168.1.20')]",
-     "anat": null,
-     "line": 1023
-    },
-    {
-     "kind": "pipe",
-     "desc": "Extract IPv4-looking strings from any text on stdin",
-     "code": "python3 -c 'import re, sys; print(*re.findall(r\"\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b\", sys.stdin.read()), sep=\"\\n\")' < notes.txt",
-     "out": "",
-     "anat": null,
-     "line": 1031
-    }
-   ],
-   "gotchas": [
-    "The pattern `\\d{1,3}` accepts 999. A regex checks shape, not meaning; validate octets with `ipaddress.ip_address()`."
-   ],
-   "notes": [],
-   "line": 1015
-  },
-  {
-   "t": "cmd",
-   "name": "re.finditer()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Iterate over all matches as Match objects.",
-   "syntax": "re.finditer(pattern, string, flags=0) -> iterator",
-   "how": [
-    {
-     "t": "p",
-     "text": "Lazily yields a `Match` for each hit, so you get positions (`m.start()`), named groups (`m.groupdict()`) and constant memory on large inputs.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex"
-   ],
-   "see": [
-    "re.findall()",
-    "re.search()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import re\nfor m in re.finditer(r'(?P<key>\\w+)=(?P<val>\\w+)', 'ttl=56 time=11 proto=icmp'):\n    print(m['key'], m['val'], m.span())",
-     "out": "ttl 56 (0, 6)\ntime 11 (7, 14)\nproto icmp (15, 25)",
-     "anat": null,
-     "line": 1045
-    },
-    {
-     "kind": "pipe",
-     "desc": "Walk the key=value pairs of any text on stdin",
-     "code": "echo 'ttl=56 time=11 proto=icmp' | python3 -c 'import re, sys; [print(m[\"key\"], m[\"val\"]) for m in re.finditer(r\"(?P<key>\\w+)=(?P<val>\\w+)\", sys.stdin.read())]'",
-     "out": "",
-     "anat": null,
-     "line": 1053
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1037
-  },
-  {
-   "t": "cmd",
-   "name": "re.sub()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Replace matches with a string, or with the result of a function.",
-   "syntax": "re.sub(pattern, repl, string, count=0, flags=0) -> str",
-   "how": [
-    {
-     "t": "p",
-     "text": "`repl` can use `\\1` or `\\g<name>` to reuse groups, or be a function that receives each `Match` and returns the replacement text. Returns a new string; the original is unchanged. `re.subn` also returns the number of replacements.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex",
-    "rewrite"
-   ],
-   "see": [
-    "str.replace()",
-    "re.split()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import re\nline = 'src=192.168.1.23 dst=93.184.216.34'\nprint(re.sub(r'(\\d+)\\.(\\d+)\\.(\\d+)\\.(\\d+)', r'\\1.\\2.\\3.x', line))\nprint(re.sub(r'\\d+', lambda m: str(int(m.group()) * 2), 'a1 b22'))",
-     "out": "src=192.168.1.x dst=93.184.216.x\na2 b44",
-     "anat": null,
-     "line": 1066
-    },
-    {
-     "kind": "pipe",
-     "desc": "Mask the last octet of every address in a file",
-     "code": "python3 -c 'import re, sys; print(re.sub(r\"(\\d+\\.\\d+\\.\\d+)\\.\\d+\", r\"\\1.x\", sys.stdin.read()), end=\"\")' < ips.txt | head -3",
-     "out": "",
-     "anat": null,
-     "line": 1074
-    }
-   ],
-   "gotchas": [
-    "Replacement strings treat backslashes specially. Use a raw string, `r'\\1'`."
-   ],
-   "notes": [],
-   "line": 1058
-  },
-  {
-   "t": "cmd",
-   "name": "re.split()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Split a string wherever a pattern matches.",
-   "syntax": "re.split(pattern, string, maxsplit=0, flags=0) -> list",
-   "how": [
-    {
-     "t": "p",
-     "text": "More flexible than `str.split`: the separator can be any pattern, such as runs of mixed delimiters. If the pattern contains a capturing group, the separators are included in the result.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex"
-   ],
-   "see": [
-    "str.split()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import re\nprint(re.split(r'[,;\\s]+', 'a, b;c   d'))\nprint(re.split(r'(-)', 'a-b-c'), re.split(r'\\s+', '  lead trail  '))",
-     "out": "['a', 'b', 'c', 'd']\n['a', '-', 'b', '-', 'c'] ['', 'lead', 'trail', '']",
-     "anat": null,
-     "line": 1088
-    },
-    {
-     "kind": "pipe",
-     "desc": "Turn mixed delimiters into one item per line and count them",
-     "code": "echo 'a, b;c   d' | python3 -c 'import re, sys; print(\"\\n\".join(re.split(r\"[,;\\s]+\", sys.stdin.read().strip())))' | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 1095
-    }
-   ],
-   "gotchas": [
-    "Leading or trailing separators produce empty strings at the ends."
-   ],
-   "notes": [],
-   "line": 1080
-  },
-  {
-   "t": "cmd",
-   "name": "re.compile()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Compile a pattern once into a reusable object.",
-   "syntax": "re.compile(pattern, flags=0) -> Pattern",
-   "how": [
-    {
-     "t": "p",
-     "text": "The compiled object has the same methods (`search`, `match`, `findall`, `finditer`, `sub`, `split`) without the pattern argument. Compile at module level for patterns used in a loop, and to attach flags and `re.VERBOSE` comments to a complex expression.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex"
-   ],
-   "see": [
-    "re.search()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "import re\nPORT = re.compile(r':(\\d+)$')\nfor target in ['10.0.0.5:22', '10.0.0.6', 'pi:8080']:\n    m = PORT.search(target)\n    print(target, '->', m.group(1) if m else None)",
-     "out": "10.0.0.5:22 -> 22\n10.0.0.6 -> None\npi:8080 -> 8080",
-     "anat": null,
-     "line": 1109
-    },
-    {
-     "kind": "pipe",
-     "desc": "Compile once, then reuse the pattern on every input line",
-     "code": "printf '10.0.0.5:22\\n10.0.0.6\\npi:8080\\n' | python3 -c 'import re, sys; PORT = re.compile(r\":(\\d+)$\"); [print(m.group(1)) for m in map(PORT.search, (l.strip() for l in sys.stdin)) if m]'",
-     "out": "",
-     "anat": null,
-     "line": 1119
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1101
   },
   {
    "t": "widget",
@@ -3048,6 +1786,1317 @@
     }
    ],
    "line": 1619
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference",
+   "line": 1
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Reading files",
+   "id": "ref-reading",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "file.read()",
+   "cat": "py-tool",
+   "os": "py",
+   "sum": "Read the rest of a file (or n characters) as one string.",
+   "syntax": "f.read(size=-1) -> str",
+   "how": [
+    {
+     "t": "p",
+     "text": "Loads everything from the current position to the end into memory. Fine for config files, risky for a multi-gigabyte log; loop over the file object instead. Returns an empty string at end of file.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "files"
+   ],
+   "see": [
+    "file.readline()",
+    "open()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import io\nf = io.StringIO('alpha\\nbeta\\ngamma\\n')\nprint(repr(f.read(5)), repr(f.read()), repr(f.read()))",
+     "out": "'alpha' '\\nbeta\\ngamma\\n' ''",
+     "anat": null,
+     "line": 145
+    },
+    {
+     "kind": "pipe",
+     "desc": "Read stdin completely and count its words",
+     "code": "seq 1 5 | python3 -c 'import sys; print(len(sys.stdin.read().split()))'",
+     "out": "",
+     "anat": null,
+     "line": 151
+    }
+   ],
+   "gotchas": [
+    "After `read()` the position is at the end, so a second `read()` returns `''` until you `seek(0)`."
+   ],
+   "notes": [],
+   "line": 137
+  },
+  {
+   "t": "cmd",
+   "name": "file.readline()",
+   "cat": "py-tool",
+   "os": "py",
+   "sum": "Read one line, including its newline character.",
+   "syntax": "f.readline() -> str",
+   "how": [
+    {
+     "t": "p",
+     "text": "Returns `''` at end of file, which is how a `while` loop knows to stop; a blank line in the file is `'\\n'`, not `''`. Iterating with `for line in f` is the usual and faster way.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "files"
+   ],
+   "see": [
+    "file.read()",
+    "open()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import io\nf = io.StringIO('one\\n\\nthree')\nprint(repr(f.readline()), repr(f.readline()), repr(f.readline()), repr(f.readline()))",
+     "out": "'one\\n' '\\n' 'three' ''",
+     "anat": null,
+     "line": 165
+    },
+    {
+     "kind": "pipe",
+     "desc": "Peel off a header line, then process the rest",
+     "code": "printf 'header\\nrow1\\nrow2\\n' | python3 -c 'import sys; print(\"skipped:\", sys.stdin.readline().strip()); print(sys.stdin.read().upper(), end=\"\")'",
+     "out": "",
+     "anat": null,
+     "line": 171
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 157
+  },
+  {
+   "t": "cmd",
+   "name": "file.write()",
+   "cat": "py-tool",
+   "os": "py",
+   "sum": "Write a string to a file and return the number of characters written.",
+   "syntax": "f.write(text) -> int",
+   "how": [
+    {
+     "t": "p",
+     "text": "Does not add a newline; you supply `'\\n'`. Text is buffered, so data may not reach the disk until `flush()` or `close()`; the `with` statement closes for you. `print(..., file=f)` also writes and adds the newline.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "files"
+   ],
+   "see": [
+    "print()",
+    "file.read()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import io\nf = io.StringIO()\nn = f.write('GET /\\n')\nprint('HEAD /', file=f)\nprint(n, repr(f.getvalue()))",
+     "out": "6 'GET /\\nHEAD /\\n'",
+     "anat": null,
+     "line": 184
+    },
+    {
+     "kind": "pipe",
+     "desc": "Write to stdout and let wc count the lines",
+     "code": "python3 -c 'import sys; sys.stdout.write(\"GET /\\n\"); print(\"HEAD /\", file=sys.stdout)' | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 192
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 176
+  },
+  {
+   "t": "cmd",
+   "name": "file.seek()",
+   "cat": "py-tool",
+   "os": "py",
+   "sum": "Move the read/write position inside a file.",
+   "syntax": "f.seek(offset, whence=0) -> int",
+   "how": [
+    {
+     "t": "p",
+     "text": "`whence` 0 is from the start, 1 from the current position, 2 from the end. `tell()` reports the position. Text files only allow seeking to positions returned by `tell()` or to 0; binary files allow any offset.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "files"
+   ],
+   "see": [
+    "file.read()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import io\nf = io.StringIO('abcdef')\nf.read(3)\nprint(f.tell())\nf.seek(0)\nprint(f.read(2), f.tell())",
+     "out": "3\nab 2",
+     "anat": null,
+     "line": 205
+    },
+    {
+     "kind": "pipe",
+     "desc": "A pipe cannot seek, so rewinding needs a real file",
+     "code": "echo abc | python3 -c 'import sys; print(sys.stdin.seekable())'",
+     "out": "",
+     "anat": null,
+     "line": 215
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 197
+  },
+  {
+   "t": "cmd",
+   "name": "io.StringIO",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Create an in-memory text file.",
+   "syntax": "io.StringIO(initial_value='') -> file-like",
+   "how": [
+    {
+     "t": "p",
+     "text": "Behaves like a file opened with `open()`: `read`, `readline`, `write`, iteration, `seek`. Nothing touches the disk, so it is the way to test file-reading code with a literal string. `getvalue()` returns everything written. `io.BytesIO` is the binary twin.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "files",
+    "testing"
+   ],
+   "see": [
+    "open()",
+    "csv.reader()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import io\nsrc = io.StringIO('a,1\\nb,2\\n')\nfor line in src:\n    print(line.rstrip().split(','))\nout = io.StringIO()\nout.write('done')\nprint(out.getvalue())",
+     "out": "['a', '1']\n['b', '2']\ndone",
+     "anat": null,
+     "line": 228
+    },
+    {
+     "kind": "pipe",
+     "desc": "Feed a function from a pipe the same way as from a test string",
+     "code": "seq 3 | python3 -c 'import sys; print([int(l) * 2 for l in sys.stdin])'",
+     "out": "",
+     "anat": null,
+     "line": 240
+    }
+   ],
+   "gotchas": [
+    "A function that takes a file object (not a filename) works with real files and StringIO alike. Design your parsers that way."
+   ],
+   "notes": [],
+   "line": 220
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Paths",
+   "id": "ref-paths",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "pathlib.Path",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Represent a file-system path as an object with methods.",
+   "syntax": "pathlib.Path(*parts) -> Path",
+   "how": [
+    {
+     "t": "p",
+     "text": "Replaces string juggling with `os.path`. The `/` operator joins parts, and properties split them: `name`, `stem`, `suffix`, `suffixes`, `parent`, `parts`. `Path.home()` and `Path.cwd()` give the common starting points. Creating a `Path` touches nothing; methods like `exists()` ask the file system. `PurePosixPath` does only string work, with no file system access.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "paths",
+    "files"
+   ],
+   "see": [
+    "os.path",
+    "Path.glob()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "from pathlib import PurePosixPath\np = PurePosixPath('/Users/me/lab') / 'data' / 'report-2026-09.csv.gz'\nprint(p.name, p.stem, p.suffix, p.suffixes)\nprint(p.parent, p.parts[-2:], p.with_suffix('.txt').name)\nprint(p.is_absolute(), PurePosixPath('a/../b').as_posix())",
+     "out": "report-2026-09.csv.gz report-2026-09.csv .gz ['.csv', '.gz']\n/Users/me/lab/data ('data', 'report-2026-09.csv.gz') report-2026-09.csv.txt\nTrue a/../b",
+     "anat": null,
+     "line": 338
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print the extension of each argument from the shell",
+     "code": "python3 -c 'import sys; from pathlib import Path; print(*(Path(a).suffix for a in sys.argv[1:]))' a.txt b.tar.gz",
+     "out": "",
+     "anat": null,
+     "line": 348
+    }
+   ],
+   "gotchas": [
+    "`Path('a') + 'b'` is a TypeError; use `Path('a') / 'b'`."
+   ],
+   "notes": [],
+   "line": 330
+  },
+  {
+   "t": "cmd",
+   "name": "Path.read_text()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Read a whole file as text in one call.",
+   "syntax": "Path.read_text(encoding=None, errors=None) -> str",
+   "how": [
+    {
+     "t": "p",
+     "text": "Opens, reads and closes the file for you. Pass `encoding='utf-8'` explicitly so behaviour does not depend on the Python version or, before 3.15, the machine's locale. `read_bytes()` is the binary twin. Use it for small files; loop over `open()` for large ones.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "files"
+   ],
+   "see": [
+    "Path.write_text()",
+    "open()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    p = Path(d) / 'hosts.txt'\n    p.write_text('example.com\\npython.org\\n', encoding='utf-8')\n    print(p.read_text(encoding='utf-8').splitlines())",
+     "out": "['example.com', 'python.org']",
+     "anat": null,
+     "line": 362
+    },
+    {
+     "kind": "pipe",
+     "desc": "Read the file named by the previous command",
+     "code": "echo /etc/hosts | python3 -c 'import sys; from pathlib import Path; print(len(Path(sys.stdin.read().strip()).read_text().splitlines()), \"lines\")'",
+     "out": "",
+     "anat": null,
+     "line": 371
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 354
+  },
+  {
+   "t": "cmd",
+   "name": "Path.write_text()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Write a string to a file, replacing its contents.",
+   "syntax": "Path.write_text(data, encoding=None) -> int",
+   "how": [
+    {
+     "t": "p",
+     "text": "Creates the file if needed and overwrites it otherwise, returning the number of characters written. For appending use `open(path, 'a')`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "files"
+   ],
+   "see": [
+    "Path.read_text()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    p = Path(d, 'notes.txt')\n    print(p.write_text('first\\n'), p.write_text('second\\n'))\n    print(p.read_text())",
+     "out": "6 7\nsecond",
+     "anat": null,
+     "line": 384
+    },
+    {
+     "kind": "pipe",
+     "desc": "Save what arrives on stdin, like tee, then check it",
+     "code": "seq 3 | python3 -c 'import sys; from pathlib import Path; Path(\"notes.txt\").write_text(sys.stdin.read())' && cat notes.txt",
+     "out": "",
+     "anat": null,
+     "line": 394
+    }
+   ],
+   "gotchas": [
+    "It truncates without asking, like shell `>`."
+   ],
+   "notes": [],
+   "line": 376
+  },
+  {
+   "t": "cmd",
+   "name": "Path.glob()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Yield the paths that match a glob pattern, optionally searching subfolders.",
+   "syntax": "Path.glob(pattern) / Path.rglob(pattern)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`glob('*.log')` matches in one folder; `rglob('*.log')` searches below it as well (it is the recursive form of `glob`). The patterns use shell wildcards `* ? [ab]`. The result is a generator in arbitrary order, so wrap it in `sorted()`. Unlike the shell, an unmatched pattern yields nothing instead of an error.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "files",
+    "search"
+   ],
+   "see": [
+    "glob.glob()",
+    "find"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / 'archive').mkdir()\n    for name in ['a.log', 'b.log', 'c.txt', 'archive/old.log']:\n        (root / name).write_text('x')\n    print(sorted(p.name for p in root.glob('*.log')))\n    print(sorted(str(p.relative_to(root)) for p in root.rglob('*.log')))",
+     "out": "['a.log', 'b.log']\n['a.log', 'archive/old.log', 'b.log']",
+     "anat": null,
+     "line": 408
+    },
+    {
+     "kind": "pipe",
+     "desc": "The shell equivalent of rglob",
+     "code": "find . -name '*.log'",
+     "out": "",
+     "anat": null,
+     "line": 421
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 400
+  },
+  {
+   "t": "cmd",
+   "name": "Path.mkdir()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Create a directory, optionally with missing parents.",
+   "syntax": "Path.mkdir(mode=0o777, parents=False, exist_ok=False)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`parents=True` is `mkdir -p`: it creates every missing level. `exist_ok=True` suppresses the error when the folder already exists. Without it, an existing folder raises `FileExistsError`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "files"
+   ],
+   "see": [
+    "os.makedirs()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    target = Path(d) / 'a' / 'b' / 'c'\n    target.mkdir(parents=True, exist_ok=True)\n    target.mkdir(parents=True, exist_ok=True)\n    print(target.is_dir(), target.exists(), (target / 'x').exists())",
+     "out": "True True False",
+     "anat": null,
+     "line": 434
+    },
+    {
+     "kind": "pipe",
+     "desc": "Create one directory tree per input line",
+     "code": "printf 'logs/2026\\nlogs/2027\\n' | python3 -c 'import sys; from pathlib import Path; [Path(l.strip()).mkdir(parents=True, exist_ok=True) for l in sys.stdin]' && ls logs",
+     "out": "",
+     "anat": null,
+     "line": 444
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 426
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "CSV",
+   "id": "ref-csv",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "csv.reader()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Iterate over the rows of a CSV file as lists of strings.",
+   "syntax": "csv.reader(file, delimiter=',', quotechar='\"')",
+   "how": [
+    {
+     "t": "p",
+     "text": "Takes any iterable of lines, usually a file opened with `newline=''`. It handles quoted fields that contain commas or newlines, which `line.split(',')` gets wrong. Every value is a string, so convert numbers yourself.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "csv",
+    "parsing"
+   ],
+   "see": [
+    "csv.DictReader()",
+    "io.StringIO"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import csv, io\ndata = io.StringIO('name,role\\nalice,admin\\n\"smith, bob\",dev\\n')\nrows = list(csv.reader(data))\nprint(rows)\nprint(rows[2][0], 'a,b'.split(','))",
+     "out": "[['name', 'role'], ['alice', 'admin'], ['smith, bob', 'dev']]\nsmith, bob ['a', 'b']",
+     "anat": null,
+     "line": 477
+    },
+    {
+     "kind": "pipe",
+     "desc": "Compare with the shell, which splits on every comma",
+     "code": "python3 -c 'import csv, sys; print(len(next(csv.reader(sys.stdin))))' < users.csv",
+     "out": "",
+     "anat": null,
+     "line": 486
+    }
+   ],
+   "gotchas": [
+    "Open real files with `newline=''` so the csv module controls line endings."
+   ],
+   "notes": [],
+   "line": 469
+  },
+  {
+   "t": "cmd",
+   "name": "csv.DictReader()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Read CSV rows as dicts keyed by the header row.",
+   "syntax": "csv.DictReader(file, fieldnames=None)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The first row becomes the keys, so you write `row['ip']` instead of `row[2]` and the code survives column reordering. Missing fields become `None`, extras are collected under the key `None`. In Python 3.8 and later each row is a plain `dict`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "csv",
+    "parsing"
+   ],
+   "see": [
+    "csv.reader()",
+    "csv.DictWriter()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import csv, io\ndata = io.StringIO('name,role,ip,port\\nalice,admin,10.0.0.5,22\\nbob,dev,10.0.0.12,8080\\n')\nfor row in csv.DictReader(data):\n    print(row['name'], row['ip'], int(row['port']) < 1024)",
+     "out": "alice 10.0.0.5 True\nbob 10.0.0.12 False",
+     "anat": null,
+     "line": 500
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count admins in users.csv",
+     "code": "python3 -c 'import csv, sys; print(sum(r[\"role\"] == \"admin\" for r in csv.DictReader(sys.stdin)))' < users.csv",
+     "out": "",
+     "anat": null,
+     "line": 508
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 492
+  },
+  {
+   "t": "cmd",
+   "name": "csv.writer()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Write rows of values as CSV, quoting where needed.",
+   "syntax": "csv.writer(file, delimiter=',')",
+   "how": [
+    {
+     "t": "p",
+     "text": "`writerow` takes one sequence and `writerows` takes many. Values containing commas, quotes or newlines are quoted automatically. Numbers are converted with `str()`. On disk, open with `newline=''`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "csv",
+    "output"
+   ],
+   "see": [
+    "csv.DictWriter()",
+    "csv.reader()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import csv, io\nout = io.StringIO()\nw = csv.writer(out, lineterminator='\\n')\nw.writerow(['ip', 'hits'])\nw.writerows([['10.0.0.5', 40], ['smith, bob', 2]])\nprint(out.getvalue(), end='')",
+     "out": "ip,hits\n10.0.0.5,40\n\"smith, bob\",2",
+     "anat": null,
+     "line": 521
+    },
+    {
+     "kind": "pipe",
+     "desc": "Hand CSV to sort, ordered by the hits column",
+     "code": "python3 -c 'import csv, sys; csv.writer(sys.stdout, lineterminator=\"\\n\").writerows([[\"10.0.0.5\", 40], [\"10.0.0.9\", 7]])' | sort -t, -k2 -n",
+     "out": "",
+     "anat": null,
+     "line": 532
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 513
+  },
+  {
+   "t": "cmd",
+   "name": "csv.DictWriter()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Write dicts as CSV rows under a fixed header.",
+   "syntax": "csv.DictWriter(file, fieldnames)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`fieldnames` fixes the column order. Call `writeheader()` once, then `writerow(dict)`. A key not in `fieldnames` raises `ValueError` unless you pass `extrasaction='ignore'`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "csv",
+    "output"
+   ],
+   "see": [
+    "csv.writer()",
+    "csv.DictReader()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import csv, io\nout = io.StringIO()\nw = csv.DictWriter(out, fieldnames=['ip', 'hits'], lineterminator='\\n')\nw.writeheader()\nw.writerow({'ip': '10.0.0.5', 'hits': 40})\nprint(out.getvalue(), end='')",
+     "out": "ip,hits\n10.0.0.5,40",
+     "anat": null,
+     "line": 545
+    },
+    {
+     "kind": "pipe",
+     "desc": "Turn whitespace-separated text into CSV with a header",
+     "code": "printf '10.0.0.5 40\\n10.0.0.9 7\\n' | python3 -c 'import csv, sys; w = csv.DictWriter(sys.stdout, fieldnames=[\"ip\", \"hits\"], lineterminator=\"\\n\"); w.writeheader(); [w.writerow(dict(zip([\"ip\", \"hits\"], l.split()))) for l in sys.stdin]'",
+     "out": "",
+     "anat": null,
+     "line": 555
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 537
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "JSON",
+   "id": "ref-json",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "json.loads()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Parse a JSON string into Python objects.",
+   "syntax": "json.loads(s) -> object",
+   "how": [
+    {
+     "t": "p",
+     "text": "Objects become dicts, arrays lists, strings `str`, numbers `int` or `float`, and `true`, `false`, `null` become `True`, `False`, `None`. Invalid text raises `json.JSONDecodeError` (a `ValueError`) with the line and column. `json.load(f)` does the same from an open file.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "json",
+    "parsing"
+   ],
+   "see": [
+    "json.dumps()",
+    "json.load()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import json\ndoc = json.loads('{\"ip\": \"10.0.0.5\", \"ports\": [22, 80], \"up\": true, \"note\": null}')\nprint(doc['ports'][1], doc['up'], doc['note'])\ntry:\n    json.loads('{bad json}')\nexcept json.JSONDecodeError as e:\n    print('error at column', e.colno)",
+     "out": "80 True None\nerror at column 2",
+     "anat": null,
+     "line": 606
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pretty-print JSON from a pipe",
+     "code": "echo '{\"a\": [1, 2]}' | python3 -m json.tool",
+     "out": "",
+     "anat": null,
+     "line": 617
+    }
+   ],
+   "gotchas": [
+    "JSON needs double quotes and has no trailing commas, which is stricter than a Python literal."
+   ],
+   "notes": [],
+   "line": 598
+  },
+  {
+   "t": "cmd",
+   "name": "json.dumps()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Convert Python objects to a JSON string.",
+   "syntax": "json.dumps(obj, indent=None, sort_keys=False, default=None) -> str",
+   "how": [
+    {
+     "t": "p",
+     "text": "`indent=2` pretty-prints, `sort_keys=True` makes output stable for diffs, `separators=(',', ':')` is compact, and `ensure_ascii=False` keeps non-ASCII characters readable. Dict keys become strings. Types JSON lacks, such as `set` and `datetime`, raise `TypeError` unless `default=str` (or a function) converts them. `json.dump(obj, f)` writes to a file.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "json",
+    "output"
+   ],
+   "see": [
+    "json.loads()",
+    "json.dump()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import json\ndata = {'top': [['10.0.0.5', 40]], 'bad': 2, 'tags': {'b', 'a'}}\nprint(json.dumps({'ip': '10.0.0.5', 'n': 2}, sort_keys=True))\nprint(json.dumps(data, default=sorted, indent=2))",
+     "out": "{\"ip\": \"10.0.0.5\", \"n\": 2}\n{\n  \"top\": [\n    [\n      \"10.0.0.5\",\n      40\n    ]\n  ],\n  \"bad\": 2,\n  \"tags\": [\n    \"a\",\n    \"b\"\n  ]\n}",
+     "anat": null,
+     "line": 631
+    },
+    {
+     "kind": "pipe",
+     "desc": "Format a Counter result for another program",
+     "code": "python3 -c 'import json; print(json.dumps({\"requests\": 120}, indent=2))' | jq .requests",
+     "out": "",
+     "anat": null,
+     "line": 651
+    }
+   ],
+   "gotchas": [
+    "Tuples come back from `loads` as lists, and integer dict keys come back as strings."
+   ],
+   "notes": [],
+   "line": 623
+  },
+  {
+   "t": "cmd",
+   "name": "json.dump()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Write Python objects as JSON to an open file; json.load reads them back.",
+   "syntax": "json.dump(obj, fp, indent=None)  /  json.load(fp)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The file-object versions of `dumps` and `loads`. Open the file in text mode with `encoding='utf-8'`. For logs with one record per line (**JSON Lines**), write one `json.dumps(obj)` per line instead of one big document, so a crash never corrupts earlier records.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "json",
+    "files"
+   ],
+   "see": [
+    "json.dumps()",
+    "json.loads()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import json, io\nbuf = io.StringIO()\njson.dump({'hosts': ['gw', 'nas']}, buf)\nbuf.seek(0)\nprint(json.load(buf)['hosts'])",
+     "out": "['gw', 'nas']",
+     "anat": null,
+     "line": 665
+    },
+    {
+     "kind": "pipe",
+     "desc": "Write JSON to stdout and read it back from a pipe with json.load",
+     "code": "python3 -c 'import json, sys; json.dump({\"hosts\": [\"gw\", \"nas\"]}, sys.stdout)' | python3 -c 'import json, sys; print(json.load(sys.stdin)[\"hosts\"])'",
+     "out": "",
+     "anat": null,
+     "line": 673
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 657
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Dates and times",
+   "id": "ref-datetime",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "datetime.strptime()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Parse a string into a datetime using a format.",
+   "syntax": "datetime.strptime(text, format) -> datetime",
+   "how": [
+    {
+     "t": "p",
+     "text": "Each `%` code names a field: `%d` day, `%b` abbreviated month name, `%Y` four-digit year, `%H:%M:%S` time, `%z` UTC offset such as `+0000`. Raises `ValueError` when the text does not fit. Month names follow the current locale, so `%b` may fail on a non-English system.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "time",
+    "parsing"
+   ],
+   "see": [
+    "datetime.strftime()",
+    "timedelta"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "from datetime import datetime\nt = datetime.strptime('07/Oct/2026:09:14:08 +0000', '%d/%b/%Y:%H:%M:%S %z')\nprint(t, t.hour, t.weekday(), t.isoformat())",
+     "out": "2026-10-07 09:14:08+00:00 9 2 2026-10-07T09:14:08+00:00",
+     "anat": null,
+     "line": 723
+    },
+    {
+     "kind": "pipe",
+     "desc": "Normalise log timestamps from a pipe to ISO form",
+     "code": "printf '07/Oct/2026:09:14:08 +0000\\n' | python3 -c 'import sys; from datetime import datetime; [print(datetime.strptime(l.strip(), \"%d/%b/%Y:%H:%M:%S %z\").isoformat()) for l in sys.stdin]'",
+     "out": "",
+     "anat": null,
+     "line": 729
+    }
+   ],
+   "gotchas": [
+    "Without `%z` you get a naive datetime that has no time zone; subtracting naive from aware raises `TypeError`."
+   ],
+   "notes": [],
+   "line": 715
+  },
+  {
+   "t": "cmd",
+   "name": "datetime.strftime()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Format a datetime as text.",
+   "syntax": "datetime.strftime(format) -> str",
+   "how": [
+    {
+     "t": "p",
+     "text": "The inverse of `strptime`, using the same codes. `isoformat()` is the unambiguous standard (`2026-10-07T09:14:08+00:00`). Use `strftime('%Y-%m-%d %H:%M')` to build a per-minute bucket key for a log.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "time",
+    "output"
+   ],
+   "see": [
+    "datetime.strptime()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "from datetime import datetime, timezone\nt = datetime(2026, 10, 7, 9, 14, 8, tzinfo=timezone.utc)\nprint(t.strftime('%Y-%m-%d %H:%M'), t.strftime('%a %d %b'), t.isoformat())",
+     "out": "2026-10-07 09:14 Wed 07 Oct 2026-10-07T09:14:08+00:00",
+     "anat": null,
+     "line": 743
+    },
+    {
+     "kind": "pipe",
+     "desc": "Format the epoch seconds printed by date",
+     "code": "date +%s | python3 -c 'import sys; from datetime import datetime; print(datetime.fromtimestamp(int(sys.stdin.read())).strftime(\"%Y-%m-%d %H:%M\"))'",
+     "out": "",
+     "anat": null,
+     "line": 749
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 735
+  },
+  {
+   "t": "cmd",
+   "name": "timedelta",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Represent a span of time, usable in date arithmetic.",
+   "syntax": "datetime.timedelta(days=0, seconds=0, minutes=0, hours=0, weeks=0)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Subtracting two datetimes gives a `timedelta`; adding one to a datetime gives a datetime. `total_seconds()` converts to a float, which is what you want for rates and thresholds. `.days` and `.seconds` are components, not totals.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "time",
+    "arithmetic"
+   ],
+   "see": [
+    "datetime.strptime()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "from datetime import datetime, timedelta\na = datetime(2026, 10, 7, 9, 14, 8)\nb = datetime(2026, 10, 7, 9, 31, 2)\ngap = b - a\nprint(gap, gap.total_seconds(), a + timedelta(hours=36))",
+     "out": "0:16:54 1014.0 2026-10-08 21:14:08",
+     "anat": null,
+     "line": 762
+    },
+    {
+     "kind": "pipe",
+     "desc": "Subtract two timestamps arriving as lines",
+     "code": "printf '09:14:08\\n09:31:02\\n' | python3 -c 'import sys; from datetime import datetime as d; a, b = [d.strptime(l.strip(), \"%H:%M:%S\") for l in sys.stdin]; print((b - a).total_seconds())'",
+     "out": "",
+     "anat": null,
+     "line": 770
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 754
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Regular expression functions",
+   "id": "ref-substitution-and-splitting",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "re.search()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Find the first place a pattern matches anywhere in a string.",
+   "syntax": "re.search(pattern, string, flags=0) -> Match | None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Scans left to right and returns a `Match` object for the first hit, or `None`. Always test the result before using it: `m = re.search(...)`, then `if m:`. `m.group(0)` is the whole match, `m.group(1)` the first group, `m.start()` and `m.end()` the position.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex"
+   ],
+   "see": [
+    "re.match()",
+    "re.findall()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import re\nm = re.search(r'time=([0-9.]+) ms', '64 bytes from 1.1.1.1: icmp_seq=0 ttl=58 time=11.842 ms')\nprint(m.group(0), '|', m.group(1), '|', m.span())\nprint(re.search(r'\\d+', 'no digits'))",
+     "out": "time=11.842 ms | 11.842 | (41, 55)\nNone",
+     "anat": null,
+     "line": 959
+    },
+    {
+     "kind": "pipe",
+     "desc": "The shell version: grep -o",
+     "code": "ping -c 3 localhost | grep -Eo 'time=[0-9.]+'",
+     "out": "",
+     "anat": null,
+     "line": 967
+    }
+   ],
+   "gotchas": [
+    "Calling `.group()` on `None` raises `AttributeError`. This is the most common regex bug."
+   ],
+   "notes": [],
+   "line": 951
+  },
+  {
+   "t": "cmd",
+   "name": "re.match()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Match a pattern only at the start of a string.",
+   "syntax": "re.match(pattern, string, flags=0) -> Match | None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Like `search`, but anchored at position 0 (not at the end). It is the check for \"does this line start with the pattern\". `re.fullmatch` demands the whole string match.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex"
+   ],
+   "see": [
+    "re.search()",
+    "re.fullmatch()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import re\nprint(bool(re.match(r'GET ', 'GET /')), bool(re.match(r'GET ', 'say GET')))\nprint(bool(re.match(r'\\d+$', '123abc')), bool(re.fullmatch(r'\\d+', '123abc')))",
+     "out": "True False\nFalse False",
+     "anat": null,
+     "line": 981
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep only lines that start with a pattern, like grep with ^",
+     "code": "printf 'GET /\\nsay GET\\nGET /x\\n' | python3 -c 'import re, sys; [print(l, end=\"\") for l in sys.stdin if re.match(r\"GET \", l)]'",
+     "out": "",
+     "anat": null,
+     "line": 988
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 973
+  },
+  {
+   "t": "cmd",
+   "name": "re.fullmatch()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Match a pattern against the entire string.",
+   "syntax": "re.fullmatch(pattern, string, flags=0) -> Match | None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Succeeds only if the pattern consumes every character, so it is the right tool for validation. It saves you from forgetting the `^` and `$` anchors.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex"
+   ],
+   "see": [
+    "re.match()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import re\nfor s in ['22', '8080', '80a', '']:\n    print(repr(s), bool(re.fullmatch(r'\\d{1,5}', s)))",
+     "out": "'22' True\n'8080' True\n'80a' False\n'' False",
+     "anat": null,
+     "line": 1001
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep only valid port numbers, like grep -x",
+     "code": "printf '22\\n8080\\n80a\\n\\n' | python3 -c 'import re, sys; [print(l.strip()) for l in sys.stdin if re.fullmatch(r\"\\d{1,5}\", l.strip())]'",
+     "out": "",
+     "anat": null,
+     "line": 1010
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 993
+  },
+  {
+   "t": "cmd",
+   "name": "re.findall()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Return all non-overlapping matches as a list.",
+   "syntax": "re.findall(pattern, string, flags=0) -> list",
+   "how": [
+    {
+     "t": "p",
+     "text": "With no groups the list holds the matched strings. With one group it holds that group's text. With several groups it holds **tuples** of the groups. If you need positions or named groups, use `finditer`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex"
+   ],
+   "see": [
+    "re.finditer()",
+    "re.search()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import re\ntext = 'gw 192.168.1.1, nas 192.168.1.20, bad 999.1.1'\nprint(re.findall(r'\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b', text))\nprint(re.findall(r'(\\w+) (\\d+\\.\\d+\\.\\d+\\.\\d+)', text))",
+     "out": "['192.168.1.1', '192.168.1.20']\n[('gw', '192.168.1.1'), ('nas', '192.168.1.20')]",
+     "anat": null,
+     "line": 1023
+    },
+    {
+     "kind": "pipe",
+     "desc": "Extract IPv4-looking strings from any text on stdin",
+     "code": "python3 -c 'import re, sys; print(*re.findall(r\"\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b\", sys.stdin.read()), sep=\"\\n\")' < notes.txt",
+     "out": "",
+     "anat": null,
+     "line": 1031
+    }
+   ],
+   "gotchas": [
+    "The pattern `\\d{1,3}` accepts 999. A regex checks shape, not meaning; validate octets with `ipaddress.ip_address()`."
+   ],
+   "notes": [],
+   "line": 1015
+  },
+  {
+   "t": "cmd",
+   "name": "re.finditer()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Iterate over all matches as Match objects.",
+   "syntax": "re.finditer(pattern, string, flags=0) -> iterator",
+   "how": [
+    {
+     "t": "p",
+     "text": "Lazily yields a `Match` for each hit, so you get positions (`m.start()`), named groups (`m.groupdict()`) and constant memory on large inputs.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex"
+   ],
+   "see": [
+    "re.findall()",
+    "re.search()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import re\nfor m in re.finditer(r'(?P<key>\\w+)=(?P<val>\\w+)', 'ttl=56 time=11 proto=icmp'):\n    print(m['key'], m['val'], m.span())",
+     "out": "ttl 56 (0, 6)\ntime 11 (7, 14)\nproto icmp (15, 25)",
+     "anat": null,
+     "line": 1045
+    },
+    {
+     "kind": "pipe",
+     "desc": "Walk the key=value pairs of any text on stdin",
+     "code": "echo 'ttl=56 time=11 proto=icmp' | python3 -c 'import re, sys; [print(m[\"key\"], m[\"val\"]) for m in re.finditer(r\"(?P<key>\\w+)=(?P<val>\\w+)\", sys.stdin.read())]'",
+     "out": "",
+     "anat": null,
+     "line": 1053
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1037
+  },
+  {
+   "t": "cmd",
+   "name": "re.sub()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Replace matches with a string, or with the result of a function.",
+   "syntax": "re.sub(pattern, repl, string, count=0, flags=0) -> str",
+   "how": [
+    {
+     "t": "p",
+     "text": "`repl` can use `\\1` or `\\g<name>` to reuse groups, or be a function that receives each `Match` and returns the replacement text. Returns a new string; the original is unchanged. `re.subn` also returns the number of replacements.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex",
+    "rewrite"
+   ],
+   "see": [
+    "str.replace()",
+    "re.split()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import re\nline = 'src=192.168.1.23 dst=93.184.216.34'\nprint(re.sub(r'(\\d+)\\.(\\d+)\\.(\\d+)\\.(\\d+)', r'\\1.\\2.\\3.x', line))\nprint(re.sub(r'\\d+', lambda m: str(int(m.group()) * 2), 'a1 b22'))",
+     "out": "src=192.168.1.x dst=93.184.216.x\na2 b44",
+     "anat": null,
+     "line": 1066
+    },
+    {
+     "kind": "pipe",
+     "desc": "Mask the last octet of every address in a file",
+     "code": "python3 -c 'import re, sys; print(re.sub(r\"(\\d+\\.\\d+\\.\\d+)\\.\\d+\", r\"\\1.x\", sys.stdin.read()), end=\"\")' < ips.txt | head -3",
+     "out": "",
+     "anat": null,
+     "line": 1074
+    }
+   ],
+   "gotchas": [
+    "Replacement strings treat backslashes specially. Use a raw string, `r'\\1'`."
+   ],
+   "notes": [],
+   "line": 1058
+  },
+  {
+   "t": "cmd",
+   "name": "re.split()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Split a string wherever a pattern matches.",
+   "syntax": "re.split(pattern, string, maxsplit=0, flags=0) -> list",
+   "how": [
+    {
+     "t": "p",
+     "text": "More flexible than `str.split`: the separator can be any pattern, such as runs of mixed delimiters. If the pattern contains a capturing group, the separators are included in the result.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex"
+   ],
+   "see": [
+    "str.split()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import re\nprint(re.split(r'[,;\\s]+', 'a, b;c   d'))\nprint(re.split(r'(-)', 'a-b-c'), re.split(r'\\s+', '  lead trail  '))",
+     "out": "['a', 'b', 'c', 'd']\n['a', '-', 'b', '-', 'c'] ['', 'lead', 'trail', '']",
+     "anat": null,
+     "line": 1088
+    },
+    {
+     "kind": "pipe",
+     "desc": "Turn mixed delimiters into one item per line and count them",
+     "code": "echo 'a, b;c   d' | python3 -c 'import re, sys; print(\"\\n\".join(re.split(r\"[,;\\s]+\", sys.stdin.read().strip())))' | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 1095
+    }
+   ],
+   "gotchas": [
+    "Leading or trailing separators produce empty strings at the ends."
+   ],
+   "notes": [],
+   "line": 1080
+  },
+  {
+   "t": "cmd",
+   "name": "re.compile()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Compile a pattern once into a reusable object.",
+   "syntax": "re.compile(pattern, flags=0) -> Pattern",
+   "how": [
+    {
+     "t": "p",
+     "text": "The compiled object has the same methods (`search`, `match`, `findall`, `finditer`, `sub`, `split`) without the pattern argument. Compile at module level for patterns used in a loop, and to attach flags and `re.VERBOSE` comments to a complex expression.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex"
+   ],
+   "see": [
+    "re.search()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "import re\nPORT = re.compile(r':(\\d+)$')\nfor target in ['10.0.0.5:22', '10.0.0.6', 'pi:8080']:\n    m = PORT.search(target)\n    print(target, '->', m.group(1) if m else None)",
+     "out": "10.0.0.5:22 -> 22\n10.0.0.6 -> None\npi:8080 -> 8080",
+     "anat": null,
+     "line": 1109
+    },
+    {
+     "kind": "pipe",
+     "desc": "Compile once, then reuse the pattern on every input line",
+     "code": "printf '10.0.0.5:22\\n10.0.0.6\\npi:8080\\n' | python3 -c 'import re, sys; PORT = re.compile(r\":(\\d+)$\"); [print(m.group(1)) for m in map(PORT.search, (l.strip() for l in sys.stdin)) if m]'",
+     "out": "",
+     "anat": null,
+     "line": 1119
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1101
   },
   {
    "t": "h",

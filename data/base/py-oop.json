@@ -139,150 +139,6 @@
    "out": "[22]\n[]"
   },
   {
-   "t": "cmd",
-   "name": "class (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Define a new type with attributes and methods.",
-   "syntax": "class Name(Base1, Base2): ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "Executing a `class` statement runs its indented body once, collects the names defined there (the class attributes and the functions) into a namespace, and creates a **type object** from it that is bound to `Name`. Calling `Name(args)` creates an instance, then calls `Name.__init__(instance, args)`. Methods are ordinary functions stored on the class; accessing one through an instance binds the instance as the first argument. Names starting with one underscore (`_cache`) are a convention for \"internal\"; Python does not enforce it. A class with no explicit base inherits from `object`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "types"
-   ],
-   "see": [
-    "object",
-    "__init__",
-    "isinstance()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A class, an instance and what they hold",
-     "code": "class Port:\n    proto = \"tcp\"\n    def __init__(self, number):\n        self.number = number\np = Port(443)\nprint(p.number, p.proto, Port.proto, vars(p))",
-     "out": "443 tcp tcp {'number': 443}",
-     "anat": null,
-     "line": 126
-    },
-    {
-     "kind": "pipe",
-     "desc": "Turn lines from a pipe into objects and print a summary",
-     "code": "printf '22\\n80\\n443\\n' | python3 -c 'import sys\nclass Port:\n    def __init__(self, n): self.n = int(n)\nports = [Port(l) for l in sys.stdin]\nprint(len(ports), \"ports, highest\", max(p.n for p in ports))'",
-     "out": "",
-     "anat": null,
-     "line": 135
-    }
-   ],
-   "gotchas": [
-    "Forgetting `self` in a method definition gives `TypeError: f() takes 0 positional arguments but 1 was given`: Python passed the instance and the function had nowhere to put it."
-   ],
-   "notes": [],
-   "line": 117,
-   "id": "py-class"
-  },
-  {
-   "t": "cmd",
-   "name": "__init__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Initialize a new instance; called right after the object is created.",
-   "syntax": "def __init__(self, arg1, arg2=default): self.attr = arg1",
-   "how": [
-    {
-     "t": "p",
-     "text": "`Name(...)` first calls `Name.__new__` (almost always the inherited one, which allocates an empty object), then `__init__` with that object as `self` and your arguments. It must return `None`. Put validation here and raise `ValueError` for bad input so that an invalid object can never exist. If a subclass defines `__init__`, it should call `super().__init__(...)` to initialize the parent's part.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder"
-   ],
-   "see": [
-    "class (Python)",
-    "super()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Validate while building",
-     "code": "class Port:\n    def __init__(self, number):\n        if not 1 <= number <= 65535:\n            raise ValueError(f\"port out of range: {number}\")\n        self.number = number\nprint(Port(22).number)\ntry:\n    Port(70000)\nexcept ValueError as e:\n    print(e)",
-     "out": "22\nport out of range: 70000",
-     "anat": null,
-     "line": 154
-    },
-    {
-     "kind": "pipe",
-     "desc": "Reject bad input lines while loading, with the line number on stderr",
-     "code": "printf '22\\n99999\\n80\\n' | python3 -c 'import sys\nclass Port:\n    def __init__(self, n):\n        if not 1 <= n <= 65535: raise ValueError(n)\n        self.n = n\nfor i, l in enumerate(sys.stdin, 1):\n    try: print(Port(int(l)).n)\n    except ValueError: print(\"bad line\", i, file=sys.stderr)'",
-     "out": "",
-     "anat": null,
-     "line": 168
-    }
-   ],
-   "gotchas": [
-    "Never give `__init__` a mutable default such as `def __init__(self, ports=[])`; the one list is shared by all instances. Use `ports=None` and `self.ports = list(ports or ())`."
-   ],
-   "notes": [],
-   "line": 145,
-   "id": "py-init"
-  },
-  {
-   "t": "cmd",
-   "name": "object",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "The base class of every class; supplies default behavior for ==, repr, hash and more.",
-   "syntax": "class Name(object) is the same as class Name",
-   "how": [
-    {
-     "t": "p",
-     "text": "Every class inherits from `object`, which provides `__eq__` (identity), `__hash__` (based on identity), `__repr__` (`<__main__.Host object at 0x...>`), `__str__` (calls repr), `__init__` (does nothing), `__setattr__` and `__getattribute__`. Overriding a method in your class replaces the default for your instances only. `dir(obj)` lists all of them.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "types"
-   ],
-   "see": [
-    "class (Python)",
-    "__repr__",
-    "__eq__"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "What a bare instance gives you",
-     "code": "class Empty: pass\ne = Empty()\nprint(type(e).__mro__[-1].__name__, e == Empty(), hasattr(e, \"__repr__\"))\nprint(repr(e).startswith(\"<__main__.Empty object at 0x\"))",
-     "out": "object False True\nTrue",
-     "anat": null,
-     "line": 190
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count the default methods every object has",
-     "code": "python3 -c 'print(len(dir(object())))'",
-     "out": "",
-     "anat": null,
-     "line": 198
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 181,
-   "id": "py-object"
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Methods: instance, class and static",
@@ -635,709 +491,6 @@
     }
    ],
    "line": 470
-  },
-  {
-   "t": "cmd",
-   "name": "__repr__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Return the unambiguous developer form of an object.",
-   "syntax": "def __repr__(self) -> str",
-   "how": [
-    {
-     "t": "p",
-     "text": "Called by `repr(obj)`, by the interactive prompt, by debuggers, and when the object appears inside a list, dict or traceback. The convention is a string that looks like the constructor call, `Port(22, 'tcp')`, or `<...>` when that is impossible. Good reprs make failures readable: an assertion error or pytest diff that shows `Port(22, 'tcp')` beats `<Port object at 0x10a2b3c40>`. `str()` and f-strings use `__str__`, which falls back to `__repr__` when absent.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder",
-    "debugging"
-   ],
-   "see": [
-    "__str__",
-    "repr()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Readable debugging output",
-     "code": "class Port:\n    def __init__(self, n, proto=\"tcp\"):\n        self.n, self.proto = n, proto\n    def __repr__(self):\n        return f\"Port({self.n!r}, {self.proto!r})\"\nprint([Port(22), Port(53, \"udp\")])",
-     "out": "[Port(22, 'tcp'), Port(53, 'udp')]",
-     "anat": null,
-     "line": 485
-    },
-    {
-     "kind": "pipe",
-     "desc": "Dump objects as one repr per line for grep",
-     "code": "python3 -c 'class P:\n    def __init__(s, n): s.n = n\n    def __repr__(s): return f\"P({s.n})\"\nprint(*[P(n) for n in (22, 80, 443)], sep=\"\\n\")' | grep -c 'P('",
-     "out": "",
-     "anat": null,
-     "line": 494
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 476,
-   "id": "py-repr-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__str__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Return the readable form of an object for users.",
-   "syntax": "def __str__(self) -> str",
-   "how": [
-    {
-     "t": "p",
-     "text": "Called by `str(obj)`, `print(obj)` and `f\"{obj}\"`. It should be short and readable by someone who does not know your code. If it is missing, Python uses `__repr__`. Both must return a `str`, never print.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder"
-   ],
-   "see": [
-    "__repr__",
-    "format()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Different forms for different readers",
-     "code": "class Port:\n    def __init__(self, n, proto=\"tcp\"):\n        self.n, self.proto = n, proto\n    def __repr__(self):\n        return f\"Port({self.n!r}, {self.proto!r})\"\n    def __str__(self):\n        return f\"{self.n}/{self.proto}\"\np = Port(443)\nprint(p, repr(p), f\"open: {p}\")",
-     "out": "443/tcp Port(443, 'tcp') open: 443/tcp",
-     "anat": null,
-     "line": 511
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print objects the way a report column would show them",
-     "code": "python3 -c 'class P:\n    def __init__(s, n): s.n = n\n    def __str__(s): return f\"{s.n}/tcp\"\nprint(*[P(n) for n in (22, 80)], sep=\"\\n\")' | sort -r",
-     "out": "",
-     "anat": null,
-     "line": 523
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 502,
-   "id": "py-str-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__eq__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Define what == means for your objects.",
-   "syntax": "def __eq__(self, other) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "`a == b` calls `a.__eq__(b)`. Return `NotImplemented` if `other` is a type you do not know, so Python can try `b.__eq__(a)` before falling back to identity. Defining `__eq__` without `__hash__` makes the class unhashable, because mutable data should not be used as a key; add `__hash__` only for objects you treat as immutable.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder"
-   ],
-   "see": [
-    "__hash__",
-    "__lt__"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Compare by value",
-     "code": "class Port:\n    def __init__(self, n): self.n = n\n    def __eq__(self, other):\n        if not isinstance(other, Port):\n            return NotImplemented\n        return self.n == other.n\nprint(Port(22) == Port(22), Port(22) == 22, Port(22) != Port(80))",
-     "out": "True False True",
-     "anat": null,
-     "line": 540
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count distinct ports from a stream using value equality through a list search",
-     "code": "printf '22\\n80\\n22\\n' | python3 -c 'import sys\nclass P:\n    def __init__(s, n): s.n = n\n    def __eq__(s, o): return s.n == o.n\nseen = []\nfor l in sys.stdin:\n    p = P(l.strip())\n    if p not in seen: seen.append(p)\nprint(len(seen))'",
-     "out": "",
-     "anat": null,
-     "line": 550
-    }
-   ],
-   "gotchas": [
-    "`p not in list` uses `__eq__` and is O(n). For many objects define `__hash__` too and use a set."
-   ],
-   "notes": [],
-   "line": 531,
-   "id": "py-eq-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__hash__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Return an integer so the object can be a set member or dict key.",
-   "syntax": "def __hash__(self) -> int",
-   "how": [
-    {
-     "t": "p",
-     "text": "Sets and dicts store an object at a position computed from `hash(obj)` and then confirm with `==`, so the rule is: **objects that compare equal must have equal hashes**. The usual implementation hashes a tuple of the compared fields: `hash((self.ip, self.port))`. Only do this for objects that do not change after creation; if the fields change while the object sits in a set, it is lost. Dataclasses with `frozen=True` generate this for you.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder",
-    "dict"
-   ],
-   "see": [
-    "__eq__",
-    "hash()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Use your objects as dict keys",
-     "code": "class Port:\n    def __init__(self, n, proto=\"tcp\"): self.n, self.proto = n, proto\n    def __eq__(self, o): return (self.n, self.proto) == (o.n, o.proto)\n    def __hash__(self): return hash((self.n, self.proto))\nseen = {Port(22): \"ssh\", Port(53, \"udp\"): \"dns\"}\nprint(seen[Port(22)], Port(53, \"udp\") in seen, len({Port(22), Port(22)}))",
-     "out": "ssh True 1",
-     "anat": null,
-     "line": 573
-    },
-    {
-     "kind": "pipe",
-     "desc": "Deduplicate ports from stdin using a set of hashable objects",
-     "code": "printf '22\\n80\\n22\\n' | python3 -c 'import sys; print(len({int(l) for l in sys.stdin}))'",
-     "out": "",
-     "anat": null,
-     "line": 582
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 564,
-   "id": "py-hash-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__lt__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Define ordering so objects work with sorted(), min() and max().",
-   "syntax": "def __lt__(self, other) -> bool     (also __le__, __gt__, __ge__)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`sorted()` and `min()`/`max()` only use `<`. Define `__lt__` and the other comparisons are not available automatically: `a > b` works because Python tries the reflected `b < a`, but `a <= b` does not. Decorate the class with `functools.total_ordering` (needs `__eq__` and one ordering method) or use `@dataclass(order=True)` to get all of them.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder",
-    "sorting"
-   ],
-   "see": [
-    "__eq__",
-    "sorted()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Sort objects by address",
-     "code": "import ipaddress\nclass Host:\n    def __init__(self, ip): self.ip = ipaddress.ip_address(ip)\n    def __lt__(self, other): return self.ip < other.ip\n    def __repr__(self): return f\"Host({str(self.ip)!r})\"\nprint(sorted([Host(\"10.0.0.9\"), Host(\"10.0.0.10\"), Host(\"9.9.9.9\")]))",
-     "out": "[Host('9.9.9.9'), Host('10.0.0.9'), Host('10.0.0.10')]",
-     "anat": null,
-     "line": 596
-    },
-    {
-     "kind": "pipe",
-     "desc": "Sort IPv4 addresses numerically from a pipe (text sort would put 10 before 9)",
-     "code": "printf '10.0.0.10\\n9.9.9.9\\n10.0.0.9\\n' | python3 -c 'import sys, ipaddress; print(*sorted((l.strip() for l in sys.stdin), key=ipaddress.ip_address), sep=\"\\n\")'",
-     "out": "",
-     "anat": null,
-     "line": 605
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 587,
-   "id": "py-lt-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__len__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Give your object a length for len(), and truthiness when empty.",
-   "syntax": "def __len__(self) -> int",
-   "how": [
-    {
-     "t": "p",
-     "text": "`len(obj)` calls it and requires a non-negative int no larger than `sys.maxsize`. If a class defines `__len__` but not `__bool__`, `bool(obj)` is `len(obj) != 0`, so empty containers are falsy. For an IPv6 /64 the true size overflows `len()`, so use `num_addresses` for those.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder"
-   ],
-   "see": [
-    "__iter__",
-    "__bool__"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A collection with a size",
-     "code": "class Inventory:\n    def __init__(self): self._h = []\n    def add(self, h): self._h.append(h)\n    def __len__(self): return len(self._h)\ninv = Inventory()\nprint(len(inv), bool(inv))\ninv.add(\"nas\")\nprint(len(inv), bool(inv))",
-     "out": "0 False\n1 True",
-     "anat": null,
-     "line": 619
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count the lines of a stream through a small collection class",
-     "code": "seq 1 5 | python3 -c 'import sys\nclass Bag:\n    def __init__(s, it): s.items = list(it)\n    def __len__(s): return len(s.items)\nprint(len(Bag(sys.stdin)))'",
-     "out": "",
-     "anat": null,
-     "line": 631
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 610,
-   "id": "py-len-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__iter__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Make an object usable in a for loop, list(), sorted() and unpacking.",
-   "syntax": "def __iter__(self) -> iterator",
-   "how": [
-    {
-     "t": "p",
-     "text": "`for x in obj` calls `iter(obj)`, which calls `obj.__iter__()`. It must return an **iterator**: an object with `__next__`. The simplest way is `return iter(self._items)`, or to write `__iter__` as a generator with `yield`. Returning a fresh iterator on every call means the collection can be looped over many times; an object that returns itself (`return self`) is a one-shot iterator.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder",
-    "iteration"
-   ],
-   "see": [
-    "__next__",
-    "__getitem__",
-    "iter()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A collection that can be looped over",
-     "code": "class Inventory:\n    def __init__(self, hosts): self._hosts = list(hosts)\n    def __iter__(self):\n        for h in sorted(self._hosts):\n            yield h\ninv = Inventory([\"web\", \"db\", \"nas\"])\nprint(list(inv), list(inv), \"db\" in inv)",
-     "out": "['db', 'nas', 'web'] ['db', 'nas', 'web'] True",
-     "anat": null,
-     "line": 649
-    },
-    {
-     "kind": "pipe",
-     "desc": "Wrap a stream in an iterable class that sorts it",
-     "code": "printf 'b\\na\\nc\\n' | python3 -c 'import sys\nclass Sorted:\n    def __init__(s, it): s.items = list(it)\n    def __iter__(s): return iter(sorted(x.strip() for x in s.items))\nprint(*Sorted(sys.stdin))'",
-     "out": "",
-     "anat": null,
-     "line": 659
-    }
-   ],
-   "gotchas": [
-    "`in` works on an object that only has `__iter__` by scanning it, which is O(n). Define `__contains__` when a faster test exists."
-   ],
-   "notes": [],
-   "line": 640,
-   "id": "py-iter-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__next__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Return the next item of an iterator, or raise StopIteration at the end.",
-   "syntax": "def __next__(self) -> item",
-   "how": [
-    {
-     "t": "p",
-     "text": "An **iterator** has `__next__` (and `__iter__` returning itself). The `for` loop calls `__next__` repeatedly until it raises `StopIteration`. Writing an iterator class by hand is rarely necessary: a generator function gives you the same thing in a third of the code. The built-in `next(it, default)` calls this method.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder",
-    "iteration"
-   ],
-   "see": [
-    "__iter__",
-    "next()",
-    "yield (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A hand-written countdown iterator",
-     "code": "class Countdown:\n    def __init__(self, n): self.n = n\n    def __iter__(self): return self\n    def __next__(self):\n        if self.n <= 0:\n            raise StopIteration\n        self.n -= 1\n        return self.n + 1\nprint(list(Countdown(3)))",
-     "out": "[3, 2, 1]",
-     "anat": null,
-     "line": 678
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print a countdown iterator as a comma-separated list",
-     "code": "python3 -c 'class C:\n    def __init__(s, n): s.n = n\n    def __iter__(s): return s\n    def __next__(s):\n        if s.n == 0: raise StopIteration\n        s.n -= 1; return s.n\nprint(*C(4))' | tr ' ' ','",
-     "out": "",
-     "anat": null,
-     "line": 690
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 669,
-   "id": "py-next-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__getitem__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Support obj[key], including indexes and slices.",
-   "syntax": "def __getitem__(self, key)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`obj[k]` calls `obj.__getitem__(k)`. For sequence-like classes `k` is an int or a `slice` object (`obj[1:3]` passes `slice(1, 3)`); for mapping-like classes it is any key. Raise `KeyError` for a missing key and `IndexError` for a bad index, so callers can catch the standard exceptions. Define `__setitem__` and `__delitem__` for assignment and `del`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder"
-   ],
-   "see": [
-    "__contains__",
-    "__iter__"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Look up hosts by address",
-     "code": "class Inventory:\n    def __init__(self): self._h = {\"192.168.1.1\": \"router\"}\n    def __getitem__(self, ip):\n        return self._h[ip]\ninv = Inventory()\nprint(inv[\"192.168.1.1\"])\ntry:\n    inv[\"10.9.9.9\"]\nexcept KeyError as e:\n    print(\"unknown host\", e)",
-     "out": "router\nunknown host '10.9.9.9'",
-     "anat": null,
-     "line": 710
-    },
-    {
-     "kind": "pipe",
-     "desc": "Resolve addresses from stdin through an indexable object",
-     "code": "printf '192.168.1.1\\n10.0.0.1\\n' | python3 -c 'import sys\nclass Names:\n    def __getitem__(s, ip): return {\"192.168.1.1\": \"router\"}.get(ip, \"?\")\nn = Names()\nfor l in sys.stdin: print(l.strip(), n[l.strip()])'",
-     "out": "",
-     "anat": null,
-     "line": 724
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 701,
-   "id": "py-getitem-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__contains__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Define what the in operator means for your object.",
-   "syntax": "def __contains__(self, item) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "`x in obj` calls `obj.__contains__(x)`. Without it Python falls back to `__iter__` (a scan) and then to `__getitem__`. Define it when you can answer faster or more meaningfully than a scan, as `Subnet` does with a bit comparison instead of generating every host. Return `False` for values of the wrong type unless a `TypeError` is more helpful.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder"
-   ],
-   "see": [
-    "__iter__",
-    "__getitem__"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Membership as a network test",
-     "code": "import ipaddress\nclass Subnet:\n    def __init__(self, cidr): self.net = ipaddress.ip_network(cidr)\n    def __contains__(self, ip): return ipaddress.ip_address(ip) in self.net\nlan = Subnet(\"192.168.1.0/24\")\nprint(\"192.168.1.9\" in lan, \"10.0.0.1\" in lan)",
-     "out": "True False",
-     "anat": null,
-     "line": 742
-    },
-    {
-     "kind": "pipe",
-     "desc": "Keep only the addresses that belong to a subnet",
-     "code": "printf '192.168.1.9\\n10.0.0.1\\n192.168.1.200\\n' | python3 -c 'import sys, ipaddress\nnet = ipaddress.ip_network(\"192.168.1.0/24\")\nprint(*[l.strip() for l in sys.stdin if ipaddress.ip_address(l.strip()) in net], sep=\"\\n\")'",
-     "out": "",
-     "anat": null,
-     "line": 751
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 733,
-   "id": "py-contains-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__enter__ and __exit__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Make an object usable in a with statement with guaranteed cleanup.",
-   "syntax": "def __enter__(self) -> value      def __exit__(self, exc_type, exc, tb) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "`with obj as name:` calls `obj.__enter__()` and binds its return value to `name`. When the block ends, however it ends, Python calls `obj.__exit__(exc_type, exc, tb)`; the three arguments are all `None` after a normal finish and describe the exception otherwise. Returning a true value from `__exit__` **suppresses** the exception; returning `None` or `False` lets it continue. See the context managers section for the generator-based shortcut.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder",
-    "context-manager"
-   ],
-   "see": [
-    "contextlib.contextmanager",
-    "with (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Cleanup runs on success and on error",
-     "code": "class Session:\n    def __enter__(self):\n        print(\"open\")\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        print(\"close\", exc_type.__name__ if exc_type else \"ok\")\n        return exc_type is KeyError          # suppress KeyError only\nwith Session():\n    print(\"working\")\nwith Session():\n    {}[\"x\"]\nprint(\"after the suppressed KeyError\")",
-     "out": "open\nworking\nclose ok\nopen\nclose KeyError\nafter the suppressed KeyError",
-     "anat": null,
-     "line": 767
-    },
-    {
-     "kind": "pipe",
-     "desc": "Write to a temp file through a context manager and read it back in the shell",
-     "code": "python3 -c 'with open(\"/tmp/ctx_demo.txt\", \"w\") as f: f.write(\"saved\\n\")' && cat /tmp/ctx_demo.txt && rm /tmp/ctx_demo.txt",
-     "out": "",
-     "anat": null,
-     "line": 787
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 758,
-   "id": "py-enter-exit"
-  },
-  {
-   "t": "cmd",
-   "name": "__call__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Make an instance callable like a function that remembers state.",
-   "syntax": "def __call__(self, *args, **kwargs)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`obj(args)` calls `type(obj).__call__(obj, args)`. It lets you build a function with configuration and memory without a closure: a rate limiter, a validator with settings, a decorator written as a class. `callable(obj)` is true for any object whose class defines it.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder"
-   ],
-   "see": [
-    "callable()",
-    "functools.wraps"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A validator configured once",
-     "code": "class PortRange:\n    def __init__(self, low, high): self.low, self.high = low, high\n    def __call__(self, port): return self.low <= port <= self.high\nunprivileged = PortRange(1024, 65535)\nprint(unprivileged(8080), unprivileged(22), callable(unprivileged))",
-     "out": "True False True",
-     "anat": null,
-     "line": 801
-    },
-    {
-     "kind": "pipe",
-     "desc": "Filter ports from stdin with a callable object",
-     "code": "printf '22\\n8080\\n443\\n' | python3 -c 'import sys\nclass R:\n    def __init__(s, lo): s.lo = lo\n    def __call__(s, p): return p >= s.lo\nok = R(1024)\nprint(*[l.strip() for l in sys.stdin if ok(int(l))])'",
-     "out": "",
-     "anat": null,
-     "line": 809
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 792,
-   "id": "py-call-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__add__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Define the + operator (and, by the same pattern, - * / and others).",
-   "syntax": "def __add__(self, other)      reflected: __radd__      in place: __iadd__",
-   "how": [
-    {
-     "t": "p",
-     "text": "`a + b` calls `a.__add__(b)`; if that returns `NotImplemented` or does not exist, Python tries `b.__radd__(a)`, which is why `sum()` (which starts from `0 + x`) needs `__radd__` to handle the integer. Return a **new** object from `__add__`; `+=` uses `__iadd__` if present and otherwise falls back to `__add__`. Use operators only where the meaning is obvious: adding two packet counters is fine, adding two hosts is not.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder",
-    "operators"
-   ],
-   "see": [
-    "__eq__",
-    "__lt__"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A counter pair that adds element-wise",
-     "code": "class Traffic:\n    def __init__(self, rx, tx): self.rx, self.tx = rx, tx\n    def __add__(self, other): return Traffic(self.rx + other.rx, self.tx + other.tx)\n    def __repr__(self): return f\"Traffic(rx={self.rx}, tx={self.tx})\"\nprint(Traffic(100, 20) + Traffic(5, 1))",
-     "out": "Traffic(rx=105, tx=21)",
-     "anat": null,
-     "line": 828
-    },
-    {
-     "kind": "pipe",
-     "desc": "Total per-interface traffic from a stream of \"rx tx\" lines",
-     "code": "printf '100 20\\n5 1\\n' | python3 -c 'import sys\nclass T:\n    def __init__(s, rx, tx): s.rx, s.tx = rx, tx\n    def __add__(s, o): return T(s.rx + o.rx, s.tx + o.tx)\nrows = [T(*map(int, l.split())) for l in sys.stdin]\ntotal = rows[0]\nfor r in rows[1:]: total = total + r\nprint(total.rx, total.tx)'",
-     "out": "",
-     "anat": null,
-     "line": 836
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 819,
-   "id": "py-add-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__bool__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Decide whether an object is true in if, while and bool().",
-   "syntax": "def __bool__(self) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "Python asks `__bool__` first, then `__len__` (non-zero is true), and treats any object that defines neither as true. Use it to make \"empty\" or \"failed\" results falsy so callers can write `if result:`. Keep it cheap and never raise from it.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "dunder"
-   ],
-   "see": [
-    "__len__",
-    "__eq__"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A result that is falsy when it failed",
-     "code": "class ScanResult:\n    def __init__(self, ok, detail): self.ok, self.detail = ok, detail\n    def __bool__(self): return self.ok\nfor r in (ScanResult(True, \"open\"), ScanResult(False, \"timeout\")):\n    print(\"up\" if r else \"down\", r.detail)",
-     "out": "up open\ndown timeout",
-     "anat": null,
-     "line": 857
-    },
-    {
-     "kind": "pipe",
-     "desc": "Exit with a status derived from truthiness, usable in shell &&",
-     "code": "python3 -c 'import sys\nclass R:\n    def __bool__(s): return False\nsys.exit(0 if R() else 1)' || echo \"failed as designed\"",
-     "out": "",
-     "anat": null,
-     "line": 866
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 848,
-   "id": "py-bool-dunder"
-  },
-  {
-   "t": "cmd",
-   "name": "__slots__",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Declare the only attributes instances may have, saving memory and catching typos.",
-   "syntax": "class Name: __slots__ = (\"a\", \"b\")",
-   "how": [
-    {
-     "t": "p",
-     "text": "Normally each instance carries a dict for its attributes. With `__slots__` Python reserves fixed storage for the named attributes instead, which shrinks each object and makes millions of small objects practical, and assigning any other name raises `AttributeError`. The cost is no `vars(obj)`, no weak references unless you add `\"__weakref__\"`, and care with inheritance. Dataclasses take `slots=True` (Python 3.10+) to generate it. Do not reach for it before you have measured a memory problem.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "oop",
-    "memory"
-   ],
-   "see": [
-    "class (Python)",
-    "@dataclass"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A typo becomes an error",
-     "code": "class Probe:\n    __slots__ = (\"host\", \"port\")\n    def __init__(self, host, port): self.host, self.port = host, port\np = Probe(\"192.0.2.1\", 22)\ntry:\n    p.prot = 80\nexcept AttributeError as e:\n    print(type(e).__name__)\nprint(hasattr(p, \"__dict__\"))",
-     "out": "AttributeError\nFalse",
-     "anat": null,
-     "line": 883
-    },
-    {
-     "kind": "pipe",
-     "desc": "Compare the size of a plain and a slotted object",
-     "code": "python3 -c 'import sys\nclass A:\n    def __init__(s): s.x = 1\nclass B:\n    __slots__ = (\"x\",)\n    def __init__(s): s.x = 1\nprint(sys.getsizeof(A()) + sys.getsizeof(A().__dict__) > sys.getsizeof(B()))'",
-     "out": "",
-     "anat": null,
-     "line": 896
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 874,
-   "id": "py-slots"
   },
   {
    "t": "h",
@@ -2859,6 +2012,874 @@
     }
    ],
    "line": 2031
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference",
+   "line": 1
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Classes",
+   "id": "ref-classes",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "class (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Define a new type with attributes and methods.",
+   "syntax": "class Name(Base1, Base2): ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "Executing a `class` statement runs its indented body once, collects the names defined there (the class attributes and the functions) into a namespace, and creates a **type object** from it that is bound to `Name`. Calling `Name(args)` creates an instance, then calls `Name.__init__(instance, args)`. Methods are ordinary functions stored on the class; accessing one through an instance binds the instance as the first argument. Names starting with one underscore (`_cache`) are a convention for \"internal\"; Python does not enforce it. A class with no explicit base inherits from `object`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "types"
+   ],
+   "see": [
+    "object",
+    "__init__",
+    "isinstance()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A class, an instance and what they hold",
+     "code": "class Port:\n    proto = \"tcp\"\n    def __init__(self, number):\n        self.number = number\np = Port(443)\nprint(p.number, p.proto, Port.proto, vars(p))",
+     "out": "443 tcp tcp {'number': 443}",
+     "anat": null,
+     "line": 126
+    },
+    {
+     "kind": "pipe",
+     "desc": "Turn lines from a pipe into objects and print a summary",
+     "code": "printf '22\\n80\\n443\\n' | python3 -c 'import sys\nclass Port:\n    def __init__(self, n): self.n = int(n)\nports = [Port(l) for l in sys.stdin]\nprint(len(ports), \"ports, highest\", max(p.n for p in ports))'",
+     "out": "",
+     "anat": null,
+     "line": 135
+    }
+   ],
+   "gotchas": [
+    "Forgetting `self` in a method definition gives `TypeError: f() takes 0 positional arguments but 1 was given`: Python passed the instance and the function had nowhere to put it."
+   ],
+   "notes": [],
+   "line": 117,
+   "id": "py-class"
+  },
+  {
+   "t": "cmd",
+   "name": "__init__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Initialize a new instance; called right after the object is created.",
+   "syntax": "def __init__(self, arg1, arg2=default): self.attr = arg1",
+   "how": [
+    {
+     "t": "p",
+     "text": "`Name(...)` first calls `Name.__new__` (almost always the inherited one, which allocates an empty object), then `__init__` with that object as `self` and your arguments. It must return `None`. Put validation here and raise `ValueError` for bad input so that an invalid object can never exist. If a subclass defines `__init__`, it should call `super().__init__(...)` to initialize the parent's part.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder"
+   ],
+   "see": [
+    "class (Python)",
+    "super()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Validate while building",
+     "code": "class Port:\n    def __init__(self, number):\n        if not 1 <= number <= 65535:\n            raise ValueError(f\"port out of range: {number}\")\n        self.number = number\nprint(Port(22).number)\ntry:\n    Port(70000)\nexcept ValueError as e:\n    print(e)",
+     "out": "22\nport out of range: 70000",
+     "anat": null,
+     "line": 154
+    },
+    {
+     "kind": "pipe",
+     "desc": "Reject bad input lines while loading, with the line number on stderr",
+     "code": "printf '22\\n99999\\n80\\n' | python3 -c 'import sys\nclass Port:\n    def __init__(self, n):\n        if not 1 <= n <= 65535: raise ValueError(n)\n        self.n = n\nfor i, l in enumerate(sys.stdin, 1):\n    try: print(Port(int(l)).n)\n    except ValueError: print(\"bad line\", i, file=sys.stderr)'",
+     "out": "",
+     "anat": null,
+     "line": 168
+    }
+   ],
+   "gotchas": [
+    "Never give `__init__` a mutable default such as `def __init__(self, ports=[])`; the one list is shared by all instances. Use `ports=None` and `self.ports = list(ports or ())`."
+   ],
+   "notes": [],
+   "line": 145,
+   "id": "py-init"
+  },
+  {
+   "t": "cmd",
+   "name": "object",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "The base class of every class; supplies default behavior for ==, repr, hash and more.",
+   "syntax": "class Name(object) is the same as class Name",
+   "how": [
+    {
+     "t": "p",
+     "text": "Every class inherits from `object`, which provides `__eq__` (identity), `__hash__` (based on identity), `__repr__` (`<__main__.Host object at 0x...>`), `__str__` (calls repr), `__init__` (does nothing), `__setattr__` and `__getattribute__`. Overriding a method in your class replaces the default for your instances only. `dir(obj)` lists all of them.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "types"
+   ],
+   "see": [
+    "class (Python)",
+    "__repr__",
+    "__eq__"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "What a bare instance gives you",
+     "code": "class Empty: pass\ne = Empty()\nprint(type(e).__mro__[-1].__name__, e == Empty(), hasattr(e, \"__repr__\"))\nprint(repr(e).startswith(\"<__main__.Empty object at 0x\"))",
+     "out": "object False True\nTrue",
+     "anat": null,
+     "line": 190
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count the default methods every object has",
+     "code": "python3 -c 'print(len(dir(object())))'",
+     "out": "",
+     "anat": null,
+     "line": 198
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 181,
+   "id": "py-object"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Dunder methods",
+   "id": "ref-dunders",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "__repr__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Return the unambiguous developer form of an object.",
+   "syntax": "def __repr__(self) -> str",
+   "how": [
+    {
+     "t": "p",
+     "text": "Called by `repr(obj)`, by the interactive prompt, by debuggers, and when the object appears inside a list, dict or traceback. The convention is a string that looks like the constructor call, `Port(22, 'tcp')`, or `<...>` when that is impossible. Good reprs make failures readable: an assertion error or pytest diff that shows `Port(22, 'tcp')` beats `<Port object at 0x10a2b3c40>`. `str()` and f-strings use `__str__`, which falls back to `__repr__` when absent.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder",
+    "debugging"
+   ],
+   "see": [
+    "__str__",
+    "repr()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Readable debugging output",
+     "code": "class Port:\n    def __init__(self, n, proto=\"tcp\"):\n        self.n, self.proto = n, proto\n    def __repr__(self):\n        return f\"Port({self.n!r}, {self.proto!r})\"\nprint([Port(22), Port(53, \"udp\")])",
+     "out": "[Port(22, 'tcp'), Port(53, 'udp')]",
+     "anat": null,
+     "line": 485
+    },
+    {
+     "kind": "pipe",
+     "desc": "Dump objects as one repr per line for grep",
+     "code": "python3 -c 'class P:\n    def __init__(s, n): s.n = n\n    def __repr__(s): return f\"P({s.n})\"\nprint(*[P(n) for n in (22, 80, 443)], sep=\"\\n\")' | grep -c 'P('",
+     "out": "",
+     "anat": null,
+     "line": 494
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 476,
+   "id": "py-repr-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__str__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Return the readable form of an object for users.",
+   "syntax": "def __str__(self) -> str",
+   "how": [
+    {
+     "t": "p",
+     "text": "Called by `str(obj)`, `print(obj)` and `f\"{obj}\"`. It should be short and readable by someone who does not know your code. If it is missing, Python uses `__repr__`. Both must return a `str`, never print.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder"
+   ],
+   "see": [
+    "__repr__",
+    "format()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Different forms for different readers",
+     "code": "class Port:\n    def __init__(self, n, proto=\"tcp\"):\n        self.n, self.proto = n, proto\n    def __repr__(self):\n        return f\"Port({self.n!r}, {self.proto!r})\"\n    def __str__(self):\n        return f\"{self.n}/{self.proto}\"\np = Port(443)\nprint(p, repr(p), f\"open: {p}\")",
+     "out": "443/tcp Port(443, 'tcp') open: 443/tcp",
+     "anat": null,
+     "line": 511
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print objects the way a report column would show them",
+     "code": "python3 -c 'class P:\n    def __init__(s, n): s.n = n\n    def __str__(s): return f\"{s.n}/tcp\"\nprint(*[P(n) for n in (22, 80)], sep=\"\\n\")' | sort -r",
+     "out": "",
+     "anat": null,
+     "line": 523
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 502,
+   "id": "py-str-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__eq__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Define what == means for your objects.",
+   "syntax": "def __eq__(self, other) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "`a == b` calls `a.__eq__(b)`. Return `NotImplemented` if `other` is a type you do not know, so Python can try `b.__eq__(a)` before falling back to identity. Defining `__eq__` without `__hash__` makes the class unhashable, because mutable data should not be used as a key; add `__hash__` only for objects you treat as immutable.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder"
+   ],
+   "see": [
+    "__hash__",
+    "__lt__"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Compare by value",
+     "code": "class Port:\n    def __init__(self, n): self.n = n\n    def __eq__(self, other):\n        if not isinstance(other, Port):\n            return NotImplemented\n        return self.n == other.n\nprint(Port(22) == Port(22), Port(22) == 22, Port(22) != Port(80))",
+     "out": "True False True",
+     "anat": null,
+     "line": 540
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count distinct ports from a stream using value equality through a list search",
+     "code": "printf '22\\n80\\n22\\n' | python3 -c 'import sys\nclass P:\n    def __init__(s, n): s.n = n\n    def __eq__(s, o): return s.n == o.n\nseen = []\nfor l in sys.stdin:\n    p = P(l.strip())\n    if p not in seen: seen.append(p)\nprint(len(seen))'",
+     "out": "",
+     "anat": null,
+     "line": 550
+    }
+   ],
+   "gotchas": [
+    "`p not in list` uses `__eq__` and is O(n). For many objects define `__hash__` too and use a set."
+   ],
+   "notes": [],
+   "line": 531,
+   "id": "py-eq-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__hash__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Return an integer so the object can be a set member or dict key.",
+   "syntax": "def __hash__(self) -> int",
+   "how": [
+    {
+     "t": "p",
+     "text": "Sets and dicts store an object at a position computed from `hash(obj)` and then confirm with `==`, so the rule is: **objects that compare equal must have equal hashes**. The usual implementation hashes a tuple of the compared fields: `hash((self.ip, self.port))`. Only do this for objects that do not change after creation; if the fields change while the object sits in a set, it is lost. Dataclasses with `frozen=True` generate this for you.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder",
+    "dict"
+   ],
+   "see": [
+    "__eq__",
+    "hash()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Use your objects as dict keys",
+     "code": "class Port:\n    def __init__(self, n, proto=\"tcp\"): self.n, self.proto = n, proto\n    def __eq__(self, o): return (self.n, self.proto) == (o.n, o.proto)\n    def __hash__(self): return hash((self.n, self.proto))\nseen = {Port(22): \"ssh\", Port(53, \"udp\"): \"dns\"}\nprint(seen[Port(22)], Port(53, \"udp\") in seen, len({Port(22), Port(22)}))",
+     "out": "ssh True 1",
+     "anat": null,
+     "line": 573
+    },
+    {
+     "kind": "pipe",
+     "desc": "Deduplicate ports from stdin using a set of hashable objects",
+     "code": "printf '22\\n80\\n22\\n' | python3 -c 'import sys; print(len({int(l) for l in sys.stdin}))'",
+     "out": "",
+     "anat": null,
+     "line": 582
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 564,
+   "id": "py-hash-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__lt__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Define ordering so objects work with sorted(), min() and max().",
+   "syntax": "def __lt__(self, other) -> bool     (also __le__, __gt__, __ge__)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`sorted()` and `min()`/`max()` only use `<`. Define `__lt__` and the other comparisons are not available automatically: `a > b` works because Python tries the reflected `b < a`, but `a <= b` does not. Decorate the class with `functools.total_ordering` (needs `__eq__` and one ordering method) or use `@dataclass(order=True)` to get all of them.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder",
+    "sorting"
+   ],
+   "see": [
+    "__eq__",
+    "sorted()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Sort objects by address",
+     "code": "import ipaddress\nclass Host:\n    def __init__(self, ip): self.ip = ipaddress.ip_address(ip)\n    def __lt__(self, other): return self.ip < other.ip\n    def __repr__(self): return f\"Host({str(self.ip)!r})\"\nprint(sorted([Host(\"10.0.0.9\"), Host(\"10.0.0.10\"), Host(\"9.9.9.9\")]))",
+     "out": "[Host('9.9.9.9'), Host('10.0.0.9'), Host('10.0.0.10')]",
+     "anat": null,
+     "line": 596
+    },
+    {
+     "kind": "pipe",
+     "desc": "Sort IPv4 addresses numerically from a pipe (text sort would put 10 before 9)",
+     "code": "printf '10.0.0.10\\n9.9.9.9\\n10.0.0.9\\n' | python3 -c 'import sys, ipaddress; print(*sorted((l.strip() for l in sys.stdin), key=ipaddress.ip_address), sep=\"\\n\")'",
+     "out": "",
+     "anat": null,
+     "line": 605
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 587,
+   "id": "py-lt-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__len__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Give your object a length for len(), and truthiness when empty.",
+   "syntax": "def __len__(self) -> int",
+   "how": [
+    {
+     "t": "p",
+     "text": "`len(obj)` calls it and requires a non-negative int no larger than `sys.maxsize`. If a class defines `__len__` but not `__bool__`, `bool(obj)` is `len(obj) != 0`, so empty containers are falsy. For an IPv6 /64 the true size overflows `len()`, so use `num_addresses` for those.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder"
+   ],
+   "see": [
+    "__iter__",
+    "__bool__"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A collection with a size",
+     "code": "class Inventory:\n    def __init__(self): self._h = []\n    def add(self, h): self._h.append(h)\n    def __len__(self): return len(self._h)\ninv = Inventory()\nprint(len(inv), bool(inv))\ninv.add(\"nas\")\nprint(len(inv), bool(inv))",
+     "out": "0 False\n1 True",
+     "anat": null,
+     "line": 619
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count the lines of a stream through a small collection class",
+     "code": "seq 1 5 | python3 -c 'import sys\nclass Bag:\n    def __init__(s, it): s.items = list(it)\n    def __len__(s): return len(s.items)\nprint(len(Bag(sys.stdin)))'",
+     "out": "",
+     "anat": null,
+     "line": 631
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 610,
+   "id": "py-len-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__iter__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Make an object usable in a for loop, list(), sorted() and unpacking.",
+   "syntax": "def __iter__(self) -> iterator",
+   "how": [
+    {
+     "t": "p",
+     "text": "`for x in obj` calls `iter(obj)`, which calls `obj.__iter__()`. It must return an **iterator**: an object with `__next__`. The simplest way is `return iter(self._items)`, or to write `__iter__` as a generator with `yield`. Returning a fresh iterator on every call means the collection can be looped over many times; an object that returns itself (`return self`) is a one-shot iterator.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder",
+    "iteration"
+   ],
+   "see": [
+    "__next__",
+    "__getitem__",
+    "iter()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A collection that can be looped over",
+     "code": "class Inventory:\n    def __init__(self, hosts): self._hosts = list(hosts)\n    def __iter__(self):\n        for h in sorted(self._hosts):\n            yield h\ninv = Inventory([\"web\", \"db\", \"nas\"])\nprint(list(inv), list(inv), \"db\" in inv)",
+     "out": "['db', 'nas', 'web'] ['db', 'nas', 'web'] True",
+     "anat": null,
+     "line": 649
+    },
+    {
+     "kind": "pipe",
+     "desc": "Wrap a stream in an iterable class that sorts it",
+     "code": "printf 'b\\na\\nc\\n' | python3 -c 'import sys\nclass Sorted:\n    def __init__(s, it): s.items = list(it)\n    def __iter__(s): return iter(sorted(x.strip() for x in s.items))\nprint(*Sorted(sys.stdin))'",
+     "out": "",
+     "anat": null,
+     "line": 659
+    }
+   ],
+   "gotchas": [
+    "`in` works on an object that only has `__iter__` by scanning it, which is O(n). Define `__contains__` when a faster test exists."
+   ],
+   "notes": [],
+   "line": 640,
+   "id": "py-iter-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__next__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Return the next item of an iterator, or raise StopIteration at the end.",
+   "syntax": "def __next__(self) -> item",
+   "how": [
+    {
+     "t": "p",
+     "text": "An **iterator** has `__next__` (and `__iter__` returning itself). The `for` loop calls `__next__` repeatedly until it raises `StopIteration`. Writing an iterator class by hand is rarely necessary: a generator function gives you the same thing in a third of the code. The built-in `next(it, default)` calls this method.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder",
+    "iteration"
+   ],
+   "see": [
+    "__iter__",
+    "next()",
+    "yield (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A hand-written countdown iterator",
+     "code": "class Countdown:\n    def __init__(self, n): self.n = n\n    def __iter__(self): return self\n    def __next__(self):\n        if self.n <= 0:\n            raise StopIteration\n        self.n -= 1\n        return self.n + 1\nprint(list(Countdown(3)))",
+     "out": "[3, 2, 1]",
+     "anat": null,
+     "line": 678
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print a countdown iterator as a comma-separated list",
+     "code": "python3 -c 'class C:\n    def __init__(s, n): s.n = n\n    def __iter__(s): return s\n    def __next__(s):\n        if s.n == 0: raise StopIteration\n        s.n -= 1; return s.n\nprint(*C(4))' | tr ' ' ','",
+     "out": "",
+     "anat": null,
+     "line": 690
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 669,
+   "id": "py-next-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__getitem__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Support obj[key], including indexes and slices.",
+   "syntax": "def __getitem__(self, key)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`obj[k]` calls `obj.__getitem__(k)`. For sequence-like classes `k` is an int or a `slice` object (`obj[1:3]` passes `slice(1, 3)`); for mapping-like classes it is any key. Raise `KeyError` for a missing key and `IndexError` for a bad index, so callers can catch the standard exceptions. Define `__setitem__` and `__delitem__` for assignment and `del`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder"
+   ],
+   "see": [
+    "__contains__",
+    "__iter__"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Look up hosts by address",
+     "code": "class Inventory:\n    def __init__(self): self._h = {\"192.168.1.1\": \"router\"}\n    def __getitem__(self, ip):\n        return self._h[ip]\ninv = Inventory()\nprint(inv[\"192.168.1.1\"])\ntry:\n    inv[\"10.9.9.9\"]\nexcept KeyError as e:\n    print(\"unknown host\", e)",
+     "out": "router\nunknown host '10.9.9.9'",
+     "anat": null,
+     "line": 710
+    },
+    {
+     "kind": "pipe",
+     "desc": "Resolve addresses from stdin through an indexable object",
+     "code": "printf '192.168.1.1\\n10.0.0.1\\n' | python3 -c 'import sys\nclass Names:\n    def __getitem__(s, ip): return {\"192.168.1.1\": \"router\"}.get(ip, \"?\")\nn = Names()\nfor l in sys.stdin: print(l.strip(), n[l.strip()])'",
+     "out": "",
+     "anat": null,
+     "line": 724
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 701,
+   "id": "py-getitem-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__contains__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Define what the in operator means for your object.",
+   "syntax": "def __contains__(self, item) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "`x in obj` calls `obj.__contains__(x)`. Without it Python falls back to `__iter__` (a scan) and then to `__getitem__`. Define it when you can answer faster or more meaningfully than a scan, as `Subnet` does with a bit comparison instead of generating every host. Return `False` for values of the wrong type unless a `TypeError` is more helpful.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder"
+   ],
+   "see": [
+    "__iter__",
+    "__getitem__"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Membership as a network test",
+     "code": "import ipaddress\nclass Subnet:\n    def __init__(self, cidr): self.net = ipaddress.ip_network(cidr)\n    def __contains__(self, ip): return ipaddress.ip_address(ip) in self.net\nlan = Subnet(\"192.168.1.0/24\")\nprint(\"192.168.1.9\" in lan, \"10.0.0.1\" in lan)",
+     "out": "True False",
+     "anat": null,
+     "line": 742
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep only the addresses that belong to a subnet",
+     "code": "printf '192.168.1.9\\n10.0.0.1\\n192.168.1.200\\n' | python3 -c 'import sys, ipaddress\nnet = ipaddress.ip_network(\"192.168.1.0/24\")\nprint(*[l.strip() for l in sys.stdin if ipaddress.ip_address(l.strip()) in net], sep=\"\\n\")'",
+     "out": "",
+     "anat": null,
+     "line": 751
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 733,
+   "id": "py-contains-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__enter__ and __exit__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Make an object usable in a with statement with guaranteed cleanup.",
+   "syntax": "def __enter__(self) -> value      def __exit__(self, exc_type, exc, tb) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "`with obj as name:` calls `obj.__enter__()` and binds its return value to `name`. When the block ends, however it ends, Python calls `obj.__exit__(exc_type, exc, tb)`; the three arguments are all `None` after a normal finish and describe the exception otherwise. Returning a true value from `__exit__` **suppresses** the exception; returning `None` or `False` lets it continue. See the context managers section for the generator-based shortcut.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder",
+    "context-manager"
+   ],
+   "see": [
+    "contextlib.contextmanager",
+    "with (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Cleanup runs on success and on error",
+     "code": "class Session:\n    def __enter__(self):\n        print(\"open\")\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        print(\"close\", exc_type.__name__ if exc_type else \"ok\")\n        return exc_type is KeyError          # suppress KeyError only\nwith Session():\n    print(\"working\")\nwith Session():\n    {}[\"x\"]\nprint(\"after the suppressed KeyError\")",
+     "out": "open\nworking\nclose ok\nopen\nclose KeyError\nafter the suppressed KeyError",
+     "anat": null,
+     "line": 767
+    },
+    {
+     "kind": "pipe",
+     "desc": "Write to a temp file through a context manager and read it back in the shell",
+     "code": "python3 -c 'with open(\"/tmp/ctx_demo.txt\", \"w\") as f: f.write(\"saved\\n\")' && cat /tmp/ctx_demo.txt && rm /tmp/ctx_demo.txt",
+     "out": "",
+     "anat": null,
+     "line": 787
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 758,
+   "id": "py-enter-exit"
+  },
+  {
+   "t": "cmd",
+   "name": "__call__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Make an instance callable like a function that remembers state.",
+   "syntax": "def __call__(self, *args, **kwargs)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`obj(args)` calls `type(obj).__call__(obj, args)`. It lets you build a function with configuration and memory without a closure: a rate limiter, a validator with settings, a decorator written as a class. `callable(obj)` is true for any object whose class defines it.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder"
+   ],
+   "see": [
+    "callable()",
+    "functools.wraps"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A validator configured once",
+     "code": "class PortRange:\n    def __init__(self, low, high): self.low, self.high = low, high\n    def __call__(self, port): return self.low <= port <= self.high\nunprivileged = PortRange(1024, 65535)\nprint(unprivileged(8080), unprivileged(22), callable(unprivileged))",
+     "out": "True False True",
+     "anat": null,
+     "line": 801
+    },
+    {
+     "kind": "pipe",
+     "desc": "Filter ports from stdin with a callable object",
+     "code": "printf '22\\n8080\\n443\\n' | python3 -c 'import sys\nclass R:\n    def __init__(s, lo): s.lo = lo\n    def __call__(s, p): return p >= s.lo\nok = R(1024)\nprint(*[l.strip() for l in sys.stdin if ok(int(l))])'",
+     "out": "",
+     "anat": null,
+     "line": 809
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 792,
+   "id": "py-call-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__add__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Define the + operator (and, by the same pattern, - * / and others).",
+   "syntax": "def __add__(self, other)      reflected: __radd__      in place: __iadd__",
+   "how": [
+    {
+     "t": "p",
+     "text": "`a + b` calls `a.__add__(b)`; if that returns `NotImplemented` or does not exist, Python tries `b.__radd__(a)`, which is why `sum()` (which starts from `0 + x`) needs `__radd__` to handle the integer. Return a **new** object from `__add__`; `+=` uses `__iadd__` if present and otherwise falls back to `__add__`. Use operators only where the meaning is obvious: adding two packet counters is fine, adding two hosts is not.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder",
+    "operators"
+   ],
+   "see": [
+    "__eq__",
+    "__lt__"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A counter pair that adds element-wise",
+     "code": "class Traffic:\n    def __init__(self, rx, tx): self.rx, self.tx = rx, tx\n    def __add__(self, other): return Traffic(self.rx + other.rx, self.tx + other.tx)\n    def __repr__(self): return f\"Traffic(rx={self.rx}, tx={self.tx})\"\nprint(Traffic(100, 20) + Traffic(5, 1))",
+     "out": "Traffic(rx=105, tx=21)",
+     "anat": null,
+     "line": 828
+    },
+    {
+     "kind": "pipe",
+     "desc": "Total per-interface traffic from a stream of \"rx tx\" lines",
+     "code": "printf '100 20\\n5 1\\n' | python3 -c 'import sys\nclass T:\n    def __init__(s, rx, tx): s.rx, s.tx = rx, tx\n    def __add__(s, o): return T(s.rx + o.rx, s.tx + o.tx)\nrows = [T(*map(int, l.split())) for l in sys.stdin]\ntotal = rows[0]\nfor r in rows[1:]: total = total + r\nprint(total.rx, total.tx)'",
+     "out": "",
+     "anat": null,
+     "line": 836
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 819,
+   "id": "py-add-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__bool__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Decide whether an object is true in if, while and bool().",
+   "syntax": "def __bool__(self) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "Python asks `__bool__` first, then `__len__` (non-zero is true), and treats any object that defines neither as true. Use it to make \"empty\" or \"failed\" results falsy so callers can write `if result:`. Keep it cheap and never raise from it.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "dunder"
+   ],
+   "see": [
+    "__len__",
+    "__eq__"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A result that is falsy when it failed",
+     "code": "class ScanResult:\n    def __init__(self, ok, detail): self.ok, self.detail = ok, detail\n    def __bool__(self): return self.ok\nfor r in (ScanResult(True, \"open\"), ScanResult(False, \"timeout\")):\n    print(\"up\" if r else \"down\", r.detail)",
+     "out": "up open\ndown timeout",
+     "anat": null,
+     "line": 857
+    },
+    {
+     "kind": "pipe",
+     "desc": "Exit with a status derived from truthiness, usable in shell &&",
+     "code": "python3 -c 'import sys\nclass R:\n    def __bool__(s): return False\nsys.exit(0 if R() else 1)' || echo \"failed as designed\"",
+     "out": "",
+     "anat": null,
+     "line": 866
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 848,
+   "id": "py-bool-dunder"
+  },
+  {
+   "t": "cmd",
+   "name": "__slots__",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Declare the only attributes instances may have, saving memory and catching typos.",
+   "syntax": "class Name: __slots__ = (\"a\", \"b\")",
+   "how": [
+    {
+     "t": "p",
+     "text": "Normally each instance carries a dict for its attributes. With `__slots__` Python reserves fixed storage for the named attributes instead, which shrinks each object and makes millions of small objects practical, and assigning any other name raises `AttributeError`. The cost is no `vars(obj)`, no weak references unless you add `\"__weakref__\"`, and care with inheritance. Dataclasses take `slots=True` (Python 3.10+) to generate it. Do not reach for it before you have measured a memory problem.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "oop",
+    "memory"
+   ],
+   "see": [
+    "class (Python)",
+    "@dataclass"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A typo becomes an error",
+     "code": "class Probe:\n    __slots__ = (\"host\", \"port\")\n    def __init__(self, host, port): self.host, self.port = host, port\np = Probe(\"192.0.2.1\", 22)\ntry:\n    p.prot = 80\nexcept AttributeError as e:\n    print(type(e).__name__)\nprint(hasattr(p, \"__dict__\"))",
+     "out": "AttributeError\nFalse",
+     "anat": null,
+     "line": 883
+    },
+    {
+     "kind": "pipe",
+     "desc": "Compare the size of a plain and a slotted object",
+     "code": "python3 -c 'import sys\nclass A:\n    def __init__(s): s.x = 1\nclass B:\n    __slots__ = (\"x\",)\n    def __init__(s): s.x = 1\nprint(sys.getsizeof(A()) + sys.getsizeof(A().__dict__) > sys.getsizeof(B()))'",
+     "out": "",
+     "anat": null,
+     "line": 896
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 874,
+   "id": "py-slots"
   },
   {
    "t": "p",

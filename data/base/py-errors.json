@@ -558,155 +558,6 @@
    "line": 399
   },
   {
-   "t": "cmd",
-   "name": "try",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Run a block and divert execution to a handler if it raises.",
-   "syntax": "try: ... except Class as name: ... else: ... finally: ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "`try` marks a region. If any statement inside raises, Python abandons the rest of the block, walks the `except` clauses from top to bottom and runs the first whose class matches (the raised class or one of its parents). `else` runs only if nothing was raised. `finally` always runs once, last. At least one `except` or a `finally` is required.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "The cost of a `try` block is close to zero when nothing is raised. Raising and catching costs more than an `if` check, which is fine for rare events and a reason not to use exceptions for ordinary control flow in a hot loop.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "exceptions",
-    "control-flow"
-   ],
-   "see": [
-    "except",
-    "raise",
-    "finally"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Handle two different failures differently",
-     "code": "def ratio(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return float(\"inf\")\n    except TypeError as e:\n        return f\"bad operands: {e}\"\nprint(ratio(6, 3), ratio(1, 0), ratio(\"x\", 2))",
-     "out": "2.0 inf bad operands: unsupported operand type(s) for /: 'str' and 'int'",
-     "anat": null,
-     "line": 412
-    },
-    {
-     "kind": "pipe",
-     "desc": "Convert one column of a pipeline and skip lines that are not numbers",
-     "code": "printf '12\\nabc\\n7\\n' | python3 -c 'import sys\nfor line in sys.stdin:\n    try:\n        print(int(line) * 2)\n    except ValueError:\n        print(\"skip\", repr(line.strip()), file=sys.stderr)'",
-     "out": "",
-     "anat": null,
-     "line": 423
-    }
-   ],
-   "gotchas": [
-    "The names after `except` are looked up when an exception happens, so a typo in an `except` clause is only found when that path runs."
-   ],
-   "notes": [],
-   "line": 401,
-   "id": "py-try"
-  },
-  {
-   "t": "cmd",
-   "name": "except",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Select which exceptions a try block handles.",
-   "syntax": "except Class: | except (A, B) as name: | except* Class:",
-   "how": [
-    {
-     "t": "p",
-     "text": "`except` takes a class, a tuple of classes, or nothing (bare, which you should avoid). Matching uses `isinstance`, so a parent class matches its children. Inside the clause `name` is the exception object: `str(name)` gives the message, `name.args` the raw arguments, `type(name).__name__` the class name, `name.__traceback__` the frames. `except*` (Python 3.11+) handles `ExceptionGroup`s raised by concurrent code and is not needed for this book.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "exceptions"
-   ],
-   "see": [
-    "try",
-    "raise"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Catch a family of errors with one parent class",
-     "code": "data = {\"web\": [80, 443]}\nfor key, pos in [(\"web\", 5), (\"db\", 0)]:\n    try:\n        print(data[key][pos])\n    except LookupError as e:\n        print(type(e).__name__, e)",
-     "out": "IndexError list index out of range\nKeyError 'db'",
-     "anat": null,
-     "line": 443
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show which exception class a one-liner raises, for a quick lookup",
-     "code": "python3 -c 'import ipaddress\ntry:\n    ipaddress.ip_address(\"192.0.2.300\")\nexcept ValueError as e:\n    print(type(e).__name__, \"-\", e)'",
-     "out": "",
-     "anat": null,
-     "line": 453
-    }
-   ],
-   "gotchas": [
-    "Catching `Exception` and printing only `str(e)` loses the type. A bare `KeyError('port')` prints as `'port'`. Log `repr(e)` or `type(e).__name__` too."
-   ],
-   "notes": [],
-   "line": 434,
-   "id": "py-except"
-  },
-  {
-   "t": "cmd",
-   "name": "finally",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Run cleanup code whether or not the try block raised.",
-   "syntax": "try: ... finally: ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "The `finally` clause runs when control leaves the `try` statement by any route: normal completion, an exception (handled or not), `return`, `break` or `continue`. If an exception is in flight it resumes after `finally` finishes. Prefer `with` for resources that support it, since it packages the same guarantee.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "exceptions",
-    "cleanup"
-   ],
-   "see": [
-    "try",
-    "with (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Cleanup runs even when the work fails",
-     "code": "def work():\n    try:\n        print(\"working\")\n        return 1 / 0\n    finally:\n        print(\"cleanup\")\ntry:\n    work()\nexcept ZeroDivisionError:\n    print(\"caller saw the error\")",
-     "out": "working\ncleanup\ncaller saw the error",
-     "anat": null,
-     "line": 472
-    },
-    {
-     "kind": "pipe",
-     "desc": "Remove a temp file whatever happens to the job",
-     "code": "python3 -c 'import os, tempfile\nfd, path = tempfile.mkstemp()\ntry:\n    os.write(fd, b\"scratch\")\nfinally:\n    os.close(fd); os.remove(path); print(\"removed\")'",
-     "out": "",
-     "anat": null,
-     "line": 487
-    }
-   ],
-   "gotchas": [
-    "Do not `return`, `break` or `continue` inside `finally`: it swallows the in-flight exception."
-   ],
-   "notes": [],
-   "line": 463,
-   "id": "py-finally"
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Raising your own exceptions",
@@ -2024,367 +1875,6 @@
    "out": "True False\nno mac recorded\n{'ip': '192.0.2.5', 'mac': 'aa:bb:cc:dd:ee:ff'}\n{'ip': '192.0.2.5'} unknown True\nTrue True\nTrue True\n'a\\tb' 'na\\xefve'"
   },
   {
-   "t": "cmd",
-   "name": "issubclass()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Tell whether one class derives from another.",
-   "syntax": "issubclass(cls, classinfo) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "True if `cls` is the same as, or inherits from, any class in `classinfo` (a class or a tuple of classes). The arguments must be classes; passing an instance raises `TypeError`. It is the class-level twin of `isinstance`, and it is what `except` effectively uses to match exception classes.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "types",
-    "introspection"
-   ],
-   "see": [
-    "isinstance()",
-    "type()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Check the exception tree",
-     "code": "print(issubclass(FileNotFoundError, OSError), issubclass(bool, int), issubclass(str, (int, float)))",
-     "out": "True True False",
-     "anat": null,
-     "line": 1285
-    },
-    {
-     "kind": "pipe",
-     "desc": "List which built-in exceptions descend from OSError",
-     "code": "python3 -c 'print(\"\\n\".join(sorted(n for n, c in vars(__builtins__).items() if isinstance(c, type) and issubclass(c, OSError))))' | head -4",
-     "out": "",
-     "anat": null,
-     "line": 1289
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1277
-  },
-  {
-   "t": "cmd",
-   "name": "hasattr()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Tell whether an object has an attribute of that name.",
-   "syntax": "hasattr(obj, name) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "It calls `getattr(obj, name)` and returns False if that raises `AttributeError`. That means it also runs any property code behind the attribute. In EAFP style, writing the `try: obj.attr except AttributeError:` yourself avoids a second lookup.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "introspection"
-   ],
-   "see": [
-    "getattr()",
-    "setattr()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Test for a method before calling it",
-     "code": "print(hasattr(\"text\", \"upper\"), hasattr(\"text\", \"push\"))",
-     "out": "True False",
-     "anat": null,
-     "line": 1302
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print which of several modules provide a function, one per line",
-     "code": "python3 -c 'import os, sys; print(*[m.__name__ for m in (os, sys) if hasattr(m, \"getpid\")], sep=\"\\n\")'",
-     "out": "",
-     "anat": null,
-     "line": 1306
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1294
-  },
-  {
-   "t": "cmd",
-   "name": "getattr()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Read an attribute by name, with an optional default.",
-   "syntax": "getattr(obj, name[, default])",
-   "how": [
-    {
-     "t": "p",
-     "text": "`getattr(obj, \"x\")` is `obj.x` with the name held in a string, which lets you pick a method from data: `getattr(handler, \"do_\" + command)`. With a third argument, a missing attribute returns the default instead of raising `AttributeError`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "introspection"
-   ],
-   "see": [
-    "hasattr()",
-    "setattr()",
-    "dir()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Dispatch from a string",
-     "code": "import math\nfor name in [\"sqrt\", \"cube\"]:\n    fn = getattr(math, name, None)\n    print(name, fn(16) if fn else \"unknown function\")",
-     "out": "sqrt 4.0\ncube unknown function",
-     "anat": null,
-     "line": 1319
-    },
-    {
-     "kind": "pipe",
-     "desc": "Look up a function named in a shell variable",
-     "code": "fn=floor; python3 -c \"import math; print(getattr(math, '$fn')(7.9))\"",
-     "out": "",
-     "anat": null,
-     "line": 1327
-    }
-   ],
-   "gotchas": [
-    "Never build the attribute name from untrusted input and then call the result; it hands the caller your whole object graph."
-   ],
-   "notes": [],
-   "line": 1311
-  },
-  {
-   "t": "cmd",
-   "name": "setattr()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Set an attribute by name.",
-   "syntax": "setattr(obj, name, value)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`setattr(obj, \"x\", 1)` is `obj.x = 1` with a computed name. It works on instances of ordinary classes (they keep attributes in a dict), and fails on built-ins such as `str` and on classes with `__slots__` that lack the name.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "introspection"
-   ],
-   "see": [
-    "getattr()",
-    "delattr()",
-    "vars()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Copy fields from a dict onto an object",
-     "code": "class Config: pass\nc = Config()\nfor k, v in {\"port\": 8080, \"debug\": True}.items():\n    setattr(c, k, v)\nprint(c.port, c.debug)",
-     "out": "8080 True",
-     "anat": null,
-     "line": 1341
-    },
-    {
-     "kind": "pipe",
-     "desc": "Load key=value lines from a pipe into an object",
-     "code": "printf 'port=80\\nname=web\\n' | python3 -c 'import sys\nclass C: pass\nc = C()\nfor line in sys.stdin:\n    k, _, v = line.strip().partition(\"=\")\n    setattr(c, k, v)\nprint(vars(c))'",
-     "out": "",
-     "anat": null,
-     "line": 1349
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1333
-  },
-  {
-   "t": "cmd",
-   "name": "delattr()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Delete an attribute by name.",
-   "syntax": "delattr(obj, name)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`delattr(obj, \"x\")` is `del obj.x`. It raises `AttributeError` if the attribute does not exist on the instance. A class-level attribute of the same name becomes visible again afterwards.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "introspection"
-   ],
-   "see": [
-    "setattr()",
-    "vars()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Remove an instance attribute and see the class value return",
-     "code": "class Host:\n    role = \"unknown\"\nh = Host(); h.role = \"router\"\nprint(h.role)\ndelattr(h, \"role\")\nprint(h.role)",
-     "out": "router\nunknown",
-     "anat": null,
-     "line": 1368
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show the attribute set shrinking",
-     "code": "python3 -c 'class A: pass\na = A(); a.x = 1; a.y = 2; delattr(a, \"x\"); print(sorted(vars(a)))'",
-     "out": "",
-     "anat": null,
-     "line": 1378
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1360
-  },
-  {
-   "t": "cmd",
-   "name": "vars()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Return an object's attribute dictionary.",
-   "syntax": "vars([obj]) -> dict",
-   "how": [
-    {
-     "t": "p",
-     "text": "For an ordinary object `vars(obj)` is `obj.__dict__`: the live dict that stores its attributes. Changing the dict changes the object. For a module it is the module's global names; with no argument it is `locals()`. Objects with `__slots__` or built-in types have no `__dict__` and raise `TypeError`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "introspection"
-   ],
-   "see": [
-    "dir()",
-    "getattr()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "See what an instance holds",
-     "code": "class Port:\n    def __init__(self, n):\n        self.number = n\n        self.state = \"open\"\nprint(vars(Port(22)))",
-     "out": "{'number': 22, 'state': 'open'}",
-     "anat": null,
-     "line": 1392
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print a module's public names, one per line, sorted",
-     "code": "python3 -c 'import ipaddress; print(*sorted(n for n in vars(ipaddress) if not n.startswith(\"_\")), sep=\"\\n\")' | head -3",
-     "out": "",
-     "anat": null,
-     "line": 1400
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1384
-  },
-  {
-   "t": "cmd",
-   "name": "hash()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Return an object's integer hash.",
-   "syntax": "hash(obj) -> int",
-   "how": [
-    {
-     "t": "p",
-     "text": "Calls `obj.__hash__()`. Equal objects must have equal hashes, which is what lets dicts and sets find them. Mutable containers (list, dict, set) raise `TypeError: unhashable type`. String hashes are randomized per process (`PYTHONHASHSEED`), so a printed value differs on every run and must never be saved to disk or used as an ID.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "introspection",
-    "dict"
-   ],
-   "see": [
-    "set()",
-    "dict()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Equal values hash equally, mutable ones cannot",
-     "code": "print(hash((1, 2)) == hash((1, 2)))\ntry:\n    hash([1, 2])\nexcept TypeError as e:\n    print(e)",
-     "out": "True\nunhashable type: 'list'",
-     "anat": null,
-     "line": 1413
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show that string hashes change between runs",
-     "code": "for i in 1 2; do python3 -c 'print(hash(\"192.0.2.1\") % 1000)'; done",
-     "out": "",
-     "anat": null,
-     "line": 1422
-    }
-   ],
-   "gotchas": [
-    "For a stable fingerprint of data use `hashlib.sha256`, not `hash()`."
-   ],
-   "notes": [],
-   "line": 1405
-  },
-  {
-   "t": "cmd",
-   "name": "ascii()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Return a printable form of an object using only ASCII characters.",
-   "syntax": "ascii(obj) -> str",
-   "how": [
-    {
-     "t": "p",
-     "text": "Like `repr()`, but every non-ASCII character is replaced by a `\\x`, `\\u` or `\\U` escape. It is useful for seeing what bytes arrived in a log line or hostname that contains invisible or look-alike characters (a Cyrillic \"а\" in a domain name looks identical to a Latin \"a\").",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "introspection",
-    "strings"
-   ],
-   "see": [
-    "repr()",
-    "str.isascii()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Reveal a look-alike character",
-     "code": "print(ascii(\"example.com\"), ascii(\"exаmple.com\"))",
-     "out": "'example.com' 'ex\\u0430mple.com'",
-     "anat": null,
-     "line": 1436
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check a hostname for non-ASCII characters",
-     "code": "echo 'exаmple.com' | python3 -c 'import sys; print(ascii(sys.stdin.read().strip()))'",
-     "out": "",
-     "anat": null,
-     "line": 1440
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1428
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Common mistakes",
@@ -2887,6 +2377,537 @@
     }
    ],
    "line": 1687
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference",
+   "line": 1
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "try, except and finally",
+   "id": "ref-try",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "try",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Run a block and divert execution to a handler if it raises.",
+   "syntax": "try: ... except Class as name: ... else: ... finally: ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "`try` marks a region. If any statement inside raises, Python abandons the rest of the block, walks the `except` clauses from top to bottom and runs the first whose class matches (the raised class or one of its parents). `else` runs only if nothing was raised. `finally` always runs once, last. At least one `except` or a `finally` is required.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The cost of a `try` block is close to zero when nothing is raised. Raising and catching costs more than an `if` check, which is fine for rare events and a reason not to use exceptions for ordinary control flow in a hot loop.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "exceptions",
+    "control-flow"
+   ],
+   "see": [
+    "except",
+    "raise",
+    "finally"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Handle two different failures differently",
+     "code": "def ratio(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return float(\"inf\")\n    except TypeError as e:\n        return f\"bad operands: {e}\"\nprint(ratio(6, 3), ratio(1, 0), ratio(\"x\", 2))",
+     "out": "2.0 inf bad operands: unsupported operand type(s) for /: 'str' and 'int'",
+     "anat": null,
+     "line": 412
+    },
+    {
+     "kind": "pipe",
+     "desc": "Convert one column of a pipeline and skip lines that are not numbers",
+     "code": "printf '12\\nabc\\n7\\n' | python3 -c 'import sys\nfor line in sys.stdin:\n    try:\n        print(int(line) * 2)\n    except ValueError:\n        print(\"skip\", repr(line.strip()), file=sys.stderr)'",
+     "out": "",
+     "anat": null,
+     "line": 423
+    }
+   ],
+   "gotchas": [
+    "The names after `except` are looked up when an exception happens, so a typo in an `except` clause is only found when that path runs."
+   ],
+   "notes": [],
+   "line": 401,
+   "id": "py-try"
+  },
+  {
+   "t": "cmd",
+   "name": "except",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Select which exceptions a try block handles.",
+   "syntax": "except Class: | except (A, B) as name: | except* Class:",
+   "how": [
+    {
+     "t": "p",
+     "text": "`except` takes a class, a tuple of classes, or nothing (bare, which you should avoid). Matching uses `isinstance`, so a parent class matches its children. Inside the clause `name` is the exception object: `str(name)` gives the message, `name.args` the raw arguments, `type(name).__name__` the class name, `name.__traceback__` the frames. `except*` (Python 3.11+) handles `ExceptionGroup`s raised by concurrent code and is not needed for this book.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "exceptions"
+   ],
+   "see": [
+    "try",
+    "raise"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Catch a family of errors with one parent class",
+     "code": "data = {\"web\": [80, 443]}\nfor key, pos in [(\"web\", 5), (\"db\", 0)]:\n    try:\n        print(data[key][pos])\n    except LookupError as e:\n        print(type(e).__name__, e)",
+     "out": "IndexError list index out of range\nKeyError 'db'",
+     "anat": null,
+     "line": 443
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show which exception class a one-liner raises, for a quick lookup",
+     "code": "python3 -c 'import ipaddress\ntry:\n    ipaddress.ip_address(\"192.0.2.300\")\nexcept ValueError as e:\n    print(type(e).__name__, \"-\", e)'",
+     "out": "",
+     "anat": null,
+     "line": 453
+    }
+   ],
+   "gotchas": [
+    "Catching `Exception` and printing only `str(e)` loses the type. A bare `KeyError('port')` prints as `'port'`. Log `repr(e)` or `type(e).__name__` too."
+   ],
+   "notes": [],
+   "line": 434,
+   "id": "py-except"
+  },
+  {
+   "t": "cmd",
+   "name": "finally",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Run cleanup code whether or not the try block raised.",
+   "syntax": "try: ... finally: ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "The `finally` clause runs when control leaves the `try` statement by any route: normal completion, an exception (handled or not), `return`, `break` or `continue`. If an exception is in flight it resumes after `finally` finishes. Prefer `with` for resources that support it, since it packages the same guarantee.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "exceptions",
+    "cleanup"
+   ],
+   "see": [
+    "try",
+    "with (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Cleanup runs even when the work fails",
+     "code": "def work():\n    try:\n        print(\"working\")\n        return 1 / 0\n    finally:\n        print(\"cleanup\")\ntry:\n    work()\nexcept ZeroDivisionError:\n    print(\"caller saw the error\")",
+     "out": "working\ncleanup\ncaller saw the error",
+     "anat": null,
+     "line": 472
+    },
+    {
+     "kind": "pipe",
+     "desc": "Remove a temp file whatever happens to the job",
+     "code": "python3 -c 'import os, tempfile\nfd, path = tempfile.mkstemp()\ntry:\n    os.write(fd, b\"scratch\")\nfinally:\n    os.close(fd); os.remove(path); print(\"removed\")'",
+     "out": "",
+     "anat": null,
+     "line": 487
+    }
+   ],
+   "gotchas": [
+    "Do not `return`, `break` or `continue` inside `finally`: it swallows the in-flight exception."
+   ],
+   "notes": [],
+   "line": 463,
+   "id": "py-finally"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Introspection",
+   "id": "ref-introspection",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "issubclass()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Tell whether one class derives from another.",
+   "syntax": "issubclass(cls, classinfo) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "True if `cls` is the same as, or inherits from, any class in `classinfo` (a class or a tuple of classes). The arguments must be classes; passing an instance raises `TypeError`. It is the class-level twin of `isinstance`, and it is what `except` effectively uses to match exception classes.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "types",
+    "introspection"
+   ],
+   "see": [
+    "isinstance()",
+    "type()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Check the exception tree",
+     "code": "print(issubclass(FileNotFoundError, OSError), issubclass(bool, int), issubclass(str, (int, float)))",
+     "out": "True True False",
+     "anat": null,
+     "line": 1285
+    },
+    {
+     "kind": "pipe",
+     "desc": "List which built-in exceptions descend from OSError",
+     "code": "python3 -c 'print(\"\\n\".join(sorted(n for n, c in vars(__builtins__).items() if isinstance(c, type) and issubclass(c, OSError))))' | head -4",
+     "out": "",
+     "anat": null,
+     "line": 1289
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1277
+  },
+  {
+   "t": "cmd",
+   "name": "hasattr()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Tell whether an object has an attribute of that name.",
+   "syntax": "hasattr(obj, name) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "It calls `getattr(obj, name)` and returns False if that raises `AttributeError`. That means it also runs any property code behind the attribute. In EAFP style, writing the `try: obj.attr except AttributeError:` yourself avoids a second lookup.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "introspection"
+   ],
+   "see": [
+    "getattr()",
+    "setattr()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Test for a method before calling it",
+     "code": "print(hasattr(\"text\", \"upper\"), hasattr(\"text\", \"push\"))",
+     "out": "True False",
+     "anat": null,
+     "line": 1302
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print which of several modules provide a function, one per line",
+     "code": "python3 -c 'import os, sys; print(*[m.__name__ for m in (os, sys) if hasattr(m, \"getpid\")], sep=\"\\n\")'",
+     "out": "",
+     "anat": null,
+     "line": 1306
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1294
+  },
+  {
+   "t": "cmd",
+   "name": "getattr()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Read an attribute by name, with an optional default.",
+   "syntax": "getattr(obj, name[, default])",
+   "how": [
+    {
+     "t": "p",
+     "text": "`getattr(obj, \"x\")` is `obj.x` with the name held in a string, which lets you pick a method from data: `getattr(handler, \"do_\" + command)`. With a third argument, a missing attribute returns the default instead of raising `AttributeError`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "introspection"
+   ],
+   "see": [
+    "hasattr()",
+    "setattr()",
+    "dir()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Dispatch from a string",
+     "code": "import math\nfor name in [\"sqrt\", \"cube\"]:\n    fn = getattr(math, name, None)\n    print(name, fn(16) if fn else \"unknown function\")",
+     "out": "sqrt 4.0\ncube unknown function",
+     "anat": null,
+     "line": 1319
+    },
+    {
+     "kind": "pipe",
+     "desc": "Look up a function named in a shell variable",
+     "code": "fn=floor; python3 -c \"import math; print(getattr(math, '$fn')(7.9))\"",
+     "out": "",
+     "anat": null,
+     "line": 1327
+    }
+   ],
+   "gotchas": [
+    "Never build the attribute name from untrusted input and then call the result; it hands the caller your whole object graph."
+   ],
+   "notes": [],
+   "line": 1311
+  },
+  {
+   "t": "cmd",
+   "name": "setattr()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Set an attribute by name.",
+   "syntax": "setattr(obj, name, value)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`setattr(obj, \"x\", 1)` is `obj.x = 1` with a computed name. It works on instances of ordinary classes (they keep attributes in a dict), and fails on built-ins such as `str` and on classes with `__slots__` that lack the name.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "introspection"
+   ],
+   "see": [
+    "getattr()",
+    "delattr()",
+    "vars()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Copy fields from a dict onto an object",
+     "code": "class Config: pass\nc = Config()\nfor k, v in {\"port\": 8080, \"debug\": True}.items():\n    setattr(c, k, v)\nprint(c.port, c.debug)",
+     "out": "8080 True",
+     "anat": null,
+     "line": 1341
+    },
+    {
+     "kind": "pipe",
+     "desc": "Load key=value lines from a pipe into an object",
+     "code": "printf 'port=80\\nname=web\\n' | python3 -c 'import sys\nclass C: pass\nc = C()\nfor line in sys.stdin:\n    k, _, v = line.strip().partition(\"=\")\n    setattr(c, k, v)\nprint(vars(c))'",
+     "out": "",
+     "anat": null,
+     "line": 1349
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1333
+  },
+  {
+   "t": "cmd",
+   "name": "delattr()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Delete an attribute by name.",
+   "syntax": "delattr(obj, name)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`delattr(obj, \"x\")` is `del obj.x`. It raises `AttributeError` if the attribute does not exist on the instance. A class-level attribute of the same name becomes visible again afterwards.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "introspection"
+   ],
+   "see": [
+    "setattr()",
+    "vars()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Remove an instance attribute and see the class value return",
+     "code": "class Host:\n    role = \"unknown\"\nh = Host(); h.role = \"router\"\nprint(h.role)\ndelattr(h, \"role\")\nprint(h.role)",
+     "out": "router\nunknown",
+     "anat": null,
+     "line": 1368
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show the attribute set shrinking",
+     "code": "python3 -c 'class A: pass\na = A(); a.x = 1; a.y = 2; delattr(a, \"x\"); print(sorted(vars(a)))'",
+     "out": "",
+     "anat": null,
+     "line": 1378
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1360
+  },
+  {
+   "t": "cmd",
+   "name": "vars()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Return an object's attribute dictionary.",
+   "syntax": "vars([obj]) -> dict",
+   "how": [
+    {
+     "t": "p",
+     "text": "For an ordinary object `vars(obj)` is `obj.__dict__`: the live dict that stores its attributes. Changing the dict changes the object. For a module it is the module's global names; with no argument it is `locals()`. Objects with `__slots__` or built-in types have no `__dict__` and raise `TypeError`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "introspection"
+   ],
+   "see": [
+    "dir()",
+    "getattr()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "See what an instance holds",
+     "code": "class Port:\n    def __init__(self, n):\n        self.number = n\n        self.state = \"open\"\nprint(vars(Port(22)))",
+     "out": "{'number': 22, 'state': 'open'}",
+     "anat": null,
+     "line": 1392
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print a module's public names, one per line, sorted",
+     "code": "python3 -c 'import ipaddress; print(*sorted(n for n in vars(ipaddress) if not n.startswith(\"_\")), sep=\"\\n\")' | head -3",
+     "out": "",
+     "anat": null,
+     "line": 1400
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1384
+  },
+  {
+   "t": "cmd",
+   "name": "hash()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Return an object's integer hash.",
+   "syntax": "hash(obj) -> int",
+   "how": [
+    {
+     "t": "p",
+     "text": "Calls `obj.__hash__()`. Equal objects must have equal hashes, which is what lets dicts and sets find them. Mutable containers (list, dict, set) raise `TypeError: unhashable type`. String hashes are randomized per process (`PYTHONHASHSEED`), so a printed value differs on every run and must never be saved to disk or used as an ID.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "introspection",
+    "dict"
+   ],
+   "see": [
+    "set()",
+    "dict()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Equal values hash equally, mutable ones cannot",
+     "code": "print(hash((1, 2)) == hash((1, 2)))\ntry:\n    hash([1, 2])\nexcept TypeError as e:\n    print(e)",
+     "out": "True\nunhashable type: 'list'",
+     "anat": null,
+     "line": 1413
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show that string hashes change between runs",
+     "code": "for i in 1 2; do python3 -c 'print(hash(\"192.0.2.1\") % 1000)'; done",
+     "out": "",
+     "anat": null,
+     "line": 1422
+    }
+   ],
+   "gotchas": [
+    "For a stable fingerprint of data use `hashlib.sha256`, not `hash()`."
+   ],
+   "notes": [],
+   "line": 1405
+  },
+  {
+   "t": "cmd",
+   "name": "ascii()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Return a printable form of an object using only ASCII characters.",
+   "syntax": "ascii(obj) -> str",
+   "how": [
+    {
+     "t": "p",
+     "text": "Like `repr()`, but every non-ASCII character is replaced by a `\\x`, `\\u` or `\\U` escape. It is useful for seeing what bytes arrived in a log line or hostname that contains invisible or look-alike characters (a Cyrillic \"а\" in a domain name looks identical to a Latin \"a\").",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "introspection",
+    "strings"
+   ],
+   "see": [
+    "repr()",
+    "str.isascii()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Reveal a look-alike character",
+     "code": "print(ascii(\"example.com\"), ascii(\"exаmple.com\"))",
+     "out": "'example.com' 'ex\\u0430mple.com'",
+     "anat": null,
+     "line": 1436
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check a hostname for non-ASCII characters",
+     "code": "echo 'exаmple.com' | python3 -c 'import sys; print(ascii(sys.stdin.read().strip()))'",
+     "out": "",
+     "anat": null,
+     "line": 1440
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1428
   },
   {
    "t": "p",

@@ -179,149 +179,6 @@
    "line": 89
   },
   {
-   "t": "cmd",
-   "name": "import (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Load a module (once) and bind its name in the current namespace.",
-   "syntax": "import module [as alias]    |    import package.sub [as alias]",
-   "how": [
-    {
-     "t": "p",
-     "text": "The statement follows the five steps above: check `sys.modules`, find, create, execute, bind. `import a.b` imports `a`, then `a.b`, and binds only the name `a`; use `import a.b as ab` to bind the submodule directly. `as` renames only in your namespace and does not change `module.__name__`. Names inside the module are reached with a dot: `module.name`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "modules",
-    "namespace"
-   ],
-   "see": [
-    "from ... import",
-    "sys.path"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Import, rename and inspect",
-     "code": "import math as m\nimport os.path\nprint(m.sqrt(49), m.__name__)\nprint(os.path.basename(\"/etc/hosts\"))",
-     "out": "7.0 math\nhosts",
-     "anat": null,
-     "line": 101
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print where a module comes from, for any module on the machine",
-     "code": "python3 -c 'import sys, json; print(json.__file__)' | sed 's#/[^/]*$##'",
-     "out": "",
-     "anat": null,
-     "line": 109
-    }
-   ],
-   "gotchas": [
-    "`import x` never re-reads the file. After editing a module in the REPL you need `importlib.reload(x)` or a fresh interpreter."
-   ],
-   "notes": [],
-   "line": 92,
-   "id": "py-import"
-  },
-  {
-   "t": "cmd",
-   "name": "from ... import",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Import selected names from a module directly into the current namespace.",
-   "syntax": "from module import name [as alias], name2 ...    |    from . import sibling    |    from .mod import name",
-   "how": [
-    {
-     "t": "p",
-     "text": "Runs the same import machinery, then copies the chosen **names** into your namespace. The copy is a binding to the same object, so a function imported this way is the module's function, but a later reassignment of the module's variable is not seen by your name. Leading dots make a **relative import**: `.` is the current package, `..` its parent. Relative imports only work inside a package that was started with `-m` or imported by something else. `from module import *` imports every public name (or those listed in the module's `__all__`). It hides where names come from and can overwrite your own; use it only in the REPL.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "modules",
-    "namespace"
-   ],
-   "see": [
-    "import (Python)",
-    "sys.path"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Import names, not the module",
-     "code": "from math import sqrt, pi as PI\nfrom collections import Counter\nprint(sqrt(16), round(PI, 4), Counter(\"aab\").most_common(1))",
-     "out": "4.0 3.1416 [('a', 2)]",
-     "anat": null,
-     "line": 125
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count lines by their first field using a name imported from collections",
-     "code": "printf 'a 1\\nb 2\\na 3\\n' | python3 -c 'import sys; from collections import Counter; print(Counter(l.split()[0] for l in sys.stdin))'",
-     "out": "",
-     "anat": null,
-     "line": 131
-    }
-   ],
-   "gotchas": [
-    "Circular imports (a imports b, b imports a) fail with \"cannot import name ... partially initialized module\". Move the shared code to a third module, or import inside the function that needs it."
-   ],
-   "notes": [],
-   "line": 115,
-   "id": "py-from-import"
-  },
-  {
-   "t": "cmd",
-   "name": "sys.path",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "The list of directories Python searches when you import a module.",
-   "syntax": "sys.path -> list[str]",
-   "how": [
-    {
-     "t": "p",
-     "text": "Built at start-up from the script's directory, `PYTHONPATH`, the standard library locations and `site-packages`. It is a normal list: `sys.path.insert(0, folder)` takes effect immediately for later imports. Inside a virtual environment its `site-packages` is the environment's own. Prefer installing your project (`pip install -e .`) over editing `sys.path` in code.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "modules",
-    "imports"
-   ],
-   "see": [
-    "import (Python)",
-    "python3"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "The first entries decide who wins",
-     "code": "import sys\nprint(type(sys.path).__name__, len(sys.path) >= 3)\nsys.path.insert(0, \"/tmp/mycode\")\nprint(sys.path[0])",
-     "out": "list True\n/tmp/mycode",
-     "anat": null,
-     "line": 145
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the site-packages folders as seen by this interpreter, one per line",
-     "code": "python3 -c 'import sys; print(*[p for p in sys.path if \"site-packages\" in p], sep=\"\\n\")'",
-     "out": "",
-     "anat": null,
-     "line": 153
-    }
-   ],
-   "gotchas": [
-    "Setting `PYTHONPATH` in `~/.zshrc` affects every Python you run, including tools Homebrew installed. Set it per command instead: `PYTHONPATH=src python3 -m pytest`."
-   ],
-   "notes": [],
-   "line": 137
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Writing your own module and package",
@@ -791,6 +648,373 @@
    "notes": [],
    "line": 369,
    "id": "pyproject"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "argparse in depth",
+   "id": "argparse",
+   "line": 642
+  },
+  {
+   "t": "p",
+   "text": "A command-line tool is a function plus a contract with the shell: positional arguments, options, a help screen, and an exit status. `argparse` generates the parsing, the `--help` text and the error messages from a declarative description. The in-page examples pass an **explicit list** to `parse_args([...])`, which is also how you test a parser, because the same list would otherwise come from `sys.argv[1:]`.",
+   "line": 644
+  },
+  {
+   "t": "anatomy",
+   "title": "Defining and parsing a command line",
+   "tokens": [
+    {
+     "tok": "parser = argparse.ArgumentParser(prog=\"portcheck\")",
+     "exp": "create the parser; prog is the name shown in usage and errors"
+    },
+    {
+     "tok": "parser.add_argument(\"host\")",
+     "exp": "positional: required, identified by its position"
+    },
+    {
+     "tok": "parser.add_argument(\"-p\", \"--port\", type=int, default=80)",
+     "exp": "option: short and long names, value converted by int(), default 80"
+    },
+    {
+     "tok": "parser.add_argument(\"-v\", action=\"store_true\")",
+     "exp": "flag: True if present, False otherwise, takes no value"
+    },
+    {
+     "tok": "args = parser.parse_args(argv)",
+     "exp": "read argv (or sys.argv[1:] if None), convert, validate, return a Namespace"
+    },
+    {
+     "tok": "args.port",
+     "exp": "each argument becomes an attribute named after the long option"
+    }
+   ],
+   "line": 646
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import argparse\n\np = argparse.ArgumentParser(prog=\"portcheck\")\np.add_argument(\"host\")\np.add_argument(\"ports\", nargs=\"*\", type=int, default=[80, 443])\np.add_argument(\"-t\", \"--timeout\", type=float, default=2.0)\np.add_argument(\"-v\", \"--verbose\", action=\"count\", default=0)\np.add_argument(\"--proto\", choices=[\"tcp\", \"udp\"], default=\"tcp\")\n\nprint(p.parse_args([\"192.0.2.1\"]))\nprint(p.parse_args([\"192.0.2.1\", \"22\", \"8080\", \"-t\", \"0.5\", \"-vv\", \"--proto\", \"udp\"]))\nprint(p.parse_args([\"--timeout=3\", \"example.com\", \"--verbose\"]).timeout)",
+   "line": 655,
+   "out": "Namespace(host='192.0.2.1', ports=[80, 443], timeout=2.0, verbose=0, proto='tcp')\nNamespace(host='192.0.2.1', ports=[22, 8080], timeout=0.5, verbose=2, proto='udp')\n3.0"
+  },
+  {
+   "t": "p",
+   "text": "Things the output shows. A positional with `nargs=\"*\"` collects the remaining plain words into a list and takes its default when none are given. `type=int` converts the text, so the result is `22` and not `\"22\"`. Short flags can be bundled (`-vv`), and `--timeout=3` and `--timeout 3` are equivalent. Options and positionals can be mixed in any order.",
+   "line": 675
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "The add_argument vocabulary",
+   "id": "the-addargument-vocabulary",
+   "line": 677
+  },
+  {
+   "t": "table",
+   "head": [
+    "Parameter",
+    "Meaning",
+    "Example"
+   ],
+   "rows": [
+    [
+     "`\"name\"`",
+     "positional argument",
+     "`add_argument(\"host\")`"
+    ],
+    [
+     "`\"-p\", \"--port\"`",
+     "option with short and long form",
+     "`--port 443`"
+    ],
+    [
+     "`type=`",
+     "function that converts the text; may raise `ValueError` or `argparse.ArgumentTypeError`",
+     "`type=int`, `type=float`, `type=pathlib.Path`"
+    ],
+    [
+     "`default=`",
+     "value when absent (converted if it is a string)",
+     "`default=80`"
+    ],
+    [
+     "`required=True`",
+     "make an option mandatory",
+     "`add_argument(\"--prefix\", required=True)`"
+    ],
+    [
+     "`choices=`",
+     "allowed values, checked after conversion",
+     "`choices=[\"tcp\", \"udp\"]`"
+    ],
+    [
+     "`nargs=`",
+     "how many values: `N`, `\"?\"` (0 or 1), `\"*\"` (0 or more), `\"+\"` (1 or more)",
+     "`nargs=\"+\"`"
+    ],
+    [
+     "`action=\"store_true\"`",
+     "flag with no value; `store_false` inverts it",
+     "`-q`"
+    ],
+    [
+     "`action=\"count\"`",
+     "count repeats",
+     "`-vvv` gives 3"
+    ],
+    [
+     "`action=\"append\"`",
+     "collect repeated options into a list",
+     "`-p 22 -p 80`"
+    ],
+    [
+     "`action=\"store_const\"`",
+     "store a fixed value when present",
+     "`const=\"json\"`"
+    ],
+    [
+     "`action=argparse.BooleanOptionalAction`",
+     "creates `--color` and `--no-color`",
+     "Python 3.9+"
+    ],
+    [
+     "`action=\"version\"`",
+     "print version and exit",
+     "`version=\"%(prog)s 1.0\"`"
+    ],
+    [
+     "`metavar=`",
+     "the placeholder shown in help",
+     "`metavar=\"N\"`"
+    ],
+    [
+     "`dest=`",
+     "attribute name on the result",
+     "`dest=\"seconds\"`"
+    ],
+    [
+     "`help=`",
+     "description shown by `--help`; may contain `%(default)s`",
+     "`help=\"default: %(default)s\"`"
+    ]
+   ],
+   "title": "",
+   "line": 679
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Generated help and errors",
+   "id": "generated-help-and-errors",
+   "line": 699
+  },
+  {
+   "t": "p",
+   "text": "You get `-h` and `--help` for free. The text is built from your definitions:",
+   "line": 701
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import argparse, os\n\nos.environ[\"COLUMNS\"] = \"72\"          # fixes the wrapping width so the output is the same everywhere\np = argparse.ArgumentParser(\n    prog=\"portcheck\",\n    description=\"Check which TCP ports answer on a host you own.\",\n    epilog=\"Exit status: 0 all open, 1 some closed, 2 usage error.\",\n)\np.add_argument(\"host\", help=\"name or IP address\")\np.add_argument(\"ports\", nargs=\"*\", type=int, default=[80, 443], help=\"ports to test (default: %(default)s)\")\np.add_argument(\"-t\", \"--timeout\", type=float, default=2.0, metavar=\"SEC\", help=\"per-port timeout in seconds\")\np.add_argument(\"-q\", \"--quiet\", action=\"store_true\", help=\"print nothing, only set the exit status\")\np.print_help()",
+   "line": 703,
+   "out": "usage: portcheck [-h] [-t SEC] [-q] host [ports ...]\n\nCheck which TCP ports answer on a host you own.\n\npositional arguments:\n  host               name or IP address\n  ports              ports to test (default: [80, 443])\n\noptions:\n  -h, --help         show this help message and exit\n  -t, --timeout SEC  per-port timeout in seconds\n  -q, --quiet        print nothing, only set the exit status\n\nExit status: 0 all open, 1 some closed, 2 usage error."
+  },
+  {
+   "t": "p",
+   "text": "When the user gets it wrong, `argparse` prints the usage line and a one-line reason to **stderr** and exits with status **2**. The next block captures that so you can see it without leaving the page:",
+   "line": 735
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import argparse, contextlib, io, os\n\nos.environ[\"COLUMNS\"] = \"72\"\np = argparse.ArgumentParser(prog=\"portcheck\")\np.add_argument(\"host\")\np.add_argument(\"-t\", \"--timeout\", type=float, default=2.0)\np.add_argument(\"--proto\", choices=[\"tcp\", \"udp\"], default=\"tcp\")\n\ndef attempt(argv):\n    err = io.StringIO()\n    try:\n        with contextlib.redirect_stderr(err):\n            p.parse_args(argv)\n        print(\"ok\", argv)\n    except SystemExit as e:\n        print(f\"exit status {e.code}:\", err.getvalue().strip().splitlines()[-1].split(\" (choose\")[0])\n\nattempt([])\nattempt([\"h\", \"--timeout\", \"soon\"])\nattempt([\"h\", \"--proto\", \"icmp\"])\nattempt([\"h\", \"--tim\", \"5\"])                  # abbreviations of long options are accepted\nattempt([\"h\", \"--nosuch\"])",
+   "line": 737,
+   "out": "exit status 2: portcheck: error: the following arguments are required: host\nexit status 2: portcheck: error: argument -t/--timeout: invalid float value: 'soon'\nexit status 2: portcheck: error: argument --proto: invalid choice: 'icmp'\nok ['h', '--tim', '5']\nexit status 2: portcheck: error: unrecognized arguments: --nosuch"
+  },
+  {
+   "t": "p",
+   "text": "Two lessons in that output. `argparse` converts and validates for you, so your code receives a `float` or exits before it runs. And it accepts any **unambiguous prefix** of a long option (`--tim`), which can surprise you after you add a second option that starts the same way; construct the parser with `allow_abbrev=False` for tools that people script.",
+   "line": 769
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Custom types and exclusive options",
+   "id": "custom-types-and-exclusive-options",
+   "line": 771
+  },
+  {
+   "t": "p",
+   "text": "A `type=` is any function from text to value. Raise `argparse.ArgumentTypeError` to give a precise message:",
+   "line": 773
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import argparse, contextlib, io\n\ndef port(text):\n    try:\n        n = int(text)\n    except ValueError:\n        raise argparse.ArgumentTypeError(f\"{text!r} is not a number\") from None\n    if not 1 <= n <= 65535:\n        raise argparse.ArgumentTypeError(f\"{n} is outside 1..65535\")\n    return n\n\np = argparse.ArgumentParser(prog=\"listen\")\np.add_argument(\"-p\", \"--port\", type=port, default=8080)\ngroup = p.add_mutually_exclusive_group()\ngroup.add_argument(\"--json\", action=\"store_true\")\ngroup.add_argument(\"--csv\", action=\"store_true\")\n\nfor argv in ([\"-p\", \"443\"], [\"-p\", \"70000\"], [\"-p\", \"http\"], [\"--json\", \"--csv\"]):\n    err = io.StringIO()\n    try:\n        with contextlib.redirect_stderr(err):\n            print(p.parse_args(argv))\n    except SystemExit as e:\n        print(e.code, err.getvalue().strip().splitlines()[-1])",
+   "line": 775,
+   "out": "Namespace(port=443, json=False, csv=False)\n2 listen: error: argument -p/--port: 70000 is outside 1..65535\n2 listen: error: argument -p/--port: 'http' is not a number\n2 listen: error: argument --csv: not allowed with argument --json"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Subcommands",
+   "id": "subcommands",
+   "line": 808
+  },
+  {
+   "t": "p",
+   "text": "Tools such as `git commit`, `brew install` and `networksetup -listallhardwareports` are built from **subcommands**: the first word chooses a mode with its own arguments. `add_subparsers` creates the mechanism; `set_defaults(func=...)` attaches the function to run so the dispatcher stays three lines long.",
+   "line": 810
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import argparse\n\ndef do_add(args):\n    return f\"add {args.name} at {args.ip}\"\n\ndef do_remove(args):\n    return f\"remove {args.name}\"\n\np = argparse.ArgumentParser(prog=\"inventory\")\nsub = p.add_subparsers(dest=\"command\", required=True, metavar=\"COMMAND\")\n\na = sub.add_parser(\"add\", help=\"register a host\")\na.add_argument(\"name\")\na.add_argument(\"ip\")\na.set_defaults(func=do_add)\n\nr = sub.add_parser(\"remove\", help=\"forget a host\")\nr.add_argument(\"name\")\nr.set_defaults(func=do_remove)\n\nfor argv in ([\"add\", \"nas\", \"192.168.1.20\"], [\"remove\", \"nas\"]):\n    args = p.parse_args(argv)\n    print(args.command, \"->\", args.func(args))",
+   "line": 812,
+   "out": "add -> add nas at 192.168.1.20\nremove -> remove nas"
+  },
+  {
+   "t": "p",
+   "text": "Options that belong to every subcommand (like `--verbose`) go on the main parser **before** the subcommand: `inventory -v add nas 192.168.1.20`.",
+   "line": 842
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Exit codes, sys.exit and the pipeline contract",
+   "id": "exit-codes-sys-exit-and-the-pipeline-contract",
+   "line": 844
+  },
+  {
+   "t": "p",
+   "text": "A well-behaved tool follows the conventions of every command in [Streams and pipes](#pipes): results on stdout, diagnostics on stderr, and a meaningful status.",
+   "line": 846
+  },
+  {
+   "t": "table",
+   "head": [
+    "Status",
+    "Convention",
+    "Source"
+   ],
+   "rows": [
+    [
+     "`0`",
+     "success",
+     "normal return from `main()`"
+    ],
+    [
+     "`1`",
+     "ran, but the answer is \"no\" or something failed",
+     "your `return 1`"
+    ],
+    [
+     "`2`",
+     "the command line was wrong",
+     "`argparse` does this itself"
+    ],
+    [
+     "`130`",
+     "interrupted with Ctrl+C (128 + signal 2)",
+     "the shell reports it; you may return it after `KeyboardInterrupt`"
+    ]
+   ],
+   "title": "",
+   "line": 848
+  },
+  {
+   "t": "p",
+   "text": "Write `main(argv=None)` so it returns an integer and call `sys.exit(main())` only in the `if __name__ == \"__main__\":` guard. Tests then call `main([...])` and compare the returned status without exiting the interpreter. The `grep` convention is a good model: `0` found, `1` not found, `2` error. A reusable skeleton that reads files or stdin, takes a verbosity flag and handles a closed pipe:",
+   "line": 856
+  },
+  {
+   "t": "code",
+   "lang": "file",
+   "attrs": {
+    "name": "tool.py"
+   },
+   "code": "#!/usr/bin/env python3\n\"\"\"tool.py - template for a command-line tool that behaves in pipelines.\"\"\"\nimport argparse\nimport logging\nimport sys\n\nlog = logging.getLogger(\"tool\")\n\n\ndef build_parser():\n    p = argparse.ArgumentParser(prog=\"tool\", description=__doc__.splitlines()[0])\n    p.add_argument(\"files\", nargs=\"*\", help=\"input files; none or '-' reads stdin\")\n    p.add_argument(\"-n\", \"--top\", type=int, default=5, metavar=\"N\", help=\"how many results (default: %(default)s)\")\n    p.add_argument(\"-v\", \"--verbose\", action=\"count\", default=0, help=\"-v for INFO, -vv for DEBUG\")\n    return p\n\n\ndef lines(paths):\n    \"\"\"Yield lines from files, or from stdin when no path (or '-') is given.\"\"\"\n    for path in paths or [\"-\"]:\n        if path == \"-\":\n            yield from sys.stdin\n        else:\n            with open(path, encoding=\"utf-8\", errors=\"replace\") as fh:\n                yield from fh\n\n\ndef run(args):\n    count = 0\n    for line in lines(args.files):\n        count += 1\n        log.debug(\"line %d: %r\", count, line.rstrip())\n    print(count)\n    return 0\n\n\ndef main(argv=None):\n    args = build_parser().parse_args(argv)\n    level = (logging.WARNING, logging.INFO, logging.DEBUG)[min(args.verbose, 2)]\n    logging.basicConfig(level=level, format=\"%(levelname)s %(message)s\", stream=sys.stderr)\n    try:\n        return run(args)\n    except FileNotFoundError as err:\n        print(f\"tool: {err.filename}: no such file\", file=sys.stderr)\n        return 2\n    except BrokenPipeError:\n        return 0\n    except KeyboardInterrupt:\n        return 130\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())",
+   "line": 858
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sample": true
+   },
+   "code": "$ printf 'a\\nb\\n' | python3 tool.py -vv\nDEBUG line 1: 'a'\nDEBUG line 2: 'b'\n2\n$ python3 tool.py missing.txt; echo \"status $?\"\ntool: missing.txt: no such file\nstatus 2\n$ seq 1 100000 | python3 tool.py | head -1\n100000",
+   "line": 914
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Making a tool installable",
+   "id": "install",
+   "line": 993
+  },
+  {
+   "t": "p",
+   "text": "A package becomes a command in three small steps.",
+   "line": 995
+  },
+  {
+   "t": "ol",
+   "items": [
+    {
+     "text": "A **function** that returns an exit status: `ipcalc.cli:main`.",
+     "children": []
+    },
+    {
+     "text": "A **declaration** in `pyproject.toml`: `[project.scripts]` with `ipcalc = \"ipcalc.cli:main\"`.",
+     "children": []
+    },
+    {
+     "text": "An **editable install** in your venv: `python3 -m pip install -e .`.",
+     "children": []
+    }
+   ],
+   "line": 997
+  },
+  {
+   "t": "p",
+   "text": "`pip install -e .` reads `pyproject.toml`, builds the metadata, and instead of copying your code into `site-packages` it records a pointer to your `src` folder. Edits to the source take effect at once. It also writes a small launcher script `ipcalc` into `.venv/bin`; when you run it, the launcher imports `ipcalc.cli`, calls `main()` and passes the return value to `sys.exit`. Because `.venv/bin` is on `PATH` when the environment is active, `ipcalc` now behaves like any installed command, and `python3 -m ipcalc` works from anywhere through the package's `__main__.py`.",
+   "line": 1001
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sample": true
+   },
+   "code": "$ cd ~/lab/modules/ipcalc\n$ python3 -m venv .venv && source .venv/bin/activate\n(.venv) $ python3 -m pip install -e '.[dev]'\nObtaining file:///Users/you/lab/modules/ipcalc\n  Installing build dependencies ... done\n  Preparing editable metadata (pyproject.toml) ... done\nSuccessfully installed ipcalc-0.1.0 pytest-8.3.4 ...\n(.venv) $ which ipcalc\n/Users/you/lab/modules/ipcalc/.venv/bin/ipcalc\n(.venv) $ ipcalc info 192.168.1.23/26 | head -3\naddress   192.168.1.23\nnetwork   192.168.1.0\nprefix    26\n(.venv) $ python3 -m pip uninstall -y ipcalc",
+   "line": 1003
+  },
+  {
+   "t": "p",
+   "text": "The `'.[dev]'` quotes matter in zsh, and `[dev]` installs the optional `dev` dependency group (`pytest`) declared in `pyproject.toml`.",
+   "line": 1020
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "title": "Command-line apps for yourself: pipx",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "`brew install pipx` then `pipx install ./ipcalc` installs a finished tool in its own hidden venv and puts only its command on your `PATH`, so you can use it from any folder and from any other project's environment. Use `pipx install -e` while you are still editing it.",
+     "line": 1
+    }
+   ],
+   "line": 1022
   },
   {
    "t": "h",
@@ -1269,513 +1493,6 @@
     }
    ],
    "line": 640
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "argparse in depth",
-   "id": "argparse",
-   "line": 642
-  },
-  {
-   "t": "p",
-   "text": "A command-line tool is a function plus a contract with the shell: positional arguments, options, a help screen, and an exit status. `argparse` generates the parsing, the `--help` text and the error messages from a declarative description. The in-page examples pass an **explicit list** to `parse_args([...])`, which is also how you test a parser, because the same list would otherwise come from `sys.argv[1:]`.",
-   "line": 644
-  },
-  {
-   "t": "anatomy",
-   "title": "Defining and parsing a command line",
-   "tokens": [
-    {
-     "tok": "parser = argparse.ArgumentParser(prog=\"portcheck\")",
-     "exp": "create the parser; prog is the name shown in usage and errors"
-    },
-    {
-     "tok": "parser.add_argument(\"host\")",
-     "exp": "positional: required, identified by its position"
-    },
-    {
-     "tok": "parser.add_argument(\"-p\", \"--port\", type=int, default=80)",
-     "exp": "option: short and long names, value converted by int(), default 80"
-    },
-    {
-     "tok": "parser.add_argument(\"-v\", action=\"store_true\")",
-     "exp": "flag: True if present, False otherwise, takes no value"
-    },
-    {
-     "tok": "args = parser.parse_args(argv)",
-     "exp": "read argv (or sys.argv[1:] if None), convert, validate, return a Namespace"
-    },
-    {
-     "tok": "args.port",
-     "exp": "each argument becomes an attribute named after the long option"
-    }
-   ],
-   "line": 646
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "import argparse\n\np = argparse.ArgumentParser(prog=\"portcheck\")\np.add_argument(\"host\")\np.add_argument(\"ports\", nargs=\"*\", type=int, default=[80, 443])\np.add_argument(\"-t\", \"--timeout\", type=float, default=2.0)\np.add_argument(\"-v\", \"--verbose\", action=\"count\", default=0)\np.add_argument(\"--proto\", choices=[\"tcp\", \"udp\"], default=\"tcp\")\n\nprint(p.parse_args([\"192.0.2.1\"]))\nprint(p.parse_args([\"192.0.2.1\", \"22\", \"8080\", \"-t\", \"0.5\", \"-vv\", \"--proto\", \"udp\"]))\nprint(p.parse_args([\"--timeout=3\", \"example.com\", \"--verbose\"]).timeout)",
-   "line": 655,
-   "out": "Namespace(host='192.0.2.1', ports=[80, 443], timeout=2.0, verbose=0, proto='tcp')\nNamespace(host='192.0.2.1', ports=[22, 8080], timeout=0.5, verbose=2, proto='udp')\n3.0"
-  },
-  {
-   "t": "p",
-   "text": "Things the output shows. A positional with `nargs=\"*\"` collects the remaining plain words into a list and takes its default when none are given. `type=int` converts the text, so the result is `22` and not `\"22\"`. Short flags can be bundled (`-vv`), and `--timeout=3` and `--timeout 3` are equivalent. Options and positionals can be mixed in any order.",
-   "line": 675
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "The add_argument vocabulary",
-   "id": "the-addargument-vocabulary",
-   "line": 677
-  },
-  {
-   "t": "table",
-   "head": [
-    "Parameter",
-    "Meaning",
-    "Example"
-   ],
-   "rows": [
-    [
-     "`\"name\"`",
-     "positional argument",
-     "`add_argument(\"host\")`"
-    ],
-    [
-     "`\"-p\", \"--port\"`",
-     "option with short and long form",
-     "`--port 443`"
-    ],
-    [
-     "`type=`",
-     "function that converts the text; may raise `ValueError` or `argparse.ArgumentTypeError`",
-     "`type=int`, `type=float`, `type=pathlib.Path`"
-    ],
-    [
-     "`default=`",
-     "value when absent (converted if it is a string)",
-     "`default=80`"
-    ],
-    [
-     "`required=True`",
-     "make an option mandatory",
-     "`add_argument(\"--prefix\", required=True)`"
-    ],
-    [
-     "`choices=`",
-     "allowed values, checked after conversion",
-     "`choices=[\"tcp\", \"udp\"]`"
-    ],
-    [
-     "`nargs=`",
-     "how many values: `N`, `\"?\"` (0 or 1), `\"*\"` (0 or more), `\"+\"` (1 or more)",
-     "`nargs=\"+\"`"
-    ],
-    [
-     "`action=\"store_true\"`",
-     "flag with no value; `store_false` inverts it",
-     "`-q`"
-    ],
-    [
-     "`action=\"count\"`",
-     "count repeats",
-     "`-vvv` gives 3"
-    ],
-    [
-     "`action=\"append\"`",
-     "collect repeated options into a list",
-     "`-p 22 -p 80`"
-    ],
-    [
-     "`action=\"store_const\"`",
-     "store a fixed value when present",
-     "`const=\"json\"`"
-    ],
-    [
-     "`action=argparse.BooleanOptionalAction`",
-     "creates `--color` and `--no-color`",
-     "Python 3.9+"
-    ],
-    [
-     "`action=\"version\"`",
-     "print version and exit",
-     "`version=\"%(prog)s 1.0\"`"
-    ],
-    [
-     "`metavar=`",
-     "the placeholder shown in help",
-     "`metavar=\"N\"`"
-    ],
-    [
-     "`dest=`",
-     "attribute name on the result",
-     "`dest=\"seconds\"`"
-    ],
-    [
-     "`help=`",
-     "description shown by `--help`; may contain `%(default)s`",
-     "`help=\"default: %(default)s\"`"
-    ]
-   ],
-   "title": "",
-   "line": 679
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Generated help and errors",
-   "id": "generated-help-and-errors",
-   "line": 699
-  },
-  {
-   "t": "p",
-   "text": "You get `-h` and `--help` for free. The text is built from your definitions:",
-   "line": 701
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "import argparse, os\n\nos.environ[\"COLUMNS\"] = \"72\"          # fixes the wrapping width so the output is the same everywhere\np = argparse.ArgumentParser(\n    prog=\"portcheck\",\n    description=\"Check which TCP ports answer on a host you own.\",\n    epilog=\"Exit status: 0 all open, 1 some closed, 2 usage error.\",\n)\np.add_argument(\"host\", help=\"name or IP address\")\np.add_argument(\"ports\", nargs=\"*\", type=int, default=[80, 443], help=\"ports to test (default: %(default)s)\")\np.add_argument(\"-t\", \"--timeout\", type=float, default=2.0, metavar=\"SEC\", help=\"per-port timeout in seconds\")\np.add_argument(\"-q\", \"--quiet\", action=\"store_true\", help=\"print nothing, only set the exit status\")\np.print_help()",
-   "line": 703,
-   "out": "usage: portcheck [-h] [-t SEC] [-q] host [ports ...]\n\nCheck which TCP ports answer on a host you own.\n\npositional arguments:\n  host               name or IP address\n  ports              ports to test (default: [80, 443])\n\noptions:\n  -h, --help         show this help message and exit\n  -t, --timeout SEC  per-port timeout in seconds\n  -q, --quiet        print nothing, only set the exit status\n\nExit status: 0 all open, 1 some closed, 2 usage error."
-  },
-  {
-   "t": "p",
-   "text": "When the user gets it wrong, `argparse` prints the usage line and a one-line reason to **stderr** and exits with status **2**. The next block captures that so you can see it without leaving the page:",
-   "line": 735
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "import argparse, contextlib, io, os\n\nos.environ[\"COLUMNS\"] = \"72\"\np = argparse.ArgumentParser(prog=\"portcheck\")\np.add_argument(\"host\")\np.add_argument(\"-t\", \"--timeout\", type=float, default=2.0)\np.add_argument(\"--proto\", choices=[\"tcp\", \"udp\"], default=\"tcp\")\n\ndef attempt(argv):\n    err = io.StringIO()\n    try:\n        with contextlib.redirect_stderr(err):\n            p.parse_args(argv)\n        print(\"ok\", argv)\n    except SystemExit as e:\n        print(f\"exit status {e.code}:\", err.getvalue().strip().splitlines()[-1].split(\" (choose\")[0])\n\nattempt([])\nattempt([\"h\", \"--timeout\", \"soon\"])\nattempt([\"h\", \"--proto\", \"icmp\"])\nattempt([\"h\", \"--tim\", \"5\"])                  # abbreviations of long options are accepted\nattempt([\"h\", \"--nosuch\"])",
-   "line": 737,
-   "out": "exit status 2: portcheck: error: the following arguments are required: host\nexit status 2: portcheck: error: argument -t/--timeout: invalid float value: 'soon'\nexit status 2: portcheck: error: argument --proto: invalid choice: 'icmp'\nok ['h', '--tim', '5']\nexit status 2: portcheck: error: unrecognized arguments: --nosuch"
-  },
-  {
-   "t": "p",
-   "text": "Two lessons in that output. `argparse` converts and validates for you, so your code receives a `float` or exits before it runs. And it accepts any **unambiguous prefix** of a long option (`--tim`), which can surprise you after you add a second option that starts the same way; construct the parser with `allow_abbrev=False` for tools that people script.",
-   "line": 769
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Custom types and exclusive options",
-   "id": "custom-types-and-exclusive-options",
-   "line": 771
-  },
-  {
-   "t": "p",
-   "text": "A `type=` is any function from text to value. Raise `argparse.ArgumentTypeError` to give a precise message:",
-   "line": 773
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "import argparse, contextlib, io\n\ndef port(text):\n    try:\n        n = int(text)\n    except ValueError:\n        raise argparse.ArgumentTypeError(f\"{text!r} is not a number\") from None\n    if not 1 <= n <= 65535:\n        raise argparse.ArgumentTypeError(f\"{n} is outside 1..65535\")\n    return n\n\np = argparse.ArgumentParser(prog=\"listen\")\np.add_argument(\"-p\", \"--port\", type=port, default=8080)\ngroup = p.add_mutually_exclusive_group()\ngroup.add_argument(\"--json\", action=\"store_true\")\ngroup.add_argument(\"--csv\", action=\"store_true\")\n\nfor argv in ([\"-p\", \"443\"], [\"-p\", \"70000\"], [\"-p\", \"http\"], [\"--json\", \"--csv\"]):\n    err = io.StringIO()\n    try:\n        with contextlib.redirect_stderr(err):\n            print(p.parse_args(argv))\n    except SystemExit as e:\n        print(e.code, err.getvalue().strip().splitlines()[-1])",
-   "line": 775,
-   "out": "Namespace(port=443, json=False, csv=False)\n2 listen: error: argument -p/--port: 70000 is outside 1..65535\n2 listen: error: argument -p/--port: 'http' is not a number\n2 listen: error: argument --csv: not allowed with argument --json"
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Subcommands",
-   "id": "subcommands",
-   "line": 808
-  },
-  {
-   "t": "p",
-   "text": "Tools such as `git commit`, `brew install` and `networksetup -listallhardwareports` are built from **subcommands**: the first word chooses a mode with its own arguments. `add_subparsers` creates the mechanism; `set_defaults(func=...)` attaches the function to run so the dispatcher stays three lines long.",
-   "line": 810
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "import argparse\n\ndef do_add(args):\n    return f\"add {args.name} at {args.ip}\"\n\ndef do_remove(args):\n    return f\"remove {args.name}\"\n\np = argparse.ArgumentParser(prog=\"inventory\")\nsub = p.add_subparsers(dest=\"command\", required=True, metavar=\"COMMAND\")\n\na = sub.add_parser(\"add\", help=\"register a host\")\na.add_argument(\"name\")\na.add_argument(\"ip\")\na.set_defaults(func=do_add)\n\nr = sub.add_parser(\"remove\", help=\"forget a host\")\nr.add_argument(\"name\")\nr.set_defaults(func=do_remove)\n\nfor argv in ([\"add\", \"nas\", \"192.168.1.20\"], [\"remove\", \"nas\"]):\n    args = p.parse_args(argv)\n    print(args.command, \"->\", args.func(args))",
-   "line": 812,
-   "out": "add -> add nas at 192.168.1.20\nremove -> remove nas"
-  },
-  {
-   "t": "p",
-   "text": "Options that belong to every subcommand (like `--verbose`) go on the main parser **before** the subcommand: `inventory -v add nas 192.168.1.20`.",
-   "line": 842
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Exit codes, sys.exit and the pipeline contract",
-   "id": "exit-codes-sys-exit-and-the-pipeline-contract",
-   "line": 844
-  },
-  {
-   "t": "p",
-   "text": "A well-behaved tool follows the conventions of every command in [Streams and pipes](#pipes): results on stdout, diagnostics on stderr, and a meaningful status.",
-   "line": 846
-  },
-  {
-   "t": "table",
-   "head": [
-    "Status",
-    "Convention",
-    "Source"
-   ],
-   "rows": [
-    [
-     "`0`",
-     "success",
-     "normal return from `main()`"
-    ],
-    [
-     "`1`",
-     "ran, but the answer is \"no\" or something failed",
-     "your `return 1`"
-    ],
-    [
-     "`2`",
-     "the command line was wrong",
-     "`argparse` does this itself"
-    ],
-    [
-     "`130`",
-     "interrupted with Ctrl+C (128 + signal 2)",
-     "the shell reports it; you may return it after `KeyboardInterrupt`"
-    ]
-   ],
-   "title": "",
-   "line": 848
-  },
-  {
-   "t": "p",
-   "text": "Write `main(argv=None)` so it returns an integer and call `sys.exit(main())` only in the `if __name__ == \"__main__\":` guard. Tests then call `main([...])` and compare the returned status without exiting the interpreter. The `grep` convention is a good model: `0` found, `1` not found, `2` error. A reusable skeleton that reads files or stdin, takes a verbosity flag and handles a closed pipe:",
-   "line": 856
-  },
-  {
-   "t": "code",
-   "lang": "file",
-   "attrs": {
-    "name": "tool.py"
-   },
-   "code": "#!/usr/bin/env python3\n\"\"\"tool.py - template for a command-line tool that behaves in pipelines.\"\"\"\nimport argparse\nimport logging\nimport sys\n\nlog = logging.getLogger(\"tool\")\n\n\ndef build_parser():\n    p = argparse.ArgumentParser(prog=\"tool\", description=__doc__.splitlines()[0])\n    p.add_argument(\"files\", nargs=\"*\", help=\"input files; none or '-' reads stdin\")\n    p.add_argument(\"-n\", \"--top\", type=int, default=5, metavar=\"N\", help=\"how many results (default: %(default)s)\")\n    p.add_argument(\"-v\", \"--verbose\", action=\"count\", default=0, help=\"-v for INFO, -vv for DEBUG\")\n    return p\n\n\ndef lines(paths):\n    \"\"\"Yield lines from files, or from stdin when no path (or '-') is given.\"\"\"\n    for path in paths or [\"-\"]:\n        if path == \"-\":\n            yield from sys.stdin\n        else:\n            with open(path, encoding=\"utf-8\", errors=\"replace\") as fh:\n                yield from fh\n\n\ndef run(args):\n    count = 0\n    for line in lines(args.files):\n        count += 1\n        log.debug(\"line %d: %r\", count, line.rstrip())\n    print(count)\n    return 0\n\n\ndef main(argv=None):\n    args = build_parser().parse_args(argv)\n    level = (logging.WARNING, logging.INFO, logging.DEBUG)[min(args.verbose, 2)]\n    logging.basicConfig(level=level, format=\"%(levelname)s %(message)s\", stream=sys.stderr)\n    try:\n        return run(args)\n    except FileNotFoundError as err:\n        print(f\"tool: {err.filename}: no such file\", file=sys.stderr)\n        return 2\n    except BrokenPipeError:\n        return 0\n    except KeyboardInterrupt:\n        return 130\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())",
-   "line": 858
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sample": true
-   },
-   "code": "$ printf 'a\\nb\\n' | python3 tool.py -vv\nDEBUG line 1: 'a'\nDEBUG line 2: 'b'\n2\n$ python3 tool.py missing.txt; echo \"status $?\"\ntool: missing.txt: no such file\nstatus 2\n$ seq 1 100000 | python3 tool.py | head -1\n100000",
-   "line": 914
-  },
-  {
-   "t": "cmd",
-   "name": "argparse.add_argument()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Declare one positional argument, option or flag on a parser.",
-   "syntax": "parser.add_argument(name_or_flags..., type=, default=, choices=, nargs=, action=, required=, metavar=, dest=, help=)",
-   "how": [
-    {
-     "t": "p",
-     "text": "A name without a dash is a positional; names with dashes are optional. The parser stores the converted value as an attribute of the result named after the first long option (`--dry-run` becomes `dry_run`) or the positional name. `type` is called on each text value, so any callable that returns a value or raises works. `action` decides what to do with the value: store it (default), set a flag, count, append, or print version and exit.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "cli",
-    "arguments"
-   ],
-   "see": [
-    "argparse.ArgumentParser",
-    "sys.argv",
-    "sys.exit()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Four kinds of argument in one parser",
-     "code": "import argparse\np = argparse.ArgumentParser(prog=\"demo\")\np.add_argument(\"target\")\np.add_argument(\"-n\", \"--count\", type=int, default=4)\np.add_argument(\"-d\", \"--dry-run\", action=\"store_true\")\np.add_argument(\"--tag\", action=\"append\", default=[])\nprint(p.parse_args([\"web\", \"-n\", \"2\", \"--dry-run\", \"--tag\", \"a\", \"--tag\", \"b\"]))",
-     "out": "Namespace(target='web', count=2, dry_run=True, tag=['a', 'b'])",
-     "anat": null,
-     "line": 934
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show a tool's own help text in a pager-less pipeline, to extract its options",
-     "code": "python3 tool.py --help | grep -E '^ +-'",
-     "out": "",
-     "anat": null,
-     "line": 944
-    }
-   ],
-   "gotchas": [
-    "`default=[]` with `action=\"append\"` is safe in argparse (it copies the list), but `default=[]` in a function signature is not. Do not confuse the two."
-   ],
-   "notes": [],
-   "line": 926
-  },
-  {
-   "t": "cmd",
-   "name": "argparse.add_subparsers()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Create git-style subcommands, each with its own arguments.",
-   "syntax": "sub = parser.add_subparsers(dest=\"command\", required=True); child = sub.add_parser(\"name\", help=\"...\")",
-   "how": [
-    {
-     "t": "p",
-     "text": "`add_subparsers` returns an object whose `add_parser` creates a child `ArgumentParser` for one subcommand. The child accepts its own arguments, produces its own `--help`, and its name is stored in the attribute named by `dest`. Call `child.set_defaults(func=function)` and dispatch with `args.func(args)`. `required=True` makes a bare `tool` command an error and not a silent no-op.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "cli",
-    "subcommands"
-   ],
-   "see": [
-    "argparse.add_argument()",
-    "argparse.ArgumentParser"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Dispatch by name",
-     "code": "import argparse\np = argparse.ArgumentParser(prog=\"tool\")\nsub = p.add_subparsers(dest=\"command\", required=True)\nsub.add_parser(\"start\").set_defaults(func=lambda a: \"starting\")\nsub.add_parser(\"stop\").set_defaults(func=lambda a: \"stopping\")\nargs = p.parse_args([\"stop\"])\nprint(args.command, args.func(args))",
-     "out": "stop stopping",
-     "anat": null,
-     "line": 958
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the subcommands a tool advertises",
-     "code": "python3 -m ipcalc --help | sed -n '/COMMAND$/,/^$/p'",
-     "out": "",
-     "anat": null,
-     "line": 968
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 950
-  },
-  {
-   "t": "cmd",
-   "name": "sys.argv",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "The list of command-line words the program was started with.",
-   "syntax": "sys.argv -> list[str]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`sys.argv[0]` is the script name and the rest are the arguments exactly as the shell passed them, after quoting, globbing and variable expansion. Everything is text. `argparse` reads `sys.argv[1:]` by default, so use `sys.argv` directly only for tiny scripts. Inside `python3 -c` and the REPL `argv[0]` is `'-c'` or `''`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "cli",
-    "arguments"
-   ],
-   "see": [
-    "argparse.ArgumentParser",
-    "sys.exit()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Simulate an argument list",
-     "code": "import sys\nsys.argv = [\"scan.py\", \"192.0.2.1\", \"-p\", \"22\"]\nprint(sys.argv[0], sys.argv[1:], len(sys.argv))",
-     "out": "scan.py ['192.0.2.1', '-p', '22'] 4",
-     "anat": null,
-     "line": 981
-    },
-    {
-     "kind": "pipe",
-     "desc": "See exactly what zsh passes to a program after glob expansion",
-     "code": "python3 -c 'import sys; print(sys.argv[1:])' ~/lab/data/*.txt",
-     "out": "",
-     "anat": null,
-     "line": 987
-    }
-   ],
-   "gotchas": [
-    "zsh expands `*.txt` before Python starts, so the program sees file names and not the pattern. A pattern with no match is an error in zsh unless quoted."
-   ],
-   "notes": [],
-   "line": 973
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Making a tool installable",
-   "id": "install",
-   "line": 993
-  },
-  {
-   "t": "p",
-   "text": "A package becomes a command in three small steps.",
-   "line": 995
-  },
-  {
-   "t": "ol",
-   "items": [
-    {
-     "text": "A **function** that returns an exit status: `ipcalc.cli:main`.",
-     "children": []
-    },
-    {
-     "text": "A **declaration** in `pyproject.toml`: `[project.scripts]` with `ipcalc = \"ipcalc.cli:main\"`.",
-     "children": []
-    },
-    {
-     "text": "An **editable install** in your venv: `python3 -m pip install -e .`.",
-     "children": []
-    }
-   ],
-   "line": 997
-  },
-  {
-   "t": "p",
-   "text": "`pip install -e .` reads `pyproject.toml`, builds the metadata, and instead of copying your code into `site-packages` it records a pointer to your `src` folder. Edits to the source take effect at once. It also writes a small launcher script `ipcalc` into `.venv/bin`; when you run it, the launcher imports `ipcalc.cli`, calls `main()` and passes the return value to `sys.exit`. Because `.venv/bin` is on `PATH` when the environment is active, `ipcalc` now behaves like any installed command, and `python3 -m ipcalc` works from anywhere through the package's `__main__.py`.",
-   "line": 1001
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sample": true
-   },
-   "code": "$ cd ~/lab/modules/ipcalc\n$ python3 -m venv .venv && source .venv/bin/activate\n(.venv) $ python3 -m pip install -e '.[dev]'\nObtaining file:///Users/you/lab/modules/ipcalc\n  Installing build dependencies ... done\n  Preparing editable metadata (pyproject.toml) ... done\nSuccessfully installed ipcalc-0.1.0 pytest-8.3.4 ...\n(.venv) $ which ipcalc\n/Users/you/lab/modules/ipcalc/.venv/bin/ipcalc\n(.venv) $ ipcalc info 192.168.1.23/26 | head -3\naddress   192.168.1.23\nnetwork   192.168.1.0\nprefix    26\n(.venv) $ python3 -m pip uninstall -y ipcalc",
-   "line": 1003
-  },
-  {
-   "t": "p",
-   "text": "The `'.[dev]'` quotes matter in zsh, and `[dev]` installs the optional `dev` dependency group (`pytest`) declared in `pyproject.toml`.",
-   "line": 1020
-  },
-  {
-   "t": "callout",
-   "kind": "tip",
-   "title": "Command-line apps for yourself: pipx",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "`brew install pipx` then `pipx install ./ipcalc` installs a finished tool in its own hidden venv and puts only its command on your `PATH`, so you can use it from any folder and from any other project's environment. Use `pipx install -e` while you are still editing it.",
-     "line": 1
-    }
-   ],
-   "line": 1022
   },
   {
    "t": "h",
@@ -2390,6 +2107,310 @@
     }
    ],
    "line": 1277
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference",
+   "line": 1
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Import",
+   "id": "ref-where-python-looks-sys-path",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "import (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Load a module (once) and bind its name in the current namespace.",
+   "syntax": "import module [as alias]    |    import package.sub [as alias]",
+   "how": [
+    {
+     "t": "p",
+     "text": "The statement follows the five steps above: check `sys.modules`, find, create, execute, bind. `import a.b` imports `a`, then `a.b`, and binds only the name `a`; use `import a.b as ab` to bind the submodule directly. `as` renames only in your namespace and does not change `module.__name__`. Names inside the module are reached with a dot: `module.name`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "modules",
+    "namespace"
+   ],
+   "see": [
+    "from ... import",
+    "sys.path"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Import, rename and inspect",
+     "code": "import math as m\nimport os.path\nprint(m.sqrt(49), m.__name__)\nprint(os.path.basename(\"/etc/hosts\"))",
+     "out": "7.0 math\nhosts",
+     "anat": null,
+     "line": 101
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print where a module comes from, for any module on the machine",
+     "code": "python3 -c 'import sys, json; print(json.__file__)' | sed 's#/[^/]*$##'",
+     "out": "",
+     "anat": null,
+     "line": 109
+    }
+   ],
+   "gotchas": [
+    "`import x` never re-reads the file. After editing a module in the REPL you need `importlib.reload(x)` or a fresh interpreter."
+   ],
+   "notes": [],
+   "line": 92,
+   "id": "py-import"
+  },
+  {
+   "t": "cmd",
+   "name": "from ... import",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Import selected names from a module directly into the current namespace.",
+   "syntax": "from module import name [as alias], name2 ...    |    from . import sibling    |    from .mod import name",
+   "how": [
+    {
+     "t": "p",
+     "text": "Runs the same import machinery, then copies the chosen **names** into your namespace. The copy is a binding to the same object, so a function imported this way is the module's function, but a later reassignment of the module's variable is not seen by your name. Leading dots make a **relative import**: `.` is the current package, `..` its parent. Relative imports only work inside a package that was started with `-m` or imported by something else. `from module import *` imports every public name (or those listed in the module's `__all__`). It hides where names come from and can overwrite your own; use it only in the REPL.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "modules",
+    "namespace"
+   ],
+   "see": [
+    "import (Python)",
+    "sys.path"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Import names, not the module",
+     "code": "from math import sqrt, pi as PI\nfrom collections import Counter\nprint(sqrt(16), round(PI, 4), Counter(\"aab\").most_common(1))",
+     "out": "4.0 3.1416 [('a', 2)]",
+     "anat": null,
+     "line": 125
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count lines by their first field using a name imported from collections",
+     "code": "printf 'a 1\\nb 2\\na 3\\n' | python3 -c 'import sys; from collections import Counter; print(Counter(l.split()[0] for l in sys.stdin))'",
+     "out": "",
+     "anat": null,
+     "line": 131
+    }
+   ],
+   "gotchas": [
+    "Circular imports (a imports b, b imports a) fail with \"cannot import name ... partially initialized module\". Move the shared code to a third module, or import inside the function that needs it."
+   ],
+   "notes": [],
+   "line": 115,
+   "id": "py-from-import"
+  },
+  {
+   "t": "cmd",
+   "name": "sys.path",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "The list of directories Python searches when you import a module.",
+   "syntax": "sys.path -> list[str]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Built at start-up from the script's directory, `PYTHONPATH`, the standard library locations and `site-packages`. It is a normal list: `sys.path.insert(0, folder)` takes effect immediately for later imports. Inside a virtual environment its `site-packages` is the environment's own. Prefer installing your project (`pip install -e .`) over editing `sys.path` in code.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "modules",
+    "imports"
+   ],
+   "see": [
+    "import (Python)",
+    "python3"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "The first entries decide who wins",
+     "code": "import sys\nprint(type(sys.path).__name__, len(sys.path) >= 3)\nsys.path.insert(0, \"/tmp/mycode\")\nprint(sys.path[0])",
+     "out": "list True\n/tmp/mycode",
+     "anat": null,
+     "line": 145
+    },
+    {
+     "kind": "pipe",
+     "desc": "List the site-packages folders as seen by this interpreter, one per line",
+     "code": "python3 -c 'import sys; print(*[p for p in sys.path if \"site-packages\" in p], sep=\"\\n\")'",
+     "out": "",
+     "anat": null,
+     "line": 153
+    }
+   ],
+   "gotchas": [
+    "Setting `PYTHONPATH` in `~/.zshrc` affects every Python you run, including tools Homebrew installed. Set it per command instead: `PYTHONPATH=src python3 -m pytest`."
+   ],
+   "notes": [],
+   "line": 137
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "argparse and the exit status",
+   "id": "ref-exit-codes-sys-exit-and-the-pipeline-contract",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "argparse.add_argument()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Declare one positional argument, option or flag on a parser.",
+   "syntax": "parser.add_argument(name_or_flags..., type=, default=, choices=, nargs=, action=, required=, metavar=, dest=, help=)",
+   "how": [
+    {
+     "t": "p",
+     "text": "A name without a dash is a positional; names with dashes are optional. The parser stores the converted value as an attribute of the result named after the first long option (`--dry-run` becomes `dry_run`) or the positional name. `type` is called on each text value, so any callable that returns a value or raises works. `action` decides what to do with the value: store it (default), set a flag, count, append, or print version and exit.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "cli",
+    "arguments"
+   ],
+   "see": [
+    "argparse.ArgumentParser",
+    "sys.argv",
+    "sys.exit()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Four kinds of argument in one parser",
+     "code": "import argparse\np = argparse.ArgumentParser(prog=\"demo\")\np.add_argument(\"target\")\np.add_argument(\"-n\", \"--count\", type=int, default=4)\np.add_argument(\"-d\", \"--dry-run\", action=\"store_true\")\np.add_argument(\"--tag\", action=\"append\", default=[])\nprint(p.parse_args([\"web\", \"-n\", \"2\", \"--dry-run\", \"--tag\", \"a\", \"--tag\", \"b\"]))",
+     "out": "Namespace(target='web', count=2, dry_run=True, tag=['a', 'b'])",
+     "anat": null,
+     "line": 934
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show a tool's own help text in a pager-less pipeline, to extract its options",
+     "code": "python3 tool.py --help | grep -E '^ +-'",
+     "out": "",
+     "anat": null,
+     "line": 944
+    }
+   ],
+   "gotchas": [
+    "`default=[]` with `action=\"append\"` is safe in argparse (it copies the list), but `default=[]` in a function signature is not. Do not confuse the two."
+   ],
+   "notes": [],
+   "line": 926
+  },
+  {
+   "t": "cmd",
+   "name": "argparse.add_subparsers()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Create git-style subcommands, each with its own arguments.",
+   "syntax": "sub = parser.add_subparsers(dest=\"command\", required=True); child = sub.add_parser(\"name\", help=\"...\")",
+   "how": [
+    {
+     "t": "p",
+     "text": "`add_subparsers` returns an object whose `add_parser` creates a child `ArgumentParser` for one subcommand. The child accepts its own arguments, produces its own `--help`, and its name is stored in the attribute named by `dest`. Call `child.set_defaults(func=function)` and dispatch with `args.func(args)`. `required=True` makes a bare `tool` command an error and not a silent no-op.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "cli",
+    "subcommands"
+   ],
+   "see": [
+    "argparse.add_argument()",
+    "argparse.ArgumentParser"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Dispatch by name",
+     "code": "import argparse\np = argparse.ArgumentParser(prog=\"tool\")\nsub = p.add_subparsers(dest=\"command\", required=True)\nsub.add_parser(\"start\").set_defaults(func=lambda a: \"starting\")\nsub.add_parser(\"stop\").set_defaults(func=lambda a: \"stopping\")\nargs = p.parse_args([\"stop\"])\nprint(args.command, args.func(args))",
+     "out": "stop stopping",
+     "anat": null,
+     "line": 958
+    },
+    {
+     "kind": "pipe",
+     "desc": "List the subcommands a tool advertises",
+     "code": "python3 -m ipcalc --help | sed -n '/COMMAND$/,/^$/p'",
+     "out": "",
+     "anat": null,
+     "line": 968
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 950
+  },
+  {
+   "t": "cmd",
+   "name": "sys.argv",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "The list of command-line words the program was started with.",
+   "syntax": "sys.argv -> list[str]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`sys.argv[0]` is the script name and the rest are the arguments exactly as the shell passed them, after quoting, globbing and variable expansion. Everything is text. `argparse` reads `sys.argv[1:]` by default, so use `sys.argv` directly only for tiny scripts. Inside `python3 -c` and the REPL `argv[0]` is `'-c'` or `''`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "cli",
+    "arguments"
+   ],
+   "see": [
+    "argparse.ArgumentParser",
+    "sys.exit()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Simulate an argument list",
+     "code": "import sys\nsys.argv = [\"scan.py\", \"192.0.2.1\", \"-p\", \"22\"]\nprint(sys.argv[0], sys.argv[1:], len(sys.argv))",
+     "out": "scan.py ['192.0.2.1', '-p', '22'] 4",
+     "anat": null,
+     "line": 981
+    },
+    {
+     "kind": "pipe",
+     "desc": "See exactly what zsh passes to a program after glob expansion",
+     "code": "python3 -c 'import sys; print(sys.argv[1:])' ~/lab/data/*.txt",
+     "out": "",
+     "anat": null,
+     "line": 987
+    }
+   ],
+   "gotchas": [
+    "zsh expands `*.txt` before Python starts, so the program sees file names and not the pattern. A pattern with no match is an error in zsh unless quoted."
+   ],
+   "notes": [],
+   "line": 973
   },
   {
    "t": "p",
