@@ -1387,7 +1387,7 @@
    "how": [
     {
      "t": "p",
-     "text": "Same as `>` but the file is opened in append mode: existing contents stay, and every write lands at the current end of the file. This makes `>>` the right tool for logs and for building a file one command at a time.",
+     "text": "Same as `>` but the file is opened in append mode: existing contents stay, and every write lands at the current end of the file. This makes `>>` the right tool for logs and for building a file one command at a time. With zsh's `NO_CLOBBER` option on, `>>` refuses to create a file that does not exist yet; `>>|` creates it.",
      "line": 1
     }
    ],
