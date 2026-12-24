@@ -21,7 +21,7 @@ def run(program, memory):
 '''
 
 blocks = [
-    P('[How Computers Work](#computers) treated the processor as a box that follows instructions. Now you open the box. You start with a single switch, turn switches into gates, gates into an adder, an adder into a processor, and end with a small computer that you program yourself. After that comes the part that explains why some programs are a hundred times faster than others that do the same work: the long road between the processor and its data.'),
+    P('The last chapter showed how bits are written so that they take less space, or so that damage can be noticed. Those bits still have to be stored and added by switches. [How Computers Work](#computers) treated the processor as a box that follows instructions. Now you open the box. You start with a single switch, turn switches into gates, gates into an adder, an adder into a processor, and end with a small computer that you program yourself. After that comes the part that explains why some programs are a hundred times faster than others that do the same work: the long road between the processor and its data.'),
     P('Nothing here needs mathematics beyond adding. Every step is a lab you can touch, and each one is made only of parts from the step before.'),
     H2('Transistors and logic gates: one switch', 'switch'),
     P('A **transistor** is a switch without moving parts. A voltage on one wire, the gate, decides whether current may flow between two others. A modern phone chip contains around twenty billion of them, each a few dozen atoms wide in its smallest dimension, and each can switch billions of times a second.'),
@@ -68,7 +68,7 @@ blocks = [
        check='for a in range(0, 256, 5):\n    for b in range(256):\n        assert add8(a, b) == ((a + b) & 255, (a + b) >> 8), (a, b, add8(a, b))\nassert add8(255, 1) == (0, 1)',
        why='Eight copies of one small circuit, each handing its carry to the next, are an adder. The carry that falls out at the left is what a processor calls the carry flag, and it is how longer numbers are added in several steps.'),
     P('Subtracting needs no new circuit. Flip all bits of the second number and start with a carry of 1: that is [two’s complement](#computers/negative-numbers-two-s-complement), and it is why hardware likes it.'),
-    LAB('alu', 'All results are computed at the same time and a selector lets one through. Subtract two equal numbers and look at the Z flag. Every `if` in every program ends at such a flag.'),
+    LAB('alu', 'All results are computed at the same time and a selector lets one through. Subtract two equal numbers and look at the Z flag: the processor sets it when the result is zero. Every `if` in every program ends at such a flag.'),
     H2('Remembering one bit', 'remember'),
     P('Everything so far forgets. Take the input away and the output is gone. To remember, a circuit has to listen to itself. Connect two gates in a ring so that each holds the other in place, and the ring keeps its state. That is a **latch**. A **flip-flop** adds a clock: it looks at its input only at the instant when the clock ticks, so that thousands of them change together and nobody reads a half-finished result.'),
     LAB('latch', 'Set it, let go, and see that it remembers. Then change the input of the flip-flop between two clock edges. Nothing happens until the tick.'),
@@ -136,7 +136,7 @@ blocks = [
     H2('One bus, many devices', 'bus'),
     P('How does the processor reach the memory, the clock, the keyboard? All of them listen to the same bundle of wires. The processor puts an address on it, and exactly one device must feel spoken to.'),
     LAB('membus', 'Type an address and see which chip answers. Then find the address of a device that is not memory at all: writing a number there makes something happen.'),
-    P('Slow devices would waste the processor’s time, though. There are three ways of dealing with them, and you know all three from waiting for a parcel: look out of the window every minute, wait for the bell, or have a neighbour take it in and tell you when everything has arrived.'),
+    P('Slow devices would waste the processor’s time, though. There are three ways of dealing with them, and you know all three from waiting for a parcel: look out of the window every minute (**polling**), wait for the bell (an **interrupt**, a signal with which the device asks for the processor), or have a neighbour take it in and tell you when everything has arrived (**DMA**, a device copying data to memory without the processor’s help).'),
     LAB('io', 'Move a large block of data with each of the three methods and compare how much of the processor’s time is left for you.'),
     LAB('keystroke', 'All of it together, from the key under your finger to the letter on the screen. Note how long each stage takes.'),
     H2('Memory and caches: the long way to the data', 'memory'),

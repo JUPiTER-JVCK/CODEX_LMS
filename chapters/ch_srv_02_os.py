@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('Your server has eight processor cores and four hundred running programs. Each program believes that it has the processor and the whole memory to itself. The operating system maintains this illusion, thousands of times a second, and it does so well that you notice it only when something goes wrong: a program that hangs, a machine that crawls although “nothing is running”, a mysterious kill at three in the morning. This chapter shows how the illusion is made, so that you understand such nights.'),
+    P('The last chapter built a processor and the long road to its memory. Many programs now share that one machine. Your server has eight processor cores and four hundred running programs. Each program believes that it has the processor and the whole memory to itself. The operating system maintains this illusion, thousands of times a second, and it does so well that you notice it only when something goes wrong: a program that hangs, a machine that crawls although “nothing is running”, a mysterious kill at three in the morning. This chapter shows how the illusion is made, so that you understand such nights.'),
     P('What a process and a system call are, you know from [How Computers Work](#computers) and [System, Processes & macOS Tools](#system).'),
     H2('Scheduling: who gets the processor?', 'scheduling'),
     P('A clock interrupts the processor a few hundred times a second, and the kernel asks itself: go on, or somebody else’s turn? There is no answer that is best for everybody. Finish the short jobs first, and the average wait is minimal, but a long job may never get its turn. Give each a slice in rotation, and everybody feels served, but everything finishes later.'),
@@ -79,7 +79,7 @@ blocks = [
        starter='def translate(table, address, write=False):\n    return address',
        check='T = {0: (7, True), 1: (3, False), 0x400: (0x9, True)}\nassert translate(T, 0x0123) == 0x7123\nassert translate(T, 0x1FFF) == 0x3FFF\nassert translate(T, 0x400ABC, write=True) == 0x9ABC\nfor args, error in [((T, 0x2000), KeyError), ((T, 0x1000, True), PermissionError)]:\n    try:\n        translate(*args)\n    except error:\n        continue\n    raise AssertionError(error.__name__ + " expected")',
        why='The lower twelve bits stay as they are, only the page number is looked up. The two errors are two different events in a real system: a missing page can often be fetched and the program notices nothing, a forbidden write ends it.'),
-    P('Four look-ups in memory for every access would be terrible. So the last translations are kept in a tiny, very fast store.'),
+    P('Four look-ups in memory for every access would be terrible. So the last translations are kept in a tiny, very fast store, the **TLB** (translation lookaside buffer).'),
     LAB('tlb', 'Pull the working set beyond the size of the TLB and see the cliff.'),
     P('The real beauty lies in the entry “not present”. It lets the kernel **pretend**. A program asks for 10 GB, and it gets a promise. Real memory is found only when a page is touched for the first time.'),
     LAB('pagefault', 'Touch pages for the first time and for the second. Compare the three sources: empty, from a file, from the swap area.'),
@@ -96,7 +96,7 @@ blocks = [
     LAB('gc', 'Cut one reference and let it collect. Then build a circle of two objects that only know each other.'),
     P('Python counts references and frees most objects immediately. In addition it searches for circles from time to time. A “memory leak” in such languages is therefore nearly always something else: a list or a cache that somebody still holds on to and that only ever grows.'),
     H2('Files: a name is not a file', 'files'),
-    P('A directory is a table of names and numbers. The number leads to the **inode**, and that is the file: owner, rights, size, times, and where the data are. The name is not in it. That explains several oddities. A file can have two names. Renaming takes the same time for 1 KB and 1 TB. And a deleted log file continues to fill the disk as long as a program has it open.'),
+    P('A folder, which Unix calls a directory, is a table of names and numbers. The number leads to the **inode**, and that is the file: owner, rights, size, times, and where the data are. The name is not in it. That explains several oddities. A file can have two names. Renaming takes the same time for 1 KB and 1 TB. And a deleted log file continues to fill the disk as long as a program has it open.'),
     LAB('inode', 'Choose a block far back in a large file and follow the chain. Compare the number of disk reads with those for the first block.'),
     RUN('''
     POINTERS = 4096 // 4                    # a block of 4 KB holds 1,024 pointers of 4 bytes
@@ -126,7 +126,7 @@ blocks = [
     H2('Event loops: ten thousand connections, one thread', 'io'),
     P('A server is mostly waiting: for a slow phone, a database, a disk. One thread per connection wastes memory on waiting. One thread for all needs a way to ask: “which of these has something for me?” The old calls had to look at every single one each time.'),
     LAB('epoll', 'Raise the number of connections from 100 to 10,000 while only a few are active.'),
-    P('`epoll` on Linux and `kqueue` on the Mac let the kernel keep the list of those that are ready. Nginx, Node.js and Python’s `asyncio` are built on it. The newest interface goes one step further. Program and kernel share two rings in memory: orders in one, results in the other.'),
+    P('`epoll` on Linux and `kqueue` on the Mac let the kernel keep the list of those that are ready. Nginx (a web server), Node.js (a runtime that runs JavaScript outside the browser) and Python’s `asyncio` are built on it. The newest interface goes one step further. Program and kernel share two rings in memory: orders in one, results in the other.'),
     LAB('iouring', 'Compare the number of system calls for the same work.'),
     P('How can one thread serve them all? Each customer is a function that pauses whenever it has to wait, and says how long. The loop wakes whoever is next. Here is the core of `asyncio` in ten lines, with a clock that jumps instead of ticking.'),
     RUN('''
@@ -167,7 +167,7 @@ blocks = [
           Q('Two threads each take two locks, in different order. What do you do?', [('Decide on one order for everybody', True), ('Test for longer', False)], 'Then a circle cannot arise.'),
           Q('Why is `fork` quick even for a process with 20 GB?', [('Only the table is copied, and pages only when somebody writes to them', True), ('20 GB are quick to copy', False)], 'That is copy-on-write.')),
     PROJECT('osin-project', 'Catch the slow one', 'intermediate', 75, ['Linux', 'performance', 'diagnosis'],
-            H3('Build three patients'), P('Write three small programs: one that computes endlessly, one that keeps allocating memory, and one that reads a large file with `O_DIRECT` or after dropping the cache, over and over.'),
+            H3('Build three patients'), P('Write three small programs: one that computes endlessly, one that keeps allocating memory, and one that reads a large file with `O_DIRECT` (a flag that asks the kernel to skip its cache) or after dropping the cache, over and over.'),
             H3('Examine them'), P('Run each on a Linux machine and note what `uptime`, `vmstat 1`, `free -h`, `iostat -x 1` and `top` show. Which column betrays which patient?'),
             H3('Write the card'), P('Make a card with five commands and one line each: “if this number is high, then …”. Hang it next to your screen.')),
     H2('See it for real: look over the kernel’s shoulder', 'real'),

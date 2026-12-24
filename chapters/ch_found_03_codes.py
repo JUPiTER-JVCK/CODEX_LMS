@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('A song on your phone takes a tenth of the space it once did. A torn ticket still opens the gate. A bank transfer with one wrong digit is refused. All three are the work of **codes**: ways of writing the same information differently. Some codes make it shorter. Some make it longer on purpose, so that damage can be noticed or even repaired. This chapter shows how both work, and you will build the most important ones yourself.'),
+    P('The last chapter said what the bytes of a file mean. It did not say how to make them fewer, or how to notice that one of them is wrong. A song on your phone takes a tenth of the space it once did. A torn ticket still opens the gate. A bank transfer with one wrong digit is refused. All three are the work of **codes**: ways of writing the same information differently. Some codes make it shorter. Some make it longer on purpose, so that damage can be noticed or even repaired. This chapter shows how both work, and you will build the most important ones yourself.'),
     H2('Entropy: how much is really in it?', 'entropy'),
     P('Toss a coin and tell somebody the result: that is one bit. Tell them that the sun rose this morning: you have told them nothing, because they expected it. **Information is surprise.** In 1948 Claude Shannon turned this into a number. An event with probability *p* carries −log₂ *p* bits. The average over all symbols of a text is its **entropy**, and no code can go below it without losing something.'),
     RUN('''
@@ -96,7 +96,7 @@ blocks = [
     for name, data in samples.items():
         print(f"{name:22} {len(data):>7,}  zlib {len(zlib.compress(data, 9)):>6,}  bzip2 {len(bz2.compress(data)):>6,}")
     '''),
-    P('Random data do not get smaller, and packed data look random. So never compress twice, and always compress **before** encrypting, because encrypted data look random too. One caution: if an attacker can mix their own text into a secret and see how long the packed and encrypted result is, the length gives the secret away, letter by letter. That attack on the web was called CRIME, and it is why TLS no longer compresses.'),
+    P('Random data do not get smaller, and packed data look random. So never compress twice, and always compress **before** encrypting, because encrypted data look random too. One caution: if an attacker can mix their own text into a secret and see how long the packed and encrypted result is, the length gives the secret away, letter by letter. That attack on the web was called CRIME, and it is why TLS, the encryption of a web connection, no longer compresses.'),
     LAB('bwt', 'A trick that looks like magic: sort all rotations of a text, keep only the last column, and still get the original back. The letters now stand in groups.'),
     H2('Lossy compression: leaving out what nobody will miss', 'lossy'),
     P('Everything so far returns exactly what went in. For pictures, sound and video that is not necessary. You may drop what an eye or ear does not notice, and that brings another factor of ten.'),
@@ -123,7 +123,7 @@ blocks = [
        starter='def luhn(number):\n    digits = [int(c) for c in number if c.isdigit()]\n    return sum(digits) % 10 == 0',
        check='assert luhn("4539 1488 0343 6467")\nassert not luhn("4539 1488 0343 6476") and not luhn("4539 1488 0343 6468")\nassert luhn("79927398713") and not luhn("79927398710")\nassert luhn("0 0") and not luhn("0")\nassert luhn("90") == luhn("09"), "swapping 0 and 9 is the one swap Luhn misses"',
        why='Doubling every second digit catches every single wrong digit and almost every swap of two neighbours. It is protection against typing mistakes and not against fraud, since anybody can calculate a number that passes.'),
-    P('A check digit is made for people. For cables and disks we need something that also catches bursts of errors. A **CRC** treats the data as one enormous binary number, divides it by a fixed one, and sends the remainder along.'),
+    P('A check digit is made for people. For cables and disks we need something that also catches bursts of errors. A **CRC** treats the data as one enormous binary number, divides it by a fixed one, and sends the remainder along. CRC-32 is the 32-bit form you already met behind every PNG chunk.'),
     LAB('crc32', 'Feed bytes into the register, then flip a single bit at the start and compare the results.'),
     RUN('''
     import zlib
@@ -141,6 +141,7 @@ blocks = [
     print(f"{crc32(a):08x} {crc32(b):08x}")
     '''),
     CALLOUT('warn', 'A checksum is not a seal', 'A CRC protects against accidents. Anybody can change the message **and** compute the new checksum, and can even choose a change that leaves the CRC as it was. Against people you need a key: see [Hashing and MACs](#crypto-hashing).'),
+    P('A **MAC** (message authentication code) is a check that needs that key: without the key nobody can compute a matching value. HMAC is a MAC built from a hash. A signature does a related job with a pair of keys, and belongs to a later part.'),
     H2('Error correction: repairing damage', 'repair'),
     P('If you notice an error, you can ask again. A space probe four hours away cannot. Richard Hamming was annoyed in the 1940s that the computer stopped at every weekend error while he was away, and invented a code that finds the error by itself.'),
     LAB('hamming', 'Flip any one of the seven bits. The three checks, read as a binary number, name its position. Then flip two and see the code “repair” the wrong one.'),
@@ -154,7 +155,7 @@ blocks = [
         ['catch damage in transit', 'CRC-32', '4 bytes'],
         ['repair single bits', 'Hamming, ECC memory', '8 bits per 64'],
         ['repair lost pieces', 'Reed–Solomon', 'as much as you may lose'],
-        ['detect tampering', 'HMAC, a signature', '32 bytes, 64 or more for a signature, and a key'],
+        ['detect tampering', 'HMAC (a MAC built from a hash) or a signature', '32 bytes, 64 or more for a signature, and a key'],
     ]),
     H2('Varints and framing: where does a number end?', 'framing'),
     P('The last kind of code answers a small question that every protocol has to answer. If numbers have different lengths, how does the reader know where one ends?'),

@@ -10,7 +10,7 @@ PNG_B64 = corkami.b64('mini/png.png')
 POLY = corkami.polyglot()
 
 blocks = [
-    P('''[How Computers Work](#computers) showed that a file is a numbered row of bytes and that `xxd` lets you read them. This chapter asks the next question: **how does a program know what those bytes mean?** A JPEG, a PDF, a ZIP and an app are all just bytes. What makes each one *that kind* of file
+    P('''The last chapter chose methods for data while a program runs. When the program ends, a file remains, and somebody else has to make sense of its bytes. [How Computers Work](#computers) showed that a file is a numbered row of bytes and that `xxd` lets you read them. This chapter asks the next question: **how does a program know what those bytes mean?** A JPEG, a PDF, a ZIP and an app are all just bytes. What makes each one *that kind* of file
     is a **format**, an agreement about which byte means what, and a reader that follows it. You will see the agreements up close: a picture written as a list of numbers, the same byte meaning six different characters, the "magic" bytes that announce a type, the chunks that most formats are built from, and the
     real, smallest-possible files of a dozen formats, byte by byte. Then you will break the rule that a file has one type, with a single file that is a PNG, a PDF and a ZIP at once.'''),
     P('''Why it matters beyond curiosity: almost every security check that looks at an uploaded file, an email attachment or a download is a **file-format parser** making a decision, and almost every forensic tool is one too. Knowing how parsers read is what lets you see where two of them disagree. Much of this chapter draws on the
@@ -32,7 +32,7 @@ blocks = [
     P('''Text is numbers too, but *which* character a number means depends on a table, the **character set** (or encoding). [How Computers Work](#computers) introduced ASCII and UTF-8. ASCII only defines 128 values, so for decades every system filled the other 128 values of a byte in its own way, and IBM's mainframes
     never used ASCII at all. The same byte, `0xE9`, is `é` on Windows, `Θ` on an original IBM PC and `È` on a classic Mac. Pick a character set and click a byte:'''),
     WIDGET('charsets', **corkami.charsets()),
-    P('''Two things to take away. First, **a text file does not say which character set it uses**; the reader guesses, or is told by a header such as `Content-Type: text/html; charset=utf-8`. When the guess is wrong you get **mojibake**: `café` saved as UTF-8 and read as Windows-1252 becomes `cafÃ©`, because `é` is two bytes in UTF-8 and each byte is
+    P('''Two things to take away. First, **a text file does not say which character set it uses**; the reader guesses, or is told by a header such as `Content-Type: text/html; charset=utf-8`. HTTP is the protocol of the web; an **HTTP header** is a line of that request or reply, and `Content-Type` is the header that names the type and, for text, the character set. When the guess is wrong you get **mojibake**: `café` saved as UTF-8 and read as Windows-1252 becomes `cafÃ©`, because `é` is two bytes in UTF-8 and each byte is
     read as one character. Second, **UTF-8 won** precisely because its first 128 values *are* ASCII, so old files and protocols keep working, and every other character gets a multi-byte sequence that can never be mistaken for ASCII.'''),
     TABLE(['Character set', 'Where you still meet it', 'Byte 0x41', 'Byte 0xE9'], [
         ['ASCII (7-bit)', 'protocols: HTTP headers, SMTP, DNS names', '`A`', 'not defined'],
@@ -89,7 +89,7 @@ blocks = [
 
     H2('Structure: headers, chunks and length fields', 'chunks'),
     P('''After the signature, almost every binary format is built from one idea: **type, length, value** (TLV). Each piece of the file says what it is and how long it is, followed by that many bytes of content. A reader that meets a type it does not know can simply jump over it, which is how formats grow new features without breaking old readers.
-    PNG calls the pieces **chunks**:'''),
+    PNG stores those lengths **big-endian**: the most significant byte first. PNG calls the pieces **chunks**:'''),
     ASCII('''
       ┌──────────────┬──────────────┬─────────────────────────────┬──────────────┐
       │ ⟪b:length⟫       │ ⟪m:type⟫         │ ⟪g:data⟫                        │ ⟪y:CRC-32⟫       │
@@ -101,7 +101,7 @@ blocks = [
                 └─ ⟪d:critical chunks are UPPERCASE; ancillary ones start lowercase and may be skipped⟫
     '''),
     P('''The case of each letter of a chunk type is a flag (bit 5, the one that separates `A` from `a`). A lowercase **first** letter means **ancillary**: "if you do not understand me, skip me", which is exactly what a reader does with `tEXt` (a comment) or a chunk it has never seen. That rule lets you hide anything inside a valid PNG, and you will use it below.
-    A lowercase second letter means private, the third is reserved and must be uppercase, and a lowercase fourth means "safe to copy when editing".'''),
+    A lowercase second letter means private, the third is reserved and must be uppercase, and a lowercase fourth means "safe to copy when editing". The four bytes after the data are a **CRC-32**, a 32-bit checksum: the remainder of treating those bytes as one large number and dividing by a fixed one. The next chapter builds that idea.'''),
     P('''Other formats use the same pattern with different spellings:'''),
     TABLE(['Format', 'Pieces', 'Type', 'Length', 'Skippable piece'], [
         ['PNG', 'chunks', '4 ASCII letters', '4 bytes, big-endian, before the type', 'any chunk with a lowercase first letter'],
@@ -199,7 +199,7 @@ blocks = [
       ──▶ ⟪g:zigzag + Huffman⟫      order coarse to fine, code the run of zeros in a few bits
       ──▶ .jpg
     '''),
-    P('''The DCT describes each block as a mixture of 64 patterns, from flat to finely chequered, and each weight says how much of one pattern the block holds. The last step in the diagram is [Huffman coding](#codes/huffman), which the next chapter builds.'''),
+    P('''The DCT describes each block as a mixture of 64 patterns, from flat to finely chequered, and each weight says how much of one pattern the block holds. The last step in the diagram is [Huffman coding](#codes/huffman): short bit strings for frequent values. The next chapter builds it.'''),
     WIDGET('jpegdct', b64=samples.jpegs()['base']),
     P('''Things to try: drag the quality to 5 and the picture breaks into its 8 × 8 blocks; click a block on the edge of the monitor and see how many coefficients survive. Switch to **what was lost**: the errors sit on edges and text, never on flat areas. Switch to **Cb** or **Cr**, then compare 4:2:0 with 4:4:4: halving the colour removes three quarters of the colour numbers, and you can hardly see it.
     That is also why JPEG is the wrong format for screenshots, diagrams and text: sharp edges are exactly what it discards, and PNG keeps every pixel.'''),
@@ -236,7 +236,7 @@ blocks = [
     H3('Numbers and bytes with struct', 'struct'),
     *BLOCKS('formats-struct'),
     H3('Walk the chunks', 'walk-the-chunks'),
-    P('''Here is the loop for the 84-byte PNG from above. Once the chunks are found, the pixel data is just the `IDAT` contents decompressed with zlib: one filter byte, then one bit per pixel for this black-and-white image. Run it:'''),
+    P('''Here is the loop for the 84-byte PNG from above. Once the chunks are found, the pixel data is just the `IDAT` contents decompressed with zlib: one **filter byte** at the start of each row, which says how that row was predicted from the one above, then one bit per pixel for this black-and-white image. Run it:'''),
     RUN('''
     import base64, struct, zlib
 
