@@ -1,7 +1,7 @@
 {
  "id": "py-data",
  "title": "Python Data Structures",
- "sub": "Store, group, count and sort data with the right container, then summarize a web log in a few lines",
+ "sub": "Store, group, count and sort data with the right container, then summarise a web log in a few lines",
  "part": "code",
  "num": "",
  "time": 154,
@@ -12,13 +12,13 @@
   "Write list, dict, set and generator comprehensions and read nested ones",
   "Sort by one or several keys with sorted(), key= and a stable sort",
   "Count, group and rank data with Counter, defaultdict, deque and namedtuple",
-  "Build the core of loganalyzer.py: parse log lines into records and summarize them"
+  "Build the core of loganalyzer.py: parse log lines into records and summarise them"
  ],
  "file": "23-py-data.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Programs are mostly data moving between containers: a list of log lines becomes a dict of counts, which becomes a ranked list, which becomes a report. Picking the right container decides whether the code is three lines or thirty, and whether it is fast or crawls on a million records. In this chapter you will learn the five built-in containers, the comprehension syntax that builds them, the sorting tools, and the `collections` module that adds counting and grouping. The examples are all network data: requests per IP, ports per host, ping times, two inventories to merge. You finish by writing the analysis core of `loganalyzer.py`.",
+   "text": "[Python Control Flow](#py-flow) ended with a script that chose, repeated and returned values. Those values now need somewhere to live. Programs are mostly data moving between containers: a list of log lines becomes a dict of counts, which becomes a ranked list, which becomes a report. Picking the right container decides whether the code is three lines or thirty, and whether it is fast or crawls on a million records. In this chapter you will learn the five built-in containers, the comprehension syntax that builds them, the sorting tools, and the `collections` module that adds counting and grouping. The examples use requests, ports and ping times as ordinary records; the networking chapters explain those fields later. You finish by writing the analysis core of `loganalyzer.py`.",
    "line": 14
   },
   {
@@ -152,6 +152,10 @@
    "out": "True True\nssh\nTypeError: unhashable type: 'list'"
   },
   {
+   "t": "p",
+   "text": "The example uses `try` and `except`, as [Recursion](#py-flow/recursion) did. The block under `try` runs, and `except TypeError as err` runs only when that error is raised, so the program can print the error and continue."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Sequences: indexing, slicing, unpacking",
@@ -160,7 +164,7 @@
   },
   {
    "t": "p",
-   "text": "Lists, tuples, strings and `range` objects share one interface: they are **sequences**. Everything in this section works on all of them.",
+   "text": "[Strings](#py-basics/strings) already indexed and sliced text. Lists, tuples, strings and `range` objects share that interface: they are **sequences**. Everything in this section works on all of them. A **tuple** is the immutable form, written with parentheses; the next subsection unpacks one.",
    "line": 63
   },
   {
@@ -287,7 +291,7 @@
   },
   {
    "t": "p",
-   "text": "Assignment never copies. `b = a` makes a second **name** for the same object, and a change through either name is visible through both. This is the most common source of \"my data changed and I did not touch it\" bugs.",
+   "text": "[Names, references and mutability](#py-basics/names) showed that assignment never copies. `b = a` makes a second **name** for the same object, and a change through either name is visible through both. This is the most common source of \"my data changed and I did not touch it\" bugs. The new part here is a function that changes the list it was given, and a copy that does not.",
    "line": 381
   },
   {
@@ -404,6 +408,10 @@
    "t": "p",
    "text": "`d[key]` raises `KeyError` for a missing key; `d.get(key, default)` returns the default instead. Choose deliberately: use `[]` when a missing key is a bug you want to hear about, and `.get` when absence is normal.",
    "line": 498
+  },
+  {
+   "t": "p",
+   "text": "The `try` above catches that `KeyError` in the same way: the lookup runs, and the `except` block runs only if the key is missing."
   },
   {
    "t": "anatomy",
@@ -899,7 +907,7 @@
   },
   {
    "t": "p",
-   "text": "When a record needs behaviour, defaults or type hints, a `dataclass` (from the `dataclasses` module) is a tidier alternative to a dict or tuple: you write the fields once and Python generates `__init__`, `__repr__` and `__eq__`. [Dataclasses](#py-oop/dataclasses) shows how.",
+   "text": "When a record needs behaviour, defaults or type hints, a `dataclass` (from the `dataclasses` module) is a tidier alternative to a dict or tuple: you write the fields once and Python generates `__init__`, `__repr__` and `__eq__`. The `@` in `@dataclass` marks a **decorator**, a function that wraps the class written under it. [Decorators](#py-oop/decorators) explain the `@`, and [Dataclasses](#py-oop/dataclasses) shows how.",
    "line": 1605
   },
   {
@@ -1301,7 +1309,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Network tasks, end to end",
+   "text": "Worked examples: parse, summarise, compare, top N",
    "id": "tasks",
    "line": 1641
   },
@@ -1333,7 +1341,7 @@
   {
    "t": "h",
    "level": 3,
-   "text": "Summarize repeated measurements",
+   "text": "Summarise repeated measurements",
    "id": "summarize-repeated-measurements",
    "line": 1672
   },
@@ -1818,7 +1826,7 @@
   {
    "t": "project",
    "id": "py-data-pr-loganalyzer-py-step-1-parse-and-summarize",
-   "title": "loganalyzer.py, step 1: parse and summarize",
+   "title": "loganalyzer.py, step 1: parse and summarise",
    "level": "core",
    "time": 35,
    "skills": [
@@ -1868,7 +1876,7 @@
     {
      "t": "h",
      "level": 3,
-     "text": "Step 2: Summarize with Counter and defaultdict",
+     "text": "Step 2: Summarise with Counter and defaultdict",
      "id": "step-2-summarize-with-counter-and-defaultdict",
      "line": 1998
     },
@@ -1894,7 +1902,7 @@
     },
     {
      "t": "p",
-     "text": "Copy `parse_line`, `parse_log` and the summary functions into a file `loganalyzer.py` in PyCharm, and test it in the terminal against your real lab data. The `if __name__ == \"__main__\":` block at the bottom reads the whole file into a string; real file handling is the topic of the next chapter.",
+     "text": "Copy `parse_line`, `parse_log` and the summary functions into a file `loganalyzer.py` in PyCharm, and test it in the terminal against your real lab data. The `if __name__ == \"__main__\":` block at the bottom reads the whole file into a string. `with open(\"access.log\") as f:` opens the file, gives it the name `f`, and closes it when the block ends, even if the block fails. Real file handling is the topic of the next chapter.",
      "line": 2071
     },
     {
@@ -1939,6 +1947,10 @@
    "level": 2,
    "text": "Command reference",
    "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "Most of this chapter's cards stand here, in the order of its sections. They are for looking a name up, not for reading in one go."
   },
   {
    "t": "h",

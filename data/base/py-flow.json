@@ -281,7 +281,7 @@
   },
   {
    "t": "p",
-   "text": "Two helpers remove most manual index handling. `enumerate` pairs each item with its position; `zip` walks several sequences in step and stops at the shortest.",
+   "text": "Two helpers remove most manual index handling. `enumerate` pairs each item with its position; `zip` walks several sequences in step and stops at the shortest. `zip(*pairs)` unpacks a list of pairs into separate arguments, so the columns come back as two tuples. The `*` is the same unpacking that [Functions](#py-flow/returning-several-values) uses at a call.",
    "line": 232
   },
   {
@@ -343,6 +343,10 @@
    "line": 304
   },
   {
+   "t": "p",
+   "text": "`range`, `enumerate` and `zip` are the loop helpers above. A few other built-in functions belong with loops, and their cards are in [Loops](#py-flow/ref-loops). `map(function, items)` applies the function to each item. `filter(function, items)` keeps the items for which the function is true. `any(items)` is true when at least one item is true, and `all(items)` when every item is. `reversed(sequence)` walks from the end. `iter(items)` returns an iterator, an object that hands out one item at a time, and `next(iterator)` takes the next one. `sorted(items)` returns a new sorted list. `callable(value)` is true when the value can be called like a function."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Functions",
@@ -395,7 +399,7 @@
   },
   {
    "t": "p",
-   "text": "The first line inside a function that is a string is its **docstring**; `help(prefix_to_hosts)` and editors show it. Arguments can be given by position, by name (`greeting=\"yo\"`), or mixed with positional first. Parameters with defaults must come after those without.",
+   "text": "The first line inside a function that is a string is its **docstring**; `help(prefix_to_hosts)` and editors show it. `prefix_to_hosts` subtracts 2 because an ordinary IPv4 network reserves two addresses: the first address of the block, called the network address, and the last, called the broadcast address. A `/31` and a `/32` have no such pair, so the function returns the full count. [Addressing and subnetting](#addressing) explains the reservation. Arguments can be given by position, by name (`greeting=\"yo\"`), or mixed with positional first. Parameters with defaults must come after those without.",
    "line": 565
   },
   {
@@ -533,7 +537,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Scope: where names live",
+   "text": "Scope, lambda and recursion",
    "id": "scope",
    "line": 672
   },
@@ -601,7 +605,7 @@
   },
   {
    "t": "p",
-   "text": "A function may call itself. Every recursive function needs a **base case** that stops the chain and a step that moves toward it. Python limits the depth (1000 frames by default) because each call uses memory; deeper chains raise `RecursionError`.",
+   "text": "A function may call itself. Every recursive function needs a **base case** that stops the chain and a step that moves toward it. Python limits the depth (1000 frames by default) because each call uses memory; deeper chains raise `RecursionError`. The example uses `try` and `except`. Python runs the block under `try`, and if that block raises `RecursionError`, it runs the block under `except` instead of stopping. `as err` puts the error object in the name `err`. [Errors and debugging](#py-errors) is the full account.",
    "line": 750
   },
   {
@@ -651,6 +655,10 @@
    "t": "p",
    "text": "Three habits are packed in here. `main(argv)` takes the argument list as a parameter, so you can test it with a fake list. `main` **returns** an exit status and `sys.exit` hands it to the shell: 0 means success, anything else means failure, exactly the convention from [Pipes](#pipes). Errors and usage messages go to `stderr` (`file=sys.stderr`) so they never pollute a pipeline's output. The third command shows `import` loading the file *without* running `main`, because `__name__` was `\"dnslabels\"` there.",
    "line": 818
+  },
+  {
+   "t": "p",
+   "text": "The keywords used in this chapter, among them `if`, `for`, `def`, `return`, `lambda` and `match`, have cards in [Scripts](#py-flow/ref-main)."
   },
   {
    "t": "p",
@@ -1157,8 +1165,12 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Build a small subnet calculator from named functions. It validates input, computes network details with the bitwise tools from [Python basics](#py-basics), and runs from a menu. Later chapters rebuild it with the `ipaddress` module and a proper command-line interface ([Modules](#py-modules)), so the clean separation into functions pays off.",
+     "text": "Build a small subnet calculator from named functions. It validates input, computes network details with the bitwise tools from [Python basics](#py-basics), and runs from a menu. [Python modules](#py-modules) later rebuilds it with the `ipaddress` module and a command-line interface, so the clean separation into functions pays off.",
      "line": 1434
+    },
+    {
+     "t": "p",
+     "text": "An IPv4 network written `192.168.1.130/25` is a block of addresses. The **network address** is the first address of the block and the **broadcast address** is the last. The addresses a machine can use run from **first** to **last**, between those two. A `/31` and a `/32` have no separate network and broadcast pair. [Addressing and subnetting](#addressing) teaches this properly; the functions below only need the names."
     },
     {
      "t": "h",
@@ -1239,7 +1251,7 @@
     },
     {
      "t": "p",
-     "text": "The last command drives the menu from a pipe: your program is now a pipeline stage. Compare your answers with the in-page subnet calculator in [Addressing & Subnetting](#addressing), and later with Python's `ipaddress` module.",
+     "text": "The last command drives the menu from a pipe: your program is now a pipeline stage. [Addressing and subnetting](#addressing) later has a calculator you can compare with, and Python's `ipaddress` module does the same arithmetic.",
      "line": 1686
     },
     {
@@ -1263,6 +1275,10 @@
    "level": 2,
    "text": "Command reference",
    "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "Most of this chapter's cards stand here, in the order of its sections. They are for looking a name up, not for reading in one go."
   },
   {
    "t": "h",

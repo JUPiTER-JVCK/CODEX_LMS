@@ -5,7 +5,7 @@
  "part": "code",
  "num": "",
  "time": 159,
- "level": "basics",
+ "level": "core",
  "goals": [
   "Choose the right numeric type and predict the result of //, %, ** and rounding",
   "Slice, search and format strings, including the f-string format-spec mini-language",
@@ -17,7 +17,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Every program is values and operations on values. In this chapter you will learn Python's core value types (numbers, booleans, `None`, text and raw bytes), the operators that combine them, and the reference tools you will keep reopening: a card for each built-in function and each string method. The running theme is networking data: addresses as integers, masks as bit patterns, MAC addresses as hex strings, protocol text as bytes.",
+   "text": "[Getting Started with Python](#py-start) ran programs on your Mac and read input as text. Every program is values and operations on values. In this chapter you will learn Python's core value types (numbers, booleans, `None`, text and raw bytes), the operators that combine them, and the cards you will keep reopening for the built-in functions and the string methods. Several examples use an IPv4 address, written as four numbers such as `192.168.1.10`, and a MAC address, twelve hexadecimal digits that name a network interface. [Addressing and subnetting](#addressing) explains both later; here they are data to take apart.",
    "line": 13
   },
   {
@@ -27,7 +27,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The ideas in this chapter (boxes with labels, the kinds of value, joining text) are introduced slowly, with pictures, in [Variables and Values](#code-vars). Read that first if the types and operators feel like too much at once.",
+     "text": "The ideas in this chapter (boxes with labels, the types of value, joining text) are introduced slowly, with pictures, in [Variables and Values](#code-vars). Read that first if the types and operators feel like too much at once.",
      "line": 1
     }
    ],
@@ -55,13 +55,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Numbers",
+   "text": "Numbers, True and False, None",
    "id": "numbers",
    "line": 20
   },
   {
    "t": "p",
-   "text": "Python has three numeric types you will use: `int` (whole numbers), `float` (decimals) and, rarely, `complex`. Their behavior is the base of everything else.",
+   "text": "Python has three numeric types you will use: `int` (whole numbers), `float` (decimals) and, rarely, `complex`. Their behaviour is the base of everything else.",
    "line": 22
   },
   {
@@ -516,7 +516,7 @@
   },
   {
    "t": "p",
-   "text": "Read the output closely. The 5-character word became 6 bytes because `é` takes two bytes in UTF-8. Indexing `bytes` gives an `int`, not a one-character `bytes`. `bytes([...])` builds bytes from integers, and `.hex()` and `bytes.fromhex()` convert to and from a hex string, which is exactly how you move between a packet dump and Python. The four bytes `c0 a8 01 01` are the address 192.168.1.1, and read as a big-endian integer they equal 3232235777. Big-endian (\"network byte order\") means the most significant byte comes first, as it does in every IP header.",
+   "text": "Read the output closely. The 5-character word became 6 bytes because `é` takes two bytes in UTF-8. Indexing `bytes` gives an `int`, not a one-character `bytes`. `bytes([...])` builds bytes from integers, and `.hex()` and `bytes.fromhex()` convert to and from a hex string, which is exactly how you move between a packet dump and Python. The four bytes `c0 a8 01 01` are the address 192.168.1.1, and read as a big-endian integer they equal 3232235777. Big-endian (\"network byte order\") means the most significant byte comes first. An IP header is the front of a packet, and it stores the address that way. [Addressing and subnetting](#addressing) shows the header later.",
    "line": 281
   },
   {
@@ -620,7 +620,7 @@
   },
   {
    "t": "p",
-   "text": "Bitwise operators treat an integer as a row of bits. They are how masks, flags and checksums work, and they are the reason IPv4 addresses are easiest to handle as 32-bit integers.",
+   "text": "Bitwise operators treat an integer as a row of bits. They are how masks, flags and checksums work, and they are the reason IPv4 addresses are easiest to handle as 32-bit integers. [Numbers on a computer](#computers/numbers) introduced the same six operators and what a mask keeps. The table below adds the rules Python uses, including that `~a` equals `-(a + 1)`.",
    "line": 325
   },
   {
@@ -727,7 +727,7 @@
   },
   {
    "t": "p",
-   "text": "A shift by 8 multiplies by 256 and moves an octet one place up, and `|` puts the four octets together. The mask keeps the network part of the address and `wildcard`, the inverted mask, keeps the host part, here 10. The mask has 24 leading ones, so it is written `/24`. Every subnet calculation in the book is this operation.",
+   "text": "A shift by 8 multiplies by 256 and moves an octet one place up, and `|` puts the four octets together. The mask keeps the network part of the address and `wildcard`, the inverted mask, keeps the host part, here 10. The **broadcast address** is the last address of the block, `network | wildcard`. The count of usable hosts printed by the program is the size of the block minus the network address and the broadcast address: 254 for this `/24`. The mask has 24 leading ones, so it is written `/24`. The line `str((n >> shift) & 0xFF) for shift in (24, 16, 8, 0)` is a **generator expression**: it turns each octet into text, one at a time, and `join` collects the pieces. [Addressing and subnetting](#addressing) is the home of the network, wildcard and broadcast addresses, and of `/31` and `/32`.",
    "line": 358
   },
   {
@@ -740,7 +740,7 @@
   },
   {
    "t": "p",
-   "text": "Flags work the same way. A TCP segment's flag byte packs one flag per bit, so you test one with `&` and set one with `|`:",
+   "text": "Flags work the same way. TCP carries a reliable stream of bytes, and a **segment** is one piece of that stream. Its flag byte packs one flag per bit. `SYN` asks to start a connection, `ACK` says that bytes arrived, and `FIN` asks to close. [TCP](#tcp) explains the exchange. You test one flag with `&` and set one with `|`:",
    "line": 384
   },
   {
@@ -901,7 +901,7 @@
   },
   {
    "t": "p",
-   "text": "`int()` **truncates** toward zero (so `int(-3.99)` is `-3`); use `round`, `math.floor` or `math.ceil` when you want something else. Whitespace around a number is ignored. With base `0`, `int` reads the prefix (`0b`, `0o`, `0x`) to pick the base.",
+   "text": "`int()` **truncates** toward zero (so `int(-3.99)` is `-3`); use `round`, `math.floor` or `math.ceil` when you want something else. Whitespace around a number is ignored. With base `0`, `int` reads the prefix (`0b`, `0o`, `0x`) to pick the base. `tuple([1, 2])` builds a **tuple**, an ordered group of values. [Sequences](#py-data/sequences) explains tuples.",
    "line": 461
   },
   {
@@ -953,7 +953,7 @@
   },
   {
    "t": "p",
-   "text": "In Python a variable is a **name** attached to an object, not a box holding a value. Assignment never copies the object; it attaches another name to it.",
+   "text": "In [Variables and Values](#code-vars) a variable was a box with a label. That picture is enough while every value is a number or a string. In Python a variable is a **name** attached to an object, not a box holding a value. Assignment never copies the object; it attaches another name to it.",
    "line": 491
   },
   {
@@ -990,7 +990,7 @@
   },
   {
    "t": "p",
-   "text": "These functions are always available without importing anything. `print()`, `input()`, `help()`, `dir()`, `type()` and `id()` have cards in [Getting started with Python](#py-start). Each card here has a runnable example: press its Run button and change the arguments.",
+   "text": "These functions are always available without importing anything. `print()`, `input()`, `help()`, `dir()`, `type()` and `id()` have cards in [Getting Started with Python](#py-start/reference). The cards for the functions of this chapter are in [Built-in functions](#py-basics/ref-builtins). Each card has a runnable example: press its Run button and change the arguments.",
    "line": 530
   },
   {
@@ -1007,7 +1007,7 @@
   },
   {
    "t": "p",
-   "text": "The cards run in the page and are grouped as: case, trimming, splitting and joining, searching, testing, padding and alignment, and encoding and translation.",
+   "text": "The cards are in [String methods](#py-basics/ref-str-methods), grouped as case, trimming, splitting and joining, searching, testing, padding and alignment, and encoding and translation. A **tuple** is an ordered group of values, written with parentheses; `partition` returns three of them. A **generator expression**, such as `str(n) for n in octets`, produces values one at a time and does not build a list first. [Data structures](#py-data) is the home of both.",
    "line": 887
   },
   {
@@ -1114,7 +1114,7 @@
     }
    ],
    "hints": [
-    "`ip.split(\".\")` gives four strings. `f\"{int(part):08b}\"` writes one of them as eight binary digits.",
+    "`ip.split(\".\")` gives four strings. `f\"{int(part):08b}\"` writes one of them as eight binary digits. A loop, or a generator expression such as `f\"{int(part):08b}\" for part in parts`, builds the four groups. A generator expression produces the pieces one at a time; `join` collects them.",
     "For the integer, shift what you have eight places to the left and put the next part into the gap: `(value << 8) | int(part)`."
    ],
    "solution": "def ip_to_bin(ip):\n    return \".\".join(f\"{int(part):08b}\" for part in ip.split(\".\"))\n\ndef ip_to_int(ip):\n    value = 0\n    for part in ip.split(\".\"):\n        value = (value << 8) | int(part)\n    return value",
@@ -1269,7 +1269,7 @@
    "task": [
     {
      "t": "p",
-     "text": "Write `normalize_mac(text)` that accepts a MAC address written with `:`, `-` or `.` separators (or none) in any case, such as `\"AA-bb-CC-dd-EE-ff\"` or `\"aabb.ccdd.eeff\"`, and returns it as lower-case colon-separated pairs: `\"aa:bb:cc:dd:ee:ff\"`. Return `None` if the cleaned text is not exactly 12 hexadecimal digits.",
+     "text": "A MAC address names a network interface: twelve hexadecimal digits, often written in pairs. Write `normalize_mac(text)` that accepts a MAC address written with `:`, `-` or `.` separators (or none) in any case, such as `\"AA-bb-CC-dd-EE-ff\"` or `\"aabb.ccdd.eeff\"`, and returns it as lower-case colon-separated pairs: `\"aa:bb:cc:dd:ee:ff\"`. Return `None` if the cleaned text is not exactly 12 hexadecimal digits.",
      "line": 1
     }
    ],
@@ -1452,6 +1452,10 @@
    "level": 2,
    "text": "Command reference",
    "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "Most of this chapter's cards stand here, in the order of its sections. They are for looking a name up, not for reading in one go."
   },
   {
    "t": "h",

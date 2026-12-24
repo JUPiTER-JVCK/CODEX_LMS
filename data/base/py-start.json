@@ -17,7 +17,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "You already know how a shell turns text into processes. Python is the next layer up: a program that reads text (your source code), turns it into instructions and executes them, all inside one process you can start with `python3`. By the end of this chapter you will run Python five different ways, keep each project's packages in its own sandbox, and have PyCharm set up so that pressing one button runs the same interpreter you would run in Terminal.",
+   "text": "In [Git and GitHub](#github) you saved versions of a project so that a change you regretted could be undone. The programs in those versions still ran only inside this page. Now you run Python on your own Mac: a program that reads text (your source code), turns it into instructions and executes them, all inside one process you can start with `python3`. By the end of this chapter you will run Python five different ways, keep each project's packages in its own sandbox, and have PyCharm set up so that pressing one button runs the same interpreter you would run in Terminal.",
    "line": 13
   },
   {
@@ -27,7 +27,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "If you did the ten chapters that begin with [Meet Bit: Your First Program](#code-hello), you have already written Python: variables, decisions, loops, functions, lists, dictionaries and a class. The Python chapters start with the interpreter and your tools and go much deeper into each of those. If you skipped Bit and the next chapters move quickly, the first few of those ten are an easy way in.",
+     "text": "The ten chapters that begin with [Meet Bit: Your First Program](#code-hello) already used variables, decisions, loops, functions, lists, dictionaries and a class, inside this page. These Python chapters start with the interpreter on your Mac and go deeper into each of those ideas. If a later section moves quickly, those ten chapters are the slower way back in.",
      "line": 1
     }
    ],
@@ -56,7 +56,7 @@
   },
   {
    "t": "p",
-   "text": "The second line is worth a pause: Python computed 2 to the 100th power exactly. Python integers have no fixed size, they grow as needed, which is why it is a good language for experiments with addresses, masks and hashes.",
+   "text": "The first line uses `import`, which loads a **module**: a named collection of Python code that other programs can use. Here the module is `sys`, which comes with Python and knows about the running interpreter. The second line is worth a pause: Python computed 2 to the 100th power exactly. Python integers have no fixed size, they grow as needed, which is why it is a good language for experiments with numbers that will not fit in a fixed width.",
    "line": 28
   },
   {
@@ -252,6 +252,10 @@
    "line": 104
   },
   {
+   "t": "p",
+   "text": "A **module** is a file of Python whose name you can `import`. `sys.path` is the list of folders Python searches for one: the script's own folder, then the standard library, then any extra folders named in the environment variable `PYTHONPATH`."
+  },
+  {
    "t": "table",
    "head": [
     "Form",
@@ -271,7 +275,7 @@
     ],
     [
      "`python3 -m module`",
-     "Finds a module on `sys.path` and runs it as a script",
+     "Loads a module and runs it as a script",
      "`venv`, `http.server`, `json.tool`, `pytest`"
     ],
     [
@@ -505,6 +509,10 @@
      "t": "p",
      "text": "`python3 -m pip install x` runs the pip that belongs to *that* interpreter, so the package lands where you expect. A bare `pip` is whichever one is first on `PATH`, which on a Mac is sometimes attached to a different Python. Inside an activated venv they agree, outside it only `python3 -m pip` is safe to trust.",
      "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The cards for `python3`, `venv` and `pip`, with their options, are in [Packages and virtual environments](#py-start/ref-venv)."
     }
    ],
    "line": 239
@@ -692,7 +700,7 @@
   },
   {
    "t": "p",
-   "text": "A program is a list of statements run from top to bottom. The three you need immediately are `print`, `input` and assignment.",
+   "text": "The Bit chapters already printed values, stored them in names and did arithmetic. What is new on your Mac is the detail those chapters left out: `print` can choose the separator and the line ending, `//` and `divmod` split a division into a whole part and a remainder, and `input()` reads a line from standard input.",
    "line": 371
   },
   {
@@ -765,6 +773,10 @@
      "t": "p",
      "text": "Everything after `#` on a line is ignored by Python. Use comments to explain *why*, not to repeat *what*. A triple-quoted string as the first statement of a file or function is a **docstring**, which `help()` displays.",
      "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`print()` writes values, `input()` reads one line of text, `help()` shows documentation, `dir()` lists the names an object offers, `type()` names its type and `id()` identifies the object. Their cards are in [First programs](#py-start/ref-first)."
     }
    ],
    "line": 440
@@ -833,7 +845,7 @@
   },
   {
    "t": "p",
-   "text": "Leave that running in one Terminal tab and, in another, run `curl -I http://127.0.0.1:8000/`. You have just built your first server and watched a real HTTP exchange against it.",
+   "text": "Leave that running in one Terminal tab and, in another, run `curl -I http://127.0.0.1:8000/`. The reply is a real HTTP exchange with a server on your own Mac. A **network interface** is one attachment of the Mac to a network, such as Wi-Fi, or the loopback address `127.0.0.1`, which means this Mac only. The warning below is about a server that listens on every interface. An exercise in [Processes and the system](#system) starts the same `http.server`.",
    "line": 575
   },
   {
@@ -866,7 +878,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Writing code other people can read",
+   "text": "PEP 8: writing code other people can read",
    "id": "style",
    "line": 597
   },
@@ -954,7 +966,7 @@
      "children": []
     },
     {
-     "text": "**Naming a script `random.py`, `json.py` or `socket.py`.** It shadows the library module of the same name.",
+     "text": "**Naming a script `random.py`, `json.py` or `socket.py`.** A **module** is a named collection of Python code. A script with the same name is found first, so `import random` loads your file instead of the library module. That is called shadowing.",
      "children": []
     },
     {
@@ -1470,6 +1482,10 @@
    "id": "reference"
   },
   {
+   "t": "p",
+   "text": "Most of this chapter's cards stand here, in the order of its sections. They are for looking a name up, not for reading in one go."
+  },
+  {
    "t": "h",
    "level": 3,
    "text": "Packages and virtual environments",
@@ -1757,7 +1773,7 @@
    ],
    "gotchas": [
     "Installing into the Homebrew or system Python fails with `externally-managed-environment`. Create a venv first.",
-    "`pip install` runs code from the package author. Install only packages you recognize, and check the exact spelling: look-alike names are a real attack."
+    "`pip install` runs code from the package author. Install only packages you recognise, and check the exact spelling: look-alike names are a real attack."
    ],
    "notes": [],
    "line": 300
