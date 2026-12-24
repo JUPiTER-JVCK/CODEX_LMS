@@ -38,3 +38,4 @@ d34db259688d,paragraph,ai-rag/pipeline,ai-rag/pipeline,merged,"C12: same paragra
 25bb64ac77c2,table,ai-rag/answer,ai-rag/answer,merged,C12: the same table with a column of experiments
 prefill,term,ai-foundations,ai-inference,merged,C12: ai-inference has the term prefill and decode
 kv cache,term,ai-foundations,ai-inference,merged,C12: ai-inference has the term key-value cache
+6acf358ccdf9,paragraph,ai-inference/cache,ai-inference/cache,merged,"C12: same paragraph, with the short name KV cache that ai-foundations used"

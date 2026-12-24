@@ -36,7 +36,7 @@ blocks = [
     for score, key in sorted(ranked, reverse=True):
         print(key, score, rows[key])
     ''', 'B 4 winter kite workshop closes at 16\nC 3 winter kite workshop opens at 10\nA 3 summer kite workshop closes at 18'),
-    P('On a tie, the code orders by descending ID. That tie-breaker is repeatable and carries no evidence about relevance. Try “When does the cold season session finish?” The meaning is close but the word overlap is poor. Two methods go further.'),
+    P('On a tie, the code orders by descending ID. That tie-breaker is repeatable and carries no evidence about relevance. Try “When does the cold season session finish?” The meaning is close but the word overlap is poor. Two methods do better than this count: one weighs the words, the other does not need shared words.'),
     P('**Word matching** looks for pieces that contain the words of the question and gives more weight to rare ones. Its standard formula is called BM25 and it is thirty years old. **Embedding search** turns question and pieces into vectors and looks for pieces that point in nearly the same direction, so that “phone” can find “handset”. It compares the vectors as in [Data Mining](#datamining/text), and it can confuse opening and closing times. Try both on twenty real passages. The vectors come from a real model and were computed in advance.'),
     WIDGET('ragbench'),
     TABLE(['Try', 'And find out'], [
@@ -110,16 +110,16 @@ blocks = [
        hints=['`quote.strip()` is empty if the quote consists only of spaces.', '`quote in rows[key]` looks for the literal text. Check first that the ID exists.']),
     TABLE(['Symptom', 'Look at', 'Usual cause', 'One controlled experiment'], [
         ['The right piece is not in the top 50', 'search', 'no title in the piece, wrong language, only one search method', 'Search for the ID of the right piece. Check the version of the index and where the piece was cut.'],
-        ['It is in the top 50, not in the top 5', 'ranking', 'no reranker, k too small', 'Raise k, or add a reranker, and compare the positions.'],
+        ['It is in the top 50, not in the top 5', 'ranking', 'no reranker, k too small', 'Keep k and add a reranker, or change the one you have. Compare the position of the right piece before and after.'],
         ['It is in the prompt, and the answer is wrong', 'generation', 'contradicting pieces, old versions, cut table', 'Put only the right piece in the prompt and ask again.'],
-        ['The answer is right and the source is wrong', 'citations', 'not checked in code', 'Compare the quoted words with the cited passage.'],
-        ['It answers a question the documents do not cover', 'threshold', 'nearest neighbour taken for relevant', 'Ask such a question. The answer should say so, or ask for more information.'],
-        ['It quotes last year’s rule', 'documents', 'nobody removed the old PDF', 'Search for the rule and count the versions that come back.'],
+        ['The answer is right and the source is wrong', 'citations', 'not checked in code', 'Compare the quoted words with the cited passage, and check that the passage supports the fact.'],
+        ['It answers a question the documents do not cover', 'threshold', 'nearest neighbour taken for relevant', 'Ask such a question. The answer should say that the passages do not cover it, or ask for more information.'],
+        ['It quotes last year’s rule', 'documents', 'nobody removed the old PDF', 'Search for the rule and read the date or status of every version that comes back.'],
     ]),
     P('The last row is the most common in practice and has nothing to do with AI. Somebody has to own the documents.'),
     H2('Measure the search on its own', 'evaluate'),
     P('Write down thirty real questions and, for each, the piece that answers it. Include some that cannot be answered. Two numbers then tell you most of what you need. **Recall at k**: for how many questions is the right piece among the first k? **Mean reciprocal rank**: how far up is it? Both need no language model, cost nothing, and run in a second after every change.'),
-    P('Those numbers judge the search alone. Keep separate scores for finding the right piece, for answering correctly when the prompt holds that piece, and for attaching a source that supports the answer. A better model does little for an index that still holds last year’s rule.'),
+    P('Those numbers judge the search alone. Keep separate scores for finding the right piece, for answering correctly when the prompt holds that piece, and for attaching a source that supports the answer. A better model might do little for an index that still holds last year’s rule.'),
     EX('airag-ex-metrics', 'Recall and reciprocal rank', 'py',
        'Write `evaluate(results, gold, k)`. `results` maps each question to its ranked list of piece IDs, `gold` maps it to the set of IDs that answer it. Return `(recall_at_k, mrr)`. For the reciprocal rank take the first correct piece anywhere in the list, and 0 if there is none.',
        '''

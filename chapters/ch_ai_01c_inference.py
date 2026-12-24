@@ -26,7 +26,7 @@ blocks = [
     '''),
     P('For the document almost all of the waiting is reading. A faster writer would not help. A shorter prompt would, or a prompt that has been read before.'),
     H2('Never read the same thing twice', 'cache'),
-    P('While reading, the model computes a key and a value for every token in every layer. It keeps them, because every later token will want to look back. This store is the **key-value cache**. It is why the second token does not cost as much as the whole prompt, and it is also what fills up the memory of a server.'),
+    P('While reading, the model computes a key and a value for every token in every layer. It keeps them, because every later token will want to look back. This store is the **key-value cache**, or KV cache. It is why the second token does not cost as much as the whole prompt, and it is also what fills up the memory of a server.'),
     LAB('kvcache', 'Make the sequences longer and see how few fit. Then switch from one large slab per chat to small blocks handed out on demand, the way an operating system hands out memory.'),
     P('Providers keep the cache of a prompt for a few minutes. If your next request begins with exactly the same tokens, that part is skipped and costs a fraction. “Exactly” is meant literally. A cache is valid from the start up to the first difference, and nothing after it counts.'),
     RUN('''
@@ -51,7 +51,7 @@ blocks = [
     '''),
     P('Put what never changes first: rules, tool descriptions, documents. Put the date, the user’s name and the question last. Keep lists in a fixed order. This is the cheapest optimisation there is, and one timestamp at the top of a prompt undoes it. The price ratios in the example are typical. Look up those of your provider.'),
     H3('Account for the first token and the thousandth'),
-    P('Each generated token adds its own keys and values, so the cache grows from the first token to the thousandth. Take a model with 32 layers, 8 key-value heads and keys of width 128.'),
+    P('Each generated token adds its own keys and values, so the cache grows from the first token to the thousandth. Take a model with 32 layers, 8 heads that each store keys and values, and keys of width 128.'),
     RUN('''
     layers, heads, width = 32, 8, 128
     per_token = 2 * layers * heads * width * 2
@@ -88,7 +88,7 @@ blocks = [
             code = max(-8, min(7, round(w / step)))
             print(step, w, code, round(code * step, 2))
     ''', '0.25 0.03 0 0.0\n0.25 0.68 3 0.75\n0.25 1.6 6 1.5\n0.1 0.03 0 0.0\n0.1 0.68 7 0.7\n0.1 1.6 7 0.7'),
-    P('With the finer step, 0.68 is closer but 1.6 clips to 0.7. Real formats also keep higher precision for selected tensors and pack the codes into bytes. Measure throughput and peak memory as well as quality.'),
+    P('With the finer step, 0.68 is closer but 1.6 clips to 0.7. Real formats can also keep higher precision for selected tensors and pack the codes into bytes. Measure throughput and peak memory as well as quality.'),
     H2('Check an open-weight file', 'gguf'),
     P('GGUF packages model tensors and typed key-value metadata. Its header has a magic number, format version, tensor count and metadata count. The metadata can describe architecture and tokenisation. Tensor information records shape, type and offset. Validate lengths and offsets before you read arbitrary data. See [File Formats](#formats) for the same binary-reading habits.'),
     P('The multiplication under [Will it fit](#ai-inference/fit), weights × bits ÷ 8, gives only the raw size. Block scales, tensor alignment, metadata and tensors that are not quantised add to it. While the model runs, leave space for the runtime and the key-value cache, which grows with context length, layer count and model layout. A model can fit on disk and still exceed the available RAM or VRAM.'),

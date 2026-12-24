@@ -66,7 +66,7 @@ blocks = [
     LAB('attention', 'Choose “bank” and see it divide its attention between water and money. Then choose “river” and compare.'),
     P('The next head is invented and small enough to follow row by row. Its sentence is “A blue kite flies”, `kite` should learn its colour, and each value is a single number. Start on `kite`. Its allowed scores are 0, 2 and 1. Give `blue` a larger score and predict whether the mixed value will move towards 10 or towards 4. Now select `A`. Why can the first row never spread its attention across the rest of the sentence?'),
     WIDGET('aiattention'),
-    P('The dashes form a triangle, the **causal mask**. During training the full passage is available to the computer. Without the mask the model could peek at its answer. During generation the next word has yet to be chosen. The mask gives the training calculation the same constraint.'),
+    P('The dashes form a triangle, the **causal mask**. During training the full passage is available to the computer. Without the mask the model could peek at its answer. During generation the next word has yet to be chosen. The mask gives the training calculation the same constraint. The program below builds a head of its own for three tokens.'),
     RUN('''
     from math import exp, sqrt
 
@@ -89,7 +89,7 @@ blocks = [
     for word, w, o in zip(words, weights, out):
         print(f"{word:5} looks at {w}  and receives {o}")
     '''),
-    P('`keys[:t + 1]` is that mask in code: no peeking at the future. `top` is the largest score. Subtracting it before `exp` divides every exponential by the same number, so the shares stay the same and large positive exponents disappear. Scores of 1000, 1002 and 1001 give the same shares as 0, 2 and 1, and three equal scores give each value a third of the weight.'),
+    P('`keys[:t + 1]` is that mask in code: no peeking at the future. `top` is the largest score. Subtracting it before `exp` divides every exponential by the same number, so the shares stay the same and large positive exponents disappear. Scores of 1000, 1002 and 1001 give the same shares as 0, 2 and 1. Set every query to `[0, 0]`, run it again and read the row of `it`: each value gets a third of the weight.'),
     P('A model has several such heads in every layer, each with its own idea of what to look for. A real layer combines their outputs and then works on each position on its own. Residual connections add each result to the row that came in, and normalisation controls its scale. In the [model in this page](#ai-transformer/open), look for a head that always reads the previous token and one that likes the start of the sentence. Nobody programmed either of them.'),
     CALLOUT('warn', 'Attention is not an explanation', 'It is tempting to read the coloured grid as the model’s reasons. It shows where one head read from in one step. Information may have moved there earlier, and a strongly watched token may contribute nothing. To find out whether something mattered, remove it and see if the answer changes.'),
     H2('How the same token acquires two meanings', 'contextual-meaning'),
@@ -208,13 +208,13 @@ blocks = [
     2.7% ' client'
     '''),
     P('To build one from an empty file, follow Andrej Karpathy’s [nanoGPT](https://github.com/karpathy/nanoGPT) or the script that trained the model in this page, [train_bitgpt.py](https://github.com/JUPiTER-JVCK/CODEX_LMS/blob/main/tools/models/train_bitgpt.py), which is about 200 lines including the tokenizer.'),
-    P('Read section 3.2 of Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Match the four boxes of scaled dot-product attention to the calculation under [Looking at the others](#ai-transformer/attention). The original translation model also has an encoder. The examples in this chapter follow a masked decoder head. [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) puts implementation beside the equations.'),
+    P('Read section 3.2 of Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Match the four boxes of scaled dot-product attention to the calculation under [Looking at the others](#ai-transformer/attention). The original translation model also has an encoder. The program and the invented head under [Looking at the others](#ai-transformer/attention) follow a masked decoder head. The lab with “bank” uses no mask. [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) puts implementation beside the equations.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
     P('The model you opened continues a text, and that is all it does. Next: [Training and Fine-Tuning](#ai-train) shows how such a model becomes an assistant that answers. After it, [Running Models](#ai-inference): what does it take to make this fast and cheap?'),
 ]
 
 CHAPTER = chapter('ai-transformer', 'Inside a Transformer',
-                  'Open a working language model in this page: tokens, attention, layers, and how it learned.', 'ai-foundations', 80,
+                  'Open a working language model in this page: tokens, attention, layers, and how it learned.', 'ai-foundations', 85,
                   ['Follow a token from text to numbers and back', 'Count the weights of a model', 'Write one attention head', 'Read a training curve and tell learning from memorising'],
                   blocks, [('embedding', 'the row of numbers that stands for a token'),
                            ('attention head', 'one mechanism that lets each token collect content from earlier tokens'),

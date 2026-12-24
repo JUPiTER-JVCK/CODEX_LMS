@@ -56,6 +56,12 @@
    "old": "compare its one-word memory with the attention matrix. Keep the draw fixed",
    "new": "compare its one-word memory with the attention matrix in `#ai-transformer`. Back in `#ai-foundations`, keep the draw fixed",
    "why": "C12: the matrix moved"
+  },
+  {
+   "file": "chapters/ch_data_06e_neural.py",
+   "old": "turns to networks that read text.",
+   "new": "turns to networks that read text. [Inside a Transformer](#ai-transformer/contextual-meaning) shows how a word takes its meaning from the others.",
+   "why": "C12: the section on one token with two meanings left ai-foundations. ml-neural belongs to G15"
   }
  ],
  "placements": "No change. The four moved widgets and programs are part of the chapter sources, the art captions still fit, and no lab of these chapters stands under add.",
@@ -64,7 +70,7 @@
   "ai-foundations/reproduce-the-highlighted-row": "ai-transformer/attention",
   "ai-foundations/contextual-meaning": "ai-transformer/contextual-meaning",
   "ai-foundations/why-stack-layers": "ai-transformer/why-stack-layers",
-  "ai-foundations/retrieval": "ai-rag/pipeline",
+  "ai-foundations/retrieval": "ai-rag/search",
   "ai-foundations/gguf": "ai-inference/gguf",
   "ai-foundations/account-for-the-first-token-and-the-thousandth": "ai-inference/account-for-the-first-token-and-the-thousandth",
   "ai-foundations/where-precision-goes": "ai-inference/where-precision-goes",
@@ -82,12 +88,23 @@
    "chapter": "ai-transformer",
    "place": "real",
    "text": "The reading tip (moved from ai-foundations/reading) says \"the four boxes of scaled dot-product attention\". The box \"Read one row of attention\" that it used to stand under, and as far as I remember the figure in the paper, have five steps: MatMul, scale, mask, softmax, MatMul. From memory for the figure, minor."
+  },
+  {
+   "chapter": "ai-transformer",
+   "place": "attention",
+   "text": "The lab with \"bank\" (apex attention) uses no causal mask: every token attends to all six tokens. The paragraph above it says that attention lets a token collect information \"from earlier tokens\"."
+  },
+  {
+   "chapter": "ai-inference",
+   "place": "practice",
+   "text": "The project aiinf-project asks to use the lab to predict the speed limit for a 4-billion-weight model. The lab llmfit has no 4-billion entry (1.5, 3, 8, 14, 32 and 70)."
   }
  ],
  "questions": [
-  "The experiment column in ai-rag/answer: four of the six cells come from the old table of ai-foundations. The cells for \"In the top 50, not in the top 5\" and \"It quotes last year's rule\" had no counterpart; they restate the cause in the same row as an action.",
+  "The experiment column in ai-rag/answer: four of the six cells come from the old table of ai-foundations. The cells for \"In the top 50, not in the top 5\" and \"It quotes last year's rule\" had no counterpart; they turn the cause in the same row into an action.",
   "W.aigguf in src/ws-9-ai-a.js has no user now. It is left in place. The calculation behind it (__aiviz.gguf) is still tested by parity() in test/aiviz.py.",
-  "The project \"Choose a model for a local budget\" stands in ai-inference/practice and says \"a model already installed\". The installation is the next section, as for the project \"Measure your own machine\". The text of the project is unchanged."
+  "The project \"Choose a model for a local budget\" stands in ai-inference/practice and says \"a model already installed\". The installation is the next section, as for the project \"Measure your own machine\". The text of the project is unchanged.",
+  "For Gotti: merging the lab aigguf into llmfit loses the free field for available memory and the settings of exactly 4 bits and 7 billion weights (llmfit offers \"4-bit (about 4.5 with scales)\" and no 7-billion model). Is that acceptable?"
  ],
  "phase4": [
   "The subsection \"Account for the first token and the thousandth\" stands in ai-inference/cache now and is about the size of the cache; a title could say so.",
@@ -101,7 +118,7 @@
  ],
  "times": {
   "ai-foundations": "120 -> 70",
-  "ai-transformer": "110 -> 80",
+  "ai-transformer": "110 -> 85",
   "ai-inference": "95 -> 75",
   "ai-rag": "105 -> 75"
  }
