@@ -50,6 +50,15 @@ blocks = [
     print(f"50 calls without cache {calls * 9800 * full:9,.0f}   with cache {9800 * write + (calls - 1) * 9800 * read:9,.0f}")
     '''),
     P('Put what never changes first: rules, tool descriptions, documents. Put the date, the user’s name and the question last. Keep lists in a fixed order. This is the cheapest optimisation there is, and one timestamp at the top of a prompt undoes it. The price ratios in the example are typical. Look up those of your provider.'),
+    H3('Account for the first token and the thousandth'),
+    P('Each generated token adds its own keys and values, so the cache grows from the first token to the thousandth. Take a model with 32 layers, 8 key-value heads and keys of width 128.'),
+    RUN('''
+    layers, heads, width = 32, 8, 128
+    per_token = 2 * layers * heads * width * 2
+    for length in (2048, 4096, 8192):
+        print(length, per_token * length // 2**20, "MiB")
+    ''', '2048 256 MiB\n4096 512 MiB\n8192 1024 MiB'),
+    P('The first factor of two counts keys and values. The last counts bytes per stored number. Now take 7 billion weights in 4 bits with 4,096 tokens of context. The raw weights need 3.5 billion bytes, about 3.26 GiB, and this cache adds 0.50 GiB. Let two independent chats share the weights. Which of the two numbers doubles?'),
     H2('Fewer bits', 'quantise'),
     P('Weights are trained with 16 bits. Rounded to 4 bits they take a quarter of the space and, by the rule from the beginning, can be read four times as fast. What does the rounding cost? Each small group of weights gets its own scale, and each weight is stored as one of sixteen steps on it.'),
     LAB('quantize', 'Go from 8 bits to 4 and then to 2, and watch the arrows from each weight to its nearest step grow. Then add the outlier: one large weight stretches the scale, and all the small ones collapse to zero.'),
@@ -71,28 +80,18 @@ blocks = [
         print(f"{bits} bits: error {error(bits, 4096):6.1%} with one scale for all, {error(bits, 32):6.1%} with a scale for every 32")
     '''),
     P('With one scale per 32 weights the outlier harms only its neighbours. The price is the extra scales, which is why “4-bit” files take about 4.5 bits per weight. As a rule of thumb, 8 bits are hard to tell from the original, 4 bits are a good bargain, and below 3 bits a smaller model with more bits is usually the better choice. Test it on your own questions, and include rare names, numbers and long contexts. That is where rounding shows first.'),
-    H2('Check an open-weight file', 'gguf'),
-    P('GGUF packages model tensors and typed key-value metadata. Its header has a magic number, format version, tensor count and metadata count. The metadata can describe architecture and tokenisation. Tensor information records shape, type and offset. Validate lengths and offsets before you read arbitrary data. See [File Formats](#formats) for the same binary-reading habits.'),
-    P('Quantisation encodes weights with fewer bits per parameter. The raw estimate is parameters × bits ÷ 8; block scales, tensor alignment, metadata and non-quantised tensors add overhead. During inference leave space for the runtime and the key/value cache, which grows with context length, layer count and model layout. A model can fit on disk and still exceed available RAM or VRAM.'),
-    WIDGET('aigguf'),
-    H3('Account for the first token and the thousandth'),
-    P('During **prefill** the model processes the prompt and builds stored keys and values. During **decode**, a new query can reuse those entries instead of recomputing every earlier key and value. Each generated position adds to the cache. Long prompts can make the wait for the first token noticeable, even when the subsequent text arrives quickly.'),
-    RUN('''
-    layers, heads, width = 32, 8, 128
-    per_token = 2 * layers * heads * width * 2
-    for length in (2048, 4096, 8192):
-        print(length, per_token * length // 2**20, "MiB")
-    ''', '2048 256 MiB\n4096 512 MiB\n8192 1024 MiB'),
-    P('The first factor of two counts keys and values. The last counts bytes per stored number. Set the memory lab to 7 billion parameters at 4 bits and a 4,096-token context. Raw weights need 3.5 billion bytes, about 3.26 GiB. Add 0.50 GiB for this cache. Compare that subtotal with two simultaneous independent sequences sharing weights. Which quantity doubles?'),
     H3('Where precision goes'),
-    P('A tiny quantiser stores a signed integer and a scale. With a step of 0.25, the number 0.68 rounds to code 3. Reconstruct it as `3 × 0.25 = 0.75`. Large steps make small values indistinguishable. Small steps can force large values to the end of a limited range.'),
+    P('One weight at a time shows both ways to lose. A tiny quantiser stores a signed integer and a scale. With a step of 0.25, the number 0.68 rounds to code 3. Reconstruct it as `3 × 0.25 = 0.75`. Large steps make small values indistinguishable. Small steps can force large values to the end of a limited range.'),
     RUN('''
     for step in (0.25, 0.1):
         for w in (0.03, 0.68, 1.6):
             code = max(-8, min(7, round(w / step)))
             print(step, w, code, round(code * step, 2))
     ''', '0.25 0.03 0 0.0\n0.25 0.68 3 0.75\n0.25 1.6 6 1.5\n0.1 0.03 0 0.0\n0.1 0.68 7 0.7\n0.1 1.6 7 0.7'),
-    P('With the finer step, 0.68 is closer but 1.6 clips to 0.7. Real formats can assign different scales to blocks, reserve higher precision for selected tensors and pack codes into bytes. Evaluate quality on your own prompts alongside throughput and peak memory.'),
+    P('With the finer step, 0.68 is closer but 1.6 clips to 0.7. Real formats also keep higher precision for selected tensors and pack the codes into bytes. Measure throughput and peak memory as well as quality.'),
+    H2('Check an open-weight file', 'gguf'),
+    P('GGUF packages model tensors and typed key-value metadata. Its header has a magic number, format version, tensor count and metadata count. The metadata can describe architecture and tokenisation. Tensor information records shape, type and offset. Validate lengths and offsets before you read arbitrary data. See [File Formats](#formats) for the same binary-reading habits.'),
+    P('The multiplication under [Will it fit](#ai-inference/fit), weights × bits ÷ 8, gives only the raw size. Block scales, tensor alignment, metadata and tensors that are not quantised add to it. While the model runs, leave space for the runtime and the key-value cache, which grows with context length, layer count and model layout. A model can fit on disk and still exceed the available RAM or VRAM.'),
     H2('Guess ahead and check', 'speculative'),
     P('Reading is fast and writing is slow. So let a small, quick model write a guess for the next few tokens, and let the large one **read** the guess, all at once. Wherever it agrees, those tokens are finished. At the first disagreement its own token is used, and the guessing starts again from there.'),
     LAB('specdecode', 'Mark some guesses as wrong and count the tokens gained per pass. A bad guesser costs little. A good one doubles or triples the speed. The text is the same in both cases.'),
@@ -185,22 +184,24 @@ blocks = [
     ollama serve &                       # or start the app
     ollama run --verbose qwen3:4b "Explain what a subnet mask does in two sentences."
     ollama ps                            # loaded models, their size, and whether they run on the GPU
+    ollama list                          # the models already on your disk
+    llama-cli --help                     # optional: only if you have installed llama.cpp
     '''),
     P('`--verbose` prints two rates at the end: “prompt eval rate” for reading and “eval rate” for writing. Model names change every few months. The [library](https://ollama.com/library) lists what is available, and the tags of each model name the number of weights and bits. For a server with many users look at vLLM, whose authors describe the paged cache in [their paper](https://arxiv.org/abs/2309.06180).'),
-    SH('ollama list\nllama-cli --help'),
-    P('Use llama.cpp, Ollama or LM Studio on your own machine. Model families use different prompt templates and terms. The [Claude Help Center](https://support.claude.com/en) describes model access and usage limits. The [Claude model configuration docs](https://code.claude.com/docs/en/model-config) describe model selection for Claude Code.'),
+    P('Ollama, llama.cpp and LM Studio all run models on your own machine. Model families use different prompt templates and terms. The [GGUF layout](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md) shows where a file keeps its counts and tensor descriptors.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
     P('The language models so far wrote one token after another. Pictures are made in another way. Next: [Images from Noise: Diffusion and Vision](#ai-images) starts with nothing but noise and removes it step by step. After it, [AI APIs](#ai-apis) talks to models that run on somebody else’s machine.'),
 ]
 
 CHAPTER = chapter('ai-inference', 'Running Models: Memory, Speed and Cost',
-                  'Predict whether a model fits and how fast it can be, then measure it on your own machine.', 'ai-transformer', 95,
-                  ['Estimate memory and speed from two numbers', 'Order a prompt so that it can be cached', 'Explain quantisation and speculative decoding', 'Measure reading and writing speed'],
+                  'Predict whether a model fits and how fast it can be, then measure it on your own machine.', 'ai-transformer', 75,
+                  ['Estimate memory and speed from two numbers', 'Order a prompt so that it can be cached', 'Explain quantisation and speculative decoding', 'Measure reading and writing speed', 'Read and size a GGUF file'],
                   blocks, [('time to first token', 'how long a model reads before it starts to write'),
                            ('prefill and decode', 'the two phases of a request: reading the whole prompt side by side, then writing token after token'),
                            ('key-value cache', 'the stored keys and values of all tokens read so far'),
                            ('prompt caching', 'reusing the work done for an identical beginning of a prompt'),
                            ('quantisation', 'storing weights in fewer bits with a scale per small group'),
+                           ('GGUF', 'a binary container with model metadata and tensor descriptions and data'),
                            ('speculative decoding', 'letting a small model guess and a large one check several tokens at once'),
                            ('continuous batching', 'filling a free place in a running group after every token'),
                            ('memory bandwidth', 'how many bytes per second can be read from memory')],

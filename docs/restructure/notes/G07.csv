@@ -1,0 +1,40 @@
+item,kind,from,to,action,reason
+e62408121f38,paragraph,ai-foundations/tokens,ai-foundations/tokens,merged,"C12: same paragraph, opened by two sentences and a link that say what retrieval is, since the section on retrieval has left"
+5aafc6b91784,paragraph,ai-foundations/embedding-space,ai-foundations/embedding-space,merged,"Same paragraph, and it now defines embedding, which the moved section on attention did"
+bd9d75afcff9,paragraph,ai-foundations/attention,ai-transformer/path,merged,"C12: embedding rows, positions and layers are explained in path and position; the sentence A blue kite flies leads in the invented head"
+31e68a3230e8,code,ai-foundations/attention,ai-transformer/path,merged,"C12: the drawing in path shows the same steps from token IDs to scores, with more detail"
+2ffb9855796f,paragraph,ai-foundations/attention,ai-transformer/attention,merged,"C12: query, key and value are in the first paragraph there; learned projections and the square root of the key width are a new paragraph"
+98c5d532de5f,paragraph,ai-foundations/attention,ai-transformer/attention,merged,C12: leads in the same lab; says in itself what the sentence A blue kite flies is for
+42da79ad19f5,paragraph,ai-foundations/attention,ai-transformer/attention,merged,"C12: same paragraph on the mask, naming the dashes of the lab as the triangle"
+8724869be315,code,ai-foundations/attention,ai-transformer/attention,merged,C12: a second softmax program on one row; the program there computes the same for three tokens
+bdb3d8474cad,paragraph,ai-foundations/attention,ai-transformer/attention,merged,C12: the trick with the largest score and the case of equal scores are told on the program that stays
+770db0732c6d,paragraph,ai-foundations/attention,ai-transformer/attention,merged,"C12: several heads, the work per position, residual connections and normalisation are one paragraph there; that one coloured cell explains nothing is the box Attention is not an explanation"
+ae5459b3d976,paragraph,ai-foundations/contextual-meaning,ai-transformer/why-stack-layers,merged,C12: information that moved earlier and a watched token that adds nothing are in the box Attention is not an explanation; the test with one changed clue and several phrasings stays
+357e4b3bdb43,paragraph,ai-foundations/sampling,ai-foundations/sampling,merged,"C12: the diagram it pointed back to has left, so it says where the score comes from and links ai-transformer and softmax in ml-linear"
+020e7955dec2,paragraph,ai-foundations/retrieval,ai-rag,merged,C12: the opening of ai-rag makes the same case with a rental car; expensive and hard to audit went into it
+7654fbab49b1,code,ai-foundations/retrieval,ai-rag/pipeline,merged,C12: the drawing of the whole pipeline contains these steps; checking the quote is in ai-rag/answer
+35698776bcb2,paragraph,ai-foundations/retrieval,ai-rag/search,merged,"C12: the first step of Two ways to search, above the same program"
+13e15130f4d7,paragraph,ai-foundations/retrieval,ai-rag/search,merged,"C12: the tie stays; embedding search, the link to Data Mining and opening against closing times are in the next paragraph"
+540cfffd078a,table,ai-foundations/retrieval,ai-rag/answer,merged,"C12: its experiments are a fourth column of the table of symptoms, whose rows match"
+142c23e5c6de,paragraph,ai-foundations/retrieval,ai-rag/evaluate,merged,"C12: the three separate scores went to evaluate, the link to the paper to pipeline"
+d8ee98b0137b,paragraph,ai-foundations/gguf,ai-inference/gguf,merged,C12: quantisation is explained in quantise and the multiplication in fit; the overhead and what needs memory beside the weights stay
+cbfc28bff527,lab,ai-foundations/gguf,ai-inference/fit,merged,C12: the lab llmfit estimates weights and cache with the same cache formula
+a59fde49ff3f,paragraph,ai-foundations/gguf,ai-inference/phases,merged,"C12: prefill and decode are explained in phases, the reuse of keys and values in cache"
+25f18c1ca619,paragraph,ai-foundations/gguf,ai-inference/account-for-the-first-token-and-the-thousandth,merged,"C12: the same numbers and the same question, without the lab aigguf"
+919da841f808,paragraph,ai-foundations/gguf,ai-inference/where-precision-goes,merged,C12: same paragraph with one sentence that ties it to quantise
+6836e90f4882,paragraph,ai-foundations/gguf,ai-inference/where-precision-goes,merged,C12: a scale for every block is said in quantise; the rest stays
+ai-foundations-check,checkpoint,ai-foundations/practice,ai-foundations/practice,changed,C12: the questions on GGUF and on runtime memory went to aiinf-check
+5842f7e6119e,code,ai-foundations/real,ai-inference/real,merged,"C12: both commands are in the block there, llama-cli marked as optional"
+78c46823fbda,paragraph,ai-foundations/real,ai-inference/real,merged,"C12: the runtimes, templates and terms are there; the two Claude links went to ai-foundations/reading"
+59b38d62a4ca,paragraph,ai-foundations/reading,ai-transformer/real,merged,C12: the reading tip on the paper stands with the attention it is about
+22503ea01540,paragraph,ai-foundations/reading,ai-foundations/reading,merged,"C12: the GGUF layout went to ai-inference/real, the two Claude links came from the old real section"
+81e08e39428e,paragraph,ai-transformer/attention,ai-transformer/attention,merged,"C12: cut in two, and takes what the moved section said on the largest score, heads, residual connections and normalisation"
+aiinf-check,checkpoint,ai-inference/practice,ai-inference/practice,changed,C12: two questions from ai-foundations-check
+939f39506a3f,code,ai-inference/real,ai-inference/real,merged,"C12: same block, with ollama list and llama-cli from ai-foundations"
+17d258e50adb,paragraph,ai-rag,ai-rag,merged,"C12: same opening, with the two reasons against retraining from ai-foundations"
+d34db259688d,paragraph,ai-rag/pipeline,ai-rag/pipeline,merged,"C12: same paragraph, with the link to the original paper"
+8b4095c7a147,paragraph,ai-rag/chunks,ai-rag/chunks,merged,"C12: same paragraph, with the stable ID that ai-foundations asked for"
+49345720cab9,paragraph,ai-rag/search,ai-rag/search,merged,"C12: same paragraph, with the link to Data Mining and the confusion of opening and closing"
+25bb64ac77c2,table,ai-rag/answer,ai-rag/answer,merged,C12: the same table with a column of experiments
+prefill,term,ai-foundations,ai-inference,merged,C12: ai-inference has the term prefill and decode
+kv cache,term,ai-foundations,ai-inference,merged,C12: ai-inference has the term key-value cache

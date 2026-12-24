@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('“How long may I keep the rental car?” The answer is in a PDF on a file server. The model has never seen it. You cannot retrain a model for every PDF, and you cannot paste ten thousand of them into the prompt. So you search first, paste in the three passages that look most promising, and ask the model to answer from them. This is **retrieval-augmented generation**, RAG. The generation half is easy. This chapter is about the other half, because when such a system gives a wrong answer, the search is usually to blame.'),
+    P('“How long may I keep the rental car?” The answer is in a PDF on a file server. The model has never seen it. Retraining a model each time a PDF changes would be expensive and hard to audit, and you cannot paste ten thousand PDFs into the prompt. So you search first, paste in the three passages that look most promising, and ask the model to answer from them. This is **retrieval-augmented generation**, RAG. The generation half is easy. This chapter is about the other half, because when such a system gives a wrong answer, the search is usually to blame.'),
     H2('The whole pipeline', 'pipeline'),
     ASCII('''
     before anybody asks                        for every question
@@ -15,19 +15,13 @@ blocks = [
     index: words  +  index: vectors                             prompt: rules + passages + question ──▶ answer
                                                                                                         with sources
     '''),
-    P('Each arrow can lose the answer. Work through them from the left, because no later step can bring back what an earlier one dropped.'),
-    H2('Find a passage before answering', 'retrieval'),
-    P('Suppose a club changes the closing time for its kite workshop every winter. Training a model again for each timetable edit would be expensive and difficult to audit. Instead, store each paragraph with a stable ID, retrieve a few likely matches and include their text in the question. This arrangement is called retrieval-augmented generation, or RAG.'),
-    ASCII('''
-    question → search index → ranked passages
-        │                           │
-        └─────────→ prompt ←────────┘
-                      ↓
-               answer + source ID
-                      ↓
-                verify the quote
-    '''),
-    P('Start with a search you can inspect. Count distinct words shared with the question and return both the score and the original line. Guess which result will rank first. Then change the question to `winter kite workshop` and inspect the tie.'),
+    P('Each arrow can lose the answer. Work through them from the left, because no later step can bring back what an earlier one dropped. The [original retrieval-augmented generation paper](https://arxiv.org/abs/2005.11401) describes a learned retriever and generator.'),
+    H2('Cut without cutting the answer', 'chunks'),
+    P('Documents are cut into pieces for two reasons: a piece about one thing is easier to find than a file about forty, and you pay for everything you paste. Cut too finely and an answer falls into two pieces, neither of which makes sense.'),
+    WIDGET('chunker'),
+    P('Good cuts follow the document: headings, paragraphs, table rows. Give every piece a stable ID and what it needs to stand alone, above all the title of the document and of the section. “The limit is 30 days” is worthless. “Travel policy › Rental cars › The limit is 30 days (valid from 1 March)” can be found, understood and quoted. Never cut through a table without repeating its header.'),
+    H2('Two ways to search', 'search'),
+    P('Start with a search you can inspect. Count the distinct words that a piece shares with the question and return both the score and the original line. Guess which line will rank first. Then change the question to `winter kite workshop` and inspect the tie.'),
     RUN('''
     rows = {
         "A": "summer kite workshop closes at 18",
@@ -42,20 +36,8 @@ blocks = [
     for score, key in sorted(ranked, reverse=True):
         print(key, score, rows[key])
     ''', 'B 4 winter kite workshop closes at 16\nC 3 winter kite workshop opens at 10\nA 3 summer kite workshop closes at 18'),
-    P('On a tie, the code orders by descending ID. That tie-breaker is repeatable and carries no evidence about relevance. Try “When does the cold season session finish?” The meaning is close but word overlap is poor. An embedding search can recover related wording by comparing vectors as in [Data Mining](#datamining/text). It can also confuse opening and closing times.'),
-    TABLE(['Observation', 'Inspect first', 'One controlled experiment'], [
-        ['The winter row never reaches the prompt', 'Index version, chunk boundaries and top results', 'Search for the exact row ID'],
-        ['The right row is present but the answer says 18', 'How the model selected a season', 'Supply just the winter row and ask again'],
-        ['The answer says 16 but cites A', 'Whether the citation supports the fact', 'Compare the quoted words with the cited line'],
-        ['No row mentions Sundays', 'What the assistant does without evidence', 'Ask a Sunday question and expect a request for more information'],
-    ]),
-    P('Keep separate scores for finding the right paragraph, answering correctly given that paragraph and attaching a supporting citation. Improving the model might have little effect on an index that still contains last winter’s timetable. The [original retrieval-augmented generation paper](https://arxiv.org/abs/2005.11401) describes a learned retriever and generator. This small example isolates the retrieval step.'),
-    H2('Cut without cutting the answer', 'chunks'),
-    P('Documents are cut into pieces for two reasons: a piece about one thing is easier to find than a file about forty, and you pay for everything you paste. Cut too finely and an answer falls into two pieces, neither of which makes sense.'),
-    WIDGET('chunker'),
-    P('Good cuts follow the document: headings, paragraphs, table rows. Give every piece what it needs to stand alone, above all the title of the document and of the section. “The limit is 30 days” is worthless. “Travel policy › Rental cars › The limit is 30 days (valid from 1 March)” can be found, understood and quoted. Never cut through a table without repeating its header.'),
-    H2('Two ways to search', 'search'),
-    P('**Word matching** looks for pieces that contain the words of the question and gives more weight to rare ones. Its standard formula is called BM25 and it is thirty years old. **Embedding search** turns question and pieces into vectors and looks for pieces that point in nearly the same direction, so that “phone” can find “handset”. Try both on twenty real passages. The vectors come from a real model and were computed in advance.'),
+    P('On a tie, the code orders by descending ID. That tie-breaker is repeatable and carries no evidence about relevance. Try “When does the cold season session finish?” The meaning is close but the word overlap is poor. Two methods go further.'),
+    P('**Word matching** looks for pieces that contain the words of the question and gives more weight to rare ones. Its standard formula is called BM25 and it is thirty years old. **Embedding search** turns question and pieces into vectors and looks for pieces that point in nearly the same direction, so that “phone” can find “handset”. It compares the vectors as in [Data Mining](#datamining/text), and it can confuse opening and closing times. Try both on twenty real passages. The vectors come from a real model and were computed in advance.'),
     WIDGET('ragbench'),
     TABLE(['Try', 'And find out'], [
         ['“E1024” with k = 1', 'Which method confuses two error codes that differ in the order of two digits?'],
@@ -111,15 +93,6 @@ blocks = [
     P('Another approach leaves the searching to the model. Give it a search tool and let it try words, read results, and search again. This “agentic” search costs more time and handles questions with several steps, such as “which of our suppliers has the longest notice period?”. For source code, plain text search driven by a model works surprisingly well.'),
     H2('Answer with sources, or not at all', 'answer'),
     P('The prompt in the lab contains two sentences that matter more than they seem: *name the one you used* and *if they do not contain the answer, say so*. Then check in code. Does the cited number exist? Does the quoted sentence occur in that passage? An answer whose source does not support it should not reach the reader.'),
-    TABLE(['Symptom', 'Look at', 'Usual cause'], [
-        ['The right piece is not in the top 50', 'search', 'no title in the piece, wrong language, only one search method'],
-        ['It is in the top 50, not in the top 5', 'ranking', 'no reranker, k too small'],
-        ['It is in the prompt, and the answer is wrong', 'generation', 'contradicting pieces, old versions, cut table'],
-        ['The answer is right and the source is wrong', 'citations', 'not checked in code'],
-        ['It answers a question the documents do not cover', 'threshold', 'nearest neighbour taken for relevant'],
-        ['It quotes last year’s rule', 'documents', 'nobody removed the old PDF'],
-    ]),
-    P('The last row is the most common in practice and has nothing to do with AI. Somebody has to own the documents.'),
     EX('ai-foundations-ex-cite', 'Verify a verbatim citation', 'py',
        'Given a source dictionary mapping IDs to text, return True only if the ID exists and the supplied quote contains a non-whitespace character and occurs verbatim in that source. Comparison is case-sensitive.',
        '''
@@ -135,8 +108,18 @@ blocks = [
            assert supports(rows,key,text) is False
        ''',
        hints=['`quote.strip()` is empty if the quote consists only of spaces.', '`quote in rows[key]` looks for the literal text. Check first that the ID exists.']),
+    TABLE(['Symptom', 'Look at', 'Usual cause', 'One controlled experiment'], [
+        ['The right piece is not in the top 50', 'search', 'no title in the piece, wrong language, only one search method', 'Search for the ID of the right piece. Check the version of the index and where the piece was cut.'],
+        ['It is in the top 50, not in the top 5', 'ranking', 'no reranker, k too small', 'Raise k, or add a reranker, and compare the positions.'],
+        ['It is in the prompt, and the answer is wrong', 'generation', 'contradicting pieces, old versions, cut table', 'Put only the right piece in the prompt and ask again.'],
+        ['The answer is right and the source is wrong', 'citations', 'not checked in code', 'Compare the quoted words with the cited passage.'],
+        ['It answers a question the documents do not cover', 'threshold', 'nearest neighbour taken for relevant', 'Ask such a question. The answer should say so, or ask for more information.'],
+        ['It quotes last year’s rule', 'documents', 'nobody removed the old PDF', 'Search for the rule and count the versions that come back.'],
+    ]),
+    P('The last row is the most common in practice and has nothing to do with AI. Somebody has to own the documents.'),
     H2('Measure the search on its own', 'evaluate'),
     P('Write down thirty real questions and, for each, the piece that answers it. Include some that cannot be answered. Two numbers then tell you most of what you need. **Recall at k**: for how many questions is the right piece among the first k? **Mean reciprocal rank**: how far up is it? Both need no language model, cost nothing, and run in a second after every change.'),
+    P('Those numbers judge the search alone. Keep separate scores for finding the right piece, for answering correctly when the prompt holds that piece, and for attaching a source that supports the answer. A better model does little for an index that still holds last year’s rule.'),
     EX('airag-ex-metrics', 'Recall and reciprocal rank', 'py',
        'Write `evaluate(results, gold, k)`. `results` maps each question to its ranked list of piece IDs, `gold` maps it to the set of IDs that answer it. Return `(recall_at_k, mrr)`. For the reciprocal rank take the first correct piece anywhere in the list, and 0 if there is none.',
        '''
@@ -231,8 +214,8 @@ blocks = [
 ]
 
 CHAPTER = chapter('ai-rag', 'Retrieval: Answer from Your Own Documents',
-                  'Find the passage that answers the question, prove that you found it, and know when there is none.', 'ai-context', 105,
-                  ['Cut documents without losing answers', 'Combine word matching and embeddings', 'Measure retrieval without a language model', 'Build a hybrid search in one SQLite file'],
+                  'Find the passage that answers the question, prove that you found it, and know when there is none.', 'ai-context', 75,
+                  ['Cut documents without losing answers', 'Combine word matching and embeddings', 'Measure retrieval without a language model', 'Check in code that a quoted source holds the quote', 'Build a hybrid search in one SQLite file'],
                   blocks, [('RAG', 'searching for passages and giving them to a model to answer from'),
                            ('chunk', 'a piece of a document that is indexed and retrieved as a unit'),
                            ('BM25', 'a word-matching score that rewards rare words and discounts length'),
