@@ -707,7 +707,7 @@ blocks = [
     P("Start a transfer through a WireGuard tunnel on its default port and the capture shows only UDP packets of the same sizes: the content is opaque to anyone on the network."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [Switching and Routing](#routing) shows how packets find their way through the networks your tunnel crosses. Then [Troubleshooting a Network](#troubleshoot) gives you a method for finding which layer is broken, including MTU and DNS faults. You can now say what a VPN hides, build a WireGuard tunnel and check it for leaks.'''),
+    P('''Next: [Switching and Routing](#routing) shows how packets find their way through the networks your tunnel crosses. Then [Troubleshooting a Network](#troubleshoot) gives you a method for finding which layer is broken, including MTU and DNS faults. You already met [Wireshark](#wireshark), which lets you see a tunnel from the outside, and [Nmap](#nmap), which can scan what the tunnel exposes. You can now say what a VPN hides, build a WireGuard tunnel and check it for leaks.'''),
 ]
 
 terms = [

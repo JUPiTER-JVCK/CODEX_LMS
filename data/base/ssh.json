@@ -383,7 +383,7 @@
   },
   {
    "t": "p",
-   "text": "Four commands do the daily work. `ssh-keygen` makes and inspects keys and looks hosts up in `known_hosts`. `ssh-agent` holds unlocked private keys in memory. `ssh-add` loads a key into that agent, lists what it holds, or removes keys. `ssh-copy-id` appends a public key to a remote `authorized_keys` and sets safe permissions. The cards are in [Keys and the agent](#ssh/ref-agent)."
+   "text": "Four commands do the daily work. `ssh-keygen` makes and inspects keys and looks hosts up in `known_hosts`. Without `-f` it offers `~/.ssh/id_ed25519`; never accept an overwrite of that file. `-R` removes the key, not the problem: check why the host key changed before you delete the old entry. `ssh-agent` holds unlocked private keys in memory. Anyone with root on a machine that received a forwarded agent can use that agent, so prefer `ProxyJump` to `-A`. `ssh-add` loads a key into that agent, lists what it holds, or removes keys. `ssh-copy-id` appends a public key to a remote `authorized_keys` and sets safe permissions. With no `-i`, `ssh-copy-id` may install a key you did not intend, so always name the file. The cards are in [Keys and the agent](#ssh/ref-agent)."
   },
   {
    "t": "h",
@@ -509,7 +509,7 @@
     },
     {
      "t": "p",
-     "text": "The same connection can carry tunnels (`-L`, `-R`, `-D`) next to or instead of a shell. Its exit status is the remote command's status, or 255 for an `ssh` failure.",
+     "text": "The same connection can carry tunnels (`-L`, `-R`, `-D`) next to or instead of a shell. Its exit status is usually the remote command's status. 255 usually means an `ssh` failure, but a remote command can also return 255.",
      "line": 3
     }
    ],
@@ -939,7 +939,7 @@
   },
   {
    "t": "p",
-   "text": "Servers on a private network are often reachable only via a **bastion** or jump host. `ProxyJump` (or `-J`) opens an SSH connection to the jump host, asks it to open a TCP connection to the target, and runs a *second, end-to-end encrypted* SSH session through that pipe. The jump host sees only ciphertext and never holds your keys.",
+   "text": "Servers on a private network are often reachable only via a **bastion** or jump host. `ProxyJump` (or `-J`) opens an SSH connection to the jump host, asks it to open a TCP connection to the target, and runs a *second, end-to-end encrypted* SSH session through that pipe. The jump host sees only ciphertext and never holds your keys, which is why it is safer than agent forwarding.",
    "line": 496
   },
   {
@@ -2107,7 +2107,7 @@
    ],
    "hints": [
     "The remote command goes after the host name, quoted.",
-    "`ssh` exits with the remote command's status; 255 means ssh itself failed."
+    "`ssh` usually exits with the remote command's status. 255 usually means ssh itself failed, but a remote command can also return 255."
    ],
    "solution": "ssh localhost hostname\nssh localhost 'exit 3'; echo $?\nssh localhost false; echo $?\nssh nohost.invalid true; echo $?",
    "why": [
@@ -2881,7 +2881,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [VPNs and Tunnels](#vpn) takes the tunnel idea from SSH to whole networks: WireGuard, IPsec and OpenVPN, and what each one hides and reveals. After that, [Switching and Routing](#routing) shows how those packets find a way.",
+   "text": "Next: [VPNs and Tunnels](#vpn) takes the tunnel idea from SSH to whole networks: WireGuard, IPsec and OpenVPN, and what each one hides and reveals. After that, [Switching and Routing](#routing) shows how those packets find a way. Later, [Troubleshooting a network](#troubleshoot) puts every tool from this part to work on one question: where exactly is it broken?",
    "line": 1113
   }
  ],
