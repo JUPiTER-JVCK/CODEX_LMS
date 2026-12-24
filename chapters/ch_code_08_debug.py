@@ -295,10 +295,16 @@ terms = [
 
 CHAPTER = chapter('code-debug', 'Errors and Debugging',
                   'The three kinds of problem, reading error messages, the off-by-one error, a method for finding bugs, and tests that catch them for you',
-                  'code-dicts', 80,
+                  'code-dicts', 85,
                   ['Tell syntax errors, runtime errors and logic bugs apart',
                    'Read a Python or JavaScript error message and find the line it names',
                    'Recognise and fix an off-by-one error',
                    'Use the debugging loop: reproduce, shrink, guess, look, fix',
                    'Write a small assert-based test that catches a bug'],
-                  blocks, terms, level='basics', part='code', file='11.08-code-debug.gm')
+                  blocks, terms, level='basics', part='code', file='11.08-code-debug.gm',
+                  needs=['code-loops', 'code-funcs', 'code-lists'],
+                  summary=['A syntax error stops a program before it starts, a runtime error stops it at one line, and a logic bug lets it finish with a wrong answer and no message.',
+                           'Read a Python error message from the bottom up: the last line says what went wrong, and the lines above it say where.',
+                           'An off-by-one error is a count that goes one step too far or stops one step too soon, so test the smallest, the biggest and the empty case.',
+                           'To find a bug, reproduce it, shrink the program, make a specific guess, look at the values, and fix one thing at a time.',
+                           'A test calls your function with a known input and complains when the answer is wrong. `assert` stops a Python program; `console.assert` in JavaScript only reports the failure.'])

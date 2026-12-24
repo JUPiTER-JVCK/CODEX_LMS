@@ -264,10 +264,16 @@ terms = [
 
 CHAPTER = chapter('code-capstone', 'Capstone: Bit’s Delivery Run',
                   'Use every idea from Bit’s chapters together: three delivery runs for Bit and a small project that builds a delivery report with a class, a list, a dictionary and tests',
-                  'code-objects', 70,
+                  'code-objects', 60,
                   ['Break a job into pieces and map each piece to a tool you know',
                    'Combine loops, decisions, sensors and functions to solve a task that works on many maps',
                    'Build a small program with a class, a list of dictionaries, a counting dictionary and tests',
                    'Say where each idea appears in the shell, in Python and in JavaScript',
                    'Choose what to learn next'],
-                  blocks, terms, level='basics', part='code', file='11.10-code-capstone.gm')
+                  blocks, terms, level='basics', part='code', file='11.10-code-capstone.gm',
+                  needs=['code-funcs', 'code-dicts', 'code-objects'],
+                  summary=['A program is planned before it is written: decide what the pieces are, build and test them one by one, then put them together.',
+                           'A `while` loop with a sensor works on a corridor of any length, a `for` loop repeats a whole trip, and small functions such as `walk(n)` keep the program short.',
+                           'A report needs no robot: a class keeps the deliveries, a dictionary counts them by status, and a test checks the counts.',
+                           'When a run goes wrong, step through it and find the first step that differs from what you predicted.',
+                           'The same few ideas return in the shell, in Python and in JavaScript under other spellings.'])
