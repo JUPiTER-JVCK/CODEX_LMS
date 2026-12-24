@@ -2359,13 +2359,25 @@
      "attrs": {
       "name": "backup.zsh"
      },
-     "code": "#!/bin/zsh\n# backup.zsh - tar a folder into a dated archive and keep only the newest N\n# Usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]\nsetopt ERR_EXIT NO_UNSET PIPE_FAIL\n\nsrc=${1:?usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]}\ndest=${2:-$HOME/backups}\nkeep=${3:-5}\n\n[[ -d $src ]] || { print -u2 \"backup: $src is not a directory\"; exit 1 }\n[[ $keep == <-> && $keep -ge 1 ]] || { print -u2 \"backup: KEEP must be a positive integer\"; exit 1 }\nmkdir -p $dest\n\nname=${src:A:t}                                  # absolute path, then last component\nstamp=$(date +%Y%m%d-%H%M%S)\narchive=$dest/$name-$stamp.tgz\n\ntrap 'rm -f $archive; print -u2 \"backup: interrupted, removed partial archive\"' INT TERM\ntar -czf $archive -C ${src:A:h} $name\ntrap - INT TERM\nprint \"created $archive ($(du -h $archive | awk '{print $1}'))\"\n\n# rotation: list this folder's archives newest first, delete everything after the first $keep\nold=($dest/$name-*.tgz(N.om[$((keep + 1)),-1]))\nif (( $#old )); then\n  rm -- $old\n  print \"removed ${#old} old archive(s)\"\nfi",
+     "code": "#!/bin/zsh\n# backup.zsh - tar a folder into a dated archive and keep only the newest N\n# Usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]\nsetopt ERR_EXIT NO_UNSET PIPE_FAIL\n\nsrc=${1:?usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]}\ndest=${2:-$HOME/backups}\nkeep=${3:-5}\n\n[[ -d $src ]] || { print -u2 \"backup: $src is not a directory\"; exit 1 }\n[[ $keep == <-> && $keep -ge 1 ]] || { print -u2 \"backup: KEEP must be a positive integer\"; exit 1 }\nmkdir -p $dest\n\nname=${src:A:t}                                  # absolute path, then last component\nstamp=$(date +%Y%m%d-%H%M%S)\narchive=$dest/$name-$stamp.tgz\n\ntrap 'rm -f $archive; print -u2 \"backup: interrupted, removed partial archive\"; exit 130' INT\ntrap 'rm -f $archive; print -u2 \"backup: terminated, removed archive\"; exit 143' TERM\ntar -czf $archive -C ${src:A:h} $name\ntrap - INT TERM\nprint \"created $archive ($(du -h $archive | awk '{print $1}'))\"\n\n# rotation: list this folder's archives newest first, delete everything after the first $keep\nold=($dest/$name-*.tgz(N.om[$((keep + 1)),-1]))\nif (( $#old )); then\n  rm -- $old\n  print \"removed ${#old} old archive(s)\"\nfi",
      "line": 1195
     },
     {
      "t": "p",
      "text": "`${src:A:t}` first makes the path absolute (`:A`) and then takes the last component (`:t`), so `backup.zsh .` still names the archive after the real folder. `tar -C dir name` changes into `dir` first, so the archive holds `name/...` rather than absolute paths.",
      "line": 1226
+    },
+    {
+     "t": "p",
+     "text": "The two `trap` lines look after a backup that is stopped half-way. Ctrl-C reaches `tar` as well as the script, because both run in the foreground. `tar` stops, the trap on `INT` removes the half-written archive, and `exit 130` ends the script (128 plus 2, the number of the signal)."
+    },
+    {
+     "t": "p",
+     "text": "`kill PID` sends `TERM` to the script alone. zsh waits until `tar` has finished before it runs the trap, so by then the new archive is complete. The script removes it all the same, because you told it to stop, and ends with 143 (128 plus 15)."
+    },
+    {
+     "t": "p",
+     "text": "The `exit` matters. Without it the script would carry on after the trap, report an archive that no longer exists and go on to the rotation, which deletes older, good ones. `trap - INT TERM` restores the default handling once `tar` has finished."
     },
     {
      "t": "h",
