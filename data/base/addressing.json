@@ -4,21 +4,33 @@
  "sub": "Read any IP address, mask or routing-table line and do the subnet maths in your head and in Python",
  "part": "found",
  "num": "",
- "time": 140,
+ "time": 143,
  "level": "core",
  "goals": [
   "Convert between dotted decimal, binary, hex and prefix-length forms of an address and a mask",
   "Compute network, broadcast, first, last and usable hosts with the magic-number method",
-  "Split a block with VLSM and summarize several blocks into one route",
+  "Split a block with VLSM and summarise several blocks into one route",
   "Predict which routing-table entry wins using longest-prefix match",
   "Read IPv6 addresses, and the netmask that macOS prints in hex",
   "Build ipcalc.py, a subnet calculator in pure maths and with the ipaddress module"
+ ],
+ "needs": [
+  "networks",
+  "computers",
+  "py-modules"
+ ],
+ "summary": [
+  "An IPv4 address is 32 bits. The mask, written as a prefix length, says which bits name the network and which name the host.",
+  "The network address is the address AND the mask. The broadcast address sets every host bit, and the usable hosts lie between them, except on a /31 and a /32.",
+  "The magic-number method finds the network, the broadcast and the usable range on paper. VLSM splits a block into pieces of different sizes, and summarisation joins aligned neighbours into one route.",
+  "When several routes match, the longest prefix wins. IPv6 uses the same idea with 128 bits, and a normal LAN is a /64.",
+  "Python's ipaddress module checks the same arithmetic. The next chapter reads the real addresses and masks from the Mac."
  ],
  "file": "04-addressing.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Every device on a network has to answer two questions before it can send anything: *is the destination on my own network, or must I hand the packet to a router?* and *which router?* Both answers come from arithmetic on addresses and masks, done in binary, by every host and every router, for every packet. In this chapter you will learn that arithmetic well enough to do it on paper, then let Python do it for you and check your work. You will end with a working subnet calculator.",
+   "text": "[How Networks Work](#networks) left one decision uncalculated: the mask decides whether a destination is local. Every device on a network has to answer two questions before it can send anything: *is the destination on my own network, or must I hand the packet to a router?* and *which router?* Both answers come from arithmetic on addresses and masks, done in binary, by every host and every router, for every packet. In this chapter you will learn that arithmetic well enough to do it on paper, then let Python do it for you and check your work. You will end with a working subnet calculator.",
    "line": 14
   },
   {
@@ -28,7 +40,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Open Terminal and run `ifconfig en0 | grep 'inet '`. `ifconfig` prints the settings of a network interface, and `grep` keeps the line with your IPv4 address. You will see something like `inet 192.168.1.23 netmask 0xffffff00 broadcast 192.168.1.255`. By the end of this chapter you will be able to say, from that one line, how many hosts the network holds, what its first and last usable addresses are, and why `broadcast` is what it is.",
+     "text": "Open Terminal and run `ifconfig en0 | grep 'inet '`. `en0` is the usual name of the Wi-Fi interface on a Mac laptop. `ifconfig` prints the settings of a network interface, and `grep` keeps the line with your IPv4 address. [See Your Own Network](#net-local) reads the rest of that output. You will see something like `inet 192.168.1.23 netmask 0xffffff00 broadcast 192.168.1.255`. By the end of this chapter you will be able to say, from that one line, how many hosts the network holds, what its first and last usable addresses are, and why `broadcast` is what it is.",
      "line": 1
     }
    ],
@@ -203,7 +215,7 @@
   },
   {
    "t": "p",
-   "text": "The inverted mask is called the **wildcard mask**. You will meet it in router access lists and OSPF configuration, where `0.0.0.63` means \"the last 6 bits may be anything\".",
+   "text": "The inverted mask is called the **wildcard mask**. You will meet it in router access lists and in OSPF (Open Shortest Path First, a routing protocol) configuration, where `0.0.0.63` means \"the last 6 bits may be anything\".",
    "line": 104
   },
   {
@@ -227,7 +239,7 @@
   },
   {
    "t": "p",
-   "text": "In the 1980s the line was fixed by the first bits of the address: **classful addressing** gave Class A (`0...`, /8), Class B (`10...`, /16) and Class C (`110...`, /24) networks. That wasted addresses badly, because an organization needing 300 hosts had to take a 65,534-host Class B. Since 1993 the line can fall on any bit, a scheme called **CIDR** (Classless Inter-Domain Routing, pronounced \"cider\"). You will still hear \"Class C\" used loosely for a /24, and some tools print it, but routers ignore classes entirely.",
+   "text": "In the 1980s the line was fixed by the first bits of the address: **classful addressing** gave Class A (`0...`, /8), Class B (`10...`, /16) and Class C (`110...`, /24) networks. That wasted addresses badly, because an organisation needing 300 hosts had to take a 65,534-host Class B. Since 1993 the line can fall on any bit, a scheme called **CIDR** (Classless Inter-Domain Routing, pronounced \"cider\"). You will still hear \"Class C\" used loosely for a /24, and some tools print it, but routers ignore classes entirely.",
    "line": 119
   },
   {
@@ -491,7 +503,7 @@
   },
   {
    "t": "p",
-   "text": "Not every address is routable on the public internet. Some blocks are reserved for particular jobs, and recognizing them at a glance is a daily skill: a `169.254` address in `ifconfig` tells you DHCP failed before you run a single test.",
+   "text": "Not every address is routable on the public internet. Some blocks are reserved for particular jobs, and recognising them at a glance is a daily skill: a `169.254` address in `ifconfig` tells you DHCP failed before you run a single test.",
    "line": 196
   },
   {
@@ -505,12 +517,12 @@
     [
      "`10.0.0.0/8`",
      "RFC 1918 private",
-     "16.7 million addresses; big organizations and VPNs"
+     "16.7 million addresses; big organisations and VPNs"
     ],
     [
      "`172.16.0.0/12`",
      "RFC 1918 private",
-     "`172.16.0.0` to `172.31.255.255`; Docker uses this range by default"
+     "`172.16.0.0` to `172.31.255.255`; Docker, a tool that runs containers, uses this range by default"
     ],
     [
      "`192.168.0.0/16`",
@@ -520,7 +532,7 @@
     [
      "`100.64.0.0/10`",
      "Carrier-grade NAT (RFC 6598)",
-     "your ISP's own private space; also used by Tailscale"
+     "your ISP's own private space; also used by Tailscale, a VPN"
     ],
     [
      "`127.0.0.0/8`",
@@ -558,7 +570,7 @@
   },
   {
    "t": "p",
-   "text": "**RFC 1918** addresses are free for anyone to use inside their own network and are never routed on the public internet. Your router performs **NAT** (Network Address Translation): it rewrites the private source address of outgoing packets to its single public address and keeps a table so replies find their way back. With CGNAT your ISP does the same trick a second time, which is why a home server behind it cannot accept incoming connections.",
+   "text": "**RFC 1918** addresses are free for anyone to use inside their own network and are never routed on the public internet. Your router performs **NAT** (Network Address Translation): it rewrites the private source address of outgoing packets to its single public address and keeps a table so replies find their way back. With CGNAT your ISP does the same trick a second time, which is why a home server behind it cannot accept incoming connections. [How Networks Work](#networks/nat) shows the rewrite and the table.",
    "line": 212
   },
   {
@@ -590,7 +602,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Splitting and joining: VLSM and summarization",
+   "text": "Splitting and joining: VLSM and summarisation",
    "id": "vlsm",
    "line": 235
   },
@@ -637,7 +649,7 @@
   },
   {
    "t": "p",
-   "text": "**Summarization** (also called route aggregation or supernetting) is the reverse: replacing several adjacent routes with one. It works only when the blocks are contiguous and the first one is aligned on the combined size. Four /24s starting at `192.168.0.0` collapse into `192.168.0.0/22`: two more bits become host bits, each /24 differs only in those bits.",
+   "text": "**Summarisation** (also called route aggregation or supernetting) is the reverse: replacing several adjacent routes with one. It works only when the blocks are contiguous and the first one is aligned on the combined size. Four /24s starting at `192.168.0.0` collapse into `192.168.0.0/22`: two more bits become host bits, each /24 differs only in those bits.",
    "line": 274
   },
   {
@@ -649,7 +661,7 @@
   },
   {
    "t": "p",
-   "text": "`192.168.1.0/24` through `192.168.4.0/24` do **not** summarize into one /22, because the run starts at `.1` instead of a multiple of 4. Summarization is how the internet's routing table stays at around a million entries instead of billions.",
+   "text": "`192.168.1.0/24` through `192.168.4.0/24` do **not** summarise into one /22, because the run starts at `.1` instead of a multiple of 4. Summarisation is how the internet's routing table stays at around a million entries instead of billions.",
    "line": 284
   },
   {
@@ -661,7 +673,7 @@
   },
   {
    "t": "p",
-   "text": "Every host has a **routing table**: a list of `destination prefix -> where to send it` entries. For each outgoing packet the kernel finds **every** entry whose prefix contains the destination address and picks the one with the **longest prefix** (most specific). The default route `0.0.0.0/0` matches everything with a prefix of zero bits, so it only wins when nothing else matches.",
+   "text": "A **VPN** (virtual private network) is a tunnel that carries packets inside another connection. Its routes often leave through an interface named `utun4`, which the drawing below uses. Every host has a **routing table**: a list of `destination prefix -> where to send it` entries. For each outgoing packet the kernel finds **every** entry whose prefix contains the destination address and picks the one with the **longest prefix** (most specific). The default route `0.0.0.0/0` matches everything with a prefix of zero bits, so it only wins when nothing else matches.",
    "line": 288
   },
   {
@@ -691,7 +703,7 @@
   },
   {
    "t": "p",
-   "text": "On your Mac, `netstat -rn` prints this table and `route -n get ADDRESS` does the lookup for one destination. [See your own network](#net-local/routing) uses both."
+   "text": "On your Mac, `netstat -rn` prints this table and `route -n get ADDRESS` does the lookup for one destination. [See Your Own Network](#net-local/routing) uses both."
   },
   {
    "t": "h",
@@ -721,7 +733,7 @@
   },
   {
    "t": "p",
-   "text": "`2001:0db8:0000:0000:0000:ff00:0042:8329` therefore compresses to `2001:db8::ff00:42:8329`. Prefixes work as in CIDR (`2001:db8:1234::/48`), but there is no broadcast and no dotted mask. A normal LAN is a **/64**: 64 bits of network prefix, 64 bits of interface identifier. That is fixed by the way address autoconfiguration (SLAAC) works, so you do not subnet below /64 on ordinary LANs.",
+   "text": "`2001:0db8:0000:0000:0000:ff00:0042:8329` therefore compresses to `2001:db8::ff00:42:8329`. Prefixes work as in CIDR (`2001:db8:1234::/48`), but there is no broadcast and no dotted mask. A normal LAN is a **/64**: 64 bits of network prefix, 64 bits of interface identifier. That is fixed by the way **SLAAC** (stateless address autoconfiguration) works: the host builds its own address from a prefix the router announces, so you do not subnet below /64 on ordinary LANs.",
    "line": 409
   },
   {
@@ -836,7 +848,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Tools for the job",
+   "text": "Subnet calculators: ipcalc and sipcalc",
    "id": "tools",
    "line": 501
   },
@@ -1066,183 +1078,9 @@
    "line": 677
   },
   {
-   "t": "cmd",
-   "name": "ipaddress.ip_network()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Build an IPv4 or IPv6 network object from a CIDR string.",
-   "syntax": "ipaddress.ip_network(address, strict=True) -> IPv4Network | IPv6Network",
-   "how": [
-    {
-     "t": "p",
-     "text": "The constructor parses the text, detects IPv4 or IPv6, splits address and prefix and stores them as integers. Because networks are integers internally, `in`, `overlaps()`, sorting and `subnets()` are cheap arithmetic rather than string handling. A mask can be given as a prefix (`/26`) or dotted (`/255.255.255.192`).",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "py-ip-interface",
-    "py-ip-address"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Normalize a network that was written with a host address",
-     "code": "import ipaddress\nn = ipaddress.ip_network(\"172.16.45.200/20\", strict=False)\nprint(n, n.netmask, n.num_addresses)",
-     "out": "172.16.32.0/20 255.255.240.0 4096",
-     "anat": null,
-     "line": 687
-    }
-   ],
-   "gotchas": [
-    "`strict=True` raises `ValueError: ... has host bits set` for `192.168.1.23/24`. Use `ip_interface()` when you want to keep the host address and also get its network."
-   ],
-   "notes": [],
-   "line": 679,
-   "id": "py-ip-network"
-  },
-  {
-   "t": "cmd",
-   "name": "ipaddress.ip_address()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Build an IPv4 or IPv6 address object that supports comparison, arithmetic and category tests.",
-   "syntax": "ipaddress.ip_address(address) -> IPv4Address | IPv6Address",
-   "how": [
-    {
-     "t": "p",
-     "text": "An address object wraps a single integer. That is why you can compare and sort addresses numerically, add an integer to move along the address space, and convert with `int()` and back. Properties such as `is_private`, `is_loopback`, `is_link_local` and `is_multicast` test the address against the reserved blocks from this chapter.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "py-ip-network"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Compare, add and test addresses",
-     "code": "import ipaddress\na = ipaddress.ip_address(\"192.168.1.23\")\nprint(a + 5, a.is_private, a in ipaddress.ip_network(\"192.168.1.0/24\"))",
-     "out": "192.168.1.28 True True",
-     "anat": null,
-     "line": 705
-    }
-   ],
-   "gotchas": [],
-   "notes": [
-    "Adding an integer moves along the address space; subtracting two addresses gives an integer distance."
-   ],
-   "line": 697,
-   "id": "py-ip-address"
-  },
-  {
-   "t": "cmd",
-   "name": "ipaddress.ip_interface()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Hold a host address together with its network, the way `ifconfig` shows it.",
-   "syntax": "ipaddress.ip_interface(address_with_prefix) -> IPv4Interface | IPv6Interface",
-   "how": [
-    {
-     "t": "p",
-     "text": "An interface object keeps what a network configuration really holds: *this host* address plus *its* network. `.ip` gives the host, `.network` the containing network with host bits cleared, and `.netmask` the mask. This mirrors one `inet` line of `ifconfig`.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "py-ip-network"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Split an address-with-prefix into its parts",
-     "code": "import ipaddress\ni = ipaddress.ip_interface(\"192.168.1.23/26\")\nprint(i.ip, i.network, i.netmask)",
-     "out": "192.168.1.23 192.168.1.0/26 255.255.255.192",
-     "anat": null,
-     "line": 723
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 715,
-   "id": "py-ip-interface"
-  },
-  {
-   "t": "cmd",
-   "name": "net.subnets()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Yield the smaller networks that make up a network, by prefix difference or new prefix length.",
-   "syntax": "net.subnets(prefixlen_diff=1, new_prefix=None) -> iterator of networks",
-   "how": [
-    {
-     "t": "p",
-     "text": "Splitting a network is arithmetic on the prefix length: a `/24` with `new_prefix=26` becomes four consecutive /26 blocks, each starting at a multiple of 64 in the last octet. The method yields them lazily in address order, so splitting a /8 into /24s does not build a huge list unless you ask for one.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "py-collapse"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Cut a /24 into four /26 blocks",
-     "code": "import ipaddress\nprint([str(n) for n in ipaddress.ip_network(\"10.0.0.0/24\").subnets(new_prefix=26)])",
-     "out": "['10.0.0.0/26', '10.0.0.64/26', '10.0.0.128/26', '10.0.0.192/26']",
-     "anat": null,
-     "line": 740
-    }
-   ],
-   "gotchas": [],
-   "notes": [
-    "Only one of `prefixlen_diff` and `new_prefix` may be given. `net.supernet()` is the inverse and returns the enclosing network one bit shorter."
-   ],
-   "line": 732,
-   "id": "py-net-subnets"
-  },
-  {
-   "t": "cmd",
-   "name": "ipaddress.collapse_addresses()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Merge a list of networks into the smallest equivalent list, joining adjacent ones.",
-   "syntax": "ipaddress.collapse_addresses(networks) -> iterator of networks",
-   "how": [
-    {
-     "t": "p",
-     "text": "The function sorts the networks, drops any that are contained in another, and repeatedly merges pairs of sibling blocks that together form a block one bit shorter. This is route summarization: it succeeds only for contiguous, correctly aligned blocks, which is why `192.168.1.0/24` and `192.168.2.0/24` stay separate.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "py-net-subnets"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Summarize contiguous and non-contiguous blocks",
-     "code": "import ipaddress as ip\nnets = [ip.ip_network(n) for n in (\"10.0.0.0/24\", \"10.0.1.0/24\", \"10.0.3.0/24\")]\nprint([str(n) for n in ip.collapse_addresses(nets)])",
-     "out": "['10.0.0.0/23', '10.0.3.0/24']",
-     "anat": null,
-     "line": 757
-    }
-   ],
-   "gotchas": [],
-   "notes": [
-    "Networks must all be the same IP version. The result is sorted."
-   ],
-   "line": 749,
-   "id": "py-collapse"
+   "t": "p",
+   "text": "The cards for `ip_network()`, `ip_address()`, `ip_interface()`, `subnets()` and `collapse_addresses()` stand in [Command reference](#addressing/ref-ipaddress).",
+   "line": 678
   },
   {
    "t": "h",
@@ -1275,7 +1113,7 @@
      "children": []
     },
     {
-     "text": "**Treating MAC or IPv6 text as fixed width.** macOS prints `0:11:32:aa:3:5d`; IPv6 compresses zero groups. Normalize with `ipaddress` or `f\"{x:02x}\"` before comparing strings.",
+     "text": "**Treating MAC or IPv6 text as fixed width.** macOS prints `0:11:32:aa:3:5d`; IPv6 compresses zero groups. Normalise with `ipaddress` or `f\"{x:02x}\"` before comparing strings.",
      "children": []
     }
    ],
@@ -1345,7 +1183,7 @@
        "children": []
       },
       {
-       "text": "The one CIDR block that summarizes `192.168.8.0/24` through `192.168.11.0/24`",
+       "text": "The one CIDR block that summarises `192.168.8.0/24` through `192.168.11.0/24`",
        "children": []
       }
      ],
@@ -1407,7 +1245,7 @@
   {
    "t": "exercise",
    "id": "addressing-ex-summarize-four-24s",
-   "title": "Summarize four /24s",
+   "title": "Summarise four /24s",
    "type": "py",
    "lang": "python",
    "task": [
@@ -1803,6 +1641,207 @@
    "line": 1008
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "Most of this chapter's cards, in the order of its sections; the others stand where the text uses them. They are for looking a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Python's ipaddress module",
+   "id": "ref-ipaddress"
+  },
+  {
+   "t": "cmd",
+   "name": "ipaddress.ip_network()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Build an IPv4 or IPv6 network object from a CIDR string.",
+   "syntax": "ipaddress.ip_network(address, strict=True) -> IPv4Network | IPv6Network",
+   "how": [
+    {
+     "t": "p",
+     "text": "The constructor parses the text, detects IPv4 or IPv6, splits address and prefix and stores them as integers. Because networks are integers internally, `in`, `overlaps()`, sorting and `subnets()` are cheap arithmetic rather than string handling. A mask can be given as a prefix (`/26`) or dotted (`/255.255.255.192`).",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "py-ip-interface",
+    "py-ip-address"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Normalise a network that was written with a host address",
+     "code": "import ipaddress\nn = ipaddress.ip_network(\"172.16.45.200/20\", strict=False)\nprint(n, n.netmask, n.num_addresses)",
+     "out": "172.16.32.0/20 255.255.240.0 4096",
+     "anat": null,
+     "line": 687
+    }
+   ],
+   "gotchas": [
+    "`strict=True` raises `ValueError: ... has host bits set` for `192.168.1.23/24`. Use `ip_interface()` when you want to keep the host address and also get its network."
+   ],
+   "notes": [],
+   "line": 679,
+   "id": "py-ip-network"
+  },
+  {
+   "t": "cmd",
+   "name": "ipaddress.ip_address()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Build an IPv4 or IPv6 address object that supports comparison, arithmetic and category tests.",
+   "syntax": "ipaddress.ip_address(address) -> IPv4Address | IPv6Address",
+   "how": [
+    {
+     "t": "p",
+     "text": "An address object wraps a single integer. That is why you can compare and sort addresses numerically, add an integer to move along the address space, and convert with `int()` and back. Properties such as `is_private`, `is_loopback`, `is_link_local` and `is_multicast` test the address against the reserved blocks from this chapter.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "py-ip-network"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Compare, add and test addresses",
+     "code": "import ipaddress\na = ipaddress.ip_address(\"192.168.1.23\")\nprint(a + 5, a.is_private, a in ipaddress.ip_network(\"192.168.1.0/24\"))",
+     "out": "192.168.1.28 True True",
+     "anat": null,
+     "line": 705
+    }
+   ],
+   "gotchas": [],
+   "notes": [
+    "Adding an integer moves along the address space; subtracting two addresses gives an integer distance."
+   ],
+   "line": 697,
+   "id": "py-ip-address"
+  },
+  {
+   "t": "cmd",
+   "name": "ipaddress.ip_interface()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Hold a host address together with its network, the way `ifconfig` shows it.",
+   "syntax": "ipaddress.ip_interface(address_with_prefix) -> IPv4Interface | IPv6Interface",
+   "how": [
+    {
+     "t": "p",
+     "text": "An interface object keeps what a network configuration really holds: *this host* address plus *its* network. `.ip` gives the host, `.network` the containing network with host bits cleared, and `.netmask` the mask. This mirrors one `inet` line of `ifconfig`.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "py-ip-network"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Split an address-with-prefix into its parts",
+     "code": "import ipaddress\ni = ipaddress.ip_interface(\"192.168.1.23/26\")\nprint(i.ip, i.network, i.netmask)",
+     "out": "192.168.1.23 192.168.1.0/26 255.255.255.192",
+     "anat": null,
+     "line": 723
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 715,
+   "id": "py-ip-interface"
+  },
+  {
+   "t": "cmd",
+   "name": "net.subnets()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Yield the smaller networks that make up a network, by prefix difference or new prefix length.",
+   "syntax": "net.subnets(prefixlen_diff=1, new_prefix=None) -> iterator of networks",
+   "how": [
+    {
+     "t": "p",
+     "text": "Splitting a network is arithmetic on the prefix length: a `/24` with `new_prefix=26` becomes four consecutive /26 blocks, each starting at a multiple of 64 in the last octet. The method yields them lazily in address order, so splitting a /8 into /24s does not build a huge list unless you ask for one.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "py-collapse"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Cut a /24 into four /26 blocks",
+     "code": "import ipaddress\nprint([str(n) for n in ipaddress.ip_network(\"10.0.0.0/24\").subnets(new_prefix=26)])",
+     "out": "['10.0.0.0/26', '10.0.0.64/26', '10.0.0.128/26', '10.0.0.192/26']",
+     "anat": null,
+     "line": 740
+    }
+   ],
+   "gotchas": [],
+   "notes": [
+    "Only one of `prefixlen_diff` and `new_prefix` may be given. `net.supernet()` is the inverse and returns the enclosing network one bit shorter."
+   ],
+   "line": 732,
+   "id": "py-net-subnets"
+  },
+  {
+   "t": "cmd",
+   "name": "ipaddress.collapse_addresses()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Merge a list of networks into the smallest equivalent list, joining adjacent ones.",
+   "syntax": "ipaddress.collapse_addresses(networks) -> iterator of networks",
+   "how": [
+    {
+     "t": "p",
+     "text": "The function sorts the networks, drops any that are contained in another, and repeatedly merges pairs of sibling blocks that together form a block one bit shorter. This is route summarisation: it succeeds only for contiguous, correctly aligned blocks, which is why `192.168.1.0/24` and `192.168.2.0/24` stay separate.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "py-net-subnets"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Summarise contiguous and non-contiguous blocks",
+     "code": "import ipaddress as ip\nnets = [ip.ip_network(n) for n in (\"10.0.0.0/24\", \"10.0.1.0/24\", \"10.0.3.0/24\")]\nprint([str(n) for n in ip.collapse_addresses(nets)])",
+     "out": "['10.0.0.0/23', '10.0.3.0/24']",
+     "anat": null,
+     "line": 757
+    }
+   ],
+   "gotchas": [],
+   "notes": [
+    "Networks must all be the same IP version. The result is sorted."
+   ],
+   "line": 749,
+   "id": "py-collapse"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next"
+  },
+  {
    "t": "p",
    "text": "You can now work out any subnet on paper. The addresses in this chapter were examples. Next: [See Your Own Network](#net-local) reads the real ones from your Mac, with the routes and the neighbours that belong to them.",
    "line": 1215
@@ -1845,7 +1884,7 @@
    "line": 1204
   },
   {
-   "term": "summarization",
+   "term": "summarisation",
    "def": "Replacing several contiguous routes by one shorter-prefix route (also called aggregation or supernetting)",
    "line": 1205
   },
