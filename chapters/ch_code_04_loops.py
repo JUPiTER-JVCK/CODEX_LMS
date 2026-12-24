@@ -189,7 +189,9 @@ blocks = [
           3: 'Found it. Show the square.', 4: '`break` ends the loop immediately, even though the numbers up to 9 were not all used.'}),
 
     H2('Bit runs loops', 'bit'),
-    P('''Time to take the forty-square corridor off Bit's hands. Each mission has several maps, and each has a different length, so no solution that counts squares will work on all of them. Mission 3 also puts a decision inside a loop.'''),
+    P('''Time to take the forty-square corridor off Bit's hands. Missions 1 and 3 have several maps, and each map has a different
+    length, so no solution that counts squares will work on all of them. Mission 3 also puts a decision inside a loop. Mission 2 has
+    one map and a limit on the number of lines.'''),
     BITGRID('code-4-corridor', 'Mission 1: any corridor',
             'Walk Bit to the goal pad at the end of the corridor. The corridor is a different length on each map, so keep moving *while the way ahead is clear*.',
             '''
