@@ -1343,7 +1343,7 @@
     {
      "kind": "ex",
      "desc": "Create an empty file, or empty an existing one",
-     "code": "> {{outfile}}",
+     "code": ": > {{outfile}}",
      "out": "",
      "anat": null,
      "line": 108
