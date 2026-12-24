@@ -1814,7 +1814,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`sysinfo.zsh` prints your Mac's model, chip, OS, uptime, load, memory, disk, battery, network address and the three busiest processes, using only tools from this chapter. Each value comes from a small pipeline, which makes it a good place to practise `awk` and command substitution.",
+     "text": "`sysinfo.zsh` prints your Mac's model, chip, OS, uptime, load, memory, disk, battery, network address and the three busiest processes, using tools from this chapter and a few you have met before. Each value comes from a small pipeline, which makes it a good place to practise `awk` and command substitution.",
      "line": 1167
     },
     {
@@ -1904,7 +1904,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Add a `-j` option that prints the same data as JSON using `jq -n --arg`. Add a row for the top memory user. Run `./sysinfo.zsh` from launchd every hour, appending to a log, and plot free disk space over a week in [Python](#py-start).",
+       "text": "Add a `-j` option that prints the same data as JSON using `jq -n --arg`. Add a row for the top memory user. Run `./sysinfo.zsh` from launchd every hour, appending to a log, and see how the free disk space changes over a week.",
        "line": 1
       }
      ],
