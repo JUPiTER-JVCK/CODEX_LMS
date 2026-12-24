@@ -968,3 +968,7 @@ cross-site scripting,term,hack-web,dom,changed,"Task 3.5: one definition for the
 path hijacking,term,hack-priv,hack-priv,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
 certificate signing request,term,pr-ca,crypto-pki,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
 certificate authority,term,itp-cert,crypto-pki,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+c757d930da8b,table,files/layout,files/layout,merged,"Same table; the column is called Folder now (Phase 4, one word for one thing)"
+494365c3012b,table,files/perms,files/perms,merged,"Same table, ""folder"" for ""directory"" (Phase 4, one word for one thing)"
+9883e20070bc,table,files/perms,files/perms,merged,"Same table, ""folder"" for ""directory"" (Phase 4, one word for one thing)"
+233e79d79d22,table,files/perms,files/perms,merged,"Same table, ""folder"" for ""directory"" (Phase 4, one word for one thing)"
