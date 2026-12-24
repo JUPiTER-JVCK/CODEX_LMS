@@ -223,7 +223,7 @@
   },
   {
    "t": "p",
-   "text": "`basename`, `dirname` and `realpath` take paths apart and normalise them. `basename` keeps the last part of a path `dirname` everything before it, and `realpath` writes a path out in full, with every link resolved:",
+   "text": "`basename`, `dirname` and `realpath` take paths apart and normalise them; `realpath` writes a path out in full, with every link resolved. `basename` keeps the last part of a path and `dirname` everything before it:",
    "line": 82
   },
   {
@@ -243,7 +243,7 @@
   },
   {
    "t": "p",
-   "text": "Moving around takes three commands: `pwd` says where you are, `cd` takes you somewhere else and `ls` shows what is there. Some options of `ls` come up again and again: `-l` gives the long form, `-a` includes hidden files, `-h` writes sizes as K, M or G, `-t` sorts by time (newest first), `-S` sorts by size (largest first) and `-d` lists a folder itself instead of its contents. The cards of the three, with those of the commands that change files, are in [Moving around and changing files](#files/ref-paths)."
+   "text": "Moving around takes three commands: `pwd` says where you are, `cd` takes you somewhere else and `ls` shows what is there. Some options of `ls` come up again and again: `-l` gives the long form, `-a` includes hidden files, `-R` goes into every folder below, `-h` (with `-l`) writes sizes as K, M or G, `-t` sorts by time (newest first), `-S` sorts by size (largest first) and `-d` lists a folder itself instead of its contents. The cards of these three commands, with those of the commands that change files, are in [Moving around and changing files](#files/ref-paths)."
   },
   {
    "t": "code",
@@ -495,7 +495,7 @@
   },
   {
    "t": "p",
-   "text": "`du` says how much space a file or folder uses, and `df` how much is free on each disk. `tree` draws a folder with what is inside it; it does not come with macOS (`brew install tree`) and, like `ls`, leaves out hidden files unless you add `-a`. Their cards are in [Size and space](#files/ref-space)."
+   "text": "`du` says how much space a file or folder uses (`du -sh folder` gives one total in readable units), and `df` how much is free on each disk. `tree` draws a folder with what is inside it; it does not come with macOS (`brew install tree`) and, like `ls`, leaves out hidden files unless you add `-a`. Their cards are in [Size and space](#files/ref-space)."
   },
   {
    "t": "h",
@@ -844,7 +844,7 @@
   },
   {
    "t": "p",
-   "text": "`tar -czf name.tgz folder` packs a folder into a compressed archive, `tar -tzf name.tgz` lists what is in it and `tar -xzf name.tgz` unpacks it; `-C` names the folder to work in. List before you unpack. `zip -r` makes a .zip file and `unzip` unpacks one. `gzip` compresses a single file and removes the original. `shasum -a 256 file` prints a checksum, and `shasum -c` checks files against a saved list; `md5` makes an older kind that still catches accidents but not tampering. `ditto` copies a folder, or zips it, and keeps the extra information that macOS stores with files. Their cards are in [Archives and checksums](#files/ref-archives)."
+   "text": "`tar -czf name.tgz folder` packs a folder into a compressed archive, `tar -tzf name.tgz` lists what is in it and `tar -xzf name.tgz` unpacks it; `-C` names the folder to work in. List before you unpack. `zip -r` makes a .zip file and `unzip` unpacks one. `gzip` compresses a single file and removes the original unless you add `-k`. `shasum -a 256 file` prints a checksum, and `shasum -c` checks files against a saved list; `md5` makes an older kind that still catches accidents but not tampering. `ditto` copies a folder, or zips it, and keeps the extra information that macOS stores with files. Their cards are in [Archives and checksums](#files/ref-archives)."
   },
   {
    "t": "h",
@@ -1057,7 +1057,7 @@
   },
   {
    "t": "p",
-   "text": "Permissions always refer to somebody. `id`, `whoami` and `groups` say who you are. `chmod` changes the permission bits, `chown` the owner and `chgrp` the group. `umask` decides which bits a new file does not get. `sudo` runs one command as root, the account that the permission bits do not stop. It does not cover a redirection: in `sudo echo x > file` your own shell opens the file before `sudo` starts, so write `echo x | sudo tee -a file`. Their cards are in [Owners and permissions](#files/ref-owners)."
+   "text": "Permissions always refer to somebody. `id`, `whoami` and `groups` say who you are. `chmod` changes the permission bits, `chown` the owner and `chgrp` the group. `umask` decides which bits a new file does not get. `sudo` runs one command as root, the account that the permission bits do not stop. It does not cover a redirection: in `sudo echo x > file` your own shell opens the file before `sudo` starts, so write `echo x | sudo tee file` instead, or `tee -a` to add to the end. Their cards are in [Owners and permissions](#files/ref-owners)."
   },
   {
    "t": "callout",
@@ -2131,7 +2131,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`cp source dest` writes a new file with the same contents; a new copy gets a new timestamp and the permissions of the original, less those your `umask` removes, unless you ask to preserve them. A file that was already there keeps its own permissions. Copying a directory requires `-R` (recursive). When the destination is an existing directory, the source is copied into it. On macOS `-a` is archive mode (recursive, preserve permissions, times and symlinks), `-c` makes an instant copy-on-write clone on APFS, and `-n` refuses to overwrite.",
+     "text": "`cp source dest` writes a new file with the same contents; a new copy gets a new timestamp and the permissions of the original, less those your `umask` removes, unless you ask to preserve them. A file that was already there keeps its own permissions, unless you use `-p`. Copying a directory requires `-R` (recursive). When the destination is an existing directory, the source is copied into it. On macOS `-a` is archive mode (recursive, preserve permissions, times and symlinks), `-c` makes an instant copy-on-write clone on APFS, and `-n` refuses to overwrite.",
      "line": 1
     }
    ],
