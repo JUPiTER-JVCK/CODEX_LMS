@@ -96,6 +96,19 @@ blocks = [
     P('''Tokenisation chooses the units to count. Decide how to handle case, punctuation, stop words and n-grams. Term frequency counts occurrences in a document, and inverse document frequency downweights terms that appear in many documents. Cosine similarity compares the direction of two resulting vectors rather than raw document length.'''),
     WIDGET('dmcosine'),
     P('Move the new log to (4, 2). The square lies twice as far from the origin, but the cosine is one. Now use (0, 0). An empty message has no direction. Decide whether your search system should exclude it or give it a special score.'),
+    H3('How a rare word earns its weight', 'word-weighting'),
+    P('Search three repair notes for a similar fault. The first reads “device fan rattles”, the second “device fan stalls” and the third “device cable loose”. A raw count gives device exactly as much weight as rattles in the first note. Yet seeing device tells you almost nothing about which note you have opened.'),
+    P('Begin with the number of documents containing each word. Device appears in three, fan in two and rattles in one. For a simple form of **inverse document frequency**, divide the number of documents by that count and take the natural logarithm. A word in every document gets log of one, or zero. A word in two of the three gets about 0.405. A word unique to one note gets about 1.099.'),
+    RUN('''
+    from math import log
+    notes = ["device fan rattles", "device fan stalls", "device cable loose"]
+    for word in notes[0].split():
+        seen = sum(word in note.split() for note in notes)
+        print(word, round(log(len(notes) / seen), 3))
+    ''', 'device 0.0\nfan 0.405\nrattles 1.099'),
+    P('Multiply a word’s count within one document by this weight to get a simple TF-IDF score. Implementations vary in how they scale counts, smooth the logarithm and normalise the finished vector. If your library produces different numbers, compare its formula with the one above before looking for an arithmetic mistake.'),
+    P('Now give each repair ticket a unique serial number. The serial is as rare as the most informative fault description. It earns an excellent weight despite telling us little about mechanical similarity. A spelling error can have the same effect. Consider separating structured identifiers from the prose before comparing the notes.'),
+    P('Finally add a thousand records from a library where the word device barely occurs. Our original three notes have not changed, but device now distinguishes them from most of the collection. Save the vocabulary and weights used to build an index so that later search queries are compared in the same coordinate system.'),
     H3('Which terms deserve a vote?'),
     P('A word seen in every log rarely distinguishes two incidents. In the code below, add `system` to all three messages. The smoothed inverse document frequency gives that word weight one. A word found in only one of three messages receives `1 + log(4/2)`. Replace “up” with “down” and check whether the first two vectors coincide.'),
     RUN('''
@@ -117,19 +130,6 @@ blocks = [
     print([round(cosine(vectors[0], other), 3) for other in vectors[1:]])
     '''),
     P('The phrases “disk ready” and “disk not ready” share most words. Their close directions can hide opposite meanings. A two-word feature such as `not ready` preserves more context. Compare the [scikit-learn discussion of cosine similarity](https://scikit-learn.org/stable/modules/metrics.html) with its [clustering examples](https://scikit-learn.org/stable/modules/clustering.html) and identify which methods need a distance, a similarity or an explicit feature matrix.'),
-    H2('How a rare word earns its weight', 'word-weighting'),
-    P('Search three repair notes for a similar fault. The first reads “device fan rattles”, the second “device fan stalls” and the third “device cable loose”. A raw count gives device exactly as much weight as rattles in the first note. Yet seeing device tells you almost nothing about which note you have opened.'),
-    P('Begin with the number of documents containing each word. Device appears in three, fan in two and rattles in one. For a simple form of **inverse document frequency**, divide the number of documents by that count and take the natural logarithm. A word in every document gets log of one, or zero. A word in two of the three gets about 0.405. A word unique to one note gets about 1.099.'),
-    RUN('''
-    from math import log
-    notes = ["device fan rattles", "device fan stalls", "device cable loose"]
-    for word in notes[0].split():
-        seen = sum(word in note.split() for note in notes)
-        print(word, round(log(len(notes) / seen), 3))
-    ''', 'device 0.0\nfan 0.405\nrattles 1.099'),
-    P('Multiply a word’s count within one document by this weight to get a simple TF-IDF score. Implementations vary in how they scale counts, smooth the logarithm and normalise the finished vector. If your library produces different numbers, compare its formula with the one above before looking for an arithmetic mistake.'),
-    P('Now give each repair ticket a unique serial number. The serial is as rare as the most informative fault description. It earns an excellent weight despite telling us little about mechanical similarity. A spelling error can have the same effect. Consider separating structured identifiers from the prose before comparing the notes.'),
-    P('Finally add a thousand records from a library where the word device barely occurs. Our original three notes have not changed, but device now distinguishes them from most of the collection. Save the vocabulary and weights used to build an index so that later search queries are compared in the same coordinate system.'),
     H2('A discovery that vanishes next month', 'multiple-comparisons'),
     P('A shop sells one hundred different items. How many unordered pairs could appear on a receipt? The first item has ninety-nine possible partners. Multiplying by a hundred counts every pair twice, once from each direction. There are 4,950 pairs to inspect. A search through thousands of small counts offers plenty of opportunities for a spectacular coincidence.'),
     P('Suppose a screening rule flags five per cent of unrelated pairs by chance under a carefully specified model. If all 4,950 pairs were unrelated under that model, the expected number of flags would be 247.5. We do not need independence to add these expectations. We would need more information about dependence to describe how strongly the total fluctuates. A flagged pair alone is weak evidence after such a search.'),

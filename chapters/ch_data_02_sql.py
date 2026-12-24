@@ -195,19 +195,6 @@ blocks = [
           7: 'A present zero contributes to the divisor for AVG.',
           'end': 'AVG divides 20 by 3 known capacities. Dividing by 4 would impute a zero.'}),
     CALLOUT('gotcha', 'An empty sum', 'This accumulator starts at zero. SQL `SUM` returns NULL when there are no non-null inputs. Use `COALESCE(SUM(capacity), 0)` only when your report deliberately treats that case as zero.'),
-    H2('Why the order of columns in an index matters', 'index-order'),
-    P('Picture a printed directory arranged first by site and then by device kind. All entries for East occupy one continuous section. Within East the routers sit together. How many sections would you have to inspect to find every router across the country? An ordering that is convenient for one question can be surprisingly awkward for another.'),
-    P("An ordinary multi-column B-tree index follows this principle. A search uses comparisons to locate a starting point and can then walk through adjacent entries. With an index on `(site_id, kind)`, the condition `site_id = 1 AND kind = 'Router'` identifies a narrow range. Asking for everything at site one still identifies a single range. Asking for routers alone can leave many separate ranges to visit."),
-    CODE('sql', '''
-    CREATE INDEX devices_site_kind ON devices(site_id, kind);
-    EXPLAIN QUERY PLAN
-    SELECT kind FROM devices WHERE site_id = 1 ORDER BY kind;
-    EXPLAIN QUERY PLAN
-    SELECT site_id FROM devices WHERE kind = 'Router';
-    '''),
-    P('For the first query the engine may already encounter matching kinds in the requested order. That can save a separate sorting step. In the second query a scan of the index may still be attractive because it contains all the values the query needs. Some planners can also jump between groups when the leading column has many repeated values. Inspect the actual plan before inferring the cost from the spelling of the query.'),
-    P('Three devices make an excellent example for checking which rows a query returns and a poor benchmark for a national inventory. With so few rows a scan may be cheaper than extra navigation. At larger sizes the distribution matters too. A query for a site owning almost every device has little to skip.'),
-    P('Each new index takes space and creates additional work when an indexed value changes. Keep a short list of frequent questions, compare their plans on representative data and measure write costs as well. The best order follows the searches people perform, even when that order differs from the order of the columns in the table.'),
     H2('Write changes safely', 'transactions'),
     P('''INSERT adds rows, UPDATE changes matching rows and DELETE removes them. Preview the WHERE filter before using it in a write. A transaction groups related writes so they succeed or roll back together. ACID means atomicity, consistency with constraints, isolation from competing work and durability after commit. Engines expose different isolation levels.'''),
     P('''Bind user-supplied values through the driver’s parameter API. String concatenation can let input change a query’s structure; bound parameters carry values separately from the SQL text. Use a trusted allowlist for dynamic identifiers, which ordinary placeholders cannot represent. See [Web security](#hack-web) for the related defensive checks.'''),
@@ -229,31 +216,6 @@ blocks = [
     '''),
     P('The first check should report one changed row. Inside this transaction the spare belongs to West. After rollback its unassigned flag is 1. The extra condition in the update prevents this move from overwriting an assignment that has already happened. A real application should inspect the affected count before committing.'),
     P('Follow the null-extension rule in [SQLite SELECT](https://sqlite.org/lang_select.html) and compare the examples for `ROWS` and `RANGE` in [Window Functions](https://sqlite.org/windowfunctions.html). Predict which rows become peers if you order only by the site name.'),
-    H2('Two people try to claim the last port', 'conditional-write'),
-    P('Imagine a shared equipment desk that tracks remaining network ports separately from device capacity. A display shows one free port. Two technicians click Reserve almost simultaneously. Each program reads one, subtracts one and writes zero. The final number looks sensible. Two people have nevertheless received confirmation for the same port.'),
-    P('The error comes from separating the decision from the change. Each program treated an earlier observation as a promise about a later moment. Let the database test availability as part of the write. Here is a small experiment for the SQLite prompt. Use a fresh in-memory session so the example starts in a known state.'),
-    CODE('sql', '''
-    CREATE TABLE desk (
-      id INTEGER PRIMARY KEY,
-      free INTEGER NOT NULL CHECK (free >= 0)
-    );
-    INSERT INTO desk VALUES (1, 1);
-    UPDATE desk SET free = free - 1 WHERE id = 1 AND free > 0;
-    SELECT changes();
-    UPDATE desk SET free = free - 1 WHERE id = 1 AND free > 0;
-    SELECT changes();
-    '''),
-    P('The first update matches a row and reports one change. The second sees zero free ports and reports none. Notice that both statements are valid SQL. Receiving no database error is insufficient evidence of a successful reservation. Check the affected row count immediately and distinguish an unavailable desk from an unknown ID if the caller needs that distinction.'),
-    SQL('''
-    UPDATE desk SET free = free - 1 WHERE id = 1 AND free > 0;
-    SELECT changes() AS changed, free FROM desk;
-    ''', title='Claim the last port twice', db='campus', setup='''
-    CREATE TABLE desk (id INTEGER PRIMARY KEY, free INTEGER NOT NULL CHECK (free >= 0));
-    INSERT INTO desk VALUES (1, 1);
-    ''', about='Press Run twice. The first person gets the port. What does the second one see? Then reset, remove `AND free > 0` and try again. The rule in the table is the last line of defence.'),
-    H3('Where does the receipt fit?'),
-    P('A reservation also needs a record naming the technician. Put the conditional update and the insertion of that receipt in one transaction. If the update changes no rows, abandon the attempt. If writing the receipt fails, roll back the decrement. Confirm to the technician only after the transaction commits successfully.'),
-    P('This sequential rehearsal illustrates the condition each successful writer needs to satisfy. With real concurrent connections a writer may have to wait or receive a busy or transaction conflict error. Handle that outcome separately from “no ports available”. Restarting a failed transaction requires fresh observations. Reusing the original displayed count would bring back the very assumption we set out to remove.'),
     H2('Practice', 'practice'),
     SQL('SELECT * FROM inspections;', title='Six questions about the campus', db='campus',
         about='The tables are those of the chapter, with the inspections in a table of their own. Any query that returns the same rows counts as correct. Column names do not matter.', tasks=[

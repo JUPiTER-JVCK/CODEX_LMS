@@ -102,6 +102,31 @@ blocks = [
        ''',
        why='Nobody waits for a lock. Whoever comes second notices it by the version, reads again and repeats the calculation. That is excellent if collisions are rare and wasteful if everybody wants the same row.'),
     P('**A lock taken early.** `SELECT … FOR UPDATE` reads and locks in one go. It is the right tool when conflicts are frequent and repeating the work is expensive. It is the wrong tool when a person sits between reading and writing.'),
+    H3('Two people try to claim the last port', 'conditional-write'),
+    P('Imagine a shared equipment desk that tracks remaining network ports separately from device capacity. A display shows one free port. Two technicians click Reserve almost simultaneously. Each program reads one, subtracts one and writes zero. The final number looks sensible. Two people have nevertheless received confirmation for the same port.'),
+    P('The error comes from separating the decision from the change. Each program treated an earlier observation as a promise about a later moment. Let the database test availability as part of the write. Here is a small experiment for the SQLite prompt. Use a fresh in-memory session so the example starts in a known state.'),
+    CODE('sql', '''
+    CREATE TABLE desk (
+      id INTEGER PRIMARY KEY,
+      free INTEGER NOT NULL CHECK (free >= 0)
+    );
+    INSERT INTO desk VALUES (1, 1);
+    UPDATE desk SET free = free - 1 WHERE id = 1 AND free > 0;
+    SELECT changes();
+    UPDATE desk SET free = free - 1 WHERE id = 1 AND free > 0;
+    SELECT changes();
+    '''),
+    P('The first update matches a row and reports one change. The second sees zero free ports and reports none. Notice that both statements are valid SQL. Receiving no database error is insufficient evidence of a successful reservation. Check the affected row count immediately and distinguish an unavailable desk from an unknown ID if the caller needs that distinction.'),
+    SQL('''
+    UPDATE desk SET free = free - 1 WHERE id = 1 AND free > 0;
+    SELECT changes() AS changed, free FROM desk;
+    ''', title='Claim the last port twice', db='campus', setup='''
+    CREATE TABLE desk (id INTEGER PRIMARY KEY, free INTEGER NOT NULL CHECK (free >= 0));
+    INSERT INTO desk VALUES (1, 1);
+    ''', about='Press Run twice. The first person gets the port. What does the second one see? Then reset, remove `AND free > 0` and try again. The rule in the table is the last line of defence.'),
+    H3('Where does the receipt fit?'),
+    P('A reservation also needs a record naming the technician. Put the conditional update and the insertion of that receipt in one transaction. If the update changes no rows, abandon the attempt. If writing the receipt fails, roll back the decrement. Confirm to the technician only after the transaction commits successfully.'),
+    P('This sequential rehearsal illustrates the condition each successful writer needs to satisfy. With real concurrent connections a writer may have to wait or receive a busy or transaction conflict error. Handle that outcome separately from “no ports available”. Restarting a failed transaction requires fresh observations. Reusing the original displayed count would bring back the very assumption we set out to remove.'),
     H2('One transaction, two databases', 'distributed'),
     P('The payment lives in one database and the booking in another. `COMMIT` in one says nothing about the other. The classical answer is **two-phase commit**: a coordinator first asks everybody “could you?”, and only if all say yes does it say “do it”.'),
     LAB('twopc', 'Let everybody vote yes, then crash the coordinator before the decision. The participants have promised and cannot go back. They hold their locks and wait.'),

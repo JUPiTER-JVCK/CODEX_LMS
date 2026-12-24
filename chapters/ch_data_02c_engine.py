@@ -51,6 +51,19 @@ blocks = [
     H3('An index that contains the answer'),
     P('After an index search the database still has to visit each matching row in the table to fetch the other columns. If the index already holds every column the query needs, that visit is saved. This is a **covering index**. Explain the query below. Then remove `bytes` from the index in your head and say what would change.'),
     SQL('SELECT sum(bytes) FROM events WHERE user_id = 1234;', db='events', setup='CREATE INDEX ev_cover ON events(user_id, bytes);', title='No visit to the table', about='The plan says COVERING INDEX.'),
+    H3('Why the order of columns in an index matters', 'index-order'),
+    P('Picture a printed directory arranged first by site and then by device kind. All entries for East occupy one continuous section. Within East the routers sit together. How many sections would you have to inspect to find every router across the country? An ordering that is convenient for one question can be surprisingly awkward for another.'),
+    P("An ordinary multi-column B-tree index follows this principle. A search uses comparisons to locate a starting point and can then walk through adjacent entries. With an index on `(site_id, kind)`, the condition `site_id = 1 AND kind = 'Router'` identifies a narrow range. Asking for everything at site one still identifies a single range. Asking for routers alone can leave many separate ranges to visit."),
+    CODE('sql', '''
+    CREATE INDEX devices_site_kind ON devices(site_id, kind);
+    EXPLAIN QUERY PLAN
+    SELECT kind FROM devices WHERE site_id = 1 ORDER BY kind;
+    EXPLAIN QUERY PLAN
+    SELECT site_id FROM devices WHERE kind = 'Router';
+    '''),
+    P('For the first query the engine may already encounter matching kinds in the requested order. That can save a separate sorting step. In the second query a scan of the index may still be attractive because it contains all the values the query needs. Some planners can also jump between groups when the leading column has many repeated values. Inspect the actual plan before inferring the cost from the spelling of the query.'),
+    P('Three devices make an excellent example for checking which rows a query returns and a poor benchmark for a national inventory. With so few rows a scan may be cheaper than extra navigation. At larger sizes the distribution matters too. A query for a site owning almost every device has little to skip.'),
+    P('Each new index takes space and creates additional work when an indexed value changes. Keep a short list of frequent questions, compare their plans on representative data and measure write costs as well. The best order follows the searches people perform, even when that order differs from the order of the columns in the table.'),
     H3('Why not index everything?'),
     P('Every insert, update and delete must also change every index. An index takes space, competes for memory, and gives the planner one more thing to consider. A table with twelve indexes has twelve sorted copies to maintain. Add an index for a query you have measured, and drop the ones nobody uses.'),
     H2('How the planner chooses', 'planner'),
