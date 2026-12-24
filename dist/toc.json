@@ -2968,7 +2968,7 @@
     },
     {
      "id": "style",
-     "text": "Writing code other people can read",
+     "text": "PEP 8: writing code other people can read",
      "level": 2
     },
     {
@@ -2979,6 +2979,16 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -3056,15 +3066,15 @@
    "id": "py-basics",
    "num": 22,
    "title": "Python Basics",
-   "sub": "Values, types, strings, bytes and the operators that connect them, with a reference card for every built-in and string method",
+   "sub": "Values, types, strings, bytes and the operators that connect them, with reference cards for the built-in functions and string methods used here",
    "part": "code",
    "section": "Python",
-   "time": 159,
-   "level": "basics",
+   "time": 160,
+   "level": "core",
    "sections": [
     {
      "id": "numbers",
-     "text": "Numbers",
+     "text": "Numbers, True and False, None",
      "level": 2
     },
     {
@@ -3110,6 +3120,16 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -3511,7 +3531,7 @@
    "sub": "Make programs choose, repeat and reuse code, and package it as a command-line script",
    "part": "code",
    "section": "Python",
-   "time": 70,
+   "time": 175,
    "level": "core",
    "sections": [
     {
@@ -3536,7 +3556,7 @@
     },
     {
      "id": "scope",
-     "text": "Scope: where names live",
+     "text": "Scope, lambda and recursion",
      "level": 2
     },
     {
@@ -3552,6 +3572,16 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -3721,10 +3751,10 @@
    "id": "py-data",
    "num": 24,
    "title": "Python Data Structures",
-   "sub": "Store, group, count and sort data with the right container, then summarize a web log in a few lines",
+   "sub": "Store, group, count and sort data with the right container, then summarise a web log in a few lines",
    "part": "code",
    "section": "Python",
-   "time": 154,
+   "time": 155,
    "level": "core",
    "sections": [
     {
@@ -3784,7 +3814,7 @@
     },
     {
      "id": "tasks",
-     "text": "Network tasks, end to end",
+     "text": "Worked examples: parse, summarise, compare, top N",
      "level": 2
     },
     {
@@ -3803,12 +3833,89 @@
      "level": 2
     },
     {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Key terms and what comes next",
      "level": 2
     }
    ],
    "cards": [
+    {
+     "id": "cmd-copy-deepcopy",
+     "name": "copy.deepcopy()",
+     "sum": "Recursively copy an object and everything inside it.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-counter",
+     "name": "Counter",
+     "sum": "A dict subclass that counts hashable items.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-defaultdict",
+     "name": "defaultdict",
+     "sum": "A dict that creates a default value for a missing key on first access.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-deque",
+     "name": "deque",
+     "sum": "A double-ended queue with constant-time appends and pops at both ends.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-namedtuple",
+     "name": "namedtuple",
+     "sum": "Create a tuple subclass whose fields can be read by name.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-chainmap",
+     "name": "ChainMap",
+     "sum": "Present several dicts as a single mapping, searching them in order.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-itertools-chain",
+     "name": "itertools.chain",
+     "sum": "Iterate over several iterables as if they were one.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-itertools-product",
+     "name": "itertools.product",
+     "sum": "Cartesian product: every combination of one item from each iterable.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-itertools-permutations",
+     "name": "itertools.permutations",
+     "sum": "Every ordering of r items from an iterable.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-itertools-groupby",
+     "name": "itertools.groupby",
+     "sum": "Group consecutive items that share a key.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-itertools-islice",
+     "name": "itertools.islice",
+     "sum": "Slice any iterator, including infinite ones.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-itertools-accumulate",
+     "name": "itertools.accumulate",
+     "sum": "Yield running totals (or any running combination) of an iterable.",
+     "cat": "py-mod"
+    },
     {
      "id": "cmd-list-append",
      "name": "list.append()",
@@ -3874,12 +3981,6 @@
      "name": "list.copy()",
      "sum": "Return a shallow copy of a list.",
      "cat": "py-list"
-    },
-    {
-     "id": "cmd-copy-deepcopy",
-     "name": "copy.deepcopy()",
-     "sum": "Recursively copy an object and everything inside it.",
-     "cat": "py-mod"
     },
     {
      "id": "cmd-dict-get",
@@ -4066,72 +4167,6 @@
      "name": "slice()",
      "sum": "Build a reusable slice object.",
      "cat": "py-builtin"
-    },
-    {
-     "id": "cmd-counter",
-     "name": "Counter",
-     "sum": "A dict subclass that counts hashable items.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-defaultdict",
-     "name": "defaultdict",
-     "sum": "A dict that creates a default value for a missing key on first access.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-deque",
-     "name": "deque",
-     "sum": "A double-ended queue with constant-time appends and pops at both ends.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-namedtuple",
-     "name": "namedtuple",
-     "sum": "Create a tuple subclass whose fields can be read by name.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-chainmap",
-     "name": "ChainMap",
-     "sum": "Present several dicts as a single mapping, searching them in order.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-itertools-chain",
-     "name": "itertools.chain",
-     "sum": "Iterate over several iterables as if they were one.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-itertools-product",
-     "name": "itertools.product",
-     "sum": "Cartesian product: every combination of one item from each iterable.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-itertools-permutations",
-     "name": "itertools.permutations",
-     "sum": "Every ordering of r items from an iterable.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-itertools-groupby",
-     "name": "itertools.groupby",
-     "sum": "Group consecutive items that share a key.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-itertools-islice",
-     "name": "itertools.islice",
-     "sum": "Slice any iterator, including infinite ones.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-itertools-accumulate",
-     "name": "itertools.accumulate",
-     "sum": "Yield running totals (or any running combination) of an iterable.",
-     "cat": "py-mod"
     }
    ],
    "items": [
@@ -4155,7 +4190,7 @@
    "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
    "part": "code",
    "section": "Python",
-   "time": 75,
+   "time": 144,
    "level": "core",
    "sections": [
     {
@@ -4200,7 +4235,7 @@
     },
     {
      "id": "citizen",
-     "text": "A good citizen in the shell",
+     "text": "Reading stdin, writing stdout: a good citizen in the shell",
      "level": 2
     },
     {
@@ -4224,6 +4259,11 @@
      "level": 2
     },
     {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Key terms and what comes next",
      "level": 2
@@ -4241,6 +4281,36 @@
      "name": "with (Python)",
      "sum": "Run a block with a resource that is cleaned up automatically, even after an error.",
      "cat": "py-lang"
+    },
+    {
+     "id": "cmd-sys-stdin",
+     "name": "sys.stdin",
+     "sum": "The standard input stream, a file-like object you can iterate over.",
+     "cat": "py-lang"
+    },
+    {
+     "id": "cmd-sys-exit",
+     "name": "sys.exit()",
+     "sum": "End the program with an exit status for the shell.",
+     "cat": "py-lang"
+    },
+    {
+     "id": "cmd-subprocess-run",
+     "name": "subprocess.run()",
+     "sum": "Run another program, wait for it to finish and collect its result.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-logging-basicconfig",
+     "name": "logging.basicConfig()",
+     "sum": "Set up simple logging for a script.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-argparse-argumentparser",
+     "name": "argparse.ArgumentParser",
+     "sum": "Define a command-line interface and parse sys.argv.",
+     "cat": "py-mod"
     },
     {
      "id": "cmd-file-read",
@@ -4409,36 +4479,6 @@
      "name": "re.compile()",
      "sum": "Compile a pattern once into a reusable object.",
      "cat": "py-mod"
-    },
-    {
-     "id": "cmd-sys-stdin",
-     "name": "sys.stdin",
-     "sum": "The standard input stream, a file-like object you can iterate over.",
-     "cat": "py-lang"
-    },
-    {
-     "id": "cmd-sys-exit",
-     "name": "sys.exit()",
-     "sum": "End the program with an exit status for the shell.",
-     "cat": "py-lang"
-    },
-    {
-     "id": "cmd-subprocess-run",
-     "name": "subprocess.run()",
-     "sum": "Run another program, wait for it to finish and collect its result.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-logging-basicconfig",
-     "name": "logging.basicConfig()",
-     "sum": "Set up simple logging for a script.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-argparse-argumentparser",
-     "name": "argparse.ArgumentParser",
-     "sum": "Define a command-line interface and parse sys.argv.",
-     "cat": "py-mod"
     }
    ],
    "items": [
@@ -4545,27 +4585,19 @@
      "id": "netparse",
      "text": "Project: netparse, a ping-log parser with tests",
      "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Key terms and what comes next",
+     "level": 2
     }
    ],
    "cards": [
-    {
-     "id": "cmd-py-try",
-     "name": "try",
-     "sum": "Run a block and divert execution to a handler if it raises.",
-     "cat": "py-lang"
-    },
-    {
-     "id": "cmd-py-except",
-     "name": "except",
-     "sum": "Select which exceptions a try block handles.",
-     "cat": "py-lang"
-    },
-    {
-     "id": "cmd-py-finally",
-     "name": "finally",
-     "sum": "Run cleanup code whether or not the try block raised.",
-     "cat": "py-lang"
-    },
     {
      "id": "cmd-py-raise",
      "name": "raise",
@@ -4601,6 +4633,24 @@
      "name": "pytest",
      "sum": "Find, run and report on test functions with plain assert statements.",
      "cat": "py-tool"
+    },
+    {
+     "id": "cmd-py-try",
+     "name": "try",
+     "sum": "Run a block and divert execution to a handler if it raises.",
+     "cat": "py-lang"
+    },
+    {
+     "id": "cmd-py-except",
+     "name": "except",
+     "sum": "Select which exceptions a try block handles.",
+     "cat": "py-lang"
+    },
+    {
+     "id": "cmd-py-finally",
+     "name": "finally",
+     "sum": "Run cleanup code whether or not the try block raised.",
+     "cat": "py-lang"
     },
     {
      "id": "cmd-issubclass",
@@ -4671,7 +4721,7 @@
    "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
    "part": "code",
    "section": "Python",
-   "time": 140,
+   "time": 142,
    "level": "core",
    "sections": [
     {
@@ -4695,11 +4745,6 @@
      "level": 2
     },
     {
-     "id": "stdlib",
-     "text": "A tour of the standard library",
-     "level": 2
-    },
-    {
      "id": "argparse",
      "text": "argparse in depth",
      "level": 2
@@ -4707,6 +4752,11 @@
     {
      "id": "install",
      "text": "Making a tool installable",
+     "level": 2
+    },
+    {
+     "id": "stdlib",
+     "text": "A tour of the standard library",
      "level": 2
     },
     {
@@ -4728,9 +4778,31 @@
      "id": "ipcalc",
      "text": "Project: ipcalc as a package",
      "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Key terms and what comes next",
+     "level": 2
     }
    ],
    "cards": [
+    {
+     "id": "cmd-pip-freeze",
+     "name": "pip freeze",
+     "sum": "Print every installed package with its exact version, in requirements-file format.",
+     "cat": "py-tool"
+    },
+    {
+     "id": "cmd-pyproject",
+     "name": "pyproject.toml",
+     "sum": "The project metadata file: name, version, dependencies, entry points and build system.",
+     "cat": "py-tool"
+    },
     {
      "id": "cmd-py-import",
      "name": "import (Python)",
@@ -4748,18 +4820,6 @@
      "name": "sys.path",
      "sum": "The list of directories Python searches when you import a module.",
      "cat": "py-mod"
-    },
-    {
-     "id": "cmd-pip-freeze",
-     "name": "pip freeze",
-     "sum": "Print every installed package with its exact version, in requirements-file format.",
-     "cat": "py-tool"
-    },
-    {
-     "id": "cmd-pyproject",
-     "name": "pyproject.toml",
-     "sum": "The project metadata file: name, version, dependencies, entry points and build system.",
-     "cat": "py-tool"
     },
     {
      "id": "cmd-argparse-add-argument",
@@ -4802,7 +4862,7 @@
    "sub": "Model hosts, ports and networks as types, then use dunder methods, dataclasses, generators, decorators and context managers",
    "part": "code",
    "section": "Python",
-   "time": 70,
+   "time": 169,
    "level": "intermediate",
    "sections": [
     {
@@ -4872,29 +4932,21 @@
     },
     {
      "id": "netmodel",
-     "text": "Project: netmodel, the object model for netkit",
+     "text": "Project: netmodel, hosts, ports, subnets and an inventory",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
    "cards": [
-    {
-     "id": "cmd-py-class",
-     "name": "class (Python)",
-     "sum": "Define a new type with attributes and methods.",
-     "cat": "py-lang"
-    },
-    {
-     "id": "cmd-py-init",
-     "name": "__init__",
-     "sum": "Initialize a new instance; called right after the object is created.",
-     "cat": "py-lang"
-    },
-    {
-     "id": "cmd-py-object",
-     "name": "object",
-     "sum": "The base class of every class; supplies default behavior for ==, repr, hash and more.",
-     "cat": "py-builtin"
-    },
     {
      "id": "cmd-py-classmethod",
      "name": "@classmethod",
@@ -4911,6 +4963,78 @@
      "id": "cmd-py-property",
      "name": "@property",
      "sum": "Expose a method as an attribute, optionally with a setter that validates.",
+     "cat": "py-builtin"
+    },
+    {
+     "id": "cmd-py-dataclass",
+     "name": "@dataclass",
+     "sum": "Generate __init__, __repr__, __eq__ and optionally ordering and hashing from annotated fields.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-dataclasses-field",
+     "name": "dataclasses.field()",
+     "sum": "Customize one dataclass field: default factory, exclusion from repr, compare or init.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-py-super",
+     "name": "super()",
+     "sum": "Call a method of the next class in the method resolution order.",
+     "cat": "py-builtin"
+    },
+    {
+     "id": "cmd-abc-abc",
+     "name": "abc.ABC",
+     "sum": "Base class for defining an interface with @abstractmethod methods that subclasses must implement.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-enum-enum",
+     "name": "enum.Enum",
+     "sum": "Define a fixed set of named constants.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-py-yield",
+     "name": "yield (Python)",
+     "sum": "Turn a function into a generator that produces values one at a time.",
+     "cat": "py-lang"
+    },
+    {
+     "id": "cmd-functools-wraps",
+     "name": "functools.wraps",
+     "sum": "Make a wrapper function look like the function it wraps.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-contextlib-contextmanager",
+     "name": "contextlib.contextmanager",
+     "sum": "Build a context manager from a generator function with one yield.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-py-typing",
+     "name": "type hints",
+     "sum": "Annotate parameters, returns and variables with expected types for editors and checkers.",
+     "cat": "py-lang"
+    },
+    {
+     "id": "cmd-py-class",
+     "name": "class (Python)",
+     "sum": "Define a new type with attributes and methods.",
+     "cat": "py-lang"
+    },
+    {
+     "id": "cmd-py-init",
+     "name": "__init__",
+     "sum": "Initialize a new instance; called right after the object is created.",
+     "cat": "py-lang"
+    },
+    {
+     "id": "cmd-py-object",
+     "name": "object",
+     "sum": "The base class of every class; supplies default behaviour for ==, repr, hash and more.",
      "cat": "py-builtin"
     },
     {
@@ -5002,60 +5126,6 @@
      "name": "__slots__",
      "sum": "Declare the only attributes instances may have, saving memory and catching typos.",
      "cat": "py-lang"
-    },
-    {
-     "id": "cmd-py-dataclass",
-     "name": "@dataclass",
-     "sum": "Generate __init__, __repr__, __eq__ and optionally ordering and hashing from annotated fields.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-dataclasses-field",
-     "name": "dataclasses.field()",
-     "sum": "Customize one dataclass field: default factory, exclusion from repr, compare or init.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-py-super",
-     "name": "super()",
-     "sum": "Call a method of the next class in the method resolution order.",
-     "cat": "py-builtin"
-    },
-    {
-     "id": "cmd-abc-abc",
-     "name": "abc.ABC",
-     "sum": "Base class for defining an interface with @abstractmethod methods that subclasses must implement.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-enum-enum",
-     "name": "enum.Enum",
-     "sum": "Define a fixed set of named constants.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-py-yield",
-     "name": "yield (Python)",
-     "sum": "Turn a function into a generator that produces values one at a time.",
-     "cat": "py-lang"
-    },
-    {
-     "id": "cmd-functools-wraps",
-     "name": "functools.wraps",
-     "sum": "Make a wrapper function look like the function it wraps.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-contextlib-contextmanager",
-     "name": "contextlib.contextmanager",
-     "sum": "Build a context manager from a generator function with one yield.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-py-typing",
-     "name": "type hints",
-     "sum": "Annotate parameters, returns and variables with expected types for editors and checkers.",
-     "cat": "py-lang"
     }
    ],
    "items": [
@@ -5080,7 +5150,7 @@
    "sub": "Build a dictionary, a heap and a tree, and see why two characters can save three hours.",
    "part": "algo",
    "section": "Data structures and algorithms",
-   "time": 105,
+   "time": 87,
    "level": "intermediate",
    "sections": [
     {
@@ -5100,7 +5170,7 @@
     },
     {
      "id": "unionfind",
-     "text": "Same group or not?",
+     "text": "Union-find: same group or not?",
      "level": 2
     },
     {
@@ -5166,17 +5236,17 @@
     },
     {
      "id": "greedy",
-     "text": "When greed works, and when it does not",
+     "text": "Greedy choices and dynamic programming",
      "level": 2
     },
     {
      "id": "games",
-     "text": "Playing against somebody",
+     "text": "Game search: playing against somebody",
      "level": 2
     },
     {
      "id": "hard",
-     "text": "When nobody knows a good method",
+     "text": "NP-hard problems: when nobody knows a good method",
      "level": 2
     },
     {
@@ -5217,8 +5287,8 @@
    "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once",
    "part": "algo",
    "section": "Representing data",
-   "time": 145,
-   "level": "basics",
+   "time": 146,
+   "level": "intermediate",
    "sections": [
     {
      "id": "numbers",
@@ -5286,13 +5356,13 @@
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real",
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
-     "id": "practice",
-     "text": "Practice",
+     "id": "real",
+     "text": "See it for real",
      "level": 2
     },
     {
@@ -5334,37 +5404,37 @@
    "sections": [
     {
      "id": "entropy",
-     "text": "How much is really in it?",
+     "text": "Entropy: how much is really in it?",
      "level": 2
     },
     {
      "id": "huffman",
-     "text": "Short names for frequent things",
+     "text": "Huffman coding: short names for frequent things",
      "level": 2
     },
     {
      "id": "lz",
-     "text": "“See above”",
+     "text": "LZ77: replace repeats with references",
      "level": 2
     },
     {
      "id": "lossy",
-     "text": "Leaving out what nobody will miss",
+     "text": "Lossy compression: leaving out what nobody will miss",
      "level": 2
     },
     {
      "id": "checks",
-     "text": "Noticing damage",
+     "text": "Check digits and checksums: noticing damage",
      "level": 2
     },
     {
      "id": "repair",
-     "text": "Repairing damage",
+     "text": "Error correction: repairing damage",
      "level": 2
     },
     {
      "id": "framing",
-     "text": "Where does a number end?",
+     "text": "Varints and framing: where does a number end?",
      "level": 2
     },
     {
@@ -5405,7 +5475,7 @@
    "sections": [
     {
      "id": "switch",
-     "text": "One switch",
+     "text": "Transistors and logic gates: one switch",
      "level": 2
     },
     {
@@ -5430,17 +5500,17 @@
     },
     {
      "id": "memory",
-     "text": "The long way to memory",
+     "text": "Memory and caches: the long way to the data",
      "level": 2
     },
     {
      "id": "speed",
-     "text": "Guessing and overtaking",
+     "text": "Pipelines and branch prediction: guessing and overtaking",
      "level": 2
     },
     {
      "id": "ssd",
-     "text": "Storage that wears out",
+     "text": "SSDs: storage that wears out",
      "level": 2
     },
     {
@@ -5498,27 +5568,27 @@
    "title": "Inside the Operating System",
    "sub": "How one machine pretends to be hundreds, and how to read the signs when the illusion cracks.",
    "part": "found",
-   "time": 115,
+   "time": 112,
    "level": "intermediate",
    "sections": [
     {
      "id": "scheduling",
-     "text": "Who gets the processor?",
+     "text": "Scheduling: who gets the processor?",
      "level": 2
     },
     {
      "id": "locks",
-     "text": "Waiting for each other",
+     "text": "Locks and deadlocks: waiting for each other",
      "level": 2
     },
     {
      "id": "memory",
-     "text": "Everybody has memory to themselves",
+     "text": "Virtual memory: everybody has memory to themselves",
      "level": 2
     },
     {
      "id": "gc",
-     "text": "Who tidies up?",
+     "text": "Garbage collection: who tidies up?",
      "level": 2
     },
     {
@@ -5528,7 +5598,7 @@
     },
     {
      "id": "io",
-     "text": "Ten thousand connections, one thread",
+     "text": "Event loops: Ten thousand connections, one thread",
      "level": 2
     },
     {
@@ -5569,7 +5639,7 @@
    "sub": "Layers, encapsulation, Ethernet, IP, TCP, DHCP, ARP, DNS, NAT, HTTP and TLS, and how they work together in one web request",
    "part": "net",
    "section": "How networks work",
-   "time": 145,
+   "time": 146,
    "level": "basics",
    "sections": [
     {
@@ -5599,7 +5669,7 @@
     },
     {
      "id": "arp",
-     "text": "Finding neighbors: ARP",
+     "text": "Finding neighbours: ARP",
      "level": 2
     },
     {
@@ -5639,7 +5709,7 @@
     },
     {
      "id": "next",
-     "text": "Next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -5658,7 +5728,7 @@
    "sub": "Read any IP address, mask or routing-table line and do the subnet maths in your head and in Python",
    "part": "net",
    "section": "How networks work",
-   "time": 140,
+   "time": 143,
    "level": "core",
    "sections": [
     {
@@ -5688,7 +5758,7 @@
     },
     {
      "id": "vlsm",
-     "text": "Splitting and joining: VLSM and summarization",
+     "text": "Splitting and joining: VLSM and summarisation",
      "level": 2
     },
     {
@@ -5708,7 +5778,7 @@
     },
     {
      "id": "tools",
-     "text": "Tools for the job",
+     "text": "Subnet calculators: ipcalc and sipcalc",
      "level": 2
     },
     {
@@ -5724,6 +5794,16 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -5792,12 +5872,12 @@
    "sub": "Read every field macOS tells you about interfaces, addresses, routes, neighbours and DNS, and pipe it into variables",
    "part": "net",
    "section": "How networks work",
-   "time": 100,
+   "time": 101,
    "level": "core",
    "sections": [
     {
      "id": "names",
-     "text": "Four names for the same thing",
+     "text": "Port, device, service: four names for one connection",
      "level": 2
     },
     {
@@ -5841,8 +5921,8 @@
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real: your own network",
+     "id": "reference",
+     "text": "Command reference",
      "level": 2
     },
     {
@@ -5851,8 +5931,13 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: your own network",
+     "level": 2
+    },
+    {
      "id": "next",
-     "text": "Next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -5948,7 +6033,7 @@
    "sub": "Measure whether a host answers, how long it takes, where the packets travel and how big they can be",
    "part": "net",
    "section": "How networks work",
-   "time": 110,
+   "time": 112,
    "level": "core",
    "sections": [
     {
@@ -6002,18 +6087,18 @@
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real: reach, latency and path",
-     "level": 2
-    },
-    {
      "id": "sim",
      "text": "Try it in the practice terminal",
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: reach, latency and path",
+     "level": 2
+    },
+    {
      "id": "next",
-     "text": "Next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -6065,7 +6150,7 @@
    "sub": "See which programs listen on your Mac, read TCP states, and test and use ports with nc",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 70,
+   "time": 69,
    "level": "core",
    "sections": [
     {
@@ -6080,7 +6165,7 @@
     },
     {
      "id": "udp",
-     "text": "UDP in one section",
+     "text": "UDP: datagrams without a handshake",
      "level": 2
     },
     {
@@ -6100,7 +6185,7 @@
     },
     {
      "id": "others",
-     "text": "Other tools for the toolbox",
+     "text": "Other tools: telnet, socat, iperf3 and the Mac's firewall",
      "level": 2
     },
     {
@@ -6114,13 +6199,18 @@
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real: what is listening on your own Mac",
+     "id": "reference",
+     "text": "Command reference",
      "level": 2
     },
     {
      "id": "sim",
      "text": "Try it in the practice terminal",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: what is listening on your own Mac",
      "level": 2
     },
     {
@@ -6183,42 +6273,42 @@
    "sub": "Sequence numbers, timeouts, windows and queues: how a billion bytes arrive intact and share the line.",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 100,
+   "time": 95,
    "level": "intermediate",
    "sections": [
     {
      "id": "numbers",
-     "text": "Numbering the bytes",
+     "text": "Sequence numbers: numbering the bytes",
      "level": 2
     },
     {
      "id": "loss",
-     "text": "Did it arrive?",
+     "text": "Retransmission and SACK: did it arrive?",
      "level": 2
     },
     {
      "id": "timeout",
-     "text": "How long do I wait?",
+     "text": "The retransmission timeout: how long do I wait?",
      "level": 2
     },
     {
      "id": "flow",
-     "text": "How much may I send?",
+     "text": "Flow control: how much may I send?",
      "level": 2
     },
     {
      "id": "congestion",
-     "text": "How much can the network take?",
+     "text": "Congestion control: how much can the network take?",
      "level": 2
     },
     {
      "id": "nagle",
-     "text": "Two good ideas that wait for each other",
+     "text": "Nagle and delayed ACK: two good ideas that wait for each other",
      "level": 2
     },
     {
      "id": "happy",
-     "text": "IPv6 or IPv4?",
+     "text": "Happy Eyeballs: IPv6 or IPv4?",
      "level": 2
     },
     {
@@ -6259,7 +6349,7 @@
    "sub": "Resolve names with dig, nslookup, host and the macOS resolver, read every record type, and spot DNS problems fast",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 60,
+   "time": 102,
    "level": "core",
    "sections": [
     {
@@ -6269,7 +6359,7 @@
     },
     {
      "id": "macos",
-     "text": "Which tool sees which part",
+     "text": "The macOS resolver: which tool sees which part",
      "level": 2
     },
     {
@@ -6313,8 +6403,8 @@
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real: a lookup and its packets",
+     "id": "reference",
+     "text": "Command reference",
      "level": 2
     },
     {
@@ -6323,8 +6413,13 @@
      "level": 2
     },
     {
+     "id": "real",
+     "text": "See it for real: a lookup and its packets",
+     "level": 2
+    },
+    {
      "id": "next",
-     "text": "Next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -6333,6 +6428,18 @@
      "id": "cmd-dig",
      "name": "dig",
      "sum": "Send a DNS query to a chosen resolver and print the full, structured reply.",
+     "cat": "net-dns"
+    },
+    {
+     "id": "cmd-file-etc-hosts",
+     "name": "/etc/hosts",
+     "sum": "A local text file that maps names to addresses and overrides DNS for every program that uses the system resolver.",
+     "cat": "net-dns"
+    },
+    {
+     "id": "cmd-flush-dns",
+     "name": "flush DNS cache",
+     "sum": "Clear the macOS resolver cache so the next lookup goes back to the network.",
      "cat": "net-dns"
     },
     {
@@ -6364,18 +6471,6 @@
      "name": "dns-sd",
      "sum": "Browse and resolve Bonjour (multicast DNS) services and names on the local link.",
      "cat": "net-dns"
-    },
-    {
-     "id": "cmd-file-etc-hosts",
-     "name": "/etc/hosts",
-     "sum": "A local text file that maps names to addresses and overrides DNS for every program that uses the system resolver.",
-     "cat": "net-dns"
-    },
-    {
-     "id": "cmd-flush-dns",
-     "name": "flush DNS cache",
-     "sum": "Clear the macOS resolver cache so the next lookup goes back to the network.",
-     "cat": "net-dns"
     }
    ],
    "items": [
@@ -6399,7 +6494,7 @@
    "sub": "Read, send and time web requests by hand with curl, and inspect the certificates behind https",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 110,
+   "time": 111,
    "level": "core",
    "sections": [
     {
@@ -6473,13 +6568,13 @@
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real: a request and a certificate",
+     "id": "sim",
+     "text": "Try it in the practice terminal",
      "level": 2
     },
     {
-     "id": "sim",
-     "text": "Try it in the practice terminal",
+     "id": "real",
+     "text": "See it for real: a request and a certificate",
      "level": 2
     },
     {
@@ -6559,12 +6654,12 @@
    "sub": "Why the web left TCP, step by step, with WebSocket and gRPC along the way.",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 85,
+   "time": 76,
    "level": "intermediate",
    "sections": [
     {
      "id": "http1",
-     "text": "The queue at the counter",
+     "text": "HTTP/1.1 and head-of-line blocking: the queue at the counter",
      "level": 2
     },
     {
@@ -6584,7 +6679,7 @@
     },
     {
      "id": "websocket",
-     "text": "When the server has something to say",
+     "text": "WebSocket and server-sent events: when the server has something to say",
      "level": 2
     },
     {

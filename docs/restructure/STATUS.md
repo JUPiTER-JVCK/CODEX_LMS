@@ -6,8 +6,9 @@
 - **Done:** all the merges of Task 3.3, each group read a second time by another agent. Waves 1 and 2 are merged.
 - **Done:** wave 3 (G07, G08, G12, G14, G15, G19, G20) and the warning boxes Gotti approved. PR 64 is merged. That ends Task 3.3.
 - **Done:** the pilot of Phase 4 (Task 4.1 and Task 4.3: `files`, `code-hello`, `code-vars`). Gotti approved it at Gate 4 on 24 December 2026, with no corrections to `STYLE.md`. PR 67 is merged. CI checks for loss at phase 4 from this pilot on.
-- **Now:** Task 4.4, wave 1 (U01 to U04, eight work units, 18 chapters) is in a draft pull request into `restructure/v2` and waits for Gotti. Each unit has [shape] and [edit] commits and was read a second time by another agent. The changed claims are in `changes/`, one file for each unit.
-- **Next:** wave 2, from U05, after Gotti has read wave 1.
+- **Done:** Task 4.4, wave 1 (U01 to U04). PR 69 is merged into `restructure/v2` at `963f544`.
+- **Now:** Task 4.4, wave 2 (U05a, U05b, U06, U07, U08: 23 chapters) is in a draft pull request into `restructure/v2` and waits for Gotti. Each unit has [shape] and [edit] commits and was read a second time by another agent. The changed claims are in `changes/`, one file for each unit. `hardware` stays empty.
+- **Next:** wave 3, after Gotti has read wave 2.
 
 ## Open
 
@@ -36,7 +37,8 @@ Questions of Phase 4, wave 1 (details in `errata.md` and `locked-changes.md`):
 For the next waves:
 
 - The old branch `claude/phase4-wave1` is ported as far as it still applied. Nothing more is to be taken from it.
-- New errata start at E412.
+- New errata start at E413. E412 is the example.com certificate date left open in wave 2.
+- Carried items still open after wave 2: rename `node` to "Node.js Fundamentals" (U14); say how to install Docker before `containers` first needs it, and add a step that builds the image `hello:1` (U15).
 - A Bit chapter ends with "Where this goes next", an older chapter with "Key terms and what comes next". Cards that left the text stand in a section with the ID `reference`, in groups `ref-SECTION`.
 - After the merge of the units the lead runs `tools/add_v3_updates.py` before the build: it writes the hours in `welcome`, and they need a ledger row.
 
