@@ -1,0 +1,83 @@
+How the in-page examples handle files,callout,py-files/,py-files/,changed,"temporary folders, for directory (Phase 4, one word for one thing)"
+Path.glob(),card,py-files/paths,py-files/reference,moved,"Same card, now in the Command reference"
+Path.mkdir(),card,py-files/paths,py-files/reference,moved,"Same card, now in the Command reference"
+Path.read_text(),card,py-files/paths,py-files/reference,moved,"Same card, now in the Command reference"
+Path.write_text(),card,py-files/paths,py-files/reference,moved,"Same card, now in the Command reference"
+csv.DictReader(),card,py-files/csv,py-files/reference,moved,"Same card, now in the Command reference"
+csv.DictWriter(),card,py-files/csv,py-files/reference,moved,"Same card, now in the Command reference"
+csv.reader(),card,py-files/csv,py-files/reference,moved,"Same card, now in the Command reference"
+csv.writer(),card,py-files/csv,py-files/reference,moved,"Same card, now in the Command reference"
+datetime.strftime(),card,py-files/datetime,py-files/reference,moved,"Same card, now in the Command reference"
+datetime.strptime(),card,py-files/datetime,py-files/reference,moved,"Same card, now in the Command reference"
+file.read(),card,py-files/open,py-files/reference,moved,"Same card, now in the Command reference"
+file.readline(),card,py-files/open,py-files/reference,moved,"Same card, now in the Command reference"
+file.seek(),card,py-files/open,py-files/reference,moved,"Same card, now in the Command reference"
+file.write(),card,py-files/open,py-files/reference,moved,"Same card, now in the Command reference"
+io.StringIO,card,py-files/open,py-files/reference,changed,file name for filename (Phase 4); the card moved to the Command reference
+json.dump(),card,py-files/json,py-files/reference,moved,"Same card, now in the Command reference"
+json.dumps(),card,py-files/json,py-files/reference,moved,"Same card, now in the Command reference"
+json.loads(),card,py-files/json,py-files/reference,moved,"Same card, now in the Command reference"
+pathlib.Path,card,py-files/paths,py-files/reference,moved,"Same card, now in the Command reference"
+re.compile(),card,py-files/regex,py-files/reference,moved,"Same card, now in the Command reference"
+re.findall(),card,py-files/regex,py-files/reference,moved,"Same card, now in the Command reference"
+re.finditer(),card,py-files/regex,py-files/reference,moved,"Same card, now in the Command reference"
+re.fullmatch(),card,py-files/regex,py-files/reference,moved,"Same card, now in the Command reference"
+re.match(),card,py-files/regex,py-files/reference,moved,"Same card, now in the Command reference"
+re.search(),card,py-files/regex,py-files/reference,moved,"Same card, now in the Command reference"
+re.split(),card,py-files/regex,py-files/reference,moved,"Same card, now in the Command reference"
+re.sub(),card,py-files/regex,py-files/reference,moved,"Same card, now in the Command reference"
+timedelta,card,py-files/datetime,py-files/reference,moved,"Same card, now in the Command reference"
+Stretch goals,callout,py-errors/netparse,py-errors/netparse,changed,jitter is explained where it first appears
+ascii(),card,py-errors/introspection,py-errors/reference,moved,"Same card, now in the Command reference"
+delattr(),card,py-errors/introspection,py-errors/reference,moved,"Same card, now in the Command reference"
+getattr(),card,py-errors/introspection,py-errors/reference,moved,"Same card, now in the Command reference"
+hasattr(),card,py-errors/introspection,py-errors/reference,moved,"Same card, now in the Command reference"
+hash(),card,py-errors/introspection,py-errors/reference,moved,"Same card, now in the Command reference"
+issubclass(),card,py-errors/introspection,py-errors/reference,moved,"Same card, now in the Command reference"
+py-except,card,py-errors/try,py-errors/reference,moved,"Same card, now in the Command reference"
+py-finally,card,py-errors/try,py-errors/reference,moved,"Same card, now in the Command reference"
+py-try,card,py-errors/try,py-errors/reference,moved,"Same card, now in the Command reference"
+setattr(),card,py-errors/introspection,py-errors/reference,moved,"Same card, now in the Command reference"
+vars(),card,py-errors/introspection,py-errors/reference,moved,"Same card, now in the Command reference"
+$ python3 avg.py,code,py-errors/loop,py-errors/loop,changed,"E082: the pdb session is the Python 3.12 stop, on the line after breakpoint()"
+py-errors-pr-netparse-py-a-tested-parser-for-ping-output,project,py-errors/netparse,py-errors/netparse,changed,E081: the project no longer says this module feeds latency-log and netkit
+Menu names move between versions,callout,py-modules/pycharm,py-modules/pycharm,changed,reorganises (British spelling)
+Work in a project folder,callout,py-modules/,py-modules/,changed,"temporary folder, for directory (Phase 4, one word for one thing)"
+argparse.add_argument(),card,py-modules/argparse,py-modules/reference,moved,"Same card, now in the Command reference"
+argparse.add_subparsers(),card,py-modules/argparse,py-modules/reference,moved,"Same card, now in the Command reference"
+py-from-import,card,py-modules/import,py-modules/reference,changed,initialised (British spelling); the card moved to the Command reference
+py-import,card,py-modules/import,py-modules/reference,moved,"Same card, now in the Command reference"
+sys.argv,card,py-modules/argparse,py-modules/reference,moved,"Same card, now in the Command reference"
+sys.path,card,py-modules/import,py-modules/reference,moved,"Same card, now in the Command reference"
+$ cd ~/lab/modules && python3 -m venv .venv,code,py-modules/venv,py-modules/venv,changed,E086: python3 links to python3.15 in the same folder
+"import re, json, csv, io, textwrap, string, base64, struct",code,py-modules/stdlib,py-modules/stdlib,changed,E084: the first IPv4 byte is 0x45
+py-modules-pr-ipcalc-refactored-into-a-package-with-subcommands-and-tests,project,py-modules/ipcalc,py-modules/ipcalc,changed,"The project starts from the calculator of py-flow, not from addressing"
+"[""Install name"", ""Import name"", ""What for""]",table,py-modules/pip,py-modules/pip,changed,coloured (British spelling)
+"[""Module"", ""Use it for"", ""Typical call""]",table,py-modules/stdlib,py-modules/stdlib,changed,"folders, for directories (Phase 4, one word for one thing)"
+How this connects,callout,py-oop/netmodel,py-oop/netmodel,changed,E087: py-net and netkit do not import netmodel.py
+py-add-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-bool-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-call-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-class,card,py-oop/classes,py-oop/reference,moved,"Same card, now in the Command reference"
+py-contains-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-enter-exit,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-eq-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-getitem-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-hash-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-init,card,py-oop/classes,py-oop/reference,changed,initialise (British spelling); the card moved to the Command reference
+py-iter-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-len-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-lt-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-next-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-object,card,py-oop/classes,py-oop/reference,changed,behaviour (British spelling); the card moved to the Command reference
+py-repr-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-slots,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-str-dunder,card,py-oop/dunders,py-oop/reference,moved,"Same card, now in the Command reference"
+py-super,card,py-oop/inheritance,py-oop/inheritance,changed,initialises and behaviour (British spelling)
+netmodel.py,code,py-oop/netmodel,py-oop/netmodel,changed,E087: the file is no longer the object model shared by the netkit tools
+import ipaddress,code,py-oop/dunders,py-oop/dunders,changed,"E088 and E089: /31 length, and NotImplemented from __eq__ and __lt__"
+import ipaddress,code,py-oop/netmodel,py-oop/netmodel,changed,"E088 and E089: /31 length, and NotImplemented from __eq__ and __lt__"
+shell:   cat access.log  |  grep ' 404 '  |  awk '{print $1}'  |  sort  |  uniq ,code,py-oop/generators,py-oop/generators,changed,"E090: the diagram uses most_common(2), matching the program"
+py-oop-pr-netmodel-py-hosts-ports-subnets-and-an-inventory,project,py-oop/netmodel,py-oop/netmodel,changed,E087: the project title no longer calls this the object model for netkit
+"[""Kind"", ""Declared with"", ""First argument"", ""Use it for""]",table,py-oop/methods,py-oop/methods,changed,behaviour (British spelling)
+"[""Question"", ""Inheritance"", ""Composition""]",table,py-oop/inheritance,py-oop/inheritance,changed,behaviour and behaviours (British spelling)
