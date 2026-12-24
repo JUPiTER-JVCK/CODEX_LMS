@@ -315,4 +315,9 @@ CHAPTER = chapter('code-vars', 'Variables and Values',
                    'Do arithmetic and build sentences from the values in boxes',
                    'Choose clear names for boxes in the style each language expects',
                    'Read a program by tracking what each box holds after every line'],
-                  blocks, terms, level='basics', part='code', file='11.02-code-vars.gm')
+                  blocks, terms, level='basics', part='code', file='11.02-code-vars.gm', needs=['code-hello'],
+                  summary=['A variable is a box with a name. `=` works out the right side and puts the result in the box.',
+                           'Every value has a type, such as number, text or true/false, and the type decides what you can do with it.',
+                           'f-strings in Python and template literals in JavaScript put values inside a sentence.',
+                           'A new value replaces the old one, as in `energy = energy - 1`.',
+                           'Give a box a name that says what it holds. Names are case sensitive.'])

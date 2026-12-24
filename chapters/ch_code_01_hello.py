@@ -265,10 +265,15 @@ terms = [
 
 CHAPTER = chapter('code-hello', 'Meet Bit: Your First Program',
                   'What code is for, how to read it, and how to make a robot do exactly what you say, in Python and in JavaScript',
-                  'system', 40,
+                  'system', 75,
                   ['Say what a program is and why a computer needs exact instructions',
                    'Run the same tiny program in Python and in JavaScript and read what it prints',
                    'Step through a program one line at a time and read the Memory and Screen panels',
                    'Control Bit with move and turn commands, and predict where a program leaves it',
                    'Explain what a bug is and fix a program that crashes Bit'],
-                  blocks, terms, level='basics', part='code', file='11.01-code-hello.gm')
+                  blocks, terms, level='basics', part='code', file='11.01-code-hello.gm',
+                  summary=['A program is a list of instructions that a computer follows in order, exactly and with no common sense.',
+                           '`print` in Python and `console.log` in JavaScript show text on the screen.',
+                           'A stepper runs a program one line at a time, so you can watch the screen and the memory change.',
+                           'Bit moves with `move()` and turns on the spot with the two turn commands.',
+                           'A bug is a place where the instructions do not say what you meant. Predict, run, compare, fix.'])

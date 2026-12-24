@@ -4,7 +4,7 @@
  "sub": "Navigate the macOS filesystem, move and find things, archive and verify them, and control who can touch what",
  "part": "zsh",
  "num": "",
- "time": 73,
+ "time": 75,
  "level": "core",
  "goals": [
   "Explain what lives where on a Mac and read any absolute or relative path",
@@ -13,6 +13,18 @@
   "Archive, compress and checksum a folder and verify the copy",
   "Read ls -l and set permissions with chmod, in symbolic and octal form",
   "Recover from Permission denied and Operation not permitted by diagnosing the cause"
+ ],
+ "needs": [
+  "setup",
+  "zsh-basics"
+ ],
+ "summary": [
+  "A Mac has one tree of folders that starts at `/`. A path is absolute when it starts with `/`, and otherwise relative to the folder you are in.",
+  "`pwd`, `cd` and `ls` show where you are and what is there. `cp`, `mv` and `rm` change the tree, and `rm` has no undo.",
+  "`find` searches the files as they are now, and `mdfind` searches the Spotlight index.",
+  "`tar` and `zip` pack files, and a checksum proves that two copies are identical.",
+  "Every file has an owner, a group and nine permission bits, often written as three digits, and only the first class that matches you counts.",
+  "`Permission denied` is about the bits and the owner. `Operation not permitted` usually means a stronger lock: SIP, a file flag or a privacy setting."
  ],
  "file": "07-files.gm",
  "blocks": [
