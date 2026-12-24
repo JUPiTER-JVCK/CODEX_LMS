@@ -4,20 +4,32 @@
  "sub": "Find the broken layer in five minutes, fix it, and build netdoctor.zsh to do the walking for you",
  "part": "net",
  "num": "",
- "time": 90,
+ "time": 95,
  "level": "core",
  "goals": [
   "Walk the stack bottom-up (link, address, gateway, internet, DNS, transport, application) with one command per layer",
-  "Recognize the common failure signatures from their exact output",
+  "Recognise the common failure signatures from their exact output",
   "Apply the right fix and know which fixes need sudo and which are risky",
   "Split a slow request into DNS, TCP, TLS and server time with curl -w",
   "Extend netcheck.zsh into netdoctor.zsh, which stops at the first broken layer and suggests a fix"
+ ],
+ "needs": [
+  "scripting",
+  "dns",
+  "http"
+ ],
+ "summary": [
+  "Test the stack from the bottom up: link, address, gateway, internet, DNS, transport, then the application. The first test that fails is the layer to fix.",
+  "A lease in `169.254.0.0/16` means DHCP did not answer. `dig` that works while a name fails for `ping` or `curl` is a system-resolver problem, because those tools do not use `dig`'s direct query.",
+  "`Connection refused` is a live host with nothing on that port. A time-out is silence: a drop, or a host that does not answer.",
+  "`curl -w` prints cumulative times. The largest step between neighbours is the slow phase.",
+  "`netdoctor.zsh` walks the same order, stops at the first broken layer, and prints a suggested fix."
  ],
  "file": "19-troubleshoot.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "\"The internet is down\" is not a diagnosis. It is a symptom that could come from a dead Wi-Fi radio, a missed DHCP lease, a wrong gateway, a resolver that never answers, a firewall eating port 443, a certificate that expired yesterday or a server that is merely slow. Every tool you have met in this part examines one of those layers. This chapter turns them into a method: test the layers in a fixed order, stop at the first one that fails, and fix only that. You will finish by extending `netcheck.zsh` into `netdoctor.zsh`, a script that does the walk and prints a suggested fix.",
+   "text": "[Switching and Routing](#routing) showed how a packet finds its way. When it does not arrive, \"The internet is down\" is not a diagnosis. It is a symptom that could come from a dead Wi-Fi radio, a missed DHCP lease, a wrong gateway, a resolver that never answers, a firewall eating port 443, a certificate that expired yesterday or a server that is merely slow. Every tool you have met in this part examines one of those layers. This chapter turns them into a method: test the layers in a fixed order, stop at the first one that fails, and fix only that. You will finish by extending `netcheck.zsh` into `netdoctor.zsh`, a script that does the walk and prints a suggested fix.",
    "line": 13
   },
   {
@@ -27,7 +39,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Have a Terminal open and keep your Wi-Fi switch within reach. Several exercises below break something small and reversible on purpose (a DNS server entry, the Wi-Fi radio), because you only trust a diagnostic once you have watched it catch a known fault. Everything that changes system state carries a `WARN` and a way back.",
+     "text": "Have a Terminal open and keep your Wi-Fi switch within reach. Several exercises below break something small and reversible on purpose (a DNS server entry, the Wi-Fi radio), because you only trust a diagnostic once you have watched it catch a known fault. The commands that need `sudo`, and the ones that can cut the connection, are marked. Turning the Wi-Fi radio off is undone by turning it on again.",
      "line": 1
     }
    ],
@@ -36,7 +48,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "The layered method",
+   "text": "Layered method: test from the bottom up",
    "id": "method",
    "line": 18
   },
@@ -62,7 +74,7 @@
      "children": []
     },
     {
-     "text": "**Divide and conquer.** Test the middle (can you ping `1.1.1.1`?) and move up or down depending on the answer. Fastest for experienced people, and it is what the `trouble` flowchart below does.",
+     "text": "**Divide and conquer.** Test the middle (can you ping `1.1.1.1`?) and move up or down depending on the answer. Fastest for experienced people. The `trouble` flowchart below starts from the symptom, and when nothing works it tests from the bottom of the stack upward.",
      "children": []
     }
    ],
@@ -119,7 +131,7 @@
   },
   {
    "t": "p",
-   "text": "Run each command on a healthy network first. Knowing what *good* looks like is worth more than memorizing the failures, because anything that deviates from it is suspect.",
+   "text": "Run each command on a healthy network first. Knowing what *good* looks like is worth more than memorising the failures, because anything that deviates from it is suspect.",
    "line": 49
   },
   {
@@ -174,7 +186,7 @@
   },
   {
    "t": "p",
-   "text": "The first is a lease from your router's DHCP server. The second, in `169.254.0.0/16`, is a **link-local** address macOS invented for itself after DHCP got no answer (see [Addressing](#addressing)). It proves the link works and DHCP does not. An empty reply means the interface has no IPv4 address at all.",
+   "text": "The first is a lease from your router's DHCP server. The second, in `169.254.0.0/16`, is a **link-local** address macOS invented for itself after DHCP got no answer (see [Addressing & Subnetting](#addressing)). It proves the link works and DHCP does not. An empty reply means the interface has no IPv4 address at all.",
    "line": 76
   },
   {
@@ -253,7 +265,7 @@
   },
   {
    "t": "p",
-   "text": "If the gateway answers and `1.1.1.1` does not, the fault is beyond your router: the modem, the ISP, or an upstream outage. Check the router's status page and try `traceroute -n 1.1.1.1` to see where the replies stop ([Reachability](#net-reach)). Some networks block ICMP while allowing web traffic, so a failed ping with a working `curl http://1.1.1.1` is not an outage.",
+   "text": "If the gateway answers and `1.1.1.1` does not, the fault is beyond your router: the modem, the ISP, or an upstream outage. Check the router's status page and try `traceroute -n 1.1.1.1` to see where the replies stop ([Reachability, Latency & Path](#net-reach)). Some networks block ICMP while allowing web traffic, so a failed ping with a working `curl http://1.1.1.1` is not an outage.",
    "line": 124
   },
   {
@@ -350,7 +362,7 @@
   },
   {
    "t": "p",
-   "text": "A successful TCP handshake proves the path and the listener. `Connection refused` comes back instantly: the host answered with a reset, so nothing is listening on that port. `Operation timed out` means packets vanished: a firewall silently dropping them, or a dead host. Telling \"refused\" from \"timed out\" is one of the most useful distinctions in the whole subject; [Ports](#ports) explains why.",
+   "text": "A successful TCP handshake proves the path and the listener. `Connection refused` comes back instantly: the host answered with a reset, so nothing is listening on that port. `Operation timed out` means packets vanished: a firewall silently dropping them, or a dead host. Telling \"refused\" from \"timed out\" is one of the most useful distinctions in the whole subject; [Ports and Sockets](#ports) explains why.",
    "line": 162
   },
   {
@@ -371,7 +383,7 @@
   },
   {
    "t": "p",
-   "text": "curl's exit status and message name the layer: `(6)` could not resolve, `(7)` could not connect, `(28)` timed out, `(35)` or `(60)` TLS handshake or certificate problem, and any HTTP status is a server answer (a 5xx is the server's problem, not yours). The full table is in [HTTP and the web](#http).",
+   "text": "curl's exit status and message name the layer: `(6)` could not resolve, `(7)` could not connect, `(28)` timed out, `(35)` or `(60)` TLS handshake or certificate problem, and any HTTP status is a server answer (a 5xx is the server's problem, not yours). [HTTP and TLS](#http) names exit status `0`, `22`, `28`, `35` and `60` in several places. It has no single table of curl's exit statuses, and it does not list `6` or `7`.",
    "line": 173
   },
   {
@@ -433,7 +445,7 @@
   },
   {
    "t": "p",
-   "text": "Seven commands, one per layer, about ten seconds on a healthy network and about forty on a broken one because each failure waits for its timeout. When a test hangs, [[Ctrl+C]] it: a hang is an answer too.",
+   "text": "Seven commands, one per layer, about ten seconds on a healthy network and about forty on a broken one because each failure waits for its time-out. When a test hangs, [[Ctrl+C]] it: a hang is an answer too.",
    "line": 209
   },
   {
@@ -481,7 +493,7 @@
   },
   {
    "t": "p",
-   "text": "`ipconfig getifaddr en0` prints `169.254.87.201`. DHCP got no reply: the router's DHCP server is off, its lease pool is full, or the link drops frames. Fix: renew the lease (see [Common Mac Errors and Fixes](#fixes)), then look at the router. `ipconfig getpacket en0` shows the last DHCP reply when there was one.",
+   "text": "`ipconfig getifaddr en0` prints `169.254.87.201`. DHCP got no reply: the router's DHCP server is off, its lease pool is full, or the link drops frames. Fix: renew the lease (see [Fixes, from gentle to drastic](#troubleshoot/fixes)), then look at the router. `ipconfig getpacket en0` shows the last DHCP reply when there was one.",
    "line": 224
   },
   {
@@ -595,7 +607,7 @@
   },
   {
    "t": "p",
-   "text": "Small things work (ping, DNS, the start of a page) but large transfers hang: sites load their text and stall on images, SSH connects and freezes when output scrolls. A tunnel or PPPoE link has a smaller MTU than 1500, and a device in the path drops oversized packets without telling you. Probe with the Don't Fragment bit and shrink the payload until it passes:",
+   "text": "Small things work (ping, DNS, the start of a page) but large transfers hang: sites load their text and stall on images, SSH connects and freezes when output scrolls. A tunnel or PPPoE link has a smaller MTU than 1500. A device further along the path that drops the oversized packet and sends nothing back is an MTU black hole: the ping times out. The run below is the local case instead. `ping: sendto: Message too long` means this Mac's own interface refused the packet, because 1472 + 28 is larger than that interface's MTU. Probe with the Don't Fragment bit and shrink the payload until it passes:",
    "line": 286
   },
   {
@@ -609,7 +621,7 @@
   },
   {
    "t": "p",
-   "text": "The largest payload that passes plus 28 bytes of headers (20 IP + 8 ICMP) is the path MTU: here 1452 + 28 = 1480. The usual fix lives in the router or tunnel (MSS clamping), not on the Mac. [MTU: how big can a packet be](#net-reach/mtu) explains the mechanism and searches for the size with a loop.",
+   "text": "The largest payload that passes plus 28 bytes of headers (20 IP + 8 ICMP) is the path MTU: here 1452 + 28 = 1480. The usual fix lives in the router or tunnel, not on the Mac: MSS clamping lowers the TCP segment size so packets fit the smaller MTU. [MTU: how big can a packet be](#net-reach/mtu) explains the mechanism and searches for the size with a loop.",
    "line": 297
   },
   {
@@ -633,7 +645,7 @@
   },
   {
    "t": "p",
-   "text": "If `-4` is fast and `-6` fails or crawls, IPv6 is the culprit. Browsers hide some of the delay with a technique called Happy Eyeballs (try both and use the winner), but not all programs do. Test with IPv6 off for one service (`networksetup -setv6off Wi-Fi`, undo with `-setv6automatic`) and fix it at the router.",
+   "text": "If `-4` is fast and `-6` fails or crawls, IPv6 is the culprit. Browsers hide some of the delay with a technique called Happy Eyeballs: the browser tries IPv6 and IPv4 and uses the one that answers first, but not all programs do. Test with IPv6 off for one service (`networksetup -setv6off Wi-Fi`, undo with `-setv6automatic`) and fix it at the router.",
    "line": 308
   },
   {
@@ -665,7 +677,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Slow, not broken: localizing delay with curl",
+   "text": "Slow requests: localising delay with curl",
    "id": "timing",
    "line": 327
   },
@@ -689,13 +701,13 @@
   },
   {
    "t": "p",
-   "text": "The third request lost five seconds in the very first column, before TCP started. That is a DNS timeout followed by a fallback to a second resolver. No amount of looking at the web server would have found it.",
+   "text": "The third request lost five seconds in the very first column, before TCP started. That is a DNS time-out followed by a fallback to a second resolver. No amount of looking at the web server would have found it.",
    "line": 372
   },
   {
    "t": "h",
    "level": 2,
-   "text": "Fixes, from gentle to drastic",
+   "text": "Fixes: from gentle to drastic",
    "id": "fixes",
    "line": 374
   },
@@ -968,7 +980,7 @@
     },
     {
      "t": "p",
-     "text": "When the failure comes from your own interface, ping prints `Message too long` at once. When a router in the path drops the packet silently, you get timeouts, which is the black-hole case.",
+     "text": "When the failure comes from your own interface, ping prints `Message too long` at once. When a router in the path drops the packet silently, you get time-outs, which is the black-hole case.",
      "line": 3
     }
    ],
@@ -1078,7 +1090,7 @@
   },
   {
    "t": "p",
-   "text": "The gateway is fast, TCP and TLS are fast, and the whole delay sits in the first column on the second run: five seconds of DNS. The first resolver timed out (the usual per-server timeout) and the second answered. The layer is **name resolution**, and the cause is a dead resolver in the list. `networksetup -getdnsservers Wi-Fi` shows the list; remove the dead entry.",
+   "text": "The gateway is fast, TCP and TLS are fast, and the whole delay sits in the first column on the second run: five seconds of DNS. The first resolver timed out (the usual per-server time-out) and the second answered. The layer is **name resolution**, and the cause is a dead resolver in the list. `networksetup -getdnsservers Wi-Fi` shows the list; remove the dead entry.",
    "line": 854
   },
   {
@@ -1122,7 +1134,7 @@
    "hints": [
     "For each one ask which test splits the stack in half."
    ],
-   "solution": "1. Both devices reach the internet, so test from the Mac on the same Wi-Fi: `curl -sv` that site. A DNS answer that differs from the phone's, or a connection that stalls, points at DNS or the path. Compare `dig +short site` with `dig +short @1.1.1.1 site`.\n2. The IP layer is healthy; the fault is name resolution. Run `dig +short @1.1.1.1 dns.google` and `scutil --dns` to find which resolver fails.\n3. Port 443 answered with a reset: the host is up and nothing listens there (or a firewall actively rejects). Port 8443 gave no answer: packets are being dropped, a firewall policy or a dead service on a host that silently ignores closed ports. Refused is a fast \"no\", timeout is silence.",
+   "solution": "1. Both devices reach the internet, so test from the Mac on the same Wi-Fi: `curl -sv` that site. A DNS answer that differs from the phone's, or a connection that stalls, points at DNS or the path. Compare `dig +short site` with `dig +short @1.1.1.1 site`.\n2. The IP layer is healthy; the fault is name resolution. Run `dig +short @1.1.1.1 dns.google` and `scutil --dns` to find which resolver fails.\n3. Port 443 answered with a reset: the host is up and nothing listens there (or a firewall actively rejects). Port 8443 gave no answer: packets are being dropped, a firewall policy or a dead service on a host that silently ignores closed ports. Refused is a fast \"no\", time-out is silence.",
    "why": [
     {
      "t": "p",
@@ -1337,7 +1349,7 @@
       }
      ],
      "answers": [],
-     "why": "A refusal is a TCP reset sent by a live host. A silent drop produces a timeout instead.",
+     "why": "A refusal is a TCP reset sent by a live host. A silent drop produces a time-out instead.",
      "line": 968
     },
     {
@@ -1396,7 +1408,7 @@
       }
      ],
      "answers": [],
-     "why": "dig and curl bypass the system proxy and, for dig, the macOS resolver. Browsers use both, so a proxy, PAC file or split-DNS entry can break only them.",
+     "why": "dig asks a nameserver itself and ignores the system proxy and the macOS resolver. curl uses that resolver, so a split-DNS entry can break curl as well as Safari. A proxy or a PAC file is what can break the browser while curl still works.",
      "line": 985
     }
    ],
@@ -1425,7 +1437,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`netcheck.zsh` ([Scripting](#scripting)) reports six results and keeps going. `netdoctor.zsh` is smarter about order: it tests bottom-up, stops climbing when a layer fails (the layers above would only fail for the same reason), distinguishes warnings from failures, and ends with a short list of suggested fixes. The exit status is the number of failures, so it still works in cron and launchd.",
+     "text": "`netcheck.zsh` ([Shell Scripting in zsh](#scripting)) reports six results and keeps going. `netdoctor.zsh` is smarter about order: it tests bottom-up, stops climbing when a layer fails (the layers above would only fail for the same reason), distinguishes warnings from failures, and ends with a short list of suggested fixes. The exit status is the number of failures, so it still works in cron and launchd.",
      "line": 552
     },
     {
@@ -1608,7 +1620,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Add a `-v` flag that prints the raw command output behind each check. Add a check that your DNS servers from `scutil --dns` respond. Append a timestamped one-line summary to `~/netdoctor.log` on every run and schedule it with launchd (see [Scripting](#scripting)), so you have evidence the next time the network misbehaves \"sometimes\".",
+       "text": "Add a `-v` flag that prints the raw command output behind each check. Add a check that your DNS servers from `scutil --dns` respond. Append a timestamped one-line summary to `~/netdoctor.log` on every run and schedule it with launchd (see [Shell Scripting in zsh](#scripting)), so you have evidence the next time the network misbehaves \"sometimes\".",
        "line": 1
       }
      ],
