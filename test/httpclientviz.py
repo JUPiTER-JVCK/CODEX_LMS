@@ -41,13 +41,13 @@ def lack(l, *needles):
     return all(' '.join(n.lower().split()) not in t for n in needles)
 
 
-def open_chapter(pg):
-    pg.goto(BASE + 'httpclient')
+def open_chapter(pg, ident='httpclient'):
+    pg.goto(BASE + ident)
     pg.wait_for_timeout(600)
 
 
 def lab(pg, name):
-    open_chapter(pg)
+    open_chapter(pg, 'httpclient-explore' if name in ('hcmap', 'hcwho') else 'httpclient')
     w = pg.locator('.wmount[data-w="%s"]' % name).first
     w.scroll_into_view_if_needed()
     pg.wait_for_timeout(150)
@@ -777,42 +777,45 @@ def chapter_checks(pg):
     expect('orders.http' in r['files'] and 'http-client.env.json' in r['files'], 'chapter: the .http file and the environment file are shown as files')
     expect(any('{{baseUrl}}' in c and '{{login.response.body.$.token}}' in c for c in r['copies']), 'chapter: the Copy button of a .http file keeps its {{braces}}')
     expect(any('{{baseUrl}}/orders' in s for s in r['shown']), 'chapter: and so does what is drawn')
-    ids = pg.evaluate('''() => { const c = window.__BOOK.chapters.find(c => c.id === 'httpclient'); return { part: c.part, file: c.file, ex: c.blocks.filter(b => b.t === 'exercise').map(b => b.id), cp: c.blocks.filter(b => b.t === 'checkpoint').length } }''')
-    expect(ids['part'] == 'field', 'chapter: it is in Field Projects')
-    expect(len(ids['ex']) == 9 and ids['cp'] == 1, 'chapter: nine exercises and a checkpoint')
+    for ident, nex, nlabs in (('httpclient', 3, 3), ('httpclient-explore', 6, 2)):
+        c = pg.evaluate('''id => { const c = window.__BOOK.chapters.find(c => c.id === id); return { part: c.part, ex: c.blocks.filter(b => b.t === 'exercise').length, cp: c.blocks.filter(b => b.t === 'checkpoint').length,
+          labs: c.blocks.filter(b => b.t === 'widget' && b.name.startsWith('hc')).length } }''', ident)
+        expect(c['part'] == 'field', 'chapter: %s is in Field Projects' % ident)
+        expect((c['ex'], c['cp'], c['labs']) == (nex, 1, nlabs), 'chapter: %s has %d exercises, one checkpoint and %d labs %s' % (ident, nex, nlabs, c))
     order = pg.evaluate("window.__BOOK.chapters.filter(c => c.part === 'field').sort((a, b) => a.file < b.file ? -1 : 1).map(c => c.id)")
     at = order.index('httpclient')
-    expect(order[at - 1:at + 2] == ['itp-intro', 'httpclient', 'itp-magic'], 'chapter: it stands between the introduction and the first Field Project %s' % order)
+    expect(order[at - 1:at + 3] == ['itp-intro', 'httpclient', 'httpclient-explore', 'itp-magic'], 'chapter: the two halves stand between the introduction and the first Field Project %s' % order)
 
 
 def page_checks(p):
-    for theme in ('light', 'dark'):
+    for ident, labs, theme in [(i, n, t) for i, n in (('httpclient', 3), ('httpclient-explore', 2)) for t in ('light', 'dark')]:
         pg = p.new_page(viewport={'width': 1000, 'height': 900})
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-        open_chapter(pg)
+        open_chapter(pg, ident)
         pg.evaluate("t => { document.documentElement.setAttribute('data-theme', t) }", theme)
         pg.wait_for_timeout(200)
         n = pg.locator('.wmount .wg').count()
         small = pg.evaluate('''() => [...document.querySelectorAll('.wmount .wg')].filter(w => { const r = w.getBoundingClientRect(); return r.width < 100 }).length''')
-        expect(n == 5 and small == 0, 'all five labs render in the %s theme' % theme)
+        expect(n == labs and small == 0, 'all %d labs of %s render in the %s theme' % (labs, ident, theme))
         low = pg.evaluate('''() => { const out = []; document.querySelectorAll('.wmount .wg .hc-verdict, .wmount .wg .hc-notes li, .wmount .wg .hc-card').forEach(e => { const c = getComputedStyle(e); if (c.color === c.backgroundColor) out.push(e.className) }); return out }''')
         expect(not low, 'text is not the colour of its background in the %s theme' % theme)
         expect(not errs, 'no console errors in the %s theme: %s' % (theme, errs[:2]))
         pg.close()
-    pg = p.new_page(viewport={'width': 390, 'height': 800})
-    open_chapter(pg)
-    over = pg.evaluate('''() => {
-      const W = window.innerWidth, bad = [];
-      document.querySelectorAll('.wmount .wg').forEach(w => {
-        const r = w.getBoundingClientRect();
-        if (r.right > W + 1 || r.left < -1) bad.push(w.querySelector('h4').textContent);
-      });
-      return {bad: bad, page: document.documentElement.scrollWidth - W};
-    }''')
-    expect(not over['bad'] and over['page'] <= 1, 'nothing overflows a 390px screen (labs: %s, page: %spx)' % (over['bad'], over['page']))
-    pg.close()
+    for ident in ('httpclient', 'httpclient-explore'):
+        pg = p.new_page(viewport={'width': 390, 'height': 800})
+        open_chapter(pg, ident)
+        over = pg.evaluate('''() => {
+          const W = window.innerWidth, bad = [];
+          document.querySelectorAll('.wmount .wg').forEach(w => {
+            const r = w.getBoundingClientRect();
+            if (r.right > W + 1 || r.left < -1) bad.push(w.querySelector('h4').textContent);
+          });
+          return {bad: bad, page: document.documentElement.scrollWidth - W};
+        }''')
+        expect(not over['bad'] and over['page'] <= 1, 'nothing overflows a 390px screen in %s (labs: %s, page: %spx)' % (ident, over['bad'], over['page']))
+        pg.close()
 
 
 TESTS = [addresses, robots, templates, headers, site_files, policy_lab, resolve_lab, headers_lab, map_lab, who_lab, chapter_checks]

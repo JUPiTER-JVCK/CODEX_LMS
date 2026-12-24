@@ -212,7 +212,7 @@ blocks = [
     P('A pipeline keeps preprocessing with the estimator so each cross-validation fold fits only its own training portion. This example uses a local scikit-learn installation. The browser labs and exercises use only bundled code.'),
     P('Read the feature selection example in [scikit-learn’s common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html). Find the first line that sees held-out examples. Then read [Tuning a decision threshold](https://scikit-learn.org/stable/modules/classification_threshold.html) and distinguish the data that fit the model from the data that set the operating point.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: the models themselves, beginning with [Linear Models from Scratch](#ml-linear). Use [Data Mining](#datamining) for unlabeled patterns and [AI Foundations](#ai-foundations) for models trained on sequences, language models and their sizes.'),
+    P('Next: the models themselves, beginning with [Linear Models from Scratch](#ml-linear). Use [Data Mining](#datamining) for unlabeled patterns and [AI Foundations](#ai-foundations) for models trained on sequences and language models, and [Running Models](#ai-inference) for their sizes.'),
 ]
 
 CHAPTER = chapter('ml', 'Machine Learning Fundamentals',

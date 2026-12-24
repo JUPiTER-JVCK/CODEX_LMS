@@ -225,7 +225,7 @@ blocks = [
        '''),
     CALLOUT('tip', 'Exploring an API before you code against it',
             'Writing a client is the second step. The first is finding out what the API really returns for this body, these headers and this token, and where its time goes. '
-            '[The HTTP Client Workbench](#httpclient) is a client for exactly that: headers you can switch on and off, a response you can search, the connection details beside it, and a `.http` collection you can keep in the repository next to the code that calls the API.'),
+            '[Web Studio: Requests](#httpclient) is a client for exactly that: headers you can switch on and off, a response you can search, the connection details beside it, and a `.http` collection you can keep in the repository next to the code that calls the API.'),
 
     H2('Authentication and authorization', 'auth'),
     P('''**Authentication** answers "who are you?"; **authorization** answers "are you allowed to do this?". A `401` is a failed

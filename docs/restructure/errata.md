@@ -459,6 +459,13 @@ The exercise, command or project step fails, or it cannot reach the result that 
 | E345 | `ssh`, box for P07 | It says the project "uses every kind of forwarding from this chapter". `itp-tunnels` uses `-L` and ProxyJump only. | |
 | E346 | `containers/real` | `docker run ... -p 8080:80 nginx` publishes on every interface, just after `containers/containers` says to give the address. `127.0.0.1:8080:80` would fix it. Same family as E175. | |
 
+| E360 | `ai-transformer/real` | The reading tip (moved from `ai-foundations/reading`) speaks of "the four boxes of scaled dot-product attention". The box "Read one row of attention", and as far as remembered the figure in the paper, have five steps. From memory for the figure, minor. | |
+| E361 | `ai-transformer/attention` | The lab with "bank" uses no causal mask: every token attends to all six. The paragraph above says a token collects information "from earlier tokens". | |
+| E362 | `ai-inference/practice`, `aiinf-project` | It asks for a prediction for a 4-billion-weight model in the lab. The lab `llmfit` has no 4-billion entry (1.5, 3, 8, 14, 32 and 70), and it is now the only memory lab. | |
+| E363 | `db-engine`, "Why not index everything?" | "Every insert, update and delete must also change every index." An update that leaves an index's columns alone need not change it (tried with SQLite). The same paragraph now also says an index creates work "when an indexed value changes". | |
+| E364 | `devtools/storage`, tip "Cookies in depth" | It says the cookie chapter "starts with a lab that follows one login cookie through your own browser". The first lab there is a simulation; the lab in the reader's own browser is further down, in `cookies/inspect`. | |
+| E365 | `cookies/anatomy` | It says localhost is treated as secure for `Secure` cookies (the sentence came from `devtools/storage`). Safari may not make that exception. From memory, not checked. | |
+
 ## Moved or gone in the merges of wave 1
 
 The rows above keep the address they were found at. This is where they stand now.
@@ -478,3 +485,10 @@ The rows above keep the address they were found at. This is where they stand now
 - **E120:** now in the same chapter as the sentence it contradicts (`wireshark`).
 - **E153, E154:** now `js-async`. **E164, E165:** now `node-servers`.
 - **E175:** the `docker` card now stands in `containers/containers`.
+
+## Moved or gone in the merges of wave 3
+
+- **Gone, nothing left to correct:** E096. The sentence was left out rather than moved.
+- **E094:** the tip is gone from `formats/polyglots` and the tip in `hack-web/uploads` now agrees with `sec-files`. The drawing in `hack-web/uploads` still says "from the bytes".
+- **E187:** `ai-agents-ex-rpc` is now in `ai-mcp/practice`, beside the text it conflicts with.
+- **E033, E288:** now `httpclient-explore`. **E330:** mostly `httpclient-explore`. **E286, E287, E331:** stay in `httpclient`.

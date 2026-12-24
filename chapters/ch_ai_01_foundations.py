@@ -57,7 +57,7 @@ blocks = [
     ]),
     P('Try providing a made-up schedule on one turn. A later reply can repeat the time if the application sends that schedule again. Start a fresh request without the schedule and ask what evidence remains. An app may store history or retrieve a note later. Neither observation by itself demonstrates a weight update.'),
     H3('Train one weight and watch it change'),
-    P('Shrink the vocabulary to two outcomes, sea and town. Give sea a probability controlled by one parameter `w`. The sigmoid `1 / (1 + exp(−w))` turns that number into a probability. At zero, the two outcomes are equally likely. Change the training sample below to contain one sea and three towns. Predict which way the weight will move.'),
+    P('Shrink the vocabulary to two outcomes, sea and town. Give sea a probability controlled by one parameter `w`. The [sigmoid](#ml-linear/logistic) `1 / (1 + exp(−w))` turns that number into a probability. At zero, the two outcomes are equally likely. Change the training sample below to contain one sea and three towns. Predict which way the weight will move.'),
     RUN('''
     from math import exp
 

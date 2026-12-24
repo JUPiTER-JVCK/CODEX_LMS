@@ -16,7 +16,7 @@ final class CodexCoreTests: XCTestCase {
         let toc = try loadTOC()
         XCTAssertEqual(toc.parts.first?.id, "start")
         XCTAssertEqual(toc.parts.count, 18)
-        XCTAssertGreaterThanOrEqual(toc.chapters.count, 189)
+        XCTAssertGreaterThanOrEqual(toc.chapters.count, 190)
         XCTAssertEqual(Set(toc.chapters.map(\.id)).count, toc.chapters.count, "chapter ids are unique")
         XCTAssertEqual(toc.chapters.first?.id, "welcome")
         XCTAssertEqual(toc.chapters.map(\.num), Array(0..<toc.chapters.count))
@@ -80,7 +80,7 @@ final class CodexCoreTests: XCTestCase {
         let toc = try loadTOC()
         let rows = toc.parts.flatMap { toc.rows(in: $0) }
         XCTAssertEqual(Set(rows.map(\.id)).count, rows.count)
-        XCTAssertEqual(toc.chapters.count, 189)
+        XCTAssertEqual(toc.chapters.count, 190)
         XCTAssertEqual(rows.filter { !$0.isListing }.map(\.chapter.id), toc.chapters.map(\.id))
         XCTAssertEqual(rows.filter(\.isListing).count, 35)
         for row in rows {

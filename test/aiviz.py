@@ -35,12 +35,6 @@ def tokens(lab, _):
     output(lab, 'a + n', '"an"', 'context tokens')
 
 
-def gguf(lab, _):
-    lab.get_by_label('Parameters, billions').select_option('13')
-    lab.get_by_label('Bits per weight').select_option('16')
-    output(lab, 'Exceeds the stated memory budget', '24.21 GiB')
-
-
 def sse(lab, _):
     lab.get_by_label('Provider format').select_option('completions')
     keyboard(lab, 'Read next frame')
@@ -151,9 +145,9 @@ def trials(lab, _):
 
 if __name__ == '__main__':
     run([('ai-foundations','aipredict',predict),
-         ('ai-foundations','aiattention',attention), ('ai-foundations','aisample',sample),
-         ('ai-apis','aibytes',stream_bytes), ('ai-agents','aipair',pair), ('ai-systems','aieval',trials),
-         ('ai-foundations','aitokens',tokens), ('ai-foundations','aigguf',gguf),
+         ('ai-transformer','aiattention',attention), ('ai-foundations','aisample',sample),
+         ('ai-apis','aibytes',stream_bytes), ('ai-agents','aipair',pair), ('ai-evals','aieval',trials),
+         ('ai-foundations','aitokens',tokens),
          ('ai-apis','aissee',sse), ('ai-apis','aigateway',gateway),
          ('ai-agents','ailoop',loop), ('ai-agents','aihookmcp',hooks),
          ('ai-systems','aiorch',orchestrate), ('ai-systems','aiharness',harness)], parity)
