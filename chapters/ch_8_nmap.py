@@ -425,7 +425,6 @@ blocks = [
                 echo "changes found: see $stamp.diff"
             else
                 echo "ndiff failed with status $rc" >&2
-                exit "$rc"
             fi
         fi
         ln -sf "$stamp.xml" latest.xml
@@ -700,7 +699,7 @@ grep -c "^22/tcp" scan.txt''',
     `nmap -sn 192.168.1.0/24` and `nmap 192.168.1.60`.'''),
     WIDGET('sim', cwd='~/lab', chapter='nmap'),
     H2('See it for real: scan your own network', 'real'),
-    P('''Everything above can be run for real. Scan only your own network, or `scanme.nmap.org` (the Nmap project invites light scans there, read its page first). Never scan an office, a school, a neighbour or an address you do not control. Your network range is your address with the last number replaced by `0/24`; `ipconfig getifaddr en0` prints the address.'''),
+    P('''The steps in this section can be run for real. Scan only your own network, or `scanme.nmap.org` (the Nmap project invites light scans there, read its page first). Never scan an office, a school, a neighbour or an address you do not control. Your network range is your address with the last number replaced by `0/24`; `ipconfig getifaddr en0` prints the address.'''),
     H3('1. Find what is alive'),
     SH('sudo nmap -sn 192.168.1.0/24'),
     P('''Host discovery only, no ports. As root on your own network it uses ARP, which a host firewall cannot block. Without `sudo` it opens TCP connections to ports 80 and 443 instead. How many hosts are up, and is there one you do not recognise?'''),

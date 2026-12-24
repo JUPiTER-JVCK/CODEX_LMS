@@ -7,14 +7,14 @@
  ],
  "base": "e0e9e31a13f6a0900646ecae23fc3173f3d0e87e",
  "errata": {
-  "E029": "fixed. nmap 7.993 ndiff of two localhost scans with the same ports printed only the two header lines and exited 0; the 202-byte file was not empty, so `[ -s ]` never deleted it. A scan with an extra port exited 1. baseline.sh now keeps the file only when ndiff exits 1. zsh 5.9 cannot assign to `status`, so the script uses `rc`.",
+  "E029": "fixed. On 24 Dec 2026, nmap 7.993 ndiff of two localhost scans with the same ports wrote a 212-byte file and exited 0, so `[ -s ]` would keep it. A scan with -p 1 exited 1. baseline.sh keeps the file only when ndiff exits 1. zsh cannot assign to `status`, so the script uses `rc`. latest.xml is still updated after the comparison.",
   "E030": "fixed. DNS queries read from test/pcaps/exfil.pcap: 0-mrrf64dbonzxo33smq6u (22 chars, 27% digits) and 1-g33soizwg5bnjayhe43f (22, 27%) pass suspicious(); 2-hnug643uhuytalrsgaxd has 4 digits in 22 (18%); 3-qlrv is 6 characters. The project no longer says every capture produces exactly the alerts its story implies. The DNS rule now alerts on suspicious() names and on more than three names under one parent.",
   "E117": "gone. The clause on the colour of resets was already left out; wireshark/lab still says dark red RST.",
   "E118": "fixed. The text itself said Use two tabs and then In tab three. It now says Use three tabs.",
   "E119": "fixed. On this Mac, sysctl net.link.ether.inet.max_age is 1200 seconds. The sentence now says up to 20 minutes, matching networks/arp and net-local/neighbours.",
-  "E120": "fixed. wireshark/setup says ChmodBPF lets you capture without running Wireshark as root. The tshark card examples already capture without sudo. The ranked-list solution now uses tshark without sudo and without chown.",
+  "E120": "open after the second reader. The ranked-list solution again uses sudo tshark and sudo chown, because tshark is not installed here and the unprivileged command was not run. wireshark/setup still says ChmodBPF lets you capture without root.",
   "E121": "fixed. Wireshark wiki TLS: a key log is written by Firefox, Chrome and curl; the mechanism does not work for Safari because Apple SecureTransport does not support it. The sentence now names Firefox, Chrome, curl built with OpenSSL and Python, and says Safari does not write the file.",
-  "E122": "fixed. nmap.org host discovery: for unprivileged Unix users the default probes are connect() to ports 80 and 443; ARP is used on a local Ethernet only when privileged. real step 1 now uses sudo nmap -sn and says so.",
+  "E122": "fixed. nmap 7.993 man page: for unprivileged Unix users the default probes are connect() to ports 80 and 443. On this Mac, unprivileged `nmap -sn --reason 10.112.0.9` reported syn-ack, not arp-response. real step 1 now uses sudo nmap -sn and says so.",
   "E238": "gone. The rfdev-wifimon sentence is outside this unit; errata.md already marks E238 gone.",
   "E349": "fixed. The anatomy of sudo nmap -sn {{subnet}} sat on the example nmap -F scanme.nmap.org. It now sits on the first example, whose command matches those tokens.",
   "E351": "open. wireshark/real still uses neverssl.com. Rule 8 allows only badssl.com and toscrape.com, each with a local fallback. The audit left the decision to the lead."
@@ -69,8 +69,7 @@
    "case-cleartext: new only, from the added sentence on those two attributes.",
    "case-scan: new link #nmap/scans, the home of the SYN scan.",
    "tls: new not. E121: Safari does not write SSLKEYLOGFILE.",
-   "practice: missing file tls.pcap was one of three names, the chown line removed for E120. The solution still writes and reads tls.pcap, and now lists it with ls -l.",
-   "practice: missing sudo tshark and chown, E120. ChmodBPF is the reason capture works without root.",
+   "practice: the ranked-list solution again uses sudo tshark and sudo chown. R25: tshark is not installed, so the unprivileged command was not run.",
    "practice: new suspicious() (twice), t.cdn-sync.net, 2-hnug643uhuytalrsgaxd, 3-qlrv, 18%, 16 characters, two and four. E030: those names and counts were read from test/pcaps/exfil.pcap.",
    "setup and window: colours and analyser are British spelling. Card id cmd-tshark stays.",
    "needs and summary are new chapter fields."
@@ -92,7 +91,7 @@
   "Do single fetches of example.com in capture count as practice sites?"
  ],
  "not_run": [
-  "tshark is not installed here, so the ranked-list capture was not run live.",
+  "tshark is not installed here, so the ranked-list capture was not run live. The solution keeps sudo tshark and sudo chown.",
   "Safari SSLKEYLOGFILE was not tried on this Mac; the proof is the Wireshark wiki."
  ]
 }

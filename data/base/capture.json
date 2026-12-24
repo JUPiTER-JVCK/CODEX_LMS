@@ -22,7 +22,7 @@
  "summary": [
   "A packet capture copies frames from an interface. It shows what crossed the wire, including a SYN that never got an answer.",
   "`tcpdump` needs `sudo` on a Mac unless a helper such as ChmodBPF has opened the BPF devices. Loopback is the safe place to start.",
-  "A BPF capture filter runs in the kernel and decides what is recorded. Quote it, because zsh treats brackets and `&` as special.",
+  "A BPF capture filter runs in the kernel and decides what is recorded. Quote it, because zsh treats `(`, `)`, `[`, `]`, `&` and `!` as special.",
   "Save to a pcap file and read it later without root. `-n` stops reverse DNS from polluting the capture.",
   "The next chapter opens the same files in Wireshark, with a second filter language."
  ],

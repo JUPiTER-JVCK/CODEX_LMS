@@ -1,6 +1,5 @@
 item,kind,from,to,action,reason
 capture-ex-save-then-analyze-without-root Save then analyse without root,exercise,capture/practice,capture/practice,changed,"British spelling of the title; the id stays"
 cmd-nmap nmap,card,nmap/phases,nmap/phases,changed,"E349: the anatomy of sudo nmap -sn {{subnet}} now hangs on that example"
-capture-ex-from-pcap-to-a-ranked-list-with-tshark From pcap to a ranked list with tshark,exercise,wireshark/practice,wireshark/practice,changed,"E120: the solution captures with tshark as a normal user after ChmodBPF, then lists tls.pcap"
 wireshark-pr-netwatch netwatch alerts from your own packets,project,wireshark/practice,wireshark/practice,changed,"E030: the DNS capture does not yield more than three names that suspicious() accepts"
 cmd-tshark tshark,card,wireshark/setup,wireshark/setup,changed,"British spelling: analyser"
