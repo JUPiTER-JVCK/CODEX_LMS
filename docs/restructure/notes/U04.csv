@@ -1,0 +1,7 @@
+1f7e3609ee71,table,thinking/blocks,thinking/blocks,merged,"Same table; the row about types says what a value is instead of ""the kind of value"" (Phase 4, one word for one thing)"
+86e2bc8a5d2a,table,thinking/structures,thinking/structures,merged,"Same table without ""cd - history"" in the row about stacks: cd - toggles between two folders, tried with zsh 5.9"
+1dfc6ef11c06,code,thinking/git,github/git,merged,"Same drawing; E070: git restore takes the staged version, git restore --staged the version of the last commit"
+cmd-git-pull git pull,card,thinking/git,github/reference,changed,"git pull stops when both sides have new commits, tried with Git 2.43; --no-rebase added"
+82d2b6ecf18a,table,github/places-and-pointers,github/places-and-pointers,merged,"Same table, ""staging area"" for ""index"" (Phase 4, one word for one thing)"
+88fcabd7a466,table,github/repository,github/repository,merged,"Same table; ""staged diff"" for ""cached diff"", and the last row says in words what the tracked tip is"
+a31ad8ff3af7,table,github/workflow-event,github/workflow-event,merged,"Same table; the column head says ""the filters"", because they stand in the next section"
