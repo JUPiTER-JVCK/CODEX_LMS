@@ -158,9 +158,9 @@ blocks = [
     for v in --http1.1 --http2 --http3; do
         curl -so /dev/null $v -w '%{http_version}  first byte after %{time_starttransfer}s\\n' https://www.cloudflare.com
     done
-    dig +short HTTPS cloudflare.com                      # alpn="h3,h2" tells the browser before it asks
+    dig +short TYPE65 cloudflare.com                     # HTTPS record; this dig prints raw data
     '''),
-    P('The `curl` that comes with macOS may not know `--http3`. The one from Homebrew does. In the browser’s Network pane, right-click the column heads and switch on **Protocol**. In Wireshark, QUIC appears with its own name, and [with the session keys](#wireshark) you can read inside.'),
+    P('The `curl` that comes with macOS may not know `--http3`. The one from Homebrew does. The `dig` that ships with macOS is 9.10.6. `dig +short HTTPS cloudflare.com` looks up a host named HTTPS and prints addresses, because that `dig` does not know the type HTTPS. `TYPE65` asks for the same record. On this version `dig +short TYPE65` prints the record as raw data, not as `alpn="h3,h2"`. In the browser’s Network pane, right-click the column heads and switch on **Protocol**. In Wireshark, QUIC appears with its own name, and [with the session keys](#wireshark) you can read inside.'),
     P('The standards are short enough to read in parts: [RFC 9113](https://www.rfc-editor.org/rfc/rfc9113) for HTTP/2, [RFC 9000](https://www.rfc-editor.org/rfc/rfc9000) for QUIC. The free book [HTTP/3 explained](https://http3-explained.haxx.se/) is by the author of curl.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Packet Capture with tcpdump](#capture), to see all of this on your own wire.'),

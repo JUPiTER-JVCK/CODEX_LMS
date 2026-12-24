@@ -300,7 +300,7 @@
   },
   {
    "t": "p",
-   "text": "For tests that need more than static files, create `echo.py` in `~/lab`. It is a 50-line server that reports back exactly what it received, and it can also produce redirects, status codes, cookies and delays on demand. Run it in its own tab with `python3 echo.py`.",
+   "text": "For tests that need more than static files, create `echo.py` in `~/lab`. It is a 56-line server that reports back exactly what it received, and it can also produce redirects, status codes, cookies and delays on demand. Run it in its own tab with `python3 echo.py`.",
    "line": 123
   },
   {
@@ -309,7 +309,7 @@
    "attrs": {
     "name": "echo.py"
    },
-   "code": "#!/usr/bin/env python3\n\"\"\"A tiny practice server on 127.0.0.1:8001.\n\n/            echo the request back as JSON\n/status/N    reply with status code N\n/old         301 redirect to /new, which 302-redirects to /\n/login       set a session cookie\n/delay/N     wait N seconds, then reply\n\"\"\"\nimport json\nimport time\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\n\nclass Echo(BaseHTTPRequestHandler):\n    def reply(self, code, data, extra=()):\n        self.send_response(code)\n        self.send_header(\"Content-Type\", \"application/json\")\n        self.send_header(\"Content-Length\", str(len(data)))\n        for name, value in extra:\n            self.send_header(name, value)\n        self.end_headers()\n        self.wfile.write(data)\n\n    def handle_any(self):\n        length = int(self.headers.get(\"Content-Length\", 0))\n        body = self.rfile.read(length).decode(\"utf-8\", \"replace\")\n        path = self.path.split(\"?\")[0]\n        if path == \"/old\":\n            return self.reply(301, b\"\", [(\"Location\", \"/new\")])\n        if path == \"/new\":\n            return self.reply(302, b\"\", [(\"Location\", \"/\")])\n        if path.startswith(\"/status/\"):\n            code = int(path.rsplit(\"/\", 1)[1])\n            return self.reply(code, json.dumps({\"status\": code}).encode())\n        if path.startswith(\"/delay/\"):\n            time.sleep(float(path.rsplit(\"/\", 1)[1]))\n        extra = []\n        if path == \"/login\":\n            extra.append((\"Set-Cookie\", \"session=abc123; Path=/; HttpOnly\"))\n        seen = {\n            \"method\": self.command,\n            \"path\": self.path,\n            \"headers\": dict(self.headers),\n            \"body\": body,\n        }\n        self.reply(200, json.dumps(seen, indent=2).encode(), extra)\n\n    do_GET = do_POST = do_PUT = do_DELETE = do_PATCH = handle_any\n    do_HEAD = handle_any\n\n\nif __name__ == \"__main__\":\n    print(\"echo server on http://127.0.0.1:8001 (Ctrl+C to stop)\")\n    HTTPServer((\"127.0.0.1\", 8001), Echo).serve_forever()",
+   "code": "#!/usr/bin/env python3\n\"\"\"A tiny practice server on 127.0.0.1:8001.\n\n/            echo the request back as JSON\n/status/N    reply with status code N\n/old         301 redirect to /new, which 302-redirects to /\n/login       set a session cookie\n/delay/N     wait N seconds, then reply\n\"\"\"\nimport json\nimport time\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\n\nclass Echo(BaseHTTPRequestHandler):\n    def reply(self, code, data, extra=()):\n        self.send_response(code)\n        self.send_header(\"Content-Type\", \"application/json\")\n        self.send_header(\"Content-Length\", str(len(data)))\n        for name, value in extra:\n            self.send_header(name, value)\n        self.end_headers()\n        if self.command != \"HEAD\":\n            self.wfile.write(data)\n\n    def handle_any(self):\n        length = int(self.headers.get(\"Content-Length\", 0))\n        body = self.rfile.read(length).decode(\"utf-8\", \"replace\")\n        path = self.path.split(\"?\")[0]\n        if path == \"/old\":\n            return self.reply(301, b\"\", [(\"Location\", \"/new\")])\n        if path == \"/new\":\n            return self.reply(302, b\"\", [(\"Location\", \"/\")])\n        if path.startswith(\"/status/\"):\n            code = int(path.rsplit(\"/\", 1)[1])\n            return self.reply(code, json.dumps({\"status\": code}).encode())\n        if path.startswith(\"/delay/\"):\n            time.sleep(float(path.rsplit(\"/\", 1)[1]))\n        extra = []\n        if path == \"/login\":\n            extra.append((\"Set-Cookie\", \"session=abc123; Path=/; HttpOnly\"))\n        seen = {\n            \"method\": self.command,\n            \"path\": self.path,\n            \"headers\": dict(self.headers),\n            \"body\": body,\n        }\n        self.reply(200, json.dumps(seen, indent=2).encode(), extra)\n\n    do_GET = do_POST = do_PUT = do_DELETE = do_PATCH = handle_any\n    do_HEAD = handle_any\n\n\nif __name__ == \"__main__\":\n    print(\"echo server on http://127.0.0.1:8001 (Ctrl+C to stop)\")\n    HTTPServer((\"127.0.0.1\", 8001), Echo).serve_forever()",
    "line": 125
   },
   {
@@ -426,7 +426,7 @@
     },
     {
      "f": "-m, --max-time S",
-     "d": "Abort the whole transfer after S seconds."
+     "d": "Abort the whole transfer after S seconds. Exit status 28 means that time-out was reached."
     },
     {
      "f": "--retry N",
@@ -2373,7 +2373,7 @@
    "hints": [
     "The first one fails in zsh before curl starts. Which characters did zsh expand or treat specially?",
     "For the second, curl cannot guess JSON; you must say so with a header.",
-    "Look up exit code 28 in the `curl` card."
+    "The last command uses `--max-time 1`. The `curl` card says exit status 28 means that time-out was reached."
    ],
    "solution": "curl 'http://127.0.0.1:8001/status/404?x=1&y=2'\ncurl -s -H 'Content-Type: application/json' -d '{\"a\":1}' http://127.0.0.1:8001/api | jq -r '.headers[\"Content-Type\"]'\ncurl -sf --max-time 1 http://127.0.0.1:8001/delay/5; echo $?",
    "why": [
@@ -2652,7 +2652,7 @@
      "attrs": {
       "sample": true
      },
-     "code": "$ ./site-check.zsh urls.txt\nURL                                CODE     TIME  CERT-EXPIRES\nhttp://127.0.0.1:8000/             200   0.004s  -\nhttp://127.0.0.1:8001/status/503   503   0.003s  -  BAD STATUS\nhttps://example.com                200   0.143s  Mar  1 23:59:59 2027 GMT\nhttps://api.github.com             200   0.188s  Jun 27 23:59:59 2027 GMT",
+     "code": "$ ./site-check.zsh urls.txt\nURL                                CODE     TIME  CERT-EXPIRES\nhttp://127.0.0.1:8000/             200   0.004s  -\nhttp://127.0.0.1:8001/status/503   503   0.003s  -  BAD STATUS\nhttps://example.com                200   0.143s  Mar  1 23:59:59 2027 GMT\nhttps://api.github.com             200   0.188s  Jan 25 23:59:59 2027 GMT",
      "line": 1094
     },
     {

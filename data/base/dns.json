@@ -1574,7 +1574,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Build `dnscheck.zsh`: give it a domain and it reports the A, AAAA, MX, NS and TXT records, compares three public resolvers, asks an authoritative server directly, and tests whether your resolver rewrites failures. It is the tool you will run first when a name misbehaves, and `netdoctor` in [Troubleshooting](#troubleshoot) will call it.",
+     "text": "Build `dnscheck.zsh`: give it a domain and it reports the A, AAAA, MX, NS and TXT records, compares three public resolvers, asks an authoritative server directly, and tests whether your resolver rewrites failures. It is the tool you will run first when a name misbehaves. [Troubleshooting](#troubleshoot) later asks DNS with `dig` and `dscacheutil` of its own; it does not call this script.",
      "line": 722
     },
     {
