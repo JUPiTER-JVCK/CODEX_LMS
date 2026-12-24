@@ -26,7 +26,7 @@ blocks = [
         hot = relu(t - 8)
         print(t, cold, hot, cold + hot)
     ''', '0 2 0 2\n2 0 0 0\n5 0 0 0\n8 0 0 0\n10 0 2 2'),
-    P('The two intermediate values form a tiny hidden layer. The output is positive precisely outside the safe interval. Remove the two ReLU operations on paper. Adding `2 - t` to `t - 8` gives minus six for every input. That is the sum of sums again: without the bend the two detectors only cancel.'),
+    P('The two intermediate values form a tiny hidden layer. The output is positive precisely outside the safe interval. Remove the two ReLU operations on paper. Adding `2 - t` to `t - 8` gives minus six for every input. That is the sum of sums again: without the bend the temperature cancels out of the score, and no further straight-line step can bring it back.'),
     P('Here we supplied the weights and offsets because the operating limits were already known. A direct rule would be easy to maintain for this machine. Learning becomes useful when examples reveal complicated boundaries that we cannot state in advance. Even then, whether a network can express a useful rule and whether its training data actually teach that rule are separate questions.'),
     H3('Wire a network that can separate opposites'),
     P('Two door sensors should agree. Raise an alarm when exactly one is active. Plot the four possible inputs as corners of a square. The two alarms occupy opposite corners. Try drawing a single straight line with both alarms on one side and both quiet points on the other.'),
@@ -36,7 +36,7 @@ blocks = [
       0    quiet     alarm
            0         1      first
     '''),
-    P('One linear threshold cannot do this. Build two hidden features instead. The first asks whether the first input exceeds the second. The other asks the reverse. ReLU keeps only the positive evidence of each.'),
+    P('One linear threshold cannot do this. Build two hidden features instead. The first asks whether the first input exceeds the second. The other asks the reverse. ReLU, `max(0, x)`, keeps only the positive evidence of each.'),
     STEP('Two hidden units implement exclusive OR',
          '''
          for a in [0, 1]:

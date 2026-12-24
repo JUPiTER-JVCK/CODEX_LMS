@@ -3,7 +3,8 @@
  "task": "3.3, C42 and C46 (ml); sceptic's report N, N1 to N6",
  "ledger": "docs/restructure/notes/G15.csv (append the rows to ledger.csv)",
  "ledger_changes": [
-  "Row a4048b96a8aa (ml/generalisation, the paragraph on perceptron, layers and backpropagation) stands in ledger.csv already and its reason is no longer the whole story. New reason: \"C42: two sentences and a link stay; the perceptron is explained in ml-linear, stacked layers in ml-neural/hidden-layers, and the closing of the chapter points to AI Foundations\"."
+  "Row a4048b96a8aa (ml/generalisation, the paragraph on perceptron, layers and backpropagation) stands in ledger.csv already and its reason is no longer the whole story. New reason: \"C42: two sentences and a link stay; the perceptron is explained in ml-linear, stacked layers in ml-neural/hidden-layers, and the closing of the chapter points to AI Foundations\".",
+  "Row 9294cb30d4ed (ml/glossary-and-next-steps) stands in ledger.csv already. New reason: \"AI Foundations and the number of model chapters in the new order; C42: takes the pointer to language models and their sizes from ml/generalisation\"."
  ],
  "chapters": {
   "absorbed": [],
