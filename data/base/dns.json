@@ -740,349 +740,6 @@
    "line": 281
   },
   {
-   "t": "cmd",
-   "name": "nslookup",
-   "cat": "net-dns",
-   "os": "mac",
-   "sum": "A simple DNS lookup client with a plain, human-oriented output and an interactive mode.",
-   "syntax": "nslookup [-type=type] name [server]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`nslookup` asks a DNS server for a name and prints the server it used and the answer. By default it labels the reply \"Non-authoritative answer\" when it came from a cache. Run with no arguments it starts an interactive prompt where `set type=MX` changes the record type and `server 1.1.1.1` changes the resolver; press Ctrl-D to leave. Like `dig`, it uses DNS only, not the hosts file.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "dns",
-    "interactive"
-   ],
-   "see": [
-    "dig",
-    "host"
-   ],
-   "flags": [
-    {
-     "f": "-type=MX",
-     "d": "Record type to look up (A, AAAA, MX, NS, TXT, PTR, SOA, ANY)."
-    },
-    {
-     "f": "server",
-     "d": "Optional last argument: ask this DNS server."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Look up a name through a specific resolver",
-     "code": "nslookup {{domain}} 1.1.1.1",
-     "out": "Server:\t\t1.1.1.1\nAddress:\t1.1.1.1#53\n\nNon-authoritative answer:\nName:\texample.com\nAddress: 93.184.216.34",
-     "anat": null,
-     "line": 293
-    },
-    {
-     "kind": "pipe",
-     "desc": "Extract the addresses from the answer",
-     "code": "nslookup {{domain}} | awk '/^Address: / {print $2}'",
-     "out": "",
-     "anat": null,
-     "line": 302
-    }
-   ],
-   "gotchas": [
-    "The first `Address:` line is the **server's** (with `#53`), the later ones are the answer. A pattern like `^Address: ` (with the space) skips the server line, which prints `Address:<tab>`."
-   ],
-   "notes": [],
-   "line": 283
-  },
-  {
-   "t": "cmd",
-   "name": "host",
-   "cat": "net-dns",
-   "os": "mac",
-   "sum": "Print DNS answers as short English sentences; the quickest way to see A, AAAA and MX together.",
-   "syntax": "host [-t type] [-a] [-v] name [server]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`host` queries A, AAAA and MX records by default and prints one sentence per record, so a single command shows how a name is reachable and where its mail goes. With an IP address instead of a name it performs the reverse lookup automatically. It uses DNS only.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "dns",
-    "reverse"
-   ],
-   "see": [
-    "dig",
-    "nslookup"
-   ],
-   "flags": [
-    {
-     "f": "-t type",
-     "d": "Query a particular record type."
-    },
-    {
-     "f": "-a",
-     "d": "Ask for all record types (like `dig ANY`)."
-    },
-    {
-     "f": "-v",
-     "d": "Verbose output in dig-like format."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Everything common about a name",
-     "code": "host {{domain}}",
-     "out": "",
-     "anat": null,
-     "line": 319
-    },
-    {
-     "kind": "ex",
-     "desc": "Reverse lookup of an address",
-     "code": "host {{ip}}",
-     "out": "1.1.1.1.in-addr.arpa domain name pointer one.one.one.one.",
-     "anat": null,
-     "line": 321
-    },
-    {
-     "kind": "pipe",
-     "desc": "Just the IPv4 addresses",
-     "code": "host {{domain}} | awk '/has address/ {print $4}'",
-     "out": "",
-     "anat": null,
-     "line": 325
-    },
-    {
-     "kind": "pipe",
-     "desc": "Mail servers with priority",
-     "code": "host -t MX {{domain}} | awk '{print $6, $7}' | sort -n",
-     "out": "",
-     "anat": null,
-     "line": 327
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 308
-  },
-  {
-   "t": "cmd",
-   "name": "whois",
-   "cat": "net-dns",
-   "os": "mac",
-   "sum": "Look up registration data for a domain or an IP block: registrar, dates, name servers, owner contact when public.",
-   "syntax": "whois [-h server] name-or-ip",
-   "how": [
-    {
-     "t": "p",
-     "text": "`whois` is a separate, much older protocol (TCP port 43) than DNS. It queries a registry or regional internet registry for who registered a domain or who owns an address block. Many registries now redact personal contact details. The record often contains the **registrar**, the **creation and expiry dates** and the **name servers**, which are useful evidence when a domain stops resolving because it expired.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "registration",
-    "ownership"
-   ],
-   "see": [
-    "dig"
-   ],
-   "flags": [
-    {
-     "f": "-h server",
-     "d": "Ask a specific whois server instead of letting `whois` choose."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "When does a domain expire?",
-     "code": "whois {{domain}}",
-     "out": "",
-     "anat": null,
-     "line": 341
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pull out the dates",
-     "code": "whois {{domain}} | grep -i -E 'creat|expir|updated'",
-     "out": "",
-     "anat": null,
-     "line": 343
-    },
-    {
-     "kind": "pipe",
-     "desc": "Which network owns an address?",
-     "code": "whois {{ip}} | grep -i -E 'orgname|netname|country'",
-     "out": "",
-     "anat": null,
-     "line": 345
-    }
-   ],
-   "gotchas": [
-    "Field names differ between registries (`Registry Expiry Date`, `Expiration Date`, `paid-till`), so grep case-insensitively with alternations.",
-    "WHOIS is on its way out. Since January 2025 the registries of generic domains such as `.com` need not answer it. Its successor is **RDAP**, which returns the same facts as JSON over HTTPS: `curl -sL https://rdap.org/domain/example.com | jq .events`."
-   ],
-   "notes": [],
-   "line": 332
-  },
-  {
-   "t": "cmd",
-   "name": "dscacheutil",
-   "cat": "net-dns",
-   "os": "mac",
-   "sum": "Look up a name through the macOS system resolver, and manage its cache.",
-   "syntax": "dscacheutil -q host -a name hostname | -q host -a ip_address addr | -flushcache | -cachedump | -statistics",
-   "how": [
-    {
-     "t": "p",
-     "text": "`dscacheutil` talks to the Directory Services cache that fronts the system resolver. `-q host -a name HOST` is the one lookup tool that behaves exactly like an application: it honours `/etc/hosts`, search domains, mDNS and per-domain resolvers. If `dig` says the name resolves and `dscacheutil -q host` does not (or the other way round), you have found the difference between \"DNS\" and \"what my apps see\".",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`-flushcache` discards the cached entries. On current macOS that is only part of a full flush; see the next card.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "cache",
-    "system-resolver",
-    "sudo"
-   ],
-   "see": [
-    "dig",
-    "ping"
-   ],
-   "flags": [
-    {
-     "f": "-q host",
-     "d": "Query host entries."
-    },
-    {
-     "f": "-a name HOST",
-     "d": "Look up by name."
-    },
-    {
-     "f": "-a ip_address ADDR",
-     "d": "Look up by address."
-    },
-    {
-     "f": "-flushcache",
-     "d": "Clear the Directory Services cache (needs `sudo`)."
-    },
-    {
-     "f": "-statistics",
-     "d": "Cache hit statistics."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "What would my apps see for this name?",
-     "code": "dscacheutil -q host -a name {{host}}",
-     "out": "name: example.com\nip_address: 93.184.216.34\n\nname: example.com\nipv6_address: 2606:2800:21f:cb07:6820:80da:af6b:8b2c",
-     "anat": null,
-     "line": 366
-    },
-    {
-     "kind": "pipe",
-     "desc": "Only the IPv4 addresses the system resolver returns",
-     "code": "dscacheutil -q host -a name {{host}} | awk '/^ip_address:/ {print $2}'",
-     "out": "",
-     "anat": null,
-     "line": 374
-    },
-    {
-     "kind": "pipe",
-     "desc": "Compare the system resolver with a direct query",
-     "code": "diff <(dscacheutil -q host -a name {{host}} | awk '/^ip_address:/ {print $2}' | sort) <(dig +short {{host}} A | grep -E '^[0-9.]+$' | sort) && echo same",
-     "out": "",
-     "anat": null,
-     "line": 376
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 351
-  },
-  {
-   "t": "cmd",
-   "name": "dns-sd",
-   "cat": "net-dns",
-   "os": "mac",
-   "sum": "Browse and resolve Bonjour (multicast DNS) services and names on the local link.",
-   "syntax": "dns-sd -B type domain | -L name type domain | -G v4|v6|v4v6 hostname | -q name [type]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`dns-sd` is the command-line client for DNS Service Discovery and multicast DNS. `-B` browses for instances of a service type on the local network (`_ssh._tcp`, `_airplay._tcp`, `_ipp._tcp` for printers), `-L` resolves one instance to a host and port, and `-G` resolves a `.local` name to addresses. The command keeps running and prints changes as devices appear and leave; press Ctrl-C to stop.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "bonjour",
-    "mdns",
-    "service-discovery"
-   ],
-   "see": [
-    "dig",
-    "dscacheutil"
-   ],
-   "flags": [
-    {
-     "f": "-B type domain",
-     "d": "Browse for services of a type, usually in domain `local`."
-    },
-    {
-     "f": "-L name type domain",
-     "d": "Look up one service instance: target host, port and TXT data."
-    },
-    {
-     "f": "-G v4|v6|v4v6 host",
-     "d": "Resolve a hostname to its addresses."
-    },
-    {
-     "f": "-q name type",
-     "d": "Query any record by name and type through mDNS."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Which machines offer SSH on this network?",
-     "code": "dns-sd -B _ssh._tcp local",
-     "out": "",
-     "anat": null,
-     "line": 393
-    },
-    {
-     "kind": "ex",
-     "desc": "Resolve a .local name",
-     "code": "dns-sd -G v4 {{host}}",
-     "out": "",
-     "anat": null,
-     "line": 395
-    },
-    {
-     "kind": "pipe",
-     "desc": "Collect service names seen in five seconds",
-     "code": "gtimeout 5 dns-sd -B _ssh._tcp local 2>&1 | awk '/Add/ {print $NF}' | sort -u",
-     "out": "",
-     "anat": null,
-     "line": 397
-    }
-   ],
-   "gotchas": [
-    "`dns-sd` never exits by itself. For scripts, wrap it in a timeout. macOS has no `timeout` command; `brew install coreutils` provides `gtimeout`. Instance names with spaces break the `$NF` trick, which keeps only the last word."
-   ],
-   "notes": [],
-   "line": 381
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "/etc/hosts: the oldest DNS",
@@ -2013,6 +1670,386 @@
   {
    "t": "h",
    "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The cards of nslookup, host, whois, dscacheutil and dns-sd. They are for looking a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "The other DNS tools",
+   "id": "ref-tools"
+  },
+  {
+   "t": "cmd",
+   "name": "nslookup",
+   "cat": "net-dns",
+   "os": "mac",
+   "sum": "A simple DNS lookup client with a plain, human-oriented output and an interactive mode.",
+   "syntax": "nslookup [-type=type] name [server]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`nslookup` asks a DNS server for a name and prints the server it used and the answer. By default it labels the reply \"Non-authoritative answer\" when it came from a cache. Run with no arguments it starts an interactive prompt where `set type=MX` changes the record type and `server 1.1.1.1` changes the resolver; press Ctrl-D to leave. Like `dig`, it uses DNS only, not the hosts file.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "dns",
+    "interactive"
+   ],
+   "see": [
+    "dig",
+    "host"
+   ],
+   "flags": [
+    {
+     "f": "-type=MX",
+     "d": "Record type to look up (A, AAAA, MX, NS, TXT, PTR, SOA, ANY)."
+    },
+    {
+     "f": "server",
+     "d": "Optional last argument: ask this DNS server."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Look up a name through a specific resolver",
+     "code": "nslookup {{domain}} 1.1.1.1",
+     "out": "Server:\t\t1.1.1.1\nAddress:\t1.1.1.1#53\n\nNon-authoritative answer:\nName:\texample.com\nAddress: 93.184.216.34",
+     "anat": null,
+     "line": 293
+    },
+    {
+     "kind": "pipe",
+     "desc": "Extract the addresses from the answer",
+     "code": "nslookup {{domain}} | awk '/^Address: / {print $2}'",
+     "out": "",
+     "anat": null,
+     "line": 302
+    }
+   ],
+   "gotchas": [
+    "The first `Address:` line is the **server's** (with `#53`), the later ones are the answer. A pattern like `^Address: ` (with the space) skips the server line, which prints `Address:<tab>`."
+   ],
+   "notes": [],
+   "line": 283
+  },
+  {
+   "t": "cmd",
+   "name": "host",
+   "cat": "net-dns",
+   "os": "mac",
+   "sum": "Print DNS answers as short English sentences; the quickest way to see A, AAAA and MX together.",
+   "syntax": "host [-t type] [-a] [-v] name [server]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`host` queries A, AAAA and MX records by default and prints one sentence per record, so a single command shows how a name is reachable and where its mail goes. With an IP address instead of a name it performs the reverse lookup automatically. It uses DNS only.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "dns",
+    "reverse"
+   ],
+   "see": [
+    "dig",
+    "nslookup"
+   ],
+   "flags": [
+    {
+     "f": "-t type",
+     "d": "Query a particular record type."
+    },
+    {
+     "f": "-a",
+     "d": "Ask for all record types (like `dig ANY`)."
+    },
+    {
+     "f": "-v",
+     "d": "Verbose output in dig-like format."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Everything common about a name",
+     "code": "host {{domain}}",
+     "out": "",
+     "anat": null,
+     "line": 319
+    },
+    {
+     "kind": "ex",
+     "desc": "Reverse lookup of an address",
+     "code": "host {{ip}}",
+     "out": "1.1.1.1.in-addr.arpa domain name pointer one.one.one.one.",
+     "anat": null,
+     "line": 321
+    },
+    {
+     "kind": "pipe",
+     "desc": "Just the IPv4 addresses",
+     "code": "host {{domain}} | awk '/has address/ {print $4}'",
+     "out": "",
+     "anat": null,
+     "line": 325
+    },
+    {
+     "kind": "pipe",
+     "desc": "Mail servers with priority",
+     "code": "host -t MX {{domain}} | awk '{print $6, $7}' | sort -n",
+     "out": "",
+     "anat": null,
+     "line": 327
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 308
+  },
+  {
+   "t": "cmd",
+   "name": "whois",
+   "cat": "net-dns",
+   "os": "mac",
+   "sum": "Look up registration data for a domain or an IP block: registrar, dates, name servers, owner contact when public.",
+   "syntax": "whois [-h server] name-or-ip",
+   "how": [
+    {
+     "t": "p",
+     "text": "`whois` is a separate, much older protocol (TCP port 43) than DNS. It queries a registry or regional internet registry for who registered a domain or who owns an address block. Many registries now redact personal contact details. The record often contains the **registrar**, the **creation and expiry dates** and the **name servers**, which are useful evidence when a domain stops resolving because it expired.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "registration",
+    "ownership"
+   ],
+   "see": [
+    "dig"
+   ],
+   "flags": [
+    {
+     "f": "-h server",
+     "d": "Ask a specific whois server instead of letting `whois` choose."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "When does a domain expire?",
+     "code": "whois {{domain}}",
+     "out": "",
+     "anat": null,
+     "line": 341
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pull out the dates",
+     "code": "whois {{domain}} | grep -i -E 'creat|expir|updated'",
+     "out": "",
+     "anat": null,
+     "line": 343
+    },
+    {
+     "kind": "pipe",
+     "desc": "Which network owns an address?",
+     "code": "whois {{ip}} | grep -i -E 'orgname|netname|country'",
+     "out": "",
+     "anat": null,
+     "line": 345
+    }
+   ],
+   "gotchas": [
+    "Field names differ between registries (`Registry Expiry Date`, `Expiration Date`, `paid-till`), so grep case-insensitively with alternations.",
+    "WHOIS is on its way out. Since January 2025 the registries of generic domains such as `.com` need not answer it. Its successor is **RDAP**, which returns the same facts as JSON over HTTPS: `curl -sL https://rdap.org/domain/example.com | jq .events`."
+   ],
+   "notes": [],
+   "line": 332
+  },
+  {
+   "t": "cmd",
+   "name": "dscacheutil",
+   "cat": "net-dns",
+   "os": "mac",
+   "sum": "Look up a name through the macOS system resolver, and manage its cache.",
+   "syntax": "dscacheutil -q host -a name hostname | -q host -a ip_address addr | -flushcache | -cachedump | -statistics",
+   "how": [
+    {
+     "t": "p",
+     "text": "`dscacheutil` talks to the Directory Services cache that fronts the system resolver. `-q host -a name HOST` is the one lookup tool that behaves exactly like an application: it honours `/etc/hosts`, search domains, mDNS and per-domain resolvers. If `dig` says the name resolves and `dscacheutil -q host` does not (or the other way round), you have found the difference between \"DNS\" and \"what my apps see\".",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`-flushcache` discards the cached entries. On current macOS that is only part of a full flush; see the next card.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "cache",
+    "system-resolver",
+    "sudo"
+   ],
+   "see": [
+    "dig",
+    "ping"
+   ],
+   "flags": [
+    {
+     "f": "-q host",
+     "d": "Query host entries."
+    },
+    {
+     "f": "-a name HOST",
+     "d": "Look up by name."
+    },
+    {
+     "f": "-a ip_address ADDR",
+     "d": "Look up by address."
+    },
+    {
+     "f": "-flushcache",
+     "d": "Clear the Directory Services cache (needs `sudo`)."
+    },
+    {
+     "f": "-statistics",
+     "d": "Cache hit statistics."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "What would my apps see for this name?",
+     "code": "dscacheutil -q host -a name {{host}}",
+     "out": "name: example.com\nip_address: 93.184.216.34\n\nname: example.com\nipv6_address: 2606:2800:21f:cb07:6820:80da:af6b:8b2c",
+     "anat": null,
+     "line": 366
+    },
+    {
+     "kind": "pipe",
+     "desc": "Only the IPv4 addresses the system resolver returns",
+     "code": "dscacheutil -q host -a name {{host}} | awk '/^ip_address:/ {print $2}'",
+     "out": "",
+     "anat": null,
+     "line": 374
+    },
+    {
+     "kind": "pipe",
+     "desc": "Compare the system resolver with a direct query",
+     "code": "diff <(dscacheutil -q host -a name {{host}} | awk '/^ip_address:/ {print $2}' | sort) <(dig +short {{host}} A | grep -E '^[0-9.]+$' | sort) && echo same",
+     "out": "",
+     "anat": null,
+     "line": 376
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 351
+  },
+  {
+   "t": "cmd",
+   "name": "dns-sd",
+   "cat": "net-dns",
+   "os": "mac",
+   "sum": "Browse and resolve Bonjour (multicast DNS) services and names on the local link.",
+   "syntax": "dns-sd -B type domain | -L name type domain | -G v4|v6|v4v6 hostname | -q name [type]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`dns-sd` is the command-line client for DNS Service Discovery and multicast DNS. `-B` browses for instances of a service type on the local network (`_ssh._tcp`, `_airplay._tcp`, `_ipp._tcp` for printers), `-L` resolves one instance to a host and port, and `-G` resolves a `.local` name to addresses. The command keeps running and prints changes as devices appear and leave; press Ctrl-C to stop.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "bonjour",
+    "mdns",
+    "service-discovery"
+   ],
+   "see": [
+    "dig",
+    "dscacheutil"
+   ],
+   "flags": [
+    {
+     "f": "-B type domain",
+     "d": "Browse for services of a type, usually in domain `local`."
+    },
+    {
+     "f": "-L name type domain",
+     "d": "Look up one service instance: target host, port and TXT data."
+    },
+    {
+     "f": "-G v4|v6|v4v6 host",
+     "d": "Resolve a hostname to its addresses."
+    },
+    {
+     "f": "-q name type",
+     "d": "Query any record by name and type through mDNS."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Which machines offer SSH on this network?",
+     "code": "dns-sd -B _ssh._tcp local",
+     "out": "",
+     "anat": null,
+     "line": 393
+    },
+    {
+     "kind": "ex",
+     "desc": "Resolve a .local name",
+     "code": "dns-sd -G v4 {{host}}",
+     "out": "",
+     "anat": null,
+     "line": 395
+    },
+    {
+     "kind": "pipe",
+     "desc": "Collect service names seen in five seconds",
+     "code": "gtimeout 5 dns-sd -B _ssh._tcp local 2>&1 | awk '/Add/ {print $NF}' | sort -u",
+     "out": "",
+     "anat": null,
+     "line": 397
+    }
+   ],
+   "gotchas": [
+    "`dns-sd` never exits by itself. For scripts, wrap it in a timeout. macOS has no `timeout` command; `brew install coreutils` provides `gtimeout`. Instance names with spaces break the `$NF` trick, which keeps only the last word."
+   ],
+   "notes": [],
+   "line": 381
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Try it in the practice terminal",
+   "id": "sim",
+   "line": 801
+  },
+  {
+   "t": "p",
+   "text": "The practice terminal answers `dig`, `nslookup`, `host` and `scutil --dns` for the lab domains with canned data. Run the bulk-resolve loop, ask for MX and NS records, try `dig -x 8.8.8.8 +short`, and compare `dig` with `nslookup` on the same name.",
+   "line": 803
+  },
+  {
+   "t": "widget",
+   "name": "sim",
+   "args": {
+    "cwd": "~/lab",
+    "chapter": "dns"
+   },
+   "line": 805
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "See it for real: a lookup and its packets",
    "id": "real",
    "line": 716
@@ -2142,28 +2179,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Try it in the practice terminal",
-   "id": "sim",
-   "line": 801
-  },
-  {
-   "t": "p",
-   "text": "The practice terminal answers `dig`, `nslookup`, `host` and `scutil --dns` for the lab domains with canned data. Run the bulk-resolve loop, ask for MX and NS records, try `dig -x 8.8.8.8 +short`, and compare `dig` with `nslookup` on the same name.",
-   "line": 803
-  },
-  {
-   "t": "widget",
-   "name": "sim",
-   "args": {
-    "cwd": "~/lab",
-    "chapter": "dns"
-   },
-   "line": 805
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Next",
+   "text": "Key terms and what comes next",
    "id": "next",
    "line": 807
   },

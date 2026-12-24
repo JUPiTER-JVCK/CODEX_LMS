@@ -956,177 +956,6 @@
    "line": 543
   },
   {
-   "t": "cmd",
-   "name": "telnet",
-   "cat": "net-port",
-   "os": "brew:telnet",
-   "sum": "A plain-text TCP client, used today to talk to a port by hand and read a banner; not for logins.",
-   "syntax": "telnet host port",
-   "how": [
-    {
-     "t": "p",
-     "text": "macOS stopped shipping `telnet` years ago; `brew install telnet` brings it back. It opens a TCP connection and lets you type. `nc` does the same job and is installed, so `telnet` is mostly useful when a guide or a device expects it. To leave, press Control-] and type `quit`. Never use it to log in to anything over a network you do not control: Telnet sends passwords in clear text.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "tcp",
-    "legacy",
-    "banner"
-   ],
-   "see": [
-    "nc"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Read an SMTP banner on your own mail server",
-     "code": "telnet {{labhost}} 25",
-     "out": "",
-     "anat": null,
-     "line": 553
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 545
-  },
-  {
-   "t": "cmd",
-   "name": "socat",
-   "cat": "net-port",
-   "os": "brew:socat",
-   "sum": "Connect any two data endpoints, such as a TCP port, a UDP port, a file, a serial device or your terminal.",
-   "syntax": "socat [options] ADDRESS1 ADDRESS2",
-   "how": [
-    {
-     "t": "p",
-     "text": "`socat` is `nc` with a general endpoint syntax: each side is an address type with comma-separated options (`TCP-LISTEN:8080,fork,reuseaddr`). It copies bytes between the two sides. `fork` makes the listener serve many clients at once and `reuseaddr` lets you restart it immediately. It is the tool for forwarding a port, bridging a serial device to TCP, or testing a client against a fake server.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "relay",
-    "forward",
-    "tcp",
-    "udp"
-   ],
-   "see": [
-    "nc",
-    "ssh"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Forward port 8080 on this Mac to the practice server on 8000",
-     "code": "socat TCP-LISTEN:8080,fork,reuseaddr TCP:127.0.0.1:8000",
-     "out": "",
-     "anat": null,
-     "line": 566
-    },
-    {
-     "kind": "ex",
-     "desc": "Connect your terminal to a TCP port",
-     "code": "socat - TCP:{{labhost}}:22",
-     "out": "",
-     "anat": null,
-     "line": 568
-    },
-    {
-     "kind": "pipe",
-     "desc": "Forward, then confirm with the client of your choice",
-     "code": "curl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8080/",
-     "out": "",
-     "anat": null,
-     "line": 570
-    }
-   ],
-   "gotchas": [
-    "A forwarder bound to all interfaces exposes the target to the whole network. Bind to loopback (`TCP-LISTEN:8080,bind=127.0.0.1,fork`) for private tests."
-   ],
-   "notes": [],
-   "line": 558
-  },
-  {
-   "t": "cmd",
-   "name": "iperf3",
-   "cat": "net-test",
-   "os": "brew:iperf3",
-   "sum": "Measure TCP or UDP throughput between two machines, with one running as the server.",
-   "syntax": "iperf3 -s      iperf3 -c server [-t secs] [-R] [-u -b rate] [-P n] [-J]",
-   "how": [
-    {
-     "t": "p",
-     "text": "Unlike a web speed test, `iperf3` measures the path between *your two machines*, so it separates the speed of your Wi-Fi or cable from the speed of the internet. Run `iperf3 -s` on one side (it listens on TCP port 5201) and `iperf3 -c server` on the other. By default the client sends; `-R` reverses the direction so the server sends. `-u` tests UDP and reports jitter and loss.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "bandwidth",
-    "throughput",
-    "lan"
-   ],
-   "see": [
-    "ping",
-    "nc"
-   ],
-   "flags": [
-    {
-     "f": "-s",
-     "d": "Run as server."
-    },
-    {
-     "f": "-c HOST",
-     "d": "Run as client against HOST."
-    },
-    {
-     "f": "-t SECS",
-     "d": "Test length; the default is 10 seconds."
-    },
-    {
-     "f": "-R",
-     "d": "Reverse: the server sends, the client receives."
-    },
-    {
-     "f": "-u -b RATE",
-     "d": "UDP at a target bit rate, such as `-b 100M`."
-    },
-    {
-     "f": "-P N",
-     "d": "N parallel streams."
-    },
-    {
-     "f": "-J",
-     "d": "JSON output."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Server on the Pi, test from your Mac",
-     "code": "iperf3 -c {{labhost}} -t 5",
-     "out": "",
-     "anat": null,
-     "line": 591
-    },
-    {
-     "kind": "pipe",
-     "desc": "Throughput in Mbit/s from the JSON result",
-     "code": "iperf3 -c {{labhost}} -t 5 -J | jq '.end.sum_received.bits_per_second / 1e6'",
-     "out": "",
-     "anat": null,
-     "line": 593
-    }
-   ],
-   "gotchas": [
-    "`Connection refused` usually means the server is not running or a firewall blocks TCP 5201. Wi-Fi tests vary a lot with distance; use `-R` too, since uplink and downlink can differ."
-   ],
-   "notes": [],
-   "line": 576
-  },
-  {
    "t": "h",
    "level": 3,
    "text": "Looking at the Mac's own firewall (read-only)",
@@ -1460,6 +1289,214 @@
   {
    "t": "h",
    "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The cards of telnet, socat and iperf3, from the section on other tools. They are for looking a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Other tools",
+   "id": "ref-others"
+  },
+  {
+   "t": "cmd",
+   "name": "telnet",
+   "cat": "net-port",
+   "os": "brew:telnet",
+   "sum": "A plain-text TCP client, used today to talk to a port by hand and read a banner; not for logins.",
+   "syntax": "telnet host port",
+   "how": [
+    {
+     "t": "p",
+     "text": "macOS stopped shipping `telnet` years ago; `brew install telnet` brings it back. It opens a TCP connection and lets you type. `nc` does the same job and is installed, so `telnet` is mostly useful when a guide or a device expects it. To leave, press Control-] and type `quit`. Never use it to log in to anything over a network you do not control: Telnet sends passwords in clear text.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "tcp",
+    "legacy",
+    "banner"
+   ],
+   "see": [
+    "nc"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Read an SMTP banner on your own mail server",
+     "code": "telnet {{labhost}} 25",
+     "out": "",
+     "anat": null,
+     "line": 553
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 545
+  },
+  {
+   "t": "cmd",
+   "name": "socat",
+   "cat": "net-port",
+   "os": "brew:socat",
+   "sum": "Connect any two data endpoints, such as a TCP port, a UDP port, a file, a serial device or your terminal.",
+   "syntax": "socat [options] ADDRESS1 ADDRESS2",
+   "how": [
+    {
+     "t": "p",
+     "text": "`socat` is `nc` with a general endpoint syntax: each side is an address type with comma-separated options (`TCP-LISTEN:8080,fork,reuseaddr`). It copies bytes between the two sides. `fork` makes the listener serve many clients at once and `reuseaddr` lets you restart it immediately. It is the tool for forwarding a port, bridging a serial device to TCP, or testing a client against a fake server.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "relay",
+    "forward",
+    "tcp",
+    "udp"
+   ],
+   "see": [
+    "nc",
+    "ssh"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Forward port 8080 on this Mac to the practice server on 8000",
+     "code": "socat TCP-LISTEN:8080,fork,reuseaddr TCP:127.0.0.1:8000",
+     "out": "",
+     "anat": null,
+     "line": 566
+    },
+    {
+     "kind": "ex",
+     "desc": "Connect your terminal to a TCP port",
+     "code": "socat - TCP:{{labhost}}:22",
+     "out": "",
+     "anat": null,
+     "line": 568
+    },
+    {
+     "kind": "pipe",
+     "desc": "Forward, then confirm with the client of your choice",
+     "code": "curl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8080/",
+     "out": "",
+     "anat": null,
+     "line": 570
+    }
+   ],
+   "gotchas": [
+    "A forwarder bound to all interfaces exposes the target to the whole network. Bind to loopback (`TCP-LISTEN:8080,bind=127.0.0.1,fork`) for private tests."
+   ],
+   "notes": [],
+   "line": 558
+  },
+  {
+   "t": "cmd",
+   "name": "iperf3",
+   "cat": "net-test",
+   "os": "brew:iperf3",
+   "sum": "Measure TCP or UDP throughput between two machines, with one running as the server.",
+   "syntax": "iperf3 -s      iperf3 -c server [-t secs] [-R] [-u -b rate] [-P n] [-J]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Unlike a web speed test, `iperf3` measures the path between *your two machines*, so it separates the speed of your Wi-Fi or cable from the speed of the internet. Run `iperf3 -s` on one side (it listens on TCP port 5201) and `iperf3 -c server` on the other. By default the client sends; `-R` reverses the direction so the server sends. `-u` tests UDP and reports jitter and loss.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "bandwidth",
+    "throughput",
+    "lan"
+   ],
+   "see": [
+    "ping",
+    "nc"
+   ],
+   "flags": [
+    {
+     "f": "-s",
+     "d": "Run as server."
+    },
+    {
+     "f": "-c HOST",
+     "d": "Run as client against HOST."
+    },
+    {
+     "f": "-t SECS",
+     "d": "Test length; the default is 10 seconds."
+    },
+    {
+     "f": "-R",
+     "d": "Reverse: the server sends, the client receives."
+    },
+    {
+     "f": "-u -b RATE",
+     "d": "UDP at a target bit rate, such as `-b 100M`."
+    },
+    {
+     "f": "-P N",
+     "d": "N parallel streams."
+    },
+    {
+     "f": "-J",
+     "d": "JSON output."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Server on the Pi, test from your Mac",
+     "code": "iperf3 -c {{labhost}} -t 5",
+     "out": "",
+     "anat": null,
+     "line": 591
+    },
+    {
+     "kind": "pipe",
+     "desc": "Throughput in Mbit/s from the JSON result",
+     "code": "iperf3 -c {{labhost}} -t 5 -J | jq '.end.sum_received.bits_per_second / 1e6'",
+     "out": "",
+     "anat": null,
+     "line": 593
+    }
+   ],
+   "gotchas": [
+    "`Connection refused` usually means the server is not running or a firewall blocks TCP 5201. Wi-Fi tests vary a lot with distance; use `-R` too, since uplink and downlink can differ."
+   ],
+   "notes": [],
+   "line": 576
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Try it in the practice terminal",
+   "id": "sim",
+   "line": 951
+  },
+  {
+   "t": "p",
+   "text": "The simulator has a canned LAN (`192.168.1.0/24`). Its `nc`, `lsof` and `netstat` give fixed output, so you can rehearse the commands from this chapter safely, then run them on your own Mac.",
+   "line": 953
+  },
+  {
+   "t": "widget",
+   "name": "sim",
+   "args": {
+    "cwd": "~/lab",
+    "chapter": "ports"
+   },
+   "line": 955
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "See it for real: what is listening on your own Mac",
    "id": "real",
    "line": 838
@@ -1526,27 +1563,6 @@
    "t": "p",
    "text": "Compare the answer with the `lsof` list. If `nc` says port 22 is open, the `lsof` list should show what listens there. A port that appears in one and not the other is worth explaining. Test only your own machine, your own network or `scanme.nmap.org`.",
    "line": 838
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Try it in the practice terminal",
-   "id": "sim",
-   "line": 951
-  },
-  {
-   "t": "p",
-   "text": "The simulator has a canned LAN (`192.168.1.0/24`). Its `nc`, `lsof` and `netstat` give fixed output, so you can rehearse the commands from this chapter safely, then run them on your own Mac.",
-   "line": 953
-  },
-  {
-   "t": "widget",
-   "name": "sim",
-   "args": {
-    "cwd": "~/lab",
-    "chapter": "ports"
-   },
-   "line": 955
   },
   {
    "t": "h",

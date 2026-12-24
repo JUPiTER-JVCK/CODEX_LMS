@@ -2673,6 +2673,27 @@
   {
    "t": "h",
    "level": 2,
+   "text": "Try it in the practice terminal",
+   "id": "sim",
+   "line": 1107
+  },
+  {
+   "t": "p",
+   "text": "The simulator below knows a small web world: `example.com`, the lab LAN and your lab files. It cannot run a server, but it answers `curl -I`, plain fetches and `head`/`grep` pipelines, so you can rehearse the shape of the pipelines in this chapter. Options such as `-w` and `-o` need your real Terminal, so repeat them there.",
+   "line": 1109
+  },
+  {
+   "t": "widget",
+   "name": "sim",
+   "args": {
+    "cwd": "~/lab",
+    "chapter": "http"
+   },
+   "line": 1111
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "See it for real: a request and a certificate",
    "id": "real",
    "line": 1020
@@ -2774,27 +2795,6 @@
    "t": "p",
    "text": "The name you asked for is visible in the Client Hello, in clear text, even though everything after the handshake is encrypted. In TLS 1.3 the certificate itself is encrypted too, so you will not find it in the capture; that is why the `openssl s_client` command above is how you see it. [TLS: Encryption in Transit](#tls) shows the whole handshake. Delete the file when you are done: `rm ~/tls-real.pcap`.",
    "line": 1020
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Try it in the practice terminal",
-   "id": "sim",
-   "line": 1107
-  },
-  {
-   "t": "p",
-   "text": "The simulator below knows a small web world: `example.com`, the lab LAN and your lab files. It cannot run a server, but it answers `curl -I`, plain fetches and `head`/`grep` pipelines, so you can rehearse the shape of the pipelines in this chapter. Options such as `-w` and `-o` need your real Terminal, so repeat them there.",
-   "line": 1109
-  },
-  {
-   "t": "widget",
-   "name": "sim",
-   "args": {
-    "cwd": "~/lab",
-    "chapter": "http"
-   },
-   "line": 1111
   },
   {
    "t": "h",
