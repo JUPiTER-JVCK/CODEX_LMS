@@ -1770,7 +1770,7 @@
      "`sed -i '' ...`"
     ],
     [
-     "`awk '{print $1}'` prints the whole line",
+     "`awk \"{print $1}\"` prints the whole line",
      "the shell expanded `$1` inside double quotes",
      "use single quotes around the program"
     ],
