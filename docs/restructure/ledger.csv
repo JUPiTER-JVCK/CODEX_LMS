@@ -1065,9 +1065,44 @@ thinking-ex-plan-before-you-code,exercise,thinking/practice,thinking/practice,ch
 merge conflict,term,github,github,changed,"Git with a capital"
 data structure,term,thinking,thinking,changed,British spelling
 c25747da35a9,lab,setup,setup,merged,"Same picture; the caption says ""practise"", and the picture names the 80 minutes of the chapter (Phase 4)"
-759a15d6900d,table,welcome/needs,welcome/needs,merged,"Same table; the hours follow the study times of Phase 4 (tools/add_v3_updates.py)"
+759a15d6900d,table,welcome/needs,welcome/needs,merged,"Same table; the hours follow the study times of Phase 4, and wave 2 changed them from 250 to 255 (tools/add_v3_updates.py)"
 d74861cbcf9d,code,files/find,files/find,merged,"Same transcript; E370: the lab has the folder sec, so two of the listings show its files"
 b2598924dbcb,code,files/recipes,files/recipes,merged,"Same transcript; E370: 21 files with the folder sec, not 14"
 e4fd66fe4741,code,files/practice,files/practice,merged,"Same commands without head -20; E410: it cut off the last of the 21 files"
 272c8a4d6460,code,files/practice,files/practice,merged,"Same commands; E411: diff leaves out .DS_Store, as the archive does"
 cmd-pgrep pgrep,card,system/look,system/look,changed,"E408 and E409: the example asks for the Finder, and the warning about -f is correct for macOS and Linux"
+95af447c8959,lab,machine/adding,machine/adding,merged,Same lab; the Z flag sentence says the processor sets it when the result is zero (Phase 4)
+c3757097d114,table,codes/repair,codes/repair,merged,Same table; HMAC is explained as a MAC built from a hash (Phase 4)
+a8b3b83dca18,table,networks/link,networks/link,merged,"Same table; neighbours, and DFS named as dynamic frequency selection (Phase 4)"
+feb4db0099fb,table,addressing/special,addressing/special,merged,"Same table; organisations, Docker and Tailscale explained at first use (Phase 4)"
+580d30092f9c,table,net-local/ifconfig,net-local/ifconfig,merged,Same table; SLAAC explained as stateless address autoconfiguration (Phase 4)
+ecd6f306e8f7,table,net-local/routing,net-local/routing,merged,Same table; flags i and r from netstat(1) (E335)
+e8d6755a306e,table,dns/records,dns/records,merged,"Same table; SPF, DKIM and DMARC said in words (Phase 4)"
+d02b16396db5,code,http/server,http/server,merged,"Same program; HEAD no longer writes a body, and the listing is 56 lines (E116)"
+1b9bcc4b6997,table,http/methods,http/methods,merged,Same table; a CORS preflight explained where it first appears (Phase 4)
+33d9d8fae070,table,http/headers,http/headers,merged,Same table; a bearer token explained where it first appears (Phase 4)
+19604b76e854,code,http/practice,http/practice,merged,"Same sample; api.github.com notAfter is Jan 25 23:59:59 2027 GMT, read 24 Dec 2026 (E115)"
+7baf84a8c70e,table,ports/states,ports/states,merged,Same table; a SYN flood explained where it first appears (Phase 4)
+6c91df64919d,table,webproto/choose,webproto/choose,merged,Same table; WebRTC explained where it first appears (Phase 4)
+b7ed68aeccda,code,webproto/real,webproto/real,merged,"Same commands; dig +short TYPE65, because this dig takes HTTPS as a host name (E027)"
+c5d4fcbc88ba,table,py-start/running,py-start/running,merged,"Same table; -m loads a module and runs it, and the search is in the sentence above (Phase 4)"
+py-start-ex-find-out-which-python-you-are-running,exercise,py-start/practice,py-start/practice,changed,"E075: the verify line asks for 3.10, so Apple's 3.9.6 no longer prints OK"
+e9f1c3d962d9,code,py-basics/convert,py-basics/convert,merged,"Same program; isdecimal, because isdigit accepts a superscript and int then raises (E077)"
+5221382844cd,code,py-flow/practice,py-flow/practice,merged,Same program; parse_cidr requires an ASCII digit prefix (E077)
+28efb1e34871,code,py-flow/practice,py-flow/practice,merged,Same program; parse_cidr requires an ASCII digit prefix (E077)
+f7d8a1097eb2,code,py-errors/loop,py-errors/loop,merged,Same session as Python 3.12 prints it: the stop is the line after breakpoint (E082)
+2bb0927389a0,code,py-modules/venv,py-modules/venv,merged,Same listing; python3 links to python3.15 in the same folder (E086)
+527be63969c7,table,py-modules/pip,py-modules/pip,merged,"Same table; coloured (Phase 4, British spelling)"
+ab23cf6c4b4f,code,py-modules/stdlib,py-modules/stdlib,merged,Same program; the first IPv4 byte is 0x45 (E084)
+31927ade7820,table,py-modules/stdlib,py-modules/stdlib,merged,Same table; folder for directory (Phase 4)
+7b2cdc97dec2,table,py-oop/methods,py-oop/methods,merged,"Same table; behaviour (Phase 4, British spelling)"
+172576d01c6c,code,py-oop/dunders,py-oop/dunders,merged,"Same program; __eq__ and __lt__ return NotImplemented, and a /31 has 2 addresses (E088, E089)"
+4a92d0de82b7,table,py-oop/inheritance,py-oop/inheritance,merged,"Same table; behaviour (Phase 4, British spelling)"
+181d7c67e90f,code,py-oop/generators,py-oop/generators,merged,"Same diagram; most_common(2), matching head -2 and the program (E090)"
+py-oop-ex-inherit-or-compose,exercise,py-oop/practice,py-oop/practice,changed,British spelling: behaviour
+fb8173278007,code,py-oop/netmodel,py-oop/netmodel,merged,"Same module; the docstring no longer promises netkit, and comparisons return NotImplemented (E087, E089)"
+d2af1fee41ca,code,py-oop/netmodel,py-oop/netmodel,merged,Same run; comparisons return NotImplemented (E089)
+16b5ee8d7599,lab,structures/sorting,structures/sorting,merged,Same lab; the caption says what a pivot does (Phase 4)
+summarization,term,addressing,addressing,merged,British spelling: the glossary term is now summarisation
+7e00e6de25d3,lab,structures/trees,structures/trees,merged,Same lab; the caption says routers use the same structure later
+e0a529e70ba2,table,networks/life,networks/life,merged,"Same table; chapter titles in the links, neighbours, and the flowchart named in words"

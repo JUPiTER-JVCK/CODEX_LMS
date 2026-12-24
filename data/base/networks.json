@@ -4,7 +4,7 @@
  "sub": "Layers, encapsulation, Ethernet, IP, TCP, DHCP, ARP, DNS, NAT, HTTP and TLS, and how they work together in one web request",
  "part": "found",
  "num": "",
- "time": 145,
+ "time": 146,
  "level": "basics",
  "goals": [
   "Name the layers of the TCP/IP and OSI models and the unit of data at each one",
@@ -14,11 +14,23 @@
   "Say what a certificate proves, and which four checks a client makes before it trusts a server",
   "Read the output of curl -v and name the layer behind each line"
  ],
+ "needs": [
+  "os-internals",
+  "computers",
+  "pipes"
+ ],
+ "summary": [
+  "A network moves bytes between programs on different machines, and the work is split into layers: link, Internet, transport and application.",
+  "Encapsulation wraps the data at each layer. A frame carries MAC addresses for the next hop, and a packet carries IP addresses for the final destination.",
+  "DHCP leases an address, ARP finds the MAC of the next hop, DNS turns a name into an address, and NAT lets a home network share one public address.",
+  "TCP opens with a three-way handshake. TLS then checks the server's certificate before HTTP travels encrypted.",
+  "Latency, bandwidth, jitter and loss are different measures. The life of one web request uses all of these steps in order."
+ ],
  "file": "03-networks.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "A network moves bytes between programs on different machines, and it manages that with a stack of cooperating protocols, each solving one problem. In this chapter you will build the whole picture in one pass: how a frame leaves your Mac, how routers forward it, how names become addresses, how a connection opens, and how a web page arrives. Near the end you will watch one real web request with `curl -v` and name the layer behind each line. This chapter gives you the map. Later chapters take each layer apart in depth, and show the commands that let you watch it on your own Mac.",
+   "text": "[Inside the Operating System](#os-internals) ended with a program that waits for the network. How two machines talk to each other is still open. A network moves bytes between programs on different machines, and it manages that with a stack of cooperating protocols, each solving one problem. In this chapter you will build the whole picture in one pass: how a frame leaves your Mac, how routers forward it, how names become addresses, how a connection opens, and how a web page arrives. Near the end you will watch one real web request with `curl -v` and name the layer behind each line. This chapter gives you the map. Later chapters take each layer apart in depth, and show the commands that let you watch it on your own Mac.",
    "line": 13
   },
   {
@@ -28,7 +40,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "All examples use the same practice network, `192.168.1.0/24`: your Mac is `192.168.1.23` and the router is `192.168.1.1`. The practice terminal at the end of the chapter knows this network too, so its output matches the transcript of `curl -v` below. On your own Mac you will see your own addresses.",
+     "text": "All examples use the same practice network, `192.168.1.0/24`: your Mac is `192.168.1.23` and the router is `192.168.1.1`. The practice terminal at the end of the chapter knows this network too, so its output matches the transcript of `curl -v` below. On your own Mac you will see your own addresses. The transcripts also use `93.184.216.34` as the address of `example.com`: that was a long-standing address of the name, and on your Mac the name may resolve to other addresses. The layers and the steps stay the same.",
      "line": 1
     }
    ],
@@ -43,7 +55,7 @@
   },
   {
    "t": "p",
-   "text": "Sending a web page across the world involves electrical or radio signals, local delivery, routing between networks, reliable delivery, name lookup and a document format. No single program does all of that. The work is split into **layers**, each providing a service to the layer above and using the service of the layer below. A layer talks to its *peer* on the other machine using its own header, and neither side cares how the layers beneath do their job. That independence is why the same HTTP works over Wi-Fi, Ethernet, fiber or a mobile network.",
+   "text": "Sending a web page across the world involves electrical or radio signals, local delivery, routing between networks, reliable delivery, name lookup and a document format. No single program does all of that. The work is split into **layers**, each providing a service to the layer above and using the service of the layer below. A layer talks to its *peer* on the other machine using its own header, and neither side cares how the layers beneath do their job. That independence is why the same HTTP works over Wi-Fi, Ethernet, fibre or a mobile network.",
    "line": 20
   },
   {
@@ -107,7 +119,7 @@
   },
   {
    "t": "p",
-   "text": "Protocols stack on top of one another. Read the figure from the top down: each name uses the one under it. HTTPS is HTTP inside TLS inside TCP; HTTP/3 swaps TCP for QUIC, which brings its own encryption and runs over UDP. A few protocols skip the transport layer and ride directly inside IP.",
+   "text": "The drawing also names a VPN tunnel. A **VPN** (virtual private network) carries packets inside another connection, often encrypted; [VPNs and Tunnels](#vpn) explains one later. Protocols stack on top of one another. Read the figure from the top down: each name uses the one under it. HTTPS is HTTP inside TLS inside TCP; HTTP/3 swaps TCP for QUIC (a transport protocol that carries its own encryption and runs over UDP). A few protocols skip the transport layer and ride directly inside IP.",
    "line": 51
   },
   {
@@ -150,7 +162,7 @@
   },
   {
    "t": "p",
-   "text": "At the link layer the headers record who the frame is for on *this* network (MAC addresses). At the Internet layer they record the final destination (IP addresses). At the transport layer they record which program (ports) and the state of the conversation (sequence numbers). The **maximum transmission unit (MTU)** of Ethernet is 1500 bytes of payload per frame, so after 20 bytes of IP and 20 of TCP, at most 1460 bytes of your data fit in one packet. That 1460 is the **maximum segment size (MSS)**.",
+   "text": "The frame check sequence is a CRC-32: the same remainder that [Codes](#codes/checks) builds so a receiver can notice damage. At the link layer the headers record who the frame is for on *this* network (MAC addresses). At the Internet layer they record the final destination (IP addresses). At the transport layer they record which program (ports) and the state of the conversation (sequence numbers). The **maximum transmission unit (MTU)** of Ethernet is 1500 bytes of payload per frame, so after 20 bytes of IP and 20 of TCP, at most 1460 bytes of your data fit in one packet. That 1460 is the **maximum segment size (MSS)**.",
    "line": 66
   },
   {
@@ -204,7 +216,7 @@
   },
   {
    "t": "p",
-   "text": "Each network connection of a machine is an **interface** with a name. On a Mac laptop `en0` is usually Wi-Fi, and `lo0` is the loopback interface: the machine talking to itself, at `127.0.0.1`. `ifconfig` lists them with their settings; [See your own network](#net-local/ifconfig) reads its output."
+   "text": "Each network connection of a machine is an **interface** with a name. On a Mac laptop `en0` is usually Wi-Fi, and `lo0` is the loopback interface: the machine talking to itself, at `127.0.0.1`. `ifconfig` lists them with their settings; [See Your Own Network](#net-local/ifconfig) reads its output."
   },
   {
    "t": "h",
@@ -283,14 +295,14 @@
   },
   {
    "t": "p",
-   "text": "Wi-Fi (IEEE 802.11) replaces the cable with radio. A device joins a network by its name, the **SSID**, and talks to an **access point** whose own radio address is the **BSSID**. Four facts explain most Wi-Fi behavior:",
+   "text": "Wi-Fi (IEEE 802.11) replaces the cable with radio. A device joins a network by its name, the **SSID**, and talks to an **access point** whose own radio address is the **BSSID**. Four facts explain most Wi-Fi behaviour:",
    "line": 142
   },
   {
    "t": "ul",
    "items": [
     {
-     "text": "**Radio is shared and half-duplex.** Every device on a channel takes turns, listening before sending (CSMA/CA). A crowded channel slows everyone on it, and distance lowers the speed an access point will negotiate.",
+     "text": "**Radio is shared and half-duplex.** Every device on a channel takes turns, listening before sending (CSMA/CA: carrier sense multiple access with collision avoidance). A crowded channel slows everyone on it, and distance lowers the speed an access point will negotiate.",
      "children": []
     },
     {
@@ -298,7 +310,7 @@
      "children": []
     },
     {
-     "text": "**Channels overlap.** Neighboring networks on the same or adjacent channels interfere.",
+     "text": "**Channels overlap.** Neighbouring networks on the same or adjacent channels interfere.",
      "children": []
     },
     {
@@ -319,11 +331,11 @@
     [
      "2.4 GHz",
      "1 to 11 in the US, 1 to 13 in much of the world; only 1, 6 and 11 do not overlap at 20 MHz width",
-     "Longest range, slowest, crowded by Bluetooth, microwaves and neighbors"
+     "Longest range, slowest, crowded by Bluetooth, microwaves and neighbours"
     ],
     [
      "5 GHz",
-     "Many 20 MHz channels, combinable to 40, 80 or 160 MHz; some channels require radar detection (DFS)",
+     "Many 20 MHz channels, combinable to 40, 80 or 160 MHz; some channels require radar detection (DFS, dynamic frequency selection)",
      "Much faster, shorter range"
     ],
     [
@@ -337,7 +349,7 @@
   },
   {
    "t": "p",
-   "text": "Drawn to scale, the 2.4 GHz band shows why only three channels are usable side by side. The higher bands are not drawn to scale, but show how they are divided into the blocks (U-NII) that regulators license.",
+   "text": "Drawn to scale, the 2.4 GHz band shows why only three channels are usable side by side. The higher bands are not drawn to scale, but show how they are divided into the blocks (U-NII, Unlicensed National Information Infrastructure) that regulators license.",
    "line": 149
   },
   {
@@ -395,7 +407,7 @@
   },
   {
    "t": "p",
-   "text": "The figures are rule-of-thumb guidance; real behavior depends on noise and on the access point. To see your own values, hold [[Option]] and click the Wi-Fi icon in the menu bar: it shows the channel, RSSI, noise, transmit rate and PHY mode. From Terminal, `system_profiler SPAirPortDataType` prints the same details (look for `Channel`, `PHY Mode` and `Signal / Noise`).",
+   "text": "The figures are rule-of-thumb guidance; real behaviour depends on noise and on the access point. To see your own values, hold [[Option]] and click the Wi-Fi icon in the menu bar: it shows the channel, RSSI, noise, transmit rate and PHY mode (the radio standard the Mac negotiated, such as 802.11ax). From Terminal, `system_profiler SPAirPortDataType` prints the same details (look for `Channel`, `PHY Mode` and `Signal / Noise`).",
    "line": 171
   },
   {
@@ -420,12 +432,12 @@
   },
   {
    "t": "p",
-   "text": "The link layer reaches only your local network. The **Internet Protocol (IP)** connects networks together. Every interface gets an **IP address**: 32 bits in IPv4 (`192.168.1.23`) and 128 in IPv6 (`fe80::1c3a:7d4e:9f21:5a6b`). An address has two parts, the **network** part shared by all hosts on the same subnet and the **host** part that picks one of them. The **prefix length** or mask says where the split is. [Addressing and subnets](#addressing) covers this fully.",
+   "text": "The link layer reaches only your local network. The **Internet Protocol (IP)** connects networks together. Every interface gets an **IP address**: 32 bits in IPv4 (`192.168.1.23`) and 128 in IPv6 (`fe80::1c3a:7d4e:9f21:5a6b`). An address has two parts, the **network** part shared by all hosts on the same subnet and the **host** part that picks one of them. The **prefix length** or mask says where the split is. [Addressing & Subnetting](#addressing) covers this fully.",
    "line": 250
   },
   {
    "t": "p",
-   "text": "A **router** connects two or more networks. It receives a packet, reads the destination IP, looks it up in its **routing table**, and forwards it to the next router (the **next hop**) closer to the destination. Your Mac does the same decision for its own packets, and the entry used when nothing more specific matches is the **default route**, whose next hop is the **default gateway**, normally your home router. When several entries match, the most specific one wins. [Addressing](#addressing/routing) explains that rule, and [See your own network](#net-local/routing) reads the table of your Mac.",
+   "text": "A **router** connects two or more networks. It receives a packet, reads the destination IP, looks it up in its **routing table**, and forwards it to the next router (the **next hop**) closer to the destination. Your Mac does the same decision for its own packets, and the entry used when nothing more specific matches is the **default route**, whose next hop is the **default gateway**, normally your home router. When several entries match, the most specific one wins. [Addressing](#addressing/routing) explains that rule, and [See Your Own Network](#net-local/routing) reads the table of your Mac.",
    "line": 252
   },
   {
@@ -491,7 +503,7 @@
   },
   {
    "t": "p",
-   "text": "**ICMP** (Internet Control Message Protocol) is IP's companion for error and test messages. `ping` sends an ICMP **echo request** (type 8) and waits for an **echo reply** (type 0). The `ttl` in each reply line is the value the *reply* had when it arrived, so if the remote started at 64 and the reply shows 56, it crossed about 8 routers. Your own router, one hop away, answers with `ttl=64`, since nothing decremented it. [Reachability and path](#net-reach/ping) works with both tools.",
+   "text": "**ICMP** (Internet Control Message Protocol) is IP's companion for error and test messages. `ping` sends an ICMP **echo request** (type 8) and waits for an **echo reply** (type 0). The `ttl` in each reply line is the value the *reply* had when it arrived, so if the remote started at 64 and the reply shows 56, it crossed about 8 routers. Your own router, one hop away, answers with `ttl=64`, since nothing decremented it. [Reachability, Latency & Path](#net-reach/ping) works with both tools.",
    "line": 265
   },
   {
@@ -632,13 +644,13 @@
   },
   {
    "t": "p",
-   "text": "The client has no IP address yet, so the first message goes to the broadcast address from source `0.0.0.0`, clients use UDP port 68 and servers port 67. The ACK carries the settings that matter: the **subnet mask**, the **default gateway** (router), the **DNS servers**, a **search domain**, and the **lease time**. The client starts renewing at half the lease. If no server answers, macOS gives itself a **link-local** address in `169.254.0.0/16`, a sign that DHCP failed, and one you will learn to recognize in [Troubleshooting](#troubleshoot). [See your own network](#net-local/ipconfig) reads the ACK that your Mac received.",
+   "text": "The client has no IP address yet, so the first message goes to the broadcast address from source `0.0.0.0`, clients use UDP port 68 and servers port 67. The ACK carries the settings that matter: the **subnet mask**, the **default gateway** (router), the **DNS servers**, a **search domain**, and the **lease time**. The client starts renewing at half the lease. If no server answers, macOS gives itself a **link-local** address in `169.254.0.0/16`, a sign that DHCP failed, and one you will learn to recognise in [Troubleshooting a Network](#troubleshoot). [See Your Own Network](#net-local/ipconfig) reads the ACK that your Mac received.",
    "line": 366
   },
   {
    "t": "h",
    "level": 2,
-   "text": "Finding neighbors: ARP",
+   "text": "Finding neighbours: ARP",
    "id": "arp",
    "line": 387
   },
@@ -714,7 +726,7 @@
   },
   {
    "t": "p",
-   "text": "IPv6 does the same job with **NDP** (Neighbor Discovery). [See your own network](#net-local/neighbours) shows both caches on your Mac.",
+   "text": "IPv6 does the same job with **NDP** (Neighbor Discovery). [See Your Own Network](#net-local/neighbours) shows both caches on your Mac.",
    "line": 430
   },
   {
@@ -769,7 +781,7 @@
   },
   {
    "t": "p",
-   "text": "DNS usually travels over **UDP port 53** (TCP is used for large answers), and the resolver also supports encrypted forms, DoT and DoH. A name can have several kinds of **record**: `A` (IPv4 address), `AAAA` (IPv6), `CNAME` (alias to another name), `MX` (mail servers), `NS` (the domain's name servers) and `TXT` (free text, widely used for verification and email policy). [DNS](#dns) gives each of them a chapter section. It also shows how to ask for one with `dig`.",
+   "text": "DNS usually travels over **UDP port 53** (TCP is used for large answers), and the resolver also supports encrypted forms: DoT (DNS over TLS) and DoH (DNS over HTTPS). A name can have several kinds of **record**: `A` (IPv4 address), `AAAA` (IPv6), `CNAME` (alias to another name), `MX` (mail servers), `NS` (the domain's name servers) and `TXT` (free text, widely used for verification and email policy). [DNS](#dns/records) lists them in one table, Record types. It also shows how to ask for one with `dig`.",
    "line": 479
   },
   {
@@ -955,7 +967,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "**Latency** is the time for a packet to get there; **round-trip time (RTT)** is there and back, and is what `ping` shows, in milliseconds. It has a floor set by physics: light in fiber travels at about 200,000 km/s, roughly 1 ms per 200 km each way.",
+     "text": "**Latency** is the time for a packet to get there; **round-trip time (RTT)** is there and back, and is what `ping` shows, in milliseconds. It has a floor set by physics: light in fibre travels at about 200,000 km/s, roughly 1 ms per 200 km each way.",
      "children": []
     },
     {
@@ -1024,7 +1036,7 @@
    "t": "ol",
    "items": [
     {
-     "text": "**Parse the URL.** The browser splits it into scheme (`https`), host (`example.com`) and path (`/`). It checks its own caches and any HSTS rule. *Application.*",
+     "text": "**Parse the URL.** The browser splits it into scheme (`https`), host (`example.com`) and path (`/`). It checks its own caches and any HSTS rule (HTTP Strict Transport Security: a stored note that this host must be reached over HTTPS). *Application.*",
      "children": []
     },
     {
@@ -1104,19 +1116,19 @@
      "Link",
      "Is the interface up? What is my MAC, my Wi-Fi signal?",
      "`ifconfig`, `networksetup`, menu-bar Wi-Fi info",
-     "[See your own network](#net-local)"
+     "[See Your Own Network](#net-local)"
     ],
     [
      "Link",
-     "Who are my neighbors?",
+     "Who are my neighbours?",
      "`arp -a`, `ndp -an`",
-     "[See your own network](#net-local)"
+     "[See Your Own Network](#net-local)"
     ],
     [
      "Internet",
      "Which way do packets leave? Is a host reachable? Where do they go?",
      "`netstat -rn`, `route`, `ping`, `traceroute`, `mtr`",
-     "[See your own network](#net-local), [Reachability and path](#net-reach)"
+     "[See Your Own Network](#net-local), [Reachability, Latency & Path](#net-reach)"
     ],
     [
      "Transport",
@@ -1146,13 +1158,13 @@
      "Every layer",
      "What is really on the wire?",
      "`tcpdump`, `tshark`, Wireshark",
-     "[Packet capture](#capture), [Wireshark](#wireshark)"
+     "[Packet Capture with tcpdump](#capture), [Wireshark](#wireshark)"
     ],
     [
      "All of it",
      "Where exactly is it broken?",
-     "the method and `trouble` flowchart",
-     "[Troubleshooting](#troubleshoot)"
+     "the method and the flowchart in Troubleshooting",
+     "[Troubleshooting a Network](#troubleshoot)"
     ]
    ],
    "title": "",
@@ -1198,7 +1210,7 @@
    "why": [
     {
      "t": "p",
-     "text": "A `curl -v` transcript is a layered story in order: name resolution, connection, request, response. The link and Internet layers are invisible here (curl never prints MAC addresses or TTLs), but they carried every one of those lines. `tcpdump` in [Packet capture](#capture) shows them.",
+     "text": "A `curl -v` transcript is a layered story in order: name resolution, connection, request, response. The link and Internet layers are invisible here (curl never prints MAC addresses or TTLs), but they carried every one of those lines. `tcpdump` in [Packet Capture with tcpdump](#capture) shows them.",
      "line": 1
     }
    ],
@@ -1218,7 +1230,7 @@
    "task": [
     {
      "t": "p",
-     "text": "Write `transfer_seconds(megabytes, mbit_per_s)` that returns how long a transfer takes at a given link speed (remember bytes versus bits), and `min_rtt_ms(km)` that returns the minimum round-trip time in milliseconds over a fiber path of the given one-way length, using 200,000 km/s for the signal speed.",
+     "text": "Write `transfer_seconds(megabytes, mbit_per_s)` that returns how long a transfer takes at a given link speed (remember bytes versus bits), and `min_rtt_ms(km)` that returns the minimum round-trip time in milliseconds over a fibre path of the given one-way length, using 200,000 km/s for the signal speed.",
      "line": 1
     }
    ],
@@ -1446,13 +1458,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Next",
+   "text": "Key terms and what comes next",
    "id": "next",
    "line": 906
   },
   {
    "t": "p",
-   "text": "You have the whole stack in outline. Continue to [Addressing and subnets](#addressing), where the IP addresses and masks from this chapter become something you can calculate by hand.",
+   "text": "You have the whole stack in outline. Continue to [Addressing & Subnetting](#addressing), where the IP addresses and masks from this chapter become something you can calculate by hand.",
    "line": 908
   }
  ],

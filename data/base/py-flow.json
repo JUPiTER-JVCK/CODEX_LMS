@@ -4,7 +4,7 @@
  "sub": "Make programs choose, repeat and reuse code, and package it as a command-line script",
  "part": "code",
  "num": "",
- "time": 70,
+ "time": 175,
  "level": "core",
  "goals": [
   "Write if/elif/else, conditional expressions and match statements",
@@ -13,11 +13,23 @@
   "Predict variable scope with LEGB and avoid the mutable-default trap",
   "Structure a script with main(), __name__ and sys.argv"
  ],
+ "needs": [
+  "py-basics",
+  "code-funcs",
+  "pipes"
+ ],
+ "summary": [
+  "`if`, `elif` and `else` run the first branch whose condition is true. `match` compares one value with a series of patterns and can take a list apart.",
+  "`for` repeats once per item, and `while` repeats while a condition holds. `break` leaves the loop, and `continue` skips to the next pass.",
+  "A function takes parameters and returns a value. A default that is a list is created once, so use `None` and build a new list inside.",
+  "Python looks up a name in the local scope, then any enclosing function, then the module, then the built-ins. A closure is an inner function that still sees the names of the call that created it.",
+  "A script that can also be imported guards its start with `if __name__ == \"__main__\":`. `main` returns the exit status, and messages about failure go to stderr."
+ ],
  "file": "22-py-flow.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "A program that runs every line once, top to bottom, is just a calculator. Programs become useful when they can choose (**decisions**), repeat (**loops**) and name a piece of logic so it can be reused (**functions**). This chapter builds all three on top of the types from [Python basics](#py-basics), then wraps the result as a proper script. The exercises are the point: you will write a prime sieve, a Collatz counter, an IPv4 validator, a port-range expander and a Caesar cipher, each auto-checked in the page.",
+   "text": "[Python basics](#py-basics) took numbers, text and operators apart. Those values still sit in a program that runs every line once, top to bottom, like a calculator. Programs become useful when they can choose (**decisions**), repeat (**loops**) and name a piece of logic so it can be reused (**functions**). This chapter builds all three on top of the types from that chapter, then wraps the result as a proper script. The exercises are the point: you will write a prime sieve, a Collatz counter, an IPv4 validator, a port-range expander and a Caesar cipher, each auto-checked in the page.",
    "line": 13
   },
   {
@@ -281,7 +293,7 @@
   },
   {
    "t": "p",
-   "text": "Two helpers remove most manual index handling. `enumerate` pairs each item with its position; `zip` walks several sequences in step and stops at the shortest.",
+   "text": "Two helpers remove most manual index handling. `enumerate` pairs each item with its position; `zip` walks several sequences in step and stops at the shortest. `zip(*pairs)` unpacks a list of pairs into separate arguments, so the columns come back as two tuples. The `*` is the same unpacking that [Functions](#py-flow/returning-several-values) uses at a call.",
    "line": 232
   },
   {
@@ -341,6 +353,950 @@
    "t": "p",
    "text": "`break` only leaves the *innermost* loop. To leave both, put the loops in a function and `return`.",
    "line": 304
+  },
+  {
+   "t": "p",
+   "text": "`range`, `enumerate` and `zip` are the loop helpers above. A few other built-in functions belong with loops, and their cards are in [Loops](#py-flow/ref-loops). `map(function, items)` applies the function to each item. `filter(function, items)` keeps the items for which the function is true. `any(items)` is true when at least one item is true, and `all(items)` when every item is. `reversed(sequence)` walks from the end. `iter(items)` returns an iterator, an object that hands out one item at a time, and `next(iterator)` takes the next one. `sorted(items)` returns a new sorted list. `callable(value)` is true when the value can be called like a function."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Functions",
+   "id": "functions",
+   "line": 531
+  },
+  {
+   "t": "p",
+   "text": "A **function** is a named block of code that takes inputs (**parameters**), does work and gives back a result. Functions are how you avoid copying code, give logic a name, and test pieces in isolation. `def` creates one; `return` sends a value back and ends the call immediately. A function with no `return` returns `None`.",
+   "line": 533
+  },
+  {
+   "t": "anatomy",
+   "title": "A function definition and its call",
+   "tokens": [
+    {
+     "tok": "def",
+     "exp": "keyword: define a function"
+    },
+    {
+     "tok": "check_port",
+     "exp": "the function's name (snake_case)"
+    },
+    {
+     "tok": "(host, port=22)",
+     "exp": "parameters; port has a default value, so callers may omit it"
+    },
+    {
+     "tok": ":",
+     "exp": "colon: the body follows, indented"
+    },
+    {
+     "tok": "return port in OPEN[host]",
+     "exp": "the value handed back to the caller"
+    },
+    {
+     "tok": "check_port(\"pi.lan\", 80)",
+     "exp": "a call: arguments are matched to parameters by position or by name"
+    }
+   ],
+   "line": 535
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "def prefix_to_hosts(prefix):\n    \"\"\"Return the number of usable host addresses in an IPv4 prefix.\"\"\"\n    if prefix >= 31:\n        return 2 ** (32 - prefix)\n    return 2 ** (32 - prefix) - 2\n\nprint(prefix_to_hosts(24), prefix_to_hosts(30), prefix_to_hosts(31))\nprint(prefix_to_hosts.__doc__)\n\ndef greet(name, greeting=\"hello\", *, punct=\"!\"):\n    return f\"{greeting}, {name}{punct}\"\n\nprint(greet(\"pi\"), greet(\"pi\", \"hi\"), greet(\"pi\", punct=\"?\"), greet(greeting=\"yo\", name=\"nas\"))",
+   "line": 544,
+   "out": "254 2 2\nReturn the number of usable host addresses in an IPv4 prefix.\nhello, pi! hi, pi! hello, pi? yo, nas!"
+  },
+  {
+   "t": "p",
+   "text": "The first line inside a function that is a string is its **docstring**; `help(prefix_to_hosts)` and editors show it. `prefix_to_hosts` subtracts 2 because an ordinary IPv4 network reserves two addresses: the first address of the block, called the network address, and the last, called the broadcast address. A `/31` and a `/32` have no such pair, so the function returns the full count. [Addressing and subnetting](#addressing) explains the reservation. Arguments can be given by position, by name (`greeting=\"yo\"`), or mixed with positional first. Parameters with defaults must come after those without.",
+   "line": 565
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Parameter kinds",
+   "id": "parameter-kinds",
+   "line": 567
+  },
+  {
+   "t": "table",
+   "head": [
+    "Form",
+    "Meaning",
+    "Example"
+   ],
+   "rows": [
+    [
+     "`def f(a, b)`",
+     "positional or keyword",
+     "`f(1, 2)` or `f(b=2, a=1)`"
+    ],
+    [
+     "`def f(a, b=10)`",
+     "default value if omitted",
+     "`f(1)`"
+    ],
+    [
+     "`def f(a, /, b)`",
+     "everything before `/` is positional-only",
+     "`f(1, b=2)` works, `f(a=1, b=2)` fails"
+    ],
+    [
+     "`def f(a, *, b)`",
+     "everything after `*` is keyword-only",
+     "`f(1, b=2)` works, `f(1, 2)` fails"
+    ],
+    [
+     "`def f(*args)`",
+     "collects extra positional arguments into a tuple",
+     "`f(1, 2, 3)` gives `args == (1, 2, 3)`"
+    ],
+    [
+     "`def f(**kw)` or `def f(a, **kw)`",
+     "collects extra keyword arguments into a dict",
+     "`f(x=1)` gives `kw == {\"x\": 1}`"
+    ],
+    [
+     "`f(*seq)`, `f(**map1)` and `f(**map2)`",
+     "unpack a sequence or dict into arguments at the call",
+     "`f(*[1, 2])`, `f(**{\"b\": 2})`, `f(**{})`"
+    ]
+   ],
+   "title": "",
+   "line": 569
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "def total(*sizes):\n    return sum(sizes)\n\ndef build_url(host, *, scheme=\"https\", **query):\n    pairs = \"&\".join(f\"{k}={v}\" for k, v in query.items())\n    return f\"{scheme}://{host}/\" + (\"?\" + pairs if pairs else \"\")\n\ndef divide(a, b, /):\n    return a / b\n\nprint(total(), total(1500, 64), total(*[1, 2, 3]))\nprint(build_url(\"example.com\"), build_url(\"example.com\", scheme=\"http\", q=\"dns\", page=2))\nopts = {\"scheme\": \"http\", \"debug\": 1}\nprint(build_url(\"pi.lan\", **opts))\nprint(divide(7, 2))",
+   "line": 580,
+   "out": "0 1564 6\nhttps://example.com/ http://example.com/?q=dns&page=2\nhttp://pi.lan/?debug=1\n3.5"
+  },
+  {
+   "t": "p",
+   "text": "Keyword-only parameters make call sites readable and safe (`scan(host, timeout=2)` can never be confused with `scan(host, 2)`). Use `*args` and `**kwargs` when you forward arguments to another function (`g(*args, **kwargs)`) or accept open-ended options.",
+   "line": 604
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "The mutable default argument trap",
+   "id": "the-mutable-default-argument-trap",
+   "line": 606
+  },
+  {
+   "t": "p",
+   "text": "Default values are evaluated **once**, when the function is defined, not on each call. If the default is a list or dict, every call shares the same object:",
+   "line": 608
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "def add_host(host, hosts=[]):\n    hosts.append(host)\n    return hosts\n\nprint(add_host(\"gw\"))\nprint(add_host(\"dns\"))        # surprise: gw is still there\n\ndef add_host_fixed(host, hosts=None):\n    if hosts is None:\n        hosts = []\n    hosts.append(host)\n    return hosts\n\nprint(add_host_fixed(\"gw\"), add_host_fixed(\"dns\"))",
+   "line": 610,
+   "out": "['gw']\n['gw', 'dns']\n['gw'] ['dns']"
+  },
+  {
+   "t": "p",
+   "text": "The standard fix is `None` as the default and a fresh list created inside. This follows from [names and references](#py-basics/names): the default list is one object that every call mutates.",
+   "line": 632
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Returning several values",
+   "id": "returning-several-values",
+   "line": 634
+  },
+  {
+   "t": "p",
+   "text": "A function returns one object, but that object can be a **tuple**. The caller **unpacks** it into names:",
+   "line": 636
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "def parse_cidr(text):\n    ip, _, prefix = text.partition(\"/\")\n    return ip, int(prefix)\n\naddress, bits = parse_cidr(\"192.168.1.0/24\")\nprint(address, bits)\nresult = parse_cidr(\"10.0.0.0/8\")\nprint(result, type(result).__name__)\nlow, *middle, high = [1, 2, 3, 4, 5]\nprint(low, middle, high)",
+   "line": 638,
+   "out": "192.168.1.0 24\n('10.0.0.0', 8) tuple\n1 [2, 3, 4] 5"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Type hints",
+   "id": "type-hints",
+   "line": 656
+  },
+  {
+   "t": "p",
+   "text": "You can annotate parameters and results: `def port_open(host: str, port: int = 80) -> bool:`. Python does **not** enforce them at run time. They are documentation for you, your editor (PyCharm underlines mismatches) and tools such as `mypy`.",
+   "line": 658
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "def add(a: int, b: int) -> int:\n    return a + b\n\nprint(add(2, 3), add(\"net\", \"work\"))   # works anyway: hints are not checked\nprint(add.__annotations__)",
+   "line": 660,
+   "out": "5 network\n{'a': <class 'int'>, 'b': <class 'int'>, 'return': <class 'int'>}"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Scope, lambda and recursion",
+   "id": "scope",
+   "line": 672
+  },
+  {
+   "t": "p",
+   "text": "A name is visible only in the region where it was created. Python searches four scopes in this order, known as **LEGB**:",
+   "line": 674
+  },
+  {
+   "t": "code",
+   "lang": "ascii",
+   "attrs": {},
+   "code": "   ┌─ B  built-ins        len, print, range ...                       (always there)\n   │  ┌─ G  global        names at the top level of the file/module\n   │  │  ┌─ E  enclosing  names of an outer function around this one\n   │  │  │  ┌─ L  local   parameters and names assigned in this function\n   ▼  ▼  ▼  ▼\n   lookup order:  L  →  E  →  G  →  B        first match wins; not found = NameError",
+   "line": 676
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "x = \"global\"\n\ndef outer():\n    x = \"enclosing\"\n    def inner():\n        x = \"local\"\n        return x\n    return inner(), x\n\nprint(outer(), x)\n\ncount = 0\ndef bump():\n    global count           # without this, `count += 1` would raise UnboundLocalError\n    count += 1\n\nbump(); bump()\nprint(count)\n\ndef make_counter():\n    n = 0\n    def tick():\n        nonlocal n         # rebind the enclosing function's n\n        n += 1\n        return n\n    return tick\n\na, b = make_counter(), make_counter()\nprint(a(), a(), a(), b())",
+   "line": 685,
+   "out": "('local', 'enclosing') global\n2\n1 2 3 1"
+  },
+  {
+   "t": "p",
+   "text": "Assigning to a name anywhere inside a function makes it **local** to that whole function. That is why `count += 1` without `global` fails: Python decides `count` is local, finds no value yet, and raises `UnboundLocalError`. `global` and `nonlocal` override that decision. Treat `global` as a smell; passing values in and returning results keeps functions testable.",
+   "line": 722
+  },
+  {
+   "t": "p",
+   "text": "`make_counter` shows a **closure**: `tick` remembers the `n` of the call that created it, even after `make_counter` has returned. Each call creates a separate `n`.",
+   "line": 724
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Functions are values",
+   "id": "functions-are-values",
+   "line": 726
+  },
+  {
+   "t": "p",
+   "text": "A function is an object like any other. You can store it, pass it as an argument and return it. `lambda` writes a tiny anonymous function as an expression: `lambda x: x * 2` equals `def f(x): return x * 2`, and it can only hold one expression.",
+   "line": 728
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "def apply(func, values):\n    return [func(v) for v in values]\n\nprint(apply(str.upper, [\"a\", \"b\"]), apply(lambda n: n * n, [1, 2, 3]))\nservers = [(\"gw\", 1.2), (\"dns\", 14.7), (\"far\", 187.0), (\"nas\", 0.9)]\nprint(sorted(servers, key=lambda s: s[1])[:2])\nops = {\"add\": lambda a, b: a + b, \"mul\": lambda a, b: a * b}\nprint(ops[\"mul\"](6, 7))",
+   "line": 730,
+   "out": "['A', 'B'] [1, 4, 9]\n[('nas', 0.9), ('gw', 1.2)]\n42"
+  },
+  {
+   "t": "p",
+   "text": "Use `lambda` for short throwaway keys and callbacks. When it needs a name or more than one line, use `def`.",
+   "line": 746
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Recursion",
+   "id": "recursion",
+   "line": 748
+  },
+  {
+   "t": "p",
+   "text": "A function may call itself. Every recursive function needs a **base case** that stops the chain and a step that moves toward it. Python limits the depth (1000 frames by default) because each call uses memory; deeper chains raise `RecursionError`. The example uses `try` and `except`. Python runs the block under `try`, and if that block raises `RecursionError`, it runs the block under `except` instead of stopping. `as err` puts the error object in the name `err`. [Errors and debugging](#py-errors) is the full account.",
+   "line": 750
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import sys\n\ndef factorial(n):\n    if n <= 1:                 # base case\n        return 1\n    return n * factorial(n - 1)\n\ndef gcd(a, b):\n    return a if b == 0 else gcd(b, a % b)\n\nprint(factorial(10), gcd(1071, 462))\n\ndef forever(n):\n    return forever(n + 1)      # no base case\n\nsys.setrecursionlimit(300)     # keep the demo quick; the default is 1000\ntry:\n    forever(0)\nexcept RecursionError as err:\n    print(\"RecursionError:\", err)",
+   "line": 752,
+   "out": "3628800 21\nRecursionError: maximum recursion depth exceeded"
+  },
+  {
+   "t": "p",
+   "text": "Most recursion can be rewritten as a loop, which is faster and has no depth limit. Recursion earns its place on tree-shaped data such as directory trees and nested JSON.",
+   "line": 779
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Scripts: main() and sys.argv",
+   "id": "main",
+   "line": 781
+  },
+  {
+   "t": "p",
+   "text": "Everything you have written so far would run if you saved it as `file.py`. A script meant to be run **and** imported needs a convention. Every module has a name in `__name__`: it is `\"__main__\"` when the file is run directly and the module's own name when it is imported. Guarding the entry point keeps imports side-effect free.",
+   "line": 783
+  },
+  {
+   "t": "code",
+   "lang": "file",
+   "attrs": {
+    "name": "dnslabels.py"
+   },
+   "code": "#!/usr/bin/env python3\n\"\"\"Print the labels of a DNS name given on the command line.\"\"\"\nimport sys\n\n\ndef labels(name):\n    return name.rstrip(\".\").split(\".\")\n\n\ndef main(argv):\n    if len(argv) != 2:\n        print(\"usage: dnslabels.py NAME\", file=sys.stderr)\n        return 2\n    parts = labels(argv[1])\n    print(len(parts), \"labels:\", parts)\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))",
+   "line": 785
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sample": true
+   },
+   "code": "$ python3 dnslabels.py www.example.com\n3 labels: ['www', 'example', 'com']\n$ python3 dnslabels.py; echo \"exit status: $?\"\nusage: dnslabels.py NAME\nexit status: 2\n$ python3 -c 'import dnslabels; print(dnslabels.labels(\"a.b.\"))'\n['a', 'b']",
+   "line": 808
+  },
+  {
+   "t": "p",
+   "text": "Three habits are packed in here. `main(argv)` takes the argument list as a parameter, so you can test it with a fake list. `main` **returns** an exit status and `sys.exit` hands it to the shell: 0 means success, anything else means failure, exactly the convention from [Pipes](#pipes). Errors and usage messages go to `stderr` (`file=sys.stderr`) so they never pollute a pipeline's output. The third command shows `import` loading the file *without* running `main`, because `__name__` was `\"dnslabels\"` there.",
+   "line": 818
+  },
+  {
+   "t": "p",
+   "text": "The keywords used in this chapter, among them `if`, `for`, `def`, `return`, `lambda` and `match`, have cards in [Scripts](#py-flow/ref-main)."
+  },
+  {
+   "t": "p",
+   "text": "The function logic can be tested in the page without a terminal, by calling it with a made-up `argv`:",
+   "line": 820
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import sys\n\ndef labels(name):\n    return name.rstrip(\".\").split(\".\")\n\ndef main(argv):\n    if len(argv) != 2:\n        return 2\n    parts = labels(argv[1])\n    print(len(parts), \"labels:\", parts)\n    return 0\n\nstatus = main([\"dnslabels.py\", \"www.example.com\"])\nprint(\"status:\", status, \"| no argument gives\", main([\"dnslabels.py\"]))",
+   "line": 822,
+   "out": "3 labels: ['www', 'example', 'com']\nstatus: 0 | no argument gives 2"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Common mistakes",
+   "id": "mistakes",
+   "line": 1095
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Indentation errors.** The body of every `if`, `for`, `while` and `def` must be indented, and consistently. `IndentationError: expected an indented block` points at the line *after* the colon.",
+     "children": []
+    },
+    {
+     "text": "**Forgetting the colon** at the end of `if`, `for`, `while`, `def`, `elif`, `else`: `SyntaxError: expected ':'`.",
+     "children": []
+    },
+    {
+     "text": "**Off-by-one with `range`.** The stop value is excluded. `range(1, 10)` stops at 9.",
+     "children": []
+    },
+    {
+     "text": "**Modifying a list while looping over it.** Removing items shifts the rest and skips elements. Loop over a copy (`for x in items[:]:`) or build a new list.",
+     "children": []
+    },
+    {
+     "text": "**Mutable default arguments** (`def f(x, seen=[])`). Use `None` and create the list inside.",
+     "children": []
+    },
+    {
+     "text": "**Printing instead of returning.** A function that `print`s its result cannot be reused or tested. Return it and let the caller print.",
+     "children": []
+    },
+    {
+     "text": "**Using `==` with `or` the wrong way:** `if x == 1 or 2:` is always true. Write `if x in (1, 2):`.",
+     "children": []
+    },
+    {
+     "text": "**Shadowing built-ins.** Naming a variable `list`, `sum`, `max` or `input` hides the function for the rest of the scope and produces confusing `TypeError: 'int' object is not callable`.",
+     "children": []
+    }
+   ],
+   "line": 1097
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Practice",
+   "id": "practice",
+   "line": 1106
+  },
+  {
+   "t": "exercise",
+   "id": "py-flow-ex-generalised-fizzbuzz",
+   "title": "Generalised FizzBuzz",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `fizzbuzz(n, rules=((3, \"Fizz\"), (5, \"Buzz\")))` returning a **list of strings** for the numbers 1 to `n`. For each number, join the words of every rule whose divisor divides it evenly (in rule order); if no rule applies, use the number as text. So `fizzbuzz(15)[-1]` is `\"FizzBuzz\"` and `fizzbuzz(5)` is `[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"]`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "For each `i`, start with `word = \"\"` and add `w` for every `(d, w)` in `rules` where `i % d == 0`.",
+    "An empty string is falsy, so `word or str(i)` picks the number when no rule matched."
+   ],
+   "solution": "def fizzbuzz(n, rules=((3, \"Fizz\"), (5, \"Buzz\"))):\n    result = []\n    for i in range(1, n + 1):\n        word = \"\"\n        for divisor, text in rules:\n            if i % divisor == 0:\n                word += text\n        result.append(word or str(i))\n    return result",
+   "why": [
+    {
+     "t": "p",
+     "text": "The default is a tuple, which is immutable, so there is no shared-default trap. Building the word by accumulation handles combinations (3 and 5 together) without a special case, and `word or str(i)` uses the short-circuit rule from the last chapter.",
+     "line": 1
+    }
+   ],
+   "starter": "def fizzbuzz(n, rules=((3, \"Fizz\"), (5, \"Buzz\"))):\n    ...",
+   "check": "assert fizzbuzz(5) == [\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"], \"fizzbuzz(5) is wrong\"\nassert fizzbuzz(15)[-1] == \"FizzBuzz\", \"15 should be FizzBuzz\"\nassert fizzbuzz(7, [(2, \"Two\"), (7, \"Seven\")]) == [\"1\", \"Two\", \"3\", \"Two\", \"5\", \"Two\", \"Seven\"], \"custom rules\"\nassert fizzbuzz(0) == [], \"n = 0 gives an empty list\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1108
+  },
+  {
+   "t": "exercise",
+   "id": "py-flow-ex-prime-sieve",
+   "title": "Prime sieve",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `primes_up_to(n)` that returns the list of all primes less than or equal to `n`, using the **sieve of Eratosthenes**: keep a list of booleans, and for each prime found, mark all its multiples as not prime.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`is_prime = [True] * (n + 1)`, then set indexes 0 and 1 to `False`.",
+    "For each `p` from 2 while `p * p <= n`, if `is_prime[p]`, mark `range(p * p, n + 1, p)` as `False`. Collect the indexes that are still `True`."
+   ],
+   "solution": "def primes_up_to(n):\n    if n < 2:\n        return []\n    is_prime = [True] * (n + 1)\n    is_prime[0] = is_prime[1] = False\n    p = 2\n    while p * p <= n:\n        if is_prime[p]:\n            for multiple in range(p * p, n + 1, p):\n                is_prime[multiple] = False\n        p += 1\n    return [i for i, flag in enumerate(is_prime) if flag]",
+   "why": [
+    {
+     "t": "p",
+     "text": "Starting the crossing-off at `p * p` is enough because smaller multiples were already removed by smaller primes, and stopping when `p * p > n` is enough because every composite has a factor no larger than its square root. The sieve does roughly n log log n steps, far fewer than testing each number separately.",
+     "line": 1
+    }
+   ],
+   "starter": "def primes_up_to(n):\n    ...",
+   "check": "assert primes_up_to(30) == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29], \"primes up to 30\"\nassert primes_up_to(1) == [], \"no primes up to 1\"\nassert primes_up_to(2) == [2], \"2 is prime\"\nassert len(primes_up_to(10000)) == 1229, \"there are 1229 primes up to 10000\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1137
+  },
+  {
+   "t": "exercise",
+   "id": "py-flow-ex-collatz-length",
+   "title": "Collatz length",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `collatz_len(n)` returning how many steps it takes to reach 1 when you repeat: if the number is even, halve it; if odd, triple it and add 1. `collatz_len(1)` is 0 and `collatz_len(6)` is 8 (6, 3, 10, 5, 16, 8, 4, 2, 1).",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "A `while n != 1:` loop with a counter, and `if n % 2 == 0:` choosing between `n //= 2` and `n = 3 * n + 1`."
+   ],
+   "solution": "def collatz_len(n):\n    steps = 0\n    while n != 1:\n        if n % 2 == 0:\n            n //= 2\n        else:\n            n = 3 * n + 1\n        steps += 1\n    return steps",
+   "why": [
+    {
+     "t": "p",
+     "text": "This is a `while` loop because you do not know in advance how many steps are needed. Use `//` so the value stays an `int`: `n / 2` would turn it into a float.",
+     "line": 1
+    }
+   ],
+   "starter": "def collatz_len(n):\n    ...",
+   "check": "assert collatz_len(1) == 0, \"1 needs no steps\"\nassert collatz_len(6) == 8, \"6 takes 8 steps\"\nassert collatz_len(27) == 111, \"27 takes 111 steps\"\nassert max(range(1, 30), key=collatz_len) == 27, \"27 has the longest chain below 30\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1169
+  },
+  {
+   "t": "exercise",
+   "id": "py-flow-ex-valid-ipv4-address-no-libraries",
+   "title": "Valid IPv4 address (no libraries)",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `valid_ipv4(text)` returning `True` only for a well-formed dotted-quad: exactly four parts separated by dots, each part made of ASCII digits only, no sign or spaces, in the range 0 to 255, and **no leading zeros** (`\"01\"` is invalid, `\"0\"` is valid). Do not import anything.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Split on `\".\"` and check `len(parts) == 4` before looking at the parts.",
+    "For each part require `part.isascii() and part.isdigit()` (Arabic-Indic digits pass `isdigit` but are not valid here), reject `len(part) > 1 and part[0] == \"0\"`, then compare `int(part)` with 255."
+   ],
+   "solution": "def valid_ipv4(text):\n    parts = text.split(\".\")\n    if len(parts) != 4:\n        return False\n    for part in parts:\n        if not (part.isascii() and part.isdigit()):\n            return False\n        if len(part) > 1 and part[0] == \"0\":\n            return False\n        if int(part) > 255:\n            return False\n    return True",
+   "why": [
+    {
+     "t": "p",
+     "text": "Guard clauses reject each kind of bad input early, and the final `return True` is reached only if nothing failed. Checking `isdigit` before `int` avoids a crash on text like `\"a\"`, and `isascii` closes the Unicode-digit loophole you met in the string cards. The standard `ipaddress` module does this for you; writing it once shows what that module is protecting you from.",
+     "line": 1
+    }
+   ],
+   "starter": "def valid_ipv4(text):\n    ...",
+   "check": "for good in [\"192.168.1.1\", \"0.0.0.0\", \"255.255.255.255\", \"10.0.0.5\"]:\n    assert valid_ipv4(good) is True, good + \" should be valid\"\nfor bad in [\"256.1.1.1\", \"1.2.3\", \"1.2.3.4.5\", \"01.2.3.4\", \"1.2.3.-4\", \"a.b.c.d\", \"\", \"1.2.3.4 \", \"1..3.4\", \"1.2.3.٣\"]:\n    assert valid_ipv4(bad) is False, repr(bad) + \" should be invalid\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1197
+  },
+  {
+   "t": "exercise",
+   "id": "py-flow-ex-number-guessing-loop",
+   "title": "Number-guessing loop",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "The secret number is 42. Read guesses with `input()` (no prompt text), one per line, until the guess is correct. For each wrong guess print `lower` if the guess is too high or `higher` if it is too low. On the right guess print `correct after N guesses` (N is the number of guesses made) and stop. Use the stdin given below.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "You do not know how many guesses will come, so use `while True:` and leave with `break`.",
+    "Count every guess right after reading it, before you compare. Then the right one is counted as well."
+   ],
+   "solution": "secret = 42\nguesses = 0\nwhile True:\n    guess = int(input())\n    guesses += 1\n    if guess > secret:\n        print(\"lower\")\n    elif guess < secret:\n        print(\"higher\")\n    else:\n        print(f\"correct after {guesses} guesses\")\n        break",
+   "why": [
+    {
+     "t": "p",
+     "text": "`while True` plus `break` expresses \"repeat until done\" without duplicating the `input()` call before and inside the loop. The counter is updated on every pass, before the comparison, so it includes the winning guess.",
+     "line": 1
+    }
+   ],
+   "starter": "secret = 42\nguesses = 0",
+   "check": "assert out.strip().splitlines() == [\"lower\", \"higher\", \"higher\", \"correct after 4 guesses\"], \"got: \" + repr(out)",
+   "verify": "",
+   "stdin": "50\n25\n40\n42",
+   "page": "",
+   "line": 1229
+  },
+  {
+   "t": "exercise",
+   "id": "py-flow-ex-port-range-expander",
+   "title": "Port-range expander",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `expand_ports(spec)` that turns `\"80,443,8000-8003\"` into `[80, 443, 8000, 8001, 8002, 8003]`. Items are separated by commas, may contain spaces, and may be single ports or inclusive ranges `a-b`. Return a **sorted list without duplicates**; an empty string gives `[]`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Split on commas, strip each item, skip empty ones. If `\"-\"` is in the item, split it into `low, high` and extend with `range(int(low), int(high) + 1)`.",
+    "Collect everything in a `set` to drop duplicates, and return `sorted(...)` at the end."
+   ],
+   "solution": "def expand_ports(spec):\n    ports = set()\n    for item in spec.split(\",\"):\n        item = item.strip()\n        if not item:\n            continue\n        if \"-\" in item:\n            low, high = item.split(\"-\")\n            ports.update(range(int(low), int(high) + 1))\n        else:\n            ports.add(int(item))\n    return sorted(ports)",
+   "why": [
+    {
+     "t": "p",
+     "text": "`range` excludes its stop, so the inclusive upper bound needs `+ 1`. A set removes duplicates and ignores order; `sorted` turns it back into a list. This function is the first half of the port scanner you will build later.",
+     "line": 1
+    }
+   ],
+   "starter": "def expand_ports(spec):\n    ...",
+   "check": "assert expand_ports(\"80,443,8000-8003\") == [80, 443, 8000, 8001, 8002, 8003], \"basic spec\"\nassert expand_ports(\"22, 80, 79-81\") == [22, 79, 80, 81], \"spaces, overlap, sorting\"\nassert expand_ports(\"\") == [], \"empty spec\"\nassert expand_ports(\"5-5\") == [5], \"a one-port range\"\nassert expand_ports(\"1-3,2-4\") == [1, 2, 3, 4], \"overlapping ranges are merged\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1261
+  },
+  {
+   "t": "exercise",
+   "id": "py-flow-ex-caesar-cipher",
+   "title": "Caesar cipher",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `caesar(text, shift)` that shifts each **letter** by `shift` places through the alphabet, wrapping around, preserving upper and lower case and leaving every other character unchanged. Negative shifts decode. `caesar(\"Hello, World!\", 3)` is `\"Khoor, Zruog!\"`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "For lower-case letters use `chr((ord(c) - ord(\"a\") + shift) % 26 + ord(\"a\"))`. Handle upper case with `\"A\"` as the base.",
+    "Test with `c.islower()` and `c.isupper()`; anything else is appended unchanged."
+   ],
+   "solution": "def caesar(text, shift):\n    out = []\n    for c in text:\n        if c.islower():\n            out.append(chr((ord(c) - ord(\"a\") + shift) % 26 + ord(\"a\")))\n        elif c.isupper():\n            out.append(chr((ord(c) - ord(\"A\") + shift) % 26 + ord(\"A\")))\n        else:\n            out.append(c)\n    return \"\".join(out)",
+   "why": [
+    {
+     "t": "p",
+     "text": "Subtracting the base turns a letter into 0 to 25, `% 26` wraps the shifted value (and works for negative shifts because Python's `%` is never negative for a positive divisor), and adding the base turns it back into a letter. Building a list and joining once is the idiomatic way to assemble text.",
+     "line": 1
+    }
+   ],
+   "starter": "def caesar(text, shift):\n    ...",
+   "check": "assert caesar(\"Hello, World!\", 3) == \"Khoor, Zruog!\", \"basic shift\"\nassert caesar(\"Khoor, Zruog!\", -3) == \"Hello, World!\", \"negative shift decodes\"\nassert caesar(\"xyz\", 3) == \"abc\", \"wraps around\"\nassert caesar(\"abc\", 29) == \"def\", \"shifts larger than 26 wrap\"\nassert caesar(\"A1 b-C\", 0) == \"A1 b-C\", \"zero shift and non-letters unchanged\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1294
+  },
+  {
+   "t": "exercise",
+   "id": "py-flow-ex-break-it-on-purpose-the-shared-default",
+   "title": "Break it on purpose: the shared default",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "This function is meant to return a fresh list each time, but the second call remembers the first. Fix `add_port` so each call without a `ports` argument starts from an empty list, and a list passed in is extended and returned.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "The default value is created once, when Python reads the `def` line, and not at each call.",
+    "Use `ports=None` and create the list inside the function if it is `None`."
+   ],
+   "solution": "def add_port(port, ports=None):\n    if ports is None:\n        ports = []\n    ports.append(port)\n    return ports",
+   "why": [
+    {
+     "t": "p",
+     "text": "The default list was created once, when `def` ran, so every call mutated the same object. `None` is an immutable marker for \"not given\", and the list is created inside the function on each call.",
+     "line": 1
+    }
+   ],
+   "starter": "def add_port(port, ports=[]):\n    ports.append(port)\n    return ports",
+   "check": "a = add_port(22)\nb = add_port(80)\nassert a == [22], \"first call should return [22], got \" + repr(a)\nassert b == [80], \"second call should return [80], got \" + repr(b)\nc = add_port(443, [1])\nassert c == [1, 443], \"a list passed in should be extended\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1325
+  },
+  {
+   "t": "exercise",
+   "id": "py-flow-ex-a-script-with-main-and-argv",
+   "title": "A script with main() and argv",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Create `portrange.py` in `~/lab` that takes one command-line argument such as `80,443,8000-8002`, expands it (reuse the logic from the port-range exercise), and prints **one port per line**. With no argument it must print a usage line to stderr and exit with status 2. Use the `main(argv)` pattern from this chapter.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`sys.argv[1]` is the first argument. Check `len(argv) != 2` first.",
+    "End the file with `if __name__ == \"__main__\": sys.exit(main(sys.argv))`."
+   ],
+   "solution": "#!/usr/bin/env python3\nimport sys\n\ndef expand_ports(spec):\n    ports = set()\n    for item in spec.split(\",\"):\n        item = item.strip()\n        if not item:\n            continue\n        if \"-\" in item:\n            low, high = item.split(\"-\")\n            ports.update(range(int(low), int(high) + 1))\n        else:\n            ports.add(int(item))\n    return sorted(ports)\n\ndef main(argv):\n    if len(argv) != 2:\n        print(\"usage: portrange.py SPEC\", file=sys.stderr)\n        return 2\n    for port in expand_ports(argv[1]):\n        print(port)\n    return 0\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))",
+   "why": [
+    {
+     "t": "p",
+     "text": "The script prints data on stdout and the usage error on stderr, so `python3 portrange.py 1-1024 | wc -l` counts ports and nothing else. The exit status lets `&&` and `||` react to failure. You can feed its output straight into a loop: `for p in $(python3 portrange.py 22,80); do nc -z -w1 localhost $p; done`.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "[[ \"$(python3 portrange.py 80,443,8000-8002 | wc -l | tr -d ' ')\" == 5 ]] && python3 portrange.py > /dev/null 2>&1; [[ $? == 2 ]] && echo OK",
+   "stdin": "",
+   "page": "",
+   "line": 1351
+  },
+  {
+   "t": "checkpoint",
+   "id": "py-flow-ch-flow-checkpoint",
+   "title": "Flow checkpoint",
+   "questions": [
+    {
+     "q": "What does `list(range(2, 10, 3))` produce?",
+     "options": [
+      {
+       "text": "`[2, 5, 8, 11]`",
+       "ok": false
+      },
+      {
+       "text": "`[2, 5, 8]`",
+       "ok": true
+      },
+      {
+       "text": "`[3, 6, 9]`",
+       "ok": false
+      },
+      {
+       "text": "`[2, 3, 4, 5, 6, 7, 8, 9]`",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "`range` starts at 2, steps by 3 and stops before reaching 10: 2, 5, 8. The next value, 11, is beyond the stop.",
+     "line": 1393
+    },
+    {
+     "q": "When does the `else` block of a `for` loop run?",
+     "options": [
+      {
+       "text": "Every time the loop ends",
+       "ok": false
+      },
+      {
+       "text": "Only when the loop body raised an error",
+       "ok": false
+      },
+      {
+       "text": "Only when the loop finished without hitting `break`",
+       "ok": true
+      },
+      {
+       "text": "Only when the iterable was empty",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Loop-else means \"no break happened\". It is the natural place for \"not found\" in a search loop. (An empty iterable also runs it, because there was no break.)",
+     "line": 1399
+    },
+    {
+     "q": "What does this print? `def f(x, items=[]): items.append(x); return items`, then `f(1)` and `print(f(2))`.",
+     "options": [
+      {
+       "text": "`[2]`",
+       "ok": false
+      },
+      {
+       "text": "`[1, 2]`",
+       "ok": true
+      },
+      {
+       "text": "`[1]`",
+       "ok": false
+      },
+      {
+       "text": "An error",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "The default list is created once when the function is defined and shared by every call that omits the argument.",
+     "line": 1405
+    },
+    {
+     "q": "In the LEGB rule, which scope is searched last?",
+     "options": [
+      {
+       "text": "Local",
+       "ok": false
+      },
+      {
+       "text": "Global",
+       "ok": false
+      },
+      {
+       "text": "Enclosing",
+       "ok": false
+      },
+      {
+       "text": "Built-in",
+       "ok": true
+      }
+     ],
+     "answers": [],
+     "why": "Python looks in Local, then Enclosing, then Global, then Built-in. That is why defining your own variable called `list` hides the built-in `list`.",
+     "line": 1411
+    },
+    {
+     "q": "Which keyword lets an inner function rebind a variable of the function that contains it?",
+     "options": [],
+     "answers": [
+      "nonlocal"
+     ],
+     "why": "`nonlocal` binds an assignment to the nearest enclosing function scope. `global` would target the module level instead.",
+     "line": 1417
+    },
+    {
+     "q": "What does `if __name__ == \"__main__\":` achieve?",
+     "options": [
+      {
+       "text": "It makes the script run faster",
+       "ok": false
+      },
+      {
+       "text": "The block runs only when the file is executed directly, not when it is imported",
+       "ok": true
+      },
+      {
+       "text": "It declares the program's entry function to the kernel",
+       "ok": false
+      },
+      {
+       "text": "It imports the `__main__` module",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "`__name__` is `\"__main__\"` for the file you run and the module's own name when it is imported, so the guard keeps imports from triggering the program.",
+     "line": 1420
+    }
+   ],
+   "line": 1391
+  },
+  {
+   "t": "project",
+   "id": "py-flow-pr-menu-driven-mini-ipcalc",
+   "title": "Menu-driven mini ipcalc",
+   "level": "core",
+   "time": 45,
+   "skills": [
+    "functions",
+    "loops",
+    "bitwise operators",
+    "input validation",
+    "main()"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Build a small subnet calculator from named functions. It validates input, computes network details with the bitwise tools from [Python basics](#py-basics), and runs from a menu. [Python modules](#py-modules) later rebuilds it with the `ipaddress` module and a command-line interface, so the clean separation into functions pays off.",
+     "line": 1434
+    },
+    {
+     "t": "p",
+     "text": "An IPv4 network written `192.168.1.130/25` is a block of addresses. The **network address** is the first address of the block and the **broadcast address** is the last. The addresses a machine can use run from **first** to **last**, between those two. A `/31` and a `/32` have no separate network and broadcast pair. [Addressing and subnetting](#addressing) teaches this properly; the functions below only need the names."
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 1: The pure functions",
+     "id": "step-1-the-pure-functions",
+     "line": 1436
+    },
+    {
+     "t": "p",
+     "text": "No input, no printing: only functions that take values and return values. That makes each one easy to test by calling it with known answers. Run this block; the `assert` lines stay silent when everything is right and raise `AssertionError` when something is wrong.",
+     "line": 1437
+    },
+    {
+     "t": "code",
+     "lang": "run",
+     "attrs": {},
+     "code": "def valid_ipv4(text):\n    parts = text.split(\".\")\n    if len(parts) != 4:\n        return False\n    for part in parts:\n        if not (part.isascii() and part.isdigit()):\n            return False\n        if len(part) > 1 and part[0] == \"0\":\n            return False\n        if int(part) > 255:\n            return False\n    return True\n\n\ndef ip_to_int(ip):\n    a, b, c, d = (int(p) for p in ip.split(\".\"))\n    return (a << 24) | (b << 16) | (c << 8) | d\n\n\ndef int_to_ip(n):\n    return \".\".join(str((n >> shift) & 0xFF) for shift in (24, 16, 8, 0))\n\n\ndef prefix_to_mask(prefix):\n    return (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\n\n\ndef parse_cidr(text):\n    ip, sep, bits = text.partition(\"/\")\n    if not sep or not valid_ipv4(ip) or not (bits.isascii() and bits.isdigit()) or int(bits) > 32:\n        return None\n    return ip, int(bits)\n\n\ndef describe(ip, prefix):\n    mask = prefix_to_mask(prefix)\n    network = ip_to_int(ip) & mask\n    wildcard = ~mask & 0xFFFFFFFF\n    broadcast = network | wildcard\n    if prefix >= 31:                      # /31 and /32 have no network/broadcast pair\n        first, last, hosts = network, broadcast, 2 ** (32 - prefix)\n    else:\n        first, last, hosts = network + 1, broadcast - 1, 2 ** (32 - prefix) - 2\n    return {\n        \"network\": int_to_ip(network),\n        \"mask\": int_to_ip(mask),\n        \"wildcard\": int_to_ip(wildcard),\n        \"broadcast\": int_to_ip(broadcast),\n        \"first\": int_to_ip(first),\n        \"last\": int_to_ip(last),\n        \"hosts\": hosts,\n    }\n\n\ndef contains(cidr, ip):\n    net_ip, prefix = cidr\n    mask = prefix_to_mask(prefix)\n    return ip_to_int(ip) & mask == ip_to_int(net_ip) & mask\n\n\nassert valid_ipv4(\"10.0.0.1\") and not valid_ipv4(\"10.0.0.256\")\nassert int_to_ip(ip_to_int(\"192.168.1.10\")) == \"192.168.1.10\"\nassert parse_cidr(\"192.168.1.130/25\") == (\"192.168.1.130\", 25)\nassert parse_cidr(\"10.0.0.0/33\") is None\nassert describe(\"192.168.1.130\", 25)[\"network\"] == \"192.168.1.128\"\nassert contains((\"192.168.1.128\", 25), \"192.168.1.200\")\nassert not contains((\"192.168.1.128\", 25), \"192.168.1.100\")\nprint(describe(\"192.168.1.130\", 25))",
+     "line": 1439,
+     "out": "{'network': '192.168.1.128', 'mask': '255.255.255.128', 'wildcard': '0.0.0.127', 'broadcast': '192.168.1.255', 'first': '192.168.1.129', 'last': '192.168.1.254', 'hosts': 126}"
+    },
+    {
+     "t": "p",
+     "text": "Every function does one thing and has a short name that says what. `describe` returns a dictionary so the caller decides how to display it. `contains` reuses the same mask logic: an address is inside a network when both have the same network bits.",
+     "line": 1513
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 2: The menu loop",
+     "id": "step-2-the-menu-loop",
+     "line": 1515
+    },
+    {
+     "t": "p",
+     "text": "The menu part is the only code that reads or prints. Because the functions are separate, this block is short. Run it: the stdin box holds a scripted session (describe a network, test membership, show binary, try a bad network, quit). Edit the stdin lines to try your own.",
+     "line": 1516
+    },
+    {
+     "t": "code",
+     "lang": "run",
+     "attrs": {},
+     "code": "def valid_ipv4(text):\n    parts = text.split(\".\")\n    if len(parts) != 4:\n        return False\n    for part in parts:\n        if not (part.isascii() and part.isdigit()):\n            return False\n        if len(part) > 1 and part[0] == \"0\":\n            return False\n        if int(part) > 255:\n            return False\n    return True\n\n\ndef ip_to_int(ip):\n    a, b, c, d = (int(p) for p in ip.split(\".\"))\n    return (a << 24) | (b << 16) | (c << 8) | d\n\n\ndef int_to_ip(n):\n    return \".\".join(str((n >> shift) & 0xFF) for shift in (24, 16, 8, 0))\n\n\ndef prefix_to_mask(prefix):\n    return (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\n\n\ndef parse_cidr(text):\n    ip, sep, bits = text.partition(\"/\")\n    if not sep or not valid_ipv4(ip) or not (bits.isascii() and bits.isdigit()) or int(bits) > 32:\n        return None\n    return ip, int(bits)\n\n\ndef describe(ip, prefix):\n    mask = prefix_to_mask(prefix)\n    network = ip_to_int(ip) & mask\n    wildcard = ~mask & 0xFFFFFFFF\n    broadcast = network | wildcard\n    if prefix >= 31:\n        first, last, hosts = network, broadcast, 2 ** (32 - prefix)\n    else:\n        first, last, hosts = network + 1, broadcast - 1, 2 ** (32 - prefix) - 2\n    return {\"network\": int_to_ip(network), \"mask\": int_to_ip(mask),\n            \"wildcard\": int_to_ip(wildcard), \"broadcast\": int_to_ip(broadcast),\n            \"first\": int_to_ip(first), \"last\": int_to_ip(last), \"hosts\": hosts}\n\n\ndef contains(cidr, ip):\n    net_ip, prefix = cidr\n    mask = prefix_to_mask(prefix)\n    return ip_to_int(ip) & mask == ip_to_int(net_ip) & mask\n\n\ndef ask(question):\n    print(question)\n    return input().strip()\n\n\ndef menu_loop():\n    while True:\n        print(\"1) describe a network  2) address in network?  3) binary  q) quit\")\n        choice = ask(\"choice?\").lower()\n        if choice == \"q\":\n            print(\"bye\")\n            break\n        if choice == \"1\":\n            cidr = parse_cidr(ask(\"network (a.b.c.d/n)?\"))\n            if cidr is None:\n                print(\"not a valid network\")\n                continue\n            for key, value in describe(*cidr).items():\n                print(f\"  {key:<10}{value}\")\n        elif choice == \"2\":\n            cidr = parse_cidr(ask(\"network (a.b.c.d/n)?\"))\n            ip = ask(\"address?\")\n            if cidr is None or not valid_ipv4(ip):\n                print(\"not a valid network or address\")\n                continue\n            print(\"  inside\" if contains(cidr, ip) else \"  outside\")\n        elif choice == \"3\":\n            ip = ask(\"address?\")\n            if not valid_ipv4(ip):\n                print(\"not a valid address\")\n                continue\n            print(\"  \" + \".\".join(f\"{int(o):08b}\" for o in ip.split(\".\")))\n        else:\n            print(\"unknown choice\", repr(choice))\n\n\nmenu_loop()",
+     "line": 1518,
+     "stdin": "1\n192.168.1.130/25\n2\n192.168.1.128/25\n192.168.1.200\n3\n10.0.0.5\n1\n10.0.0.0/33\n9\nq",
+     "out": "1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\nnetwork (a.b.c.d/n)?\n  network   192.168.1.128\n  mask      255.255.255.128\n  wildcard  0.0.0.127\n  broadcast 192.168.1.255\n  first     192.168.1.129\n  last      192.168.1.254\n  hosts     126\n1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\nnetwork (a.b.c.d/n)?\naddress?\n  inside\n1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\naddress?\n  00001010.00000000.00000000.00000101\n1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\nnetwork (a.b.c.d/n)?\nnot a valid network\n1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\nunknown choice '9'\n1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\nbye"
+    },
+    {
+     "t": "p",
+     "text": "Notice the `continue` statements: after reporting a bad input they skip straight back to the menu, so the happy path stays unindented. The `ask` helper prints the question on its own line, which keeps the scripted transcript readable.",
+     "line": 1656
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 3: Run it in the Terminal",
+     "id": "step-3-run-it-in-the-terminal",
+     "line": 1658
+    },
+    {
+     "t": "p",
+     "text": "Save the whole program as `ipcalc_menu.py`. Replace the final `menu_loop()` call with an entry point that also accepts the network on the command line, so the tool works both interactively and in scripts:",
+     "line": 1659
+    },
+    {
+     "t": "code",
+     "lang": "python",
+     "attrs": {},
+     "code": "import sys\n\ndef main(argv):\n    if len(argv) == 2:                       # ./ipcalc_menu.py 192.168.1.130/25\n        cidr = parse_cidr(argv[1])\n        if cidr is None:\n            print(\"not a valid network\", file=sys.stderr)\n            return 1\n        for key, value in describe(*cidr).items():\n            print(f\"{key:<10}{value}\")\n        return 0\n    menu_loop()\n    return 0\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))",
+     "line": 1661
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "python3 ipcalc_menu.py 192.168.1.130/25\npython3 ipcalc_menu.py 10.0.0.0/33; echo \"status $?\"\nprintf '1\\n172.16.0.9/20\\nq\\n' | python3 ipcalc_menu.py",
+     "line": 1680
+    },
+    {
+     "t": "p",
+     "text": "The last command drives the menu from a pipe: your program is now a pipeline stage. [Addressing and subnetting](#addressing) later has a calculator you can compare with, and Python's `ipaddress` module does the same arithmetic.",
+     "line": 1686
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Stretch goals",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Add option 4, \"split a network into subnets of a given prefix\", using a loop over `range(network, broadcast + 1, step)` where `step` is `1 << (32 - new_prefix)`. Validate that the new prefix is longer than the old one. Add `/31` and `/32` test cases to the `assert` list.",
+       "line": 1
+      }
+     ],
+     "line": 1688
+    }
+   ],
+   "line": 1428
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "Most of this chapter's cards stand here, in the order of its sections. They are for looking a name up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Loops",
+   "id": "ref-loops"
   },
   {
    "t": "cmd",
@@ -880,326 +1836,9 @@
   },
   {
    "t": "h",
-   "level": 2,
-   "text": "Functions",
-   "id": "functions",
-   "line": 531
-  },
-  {
-   "t": "p",
-   "text": "A **function** is a named block of code that takes inputs (**parameters**), does work and gives back a result. Functions are how you avoid copying code, give logic a name, and test pieces in isolation. `def` creates one; `return` sends a value back and ends the call immediately. A function with no `return` returns `None`.",
-   "line": 533
-  },
-  {
-   "t": "anatomy",
-   "title": "A function definition and its call",
-   "tokens": [
-    {
-     "tok": "def",
-     "exp": "keyword: define a function"
-    },
-    {
-     "tok": "check_port",
-     "exp": "the function's name (snake_case)"
-    },
-    {
-     "tok": "(host, port=22)",
-     "exp": "parameters; port has a default value, so callers may omit it"
-    },
-    {
-     "tok": ":",
-     "exp": "colon: the body follows, indented"
-    },
-    {
-     "tok": "return port in OPEN[host]",
-     "exp": "the value handed back to the caller"
-    },
-    {
-     "tok": "check_port(\"pi.lan\", 80)",
-     "exp": "a call: arguments are matched to parameters by position or by name"
-    }
-   ],
-   "line": 535
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "def prefix_to_hosts(prefix):\n    \"\"\"Return the number of usable host addresses in an IPv4 prefix.\"\"\"\n    if prefix >= 31:\n        return 2 ** (32 - prefix)\n    return 2 ** (32 - prefix) - 2\n\nprint(prefix_to_hosts(24), prefix_to_hosts(30), prefix_to_hosts(31))\nprint(prefix_to_hosts.__doc__)\n\ndef greet(name, greeting=\"hello\", *, punct=\"!\"):\n    return f\"{greeting}, {name}{punct}\"\n\nprint(greet(\"pi\"), greet(\"pi\", \"hi\"), greet(\"pi\", punct=\"?\"), greet(greeting=\"yo\", name=\"nas\"))",
-   "line": 544,
-   "out": "254 2 2\nReturn the number of usable host addresses in an IPv4 prefix.\nhello, pi! hi, pi! hello, pi? yo, nas!"
-  },
-  {
-   "t": "p",
-   "text": "The first line inside a function that is a string is its **docstring**; `help(prefix_to_hosts)` and editors show it. Arguments can be given by position, by name (`greeting=\"yo\"`), or mixed with positional first. Parameters with defaults must come after those without.",
-   "line": 565
-  },
-  {
-   "t": "h",
    "level": 3,
-   "text": "Parameter kinds",
-   "id": "parameter-kinds",
-   "line": 567
-  },
-  {
-   "t": "table",
-   "head": [
-    "Form",
-    "Meaning",
-    "Example"
-   ],
-   "rows": [
-    [
-     "`def f(a, b)`",
-     "positional or keyword",
-     "`f(1, 2)` or `f(b=2, a=1)`"
-    ],
-    [
-     "`def f(a, b=10)`",
-     "default value if omitted",
-     "`f(1)`"
-    ],
-    [
-     "`def f(a, /, b)`",
-     "everything before `/` is positional-only",
-     "`f(1, b=2)` works, `f(a=1, b=2)` fails"
-    ],
-    [
-     "`def f(a, *, b)`",
-     "everything after `*` is keyword-only",
-     "`f(1, b=2)` works, `f(1, 2)` fails"
-    ],
-    [
-     "`def f(*args)`",
-     "collects extra positional arguments into a tuple",
-     "`f(1, 2, 3)` gives `args == (1, 2, 3)`"
-    ],
-    [
-     "`def f(**kw)` or `def f(a, **kw)`",
-     "collects extra keyword arguments into a dict",
-     "`f(x=1)` gives `kw == {\"x\": 1}`"
-    ],
-    [
-     "`f(*seq)`, `f(**map1)` and `f(**map2)`",
-     "unpack a sequence or dict into arguments at the call",
-     "`f(*[1, 2])`, `f(**{\"b\": 2})`, `f(**{})`"
-    ]
-   ],
-   "title": "",
-   "line": 569
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "def total(*sizes):\n    return sum(sizes)\n\ndef build_url(host, *, scheme=\"https\", **query):\n    pairs = \"&\".join(f\"{k}={v}\" for k, v in query.items())\n    return f\"{scheme}://{host}/\" + (\"?\" + pairs if pairs else \"\")\n\ndef divide(a, b, /):\n    return a / b\n\nprint(total(), total(1500, 64), total(*[1, 2, 3]))\nprint(build_url(\"example.com\"), build_url(\"example.com\", scheme=\"http\", q=\"dns\", page=2))\nopts = {\"scheme\": \"http\", \"debug\": 1}\nprint(build_url(\"pi.lan\", **opts))\nprint(divide(7, 2))",
-   "line": 580,
-   "out": "0 1564 6\nhttps://example.com/ http://example.com/?q=dns&page=2\nhttp://pi.lan/?debug=1\n3.5"
-  },
-  {
-   "t": "p",
-   "text": "Keyword-only parameters make call sites readable and safe (`scan(host, timeout=2)` can never be confused with `scan(host, 2)`). Use `*args` and `**kwargs` when you forward arguments to another function (`g(*args, **kwargs)`) or accept open-ended options.",
-   "line": 604
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "The mutable default argument trap",
-   "id": "the-mutable-default-argument-trap",
-   "line": 606
-  },
-  {
-   "t": "p",
-   "text": "Default values are evaluated **once**, when the function is defined, not on each call. If the default is a list or dict, every call shares the same object:",
-   "line": 608
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "def add_host(host, hosts=[]):\n    hosts.append(host)\n    return hosts\n\nprint(add_host(\"gw\"))\nprint(add_host(\"dns\"))        # surprise: gw is still there\n\ndef add_host_fixed(host, hosts=None):\n    if hosts is None:\n        hosts = []\n    hosts.append(host)\n    return hosts\n\nprint(add_host_fixed(\"gw\"), add_host_fixed(\"dns\"))",
-   "line": 610,
-   "out": "['gw']\n['gw', 'dns']\n['gw'] ['dns']"
-  },
-  {
-   "t": "p",
-   "text": "The standard fix is `None` as the default and a fresh list created inside. This follows from [names and references](#py-basics/names): the default list is one object that every call mutates.",
-   "line": 632
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Returning several values",
-   "id": "returning-several-values",
-   "line": 634
-  },
-  {
-   "t": "p",
-   "text": "A function returns one object, but that object can be a **tuple**. The caller **unpacks** it into names:",
-   "line": 636
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "def parse_cidr(text):\n    ip, _, prefix = text.partition(\"/\")\n    return ip, int(prefix)\n\naddress, bits = parse_cidr(\"192.168.1.0/24\")\nprint(address, bits)\nresult = parse_cidr(\"10.0.0.0/8\")\nprint(result, type(result).__name__)\nlow, *middle, high = [1, 2, 3, 4, 5]\nprint(low, middle, high)",
-   "line": 638,
-   "out": "192.168.1.0 24\n('10.0.0.0', 8) tuple\n1 [2, 3, 4] 5"
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Type hints",
-   "id": "type-hints",
-   "line": 656
-  },
-  {
-   "t": "p",
-   "text": "You can annotate parameters and results: `def port_open(host: str, port: int = 80) -> bool:`. Python does **not** enforce them at run time. They are documentation for you, your editor (PyCharm underlines mismatches) and tools such as `mypy`.",
-   "line": 658
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "def add(a: int, b: int) -> int:\n    return a + b\n\nprint(add(2, 3), add(\"net\", \"work\"))   # works anyway: hints are not checked\nprint(add.__annotations__)",
-   "line": 660,
-   "out": "5 network\n{'a': <class 'int'>, 'b': <class 'int'>, 'return': <class 'int'>}"
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Scope: where names live",
-   "id": "scope",
-   "line": 672
-  },
-  {
-   "t": "p",
-   "text": "A name is visible only in the region where it was created. Python searches four scopes in this order, known as **LEGB**:",
-   "line": 674
-  },
-  {
-   "t": "code",
-   "lang": "ascii",
-   "attrs": {},
-   "code": "   ┌─ B  built-ins        len, print, range ...                       (always there)\n   │  ┌─ G  global        names at the top level of the file/module\n   │  │  ┌─ E  enclosing  names of an outer function around this one\n   │  │  │  ┌─ L  local   parameters and names assigned in this function\n   ▼  ▼  ▼  ▼\n   lookup order:  L  →  E  →  G  →  B        first match wins; not found = NameError",
-   "line": 676
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "x = \"global\"\n\ndef outer():\n    x = \"enclosing\"\n    def inner():\n        x = \"local\"\n        return x\n    return inner(), x\n\nprint(outer(), x)\n\ncount = 0\ndef bump():\n    global count           # without this, `count += 1` would raise UnboundLocalError\n    count += 1\n\nbump(); bump()\nprint(count)\n\ndef make_counter():\n    n = 0\n    def tick():\n        nonlocal n         # rebind the enclosing function's n\n        n += 1\n        return n\n    return tick\n\na, b = make_counter(), make_counter()\nprint(a(), a(), a(), b())",
-   "line": 685,
-   "out": "('local', 'enclosing') global\n2\n1 2 3 1"
-  },
-  {
-   "t": "p",
-   "text": "Assigning to a name anywhere inside a function makes it **local** to that whole function. That is why `count += 1` without `global` fails: Python decides `count` is local, finds no value yet, and raises `UnboundLocalError`. `global` and `nonlocal` override that decision. Treat `global` as a smell; passing values in and returning results keeps functions testable.",
-   "line": 722
-  },
-  {
-   "t": "p",
-   "text": "`make_counter` shows a **closure**: `tick` remembers the `n` of the call that created it, even after `make_counter` has returned. Each call creates a separate `n`.",
-   "line": 724
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Functions are values",
-   "id": "functions-are-values",
-   "line": 726
-  },
-  {
-   "t": "p",
-   "text": "A function is an object like any other. You can store it, pass it as an argument and return it. `lambda` writes a tiny anonymous function as an expression: `lambda x: x * 2` equals `def f(x): return x * 2`, and it can only hold one expression.",
-   "line": 728
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "def apply(func, values):\n    return [func(v) for v in values]\n\nprint(apply(str.upper, [\"a\", \"b\"]), apply(lambda n: n * n, [1, 2, 3]))\nservers = [(\"gw\", 1.2), (\"dns\", 14.7), (\"far\", 187.0), (\"nas\", 0.9)]\nprint(sorted(servers, key=lambda s: s[1])[:2])\nops = {\"add\": lambda a, b: a + b, \"mul\": lambda a, b: a * b}\nprint(ops[\"mul\"](6, 7))",
-   "line": 730,
-   "out": "['A', 'B'] [1, 4, 9]\n[('nas', 0.9), ('gw', 1.2)]\n42"
-  },
-  {
-   "t": "p",
-   "text": "Use `lambda` for short throwaway keys and callbacks. When it needs a name or more than one line, use `def`.",
-   "line": 746
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Recursion",
-   "id": "recursion",
-   "line": 748
-  },
-  {
-   "t": "p",
-   "text": "A function may call itself. Every recursive function needs a **base case** that stops the chain and a step that moves toward it. Python limits the depth (1000 frames by default) because each call uses memory; deeper chains raise `RecursionError`.",
-   "line": 750
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "import sys\n\ndef factorial(n):\n    if n <= 1:                 # base case\n        return 1\n    return n * factorial(n - 1)\n\ndef gcd(a, b):\n    return a if b == 0 else gcd(b, a % b)\n\nprint(factorial(10), gcd(1071, 462))\n\ndef forever(n):\n    return forever(n + 1)      # no base case\n\nsys.setrecursionlimit(300)     # keep the demo quick; the default is 1000\ntry:\n    forever(0)\nexcept RecursionError as err:\n    print(\"RecursionError:\", err)",
-   "line": 752,
-   "out": "3628800 21\nRecursionError: maximum recursion depth exceeded"
-  },
-  {
-   "t": "p",
-   "text": "Most recursion can be rewritten as a loop, which is faster and has no depth limit. Recursion earns its place on tree-shaped data such as directory trees and nested JSON.",
-   "line": 779
-  },
-  {
-   "t": "h",
-   "level": 2,
    "text": "Scripts: main() and sys.argv",
-   "id": "main",
-   "line": 781
-  },
-  {
-   "t": "p",
-   "text": "Everything you have written so far would run if you saved it as `file.py`. A script meant to be run **and** imported needs a convention. Every module has a name in `__name__`: it is `\"__main__\"` when the file is run directly and the module's own name when it is imported. Guarding the entry point keeps imports side-effect free.",
-   "line": 783
-  },
-  {
-   "t": "code",
-   "lang": "file",
-   "attrs": {
-    "name": "dnslabels.py"
-   },
-   "code": "#!/usr/bin/env python3\n\"\"\"Print the labels of a DNS name given on the command line.\"\"\"\nimport sys\n\n\ndef labels(name):\n    return name.rstrip(\".\").split(\".\")\n\n\ndef main(argv):\n    if len(argv) != 2:\n        print(\"usage: dnslabels.py NAME\", file=sys.stderr)\n        return 2\n    parts = labels(argv[1])\n    print(len(parts), \"labels:\", parts)\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))",
-   "line": 785
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sample": true
-   },
-   "code": "$ python3 dnslabels.py www.example.com\n3 labels: ['www', 'example', 'com']\n$ python3 dnslabels.py; echo \"exit status: $?\"\nusage: dnslabels.py NAME\nexit status: 2\n$ python3 -c 'import dnslabels; print(dnslabels.labels(\"a.b.\"))'\n['a', 'b']",
-   "line": 808
-  },
-  {
-   "t": "p",
-   "text": "Three habits are packed in here. `main(argv)` takes the argument list as a parameter, so you can test it with a fake list. `main` **returns** an exit status and `sys.exit` hands it to the shell: 0 means success, anything else means failure, exactly the convention from [Pipes](#pipes). Errors and usage messages go to `stderr` (`file=sys.stderr`) so they never pollute a pipeline's output. The third command shows `import` loading the file *without* running `main`, because `__name__` was `\"dnslabels\"` there.",
-   "line": 818
-  },
-  {
-   "t": "p",
-   "text": "The function logic can be tested in the page without a terminal, by calling it with a made-up `argv`:",
-   "line": 820
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "import sys\n\ndef labels(name):\n    return name.rstrip(\".\").split(\".\")\n\ndef main(argv):\n    if len(argv) != 2:\n        return 2\n    parts = labels(argv[1])\n    print(len(parts), \"labels:\", parts)\n    return 0\n\nstatus = main([\"dnslabels.py\", \"www.example.com\"])\nprint(\"status:\", status, \"| no argument gives\", main([\"dnslabels.py\"]))",
-   "line": 822,
-   "out": "3 labels: ['www', 'example', 'com']\nstatus: 0 | no argument gives 2"
+   "id": "ref-main"
   },
   {
    "t": "cmd",
@@ -1663,595 +2302,8 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Common mistakes",
-   "id": "mistakes",
-   "line": 1095
-  },
-  {
-   "t": "ul",
-   "items": [
-    {
-     "text": "**Indentation errors.** The body of every `if`, `for`, `while` and `def` must be indented, and consistently. `IndentationError: expected an indented block` points at the line *after* the colon.",
-     "children": []
-    },
-    {
-     "text": "**Forgetting the colon** at the end of `if`, `for`, `while`, `def`, `elif`, `else`: `SyntaxError: expected ':'`.",
-     "children": []
-    },
-    {
-     "text": "**Off-by-one with `range`.** The stop value is excluded. `range(1, 10)` stops at 9.",
-     "children": []
-    },
-    {
-     "text": "**Modifying a list while looping over it.** Removing items shifts the rest and skips elements. Loop over a copy (`for x in items[:]:`) or build a new list.",
-     "children": []
-    },
-    {
-     "text": "**Mutable default arguments** (`def f(x, seen=[])`). Use `None` and create the list inside.",
-     "children": []
-    },
-    {
-     "text": "**Printing instead of returning.** A function that `print`s its result cannot be reused or tested. Return it and let the caller print.",
-     "children": []
-    },
-    {
-     "text": "**Using `==` with `or` the wrong way:** `if x == 1 or 2:` is always true. Write `if x in (1, 2):`.",
-     "children": []
-    },
-    {
-     "text": "**Shadowing built-ins.** Naming a variable `list`, `sum`, `max` or `input` hides the function for the rest of the scope and produces confusing `TypeError: 'int' object is not callable`.",
-     "children": []
-    }
-   ],
-   "line": 1097
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Practice",
-   "id": "practice",
-   "line": 1106
-  },
-  {
-   "t": "exercise",
-   "id": "py-flow-ex-generalised-fizzbuzz",
-   "title": "Generalised FizzBuzz",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `fizzbuzz(n, rules=((3, \"Fizz\"), (5, \"Buzz\")))` returning a **list of strings** for the numbers 1 to `n`. For each number, join the words of every rule whose divisor divides it evenly (in rule order); if no rule applies, use the number as text. So `fizzbuzz(15)[-1]` is `\"FizzBuzz\"` and `fizzbuzz(5)` is `[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"]`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "For each `i`, start with `word = \"\"` and add `w` for every `(d, w)` in `rules` where `i % d == 0`.",
-    "An empty string is falsy, so `word or str(i)` picks the number when no rule matched."
-   ],
-   "solution": "def fizzbuzz(n, rules=((3, \"Fizz\"), (5, \"Buzz\"))):\n    result = []\n    for i in range(1, n + 1):\n        word = \"\"\n        for divisor, text in rules:\n            if i % divisor == 0:\n                word += text\n        result.append(word or str(i))\n    return result",
-   "why": [
-    {
-     "t": "p",
-     "text": "The default is a tuple, which is immutable, so there is no shared-default trap. Building the word by accumulation handles combinations (3 and 5 together) without a special case, and `word or str(i)` uses the short-circuit rule from the last chapter.",
-     "line": 1
-    }
-   ],
-   "starter": "def fizzbuzz(n, rules=((3, \"Fizz\"), (5, \"Buzz\"))):\n    ...",
-   "check": "assert fizzbuzz(5) == [\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"], \"fizzbuzz(5) is wrong\"\nassert fizzbuzz(15)[-1] == \"FizzBuzz\", \"15 should be FizzBuzz\"\nassert fizzbuzz(7, [(2, \"Two\"), (7, \"Seven\")]) == [\"1\", \"Two\", \"3\", \"Two\", \"5\", \"Two\", \"Seven\"], \"custom rules\"\nassert fizzbuzz(0) == [], \"n = 0 gives an empty list\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1108
-  },
-  {
-   "t": "exercise",
-   "id": "py-flow-ex-prime-sieve",
-   "title": "Prime sieve",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `primes_up_to(n)` that returns the list of all primes less than or equal to `n`, using the **sieve of Eratosthenes**: keep a list of booleans, and for each prime found, mark all its multiples as not prime.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`is_prime = [True] * (n + 1)`, then set indexes 0 and 1 to `False`.",
-    "For each `p` from 2 while `p * p <= n`, if `is_prime[p]`, mark `range(p * p, n + 1, p)` as `False`. Collect the indexes that are still `True`."
-   ],
-   "solution": "def primes_up_to(n):\n    if n < 2:\n        return []\n    is_prime = [True] * (n + 1)\n    is_prime[0] = is_prime[1] = False\n    p = 2\n    while p * p <= n:\n        if is_prime[p]:\n            for multiple in range(p * p, n + 1, p):\n                is_prime[multiple] = False\n        p += 1\n    return [i for i, flag in enumerate(is_prime) if flag]",
-   "why": [
-    {
-     "t": "p",
-     "text": "Starting the crossing-off at `p * p` is enough because smaller multiples were already removed by smaller primes, and stopping when `p * p > n` is enough because every composite has a factor no larger than its square root. The sieve does roughly n log log n steps, far fewer than testing each number separately.",
-     "line": 1
-    }
-   ],
-   "starter": "def primes_up_to(n):\n    ...",
-   "check": "assert primes_up_to(30) == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29], \"primes up to 30\"\nassert primes_up_to(1) == [], \"no primes up to 1\"\nassert primes_up_to(2) == [2], \"2 is prime\"\nassert len(primes_up_to(10000)) == 1229, \"there are 1229 primes up to 10000\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1137
-  },
-  {
-   "t": "exercise",
-   "id": "py-flow-ex-collatz-length",
-   "title": "Collatz length",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `collatz_len(n)` returning how many steps it takes to reach 1 when you repeat: if the number is even, halve it; if odd, triple it and add 1. `collatz_len(1)` is 0 and `collatz_len(6)` is 8 (6, 3, 10, 5, 16, 8, 4, 2, 1).",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "A `while n != 1:` loop with a counter, and `if n % 2 == 0:` choosing between `n //= 2` and `n = 3 * n + 1`."
-   ],
-   "solution": "def collatz_len(n):\n    steps = 0\n    while n != 1:\n        if n % 2 == 0:\n            n //= 2\n        else:\n            n = 3 * n + 1\n        steps += 1\n    return steps",
-   "why": [
-    {
-     "t": "p",
-     "text": "This is a `while` loop because you do not know in advance how many steps are needed. Use `//` so the value stays an `int`: `n / 2` would turn it into a float.",
-     "line": 1
-    }
-   ],
-   "starter": "def collatz_len(n):\n    ...",
-   "check": "assert collatz_len(1) == 0, \"1 needs no steps\"\nassert collatz_len(6) == 8, \"6 takes 8 steps\"\nassert collatz_len(27) == 111, \"27 takes 111 steps\"\nassert max(range(1, 30), key=collatz_len) == 27, \"27 has the longest chain below 30\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1169
-  },
-  {
-   "t": "exercise",
-   "id": "py-flow-ex-valid-ipv4-address-no-libraries",
-   "title": "Valid IPv4 address (no libraries)",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `valid_ipv4(text)` returning `True` only for a well-formed dotted-quad: exactly four parts separated by dots, each part made of ASCII digits only, no sign or spaces, in the range 0 to 255, and **no leading zeros** (`\"01\"` is invalid, `\"0\"` is valid). Do not import anything.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Split on `\".\"` and check `len(parts) == 4` before looking at the parts.",
-    "For each part require `part.isascii() and part.isdigit()` (Arabic-Indic digits pass `isdigit` but are not valid here), reject `len(part) > 1 and part[0] == \"0\"`, then compare `int(part)` with 255."
-   ],
-   "solution": "def valid_ipv4(text):\n    parts = text.split(\".\")\n    if len(parts) != 4:\n        return False\n    for part in parts:\n        if not (part.isascii() and part.isdigit()):\n            return False\n        if len(part) > 1 and part[0] == \"0\":\n            return False\n        if int(part) > 255:\n            return False\n    return True",
-   "why": [
-    {
-     "t": "p",
-     "text": "Guard clauses reject each kind of bad input early, and the final `return True` is reached only if nothing failed. Checking `isdigit` before `int` avoids a crash on text like `\"a\"`, and `isascii` closes the Unicode-digit loophole you met in the string cards. The standard `ipaddress` module does this for you; writing it once shows what that module is protecting you from.",
-     "line": 1
-    }
-   ],
-   "starter": "def valid_ipv4(text):\n    ...",
-   "check": "for good in [\"192.168.1.1\", \"0.0.0.0\", \"255.255.255.255\", \"10.0.0.5\"]:\n    assert valid_ipv4(good) is True, good + \" should be valid\"\nfor bad in [\"256.1.1.1\", \"1.2.3\", \"1.2.3.4.5\", \"01.2.3.4\", \"1.2.3.-4\", \"a.b.c.d\", \"\", \"1.2.3.4 \", \"1..3.4\", \"1.2.3.٣\"]:\n    assert valid_ipv4(bad) is False, repr(bad) + \" should be invalid\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1197
-  },
-  {
-   "t": "exercise",
-   "id": "py-flow-ex-number-guessing-loop",
-   "title": "Number-guessing loop",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "The secret number is 42. Read guesses with `input()` (no prompt text), one per line, until the guess is correct. For each wrong guess print `lower` if the guess is too high or `higher` if it is too low. On the right guess print `correct after N guesses` (N is the number of guesses made) and stop. Use the stdin given below.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "You do not know how many guesses will come, so use `while True:` and leave with `break`.",
-    "Count every guess right after reading it, before you compare. Then the right one is counted as well."
-   ],
-   "solution": "secret = 42\nguesses = 0\nwhile True:\n    guess = int(input())\n    guesses += 1\n    if guess > secret:\n        print(\"lower\")\n    elif guess < secret:\n        print(\"higher\")\n    else:\n        print(f\"correct after {guesses} guesses\")\n        break",
-   "why": [
-    {
-     "t": "p",
-     "text": "`while True` plus `break` expresses \"repeat until done\" without duplicating the `input()` call before and inside the loop. The counter is updated on every pass, before the comparison, so it includes the winning guess.",
-     "line": 1
-    }
-   ],
-   "starter": "secret = 42\nguesses = 0",
-   "check": "assert out.strip().splitlines() == [\"lower\", \"higher\", \"higher\", \"correct after 4 guesses\"], \"got: \" + repr(out)",
-   "verify": "",
-   "stdin": "50\n25\n40\n42",
-   "page": "",
-   "line": 1229
-  },
-  {
-   "t": "exercise",
-   "id": "py-flow-ex-port-range-expander",
-   "title": "Port-range expander",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `expand_ports(spec)` that turns `\"80,443,8000-8003\"` into `[80, 443, 8000, 8001, 8002, 8003]`. Items are separated by commas, may contain spaces, and may be single ports or inclusive ranges `a-b`. Return a **sorted list without duplicates**; an empty string gives `[]`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Split on commas, strip each item, skip empty ones. If `\"-\"` is in the item, split it into `low, high` and extend with `range(int(low), int(high) + 1)`.",
-    "Collect everything in a `set` to drop duplicates, and return `sorted(...)` at the end."
-   ],
-   "solution": "def expand_ports(spec):\n    ports = set()\n    for item in spec.split(\",\"):\n        item = item.strip()\n        if not item:\n            continue\n        if \"-\" in item:\n            low, high = item.split(\"-\")\n            ports.update(range(int(low), int(high) + 1))\n        else:\n            ports.add(int(item))\n    return sorted(ports)",
-   "why": [
-    {
-     "t": "p",
-     "text": "`range` excludes its stop, so the inclusive upper bound needs `+ 1`. A set removes duplicates and ignores order; `sorted` turns it back into a list. This function is the first half of the port scanner you will build later.",
-     "line": 1
-    }
-   ],
-   "starter": "def expand_ports(spec):\n    ...",
-   "check": "assert expand_ports(\"80,443,8000-8003\") == [80, 443, 8000, 8001, 8002, 8003], \"basic spec\"\nassert expand_ports(\"22, 80, 79-81\") == [22, 79, 80, 81], \"spaces, overlap, sorting\"\nassert expand_ports(\"\") == [], \"empty spec\"\nassert expand_ports(\"5-5\") == [5], \"a one-port range\"\nassert expand_ports(\"1-3,2-4\") == [1, 2, 3, 4], \"overlapping ranges are merged\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1261
-  },
-  {
-   "t": "exercise",
-   "id": "py-flow-ex-caesar-cipher",
-   "title": "Caesar cipher",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `caesar(text, shift)` that shifts each **letter** by `shift` places through the alphabet, wrapping around, preserving upper and lower case and leaving every other character unchanged. Negative shifts decode. `caesar(\"Hello, World!\", 3)` is `\"Khoor, Zruog!\"`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "For lower-case letters use `chr((ord(c) - ord(\"a\") + shift) % 26 + ord(\"a\"))`. Handle upper case with `\"A\"` as the base.",
-    "Test with `c.islower()` and `c.isupper()`; anything else is appended unchanged."
-   ],
-   "solution": "def caesar(text, shift):\n    out = []\n    for c in text:\n        if c.islower():\n            out.append(chr((ord(c) - ord(\"a\") + shift) % 26 + ord(\"a\")))\n        elif c.isupper():\n            out.append(chr((ord(c) - ord(\"A\") + shift) % 26 + ord(\"A\")))\n        else:\n            out.append(c)\n    return \"\".join(out)",
-   "why": [
-    {
-     "t": "p",
-     "text": "Subtracting the base turns a letter into 0 to 25, `% 26` wraps the shifted value (and works for negative shifts because Python's `%` is never negative for a positive divisor), and adding the base turns it back into a letter. Building a list and joining once is the idiomatic way to assemble text.",
-     "line": 1
-    }
-   ],
-   "starter": "def caesar(text, shift):\n    ...",
-   "check": "assert caesar(\"Hello, World!\", 3) == \"Khoor, Zruog!\", \"basic shift\"\nassert caesar(\"Khoor, Zruog!\", -3) == \"Hello, World!\", \"negative shift decodes\"\nassert caesar(\"xyz\", 3) == \"abc\", \"wraps around\"\nassert caesar(\"abc\", 29) == \"def\", \"shifts larger than 26 wrap\"\nassert caesar(\"A1 b-C\", 0) == \"A1 b-C\", \"zero shift and non-letters unchanged\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1294
-  },
-  {
-   "t": "exercise",
-   "id": "py-flow-ex-break-it-on-purpose-the-shared-default",
-   "title": "Break it on purpose: the shared default",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "This function is meant to return a fresh list each time, but the second call remembers the first. Fix `add_port` so each call without a `ports` argument starts from an empty list, and a list passed in is extended and returned.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "The default value is created once, when Python reads the `def` line, and not at each call.",
-    "Use `ports=None` and create the list inside the function if it is `None`."
-   ],
-   "solution": "def add_port(port, ports=None):\n    if ports is None:\n        ports = []\n    ports.append(port)\n    return ports",
-   "why": [
-    {
-     "t": "p",
-     "text": "The default list was created once, when `def` ran, so every call mutated the same object. `None` is an immutable marker for \"not given\", and the list is created inside the function on each call.",
-     "line": 1
-    }
-   ],
-   "starter": "def add_port(port, ports=[]):\n    ports.append(port)\n    return ports",
-   "check": "a = add_port(22)\nb = add_port(80)\nassert a == [22], \"first call should return [22], got \" + repr(a)\nassert b == [80], \"second call should return [80], got \" + repr(b)\nc = add_port(443, [1])\nassert c == [1, 443], \"a list passed in should be extended\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1325
-  },
-  {
-   "t": "exercise",
-   "id": "py-flow-ex-a-script-with-main-and-argv",
-   "title": "A script with main() and argv",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Create `portrange.py` in `~/lab` that takes one command-line argument such as `80,443,8000-8002`, expands it (reuse the logic from the port-range exercise), and prints **one port per line**. With no argument it must print a usage line to stderr and exit with status 2. Use the `main(argv)` pattern from this chapter.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`sys.argv[1]` is the first argument. Check `len(argv) != 2` first.",
-    "End the file with `if __name__ == \"__main__\": sys.exit(main(sys.argv))`."
-   ],
-   "solution": "#!/usr/bin/env python3\nimport sys\n\ndef expand_ports(spec):\n    ports = set()\n    for item in spec.split(\",\"):\n        item = item.strip()\n        if not item:\n            continue\n        if \"-\" in item:\n            low, high = item.split(\"-\")\n            ports.update(range(int(low), int(high) + 1))\n        else:\n            ports.add(int(item))\n    return sorted(ports)\n\ndef main(argv):\n    if len(argv) != 2:\n        print(\"usage: portrange.py SPEC\", file=sys.stderr)\n        return 2\n    for port in expand_ports(argv[1]):\n        print(port)\n    return 0\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))",
-   "why": [
-    {
-     "t": "p",
-     "text": "The script prints data on stdout and the usage error on stderr, so `python3 portrange.py 1-1024 | wc -l` counts ports and nothing else. The exit status lets `&&` and `||` react to failure. You can feed its output straight into a loop: `for p in $(python3 portrange.py 22,80); do nc -z -w1 localhost $p; done`.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "[[ \"$(python3 portrange.py 80,443,8000-8002 | wc -l | tr -d ' ')\" == 5 ]] && python3 portrange.py > /dev/null 2>&1; [[ $? == 2 ]] && echo OK",
-   "stdin": "",
-   "page": "",
-   "line": 1351
-  },
-  {
-   "t": "checkpoint",
-   "id": "py-flow-ch-flow-checkpoint",
-   "title": "Flow checkpoint",
-   "questions": [
-    {
-     "q": "What does `list(range(2, 10, 3))` produce?",
-     "options": [
-      {
-       "text": "`[2, 5, 8, 11]`",
-       "ok": false
-      },
-      {
-       "text": "`[2, 5, 8]`",
-       "ok": true
-      },
-      {
-       "text": "`[3, 6, 9]`",
-       "ok": false
-      },
-      {
-       "text": "`[2, 3, 4, 5, 6, 7, 8, 9]`",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "`range` starts at 2, steps by 3 and stops before reaching 10: 2, 5, 8. The next value, 11, is beyond the stop.",
-     "line": 1393
-    },
-    {
-     "q": "When does the `else` block of a `for` loop run?",
-     "options": [
-      {
-       "text": "Every time the loop ends",
-       "ok": false
-      },
-      {
-       "text": "Only when the loop body raised an error",
-       "ok": false
-      },
-      {
-       "text": "Only when the loop finished without hitting `break`",
-       "ok": true
-      },
-      {
-       "text": "Only when the iterable was empty",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Loop-else means \"no break happened\". It is the natural place for \"not found\" in a search loop. (An empty iterable also runs it, because there was no break.)",
-     "line": 1399
-    },
-    {
-     "q": "What does this print? `def f(x, items=[]): items.append(x); return items`, then `f(1)` and `print(f(2))`.",
-     "options": [
-      {
-       "text": "`[2]`",
-       "ok": false
-      },
-      {
-       "text": "`[1, 2]`",
-       "ok": true
-      },
-      {
-       "text": "`[1]`",
-       "ok": false
-      },
-      {
-       "text": "An error",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "The default list is created once when the function is defined and shared by every call that omits the argument.",
-     "line": 1405
-    },
-    {
-     "q": "In the LEGB rule, which scope is searched last?",
-     "options": [
-      {
-       "text": "Local",
-       "ok": false
-      },
-      {
-       "text": "Global",
-       "ok": false
-      },
-      {
-       "text": "Enclosing",
-       "ok": false
-      },
-      {
-       "text": "Built-in",
-       "ok": true
-      }
-     ],
-     "answers": [],
-     "why": "Python looks in Local, then Enclosing, then Global, then Built-in. That is why defining your own variable called `list` hides the built-in `list`.",
-     "line": 1411
-    },
-    {
-     "q": "Which keyword lets an inner function rebind a variable of the function that contains it?",
-     "options": [],
-     "answers": [
-      "nonlocal"
-     ],
-     "why": "`nonlocal` binds an assignment to the nearest enclosing function scope. `global` would target the module level instead.",
-     "line": 1417
-    },
-    {
-     "q": "What does `if __name__ == \"__main__\":` achieve?",
-     "options": [
-      {
-       "text": "It makes the script run faster",
-       "ok": false
-      },
-      {
-       "text": "The block runs only when the file is executed directly, not when it is imported",
-       "ok": true
-      },
-      {
-       "text": "It declares the program's entry function to the kernel",
-       "ok": false
-      },
-      {
-       "text": "It imports the `__main__` module",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "`__name__` is `\"__main__\"` for the file you run and the module's own name when it is imported, so the guard keeps imports from triggering the program.",
-     "line": 1420
-    }
-   ],
-   "line": 1391
-  },
-  {
-   "t": "project",
-   "id": "py-flow-pr-menu-driven-mini-ipcalc",
-   "title": "Menu-driven mini ipcalc",
-   "level": "core",
-   "time": 45,
-   "skills": [
-    "functions",
-    "loops",
-    "bitwise operators",
-    "input validation",
-    "main()"
-   ],
-   "blocks": [
-    {
-     "t": "p",
-     "text": "Build a small subnet calculator from named functions. It validates input, computes network details with the bitwise tools from [Python basics](#py-basics), and runs from a menu. Later chapters rebuild it with the `ipaddress` module and a proper command-line interface ([Modules](#py-modules)), so the clean separation into functions pays off.",
-     "line": 1434
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 1: The pure functions",
-     "id": "step-1-the-pure-functions",
-     "line": 1436
-    },
-    {
-     "t": "p",
-     "text": "No input, no printing: only functions that take values and return values. That makes each one easy to test by calling it with known answers. Run this block; the `assert` lines stay silent when everything is right and raise `AssertionError` when something is wrong.",
-     "line": 1437
-    },
-    {
-     "t": "code",
-     "lang": "run",
-     "attrs": {},
-     "code": "def valid_ipv4(text):\n    parts = text.split(\".\")\n    if len(parts) != 4:\n        return False\n    for part in parts:\n        if not (part.isascii() and part.isdigit()):\n            return False\n        if len(part) > 1 and part[0] == \"0\":\n            return False\n        if int(part) > 255:\n            return False\n    return True\n\n\ndef ip_to_int(ip):\n    a, b, c, d = (int(p) for p in ip.split(\".\"))\n    return (a << 24) | (b << 16) | (c << 8) | d\n\n\ndef int_to_ip(n):\n    return \".\".join(str((n >> shift) & 0xFF) for shift in (24, 16, 8, 0))\n\n\ndef prefix_to_mask(prefix):\n    return (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\n\n\ndef parse_cidr(text):\n    ip, sep, bits = text.partition(\"/\")\n    if not sep or not valid_ipv4(ip) or not bits.isdigit() or int(bits) > 32:\n        return None\n    return ip, int(bits)\n\n\ndef describe(ip, prefix):\n    mask = prefix_to_mask(prefix)\n    network = ip_to_int(ip) & mask\n    wildcard = ~mask & 0xFFFFFFFF\n    broadcast = network | wildcard\n    if prefix >= 31:                      # /31 and /32 have no network/broadcast pair\n        first, last, hosts = network, broadcast, 2 ** (32 - prefix)\n    else:\n        first, last, hosts = network + 1, broadcast - 1, 2 ** (32 - prefix) - 2\n    return {\n        \"network\": int_to_ip(network),\n        \"mask\": int_to_ip(mask),\n        \"wildcard\": int_to_ip(wildcard),\n        \"broadcast\": int_to_ip(broadcast),\n        \"first\": int_to_ip(first),\n        \"last\": int_to_ip(last),\n        \"hosts\": hosts,\n    }\n\n\ndef contains(cidr, ip):\n    net_ip, prefix = cidr\n    mask = prefix_to_mask(prefix)\n    return ip_to_int(ip) & mask == ip_to_int(net_ip) & mask\n\n\nassert valid_ipv4(\"10.0.0.1\") and not valid_ipv4(\"10.0.0.256\")\nassert int_to_ip(ip_to_int(\"192.168.1.10\")) == \"192.168.1.10\"\nassert parse_cidr(\"192.168.1.130/25\") == (\"192.168.1.130\", 25)\nassert parse_cidr(\"10.0.0.0/33\") is None\nassert describe(\"192.168.1.130\", 25)[\"network\"] == \"192.168.1.128\"\nassert contains((\"192.168.1.128\", 25), \"192.168.1.200\")\nassert not contains((\"192.168.1.128\", 25), \"192.168.1.100\")\nprint(describe(\"192.168.1.130\", 25))",
-     "line": 1439,
-     "out": "{'network': '192.168.1.128', 'mask': '255.255.255.128', 'wildcard': '0.0.0.127', 'broadcast': '192.168.1.255', 'first': '192.168.1.129', 'last': '192.168.1.254', 'hosts': 126}"
-    },
-    {
-     "t": "p",
-     "text": "Every function does one thing and has a short name that says what. `describe` returns a dictionary so the caller decides how to display it. `contains` reuses the same mask logic: an address is inside a network when both have the same network bits.",
-     "line": 1513
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 2: The menu loop",
-     "id": "step-2-the-menu-loop",
-     "line": 1515
-    },
-    {
-     "t": "p",
-     "text": "The menu part is the only code that reads or prints. Because the functions are separate, this block is short. Run it: the stdin box holds a scripted session (describe a network, test membership, show binary, try a bad network, quit). Edit the stdin lines to try your own.",
-     "line": 1516
-    },
-    {
-     "t": "code",
-     "lang": "run",
-     "attrs": {},
-     "code": "def valid_ipv4(text):\n    parts = text.split(\".\")\n    if len(parts) != 4:\n        return False\n    for part in parts:\n        if not (part.isascii() and part.isdigit()):\n            return False\n        if len(part) > 1 and part[0] == \"0\":\n            return False\n        if int(part) > 255:\n            return False\n    return True\n\n\ndef ip_to_int(ip):\n    a, b, c, d = (int(p) for p in ip.split(\".\"))\n    return (a << 24) | (b << 16) | (c << 8) | d\n\n\ndef int_to_ip(n):\n    return \".\".join(str((n >> shift) & 0xFF) for shift in (24, 16, 8, 0))\n\n\ndef prefix_to_mask(prefix):\n    return (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\n\n\ndef parse_cidr(text):\n    ip, sep, bits = text.partition(\"/\")\n    if not sep or not valid_ipv4(ip) or not bits.isdigit() or int(bits) > 32:\n        return None\n    return ip, int(bits)\n\n\ndef describe(ip, prefix):\n    mask = prefix_to_mask(prefix)\n    network = ip_to_int(ip) & mask\n    wildcard = ~mask & 0xFFFFFFFF\n    broadcast = network | wildcard\n    if prefix >= 31:\n        first, last, hosts = network, broadcast, 2 ** (32 - prefix)\n    else:\n        first, last, hosts = network + 1, broadcast - 1, 2 ** (32 - prefix) - 2\n    return {\"network\": int_to_ip(network), \"mask\": int_to_ip(mask),\n            \"wildcard\": int_to_ip(wildcard), \"broadcast\": int_to_ip(broadcast),\n            \"first\": int_to_ip(first), \"last\": int_to_ip(last), \"hosts\": hosts}\n\n\ndef contains(cidr, ip):\n    net_ip, prefix = cidr\n    mask = prefix_to_mask(prefix)\n    return ip_to_int(ip) & mask == ip_to_int(net_ip) & mask\n\n\ndef ask(question):\n    print(question)\n    return input().strip()\n\n\ndef menu_loop():\n    while True:\n        print(\"1) describe a network  2) address in network?  3) binary  q) quit\")\n        choice = ask(\"choice?\").lower()\n        if choice == \"q\":\n            print(\"bye\")\n            break\n        if choice == \"1\":\n            cidr = parse_cidr(ask(\"network (a.b.c.d/n)?\"))\n            if cidr is None:\n                print(\"not a valid network\")\n                continue\n            for key, value in describe(*cidr).items():\n                print(f\"  {key:<10}{value}\")\n        elif choice == \"2\":\n            cidr = parse_cidr(ask(\"network (a.b.c.d/n)?\"))\n            ip = ask(\"address?\")\n            if cidr is None or not valid_ipv4(ip):\n                print(\"not a valid network or address\")\n                continue\n            print(\"  inside\" if contains(cidr, ip) else \"  outside\")\n        elif choice == \"3\":\n            ip = ask(\"address?\")\n            if not valid_ipv4(ip):\n                print(\"not a valid address\")\n                continue\n            print(\"  \" + \".\".join(f\"{int(o):08b}\" for o in ip.split(\".\")))\n        else:\n            print(\"unknown choice\", repr(choice))\n\n\nmenu_loop()",
-     "line": 1518,
-     "stdin": "1\n192.168.1.130/25\n2\n192.168.1.128/25\n192.168.1.200\n3\n10.0.0.5\n1\n10.0.0.0/33\n9\nq",
-     "out": "1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\nnetwork (a.b.c.d/n)?\n  network   192.168.1.128\n  mask      255.255.255.128\n  wildcard  0.0.0.127\n  broadcast 192.168.1.255\n  first     192.168.1.129\n  last      192.168.1.254\n  hosts     126\n1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\nnetwork (a.b.c.d/n)?\naddress?\n  inside\n1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\naddress?\n  00001010.00000000.00000000.00000101\n1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\nnetwork (a.b.c.d/n)?\nnot a valid network\n1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\nunknown choice '9'\n1) describe a network  2) address in network?  3) binary  q) quit\nchoice?\nbye"
-    },
-    {
-     "t": "p",
-     "text": "Notice the `continue` statements: after reporting a bad input they skip straight back to the menu, so the happy path stays unindented. The `ask` helper prints the question on its own line, which keeps the scripted transcript readable.",
-     "line": 1656
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 3: Run it in the Terminal",
-     "id": "step-3-run-it-in-the-terminal",
-     "line": 1658
-    },
-    {
-     "t": "p",
-     "text": "Save the whole program as `ipcalc_menu.py`. Replace the final `menu_loop()` call with an entry point that also accepts the network on the command line, so the tool works both interactively and in scripts:",
-     "line": 1659
-    },
-    {
-     "t": "code",
-     "lang": "python",
-     "attrs": {},
-     "code": "import sys\n\ndef main(argv):\n    if len(argv) == 2:                       # ./ipcalc_menu.py 192.168.1.130/25\n        cidr = parse_cidr(argv[1])\n        if cidr is None:\n            print(\"not a valid network\", file=sys.stderr)\n            return 1\n        for key, value in describe(*cidr).items():\n            print(f\"{key:<10}{value}\")\n        return 0\n    menu_loop()\n    return 0\n\nif __name__ == \"__main__\":\n    sys.exit(main(sys.argv))",
-     "line": 1661
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "python3 ipcalc_menu.py 192.168.1.130/25\npython3 ipcalc_menu.py 10.0.0.0/33; echo \"status $?\"\nprintf '1\\n172.16.0.9/20\\nq\\n' | python3 ipcalc_menu.py",
-     "line": 1680
-    },
-    {
-     "t": "p",
-     "text": "The last command drives the menu from a pipe: your program is now a pipeline stage. Compare your answers with the in-page subnet calculator in [Addressing & Subnetting](#addressing), and later with Python's `ipaddress` module.",
-     "line": 1686
-    },
-    {
-     "t": "callout",
-     "kind": "tip",
-     "title": "Stretch goals",
-     "blocks": [
-      {
-       "t": "p",
-       "text": "Add option 4, \"split a network into subnets of a given prefix\", using a loop over `range(network, broadcast + 1, step)` where `step` is `1 << (32 - new_prefix)`. Validate that the new prefix is longer than the old one. Add `/31` and `/32` test cases to the `assert` list.",
-       "line": 1
-      }
-     ],
-     "line": 1688
-    }
-   ],
-   "line": 1428
+   "text": "Key terms and what comes next",
+   "id": "glossary-and-next-steps"
   },
   {
    "t": "p",

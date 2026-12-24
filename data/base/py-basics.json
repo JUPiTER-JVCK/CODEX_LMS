@@ -1,11 +1,11 @@
 {
  "id": "py-basics",
  "title": "Python Basics",
- "sub": "Values, types, strings, bytes and the operators that connect them, with a reference card for every built-in and string method",
+ "sub": "Values, types, strings, bytes and the operators that connect them, with reference cards for the built-in functions and string methods used here",
  "part": "code",
  "num": "",
- "time": 159,
- "level": "basics",
+ "time": 160,
+ "level": "core",
  "goals": [
   "Choose the right numeric type and predict the result of //, %, ** and rounding",
   "Slice, search and format strings, including the f-string format-spec mini-language",
@@ -13,11 +13,23 @@
   "Use comparison, logical, bitwise, membership and identity operators and know their precedence",
   "Apply an IP mask with bitwise operators and convert values safely between types"
  ],
+ "needs": [
+  "py-start",
+  "computers",
+  "code-vars"
+ ],
+ "summary": [
+  "Python keeps whole numbers, decimals, `True` and `False`, `None`, text and bytes apart, and it does not convert between text and numbers on its own.",
+  "A slice `s[start:stop]` starts at `start` and stops before `stop`. An f-string puts values into text, and the format spec after the colon sets width, alignment and digits.",
+  "Text is `str` and raw data is `bytes`. An encoding, usually UTF-8, is the rule that turns one into the other.",
+  "Bitwise operators work on the bits of an integer. A mask keeps some bits and clears others, which is how an address and a prefix give a network address.",
+  "A variable is a name attached to an object. Assignment copies the name, not the object, so two names can share one list."
+ ],
  "file": "21-py-basics.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Every program is values and operations on values. In this chapter you will learn Python's core value types (numbers, booleans, `None`, text and raw bytes), the operators that combine them, and the reference tools you will keep reopening: a card for each built-in function and each string method. The running theme is networking data: addresses as integers, masks as bit patterns, MAC addresses as hex strings, protocol text as bytes.",
+   "text": "[Getting Started with Python](#py-start) ran programs on your Mac and read input as text. Every program is values and operations on values. In this chapter you will learn Python's core value types (numbers, booleans, `None`, text and raw bytes), the operators that combine them, and the cards you will keep reopening for the built-in functions and the string methods. The running theme is networking data: addresses as integers, masks as bit patterns, MAC addresses as hex strings, protocol text as bytes. Several examples use an IPv4 address, written as four numbers such as `192.168.1.10`, and a MAC address, twelve hexadecimal digits that name a network interface. [Addressing and subnetting](#addressing) explains both later; here they are data to take apart.",
    "line": 13
   },
   {
@@ -27,7 +39,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The ideas in this chapter (boxes with labels, the kinds of value, joining text) are introduced slowly, with pictures, in [Variables and Values](#code-vars). Read that first if the types and operators feel like too much at once.",
+     "text": "The ideas in this chapter (boxes with labels, the types of value, joining text) are introduced slowly, with pictures, in [Variables and Values](#code-vars). Read that first if the types and operators feel like too much at once.",
      "line": 1
     }
    ],
@@ -55,13 +67,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Numbers",
+   "text": "Numbers, True and False, None",
    "id": "numbers",
    "line": 20
   },
   {
    "t": "p",
-   "text": "Python has three numeric types you will use: `int` (whole numbers), `float` (decimals) and, rarely, `complex`. Their behavior is the base of everything else.",
+   "text": "Python has three numeric types you will use: `int` (whole numbers), `float` (decimals) and, rarely, `complex`. Their behaviour is the base of everything else.",
    "line": 22
   },
   {
@@ -516,7 +528,7 @@
   },
   {
    "t": "p",
-   "text": "Read the output closely. The 5-character word became 6 bytes because `é` takes two bytes in UTF-8. Indexing `bytes` gives an `int`, not a one-character `bytes`. `bytes([...])` builds bytes from integers, and `.hex()` and `bytes.fromhex()` convert to and from a hex string, which is exactly how you move between a packet dump and Python. The four bytes `c0 a8 01 01` are the address 192.168.1.1, and read as a big-endian integer they equal 3232235777. Big-endian (\"network byte order\") means the most significant byte comes first, as it does in every IP header.",
+   "text": "Read the output closely. The 5-character word became 6 bytes because `é` takes two bytes in UTF-8. Indexing `bytes` gives an `int`, not a one-character `bytes`. `bytes([...])` builds bytes from integers, and `.hex()` and `bytes.fromhex()` convert to and from a hex string, which is exactly how you move between a packet dump and Python. The four bytes `c0 a8 01 01` are the address 192.168.1.1, and read as a big-endian integer they equal 3232235777. Big-endian (\"network byte order\") means the most significant byte comes first. An IP header is the front of a packet, and it stores the address that way. [Addressing and subnetting](#addressing) shows the header later.",
    "line": 281
   },
   {
@@ -620,7 +632,7 @@
   },
   {
    "t": "p",
-   "text": "Bitwise operators treat an integer as a row of bits. They are how masks, flags and checksums work, and they are the reason IPv4 addresses are easiest to handle as 32-bit integers.",
+   "text": "Bitwise operators treat an integer as a row of bits. They are how masks, flags and checksums work, and they are the reason IPv4 addresses are easiest to handle as 32-bit integers. [Numbers on a computer](#computers/numbers) introduced the same six operators and what a mask keeps. The table below adds the rules Python uses, including that `~a` equals `-(a + 1)`.",
    "line": 325
   },
   {
@@ -727,7 +739,7 @@
   },
   {
    "t": "p",
-   "text": "A shift by 8 multiplies by 256 and moves an octet one place up, and `|` puts the four octets together. The mask keeps the network part of the address and `wildcard`, the inverted mask, keeps the host part, here 10. The mask has 24 leading ones, so it is written `/24`. Every subnet calculation in the book is this operation.",
+   "text": "A shift by 8 multiplies by 256 and moves an octet one place up, and `|` puts the four octets together. The mask keeps the network part of the address and `wildcard`, the inverted mask, keeps the host part, here 10. The **broadcast address** is the last address of the block, `network | wildcard`. The count of usable hosts printed by the program is the size of the block minus the network address and the broadcast address: 254 for this `/24`. The mask has 24 leading ones, so it is written `/24`. The line `str((n >> shift) & 0xFF) for shift in (24, 16, 8, 0)` is a **generator expression**: it turns each octet into text, one at a time, and `join` collects the pieces. [Addressing and subnetting](#addressing) is the home of the network, wildcard and broadcast addresses, and of `/31` and `/32`.",
    "line": 358
   },
   {
@@ -740,7 +752,7 @@
   },
   {
    "t": "p",
-   "text": "Flags work the same way. A TCP segment's flag byte packs one flag per bit, so you test one with `&` and set one with `|`:",
+   "text": "Flags work the same way. TCP carries a reliable stream of bytes, and a **segment** is one piece of that stream. Its flag byte packs one flag per bit. `SYN` asks to start a connection, `ACK` says that bytes arrived, and `FIN` asks to close. [TCP](#tcp) explains the exchange. You test one flag with `&` and set one with `|`:",
    "line": 384
   },
   {
@@ -901,7 +913,7 @@
   },
   {
    "t": "p",
-   "text": "`int()` **truncates** toward zero (so `int(-3.99)` is `-3`); use `round`, `math.floor` or `math.ceil` when you want something else. Whitespace around a number is ignored. With base `0`, `int` reads the prefix (`0b`, `0o`, `0x`) to pick the base.",
+   "text": "`int()` **truncates** toward zero (so `int(-3.99)` is `-3`); use `round`, `math.floor` or `math.ceil` when you want something else. Whitespace around a number is ignored. With base `0`, `int` reads the prefix (`0b`, `0o`, `0x`) to pick the base. `tuple([1, 2])` builds a **tuple**, an ordered group of values. [Sequences](#py-data/sequences) explains tuples.",
    "line": 461
   },
   {
@@ -932,14 +944,14 @@
   },
   {
    "t": "p",
-   "text": "`input()` gives text, so the standard pattern converts straight away and decides what to do when the text is not a number. You will see the full `try`/`except` form in [Errors](#py-errors); the check below needs only a string method:",
+   "text": "`input()` gives text, so the standard pattern converts straight away and decides what to do when the text is not a number. You will see the full `try`/`except` form in [Errors](#py-errors); the check below needs only a string method. `isdigit()` is not that method: `\"²\".isdigit()` is true and `int(\"²\")` raises `ValueError`. `isdecimal()` accepts the characters that `int()` accepts as digits and rejects `²`.",
    "line": 473
   },
   {
    "t": "code",
    "lang": "run",
    "attrs": {},
-   "code": "raw = input(\"port: \").strip()\nif raw.isdigit() and 1 <= int(raw) <= 65535:\n    print(\"valid port\", int(raw))\nelse:\n    print(\"not a valid port:\", repr(raw))",
+   "code": "raw = input(\"port: \").strip()\nif raw.isdecimal() and 1 <= int(raw) <= 65535:\n    print(\"valid port\", int(raw))\nelse:\n    print(\"not a valid port:\", repr(raw))",
    "line": 475,
    "stdin": " 8443",
    "out": "port: valid port 8443"
@@ -953,7 +965,7 @@
   },
   {
    "t": "p",
-   "text": "In Python a variable is a **name** attached to an object, not a box holding a value. Assignment never copies the object; it attaches another name to it.",
+   "text": "In [Variables and Values](#code-vars) a variable was a box with a label. That picture is enough while every value is a number or a string. In Python a variable is a **name** attached to an object, not a box holding a value. Assignment never copies the object; it attaches another name to it.",
    "line": 491
   },
   {
@@ -990,8 +1002,478 @@
   },
   {
    "t": "p",
-   "text": "These functions are always available without importing anything. `print()`, `input()`, `help()`, `dir()`, `type()` and `id()` have cards in [Getting started with Python](#py-start). Each card here has a runnable example: press its Run button and change the arguments.",
+   "text": "These functions are always available without importing anything. `print()`, `input()`, `help()`, `dir()`, `type()` and `id()` have cards in [Getting Started with Python](#py-start/reference). The cards for the functions of this chapter are in [Built-in functions](#py-basics/ref-builtins). Each card has a runnable example: press its Run button and change the arguments.",
    "line": 530
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "String method reference",
+   "id": "str-methods",
+   "line": 883
+  },
+  {
+   "t": "p",
+   "text": "A method is a function attached to a value and called with a dot: `\"abc\".upper()`. Strings are immutable, so **every method returns a new string** (or a list, number or bool) and leaves the original untouched. Forgetting to keep the result is a classic bug: `s.strip()` on its own line does nothing useful, while `s = s.strip()` does.",
+   "line": 885
+  },
+  {
+   "t": "p",
+   "text": "The cards run in the page. They are in [String methods](#py-basics/ref-str-methods), grouped as case, trimming, splitting and joining, searching, testing, padding and alignment, and encoding and translation. A **tuple** is an ordered group of values, written with parentheses; `partition` returns three of them. A **generator expression**, such as `str(n) for n in octets`, produces values one at a time and does not build a list first. [Data structures](#py-data) is the home of both.",
+   "line": 887
+  },
+  {
+   "t": "anatomy",
+   "title": "Unpack a partition",
+   "tokens": [
+    {
+     "tok": "key, sep, value",
+     "exp": "three names that receive the three parts"
+    },
+    {
+     "tok": "=",
+     "exp": "assignment unpacks the 3-tuple on the right"
+    },
+    {
+     "tok": "line.partition(\"=\")",
+     "exp": "split at the first \"=\" into (before, \"=\", after); never raises"
+    }
+   ],
+   "line": 889
+  },
+  {
+   "t": "anatomy",
+   "title": "Join numbers into a dotted address",
+   "tokens": [
+    {
+     "tok": "\".\".join(",
+     "exp": "the separator string, then its join method"
+    },
+    {
+     "tok": "str(n) for n in octets",
+     "exp": "a generator expression: convert each integer to text"
+    },
+    {
+     "tok": ")",
+     "exp": "end of the call; the result is one string such as \"192.168.1.1\""
+    }
+   ],
+   "line": 895
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Common mistakes",
+   "id": "mistakes",
+   "line": 1629
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Dropping the result of a string method.** `line.strip()` alone does nothing; assign it: `line = line.strip()`.",
+     "children": []
+    },
+    {
+     "text": "**Comparing text to numbers.** `\"10\" < \"9\"` is `True` and `\"5\" == 5` is `False`. Convert first.",
+     "children": []
+    },
+    {
+     "text": "**Using `==` with floats.** Use `math.isclose` or compare rounded values.",
+     "children": []
+    },
+    {
+     "text": "**`is` instead of `==`.** `x is 5` may work by accident for small ints and fail elsewhere. Use `==`.",
+     "children": []
+    },
+    {
+     "text": "**Expecting `input()` to give a number.** It gives a string, always.",
+     "children": []
+    },
+    {
+     "text": "**Integer division surprises.** `/` returns a float even for `6 / 3` (`2.0`); use `//` for a whole number.",
+     "children": []
+    },
+    {
+     "text": "**Mixing `str` and `bytes`.** Encode before sending, decode after receiving.",
+     "children": []
+    },
+    {
+     "text": "**Forgetting that `-` in a slice goes from the end.** `s[-3:]` is the last three characters, `s[:-3]` is everything except them.",
+     "children": []
+    }
+   ],
+   "line": 1631
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Practice",
+   "id": "practice",
+   "line": 1640
+  },
+  {
+   "t": "exercise",
+   "id": "computers-ex-dotted-address-to-binary",
+   "title": "Dotted address to binary",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `ip_to_bin(ip)` that converts a dotted IPv4 address into its four 8-bit binary groups joined by dots, for example `\"192.168.1.23\"` becomes `\"11000000.10101000.00000001.00010111\"`. Then write `ip_to_int(ip)` that returns the same address as one integer.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`ip.split(\".\")` gives four strings. `f\"{int(part):08b}\"` writes one of them as eight binary digits. A loop, or a generator expression such as `f\"{int(part):08b}\" for part in parts`, builds the four groups. A generator expression produces the pieces one at a time; `join` collects them.",
+    "For the integer, shift what you have eight places to the left and put the next part into the gap: `(value << 8) | int(part)`."
+   ],
+   "solution": "def ip_to_bin(ip):\n    return \".\".join(f\"{int(part):08b}\" for part in ip.split(\".\"))\n\ndef ip_to_int(ip):\n    value = 0\n    for part in ip.split(\".\"):\n        value = (value << 8) | int(part)\n    return value",
+   "why": [
+    {
+     "t": "p",
+     "text": "Splitting on dots gives four decimal strings. `int()` converts each to a number and the format spec `08b` renders it as 8 binary digits padded with zeros. For the single integer, each step shifts what you have so far left by 8 bits and ORs in the next octet, which is the same positional rule as building a decimal number digit by digit.",
+     "line": 1
+    }
+   ],
+   "starter": "def ip_to_bin(ip):\n    ...\n\ndef ip_to_int(ip):\n    ...",
+   "check": "assert ip_to_bin(\"192.168.1.23\") == \"11000000.10101000.00000001.00010111\", \"ip_to_bin('192.168.1.23') is wrong\"\nassert ip_to_bin(\"0.0.0.0\") == \"00000000.00000000.00000000.00000000\", \"zero-pad every octet to 8 bits\"\nassert ip_to_bin(\"255.255.255.255\") == \".\".join([\"11111111\"] * 4), \"255 is 11111111\"\nassert ip_to_int(\"192.168.1.23\") == 3232235799, \"ip_to_int('192.168.1.23') should be 3232235799\"\nassert ip_to_int(\"0.0.1.0\") == 256, \"0.0.1.0 is 256\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 848
+  },
+  {
+   "t": "exercise",
+   "id": "py-basics-ex-apply-a-prefix-to-an-address",
+   "title": "Apply a prefix to an address",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `network_address(ip, prefix)` that takes an IPv4 address string and a prefix length and returns the network address as a dotted string, using **bitwise operators** on the 32-bit integer form (no `ipaddress` module). For example `network_address(\"192.168.1.130\", 25)` is `\"192.168.1.128\"`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Convert the four octets to one integer with shifts: `(a << 24) | (b << 16) | (c << 8) | d`.",
+    "The mask is `(0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF`. Convert the result back with `(n >> shift) & 0xFF` for shift in 24, 16, 8, 0."
+   ],
+   "solution": "def network_address(ip, prefix):\n    a, b, c, d = ip.split(\".\")\n    n = (int(a) << 24) | (int(b) << 16) | (int(c) << 8) | int(d)\n    mask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\n    net = n & mask\n    return \".\".join(str((net >> shift) & 0xFF) for shift in (24, 16, 8, 0))",
+   "why": [
+    {
+     "t": "p",
+     "text": "The mask has `prefix` leading ones. `& mask` keeps the network bits and clears the host bits. The final `& 0xFFFFFFFF` matters for `/0`, where the shift would otherwise leave extra high bits.",
+     "line": 1
+    }
+   ],
+   "starter": "def network_address(ip, prefix):\n    ...",
+   "check": "assert network_address(\"192.168.1.130\", 25) == \"192.168.1.128\", \"192.168.1.130/25 -> 192.168.1.128\"\nassert network_address(\"10.20.30.40\", 8) == \"10.0.0.0\", \"10.20.30.40/8 -> 10.0.0.0\"\nassert network_address(\"172.16.77.9\", 20) == \"172.16.64.0\", \"172.16.77.9/20 -> 172.16.64.0\"\nassert network_address(\"203.0.113.7\", 32) == \"203.0.113.7\", \"a /32 is the address itself\"\nassert network_address(\"203.0.113.7\", 0) == \"0.0.0.0\", \"a /0 clears everything\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1642
+  },
+  {
+   "t": "exercise",
+   "id": "computers-ex-flip-the-case-with-one-bit",
+   "title": "Flip the case with one bit",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `flip_case(text)` that swaps upper and lower case for every ASCII letter and leaves every other character unchanged, using only `ord`, `chr` and the XOR operator (`^`), not `str.swapcase`. For example `flip_case(\"Hello, Net 42!\")` is `\"hELLO, nET 42!\"`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Compare `format(ord(\"A\"), \"08b\")` with `format(ord(\"a\"), \"08b\")`. Exactly one digit differs.",
+    "That digit is worth 32, or `0x20`. `^ 0x20` flips it and leaves all others alone. Do it only for letters."
+   ],
+   "solution": "def flip_case(text):\n    out = []\n    for ch in text:\n        if \"a\" <= ch <= \"z\" or \"A\" <= ch <= \"Z\":\n            out.append(chr(ord(ch) ^ 0x20))\n        else:\n            out.append(ch)\n    return \"\".join(out)",
+   "why": [
+    {
+     "t": "p",
+     "text": "Letters differ in case by exactly bit 5 (value 32), so XOR with `0x20` toggles it. XOR only on the letter ranges, because `@`, `[`, backtick and `{` sit next to those ranges and would be turned into other symbols. Testing the boundaries (the last assertion) is a habit worth building.",
+     "line": 1
+    }
+   ],
+   "starter": "def flip_case(text):\n    ...",
+   "check": "assert flip_case(\"Hello, Net 42!\") == \"hELLO, nET 42!\", \"flip_case('Hello, Net 42!') should be 'hELLO, nET 42!'\"\nassert flip_case(\"\") == \"\", \"empty string stays empty\"\nassert flip_case(\"abcXYZ\") == \"ABCxyz\", \"abcXYZ becomes ABCxyz\"\nassert flip_case(\"@[`{\") == \"@[`{\", \"characters next to the letter ranges must not change\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 878
+  },
+  {
+   "t": "exercise",
+   "id": "py-basics-ex-parse-key-value-pairs",
+   "title": "Parse key=value pairs",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `parse_pairs(text)` that turns `\"host=pi.lan;port=22;mode=fast\"` into the dictionary `{\"host\": \"pi.lan\", \"port\": \"22\", \"mode\": \"fast\"}`. Ignore empty segments (a trailing semicolon) and strip spaces around keys and values. A segment without `=` should be skipped.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`text.split(\";\")` gives the segments. Skip a segment when it is empty or has no `=`.",
+    "`segment.partition(\"=\")` returns `(key, sep, value)` and `sep` is empty when `=` is absent. Build the dict with `result[key.strip()] = value.strip()`."
+   ],
+   "solution": "def parse_pairs(text):\n    result = {}\n    for segment in text.split(\";\"):\n        key, sep, value = segment.partition(\"=\")\n        if sep:\n            result[key.strip()] = value.strip()\n    return result",
+   "why": [
+    {
+     "t": "p",
+     "text": "`partition` splits at the first `=` only, so values may contain `=`, and its empty separator tells you cheaply when a segment has none. Dictionaries are covered fully in the next chapters; here `result[key] = value` simply stores a pair.",
+     "line": 1
+    }
+   ],
+   "starter": "def parse_pairs(text):\n    ...",
+   "check": "assert parse_pairs(\"host=pi.lan;port=22;mode=fast\") == {\"host\": \"pi.lan\", \"port\": \"22\", \"mode\": \"fast\"}, \"basic parse\"\nassert parse_pairs(\"a=1;;b = 2 ;\") == {\"a\": \"1\", \"b\": \"2\"}, \"empty segments and spaces\"\nassert parse_pairs(\"x=1=2;junk;y=\") == {\"x\": \"1=2\", \"y\": \"\"}, \"split only on the first = and skip junk\"\nassert parse_pairs(\"\") == {}, \"empty input\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1669
+  },
+  {
+   "t": "exercise",
+   "id": "py-basics-ex-format-a-host-table",
+   "title": "Format a host table",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `table(rows)` where `rows` is a list of `(host, rtt_ms)` pairs. Return one string with one line per row: the host left-aligned in 8 characters, then the RTT right-aligned in 8 characters with one decimal place, then ` ms`. Lines are joined with `\\n` (no trailing newline). For `[(\"gw\", 1.234), (\"example\", 12.5)]` the result is `\"gw           1.2 ms\\nexample     12.5 ms\"`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "One f-string per line: `f\"{host:<8}{rtt:>8.1f} ms\"`.",
+    "Build a list of lines and use `\"\\n\".join(lines)`."
+   ],
+   "solution": "def table(rows):\n    lines = []\n    for host, rtt in rows:\n        lines.append(f\"{host:<8}{rtt:>8.1f} ms\")\n    return \"\\n\".join(lines)",
+   "why": [
+    {
+     "t": "p",
+     "text": "Format specs do the alignment, so no manual padding is needed. Joining at the end avoids a trailing newline, and an empty list naturally yields an empty string.",
+     "line": 1
+    }
+   ],
+   "starter": "def table(rows):\n    ...",
+   "check": "assert table([(\"gw\", 1.234), (\"example\", 12.5)]) == \"gw           1.2 ms\\nexample     12.5 ms\", \"check widths: host 8 left, rtt 8 right, 1 decimal\"\nassert table([]) == \"\", \"no rows -> empty string\"\nassert table([(\"a\", 100)]) == \"a          100.0 ms\", \"ints format as floats with :.1f\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1696
+  },
+  {
+   "t": "exercise",
+   "id": "py-basics-ex-normalise-a-mac-address",
+   "title": "Normalise a MAC address",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "A MAC address names a network interface: twelve hexadecimal digits, often written in pairs. Write `normalize_mac(text)` that accepts a MAC address written with `:`, `-` or `.` separators (or none) in any case, such as `\"AA-bb-CC-dd-EE-ff\"` or `\"aabb.ccdd.eeff\"`, and returns it as lower-case colon-separated pairs: `\"aa:bb:cc:dd:ee:ff\"`. Return `None` if the cleaned text is not exactly 12 hexadecimal digits.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Remove the separators with `translate` or `replace`, lower-case the text, then check `len(...) == 12`.",
+    "Hex digits are `0123456789abcdef`; test every character with `all(c in \"0123456789abcdef\" for c in clean)` or use `int(clean, 16)` inside a check on the length."
+   ],
+   "solution": "def normalize_mac(text):\n    clean = text.lower().translate(str.maketrans(\"\", \"\", \":-.\"))\n    if len(clean) != 12 or not all(c in \"0123456789abcdef\" for c in clean):\n        return None\n    return \":\".join(clean[i:i + 2] for i in range(0, 12, 2))",
+   "why": [
+    {
+     "t": "p",
+     "text": "`translate` with a delete-set removes every separator in one pass, slices of width 2 cut the pairs, and `join` reassembles them. Validating before formatting means bad input returns `None` instead of a half-formatted result.",
+     "line": 1
+    }
+   ],
+   "starter": "def normalize_mac(text):\n    ...",
+   "check": "assert normalize_mac(\"AA-bb-CC-dd-EE-ff\") == \"aa:bb:cc:dd:ee:ff\", \"dashes\"\nassert normalize_mac(\"aabb.ccdd.eeff\") == \"aa:bb:cc:dd:ee:ff\", \"dotted groups\"\nassert normalize_mac(\"AABBCCDDEEFF\") == \"aa:bb:cc:dd:ee:ff\", \"no separators\"\nassert normalize_mac(\"aa:bb:cc\") is None, \"too short\"\nassert normalize_mac(\"zz:bb:cc:dd:ee:ff\") is None, \"not hex\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1720
+  },
+  {
+   "t": "exercise",
+   "id": "py-basics-ex-break-it-on-purpose-string-addition",
+   "title": "Break it on purpose: string addition",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "This program should print `Total: 30 ms`, but it prints the wrong thing. Run it, work out why, and fix **two** things: the types being added, and the output so it matches exactly.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "What does `\"10\" + \"20\"` give? Text is joined, not added.",
+    "Convert both with `int()` before adding. A comma in `print` puts one space between the values."
+   ],
+   "solution": "first = \"10\"\nsecond = \"20\"\nprint(\"Total:\", int(first) + int(second), \"ms\")",
+   "why": [
+    {
+     "t": "p",
+     "text": "This starter does not crash but prints `Total: 1020`, because `+` on strings joins them. That is the other half of the lesson: the dangerous bugs are the ones that do not raise. Converting with `int()` makes `+` mean addition, and a third argument to `print` adds the unit.",
+     "line": 1
+    }
+   ],
+   "starter": "first = \"10\"\nsecond = \"20\"\nprint(\"Total:\", first + second)",
+   "check": "assert out.strip() == \"Total: 30 ms\", \"expected 'Total: 30 ms' but got \" + repr(out.strip())",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1746
+  },
+  {
+   "t": "checkpoint",
+   "id": "py-basics-ch-basics-checkpoint",
+   "title": "Basics checkpoint",
+   "questions": [
+    {
+     "q": "What does `-7 // 2` evaluate to?",
+     "options": [
+      {
+       "text": "-3",
+       "ok": false
+      },
+      {
+       "text": "-4",
+       "ok": true
+      },
+      {
+       "text": "-3.5",
+       "ok": false
+      },
+      {
+       "text": "3",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "`//` rounds toward negative infinity, so -3.5 becomes -4. Truncation toward zero would give -3, which is what `int(-7 / 2)` returns.",
+     "line": 1767
+    },
+    {
+     "q": "What is `round(2.5)` in Python 3?",
+     "options": [],
+     "answers": [
+      "2"
+     ],
+     "why": "Python rounds ties to the nearest even number (banker's rounding), so 2.5 becomes 2 and 3.5 becomes 4.",
+     "line": 1773
+    },
+    {
+     "q": "Which line keeps the network bits of an address `ip` (as an integer) for a mask `mask`?",
+     "options": [
+      {
+       "text": "`ip | mask`",
+       "ok": false
+      },
+      {
+       "text": "`ip & mask`",
+       "ok": true
+      },
+      {
+       "text": "`ip ^ mask`",
+       "ok": false
+      },
+      {
+       "text": "`ip << mask`",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "AND keeps a bit only where the mask has a 1, which clears the host bits.",
+     "line": 1776
+    },
+    {
+     "q": "What is the value of `\"10\" < \"9\"`?",
+     "options": [
+      {
+       "text": "False, because 10 is bigger than 9",
+       "ok": false
+      },
+      {
+       "text": "True, because strings compare character by character and \"1\" comes before \"9\"",
+       "ok": true
+      },
+      {
+       "text": "A TypeError",
+       "ok": false
+      },
+      {
+       "text": "None",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Text comparison is lexicographic by code point. Convert to `int` first when you mean numbers.",
+     "line": 1782
+    },
+    {
+     "q": "What does `\"a,b,,c\".split(\",\")` return?",
+     "options": [
+      {
+       "text": "`['a', 'b', 'c']`",
+       "ok": false
+      },
+      {
+       "text": "`['a', 'b', '', 'c']`",
+       "ok": true
+      },
+      {
+       "text": "`['a', 'b,', 'c']`",
+       "ok": false
+      },
+      {
+       "text": "`['abc']`",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "With an explicit separator every occurrence splits, so consecutive commas produce an empty string. Only `split()` with no argument discards empty pieces.",
+     "line": 1788
+    },
+    {
+     "q": "How many bytes does the string \"é\" occupy in UTF-8?",
+     "options": [],
+     "answers": [
+      "2",
+      "two"
+     ],
+     "why": "`é` is code point U+00E9, which UTF-8 encodes in two bytes (`c3 a9`). That is why `len(\"é\")` is 1 but `len(\"é\".encode())` is 2.",
+     "line": 1794
+    }
+   ],
+   "line": 1765
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "Most of this chapter's cards stand here, in the order of its sections. They are for looking a name up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Built-in function reference",
+   "id": "ref-builtins"
   },
   {
    "t": "cmd",
@@ -1873,58 +2355,9 @@
   },
   {
    "t": "h",
-   "level": 2,
+   "level": 3,
    "text": "String method reference",
-   "id": "str-methods",
-   "line": 883
-  },
-  {
-   "t": "p",
-   "text": "A method is a function attached to a value and called with a dot: `\"abc\".upper()`. Strings are immutable, so **every method returns a new string** (or a list, number or bool) and leaves the original untouched. Forgetting to keep the result is a classic bug: `s.strip()` on its own line does nothing useful, while `s = s.strip()` does.",
-   "line": 885
-  },
-  {
-   "t": "p",
-   "text": "The cards run in the page and are grouped as: case, trimming, splitting and joining, searching, testing, padding and alignment, and encoding and translation.",
-   "line": 887
-  },
-  {
-   "t": "anatomy",
-   "title": "Unpack a partition",
-   "tokens": [
-    {
-     "tok": "key, sep, value",
-     "exp": "three names that receive the three parts"
-    },
-    {
-     "tok": "=",
-     "exp": "assignment unpacks the 3-tuple on the right"
-    },
-    {
-     "tok": "line.partition(\"=\")",
-     "exp": "split at the first \"=\" into (before, \"=\", after); never raises"
-    }
-   ],
-   "line": 889
-  },
-  {
-   "t": "anatomy",
-   "title": "Join numbers into a dotted address",
-   "tokens": [
-    {
-     "tok": "\".\".join(",
-     "exp": "the separator string, then its join method"
-    },
-    {
-     "tok": "str(n) for n in octets",
-     "exp": "a generator expression: convert each integer to text"
-    },
-    {
-     "tok": ")",
-     "exp": "end of the call; the result is one string such as \"192.168.1.1\""
-    }
-   ],
-   "line": 895
+   "id": "ref-str-methods"
   },
   {
    "t": "cmd",
@@ -3670,401 +4103,8 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Common mistakes",
-   "id": "mistakes",
-   "line": 1629
-  },
-  {
-   "t": "ul",
-   "items": [
-    {
-     "text": "**Dropping the result of a string method.** `line.strip()` alone does nothing; assign it: `line = line.strip()`.",
-     "children": []
-    },
-    {
-     "text": "**Comparing text to numbers.** `\"10\" < \"9\"` is `True` and `\"5\" == 5` is `False`. Convert first.",
-     "children": []
-    },
-    {
-     "text": "**Using `==` with floats.** Use `math.isclose` or compare rounded values.",
-     "children": []
-    },
-    {
-     "text": "**`is` instead of `==`.** `x is 5` may work by accident for small ints and fail elsewhere. Use `==`.",
-     "children": []
-    },
-    {
-     "text": "**Expecting `input()` to give a number.** It gives a string, always.",
-     "children": []
-    },
-    {
-     "text": "**Integer division surprises.** `/` returns a float even for `6 / 3` (`2.0`); use `//` for a whole number.",
-     "children": []
-    },
-    {
-     "text": "**Mixing `str` and `bytes`.** Encode before sending, decode after receiving.",
-     "children": []
-    },
-    {
-     "text": "**Forgetting that `-` in a slice goes from the end.** `s[-3:]` is the last three characters, `s[:-3]` is everything except them.",
-     "children": []
-    }
-   ],
-   "line": 1631
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Practice",
-   "id": "practice",
-   "line": 1640
-  },
-  {
-   "t": "exercise",
-   "id": "computers-ex-dotted-address-to-binary",
-   "title": "Dotted address to binary",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `ip_to_bin(ip)` that converts a dotted IPv4 address into its four 8-bit binary groups joined by dots, for example `\"192.168.1.23\"` becomes `\"11000000.10101000.00000001.00010111\"`. Then write `ip_to_int(ip)` that returns the same address as one integer.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`ip.split(\".\")` gives four strings. `f\"{int(part):08b}\"` writes one of them as eight binary digits.",
-    "For the integer, shift what you have eight places to the left and put the next part into the gap: `(value << 8) | int(part)`."
-   ],
-   "solution": "def ip_to_bin(ip):\n    return \".\".join(f\"{int(part):08b}\" for part in ip.split(\".\"))\n\ndef ip_to_int(ip):\n    value = 0\n    for part in ip.split(\".\"):\n        value = (value << 8) | int(part)\n    return value",
-   "why": [
-    {
-     "t": "p",
-     "text": "Splitting on dots gives four decimal strings. `int()` converts each to a number and the format spec `08b` renders it as 8 binary digits padded with zeros. For the single integer, each step shifts what you have so far left by 8 bits and ORs in the next octet, which is the same positional rule as building a decimal number digit by digit.",
-     "line": 1
-    }
-   ],
-   "starter": "def ip_to_bin(ip):\n    ...\n\ndef ip_to_int(ip):\n    ...",
-   "check": "assert ip_to_bin(\"192.168.1.23\") == \"11000000.10101000.00000001.00010111\", \"ip_to_bin('192.168.1.23') is wrong\"\nassert ip_to_bin(\"0.0.0.0\") == \"00000000.00000000.00000000.00000000\", \"zero-pad every octet to 8 bits\"\nassert ip_to_bin(\"255.255.255.255\") == \".\".join([\"11111111\"] * 4), \"255 is 11111111\"\nassert ip_to_int(\"192.168.1.23\") == 3232235799, \"ip_to_int('192.168.1.23') should be 3232235799\"\nassert ip_to_int(\"0.0.1.0\") == 256, \"0.0.1.0 is 256\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 848
-  },
-  {
-   "t": "exercise",
-   "id": "py-basics-ex-apply-a-prefix-to-an-address",
-   "title": "Apply a prefix to an address",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `network_address(ip, prefix)` that takes an IPv4 address string and a prefix length and returns the network address as a dotted string, using **bitwise operators** on the 32-bit integer form (no `ipaddress` module). For example `network_address(\"192.168.1.130\", 25)` is `\"192.168.1.128\"`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Convert the four octets to one integer with shifts: `(a << 24) | (b << 16) | (c << 8) | d`.",
-    "The mask is `(0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF`. Convert the result back with `(n >> shift) & 0xFF` for shift in 24, 16, 8, 0."
-   ],
-   "solution": "def network_address(ip, prefix):\n    a, b, c, d = ip.split(\".\")\n    n = (int(a) << 24) | (int(b) << 16) | (int(c) << 8) | int(d)\n    mask = (0xFFFFFFFF << (32 - prefix)) & 0xFFFFFFFF\n    net = n & mask\n    return \".\".join(str((net >> shift) & 0xFF) for shift in (24, 16, 8, 0))",
-   "why": [
-    {
-     "t": "p",
-     "text": "The mask has `prefix` leading ones. `& mask` keeps the network bits and clears the host bits. The final `& 0xFFFFFFFF` matters for `/0`, where the shift would otherwise leave extra high bits.",
-     "line": 1
-    }
-   ],
-   "starter": "def network_address(ip, prefix):\n    ...",
-   "check": "assert network_address(\"192.168.1.130\", 25) == \"192.168.1.128\", \"192.168.1.130/25 -> 192.168.1.128\"\nassert network_address(\"10.20.30.40\", 8) == \"10.0.0.0\", \"10.20.30.40/8 -> 10.0.0.0\"\nassert network_address(\"172.16.77.9\", 20) == \"172.16.64.0\", \"172.16.77.9/20 -> 172.16.64.0\"\nassert network_address(\"203.0.113.7\", 32) == \"203.0.113.7\", \"a /32 is the address itself\"\nassert network_address(\"203.0.113.7\", 0) == \"0.0.0.0\", \"a /0 clears everything\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1642
-  },
-  {
-   "t": "exercise",
-   "id": "computers-ex-flip-the-case-with-one-bit",
-   "title": "Flip the case with one bit",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `flip_case(text)` that swaps upper and lower case for every ASCII letter and leaves every other character unchanged, using only `ord`, `chr` and the XOR operator (`^`), not `str.swapcase`. For example `flip_case(\"Hello, Net 42!\")` is `\"hELLO, nET 42!\"`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Compare `format(ord(\"A\"), \"08b\")` with `format(ord(\"a\"), \"08b\")`. Exactly one digit differs.",
-    "That digit is worth 32, or `0x20`. `^ 0x20` flips it and leaves all others alone. Do it only for letters."
-   ],
-   "solution": "def flip_case(text):\n    out = []\n    for ch in text:\n        if \"a\" <= ch <= \"z\" or \"A\" <= ch <= \"Z\":\n            out.append(chr(ord(ch) ^ 0x20))\n        else:\n            out.append(ch)\n    return \"\".join(out)",
-   "why": [
-    {
-     "t": "p",
-     "text": "Letters differ in case by exactly bit 5 (value 32), so XOR with `0x20` toggles it. XOR only on the letter ranges, because `@`, `[`, backtick and `{` sit next to those ranges and would be turned into other symbols. Testing the boundaries (the last assertion) is a habit worth building.",
-     "line": 1
-    }
-   ],
-   "starter": "def flip_case(text):\n    ...",
-   "check": "assert flip_case(\"Hello, Net 42!\") == \"hELLO, nET 42!\", \"flip_case('Hello, Net 42!') should be 'hELLO, nET 42!'\"\nassert flip_case(\"\") == \"\", \"empty string stays empty\"\nassert flip_case(\"abcXYZ\") == \"ABCxyz\", \"abcXYZ becomes ABCxyz\"\nassert flip_case(\"@[`{\") == \"@[`{\", \"characters next to the letter ranges must not change\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 878
-  },
-  {
-   "t": "exercise",
-   "id": "py-basics-ex-parse-key-value-pairs",
-   "title": "Parse key=value pairs",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `parse_pairs(text)` that turns `\"host=pi.lan;port=22;mode=fast\"` into the dictionary `{\"host\": \"pi.lan\", \"port\": \"22\", \"mode\": \"fast\"}`. Ignore empty segments (a trailing semicolon) and strip spaces around keys and values. A segment without `=` should be skipped.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`text.split(\";\")` gives the segments. Skip a segment when it is empty or has no `=`.",
-    "`segment.partition(\"=\")` returns `(key, sep, value)` and `sep` is empty when `=` is absent. Build the dict with `result[key.strip()] = value.strip()`."
-   ],
-   "solution": "def parse_pairs(text):\n    result = {}\n    for segment in text.split(\";\"):\n        key, sep, value = segment.partition(\"=\")\n        if sep:\n            result[key.strip()] = value.strip()\n    return result",
-   "why": [
-    {
-     "t": "p",
-     "text": "`partition` splits at the first `=` only, so values may contain `=`, and its empty separator tells you cheaply when a segment has none. Dictionaries are covered fully in the next chapters; here `result[key] = value` simply stores a pair.",
-     "line": 1
-    }
-   ],
-   "starter": "def parse_pairs(text):\n    ...",
-   "check": "assert parse_pairs(\"host=pi.lan;port=22;mode=fast\") == {\"host\": \"pi.lan\", \"port\": \"22\", \"mode\": \"fast\"}, \"basic parse\"\nassert parse_pairs(\"a=1;;b = 2 ;\") == {\"a\": \"1\", \"b\": \"2\"}, \"empty segments and spaces\"\nassert parse_pairs(\"x=1=2;junk;y=\") == {\"x\": \"1=2\", \"y\": \"\"}, \"split only on the first = and skip junk\"\nassert parse_pairs(\"\") == {}, \"empty input\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1669
-  },
-  {
-   "t": "exercise",
-   "id": "py-basics-ex-format-a-host-table",
-   "title": "Format a host table",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `table(rows)` where `rows` is a list of `(host, rtt_ms)` pairs. Return one string with one line per row: the host left-aligned in 8 characters, then the RTT right-aligned in 8 characters with one decimal place, then ` ms`. Lines are joined with `\\n` (no trailing newline). For `[(\"gw\", 1.234), (\"example\", 12.5)]` the result is `\"gw           1.2 ms\\nexample     12.5 ms\"`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "One f-string per line: `f\"{host:<8}{rtt:>8.1f} ms\"`.",
-    "Build a list of lines and use `\"\\n\".join(lines)`."
-   ],
-   "solution": "def table(rows):\n    lines = []\n    for host, rtt in rows:\n        lines.append(f\"{host:<8}{rtt:>8.1f} ms\")\n    return \"\\n\".join(lines)",
-   "why": [
-    {
-     "t": "p",
-     "text": "Format specs do the alignment, so no manual padding is needed. Joining at the end avoids a trailing newline, and an empty list naturally yields an empty string.",
-     "line": 1
-    }
-   ],
-   "starter": "def table(rows):\n    ...",
-   "check": "assert table([(\"gw\", 1.234), (\"example\", 12.5)]) == \"gw           1.2 ms\\nexample     12.5 ms\", \"check widths: host 8 left, rtt 8 right, 1 decimal\"\nassert table([]) == \"\", \"no rows -> empty string\"\nassert table([(\"a\", 100)]) == \"a          100.0 ms\", \"ints format as floats with :.1f\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1696
-  },
-  {
-   "t": "exercise",
-   "id": "py-basics-ex-normalise-a-mac-address",
-   "title": "Normalise a MAC address",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `normalize_mac(text)` that accepts a MAC address written with `:`, `-` or `.` separators (or none) in any case, such as `\"AA-bb-CC-dd-EE-ff\"` or `\"aabb.ccdd.eeff\"`, and returns it as lower-case colon-separated pairs: `\"aa:bb:cc:dd:ee:ff\"`. Return `None` if the cleaned text is not exactly 12 hexadecimal digits.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Remove the separators with `translate` or `replace`, lower-case the text, then check `len(...) == 12`.",
-    "Hex digits are `0123456789abcdef`; test every character with `all(c in \"0123456789abcdef\" for c in clean)` or use `int(clean, 16)` inside a check on the length."
-   ],
-   "solution": "def normalize_mac(text):\n    clean = text.lower().translate(str.maketrans(\"\", \"\", \":-.\"))\n    if len(clean) != 12 or not all(c in \"0123456789abcdef\" for c in clean):\n        return None\n    return \":\".join(clean[i:i + 2] for i in range(0, 12, 2))",
-   "why": [
-    {
-     "t": "p",
-     "text": "`translate` with a delete-set removes every separator in one pass, slices of width 2 cut the pairs, and `join` reassembles them. Validating before formatting means bad input returns `None` instead of a half-formatted result.",
-     "line": 1
-    }
-   ],
-   "starter": "def normalize_mac(text):\n    ...",
-   "check": "assert normalize_mac(\"AA-bb-CC-dd-EE-ff\") == \"aa:bb:cc:dd:ee:ff\", \"dashes\"\nassert normalize_mac(\"aabb.ccdd.eeff\") == \"aa:bb:cc:dd:ee:ff\", \"dotted groups\"\nassert normalize_mac(\"AABBCCDDEEFF\") == \"aa:bb:cc:dd:ee:ff\", \"no separators\"\nassert normalize_mac(\"aa:bb:cc\") is None, \"too short\"\nassert normalize_mac(\"zz:bb:cc:dd:ee:ff\") is None, \"not hex\"",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1720
-  },
-  {
-   "t": "exercise",
-   "id": "py-basics-ex-break-it-on-purpose-string-addition",
-   "title": "Break it on purpose: string addition",
-   "type": "py",
-   "lang": "python",
-   "task": [
-    {
-     "t": "p",
-     "text": "This program should print `Total: 30 ms`, but it prints the wrong thing. Run it, work out why, and fix **two** things: the types being added, and the output so it matches exactly.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "What does `\"10\" + \"20\"` give? Text is joined, not added.",
-    "Convert both with `int()` before adding. A comma in `print` puts one space between the values."
-   ],
-   "solution": "first = \"10\"\nsecond = \"20\"\nprint(\"Total:\", int(first) + int(second), \"ms\")",
-   "why": [
-    {
-     "t": "p",
-     "text": "This starter does not crash but prints `Total: 1020`, because `+` on strings joins them. That is the other half of the lesson: the dangerous bugs are the ones that do not raise. Converting with `int()` makes `+` mean addition, and a third argument to `print` adds the unit.",
-     "line": 1
-    }
-   ],
-   "starter": "first = \"10\"\nsecond = \"20\"\nprint(\"Total:\", first + second)",
-   "check": "assert out.strip() == \"Total: 30 ms\", \"expected 'Total: 30 ms' but got \" + repr(out.strip())",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 1746
-  },
-  {
-   "t": "checkpoint",
-   "id": "py-basics-ch-basics-checkpoint",
-   "title": "Basics checkpoint",
-   "questions": [
-    {
-     "q": "What does `-7 // 2` evaluate to?",
-     "options": [
-      {
-       "text": "-3",
-       "ok": false
-      },
-      {
-       "text": "-4",
-       "ok": true
-      },
-      {
-       "text": "-3.5",
-       "ok": false
-      },
-      {
-       "text": "3",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "`//` rounds toward negative infinity, so -3.5 becomes -4. Truncation toward zero would give -3, which is what `int(-7 / 2)` returns.",
-     "line": 1767
-    },
-    {
-     "q": "What is `round(2.5)` in Python 3?",
-     "options": [],
-     "answers": [
-      "2"
-     ],
-     "why": "Python rounds ties to the nearest even number (banker's rounding), so 2.5 becomes 2 and 3.5 becomes 4.",
-     "line": 1773
-    },
-    {
-     "q": "Which line keeps the network bits of an address `ip` (as an integer) for a mask `mask`?",
-     "options": [
-      {
-       "text": "`ip | mask`",
-       "ok": false
-      },
-      {
-       "text": "`ip & mask`",
-       "ok": true
-      },
-      {
-       "text": "`ip ^ mask`",
-       "ok": false
-      },
-      {
-       "text": "`ip << mask`",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "AND keeps a bit only where the mask has a 1, which clears the host bits.",
-     "line": 1776
-    },
-    {
-     "q": "What is the value of `\"10\" < \"9\"`?",
-     "options": [
-      {
-       "text": "False, because 10 is bigger than 9",
-       "ok": false
-      },
-      {
-       "text": "True, because strings compare character by character and \"1\" comes before \"9\"",
-       "ok": true
-      },
-      {
-       "text": "A TypeError",
-       "ok": false
-      },
-      {
-       "text": "None",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Text comparison is lexicographic by code point. Convert to `int` first when you mean numbers.",
-     "line": 1782
-    },
-    {
-     "q": "What does `\"a,b,,c\".split(\",\")` return?",
-     "options": [
-      {
-       "text": "`['a', 'b', 'c']`",
-       "ok": false
-      },
-      {
-       "text": "`['a', 'b', '', 'c']`",
-       "ok": true
-      },
-      {
-       "text": "`['a', 'b,', 'c']`",
-       "ok": false
-      },
-      {
-       "text": "`['abc']`",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "With an explicit separator every occurrence splits, so consecutive commas produce an empty string. Only `split()` with no argument discards empty pieces.",
-     "line": 1788
-    },
-    {
-     "q": "How many bytes does the string \"é\" occupy in UTF-8?",
-     "options": [],
-     "answers": [
-      "2",
-      "two"
-     ],
-     "why": "`é` is code point U+00E9, which UTF-8 encodes in two bytes (`c3 a9`). That is why `len(\"é\")` is 1 but `len(\"é\".encode())` is 2.",
-     "line": 1794
-    }
-   ],
-   "line": 1765
+   "text": "Key terms and what comes next",
+   "id": "glossary-and-next-steps"
   },
   {
    "t": "p",

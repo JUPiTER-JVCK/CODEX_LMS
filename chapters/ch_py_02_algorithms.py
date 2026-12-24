@@ -1,11 +1,11 @@
 from more import *
 
 blocks = [
-    P('The parcel van has fourteen stops. A build system must compile forty modules, each after the ones it needs. A chess program has a minute to think. Behind these lie the same few ideas, found between 1930 and 1980 and used billions of times a day since. This chapter shows eight of them. The important thing is not to learn them by heart. It is to **recognise** them, when one of them turns up in your own work in disguise.'),
+    P('The last chapter showed that the shape of the data decides how quickly a program can look something up. Many remaining questions are not about one container. They are about a method: in which order, along which route, which selection. The parcel van has fourteen stops. A build system must compile forty modules, each after the ones it needs. A chess program has a minute to think. Behind these lie the same few ideas, found between 1926 and 1980 and used billions of times a day since. This chapter shows eight of them. The important thing is not to learn them by heart. It is to **recognise** them, when one of them turns up in your own work in disguise.'),
     H2('Half of all problems are graphs', 'graphs'),
     P('A **graph** is things and connections between them. Towns and roads. Modules and imports. People and friendships. Accounts and transfers. Pages and links. As soon as you can say what the dots are and what the lines are, somebody has already solved your problem.'),
     H3('First things first: topological order'),
-    P('Put on your socks before your shoes. If some tasks require others, in which order can they be done? Take any task that waits for nothing, do it, cross it out everywhere, and repeat. If nothing is free and something is left, there is a circle, and no order exists.'),
+    P('Put on your socks before your shoes. If some tasks require others, in which order can they be done? An order in which everything comes after what it needs is a **topological order**. Take any task that waits for nothing, do it, cross it out everywhere, and repeat. If nothing is free and something is left, there is a circle, and no order exists.'),
     LAB('toposort', 'Step through the order. Then add the dependency that closes a circle and see how it gets stuck.'),
     RUN('''
     from graphlib import CycleError, TopologicalSorter
@@ -26,7 +26,7 @@ blocks = [
     '''),
     P('`make`, `npm`, [Terraform](#terraform) and every CI system work like this. The module `graphlib` has been in Python since 3.9.'),
     H3('The shortest way, with a sense of direction'),
-    P('Breadth-first search spreads like water, in all directions equally. Dijkstra’s method does the same with roads of different length. Its rule: always continue from the place with the smallest total distance so far among those you have not dealt with yet, which a heap hands you, and note for each neighbour any shorter way through that place. You will meet it again [among routers](#routing/learning). Both methods also look behind them, although the destination lies ahead. **A*** adds an estimate of the remaining distance and tries first what looks good in total.'),
+    P('Breadth-first search (BFS) spreads like water, in all directions equally: it visits every place one step away, then every place two steps away. Dijkstra’s method does the same with roads of different length. Its rule: always continue from the place with the smallest total distance so far among those you have not dealt with yet, which a heap hands you, and note for each neighbour any shorter way through that place. You will meet it again [among routers](#routing/learning). Both methods also look behind them, although the destination lies ahead. **A*** adds an estimate of the remaining distance and tries first what looks good in total.'),
     LAB('astar', 'Paint a wall and compare how many squares each method touches. Then build a dead end that lures A* in.'),
     EX('algo-ex-astar', 'Find the way', 'py',
        'Write `path(grid, start, goal)`. `grid` is a list of strings, `#` is a wall. Moves go up, down, left and right and cost 1. Positions are `(row, column)`. Return the list of positions from start to goal, or `None`. Use a heap with entries `(cost so far + estimate, cost so far, position)`. The estimate is the difference in rows plus the difference in columns.',
@@ -87,7 +87,7 @@ blocks = [
     H3('How much gets through?'),
     LAB('maxflow', 'Push water through the network until nothing more fits. The saturated edges at the end are the bottleneck. Widening any other pipe is useless.'),
     P('Disguises of this problem: assigning people to shifts, students to courses, or finding the few roads whose closure cuts a city in two.'),
-    H2('When greed works, and when it does not', 'greedy'),
+    H2('Greedy choices and dynamic programming', 'greedy'),
     P('“Always take the best thing right now” is called **greedy**. For the cables it gives the optimum. For the following problem it does not. You have a rucksack for 10 kg and may take what is worth most.'),
     LAB('knapsack', 'Build a case in which the greedy choice loses. A single, very dense item that spoils the rest is enough.'),
     P('What helps is **dynamic programming**, a grand name for “do not calculate anything twice”. Ask the question for all smaller rucksacks first, write the answers into a table, and build the next answer from them.'),
@@ -140,7 +140,7 @@ blocks = [
        check='assert distance("kitten", "sitting") == 3 and distance("", "abc") == 3 and distance("abc", "abc") == 0\nassert distance("netstat", "etstat") == 1, "one letter missing at the front is one change"\nassert distance("flaw", "lawn") == 2\nK = ["status", "commit", "checkout", "branch", "stash"]\nassert suggest("comit", K) == "commit" and suggest("statsu", K) == "status" and suggest("chekout", K) == "checkout"\nassert suggest("zzzzzz", K) is None and suggest("x", []) is None',
        why='Each cell depends only on three neighbours: left, above and diagonal. So one row is enough memory, even for long texts. The limit of a third keeps the program from suggesting something for every bit of nonsense.'),
     P('`git` does exactly that when you mistype a command. The comparison of two files with `diff`, the comparison of genes, and the “word error rate” of speech recognition are the same table.'),
-    H2('Playing against somebody', 'games'),
+    H2('Game search: playing against somebody', 'games'),
     P('In a game your opponent also wants to win. So you do not look for the best way but for the way that is still good when the other plays best. Think it through to the end: I choose the largest, they choose the smallest, in turn. That is **minimax**. The number of positions explodes, though: in chess there are about 35 moves to choose from at every step.'),
     LAB('alphabeta', 'Switch pruning on and off: same result, far fewer positions. Hover over a cut branch and explain to yourself why it need not be looked at.'),
     P('The idea in one sentence: if you already have a move that gains 5, and you discover in another one a reply that pushes you down to 3, you need not look for even worse replies.'),
@@ -171,7 +171,7 @@ blocks = [
         print("value of an empty board:", value("." * 9, "X", prune=prune), " positions looked at:", f"{seen:,}", "with pruning" if prune else "")
     '''),
     P('Noughts and crosses always ends in a draw between good players. Now it is proved, not merely believed. Chess programs today combine this search with a small neural network that values the positions at the edge.'),
-    H2('When nobody knows a good method', 'hard'),
+    H2('NP-hard problems: when nobody knows a good method', 'hard'),
     P('For some problems no quick method is known, and most people believe there is none. The shortest round trip through many towns is the most famous. If yours is one of these, called **NP-hard**, you do not have to give up, only to change the question.'),
     UL('Is it small? Up to about twenty things, trying everything cleverly is enough.',
        'Is good enough good enough? Start with any solution and improve it in small steps.',
@@ -223,7 +223,7 @@ blocks = [
     PROJECT('algo-project', 'Plan a real tour', 'intermediate', 90, ['graphs', 'optimisation', 'maps'],
             H3('Get the places'), P('Take ten places you know. Look up their coordinates in OpenStreetMap and store them in a CSV file.'),
             H3('Compute'), P('Use the distance on the globe (the haversine formula) and the three stages from this chapter. For ten places also try all orders: 362,880 of them. How far from the best is your quick solution?'),
-            H3('Show'), P('Write the tour into an SVG picture or a GeoJSON file and look at it on geojson.io. Does it cross itself? Then it can be shortened.')),
+            H3('Show'), P('Write the tour into an SVG picture (a drawing stored as XML) or a GeoJSON file (places and lines written as JSON) and look at it on geojson.io. Does it cross itself? Then it can be shortened.')),
     H2('See it for real: networkx', 'real'),
     FILE('imports.py', '''
     # python3 -m pip install networkx
@@ -254,4 +254,9 @@ CHAPTER = chapter('algorithms', 'Algorithms: Eight Ideas That Keep Coming Back',
                            ('edit distance', 'the least number of changes that turn one text into another'),
                            ('minimax', 'choosing the move that is best if the opponent also plays best'),
                            ('NP-hard', 'belonging to a large family of problems for which nobody knows a fast exact method')],
-                  part='code', file='27b-algorithms.gm')
+                  part='code', file='27b-algorithms.gm',
+                  needs=['structures', 'thinking', 'py-flow'],
+                  summary=['A graph is things and the connections between them. Once you can name the dots and the lines, a known method often already solves the question.',
+                           'A topological order does every task after the ones it needs. Breadth-first search finds a shortest way when every step costs the same; Dijkstra’s method always continues from the place with the smallest total distance so far, which a heap hands you.',
+                           'A greedy choice takes what looks best now. When that fails, dynamic programming solves each small problem once and builds the answer from the results.',
+                           'Minimax chooses the move that is still good when the opponent plays best. For an NP-hard problem, take a good solution and improve it.'])
