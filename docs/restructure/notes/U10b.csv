@@ -16,4 +16,4 @@ cmd-py-socket-makefile socket.makefile(),card,py-net/socket,py-net/reference,mov
 cmd-py-urlsplit urllib.parse.urlsplit(),card,py-net/clients,py-net/reference,moved,"Run of three cards, Phase 4 command reference"
 cmd-py-urlopen urllib.request.urlopen(),card,py-net/clients,py-net/reference,moved,"Run of three cards, Phase 4 command reference"
 cmd-py-http-client http.client.HTTPConnection,card,py-net/clients,py-net/reference,moved,"Run of three cards, Phase 4 command reference"
-troubleshoot-ch-troubleshooting-checkpoint,checkpoint,troubleshoot/practice,troubleshoot/practice,changed,"E130: curl uses the macOS resolver, so a split-DNS entry can break curl as well as Safari"
+troubleshoot-ch-troubleshooting-checkpoint,checkpoint,troubleshoot/practice,troubleshoot/practice,changed,"Second reader R12: the base explanation is restored. E105 stays open, so the proxy claim was not rewritten"

@@ -607,7 +607,7 @@
   },
   {
    "t": "p",
-   "text": "Small things work (ping, DNS, the start of a page) but large transfers hang: sites load their text and stall on images, SSH connects and freezes when output scrolls. A tunnel or PPPoE link has a smaller MTU than 1500. A device further along the path that drops the oversized packet and sends nothing back is an MTU black hole: the ping times out. The run below is the local case instead. `ping: sendto: Message too long` means this Mac's own interface refused the packet, because 1472 + 28 is larger than that interface's MTU. Probe with the Don't Fragment bit and shrink the payload until it passes:",
+   "text": "Small things work (ping, DNS, the start of a page) but large transfers hang: sites load their text and stall on images, SSH connects and freezes when output scrolls. A tunnel or PPPoE link has a smaller MTU than 1500. A device further along the path that drops the oversized packet and sends nothing back is an MTU black hole: the ping times out. The run below printed `ping: sendto: Message too long`. [MTU: how big can a packet be](#net-reach/mtu) says that error is local: the packet exceeds this machine's own interface MTU. A silent drop further along the path gives a time-out or an ICMP error instead. Probe with the Don't Fragment bit and shrink the payload until it passes:",
    "line": 286
   },
   {
@@ -1408,7 +1408,7 @@
       }
      ],
      "answers": [],
-     "why": "dig asks a nameserver itself and ignores the system proxy and the macOS resolver. curl uses that resolver, so a split-DNS entry can break curl as well as Safari. A proxy or a PAC file is what can break the browser while curl still works.",
+     "why": "dig and curl bypass the system proxy and, for dig, the macOS resolver. Browsers use both, so a proxy, PAC file or split-DNS entry can break only them.",
      "line": 985
     }
    ],
