@@ -18,7 +18,7 @@ blocks = [
         sold.append("B")
     print("free:", seats["flight 7"], " sold to:", sold)
     '''),
-    P('This is a **lost update**: B wrote a value computed from an old reading, and A’s change is gone. Run A completely and then B, or B and then A, and everything is right. That observation is the whole idea of this chapter. We want programs to run side by side, for speed, and to end up as if they had run one after the other.'),
+    P('The final number looks sensible, and yet two people have a confirmation for the same seat. This is a **lost update**: B wrote a value computed from an old reading, and A’s change is gone. Run A completely and then B, or B and then A, and everything is right. That observation is the whole idea of this chapter. We want programs to run side by side, for speed, and to end up as if they had run one after the other.'),
     H2('What a transaction promises', 'acid'),
     TABLE(['Letter', 'Promise', 'Without it'], [
         ['**A**tomic', 'All of it happens or none of it', 'Money leaves one account and never reaches the other'],
@@ -63,7 +63,7 @@ blocks = [
     UPDATE flights SET free = free - 1 WHERE id = 7 AND free > 0;
     SELECT changes() AS sold, (SELECT free FROM flights WHERE id = 7) AS free;
     ''', setup='CREATE TABLE flights (id INTEGER PRIMARY KEY, free INTEGER NOT NULL CHECK (free >= 0), version INTEGER NOT NULL DEFAULT 1); INSERT INTO flights VALUES (7, 1, 1);',
-        title='The conditional update', about='Run it once and a seat is sold. Run it again without Reset: `sold` is 0 and nobody gets a seat that is not there. Then press Reset, remove `AND free > 0` and run it twice. The rule in the table is the last line of defence.'),
+        title='The conditional update', about='Run it once and a seat is sold. Before you run it again without Reset, say what `sold` will show. Nobody gets a seat that is not there. Then press Reset, remove `AND free > 0` and run it twice. The table has the rule `CHECK (free >= 0)`, the last line of defence.'),
     P('`sold` counts the rows that the update changed. When it is 0, the statement was still valid SQL and raised no error: receiving no database error is insufficient evidence of a successful booking. Check the affected row count immediately and distinguish a sold-out flight from an unknown ID if the caller needs that distinction.'),
     P('**A version number.** Read the row and its version. Do your work, even over minutes, without holding any lock. When you write, demand that the version is still the same. If it is not, somebody was faster: read again and decide again. This is **optimistic concurrency**, and web APIs offer it as `ETag` and `If-Match`.'),
     EX('dbtx-ex-optimistic', 'Write only if nobody else did', 'py',

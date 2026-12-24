@@ -82,7 +82,7 @@ blocks = [
     JOIN sites s ON s.id = a.site_id
     ORDER BY capacity_rank, s.name;
     '''),
-    P('''A derived table or subquery supplies rows to another query. A CTE names a result inside one statement. Window functions such as ROW_NUMBER, RANK and SUM(...) OVER (...) calculate across related rows while keeping each row in the result. Use an explicit window order and tie-break if row order matters. [Keep the rows and add a running total](#sql/windows), further down, takes them apart.'''),
+    P('''A derived table or subquery supplies rows to another query. A CTE names a result inside one statement. Window functions such as ROW_NUMBER, RANK and SUM(...) OVER (...) calculate across related rows while keeping each row in the result. Use an explicit window order and tie-break if row order matters. [Keep the rows and add a running total](#sql/windows), further down, takes `OVER (…)` apart.'''),
     H3('Find the site with no routers'),
     P('Return a count for every site, including sites with no matching device. Start at `sites` so the left-hand side contains every site you promised to report. Use the local fixture above.'),
     CODE('sql', '''

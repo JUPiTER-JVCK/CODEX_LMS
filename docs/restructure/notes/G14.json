@@ -1,7 +1,7 @@
 {
  "unit": "G14",
  "task": "3.3, C38 (with J5, the merge inside datamining)",
- "ledger": "docs/restructure/notes/G14.csv (append the 21 rows to ledger.csv)",
+ "ledger": "docs/restructure/notes/G14.csv (append the 23 rows to ledger.csv)",
  "follow": [],
  "follow_note": "No link or sentence outside the seven chapters has to follow. No file of the PR 55 list is changed by the branch; its ledger diff names none of these rows.",
  "placements": [],

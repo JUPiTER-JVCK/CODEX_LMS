@@ -161,9 +161,9 @@ blocks = [
     '''),
     P('Shared documents and notes that synchronise without a central server work like this, for example with the library Automerge.'),
     H2('One step back', 'saga'),
-    P('Booking a trip: flight at one company, hotel at another, payment at a third. No common database, no common transaction. So each step is a local transaction of its own, and for every step you write down its undoing in advance. If the hotel says no, the flight has to be cancelled. If a booking fails, the payment is refunded. Such a chain of steps and their undoings is a **saga**.'),
+    P('Booking a trip: flight at one company, hotel at another, payment at a third. No common database, no common transaction. So each step is a local transaction of its own, and for every step you write down its undoing in advance. If the hotel says no, the flight has to be cancelled. Had the money been taken first, it would have to be refunded. Such a chain of steps and their undoings is a **saga**.'),
     LAB('saga', 'Let the third step fail and watch the way back.'),
-    P('In contrast to a [database transaction](#db-tx), others can see the intermediate states. For a while there is a flight without a hotel. The design has to say what a customer sees in that moment, and that has to be acceptable. For some steps there is no undo at all. An e-mail remains sent. So such steps come last.'),
+    P('In contrast to a [database transaction](#db-tx), others can see the intermediate states. For a while there is a flight without a hotel. That has to be acceptable, and the design has to say what a customer sees in that moment. For some steps there is no undo at all. An e-mail remains sent. So such steps come last.'),
     H2('Eight mistakes in thinking', 'fallacies'),
     P('Engineers at Sun Microsystems collected them in the 1990s. Every beginner believes them, and every system that relies on one fails sooner or later.'),
     TABLE(['You think', 'In truth'], [
