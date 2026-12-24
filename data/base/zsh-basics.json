@@ -3275,7 +3275,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`printf` copies the format string to the output, replacing each conversion such as `%s` (string), `%d` (integer), `%5.1f` (float) and `%x` (hex) with the next argument. It never adds a newline unless the format contains `\\n`, and it **reuses the format** while arguments remain, so `printf '%s\\n' a b c` prints three lines. It behaves the same in every shell, which makes it the right tool for portable scripts. Numeric conversions are covered in [How computers work](#computers).",
+     "text": "`printf` copies the format string to the output, replacing each conversion such as `%s` (string), `%d` (integer), `%5.1f` (float) and `%x` (hex) with the next argument. It never adds a newline unless the format contains `\\n`, and it **reuses the format** while arguments remain, so `printf '%s\\n' a b c` prints three lines. It behaves almost the same in every shell, which makes it the right tool for portable scripts. (One exception: `printf '%d' 010` prints 10 in zsh and 8 in bash, which reads a leading zero as octal.) Numeric conversions are covered in [How computers work](#computers).",
      "line": 1
     }
    ],
