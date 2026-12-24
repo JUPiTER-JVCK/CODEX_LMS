@@ -717,7 +717,7 @@
    "attrs": {
     "sample": true
    },
-   "code": "$ cd ~/lab\n$ print -l *(.)\nREADME.txt\naccess.log\nhosts.txt\nips.txt\nnotes.txt\nping.log\nscan.txt\nusers.csv\n$ print -l *(/)\ndata\n$ print -l **/*.log(.)\naccess.log\ndata/archive/old.log\ndata/delta.log\ndata/gamma.log\nping.log\n$ print -l *(.om[1,2])\nusers.csv\nscan.txt",
+   "code": "$ cd ~/lab\n$ print -l *(.)\nREADME.txt\naccess.log\nhosts.txt\nips.txt\nnotes.txt\nping.log\nscan.txt\nusers.csv\n$ print -l *(/)\ndata\nsec\n$ print -l **/*.log(.)\naccess.log\ndata/archive/old.log\ndata/delta.log\ndata/gamma.log\nping.log\n$ print -l *(.om[1,2])\nusers.csv\nscan.txt",
    "line": 462
   },
   {
