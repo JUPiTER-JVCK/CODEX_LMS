@@ -46,7 +46,7 @@ blocks = [
     P('You can also do it right here. This box is a real SQLite that runs in the page, and it already holds these tables. Nothing you do in it can break anything: **Reset** brings everything back.'),
     SQL('SELECT * FROM devices;', title='The fixture, in the page', db='campus',
         about='Open a table to see its columns. Try the rejected write from above as well, and read the message.'),
-    H2('How a table grows out of a question', 'functional-dependencies'),
+    H2('Normal forms: how a table grows out of a question', 'functional-dependencies'),
     P('The site manager now wants a history of inspections. A first attempt adds `inspected_on` and `inspector` to each device. That makes it easy to display the latest inspection. What happens when a second person inspects the same device next month? Overwriting the columns destroys the first visit. Adding another pair of columns postpones the same problem until the third visit.'),
     P('Try a row for each visit. Begin with a rule that one device can receive at most one inspection each day. The pair of device ID and inspection date now identifies a visit. Write several records and deliberately repeat a device and an inspector.'),
     TABLE(['Device', 'Date', 'Kind', 'Inspector ID', 'Inspector name', 'Finding'], [
@@ -103,7 +103,38 @@ blocks = [
         ('ORDER BY', 'Give results a repeatable order. Include a unique tie-breaker for paging.'),
     ]),
     P('This order is a way to reason about results. The query planner can rearrange physical work while preserving those results. Grouping also changes the unit of a row. Joining a device to three repair tickets and then summing device capacity can count the capacity three times. Aggregate tickets per device first.'),
-    H2('Follow a missing site through a query', 'outer-filter'),
+    H3('Track what an aggregate remembers'),
+    P('SQL uses three-valued logic for missing information. Try predicting the three aggregates below before stepping through the code. A missing capacity still identifies a device. A capacity of zero is a measured value.'),
+    STEP('COUNT(*), COUNT(capacity) and the sum of known capacities',
+         '''
+         rows = 0
+         known = 0
+         total = 0
+         for value in [8, None, 0, 12]:
+             rows += 1
+             if value is not None:
+                 known += 1
+                 total += value
+         print(rows, known, total)
+         ''',
+         '''
+         let rows = 0;
+         let known = 0;
+         let total = 0;
+         for (const value of [8, null, 0, 12]) {
+             rows += 1;
+             if (value !== null) {
+                 known += 1;
+                 total += value;
+             }
+         }
+         console.log(rows, known, total);
+         ''',
+         {5: 'Every input row contributes to COUNT(*).',
+          7: 'A present zero contributes to the divisor for AVG.',
+          'end': 'AVG divides 20 by 3 known capacities. Dividing by 4 would impute a zero.'}),
+    CALLOUT('gotcha', 'An empty sum', 'This accumulator starts at zero. SQL `SUM` returns NULL when there are no non-null inputs. Use `COALESCE(SUM(capacity), 0)` only when your report deliberately treats that case as zero.'),
+    H2('Outer joins and filters: follow a missing site through a query', 'outer-filter'),
     P('Return to the original East and West fixture, or to [the box with it](#sql/model) above. We want one row per site showing the number of devices with capacity at least ten. Start on paper. East has a router with eight and a switch with twelve. West has no assigned devices. The spare has no site. Write `East 1` and `West 0` on a slip of paper before trying this query.'),
     CODE('sql', '''
     SELECT s.name, COUNT(d.id) AS large_devices
@@ -125,7 +156,7 @@ blocks = [
     P('Now the capacity condition participates in deciding which devices count as matches. Whenever a site has no qualifying match, the outer join supplies the missing side. Counting non-null device IDs gives zero for West. Replace `COUNT(d.id)` with `COUNT(*)` and West shows one because the placeholder is still a row.'),
     H3('A tempting repair that fails'),
     P('Could we leave the first query alone and add `OR d.id IS NULL` to its filter? Try raising the threshold to twenty. East has real matches in the unfiltered join, so it receives no placeholder. Both real rows fail the higher threshold and East vanishes. The corrected join keeps both sites. A good test fixture includes a site with devices where none qualify as well as a site with no devices at all.'),
-    H2('Keep the rows and add a running total', 'windows'),
+    H2('Window functions: keep the rows and add a running total', 'windows'),
     P('A daily count is one observation. You want yesterday plus today beside each observation. In window terminology, the site chooses a partition, the day positions a row inside that partition and a frame chooses which neighbours contribute. Slide from the third row to the fourth. Does the last East reading follow you into West?'),
     WIDGET('sqlframe'),
     P('In SQL, the part in `OVER (…)` says which rows are visible. `PARTITION BY` splits them into groups, `ORDER BY` puts them in order, and an optional frame such as `ROWS BETWEEN 1 PRECEDING AND CURRENT ROW` narrows the view.'),
@@ -166,38 +197,7 @@ blocks = [
     '''),
     P('In the local fixture, look for `COVERING INDEX` in the second plan. Both the key being searched and the field being returned are present in the index. Add `capacity` to the result columns. Which value would now require another lookup? The offline query lab above counts steps in a simplified model. Run these statements at the SQLite prompt to see your engine’s actual choice.'),
     P('Which column of a two-column index comes first also decides which filters it can serve. [Why the order of columns in an index matters](#db-engine/index-order), two chapters on, works through it.'),
-    H3('Track what an aggregate remembers'),
-    P('SQL uses three-valued logic for missing information. Try predicting the three aggregates below before stepping through the code. A missing capacity still identifies a device. A capacity of zero is a measured value.'),
-    STEP('COUNT(*), COUNT(capacity) and the sum of known capacities',
-         '''
-         rows = 0
-         known = 0
-         total = 0
-         for value in [8, None, 0, 12]:
-             rows += 1
-             if value is not None:
-                 known += 1
-                 total += value
-         print(rows, known, total)
-         ''',
-         '''
-         let rows = 0;
-         let known = 0;
-         let total = 0;
-         for (const value of [8, null, 0, 12]) {
-             rows += 1;
-             if (value !== null) {
-                 known += 1;
-                 total += value;
-             }
-         }
-         console.log(rows, known, total);
-         ''',
-         {5: 'Every input row contributes to COUNT(*).',
-          7: 'A present zero contributes to the divisor for AVG.',
-          'end': 'AVG divides 20 by 3 known capacities. Dividing by 4 would impute a zero.'}),
-    CALLOUT('gotcha', 'An empty sum', 'This accumulator starts at zero. SQL `SUM` returns NULL when there are no non-null inputs. Use `COALESCE(SUM(capacity), 0)` only when your report deliberately treats that case as zero.'),
-    H2('Write changes safely', 'transactions'),
+    H2('Transactions and parameters: write changes safely', 'transactions'),
     P('''INSERT adds rows, UPDATE changes matching rows and DELETE removes them. Preview the WHERE filter before using it in a write. A transaction groups related writes so they succeed or roll back together. ACID means atomicity, consistency with constraints, isolation from competing work and durability after commit. Engines expose different isolation levels.'''),
     P('''Bind user-supplied values through the driver’s parameter API. String concatenation can let input change a query’s structure; bound parameters carry values separately from the SQL text. Use a trusted allowlist for dynamic identifiers, which ordinary placeholders cannot represent. See [Web security](#hack-web) for the related defensive checks.'''),
     FILE('read.py', '''

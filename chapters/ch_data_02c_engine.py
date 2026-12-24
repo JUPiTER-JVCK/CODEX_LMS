@@ -14,7 +14,7 @@ blocks = [
         print(f"{name:36} whole table {pages * read_page:8.2f} s   one page {read_page * 1000:7.4f} ms")
     '''),
     P('Reading everything is a **full scan**. It is not always wrong. If the question needs most of the rows, a scan is the best plan there is. It is wrong when the question needs three rows out of four million, and the database has no way to know where they are.'),
-    H2('An index is a second, sorted copy', 'btree'),
+    H2('B-trees: an index is a second, sorted copy', 'btree'),
     P('An index stores one column, sorted, with a pointer from every value to its row. Sorted data can be searched by halving: twenty-two steps find one value among four million. Databases do better by using a tree whose nodes are pages. One page holds a few hundred keys, so each step down the tree divides the remaining data by a few hundred instead of by two.'),
     LAB('btree', 'Insert keys one at a time and wait for a page to fill. It splits in the middle and sends one key up to its parent. Every leaf stays at the same depth, whatever order you insert in.'),
     RUN('''
@@ -25,7 +25,7 @@ blocks = [
         print(f"{rows:>14,} rows   {depth} pages from root to leaf   halving would take {math.ceil(math.log2(rows))} steps")
     '''),
     P('Ten billion rows, five pages. The top of the tree is used by every lookup and is almost always in memory already, so in practice a lookup reads one or two pages from disk. In the usual **B+tree** all pointers to rows are in the leaves, and the leaves are chained together. That is why an index also answers `BETWEEN`, `ORDER BY` and `min()`: find the first leaf, then walk along the chain.'),
-    H2('Ask the database what it will do', 'plans'),
+    H2('Query plans: ask the database what it will do', 'plans'),
     P('SQL says what you want. The **planner** decides how to get it. `EXPLAIN QUERY PLAN` prints the decision. The table below has 120,000 log lines and no index apart from its primary key. Run the query and note the time. Then press **Explain plan**.'),
     SQL("SELECT count(*), sum(bytes) FROM events WHERE user_id = 1234;", db='events', title='Before', about='The first run also builds the table, so run it twice before you believe the time.'),
     P('`SCAN events` means: every row, every time. Now give it an index. The box below creates one and then asks the same question.'),
@@ -74,7 +74,7 @@ blocks = [
     P('A nested loop compares every pair, and is unbeatable when one side is tiny or indexed. A hash join builds a dictionary of the smaller side. A sort-merge join walks through two sorted lists together. You choose none of them directly, but the plan names them, and a nested loop over two large tables is the most common reason for a nine-second page.'),
     LAB('joins', 'Same tables, same result, three amounts of work. Add rows to one side and compare how the counts grow.'),
     LAB('gracejoin', 'What if neither table fits in memory? Step through the partitioning: matching keys always land in the same pair of buckets, so each pair can be joined alone.'),
-    H2('Memory decides the speed', 'cache'),
+    H2('The buffer pool: memory decides the speed', 'cache'),
     P('A database keeps recently used pages in memory, in a **buffer pool**. When it is full, reading a new page means throwing out an old one. Which one? A good guess keeps the hit rate at 99%. The difference between 99% and 95% sounds small and means five times as many trips to disk.'),
     LAB('pagereplace', 'Play the same sequence of requests against four strategies. Then give FIFO one more frame and watch it make more mistakes, not fewer.'),
     P('LRU, “throw out what was used longest ago”, has a weakness: one full scan of a large table pushes everything useful out of memory. That is why databases use variants which make a page prove itself before it may stay.'),

@@ -19,7 +19,7 @@ blocks = [
     LEFT JOIN sites s ON s.id = d.site_id
     ORDER BY site, device;
     ''', title='The practice network', about='Twelve devices. Two are spares on a shelf, so they have no site. The Harbour site has no devices yet. Both facts will bite somebody later.'),
-    H2('Say what one row means', 'grain'),
+    H2('Grain: say what one row means', 'grain'),
     P('Before writing a query, finish this sentence: “one row of my result is one …”. One device? One device on one day? One site? Analysts call it the **grain** of a table. Most wrong numbers come from two tables whose grain differs, joined as if it did not.'),
     TABLE(['Question', 'One row is', 'So the query must'], [
         ['Which devices do we own?', 'one device', 'keep all rows of `devices`, spares included'],
@@ -67,7 +67,7 @@ blocks = [
     ORDER BY down.minutes DESC;
     ''', title='The same report, right', about='`WITH` names a result so the next step can read it. One row more than before appears. Which device was missing from the wrong report, and why?'),
     CALLOUT('tip', 'A ten-second check', 'After every join, compare `count(*)` with the count of the table you started from. If you started with 12 devices and have 19 rows, you must be able to say why.'),
-    H2('Look sideways with windows', 'windows'),
+    H2('Window functions: look sideways', 'windows'),
     P('`GROUP BY` folds rows together. A **window function** leaves every row in place and lets it look at others: the one before it, all of its group, the last seven. You met `OVER`, `PARTITION BY`, `ORDER BY` and the optional frame in [SQL and Relational Databases](#sql/windows); here the frame also appears in its short form, where `ROWS 6 PRECEDING` means `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`.'),
     SQL('''
     WITH daily AS (
@@ -100,7 +100,7 @@ blocks = [
     WHERE n = 1
     ORDER BY opened DESC;
     ''', title='One newest ticket per device'),
-    H2('Find what is not there', 'gaps'),
+    H2('Missing data: find what is not there', 'gaps'),
     P('Averages never mention missing data. West’s access point lost power for twelve hours and sent nothing. In a table, nothing looks like nothing: there are simply fewer rows. To see a hole you need a list of what **should** exist, and then a left join from that list.'),
     P('A recursive query can write the list. It starts with one hour and keeps adding the next until it is told to stop.'),
     SQL(FILL, title='A calendar to hold the data against', about='Rows with NULL are hours that should have a reading. Widen the range to see the whole outage.'),
@@ -130,7 +130,7 @@ blocks = [
     GROUP BY kind, from_hour
     ORDER BY kind, from_hour;
     ''', title='When is the network busy?', about='Four buckets of six hours. Change 6 to 3 for a finer picture. Why is device 8 left out?'),
-    H2('Follow a hierarchy', 'recursion'),
+    H2('Recursive queries: follow a hierarchy', 'recursion'),
     P('The staff table stores each person’s manager. One join finds the manager, two joins the manager’s manager. Nobody knows in advance how many levels there are, so the query has to walk. A recursive CTE has a starting row, a step that uses the rows found so far, and it ends when a step finds nothing new.'),
     SQL('''
     WITH RECURSIVE tree(id, name, level, path) AS (
@@ -141,7 +141,7 @@ blocks = [
     )
     SELECT level, path FROM tree ORDER BY path;
     ''', title='Who reports to whom', about='Folders, comment threads, parts lists and network routes have the same shape. If the data could contain a loop, add `WHERE level < 20`.'),
-    H2('Turn rows into columns', 'pivot'),
+    H2('Pivot: turn rows into columns', 'pivot'),
     P('People read tables across. Databases store them down. `CASE` inside an aggregate, or the shorter `FILTER` clause, moves one value of a column into a column of its own.'),
     SQL('''
     SELECT s.name AS site,

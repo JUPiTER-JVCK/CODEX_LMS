@@ -30,7 +30,7 @@ blocks = [
         ('during Monday’s shift', 'State the period, including the time zone in the actual report.'),
         ('among completed requests', 'Make excluded timeouts visible and give their count alongside the statistic.'),
     ]),
-    H2('Who never made it into the sample?', 'selection'),
+    H2('Selection bias: who never made it into the sample?', 'selection'),
     P('A city places a survey link on the last screen of a journey planner. Of 200 respondents, 180 say they found the route they needed. The headline “90 per cent of travellers found a route” sounds precise. Follow one traveller who entered a destination, watched the search time out and closed the app. At which point could that person have answered the survey?'),
     P('Draw three circles on paper. The outer one represents everyone who tried the planner. Inside it are the people who reached the final screen. Inside that group are the people who chose to answer. The fraction 180 divided by 200 describes the innermost circle. Moving the conclusion outwards requires an argument about how the other people differ.'),
     P('Suppose exactly 500 people started, with one attempt each. We know the answers for 200. If every missing person failed, the proportion succeeding is 180 out of 500, or 36 per cent. If all 300 missing people succeeded, it is 480 out of 500, or 96 per cent. These are limits on what those responses alone establish, assuming truthful reporting. They are deliberately wide.'),
@@ -68,7 +68,7 @@ blocks = [
     P('The empty bins matter. A category list that drops them would put the last dot next to the others. Change the final reading to 19 in the code and compare with the slider. Then select the four Anscombe samples. Describe the curve, the unusual point or the vertical stack before looking at any summaries.'),
     WIDGET('dsstats'),
     P('''Anscombe’s quartet has four datasets with nearly the same means, variances, Pearson correlations and fitted straight lines. Scatter plots show a curve, a high-leverage point or an outlier. Report the distribution and plot the pairs before interpreting a single correlation.'''),
-    H2('How a measurement changes the story', 'measurement-error'),
+    H2('Measurement error: how a measurement changes the story', 'measurement-error'),
     P('A speed sensor reports a journey as taking exactly ten minutes. The timetable promises a journey of ten minutes or less. Is that a success? A stopwatch rounded to the nearest minute could have measured ten minutes and twenty seconds. A display that always rounds upwards would have shown eleven for the same journey. Before judging performance we need to know how the number was created.'),
     P('Consider four trips lasting 599, 600, 601 and 620 seconds. Two meet the six-hundred-second promise. Rounding each duration to the nearest minute first gives ten minutes for all four. The resulting dashboard doubles the apparent success rate. Try moving the threshold away from a round number and watch where the disagreement moves.'),
     RUN('''
@@ -101,7 +101,7 @@ blocks = [
         '''),
     P('Nearest rank takes the ceiling of `p × n` and counts from one. Other packages interpolate between adjacent observations. Record which convention your graph uses. A monthly percentile also cannot in general be recovered by averaging daily percentiles. Keep the distribution or an appropriate mergeable summary.'),
     CALLOUT('tip', 'Read a plot with a partner', 'Give one person only the 95th percentile and the other only the slowest time. Ask each whether to investigate a complaint about one very slow request. Then reveal the count of observations and the fraction that timed out.'),
-    H2('When every group improves and the average worsens', 'mix'),
+    H2('Simpson’s paradox: every group improves and the average worsens', 'mix'),
     P('Two versions of a server handle small thumbnails and large photos. A takes 20 ms for thumbnails and 100 ms for photos. B saves 10 ms on either size. An engineer sees 28 ms on A and 82 ms on B. Did the arithmetic fail?'),
     WIDGET('dsmix'),
     P('B received mostly large files. The weighted mean is `(10 × 10 + 90 × 90) / 100 = 82`. A received mostly small files. Its mean is `(90 × 20 + 10 × 100) / 100 = 28`. This reversal is an example of Simpson’s paradox. Choose **Match workloads**. The difference returns to 10 ms.'),
@@ -112,7 +112,7 @@ blocks = [
         ['What about equal traffic of both sizes?', '50% small and 50% large', '50 ms'],
     ]),
     P('A comparison on a common mix is called standardisation here. It still assumes the group means transfer. If B was tested on a quiet network and A in rush hour, matching sizes alone cannot isolate the software change. Random assignment within size groups would make a causal comparison more credible.'),
-    H2('How uncertain is the centre?', 'resampling'),
+    H2('The bootstrap: how uncertain is the centre?', 'resampling'),
     P('Use three values small enough to enumerate. Draw three requests with replacement from 10, 10 and 40. Each position can pick any of the three original records, including either of the two distinct tens. That gives 27 equally likely ordered draws.'),
     RUN('''
     from itertools import product
@@ -138,7 +138,7 @@ blocks = [
     ]),
     P('The second procedure exposes how strongly the answer depends on which passengers joined the survey. With only two people it cannot produce a dependable interval for the whole city. The small example makes the difference between the two procedures visible without requiring a simulation.'),
     P('For a larger study decide first whether you want a typical passenger or a typical journey. A frequent traveller may deserve more weight in the second question. If the uncertainty you want to capture comes from sampling passengers, draw passengers and keep their measurements together. If delays affect everyone on the same day, a shared day can create another source of dependence. Describe both sources before choosing how to resample.'),
-    H2('Did the new route actually help?', 'causal-comparison'),
+    H2('Cause and effect: did the new route actually help?', 'causal-comparison'),
     P('A bus operator changes a route on Monday. Average journey time falls from 32 minutes the week before to 26 minutes the week after. The operator claims a six-minute saving. Think of a second event that could have happened on Monday. School holidays began. Even the old route might have been faster on quieter streets.'),
     P('The missing quantity is the journey time the same passengers would have experienced that week if the operator had kept the old route. We cannot observe both histories for the same trip. We can look for another route exposed to similar changes in traffic whose timetable stayed fixed.'),
     TABLE(['Route', 'Before', 'After', 'Change'], [
