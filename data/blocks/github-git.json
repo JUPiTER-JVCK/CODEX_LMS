@@ -20,7 +20,7 @@
   "t": "code",
   "lang": "ascii",
   "attrs": {},
-  "code": "  ⟪c:working tree⟫               ⟪y:staging area (index)⟫           ⟪g:repository (history)⟫\n  the files you edit            what the next commit will contain    commits, forever\n\n       │   git add file ───────────▶ │                                    │\n       │                             │   git commit ────────────────────▶ │\n       │ ◀──────────────── git restore --staged                           │\n       │ ◀───────────────────────────────────────── git restore file      │",
+  "code": "  ⟪c:working tree⟫               ⟪y:staging area (index)⟫           ⟪g:repository (history)⟫\n  the files you edit            what the next commit will contain    commits, forever\n\n       │   git add file ───────────▶ │                                    │\n       │                             │   git commit ────────────────────▶ │\n       │                             │ ◀──────────── git restore --staged │\n       │ ◀──────── git restore file  │                                    │",
   "line": 438
  },
  {
