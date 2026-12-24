@@ -16,7 +16,7 @@
   "blocks": [
    {
     "t": "p",
-    "text": "You will version a tiny script from scratch and practice the entire everyday git loop against a \"remote\" that is only a folder on your disk, so nothing needs a network or an account. The same commands work unchanged against GitHub later.",
+    "text": "You will version a tiny script from scratch and practise the entire everyday git loop against a \"remote\" that is only a folder on your disk, so nothing needs a network or an account. The same commands work unchanged against GitHub later.",
     "line": 1123
    },
    {

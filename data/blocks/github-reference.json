@@ -223,7 +223,7 @@
    },
    {
     "f": "--stat",
-    "d": "Summarize changes per file."
+    "d": "Summarise changes per file."
    }
   ],
   "examples": [
@@ -672,7 +672,7 @@
   "how": [
    {
     "t": "p",
-    "text": "`git merge branch` finds the common ancestor of the two branches and combines the changes made on each side. If the current branch has not moved since the other branch split off, git simply moves the pointer forward (a **fast-forward**). Otherwise it creates a **merge commit** with two parents. If both sides changed the same lines, git stops with a **conflict** and marks the file for you to resolve by hand (see below).",
+    "text": "`git merge branch` finds the common ancestor of the two branches and combines the changes made on each side. If the current branch has not moved since the other branch split off, git simply moves the pointer forward (a **fast-forward**). Otherwise it creates a **merge commit** with two parents. If both sides changed the same lines, git stops with a **conflict** and marks the file for you to resolve by hand (see [Resolving a merge conflict](#github/resolving-a-merge-conflict)).",
     "line": 1
    }
   ],
@@ -735,7 +735,7 @@
   "how": [
    {
     "t": "p",
-    "text": "`git clone` creates a new folder, copies every commit and branch from the source, checks out the default branch and records the source as the remote named `origin`. The URL can be `https://...`, `git@host:user/repo.git` (SSH, see [Remote access with SSH](#ssh)) or a plain path on disk, which makes it easy to practice offline.",
+    "text": "`git clone` creates a new folder, copies every commit and branch from the source, checks out the default branch and records the source as the remote named `origin`. The URL can be `https://...`, `git@host:user/repo.git` (SSH, see [Remote access with SSH](#ssh)) or a plain path on disk, which makes it easy to practise offline.",
     "line": 1
    }
   ],
