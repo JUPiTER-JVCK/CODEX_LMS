@@ -168,7 +168,7 @@ blocks = [
     P('Finally imagine the caretaker has cancelled the class in the meantime. The late reply still belongs to the original task, but receiving it should never reopen a cancelled request. A useful test of a recovery procedure is to deliver every recorded event a second time and check that completed or cancelled work stays settled.'),
     H2('Hooks, MCP and skills', 'mcp'),
     P('Claude Code hooks can act at SessionStart, PreToolUse, PostToolUse, PermissionRequest and Stop. Use a pre-hook to validate or deny a tool request, a post-hook to sanitise results, and Stop to check completion. A deterministic policy is repeatable for the same inputs. A model-generated recommendation must pass through it.'),
-    P('In the Model Context Protocol, a host manages clients and each client connects to a server. The server exposes tools, resources and prompts using JSON-RPC 2.0 over stdio or Streamable HTTP. Discover what is available with tools/list, then use tools/call only after local authorisation. A skill is procedural knowledge described by SKILL.md, with material loaded progressively. MCP supplies connections and operations; skills explain which steps to take.'),
+    P('With MCP, the Model Context Protocol, your application is the host, and it runs one client for each server: the client lists the server’s tools (`tools/list`) and, once your own checks allow it, calls one (`tools/call`). The next chapter, [MCP](#ai-mcp), shows who talks to whom and what the messages look like. A skill is procedural knowledge described by SKILL.md, with material loaded progressively. MCP supplies connections and operations; skills explain which steps to take.'),
     WIDGET('aihookmcp'),
     H2('How does an agent know when to stop?', 'progress-test'),
     P('The inventory service reports “count unavailable” for West. The assistant calls it again, gets the same reply and tries a third time with the building name in lower case. Every call produces another entry in the transcript. Has the investigation advanced?'),
@@ -179,12 +179,6 @@ blocks = [
     P('For the caretaker, a good partial answer might read “East has two working spares available. West has yet to finish its count, so I can’t confirm six for the class. The next count is due at ten.” Include that last sentence only if the service supplied the time. This response preserves a verified fact, identifies the unresolved decision and explains when another attempt could help.'),
     P('Test the same sequence with an explicit zero for West. Now both counts are known. A shortfall is a complete finding, even though it is disappointing. An agent that keeps searching until it can say yes has misunderstood the goal.'),
     H2('Practice', 'practice'),
-    RUN('''
-    import json
-
-    frame = {"jsonrpc":"2.0", "id":2, "method":"tools/list"}
-    print(json.dumps(frame, sort_keys=True))
-    '''),
     EX('ai-agents-ex-pair', 'Collect the first matching result', 'py',
        'Given expected call IDs and a list of (ID, count) replies, return the counts in request order. Ignore unknown IDs and repeats. Use None for a pending reply and keep real zeros.',
        '''
@@ -229,7 +223,7 @@ blocks = [
     P('Next: [MCP](#ai-mcp), one plug for every tool. Then [AI Systems](#ai-systems) builds bounded runtimes around all of it.'),
 ]
 CHAPTER = chapter('ai-agents', 'AI Agents: Loops, Tools, Memory and Policy',
-                  'Run an agent loop with explicit capabilities and stopping rules.', 'ai-apis', 105,
+                  'Run an agent loop with explicit capabilities and stopping rules.', 'ai-apis', 70,
                   ['Dispatch validated tool requests', 'Compare skills and MCP', 'Checkpoint without carrying permissions forward'],
                   blocks, [('tool schema', 'a machine-readable description of the input a tool accepts'),
                            ('dispatch', 'routing a validated and permitted request to its implementation'),

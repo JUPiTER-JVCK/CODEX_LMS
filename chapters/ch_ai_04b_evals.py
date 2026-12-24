@@ -33,7 +33,15 @@ blocks = [
     P('With thirty cases the two ranges overlap almost completely. You have learned nothing yet. The lab shows the same with many repetitions. Set the real difference to 7 points and look how often a test with 40 trials notices.'),
     WIDGET('statsim', mode='ab', title='How many cases do you need?', about='A is your old prompt, B the new one. Find the number of trials at which a real improvement of 5 points is noticed eight times out of ten.', base=0.8, lift=0.07, n=40),
     H3('Compare case by case'),
-    P('There is a way to get more out of the same thirty cases. Both versions answered the **same** questions, so look only at those where they differ. If the change did nothing, a difference is as likely to go one way as the other, like a coin.'),
+    P('There is a way to get more out of the same cases. Both versions answered the **same** questions, so put the two results for each question side by side. Take a larger set, from the inventory assistant of [AI Systems](#ai-systems/replay), which counts spare monitors at two sites, East and West. The old version passes 80 out of 100 classroom enquiries and a candidate passes 84. Would you ship it? The totals hide how much moved.'),
+    TABLE(['Old result', 'Candidate result', 'Tasks'], [
+        ['Pass', 'Pass', '72'],
+        ['Pass', 'Fail', '8'],
+        ['Fail', 'Pass', '12'],
+        ['Fail', 'Fail', '8'],
+    ]),
+    P('Read down the first column to recover the old eighty. Read down the second for the new eighty-four. Twelve fixes and eight regressions produce a gain of four. A different candidate could fix four cases without losing any. Both would have the same headline result and very different review lists.'),
+    P('Only the questions on which the two versions differ can tell them apart. If the change did nothing, a difference is as likely to go one way as the other, like a coin.'),
     RUN('''
     from math import comb
 
@@ -45,42 +53,25 @@ blocks = [
     print("new wins 3, old wins 1: ", f"{sign_test(3, 1):.2f}")
     print("new wins 9, old wins 1: ", f"{sign_test(9, 1):.3f}")
     print("new wins 40, old wins 31:", f"{sign_test(40, 31):.2f}")
-    '''),
-    P('Nine against one is convincing. Forty against thirty-one is not, although forty sounds like a lot. And whatever the test says, read the cases that got worse. One of them may be the one that matters.'),
-    H2('Compare two releases on the same questions', 'paired-review'),
-    P('The old assistant passes 80 out of 100 classroom enquiries. A candidate passes 84. Would you ship it? Before looking at the totals, put the two results for each enquiry side by side. A task can move in either direction. The totals hide how much movement occurred.'),
-    TABLE(['Old result', 'Candidate result', 'Tasks'], [
-        ['Pass', 'Pass', '72'],
-        ['Pass', 'Fail', '8'],
-        ['Fail', 'Pass', '12'],
-        ['Fail', 'Fail', '8'],
-    ]),
-    P('Read down the first column to recover the old eighty. Read down the second for the new eighty-four. Twelve fixes and eight regressions produce a gain of four. A different candidate could fix four cases without losing any. Both would have the same headline result and very different review lists.'),
+    print("new wins 12, old wins 8: ", f"{sign_test(12, 8):.2f}")
+    ''', 'new wins 3, old wins 1:  0.62\nnew wins 9, old wins 1:  0.021\nnew wins 40, old wins 31: 0.34\nnew wins 12, old wins 8:  0.50'),
+    P('Nine against one is convincing. Forty against thirty-one is not, although forty sounds like a lot. Twelve against eight, from the table above, is not either: a fair coin splits at least that unevenly half of the time. And whatever the test says, read the cases that got worse. One of them may be the one that matters.'),
     P('Start with the eight regressions. Suppose seven involve a missing West response. The candidate has learned to provide a confident total from East alone. The twelve improvements might all be better spelling of building names. Counting these outcomes equally expresses a value judgement. Decide which failures block release before seeing which version benefits.'),
     H3('What belongs in the next evaluation?'),
     P('Keep a small permanent set of cases representing each confirmed failure mechanism. Vary the site, quantities and wording so that the candidate cannot pass simply by returning a familiar number. Include a case where zero is a real observation and another where a timed-out lookup produced no observation at all. They should lead to different reports.'),
     P('When the underlying service varies, run repeated trials for both versions under comparable conditions. A pattern that vanishes on the second run deserves a different investigation from a failure reproduced on every replay. Keep fresh examples aside to estimate performance after development. As soon as the team reads a case and tunes the assistant around it, the case has begun teaching the team, even if no model weights changed.'),
     H2('Ask more than once', 'repeat'),
-    P('The same question can get a right answer today and a wrong one tomorrow. Run every case several times. Then you can ask two different questions: how often is it right on average, and how often is it right **every time**? For something that runs unattended, only the second counts.'),
+    P('The same question can get a right answer today and a wrong one tomorrow. Run every case several times, for example three. Then you can ask different questions: how often is it right on average, does it get there at least once, and is it right **every time**? A task with the outcomes pass, fail, pass looks promising if someone can inspect the alternatives and choose a good one. For something that runs unattended, only the last question counts.'),
+    P('The lab holds recorded trials of four tasks of the inventory assistant. Change just the passing rule in this panel.'),
+    WIDGET('aieval'),
+    P('For the first three columns, Count, Resume and Decline each succeed at least once. Only Count succeeds every time. Each task contributes one vote. The table describes these specific trials. With a small, hand-selected suite, its pass rate is a regression signal and a poor estimate of production traffic.'),
+    H3('What if the trials were independent?'),
     RUN('''
     for p in [0.99, 0.95, 0.90, 0.80]:
         print(f"right {p:.0%} of the time: all of 10 runs right {p ** 10:4.0%}, at least one of 3 right {1 - (1 - p) ** 3:.1%}")
     '''),
     P('An agent with ten steps, each 95% reliable, finishes without a mistake six times out of ten. That is why checking and correcting along the way is worth more than a slightly better model.'),
-    H2('Grade reliability separately from possibility', 'trials'),
-    P('Run three trials per task. A task with outcomes pass, fail, pass looks promising if someone can inspect alternatives and choose a good one. It looks risky if a scheduled job must succeed unattended every time. Change just the passing rule in this panel.'),
-    WIDGET('aieval'),
-    P('For the first three columns, Count, Resume and Decline each succeed at least once. Only Count succeeds every time. Each task contributes one vote. The table describes these specific trials. With a small, hand-selected suite, its pass rate is a regression signal and a poor estimate of production traffic.'),
-    H3('What if the trials were independent?'),
-    RUN('''
-    p = 0.8
-    for k in (1, 3, 5):
-        any_pass = 1 - (1 - p) ** k
-        all_pass = p ** k
-        print(k, round(any_pass, 4), round(all_pass, 4))
-    ''', '1 0.8 0.8\n3 0.992 0.512\n5 0.9997 0.3277'),
-    P('These probabilities assume independent trials with the same chance of success. A broken catalogue shared by all five workers can make them fail together. Keep new tasks apart from examples used to tune prompts, preserve failing traces, and review a sample of both passes and failures by hand.'),
-    P('Compare the task and trial vocabulary in [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) with the execution patterns in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). Follow the parent IDs in the [OpenTelemetry trace guide](https://opentelemetry.io/docs/concepts/signals/traces/) to sketch the coordinator and its workers.'),
+    P('The more runs, the less often all of them are right and the more often at least one is: at 80%, all of five runs are right only a third of the time, and at least one of five almost always. These numbers assume independent runs with the same chance of success. A broken catalogue that every run reads can make them fail together. Keep the traces of the runs that failed.'),
     H2('A model as judge', 'judge'),
     P('For free text you can let another model grade. It is fast and never tired, and it has habits: it likes long answers, it likes the first of two, it likes text that sounds like its own. Treat it as a new employee. Before you trust it, let it grade fifty answers that you have graded yourself, and compare.'),
     RUN('''
@@ -105,7 +96,7 @@ blocks = [
         ['Hide the author', 'never say which answer comes from the new version'],
     ]),
     H2('Debug a grader that rewards the wrong answer', 'grader'),
-    P('A fixture expects a count of seven. A quick substring test passes “There are 17 monitors” and “There are seven monitors” can fail it. Instead, ask the adapter for a structured observation and compare the value with the reference data. Run this check in both languages and change one result at a time.'),
+    P('A grader can be a program, and a program can be fooled. The inventory fixture with East = 5 and West = 2 expects a count of seven. A quick substring test passes “There are 17 monitors” and “There are seven monitors” can fail it. Instead, ask the adapter for a structured observation and compare the value with the reference data. Run this check in both languages and change one result at a time.'),
     TRY('Catch a lucky guess',
         '''
         east = 5
@@ -130,6 +121,7 @@ blocks = [
         '''),
     P('Add West to the source list. The check accepts the answer, yet a model could have invented both names. In a stronger test take the evidence list from successful tool spans recorded by the host. Separate result accuracy, policy compliance and cost. One weighted score can hide a failure on the most important dimension.'),
     CALLOUT('tip', 'Calibrate the grader', 'Keep one known good run and at least two intentionally flawed ones. Try a right count with a missing lookup and a wrong count with both lookups. If either passes, improve the grader before comparing releases.'),
+    P('A right count with a missing lookup has to fail. That does not break the rule to [judge the result and not the path](#ai-evals/define): a missing lookup is missing evidence, not a different way to the answer.'),
     H2('More than right or wrong', 'cost'),
     P('A version that is right 2% more often and costs five times as much may be a bad trade. Record the time, the tokens and the price with every run, and divide by the number of tasks **solved**, not attempted. A cheap model that needs three attempts and a person to clean up afterwards is not cheap.'),
     EX('aiev-ex-cost', 'Cost per solved task', 'py',
@@ -208,8 +200,8 @@ blocks = [
 ]
 
 CHAPTER = chapter('ai-evals', 'Evaluating AI: Is It Good, Is It Better?',
-                  'Turn “looks better” into a number, and know how far to trust that number.', 'ai-systems', 95,
-                  ['Write a criterion two people apply alike', 'Compare two versions with an interval and a paired test', 'Calibrate a model used as judge', 'Report reliability and cost per solved task'],
+                  'Turn “looks better” into a number, and know how far to trust that number.', 'ai-systems', 63,
+                  ['Write a criterion two people apply alike', 'Compare two versions with an interval and a paired test', 'Calibrate a model used as judge', 'Catch a grader that passes a wrong answer', 'Report reliability and cost per solved task'],
                   blocks, [('evaluation', 'a repeatable test of a system on a fixed set of cases'),
                            ('held-out set', 'cases that are not used while tuning'),
                            ('paired comparison', 'comparing two versions on the same cases, case by case'),

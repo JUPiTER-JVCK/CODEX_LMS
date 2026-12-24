@@ -24,7 +24,7 @@ blocks = [
         ['Cancelled after East', 'Stop dispatch and mark cancelled', 'Start a second tool after cancellation'],
         ['Resume after saving East', 'Read the saved observation once', 'Count East twice on restart'],
     ]),
-    P('A live provider can vary. Replace it with a sequence of recorded decisions to test the host. Then do the reverse experiment by keeping the tasks and tools fixed while varying the model. The first lets you isolate a control-flow bug. The second measures how often a model chooses useful actions.'),
+    P('A live provider can vary. Replace it with a sequence of recorded decisions to test the host. Then do the reverse experiment by keeping the tasks and tools fixed while varying the model. The first lets you isolate a control-flow bug. The second measures how often a model chooses useful actions. [Evaluating AI](#ai-evals) takes up repeated trials, and [a grader that can be fooled](#ai-evals/grader).'),
     H2('Build a minimal SDK', 'sdk'),
     P('Write a provider adapter that returns a typed decision. Map operation names to handlers in a tool registry. Put checked hooks between decision and dispatch. Give the run a turn limit backed by a durable state store. A streamed provider call must honour cancellation. A retry needs an idempotency strategy before repeating operations. Claude Agent SDK supplies a runtime with tools and permission controls; the Anthropic API SDK gives lower-level access to model requests. Choose the layer according to what your application must control.'),
     RUN('''
@@ -103,7 +103,7 @@ blocks = [
         print(east, west, elapsed(east, west))
     ''', '500 800 1100\n100 800 1100\n500 400 800'),
     P('Saving 400 milliseconds at East makes no difference to this visitor. Saving the same amount at West improves the result by only 300 milliseconds because East now finishes last. Engineering time is better spent after drawing the dependencies than after sorting a list of individual durations.'),
-    P('A coordinator spends 40 ms preparing a request. Two independent workers take 80 and 140 ms. A final step needs both results and takes 20 ms. Draw a horizontal line for each worker starting at 40. The faster worker can finish 60 ms later than expected before it delays the final step.'),
+    P('A drawing shows the slack. In a shorter job a coordinator spends 40 ms preparing a request. Two independent workers take 80 and 140 ms. A final step needs both results and takes 20 ms. Both worker lines start at 40. The faster worker can finish 60 ms later than expected before it delays the final step.'),
     ASCII('''
     work         each block = 10 ms
     prepare      ████                  0–40 ms
@@ -111,14 +111,7 @@ blocks = [
     West             ██████████████   40–180 ms
     combine                        ██ 180–200 ms
     '''),
-    RUN('''
-    prepare, combine = 40, 20
-    for east, west in [(80, 140), (120, 140), (180, 140)]:
-        serial = prepare + east + west + combine
-        parallel = prepare + max(east, west) + combine
-        print(serial, parallel, serial - parallel)
-    ''', '280 200 80\n320 200 120\n380 240 140'),
-    P('The last column is time saved in this ideal schedule. The slowest branch determines the wait. Queueing, connection setup and rate limits can eat into that saving. Reducing elapsed time leaves the number of model tokens unchanged if each worker still receives and produces the same text.'),
+    P('This is an ideal schedule. Queueing, connection setup and rate limits can eat into the time that running in parallel saves. Reducing elapsed time leaves the number of model tokens unchanged if each worker still receives and produces the same text.'),
     H3('When more workers make the answer later'),
     P('Suppose each independent site has a nine in ten chance of replying within one second. To finish a report requiring both sites in that time, both must succeed. The chance is 0.9 × 0.9, or 81 per cent, ignoring overhead. Ten such sites give about 35 per cent. Adding workers can increase the chance of waiting for at least one slow result.'),
     P('Shared queues or a common service interruption break the independence assumption. Measure whole requests as well as individual tools. If the product allows partial reports, name the missing sites and show when each observation was taken. A faster answer that quietly treats an absent site as zero has changed the question.'),
@@ -127,7 +120,7 @@ blocks = [
     H2('Make decisions observable', 'observability'),
     P('A trace records related actions in timestamped spans. Use OpenTelemetry GenAI attributes where supported for model, usage and operation, then attribute latency and estimated cost to model calls and tools. Redact prompts and credentials by default. Review actual outbound data as in [Incident Triage](#itp-triage/assistant). Deterministic evals compare decisions, emitted results, limits and refusal traces with a fixture, so regressions appear before a deployment.'),
     H3('Read a trace like a receipt'),
-    P('The root span covers the request. Child spans have their own start and end times and a parent ID. In the example above a trace with one 200 ms root and four children totalling 280 ms is consistent. Summing every duration counts overlapping work and the enclosing request again.'),
+    P('The root span covers the request. Child spans have their own start and end times and a parent ID. In the drawing of the [critical path](#ai-systems/critical-path), a trace with one 200 ms root and four children totalling 280 ms is consistent. Summing every duration counts overlapping work and the enclosing request again.'),
     TABLE(['Record', 'Use', 'Keep out of the ordinary trace'], [
         ['Trace ID, span ID, parent ID', 'Reconstruct the path across workers', 'Raw user identity'],
         ['Model revision and prompt version', 'Reproduce a quality change', 'The full private prompt'],
@@ -184,13 +177,13 @@ blocks = [
             H3('Test error paths'), P('Use fixtures for blocked calls, cancellation, a timeout and a completed run. Verify that a checkpoint records outcomes and can resume without repeating committed work.'),
             H3('Inspect the trace'), P('Compare the trace for a sequential task with one that has two independent workers. Record costs and latency without exporting prompt contents.')),
     H2('See it for real: SDK and telemetry', 'real'),
-    P('Read the [Claude Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview), [subagents](https://code.claude.com/docs/en/sub-agents), [monitoring and usage](https://code.claude.com/docs/en/monitoring-usage), the [Claude Help Center](https://support.claude.com/en) and the [A2A specification](https://a2a-protocol.org/latest/specification/).'),
+    P('Read the [Claude Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview), [subagents](https://code.claude.com/docs/en/sub-agents), [monitoring and usage](https://code.claude.com/docs/en/monitoring-usage), the [Claude Help Center](https://support.claude.com/en) and the [A2A specification](https://a2a-protocol.org/latest/specification/). [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) describes the execution patterns. Follow the parent IDs in the [OpenTelemetry trace guide](https://opentelemetry.io/docs/concepts/signals/traces/) to sketch the coordinator and its workers.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
     P('Next: [Evaluating AI](#ai-evals). Is the system good, and is the new version better? Review [AI APIs](#ai-apis) for the wire and [Agents](#ai-agents) for permission gates.'),
 ]
-CHAPTER = chapter('ai-systems', 'AI Systems: Runtimes, Harnesses and Evaluation',
-                  'Coordinate agents while preserving limits, authority and evidence.', 'ai-agents', 120,
-                  ['Build a bounded SDK loop', 'Compare orchestration and protocols', 'Evaluate redacted traces'],
+CHAPTER = chapter('ai-systems', 'AI Systems: Runtimes, Harnesses and Traces',
+                  'Coordinate agents while preserving limits, authority and evidence.', 'ai-agents', 58,
+                  ['Build a bounded SDK loop', 'Compare orchestration and protocols', 'Read a redacted trace'],
                   blocks, [('critical path', 'the longest chain of dependent work that sets the earliest possible finish'),
                            ('evaluation fixture', 'a repeatable task with specified initial conditions and evidence'),
                            ('grader', 'a rule or reviewer that scores an observed outcome against a criterion'),

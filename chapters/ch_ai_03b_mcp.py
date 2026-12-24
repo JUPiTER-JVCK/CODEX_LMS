@@ -58,7 +58,7 @@ blocks = [
     ]),
     P('Notice what is missing. The server never talks to the model. It answers questions from a client, and the application decides what of the answer the model gets to see. This is also where safety lives: in the application, not in the protocol.'),
     H2('Three messages', 'messages'),
-    P('Messages are JSON-RPC: a request has a method, parameters and a number, and the answer carries the same number. Step through a complete exchange.'),
+    P('Messages are JSON-RPC 2.0: a request has a method, parameters and a number, and the answer carries the same number. A local server exchanges them over standard input and output, called stdio, and a remote one over Streamable HTTP. Step through a complete exchange.'),
     SEQ('A question about latency', [('Model', 'proposes'), ('Application', 'with an MCP client'), ('Server', 'owns the database')], [
         (1, 2, 'req', 'tools/list', 'The application asks what the server can do. Every request states the protocol version and the client’s abilities in a field called `_meta`. There is no login and no session to set up first.'),
         (2, 1, 'data', 'latency(device, day), …', 'Names, descriptions and a JSON Schema for the arguments, together with a hint how long the list may be cached.'),
@@ -81,7 +81,7 @@ blocks = [
         ['The server could not perform the lookup', 'Tool result reports an error', 'Give a bounded explanation and decide whether another attempt helps'],
         ['The connection closed', 'No matched response', 'Mark the outcome unknown and reconcile any effects'],
     ]),
-    P('Read the [MCP tool specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) alongside [Claude tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview). Find the field that links each response to its request. The Python exercise below uses a deliberately small JSON-RPC fixture with a simplified result shape.'),
+    P('Read the [MCP tool specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) alongside [Claude tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview). Find the field that links each response to its request. The exercise on a JSON-RPC request under [Practice](#ai-mcp/practice) uses a deliberately small fixture with a simplified result shape.'),
     H2('A server in thirty lines', 'by-hand'),
     P('A local server is a program that reads one JSON message per line from standard input and writes one per line to standard output. This one has a single tool. Read it from the bottom: three methods, one table of tools.'),
     RUN(SERVER + '''
@@ -204,7 +204,7 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
     P('For servers reached over HTTP the protocol uses OAuth: the client gets a token that is valid for this one server, and the server must refuse tokens made for another. Do not write that part yourself.'),
     H2('Practice', 'practice'),
     EX('ai-agents-ex-rpc', 'Dispatch a read-only JSON-RPC request', 'py',
-       'For tools/list, show the enabled fixture operations. For tools/call, accept only count with an items list. Return JSON-RPC errors -32601 for an unknown method or operation and -32602 for invalid arguments.',
+       'For tools/list, show the enabled fixture operations. For tools/call, accept only count with an items list. Return JSON-RPC errors -32601 for an unknown method or operation and -32602 for invalid arguments. The fixture leaves out the protocol version that a real request carries.',
        '''
        def dispatch(request):
            result = {"jsonrpc":"2.0", "id":request.get("id")}
@@ -252,7 +252,7 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
 ]
 
 CHAPTER = chapter('ai-mcp', 'MCP: Give a Model Your Tools',
-                  'Write a tool server by hand, then with the official package, and design tools a model can use.', 'ai-agents', 90,
+                  'Write a tool server by hand, then with the official package, and design tools a model can use.', 'ai-agents', 54,
                   ['Explain the roles of host, client and server', 'Write and test an MCP server', 'Design tool names, descriptions and errors for a model', 'List what a malicious server could do'],
                   blocks, [('MCP', 'a protocol through which applications offer tools and documents to models'),
                            ('host', 'the application that contains the model connection and the MCP clients'),
