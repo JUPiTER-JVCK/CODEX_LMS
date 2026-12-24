@@ -11,7 +11,7 @@
   "E042": "explained (zsh-basics/layers), transcript unchanged. Run: zsh 5.9 started as -zsh on a pseudo-terminal answers -zsh to echo $0. The other half of E042 (two values of PATH) is one simulated and one real Mac; nothing to correct.",
   "E043": "gone since Task 3.5, checked: no card of the chapter says it any more.",
   "E044": "fixed (zsh-basics, globbing table and the hint of Predict, then check). zshexpn(1) of 5.9 names brace expansion last of its group of five. zsh 5.9: a=1 b=3; echo {$a..$b} prints 1 2 3, and i=1; echo $((i++)){a,b} prints 1a 1b; bash prints {1..3} for the first.",
-  "E340": "fixed, more narrowly than the erratum says (zsh-basics/expansion). Run in zsh 5.9: echo \"$((i++))-$i\" prints 1-2 and echo \"$((i+1))${i::=5}$(echo $i)\" prints 255 with i=1, so parameters, commands and arithmetic (4 to 6) are one pass from left to right. Process substitution is NOT in that pass: in ${i::=5}<(echo $i) the command still sees i=1. Braces come after: $((i++)){a,b} prints 1a 1b. zshexpn(1) also puts the removal of quotes after brace expansion and before filename expansion and globbing, so quote removal moved from step 10 to step 8 (from the manual only; a run cannot show it). Steps 1 to 7 keep their numbers. The correction stands in two commits."
+  "E340": "fixed, more narrowly than the erratum says (zsh-basics/expansion). Run in zsh 5.9: echo \"$((i++))-$i\" prints 1-2 and echo \"$((i+1))${i::=5}$(echo $i)\" prints 255 with i=1, so parameters, commands and arithmetic (4 to 6) are one pass from left to right. Process substitution is NOT in that pass: in ${i::=5}<(echo $i) the command still sees i=1. Braces come after: $((i++)){a,b} prints 1a 1b. zshexpn(1) also puts the removal of quotes after brace expansion and before filename expansion and globbing, so quote removal moved from step 10 to step 8 (run: echo ~\"root\" prints /root in zsh 5.9, so the quotes are gone before filename expansion, and ~root in bash; found by the second reader). Steps 1 to 7 keep their numbers. The correction stands in two commits."
  },
  "errata_new": [
   {
@@ -37,6 +37,24 @@
    "place": "expansion, extended globs and qualifiers",
    "status": "fixed",
    "text": "The transcript showed only data for print -l *(/) in ~/lab. The Lab Kit (labScript() in src/engine.js), run in zsh 5.9 with an empty HOME, also creates sec, so the command prints data and sec. All other listings of ~/lab in the two chapters match the kit. Found by U01."
+  },
+  {
+   "chapter": "zsh-basics",
+   "place": "output, card printf (now in reference)",
+   "status": "fixed",
+   "text": "\"It behaves the same in every shell\". Run on Linux: printf '%d\\n' 010 prints 10 in zsh 5.9 and 8 in bash and /usr/bin/printf. The card `printf (numbers)` in computers already says so. Card corrected in its own commit; the prose of output says the same."
+  },
+  {
+   "chapter": "zsh-basics",
+   "place": "resolve, card command (now in reference)",
+   "status": "not fixed",
+   "text": "The card says that command skips any alias or function. In zsh it skips builtins as well: command cd / gives \"command not found: cd\", status 127, while bash changes the folder. Run in zsh 5.9 and bash. The card is incomplete, not false."
+  },
+  {
+   "chapter": "computers",
+   "place": "tools, card printf (numbers) (now in reference)",
+   "status": "not fixed",
+   "text": "The card says that printf interprets backslash escapes in the format \"the same way everywhere, including \\x41 for a byte\". Run on Linux: dash, the sh of Ubuntu, prints \\x41 as it is. zsh, bash and /usr/bin/printf know it. Not tried on a Mac, whose sh is another program."
   }
  ],
  "locked": [],
@@ -84,7 +102,9 @@
   "zsh-basics/completion, missing after": "\"The first line after compinit\" is now \"the first of the two zstyle lines\"",
   "zsh-basics/practice, missing before": "E044",
   "zsh-basics/sim, 30% less": "its closing paragraph stands under Key terms and what comes next; read again, nothing else is gone",
-  "zsh-basics, new only, not, unless, must": "limits from the cards; steps 4 to 6 from E340"
+  "zsh-basics, new only, not, unless, must": "limits from the cards; steps 4 to 6 from E340",
+  "second reading": "new exception and leading zero (010, 10, 8) in output and on the card printf: the new erratum; \"almost\" for \"the same\". Braces and ~ from a variable: run in both shells.",
+  "zsh-basics/output, 31% less": "its three cards stand in the reference; read again: what is gone from the section stands on the cards, and the link to computers went with the card printf"
  },
  "ported": {
   "kept from the old branch": "openings (rewritten), Python note, octal prefixes, split paragraphs, E040 to E044, the prose for the cards, the order in History, keys of nano and vim, British spelling, link titles",
@@ -95,5 +115,6 @@
   "man, apropos, whatis and run-help (no manual pages installed)",
   "mobile width and dark theme"
  ],
- "questions": []
+ "questions": [],
+ "second_reading": "R1 to R9 and R11 followed; R10 not followed in the text, recorded under errata_new. See the table at the end of changes/U02b.md."
 }

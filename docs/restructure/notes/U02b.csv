@@ -8,3 +8,4 @@ cmd-nano nano,card,zsh-basics/editors,zsh-basics/editors,changed,"""host name"" 
 zsh-basics-ex-predict-then-check,exercise,zsh-basics/practice,zsh-basics/practice,changed,"E044: the hint says that braces expand into separate words, combined from left to right, not before anything else"
 zsh-basics-pr-a-tidy-zshrc,project,zsh-basics/practice,zsh-basics/practice,changed,British spelling
 456676a6d96a,code,zsh-basics/expansion,zsh-basics/expansion,merged,"Same transcript; print -l *(/) also shows sec, the second folder that the Lab Kit creates"
+cmd-printf printf,card,zsh-basics/output,zsh-basics/reference,changed,"New erratum: printf '%d' 010 prints 10 in zsh and 8 in bash, so ""the same in every shell"" became ""almost the same""; title in a link"

@@ -19,7 +19,7 @@
  ],
  "summary": [
   "A bit is a 0 or a 1, a byte is eight bits, and two hexadecimal digits write one byte exactly.",
-  "The same byte can be a number, a character or part of an instruction; only the program that reads it decides. UTF-8 writes a character in one to four bytes and leaves ASCII text as it was.",
+  "The same byte can be a positive number, a negative number or a character; only the program that reads it decides. UTF-8 writes a character in one to four bytes and leaves ASCII text as it was.",
   "Two's complement stores negative numbers in the same bits, and network protocols send the most significant byte of a number first.",
   "The kernel stands between programs and hardware. A process is a running program that asks the kernel for files and network connections through system calls.",
   "An open file, device, pipe or socket is a small number to a process, its file descriptor; 0, 1 and 2 are standard input, output and error.",
@@ -274,7 +274,7 @@
   },
   {
    "t": "p",
-   "text": "An IPv4 address such as `192.168.1.23` is four octets written in decimal and separated by dots, which is a convenience for people. In hexadecimal the four bytes are `c0 a8 01 17`, and the network sees them as one 32-bit number, `0xc0a80117`. That number is what appears in a packet dump. [Python Basics](#py-basics/bitwise-operators-and-network-masks) puts it together from the four octets, and [Addressing and subnets](#addressing) builds subnetting on it.",
+   "text": "An IPv4 address such as `192.168.1.23` is four octets written in decimal and separated by dots, which is a convenience for people. In hexadecimal the four bytes are `c0 a8 01 17`, and the network sees them as one 32-bit number, `0xc0a80117`. That number is what appears in a packet dump. [Python Basics](#py-basics/bitwise-operators-and-network-masks) puts it together from the four octets, and [Addressing & Subnetting](#addressing) builds subnetting on it.",
    "line": 97
   },
   {
@@ -528,7 +528,7 @@
   },
   {
    "t": "p",
-   "text": "Most of them can sit at the end of a pipeline. There the sign `|` hands the output of one command to the next, which reads it as its standard input, stdin for short ([Streams, Redirection & Pipes](#pipes) explains it in full). `xxd`, `od`, `hexdump`, `bc` and `strings` read stdin when you name no file. `file` does so only when you write `-` in place of the file name, and `printf` never does: it works on its arguments."
+   "text": "Most of them can sit at the end of a pipeline. There the sign `|` hands the output of one command to the next, which reads it as its standard input, stdin for short ([Streams, Redirection & Pipes](#pipes) explains it in full)."
   },
   {
    "t": "p",
@@ -599,7 +599,11 @@
   },
   {
    "t": "p",
-   "text": "To find out what a file holds, `strings` prints every run of at least four printable characters it finds in a binary file, and `file` names the type of the file by examining its contents, not its name. The cards of all these tools are in [Looking at bytes](#computers/ref-tools)."
+   "text": "To find out what a file holds, `strings` prints the runs of at least four printable characters in a binary file, and `file` names the type of the file by examining its contents, not its name."
+  },
+  {
+   "t": "p",
+   "text": "Which of them fit at the end of a pipeline? `xxd`, `od`, `hexdump`, `bc` and `strings` read stdin when you name no file. `file` does so only when you write `-` in place of the file name, and `printf` never does: it works on its arguments. The cards of all these tools are in [Looking at bytes](#computers/ref-tools)."
   },
   {
    "t": "callout",

@@ -25,7 +25,7 @@
   "A command name can be an alias, a reserved word, a function, a builtin or a file in `PATH`. zsh takes the first match in that order, and `type -a` shows them all.",
   "Unlike bash, zsh does not split unquoted variables, counts arrays from 1 and treats a pattern without a match as an error.",
   "Glob qualifiers in parentheses select files by type, age and size.",
-  "Programs see only the variables you export, and a child process cannot change its parent's.",
+  "A program sees a variable only if you export it or set it in front of the command, and a child process cannot change the variables of its parent.",
   "In a new Terminal tab zsh reads `~/.zprofile`, where `PATH` belongs, and then `~/.zshrc`, where options, history, prompt, aliases and completion belong."
  ],
  "file": "06-zsh-basics.gm",
@@ -47,7 +47,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Open Terminal. Every command in the Terminal transcripts is safe to run. Commands that touch `~/lab` assume you built the lab with the Lab Kit in [Setting up your lab](#setup). Reading the output on your own machine is worth more than the output printed here.",
+     "text": "Open Terminal. Every command in the Terminal transcripts is safe to run. Commands that touch `~/lab` assume you built the lab with the Lab Kit in [Setting Up Your Lab](#setup). Reading the output on your own machine is worth more than the output printed here.",
      "line": 1
     }
    ],
@@ -353,7 +353,7 @@
   },
   {
    "t": "p",
-   "text": "`printf` fills a format string with its arguments and uses it again while arguments remain, so `printf '%s\\n' a b c` prints three lines. It adds no newline unless the format contains one, and it behaves the same in every shell, which makes it the right tool for scripts that must also run in bash or `sh`. Always give it a format: `printf \"$var\"` breaks on a `%` in the text, `printf '%s\\n' \"$var\"` does not. The cards are in [Printing text](#zsh-basics/ref-output)."
+   "text": "`printf` fills a format string with its arguments and uses it again while arguments remain, so `printf '%s\\n' a b c` prints three lines. It adds no newline unless the format contains one, and it behaves almost the same in every shell, which makes it the right tool for scripts that must also run in bash or `sh`. (The exception to know: `printf '%d' 010` prints 10 in zsh and 8 in bash, which reads a leading zero as octal.) Always give it a format: `printf \"$var\"` breaks on a `%` in the text, `printf '%s\\n' \"$var\"` does not. The cards are in [Printing text](#zsh-basics/ref-output)."
   },
   {
    "t": "h",
@@ -492,7 +492,7 @@
   },
   {
    "t": "p",
-   "text": "Steps 4 to 6 are not three rounds over the line. zsh goes through each word once, from left to right, and carries out whichever of the three it meets. With `i=1`, `echo \"$((i++))-$i\"` therefore prints `1-2`: the calculation comes first in the word, so it has already raised `i` when zsh reaches `$i`. Brace expansion then works on the finished word."
+   "text": "Steps 4 to 6 are not three rounds over the line. zsh goes through each word once, from left to right, and carries out whichever of the three it meets. With `i=1`, `echo \"$((i++))-$i\"` therefore prints `1-2`: the calculation comes first in the word, so it has already raised `i` when zsh reaches `$i`. Brace expansion comes after that, and only for braces that stand in the line itself."
   },
   {
    "t": "p",
@@ -501,7 +501,7 @@
   },
   {
    "t": "p",
-   "text": "One zsh difference from bash: a `*` that arrives from a variable is **not** globbed, even unquoted (`x='*.txt'; echo $x` prints `*.txt`), unless you ask with `${~x}` or `setopt GLOB_SUBST`.",
+   "text": "One zsh difference from bash: a `*` that arrives from a variable is **not** globbed, even unquoted (`x='*.txt'; echo $x` prints `*.txt`), unless you ask with `${~x}` or `setopt GLOB_SUBST`. Braces and `~` that arrive from a variable stay as they are in both shells: after `x='{a,b}'`, `echo $x` prints `{a,b}`.",
    "line": 397
   },
   {
@@ -790,7 +790,7 @@
   },
   {
    "t": "p",
-   "text": "You assign with `name=value`, with **no spaces around `=`**, and read with `$name`. A variable you want child programs to see must be exported (see [Environment variables](#zsh-basics/env)). Parameter expansion has modifiers for defaults and trimming that you will use constantly; the full set is covered in [Scripting](#scripting).",
+   "text": "You assign with `name=value`, with **no spaces around `=`**, and read with `$name`. A variable you want child programs to see must be exported (see [Environment variables](#zsh-basics/env)). Parameter expansion has modifiers for defaults and trimming that you will use constantly; the full set is covered in [Shell Scripting in zsh](#scripting).",
    "line": 505
   },
   {
@@ -1772,7 +1772,7 @@
   },
   {
    "t": "p",
-   "text": "`export NAME=value` sets a variable and exports it in one step. When you export `PATH`, keep the old value in it, as in `export PATH=\"$HOME/bin:$PATH\"`; without `$PATH` at the end you lose every other folder. To look at the environment, `printenv NAME` prints one variable, and `printenv` alone prints them all. If the variable is not set, `printenv NAME` prints nothing and its exit status is 1. `env` can also run one command with a changed environment: `env LANG=C date` changes one variable, and `env -i` starts from an empty environment. The cards are in [Environment variables](#zsh-basics/ref-env)."
+   "text": "`export NAME=value` sets a variable and exports it in one step. When you export `PATH`, keep the old value in it, as in `export PATH=\"$HOME/bin:$PATH\"`; without `$PATH` at the end you lose every other folder. To look at the environment, `printenv NAME` prints one variable, and `printenv` alone prints them all, as `env` alone does. If the variable is not set, `printenv NAME` prints nothing and its exit status is 1. `env` can also run one command with a changed environment: `env LANG=C date` changes one variable, and `env -i` starts from an empty environment. The cards are in [Environment variables](#zsh-basics/ref-env)."
   },
   {
    "t": "h",
@@ -3275,7 +3275,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`printf` copies the format string to the output, replacing each conversion such as `%s` (string), `%d` (integer), `%5.1f` (float) and `%x` (hex) with the next argument. It never adds a newline unless the format contains `\\n`, and it **reuses the format** while arguments remain, so `printf '%s\\n' a b c` prints three lines. It behaves almost the same in every shell, which makes it the right tool for portable scripts. (One exception: `printf '%d' 010` prints 10 in zsh and 8 in bash, which reads a leading zero as octal.) Numeric conversions are covered in [How computers work](#computers).",
+     "text": "`printf` copies the format string to the output, replacing each conversion such as `%s` (string), `%d` (integer), `%5.1f` (float) and `%x` (hex) with the next argument. It never adds a newline unless the format contains `\\n`, and it **reuses the format** while arguments remain, so `printf '%s\\n' a b c` prints three lines. It behaves almost the same in every shell, which makes it the right tool for portable scripts. (One exception: `printf '%d' 010` prints 10 in zsh and 8 in bash, which reads a leading zero as octal.) Numeric conversions are covered in [How Computers Work](#computers).",
      "line": 1
     }
    ],
