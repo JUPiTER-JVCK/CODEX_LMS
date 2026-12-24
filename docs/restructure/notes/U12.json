@@ -72,7 +72,34 @@
   "Cards moved to Command reference: html form, input, label under ref-forms; css attribute selectors, nth-child, is/where/not, has, before/after under ref-selectors. Card IDs are unchanged.",
   "css stays whole above 180 minutes. The split proposal is in css_split."
  ],
- "facts": {},
+ "facts": {
+  "web-intro": [
+   "opening: new links #data-stream, #py-net/async, #js-basics/functions and #js-async/fetch, and the codes await, (d) => d.name and fetch(), are the audit's JavaScript box",
+   "roles: missing Two and new two are the retitled heading; new link #web-intro/origins replaces at the end of this chapter",
+   "layers: new link #devtools/utilities and code $ explain the Console helper; new link #css/box explains the box model",
+   "tools: new codes python3 -m http.server and open -a name the two cards that stay in the section",
+   "practice: the closing paragraph moved to next",
+   "next: the section is new, Key terms and what comes next"
+  ],
+  "html": [
+   "opening: new link #web-intro and new two, the two-page site just served",
+   "parser and tables: new link #devtools/utilities and codes $, $$, $0, copy() and copy explain the Console helpers",
+   "forms: the three cards moved to reference; the new sentence names form, input and label and links #html/ref-forms",
+   "interactive: new link #css/z-index-and-stacking-contexts and code z-index; new closedby=\"any\" is E145; the new only is that a click outside closes a modal dialog only with that attribute",
+   "scripts: new link #js-basics/syntax explains strict mode",
+   "practice: the closing paragraph moved to next",
+   "reference: the section is new; the new not is the sentence that the cards are for looking a tag up, not for reading in one go",
+   "next: the section is new"
+  ],
+  "css": [
+   "opening and attach: new link #devtools/utilities and codes $0, $ and $$ explain the Console helpers",
+   "selectors: the five cards moved to reference; the new sentence names the selector kinds and links #css/ref-selectors, which is why those codes appear again",
+   "box: new 4 and 240 are E149; missing three and new Three are the same sentence, Three columns with padding",
+   "responsive: new code @media is E148, the rules sit in the same file",
+   "custom-props: new link #dom/storage; the new after is that localStorage keeps a value after the tab closes",
+   "reference: the section is new; the new not is the sentence that the cards are for looking a selector up, not for reading in one go"
+  ]
+ },
  "questions": [
   "E143: should TTFB include DNS, TCP and TLS, or only the wait after the request is sent?",
   "E147: the specificity lab in src/engine.js still disagrees with the table. The lead has to change the engine."
