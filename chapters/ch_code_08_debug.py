@@ -191,7 +191,9 @@ blocks = [
         console.assert(cost(0, 9) === 0, "a trip of zero squares costs nothing");
         console.log("all tests passed");
         '''),
-    P('''Change `*` to `+` and run it again: the first test fails, and the message says which.'''),
+    P('''Change `*` to `+` and run it again: the first test fails, and the message says which. In Python the program ends there.
+    In JavaScript it carries on, so both tests report a failure and the last line still says "all tests passed". With `console.assert`, read the
+    reports and not the last line: only when there is no `Assertion failed` above it have the tests passed.'''),
     P('''The Python and JavaScript exercises in this book are checked this way: when you press **Check my answer**, the page runs your code, then a
     handful of `assert`s that say what correct looks like. Exercises for the terminal or for thinking have no such button. There you compare your
     work with the solution, or run the command that some of them give you for checking.'''),

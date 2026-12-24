@@ -176,7 +176,7 @@ blocks = [
             H3('2. Count by status'),
             P('''Write a function `summary(deliveries)` that takes your list and **returns** a dictionary with the number of deliveries for each status, for example `{"ok": 3, "late": 1}`. Use the counting pattern from [Dictionaries](#code-dicts/count). Do not print inside the function.'''),
             H3('3. Test it'),
-            P('''Write two `assert`s (or `console.assert`s) that check `summary` on a list you can count by hand, including an **empty list**, which should give an empty dictionary. Run them. Then deliberately break the function and check that a test fails.'''),
+            P('''Write two `assert`s (or `console.assert`s) that check `summary` on a list you can count by hand, including an **empty list**, which should give an empty dictionary. Run them. Then deliberately break the function and check that a test fails. (In JavaScript, look for `Assertion failed`. `console.assert` does not stop the program, so a last line such as "report checked" in the reference appears whether the tests passed or not, as you saw in [Errors and Debugging](#code-debug/tests).)'''),
             H3('4. Wrap it in a class'),
             P('''Write a class `Robot` that is built with a `name` and keeps its own list of deliveries. Give it a method `deliver(label, status)` that adds a delivery to the list, and a method `summary()` that returns the counts. Build two robots, give each different deliveries, and check their summaries are independent.'''),
             H3('5. Print the report'),
