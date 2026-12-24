@@ -36,7 +36,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "How a program gets built",
+   "text": "Input, process, output: what every program does",
    "id": "build",
    "line": 19
   },
@@ -107,7 +107,7 @@
   },
   {
    "t": "p",
-   "text": "**Pseudocode** is the plan written in plain English with the shape of code: sequence, decisions, loops. It has no syntax rules, so you cannot get it wrong, and you can check the logic before fighting a language.",
+   "text": "**Pseudocode** is the plan written in plain English with the shape of code: sequence, decisions, loops. It has no syntax rules, so there is no spelling to get wrong, and you can check the logic before you fight with a language.",
    "line": 52
   },
   {
@@ -131,7 +131,7 @@
   },
   {
    "t": "p",
-   "text": "A flowchart shows the same logic as boxes and arrows, which helps when there are many branches. Diamonds are decisions.",
+   "text": "A flowchart shows the same logic as boxes and arrows, which helps when there are many branches. In the drawing below, a question between two diamonds (◇) is a decision, and the box `next host?` is the loop: it asks for the next host until there is none.",
    "line": 71
   },
   {
@@ -210,7 +210,7 @@
     ],
     [
      "**Type**",
-     "the kind of value: number, text, true/false, list, map",
+     "what a value is: number, text, true/false, list, map",
      "everything is text (zsh converts when you do arithmetic)",
      "`int`, `float`, `str`, `bool`, `list`, `dict`"
     ],
@@ -244,7 +244,12 @@
   },
   {
    "t": "p",
-   "text": "You met all of these with Bit; the kinds of value are in [Variables and Values](#code-vars/kinds), and naming a step is in [Functions](#code-funcs). Good names make a program read almost like its pseudocode:",
+   "text": "You met all of these with Bit; the types of value are in [Variables and Values](#code-vars/kinds), and naming a step is in [Functions](#code-funcs). Good names make a program read almost like its pseudocode, as the next one does. It puts IP addresses into three groups. A **private** address is for use inside a home or an office, a **loopback** address means the machine itself, and a **public** address belongs to the internet. [Addressing & Subnetting](#addressing) explains the ranges.",
+   "line": 124
+  },
+  {
+   "t": "p",
+   "text": "Two pieces of spelling may be new. `ip.split(\".\")[:2]` cuts the address at its dots and keeps the first two of the four parts, and `int(x) for x in ...` turns each of those into a number. In the last line, `{addr:<13}` fills the address up with spaces to 13 characters, so that the second column lines up.",
    "line": 124
   },
   {
@@ -314,19 +319,19 @@
   },
   {
    "t": "p",
-   "text": "Doing this on paper for ten lines is slow, which is the point: it forces you to read what the code *says* rather than what you meant.",
+   "text": "Doing this on paper is slow even for ten lines, and that is the point: it forces you to read what the code *says* rather than what you meant.",
    "line": 183
   },
   {
    "t": "h",
    "level": 2,
-   "text": "Algorithms with intuition",
+   "text": "Algorithms: what they do and what they cost",
    "id": "algorithms",
    "line": 185
   },
   {
    "t": "p",
-   "text": "An **algorithm** is a precise procedure for solving a class of problem. You already use them: `sort` implements one, `grep` another. Two ideas let you reason about any algorithm: what it does, and how its cost grows with the size of the input.",
+   "text": "An **algorithm** is a precise procedure for solving a class of problem. You already use them: `sort` implements one, `grep` another. Two questions help you to judge any algorithm: what does it do, and how does its cost grow with the size of the input?",
    "line": 187
   },
   {
@@ -355,7 +360,7 @@
   },
   {
    "t": "p",
-   "text": "Count the work rather than trusting a story. This program counts how many items each method looks at when the target is the last element:",
+   "text": "You can count the work instead of taking that on trust. This program counts how many items each method looks at when the target is the last element:",
    "line": 203
   },
   {
@@ -368,7 +373,7 @@
   },
   {
    "t": "p",
-   "text": "A million items cost the linear search a million looks and the binary search about twenty. That gap is why databases keep indexes sorted, why git, the subject of the [next chapter](#github), can find the change that broke a program among thousands in a dozen steps (`git bisect`), and why you sort before you search.",
+   "text": "A million items cost the linear search a million looks and the binary search about twenty. That gap is why databases keep indexes sorted, and why you sort before you search. Git, the subject of the [next chapter](#github), uses it too: among thousands of saved versions, `git bisect` finds the change that broke a program in a dozen steps.",
    "line": 239
   },
   {
@@ -380,13 +385,13 @@
   {
    "t": "h",
    "level": 3,
-   "text": "Halving finds bugs too",
+   "text": "Isolating a fault: halving finds bugs too",
    "id": "halving-finds-bugs-too",
    "line": 239
   },
   {
    "t": "p",
-   "text": "Halving also finds bugs. To **isolate** one, look at the data in the middle of a pipeline (cut it at a `|`, or put `tee debug.txt` between two stages) or comment out half of a script, and go on with the half that holds the fault. The whole method is [the debugging loop](#code-debug/loop) you used with Bit.",
+   "text": "A bug can be searched for in the same way. To **isolate** it, look at the data in the middle of a pipeline: cut the pipeline at a `|`, or put `tee debug.txt` between two stages. In a script, comment out one half. Then go on with the half that holds the fault. The whole method is [the debugging loop](#code-debug/loop) you used with Bit.",
    "line": 239
   },
   {
@@ -398,7 +403,12 @@
   },
   {
    "t": "p",
-   "text": "Sorting puts items in order, which makes searching, deduplicating (`uniq`) and merging (`comm`, `join`) possible. The simplest algorithm, **selection sort**, repeatedly finds the smallest remaining item and swaps it to the front:",
+   "text": "Sorting puts items in order, which makes searching, deduplicating (`uniq`) and merging (`comm`, `join`) possible. The simplest algorithm, **selection sort**, repeatedly finds the smallest remaining item and swaps it to the front.",
+   "line": 243
+  },
+  {
+   "t": "p",
+   "text": "In the program below, `min(..., key=lambda j: data[j])` finds the position `j` whose value `data[j]` is the smallest. `lambda` writes a small function on the spot, without a name. The line after it swaps two values in one step:",
    "line": 243
   },
   {
@@ -411,7 +421,12 @@
   },
   {
    "t": "p",
-   "text": "It does about `n * n / 2` comparisons, which is fine for 4 items and painful for a million. Real systems use algorithms like merge sort and Timsort (what Python's `sorted()` uses) that need about `n * log n` steps. You will almost never write a sort yourself; you will choose the right key and know that `sorted()` is **stable**: equal items keep their original order. The shell's `sort` is not stable by default (it breaks ties by comparing whole lines) until you add `-s`, which is what makes `sort -k2 | sort -s -k1` style tricks work.",
+   "text": "It does about `n * n / 2` comparisons, which is fine for 4 items and painful for a million. Real systems use algorithms like merge sort and Timsort (what Python's `sorted()` uses) that need about `n * log n` steps.",
+   "line": 258
+  },
+  {
+   "t": "p",
+   "text": "You will almost never write a sort yourself. What you decide is the **key**, the part of each item to sort by, and it helps to know what happens to items with equal keys. `sorted()` is **stable**: equal items keep their original order. The shell's `sort` is not stable by default (it breaks ties by comparing whole lines) until you add `-s`, which is what makes `sort -k2 | sort -s -k1` style tricks work.",
    "line": 258
   },
   {
@@ -423,7 +438,7 @@
   },
   {
    "t": "p",
-   "text": "**Big-O notation** describes how an algorithm's work grows as `n` grows, ignoring constant factors. It lets you predict whether something will still be fast when the input is 1000 times larger.",
+   "text": "**Big-O notation** describes how an algorithm's work grows as `n` grows, ignoring constant factors: a method that always takes twice as many steps as another is still in the same class. Big-O lets you predict whether something will still be fast when the input is 1000 times larger.",
    "line": 262
   },
   {
@@ -484,7 +499,12 @@
   },
   {
    "t": "p",
-   "text": "Measure rather than guess, and optimize last: make the program correct, then measure it (`time`, `timeit`), then fix the slowest part. This block times a membership test in a list (O(n): a scan) against a set (O(1): a hash lookup). The numbers differ on every machine, so run it and read your own result:",
+   "text": "Measure rather than guess, and optimise last: make the program correct, then measure it (`time` in the shell, `timeit` in Python), then fix the slowest part.",
+   "line": 290
+  },
+  {
+   "t": "p",
+   "text": "This block times a membership test, the question whether an item is in a container. It asks a list (O(n): a scan) and then a set (O(1): a hash lookup). A hash lookup calculates from the item itself where to look, so it does not have to scan. The numbers differ on every machine, so run it and read your own result:",
    "line": 290
   },
   {
@@ -498,7 +518,7 @@
   },
   {
    "t": "p",
-   "text": "The ratio is typically in the thousands. Choosing the right container, the next topic, is often a bigger win than any clever code.",
+   "text": "The ratio is typically in the thousands. Choosing the right container, the next topic, often gains you more than clever code.",
    "line": 303
   },
   {
@@ -510,7 +530,7 @@
   },
   {
    "t": "p",
-   "text": "A **data structure** is a way of organizing data so the operations you need are cheap. The choice usually matters more than the algorithm.",
+   "text": "A **data structure** is a way of organising data so the operations you need are cheap. The choice usually matters more than the algorithm.",
    "line": 307
   },
   {
@@ -570,7 +590,12 @@
   },
   {
    "t": "p",
-   "text": "The next program touches four of them: a dictionary as an ARP table, a set to remove duplicates, a queue to search a graph level by level (**breadth-first search**, which finds the path with the fewest hops), and a tree built from nested dictionaries.",
+   "text": "Some names in the last column belong to later chapters. An ARP table says which hardware address (MAC address) belongs to which IP address on your local network. A traceroute lists the routers between you and another machine, and each of them is one hop. A routing cache remembers the way to addresses that were used recently. A TLD, or top-level domain, is the last part of a name, such as `com`. A routing trie is a tree of address prefixes, in which a router looks for the longest one that matches.",
+   "line": 320
+  },
+  {
+   "t": "p",
+   "text": "The next program touches four of them: a dictionary as an ARP table, a set to remove duplicates, a queue to search a graph level by level, and a tree built from nested dictionaries. The search is called **breadth-first search**, and it finds the path with the fewest hops. `deque` comes from Python's own library and serves as the queue: `popleft()` takes out the item that has waited longest.",
    "line": 320
   },
   {
@@ -583,7 +608,7 @@
   },
   {
    "t": "p",
-   "text": "The graph is what routers are solving: find a good path through a web of links. The tree is how DNS organizes names, and why `www.example.com` is resolved right to left. You will use dictionaries and sets constantly in Python, covered properly in [Python data structures](#py-data).",
+   "text": "Routers solve the problem of the graph: they find a good path through a web of links. The tree is how DNS organizes names, and why `www.example.com` is resolved right to left. You will use dictionaries and sets constantly in Python, covered properly in [Python data structures](#py-data).",
    "line": 364
   },
   {
@@ -850,7 +875,7 @@
   },
   {
    "term": "data structure",
-   "def": "A way of organizing data so particular operations (lookup, ordering, traversal) are cheap",
+   "def": "A way of organising data so particular operations (lookup, ordering, traversal) are cheap",
    "line": 1204
   },
   {
