@@ -1,0 +1,22 @@
+item,kind,from,to,action,reason
+68a88c432e7f,paragraph,sql/query,sql/query,merged,"C38: same paragraph with a link to sql/windows, further down"
+ef2e24cbbe09,paragraph,sql/index-order,db-engine/index-order,merged,"C38: same paragraph; it now starts from the phone book in the table of four ways, so the chapter has one picture"
+3649c0b59e14,paragraph,sql/index-order,db-engine/index-order,merged,C38: same paragraph; it names the three devices of the sql fixture
+c6917f2a949e,paragraph,sql/index-order,db-engine/why-not-index-everything,merged,"C38: its costs, advice and point on column order are in the paragraph Why not index everything"
+eec14ad7e78e,paragraph,sql/conditional-write,db-tx/lost-update,merged,"C38: the same story with seats: two programs read one, subtract one and both confirm"
+b8a606f298b7,paragraph,sql/conditional-write,db-tx/patterns,merged,C38: its reason (an earlier observation treated as a promise) opens One statement; the box there replaces the set-up at the prompt
+333861d45f09,code,sql/conditional-write,db-tx/patterns,merged,"C38: the box The conditional update runs the same statement on flights, which has the same CHECK"
+13a0f3439af9,paragraph,sql/conditional-write,db-tx/patterns,merged,"C38: kept after the box, for seats: no error is not success, check the affected count, sold out against unknown ID"
+e937448a4df8,lab,sql/conditional-write,db-tx/patterns,merged,C38: the same experiment as the box The conditional update; the trial without AND free > 0 is in its text now
+08ab8ce41d37,paragraph,sql/conditional-write,db-tx/where-does-the-receipt-fit,merged,C38: same paragraph for a seat and a passenger instead of a port and a technician
+c492f02915ad,paragraph,sql/conditional-write,db-tx/where-does-the-receipt-fit,merged,"C38: same paragraph; the rehearsal is the box now, and seats instead of ports"
+cc85aaa0ff01,paragraph,sql-analytics/windows,sql/windows,merged,"C38: OVER, PARTITION BY, ORDER BY and the frame are explained in sql/windows; a link and the short form of the frame stay"
+c24860a384ef,paragraph,db-engine/plans,db-engine/why-not-index-everything,merged,C38: same paragraph with the costs and advice of sql/index-order
+7f422f9b4fca,paragraph,db-tx/patterns,db-tx/patterns,merged,C38: same paragraph with the reason from sql/conditional-write
+fce5a8daaf8d,lab,db-tx/patterns,db-tx/patterns,merged,C38: same box; its text adds the trial without AND free > 0 from the sql box
+5761c76641c7,paragraph,db-tx/distributed,db-tx/distributed,merged,C38: the saga is at home in distributed/saga; two sentences and a link stay
+2447e4fd0e5c,paragraph,datamining/groups,datamining/groups,merged,C38: same paragraph with a link to ml-unsup/dbscan
+fe89e82e0b0f,paragraph,datamining/real,datamining/real,merged,C38: same paragraph with a link to ml-unsup/pca
+16237651c88a,paragraph,ml-unsup/kmeans,datamining/groups,merged,C38: k-means is explained in datamining; two sentences with the four steps and a link stay
+04a666946ce2,paragraph,distributed/saga,distributed/saga,merged,C38: home of the saga; it names the pattern now and carries the refund example of db-tx
+6b7b1246d132,paragraph,distributed/saga,distributed/saga,merged,C38: same paragraph with the sentence of db-tx that the design has to say what a customer sees

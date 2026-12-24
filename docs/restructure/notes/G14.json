@@ -1,0 +1,47 @@
+{
+ "unit": "G14",
+ "task": "3.3, C38 (with J5, the merge inside datamining)",
+ "ledger": "docs/restructure/notes/G14.csv (append the 21 rows to ledger.csv)",
+ "follow": [],
+ "follow_note": "No link or sentence outside the seven chapters has to follow. No file of the PR 55 list is changed by the branch; its ledger diff names none of these rows.",
+ "placements": [],
+ "redirects": {
+  "sql/index-order": "db-engine/index-order",
+  "sql/conditional-write": "db-tx/patterns",
+  "sql/where-does-the-receipt-fit": "db-tx/where-does-the-receipt-fit",
+  "sql/lab-claim-the-last-port-twice": "db-tx/lab-the-conditional-update"
+ },
+ "terms": "No term changed. Task 3.5: covering index (sql, db-engine), transaction (sql, db-tx), window function (sql, sql-analytics); saga stands in db-tx and belongs to distributed, k-means stands in ml-unsup and belongs to datamining.",
+ "times": {
+  "sql": "110 -> 100",
+  "sql-analytics": "120 -> 90",
+  "db-engine": "120 -> 130",
+  "db-tx": "90 -> 65",
+  "distributed": "125 -> 130",
+  "datamining": "105 -> 85",
+  "ml-unsup": "95 -> 75",
+  "note": "formula on 76383e1: 111, 91, 127, 61, 128, 83, 73; on this branch: 101, 91, 130, 63, 128, 83, 73. Most of the difference to the stated times is the formula, not the merge."
+ },
+ "generated": [
+  "python3.12 tools/sqllab.py --results (data/sqllab/results.json loses the stored result of the removed box Claim the last port twice)",
+  "python3.12 tools/add_v3_updates.py (hours in welcome, because of the new study times; consistency M11 fails until this has run)",
+  "python3.12 tools/sync_docs.py has nothing to change"
+ ],
+ "locked": [],
+ "errata": [
+  {
+   "chapter": "db-engine",
+   "place": "plans, Why not index everything?",
+   "text": "\"Every insert, update and delete must also change every index.\" An update that leaves the columns of an index alone need not change that index. Tried with Python's SQLite: EXPLAIN UPDATE of an unindexed column opens one b-tree for writing, of the indexed column two. The merged paragraph keeps the sentence and, from sql/index-order, \"creates additional work when an indexed value changes\"."
+  }
+ ],
+ "questions": [
+  "datamining/word-weighting is a subsection of datamining/text now (sceptic J5, U11 \"merge\"). It is not one of the five concepts of C38; all its text is kept and its route is unchanged. Revert it if it was left out of the blueprint on purpose.",
+  "ml-unsup/kmeans: the opening is two sentences and a link now, because C38 puts k-means in datamining. The sceptic J wrote that this shortening belongs to Phase 4.",
+  "datamining links to ml-unsup/dbscan and ml-unsup/pca (the k-means row of U11). C38 does not name them."
+ ],
+ "phase4": [
+  "ml-unsup/kmeans: \"inertia\" would connect it to datamining (U16). E178 stands there unchanged.",
+  "db-engine: the table Four ways to have an index and not use it could link to #db-engine/index-order."
+ ]
+}

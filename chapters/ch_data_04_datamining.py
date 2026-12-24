@@ -46,7 +46,7 @@ blocks = [
     P('Inspect refunds, reversed scans and renewals before settling on a rule. A renewal can create a new record without any new visit to the display. Compare the leading pairs with and without renewals. A large change tells us the discovery depends on the definition of a visit. It may reveal a useful pattern in reading habits, but it answers a different question from the one the librarian asked.'),
     H2('Find unusual points and groups', 'groups'),
     P('''A z-score divides distance from the mean by the standard deviation. IQR fences use quartiles instead. A rolling baseline compares with the recent history rather than the whole sample. Choose a window that reflects real seasonal changes and leave future values out of past checks.'''),
-    P('''K-means assigns points to the closest centroid and recomputes centroids as means. Inertia is the sum of squared distances to the assigned centroids. Adding clusters can lower inertia without improving interpretation. Plot it against k and inspect the elbow, test more than one seed and examine assignment stability. DBSCAN instead groups dense neighbours and can leave isolated points unassigned.'''),
+    P('''K-means assigns points to the closest centroid and recomputes centroids as means. Inertia is the sum of squared distances to the assigned centroids. Adding clusters can lower inertia without improving interpretation. Plot it against k and inspect the elbow, test more than one seed and examine assignment stability. [DBSCAN](#ml-unsup/dbscan) instead groups dense neighbours and can leave isolated points unassigned.'''),
     WIDGET('dmkmeans'),
     H3('Check one iteration on paper'),
     P('Reset the points. For (2, 2), squared distances to (2, 4) and (8, 5) are 4 and 45. Repeat for (4, 2). The first three points choose the first centre. Its new x coordinate is `(2 + 3 + 4) / 3 = 3` and its y coordinate is `5 / 3`. Step once and compare.'),
@@ -110,6 +110,7 @@ blocks = [
     P('Now give each repair ticket a unique serial number. The serial is as rare as the most informative fault description. It earns an excellent weight despite telling us little about mechanical similarity. A spelling error can have the same effect. Consider separating structured identifiers from the prose before comparing the notes.'),
     P('Finally add a thousand records from a library where the word device barely occurs. Our original three notes have not changed, but device now distinguishes them from most of the collection. Save the vocabulary and weights used to build an index so that later search queries are compared in the same coordinate system.'),
     H3('Which terms deserve a vote?'),
+    P('The code below smooths the weight you have just computed: it adds one to both document counts before dividing and then one to the logarithm, so a word in every message scores `1 + log(1)`, which is one and not zero.'),
     P('A word seen in every log rarely distinguishes two incidents. In the code below, add `system` to all three messages. The smoothed inverse document frequency gives that word weight one. A word found in only one of three messages receives `1 + log(4/2)`. Replace “up” with “down” and check whether the first two vectors coincide.'),
     RUN('''
     import math, re
@@ -219,7 +220,7 @@ blocks = [
             H3('Check stability'), P('Try two scales and two starting centroids. Record inertia and what changes. Compare a basket rule to its baseline and test it on a reserved batch.'),
             H3('Share only what is needed'), P('Report group counts and uncertainty. Remove identifiers and check whether small group combinations could re-identify participants. See [Cookies and Privacy](#cookies).')),
     H2('See it for real: reduced features', 'real'),
-    P('''Use a library implementation for large datasets and compare its parameters with this lab. PCA projects data onto orthogonal directions of greatest variance. It can compress correlated numeric features, but a direction of high variance may have little value for your question. Fit transformation parameters on the training data only.'''),
+    P('''Use a library implementation for large datasets and compare its parameters with this lab. [PCA](#ml-unsup/pca) projects data onto orthogonal directions of greatest variance. It can compress correlated numeric features, but a direction of high variance may have little value for your question. Fit transformation parameters on the training data only.'''),
     FILE('cluster.py', '''
     from sklearn.cluster import KMeans
     from sklearn.preprocessing import StandardScaler
@@ -233,7 +234,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('datamining', 'Data Mining and Pattern Discovery',
-                  'Explore anomalies, clusters, co-occurrence and text similarity.', 'datascience', 105,
+                  'Explore anomalies, clusters, co-occurrence and text similarity.', 'datascience', 85,
                   ['Describe data preparation', 'Compare clusters and rules', 'Explain why a pattern needs independent validation'],
                   blocks, [('centroid', 'the coordinate-wise mean of the points in a group'),
                            ('support', 'the share of baskets containing the specified itemset'),

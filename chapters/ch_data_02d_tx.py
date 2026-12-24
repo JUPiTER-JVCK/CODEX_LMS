@@ -58,12 +58,13 @@ blocks = [
     ]),
     P('The names mislead: databases mean slightly different things by them. Read the page about isolation in the manual of the one you use, and write a test with two connections for the case you worry about.'),
     H2('Three ways to sell the last seat once', 'patterns'),
-    P('**One statement.** Let the database do the reading and the writing in a single step, and look at how many rows it changed.'),
+    P('**One statement.** The two programs that [lost an update](#db-tx/lost-update) each treated an earlier reading as a promise about a later moment. So let the database do the reading and the writing in a single step, and look at how many rows it changed.'),
     SQL('''
     UPDATE flights SET free = free - 1 WHERE id = 7 AND free > 0;
     SELECT changes() AS sold, (SELECT free FROM flights WHERE id = 7) AS free;
     ''', setup='CREATE TABLE flights (id INTEGER PRIMARY KEY, free INTEGER NOT NULL CHECK (free >= 0), version INTEGER NOT NULL DEFAULT 1); INSERT INTO flights VALUES (7, 1, 1);',
-        title='The conditional update', about='Run it once and a seat is sold. Run it again without Reset: `sold` is 0 and nobody gets a seat that is not there.'),
+        title='The conditional update', about='Run it once and a seat is sold. Run it again without Reset: `sold` is 0 and nobody gets a seat that is not there. Then press Reset, remove `AND free > 0` and run it twice. The rule in the table is the last line of defence.'),
+    P('`sold` counts the rows that the update changed. When it is 0, the statement was still valid SQL and raised no error: receiving no database error is insufficient evidence of a successful booking. Check the affected row count immediately and distinguish a sold-out flight from an unknown ID if the caller needs that distinction.'),
     P('**A version number.** Read the row and its version. Do your work, even over minutes, without holding any lock. When you write, demand that the version is still the same. If it is not, somebody was faster: read again and decide again. This is **optimistic concurrency**, and web APIs offer it as `ETag` and `If-Match`.'),
     EX('dbtx-ex-optimistic', 'Write only if nobody else did', 'py',
        'A store maps an ID to `(value, version)`. Write `save(store, id, value, version)`. It replaces the value and raises the version by one if the version you pass is the current one, and returns `True`. Otherwise it changes nothing and returns `False`. Then write `add(store, id, n)`, which adds n to the value and keeps trying until its save succeeds.',
@@ -102,35 +103,13 @@ blocks = [
        ''',
        why='Nobody waits for a lock. Whoever comes second notices it by the version, reads again and repeats the calculation. That is excellent if collisions are rare and wasteful if everybody wants the same row.'),
     P('**A lock taken early.** `SELECT … FOR UPDATE` reads and locks in one go. It is the right tool when conflicts are frequent and repeating the work is expensive. It is the wrong tool when a person sits between reading and writing.'),
-    H3('Two people try to claim the last port', 'conditional-write'),
-    P('Imagine a shared equipment desk that tracks remaining network ports separately from device capacity. A display shows one free port. Two technicians click Reserve almost simultaneously. Each program reads one, subtracts one and writes zero. The final number looks sensible. Two people have nevertheless received confirmation for the same port.'),
-    P('The error comes from separating the decision from the change. Each program treated an earlier observation as a promise about a later moment. Let the database test availability as part of the write. Here is a small experiment for the SQLite prompt. Use a fresh in-memory session so the example starts in a known state.'),
-    CODE('sql', '''
-    CREATE TABLE desk (
-      id INTEGER PRIMARY KEY,
-      free INTEGER NOT NULL CHECK (free >= 0)
-    );
-    INSERT INTO desk VALUES (1, 1);
-    UPDATE desk SET free = free - 1 WHERE id = 1 AND free > 0;
-    SELECT changes();
-    UPDATE desk SET free = free - 1 WHERE id = 1 AND free > 0;
-    SELECT changes();
-    '''),
-    P('The first update matches a row and reports one change. The second sees zero free ports and reports none. Notice that both statements are valid SQL. Receiving no database error is insufficient evidence of a successful reservation. Check the affected row count immediately and distinguish an unavailable desk from an unknown ID if the caller needs that distinction.'),
-    SQL('''
-    UPDATE desk SET free = free - 1 WHERE id = 1 AND free > 0;
-    SELECT changes() AS changed, free FROM desk;
-    ''', title='Claim the last port twice', db='campus', setup='''
-    CREATE TABLE desk (id INTEGER PRIMARY KEY, free INTEGER NOT NULL CHECK (free >= 0));
-    INSERT INTO desk VALUES (1, 1);
-    ''', about='Press Run twice. The first person gets the port. What does the second one see? Then reset, remove `AND free > 0` and try again. The rule in the table is the last line of defence.'),
     H3('Where does the receipt fit?'),
-    P('A reservation also needs a record naming the technician. Put the conditional update and the insertion of that receipt in one transaction. If the update changes no rows, abandon the attempt. If writing the receipt fails, roll back the decrement. Confirm to the technician only after the transaction commits successfully.'),
-    P('This sequential rehearsal illustrates the condition each successful writer needs to satisfy. With real concurrent connections a writer may have to wait or receive a busy or transaction conflict error. Handle that outcome separately from “no ports available”. Restarting a failed transaction requires fresh observations. Reusing the original displayed count would bring back the very assumption we set out to remove.'),
+    P('A booking also needs a record naming the passenger. Put the conditional update and the insertion of that receipt in one transaction. If the update changes no rows, abandon the attempt. If writing the receipt fails, roll back the decrement. Confirm to the passenger only after the transaction commits successfully.'),
+    P('The box with the conditional update runs one booking after the other. That rehearsal illustrates the condition each successful writer needs to satisfy. With real concurrent connections a writer may have to wait or receive a busy or transaction conflict error. Handle that outcome separately from “no seats available”. Restarting a failed transaction requires fresh observations. Reusing the original displayed count would bring back the very assumption we set out to remove.'),
     H2('One transaction, two databases', 'distributed'),
     P('The payment lives in one database and the booking in another. `COMMIT` in one says nothing about the other. The classical answer is **two-phase commit**: a coordinator first asks everybody “could you?”, and only if all say yes does it say “do it”.'),
     LAB('twopc', 'Let everybody vote yes, then crash the coordinator before the decision. The participants have promised and cannot go back. They hold their locks and wait.'),
-    P('That waiting is why many systems avoid it. They split the work into local transactions and give each a compensating one: if the booking fails, the payment is refunded. This is a **saga**. Between the steps the world is visibly half done, so the design has to say what a customer sees in that moment. The chapter on [Distributed Systems](#distributed) comes back to it.'),
+    P('That waiting is why many systems avoid it and use a **saga**: they split the work into local transactions and give each a compensating one, so that if the booking fails, the payment is refunded. Between the steps the world is visibly half done, so the design has to say what a customer sees in that moment, and [Distributed Systems](#distributed/saga) takes the idea up again.'),
     H2('Practice', 'practice'),
     CHECK('dbtx-check', 'Check your understanding',
           Q('The server said “committed” and lost power a millisecond later. Where is the change after the restart?', [('Recovered from the write-ahead log', True), ('Gone, unless the pages were written', False)], 'The commit record was on disk before the answer was sent. Recovery repeats the change from the log.'),
@@ -163,7 +142,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('db-tx', 'Transactions, Locks and Recovery',
-                  'Sell the last seat exactly once, even when two people click together and the power fails.', 'db-engine', 90,
+                  'Sell the last seat exactly once, even when two people click together and the power fails.', 'db-engine', 65,
                   ['Recognise a lost update', 'Explain what a write-ahead log guarantees', 'Choose between a conditional update, a version number and a lock', 'Handle deadlocks and refused transactions'],
                   blocks, [('transaction', 'a group of changes that happens completely or not at all'),
                            ('write-ahead log', 'a file in which every change is recorded before the data pages are written'),

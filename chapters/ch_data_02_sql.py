@@ -82,7 +82,7 @@ blocks = [
     JOIN sites s ON s.id = a.site_id
     ORDER BY capacity_rank, s.name;
     '''),
-    P('''A derived table or subquery supplies rows to another query. A CTE names a result inside one statement. Window functions such as ROW_NUMBER, RANK and SUM(...) OVER (...) calculate across related rows while keeping each row in the result. Use an explicit window order and tie-break if row order matters.'''),
+    P('''A derived table or subquery supplies rows to another query. A CTE names a result inside one statement. Window functions such as ROW_NUMBER, RANK and SUM(...) OVER (...) calculate across related rows while keeping each row in the result. Use an explicit window order and tie-break if row order matters. [Keep the rows and add a running total](#sql/windows), further down, takes them apart.'''),
     H3('Find the site with no routers'),
     P('Return a count for every site, including sites with no matching device. Start at `sites` so the left-hand side contains every site you promised to report. Use the local fixture above.'),
     CODE('sql', '''
@@ -128,6 +128,7 @@ blocks = [
     H2('Keep the rows and add a running total', 'windows'),
     P('A daily count is one observation. You want yesterday plus today beside each observation. In window terminology, the site chooses a partition, the day positions a row inside that partition and a frame chooses which neighbours contribute. Slide from the third row to the fourth. Does the last East reading follow you into West?'),
     WIDGET('sqlframe'),
+    P('In SQL, the part in `OVER (…)` says which rows are visible. `PARTITION BY` splits them into groups, `ORDER BY` puts them in order, and an optional frame such as `ROWS BETWEEN 1 PRECEDING AND CURRENT ROW` narrows the view.'),
     P('Run the following query in SQLite. The five results should read 3, 8, 7, 7 and 11 in the last column. Switch the start to `UNBOUNDED PRECEDING`. Only the third total changes.'),
     CODE('sql', '''
     WITH readings(site, day, n) AS (
@@ -164,6 +165,7 @@ blocks = [
     SELECT kind FROM devices WHERE site_id = 1;
     '''),
     P('In the local fixture, look for `COVERING INDEX` in the second plan. Both the key being searched and the field being returned are present in the index. Add `capacity` to the result columns. Which value would now require another lookup? The offline query lab above counts steps in a simplified model. Run these statements at the SQLite prompt to see your engine’s actual choice.'),
+    P('Which column of a two-column index comes first also decides which filters it can serve. [Why the order of columns in an index matters](#db-engine/index-order), two chapters on, works through it.'),
     H3('Track what an aggregate remembers'),
     P('SQL uses three-valued logic for missing information. Try predicting the three aggregates below before stepping through the code. A missing capacity still identifies a device. A capacity of zero is a measured value.'),
     STEP('COUNT(*), COUNT(capacity) and the sum of known capacities',
@@ -215,6 +217,7 @@ blocks = [
     SELECT id, site_id IS NULL AS unassigned FROM devices WHERE id = 13;
     '''),
     P('The first check should report one changed row. Inside this transaction the spare belongs to West. After rollback its unassigned flag is 1. The extra condition in the update prevents this move from overwriting an assignment that has already happened. A real application should inspect the affected count before committing.'),
+    P('A condition of the same kind stops two people from getting the last seat. [Transactions, Locks and Recovery](#db-tx/patterns) shows that, and two other ways to do it.'),
     P('Follow the null-extension rule in [SQLite SELECT](https://sqlite.org/lang_select.html) and compare the examples for `ROWS` and `RANGE` in [Window Functions](https://sqlite.org/windowfunctions.html). Predict which rows become peers if you order only by the site name.'),
     H2('Practice', 'practice'),
     SQL('SELECT * FROM inspections;', title='Six questions about the campus', db='campus',
@@ -309,7 +312,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sql', 'SQL and Relational Databases',
-                  'Model related records, query them and protect writes.', 'csv', 110,
+                  'Model related records, query them and protect writes.', 'csv', 100,
                   ['Design a schema and constraints', 'Read joins, aggregates and a query plan', 'Use parameters and transactions'],
                   blocks, [('window frame', 'the subset of a partition used for a window calculation at the current row'),
                            ('covering index', 'an index holding all values needed from a table for a query'),
