@@ -262,7 +262,7 @@
   },
   {
    "t": "p",
-   "text": "Two pieces of spelling may be new. `ip.split(\".\")[:2]` cuts the address at its dots and keeps the first two of the four parts, and `int(x) for x in ...` turns each of those into a number. In the last line, `{addr:<13}` fills the address up with spaces to 13 characters, so that the second column lines up.",
+   "text": "Some of the spelling may be new. `ip.split(\".\")[:2]` cuts the address at its dots and keeps the first two of the four parts, and `int(x) for x in ...` turns each of those into a number. In the last line, `{addr:<13}` fills the address up with spaces to 13 characters, so that the second column lines up.",
    "line": 124
   },
   {
@@ -386,7 +386,7 @@
   },
   {
    "t": "p",
-   "text": "A million items cost the linear search a million looks and the binary search about twenty. That gap is why databases keep indexes sorted, and why you sort before you search. Git, the subject of the [next chapter](#github), uses it too: among thousands of saved versions, `git bisect` finds the change that broke a program in a dozen steps.",
+   "text": "A million items cost the linear search a million looks and the binary search about twenty. That gap is why databases keep indexes sorted, and why you sort before you search. Git, the subject of the [next chapter](#github), halves too: among thousands of saved versions, `git bisect` finds the change that broke a program in a dozen steps.",
    "line": 239
   },
   {
@@ -621,7 +621,7 @@
   },
   {
    "t": "p",
-   "text": "Routers solve the problem of the graph: they find a good path through a web of links. The tree is how DNS organizes names, and why `www.example.com` is resolved right to left. You will use dictionaries and sets constantly in Python, covered properly in [Python data structures](#py-data).",
+   "text": "Routers solve the problem of the graph: they find a good path through a web of links. The tree is how DNS organises names, and why `www.example.com` is resolved right to left. You will use dictionaries and sets constantly in Python, covered properly in [Python data structures](#py-data).",
    "line": 364
   },
   {

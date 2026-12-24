@@ -81,7 +81,7 @@
  },
  {
   "t": "p",
-  "text": "`git commit -m \"message\"` records what is staged. With `-a` it first stages every change to files that Git already tracks, so a new file still needs `git add`. Without `-m`, Git opens an editor for the message; `git config --global core.editor nano` makes that editor `nano`. Write the first line as an instruction of up to about 50 characters, such as \"Add retry loop\".",
+  "text": "`git commit -m \"message\"` records what is staged. With `-a` it first stages every change to files that Git already tracks, so a new file still needs `git add`. Without `-m`, Git opens an editor for the message, and that is vim if you have not chosen another one ([the section on editors](#zsh-basics/editors) says how to leave it). `git config --global core.editor nano` makes it `nano`. Write the first line as an instruction of up to about 50 characters, such as \"Add retry loop\".",
   "line": 1
  },
  {
@@ -98,7 +98,7 @@
    },
    {
     "tok": "-a",
-    "exp": "stage every change to files git already tracks"
+    "exp": "stage every change to files Git already tracks"
    },
    {
     "tok": "-m",
@@ -186,7 +186,7 @@
  },
  {
   "t": "p",
-  "text": "`git branch` lists your branches and marks the current one with `*`. With `-vv` it also shows the last commit of each and the remote branch it follows. `git branch -d NAME` deletes a branch that is already merged. That removes only the label. `-D` deletes a branch that is not merged, too, and its commits then have no name to find them by.",
+  "text": "`git branch` lists your branches and marks the current one with `*`. With `-vv` it also shows the last commit of each and the remote branch it follows. `git branch -d NAME` deletes a branch that is already merged. That removes only the label. `-D` deletes a branch that is not merged, too. Its commits then have no name any more, and you can reach them only by their hash, for a while.",
   "line": 1
  },
  {
@@ -305,7 +305,7 @@
  },
  {
   "t": "p",
-  "text": "`git clone URL` copies a whole repository, history included, into a new folder and records where it came from as the remote `origin`. The URL can begin with `https://`, it can have the form `git@host:user/repo.git` for SSH (see [Remote Access with SSH](#ssh)), or it can be a path on your own disk, which lets you practise offline. A private repository over HTTPS also needs a token, a password made for programs, and macOS keeps it in the Keychain.",
+  "text": "`git clone URL` copies a whole repository, history included, into a new folder and records where it came from as the remote `origin`. `git clone URL FOLDER` lets you name the folder. The URL can begin with `https://`, it can have the form `git@host:user/repo.git` for SSH (see [Remote Access with SSH](#ssh)), or it can be a path on your own disk, which lets you practise offline. A private repository over HTTPS also needs a **token**, a long random password for a program, or a credential helper that supplies one. The helper on macOS is `git-credential-osxkeychain`, and it keeps the credentials in the Keychain.",
   "line": 1
  },
  {
@@ -347,7 +347,7 @@
  },
  {
   "t": "p",
-  "text": "The **upstream** of your `main` is the branch of the remote that it follows, here `origin/main`. Once it is recorded, a plain `git push` or `git pull` knows where to go. The remote refuses a push if it has commits that you do not have. Get those first, then push again.",
+  "text": "The **upstream** of your `main` is the branch of the remote that it follows, here `origin/main`. Once it is recorded, a plain `git push` or `git pull` knows where to go. The remote refuses a push if the same branch there has commits that yours does not contain, because the push would discard them. Bring them into your branch first, with `git pull`, or with `git fetch` and then `git merge origin/main`. Then push again. New commits on other branches of the remote do not matter.",
   "line": 1
  },
  {

@@ -4,4 +4,10 @@
 cmd-git-pull git pull,card,thinking/git,github/reference,changed,"git pull stops when both sides have new commits, tried with Git 2.43; --no-rebase added"
 82d2b6ecf18a,table,github/places-and-pointers,github/places-and-pointers,merged,"Same table, ""staging area"" for ""index"" (Phase 4, one word for one thing)"
 88fcabd7a466,table,github/repository,github/repository,merged,"Same table; ""staged diff"" for ""cached diff"", and the last row says in words what the tracked tip is"
-a31ad8ff3af7,table,github/workflow-event,github/workflow-event,merged,"Same table; the column head says ""the filters"", because they stand in the next section"
+a31ad8ff3af7,table,github/workflow-event,github/workflow-event,merged,"Same table; the column head says ""in the next section"" instead of ""below"""
+github-project,project,github/practice,github/practice,changed,"The first step says how to open a draft pull request (GitHub Docs, Creating a pull request); a link names the new heading"
+thinking-pr-hello-repo-a-first-repository,project,thinking/practice,github/practice,changed,"British spelling, and Git with a capital in prose"
+thinking-ex-a-git-workflow-with-a-deliberate-conflict,exercise,thinking/practice,github/practice,changed,"Git with a capital in the explanation"
+thinking-ex-plan-before-you-code,exercise,thinking/practice,thinking/practice,changed,"E074: latency-log writes every probe; the explanation says so"
+merge conflict,term,github,github,changed,"Git with a capital"
+data structure,term,thinking,thinking,changed,British spelling

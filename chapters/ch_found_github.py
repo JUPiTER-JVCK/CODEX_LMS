@@ -33,7 +33,7 @@ blocks = [
     H2('Local or on GitHub: where does a change live?', 'places-and-pointers'),
     P("So far the remote could be a folder on your own disk. From here on it is a repository on GitHub, and other people read it."),
     P('Open a catalogue in your editor and fix a misspelt heading. Then ask a teammate to look at the repository on GitHub. They still see the old heading. Save the file, stage it and make a commit. They refresh the page. Still the old heading. Which of those actions contacted GitHub?'),
-    P('Start by drawing two boxes, one for your computer and one for the shared repository. Inside your box draw the three places from [Version control with Git](#github/git): the working tree, the staging area (also called the index) and the local repository. A perfectly usable project history can exist inside that first box while the computer is offline.'),
+    P('Start by drawing two boxes, one for your computer and one for the shared repository. Inside your box draw the three places from [Version control with Git](#github/git): the working tree, the staging area (also called the index) and the local repository. A perfectly usable project history can exist inside that first box while the computer is offline. In the table the correction is made on a **topic branch**, a branch for one change.'),
     TABLE(['Action', 'Where the corrected title now exists'], [
         ['Save in editor', 'Working tree'],
         ['Stage the file', 'Working tree and staging area'],
@@ -46,7 +46,7 @@ blocks = [
     P('An ordinary `git fetch origin` under the usual clone configuration downloads the missing history and moves `origin/main`, which Git calls a **remote-tracking** branch, to B. Your checked-out files can stay exactly as you left them. This separation lets you read someone else’s work before deciding how to combine it with yours. A pull goes further by fetching and then integrating according to your settings.'),
     P('Try explaining why a teammate can see your new branch on GitHub while the repository’s front page still shows the old heading. The front page usually opens the default branch. Publishing another branch makes its commits available under another name. Someone still has to decide whether those changes belong in the default view.'),
     H2('Repositories, forks and authentication', 'repository'),
-    P('GitHub adds three things around a repository, and each answers a question of its own. The commands that start with `gh` belong to GitHub’s command-line tool, which [the section on the GitHub CLI](#github/real) describes.'),
+    P('GitHub adds three things around a repository, and each answers a question of its own. The commands that start with `gh` belong to GitHub’s command-line tool, which [the section on the GitHub CLI](#github/real) describes. A **pull request** proposes to bring the commits of one branch, the **head branch**, into another, the **base branch**.'),
     TABLE(['Object', 'Question it answers', 'Starting point'], [
         ['Repository', 'Where do the commits, branches and permissions live?', 'git remote -v'],
         ['Issue', 'What problem are we deciding to solve?', 'gh issue list'],
@@ -55,9 +55,9 @@ blocks = [
     ]),
     CALLOUT('tip', 'Start with a small change', 'Use a repository you own for the examples. A one-line change with a focused check makes it easier to see what a pull request records.'),
     P('To work on somebody else’s project, clone its repository directly if you already have write access. Otherwise make a **fork**, a copy of the repository under your own account on GitHub, and clone that. A typical setup calls your fork `origin` and the original repository `upstream`. `git remote add upstream URL` records the original.'),
-    P('Fetch `upstream`, then update your topic branch, the branch for this one change, before you open or update the pull request. If the branch does not exist yet, the second line here starts it from the newest `main` of the original:'),
+    P('Fetch `upstream`, then update your topic branch before you open or update the pull request. If the branch does not exist yet, the second line here starts it from the newest `main` of the original:'),
     SH('git fetch upstream\ngit switch -c fix/catalogue upstream/main'),
-    P('GitHub also has to know who is asking. An **SSH key** is a pair of files: the private key stays on your Mac, and GitHub gets the public one ([Remote Access with SSH](#ssh) explains how that proves who you are). A **token** is a long random password for a program. Each of these has its own job:'),
+    P('GitHub also has to know who is asking. An **SSH key** is a pair of files: the private key stays on your Mac, and GitHub gets the public one ([Remote Access with SSH](#ssh) explains how that proves who you are). Over HTTPS it is a token, as [the section on remotes](#github/remotes) said. Each of these has its own job:'),
     TABLE(['Credential', 'What it is for', 'Keep it scoped'], [
         ['SSH key', 'Git over SSH', 'Keep the private key local and register only the public key'],
         ['Fine-grained personal access token', 'HTTPS Git or authorised API requests', 'Select the repositories, permissions and expiry it needs'],
@@ -112,10 +112,10 @@ blocks = [
     '''),
     P('`git remote -v` now lists `origin` with your account name in the address.'),
     H2('Pull requests: review and integrate', 'review'),
-    P('A **pull request** proposes to bring the commits of one branch into another. The **base branch** is where the change would go. The **head branch** contains the proposed work. Open the pull request as a draft while checks or review are pending.'),
+    P('In a pull request the base branch is where the change would go, and the head branch contains the proposed work. Open the pull request as a draft while checks or review are pending.'),
     P('The reviewer reads the patch in the “Files changed” view and leaves comments on single lines, where the author can act on them. The author answers with a follow-up commit on the same branch.'),
     P('When changes in the base conflict with yours, merge or rebase locally, whichever the repository’s policy asks for. Resolve the marked hunks and run the affected checks again.'),
-    P('GitHub knows three ways to bring an approved change in, and a repository can allow only some of them:'),
+    P('GitHub knows three ways to bring an approved change in, and a repository can be set to allow only some of them:'),
     TABLE(['Strategy', 'History after merging', 'When you might choose it'], [
         ['Merge commit', 'Preserves every branch commit and records the merge', 'The commits tell a useful sequence'],
         ['Squash and merge', 'Adds one commit for the branch’s complete patch', 'The intermediate commits were mostly revisions'],
@@ -149,7 +149,7 @@ blocks = [
     P('With rebase and merge on GitHub the individual changes are replayed on the receiving history. A commit records its parentage along with a snapshot and metadata. A different parent can therefore give an otherwise familiar change a different identifier. Searching only for the old identifier in main can miss incorporated work.'),
     P('Choose a strategy by imagining a later investigation. Would you want to test each intermediate commit? Is every intermediate state usable? Would you usually undo the whole feature together? For a small correction with several spelling fixes, one carefully described change may answer all three needs. For a long migration, preserving separate working stages can help someone isolate the first unexpected behaviour.'),
     H2('Semantic conflicts: when a clean merge breaks the catalogue', 'semantic-conflict'),
-    P('Two people work from the same catalogue. One changes the price exporter to store whole cents so that arithmetic avoids fractional currency values. A second adds a page showing the total cost of the catalogue in dollars. Each works in a different file. Both branches pass the tests that existed when their authors started. Git combines the files cleanly. A book that costs twelve dollars now appears to cost twelve hundred.'),
+    P('Git stops when both sides changed the same lines. It does not stop when two changes fit together as text and contradict each other in meaning. Two people work from the same catalogue. One changes the price exporter to store whole cents so that arithmetic avoids fractional currency values. A second adds a page showing the total cost of the catalogue in dollars. Each works in a different file. Both branches pass the tests that existed when their authors started. Git combines the files cleanly. A book that costs twelve dollars now appears to cost twelve hundred.'),
     P('A text merge can combine edits to separate regions without knowing what a number means. Follow one value across the boundary. The exporter used to write 12 for twelve dollars. The new exporter writes 1200 for the same amount. The new reader prints the number and prepends a currency symbol. Both edits make sense under their authors’ assumptions. The assumptions disagree. This is a **semantic conflict**: the lines fit together and their meaning does not, so Git has nothing to report.'),
     H3('What should the reviewer ask to see?'),
     P('A useful review comment names the boundary and supplies a small example. “Our display treats price as dollars. Can we run a twelve-dollar book from this exporter through the display and check what the visitor sees?” That gives the author a reproducible question and leaves room to discuss the design.'),
@@ -157,7 +157,7 @@ blocks = [
     P('Write down which revision of the base branch was used in the test. If the base changes again, the evidence describes an older combination. A check run on a proposed merge can catch interactions that a check of the topic branch alone will miss. This is one practical reason a team may require an up-to-date branch or use a **merge queue**, which tests each approved change together with the newest base and the changes ahead of it before it merges them.'),
     H2('Issues, ownership and rules', 'rules'),
     P('An **issue** describes a problem or a task, and labels on it make ownership and state visible. Issue templates collect reproducible evidence, while pull request templates prompt authors to describe behaviour, tests and rollout, the way the change will reach its users.'),
-    P('Asking for a review and enforcing one are two things. A file called `CODEOWNERS` says who looks after which paths, and GitHub requests the appropriate reviews from it. A review request alone does not enforce approval. Branch protection or a **ruleset** can: they can require reviews, successful checks, up-to-date branches or a particular merge method. In this example the first line names the owners of everything and the second those of the folder `docs`:'),
+    P('Asking for a review and enforcing one are two things. A file called `CODEOWNERS` says who looks after which paths, and GitHub asks those people for a review when a change touches the paths. A review request alone does not enforce approval. Branch protection or a **ruleset** can: they can require reviews, successful checks, up-to-date branches or a particular merge method. If several lines of the file match a path, only the last of them counts. So in this example the docs team is asked about the folder `docs`, and the maintainers about everything else:'),
     FILE('.github/CODEOWNERS', '''
     * @example-org/maintainers
     /docs/ @example-org/docs
@@ -165,7 +165,7 @@ blocks = [
     H2('Workflow triggers: read a workflow from the event backwards', 'workflow-event'),
     P('GitHub can run the checks for you. A **workflow** is a file that says which event starts the work and what the work is. A teammate opens a pull request from `fix-title` into `main`. The checks run. They then push a second commit to `fix-title`. Another set of checks starts even though the workflow appears to be restricted to main. How did GitHub decide that this push qualified?'),
     P('The word “branch” plays two different roles in this story. For a push event the filter asks which branch received the commits. For a pull request event the branches filter asks which branch the proposal would enter. We call that destination the base branch. The branch carrying the proposed work is the head branch. A change to the head can cause GitHub to issue a pull request event describing the updated proposal.'),
-    TABLE(['Action', 'Event to consider', 'Matches the filters?'], [
+    TABLE(['Action', 'Event to consider', 'Matches the filters in the next section?'], [
         ['Push to fix-title before opening a proposal', 'push to fix-title', 'No'],
         ['Open the proposal into main', 'pull request targeting main', 'Yes'],
         ['Add a commit to the open proposal', 'pull request synchronised with main as base', 'Yes'],
@@ -289,14 +289,14 @@ blocks = [
           Q('What happens to the individual commits when squashing?', [('They are replayed individually', False), ('Their combined changes become one commit', True)], 'The destination history receives the combined patch.')),
     *BLOCKS('github-hello-repo'),
     PROJECT('github-project', 'Open and review a checked change', 'core', 45, ['Git', 'GitHub Actions', 'review'],
-            H3('Make the initial change'), P('Create a topic branch in your own repository. Add a small test and the workflow from [GitHub Actions](#github/actions). Open a draft pull request and read the diff against main.'),
+            H3('Make the initial change'), P('Create a topic branch in your own repository. Add a small test and the workflow from [GitHub Actions](#github/actions). Open a draft pull request and read the diff against main. To open one, push the branch and run `gh pr create --draft`. On the website, click “Compare & pull request”, select “Create Draft Pull Request” in the drop-down and then click “Draft Pull Request”.'),
             H3('Read both outcomes'), P('Run an intentionally failing assertion on the branch, inspect its job log, then fix it. Record the two run IDs and the exact change that made the check pass.'),
             H3('Practise review'), P('Ask a collaborator for a review or do a written self-review. Record which rules the repository enforces and which merge method fits the change.')),
     H2('Command reference', 'reference'),
-    P('The git cards of this chapter, in the order of its sections. They are for looking a command up, not for reading in one go.'),
+    P('The Git cards of this chapter, in the order of its sections. They are for looking a command up, not for reading in one go.'),
     *BLOCKS('github-reference'),
     H2('See it for real: the GitHub CLI and releases', 'real'),
-    P('`gh` does on the command line what the buttons of the website do. You installed it and signed in when you [put a project of your own on GitHub](#github/own-repository). After `gh` comes the thing to work on and then what to do with it: `gh pr diff 12` shows the patch of pull request 12, `gh issue list` the open issues and `gh run view` one run of a workflow.'),
+    P('`gh` does on the command line much of what the buttons of the website do. You installed it and signed in when you [put a project of your own on GitHub](#github/own-repository). After `gh` comes the thing to work on and then what to do with it: `gh pr diff 12` shows the patch of pull request 12, `gh issue list` the open issues and `gh run view` one run of a workflow.'),
     CMD('gh', 'found-github', 'all', 'Work with GitHub repositories, pull requests, issues, runs and releases.', 'gh <command>', [
         'Run gh auth status to confirm the selected account. Give explicit repository context when a command runs outside its checkout.',
         'Use gh repo view, gh pr diff, gh issue list and gh run view to inspect work. gh release view inspects a release; gh api can query a REST resource.',
@@ -308,12 +308,12 @@ blocks = [
 ]
 
 CHAPTER = chapter('github', 'Git and GitHub',
-                  'Keep the history of your work with Git, then take a commit through review and repeatable checks on GitHub', 'thinking', 125,
+                  'Keep the history of your work with Git, then take a commit through review and repeatable checks on GitHub', 'thinking', 130,
                   ['Track your work in a Git repository with branches, merges and a remote', 'Resolve a merge conflict', 'Set up a fork and identify base and head', 'Read review and merge rules', 'Trace a workflow run'],
                   blocks, [('repository', 'A folder under version control, holding your files and their full history in a hidden .git directory'),
                            ('commit', 'A saved snapshot of the staged files with a message, author and pointer to its parent'),
                            ('branch (Git)', 'A movable label pointing at a commit, used to develop changes in parallel'),
-                           ('merge conflict', 'A state where two branches changed the same lines and git needs you to choose the result'),
+                           ('merge conflict', 'A state where two branches changed the same lines and Git needs you to choose the result'),
                            ('remote', 'A named copy of the repository elsewhere, conventionally called origin'),
                            ('staging area', 'The set of changes selected with git add that the next commit will contain'),
                            ('merge base', 'a best common ancestor of two Git commits'),
