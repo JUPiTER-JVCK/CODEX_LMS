@@ -50,8 +50,8 @@ blocks = [
         ('Domain=shop.example', 'optional. Without it the cookie belongs to the exact host that set it. **With** it, the cookie also goes to every subdomain, which is wider, not safer'),
         ('Path=/account', 'the cookie is sent only for URLs under this path. It is a convenience, not a security boundary'),
         ('Max-Age=1800', 'live for 1800 seconds. With no `Max-Age` or `Expires` it is a **session cookie** that goes when the browser session ends'),
-        ('Secure', 'only send it over HTTPS. A browser also refuses to let a plain-http response set one'),
-        ('HttpOnly', 'hide it from JavaScript: `document.cookie` will not list it, though it is still sent with requests'),
+        ('Secure', 'only send it over HTTPS (localhost is treated as secure for development). A browser also refuses to let a plain-http response set one'),
+        ('HttpOnly', 'hide it from JavaScript: `document.cookie` will not list it or overwrite it, though it is still sent with requests'),
         ('SameSite=Lax', 'controls whether it travels in requests that start on a different site: `Strict`, `Lax` or `None`'),
     ]),
     P('''The workbench applies the browser’s real rules. Start from a preset, change one attribute at a time, and watch two things: whether the browser keeps the cookie at all, and which of seven requests
@@ -94,11 +94,11 @@ blocks = [
             'Rules, and who must obey them, keep changing; a banner is also not proof a site obeys it.'),
 
     H2('Look at your own cookies', 'inspect'),
-    P('''Everything above is visible in your browser, and you should look before you believe. Use a browser you control, on sites you are allowed to visit, and keep it to your own traffic.'''),
-    TABLE(['Browser', 'Open the inspector', 'See cookies', 'See headers'], [
-        ['Safari', 'Settings, Advanced, tick “Show features for web developers”; then Develop, Show Web Inspector ([[⌥]][[⌘]][[I]])', '**Storage** tab, Cookies', '**Network** tab, click a request, Headers'],
-        ['Chrome', '[[⌥]][[⌘]][[I]]', '**Application** tab, Storage, Cookies', '**Network** tab, click a request, Headers, and the Cookies tab, which also shows cookies the browser **refused** to send, and why'],
-        ['Firefox', '[[⌥]][[⌘]][[I]]', '**Storage** tab, Cookies', '**Network** tab, click a request, Headers and Cookies'],
+    P('''Everything above is visible in your browser, and you should look before you believe. Use a browser you control, on sites you are allowed to visit, and keep it to your own traffic. How to open the inspector in Safari and Chrome is in [Your web toolkit on the Mac](#web-intro/tools); in Firefox press [[⌥]][[⌘]][[I]].'''),
+    TABLE(['Browser', 'See cookies', 'See headers'], [
+        ['Safari', '**Storage** tab, Cookies', '**Network** tab, click a request, Headers'],
+        ['Chrome', '**Application** tab, Storage, Cookies', '**Network** tab, click a request, Headers, and the Cookies tab, which also shows cookies the browser **refused** to send, and why'],
+        ['Firefox', '**Storage** tab, Cookies', '**Network** tab, click a request, Headers and Cookies'],
     ], 'The same tools under three names'),
     CALLOUT('try', 'Lab 1: a cookie’s life, in your own browser',
             'Visit a site where you have an account. In the inspector: (1) find the cookie that keeps you logged in, and read its name, domain, path, expiry, `Secure`, `HttpOnly` and `SameSite` columns; '
@@ -752,7 +752,7 @@ terms = [
     ('Domain attribute', 'makes a cookie available to a host and all its subdomains; without it, only the exact host'),
     ('Path attribute', 'limits the URLs a cookie is sent to; a convenience, not a security boundary'),
     ('Secure', 'a cookie attribute that restricts the cookie to HTTPS requests'),
-    ('HttpOnly', 'a cookie attribute that hides the cookie from JavaScript (document.cookie)'),
+    ('HttpOnly', 'a cookie attribute that hides the cookie from JavaScript (document.cookie); it is still sent with requests'),
     ('SameSite', 'a cookie attribute (Strict, Lax or None) that controls whether the cookie is sent on requests that start on another site'),
     ('Partitioned (CHIPS)', 'a cookie attribute that gives an embedded third-party cookie a separate jar for each top-level site'),
     ('__Host- prefix', 'a cookie name prefix the browser enforces: Secure, Path=/ and no Domain, so only that exact host can set it'),
@@ -774,7 +774,7 @@ terms = [
 
 CHAPTER = chapter('cookies', 'Cookies, Tracking and Privacy',
                   'What cookies are and how browsers and servers use them, who is reading them, and how tracking, profiling and prediction are built on top',
-                  'dom', 90,
+                  'dom', 170,
                   ['Explain what a cookie is, what it is not, and how Set-Cookie and Cookie work',
                    'Read and build Set-Cookie headers, and say which requests will carry the cookie back and which will not',
                    'Choose safe attributes for a session cookie and explain which attack each one stops',

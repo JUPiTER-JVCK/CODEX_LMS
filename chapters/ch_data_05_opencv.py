@@ -119,7 +119,7 @@ blocks = [
     P('Imagine turning a square photograph five degrees while keeping the monitor still. A point that used to sit exactly on the centre of a screen pixel now usually lands between centres. If we take every source pixel, rotate its position and round the answer, some destination pixels get two visitors and others get none. The resulting holes are an artefact of how we filled the image.'),
     P('A common solution is to visit each destination pixel once and trace backwards through the transformation. Where in the original photograph did this point come from? The answer may be a fractional coordinate. An interpolation rule decides what value to read there.'),
     P('Consider the four source values around a point one quarter of the way from left to right and halfway down. The top two are 20 and 100. The bottom two are 60 and 140. Along the upper edge, a quarter of the difference added to 20 gives 40. Along the lower edge we get 80. Halfway between those two estimates lies 60. This is **bilinear interpolation**, two horizontal blends followed by a vertical one.'),
-    P('For a photograph, blending often produces a smoother edge. For a map of object IDs, it can invent an object. If the numbers one and three mean parcel and background, a midpoint of two might mean a label that never occupied that location. Use nearest-neighbour sampling when those integer values are categories that must survive intact.'),
+    P('Numbers that name categories, as in a map of object IDs, must not be blended: read them with nearest-neighbour sampling, as when you [resize a mask without inventing a class](#opencv/resize-a-mask-without-inventing-a-class).'),
     P('Try writing a four-by-four checkerboard of alternating black and white values. Keep every second pixel in both directions starting from the upper left. You get a solid colour. Start one column later and the colour reverses. This is aliasing. Reducing a photograph usually benefits from averaging information over the area represented by each new pixel. A transformation that preserves categories and one that preserves average brightness solve different problems.'),
     H2('Turning pixels into measurements', 'calibration'),
     P('The packing team needs to reject labels narrower than 48 millimetres. A rectangle fitted to one image measures 240 pixels across. Is the label wide enough? A pixel counts samples in an image. To infer a length on the bench we need something of known size photographed under the same conditions.'),
@@ -231,7 +231,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('opencv', 'Computer Vision with OpenCV',
-                  'Follow an image from pixel values through masks and features.', 'datamining', 105,
+                  'Follow an image from pixel values through masks and features.', 'datamining', 80,
                   ['Identify channel and coordinate conventions', 'Explain kernels and thresholds', 'Measure connected regions'],
                   blocks, [('structuring element', 'the footprint of neighbours examined by a morphological operation'),
                            ('opening', 'erosion followed by dilation with the chosen structuring element'),

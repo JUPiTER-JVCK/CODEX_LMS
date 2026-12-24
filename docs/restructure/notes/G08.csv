@@ -1,0 +1,23 @@
+item,kind,from,to,action,reason
+b293f2d29669,paragraph,ai-agents/mcp,ai-mcp/roles,merged,"C43: host, client, server, what a server offers and JSON-RPC are explained in ai-mcp; Streamable HTTP and 2.0 go to ai-mcp/messages. The sentence on skills stays in ai-agents/mcp, with one sentence on MCP and the link"
+0ef1435e260e,paragraph,ai-agents/mcp,ai-mcp/messages,merged,"C43: moved with the call trace; the pointer to the exercise below now names the Practice section, because another exercise comes first"
+ba7c788d44a3,code,ai-agents/practice,ai-mcp/by-hand,merged,C43: the server there builds and answers the same tools/list frame
+ai-agents-ex-rpc,exercise,ai-agents/practice,ai-mcp/practice,changed,"C43: one sentence added to the task, that the fixture leaves out the _meta field with the protocol version and the client's abilities; solution and checks are the same"
+897be5442c43,paragraph,ai-mcp/messages,ai-mcp/messages,merged,"C43: same paragraph with JSON-RPC 2.0 and the two transports, stdio and Streamable HTTP, from ai-agents/mcp"
+2e76f193fa29,paragraph,ai-systems/replay,ai-systems/replay,merged,"C13: same paragraph, with a link to ai-evals, where repeated trials and the grader went"
+bdbdd3945a20,paragraph,ai-systems/orchestration,ai-systems/critical-path,merged,"C43: the drawn example stands in critical-path, introduced as a second, shorter job that shows the slack"
+55e32152c84c,code,ai-systems/orchestration,ai-systems/critical-path,merged,C43: serial against parallel; the program elapsed there and the lab aiorch show it
+f1fc67f5bd0d,paragraph,ai-systems/orchestration,ai-systems/critical-path,merged,"C43: ideal schedule, queueing, connection setup, rate limits and unchanged tokens stay; the sentences on the last column left with the program, and critical-path says which branch decides the wait"
+6e15664d74d3,paragraph,ai-systems/observability,ai-systems/observability,merged,"C43: same paragraph; ""In the example above"" now names and links the drawing, which stands in critical-path"
+ca3a335a336b,paragraph,ai-systems/trials,ai-evals/repeat,merged,"C13: three runs, pass-fail-pass and the unattended job are in the first paragraph of repeat; the request to change the passing rule stands before the lab"
+c2c77f8c8b49,code,ai-systems/trials,ai-evals/what-if-the-trials-were-independent,merged,C13: the program in repeat computes the same two probabilities; the cases of 80% with three and five runs and the direction with more runs are said in words
+5fd50726d151,paragraph,ai-systems/trials,ai-evals/what-if-the-trials-were-independent,merged,"C13: independence and the shared broken catalogue stay, after the program; keeping tuning cases apart is in ai-evals/dataset, reading passes and failures by hand in ai-evals/pitfalls"
+d96d8550ebd3,paragraph,ai-systems/trials,ai-systems/real,merged,C13: the links to Building effective agents and the OpenTelemetry trace guide stand in ai-systems/real; Demystifying evals is linked in ai-evals/real already
+9374e78d2c3d,paragraph,ai-systems/grader,ai-evals/grader,merged,C13: same paragraph with one sentence that names the fixture it speaks of
+dd3a926739a0,paragraph,ai-systems/paired-review,ai-evals/compare-case-by-case,merged,"C13: the 80 against 84 example is the second paragraph of ""Compare case by case"", which names the inventory assistant"
+417ad08ce819,paragraph,ai-systems/real,ai-systems/real,merged,"C13: same links, plus the two that came from trials"
+e5767b0a3047,paragraph,ai-evals/noise,ai-evals/compare-case-by-case,merged,"C13: the thirty cases and the cases that differ stay, with an example of 25 against 27; a new paragraph brings in the 100 enquiries of ai-systems/paired-review; the coin comparison stands before the program"
+75f6d9f30ebe,code,ai-evals/noise,ai-evals/compare-case-by-case,merged,"C13: same program with one more line, the split of 12 against 8 from the table"
+f00b61860588,paragraph,ai-evals/noise,ai-evals/compare-case-by-case,merged,C13: same paragraph with a sentence on 12 against 8
+9d9ba386f902,paragraph,ai-evals/repeat,ai-evals/repeat,merged,C13: same paragraph with the at-least-once and pass-fail-pass points of ai-systems/trials
+a48465c9a057,paragraph,ai-evals/real,ai-evals/real,merged,"C13: same paragraph, with the request from ai-systems/trials to compare the words task and trial"

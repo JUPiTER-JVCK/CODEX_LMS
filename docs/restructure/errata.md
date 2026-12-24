@@ -130,7 +130,7 @@ The exercise, command or project step fails, or it cannot reach the result that 
 | --- | --- | --- | --- |
 | E092 | `algorithms`, opening | "the ideas were "found between 1930 and 1980"": Borůvka's method for the minimum spanning tree is from 1926 ([Wikipedia](https://en.wikipedia.org/wiki/Bor%C5%AFvka%27s_algorithm)). Minor. | |
 | E093 | `formats/jpeg` | "an encoder makes six moves, and only one of them throws anything away": Reducing the colour to 4:2:0 is one of the six and discards data too. The chapter's own checkpoint says so: "Shrinking the colour planes to 4:2:0 also discards data, but it is optional". | |
-| E094 | `formats/polyglots` and `hack-web/uploads` against `sec-files/defence` | "two tips: decide the type of an upload "from its bytes"; `sec-files`: "Do not guess the type. The upload form says what it wants"": Not a clear error, but three chapters give two different rules. One of them has to win when C18 is done. The sceptic prefers the rule in `sec-files`. | |
+| E094 | `formats/polyglots` and `hack-web/uploads` against `sec-files/defence` | "two tips: decide the type of an upload "from its bytes"; `sec-files`: "Do not guess the type. The upload form says what it wants"": Not a clear error, but three chapters give two different rules. One of them has to win when C18 is done. The sceptic prefers the rule in `sec-files`. | Fixed 24 December 2026: tip and drawing agree with `sec-files`. |
 | E095 | `codes/framing`, outside this unit | "The [Wireshark](#wireshark) chapter shows how to spot them in a capture" (varints). The word does not occur in `wireshark`. | |
 | E096 | `codes/lossy` | "JPEG "stores the coarse ones exactly and the fine ones roughly"": The coarse patterns are divided and rounded too, only by smaller numbers. `formats/jpeg` says it right: "Rounding after division is where detail goes, most of all for the fine patterns". | |
 | E097 | `codes/huffman` | "ANS sits "in modern video, and in the [compressed models](#ai-inference) of the AI part"": `ai-inference` never mentions ANS; it makes models smaller by rounding the weights. Video is doubtful: H.264 and H.265 use CABAC, an arithmetic coder. ANS is in Zstandard, Apple's LZFSE and JPEG XL ([Wikipedia](https://en.wikipedia.org/wiki/Asymmetric_numeral_systems)). | |
@@ -444,20 +444,27 @@ The exercise, command or project step fails, or it cannot reach the result that 
 | E330 | (several) | Old names of the app: lab `hcmap`, "Settings → HTTP Client" (the chapter: "Settings → Web Studio"); extract/queries, "Explore adds the ones on the same site to its map"; lookup/intel, "Lookup makes you choose"; reference, row "Ask…" (now "AI Extraction…"). | |
 | E331 | (several) | Stray apostrophes in two explanations: `hc-ex-fill`, "a ten-second fix. ' The host check", and `hc-ex-jsonpath`, "run code on your Mac. ' Returning". | |
 | E332 | `formats/glossary-and-next-steps` | The link to `itp-magic` reads "P01: What Is This File, Really?". The chapter is called "P01: What Is Really on This USB Stick?". The sentence also says the same as the project box below it. | |
-| E333 | `github/git` (from `thinking/git`) | `git config --global user.name "{{name}}"`: the placeholder `name` is meant for file names and shows "report". A reader who copies it signs every commit as "report". It needs a value of its own, such as "Your Name". | |
-| E334 | `pr-ca`, `labs/projects/ca/identity.py` (`renew`, `keep`) | The background thread reloads the certificate with `load_cert_chain` into a TLS context while another thread may be opening a connection with the same context. That is a race: rarely `SSLError: malloc failure` (seen in CI on 23 December 2026, test `test_renews_itself_and_dies_when_blocked`), and under load Python 3.12 crashes (reproduced three times). Tried and works: a small `SSLContext` subclass with a lock around `load_cert_chain`, `_wrap_socket` and `_wrap_bio`. | |
+| E333 | `github/git` (from `thinking/git`) | `git config --global user.name "{{name}}"`: the placeholder `name` is meant for file names and shows "report". A reader who copies it signs every commit as "report". It needs a value of its own, such as "Your Name". | Fixed 24 December 2026. |
+| E334 | `pr-ca`, `labs/projects/ca/identity.py` (`renew`, `keep`) | The background thread reloads the certificate with `load_cert_chain` into a TLS context while another thread may be opening a connection with the same context. That is a race: rarely `SSLError: malloc failure` (seen in CI on 23 December 2026, test `test_renews_itself_and_dies_when_blocked`), and under load Python 3.12 crashes (reproduced three times). Tried and works: a small `SSLContext` subclass with a lock around `load_cert_chain`, `_wrap_socket` and `_wrap_bio`. | Fixed 24 December 2026. |
 | E335 | `net-local`, cards `netstat` and `ifconfig` | The `netstat` example runs `{print $NF}` but its breakdown explains `{print $2; exit}`, "Gateway column". The `ifconfig` card says `-u` and `-d` work "With `-l`", while the old intro card gave `-d` on its own. Both cards came with these texts; they are now the only copies. | |
 | E336 | `system/procs`, drawing, and the exercise "Walk up the process tree" | The drawing shows zsh as a direct child of Terminal. The solution names a `login` process between them. From memory, not tried on a Mac. | |
 | E337 | `crypto-modern/harvest` | The sentence before the table says AES-256 and SHA-256 stay safe (joined from two sentences that named SHA-384/512 and SHA-256). Not looked up. | |
 | E338 | `crypto-modern/harvest`, table | It says of AES-128 "weakened in theory, no practical attack in sight", the box in `crypto/keylength` says it "drops to about 64 bits". | |
 | E339 | `crypto-modern/lattice` | "Post-quantum keys and signatures are tens of times larger than elliptic-curve ones." By the table above it, the public key of SLH-DSA has 32 bytes, as many as Ed25519. | |
-| E340 | `nmap/phases`, card `nmap` | The anatomy of `sudo nmap -sn {{subnet}}` hangs on the example `nmap -F scanme.nmap.org`. | |
-| E341 | `net-reach/mtr` | It says `nping`, `hping3` and `arping` are "used in Ports and services". That chapter uses none of them. | |
-| E342 | `wireshark/real` | It uses `neverssl.com` as a practice site. Rule 8 allows only `badssl.com` and `toscrape.com`, each with a local fallback. | |
-| E343 | `sec-web/injection` | "DOM-based XSS never touches the server at all." Seems too strong: the text can come from `location.search` or an API answer. From memory, not looked up. | |
-| E344 | `hack-ssh/pivot` | The sentence on a foothold that "opens a port on a second machine that leads straight back to the attacker's own box" does not say clearly which machine is which. From reading, not tried. | |
-| E345 | `ssh`, box for P07 | It says the project "uses every kind of forwarding from this chapter". `itp-tunnels` uses `-L` and ProxyJump only. | |
-| E346 | `containers/real` | `docker run ... -p 8080:80 nginx` publishes on every interface, just after `containers/containers` says to give the address. `127.0.0.1:8080:80` would fix it. Same family as E175. | |
+| E349 | `nmap/phases`, card `nmap` | The anatomy of `sudo nmap -sn {{subnet}}` hangs on the example `nmap -F scanme.nmap.org`. | |
+| E350 | `net-reach/mtr` | It says `nping`, `hping3` and `arping` are "used in Ports and services". That chapter uses none of them. | |
+| E351 | `wireshark/real` | It uses `neverssl.com` as a practice site. Rule 8 allows only `badssl.com` and `toscrape.com`, each with a local fallback. | |
+| E352 | `sec-web/injection` | "DOM-based XSS never touches the server at all." Seems too strong: the text can come from `location.search` or an API answer. From memory, not looked up. | |
+| E353 | `hack-ssh/pivot` | The sentence on a foothold that "opens a port on a second machine that leads straight back to the attacker's own box" does not say clearly which machine is which. From reading, not tried. | |
+| E354 | `ssh`, box for P07 | It says the project "uses every kind of forwarding from this chapter". `itp-tunnels` uses `-L` and ProxyJump only. | |
+| E355 | `containers/real` | `docker run ... -p 8080:80 nginx` publishes on every interface, just after `containers/containers` says to give the address. `127.0.0.1:8080:80` would fix it. Same family as E175. | |
+
+| E360 | `ai-transformer/real` | The reading tip (moved from `ai-foundations/reading`) speaks of "the four boxes of scaled dot-product attention". The box "Read one row of attention", and as far as remembered the figure in the paper, have five steps. From memory for the figure, minor. | |
+| E361 | `ai-transformer/attention` | The lab with "bank" uses no causal mask: every token attends to all six. The paragraph above says a token collects information "from earlier tokens". | |
+| E362 | `ai-inference/practice`, `aiinf-project` | It asks for a prediction for a 4-billion-weight model in the lab. The lab `llmfit` has no 4-billion entry (1.5, 3, 8, 14, 32 and 70), and it is now the only memory lab. | Fixed 24 December 2026: the lab `aigguf` is back, with a 4-billion setting. |
+| E363 | `db-engine`, "Why not index everything?" | "Every insert, update and delete must also change every index." An update that leaves an index's columns alone need not change it (tried with SQLite). The same paragraph now also says an index creates work "when an indexed value changes". | |
+| E364 | `devtools/storage`, tip "Cookies in depth" | It says the cookie chapter "starts with a lab that follows one login cookie through your own browser". The first lab there is a simulation; the lab in the reader's own browser is further down, in `cookies/inspect`. | |
+| E365 | `cookies/anatomy` | It says localhost is treated as secure for `Secure` cookies (the sentence came from `devtools/storage`). Safari may not make that exception. From memory, not checked. | |
 
 ## Moved or gone in the merges of wave 1
 
@@ -478,3 +485,10 @@ The rows above keep the address they were found at. This is where they stand now
 - **E120:** now in the same chapter as the sentence it contradicts (`wireshark`).
 - **E153, E154:** now `js-async`. **E164, E165:** now `node-servers`.
 - **E175:** the `docker` card now stands in `containers/containers`.
+
+## Moved or gone in the merges of wave 3
+
+- **Gone, nothing left to correct:** E096. The sentence was left out rather than moved.
+- **E094:** the tip is gone from `formats/polyglots` and the tip in `hack-web/uploads` now agrees with `sec-files`. The drawing in `hack-web/uploads` still says "from the bytes".
+- **E187:** `ai-agents-ex-rpc` is now in `ai-mcp/practice`, beside the text it conflicts with.
+- **E033, E288:** now `httpclient-explore`. **E330:** mostly `httpclient-explore`. **E286, E287, E331:** stay in `httpclient`.

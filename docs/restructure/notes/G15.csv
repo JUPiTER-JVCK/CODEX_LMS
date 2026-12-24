@@ -1,0 +1,18 @@
+item,kind,from,to,action,reason
+3dcca49dd0fd,paragraph,ml/splits,ml/splits,merged,"C46: its last sentence (split by time or by device) is said by the three sentences that stand directly below it, once the deadline drawing has left"
+98af8f80af36,paragraph,ml/splits,ml/point-in-time,merged,"C42: the scenario is told once, in the opening of point-in-time, which keeps the 18:00 deadline and the year of logs; the rest stays under the same heading"
+bdb5fd991e1e,paragraph,ml/splits,ml/splits,merged,"C42: the sentence on training windows went with the drawing to point-in-time, the only place that shows a label window; the other three stay in splits"
+45452ce71c18,paragraph,ml/point-in-time,ml/point-in-time,merged,C42: the opening takes the deadline (18:00) and the year of logs from the subsection that moved in under it
+f2fba68d2a8c,paragraph,ml/fit,ml/fit,merged,"C46: gradient-intuition stands before it now, so the factor 2 is explained; sigmoid and cross-entropy link to their home ml-linear/logistic"
+43d9404bc8c9,paragraph,ml/gradient-intuition,ml/gradient-intuition,merged,"C46: says once that the offset is also called the intercept, the word that fit uses"
+b6409294876e,paragraph,ml/gradient-intuition,ml/gradient-intuition,merged,"C46: stands before fit now, so it names the loss and the gradient where they first appear"
+a7f7cf217241,paragraph,ml/gradient-intuition,ml/gradient-intuition,merged,C46: no longer calls it a gradient calculation before the word gradient is introduced in the next paragraph
+c3008580088d,paragraph,ml/gradient-intuition,ml/gradient-intuition,merged,C46: half a sentence on what a batch is
+094f67d3cb66,paragraph,ml/generalisation,ml-neural/wire-a-network-that-can-separate-opposites,merged,"C42: ReLU is defined in watch and written as a function in hidden-layers above; the full name is not repeated, the formula stays"
+454cb46eff76,paragraph,ml/generalisation,ml-neural/wire-a-network-that-can-separate-opposites,merged,"C42: that the nonlinearity changes what a network can represent stood three times (watch, hidden-layers and here); watch and hidden-layers say it"
+4d011728c2d4,paragraph,ml/hidden-layers,ml-neural/hidden-layers,merged,C42: the full name of ReLU is given in watch directly above
+761f1cd3d83b,paragraph,ml/hidden-layers,ml-neural/hidden-layers,merged,C42: its last sentence repeated the sum of sums of watch and now points back to it
+3e7e6bbbc4f6,paragraph,ml-neural/watch,ml-neural/watch,merged,"C42: gives the full name of ReLU, which hidden-layers gave before"
+28752eb232ae,paragraph,ml-linear/descent,ml-linear/descent,merged,N5: same paragraph with a link back to the step on two numbers in ml/gradient-intuition
+028862b8aa56,paragraph,opencv/image-resampling,opencv/geometry,merged,"N6: blending class numbers in a mask is shown in geometry; one sentence and the link stay, the gain for photographs is said there too"
+e4c7e1977377,paragraph,ai-train/lora,ai-train/lora,merged,N4: overfitting has its home in ml/generalisation; the word links there

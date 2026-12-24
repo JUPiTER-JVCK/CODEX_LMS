@@ -1,0 +1,77 @@
+{
+ "unit": "G08",
+ "task": "3.3, C13 and C43",
+ "ledger": "docs/restructure/notes/G08.csv (append the rows to ledger.csv)",
+ "follow": [
+  {
+   "file": "test/aiviz.py",
+   "old": "('ai-systems','aieval',trials)",
+   "new": "('ai-evals','aieval',trials)",
+   "why": "The lab aieval moved to ai-evals/repeat (C13)"
+  },
+  {
+   "file": "docs/wiki/AI-Engineering-and-Agents.md",
+   "old": "Held-out set, interval, paired comparison, judge, contamination, cost",
+   "new": "Held-out set, interval, paired comparison, repeated trials, judge, grader, contamination, cost",
+   "why": "Repeated trials and the grader stand in Evaluating AI now"
+  },
+  {
+   "file": "docs/wiki/AI-Engineering-and-Agents.md",
+   "old": "In `#ai-systems`, grade the same recorded trials under two passing rules. Use the trace to distinguish an incomplete lookup from an incorrect count.",
+   "new": "In `#ai-evals`, grade the same recorded trials under two passing rules. Then use the grader experiment to distinguish an incomplete lookup from an incorrect count.",
+   "why": "The lab aieval and the grader moved to ai-evals"
+  }
+ ],
+ "placements": "No change. The labs that moved (aieval, codetry) are blocks of their chapters.",
+ "redirects": {
+  "ai-agents/trace-a-call-across-two-protocols": "ai-mcp/trace-a-call-across-two-protocols",
+  "ai-agents/ai-agents-ex-rpc": "ai-mcp/ai-agents-ex-rpc",
+  "ai-systems/find-the-critical-path": "ai-systems/critical-path",
+  "ai-systems/trials": "ai-evals/repeat",
+  "ai-systems/what-if-the-trials-were-independent": "ai-evals/what-if-the-trials-were-independent",
+  "ai-systems/grader": "ai-evals/grader",
+  "ai-systems/lab-catch-a-lucky-guess": "ai-evals/lab-catch-a-lucky-guess",
+  "ai-systems/paired-review": "ai-evals/compare-case-by-case",
+  "ai-systems/what-belongs-in-the-next-evaluation": "ai-evals/what-belongs-in-the-next-evaluation",
+  "ai-systems/ai-systems-ex-grade": "ai-evals/ai-systems-ex-grade"
+ },
+ "locked": [],
+ "errata": [],
+ "questions": [
+  "ai-systems is now titled \"AI Systems: Runtimes, Harnesses and Traces\" and its goal reads \"Read a redacted trace\" (U17, C13). Keep the old title if you want no title changes in Phase 3."
+ ],
+ "phase4": [
+  {
+   "chapter": "ai-evals",
+   "place": "pitfalls",
+   "text": "Second reader, m11: an old sentence of this list, left as it was. The lead's message did not quote it. Likely place to look: the bullet \"The grader was wrong\", now that ai-evals/grader is a section of this chapter."
+  }
+ ],
+ "generated": [
+  "python3.12 tools/sync_docs.py: title of ai-systems in docs/wiki/Curriculum-and-Book-Map.md; lab table in docs/wiki/Learn-to-Code-and-Interactive-Labs.md (aieval and codetry move from #ai-systems to #ai-evals)",
+  "python3.12 tools/add_v3_updates.py: hours in welcome, because four study times changed"
+ ],
+ "known_errata_touched": [
+  "E187: the exercise ai-agents-ex-rpc moved to ai-mcp/practice with its error codes unchanged; it now stands in the same chapter as the text that E187 says it will confuse with",
+  "E188: ai-mcp/by-hand is unchanged"
+ ],
+ "times": {
+  "ai-agents": [
+   105,
+   70
+  ],
+  "ai-mcp": [
+   90,
+   54
+  ],
+  "ai-systems": [
+   120,
+   59
+  ],
+  "ai-evals": [
+   95,
+   64
+  ]
+ },
+ "pr55": []
+}

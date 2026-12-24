@@ -76,7 +76,7 @@ blocks = [
        check='p = softmax([1.0, 2.0, 3.0])\nassert abs(sum(p) - 1) < 1e-9 and p[0] < p[1] < p[2]\nassert abs(p[2] - 0.66524) < 1e-4\nassert softmax([1000, 1000]) == [0.5, 0.5]\nassert softmax([0, -2000])[0] == 1.0',
        why='Subtracting the same number from all scores divides every power by the same factor, and that cancels when you divide by the sum. Every serious library calculates it like this. The largest exponent is then 0 and nothing can overflow.'),
     H2('Walking downhill', 'descent'),
-    P('**Gradient descent** is how almost everything in machine learning is trained: compute which direction is uphill for the loss, take a small step the other way, repeat. The size of the step is the learning rate. Too small and you wait for ever, too large and you jump across the valley and up the other side.'),
+    P('**Gradient descent** is how almost everything in machine learning is trained: compute which direction is uphill for the loss, take a small step the other way, repeat. The size of the step is the learning rate. Too small and you wait for ever, too large and you jump across the valley and up the other side. Machine Learning Fundamentals [follows one such step on a model with two numbers](#ml/gradient-intuition).'),
     P('When you also know how the slope changes, you can do better. Newton’s method follows the tangent to where it crosses zero and roughly doubles the number of correct digits at every step. It is wonderful for a few variables. With a billion weights the table of second derivatives would have a billion squared entries, so large models stay with small steps.'),
     LAB('newton', 'Start near a root and count the steps to machine precision. Then start on a flat part of the curve and see where the tangent throws you.'),
     H3('Put the inputs on the same scale'),
@@ -162,7 +162,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ml-linear', 'Linear Models from Scratch',
-                  'One idea, a weighted sum, from the first artificial neuron to the last layer of a language model.', 'ml', 100,
+                  'One idea, a weighted sum, from the first artificial neuron to the last layer of a language model.', 'ml', 65,
                   ['Train a perceptron and a logistic regression in plain Python', 'Explain cross-entropy, softmax and the learning rate', 'Read the weights of a model', 'Recognise a problem that no straight line can solve'],
                   blocks, [('perceptron', 'a weighted sum followed by a threshold, trained by correcting mistakes'),
                            ('sigmoid', 'the function that bends any score into a value between 0 and 1'),

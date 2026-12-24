@@ -152,7 +152,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Install Node.js with Homebrew (`brew install node`) or a version manager such as `nvm` or `fnm`; the [Node.js chapter](#node) compares them. Pick the current LTS line (Node 26 \"Lithium\" became the active LTS at the end of October 2026; nodejs.org always shows the current one). In Safari, open Settings > Advanced and tick \"Show features for web developers\" (older versions call it \"Show Develop menu in menu bar\") before [[⌥⌘C]] opens the console.",
+     "text": "Install Node.js with Homebrew (`brew install node`) or a version manager such as `nvm` or `fnm`; the [Node.js chapter](#node) compares them. Pick the current LTS line (Node 26 \"Lithium\" became the active LTS at the end of October 2026; nodejs.org always shows the current one). In Safari, [[⌥⌘C]] opens the console once developer features are on ([Your web toolkit on the Mac](#web-intro/tools)).",
      "line": 1
     }
    ],

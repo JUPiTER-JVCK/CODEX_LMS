@@ -1,6 +1,6 @@
 # Curriculum and Book Map
 
-The book has 18 parts and 189 chapters. Numbers follow the reading order. The routes in the tables use stable chapter IDs.
+The book has 18 parts and 190 chapters. Numbers follow the reading order. The routes in the tables use stable chapter IDs.
 
 To open a chapter, choose it from **Contents** or add its route to the browser address. For example, add `#csv` to the URL for the book. In the Apple and terminal readers, search for the chapter title.
 
@@ -184,7 +184,7 @@ Also listed here, Projects: B07: Teach a Page to Read Digits (`#pr-digits`).
 | 097 | Retrieval: Answer from Your Own Documents | `#ai-rag` |
 | 098 | AI Agents: Loops, Tools, Memory and Policy | `#ai-agents` |
 | 099 | MCP: Give a Model Your Tools | `#ai-mcp` |
-| 100 | AI Systems: Runtimes, Harnesses and Evaluation | `#ai-systems` |
+| 100 | AI Systems: Runtimes, Harnesses and Traces | `#ai-systems` |
 | 101 | Evaluating AI: Is It Good, Is It Better? | `#ai-evals` |
 | 102 | Attacking and Defending AI Systems | `#ai-security` |
 
@@ -271,50 +271,51 @@ Also listed here, Projects: P05: What Does This Phishing Kit Hide? (`#itp-decode
 | No. | Chapter | Route |
 | ---: | --- | --- |
 | 151 | Field Projects: How They Work | `#itp-intro` |
-| 152 | Web Studio: HTTP, Site Explorer & Network | `#httpclient` |
-| 153 | P01: What Is Really on This USB Stick? | `#itp-magic` |
-| 154 | P02: Why Does This HTTPS Connection Fail? | `#itp-cert` |
-| 155 | P03: What Happened on the Wire? | `#itp-pcap` |
-| 156 | P04: What Will This Program Load and Do? | `#itp-binary` |
-| 157 | P05: What Does This Phishing Kit Hide? | `#itp-decode` |
-| 158 | P06: What Is Listening, and Who Can Reach It? | `#itp-inventory` |
-| 159 | P07: How Do I Reach the Machine I Cannot Reach? | `#itp-tunnels` |
-| 160 | P08: Make the Terminal Do the Boring Part | `#itp-api` |
-| 161 | P09: Get the Data Out of the Page | `#itp-extract` |
-| 162 | P10: Something Is Wrong on This Machine | `#itp-triage` |
-| 163 | P11: Who Changed This Website, and What? | `#itp-site` |
-| 164 | P12: What Does This Phone Still Remember? | `#itp-phone` |
-| 165 | P13: Why Is This Page So Slow? | `#itp-slow` |
+| 152 | Web Studio: Requests | `#httpclient` |
+| 153 | Web Studio: Extract, Site Explorer and Host Lookup | `#httpclient-explore` |
+| 154 | P01: What Is Really on This USB Stick? | `#itp-magic` |
+| 155 | P02: Why Does This HTTPS Connection Fail? | `#itp-cert` |
+| 156 | P03: What Happened on the Wire? | `#itp-pcap` |
+| 157 | P04: What Will This Program Load and Do? | `#itp-binary` |
+| 158 | P05: What Does This Phishing Kit Hide? | `#itp-decode` |
+| 159 | P06: What Is Listening, and Who Can Reach It? | `#itp-inventory` |
+| 160 | P07: How Do I Reach the Machine I Cannot Reach? | `#itp-tunnels` |
+| 161 | P08: Make the Terminal Do the Boring Part | `#itp-api` |
+| 162 | P09: Get the Data Out of the Page | `#itp-extract` |
+| 163 | P10: Something Is Wrong on This Machine | `#itp-triage` |
+| 164 | P11: Who Changed This Website, and What? | `#itp-site` |
+| 165 | P12: What Does This Phone Still Remember? | `#itp-phone` |
+| 166 | P13: Why Is This Page So Slow? | `#itp-slow` |
 
 ## Build Projects and Capstones
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 166 | Projects: Find Yours | `#pr-map` |
-| 167 | B01: A Backup You Have Tested | `#pr-backup` |
-| 168 | B02: A Game in the Browser | `#pr-game` |
-| 169 | B03: A DNS Server That Says No | `#pr-dns` |
-| 170 | B04: A Search Engine for Your Notes | `#pr-search` |
-| 171 | B05: One Question, Real Data | `#pr-climate` |
-| 172 | B06: A Database That Survives the Plug | `#pr-kv` |
-| 173 | B07: Teach a Page to Read Digits | `#pr-digits` |
-| 174 | B08: An Assistant on a Leash | `#pr-agent` |
-| 175 | B09: Watch Your Own Systems | `#pr-watch` |
-| 176 | B10: Two Services That Trust Nobody | `#pr-ca` |
-| 177 | B11: A Detective’s Desk | `#pr-siem` |
-| 178 | B12: Draw a File | `#pr-poster` |
-| 179 | B13: Chat from Scratch | `#pr-chat` |
-| 180 | B14: Ship It | `#pr-ship` |
-| 181 | Capstone: netkit | `#capstone` |
-| 182 | Capstone: a LAN Dashboard | `#web-capstone` |
-| 183 | Where to Go From Here | `#next` |
+| 167 | Projects: Find Yours | `#pr-map` |
+| 168 | B01: A Backup You Have Tested | `#pr-backup` |
+| 169 | B02: A Game in the Browser | `#pr-game` |
+| 170 | B03: A DNS Server That Says No | `#pr-dns` |
+| 171 | B04: A Search Engine for Your Notes | `#pr-search` |
+| 172 | B05: One Question, Real Data | `#pr-climate` |
+| 173 | B06: A Database That Survives the Plug | `#pr-kv` |
+| 174 | B07: Teach a Page to Read Digits | `#pr-digits` |
+| 175 | B08: An Assistant on a Leash | `#pr-agent` |
+| 176 | B09: Watch Your Own Systems | `#pr-watch` |
+| 177 | B10: Two Services That Trust Nobody | `#pr-ca` |
+| 178 | B11: A Detective’s Desk | `#pr-siem` |
+| 179 | B12: Draw a File | `#pr-poster` |
+| 180 | B13: Chat from Scratch | `#pr-chat` |
+| 181 | B14: Ship It | `#pr-ship` |
+| 182 | Capstone: netkit | `#capstone` |
+| 183 | Capstone: a LAN Dashboard | `#web-capstone` |
+| 184 | Where to Go From Here | `#next` |
 
 ## Reference
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 184 | Cheat Sheets | `#cheats` |
-| 185 | Cisco IOS Cheat Sheet | `#cisco` |
-| 186 | Wireshark Cheat Sheet | `#wireshark-ref` |
-| 187 | Poster Gallery: File Formats | `#posters` |
-| 188 | Common Mac Errors and Fixes | `#fixes` |
+| 185 | Cheat Sheets | `#cheats` |
+| 186 | Cisco IOS Cheat Sheet | `#cisco` |
+| 187 | Wireshark Cheat Sheet | `#wireshark-ref` |
+| 188 | Poster Gallery: File Formats | `#posters` |
+| 189 | Common Mac Errors and Fixes | `#fixes` |

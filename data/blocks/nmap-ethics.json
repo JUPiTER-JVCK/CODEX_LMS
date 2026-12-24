@@ -1,18 +1,5 @@
 [
  {
-  "t": "callout",
-  "kind": "warn",
-  "title": "Scan only what you own",
-  "blocks": [
-   {
-    "t": "p",
-    "text": "Port scanning is routine for administrators and also the first step of an attack, so the line is **authorization**. In this chapter you may scan: your own Mac (`127.0.0.1`), machines on your own home network that you own or administer (`{{labhost}}`, your router, your NAS, your Pi), and `scanme.nmap.org`, which the Nmap project explicitly permits for light use. Do not scan your school, your employer, a hotel or café network, your neighbors, or any address you are unsure about. A full section on rules, laws and log footprints comes before the first `nmap` command.",
-    "line": 1
-   }
-  ],
-  "line": 16
- },
- {
   "t": "h",
   "level": 2,
   "text": "Scanning: rules first",

@@ -944,6 +944,11 @@
    "part": "web",
    "file": "0725",
    "section": ""
+  },
+  "httpclient-explore": {
+   "part": "field",
+   "file": "1525",
+   "section": ""
   }
  },
  "sections": {
@@ -1281,7 +1286,7 @@
   "nmap": "Two hundred doors, each knocked on once. Most are closed, five are open, and where a firewall stands nobody answers.",
   "ssh": "The private key never leaves your Mac. It only signs, and the server checks the signature with the public half.",
   "vpn": "Everybody on the way sees that something passes, and how much. What it is, and for which device, only your home can see.",
-  "routing": "The shortest way through a net of 26 routers, found with Dijkstra’s method from this chapter. If one link fails, the others still know a way.",
+  "routing": "The shortest way through a net of 26 routers, found with Dijkstra’s method. If one link fails, the others still know a way.",
   "troubleshoot": "Start at the bottom and climb. The first step that does not hold is the one to repair, and everything above it can wait.",
   "wifi": "Three networks can share the 2.4 GHz band without disturbing each other. A fourth one in between disturbs two of them.",
   "ble": "After every exchange the connection jumps to another channel, here five further each time. Three more channels are reserved for being found.",
@@ -1992,15 +1997,15 @@
       }
      ]
     }
-   ]
-  },
-  "system": {
+   ],
    "mac-formats": [
     {
      "poster": "bplist",
      "about": "A binary property list, the form in which most settings of your Mac are stored. The table of places at the end tells the reader where every object is."
     }
-   ],
+   ]
+  },
+  "system": {
    "practice": [
     {
      "t": "callout",

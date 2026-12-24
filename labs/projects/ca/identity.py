@@ -23,7 +23,7 @@ class Identity:
         self.name, self.authority, self.root = name, urllib.parse.urlsplit(authority), str(root)
         self.file = pathlib.Path(folder or f"keys-{name}") / "me.pem"
         self.file.parent.mkdir(mode=0o700, exist_ok=True)
-        self.contexts, self.stopped = [], threading.Event()
+        self.live, self.stopped = [], threading.Event()
         if word or not self.file.exists() or self.left() <= 0:
             self.renew(word)
         threading.Thread(target=self.look_after, daemon=True).start()
@@ -54,8 +54,8 @@ class Identity:
         fresh = self.file.with_suffix(".new")
         save(fresh, chain + pem(key))
         os.replace(fresh, self.file)
-        for c in self.contexts:                                      # new connections use it from now on, open ones are not disturbed
-            c.load_cert_chain(self.file)
+        for context, make in self.live:                              # new connections use it from now on, open ones are not disturbed
+            context.newest = make()
 
     def look_after(self):
         """Renew when two thirds of the time are over. If the authority does not answer, there is still a third left for trying again."""
@@ -71,16 +71,38 @@ class Identity:
 
     def server_context(self):
         """For answering: nobody gets in without a certificate from our authority."""
-        c = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH, cafile=self.root)
-        c.verify_mode = ssl.CERT_REQUIRED
-        return self.keep(c)
+        def make():
+            c = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH, cafile=self.root)
+            c.verify_mode = ssl.CERT_REQUIRED
+            return self.ready(c)
+        outer = make()
+        outer.sni_callback = lambda connection, name, _: setattr(connection, "context", outer.newest)
+        return self.keep(outer, make)
 
     def client_context(self):
         """For asking: checks the server as usual, and shows our own certificate."""
-        return self.keep(ssl.create_default_context(cafile=self.root))
+        def make():
+            return self.ready(ssl.create_default_context(cafile=self.root))
+        outer = Newest(ssl.PROTOCOL_TLS_CLIENT)
+        return self.keep(outer, make)
 
-    def keep(self, context):
+    def ready(self, context):
         context.minimum_version = ssl.TLSVersion.TLSv1_3
         context.load_cert_chain(self.file)
-        self.contexts.append(context)
         return context
+
+    def keep(self, context, make):
+        """A context is loaded once. A renewed certificate goes into a new one, so no connection meets a half-loaded context."""
+        context.newest = make()
+        self.live.append((context, make))
+        return context
+
+
+class Newest(ssl.SSLContext):
+    """A client context that opens each connection with the newest one."""
+
+    def wrap_socket(self, sock, *args, **kwargs):
+        return self.newest.wrap_socket(sock, *args, **kwargs)
+
+    def wrap_bio(self, *args, **kwargs):
+        return self.newest.wrap_bio(*args, **kwargs)

@@ -1,18 +1,29 @@
 # Where the restructure stands
 
-23 December 2026. Update this file at every gate, and delete it at the release.
+24 December 2026. Update this file at every gate, and delete it at the release.
 
 - **Done:** Phases 0, 1 and 2, the redirects (Task 3.1) and the pilot G01 (Task 3.2). Gotti approved the pilot at Gate 3 on 23 December 2026.
-- **Done:** waves 1 and 2 of the other merges, each group read a second time by another agent. Wave 1 is merged.
-- **Now:** the pull request of wave 2 (G04, G05, G06, G11, G16, G18).
-- **Next:** wave 3 in one pull request, then Task 3.5.
+- **Done:** all the merges of Task 3.3, each group read a second time by another agent. Waves 1 and 2 are merged.
+- **Now:** the pull request of wave 3 (G07, G08, G12, G14, G15, G19, G20). It also holds the warning boxes Gotti approved.
+- **Next:** Task 3.5, only after Gotti says so.
 
 ## Open
 
-- `github` does not say how a project gets onto GitHub (account, sign-in, creating the repository), but its second project needs that. New text, waiting for Gotti.
-- One warning box in `wifi` waits for Gotti's answer in `docs/restructure/locked-changes.md`. It still points at "the last chapter of this section".
-- From wave 1, waiting for Gotti: two equal boxes in `hack-priv/real` and two permission boxes in a row in `lowpower` (`locked-changes.md`); the titles "Authentication: Passwords, Passkeys and Tickets" and "Authorisation and Sessions" for the two halves of `sec-identity`; "medium" as the severity of the unlocked lock in `wltest`; whether `wltest` (55 minutes) stays a chapter of its own.
-- From wave 2, waiting for Gotti: two boxes in a row in `nmap` that say the same (`locked-changes.md`); whether `welcome` shows 75 minutes (formula) or 10; whether `node` is renamed "Node.js Fundamentals" (Phase 4).
+On 24 December 2026 Gotti asked for the best option for quality on every open decision. What was decided, and done in the pull request of wave 3:
+
+- `github` now says how a project gets onto GitHub (`github/own-repository`).
+- `welcome` keeps the 75 minutes of the formula. Ten would not be true: it has six exercises and a checkpoint.
+- The lab `aigguf` is back in `ai-inference`, beside `llmfit`, so that nothing of it is lost. It has a 4-billion setting now (E362).
+- E094, E333 and E334 are fixed.
+- The new errata of wave 2 are numbered E349 to E355, because PR 55 uses E340 to E348. New errors of wave 3 start at E360.
+- `pr-ca` links to the authorisation half of the old identity chapter, and `crypto-pki` links back to the short version in `networks/web`.
+- Kept as they are: the titles of `sec-identity`, `sec-access` and `ai-systems`; "medium" in `wltest`; `wltest` as a chapter of its own; `word-weighting` as a subsection; the sentences E238, E240 and E241 left out.
+
+For Phase 4: rename `node` to "Node.js Fundamentals". Say how to install Docker before `containers` first needs it, and add a step there that builds the image `hello:1` (both were so in the old book).
+
+Still open:
+
+- `tools/restructure.py check` does not notice a checkpoint question lost from a chapter that is split, so compare the questions by their text.
 - `websites-before.txt` does not exist yet. It needs a normal computer and the old book: `git switch backup/pre-restructure`, then `python3.12 tools/chapters.py && python3.12 test/links.py --static --outside`. The output belongs in `docs/restructure/websites-before.txt` on `restructure/v2`.
 
 ## Where Phase 2 differs from the text of the plan

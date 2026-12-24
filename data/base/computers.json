@@ -465,7 +465,7 @@
   },
   {
    "t": "p",
-   "text": "Reading `1f90` as little-endian would give `0x901f`, or 36895, a classic bug when parsing packets by hand. In [Python for networking](#py-net) the `struct` module's `!` format character means network byte order.",
+   "text": "Reading `1f90` as little-endian would give `0x901f`, or 36895, a classic bug when parsing packets by hand. In Python, the [`struct` module](#formats/struct) converts both ways, and its `!` format character means network byte order.",
    "line": 235
   },
   {

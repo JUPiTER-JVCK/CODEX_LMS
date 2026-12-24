@@ -193,7 +193,7 @@ def everyday(pg):
 
 
 def macos(pg):
-    l = lab(pg, 'system', 'fmtanat')
+    l = lab(pg, 'formats', 'fmtanat', 3)
     p = l.locator('[data-prev]')
     expect('<string>lab.api</string>' in txt(p), 'macos: the binary plist converts to XML with Label lab.api')
     chip(l, 'universal binary')

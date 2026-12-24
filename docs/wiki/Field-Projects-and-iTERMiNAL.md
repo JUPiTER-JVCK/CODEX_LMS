@@ -18,4 +18,4 @@ Start with `#itp-intro` in the [curriculum map](Curriculum-and-Book-Map.md). The
 | P12 | `#itp-phone` | Findings from a message database, with their limits |
 | P13 | `#itp-slow` | Six diagnoses with measurements |
 
-Web Studio (`#httpclient`) introduces Requests, Site Explorer, and Network. Start with the in-book fixtures. The [reference notes](../itp-facts.md) document how the version pin and feature descriptions were checked.
+Web Studio comes in two chapters: Requests (`#httpclient`), then Extract, Site Explorer and Host Lookup (`#httpclient-explore`). Start with the in-book fixtures. The [reference notes](../itp-facts.md) document how the version pin and feature descriptions were checked.

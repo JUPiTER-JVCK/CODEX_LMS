@@ -2,7 +2,7 @@
 
 CODEX_LMS is an offline, hands-on course in computing, from the shell and your first program to networking, security, data, and AI engineering. Read it in a browser, work through it in a terminal, or use the native Apple app.
 
-**18 parts** · **189 chapters** · **907 command cards**
+**18 parts** · **190 chapters** · **907 command cards**
 
 [Download the latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest) · [Newest builds](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
@@ -45,9 +45,9 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Defensive Security | 116–126 | 11 | Threat modelling, network protection, identity, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
 | Wireless and Radio | 127–140 | 14 | Radio physics, software-defined radio, Wi-Fi and its adapters, Bluetooth, Zigbee, Thread, LoRa, testing, and evidence-based reports |
 | Ethical Hacking | 141–150 | 10 | Authorized lab work, detection, mitigation, and reporting |
-| Field Projects (iTERMiNAL) | 151–165 | 15 | Web Studio and thirteen projects for the terminal, with practice files |
-| Build Projects and Capstones | 166–183 | 18 | Fourteen build projects with tested code, and two capstones |
-| Reference | 184–188 | 5 | Cheat sheets from the shell to SQL, servers, certificates, and AI; references for Cisco IOS and Wireshark; a gallery of file-format posters; and troubleshooting |
+| Field Projects (iTERMiNAL) | 151–166 | 16 | Web Studio and thirteen projects for the terminal, with practice files |
+| Build Projects and Capstones | 167–184 | 18 | Fourteen build projects with tested code, and two capstones |
+| Reference | 185–189 | 5 | Cheat sheets from the shell to SQL, servers, certificates, and AI; references for Cisco IOS and Wireshark; a gallery of file-format posters; and troubleshooting |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 

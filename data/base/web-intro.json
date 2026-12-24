@@ -4,7 +4,7 @@
  "sub": "What a browser and a web server do on every page load, how URLs and origins work, and a first site you write, serve and inspect on your Mac",
  "part": "web",
  "num": "",
- "time": 60,
+ "time": 115,
  "level": "basics",
  "goals": [
   "Name the parts of a browser and say which part handles the network, HTML, CSS and JavaScript",
@@ -1078,7 +1078,7 @@
   },
   {
    "t": "p",
-   "text": "**Safari** hides its developer tools until you switch them on: choose **Safari > Settings…**, open the **Advanced** pane and tick **Show features for web developers** (older versions call it **Show Develop menu in menu bar**). A **Develop** menu appears with Web Inspector, the JavaScript Console, page source, Responsive Design Mode and **Empty Caches**.",
+   "text": "**Safari** hides its developer tools until you switch them on: choose **Safari > Settings…** ([[⌘,]]), open the **Advanced** pane and tick **Show features for web developers** (versions before Safari 17 call it **Show Develop menu in menu bar**). A **Develop** menu appears with Web Inspector, the JavaScript Console, page source, Responsive Design Mode and **Empty Caches**.",
    "line": 561
   },
   {
@@ -1090,24 +1090,29 @@
    "t": "table",
    "head": [
     "Action",
-    "Safari",
+    "Safari (developer features on)",
     "Chrome"
    ],
    "rows": [
     [
-     "Open developer tools",
-     "Web Inspector [[⌥⌘I]]",
+     "Open developer tools, on the last-used panel",
+     "Web Inspector [[⌥⌘I]] (Develop > Show Web Inspector)",
      "DevTools [[⌥⌘I]]"
     ],
     [
      "Open the JavaScript console",
-     "[[⌥⌘C]]",
+     "[[⌥⌘C]] (Develop > Show JavaScript Console)",
      "[[⌥⌘J]]"
     ],
     [
      "Pick an element on the page",
-     "Develop > Start Element Selection",
-     "[[⌥⌘C]] (Inspect)"
+     "[[⇧⌘C]] (Develop > Start Element Selection)",
+     "[[⌥⌘C]] from the page, [[⇧⌘C]] inside DevTools"
+    ],
+    [
+     "Inspect one element",
+     "right-click > Inspect Element",
+     "right-click > Inspect"
     ],
     [
      "View the page source",
@@ -1116,13 +1121,18 @@
     ],
     [
      "Reload without cache",
-     "Reload Page From Origin",
+     "[[⌥⌘R]] (View > Reload Page From Origin)",
      "[[⇧⌘R]]"
     ],
     [
      "Phone-sized view",
-     "Develop > Enter Responsive Design Mode",
-     "device toolbar button in DevTools"
+     "[[⌃⌘R]] (Develop > Enter Responsive Design Mode)",
+     "[[⇧⌘M]] with DevTools focused, or the device toolbar button"
+    ],
+    [
+     "Search every command and setting",
+     "(use the menus)",
+     "[[⇧⌘P]] (Command Menu)"
     ]
    ],
    "title": "",
@@ -1130,7 +1140,7 @@
   },
   {
    "t": "p",
-   "text": "Shortcuts move between versions; the menu items show the current ones on the right. The DevTools drawer in this book's playgrounds imitates the panes you will use most, and [Browser DevTools](#devtools) covers the real ones panel by panel.",
+   "text": "The Safari shortcuts are the ones Apple and WebKit document for current Safari (27). Shortcuts move between versions. The menu items name the same commands if you prefer the mouse, and each shows the current shortcut on its right. The DevTools drawer in this book's playgrounds imitates the panes you will use most, and [Browser DevTools](#devtools) covers the real ones panel by panel.",
    "line": 575
   },
   {

@@ -280,10 +280,10 @@ blocks = [
       upload ─▶ ⟪y:check⟫ (name? type? first bytes?) ─▶ store ─▶ ⟪r:another reader⟫ (browser, interpreter, unzip, viewer)
                   │                                             │
                   └─ ⟪d:decides "image"⟫                            └─ ⟪d:decides "script", "archive", "page"⟫
-      ⟪g:the fix: one decision from the bytes, re-encode, store outside the web root, serve with an explicit type and nosniff⟫
+      ⟪g:the fix: one parser, re-encode, store outside the web root, serve with an explicit type and nosniff⟫
     '''),
     CALLOUT('tip', 'What a sound upload handler does',
-            '''Allow-list a few types; decide the type **from the bytes** with one library; **re-encode** images (decode and write a fresh file, so anything the decoder skipped is gone); give the file a new random name with an extension you choose; store it outside the web root or on a separate domain that runs nothing; serve it with an explicit `Content-Type`, `X-Content-Type-Options: nosniff` and, for anything not meant to display inline, `Content-Disposition: attachment`; and extract archives only after checking every entry's path.'''),
+            '''Allow only a few types, re-encode what you accept, and serve it so that no browser guesses. [Strange Files](#sec-files/defence) gives the whole list of rules.'''),
     EX('hack-web-ex-upload', 'Flag an upload that is more than it claims', 'py',
        '''Write `review_upload(name, data)` for an avatar upload that only accepts PNG. Return a list of reasons to reject (an empty list means accept): `"extension"` unless the name ends in `.png` (any case) and has no other dot-separated part such as `.php`; `"signature"` unless the data starts with the PNG signature; `"trailing data"` if there are bytes after the end of the `IEND` chunk;
        `"zip"` if a ZIP end record (`PK\\x05\\x06`) appears anywhere; `"code"` if `<?php` or `<script` appears anywhere (any case). Print the result for each sample.''',

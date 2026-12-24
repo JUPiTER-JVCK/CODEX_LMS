@@ -14,7 +14,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Computers and the Command Line | `#pipes` | `art`, `pipelab`, `sim` |
 | Computers and the Command Line | `#text` | `art`, `regex`, `apex`, `pipelab`, `sim` |
 | Computers and the Command Line | `#scripting` | `art`, `cron`, `sim` |
-| Computers and the Command Line | `#system` | `art`, `procsim`, `fmtanat`, `poster` |
+| Computers and the Command Line | `#system` | `art`, `procsim` |
 | Programming | `#code-hello` | `art`, `codetry`, `codestep`, `bitgrid` |
 | Programming | `#code-vars` | `art`, `codestep`, `codetry`, `bitgrid` |
 | Programming | `#code-decide` | `art`, `codestep`, `codetry`, `bitgrid` |
@@ -89,24 +89,24 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Servers and Cloud | `#terraform` | `art`, `tfkeys`, `tfdag`, `tfplan`, `codestep`, `codetry` |
 | Servers and Cloud | `#distributed` | `art`, `apex` |
 | Servers and Cloud | `#reliability` | `art`, `apex` |
-| Machine Learning | `#ml` | `art`, `mlgrad`, `mlneighbours`, `mlconf`, `codestep` |
+| Machine Learning | `#ml` | `art`, `mlgrad`, `mlneighbours`, `mlconf` |
 | Machine Learning | `#ml-linear` | `art`, `apex`, `nnplay` |
 | Machine Learning | `#ml-trees` | `art`, `codestep`, `apex` |
 | Machine Learning | `#ml-unsup` | `art`, `apex` |
 | Machine Learning | `#opencv` | `art`, `cvkernel`, `cvmask`, `codetry` |
-| Machine Learning | `#ml-neural` | `art`, `nnplay`, `apex`, `digits` |
-| AI Engineering | `#ai-foundations` | `art`, `aipredict`, `aitokens`, `codestep`, `aiattention`, `aisample`, `aigguf` |
-| AI Engineering | `#ai-transformer` | `art`, `tinygpt`, `apex`, `gptloss` |
+| Machine Learning | `#ml-neural` | `art`, `nnplay`, `codestep`, `apex`, `digits` |
+| AI Engineering | `#ai-foundations` | `art`, `aipredict`, `aitokens`, `codestep`, `aisample` |
+| AI Engineering | `#ai-transformer` | `art`, `tinygpt`, `apex`, `aiattention`, `gptloss` |
 | AI Engineering | `#ai-train` | `art` |
-| AI Engineering | `#ai-inference` | `art`, `llmfit`, `apex` |
+| AI Engineering | `#ai-inference` | `art`, `llmfit`, `apex`, `aigguf` |
 | AI Engineering | `#ai-images` | `art`, `diffuse` |
 | AI Engineering | `#ai-apis` | `art`, `aibytes`, `aissee`, `aigateway` |
 | AI Engineering | `#ai-context` | `art` |
 | AI Engineering | `#ai-rag` | `art`, `chunker`, `ragbench`, `apex` |
 | AI Engineering | `#ai-agents` | `art`, `aipair`, `ailoop`, `codestep`, `aihookmcp` |
 | AI Engineering | `#ai-mcp` | `art`, `seqview` |
-| AI Engineering | `#ai-systems` | `art`, `aiharness`, `aiorch`, `aieval`, `codetry` |
-| AI Engineering | `#ai-evals` | `art`, `statsim` |
+| AI Engineering | `#ai-systems` | `art`, `aiharness`, `aiorch` |
+| AI Engineering | `#ai-evals` | `art`, `statsim`, `aieval`, `codetry` |
 | AI Engineering | `#ai-security` | `art`, `injectlab` |
 | Cryptography | `#crypto` | `art`, `keylen`, `entropylab`, `cryptobench` |
 | Cryptography | `#crypto-classical` | `art`, `cipherlab`, `classic`, `xorlab`, `apex` |
@@ -157,7 +157,8 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Ethical Hacking | `#hack-priv` | `hkhero`, `sim`, `hkbaseline`, `hkpath`, `hkcontainer`, `hkiam` |
 | Ethical Hacking | `#hack-blue` | `hkhero`, `hkcov`, `hkrisk`, `hkfinding`, `hkmap` |
 | Field Projects (iTERMiNAL) | `#itp-intro` | `art`, `itpmap`, `projfinder` |
-| Field Projects (iTERMiNAL) | `#httpclient` | `art`, `hcpolicy`, `hcresolve`, `hcheaders`, `hcmap`, `hcwho` |
+| Field Projects (iTERMiNAL) | `#httpclient` | `art`, `hcpolicy`, `hcresolve`, `hcheaders` |
+| Field Projects (iTERMiNAL) | `#httpclient-explore` | `hcmap`, `hcwho` |
 | Field Projects (iTERMiNAL) | `#itp-magic` | `art`, `itpkit`, `itpmagic`, `itphilbert`, `poster`, `itpcrc`, `itpdsstore` |
 | Field Projects (iTERMiNAL) | `#itp-cert` | `art`, `itpkit`, `itpchain`, `itpder`, `itpfp` |
 | Field Projects (iTERMiNAL) | `#itp-pcap` | `art`, `itpkit`, `itppcap`, `itpcsum` |

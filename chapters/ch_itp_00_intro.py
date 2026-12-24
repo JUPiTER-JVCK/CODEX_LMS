@@ -109,7 +109,7 @@ blocks = [
             'The ideas are the point. A feature saves time; knowing what it does saves you when it is not there.')),
 
     H2('Glossary and next steps', 'next'),
-    P('''You have the loop. Before the first case, learn one instrument well. Next: [Web Studio: HTTP, Site Explorer & Network](#httpclient) shows requests, certificates, sites and names in one window. Then start with [P01: What is really on this USB stick?](#itp-magic). It needs nothing but the project files and teaches the habit every later project depends on: believe the bytes, not the name.'''),
+    P('''You have the loop. Before the first case, learn one instrument well. Next: [Web Studio: Requests](#httpclient) and [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore) show requests, certificates, sites and names in one window. Then start with [P01: What is really on this USB stick?](#itp-magic). It needs nothing but the project files and teaches the habit every later project depends on: believe the bytes, not the name.'''),
 ]
 
 terms = [

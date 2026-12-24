@@ -143,8 +143,8 @@ e2c87000e17a,paragraph,next/tracks,next/tracks,merged,The new part names
 d9f11ee4cabf,paragraph,code-lists/shelf,code-lists/shelf,merged,Counting from zero was explained in code-loops
 e0ba9a04d1c4,table,code-capstone/next,code-capstone/next,merged,The next chapter is thinking
 py-flow-pr-menu-driven-mini-ipcalc,project,py-flow/practice,py-flow/practice,changed,Addressing comes later now
-a4048b96a8aa,paragraph,ml/generalisation,ml/generalisation,merged,AI Foundations and the number of model chapters in the new order
-9294cb30d4ed,paragraph,ml/glossary-and-next-steps,ml/glossary-and-next-steps,merged,AI Foundations and the number of model chapters in the new order
+a4048b96a8aa,paragraph,ml/generalisation,ml/generalisation,merged,"C42: two sentences and a link stay; the perceptron is explained in ml-linear, stacked layers in ml-neural/hidden-layers, and the closing of the chapter points to AI Foundations"
+9294cb30d4ed,paragraph,ml/glossary-and-next-steps,ml/glossary-and-next-steps,merged,AI Foundations and the number of model chapters in the new order; C42: takes the pointer to language models and their sizes from ml/generalisation
 b14801b87a74,paragraph,xml/build,xml/build,merged,Names the capstone that is meant
 cmd-eventemitter EventEmitter,card,node/streams,node/streams,changed,Names the capstone that is meant
 7745d973828f,paragraph,cloud,cloud,merged,REST APIs and TLS belong to earlier parts
@@ -508,7 +508,7 @@ bbb066ac38db,paragraph,containers/images,containers/images,merged,"C10: the smal
 c49b49d624b7,paragraph,containers/network,containers/network,merged,"C10: localhost inside a container is now explained with the first container; the mistake with the database stays"
 bb811b565d67,paragraph,terraform/glossary-and-next-steps,terraform/glossary-and-next-steps,merged,"Same paragraph; permissions and network boundaries are in cloud/iam and cloud/vpc, not in cloud/iac"
 2ffc75a9942c,paragraph,servers/services,system/services,merged,"C11: the other folders are in the table of system/services, and the job file is met first in scripting/schedule"
-1a5dfc380591,paragraph,servers/services,system/mac-formats,merged,"C11: how plutil prints and converts a binary property list is in system/mac-formats and xml/mac"
+1a5dfc380591,paragraph,servers/services,formats/mac-formats,merged,C11: how plutil prints and converts a binary property list is in formats/mac-formats and xml/mac
 33b5b4972062,paragraph,cloud/real,containers/real,merged,C10: moved with the docker commands; it now names the web container
 d08056d08cb0,paragraph,ssh/config,ssh/config,merged,"C26: same paragraph, ""agent forwarding"" now links the card ssh-agent in ssh/agent, which explains it"
 8ec2ec71b501,paragraph,hack-ssh/keys,hack-ssh/keys,merged,"C26: same paragraph with a link to the card ssh-agent; nothing moves for agent forwarding (sceptic F8)"
@@ -519,7 +519,6 @@ c852a65650a7,code,hack-ssh/pivot,ssh/tunnels,merged,"C26: ssh/tunnels draws the 
 a9396f54f47a,paragraph,hack-web/xss-csrf,sec-web/injection,merged,"C17: the three kinds of XSS stand in sec-web/injection, how text becomes code in dom/xss, HttpOnly in cookies/guard, CSP in sec-web/csp; hack-web keeps the attacker's question with links"
 2f7af50d7867,paragraph,hack-web/xss-csrf,sec-web/csrf,merged,"C17: CSRF and its defences stand in sec-web/csrf, which now says what an anti-CSRF token is and that XSS reads it; hack-web keeps one sentence and a link"
 8daad05fbe91,paragraph,sec-web/csrf,sec-web/csrf,merged,"C17: same paragraph; a last sentence gives the full name, cross-site request forgery, which stood in the glossary of hack-web"
-59d2db94a12b,paragraph,welcome,welcome,merged,"Same opening; ""ten minutes that save hours later"" has lost the number, which the study time no longer matches"
 0a1a1645125d,paragraph,welcome/legend,welcome/legend,merged,"Journal and My Values: the lab has its home in setup/myvalues; one sentence with links to it and to net-local stays; ""Skim it now, and come back after setup"" is gone with the lab"
 6ead122231bc,lab,welcome/legend,setup/myvalues,merged,The same My Values lab stood one chapter later already; the third copy in net-local stays
 56942a6f0437,paragraph,setup,setup,merged,Same paragraph with the new study time
@@ -669,3 +668,180 @@ web-capstone-ex-sort-the-list-from-the-query-string,exercise,web-capstone/practi
 84c13d6a6338,paragraph,cheats/javascript,cheats/javascript,merged,"S4, S6: same line with js-data and js-async added (follow)"
 cmd-path-join path.join(),card,node/fs,node/fs,changed,S1: the static server it points to is in the next chapter now and is linked
 74690ba4a695,table,node/npm,node/npm,merged,S1: same table; the scripts row links to node-servers/scripts-and-watch-mode
+312ba9bd862e,paragraph,formats/parse,formats/parse,merged,"C36: the same loop, split around the new sub-headings: what a parser does stands above struct, 'Here is the loop' below it"
+6f55fe732f7c,table,formats/polyglots,sec-files/defence,merged,"C18: the content security policy row is in the rules of sec-files/defence, the uploads and forensics rows in sec-files/type, hash collisions stay named in formats/polyglots, scanners in the paragraph that replaced the table"
+51b238dd899f,callout,formats/polyglots,sec-files/defence,merged,"C18: re-encode, explicit type, nosniff and trailing data after IEND are in the rules of sec-files/defence; 'decide the type from its bytes' is not carried, because sec-files says the opposite (E094)"
+fmt-checkpoint,checkpoint,formats/practice,formats/practice,changed,"C18: the question on accepting an uploaded image left, because nothing in formats prepares it now; secfile-check asks its nosniff half"
+e378c596b71d,paragraph,codes/lossy,formats/jpeg,merged,C31: the 64 patterns are in formats/jpeg; two sentences and a link stay; 'stores the coarse ones exactly' is not carried (E096)
+e3d4a1b682bf,list,files/perms,files/perms,merged,"C35: same list; takes in the address a download came from, that cp keeps extended attributes and cat does not, and that the book never needs SIP off"
+b9615671513a,list,system/protections,system/protections,merged,C35: files/perms is the home of SIP; two sentences and a link stay
+34e7779d0de4,paragraph,system/mac-formats,formats/mac-formats,merged,C35: moved to formats without the link to its own chapter; universal binaries are tied to the section above
+a2f9434ba3e1,paragraph,system/mac-formats,files/perms,merged,"C35: the bullet on extended attributes in files takes in the address a download came from and the sentence on cp and cat; quarantine was there"
+942fdebf3a0f,code,system/mac-formats,formats/mac-formats,merged,"C35: the line that counts universal binaries moved; ls -l@ and xattr -l are in files/perms and files/real, mdls in the card mdls"
+01759510ad17,lab,routing,routing,merged,C32: the caption of the opening picture no longer says 'from this chapter'
+69474b22028a,paragraph,routing/learning,routing/learning,merged,"C32: same paragraph with a link back to algorithms/graphs, the home of the method"
+cmd-namedtuple namedtuple,card,py-data/collections,py-data/collections,changed,"C36: See also named 'dataclasses', which is no card; it names @dataclass now"
+7c2334cdd38a,paragraph,py-data/dataclasses,py-oop/dataclasses,merged,"C36: two sentences and a link stay, under a sub-heading after namedtuple"
+c0b37c75239c,code,py-data/dataclasses,py-oop/dataclasses,merged,"C36: py-oop has the same class Host with a default factory and the append, and shows == on Port"
+10c5d585838f,paragraph,py-net/framing,py-net/framing,merged,"C36: same paragraph with a link to formats/struct, because struct is used before py-net/struct"
+52f079884dce,paragraph,py-net/struct,formats/struct,merged,C36: formats/parse introduces struct now
+c44c0a16bf28,paragraph,py-net/struct,py-net/struct,merged,"C36: the rule to start a wire format with ! stays, behind a link to formats/struct"
+33c0c28f8d5f,paragraph,sec-files/type,sec-files/type,merged,C18: repeated formats/magic; two sentences and a link
+d10357f9f0f9,paragraph,sec-files/mocks,sec-files/mocks,merged,C18: repeated formats/polyglots; two sentences and a link
+e5d336595a0e,list,sec-files/defence,sec-files/defence,merged,"C18: same rules; they take in trailing data and the content security policy from formats, and a new file name outside the web root from hack-web/uploads"
+secfile-check,checkpoint,sec-files/practice,sec-files/practice,changed,"C18: takes a question on nosniff, the half of the question that left fmt-checkpoint"
+55526e8ebc50,paragraph,computers/numbers,computers/numbers,merged,"C36: same paragraph; its link leads to the home of struct"
+2525a8cc0c82,callout,hack-web/uploads,sec-files/defence,merged,"C18: the tip shrinks to two sentences and a link; its rules are in sec-files/defence and zipslip; 'decide the type from the bytes' is not carried (E094)"
+e62408121f38,paragraph,ai-foundations/tokens,ai-foundations/tokens,merged,"C12: same paragraph, opened by two sentences and a link that say what retrieval is, since the section on retrieval has left"
+5aafc6b91784,paragraph,ai-foundations/embedding-space,ai-foundations/embedding-space,merged,"Same paragraph, and it now defines embedding, which the moved section on attention did"
+bd9d75afcff9,paragraph,ai-foundations/attention,ai-transformer/path,merged,"C12: embedding rows, positions and layers are explained in path and position; the sentence A blue kite flies leads in the invented head"
+31e68a3230e8,code,ai-foundations/attention,ai-transformer/path,merged,"C12: the drawing in path shows the same steps from token IDs to scores, with more detail"
+2ffb9855796f,paragraph,ai-foundations/attention,ai-transformer/attention,merged,"C12: query, key and value are in the first paragraph there; learned projections and the square root of the key width are a new paragraph"
+98c5d532de5f,paragraph,ai-foundations/attention,ai-transformer/attention,merged,C12: leads in the same lab; says in itself what the sentence A blue kite flies is for
+42da79ad19f5,paragraph,ai-foundations/attention,ai-transformer/attention,merged,"C12: same paragraph on the mask, naming the dashes of the lab as the triangle"
+8724869be315,code,ai-foundations/attention,ai-transformer/attention,merged,C12: a second softmax program on one row; the program there computes the same for three tokens
+bdb3d8474cad,paragraph,ai-foundations/attention,ai-transformer/attention,merged,C12: the trick with the largest score and the case of equal scores are told on the program that stays
+770db0732c6d,paragraph,ai-foundations/attention,ai-transformer/attention,merged,"C12: several heads, the work per position, residual connections and normalisation are one paragraph there; that one coloured cell explains nothing is the box Attention is not an explanation"
+ae5459b3d976,paragraph,ai-foundations/contextual-meaning,ai-transformer/why-stack-layers,merged,C12: information that moved earlier and a watched token that adds nothing are in the box Attention is not an explanation; the test with one changed clue and several phrasings stays
+357e4b3bdb43,paragraph,ai-foundations/sampling,ai-foundations/sampling,merged,"C12: the diagram it pointed back to has left, so it says where the score comes from and links ai-transformer and softmax in ml-linear"
+020e7955dec2,paragraph,ai-foundations/retrieval,ai-rag,merged,C12: the opening of ai-rag makes the same case with a rental car; expensive and hard to audit went into it
+7654fbab49b1,code,ai-foundations/retrieval,ai-rag/pipeline,merged,C12: the drawing of the whole pipeline contains these steps; checking the quote is in ai-rag/answer
+35698776bcb2,paragraph,ai-foundations/retrieval,ai-rag/search,merged,"C12: the first step of Two ways to search, above the same program"
+13e15130f4d7,paragraph,ai-foundations/retrieval,ai-rag/search,merged,"C12: the tie stays; embedding search, the link to Data Mining and opening against closing times are in the next paragraph"
+540cfffd078a,table,ai-foundations/retrieval,ai-rag/answer,merged,"C12: its experiments are a fourth column of the table of symptoms, whose rows match"
+142c23e5c6de,paragraph,ai-foundations/retrieval,ai-rag/evaluate,merged,"C12: the three separate scores went to evaluate, the link to the paper to pipeline"
+d8ee98b0137b,paragraph,ai-foundations/gguf,ai-inference/gguf,merged,C12: quantisation is explained in quantise and the multiplication in fit; the overhead and what needs memory beside the weights stay
+a59fde49ff3f,paragraph,ai-foundations/gguf,ai-inference/phases,merged,"C12: prefill and decode are explained in phases, the reuse of keys and values in cache"
+25f18c1ca619,paragraph,ai-foundations/gguf,ai-inference/account-for-the-first-token-and-the-thousandth,merged,"C12: the same numbers and the same question, with the lab aigguf"
+919da841f808,paragraph,ai-foundations/gguf,ai-inference/where-precision-goes,merged,C12: same paragraph with one sentence that ties it to quantise
+6836e90f4882,paragraph,ai-foundations/gguf,ai-inference/where-precision-goes,merged,C12: a scale for every block is said in quantise; the rest stays
+ai-foundations-check,checkpoint,ai-foundations/practice,ai-foundations/practice,changed,C12: the questions on GGUF and on runtime memory went to aiinf-check
+5842f7e6119e,code,ai-foundations/real,ai-inference/real,merged,"C12: both commands are in the block there, llama-cli marked as optional"
+78c46823fbda,paragraph,ai-foundations/real,ai-inference/real,merged,"C12: the runtimes, templates and terms are there; the two Claude links went to ai-foundations/reading"
+59b38d62a4ca,paragraph,ai-foundations/reading,ai-transformer/real,merged,C12: the reading tip on the paper stands with the attention it is about
+22503ea01540,paragraph,ai-foundations/reading,ai-foundations/reading,merged,"C12: the GGUF layout went to ai-inference/real, the two Claude links came from the old real section"
+81e08e39428e,paragraph,ai-transformer/attention,ai-transformer/attention,merged,"C12: cut in two, and takes what the moved section said on the largest score, heads, residual connections and normalisation"
+aiinf-check,checkpoint,ai-inference/practice,ai-inference/practice,changed,C12: two questions from ai-foundations-check
+939f39506a3f,code,ai-inference/real,ai-inference/real,merged,"C12: same block, with ollama list and llama-cli from ai-foundations"
+17d258e50adb,paragraph,ai-rag,ai-rag,merged,"C12: same opening, with the two reasons against retraining from ai-foundations"
+d34db259688d,paragraph,ai-rag/pipeline,ai-rag/pipeline,merged,"C12: same paragraph, with the link to the original paper"
+8b4095c7a147,paragraph,ai-rag/chunks,ai-rag/chunks,merged,"C12: same paragraph, with the stable ID that ai-foundations asked for"
+49345720cab9,paragraph,ai-rag/search,ai-rag/search,merged,"C12: same paragraph, with the link to Data Mining and the confusion of opening and closing"
+25bb64ac77c2,table,ai-rag/answer,ai-rag/answer,merged,C12: the same table with a column of experiments
+prefill,term,ai-foundations,ai-inference,merged,C12: ai-inference has the term prefill and decode
+kv cache,term,ai-foundations,ai-inference,merged,C12: ai-inference has the term key-value cache
+6acf358ccdf9,paragraph,ai-inference/cache,ai-inference/cache,merged,"C12: same paragraph, with the short name KV cache that ai-foundations used"
+3dcca49dd0fd,paragraph,ml/splits,ml/splits,merged,"C46: its last sentence (split by time or by device) is said by the three sentences that stand directly below it, once the deadline drawing has left"
+98af8f80af36,paragraph,ml/splits,ml/point-in-time,merged,"C42: the scenario is told once, in the opening of point-in-time, which keeps the 18:00 deadline and the year of logs; the rest stays under the same heading"
+bdb5fd991e1e,paragraph,ml/splits,ml/splits,merged,"C42: the sentence on training windows went with the drawing to point-in-time, the only place that shows a label window; the other three stay in splits"
+45452ce71c18,paragraph,ml/point-in-time,ml/point-in-time,merged,C42: the opening takes the deadline (18:00) and the year of logs from the subsection that moved in under it
+f2fba68d2a8c,paragraph,ml/fit,ml/fit,merged,"C46: gradient-intuition stands before it now, so the factor 2 is explained; sigmoid and cross-entropy link to their home ml-linear/logistic"
+43d9404bc8c9,paragraph,ml/gradient-intuition,ml/gradient-intuition,merged,"C46: says once that the offset is also called the intercept, the word that fit uses"
+b6409294876e,paragraph,ml/gradient-intuition,ml/gradient-intuition,merged,"C46: stands before fit now, so it names the loss and the gradient where they first appear"
+a7f7cf217241,paragraph,ml/gradient-intuition,ml/gradient-intuition,merged,C46: no longer calls it a gradient calculation before the word gradient is introduced in the next paragraph
+c3008580088d,paragraph,ml/gradient-intuition,ml/gradient-intuition,merged,C46: half a sentence on what a batch is
+094f67d3cb66,paragraph,ml/generalisation,ml-neural/wire-a-network-that-can-separate-opposites,merged,"C42: ReLU is defined in watch and written as a function in hidden-layers above; the full name is not repeated, the formula stays"
+454cb46eff76,paragraph,ml/generalisation,ml-neural/wire-a-network-that-can-separate-opposites,merged,"C42: that the nonlinearity changes what a network can represent stood three times (watch, hidden-layers and here); watch and hidden-layers say it"
+4d011728c2d4,paragraph,ml/hidden-layers,ml-neural/hidden-layers,merged,C42: the full name of ReLU is given in watch directly above
+761f1cd3d83b,paragraph,ml/hidden-layers,ml-neural/hidden-layers,merged,C42: its last sentence repeated the sum of sums of watch and now points back to it
+3e7e6bbbc4f6,paragraph,ml-neural/watch,ml-neural/watch,merged,"C42: gives the full name of ReLU, which hidden-layers gave before"
+28752eb232ae,paragraph,ml-linear/descent,ml-linear/descent,merged,N5: same paragraph with a link back to the step on two numbers in ml/gradient-intuition
+028862b8aa56,paragraph,opencv/image-resampling,opencv/geometry,merged,"N6: blending class numbers in a mask is shown in geometry; one sentence and the link stay, the gain for photographs is said there too"
+e4c7e1977377,paragraph,ai-train/lora,ai-train/lora,merged,N4: overfitting has its home in ml/generalisation; the word links there
+b293f2d29669,paragraph,ai-agents/mcp,ai-mcp/roles,merged,"C43: host, client, server, what a server offers and JSON-RPC are explained in ai-mcp; Streamable HTTP and 2.0 go to ai-mcp/messages. The sentence on skills stays in ai-agents/mcp, with one sentence on MCP and the link"
+0ef1435e260e,paragraph,ai-agents/mcp,ai-mcp/messages,merged,"C43: moved with the call trace; the pointer to the exercise below now names the Practice section, because another exercise comes first"
+ba7c788d44a3,code,ai-agents/practice,ai-mcp/by-hand,merged,C43: the server there builds and answers the same tools/list frame
+ai-agents-ex-rpc,exercise,ai-agents/practice,ai-mcp/practice,changed,"C43: one sentence added to the task, that the fixture leaves out the _meta field with the protocol version and the client's abilities; solution and checks are the same"
+897be5442c43,paragraph,ai-mcp/messages,ai-mcp/messages,merged,"C43: same paragraph with JSON-RPC 2.0 and the two transports, stdio and Streamable HTTP, from ai-agents/mcp"
+2e76f193fa29,paragraph,ai-systems/replay,ai-systems/replay,merged,"C13: same paragraph, with a link to ai-evals, where repeated trials and the grader went"
+bdbdd3945a20,paragraph,ai-systems/orchestration,ai-systems/critical-path,merged,"C43: the drawn example stands in critical-path, introduced as a second, shorter job that shows the slack"
+55e32152c84c,code,ai-systems/orchestration,ai-systems/critical-path,merged,C43: serial against parallel; the program elapsed there and the lab aiorch show it
+f1fc67f5bd0d,paragraph,ai-systems/orchestration,ai-systems/critical-path,merged,"C43: ideal schedule, queueing, connection setup, rate limits and unchanged tokens stay; the sentences on the last column left with the program, and critical-path says which branch decides the wait"
+6e15664d74d3,paragraph,ai-systems/observability,ai-systems/observability,merged,"C43: same paragraph; ""In the example above"" now names and links the drawing, which stands in critical-path"
+ca3a335a336b,paragraph,ai-systems/trials,ai-evals/repeat,merged,"C13: three runs, pass-fail-pass and the unattended job are in the first paragraph of repeat; the request to change the passing rule stands before the lab"
+c2c77f8c8b49,code,ai-systems/trials,ai-evals/what-if-the-trials-were-independent,merged,C13: the program in repeat computes the same two probabilities; the cases of 80% with three and five runs and the direction with more runs are said in words
+5fd50726d151,paragraph,ai-systems/trials,ai-evals/what-if-the-trials-were-independent,merged,"C13: independence and the shared broken catalogue stay, after the program; keeping tuning cases apart is in ai-evals/dataset, reading passes and failures by hand in ai-evals/pitfalls"
+d96d8550ebd3,paragraph,ai-systems/trials,ai-systems/real,merged,C13: the links to Building effective agents and the OpenTelemetry trace guide stand in ai-systems/real; Demystifying evals is linked in ai-evals/real already
+9374e78d2c3d,paragraph,ai-systems/grader,ai-evals/grader,merged,C13: same paragraph with one sentence that names the fixture it speaks of
+dd3a926739a0,paragraph,ai-systems/paired-review,ai-evals/compare-case-by-case,merged,"C13: the 80 against 84 example is the second paragraph of ""Compare case by case"", which names the inventory assistant"
+417ad08ce819,paragraph,ai-systems/real,ai-systems/real,merged,"C13: same links, plus the two that came from trials"
+e5767b0a3047,paragraph,ai-evals/noise,ai-evals/compare-case-by-case,merged,"C13: the thirty cases and the cases that differ stay, with an example of 25 against 27; a new paragraph brings in the 100 enquiries of ai-systems/paired-review; the coin comparison stands before the program"
+75f6d9f30ebe,code,ai-evals/noise,ai-evals/compare-case-by-case,merged,"C13: same program with one more line, the split of 12 against 8 from the table"
+f00b61860588,paragraph,ai-evals/noise,ai-evals/compare-case-by-case,merged,C13: same paragraph with a sentence on 12 against 8
+9d9ba386f902,paragraph,ai-evals/repeat,ai-evals/repeat,merged,C13: same paragraph with the at-least-once and pass-fail-pass points of ai-systems/trials
+a48465c9a057,paragraph,ai-evals/real,ai-evals/real,merged,"C13: same paragraph, with the request from ai-systems/trials to compare the words task and trial"
+68a88c432e7f,paragraph,sql/query,sql/query,merged,"C38: same paragraph with a link to sql/windows, further down"
+ef2e24cbbe09,paragraph,sql/index-order,db-engine/index-order,merged,"C38: same paragraph; it now starts from the phone book in the table of four ways, so the chapter has one picture"
+3649c0b59e14,paragraph,sql/index-order,db-engine/index-order,merged,C38: same paragraph; it names the three devices of the sql fixture
+c6917f2a949e,paragraph,sql/index-order,db-engine/why-not-index-everything,merged,C38: its costs and advice are in the paragraph Why not index everything; its point on column order closes db-engine/index-order
+eec14ad7e78e,paragraph,sql/conditional-write,db-tx/lost-update,merged,"C38: the same story with seats: two programs read one, subtract one and both confirm"
+b8a606f298b7,paragraph,sql/conditional-write,db-tx/patterns,merged,C38: its reason (an earlier observation treated as a promise) opens One statement; the box there replaces the set-up at the prompt
+333861d45f09,code,sql/conditional-write,db-tx/patterns,merged,"C38: the box The conditional update runs the same statement on flights, which has the same CHECK"
+13a0f3439af9,paragraph,sql/conditional-write,db-tx/patterns,merged,"C38: kept after the box, for seats: no error is not success, check the affected count, sold out against unknown ID"
+e937448a4df8,lab,sql/conditional-write,db-tx/patterns,merged,C38: the same experiment as the box The conditional update; the trial without AND free > 0 is in its text now
+08ab8ce41d37,paragraph,sql/conditional-write,db-tx/where-does-the-receipt-fit,merged,C38: same paragraph for a seat and a passenger instead of a port and a technician
+c492f02915ad,paragraph,sql/conditional-write,db-tx/where-does-the-receipt-fit,merged,"C38: same paragraph; the rehearsal is the box now, and seats instead of ports"
+cc85aaa0ff01,paragraph,sql-analytics/windows,sql/windows,merged,"C38: OVER, PARTITION BY, ORDER BY and the frame are explained in sql/windows; a link and the short form of the frame stay"
+c24860a384ef,paragraph,db-engine/plans,db-engine/why-not-index-everything,merged,C38: same paragraph with the costs and advice of sql/index-order
+7f422f9b4fca,paragraph,db-tx/patterns,db-tx/patterns,merged,C38: same paragraph with the reason from sql/conditional-write
+fce5a8daaf8d,lab,db-tx/patterns,db-tx/patterns,merged,C38: same box; its text adds the trial without AND free > 0 from the sql box
+5761c76641c7,paragraph,db-tx/distributed,db-tx/distributed,merged,C38: the saga is at home in distributed/saga; two sentences and a link stay
+2447e4fd0e5c,paragraph,datamining/groups,datamining/groups,merged,C38: same paragraph with a link to ml-unsup/dbscan
+fe89e82e0b0f,paragraph,datamining/real,datamining/real,merged,C38: same paragraph with a link to ml-unsup/pca
+16237651c88a,paragraph,ml-unsup/kmeans,datamining/initial-centres,merged,"C38: k-means is explained in datamining; a link, the four steps with three centres and why it is tried first stay"
+04a666946ce2,paragraph,distributed/saga,distributed/saga,merged,C38: home of the saga; it names the pattern now and carries the refund example of db-tx
+6b7b1246d132,paragraph,distributed/saga,distributed/saga,merged,C38: same paragraph with the sentence of db-tx that the design has to say what a customer sees
+3137f75390a2,paragraph,sql/index-order,db-engine/index-order,merged,C38: same paragraph; it first names the devices table and its two columns
+40a2ad7d49d1,paragraph,db-tx/lost-update,db-tx/lost-update,merged,C38: same paragraph with the point of sql/conditional-write that the final number looks sensible
+d1d3b854fe83,paragraph,httpclient,httpclient,merged,"S2: same opening; the questions on published paths, names and dig are asked by the opening of httpclient-explore"
+5969edb7f149,callout,httpclient,httpclient,merged,"S2: same box; it counts three labs, because hcmap and hcwho are in httpclient-explore"
+564aa064108e,paragraph,httpclient/why,httpclient/modes,merged,"S2: same paragraph, which now says which modes this chapter teaches and links the next one"
+74b6585ea028,list,httpclient/rules,httpclient/policy,merged,S2: same list with a link to Check Certificate in httpclient-explore
+e5694947e70c,paragraph,httpclient/connection,httpclient/timing,merged,"S2: same paragraph; ""the end of this chapter"" is a link to Host Lookup, and curl -w links http/timing"
+da91984e0145,list,httpclient/extract,httpclient-explore/download,merged,"S2: same list; the lab it names is in the other chapter now, so it is linked"
+61604ef8ac4a,callout,httpclient/extract,httpclient-explore/ask,merged,"S2: same box with a link to the home of prompt injection"
+6860bdb38ba5,paragraph,httpclient/lookup,httpclient-explore/kinds,merged,S2: same paragraph with a link to addressing/special
+22c428ac0101,paragraph,httpclient/lookup,httpclient-explore/records,merged,S2: same paragraph with a link to dns/records
+cc769b2b278b,list,httpclient/lookup,httpclient-explore/checkcert,merged,S2: same list with a link to the Connection tab in httpclient
+5bc6cb9d1e31,paragraph,httpclient/real,httpclient/real,merged,"S2: the sentence on the three questions is divided between the two chapters"
+hc-ch-checkpoint,checkpoint,httpclient/practice,httpclient/practice,changed,"S2: the questions on a page's number-like host, robots.txt, providers and an expired certificate went to hc-ch-explore word for word"
+hc-pr-audit,project,httpclient/practice,httpclient-explore/practice,changed,"S2: step 4 links the lab that is in httpclient now, step 7 links the report form of itp-intro"
+2f1a86837525,callout,httpclient/request,httpclient/request,merged,S2: same box with a link to Host Lookup in httpclient-explore
+8d9e883d2c1c,table,httpclient/lookup,httpclient-explore/kinds,merged,S2: same table; DNS rebinding links to its place in httpclient
+33f106475b61,paragraph,nmap/next,nmap/next,merged,"S2: same paragraph; published paths are asked by Site Explorer in httpclient-explore"
+ff5a1ccf2622,callout,apis/fetch,apis/fetch,merged,S2: same box with the new title of httpclient
+aee627e5c428,paragraph,web-intro/tools,web-intro/tools,merged,"Same paragraph, now the home: it adds the shortcut of the settings and the version before which the box has another name, both from devtools/open"
+d1bc1eac29c5,table,web-intro/tools,web-intro/tools,merged,"C39: one table of shortcuts, with every row of the table of devtools/open"
+3bb06251f42e,paragraph,web-intro/tools,web-intro/tools,merged,"Same paragraph, with the sentence of devtools/open on the Safari shortcuts"
+afb4785eb902,paragraph,devtools,devtools,merged,"C39: same opening without the promise to open the tools, which web-intro/tools keeps"
+3c17be791ea5,paragraph,devtools/open,web-intro/tools,merged,"C39: the setting that switches Safari's tools on is explained there; two sentences and a link stay"
+b4c45563679a,table,devtools/open,web-intro/tools,merged,C39: every row stands in the table there
+0a54dafba3a8,paragraph,devtools/open,devtools/open,merged,"C39: docking stays; the sentence on the Safari shortcuts stands in web-intro/tools"
+cmd-get-computed-style getComputedStyle(),card,css/debug-css,css/debug-css,changed,The link on layout thrashing leads to its home dom/perf
+1354867c3b62,paragraph,devtools/storage,devtools/storage,merged,"C39: same paragraph, no longer leading in to a table"
+e06f0fba42a2,table,devtools/storage,cookies/anatomy,merged,"C39: each attribute is explained there, with SameSite in the table of cookies/sites; the localhost exception of Secure is in cookies/anatomy and in the card curl -c"
+c9b799d49769,callout,devtools/storage,devtools/storage,merged,"Same tip, with a second link to the short form in http/cookies"
+0e0ba6ee6b5a,paragraph,devtools/performance,dom/perf,merged,"C39: layout thrashing is explained there; two sentences and a link stay"
+6985d9edeaba,code,devtools/performance,dom/perf,merged,C39: the playground there runs the same slow loop and the same repair
+dfc7813a0239,paragraph,dom/events,dom/events,merged,"C39: the bug, its message and the repairs stay; the table of script tags is a link to html/scripts"
+7eceef07f95d,table,dom/events,html/scripts,merged,C39: the table of when each kind of script runs is there
+7f6a886003db,anatomy,cookies/anatomy,cookies/anatomy,merged,"Same drawing; the lines on HttpOnly and Secure take over what the removed table of devtools/storage said: no overwriting by JavaScript, localhost treated as secure"
+6a72416ff988,paragraph,cookies/inspect,cookies/inspect,merged,"C39: opening the tools in Safari and Chrome is a link; Firefox is said here"
+00c19172e330,table,cookies/inspect,cookies/inspect,merged,"C39: same table without the column on opening the inspector, which stands in web-intro/tools"
+98d2dd9a3c5b,paragraph,typescript/contracts,typescript/assignability,merged,C46: the two sentences on fresh object literals are explained right below; the rest is unchanged
+e8f6129ec213,paragraph,typescript/assignability,typescript/assignability,merged,"Same paragraph, with the case of a literal assigned directly to a declared type"
+9e67d6c2ca00,paragraph,typescript/narrowing,typescript/narrowing,merged,"C46: same paragraph, with what the type never is, said in state-union only until now"
+adc290760666,paragraph,typescript/boundaries,typescript/missing-values,merged,C46: same paragraph; the local file is now named adapter.ts
+d9ef3728d0b0,paragraph,react/effects,react/effect-race,merged,C46: effect-race tells the story of East and West right above; the drawing and the task stay
+793b4e9d6750,paragraph,typescript/assignability,typescript/assignability,merged,"Same paragraph; it names item and label, since the example on shapes now stands before it"
+httponly,term,cookies,cookies,changed,"C39: the definition that stays also says that the cookie is still sent with requests, as the removed term of devtools did"
+eae6f3c889da,callout,js-basics/where,js-basics/where,merged,"C39: same box; how to switch Safari's developer features on is a link to web-intro/tools"
+6541dea11d43,paragraph,cheats/devtools-cheat,cheats/devtools-cheat,merged,"C39: names web-intro/tools for opening the tools, devtools for the rest"
+d9ffeb7f081e,paragraph,ai-foundations/predict,ai-foundations/predict,merged,"N5: same paragraph, with a link from sigmoid to ml-linear/logistic"
+1b3281df9e70,code,thinking/git,github/git,merged,"E333: the same commands with ""Your Name"" for the placeholder, which showed a file name (24 December 2026)"
+044b3883a87e,code,hack-web/uploads,hack-web/uploads,merged,E094: the same drawing; its last line says one parser and no longer a decision from the bytes (24 December 2026)
+43c07f0a68a4,lab,pr-ca,pr-ca,merged,"E334: the same project files; identity.py loads each TLS context once (24 December 2026)"
+59d2db94a12b,paragraph,welcome,welcome,merged,"Same opening; ""ten minutes that save hours later"" has lost the number, which the study time no longer matches"
+193b5f86ee53,paragraph,thinking/git,github/git,merged,"E333: the same sentence, and it now says to put your own name (24 December 2026)"
+aiinf-project,project,ai-inference/practice,ai-inference/practice,changed,"E362: the prediction uses the memory lab, which has the 4-billion setting, and says how to get from size to speed (24 December 2026)"
+1f713767f11a,paragraph,pr-ca/renew,pr-ca/renew,merged,"E334: the same explanation; the certificate goes into a new context (24 December 2026)"

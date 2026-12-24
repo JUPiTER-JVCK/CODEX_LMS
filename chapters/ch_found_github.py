@@ -95,6 +95,19 @@ blocks = [
     git diff origin/main...HEAD -- catalogue.md
     '''),
     CALLOUT('note', 'Three dots depend on the command', 'For `git diff` the three-dot form compares a merge base with the second tip. For `git log` it selects commits reachable from either tip but outside their common history. If your base lives in the original project, substitute `upstream/main`.'),
+    H3('Put a project of your own on GitHub', 'own-repository'),
+    P('Create an account at github.com and turn on two-factor authentication. Then install GitHub’s command-line tool and sign in. `gh auth login` asks a few questions: choose GitHub.com, then HTTPS or SSH for how Git should connect, say yes if it offers to let Git use this sign-in, and pick the web browser to finish.'),
+    SH('''
+    brew install gh
+    gh auth login
+    gh auth status
+    '''),
+    P('Now go to a project folder that already has at least one commit, and create the repository from it. `git remote -v` must not list `origin` yet. In `~/lab/hello-repo` it does, and points at the folder on your disk, so rename that one first with `git remote rename origin local`. `--private` keeps the new repository to you, `--source=.` takes the folder you are in, and `--push` sends the commits of the branch you are on. Replace `journal` with a name of your own.'),
+    SH('''
+    gh repo create journal --private --source=. --remote=origin --push
+    git remote -v
+    '''),
+    P('`git remote -v` now lists `origin` with your account name in the address.'),
     H2('Review and integrate', 'review'),
     P('''The base branch is where the change would go. The head branch contains the proposed work. Open a draft while checks or review are pending. Use the Files changed view for the patch and leave line comments where the author can act on them. Push a follow-up commit after review. When changes in the base conflict, merge or rebase locally under the repository’s policy, resolve the marked hunks and rerun the affected checks.'''),
     TABLE(['Strategy', 'History after merging', 'When you might choose it'], [
@@ -207,7 +220,7 @@ blocks = [
        '**Leaving conflict markers in a file.** Search for `<<<<<<<` before committing a resolution.',
        '**Treating `git restore file` as undoable.** It throws away uncommitted edits for good.'),
     H2('Practice', 'practice'),
-    P('The exercises and the first project need only your Mac. The second project needs a repository of your own on GitHub. Plan about 25 minutes for the first project and 45 for the second, on top of the time stated for the chapter.'),
+    P('The exercises and the first project need only your Mac. The second project needs [a repository of your own on GitHub](#github/own-repository). Plan about 25 minutes for the first project and 45 for the second, on top of the time stated for the chapter.'),
     *BLOCKS('github-conflict'),
     EX('github-ex-diff', 'Report the files in the proposed change', 'py',
        'Two dictionaries map paths to file contents at the common ancestor and the topic tip. Return a sorted list of added, changed and removed paths. A file can be empty.',

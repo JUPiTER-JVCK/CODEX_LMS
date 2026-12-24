@@ -243,7 +243,7 @@
     [
      "Dissect captures, scan like an auditor and probe a service",
      "a display filter for a scan or a DNS exfiltration; two nmap scans diffed; a site mapped from `robots.txt`",
-     "[Wireshark](#wireshark), [Nmap](#nmap), [HTTP Client Workbench](#httpclient)"
+     "[Wireshark](#wireshark), [Nmap](#nmap), [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore)"
     ],
     [
      "Audit and harden a Mac and a Linux server, and respond to an incident",

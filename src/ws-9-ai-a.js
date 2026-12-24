@@ -28,7 +28,7 @@
 
   W.aigguf = function () {
     const L = window.__v3lab, p = L.panel('Estimate local model memory', 'Compare the weight estimate with memory for attention keys and values.', 'ai');
-    const size = L.choose(p.controls, 'Parameters, billions', ['3', '7', '13'], draw);
+    const size = L.choose(p.controls, 'Parameters, billions', ['3', '4', '7', '13'], draw);
     const quant = L.choose(p.controls, 'Bits per weight', ['4', '8', '16'], draw);
     const context = L.choose(p.controls, 'Context tokens', ['2048', '4096', '8192', '16384'], draw);
     const capacity = L.field(p.controls, 'Available RAM or VRAM, GiB', 'input', { type: 'number', value: '8', min: '1', max: '256' }, draw);

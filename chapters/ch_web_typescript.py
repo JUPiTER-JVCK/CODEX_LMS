@@ -45,14 +45,6 @@ blocks = [
         ('string', 'The supplied value contains text where a boolean was expected. Fix the producer or parse the value.'),
     ]),
     P('Change the string to `false`. Then remove the property altogether. The first edit displays “down” and the second “unmeasured”. Optional means the field may be missing. Turn on `exactOptionalPropertyTypes` to distinguish omission from explicitly writing `undefined` when the declared value type excludes it.'),
-    H3('Compare shapes instead of names'),
-    CODE('ts', '''
-    const observed = { id: "r1", online: true, rack: 7 };
-    const device: Device = observed;
-    observed.online = false;
-    console.log(device.online);
-    '''),
-    P('This assignment succeeds because the required shape is present. Both variables refer to the same object, so the log prints false. Extra properties on a fresh object literal assigned directly to `Device` can receive an excess-property diagnostic. Assigning an existing compatible object need not strip any fields.'),
     H2('What exactly has the compiler promised?', 'assignability'),
     P('A device card displays a name and an online indicator. The inventory service returns thirty fields for each device. Should the card’s author have to describe all thirty? Consider what happens when a future version of the service stops reporting the purchase order. A display that never used that field should be able to keep working.'),
     P('In TypeScript an object type describes the properties a caller can rely on. Think of a value moving through a doorway. To call the following function, the value needs a string name and a boolean status. The function can use either property without asking again. The manufacturer, serial number and date of purchase play no part in the calculation.'),
@@ -68,11 +60,19 @@ blocks = [
     const view: Card = item;
     '''),
     P('The assignment on the last line gives us a narrower view of the same object. The checker will object to `view.rack` because the declared contract does not promise a rack. The object itself still contains that property. Serialising the view would include it. To send only the displayed fields, build a new object that selects exactly those two fields.'),
+    H3('Compare shapes instead of names'),
+    CODE('ts', '''
+    const observed = { id: "r1", online: true, rack: 7 };
+    const device: Device = observed;
+    observed.online = false;
+    console.log(device.online);
+    '''),
+    P('This assignment succeeds because the required shape is present. Both variables refer to the same object, so the log prints false.'),
     H3('Why a literal can behave differently'),
-    P('Try passing `{ name: "Hall", online: true, rack: 4 }` directly to `label`. In this position a fresh object literal receives an extra check for unexpected properties. The checker has a good opportunity to catch a spelling mistake when the object is written specifically for the call. In contrast, a previously created inventory record can have many legitimate uses beyond this card.'),
-    P('Remove `online` from the original item and try again. Now even the variable fails the check. Extra information and missing required information create different problems. The function body tells you why. Without a boolean it cannot tell a known offline device from a value that never supplied its status.'),
+    P('Try passing `{ name: "Hall", online: true, rack: 4 }` directly to `label`. In this position, as when it is assigned directly to a declared type such as `Device`, a fresh object literal receives an extra check for unexpected properties. The checker has a good opportunity to catch a spelling mistake when the object is written specifically for the call. In contrast, a previously created inventory record can have many legitimate uses beyond this card.'),
+    P('Remove `online` from `item`, in the program with `label`, and try again. Now even the variable fails the check. Extra information and missing required information create different problems. The function body tells you why. Without a boolean it cannot tell a known offline device from a value that never supplied its status.'),
     H2('Narrow a union', 'narrowing'),
-    P('''A literal tag such as state makes a discriminated union. A switch on the tag tells the checker which fields exist in each case. Assign what remains to never to find a newly added case that the switch forgot.'''),
+    P('''A literal tag such as state makes a discriminated union. A switch on the tag tells the checker which fields exist in each case. Assign what remains to never to find a newly added case that the switch forgot. The type `never` has no possible values, so the assignment type-checks only when no case is left.'''),
     CODE('ts', '''
     type Result =
       | { state: "ready"; devices: string[] }
@@ -189,13 +189,6 @@ blocks = [
     const value: unknown = JSON.parse('{"id":"r1","online":false}');
     if (isDevice(value)) console.log(value.id, value.online ?? "unknown");
     '''),
-    H3('Inspect an array lookup'),
-    TABLE(['Expression', 'With strict checks and noUncheckedIndexedAccess', 'Establish before use'], [
-        ['`devices[0]` on a Device array', 'Device or undefined', 'An item exists'],
-        ['`device.online`', 'boolean or undefined', 'The flag was supplied'],
-        ['`device.id`', 'string', 'The record already passed the boundary guard'],
-    ]),
-    P('Try adding `const devices: Device[] = []; console.log(devices[0].id);` to the local file. Compare the error with the [indexed access option](https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html). Repair it with a missing-item branch. The practice task below then tightens the contract to require a non-empty ID and a reported flag.'),
     H2('When a lookup has no answer', 'missing-values'),
     P('A rack of devices is numbered from zero. A visitor types position 7. The application holds an array of three names. What comes back from `names[7]`? At runtime JavaScript produces `undefined` for that missing element. Many learners are surprised to find that an ordinary TypeScript array lookup can nevertheless be treated as returning a string.'),
     P('An array type tells the checker what kind of elements it contains. A general numeric index might arrive from a text box at runtime. The usual array type carries no proof that this particular position exists. Enable `noUncheckedIndexedAccess` alongside strict checking to make this uncertainty visible on ordinary indexed reads. This option needs separate attention even in a strict project.'),
@@ -210,6 +203,13 @@ blocks = [
     H3('Which facts belong in the type?'),
     P('A fixed coordinate pair offers a useful comparison. Declare it as a tuple `[number, number]` and the checker knows positions zero and one exist in a value satisfying that contract. A literal index of two can be rejected immediately. A list of devices can grow while the application runs, so a fixed tuple would misdescribe it.'),
     P('For an experiment, check the same function with and without the compiler option after temporarily removing the early return. Then put the return back and try a negative index, the first element, an empty string and an index equal to the array length. The last example illustrates why a length of three gives a highest ordinary index of two.'),
+    H3('Inspect an array lookup'),
+    TABLE(['Expression', 'With strict checks and noUncheckedIndexedAccess', 'Establish before use'], [
+        ['`devices[0]` on a Device array', 'Device or undefined', 'An item exists'],
+        ['`device.online`', 'boolean or undefined', 'The flag was supplied'],
+        ['`device.id`', 'string', 'The record already passed the boundary guard'],
+    ]),
+    P('Try adding `const devices: Device[] = []; console.log(devices[0].id);` to `adapter.ts`. Compare the error with the [indexed access option](https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html). Repair it with a missing-item branch. The practice task below then tightens the contract to require a non-empty ID and a reported flag.'),
     H2('From a text field to a typed port', 'port'),
     P('An HTML number control exposes a string through `value`. An empty box yields the empty string. Converting that with `Number` produces zero. A different control might accept `1e3` as a number even though your written contract only allows decimal digits. Specify the wire format before converting.'),
     P('This live page runs the JavaScript a browser receives. Try `443`, `00080`, an empty field and `1e3`. Open the JavaScript tab and comment out the first line containing an if statement. Which inputs now pass the range check?'),
@@ -320,7 +320,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('typescript', 'TypeScript: Types, Narrowing & Contracts',
-                  'Describe JavaScript values and check the boundary where real data enters.', 'apis', 95,
+                  'Describe JavaScript values and check the boundary where real data enters.', 'apis', 85,
                   ['Model a discriminated union', 'Preserve types with generics', 'Validate an API payload'],
                   blocks, [('discriminated union', 'alternatives distinguished by a shared field with specific literal values'),
                            ('generic', 'a definition parameterised by types that preserve relationships between inputs and outputs'),

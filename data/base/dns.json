@@ -733,7 +733,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The Network → Host Lookup in [Web Studio: HTTP, Site Explorer & Network](#httpclient) asks for every record type in one go, says what *kind* of address each answer is (public, private, loopback, link-local, carrier-grade NAT), and adds a reverse name, a certificate check and, if you choose, the network and country. It also spells out which lookup services learn which address, which `dig` never has to.",
+     "text": "The Network → Host Lookup in [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore/lookup) asks for every record type in one go, says what *kind* of address each answer is (public, private, loopback, link-local, carrier-grade NAT), and adds a reverse name, a certificate check and, if you choose, the network and country. It also spells out which lookup services learn which address, which `dig` never has to.",
      "line": 1
     }
    ],

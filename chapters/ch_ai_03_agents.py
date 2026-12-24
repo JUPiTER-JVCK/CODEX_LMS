@@ -168,16 +168,8 @@ blocks = [
     P('Finally imagine the caretaker has cancelled the class in the meantime. The late reply still belongs to the original task, but receiving it should never reopen a cancelled request. A useful test of a recovery procedure is to deliver every recorded event a second time and check that completed or cancelled work stays settled.'),
     H2('Hooks, MCP and skills', 'mcp'),
     P('Claude Code hooks can act at SessionStart, PreToolUse, PostToolUse, PermissionRequest and Stop. Use a pre-hook to validate or deny a tool request, a post-hook to sanitise results, and Stop to check completion. A deterministic policy is repeatable for the same inputs. A model-generated recommendation must pass through it.'),
-    P('In the Model Context Protocol, a host manages clients and each client connects to a server. The server exposes tools, resources and prompts using JSON-RPC 2.0 over stdio or Streamable HTTP. Discover what is available with tools/list, then use tools/call only after local authorisation. A skill is procedural knowledge described by SKILL.md, with material loaded progressively. MCP supplies connections and operations; skills explain which steps to take.'),
+    P('With MCP, the Model Context Protocol, your application is the host, and it runs one client for each server. Discover the server’s tools with `tools/list`, then use `tools/call` only after your own checks allow it. The next chapter, [MCP](#ai-mcp), shows who talks to whom and what the messages, written in JSON-RPC, look like. A skill is procedural knowledge described by SKILL.md, with material loaded progressively. MCP supplies connections and operations; skills explain which steps to take.'),
     WIDGET('aihookmcp'),
-    H3('Trace a call across two protocols'),
-    P('A model’s proposal c7 may become request 42 on an MCP connection. The client records `42 → c7`, matches the JSON-RPC response by 42 and returns a model-facing result for c7. A second server may independently use 42. Keep the connection identity with the request ID.'),
-    TABLE(['Situation', 'Signal', 'Response'], [
-        ['The requested operation is absent', 'Discovery list lacks its name', 'Refresh capabilities or report the limit'],
-        ['The server could not perform the lookup', 'Tool result reports an error', 'Give a bounded explanation and decide whether another attempt helps'],
-        ['The connection closed', 'No matched response', 'Mark the outcome unknown and reconcile any effects'],
-    ]),
-    P('Read the [MCP tool specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) alongside [Claude tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview). Find the field that links each response to its request. The Python exercise below uses a deliberately small JSON-RPC fixture with a simplified result shape.'),
     H2('How does an agent know when to stop?', 'progress-test'),
     P('The inventory service reports “count unavailable” for West. The assistant calls it again, gets the same reply and tries a third time with the building name in lower case. Every call produces another entry in the transcript. Has the investigation advanced?'),
     P('Represent the open questions as a set. At the start the agent needs working counts for East and West. Accepting a current East observation removes one question. A failed West lookup leaves the remaining question open. If the service also explains that West publishes a count only after its morning audit, we have learned something useful even without a number. Another immediate request is unlikely to change the result.'),
@@ -187,12 +179,6 @@ blocks = [
     P('For the caretaker, a good partial answer might read “East has two working spares available. West has yet to finish its count, so I can’t confirm six for the class. The next count is due at ten.” Include that last sentence only if the service supplied the time. This response preserves a verified fact, identifies the unresolved decision and explains when another attempt could help.'),
     P('Test the same sequence with an explicit zero for West. Now both counts are known. A shortfall is a complete finding, even though it is disappointing. An agent that keeps searching until it can say yes has misunderstood the goal.'),
     H2('Practice', 'practice'),
-    RUN('''
-    import json
-
-    frame = {"jsonrpc":"2.0", "id":2, "method":"tools/list"}
-    print(json.dumps(frame, sort_keys=True))
-    '''),
     EX('ai-agents-ex-pair', 'Collect the first matching result', 'py',
        'Given expected call IDs and a list of (ID, count) replies, return the counts in request order. Ignore unknown IDs and repeats. Use None for a pending reply and keep real zeros.',
        '''
@@ -221,35 +207,6 @@ blocks = [
        check='assert stale(["E","W","N","S"],{"W":4,"E":5,"S":11},10,5) == ["W","N","S"]\nassert stale(["E"],{"E":0},0,0) == []',
        hints=['The age is `now - seen[s]`. It is negative if the timestamp lies in the future.', '`0 <= age_of_it <= age` covers both ends in one line.'],
        why='A timestamp in the future means that some clock is wrong. Such a reading would stay “fresh” for ever if you checked only the upper limit.'),
-    EX('ai-agents-ex-rpc', 'Dispatch a read-only JSON-RPC request', 'py',
-       'For tools/list, show the enabled fixture operations. For tools/call, accept only count with an items list. Return JSON-RPC errors -32601 for an unknown method or operation and -32602 for invalid arguments.',
-       '''
-       def dispatch(request):
-           result = {"jsonrpc":"2.0", "id":request.get("id")}
-           method = request.get("method")
-           if method == "tools/list":
-               return {**result, "result":{"tools":["count"]}}
-           params = request.get("params", {})
-           if method != "tools/call" or params.get("name") != "count":
-               return {**result, "error":{"code":-32601, "message":"Unknown operation"}}
-           items = params.get("arguments", {}).get("items")
-           if not isinstance(items, list):
-               return {**result, "error":{"code":-32602, "message":"Expected an items list"}}
-           return {**result, "result":{"count":len(items)}}
-
-       print(dispatch({"id":1, "method":"tools/list"}))
-       ''',
-       starter='def dispatch(request):\n    return {"jsonrpc":"2.0","id":request.get("id"),"result":{}}',
-       check='''
-       assert dispatch({"id":1,"method":"tools/list"})["result"]["tools"] == ["count"]
-       req = {"id":2,"method":"tools/call","params":{"name":"count","arguments":{"items":["a","b"]}}}
-       assert dispatch(req)["result"]["count"] == 2
-       req["params"]["arguments"]["items"] = "wrong"
-       assert dispatch(req)["error"]["code"] == -32602
-       assert dispatch({"id":3,"method":"other"})["error"]["code"] == -32601
-       ''',
-       hints=['Prepare the frame with `jsonrpc` and the `id` first. Every answer needs both.', 'Check in this order: the method, the name of the tool, the type of its argument.'],
-       why='The `id` goes back unchanged, in errors too, or the other side waits for ever. The two codes tell it whether asking differently could help: −32601 means there is no such thing, −32602 means your arguments are wrong.'),
     CHECK('ai-agents-check', 'Check your understanding',
           Q('Who authorises a proposed tool call?', [('The host policy', True), ('The generated tool name', False)], 'The model can propose calls but cannot grant authority.'),
           Q('Where should a maximum turn limit be enforced?', [('In the host loop', True), ('Only in the prompt', False)], 'The runtime can stop regardless of model behaviour.'),
@@ -266,7 +223,7 @@ blocks = [
     P('Next: [MCP](#ai-mcp), one plug for every tool. Then [AI Systems](#ai-systems) builds bounded runtimes around all of it.'),
 ]
 CHAPTER = chapter('ai-agents', 'AI Agents: Loops, Tools, Memory and Policy',
-                  'Run an agent loop with explicit capabilities and stopping rules.', 'ai-apis', 105,
+                  'Run an agent loop with explicit capabilities and stopping rules.', 'ai-apis', 70,
                   ['Dispatch validated tool requests', 'Compare skills and MCP', 'Checkpoint without carrying permissions forward'],
                   blocks, [('tool schema', 'a machine-readable description of the input a tool accepts'),
                            ('dispatch', 'routing a validated and permitted request to its implementation'),

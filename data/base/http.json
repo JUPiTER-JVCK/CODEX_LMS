@@ -1979,7 +1979,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "When you are *finding out* what a request should be, more than repeating one, a client with headers as a table, a history and the connection details one tab away is easier than editing a command line. [Web Studio: HTTP, Site Explorer & Network](#httpclient) uses one to send and read requests, keep them in shareable `.http` collections, and check certificates and security headers, with the `curl` equivalent beside each feature.",
+     "text": "When you are *finding out* what a request should be, more than repeating one, a client with headers as a table, a history and the connection details one tab away is easier than editing a command line. [Web Studio: Requests](#httpclient) uses one to send and read requests, keep them in shareable `.http` collections, and check certificates and security headers, with the `curl` equivalent beside each feature.",
      "line": 1
     }
    ],

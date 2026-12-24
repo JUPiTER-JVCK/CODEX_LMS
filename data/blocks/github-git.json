@@ -25,14 +25,14 @@
  },
  {
   "t": "p",
-  "text": "Tell git who you are once. These values go into every commit you make:",
+  "text": "Tell git who you are once, with your own name in place of `Your Name`. These values go into every commit you make:",
   "line": 456
  },
  {
   "t": "code",
   "lang": "sh",
   "attrs": {},
-  "code": "git config --global user.name \"{{name}}\"\ngit config --global user.email \"{{email}}\"\ngit config --global init.defaultBranch main",
+  "code": "git config --global user.name \"Your Name\"\ngit config --global user.email \"{{email}}\"\ngit config --global init.defaultBranch main",
   "line": 458
  },
  {
