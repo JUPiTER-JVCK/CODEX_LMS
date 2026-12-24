@@ -71,7 +71,7 @@
    "tls: new not. E121: Safari does not write SSLKEYLOGFILE.",
    "practice: missing file tls.pcap was one of three names, the chown line removed for E120. The solution still writes and reads tls.pcap, and now lists it with ls -l.",
    "practice: missing sudo tshark and chown, E120. ChmodBPF is the reason capture works without root.",
-   "practice: new suspicious(), names, 18%, 16 and two/four from E030. The DNS names in test/pcaps/exfil.pcap were counted.",
+   "practice: new suspicious() (twice), t.cdn-sync.net, 2-hnug643uhuytalrsgaxd, 3-qlrv, 18%, 16 characters, two and four. E030: those names and counts were read from test/pcaps/exfil.pcap.",
    "setup and window: colours and analyser are British spelling. Card id cmd-tshark stays.",
    "needs and summary are new chapter fields."
   ],
