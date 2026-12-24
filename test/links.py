@@ -6,7 +6,7 @@ usage: python3 test/links.py             (needs dist/ served, see test/served.py
        python3 test/links.py --outside   also asks every external address once and lists those that do not answer; not in CI,
                                          because some sites refuse programs
 """
-import glob, json, os, re, subprocess, sys
+import glob, json, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -108,8 +108,14 @@ def main():
         for _, t, page in pages:
             page.goto(BASE + t)
         pages[-1][2].wait_for_timeout(3500)
+        where = "t => { const e = document.getElementById(t) || document.getElementById(t.split('/')[1]); if (!e) return null; return [Math.round(e.getBoundingClientRect().top), Math.round(scrollY + innerHeight), document.documentElement.scrollHeight]; }"
         for w, t, page in pages:
-            r = page.evaluate("t => { const e = document.getElementById(t) || document.getElementById(t.split('/')[1]); if (!e) return null; return [Math.round(e.getBoundingClientRect().top), Math.round(scrollY + innerHeight), document.documentElement.scrollHeight]; }", t)
+            # the page scrolls smoothly and labs still grow on a slow machine: read once it has stood still for 1.5 s
+            r, still, end = page.evaluate(where, t), 0, time.time() + 30
+            while still < 5 and time.time() < end:
+                page.wait_for_timeout(300)
+                r, before = page.evaluate(where, t), r
+                still = still + 1 if r == before else 0
             expect(r and (30 <= r[0] <= 90 or r[1] >= r[2] - 2), '#%s at %d px stops at its target %s' % (t, w, r))
         # on a slow computer the labs above the target take their size one after the other, the last ones long after the jump
         page = browser.new_page(viewport={'width': 1180, 'height': 850})
