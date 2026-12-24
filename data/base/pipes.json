@@ -1180,13 +1180,12 @@
    "skills": [
     "pipelines",
     "redirection",
-    "tee",
-    "xargs"
+    "tee"
    ],
    "blocks": [
     {
      "t": "p",
-     "text": "Build three one-liners that you could run against any web-server log, and save them as a reusable zsh script. You will turn the script into a proper tool in [Scripting](#scripting).",
+     "text": "Build three one-liners that you could run against any web-server log, and save the first two as a reusable zsh script. You will turn the script into a proper tool in [Scripting](#scripting).",
      "line": 534
     },
     {
@@ -1255,7 +1254,7 @@
     },
     {
      "t": "p",
-     "text": "Put the three commands in `triage.zsh`, make it executable and run it with `./triage.zsh`.",
+     "text": "Put the first two commands, the ranking and the histogram, in `triage.zsh`, make it executable and run it with `./triage.zsh`. The line `log=${1:?usage: triage.zsh LOGFILE}` stores the first argument in `log`, and stops the script with that message when you give none. [Shell Scripting](#scripting) explains the syntax.",
      "line": 559
     },
     {
@@ -1281,7 +1280,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Add a fourth section that prints the five largest responses (field 10) with their paths. Accept a status code as a second argument (`${2:-404}`) and list the paths that returned it.",
+       "text": "Add the probes of step 3 as a third section, and a fourth section that prints the five largest responses (field 10) with their paths. Accept a status code as a second argument (`${2:-404}`) and list the paths that returned it.",
        "line": 1
       }
      ],
