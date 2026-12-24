@@ -330,10 +330,16 @@ terms = [
 
 CHAPTER = chapter('code-decide', 'Decisions',
                   'Making a program choose: comparisons, if, else, elif, and, or, not, and a robot that looks before it steps',
-                  'code-vars', 45,
+                  'code-vars', 85,
                   ['Ask yes/no questions with comparisons and read the True/False answer',
                    'Make a program choose between paths with if, elif / else if and else',
                    'Combine questions with and, or and not',
                    'Use Bit’s sensors so one program works on many maps',
                    'Follow which branch ran by watching the stepper’s path'],
-                  blocks, terms, level='basics', part='code', file='11.03-code-decide.gm')
+                  blocks, terms, level='basics', part='code', file='11.03-code-decide.gm', needs=['code-hello', 'code-vars'],
+                  summary=['A condition is a question with a yes or no answer. The simplest one is a comparison, such as `energy < 10`.',
+                           'One equals sign stores a value. Two ask whether two values are equal, and JavaScript writes that question as `===`.',
+                           'An `if` runs its block only when the condition is true. With `else`, exactly one of two blocks runs.',
+                           'On a ladder of `elif` or `else if` the first true condition wins, so the order of the questions matters.',
+                           '`and`, `or` and `not` (`&&`, `||` and `!` in JavaScript) combine conditions or reverse them.',
+                           'Bit’s sensors are conditions too, and they let one program work on several maps.'])

@@ -319,10 +319,16 @@ terms = [
 
 CHAPTER = chapter('code-loops', 'Loops',
                   'Repeating instructions with for and while, counting and adding up, nesting loops, stopping early, and making one short program cover any size of corridor',
-                  'code-decide', 50,
+                  'code-decide', 105,
                   ['Repeat instructions a fixed number of times with for',
                    'Repeat until a condition changes with while, and avoid endless loops',
                    'Use a counter and an accumulator to total, count and build results',
                    'Nest loops and say how many times the inner block runs',
                    'Stop early with break and write one program that covers any corridor length'],
-                  blocks, terms, level='basics', part='code', file='11.04-code-loops.gm')
+                  blocks, terms, level='basics', part='code', file='11.04-code-loops.gm', needs=['code-vars', 'code-decide'],
+                  summary=['A `for` loop repeats a block a known number of times or once for each item. A `while` loop repeats it as long as its condition is true.',
+                           '`range(5)` gives five values, 0 to 4: counting starts at zero and stops before the number you give.',
+                           'Something in the block of a `while` loop has to move it towards its end, or it never stops.',
+                           'An accumulator starts at a neutral value and is updated in every round, for a sum, a count or a joined text.',
+                           'A nested loop runs completely for every round of the outer loop, so the numbers of rounds multiply.',
+                           '`break` leaves a loop at once.'])

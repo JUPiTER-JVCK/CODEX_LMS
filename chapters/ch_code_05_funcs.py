@@ -320,11 +320,16 @@ terms = [
 
 CHAPTER = chapter('code-funcs', 'Functions',
                   'Naming a group of instructions: defining and calling, parameters, return values, scope and the call stack, and why good programs are built from small named pieces',
-                  'code-loops', 50,
+                  'code-loops', 100,
                   ['Define a function and call it by name',
                    'Give a function inputs (parameters) and get an answer out (return)',
                    'Tell printing a value apart from returning it',
                    'Explain scope: why the boxes inside a function are private to the call',
                    'Read the call stack when one function calls another',
                    'Split a program into small, well-named functions'],
-                  blocks, terms, level='basics', part='code', file='11.05-code-funcs.gm')
+                  blocks, terms, level='basics', part='code', file='11.05-code-funcs.gm', needs=['code-vars', 'code-decide', 'code-loops'],
+                  summary=['Defining a function stores instructions under a name. Calling it, with brackets, runs them.',
+                           'A parameter is the placeholder in the definition, and an argument is the value in the call.',
+                           '`return` hands a value to the program. `print` and `console.log` only show it to a person.',
+                           'A box made inside a function belongs to that call, so two functions can use the same name for different boxes.',
+                           'The call stack holds one frame for each call that has not finished, and the top one is the one running.'])
