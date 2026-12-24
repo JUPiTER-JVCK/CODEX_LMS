@@ -1,0 +1,120 @@
+{
+ "unit": "U02b",
+ "chapters": [
+  "computers",
+  "zsh-basics"
+ ],
+ "base": "38f610a",
+ "errata": {
+  "E040": "fixed (computers/encoding). Python 3.12: chr(0x10FFFF) works, chr(0x110000) raises ValueError, 0x10FFFF + 1 = 1,114,112. The number of characters assigned so far is not stated, because it changes with every version of Unicode.",
+  "E041": "fixed (computers/kernel, table of system calls). Run on Linux: byte 0x03 written to a pseudo-terminal arrived as SIGINT with si_code 128 (SI_KERNEL) and sender 0; an explicit os.kill arrived with si_code 0 and the sender's PID. Not run on a Mac; the section tty of the same chapter says the same.",
+  "E042": "explained (zsh-basics/layers), transcript unchanged. Run: zsh 5.9 started as -zsh on a pseudo-terminal answers -zsh to echo $0. The other half of E042 (two values of PATH) is one simulated and one real Mac; nothing to correct.",
+  "E043": "gone since Task 3.5, checked: no card of the chapter says it any more.",
+  "E044": "fixed (zsh-basics, globbing table and the hint of Predict, then check). zshexpn(1) of 5.9 names brace expansion last of its group of five. zsh 5.9: a=1 b=3; echo {$a..$b} prints 1 2 3, and i=1; echo $((i++)){a,b} prints 1a 1b; bash prints {1..3} for the first.",
+  "E340": "fixed, more narrowly than the erratum says (zsh-basics/expansion). Run in zsh 5.9: echo \"$((i++))-$i\" prints 1-2 and echo \"$((i+1))${i::=5}$(echo $i)\" prints 255 with i=1, so parameters, commands and arithmetic (4 to 6) are one pass from left to right. Process substitution is NOT in that pass: in ${i::=5}<(echo $i) the command still sees i=1. Braces come after: $((i++)){a,b} prints 1a 1b. zshexpn(1) also puts the removal of quotes after brace expansion and before filename expansion and globbing, so quote removal moved from step 10 to step 8 (run: echo ~\"root\" prints /root in zsh 5.9, so the quotes are gone before filename expansion, and ~root in bash; found by the second reader). Steps 1 to 7 keep their numbers. The correction stands in two commits."
+ },
+ "errata_new": [
+  {
+   "chapter": "computers",
+   "place": "tools",
+   "status": "fixed",
+   "text": "\"All of them ship with macOS except where noted\", and nothing was noted. xcode-select(1), section FILES (https://keith.github.io/xcode-man-pages/xcode-select.1.html, a copy of Apple's page), lists /usr/bin/strings among the tools that run the matching tool of the active developer directory, so it needs the Command Line Tools."
+  },
+  {
+   "chapter": "computers",
+   "place": "tools",
+   "status": "fixed",
+   "text": "\"they all read stdin\". Run on Linux: file without a name prints its usage and file - reads stdin; printf reads no input. od, bc, hexdump, xxd and strings do read it."
+  },
+  {
+   "chapter": "zsh-basics",
+   "place": "expansion",
+   "status": "fixed",
+   "text": "\"quotes protect their content from all of them\" contradicted the table under Quoting. Run in zsh 5.9: double quotes let $var, $( ), $(( )) and, at the prompt, !$ through."
+  },
+  {
+   "chapter": "zsh-basics",
+   "place": "expansion, extended globs and qualifiers",
+   "status": "fixed",
+   "text": "The transcript showed only data for print -l *(/) in ~/lab. The Lab Kit (labScript() in src/engine.js), run in zsh 5.9 with an empty HOME, also creates sec, so the command prints data and sec. All other listings of ~/lab in the two chapters match the kit. Found by U01."
+  },
+  {
+   "chapter": "zsh-basics",
+   "place": "output, card printf (now in reference)",
+   "status": "fixed",
+   "text": "\"It behaves the same in every shell\". Run on Linux: printf '%d\\n' 010 prints 10 in zsh 5.9 and 8 in bash and /usr/bin/printf. The card `printf (numbers)` in computers already says so. Card corrected in its own commit; the prose of output says the same."
+  },
+  {
+   "chapter": "zsh-basics",
+   "place": "resolve, card command (now in reference)",
+   "status": "not fixed",
+   "text": "The card says that command skips any alias or function. In zsh it skips builtins as well: command cd / gives \"command not found: cd\", status 127, while bash changes the folder. Run in zsh 5.9 and bash. The card is incomplete, not false."
+  },
+  {
+   "chapter": "computers",
+   "place": "tools, card printf (numbers) (now in reference)",
+   "status": "not fixed",
+   "text": "The card says that printf interprets backslash escapes in the format \"the same way everywhere, including \\x41 for a byte\". Run on Linux: dash, the sh of Ubuntu, prints \\x41 as it is. zsh, bash and /usr/bin/printf know it. Not tried on a Mac, whose sh is another program."
+  }
+ ],
+ "locked": [],
+ "later": [
+  [
+   "`computers` and `zsh-basics` have no section \"See it for real\".",
+   "Phase 4 wave 1, U02b"
+  ],
+  [
+   "`computers`: two or three conversions with pencil and paper; since the Python exercises moved, no exercise on binary numbers is left.",
+   "audit U02a"
+  ],
+  [
+   "`computers/numbers`: a small lab for byte order, the only idea of the chapter without one.",
+   "audit U02a"
+  ],
+  [
+   "`zsh-basics`: missions for its practice terminal; `files` and `pipes` have them.",
+   "audit U02a"
+  ]
+ ],
+ "placements": "none. The opening pictures and the syscall lab in computers/kernel still fit.",
+ "redirects": {},
+ "terms": "No term added, removed or changed. Bold in the text without an entry: hex dump (computers), normal mode (zsh-basics; the entry \"modal editor\" stands there).",
+ "time": {
+  "computers": [
+   75,
+   80
+  ],
+  "zsh-basics": [
+   91,
+   95
+  ]
+ },
+ "time_note": "The formula gives 78 and 96. The hours in welcome and the generated tables follow (lead).",
+ "facts": {
+  "computers, missing numbers 2 and 8 in bits": "now \"2 digits\" and \"8 digits\"",
+  "computers, missing \"million characters\"": "E040",
+  "computers/tools, new commands, codes and numbers": "taken from the cards that moved to the reference, whose text is unchanged; the examples were run on Linux. The new transcript is the example `echo Hello | xxd` of the card. New only, never, unless, not: limits from the cards, or the new errata above.",
+  "computers/kernel": "kill and killall from E041; the paragraph on ps stands after the one that explains parents",
+  "zsh-basics, missing codes, numbers, not and only in resolve and output": "they stand on the cards, now in the reference",
+  "zsh-basics (opening), missing code term": "`term` is a name from the source, not one the reader sees (as in files)",
+  "zsh-basics/expansion, new command sec": "output of the Lab Kit run, see errata_new",
+  "zsh-basics/params, missing code export": "\"see the export card below\" is a link to Environment variables",
+  "zsh-basics/completion, missing after": "\"The first line after compinit\" is now \"the first of the two zstyle lines\"",
+  "zsh-basics/practice, missing before": "E044",
+  "zsh-basics/sim, 30% less": "its closing paragraph stands under Key terms and what comes next; read again, nothing else is gone",
+  "zsh-basics, new only, not, unless, must": "limits from the cards; steps 4 to 6 from E340",
+  "second reading": "new exception and leading zero (010, 10, 8) in output and on the card printf: the new erratum; \"almost\" for \"the same\". Braces and ~ from a variable: run in both shells.",
+  "zsh-basics/output, 31% less": "its three cards stand in the reference; read again: what is gone from the section stands on the cards, and the link to computers went with the card printf"
+ },
+ "ported": {
+  "kept from the old branch": "openings (rewritten), Python note, octal prefixes, split paragraphs, E040 to E044, the prose for the cards, the order in History, keys of nano and vim, British spelling, link titles",
+  "dropped": "the section Common mistakes in computers (ruling of the lead); the IDs commands, bytes, processes and so on; the moved ps card (gone in v2); autoload in the reference (it stays in Aliases and functions behind a paragraph that teaches it); the later entry on merging the env cards (done in Task 3.5); the claim that process substitution belongs to the left-to-right pass (false in zsh 5.9)"
+ },
+ "not_run": [
+  "Nothing was run on a Mac. xxd and hexdump were run from Ubuntu packages, the rest from the container.",
+  "man, apropos, whatis and run-help (no manual pages installed)",
+  "mobile width and dark theme"
+ ],
+ "questions": [],
+ "second_reading": "R1 to R9 and R11 followed; R10 not followed in the text, recorded under errata_new. See the table at the end of changes/U02b.md."
+}
