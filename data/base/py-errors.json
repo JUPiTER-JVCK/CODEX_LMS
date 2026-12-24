@@ -1184,12 +1184,12 @@
    "attrs": {
     "sample": true
    },
-   "code": "$ python3 avg.py\n11.766666666666666\n> /Users/you/lab/errors/avg.py(10)<module>()\n-> breakpoint()\n(Pdb) l\n  5  \t    return total / len(values)\n  6\n  7\n  8  \treadings = [11.8, 12.3, 11.2]\n  9  \tprint(average(readings))\n 10  ->\tbreakpoint()\n 11  \tprint(average([]))\n[EOF]\n(Pdb) n\n> /Users/you/lab/errors/avg.py(11)<module>()\n-> print(average([]))\n(Pdb) s\n--Call--\n> /Users/you/lab/errors/avg.py(1)average()\n-> def average(values):\n(Pdb) n\n> /Users/you/lab/errors/avg.py(2)average()\n-> total = 0\n(Pdb) p values\n[]\n(Pdb) w\n  /Users/you/lab/errors/avg.py(11)<module>()\n-> print(average([]))\n> /Users/you/lab/errors/avg.py(2)average()\n-> total = 0\n(Pdb) c\nTraceback (most recent call last):\n...\nZeroDivisionError: division by zero",
+   "code": "$ python3 avg.py\n11.766666666666666\n> /Users/you/lab/errors/avg.py(11)<module>()\n-> print(average([]))\n(Pdb) l\n  6\n  7\n  8  \treadings = [11.8, 12.3, 11.2]\n  9  \tprint(average(readings))\n 10  \tbreakpoint()\n 11  ->\tprint(average([]))\n[EOF]\n(Pdb) s\n--Call--\n> /Users/you/lab/errors/avg.py(1)average()\n-> def average(values):\n(Pdb) n\n> /Users/you/lab/errors/avg.py(2)average()\n-> total = 0\n(Pdb) p values\n[]\n(Pdb) w\n  /Users/you/lab/errors/avg.py(11)<module>()\n-> print(average([]))\n> /Users/you/lab/errors/avg.py(2)average()\n-> total = 0\n(Pdb) c\nTraceback (most recent call last):\n...\nZeroDivisionError: division by zero",
    "line": 934
   },
   {
    "t": "p",
-   "text": "Your output will differ in details between Python versions (the arrow `->` and line numbers follow the same shape). The sequence shows the loop in action: `l` lists code, `n` runs one line, `s` steps *into* the call, `p values` prints the argument, `w` shows the stack and `c` continues to the crash.",
+   "text": "This session is Python 3.12: the debugger stops on the line after `breakpoint()`, here `print(average([]))`. Python 3.15 stops on the `breakpoint()` line itself; there `n` moves to `print(average([]))`, and the rest of the sequence is the same. This Mac has no Python 3.13. The sequence shows the loop in action: `l` lists code, `s` steps *into* the call, `n` runs one line, `p values` prints the argument, `w` shows the stack and `c` continues to the crash.",
    "line": 971
   },
   {
@@ -2285,7 +2285,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The saved `~/lab/ping.log` is the output of `ping -c 10 example.com` on macOS: a header, ten lines with a time per reply (one is a timeout), then a statistics block. You will write a parser that turns it into numbers, rejects damaged lines with a clear error, and has tests that prove both. The same numbers return later in `latency-log`, which you build in [Reachability, Latency & Path](#net-reach), and in the `netkit` capstone.",
+     "text": "The saved `~/lab/ping.log` is the output of `ping -c 10 example.com` on macOS: a header, ten lines with a time per reply (one is a timeout), then a statistics block. You will write a parser that turns it into numbers, rejects damaged lines with a clear error, and has tests that prove both. The same ping numbers return later in `latency-log`, which you build in [Reachability, Latency & Path](#net-reach) and which reads them with `awk`. The `netkit` capstone writes its own `parse_ping` and does not import this file.",
      "line": 1693
     },
     {

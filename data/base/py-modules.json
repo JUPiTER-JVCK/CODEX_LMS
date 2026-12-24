@@ -306,7 +306,7 @@
    "attrs": {
     "sample": true
    },
-   "code": "$ cd ~/lab/modules && python3 -m venv .venv\n$ ls .venv\nbin  include  lib  pyvenv.cfg\n$ cat .venv/pyvenv.cfg\nhome = /opt/homebrew/opt/python@3.15/bin\ninclude-system-site-packages = false\nversion = 3.15.2\nexecutable = /opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15\ncommand = /opt/homebrew/opt/python@3.15/bin/python3.15 -m venv /Users/you/lab/modules/.venv\n$ ls -l .venv/bin/python3\nlrwxr-xr-x  1 you  staff  44 Oct  8 09:12 .venv/bin/python3 -> /opt/homebrew/opt/python@3.15/bin/python3.15",
+   "code": "$ cd ~/lab/modules && python3 -m venv .venv\n$ ls .venv\nbin  include  lib  pyvenv.cfg\n$ cat .venv/pyvenv.cfg\nhome = /opt/homebrew/opt/python@3.15/bin\ninclude-system-site-packages = false\nversion = 3.15.2\nexecutable = /opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15\ncommand = /opt/homebrew/opt/python@3.15/bin/python3.15 -m venv /Users/you/lab/modules/.venv\n$ ls -l .venv/bin/python3*\nlrwxr-xr-x  1 you  staff  10 Oct  8 09:12 .venv/bin/python3 -> python3.15\nlrwxr-xr-x  1 you  staff  44 Oct  8 09:12 .venv/bin/python3.15 -> /opt/homebrew/opt/python@3.15/bin/python3.15",
    "line": 248
   },
   {
@@ -391,7 +391,7 @@
   },
   {
    "t": "p",
-   "text": "The Python Package Index (PyPI) hosts third-party packages. `pip` downloads the newest version that fits your Python and the version rules you give it, installs its dependencies, and records metadata so it can list and remove them later. These are the packages this book uses:",
+   "text": "The Python Package Index (PyPI) hosts third-party packages. `pip` downloads the newest version that fits your Python and the version rules you give it, installs its dependencies, and records metadata so it can list and remove them later. This book installs or names these packages. Two of them are only named here: `typer` appears only in this table, and `dnspython` is named once more, in [Python for Networking](#py-net):",
    "line": 295
   },
   {
@@ -876,7 +876,7 @@
   },
   {
    "t": "p",
-   "text": "Tools such as `git commit`, `brew install` and `networksetup -listallhardwareports` are built from **subcommands**: the first word chooses a mode with its own arguments. `add_subparsers` creates the mechanism; `set_defaults(func=...)` attaches the function to run so the dispatcher stays three lines long.",
+   "text": "Tools such as `git commit` and `brew install` are built from **subcommands**: the first word chooses a mode with its own arguments. `add_subparsers` creates the mechanism; `set_defaults(func=...)` attaches the function to run so the dispatcher stays three lines long.",
    "line": 810
   },
   {
@@ -1116,9 +1116,9 @@
    "t": "code",
    "lang": "run",
    "attrs": {},
-   "code": "import re, json, csv, io, textwrap, string, base64, struct\n\nline = '192.0.2.7 - - [08/Oct/2026:09:14:08 +0000] \"GET /admin HTTP/1.1\" 404 512'\nprint(re.search(r'\"(\\w+) (\\S+) [^\"]*\" (\\d{3})', line).groups())\nprint(json.dumps({\"host\": \"web\", \"ports\": [80, 443]}, sort_keys=True))\nrows = list(csv.DictReader(io.StringIO(\"name,ip\\nweb,192.0.2.10\\ndb,192.0.2.20\\n\")))\nprint(rows[1][\"ip\"])\nprint(textwrap.fill(\"The quick brown fox jumps over the lazy dog. \" * 2, width=34))\nprint(string.hexdigits)\nprint(base64.b64encode(b\"user:secret\").decode())\nheader = struct.pack(\"!BBH\", 4, 0, 20)          # version/ihl, tos, total length, big-endian\nprint(header.hex(), struct.unpack(\"!BBH\", header))",
+   "code": "import re, json, csv, io, textwrap, string, base64, struct\n\nline = '192.0.2.7 - - [08/Oct/2026:09:14:08 +0000] \"GET /admin HTTP/1.1\" 404 512'\nprint(re.search(r'\"(\\w+) (\\S+) [^\"]*\" (\\d{3})', line).groups())\nprint(json.dumps({\"host\": \"web\", \"ports\": [80, 443]}, sort_keys=True))\nrows = list(csv.DictReader(io.StringIO(\"name,ip\\nweb,192.0.2.10\\ndb,192.0.2.20\\n\")))\nprint(rows[1][\"ip\"])\nprint(textwrap.fill(\"The quick brown fox jumps over the lazy dog. \" * 2, width=34))\nprint(string.hexdigits)\nprint(base64.b64encode(b\"user:secret\").decode())\nheader = struct.pack(\"!BBH\", 0x45, 0, 20)       # version 4 and IHL 5 in one byte, tos, total length\nprint(header.hex(), struct.unpack(\"!BBH\", header))",
    "line": 412,
-   "out": "('GET', '/admin', '404')\n{\"host\": \"web\", \"ports\": [80, 443]}\n192.0.2.20\nThe quick brown fox jumps over the\nlazy dog. The quick brown fox\njumps over the lazy dog.\n0123456789abcdefABCDEF\ndXNlcjpzZWNyZXQ=\n04000014 (4, 0, 20)"
+   "out": "('GET', '/admin', '404')\n{\"host\": \"web\", \"ports\": [80, 443]}\n192.0.2.20\nThe quick brown fox jumps over the\nlazy dog. The quick brown fox\njumps over the lazy dog.\n0123456789abcdefABCDEF\ndXNlcjpzZWNyZXQ=\n45000014 (69, 0, 20)"
   },
   {
    "t": "h",
@@ -1948,7 +1948,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "[Python Control Flow](#py-flow) ended with a subnet calculator in a single file that does the maths itself. Here you rebuild it as a package on top of the `ipaddress` module. [Addressing & Subnetting](#addressing) explains the maths later and checks that module against it. The split follows one rule: `core.py` holds pure functions that never print and never parse arguments, so they are easy to test and reuse in `netkit`; `cli.py` does the arguments and the printing. The menu becomes subcommands, and two abilities are new: `split` and `summarize`.",
+     "text": "[Python Control Flow](#py-flow) ended with a subnet calculator in a single file that does the maths itself. Here you rebuild it as a package on top of the `ipaddress` module. [Addressing & Subnetting](#addressing) explains the maths later and checks that module against it. The split follows one rule: `core.py` holds pure functions that never print and never parse arguments, so they are easy to test. The `netkit` capstone writes its own `subnet.py` and does not import this package; `cli.py` does the arguments and the printing. The menu becomes subcommands, and two abilities are new: `split` and `summarize`.",
      "line": 1283
     },
     {

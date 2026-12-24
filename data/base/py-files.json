@@ -284,7 +284,7 @@
   },
   {
    "t": "p",
-   "text": "[Python basics](#py-basics/bytes) explained bytes, `str`, encodings and UTF-8. A file adds three things the earlier chapter did not need: the wrong codec, the `errors=` choices when a file is not clean UTF-8, and line endings. Mixing the two is the source of the classic `UnicodeDecodeError`.",
+   "text": "[Python basics](#py-basics/bytes) explained bytes, `str`, encodings and UTF-8. A file adds three things the earlier chapter did not need: the wrong codec, the `errors=` choices when a file is not clean UTF-8, and line endings. Joining bytes to text raises `TypeError`. `UnicodeDecodeError` is what you get when the bytes do not fit the encoding you named.",
    "line": 281
   },
   {
