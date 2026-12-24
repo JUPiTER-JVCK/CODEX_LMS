@@ -1,0 +1,36 @@
+[
+ {
+  "q": "Which of these is a Wireshark display filter, not a BPF capture filter?",
+  "options": [
+   {
+    "text": "`host 192.168.1.50`",
+    "ok": false
+   },
+   {
+    "text": "`udp port 53`",
+    "ok": false
+   },
+   {
+    "text": "`ip.addr == 192.168.1.50`",
+    "ok": true
+   },
+   {
+    "text": "`net 192.168.1.0/24`",
+    "ok": false
+   }
+  ],
+  "answers": [],
+  "why": "Dotted field names such as `ip.addr` and `tcp.flags.syn` are display-filter syntax. BPF uses keywords such as `host`, `net` and `port`.",
+  "line": 767
+ },
+ {
+  "q": "Which tshark option prints only the fields you name?",
+  "options": [],
+  "answers": [
+   "-T fields",
+   "-T fields -e"
+  ],
+  "why": "`-T fields` changes the output format, and each `-e` names a field. The result is tab-separated and pipes cleanly.",
+  "line": 785
+ }
+]

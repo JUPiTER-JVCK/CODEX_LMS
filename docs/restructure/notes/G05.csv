@@ -1,0 +1,70 @@
+item,kind,from,to,action,reason
+1723360d4c81,paragraph,ports,ports,merged,C5: the opening stops at netstat and points to nmap for scanning a network; the lan-inventory sentence follows the project
+e7292d2b003e,paragraph,ports/states,ports/states,merged,"C37: with what only tcp/numbers said (the two durations, the lost last answer, the cause of long lists, the busy proxy, not an attack)"
+c0bd1f969003,paragraph,ports/nc,ports/nc,merged,C5: one sentence added: own machines only and a link to the rules in nmap
+e75f04d98c9d,list,ports/ethics,nmap/ethics,merged,C5: the pointer to the logs section now links to nmap/defender (E108); the first sentence of Authorization is the danger box above it
+89d1c2010958,paragraph,ports/nmap,nmap/phases,merged,C5: what nmap is for and that macOS does not have it are in the two paragraphs of phases; brew and nmap --version were there
+23751e4adb4b,paragraph,ports/nmap,nmap/phases,merged,C5: the six states of nmap/scans replace the list of five
+b768dc06359a,table,ports/nmap,nmap/scans,merged,C5: every row is in the table of the six port states
+9613370203f2,paragraph,ports/nmap,nmap/nse,merged,C5: the advice to avoid intrusive brute dos and exploit stands below the script table; the sentence that calls discovery read-only is left out (E109)
+cb69b9f522c2,table,ports/nmap,nmap/nse,merged,C5: http-title ssh-hostkey and ssl-cert were in the table of nmap; banner and broadcast-dhcp-discover are new rows with their commands; the commands for http-title and ssl-cert stand in their rows again
+640224ce536f,paragraph,ports/nmap,nmap/output,merged,C5: the table of output formats and the two paragraphs of nmap/output say the same
+690826aceadb,code,ports/nmap,nmap/output,merged,C5: the same two lines stand in nmap/output below the header line of the file
+1064bcf3a654,paragraph,ports/footprint,nmap/defender,merged,"C5: the experiment stands behind Service logs; the sentence on captures follows it, with its link"
+c92c492f5d6b,paragraph,ports/footprint,nmap/defender,merged,C5: lead-in of the list below
+6c7f1634c836,list,ports/footprint,nmap/defender,merged,C5: the port order and the probes to empty ports are in the paragraph on captures; silent connections are under Service logs; bare SYNs are in the table of scans and that paragraph
+8ee6f2a42c98,paragraph,ports/footprint,nmap/audit,merged,C5: the three questions join the paragraph that says an audit is a list of questions
+dc98ce7a93bf,list,ports/mistakes,ports/mistakes,merged,C5: four nmap mistakes left: ownership is in the danger boxes of nmap; filtered in nmap/recipes; SERVICE names in nmap/versions; closed is now a line of nmap/recipes. Forgetting -n names lsof here and has its own line in nmap/recipes
+ports-ch-ports-and-scanning-checkpoint,checkpoint,ports/practice,ports/practice,changed,C5: the two nmap questions stand in the nmap checkpoint; title Ports and sockets checkpoint
+818927e1ad9e,paragraph,ports/real,ports/real,merged,C5: the nmap scan of localhost and its comparison stand in nmap/real; this sentence now compares nc with lsof
+d0723f19e09e,paragraph,ports/sim,ports/sim,merged,C5: the exercises on scan.txt are in nmap now; the sentence names nc lsof and netstat
+cc518ad63483,paragraph,ports/nmap,nmap/connect-scan-versus-syn-scan,merged,"C5: same paragraph; scan.txt is read further down now, so the sentence links there"
+9f18e9c4abfe,paragraph,ports/nmap,nmap/keeping,merged,"C5: same paragraph; the card with the awk is no longer directly above, so it is a link"
+port scan,term,ports,nmap,changed,"C5: one definition, that of nmap with the condition of ports: legal only with authorization"
+c3c0d1088d04,paragraph,ports/recipes,nmap/diff-two-scans,merged,C5: same paragraph; it says that sort and comm do without ndiff
+c4269d7bf84c,callout,capture/wireshark,wireshark/setup,merged,C6: same box with the exception for Encrypted Client Hello
+604b11d509df,code,nmap/output,nmap/keeping,merged,C5: same sample; the line of ports ends with the ignored state
+53e355bd6711,paragraph,nmap/defender,nmap/defender,merged,"C5: with the banner grab that never speaks, from ports/footprint"
+74bfd8ef52ad,paragraph,tcp,tcp,merged,C6: the sentence on what shows the chapter in a capture links to both capture chapters
+0b865bcf4ca6,paragraph,tcp/numbers,ports/states,merged,C37: TIME_WAIT has its home in ports; two sentences and the link stay
+10408b9206b1,paragraph,tcp/congestion,tcp/congestion,merged,C37: networkQuality links to net-reach/nq
+tcp-project,project,tcp/practice,tcp/practice,changed,"C6: the first line says to come back after installing Wireshark, which comes later"
+68301240b74f,paragraph,capture,capture,merged,C5: nmap comes later; the opening names nc instead
+5b1c552820b6,paragraph,capture/first,capture/first,merged,C6: the Wireshark section is the next chapter
+cmd-bpf-filters tcpdump filters,card,capture/bpf,capture/bpf,changed,C6: the table of the two filter languages is in the next chapter; the card links to it
+a95e94d38893,paragraph,capture/files,capture/files,merged,C6: the same sentences with a link to the home of capinfos and editcap
+90c853a7fec3,list,capture/wireshark,wireshark/setup,merged,C6: the colour of resets is left out (E117); wireshark/lab and wireshark-ref say it
+4c40460a39dc,paragraph,capture/wireshark,wireshark/setup,merged,C6: green and red of the filter bar are explained in wireshark/filters
+085cd191bdd9,list,capture/wireshark,wireshark/setup,merged,C6: Statistics and Expert Information are one line with a link to wireshark/stats; I/O Graphs and zero windows are in its table
+capture-ch-packet-capture-checkpoint,checkpoint,capture/practice,capture/practice,changed,C6: the questions on display filters and on tshark fields stand in the Wireshark checkpoint
+capture-pr-trace-url-capture-one-request-end-to-end,project,capture/practice,capture/practice,changed,C6: step 4 and a stretch goal say that Wireshark is the next chapter
+1e9ef459128b,callout,capture/practice,capture/practice,merged,C6: the same stretch goals with a link for tshark
+2b2f0b1aed5a,paragraph,capture/real,wireshark/real,merged,C6: the reference to the section above is a link to wireshark/tls
+c699f2fec8c6,paragraph,capture/glossary-and-next-steps,capture/glossary-and-next-steps,merged,C6: says what the next chapter adds
+bf1dc791f17e,paragraph,wireshark/setup,wireshark/setup,merged,C6: joined with the section of capture: the command is a code block and the cask box says what it installs
+b51fc17f0ce1,paragraph,wireshark/lab,wireshark/lab,merged,C36: the home of the pcap format gets why the byte order varies
+1a7a65ddb2cf,table,wireshark/stats,wireshark/stats,merged,C6: a row for I/O Graphs and zero windows in the row of Expert Information
+wireshark-ch-wireshark-checkpoint,checkpoint,wireshark/lua-dissector,wireshark/practice,changed,C6: two questions from the capture checkpoint
+c4745d824d75,paragraph,nmap,nmap,merged,C5: ports no longer introduces nmap
+971e389be269,paragraph,nmap/phases,nmap/phases,merged,C5: joined with the introduction of nmap from ports
+a6ed607cbbc4,paragraph,nmap/phases,nmap/phases,merged,C5: joined with the introduction of nmap from ports
+4b4526f1e05e,table,nmap/nse,nmap/nse,merged,C5: two rows and one command from the table of ports
+d6e211bea11e,paragraph,nmap/audit,nmap/audit,merged,C5: with the three questions from ports/footprint
+d4a3252621d4,paragraph,nmap/defender,nmap/defender,merged,"C5: with the port order, the missing ACK and the probes to empty ports from ports/footprint"
+094fa9619189,list,nmap/recipes,nmap/recipes,merged,C5: one mistake from ports: closed is not no service
+nmap-ch-nmap-checkpoint,checkpoint,nmap/practice,nmap/practice,changed,C5: two questions from the ports checkpoint
+aad1580d85cf,paragraph,tls/lab,tls/lab,merged,"C44: the key log links to its home, wireshark/tls"
+d5bec776f979,paragraph,tls/real,wireshark/tls,merged,C44: which programs write a key log stands in wireshark/tls
+0c6cfbdf0f55,code,tls/real,,dropped,C44: a second way to make a key log; wireshark/tls has the walk-through. The curl of macOS probably writes none (E207)
+41c2621ca5aa,paragraph,tls/real,wireshark/tls,merged,"C44: where to set the file stands in wireshark/tls; the warning about your own traffic and deleting the file stays in tls, word for word"
+caab71c3b739,paragraph,itp-pcap/files,wireshark/lab,merged,"C36: two sentences with the magic number and the link stay; record fields, versions and what pcapng can hold are in wireshark/pcap-format"
+11ecc80afae0,table,setup/shelf,setup/shelf,merged,"Follow of G05: same table, only the chapters named for nmap iperf3 and tshark"
+2f5aa883b815,paragraph,networks/transport,networks/transport,merged,"Follow of G05: same paragraph, only the title of the ports chapter"
+bfc4269443d2,table,networks/life,networks/life,merged,"Follow of G05: same table, two cells also name the chapter that has the second tool"
+86a3a8a66bed,paragraph,net-reach/nq,net-reach/nq,merged,"C37: same paragraph, bufferbloat links to its home"
+075b8b849577,paragraph,rfdev-wifimon/files,rfdev-wifimon/files,merged,"Follow of G05: same paragraph, only the title of the capture chapter"
+8a308f02cd67,paragraph,rf-capstone/scope,rf-capstone/scope,merged,"Follow of G05: same paragraph, the link leads to the home of editcap and tshark"
+2856669026ff,paragraph,hack-enum,hack-enum,merged,"Follow of G05: same paragraph, one link to the chapter that scans instead of two"
+7c5388e29ac9,paragraph,web-capstone/decisions,web-capstone/decisions,merged,"Follow of G05: same paragraph, the link leads to the rules for scanning"
+e2052f0ed809,paragraph,cheats/net,cheats/net,merged,"Follow of G05: same paragraph, it names the nmap and Wireshark chapters too"
+ports-open-ports,mission,ports,nmap,changed,C5: the mission reads scan.txt and belongs to nmap now
