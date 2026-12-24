@@ -1,0 +1,7 @@
+csv-streaming-records,code,csv/streaming-records,csv/streaming-records,changed,"E137: the program reads site and count, the columns of readings.csv; the next sentence says West,NA must be set aside"
+sql-readings,file,sql/query,sql/query,changed,"E139: RANK() alias capacity_rank is now device_rank, because the query ranks by the number of devices"
+dbeng-ex-btree,exercise,db-engine/practice,db-engine/practice,changed,"The third hint names the binary search already written in Thinking, as Audit U11 asked"
+dbtx-acid,paragraph,db-tx/acid,db-tx/acid,changed,"E024: the practice network has no rule that refuses a negative price"
+dbtx-mvcc,paragraph,db-tx/mvcc,db-tx/mvcc,changed,"E141: PostgreSQL 19 section 13.2, Read Committed takes a snapshot for each statement"
+stats-tests,paragraph,stats/tests,stats/tests,changed,"E023 and E142: the power slider ends at 1,000, and 0.01 points is not significant at a million visitors"
+sqlan-percentiles,paragraph,sql-analytics/percentiles,sql-analytics/percentiles,changed,"E140: the text now names the floor rule and the nearest-rank rule used in Data Science"

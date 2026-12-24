@@ -270,7 +270,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('csv', 'Working with CSV and Tabular Data',
-                  'Read quoted records, validate a schema and summarise a table.', 'py-net', 80,
+                  'Read quoted records, validate a schema and summarise a table.', 'py-net', 85,
                   ['Parse quoted records', 'Distinguish empty and missing values', 'Stream an aggregate and export it'],
                   blocks, [('logical record', 'a row recovered by parsing, possibly spanning several physical lines'),
                            ('round trip', 'writing a value and reading it back to check what survived'),
