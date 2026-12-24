@@ -1,17 +1,26 @@
 from lib import *
 
 blocks = [
-    P('''Bit has friends now: Pip and Dot. Each robot has a name, an amount of energy and things it can do: move, charge, speak. You can already describe a robot as a dictionary and write functions that take it as
-    an argument, and that works. But as a program grows, the data and the functions that belong with it drift apart, and nothing stops you handing a function the wrong sort of thing. This chapter is about
-    keeping **the data and the actions together in one package**. That package is an **object**, and the blueprint you build it from is a **class**.'''),
+    P('''[Debugging](#code-debug) finds mistakes after you have made them. It is better still to arrange a program so that some mistakes are
+    hard to make, and this chapter is about one way to do that. Bit has friends now: Pip and Dot. Each robot has a name, an amount of
+    energy and things it can do: move, charge, speak. You can already describe a robot as a dictionary and write functions that take it
+    as an argument, and that works. But as a program grows, the data and the functions that belong with it drift apart, and nothing
+    stops you handing a function the wrong sort of thing.'''),
+    P('''The remedy is to keep **the data and the actions together in one package**. That package is an **object**, and the blueprint you
+    build it from is a **class**.'''),
 
-    H2('Data and actions that belong together', 'why'),
-    CALLOUT('why', 'Why objects exist', '''Big programs need structure, and the most natural structure is the one the world already has: things. A robot, a parcel, a bank account, a web request, a date. Each thing has **properties** (its data) and
-    **abilities** (what it can do), and keeping them together means the code that changes a robot's energy sits next to the energy, so the rest of the program cannot get it wrong. You have been using objects since the beginning: a piece of text, a list and a dictionary are all
-    objects, which is why `xs.append(3)` has a dot in it. A dot means "ask this object to do something". The libraries you will use for files, networks and dates are all made of classes. This chapter lets you read them, and write your own.'''),
+    H2('Objects: data and actions that belong together', 'why'),
+    CALLOUT('why', 'Why objects exist', '''Big programs need structure, and the most natural structure is the one the world already has:
+    things. A robot, a parcel, a bank account, a web request, a date. Each thing has **properties** (its data) and **abilities** (what it
+    can do), and keeping them together means the code that changes a robot's energy sits next to the energy, so the rest of the program
+    cannot get it wrong.''',
+    '''You have been using objects since the beginning: a piece of text, a list and a dictionary are all objects, which is why
+    `xs.append(3)` has a dot in it. A dot means "ask this object to do something". The libraries you will use for files, networks and
+    dates are all made of classes. This chapter lets you read them, and write your own.'''),
 
-    H2('The problem: things in pieces', 'problem'),
-    P('''Here is the dictionary version you could write already. It works, but notice that `charge` is a separate function that *hopes* it is given a robot. Nothing connects the two.'''),
+    H2('Dictionaries and separate functions: things in pieces', 'problem'),
+    P('''Before the new tool, look at the problem it solves. Here is the dictionary version you could write already. It works, but notice
+    that `charge` is a separate function that *hopes* it is given a robot. Nothing connects the two.'''),
     STEP('Robots as dictionaries',
          '''
          bit = {"name": "Bit", "energy": 20}
@@ -38,9 +47,18 @@ blocks = [
           5: 'The function receives the **same dictionary** (notice "same object as pip"), so changing it changes Pip. Fine, but `charge(5)` or `charge("hello")` would be accepted too, and fail somewhere confusing.',
           8: 'It works. But the data and the code that works on it are two separate things the programmer has to keep matching.'}),
 
-    H2('A class is a blueprint; an object is the thing built', 'class'),
-    P('''A **class** describes a *kind* of thing: what data each one has and what each one can do. It is a blueprint, not a robot. An **object** (also called an **instance**) is one real robot built from the blueprint. You can build as many as you like, and each has its own data.
-    Step through and watch two robots appear.'''),
+    H2('Classes and objects: a blueprint and the things built from it', 'class'),
+    P('''A class connects them. A **class** describes a *kind* of thing: what data each one has and what each one can do. It is a
+    blueprint, not a robot. An **object** (also called an **instance**) is one real robot built from the blueprint. You can build as many
+    as you like, and each has its own data.'''),
+    P('''To build a robot you write the name of the class with brackets, like a function call: `Robot("Bit", 20)`. JavaScript wants the
+    word `new` in front. The values in the brackets go to a special set-up routine inside the class, called `__init__` (with two
+    underscores on each side) in Python and `constructor` in JavaScript. You never call it yourself: it runs **automatically** each time a
+    robot is built.'''),
+    P('''The set-up routine has to say *which* robot it is setting up, and that is what `self` is for (JavaScript: `this`). It means the
+    object being built, so `self.name = name` stores the name on this robot and on no other. A piece of data stored on an object is
+    called an **attribute**; JavaScript calls it a **property**. You read it with a dot: `pip.name` is the name of the robot in the box
+    `pip`. Step through and watch two robots appear.'''),
     STEP('Defining a class and building two robots',
          '''
          class Robot:
@@ -71,12 +89,18 @@ blocks = [
           4: 'And an `energy` label. A label stored on an object is called an **attribute** (or property).',
           7: 'The same blueprint again, with different values: a second, separate robot.',
           8: 'Read an attribute with a dot: the object, a dot, the label. Pip\'s name.'}),
-    CALLOUT('deep', '`self`, `this` and `new`', '''Python methods take `self` as their first parameter, written out, and you *call* them without it (`Robot("Bit", 20)`, and later `pip.charge(5)`): Python fills `self` in for you. JavaScript has no such parameter: `this` just exists inside the methods,
-    and you must write `new` when you build an object (`new Robot(...)`); forgetting it is a common bug. In both languages the idea is the same: **the object the method is being used on**.'''),
+    CALLOUT('deep', '`self`, `this` and `new`', '''Python methods take `self` as their first parameter, written out, and you *call* them
+    without it (`Robot("Bit", 20)`, and later `pip.charge(5)`): Python fills `self` in for you. JavaScript has no such parameter: `this`
+    just exists inside the methods, and you must write `new` when you build an object (`new Robot(...)`); forgetting it is a common
+    bug.''',
+    '''In both languages the idea is the same: `self` or `this` is **the object the method is being used on**.'''),
 
     H2('Methods: actions that belong to the object', 'methods'),
-    P('''A function defined inside a class is called a **method**. It is how an object does things. When you write `pip.charge(5)`, the computer finds `charge` in the class and runs it with `self` set to `pip` and the amount set to 5. Watch the object card in Memory:
-    `self` inside the method and `pip` outside are two names for the same object, and the energy changes in both.'''),
+    P('''The robots have data now, but they cannot do anything yet. A function defined inside a class is called a **method**, and it is how
+    an object does things. When you write `pip.charge(5)`, the computer finds `charge` in the class and runs it with `self` set to `pip`
+    and the amount set to 5.'''),
+    P('''Watch the object card in Memory: `self` inside the method and `pip` outside are two names for the same object, just as
+    [two names can share one list](#code-lists/alias), so the energy changes in both.'''),
     STEP('A method changes its own object',
          '''
          class Robot:
@@ -113,8 +137,10 @@ blocks = [
           7: 'The method changes the object **it was called on**: `self` is Pip, so Pip\'s energy goes from 7 to 12. Look at the energy on the card.',
           11: 'Pip\'s energy is 12 now, and the object remembers it: that is the point of keeping data in an object.'}),
 
-    H2('Many objects, one blueprint', 'many'),
-    P('''Each object has its **own** attributes. Moving one robot costs that robot energy and no other. The blueprint is shared; the data is not. This is the answer to the problem at the start of the chapter: a thousand robots, one class.'''),
+    H2('Instances: many objects, one blueprint', 'many'),
+    P('''One robot was enough to show a method. With two you can see what they share and what they do not. Each object has its **own**
+    attributes, so moving one robot costs that robot energy and no other. The blueprint is shared; the data is not. This is the answer to
+    the problem at the start of the chapter: a thousand robots, one class.'''),
     STEP('Two robots, separate energy',
          '''
          class Robot:
@@ -185,18 +211,24 @@ blocks = [
           console.log(robot.name, robot.energy);
         }
         '''),
-    P('''Lists of objects, loops over them, a method call inside the loop: everything from the earlier chapters, working together. Add a fourth robot to the list and the loop handles it with no other change.'''),
+    P('''A list of objects, a loop over it, a method call inside the loop: everything from the earlier chapters, working together. Add a
+    fourth robot to the list and the loop handles it with no other change.'''),
 
     H2('Dictionary or class?', 'choose'),
+    P('''Now you can describe a robot in two ways, and the class is not always the better one. The question is whether you only need to
+    hold the data, or also want to say what can be done with it.'''),
     TABLE(['Use a dictionary when', 'Use a class when'], [
         ['you just need to hold labelled data, especially data that arrives from outside (JSON from a web service)', 'the data comes with **behaviour**: things you want to do to it'],
         ['the shape is loose and may change', 'you want every thing to have the same shape, set up the same way'],
         ['a few lines of code use it', 'many functions would otherwise take the same dictionary as their first argument'],
         ['you are just exploring', 'you want rules enforced in one place (energy can never go below zero)'],
     ], 'A rule of thumb'),
-    P('''Start simple. A dictionary is fine until you notice a group of functions that all take the same dictionary and know how it is laid out. That is the moment to wrap them in a class.'''),
+    P('''Start simple. A dictionary is fine until you notice a group of functions that all take the same dictionary and know how it is laid
+    out. That is the moment to wrap them in a class.'''),
 
     H2('Bit’s fleet', 'bit'),
+    P('''Time to build some robots of your own. In the first mission you write the class yourself. The second gives you the class and a
+    fleet, and you write the loop that puts them to work.'''),
     BITGRID('code-9-class', 'Mission 1: build the class',
             'Write a class `Robot` whose objects have a `name` and 10 `energy`, and a method `speak()` that makes Bit say `I am` followed by the robot\'s name. Then build a robot called Bit and one called Pip and make each speak. (Bit\'s commands, like `say`, can be used inside a method.)',
             '''
@@ -264,8 +296,10 @@ blocks = [
             'Classes help organise code. If the data is just labelled data with no behaviour, a dictionary is simpler.')),
 
     H2('Where this goes next', 'next'),
-    P('''That completes the toolbox: boxes, decisions, loops, functions, lists, dictionaries, debugging and objects. Every program you will write from here is a combination of these. The [next chapter](#code-capstone) is a project that uses all of them at
-    once. Classes go much further in [Classes and Idiomatic Python](#py-oop) (inheritance, special methods, dataclasses) and in [JavaScript in Depth](#js-deeper) (prototypes, modules) and [Asynchronous JavaScript](#js-async) (async).'''),
+    P('''Classes go much further in [Classes and Idiomatic Python](#py-oop) (inheritance, special methods, dataclasses) and in
+    [JavaScript in Depth](#js-deeper) (prototypes, modules). [Asynchronous JavaScript](#js-async) (`async`) follows on from there.'''),
+    P('''That completes the toolbox: boxes, decisions, loops, functions, lists, dictionaries, debugging and objects. Every program you will
+    write from here is a combination of these. The [next chapter](#code-capstone) is a project that uses all of them at once.'''),
 ]
 
 terms = [
