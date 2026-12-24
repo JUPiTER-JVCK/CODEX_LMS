@@ -54,7 +54,9 @@
   "py-data": [
    "loganalyzer: missing slowest_paths is E078, now largest_paths.",
    "opening keeps two inventories to merge.",
-   "collections and itertools cards stayed, as the blueprint says."
+   "collections and itertools cards stayed, as the blueprint says.",
+   "sets: new \"only\" is the sentence written because the set-method cards moved: discard deletes an element only when it is present.",
+   "dicts: new \"only\" is the sentence that the except block runs only if the key is missing."
   ]
  },
  "not_run": [
