@@ -47,14 +47,14 @@
   },
   {
    "t": "p",
-   "text": "[How Computers Work](#computers/kernel) explained what a **process** is: a running program with a **process ID** (PID), memory and open files of its own. Every process except the first was started by another one, whose number is its **parent process ID** (PPID). Your Terminal window starts a shell, and the shell starts every command you type:",
+   "text": "[How Computers Work](#computers/kernel) explained what a **process** is: a running program with a **process ID** (PID), memory and open files of its own. Every process except the first was started by another one, whose number is its **parent process ID** (PPID). Each Terminal window starts a small program called `login`, which opens your session and starts a shell, and the shell starts every command you type:",
    "line": 21
   },
   {
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  launchd (PID 1)\n     │\n     ├── WindowServer, Dock, Finder ...        (system and login services)\n     │\n     └── Terminal.app  (PID 612)\n            │\n            └── -zsh   (PID 4242)              ◀ your shell\n                   │\n                   ├── ping -c 5 example.com   (PID 4310)   a child per command\n                   └── sleep 600 &              (PID 4311)   a background child",
+   "code": "  launchd (PID 1)\n     │\n     ├── WindowServer, Dock, Finder ...        (system and login services)\n     │\n     └── Terminal.app  (PID 612)\n            │\n            └── login  (PID 4241)              opens your session\n                   │\n                   └── -zsh   (PID 4242)       ◀ your shell\n                          │\n                          ├── ping -c 5 example.com   (PID 4310)   a child per command\n                          └── sleep 600 &             (PID 4311)   a background child",
    "line": 23
   },
   {
@@ -2045,7 +2045,7 @@
      "kind": "ex",
      "desc": "Your shell and its parent",
      "code": "ps -o pid,ppid,comm -p $$",
-     "out": "  PID  PPID COMM\n  612   611 -zsh",
+     "out": "  PID  PPID COMM\n 4242  4241 -zsh",
      "anat": null,
      "line": 123
     },
