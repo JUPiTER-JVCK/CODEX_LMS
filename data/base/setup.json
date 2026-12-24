@@ -763,7 +763,7 @@
     [
      "`bat`",
      "`cat` with syntax highlighting",
-     "[Files, Folders & Permissions](#files)"
+     "Wherever you would type `cat`; no chapter depends on it"
     ],
     [
      "`shellcheck`",
