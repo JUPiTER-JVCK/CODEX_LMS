@@ -177,7 +177,7 @@
   },
   {
    "t": "p",
-   "text": "A slice always returns a **new** object of the same type, and `seq[a:b]` has `b - a` items. Because the stop index is excluded, `seq[:n] + seq[n:]` is always the whole sequence. Indexing a single position that does not exist, on the other hand, raises `IndexError`.",
+   "text": "A slice always returns a **new** object of the same type. When `a` and `b` both lie between 0 and the length, `seq[a:b]` has `b - a` items. Outside that range the slice is shorter, and it never raises: the example above prints `hops[10:]` as an empty list. Because the stop index is excluded, `seq[:n] + seq[n:]` is always the whole sequence. Indexing a single position that does not exist, on the other hand, raises `IndexError`.",
    "line": 82
   },
   {
