@@ -292,9 +292,14 @@ def BITGRID(id, title, goal, grid, win, py, js, sol_py, sol_js, hint='', tools=N
     return {'t': 'widget', 'name': 'bitgrid', 'args': a, 'line': _ln()}
 
 
-def chapter(id, title, sub, after, time, goals, blocks, terms, level='intermediate', part='srv', file=None, section=None):
+def chapter(id, title, sub, after, time, goals, blocks, terms, level='intermediate', part='srv', file=None, section=None,
+            needs=None, summary=None):
     c = {'id': id, 'title': title, 'sub': sub, 'part': part, 'num': '', 'time': time, 'level': level, 'goals': goals,
             'file': file or (id + '.gm'), 'blocks': blocks, 'terms': [{'term': a, 'def': b, 'line': _ln()} for a, b in terms], 'after': after}
     if section:
         c['section'] = section   # sub-heading inside the part's sidebar list
+    if needs:
+        c['needs'] = needs       # up to three earlier chapters, shown as "Before this chapter"
+    if summary:
+        c['summary'] = summary   # the "In short" box
     return c

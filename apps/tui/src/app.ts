@@ -1,6 +1,6 @@
 // The interactive app: state, input handling and drawing. No terminal in here, so tests can drive it headlessly.
 
-import { buildIndex, itemIds, redirected, search, type Book, type Chapter, type Entry } from "./book.ts";
+import { aidsOf, buildIndex, itemIds, redirected, search, type Book, type Chapter, type Entry } from "./book.ts";
 import { layoutChapter, newUi, type Doc, type UiState } from "./blocks.ts";
 import type { InputEvent, KeyEvent, MouseEvent } from "./input.ts";
 import { LABS, type LabCtx } from "./labs.ts";
@@ -166,6 +166,7 @@ export class App {
       prev: i > 0 ? nav(this.book.chapters[i - 1]) : undefined, next: i >= 0 ? nav(this.book.chapters[i + 1]) : undefined,
       partTitle: this.book.parts.find((p) => p.id === c.part)?.title,
       alsoTitle: this.book.parts.find((p) => p.id === c.also?.part)?.title,
+      ...aidsOf(this.book, c),
     });
     this.layoutW = this.contentW();
     this.widgets = [];

@@ -368,6 +368,8 @@
         case 'table': return tableHTML(b);
         case 'code': return codeBlock(b);
         case 'anatomy': return anatomyHTML(b);
+        case 'inshort': return '<section class="inshort"><h4>In short</h4><ul>' + b.items.map(function (x) { return '<li>' + inl(x) + '</li>'; }).join('') + '</ul></section>';
+        case 'keyterms': return '<dl class="keyterms">' + b.terms.map(function (t) { return '<div><dt>' + inl(t.term) + '</dt><dd>' + inl(t.def) + '</dd></div>'; }).join('') + '</dl>';
         case 'cmd': return cardHTML(b, ctx && ctx.ch);
         case 'exercise': return exerciseHTML(b);
         case 'checkpoint': return checkpointHTML(b);
@@ -506,6 +508,25 @@
     /* Native Apple app (apple/): tell the host which page is showing so its sidebar follows. */
     if (window.__app) { try { window.webkit.messageHandlers.codex.postMessage({ type: 'route', id: c.id, sec: sec, title: c.title }); } catch (e) { } }
   }
+  /* The blocks of a chapter and what the reader adds to them: "In short" before the practice (or before the last heading),
+     and the chapter's terms under the last heading. */
+  function withAids(c) {
+    var out = (c.blocks || []).slice(), heads = [];
+    out.forEach(function (b, i) { if (b.t === 'h' && b.level === 2) heads.push(i); });
+    var last = heads.length ? heads[heads.length - 1] : out.length;
+    if (c.terms && c.terms.length) out.splice(heads.length ? last + 1 : last, 0, { t: 'keyterms', terms: c.terms });
+    if (c.summary && c.summary.length) {
+      var practice = heads.filter(function (i) { return /^Practice/.test(c.blocks[i].text); })[0];
+      out.splice(practice === undefined ? last : practice, 0, { t: 'inshort', items: c.summary });
+    }
+    return out;
+  }
+  /* The opening text of a part stands above its first chapter and on the Contents page. */
+  function opener(part) { return (B.openers || {})[part] || ''; }
+  function beforeLine(c) {
+    var needs = (c.needs || []).filter(function (id) { return BYID[id]; });
+    return needs.length ? '<p class="before"><b>Before this chapter</b> ' + needs.map(function (id) { return '<a href="#' + id + '">' + esc(BYID[id].title) + '</a>'; }).join('<span aria-hidden="true"> · </span>') + '</p>' : '';
+  }
   function showPage(c) {
     leavers.splice(0).forEach(function (cleanup) { cleanup(); });
     var pg = $('#page'), dom = c.part || 'found';
@@ -513,9 +534,11 @@
     var html;
     if (c.special) html = specialPage(c);
     else {
-      var head = '<header class="chead dom-' + dom + '"><div class="eyebrow">' + esc((PARTS.filter(function (p) { return p[0] === c.part; })[0] || ['', ''])[1] + (c.section ? ' · ' + c.section : '')) + (c.idx !== undefined ? ' · Chapter ' + c.idx : '') + (c.also ? ' · <a href="#contents/' + c.also.part + '">also in ' + esc(PARTS[partIndex.get(c.also.part)][1]) + '</a>' : '') + '</div><h1 class="ct">' + inl(c.title) + '</h1>' + (c.sub ? '<p class="csub">' + inl(c.sub) + '</p>' : '') + '<div class="meta">' + (c.time ? '<span>' + c.time + ' min</span>' : '') + (c.level ? '<span>' + esc(c.level) + '</span>' : '') + '</div>' + (c.goals && c.goals.length ? '<div class="goals"><h4>After this chapter you can</h4><ul>' + c.goals.map(function (g) { return '<li>' + inl(g) + '</li>'; }).join('') + '</ul></div>' : '') + '</header>';
+      var head = '<header class="chead dom-' + dom + '"><div class="eyebrow">' + esc((PARTS.filter(function (p) { return p[0] === c.part; })[0] || ['', ''])[1] + (c.section ? ' · ' + c.section : '')) + (c.idx !== undefined ? ' · Chapter ' + c.idx : '') + (c.also ? ' · <a href="#contents/' + c.also.part + '">also in ' + esc(PARTS[partIndex.get(c.also.part)][1]) + '</a>' : '') + '</div><h1 class="ct">' + inl(c.title) + '</h1>' + (c.sub ? '<p class="csub">' + inl(c.sub) + '</p>' : '') + '<div class="meta">' + (c.time ? '<span>' + c.time + ' min</span>' : '') + (c.level ? '<span>' + esc(c.level) + '</span>' : '') + '</div>' + (c.goals && c.goals.length ? '<div class="goals"><h4>After this chapter you can</h4><ul>' + c.goals.map(function (g) { return '<li>' + inl(g) + '</li>'; }).join('') + '</ul></div>' : '') + beforeLine(c) + '</header>';
+      var opens = opener(c.part) && CH.filter(function (x) { return x.part === c.part; })[0] === c;
+      if (opens) head = '<aside class="opener"><h4>' + esc(PARTS[partIndex.get(c.part)][1]) + '</h4><p>' + esc(opener(c.part)) + '</p></aside>' + head;
       var prev = CH[c.idx - 1], next = CH[c.idx + 1];
-      html = head + renderBlocks(c.blocks, { ch: c.id }) + '<nav class="pnav">' + (prev ? '<a href="#' + prev.id + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#' + next.id + '"><small>Next</small>' + esc(next.title) + '</a>' : '<a class="nx" href="#atlas"><small>Keep going</small>Command Atlas</a>') + '</nav>';
+      html = head + renderBlocks(withAids(c), { ch: c.id }) + '<nav class="pnav">' + (prev ? '<a href="#' + prev.id + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#' + next.id + '"><small>Next</small>' + esc(next.title) + '</a>' : '<a class="nx" href="#atlas"><small>Keep going</small>Command Atlas</a>') + '</nav>';
     }
     pg.className = 'dom-' + dom; pg.innerHTML = html;
     hydrate(pg, c); if (c.id === 'contents') wireContents(pg);
@@ -537,7 +560,7 @@
     PARTS.forEach(function (p, pi) {
       var own = CH.filter(function (c) { return c.part === p[0]; }).length;
       if (!own) return;
-      o += '<section class="toc-part" id="contents/' + p[0] + '" style="--dom:var(--c-' + DOM[p[0]] + ')"><h2 class="toc-ph"><span class="toc-pn">' + (pi + 1) + '</span>' + esc(p[1]) + '<small>' + own + (own === 1 ? ' chapter' : ' chapters') + '</small></h2><ol class="toc-ol">';
+      o += '<section class="toc-part" id="contents/' + p[0] + '" style="--dom:var(--c-' + DOM[p[0]] + ')"><h2 class="toc-ph"><span class="toc-pn">' + (pi + 1) + '</span>' + esc(p[1]) + '<small>' + own + (own === 1 ? ' chapter' : ' chapters') + '</small></h2>' + (opener(p[0]) ? '<p class="opener">' + esc(opener(p[0])) + '</p>' : '') + '<ol class="toc-ol">';
       o += partRows(p[0], CH, function (sec) { return '<li class="toc-sec">' + esc(sec) + '</li>'; }, function (c) {
         var ids = itemIds(c), d = ids.filter(isDone).length;
         return '<li class="toc-li"><a href="#' + c.id + '"><span class="toc-n">' + String(c.idx).padStart(2, '0') + '</span><span class="toc-t"><b>' + inl(c.title) + '</b>' + (c.sub ? '<em>' + inl(c.sub) + '</em>' : '') + '</span><span class="toc-m">' + (ids.length && d === ids.length ? '✓' : (d ? d + '/' + ids.length : (c.time ? c.time + ' min' : ''))) + '</span></a></li>';
@@ -552,7 +575,7 @@
       var t = q.value.trim().toLowerCase(), any = false;
       $$('.toc-part', root).forEach(function (sec) {
         var n = 0; $$('.toc-li', sec).forEach(function (li) { var m = !t || li.textContent.toLowerCase().indexOf(t) >= 0; li.hidden = !m; if (m) n++; });
-        $$('.toc-sec', sec).forEach(function (x) { x.hidden = !!t; });
+        $$('.toc-sec, .opener', sec).forEach(function (x) { x.hidden = !!t; });
         sec.hidden = !n; if (n) any = true;
       });
       $('#tocnone', root).hidden = any;
