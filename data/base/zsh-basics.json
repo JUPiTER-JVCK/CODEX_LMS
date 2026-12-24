@@ -84,7 +84,7 @@
   },
   {
    "t": "p",
-   "text": "`$0` is the name of the running shell, `$SHELL` is your login shell as recorded in the system, and `$PATH` is the list of folders searched for programs. On a real Mac, `echo $ZSH_VERSION` prints the exact zsh version (5.9 on current macOS releases).",
+   "text": "`$0` is the name of the running shell, `$SHELL` is your login shell as recorded in the system, and `$PATH` is the list of folders searched for programs. In a new Terminal tab `echo $0` prints `-zsh`: the hyphen in front marks a login shell, as in [Setting Up Your Lab](#setup/zsh). On a real Mac, `echo $ZSH_VERSION` prints the exact zsh version (5.9 on current macOS releases).",
    "line": 42
   },
   {
