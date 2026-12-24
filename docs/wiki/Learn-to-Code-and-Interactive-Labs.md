@@ -98,7 +98,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | AI Engineering | `#ai-foundations` | `art`, `aipredict`, `aitokens`, `codestep`, `aisample` |
 | AI Engineering | `#ai-transformer` | `art`, `tinygpt`, `apex`, `aiattention`, `gptloss` |
 | AI Engineering | `#ai-train` | `art` |
-| AI Engineering | `#ai-inference` | `art`, `llmfit`, `apex` |
+| AI Engineering | `#ai-inference` | `art`, `llmfit`, `apex`, `aigguf` |
 | AI Engineering | `#ai-images` | `art`, `diffuse` |
 | AI Engineering | `#ai-apis` | `art`, `aibytes`, `aissee`, `aigateway` |
 | AI Engineering | `#ai-context` | `art` |

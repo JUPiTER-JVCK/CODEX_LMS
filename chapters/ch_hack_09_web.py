@@ -280,7 +280,7 @@ blocks = [
       upload ─▶ ⟪y:check⟫ (name? type? first bytes?) ─▶ store ─▶ ⟪r:another reader⟫ (browser, interpreter, unzip, viewer)
                   │                                             │
                   └─ ⟪d:decides "image"⟫                            └─ ⟪d:decides "script", "archive", "page"⟫
-      ⟪g:the fix: one decision from the bytes, re-encode, store outside the web root, serve with an explicit type and nosniff⟫
+      ⟪g:the fix: one parser, re-encode, store outside the web root, serve with an explicit type and nosniff⟫
     '''),
     CALLOUT('tip', 'What a sound upload handler does',
             '''Allow only a few types, re-encode what you accept, and serve it so that no browser guesses. [Strange Files](#sec-files/defence) gives the whole list of rules.'''),

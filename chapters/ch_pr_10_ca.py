@@ -15,7 +15,7 @@ blocks = [
     '''),
     TABLE(['You need', 'Details'], [
         ['Time', 'two evenings'],
-        ['Chapters', '[Digital Certificates and PKI](#crypto-pki), [TLS](#tls); helpful: [Authentication](#sec-identity)'],
+        ['Chapters', '[Digital Certificates and PKI](#crypto-pki), [TLS](#tls); helpful: [Authorisation](#sec-access/authorisation)'],
         ['Tools', '`python3 -m pip install cryptography`'],
         ['You practise', 'issuing certificates, TLS in both directions, renewal without interruption, testing refusals'],
     ]),

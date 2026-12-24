@@ -519,7 +519,6 @@ c852a65650a7,code,hack-ssh/pivot,ssh/tunnels,merged,"C26: ssh/tunnels draws the 
 a9396f54f47a,paragraph,hack-web/xss-csrf,sec-web/injection,merged,"C17: the three kinds of XSS stand in sec-web/injection, how text becomes code in dom/xss, HttpOnly in cookies/guard, CSP in sec-web/csp; hack-web keeps the attacker's question with links"
 2f7af50d7867,paragraph,hack-web/xss-csrf,sec-web/csrf,merged,"C17: CSRF and its defences stand in sec-web/csrf, which now says what an anti-CSRF token is and that XSS reads it; hack-web keeps one sentence and a link"
 8daad05fbe91,paragraph,sec-web/csrf,sec-web/csrf,merged,"C17: same paragraph; a last sentence gives the full name, cross-site request forgery, which stood in the glossary of hack-web"
-59d2db94a12b,paragraph,welcome,welcome,merged,"Same opening; ""ten minutes that save hours later"" has lost the number, which the study time no longer matches"
 0a1a1645125d,paragraph,welcome/legend,welcome/legend,merged,"Journal and My Values: the lab has its home in setup/myvalues; one sentence with links to it and to net-local stays; ""Skim it now, and come back after setup"" is gone with the lab"
 6ead122231bc,lab,welcome/legend,setup/myvalues,merged,The same My Values lab stood one chapter later already; the third copy in net-local stays
 56942a6f0437,paragraph,setup,setup,merged,Same paragraph with the new study time
@@ -712,7 +711,6 @@ ae5459b3d976,paragraph,ai-foundations/contextual-meaning,ai-transformer/why-stac
 540cfffd078a,table,ai-foundations/retrieval,ai-rag/answer,merged,"C12: its experiments are a fourth column of the table of symptoms, whose rows match"
 142c23e5c6de,paragraph,ai-foundations/retrieval,ai-rag/evaluate,merged,"C12: the three separate scores went to evaluate, the link to the paper to pipeline"
 d8ee98b0137b,paragraph,ai-foundations/gguf,ai-inference/gguf,merged,C12: quantisation is explained in quantise and the multiplication in fit; the overhead and what needs memory beside the weights stay
-cbfc28bff527,lab,ai-foundations/gguf,ai-inference/fit,merged,C12: the lab llmfit estimates weights and cache with the same cache formula
 a59fde49ff3f,paragraph,ai-foundations/gguf,ai-inference/phases,merged,"C12: prefill and decode are explained in phases, the reuse of keys and values in cache"
 25f18c1ca619,paragraph,ai-foundations/gguf,ai-inference/account-for-the-first-token-and-the-thousandth,merged,"C12: the same numbers and the same question, without the lab aigguf"
 919da841f808,paragraph,ai-foundations/gguf,ai-inference/where-precision-goes,merged,C12: same paragraph with one sentence that ties it to quantise
@@ -840,3 +838,6 @@ httponly,term,cookies,cookies,changed,"C39: the definition that stays also says 
 eae6f3c889da,callout,js-basics/where,js-basics/where,merged,"C39: same box; how to switch Safari's developer features on is a link to web-intro/tools"
 6541dea11d43,paragraph,cheats/devtools-cheat,cheats/devtools-cheat,merged,"C39: names web-intro/tools for opening the tools, devtools for the rest"
 d9ffeb7f081e,paragraph,ai-foundations/predict,ai-foundations/predict,merged,"N5: same paragraph, with a link from sigmoid to ml-linear/logistic"
+1b3281df9e70,code,thinking/git,github/git,merged,"E333: the same commands with ""Your Name"" for the placeholder, which showed a file name (24 December 2026)"
+044b3883a87e,code,hack-web/uploads,hack-web/uploads,merged,E094: the same drawing; its last line says one parser and no longer a decision from the bytes (24 December 2026)
+43c07f0a68a4,lab,pr-ca,pr-ca,merged,"E334: the same project files; identity.py loads each TLS context once (24 December 2026)"

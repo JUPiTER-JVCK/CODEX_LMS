@@ -32,7 +32,7 @@
   "t": "code",
   "lang": "sh",
   "attrs": {},
-  "code": "git config --global user.name \"{{name}}\"\ngit config --global user.email \"{{email}}\"\ngit config --global init.defaultBranch main",
+  "code": "git config --global user.name \"Your Name\"\ngit config --global user.email \"{{email}}\"\ngit config --global init.defaultBranch main",
   "line": 458
  },
  {

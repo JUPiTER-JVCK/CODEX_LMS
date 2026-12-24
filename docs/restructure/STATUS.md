@@ -9,12 +9,20 @@
 
 ## Open
 
-- `github` does not say how a project gets onto GitHub (account, sign-in, creating the repository), but its second project needs that. New text, waiting for Gotti.
-- Gotti approved the locked-box requests of waves 1 and 2 on 24 December 2026: the `wifi` link, one copy each in `hack-priv/real` and `nmap` deleted. Both permission boxes in `lowpower` stay. New requests are asked first.
-- From wave 1, waiting for Gotti: the titles "Authentication: Passwords, Passkeys and Tickets" and "Authorisation and Sessions" for the two halves of `sec-identity`; "medium" as the severity of the unlocked lock in `wltest`; whether `wltest` (55 minutes) stays a chapter of its own.
-- From wave 2, waiting for Gotti: whether `welcome` shows 75 minutes (formula) or 10; whether `node` is renamed "Node.js Fundamentals" (Phase 4).
-- From wave 3, waiting for Gotti: the drawing in `hack-web/uploads` that still says "one decision from the bytes" (E094); whether merging the lab `aigguf` into `llmfit` may lose the free memory field and the 4-bit and 7-billion settings; whether `ai-systems` keeps its new title.
-- PR 55 (open) numbers its new errata E340 to E348, which this branch already uses for others. One set has to be renumbered before both are merged. `tools/restructure.py check` also does not notice a checkpoint question lost from a chapter that is split, so compare the questions by their text.
+On 24 December 2026 Gotti asked for the best option for quality on every open decision. What was decided, and done in the pull request of wave 3:
+
+- `github` now says how a project gets onto GitHub (`github/own-repository`).
+- `welcome` shows ten minutes again. It is an orientation chapter, which rule 6 exempts.
+- The lab `aigguf` is back in `ai-inference`, beside `llmfit`, so that nothing of it is lost. It has a 4-billion setting now (E362).
+- E094, E333 and E334 are fixed.
+- The new errata of wave 2 are numbered E349 to E355, because PR 55 uses E340 to E348. New errors of wave 3 start at E360.
+- `pr-ca` links to the authorisation half of the old identity chapter, and `crypto-pki` links back to the short version in `networks/web`.
+- Kept as they are: the titles of `sec-identity`, `sec-access` and `ai-systems`; "medium" in `wltest`; `wltest` as a chapter of its own; `word-weighting` as a subsection; the sentences E238, E240 and E241 left out.
+
+For Phase 4: rename `node` to "Node.js Fundamentals". Say how to install Docker before `containers` first needs it, and add a step there that builds the image `hello:1` (both were so in the old book).
+
+Still open:
+
 - `websites-before.txt` does not exist yet. It needs a normal computer and the old book: `git switch backup/pre-restructure`, then `python3.12 tools/chapters.py && python3.12 test/links.py --static --outside`. The output belongs in `docs/restructure/websites-before.txt` on `restructure/v2`.
 
 ## Where Phase 2 differs from the text of the plan

@@ -9,6 +9,7 @@ blocks = [
     rules, software and procedures that makes this work at the scale of the internet is the **public-key infrastructure (PKI)**. This chapter takes a certificate apart field by field, follows the chain of trust from your browser's root store to a web server, builds a certificate authority of your own, covers how certificates are issued, renewed and *revoked*, looks at how the system has failed and how it is being guarded, and ends with how the **keys** themselves are stored and managed:
     hardware modules, escrow, rotation and secrets in daily work.'''),
 
+    P('[How Networks Work](#networks/web) showed key pairs, signatures and certificate chains in short. Here they are taken apart.'),
     H2('The problem PKI solves: whose key is this?', 'trust'),
     P('''Suppose you are about to connect to `bank.example`, and a server hands you a public key. Three things could convince you it is the bank\'s, and each is a **trust model**:'''),
     TABLE(['Trust model', 'How you come to trust a key', 'Scales?', 'Where it is used'], [

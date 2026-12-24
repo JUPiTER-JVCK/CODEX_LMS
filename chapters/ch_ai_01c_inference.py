@@ -58,7 +58,8 @@ blocks = [
     for length in (2048, 4096, 8192):
         print(length, per_token * length // 2**20, "MiB")
     ''', '2048 256 MiB\n4096 512 MiB\n8192 1024 MiB'),
-    P('The first factor of two counts keys and values. The last counts bytes per stored number. Now take 7 billion weights in 4 bits with 4,096 tokens of context. The raw weights need 3.5 billion bytes, about 3.26 GiB, and this cache adds 0.50 GiB. Let two independent chats share the weights. Which of the two numbers doubles?'),
+    WIDGET('aigguf'),
+    P('The first factor of two counts keys and values. The last counts bytes per stored number. In the lab above, set 7 billion weights, 4 bits and 4,096 tokens of context, and enter the memory your machine has free. The raw weights need 3.5 billion bytes, about 3.26 GiB, and this cache adds 0.50 GiB. Let two independent chats share the weights. Which of the two numbers doubles?'),
     H2('Fewer bits', 'quantise'),
     P('Weights are trained with 16 bits. Rounded to 4 bits they take a quarter of the space and, by the rule from the beginning, can be read four times as fast. What does the rounding cost? Each small group of weights gets its own scale, and each weight is stored as one of sixteen steps on it.'),
     LAB('quantize', 'Go from 8 bits to 4 and then to 2, and watch the arrows from each weight to its nearest step grow. Then add the outlier: one large weight stretches the scale, and all the small ones collapse to zero.'),
