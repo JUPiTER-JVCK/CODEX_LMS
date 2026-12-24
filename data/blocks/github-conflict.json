@@ -20,7 +20,7 @@
   "why": [
    {
     "t": "p",
-    "text": "Both branches changed the same line after the split, so git could not choose. Resolving means writing the final content, removing the markers, staging and committing. The graph then shows a merge commit with two parents.",
+    "text": "Both branches changed the same line after the split, so Git could not choose. Resolving means writing the final content, removing the markers, staging and committing. The graph then shows a merge commit with two parents.",
     "line": 1
    }
   ],

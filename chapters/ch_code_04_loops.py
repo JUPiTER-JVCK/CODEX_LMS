@@ -3,8 +3,9 @@ from lib import *
 blocks = [
     P('''Bit's next job is a corridor forty squares long. With what you know so far, that is forty lines that all say `move()`. Then
     someone builds a longer corridor and you have to write forty-one. There has to be a better way, and there is: tell the computer to
-    **do the same thing again**. A computer never gets bored and never miscounts, so repeating is the thing it does best. This
-    chapter is about **loops**, the second great idea in code after decisions.'''),
+    **do the same thing again**. A computer never gets bored and never miscounts, so repeating is the thing it does best.'''),
+    P('''Code that repeats a block of instructions is called a **loop**, and this chapter is about loops, the second great idea in
+    code after decisions.'''),
 
     H2('Doing things again and again', 'why'),
     CALLOUT('why', 'Why loops exist', '''Almost every useful program repeats something. Copying a folder repeats "copy one file". A search engine repeats "compare this page with the question"
@@ -13,8 +14,9 @@ blocks = [
     P('''There are two kinds of loop, and the difference is what decides when to stop. A **`for` loop** says "do this a known number of times,
     or once for each item". A **`while` loop** says "keep doing this for as long as something is true". You need both.'''),
 
-    H2('Repeat a known number of times: for', 'for'),
-    P('''Step through this loop. The line with `for` is run again before every round: it hands the box `lap` its next value and checks whether any are left.
+    H2('The for loop: repeat a known number of times', 'for'),
+    P('''Start with a loop that runs three times. One round of a loop is called an **iteration**. Step through the loop and
+    watch the line with `for`, which is run again before every round: it hands the box `lap` its next value and checks whether any are left.
     When none are, the loop is over and the program carries on with the line after the block.'''),
     STEP('Repeat three times',
          '''
@@ -32,8 +34,11 @@ blocks = [
                   'No more values, so the loop is over. The arrow leaves the block.', 2),
           2: 'The block runs once per value. `lap` is {lap}, so this shows lap number {lap} plus one.',
           3: 'Back to ordinary top-to-bottom running.'}),
-    P('''Look at the first number: `lap` started at **0**, not 1. Computers count from zero, which is why `range(3)` gives 0, 1, 2 (three values) and why the
-    program prints `lap + 1`. You will meet this again with lists, and it is the cause of the most famous bug in programming (the "off-by-one" error, see [Errors and Debugging](#code-debug)).'''),
+    P('''Look at the first number: `lap` started at **0**, not 1. Computers count from zero, which is why `range(3)` gives 0, 1, 2
+    (three values) and why the program prints `lap + 1`.'''),
+    P('''You will meet counting from zero again with lists. It is also the cause of the most famous bug in programming, the
+    **off-by-one error**: a loop that runs one time too many or too few. [Errors and Debugging](#code-debug/offbyone) shows how to
+    find one.'''),
     ANAT('Reading a Python for loop', [('for', 'start a loop that goes once for each value'), ('lap', 'the box that receives each value in turn'),
                                        ('in range(3)', 'the values to go through: 0, 1, 2. `range(n)` counts from 0 up to, but not including, n'), (':', 'the colon opens the block; the indented lines below are what repeats')]),
     ANAT('Reading a JavaScript for loop', [('for', 'start a loop'), ('(let lap = 0;', 'setup: runs once before the first round'), ('lap < 3;', 'the question, asked before every round; the loop stops when the answer is no'),
@@ -51,10 +56,15 @@ blocks = [
         console.log("Finished");
         '''),
     P('''Change the 3 to 5, then to 0. What do you expect, and what happens? A loop that runs zero times is legal and, very often, exactly right.'''),
+    P('''`range` can also take two numbers: where to start and where to stop. `range(1, 6)` starts at 1 and stops *before* 6, so it
+    gives 1, 2, 3, 4 and 5. JavaScript writes the start and the stop into the loop itself: `for (let n = 1; n < 6; n++)` goes
+    through the same five numbers, and so does the loop with `n <= 5` as its question.'''),
 
-    H2('Repeat while something is true: while', 'while'),
-    P('''Sometimes you do not know in advance how many rounds are needed. Bit should keep moving *while the way ahead is clear*. A `while` loop asks its question
-    **before every round**, runs the block if the answer is yes, and goes back to ask again. The loop ends when the answer is finally no.'''),
+    H2('The while loop: repeat while something is true', 'while'),
+    P('''A `for` loop suits a known number of rounds. Sometimes you do not know in advance how many are needed: Bit should keep
+    moving *while the way ahead is clear*, however long the corridor is. A `while` loop asks its question
+    **before every round**. If the answer is yes, it runs the block and goes back to ask again. The loop ends when the answer is
+    finally no.'''),
     STEP('Counting down',
          '''
          count = 3
@@ -77,6 +87,8 @@ blocks = [
     CALLOUT('gotcha', 'The endless loop', '''A `while` loop ends only when its question stops being yes. If nothing inside the block ever changes the answer (you forgot the `count -= 1`) the loop runs **forever**, and the program
     appears to hang. Every `while` needs something in the block that moves toward the end. In this book's runnable examples a program that runs for more than a few seconds is stopped for you.
     In a real program press `Ctrl+C` in the terminal to break out. Treat a hang as a loop that cannot finish, and check what changes inside it.'''),
+    P('''How do you choose between the two? Ask what decides when the loop stops, and who changes the **counter**, the box that
+    keeps track of the rounds.'''),
     TABLE(['', '`for`', '`while`'], [
         ['Use it when', 'you know how many rounds, or you have a collection to go through', 'you repeat until something *happens*'],
         ['Example', '"3 laps", "each file in this folder"', '"until the way ahead is blocked", "until the user types quit"'],
@@ -84,9 +96,11 @@ blocks = [
         ['Risk', 'off-by-one (one too many or too few)', 'never ending'],
     ], 'Choosing a loop'),
 
-    H2('Adding things up', 'total'),
-    P('''Loops and boxes work together in a pattern you will use for the rest of your programming life: the **accumulator**. Make a box, start it at a neutral value (0 for a sum),
-    and in every round update it. When the loop ends, the box holds the answer. Watch both `n` and `total` change.'''),
+    H2('Accumulators: adding things up', 'total'),
+    P('''Loops and boxes work together in a pattern you will use for the rest of your programming life: the **accumulator**, a box
+    that a loop updates in every round to build up a result. Make the box and start it at a neutral value, one that does not change
+    the result, such as 0 for a sum. Update it in every round. When the loop ends, the box holds the answer.'''),
+    P('''The next stepper adds the numbers 1 to 5. Watch both `n` and `total` change.'''),
     STEP('Add the numbers 1 to 5',
          '''
          total = 0
@@ -122,8 +136,10 @@ blocks = [
         console.log("Sum of squares:", total);
         '''),
 
-    H2('Loops inside loops', 'nested'),
-    P('''The block of a loop can contain another loop. The inner loop runs **completely** every time the outer loop goes round once. Two rows of three is six cells, and the way to see why is to step through it.'''),
+    H2('Nested loops: loops inside loops', 'nested'),
+    P('''The block of a loop can contain any instruction, and that includes another loop. A loop inside another loop is a
+    **nested loop**. The inner loop runs **completely** every time the outer loop goes round once. Two rows of three are six cells,
+    and the way to see why is to step through it.'''),
     STEP('A rectangle of hashes',
          '''
          for row in range(2):
@@ -149,8 +165,9 @@ blocks = [
     why the people who build search engines worry about them.'''),
 
     H2('Stopping early: break', 'break'),
-    P('''You do not always want a loop to run to the end. If you are searching for something and have found it, going on would be a waste of time. `break` leaves the loop at once and
-    carries on with the line after it (`continue` is the cousin that skips to the next round instead).'''),
+    P('''You do not always want a loop to run to the end. If you are searching for something and have found it, going on would be
+    a waste of time. `break` leaves the loop at once, and the program carries on with the line after the loop. Its cousin
+    `continue` skips to the next round instead.'''),
     STEP('Stop when you find it',
          '''
          for n in range(1, 10):
@@ -171,7 +188,9 @@ blocks = [
           3: 'Found it. Show the square.', 4: '`break` ends the loop immediately, even though the numbers up to 9 were not all used.'}),
 
     H2('Bit runs loops', 'bit'),
-    P('''Time to take the forty-square corridor off Bit's hands. Each mission has several maps, and each has a different length, so no solution that counts squares will work on all of them.'''),
+    P('''Time to take the forty-square corridor off Bit's hands. Missions 1 and 3 have several maps, and each map has a different
+    length, so no solution that counts squares will work on all of them. Mission 3 also puts a decision inside a loop. Mission 2 has
+    one map and a limit on the number of lines.'''),
     BITGRID('code-4-corridor', 'Mission 1: any corridor',
             'Walk Bit to the goal pad at the end of the corridor. The corridor is a different length on each map, so keep moving *while the way ahead is clear*.',
             '''
@@ -229,7 +248,7 @@ blocks = [
                   #######
                   ''']),
     CALLOUT('gotcha', 'Common mistakes with loops', '''Off by one: `range(3)` gives 3 values *starting at 0*, so it ends at 2. A `while` loop whose block never changes the thing it asks about, so it never ends. Changing a loop's own counter inside the block when you did not mean to.
-    Putting a line inside the block that should be after the loop (check the indentation, or the braces). Forgetting that the loop's variable still exists after the loop ends, holding the last value it had.'''),
+    Putting a line inside the block that should be after the loop (check the indentation, or the braces). In Python, forgetting that the loop's variable still exists after the loop ends, holding the last value it had (a JavaScript counter made with `let` is gone).'''),
 
     H2('Practice', 'practice'),
     EX('code-4-ex-countdown', 'Countdown', 'py',
@@ -263,22 +282,25 @@ blocks = [
     CHECK('code-4-ch-checkpoint', 'Loops checkpoint',
           Q('How many values does `range(4)` produce, and what are they?',
             [('Four: 0, 1, 2, 3', True), ('Four: 1, 2, 3, 4', False), ('Five: 0, 1, 2, 3, 4', False), ('Three: 1, 2, 3', False)],
-            'Counting starts at zero and stops *before* the number you give. `range(n)` always produces n values.'),
+            'Counting starts at zero and stops *before* the number you give. For a whole number n of 0 or more, `range(n)` produces n values.'),
           Q('When should you choose `while` over `for`?',
             [('When you repeat until something happens and do not know how many rounds that takes', True), ('Whenever you want the program to run faster', False), ('When you have more than ten rounds', False), ('Never: `for` can always do it better', False)],
             '`for` suits a known count or a collection; `while` suits "keep going until". Bit walking until the wall is in front of it is the classic `while`.'),
           Q('Your program seems to freeze. Which is the most likely cause?',
             [('A `while` loop whose block never changes what the loop asks about', True), ('The computer is too slow', False), ('Python does not support loops', False), ('You used too many boxes', False)],
-            'An endless loop looks like a hang. Check what inside the loop moves toward its end.'),
+            'An endless loop looks like a hang. Check what inside the loop moves towards its end.'),
           Q('A `for` loop runs 3 times and contains another `for` loop that runs 4 times. How many times does the inner block run in total?',
             [('12', True), ('7', False), ('4', False), ('3', False)],
             'The inner loop runs completely for every round of the outer loop: 3 x 4 = 12.')),
 
     H2('Where this goes next', 'next'),
     P('''Loops will show up in everything from here. They are how you go through the lines of a file, the packets in a capture and the devices on a network, and the
-    [Shell Scripting](#scripting) chapter already has `for` and `while` loops that read much like these. In the [next chapter](#code-funcs),
-    Bit learns to *name* a sequence of instructions, so a lap around the ring becomes a single word. Before long you will be reading a loop and a decision together: that is where most
-    real programs live. If a particular loop in the Python chapters (`enumerate`, `zip`, comprehensions) looks odd, look at [Python Control Flow](#py-flow), which takes everything here further.'''),
+    [Shell Scripting](#scripting) chapter already has `for` and `while` loops that read much like these.'''),
+    P('''Mission 3 put a decision inside a loop, and that combination is where most real programs live.
+    [Python Control Flow](#py-flow) takes everything here further. If a particular loop in the Python chapters looks odd, that
+    chapter explains `enumerate` and `zip`, and [Python Data Structures](#py-data/comprehensions) explains comprehensions.'''),
+    P('''In Mission 2 a lap of the ring took a handful of lines. In the [next chapter](#code-funcs), Bit learns to *name* a sequence
+    of instructions, so a lap around the ring becomes a single word.'''),
 ]
 
 terms = [
@@ -286,7 +308,7 @@ terms = [
     ('for loop', 'a loop that runs once for each value in a range or collection'),
     ('while loop', 'a loop that repeats as long as its condition is true'),
     ('iteration', 'one round of a loop'),
-    ('counter', 'a variable that a loop adds to as it goes'),
+    ('counter', 'a variable that keeps track of the rounds of a loop'),
     ('accumulator', 'a variable that a loop updates each round to build up a result such as a sum'),
     ('nested loop', 'a loop inside another loop'),
     ('infinite loop', 'a loop that never ends because its condition never becomes false'),
@@ -296,10 +318,16 @@ terms = [
 
 CHAPTER = chapter('code-loops', 'Loops',
                   'Repeating instructions with for and while, counting and adding up, nesting loops, stopping early, and making one short program cover any size of corridor',
-                  'code-decide', 50,
+                  'code-decide', 105,
                   ['Repeat instructions a fixed number of times with for',
                    'Repeat until a condition changes with while, and avoid endless loops',
                    'Use a counter and an accumulator to total, count and build results',
                    'Nest loops and say how many times the inner block runs',
                    'Stop early with break and write one program that covers any corridor length'],
-                  blocks, terms, level='basics', part='code', file='11.04-code-loops.gm')
+                  blocks, terms, level='basics', part='code', file='11.04-code-loops.gm', needs=['code-vars', 'code-decide'],
+                  summary=['A `for` loop repeats a block a known number of times or once for each item. A `while` loop repeats it as long as its condition is true.',
+                           '`range(5)` gives five values, 0 to 4: counting starts at zero and stops before the number you give.',
+                           'Something in the block of a `while` loop has to move it towards its end, or it never stops.',
+                           'An accumulator starts at a neutral value and is updated as the loop runs, for a sum, a count or a joined text.',
+                           'A nested loop runs completely for every round of the outer loop, so the numbers of rounds multiply.',
+                           '`break` leaves a loop at once.'])

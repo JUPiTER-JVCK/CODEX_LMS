@@ -1,0 +1,8 @@
+0f4e56cdb1e0,code,code-debug/read,code-debug/read,merged,"Same message; E065: with the ^^^^^ and the ""Did you mean"" that Python 3.12 and 3.13 print"
+6e3a378fe9ec,code,code-debug/read,code-debug/read,merged,"Same message; E066: the name starts at character 22, not 23"
+1fac4b6c93f6,table,code-debug/read,code-debug/read,merged,"Same table; ""type"" for ""kind"" of a value (Phase 4, one word for one thing)"
+43e015cb1674,table,code-capstone/job,code-capstone/job,merged,"Same table; new errata: no run walks until the wall, and nothing keeps the energy, so two rows name what the shift really does"
+af0c9dfd5bb6,table,code-capstone/read,code-capstone/read,merged,"Same table; ""exit status"" for ""exit codes"" (Phase 4, one word for one thing)"
+code-8-ch-checkpoint,checkpoint,code-debug/practice,code-debug/practice,changed,"E065: the explanation of one question says ""the lines above it are where""; questions and answers are the same"
+code-10-ch-checkpoint,checkpoint,code-capstone/practice,code-capstone/practice,changed,"E057: the explanation of one question no longer says that the reader wrote every example twice; questions and answers are the same"
+code-10-pr-delivery-log,project,code-capstone/project,code-capstone/project,changed,"E032, E068 and a new erratum: the introduction says where Node is installed, step 3 says that console.assert does not stop the program and how to compare two objects in JavaScript, and links go to the section; the steps are the same"

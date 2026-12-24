@@ -18,7 +18,7 @@
     // a workbench that fills up
     o += line(30, 150, 730, 150, 'sink w3') + line(80, 150, 80, 180, 'sink w3') + line(680, 150, 680, 180, 'sink w3');
     T.forEach(function (t, i) { var x = 42 + i * 86, h = [84, 64, 72, 96, 78, 90, 70, 104][i]; o += group(box(x, 148 - h, 74, h, t[1], 7) + text(x + 37, 148 - h / 2 + 5, t[0], 'mid', 'style="fill:var(--' + (t[1] === 'mu3' ? 'fg' : 'panel') + ');font-size:12px;font-weight:600"') + box(x + 10, 148 - h + 9, 26, 4, 'panel', 2, 'opacity=".55"'), 'pop', delay(i * 0.22)); });
-    return o + text(380, 178, 'in this order, in about 75 minutes', 'tx mid');
+    return o + text(380, 178, 'in this order, in about 80 minutes', 'tx mid');
   };
 
   /* ---------- foundations ---------- */

@@ -4,7 +4,7 @@
  "sub": "Terminal, zsh, Homebrew, Python, PyCharm and the ~/lab practice folder",
  "part": "start",
  "num": "",
- "time": 75,
+ "time": 80,
  "level": "basics",
  "goals": [
   "Configure Terminal and confirm that the shell is zsh",
@@ -13,16 +13,27 @@
   "Install PyCharm, create a first project with its own virtual environment and run its main.py",
   "Create ~/lab with the Lab Kit and fill in My Values from your own network"
  ],
+ "needs": [
+  "welcome"
+ ],
+ "summary": [
+  "Terminal is the window, and zsh is the shell inside it that reads what you type.",
+  "The shell looks for a program in the folders of `PATH`, from left to right, and runs the first match.",
+  "Homebrew keeps its tools in `/opt/homebrew` on Apple Silicon. One line in `~/.zprofile` puts them on the `PATH` of every new Terminal window.",
+  "`brew install NAME` installs a command-line tool and `brew install --cask NAME` an application. Never put `sudo` in front.",
+  "Use Homebrew's Python and leave Apple's alone. Packages go into a virtual environment, not into Homebrew's Python.",
+  "The Lab Kit creates `~/lab` and does nothing if that folder already exists. My Values puts your own addresses into the commands of the book."
+ ],
  "file": "01-setup.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "In this chapter you will build the workbench for everything that follows: a configured Terminal running zsh, a package manager that installs tools in one line, a Python you control, an editor that runs it, and a folder of practice files. The chapter is mostly installation, so it moves briskly, but each step explains what the installer actually does to your Mac, because you will meet the same mechanisms (the `PATH`, startup files, virtual environments) in every later chapter.",
+   "text": "[Welcome](#welcome) ended with two rules for safe experiments. In this chapter you build the workbench on which you will run them: a configured Terminal running zsh, a package manager that installs tools in one line, a Python you control, an editor that runs it, and a folder of practice files. The chapter is mostly installation, so it moves briskly, but each step explains what the installer actually does to your Mac. You will meet the same mechanisms again and again in later chapters: the `PATH` (the list of folders in which the shell looks for programs), startup files (which the shell reads when it starts) and virtual environments (a private set of Python packages for each project).",
    "line": 13
   },
   {
    "t": "p",
-   "text": "Plan for about 75 minutes with the exercises; some of that is waiting for downloads. Open this page next to Terminal so you can copy commands across. Where a step needs your administrator password, Terminal prints no characters while you type it. That is normal, not a freeze.",
+   "text": "Plan for about 80 minutes with the exercises; some of that is waiting for downloads. Open this page next to Terminal so you can copy commands across. Where a step needs your administrator password, Terminal prints no characters while you type it. That is normal, not a freeze.",
    "line": 15
   },
   {
@@ -32,7 +43,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The book targets Apple Silicon Macs (M1 and later) on macOS 15 Sequoia or newer, which is also what Homebrew 7 supports. macOS 14 still works, only more slowly: Homebrew compiles many packages on your Mac instead of downloading them. macOS 26 Tahoe is the last release for Intel Macs; macOS 27 and later run only on Apple Silicon. Homebrew installs into `/opt/homebrew` there. On an Intel Mac the prefix is `/usr/local`, and every `/opt/homebrew` path below becomes `/usr/local`. Find out which you have with `uname -m`: `arm64` is Apple Silicon, `x86_64` is Intel. Homebrew has built no new packages for Intel since September 2026 and plans to stop running there in September 2027, which is one more reason the book assumes Apple Silicon.",
+     "text": "The book targets Apple Silicon Macs (M1 and later) on macOS 15 Sequoia or newer, which is also what Homebrew 7 supports. macOS 14 still works, only more slowly: Homebrew compiles many packages on your Mac instead of downloading them. macOS 26 Tahoe is the last release for Intel Macs; macOS 27 and later run only on Apple Silicon. On Apple Silicon, Homebrew installs into `/opt/homebrew`. On an Intel Mac this folder, the *prefix*, is `/usr/local`, and every `/opt/homebrew` path below becomes `/usr/local`. Find out which you have with `uname -m`: `arm64` is Apple Silicon, `x86_64` is Intel. Homebrew has built no new packages for Intel since September 2026 and plans to stop running there in September 2027, which is one more reason the book assumes Apple Silicon.",
      "line": 1
     }
    ],
@@ -70,7 +81,7 @@
   {
    "t": "h",
    "level": 3,
-   "text": "Make it comfortable",
+   "text": "Settings: make it comfortable",
    "id": "make-it-comfortable",
    "line": 36
   },
@@ -91,7 +102,7 @@
      "children": []
     },
     {
-     "text": "**Profiles > Keyboard**: tick **Use Option as Meta key**. Without it, the word-jumping shortcuts in [zsh basics](#zsh-basics) ([[⌥B]] and [[⌥F]]) print odd characters instead of moving the cursor.",
+     "text": "**Profiles > Keyboard**: tick **Use Option as Meta key**. Without it, the word-jumping shortcuts in [zsh Fundamentals](#zsh-basics) ([[⌥B]] and [[⌥F]]) print odd characters instead of moving the cursor.",
      "children": []
     },
     {
@@ -104,7 +115,7 @@
   {
    "t": "h",
    "level": 3,
-   "text": "The shortcuts to learn first",
+   "text": "Keyboard shortcuts to learn first",
    "id": "the-shortcuts-to-learn-first",
    "line": 45
   },
@@ -134,7 +145,7 @@
     [
      "[[⌘D]]",
      "Split the pane",
-     "Two shells side by side"
+     "Two views of one shell: scroll in one, type in the other"
     ],
     [
      "[[⌘K]]",
@@ -159,7 +170,7 @@
     [
      "[[⌃Z]]",
      "Suspend the running command",
-     "Resume with `fg`; see [System and processes](#system)"
+     "Resume with `fg`; see [System, Processes & macOS Tools](#system)"
     ],
     [
      "[[⌘F]]",
@@ -172,7 +183,7 @@
   },
   {
    "t": "p",
-   "text": "Two details save time. Dragging a file or folder from Finder onto the Terminal window pastes its full, correctly escaped path. Holding [[Option]] and clicking inside a command you are editing moves the cursor there.",
+   "text": "Two details save time. Dragging a file or folder from Finder onto the Terminal window pastes its full path, with spaces and special characters escaped, that is, marked so that the shell takes them literally. Holding [[Option]] and clicking inside a command you are editing moves the cursor there.",
    "line": 61
   },
   {
@@ -208,7 +219,7 @@
   },
   {
    "t": "p",
-   "text": "`echo` prints its words after the shell has expanded them; [the card for `echo`](#zsh-basics/cmd-echo) has its flags and quirks.",
+   "text": "`echo` prints its words after the shell has expanded them; [the card for `echo`](#zsh-basics/cmd-echo) has its options and quirks.",
    "line": 80
   },
   {
@@ -220,7 +231,7 @@
   },
   {
    "t": "p",
-   "text": "macOS ships without a compiler, `git` or `make`. Apple packages those as the **Command Line Tools** (CLT), a roughly one to two gigabyte download that includes `clang`, `git`, `make` and the system headers. You do not need the full Xcode app, which is many times larger.",
+   "text": "With the shell confirmed, it is time for the tools it will run. macOS ships without a compiler (the program that turns source code into a program the Mac can run), without `git` and without `make`. Apple packages those as the **Command Line Tools** (CLT), a roughly one to two gigabyte download that includes `clang`, `git`, `make` and the system headers. You do not need the full Xcode app, which is many times larger.",
    "line": 112
   },
   {
@@ -248,7 +259,7 @@
   },
   {
    "t": "p",
-   "text": "Install them with `xcode-select --install`, which opens a macOS dialog (click **Install**, accept the license, wait for the download). The Homebrew installer installs them for you if they are missing, so this step only lets you watch it happen on its own.",
+   "text": "Install them with `xcode-select --install`, which opens a macOS dialog (click **Install**, accept the licence, wait for the download). The Homebrew installer installs them for you if they are missing, so this step only lets you watch it happen on its own.",
    "line": 126
   },
   {
@@ -391,7 +402,7 @@
   {
    "t": "h",
    "level": 3,
-   "text": "Install it",
+   "text": "Install Homebrew",
    "id": "install-it",
    "line": 167
   },
@@ -468,7 +479,7 @@
   },
   {
    "t": "p",
-   "text": "The script describes what it will do, waits for [[Return]], and asks for your password because it creates `/opt/homebrew`. When it finishes it prints **Next steps**. Run the three commands it shows (they are reproduced here), because a new shell does not know where `brew` lives yet:",
+   "text": "The script describes what it will do, waits for [[Return]], and asks for your password because it creates `/opt/homebrew`. When it finishes it prints **Next steps**. Run the three commands it shows (they are reproduced here), because a new shell does not know where `brew` lives yet. The shell looks for programs only in the folders listed in the variable `PATH`, and these lines put Homebrew's folders on that list:",
    "line": 194
   },
   {
@@ -485,7 +496,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The first two commands *append* to `~/.zprofile` with `>>`. A single `>` would replace the file and discard anything already in it. Copy the block exactly. Redirection is explained in [Streams, redirection and pipes](#pipes).",
+     "text": "The first two commands *append* to `~/.zprofile` with `>>`. A single `>` would replace the file and discard anything already in it. Copy the block exactly. Redirection is explained in [Streams, Redirection & Pipes](#pipes).",
      "line": 1
     }
    ],
@@ -500,7 +511,7 @@
    "t": "ol",
    "items": [
     {
-     "text": "`brew shellenv` prints shell commands that set environment variables: the Homebrew prefix, the folders to add to `PATH` (`/opt/homebrew/bin` and `/opt/homebrew/sbin`), the manual path and the zsh completion path.",
+     "text": "`brew shellenv` prints shell commands that set environment variables, which are named values that a program hands on to every program it starts. Here they hold the Homebrew prefix, the folders to add to `PATH` (`/opt/homebrew/bin` and `/opt/homebrew/sbin`), the manual path and the zsh completion path.",
      "children": []
     },
     {
@@ -508,7 +519,7 @@
      "children": []
     },
     {
-     "text": "Appending the same line to `~/.zprofile` makes every future Terminal window do it automatically. Terminal starts a login shell, and a login shell reads `~/.zprofile` at startup. [zsh basics](#zsh-basics) covers all the startup files.",
+     "text": "Appending the same line to `~/.zprofile` makes every future Terminal window do it automatically. Terminal starts a login shell, and a login shell reads `~/.zprofile` at startup. [zsh Fundamentals](#zsh-basics) covers all the startup files.",
      "children": []
     }
    ],
@@ -544,8 +555,12 @@
   },
   {
    "t": "p",
-   "text": "`brew doctor` checks for configuration problems and exits non-zero if it finds any. Warnings are advice, not emergencies; the [Common Mac Errors and Fixes](#fixes) chapter covers the common ones.",
+   "text": "`brew doctor` checks for configuration problems and ends with an exit status other than zero if it finds any. Warnings are advice, not emergencies; the [Common Mac Errors and Fixes](#fixes) chapter covers the common ones.",
    "line": 234
+  },
+  {
+   "t": "p",
+   "text": "From here on, one command does most of the work. `brew install NAME` downloads a tool, with everything it depends on, and puts its command on your `PATH`. `brew install --cask NAME` downloads an application and moves it into `/Applications`. Add `--dry-run` to see what would happen without installing anything, and never put `sudo` in front."
   },
   {
    "t": "cmd",
@@ -657,13 +672,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "The tool shelf",
+   "text": "The tool shelf: install the book's tools",
    "id": "shelf",
    "line": 269
   },
   {
    "t": "p",
-   "text": "Install the whole book's toolkit with one command. Homebrew skips anything already present, so it is safe to run again.",
+   "text": "With Homebrew in place, one command installs the tools that the book uses most; later chapters add some of their own. Homebrew skips anything already present, so it is safe to run again.",
    "line": 271
   },
   {
@@ -675,7 +690,7 @@
   },
   {
    "t": "p",
-   "text": "Then install the packet analyzer, which is an application (a cask):",
+   "text": "Then install the packet analyser, which is an application (a cask):",
    "line": 277
   },
   {
@@ -709,12 +724,12 @@
     [
      "`jq`",
      "Query and reshape JSON",
-     "[Text-processing toolkit](#text), [HTTP and TLS](#http)"
+     "[The Text-Processing Toolkit](#text), [HTTP and TLS](#http)"
     ],
     [
      "`tree`",
      "Draw a folder as a tree",
-     "[Files and permissions](#files)"
+     "[Files, Folders & Permissions](#files)"
     ],
     [
      "`wget`",
@@ -729,7 +744,7 @@
     [
      "`mtr`",
      "Traceroute and ping combined",
-     "[Reachability and path](#net-reach)"
+     "[Reachability, Latency & Path](#net-reach)"
     ],
     [
      "`iperf3`",
@@ -744,37 +759,37 @@
     [
      "`watch`",
      "Repeat a command and show changes",
-     "[Shell scripting](#scripting)"
+     "[Shell Scripting in zsh](#scripting)"
     ],
     [
      "`ripgrep`",
      "Fast recursive search (`rg`)",
-     "[Text-processing toolkit](#text)"
+     "[The Text-Processing Toolkit](#text)"
     ],
     [
      "`fzf`",
      "Fuzzy finder for files and history",
-     "[Text-processing toolkit](#text)"
+     "[The Text-Processing Toolkit](#text)"
     ],
     [
      "`bat`",
      "`cat` with syntax highlighting",
-     "[Files and permissions](#files)"
+     "Wherever you would type `cat`; no chapter depends on it"
     ],
     [
      "`shellcheck`",
      "Find mistakes in shell scripts",
-     "[Shell scripting](#scripting)"
+     "[Shell Scripting in zsh](#scripting)"
     ],
     [
      "`tmux`",
      "Several terminals in one, which survive disconnects",
-     "[SSH](#ssh)"
+     "[Remote Access with SSH](#ssh)"
     ],
     [
      "`wireshark-app`",
      "Packet capture with `tshark`",
-     "[Wireshark](#wireshark)"
+     "[Wireshark Packet Analysis](#wireshark)"
     ]
    ],
    "title": "",
@@ -782,7 +797,7 @@
   },
   {
    "t": "p",
-   "text": "A few other `brew` commands will cover most of what you do with it. Full details are in [System and processes](#system).",
+   "text": "A few other `brew` commands will cover most of what you do with it. Full details are in [System, Processes & macOS Tools](#system).",
    "line": 304
   },
   {
@@ -842,7 +857,7 @@
   },
   {
    "t": "p",
-   "text": "`command -v name` prints where a command would run from and returns non-zero if it does not exist, which is what `&&` and `||` react to. The loop prints one line per tool.",
+   "text": "`command -v name` prints where a command would run from and fails if it does not exist. `&&` runs what follows only after a success and `||` only after a failure, so the loop prints one line per tool: `ok` or `MISSING`.",
    "line": 323
   },
   {
@@ -854,7 +869,7 @@
   },
   {
    "t": "p",
-   "text": "A Mac offers several Pythons, and mixing them up is the most common beginner snag. Use Homebrew's for this book (one from python.org is fine too) and leave Apple's `/usr/bin/python3` alone; [Getting started with Python](#py-start/which) compares all the sources.",
+   "text": "A Mac offers several Pythons, and mixing them up is the most common beginner snag. Use Homebrew's for this book (one from python.org is fine too) and leave Apple's `/usr/bin/python3` alone; [Getting Started with Python](#py-start/which) compares all the sources.",
    "line": 327
   },
   {
@@ -880,12 +895,12 @@
   },
   {
    "t": "p",
-   "text": "`which -a` lists *every* match in `PATH` order, and the first is the one that runs. Homebrew's folder is ahead of `/usr/bin` because `brew shellenv` put it there. The last command is an early taste of Python's integers, which have no fixed size, unlike the 64-bit numbers a shell works with (see [How computers work](#computers)).",
+   "text": "`which -a` lists *every* match in `PATH` order, and the first is the one that runs. Homebrew's folder is ahead of `/usr/bin` because `brew shellenv` put it there. The last command is an early taste of Python's integers, which have no fixed size, unlike the 64-bit numbers a shell works with (see [How Computers Work](#computers)).",
    "line": 353
   },
   {
    "t": "p",
-   "text": "Homebrew's Python is marked as externally managed (PEP 668), so a bare `pip install` refuses to touch it, which protects Homebrew's own tools that depend on that Python. Packages go into a **virtual environment** instead, a private folder with its own Python and packages: PyCharm creates one per project, and [Getting started with Python](#py-start/venv) shows the error and how to make one by hand.",
+   "text": "Homebrew's Python is marked as externally managed (PEP 668), so a bare `pip install` refuses to touch it, which protects Homebrew's own tools that depend on that Python. Packages go into a **virtual environment** instead, a private folder with its own Python and packages: PyCharm creates one per project, and [Getting Started with Python](#py-start/venv) shows the error and how to make one by hand.",
    "line": 357
   },
   {
@@ -914,7 +929,7 @@
   },
   {
    "t": "p",
-   "text": "To check the installation, start PyCharm, choose **New Project**, set **Location** to a new folder outside `~/lab`, such as `~/projects/hello-py`, keep the default **Project venv** as interpreter, tick **Create a main.py welcome script** and create the project. Option labels differ slightly between PyCharm versions. Run `main.py` with the green triangle next to the code: the output ends with `Process finished with exit code 0`. [Getting started with Python](#py-start/pycharm) explains the window, the interpreter and the tool windows.",
+   "text": "To check the installation, start PyCharm, choose **New Project**, set **Location** to a new folder outside `~/lab`, such as `~/projects/hello-py`, keep the default **Project venv** as interpreter, tick **Create a main.py welcome script** and create the project. Option labels differ slightly between PyCharm versions. Run `main.py` with the green triangle next to the code: the output ends with `Process finished with exit code 0`. [Getting Started with Python](#py-start/pycharm) explains the window, the interpreter and the tool windows.",
    "line": 385
   },
   {
@@ -939,14 +954,14 @@
   },
   {
    "t": "p",
-   "text": "Every example in the book that needs data uses one set of files: a 120-line web server log, lists of IP addresses and hostnames, a CSV of users, a saved `ping` run, a saved `nmap` scan, and some small text files. The **Lab Kit** creates them in `~/lab` with a single paste, so your outputs match the ones printed in the book.",
+   "text": "Every example in the book that needs data uses one set of files: a 120-line web server log, lists of IP addresses and host names, a CSV of users, a saved `ping` run, a saved `nmap` scan, and some small text files. The **Lab Kit** creates them in `~/lab` with a single paste, so your outputs match the ones printed in the book.",
    "line": 427
   },
   {
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  ~/lab\n  ├── README.txt              what is here\n  ├── access.log              120 web-server log lines (combined format)\n  ├── ips.txt                 23 IP addresses, with duplicates\n  ├── hosts.txt               10 domain names\n  ├── users.csv               name,role,ip,port with a header row\n  ├── ping.log                a saved macOS ping run, one lost probe\n  ├── scan.txt                a saved nmap scan of five LAN hosts\n  ├── notes.txt               free text with TODO and ERROR lines\n  └── data/\n      ├── alpha.txt  beta.txt  gamma.log  delta.log  report-2026-09.csv\n      └── archive/old.log",
+   "code": "  ~/lab\n  ├── README.txt              what is here\n  ├── access.log              120 web-server log lines (combined format)\n  ├── ips.txt                 23 IP addresses, with duplicates\n  ├── hosts.txt               10 domain names\n  ├── users.csv               name,role,ip,port with a header row\n  ├── ping.log                a saved macOS ping run, one lost probe\n  ├── scan.txt                a saved nmap scan of five LAN hosts\n  ├── notes.txt               free text with TODO and ERROR lines\n  ├── sec/                    lists and logs for the Ethical Hacking chapters\n  └── data/\n      ├── alpha.txt  beta.txt  gamma.log  delta.log  report-2026-09.csv\n      └── archive/old.log",
    "line": 429
   },
   {
@@ -957,7 +972,7 @@
   },
   {
    "t": "p",
-   "text": "Click **Copy the Lab Kit**, switch to Terminal, paste, and press [[Return]]. It prints `Lab ready:` when it is done. Your files go in your home folder, not on the Desktop or in Documents, because those folders may sync to iCloud and macOS asks for permission before Terminal touches them.",
+   "text": "Rule 1 holds here as well, so read the next subsection before you paste. Then click **Copy the Lab Kit**, switch to Terminal, paste, and press [[Return]]. The first thing you see is `zsh: command not found: #`, because the script begins with a comment line, which zsh does not recognise in an interactive session; the rest works all the same. It prints `Lab ready:` when it is done. Your files go in your home folder, not on the Desktop or in Documents, because those folders may sync to iCloud and macOS asks for permission before Terminal touches them.",
    "line": 446
   },
   {
@@ -969,7 +984,7 @@
   },
   {
    "t": "p",
-   "text": "You are about to paste about 300 lines into your shell, so know what they are. Open **Read it before you run it** above to see the whole script. It is built from three ingredients: `mkdir -p` to create the folders, a function wrapper so nothing leaks into your shell, and one block like this per file:",
+   "text": "You are about to paste about 500 lines into your shell, so know what they are. Open **Read it before you run it** above to see the whole script. It is built from three ingredients: `mkdir -p` to create the folders, a function around everything, which the last line removes again so that no helper stays behind in your shell, and one block like this per file:",
    "line": 450
   },
   {
@@ -1001,7 +1016,7 @@
   },
   {
    "t": "p",
-   "text": "The kit contains no `sudo`, no download, no deletion and no network access. It only creates files below `~/lab`. If `~/lab` already exists it prints a message and does nothing, so it cannot overwrite your work. To start over, rename the old folder first with `mv ~/lab ~/lab.old` and paste the kit again.",
+   "text": "The kit contains no `sudo`, no download, no deletion and no network access. It only creates files below `~/lab`, and it leaves your shell standing in that folder. If `~/lab` already exists it prints a message and does nothing, so it cannot overwrite your work. To start over, rename the old folder first with `mv ~/lab ~/lab.old` and paste the kit again.",
    "line": 460
   },
   {
@@ -1015,7 +1030,7 @@
    "attrs": {
     "sample": "1"
    },
-   "code": "$ cd ~/lab\n$ ls\nREADME.txt  access.log  data  hosts.txt  ips.txt  notes.txt  ping.log  scan.txt  users.csv\n$ wc -l access.log\n     120 access.log",
+   "code": "$ cd ~/lab\n$ ls\nREADME.txt  access.log  data  hosts.txt  ips.txt  notes.txt  ping.log  scan.txt  sec  users.csv\n$ wc -l access.log\n     120 access.log",
    "line": 464
   },
   {
@@ -1051,7 +1066,7 @@
   },
   {
    "t": "p",
-   "text": "The probe uses four small read-only commands that [See your own network](#net-local) explains in detail. In short: `ipconfig getifaddr en0` prints your IPv4 address, `route -n get default` describes the route your traffic takes to leave the network, `awk` picks the gateway and interface lines out of it, `scutil --dns` shows your DNS server, and `ifconfig en0` shows the hardware (MAC) address.",
+   "text": "The probe uses four small read-only commands, and `awk` to pick single values out of their output. [See Your Own Network](#net-local) explains the four commands in detail. In short: `ipconfig getifaddr en0` prints your IPv4 address, `route -n get default` describes the route your traffic takes to leave the network, `awk` picks the gateway and interface lines out of it, `scutil --dns` shows your DNS server, and `ifconfig en0` shows the hardware (MAC) address.",
    "line": 478
   },
   {
@@ -1070,7 +1085,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "A ten-minute tour",
+   "text": "Your first commands: a ten-minute tour",
    "id": "tour",
    "line": 483
   },
@@ -1086,14 +1101,14 @@
     "sim": "1",
     "filled": true
    },
-   "code": "$ cd ~\n$ pwd\n/Users/learner\n$ cd ~/lab\n$ ls\nREADME.txt  data        ips.txt     ping.log    users.csv\naccess.log  hosts.txt   notes.txt   scan.txt\n$ ls -la\ntotal 88\ndrwxr-xr-x  3 learner  staff     64 Sep 14 10:22 .\ndrwxr-xr-x  3 learner  staff     64 Oct  8 09:41 ..\n-rw-r--r--  1 learner  staff    608 Sep 14 10:22 README.txt\n-rw-r--r--  1 learner  staff  13163 Sep 14 10:22 access.log\ndrwxr-xr-x  3 learner  staff     64 Sep 14 10:22 data\n-rw-r--r--  1 learner  staff    118 Sep 14 10:22 hosts.txt\n-rw-r--r--  1 learner  staff    239 Sep 14 10:22 ips.txt\n-rw-r--r--  1 learner  staff    593 Sep 14 10:22 notes.txt\n-rw-r--r--  1 learner  staff    798 Sep 14 10:22 ping.log\n-rw-r--r--  1 learner  staff   1153 Sep 14 10:22 scan.txt\n-rw-r--r--  1 learner  staff    270 Sep 14 10:22 users.csv",
+   "code": "$ cd ~\n$ pwd\n/Users/learner\n$ cd ~/lab\n$ ls\nREADME.txt  data        ips.txt     ping.log    sec\naccess.log  hosts.txt   notes.txt   scan.txt    users.csv\n$ ls -la\ntotal 88\ndrwxr-xr-x  4 learner  staff     64 Sep 14 10:22 .\ndrwxr-xr-x  3 learner  staff     64 Oct  8 09:41 ..\n-rw-r--r--  1 learner  staff    608 Sep 14 10:22 README.txt\n-rw-r--r--  1 learner  staff  13163 Sep 14 10:22 access.log\ndrwxr-xr-x  3 learner  staff     64 Sep 14 10:22 data\n-rw-r--r--  1 learner  staff    118 Sep 14 10:22 hosts.txt\n-rw-r--r--  1 learner  staff    239 Sep 14 10:22 ips.txt\n-rw-r--r--  1 learner  staff    593 Sep 14 10:22 notes.txt\n-rw-r--r--  1 learner  staff    798 Sep 14 10:22 ping.log\n-rw-r--r--  1 learner  staff   1153 Sep 14 10:22 scan.txt\ndrwxr-xr-x  2 learner  staff     64 Sep 14 10:22 sec\n-rw-r--r--  1 learner  staff    270 Sep 14 10:22 users.csv",
    "line": 487
   },
   {
    "t": "ul",
    "items": [
     {
-     "text": "`pwd` prints the **working directory**, the folder commands act on by default. `~` is shorthand for your home folder.",
+     "text": "`pwd` prints the **working directory**, the folder that commands act on by default. `~` is shorthand for your home folder.",
      "children": []
     },
     {
@@ -1101,7 +1116,7 @@
      "children": []
     },
     {
-     "text": "`cd` changes directory. `cd ..` goes up one level and `cd -` returns to where you just were.",
+     "text": "`cd` (change directory) takes you to another folder. `cd ..` goes up one level and `cd -` returns to where you just were.",
      "children": []
     }
    ],
@@ -1109,7 +1124,7 @@
   },
   {
    "t": "p",
-   "text": "Your output shows your own username where the simulator shows `learner`. Now read some files:",
+   "text": "Your output shows your own user name where the simulator shows `learner`. Now read some files:",
    "line": 499
   },
   {
@@ -1146,7 +1161,7 @@
     },
     {
      "tok": "-c 3",
-     "exp": "flag: stop after 3 probes (without it, ping runs until you press Ctrl+C)"
+     "exp": "option: stop after 3 probes (without it, ping runs until you press Ctrl+C)"
     },
     {
      "tok": "{{host}}",
@@ -1162,7 +1177,7 @@
   },
   {
    "t": "p",
-   "text": "Each reply line shows the probe number (`icmp_seq`), how many routers the packet may still cross (`ttl`) and the round-trip time in milliseconds. The last line summarizes minimum, average, maximum and standard deviation. [Reachability and path](#net-reach/ping) explains where each number comes from.",
+   "text": "Each reply line shows the probe number (`icmp_seq`), how many routers the packet may still cross (`ttl`) and the round-trip time in milliseconds. The last line summarises minimum, average, maximum and standard deviation. [Reachability, Latency & Path](#net-reach/ping) explains where each number comes from.",
    "line": 529
   },
   {
@@ -1297,7 +1312,7 @@
    "why": [
     {
      "t": "p",
-     "text": "`wc -l < file` makes the shell open the file and feed it to `wc`, so `wc` never learns the name. On macOS `wc` pads its number with spaces; the arithmetic test in `verify` ignores them. The second command pipes a listing into a counter, the pattern that [Streams, redirection and pipes](#pipes) builds on.",
+     "text": "`wc -l < file` makes the shell open the file and feed it to `wc`, so `wc` never learns the name. On macOS `wc` pads its number with spaces; the arithmetic test in `verify` ignores them. The second command pipes a listing into a counter, the pattern that [Streams, Redirection & Pipes](#pipes) builds on.",
      "line": 1
     }
    ],
@@ -1461,7 +1476,7 @@
      "line": 655
     },
     {
-     "q": "Which flag of `brew install` shows what would happen without installing anything?",
+     "q": "Which option of `brew install` shows what would happen without installing anything?",
      "options": [],
      "answers": [
       "--dry-run",
@@ -1544,13 +1559,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Next",
+   "text": "Key terms and what comes next",
    "id": "next",
    "line": 685
   },
   {
    "t": "p",
-   "text": "Your lab is ready. Continue to [How computers work](#computers) to see what a command really is underneath: bytes, processes and what stands between your keyboard and the shell.",
+   "text": "Your lab is ready, and you have run your first commands in it. Next: [How Computers Work](#computers) shows what a command really is underneath: bytes, processes and what stands between your keyboard and the shell.",
    "line": 687
   }
  ],

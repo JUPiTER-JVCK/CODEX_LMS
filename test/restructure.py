@@ -227,7 +227,7 @@ def retitle(book):
 
 expect(not [p for p in new_problems(retitle, 6) if p.startswith('warning')], 'the title inside a link of a warning box may follow the chapter')
 
-linked = next((c['id'], i, m[1], m[2]) for _, i, b, c in every(BOOK, 'p') for m in [re.search(r'\[([^\]]+)\]\(#([\w-]+)\)', b['text'])] if m and m[1] not in BASE['titles'])
+linked = next((c['id'], i, m[1], m[2]) for _, i, b, c in every(BOOK, 'p') for m in [re.search(r'\[([^\]]+)\]\(#([\w-]+)\)', b['text'])] if m and m[2] in titles and m[1] not in BASE['titles'])
 
 
 def title_like_a_link(book):

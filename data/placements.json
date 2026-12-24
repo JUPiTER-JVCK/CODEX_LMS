@@ -1249,7 +1249,7 @@
  },
  "art": {
   "welcome": "The loop of this book. The error in the middle belongs to it: read the message, change one thing, run it again.",
-  "setup": "Eight things for the workbench, in the order of this chapter. The last one is a folder full of files to practice on.",
+  "setup": "Eight things for the workbench, in the order of this chapter. The last one is a folder full of files to practise on.",
   "computers": "Eight switches. Read as a number they are 65, read as text a capital A, read as brightness a dark grey. The switches do not know which.",
   "machine": "From a switch to a gate, from gates to an adder, from adders to a processor. Every step is the one before it, many times over.",
   "formats": "The first 33 bytes of a PNG file, and the picture they announce. Once you know the pattern, you can read it without any program.",

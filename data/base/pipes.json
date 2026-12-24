@@ -4,21 +4,42 @@
  "sub": "How commands pass data to each other, and how you wire them together",
  "part": "zsh",
  "num": "",
- "time": 65,
+ "time": 70,
  "level": "core",
  "goals": [
   "Explain stdin, stdout and stderr and redirect each one on its own",
   "Chain commands with pipes and read a pipeline from left to right",
   "Feed one command's output into another command's arguments with $(), xargs and <()",
-  "Use exit codes, &&, || and pipefail so chains fail safely",
+  "Use the exit status, &&, || and pipefail so chains fail safely",
   "Build a five-stage pipeline from scratch against real log data"
+ ],
+ "needs": [
+  "computers",
+  "zsh-basics",
+  "files"
+ ],
+ "summary": [
+  "Every program is started with three streams: stdin (0) for input, stdout (1) for results and stderr (2) for error messages. The shell decides where each of the three points.",
+  "`>` replaces a file, `>>` adds to it, `<` reads from it and `2>` redirects the errors. Redirections are carried out from left to right, so `> file 2>&1` captures both streams and `2>&1 > file` does not.",
+  "A pipe connects one program's stdout to the next one's stdin. Build a pipeline one stage at a time and look at the output after each.",
+  "`sort | uniq -c | sort -rn` counts and ranks. `uniq` merges only neighbouring lines, so it needs sorted input.",
+  "`xargs` and `$( )` turn output into arguments, `<( )` presents it as a file, and `tee` saves a copy on the way.",
+  "Exit status 0 means success. `&&` and `||` act on it, and `pipefail` lets a failure in an earlier stage show in the status of the pipeline."
  ],
  "file": "08-pipes.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Every program you start in a terminal is wired to three channels: it reads from one and writes to two. Apart from launching programs, the shell's main job is deciding where those channels point. Once you can re-wire them, small single-purpose tools snap together into something that answers a question nobody wrote a program for. That is the idea behind pipes, and it is the most valuable skill in this book to practice until it is automatic.",
+   "text": "In [Files, Folders & Permissions](#files) you sent the list that `find` printed through `|` to `wc -l`, which counted its lines. Now try a bigger search. `find ~ -name '*.log'` prints every log file in your home folder, mixed with error messages about the folders it may not enter. How do you keep the results, throw the complaints away and count what is left?",
    "line": 13
+  },
+  {
+   "t": "p",
+   "text": "The answer starts with how a program talks to the world. Every program you start in a terminal is wired to three channels: it reads from one and writes to two. Apart from launching programs, the shell's main job is deciding where those channels point."
+  },
+  {
+   "t": "p",
+   "text": "Once you can rewire them, small single-purpose tools snap together into something that answers a question nobody wrote a program for. That is the idea behind pipes, and it is the most valuable skill in this book to practise until it is automatic."
   },
   {
    "t": "callout",
@@ -27,7 +48,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Open Terminal and create the practice lab with the **Lab Kit** in [Setting up your lab](#setup). Every example below that mentions `access.log`, `ips.txt` or `users.csv` uses those files, so your results will match the ones printed here. Type the commands instead of pasting them whenever you can; your fingers learn syntax your eyes only recognize.",
+     "text": "Open Terminal and create the practice lab with the **Lab Kit** in [Setting up your lab](#setup). Every example below that mentions `access.log`, `ips.txt` or `users.csv` uses those files, so your results will match the ones printed here. Type the commands instead of pasting them whenever you can; your fingers learn syntax your eyes only recognise.",
      "line": 1
     }
    ],
@@ -42,7 +63,7 @@
   },
   {
    "t": "p",
-   "text": "A **stream** is an ordered flow of bytes. When the kernel starts a process it hands it three open streams, each identified by a small integer called a **file descriptor** (fd). Programs do not know or care what is on the other end: a terminal, a file, a network socket or another program.",
+   "text": "A **stream** is an ordered flow of bytes. When the kernel starts a process, it hands the process three open streams. Each one is identified by a small integer called a **file descriptor** (fd). Programs do not know or care what is on the other end: a terminal, a file, a network socket or another program.",
    "line": 20
   },
   {
@@ -125,7 +146,7 @@
   },
   {
    "t": "p",
-   "text": "Redirection is performed by the shell *before* the program starts. The program simply writes to \"stdout\"; it never sees the file.",
+   "text": "**Redirection** points a stream at a file, or at another stream, instead of its default. The shell sets it up *before* the program starts. The program simply writes to stdout and never sees the file.",
    "line": 53
   },
   {
@@ -182,8 +203,28 @@
   },
   {
    "t": "p",
-   "text": "`/dev/null` is a special file that accepts any amount of data and throws it away. It is how you silence a stream.",
+   "text": "`/dev/null` is a special file that accepts any amount of data and throws it away. Redirecting a stream there is how you silence it.",
    "line": 67
+  },
+  {
+   "t": "p",
+   "text": "The shell opens the file for `>` and empties it before the command runs. That is why `sort data.txt > data.txt` leaves an empty file: by the time `sort` reads `data.txt`, the shell has already emptied it. Write to a new file, then `mv` it over the original. To create an empty file, or to empty an existing one, write `: > file`: the command `:` does nothing, so the redirection is all that happens. If the option `NO_CLOBBER` is on (see the zsh notes below), zsh refuses both commands when the file already exists, and `: >| file` is the way to empty it."
+  },
+  {
+   "t": "p",
+   "text": "`>>` opens the file for appending instead. Existing contents stay, and every write lands at the end, which makes `>>` the right choice for a log that grows one command at a time."
+  },
+  {
+   "t": "p",
+   "text": "`<` matters for programs that read only stdin. It also keeps the file name out of the output: `wc -l < ips.txt` prints just a number, while `wc -l ips.txt` adds the name."
+  },
+  {
+   "t": "p",
+   "text": "To feed a few lines of literal text to a command, write a **here-document**: the operator `<<` and a delimiter such as `EOF`, then the lines, then a line that holds only the delimiter. The shell expands variables and `$( )` inside the text unless you quote the delimiter, as in `<<'EOF'`. A **here-string**, `<<<`, sends one string followed by a newline, as in `wc -w <<< \"$PATH\"`. The cards of all these operators are in [Redirecting streams](#pipes/ref-redirection)."
+  },
+  {
+   "t": "p",
+   "text": "Two of the operators in the table, used together, capture everything a command prints:"
   },
   {
    "t": "anatomy",
@@ -195,7 +236,7 @@
     },
     {
      "tok": "-c 3",
-     "exp": "flag: stop after 3 probes, then print statistics"
+     "exp": "option: stop after 3 probes, then print statistics"
     },
     {
      "tok": "{{host}}",
@@ -219,13 +260,13 @@
   {
    "t": "h",
    "level": 3,
-   "text": "Order matters",
+   "text": "Redirection order: left to right",
    "id": "order-matters",
    "line": 78
   },
   {
    "t": "p",
-   "text": "The shell processes redirections strictly left to right, and `2>&1` means \"copy where fd 1 points *now*\". Compare:",
+   "text": "The shell processes redirections strictly from left to right. `2>&1` means \"make fd 2 point where fd 1 points *now*\", so the order of the two operators decides where the errors go. Compare:",
    "line": 80
   },
   {
@@ -237,7 +278,7 @@
   },
   {
    "t": "p",
-   "text": "Read it as two assignments: `>` sets fd 1, then `2>&1` copies fd 1 into fd 2. Swap them and fd 2 copies the old destination.",
+   "text": "Read it as two assignments: `>` sets fd 1, then `2>&1` copies fd 1 into fd 2. Swap them and fd 2 copies the old destination. zsh and bash also accept `&> file` as a short form of `> file 2>&1`, and `|&` as a short form of `2>&1 |`.",
    "line": 90
   },
   {
@@ -257,7 +298,7 @@
        "children": []
       },
       {
-       "text": "`setopt NO_CLOBBER` makes `>` refuse to overwrite an existing file (use `>|` to force it). Handy while learning; add it to `~/.zshrc` if you like the safety net.",
+       "text": "`setopt NO_CLOBBER` makes `>` refuse to overwrite an existing file; `>|` forces it for one command. If your `~/.zshrc` has the options from the [zsh Fundamentals](#zsh-basics) project, this safety net is already on. When you run an exercise with `> good.txt` a second time, zsh then stops with `file exists: good.txt`. Delete the old file first, or write `>|` when you mean to replace it. The option also stops `>>` from creating a file that does not exist yet; `>>|` creates it.",
        "children": []
       }
      ],
@@ -265,6 +306,1017 @@
     }
    ],
    "line": 92
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Pipes: connecting stdout to stdin",
+   "id": "pipes",
+   "line": 158
+  },
+  {
+   "t": "p",
+   "text": "A **pipe** connects the stdout of one process directly to the stdin of the next. Nothing is written to disk. The kernel holds a small in-memory buffer (typically 16 to 64 KB) between the two processes.",
+   "line": 160
+  },
+  {
+   "t": "code",
+   "lang": "ascii",
+   "attrs": {},
+   "code": "  ┌──────────┐ stdout   ╔═══════════╗   stdin   ┌─────────┐  stdout   ╔═══════════╗   stdin   ┌─────────┐\n  │  cat     │────────▶ ║   pipe    ║ ────────▶ │  grep   │ ────────▶ ║   pipe    ║ ────────▶ │  wc -l  │ ──▶ screen\n  │access.log│          ║  (buffer) ║           │  404    │           ║  (buffer) ║           │         │\n  └──────────┘          ╚═══════════╝           └─────────┘           ╚═══════════╝           └─────────┘\n       ▲ stderr stays on the terminal: ───────────────────────────────────────────────────────────────────▶",
+   "line": 162
+  },
+  {
+   "t": "p",
+   "text": "Three facts explain almost every surprise you will meet:",
+   "line": 170
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**All stages start at once.** `cat | grep | wc` launches three processes simultaneously. Data flows through as it is produced, so `head` can stop a huge job early: once `head` has its lines it exits, the upstream program gets a \"broken pipe\" signal and stops too.",
+     "children": []
+    },
+    {
+     "text": "**The buffer applies back-pressure.** If the consumer is slow, the producer blocks when the buffer is full. The pipes themselves never hold more than one buffer per join, however large the data. A program in the pipeline can still need more memory: `sort` must read all of its input before it prints the first line.",
+     "children": []
+    },
+    {
+     "text": "**Only stdout goes through.** Errors from any stage still print on your terminal, which is usually what you want. To send them down the pipe as well, use `2>&1 |` or zsh's `|&`.",
+     "children": []
+    }
+   ],
+   "line": 172
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Reading a pipeline",
+   "id": "reading-a-pipeline",
+   "line": 176
+  },
+  {
+   "t": "p",
+   "text": "Read a pipeline from left to right and ask of each `|`: *what shape is the data on this side?* A pipeline is a series of transformations. You can inspect the data after any stage by cutting the pipeline there.",
+   "line": 178
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ cat access.log | head -3\n45.33.32.156 - - [07/Oct/2026:09:14:08 +0000] \"GET /api/v1/orders HTTP/1.1\" 404 782 \"-\" \"curl/8.4.0\"\n198.51.100.8 - - [07/Oct/2026:09:14:15 +0000] \"GET /images/logo.png HTTP/1.1\" 304 0 \"-\" \"Googlebot/2.1\"\n172.16.5.9 - - [07/Oct/2026:09:14:42 +0000] \"GET /.env HTTP/1.1\" 401 365 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)\"\n$ cat access.log | head -3 | cut -d' ' -f1\n45.33.32.156\n198.51.100.8\n172.16.5.9\n$ cat access.log | head -3 | cut -d' ' -f1,9\n45.33.32.156 404\n198.51.100.8 304\n172.16.5.9 401",
+   "line": 180
+  },
+  {
+   "t": "p",
+   "text": "`cut -d' ' -f1` keeps the first field of each line, counting fields between single spaces. `-f1,9` keeps the first and the ninth: the client address and the status code. A **status code** is the web server's three-digit answer to a request: 2xx means success, 3xx sends the client elsewhere or to its cached copy, 4xx reports a mistake on the client's side, such as a missing page (404), and 5xx a failure on the server.",
+   "line": 187
+  },
+  {
+   "t": "p",
+   "text": "Each line gets a little smaller and more focused. That is the working method: **build it one stage at a time, run it after every `|`, and only add the next stage when the output looks right.**"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Pipeline stages: the toolbox you pipe through",
+   "id": "toolbox",
+   "line": 189
+  },
+  {
+   "t": "p",
+   "text": "Nearly every pipeline is built from a few types of stage. The table maps each type to the tools that do the job. The next chapter, [The Text-Processing Toolkit](#text), covers the tools that work on text in depth.",
+   "line": 191
+  },
+  {
+   "t": "table",
+   "head": [
+    "Role",
+    "Tools",
+    "What it does to the stream"
+   ],
+   "rows": [
+    [
+     "Produce",
+     "`cat` `ls` `ping` `curl` `find` `ps` `netstat`",
+     "creates the first lines of data"
+    ],
+    [
+     "Filter",
+     "`grep` `head` `tail` `awk '/re/'`",
+     "keeps some lines, drops the rest"
+    ],
+    [
+     "Extract",
+     "`cut` `awk '{print $N}'` `sed` `tr`",
+     "keeps part of each line"
+    ],
+    [
+     "Order",
+     "`sort`",
+     "reorders lines (needed before `uniq`)"
+    ],
+    [
+     "Collapse",
+     "`uniq -c` `sort -u`",
+     "merges repeated lines, optionally counting them"
+    ],
+    [
+     "Count",
+     "`wc -l` `awk '{s+=$1} END {print s}'`",
+     "turns many lines into one number"
+    ],
+    [
+     "Branch",
+     "`tee`",
+     "copies the stream to a file and passes it on"
+    ],
+    [
+     "Convert",
+     "`xargs` `$( )` `<( )`",
+     "turns output into arguments or into a file"
+    ]
+   ],
+   "title": "",
+   "line": 193
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "The five-stage recipe: produce, filter, extract, count, rank",
+   "id": "the-five-stage-recipe",
+   "line": 205
+  },
+  {
+   "t": "p",
+   "text": "Most \"how many\", \"which\" and \"how often\" questions about log data fit one shape: **produce → filter → extract → count → rank.**",
+   "line": 207
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ grep -c ' 404 ' access.log\n11\n$ grep ' 404 ' access.log | awk '{print $7}' | sort | uniq -c | sort -rn | head -3\n   4 /wp-login.php\n   3 /api/v1/users\n   3 /admin",
+   "line": 209
+  },
+  {
+   "t": "p",
+   "text": "Read the second command aloud: *find the 404 lines, take the requested path (field 7), sort so that identical paths touch, count each run of identical paths, rank by count from highest to lowest, keep the top three.* `grep -c` in the first command counts the matching lines instead of printing them.",
+   "line": 215
+  },
+  {
+   "t": "p",
+   "text": "Three of the stages are new. `awk '{print $7}'` prints the seventh field of each line, with fields separated by runs of spaces or tabs; the next chapter explains `awk` properly. `uniq -c` merges a run of identical lines into one and puts their number in front. `sort -rn` sorts numerically (`-n`) and in reverse (`-r`), so the largest count comes first."
+  },
+  {
+   "t": "p",
+   "text": "The first `sort` exists only to make `uniq` work, because `uniq` merges **adjacent** duplicates."
+  },
+  {
+   "t": "callout",
+   "kind": "gotcha",
+   "title": "uniq only sees neighbours",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "`uniq` compares each line with the previous one. Without a `sort` in front, `a b a` stays `a b a`. If you see duplicate lines after `uniq`, you forgot to sort. `sort -u` does both jobs in one step when you do not need the counts.",
+     "line": 1
+    }
+   ],
+   "line": 217
+  },
+  {
+   "t": "widget",
+   "name": "pipelab",
+   "args": {},
+   "line": 220
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Padded counts: why the leading spaces?",
+   "id": "why-the-leading-spaces",
+   "line": 222
+  },
+  {
+   "t": "p",
+   "text": "On macOS, `uniq -c` and `wc` right-align their numbers with leading spaces. That is harmless to read but can break a comparison of text: `[[ $(wc -l < f) == 10 ]]` is false when the output is `      10`, while the arithmetic test `-eq 10` tolerates the spaces. Strip them with `tr -d ' '`, or let `awk` reprint the field: `awk '{print $1}'`.",
+   "line": 224
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "xargs, `$( )` and `<( )`: output as input",
+   "id": "handover",
+   "line": 226
+  },
+  {
+   "t": "p",
+   "text": "A pipe only works when the next program *reads stdin*. Plenty of commands want their data as **arguments** (`ls -l FILE...`, `kill PID...`, `rm FILE...`) or as a **file** (`diff A B`). Three adapters close the gap, and the table shows them beside the plain pipe:",
+   "line": 228
+  },
+  {
+   "t": "table",
+   "head": [
+    "You have...",
+    "The next command wants...",
+    "Use",
+    "Example"
+   ],
+   "rows": [
+    [
+     "output lines",
+     "stdin",
+     "`|`",
+     "`ps aux | grep Safari`"
+    ],
+    [
+     "output lines",
+     "arguments",
+     "`xargs`",
+     "`find . -name '*.tmp' | xargs rm`"
+    ],
+    [
+     "one short result",
+     "one argument, inline",
+     "`$( )`",
+     "`cd $(dirname {{path}})`"
+    ],
+    [
+     "output of a command",
+     "a file name",
+     "`<( )`",
+     "`diff <(sort a.txt) <(sort b.txt)`"
+    ]
+   ],
+   "title": "",
+   "line": 230
+  },
+  {
+   "t": "p",
+   "text": "`xargs` reads items from stdin and runs a command with those items as its arguments, as many per call as fit. It splits its input on whitespace, so a file name with a space in it becomes two arguments. Quotes have a meaning of their own there, so a file name with an apostrophe can stop it with an error. For file names, let `find` separate them with NUL bytes and tell `xargs` to expect them: `find . -name '*.tmp' -print0 | xargs -0 rm`."
+  },
+  {
+   "t": "p",
+   "text": "Three options of `xargs` cover most other needs. `-n 1` runs the command once per item. `-I {}` replaces `{}` in the command with each input line, one call per line. `-t` prints each command to stderr before it runs, which helps when a pipeline misbehaves."
+  },
+  {
+   "t": "p",
+   "text": "**Command substitution**, `$( )`, runs the inner command first and pastes its output, minus trailing newlines, into the outer command line. Unquoted, the result is split into words on whitespace. Put double quotes around it, as in `ls -l \"$(pwd)\"`, when the result may contain spaces."
+  },
+  {
+   "t": "p",
+   "text": "**Process substitution**, `<( )`, runs a command and gives its output to another command as a file name, such as `/dev/fd/11`. Use it when a command wants files, as `diff` and `comm` do: `diff <(sort a.txt) <(sort b.txt)` compares two sorted lists without temporary files."
+  },
+  {
+   "t": "p",
+   "text": "To keep a copy of the data at some point in a pipeline, insert `tee`. It writes the stream to a file and passes it on unchanged: `grep ' 404 ' access.log | tee not-found.txt | wc -l` saves the matching lines and still counts them. `tee` replaces what the file held; `tee -a` adds to the end instead. The cards of these four are in [Handing output to other commands](#pipes/ref-handover)."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Exit status and control operators",
+   "id": "control",
+   "line": 325
+  },
+  {
+   "t": "p",
+   "text": "Every command finishes with an **exit status**: a number from 0 to 255 that the shell stores in `$?`. **Zero means success; anything else means failure.** Which number stands for which failure is up to the program, but these are common:",
+   "line": 327
+  },
+  {
+   "t": "table",
+   "head": [
+    "Status",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "0",
+     "Success"
+    ],
+    [
+     "1",
+     "General failure (for `grep`: no lines matched)"
+    ],
+    [
+     "2",
+     "Misuse of the command, such as an invalid option"
+    ],
+    [
+     "126",
+     "The file was found but is not executable"
+    ],
+    [
+     "127",
+     "Command not found"
+    ],
+    [
+     "130",
+     "Interrupted with [[⌃C]] (128 + signal 2)"
+    ]
+   ],
+   "title": "",
+   "line": 836
+  },
+  {
+   "t": "cmd",
+   "name": "echo $?",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Print the exit status of the previous command: 0 for success, non-zero for failure.",
+   "syntax": "command ; echo $?",
+   "how": [
+    {
+     "t": "p",
+     "text": "After every foreground command the shell stores its exit status in the special parameter `$?`. Because `echo $?` is itself a command, it sets `$?` again, so read the status immediately after the command you care about, or copy it first with `rc=$?`. Programs choose their codes, but a few are conventional, and the shell reserves some: 126 means found but not executable, 127 means command not found, and 128 plus N means killed by signal N, so 130 is [[⌃C]].",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "ps",
+    "printenv"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "A command that succeeds, and one that fails",
+     "code": "grep -q root /etc/passwd; echo $?\ngrep -q zzzzz /etc/passwd; echo $?",
+     "out": "0\n1",
+     "anat": null,
+     "line": 817
+    },
+    {
+     "kind": "ex",
+     "desc": "A command the shell cannot find",
+     "code": "nosuchcommand; echo $?",
+     "out": "zsh: command not found: nosuchcommand\n127",
+     "anat": null,
+     "line": 823
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print a verdict from the status",
+     "code": "grep -q {{pattern}} {{logfile}} && echo found || echo missing",
+     "out": "",
+     "anat": null,
+     "line": 828
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep the status for later, after printing something else",
+     "code": "ping -c 1 -t 2 {{host}} > /dev/null; rc=$?; echo \"ping exited with $rc\"",
+     "out": "",
+     "anat": null,
+     "line": 830
+    }
+   ],
+   "gotchas": [
+    "In a pipeline `$?` holds only the last command's status. zsh's `pipestatus` array has every stage, covered in [The status of a pipeline](#pipes/the-status-of-a-pipeline)."
+   ],
+   "notes": [],
+   "line": 810,
+   "id": "exit-status"
+  },
+  {
+   "t": "p",
+   "text": "The convention is older than the shell itself. The `if` of [Scripting](#scripting) is built on it, and so are `&&` and `||`. These two are **control operators**: symbols between commands that decide whether and when the next one runs. The table lists them with the other control operators and with the two ways to group commands:",
+   "line": 327
+  },
+  {
+   "t": "table",
+   "head": [
+    "Operator",
+    "Name",
+    "Right side runs when..."
+   ],
+   "rows": [
+    [
+     "`a ; b`",
+     "sequence",
+     "always, after `a` finishes"
+    ],
+    [
+     "`a && b`",
+     "AND",
+     "`a` succeeded (status 0)"
+    ],
+    [
+     "`a || b`",
+     "OR",
+     "`a` failed (non-zero status)"
+    ],
+    [
+     "`a &`",
+     "background",
+     "immediately; `a` keeps running in the background"
+    ],
+    [
+     "`( a; b )`",
+     "subshell",
+     "groups commands in a child shell, so `cd` and variable changes do not leak out"
+    ],
+    [
+     "`{ a; b; }`",
+     "group",
+     "groups commands in the current shell (needs the trailing `;` and the spaces)"
+    ]
+   ],
+   "title": "",
+   "line": 329
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {},
+   "code": "$ ls /nonexistent; echo \"status was $?\"\nls: /nonexistent: No such file or directory\nstatus was 1\n$ mkdir -p /tmp/demo && cd /tmp/demo && echo \"now in $PWD\"\nnow in /tmp/demo",
+   "line": 341
+  },
+  {
+   "t": "p",
+   "text": "In the second command each `&&` lets the next command run only if the one before it succeeded. If `mkdir` fails, `cd` never runs, and nothing happens in the wrong folder. `||` is the opposite: its right side runs only after a failure. When a line holds both, they have equal precedence and group from left to right."
+  },
+  {
+   "t": "cmd",
+   "name": "&& ||",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Run the next command only if the previous one succeeded (&&) or failed (||).",
+   "syntax": "command1 && command2        command1 || command2",
+   "how": [
+    {
+     "t": "p",
+     "text": "`&&` and `||` look at the exit status of the command to their left. They group left to right with equal precedence, short-circuit like boolean operators, and are the shell's cheapest conditionals. They also make scripts safe: `cd build && make` will not run `make` in the wrong directory when `cd` fails.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    ";",
+    "if"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Only continue if the directory was created",
+     "code": "mkdir {{newdir}} && cd {{newdir}}",
+     "out": "",
+     "anat": null,
+     "line": 375
+    },
+    {
+     "kind": "ex",
+     "desc": "Fall back to a message when a check fails",
+     "code": "ping -c 1 -t 2 {{host}} > /dev/null || echo \"{{host}} is unreachable\"",
+     "out": "",
+     "anat": null,
+     "line": 377
+    },
+    {
+     "kind": "pipe",
+     "desc": "Back up a file, then say so, but only if the copy worked",
+     "code": "cp {{file}} {{file}}.bak && echo \"saved {{file}}.bak\" | tee -a backup.log",
+     "out": "",
+     "anat": null,
+     "line": 379
+    }
+   ],
+   "gotchas": [
+    "`a && b || c` runs `c` when `a` fails *or* when `b` fails."
+   ],
+   "notes": [],
+   "line": 368,
+   "id": "op-and-or"
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "title": "a && b || c is not an if/else",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "`test -f {{file}} && echo yes || echo no` prints `no` when the file exists but `echo yes` itself fails (for example when stdout is closed). More importantly, `build && deploy || rollback` runs `rollback` when `deploy` fails, which may not be what you intended. For real branching use `if ...; then ...; else ...; fi`, covered in [Scripting](#scripting).",
+     "line": 1
+    }
+   ],
+   "line": 349
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "The status of a pipeline",
+   "id": "the-status-of-a-pipeline",
+   "line": 352
+  },
+  {
+   "t": "p",
+   "text": "By default a pipeline's exit status is the status of its **last** stage, so a failure early in the chain is invisible:",
+   "line": 354
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {},
+   "code": "$ false | true; echo $?\n0\n$ setopt pipefail\n$ false | true; echo $?\n1\n$ false | true; echo $pipestatus\n1 0",
+   "line": 356
+  },
+  {
+   "t": "p",
+   "text": "With `setopt pipefail` the status becomes that of the rightmost stage that failed. zsh's `pipestatus` array (bash calls it `PIPESTATUS`, in capitals) holds the status of every stage of the most recent pipeline, so you can see *which* stage failed. Put `setopt pipefail` at the top of any script that uses pipes.",
+   "line": 366
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Practice",
+   "id": "practice",
+   "line": 405
+  },
+  {
+   "t": "p",
+   "text": "Work through these in your own Terminal, inside `~/lab`. Try the exercise before opening the hint, and open the hint before the solution. Being stuck for a minute is the part that builds skill.",
+   "line": 407
+  },
+  {
+   "t": "exercise",
+   "id": "pipes-ex-split-the-streams",
+   "title": "Split the streams",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Run one command that lists `README.txt` **and** `nothing.txt` (which does not exist), sending the listing to `good.txt` and the error message to `bad.txt`. Then check that each file holds what you expect.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "You need two redirections on one command: one for fd 1, one for fd 2.",
+    "The operator for stderr is `2>`."
+   ],
+   "solution": "ls README.txt nothing.txt > good.txt 2> bad.txt\ncat good.txt\ncat bad.txt",
+   "why": [
+    {
+     "t": "p",
+     "text": "Redirections are independent and evaluated left to right. `> good.txt` rebinds fd 1 and `2> bad.txt` rebinds fd 2, so each stream goes to its own file.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "[[ -s good.txt && -s bad.txt ]] && echo \"OK: both files have content\"",
+   "stdin": "",
+   "page": "",
+   "line": 409
+  },
+  {
+   "t": "exercise",
+   "id": "pipes-ex-unique-visitors",
+   "title": "Unique visitors",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "How many *different* client IP addresses appear in `access.log`? Use a pipeline that ends in a single number.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "The client IP is the first whitespace-separated field on each line.",
+    "`awk '{print $1}'` prints field 1. Something must remove duplicates before you count."
+   ],
+   "solution": "awk '{print $1}' access.log | sort -u | wc -l",
+   "why": [
+    {
+     "t": "p",
+     "text": "`awk` extracts, `sort -u` sorts and drops duplicates in one step, `wc -l` counts the survivors. `sort | uniq | wc -l` gives the same answer with one more process.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 426
+  },
+  {
+   "t": "exercise",
+   "id": "pipes-ex-top-three-talkers",
+   "title": "Top three talkers",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Print the three client IPs that made the most requests, each preceded by its request count, biggest first.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "You need counts per IP, so think `uniq -c`, and `uniq` needs sorted input.",
+    "Sort the counts numerically in reverse (`sort -rn`) and keep the first three lines with `head`."
+   ],
+   "solution": "awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -3",
+   "why": [
+    {
+     "t": "p",
+     "text": "This is the classic *count-and-rank* idiom: `sort | uniq -c | sort -rn`. You will reuse it for status codes, paths, user agents and ports in later chapters.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 439
+  },
+  {
+   "t": "exercise",
+   "id": "pipes-ex-silence-the-noise",
+   "title": "Silence the noise",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Search your whole home folder for files whose name ends in `.log`, showing only the first 10 results and hiding every error message, such as \"Permission denied\" or \"Operation not permitted\".",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "The error messages travel on stderr (fd 2)."
+   ],
+   "solution": "find ~ -name '*.log' 2> /dev/null | head -10",
+   "why": [
+    {
+     "t": "p",
+     "text": "The shell connects the pipe first and then applies `2> /dev/null` to `find` alone. The error messages on fd 2 are thrown away, and only stdout flows into `head`. Without the redirection, the errors would interleave with your results on screen.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 452
+  },
+  {
+   "t": "exercise",
+   "id": "pipes-ex-arguments-from-output",
+   "title": "Arguments from output",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Show a long listing (`ls -l`) of only the three most recently modified entries in `~/lab`, in two different ways: once with `xargs`, once with `$( )`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`ls -t` sorts newest first. `head -3` keeps three names."
+   ],
+   "solution": "ls -t | head -3 | xargs ls -l\nls -l $(ls -t | head -3)",
+   "why": [
+    {
+     "t": "p",
+     "text": "`xargs` turns the three lines into arguments of `ls -l`; `$( )` pastes the same three names directly into the command line. Both break on file names that contain spaces. `find -print0 | xargs -0` is the robust form.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 464
+  },
+  {
+   "t": "exercise",
+   "id": "pipes-ex-which-stage-failed",
+   "title": "Which stage failed?",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Run a three-stage pipeline in which the *middle* command fails, then print the status of every stage on one line. Do it in a way that works in zsh.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "The command `false` always fails; `true` always succeeds.",
+    "zsh stores every stage's status in the `pipestatus` array."
+   ],
+   "solution": "true | false | true; echo $pipestatus",
+   "why": [
+    {
+     "t": "p",
+     "text": "`$?` reports only the last stage (0 here). `pipestatus` is a zsh array holding `0 1 0`, so the second stage is the culprit.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 477
+  },
+  {
+   "t": "checkpoint",
+   "id": "pipes-ch-streams-and-pipes-checkpoint",
+   "title": "Streams and pipes checkpoint",
+   "questions": [
+    {
+     "q": "Which operator captures only error messages in a file?",
+     "options": [
+      {
+       "text": "`> file`",
+       "ok": false
+      },
+      {
+       "text": "`2> file`",
+       "ok": true
+      },
+      {
+       "text": "`< file`",
+       "ok": false
+      },
+      {
+       "text": "`| file`",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "stderr is file descriptor 2, so `2>` redirects it. `>` is shorthand for `1>` (stdout only).",
+     "line": 492
+    },
+    {
+     "q": "What does `sort data.txt > data.txt` do?",
+     "options": [
+      {
+       "text": "Sorts the file in place",
+       "ok": false
+      },
+      {
+       "text": "Prints an error because the file is in use",
+       "ok": false
+      },
+      {
+       "text": "Empties the file, because the shell truncates it before sort reads it",
+       "ok": true
+      },
+      {
+       "text": "Appends the sorted lines",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "The shell performs the redirection first, truncating `data.txt` to zero bytes. `sort` then reads an empty file. With the zsh option `NO_CLOBBER` on, zsh refuses the command with `file exists: data.txt` instead, and the file keeps its lines.",
+     "line": 498
+    },
+    {
+     "q": "In `cmd 2>&1 > out.txt`, where does stderr go?",
+     "options": [
+      {
+       "text": "Into out.txt",
+       "ok": false
+      },
+      {
+       "text": "To the terminal",
+       "ok": true
+      },
+      {
+       "text": "Nowhere",
+       "ok": false
+      },
+      {
+       "text": "Into the next pipe",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "`2>&1` copies where fd 1 points *at that moment*: the terminal. Only afterwards does `> out.txt` move fd 1.",
+     "line": 504
+    },
+    {
+     "q": "Which construct lets `diff` compare the sorted output of two commands without temporary files?",
+     "options": [
+      {
+       "text": "`diff $(a) $(b)`",
+       "ok": false
+      },
+      {
+       "text": "`diff <(a | sort) <(b | sort)`",
+       "ok": true
+      },
+      {
+       "text": "`diff a | b`",
+       "ok": false
+      },
+      {
+       "text": "`diff a && b`",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Process substitution `<( )` presents each command's output as a file path that `diff` can open.",
+     "line": 510
+    },
+    {
+     "q": "Which `xargs` option lets you place each input line anywhere in the command using `{}`?",
+     "options": [],
+     "answers": [
+      "-I",
+      "-I {}"
+     ],
+     "why": "`-I {}` (any replacement string works) substitutes each line for the placeholder and runs the command once per line.",
+     "line": 516
+    },
+    {
+     "q": "Which exit status means \"command not found\"?",
+     "options": [],
+     "answers": [
+      "127"
+     ],
+     "why": "The shell uses 127 for a command that does not exist in `PATH` and 126 for a file that is found but not executable. 130 is a command killed with Ctrl-C.",
+     "line": 1007
+    },
+    {
+     "q": "A pipeline `false | true` reports status 0 in zsh. Which option makes it report the failure?",
+     "options": [
+      {
+       "text": "`setopt errexit`",
+       "ok": false
+      },
+      {
+       "text": "`setopt pipefail`",
+       "ok": true
+      },
+      {
+       "text": "`setopt nounset`",
+       "ok": false
+      },
+      {
+       "text": "`setopt noclobber`",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "`pipefail` makes the pipeline's status that of the rightmost command that failed. `pipestatus` shows every stage.",
+     "line": 520
+    }
+   ],
+   "line": 490
+  },
+  {
+   "t": "project",
+   "id": "pipes-pr-log-triage-kit",
+   "title": "Log triage kit",
+   "level": "core",
+   "time": 30,
+   "skills": [
+    "pipelines",
+    "redirection",
+    "tee"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Build three one-liners that you could run against any web-server log, and save the first two as a reusable zsh script. You will turn the script into a proper tool in [Scripting](#scripting).",
+     "line": 534
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 1: Rank the clients",
+     "id": "step-1-rank-the-clients",
+     "line": 536
+    },
+    {
+     "t": "p",
+     "text": "Write a pipeline that prints the top 5 client IPs with counts and saves the ranking to `top-ips.txt` while still showing it on screen.",
+     "line": 537
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "awk '{print $1}' {{logfile}} | sort | uniq -c | sort -rn | head -5 | tee top-ips.txt",
+     "line": 539
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 2: Histogram of status codes",
+     "id": "step-2-histogram-of-status-codes",
+     "line": 543
+    },
+    {
+     "t": "p",
+     "text": "Count how many responses each HTTP status code (field 9) got, most common first.",
+     "line": 544
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "awk '{print $9}' {{logfile}} | sort | uniq -c | sort -rn",
+     "line": 546
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 3: Suspicious probes",
+     "id": "step-3-suspicious-probes",
+     "line": 550
+    },
+    {
+     "t": "p",
+     "text": "List every request path that returned 401, 403 or 404 and was fetched by an IP that appears more than 10 times in total. Think in two stages: first build the list of busy IPs, then use `grep -F -f` or `awk` to keep lines from those IPs.",
+     "line": 551
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "awk '{print $1}' {{logfile}} | sort | uniq -c | awk '$1 > 10 {print $2}' > busy.txt\ngrep -F -w -f busy.txt {{logfile}} | awk '$9 ~ /^(401|403|404)$/ {print $1, $7, $9}' | sort | uniq -c | sort -rn | head",
+     "line": 553
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 4: Save it as a script",
+     "id": "step-4-save-it-as-a-script",
+     "line": 558
+    },
+    {
+     "t": "p",
+     "text": "Put the first two commands, the ranking and the histogram, in `triage.zsh`, make it executable and run it with `./triage.zsh`. The line `log=${1:?usage: triage.zsh LOGFILE}` stores the first argument in `log`, and stops the script with that message when you give none. [Shell Scripting](#scripting) explains the syntax.",
+     "line": 559
+    },
+    {
+     "t": "code",
+     "lang": "file",
+     "attrs": {
+      "name": "triage.zsh"
+     },
+     "code": "#!/bin/zsh\n# Usage: ./triage.zsh access.log\nsetopt pipefail\nlog=${1:?usage: triage.zsh LOGFILE}\necho \"== top clients ==\"\nawk '{print $1}' \"$log\" | sort | uniq -c | sort -rn | head -5\necho \"== status codes ==\"\nawk '{print $9}' \"$log\" | sort | uniq -c | sort -rn",
+     "line": 561
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "chmod +x triage.zsh && ./triage.zsh {{logfile}}",
+     "line": 572
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Stretch goals",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Add the probes of step 3 as a third section, and a fourth section that prints the five largest responses (field 10) with their paths. Accept a status code as a second argument (`${2:-404}`) and list the paths that returned it.",
+       "line": 1
+      }
+     ],
+     "line": 576
+    }
+   ],
+   "line": 528
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "Most of this chapter's cards, in the order of its sections; the others stand where the text uses them. They are for looking an operator or a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Redirecting streams",
+   "id": "ref-redirection"
   },
   {
    "t": "cmd",
@@ -304,7 +1356,7 @@
     {
      "kind": "ex",
      "desc": "Create an empty file, or empty an existing one",
-     "code": "> {{outfile}}",
+     "code": ": > {{outfile}}",
      "out": "",
      "anat": null,
      "line": 108
@@ -335,7 +1387,7 @@
    "how": [
     {
      "t": "p",
-     "text": "Same as `>` but the file is opened in append mode: existing contents stay, and every write lands at the current end of the file. This makes `>>` the right tool for logs and for building a file one command at a time.",
+     "text": "Same as `>` but the file is opened in append mode: existing contents stay, and every write lands at the current end of the file. This makes `>>` the right tool for logs and for building a file one command at a time. With zsh's `NO_CLOBBER` option on, `>>` refuses to create a file that does not exist yet; `>>|` creates it.",
      "line": 1
     }
    ],
@@ -375,7 +1427,7 @@
    "how": [
     {
      "t": "p",
-     "text": "The shell opens `file` for reading and points fd 0 at it, so the command behaves as if you had typed the file's contents. Many tools accept a filename argument instead (`sort ips.txt`), but `<` works for programs that only read stdin, and it keeps the filename out of the output: `wc -l < ips.txt` prints just a number, while `wc -l ips.txt` also prints the name.",
+     "text": "The shell opens `file` for reading and points fd 0 at it, so the command behaves as if you had typed the file's contents. Many tools accept a file name as an argument instead (`sort ips.txt`), but `<` works for programs that only read stdin, and it keeps the file name out of the output: `wc -l < ips.txt` prints just a number, while `wc -l ips.txt` also prints the name.",
      "line": 1
     }
    ],
@@ -456,244 +1508,63 @@
    "id": "op-dup-stderr"
   },
   {
-   "t": "h",
-   "level": 2,
-   "text": "Pipes: connecting stdout to stdin",
-   "id": "pipes",
-   "line": 158
-  },
-  {
-   "t": "p",
-   "text": "A pipe connects the stdout of one process directly to the stdin of the next. Nothing is written to disk. The kernel holds a small in-memory buffer (typically 16 to 64 KB) between the two processes.",
-   "line": 160
-  },
-  {
-   "t": "code",
-   "lang": "ascii",
-   "attrs": {},
-   "code": "  ┌──────────┐ stdout   ╔═══════════╗   stdin   ┌─────────┐  stdout   ╔═══════════╗   stdin   ┌─────────┐\n  │  cat     │────────▶ ║   pipe    ║ ────────▶ │  grep   │ ────────▶ ║   pipe    ║ ────────▶ │  wc -l  │ ──▶ screen\n  │access.log│          ║  (buffer) ║           │  404    │           ║  (buffer) ║           │         │\n  └──────────┘          ╚═══════════╝           └─────────┘           ╚═══════════╝           └─────────┘\n       ▲ stderr stays on the terminal: ───────────────────────────────────────────────────────────────────▶",
-   "line": 162
-  },
-  {
-   "t": "p",
-   "text": "Three facts explain almost every surprise you will meet:",
-   "line": 170
-  },
-  {
-   "t": "ul",
-   "items": [
-    {
-     "text": "**All stages start at once.** `cat | grep | wc` launches three processes simultaneously. Data flows through as it is produced, so `head` can stop a huge job early: once `head` has its lines it exits, the upstream program gets a \"broken pipe\" signal and stops too.",
-     "children": []
-    },
-    {
-     "text": "**The buffer applies back-pressure.** If the consumer is slow, the producer blocks when the buffer is full. A pipeline never uses more memory than one buffer per join, however large the data.",
-     "children": []
-    },
-    {
-     "text": "**Only stdout goes through.** Errors from any stage still print on your terminal, which is usually what you want. To send them down the pipe as well, use `2>&1 |` or zsh's `|&`.",
-     "children": []
-    }
-   ],
-   "line": 172
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Reading a pipeline",
-   "id": "reading-a-pipeline",
-   "line": 176
-  },
-  {
-   "t": "p",
-   "text": "Read left to right and ask of each `|`: *what shape is the data on this side?* A pipeline is a series of transformations, and you can inspect the data after any stage by cutting the pipeline there.",
-   "line": 178
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ cat access.log | head -3\n45.33.32.156 - - [07/Oct/2026:09:14:08 +0000] \"GET /api/v1/orders HTTP/1.1\" 404 782 \"-\" \"curl/8.4.0\"\n198.51.100.8 - - [07/Oct/2026:09:14:15 +0000] \"GET /images/logo.png HTTP/1.1\" 304 0 \"-\" \"Googlebot/2.1\"\n172.16.5.9 - - [07/Oct/2026:09:14:42 +0000] \"GET /.env HTTP/1.1\" 401 365 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)\"\n$ cat access.log | head -3 | cut -d' ' -f1\n45.33.32.156\n198.51.100.8\n172.16.5.9\n$ cat access.log | head -3 | cut -d' ' -f1,9\n45.33.32.156 404\n198.51.100.8 304\n172.16.5.9 401",
-   "line": 180
-  },
-  {
-   "t": "p",
-   "text": "Each line gets a little smaller and more focused. That is the working method: **build it one stage at a time, run it after every `|`, and only add the next stage when the output looks right.**",
-   "line": 187
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "The toolbox you pipe through",
-   "id": "toolbox",
-   "line": 189
-  },
-  {
-   "t": "p",
-   "text": "Nearly every pipeline is made of a few kinds of stages. Chapter [Text-processing toolkit](#text) covers each tool in depth; this table is the map.",
-   "line": 191
-  },
-  {
-   "t": "table",
-   "head": [
-    "Role",
-    "Tools",
-    "What it does to the stream"
-   ],
-   "rows": [
-    [
-     "Produce",
-     "`cat` `ls` `ping` `curl` `find` `ps` `netstat`",
-     "creates the first lines of data"
-    ],
-    [
-     "Filter",
-     "`grep` `head` `tail` `awk '/re/'`",
-     "keeps some lines, drops the rest"
-    ],
-    [
-     "Extract",
-     "`cut` `awk '{print $N}'` `sed` `tr`",
-     "keeps part of each line"
-    ],
-    [
-     "Order",
-     "`sort`",
-     "reorders lines (needed before `uniq`)"
-    ],
-    [
-     "Collapse",
-     "`uniq -c` `sort -u`",
-     "merges repeated lines, optionally counting them"
-    ],
-    [
-     "Count",
-     "`wc -l` `awk '{s+=$1} END {print s}'`",
-     "turns many lines into one number"
-    ],
-    [
-     "Branch",
-     "`tee`",
-     "copies the stream to a file and passes it on"
-    ],
-    [
-     "Convert",
-     "`xargs` `$( )` `<( )`",
-     "turns output into arguments or into a file"
-    ]
-   ],
-   "title": "",
-   "line": 193
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "The five-stage recipe",
-   "id": "the-five-stage-recipe",
-   "line": 205
-  },
-  {
-   "t": "p",
-   "text": "Most \"how many / which / how often\" questions about log data fit one shape: **produce → filter → extract → count → rank.**",
-   "line": 207
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ cd ~/lab\n$ grep -c ' 404 ' access.log\n11\n$ grep ' 404 ' access.log | awk '{print $7}' | sort | uniq -c | sort -rn | head -3\n   4 /wp-login.php\n   3 /api/v1/users\n   3 /admin",
-   "line": 209
-  },
-  {
-   "t": "p",
-   "text": "Read the second command aloud: *find the 404 lines, take the requested path (field 7), sort so identical paths touch, count each run of identical paths, rank by count descending, keep the top three.* The first `sort` exists only to make `uniq` work, because `uniq` merges **adjacent** duplicates.",
-   "line": 215
-  },
-  {
-   "t": "callout",
-   "kind": "gotcha",
-   "title": "uniq only sees neighbours",
-   "blocks": [
+   "t": "cmd",
+   "name": "<<",
+   "cat": "ops",
+   "os": "mac",
+   "sum": "Feed a block of literal text to a command's stdin (here-document), or a single string with <<<.",
+   "syntax": "command <<DELIM        (lines of text)        DELIM        command <<< \"string\"",
+   "how": [
     {
      "t": "p",
-     "text": "`uniq` compares each line with the previous one. Without a `sort` in front, `a b a` stays `a b a`. If you see duplicate lines after `uniq`, you forgot to sort. `sort -u` does both jobs in one step when you do not need the counts.",
+     "text": "A **here-document** reads the lines that follow, up to a line containing only the delimiter, and sends them to stdin. Quote the delimiter (`<<'EOF'`) to stop the shell from expanding `$variables` and `$( )` inside the text. A **here-string** (`<<<`) sends one string plus a newline, which is a tidy way to run a command on a variable without `echo ... |`.",
      "line": 1
     }
    ],
-   "line": 217
-  },
-  {
-   "t": "widget",
-   "name": "pipelab",
-   "args": {},
-   "line": 220
+   "tags": [],
+   "see": [
+    ">",
+    "tee"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Write a small config file in one command",
+     "code": "cat <<EOF > {{outfile}}\nhost={{host}}\nport={{port}}\nEOF",
+     "out": "",
+     "anat": null,
+     "line": 392
+    },
+    {
+     "kind": "ex",
+     "desc": "Run a command on a string",
+     "code": "tr a-z A-Z <<< \"{{text}}\"",
+     "out": "",
+     "anat": null,
+     "line": 397
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count the words in a variable",
+     "code": "wc -w <<< \"$PATH\"",
+     "out": "",
+     "anat": null,
+     "line": 399
+    }
+   ],
+   "gotchas": [
+    "With plain `<<EOF` the shell still expands `$HOME` and backticks inside the body. Use `<<'EOF'` when the text must stay literal, such as when generating another script."
+   ],
+   "notes": [],
+   "line": 385,
+   "id": "op-heredoc"
   },
   {
    "t": "h",
    "level": 3,
-   "text": "Why the leading spaces?",
-   "id": "why-the-leading-spaces",
-   "line": 222
-  },
-  {
-   "t": "p",
-   "text": "On macOS, `uniq -c` and `wc` right-align their numbers with leading spaces. That is harmless to read but can break string comparisons: `[[ $(wc -l < f) == 10 ]]` is false when the output is `      10`, while the arithmetic test `-eq 10` tolerates the spaces. Strip them with `tr -d ' '`, or let `awk` reprint the field: `awk '{print $1}'`.",
-   "line": 224
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Output as input: three ways to hand data over",
-   "id": "handover",
-   "line": 226
-  },
-  {
-   "t": "p",
-   "text": "A pipe only works when the next program *reads stdin*. Plenty of commands want their data as **arguments** (`ls -l FILE...`, `kill PID...`, `rm FILE...`) or as a **file** (`diff A B`). Shells give you three adapters:",
-   "line": 228
-  },
-  {
-   "t": "table",
-   "head": [
-    "You have...",
-    "The next command wants...",
-    "Use",
-    "Example"
-   ],
-   "rows": [
-    [
-     "output lines",
-     "stdin",
-     "`|`",
-     "`ps aux | grep Safari`"
-    ],
-    [
-     "output lines",
-     "arguments",
-     "`xargs`",
-     "`find . -name '*.tmp' | xargs rm`"
-    ],
-    [
-     "one short result",
-     "one argument, inline",
-     "`$( )`",
-     "`cd $(dirname {{path}})`"
-    ],
-    [
-     "output of a command",
-     "a file name",
-     "`<( )`",
-     "`diff <(sort a.txt) <(sort b.txt)`"
-    ]
-   ],
-   "title": "",
-   "line": 230
+   "text": "Handing output to other commands",
+   "id": "ref-handover"
   },
   {
    "t": "cmd",
@@ -980,787 +1851,18 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Exit codes and control operators",
-   "id": "control",
-   "line": 325
-  },
-  {
-   "t": "p",
-   "text": "Every command finishes with an **exit status**: a number from 0 to 255 that the shell stores in `$?`. **Zero means success; anything else means failure.** Which number stands for which failure is up to the program, but these are common:",
-   "line": 327
-  },
-  {
-   "t": "table",
-   "head": [
-    "Status",
-    "Meaning"
-   ],
-   "rows": [
-    [
-     "0",
-     "Success"
-    ],
-    [
-     "1",
-     "General failure (for `grep`: no lines matched)"
-    ],
-    [
-     "2",
-     "Misuse of the command, such as an invalid option"
-    ],
-    [
-     "126",
-     "The file was found but is not executable"
-    ],
-    [
-     "127",
-     "Command not found"
-    ],
-    [
-     "130",
-     "Interrupted with [[⌃C]] (128 + signal 2)"
-    ]
-   ],
-   "title": "",
-   "line": 836
-  },
-  {
-   "t": "cmd",
-   "name": "echo $?",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Print the exit status of the previous command: 0 for success, non-zero for failure.",
-   "syntax": "command ; echo $?",
-   "how": [
-    {
-     "t": "p",
-     "text": "After every foreground command the shell stores its exit status in the special parameter `$?`. Because `echo $?` is itself a command, it sets `$?` again, so read the status immediately after the command you care about, or copy it first with `rc=$?`. Programs choose their codes, but a few are conventional, and the shell reserves some: 126 means found but not executable, 127 means command not found, and 128 plus N means killed by signal N, so 130 is [[⌃C]].",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "ps",
-    "printenv"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "A command that succeeds, and one that fails",
-     "code": "grep -q root /etc/passwd; echo $?\ngrep -q zzzzz /etc/passwd; echo $?",
-     "out": "0\n1",
-     "anat": null,
-     "line": 817
-    },
-    {
-     "kind": "ex",
-     "desc": "A command the shell cannot find",
-     "code": "nosuchcommand; echo $?",
-     "out": "zsh: command not found: nosuchcommand\n127",
-     "anat": null,
-     "line": 823
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print a verdict from the status",
-     "code": "grep -q {{pattern}} {{logfile}} && echo found || echo missing",
-     "out": "",
-     "anat": null,
-     "line": 828
-    },
-    {
-     "kind": "pipe",
-     "desc": "Keep the status for later, after printing something else",
-     "code": "ping -c 1 -t 2 {{host}} > /dev/null; rc=$?; echo \"ping exited with $rc\"",
-     "out": "",
-     "anat": null,
-     "line": 830
-    }
-   ],
-   "gotchas": [
-    "In a pipeline `$?` holds only the last command's status. zsh's `pipestatus` array has every stage, covered in [The status of a pipeline](#pipes/the-status-of-a-pipeline)."
-   ],
-   "notes": [],
-   "line": 810,
-   "id": "exit-status"
-  },
-  {
-   "t": "p",
-   "text": "The convention is older than the shell itself. The `if` of [Scripting](#scripting) is built on it, and so are the control operators:",
-   "line": 327
-  },
-  {
-   "t": "table",
-   "head": [
-    "Operator",
-    "Name",
-    "Right side runs when..."
-   ],
-   "rows": [
-    [
-     "`a ; b`",
-     "sequence",
-     "always, after `a` finishes"
-    ],
-    [
-     "`a && b`",
-     "AND",
-     "`a` succeeded (status 0)"
-    ],
-    [
-     "`a || b`",
-     "OR",
-     "`a` failed (non-zero status)"
-    ],
-    [
-     "`a &`",
-     "background",
-     "immediately; `a` keeps running in the background"
-    ],
-    [
-     "`( a; b )`",
-     "subshell",
-     "groups commands in a child shell, so `cd` and variable changes do not leak out"
-    ],
-    [
-     "`{ a; b; }`",
-     "group",
-     "groups commands in the current shell (needs the trailing `;` and the spaces)"
-    ]
-   ],
-   "title": "",
-   "line": 329
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {},
-   "code": "$ ls /nonexistent; echo \"status was $?\"\nls: /nonexistent: No such file or directory\nstatus was 1\n$ mkdir -p /tmp/demo && cd /tmp/demo && echo \"now in $PWD\"\nnow in /tmp/demo",
-   "line": 341
-  },
-  {
-   "t": "callout",
-   "kind": "warn",
-   "title": "a && b || c is not an if/else",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "`test -f {{file}} && echo yes || echo no` prints `no` when the file exists but `echo yes` itself fails (for example when stdout is closed). More importantly, `build && deploy || rollback` runs `rollback` when `deploy` fails, which may not be what you intended. For real branching use `if ...; then ...; else ...; fi`, covered in [Scripting](#scripting).",
-     "line": 1
-    }
-   ],
-   "line": 349
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "The status of a pipeline",
-   "id": "the-status-of-a-pipeline",
-   "line": 352
-  },
-  {
-   "t": "p",
-   "text": "By default a pipeline's exit status is the status of its **last** stage, so a failure early in the chain is invisible:",
-   "line": 354
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {},
-   "code": "$ false | true; echo $?\n0\n$ setopt pipefail\n$ false | true; echo $?\n1\n$ false | true; echo $pipestatus\n1 0",
-   "line": 356
-  },
-  {
-   "t": "p",
-   "text": "With `setopt pipefail` the status becomes that of the rightmost stage that failed. zsh's `pipestatus` array (bash calls it `PIPESTATUS`, upper-case) holds every stage's status for the most recent pipeline, so you can see *which* stage failed. Put `setopt pipefail` at the top of any script that uses pipes.",
-   "line": 366
-  },
-  {
-   "t": "cmd",
-   "name": "&& ||",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Run the next command only if the previous one succeeded (&&) or failed (||).",
-   "syntax": "command1 && command2        command1 || command2",
-   "how": [
-    {
-     "t": "p",
-     "text": "`&&` and `||` look at the exit status of the command to their left. They group left to right with equal precedence, short-circuit like boolean operators, and are the shell's cheapest conditionals. They also make scripts safe: `cd build && make` will not run `make` in the wrong directory when `cd` fails.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    ";",
-    "if"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Only continue if the directory was created",
-     "code": "mkdir {{newdir}} && cd {{newdir}}",
-     "out": "",
-     "anat": null,
-     "line": 375
-    },
-    {
-     "kind": "ex",
-     "desc": "Fall back to a message when a check fails",
-     "code": "ping -c 1 -t 2 {{host}} > /dev/null || echo \"{{host}} is unreachable\"",
-     "out": "",
-     "anat": null,
-     "line": 377
-    },
-    {
-     "kind": "pipe",
-     "desc": "Back up a file, then say so, but only if the copy worked",
-     "code": "cp {{file}} {{file}}.bak && echo \"saved {{file}}.bak\" | tee -a backup.log",
-     "out": "",
-     "anat": null,
-     "line": 379
-    }
-   ],
-   "gotchas": [
-    "`a && b || c` runs `c` when `a` fails *or* when `b` fails."
-   ],
-   "notes": [],
-   "line": 368,
-   "id": "op-and-or"
-  },
-  {
-   "t": "cmd",
-   "name": "<<",
-   "cat": "ops",
-   "os": "mac",
-   "sum": "Feed a block of literal text to a command's stdin (here-document), or a single string with <<<.",
-   "syntax": "command <<DELIM        (lines of text)        DELIM        command <<< \"string\"",
-   "how": [
-    {
-     "t": "p",
-     "text": "A **here-document** reads the lines that follow, up to a line containing only the delimiter, and sends them to stdin. Quote the delimiter (`<<'EOF'`) to stop the shell from expanding `$variables` and `$( )` inside the text. A **here-string** (`<<<`) sends one string plus a newline, which is a tidy way to run a command on a variable without `echo ... |`.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    ">",
-    "tee"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Write a small config file in one command",
-     "code": "cat <<EOF > {{outfile}}\nhost={{host}}\nport={{port}}\nEOF",
-     "out": "",
-     "anat": null,
-     "line": 392
-    },
-    {
-     "kind": "ex",
-     "desc": "Run a command on a string",
-     "code": "tr a-z A-Z <<< \"{{text}}\"",
-     "out": "",
-     "anat": null,
-     "line": 397
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count the words in a variable",
-     "code": "wc -w <<< \"$PATH\"",
-     "out": "",
-     "anat": null,
-     "line": 399
-    }
-   ],
-   "gotchas": [
-    "With plain `<<EOF` the shell still expands `$HOME` and backticks inside the body. Use `<<'EOF'` when the text must stay literal, such as when generating another script."
-   ],
-   "notes": [],
-   "line": 385,
-   "id": "op-heredoc"
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Practice",
-   "id": "practice",
-   "line": 405
-  },
-  {
-   "t": "p",
-   "text": "Work through these in your own Terminal, inside `~/lab`. Try the exercise before opening the hint, and open the hint before the solution. Being stuck for a minute is the part that builds skill.",
-   "line": 407
-  },
-  {
-   "t": "exercise",
-   "id": "pipes-ex-split-the-streams",
-   "title": "Split the streams",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Run one command that lists `README.txt` **and** `nothing.txt` (which does not exist), sending the listing to `good.txt` and the error message to `bad.txt`. Then check that each file holds what you expect.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "You need two redirections on one command: one for fd 1, one for fd 2.",
-    "The operator for stderr is `2>`."
-   ],
-   "solution": "ls README.txt nothing.txt > good.txt 2> bad.txt\ncat good.txt\ncat bad.txt",
-   "why": [
-    {
-     "t": "p",
-     "text": "Redirections are independent and evaluated left to right. `> good.txt` rebinds fd 1 and `2> bad.txt` rebinds fd 2, so each stream goes to its own file.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "[[ -s good.txt && -s bad.txt ]] && echo \"OK: both files have content\"",
-   "stdin": "",
-   "page": "",
-   "line": 409
-  },
-  {
-   "t": "exercise",
-   "id": "pipes-ex-unique-visitors",
-   "title": "Unique visitors",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "How many *different* client IP addresses appear in `access.log`? Use a pipeline that ends in a single number.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "The client IP is the first whitespace-separated field on each line.",
-    "`awk '{print $1}'` prints field 1. Something must remove duplicates before you count."
-   ],
-   "solution": "awk '{print $1}' access.log | sort -u | wc -l",
-   "why": [
-    {
-     "t": "p",
-     "text": "`awk` extracts, `sort -u` sorts and drops duplicates in one step, `wc -l` counts the survivors. `sort | uniq | wc -l` gives the same answer with one more process.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 426
-  },
-  {
-   "t": "exercise",
-   "id": "pipes-ex-top-three-talkers",
-   "title": "Top three talkers",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Print the three client IPs that made the most requests, each preceded by its request count, biggest first.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "You need counts per IP, so think `uniq -c`, and `uniq` needs sorted input.",
-    "Sort the counts numerically in reverse (`sort -rn`) and keep the first three lines with `head`."
-   ],
-   "solution": "awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -3",
-   "why": [
-    {
-     "t": "p",
-     "text": "This is the classic *count-and-rank* idiom: `sort | uniq -c | sort -rn`. You will reuse it for status codes, paths, user agents and ports in later chapters.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 439
-  },
-  {
-   "t": "exercise",
-   "id": "pipes-ex-silence-the-noise",
-   "title": "Silence the noise",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Search your whole home folder for files whose name ends in `.log`, showing only the first 10 results and hiding every \"Permission denied\" message.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "The permission errors travel on stderr (fd 2)."
-   ],
-   "solution": "find ~ -name '*.log' 2> /dev/null | head -10",
-   "why": [
-    {
-     "t": "p",
-     "text": "`2> /dev/null` discards fd 2 before the pipe is set up, so only stdout flows into `head`. Without it, the errors would interleave with your results on screen.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 452
-  },
-  {
-   "t": "exercise",
-   "id": "pipes-ex-arguments-from-output",
-   "title": "Arguments from output",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Show a long listing (`ls -l`) of only the three most recently modified entries in `~/lab`, in two different ways: once with `xargs`, once with `$( )`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`ls -t` sorts newest first. `head -3` keeps three names."
-   ],
-   "solution": "ls -t | head -3 | xargs ls -l\nls -l $(ls -t | head -3)",
-   "why": [
-    {
-     "t": "p",
-     "text": "`xargs` turns the three lines into arguments of `ls -l`; `$( )` pastes the same three names directly into the command line. Both break on file names that contain spaces. `find -print0 | xargs -0` is the robust form.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 464
-  },
-  {
-   "t": "exercise",
-   "id": "pipes-ex-which-stage-failed",
-   "title": "Which stage failed?",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Run a three-stage pipeline in which the *middle* command fails, then print the status of every stage on one line. Do it in a way that works in zsh.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "The command `false` always fails; `true` always succeeds.",
-    "zsh stores every stage's status in the `pipestatus` array."
-   ],
-   "solution": "true | false | true; echo $pipestatus",
-   "why": [
-    {
-     "t": "p",
-     "text": "`$?` reports only the last stage (0 here). `pipestatus` is a zsh array holding `0 1 0`, so the second stage is the culprit.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 477
-  },
-  {
-   "t": "checkpoint",
-   "id": "pipes-ch-streams-and-pipes-checkpoint",
-   "title": "Streams and pipes checkpoint",
-   "questions": [
-    {
-     "q": "Which operator captures only error messages in a file?",
-     "options": [
-      {
-       "text": "`> file`",
-       "ok": false
-      },
-      {
-       "text": "`2> file`",
-       "ok": true
-      },
-      {
-       "text": "`< file`",
-       "ok": false
-      },
-      {
-       "text": "`| file`",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "stderr is file descriptor 2, so `2>` redirects it. `>` is shorthand for `1>` (stdout only).",
-     "line": 492
-    },
-    {
-     "q": "What does `sort data.txt > data.txt` do?",
-     "options": [
-      {
-       "text": "Sorts the file in place",
-       "ok": false
-      },
-      {
-       "text": "Prints an error because the file is in use",
-       "ok": false
-      },
-      {
-       "text": "Empties the file, because the shell truncates it before sort reads it",
-       "ok": true
-      },
-      {
-       "text": "Appends the sorted lines",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "The shell performs the redirection first, truncating `data.txt` to zero bytes. `sort` then reads an empty file.",
-     "line": 498
-    },
-    {
-     "q": "In `cmd 2>&1 > out.txt`, where does stderr go?",
-     "options": [
-      {
-       "text": "Into out.txt",
-       "ok": false
-      },
-      {
-       "text": "To the terminal",
-       "ok": true
-      },
-      {
-       "text": "Nowhere",
-       "ok": false
-      },
-      {
-       "text": "Into the next pipe",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "`2>&1` copies where fd 1 points *at that moment*: the terminal. Only afterwards does `> out.txt` move fd 1.",
-     "line": 504
-    },
-    {
-     "q": "Which construct lets `diff` compare the sorted output of two commands without temporary files?",
-     "options": [
-      {
-       "text": "`diff $(a) $(b)`",
-       "ok": false
-      },
-      {
-       "text": "`diff <(a | sort) <(b | sort)`",
-       "ok": true
-      },
-      {
-       "text": "`diff a | b`",
-       "ok": false
-      },
-      {
-       "text": "`diff a && b`",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Process substitution `<( )` presents each command's output as a file path that `diff` can open.",
-     "line": 510
-    },
-    {
-     "q": "Which `xargs` flag lets you place each input line anywhere in the command using `{}`?",
-     "options": [],
-     "answers": [
-      "-I",
-      "-I {}"
-     ],
-     "why": "`-I {}` (any replacement string works) substitutes each line for the placeholder and runs the command once per line.",
-     "line": 516
-    },
-    {
-     "q": "Which exit status means \"command not found\"?",
-     "options": [],
-     "answers": [
-      "127"
-     ],
-     "why": "The shell uses 127 for a command that does not exist in `PATH` and 126 for a file that is found but not executable. 130 is a command killed with Ctrl-C.",
-     "line": 1007
-    },
-    {
-     "q": "A pipeline `false | true` reports status 0 in zsh. Which option makes it report the failure?",
-     "options": [
-      {
-       "text": "`setopt errexit`",
-       "ok": false
-      },
-      {
-       "text": "`setopt pipefail`",
-       "ok": true
-      },
-      {
-       "text": "`setopt nounset`",
-       "ok": false
-      },
-      {
-       "text": "`setopt noclobber`",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "`pipefail` makes the pipeline's status that of the rightmost command that failed. `pipestatus` shows every stage.",
-     "line": 520
-    }
-   ],
-   "line": 490
-  },
-  {
-   "t": "project",
-   "id": "pipes-pr-log-triage-kit",
-   "title": "Log triage kit",
-   "level": "core",
-   "time": 30,
-   "skills": [
-    "pipelines",
-    "redirection",
-    "tee",
-    "xargs"
-   ],
-   "blocks": [
-    {
-     "t": "p",
-     "text": "Build three one-liners that you could run against any web-server log, and save them as a reusable zsh script. You will turn the script into a proper tool in [Scripting](#scripting).",
-     "line": 534
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 1: Rank the clients",
-     "id": "step-1-rank-the-clients",
-     "line": 536
-    },
-    {
-     "t": "p",
-     "text": "Write a pipeline that prints the top 5 client IPs with counts and saves the ranking to `top-ips.txt` while still showing it on screen.",
-     "line": 537
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "awk '{print $1}' {{logfile}} | sort | uniq -c | sort -rn | head -5 | tee top-ips.txt",
-     "line": 539
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 2: Histogram of status codes",
-     "id": "step-2-histogram-of-status-codes",
-     "line": 543
-    },
-    {
-     "t": "p",
-     "text": "Count how many responses each HTTP status code (field 9) got, most common first.",
-     "line": 544
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "awk '{print $9}' {{logfile}} | sort | uniq -c | sort -rn",
-     "line": 546
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 3: Suspicious probes",
-     "id": "step-3-suspicious-probes",
-     "line": 550
-    },
-    {
-     "t": "p",
-     "text": "List every request path that returned 401, 403 or 404 and was fetched by an IP that appears more than 10 times in total. Think in two stages: first build the list of busy IPs, then use `grep -F -f` or `awk` to keep lines from those IPs.",
-     "line": 551
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "awk '{print $1}' {{logfile}} | sort | uniq -c | awk '$1 > 10 {print $2}' > busy.txt\ngrep -F -w -f busy.txt {{logfile}} | awk '$9 ~ /^(401|403|404)$/ {print $1, $7, $9}' | sort | uniq -c | sort -rn | head",
-     "line": 553
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 4: Save it as a script",
-     "id": "step-4-save-it-as-a-script",
-     "line": 558
-    },
-    {
-     "t": "p",
-     "text": "Put the three commands in `triage.zsh`, make it executable and run it with `./triage.zsh`.",
-     "line": 559
-    },
-    {
-     "t": "code",
-     "lang": "file",
-     "attrs": {
-      "name": "triage.zsh"
-     },
-     "code": "#!/bin/zsh\n# Usage: ./triage.zsh access.log\nsetopt pipefail\nlog=${1:?usage: triage.zsh LOGFILE}\necho \"== top clients ==\"\nawk '{print $1}' \"$log\" | sort | uniq -c | sort -rn | head -5\necho \"== status codes ==\"\nawk '{print $9}' \"$log\" | sort | uniq -c | sort -rn",
-     "line": 561
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "chmod +x triage.zsh && ./triage.zsh {{logfile}}",
-     "line": 572
-    },
-    {
-     "t": "callout",
-     "kind": "tip",
-     "title": "Stretch goals",
-     "blocks": [
-      {
-       "t": "p",
-       "text": "Add a fourth section that prints the five largest responses (field 10) with their paths. Accept a status code as a second argument (`${2:-404}`) and list the paths that returned it.",
-       "line": 1
-      }
-     ],
-     "line": 576
-    }
-   ],
-   "line": 528
-  },
-  {
-   "t": "h",
-   "level": 2,
    "text": "Try it in the practice terminal",
    "id": "sim",
    "line": 580
   },
   {
    "t": "p",
-   "text": "The terminal below is a **simulation** that runs entirely in this page, with the same files as your `~/lab`. It supports the commands in this chapter, so you can experiment without risk. Missions check your *output*, not your exact command, so any correct pipeline passes.",
+   "text": "The terminal below is a **simulation** that runs entirely in this page, with the same files as your `~/lab`, so you can experiment without risk. It knows pipes, `>`, `>>`, `<`, `2>`, `&>`, `|&`, `<<<`, `$( )`, `<( )`, `xargs`, `tee`, `$?`, `&&` and `||`. Missions check your *output*, not your exact command, so any correct pipeline passes.",
    "line": 582
+  },
+  {
+   "t": "p",
+   "text": "Some things from this chapter need your own Terminal. The simulation does not know here-documents (`<<`), `>|`, `find -print0` or `$pipestatus`, and `setopt` has no effect in it, so `pipefail` and `NO_CLOBBER` do nothing. It also does not follow the order of redirections: there, `> file 2>&1` leaves the errors on the screen, `2>&1 > file` puts them in the file, and `sort data.txt > data.txt` does not empty the file. Try these three in Terminal, in a scratch folder."
   },
   {
    "t": "widget",
@@ -1772,8 +1874,14 @@
    "line": 584
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next"
+  },
+  {
    "t": "p",
-   "text": "**Next:** [The Text-Processing Toolkit](#text) goes deep on the tools this chapter only named in its toolbox table: grep, sort, sed, awk, jq and friends, so the pipelines you can now wire together can reshape any text into the answer you need.",
+   "text": "You can now wire commands together, keep their errors apart and check whether each stage succeeded. Many of the tools inside those pipelines were only named in the toolbox table. Next, [The Text-Processing Toolkit](#text) goes deep on them: grep, sort, sed, awk, jq and friends. With them, the pipelines you can now build can reshape any text into the answer you need.",
    "line": 586
   }
  ],

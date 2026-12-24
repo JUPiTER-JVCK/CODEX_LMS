@@ -674,7 +674,7 @@
     "sim": true,
     "filled": true
    },
-   "code": "$ cd ~/lab\n$ find . -name '*.log' -type f\n./access.log\n./data/archive/old.log\n./data/delta.log\n./data/gamma.log\n./ping.log\n$ find . -type f -size +1k\n./access.log\n./scan.txt\n$ find . -name '*.log' -exec wc -l {} +\n     120 ./access.log\n       1 ./data/archive/old.log\n       3 ./data/delta.log\n       4 ./data/gamma.log\n      15 ./ping.log\n     143 total\n$ find . -type f -exec wc -c {} + | sort -rn | head -4\n   17397 total\n   13163 ./access.log\n    1153 ./scan.txt\n     798 ./ping.log",
+   "code": "$ cd ~/lab\n$ find . -name '*.log' -type f\n./access.log\n./data/archive/old.log\n./data/delta.log\n./data/gamma.log\n./ping.log\n$ find . -type f -size +1k\n./access.log\n./scan.txt\n./sec/auth.txt\n./sec/dns.txt\n./sec/zone.txt\n$ find . -name '*.log' -exec wc -l {} +\n     120 ./access.log\n       1 ./data/archive/old.log\n       3 ./data/delta.log\n       4 ./data/gamma.log\n      15 ./ping.log\n     143 total\n$ find . -type f -exec wc -c {} + | sort -rn | head -4\n   32470 total\n   13163 ./access.log\n    9060 ./sec/auth.txt\n    2838 ./sec/dns.txt",
    "line": 591
   },
   {
@@ -1215,7 +1215,7 @@
     "sim": true,
     "filled": true
    },
-   "code": "$ cd ~/lab\n$ find . -type f | wc -l\n      14\n$ find . -name '*.log' -exec wc -l {} + | sort -rn | head -3\n     143 total\n     120 ./access.log\n      15 ./ping.log\n$ ls -lS data | head -3\ntotal 40\n-rw-r--r--  1 learner  staff  155 Sep 14 10:22 gamma.log\n-rw-r--r--  1 learner  staff  149 Sep 14 10:22 delta.log\n$ du -sh data\n24K\tdata",
+   "code": "$ cd ~/lab\n$ find . -type f | wc -l\n      21\n$ find . -name '*.log' -exec wc -l {} + | sort -rn | head -3\n     143 total\n     120 ./access.log\n      15 ./ping.log\n$ ls -lS data | head -3\ntotal 40\n-rw-r--r--  1 learner  staff  155 Sep 14 10:22 gamma.log\n-rw-r--r--  1 learner  staff  149 Sep 14 10:22 delta.log\n$ du -sh data\n24K\tdata",
    "line": 1136
   },
   {
@@ -1648,7 +1648,7 @@
      "t": "code",
      "lang": "sh",
      "attrs": {},
-     "code": "cd ~/lab\nfind . -type f ! -name '.DS_Store' | sort | head -20\ndu -sh .",
+     "code": "cd ~/lab\nfind . -type f ! -name '.DS_Store' | sort\ndu -sh .",
      "line": 1367
     },
     {
@@ -1700,7 +1700,7 @@
      "t": "code",
      "lang": "sh",
      "attrs": {},
-     "code": "shasum -c lab-$stamp.tgz.sha256\nrm -rf /tmp/lab-restore && mkdir -p /tmp/lab-restore\ntar -xzf lab-$stamp.tgz -C /tmp/lab-restore\ndiff -r --exclude backups ~/lab /tmp/lab-restore && echo \"restore matches\"",
+     "code": "shasum -c lab-$stamp.tgz.sha256\nrm -rf /tmp/lab-restore && mkdir -p /tmp/lab-restore\ntar -xzf lab-$stamp.tgz -C /tmp/lab-restore\ndiff -r --exclude backups --exclude .DS_Store ~/lab /tmp/lab-restore && echo \"restore matches\"",
      "line": 1397
     },
     {
@@ -1710,7 +1710,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Put the four steps into a `backup.zsh` script with `setopt pipefail`, take the source folder as an argument, and keep only the newest five archives with `ls -t lab-*.tgz | tail -n +6 | xargs rm -f`. You will do this properly in [Scripting](#scripting).",
+       "text": "Put the four steps into a `backup.zsh` script with `setopt pipefail`, take the source folder as an argument, and keep only the newest five archives with `ls -t lab-<->-<->-<->.tgz | tail -n +6 | xargs rm -f`. Each `<->` stands for a number, here the year, the month and the day, so the archives of a folder called `lab-old` are left alone. Delete nothing until Step 4 has printed `restore matches`, because a broken archive would count as one of the five. You will do this properly in [Scripting](#scripting).",
        "line": 1
       }
      ],

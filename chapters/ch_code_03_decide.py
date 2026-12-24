@@ -1,23 +1,26 @@
 from lib import *
 
 blocks = [
-    P('''Until now every program ran every line, top to bottom, no matter what. Bit would happily roll straight into a wall because you
-    told it to move and it had no way to look first. Real programs are not like that. A thermostat switches the heating on *if* the room is
-    cold. A login page lets you in *if* the password matches. A game ends *if* your health reaches zero. This chapter is about the single
-    idea behind all of them: a program that **asks a question and chooses what to do next**.'''),
+    P('''Bit can remember things now, but every program so far ran every line, top to bottom, no matter what the boxes held. Bit
+    would happily roll straight into a wall because you told it to move and it had no way to look first.'''),
+    P('''Real programs are not like that. A thermostat switches the heating on *if* the room is cold. A login page lets you in *if*
+    the password matches. A game ends *if* your health reaches zero. This chapter is about the single idea behind all of them: a
+    program that **asks a question and chooses what to do next**.'''),
 
     H2('Programs that react', 'why'),
-    P('''A decision has three parts: a **question** that can only be answered yes or no, an instruction to do when the answer is yes, and
-    (optionally) another to do when it is no. Programmers call the question a **condition**. The programs you write become flexible
-    because of it: the same instructions give different results depending on what is true at the moment they run.'''),
-    CALLOUT('why', 'Why decisions exist', '''Without them every program is a fixed script: it can only ever do what you predicted when you wrote it. With them, one program can
-    cope with situations you did not list one by one. "If the road ahead is blocked, turn." You do not need to know where the walls are in advance. This is why a delivery robot, a spam
+    P('''A decision has three parts. The first is a **question** that can only be answered yes or no. Programmers call it a
+    **condition**. The second is an instruction to carry out when the answer is yes. The third, which is optional, is another
+    instruction for when the answer is no.'''),
+    P('''Conditions make your programs flexible: the same instructions give different results depending on what is true at the
+    moment they run.'''),
+    CALLOUT('why', 'Why decisions exist', '''Without decisions every program is a fixed script: it can only ever do what you predicted when you wrote it. With them, one program can
+    cope with situations you did not list one by one. "If the road ahead is blocked, turn" works without your knowing in advance where the walls are. This is why a delivery robot, a spam
     filter and a spreadsheet formula all contain the same word, `if`.'''),
 
-    H2('Questions with yes/no answers', 'questions'),
-    P('''A question in code is a **comparison**: you put two values on either side of a symbol and the computer answers `True` or `False`
-    (`true` or `false` in JavaScript). This is the yes/no kind of value from the [last chapter](#code-vars), and in the stepper it is drawn as a
-    switch. Step through and watch three answers come out of one number.'''),
+    H2('Comparisons: questions with yes/no answers', 'questions'),
+    P('''How does a program ask a question? The simplest way is a **comparison**: you put two values on either side of a symbol, as
+    in `energy < 10`, and the computer answers `True` or `False` (`true` or `false` in JavaScript). This is the yes/no type of
+    value from the [last chapter](#code-vars), and in the stepper it is drawn as a switch. Step through and watch three answers come out of one number.'''),
     STEP('Asking questions',
          '''
          energy = 8
@@ -48,10 +51,12 @@ blocks = [
     (so `"8" == 8` is true). **Always write `===` in JavaScript.** It asks "same value *and* same kind?", which is what you nearly always mean.'''),
 
     H2('if: do it only when', 'if'),
-    P('''An `if` takes a condition and a **block** of instructions. The block runs when the answer is yes and is skipped when it is no.
-    Python marks the block by **indenting** it (four spaces) after a colon. JavaScript wraps it in curly braces and puts the condition
-    in brackets. The line after the block runs either way, because it is not inside it. Step through this program twice: the same code,
-    but with a different number in the box, so a different path.'''),
+    P('''Once a program has an answer, `if` lets it act on that answer. An `if` takes a condition and a **block**, a group of
+    instructions that belong together. The block runs when the answer is yes and is skipped when it is no.'''),
+    P('''The two languages mark the block differently. Python puts a colon after the condition and **indents** the block by four
+    spaces. JavaScript puts the condition in brackets and wraps the block in curly braces. In both, the line after the block runs
+    either way, because it is not inside it.'''),
+    P('''The next two steppers run the same code with a different number in the box, so the program takes a different path each time.'''),
     STEP('The answer is yes',
          '''
          energy = 3
@@ -89,8 +94,9 @@ blocks = [
     different from what it looks like.'''),
 
     H2('else: two paths', 'else'),
-    P('''Often you want to do one thing when the answer is yes and a different thing when it is no. `else` is the "otherwise" branch. Exactly one of the two blocks
-    runs, never both and never neither.'''),
+    P('''An `if` on its own either runs its block or skips it. Often you want to do one thing when the answer is yes and a
+    different thing when it is no. For that there is `else`, the "otherwise" **branch**. A branch is one of the paths a program
+    can take at a decision. With `if` and `else`, exactly one of the two blocks runs, never both and never neither.'''),
     STEP('One or the other',
          '''
          energy = 12
@@ -112,9 +118,10 @@ blocks = [
          {1: 'Twelve in the box.', 2: 'Is 12 less than 5? No.', 4: 'The first block was skipped, so the computer arrives at `else` and runs the other block.',
           5: 'One path is taken; the other is skipped entirely.', 6: 'Back on the main road, whichever path was taken.'}),
 
-    H2('Several branches: elif', 'elif'),
-    P('''Sometimes there are more than two answers: a battery can be full, fine, low or critical. Chain the questions. Python calls the extra branches `elif` (else if), and
-    JavaScript writes `else if`. The computer asks each question **in order** and runs the block for the first one that is yes, then skips the rest.'''),
+    H2('Several branches: elif and else if', 'elif'),
+    P('''Two paths are not always enough: a battery can be full, fine, low or critical. For more than two outcomes, chain the
+    questions. Python calls each extra branch `elif`, short for "else if". JavaScript writes `else if` in full.'''),
+    P('''The computer asks the questions **in order**. It runs the block for the first one whose answer is yes, then skips the rest.'''),
     STEP('A ladder of questions',
          '''
          energy = 14
@@ -175,11 +182,12 @@ blocks = [
         }
         console.log("Battery is", status);
         '''),
-    P('''Try 25, 10, 9, 4 and 0 (watch what happens at exactly 10 and 5). Boundaries are where decision bugs live.'''),
+    P('''Try 25, 10, 9, 5, 4 and 0, and watch what happens at exactly 10 and at exactly 5. A **boundary** is the value where the
+    answer switches from one branch to the next. Boundaries are where decision bugs live.'''),
 
-    H2('And, or, not', 'logic'),
+    H2('Combining conditions: and, or, not', 'logic'),
     P('''One question is often not enough. Bit should go and deliver only if it has a parcel **and** enough energy. It should recharge if the battery is low **or** it is on a charger.
-    You join questions with three small words. Python spells them out; JavaScript uses symbols.'''),
+    You combine conditions with three small words. Python spells them out; JavaScript uses symbols.'''),
     TABLE(['Meaning', 'Python', 'JavaScript', 'True when'], [
         ['both', '`a and b`', '`a && b`', 'a and b are both true'],
         ['at least one', '`a or b`', '`a || b`', 'either or both is true'],
@@ -210,10 +218,11 @@ blocks = [
     CALLOUT('why', 'Why name a condition', '''Putting a long question into a box with a clear name (`ready`, `can_deliver`) makes the `if` read like a sentence. Compare `if ready:` with
     `if energy > 10 and parcel and not raining and door_open:`. Both work. Only one can be understood at a glance.'''),
 
-    H2('Bit looks before it steps', 'sensors'),
-    P('''Bit has a few **sensors**: commands that ask a question about its surroundings and answer yes or no. `front_is_clear()` (JavaScript:
-    `frontIsClear()`) is true when the square ahead is not a wall. `on_battery()` is true when Bit is standing on a battery, and `on_goal()`
-    when it is on the goal pad. Use them as the condition of an `if` and Bit stops running into things.'''),
+    H2('Sensors: Bit looks before it steps', 'sensors'),
+    P('''So far every condition has asked about values in boxes. Bit can also ask about the grid. A **sensor** is a command that
+    asks a question about Bit's surroundings and answers yes or no, and Bit has a few of them. `front_is_clear()` (JavaScript:
+    `frontIsClear()`) is true when the square ahead is not a wall. `on_battery()` is true when Bit is standing on a battery, and
+    `on_goal()` when it is on the goal pad. Use `front_is_clear()` as the condition of an `if` and Bit stops running into walls.'''),
     P('''These missions have **several maps**. Use the buttons above the grid to switch between them, and press **Check all maps** when you think the program is ready.
     That is the point of a decision: one program that works on every map, not a different program for each.'''),
     BITGRID('code-3-pick', 'Mission 1: pick it up if it is there',
@@ -300,9 +309,11 @@ blocks = [
             'That is what a decision is for: the same instructions give the right answer when the situation changes.')),
 
     H2('Where this goes next', 'next'),
-    P('''Decisions let one program handle many situations, but Bit still has to be told to move every single square. Moving forty squares needs forty `move()` lines, unless the program can do something
-    **again and again**. That is the [next chapter](#code-loops). You have already met the same `if` in the shell ([Shell Scripting](#scripting) writes it as `if [[ ... ]]; then`), and it comes back in [Python Control Flow](#py-flow), which covers `match`
+    P('''You have already met the same `if` in the shell ([Shell Scripting](#scripting) writes it as `if [[ ... ]]; then`), and it comes back in [Python Control Flow](#py-flow), which covers `match`
     and conditional expressions on top of what you have just learned.'''),
+    P('''Decisions let one program handle many situations, but Bit still has to be told to move every single square. Moving
+    forty squares needs forty `move()` lines, unless the program can do something **again and again**. The
+    [next chapter](#code-loops) teaches Bit to repeat itself.'''),
 ]
 
 terms = [
@@ -319,10 +330,16 @@ terms = [
 
 CHAPTER = chapter('code-decide', 'Decisions',
                   'Making a program choose: comparisons, if, else, elif, and, or, not, and a robot that looks before it steps',
-                  'code-vars', 45,
+                  'code-vars', 85,
                   ['Ask yes/no questions with comparisons and read the True/False answer',
                    'Make a program choose between paths with if, elif / else if and else',
                    'Combine questions with and, or and not',
                    'Use Bit’s sensors so one program works on many maps',
                    'Follow which branch ran by watching the stepper’s path'],
-                  blocks, terms, level='basics', part='code', file='11.03-code-decide.gm')
+                  blocks, terms, level='basics', part='code', file='11.03-code-decide.gm', needs=['code-hello', 'code-vars'],
+                  summary=['A condition is a question with a yes or no answer. The simplest one is a comparison, such as `energy < 10`.',
+                           'One equals sign stores a value. Two ask whether two values are equal, and JavaScript writes that question as `===`.',
+                           'An `if` runs its block only when the condition is true. With `else`, exactly one of two blocks runs.',
+                           'On a ladder of `elif` or `else if` the first true condition wins, so the order of the questions matters.',
+                           '`and`, `or` and `not` (`&&`, `||` and `!` in JavaScript) combine conditions or reverse them.',
+                           'Bit’s sensors are conditions too, and they let one program work on several maps.'])
