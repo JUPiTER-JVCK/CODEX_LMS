@@ -1,0 +1,10 @@
+f96ce560af4d,table,computers/kernel,computers/kernel,merged,"Same table; E041: the row for kill says run kill or killall, not press Ctrl-C"
+3733ccb79d7b,table,zsh-basics/expansion,zsh-basics/expansion,merged,"Same table; E044: brace expansion is applied before globbing, not first; ""folders"" for ""directories"""
+c68fb4f1f11e,table,zsh-basics/expansion,zsh-basics/expansion,merged,"Same table, ""folders"" for ""directories"" (Phase 4, one word for one thing)"
+439b15314287,table,zsh-basics/prompt,zsh-basics/prompt,merged,"Same table; ""folder"" for ""directory"", British spelling"
+cmd-type type,card,zsh-basics/resolve,zsh-basics/reference,changed,"The card stands in the Command reference now, so ""the previous section"" became a link to How zsh finds a command"
+cmd-print print,card,zsh-basics/output,zsh-basics/reference,changed,British spelling
+cmd-nano nano,card,zsh-basics/editors,zsh-basics/editors,changed,"""host name"" in two words"
+zsh-basics-ex-predict-then-check,exercise,zsh-basics/practice,zsh-basics/practice,changed,"E044: the hint says that braces expand into separate words, combined from left to right, not before anything else"
+zsh-basics-pr-a-tidy-zshrc,project,zsh-basics/practice,zsh-basics/practice,changed,British spelling
+456676a6d96a,code,zsh-basics/expansion,zsh-basics/expansion,merged,"Same transcript; print -l *(/) also shows sec, the second folder that the Lab Kit creates"
