@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P("A device belongs to a site. Give each site a key and store that key with the device. SQL can join the records when you need the site name, while constraints protect that relationship when data changes."),
+    P("A device belongs to a site. Give each site a key and store that key with the device. SQL, the language of a relational database, can join the records when you need the site name, while constraints protect that relationship when data changes. [CSV](#csv) imported one table and accounted for every row; here several tables keep related facts, and a write that would break a rule is refused."),
     CALLOUT('note', 'Build a small schema first', 'A device ID identifies one row. A site name can change without changing any device IDs or foreign keys.'),
     TABLE(['Concept', 'Question it answers', 'Example'], [
         ['Primary key', 'Which single row is this?', 'devices.id'],
@@ -30,7 +30,7 @@ blocks = [
                              └─ 12      1      Switch      12
      2  West                    13   NULL      Spare     NULL
     '''),
-    P('Reproduce this fixture locally. In an empty directory save `schema.sql` from above, open `sqlite3 :memory:` and paste these lines at its prompt. The dot commands belong to the SQLite shell. The in-memory database disappears when you quit.'),
+    P('Reproduce this fixture locally. In an empty folder (Unix calls it a directory) save `schema.sql` from above, open `sqlite3 :memory:` and paste these lines at its prompt. The dot commands belong to the SQLite shell. The in-memory database disappears when you quit.'),
     TEXT('''
     .headers on
     .mode column
@@ -46,7 +46,7 @@ blocks = [
     P('You can also do it right here. This box is a real SQLite that runs in the page, and it already holds these tables. Nothing you do in it can break anything: **Reset** brings everything back.'),
     SQL('SELECT * FROM devices;', title='The fixture, in the page', db='campus',
         about='Open a table to see its columns. Try the rejected write from above as well, and read the message.'),
-    H2('How a table grows out of a question', 'functional-dependencies'),
+    H2('Normal forms: how a table grows out of a question', 'functional-dependencies'),
     P('The site manager now wants a history of inspections. A first attempt adds `inspected_on` and `inspector` to each device. That makes it easy to display the latest inspection. What happens when a second person inspects the same device next month? Overwriting the columns destroys the first visit. Adding another pair of columns postpones the same problem until the third visit.'),
     P('Try a row for each visit. Begin with a rule that one device can receive at most one inspection each day. The pair of device ID and inspection date now identifies a visit. Write several records and deliberately repeat a device and an inspector.'),
     TABLE(['Device', 'Date', 'Kind', 'Inspector ID', 'Inspector name', 'Finding'], [
@@ -77,12 +77,12 @@ blocks = [
       GROUP BY site_id
       HAVING COUNT(*) >= 2
     )
-    SELECT s.name, a.devices, RANK() OVER (ORDER BY a.devices DESC) AS capacity_rank
+    SELECT s.name, a.devices, RANK() OVER (ORDER BY a.devices DESC) AS device_rank
     FROM active_sites a
     JOIN sites s ON s.id = a.site_id
-    ORDER BY capacity_rank, s.name;
+    ORDER BY device_rank, s.name;
     '''),
-    P('''A derived table or subquery supplies rows to another query. A CTE names a result inside one statement. Window functions such as ROW_NUMBER, RANK and SUM(...) OVER (...) calculate across related rows while keeping each row in the result. Use an explicit window order and tie-break if row order matters. [Keep the rows and add a running total](#sql/windows), further down, takes `OVER (…)` apart.'''),
+    P('''A derived table or subquery supplies rows to another query. A CTE, a common table expression, names a result inside one statement. Window functions such as ROW_NUMBER, RANK and SUM(...) OVER (...) calculate across related rows while keeping each row in the result. The query above ranks sites by the number of devices; `RANK()` is explained below. Use an explicit window order and tie-break if row order matters. [Window functions: keep the rows and add a running total](#sql/windows), further down, takes `OVER (…)` apart.'''),
     H3('Find the site with no routers'),
     P('Return a count for every site, including sites with no matching device. Start at `sites` so the left-hand side contains every site you promised to report. Use the local fixture above.'),
     CODE('sql', '''
@@ -103,69 +103,6 @@ blocks = [
         ('ORDER BY', 'Give results a repeatable order. Include a unique tie-breaker for paging.'),
     ]),
     P('This order is a way to reason about results. The query planner can rearrange physical work while preserving those results. Grouping also changes the unit of a row. Joining a device to three repair tickets and then summing device capacity can count the capacity three times. Aggregate tickets per device first.'),
-    H2('Follow a missing site through a query', 'outer-filter'),
-    P('Return to the original East and West fixture, or to [the box with it](#sql/model) above. We want one row per site showing the number of devices with capacity at least ten. Start on paper. East has a router with eight and a switch with twelve. West has no assigned devices. The spare has no site. Write `East 1` and `West 0` on a slip of paper before trying this query.'),
-    CODE('sql', '''
-    SELECT s.name, COUNT(d.id) AS large_devices
-    FROM sites AS s
-    LEFT JOIN devices AS d ON d.site_id = s.id
-    WHERE d.capacity >= 10
-    GROUP BY s.id, s.name
-    ORDER BY s.name;
-    '''),
-    P('Only East appears. Reason about the logical stages independently of the order the database engine chooses to perform the work. The join first gives East two matches. For West it supplies a row with empty device columns represented by NULL. The WHERE condition keeps only rows for which the comparison is true. Eight fails, twelve succeeds and an unknown capacity produces unknown. The row that was keeping West alive disappears before grouping.'),
-    CODE('sql', '''
-    SELECT s.name, COUNT(d.id) AS large_devices
-    FROM sites AS s
-    LEFT JOIN devices AS d
-      ON d.site_id = s.id AND d.capacity >= 10
-    GROUP BY s.id, s.name
-    ORDER BY s.name;
-    '''),
-    P('Now the capacity condition participates in deciding which devices count as matches. Whenever a site has no qualifying match, the outer join supplies the missing side. Counting non-null device IDs gives zero for West. Replace `COUNT(d.id)` with `COUNT(*)` and West shows one because the placeholder is still a row.'),
-    H3('A tempting repair that fails'),
-    P('Could we leave the first query alone and add `OR d.id IS NULL` to its filter? Try raising the threshold to twenty. East has real matches in the unfiltered join, so it receives no placeholder. Both real rows fail the higher threshold and East vanishes. The corrected join keeps both sites. A good test fixture includes a site with devices where none qualify as well as a site with no devices at all.'),
-    H2('Keep the rows and add a running total', 'windows'),
-    P('A daily count is one observation. You want yesterday plus today beside each observation. In window terminology, the site chooses a partition, the day positions a row inside that partition and a frame chooses which neighbours contribute. Slide from the third row to the fourth. Does the last East reading follow you into West?'),
-    WIDGET('sqlframe'),
-    P('In SQL, the part in `OVER (…)` says which rows are visible. `PARTITION BY` splits them into groups, `ORDER BY` puts them in order, and an optional frame such as `ROWS BETWEEN 1 PRECEDING AND CURRENT ROW` narrows the view.'),
-    P('Run the following query in SQLite. The five results should read 3, 8, 7, 7 and 11 in the last column. Switch the start to `UNBOUNDED PRECEDING`. Only the third total changes.'),
-    CODE('sql', '''
-    WITH readings(site, day, n) AS (
-      VALUES ('East',1,3), ('East',2,5), ('East',3,2),
-             ('West',1,7), ('West',2,4)
-    )
-    SELECT site, day, n,
-           SUM(n) OVER (PARTITION BY site ORDER BY day
-                        ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS recent
-    FROM readings ORDER BY site, day;
-    '''),
-    P('`ROWS` counts physical rows in the specified order. If day two is missing, the previous reading might be a week old. A calendar requirement calls for an explicit date range or a complete calendar table. Decide how to handle two readings on the same day before choosing a tie-breaker.'),
-    SQL('''
-    WITH readings(site, day, n) AS (
-      VALUES ('East',1,3), ('East',2,5), ('East',3,2),
-             ('West',1,7), ('West',2,4)
-    )
-    SELECT site, day, n,
-           SUM(n) OVER (PARTITION BY site ORDER BY day
-                        ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS recent
-    FROM readings ORDER BY site, day;
-    ''', title='Move the frame', db='campus', about='Replace `1 PRECEDING` by `UNBOUNDED PRECEDING`, then remove `PARTITION BY site`. Predict each result before you press Run.'),
-    H2('Read the query plan', 'plans'),
-    P('''An index usually stores ordered keys in a B-tree. A seek can avoid inspecting most rows when only a few match, while a full scan can be cheaper when most rows match. An index increases write and storage costs. Compare EXPLAIN QUERY PLAN in SQLite with and without the index and note SEARCH and SCAN. PostgreSQL has its own EXPLAIN output.'''),
-    WIDGET('sqlbench'),
-    H3('Why would a database ignore my index?'),
-    P('Suppose the East site has three devices out of a million. Walking a tree of site keys and fetching three matching entries sounds promising. If East owns almost every device, the cost of looking up each row separately may exceed a single pass through the table. A scan on a tiny table is perfectly reasonable.'),
-    CODE('sql', '''
-    EXPLAIN QUERY PLAN
-    SELECT kind FROM devices WHERE site_id = 1;
-
-    CREATE INDEX site_kind ON devices(site_id, kind);
-    EXPLAIN QUERY PLAN
-    SELECT kind FROM devices WHERE site_id = 1;
-    '''),
-    P('In the local fixture, look for `COVERING INDEX` in the second plan. Both the key being searched and the field being returned are present in the index. Add `capacity` to the result columns. Which value would now require another lookup? The offline query lab above counts steps in a simplified model. Run these statements at the SQLite prompt to see your engine’s actual choice.'),
-    P('Which column of a two-column index comes first also decides which filters it can serve. [Why the order of columns in an index matters](#db-engine/index-order), two chapters on, works through it.'),
     H3('Track what an aggregate remembers'),
     P('SQL uses three-valued logic for missing information. Try predicting the three aggregates below before stepping through the code. A missing capacity still identifies a device. A capacity of zero is a measured value.'),
     STEP('COUNT(*), COUNT(capacity) and the sum of known capacities',
@@ -197,7 +134,70 @@ blocks = [
           7: 'A present zero contributes to the divisor for AVG.',
           'end': 'AVG divides 20 by 3 known capacities. Dividing by 4 would impute a zero.'}),
     CALLOUT('gotcha', 'An empty sum', 'This accumulator starts at zero. SQL `SUM` returns NULL when there are no non-null inputs. Use `COALESCE(SUM(capacity), 0)` only when your report deliberately treats that case as zero.'),
-    H2('Write changes safely', 'transactions'),
+    H2('Outer joins and filters: follow a missing site through a query', 'outer-filter'),
+    P('Return to the original East and West fixture, or to [the box with it](#sql/model) above. We want one row per site showing the number of devices with capacity at least ten. Start on paper. East has a router with eight and a switch with twelve. West has no assigned devices. The spare has no site. Write `East 1` and `West 0` on a slip of paper before trying this query.'),
+    CODE('sql', '''
+    SELECT s.name, COUNT(d.id) AS large_devices
+    FROM sites AS s
+    LEFT JOIN devices AS d ON d.site_id = s.id
+    WHERE d.capacity >= 10
+    GROUP BY s.id, s.name
+    ORDER BY s.name;
+    '''),
+    P('Only East appears. Reason about the logical stages independently of the order the database engine chooses to perform the work. The join first gives East two matches. For West it supplies a row with empty device columns represented by NULL. The WHERE condition keeps only rows for which the comparison is true. Eight fails, twelve succeeds and an unknown capacity produces unknown. The row that was keeping West alive disappears before grouping.'),
+    CODE('sql', '''
+    SELECT s.name, COUNT(d.id) AS large_devices
+    FROM sites AS s
+    LEFT JOIN devices AS d
+      ON d.site_id = s.id AND d.capacity >= 10
+    GROUP BY s.id, s.name
+    ORDER BY s.name;
+    '''),
+    P('Now the capacity condition participates in deciding which devices count as matches. Whenever a site has no qualifying match, the outer join supplies the missing side. Counting non-null device IDs gives zero for West. Replace `COUNT(d.id)` with `COUNT(*)` and West shows one because the placeholder is still a row.'),
+    H3('A tempting repair that fails'),
+    P('Could we leave the first query alone and add `OR d.id IS NULL` to its filter? Try raising the threshold to twenty. East has real matches in the unfiltered join, so it receives no placeholder. Both real rows fail the higher threshold and East vanishes. The corrected join keeps both sites. A good test fixture includes a site with devices where none qualify as well as a site with no devices at all.'),
+    H2('Window functions: keep the rows and add a running total', 'windows'),
+    P('A daily count is one observation. You want yesterday plus today beside each observation. In window terminology, the site chooses a partition, the day positions a row inside that partition and a frame chooses which neighbours contribute. Slide from the third row to the fourth. Does the last East reading follow you into West?'),
+    WIDGET('sqlframe'),
+    P('In SQL, the part in `OVER (…)` says which rows are visible. `PARTITION BY` splits them into groups, `ORDER BY` puts them in order, and an optional frame such as `ROWS BETWEEN 1 PRECEDING AND CURRENT ROW` narrows the view.'),
+    P('Run the following query in SQLite. The five results should read 3, 8, 7, 7 and 11 in the last column. Switch the start to `UNBOUNDED PRECEDING`. Only the third total changes.'),
+    CODE('sql', '''
+    WITH readings(site, day, n) AS (
+      VALUES ('East',1,3), ('East',2,5), ('East',3,2),
+             ('West',1,7), ('West',2,4)
+    )
+    SELECT site, day, n,
+           SUM(n) OVER (PARTITION BY site ORDER BY day
+                        ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS recent
+    FROM readings ORDER BY site, day;
+    '''),
+    P('`ROWS` counts physical rows in the specified order. If day two is missing, the previous reading might be a week old. A calendar requirement calls for an explicit date range or a complete calendar table. Decide how to handle two readings on the same day before choosing a tie-breaker.'),
+    SQL('''
+    WITH readings(site, day, n) AS (
+      VALUES ('East',1,3), ('East',2,5), ('East',3,2),
+             ('West',1,7), ('West',2,4)
+    )
+    SELECT site, day, n,
+           SUM(n) OVER (PARTITION BY site ORDER BY day
+                        ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS recent
+    FROM readings ORDER BY site, day;
+    ''', title='Move the frame', db='campus', about='Replace `1 PRECEDING` by `UNBOUNDED PRECEDING`, then remove `PARTITION BY site`. Predict each result before you press Run.'),
+    H2('Read the query plan', 'plans'),
+    P('''An index usually stores ordered keys in a B-tree, a tree of pages explained in [Inside a Database](#db-engine/btree). A seek can avoid inspecting most rows when only a few match, while a full scan can be cheaper when most rows match. An index increases write and storage costs. Compare EXPLAIN QUERY PLAN in SQLite with and without the index and note SEARCH and SCAN. PostgreSQL has its own EXPLAIN output.'''),
+    WIDGET('sqlbench'),
+    H3('Why would a database ignore my index?'),
+    P('Suppose the East site has three devices out of a million. Walking a tree of site keys and fetching three matching entries sounds promising. If East owns almost every device, the cost of looking up each row separately may exceed a single pass through the table. A scan on a tiny table is perfectly reasonable.'),
+    CODE('sql', '''
+    EXPLAIN QUERY PLAN
+    SELECT kind FROM devices WHERE site_id = 1;
+
+    CREATE INDEX site_kind ON devices(site_id, kind);
+    EXPLAIN QUERY PLAN
+    SELECT kind FROM devices WHERE site_id = 1;
+    '''),
+    P('In the local fixture, look for `COVERING INDEX` in the second plan. Both the key being searched and the field being returned are present in the index. Add `capacity` to the result columns. Which value would now require another lookup? [An index that contains the answer](#db-engine/plans) explains the covering index. The offline query lab above counts steps in a simplified model. Run these statements at the SQLite prompt to see your engine’s actual choice.'),
+    P('Which column of a two-column index comes first also decides which filters it can serve. [Why the order of columns in an index matters](#db-engine/index-order), two chapters on, works through it.'),
+    H2('Transactions and parameters: write changes safely', 'transactions'),
     P('''INSERT adds rows, UPDATE changes matching rows and DELETE removes them. Preview the WHERE filter before using it in a write. A transaction groups related writes so they succeed or roll back together. ACID means atomicity, consistency with constraints, isolation from competing work and durability after commit. Engines expose different isolation levels.'''),
     P('''Bind user-supplied values through the driver’s parameter API. String concatenation can let input change a query’s structure; bound parameters carry values separately from the SQL text. Use a trusted allowlist for dynamic identifiers, which ordinary placeholders cannot represent. See [Web security](#hack-web) for the related defensive checks.'''),
     FILE('read.py', '''
@@ -218,7 +218,7 @@ blocks = [
     '''),
     P('The first check should report one changed row. Inside this transaction the spare belongs to West. After rollback its unassigned flag is 1. The extra condition in the update prevents this move from overwriting an assignment that has already happened. A real application should inspect the affected count before committing.'),
     P('A condition of the same kind stops two people from getting the last seat. [Transactions, Locks and Recovery](#db-tx/patterns) shows that, and two other ways to do it.'),
-    P('Follow the null-extension rule in [SQLite SELECT](https://sqlite.org/lang_select.html) and compare the examples for `ROWS` and `RANGE` in [Window Functions](https://sqlite.org/windowfunctions.html). Predict which rows become peers if you order only by the site name.'),
+    P('Follow the null-extension rule in [SQLite SELECT](https://sqlite.org/lang_select.html) and compare the examples for `ROWS` and `RANGE` in [Window Functions](https://sqlite.org/windowfunctions.html). Peers are rows that the window’s `ORDER BY` cannot tell apart. Predict which rows become peers if you order only by the site name.'),
     H2('Practice', 'practice'),
     SQL('SELECT * FROM inspections;', title='Six questions about the campus', db='campus',
         about='The tables are those of the chapter, with the inspections in a table of their own. Any query that returns the same rows counts as correct. Column names do not matter.', tasks=[
@@ -320,4 +320,13 @@ CHAPTER = chapter('sql', 'SQL and Relational Databases',
                            ('foreign key', 'a constraint that references a key in another row'),
                            ('window function', 'a calculation over related rows that retains each row'),
                            ],
-                  part='data', file='28.02-sql.gm')
+                  part='data', file='28.02-sql.gm', level='core',
+                  needs=['csv', 'py-modules', 'py-data'],
+                  summary=[
+                      'A primary key names one row. A foreign key stores that name so that a site and its devices stay related.',
+                      'Normal forms keep each fact in one place, so a change of name or address is written once.',
+                      'A left join keeps every row of the preserved side. A condition on the optional side belongs in ON if unmatched rows must survive.',
+                      'COUNT(*) counts rows and COUNT(column) skips nulls. SUM of no known values is NULL, not zero.',
+                      'A window function keeps every row and adds a value from its neighbours. A query plan shows whether the engine scans or seeks.',
+                      'Bound parameters carry values apart from the SQL text. A transaction makes related writes succeed or roll back together.',
+                  ])

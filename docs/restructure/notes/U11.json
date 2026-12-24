@@ -1,0 +1,155 @@
+{
+ "unit": "U11",
+ "chapters": [
+  "csv",
+  "sql",
+  "sql-analytics",
+  "db-engine",
+  "db-tx",
+  "datascience",
+  "stats",
+  "datamining",
+  "data-stream"
+ ],
+ "base": "e0e9e31a13f6a0900646ecae23fc3173f3d0e87e",
+ "errata": {
+  "E023": "fixed. src/ws-9-stats.js line 118 sets the Trials each slider to max 1000. A 4,000-repetition simulation of a two-sided two-proportion test, A at 70% and B better by 5 points, gave power 0.7085 at 1,000 trials and 0.7915 at 1,250. The paragraph now says that at 1,000 trials the power is still about 71%, and that 80% needs about 1,250 trials, which this lab cannot set.",
+  "E024": "fixed. data/sqllab/network.sql defines price INTEGER NOT NULL and no check against a negative price. On that file, UPDATE devices SET price = -1 WHERE id = 8 was accepted and the row read (8, -1). The sentence now says a schema rule requires a price and does not refuse a negative one.",
+  "E137": "fixed. The file saved in csv/clean has columns site,count. The old program used row[\"station\"] and raised KeyError: 'station' on site,count text. The program now adds row[\"site\"] and int(row[\"count\"]). The following sentence says the saved file still contains West,NA, so int() would stop on that row.",
+  "E138": "open. mlr is not installed, so mlr --csv stats1 -a sum -f count -g site readings.csv was not run on a file that contains West,NA. The real section was not changed for this row.",
+  "E139": "fixed. readings.sql ranks by a.devices, the number of devices, not by capacity. The alias is now device_rank, and the sentence says the query ranks sites by the number of devices.",
+  "E140": "clarified, not unified. The query still takes the largest reading with n <= total * 0.95, which rounds the rank down. The paragraph now says so, and says that Data Science uses nearest rank and rounds up. The two rules remain.",
+  "E141": "fixed. PostgreSQL 19 documentation, section 13.2: Read Committed is the default, and a SELECT sees a snapshot as of the instant the query begins, so two successive SELECTs in one transaction can see different data. Repeatable Read sees data committed before the transaction began. The MVCC paragraph now says that under snapshot isolation a transaction sees the snapshot from when it began, and that PostgreSQL's default, Read committed, takes a new snapshot for each statement.",
+  "E142": "open. The table again says 0.01 points. The sentence names a million visitors and does not name the success rate, so a calculation at 5% is not a source that proves the old number false. The doubt stays open.",
+  "E363": "open. SQLite 3.55.0 accepted UPDATE t SET n=2 on a table whose only index is on name, but that run does not prove that SQLite leaves the index pages unchanged. The paragraph still says every insert, update and delete must also change every index, and also says an index creates work when an indexed value changes."
+ },
+ "errata_new": [
+  {
+   "chapter": "db-tx",
+   "place": "glossary snapshot (database)",
+   "text": "The term still says the state of the data as it was when a transaction began. After E141 that is true of snapshot isolation and of PostgreSQL Repeatable Read, not of the default Read committed.",
+   "state": "open: noted after the MVCC sentence was corrected"
+  }
+ ],
+ "locked": [],
+ "later": [
+  [
+   "sql/query: the lab Match rows across a join uses sites and devices of its own that differ from the fixture of the chapter.",
+   "Audit U11"
+  ],
+  [
+   "datascience, opening picture: how far each point is from the line. The chapter never explains a fitted line.",
+   "Audit U11"
+  ],
+  [
+   "stats: one lab for power with a slider up to 5,000 trials, which also serves ai-evals.",
+   "Audit U11"
+  ],
+  [
+   "datascience/real and datamining/real show pandas and scikit-learn in a few lines only. A chapter on data frames is missing.",
+   "Audit U11"
+  ],
+  [
+   "sql/index-order and sql/conditional-write were already moved in Phase 3. sql/plans still points at db-engine/index-order. Nothing moved between chapters in this unit.",
+   "Audit U11 consolidation map"
+  ],
+  [
+   "The sqlite3 card stays where it is. K7 waits for Gotti.",
+   "Phase 4 unit brief"
+  ],
+  [
+   "No chapter in this unit has a Command reference. None has a run of three command cards.",
+   "STYLE.md"
+  ],
+  [
+   "No chapter had a Common mistakes section, and none was invented.",
+   "STYLE.md"
+  ]
+ ],
+ "placements": [],
+ "redirects": [],
+ "terms": [
+  "No glossary term was added, moved or dropped. sql still defines covering index; db-engine also defines selectivity in the lab and the glossary.",
+  "db-tx glossary snapshot (database) still says when a transaction began. See errata_new."
+ ],
+ "follow": [
+  "Chapter titles are unchanged. Study times, rounded to the nearest five minutes: csv 85, sql 100, sql-analytics 90, db-engine 130, db-tx 65, datascience 75, stats 75, datamining 85, data-stream 95. Formula values were 83, 101, 91, 130, 63, 77, 75, 84, 97. None is under 45 or over 180.",
+  "sql level is core. needs and summary were added from the audit and the finished text.",
+  "Book order already has datascience before stats. Chapters were not reordered.",
+  "README and contents tables are generated by the lead."
+ ],
+ "facts": {
+  "csv": [
+   "opening: link #py-net moved here from the closing, and the closing no longer returns to py-net",
+   "text-decoding: link #formats/charsets",
+   "streaming-records: station and entries became site and count, E137; the sentence names readings.csv, West,NA and int()",
+   "real: links #sql-analytics and #db-engine, because DuckDB and Parquet are named before those chapters"
+  ],
+  "sql": [
+   "plans: the subsection Track what an aggregate remembers, its lab and the locked gotcha moved into query, as the audit asked. The box is word for word.",
+   "opening: link #csv",
+   "query: capacity_rank became device_rank, E139; RANK is named before windows",
+   "plans: links #db-engine/btree and #db-engine/plans; the covering-index sentence names kind and says the engine need not visit the table",
+   "transactions: peers are rows that the window ORDER BY cannot tell apart"
+  ],
+  "sql-analytics": [
+   "time: link #sql-analytics/pivot, and CASE WHEN named where the lab first uses it",
+   "percentiles: link #datascience/groups; the text names n and n <= total * 0.95, E140",
+   "windows: last seven was restored after the first edit dropped it"
+  ],
+  "db-engine": [
+   "opening: link #sql-analytics",
+   "practice: link #thinking in the btree hint"
+  ],
+  "db-tx": [
+   "acid: the negative-price sentence is E024; the new not and after belong to that sentence",
+   "wal: link #distributed",
+   "mvcc: link #db-tx/serializable; the snapshot sentence is E141",
+   "locks: link #os-internals/locks",
+   "patterns and distributed: three and Two were restored after the first edit dropped them"
+  ],
+  "datascience": [
+   "opening: link #db-tx",
+   "groups: link #datascience/mix; the new numbers are the Simpson weights already in the section"
+  ],
+  "stats": [
+   "opening: link #datascience",
+   "sampling: link #datascience/distribution",
+   "tests: missing 0.01 and the new 1,000, 70%, 71%, 1,250 and 0.1 are E023 and E142",
+   "robust: four is quartiles, explained in half a sentence",
+   "fusion: two was restored"
+  ],
+  "datamining": [
+   "opening: link #stats",
+   "prepare: the new 0 and 1 belong to the scaling sentence",
+   "glossary-and-next-steps: the machine-learning sentence now says later, after the web and the servers"
+  ],
+  "data-stream": [
+   "opening: link #datamining",
+   "events: link #http/methods at the word idempotent",
+   "real: link #containers",
+   "the closing leads to web-intro"
+  ]
+ },
+ "questions": [
+  "Should sql-analytics/percentiles switch to nearest rank, or is naming the floor rule enough?",
+  "Should the db-tx glossary entry snapshot (database) say that the default Read committed snapshot is per statement?",
+  "E138 stays open until Miller can be run on readings.csv with West,NA."
+ ],
+ "not_run": [
+  "mlr is not installed, so E138 was not tried.",
+  "No SQLite page trace was taken for E363."
+ ],
+ "splits": [],
+ "times": {
+  "csv": {"formula": 83, "stated": 85},
+  "sql": {"formula": 101, "stated": 100},
+  "sql-analytics": {"formula": 91, "stated": 90},
+  "db-engine": {"formula": 130, "stated": 130},
+  "db-tx": {"formula": 63, "stated": 65},
+  "datascience": {"formula": 77, "stated": 75},
+  "stats": {"formula": 75, "stated": 75},
+  "datamining": {"formula": 84, "stated": 85},
+  "data-stream": {"formula": 97, "stated": 95}
+ }
+}

@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('A shop’s order page took 40 milliseconds when it opened and takes nine seconds now. The code has not changed. The table has: it grew from two thousand rows to four million. Somebody adds one line of SQL, `CREATE INDEX`, and the page is back at 40 milliseconds. This chapter is about what that line did, what it costs, and how to find out which line your own database needs.'),
+    P('A shop’s order page took 40 milliseconds when it opened and takes nine seconds now. The code has not changed. The table has: it grew from two thousand rows to four million. Somebody adds one line of SQL, `CREATE INDEX`, and the page is back at 40 milliseconds. [SQL for Analysis](#sql-analytics) asked harder questions of the same language; this chapter is about what that line did, what it costs, and how to find out which line your own database needs.'),
     H2('A table is a stack of pages', 'pages'),
     P('A database does not read rows from disk. It reads **pages**, blocks of a fixed size: 4 KB in SQLite, 8 KB in PostgreSQL, 16 KB in MySQL’s InnoDB. To see one row it loads the whole page the row lives in. So the cost of a query is, to a first approximation, the number of pages it touches.'),
     RUN('''
@@ -14,7 +14,7 @@ blocks = [
         print(f"{name:36} whole table {pages * read_page:8.2f} s   one page {read_page * 1000:7.4f} ms")
     '''),
     P('Reading everything is a **full scan**. It is not always wrong. If the question needs most of the rows, a scan is the best plan there is. It is wrong when the question needs three rows out of four million, and the database has no way to know where they are.'),
-    H2('An index is a second, sorted copy', 'btree'),
+    H2('B-trees: an index is a second, sorted copy', 'btree'),
     P('An index stores one column, sorted, with a pointer from every value to its row. Sorted data can be searched by halving: twenty-two steps find one value among four million. Databases do better by using a tree whose nodes are pages. One page holds a few hundred keys, so each step down the tree divides the remaining data by a few hundred instead of by two.'),
     LAB('btree', 'Insert keys one at a time and wait for a page to fill. It splits in the middle and sends one key up to its parent. Every leaf stays at the same depth, whatever order you insert in.'),
     RUN('''
@@ -25,7 +25,7 @@ blocks = [
         print(f"{rows:>14,} rows   {depth} pages from root to leaf   halving would take {math.ceil(math.log2(rows))} steps")
     '''),
     P('Ten billion rows, five pages. The top of the tree is used by every lookup and is almost always in memory already, so in practice a lookup reads one or two pages from disk. In the usual **B+tree** all pointers to rows are in the leaves, and the leaves are chained together. That is why an index also answers `BETWEEN`, `ORDER BY` and `min()`: find the first leaf, then walk along the chain.'),
-    H2('Ask the database what it will do', 'plans'),
+    H2('Query plans: ask the database what it will do', 'plans'),
     P('SQL says what you want. The **planner** decides how to get it. `EXPLAIN QUERY PLAN` prints the decision. The table below has 120,000 log lines and no index apart from its primary key. Run the query and note the time. Then press **Explain plan**.'),
     SQL("SELECT count(*), sum(bytes) FROM events WHERE user_id = 1234;", db='events', title='Before', about='The first run also builds the table, so run it twice before you believe the time.'),
     P('`SCAN events` means: every row, every time. Now give it an index. The box below creates one and then asks the same question.'),
@@ -36,7 +36,7 @@ blocks = [
     H3('Four ways to have an index and not use it'),
     TABLE(['The query says', 'What happens', 'Instead'], [
         ["`WHERE lower(name) = 'east'`", 'The index is sorted by `name`, not by `lower(name)`.', 'Index the expression, or store the value in one form.'],
-        ["`WHERE name LIKE '%rt1'`", 'A sorted list helps when you know the beginning, not the end.', 'A full-text or trigram index.'],
+        ["`WHERE name LIKE '%rt1'`", 'A sorted list helps when you know the beginning, not the end.', 'A full-text or trigram index, which looks up pieces of the text rather than a sorted prefix.'],
         ['`WHERE price + 10 > 500`', 'The column is hidden inside a calculation.', '`WHERE price > 490`'],
         ['Index on `(site, kind)`, query on `kind`', 'Like looking up a first name in a phone book sorted by surname.', 'Put the column you always filter by first.'],
     ]),
@@ -69,12 +69,12 @@ blocks = [
     P('Every insert, update and delete must also change every index. An index takes space, competes for memory, creates additional work when an indexed value changes, and gives the planner one more thing to consider. A table with twelve indexes has twelve sorted copies to maintain. Keep a short list of frequent questions, compare their plans on representative data and measure write costs as well. Add an index for a query you have measured, and drop the ones nobody uses.'),
     H2('How the planner chooses', 'planner'),
     P('For a query over three tables there are several orders in which to join them, and they give the same rows at very different cost. The planner estimates, from statistics about the data, how many rows each step will produce, and picks the cheapest order. When the statistics are old, the estimate is wrong, and a query that was fast yesterday is slow today with nothing changed.'),
-    LAB('queryplan', 'Drag the selectivity of the filter and watch the six orders change places. Then click the worst one and read how many rows it would carry through the middle.'),
+    LAB('queryplan', 'Drag the selectivity of the filter, the share of rows that pass it, and watch the six orders change places. Then click the worst one and read how many rows it would carry through the middle.'),
     H3('Three ways to join'),
     P('A nested loop compares every pair, and is unbeatable when one side is tiny or indexed. A hash join builds a dictionary of the smaller side. A sort-merge join walks through two sorted lists together. You choose none of them directly, but the plan names them, and a nested loop over two large tables is the most common reason for a nine-second page.'),
     LAB('joins', 'Same tables, same result, three amounts of work. Add rows to one side and compare how the counts grow.'),
     LAB('gracejoin', 'What if neither table fits in memory? Step through the partitioning: matching keys always land in the same pair of buckets, so each pair can be joined alone.'),
-    H2('Memory decides the speed', 'cache'),
+    H2('The buffer pool: memory decides the speed', 'cache'),
     P('A database keeps recently used pages in memory, in a **buffer pool**. When it is full, reading a new page means throwing out an old one. Which one? A good guess keeps the hit rate at 99%. The difference between 99% and 95% sounds small and means five times as many trips to disk.'),
     LAB('pagereplace', 'Play the same sequence of requests against four strategies. Then give FIFO one more frame and watch it make more mistakes, not fewer.'),
     P('LRU, “throw out what was used longest ago”, has a weakness: one full scan of a large table pushes everything useful out of memory. That is why databases use variants which make a page prove itself before it may stay.'),
@@ -130,7 +130,7 @@ blocks = [
                    high = middle
            return low
        ''',
-       hints=['Keep two borders and look in the middle.', 'If the middle key is smaller than the wanted one, the answer is to its right.', 'Python has this ready made as `bisect.bisect_left`. Write it once yourself.'],
+       hints=['Keep two borders and look in the middle.', 'If the middle key is smaller than the wanted one, the answer is to its right.', 'You wrote this loop as binary search in [Thinking](#thinking). Python has it ready made as `bisect.bisect_left`. Write it once yourself, and return the insertion place when the key is missing.'],
        starter='def find(keys, wanted):\n    return 0',
        check='''
        import random
@@ -211,4 +211,12 @@ CHAPTER = chapter('db-engine', 'Inside a Database: Pages, Indexes and Plans',
                            ('LSM tree', 'a store that writes sorted batches to new files and merges them later'),
                            ('column store', 'a database that keeps the values of each column together'),
                            ('selectivity', 'the share of rows that pass a filter')],
-                  part='data', file='28.022-engine.gm')
+                  part='data', file='28.022-engine.gm',
+                  needs=['sql', 'structures', 'machine'],
+                  summary=[
+                      'A database reads pages, not rows. The cost of a query is, to a first approximation, the number of pages it touches.',
+                      'An index is a second, sorted copy. A B+tree of pages finds a key in a handful of reads and then walks the leaves for a range.',
+                      'EXPLAIN shows the plan. A scan can beat an index when most rows match, and a covering index can answer without visiting the table.',
+                      'The planner estimates from statistics. Old statistics make a query that was fast yesterday slow today.',
+                      'The buffer pool keeps recent pages in memory. An LSM tree writes sorted batches; a column store keeps each column together.',
+                  ])
