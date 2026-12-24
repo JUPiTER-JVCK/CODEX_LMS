@@ -50,7 +50,7 @@
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  /\n  ├── ⟪c:Users⟫/learner/          your home: Desktop, Documents, Downloads, lab, .zshrc, .ssh\n  ├── ⟪c:Applications⟫/           apps for all users (Safari.app, PyCharm.app ...)\n  ├── ⟪c:Library⟫/                system-wide support files, preferences, launch daemons\n  ├── ⟪d:System⟫/                 the operating system itself (read-only, sealed)\n  ├── ⟪g:usr⟫/\n  │    ├── bin, sbin            system commands (ls, grep, ping ...) - do not modify\n  │    ├── lib, libexec, share  libraries and data for those commands\n  │    └── local/               traditional place for software you installed (Intel Homebrew uses it)\n  ├── ⟪g:opt⟫/homebrew/           Homebrew on Apple Silicon: bin, Cellar, etc\n  ├── bin, sbin                 more essential commands (sh, zsh, cp, mv ...)\n  ├── ⟪y:private⟫/                real home of etc, var and tmp\n  │    ├── etc                  system config: hosts, ssh, zshrc    (/etc is a symlink here)\n  │    ├── var                  logs, caches, databases             (/var is a symlink here)\n  │    └── tmp                  temporary files                     (/tmp is a symlink here)\n  ├── ⟪m:Volumes⟫/                mount points: external drives, disk images, network shares\n  └── dev                       device files: /dev/null, /dev/tty ...",
+   "code": "  /\n  ├── ⟪c:Users⟫/learner/          your home: Desktop, Documents, Downloads, lab, .zshrc, .ssh\n  ├── ⟪c:Applications⟫/           apps for all users (Safari.app, PyCharm.app ...)\n  ├── ⟪c:Library⟫/                system-wide support files, preferences, launch daemons\n  ├── ⟪d:System⟫/                 the operating system itself (read-only, sealed)\n  ├── ⟪g:usr⟫/\n  │    ├── bin, sbin            system commands (grep, awk, ssh ...) - do not modify\n  │    ├── lib, libexec, share  libraries and data for those commands\n  │    └── local/               traditional place for software you installed (Intel Homebrew uses it)\n  ├── ⟪g:opt⟫/homebrew/           Homebrew on Apple Silicon: bin, Cellar, etc\n  ├── bin, sbin                 more essential commands (ls, cp, mv, sh, zsh, ping ...)\n  ├── ⟪y:private⟫/                real home of etc, var and tmp\n  │    ├── etc                  system config: hosts, ssh, zshrc    (/etc is a symlink here)\n  │    ├── var                  logs, caches, databases             (/var is a symlink here)\n  │    └── tmp                  temporary files                     (/tmp is a symlink here)\n  ├── ⟪m:Volumes⟫/                mount points: external drives, disk images, network shares\n  └── dev                       device files: /dev/null, /dev/tty ...",
    "line": 23
   },
   {
@@ -164,28 +164,28 @@
    "rows": [
     [
      "`.`",
-     "this directory",
+     "this folder",
      "`./script.zsh` runs a file in the current folder (the shell does not search `.` for programs)"
     ],
     [
      "`..`",
-     "the parent directory",
+     "the parent folder",
      "`cd ../..` goes up two levels"
     ],
     [
      "`~`",
-     "your home directory (expanded by the shell)",
+     "your home folder (expanded by the shell)",
      "`cd ~/lab`"
     ],
     [
      "`-`",
-     "with `cd`, the previous directory",
+     "with `cd`, the previous folder",
      "`cd -` toggles between two places"
     ],
     [
      "`/`",
      "the root, or a separator between components",
-     "`/usr/bin/ls`"
+     "`/bin/ls`"
     ]
    ],
    "title": "",
@@ -2119,7 +2119,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`cp source dest` writes a new file with the same contents; the copy gets the new timestamp and your default permissions unless you ask to preserve them. Copying a directory requires `-R` (recursive). When the destination is an existing directory, the source is copied into it. On macOS `-a` is archive mode (recursive, preserve permissions, times and symlinks), `-c` makes an instant copy-on-write clone on APFS, and `-n` refuses to overwrite.",
+     "text": "`cp source dest` writes a new file with the same contents; the copy gets a new timestamp, and the permissions of the original less those your `umask` removes, unless you ask to preserve them. Copying a directory requires `-R` (recursive). When the destination is an existing directory, the source is copied into it. On macOS `-a` is archive mode (recursive, preserve permissions, times and symlinks), `-c` makes an instant copy-on-write clone on APFS, and `-n` refuses to overwrite.",
      "line": 1
     }
    ],
