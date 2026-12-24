@@ -210,7 +210,7 @@ blocks = [
          const cell = row[2];
          console.log(cell);
          ''',
-         {1: 'Two rows of three squares: wall, floor, wall, then floor, floor, goal.', 2: 'The row at index 1: the second row.', 3: 'The square at index 2 in that row: the third one, the goal pad.', 4: 'You can combine the last three steps as `rows[1][2]`.'}),
+         {1: 'Two rows of three squares: wall, floor, wall, then floor, floor, goal.', 2: 'The row at index 1: the second row.', 3: 'The square at index 2 in that row: the third one, the goal pad.', 4: 'You can combine the two look-ups, lines 2 and 3, as `rows[1][2]`.'}),
 
     H2('Bit follows a list', 'bit'),
     P('''The most interesting use of a list is as **data that drives the program**. Until now the moves
