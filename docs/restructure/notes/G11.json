@@ -1,0 +1,41 @@
+{
+ "unit": "G11",
+ "task": "3.3, C17 (sceptic's report K, K6, with the two additions of U20)",
+ "ledger": "docs/restructure/notes/G11.csv (append the rows to ledger.csv)",
+ "chapters": {
+  "absorbed": [],
+  "new": [],
+  "changed": [
+   "hack-web",
+   "sec-web"
+  ]
+ },
+ "follow": [
+  {
+   "file": "data/base/next.json",
+   "old": "[Web and API Attacks](#hack-web) walks through them against your own lab",
+   "new": "[The Browser’s Defences](#sec-web) covers scripting and forged requests, and [Web and API Attacks](#hack-web) walks through injection and broken access control against your own lab",
+   "why": "C17: hack-web no longer walks through cross-site scripting and request forgery"
+  }
+ ],
+ "placements": {},
+ "redirects": {},
+ "locked": [],
+ "errata": [
+  {
+   "where": "sec-web/injection (the sentence stood in hack-web/xss-csrf)",
+   "text": "\"DOM-based XSS never touches the server at all\"",
+   "why": "Moved as it was. It seems too strong: the text a page script writes into the DOM can come through the server, for example from location.search or from an API answer, both of which the box in dom/xss lists as untrusted. What makes it DOM-based is that the fault is in the script in the page. From memory, not looked up."
+  }
+ ],
+ "questions": [
+  "C18 (G12, wave 3) has no chapter list that contains hack-web, but U06 and U23b want hack-web/uploads to give up its tip to sec-files/defence (two points move there first). Who changes hack-web/uploads? G11 did not touch it.",
+  "U20 proposes that sec-web/deep links back to xml/security. It is not a row of the blueprint and was not done.",
+  "sec-access/fixation still credits cookies and dom with CSRF and XSS. Left as the sceptic says, because sec-web comes after sec-access."
+ ],
+ "phase4": [
+  "hack-web/xss-csrf is two sentences and a box now; its title still says \"a quick recap from the other side\".",
+  "U20 proposes the title \"Injection: data that turn into code\" for sec-web/injection."
+ ],
+ "generated": "none: sync_docs.py has nothing to change. hack-web now states 120 minutes (110 before; the formula gave 121 before the merge and 120 after). sec-web stays at 105 (formula: 106)."
+}
