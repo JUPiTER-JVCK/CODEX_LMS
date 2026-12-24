@@ -939,12 +939,12 @@
    "task": [
     {
      "t": "p",
-     "text": "Search your whole home folder for files whose name ends in `.log`, showing only the first 10 results and hiding every \"Permission denied\" message.",
+     "text": "Search your whole home folder for files whose name ends in `.log`, showing only the first 10 results and hiding every error message, such as \"Permission denied\" or \"Operation not permitted\".",
      "line": 1
     }
    ],
    "hints": [
-    "The permission errors travel on stderr (fd 2)."
+    "The error messages travel on stderr (fd 2)."
    ],
    "solution": "find ~ -name '*.log' 2> /dev/null | head -10",
    "why": [
