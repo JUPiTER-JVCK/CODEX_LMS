@@ -1,0 +1,5 @@
+code-4-ch-checkpoint,checkpoint,code-loops/practice,code-loops/practice,changed,"Two explanations: range(n) gives n values for n of 0 or more, and British spelling (towards); questions, options and right answers are the same"
+code-5-ex-area,exercise,code-funcs/practice,code-funcs/practice,changed,"The task says that ... in the starter stands for the lines the reader writes; solution, starter and check are the same"
+code-5-ch-checkpoint,checkpoint,code-funcs/practice,code-funcs/practice,changed,"E062 and E348, third question: it names Python, the option ""It prints total"" says ""and the program carries on without an error"", the explanation adds JavaScript; the same option is right"
+counter,term,code-loops,code-loops,changed,"The definition says what the text says, a box that keeps track of the rounds; the countdown of the chapter subtracts"
+code-5-walk,puzzle,code-funcs/bit,code-funcs/bit,changed,"The task says ""not all of the same length"": the sections are 3, 2, 4 and 2; map, solution and checks are the same"
