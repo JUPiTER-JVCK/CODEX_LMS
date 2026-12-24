@@ -7,7 +7,7 @@
  "time": 75,
  "level": "core",
  "goals": [
-  "Write an executable zsh script with a shebang, arguments, exit codes and a place on your PATH",
+  "Write an executable zsh script with a shebang, arguments, an exit status and a place on your PATH",
   "Use variables, arrays, associative arrays and parameter expansion correctly under zsh's rules",
   "Branch and loop with [[ ]], if, case, for, while and select, and read input line by line",
   "Structure code with functions, local variables and getopts or zparseopts option parsing",
@@ -18,8 +18,12 @@
  "blocks": [
   {
    "t": "p",
-   "text": "A script is a text file of commands that the shell runs in order, plus the few constructs that turn a list into a program: variables, decisions, loops and functions. If you can type a pipeline, you can already script; this chapter adds the structure that makes a pipeline reusable, safe and pleasant to run at three in the morning when something is broken. You will finish by building `netcheck.zsh`, a tool you will keep extending through the networking chapters, and a backup script with rotation.",
+   "text": "The [Text-Processing Toolkit](#text) gave you pipelines that answer most questions about a log, and the project in [Pipes](#pipes) saved two of its pipelines in a file, `triage.zsh`, that takes the name of the log. This chapter goes on from there. Suppose the network fails in the middle of the night. You want one command that checks each step of the connection, says which step failed and leaves a status that another program can act on. No single pipeline does that.",
    "line": 14
+  },
+  {
+   "t": "p",
+   "text": "A **script** is a text file of commands that the shell runs in order, plus the few constructs that turn a list into a program: variables, decisions, loops and functions. If you can type a pipeline, you can already write a script. This chapter adds the structure that makes a pipeline reusable, safe and pleasant to run at three in the morning when something is broken. You will finish by building `netcheck.zsh`, a tool you will keep extending through the networking chapters, and a backup script with rotation, which keeps the newest archives and deletes the older ones."
   },
   {
    "t": "callout",
@@ -28,7 +32,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Variables, decisions, loops and functions are the four ideas behind every script, and this chapter teaches each of them as it goes. If they are completely new, carry on here and meet them again, slowly and with pictures of the program running, in Python and JavaScript in the [Programming](#code-hello) part, which comes right after this one.",
+     "text": "Variables, decisions, loops and functions are the four ideas behind every script, and this chapter teaches each of them as it goes. If they are completely new, carry on here. You will meet them again in Python and JavaScript, slowly and with pictures of the program running, in the [Programming](#code-hello) part, which comes right after this one.",
      "line": 1
     }
    ],
@@ -41,7 +45,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Make a folder for scripts and stay in it while you read: `mkdir -p ~/lab/scripts && cd ~/lab/scripts`. Keep `~/lab` files around; the examples use `hosts.txt`, `ips.txt`, `users.csv` and `access.log` from there (`../hosts.txt` and so on). Editing: use PyCharm, or `nano`; the keys are in [Editors: nano and vim survival](#zsh-basics/editors).",
+     "text": "Make a folder for scripts and stay in it while you read: `mkdir -p ~/lab/scripts && cd ~/lab/scripts`. Keep the files in `~/lab`, because the examples use `hosts.txt`, `ips.txt`, `users.csv` and `access.log` from there (`../hosts.txt` and so on). To edit a script, use PyCharm or `nano`; the keys for `nano` are in [Editors: nano and vim survival](#zsh-basics/editors).",
      "line": 1
     }
    ],
@@ -50,14 +54,18 @@
   {
    "t": "h",
    "level": 2,
-   "text": "From command to script",
+   "text": "Script files: from command to script",
    "id": "first",
    "line": 19
   },
   {
    "t": "p",
-   "text": "A **shebang** is a first line that begins with `#!` and names the interpreter. When you run a file directly, the kernel reads those two bytes, finds the path after them and runs that program with your file as its argument. No shebang, no idea which language the file is in: zsh then hands the file to `/bin/sh`, which on macOS is bash in POSIX mode and fails on zsh-only syntax.",
+   "text": "A **shebang** is a first line that begins with `#!` and names the **interpreter**, the program that reads the file and carries out its commands. When you run a file directly, the kernel reads those two bytes, finds the path after them and runs that program with your file as its argument.",
    "line": 21
+  },
+  {
+   "t": "p",
+   "text": "Without a shebang, nothing says which language the file is in. zsh then hands the file to `/bin/sh`, which on macOS is bash in POSIX mode and fails on zsh-only syntax."
   },
   {
    "t": "code",
@@ -70,7 +78,7 @@
   },
   {
    "t": "p",
-   "text": "A freshly created file is not executable. The permission bit has to be set, and because the current folder is not on `PATH`, you name the file with a path prefix:",
+   "text": "A newly created file is not executable, so you have to set its execute permission bit with `chmod +x`. The current folder is not on `PATH` either, so you name the file with a path in front, here `./`:",
    "line": 29
   },
   {
@@ -84,7 +92,7 @@
   },
   {
    "t": "p",
-   "text": "Three ways to run a script differ in important ways:",
+   "text": "There are three ways to run a script. They differ in which process runs the commands and in whether the file needs the execute bit:",
    "line": 41
   },
   {
@@ -121,7 +129,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`PATH` lists directories searched for commands, and `.` is deliberately absent from it. If it were present, a file named `ls` dropped into a download folder would run instead of the real one the moment you typed `ls` there. The explicit `./` makes you say \"this file, here, on purpose\".",
+     "text": "`PATH` lists the folders in which the shell looks for commands, and `.` is deliberately absent from it. If it were present, a file named `ls` dropped into a download folder would run instead of the real one the moment you typed `ls` there. The explicit `./` makes you say \"this file, here, on purpose\".",
      "line": 1
     }
    ],
@@ -149,7 +157,7 @@
   },
   {
    "t": "p",
-   "text": "Create `~/bin`, put scripts there without the `.zsh` suffix if you like, and add the folder to `PATH` in `~/.zshrc`:",
+   "text": "Create `~/bin` and put your scripts there, without the `.zsh` suffix if you like. Then add the folder to `PATH` in `~/.zshrc`:",
    "line": 58
   },
   {
@@ -161,7 +169,7 @@
   },
   {
    "t": "p",
-   "text": "zsh remembers where it found each command in a hash table; after adding a new file to a `PATH` folder the shell may not see it until you run `rehash` (it usually notices on its own).",
+   "text": "zsh remembers where it found each command in a **hash table**, a lookup table it keeps in memory. After you add a new file to a `PATH` folder, the shell may not see it until you run `rehash`, although it usually notices on its own.",
    "line": 68
   },
   {
@@ -173,8 +181,12 @@
   },
   {
    "t": "p",
-   "text": "A variable is a name bound to a string (or an array, below). **Assignment has no spaces around `=`.** `n=5` assigns; `n = 5` tries to run a command called `n` with arguments `=` and `5`. Read a variable with `$n` or the unambiguous `${n}` (needed in `${n}th`). Names are case sensitive and by convention lower case for your own variables, upper case for environment variables.",
+   "text": "A **variable** is a name bound to a string, or to an array (see the next section). **Assignment has no spaces around `=`.** `n=5` assigns; `n = 5` tries to run a command called `n` with the arguments `=` and `5`.",
    "line": 72
+  },
+  {
+   "t": "p",
+   "text": "Read a variable with `$n`, or with `${n}`, whose braces show where the name ends (needed in `${n}th`). Names are case-sensitive. By convention your own variables are lower case and environment variables are upper case."
   },
   {
    "t": "table",
@@ -220,7 +232,7 @@
   },
   {
    "t": "p",
-   "text": "The shell sets these for you. You will use them in every script:",
+   "text": "The shell sets these parameters for you, and you will use them in every script:",
    "line": 86
   },
   {
@@ -300,12 +312,16 @@
   },
   {
    "t": "p",
-   "text": "Notice that `\"two words\"` stayed one argument, and that `\"$@\"` kept it that way inside the loop. On macOS `ls` reports a missing file with status 1; GNU `ls` on Linux reports 2, which is the kind of detail to check rather than hard-code.",
+   "text": "Notice that `\"two words\"` stayed one argument, and that `\"$@\"` kept it that way inside the loop.",
    "line": 125
   },
   {
+   "t": "p",
+   "text": "On macOS `ls` reports a missing file with status 1. GNU `ls` on Linux reports 2, which is the kind of detail to check rather than to write into a script as a fixed number."
+  },
+  {
    "t": "anatomy",
-   "title": "A command-line script, annotated",
+   "title": "Calling a script with arguments, annotated",
    "tokens": [
     {
      "tok": "./args.zsh",
@@ -335,14 +351,14 @@
   },
   {
    "t": "p",
-   "text": "In interactive use a quoting slip costs you a retry. In a script it can delete the wrong files. Habits that prevent most trouble:",
+   "text": "At the prompt, a quoting slip costs you a second try. In a script it can delete the wrong files. These habits prevent most trouble:",
    "line": 129
   },
   {
    "t": "ul",
    "items": [
     {
-     "text": "**Double-quote every expansion that holds a value you did not write yourself**: `\"$file\"`, `\"$(command)\"`, `\"$@\"`. Filenames and user input contain spaces.",
+     "text": "**Double-quote every expansion that holds a value you did not write yourself**: `\"$file\"`, `\"$(command)\"`, `\"$@\"`. File names and user input contain spaces.",
      "children": []
     },
     {
@@ -350,11 +366,11 @@
      "children": []
     },
     {
-     "text": "zsh does **not** split unquoted variables on whitespace (bash does), so `ls $file` with `file=\"my notes.txt\"` passes one argument in zsh. That is a safer default, but do not rely on it if the script may be run with bash; quote anyway.",
+     "text": "zsh does **not** split unquoted variables on whitespace, although bash does, so `ls $file` with `file=\"my notes.txt\"` passes one argument in zsh. That is a safer default, but do not rely on it if the script may be run with bash: quote anyway.",
      "children": []
     },
     {
-     "text": "zsh **does** drop an unquoted variable that is empty: `printf '%s|%s\\n' $empty x` passes only one argument. Quote it (`\"$empty\"`) when an empty value must still count as an argument. This is the classic reason a `printf` or `test` call behaves oddly with an empty variable.",
+     "text": "zsh **does** drop an unquoted variable that is empty: `printf '%s|%s\\n' $empty x` passes only one argument. Quote it (`\"$empty\"`) when an empty value must still count as an argument. This is the classic reason why a `printf` or `test` call behaves oddly with an empty variable.",
      "children": []
     },
     {
@@ -373,8 +389,12 @@
   },
   {
    "t": "p",
-   "text": "An **array** is an ordered list of strings. In zsh, **indexes start at 1**, negative indexes count from the end, and `${#arr}` is the length. This differs from bash (which starts at 0), so be careful when copying snippets from the web.",
+   "text": "An **array** is an ordered list of strings. In zsh, **indexes start at 1**, negative indexes count from the end, and `${#arr}` is the length. bash starts at 0, so be careful when you copy snippets from the web.",
    "line": 146
+  },
+  {
+   "t": "p",
+   "text": "An **associative array** maps string keys to values, like the arrays you used in `awk`. zsh wants it declared with `typeset -A` before you fill it, as `port` is below."
   },
   {
    "t": "code",
@@ -396,13 +416,17 @@
   },
   {
    "t": "p",
-   "text": "`${(ko)port}` lists the keys sorted (`k` keys, `o` order). `${(kv)port}` yields alternating keys and values, and `${(v)port}` the values. Without `o` the order is unspecified, as in `awk`.",
+   "text": "`${(ko)port}` lists the keys in sorted order: `k` stands for the keys and `o` for the order. `${(kv)port}` yields alternating keys and values, and `${(v)port}` the values. Without `o` the order is unspecified, as in `awk`.",
    "line": 175
   },
   {
    "t": "p",
-   "text": "Two idioms turn command output into an array. `files=(*.log(N))` collects a glob (the `N` qualifier makes it empty instead of an error when nothing matches). `lines=(\"${(@f)$(cmd)}\")` splits the command's output on newlines, one element per line, preserving blanks and spaces inside lines.",
+   "text": "Two idioms turn command output into an array. `files=(*.log(N))` collects the matches of a glob; the `N` qualifier makes the array empty, instead of raising an error, when nothing matches. `lines=(\"${(@f)$(cmd)}\")` splits the output of a command on newlines, one element per line, and preserves blanks and spaces inside lines.",
    "line": 177
+  },
+  {
+   "t": "p",
+   "text": "`typeset` declares a variable and gives it attributes: `-A` for an associative array, `-i` for an integer, `-r` for read-only. Its card lists the common ones:"
   },
   {
    "t": "cmd",
@@ -495,7 +519,7 @@
   },
   {
    "t": "p",
-   "text": "Parameter expansion is the shell's built-in string toolkit: defaults, trimming, replacing and case changes, with no subprocess. It replaces many `sed`, `cut` and `basename` calls and is far faster inside loops.",
+   "text": "Parameter expansion is the shell's built-in string toolkit. It supplies defaults, trims, replaces and changes case without a **subprocess**, a separate program that the shell would otherwise have to start. It replaces many `sed`, `cut` and `basename` calls and is far faster inside loops.",
    "line": 219
   },
   {
@@ -581,7 +605,7 @@
   },
   {
    "t": "p",
-   "text": "Remember the pattern direction: `#` trims from the **front** (it is to the left of `$` on a US keyboard, and the number sign usually starts things), `%` trims from the **back**. Doubling the symbol means \"longest match\".",
+   "text": "Remember the direction of the pattern. `#` trims from the **front**: it is to the left of `$` on a US keyboard, and the number sign usually starts things. `%` trims from the **back**. Doubling either symbol means \"longest match\".",
    "line": 249
   },
   {
@@ -682,20 +706,20 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Arithmetic",
+   "text": "Arithmetic: whole numbers and floating point",
    "id": "arith",
    "line": 284
   },
   {
    "t": "p",
-   "text": "zsh does arithmetic natively, including **floating point**, which bash cannot. Two spellings cover it:",
+   "text": "zsh does arithmetic itself, including **floating point**, numbers with a fractional part, which bash cannot do. Two spellings cover it:",
    "line": 286
   },
   {
    "t": "ul",
    "items": [
     {
-     "text": "`(( expression ))` is a command: it evaluates and sets the exit status (0 when the result is non-zero). Use it for assignments (`(( n += 2 ))`), counters (`(( i++ ))`) and tests (`if (( n > 5 ))`).",
+     "text": "`(( expression ))` is a command: it evaluates the expression and sets the exit status, which is 0 when the result is non-zero. Use it for assignments (`(( n += 2 ))`), counters (`(( i++ ))`) and tests (`if (( n > 5 ))`).",
      "children": []
     },
     {
@@ -716,19 +740,23 @@
   },
   {
    "t": "p",
-   "text": "If either operand has a decimal point the result is a float; two integers divide as integers, so `7 / 2` is 3. Write `7 / 2.0` when you want a fraction. Floats print with a trailing dot when whole (`4.`); use `printf '%.2f'` to control the format. `zsh/mathfunc` adds `sqrt`, `log`, `sin`, `abs`, `int` and more. For one-off floating-point work in a pipeline, `awk 'BEGIN {printf \"%.2f\\n\", 7/2}'` and `bc -l` also work on every Mac.",
+   "text": "If either operand has a decimal point, the result is a float. Two integers divide as integers, so `7 / 2` is 3. Write `7 / 2.0` when you want a fraction.",
    "line": 302
+  },
+  {
+   "t": "p",
+   "text": "Floats print with a trailing dot when they are whole (`4.`); use `printf '%.2f'` to control the format. `zsh/mathfunc` adds `sqrt`, `log`, `sin`, `abs`, `int` and more. For one-off floating-point work in a pipeline, `awk 'BEGIN {printf \"%.2f\\n\", 7/2}'` and `bc -l` also work on every Mac."
   },
   {
    "t": "h",
    "level": 2,
-   "text": "Tests and branching",
+   "text": "Tests and branching: [[ ]], if and case",
    "id": "tests",
    "line": 304
   },
   {
    "t": "p",
-   "text": "Every `if` runs a command and looks at its exit status: zero is true. The commands most often used for that are the test operators. zsh has two spellings, and you should know both.",
+   "text": "Every `if` runs a command and looks at its **exit status**, the number from 0 to 255 that a command leaves behind ([Pipes](#pipes/control)): zero is true, anything else is false. The commands most often used as conditions are the test operators. zsh has two spellings of them, and you should know both.",
    "line": 306
   },
   {
@@ -755,7 +783,7 @@
   },
   {
    "t": "p",
-   "text": "Prefer `[[ ]]` in zsh scripts. Inside it, quoting variables is still good practice but not required for safety.",
+   "text": "Prefer `[[ ]]` in zsh scripts. Inside it, quoting variables is still good practice but not required for safety. In `[ ]` it is required: with an empty `x`, `[ -n $x ]` wrongly reports true, and `[ -n \"$x\" ]` does not.",
    "line": 314
   },
   {
@@ -775,7 +803,7 @@
     ],
     [
      "`-d f`",
-     "`f` is a directory"
+     "`f` is a folder"
     ],
     [
      "`-r f` `-w f` `-x f`",
@@ -836,8 +864,20 @@
   },
   {
    "t": "p",
-   "text": "`<->` is a zsh glob that matches any run of digits, a compact integer check. Note that `=~` uses ERE and that digit shortcuts such as `\\d` are not available (see the flavour table in [the text toolkit](#text)).",
+   "text": "`<->` is a zsh glob that matches any run of digits, a compact integer check. `=~` uses extended regular expressions (ERE), and digit shortcuts such as `\\d` are not available; [the three flavours](#text/the-three-flavours-you-will-meet) shows the differences.",
    "line": 346
+  },
+  {
+   "t": "p",
+   "text": "Two details catch people out. The right side of `==` is a pattern only as long as it is not quoted: `[[ $f == \"*.log\" ]]` looks for a file with literally that name. And `<` and `>` compare strings inside `[[ ]]`; for numbers write `-lt` and `-gt`, or use `(( ))`."
+  },
+  {
+   "t": "p",
+   "text": "`if` runs the commands after `then` when its condition succeeds. `elif` adds a further condition, `else` handles the rest and `fi` closes the block. The condition can be any command, so `if grep -q ERROR notes.txt; then` reads naturally."
+  },
+  {
+   "t": "p",
+   "text": "When you test one value against several patterns, `case` is cleaner than a chain of `elif`. Each branch lists one or more glob patterns separated by `|`, a closing `)`, its commands and `;;`. The first branch that matches runs and the rest are skipped, so the catch-all `*)` comes last. A missing `;;` makes the shell read the next pattern as part of the commands. The breakdown takes `case ${f:e} in log) echo \"$f log\";; *) echo \"$f other\";; esac` apart, which sorts files by their extension. The cards of `[[ ]]`, `test`, `(( ))`, `if` and `case` are in [Conditions and branching](#scripting/ref-tests)."
   },
   {
    "t": "anatomy",
@@ -881,13 +921,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Loops",
+   "text": "Loops: for, while, until, repeat and select",
    "id": "loops",
    "line": 438
   },
   {
    "t": "p",
-   "text": "zsh has several loop forms. They all share `do ... done` and the keywords `break` (leave the loop) and `continue` (skip to the next round).",
+   "text": "zsh has several loop forms. They all share `do ... done` and the keywords `break`, which leaves the loop, and `continue`, which skips to the next round.",
    "line": 440
   },
   {
@@ -931,7 +971,7 @@
     [
      "`select x in list; do ...; done`",
      "a numbered menu",
-     "see the card"
+     "see [its card](#scripting/cmd-kw-select)"
     ]
    ],
    "title": "",
@@ -948,6 +988,18 @@
    "line": 453
   },
   {
+   "t": "p",
+   "text": "`for` expands its list before the first round: globs, braces and command substitutions turn into words, and the variable takes each word in turn. Use a glob rather than `$(ls)`, which breaks on spaces. In zsh a glob that matches nothing is an error, so write `*.log(N)` when an empty list is acceptable."
+  },
+  {
+   "t": "p",
+   "text": "`while` and `until` run their condition before each round, and any command can be the condition. `while true` runs forever; stop it with [[Ctrl+C]]. Always put a `sleep` inside a loop that waits for something, or it will spin at 100 percent CPU."
+  },
+  {
+   "t": "p",
+   "text": "`select` prints the words of its list as a numbered menu, shows the prompt in `PS3` and puts the chosen word into the variable. A number that is not on the menu leaves the variable empty. The question returns after every choice until a `break` ends the loop, so give the user a way out, and use it only in scripts that a person runs. The cards of these loops, and of `read` from the next section, are in [Loops and input](#scripting/ref-loops)."
+  },
+  {
    "t": "h",
    "level": 3,
    "text": "Reading a file line by line",
@@ -956,7 +1008,7 @@
   },
   {
    "t": "p",
-   "text": "`for line in $(cat file)` splits on **every** whitespace, so a line with spaces becomes several items. To process lines, use `while read`:",
+   "text": "`for line in $(cat file)` splits on **every** whitespace, so a line with spaces becomes several items. To process whole lines, use `while read`:",
    "line": 462
   },
   {
@@ -970,8 +1022,12 @@
   },
   {
    "t": "p",
-   "text": "Three details in that line: `IFS=,` sets the field separator for this one `read` so a CSV line splits into variables; `-r` stops `read` from treating backslashes as escapes; and `< <(...)` feeds the loop from a process substitution rather than a pipe. In zsh a pipe into `while` also works (the loop body runs in the current shell), but `< <(...)` or `< file` is portable and avoids a surprise in bash.",
+   "text": "Three details matter in that line. `IFS=,` sets the field separator for this one `read`, so a CSV line splits into variables. `-r` stops `read` from treating backslashes as escapes. `< <(...)` feeds the loop from a process substitution rather than a pipe.",
    "line": 472
+  },
+  {
+   "t": "p",
+   "text": "In zsh a pipe into `while` also works, because the loop body runs in the current shell, but `< <(...)` or `< file` is portable and avoids a surprise in bash."
   },
   {
    "t": "anatomy",
@@ -1013,9 +1069,13 @@
    "line": 179
   },
   {
+   "t": "p",
+   "text": "`read` strips spaces from both ends of a line; write `while IFS= read -r line` when they matter. It can also ask a person: `read \"answer?Continue? \"` prints what follows the question mark as a prompt. The bash form `read -p` means something else in zsh and fails."
+  },
+  {
    "t": "h",
    "level": 2,
-   "text": "Functions",
+   "text": "Functions: name a block of commands",
    "id": "functions",
    "line": 570
   },
@@ -1035,7 +1095,7 @@
   },
   {
    "t": "p",
-   "text": "There are two separate ways a function reports back, and mixing them up is a common mistake:",
+   "text": "A function reports back in two separate ways, and mixing them up is a common mistake:",
    "line": 589
   },
   {
@@ -1054,8 +1114,12 @@
   },
   {
    "t": "p",
-   "text": "Variables inside functions are global unless declared `local` (or `typeset`). Forgetting `local` is how loop counters named `i` collide across functions. Define functions before the code that calls them.",
+   "text": "Variables inside functions are global unless declared `local` (or `typeset`). Forgetting `local` is how loop counters named `i` collide across functions. If you need the exit status of a command whose output you store, write `local out; out=$(cmd)`: after `local out=$(cmd)`, `$?` is the status of `local`, which succeeds.",
    "line": 594
+  },
+  {
+   "t": "p",
+   "text": "Define functions before the code that calls them. A function runs in the shell that calls it, so a `cd` inside it changes the caller's folder too. `return` leaves a function with a status; without a `return`, the last command decides. `shift` drops the first argument, so that `$2` becomes `$1`. The cards of `function`, `local`, `return` and `shift` are in [Functions and their arguments](#scripting/ref-functions)."
   },
   {
    "t": "h",
@@ -1066,7 +1130,7 @@
   },
   {
    "t": "p",
-   "text": "Real tools take options (`-q`, `-n 5`, `-d example.com`). Two mechanisms parse them. `getopts` is a builtin present in every POSIX shell; `zparseopts` is zsh's more flexible option parser (long options, optional values, any position).",
+   "text": "Real tools take options such as `-q`, `-n 5` and `-d example.com`. Two mechanisms parse them. `getopts` is a **builtin**, a command built into the shell itself, and it is present in every POSIX shell. `zparseopts` is zsh's more flexible option parser: it handles long options, optional values and options in any position.",
    "line": 666
   },
   {
@@ -1089,8 +1153,12 @@
   },
   {
    "t": "p",
-   "text": "In the option string, a letter followed by `:` takes a value (`n:`), and the leading `:` turns on silent mode, in which you handle errors yourself: a missing value sets `opt` to `:`, an unknown option sets it to `?`. `OPTARG` holds the value and `OPTIND` the index of the next argument, so `shift $((OPTIND - 1))` leaves only the non-option arguments.",
+   "text": "In the option string, a letter followed by `:` takes a value (`n:`). The leading `:` turns on silent mode, in which you handle errors yourself: a missing value sets `opt` to `:`, an unknown option sets it to `?`. `OPTARG` holds the value and `OPTIND` the index of the next argument, so `shift $((OPTIND - 1))` leaves only the non-option arguments.",
    "line": 694
+  },
+  {
+   "t": "p",
+   "text": "`getopts` stops at the first word that is not an option, so `./opts.zsh a.txt -v` treats `-v` as a file. `zparseopts` replaces the whole loop with one line and can find options anywhere:"
   },
   {
    "t": "cmd",
@@ -1175,13 +1243,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Failing safely",
+   "text": "Error handling: failing safely with setopt and trap",
    "id": "safe",
    "line": 729
   },
   {
    "t": "p",
-   "text": "By default a script keeps going after errors: a failed `cd` is followed by an `rm` in the wrong folder, or a typo in a variable name expands to nothing. Three options turn those silent failures into stops:",
+   "text": "By default, a script keeps going after an error. A failed `cd` is followed by an `rm` in the wrong folder, or a typo in a variable name expands to nothing. Three options turn those silent failures into stops:",
    "line": 731
   },
   {
@@ -1213,8 +1281,12 @@
   },
   {
    "t": "p",
-   "text": "Put `setopt ERR_EXIT NO_UNSET PIPE_FAIL` near the top of scripts that change things. `ERR_EXIT` ignores failures in places where a failure is expected: the condition of an `if`, anything before `&&` or `||`, and negated commands. Add `|| true` after a command whose failure you accept (`grep -q x file || true`).",
+   "text": "Put `setopt ERR_EXIT NO_UNSET PIPE_FAIL` near the top of scripts that change things.",
    "line": 740
+  },
+  {
+   "t": "p",
+   "text": "`ERR_EXIT` ignores failures in places where a failure is expected: the condition of an `if`, anything before `&&` or `||`, and negated commands. Add `|| true` after a command whose failure you accept (`grep -q x file || true`). One innocent line does stop the script: `(( x = 0 ))` leaves status 1, because its result is 0. Write `x=0` for a plain assignment."
   },
   {
    "t": "callout",
@@ -1238,8 +1310,16 @@
   },
   {
    "t": "p",
-   "text": "`trap 'commands' SIGNAL...` registers commands the shell runs when it receives a signal or leaves. The pseudo-signal `EXIT` fires whenever the script exits, normally, through `exit` or through `ERR_EXIT`, which makes it the right place to delete temporary files. In zsh it does **not** fire when an untrapped signal such as Ctrl-C kills the script, so add `trap 'exit 130' INT TERM` to turn those signals into an ordinary exit.",
+   "text": "A **signal** is a short notice that the system delivers to a process, such as the interrupt that Ctrl-C sends to the program in the foreground. [Signals and stopping processes](#system/signals) in the next chapter covers them. `trap 'commands' SIGNAL...` registers commands that the shell runs when it receives a signal or leaves.",
    "line": 747
+  },
+  {
+   "t": "p",
+   "text": "The pseudo-signal `EXIT` fires whenever the script exits: normally, through `exit` or through `ERR_EXIT`. That makes it the right place to delete temporary files. In zsh it does **not** fire when an untrapped signal such as Ctrl-C kills the script, so add `trap 'exit 130' INT TERM` to turn those signals into an ordinary exit."
+  },
+  {
+   "t": "p",
+   "text": "The script below keeps its working files in a temporary folder. `mktemp -d` creates one with a unique name that only you can open, and prints its path; without `-d` it creates a file."
   },
   {
    "t": "code",
@@ -1414,6 +1494,10 @@
    "line": 812
   },
   {
+   "t": "p",
+   "text": "Each line that starts with `+` shows the file name and line number from `PS4`, then the command with its values filled in. The line after it is the command's own output."
+  },
+  {
    "t": "callout",
    "kind": "gotcha",
    "title": "ShellCheck does not know zsh",
@@ -1429,18 +1513,18 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Running scripts on a schedule",
+   "text": "Scheduling scripts: cron and launchd",
    "id": "schedule",
    "line": 840
   },
   {
    "t": "p",
-   "text": "Most useful scripts run without you: a check every five minutes, a backup every night. macOS offers two schedulers.",
+   "text": "Most useful scripts run without you: a check every five minutes, a backup every night. macOS offers two schedulers, cron and launchd. The examples schedule the two scripts you build at the end of this chapter.",
    "line": 842
   },
   {
    "t": "p",
-   "text": "**cron** is the classic. `crontab -e` edits your table, `crontab -l` lists it. Each line has five time fields (minute, hour, day of month, month, day of week) and a command:",
+   "text": "**cron** is the classic Unix scheduler. `crontab -e` edits your table of jobs, and `crontab -l` lists it. Each line has five time fields (minute, hour, day of month, month, day of week) and a command:",
    "line": 844
   },
   {
@@ -1458,12 +1542,16 @@
   },
   {
    "t": "p",
-   "text": "Cron runs commands with an almost empty environment: `PATH` is just `/usr/bin:/bin`, there is no `.zshrc`, and the working directory is your home. Use absolute paths and redirect output to a file. On recent macOS versions cron also needs **Full Disk Access** (System Settings, Privacy & Security) before it can touch protected folders such as Documents and Desktop, which is one reason Apple prefers launchd.",
+   "text": "Cron runs commands with an almost empty environment: `PATH` is just `/usr/bin:/bin`, there is no `.zshrc`, and the working directory is your home folder. Use absolute paths and redirect output to a file.",
    "line": 851
   },
   {
    "t": "p",
-   "text": "**launchd** is the macOS-native way. A job is a property-list file in `~/Library/LaunchAgents/` that launchd loads for your login session:",
+   "text": "On recent macOS versions cron also needs **Full Disk Access** (System Settings, Privacy & Security) before it can touch protected folders such as Documents and Desktop, which is one reason why Apple prefers launchd."
+  },
+  {
+   "t": "p",
+   "text": "**launchd** is the macOS-native way. A job is a **property list**, a file of names and values. In its XML form each `<key>` holds a name, and the element after it holds the value. launchd loads the property lists in `~/Library/LaunchAgents/` for your login session. This one runs the check every 300 seconds:",
    "line": 853
   },
   {
@@ -1477,7 +1565,7 @@
   },
   {
    "t": "p",
-   "text": "Property lists do not expand `~` or `$HOME`, so paths must be absolute. Load, inspect and unload with the modern `launchctl` verbs:",
+   "text": "Property lists do not expand `~` or `$HOME`, so paths must be absolute. Load, inspect and unload the job with the modern `launchctl` verbs:",
    "line": 877
   },
   {
@@ -1488,6 +1576,10 @@
    },
    "code": "plutil -lint ~/Library/LaunchAgents/local.netcheck.plist\nlaunchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.netcheck.plist\nlaunchctl print gui/$(id -u)/local.netcheck | head -20\nlaunchctl kickstart -k gui/$(id -u)/local.netcheck\nlaunchctl bootout gui/$(id -u)/local.netcheck",
    "line": 879
+  },
+  {
+   "t": "p",
+   "text": "`plutil -lint` checks the syntax of the file, `bootstrap` loads the job, `print` shows its state, `kickstart -k` restarts it now and `bootout` unloads it."
   },
   {
    "t": "cmd",
@@ -1614,6 +1706,14 @@
    "line": 925
   },
   {
+   "t": "p",
+   "text": "`date` prints the time in the format you give it: `date +%F` prints the day, such as 2026-10-07, and `date +%Y%m%d-%H%M%S` a stamp that fits into a file name. `-v` moves the time (`date -v-1d` is yesterday), and `-j -f` reads a date from text. The GNU form `date -d` does not exist on macOS."
+  },
+  {
+   "t": "p",
+   "text": "`sleep 2` waits two seconds; put it into every loop that checks something over and over. `time` in front of a command, or of a whole pipeline, reports how long it took, and its last number is the wall-clock time. `watch` runs a command repeatedly and refreshes the screen. It does not come with macOS (`brew install watch`), but a `while true` loop with `clear` and `sleep` does the same. Their cards are in [Dates, delays and timing](#scripting/ref-dates-delays-and-timing)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Common mistakes",
@@ -1649,7 +1749,7 @@
      "declare `local i`"
     ],
     [
-     "filenames with spaces split in the middle",
+     "file names with spaces split in the middle",
      "unquoted `$file` in `sh`/bash-style code",
      "`\"$file\"` always"
     ],
@@ -1683,6 +1783,10 @@
    "text": "Practice",
    "id": "practice",
    "line": 1253
+  },
+  {
+   "t": "p",
+   "text": "Write your scripts in `~/lab/scripts` and leave the lab files as they are: the log rotator works on a copy in `/tmp`. Check the exit status of each script with `echo $?`, and look up keywords and options in the [Command reference](#scripting/reference)."
   },
   {
    "t": "exercise",
@@ -2048,7 +2152,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Project: netcheck.zsh",
+   "text": "Projects: netcheck.zsh and a backup with rotation",
    "id": "netcheck-intro",
    "line": 994
   },
@@ -2087,7 +2191,7 @@
     },
     {
      "t": "p",
-     "text": "Create `~/bin/netcheck.zsh` (`nano ~/bin/netcheck.zsh`, or a PyCharm scratch file). Start with settings, option parsing and the two helpers every check will call:",
+     "text": "Create `~/bin/netcheck.zsh` (with `nano ~/bin/netcheck.zsh`, or as a PyCharm scratch file). Start with the settings, the option parsing and the two helpers that every check will call:",
      "line": 1015
     },
     {
@@ -2111,7 +2215,7 @@
     },
     {
      "t": "p",
-     "text": "Add the checks that read the routing table. `route -n get default` prints `interface:` and `gateway:` lines; `ipconfig getifaddr` prints the interface's IPv4 address.",
+     "text": "Add the checks that read the **routing table**, the kernel's list of where to send traffic. Its **default route** is for every address that no other entry covers, and the **gateway** is the router at the far end of that route. `route -n get default` prints `interface:` and `gateway:` lines; `ipconfig getifaddr` prints the interface's IPv4 address.",
      "line": 1061
     },
     {
@@ -2123,8 +2227,12 @@
     },
     {
      "t": "p",
-     "text": "The ping summary line is `round-trip min/avg/max/stddev = 1.1/2.2/3.3/0.5 ms`. Splitting on `/` makes the average field 5. An address starting `169.254.` means DHCP never answered and macOS assigned itself a link-local address, which deserves its own message because it points straight at the cause.",
+     "text": "The ping summary line is `round-trip min/avg/max/stddev = 1.1/2.2/3.3/0.5 ms`. Splitting on `/` makes the average field 5.",
      "line": 1094
+    },
+    {
+     "t": "p",
+     "text": "**DHCP** is the service that hands out addresses on your network. An address starting `169.254.` means DHCP never answered and macOS assigned itself a **link-local** address, one that is good only on the local network. That deserves its own message, because it points straight at the cause."
     },
     {
      "t": "h",
@@ -2135,7 +2243,7 @@
     },
     {
      "t": "p",
-     "text": "DNS gets its own timing, using zsh's `$EPOCHREALTIME`. The internet check pings a public address by number, so a failure there with a working gateway but a *working* DNS check tells you the problem is upstream, while DNS failing alone points at the resolver.",
+     "text": "DNS gets its own timing, using zsh's `$EPOCHREALTIME`. The internet check pings a public address by number, so it does not need DNS. If it fails although the gateway and the DNS lookup both work, the problem is upstream, beyond your router. If DNS alone fails, look at the **resolver**, the server that looks names up for you.",
      "line": 1098
     },
     {
@@ -2147,7 +2255,7 @@
     },
     {
      "t": "p",
-     "text": "`dig +short` prints CNAME targets as well as addresses, and prints nothing useful on failure, so the `grep -E` keeps only a line that looks like an IPv4 address. The options `+time=2 +tries=1` bound the wait to about two seconds instead of the default several attempts.",
+     "text": "The check asks for the **A record** of the name, the entry that holds its IPv4 address. `dig +short` prints CNAME targets (the names an alias points to) as well as addresses, and prints nothing useful on failure, so the `grep -E` keeps only a line that looks like an IPv4 address. The options `+time=2 +tries=1` bound the wait to about two seconds instead of the default several attempts.",
      "line": 1124
     },
     {
@@ -2159,7 +2267,7 @@
     },
     {
      "t": "p",
-     "text": "The HTTP check uses `curl -w` to print the status code and total time, and treats any 2xx or 3xx as success. Then the main section runs the checks and turns the failure count into the exit status.",
+     "text": "The HTTP check runs `curl` with four options: `-s` hides the progress meter, `-o /dev/null` throws the page away, `-m 6` gives up after six seconds and `-w` prints the status code and the total time. Any 2xx status (success) or 3xx (redirect) counts as a pass. Then the main section runs the checks and turns the failure count into the exit status.",
      "line": 1128
     },
     {
@@ -2171,7 +2279,7 @@
     },
     {
      "t": "p",
-     "text": "`check_route && check_gateway` skips the gateway test when there is no route, since it would only add noise. Make the script executable and run it:",
+     "text": "`check_route && check_gateway` skips the gateway test when there is no route, because it would only add noise. Make the script executable and run it:",
      "line": 1156
     },
     {
@@ -2235,7 +2343,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "A backup script makes a dated archive of a folder and deletes the oldest archives beyond a limit. It exercises arguments with defaults, validation, `trap` for cleanup of partial files and zsh's glob qualifiers for rotation.",
+     "text": "A backup script makes a dated archive of a folder and deletes the oldest archives beyond a limit. This one takes arguments with defaults and checks them, uses `trap` to clean up partial files and lets zsh's glob qualifiers do the rotation.",
      "line": 1191
     },
     {
@@ -2256,7 +2364,7 @@
     },
     {
      "t": "p",
-     "text": "`${src:A:t}` first makes the path absolute (`:A`) then takes the last component (`:t`), so `backup.zsh .` still names the archive after the real folder. `tar -C dir name` changes into `dir` first, so the archive holds `name/...` rather than absolute paths.",
+     "text": "`${src:A:t}` first makes the path absolute (`:A`) and then takes the last component (`:t`), so `backup.zsh .` still names the archive after the real folder. `tar -C dir name` changes into `dir` first, so the archive holds `name/...` rather than absolute paths.",
      "line": 1226
     },
     {
@@ -2294,7 +2402,7 @@
     },
     {
      "t": "p",
-     "text": "After the loop `ls` shows only the two newest archives. Run `./backup.zsh /nonexistent` and `./backup.zsh ~/lab/demo-src ~/lab/backups abc` to see both validations fail with status 1.",
+     "text": "After the loop, `ls` shows only the two newest archives. Run `./backup.zsh /nonexistent` and `./backup.zsh ~/lab/demo-src ~/lab/backups abc` to see both validations fail with status 1.",
      "line": 1247
     },
     {
@@ -3148,7 +3256,7 @@
    "how": [
     {
      "t": "p",
-     "text": "In zsh, `time` is a reserved word that can time an entire pipeline and prints a line such as `0.02s user 0.01s system 91% cpu 0.031 total`. The last number is wall-clock time. Customize the format with the `TIMEFMT` variable. The external `/usr/bin/time -l` also reports peak memory.",
+     "text": "In zsh, `time` is a reserved word that can time an entire pipeline and prints a line such as `0.02s user 0.01s system 91% cpu 0.031 total`. The last number is wall-clock time. Customise the format with the `TIMEFMT` variable. The external `/usr/bin/time -l` also reports peak memory.",
      "line": 1
     }
    ],
@@ -3238,7 +3346,7 @@
   },
   {
    "t": "p",
-   "text": "The simulator supports single-line `for` loops, `if` blocks, `$(( ))` arithmetic and command substitution, which is enough for the three missions. Multi-line scripts need your real Terminal.",
+   "text": "The practice terminal supports single-line `for` loops, `if` blocks, `$(( ))` arithmetic and command substitution, which is enough for the three missions. Multi-line scripts need the real Terminal on your Mac.",
    "line": 1453
   },
   {
@@ -3258,7 +3366,7 @@
   },
   {
    "t": "p",
-   "text": "**Next:** [System, Processes & macOS Tools](#system) shows what is running on your Mac and how to inspect, control and automate it.",
+   "text": "Your scripts can now run on their own, on a schedule or because another program calls them. Next, [System, Processes & macOS Tools](#system) shows what is running on your Mac and how to inspect, control and automate it. Its project, `sysinfo.zsh`, is built like the scripts of this chapter.",
    "line": 1457
   }
  ],
