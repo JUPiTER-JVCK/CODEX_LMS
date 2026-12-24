@@ -709,7 +709,7 @@
    "why": [
     {
      "t": "p",
-     "text": "The variable `was_up` makes the difference between printing on every failure and printing only on **changes**. State between iterations is what turns a loop into a monitor, and you build exactly this in [Reachability and path](#net-reach).",
+     "text": "The variable `was_up` makes the difference between printing on every failure and printing only on **changes**. State between iterations is what turns a loop into a monitor. In [Reachability and path](#net-reach) you build `latency-log`, a loop without that memory: it writes one line for every probe.",
      "line": 1
     }
    ],
