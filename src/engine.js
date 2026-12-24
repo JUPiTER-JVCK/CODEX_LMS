@@ -470,8 +470,10 @@
     t.scrollIntoView();
     var want = t.getBoundingClientRect().top;
     (function check() {
-      if (free || !t.isConnected || location.hash !== at || Date.now() > Math.min(until, last)) { let_go(); return; }
+      if (free || !t.isConnected || location.hash !== at || Date.now() > last) { let_go(); return; }
+      /* Look before giving up: a lab that keeps the page busy for longer than 3 seconds has often moved the target. */
       if (Math.abs(t.getBoundingClientRect().top - want) > 3) { t.scrollIntoView(); want = t.getBoundingClientRect().top; until = Date.now() + 3000; }
+      else if (Date.now() > until) { let_go(); return; }
       setTimeout(check, 100);
     })();
   }

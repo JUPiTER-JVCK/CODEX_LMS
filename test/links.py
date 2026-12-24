@@ -127,6 +127,18 @@ def main():
         page.wait_for_timeout(400)
         away = page.evaluate("() => Math.round(document.getElementById('stats/bayes').getBoundingClientRect().top)")
         expect(away > 300, 'and lets go as soon as the reader scrolls [%d]' % away)
+        # a lab can keep the page busy for longer than the reader waits for things to settle, so it looks once more after that
+        busy = browser.new_page(viewport={'width': 1180, 'height': 850})
+        busy.add_init_script("addEventListener('DOMContentLoaded', () => { document.documentElement.style.overflowAnchor = 'none'; })")
+        busy.goto(BASE + 'stats/bayes')
+        busy.wait_for_timeout(500)
+        busy.evaluate("() => { document.querySelector('main p').style.paddingBottom = '600px'; const end = Date.now() + 3500; while (Date.now() < end); }")
+        try:     # the page scrolls smoothly: give it the time to arrive
+            busy.wait_for_function("() => { const t = document.getElementById('stats/bayes').getBoundingClientRect().top; return t >= 30 && t <= 90; }", timeout=8000)
+        except Exception:
+            pass
+        top = busy.evaluate("() => Math.round(document.getElementById('stats/bayes').getBoundingClientRect().top)")
+        expect(30 <= top <= 90, 'a jump stays at its target after the page was busy for longer than three seconds [%d]' % top)
         # the reader itself takes every old address to a place that exists
         page.goto(BASE + 'welcome')
         redirects = page.evaluate('() => window.__BOOK.redirects')
