@@ -1959,7 +1959,7 @@
   },
   {
    "t": "p",
-   "text": "In a browser, press [[⌥⌘U]] to see the HTML exactly as the server sent it, before any script changed it.",
+   "text": "In a browser, press [[⌥⌘U]] (Chrome) to see the HTML exactly as the server sent it, before any script changed it.",
    "line": 762
   },
   {

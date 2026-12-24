@@ -317,7 +317,7 @@
   },
   {
    "t": "p",
-   "text": "Write several simple selectors together with no space (a **compound selector**) and an element must satisfy all of them: `tr.offline[data-id]` means a `tr` with class `offline` and a `data-id` attribute.",
+   "text": "Write several simple selectors together with no space (a **compound selector**) and an element must satisfy all of them: `tr.offline[data-id]` means a `tr` with class `offline` and a `data-id` attribute. `[attr~=\"v\"]` matches one word in a space-separated list, which is how a class selector works. Each attribute selector counts as one class in specificity.",
    "line": 141
   },
   {
@@ -427,7 +427,7 @@
   },
   {
    "t": "p",
-   "text": "`:nth-child(An+B)` picks the children whose 1-based position equals `A*n + B` for some `n = 0, 1, 2, ...`. So `2n` (or `even`) is 2, 4, 6; `2n+1` (or `odd`) is 1, 3, 5; `-n+3` is the first three; `3` is just the third. The newer form `:nth-child(2 of .server)` counts only the children that match `.server`. `:nth-of-type()` counts only siblings of the same element type, which is handy when headings and paragraphs are mixed.",
+   "text": "`:nth-child(An+B)` picks the children whose 1-based position equals `A*n + B` for some `n = 0, 1, 2, ...`. Text nodes do not count. So `2n` (or `even`) is 2, 4, 6; `2n+1` (or `odd`) is 1, 3, 5; `-n+3` is the first three; `3` is just the third. `:nth-last-child()` counts from the end. The newer form `:nth-child(2 of .server)` counts only the children that match `.server`. `:nth-of-type()` counts only siblings of the same element type, which is handy when headings and paragraphs are mixed. `p:nth-child(2)` means an element that is the second child and is a `p`, not the second `p`.",
    "line": 180
   },
   {
@@ -439,7 +439,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "`:not(.server)` matches elements that do *not* match the list.",
+     "text": "`:not(.server)` matches elements that do *not* match the list. `:not()` takes the specificity of its most specific argument, and its list is not forgiving: one invalid selector invalidates the rule.",
      "children": []
     },
     {
@@ -451,7 +451,7 @@
      "children": []
     },
     {
-     "text": "`:has(...)` matches an element if the relative selector inside matches something around it: `.card:has(.badge[data-state=\"down\"])` is a card that *contains* a down badge, `h2:has(+ table)` is a heading directly followed by a table, and `label:has(input:invalid)` styles a label whose input is invalid. All current browsers support it (Chrome 105, Safari 15.4, Firefox 121).",
+     "text": "`:has(...)` matches an element if the relative selector inside matches something around it: `.card:has(.badge[data-state=\"down\"])` is a card that *contains* a down badge, `h2:has(+ table)` is a heading directly followed by a table, and `label:has(input:invalid)` styles a label whose input is invalid. `:has()` cannot be nested inside another `:has()`, and pseudo-elements are not allowed in it. All current browsers support it (Chrome 105, Safari 15.4, Firefox 121).",
      "children": []
     }
    ],
@@ -473,7 +473,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "`::before` and `::after` create a first or last child box, and **only exist if `content` is set** (`content: \"\"` for a decorative box). Never put essential information there: screen readers announce it inconsistently.",
+     "text": "`::before` and `::after` create a first or last child box, and **only exist if `content` is set** (`content: \"\"` for a decorative box). Replaced elements such as `<img>` and `<input>` cannot have them. Never put essential information there: screen readers announce it inconsistently.",
      "children": []
     },
     {

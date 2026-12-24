@@ -1064,7 +1064,7 @@
   },
   {
    "t": "p",
-   "text": "A form is a set of **named controls** plus instructions on where and how to send their values. When the user submits it, the browser runs a fixed algorithm: check the built-in validation rules, collect a list of `name=value` pairs from the controls, encode the list, and send it as a new request to the form's `action` URL. The response replaces the page, as with a link.",
+   "text": "A form is a set of **named controls** plus instructions on where and how to send their values. When the user submits it, the browser runs a fixed algorithm: check the built-in validation rules unless the form has `novalidate`, collect a list of `name=value` pairs from the controls, encode the list, and send it as a new request to the form's `action` URL. Without `action` the form submits to the current URL; without `method` it uses `GET`. The response replaces the page, as with a link.",
    "line": 505
   },
   {
@@ -1073,6 +1073,11 @@
    "attrs": {},
    "code": " <form action=\"/register\" method=\"get|post\" enctype=\"...\">\n   <input name=\"name\" value=\"printer2\">      ─┐\n   <input name=\"ip\" value=\"192.168.1.80\">     ├─▶ form data set:  name=printer2\n   <input type=\"checkbox\" name=\"monitor\"      │                   ip=192.168.1.80\n          checked>                            │                   monitor=on\n   <input id=\"note\" value=\"no name\">         ─┘   ✘ skipped (no name attribute)\n </form>\n        │ method=\"get\"                    │ method=\"post\"\n        ▼                                 ▼\n  GET /register?name=printer2&ip=...     POST /register\n                                         Content-Type: application/x-www-form-urlencoded\n                                         name=printer2&ip=192.168.1.80&monitor=on",
    "line": 507
+  },
+  {
+   "t": "p",
+   "text": "Pressing [[Return]] in a text field submits the form through its first submit button. A submit button can override the form for one submission with `formaction`, `formmethod`, `formenctype` and `formnovalidate`.",
+   "line": 0
   },
   {
    "t": "h",
@@ -1107,7 +1112,7 @@
   },
   {
    "t": "p",
-   "text": "And with `enctype=\"multipart/form-data\"` and a file input, each field becomes its own part, separated by a random boundary string, and the file travels as raw bytes with its name and type:",
+   "text": "And with `enctype=\"multipart/form-data\"` and a file input, each field becomes its own part, separated by a random boundary string, and the file travels as raw bytes with its name and type. Without that `enctype`, a file input sends only the file name, and the server receives no file. Forms cannot send `PUT`, `PATCH` or `DELETE`; only `get`, `post` and `dialog` are valid methods. Use `fetch()` for the others.",
    "line": 544
   },
   {
@@ -1314,7 +1319,12 @@
   },
   {
    "t": "p",
-   "text": "Every control needs a **label**. Connect them with `for` and `id`, or wrap the control inside the `<label>`. A label is the control's accessible name, and clicking it focuses the field or toggles the checkbox, a bigger target on a phone. A `placeholder` is not a label: it disappears as soon as you type, and it is often too faint to read.",
+   "text": "Every control needs a **label**. Connect them with `for` and `id`, or wrap the control inside the `<label>`. One label belongs to one control. A label is the control's accessible name, and clicking it focuses the field or toggles the checkbox, a bigger target on a phone. A `placeholder` is not a label: it disappears as soon as you type, and it is often too faint to read.",
+   "line": 642
+  },
+  {
+   "t": "p",
+   "text": "The `value` attribute of an input is only the initial value. Typing changes the `.value` property, not the attribute, and a reset restores the attribute's value.",
    "line": 642
   },
   {
