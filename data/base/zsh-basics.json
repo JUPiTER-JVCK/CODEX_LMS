@@ -605,85 +605,8 @@
   },
   {
    "t": "p",
-   "text": "[Reading a man page](#welcome/man) has the keys that move you around in a page and shows how to read its SYNOPSIS.",
+   "text": "[Reading a man page](#welcome/man) has the keys that move you around in a page and shows how to read its SYNOPSIS; [the card for `man`](#welcome/cmd-man) stands there too.",
    "line": 215
-  },
-  {
-   "t": "cmd",
-   "name": "man",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Open the manual page for a command in a pager.",
-   "syntax": "man [section] name      man -k keyword      man -f name",
-   "how": [
-    {
-     "t": "p",
-     "text": "`man name` finds the page in the manual path and shows it through `less`. Pages are grouped by **section**: 1 user commands, 2 system calls, 3 library functions, 5 file formats, 8 system administration. The same name may exist in several sections, as with `man 5 crontab` (the file format) versus `man 1 crontab` (the command), so you choose with the section number. Read the SYNOPSIS first: square brackets mean optional, `|` means choose one, and `...` means repeatable.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "help",
-    "manual"
-   ],
-   "see": [
-    "apropos",
-    "whatis",
-    "run-help"
-   ],
-   "flags": [
-    {
-     "f": "-k WORD",
-     "d": "Search page names and one-line descriptions for WORD (same as `apropos`)."
-    },
-    {
-     "f": "-f NAME",
-     "d": "Show the one-line description of NAME (same as `whatis`)."
-    },
-    {
-     "f": "-P CMD",
-     "d": "Use CMD instead of `less` as the pager (`man -P cat ls` dumps the whole page)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "The manual for ls",
-     "code": "man ls",
-     "out": "",
-     "anat": null,
-     "line": 228
-    },
-    {
-     "kind": "ex",
-     "desc": "A page from a specific section",
-     "code": "man 5 crontab",
-     "out": "",
-     "anat": null,
-     "line": 230
-    },
-    {
-     "kind": "pipe",
-     "desc": "Save a page as plain text for searching, stripping the bold formatting",
-     "code": "man ls | col -b > ls-man.txt",
-     "out": "",
-     "anat": null,
-     "line": 232
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find which man pages mention a word, then count them",
-     "code": "man -k 'packet' | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 234
-    }
-   ],
-   "gotchas": [
-    "macOS man pages describe BSD behaviour. A flag you found on a Linux blog may not exist; the page is the truth for your machine."
-   ],
-   "notes": [],
-   "line": 217
   },
   {
    "t": "cmd",
@@ -831,12 +754,17 @@
    "cat": "shell",
    "os": "mac",
    "sum": "Print its arguments separated by spaces, followed by a newline.",
-   "syntax": "echo [-n] [-e] [string ...]",
+   "syntax": "echo [-n] [-e] [-E] [string ...]",
    "how": [
     {
      "t": "p",
-     "text": "`echo` joins its arguments with single spaces and adds a newline. **zsh's builtin `echo` interprets backslash escapes by default** (`\\t` becomes a tab, `\\n` a newline), unlike bash. `-n` omits the trailing newline. Because behaviour differs between zsh, bash and `/bin/echo`, avoid `echo` for anything with backslashes or text beginning with `-`; use `print -r --` or `printf` there.",
+     "text": "`echo` is the simplest way to see what the shell has done to your command line. The shell expands variables, command substitutions, tildes and wildcards first, then passes the finished words to `echo`, so several spaces between words collapse into one unless the argument is quoted.",
      "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`echo` joins its arguments with single spaces and adds a newline. **zsh's builtin `echo` interprets backslash escapes by default** (`\\t` becomes a tab, `\\n` a newline), unlike bash. `-n` omits the trailing newline. Because behaviour differs between zsh, bash and `/bin/echo`, avoid `echo` for anything with backslashes or text beginning with `-`; use `print -r --` or `printf` there.",
+     "line": 3
     }
    ],
    "tags": [
@@ -855,6 +783,10 @@
     {
      "f": "-e",
      "d": "Interpret escapes (already the default in zsh builtin)."
+    },
+    {
+     "f": "-E",
+     "d": "Do not interpret backslash escapes, printing `\\n` literally."
     }
    ],
    "examples": [
@@ -881,6 +813,14 @@
      "out": "",
      "anat": null,
      "line": 304
+    },
+    {
+     "kind": "ex",
+     "desc": "See exactly what a wildcard expands to",
+     "code": "echo ~/lab/*.txt",
+     "out": "",
+     "anat": null,
+     "line": 306
     }
    ],
    "gotchas": [
@@ -2564,60 +2504,6 @@
   },
   {
    "t": "cmd",
-   "name": "env (first look)",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Run a program with a modified environment, or print the environment when given no program.",
-   "syntax": "env [-i] [name=value ...] [command [argument ...]]",
-   "how": [
-    {
-     "t": "p",
-     "text": "With no command, `env` prints the environment, like `printenv`. With a command, it first changes the environment for that one command and then runs it: `name=value` sets or overrides a variable, and `-i` starts from an empty environment. It leaves your shell untouched, which makes it the right tool to test how a program behaves under different settings.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "printenv",
-    "export"
-   ],
-   "flags": [
-    {
-     "f": "-i",
-     "d": "Start with an empty environment."
-    },
-    {
-     "f": "-u NAME",
-     "d": "Remove NAME from the environment for this command (BSD and GNU)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Run one command with a changed variable",
-     "code": "env LANG=C date",
-     "out": "",
-     "anat": null,
-     "line": 728
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check what a clean environment contains",
-     "code": "env -i /usr/bin/env | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 730
-    }
-   ],
-   "gotchas": [
-    "`env -i` removes `PATH` too, so inside it you must name programs by their full paths."
-   ],
-   "notes": [],
-   "line": 719,
-   "id": "env-first"
-  },
-  {
-   "t": "cmd",
    "name": "env",
    "cat": "shell",
    "os": "mac",
@@ -2679,6 +2565,14 @@
      "out": "",
      "anat": null,
      "line": 774
+    },
+    {
+     "kind": "ex",
+     "desc": "Run one command with a changed variable",
+     "code": "env LANG=C date",
+     "out": "",
+     "anat": null,
+     "line": 776
     }
    ],
    "gotchas": [],

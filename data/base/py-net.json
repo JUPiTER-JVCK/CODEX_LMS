@@ -583,7 +583,7 @@
    ],
    "see": [
     "socket.connect()",
-    "nc -vz"
+    "nc"
    ],
    "flags": [],
    "examples": [

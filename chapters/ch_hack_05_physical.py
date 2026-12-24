@@ -30,16 +30,8 @@ blocks = [
     H2('An unlocked session: the fastest door there is', 'unlocked'),
     P('''The cheapest version of physical access needs no tool at all: a screen that is on, logged in, and briefly unattended. From there, every account the logged-in user can reach is reachable, instantly, with no password prompt, because the operating system already did that work. The standard
     controls are correspondingly simple, and worth stating because they are so often skipped in practice: a short automatic screen lock, a lock screen that actually requires re-authentication rather than a swipe, and a **culture** of locking a screen on leaving a desk, which no setting enforces by itself.'''),
-    CMD('pmset', 'sec-mac', 'mac', 'Read and set macOS power and lock-related settings from Terminal, including how fast the screen locks.',
-        'pmset -g        sudo pmset displaysleep MINUTES',
-        ['`pmset -g` prints the active power settings, including `displaysleep` (minutes of inactivity before the display sleeps). The screen **locking** on sleep is a separate System Settings toggle (Lock Screen, "Require password after sleep"), but a short `displaysleep` is what makes that setting '
-         'actually bite quickly rather than after a long idle period.',
-         'On a shared or exposed machine, pair a short `displaysleep` with "require password immediately", not "after 5 minutes": the whole value of a lock screen is the gap between walking away and the screen actually asking for a password.'],
-        flags=[('-g', 'show current settings'), ('displaysleep MINUTES', 'minutes of inactivity before the display sleeps (0 disables sleeping)'), ('-b', 'show the current battery/power source profile')],
-        examples=[('ex', 'How long before this Mac\'s screen sleeps?', 'pmset -g | grep displaysleep', 'displaysleep         2'),
-                  ('ex', 'Lock down a shared machine', 'sudo pmset displaysleep 1')],
-        gotchas=['A short `displaysleep` with "require password after sleep" turned **off** still leaves the machine open the instant the screen wakes: check both settings, not just one.'],
-        see=['defaults', 'sw_vers'], tags=['lock', 'audit']),
+    P('`pmset -g` shows how soon the display sleeps, and a separate setting under Lock Screen decides whether waking it asks for the password: check both settings, not just one. [The card for `pmset`](#system/cmd-pmset) says how to change the first.'),
+    SH('pmset -g | grep displaysleep'),
 
     H2('USB: a port that trusts whatever it is told', 'usb'),
     P('''USB was designed so that plugging something in should "just work", and the cost of that convenience is the trust it extends. A USB **mass-storage** device gets read access the moment it is mounted, which is enough for the oldest physical attack there is: plug in a drive, copy files off (or

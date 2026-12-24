@@ -2409,67 +2409,9 @@
    "line": 784
   },
   {
-   "t": "cmd",
-   "name": "xxd",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Show data as a hex dump, or turn hex back into bytes.",
-   "syntax": "xxd [-p] [-r] [-l len] [-c cols] [file]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`xxd` prints offsets, hexadecimal bytes and the printable characters beside them. With `-p` it prints plain continuous hex, and `-r` reverses the operation. It is the quickest way to answer \"what bytes are really in this file?\", for example when invisible characters such as carriage returns or a byte-order mark break a script.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "hex",
-    "binary"
-   ],
-   "see": [
-    "base64",
-    "tr"
-   ],
-   "flags": [
-    {
-     "f": "-p",
-     "d": "Plain hex stream without offsets or text."
-    },
-    {
-     "f": "-r",
-     "d": "Reverse: convert hex back into binary."
-    },
-    {
-     "f": "-l n",
-     "d": "Stop after n bytes."
-    },
-    {
-     "f": "-c n",
-     "d": "Bytes per row (default 16)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Look at the first bytes of a file",
-     "code": "head -c 16 hosts.txt | xxd",
-     "out": "00000000: 6578 616d 706c 652e 636f 6d0a 7079 7468  example.com.pyth",
-     "anat": null,
-     "line": 829
-    },
-    {
-     "kind": "pipe",
-     "desc": "Does this file have Windows line endings?",
-     "code": "xxd {{file}} | grep -c '0d0a'",
-     "out": "",
-     "anat": null,
-     "line": 833
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 816,
-   "id": "xxd-text"
+   "t": "p",
+   "text": "For the bytes themselves there is `xxd`; [the card for `xxd`](#computers/cmd-xxd) is in How Computers Work.",
+   "line": 816
   },
   {
    "t": "cmd",

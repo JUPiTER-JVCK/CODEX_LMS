@@ -656,68 +656,8 @@
    "line": 256
   },
   {
-   "t": "cmd",
-   "name": "nettop",
-   "cat": "net-port",
-   "os": "mac",
-   "sum": "A live, top-style view of network use per process or per connection.",
-   "syntax": "nettop [-m tcp|udp|route] [-n] [-P] [-L samples]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`nettop` reads the same socket and interface statistics as `netstat` and shows, for each process and its sockets, bytes in and out, updated every second. It answers \"which program is using the network right now\", which `lsof` and `netstat` cannot. It is interactive: press `q` to quit, and the on-screen help lists the keys for sorting and expanding.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "bandwidth",
-    "per-process",
-    "live"
-   ],
-   "see": [
-    "lsof",
-    "netstat"
-   ],
-   "flags": [
-    {
-     "f": "-m tcp",
-     "d": "Show only TCP sockets (`udp` or `route` also work). The default is TCP and UDP."
-    },
-    {
-     "f": "-n",
-     "d": "Do not resolve addresses to names."
-    },
-    {
-     "f": "-P",
-     "d": "Print one summary row per process instead of one per connection."
-    },
-    {
-     "f": "-L N",
-     "d": "Logging mode: write N samples as CSV to stdout and exit, instead of the interactive view."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Interactive view of TCP only, numeric",
-     "code": "nettop -m tcp -n",
-     "out": "",
-     "anat": null,
-     "line": 270
-    },
-    {
-     "kind": "pipe",
-     "desc": "One sample of per-process totals as CSV, first 20 lines",
-     "code": "nettop -P -L 1 | head -20",
-     "out": "",
-     "anat": null,
-     "line": 272
-    }
-   ],
-   "gotchas": [
-    "The CSV column layout varies between macOS releases. Print the header row with `head -3` and pick columns by name before you script around it."
-   ],
-   "notes": [],
+   "t": "p",
+   "text": "`nettop` shows the same traffic live, per process; [the card for `nettop`](#net-local/cmd-nettop) is in See Your Own Network.",
    "line": 258
   },
   {
@@ -752,8 +692,13 @@
     },
     {
      "t": "p",
-     "text": "On macOS the listener takes the port as an argument (`nc -l 9000`); do not add `-p` with `-l`. A listener serves one connection and exits unless you add `-k` to keep listening.",
+     "text": "Read the failure type: an immediate `Connection refused` means the host is up and nothing listens on the port; a timeout after `-w` seconds means the packets are being dropped or the host is unreachable.",
      "line": 5
+    },
+    {
+     "t": "p",
+     "text": "On macOS the listener takes the port as an argument (`nc -l 9000`); do not add `-p` with `-l`. A listener serves one connection and exits unless you add `-k` to keep listening.",
+     "line": 7
     }
    ],
    "tags": [
@@ -879,12 +824,21 @@
       }
      ],
      "line": 319
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check several ports and print only the ones that open",
+     "code": "for p in 22 80 443 8080; do nc -z -w 2 {{host}} $p && echo \"$p open\"; done",
+     "out": "",
+     "anat": null,
+     "line": 321
     }
    ],
    "gotchas": [
     "A **refused** connection (`Connection refused`) is instant and means the host is up but nothing listens. A **timeout** (`Operation timed out`) means the packets are being dropped, usually by a firewall, or the host is off.",
     "`nc -zu` for UDP reports \"succeeded\" when no ICMP port-unreachable comes back, which includes ports that are filtered. Treat a UDP \"open\" from `nc` as a hint, not proof.",
-    "After a file transfer the sender may sit open waiting for the other side. `-w 3` ends it after 3 idle seconds; Control-C works too."
+    "After a file transfer the sender may sit open waiting for the other side. `-w 3` ends it after 3 idle seconds; Control-C works too.",
+    "Only scan hosts you own or have permission to test, such as your own machines or `scanme.nmap.org`."
    ],
    "notes": [
     "On recent macOS `nc -v` prints extra lines about the connection (interface, source and destination ports) before the \"succeeded\" sentence, and failures read `nc: connectx to HOST port N (tcp) failed: ...`. Older releases say `connect to`. Pipe through `grep succeeded` to keep it simple."

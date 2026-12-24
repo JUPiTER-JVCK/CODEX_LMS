@@ -60,16 +60,7 @@ blocks = [
         '''),
     P('''(The first and third outputs above are abridged and made up. Real registry output varies between registries. The second is the genuine shape of an RDAP answer.) The ASN is the key that unlocks **every address the organisation announces**: a query by AS number lists its prefixes,
     which is a scope list for a scanner and a map of where the organisation hosts things.'''),
-    CMD('whois', 'net-dns', 'mac', 'Ask a registry who holds a domain or an address block.',
-        'whois [-h SERVER] NAME_OR_ADDRESS',
-        ['`whois` sends the name to the right registry and prints the reply as text. For a domain you get the registrar, dates and name servers; for an address you get the network range, its owner and a contact. Use `-h` to pick a server, for example Team Cymru\'s `whois.cymru.com` '
-         'to map an address to its ASN.',
-         'The tool is passive from the *target\'s* point of view: it talks to the registry, never to the organisation. Do not use it to profile a private person; contact data is redacted for good reasons.'],
-        flags=[('-h HOST', 'ask a specific WHOIS server'), ('-p PORT', 'use another port'), ('-r', 'do not follow referrals (macOS)')],
-        examples=[('ex', 'Name servers and dates for a domain', "whois example.com | grep -iE 'name server|creation|expiry'"),
-                  ('ex', 'Which network owns this address?', 'whois 198.51.100.7 | grep -iE "netname|orgname|cidr|origin"')],
-        gotchas=['An address inside a cloud or hosting provider shows the provider, not the customer. Many unrelated sites share one address.'],
-        see=['dig', 'host'], tags=['recon', 'passive']),
+    P("A WHOIS query is passive from the *target's* point of view: it talks to the registry, never to the organisation. Do not use it to profile a private person; contact data is redacted for good reasons. An address inside a cloud or hosting provider shows the provider, not the customer. Many unrelated sites share one address. [The card for `whois`](#dns/cmd-whois) has the syntax."),
 
     H2('Certificate transparency: the guest list of the Internet', 'ct'),
     P('''When a browser trusts a certificate it checks more than a signature: public certificate authorities must write every certificate they issue to **public, append-only Certificate Transparency (CT) logs**. The logs exist so that a mistaken or malicious certificate for your domain cannot stay secret.

@@ -1257,6 +1257,11 @@
      "t": "p",
      "text": "Current macOS releases keep resolver results in the `mDNSResponder` daemon. Telling it to reload with the HUP signal discards its cache. `dscacheutil -flushcache` clears the Directory Services layer in front of it. The pair has worked unchanged across recent macOS versions and is safe: nothing is lost except cached answers, which are rebuilt on demand.",
      "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Flushing fixes only stale or poisoned cache entries. If the resolver itself is down, a flush changes nothing.",
+     "line": 3
     }
    ],
    "tags": [
@@ -1302,6 +1307,14 @@
      "out": "",
      "anat": null,
      "line": 481
+    },
+    {
+     "kind": "pipe",
+     "desc": "Compare the system resolver with a direct query",
+     "code": "diff <(dscacheutil -q host -a name {{domain}} | awk '/^ip_address:/ {print $2}' | sort) <(dig +short @1.1.1.1 {{domain}} | sort)",
+     "out": "",
+     "anat": null,
+     "line": 483
     }
    ],
    "gotchas": [

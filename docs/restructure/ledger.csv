@@ -845,6 +845,33 @@ d9ffeb7f081e,paragraph,ai-foundations/predict,ai-foundations/predict,merged,"N5:
 193b5f86ee53,paragraph,thinking/git,github/git,merged,"E333: the same sentence, and it now says to put your own name (24 December 2026)"
 aiinf-project,project,ai-inference/practice,ai-inference/practice,changed,"E362: the prediction uses the memory lab, which has the 4-billion setting, and says how to get from size to speed (24 December 2026)"
 1f713767f11a,paragraph,pr-ca/renew,pr-ca/renew,merged,"E334: the same explanation; the certificate goes into a new context (24 December 2026)"
+cmd-man-first man (first look),card,welcome/man,welcome/man,merged,"C22: second card of one command; the card man takes its place, in welcome under the plain name"
+cmd-man man,card,zsh-basics/help,welcome/man,changed,"C22: one card: -a, the col -b trap and the note on --help from the first look, -P and saving a page from the second"
+cmd-echo-first echo (first look),card,setup/zsh,zsh-basics/output,merged,"C22: second card of one command; -E, the wildcard and collapsing spaces are in the card echo"
+cmd-echo echo,card,zsh-basics/output,zsh-basics/output,changed,"C22: takes in -E, the wildcard example and collapsing spaces"
+cmd-env-first env (first look),card,computers/env,zsh-basics/env,merged,C22: second card of one command; env LANG=C date is in the card env; its claim about PATH is wrong and is not carried over (errata)
+cmd-zsh-env env,card,zsh-basics/env,zsh-basics/env,changed,C22: takes in the example env LANG=C date
+cmd-file-first file (first look),card,computers/tools,computers/tools,merged,"C22: second card of one command; the card here keeps its text, under the ID file-cmd and the plain name"
+cmd-file-cmd file,card,files/view,computers/tools,changed,"C22: one card: the text of the first look, with -I, -b and the Mach-O example of the files card"
+cmd-ps-first ps (first look),card,computers/kernel,system/look,merged,C22: second card of one command; the example with $$ is in the card ps
+cmd-ps-procs ps,card,system/look,system/look,changed,C22: takes in the example that shows the shell and its parent
+cmd-xxd-text xxd,card,text/tools,computers/tools,merged,C22: second card of one command; carriage returns and the byte-order mark are in the card xxd; its 0d0a example is wrong and is not carried over (errata)
+cmd-xxd xxd,card,computers/tools,computers/tools,changed,"C22: takes in the question it answers, with carriage returns and the byte-order mark"
+cmd-pmset pmset,card,hack-physical/unlocked,system/settings,merged,C22: second card of one command; displaysleep is in the card pmset; hack-physical keeps the command and says to check both settings
+cmd-pmset pmset,card,system/settings,system/settings,changed,C22: takes in displaysleep and the lock-screen warning
+cmd-wdutil wdutil,card,troubleshoot/fixes,net-local/hardware,merged,C22: second card of one command; its grep line is in the card wdutil
+cmd-wdutil wdutil,card,net-local/hardware,net-local/hardware,changed,C22: takes in the grep for the radio numbers
+cmd-nettop nettop,card,ports/local,net-local/hardware,merged,C22: second card of one command; -n and the q key are in the card nettop
+cmd-nettop nettop,card,net-local/hardware,net-local/hardware,changed,C22: takes in -n and the q key
+cmd-whois whois,card,hack-osint/whois,dns/tools,merged,C22: second card of one command; hack-osint keeps the three cautions as text
+cmd-flush-dns flush DNS cache,card,troubleshoot/fixes,dns/flush,merged,C22: second card of one command; troubleshoot keeps the command as a step
+cmd-flush-dns flush DNS cache,card,dns/flush,dns/flush,changed,C22: takes in the resolver that is down and the comparison with a direct query
+cmd-ssh-add ssh-add,card,hack-ssh/keys,ssh/keys,merged,C22: second card of one command; -c is in the card ssh-add; hack-ssh keeps the warning about ssh -A
+cmd-ssh-add ssh-add,card,ssh/keys,ssh/keys,changed,C22: takes in -c and removing all keys before forwarding the agent
+cmd-nc-vz nc -vz,card,troubleshoot/fixes,ports/nc,merged,C22: second card of one command; troubleshoot keeps the command as a step
+cmd-nc nc,card,ports/nc,ports/nc,changed,"C22: takes in the failure types, the loop over ports and the permission warning"
+cmd-py-socket-connect-ex socket.connect_ex(),card,py-net/socket,py-net/socket,changed,Only its See also: the card nc -vz is now nc
+cmd-console-log console.log(),card,devtools/console-api,js-basics/where,merged,C22: second card of one command; devtools explains the console levels in its own text
 login shell,term,setup,zsh-basics,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
 pep 668,term,setup,py-modules,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
 file descriptor,term,computers,computers,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added

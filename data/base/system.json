@@ -306,6 +306,14 @@
       }
      ],
      "line": 121
+    },
+    {
+     "kind": "ex",
+     "desc": "Your shell and its parent",
+     "code": "ps -o pid,ppid,comm -p $$",
+     "out": "  PID  PPID COMM\n  612   611 -zsh",
+     "anat": null,
+     "line": 123
     }
    ],
    "gotchas": [
@@ -2299,6 +2307,16 @@
      "t": "p",
      "text": "`pmset -g` prints the active settings, `pmset -g batt` the battery percentage and charging state, `pmset -g assertions` what is currently preventing sleep (which is where `caffeinate` shows up), and `pmset -g log` the sleep and wake history. Settings changes need `sudo` and persist; read before you write, and note the old value.",
      "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The `displaysleep` setting is the number of minutes of inactivity before the display sleeps. The screen **locking** on sleep is a separate System Settings toggle (Lock Screen, \"Require password after sleep\"), but a short `displaysleep` is what makes that setting actually bite quickly rather than after a long idle period.",
+     "line": 3
+    },
+    {
+     "t": "p",
+     "text": "On a shared or exposed machine, pair a short `displaysleep` with \"require password immediately\", not \"after 5 minutes\": the whole value of a lock screen is the gap between walking away and the screen actually asking for a password.",
+     "line": 5
     }
    ],
    "tags": [
@@ -2310,7 +2328,12 @@
     "caffeinate",
     "system_profiler"
    ],
-   "flags": [],
+   "flags": [
+    {
+     "f": "displaysleep MINUTES",
+     "d": "Minutes of inactivity before the display sleeps (0 disables sleeping)."
+    }
+   ],
    "examples": [
     {
      "kind": "ex",
@@ -2335,10 +2358,27 @@
      "out": "",
      "anat": null,
      "line": 784
+    },
+    {
+     "kind": "ex",
+     "desc": "How long before this Mac's screen sleeps?",
+     "code": "pmset -g | grep displaysleep",
+     "out": "displaysleep         2",
+     "anat": null,
+     "line": 786
+    },
+    {
+     "kind": "ex",
+     "desc": "Lock down a shared machine",
+     "code": "sudo pmset displaysleep 1",
+     "out": "",
+     "anat": null,
+     "line": 788
     }
    ],
    "gotchas": [
-    "A desktop Mac has no battery, so `pmset -g batt` prints only the power source. Scripts must handle the empty case."
+    "A desktop Mac has no battery, so `pmset -g batt` prints only the power source. Scripts must handle the empty case.",
+    "A short `displaysleep` with \"require password after sleep\" turned **off** still leaves the machine open the instant the screen wakes: check both settings, not just one."
    ],
    "notes": [],
    "line": 769

@@ -341,58 +341,9 @@
    "out": "{\n  host: 'lab.local',\n  net: { lan: { subnet: '192.168.1.0/24', dhcp: [Object] } }\n}\n{ host: 'lab.local', net: [Object] }\n{\n  host: 'lab.local',\n  net: { lan: { subnet: '192.168.1.0/24', dhcp: { start: 100, end: 199 } } }\n}\n{\"host\":\"lab.local\",\"net\":{\"lan\":{\"subnet\":\"192.168.1.0/24\",\"dhcp\":{\"start\":100,\"end\":199}}}}"
   },
   {
-   "t": "cmd",
-   "name": "console.log()",
-   "cat": "web-tool",
-   "os": "web",
-   "sum": "Print values to the console, optionally through a format string with %s, %d, %f, %o and %c specifiers.",
-   "syntax": "console.log(value, ...more)    console.log('format %s %d', a, b)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Each argument is converted for display: strings print raw at the top level, other values as an inspectable representation (expandable trees in browsers, `util.inspect` text in Node). Arguments are separated by spaces. When the first argument is a string containing `%`, specifiers are replaced by the following arguments and the rest are appended.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`console.info`, `console.warn`, `console.error` and `console.debug` take the same arguments and differ only in level: the Console colours and filters by level, and Node writes `warn` and `error` to stderr instead of stdout.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "console",
-    "logging",
-    "format"
-   ],
-   "see": [
-    "console.table()",
-    "console.dir()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Format a status line from fetched data",
-     "code": "const s = await (await fetch('/api/status')).json();\nconsole.log('%s: %d of %d devices online, load %f', s.host, s.online, s.devices, s.load[0]);",
-     "out": "lab.local: 5 of 6 devices online, load 0.42",
-     "anat": null,
-     "line": 209
-    },
-    {
-     "kind": "pipe",
-     "desc": "Log only the offline devices from a fetch chain",
-     "code": "fetch('/api/devices').then((r) => r.json()).then((list) => list.filter((d) => !d.online).forEach((d) => console.log('%s is offline (%s)', d.name, d.ip)));",
-     "out": "",
-     "anat": null,
-     "line": 214
-    }
-   ],
-   "gotchas": [
-    "A logged object is shown live in browsers: expanding it later shows its current state. Log a copy (`structuredClone(obj)`) or `JSON.stringify(obj)` when the value changes afterwards."
-   ],
-   "notes": [],
-   "line": 198,
-   "id": "console-log"
+   "t": "p",
+   "text": "`console.log()` itself has [its card](#js-basics/cmd-console-log) in JavaScript Fundamentals.",
+   "line": 198
   },
   {
    "t": "cmd",
