@@ -83,6 +83,7 @@ blocks = [
        starter='import base64, hashlib\n\ndef accept(key):\n    return key\n\ndef unmask(mask, data):\n    return data',
        check='assert accept("dGhlIHNhbXBsZSBub25jZQ==") == "s3pPLMBiTxaQ9kYGzzhZRbK+xOo="\nassert unmask(bytes.fromhex("37fa213d"), bytes.fromhex("7f9f4d5158")) == b"Hello"\nassert unmask(b"\\0\\0\\0\\0", b"abc") == b"abc"',
        why='The answer proves that the server knows the protocol and did not merely repeat what it received. The mask is no encryption. It prevents a hostile page from sending bytes that an old proxy in between would take for an HTTP request. The protection of the bytes themselves comes from `wss://`, that is, TLS.'),
+    P('Neither is encryption. The first only proves that the server understood what it was asked. The mask prevents a page from forcing bytes of its choice onto the wire, which once confused old proxies. The protection comes from `wss://`, that is, TLS.'),
     P('If only the server talks, there is something simpler: **server-sent events**. That is one HTTP answer that never ends, with a line per message. The browser reconnects by itself. Language models send their answers this way, see [AI APIs](#ai-apis).'),
     RUN('''
     def events(stream):

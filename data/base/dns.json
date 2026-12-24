@@ -735,7 +735,7 @@
   },
   {
    "t": "p",
-   "text": "`nslookup` asks a DNS server and prints a short labelled answer; with no arguments it starts an interactive prompt. `host` prints answers as short English sentences. `whois` looks up registration data for a domain or an address block; that is a different protocol from DNS. `dscacheutil` asks the macOS system resolver, so it honours `/etc/hosts`. `dns-sd` browses Bonjour services on the local link. The cards are in [The other DNS tools](#dns/ref-tools)."
+   "text": "`nslookup` asks a DNS server and prints a short labelled answer; with no arguments it starts an interactive prompt. `host` prints answers as short English sentences. `whois` looks up registration data for a domain or an address block; that is a different protocol from DNS. `dscacheutil` asks the macOS system resolver, so it honours `/etc/hosts`. `dns-sd` browses Bonjour services on the local link. `nslookup` uses DNS only, not the hosts file. `dscacheutil` is the one lookup that behaves like an application. `dns-sd` never exits by itself. The cards are in [The other DNS tools](#dns/ref-tools)."
   },
   {
    "t": "p",

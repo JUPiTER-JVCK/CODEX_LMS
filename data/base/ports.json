@@ -969,7 +969,7 @@
   },
   {
    "t": "p",
-   "text": "`telnet` opens a TCP connection and lets you type, which is useful when a guide or a device expects it; macOS needs Homebrew for it. `socat` connects any two data endpoints, such as a TCP port and your terminal. `iperf3` measures how much data two machines can push through a path. The cards are in [Other tools](#ports/ref-others)."
+   "text": "`telnet` opens a TCP connection and lets you type, which is useful when a guide or a device expects it; macOS needs Homebrew for it. `nc` does the same job and is installed. Never use `telnet` to log in over a network you do not control: Telnet sends passwords in clear text. `socat` connects any two data endpoints, including a UDP port, a file or a serial device. A forwarder bound to all interfaces exposes the target, so a private test binds to loopback. `iperf3` measures how much data two machines can push through a path. It needs a server on the other machine. The cards are in [Other tools](#ports/ref-others)."
   },
   {
    "t": "h",
