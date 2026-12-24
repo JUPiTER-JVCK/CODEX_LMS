@@ -4,7 +4,7 @@
  "sub": "grep, sort, sed, awk, jq and friends: reshape any text into the answer you need",
  "part": "zsh",
  "num": "",
- "time": 75,
+ "time": 130,
  "level": "core",
  "goals": [
   "Select lines with grep and write regular expressions in BRE, ERE and Python-style flavours",
@@ -13,6 +13,19 @@
   "Edit streams with sed substitutions, addresses and capture groups",
   "Write awk programs with fields, patterns, arrays and printf to sum, group and report",
   "Turn messy logs, CSV and JSON into answers using multi-stage pipelines"
+ ],
+ "needs": [
+  "setup",
+  "zsh-basics",
+  "pipes"
+ ],
+ "summary": [
+  "Text tools read records, usually lines, and split them into fields. Choose the tool by the operation you need.",
+  "`grep` keeps the lines that match a pattern. Use `grep -E` for regular expressions and `grep -F` for literal text.",
+  "`sort`, `uniq -c` and `wc -l` order and count. `cut`, `tr`, `paste` and `join` reshape lines, and `comm` and `diff` compare them.",
+  "`sed` edits a stream line by line, mostly with `s/pattern/replacement/`. On macOS, `sed -i` needs a suffix, which may be empty.",
+  "`awk` works on fields, and its associative arrays count and add up values for each key.",
+  "`jq` does for JSON what the line tools do for lines."
  ],
  "file": "09-text.gm",
  "blocks": [

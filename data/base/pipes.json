@@ -4,7 +4,7 @@
  "sub": "How commands pass data to each other, and how you wire them together",
  "part": "zsh",
  "num": "",
- "time": 65,
+ "time": 70,
  "level": "core",
  "goals": [
   "Explain stdin, stdout and stderr and redirect each one on its own",
@@ -12,6 +12,19 @@
   "Feed one command's output into another command's arguments with $(), xargs and <()",
   "Use the exit status, &&, || and pipefail so chains fail safely",
   "Build a five-stage pipeline from scratch against real log data"
+ ],
+ "needs": [
+  "computers",
+  "zsh-basics",
+  "files"
+ ],
+ "summary": [
+  "Every program reads from stdin (0) and writes results to stdout (1) and error messages to stderr (2). The shell decides where each of the three points.",
+  "`>` replaces a file, `>>` adds to it, `<` reads from it and `2>` redirects the errors. Redirections are carried out from left to right, so `> file 2>&1` captures both streams and `2>&1 > file` does not.",
+  "A pipe connects one program's stdout to the next one's stdin. Build a pipeline one stage at a time and look at the output after each.",
+  "`sort | uniq -c | sort -rn` counts and ranks. `uniq` merges only neighbouring lines, so it needs sorted input.",
+  "`xargs` and `$( )` turn output into arguments, `<( )` presents it as a file, and `tee` saves a copy on the way.",
+  "Exit status 0 means success. `&&` and `||` act on it, and `pipefail` lets a failure in an earlier stage show in the status of the pipeline."
  ],
  "file": "08-pipes.gm",
  "blocks": [
