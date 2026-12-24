@@ -13,10 +13,10 @@ blocks = [
     CALLOUT('why', 'Why objects exist', '''Big programs need structure, and the most natural structure is the one the world already has:
     things. A robot, a parcel, a bank account, a web request, a date. Each thing has **properties** (its data) and **abilities** (what it
     can do), and keeping them together means the code that changes a robot's energy sits next to the energy, so the rest of the program
-    cannot get it wrong.''',
-    '''You have been using objects since the beginning: a piece of text, a list and a dictionary are all objects, which is why
-    `xs.append(3)` has a dot in it. A dot means "ask this object to do something". The libraries you will use for files, networks and
-    dates are all made of classes. This chapter lets you read them, and write your own.'''),
+    is less likely to get it wrong.''',
+    '''You have been using objects since the beginning: a list and a dictionary are objects, and a piece of text can be used like one.
+    That is why `xs.append(3)` has a dot in it. A dot means "ask this object to do something". Many of the tools you will use for files, networks
+    and dates are classes. This chapter lets you read them, and write your own.'''),
 
     H2('Dictionaries and separate functions: things in pieces', 'problem'),
     P('''Before the new tool, look at the problem it solves. Here is the dictionary version you could write already. It works, but notice
@@ -44,7 +44,7 @@ blocks = [
          console.log(pip["energy"]);
          ''',
          {1: 'Two robots, each a dictionary.', 2: 'The second one.', 4: 'A separate function that changes a robot.', 7: 'Call it with Pip.',
-          5: 'The function receives the **same dictionary** (notice "same object as pip"), so changing it changes Pip. Fine, but `charge(5)` or `charge("hello")` would be accepted too, and fail somewhere confusing.',
+          5: 'The function receives the **same dictionary** (notice "same object as pip"), so changing it changes Pip. Fine, but `charge(5)` or `charge("hello")` would be accepted too. Python then stops with an error inside `charge`, far from the real mistake; JavaScript, as it runs here, changes nothing and says nothing.',
           8: 'It works. But the data and the code that works on it are two separate things the programmer has to keep matching.'}),
 
     H2('Classes and objects: a blueprint and the things built from it', 'class'),
@@ -258,7 +258,7 @@ blocks = [
        'Write a class `Counter`. A new counter starts with `count` equal to 0. It has a method `increment()` that adds 1 to `count`. Two counters must not affect each other.',
        'class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def increment(self):\n        self.count += 1',
        hints=['Set `self.count = 0` in `__init__`, and add 1 to `self.count` in `increment`. Remember `self` is the first parameter of every method.'],
-       why='Each object has its own `count`, because `self.count` belongs to the object, not to the class. A plain variable at the top of the class would be shared by all counters.',
+       why='Each object has its own `count`, because `self.count` belongs to the object, not to the class. A list made at the top of the class, outside `__init__`, would be shared: what one object appends to it, all the others see too.',
        starter='class Counter:\n    ...\n',
        check='a = Counter()\nb = Counter()\nassert a.count == 0, "a new counter starts at 0"\na.increment()\na.increment()\nb.increment()\nassert a.count == 2, "a should be 2 after two increments"\nassert b.count == 1, "b is separate and should be 1"'),
     EX('code-9-ex-rectangle', 'A rectangle', 'py',
