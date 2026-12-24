@@ -484,7 +484,7 @@
   },
   {
    "t": "p",
-   "text": "Two consequences: because brace expansion comes after parameter expansion, `{$a..$b}` works as a range in zsh (it does not in bash), and what you quoted stays literal through every stage, so quotes protect their content from all of them.",
+   "text": "Two consequences: because brace expansion comes after parameter expansion, `{$a..$b}` works as a range in zsh (it does not in bash), and what stands in single quotes stays literal through every stage. Double quotes protect their content from most stages, but let history expansion, parameters, `$( )` and `$(( ))` through.",
    "line": 397
   },
   {
