@@ -929,6 +929,21 @@
    "part": "sec",
    "file": "1165",
    "section": ""
+  },
+  "js-data": {
+   "part": "web",
+   "file": "0665",
+   "section": ""
+  },
+  "js-async": {
+   "part": "web",
+   "file": "0675",
+   "section": ""
+  },
+  "node-servers": {
+   "part": "web",
+   "file": "0725",
+   "section": ""
   }
  },
  "sections": {
@@ -1013,7 +1028,9 @@
   ],
   "JavaScript and the browser": [
    "js-basics",
+   "js-data",
    "js-deeper",
+   "js-async",
    "devtools",
    "dom",
    "cookies"
@@ -1021,6 +1038,7 @@
   "Data and services": [
    "xml",
    "node",
+   "node-servers",
    "apis"
   ],
   "Larger front ends": [
@@ -1300,7 +1318,7 @@
   "html": "Good HTML says what something is, not how it looks. That is why a program can read this page aloud.",
   "css": "Every element is a box inside a box inside a box. And if three rules want to set its colour, the most exact selector wins.",
   "js-basics": "The sign decides what happens to the types. A plus glues text together, and a star makes numbers of it.",
-  "js-deeper": "One thread and two queues. Promises that are ready go first, then the next task, and nothing interrupts the function that is running.",
+  "js-deeper": "A function takes the variables of its birthplace with it. Nothing outside can reach them.",
   "devtools": "Point at an element and see its boxes. Look at the waterfall and see what the page was waiting for.",
   "dom": "The page as a tree. One listener on the list is enough for all its entries, because every click travels upwards.",
   "cookies": "Two sites, one advertiser. The number in its cookie ties both visits to the same reader.",
@@ -1392,7 +1410,10 @@
   "cheats": "Fifteen small things from these pages. You do not have to know them by heart, only that they are here.",
   "cisco": "One switch, three networks. The colour of a port says where a device belongs, and the trunk carries all three to the router.",
   "fixes": "A message tells you what you see, not what it means. The step between the two is what this chapter shows for every error.",
-  "sec-access": "The login is genuine. That does not make every invoice hers."
+  "sec-access": "The login is genuine. That does not make every invoice hers.",
+  "js-async": "One thread and two queues. Promises that are ready go first, then the next task, and nothing interrupts the function that is running.",
+  "js-data": "Each step takes a list and hands a new one on. What goes in stays as it was.",
+  "node-servers": "A request walks down the line. Each station passes it on or answers it."
  },
  "add": {
   "computers": {
@@ -1588,12 +1609,6 @@
     {
      "apex": "idempotency",
      "about": "Lose the reply to a payment and let the client retry. Without a key the customer pays twice. With one, the server replays its first answer."
-    }
-   ],
-   "limits": [
-    {
-     "apex": "retry",
-     "about": "Compare a thousand clients that all retry after one second with the same clients using random delays. Then trip the circuit breaker and watch it test the water before closing."
     }
    ],
    "glossary-and-next-steps": [
@@ -1931,14 +1946,6 @@
     {
      "apex": "killchain",
      "about": "An intrusion needs every stage to work. Defend any one of them and see where the attack stops."
-    }
-   ]
-  },
-  "js-deeper": {
-   "event-loop": [
-    {
-     "apex": "eventloop",
-     "about": "Pick a puzzle and write down the order of the output before you step through it. The surprise is nearly always a promise that overtakes a timer."
     }
    ]
   },
@@ -2296,6 +2303,14 @@
     {
      "apex": "float",
      "about": "Step through how 0.15625 becomes sign, exponent and mantissa. Then type 0.1 in the free-play box and compare it with the value the machine really stores."
+    }
+   ]
+  },
+  "js-async": {
+   "event-loop": [
+    {
+     "apex": "eventloop",
+     "about": "Pick a puzzle and write down the order of the output before you step through it. The surprise is nearly always a promise that overtakes a timer."
     }
    ]
   }

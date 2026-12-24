@@ -1,0 +1,50 @@
+item,kind,from,to,action,reason
+d04618a05d19,paragraph,js-basics,js-basics,merged,"S4: same opening; arrays, objects and JSON are announced for js-data and functions are named instead"
+db570918d260,paragraph,js-basics/where,js-basics/where,merged,S4: same paragraph; the third answer (the sorted array) is explained in js-data/arrays now
+1946d575347e,paragraph,js-basics/operators,js-basics/operators,merged,"S4: same paragraph with half a sentence on what JSON.stringify does, because the json section comes a chapter later now"
+c7c278d02a3a,paragraph,js-basics/operators,js-basics/operators,merged,S4: same paragraph with one article added
+66a15886a424,paragraph,js-basics/control,js-basics/control,merged,"S4: same paragraph; ""(below)"" is a link to js-data/objects now"
+fa77f737c840,paragraph,js-basics/functions,js-basics/functions,merged,S4: same paragraph; the array methods are in the next chapter now
+fda68cb39e68,paragraph,js-basics/arrays,js-data/callbacks-find-filter-map-reduce,merged,S4: same paragraph; fetch is explained in js-async now
+af606ecb4d8f,paragraph,js-basics/arrays,js-data/sorting-needs-a-comparator,merged,S4: same paragraph; the operators section is in the chapter before and is linked
+db1a5a22a5a8,paragraph,js-basics/json,js-data/json,merged,"S4, S6: same paragraph; the link leads to js-async/fetch"
+960cae86a8da,list,js-basics/mistakes,js-basics/mistakes,merged,"S4: the list is divided; the four points on sort, copies, months and JSON stand in js-data/mistakes word for word"
+js-basics-ex-node-in-your-terminal,exercise,js-basics/practice,js-basics/practice,changed,"S4: the second hint links to the comparator, which is taught in js-data now, and says that the next chapter explains map and toSorted"
+js-basics-ch-javascript-fundamentals-checkpoint,checkpoint,js-basics/practice,js-basics/practice,changed,S4: the questions on sort and JSON.stringify went to js-data-ch-javascript-data-checkpoint word for word
+8fab23679cb2,paragraph,js-basics/practice,js-data/practice,merged,"S4, S6: the closing moved to the end of js-data; asynchronous code is named as the chapter after next. js-basics has a new closing"
+ea9bf6279b57,paragraph,js-deeper,js-deeper,merged,"S6: same opening without the single thread and the fetch wrapper, which are in js-async"
+168cadd32200,lab,js-deeper,js-async,merged,S6: the opening picture on the two queues went with the event loop; js-deeper has a new picture
+3b2404b26462,paragraph,js-deeper/modules,js-deeper/modules,merged,C40: same paragraph with a link to web-intro/why-file-pages-are-limited
+b3e15444a210,paragraph,js-deeper/modules,js-deeper/modules,merged,S6: same paragraph; promises come in the next chapter now and are linked
+3e0b68e09c60,paragraph,js-deeper/event-loop,js-async/event-loop,merged,S6: same paragraph with a half sentence that links os-internals/io
+ef402a525b7a,list,js-deeper/mistakes,js-deeper/mistakes,merged,"S6: the list is divided; the five points on await, 404 and secrets stand in js-async/mistakes word for word"
+js-deeper-ch-javascript-in-depth-checkpoint,checkpoint,js-deeper/practice,js-deeper/practice,changed,"S6: the questions on output order, a 404 and combinators went to js-async-ch-asynchronous-javascript-checkpoint word for word"
+a5ff609446b6,paragraph,node,node,merged,"S1: same opening; the API, .env, CORS, the inspector and the tests are announced by node-servers"
+279ce3aa6683,callout,node,node,merged,S1: same box; the sentence on a server tab and a curl tab stands in the box of node-servers
+04bb56146d91,paragraph,node/what,node/what,merged,S6: same paragraph; the event loop is in js-async now
+acb20d3bf211,paragraph,node/npm,node/npm,merged,"S1: same sentence, which now says what Express is, because the section on Express comes a chapter later"
+447fcabe8e81,paragraph,node/npm,node-servers/scripts-and-watch-mode,merged,"S1: same paragraph; it names package.json, which the npm section before it did"
+ab6d9c1d530a,paragraph,node/cors,node-servers/cors,merged,"C40: the same-origin policy, CORS and curl ignoring it are explained in web-intro/origins; two sentences and a link stay"
+39bce6407e8c,paragraph,node/cors,node-servers/cors,merged,"C40: the preflight is explained in web-intro/origins, which names the right conditions; the sentence on the middleware stays"
+7f79b516aa47,paragraph,node/cors,web-intro/origins,dropped,"C40: introduced the playground, which web-intro/origins has already run with the same two hosts"
+9594dfd17819,code,node/cors,web-intro/origins,dropped,C40: playground with cors.example and nocors.example; web-intro/origins runs the same two requests
+2a7a3acfa443,code,node/node-modern-runtime,js-async/event-loop,merged,"C40: the order of synchronous code, promise and timer is what the box in js-async/event-loop prints"
+313db52e2cc5,paragraph,node/node-modern-runtime,node-servers/node-timer-delay,merged,C40: two sentences and a link to js-async/event-loop
+3431c010fe3a,table,node/mistakes,node/mistakes,merged,S1: the table is divided; the four rows on the server stand in node-servers/mistakes word for word
+node-ch-node-js-checkpoint,checkpoint,node/practice,node/practice,changed,"S1: the questions on the error handler, CORS and watch mode went to node-servers-ch-building-servers-checkpoint word for word"
+7f681bb118a2,paragraph,apis/fetch,apis/fetch,merged,C40: fetch and HTTP errors are explained in js-async/fetch; two sentences and a link stay
+d87f5af1946f,code,apis/fetch,js-async/fetch,dropped,C40: the two GET requests (list and missing device) are run in js-async/fetch
+7efa4703d7d1,paragraph,apis/limits,apis/limits,merged,"C41: same paragraph with a sentence that leads to reliability/bulkheads, where the lab on retries stands now"
+9fb1b8210b87,paragraph,code-funcs/next,code-funcs/next,merged,S6: same paragraph; async is linked to js-async (follow)
+65ae280ac517,paragraph,code-dicts/next,code-dicts/next,merged,S4: same paragraph; the link leads to js-data (follow)
+73f4fa4d67df,table,code-capstone/read,code-capstone/read,merged,S4: same table; lists and dictionaries point to js-data (follow)
+d90633e45bb3,paragraph,css/glossary-and-next-steps,css/glossary-and-next-steps,merged,"S4: same closing; arrays, objects and JSON are named for js-data (follow)"
+devtools-ex-break-it-then-make-it-survive-retry-api-flaky,exercise,devtools/practice,devtools/practice,changed,"S6: the explanation links to js-async, where retrying stands (follow)"
+92f6c818281c,paragraph,dom/render,dom/render,merged,S6: same paragraph; the link leads to js-async/fetch (follow)
+0ca53e237982,paragraph,xml/practice,xml/practice,merged,S1: same closing; the server is in node-servers (follow)
+721604acd5c3,table,pr-game,pr-game,merged,S4: same table with js-data among the chapters needed (follow)
+fe65c7ed7118,paragraph,web-capstone,web-capstone,merged,S1: same paragraph with node-servers among the chapters it builds on (follow)
+web-capstone-ex-sort-the-list-from-the-query-string,exercise,web-capstone/practice,web-capstone/practice,changed,S4: the explanation links to sorting in js-data (follow)
+84c13d6a6338,paragraph,cheats/javascript,cheats/javascript,merged,"S4, S6: same line with js-data and js-async added (follow)"
+cmd-path-join path.join(),card,node/fs,node/fs,changed,S1: the static server it points to is in the next chapter now and is linked
+74690ba4a695,table,node/npm,node/npm,merged,S1: same table; the scripts row links to node-servers/scripts-and-watch-mode

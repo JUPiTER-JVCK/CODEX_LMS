@@ -4,7 +4,7 @@
  "sub": "The loop, the page legend, the map, and the habits that make everything else easier",
  "part": "start",
  "num": "",
- "time": 10,
+ "time": 75,
  "level": "basics",
  "goals": [
   "Use the copy buttons, placeholder chips, practice terminal and in-page Python",
@@ -22,7 +22,7 @@
   },
   {
    "t": "p",
-   "text": "You do not need prior experience with the shell or with programming. You do need patience with error messages, because the fastest way to learn a system is to poke it, watch it complain, and work out why. This chapter is ten minutes that save hours later: how the page behaves, how the book is organized, and the habits that keep experiments safe.",
+   "text": "You do not need prior experience with the shell or with programming. You do need patience with error messages, because the fastest way to learn a system is to poke it, watch it complain, and work out why. This chapter saves you hours later: how the page behaves, how the book is organized, and the habits that keep experiments safe.",
    "line": 15
   },
   {
@@ -75,7 +75,7 @@
     ],
     [
      "Time",
-     "About 240 hours of reading and practice for the whole book, and another 70 for all the projects",
+     "About 250 hours of reading and practice for the whole book, and another 70 for all the projects",
      "Nobody has to do it all: the [map](#welcome/map) shows where to start. Each chapter lists its own estimate; work in sessions of 45 to 90 minutes"
     ]
    ],
@@ -86,19 +86,6 @@
    "t": "p",
    "text": "If you do not have a second machine, `localhost` (your own Mac) works for most exercises, and the book says when it does not. Where an exercise needs a separate machine, it names the placeholder so the command updates when you set your own value.",
    "line": 28
-  },
-  {
-   "t": "callout",
-   "kind": "tip",
-   "title": "Keep a lab journal",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "Keep a plain text file such as `~/lab/journal.txt` and append one line per thing you learned or broke: `echo \"2026-10-08 zsh does not split unquoted variables\" >> ~/lab/journal.txt`. The journal turns accidents into reference material, and searching it with `grep` is itself good practice.",
-     "line": 1
-    }
-   ],
-   "line": 30
   },
   {
    "t": "h",
@@ -328,14 +315,8 @@
   },
   {
    "t": "p",
-   "text": "Some values are best found by asking your Mac (your IP address, your gateway, your interface name). The **My Values** tool below fills them in for you from the output of a short command. You will meet it again in [Setting up your lab](#setup) and in [See your own network](#net-local). Skim it now, and come back after setup.",
+   "text": "Some values, such as your IP address, gateway and interface name, are best asked of your Mac: the **My Values** tool in [Setting up your lab](#setup/myvalues) fills them in from the output of a short command, and you will meet it again in [See your own network](#net-local).",
    "line": 105
-  },
-  {
-   "t": "widget",
-   "name": "myvalues",
-   "args": {},
-   "line": 107
   },
   {
    "t": "h",
@@ -469,7 +450,7 @@
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  Start here                          000–001\n  ↓\n  Computers and the Command Line      002–008\n  ↓\n  Programming                         009–028\n  ↓\n  Data Representation and Algorithms  029–032\n  ↓\n  Hardware and Operating Systems      033–035\n  ↓\n  Networking                          036–052\n  ↓\n  Databases and Data Analysis         053–061\n  ↓\n  Web Development                     062–074\n  ↓\n  Servers and Cloud                   075–080\n  ↓\n  Machine Learning                    081–086\n  ↓\n  AI Engineering                      087–099\n  ↓\n  Cryptography                        100–112\n  ↓\n  Defensive Security                  113–123\n  ↓\n  Wireless and Radio                  124–137\n  ↓\n  Ethical Hacking                     138–147\n  ↓\n  Field Projects (iTERMiNAL)          148–162\n  ↓\n  Build Projects and Capstones        163–180\n  ↓\n  Reference                           181–185",
+   "code": "  Start here                          000–001\n  ↓\n  Computers and the Command Line      002–008\n  ↓\n  Programming                         009–028\n  ↓\n  Data Representation and Algorithms  029–032\n  ↓\n  Hardware and Operating Systems      033–035\n  ↓\n  Networking                          036–052\n  ↓\n  Databases and Data Analysis         053–061\n  ↓\n  Web Development                     062–077\n  ↓\n  Servers and Cloud                   078–083\n  ↓\n  Machine Learning                    084–089\n  ↓\n  AI Engineering                      090–102\n  ↓\n  Cryptography                        103–115\n  ↓\n  Defensive Security                  116–126\n  ↓\n  Wireless and Radio                  127–140\n  ↓\n  Ethical Hacking                     141–150\n  ↓\n  Field Projects (iTERMiNAL)          151–165\n  ↓\n  Build Projects and Capstones        166–183\n  ↓\n  Reference                           184–188",
    "line": 139
   },
   {
@@ -517,57 +498,57 @@
     ],
     [
      "Web Development",
-     "062–074 · [Open Web Development](#web-intro)",
+     "062–077 · [Open Web Development](#web-intro)",
      "Create a browser application, typed components and Node services."
     ],
     [
      "Servers and Cloud",
-     "075–080 · [Open Servers and Cloud](#servers)",
+     "078–083 · [Open Servers and Cloud](#servers)",
      "Operate a service, look inside containers, describe a cloud as code, and keep many machines reliable."
     ],
     [
      "Machine Learning",
-     "081–086 · [Open Machine Learning](#ml)",
+     "084–089 · [Open Machine Learning](#ml)",
      "Build models from scratch, from a straight line to a neural network, and test them honestly."
     ],
     [
      "AI Engineering",
-     "087–099 · [Open AI Engineering](#ai-foundations)",
+     "090–102 · [Open AI Engineering](#ai-foundations)",
      "Open a transformer, give models documents and tools, and measure, defend and train them."
     ],
     [
      "Cryptography",
-     "100–112 · [Open Cryptography](#crypto)",
+     "103–115 · [Open Cryptography](#crypto)",
      "Explain ciphers, hashes, signatures and certificates, and how TLS and IPsec put them together."
     ],
     [
      "Defensive Security",
-     "113–123 · [Open Defensive Security](#sec-threat)",
+     "116–126 · [Open Defensive Security](#sec-threat)",
      "Plan, harden, watch and defend systems, and respond when something goes wrong."
     ],
     [
      "Wireless and Radio",
-     "124–137 · [Open Wireless and Radio](#rf-physics)",
+     "127–140 · [Open Wireless and Radio](#rf-physics)",
      "Explain radio from the antenna to the protocol, and report only what the evidence supports."
     ],
     [
      "Ethical Hacking",
-     "138–147 · [Open Ethical Hacking](#hack-rules)",
+     "141–150 · [Open Ethical Hacking](#hack-rules)",
      "Apply rules of engagement and learn to check defensive controls in a lab."
     ],
     [
      "Field Projects (iTERMiNAL)",
-     "148–162 · [Open Field Projects (iTERMiNAL)](#itp-intro)",
+     "151–165 · [Open Field Projects (iTERMiNAL)](#itp-intro)",
      "Answer real questions about files, networks and machines from your terminal, with evidence."
     ],
     [
      "Build Projects and Capstones",
-     "163–180 · [Open Build Projects and Capstones](#pr-map)",
+     "166–183 · [Open Build Projects and Capstones](#pr-map)",
      "Choose from fourteen build projects and two capstones, and finish one."
     ],
     [
      "Reference",
-     "181–185 · [Open Reference](#atlas)",
+     "184–188 · [Open Reference](#atlas)",
      "Look up commands, values and terms while practising."
     ]
    ],

@@ -1,0 +1,33 @@
+item,kind,from,to,action,reason
+59d2db94a12b,paragraph,welcome,welcome,merged,"Same opening; ""ten minutes that save hours later"" has lost the number, which the study time no longer matches"
+0a1a1645125d,paragraph,welcome/legend,welcome/legend,merged,"Journal and My Values: the lab has its home in setup/myvalues; one sentence with links to it and to net-local stays; ""Skim it now, and come back after setup"" is gone with the lab"
+6ead122231bc,lab,welcome/legend,setup/myvalues,merged,The same My Values lab stood one chapter later already; the third copy in net-local stays
+56942a6f0437,paragraph,setup,setup,merged,Same paragraph with the new study time
+ed0eae7845bc,paragraph,setup/python,setup/python,merged,C3: the advice to take Homebrew's and leave Apple's alone stays; the sources are compared in py-start/which
+1b1e331a4182,table,setup/python,py-start/which,merged,"C3: the table of Pythons there has the same four sources; ""run its Install Certificates.command once so HTTPS works"" went into its python.org row"
+e04212d1c92e,paragraph,setup/python,setup/python,merged,C3: joined with the two sentences after the error message
+f5952719aac8,code,setup/python,py-start/venv,merged,C3: the locked box on PEP 668 there shows the same error
+26569cb6165a,paragraph,setup/python,setup/python,merged,C3: joined with the sentence on PEP 668; how to make an environment by hand is in py-start/venv
+7071a5d32579,list,setup/pycharm,py-start/create-a-project,merged,"C3: the four steps for a project are there; setup keeps the short form in one paragraph; ""with a Python it finds, preferably the Homebrew one"" went into step 3"
+7323178fdee8,paragraph,setup/pycharm,py-start/the-tool-windows-you-will-use-daily,merged,C3: it only introduced the list of tool windows
+d4e4151f27f6,list,setup/pycharm,py-start/the-tool-windows-you-will-use-daily,merged,"C3: the same tool windows; the prompt (.venv), trying a line in the console and listing what is installed went into the list there"
+cbdfc3880ec5,table,setup/pycharm,py-start/run-and-debug,merged,C3: the same shortcuts in the table there; only Settings was missing and is added
+df5ca9564161,callout,code-vars/kinds,code-vars/kinds,merged,"Same box; the pointer says where the gotcha stands now, at the end of the next section"
+eecbff09b18e,table,py-start/which,py-start/which,merged,Same table; the python.org row also says to run Install Certificates.command once (from setup/python)
+da4f08a1ba68,paragraph,py-start/venv,py-start/venv,merged,"Same paragraph; ""your system Python stays clean"" from py-modules/venv is added"
+a3573c1cf4bf,list,py-start/pycharm,py-start/create-a-project,merged,"C3: same steps; the folder is ~/projects/hello-py as in setup, and which Python PyCharm takes is added"
+56a61b3c3ea7,paragraph,py-start/pycharm,py-start/create-a-project,merged,Same paragraph; the sentence on red imports and ModuleNotFoundError only in PyCharm from py-modules/pycharm is added
+40338822794d,table,py-start/pycharm,py-start/run-and-debug,merged,Same table with the row for Settings from setup/pycharm
+f460d5430e91,paragraph,py-start/pycharm,py-start/run-and-debug,merged,Same paragraph; Parameters for a program with arguments from py-modules/pycharm is added
+a5fa0e89ebef,list,py-start/pycharm,py-start/the-tool-windows-you-will-use-daily,merged,Same list with the points of setup/pycharm and py-modules/pycharm that were not in it
+6836243fa642,paragraph,py-modules/venv,py-start/venv,merged,C3: the reasons for an environment are explained there; one sentence with a link stays
+b1e8655a3d9a,paragraph,py-modules/venv,py-modules/venv,merged,C3: joined to the sentence with the link
+b1ff395f0023,paragraph,py-modules/venv,py-start/what-activation-does,merged,"C3: PATH, VIRTUAL_ENV, the prompt, deactivate and running .venv/bin/python without activating are all there"
+9939dea62bb5,code,py-modules/venv,py-start/venv,merged,"C3: activate, which and deactivate are in the transcript there; the sys.prefix test stays in py-modules/venv as a transcript of one command"
+5ca0d5265b3a,paragraph,py-modules/venv,py-modules/venv,merged,"Same sentence, now in front of its command, with the answer in the output"
+cbb9eade2751,paragraph,py-modules/venv,py-modules/venv,merged,C3: two habits are left
+159e003ce205,list,py-modules/venv,py-modules/venv,merged,"C3: ""Recreate, do not repair"" went into py-start/recording-what-a-project-needs; the other two points stay, the first with a link there"
+6573d5a65812,paragraph,py-modules/pycharm,py-modules/pycharm,merged,C3: a new lead-in with the link to py-start/pycharm
+87af6a13860c,list,py-modules/pycharm,py-start/pycharm,merged,"C3: interpreter, Python Packages, Terminal and the run dialog are explained there; Mark directories, the Module name field and .idea/ stay"
+4a04c6d16d7a,paragraph,py-errors/testing,py-errors/testing,merged,"Follow C3: same paragraph; ""the next chapter explains why"" is a link to py-start/venv"
+55646514e299,paragraph,cheats/pip,cheats/pip,merged,"Follow C3: same paragraph; it names py-start/venv, where creating an environment is taught now"

@@ -1829,7 +1829,7 @@
   },
   {
    "t": "p",
-   "text": "**pytest** is the third-party standard. Install it into your project's virtual environment (the next chapter explains why): `python3 -m pip install pytest`. Tests are plain functions named `test_*` in files named `test_*.py`, using plain `assert`:",
+   "text": "**pytest** is the third-party standard. Install it into your project's virtual environment ([why](#py-start/venv)): `python3 -m pip install pytest`. Tests are plain functions named `test_*` in files named `test_*.py`, using plain `assert`:",
    "line": 1143
   },
   {
@@ -2823,7 +2823,7 @@
     },
     {
      "t": "p",
-     "text": "Install pytest in an environment first (the next chapter explains it; for now `python3 -m venv .venv && source .venv/bin/activate && pip install pytest`). Save as `test_netparse.py`:",
+     "text": "Install pytest in an environment first (see [Packages and virtual environments](#py-start/venv); for now `python3 -m venv .venv && source .venv/bin/activate && pip install pytest`). Save as `test_netparse.py`:",
      "line": 1760
     },
     {

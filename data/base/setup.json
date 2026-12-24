@@ -4,13 +4,13 @@
  "sub": "Terminal, zsh, Homebrew, Python, PyCharm and the ~/lab practice folder",
  "part": "start",
  "num": "",
- "time": 40,
+ "time": 75,
  "level": "basics",
  "goals": [
   "Configure Terminal and confirm that the shell is zsh",
   "Install the Xcode command line tools and Homebrew, and put Homebrew on your PATH",
   "Install the networking and text tools the book uses with one brew command",
-  "Create a PyCharm project with its own virtual environment and run a Python file two ways",
+  "Install PyCharm, create a first project with its own virtual environment and run its main.py",
   "Create ~/lab with the Lab Kit and fill in My Values from your own network"
  ],
  "file": "01-setup.gm",
@@ -22,7 +22,7 @@
   },
   {
    "t": "p",
-   "text": "Plan for about 40 minutes, most of it downloads. Open this page next to Terminal so you can copy commands across. Where a step needs your administrator password, Terminal prints no characters while you type it. That is normal, not a freeze.",
+   "text": "Plan for about 75 minutes with the exercises; some of that is waiting for downloads. Open this page next to Terminal so you can copy commands across. Where a step needs your administrator password, Terminal prints no characters while you type it. That is normal, not a freeze.",
    "line": 15
   },
   {
@@ -816,7 +816,7 @@
     [
      "`nmap`",
      "Discover hosts and open ports",
-     "[Ports and scanning](#ports)"
+     "[Scanning with Nmap](#nmap)"
     ],
     [
      "`mtr`",
@@ -826,7 +826,7 @@
     [
      "`iperf3`",
      "Measure throughput between two machines",
-     "[Ports and scanning](#ports)"
+     "[Ports and Sockets](#ports)"
     ],
     [
      "`httpie`",
@@ -866,7 +866,7 @@
     [
      "`wireshark-app`",
      "Packet capture with `tshark`",
-     "[Packet capture](#capture)"
+     "[Wireshark](#wireshark)"
     ]
    ],
    "title": "",
@@ -946,40 +946,8 @@
   },
   {
    "t": "p",
-   "text": "A Mac offers several Pythons, and mixing them up is the most common beginner snag. Know your options:",
+   "text": "A Mac offers several Pythons, and mixing them up is the most common beginner snag. Use Homebrew's for this book (one from python.org is fine too) and leave Apple's `/usr/bin/python3` alone; [Getting started with Python](#py-start/which) compares all the sources.",
    "line": 327
-  },
-  {
-   "t": "table",
-   "head": [
-    "Source",
-    "What it is",
-    "Verdict for this book"
-   ],
-   "rows": [
-    [
-     "Apple's `/usr/bin/python3`",
-     "A stub into the developer tools, running an older Python that Apple uses for its own tooling",
-     "Do not use or modify it"
-    ],
-    [
-     "python.org installer",
-     "The reference build from python.org, installed under `/Library/Frameworks/Python.framework`",
-     "Fine; run its `Install Certificates.command` once so HTTPS works"
-    ],
-    [
-     "Homebrew `python`",
-     "A formula (currently `python@3.15`) in `/opt/homebrew`, updated with `brew upgrade`",
-     "**Recommended**: same tooling as everything else"
-    ],
-    [
-     "Interpreters inside PyCharm",
-     "A virtual environment per project, created from a Python you already have",
-     "Used for every project in the book"
-    ]
-   ],
-   "title": "",
-   "line": 329
   },
   {
    "t": "p",
@@ -1008,30 +976,9 @@
    "line": 353
   },
   {
-   "t": "h",
-   "level": 3,
-   "text": "Why `pip install` fails globally",
-   "id": "why-pip-install-fails-globally",
-   "line": 355
-  },
-  {
    "t": "p",
-   "text": "Homebrew's Python is marked as externally managed (PEP 668), so a bare `pip install` refuses to touch it:",
+   "text": "Homebrew's Python is marked as externally managed (PEP 668), so a bare `pip install` refuses to touch it, which protects Homebrew's own tools that depend on that Python. Packages go into a **virtual environment** instead, a private folder with its own Python and packages: PyCharm creates one per project, and [Getting started with Python](#py-start/venv) shows the error and how to make one by hand.",
    "line": 357
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sample": "1"
-   },
-   "code": "$ pip3 install requests\nerror: externally-managed-environment\n\n× This environment is externally managed\n╰─> To install Python packages system-wide, try brew install\n    xyz, where xyz is the package you are trying to\n    install.\n    ...\nhint: See PEP 668 for the detailed specification.",
-   "line": 359
-  },
-  {
-   "t": "p",
-   "text": "This protects Homebrew's own tools, which depend on that Python. The fix is a **virtual environment**: a private folder with its own `python` and its own packages. PyCharm creates one per project, and [Getting started with Python](#py-start) shows how to make one by hand.",
-   "line": 371
   },
   {
    "t": "h",
@@ -1058,107 +1005,9 @@
    "line": 379
   },
   {
-   "t": "h",
-   "level": 3,
-   "text": "Your first project",
-   "id": "your-first-project",
-   "line": 383
-  },
-  {
-   "t": "ol",
-   "items": [
-    {
-     "text": "Start PyCharm and choose **New Project**.",
-     "children": []
-    },
-    {
-     "text": "Set **Location** to a new folder in your home directory, for example `~/projects/hello-py`. Keep it **outside** `~/lab`, which the next section creates.",
-     "children": []
-    },
-    {
-     "text": "For the interpreter choose a **Project venv** (the default). PyCharm builds a `.venv` folder inside the project from a Python it finds, preferably the Homebrew one. Option labels differ slightly between PyCharm versions.",
-     "children": []
-    },
-    {
-     "text": "Create the project. PyCharm adds a sample `main.py`.",
-     "children": []
-    }
-   ],
+   "t": "p",
+   "text": "To check the installation, start PyCharm, choose **New Project**, set **Location** to a new folder outside `~/lab`, such as `~/projects/hello-py`, keep the default **Project venv** as interpreter, tick **Create a main.py welcome script** and create the project. Option labels differ slightly between PyCharm versions. Run `main.py` with the green triangle next to the code: the output ends with `Process finished with exit code 0`. [Getting started with Python](#py-start/pycharm) explains the window, the interpreter and the tool windows.",
    "line": 385
-  },
-  {
-   "t": "p",
-   "text": "Run a file with the green triangle next to the code or the **Run** menu. The **Run** tool window at the bottom shows the exact command PyCharm used, which names the venv's Python, and ends with `Process finished with exit code 0`.",
-   "line": 390
-  },
-  {
-   "t": "code",
-   "lang": "ascii",
-   "attrs": {},
-   "code": "  ┌─ PyCharm ───────────────────────────────────────────────────────────────┐\n  │ Project tree │  editor: main.py                                         │\n  │  hello-py    │  print(\"hello\")                                          │\n  │   .venv      │                                                          │\n  │   main.py    ├──────────────────────────────────────────────────────────┤\n  │              │ Run | Terminal | Python Console | Packages               │\n  │              │ /Users/you/projects/hello-py/.venv/bin/python main.py    │\n  │              │ hello                                                    │\n  │              │ Process finished with exit code 0                        │\n  └──────────────┴──────────────────────────────────────────────────────────┘",
-   "line": 392
-  },
-  {
-   "t": "p",
-   "text": "Three tool windows turn PyCharm into a complete workbench:",
-   "line": 405
-  },
-  {
-   "t": "ul",
-   "items": [
-    {
-     "text": "**Terminal** ([[⌥F12]]) opens a shell in the project folder with the project's venv already activated, so the prompt starts with `(.venv)`. Commands like `python3` and `pip` then act on the project, not the system.",
-     "children": []
-    },
-    {
-     "text": "**Python Console** is a REPL (an interactive prompt) running in the project's interpreter, useful for trying a line before writing it into a file.",
-     "children": []
-    },
-    {
-     "text": "**Packages** lists what is installed in the venv and installs more. **Settings > Project > Python Interpreter** shows which Python the project uses.",
-     "children": []
-    }
-   ],
-   "line": 407
-  },
-  {
-   "t": "table",
-   "head": [
-    "Keys",
-    "PyCharm action"
-   ],
-   "rows": [
-    [
-     "[[Shift]] twice",
-     "Search everywhere: files, classes, settings and actions"
-    ],
-    [
-     "[[⇧⌘A]]",
-     "Find any action by name"
-    ],
-    [
-     "[[⌘,]]",
-     "Settings"
-    ],
-    [
-     "[[⌥F12]]",
-     "Open the Terminal tool window"
-    ],
-    [
-     "[[⌘/]]",
-     "Comment or uncomment the selected lines"
-    ],
-    [
-     "[[⌥⌘L]]",
-     "Reformat the file"
-    ],
-    [
-     "[[⇧F6]]",
-     "Rename a name everywhere it is used"
-    ]
-   ],
-   "title": "",
-   "line": 411
   },
   {
    "t": "callout",
@@ -1260,6 +1109,19 @@
    },
    "code": "$ cd ~/lab\n$ ls\nREADME.txt  access.log  data  hosts.txt  ips.txt  notes.txt  ping.log  scan.txt  users.csv\n$ wc -l access.log\n     120 access.log",
    "line": 464
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "title": "Keep a lab journal",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Keep a plain text file such as `~/lab/journal.txt` and append one line per thing you learned or broke: `echo \"2026-10-08 zsh does not split unquoted variables\" >> ~/lab/journal.txt`. The journal turns accidents into reference material, and searching it with `grep` is itself good practice.",
+     "line": 1
+    }
+   ],
+   "line": 30
   },
   {
    "t": "h",
@@ -1537,47 +1399,6 @@
    "stdin": "",
    "page": "",
    "line": 565
-  },
-  {
-   "t": "exercise",
-   "id": "setup-ex-one-python-file-two-ways",
-   "title": "One Python file, two ways",
-   "type": "terminal",
-   "lang": "sh",
-   "task": [
-    {
-     "t": "p",
-     "text": "Create `hello.py` in your PyCharm project with the content below. Run it three ways: with PyCharm's Run button, with `python3 hello.py` in PyCharm's Terminal tool window, and with `python3 hello.py` in a separate Terminal tab (after `cd ~/projects/hello-py`). Compare the `exe:` line in all three outputs and explain any differences.",
-     "line": 1
-    },
-    {
-     "t": "code",
-     "lang": "file",
-     "attrs": {
-      "name": "hello.py"
-     },
-     "code": "import sys, platform\nprint(\"python:\", sys.version.split()[0])\nprint(\"exe:   \", sys.executable)\nprint(\"mac:   \", platform.mac_ver()[0])",
-     "line": 3
-    }
-   ],
-   "hints": [
-    "`sys.executable` is the path of the interpreter that is running the code.",
-    "PyCharm runs your file with the venv's Python, and its Terminal tool window activates that venv. A separate Terminal tab does not."
-   ],
-   "solution": "cd ~/projects/hello-py\npython3 hello.py\n.venv/bin/python hello.py",
-   "why": [
-    {
-     "t": "p",
-     "text": "PyCharm's Run button and its Terminal tool window both use the project's `.venv/bin/python`. A fresh Terminal tab uses whichever `python3` comes first in `PATH`, normally Homebrew's. All three are Python, but they are different interpreters with different installed packages. Knowing which one is running explains most \"it works in PyCharm but not in Terminal\" problems. You can always check with `python3 -c 'import sys; print(sys.executable)'`.",
-     "line": 1
-    }
-   ],
-   "starter": "",
-   "check": "",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 582
   },
   {
    "t": "exercise",

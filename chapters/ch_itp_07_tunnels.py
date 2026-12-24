@@ -39,7 +39,7 @@ blocks = [
     SH('cd docker/itp-lab && ./lab.sh up && ./lab.sh verify'),
 
     H2('Three kinds of forward', 'kinds'),
-    P('''Every forward is a listener at one end and a connection at the other, with the SSH connection carrying the bytes in between. The question to ask each time: **where is the listener, and who can reach it?**'''),
+    P('''Every forward is a listener at one end and a connection at the other, with the SSH connection carrying the bytes in between. The question to ask each time: **where is the listener, and who can reach it?** [SSH tunnels](#ssh/tunnels) draws each of the three kinds.'''),
     TABLE(['Kind', 'Listener', 'Connects to', 'Used for'], [
         ['`-L [bind:]port:host:hostport`', 'your Mac', '`host:hostport`, as seen *from the SSH server*', 'a web page, a database or a desktop on the far side'],
         ['`-R [bind:]port:host:hostport`', 'the SSH server', '`host:hostport`, as seen *from your Mac*', 'letting a remote machine reach a service on your Mac'],

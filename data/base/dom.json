@@ -1770,7 +1770,7 @@
   },
   {
    "t": "p",
-   "text": "The browser fires an **event** object whenever something happens: a click, a key press, a form submission, a network-driven image load, the document finishing parsing. Your code subscribes with `addEventListener`, and the browser calls your function from the event loop when the event occurs (see [the event loop](#js-deeper) for the queueing rules).",
+   "text": "The browser fires an **event** object whenever something happens: a click, a key press, a form submission, a network-driven image load, the document finishing parsing. Your code subscribes with `addEventListener`, and the browser calls your function from the event loop when the event occurs (see [the event loop](#js-async/event-loop) for the queueing rules).",
    "line": 823
   },
   {
@@ -2659,7 +2659,7 @@
   },
   {
    "t": "p",
-   "text": "`fetch` only rejects on network failure; an HTTP `500` is a successful *response*, which is why the code checks `res.ok` (status 200-299) and throws itself. Details of `fetch`, `res.ok` and `AbortController` are in [JavaScript in Depth](#js-deeper).",
+   "text": "`fetch` only rejects on network failure; an HTTP `500` is a successful *response*, which is why the code checks `res.ok` (status 200-299) and throws itself. Details of `fetch`, `res.ok` and `AbortController` are in [Asynchronous JavaScript](#js-async/fetch).",
    "line": 1305
   },
   {

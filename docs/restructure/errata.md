@@ -451,6 +451,13 @@ The exercise, command or project step fails, or it cannot reach the result that 
 | E337 | `crypto-modern/harvest` | The sentence before the table says AES-256 and SHA-256 stay safe (joined from two sentences that named SHA-384/512 and SHA-256). Not looked up. | |
 | E338 | `crypto-modern/harvest`, table | It says of AES-128 "weakened in theory, no practical attack in sight", the box in `crypto/keylength` says it "drops to about 64 bits". | |
 | E339 | `crypto-modern/lattice` | "Post-quantum keys and signatures are tens of times larger than elliptic-curve ones." By the table above it, the public key of SLH-DSA has 32 bytes, as many as Ed25519. | |
+| E340 | `nmap/phases`, card `nmap` | The anatomy of `sudo nmap -sn {{subnet}}` hangs on the example `nmap -F scanme.nmap.org`. | |
+| E341 | `net-reach/mtr` | It says `nping`, `hping3` and `arping` are "used in Ports and services". That chapter uses none of them. | |
+| E342 | `wireshark/real` | It uses `neverssl.com` as a practice site. Rule 8 allows only `badssl.com` and `toscrape.com`, each with a local fallback. | |
+| E343 | `sec-web/injection` | "DOM-based XSS never touches the server at all." Seems too strong: the text can come from `location.search` or an API answer. From memory, not looked up. | |
+| E344 | `hack-ssh/pivot` | The sentence on a foothold that "opens a port on a second machine that leads straight back to the attacker's own box" does not say clearly which machine is which. From reading, not tried. | |
+| E345 | `ssh`, box for P07 | It says the project "uses every kind of forwarding from this chapter". `itp-tunnels` uses `-L` and ProxyJump only. | |
+| E346 | `containers/real` | `docker run ... -p 8080:80 nginx` publishes on every interface, just after `containers/containers` says to give the address. `127.0.0.1:8080:80` would fix it. Same family as E175. | |
 
 ## Moved or gone in the merges of wave 1
 
@@ -464,3 +471,10 @@ The rows above keep the address they were found at. This is where they stand now
 - **E275, E276:** `hack-priv`. **E279, E280:** now `hack-priv/containers`. **E224, E225:** `sec-supply`.
 - **E043:** the card moved to `zsh-basics/env`.
 
+## Moved or gone in the merges of wave 2
+
+- **Gone, nothing left to correct:** E011 (for `hack-ssh/pivot`), E108, E109, E207. E117: the clause on the colour of resets is left out.
+- **E038:** now `py-start/practice`.
+- **E120:** now in the same chapter as the sentence it contradicts (`wireshark`).
+- **E153, E154:** now `js-async`. **E164, E165:** now `node-servers`.
+- **E175:** the `docker` card now stands in `containers/containers`.

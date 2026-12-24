@@ -1,0 +1,66 @@
+[
+ {
+  "t": "exercise",
+  "id": "ports-ex-parse-the-saved-scan",
+  "title": "Parse the saved scan",
+  "type": "terminal",
+  "lang": "sh",
+  "task": [
+   {
+    "t": "p",
+    "text": "Using only `scan.txt` and a pipeline, print the hosts that have port 22 open, one name per line, then print how many open ports each host has, biggest first.",
+    "line": 1
+   }
+  ],
+  "hints": [
+   "Flatten the scan with awk first, so that each line is `host port`.",
+   "For the first part filter the flattened lines with grep for `22/tcp`. For the second, count with an awk array or with `cut | uniq -c`."
+  ],
+  "solution": "cd ~/lab\nawk '/^Nmap scan report/ {host=$NF; gsub(/[()]/,\"\",host)} /^[0-9]+\\/tcp +open/ {print host, $1}' scan.txt | grep ' 22/tcp' | cut -d' ' -f1\nawk '/^Nmap scan report/ {host=$NF; gsub(/[()]/,\"\",host)} /^[0-9]+\\/tcp +open/ {n[host]++} END {for (h in n) print n[h], h}' scan.txt | sort -rn",
+  "why": [
+   {
+    "t": "p",
+    "text": "Reports span several lines, so remember the host in a variable and emit it with each port line. After that the problem is the usual filter, count and rank pipeline.",
+    "line": 1
+   }
+  ],
+  "starter": "",
+  "check": "",
+  "verify": "",
+  "stdin": "",
+  "page": "",
+  "line": 723
+ },
+ {
+  "t": "exercise",
+  "id": "ports-ex-map-your-own-lan",
+  "title": "Map your own LAN",
+  "type": "terminal",
+  "lang": "sh",
+  "task": [
+   {
+    "t": "p",
+    "text": "On your home network, run a discovery scan of your own subnet (`{{subnet}}`), list the IPs that answered, and then scan only the 100 most common ports on one device you own, saving the normal output to `device.nmap`. Which service on that device did you not expect?",
+    "line": 1
+   }
+  ],
+  "hints": [
+   "`sudo nmap -sn -n SUBNET` gives discovery. Use `--top-ports 100 --open` for the port scan.",
+   "`-oN device.nmap` saves the output."
+  ],
+  "solution": "sudo nmap -sn -n {{subnet}}\nnmap -n --top-ports 100 --open {{labhost}} -oN device.nmap\ncat device.nmap",
+  "why": [
+   {
+    "t": "p",
+    "text": "Discovery first limits the port scan to hosts that exist. `--top-ports 100` is quick and polite. The unexpected service is the audit finding: decide whether to turn it off, restrict it, or document it.",
+    "line": 1
+   }
+  ],
+  "starter": "",
+  "check": "",
+  "verify": "",
+  "stdin": "",
+  "page": "",
+  "line": 766
+ }
+]

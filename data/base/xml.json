@@ -2530,7 +2530,7 @@
   },
   {
    "t": "p",
-   "text": "**Next:** [Node.js](#node) moves JavaScript to the server: files, streams, an HTTP server from scratch and npm, so the pages you built in these chapters can talk to an API you wrote yourself.",
+   "text": "**Next:** [Node.js](#node) takes JavaScript out of the browser: files, streams and npm. [Building Servers with Node](#node-servers) then builds an HTTP server, so the pages you built in these chapters can talk to an API you wrote yourself.",
    "line": 1588
   }
  ],

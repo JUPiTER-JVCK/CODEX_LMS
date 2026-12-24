@@ -189,7 +189,7 @@ blocks = [
     |_  least strength: A
     '''),
     P('Nmap gives every line an A, and still two of them belong in the “avoid” column: the suites with `CBC`. The grade rates the key exchange and the cipher, not the mode. Python offers them for old clients. One line in `tls_server.py`, `ctx.set_ciphers("ECDHE+AESGCM:ECDHE+CHACHA20")`, removes them; run the scan again to see it. Point the same command only at servers that you run yourself or may test.'),
-    P('''In Wireshark, [the packet-analysis chapter](#wireshark) shows the same handshake on the wire: filter `tls.handshake.type == 1` for ClientHellos and read the offered suites and the SNI, and `tls.handshake.type == 2` for the suite the server chose. With a key log (`SSLKEYLOGFILE`) it can decrypt your own browser's session.'''),
+    P('''In Wireshark, [the packet-analysis chapter](#wireshark) shows the same handshake on the wire: filter `tls.handshake.type == 1` for ClientHellos and read the offered suites and the SNI, and `tls.handshake.type == 2` for the suite the server chose. [With a key log](#wireshark/tls) (`SSLKEYLOGFILE`) it can decrypt your own browser's session.'''),
     FILE('nginx TLS settings (a "Mozilla intermediate" style baseline)', '''
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
@@ -245,9 +245,7 @@ blocks += [
     SH("curl -sv --tlsv1.3 https://example.com -o /dev/null 2>&1 | grep -E \"SSL|TLS\""),
     P("The server picked one protocol version and one cipher suite from your client's offer. Try `--tls-max 1.2` with `curl` to force the older handshake and compare the lines."),
     H3("Seeing inside your own traffic"),
-    P("Browsers and recent `curl` builds can write their session keys to a file, which Wireshark can use to decrypt a capture you made yourself:"),
-    SH("SSLKEYLOGFILE=$HOME/tls-keys.log curl -sI https://example.com"),
-    P("In Wireshark open **Settings**, **Protocols**, **TLS** and set **(Pre)-Master-Secret log filename**. Only do this with your own traffic, and delete the key file afterwards: it can decrypt every session it records."),
+    P("With a key log (`SSLKEYLOGFILE`), Wireshark can decrypt a capture of your own traffic. [Case 5 in Wireshark](#wireshark/tls) shows how to make the file and where to set it. Only do this with your own traffic, and delete the key file afterwards: it can decrypt every session it records."),
 
     H2('Glossary and next steps'),
     P("You can now say what TLS provides and what it does not; follow a TLS 1.3 handshake and say what an observer can see at each step; decode a cipher suite and tell a good one from a weak one; explain forward secrecy, session tickets, 0-RTT, SNI, ECH, HSTS and mutual TLS; and inspect a server with openssl and Nmap and diagnose the common handshake errors."),

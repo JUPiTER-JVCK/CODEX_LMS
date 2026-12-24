@@ -522,7 +522,7 @@
   },
   {
    "id": "ports-open-ports",
-   "ch": "ports",
+   "ch": "nmap",
    "title": "Which ports are open on the Pi?",
    "goal": "From `scan.txt`, list the open ports of the host `pi.lan` (just lines like `22/tcp`).",
    "hint": "`grep -A` after the host line, then filter `open`.",

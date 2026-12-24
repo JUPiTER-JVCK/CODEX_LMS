@@ -3517,7 +3517,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [JavaScript Fundamentals](#js-basics) gives you the language that has been changing `dataset`, classes and custom properties in these playgrounds, from values and types to arrays, objects and JSON.",
+   "text": "Next: [JavaScript Fundamentals](#js-basics) gives you the language that has been changing `dataset`, classes and custom properties in these playgrounds, from values and types to functions. Arrays, objects and JSON follow in [JavaScript Data](#js-data).",
    "line": 1850
   }
  ],

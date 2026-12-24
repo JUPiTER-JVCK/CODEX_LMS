@@ -1,0 +1,242 @@
+[
+ {
+  "t": "h",
+  "level": 3,
+  "text": "Two questions, two phases",
+  "id": "two-questions-two-phases",
+  "line": 381
+ },
+ {
+  "t": "p",
+  "text": "An `nmap` run answers two separate questions, and many options tune one or the other:",
+  "line": 383
+ },
+ {
+  "t": "ol",
+  "items": [
+   {
+    "text": "**Host discovery**: which addresses are alive? By default nmap probes first (ping-style packets, and on a local network ARP) and scans only hosts that answer. `-sn` stops after this step, and `-Pn` skips it and scans everything.",
+    "children": []
+   },
+   {
+    "text": "**Port scan**: for each live host, what is the state of each port?",
+    "children": []
+   }
+  ],
+  "line": 385
+ },
+ {
+  "t": "p",
+  "text": "The port scan gives each port one of six states. [Port states and scan types](#nmap/scans) lists them.",
+  "line": 388
+ },
+ {
+  "t": "cmd",
+  "name": "nmap",
+  "cat": "net-port",
+  "os": "brew:nmap",
+  "sum": "Discover live hosts, scan their ports and optionally identify services, on networks you are authorized to test.",
+  "syntax": "nmap [scan type] [options] target...",
+  "how": [
+   {
+    "t": "p",
+    "text": "`nmap` sends probe packets and classifies the replies. A target can be a name, an address, a range (`192.168.1.10-50`), a CIDR block (`192.168.1.0/24`) or a list from a file (`-iL`). With no port option it scans the 1000 most common ports. Output lists, for each host, the ports that are not closed, each with its state and the service name guessed from the port number.",
+    "line": 1
+   },
+   {
+    "t": "p",
+    "text": "`-sV` goes further and talks to open ports to read banners and identify the actual software and version; `-O` guesses the operating system from how the TCP stack behaves (needs `sudo`). Scripts from the Nmap Scripting Engine (NSE) are enabled with `--script`; `-sC` runs the \"default\" set. More probing means more traffic and more risk to fragile devices, so add features one at a time.",
+    "line": 3
+   },
+   {
+    "t": "p",
+    "text": "`-T0` to `-T5` are timing templates. `-T4` is a common choice on a fast LAN. Avoid `-T5` and avoid scanning faster than a device can answer.",
+    "line": 5
+   }
+  ],
+  "tags": [
+   "scan",
+   "discovery",
+   "sudo"
+  ],
+  "see": [
+   "nc",
+   "arp",
+   "ping"
+  ],
+  "flags": [
+   {
+    "f": "-sn",
+    "d": "Host discovery only; no port scan (\"ping scan\")."
+   },
+   {
+    "f": "-Pn",
+    "d": "Skip discovery and treat every address as up (use when hosts block ping)."
+   },
+   {
+    "f": "-n",
+    "d": "Never do reverse DNS; faster, cleaner output."
+   },
+   {
+    "f": "-sT",
+    "d": "TCP connect scan (default without sudo)."
+   },
+   {
+    "f": "-sS",
+    "d": "TCP SYN scan (default with sudo)."
+   },
+   {
+    "f": "-sU",
+    "d": "UDP scan; needs sudo and is slow."
+   },
+   {
+    "f": "-p PORTS",
+    "d": "Ports to scan: `22,80,443`, `1-1024`, or `-p-` for all 65535."
+   },
+   {
+    "f": "-F",
+    "d": "Fast: fewer ports (100) than the default 1000."
+   },
+   {
+    "f": "--top-ports N",
+    "d": "The N most common ports."
+   },
+   {
+    "f": "--open",
+    "d": "Show only hosts and ports that are open."
+   },
+   {
+    "f": "-sV",
+    "d": "Identify service and version on open ports."
+   },
+   {
+    "f": "-O",
+    "d": "Guess the operating system (needs sudo)."
+   },
+   {
+    "f": "-A",
+    "d": "Aggressive: `-sV -O -sC` plus traceroute. Noisy; only on your own devices."
+   },
+   {
+    "f": "-sC",
+    "d": "Run the default NSE scripts (same as `--script=default`)."
+   },
+   {
+    "f": "--script NAME",
+    "d": "Run chosen NSE scripts or categories."
+   },
+   {
+    "f": "-iL FILE",
+    "d": "Read targets from FILE, one per line."
+   },
+   {
+    "f": "-oN FILE",
+    "d": "Save normal output."
+   },
+   {
+    "f": "-oG FILE",
+    "d": "Save greppable output (deprecated, but handy; `-oG -` writes to stdout)."
+   },
+   {
+    "f": "-oX FILE",
+    "d": "Save XML output; best for programs."
+   },
+   {
+    "f": "-oA BASE",
+    "d": "Save all three formats as BASE.nmap, BASE.gnmap and BASE.xml."
+   },
+   {
+    "f": "--reason",
+    "d": "Show why nmap chose each state."
+   },
+   {
+    "f": "-v",
+    "d": "More progress detail; `-vv` for even more."
+   }
+  ],
+  "examples": [
+   {
+    "kind": "ex",
+    "desc": "Find live hosts on your LAN, without port scanning",
+    "code": "sudo nmap -sn {{subnet}}",
+    "out": "Nmap scan report for router.lan (192.168.1.1)\nHost is up (0.0021s latency).\nMAC Address: A4:2B:B0:5C:11:09 (Unknown)\nNmap done: 256 IP addresses (5 hosts up) scanned in 2.87 seconds",
+    "anat": null,
+    "line": 450
+   },
+   {
+    "kind": "ex",
+    "desc": "The default scan of one machine you own",
+    "code": "nmap {{labhost}}",
+    "out": "",
+    "anat": null,
+    "line": 457
+   },
+   {
+    "kind": "ex",
+    "desc": "Specific ports, with service versions",
+    "code": "nmap -sV -p 22,80,443,8080 {{labhost}}",
+    "out": "",
+    "anat": null,
+    "line": 459
+   },
+   {
+    "kind": "ex",
+    "desc": "Light test against the project's own target",
+    "code": "nmap -F scanme.nmap.org",
+    "out": "",
+    "anat": [
+     {
+      "tok": "sudo",
+      "exp": "needed for SYN scans and ARP discovery"
+     },
+     {
+      "tok": "nmap",
+      "exp": "the scanner"
+     },
+     {
+      "tok": "-sn",
+      "exp": "discovery only, no port scan"
+     },
+     {
+      "tok": "{{subnet}}",
+      "exp": "the network to sweep, in CIDR notation"
+     }
+    ],
+    "line": 461
+   },
+   {
+    "kind": "pipe",
+    "desc": "Just the IP addresses of live hosts, one per line",
+    "code": "sudo nmap -sn -n {{subnet}} -oG - | awk '/Status: Up/ {print $2}'",
+    "out": "",
+    "anat": null,
+    "line": 468
+   },
+   {
+    "kind": "pipe",
+    "desc": "Hosts with port 22 open",
+    "code": "nmap -p 22 --open -n {{subnet}} -oG - | awk '/22\\/open/ {print $2}'",
+    "out": "",
+    "anat": null,
+    "line": 470
+   },
+   {
+    "kind": "pipe",
+    "desc": "One CSV line per open port: ip,port,service",
+    "code": "nmap -sT -n --open -iL lan-ips.txt -oG - | awk -F'\\t' '/Ports:/ {split($1, h, \" \"); sub(/^Ports: /, \"\", $2); n = split($2, p, \", \"); for (i = 1; i <= n; i++) {split(p[i], f, \"/\"); if (f[2] == \"open\") print h[2] \",\" f[1] \",\" f[5]}}'",
+    "out": "",
+    "anat": null,
+    "line": 472
+   }
+  ],
+  "gotchas": [
+   "Scanning a whole network with `-sV -A` is slow, loud and risky for fragile devices. Discover first (`-sn`), then scan chosen hosts and ports.",
+   "A host that blocks ping looks \"down\" and is skipped unless you add `-Pn`. On a LAN as root nmap uses ARP, which cannot be blocked, so discovery there is reliable.",
+   "`closed` and `filtered` are easy to tell apart on a normal firewall-less home device, but macOS \"stealth mode\" in its firewall drops probes to closed ports too, turning them into `filtered`."
+  ],
+  "notes": [
+   "On macOS 15 and later, the first time a Terminal program touches the local network the system may ask for \"Local Network\" permission. If scans of LAN hosts fail with \"No route to host\" or find nothing, check System Settings, Privacy and Security, Local Network."
+  ],
+  "line": 416
+ }
+]

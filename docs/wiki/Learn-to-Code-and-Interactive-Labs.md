@@ -6,7 +6,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 
 | Part | Chapter route | Widgets |
 | --- | --- | --- |
-| Start here | `#welcome` | `art`, `myvalues` |
+| Start here | `#welcome` | `art` |
 | Start here | `#setup` | `art`, `labkit`, `myvalues`, `sim` |
 | Computers and the Command Line | `#computers` | `art`, `baseconv`, `bitswitches`, `ascii`, `utf8`, `latencyladder`, `apex` |
 | Computers and the Command Line | `#zsh-basics` | `art`, `pathlookup`, `sim` |
@@ -71,12 +71,15 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Web Development | `#html` | `art`, `domtree` |
 | Web Development | `#css` | `art`, `specificity`, `boxmodel`, `flexbox` |
 | Web Development | `#js-basics` | `art`, `jswat` |
-| Web Development | `#js-deeper` | `art`, `eventloop`, `apex`, `regex` |
+| Web Development | `#js-data` | `art` |
+| Web Development | `#js-deeper` | `art`, `regex` |
+| Web Development | `#js-async` | `art`, `eventloop`, `apex` |
 | Web Development | `#devtools` | `art`, `netwaterfall` |
 | Web Development | `#dom` | `art`, `propagation`, `apex` |
 | Web Development | `#cookies` | `art`, `ckdance`, `ckbuilder`, `apex`, `cksort`, `ckshop`, `ckattack`, `ckprofile`, `cktrack`, `ckpersist`, `ckfinger` |
 | Web Development | `#xml` | `art`, `poster`, `xpath` |
 | Web Development | `#node` | `art`, `semver` |
+| Web Development | `#node-servers` | `art` |
 | Web Development | `#apis` | `art`, `apiconsole`, `jwt`, `apex`, `ratelimit` |
 | Web Development | `#typescript` | `art`, `tsnarrow`, `tsboundary` |
 | Web Development | `#react` | `art`, `jsxcompile`, `reactqueue`, `reacttree` |

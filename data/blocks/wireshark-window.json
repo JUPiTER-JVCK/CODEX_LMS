@@ -1,0 +1,64 @@
+[
+ {
+  "t": "h",
+  "level": 3,
+  "text": "A tour of the Wireshark window",
+  "id": "a-tour-of-the-wireshark-window",
+  "line": 421
+ },
+ {
+  "t": "p",
+  "text": "Open Wireshark and double-click `en0` (or `lo0` for loopback) to start capturing; the toolbar's red square stops it. The window has three panes you read top to bottom:",
+  "line": 423
+ },
+ {
+  "t": "ul",
+  "items": [
+   {
+    "text": "**Packet list** (top): one row per packet with number, time, source, destination, protocol and a summary. Colors mark protocol types and problems; black with red text marks retransmissions.",
+    "children": []
+   },
+   {
+    "text": "**Packet details** (middle): the selected packet as a tree: Frame, Ethernet, Internet Protocol, TCP, the application. Click a line and the bytes it covers highlight in the bottom pane.",
+    "children": []
+   },
+   {
+    "text": "**Packet bytes** (bottom): hex and ASCII.",
+    "children": []
+   }
+  ],
+  "line": 425
+ },
+ {
+  "t": "p",
+  "text": "The **display filter bar** above the packet list decides which rows are shown. Typing `tcp.` pops up every TCP field you can filter on.",
+  "line": 429
+ },
+ {
+  "t": "p",
+  "text": "Other features you will use daily:",
+  "line": 431
+ },
+ {
+  "t": "ul",
+  "items": [
+   {
+    "text": "**Follow a stream:** right-click a TCP packet, Follow, TCP Stream. Wireshark reassembles the whole conversation and shows the text of both directions in two colors. This is the quickest way to read an HTTP exchange or a banner.",
+    "children": []
+   },
+   {
+    "text": "**Statistics and Expert Information:** who talks to whom, which protocols, and what Wireshark itself finds odd. [Conversations and statistics](#wireshark/stats) goes through these menus.",
+    "children": []
+   },
+   {
+    "text": "**Capture options:** choose the interface and type a **capture filter** (BPF syntax) before you start, to keep the file small.",
+    "children": []
+   },
+   {
+    "text": "**File, Export Specified Packets:** save just the packets you filtered.",
+    "children": []
+   }
+  ],
+  "line": 433
+ }
+]

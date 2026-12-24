@@ -71,7 +71,7 @@ blocks = [
         ['In the report', 'show the field you need, not the whole packet'],
         ['Later', 'state who may read the files and when they will be destroyed'],
     ], 'Data that you never collected cannot leak'),
-    P('''Cutting a file changes it. Hash the original and the cut version, and record the command that made one from the other. `editcap` and `tshark -w` are made for this, and [Capture and Traffic Analysis](#capture/files) shows them.'''),
+    P('''Cutting a file changes it. Hash the original and the cut version, and record the command that made one from the other. `editcap` and `tshark -w` are made for this, and [Wireshark Packet Analysis](#wireshark/pcap-format) shows them.'''),
 
     H2('One timeline from three clocks', 'timeline'),
     P('''Somebody presses the button on the phone. The lock opens, and at the same moment the sensor reports a draught. Did one follow the other? Three instruments recorded it, and each has its own clock. The Wi-Fi capture has the computer’s time. The dongle [counts from the moment you plugged it in](#rfdev-nrf/time). `rtl_433` prints whole seconds in local time. If you simply sort the numbers, you get a story that never happened.'''),

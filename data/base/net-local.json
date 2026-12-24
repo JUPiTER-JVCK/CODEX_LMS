@@ -2508,7 +2508,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "You will build two small tools. `netinfo.zsh` prints a clean table of your own network facts. `lan-inventory.zsh` turns the ARP cache into a CSV file. Both grow in later chapters: [Reachability and path](#net-reach) adds timing, [Ports and services](#ports) adds scanning.",
+     "text": "You will build two small tools. `netinfo.zsh` prints a clean table of your own network facts. `lan-inventory.zsh` turns the ARP cache into a CSV file. Both grow in later chapters: [Reachability and path](#net-reach) adds timing, [Scanning with Nmap](#nmap/ports-pr-lan-inventory-your-network-as-a-csv) adds scanning.",
      "line": 857
     },
     {
