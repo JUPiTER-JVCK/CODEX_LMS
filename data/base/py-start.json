@@ -13,11 +13,23 @@
   "Create a PyCharm project, pick its interpreter and use Run, the Terminal and the Python Console",
   "Read input with input(), print results and build a small stdin-driven units tool"
  ],
+ "needs": [
+  "setup",
+  "zsh-basics",
+  "pipes"
+ ],
+ "summary": [
+  "Your Mac can have several Pythons. `which -a python3` shows the search order, and the first one is the one that runs. Leave Apple's `/usr/bin/python3` alone.",
+  "The REPL runs one statement at a time. A file runs with `python3 file.py`, a string with `-c`, and a module with `-m`.",
+  "A virtual environment gives one project its own packages. Create it with `python3 -m venv .venv`, and install with `python3 -m pip` so the package lands in that interpreter.",
+  "PyCharm runs the project with the interpreter shown in the corner of the window. If a script works in PyCharm and fails in Terminal, the two are using different Pythons.",
+  "`print` writes text, and `input()` always returns text, even when the line is digits. Convert it before you do arithmetic."
+ ],
  "file": "20-py-start.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "You already know how a shell turns text into processes. Python is the next layer up: a program that reads text (your source code), turns it into instructions and executes them, all inside one process you can start with `python3`. By the end of this chapter you will run Python five different ways, keep each project's packages in its own sandbox, and have PyCharm set up so that pressing one button runs the same interpreter you would run in Terminal.",
+   "text": "In [Git and GitHub](#github) you saved versions of a project so that a change you regretted could be undone. The programs in those versions still ran only inside this page. Now you run Python on your own Mac: a program that reads text (your source code), turns it into instructions and executes them, all inside one process you can start with `python3`. By the end of this chapter you will run Python five different ways, keep each project's packages in its own sandbox, and have PyCharm set up so that pressing one button runs the same interpreter you would run in Terminal.",
    "line": 13
   },
   {
@@ -27,7 +39,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "If you did the ten chapters that begin with [Meet Bit: Your First Program](#code-hello), you have already written Python: variables, decisions, loops, functions, lists, dictionaries and a class. The Python chapters start with the interpreter and your tools and go much deeper into each of those. If you skipped Bit and the next chapters move quickly, the first few of those ten are an easy way in.",
+     "text": "The ten chapters that begin with [Meet Bit: Your First Program](#code-hello) already used variables, decisions, loops, functions, lists, dictionaries and a class, inside this page. These Python chapters start with the interpreter on your Mac and go deeper into each of those ideas. If a later section moves quickly, those ten chapters are the slower way back in.",
      "line": 1
     }
    ],
@@ -56,7 +68,7 @@
   },
   {
    "t": "p",
-   "text": "The second line is worth a pause: Python computed 2 to the 100th power exactly. Python integers have no fixed size, they grow as needed, which is why it is a good language for experiments with addresses, masks and hashes.",
+   "text": "The first line uses `import`, which loads a **module**: a named collection of Python code that other programs can use. Here the module is `sys`, which comes with Python and knows about the running interpreter. The second line is worth a pause: Python computed 2 to the 100th power exactly. Python integers have no fixed size, they grow as needed, which is why it is a good language for experiments with numbers that will not fit in a fixed width.",
    "line": 28
   },
   {
@@ -252,6 +264,10 @@
    "line": 104
   },
   {
+   "t": "p",
+   "text": "A **module** is a file of Python whose name you can `import`. `sys.path` is the list of folders Python searches for one: the script's own folder, then the standard library, then any extra folders named in the environment variable `PYTHONPATH`."
+  },
+  {
    "t": "table",
    "head": [
     "Form",
@@ -271,7 +287,7 @@
     ],
     [
      "`python3 -m module`",
-     "Finds a module on `sys.path` and runs it as a script",
+     "Loads a module and runs it as a script",
      "`venv`, `http.server`, `json.tool`, `pytest`"
     ],
     [
@@ -505,296 +521,13 @@
      "t": "p",
      "text": "`python3 -m pip install x` runs the pip that belongs to *that* interpreter, so the package lands where you expect. A bare `pip` is whichever one is first on `PATH`, which on a Mac is sometimes attached to a different Python. Inside an activated venv they agree, outside it only `python3 -m pip` is safe to trust.",
      "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The cards for `python3`, `venv` and `pip`, with their options, are in [Packages and virtual environments](#py-start/ref-venv)."
     }
    ],
    "line": 239
-  },
-  {
-   "t": "cmd",
-   "name": "python3",
-   "cat": "py-tool",
-   "os": "py",
-   "sum": "Start the Python interpreter: the REPL with no arguments, or run a file, a string of code or a module.",
-   "syntax": "python3 [-c code | -m module | file | -] [args ...]      python3 [-V] [-i] [-u] [-I]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`python3` loads your source, compiles it to bytecode in memory, and runs that bytecode in a virtual machine, all in one process. Everything after the program name is passed in `sys.argv`, so `python3 hello.py a b` gives the script `['hello.py', 'a', 'b']`. The exit status is 0 on normal completion, 1 after an uncaught exception, or whatever you pass to `sys.exit(n)`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "With `-m`, Python searches `sys.path` for a module and runs it as `__main__`. That is how you launch tools that live inside a package without knowing where the package is installed: `python3 -m venv`, `python3 -m http.server`, `python3 -m pytest`.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "interpreter",
-    "repl",
-    "venv"
-   ],
-   "see": [
-    "venv",
-    "pip",
-    "help()"
-   ],
-   "flags": [
-    {
-     "f": "-c CODE",
-     "d": "Run CODE (a string) and exit. Quote it for zsh."
-    },
-    {
-     "f": "-m MOD",
-     "d": "Run library module MOD as a script (`-m http.server`)."
-    },
-    {
-     "f": "-V",
-     "d": "Print the version and exit (`-VV` adds build details)."
-    },
-    {
-     "f": "-i",
-     "d": "After running a script or `-c`, open the REPL with its variables still alive."
-    },
-    {
-     "f": "-u",
-     "d": "Do not buffer stdout and stderr. Useful when piping a long-running script to `tee` or `grep`."
-    },
-    {
-     "f": "-I",
-     "d": "Isolated mode: ignore `PYTHON*` environment variables and the current directory. Safer for untrusted folders."
-    },
-    {
-     "f": "-O",
-     "d": "Strip `assert` statements (rarely wanted)."
-    },
-    {
-     "f": "-W error",
-     "d": "Turn warnings into errors."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Print the interpreter's path and version",
-     "code": "python3 -c 'import sys; print(sys.executable, sys.version.split()[0])'",
-     "out": "",
-     "anat": null,
-     "line": 260
-    },
-    {
-     "kind": "ex",
-     "desc": "Run a script and keep its variables for inspection",
-     "code": "python3 -i {{script}}",
-     "out": "",
-     "anat": null,
-     "line": 262
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pretty-print JSON from another command",
-     "code": "echo '{\"host\": \"pi.lan\", \"ports\": [22, 80]}' | python3 -m json.tool",
-     "out": "",
-     "anat": null,
-     "line": 264
-    },
-    {
-     "kind": "pipe",
-     "desc": "Use Python for arithmetic inside a shell pipeline",
-     "code": "awk '{print $10}' access.log | python3 -c 'import sys; print(sum(int(x) for x in sys.stdin))'",
-     "out": "",
-     "anat": [
-      {
-       "tok": "awk '{print $10}' access.log",
-       "exp": "produce: the bytes-sent column"
-      },
-      {
-       "tok": "| python3",
-       "exp": "hand the stream to the interpreter"
-      },
-      {
-       "tok": "-c",
-       "exp": "flag: program is a string"
-      },
-      {
-       "tok": "'import sys; print(sum(int(x) for x in sys.stdin))'",
-       "exp": "iterate lines of stdin, convert each to int, add them"
-      }
-     ],
-     "line": 266
-    }
-   ],
-   "gotchas": [
-    "Output is block-buffered when stdout is a pipe or file, so a slow script piped into `grep` seems silent. Use `python3 -u` or `print(..., flush=True)`.",
-    "A file named like a standard module (`random.py`, `socket.py`, `json.py`) in your folder shadows the real module and causes baffling errors. Never name your scripts after library modules."
-   ],
-   "notes": [],
-   "line": 242
-  },
-  {
-   "t": "cmd",
-   "name": "venv",
-   "cat": "py-tool",
-   "os": "py",
-   "sum": "Create an isolated Python environment with its own site-packages in a folder.",
-   "syntax": "python3 -m venv [--clear] [--upgrade-deps] [--system-site-packages] DIR",
-   "how": [
-    {
-     "t": "p",
-     "text": "The `venv` module creates `DIR`, copies or links the interpreter into `DIR/bin`, writes `pyvenv.cfg` and creates an empty `site-packages`. It does not copy the standard library. Activation is optional convenience: it prepends `DIR/bin` to `PATH` so `python` and `pip` resolve there. Delete the folder to delete the environment.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "environment",
-    "isolation"
-   ],
-   "see": [
-    "pip",
-    "python3"
-   ],
-   "flags": [
-    {
-     "f": "--clear",
-     "d": "Empty the folder first if it exists."
-    },
-    {
-     "f": "--upgrade-deps",
-     "d": "Upgrade pip inside the new environment to the latest version."
-    },
-    {
-     "f": "--system-site-packages",
-     "d": "Let the environment also see packages from the base Python. Rarely needed."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Create and enter an environment named .venv",
-     "code": "python3 -m venv {{venv}} && source {{venv}}/bin/activate",
-     "out": "",
-     "anat": null,
-     "line": 289
-    },
-    {
-     "kind": "ex",
-     "desc": "Leave it",
-     "code": "deactivate",
-     "out": "",
-     "anat": null,
-     "line": 291
-    },
-    {
-     "kind": "pipe",
-     "desc": "Run something with the environment's Python without activating it",
-     "code": ".venv/bin/python -c 'import sys; print(sys.prefix)' | xargs basename",
-     "out": "",
-     "anat": null,
-     "line": 293
-    }
-   ],
-   "gotchas": [
-    "`source .venv/bin/activate` only affects the current Terminal tab. A new tab starts without it, so check the `(.venv)` prefix in the prompt.",
-    "Moving or renaming a project folder breaks the venv, because scripts inside contain absolute paths. Recreate it instead."
-   ],
-   "notes": [],
-   "line": 278
-  },
-  {
-   "t": "cmd",
-   "name": "pip",
-   "cat": "py-tool",
-   "os": "py",
-   "sum": "Install, list and remove Python packages from PyPI into the current environment.",
-   "syntax": "python3 -m pip install|uninstall|list|show|freeze|check [options] [package ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`pip` resolves a package name to the newest compatible version on PyPI, downloads it with its dependencies and unpacks it into the active environment's `site-packages`. Version specifiers use `==` (exact), `>=` (at least) and `~=` (compatible): `pip install 'requests>=2.31,<3'`. Quote them so zsh does not read `>` as a redirect.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "packages",
-    "pypi"
-   ],
-   "see": [
-    "venv",
-    "python3"
-   ],
-   "flags": [
-    {
-     "f": "install PKG",
-     "d": "Install a package. Add `-U` to upgrade it."
-    },
-    {
-     "f": "install -r FILE",
-     "d": "Install everything listed in a requirements file."
-    },
-    {
-     "f": "install -e .",
-     "d": "Editable install of your own project folder (you will use this in the modules chapter)."
-    },
-    {
-     "f": "uninstall PKG",
-     "d": "Remove a package (`-y` skips the question)."
-    },
-    {
-     "f": "list",
-     "d": "Show installed packages. `--outdated` shows those with newer versions."
-    },
-    {
-     "f": "show PKG",
-     "d": "Version, dependencies and install location of one package."
-    },
-    {
-     "f": "freeze",
-     "d": "Print `name==version` lines suitable for `requirements.txt`."
-    },
-    {
-     "f": "check",
-     "d": "Report broken or conflicting dependencies."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Install a package and see what it brought",
-     "code": "python3 -m pip install {{pkg}} && python3 -m pip show {{pkg}}",
-     "out": "",
-     "anat": null,
-     "line": 316
-    },
-    {
-     "kind": "ex",
-     "desc": "Pin a version range (quoted)",
-     "code": "python3 -m pip install 'requests>=2.31,<3'",
-     "out": "",
-     "anat": null,
-     "line": 318
-    },
-    {
-     "kind": "pipe",
-     "desc": "Save names and versions, then rebuild elsewhere",
-     "code": "python3 -m pip freeze | tee requirements.txt | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 320
-    },
-    {
-     "kind": "pipe",
-     "desc": "List outdated packages by name only",
-     "code": "python3 -m pip list --outdated | awk 'NR > 2 {print $1}'",
-     "out": "",
-     "anat": null,
-     "line": 322
-    }
-   ],
-   "gotchas": [
-    "Installing into the Homebrew or system Python fails with `externally-managed-environment`. Create a venv first.",
-    "`pip install` runs code from the package author. Install only packages you recognize, and check the exact spelling: look-alike names are a real attack."
-   ],
-   "notes": [],
-   "line": 300
   },
   {
    "t": "h",
@@ -979,7 +712,7 @@
   },
   {
    "t": "p",
-   "text": "A program is a list of statements run from top to bottom. The three you need immediately are `print`, `input` and assignment.",
+   "text": "The Bit chapters already printed values, stored them in names and did arithmetic. What is new on your Mac is the detail those chapters left out: `print` can choose the separator and the line ending, `//` and `divmod` split a division into a whole part and a remainder, and `input` reads a line from standard input.",
    "line": 371
   },
   {
@@ -1052,275 +785,13 @@
      "t": "p",
      "text": "Everything after `#` on a line is ignored by Python. Use comments to explain *why*, not to repeat *what*. A triple-quoted string as the first statement of a file or function is a **docstring**, which `help()` displays.",
      "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`print()` writes values, `input()` reads one line of text, `help()` shows documentation, `dir()` lists the names an object offers, `type()` names its type and `id()` identifies the object. Their cards are in [First programs](#py-start/ref-first)."
     }
    ],
    "line": 440
-  },
-  {
-   "t": "cmd",
-   "name": "print()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Write values to stdout (or another file), separated by `sep` and ended with `end`.",
-   "syntax": "print(*objects, sep=' ', end='\\n', file=sys.stdout, flush=False)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`print` calls `str()` on every argument, writes them with `sep` between and `end` after, and returns `None`. It writes to `sys.stdout` unless you pass `file=`, so `print(\"oops\", file=sys.stderr)` sends a message to the error stream instead, the stderr channel from [Streams and pipes](#pipes). In a pipe the output is block-buffered; `flush=True` forces it out immediately.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "output",
-    "stdout"
-   ],
-   "see": [
-    "input()",
-    "type()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Separators, line endings and the error stream",
-     "code": "print(\"a\", \"b\", \"c\", sep=\", \")\nprint(\"loading\", end=\"...\")\nprint(\"done\")",
-     "out": "a, b, c\nloading...done",
-     "anat": null,
-     "line": 451
-    },
-    {
-     "kind": "pipe",
-     "desc": "Emit a CSV line from a script and sort it in the shell",
-     "code": "python3 -c 'for h, p in [(\"pi\", 22), (\"nas\", 445)]: print(h, p, sep=\",\")' | sort",
-     "out": "",
-     "anat": null,
-     "line": 458
-    }
-   ],
-   "gotchas": [
-    "`print` is a function in Python 3. The Python 2 form `print \"x\"` is a SyntaxError."
-   ],
-   "notes": [],
-   "line": 443
-  },
-  {
-   "t": "cmd",
-   "name": "input()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Read one line from stdin and return it as a string without the trailing newline.",
-   "syntax": "input(prompt='') -> str",
-   "how": [
-    {
-     "t": "p",
-     "text": "`input` writes `prompt` (without a newline) to stdout, reads a line from stdin and strips the newline. At end of input it raises `EOFError`. The result is always `str`, so wrap it in `int()` or `float()` when you need a number. For many lines or piped data, read `sys.stdin` directly instead (shown in the project below).",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "input",
-    "stdin"
-   ],
-   "see": [
-    "print()",
-    "int()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Ask for a number and double it",
-     "code": "python3 -c 'n = int(input(\"n? \")); print(n * 2)'",
-     "out": "",
-     "anat": null,
-     "line": 472
-    },
-    {
-     "kind": "pipe",
-     "desc": "Feed the answer from another command",
-     "code": "echo 21 | python3 -c 'n = int(input()); print(n * 2)'",
-     "out": "",
-     "anat": null,
-     "line": 474
-    }
-   ],
-   "gotchas": [
-    "The answer is text: `input() + 1` is a TypeError, and `input() * 3` repeats the text three times."
-   ],
-   "notes": [],
-   "line": 464
-  },
-  {
-   "t": "cmd",
-   "name": "help()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Show the documentation of an object, a module or a keyword.",
-   "syntax": "help(object)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`help` is the interactive front end to the `pydoc` module. It reads docstrings and signatures from live objects, so it always matches the version you run. On a terminal long output opens in a pager (`q` to leave, `/` to search). The same text is available from the shell with `python3 -m pydoc NAME`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "docs",
-    "repl"
-   ],
-   "see": [
-    "dir()",
-    "type()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Documentation of a built-in",
-     "code": "help(len)",
-     "out": "Help on built-in function len in module builtins:\n\nlen(obj, /)\n    Return the number of items in a container.",
-     "anat": null,
-     "line": 488
-    },
-    {
-     "kind": "pipe",
-     "desc": "Read docs from the shell without entering Python",
-     "code": "python3 -m pydoc str.split | head -12",
-     "out": "",
-     "anat": null,
-     "line": 495
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 480
-  },
-  {
-   "t": "cmd",
-   "name": "dir()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "List the names an object offers, or the names in the current scope when called with no argument.",
-   "syntax": "dir(object=None) -> list[str]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`dir` returns a sorted list of attribute names: the methods and fields you can use on the object. Names with double underscores are the protocol hooks Python itself calls (`__len__`, `__add__`); filter them out to see the useful ones.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "introspection"
-   ],
-   "see": [
-    "help()",
-    "type()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Which str methods start with \"is\"?",
-     "code": "print([n for n in dir(\"\") if n.startswith(\"is\")])",
-     "out": "['isalnum', 'isalpha', 'isascii', 'isdecimal', 'isdigit', 'isidentifier', 'islower', 'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper']",
-     "anat": null,
-     "line": 508
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print one method name per line and search it",
-     "code": "python3 -c 'print(*dir(str), sep=\"\\n\")' | grep -i strip",
-     "out": "",
-     "anat": null,
-     "line": 512
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 500
-  },
-  {
-   "t": "cmd",
-   "name": "type()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Return the type (class) of an object.",
-   "syntax": "type(object) -> type",
-   "how": [
-    {
-     "t": "p",
-     "text": "Every value is an object with exactly one type, and the type decides which operations work. `type` is how you check what you actually have: after `input()` it is `str`, after division it is `float`. For tests inside programs prefer `isinstance`, which also accepts subclasses.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "introspection",
-    "types"
-   ],
-   "see": [
-    "isinstance()",
-    "dir()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Types of common values",
-     "code": "print(type(42), type(4.2), type(\"42\"), type(True), type(None))\nprint(type([1]), type((1,)), type({1: 2}), type({1}))",
-     "out": "<class 'int'> <class 'float'> <class 'str'> <class 'bool'> <class 'NoneType'>\n<class 'list'> <class 'tuple'> <class 'dict'> <class 'set'>",
-     "anat": null,
-     "line": 525
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show the type of whatever a shell variable parses as",
-     "code": "echo 3.5 | python3 -c 'print(type(float(input())).__name__)'",
-     "out": "",
-     "anat": null,
-     "line": 531
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 517
-  },
-  {
-   "t": "cmd",
-   "name": "id()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Return an integer that uniquely identifies an object for as long as it exists.",
-   "syntax": "id(object) -> int",
-   "how": [
-    {
-     "t": "p",
-     "text": "In CPython `id` is the object's memory address. Two names with the same `id` are two labels on one object, which matters for mutable values such as lists. Use it to learn how assignment works, not to build program logic.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "introspection",
-    "references"
-   ],
-   "see": [
-    "type()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Two names, one list",
-     "code": "a = [1, 2, 3]\nb = a\nc = [1, 2, 3]\nprint(id(a) == id(b), id(a) == id(c), a == c)",
-     "out": "True False True",
-     "anat": null,
-     "line": 544
-    }
-   ],
-   "gotchas": [
-    "Never compare ids to test equality. `==` asks \"same value?\" and `is` asks \"same object?\"."
-   ],
-   "notes": [],
-   "line": 536
   },
   {
    "t": "h",
@@ -1386,7 +857,7 @@
   },
   {
    "t": "p",
-   "text": "Leave that running in one Terminal tab and, in another, run `curl -I http://127.0.0.1:8000/`. You have just built your first server and watched a real HTTP exchange against it.",
+   "text": "Leave that running in one Terminal tab and, in another, run `curl -I http://127.0.0.1:8000/`. The reply is a real HTTP exchange with a server on your own Mac. A **network interface** is one attachment of the Mac to a network, such as Wi-Fi, or the loopback address `127.0.0.1`, which means this Mac only. The warning below is about a server that listens on every interface. An exercise in [Processes and the system](#system) starts the same `http.server`.",
    "line": 575
   },
   {
@@ -1419,7 +890,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Writing code other people can read",
+   "text": "PEP 8: writing code other people can read",
    "id": "style",
    "line": 597
   },
@@ -1507,7 +978,7 @@
      "children": []
     },
     {
-     "text": "**Naming a script `random.py`, `json.py` or `socket.py`.** It shadows the library module of the same name.",
+     "text": "**Naming a script `random.py`, `json.py` or `socket.py`.** A **module** is a named collection of Python code. A script with the same name is found first, so `import random` loads your file instead of the library module. That is called shadowing.",
      "children": []
     },
     {
@@ -1559,7 +1030,7 @@
    ],
    "starter": "",
    "check": "",
-   "verify": "python3 -c 'import sys; print(\"OK\" if sys.version_info >= (3, 9) else \"old\")'",
+   "verify": "python3 -c 'import sys; print(\"OK\" if sys.version_info >= (3, 10) else \"old\")'",
    "stdin": "",
    "page": "",
    "line": 629
@@ -2017,8 +1488,589 @@
    "line": 796
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
    "t": "p",
-   "text": "Next: [Python basics](#py-basics) takes numbers, text and operators apart in depth, with a reference card for every built-in function and string method.",
+   "text": "Most of this chapter's cards stand here, in the order of its sections. They are for looking a name up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Packages and virtual environments",
+   "id": "ref-venv"
+  },
+  {
+   "t": "cmd",
+   "name": "python3",
+   "cat": "py-tool",
+   "os": "py",
+   "sum": "Start the Python interpreter: the REPL with no arguments, or run a file, a string of code or a module.",
+   "syntax": "python3 [-c code | -m module | file | -] [args ...]      python3 [-V] [-i] [-u] [-I]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`python3` loads your source, compiles it to bytecode in memory, and runs that bytecode in a virtual machine, all in one process. Everything after the program name is passed in `sys.argv`, so `python3 hello.py a b` gives the script `['hello.py', 'a', 'b']`. The exit status is 0 on normal completion, 1 after an uncaught exception, or whatever you pass to `sys.exit(n)`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "With `-m`, Python searches `sys.path` for a module and runs it as `__main__`. That is how you launch tools that live inside a package without knowing where the package is installed: `python3 -m venv`, `python3 -m http.server`, `python3 -m pytest`.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "interpreter",
+    "repl",
+    "venv"
+   ],
+   "see": [
+    "venv",
+    "pip",
+    "help()"
+   ],
+   "flags": [
+    {
+     "f": "-c CODE",
+     "d": "Run CODE (a string) and exit. Quote it for zsh."
+    },
+    {
+     "f": "-m MOD",
+     "d": "Run library module MOD as a script (`-m http.server`)."
+    },
+    {
+     "f": "-V",
+     "d": "Print the version and exit (`-VV` adds build details)."
+    },
+    {
+     "f": "-i",
+     "d": "After running a script or `-c`, open the REPL with its variables still alive."
+    },
+    {
+     "f": "-u",
+     "d": "Do not buffer stdout and stderr. Useful when piping a long-running script to `tee` or `grep`."
+    },
+    {
+     "f": "-I",
+     "d": "Isolated mode: ignore `PYTHON*` environment variables and the current directory. Safer for untrusted folders."
+    },
+    {
+     "f": "-O",
+     "d": "Strip `assert` statements (rarely wanted)."
+    },
+    {
+     "f": "-W error",
+     "d": "Turn warnings into errors."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Print the interpreter's path and version",
+     "code": "python3 -c 'import sys; print(sys.executable, sys.version.split()[0])'",
+     "out": "",
+     "anat": null,
+     "line": 260
+    },
+    {
+     "kind": "ex",
+     "desc": "Run a script and keep its variables for inspection",
+     "code": "python3 -i {{script}}",
+     "out": "",
+     "anat": null,
+     "line": 262
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pretty-print JSON from another command",
+     "code": "echo '{\"host\": \"pi.lan\", \"ports\": [22, 80]}' | python3 -m json.tool",
+     "out": "",
+     "anat": null,
+     "line": 264
+    },
+    {
+     "kind": "pipe",
+     "desc": "Use Python for arithmetic inside a shell pipeline",
+     "code": "awk '{print $10}' access.log | python3 -c 'import sys; print(sum(int(x) for x in sys.stdin))'",
+     "out": "",
+     "anat": [
+      {
+       "tok": "awk '{print $10}' access.log",
+       "exp": "produce: the bytes-sent column"
+      },
+      {
+       "tok": "| python3",
+       "exp": "hand the stream to the interpreter"
+      },
+      {
+       "tok": "-c",
+       "exp": "flag: program is a string"
+      },
+      {
+       "tok": "'import sys; print(sum(int(x) for x in sys.stdin))'",
+       "exp": "iterate lines of stdin, convert each to int, add them"
+      }
+     ],
+     "line": 266
+    }
+   ],
+   "gotchas": [
+    "Output is block-buffered when stdout is a pipe or file, so a slow script piped into `grep` seems silent. Use `python3 -u` or `print(..., flush=True)`.",
+    "A file named like a standard module (`random.py`, `socket.py`, `json.py`) in your folder shadows the real module and causes baffling errors. Never name your scripts after library modules."
+   ],
+   "notes": [],
+   "line": 242
+  },
+  {
+   "t": "cmd",
+   "name": "venv",
+   "cat": "py-tool",
+   "os": "py",
+   "sum": "Create an isolated Python environment with its own site-packages in a folder.",
+   "syntax": "python3 -m venv [--clear] [--upgrade-deps] [--system-site-packages] DIR",
+   "how": [
+    {
+     "t": "p",
+     "text": "The `venv` module creates `DIR`, copies or links the interpreter into `DIR/bin`, writes `pyvenv.cfg` and creates an empty `site-packages`. It does not copy the standard library. Activation is optional convenience: it prepends `DIR/bin` to `PATH` so `python` and `pip` resolve there. Delete the folder to delete the environment.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "environment",
+    "isolation"
+   ],
+   "see": [
+    "pip",
+    "python3"
+   ],
+   "flags": [
+    {
+     "f": "--clear",
+     "d": "Empty the folder first if it exists."
+    },
+    {
+     "f": "--upgrade-deps",
+     "d": "Upgrade pip inside the new environment to the latest version."
+    },
+    {
+     "f": "--system-site-packages",
+     "d": "Let the environment also see packages from the base Python. Rarely needed."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Create and enter an environment named .venv",
+     "code": "python3 -m venv {{venv}} && source {{venv}}/bin/activate",
+     "out": "",
+     "anat": null,
+     "line": 289
+    },
+    {
+     "kind": "ex",
+     "desc": "Leave it",
+     "code": "deactivate",
+     "out": "",
+     "anat": null,
+     "line": 291
+    },
+    {
+     "kind": "pipe",
+     "desc": "Run something with the environment's Python without activating it",
+     "code": ".venv/bin/python -c 'import sys; print(sys.prefix)' | xargs basename",
+     "out": "",
+     "anat": null,
+     "line": 293
+    }
+   ],
+   "gotchas": [
+    "`source .venv/bin/activate` only affects the current Terminal tab. A new tab starts without it, so check the `(.venv)` prefix in the prompt.",
+    "Moving or renaming a project folder breaks the venv, because scripts inside contain absolute paths. Recreate it instead."
+   ],
+   "notes": [],
+   "line": 278
+  },
+  {
+   "t": "cmd",
+   "name": "pip",
+   "cat": "py-tool",
+   "os": "py",
+   "sum": "Install, list and remove Python packages from PyPI into the current environment.",
+   "syntax": "python3 -m pip install|uninstall|list|show|freeze|check [options] [package ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`pip` resolves a package name to the newest compatible version on PyPI, downloads it with its dependencies and unpacks it into the active environment's `site-packages`. Version specifiers use `==` (exact), `>=` (at least) and `~=` (compatible): `pip install 'requests>=2.31,<3'`. Quote them so zsh does not read `>` as a redirect.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "packages",
+    "pypi"
+   ],
+   "see": [
+    "venv",
+    "python3"
+   ],
+   "flags": [
+    {
+     "f": "install PKG",
+     "d": "Install a package. Add `-U` to upgrade it."
+    },
+    {
+     "f": "install -r FILE",
+     "d": "Install everything listed in a requirements file."
+    },
+    {
+     "f": "install -e .",
+     "d": "Editable install of your own project folder (you will use this in the modules chapter)."
+    },
+    {
+     "f": "uninstall PKG",
+     "d": "Remove a package (`-y` skips the question)."
+    },
+    {
+     "f": "list",
+     "d": "Show installed packages. `--outdated` shows those with newer versions."
+    },
+    {
+     "f": "show PKG",
+     "d": "Version, dependencies and install location of one package."
+    },
+    {
+     "f": "freeze",
+     "d": "Print `name==version` lines suitable for `requirements.txt`."
+    },
+    {
+     "f": "check",
+     "d": "Report broken or conflicting dependencies."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Install a package and see what it brought",
+     "code": "python3 -m pip install {{pkg}} && python3 -m pip show {{pkg}}",
+     "out": "",
+     "anat": null,
+     "line": 316
+    },
+    {
+     "kind": "ex",
+     "desc": "Pin a version range (quoted)",
+     "code": "python3 -m pip install 'requests>=2.31,<3'",
+     "out": "",
+     "anat": null,
+     "line": 318
+    },
+    {
+     "kind": "pipe",
+     "desc": "Save names and versions, then rebuild elsewhere",
+     "code": "python3 -m pip freeze | tee requirements.txt | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 320
+    },
+    {
+     "kind": "pipe",
+     "desc": "List outdated packages by name only",
+     "code": "python3 -m pip list --outdated | awk 'NR > 2 {print $1}'",
+     "out": "",
+     "anat": null,
+     "line": 322
+    }
+   ],
+   "gotchas": [
+    "Installing into the Homebrew or system Python fails with `externally-managed-environment`. Create a venv first.",
+    "`pip install` runs code from the package author. Install only packages you recognise, and check the exact spelling: look-alike names are a real attack."
+   ],
+   "notes": [],
+   "line": 300
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "First programs: output, input and arithmetic",
+   "id": "ref-first"
+  },
+  {
+   "t": "cmd",
+   "name": "print()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Write values to stdout (or another file), separated by `sep` and ended with `end`.",
+   "syntax": "print(*objects, sep=' ', end='\\n', file=sys.stdout, flush=False)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`print` calls `str()` on every argument, writes them with `sep` between and `end` after, and returns `None`. It writes to `sys.stdout` unless you pass `file=`, so `print(\"oops\", file=sys.stderr)` sends a message to the error stream instead, the stderr channel from [Streams and pipes](#pipes). In a pipe the output is block-buffered; `flush=True` forces it out immediately.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "output",
+    "stdout"
+   ],
+   "see": [
+    "input()",
+    "type()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Separators, line endings and the error stream",
+     "code": "print(\"a\", \"b\", \"c\", sep=\", \")\nprint(\"loading\", end=\"...\")\nprint(\"done\")",
+     "out": "a, b, c\nloading...done",
+     "anat": null,
+     "line": 451
+    },
+    {
+     "kind": "pipe",
+     "desc": "Emit a CSV line from a script and sort it in the shell",
+     "code": "python3 -c 'for h, p in [(\"pi\", 22), (\"nas\", 445)]: print(h, p, sep=\",\")' | sort",
+     "out": "",
+     "anat": null,
+     "line": 458
+    }
+   ],
+   "gotchas": [
+    "`print` is a function in Python 3. The Python 2 form `print \"x\"` is a SyntaxError."
+   ],
+   "notes": [],
+   "line": 443
+  },
+  {
+   "t": "cmd",
+   "name": "input()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Read one line from stdin and return it as a string without the trailing newline.",
+   "syntax": "input(prompt='') -> str",
+   "how": [
+    {
+     "t": "p",
+     "text": "`input` writes `prompt` (without a newline) to stdout, reads a line from stdin and strips the newline. At end of input it raises `EOFError`. The result is always `str`, so wrap it in `int()` or `float()` when you need a number. For many lines or piped data, read `sys.stdin` directly instead (shown in the project below).",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "input",
+    "stdin"
+   ],
+   "see": [
+    "print()",
+    "int()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Ask for a number and double it",
+     "code": "python3 -c 'n = int(input(\"n? \")); print(n * 2)'",
+     "out": "",
+     "anat": null,
+     "line": 472
+    },
+    {
+     "kind": "pipe",
+     "desc": "Feed the answer from another command",
+     "code": "echo 21 | python3 -c 'n = int(input()); print(n * 2)'",
+     "out": "",
+     "anat": null,
+     "line": 474
+    }
+   ],
+   "gotchas": [
+    "The answer is text: `input() + 1` is a TypeError, and `input() * 3` repeats the text three times."
+   ],
+   "notes": [],
+   "line": 464
+  },
+  {
+   "t": "cmd",
+   "name": "help()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Show the documentation of an object, a module or a keyword.",
+   "syntax": "help(object)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`help` is the interactive front end to the `pydoc` module. It reads docstrings and signatures from live objects, so it always matches the version you run. On a terminal long output opens in a pager (`q` to leave, `/` to search). The same text is available from the shell with `python3 -m pydoc NAME`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "docs",
+    "repl"
+   ],
+   "see": [
+    "dir()",
+    "type()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Documentation of a built-in",
+     "code": "help(len)",
+     "out": "Help on built-in function len in module builtins:\n\nlen(obj, /)\n    Return the number of items in a container.",
+     "anat": null,
+     "line": 488
+    },
+    {
+     "kind": "pipe",
+     "desc": "Read docs from the shell without entering Python",
+     "code": "python3 -m pydoc str.split | head -12",
+     "out": "",
+     "anat": null,
+     "line": 495
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 480
+  },
+  {
+   "t": "cmd",
+   "name": "dir()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "List the names an object offers, or the names in the current scope when called with no argument.",
+   "syntax": "dir(object=None) -> list[str]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`dir` returns a sorted list of attribute names: the methods and fields you can use on the object. Names with double underscores are the protocol hooks Python itself calls (`__len__`, `__add__`); filter them out to see the useful ones.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "introspection"
+   ],
+   "see": [
+    "help()",
+    "type()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Which str methods start with \"is\"?",
+     "code": "print([n for n in dir(\"\") if n.startswith(\"is\")])",
+     "out": "['isalnum', 'isalpha', 'isascii', 'isdecimal', 'isdigit', 'isidentifier', 'islower', 'isnumeric', 'isprintable', 'isspace', 'istitle', 'isupper']",
+     "anat": null,
+     "line": 508
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print one method name per line and search it",
+     "code": "python3 -c 'print(*dir(str), sep=\"\\n\")' | grep -i strip",
+     "out": "",
+     "anat": null,
+     "line": 512
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 500
+  },
+  {
+   "t": "cmd",
+   "name": "type()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Return the type (class) of an object.",
+   "syntax": "type(object) -> type",
+   "how": [
+    {
+     "t": "p",
+     "text": "Every value is an object with exactly one type, and the type decides which operations work. `type` is how you check what you actually have: after `input()` it is `str`, after division it is `float`. For tests inside programs prefer `isinstance`, which also accepts subclasses.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "introspection",
+    "types"
+   ],
+   "see": [
+    "isinstance()",
+    "dir()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Types of common values",
+     "code": "print(type(42), type(4.2), type(\"42\"), type(True), type(None))\nprint(type([1]), type((1,)), type({1: 2}), type({1}))",
+     "out": "<class 'int'> <class 'float'> <class 'str'> <class 'bool'> <class 'NoneType'>\n<class 'list'> <class 'tuple'> <class 'dict'> <class 'set'>",
+     "anat": null,
+     "line": 525
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show the type of whatever a shell variable parses as",
+     "code": "echo 3.5 | python3 -c 'print(type(float(input())).__name__)'",
+     "out": "",
+     "anat": null,
+     "line": 531
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 517
+  },
+  {
+   "t": "cmd",
+   "name": "id()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Return an integer that uniquely identifies an object for as long as it exists.",
+   "syntax": "id(object) -> int",
+   "how": [
+    {
+     "t": "p",
+     "text": "In CPython `id` is the object's memory address. Two names with the same `id` are two labels on one object, which matters for mutable values such as lists. Use it to learn how assignment works, not to build program logic.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "introspection",
+    "references"
+   ],
+   "see": [
+    "type()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Two names, one list",
+     "code": "a = [1, 2, 3]\nb = a\nc = [1, 2, 3]\nprint(id(a) == id(b), id(a) == id(c), a == c)",
+     "out": "True False True",
+     "anat": null,
+     "line": 544
+    }
+   ],
+   "gotchas": [
+    "Never compare ids to test equality. `==` asks \"same value?\" and `is` asks \"same object?\"."
+   ],
+   "notes": [],
+   "line": 536
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "glossary-and-next-steps"
+  },
+  {
+   "t": "p",
+   "text": "Next: [Python basics](#py-basics) takes numbers, text and operators apart in depth, with reference cards for the built-in functions and string methods of that chapter.",
    "line": 891
   }
  ],
