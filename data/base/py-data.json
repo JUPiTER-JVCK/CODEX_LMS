@@ -1933,7 +1933,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "Add `slowest_paths(records)` that lists the five paths with the largest total bytes. Add a `method_counts` function. Use `itertools.groupby` to count requests per minute (group on `time[:17]` after sorting). Next chapter turns this file into a stdin-to-stdout tool with JSON output.",
+       "text": "Add `largest_paths(records)` that lists the five paths with the largest total bytes. Add a `method_counts` function. Use `itertools.groupby` to count requests per minute (group on `time[:17]` after sorting). Next chapter turns this file into a stdin-to-stdout tool with JSON output.",
        "line": 1
       }
      ],
