@@ -239,10 +239,10 @@ blocks = [
             'A class keeps the data and the code that uses it together, so the rules (such as "energy can never go below zero") live in one place.'),
           Q('Which statement about Python and JavaScript, from Bit’s chapters, is true?',
             [('The ideas (boxes, decisions, loops, functions, collections, objects) are the same; the spelling differs', True), ('They have nothing in common', False), ('Only Python has loops', False), ('Only JavaScript can have functions', False)],
-            'You wrote every example twice with the same structure. Learning a second language is mostly learning new spelling for ideas you already have.')),
+            'Every example in Bit’s chapters came in both languages, with the same structure. Learning a second language is mostly learning new spelling for ideas you already have.')),
 
     H2('Where this goes next', 'next'),
-    P('''You can now read and write small programs in two languages, and you know the ideas well enough to learn a third in a weekend. Where next depends on what you are after.'''),
+    P('''You can now read and write small programs, in Python, in JavaScript or in both, and you know the ideas well enough to learn another language in a weekend. Where next depends on what you are after.'''),
     TABLE(['If you want to', 'Go to', 'Why'], [
         ['carry on through the book in order', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts, algorithms and data structures: the work around the code'],
         ['go deeper in Python', '[Getting Started with Python](#py-start)', 'a full tour of the language, with the exercises that tell you whether you really have it'],
