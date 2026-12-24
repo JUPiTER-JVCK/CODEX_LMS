@@ -200,6 +200,15 @@ blocks = [
          {1: 'An empty set.', 2: LOOP('First number: {x}.', 'Next number: {x}.', 'All five numbers have been looked at.', 3), 3: 'Add it. If it is already in the set, nothing changes: no duplicates.',
           4: 'Five numbers went in but only three different ones came out.'}),
 
+    H2('List or dictionary?', 'choose'),
+    TABLE(['If you have...', 'Use', 'Because'], [
+        ['an ordered sequence, or order matters', 'a list', 'position is the meaning: the route, the queue, the lines of a file'],
+        ['things you look up by name or label', 'a dictionary', 'the label is the meaning: address by parcel, price by product'],
+        ['a collection of the same kind of thing', 'a list', 'a list of robots, a list of numbers'],
+        ['one thing with several named details', 'a dictionary', 'a robot with a name and an energy'],
+        ['only "have I seen this?" matters', 'a set', 'duplicates vanish, membership is quick'],
+    ], 'Choosing a collection'),
+
     H2('Bit keeps records', 'bit'),
     P('''These missions are about data, not movement, so Bit stays put and **speaks**. Each one gives you data in the starter code and asks you to make Bit say something about it.'''),
     BITGRID('code-7-lookup', 'Mission 1: look up the address',
@@ -238,15 +247,6 @@ blocks = [
             'fleet = [\n    {"name": "Bit", "energy": 20},\n    {"name": "Pip", "energy": 7},\n    {"name": "Dot", "energy": 3},\n]\n\nfor robot in fleet:\n    if robot["energy"] < 10:\n        say(robot["name"])',
             'const fleet = [\n  { name: "Bit", energy: 20 },\n  { name: "Pip", energy: 7 },\n  { name: "Dot", energy: 3 },\n];\n\nfor (const robot of fleet) {\n  if (robot["energy"] < 10) {\n    say(robot["name"]);\n  }\n}',
             hint='A loop over `fleet`; inside it, `if robot["energy"] < 10:` then `say(robot["name"])`.', tools=['say']),
-
-    H2('List or dictionary?', 'choose'),
-    TABLE(['If you have...', 'Use', 'Because'], [
-        ['an ordered sequence, or order matters', 'a list', 'position is the meaning: the route, the queue, the lines of a file'],
-        ['things you look up by name or label', 'a dictionary', 'the label is the meaning: address by parcel, price by product'],
-        ['a collection of the same kind of thing', 'a list', 'a list of robots, a list of numbers'],
-        ['one thing with several named details', 'a dictionary', 'a robot with a name and an energy'],
-        ['only "have I seen this?" matters', 'a set', 'duplicates vanish, membership is quick'],
-    ], 'Choosing a collection'),
 
     H2('Practice', 'practice'),
     EX('code-7-ex-count-letters', 'Count the letters', 'py',
