@@ -3445,7 +3445,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "**Extended attributes.** An `@` after the permissions in `ls -l` means the file carries xattrs. `ls -l@` or `xattr -l file` lists them. The best known is `com.apple.quarantine`, which the browser attaches to downloads. `cp` keeps the attributes; a file rebuilt with `cat a > b` does not have them.",
+     "text": "**Extended attributes.** An `@` after the permissions in `ls -l` means the file carries xattrs. `ls -l@` or `xattr -l file` lists them. The best known is `com.apple.quarantine`, which the browser attaches to downloads. `com.apple.metadata:kMDItemWhereFroms` records the address a download came from. `cp` keeps the attributes; a file rebuilt with `cat a > b` does not have them.",
      "children": []
     },
     {
@@ -3457,7 +3457,7 @@
      "children": []
     },
     {
-     "text": "**System Integrity Protection (SIP).** Protects `/System`, `/usr` (except `/usr/local`), `/bin` and `/sbin` even from root. Check it with `csrutil status`. You will see `Operation not permitted` where `sudo` would normally work. Do not turn SIP off to work around a problem; the tools in this book never need it off.",
+     "text": "**System Integrity Protection (SIP).** Protects `/System`, `/usr` (except `/usr/local`), `/bin` and `/sbin` even from root. Check it with `csrutil status`. You will see `Operation not permitted` where `sudo` would normally work. Leave it on, and do not turn it off to work around a problem; the tools in this book never need it off.",
      "children": []
     },
     {

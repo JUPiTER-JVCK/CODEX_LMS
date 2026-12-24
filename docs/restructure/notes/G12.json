@@ -22,7 +22,13 @@
    "file": "data/base/computers.json",
    "old": "In [Python for networking](#py-net) the `struct` module's `!` format character means network byte order.",
    "new": "In Python, the [`struct` module](#formats/struct) converts both ways, and its `!` format character means network byte order.",
-   "why": "C36: struct is explained in formats now. The old link still works, so this is not needed to build. The last row of G12.csv (55526e8ebc50) belongs to this edit: append it only together with it."
+   "why": "Required. C36: struct is explained in formats now. Its ledger row is in follow_ledger."
+  },
+  {
+   "file": "chapters/ch_hack_09_web.py",
+   "old": "Allow-list a few types; decide the type **from the bytes** with one library; **re-encode** images (decode and write a fresh file, so anything the decoder skipped is gone); give the file a new random name with an extension you choose; store it outside the web root or on a separate domain that runs nothing; serve it with an explicit `Content-Type`, `X-Content-Type-Options: nosniff` and, for anything not meant to display inline, `Content-Disposition: attachment`; and extract archives only after checking every entry's path.",
+   "new": "Allow only a few types, re-encode what you accept, and serve it so that no browser guesses. [Strange Files](#sec-files/defence) gives the whole list of rules.",
+   "why": "Required. C18 (blueprint row, with audit/U06 'Decided after the sceptics'): the tip 'What a sound upload handler does' shrinks to two sentences and a link. Its points are in sec-files (defence, and zipslip for archive paths). A tip, not a locked box. Its ledger row is in follow_ledger."
   }
  ],
  "placements": {
@@ -62,14 +68,14 @@
    "file": "data/base/files.json",
    "place": "files/extra-macos-layers, the list, bullet 'Extended attributes.'",
    "old": "**Extended attributes.** An `@` after the permissions in `ls -l` means the file carries xattrs. `ls -l@` or `xattr -l file` lists them. The best known is `com.apple.quarantine`, which the browser attaches to downloads.",
-   "new": "**Extended attributes.** An `@` after the permissions in `ls -l` means the file carries xattrs. `ls -l@` or `xattr -l file` lists them. The best known is `com.apple.quarantine`, which the browser attaches to downloads. `cp` keeps the attributes; a file rebuilt with `cat a > b` does not have them.",
-   "why": "C35: the one thing system/mac-formats said about extended attributes that files did not. PR 55 moved this list within the file and did not change this text."
+   "new": "**Extended attributes.** An `@` after the permissions in `ls -l` means the file carries xattrs. `ls -l@` or `xattr -l file` lists them. The best known is `com.apple.quarantine`, which the browser attaches to downloads. `com.apple.metadata:kMDItemWhereFroms` records the address a download came from. `cp` keeps the attributes; a file rebuilt with `cat a > b` does not have them.",
+   "why": "C35: what system/mac-formats said about extended attributes that the bullet did not: the address a download came from, and that cp keeps them. PR 55 moved this list within the file and did not change this text."
   },
   {
    "file": "data/base/files.json",
    "place": "files/extra-macos-layers, the list, bullet 'System Integrity Protection (SIP).'",
    "old": "**System Integrity Protection (SIP).** Protects `/System`, `/usr` (except `/usr/local`), `/bin` and `/sbin` even from root. Check it with `csrutil status`. You will see `Operation not permitted` where `sudo` would normally work. Do not turn SIP off to work around a problem.",
-   "new": "**System Integrity Protection (SIP).** Protects `/System`, `/usr` (except `/usr/local`), `/bin` and `/sbin` even from root. Check it with `csrutil status`. You will see `Operation not permitted` where `sudo` would normally work. Do not turn SIP off to work around a problem; the tools in this book never need it off.",
+   "new": "**System Integrity Protection (SIP).** Protects `/System`, `/usr` (except `/usr/local`), `/bin` and `/sbin` even from root. Check it with `csrutil status`. You will see `Operation not permitted` where `sudo` would normally work. Leave it on, and do not turn it off to work around a problem; the tools in this book never need it off.",
    "why": "C35: taken from the SIP bullet of system/protections, which shrank to two sentences and a link. PR 55 moved this list within the file and did not change this text."
   },
   {
@@ -81,11 +87,20 @@
   }
  ],
  "locked": [],
- "errata": [],
+ "errata": [
+  {
+   "chapter": "formats",
+   "place": "polyglots",
+   "text": "E094: the tip is gone from formats/polyglots; hack-web/uploads still says from the bytes in the drawing."
+  },
+  {
+   "chapter": "codes",
+   "place": "lossy",
+   "text": "E096: gone, nothing left to correct; the sentence was left out."
+  }
+ ],
  "questions": [
-  "hack-web/uploads is not a chapter of G12. U06 wants its tip 'What a sound upload handler does' to shrink to two sentences and a link; every point of it is now in sec-files (rules 1 to 7 of defence, and zipslip for archive paths). Proposed text of the tip: 'Allow only a few types, re-encode what you accept, and serve it so that no browser guesses. [Strange Files](#sec-files/defence) gives the whole list of rules.' Who makes that change?",
-  "E094: the formats tip that said 'decide the type from its bytes' is gone, so sec-files ('do not guess the type') is the only rule left of the two in G12's chapters. The hack-web tip and the line 'one decision from the bytes' in the drawing above it still say the other. Should they follow sec-files?",
-  "sec-files stated 85 minutes and the formula gives 38 (36 before G12). The new value is written in, taking the exception of the blueprint. Is that right?",
+  "The drawing in hack-web/uploads still says 'one decision from the bytes' (E094), and G12 did not change it. Proposed line: 'the fix: one parser, re-encode, store outside the web root, serve with an explicit type and nosniff'.",
   "U06 item E2 (shrink the encodings in py-files) is not a row of the blueprint and was not done."
  ],
  "phase4": [
@@ -95,5 +110,10 @@
  "generated": [
   "python3.12 tools/sync_docs.py (lab table of docs/wiki: fmtanat and poster change places)",
   "python3.12 tools/add_v3_updates.py (hours on the welcome map, because study times changed: formats 80 to 145, py-net 90 to 138, sec-files 85 to 38 and others). It writes data/base/welcome.json, which PR 55 also edits."
+ ],
+ "follow_ledger": [
+  "item,kind,from,to,action,reason",
+  "55526e8ebc50,paragraph,computers/numbers,computers/numbers,merged,\"C36: same paragraph; its link leads to the home of struct\"",
+  "2525a8cc0c82,callout,hack-web/uploads,sec-files/defence,merged,\"C18: the tip shrinks to two sentences and a link; its rules are in sec-files/defence and zipslip; 'decide the type from the bytes' is not carried (E094)\""
  ]
 }

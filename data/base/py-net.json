@@ -1011,7 +1011,7 @@
   },
   {
    "t": "p",
-   "text": "Protocol headers are fixed layouts of integers, and the [`struct` module](#formats/struct) turns them into numbers and back. Network headers are big-endian, most significant byte first, so port 80 is `00 50`. Apple Silicon is little-endian, so Python's native packing would give `50 00`. Always start a wire format with `!`. A `!` format also turns off alignment padding, which is what you want for headers.",
+   "text": "Protocol headers are fixed layouts of integers, and the [`struct` module](#formats/struct) turns them into numbers and back. Network headers are big-endian, most significant byte first, so port 80 is `00 50`. Apple Silicon is little-endian, so Python's native packing would give `50 00`. Always start a wire format with `!`, which means network byte order. A `!` format also turns off alignment padding, which is what you want for headers.",
    "line": 450
   },
   {

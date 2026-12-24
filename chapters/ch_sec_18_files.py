@@ -10,7 +10,7 @@ blocks = [
     P('A picture arrives at your server. The name ends in `.png`, the first bytes say PNG, and it opens as a picture. It is also a ZIP archive with a program inside, and a web page. None of the three is broken. Each reader finds what it is looking for and ignores the rest. This chapter shows how such files come about, why they defeat so many checks, and what a check looks like that they do not defeat.'),
     P('The methods come from Ange Albertini, who has taken apart file formats for many years and published tools, posters and thousands of samples under the name Corkami. If you have not read [File Formats](#formats), start there.'),
     H2('A file has no type', 'type'),
-    P('No place in a file says for certain what it is: the name and the first bytes are only claims, as [File Formats](#formats/magic) showed. `file`, your browser, the mail scanner and the program that finally opens it may all disagree, and an attacker needs only two that do.'),
+    P('No place in a file says what it is: the name and the first bytes are only claims, as [File Formats](#formats/magic) showed. `file`, your browser, the mail scanner and the program that finally opens it may all disagree, and an attacker needs only two that do.'),
     TABLE(['A reader looks', 'Examples', 'So a foreign file can'], [
         ['at byte 0 and nowhere else', 'PNG, GIF, JPEG, ELF, WebAssembly', 'only be the host, not the guest'],
         ['somewhere in the first kilobyte', 'PDF', 'come first, if it is short'],
@@ -18,7 +18,7 @@ blocks = [
         ['at a fixed distance', 'TAR (257 bytes in), DICOM (128), ISO images (32 KB)', 'use the free space in front'],
         ['at anything that makes sense', 'HTML', 'be almost everywhere'],
     ]),
-    P('The same trap waits in forensics: a tool reports one type and misses the archive hidden inside the file or after it.'),
+    P('With uploads, a filter accepts `avatar.png` because it is a valid PNG, and the server later serves it as HTML or runs it as a script. The same trap waits in forensics: a tool reports one type and misses the archive hidden inside the file or after it.'),
     H2('Build one', 'build'),
     P('Every format has places that readers must skip: comments, private chunks, padding. That is where the guest goes. The lab does the byte work and then gives the finished file to real parsers. Download one and try your own programs on it.'),
     WIDGET('polybuild', files=FILES),

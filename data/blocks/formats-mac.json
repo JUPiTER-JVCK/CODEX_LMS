@@ -9,7 +9,7 @@
  },
  {
   "t": "p",
-  "text": "Much of macOS is built from a handful of file formats, some shared with every system and some its own. Four you meet all the time: **property lists** (settings, `launchd` jobs and the `Info.plist` inside every app), **universal binaries** (the `CA FE BA BE` files you just met), **xar** archives (every `.pkg` installer) and **.icns** icons (every app). Here is one of each, small enough to read whole.",
+  "text": "Much of macOS is built from a handful of file formats, some shared with every system and some its own. Four you meet all the time: **property lists** (settings, `launchd` jobs and the `Info.plist` inside every app), **universal binaries** (almost every program; the `CA FE BA BE` files you just met), **xar** archives (every `.pkg` installer) and **.icns** icons (every app). Here is one of each, small enough to read whole.",
   "line": 971,
   "_fmt": "mac-formats"
  },
