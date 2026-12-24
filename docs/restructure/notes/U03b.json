@@ -1,0 +1,99 @@
+{
+ "unit": "U03b",
+ "chapters": [
+  "code-decide",
+  "code-loops",
+  "code-funcs"
+ ],
+ "base": "38f610a",
+ "errata": {
+  "E060": "Done in BASE. The box was not touched.",
+  "E061": "Fixed in code-loops/next. The headings show it: py-flow has 'enumerate and zip', py-data has 'Comprehensions'. The link goes to #py-data/comprehensions.",
+  "E062": "Fixed in the checkpoint of code-funcs. Run again: Python 3.12 raises TypeError (unsupported operand type(s) for +: 'NoneType' and 'int'), Node 22 stores NaN and goes on. The question now says 'A Python function'; the explanation says what JavaScript does.",
+  "E063": "Fixed in code-funcs/params. Run again with Python 3.12 and Node 22: a list parameter that is appended to changes the list of the caller; a number parameter that gets a new value in the body does not change the box of the caller."
+ },
+ "errata_old_branch": {
+  "E347": "Fixed in code-loops/bit. In the source, code-4-lap has no 'more=' and so one map; code-4-corridor and code-4-trail have three maps each, all of different length.",
+  "E348": "Made true without changing which option is right: the wrong option is now 'It prints total, and the program carries on without an error', and the explanation says that total is printed first. Python 3.12 prints it, then raises TypeError."
+ },
+ "errata_new": [
+  "code-loops, checkpoint, first question: '`range(n)` always produces n values.' False for a negative n. Python 3.12: list(range(-2)) is []. Fixed in its own commit: 'For a whole number n of 0 or more, `range(n)` produces n values.' (The second reader of the old branch found it.)"
+ ],
+ "locked": [],
+ "later": [
+  [
+   "The hints of seven missions (code-3-pick, code-3-wall, code-4-corridor, code-4-trail, code-5-there-back, code-5-walk, code-5-return) give most of the solution in code. Decide whether a hint should stop earlier.",
+   "U03b, old branch"
+  ],
+  [
+   "The opening picture of code-loops shows roll(3), a command that Bit does not know. The one of code-hello shows roll(3) and deliver().",
+   "U03b, audit U03"
+  ]
+ ],
+ "later_dropped": [
+  "code-funcs/next linked async to js-deeper: Phase 3 has corrected it, the link goes to js-async."
+ ],
+ "placements": [],
+ "redirects": {},
+ "terms": [
+  "Proposal: 'counter' in code-loops says 'a variable that a loop adds to as it goes'. The countdown of the same chapter subtracts, and the text now says 'the box that keeps track of the rounds'. Better: 'a variable that keeps track of the rounds of a loop'. Not changed.",
+  "Explained in the text without a glossary entry: boundary (code-decide/elif), frame (code-funcs/define), return value (code-funcs/return)."
+ ],
+ "headings": {
+  "code-decide": {
+   "questions": "Comparisons: questions with yes/no answers",
+   "elif": "Several branches: elif and else if",
+   "logic": "Combining conditions: and, or, not",
+   "sensors": "Sensors: Bit looks before it steps"
+  },
+  "code-loops": {
+   "for": "The for loop: repeat a known number of times",
+   "while": "The while loop: repeat while something is true",
+   "total": "Accumulators: adding things up",
+   "nested": "Nested loops: loops inside loops"
+  },
+  "code-funcs": {
+   "define": "Defining and calling: define it, then call it",
+   "scope": "Scope: where boxes live",
+   "stack": "The call stack: functions that call functions"
+  }
+ },
+ "port": {
+  "kept": "Openings, definitions at first use, headings, range(1, 6) in the text, choosing a loop, the closings, needs, the answers to the old second reader.",
+  "dropped": [
+   "The three sections 'Common mistakes' (ID mistakes) and the pointer paragraph in code-funcs: ruling of the lead.",
+   "The heading 'Key terms and what comes next': the Bit chapters keep 'Where this goes next'.",
+   "Contractions and curly apostrophes: the approved pilot has none.",
+   "New wording of callouts and paragraphs that were clear already: Why loops exist, The same pattern, Why functions exist, A good habit, Why name a condition, the box on indentation, code-funcs/why, code-funcs/bit."
+  ],
+  "v2_hunks": "All hunks of v2 since the old base are still there: the terms block, off-by-one error and argument (function), local variable gone, the box of E060, the link to js-async."
+ },
+ "facts": {
+  "code-decide": [
+   "why, 'not' 2 to 1: 'You do not need to know where the walls are in advance' became 'works without your knowing in advance where the walls are'",
+   "if, 'twice' gone, 'two' new: there are two steppers, the old text told the reader to step through one program twice",
+   "elif, 5 new: the value 5 is now in the list to try, because the sentence asks what happens at exactly 5",
+   "new code energy < 10, if, else: examples of what the section shows; new 'not' and 'Two' in elif: the first sentence"
+  ],
+  "code-loops": [
+   "for, all new numbers and code: the paragraph on range(1, 6), run with Python 3.12 and Node 22; 'three times' is the loop of the stepper",
+   "for, #code-debug became #code-debug/offbyone, the section on that error",
+   "while, total: the sentences that lead to the table and the stepper, and what a neutral value is",
+   "bit, next, numbers 1, 2, 3: numbers of the missions",
+   "next, 'before' gone: 'Before long you will be reading a loop and a decision together' was late, Mission 3 has just asked for it",
+   "next, #py-data/comprehensions: E061",
+   "practice, 0: range(n) for n of 0 or more"
+  ],
+  "code-funcs": [
+   "return, new code print and console.log: the paragraph said 'The second line', now it names it",
+   "scope, 'only' new: 'Parameters exist only during their call'; Two became two",
+   "practice: E062, E348 and the note on ..."
+  ]
+ },
+ "not_run": [
+  "The missions were not solved by hand in the browser; their code, maps and checks are unchanged, and test/blocks.py has passed."
+ ],
+ "questions": [
+  "E348: is the new wording of the wrong option in the checkpoint of code-funcs right for Gotti? The right answer is the same, readers who have answered keep their result."
+ ]
+}
