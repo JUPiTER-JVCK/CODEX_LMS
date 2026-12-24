@@ -914,3 +914,4 @@ robots.txt,term,httpclient,hack-osint,changed,Task 3.5: each meaning of the term
 mcp,term,ai-agents,ai-mcp,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
 persistence,term,defend,defend,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
 dhcp snooping,term,hack-spoof,hack-spoof,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+9f63e88b765b,paragraph,httpclient/rules,httpclient/rules,merged,"Same paragraph, with the plain-http list added; it stood only in the glossary entry loopback"

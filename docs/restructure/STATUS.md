@@ -4,8 +4,9 @@
 
 - **Done:** Phases 0, 1 and 2, the redirects (Task 3.1) and the pilot G01 (Task 3.2). Gotti approved the pilot at Gate 3 on 23 December 2026.
 - **Done:** all the merges of Task 3.3, each group read a second time by another agent. Waves 1 and 2 are merged.
-- **Now:** the pull request of wave 3 (G07, G08, G12, G14, G15, G19, G20). It also holds the warning boxes Gotti approved.
-- **Next:** Task 3.5, only after Gotti says so.
+- **Done:** wave 3 (G07, G08, G12, G14, G15, G19, G20) and the warning boxes Gotti approved. PR 64 is merged. That ends Task 3.3.
+- **Now:** the pull request of Task 3.5: one card for each command, one definition for each term, and the snapshot `phase3.json`. It waits for Gotti.
+- **Next:** Phase 4, only after Gotti says so.
 
 ## Open
 
@@ -25,6 +26,8 @@ Still open:
 
 - `tools/restructure.py check` does not notice a checkpoint question lost from a chapter that is split, so compare the questions by their text.
 - `websites-before.txt` does not exist yet. It needs a normal computer and the old book: `git switch backup/pre-restructure`, then `python3.12 tools/chapters.py && python3.12 test/links.py --static --outside`. The output belongs in `docs/restructure/websites-before.txt` on `restructure/v2`.
+- Two words with the same meaning still have an entry each, so that a reader finds either: `venv` and "virtual environment", "TTFB" and "time to first byte".
+- K7, the sceptic's move of the `sqlite3` card from `cookies/forensics` to `sql/model`, is in no task of the plan and is not done.
 
 ## Where Phase 2 differs from the text of the plan
 
