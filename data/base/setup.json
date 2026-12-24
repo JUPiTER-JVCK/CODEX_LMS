@@ -4,7 +4,7 @@
  "sub": "Terminal, zsh, Homebrew, Python, PyCharm and the ~/lab practice folder",
  "part": "start",
  "num": "",
- "time": 75,
+ "time": 80,
  "level": "basics",
  "goals": [
   "Configure Terminal and confirm that the shell is zsh",
@@ -12,6 +12,17 @@
   "Install the networking and text tools the book uses with one brew command",
   "Install PyCharm, create a first project with its own virtual environment and run its main.py",
   "Create ~/lab with the Lab Kit and fill in My Values from your own network"
+ ],
+ "needs": [
+  "welcome"
+ ],
+ "summary": [
+  "Terminal is the window, and zsh is the shell inside it that reads what you type.",
+  "The shell looks for a program in the folders of `PATH`, from left to right, and runs the first match.",
+  "Homebrew keeps its tools in `/opt/homebrew` on Apple Silicon. One line in `~/.zprofile` puts them on the `PATH` of every new Terminal window.",
+  "`brew install NAME` installs a command-line tool and `brew install --cask NAME` an application. Never put `sudo` in front.",
+  "Use Homebrew's Python and leave Apple's alone. Packages go into a virtual environment, not into Homebrew's Python.",
+  "The Lab Kit creates `~/lab` and does nothing if that folder already exists. My Values puts your own addresses into the commands of the book."
  ],
  "file": "01-setup.gm",
  "blocks": [
@@ -22,7 +33,7 @@
   },
   {
    "t": "p",
-   "text": "Plan for about 75 minutes with the exercises; some of that is waiting for downloads. Open this page next to Terminal so you can copy commands across. Where a step needs your administrator password, Terminal prints no characters while you type it. That is normal, not a freeze.",
+   "text": "Plan for about 80 minutes with the exercises; some of that is waiting for downloads. Open this page next to Terminal so you can copy commands across. Where a step needs your administrator password, Terminal prints no characters while you type it. That is normal, not a freeze.",
    "line": 15
   },
   {
@@ -220,7 +231,7 @@
   },
   {
    "t": "p",
-   "text": "macOS ships without a compiler (the program that turns source code into a program the Mac can run), without `git` and without `make`. Apple packages those as the **Command Line Tools** (CLT), a roughly one to two gigabyte download that includes `clang`, `git`, `make` and the system headers. You do not need the full Xcode app, which is many times larger.",
+   "text": "With the shell confirmed, it is time for the tools it will run. macOS ships without a compiler (the program that turns source code into a program the Mac can run), without `git` and without `make`. Apple packages those as the **Command Line Tools** (CLT), a roughly one to two gigabyte download that includes `clang`, `git`, `make` and the system headers. You do not need the full Xcode app, which is many times larger.",
    "line": 112
   },
   {

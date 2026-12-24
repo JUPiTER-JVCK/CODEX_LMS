@@ -13,6 +13,14 @@
   "Read an error message and a man page without panic",
   "Apply the two golden rules before running any command"
  ],
+ "summary": [
+  "Every chapter runs the same loop: read one concept, type the examples, break something on purpose, fix it, and build something small.",
+  "In a transcript you type what stands after `$ `. A yellow chip stands for a value of your own, and the copied command uses it.",
+  "An error message says who complained, what it tried to do and why it failed. Change one thing at a time and run it again.",
+  "`man NAME` opens the manual page of a command. In its SYNOPSIS, square brackets mark what is optional, a bar separates alternatives, and dots mean that more may follow.",
+  "Never run what you do not understand. `echo` in front of a command shows the arguments it would receive.",
+  "Look first, and practise destructive commands only on files inside `~/lab`."
+ ],
  "file": "00-welcome.gm",
  "blocks": [
   {
@@ -702,7 +710,7 @@
   },
   {
    "t": "p",
-   "text": "Every standard command ships with a manual page. It is the authoritative description of what the command does on *your* system, which matters on macOS because its tools come from BSD, one branch of the Unix family, and differ from the GNU versions, the ones on most Linux systems, that most online examples assume. Open a page with `man`:",
+   "text": "An error message tells you what went wrong. The manual tells you what would have been right: every standard command ships with a manual page. It is the authoritative description of what the command does on *your* system, which matters on macOS because its tools come from BSD, one branch of the Unix family, and differ from the GNU versions, the ones on most Linux systems, that most online examples assume. Open a page with `man`:",
    "line": 206
   },
   {
