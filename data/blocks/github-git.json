@@ -2,7 +2,7 @@
  {
   "t": "h",
   "level": 2,
-  "text": "Version control with git",
+  "text": "Version control with Git",
   "id": "git",
   "line": 432
  },
@@ -25,7 +25,7 @@
  },
  {
   "t": "p",
-  "text": "Tell git who you are once, with your own name in place of `Your Name`. These values go into every commit you make:",
+  "text": "Tell Git who you are once, with your own name in place of `Your Name`. These values go into every commit you make:",
   "line": 456
  },
  {
@@ -249,7 +249,7 @@
  },
  {
   "t": "p",
-  "text": "When two branches change the same line, git cannot decide, so it writes both versions into the file between markers and stops. Everything above `=======` is your branch (`HEAD`), everything below is the incoming branch. This holds for `git merge`. A **rebase**, which replays your commits on top of another branch, swaps the sides: `HEAD` is the branch you rebase onto, and your own commit is below.",
+  "text": "When two branches change the same line, Git cannot decide, so it writes both versions into the file between markers and stops. Everything above `=======` is your branch (`HEAD`), everything below is the incoming branch. This holds for `git merge`. A **rebase**, which replays your commits on top of another branch, swaps the sides: `HEAD` is the branch you rebase onto, and your own commit is below.",
   "line": 819
  },
  {
@@ -276,7 +276,7 @@
     "children": []
    },
    {
-    "text": "`git add check.zsh` to mark it resolved, then `git commit` (git pre-fills the merge message).",
+    "text": "`git add check.zsh` to mark it resolved, then `git commit` (Git pre-fills the merge message).",
     "children": []
    },
    {

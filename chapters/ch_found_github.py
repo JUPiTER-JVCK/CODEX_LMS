@@ -33,7 +33,7 @@ blocks = [
     H2('Local or on GitHub: where does a change live?', 'places-and-pointers'),
     P("So far the remote could be a folder on your own disk. From here on it is a repository on GitHub, and other people read it."),
     P('Open a catalogue in your editor and fix a misspelt heading. Then ask a teammate to look at the repository on GitHub. They still see the old heading. Save the file, stage it and make a commit. They refresh the page. Still the old heading. Which of those actions contacted GitHub?'),
-    P('Start by drawing two boxes, one for your computer and one for the shared repository. Inside your box draw the three places from [Version control with git](#github/git): the working tree, the staging area (also called the index) and the local repository. A perfectly usable project history can exist inside that first box while the computer is offline.'),
+    P('Start by drawing two boxes, one for your computer and one for the shared repository. Inside your box draw the three places from [Version control with Git](#github/git): the working tree, the staging area (also called the index) and the local repository. A perfectly usable project history can exist inside that first box while the computer is offline.'),
     TABLE(['Action', 'Where the corrected title now exists'], [
         ['Save in editor', 'Working tree'],
         ['Stage the file', 'Working tree and staging area'],
@@ -308,8 +308,8 @@ blocks = [
 ]
 
 CHAPTER = chapter('github', 'Git and GitHub',
-                  'Keep the history of your work with git, then take a commit through review and repeatable checks on GitHub', 'thinking', 110,
-                  ['Track your work in a git repository with branches, merges and a remote', 'Resolve a merge conflict', 'Set up a fork and identify base and head', 'Read review and merge rules', 'Trace a workflow run'],
+                  'Keep the history of your work with Git, then take a commit through review and repeatable checks on GitHub', 'thinking', 110,
+                  ['Track your work in a Git repository with branches, merges and a remote', 'Resolve a merge conflict', 'Set up a fork and identify base and head', 'Read review and merge rules', 'Trace a workflow run'],
                   blocks, [('repository', 'A folder under version control, holding your files and their full history in a hidden .git directory'),
                            ('commit', 'A saved snapshot of the staged files with a message, author and pointer to its parent'),
                            ('branch (Git)', 'A movable label pointing at a commit, used to develop changes in parallel'),
