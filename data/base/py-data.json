@@ -30,7 +30,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "[Python Control Flow](#py-flow) ended with a script that chose, repeated and returned values. Those values now need somewhere to live. Programs are mostly data moving between containers: a list of log lines becomes a dict of counts, which becomes a ranked list, which becomes a report. Picking the right container decides whether the code is three lines or thirty, and whether it is fast or crawls on a million records. In this chapter you will learn the five built-in containers, the comprehension syntax that builds them, the sorting tools, and the `collections` module that adds counting and grouping. The examples use requests, ports and ping times as ordinary records; the networking chapters explain those fields later. You finish by writing the analysis core of `loganalyzer.py`.",
+   "text": "[Python Control Flow](#py-flow) ended with a script that chose, repeated and returned values. Those values now need somewhere to live. Programs are mostly data moving between containers: a list of log lines becomes a dict of counts, which becomes a ranked list, which becomes a report. Picking the right container decides whether the code is three lines or thirty, and whether it is fast or crawls on a million records. In this chapter you will learn the five built-in containers, the comprehension syntax that builds them, the sorting tools, and the `collections` module that adds counting and grouping. The examples use requests per IP, ports per host, ping times and two inventories to merge, as ordinary records; the networking chapters explain those fields later. You finish by writing the analysis core of `loganalyzer.py`.",
    "line": 14
   },
   {
