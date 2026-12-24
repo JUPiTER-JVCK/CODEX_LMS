@@ -112,8 +112,8 @@ blocks = [
     H2('Run 2: two parcels', 'run2'),
     P('''One delivery works, so do it again. Bit can only carry **one** parcel at a time, so with two parcels it has to make two trips.
     The trip is the same each time, which is a loop: *repeat the delivery twice*. This is the moment [Loops](#code-loops) and
-    [Functions](#code-funcs) pay off: the program for two parcels is the one for a single parcel with a `for` around it and one more
-    turn. For ten parcels you would change only the number.'''),
+    [Functions](#code-funcs) pay off: the program for two parcels is the one for a single parcel with a `for` around it and one
+    thing more, which you will find when the second trip starts. For ten parcels you would change only the number.'''),
     BITGRID('code-10-run2', 'Run 2: two parcels',
             'Deliver both parcels. Bit carries one at a time. After each delivery Bit stands on the dock facing the corridor again, so each trip starts the same way. On some maps the parcels are next to each other.',
             '''
@@ -277,4 +277,4 @@ CHAPTER = chapter('code-capstone', 'Capstone: Bit’s Delivery Run',
                            'A `while` loop with a sensor works on a corridor of any length, a `for` loop repeats a whole trip, and small functions such as `walk(n)` keep the program short.',
                            'A report needs no robot: a class keeps the deliveries, a dictionary counts them by status, and a test checks the counts.',
                            'When a run goes wrong, step through it and find the first step that differs from what you predicted.',
-                           'The same few ideas return in the shell, in Python and in JavaScript under other spellings.'])
+                           'Most of these ideas were already in the shell, and all of them come back in the Python and JavaScript chapters.'])

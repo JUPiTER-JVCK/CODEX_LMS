@@ -4,8 +4,7 @@ blocks = [
     P('''Boxes, decisions, loops, functions, lists and dictionaries: your programs now have enough parts for things to go wrong in
     interesting ways. You are in good company. Every programmer, from a first-week beginner to the person who wrote the language,
     spends a large part of their time looking at code that does not do what they expected.'''),
-    P('''A flaw in a program is called a **bug**, a word that is older than computers, and finding and fixing bugs is called **debugging**.
-    It is not a sign of failure. It is the job. The good news is that debugging is a skill with a method, and Bit's world (where a
+    P('''The word *bug* for a flaw is older than computers, and finding and fixing bugs is called **debugging**. It is not a sign of failure. It is the job. The good news is that debugging is a skill with a method, and Bit's world (where a
     mistake makes a robot roll into a wall) is a gentle place to learn it.'''),
 
     H2('Debugging: why it is never "the computer is wrong"', 'why'),
@@ -61,8 +60,8 @@ blocks = [
           3: 'Add `n` to the total: now {total}.', 4: 'The program prints 10. The right answer is 15. The computer did exactly what it was told; the instructions were one number short.'}),
 
     H2('Reading an error message', 'read'),
-    P('''The stepper marked the line in red and showed you one sentence about it. That sentence is the end of a longer **error message**.
-    The whole message looks like noise at first, and it is the most useful clue you will ever get. It has a fixed structure, and
+    P('''The stepper marked the line in red and showed you the heart of the **error message**: the kind of error, and what could not be
+    found. The whole message looks like noise at first, and it is the most useful clue you will ever get. It has a fixed structure, and
     once you know where to look it takes a few seconds to read. Here is the runtime error from above as Python prints
     it, except that the path of the file is cut down to its name:'''),
     TEXT('''
@@ -76,12 +75,12 @@ blocks = [
                                        ('File "bit.py", line 3', 'which file and which line: **start looking here**'),
                                        ('in <module>', 'the line stands in the main part of the program; if it stood inside a function, the name of the function would be here'),
                                        ('print("Left:", enrgy)', 'the line itself, copied from your code'),
-                                       ('^^^^^', 'the part of the line that Python could not deal with'),
+                                       ('^^^^^', 'the part of the line that Python could not deal with; other errors may show `~` beside it'),
                                        ('NameError', 'the **kind** of error'),
                                        ("name 'enrgy' is not defined", 'the explanation, in words'),
                                        ("Did you mean: 'energy'?", 'a guess at what you wanted, when Python knows a similar name')]),
     P('''**Read from the bottom up.** The last line tells you *what* went wrong. The lines above it tell you *where*: the file, the line
-    number and the code itself, with `^^^^^` under the spot. When you run Python on this page the message is shorter. The file is called
+    number and the code itself, with `^^^^^` under the spot. When you run Python on this page, the message of a runtime error is shorter. The file is called
     `<your code>`, and the copy of the line and the `^^^^^` are missing, so use the line number to find the place in your code.'''),
     P('''JavaScript gives the same information in a different order. Shortened to the two lines that matter:'''),
     TEXT('''
@@ -89,8 +88,9 @@ blocks = [
              at bit.js:3:22
          '''),
     P('''Here the explanation comes first and the place after it. The two numbers behind the file name are the line and the character in
-    the line where the unknown name starts: line 3, character 22.'''),
-    P('''In both languages the first word names the kind of error. A few of them come back again and again:'''),
+    the line where the unknown name starts: line 3, character 22. When you run JavaScript on this page you see only `Uncaught ReferenceError: enrgy is not defined`,
+    without a place, so look for the name in your code.'''),
+    P('''In both languages the kind of error stands directly before the explanation. A few kinds come back again and again:'''),
     TABLE(['Python', 'JavaScript', 'Usually means'], [
         ['`NameError`', '`ReferenceError`', 'a typo, or a name used before it was created'],
         ['`TypeError`', '`TypeError`', 'a value of the wrong type: adding text to a number (Python), calling something that is not a function'],
@@ -102,7 +102,7 @@ blocks = [
     ], 'The errors you will meet most'),
     P('''Look at the brackets in the JavaScript column. In those cases JavaScript reports no error at all: it carries on, with the value
     shown if there is one. What stops a Python program with a message can be a logic bug in JavaScript.'''),
-    CALLOUT('tip', 'Copy the message exactly', '''When you ask anyone for help, including a search engine, paste the **last line of the error** (the kind and the explanation) and the **line it points at**. "It doesn't work" cannot be answered; `NameError: name 'enrgy' is not defined` takes five seconds. Often, writing it
+    CALLOUT('tip', 'Copy the message exactly', '''When you ask anyone for help, including a search engine, paste the **last line of the error** (the kind and the explanation) and the **line it points at**. "It doesn't work" cannot be answered; `NameError: name 'enrgy' is not defined. Did you mean: 'energy'?` takes five seconds. Often, writing it
     down is enough to see the problem yourself.'''),
 
     H2('The off-by-one error', 'offbyone'),

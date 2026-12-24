@@ -16,16 +16,28 @@
  },
  "errata_new": [
   {
-   "place": "code-capstone/job, table",
-   "text": "The row on loops says \"walk until the wall; repeat for each parcel\". None of the three runs walks until the wall: runs 1 and 2 stop on on_parcel() and on_dock(), run 3 counts. Read in the reference solutions. Suggested: \"walk until Bit is on the parcel; repeat for each parcel\"."
+   "place": "code-capstone/job, table, row on loops",
+   "text": "\"walk until the wall; repeat for each parcel\": none of the three runs does that. Runs 1 and 2 stop on on_parcel() and on_dock(), run 3 counts.",
+   "status": "fixed",
+   "how": "Read in the reference solutions, mission texts and hints; confirmed by the second reader (walking to the wall would also solve run 1, but the text never asks for it)."
   },
   {
-   "place": "code-capstone/job, table",
-   "text": "The row on boxes says \"keeping the number of trips, the energy, a count\". No run and no step of the project keeps the energy in a variable. Read in the reference solutions. Minor."
+   "place": "code-capstone/job, table, row on boxes",
+   "text": "\"keeping the number of trips, the energy, a count\": no solution, reference program or project step keeps the energy in a variable.",
+   "status": "fixed",
+   "how": "Read in the chapter; confirmed by the second reader."
+  },
+  {
+   "place": "code-capstone/project, step 3",
+   "text": "The step asks for a test that an empty list gives an empty dictionary, also with console.assert. In JavaScript summary([]) === {} is false for a correct function, and nothing in the chapter said so.",
+   "status": "fixed",
+   "how": "Run with Node 22.24. The step now says why and compares JSON.stringify of both sides, with the keys in the same order."
   },
   {
    "place": "code-debug, caption of the opening picture (data/placements.json, art)",
-   "text": "\"Everything went well until line 4. The message names the line, the kind of error and the word that was wrong.\" True of the picture (a KeyError), but the first error in the text is a NameError in line 3. Noted in the audit U03 already; the file is the lead's."
+   "text": "\"Everything went well until line 4.\" True of the picture (a KeyError), but the first error in the text is a NameError in line 3.",
+   "status": "not fixed",
+   "how": "The file is the lead's."
   }
  ],
  "locked": [],
@@ -50,19 +62,22 @@
   "code-debug/offbyone, loop, tests, new numbers": "They point back to the stepper (4 instead of 5), to step 4 of the list, and to the 10 the call should give",
   "code-debug/tests, new \"only\" and \"not\"": "E068",
   "code-capstone/run1, new codes": "The sensors and commands that were only in the hint are explained; read in src/ws-code-d-grid.js",
-  "code-capstone/run2, new number and \"only\"": "\"For ten parcels you would change only the number\", that is, the number in range()",
+  "code-capstone/run2, new number and \"only\"": "\"For ten parcels you would change only the number\", that is, the number in range(); \"one\" thing more is the turn_around() of the hint",
   "code-capstone/run3, new \"only\" and \"not\"": "One map, and which lines the limit of 20 leaves out; read in src/ws-code-d-grid.js (maxLines)",
   "code-capstone/project, missing links": "The same chapters, now with the section: #code-dicts/count, #code-dicts/nested, #py-errors/raise",
   "code-capstone/practice, missing links and \"after\"": "The closing paragraph moved to the last section",
   "code-capstone/practice, missing \"twice\"": "E057",
-  "length": "No section lost more than 10% of its words (counted against the base, 38f610a). practice in code-capstone is 5% shorter, because its closing paragraph stands under next now"
+  "length": "No section lost more than 10% of its words (counted against the base, 38f610a). practice in code-capstone is 5% shorter, because its closing paragraph stands under next now",
+  "code-capstone/job, table": "The two corrected rows",
+  "code-capstone/project, step 3, new code": "summary([]) === {} and JSON.stringify: the new erratum",
+  "code-debug/read, new \"only\" and code": "What the page shows for JavaScript, tried in the page"
  },
  "not_run": [
   "npm test and test/links.py: left to the lead for the whole book",
   "The error messages were not tried on a Mac or in Safari and Firefox"
  ],
  "questions": [
-  "Study time of code-capstone: the formula gives 60 minutes (it was 70). It leaves projects out, and the project in the chapter states 60 minutes of its own. The reader sees both numbers, but the head of the chapter looks short.",
-  "The heading of the last section of code-capstone was \"Where to go next\" and is \"Where this goes next\" now, as in the other Bit chapters. Its ID is still next."
- ]
+  "Answered by the lead: the time of code-capstone stays at the formula's 60 minutes, and the heading \"Where this goes next\" is right."
+ ],
+ "second_reader": "R1 to R12 are answered at the end of docs/restructure/changes/U03d.md. R8 is kept, all others are fixed."
 }
