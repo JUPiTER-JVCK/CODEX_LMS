@@ -50,8 +50,9 @@ blocks = [
     P('''A function that always does the identical thing is limited. `move()` moves one square, but what if you wanted to walk *n*
     squares? A function can receive values. In the definition, the names in the brackets are its **parameters**: placeholder boxes
     that do not hold anything yet.'''),
-    P('''In the call, the values you put in the brackets are the **arguments**, and they are copied into those boxes
-    for the length of the call. Watch the boxes `robot` and `energy` appear inside the function, with different contents each time.'''),
+    P('''In the call, the values you put in the brackets are the **arguments**. When the call starts, each parameter receives the
+    value of the matching argument. From then on the parameter is an ordinary box that belongs to the call: the function can read
+    it or put a new value in it, and the box disappears when the call ends. Watch the boxes `robot` and `energy` appear inside the function, with different contents each time.'''),
     STEP('Calling with different values',
          '''
          def announce(robot, energy):
