@@ -13,6 +13,14 @@
   "Read an error message and a man page without panic",
   "Apply the two golden rules before running any command"
  ],
+ "summary": [
+  "Every chapter runs the same loop: read one concept, type the examples, break something on purpose, fix it, and build something small.",
+  "In a transcript you type what stands after `$ `. A yellow chip stands for a value of your own, and the copied command uses it.",
+  "An error message says who complained, what it tried to do and why it failed. Change one thing at a time and run it again.",
+  "`man NAME` opens the manual page of a command. In its SYNOPSIS, square brackets mark what is optional, a bar separates alternatives, and dots mean that more may follow.",
+  "Never run what you do not understand. `echo` in front of a command shows the arguments it would receive.",
+  "Look first, and practise destructive commands only on files inside `~/lab`."
+ ],
  "file": "00-welcome.gm",
  "blocks": [
   {
@@ -22,7 +30,7 @@
   },
   {
    "t": "p",
-   "text": "You do not need prior experience with the shell or with programming. You do need patience with error messages, because the fastest way to learn a system is to poke it, watch it complain, and work out why. This chapter saves you hours later: how the page behaves, how the book is organized, and the habits that keep experiments safe.",
+   "text": "You do not need prior experience with the shell or with programming. You do need patience with error messages, because the fastest way to learn a system is to poke it, watch it complain, and work out why. This chapter saves you hours later. It shows how the page behaves, how the book is organised, how to read an error message and a manual page, and which habits keep experiments safe.",
    "line": 15
   },
   {
@@ -90,7 +98,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "The loop",
+   "text": "The learning loop",
    "id": "loop",
    "line": 33
   },
@@ -114,11 +122,11 @@
      "children": []
     },
     {
-     "text": "**Type** the examples instead of pasting them whenever you can. Your fingers learn syntax that your eyes only recognize, and typos teach you what error messages look like.",
+     "text": "**Type** the examples instead of pasting them whenever you can. Your fingers learn syntax that your eyes only recognise, and typos teach you what error messages look like.",
      "children": []
     },
     {
-     "text": "**Break** it: remove a quote, misspell a flag, point a command at a file that does not exist. You are looking for the shape of the failure.",
+     "text": "**Break** it: remove a quote, misspell an option, point a command at a file that does not exist. You are looking for the shape of the failure.",
      "children": []
     },
     {
@@ -126,7 +134,7 @@
      "children": []
     },
     {
-     "text": "**Build** something small that uses the idea: a one-liner, a script, a function. The projects at the end of chapters are those builds, and they accumulate into the capstone.",
+     "text": "**Build** something small that uses the idea: a single command line, a script, a function. The projects at the end of chapters are those builds, and they accumulate into the capstone.",
      "children": []
     }
    ],
@@ -139,7 +147,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Reading a command and understanding a command are different skills. Typing forces you to notice every character: the quote that must match, the space that must exist, the flag that comes before the argument. Recognition is what you get from reading; recall is what you need at a prompt, and recall comes from production.",
+     "text": "Reading a command and understanding a command are different skills. Typing forces you to notice every character: the quote that must match, the space that must exist, the option that comes before the argument. Reading teaches you to recognise a command when you see it. At a prompt you have to recall it with nothing in front of you, and that comes from producing it yourself.",
      "line": 1
     }
    ],
@@ -191,13 +199,13 @@
      "Press Run, edit the code, press Run again"
     ],
     [
-     "Color-coded tokens in a command breakdown",
-     "An *anatomy* block: each part of a command has its own color",
+     "Colour-coded pieces of a command",
+     "An *anatomy* block: each part of a command (a *token*) has its own colour",
      "Hover a token to see which explanation belongs to it"
     ],
     [
      "**Command card**",
-     "A reference entry: summary, how it works, flags, examples, pipe examples, traps",
+     "A reference entry: summary, how it works, options, examples, pipe examples, traps",
      "Skim it first, return to it when you need the detail"
     ],
     [
@@ -207,7 +215,7 @@
     ],
     [
      "Checkpoint",
-     "Four to eight questions with explanations",
+     "Usually three to eight questions with explanations",
      "Answer from memory; the explanation matters more than the score"
     ],
     [
@@ -278,7 +286,7 @@
   },
   {
    "t": "p",
-   "text": "You type `cd ~/lab` and `head -3 users.csv`. The `$` stands for your shell prompt and is never part of the command. The output above was produced by the simulator that powers the practice terminal, so it matches what the lab files give you on your own Mac. Blocks labelled *sample output* come from a real machine of the kind you use, but the addresses and numbers will differ from yours.",
+   "text": "In a transcript like this one you would type `cd ~/lab` and `head -3 users.csv`. The `$` stands for your shell prompt and is never part of the command. The folder `~/lab` is not on your Mac yet: [Setting Up Your Lab](#setup/lab) creates it, so for now only read the example. Its output was produced by the simulator that powers the practice terminal, so it matches what the lab files give you on your own Mac. Blocks labelled *sample output* come from a real machine of the kind you use, but the addresses and numbers will differ from yours.",
    "line": 92
   },
   {
@@ -315,7 +323,7 @@
   },
   {
    "t": "p",
-   "text": "Some values, such as your IP address, gateway and interface name, are best asked of your Mac: the **My Values** tool in [Setting up your lab](#setup/myvalues) fills them in from the output of a short command, and you will meet it again in [See your own network](#net-local).",
+   "text": "Some values, such as your IP address, gateway and interface name, are best asked of your Mac: the **My Values** tool in [Setting Up Your Lab](#setup/myvalues) fills them in from the output of a short command, and you will meet it again in [See Your Own Network](#net-local).",
    "line": 105
   },
   {
@@ -327,7 +335,7 @@
   },
   {
    "t": "p",
-   "text": "Python examples marked with a **Run** button execute right here. They cannot open network sockets or read your real files, which is why the networking programs later in the book run in your own Terminal and PyCharm instead. For everything else the in-page runner is the quickest way to test an idea.",
+   "text": "Python examples marked with a **Run** button execute right here. They cannot open network sockets (the connections through which programs talk to other machines) or read your real files, which is why the networking programs later in the book run in your own Terminal and PyCharm instead. For everything else the in-page runner is the quickest way to test an idea.",
    "line": 111
   },
   {
@@ -352,7 +360,7 @@
   },
   {
    "t": "p",
-   "text": "When a command has several parts, an anatomy block names each part. Tokens are joined into one command line in the same order you would type them:",
+   "text": "When a command has several parts, an anatomy block names each part. The parts are called **tokens**, and together they make one command line, in the order in which you would type them:",
    "line": 125
   },
   {
@@ -376,7 +384,7 @@
   },
   {
    "t": "p",
-   "text": "Almost every command you will type has this shape: a **program name**, then **options** that change its behavior, then **arguments** that say what to act on. Chapter [zsh basics](#zsh-basics) takes that apart properly.",
+   "text": "Almost every command you will type has this shape: a **program name**, then **options** that change its behaviour, then **arguments** that say what to act on. [zsh Fundamentals](#zsh-basics) takes that apart properly.",
    "line": 133
   },
   {
@@ -567,7 +575,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The minimum path to useful skills is Welcome, Setup, [Streams, redirection and pipes](#pipes), the [Text-processing toolkit](#text), [See your own network](#net-local), and [Troubleshooting](#troubleshoot). Everything else deepens those.",
+     "text": "The minimum path to useful skills at the command line and on your network is this chapter, [Setting Up Your Lab](#setup), [Streams, Redirection & Pipes](#pipes), [The Text-Processing Toolkit](#text), [See Your Own Network](#net-local) and [Troubleshooting a Network](#troubleshoot). It leaves out programming; for that, add the ten chapters that begin with [Meet Bit: Your First Program](#code-hello).",
      "line": 1
     }
    ],
@@ -605,7 +613,7 @@
      "children": []
     },
     {
-     "text": "**Check the obvious**: typos, quotes, current directory (`pwd`), spelling of the file name (`ls`).",
+     "text": "**Check the obvious**: typos, quotes, the folder you are in (`pwd`), spelling of the file name (`ls`).",
      "children": []
     },
     {
@@ -617,7 +625,7 @@
      "children": []
     },
     {
-     "text": "**Check the exit status** with `echo $?` when a command prints nothing and you still suspect it failed. Zero means success; anything else means failure. The next chapters explain why.",
+     "text": "**Check the exit status** with `echo $?` when a command prints nothing and you still suspect it failed. The exit status is a number that every command leaves behind when it ends. Zero means success; anything else means failure. [Streams, Redirection & Pipes](#pipes/control) explains it.",
      "children": []
     }
    ],
@@ -638,8 +646,8 @@
    "rows": [
     [
      "`zsh: command not found: foo`",
-     "zsh searched every folder in `PATH` and found no program called `foo`",
-     "Check spelling; `echo $PATH`; is the tool installed (see [Setting up your lab](#setup))?"
+     "zsh searched every folder in `PATH`, its list of places to look for programs, and found none called `foo`",
+     "Check spelling; `echo $PATH`; is the tool installed (see [Setting Up Your Lab](#setup))?"
     ],
     [
      "`No such file or directory`",
@@ -649,21 +657,21 @@
     [
      "`Permission denied`",
      "The file exists but your user may not read, write or execute it",
-     "`ls -l` to read the permission bits (chapter [Files and permissions](#files))"
+     "`ls -l` to read the permission bits (see [Files, Folders & Permissions](#files))"
     ],
     [
      "`Operation not permitted`",
-     "A macOS protection (SIP or a privacy permission) blocked the action, even for `sudo`",
+     "Usually a macOS protection (SIP or a privacy permission) blocked the action, even for `sudo`",
      "Check Terminal's access under System Settings > Privacy & Security"
     ],
     [
      "`zsh: no matches found: *.xyz`",
-     "zsh tried to expand a wildcard, nothing matched, and zsh treats that as an error",
+     "zsh tried to replace a wildcard such as `*` by the file names that match it, nothing matched, and zsh treats that as an error",
      "Quote the pattern if you want it passed literally: `'*.xyz'`"
     ],
     [
      "`usage: ...` after a complaint about an option",
-     "BSD tools on macOS print their usage line when you give an unknown flag",
+     "The BSD tools on macOS print their usage line when you give an unknown option",
      "Read the usage line, then `man <command>`"
     ],
     [
@@ -702,7 +710,7 @@
   },
   {
    "t": "p",
-   "text": "Every standard command ships with a manual page. It is the authoritative description of what the command does on *your* system, which matters on macOS because its tools come from BSD and differ from the GNU versions that most online examples assume. Open a page with `man`:",
+   "text": "An error message tells you what went wrong. The manual tells you what would have been right: every standard command ships with a manual page. It is the authoritative description of what the command does on *your* system, which matters on macOS because its tools come from BSD and differ from the GNU versions that most online examples assume. BSD is one branch of the Unix family; the GNU versions are the ones on most Linux systems. Open a page with `man`:",
    "line": 206
   },
   {
@@ -714,7 +722,7 @@
   },
   {
    "t": "p",
-   "text": "The page opens in a pager (`less`), so you navigate it with these keys:",
+   "text": "The page opens in a pager (`less`), a program that shows long text one screen at a time. You move through it with these keys:",
    "line": 212
   },
   {
@@ -758,7 +766,7 @@
   },
   {
    "t": "p",
-   "text": "A page is organized into fixed sections. The two you will use most are **SYNOPSIS** (the shape of a valid command line) and **DESCRIPTION** (every flag, in BSD pages). **EXAMPLES**, **EXIT STATUS** and **SEE ALSO** are worth a glance. Read the synopsis as a grammar:",
+   "text": "A page is organised into fixed sections. The two you will use most are **SYNOPSIS** (the shape of a valid command line) and **DESCRIPTION** (every option, in BSD pages). **EXAMPLES**, **EXIT STATUS** and **SEE ALSO** are worth a glance. Read the synopsis as a grammar:",
    "line": 225
   },
   {
@@ -949,7 +957,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Search results from the web usually assume GNU tools, whose man pages describe flags that macOS does not have (`sed -i` without an argument, `grep -P`, `date -d`, `stat -c`, `ps --sort`). Always confirm a flag in `man` on your own Mac. When the book knows of a difference, it says so in a callout like this one.",
+     "text": "Search results from the web usually assume GNU tools, whose man pages describe options that macOS does not have (`sed -i` without an argument, `grep -P`, `date -d`, `stat -c`, `ps --sort`). Always confirm an option in `man` on your own Mac. When the book knows of a difference, it says so in a callout like this one.",
      "line": 1
     }
    ],
@@ -983,7 +991,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "**Put `echo` in front.** The shell expands wildcards, variables and `$( )` before the command runs, so `echo` shows you the exact arguments the real command would receive. `echo rm *.log` lists the files that `rm *.log` would delete, and removes nothing.",
+     "text": "**Put `echo` in front.** Before a command runs, the shell expands wildcards (`*.log` becomes the names of the matching files), variables (`$SHELL` becomes its value) and `$( )` (which becomes the output of the command inside it). So `echo` shows you the exact arguments the real command would receive. `echo rm *.log` lists the files that `rm *.log` would delete, and removes nothing.",
      "children": []
     },
     {
@@ -997,12 +1005,12 @@
    "t": "code",
    "lang": "term",
    "attrs": {},
-   "code": "$ echo rm /etc/ho*\nrm /etc/hosts",
+   "code": "$ echo rm /etc/ho*\nrm /etc/hosts /etc/hosts.equiv",
    "line": 290
   },
   {
    "t": "p",
-   "text": "That `echo` ran nothing. It showed you that the shell turned the pattern `/etc/ho*` into a single argument, `/etc/hosts`, before `rm` was ever involved.",
+   "text": "`rm` did not run here; `echo` only printed the line. It showed you that the shell turned the pattern `/etc/ho*` into two arguments, `/etc/hosts` and `/etc/hosts.equiv`, before `rm` was ever involved. You typed one word, and `rm` would have received two files.",
    "line": 295
   },
   {
@@ -1089,7 +1097,7 @@
   },
   {
    "t": "p",
-   "text": "The exercises below use only Terminal and the browser. Open Terminal now (press [[⌘Space]], type `Terminal`, press Return); [Setting up your lab](#setup) shows how to configure it properly.",
+   "text": "The exercises below use only Terminal and the browser. Open Terminal now (press [[⌘Space]], type `Terminal`, press Return); [Setting Up Your Lab](#setup) shows how to configure it properly.",
    "line": 319
   },
   {
@@ -1160,13 +1168,13 @@
    ],
    "hints": [
     "For `lss`, ask yourself whether the shell or a program is reporting the problem.",
-    "For `ls -z`, read the line that begins with `usage:` and compare the flag you gave to the list in brackets."
+    "For `ls -z`, read the line that begins with `usage:` and compare the option you gave to the list in brackets."
    ],
    "solution": "ls /nonexistent\nls /\nlss\nls\nls -z\nls -l\ncat",
    "why": [
     {
      "t": "p",
-     "text": "The first is reported by `ls`, which asked the kernel for a path that does not exist. The second is reported by zsh itself, which found no program called `lss` in `PATH`. The third is `ls` rejecting a flag it does not know and printing its usage line. The fourth is no error at all: `cat` with no file argument reads stdin, so it sits waiting for you, and [[⌃D]] sends end-of-input. Knowing *which program* is speaking tells you where to look.",
+     "text": "The first is reported by `ls`, which asked the kernel for a path that does not exist. The second is reported by zsh itself, which found no program called `lss` in `PATH`. The third is `ls` rejecting an option it does not know and printing its usage line. The fourth is no error at all: `cat` with no file argument reads stdin, so it sits waiting for you, and [[⌃D]] sends end-of-input. Knowing *which program* is speaking tells you where to look.",
      "line": 1
     }
    ],
@@ -1191,7 +1199,8 @@
     }
    ],
    "hints": [
-    "Put one word in front of the command you are unsure about."
+    "Put one word in front of the command you are unsure about.",
+    "A pipe, written `|`, hands the output of one command to the next: `echo one two three | wc -w` prints 3."
    ],
    "solution": "echo rm /etc/p*\necho /etc/p* | wc -w",
    "why": [
@@ -1211,13 +1220,13 @@
   {
    "t": "exercise",
    "id": "welcome-ex-find-a-flag-in-a-man-page",
-   "title": "Find a flag in a man page",
+   "title": "Find an option in a man page",
    "type": "terminal",
    "lang": "sh",
    "task": [
     {
      "t": "p",
-     "text": "Using only `man ls` (no web search), find the flag that sorts a long listing by modification time, newest first, and the flag that prints sizes in human-readable units (K, M, G). Then run a command that uses both and shows your home folder.",
+     "text": "Using only `man ls` (no web search), find the option that sorts a long listing by modification time, newest first, and the option that prints sizes in human-readable units (K, M, G). Then run a command that uses both and shows your home folder.",
      "line": 1
     }
    ],
@@ -1229,7 +1238,7 @@
    "why": [
     {
      "t": "p",
-     "text": "`-t` sorts by modification time (newest first), `-h` makes sizes human-readable when combined with `-l`, and `-l` selects the long format. Flags can be merged into one cluster (`-lth`) because each is a single letter. You found them by searching the page, which is the skill that transfers to every other command.",
+     "text": "`-t` sorts by modification time (newest first), `-h` makes sizes human-readable when combined with `-l`, and `-l` selects the long format. Options can be merged into one cluster (`-lth`) because each is a single letter. You found them by searching the page, which is the skill that transfers to every other command.",
      "line": 1
     }
    ],
@@ -1254,7 +1263,7 @@
     }
    ],
    "hints": [
-    "Look for redirection operators and for commands that create, move or remove."
+    "Look for redirection operators (`>` and `>>`, which send output into a file) and for commands that create, move or remove."
    ],
    "solution": "Read-only: ls -l, cat access.log, ping -c 1 192.168.1.1, dig example.com, head -3 users.csv\nChanges something: sort access.log > access.log (empties the file), mv notes.txt old.txt (renames), echo hi >> log.txt (appends to a file)",
    "why": [
@@ -1435,7 +1444,7 @@
       }
      ],
      "answers": [],
-     "why": "Listing a directory changes nothing. The others truncate, rename or append to a file.",
+     "why": "Listing a folder changes nothing. The others truncate, rename or append to a file.",
      "line": 449
     }
    ],
@@ -1444,13 +1453,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Next",
+   "text": "Key terms and what comes next",
    "id": "next",
    "line": 457
   },
   {
    "t": "p",
-   "text": "Ready to build the lab? Continue to [Setting up your lab](#setup).",
+   "text": "You know how the page works and how to keep an experiment harmless. Next: [Setting Up Your Lab](#setup) turns your Mac into the lab, with the tools and the folder of practice files that later chapters use.",
    "line": 459
   }
  ],
