@@ -32,7 +32,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Everything in the first four sections only looks. Run `ps`, `top`, `lsof`, `uname`, `sw_vers` and `sysctl` as often as you like. When a command can change state (`kill`, `defaults write`, `diskutil`, `launchctl bootout`, `softwareupdate -i`), read its card, run the read-only form first, and test on something you started yourself, such as a `sleep` process.",
+     "text": "The first two sections, on the process tree and on looking at processes, only look. Run `ps`, `top`, `lsof`, `uname`, `sw_vers` and `sysctl` as often as you like. From [Signals](#system/signals) on, some commands change state (`kill`, `launchctl bootout`, `diskutil`, `defaults write`, `softwareupdate -i`). Read the card of such a command, run the read-only form first, and test on something you started yourself, such as a `sleep` process.",
      "line": 1
     }
    ],
