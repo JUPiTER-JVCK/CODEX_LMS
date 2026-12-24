@@ -279,491 +279,6 @@
    "line": 158
   },
   {
-   "t": "cmd",
-   "name": "list.append()",
-   "cat": "py-list",
-   "os": "py",
-   "sum": "Add one item to the end of a list, in place.",
-   "syntax": "list.append(x) -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Mutates the list and returns `None`, so `lst = lst.append(x)` destroys your list. Adding one item at a time is cheap (amortized constant time).",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "add"
-   ],
-   "see": [
-    "list.extend()",
-    "list.insert()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "ports = [22, 80]\nports.append(443)\nprint(ports, ports.append(8080))",
-     "out": "[22, 80, 443, 8080] None",
-     "anat": null,
-     "line": 168
-    },
-    {
-     "kind": "pipe",
-     "desc": "Collect the status codes from the log into a list",
-     "code": "awk '{print $9}' access.log | python3 -c 'import sys; codes = []; [codes.append(int(w)) for w in sys.stdin.read().split()]; print(len(codes), max(codes))'",
-     "out": "",
-     "anat": null,
-     "line": 174
-    }
-   ],
-   "gotchas": [
-    "`append([1, 2])` adds the list as a single item. Use `extend` to add its elements."
-   ],
-   "notes": [],
-   "line": 160
-  },
-  {
-   "t": "cmd",
-   "name": "list.extend()",
-   "cat": "py-list",
-   "os": "py",
-   "sum": "Append every item of an iterable to the end of a list.",
-   "syntax": "list.extend(iterable) -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Same effect as a loop of `append`, but faster. `lst += other` does the same in place.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "add"
-   ],
-   "see": [
-    "list.append()",
-    "list.insert()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "hosts = ['gw']\nhosts.extend(['nas', 'pi'])\nhosts.extend('ab')\nprint(hosts)",
-     "out": "['gw', 'nas', 'pi', 'a', 'b']",
-     "anat": null,
-     "line": 188
-    },
-    {
-     "kind": "pipe",
-     "desc": "Extend a list with numbers read from stdin",
-     "code": "seq 1 3 | python3 -c 'import sys; a = [0]; a.extend(int(x) for x in sys.stdin); print(a)'",
-     "out": "",
-     "anat": null,
-     "line": 195
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 180
-  },
-  {
-   "t": "cmd",
-   "name": "list.insert()",
-   "cat": "py-list",
-   "os": "py",
-   "sum": "Insert an item before a given index.",
-   "syntax": "list.insert(index, x) -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Shifts every later item one place right, so it is linear in the length of the list. Inserting at index 0 of a big list in a loop is slow; use `collections.deque` for that job.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "add"
-   ],
-   "see": [
-    "list.append()",
-    "deque"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "q = ['b', 'c']\nq.insert(0, 'a')\nq.insert(99, 'z')\nprint(q)",
-     "out": "['a', 'b', 'c', 'z']",
-     "anat": null,
-     "line": 208
-    },
-    {
-     "kind": "pipe",
-     "desc": "Put a new first item in front of the lines on stdin",
-     "code": "printf 'b\\nc\\n' | python3 -c 'import sys; q = sys.stdin.read().split(); q.insert(0, \"a\"); print(q)'",
-     "out": "",
-     "anat": null,
-     "line": 215
-    }
-   ],
-   "gotchas": [
-    "An index past the end simply appends; it does not raise an error."
-   ],
-   "notes": [],
-   "line": 200
-  },
-  {
-   "t": "cmd",
-   "name": "list.remove()",
-   "cat": "py-list",
-   "os": "py",
-   "sum": "Delete the first item equal to a value.",
-   "syntax": "list.remove(x) -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Searches from the left and removes only the first match. Raises `ValueError` when the value is absent, so check with `in` first or catch the error.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "delete"
-   ],
-   "see": [
-    "list.pop()",
-    "list.clear()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "ips = ['10.0.0.1', '10.0.0.2', '10.0.0.1']\nips.remove('10.0.0.1')\nprint(ips, '9.9.9.9' in ips)",
-     "out": "['10.0.0.2', '10.0.0.1'] False",
-     "anat": null,
-     "line": 229
-    },
-    {
-     "kind": "pipe",
-     "desc": "Drop the first occurrence of an address from a piped list",
-     "code": "printf '10.0.0.1\\n10.0.0.2\\n10.0.0.1\\n' | python3 -c 'import sys; ips = sys.stdin.read().split(); ips.remove(\"10.0.0.1\"); print(ips)'",
-     "out": "",
-     "anat": null,
-     "line": 235
-    }
-   ],
-   "gotchas": [
-    "Removing items while looping over the same list skips elements. Loop over a copy (`for x in lst[:]`) or build a new list with a comprehension."
-   ],
-   "notes": [],
-   "line": 221
-  },
-  {
-   "t": "cmd",
-   "name": "list.pop()",
-   "cat": "py-list",
-   "os": "py",
-   "sum": "Remove and return the item at an index (the last by default).",
-   "syntax": "list.pop(index=-1) -> item",
-   "how": [
-    {
-     "t": "p",
-     "text": "Popping the end is constant time; popping from the front shifts everything and is linear. Raises `IndexError` on an empty list.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "delete"
-   ],
-   "see": [
-    "list.remove()",
-    "deque"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "stack = [1, 2, 3]\nprint(stack.pop(), stack.pop(0), stack)",
-     "out": "3 1 [2]",
-     "anat": null,
-     "line": 249
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pop the last and first lines of a piped sequence",
-     "code": "seq 1 5 | python3 -c 'import sys; s = sys.stdin.read().split(); print(s.pop(), s.pop(0), s)'",
-     "out": "",
-     "anat": null,
-     "line": 254
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 241
-  },
-  {
-   "t": "cmd",
-   "name": "list.clear()",
-   "cat": "py-list",
-   "os": "py",
-   "sum": "Remove every item, keeping the same list object.",
-   "syntax": "list.clear() -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Empties the list in place, so every other name bound to the same list sees it empty. `lst = []` instead rebinds only your name to a new list.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "delete"
-   ],
-   "see": [
-    "list.pop()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "a = [1, 2]\nb = a\na.clear()\nprint(a, b)",
-     "out": "[] []",
-     "anat": null,
-     "line": 267
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 259
-  },
-  {
-   "t": "cmd",
-   "name": "list.index()",
-   "cat": "py-list",
-   "os": "py",
-   "sum": "Return the position of the first item equal to a value.",
-   "syntax": "list.index(x, start=0, stop=len) -> int",
-   "how": [
-    {
-     "t": "p",
-     "text": "Scans from the left. Raises `ValueError` if the value is absent. Optional `start` and `stop` limit the search range.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "search"
-   ],
-   "see": [
-    "list.count()",
-    "str.find()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "hops = ['gw', 'isp', 'core', 'isp']\nprint(hops.index('isp'), hops.index('isp', 2))",
-     "out": "1 3",
-     "anat": null,
-     "line": 285
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find the hop position of a host in a piped traceroute-style list",
-     "code": "printf 'gw\\nisp\\ncore\\n' | python3 -c 'import sys; hops = sys.stdin.read().split(); print(hops.index(\"core\"))'",
-     "out": "",
-     "anat": null,
-     "line": 290
-    }
-   ],
-   "gotchas": [
-    "Unlike `str.find`, a missing value raises instead of returning -1."
-   ],
-   "notes": [],
-   "line": 277
-  },
-  {
-   "t": "cmd",
-   "name": "list.count()",
-   "cat": "py-list",
-   "os": "py",
-   "sum": "Count how many items equal a value.",
-   "syntax": "list.count(x) -> int",
-   "how": [
-    {
-     "t": "p",
-     "text": "A full scan each call. To count every distinct value at once, use `collections.Counter`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "search"
-   ],
-   "see": [
-    "Counter"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "codes = [200, 404, 200, 200, 500]\nprint(codes.count(200), codes.count(301))",
-     "out": "3 0",
-     "anat": null,
-     "line": 304
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count one status code in the log",
-     "code": "awk '{print $9}' access.log | python3 -c 'import sys; print(sys.stdin.read().split().count(\"404\"))'",
-     "out": "",
-     "anat": null,
-     "line": 309
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 296
-  },
-  {
-   "t": "cmd",
-   "name": "list.sort()",
-   "cat": "py-list",
-   "os": "py",
-   "sum": "Sort a list in place.",
-   "syntax": "list.sort(*, key=None, reverse=False) -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Returns `None` and reorders the list itself. The sort is stable. `key` takes one argument and returns the value to compare. Use `sorted()` when you need a new list and want to keep the original.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sorting"
-   ],
-   "see": [
-    "sorted()",
-    "list.reverse()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "sizes = [1500, 64, 576]\nsizes.sort(reverse=True)\nnames = ['Pi', 'nas', 'Gw']\nnames.sort(key=str.lower)\nprint(sizes, names)",
-     "out": "[1500, 576, 64] ['Gw', 'nas', 'Pi']",
-     "anat": null,
-     "line": 322
-    },
-    {
-     "kind": "pipe",
-     "desc": "Sort numbers read from a pipe",
-     "code": "seq 5 -1 1 | python3 -c 'import sys; n = [int(x) for x in sys.stdin.read().split()]; n.sort(); print(n)'",
-     "out": "",
-     "anat": null,
-     "line": 330
-    }
-   ],
-   "gotchas": [
-    "`x = lst.sort()` sets `x` to `None`."
-   ],
-   "notes": [],
-   "line": 314
-  },
-  {
-   "t": "cmd",
-   "name": "list.reverse()",
-   "cat": "py-list",
-   "os": "py",
-   "sum": "Reverse a list in place.",
-   "syntax": "list.reverse() -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Swaps items end for end and returns `None`. `reversed(lst)` gives an iterator and `lst[::-1]` a reversed copy.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sorting"
-   ],
-   "see": [
-    "reversed()",
-    "list.sort()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "path = ['a', 'b', 'c']\npath.reverse()\nprint(path, path[::-1])",
-     "out": "['c', 'b', 'a'] ['a', 'b', 'c']",
-     "anat": null,
-     "line": 344
-    },
-    {
-     "kind": "pipe",
-     "desc": "Reverse the lines of a stream, like tac",
-     "code": "seq 1 4 | python3 -c 'import sys; a = sys.stdin.read().split(); a.reverse(); print(*a, sep=\"\\n\")'",
-     "out": "",
-     "anat": null,
-     "line": 350
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 336
-  },
-  {
-   "t": "cmd",
-   "name": "list.copy()",
-   "cat": "py-list",
-   "os": "py",
-   "sum": "Return a shallow copy of a list.",
-   "syntax": "list.copy() -> list",
-   "how": [
-    {
-     "t": "p",
-     "text": "Equivalent to `lst[:]` or `list(lst)`. The new list is a different object, but it holds the same item objects, so nested lists are shared. Use `copy.deepcopy` for a fully independent copy.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "copy"
-   ],
-   "see": [
-    "copy.deepcopy()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "a = [[1], [2]]\nb = a.copy()\nb.append([3])\nb[0].append(99)\nprint(a, b)",
-     "out": "[[1, 99], [2]] [[1, 99], [2], [3]]",
-     "anat": null,
-     "line": 363
-    },
-    {
-     "kind": "pipe",
-     "desc": "Copy a piped list, change the copy and compare",
-     "code": "seq 1 3 | python3 -c 'import sys; a = sys.stdin.read().split(); b = a.copy(); b.append(\"x\"); print(a, b)'",
-     "out": "",
-     "anat": null,
-     "line": 371
-    }
-   ],
-   "gotchas": [
-    "Shallow means one level deep: the inner lists are still shared."
-   ],
-   "notes": [],
-   "line": 355
-  },
-  {
    "t": "h",
    "level": 3,
    "text": "Aliasing: two names, one list",
@@ -931,486 +446,6 @@
    "line": 519
   },
   {
-   "t": "cmd",
-   "name": "dict.get()",
-   "cat": "py-dict",
-   "os": "py",
-   "sum": "Return a value for a key, or a default when the key is missing.",
-   "syntax": "dict.get(key, default=None)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Never raises `KeyError`. It does not insert the default, which makes it ideal for reading optional fields.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "lookup"
-   ],
-   "see": [
-    "dict.setdefault()",
-    "defaultdict"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "host = {'ip': '192.168.1.1'}\nprint(host.get('ip'), host.get('mac'), host.get('mac', 'unknown'))",
-     "out": "192.168.1.1 None unknown",
-     "anat": null,
-     "line": 529
-    },
-    {
-     "kind": "pipe",
-     "desc": "Look a word up in a small table",
-     "code": "echo 404 | python3 -c 'import sys; names = {\"200\": \"OK\", \"404\": \"Not Found\"}; print(names.get(sys.stdin.read().strip(), \"?\"))'",
-     "out": "",
-     "anat": null,
-     "line": 534
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 521
-  },
-  {
-   "t": "cmd",
-   "name": "dict.setdefault()",
-   "cat": "py-dict",
-   "os": "py",
-   "sum": "Return the value for a key, inserting a default first if the key is missing.",
-   "syntax": "dict.setdefault(key, default=None)",
-   "how": [
-    {
-     "t": "p",
-     "text": "One call that does \"get, and if absent create\". It is the classic way to group items into lists without `defaultdict`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "lookup"
-   ],
-   "see": [
-    "defaultdict",
-    "dict.get()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "by_host = {}\nfor host, port in [('a', 22), ('b', 80), ('a', 443)]:\n    by_host.setdefault(host, []).append(port)\nprint(by_host)",
-     "out": "{'a': [22, 443], 'b': [80]}",
-     "anat": null,
-     "line": 547
-    },
-    {
-     "kind": "pipe",
-     "desc": "Group ports per host from host/port lines",
-     "code": "printf 'gw 53\\nnas 22\\ngw 80\\n' | python3 -c 'import sys; d = {}; [d.setdefault(h, []).append(p) for h, p in (l.split() for l in sys.stdin)]; print(d)'",
-     "out": "",
-     "anat": null,
-     "line": 554
-    }
-   ],
-   "gotchas": [
-    "The default is built every time you call it, even if the key exists. For an expensive default use `defaultdict` or an `if key not in` test."
-   ],
-   "notes": [],
-   "line": 539
-  },
-  {
-   "t": "cmd",
-   "name": "dict.update()",
-   "cat": "py-dict",
-   "os": "py",
-   "sum": "Merge another mapping or key-value pairs into a dict, in place.",
-   "syntax": "dict.update(other=(), **kwargs) -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Existing keys are overwritten by the new values; new keys are added. `a | b` builds a new merged dict (Python 3.9 and later) and `a |= b` is the in-place form.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "merge"
-   ],
-   "see": [
-    "dict.copy()",
-    "ChainMap"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "base = {'port': 80, 'tls': False}\nbase.update({'tls': True}, timeout=5)\nprint(base)\nprint({'a': 1} | {'a': 2, 'b': 3})",
-     "out": "{'port': 80, 'tls': True, 'timeout': 5}\n{'a': 2, 'b': 3}",
-     "anat": null,
-     "line": 568
-    },
-    {
-     "kind": "pipe",
-     "desc": "Merge two JSON-like pieces from the shell",
-     "code": "python3 -c 'a = {\"x\": 1}; a.update({\"y\": 2}); print(a)'",
-     "out": "",
-     "anat": null,
-     "line": 576
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 560
-  },
-  {
-   "t": "cmd",
-   "name": "dict.pop()",
-   "cat": "py-dict",
-   "os": "py",
-   "sum": "Remove a key and return its value.",
-   "syntax": "dict.pop(key, default)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Without a default, a missing key raises `KeyError`; with one, you get the default back. Use it to take a field out of a record.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "delete"
-   ],
-   "see": [
-    "dict.popitem()",
-    "del"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "rec = {'ip': '10.0.0.5', 'tmp': 1}\nprint(rec.pop('tmp'), rec.pop('nope', None), rec)",
-     "out": "1 None {'ip': '10.0.0.5'}",
-     "anat": null,
-     "line": 589
-    },
-    {
-     "kind": "pipe",
-     "desc": "Take a field out of a key=value record read from stdin",
-     "code": "echo 'ip=10.0.0.5 tmp=1' | python3 -c 'import sys; r = dict(kv.split(\"=\") for kv in sys.stdin.read().split()); print(r.pop(\"tmp\"), r)'",
-     "out": "",
-     "anat": null,
-     "line": 594
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 581
-  },
-  {
-   "t": "cmd",
-   "name": "dict.popitem()",
-   "cat": "py-dict",
-   "os": "py",
-   "sum": "Remove and return the last inserted key-value pair.",
-   "syntax": "dict.popitem() -> (key, value)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Since Python 3.7 it removes in last-in, first-out order, which makes a dict usable as a simple stack of pairs. Raises `KeyError` when empty.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "delete"
-   ],
-   "see": [
-    "dict.pop()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "d = {'a': 1, 'b': 2, 'c': 3}\nprint(d.popitem(), d)",
-     "out": "('c', 3) {'a': 1, 'b': 2}",
-     "anat": null,
-     "line": 607
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pop the last pair of a dict built from piped lines",
-     "code": "printf 'a 1\\nb 2\\nc 3\\n' | python3 -c 'import sys; d = dict(l.split() for l in sys.stdin); print(d.popitem(), d)'",
-     "out": "",
-     "anat": null,
-     "line": 612
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 599
-  },
-  {
-   "t": "cmd",
-   "name": "dict.keys()",
-   "cat": "py-dict",
-   "os": "py",
-   "sum": "Return a live view of the keys.",
-   "syntax": "dict.keys() -> dict_keys",
-   "how": [
-    {
-     "t": "p",
-     "text": "A view reflects later changes to the dict and supports set operations (`&`, `|`, `-`), which is a neat way to compare two inventories. `for k in d` already iterates the keys.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "view"
-   ],
-   "see": [
-    "dict.values()",
-    "dict.items()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "old = {'10.0.0.1': 'gw', '10.0.0.2': 'nas'}\nnew = {'10.0.0.1': 'gw', '10.0.0.9': 'pi'}\nprint(sorted(old.keys() - new.keys()), sorted(new.keys() & old.keys()))",
-     "out": "['10.0.0.2'] ['10.0.0.1']",
-     "anat": null,
-     "line": 625
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the distinct client IPs as sorted dict keys",
-     "code": "awk '{print $1, $9}' access.log | python3 -c 'import sys; d = dict(l.split() for l in sys.stdin); print(sorted(d.keys()))'",
-     "out": "",
-     "anat": null,
-     "line": 631
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 617
-  },
-  {
-   "t": "cmd",
-   "name": "dict.values()",
-   "cat": "py-dict",
-   "os": "py",
-   "sum": "Return a live view of the values.",
-   "syntax": "dict.values() -> dict_values",
-   "how": [
-    {
-     "t": "p",
-     "text": "Order matches insertion order. Values can repeat, so a values view does not support set operations. Convert with `list(d.values())` to index it.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "view"
-   ],
-   "see": [
-    "dict.keys()",
-    "dict.items()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "bytes_per_ip = {'a': 500, 'b': 1200, 'c': 300}\nprint(sum(bytes_per_ip.values()), max(bytes_per_ip.values()))",
-     "out": "2000 1200",
-     "anat": null,
-     "line": 644
-    },
-    {
-     "kind": "pipe",
-     "desc": "Total and largest response size, taken from dict values",
-     "code": "awk '{print NR, $10}' access.log | python3 -c 'import sys; d = dict(l.split() for l in sys.stdin); v = [int(x) for x in d.values()]; print(sum(v), max(v))'",
-     "out": "",
-     "anat": null,
-     "line": 649
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 636
-  },
-  {
-   "t": "cmd",
-   "name": "dict.items()",
-   "cat": "py-dict",
-   "os": "py",
-   "sum": "Return a live view of (key, value) pairs.",
-   "syntax": "dict.items() -> dict_items",
-   "how": [
-    {
-     "t": "p",
-     "text": "The standard way to loop over both parts. Combine with `sorted(..., key=...)` to rank by value, or unpack straight into names in a `for` header.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "view"
-   ],
-   "see": [
-    "dict.keys()",
-    "sorted()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "hits = {'/': 40, '/login': 7, '/api': 90}\nfor path, n in sorted(hits.items(), key=lambda kv: kv[1], reverse=True):\n    print(path, n)",
-     "out": "/api 90\n/ 40\n/login 7",
-     "anat": null,
-     "line": 662
-    },
-    {
-     "kind": "pipe",
-     "desc": "Rank hosts by name length from a file",
-     "code": "python3 -c 'import sys; d = {h.strip(): len(h.strip()) for h in sys.stdin}; print(sorted(d.items(), key=lambda kv: kv[1])[:3])' < hosts.txt",
-     "out": "",
-     "anat": null,
-     "line": 670
-    }
-   ],
-   "gotchas": [
-    "Changing the dict's size while iterating a view raises `RuntimeError`. Iterate over `list(d.items())` if you must delete."
-   ],
-   "notes": [],
-   "line": 654
-  },
-  {
-   "t": "cmd",
-   "name": "dict.copy()",
-   "cat": "py-dict",
-   "os": "py",
-   "sum": "Return a shallow copy of a dict.",
-   "syntax": "dict.copy() -> dict",
-   "how": [
-    {
-     "t": "p",
-     "text": "New dict, same value objects. Nested lists or dicts inside are shared with the original. `dict(d)` is equivalent.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "copy"
-   ],
-   "see": [
-    "copy.deepcopy()",
-    "dict.update()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "a = {'ports': [22]}\nb = a.copy()\nb['ports'].append(80)\nprint(a)",
-     "out": "{'ports': [22, 80]}",
-     "anat": null,
-     "line": 684
-    },
-    {
-     "kind": "pipe",
-     "desc": "Copy a dict built from stdin and change only the copy",
-     "code": "printf 'a 1\\nb 2\\n' | python3 -c 'import sys; a = dict(l.split() for l in sys.stdin); b = a.copy(); b[\"c\"] = \"3\"; print(a, b)'",
-     "out": "",
-     "anat": null,
-     "line": 691
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 676
-  },
-  {
-   "t": "cmd",
-   "name": "dict.fromkeys()",
-   "cat": "py-dict",
-   "os": "py",
-   "sum": "Build a dict from keys that all share one starting value.",
-   "syntax": "dict.fromkeys(iterable, value=None) -> dict",
-   "how": [
-    {
-     "t": "p",
-     "text": "A class method. Every key gets the **same** value object, so never pass a mutable one like `[]`. With the default `None` it is a neat way to remove duplicates while keeping order.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "create"
-   ],
-   "see": [
-    "set",
-    "Counter"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "print(dict.fromkeys(['a', 'b'], 0))\nprint(list(dict.fromkeys(['x', 'y', 'x', 'z', 'y'])))",
-     "out": "{'a': 0, 'b': 0}\n['x', 'y', 'z']",
-     "anat": null,
-     "line": 704
-    },
-    {
-     "kind": "pipe",
-     "desc": "Distinct client IPs in first-seen order, an order-preserving uniq",
-     "code": "awk '{print $1}' access.log | python3 -c 'import sys; print(*dict.fromkeys(sys.stdin.read().split()), sep=\"\\n\")'",
-     "out": "",
-     "anat": null,
-     "line": 710
-    }
-   ],
-   "gotchas": [
-    "`dict.fromkeys(keys, [])` makes every key point at one shared list."
-   ],
-   "notes": [],
-   "line": 696
-  },
-  {
-   "t": "cmd",
-   "name": "dict.clear()",
-   "cat": "py-dict",
-   "os": "py",
-   "sum": "Remove every key from a dict, in place.",
-   "syntax": "dict.clear() -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Other names bound to the same dict see it empty. Compare `d = {}`, which rebinds only one name.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "delete"
-   ],
-   "see": [
-    "list.clear()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "d = {'a': 1}\nalias = d\nd.clear()\nprint(d, alias)",
-     "out": "{} {}",
-     "anat": null,
-     "line": 724
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 716
-  },
-  {
    "t": "h",
    "level": 3,
    "text": "Dicts of lists and dicts of dicts",
@@ -1463,585 +498,6 @@
    "line": 807
   },
   {
-   "t": "cmd",
-   "name": "set.add()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Add one element to a set.",
-   "syntax": "set.add(x) -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Does nothing if the element is already present. Elements must be hashable: strings, numbers and tuples work; lists and dicts do not.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "add"
-   ],
-   "see": [
-    "set.update()",
-    "set.discard()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "seen = {'10.0.0.1'}\nseen.add('10.0.0.2')\nseen.add('10.0.0.1')\nprint(sorted(seen))",
-     "out": "['10.0.0.1', '10.0.0.2']",
-     "anat": null,
-     "line": 817
-    },
-    {
-     "kind": "pipe",
-     "desc": "Add each client IP to a set and report how many are distinct",
-     "code": "awk '{print $1}' access.log | python3 -c 'import sys; seen = set(); [seen.add(ip) for ip in sys.stdin.read().split()]; print(len(seen))'",
-     "out": "",
-     "anat": null,
-     "line": 824
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 809
-  },
-  {
-   "t": "cmd",
-   "name": "set.remove()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Remove an element; raise an error if it is missing.",
-   "syntax": "set.remove(x) -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "Raises `KeyError` for an absent element, which is useful when absence would be a bug. Use `discard` when absence is fine.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "delete"
-   ],
-   "see": [
-    "set.discard()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "s = {1, 2, 3}\ns.remove(2)\nprint(s)",
-     "out": "{1, 3}",
-     "anat": null,
-     "line": 837
-    },
-    {
-     "kind": "pipe",
-     "desc": "Remove one value from a set built from stdin",
-     "code": "seq 1 4 | python3 -c 'import sys; s = set(sys.stdin.read().split()); s.remove(\"2\"); print(sorted(s))'",
-     "out": "",
-     "anat": null,
-     "line": 843
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 829
-  },
-  {
-   "t": "cmd",
-   "name": "set.discard()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Remove an element if it is present; do nothing otherwise.",
-   "syntax": "set.discard(x) -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "The forgiving version of `remove`. Never raises.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "delete"
-   ],
-   "see": [
-    "set.remove()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "s = {1, 2, 3}\ns.discard(2)\ns.discard(99)\nprint(s)",
-     "out": "{1, 3}",
-     "anat": null,
-     "line": 856
-    },
-    {
-     "kind": "pipe",
-     "desc": "Discard a value that may not be in the piped data",
-     "code": "seq 1 3 | python3 -c 'import sys; s = set(sys.stdin.read().split()); s.discard(\"99\"); print(sorted(s))'",
-     "out": "",
-     "anat": null,
-     "line": 863
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 848
-  },
-  {
-   "t": "cmd",
-   "name": "set.union()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Return a new set with the elements of all the sets.",
-   "syntax": "set.union(*others) -> set",
-   "how": [
-    {
-     "t": "p",
-     "text": "Same as the `|` operator, but the method accepts any iterable, not only sets.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "combine"
-   ],
-   "see": [
-    "set.update()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "a = {22, 80}\nb = {80, 443}\nprint(sorted(a.union(b)), sorted(a | b | {8080}), sorted(a.union([1, 2])))",
-     "out": "[22, 80, 443] [22, 80, 443, 8080] [1, 2, 22, 80]",
-     "anat": null,
-     "line": 876
-    },
-    {
-     "kind": "pipe",
-     "desc": "Merge piped ports with a fixed list",
-     "code": "printf '22\\n80\\n' | python3 -c 'import sys; print(sorted(set(sys.stdin.read().split()) | {\"80\", \"443\"}))'",
-     "out": "",
-     "anat": null,
-     "line": 882
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 868
-  },
-  {
-   "t": "cmd",
-   "name": "set.intersection()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Return a new set of elements found in all the sets.",
-   "syntax": "set.intersection(*others) -> set",
-   "how": [
-    {
-     "t": "p",
-     "text": "Same as `&`. Answers \"which items are in both lists\".",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "combine"
-   ],
-   "see": [
-    "set.difference()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "yesterday = {'10.0.0.1', '10.0.0.2', '10.0.0.3'}\ntoday = {'10.0.0.2', '10.0.0.3', '10.0.0.9'}\nprint(sorted(yesterday & today))",
-     "out": "['10.0.0.2', '10.0.0.3']",
-     "anat": null,
-     "line": 895
-    },
-    {
-     "kind": "pipe",
-     "desc": "Which of these addresses appear in ips.txt",
-     "code": "python3 -c 'a = set(open(\"ips.txt\").read().split()); b = {\"192.168.1.1\", \"10.0.0.5\", \"8.8.8.8\"}; print(sorted(a & b))'",
-     "out": "",
-     "anat": null,
-     "line": 901
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 887
-  },
-  {
-   "t": "cmd",
-   "name": "set.difference()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Return a new set of elements in this set but not in the others.",
-   "syntax": "set.difference(*others) -> set",
-   "how": [
-    {
-     "t": "p",
-     "text": "Same as `-`. Order matters: `a - b` and `b - a` differ.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "combine"
-   ],
-   "see": [
-    "set.symmetric_difference()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "yesterday = {'10.0.0.1', '10.0.0.2'}\ntoday = {'10.0.0.2', '10.0.0.9'}\nprint('gone:', sorted(yesterday - today), 'new:', sorted(today - yesterday))",
-     "out": "gone: ['10.0.0.1'] new: ['10.0.0.9']",
-     "anat": null,
-     "line": 914
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show log clients that are not on a known-hosts list",
-     "code": "awk '{print $1}' access.log | python3 -c 'import sys; known = {\"10.0.0.1\", \"10.0.0.5\"}; print(sorted(set(sys.stdin.read().split()) - known))'",
-     "out": "",
-     "anat": null,
-     "line": 920
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 906
-  },
-  {
-   "t": "cmd",
-   "name": "set.symmetric_difference()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Return the elements that are in exactly one of two sets.",
-   "syntax": "set.symmetric_difference(other) -> set",
-   "how": [
-    {
-     "t": "p",
-     "text": "Same as `^`. Equal to the union minus the intersection: everything that changed between two snapshots.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "combine"
-   ],
-   "see": [
-    "set.difference()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "a = {1, 2, 3}\nb = {3, 4}\nprint(sorted(a ^ b), sorted(a.symmetric_difference(b)))",
-     "out": "[1, 2, 4] [1, 2, 4]",
-     "anat": null,
-     "line": 933
-    },
-    {
-     "kind": "pipe",
-     "desc": "What changed between a piped snapshot and a second one",
-     "code": "seq 1 3 | python3 -c 'import sys; print(sorted(set(sys.stdin.read().split()) ^ {\"3\", \"4\"}))'",
-     "out": "",
-     "anat": null,
-     "line": 939
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 925
-  },
-  {
-   "t": "cmd",
-   "name": "set.issubset()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Test whether every element of this set is in another.",
-   "syntax": "set.issubset(other) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "Same as `<=`; `<` tests for a proper subset. The empty set is a subset of every set.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "compare"
-   ],
-   "see": [
-    "set.issuperset()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "needed = {22, 443}\nopen_ports = {22, 80, 443}\nprint(needed.issubset(open_ports), needed <= open_ports, open_ports <= needed)",
-     "out": "True True False",
-     "anat": null,
-     "line": 952
-    },
-    {
-     "kind": "pipe",
-     "desc": "Are all piped ports in the allowed set",
-     "code": "printf '22\\n443\\n' | python3 -c 'import sys; print(set(sys.stdin.read().split()) <= {\"22\", \"80\", \"443\"})'",
-     "out": "",
-     "anat": null,
-     "line": 958
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 944
-  },
-  {
-   "t": "cmd",
-   "name": "set.issuperset()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Test whether this set contains every element of another.",
-   "syntax": "set.issuperset(other) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "Same as `>=`. Reads naturally as \"does the scan cover everything on the checklist\".",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "compare"
-   ],
-   "see": [
-    "set.issubset()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "print({1, 2, 3}.issuperset({1, 2}), {1, 2} >= {1, 2, 3})",
-     "out": "True False",
-     "anat": null,
-     "line": 971
-    },
-    {
-     "kind": "pipe",
-     "desc": "Does the piped scan cover the whole checklist",
-     "code": "printf '22\\n80\\n443\\n' | python3 -c 'import sys; print(set(sys.stdin.read().split()).issuperset({\"22\", \"443\"}))'",
-     "out": "",
-     "anat": null,
-     "line": 975
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 963
-  },
-  {
-   "t": "cmd",
-   "name": "set.isdisjoint()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Test whether two sets share no elements.",
-   "syntax": "set.isdisjoint(other) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "True when the intersection is empty. Faster than building the intersection and testing it.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "compare"
-   ],
-   "see": [
-    "set.intersection()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "print({22, 80}.isdisjoint({443, 8080}), {22, 80}.isdisjoint({80}))",
-     "out": "True False",
-     "anat": null,
-     "line": 988
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check that a piped list shares nothing with a blocklist",
-     "code": "seq 1 3 | python3 -c 'import sys; print(set(sys.stdin.read().split()).isdisjoint({\"7\", \"8\"}))'",
-     "out": "",
-     "anat": null,
-     "line": 992
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 980
-  },
-  {
-   "t": "cmd",
-   "name": "set.update()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Add all elements of one or more iterables to a set, in place.",
-   "syntax": "set.update(*others) -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "The in-place counterpart of `union`; also written `|=`. Accepts lists, tuples, strings and other sets.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "add"
-   ],
-   "see": [
-    "set.union()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "s = {1}\ns.update([2, 3], (3, 4))\ns |= {5}\nprint(sorted(s))",
-     "out": "[1, 2, 3, 4, 5]",
-     "anat": null,
-     "line": 1005
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pour piped lines into an existing set",
-     "code": "seq 1 3 | python3 -c 'import sys; s = {\"9\"}; s.update(sys.stdin.read().split()); print(sorted(s))'",
-     "out": "",
-     "anat": null,
-     "line": 1012
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 997
-  },
-  {
-   "t": "cmd",
-   "name": "set.pop()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Remove and return an arbitrary element.",
-   "syntax": "set.pop() -> element",
-   "how": [
-    {
-     "t": "p",
-     "text": "Sets have no order, so which element comes out is not defined. Raises `KeyError` on an empty set.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "delete"
-   ],
-   "see": [
-    "list.pop()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "s = {'only'}\nprint(s.pop(), s)",
-     "out": "only set()",
-     "anat": null,
-     "line": 1025
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1017
-  },
-  {
-   "t": "cmd",
-   "name": "set.clear()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Remove every element from a set.",
-   "syntax": "set.clear() -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "In place, like the other `clear` methods.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "delete"
-   ],
-   "see": [
-    "dict.clear()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "s = {1, 2}\ns.clear()\nprint(s, len(s))",
-     "out": "set() 0",
-     "anat": null,
-     "line": 1041
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1033
-  },
-  {
-   "t": "cmd",
-   "name": "set.copy()",
-   "cat": "py-set",
-   "os": "py",
-   "sum": "Return a shallow copy of a set.",
-   "syntax": "set.copy() -> set",
-   "how": [
-    {
-     "t": "p",
-     "text": "Equivalent to `set(s)`. Set elements are immutable, so a shallow copy is all you ever need.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "copy"
-   ],
-   "see": [
-    "set()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "a = {1, 2}\nb = a.copy()\nb.add(3)\nprint(sorted(a), sorted(b))",
-     "out": "[1, 2] [1, 2, 3]",
-     "anat": null,
-     "line": 1058
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1050
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Constructors and conversions",
@@ -2052,268 +508,6 @@
    "t": "p",
    "text": "The type names double as constructors that convert between containers. A conversion is how you change the properties of your data on purpose: `set()` to drop duplicates, `tuple()` to freeze a record, `list()` to materialize a lazy value, `dict(zip(...))` to pair two lists.",
    "line": 1072
-  },
-  {
-   "t": "cmd",
-   "name": "list()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Build a list from any iterable, or an empty list.",
-   "syntax": "list(iterable=()) -> list",
-   "how": [
-    {
-     "t": "p",
-     "text": "Consumes the iterable once and stores the items. Use it to turn a `range`, a string, a dict's keys or a generator into a list you can index and change.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "create"
-   ],
-   "see": [
-    "tuple()",
-    "set()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "print(list('SYN'), list(range(3)), list({'a': 1, 'b': 2}), list())",
-     "out": "['S', 'Y', 'N'] [0, 1, 2] ['a', 'b'] []",
-     "anat": null,
-     "line": 1082
-    },
-    {
-     "kind": "pipe",
-     "desc": "Read stdin lines into a list and show the last two",
-     "code": "seq 1 5 | python3 -c 'import sys; print(list(sys.stdin)[-2:])'",
-     "out": "",
-     "anat": null,
-     "line": 1086
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1074
-  },
-  {
-   "t": "cmd",
-   "name": "tuple()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Build a tuple from any iterable, or an empty tuple.",
-   "syntax": "tuple(iterable=()) -> tuple",
-   "how": [
-    {
-     "t": "p",
-     "text": "A tuple is an immutable sequence. Use it for fixed records such as `(ip, port)` pairs; because it is immutable and hashable (when its items are), it can be a dict key or a set element. A one-item tuple needs a trailing comma: `(5,)`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "create"
-   ],
-   "see": [
-    "list()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "pair = ('10.0.0.1', 22)\nprint(tuple([1, 2]), type((5)), type((5,)), {pair: 'ssh'})",
-     "out": "(1, 2) <class 'int'> <class 'tuple'> {('10.0.0.1', 22): 'ssh'}",
-     "anat": null,
-     "line": 1099
-    },
-    {
-     "kind": "pipe",
-     "desc": "Unique (client, status) pairs from the log as tuples",
-     "code": "awk '{print $1, $9}' access.log | python3 -c 'import sys; print(sorted({tuple(l.split()) for l in sys.stdin}))'",
-     "out": "",
-     "anat": null,
-     "line": 1104
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1091
-  },
-  {
-   "t": "cmd",
-   "name": "dict()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Build a dict from pairs, keyword arguments or another mapping.",
-   "syntax": "dict(mapping_or_pairs=(), **kwargs) -> dict",
-   "how": [
-    {
-     "t": "p",
-     "text": "`dict([(k, v), ...])` and `dict(zip(keys, values))` are the usual ways to build a dict from parallel data. Keyword form only works for keys that are valid identifiers.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "create"
-   ],
-   "see": [
-    "dict.fromkeys()",
-    "zip()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "print(dict(zip(['ip', 'port'], ['10.0.0.1', 22])), dict(a=1, b=2), dict([('x', 1)]))",
-     "out": "{'ip': '10.0.0.1', 'port': 22} {'a': 1, 'b': 2} {'x': 1}",
-     "anat": null,
-     "line": 1117
-    },
-    {
-     "kind": "pipe",
-     "desc": "Build a dict from piped name/value lines",
-     "code": "printf 'ip 10.0.0.1\\nport 22\\n' | python3 -c 'import sys; print(dict(l.split() for l in sys.stdin))'",
-     "out": "",
-     "anat": null,
-     "line": 1121
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1109
-  },
-  {
-   "t": "cmd",
-   "name": "set()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Build a set from an iterable, or an empty set.",
-   "syntax": "set(iterable=()) -> set",
-   "how": [
-    {
-     "t": "p",
-     "text": "Drops duplicates and loses order. `{}` is an empty **dict**, so write `set()` for an empty set. Membership tests are constant time on average, which makes sets the right tool for \"have I seen this\".",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "create"
-   ],
-   "see": [
-    "frozenset()",
-    "list()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "print(sorted(set('mississippi')), type({}), type(set()), 3 in {1, 2, 3})",
-     "out": "['i', 'm', 'p', 's'] <class 'dict'> <class 'set'> True",
-     "anat": null,
-     "line": 1134
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count distinct client IPs, like sort -u | wc -l",
-     "code": "awk '{print $1}' access.log | python3 -c 'import sys; print(len(set(sys.stdin.read().split())))'",
-     "out": "",
-     "anat": null,
-     "line": 1138
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1126
-  },
-  {
-   "t": "cmd",
-   "name": "frozenset()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Build an immutable, hashable set.",
-   "syntax": "frozenset(iterable=()) -> frozenset",
-   "how": [
-    {
-     "t": "p",
-     "text": "Supports all read-only set operations but no `add` or `remove`. Because it is hashable it can be a dict key or an element of another set, for example a set of port groups.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "create"
-   ],
-   "see": [
-    "set()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "ports = frozenset([22, 80])\ngroups = {ports: 'web+ssh'}\nprint(groups[frozenset([80, 22])], ports | {443})",
-     "out": "web+ssh frozenset({80, 443, 22})",
-     "anat": null,
-     "line": 1151
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count distinct port groups regardless of order",
-     "code": "printf '22 80\\n80 22\\n443\\n' | python3 -c 'import sys; print(len({frozenset(l.split()) for l in sys.stdin}))'",
-     "out": "",
-     "anat": null,
-     "line": 1157
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1143
-  },
-  {
-   "t": "cmd",
-   "name": "slice()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Build a reusable slice object.",
-   "syntax": "slice(stop)    slice(start, stop, step=None)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`seq[a:b:c]` is shorthand for `seq[slice(a, b, c)]`. Name a slice when you cut many records at the same positions, such as fixed-width columns.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "create"
-   ],
-   "see": [
-    "str",
-    "list"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Example",
-     "code": "line = '10.0.0.1  GET  200'\nip, verb = slice(0, 8), slice(10, 13)\nprint(line[ip], line[verb], slice(1, 10, 2).indices(5))",
-     "out": "10.0.0.1 GET (1, 5, 2)",
-     "anat": null,
-     "line": 1170
-    },
-    {
-     "kind": "pipe",
-     "desc": "Cut the same columns out of every piped line",
-     "code": "printf '10.0.0.1  GET  200\\n10.0.0.9  GET  404\\n' | python3 -c 'import sys; ip = slice(0, 8); print([l[ip] for l in sys.stdin])'",
-     "out": "",
-     "anat": null,
-     "line": 1176
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1162
   },
   {
    "t": "h",
@@ -3739,6 +1933,1842 @@
     }
    ],
    "line": 1925
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Lists in depth",
+   "id": "ref-lists"
+  },
+  {
+   "t": "cmd",
+   "name": "list.append()",
+   "cat": "py-list",
+   "os": "py",
+   "sum": "Add one item to the end of a list, in place.",
+   "syntax": "list.append(x) -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Mutates the list and returns `None`, so `lst = lst.append(x)` destroys your list. Adding one item at a time is cheap (amortized constant time).",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "add"
+   ],
+   "see": [
+    "list.extend()",
+    "list.insert()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "ports = [22, 80]\nports.append(443)\nprint(ports, ports.append(8080))",
+     "out": "[22, 80, 443, 8080] None",
+     "anat": null,
+     "line": 168
+    },
+    {
+     "kind": "pipe",
+     "desc": "Collect the status codes from the log into a list",
+     "code": "awk '{print $9}' access.log | python3 -c 'import sys; codes = []; [codes.append(int(w)) for w in sys.stdin.read().split()]; print(len(codes), max(codes))'",
+     "out": "",
+     "anat": null,
+     "line": 174
+    }
+   ],
+   "gotchas": [
+    "`append([1, 2])` adds the list as a single item. Use `extend` to add its elements."
+   ],
+   "notes": [],
+   "line": 160
+  },
+  {
+   "t": "cmd",
+   "name": "list.extend()",
+   "cat": "py-list",
+   "os": "py",
+   "sum": "Append every item of an iterable to the end of a list.",
+   "syntax": "list.extend(iterable) -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Same effect as a loop of `append`, but faster. `lst += other` does the same in place.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "add"
+   ],
+   "see": [
+    "list.append()",
+    "list.insert()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "hosts = ['gw']\nhosts.extend(['nas', 'pi'])\nhosts.extend('ab')\nprint(hosts)",
+     "out": "['gw', 'nas', 'pi', 'a', 'b']",
+     "anat": null,
+     "line": 188
+    },
+    {
+     "kind": "pipe",
+     "desc": "Extend a list with numbers read from stdin",
+     "code": "seq 1 3 | python3 -c 'import sys; a = [0]; a.extend(int(x) for x in sys.stdin); print(a)'",
+     "out": "",
+     "anat": null,
+     "line": 195
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 180
+  },
+  {
+   "t": "cmd",
+   "name": "list.insert()",
+   "cat": "py-list",
+   "os": "py",
+   "sum": "Insert an item before a given index.",
+   "syntax": "list.insert(index, x) -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Shifts every later item one place right, so it is linear in the length of the list. Inserting at index 0 of a big list in a loop is slow; use `collections.deque` for that job.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "add"
+   ],
+   "see": [
+    "list.append()",
+    "deque"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "q = ['b', 'c']\nq.insert(0, 'a')\nq.insert(99, 'z')\nprint(q)",
+     "out": "['a', 'b', 'c', 'z']",
+     "anat": null,
+     "line": 208
+    },
+    {
+     "kind": "pipe",
+     "desc": "Put a new first item in front of the lines on stdin",
+     "code": "printf 'b\\nc\\n' | python3 -c 'import sys; q = sys.stdin.read().split(); q.insert(0, \"a\"); print(q)'",
+     "out": "",
+     "anat": null,
+     "line": 215
+    }
+   ],
+   "gotchas": [
+    "An index past the end simply appends; it does not raise an error."
+   ],
+   "notes": [],
+   "line": 200
+  },
+  {
+   "t": "cmd",
+   "name": "list.remove()",
+   "cat": "py-list",
+   "os": "py",
+   "sum": "Delete the first item equal to a value.",
+   "syntax": "list.remove(x) -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Searches from the left and removes only the first match. Raises `ValueError` when the value is absent, so check with `in` first or catch the error.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "delete"
+   ],
+   "see": [
+    "list.pop()",
+    "list.clear()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "ips = ['10.0.0.1', '10.0.0.2', '10.0.0.1']\nips.remove('10.0.0.1')\nprint(ips, '9.9.9.9' in ips)",
+     "out": "['10.0.0.2', '10.0.0.1'] False",
+     "anat": null,
+     "line": 229
+    },
+    {
+     "kind": "pipe",
+     "desc": "Drop the first occurrence of an address from a piped list",
+     "code": "printf '10.0.0.1\\n10.0.0.2\\n10.0.0.1\\n' | python3 -c 'import sys; ips = sys.stdin.read().split(); ips.remove(\"10.0.0.1\"); print(ips)'",
+     "out": "",
+     "anat": null,
+     "line": 235
+    }
+   ],
+   "gotchas": [
+    "Removing items while looping over the same list skips elements. Loop over a copy (`for x in lst[:]`) or build a new list with a comprehension."
+   ],
+   "notes": [],
+   "line": 221
+  },
+  {
+   "t": "cmd",
+   "name": "list.pop()",
+   "cat": "py-list",
+   "os": "py",
+   "sum": "Remove and return the item at an index (the last by default).",
+   "syntax": "list.pop(index=-1) -> item",
+   "how": [
+    {
+     "t": "p",
+     "text": "Popping the end is constant time; popping from the front shifts everything and is linear. Raises `IndexError` on an empty list.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "delete"
+   ],
+   "see": [
+    "list.remove()",
+    "deque"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "stack = [1, 2, 3]\nprint(stack.pop(), stack.pop(0), stack)",
+     "out": "3 1 [2]",
+     "anat": null,
+     "line": 249
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pop the last and first lines of a piped sequence",
+     "code": "seq 1 5 | python3 -c 'import sys; s = sys.stdin.read().split(); print(s.pop(), s.pop(0), s)'",
+     "out": "",
+     "anat": null,
+     "line": 254
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 241
+  },
+  {
+   "t": "cmd",
+   "name": "list.clear()",
+   "cat": "py-list",
+   "os": "py",
+   "sum": "Remove every item, keeping the same list object.",
+   "syntax": "list.clear() -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Empties the list in place, so every other name bound to the same list sees it empty. `lst = []` instead rebinds only your name to a new list.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "delete"
+   ],
+   "see": [
+    "list.pop()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "a = [1, 2]\nb = a\na.clear()\nprint(a, b)",
+     "out": "[] []",
+     "anat": null,
+     "line": 267
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 259
+  },
+  {
+   "t": "cmd",
+   "name": "list.index()",
+   "cat": "py-list",
+   "os": "py",
+   "sum": "Return the position of the first item equal to a value.",
+   "syntax": "list.index(x, start=0, stop=len) -> int",
+   "how": [
+    {
+     "t": "p",
+     "text": "Scans from the left. Raises `ValueError` if the value is absent. Optional `start` and `stop` limit the search range.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "search"
+   ],
+   "see": [
+    "list.count()",
+    "str.find()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "hops = ['gw', 'isp', 'core', 'isp']\nprint(hops.index('isp'), hops.index('isp', 2))",
+     "out": "1 3",
+     "anat": null,
+     "line": 285
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find the hop position of a host in a piped traceroute-style list",
+     "code": "printf 'gw\\nisp\\ncore\\n' | python3 -c 'import sys; hops = sys.stdin.read().split(); print(hops.index(\"core\"))'",
+     "out": "",
+     "anat": null,
+     "line": 290
+    }
+   ],
+   "gotchas": [
+    "Unlike `str.find`, a missing value raises instead of returning -1."
+   ],
+   "notes": [],
+   "line": 277
+  },
+  {
+   "t": "cmd",
+   "name": "list.count()",
+   "cat": "py-list",
+   "os": "py",
+   "sum": "Count how many items equal a value.",
+   "syntax": "list.count(x) -> int",
+   "how": [
+    {
+     "t": "p",
+     "text": "A full scan each call. To count every distinct value at once, use `collections.Counter`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "search"
+   ],
+   "see": [
+    "Counter"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "codes = [200, 404, 200, 200, 500]\nprint(codes.count(200), codes.count(301))",
+     "out": "3 0",
+     "anat": null,
+     "line": 304
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count one status code in the log",
+     "code": "awk '{print $9}' access.log | python3 -c 'import sys; print(sys.stdin.read().split().count(\"404\"))'",
+     "out": "",
+     "anat": null,
+     "line": 309
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 296
+  },
+  {
+   "t": "cmd",
+   "name": "list.sort()",
+   "cat": "py-list",
+   "os": "py",
+   "sum": "Sort a list in place.",
+   "syntax": "list.sort(*, key=None, reverse=False) -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Returns `None` and reorders the list itself. The sort is stable. `key` takes one argument and returns the value to compare. Use `sorted()` when you need a new list and want to keep the original.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sorting"
+   ],
+   "see": [
+    "sorted()",
+    "list.reverse()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "sizes = [1500, 64, 576]\nsizes.sort(reverse=True)\nnames = ['Pi', 'nas', 'Gw']\nnames.sort(key=str.lower)\nprint(sizes, names)",
+     "out": "[1500, 576, 64] ['Gw', 'nas', 'Pi']",
+     "anat": null,
+     "line": 322
+    },
+    {
+     "kind": "pipe",
+     "desc": "Sort numbers read from a pipe",
+     "code": "seq 5 -1 1 | python3 -c 'import sys; n = [int(x) for x in sys.stdin.read().split()]; n.sort(); print(n)'",
+     "out": "",
+     "anat": null,
+     "line": 330
+    }
+   ],
+   "gotchas": [
+    "`x = lst.sort()` sets `x` to `None`."
+   ],
+   "notes": [],
+   "line": 314
+  },
+  {
+   "t": "cmd",
+   "name": "list.reverse()",
+   "cat": "py-list",
+   "os": "py",
+   "sum": "Reverse a list in place.",
+   "syntax": "list.reverse() -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Swaps items end for end and returns `None`. `reversed(lst)` gives an iterator and `lst[::-1]` a reversed copy.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sorting"
+   ],
+   "see": [
+    "reversed()",
+    "list.sort()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "path = ['a', 'b', 'c']\npath.reverse()\nprint(path, path[::-1])",
+     "out": "['c', 'b', 'a'] ['a', 'b', 'c']",
+     "anat": null,
+     "line": 344
+    },
+    {
+     "kind": "pipe",
+     "desc": "Reverse the lines of a stream, like tac",
+     "code": "seq 1 4 | python3 -c 'import sys; a = sys.stdin.read().split(); a.reverse(); print(*a, sep=\"\\n\")'",
+     "out": "",
+     "anat": null,
+     "line": 350
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 336
+  },
+  {
+   "t": "cmd",
+   "name": "list.copy()",
+   "cat": "py-list",
+   "os": "py",
+   "sum": "Return a shallow copy of a list.",
+   "syntax": "list.copy() -> list",
+   "how": [
+    {
+     "t": "p",
+     "text": "Equivalent to `lst[:]` or `list(lst)`. The new list is a different object, but it holds the same item objects, so nested lists are shared. Use `copy.deepcopy` for a fully independent copy.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "copy"
+   ],
+   "see": [
+    "copy.deepcopy()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "a = [[1], [2]]\nb = a.copy()\nb.append([3])\nb[0].append(99)\nprint(a, b)",
+     "out": "[[1, 99], [2]] [[1, 99], [2], [3]]",
+     "anat": null,
+     "line": 363
+    },
+    {
+     "kind": "pipe",
+     "desc": "Copy a piped list, change the copy and compare",
+     "code": "seq 1 3 | python3 -c 'import sys; a = sys.stdin.read().split(); b = a.copy(); b.append(\"x\"); print(a, b)'",
+     "out": "",
+     "anat": null,
+     "line": 371
+    }
+   ],
+   "gotchas": [
+    "Shallow means one level deep: the inner lists are still shared."
+   ],
+   "notes": [],
+   "line": 355
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Dictionaries",
+   "id": "ref-dicts"
+  },
+  {
+   "t": "cmd",
+   "name": "dict.get()",
+   "cat": "py-dict",
+   "os": "py",
+   "sum": "Return a value for a key, or a default when the key is missing.",
+   "syntax": "dict.get(key, default=None)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Never raises `KeyError`. It does not insert the default, which makes it ideal for reading optional fields.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "lookup"
+   ],
+   "see": [
+    "dict.setdefault()",
+    "defaultdict"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "host = {'ip': '192.168.1.1'}\nprint(host.get('ip'), host.get('mac'), host.get('mac', 'unknown'))",
+     "out": "192.168.1.1 None unknown",
+     "anat": null,
+     "line": 529
+    },
+    {
+     "kind": "pipe",
+     "desc": "Look a word up in a small table",
+     "code": "echo 404 | python3 -c 'import sys; names = {\"200\": \"OK\", \"404\": \"Not Found\"}; print(names.get(sys.stdin.read().strip(), \"?\"))'",
+     "out": "",
+     "anat": null,
+     "line": 534
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 521
+  },
+  {
+   "t": "cmd",
+   "name": "dict.setdefault()",
+   "cat": "py-dict",
+   "os": "py",
+   "sum": "Return the value for a key, inserting a default first if the key is missing.",
+   "syntax": "dict.setdefault(key, default=None)",
+   "how": [
+    {
+     "t": "p",
+     "text": "One call that does \"get, and if absent create\". It is the classic way to group items into lists without `defaultdict`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "lookup"
+   ],
+   "see": [
+    "defaultdict",
+    "dict.get()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "by_host = {}\nfor host, port in [('a', 22), ('b', 80), ('a', 443)]:\n    by_host.setdefault(host, []).append(port)\nprint(by_host)",
+     "out": "{'a': [22, 443], 'b': [80]}",
+     "anat": null,
+     "line": 547
+    },
+    {
+     "kind": "pipe",
+     "desc": "Group ports per host from host/port lines",
+     "code": "printf 'gw 53\\nnas 22\\ngw 80\\n' | python3 -c 'import sys; d = {}; [d.setdefault(h, []).append(p) for h, p in (l.split() for l in sys.stdin)]; print(d)'",
+     "out": "",
+     "anat": null,
+     "line": 554
+    }
+   ],
+   "gotchas": [
+    "The default is built every time you call it, even if the key exists. For an expensive default use `defaultdict` or an `if key not in` test."
+   ],
+   "notes": [],
+   "line": 539
+  },
+  {
+   "t": "cmd",
+   "name": "dict.update()",
+   "cat": "py-dict",
+   "os": "py",
+   "sum": "Merge another mapping or key-value pairs into a dict, in place.",
+   "syntax": "dict.update(other=(), **kwargs) -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Existing keys are overwritten by the new values; new keys are added. `a | b` builds a new merged dict (Python 3.9 and later) and `a |= b` is the in-place form.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "merge"
+   ],
+   "see": [
+    "dict.copy()",
+    "ChainMap"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "base = {'port': 80, 'tls': False}\nbase.update({'tls': True}, timeout=5)\nprint(base)\nprint({'a': 1} | {'a': 2, 'b': 3})",
+     "out": "{'port': 80, 'tls': True, 'timeout': 5}\n{'a': 2, 'b': 3}",
+     "anat": null,
+     "line": 568
+    },
+    {
+     "kind": "pipe",
+     "desc": "Merge two JSON-like pieces from the shell",
+     "code": "python3 -c 'a = {\"x\": 1}; a.update({\"y\": 2}); print(a)'",
+     "out": "",
+     "anat": null,
+     "line": 576
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 560
+  },
+  {
+   "t": "cmd",
+   "name": "dict.pop()",
+   "cat": "py-dict",
+   "os": "py",
+   "sum": "Remove a key and return its value.",
+   "syntax": "dict.pop(key, default)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Without a default, a missing key raises `KeyError`; with one, you get the default back. Use it to take a field out of a record.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "delete"
+   ],
+   "see": [
+    "dict.popitem()",
+    "del"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "rec = {'ip': '10.0.0.5', 'tmp': 1}\nprint(rec.pop('tmp'), rec.pop('nope', None), rec)",
+     "out": "1 None {'ip': '10.0.0.5'}",
+     "anat": null,
+     "line": 589
+    },
+    {
+     "kind": "pipe",
+     "desc": "Take a field out of a key=value record read from stdin",
+     "code": "echo 'ip=10.0.0.5 tmp=1' | python3 -c 'import sys; r = dict(kv.split(\"=\") for kv in sys.stdin.read().split()); print(r.pop(\"tmp\"), r)'",
+     "out": "",
+     "anat": null,
+     "line": 594
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 581
+  },
+  {
+   "t": "cmd",
+   "name": "dict.popitem()",
+   "cat": "py-dict",
+   "os": "py",
+   "sum": "Remove and return the last inserted key-value pair.",
+   "syntax": "dict.popitem() -> (key, value)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Since Python 3.7 it removes in last-in, first-out order, which makes a dict usable as a simple stack of pairs. Raises `KeyError` when empty.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "delete"
+   ],
+   "see": [
+    "dict.pop()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "d = {'a': 1, 'b': 2, 'c': 3}\nprint(d.popitem(), d)",
+     "out": "('c', 3) {'a': 1, 'b': 2}",
+     "anat": null,
+     "line": 607
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pop the last pair of a dict built from piped lines",
+     "code": "printf 'a 1\\nb 2\\nc 3\\n' | python3 -c 'import sys; d = dict(l.split() for l in sys.stdin); print(d.popitem(), d)'",
+     "out": "",
+     "anat": null,
+     "line": 612
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 599
+  },
+  {
+   "t": "cmd",
+   "name": "dict.keys()",
+   "cat": "py-dict",
+   "os": "py",
+   "sum": "Return a live view of the keys.",
+   "syntax": "dict.keys() -> dict_keys",
+   "how": [
+    {
+     "t": "p",
+     "text": "A view reflects later changes to the dict and supports set operations (`&`, `|`, `-`), which is a neat way to compare two inventories. `for k in d` already iterates the keys.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "view"
+   ],
+   "see": [
+    "dict.values()",
+    "dict.items()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "old = {'10.0.0.1': 'gw', '10.0.0.2': 'nas'}\nnew = {'10.0.0.1': 'gw', '10.0.0.9': 'pi'}\nprint(sorted(old.keys() - new.keys()), sorted(new.keys() & old.keys()))",
+     "out": "['10.0.0.2'] ['10.0.0.1']",
+     "anat": null,
+     "line": 625
+    },
+    {
+     "kind": "pipe",
+     "desc": "List the distinct client IPs as sorted dict keys",
+     "code": "awk '{print $1, $9}' access.log | python3 -c 'import sys; d = dict(l.split() for l in sys.stdin); print(sorted(d.keys()))'",
+     "out": "",
+     "anat": null,
+     "line": 631
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 617
+  },
+  {
+   "t": "cmd",
+   "name": "dict.values()",
+   "cat": "py-dict",
+   "os": "py",
+   "sum": "Return a live view of the values.",
+   "syntax": "dict.values() -> dict_values",
+   "how": [
+    {
+     "t": "p",
+     "text": "Order matches insertion order. Values can repeat, so a values view does not support set operations. Convert with `list(d.values())` to index it.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "view"
+   ],
+   "see": [
+    "dict.keys()",
+    "dict.items()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "bytes_per_ip = {'a': 500, 'b': 1200, 'c': 300}\nprint(sum(bytes_per_ip.values()), max(bytes_per_ip.values()))",
+     "out": "2000 1200",
+     "anat": null,
+     "line": 644
+    },
+    {
+     "kind": "pipe",
+     "desc": "Total and largest response size, taken from dict values",
+     "code": "awk '{print NR, $10}' access.log | python3 -c 'import sys; d = dict(l.split() for l in sys.stdin); v = [int(x) for x in d.values()]; print(sum(v), max(v))'",
+     "out": "",
+     "anat": null,
+     "line": 649
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 636
+  },
+  {
+   "t": "cmd",
+   "name": "dict.items()",
+   "cat": "py-dict",
+   "os": "py",
+   "sum": "Return a live view of (key, value) pairs.",
+   "syntax": "dict.items() -> dict_items",
+   "how": [
+    {
+     "t": "p",
+     "text": "The standard way to loop over both parts. Combine with `sorted(..., key=...)` to rank by value, or unpack straight into names in a `for` header.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "view"
+   ],
+   "see": [
+    "dict.keys()",
+    "sorted()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "hits = {'/': 40, '/login': 7, '/api': 90}\nfor path, n in sorted(hits.items(), key=lambda kv: kv[1], reverse=True):\n    print(path, n)",
+     "out": "/api 90\n/ 40\n/login 7",
+     "anat": null,
+     "line": 662
+    },
+    {
+     "kind": "pipe",
+     "desc": "Rank hosts by name length from a file",
+     "code": "python3 -c 'import sys; d = {h.strip(): len(h.strip()) for h in sys.stdin}; print(sorted(d.items(), key=lambda kv: kv[1])[:3])' < hosts.txt",
+     "out": "",
+     "anat": null,
+     "line": 670
+    }
+   ],
+   "gotchas": [
+    "Changing the dict's size while iterating a view raises `RuntimeError`. Iterate over `list(d.items())` if you must delete."
+   ],
+   "notes": [],
+   "line": 654
+  },
+  {
+   "t": "cmd",
+   "name": "dict.copy()",
+   "cat": "py-dict",
+   "os": "py",
+   "sum": "Return a shallow copy of a dict.",
+   "syntax": "dict.copy() -> dict",
+   "how": [
+    {
+     "t": "p",
+     "text": "New dict, same value objects. Nested lists or dicts inside are shared with the original. `dict(d)` is equivalent.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "copy"
+   ],
+   "see": [
+    "copy.deepcopy()",
+    "dict.update()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "a = {'ports': [22]}\nb = a.copy()\nb['ports'].append(80)\nprint(a)",
+     "out": "{'ports': [22, 80]}",
+     "anat": null,
+     "line": 684
+    },
+    {
+     "kind": "pipe",
+     "desc": "Copy a dict built from stdin and change only the copy",
+     "code": "printf 'a 1\\nb 2\\n' | python3 -c 'import sys; a = dict(l.split() for l in sys.stdin); b = a.copy(); b[\"c\"] = \"3\"; print(a, b)'",
+     "out": "",
+     "anat": null,
+     "line": 691
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 676
+  },
+  {
+   "t": "cmd",
+   "name": "dict.fromkeys()",
+   "cat": "py-dict",
+   "os": "py",
+   "sum": "Build a dict from keys that all share one starting value.",
+   "syntax": "dict.fromkeys(iterable, value=None) -> dict",
+   "how": [
+    {
+     "t": "p",
+     "text": "A class method. Every key gets the **same** value object, so never pass a mutable one like `[]`. With the default `None` it is a neat way to remove duplicates while keeping order.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "create"
+   ],
+   "see": [
+    "set",
+    "Counter"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "print(dict.fromkeys(['a', 'b'], 0))\nprint(list(dict.fromkeys(['x', 'y', 'x', 'z', 'y'])))",
+     "out": "{'a': 0, 'b': 0}\n['x', 'y', 'z']",
+     "anat": null,
+     "line": 704
+    },
+    {
+     "kind": "pipe",
+     "desc": "Distinct client IPs in first-seen order, an order-preserving uniq",
+     "code": "awk '{print $1}' access.log | python3 -c 'import sys; print(*dict.fromkeys(sys.stdin.read().split()), sep=\"\\n\")'",
+     "out": "",
+     "anat": null,
+     "line": 710
+    }
+   ],
+   "gotchas": [
+    "`dict.fromkeys(keys, [])` makes every key point at one shared list."
+   ],
+   "notes": [],
+   "line": 696
+  },
+  {
+   "t": "cmd",
+   "name": "dict.clear()",
+   "cat": "py-dict",
+   "os": "py",
+   "sum": "Remove every key from a dict, in place.",
+   "syntax": "dict.clear() -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Other names bound to the same dict see it empty. Compare `d = {}`, which rebinds only one name.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "delete"
+   ],
+   "see": [
+    "list.clear()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "d = {'a': 1}\nalias = d\nd.clear()\nprint(d, alias)",
+     "out": "{} {}",
+     "anat": null,
+     "line": 724
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 716
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Sets",
+   "id": "ref-sets"
+  },
+  {
+   "t": "cmd",
+   "name": "set.add()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Add one element to a set.",
+   "syntax": "set.add(x) -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Does nothing if the element is already present. Elements must be hashable: strings, numbers and tuples work; lists and dicts do not.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "add"
+   ],
+   "see": [
+    "set.update()",
+    "set.discard()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "seen = {'10.0.0.1'}\nseen.add('10.0.0.2')\nseen.add('10.0.0.1')\nprint(sorted(seen))",
+     "out": "['10.0.0.1', '10.0.0.2']",
+     "anat": null,
+     "line": 817
+    },
+    {
+     "kind": "pipe",
+     "desc": "Add each client IP to a set and report how many are distinct",
+     "code": "awk '{print $1}' access.log | python3 -c 'import sys; seen = set(); [seen.add(ip) for ip in sys.stdin.read().split()]; print(len(seen))'",
+     "out": "",
+     "anat": null,
+     "line": 824
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 809
+  },
+  {
+   "t": "cmd",
+   "name": "set.remove()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Remove an element; raise an error if it is missing.",
+   "syntax": "set.remove(x) -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "Raises `KeyError` for an absent element, which is useful when absence would be a bug. Use `discard` when absence is fine.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "delete"
+   ],
+   "see": [
+    "set.discard()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "s = {1, 2, 3}\ns.remove(2)\nprint(s)",
+     "out": "{1, 3}",
+     "anat": null,
+     "line": 837
+    },
+    {
+     "kind": "pipe",
+     "desc": "Remove one value from a set built from stdin",
+     "code": "seq 1 4 | python3 -c 'import sys; s = set(sys.stdin.read().split()); s.remove(\"2\"); print(sorted(s))'",
+     "out": "",
+     "anat": null,
+     "line": 843
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 829
+  },
+  {
+   "t": "cmd",
+   "name": "set.discard()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Remove an element if it is present; do nothing otherwise.",
+   "syntax": "set.discard(x) -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "The forgiving version of `remove`. Never raises.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "delete"
+   ],
+   "see": [
+    "set.remove()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "s = {1, 2, 3}\ns.discard(2)\ns.discard(99)\nprint(s)",
+     "out": "{1, 3}",
+     "anat": null,
+     "line": 856
+    },
+    {
+     "kind": "pipe",
+     "desc": "Discard a value that may not be in the piped data",
+     "code": "seq 1 3 | python3 -c 'import sys; s = set(sys.stdin.read().split()); s.discard(\"99\"); print(sorted(s))'",
+     "out": "",
+     "anat": null,
+     "line": 863
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 848
+  },
+  {
+   "t": "cmd",
+   "name": "set.union()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Return a new set with the elements of all the sets.",
+   "syntax": "set.union(*others) -> set",
+   "how": [
+    {
+     "t": "p",
+     "text": "Same as the `|` operator, but the method accepts any iterable, not only sets.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "combine"
+   ],
+   "see": [
+    "set.update()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "a = {22, 80}\nb = {80, 443}\nprint(sorted(a.union(b)), sorted(a | b | {8080}), sorted(a.union([1, 2])))",
+     "out": "[22, 80, 443] [22, 80, 443, 8080] [1, 2, 22, 80]",
+     "anat": null,
+     "line": 876
+    },
+    {
+     "kind": "pipe",
+     "desc": "Merge piped ports with a fixed list",
+     "code": "printf '22\\n80\\n' | python3 -c 'import sys; print(sorted(set(sys.stdin.read().split()) | {\"80\", \"443\"}))'",
+     "out": "",
+     "anat": null,
+     "line": 882
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 868
+  },
+  {
+   "t": "cmd",
+   "name": "set.intersection()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Return a new set of elements found in all the sets.",
+   "syntax": "set.intersection(*others) -> set",
+   "how": [
+    {
+     "t": "p",
+     "text": "Same as `&`. Answers \"which items are in both lists\".",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "combine"
+   ],
+   "see": [
+    "set.difference()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "yesterday = {'10.0.0.1', '10.0.0.2', '10.0.0.3'}\ntoday = {'10.0.0.2', '10.0.0.3', '10.0.0.9'}\nprint(sorted(yesterday & today))",
+     "out": "['10.0.0.2', '10.0.0.3']",
+     "anat": null,
+     "line": 895
+    },
+    {
+     "kind": "pipe",
+     "desc": "Which of these addresses appear in ips.txt",
+     "code": "python3 -c 'a = set(open(\"ips.txt\").read().split()); b = {\"192.168.1.1\", \"10.0.0.5\", \"8.8.8.8\"}; print(sorted(a & b))'",
+     "out": "",
+     "anat": null,
+     "line": 901
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 887
+  },
+  {
+   "t": "cmd",
+   "name": "set.difference()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Return a new set of elements in this set but not in the others.",
+   "syntax": "set.difference(*others) -> set",
+   "how": [
+    {
+     "t": "p",
+     "text": "Same as `-`. Order matters: `a - b` and `b - a` differ.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "combine"
+   ],
+   "see": [
+    "set.symmetric_difference()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "yesterday = {'10.0.0.1', '10.0.0.2'}\ntoday = {'10.0.0.2', '10.0.0.9'}\nprint('gone:', sorted(yesterday - today), 'new:', sorted(today - yesterday))",
+     "out": "gone: ['10.0.0.1'] new: ['10.0.0.9']",
+     "anat": null,
+     "line": 914
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show log clients that are not on a known-hosts list",
+     "code": "awk '{print $1}' access.log | python3 -c 'import sys; known = {\"10.0.0.1\", \"10.0.0.5\"}; print(sorted(set(sys.stdin.read().split()) - known))'",
+     "out": "",
+     "anat": null,
+     "line": 920
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 906
+  },
+  {
+   "t": "cmd",
+   "name": "set.symmetric_difference()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Return the elements that are in exactly one of two sets.",
+   "syntax": "set.symmetric_difference(other) -> set",
+   "how": [
+    {
+     "t": "p",
+     "text": "Same as `^`. Equal to the union minus the intersection: everything that changed between two snapshots.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "combine"
+   ],
+   "see": [
+    "set.difference()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "a = {1, 2, 3}\nb = {3, 4}\nprint(sorted(a ^ b), sorted(a.symmetric_difference(b)))",
+     "out": "[1, 2, 4] [1, 2, 4]",
+     "anat": null,
+     "line": 933
+    },
+    {
+     "kind": "pipe",
+     "desc": "What changed between a piped snapshot and a second one",
+     "code": "seq 1 3 | python3 -c 'import sys; print(sorted(set(sys.stdin.read().split()) ^ {\"3\", \"4\"}))'",
+     "out": "",
+     "anat": null,
+     "line": 939
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 925
+  },
+  {
+   "t": "cmd",
+   "name": "set.issubset()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Test whether every element of this set is in another.",
+   "syntax": "set.issubset(other) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "Same as `<=`; `<` tests for a proper subset. The empty set is a subset of every set.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "compare"
+   ],
+   "see": [
+    "set.issuperset()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "needed = {22, 443}\nopen_ports = {22, 80, 443}\nprint(needed.issubset(open_ports), needed <= open_ports, open_ports <= needed)",
+     "out": "True True False",
+     "anat": null,
+     "line": 952
+    },
+    {
+     "kind": "pipe",
+     "desc": "Are all piped ports in the allowed set",
+     "code": "printf '22\\n443\\n' | python3 -c 'import sys; print(set(sys.stdin.read().split()) <= {\"22\", \"80\", \"443\"})'",
+     "out": "",
+     "anat": null,
+     "line": 958
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 944
+  },
+  {
+   "t": "cmd",
+   "name": "set.issuperset()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Test whether this set contains every element of another.",
+   "syntax": "set.issuperset(other) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "Same as `>=`. Reads naturally as \"does the scan cover everything on the checklist\".",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "compare"
+   ],
+   "see": [
+    "set.issubset()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "print({1, 2, 3}.issuperset({1, 2}), {1, 2} >= {1, 2, 3})",
+     "out": "True False",
+     "anat": null,
+     "line": 971
+    },
+    {
+     "kind": "pipe",
+     "desc": "Does the piped scan cover the whole checklist",
+     "code": "printf '22\\n80\\n443\\n' | python3 -c 'import sys; print(set(sys.stdin.read().split()).issuperset({\"22\", \"443\"}))'",
+     "out": "",
+     "anat": null,
+     "line": 975
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 963
+  },
+  {
+   "t": "cmd",
+   "name": "set.isdisjoint()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Test whether two sets share no elements.",
+   "syntax": "set.isdisjoint(other) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "True when the intersection is empty. Faster than building the intersection and testing it.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "compare"
+   ],
+   "see": [
+    "set.intersection()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "print({22, 80}.isdisjoint({443, 8080}), {22, 80}.isdisjoint({80}))",
+     "out": "True False",
+     "anat": null,
+     "line": 988
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check that a piped list shares nothing with a blocklist",
+     "code": "seq 1 3 | python3 -c 'import sys; print(set(sys.stdin.read().split()).isdisjoint({\"7\", \"8\"}))'",
+     "out": "",
+     "anat": null,
+     "line": 992
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 980
+  },
+  {
+   "t": "cmd",
+   "name": "set.update()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Add all elements of one or more iterables to a set, in place.",
+   "syntax": "set.update(*others) -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "The in-place counterpart of `union`; also written `|=`. Accepts lists, tuples, strings and other sets.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "add"
+   ],
+   "see": [
+    "set.union()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "s = {1}\ns.update([2, 3], (3, 4))\ns |= {5}\nprint(sorted(s))",
+     "out": "[1, 2, 3, 4, 5]",
+     "anat": null,
+     "line": 1005
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pour piped lines into an existing set",
+     "code": "seq 1 3 | python3 -c 'import sys; s = {\"9\"}; s.update(sys.stdin.read().split()); print(sorted(s))'",
+     "out": "",
+     "anat": null,
+     "line": 1012
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 997
+  },
+  {
+   "t": "cmd",
+   "name": "set.pop()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Remove and return an arbitrary element.",
+   "syntax": "set.pop() -> element",
+   "how": [
+    {
+     "t": "p",
+     "text": "Sets have no order, so which element comes out is not defined. Raises `KeyError` on an empty set.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "delete"
+   ],
+   "see": [
+    "list.pop()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "s = {'only'}\nprint(s.pop(), s)",
+     "out": "only set()",
+     "anat": null,
+     "line": 1025
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1017
+  },
+  {
+   "t": "cmd",
+   "name": "set.clear()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Remove every element from a set.",
+   "syntax": "set.clear() -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "In place, like the other `clear` methods.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "delete"
+   ],
+   "see": [
+    "dict.clear()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "s = {1, 2}\ns.clear()\nprint(s, len(s))",
+     "out": "set() 0",
+     "anat": null,
+     "line": 1041
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1033
+  },
+  {
+   "t": "cmd",
+   "name": "set.copy()",
+   "cat": "py-set",
+   "os": "py",
+   "sum": "Return a shallow copy of a set.",
+   "syntax": "set.copy() -> set",
+   "how": [
+    {
+     "t": "p",
+     "text": "Equivalent to `set(s)`. Set elements are immutable, so a shallow copy is all you ever need.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "copy"
+   ],
+   "see": [
+    "set()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "a = {1, 2}\nb = a.copy()\nb.add(3)\nprint(sorted(a), sorted(b))",
+     "out": "[1, 2] [1, 2, 3]",
+     "anat": null,
+     "line": 1058
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1050
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Constructors and conversions",
+   "id": "ref-constructors"
+  },
+  {
+   "t": "cmd",
+   "name": "list()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Build a list from any iterable, or an empty list.",
+   "syntax": "list(iterable=()) -> list",
+   "how": [
+    {
+     "t": "p",
+     "text": "Consumes the iterable once and stores the items. Use it to turn a `range`, a string, a dict's keys or a generator into a list you can index and change.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "create"
+   ],
+   "see": [
+    "tuple()",
+    "set()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "print(list('SYN'), list(range(3)), list({'a': 1, 'b': 2}), list())",
+     "out": "['S', 'Y', 'N'] [0, 1, 2] ['a', 'b'] []",
+     "anat": null,
+     "line": 1082
+    },
+    {
+     "kind": "pipe",
+     "desc": "Read stdin lines into a list and show the last two",
+     "code": "seq 1 5 | python3 -c 'import sys; print(list(sys.stdin)[-2:])'",
+     "out": "",
+     "anat": null,
+     "line": 1086
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1074
+  },
+  {
+   "t": "cmd",
+   "name": "tuple()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Build a tuple from any iterable, or an empty tuple.",
+   "syntax": "tuple(iterable=()) -> tuple",
+   "how": [
+    {
+     "t": "p",
+     "text": "A tuple is an immutable sequence. Use it for fixed records such as `(ip, port)` pairs; because it is immutable and hashable (when its items are), it can be a dict key or a set element. A one-item tuple needs a trailing comma: `(5,)`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "create"
+   ],
+   "see": [
+    "list()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "pair = ('10.0.0.1', 22)\nprint(tuple([1, 2]), type((5)), type((5,)), {pair: 'ssh'})",
+     "out": "(1, 2) <class 'int'> <class 'tuple'> {('10.0.0.1', 22): 'ssh'}",
+     "anat": null,
+     "line": 1099
+    },
+    {
+     "kind": "pipe",
+     "desc": "Unique (client, status) pairs from the log as tuples",
+     "code": "awk '{print $1, $9}' access.log | python3 -c 'import sys; print(sorted({tuple(l.split()) for l in sys.stdin}))'",
+     "out": "",
+     "anat": null,
+     "line": 1104
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1091
+  },
+  {
+   "t": "cmd",
+   "name": "dict()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Build a dict from pairs, keyword arguments or another mapping.",
+   "syntax": "dict(mapping_or_pairs=(), **kwargs) -> dict",
+   "how": [
+    {
+     "t": "p",
+     "text": "`dict([(k, v), ...])` and `dict(zip(keys, values))` are the usual ways to build a dict from parallel data. Keyword form only works for keys that are valid identifiers.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "create"
+   ],
+   "see": [
+    "dict.fromkeys()",
+    "zip()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "print(dict(zip(['ip', 'port'], ['10.0.0.1', 22])), dict(a=1, b=2), dict([('x', 1)]))",
+     "out": "{'ip': '10.0.0.1', 'port': 22} {'a': 1, 'b': 2} {'x': 1}",
+     "anat": null,
+     "line": 1117
+    },
+    {
+     "kind": "pipe",
+     "desc": "Build a dict from piped name/value lines",
+     "code": "printf 'ip 10.0.0.1\\nport 22\\n' | python3 -c 'import sys; print(dict(l.split() for l in sys.stdin))'",
+     "out": "",
+     "anat": null,
+     "line": 1121
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1109
+  },
+  {
+   "t": "cmd",
+   "name": "set()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Build a set from an iterable, or an empty set.",
+   "syntax": "set(iterable=()) -> set",
+   "how": [
+    {
+     "t": "p",
+     "text": "Drops duplicates and loses order. `{}` is an empty **dict**, so write `set()` for an empty set. Membership tests are constant time on average, which makes sets the right tool for \"have I seen this\".",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "create"
+   ],
+   "see": [
+    "frozenset()",
+    "list()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "print(sorted(set('mississippi')), type({}), type(set()), 3 in {1, 2, 3})",
+     "out": "['i', 'm', 'p', 's'] <class 'dict'> <class 'set'> True",
+     "anat": null,
+     "line": 1134
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count distinct client IPs, like sort -u | wc -l",
+     "code": "awk '{print $1}' access.log | python3 -c 'import sys; print(len(set(sys.stdin.read().split())))'",
+     "out": "",
+     "anat": null,
+     "line": 1138
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1126
+  },
+  {
+   "t": "cmd",
+   "name": "frozenset()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Build an immutable, hashable set.",
+   "syntax": "frozenset(iterable=()) -> frozenset",
+   "how": [
+    {
+     "t": "p",
+     "text": "Supports all read-only set operations but no `add` or `remove`. Because it is hashable it can be a dict key or an element of another set, for example a set of port groups.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "create"
+   ],
+   "see": [
+    "set()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "ports = frozenset([22, 80])\ngroups = {ports: 'web+ssh'}\nprint(groups[frozenset([80, 22])], ports | {443})",
+     "out": "web+ssh frozenset({80, 443, 22})",
+     "anat": null,
+     "line": 1151
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count distinct port groups regardless of order",
+     "code": "printf '22 80\\n80 22\\n443\\n' | python3 -c 'import sys; print(len({frozenset(l.split()) for l in sys.stdin}))'",
+     "out": "",
+     "anat": null,
+     "line": 1157
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1143
+  },
+  {
+   "t": "cmd",
+   "name": "slice()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Build a reusable slice object.",
+   "syntax": "slice(stop)    slice(start, stop, step=None)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`seq[a:b:c]` is shorthand for `seq[slice(a, b, c)]`. Name a slice when you cut many records at the same positions, such as fixed-width columns.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "create"
+   ],
+   "see": [
+    "str",
+    "list"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Example",
+     "code": "line = '10.0.0.1  GET  200'\nip, verb = slice(0, 8), slice(10, 13)\nprint(line[ip], line[verb], slice(1, 10, 2).indices(5))",
+     "out": "10.0.0.1 GET (1, 5, 2)",
+     "anat": null,
+     "line": 1170
+    },
+    {
+     "kind": "pipe",
+     "desc": "Cut the same columns out of every piped line",
+     "code": "printf '10.0.0.1  GET  200\\n10.0.0.9  GET  404\\n' | python3 -c 'import sys; ip = slice(0, 8); print([l[ip] for l in sys.stdin])'",
+     "out": "",
+     "anat": null,
+     "line": 1176
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1162
   },
   {
    "t": "h",

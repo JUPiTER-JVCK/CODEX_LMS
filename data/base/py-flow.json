@@ -343,542 +343,6 @@
    "line": 304
   },
   {
-   "t": "cmd",
-   "name": "range()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Produce an immutable sequence of integers from start up to (not including) stop, in steps.",
-   "syntax": "range(stop)    range(start, stop, step=1)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`range` stores only three numbers and computes items on demand, so a huge range costs no memory. It supports `len`, indexing, slicing and `in`. `range(5, 0, -1)` counts down. The stop value is excluded, which makes `range(n)` have exactly `n` items and `range(a, b)` have `b - a` items.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "loops",
-    "sequences"
-   ],
-   "see": [
-    "enumerate()",
-    "for (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Counting up, down and in steps",
-     "code": "print(list(range(4)), list(range(2, 8, 2)), list(range(5, 0, -2)), len(range(10, 100)))",
-     "out": "[0, 1, 2, 3] [2, 4, 6] [5, 3, 1] 90",
-     "anat": null,
-     "line": 314
-    },
-    {
-     "kind": "pipe",
-     "desc": "Generate host addresses of a small subnet from the shell",
-     "code": "python3 -c 'print(*(f\"192.168.1.{n}\" for n in range(1, 7)), sep=\"\\n\")' | head -3",
-     "out": "",
-     "anat": null,
-     "line": 318
-    }
-   ],
-   "gotchas": [
-    "`range(1, 10)` ends at 9. To include 10 write `range(1, 11)`."
-   ],
-   "notes": [],
-   "line": 306
-  },
-  {
-   "t": "cmd",
-   "name": "enumerate()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Pair each item of an iterable with a running counter.",
-   "syntax": "enumerate(iterable, start=0) -> iterator of (index, item)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Yields tuples `(count, item)` lazily. It replaces the manual `i = 0 ... i += 1` pattern and the error-prone `range(len(x))` loop. Start at 1 for human-facing line numbers.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "loops"
-   ],
-   "see": [
-    "zip()",
-    "range()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Number the lines",
-     "code": "for n, line in enumerate([\"alpha\", \"beta\", \"gamma\"], start=1):\n    print(n, line)",
-     "out": "1 alpha\n2 beta\n3 gamma",
-     "anat": null,
-     "line": 332
-    },
-    {
-     "kind": "pipe",
-     "desc": "Number the lines of a file, the Python way to do nl",
-     "code": "python3 -c 'import sys; print(*(f\"{n:3} {l}\" for n, l in enumerate(sys.stdin, 1)), sep=\"\", end=\"\")' < hosts.txt | head -3",
-     "out": "",
-     "anat": null,
-     "line": 339
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 324
-  },
-  {
-   "t": "cmd",
-   "name": "zip()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Walk several iterables in step, yielding tuples of matching items.",
-   "syntax": "zip(*iterables, strict=False) -> iterator of tuples",
-   "how": [
-    {
-     "t": "p",
-     "text": "Stops at the shortest input unless `strict=True` (3.10+), which raises `ValueError` when lengths differ. `zip(*pairs)` turns a list of pairs into a pair of lists (a transpose). `dict(zip(keys, values))` builds a dictionary.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "loops"
-   ],
-   "see": [
-    "enumerate()",
-    "map()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Combine and transpose",
-     "code": "names = [\"gw\", \"dns\"]\nips = [\"10.0.0.1\", \"10.0.0.53\"]\nprint(list(zip(names, ips)), dict(zip(names, ips)))\nprint(list(zip(*[(1, \"a\"), (2, \"b\")])))",
-     "out": "[('gw', '10.0.0.1'), ('dns', '10.0.0.53')] {'gw': '10.0.0.1', 'dns': '10.0.0.53'}\n[(1, 2), ('a', 'b')]",
-     "anat": null,
-     "line": 352
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pair each line of two files side by side",
-     "code": "paste -d' ' hosts.txt ips.txt | head -3",
-     "out": "",
-     "anat": null,
-     "line": 360
-    }
-   ],
-   "gotchas": [
-    "Silent truncation: `zip([1, 2, 3], [1, 2])` drops the 3. Use `strict=True` when the lengths must match."
-   ],
-   "notes": [],
-   "line": 344
-  },
-  {
-   "t": "cmd",
-   "name": "map()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Lazily apply a function to every item of one or more iterables.",
-   "syntax": "map(function, iterable, *iterables) -> iterator",
-   "how": [
-    {
-     "t": "p",
-     "text": "Returns an iterator, not a list: wrap it in `list(...)` to see the values. Each item is passed to the function; with several iterables the function receives one item from each. A list comprehension or generator expression is usually clearer than `map` with a `lambda`; `map(int, parts)` with an existing function is the case where it shines.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "functional",
-    "iterators"
-   ],
-   "see": [
-    "filter()",
-    "sorted()",
-    "zip()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Convert text fields to numbers",
-     "code": "octets = \"192.168.1.10\".split(\".\")\nprint(list(map(int, octets)), list(map(str.upper, [\"a\", \"b\"])), list(map(lambda x: x * 2, [1, 2, 3])))",
-     "out": "[192, 168, 1, 10] ['A', 'B'] [2, 4, 6]",
-     "anat": null,
-     "line": 374
-    },
-    {
-     "kind": "pipe",
-     "desc": "Sum a column using map(int, ...)",
-     "code": "awk '{print $10}' access.log | python3 -c 'import sys; print(sum(map(int, sys.stdin.read().split())))'",
-     "out": "",
-     "anat": null,
-     "line": 379
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 366
-  },
-  {
-   "t": "cmd",
-   "name": "filter()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Keep only the items for which a function returns a true value.",
-   "syntax": "filter(function_or_None, iterable) -> iterator",
-   "how": [
-    {
-     "t": "p",
-     "text": "Lazy like `map`. With `None` as the function it keeps the truthy items, which drops `\"\"`, `0` and `None` in one go.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "functional",
-    "iterators"
-   ],
-   "see": [
-    "map()",
-    "any()",
-    "all()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Filter items",
-     "code": "print(list(filter(str.isdigit, [\"22\", \"ssh\", \"443\"])), list(filter(None, [\"a\", \"\", \"b\", 0, None])))\nprint(list(filter(lambda p: p < 1024, [22, 8080, 443, 50000])))",
-     "out": "['22', '443'] ['a', 'b']\n[22, 443]",
-     "anat": null,
-     "line": 392
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the distinct status codes above 399",
-     "code": "awk '{print $9}' access.log | python3 -c 'import sys; print(*sorted(set(filter(lambda c: int(c) > 399, sys.stdin.read().split()))))'",
-     "out": "",
-     "anat": null,
-     "line": 398
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 384
-  },
-  {
-   "t": "cmd",
-   "name": "sorted()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Return a new sorted list from any iterable.",
-   "syntax": "sorted(iterable, *, key=None, reverse=False) -> list",
-   "how": [
-    {
-     "t": "p",
-     "text": "Works on any iterable and always returns a list; the original is untouched (unlike `list.sort`). `key` is a one-argument function that gives the value to sort by. The sort is **stable**: items with equal keys keep their original order, so you can sort by a secondary key first and the primary key second.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sorting"
-   ],
-   "see": [
-    "reversed()",
-    "min()",
-    "max()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Sort by value, by key, descending",
-     "code": "print(sorted([3, 1, 2]), sorted([\"pi\", \"nas\", \"router\"], key=len), sorted(\"hello\", reverse=True))\nprint(sorted([(\"b\", 2), (\"a\", 2), (\"c\", 1)], key=lambda t: t[1]))",
-     "out": "[1, 2, 3] ['pi', 'nas', 'router'] ['o', 'l', 'l', 'h', 'e']\n[('c', 1), ('b', 2), ('a', 2)]",
-     "anat": null,
-     "line": 411
-    },
-    {
-     "kind": "pipe",
-     "desc": "Sort IPs numerically instead of as text",
-     "code": "python3 -c 'import sys; print(*sorted(set(sys.stdin.read().split()), key=lambda ip: tuple(int(o) for o in ip.split(\".\"))), sep=\"\\n\")' < ips.txt | head -4",
-     "out": "",
-     "anat": null,
-     "line": 417
-    }
-   ],
-   "gotchas": [
-    "Mixed types cannot be compared: `sorted([1, \"a\"])` raises `TypeError`."
-   ],
-   "notes": [],
-   "line": 403
-  },
-  {
-   "t": "cmd",
-   "name": "reversed()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Return an iterator that walks a sequence from the end to the start.",
-   "syntax": "reversed(seq) -> iterator",
-   "how": [
-    {
-     "t": "p",
-     "text": "Needs an object with a length and index access (list, tuple, string, range). It does not copy. For a reversed list use `list(reversed(x))` or the slice `x[::-1]`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sequences",
-    "iterators"
-   ],
-   "see": [
-    "sorted()",
-    "enumerate()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Walk backwards",
-     "code": "print(list(reversed([1, 2, 3])), \"\".join(reversed(\"abc\")), list(reversed(range(3))))\nprint(\".\".join(reversed(\"1.2.3.4\".split(\".\"))))",
-     "out": "[3, 2, 1] cba [2, 1, 0]\n4.3.2.1",
-     "anat": null,
-     "line": 431
-    },
-    {
-     "kind": "pipe",
-     "desc": "Reverse the octets of an address (the start of a PTR name)",
-     "code": "echo 192.168.1.10 | python3 -c 'print(\".\".join(reversed(input().split(\".\"))) + \".in-addr.arpa\")'",
-     "out": "",
-     "anat": null,
-     "line": 437
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 423
-  },
-  {
-   "t": "cmd",
-   "name": "any()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "True if at least one item of the iterable is true.",
-   "syntax": "any(iterable) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "Stops at the first true item, so it is cheap on big inputs and works with generators. `any([])` is `False`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "logic",
-    "aggregate"
-   ],
-   "see": [
-    "all()",
-    "filter()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Is any port privileged?",
-     "code": "ports = [8080, 22, 5000]\nprint(any(p < 1024 for p in ports), any([]), any([\"\", 0, None]))",
-     "out": "True False False",
-     "anat": null,
-     "line": 450
-    },
-    {
-     "kind": "pipe",
-     "desc": "Exit status from a condition: succeed if the log contains a 500",
-     "code": "awk '{print $9}' access.log | python3 -c 'import sys; sys.exit(0 if any(c == \"500\" for c in sys.stdin.read().split()) else 1)'; echo $?",
-     "out": "",
-     "anat": null,
-     "line": 455
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 442
-  },
-  {
-   "t": "cmd",
-   "name": "all()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "True if every item of the iterable is true (also true for an empty iterable).",
-   "syntax": "all(iterable) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "Stops at the first false item. `all([])` is `True` (\"nothing is false\"), which matters when validating a list that might be empty.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "logic",
-    "aggregate"
-   ],
-   "see": [
-    "any()",
-    "filter()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Validate every octet",
-     "code": "octets = [192, 168, 1, 10]\nprint(all(0 <= o <= 255 for o in octets), all([]), all([1, 0, 1]))",
-     "out": "True True False",
-     "anat": null,
-     "line": 468
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check that every line of ips.txt has four dot-separated parts",
-     "code": "python3 -c 'import sys; print(all(len(l.split(\".\")) == 4 for l in sys.stdin))' < ips.txt",
-     "out": "",
-     "anat": null,
-     "line": 473
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 460
-  },
-  {
-   "t": "cmd",
-   "name": "iter()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Get an iterator from an iterable, or build one from a function and a stop value.",
-   "syntax": "iter(iterable)    iter(callable, sentinel)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`iter(x)` returns an object that remembers its position and gives items through `next`. The two-argument form calls `callable()` repeatedly until it returns `sentinel`, the idiom for reading chunks from a file or socket until it returns `b\"\"`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "iterators"
-   ],
-   "see": [
-    "next()",
-    "for (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Manual iteration and the sentinel form",
-     "code": "it = iter(\"abc\")\nprint(next(it), next(it), next(it))\nstack = [\"stop\", \"y\", \"x\"]\nprint(list(iter(stack.pop, \"stop\")))",
-     "out": "a b c\n['x', 'y']",
-     "anat": null,
-     "line": 486
-    },
-    {
-     "kind": "pipe",
-     "desc": "Peel the first line off stdin, then process the rest",
-     "code": "printf 'header\\nrow1\\nrow2\\n' | python3 -c 'import sys; it = iter(sys.stdin); first = next(it); print(\"skipped\", first.strip(), \"| rest:\", len(list(it)))'",
-     "out": "",
-     "anat": null,
-     "line": 494
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 478
-  },
-  {
-   "t": "cmd",
-   "name": "next()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "Take the next item from an iterator, or return a default when it is exhausted.",
-   "syntax": "next(iterator, default=<raise>) -> item",
-   "how": [
-    {
-     "t": "p",
-     "text": "Without `default`, an empty iterator raises `StopIteration`. With a default, `next(gen, None)` is the neat way to ask \"give me the first match or None\".",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "iterators"
-   ],
-   "see": [
-    "iter()",
-    "any()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "First match or None",
-     "code": "print(next(p for p in [22, 80, 443] if p > 80), next((p for p in [22, 80] if p > 1000), None))",
-     "out": "443 None",
-     "anat": null,
-     "line": 507
-    },
-    {
-     "kind": "pipe",
-     "desc": "First RTT above 14 ms in ping.log",
-     "code": "grep -o 'time=[0-9.]*' ping.log | cut -d= -f2 | python3 -c 'import sys; print(next((float(x) for x in sys.stdin if float(x) > 14), None))'",
-     "out": "",
-     "anat": null,
-     "line": 511
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 499
-  },
-  {
-   "t": "cmd",
-   "name": "callable()",
-   "cat": "py-builtin",
-   "os": "py",
-   "sum": "True if the object can be called like a function.",
-   "syntax": "callable(obj) -> bool",
-   "how": [
-    {
-     "t": "p",
-     "text": "Functions, methods, classes and objects that define `__call__` are callable. Useful when a parameter may be a value or a function that computes the value.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "introspection",
-    "functions"
-   ],
-   "see": [
-    "type()",
-    "lambda (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "What can be called?",
-     "code": "print(callable(len), callable(\"x\"), callable(lambda: 1), callable(str))",
-     "out": "True False True True",
-     "anat": null,
-     "line": 524
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 516
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Functions",
@@ -1200,465 +664,6 @@
    "code": "import sys\n\ndef labels(name):\n    return name.rstrip(\".\").split(\".\")\n\ndef main(argv):\n    if len(argv) != 2:\n        return 2\n    parts = labels(argv[1])\n    print(len(parts), \"labels:\", parts)\n    return 0\n\nstatus = main([\"dnslabels.py\", \"www.example.com\"])\nprint(\"status:\", status, \"| no argument gives\", main([\"dnslabels.py\"]))",
    "line": 822,
    "out": "3 labels: ['www', 'example', 'com']\nstatus: 0 | no argument gives 2"
-  },
-  {
-   "t": "cmd",
-   "name": "if (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Run a block only when a condition is true; chain alternatives with elif and else.",
-   "syntax": "if cond: ... [elif cond: ...] [else: ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "Conditions are tested top to bottom and the first true one runs; later branches are skipped. Any object works as a condition through its truthiness. `a if cond else b` is the one-line expression form.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "decisions"
-   ],
-   "see": [
-    "match (Python)",
-    "while (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Branch and conditional expression",
-     "code": "x = 7\nif x % 2 == 0:\n    print(\"even\")\nelif x > 5:\n    print(\"odd and big\")\nelse:\n    print(\"odd and small\")\nprint(\"yes\" if x else \"no\")",
-     "out": "odd and big\nyes",
-     "anat": null,
-     "line": 852
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 843,
-   "id": "py-kw-if"
-  },
-  {
-   "t": "cmd",
-   "name": "for (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Repeat a block once for each item of an iterable.",
-   "syntax": "for name in iterable: ... [else: ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "Python asks the iterable for an iterator and binds `name` to each item until it is exhausted. Tuple targets unpack each item (`for k, v in d.items():`). The optional `else` block runs only when the loop ends without `break`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "loops"
-   ],
-   "see": [
-    "range()",
-    "enumerate()",
-    "while (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Loop with unpacking and else",
-     "code": "for host, port in [(\"gw\", 80), (\"nas\", 445)]:\n    print(host, port)\nelse:\n    print(\"done\")",
-     "out": "gw 80\nnas 445\ndone",
-     "anat": null,
-     "line": 876
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print each argument line by line with a shell for loop around Python",
-     "code": "for n in 1 2 3; do python3 -c \"print($n * $n)\"; done",
-     "out": "",
-     "anat": null,
-     "line": 885
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 867,
-   "id": "py-kw-for"
-  },
-  {
-   "t": "cmd",
-   "name": "while (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Repeat a block as long as a condition is true.",
-   "syntax": "while cond: ... [else: ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "The condition is re-evaluated before every pass. Something in the body must change it, or the loop never ends. `while True:` plus `break` is the pattern for \"repeat until good\". The `else` clause runs when the condition becomes false without a `break`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "loops"
-   ],
-   "see": [
-    "for (Python)",
-    "break (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Count down",
-     "code": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"liftoff\")",
-     "out": "3\n2\n1\nliftoff",
-     "anat": null,
-     "line": 899
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 890,
-   "id": "py-kw-while"
-  },
-  {
-   "t": "cmd",
-   "name": "break (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Leave the innermost loop immediately.",
-   "syntax": "break",
-   "how": [
-    {
-     "t": "p",
-     "text": "Control jumps to the first statement after the loop, and the loop's `else` clause is skipped. It affects only the loop it is directly inside.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "loops"
-   ],
-   "see": [
-    "continue (Python)",
-    "for (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Stop at the first match",
-     "code": "for p in [22, 80, 443, 8080]:\n    if p > 100:\n        print(\"first port above 100:\", p)\n        break",
-     "out": "first port above 100: 443",
-     "anat": null,
-     "line": 922
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 913,
-   "id": "py-kw-break"
-  },
-  {
-   "t": "cmd",
-   "name": "continue (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Skip the rest of this iteration and start the next one.",
-   "syntax": "continue",
-   "how": [
-    {
-     "t": "p",
-     "text": "Use it to discard unwanted items early so the rest of the body stays unindented: `if not line: continue`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "loops"
-   ],
-   "see": [
-    "break (Python)",
-    "pass (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Skip blank lines",
-     "code": "for line in [\"a\", \"\", \"b\"]:\n    if not line:\n        continue\n    print(line)",
-     "out": "a\nb",
-     "anat": null,
-     "line": 941
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 932,
-   "id": "py-kw-continue"
-  },
-  {
-   "t": "cmd",
-   "name": "pass (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Do nothing; a placeholder where a statement is required.",
-   "syntax": "pass",
-   "how": [
-    {
-     "t": "p",
-     "text": "Blocks cannot be empty in Python, so `pass` fills them while you sketch code: `def scan(host): pass`. The literal `...` (Ellipsis) is a common alternative.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "placeholder"
-   ],
-   "see": [
-    "def (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "An empty function that is still valid",
-     "code": "def not_yet():\n    pass\nprint(not_yet())",
-     "out": "None",
-     "anat": null,
-     "line": 961
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 952,
-   "id": "py-kw-pass"
-  },
-  {
-   "t": "cmd",
-   "name": "def (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Define a function: bind a name to a block of code with parameters.",
-   "syntax": "def name(params) -> annotation: body",
-   "how": [
-    {
-     "t": "p",
-     "text": "`def` runs when the line is reached: it creates the function object and binds the name. Default values are evaluated at that moment, once. The body runs only when the function is called.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "functions"
-   ],
-   "see": [
-    "return (Python)",
-    "lambda (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Define and call",
-     "code": "def area(w, h=1):\n    return w * h\nprint(area(3, 4), area(5))",
-     "out": "12 5",
-     "anat": null,
-     "line": 979
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 970,
-   "id": "py-kw-def"
-  },
-  {
-   "t": "cmd",
-   "name": "return (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "End a function call and hand a value back to the caller.",
-   "syntax": "return [expression]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`return a, b` returns a tuple. Reaching the end of the body, or a bare `return`, gives `None`. Return data instead of printing it so other code can use the result.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "functions"
-   ],
-   "see": [
-    "def (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Return a tuple",
-     "code": "def minmax(items):\n    return min(items), max(items)\nlow, high = minmax([3, 9, 1])\nprint(low, high)",
-     "out": "1 9",
-     "anat": null,
-     "line": 997
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 988,
-   "id": "py-kw-return"
-  },
-  {
-   "t": "cmd",
-   "name": "lambda (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Create a small anonymous function from a single expression.",
-   "syntax": "lambda params: expression",
-   "how": [
-    {
-     "t": "p",
-     "text": "The expression's value is the return value. No statements, no annotations. Most often seen as a `key=` function for `sorted`, `min`, `max`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "functions"
-   ],
-   "see": [
-    "def (Python)",
-    "sorted()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Sort by the second item",
-     "code": "pairs = [(\"a\", 3), (\"b\", 1), (\"c\", 2)]\nprint(sorted(pairs, key=lambda p: p[1]), (lambda x, y: x + y)(2, 3))",
-     "out": "[('b', 1), ('c', 2), ('a', 3)] 5",
-     "anat": null,
-     "line": 1016
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find the client that received the largest response",
-     "code": "awk '{print $1, $10}' access.log | python3 -c 'import sys; rows = [l.split() for l in sys.stdin]; print(*max(rows, key=lambda r: int(r[1])))'",
-     "out": "",
-     "anat": null,
-     "line": 1021
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1007,
-   "id": "py-kw-lambda"
-  },
-  {
-   "t": "cmd",
-   "name": "match (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Compare a value against patterns and run the first block that fits (Python 3.10+).",
-   "syntax": "match subject: case pattern [if guard]: ... case _: ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "Patterns can be literals, `|` alternatives, captures, sequence patterns with `*rest`, mapping patterns, class patterns and `_` (wildcard). A guard adds an extra condition. If nothing matches and there is no `_`, execution just continues.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "decisions",
-    "patterns"
-   ],
-   "see": [
-    "if (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Take a pair apart",
-     "code": "def f(point):\n    match point:\n        case (0, 0):\n            return \"origin\"\n        case (x, 0) | (0, x):\n            return f\"on an axis at {x}\"\n        case (x, y):\n            return f\"at {x},{y}\"\nprint(f((0, 0)), f((5, 0)), f((2, 3)))",
-     "out": "origin on an axis at 5 at 2,3",
-     "anat": null,
-     "line": 1035
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1026,
-   "id": "py-kw-match"
-  },
-  {
-   "t": "cmd",
-   "name": "global (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Declare that a name inside a function refers to the module-level variable.",
-   "syntax": "global name",
-   "how": [
-    {
-     "t": "p",
-     "text": "Without it, assigning to a name inside a function creates a new local. With it, assignments rebind the global. Reading a global needs no declaration. Prefer parameters and return values over `global`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "scope"
-   ],
-   "see": [
-    "nonlocal (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Rebind a module-level counter",
-     "code": "hits = 0\ndef record():\n    global hits\n    hits += 1\nrecord(); record()\nprint(hits)",
-     "out": "2",
-     "anat": null,
-     "line": 1059
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1050,
-   "id": "py-kw-global"
-  },
-  {
-   "t": "cmd",
-   "name": "nonlocal (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Declare that a name refers to a variable in the nearest enclosing function.",
-   "syntax": "nonlocal name",
-   "how": [
-    {
-     "t": "p",
-     "text": "Lets an inner function rebind a variable of the outer function, which is how closures keep state. The name must already exist in an enclosing function scope, not at module level.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "scope",
-    "closures"
-   ],
-   "see": [
-    "global (Python)",
-    "def (Python)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A closure that counts",
-     "code": "def counter():\n    n = 0\n    def up():\n        nonlocal n\n        n += 1\n        return n\n    return up\nc = counter()\nprint(c(), c(), c())",
-     "out": "1 2 3",
-     "anat": null,
-     "line": 1080
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1071,
-   "id": "py-kw-nonlocal"
   },
   {
    "t": "h",
@@ -2252,6 +1257,1025 @@
     }
    ],
    "line": 1428
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Loops",
+   "id": "ref-loops"
+  },
+  {
+   "t": "cmd",
+   "name": "range()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Produce an immutable sequence of integers from start up to (not including) stop, in steps.",
+   "syntax": "range(stop)    range(start, stop, step=1)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`range` stores only three numbers and computes items on demand, so a huge range costs no memory. It supports `len`, indexing, slicing and `in`. `range(5, 0, -1)` counts down. The stop value is excluded, which makes `range(n)` have exactly `n` items and `range(a, b)` have `b - a` items.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "loops",
+    "sequences"
+   ],
+   "see": [
+    "enumerate()",
+    "for (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Counting up, down and in steps",
+     "code": "print(list(range(4)), list(range(2, 8, 2)), list(range(5, 0, -2)), len(range(10, 100)))",
+     "out": "[0, 1, 2, 3] [2, 4, 6] [5, 3, 1] 90",
+     "anat": null,
+     "line": 314
+    },
+    {
+     "kind": "pipe",
+     "desc": "Generate host addresses of a small subnet from the shell",
+     "code": "python3 -c 'print(*(f\"192.168.1.{n}\" for n in range(1, 7)), sep=\"\\n\")' | head -3",
+     "out": "",
+     "anat": null,
+     "line": 318
+    }
+   ],
+   "gotchas": [
+    "`range(1, 10)` ends at 9. To include 10 write `range(1, 11)`."
+   ],
+   "notes": [],
+   "line": 306
+  },
+  {
+   "t": "cmd",
+   "name": "enumerate()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Pair each item of an iterable with a running counter.",
+   "syntax": "enumerate(iterable, start=0) -> iterator of (index, item)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Yields tuples `(count, item)` lazily. It replaces the manual `i = 0 ... i += 1` pattern and the error-prone `range(len(x))` loop. Start at 1 for human-facing line numbers.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "loops"
+   ],
+   "see": [
+    "zip()",
+    "range()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Number the lines",
+     "code": "for n, line in enumerate([\"alpha\", \"beta\", \"gamma\"], start=1):\n    print(n, line)",
+     "out": "1 alpha\n2 beta\n3 gamma",
+     "anat": null,
+     "line": 332
+    },
+    {
+     "kind": "pipe",
+     "desc": "Number the lines of a file, the Python way to do nl",
+     "code": "python3 -c 'import sys; print(*(f\"{n:3} {l}\" for n, l in enumerate(sys.stdin, 1)), sep=\"\", end=\"\")' < hosts.txt | head -3",
+     "out": "",
+     "anat": null,
+     "line": 339
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 324
+  },
+  {
+   "t": "cmd",
+   "name": "zip()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Walk several iterables in step, yielding tuples of matching items.",
+   "syntax": "zip(*iterables, strict=False) -> iterator of tuples",
+   "how": [
+    {
+     "t": "p",
+     "text": "Stops at the shortest input unless `strict=True` (3.10+), which raises `ValueError` when lengths differ. `zip(*pairs)` turns a list of pairs into a pair of lists (a transpose). `dict(zip(keys, values))` builds a dictionary.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "loops"
+   ],
+   "see": [
+    "enumerate()",
+    "map()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Combine and transpose",
+     "code": "names = [\"gw\", \"dns\"]\nips = [\"10.0.0.1\", \"10.0.0.53\"]\nprint(list(zip(names, ips)), dict(zip(names, ips)))\nprint(list(zip(*[(1, \"a\"), (2, \"b\")])))",
+     "out": "[('gw', '10.0.0.1'), ('dns', '10.0.0.53')] {'gw': '10.0.0.1', 'dns': '10.0.0.53'}\n[(1, 2), ('a', 'b')]",
+     "anat": null,
+     "line": 352
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pair each line of two files side by side",
+     "code": "paste -d' ' hosts.txt ips.txt | head -3",
+     "out": "",
+     "anat": null,
+     "line": 360
+    }
+   ],
+   "gotchas": [
+    "Silent truncation: `zip([1, 2, 3], [1, 2])` drops the 3. Use `strict=True` when the lengths must match."
+   ],
+   "notes": [],
+   "line": 344
+  },
+  {
+   "t": "cmd",
+   "name": "map()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Lazily apply a function to every item of one or more iterables.",
+   "syntax": "map(function, iterable, *iterables) -> iterator",
+   "how": [
+    {
+     "t": "p",
+     "text": "Returns an iterator, not a list: wrap it in `list(...)` to see the values. Each item is passed to the function; with several iterables the function receives one item from each. A list comprehension or generator expression is usually clearer than `map` with a `lambda`; `map(int, parts)` with an existing function is the case where it shines.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "functional",
+    "iterators"
+   ],
+   "see": [
+    "filter()",
+    "sorted()",
+    "zip()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Convert text fields to numbers",
+     "code": "octets = \"192.168.1.10\".split(\".\")\nprint(list(map(int, octets)), list(map(str.upper, [\"a\", \"b\"])), list(map(lambda x: x * 2, [1, 2, 3])))",
+     "out": "[192, 168, 1, 10] ['A', 'B'] [2, 4, 6]",
+     "anat": null,
+     "line": 374
+    },
+    {
+     "kind": "pipe",
+     "desc": "Sum a column using map(int, ...)",
+     "code": "awk '{print $10}' access.log | python3 -c 'import sys; print(sum(map(int, sys.stdin.read().split())))'",
+     "out": "",
+     "anat": null,
+     "line": 379
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 366
+  },
+  {
+   "t": "cmd",
+   "name": "filter()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Keep only the items for which a function returns a true value.",
+   "syntax": "filter(function_or_None, iterable) -> iterator",
+   "how": [
+    {
+     "t": "p",
+     "text": "Lazy like `map`. With `None` as the function it keeps the truthy items, which drops `\"\"`, `0` and `None` in one go.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "functional",
+    "iterators"
+   ],
+   "see": [
+    "map()",
+    "any()",
+    "all()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Filter items",
+     "code": "print(list(filter(str.isdigit, [\"22\", \"ssh\", \"443\"])), list(filter(None, [\"a\", \"\", \"b\", 0, None])))\nprint(list(filter(lambda p: p < 1024, [22, 8080, 443, 50000])))",
+     "out": "['22', '443'] ['a', 'b']\n[22, 443]",
+     "anat": null,
+     "line": 392
+    },
+    {
+     "kind": "pipe",
+     "desc": "List the distinct status codes above 399",
+     "code": "awk '{print $9}' access.log | python3 -c 'import sys; print(*sorted(set(filter(lambda c: int(c) > 399, sys.stdin.read().split()))))'",
+     "out": "",
+     "anat": null,
+     "line": 398
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 384
+  },
+  {
+   "t": "cmd",
+   "name": "sorted()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Return a new sorted list from any iterable.",
+   "syntax": "sorted(iterable, *, key=None, reverse=False) -> list",
+   "how": [
+    {
+     "t": "p",
+     "text": "Works on any iterable and always returns a list; the original is untouched (unlike `list.sort`). `key` is a one-argument function that gives the value to sort by. The sort is **stable**: items with equal keys keep their original order, so you can sort by a secondary key first and the primary key second.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sorting"
+   ],
+   "see": [
+    "reversed()",
+    "min()",
+    "max()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Sort by value, by key, descending",
+     "code": "print(sorted([3, 1, 2]), sorted([\"pi\", \"nas\", \"router\"], key=len), sorted(\"hello\", reverse=True))\nprint(sorted([(\"b\", 2), (\"a\", 2), (\"c\", 1)], key=lambda t: t[1]))",
+     "out": "[1, 2, 3] ['pi', 'nas', 'router'] ['o', 'l', 'l', 'h', 'e']\n[('c', 1), ('b', 2), ('a', 2)]",
+     "anat": null,
+     "line": 411
+    },
+    {
+     "kind": "pipe",
+     "desc": "Sort IPs numerically instead of as text",
+     "code": "python3 -c 'import sys; print(*sorted(set(sys.stdin.read().split()), key=lambda ip: tuple(int(o) for o in ip.split(\".\"))), sep=\"\\n\")' < ips.txt | head -4",
+     "out": "",
+     "anat": null,
+     "line": 417
+    }
+   ],
+   "gotchas": [
+    "Mixed types cannot be compared: `sorted([1, \"a\"])` raises `TypeError`."
+   ],
+   "notes": [],
+   "line": 403
+  },
+  {
+   "t": "cmd",
+   "name": "reversed()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Return an iterator that walks a sequence from the end to the start.",
+   "syntax": "reversed(seq) -> iterator",
+   "how": [
+    {
+     "t": "p",
+     "text": "Needs an object with a length and index access (list, tuple, string, range). It does not copy. For a reversed list use `list(reversed(x))` or the slice `x[::-1]`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sequences",
+    "iterators"
+   ],
+   "see": [
+    "sorted()",
+    "enumerate()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Walk backwards",
+     "code": "print(list(reversed([1, 2, 3])), \"\".join(reversed(\"abc\")), list(reversed(range(3))))\nprint(\".\".join(reversed(\"1.2.3.4\".split(\".\"))))",
+     "out": "[3, 2, 1] cba [2, 1, 0]\n4.3.2.1",
+     "anat": null,
+     "line": 431
+    },
+    {
+     "kind": "pipe",
+     "desc": "Reverse the octets of an address (the start of a PTR name)",
+     "code": "echo 192.168.1.10 | python3 -c 'print(\".\".join(reversed(input().split(\".\"))) + \".in-addr.arpa\")'",
+     "out": "",
+     "anat": null,
+     "line": 437
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 423
+  },
+  {
+   "t": "cmd",
+   "name": "any()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "True if at least one item of the iterable is true.",
+   "syntax": "any(iterable) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "Stops at the first true item, so it is cheap on big inputs and works with generators. `any([])` is `False`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "logic",
+    "aggregate"
+   ],
+   "see": [
+    "all()",
+    "filter()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Is any port privileged?",
+     "code": "ports = [8080, 22, 5000]\nprint(any(p < 1024 for p in ports), any([]), any([\"\", 0, None]))",
+     "out": "True False False",
+     "anat": null,
+     "line": 450
+    },
+    {
+     "kind": "pipe",
+     "desc": "Exit status from a condition: succeed if the log contains a 500",
+     "code": "awk '{print $9}' access.log | python3 -c 'import sys; sys.exit(0 if any(c == \"500\" for c in sys.stdin.read().split()) else 1)'; echo $?",
+     "out": "",
+     "anat": null,
+     "line": 455
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 442
+  },
+  {
+   "t": "cmd",
+   "name": "all()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "True if every item of the iterable is true (also true for an empty iterable).",
+   "syntax": "all(iterable) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "Stops at the first false item. `all([])` is `True` (\"nothing is false\"), which matters when validating a list that might be empty.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "logic",
+    "aggregate"
+   ],
+   "see": [
+    "any()",
+    "filter()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Validate every octet",
+     "code": "octets = [192, 168, 1, 10]\nprint(all(0 <= o <= 255 for o in octets), all([]), all([1, 0, 1]))",
+     "out": "True True False",
+     "anat": null,
+     "line": 468
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check that every line of ips.txt has four dot-separated parts",
+     "code": "python3 -c 'import sys; print(all(len(l.split(\".\")) == 4 for l in sys.stdin))' < ips.txt",
+     "out": "",
+     "anat": null,
+     "line": 473
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 460
+  },
+  {
+   "t": "cmd",
+   "name": "iter()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Get an iterator from an iterable, or build one from a function and a stop value.",
+   "syntax": "iter(iterable)    iter(callable, sentinel)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`iter(x)` returns an object that remembers its position and gives items through `next`. The two-argument form calls `callable()` repeatedly until it returns `sentinel`, the idiom for reading chunks from a file or socket until it returns `b\"\"`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "iterators"
+   ],
+   "see": [
+    "next()",
+    "for (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Manual iteration and the sentinel form",
+     "code": "it = iter(\"abc\")\nprint(next(it), next(it), next(it))\nstack = [\"stop\", \"y\", \"x\"]\nprint(list(iter(stack.pop, \"stop\")))",
+     "out": "a b c\n['x', 'y']",
+     "anat": null,
+     "line": 486
+    },
+    {
+     "kind": "pipe",
+     "desc": "Peel the first line off stdin, then process the rest",
+     "code": "printf 'header\\nrow1\\nrow2\\n' | python3 -c 'import sys; it = iter(sys.stdin); first = next(it); print(\"skipped\", first.strip(), \"| rest:\", len(list(it)))'",
+     "out": "",
+     "anat": null,
+     "line": 494
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 478
+  },
+  {
+   "t": "cmd",
+   "name": "next()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "Take the next item from an iterator, or return a default when it is exhausted.",
+   "syntax": "next(iterator, default=<raise>) -> item",
+   "how": [
+    {
+     "t": "p",
+     "text": "Without `default`, an empty iterator raises `StopIteration`. With a default, `next(gen, None)` is the neat way to ask \"give me the first match or None\".",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "iterators"
+   ],
+   "see": [
+    "iter()",
+    "any()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "First match or None",
+     "code": "print(next(p for p in [22, 80, 443] if p > 80), next((p for p in [22, 80] if p > 1000), None))",
+     "out": "443 None",
+     "anat": null,
+     "line": 507
+    },
+    {
+     "kind": "pipe",
+     "desc": "First RTT above 14 ms in ping.log",
+     "code": "grep -o 'time=[0-9.]*' ping.log | cut -d= -f2 | python3 -c 'import sys; print(next((float(x) for x in sys.stdin if float(x) > 14), None))'",
+     "out": "",
+     "anat": null,
+     "line": 511
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 499
+  },
+  {
+   "t": "cmd",
+   "name": "callable()",
+   "cat": "py-builtin",
+   "os": "py",
+   "sum": "True if the object can be called like a function.",
+   "syntax": "callable(obj) -> bool",
+   "how": [
+    {
+     "t": "p",
+     "text": "Functions, methods, classes and objects that define `__call__` are callable. Useful when a parameter may be a value or a function that computes the value.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "introspection",
+    "functions"
+   ],
+   "see": [
+    "type()",
+    "lambda (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "What can be called?",
+     "code": "print(callable(len), callable(\"x\"), callable(lambda: 1), callable(str))",
+     "out": "True False True True",
+     "anat": null,
+     "line": 524
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 516
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Scripts: main() and sys.argv",
+   "id": "ref-main"
+  },
+  {
+   "t": "cmd",
+   "name": "if (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Run a block only when a condition is true; chain alternatives with elif and else.",
+   "syntax": "if cond: ... [elif cond: ...] [else: ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Conditions are tested top to bottom and the first true one runs; later branches are skipped. Any object works as a condition through its truthiness. `a if cond else b` is the one-line expression form.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "decisions"
+   ],
+   "see": [
+    "match (Python)",
+    "while (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Branch and conditional expression",
+     "code": "x = 7\nif x % 2 == 0:\n    print(\"even\")\nelif x > 5:\n    print(\"odd and big\")\nelse:\n    print(\"odd and small\")\nprint(\"yes\" if x else \"no\")",
+     "out": "odd and big\nyes",
+     "anat": null,
+     "line": 852
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 843,
+   "id": "py-kw-if"
+  },
+  {
+   "t": "cmd",
+   "name": "for (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Repeat a block once for each item of an iterable.",
+   "syntax": "for name in iterable: ... [else: ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Python asks the iterable for an iterator and binds `name` to each item until it is exhausted. Tuple targets unpack each item (`for k, v in d.items():`). The optional `else` block runs only when the loop ends without `break`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "loops"
+   ],
+   "see": [
+    "range()",
+    "enumerate()",
+    "while (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Loop with unpacking and else",
+     "code": "for host, port in [(\"gw\", 80), (\"nas\", 445)]:\n    print(host, port)\nelse:\n    print(\"done\")",
+     "out": "gw 80\nnas 445\ndone",
+     "anat": null,
+     "line": 876
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print each argument line by line with a shell for loop around Python",
+     "code": "for n in 1 2 3; do python3 -c \"print($n * $n)\"; done",
+     "out": "",
+     "anat": null,
+     "line": 885
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 867,
+   "id": "py-kw-for"
+  },
+  {
+   "t": "cmd",
+   "name": "while (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Repeat a block as long as a condition is true.",
+   "syntax": "while cond: ... [else: ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "The condition is re-evaluated before every pass. Something in the body must change it, or the loop never ends. `while True:` plus `break` is the pattern for \"repeat until good\". The `else` clause runs when the condition becomes false without a `break`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "loops"
+   ],
+   "see": [
+    "for (Python)",
+    "break (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Count down",
+     "code": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"liftoff\")",
+     "out": "3\n2\n1\nliftoff",
+     "anat": null,
+     "line": 899
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 890,
+   "id": "py-kw-while"
+  },
+  {
+   "t": "cmd",
+   "name": "break (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Leave the innermost loop immediately.",
+   "syntax": "break",
+   "how": [
+    {
+     "t": "p",
+     "text": "Control jumps to the first statement after the loop, and the loop's `else` clause is skipped. It affects only the loop it is directly inside.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "loops"
+   ],
+   "see": [
+    "continue (Python)",
+    "for (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Stop at the first match",
+     "code": "for p in [22, 80, 443, 8080]:\n    if p > 100:\n        print(\"first port above 100:\", p)\n        break",
+     "out": "first port above 100: 443",
+     "anat": null,
+     "line": 922
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 913,
+   "id": "py-kw-break"
+  },
+  {
+   "t": "cmd",
+   "name": "continue (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Skip the rest of this iteration and start the next one.",
+   "syntax": "continue",
+   "how": [
+    {
+     "t": "p",
+     "text": "Use it to discard unwanted items early so the rest of the body stays unindented: `if not line: continue`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "loops"
+   ],
+   "see": [
+    "break (Python)",
+    "pass (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Skip blank lines",
+     "code": "for line in [\"a\", \"\", \"b\"]:\n    if not line:\n        continue\n    print(line)",
+     "out": "a\nb",
+     "anat": null,
+     "line": 941
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 932,
+   "id": "py-kw-continue"
+  },
+  {
+   "t": "cmd",
+   "name": "pass (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Do nothing; a placeholder where a statement is required.",
+   "syntax": "pass",
+   "how": [
+    {
+     "t": "p",
+     "text": "Blocks cannot be empty in Python, so `pass` fills them while you sketch code: `def scan(host): pass`. The literal `...` (Ellipsis) is a common alternative.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "placeholder"
+   ],
+   "see": [
+    "def (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "An empty function that is still valid",
+     "code": "def not_yet():\n    pass\nprint(not_yet())",
+     "out": "None",
+     "anat": null,
+     "line": 961
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 952,
+   "id": "py-kw-pass"
+  },
+  {
+   "t": "cmd",
+   "name": "def (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Define a function: bind a name to a block of code with parameters.",
+   "syntax": "def name(params) -> annotation: body",
+   "how": [
+    {
+     "t": "p",
+     "text": "`def` runs when the line is reached: it creates the function object and binds the name. Default values are evaluated at that moment, once. The body runs only when the function is called.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "functions"
+   ],
+   "see": [
+    "return (Python)",
+    "lambda (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Define and call",
+     "code": "def area(w, h=1):\n    return w * h\nprint(area(3, 4), area(5))",
+     "out": "12 5",
+     "anat": null,
+     "line": 979
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 970,
+   "id": "py-kw-def"
+  },
+  {
+   "t": "cmd",
+   "name": "return (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "End a function call and hand a value back to the caller.",
+   "syntax": "return [expression]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`return a, b` returns a tuple. Reaching the end of the body, or a bare `return`, gives `None`. Return data instead of printing it so other code can use the result.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "functions"
+   ],
+   "see": [
+    "def (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Return a tuple",
+     "code": "def minmax(items):\n    return min(items), max(items)\nlow, high = minmax([3, 9, 1])\nprint(low, high)",
+     "out": "1 9",
+     "anat": null,
+     "line": 997
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 988,
+   "id": "py-kw-return"
+  },
+  {
+   "t": "cmd",
+   "name": "lambda (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Create a small anonymous function from a single expression.",
+   "syntax": "lambda params: expression",
+   "how": [
+    {
+     "t": "p",
+     "text": "The expression's value is the return value. No statements, no annotations. Most often seen as a `key=` function for `sorted`, `min`, `max`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "functions"
+   ],
+   "see": [
+    "def (Python)",
+    "sorted()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Sort by the second item",
+     "code": "pairs = [(\"a\", 3), (\"b\", 1), (\"c\", 2)]\nprint(sorted(pairs, key=lambda p: p[1]), (lambda x, y: x + y)(2, 3))",
+     "out": "[('b', 1), ('c', 2), ('a', 3)] 5",
+     "anat": null,
+     "line": 1016
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find the client that received the largest response",
+     "code": "awk '{print $1, $10}' access.log | python3 -c 'import sys; rows = [l.split() for l in sys.stdin]; print(*max(rows, key=lambda r: int(r[1])))'",
+     "out": "",
+     "anat": null,
+     "line": 1021
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1007,
+   "id": "py-kw-lambda"
+  },
+  {
+   "t": "cmd",
+   "name": "match (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Compare a value against patterns and run the first block that fits (Python 3.10+).",
+   "syntax": "match subject: case pattern [if guard]: ... case _: ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "Patterns can be literals, `|` alternatives, captures, sequence patterns with `*rest`, mapping patterns, class patterns and `_` (wildcard). A guard adds an extra condition. If nothing matches and there is no `_`, execution just continues.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "decisions",
+    "patterns"
+   ],
+   "see": [
+    "if (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Take a pair apart",
+     "code": "def f(point):\n    match point:\n        case (0, 0):\n            return \"origin\"\n        case (x, 0) | (0, x):\n            return f\"on an axis at {x}\"\n        case (x, y):\n            return f\"at {x},{y}\"\nprint(f((0, 0)), f((5, 0)), f((2, 3)))",
+     "out": "origin on an axis at 5 at 2,3",
+     "anat": null,
+     "line": 1035
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1026,
+   "id": "py-kw-match"
+  },
+  {
+   "t": "cmd",
+   "name": "global (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Declare that a name inside a function refers to the module-level variable.",
+   "syntax": "global name",
+   "how": [
+    {
+     "t": "p",
+     "text": "Without it, assigning to a name inside a function creates a new local. With it, assignments rebind the global. Reading a global needs no declaration. Prefer parameters and return values over `global`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "scope"
+   ],
+   "see": [
+    "nonlocal (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Rebind a module-level counter",
+     "code": "hits = 0\ndef record():\n    global hits\n    hits += 1\nrecord(); record()\nprint(hits)",
+     "out": "2",
+     "anat": null,
+     "line": 1059
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1050,
+   "id": "py-kw-global"
+  },
+  {
+   "t": "cmd",
+   "name": "nonlocal (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Declare that a name refers to a variable in the nearest enclosing function.",
+   "syntax": "nonlocal name",
+   "how": [
+    {
+     "t": "p",
+     "text": "Lets an inner function rebind a variable of the outer function, which is how closures keep state. The name must already exist in an enclosing function scope, not at module level.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "scope",
+    "closures"
+   ],
+   "see": [
+    "global (Python)",
+    "def (Python)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A closure that counts",
+     "code": "def counter():\n    n = 0\n    def up():\n        nonlocal n\n        n += 1\n        return n\n    return up\nc = counter()\nprint(c(), c(), c())",
+     "out": "1 2 3",
+     "anat": null,
+     "line": 1080
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1071,
+   "id": "py-kw-nonlocal"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "glossary-and-next-steps"
   },
   {
    "t": "p",
