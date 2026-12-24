@@ -653,7 +653,7 @@
     ],
     [
      "`Operation not permitted`",
-     "A macOS protection (SIP or a privacy permission) blocked the action, even for `sudo`",
+     "Usually a macOS protection (SIP or a privacy permission) blocked the action, even for `sudo`",
      "Check Terminal's access under System Settings > Privacy & Security"
     ],
     [
