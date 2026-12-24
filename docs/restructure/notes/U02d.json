@@ -6,21 +6,25 @@
  ],
  "base": "38f610a",
  "errata": {
-  "E002": "fixed. zsh 5.9, the script of the chapter with tar on 250 MB, KEEP=2, three good archives before. Old: Ctrl-C in a pseudo-terminal ended it (130); kill PID let tar finish, removed the new archive, printed \"created\" for it, removed one good older archive, status 0. New: Ctrl-C 130 at once, kill PID 143 after tar has finished, all three older archives there both times; without a signal it creates and rotates as before. The tested script is byte for byte the one in the chapter.",
+  "E002": "fixed, see \"backup_runs\" for the final script. The first correction (exit in the two traps) was run with KEEP=2 and three archives before, so one was already too many: that is when the old script deleted a good one after kill PID. With no more than KEEP archives it only reported an archive that no longer existed.",
   "E003": "fixed. zsh 5.9: the old line ran on after Ctrl-C and after kill PID without its temporary file, status 0. The new one ends with 130 and the file is gone. An untrapped signal does not run the EXIT trap (tried), as the text says.",
   "E054": "fixed. Read in the sources: the text of pipes has no route or ipconfig; setup/tour runs ping, setup/myvalues runs route and ipconfig.",
   "E055": "fixed. Read in the chapter: signals teaches kill and killall, jobs starts and stops processes. The box is of kind try.",
   "E056": "fixed. Read in the chapter: 612 was Terminal, its own parent and rapportd.",
-  "E269": "fixed in system only. OpenSSH 9.8 release notes (openssh.org/txt/release-9.8): \"some log messages will be tagged with as originating from a process named sshd-session rather than sshd\". Apple's source (apple-oss-distributions/OpenSSH, version.h) has OpenSSH 10.0p2. BEGINSWITH is a string comparison of log predicates (eclecticlight.co, 3 April 2025). Not run on a Mac. The glossary entry \"predicate\" keeps process == \"sshd\" as an example of the form. hack-ssh/real and hack-blue/real are open.",
+  "E269": "fixed in system only. OpenSSH 9.8 release notes (openssh.org/txt/release-9.8): \"some log messages will be tagged with as originating from a process named sshd-session rather than sshd\". Apple's source (apple-oss-distributions/OpenSSH, version.h) has OpenSSH 10.0p2. BEGINSWITH is a string comparison of log predicates (eclecticlight.co, 3 April 2025). Not run on a Mac. On a Mac launchd holds the socket and starts the server for each connection (apple-oss-distributions/OpenSSH, com.openssh.sshd.plist); the text says so. The glossary entry \"predicate\" shows process == \"loginwindow\" now. hack-ssh/real and hack-blue/real are open.",
   "E336": "fixed. Apple's source of login(1) (apple-oss-distributions/system_cmds, login/login.c) forks, waits for the child and starts the shell as \"-zsh\"; Terminal.app uses /usr/bin/login (danpilch.github.io, 2 April 2025). The solution of the exercise already said so. Not run on a Mac.",
   "E346": "fixed with a sentence after the sample; the sample itself stays, because setup says that the samples of the book use the old address. Looked up on 24 December 2026 through cloudflare-dns.com and dns.google: 172.66.147.243 and 104.20.23.154."
  },
  "errata_new": [
-  "scripting/netcheck-intro, backup.zsh (lost data): when tar fails on its own, ERR_EXIT ends the script but the partial archive stays, under the name of a good one. The next run counts it in the rotation and deletes a good older archive in its place. Tried in zsh 5.9 with a file size limit: status 2, a cut-off .tgz remains. A cure would be to write to a temporary name and rename it when tar has succeeded.",
-  "scripting/netcheck-intro: \"netcheck.zsh answers ... in two seconds\". ping -c 3 and ping -c 2 wait one second between packets, so the two pings alone take about three. Read in the code, not tried.",
-  "system/look, card pgrep (minor): \"Is the SSH daemon running?\" with pgrep -x sshd. On a Mac launchd starts sshd only when somebody connects, so the answer would be no although Remote Login is on. From memory.",
-  "system, project sysinfo.zsh (minor): \"using only tools from this chapter\". It also uses df, route and ipconfig, which other chapters explain. Read in the chapter.",
-  "system, project sysinfo.zsh, stretch goals (minor): \"plot free disk space over a week in [Python](#py-start)\". py-start does not teach plotting (audit U02b)."
+  "FIXED, lost data. scripting/netcheck-intro, backup.zsh: the rotation matched $name-*.tgz, so a backup of lab deleted archives of lab-old. Now $name-<->-<->.tgz. zsh 5.9, see backup_runs.",
+  "FIXED, lost data. scripting/netcheck-intro, backup.zsh: when tar failed on its own, or the window was closed, the unfinished archive kept the name of a good one, and the next rotation counted it. Now tar writes to a .part name, mv renames after success, and a trap on EXIT removes the rest. zsh 5.9 with GNU tar and bsdtar 3.7.2, see backup_runs.",
+  "FIXED. scripting/schedule and netcheck-intro: under cron netcheck.zsh would not have found ping, route and ipconfig. apple-oss-distributions: cron/cron/pathnames.h and lib/entry.c (PATH=/usr/bin:/bin), network_cmds (ping, route: INSTALL_PATH /sbin), bootp (ipconfig: /usr/sbin). Not run on a Mac.",
+  "FIXED. scripting/netcheck-intro: \"in two seconds\". ping(8) of Apple (network_cmds, ping.tproj/ping.8): the default is to wait one second between packets, so ping -c 3 and ping -c 2 take about three.",
+  "FIXED. system/look, text and card ps: ps without options shows all of your processes that have a controlling terminal, not only those of the current one. apple-oss-distributions/adv_cmds, ps/ps.1 and ps/ps.c (no selector: uid list with getuid()).",
+  "FIXED (minor). system, project sysinfo.zsh: \"using only tools from this chapter\"; df, route and ipconfig are explained elsewhere. Read in the sources.",
+  "FIXED (minor). system, project sysinfo.zsh, stretch goals: \"plot free disk space over a week in Python (#py-start)\"; py-start does not teach plotting. Read in the sources.",
+  "OPEN (minor). system, card pgrep: \"Is the SSH daemon running?\" with pgrep -x sshd. launchd waits for connections (com.openssh.sshd.plist), so the answer is no although Remote Login is on, unless somebody is connected; and since OpenSSH 9.8 the process of a connection may be called sshd-session. Which processes are listed during a connection was not tried on a Mac.",
+  "OPEN, other chapter (files, approved pilot). files, project, stretch goal: \"ls -t lab-*.tgz | tail -n +6 | xargs rm -f\" has the same wide pattern, and step 1 lets tar write to the final name. A folder with archives of lab-old in it would lose them. Read in the text, not tried."
  ],
  "locked": [],
  "later": [
@@ -39,18 +43,110 @@
  ],
  "placements": "None. The box for B01 stays at the end of Practice in system.",
  "redirects": {},
- "terms": "None added, changed or removed.",
+ "terms": "predicate: another example (ledger row). None added or removed.",
  "facts": {
-  "missing": "scripting: only the link #net-local (now #net-local/routing and /ipconfig) and \"Three\" (now \"three\"). system: the PIDs 612, 611 and 5120 of the samples (E056, E336) and process == \"sshd\" (E269). Everything else that is new comes from a card that moved, from the glossary, or stands in changes/U02d.md.",
+  "missing": "scripting: only the link #net-local (now #net-local/routing and /ipconfig) and \"Three\" (now \"three\"). system: the PIDs 612, 611 and 5120 of the samples (E056, E336) and process == \"sshd\" (E269). The two seconds of netcheck.zsh, \"only\" twice in the sentences on ps, and the link to py-start went with their errata. Everything else that is new comes from a card that moved, from the glossary, or stands in changes/U02d.md.",
   "shorter": "scripting/debug 31%: the table of common mistakes has its own heading. scripting/sim 29%: the closing moved to next. system/look 17%: five cards moved to the reference. All read again.",
-  "new numbers": "130 and 143 are 128 plus the signal numbers 2 and 15; 300 seconds is the StartInterval of the sample; 16384, 4096, 256, 800 and 50 MB come from the cards."
+  "new numbers": "130, 143 and 129 are 128 plus the signal numbers 2, 15 and 1; 300 seconds is the StartInterval of the sample; 16384, 4096, 256, 800 and 50 MB come from the cards."
  },
  "port": "Dropped from the old wave 1: its IDs commands, branching, looping, function-tools; \"directory\" for \"folder\"; the statement that dig appears in Welcome. The later entry on the anatomy of ./args.zsh is done (it stands after its transcript); the one on cron and launchd running scripts that come later is answered by a sentence in schedule. The only change of v2 since the old base, five glossary terms removed, is kept.",
  "not_run": [
   "Anything on a Mac: login in the process tree, log show with BEGINSWITH, netcheck.zsh, sysinfo.zsh, date -v.",
   "npm test"
  ],
- "questions": [
-  "Should backup.zsh write to a temporary name first (first entry of errata_new)?"
- ]
+ "questions": [],
+ "backup_runs": {
+  "how": "the script taken from the chapter; zsh 5.9, fresh folders, archives checked by opening them; the same results with GNU tar and with bsdtar 3.7.2 (the exit status of a failing tar is 2 and 1)",
+  "table": [
+   [
+    "case",
+    "KEEP",
+    "good before",
+    "status",
+    "good after",
+    "unfinished files"
+   ],
+   [
+    "first run",
+    2,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    "three more runs",
+    2,
+    1,
+    0,
+    2,
+    0
+   ],
+   [
+    "size limit, as on a full disk, twice",
+    3,
+    3,
+    "2 / 1",
+    3,
+    0
+   ],
+   [
+    "then a good run",
+    3,
+    3,
+    0,
+    3,
+    0
+   ],
+   [
+    "unreadable file, twice",
+    3,
+    3,
+    "2 / 1",
+    3,
+    0
+   ],
+   [
+    "then a good run",
+    3,
+    3,
+    0,
+    3,
+    0
+   ],
+   [
+    "Ctrl-C in a pseudo-terminal",
+    2,
+    3,
+    130,
+    3,
+    0
+   ],
+   [
+    "kill PID",
+    2,
+    3,
+    143,
+    3,
+    0
+   ],
+   [
+    "window closed (HUP)",
+    2,
+    3,
+    129,
+    3,
+    0
+   ],
+   [
+    "lab-old once, then lab four times",
+    2,
+    0,
+    0,
+    "2 of lab, 1 of lab-old",
+    0
+   ]
+  ]
+ },
+ "copies": "No other copy of the script in the repository. labs/projects/backup/backup.zsh is another program (restic). rotate.zsh in the exercise names every file exactly and was run five times beside a t.log-old.1: no fault. files has a related stretch goal, see errata_new."
 }

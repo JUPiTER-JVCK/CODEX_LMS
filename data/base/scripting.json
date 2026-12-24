@@ -16,7 +16,7 @@
   "zsh arrays start at 1, an unquoted empty variable disappears, and parameter expansion trims, replaces and splits strings without starting another program.",
   "`if`, `while` and `until` act on the exit status of a command. `case` compares a word with patterns, and `for` walks through a list.",
   "A function reports success or failure with `return` and hands data back on standard output.",
-  "`getopts` and `zparseopts` read options. `setopt ERR_EXIT NO_UNSET PIPE_FAIL` stops a script at the first failure, and a `trap` on `EXIT` cleans up. A trap on a signal has to call `exit`, or the script goes on.",
+  "`getopts` and `zparseopts` read options. `setopt ERR_EXIT NO_UNSET PIPE_FAIL` stops a script at a failure that nothing tests for. A `trap` on `EXIT` cleans up, together with a trap on `INT` and `TERM` that calls `exit`.",
   "cron and launchd run scripts on a schedule. Both start them with little around them, so use absolute paths."
  ],
  "goals": [
@@ -1383,7 +1383,7 @@
    "examples": [
     {
      "kind": "ex",
-     "desc": "Remove a temp file on exit or interrupt",
+     "desc": "In a script: remove a temp file on exit or interrupt",
      "code": "tmp=$(mktemp); trap 'rm -f \"$tmp\"' EXIT; trap 'exit 130' INT TERM",
      "out": "",
      "anat": null,
@@ -1391,7 +1391,7 @@
     },
     {
      "kind": "pipe",
-     "desc": "Stop a long-running loop cleanly on Ctrl-C and print the total",
+     "desc": "In a script: stop a long-running loop cleanly on Ctrl-C and print the total",
      "code": "n=0; trap 'echo \"processed $n\"; exit 130' INT; while read -r l; do (( n++ )); sleep 0.01; done < access.log",
      "out": "",
      "anat": null,
@@ -2279,7 +2279,7 @@
     },
     {
      "t": "p",
-     "text": "Add the checks that read the **routing table**, the kernel's list of where to send traffic. Its **default route** is for every address that no other entry covers, and the **gateway** is the router at the far end of that route. `route -n get default` prints `interface:` and `gateway:` lines; `ipconfig getifaddr` prints the interface's IPv4 address.",
+     "text": "Add the checks that read the **routing table**, the kernel's list of where to send traffic. Its **default route** is for every address that no other entry covers, and the **gateway** is the first router on the way, usually the one in your home or office. `route -n get default` prints `interface:` and `gateway:` lines; `ipconfig getifaddr` prints the interface's IPv4 address.",
      "line": 1061
     },
     {
@@ -2307,7 +2307,7 @@
     },
     {
      "t": "p",
-     "text": "DNS gets its own timing, using zsh's `$EPOCHREALTIME`. The internet check pings a public address by number, so it does not need DNS. If it fails although the gateway and the DNS lookup both work, the problem is upstream, beyond your router. If DNS alone fails, look at the **resolver**, the server that looks names up for you.",
+     "text": "DNS gets its own timing, using zsh's `$EPOCHREALTIME`. The internet check pings a public address by number, so it does not need DNS. If it fails although the gateway and the DNS lookup both work, the problem is upstream, beyond your router. If `1.1.1.1` answers but the DNS lookup fails, look at the **resolver**, the server that looks names up for you. The HTTP check usually fails with it, because `curl` has to look up a name too.",
      "line": 1098
     },
     {

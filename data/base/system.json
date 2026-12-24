@@ -165,7 +165,7 @@
   },
   {
    "t": "p",
-   "text": "**`pgrep`** finds process IDs by name. `pgrep -x name` wants the name to match exactly, and `pgrep -fl pattern` searches the full command line and prints it next to the PID. `pgrep` never matches itself. `ps aux | grep name` does, because the `grep` is a process too and its command line contains the name. Writing the pattern as `'[n]ame'` avoids that."
+   "text": "**`pgrep`** finds process IDs by name. `pgrep -x name` wants the name to match exactly, and `pgrep -fl pattern` searches the full command line and prints it next to the PID. `pgrep` never matches itself, but in a script `pgrep -f` can list the shell that runs it, because the pattern stands in the command line of that shell. `ps aux | grep name` does, because the `grep` is a process too and its command line contains the name. Writing the pattern as `'[n]ame'` avoids that."
   },
   {
    "t": "p",
@@ -263,7 +263,7 @@
   },
   {
    "t": "p",
-   "text": "A **signal** is a small message that the kernel delivers to a process. In [Shell Scripting](#scripting/trap-clean-up-whatever-happens) a script caught some of them with `trap`. Programs install such handlers for some signals; the rest have a default action. The `kill` command is misnamed: it **sends a signal**, and most signals do not kill.",
+   "text": "A **signal** is a small message that the kernel delivers to a process. In [Shell Scripting](#scripting/trap-clean-up-whatever-happens) a script caught some of them with `trap`. Programs install such handlers for some signals; the rest have a default action. A **daemon**, in the table below, is a program that runs in the background as a service. The `kill` command is misnamed: it **sends a signal**, and most signals do not kill.",
    "line": 245
   },
   {
@@ -345,7 +345,7 @@
      "children": []
     },
     {
-     "text": "`kill -HUP PID` if it is a **daemon** (a program that runs in the background as a service) that should reload, or `kill -INT PID`.",
+     "text": "`kill -HUP PID` if it is a daemon that should reload, or `kill -INT PID`.",
      "children": []
     },
     {
@@ -354,6 +354,10 @@
     }
    ],
    "line": 263
+  },
+  {
+   "t": "p",
+   "text": "`kill` wants a PID. Two relatives take a name. `killall NAME` signals every process of yours with exactly that name, and is the usual way to restart the Dock or the Finder (`killall Dock`). `pkill PATTERN` signals every process whose name matches the pattern, and takes the same options as `pgrep`. That reach is also the danger: `pkill python` ends *every* process with \"python\" in its name, so run `pgrep -fl PATTERN` first and read the list. `kill -0 PID` sends nothing and only tells you whether the process still exists."
   },
   {
    "t": "callout",
@@ -373,10 +377,6 @@
    "name": "procsim",
    "args": {},
    "line": 267
-  },
-  {
-   "t": "p",
-   "text": "`kill` wants a PID. Two relatives take a name. `killall NAME` signals every process of yours with exactly that name, and is the usual way to restart the Dock or the Finder (`killall Dock`). `pkill PATTERN` signals every process whose name matches the pattern, and takes the same options as `pgrep`. That reach is also the danger: `pkill python` ends *every* process with \"python\" in its name, so run `pgrep -fl PATTERN` first and read the list. `kill -0 PID` sends nothing and only tells you whether the process still exists."
   },
   {
    "t": "cmd",
@@ -1011,7 +1011,7 @@
      "children": []
     },
     {
-     "text": "**Which hardware?** `sysctl -n NAME` reads one value from the kernel: `machdep.cpu.brand_string` is the chip, `hw.model` the model, `hw.ncpu` the number of logical CPUs, `hw.memsize` the memory in bytes and `kern.boottime` the moment the system started. `sysctl -a` lists every name. `sudo sysctl -w` changes the running kernel; leave that alone unless a documented procedure asks for it. `system_profiler SPHardwareDataType` prints a readable report, which includes your serial number, so do not post it unedited.",
+     "text": "**Which hardware?** `sysctl -n NAME` reads one value from the kernel: `machdep.cpu.brand_string` is the chip, `hw.model` the model, `hw.ncpu` the number of logical CPUs, `hw.memsize` the memory in bytes and `kern.boottime` the moment the system started. `sysctl -a` lists every name. `sudo sysctl -w` changes the running kernel until the next restart; leave that alone unless a documented procedure asks for it. `system_profiler SPHardwareDataType` prints a readable report, which includes your serial number, so do not post it unedited.",
      "children": []
     },
     {
@@ -1019,7 +1019,7 @@
      "children": []
     },
     {
-     "text": "**How much memory is free?** `vm_stat` counts memory in **pages**, blocks of 16384 bytes on Apple Silicon and 4096 on Intel, so multiply by `sysctl -n hw.pagesize`. Its numbers end in a period, which you strip before you calculate. A small number of free pages is normal, because macOS uses spare memory as a cache. What counts is memory pressure, and `memory_pressure` prints it.",
+     "text": "**How much memory is free?** `vm_stat` counts memory in **pages**, blocks of 16384 bytes on Apple Silicon and 4096 on Intel, so multiply by `sysctl -n hw.pagesize`. Its numbers end in a period, which you strip before you calculate. A small number of free pages is normal, because macOS uses spare memory as a cache. What counts is memory pressure, which `memory_pressure` prints, and how much swap is in use (`sysctl vm.swapusage`).",
      "children": []
     },
     {
@@ -1027,7 +1027,7 @@
      "children": []
     },
     {
-     "text": "**What are the limits?** `ulimit -n` shows how many files a process may have open. The default of a macOS shell is 256, which is too low for a port scanner or many downloads at once. `ulimit -n 4096` raises it, for this shell and what it starts.",
+     "text": "**What are the limits?** `ulimit -n` shows how many files a process may have open. The default of a macOS shell is 256, which is too low for a port scanner or many downloads at once. `ulimit -n 4096` raises it, up to a hard limit, for this shell and what it starts.",
      "children": []
     }
    ]
@@ -1066,11 +1066,11 @@
   },
   {
    "t": "p",
-   "text": "To practise, use a **disk image**, a file that acts as a disk. `hdiutil create -size 50m -fs APFS -volname Scratch ~/scratch.dmg` makes one of 50 MB, `hdiutil attach ~/scratch.dmg` mounts it under `/Volumes`, and `hdiutil detach /Volumes/Scratch` unmounts it. Whatever you do inside, no real disk is touched."
+   "text": "To practise, use a **disk image**, a file that acts as a disk. `hdiutil create -size 50m -fs APFS -volname Scratch ~/scratch.dmg` makes one of 50 MB, `hdiutil attach ~/scratch.dmg` mounts it under `/Volumes`, and `hdiutil detach /Volumes/Scratch` unmounts it. You can copy files into it, fill it up and unmount it without any risk to a real disk. If you want to practise erasing, take care all the same: the image gets a `diskN` identifier beside those of your real disks, so check it twice."
   },
   {
    "t": "p",
-   "text": "Two more commands look after what is on the disks. `mdutil -s /` says whether Spotlight keeps an index of the volume, which `mdfind` and `mdls` from [Files](#files/find) depend on. `tmutil` asks Time Machine: `tmutil latestbackup` names the newest backup, `tmutil destinationinfo` the place where backups go, and `tmutil listlocalsnapshots /` the snapshots kept on the Mac itself. Your terminal needs [Full Disk Access](#system/protections) for some of these."
+   "text": "Two more commands look after what is on the disks. `mdutil -s /` says whether Spotlight keeps an index of the volume, which `mdfind` and `mdls` from [Files](#files/find) depend on. `tmutil` asks Time Machine: `tmutil latestbackup` names the newest backup, `tmutil destinationinfo` the place where backups go, and `tmutil listlocalsnapshots /` the snapshots kept on the Mac itself. Some forms of `tmutil` need `sudo`, and your terminal needs [Full Disk Access](#system/protections)."
   },
   {
    "t": "p",
@@ -1085,7 +1085,7 @@
   },
   {
    "t": "p",
-   "text": "These commands read and change how the Mac behaves. Each has a form that only reads. Use it first and note the old value, so that you can go back."
+   "text": "These commands read and change how the Mac behaves. `pmset`, `defaults` and `softwareupdate` have a form that only reads. Use it first and note the old value, so that you can go back."
   },
   {
    "t": "p",
@@ -1101,7 +1101,7 @@
   },
   {
    "t": "p",
-   "text": "**Updates.** `softwareupdate -l` lists the macOS updates that are waiting and changes nothing. `softwareupdate -i -a` installs them all and can restart the Mac without further warning, so save your work first, or use System Settings."
+   "text": "**Updates.** `softwareupdate -l` lists the macOS updates that are waiting and changes nothing. Install them from System Settings unless you manage a machine remotely. `sudo softwareupdate -i -a` installs them all and can restart the Mac without further warning, so save your work first."
   },
   {
    "t": "p",
@@ -1432,7 +1432,7 @@
   },
   {
    "t": "p",
-   "text": "Practise on processes that you start yourself. One exercise uses `python3 -m http.server 8000`, a small web server that offers the files of the current folder to a browser at `http://localhost:8000`; stop it when you are done."
+   "text": "Practise on processes that you start yourself. One exercise uses `python3 -m http.server 8000`, a small web server that offers the files of the current folder to a browser at `http://localhost:8000`. It answers every machine on your network, not only your own, so start it in a folder that holds nothing private, or add `--bind 127.0.0.1`, and stop it when you are done."
   },
   {
    "t": "exercise",
@@ -2982,7 +2982,7 @@
   },
   {
    "t": "p",
-   "text": "The box [diskutil can erase drives](#system/disks) applies to this group: some `diskutil` verbs destroy data immediately. Read it before you go beyond `list` and `info`, and practise with `hdiutil` images."
+   "text": "These cards can cost you data. Verbs such as `eraseDisk`, `partitionDisk` and `apfs deleteVolume` destroy what is on a disk at once. Do not use them on a drive you could not bear to lose. A `diskN` identifier can belong to another disk after a restart, so look it up with `diskutil list` each time and check it twice. The box [diskutil can erase drives](#system/disks) says the same where the section begins. Practise with `hdiutil` images."
   },
   {
    "t": "cmd",
@@ -3865,7 +3865,7 @@
   },
   {
    "term": "predicate",
-   "def": "A filter expression for `log show`, such as process == \"sshd\"",
+   "def": "A filter expression for `log show`, such as process == \"loginwindow\"",
    "line": 1267
   }
  ]
