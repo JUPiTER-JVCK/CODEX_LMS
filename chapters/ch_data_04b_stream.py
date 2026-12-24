@@ -147,7 +147,7 @@ blocks = [
     '''),
     P('To see a real log with partitions and readers on your Mac, start Redpanda or Kafka in a container, an isolated Linux environment that [Containers](#containers) builds, and use `rpk` or `kcat`. The [Apache Kafka introduction](https://kafka.apache.org/intro) explains the words, and the [DataSketches documentation](https://datasketches.apache.org/) the mathematics.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('You can store data, question it and count it while it rushes past. So far you are the only one who sees the answers, in a terminal. Next: [How the Web Works](#web-intro) puts them in front of other people.'),
+    P('You can store data, question it and count it while it rushes past. So far you are the only one who sees the answers, in a terminal. Next: [How the Web Works](#web-intro) puts them in front of other people. Later, [Machine Learning Fundamentals](#ml) turns examples into predictions.'),
 ]
 
 CHAPTER = chapter('data-stream', 'Streams and Sketches: Too Much to Keep',

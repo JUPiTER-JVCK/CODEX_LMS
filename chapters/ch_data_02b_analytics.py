@@ -68,7 +68,7 @@ blocks = [
     ''', title='The same report, right', about='`WITH` names a result so the next step can read it. One row more than before appears. Which device was missing from the wrong report, and why?'),
     CALLOUT('tip', 'A ten-second check', 'After every join, compare `count(*)` with the count of the table you started from. If you started with 12 devices and have 19 rows, you must be able to say why.'),
     H2('Window functions: look sideways', 'windows'),
-    P('`GROUP BY` folds rows together. A **window function** leaves every row in place and lets it look at others. You met `OVER`, `PARTITION BY`, `ORDER BY` and the frame in [SQL and Relational Databases](#sql/windows). Here the frame also appears in its short form, where `ROWS 6 PRECEDING` means `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`.'),
+    P('`GROUP BY` folds rows together. A **window function** leaves every row in place and lets it look at others: the one before it, all of its group, the last seven. You met `OVER`, `PARTITION BY`, `ORDER BY` and the frame in [SQL and Relational Databases](#sql/windows). Here the frame also appears in its short form, where `ROWS 6 PRECEDING` means `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`.'),
     SQL('''
     WITH daily AS (
       SELECT date(taken_at) AS day, avg(latency_ms) AS ms

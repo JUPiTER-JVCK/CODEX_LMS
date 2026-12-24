@@ -167,7 +167,7 @@ blocks = [
             totals[row["site"]] += int(row["count"])
     print(totals)
     '''),
-    P('This local example assumes a previously validated file named `readings.csv` with a site and a non-empty integer count in each record. The file saved in the previous section still contains `West,NA`, so `int()` would stop on that row; set missing counts aside first, or use a copy that keeps only validated rows. Notice the absence of a list around the reader. With a hundred sites, the counter needs roughly a hundred running entries however many intervals the file contains. A single very large quoted field can still require substantial memory, and a new site identifier on every line would make the counter itself grow.'),
+    P('This local example assumes a previously validated file named `readings.csv` with a site and a non-empty integer count in each record. The file saved in the previous section still contains `West,NA`, so `int()` would stop on that row; set missing counts aside first, or use a copy that keeps the validated rows. Notice the absence of a list around the reader. With a hundred sites, the counter needs roughly a hundred running entries however many intervals the file contains. A single very large quoted field can still require substantial memory, and a new site identifier on every line would make the counter itself grow.'),
     P('Try adding a quoted comment column that spans two lines. Compare the number of lines in a text editor with the number of iterations of the loop. If an import fails late, record both the logical record number and the parser’s physical line position. Someone opening the file in an editor will appreciate knowing which one to search for.'),
     H2('Prove an export can be read back', 'roundtrip'),
     P('A good round-trip test includes the characters you are most likely to mishandle. Use the same dialect on both sides and compare the parsed fields. Two writers can choose different quoting styles while preserving every value.'),
@@ -266,7 +266,7 @@ blocks = [
     P('[RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) documents the record and field grammar.'),
     P('In the [Python csv reference](https://docs.python.org/3/library/csv.html) compare `DictReader.restkey` and `restval` with the width check. Try both with a short row and an extra field. Check the footnote on `newline=""` before porting the import between operating systems.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Continue to [SQL](#sql) to keep related tables in one database.'),
+    P('A table that has been parsed, given a schema and accounted for can leave this chapter. Continue to [SQL](#sql) to keep related tables in one database, with keys and constraints instead of a lookup by name alone.'),
 ]
 
 CHAPTER = chapter('csv', 'Working with CSV and Tabular Data',

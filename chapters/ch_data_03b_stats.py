@@ -104,7 +104,7 @@ blocks = [
         ['least-squares line', 'RANSAC, least absolute error', 'more computing, a threshold to choose'],
     ]),
     H2('The Kalman filter: two unsure sources are better than one', 'fusion'),
-    P('Your position is known in two ways. You can calculate it from the last one and your speed, or you can measure it with a noisy receiver. Average them, and give more weight to the one with less uncertainty. Repeat this every tenth of a second and you have a **Kalman filter**, which flies aircraft, steadies the dot on your map and tracks the drift of a clock.'),
+    P('Your position is known in two ways. Two unsure sources are better than one. You can calculate it from the last one and your speed, or you can measure it with a noisy receiver. Average them, and give more weight to the one with less uncertainty. Repeat this every tenth of a second and you have a **Kalman filter**, which flies aircraft, steadies the dot on your map and tracks the drift of a clock.'),
     LAB('kalman', 'Tell the filter that the sensor is terrible, then that it is perfect. Between the two lies a setting that follows the truth more closely than either source alone.'),
     RUN('''
     def combine(a, var_a, b, var_b):

@@ -195,7 +195,7 @@ blocks = [
     EXPLAIN QUERY PLAN
     SELECT kind FROM devices WHERE site_id = 1;
     '''),
-    P('In the local fixture, look for `COVERING INDEX` in the second plan: the index already holds every column the query needs, so the engine need not visit the table. [An index that contains the answer](#db-engine/plans) explains that. The offline query lab above counts steps in a simplified model. Run these statements at the SQLite prompt to see your engine’s actual choice.'),
+    P('In the local fixture, look for `COVERING INDEX` in the second plan: the index already holds every column the query needs, including `kind`, so the engine need not visit the table. Add `capacity` to the result columns and the cover is gone. [An index that contains the answer](#db-engine/plans) explains that. The offline query lab above counts steps in a simplified model. Run these statements at the SQLite prompt to see your engine’s actual choice.'),
     P('Which column of a two-column index comes first also decides which filters it can serve. [Why the order of columns in an index matters](#db-engine/index-order), two chapters on, works through it.'),
     H2('Transactions and parameters: write changes safely', 'transactions'),
     P('''INSERT adds rows, UPDATE changes matching rows and DELETE removes them. Preview the WHERE filter before using it in a write. A transaction groups related writes so they succeed or roll back together. ACID means atomicity, consistency with constraints, isolation from competing work and durability after commit. Engines expose different isolation levels.'''),
