@@ -6,7 +6,7 @@
 - **Done:** all the merges of Task 3.3, each group read a second time by another agent. Waves 1 and 2 are merged.
 - **Done:** wave 3 (G07, G08, G12, G14, G15, G19, G20) and the warning boxes Gotti approved. PR 64 is merged. That ends Task 3.3.
 - **Done:** the pilot of Phase 4 (Task 4.1 and Task 4.3: `files`, `code-hello`, `code-vars`). Gotti approved it at Gate 4 on 24 December 2026, with no corrections to `STYLE.md`. CI checks for loss at phase 4 from this pilot on.
-- **Now:** PR 67 holds the pilot and waits to be merged. The locked box of `files` (E045) waits for an answer in `locked-changes.md`.
+- **Now:** PR 67 holds the pilot and waits to be merged. Gotti approved the new words of the locked box in `files` (E045), and the box has them.
 - **Next:** Task 4.4, the other units in waves. The first wave is U01 to U04, without the three chapters of the pilot.
 
 ## Open

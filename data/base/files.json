@@ -1190,7 +1190,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`Permission denied` means the classic bits, ownership or ACLs refuse you: inspect with `ls -ld`, `id` and fix with `chmod` or `chown`. `Operation not permitted` means something stronger said no: SIP, a file flag, or a privacy rule, and `sudo` will not help. The two messages point at different fixes.",
+     "text": "`Permission denied` means the classic bits, ownership or ACLs refuse you: inspect with `ls -ld`, `id` and fix with `chmod` or `chown`. `Operation not permitted` usually means something stronger said no: SIP, a file flag, or a privacy rule, and then `sudo` will not help. The same message also appears when you `chmod` a file that belongs to somebody else, or delete such a file from a folder with the sticky bit, and there `sudo` does help. The two messages point at different fixes.",
      "line": 1
     }
    ],
