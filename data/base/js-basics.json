@@ -26,7 +26,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The ten chapters from [Meet Bit: Your First Program](#code-hello) to [the capstone](#code-capstone) teach the same ideas (variables, decisions, loops, functions, arrays, objects and classes) in JavaScript and Python side by side, with a stepper and a robot, before you meet the details here.",
+     "text": "The ten chapters from [Meet Bit: Your First Program](#code-hello) to [the capstone](#code-capstone) teach the same ideas (variables, decisions, loops, functions, arrays, objects and classes) in JavaScript and Python side by side, with a stepper and a robot, before you meet the details here and in the next two chapters.",
      "line": 1
     }
    ],
@@ -2755,7 +2755,7 @@
    ],
    "hints": [
     "`process.argv.slice(2)` gives just your arguments, as strings.",
-    "Convert with `.map(Number)` and sort with a [comparator](#js-data/sorting-needs-a-comparator), `(a, b) => a - b`."
+    "Convert with `.map(Number)` and sort with a [comparator](#js-data/sorting-needs-a-comparator), `(a, b) => a - b`. The next chapter explains `map` and `toSorted`."
    ],
    "solution": "mkdir -p ~/lab/web/js && cd ~/lab/web/js\necho 'console.log(process.argv.slice(2).map(Number).toSorted((a, b) => a - b))' > ports.js\nnode ports.js 8080 22 443",
    "why": [

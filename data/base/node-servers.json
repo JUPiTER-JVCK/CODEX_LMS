@@ -8,7 +8,7 @@
  "level": "intermediate",
  "goals": [
   "Build a JSON API on node:http, then rebuild it with Express middleware",
-  "Configure a server with .env, answer CORS preflights, debug with --inspect and test with node --test",
+  "Configure a server with npm scripts and .env, answer CORS preflights, debug with --inspect and test with node --test",
   "Send server-sent events and clean up when a visitor leaves"
  ],
  "file": "37a-node-servers.gm",

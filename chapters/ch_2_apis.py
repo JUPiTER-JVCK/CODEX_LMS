@@ -86,9 +86,9 @@ blocks = [
     pattern. (5) Send `GET /api/me` without and then with the token: which response header tells a client how to authenticate?'''),
 
     H2('Calling an API from code', 'fetch'),
-    P('''`fetch` resolves for every answer the browser lets you read, `404` and `500` included, so check `res.ok` yourself;
-    [Asynchronous JavaScript](#js-async/fetch) shows both cases. The boxes here run against `lab.local`, so relative
-    URLs like `/api/devices` go to it.'''),
+    P('''`fetch` resolves for every answer the browser lets you read, `404` and `500` included, so check `res.ok` yourself.
+    The boxes here run against `lab.local`, so relative URLs like `/api/devices` go to it.
+    [Asynchronous JavaScript](#js-async/fetch) shows a `404` that resolves beside a request that gets no answer at all.'''),
     P('Creating a resource means sending a body and saying what format it is in. The server answers `201` and a `Location` header:'),
     JSRUN('''
     const res = await fetch('/api/devices', {

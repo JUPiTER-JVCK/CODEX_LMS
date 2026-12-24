@@ -9,7 +9,7 @@ fda68cb39e68,paragraph,js-basics/arrays,js-data/callbacks-find-filter-map-reduce
 af606ecb4d8f,paragraph,js-basics/arrays,js-data/sorting-needs-a-comparator,merged,S4: same paragraph; the operators section is in the chapter before and is linked
 db1a5a22a5a8,paragraph,js-basics/json,js-data/json,merged,"S4, S6: same paragraph; the link leads to js-async/fetch"
 960cae86a8da,list,js-basics/mistakes,js-basics/mistakes,merged,"S4: the list is divided; the four points on sort, copies, months and JSON stand in js-data/mistakes word for word"
-js-basics-ex-node-in-your-terminal,exercise,js-basics/practice,js-basics/practice,changed,"S4: the second hint links to the comparator, which is taught in js-data now"
+js-basics-ex-node-in-your-terminal,exercise,js-basics/practice,js-basics/practice,changed,"S4: the second hint links to the comparator, which is taught in js-data now, and says that the next chapter explains map and toSorted"
 js-basics-ch-javascript-fundamentals-checkpoint,checkpoint,js-basics/practice,js-basics/practice,changed,S4: the questions on sort and JSON.stringify went to js-data-ch-javascript-data-checkpoint word for word
 8fab23679cb2,paragraph,js-basics/practice,js-data/practice,merged,"S4, S6: the closing moved to the end of js-data; asynchronous code is named as the chapter after next. js-basics has a new closing"
 ea9bf6279b57,paragraph,js-deeper,js-deeper,merged,"S6: same opening without the single thread and the fetch wrapper, which are in js-async"
@@ -46,3 +46,5 @@ devtools-ex-break-it-then-make-it-survive-retry-api-flaky,exercise,devtools/prac
 fe65c7ed7118,paragraph,web-capstone,web-capstone,merged,S1: same paragraph with node-servers among the chapters it builds on (follow)
 web-capstone-ex-sort-the-list-from-the-query-string,exercise,web-capstone/practice,web-capstone/practice,changed,S4: the explanation links to sorting in js-data (follow)
 84c13d6a6338,paragraph,cheats/javascript,cheats/javascript,merged,"S4, S6: same line with js-data and js-async added (follow)"
+cmd-path-join path.join(),card,node/fs,node/fs,changed,S1: the static server it points to is in the next chapter now and is linked
+74690ba4a695,table,node/npm,node/npm,merged,S1: same table; the scripts row links to node-servers/scripts-and-watch-mode

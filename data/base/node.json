@@ -1220,7 +1220,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`join` concatenates with `/`, collapses duplicate slashes and resolves `.` and `..` textually, without touching the disk. `resolve` works right to left until it has an absolute path, prefixing `process.cwd()` if needed. Because `..` is resolved, joining user input onto a base folder can climb out of it: `path.join('/srv/public', '../app.js')` is `/srv/app.js`. Always check the result still starts with the base folder, as the static server below does.",
+     "text": "`join` concatenates with `/`, collapses duplicate slashes and resolves `.` and `..` textually, without touching the disk. `resolve` works right to left until it has an absolute path, prefixing `process.cwd()` if needed. Because `..` is resolved, joining user input onto a base folder can climb out of it: `path.join('/srv/public', '../app.js')` is `/srv/app.js`. Always check the result still starts with the base folder, as the [static server](#node-servers/the-server) in the next chapter does.",
      "line": 1
     }
    ],
@@ -1829,7 +1829,7 @@
     ],
     [
      "`scripts`",
-     "named shell commands: `npm run NAME` (`test`, `start` also work without `run`)"
+     "named shell commands: `npm run NAME` (`test`, `start` also work without `run`) ([Scripts and watch mode](#node-servers/scripts-and-watch-mode))"
     ],
     [
      "`dependencies`",
