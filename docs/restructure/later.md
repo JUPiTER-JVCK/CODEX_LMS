@@ -4,3 +4,34 @@ New ideas during the content freeze (D14), and sections that still seem misplace
 
 | Idea | Where it came from |
 | --- | --- |
+| welcome has no section 'See it for real'. As an orientation chapter it may not need one. | Phase 4 wave 1, U01 |
+| setup has no section 'See it for real'. The whole chapter happens on the reader's Mac. | Phase 4 wave 1, U01 |
+| welcome/map: the tip 'Short on time?' could give two or three short paths by aim. The one path leaves out zsh-basics, which explains wildcards and quoting. | Phase 4 wave 1, audit U01 |
+| welcome/legend explains sixteen kinds of elements in one table before the reader has seen most of them. Fewer rows, with the rest where each kind first appears, would shorten the way to setup. | Phase 4 wave 1, audit U01 |
+| setup/lab: the box 'Do not create ~/lab yourself' stands in setup/pycharm and would do its work better directly before the Lab Kit. | Phase 4 wave 1, audit U01 |
+| labScript() in src/engine.js: leave out the first line of the Lab Kit, a comment, or move it into the function, so that pasting it prints no error. Then the sentence on `zsh: command not found: #` in setup/lab goes too. | Phase 4 wave 1, second reader of U01, R4 |
+| `computers` and `zsh-basics` have no section "See it for real". | Phase 4 wave 1, U02b |
+| `computers`: two or three conversions with pencil and paper; since the Python exercises moved, no exercise on binary numbers is left. | Phase 4 wave 1, U02b, audit U02a |
+| `computers/numbers`: a small lab for byte order, the only idea of the chapter without one. | Phase 4 wave 1, U02b, audit U02a |
+| `zsh-basics`: missions for its practice terminal; `files` and `pipes` have them. | Phase 4 wave 1, U02b, audit U02a |
+| `pipes` and `text` have no "See it for real" section. | Phase 4 wave 1, U02c |
+| `text/shape` covers eleven tools, but its heading names six. | Phase 4 wave 1, U02c |
+| `scripting`: an exercise that turns `triage.zsh` from `pipes` into a tool with options, as `pipes` promises. | Phase 4 wave 1, U02c |
+| The lab's `access.log` and `ips.txt` have no address in common. So `grep -F -f ips.txt access.log \| wc -l` prints 0, "IPs that are in both files" prints nothing, and the exercise "IPs in the log but not in the inventory" returns every client. | Phase 4 wave 1, U02c, run on the lab files |
+| **The practice terminal teaches the wrong order of redirections.** In `src/sim.js`, `> file 2>&1` leaves the errors on the screen and `2>&1 > file` puts them in the file: the opposite of zsh and of `pipes/order-matters`. `sort data.txt > data.txt` does not empty the file, and `> a > b` writes to `a` only. | Phase 4 wave 1, U02c, run under Node 22 |
+| Missing in `src/sim.js`: here-documents, `>\|`, `find -print0`, `$pipestatus`, and any effect of `setopt pipefail` and `NO_CLOBBER`; the commands `join`, `fold`, `fmt`, `jq`, `xxd`, `base64`, `rg`, `fzf`. Wrong: `nl -ba` prints nothing, `uniq -f 1` takes `1` for a file, `grep --include` is refused, `paste - - -` prints each line three times. When one is mended, the paragraphs in `pipes/sim` and `text/sim` have to follow. | Phase 4 wave 1, U02c, second reader |
+| `scripting`: a note on which sections are enough for a first reading (first, vars, tests, loops). | Phase 4 wave 1, U02d, audit U02b |
+| `scripting` and `system` have no "See it for real" section, and `system` has no practice terminal. | Phase 4 wave 1, U02d, audit U02b |
+| The hints of seven missions (code-3-pick, code-3-wall, code-4-corridor, code-4-trail, code-5-there-back, code-5-walk, code-5-return) give most of the solution in code. Decide whether a hint should stop earlier. | Phase 4 wave 1, U03b, old branch |
+| The opening picture of code-loops shows roll(3), a command that Bit does not know. The one of code-hello shows roll(3) and deliver(). | Phase 4 wave 1, U03b, audit U03 |
+| The opening picture of code-objects calls the robots Bit, Ada and Rex; the text has Bit, Pip and Dot. | Phase 4 wave 1, U03c, U03 audit, carried over from the first try at wave 1 |
+| The exercises are fixed to one language: code-6-ex-evens, code-7-ex-total and code-9-ex-drain are JavaScript only. A reader who chose Python alone meets one JavaScript exercise per chapter. A version in both languages would keep the promise of code-hello. | Phase 4 wave 1, U03c, U03 audit, carried over |
+| `code-lists`, `code-dicts` and `code-objects` have no section 'Common mistakes'. Material for one, tried with Python 3.12 and Node 22, stands in docs/restructure/changes/U03c.md: words borrowed from the other language, `for k, v in d` without .items(), for ... of on an object, a method without self, a class called without new. | Phase 4 wave 1, U03c, The old branch had such sections; ruling for wave 1: none is invented |
+| code-lists, code-dicts and code-objects have no 'See it for real'. | Phase 4 wave 1, U03c, STYLE.md, the shape of a chapter |
+| The opening picture of code-debug could use the enrgy example of the text. | Phase 4 wave 1, U03d, audit U03 |
+| code-debug and code-capstone have no "See it for real". An idea for code-debug: read a real error message from a program of the reader's own. | Phase 4 wave 1, U03d, shape in STYLE.md |
+| `thinking` has no "See it for real" section. A candidate: time `sort`, `uniq` and a set on a large log on the student's own Mac. | Phase 4 wave 1, U04, chapter shape |
+| `thinking/structures`: a small lab for breadth-first search. Text and program are all there is. | Phase 4 wave 1, Audit U04 |
+| `github/actions`: an example workflow that runs a shell script or a Python test instead of `npm ci`. Node comes in part 8, so the project `github-project` asks for a workflow that the student cannot fill with a project of their own yet; with `check.zsh` from hello-repo they could. | Phase 4 wave 1, Audit U04 |
+| `github`: an opening picture for both halves. Today's caption covers only the pull request. | Phase 4 wave 1, Audit U04 |
+| Lab `ghactions` shows Node 22 and 24 with the jobs lint, test and package, the workflow above it Node 24 and 26 with one job `check`. The text says now that the lab follows a different workflow; giving both the same jobs would be better. | Phase 4 wave 1, Audit U04 |
