@@ -13,7 +13,7 @@ blocks = [
     instructions did not say what you meant, or you were wrong about what the instructions *do*. Either way the fault is in your
     understanding, which is encouraging, because that is the part you can fix. The detective work is finding the first place where
     what the program is really doing differs from what you thought.'''),
-    CALLOUT('why', 'Why learn debugging early', '''Experienced programmers are not people who write code without mistakes. They are the people who find mistakes quickly. A method (reproduce it, shrink it, guess, test, fix) turns hours of
+    CALLOUT('why', 'Why learn debugging early', '''Experienced programmers are not people who write code without mistakes. They are the people who find mistakes quickly. A method (reproduce it, shrink it, guess, look, fix) turns hours of
     staring into minutes. And because a program that is hard to debug is a program that is hard to change, the habits in this chapter also make you write simpler code in the first place.'''),
 
     H2('Three kinds of problem: syntax errors, runtime errors and logic bugs', 'kinds'),
@@ -193,7 +193,7 @@ blocks = [
         '''),
     P('''Change `*` to `+` and run it again: the first test fails, and the message says which. In Python the program ends there.
     In JavaScript it carries on, so both tests report a failure and the last line still says "all tests passed". With `console.assert`, read the
-    reports and not the last line: only when there is no `Assertion failed` above it have the tests passed.'''),
+    reports and not the last line: the tests have passed only if there is no `Assertion failed` above it.'''),
     P('''The Python and JavaScript exercises in this book are checked this way: when you press **Check my answer**, the page runs your code, then a
     handful of `assert`s that say what correct looks like. Exercises for the terminal or for thinking have no such button. There you compare your
     work with the solution, or run the command that some of them give you for checking.'''),
