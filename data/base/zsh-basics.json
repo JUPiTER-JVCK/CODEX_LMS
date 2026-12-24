@@ -280,7 +280,7 @@
   },
   {
    "t": "p",
-   "text": "Several builtins answer the question \"what is this name?\". `type` says in a sentence what the shell would use, and `type -a` lists every match, the one that runs first. `which` prints the path of a program, and for an alias or a function its definition. `whence` is the builtin behind both, and `whence -w` prints only the kind of word, such as `builtin` or `command`. In a script use `command -v`: it works in bash too, and its exit status says whether the name was found. (`which` in a script run by bash or `sh` is a different program with different output.)",
+   "text": "Several builtins answer the question \"what is this name?\". `type` says in a sentence what the shell would use, and `type -a` lists every match, beginning with the one that runs. `which` prints the path of a program, and for an alias or a function its definition. `whence` is the builtin behind both, and `whence -w` prints only the kind of word, such as `builtin` or `command`. In a script use `command -v`: it works in bash too, and its exit status says whether the name was found. (`which` in a script run by bash or `sh` is a different program with different output.)",
    "line": 93
   },
   {
