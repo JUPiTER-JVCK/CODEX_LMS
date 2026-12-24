@@ -80,6 +80,11 @@
    "chapter": "devtools",
    "place": "storage",
    "text": "Tip \"Cookies in depth\": the cookie chapter \"starts with a lab that follows one login cookie through your own browser\". The first lab there (ckdance, cookies/idea) is a simulation of three exchanges. The lab in the student's own browser is \"Lab 1\" in cookies/inspect, further down."
+  },
+  {
+   "chapter": "cookies",
+   "place": "anatomy",
+   "text": "The line on Secure, and the removed table of devtools/storage before it, say that localhost is treated as secure for development. Safari may not make that exception. From memory, not checked."
   }
  ],
  "questions": [],

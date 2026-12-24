@@ -1140,7 +1140,7 @@
   },
   {
    "t": "p",
-   "text": "The Safari shortcuts are the ones Apple and WebKit document for current Safari (27). Shortcuts move between versions; each menu item shows the current one on its right. The DevTools drawer in this book's playgrounds imitates the panes you will use most, and [Browser DevTools](#devtools) covers the real ones panel by panel.",
+   "text": "The Safari shortcuts are the ones Apple and WebKit document for current Safari (27). Shortcuts move between versions. The menu items name the same commands if you prefer the mouse, and each shows the current shortcut on its right. The DevTools drawer in this book's playgrounds imitates the panes you will use most, and [Browser DevTools](#devtools) covers the real ones panel by panel.",
    "line": 575
   },
   {

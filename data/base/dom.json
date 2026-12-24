@@ -2041,7 +2041,7 @@
   },
   {
    "t": "p",
-   "text": "The most common DOM bug of all is a script that runs before the elements it needs exist. A classic `<script src=\"app.js\">` in `<head>` runs as soon as the parser reaches it, **before** `<body>` is parsed, so `document.querySelector('#status')` returns `null` and the next line throws `TypeError: Cannot set properties of null`. The fix is to run the script after parsing: put `defer` or `type=\"module\"` on the tag. [HTML](#html/scripts) has the table of when each kind of script runs.",
+   "text": "The most common DOM bug of all is a script that runs before the elements it needs exist. A classic `<script src=\"app.js\">` in `<head>` runs as soon as the parser reaches it, **before** `<body>` is parsed, so `document.querySelector('#status')` returns `null` and the next line throws `TypeError: Cannot set properties of null`. The best fix is `defer` or `type=\"module\"` on the tag; a script at the end of `<body>` also works. [HTML](#html/scripts) has the table of when each kind of script runs.",
    "line": 961
   },
   {

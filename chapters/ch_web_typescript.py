@@ -70,7 +70,7 @@ blocks = [
     P('This assignment succeeds because the required shape is present. Both variables refer to the same object, so the log prints false.'),
     H3('Why a literal can behave differently'),
     P('Try passing `{ name: "Hall", online: true, rack: 4 }` directly to `label`. In this position, as when it is assigned directly to a declared type such as `Device`, a fresh object literal receives an extra check for unexpected properties. The checker has a good opportunity to catch a spelling mistake when the object is written specifically for the call. In contrast, a previously created inventory record can have many legitimate uses beyond this card.'),
-    P('Remove `online` from the original item and try again. Now even the variable fails the check. Extra information and missing required information create different problems. The function body tells you why. Without a boolean it cannot tell a known offline device from a value that never supplied its status.'),
+    P('Remove `online` from `item`, in the program with `label`, and try again. Now even the variable fails the check. Extra information and missing required information create different problems. The function body tells you why. Without a boolean it cannot tell a known offline device from a value that never supplied its status.'),
     H2('Narrow a union', 'narrowing'),
     P('''A literal tag such as state makes a discriminated union. A switch on the tag tells the checker which fields exist in each case. Assign what remains to never to find a newly added case that the switch forgot. The type `never` has no possible values, so the assignment type-checks only when no case is left.'''),
     CODE('ts', '''

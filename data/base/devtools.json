@@ -1880,7 +1880,7 @@
   },
   {
    "t": "p",
-   "text": "Cookies are the only store the server sees, because the browser attaches them to requests in the `Cookie` header. Their attributes are security controls, shown as columns in the cookie table.",
+   "text": "Cookies are the only store the server sees, because the browser attaches them to requests in the `Cookie` header. Their attributes, such as `HttpOnly`, `Secure` and `SameSite`, are security controls, shown as columns in DevTools' cookie table; [the cookie chapter](#cookies/anatomy) explains each.",
    "line": 813
   },
   {
@@ -1933,7 +1933,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The cookie columns you see here (Domain, Path, Expires, HttpOnly, Secure, SameSite) are explained in [Cookies, Tracking and Privacy](#cookies), which starts with a lab that follows one login cookie through your own browser. The short form is in [HTTP and TLS](#http/cookies).",
+     "text": "The cookie columns you see here (Domain, Path, Expires, HttpOnly, Secure, SameSite) are explained in [Cookies, Tracking and Privacy](#cookies), which starts with a lab that follows one login cookie through your own browser. [HTTP and TLS](#http/cookies) has a short form for `HttpOnly`, `Secure`, `SameSite` and the expiry.",
      "line": 1
     }
    ],
@@ -2041,7 +2041,7 @@
   },
   {
    "t": "p",
-   "text": "The classic self-inflicted slowdown is **layout thrashing**: reading a layout value right after writing a style, in a loop, forces the browser to compute layout again on every pass. [The DOM](#dom/perf), the next chapter, explains it and lets you measure the difference.",
+   "text": "The classic self-inflicted slowdown is **layout thrashing**: reading a layout value right after writing a style forces the browser to compute layout at once; in a loop it does so on every pass. [The DOM](#dom/perf), the next chapter, explains it and lets you measure the difference.",
    "line": 878
   },
   {
