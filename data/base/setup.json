@@ -678,7 +678,7 @@
   },
   {
    "t": "p",
-   "text": "With Homebrew in place, one command installs the tools that the book uses most; a few later chapters add some of their own. Homebrew skips anything already present, so it is safe to run again.",
+   "text": "With Homebrew in place, one command installs the tools that the book uses most; later chapters add some of their own. Homebrew skips anything already present, so it is safe to run again.",
    "line": 271
   },
   {
