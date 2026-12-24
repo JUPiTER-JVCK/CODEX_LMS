@@ -563,7 +563,7 @@
     [
      "**Stack**",
      "last in, first out",
-     "undo, nested things, `cd -` history",
+     "undo, nested things",
      "matching nested brackets, backtracking"
     ],
     [
