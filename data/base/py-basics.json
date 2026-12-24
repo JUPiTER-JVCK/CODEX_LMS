@@ -1,7 +1,7 @@
 {
  "id": "py-basics",
  "title": "Python Basics",
- "sub": "Values, types, strings, bytes and the operators that connect them, with a reference card for every built-in and string method",
+ "sub": "Values, types, strings, bytes and the operators that connect them, with reference cards for the built-in functions and string methods used here",
  "part": "code",
  "num": "",
  "time": 159,
