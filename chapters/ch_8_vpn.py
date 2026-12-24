@@ -268,7 +268,7 @@ blocks = [
                  'The `DNS` line replaces your DNS settings, and `down` puts them back. If the Mac loses its network name resolution after a crash, `networksetup -setdnsservers Wi-Fi Empty` resets it.'],
         see=['wg', 'wg genkey', 'route'], tags=['sudo']),
 
-    H2('Setting up a tunnel, step by step', 'handshakes'),
+    H2('Handshakes: how both ends agree on keys', 'handshakes'),
     P('''A tunnel is not usable until both ends have agreed on keys. Pick each protocol below and step through the messages. WireGuard does it in one round trip with nothing
     to negotiate. IKEv2 (the protocol IPsec uses) takes two, negotiates algorithms and has to bring up a control channel and a data channel. OpenVPN runs a whole TLS
     handshake inside its own packets. The differences explain most of their strengths and their weaknesses.'''),
