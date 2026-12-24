@@ -1,0 +1,24 @@
+item,kind,from,to,action,reason
+312ba9bd862e,paragraph,formats/parse,formats/parse,merged,"C36: the same loop, split around the new sub-headings: what a parser does stands above struct, 'Here is the loop' below it"
+6f55fe732f7c,table,formats/polyglots,sec-files/defence,merged,"C18: the content security policy row is in the rules of sec-files/defence, the forensics row in sec-files/type, hash collisions stay named in formats/polyglots, scanners and uploads in the paragraph that replaced the table"
+51b238dd899f,callout,formats/polyglots,sec-files/defence,merged,"C18: re-encode, explicit type, nosniff and trailing data after IEND are in the rules of sec-files/defence; 'decide the type from its bytes' is not carried, because sec-files says the opposite (E094)"
+fmt-checkpoint,checkpoint,formats/practice,formats/practice,changed,"C18: the question on accepting an uploaded image left, because nothing in formats prepares it now; secfile-check asks its nosniff half"
+e378c596b71d,paragraph,codes/lossy,formats/jpeg,merged,C31: the 64 patterns are in formats/jpeg; two sentences and a link stay; 'stores the coarse ones exactly' is not carried (E096)
+e3d4a1b682bf,list,files/perms,files/perms,merged,"C35: same list; takes in that cp keeps extended attributes and cat does not, and that the book never needs SIP off"
+b9615671513a,list,system/protections,system/protections,merged,C35: files/perms is the home of SIP; two sentences and a link stay
+34e7779d0de4,paragraph,system/mac-formats,formats/mac-formats,merged,C35: moved to formats without the link to its own chapter; universal binaries are tied to the section above
+a2f9434ba3e1,paragraph,system/mac-formats,files/perms,merged,"C35: files has extended attributes, quarantine (card xattr) and the address a download came from (card mdls); the sentence on cp and cat is new there"
+942fdebf3a0f,code,system/mac-formats,formats/mac-formats,merged,"C35: the line that counts universal binaries moved; ls -l@ and xattr -l are in files/perms and files/real, mdls in the card mdls"
+01759510ad17,lab,routing,routing,merged,C32: the caption of the opening picture no longer says 'from this chapter'
+69474b22028a,paragraph,routing/learning,routing/learning,merged,"C32: same paragraph with a link back to algorithms/graphs, the home of the method"
+cmd-namedtuple namedtuple,card,py-data/collections,py-data/collections,changed,"C36: See also named 'dataclasses', which is no card; it names @dataclass now"
+7c2334cdd38a,paragraph,py-data/dataclasses,py-oop/dataclasses,merged,"C36: two sentences and a link stay, under a sub-heading after namedtuple"
+c0b37c75239c,code,py-data/dataclasses,py-oop/dataclasses,merged,"C36: py-oop has the same class Host with a default factory, the append and the == test"
+10c5d585838f,paragraph,py-net/framing,py-net/framing,merged,"C36: same paragraph with a link to formats/struct, because struct is used before py-net/struct"
+52f079884dce,paragraph,py-net/struct,formats/struct,merged,C36: formats/parse introduces struct now
+c44c0a16bf28,paragraph,py-net/struct,py-net/struct,merged,"C36: the rule to start a wire format with ! stays, behind a link to formats/struct"
+33c0c28f8d5f,paragraph,sec-files/type,sec-files/type,merged,C18: repeated formats/magic; two sentences and a link
+d10357f9f0f9,paragraph,sec-files/mocks,sec-files/mocks,merged,C18: repeated formats/polyglots; two sentences and a link
+e5d336595a0e,list,sec-files/defence,sec-files/defence,merged,"C18: same rules; they take in trailing data and the content security policy from formats, and a new file name outside the web root from hack-web/uploads"
+secfile-check,checkpoint,sec-files/practice,sec-files/practice,changed,"C18: takes a question on nosniff, the half of the question that left fmt-checkpoint"
+55526e8ebc50,paragraph,computers/numbers,computers/numbers,merged,"C36: needed only with the follow edit of computers: same paragraph, its link leads to the home of struct"

@@ -10,7 +10,7 @@ blocks = [
     P('A picture arrives at your server. The name ends in `.png`, the first bytes say PNG, and it opens as a picture. It is also a ZIP archive with a program inside, and a web page. None of the three is broken. Each reader finds what it is looking for and ignores the rest. This chapter shows how such files come about, why they defeat so many checks, and what a check looks like that they do not defeat.'),
     P('The methods come from Ange Albertini, who has taken apart file formats for many years and published tools, posters and thousands of samples under the name Corkami. If you have not read [File Formats](#formats), start there.'),
     H2('A file has no type', 'type'),
-    P('There is no place in a file that says what it is. There are only readers with opinions. The name is an opinion of whoever sent it. The first bytes are an opinion too. `file`, your browser, the mail scanner and the program that finally opens it may all disagree, and an attacker needs only two that do.'),
+    P('No place in a file says for certain what it is: the name and the first bytes are only claims, as [File Formats](#formats/magic) showed. `file`, your browser, the mail scanner and the program that finally opens it may all disagree, and an attacker needs only two that do.'),
     TABLE(['A reader looks', 'Examples', 'So a foreign file can'], [
         ['at byte 0 and nowhere else', 'PNG, GIF, JPEG, ELF, WebAssembly', 'only be the host, not the guest'],
         ['somewhere in the first kilobyte', 'PDF', 'come first, if it is short'],
@@ -18,6 +18,7 @@ blocks = [
         ['at a fixed distance', 'TAR (257 bytes in), DICOM (128), ISO images (32 KB)', 'use the free space in front'],
         ['at anything that makes sense', 'HTML', 'be almost everywhere'],
     ]),
+    P('The same trap waits in forensics: a tool reports one type and misses the archive hidden inside the file or after it.'),
     H2('Build one', 'build'),
     P('Every format has places that readers must skip: comments, private chunks, padding. That is where the guest goes. The lab does the byte work and then gives the finished file to real parsers. Download one and try your own programs on it.'),
     WIDGET('polybuild', files=FILES),
@@ -43,7 +44,7 @@ blocks = [
     P('Corkami’s program [mitra](https://github.com/corkami/mitra) knows about forty formats and finds 288 combinations of them that work. The fourth layout is the surprising one. Neither format has to accept being second.'),
     POSTER('dicom', 'The clearest cavity of all. A medical image starts with 128 bytes that mean nothing. The standard left them free on purpose, so that the file could be a TIFF at the same time. In 2019 a researcher put a Windows program there: a picture of a patient that is also malware.'),
     H2('Files that only pretend', 'mocks'),
-    P('A polyglot really is two things. A **mock** only looks like something. It carries the signature of a format in the right place and nothing else, just enough to convince a type checker. That is useful against a scanner that decides by signature which checks to run. “This is a picture, no need to look for macros.”'),
+    P('A polyglot really is two things, while a **mock** has only the signature of a format, in the right place and nothing else ([File Formats](#formats/polyglots) calls one with many signatures a **polymock**). That is enough for a type checker, and useful against a scanner that decides by signature which checks to run: “This is a picture, no need to look for macros.”'),
     RUN('''
     SIGNATURES = {"PNG": (0, b"\\x89PNG\\r\\n\\x1a\\n"), "PDF": (0, b"%PDF-"), "ZIP": (0, b"PK\\3\\4"), "TAR": (257, b"ustar"), "DICOM": (128, b"DICM"), "GIF": (0, b"GIF89a")}
 
@@ -142,8 +143,9 @@ blocks = [
     H2('A check that holds', 'defence'),
     OL('**Decide what you accept.** “PNG and JPEG up to 10 MB and 6,000 pixels” is a rule. “No dangerous files” is a wish.',
        '**Do not guess the type.** The upload form says what it wants. If that parser fails, refuse. Never fall back to “then it might be …”.',
-       '**Parse completely and write again.** Decode the picture and save the pixels as a new file. Convert the document. What you did not understand does not survive.',
-       '**Serve it so that nobody guesses.** Fixed `Content-Type`, `X-Content-Type-Options: nosniff`, `Content-Disposition: attachment`, and a separate domain for foreign content.',
+       '**Parse completely and write again.** Decode the picture and save the pixels as a new file. Convert the document. What you did not understand does not survive. Strip or reject what you do not need, such as trailing data after `IEND` or a ZIP end record inside an image.',
+       '**Store it where nothing runs.** Give the file a new random name with an extension you choose, and keep it outside the web root.',
+       '**Serve it so that nobody guesses.** Fixed `Content-Type`, `X-Content-Type-Options: nosniff`, `Content-Disposition: attachment`, and a separate domain for foreign content. A file that is both an image and valid JavaScript can otherwise be loaded as a script from an allowed origin, past your Content-Security-Policy.',
        '**Open it in a box.** Parsers for complicated formats have holes. Let them run without network and without rights, see [Sandboxes](#sec-sandbox).',
        '**Use one parser for checking and for using.** Two parsers are two opinions.'),
     P('Rule three has a price. Re-encoding a photo loses a little quality, and re-writing a signed PDF breaks the signature. Where the original must be kept, store it out of reach and show people the converted copy.'),
@@ -152,6 +154,7 @@ blocks = [
           Q('Why can a ZIP archive be hidden behind almost any other file?', [('Its readers start at the end', True), ('It has no signature', False), ('It is always compressed', False)], 'They look for the end record and follow its pointers backwards.'),
           Q('An upload filter checks the first eight bytes for the PNG signature. What does that prove?', [('Only that the first eight bytes are right', True), ('That the file is a harmless picture', False)], 'Polyglots and mocks both pass.'),
           Q('What removes a hidden guest from a picture most reliably?', [('Decoding it and saving the pixels as a new file', True), ('Renaming it', False), ('Scanning it for known malware', False)], 'Only what the decoder understood is written out again.'),
+          Q('You serve an upload with a fixed `Content-Type`. What does `X-Content-Type-Options: nosniff` add?', [('The browser may not guess another type from the bytes', True), ('The server scans the file for malware', False), ('The file can no longer be a polyglot', False)], 'Without it a browser may look at the bytes and decide for itself. The file stays what it is; only the guessing stops.'),
           Q('Two JSON libraries read `{"admin": false, "admin": true}` differently. What is that called?', [('A parser differential', True), ('A polyglot', False)], 'One format, two opinions. Refuse input with double keys.')),
     PROJECT('secfile-project', 'Judge an upload form', 'advanced', 90, ['file formats', 'testing', 'defence'],
             H3('Collect witnesses'), P('Download six files from the lab: a real PNG, a PNG with ZIP, a PNG with HTML, a JPEG with PDF, a GIF with ZIP behind it, and a text file renamed to `.png`.'),
@@ -170,7 +173,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-files', 'Strange Files: Polyglots, Mocks and Bombs',
-                  'Build a file that is two files, let real parsers open it, and design a check it cannot pass.', 'sec-supply', 85,
+                  'Build a file that is two files, let real parsers open it, and design a check it cannot pass.', 'sec-supply', 38,
                   ['Explain why a file has no built-in type', 'Build and recognise a polyglot', 'Find places where two readers disagree', 'Design an upload check that holds'],
                   blocks, [('polyglot', 'a file that is valid in two or more formats'),
                            ('parasite', 'a foreign file inside a comment or private chunk of a host'),

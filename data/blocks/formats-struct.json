@@ -1,7 +1,7 @@
 [
  {
   "t": "p",
-  "text": "Protocol headers are fixed layouts of integers. The `struct` module converts between Python numbers and those raw bytes. A **format string** describes the layout: one character per field, with a first character that selects byte order.",
+  "text": "The headers of binary files and of network protocols are fixed layouts, mostly of integers. The `struct` module converts between Python numbers and those raw bytes. A **format string** describes the layout: one character per field, with a first character that selects byte order.",
   "line": 436
  },
  {
@@ -54,6 +54,11 @@
    ]
   ],
   "title": "",
+  "line": 438
+ },
+ {
+  "t": "p",
+  "text": "PNG stores its lengths with the most significant byte first (big-endian, `>` or `!`), and a WAV file stores them the other way round (little-endian, `<`).",
   "line": 438
  },
  {

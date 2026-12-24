@@ -26,7 +26,7 @@ blocks = [
     '''),
     P('`make`, `npm`, [Terraform](#terraform) and every CI system work like this. The module `graphlib` has been in Python since 3.9.'),
     H3('The shortest way, with a sense of direction'),
-    P('Breadth-first search spreads like water, in all directions equally. Dijkstra’s method does the same with roads of different length. You will meet it again [among routers](#routing/learning). Both also look behind them, although the destination lies ahead. **A*** adds an estimate of the remaining distance and tries first what looks good in total.'),
+    P('Breadth-first search spreads like water, in all directions equally. Dijkstra’s method does the same with roads of different length. Its rule: always continue from the place with the smallest total distance so far, which a heap hands you, and note for each neighbour any shorter way through that place. You will meet it again [among routers](#routing/learning). Both methods also look behind them, although the destination lies ahead. **A*** adds an estimate of the remaining distance and tries first what looks good in total.'),
     LAB('astar', 'Paint a wall and compare how many squares each method touches. Then build a dead end that lures A* in.'),
     EX('algo-ex-astar', 'Find the way', 'py',
        'Write `path(grid, start, goal)`. `grid` is a list of strings, `#` is a wall. Moves go up, down, left and right and cost 1. Positions are `(row, column)`. Return the list of positions from start to goal, or `None`. Use a heap with entries `(cost so far + estimate, cost so far, position)`. The estimate is the difference in rows plus the difference in columns.',
@@ -244,7 +244,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('algorithms', 'Algorithms: Eight Ideas That Keep Coming Back',
-                  'Orders, routes, rucksacks and games: recognise the problem behind the problem.', 'structures', 110,
+                  'Orders, routes, rucksacks and games: recognise the problem behind the problem.', 'structures', 90,
                   ['Turn a practical question into a graph', 'Find routes with BFS, Dijkstra and A*', 'Recognise when greedy fails and use dynamic programming', 'Improve a solution when no exact method is fast enough'],
                   blocks, [('graph', 'things and the connections between them'),
                            ('topological order', 'an order in which everything comes after what it needs'),

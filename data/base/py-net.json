@@ -4,7 +4,7 @@
  "sub": "Sockets, struct, threads and subprocess: write your own client, server, scanner and monitor",
  "part": "code",
  "num": "",
- "time": 90,
+ "time": 138,
  "level": "intermediate",
  "goals": [
   "Write a TCP echo server and client and explain why TCP is a byte stream",
@@ -986,7 +986,7 @@
   },
   {
    "t": "p",
-   "text": "This block rebuilds messages from arbitrary chunks. It uses a 2-byte big-endian length (`!H`), exactly as DNS over TCP does. It runs in the page:",
+   "text": "This block rebuilds messages from arbitrary chunks. It uses a 2-byte big-endian length (`!H`), exactly as DNS over TCP does; [`struct`](#formats/struct) is the module that packs it. It runs in the page:",
    "line": 406
   },
   {
@@ -1011,7 +1011,7 @@
   },
   {
    "t": "p",
-   "text": "**Big-endian** means the most significant byte comes first: port 80 is `00 50`. Apple Silicon is little-endian, so Python's native packing would give `50 00`. Always start a wire format with `!`. A `!` format also turns off alignment padding, which is what you want for headers.",
+   "text": "Protocol headers are fixed layouts of integers, and the [`struct` module](#formats/struct) turns them into numbers and back. Network headers are big-endian, most significant byte first, so port 80 is `00 50`. Apple Silicon is little-endian, so Python's native packing would give `50 00`. Always start a wire format with `!`. A `!` format also turns off alignment padding, which is what you want for headers.",
    "line": 450
   },
   {

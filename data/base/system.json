@@ -4,7 +4,7 @@
  "sub": "See what your Mac is running, stop it safely, and query hardware, disks, logs and settings from the shell",
  "part": "zsh",
  "num": "",
- "time": 75,
+ "time": 67,
  "level": "core",
  "goals": [
   "Read the process tree, the state of a process and the output of ps, top and lsof",
@@ -2900,7 +2900,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "**System Integrity Protection (SIP)** keeps the system folders (`/System`, `/usr` except `/usr/local`, `/bin`, `/sbin`) read-only even for root, and protects Apple's launchd jobs and processes. Check it with `csrutil status`. Leave it on; the tools in this book never need it off.",
+     "text": "**System Integrity Protection (SIP)** keeps Apple's system folders read-only even for root, and protects Apple's launchd jobs and processes. [Extra macOS layers](#files/extra-macos-layers) has the details.",
      "children": []
     },
     {

@@ -9,7 +9,7 @@
  },
  {
   "t": "p",
-  "text": "Much of macOS is built from a handful of file formats, some shared with every system and some its own. Four you meet all the time: **property lists** (settings, `launchd` jobs and the `Info.plist` inside every app), **universal binaries** (almost every program), **xar** archives (every `.pkg` installer) and **.icns** icons (every app). Here is one of each, small enough to read whole; [File Formats](#formats) explains the general ideas.",
+  "text": "Much of macOS is built from a handful of file formats, some shared with every system and some its own. Four you meet all the time: **property lists** (settings, `launchd` jobs and the `Info.plist` inside every app), **universal binaries** (the `CA FE BA BE` files you just met), **xar** archives (every `.pkg` installer) and **.icns** icons (every app). Here is one of each, small enough to read whole.",
   "line": 971,
   "_fmt": "mac-formats"
  },
@@ -100,16 +100,10 @@
   "_fmt": "mac-formats"
  },
  {
-  "t": "p",
-  "text": "Some metadata is not in the file at all. macOS keeps **extended attributes** beside a file's bytes. Browsers and other apps set `com.apple.quarantine` on everything they download, and that flag is what makes Gatekeeper ask whether you really want to open it; `com.apple.metadata:kMDItemWhereFroms` records the address it came from. `ls -l@` shows them, `cp` keeps them, and a file rebuilt with `cat a > b` does not have them.",
-  "line": 971,
-  "_fmt": "mac-formats"
- },
- {
   "t": "code",
   "lang": "sh",
   "attrs": {},
-  "code": "ls -l@ ~/Downloads | head                       # an @ after the permissions: the file has attributes\nxattr -l ~/Downloads/SOMEFILE                     # list them with their values\nmdls -name kMDItemWhereFroms ~/Downloads/SOMEFILE  # where it was downloaded from\nfile /usr/bin/* | grep -c universal                # how many of Apple's tools are universal binaries",
+  "code": "file /usr/bin/* | grep -c universal                # how many of Apple's tools are universal binaries",
   "line": 971,
   "_fmt": "mac-formats"
  }

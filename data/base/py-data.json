@@ -4,7 +4,7 @@
  "sub": "Store, group, count and sort data with the right container, then summarize a web log in a few lines",
  "part": "code",
  "num": "",
- "time": 156,
+ "time": 154,
  "level": "core",
  "goals": [
   "Choose between list, tuple, dict, set and frozenset by asking about order, mutability and lookup",
@@ -2671,7 +2671,7 @@
    ],
    "see": [
     "dict",
-    "dataclasses"
+    "@dataclass"
    ],
    "flags": [],
    "examples": [
@@ -2698,23 +2698,15 @@
   },
   {
    "t": "h",
-   "level": 2,
+   "level": 3,
    "text": "dataclasses: a first look",
    "id": "dataclasses",
    "line": 1603
   },
   {
    "t": "p",
-   "text": "When a record needs behaviour, defaults or type hints, a `dataclass` is a tidier alternative to a dict or tuple. You write the fields once and Python generates `__init__`, `__repr__` and `__eq__`. [Classes and objects](#py-oop) covers the details; this is the minimum to recognize.",
+   "text": "When a record needs behaviour, defaults or type hints, a `dataclass` (from the `dataclasses` module) is a tidier alternative to a dict or tuple: you write the fields once and Python generates `__init__`, `__repr__` and `__eq__`. [Dataclasses](#py-oop/dataclasses) shows how.",
    "line": 1605
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Host:\n    name: str\n    ip: str\n    ports: list = field(default_factory=list)\n\nh = Host(\"gw\", \"192.168.1.1\")\nh.ports.append(53)\nprint(h, h == Host(\"gw\", \"192.168.1.1\", [53]))",
-   "line": 1607,
-   "out": "Host(name='gw', ip='192.168.1.1', ports=[53]) True"
   },
   {
    "t": "h",

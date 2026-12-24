@@ -199,6 +199,7 @@ blocks = [
       ──▶ ⟪g:zigzag + Huffman⟫      order coarse to fine, code the run of zeros in a few bits
       ──▶ .jpg
     '''),
+    P('''The DCT describes each block as a mixture of 64 patterns, from flat to finely chequered, and each weight says how much of one pattern the block holds. The last step in the diagram is [Huffman coding](#codes/huffman), which the next chapter builds.'''),
     WIDGET('jpegdct', b64=samples.jpegs()['base']),
     P('''Things to try: drag the quality to 5 and the picture breaks into its 8 × 8 blocks; click a block on the edge of the monitor and see how many coefficients survive. Switch to **what was lost**: the errors sit on edges and text, never on flat areas. Switch to **Cb** or **Cr**, then compare 4:2:0 with 4:4:4: halving the colour removes three quarters of the colour numbers, and you can hardly see it.
     That is also why JPEG is the wrong format for screenshots, diagrams and text: sharp edges are exactly what it discards, and PNG keeps every pixel.'''),
@@ -231,8 +232,11 @@ blocks = [
             '''Look first: `exiftool photo.jpg` (from Homebrew) lists every tag, and `exiftool -all= photo.jpg` removes them. On an iPhone, the share sheet's **Options** can turn off location for one photo. For documents, Word and Pages can remove personal information when saving, and exporting a PDF afresh drops old versions. Remember that stripping cannot remove what is *in* the picture: a street sign, a reflection, the view from a window.'''),
 
     H2('Parse a PNG yourself', 'parse'),
+    P('''A parser for a TLV format is a loop: read the length and type, take that many bytes, check the CRC, jump to the next chunk. Lengths and checksums are numbers stored as raw bytes, so first you need a way to turn bytes into numbers.'''),
+    H3('Numbers and bytes with struct', 'struct'),
     *BLOCKS('formats-struct'),
-    P('''A parser for a TLV format is a loop: read the length and type, take that many bytes, check the CRC, jump to the next chunk. Here it is for the 84-byte PNG from above. Once the chunks are found, the pixel data is just the `IDAT` contents decompressed with zlib: one filter byte, then one bit per pixel for this black-and-white image. Run it:'''),
+    H3('Walk the chunks', 'walk-the-chunks'),
+    P('''Here is the loop for the 84-byte PNG from above. Once the chunks are found, the pixel data is just the `IDAT` contents decompressed with zlib: one filter byte, then one bit per pixel for this black-and-white image. Run it:'''),
     RUN('''
     import base64, struct, zlib
 
@@ -278,15 +282,7 @@ blocks = [
     WIDGET('polyglot', b64=corkami.b64(POLY), name='polyglot.png'),
     P('''Download it and try it in Terminal: `file polyglot.png` says PNG, `unzip -l polyglot.png` lists `hello.txt`, and `open -a Preview polyglot.png` shows the image, while the same bytes renamed `polyglot.pdf` open as a page. A **polymock** (the widget in the magic section) only *looks* like many types to signature checks; a polyglot actually *works* as each.
     Albertini's [corkami/pocs](https://github.com/corkami/pocs) holds far stranger ones, valid in four or five formats at once, including files that are both a program and a document.'''),
-    TABLE(['Where polyglots matter', 'What goes wrong'], [
-        ['**File uploads**', 'a filter accepts `avatar.png` because it is a valid PNG; the server later serves it as HTML or runs it as a script'],
-        ['**Content filters and antivirus**', 'the scanner identifies the file as one harmless type; the program that opens it reads another'],
-        ['**Content-Security-Policy bypasses**', 'a file that is both an image and valid JavaScript can be loaded as a script from an allowed origin'],
-        ['**Forensics and evidence**', 'a tool reports one type and misses the archive hidden inside or after it'],
-        ['**Hash collisions**', 'combined with a weak hash, two files can share one digest yet show different content: [Hash Collisions](#crypto-collisions)'],
-    ], 'Why one file with two meanings is a security problem'),
-    CALLOUT('tip', 'Defending against format confusion',
-            '''Decide a file's type **once**, from its bytes, with one parser; then **re-encode** it (decode the image and write a fresh PNG) so nothing the parser skipped survives, and serve it with an explicit `Content-Type` and `X-Content-Type-Options: nosniff`. Strip or reject what you do not need, such as trailing data after `IEND` or a ZIP end record inside an image.'''),
+    P('''Where a filter, a scanner or a server takes such a file for one thing and the program that opens it reads another, the check has been fooled. [Strange Files](#sec-files) builds polyglots and shows a check that holds, and [Hash Collisions](#crypto-collisions) combines the trick with a broken hash function.'''),
 
     H2('See it for real', 'real'),
     P('''Every tool here is on a Mac already. Look at the first bytes of a few files you own, and see what `file` thinks of them:'''),
@@ -470,8 +466,6 @@ blocks += [
             '`é` is two bytes in UTF-8, `C3 A9`; Windows-1252 reads each byte as its own character, `Ã` and `©`. That is mojibake.'),
           Q('What makes a polyglot possible?', [('A bug in one operating system', False), ('Readers that start in different places and skip what they do not understand', True), ('Encryption', False), ('A file larger than 4 GB', False)],
             'PNG skips unknown ancillary chunks, PDF accepts its header anywhere in the first kilobyte, ZIP reads from the end. Each reader sees only its own parts.'),
-          Q('What is the safest way to accept an uploaded image?', [('Check that the name ends in .png', False), ('Check the first 8 bytes', False), ('Decode it with one image library and re-encode a fresh file, then serve it with an explicit type and nosniff', True), ('Scan it with two antivirus engines', False)],
-            'Re-encoding keeps only the pixels, so anything the decoder skipped (extra chunks, appended archives) is gone; an explicit `Content-Type` with `nosniff` stops the browser guessing.'),
           Q('Which step of JPEG compression actually loses information?', [('Converting RGB to YCbCr', False), ('The DCT', False), ('Dividing the DCT coefficients by the quantisation table and rounding', True), ('Huffman coding', False)],
             'The DCT only re-expresses 64 pixels as 64 pattern weights, and Huffman coding is lossless. Rounding after division is where detail goes, most of all for the fine patterns, which have the biggest divisors. (Shrinking the colour planes to 4:2:0 also discards data, but it is optional.)'),
           Q('You crop a photo and post it. What can still show the part you cut off?', [('Nothing: cropping removes those pixels', False), ('The Exif thumbnail, if the editor did not rebuild it', True), ('The quantisation table', False), ('The JPEG comment segment, always', False)],
@@ -518,13 +512,14 @@ terms = [
 ]
 
 CHAPTER = chapter('formats', 'File Formats',
-                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once',
-                  'computers', 80,
+                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once',
+                  'computers', 145,
                   ['Explain a file as a grid or list of numbers plus an agreement, and recognise mojibake and its cause',
                    'Identify a file by its signature and explain why the name and extension do not decide its type',
                    'Walk a chunked (type-length-value) format such as PNG by hand and in Python, and say why ZIP and PDF are read from the end',
                    'Find the signature, CPU and entry point in ELF, Mach-O and PE headers',
                    'Explain how JPEG stores a photo (YCbCr, 8 × 8 blocks, DCT, quantisation) and how WAV, MP3, MP4, tar and .docx are built',
                    'Find the metadata in a photo (Exif tags, GPS, thumbnail) and in other formats, and remove it before sharing',
-                   'Build and explain a polyglot, and say how an upload handler should defend against format confusion'],
+                   'Recognise the file formats macOS is made of and look inside each with the right tool',
+                   'Build and explain a polyglot'],
                   blocks, terms, level='basics', part='found', file='02a-formats.gm')

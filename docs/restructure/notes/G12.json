@@ -1,0 +1,99 @@
+{
+ "unit": "G12",
+ "task": "3.3, rows C18, C31, C32, C35, C36",
+ "ledger": "docs/restructure/notes/G12.csv (append the rows to ledger.csv)",
+ "ledger_changes": [
+  "Row 1a5dfc380591 (C11), already in ledger.csv: 'to' becomes formats/mac-formats, and the reason names formats/mac-formats and xml/mac."
+ ],
+ "follow": [
+  {
+   "file": "chapters/ch_1_servers.py",
+   "old": "[System, Processes & macOS Tools](#system/mac-formats) takes one apart byte by byte.",
+   "new": "[File Formats](#formats/mac-formats) takes one apart byte by byte.",
+   "why": "C35: mac-formats moved to formats. Without this the link M1 check fails."
+  },
+  {
+   "file": "test/formatsviz.py",
+   "old": "    l = lab(pg, 'system', 'fmtanat')",
+   "new": "    l = lab(pg, 'formats', 'fmtanat', 3)",
+   "why": "C35: the lab of the four macOS formats is the fourth fmtanat lab of formats. The suite passes with this."
+  },
+  {
+   "file": "data/base/computers.json",
+   "old": "In [Python for networking](#py-net) the `struct` module's `!` format character means network byte order.",
+   "new": "In Python, the [`struct` module](#formats/struct) converts both ways, and its `!` format character means network byte order.",
+   "why": "C36: struct is explained in formats now. The old link still works, so this is not needed to build. The last row of G12.csv (55526e8ebc50) belongs to this edit: append it only together with it."
+  }
+ ],
+ "placements": {
+  "file": "data/placements.json",
+  "move": [
+   {
+    "from": "add.system.mac-formats",
+    "to": "add.formats.mac-formats",
+    "value": [
+     {
+      "poster": "bplist",
+      "about": "A binary property list, the form in which most settings of your Mac are stored. The table of places at the end tells the reader where every object is."
+     }
+    ]
+   }
+  ],
+  "keep": "add.system.practice stays",
+  "art": {
+   "routing": {
+    "old": "The shortest way through a net of 26 routers, found with Dijkstra’s method from this chapter. If one link fails, the others still know a way.",
+    "new": "The shortest way through a net of 26 routers, found with Dijkstra’s method. If one link fails, the others still know a way."
+   }
+  },
+  "why": "The poster follows its section; the build stops without this. The caption said 'from this chapter', and the method is now explained in algorithms."
+ },
+ "redirects": {
+  "system/mac-formats": "formats/mac-formats",
+  "system/lab-four-macos-formats-byte-by-byte": "formats/lab-four-macos-formats-byte-by-byte",
+  "system/lab-binary-property-list": "formats/lab-binary-property-list",
+  "py-net/py-struct-pack": "formats/py-struct-pack",
+  "py-net/py-struct-unpack": "formats/py-struct-unpack",
+  "py-net/cmd-py-struct-pack": "formats/cmd-py-struct-pack",
+  "py-net/cmd-py-struct-unpack": "formats/cmd-py-struct-unpack"
+ },
+ "pr55": [
+  {
+   "file": "data/base/files.json",
+   "place": "files/extra-macos-layers, the list, bullet 'Extended attributes.'",
+   "old": "**Extended attributes.** An `@` after the permissions in `ls -l` means the file carries xattrs. `ls -l@` or `xattr -l file` lists them. The best known is `com.apple.quarantine`, which the browser attaches to downloads.",
+   "new": "**Extended attributes.** An `@` after the permissions in `ls -l` means the file carries xattrs. `ls -l@` or `xattr -l file` lists them. The best known is `com.apple.quarantine`, which the browser attaches to downloads. `cp` keeps the attributes; a file rebuilt with `cat a > b` does not have them.",
+   "why": "C35: the one thing system/mac-formats said about extended attributes that files did not. PR 55 moved this list within the file and did not change this text."
+  },
+  {
+   "file": "data/base/files.json",
+   "place": "files/extra-macos-layers, the list, bullet 'System Integrity Protection (SIP).'",
+   "old": "**System Integrity Protection (SIP).** Protects `/System`, `/usr` (except `/usr/local`), `/bin` and `/sbin` even from root. Check it with `csrutil status`. You will see `Operation not permitted` where `sudo` would normally work. Do not turn SIP off to work around a problem.",
+   "new": "**System Integrity Protection (SIP).** Protects `/System`, `/usr` (except `/usr/local`), `/bin` and `/sbin` even from root. Check it with `csrutil status`. You will see `Operation not permitted` where `sudo` would normally work. Do not turn SIP off to work around a problem; the tools in this book never need it off.",
+   "why": "C35: taken from the SIP bullet of system/protections, which shrank to two sentences and a link. PR 55 moved this list within the file and did not change this text."
+  },
+  {
+   "file": "data/base/computers.json",
+   "place": "computers, section on byte order, paragraph 'Reading 1f90 as little-endian' (a follow entry, not edited on unit/G12)",
+   "old": "In [Python for networking](#py-net) the `struct` module's `!` format character means network byte order.",
+   "new": "In Python, the [`struct` module](#formats/struct) converts both ways, and its `!` format character means network byte order.",
+   "why": "C36. PR 55 did not change this sentence."
+  }
+ ],
+ "locked": [],
+ "errata": [],
+ "questions": [
+  "hack-web/uploads is not a chapter of G12. U06 wants its tip 'What a sound upload handler does' to shrink to two sentences and a link; every point of it is now in sec-files (rules 1 to 7 of defence, and zipslip for archive paths). Proposed text of the tip: 'Allow only a few types, re-encode what you accept, and serve it so that no browser guesses. [Strange Files](#sec-files/defence) gives the whole list of rules.' Who makes that change?",
+  "E094: the formats tip that said 'decide the type from its bytes' is gone, so sec-files ('do not guess the type') is the only rule left of the two in G12's chapters. The hack-web tip and the line 'one decision from the bytes' in the drawing above it still say the other. Should they follow sec-files?",
+  "sec-files stated 85 minutes and the formula gives 38 (36 before G12). The new value is written in, taking the exception of the blueprint. Is that right?",
+  "U06 item E2 (shrink the encodings in py-files) is not a row of the blueprint and was not done."
+ ],
+ "phase4": [
+  "py-net/struct is now one paragraph in front of 'Parse a raw IPv4 and TCP header'; its title 'struct: packing numbers into bytes' promises more than it holds.",
+  "The moved struct example in formats ends with 'bytes in a basic IPv4 header' and its table names an IPv4 address, before the book has introduced IPv4."
+ ],
+ "generated": [
+  "python3.12 tools/sync_docs.py (lab table of docs/wiki: fmtanat and poster change places)",
+  "python3.12 tools/add_v3_updates.py (hours on the welcome map, because study times changed: formats 80 to 145, py-net 90 to 138, sec-files 85 to 38 and others). It writes data/base/welcome.json, which PR 55 also edits."
+ ]
+}
