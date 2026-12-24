@@ -1,0 +1,4 @@
+py-http-server-site,card,web-intro/tools,web-intro/tools,changed,"STYLE: the card prose says folder; the option --directory stays"
+web-intro-ex-slow-wi-fi-or-slow-server,exercise,web-intro/practice,web-intro/practice,changed,"Audit U12: the solution now says what a CDN is"
+html-script,card,html/scripts,html/scripts,changed,"Audit U12: the card now says what DOMContentLoaded and strict mode are"
+top layer,term,html,html,changed,"The glossary now says that z-index is the CSS stacking order"

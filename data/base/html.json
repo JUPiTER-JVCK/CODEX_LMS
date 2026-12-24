@@ -15,11 +15,23 @@
   "Use id, class and data-* attributes for their separate jobs and apply the core accessibility rules",
   "Choose between classic, defer, async and module scripts"
  ],
+ "needs": [
+  "web-intro",
+  "http",
+  "code-objects"
+ ],
+ "summary": [
+  "A document starts with a doctype, a language, a charset and a viewport. The parser builds a tree and repairs bad markup, so Elements is the tree that counts, not the source alone.",
+  "Semantic elements give landmarks and headings that screen readers jump between. `article` and heading are roles, not landmarks.",
+  "A form sends only named, enabled controls. GET puts the data in the URL; passwords go in a POST over HTTPS.",
+  "Built-in validation is for the user. The server checks every value again.",
+  "Native `dialog`, `popover` and `details` give keyboard and focus behaviour that a home-made window usually forgets. A click outside a modal dialog closes it only with `closedby=\"any\"`."
+ ],
  "file": "30-html.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "HTML is the part of a page that carries meaning: this is a heading, this is a list of devices, this is a field for an IP address, this button sends the form. Browsers render it, screen readers speak it, search engines index it, Safari's Reader view reformats it, and servers receive what its forms send. In this chapter you will write the skeleton of a document and learn what each line does, watch the parser turn markup into a tree and repair your mistakes, mark up a router status page with semantic elements, build an accessible device table, and build a device-registration form whose every byte you can trace to the request the browser sends.",
+   "text": "You have just served a two-page site in [How the Web Works](#web-intro). HTML is the part of that page that carries meaning: this is a heading, this is a list of devices, this is a field for an IP address, this button sends the form. Browsers render it, screen readers speak it, search engines index it, Safari's Reader view reformats it, and servers receive what its forms send. In this chapter you will write the skeleton of a document and learn what each line does, watch the parser turn markup into a tree and repair your mistakes, mark up a router status page with semantic elements, build an accessible device table, and build a device-registration form whose every byte you can trace to the request the browser sends.",
    "line": 14
   },
   {
@@ -362,7 +374,7 @@
   },
   {
    "t": "p",
-   "text": "`<!-- like this -->` is a comment. It is not displayed, but it is sent to everyone who loads the page, so never leave credentials, internal hostnames or \"TODO: fix auth\" notes in one.",
+   "text": "`<!-- like this -->` is a comment. It is not displayed, but it is sent to everyone who loads the page, so never leave credentials, internal host names or \"TODO: fix auth\" notes in one.",
    "line": 155
   },
   {
@@ -523,7 +535,7 @@
   },
   {
    "t": "p",
-   "text": "Drills: type `$$('b').length` (one `<b>` in the source, two in the DOM, the second wrapping everything after the first paragraph); `$$('p').length` and then `$$('p').filter((p) => !p.textContent.trim()).length` (the empty paragraph); `$('table').children[0].tagName` (`TBODY`, which you never wrote). Then click the paragraphs in Elements and watch which part of the preview lights up.",
+   "text": "Drills: type `$$('b').length` (one `<b>` in the source, two in the DOM, the second wrapping everything after the first paragraph); `$$('p').length` and then `$$('p').filter((p) => !p.textContent.trim()).length` (the empty paragraph); `$('table').children[0].tagName` (`TBODY`, which you never wrote). `$` finds the first match, `$$` finds every match, `$0` is the element you last selected in Elements, and `copy()` puts a value on the clipboard; [Browser DevTools](#devtools/utilities) lists them. Then click the paragraphs in Elements and watch which part of the preview lights up.",
    "line": 249
   },
   {
@@ -556,7 +568,7 @@
    "head": [
     "Element",
     "Meaning",
-    "Landmark role it gives"
+    "Role it gives"
    ],
    "rows": [
     [
@@ -582,7 +594,7 @@
     [
      "`<section>`",
      "a thematic group of content, normally with a heading",
-     "`region` (only when it has a name, for example via `aria-labelledby`)"
+     "`region` (only when it has a name, for example via `aria-labelledby`, which takes the accessible name from another element)"
     ],
     [
      "`<aside>`",
@@ -727,7 +739,7 @@
     ],
     [
      "`devices.html`, `../index.html`",
-     "relative to the current page's directory"
+     "relative to the current page's folder"
     ],
     [
      "`#clients`",
@@ -971,7 +983,7 @@
   },
   {
    "t": "p",
-   "text": "Console drills: `$$('tbody tr').length`; `$$('tbody th').map((th) => th.textContent)` for the names; `$$('tbody tr').map((tr) => [...tr.cells].map((c) => c.textContent))` to turn the whole table into an array of arrays, and wrap that in `copy(...)` to put it on your clipboard as JSON. [CSS](#css) styles this same table properly.",
+   "text": "Console drills: `$$('tbody tr').length`; `$$('tbody th').map((th) => th.textContent)` for the names; `$$('tbody tr').map((tr) => [...tr.cells].map((c) => c.textContent))` to turn the whole table into an array of arrays, and wrap that in `copy(...)` to put it on your clipboard as JSON (`copy` is a Console helper from [Browser DevTools](#devtools/utilities)). [CSS](#css) styles this same table properly.",
    "line": 475
   },
   {
@@ -1052,7 +1064,7 @@
   },
   {
    "t": "p",
-   "text": "A form is a set of **named controls** plus instructions on where and how to send their values. When the user submits it, the browser runs a fixed algorithm: check the built-in validation rules, collect a list of `name=value` pairs from the controls, encode the list, and send it as a new request to the form's `action` URL. The response replaces the page, as with a link.",
+   "text": "A form is a set of **named controls** plus instructions on where and how to send their values. When the user submits it, the browser runs a fixed algorithm: check the built-in validation rules unless the form has `novalidate`, collect a list of `name=value` pairs from the controls, encode the list, and send it as a new request to the form's `action` URL. Without `action` the form submits to the current URL; without `method` it uses `GET`. The response replaces the page, as with a link.",
    "line": 505
   },
   {
@@ -1061,6 +1073,11 @@
    "attrs": {},
    "code": " <form action=\"/register\" method=\"get|post\" enctype=\"...\">\n   <input name=\"name\" value=\"printer2\">      ─┐\n   <input name=\"ip\" value=\"192.168.1.80\">     ├─▶ form data set:  name=printer2\n   <input type=\"checkbox\" name=\"monitor\"      │                   ip=192.168.1.80\n          checked>                            │                   monitor=on\n   <input id=\"note\" value=\"no name\">         ─┘   ✘ skipped (no name attribute)\n </form>\n        │ method=\"get\"                    │ method=\"post\"\n        ▼                                 ▼\n  GET /register?name=printer2&ip=...     POST /register\n                                         Content-Type: application/x-www-form-urlencoded\n                                         name=printer2&ip=192.168.1.80&monitor=on",
    "line": 507
+  },
+  {
+   "t": "p",
+   "text": "Pressing [[Return]] in a text field submits the form through its first submit button. A submit button can override the form for one submission with `formaction`, `formmethod`, `formenctype` and `formnovalidate`.",
+   "line": 0
   },
   {
    "t": "h",
@@ -1095,7 +1112,7 @@
   },
   {
    "t": "p",
-   "text": "And with `enctype=\"multipart/form-data\"` and a file input, each field becomes its own part, separated by a random boundary string, and the file travels as raw bytes with its name and type:",
+   "text": "And with `enctype=\"multipart/form-data\"` and a file input, each field becomes its own part, separated by a random boundary string, and the file travels as raw bytes with its name and type. Without that `enctype`, a file input sends only the file name, and the server receives no file. Forms cannot send `PUT`, `PATCH` or `DELETE`; only `get`, `post` and `dialog` are valid methods. Use `fetch()` for the others.",
    "line": 544
   },
   {
@@ -1302,7 +1319,12 @@
   },
   {
    "t": "p",
-   "text": "Every control needs a **label**. Connect them with `for` and `id`, or wrap the control inside the `<label>`. A label is the control's accessible name, and clicking it focuses the field or toggles the checkbox, a bigger target on a phone. A `placeholder` is not a label: it disappears as soon as you type, and it is often too faint to read.",
+   "text": "Every control needs a **label**. Connect them with `for` and `id`, or wrap the control inside the `<label>`. One label belongs to one control. A label is the control's accessible name, and clicking it focuses the field or toggles the checkbox, a bigger target on a phone. A `placeholder` is not a label: it disappears as soon as you type, and it is often too faint to read.",
+   "line": 642
+  },
+  {
+   "t": "p",
+   "text": "The `value` attribute of an input is only the initial value. Typing changes the `.value` property, not the attribute, and a reset restores the attribute's value.",
    "line": 642
   },
   {
@@ -1348,7 +1370,7 @@
   },
   {
    "t": "p",
-   "text": "Work through these and watch the **Network** pane after each submit:",
+   "text": "The cards of `<form>`, `<input>` and `<label>` stand in the [Command reference](#html/ref-forms). Work through these and watch the **Network** pane after each submit:",
    "line": 700
   },
   {
@@ -1376,198 +1398,6 @@
     }
    ],
    "line": 702
-  },
-  {
-   "t": "cmd",
-   "name": "<form>",
-   "cat": "web-html",
-   "os": "browser",
-   "sum": "Group named controls and define where, how and in which encoding their values are sent when the user submits.",
-   "syntax": "<form action=\"URL\" method=\"get|post\" [enctype=\"application/x-www-form-urlencoded|multipart/form-data\"] [novalidate] [autocomplete=\"off\"]>",
-   "how": [
-    {
-     "t": "p",
-     "text": "On submission the browser runs interactive validation (unless `novalidate`), fires a cancellable `submit` event, builds the form data set from every named, enabled, checked-or-not-checkable control, encodes it according to `enctype`, and navigates: `GET` appends the encoded pairs to `action` as the query string (replacing any query already there), `POST` sends them as the body. Without `action` the form submits to the current URL; without `method` it uses `GET`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "A submit button can override the form's settings for one submission with `formaction`, `formmethod`, `formenctype` and `formnovalidate`, so a \"Save\" and a \"Delete\" button can post to different URLs. Pressing [[Return]] in a text field submits the form through its first submit button. Scripts usually intercept `submit`, call `event.preventDefault()` and send the data with `fetch()` instead, so the page does not reload ([The DOM](#dom/forms)).",
-     "line": 3
-    },
-    {
-     "t": "code",
-     "lang": "html",
-     "attrs": {},
-     "code": "<form action=\"/api/devices\" method=\"post\">\n  <label>Name <input name=\"name\" required></label>\n  <button>Add device</button>\n</form>",
-     "line": 5
-    }
-   ],
-   "tags": [
-    "form",
-    "submit",
-    "http"
-   ],
-   "see": [
-    "<input>",
-    "<label>",
-    "URLSearchParams"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "In the Console, show what a form on the page would send, encoded",
-     "code": "new URLSearchParams(new FormData($('form'))).toString();",
-     "out": "",
-     "anat": null,
-     "line": 726
-    },
-    {
-     "kind": "pipe",
-     "desc": "Send the same request from Terminal to the echo server from the HTTP chapter and print the body it received",
-     "code": "curl -s -d 'name=printer2' -d 'ip=192.168.1.80' --data-urlencode 'note=2nd floor & hall' http://127.0.0.1:8001/register | python3 -c 'import sys, json; print(json.load(sys.stdin)[\"body\"])'",
-     "out": "name=printer2&ip=192.168.1.80&note=2nd+floor+%26+hall",
-     "anat": null,
-     "line": 728
-    },
-    {
-     "kind": "pipe",
-     "desc": "Upload a file as multipart from Terminal, the way a file input does",
-     "code": "curl -s -F name=printer2 -F 'photo=@router.jpg;type=image/jpeg' http://127.0.0.1:8001/register | python3 -c 'import sys, json; print(json.load(sys.stdin)[\"headers\"][\"Content-Type\"])'",
-     "out": "",
-     "anat": null,
-     "line": 732
-    }
-   ],
-   "gotchas": [
-    "A file input inside a form without `enctype=\"multipart/form-data\"` sends only the file *name*. The upload \"works\" and the server receives no file.",
-    "Forms cannot send `PUT`, `PATCH` or `DELETE`; only `get`, `post` and `dialog` are valid methods. Use `fetch()` for the others."
-   ],
-   "notes": [],
-   "line": 708,
-   "id": "html-form"
-  },
-  {
-   "t": "cmd",
-   "name": "<input>",
-   "cat": "web-html",
-   "os": "browser",
-   "sum": "A single form control whose behaviour, keyboard, validation and value format are chosen by its type attribute.",
-   "syntax": "<input type=\"text|email|password|number|range|checkbox|radio|date|url|search|tel|file|hidden\" name=\"KEY\" [value] [required] [pattern] [min] [max] [step] [minlength] [maxlength] [placeholder] [autocomplete] [disabled] [readonly]>",
-   "how": [
-    {
-     "t": "p",
-     "text": "`type` picks a whole widget: the on-screen keyboard on phones, the picker, the validation rule and the format of `.value`. An unknown type silently falls back to `text`. Whatever the type, `.value` is always a **string**; number and date inputs add `.valueAsNumber` and `.valueAsDate`. The `value` attribute is only the *initial* value; typing changes the `.value` property, not the attribute, and a reset button restores the attribute's value.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`name` decides whether and under which key the value is sent; `id` connects the label. Constraint attributes (`required`, `pattern`, `min`, `max`, `step`, `minlength`, `maxlength`) feed the browser's validation, whose result you can read in `input.validity` and style with `:invalid` and `:user-invalid`.",
-     "line": 3
-    },
-    {
-     "t": "code",
-     "lang": "html",
-     "attrs": {},
-     "code": "<input type=\"number\" id=\"port\" name=\"port\" min=\"1\" max=\"65535\" step=\"1\" value=\"22\" required>",
-     "line": 5
-    }
-   ],
-   "tags": [
-    "form",
-    "control",
-    "validation"
-   ],
-   "see": [
-    "<form>",
-    "<label>"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "In the Console, read the string value and the numeric value of a number field",
-     "code": "[$('#port').value, $('#port').valueAsNumber, typeof $('#port').value];",
-     "out": "",
-     "anat": null,
-     "line": 754
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the names of fields that are currently invalid, chaining filter and map",
-     "code": "$$('input, select, textarea').filter((el) => !el.checkValidity()).map((el) => el.name || el.id);",
-     "out": "",
-     "anat": null,
-     "line": 756
-    }
-   ],
-   "gotchas": [
-    "`type=\"number\"` accepts `1e3` and `-0`, and returns `''` for anything it cannot parse, so `value === ''` can mean \"empty\" or \"not a number\". Validate again on the server."
-   ],
-   "notes": [],
-   "line": 739,
-   "id": "html-input"
-  },
-  {
-   "t": "cmd",
-   "name": "<label>",
-   "cat": "web-html",
-   "os": "browser",
-   "sum": "Give a form control its visible caption and its accessible name, and make the caption a click target.",
-   "syntax": "<label for=\"ID\">Text</label> <input id=\"ID\" ...>      or      <label>Text <input ...></label>",
-   "how": [
-    {
-     "t": "p",
-     "text": "The browser associates a label with a control either explicitly, when `for` matches the control's `id`, or implicitly, when the control is inside the label. The association does three things: screen readers announce the label text when the field gets focus, clicking or tapping the label focuses the field (or toggles a checkbox), and `input.labels` lists the labels in the DOM.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "One label belongs to one control. For a group of radio buttons or checkboxes, label each option and name the group with `<fieldset>` and `<legend>`. When a visible label is impossible (a search field with only an icon button), `aria-label=\"Search devices\"` supplies the accessible name instead.",
-     "line": 3
-    },
-    {
-     "t": "code",
-     "lang": "html",
-     "attrs": {},
-     "code": "<label for=\"ip\">IPv4 address</label> <input id=\"ip\" name=\"ip\" required>",
-     "line": 5
-    }
-   ],
-   "tags": [
-    "form",
-    "accessibility"
-   ],
-   "see": [
-    "<input>",
-    "<form>"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "In the Console, find form fields without any label",
-     "code": "$$('input:not([type=hidden]), select, textarea').filter((el) => el.labels.length === 0 && !el.getAttribute('aria-label')).map((el) => el.outerHTML);",
-     "out": "",
-     "anat": null,
-     "line": 777
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check from Terminal that every for= in a page points at an id that exists",
-     "code": "curl -s http://localhost:8000/register.html | grep -o 'for=\"[^\"]*\"' | cut -d'\"' -f2 | while read -r id; do grep -q \"id=\\\"$id\\\"\" <(curl -s http://localhost:8000/register.html) || echo \"missing id: $id\"; done",
-     "out": "",
-     "anat": null,
-     "line": 779
-    }
-   ],
-   "gotchas": [
-    "`for` must match an `id`, not a `name`. `<label for=\"ip\">` next to `<input name=\"ip\">` is not connected, and nothing looks wrong until someone uses a screen reader or taps the label."
-   ],
-   "notes": [],
-   "line": 762,
-   "id": "html-label"
   },
   {
    "t": "h",
@@ -1673,6 +1503,11 @@
    "line": 0
   },
   {
+   "t": "p",
+   "text": "`z-index` is the CSS stacking order: a larger number paints a box above a smaller one ([CSS](#css/z-index-and-stacking-contexts)). Modal dialogs and popovers ignore that order and sit in the top layer.",
+   "line": 0
+  },
+  {
    "t": "table",
    "head": [
     "Element",
@@ -1690,7 +1525,7 @@
     [
      "`<dialog>`",
      "a window inside the page. As a **modal** dialog it blocks everything behind it until it is answered",
-     "a button with `command=\"show-modal\"`, or `showModal()` in a script; closes with [[Esc]] or a form with `method=\"dialog\"`",
+     "a button with `command=\"show-modal\"`, or `showModal()` in a script; closes with [[Esc]] or a form with `method=\"dialog\"`. A click outside closes a modal dialog only when it has `closedby=\"any\"`",
      "March 2022 (`command`: December 2025)"
     ],
     [
@@ -1727,7 +1562,7 @@
      "children": []
     },
     {
-     "text": "Close it in three ways: with a button, with [[Esc]], and with a click on the dark area. Compare what the Console says each time. The `value` of the button becomes the dialog’s `returnValue`.",
+     "text": "Close it in three ways: with a button, with [[Esc]], and with a click on the dark area. The third way works because this dialog has `closedby=\"any\"`: without that attribute a modal dialog ignores a click outside it. Compare what the Console says each time. The `value` of the button becomes the dialog’s `returnValue`.",
      "children": []
     },
     {
@@ -1968,7 +1803,7 @@
      "children": []
     },
     {
-     "text": "**Use ARIA sparingly.** The first rule of ARIA is not to use it when a native element does the job, and wrong ARIA is worse than none, because it makes the accessibility tree lie. The attributes worth knowing now: `aria-label` (a name when there is no visible text), `aria-labelledby` (name from another element), `aria-current=\"page\"` (the current link in a nav), `aria-expanded` (on a button that shows and hides a panel), `aria-live=\"polite\"` (announce changes to a status line) and `aria-hidden=\"true\"` (hide a decorative icon).",
+     "text": "**Use ARIA sparingly.** ARIA (Accessible Rich Internet Applications) is the set of attributes that fill gaps in the accessibility tree. The first rule of ARIA is not to use it when a native element does the job, and wrong ARIA is worse than none, because it makes the accessibility tree lie. The attributes worth knowing now: `aria-label` (a name when there is no visible text), `aria-labelledby` (name from another element), `aria-current=\"page\"` (the current link in a nav), `aria-expanded` (on a button that shows and hides a panel), `aria-live=\"polite\"` (announce changes to a status line) and `aria-hidden=\"true\"` (hide a decorative icon).",
      "children": []
     },
     {
@@ -2039,7 +1874,7 @@
     [
      "`<script src defer>`",
      "in parallel",
-     "after parsing, before `DOMContentLoaded`",
+     "after parsing, before `DOMContentLoaded` (the event fired when the document has been parsed)",
      "document order",
      "no"
     ],
@@ -2082,7 +1917,7 @@
   },
   {
    "t": "p",
-   "text": "Module scripts also run in strict mode, have their own scope instead of creating globals, can use `import` and `export`, and are fetched with CORS, which is why they fail from `file://` ([How the Web Works](#web-intro/origins)). [JavaScript in Depth](#js-deeper) covers modules in detail.",
+   "text": "Module scripts also run in strict mode (a stricter reading of JavaScript, explained in [JavaScript Fundamentals](#js-basics/syntax)), have their own scope instead of creating globals, can use `import` and `export`, and are fetched with CORS, which is why they fail from `file://` ([How the Web Works](#web-intro/origins)). [JavaScript in Depth](#js-deeper) covers modules in detail.",
    "line": 919
   },
   {
@@ -2110,7 +1945,7 @@
    "how": [
     {
      "t": "p",
-     "text": "When the parser meets a classic `<script>` it stops, fetches the file if there is a `src`, runs it, and only then continues, because the script could change the document being parsed. `defer` lets parsing continue and queues the script to run, in document order, after parsing finishes and before `DOMContentLoaded`. `async` also downloads in parallel but runs the script the moment it arrives, interrupting the parser briefly, in no guaranteed order. `type=\"module\"` behaves like `defer` by default, and adds strict mode, module scope, `import`/`export` and a CORS fetch.",
+     "text": "When the parser meets a classic `<script>` it stops, fetches the file if there is a `src`, runs it, and only then continues, because the script could change the document being parsed. `defer` lets parsing continue and queues the script to run, in document order, after parsing finishes and before `DOMContentLoaded`, the event the browser fires when the document has been parsed. `async` also downloads in parallel but runs the script the moment it arrives, interrupting the parser briefly, in no guaranteed order. `type=\"module\"` behaves like `defer` by default, and adds **strict mode** (a stricter reading of JavaScript, explained in [JavaScript Fundamentals](#js-basics/syntax)), module scope, `import`/`export` and a CORS fetch.",
      "line": 1
     },
     {
@@ -2673,6 +2508,220 @@
    "line": 1229
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The cards of form, input and label. They are for looking a tag up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Forms",
+   "id": "ref-forms"
+  },
+  {
+   "t": "cmd",
+   "name": "<form>",
+   "cat": "web-html",
+   "os": "browser",
+   "sum": "Group named controls and define where, how and in which encoding their values are sent when the user submits.",
+   "syntax": "<form action=\"URL\" method=\"get|post\" [enctype=\"application/x-www-form-urlencoded|multipart/form-data\"] [novalidate] [autocomplete=\"off\"]>",
+   "how": [
+    {
+     "t": "p",
+     "text": "On submission the browser runs interactive validation (unless `novalidate`), fires a cancellable `submit` event, builds the form data set from every named, enabled, checked-or-not-checkable control, encodes it according to `enctype`, and navigates: `GET` appends the encoded pairs to `action` as the query string (replacing any query already there), `POST` sends them as the body. Without `action` the form submits to the current URL; without `method` it uses `GET`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "A submit button can override the form's settings for one submission with `formaction`, `formmethod`, `formenctype` and `formnovalidate`, so a \"Save\" and a \"Delete\" button can post to different URLs. Pressing [[Return]] in a text field submits the form through its first submit button. Scripts usually intercept `submit`, call `event.preventDefault()` and send the data with `fetch()` instead, so the page does not reload ([The DOM](#dom/forms)).",
+     "line": 3
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "attrs": {},
+     "code": "<form action=\"/api/devices\" method=\"post\">\n  <label>Name <input name=\"name\" required></label>\n  <button>Add device</button>\n</form>",
+     "line": 5
+    }
+   ],
+   "tags": [
+    "form",
+    "submit",
+    "http"
+   ],
+   "see": [
+    "<input>",
+    "<label>",
+    "URLSearchParams"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "In the Console, show what a form on the page would send, encoded",
+     "code": "new URLSearchParams(new FormData($('form'))).toString();",
+     "out": "",
+     "anat": null,
+     "line": 726
+    },
+    {
+     "kind": "pipe",
+     "desc": "Send the same request from Terminal to the echo server from the HTTP chapter and print the body it received",
+     "code": "curl -s -d 'name=printer2' -d 'ip=192.168.1.80' --data-urlencode 'note=2nd floor & hall' http://127.0.0.1:8001/register | python3 -c 'import sys, json; print(json.load(sys.stdin)[\"body\"])'",
+     "out": "name=printer2&ip=192.168.1.80&note=2nd+floor+%26+hall",
+     "anat": null,
+     "line": 728
+    },
+    {
+     "kind": "pipe",
+     "desc": "Upload a file as multipart from Terminal, the way a file input does",
+     "code": "curl -s -F name=printer2 -F 'photo=@router.jpg;type=image/jpeg' http://127.0.0.1:8001/register | python3 -c 'import sys, json; print(json.load(sys.stdin)[\"headers\"][\"Content-Type\"])'",
+     "out": "",
+     "anat": null,
+     "line": 732
+    }
+   ],
+   "gotchas": [
+    "A file input inside a form without `enctype=\"multipart/form-data\"` sends only the file *name*. The upload \"works\" and the server receives no file.",
+    "Forms cannot send `PUT`, `PATCH` or `DELETE`; only `get`, `post` and `dialog` are valid methods. Use `fetch()` for the others."
+   ],
+   "notes": [],
+   "line": 708,
+   "id": "html-form"
+  },
+  {
+   "t": "cmd",
+   "name": "<input>",
+   "cat": "web-html",
+   "os": "browser",
+   "sum": "A single form control whose behaviour, keyboard, validation and value format are chosen by its type attribute.",
+   "syntax": "<input type=\"text|email|password|number|range|checkbox|radio|date|url|search|tel|file|hidden\" name=\"KEY\" [value] [required] [pattern] [min] [max] [step] [minlength] [maxlength] [placeholder] [autocomplete] [disabled] [readonly]>",
+   "how": [
+    {
+     "t": "p",
+     "text": "`type` picks a whole widget: the on-screen keyboard on phones, the picker, the validation rule and the format of `.value`. An unknown type silently falls back to `text`. Whatever the type, `.value` is always a **string**; number and date inputs add `.valueAsNumber` and `.valueAsDate`. The `value` attribute is only the *initial* value; typing changes the `.value` property, not the attribute, and a reset button restores the attribute's value.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`name` decides whether and under which key the value is sent; `id` connects the label. Constraint attributes (`required`, `pattern`, `min`, `max`, `step`, `minlength`, `maxlength`) feed the browser's validation, whose result you can read in `input.validity` and style with `:invalid` and `:user-invalid`.",
+     "line": 3
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "attrs": {},
+     "code": "<input type=\"number\" id=\"port\" name=\"port\" min=\"1\" max=\"65535\" step=\"1\" value=\"22\" required>",
+     "line": 5
+    }
+   ],
+   "tags": [
+    "form",
+    "control",
+    "validation"
+   ],
+   "see": [
+    "<form>",
+    "<label>"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "In the Console, read the string value and the numeric value of a number field",
+     "code": "[$('#port').value, $('#port').valueAsNumber, typeof $('#port').value];",
+     "out": "",
+     "anat": null,
+     "line": 754
+    },
+    {
+     "kind": "pipe",
+     "desc": "List the names of fields that are currently invalid, chaining filter and map",
+     "code": "$$('input, select, textarea').filter((el) => !el.checkValidity()).map((el) => el.name || el.id);",
+     "out": "",
+     "anat": null,
+     "line": 756
+    }
+   ],
+   "gotchas": [
+    "`type=\"number\"` accepts `1e3` and `-0`, and returns `''` for anything it cannot parse, so `value === ''` can mean \"empty\" or \"not a number\". Validate again on the server."
+   ],
+   "notes": [],
+   "line": 739,
+   "id": "html-input"
+  },
+  {
+   "t": "cmd",
+   "name": "<label>",
+   "cat": "web-html",
+   "os": "browser",
+   "sum": "Give a form control its visible caption and its accessible name, and make the caption a click target.",
+   "syntax": "<label for=\"ID\">Text</label> <input id=\"ID\" ...>      or      <label>Text <input ...></label>",
+   "how": [
+    {
+     "t": "p",
+     "text": "The browser associates a label with a control either explicitly, when `for` matches the control's `id`, or implicitly, when the control is inside the label. The association does three things: screen readers announce the label text when the field gets focus, clicking or tapping the label focuses the field (or toggles a checkbox), and `input.labels` lists the labels in the DOM.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "One label belongs to one control. For a group of radio buttons or checkboxes, label each option and name the group with `<fieldset>` and `<legend>`. When a visible label is impossible (a search field with only an icon button), `aria-label=\"Search devices\"` supplies the accessible name instead.",
+     "line": 3
+    },
+    {
+     "t": "code",
+     "lang": "html",
+     "attrs": {},
+     "code": "<label for=\"ip\">IPv4 address</label> <input id=\"ip\" name=\"ip\" required>",
+     "line": 5
+    }
+   ],
+   "tags": [
+    "form",
+    "accessibility"
+   ],
+   "see": [
+    "<input>",
+    "<form>"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "In the Console, find form fields without any label",
+     "code": "$$('input:not([type=hidden]), select, textarea').filter((el) => el.labels.length === 0 && !el.getAttribute('aria-label')).map((el) => el.outerHTML);",
+     "out": "",
+     "anat": null,
+     "line": 777
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check from Terminal that every for= in a page points at an id that exists",
+     "code": "curl -s http://localhost:8000/register.html | grep -o 'for=\"[^\"]*\"' | cut -d'\"' -f2 | while read -r id; do grep -q \"id=\\\"$id\\\"\" <(curl -s http://localhost:8000/register.html) || echo \"missing id: $id\"; done",
+     "out": "",
+     "anat": null,
+     "line": 779
+    }
+   ],
+   "gotchas": [
+    "`for` must match an `id`, not a `name`. `<label for=\"ip\">` next to `<input name=\"ip\">` is not connected, and nothing looks wrong until someone uses a screen reader or taps the label."
+   ],
+   "notes": [],
+   "line": 762,
+   "id": "html-label"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next"
+  },
+  {
    "t": "p",
    "text": "Next: [CSS](#css) takes these pages from plain to polished: selectors, the cascade, the box model, flexbox and grid layouts, and a dark theme.",
    "line": 1284
@@ -2766,7 +2815,7 @@
   },
   {
    "term": "top layer",
-   "def": "The layer above the whole page where the browser puts modal dialogs and popovers, whatever their z-index",
+   "def": "The layer above the whole page where the browser puts modal dialogs and popovers, whatever their z-index (the CSS stacking order)",
    "line": 0
   }
  ]

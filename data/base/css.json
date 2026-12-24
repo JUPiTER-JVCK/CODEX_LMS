@@ -15,11 +15,22 @@
   "Use nesting, light-dark(), subgrid, view transitions and anchor positioning, and find out which browsers support a feature",
   "Find out why an element looks the way it does with the Elements pane and getComputedStyle()"
  ],
+ "needs": [
+  "html",
+  "web-intro"
+ ],
+ "summary": [
+  "CSS reaches the page as a stylesheet the browser must parse before it paints. A rule is a selector plus declarations.",
+  "The cascade picks one winner per property: origin and importance, then layers, then specificity, then order. `:where()` adds no specificity.",
+  "By default `width` sizes only the content. Padding and border sit outside it, so a 200 px card with 20 px padding and a 4 px border is 248 px wide.",
+  "Flexbox lays out one axis; grid lays out rows and columns. A media query changes which rules apply; every device still downloads the same stylesheet.",
+  "Custom properties inherit and are read with `var()`. When a page looks wrong, ask whether the rule matched, won, and applies in this layout."
+ ],
  "file": "31-css.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "In this chapter you will style the home-lab pages from [HTML](#html): a device table, status badges driven by `data-state` attributes, a navigation bar, a card grid and a responsive dashboard with a dark theme. CSS reads like a list of settings, but the browser runs it as an engine with three stages. **Matching** finds every rule whose selector fits an element. The **cascade** picks one winning value per property per element. **Layout** turns those values into boxes with positions and sizes. When a page looks wrong, one of those three stages did something you did not predict, and every technique in this chapter is about predicting them.",
+   "text": "[HTML](#html) left you with pages whose markup means something. In this chapter you will style those home-lab pages: a device table, status badges driven by `data-state` attributes, a navigation bar, a card grid and a responsive dashboard with a dark theme. CSS reads like a list of settings, but the browser runs it as an engine with three stages. **Matching** finds every rule whose selector fits an element. The **cascade** picks one winning value per property per element. **Layout** turns those values into boxes with positions and sizes. When a page looks wrong, one of those three stages did something you did not predict, and every technique in this chapter is about predicting them.",
    "line": 14
   },
   {
@@ -29,7 +40,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Every playground below has a DevTools drawer. Click an element in **Elements** to see its box model and computed values, then type `getComputedStyle($0).color` in **Console**. Change a value in the CSS tab and watch the preview update. Predict first, then look.",
+     "text": "Every playground below has a DevTools drawer. Click an element in **Elements** to see its box model and computed values, then type `getComputedStyle($0).color` in **Console** (`$0` is the element you last selected in Elements; `$` and `$$` find matches, as [Browser DevTools](#devtools/utilities) explains). Change a value in the CSS tab and watch the preview update. Predict first, then look.",
      "line": 1
     }
    ],
@@ -220,7 +231,7 @@
      "children": []
     },
     {
-     "text": "In **Console**, run `$('tr.offline').classList.remove('offline')`. The row turns normal because the rule no longer matches. Press Run to restore it.",
+     "text": "In **Console**, run `$('tr.offline').classList.remove('offline')` (`$` is a Console helper that finds the first match; [Browser DevTools](#devtools/utilities) explains it). The row turns normal because the rule no longer matches. Press Run to restore it.",
      "children": []
     },
     {
@@ -306,7 +317,7 @@
   },
   {
    "t": "p",
-   "text": "Write several simple selectors together with no space (a **compound selector**) and an element must satisfy all of them: `tr.offline[data-id]` means a `tr` with class `offline` and a `data-id` attribute.",
+   "text": "Write several simple selectors together with no space (a **compound selector**) and an element must satisfy all of them: `tr.offline[data-id]` means a `tr` with class `offline` and a `data-id` attribute. `[attr~=\"v\"]` matches one word in a space-separated list, which is how a class selector works. Each attribute selector counts as one class in specificity.",
    "line": 141
   },
   {
@@ -416,7 +427,7 @@
   },
   {
    "t": "p",
-   "text": "`:nth-child(An+B)` picks the children whose 1-based position equals `A*n + B` for some `n = 0, 1, 2, ...`. So `2n` (or `even`) is 2, 4, 6; `2n+1` (or `odd`) is 1, 3, 5; `-n+3` is the first three; `3` is just the third. The newer form `:nth-child(2 of .server)` counts only the children that match `.server`. `:nth-of-type()` counts only siblings of the same element type, which is handy when headings and paragraphs are mixed.",
+   "text": "`:nth-child(An+B)` picks the children whose 1-based position equals `A*n + B` for some `n = 0, 1, 2, ...`. Text nodes do not count. So `2n` (or `even`) is 2, 4, 6; `2n+1` (or `odd`) is 1, 3, 5; `-n+3` is the first three; `3` is just the third. `:nth-last-child()` counts from the end. The newer form `:nth-child(2 of .server)` counts only the children that match `.server`. `:nth-of-type()` counts only siblings of the same element type, which is handy when headings and paragraphs are mixed. `p:nth-child(2)` means an element that is the second child and is a `p`, not the second `p`.",
    "line": 180
   },
   {
@@ -428,7 +439,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "`:not(.server)` matches elements that do *not* match the list.",
+     "text": "`:not(.server)` matches elements that do *not* match the list. `:not()` takes the specificity of its most specific argument, and its list is not forgiving: one invalid selector invalidates the rule.",
      "children": []
     },
     {
@@ -436,11 +447,11 @@
      "children": []
     },
     {
-     "text": "`:where(...)` matches exactly like `:is()` but adds **zero specificity**, which makes it perfect for defaults that anything can override.",
+     "text": "`:where(...)` matches exactly like `:is()` but adds **zero specificity** (the weight of a selector, explained in the next section), which makes it perfect for defaults that anything can override.",
      "children": []
     },
     {
-     "text": "`:has(...)` matches an element if the relative selector inside matches something around it: `.card:has(.badge[data-state=\"down\"])` is a card that *contains* a down badge, `h2:has(+ table)` is a heading directly followed by a table, and `label:has(input:invalid)` styles a label whose input is invalid. All current browsers support it (Chrome 105, Safari 15.4, Firefox 121).",
+     "text": "`:has(...)` matches an element if the relative selector inside matches something around it: `.card:has(.badge[data-state=\"down\"])` is a card that *contains* a down badge, `h2:has(+ table)` is a heading directly followed by a table, and `label:has(input:invalid)` styles a label whose input is invalid. `:has()` cannot be nested inside another `:has()`, and pseudo-elements are not allowed in it. All current browsers support it (Chrome 105, Safari 15.4, Firefox 121).",
      "children": []
     }
    ],
@@ -462,7 +473,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "`::before` and `::after` create a first or last child box, and **only exist if `content` is set** (`content: \"\"` for a decorative box). Never put essential information there: screen readers announce it inconsistently.",
+     "text": "`::before` and `::after` create a first or last child box, and **only exist if `content` is set** (`content: \"\"` for a decorative box). Replaced elements such as `<img>` and `<input>` cannot have them. Never put essential information there: screen readers announce it inconsistently.",
      "children": []
     },
     {
@@ -495,312 +506,8 @@
   },
   {
    "t": "p",
-   "text": "`.server + li` found two elements: the `li` after `pi` (nas) and the one after `homeassistant` (printer). Edit the list and add your own selectors: `li:nth-child(-n+2)`, `[data-state^=\"d\"]`, `li:has(+ .server)`.",
+   "text": "`.server + li` found two elements: the `li` after `pi` (nas) and the one after `homeassistant` (printer). Edit the list and add your own selectors: `li:nth-child(-n+2)`, `[data-state^=\"d\"]`, `li:has(+ .server)`. The cards of attribute selectors, `:nth-child()`, `:is()` `:where()` `:not()`, `:has()` and `::before` `::after` stand in the [Command reference](#css/ref-selectors): an attribute selector matches by presence or value, `:nth-child()` by position, `:is()` and `:where()` by a list, `:has()` by what an element contains, and `::before` and `::after` generate a box.",
    "line": 229
-  },
-  {
-   "t": "cmd",
-   "name": "[attr] selectors",
-   "cat": "web-css",
-   "os": "browser",
-   "sum": "Select elements by the presence or value of an attribute, including data-* attributes.",
-   "syntax": "[attr]   [attr=\"v\"]   [attr^=\"v\"]   [attr$=\"v\"]   [attr*=\"v\"]   [attr~=\"v\"]   [attr=\"v\" i]",
-   "how": [
-    {
-     "t": "p",
-     "text": "The browser compares the attribute's current string value: `=` exact, `^=` prefix, `$=` suffix, `*=` substring, `~=` one word in a space-separated list (how `.class` works internally). Add ` i` before the bracket for an ASCII case-insensitive match. Each attribute selector counts as one class in specificity.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Attribute selectors make **state in the markup** visible to CSS: JavaScript sets `el.dataset.state = 'down'`, which writes `data-state=\"down\"`, and the matching rule applies on the next style recalculation without any class juggling.",
-     "line": 3
-    },
-    {
-     "t": "code",
-     "lang": "css",
-     "attrs": {},
-     "code": ".badge[data-state=\"down\"] { background: #fde7ea; color: #b00020; }\na[href^=\"http\"]:not([href*=\"lab.local\"])::after { content: \" ↗\"; }",
-     "line": 5
-    }
-   ],
-   "tags": [
-    "selector",
-    "data attributes"
-   ],
-   "see": [
-    ":nth-child()",
-    ":has()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Count the devices marked down",
-     "code": "document.querySelectorAll('[data-state=\"down\"]').length;",
-     "out": "",
-     "anat": null,
-     "line": 247
-    },
-    {
-     "kind": "pipe",
-     "desc": "Collect the names of every device that is not up",
-     "code": "[...document.querySelectorAll('li[data-state]:not([data-state=\"up\"])')].map((li) => li.textContent);",
-     "out": "",
-     "anat": null,
-     "line": 249
-    }
-   ],
-   "gotchas": [
-    "Values with spaces or special characters need quotes, and the comparison is case-sensitive unless you add ` i`. `[data-state=Down]` does not match `data-state=\"down\"`."
-   ],
-   "notes": [],
-   "line": 231,
-   "id": "css-attribute-selectors"
-  },
-  {
-   "t": "cmd",
-   "name": ":nth-child()",
-   "cat": "web-css",
-   "os": "browser",
-   "sum": "Select children by their 1-based position among their siblings, optionally counting only siblings that match a selector.",
-   "syntax": ":nth-child(An+B)   :nth-child(odd | even)   :nth-child(An+B of S)   :nth-last-child(An+B)",
-   "how": [
-    {
-     "t": "p",
-     "text": "For each element the browser takes its position among all element siblings (text nodes do not count), starting at 1, and checks whether some `n >= 0` makes `A*n + B` equal that position. `odd` is `2n+1`, `even` is `2n`, `-n+3` is \"the first three\", `n+4` is \"the fourth onwards\". `:nth-last-child()` counts from the end.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "With `of S` the browser first filters the siblings by `S` and counts only those, which fixes zebra striping on a table where some rows are hidden: `tr:nth-child(odd of :not([hidden]))`.",
-     "line": 3
-    },
-    {
-     "t": "code",
-     "lang": "css",
-     "attrs": {},
-     "code": "tbody tr:nth-child(even) { background: #f2f6f8; }\n.ports li:nth-child(-n+3) { font-weight: 700; }",
-     "line": 5
-    }
-   ],
-   "tags": [
-    "selector",
-    "pseudo-class",
-    "structural"
-   ],
-   "see": [
-    "[attr] selectors",
-    ":has()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Check which rows a pattern hits before writing the rule",
-     "code": "document.querySelectorAll('tbody tr:nth-child(3n+1)').length;",
-     "out": "",
-     "anat": null,
-     "line": 271
-    },
-    {
-     "kind": "pipe",
-     "desc": "Read the first cell of every odd row of a table",
-     "code": "[...document.querySelectorAll('tbody tr:nth-child(odd) td:first-child')].map((td) => td.textContent);",
-     "out": "",
-     "anat": null,
-     "line": 273
-    }
-   ],
-   "gotchas": [
-    "`p:nth-child(2)` means \"an element that is the second child *and* is a `p`\", not \"the second `p`\". Use `p:nth-of-type(2)` for the second paragraph."
-   ],
-   "notes": [],
-   "line": 255,
-   "id": "css-nth-child"
-  },
-  {
-   "t": "cmd",
-   "name": ":is() :where() :not()",
-   "cat": "web-css",
-   "os": "browser",
-   "sum": "Match an element against a list of selectors: any of them (:is, :where) or none of them (:not).",
-   "syntax": ":is(S1, S2, ...)   :where(S1, S2, ...)   :not(S1, S2, ...)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`:is()` and `:where()` match when any selector in the list matches. They differ only in specificity: `:is()` counts as its **most specific argument**, `:where()` always counts **zero**. `:not()` matches when none of the list matches and also takes the specificity of its most specific argument.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`:is()` and `:where()` use a forgiving list, so one unsupported selector inside them is ignored instead of invalidating the rule. `:not()` is not forgiving.",
-     "line": 3
-    },
-    {
-     "t": "code",
-     "lang": "css",
-     "attrs": {},
-     "code": ":where(ul, ol)[class] { margin: 0; padding: 0; list-style: none; }   /* (0,0,0) + attribute = (0,1,0) */\n:is(header, footer) a:not(.btn) { color: inherit; }",
-     "line": 5
-    }
-   ],
-   "tags": [
-    "selector",
-    "pseudo-class",
-    "specificity"
-   ],
-   "see": [
-    ":has()",
-    "specificity"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Test a combined selector in the Console",
-     "code": "document.querySelectorAll(':is(h1, h2, h3):not(.hidden)').length;",
-     "out": "",
-     "anat": null,
-     "line": 295
-    },
-    {
-     "kind": "pipe",
-     "desc": "List every heading level used on the page, in order",
-     "code": "[...document.querySelectorAll(':is(h1, h2, h3, h4, h5, h6)')].map((h) => h.tagName).join(' > ');",
-     "out": "",
-     "anat": null,
-     "line": 297
-    }
-   ],
-   "gotchas": [
-    "`:is(#main, .card) p` has specificity (1,0,1) even when it matched through `.card`, because `:is()` always takes its most specific argument. Use `:where()` when you want a rule that is easy to override."
-   ],
-   "notes": [],
-   "line": 279,
-   "id": "css-is-where-not"
-  },
-  {
-   "t": "cmd",
-   "name": ":has()",
-   "cat": "web-css",
-   "os": "browser",
-   "sum": "Select an element by what it contains or what follows it: the long-awaited parent selector.",
-   "syntax": "A:has(relative-selector)   e.g.  .card:has(img)   h2:has(+ table)   form:has(:invalid)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The argument is a *relative* selector, anchored at the element being tested: `.card:has(.badge)` asks \"does this card have a `.badge` descendant?\", `:has(> img)` a direct child, `:has(+ p)` a next sibling, `:has(~ .error)` any later sibling. Specificity is that of the most specific argument, like `:is()`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Browsers keep extra bookkeeping so that changing a descendant (say, a checkbox being ticked) re-evaluates the ancestor's style, which is what makes this usable for interactive styling with no JavaScript.",
-     "line": 3
-    },
-    {
-     "t": "code",
-     "lang": "css",
-     "attrs": {},
-     "code": ".card:has(.badge[data-state=\"down\"]) { border-color: #b00020; }\ntr:has(input[type=\"checkbox\"]:checked) { background: #e3f4e8; }\nform:has(:invalid) button[type=\"submit\"] { opacity: 0.5; }",
-     "line": 5
-    }
-   ],
-   "tags": [
-    "selector",
-    "pseudo-class",
-    "parent selector"
-   ],
-   "see": [
-    ":is() :where() :not()",
-    "[attr] selectors"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Find the table rows that contain an offline cell",
-     "code": "document.querySelectorAll('tr:has(td.offline)');",
-     "out": "",
-     "anat": null,
-     "line": 320
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print the device name from each card that contains a down badge",
-     "code": "[...document.querySelectorAll('.card:has([data-state=\"down\"])')].map((c) => c.querySelector('h3').textContent);",
-     "out": "",
-     "anat": null,
-     "line": 322
-    }
-   ],
-   "gotchas": [
-    "`:has()` cannot be nested inside another `:has()`, and pseudo-elements are not allowed in it."
-   ],
-   "notes": [],
-   "line": 303,
-   "id": "css-has"
-  },
-  {
-   "t": "cmd",
-   "name": "::before ::after",
-   "cat": "web-css",
-   "os": "browser",
-   "sum": "Generate a first or last child box inside an element, styled entirely from CSS.",
-   "syntax": "selector::before { content: \"text\" | \"\" | attr(name) | counter(name); ... }",
-   "how": [
-    {
-     "t": "p",
-     "text": "The browser creates the box only when `content` is not `none`. The box is inline by default, sits inside the element (so it inherits its font and colour), and takes part in layout like a real child. It does not exist in the DOM, so JavaScript cannot select it; it can only read its style with `getComputedStyle(el, '::before')`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Typical uses are decoration that must not live in the markup: status dots, required-field asterisks, external-link arrows, tooltips with `content: attr(data-tip)`, clearing floats. Replaced elements such as `<img>` and `<input>` cannot have them.",
-     "line": 3
-    },
-    {
-     "t": "code",
-     "lang": "css",
-     "attrs": {},
-     "code": ".badge::before { content: \"●\"; margin-right: 6px; color: currentColor; }\nlabel.required::after { content: \" *\"; color: #b00020; }",
-     "line": 5
-    }
-   ],
-   "tags": [
-    "pseudo-element",
-    "content",
-    "decoration"
-   ],
-   "see": [
-    "[attr] selectors",
-    "getComputedStyle()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Read what a pseudo-element displays",
-     "code": "getComputedStyle(document.querySelector('.badge'), '::before').content;",
-     "out": "",
-     "anat": null,
-     "line": 344
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the generated content of every badge on the page",
-     "code": "[...document.querySelectorAll('.badge')].map((b) => getComputedStyle(b, '::before').content);",
-     "out": "",
-     "anat": null,
-     "line": 346
-    }
-   ],
-   "gotchas": [
-    "Generated text is invisible to copy and paste and inconsistently read by screen readers. Status that matters (\"offline\") belongs in the HTML; the dot can be CSS."
-   ],
-   "notes": [],
-   "line": 328,
-   "id": "css-before-after"
   },
   {
    "t": "h",
@@ -1318,7 +1025,7 @@
   },
   {
    "t": "p",
-   "text": "By default (`box-sizing: content-box`) `width` and `height` size only the content; padding and border are added outside. A 200 px wide card with 20 px padding is 248 px on screen, and three \"33.33%\" columns with padding overflow their row. `box-sizing: border-box` makes `width` mean the border box, so padding eats into the content instead. Nearly every modern stylesheet starts with `*, *::before, *::after { box-sizing: border-box; }`.",
+   "text": "By default (`box-sizing: content-box`) `width` and `height` size only the content; padding and border are added outside. The drawing above uses a 200 px card with 20 px padding and a 4 px border, so it is 248 px on screen; padding alone would make 240 px. Three \"33.33%\" columns with padding overflow their row. `box-sizing: border-box` makes `width` mean the border box, so padding eats into the content instead. Nearly every modern stylesheet starts with `*, *::before, *::after { box-sizing: border-box; }`.",
    "line": 633
   },
   {
@@ -2366,7 +2073,7 @@
   },
   {
    "t": "p",
-   "text": "Write **mobile first**: base styles describe the narrow, single-column layout, and `min-width` (or `width >=`) queries add columns as space appears. The base CSS stays simple, and narrow devices download and apply the least. Pick breakpoints where *your content* breaks (the point where a line of cards gets cramped), not at the widths of particular phones.",
+   "text": "Write **mobile first**: base styles describe the narrow, single-column layout, and `min-width` (or `width >=`) queries add columns as space appears. The base CSS stays simple, and narrow devices apply the least: every device still downloads the same stylesheet, because rules inside `@media` are part of that file. Pick breakpoints where *your content* breaks (the point where a line of cards gets cramped), not at the widths of particular phones.",
    "line": 1219
   },
   {
@@ -2544,7 +2251,7 @@
   },
   {
    "t": "p",
-   "text": "Click the button, then open **Storage**: the choice is saved in `localStorage` (this practice page keeps it in memory only). In **Elements**, select `html` and watch the `data-theme` attribute change. Switch your Mac between Light and Dark in System Settings > Appearance with no `data-theme` set (press Run first) and the page follows. `color-scheme: dark` also tells the browser to draw form controls and scrollbars in their dark versions.",
+   "text": "Click the button, then open **Storage**: the choice is saved in `localStorage`, the browser store that keeps a name and a value for a site after the tab closes ([The DOM](#dom/storage); this practice page keeps it in memory only). In **Elements**, select `html` and watch the `data-theme` attribute change. Switch your Mac between Light and Dark in System Settings > Appearance with no `data-theme` set (press Run first) and the page follows. `color-scheme: dark` also tells the browser to draw form controls and scrollbars in their dark versions.",
    "line": 1343
   },
   {
@@ -2800,7 +2507,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Newer CSS that replaces old tricks",
+   "text": "Nesting, subgrid, view transitions and anchors: newer CSS that replaces old tricks",
    "id": "newer",
    "line": 0
   },
@@ -2895,7 +2602,7 @@
   },
   {
    "t": "p",
-   "text": "How do you find out what you may use? Browser makers and the W3C publish a common answer called **Baseline**: *newly available* means that every current browser has a feature, *widely available* that this has been so for thirty months. MDN shows it at the top of each page. For everything else there is `@supports (grid-template-rows: subgrid) { … }`: the rules inside apply only where the browser understands the condition. The browser drops what it does not know, as you saw at the beginning of the chapter, so a new line that only makes a page nicer does no harm in an old browser.",
+   "text": "How do you find out what you may use? Browser makers and the W3C publish a common answer called **Baseline**: *newly available* means that every current browser has a feature, *widely available* that this has been so for thirty months. MDN, the Mozilla Developer Network documentation, shows it at the top of each page. For everything else there is `@supports (grid-template-rows: subgrid) { … }`: the rules inside apply only where the browser understands the condition. The browser drops what it does not know, as you saw at the beginning of the chapter, so a new line that only makes a page nicer does no harm in an old browser.",
    "line": 0
   },
   {
@@ -3507,6 +3214,326 @@
     }
    ],
    "line": 1792
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The selector cards of this chapter. They are for looking a selector up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Selectors",
+   "id": "ref-selectors"
+  },
+  {
+   "t": "cmd",
+   "name": "[attr] selectors",
+   "cat": "web-css",
+   "os": "browser",
+   "sum": "Select elements by the presence or value of an attribute, including data-* attributes.",
+   "syntax": "[attr]   [attr=\"v\"]   [attr^=\"v\"]   [attr$=\"v\"]   [attr*=\"v\"]   [attr~=\"v\"]   [attr=\"v\" i]",
+   "how": [
+    {
+     "t": "p",
+     "text": "The browser compares the attribute's current string value: `=` exact, `^=` prefix, `$=` suffix, `*=` substring, `~=` one word in a space-separated list (how `.class` works internally). Add ` i` before the bracket for an ASCII case-insensitive match. Each attribute selector counts as one class in specificity.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Attribute selectors make **state in the markup** visible to CSS: JavaScript sets `el.dataset.state = 'down'`, which writes `data-state=\"down\"`, and the matching rule applies on the next style recalculation without any class juggling.",
+     "line": 3
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "attrs": {},
+     "code": ".badge[data-state=\"down\"] { background: #fde7ea; color: #b00020; }\na[href^=\"http\"]:not([href*=\"lab.local\"])::after { content: \" ↗\"; }",
+     "line": 5
+    }
+   ],
+   "tags": [
+    "selector",
+    "data attributes"
+   ],
+   "see": [
+    ":nth-child()",
+    ":has()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Count the devices marked down",
+     "code": "document.querySelectorAll('[data-state=\"down\"]').length;",
+     "out": "",
+     "anat": null,
+     "line": 247
+    },
+    {
+     "kind": "pipe",
+     "desc": "Collect the names of every device that is not up",
+     "code": "[...document.querySelectorAll('li[data-state]:not([data-state=\"up\"])')].map((li) => li.textContent);",
+     "out": "",
+     "anat": null,
+     "line": 249
+    }
+   ],
+   "gotchas": [
+    "Values with spaces or special characters need quotes, and the comparison is case-sensitive unless you add ` i`. `[data-state=Down]` does not match `data-state=\"down\"`."
+   ],
+   "notes": [],
+   "line": 231,
+   "id": "css-attribute-selectors"
+  },
+  {
+   "t": "cmd",
+   "name": ":nth-child()",
+   "cat": "web-css",
+   "os": "browser",
+   "sum": "Select children by their 1-based position among their siblings, optionally counting only siblings that match a selector.",
+   "syntax": ":nth-child(An+B)   :nth-child(odd | even)   :nth-child(An+B of S)   :nth-last-child(An+B)",
+   "how": [
+    {
+     "t": "p",
+     "text": "For each element the browser takes its position among all element siblings (text nodes do not count), starting at 1, and checks whether some `n >= 0` makes `A*n + B` equal that position. `odd` is `2n+1`, `even` is `2n`, `-n+3` is \"the first three\", `n+4` is \"the fourth onwards\". `:nth-last-child()` counts from the end.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "With `of S` the browser first filters the siblings by `S` and counts only those, which fixes zebra striping on a table where some rows are hidden: `tr:nth-child(odd of :not([hidden]))`.",
+     "line": 3
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "attrs": {},
+     "code": "tbody tr:nth-child(even) { background: #f2f6f8; }\n.ports li:nth-child(-n+3) { font-weight: 700; }",
+     "line": 5
+    }
+   ],
+   "tags": [
+    "selector",
+    "pseudo-class",
+    "structural"
+   ],
+   "see": [
+    "[attr] selectors",
+    ":has()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Check which rows a pattern hits before writing the rule",
+     "code": "document.querySelectorAll('tbody tr:nth-child(3n+1)').length;",
+     "out": "",
+     "anat": null,
+     "line": 271
+    },
+    {
+     "kind": "pipe",
+     "desc": "Read the first cell of every odd row of a table",
+     "code": "[...document.querySelectorAll('tbody tr:nth-child(odd) td:first-child')].map((td) => td.textContent);",
+     "out": "",
+     "anat": null,
+     "line": 273
+    }
+   ],
+   "gotchas": [
+    "`p:nth-child(2)` means \"an element that is the second child *and* is a `p`\", not \"the second `p`\". Use `p:nth-of-type(2)` for the second paragraph."
+   ],
+   "notes": [],
+   "line": 255,
+   "id": "css-nth-child"
+  },
+  {
+   "t": "cmd",
+   "name": ":is() :where() :not()",
+   "cat": "web-css",
+   "os": "browser",
+   "sum": "Match an element against a list of selectors: any of them (:is, :where) or none of them (:not).",
+   "syntax": ":is(S1, S2, ...)   :where(S1, S2, ...)   :not(S1, S2, ...)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`:is()` and `:where()` match when any selector in the list matches. They differ only in specificity: `:is()` counts as its **most specific argument**, `:where()` always counts **zero**. `:not()` matches when none of the list matches and also takes the specificity of its most specific argument.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`:is()` and `:where()` use a forgiving list, so one unsupported selector inside them is ignored instead of invalidating the rule. `:not()` is not forgiving.",
+     "line": 3
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "attrs": {},
+     "code": ":where(ul, ol)[class] { margin: 0; padding: 0; list-style: none; }   /* (0,0,0) + attribute = (0,1,0) */\n:is(header, footer) a:not(.btn) { color: inherit; }",
+     "line": 5
+    }
+   ],
+   "tags": [
+    "selector",
+    "pseudo-class",
+    "specificity"
+   ],
+   "see": [
+    ":has()",
+    "specificity"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Test a combined selector in the Console",
+     "code": "document.querySelectorAll(':is(h1, h2, h3):not(.hidden)').length;",
+     "out": "",
+     "anat": null,
+     "line": 295
+    },
+    {
+     "kind": "pipe",
+     "desc": "List every heading level used on the page, in order",
+     "code": "[...document.querySelectorAll(':is(h1, h2, h3, h4, h5, h6)')].map((h) => h.tagName).join(' > ');",
+     "out": "",
+     "anat": null,
+     "line": 297
+    }
+   ],
+   "gotchas": [
+    "`:is(#main, .card) p` has specificity (1,0,1) even when it matched through `.card`, because `:is()` always takes its most specific argument. Use `:where()` when you want a rule that is easy to override."
+   ],
+   "notes": [],
+   "line": 279,
+   "id": "css-is-where-not"
+  },
+  {
+   "t": "cmd",
+   "name": ":has()",
+   "cat": "web-css",
+   "os": "browser",
+   "sum": "Select an element by what it contains or what follows it: the long-awaited parent selector.",
+   "syntax": "A:has(relative-selector)   e.g.  .card:has(img)   h2:has(+ table)   form:has(:invalid)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The argument is a *relative* selector, anchored at the element being tested: `.card:has(.badge)` asks \"does this card have a `.badge` descendant?\", `:has(> img)` a direct child, `:has(+ p)` a next sibling, `:has(~ .error)` any later sibling. Specificity is that of the most specific argument, like `:is()`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Browsers keep extra bookkeeping so that changing a descendant (say, a checkbox being ticked) re-evaluates the ancestor's style, which is what makes this usable for interactive styling with no JavaScript.",
+     "line": 3
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "attrs": {},
+     "code": ".card:has(.badge[data-state=\"down\"]) { border-color: #b00020; }\ntr:has(input[type=\"checkbox\"]:checked) { background: #e3f4e8; }\nform:has(:invalid) button[type=\"submit\"] { opacity: 0.5; }",
+     "line": 5
+    }
+   ],
+   "tags": [
+    "selector",
+    "pseudo-class",
+    "parent selector"
+   ],
+   "see": [
+    ":is() :where() :not()",
+    "[attr] selectors"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Find the table rows that contain an offline cell",
+     "code": "document.querySelectorAll('tr:has(td.offline)');",
+     "out": "",
+     "anat": null,
+     "line": 320
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print the device name from each card that contains a down badge",
+     "code": "[...document.querySelectorAll('.card:has([data-state=\"down\"])')].map((c) => c.querySelector('h3').textContent);",
+     "out": "",
+     "anat": null,
+     "line": 322
+    }
+   ],
+   "gotchas": [
+    "`:has()` cannot be nested inside another `:has()`, and pseudo-elements are not allowed in it."
+   ],
+   "notes": [],
+   "line": 303,
+   "id": "css-has"
+  },
+  {
+   "t": "cmd",
+   "name": "::before ::after",
+   "cat": "web-css",
+   "os": "browser",
+   "sum": "Generate a first or last child box inside an element, styled entirely from CSS.",
+   "syntax": "selector::before { content: \"text\" | \"\" | attr(name) | counter(name); ... }",
+   "how": [
+    {
+     "t": "p",
+     "text": "The browser creates the box only when `content` is not `none`. The box is inline by default, sits inside the element (so it inherits its font and colour), and takes part in layout like a real child. It does not exist in the DOM, so JavaScript cannot select it; it can only read its style with `getComputedStyle(el, '::before')`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Typical uses are decoration that must not live in the markup: status dots, required-field asterisks, external-link arrows, tooltips with `content: attr(data-tip)`, clearing floats. Replaced elements such as `<img>` and `<input>` cannot have them.",
+     "line": 3
+    },
+    {
+     "t": "code",
+     "lang": "css",
+     "attrs": {},
+     "code": ".badge::before { content: \"●\"; margin-right: 6px; color: currentColor; }\nlabel.required::after { content: \" *\"; color: #b00020; }",
+     "line": 5
+    }
+   ],
+   "tags": [
+    "pseudo-element",
+    "content",
+    "decoration"
+   ],
+   "see": [
+    "[attr] selectors",
+    "getComputedStyle()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Read what a pseudo-element displays",
+     "code": "getComputedStyle(document.querySelector('.badge'), '::before').content;",
+     "out": "",
+     "anat": null,
+     "line": 344
+    },
+    {
+     "kind": "pipe",
+     "desc": "List the generated content of every badge on the page",
+     "code": "[...document.querySelectorAll('.badge')].map((b) => getComputedStyle(b, '::before').content);",
+     "out": "",
+     "anat": null,
+     "line": 346
+    }
+   ],
+   "gotchas": [
+    "Generated text is invisible to copy and paste and inconsistently read by screen readers. Status that matters (\"offline\") belongs in the HTML; the dot can be CSS."
+   ],
+   "notes": [],
+   "line": 328,
+   "id": "css-before-after"
   },
   {
    "t": "h",
