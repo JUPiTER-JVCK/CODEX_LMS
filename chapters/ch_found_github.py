@@ -308,7 +308,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('github', 'Git and GitHub',
-                  'Keep the history of your work with Git, then take a commit through review and repeatable checks on GitHub', 'thinking', 110,
+                  'Keep the history of your work with Git, then take a commit through review and repeatable checks on GitHub', 'thinking', 125,
                   ['Track your work in a Git repository with branches, merges and a remote', 'Resolve a merge conflict', 'Set up a fork and identify base and head', 'Read review and merge rules', 'Trace a workflow run'],
                   blocks, [('repository', 'A folder under version control, holding your files and their full history in a hidden .git directory'),
                            ('commit', 'A saved snapshot of the staged files with a message, author and pointer to its parent'),
@@ -322,4 +322,11 @@ CHAPTER = chapter('github', 'Git and GitHub',
                            ('pull request', 'a proposal to integrate a head branch into a base branch'),
                            ('ruleset', 'repository rules that apply to matching branches or tags'),
                            ('workflow artifact', 'a file retained from a workflow run')],
-                  level='core', part='found', file='05a-github.gm')
+                  level='core', part='found', file='05a-github.gm',
+                  needs=['files', 'scripting', 'code-dicts'],
+                  summary=['A commit is a snapshot of what you staged, with a message. `git status` and `git diff --staged` show what will go into it.',
+                           '`git restore --staged` takes a change out of the staging area. `git restore` throws an edit away for good.',
+                           'A branch is a label on a commit. `git merge` brings two branches together, and when both changed the same lines, you decide which text is right.',
+                           '`git push` sends your commits to a remote and `git pull` fetches and integrates those of others. Nothing reaches GitHub before you push.',
+                           'A pull request proposes to bring a head branch into a base branch. Reviews and rules decide whether it may land, and the merge method decides which commits `main` shows afterwards.',
+                           'A workflow runs the same checks for each event that matches its filters. A green tick counts only for the revision it tested.'])

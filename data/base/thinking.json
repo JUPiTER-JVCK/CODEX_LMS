@@ -13,6 +13,19 @@
   "Trace a program by hand with one row per step and one column per variable",
   "Isolate a fault by cutting a pipeline or a script in half"
  ],
+ "needs": [
+  "text",
+  "code-funcs",
+  "code-dicts"
+ ],
+ "summary": [
+  "Every program takes input, processes it and produces output.",
+  "To plan one, write the goal as one sentence and split it until each step is small enough to type and test by itself. Write the plan as pseudocode or a flowchart before the code.",
+  "A trace table has one row per step and one column per variable. The bug is usually in the row where the table and your expectation disagree.",
+  "Linear search checks items one by one. Binary search halves a sorted list with each look, so a million items take about twenty looks, and the same halving isolates a fault in a pipeline or a script.",
+  "Big-O says how the work grows with the size of the input. On big input, a loop inside a loop over the same data (O(n²)) is the first thing to look for.",
+  "Choose the container by the operation you need: a dictionary for lookup by key, a set for membership, a queue for arrival order. Measure before you optimise."
+ ],
  "file": "05-thinking.gm",
  "blocks": [
   {
