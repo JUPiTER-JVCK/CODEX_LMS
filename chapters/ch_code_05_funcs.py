@@ -1,9 +1,12 @@
 from lib import *
 
 blocks = [
-    P('''Every program in the last two chapters had a problem you may have felt: the same few lines kept turning up. Going once around the ring was the
-    same three moves, a pick-up and a turn, three times over, and turning Bit right round to head back takes two `turn_left()`s every time. Copying and pasting works, until you need to change the U-turn and have to find every copy. This chapter is about the
-    solution: give a group of instructions **a name**, then use the name. That is a **function**, and it is the tool that turns a program from a long list into something with shape.'''),
+    P('''The programs of the last two chapters had a problem you may have felt: the same few lines kept turning up. Going once
+    around the ring was the same three moves, a pick-up and a turn, three times over, and turning Bit right round to head back
+    takes two `turn_left()`s every time. Copying and pasting works, until you need to change the U-turn and have to find every
+    copy.'''),
+    P('''This chapter is about the solution: give a group of instructions **a name**, then use the name. A named group of
+    instructions is a **function**, and it is the tool that turns a program from a long list into something with shape.'''),
 
     H2('Naming a sequence of steps', 'why'),
     P('''You have been using functions since the first chapter. `print`, `move`, `say` and `front_is_clear` are all functions somebody else wrote. You use them by name and you
@@ -12,9 +15,12 @@ blocks = [
     **A name for an idea**: `turn_around()` says what the code *means*, which `turn_left(); turn_left()` never does, so a program built of well-named functions reads like a description of the job.
     **Hiding detail**: you can use a function without keeping all its insides in your head, and that is the only way anyone has ever written a program too big to understand in one go.'''),
 
-    H2('Define it, then call it', 'define'),
-    P('''Using a function takes two separate steps. **Defining** it says what the name means: the keyword (`def` in Python, `function` in JavaScript), the name, brackets, and an indented
-    or braced block with the instructions inside. Defining does **not** run anything. **Calling** it, by writing the name with brackets, is what makes it run. You define once and call as often as you like.'''),
+    H2('Defining and calling: define it, then call it', 'define'),
+    P('''Using a function of your own takes two separate steps. **Defining** it says what the name means. You write the keyword
+    (`def` in Python, `function` in JavaScript), the name and a pair of brackets, then a block with the instructions inside,
+    indented in Python and in braces in JavaScript. Defining does **not** run anything.'''),
+    P('''**Calling** the function, by writing its name with brackets, is what makes it run. You define once and call as often as
+    you like. In the stepper each call gets its own **frame** in Memory, a space that belongs to that call alone.'''),
     STEP('Define once, call twice',
          '''
          def greet():
@@ -41,8 +47,10 @@ blocks = [
     Calling a function before it is defined (in Python, above the `def`) is an error. In Python, forgetting the indent on the body, or the colon after the brackets.'''),
 
     H2('Inputs: parameters', 'params'),
-    P('''A function that always does the identical thing is limited. `move()` moves one square, but what if you wanted to walk *n* squares? A function can receive values, called **parameters**. In the definition they are
-    the names in the brackets: placeholder boxes that do not hold anything yet. In the call, the values you put in the brackets are the **arguments**, and they are copied into those boxes
+    P('''A function that always does the identical thing is limited. `move()` moves one square, but what if you wanted to walk *n*
+    squares? A function can receive values. In the definition, the names in the brackets are its **parameters**: placeholder boxes
+    that do not hold anything yet.'''),
+    P('''In the call, the values you put in the brackets are the **arguments**, and they are copied into those boxes
     for the length of the call. Watch the boxes `robot` and `energy` appear inside the function, with different contents each time.'''),
     STEP('Calling with different values',
          '''
@@ -71,8 +79,9 @@ blocks = [
     ], 'Parameter or argument?'),
 
     H2('Answers: return', 'return'),
-    P('''Functions can also give something back. `return` ends the function and hands a value to whoever called it, and that value takes the place of the call, like an answer written
-    in the blank. Step through and watch the call `double(4)` turn into 8 and land in a box.'''),
+    P('''Parameters carry values into a function. A function can also give something back. `return` ends the function and hands a
+    value, the **return value**, to the code that called it. That value takes the place of the call, like an answer written in the
+    blank. Step through and watch the call `double(4)` turn into 8 and land in a box.'''),
     STEP('A function that answers',
          '''
          def double(n):
@@ -113,12 +122,14 @@ blocks = [
         console.log(double(4) + 1);
         console.log(double(double(3)));
         '''),
-    P('''The second line is a function call used as the argument of another call: the inner `double(3)` runs first, gives 6, and 6 is what the outer one receives.'''),
+    P('''The second `print` or `console.log` line uses one function call as the argument of another: the inner `double(3)` runs first, gives 6, and 6 is what the outer one receives.'''),
 
-    H2('Where boxes live', 'scope'),
-    P('''When a function creates a box, the box belongs to **that call** and disappears when the call ends. Programmers say it has **local scope**. A box made outside every function
-    has **global scope**. Two functions can use the same name for different boxes without colliding, and that is a feature: it means you can write one function without knowing every name used everywhere else.
-    Step through and look at the **two** boxes called `energy` in Memory.'''),
+    H2('Scope: where boxes live', 'scope'),
+    P('''Parameters exist only during their call, and the same is true of any other box a function creates: it belongs to
+    **that call** and disappears when the call ends. The **scope** of a name is the part of the program where it can be used. A box
+    made inside a function has **local scope**. A box made outside every function has **global scope**.'''),
+    P('''So two functions can use the same name for different boxes without colliding, and that is a feature: it means you can write
+    one function without knowing every name used everywhere else. Step through and look at the **two** boxes called `energy` in Memory.'''),
     STEP('Two boxes, same name',
          '''
          energy = 10
@@ -149,10 +160,11 @@ blocks = [
     CALLOUT('tip', 'A good habit: inputs in, answers out', '''A function that only works with the values you hand it and answers with `return` is easy to understand, to test and to reuse: it does not matter what else is going on in the program.
     A function that reaches out to change global boxes behind the scenes is the source of some of the hardest bugs there are. Prefer parameters in and `return` out.'''),
 
-    H2('Functions that call functions', 'stack'),
-    P('''A function can call another one, which can call another. The computer keeps a **call stack**: a pile of frames, one for each call that has started and not yet finished. The top
-    one is the one running. When it returns, it comes off the pile and the one underneath carries on exactly where it stopped. Memory shows the stack as frames, innermost last.
-    Watch it grow to three deep and shrink again.'''),
+    H2('The call stack: functions that call functions', 'stack'),
+    P('''A function can call another one, which can call another. To keep track, the computer keeps a **call stack**: a pile of
+    frames, one for each call that has started and not yet finished. The top one is the one running. When it returns, it comes off
+    the pile and the one underneath carries on exactly where it stopped.'''),
+    P('''Memory shows the stack as frames, innermost last. Watch it grow to three deep and shrink again.'''),
     STEP('A call stack three deep',
          '''
          def square(n):
@@ -179,8 +191,9 @@ blocks = [
           2: ['`square` is the innermost frame, so this is the one running. `n` is {n}.', 'Again, with a different `n`.'],
           ('ret', 2): 'The innermost frame is done and comes off the stack. The one underneath carries on.',
           ('ret', 5): 'The middle frame returns 25 to the line that called it.'}),
-    P('''The function `sum_of_squares` does not know or care how `square` works; it only knows what `square` promises to do. That is **abstraction**, and it is why you can build large programs out of small
-    ones you trust.'''),
+    P('''The function `sum_of_squares` does not know or care how `square` works; it only knows what `square` promises to do. Using
+    something by what it does, without needing to know how it works inside, is called **abstraction**, and it is why you can build
+    large programs out of small ones you trust.'''),
 
     H2('Bit learns new skills', 'bit'),
     P('''Now teach Bit. Write a function once and use it as many times as you like. You can define a function in your program just as you do in the examples above, and Bit's commands (`move()`, `turn_left()`) can be used inside it.'''),
@@ -230,6 +243,8 @@ blocks = [
             tools=['say']),
 
     H2('Writing good functions', 'good'),
+    P('''Each function the missions asked for does one clear job and has a name that says what it does. The habits below keep your
+    own functions that way.'''),
     TABLE(['Habit', 'Why', 'Example'], [
         ['One job per function', 'easy to name, test and reuse', '`turn_around` turns; it does not also walk'],
         ['Name it for what it does', 'the call should read like a sentence', '`deliver_parcel()`, not `do_stuff()`'],
@@ -241,7 +256,7 @@ blocks = [
 
     H2('Practice', 'practice'),
     EX('code-5-ex-area', 'An area function', 'py',
-       'Write a function `area(width, height)` that **returns** the area of a rectangle. (Return it; do not print it.)',
+       'Write a function `area(width, height)` that **returns** the area of a rectangle. (Return it; do not print it.) In the starter, `...` stands for the lines you write: replace it with your own.',
        'def area(width, height):\n    return width * height',
        hints=['Two parameters, and a `return` of their product.'],
        why='A function that returns can be used anywhere a number can: `area(3, 4) + area(1, 1)`. If it printed instead, you could not combine the results.',
@@ -285,7 +300,7 @@ blocks = [
     H2('Where this goes next', 'next'),
     P('''Functions already appeared in the shell ([Shell Scripting](#scripting) uses `name() { ... }`) and get a much fuller treatment in
     [Python Control Flow](#py-flow) (default arguments, `*args`, keyword arguments) and in [JavaScript in Depth](#js-deeper) (arrow functions, closures) and [Asynchronous JavaScript](#js-async) (`async`).'''),
-    P('''You can now write a program that remembers, decides, repeats and has its own named skills. What it still cannot do is deal with **many** things at once. Bit's route, a list of parcels, the
+    P('''You can now write a program that remembers, decides, repeats and has its own named skills. What it still cannot do is deal with **many** things at once: Bit's route, a list of parcels, the
     devices on a network. That is the [next chapter](#code-lists).'''),
 ]
 
