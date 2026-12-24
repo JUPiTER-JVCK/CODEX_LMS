@@ -185,6 +185,8 @@ blocks = [
     00000000: cafe babe 0000 0002                      ........
     '''),
 
+    *BLOCKS('formats-mac'),
+
     H2('Inside a JPEG', 'jpeg'),
     P('''The JPEG segments above are only the wrapper. The picture itself is not stored as pixels at all. JPEG (1992) is built on two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves, and only one of them throws anything away:'''),
     ASCII('''
@@ -229,6 +231,7 @@ blocks = [
             '''Look first: `exiftool photo.jpg` (from Homebrew) lists every tag, and `exiftool -all= photo.jpg` removes them. On an iPhone, the share sheet's **Options** can turn off location for one photo. For documents, Word and Pages can remove personal information when saving, and exporting a PDF afresh drops old versions. Remember that stripping cannot remove what is *in* the picture: a street sign, a reflection, the view from a window.'''),
 
     H2('Parse a PNG yourself', 'parse'),
+    *BLOCKS('formats-struct'),
     P('''A parser for a TLV format is a loop: read the length and type, take that many bytes, check the CRC, jump to the next chunk. Here it is for the 84-byte PNG from above. Once the chunks are found, the pixel data is just the `IDAT` contents decompressed with zlib: one filter byte, then one bit per pixel for this black-and-white image. Run it:'''),
     RUN('''
     import base64, struct, zlib
