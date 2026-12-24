@@ -4,7 +4,7 @@
  "sub": "The loop, the page legend, the map, and the habits that make everything else easier",
  "part": "start",
  "num": "",
- "time": 10,
+ "time": 75,
  "level": "basics",
  "goals": [
   "Use the copy buttons, placeholder chips, practice terminal and in-page Python",
@@ -22,7 +22,7 @@
   },
   {
    "t": "p",
-   "text": "You do not need prior experience with the shell or with programming. You do need patience with error messages, because the fastest way to learn a system is to poke it, watch it complain, and work out why. This chapter is ten minutes that save hours later: how the page behaves, how the book is organized, and the habits that keep experiments safe.",
+   "text": "You do not need prior experience with the shell or with programming. You do need patience with error messages, because the fastest way to learn a system is to poke it, watch it complain, and work out why. This chapter saves you hours later: how the page behaves, how the book is organized, and the habits that keep experiments safe.",
    "line": 15
   },
   {
@@ -86,19 +86,6 @@
    "t": "p",
    "text": "If you do not have a second machine, `localhost` (your own Mac) works for most exercises, and the book says when it does not. Where an exercise needs a separate machine, it names the placeholder so the command updates when you set your own value.",
    "line": 28
-  },
-  {
-   "t": "callout",
-   "kind": "tip",
-   "title": "Keep a lab journal",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "Keep a plain text file such as `~/lab/journal.txt` and append one line per thing you learned or broke: `echo \"2026-10-08 zsh does not split unquoted variables\" >> ~/lab/journal.txt`. The journal turns accidents into reference material, and searching it with `grep` is itself good practice.",
-     "line": 1
-    }
-   ],
-   "line": 30
   },
   {
    "t": "h",
@@ -328,14 +315,8 @@
   },
   {
    "t": "p",
-   "text": "Some values are best found by asking your Mac (your IP address, your gateway, your interface name). The **My Values** tool below fills them in for you from the output of a short command. You will meet it again in [Setting up your lab](#setup) and in [See your own network](#net-local). Skim it now, and come back after setup.",
+   "text": "Some values, such as your IP address, gateway and interface name, are best asked of your Mac: the **My Values** tool in [Setting up your lab](#setup/myvalues) fills them in from the output of a short command, and you will meet it again in [See your own network](#net-local).",
    "line": 105
-  },
-  {
-   "t": "widget",
-   "name": "myvalues",
-   "args": {},
-   "line": 107
   },
   {
    "t": "h",
