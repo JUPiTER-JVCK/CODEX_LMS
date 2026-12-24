@@ -4,7 +4,7 @@
  "sub": "Store, group, count and sort data with the right container, then summarise a web log in a few lines",
  "part": "code",
  "num": "",
- "time": 157,
+ "time": 155,
  "level": "core",
  "goals": [
   "Choose between list, tuple, dict, set and frozenset by asking about order, mutability and lookup",

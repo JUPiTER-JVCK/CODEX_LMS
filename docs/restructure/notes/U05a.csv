@@ -3,3 +3,8 @@ py-start-ex-find-out-which-python-you-are-running,exercise,py-start/practice,py-
 e9f1c3d962d9,code,py-basics/convert,py-basics/convert,merged,"E077: the port check uses isdecimal(), because isdigit() accepts ² and int() then raises ValueError."
 5221382844cd,code,py-flow/practice,py-flow/practice,merged,"E077: parse_cidr requires bits.isascii() and bits.isdigit(), so parse_cidr of a prefix ² returns None."
 28efb1e34871,code,py-flow/practice,py-flow/practice,merged,"E077: the second copy of the same program, same change."
+cmd-pip pip,card,py-start/venv,py-start/reference,changed,"The card moved with the other cards of venv. Its gotcha now says recognise."
+computers-ex-dotted-address-to-binary,exercise,py-basics/practice,py-basics/practice,changed,"The hint names a loop or a generator expression, because the exercise needs one to rebuild the address."
+py-basics-ex-normalise-a-mac-address,exercise,py-basics/practice,py-basics/practice,changed,"The task says what a MAC address is, because no earlier chapter explains the name."
+py-flow-pr-menu-driven-mini-ipcalc,project,py-flow/practice,py-flow/practice,changed,"E077: parse_cidr requires ASCII digits. The project also names network, broadcast, first and last, and looks ahead to addressing."
+py-data-pr-loganalyzer-py-step-1-parse-and-summarize,project,py-data/loganalyzer,py-data/loganalyzer,changed,"E078: the stretch goal is largest_paths, because the task counts bytes. The title and step 2 say summarise. with open is explained before the file is read."
