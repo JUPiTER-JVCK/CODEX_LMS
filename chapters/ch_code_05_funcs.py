@@ -217,7 +217,7 @@ blocks = [
                   #####
                   ''']),
     BITGRID('code-5-walk', 'Mission 2: a skill with an input',
-            'This route has four straight sections of different lengths. A helper that walks a given number of squares would keep the program short, so you are limited to **11 lines**: typing every `move()` would take 14. Define `walk(n)`, then call it for each section: 3 east, 2 south, 4 east, 2 north.',
+            'This route has four straight sections, not all of the same length. A helper that walks a given number of squares would keep the program short, so you are limited to **11 lines**: typing every `move()` would take 14. Define `walk(n)`, then call it for each section: 3 east, 2 south, 4 east, 2 north.',
             '''
             ##########
             #>...###G#
