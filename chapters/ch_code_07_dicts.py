@@ -349,10 +349,16 @@ terms = [
 
 CHAPTER = chapter('code-dicts', 'Dictionaries',
                   'Storing and finding data by name: dictionaries, counting, nested data, JSON and sets, and choosing the right collection',
-                  'code-lists', 50,
+                  'code-lists', 115,
                   ['Store and look up values by key',
                    'Add, change and remove entries, and handle a missing key',
                    'Loop through a dictionary and count things with one',
                    'Combine lists and dictionaries into nested data, and recognise JSON',
                    'Choose between a list, a dictionary and a set'],
-                  blocks, terms, level='basics', part='code', file='11.07-code-dicts.gm')
+                  blocks, terms, level='basics', part='code', file='11.07-code-dicts.gm', needs=['code-loops', 'code-lists'],
+                  summary=['A dictionary keeps values under keys, so you look things up by name instead of by position.',
+                           'Assigning to a key adds an entry or replaces its value. Asking for a missing key is a KeyError in Python and `undefined` in JavaScript, so check first or give a default.',
+                           'A loop over a dictionary visits its keys. `.items()` and `Object.entries()` give each key together with its value.',
+                           'Counting how many there are of each kind is the classic job of a dictionary.',
+                           'Lists and dictionaries can hold each other, and JSON writes such data down as text.',
+                           'A set holds no duplicates, and its job is to tell you whether something is in it.'])

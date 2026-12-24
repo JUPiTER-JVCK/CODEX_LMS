@@ -53,7 +53,7 @@ blocks = [
     as you like, and each has its own data.'''),
     P('''To build a robot you write the name of the class with brackets, like a function call: `Robot("Bit", 20)`. JavaScript wants the
     word `new` in front. The values in the brackets go to a special set-up routine inside the class, called `__init__` (with two
-    underscores on each side) in Python and `constructor` in JavaScript. You never call it yourself: it runs **automatically** each time a
+    underscores on each side) in Python and `constructor` in JavaScript. You do not call it yourself: it runs **automatically** each time a
     robot is built.'''),
     P('''The set-up routine has to say *which* robot it is setting up, and that is what `self` is for (JavaScript: `this`). It means the
     object being built, so `self.name = name` stores the name on this robot and on no other. A piece of data stored on an object is
@@ -315,10 +315,15 @@ terms = [
 
 CHAPTER = chapter('code-objects', 'Objects and Classes',
                   'Keeping data and actions together: classes and objects, attributes, methods, self and this, and when a class is better than a dictionary',
-                  'code-debug', 50,
+                  'code-debug', 85,
                   ['Explain why related data and actions belong together',
                    'Write a class with attributes and methods in Python and JavaScript',
                    'Build several independent objects from one class',
                    'Say what self and this mean inside a method',
                    'Choose between a dictionary and a class'],
-                  blocks, terms, level='basics', part='code', file='11.09-code-objects.gm')
+                  blocks, terms, level='basics', part='code', file='11.09-code-objects.gm', needs=['code-funcs', 'code-lists', 'code-dicts'],
+                  summary=['A class is a blueprint for a kind of thing. An object is one thing built from it, with its own data.',
+                           'The set-up routine, `__init__` in Python and `constructor` in JavaScript, runs automatically when an object is built and stores its attributes.',
+                           'A method is a function inside a class. In `pip.charge(5)`, `self` or `this` means `pip`.',
+                           'All objects of a class share the blueprint and none of the data: moving one robot costs no other robot energy.',
+                           'A dictionary is enough for plain labelled data. A class is better when the data comes with behaviour, or with rules that belong in one place.'])

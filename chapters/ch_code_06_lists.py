@@ -325,10 +325,15 @@ terms = [
 
 CHAPTER = chapter('code-lists', 'Lists',
                   'Collections in code: indexes, adding and removing, going through every item, building new lists, why two names can share one list, and a robot driven by a list',
-                  'code-funcs', 50,
+                  'code-funcs', 105,
                   ['Make a list and read its items by position',
                    'Add, replace, remove and count items',
                    'Go through a list with a loop to total, search and filter',
                    'Explain why two names can refer to the same list, and make a real copy',
                    'Drive a program from a list of instructions'],
-                  blocks, terms, level='basics', part='code', file='11.06-code-lists.gm')
+                  blocks, terms, level='basics', part='code', file='11.06-code-lists.gm', needs=['code-loops', 'code-funcs'],
+                  summary=['A list keeps many values in order under one name. An index, counted from zero, picks out one of them.',
+                           'You can add, replace and remove items in place, and a loop over the list visits every item without an index.',
+                           'The accumulator turns a list into one value, such as a total. The filter pattern builds a new list from the items that pass a test.',
+                           'Assigning a list to a second name does not copy it: both names then mean the same list. Ask for a copy when you need one.',
+                           'A list of instructions can drive a program, so that you change the data and not the code.'])
