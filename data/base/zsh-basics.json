@@ -492,7 +492,7 @@
   },
   {
    "t": "p",
-   "text": "Steps 3 to 6 are not four rounds over the line. zsh goes through each word once, from left to right, and carries out whichever of the four it meets. With `i=1`, `echo \"$((i++))-$i\"` therefore prints `1-2`: the calculation comes first in the word, so it has already raised `i` when zsh reaches `$i`. Brace expansion then works on the finished word."
+   "text": "Steps 4 to 6 are not three rounds over the line. zsh goes through each word once, from left to right, and carries out whichever of the three it meets. With `i=1`, `echo \"$((i++))-$i\"` therefore prints `1-2`: the calculation comes first in the word, so it has already raised `i` when zsh reaches `$i`. Brace expansion then works on the finished word."
   },
   {
    "t": "p",
