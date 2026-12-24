@@ -4,8 +4,13 @@
  "sub": "Log in, copy files and tunnel traffic to another machine over an encrypted channel, with keys instead of passwords",
  "part": "net",
  "num": "",
- "time": 90,
+ "time": 95,
  "level": "core",
+ "needs": [
+  "networks",
+  "scripting",
+  "ports"
+ ],
  "goals": [
   "Explain how SSH authenticates the server and the user, and what known_hosts protects you from",
   "Create an ed25519 key pair, install the public key on a server and use ssh-agent and the macOS Keychain",
@@ -14,11 +19,19 @@
   "Build local, remote and dynamic tunnels and say which one a situation needs",
   "Harden an SSH server so only your key gets in, without locking yourself out"
  ],
+ "summary": [
+  "SSH encrypts one connection and authenticates the server by its host key, which `known_hosts` remembers after the first visit.",
+  "A key pair replaces the password: the private key stays on your Mac, and `ssh-agent` holds it unlocked so you type the passphrase rarely.",
+  "`~/.ssh/config` turns long commands into aliases, including a jump through a bastion with `ProxyJump`.",
+  "`scp`, `sftp` and `rsync` copy files over the same login. A trailing slash on an `rsync` source copies the contents, and `--delete` needs a dry run first.",
+  "A port forward carries another TCP service through SSH: `-L` listens on your Mac, `-R` on the server, and `-D` is a SOCKS proxy.",
+  "Harden a server only after the key works in a second session: passwords off, root login off, and `AllowUsers` set."
+ ],
  "file": "18-ssh.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Every machine you will run for years, a Raspberry Pi, a homelab server, a VPS, a router, is managed through one protocol: SSH, the Secure Shell. In this chapter you will log in to a remote machine, run single commands on it from a pipeline, move files in both directions, reach services that are not exposed to the network, and lock the whole thing down. The Mac in front of you already has the client; with one setting it can also be the server, so you can practice with nothing but `localhost`.",
+   "text": "Nmap finds the service that listens on almost every server. That service is SSH, the Secure Shell. Every machine you will run for years, a Raspberry Pi, a homelab server, a VPS, a router, is managed through it. In this chapter you will log in to a remote machine, run single commands on it from a pipeline, move files in both directions, reach services that are not exposed to the network, and lock the whole thing down. The Mac in front of you already has the client; with one setting it can also be the server, so you can practise with nothing but `localhost`.",
    "line": 14
   },
   {
@@ -55,7 +68,7 @@
   },
   {
    "t": "p",
-   "text": "**Layer 1, transport.** Both sides announce their software version and lists of algorithms they support, then agree on a key exchange. Both ends contribute secret values and derive the same session keys without ever sending them (a Diffie-Hellman style exchange; since OpenSSH 10 the default is `mlkem768x25519-sha256`, which adds a post-quantum method to the elliptic curve `curve25519-sha256` that was the standard before). The server proves who it is by **signing** the exchange with its **host key**, a key pair as in the [TLS primer](#networks/tls-in-one-page). From that point every byte is encrypted and integrity-checked, typically with `chacha20-poly1305` or AES-GCM.",
+   "text": "**Layer 1, transport.** Both sides announce their software version and lists of algorithms they support, then agree on a key exchange. Both ends contribute secret values and derive the same session keys without ever sending them. That is a Diffie-Hellman style exchange: each side keeps a secret and sends a public value, and both compute the same shared secret. From OpenSSH 9.0 the default was already a post-quantum hybrid, `sntrup761x25519-sha512@openssh.com`. Since OpenSSH 10 the default is `mlkem768x25519-sha256`, which pairs a post-quantum method with the elliptic-curve exchange `curve25519-sha256`. An elliptic curve here is a public-key method with short keys. A post-quantum method is one meant to stay hard even for a future quantum computer. The server proves who it is by **signing** the exchange with its **host key**. Signing, as the [TLS primer](#networks/tls-in-one-page) explains, makes a value only the private key can produce, and anyone can check it with the public key. From that point every byte is encrypted and integrity-checked, typically with `chacha20-poly1305` or AES-GCM. Those are authenticated ciphers: they hide the bytes and detect any change.",
    "line": 40
   },
   {
@@ -65,7 +78,7 @@
   },
   {
    "t": "p",
-   "text": "**Layer 3, connection.** One encrypted TCP connection carries many independent **channels**: an interactive shell, a single remote command, a file transfer, and any number of port forwards. That multiplexing is why tunnels and `ControlMaster` (below) are cheap.",
+   "text": "**Layer 3, connection.** One encrypted TCP connection carries many independent **channels**: an interactive shell, a single remote command, a file transfer, and any number of port forwards. Multiplexing means sharing one connection among those channels, which is why tunnels and `ControlMaster` (below) are cheap.",
    "line": 44
   },
   {
@@ -96,7 +109,7 @@
   },
   {
    "t": "p",
-   "text": "Each `known_hosts` line is `host keytype base64-key`, one per host and key type. Hostnames may appear hashed (`|1|salt|hash`) so a stolen file does not list your servers; see `ssh-keygen -F` below to look up a host regardless.",
+   "text": "Each `known_hosts` line is `host keytype base64-key`, one per host and key type. Host names may appear hashed (`|1|salt|hash`) so a stolen file does not list your servers; see `ssh-keygen -F` in the command reference to look up a host regardless.",
    "line": 62
   },
   {
@@ -175,7 +188,7 @@
   },
   {
    "t": "p",
-   "text": "A password can be guessed, phished or typed into a keylogger, and a server that allows passwords is attacked all day by bots. A **key pair** replaces it with mathematics:",
+   "text": "A password can be guessed, phished or typed into a keylogger, and a server that allows passwords is attacked all day by bots. A **key pair**, two keys that belong together as in the [TLS primer](#networks/tls-in-one-page), replaces the password with mathematics:",
    "line": 95
   },
   {
@@ -362,334 +375,15 @@
     },
     {
      "t": "p",
-     "text": "`UseKeychain` is an Apple extension. If you also use a Homebrew OpenSSH, which does not know it, add `IgnoreUnknown UseKeychain` above it so the config does not error out. Before macOS 12 the flag was spelled `-K`; that spelling is deprecated, so use the long form.",
+     "text": "`UseKeychain` is an Apple extension. If you also use a Homebrew OpenSSH, which does not know it, add `IgnoreUnknown UseKeychain` above it so the config does not error out. Before macOS 12 the option was spelled `-K`; that spelling is deprecated, so use the long form.",
      "line": 9
     }
    ],
    "line": 172
   },
   {
-   "t": "cmd",
-   "name": "ssh-keygen",
-   "cat": "net-remote",
-   "os": "mac",
-   "sum": "Create, inspect, convert and maintain SSH keys, and manage entries in known_hosts.",
-   "syntax": "ssh-keygen [-t type] [-a rounds] [-C comment] [-f keyfile] | -l -f file | -y -f keyfile | -p -f keyfile | -F host | -R host | -H",
-   "how": [
-    {
-     "t": "p",
-     "text": "With `-t` it generates a key pair: a private key file and a `.pub` file beside it. The private key is stored in OpenSSH's own format, encrypted with a key derived from your passphrase (`-a` raises the number of derivation rounds).",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "The other modes are maintenance tools. `-l` prints a key's fingerprint, `-y` recomputes the public key from a private one, `-p` changes the passphrase, and `-F` and `-R` find and remove hosts in `known_hosts`. `-R` keeps a backup as `known_hosts.old`.",
-     "line": 3
-    }
-   ],
-   "tags": [],
-   "see": [
-    "ssh-keyscan",
-    "ssh-agent",
-    "ssh-copy-id",
-    "ssh"
-   ],
-   "flags": [
-    {
-     "f": "-t ed25519",
-     "d": "Key type. `ed25519` is the default recommendation; `rsa -b 4096` only for very old servers."
-    },
-    {
-     "f": "-f FILE",
-     "d": "Output (or input) key file name."
-    },
-    {
-     "f": "-C TEXT",
-     "d": "Comment embedded in the public key."
-    },
-    {
-     "f": "-a N",
-     "d": "Key-derivation rounds protecting the passphrase (higher is slower to attack, slightly slower to unlock)."
-    },
-    {
-     "f": "-l",
-     "d": "Show the fingerprint of the key in `-f FILE`; with a `.pub` file or `known_hosts` it lists every key."
-    },
-    {
-     "f": "-y",
-     "d": "Print the public key for the private key in `-f FILE`."
-    },
-    {
-     "f": "-p",
-     "d": "Change the passphrase of the key in `-f FILE`."
-    },
-    {
-     "f": "-F HOST",
-     "d": "Find HOST in `known_hosts` (works on hashed entries)."
-    },
-    {
-     "f": "-R HOST",
-     "d": "Remove every key for HOST from `known_hosts`."
-    },
-    {
-     "f": "-H",
-     "d": "Hash the host names in `known_hosts`."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Create a lab key with a comment",
-     "code": "ssh-keygen -t ed25519 -C {{email}} -f ~/.ssh/id_ed25519_lab",
-     "out": "",
-     "anat": null,
-     "line": 201
-    },
-    {
-     "kind": "ex",
-     "desc": "Show a key's fingerprint",
-     "code": "ssh-keygen -lf ~/.ssh/id_ed25519_lab.pub",
-     "out": "256 SHA256:Zp3mR0nK8uXq1LhVbT7yCw4aEoJd9sGf2NiB6kHxYtA you@example.com (ED25519)",
-     "anat": null,
-     "line": 203
-    },
-    {
-     "kind": "pipe",
-     "desc": "Fetch a server's host key and print its fingerprint, to compare with the server console",
-     "code": "ssh-keyscan -t ed25519 {{labhost}} 2>/dev/null | ssh-keygen -lf -",
-     "out": "256 SHA256:q8vJt4b0mQeL1x3KpWc2oZr7aY9uHnTfD5sEiG6BkVw 192.168.1.50 (ED25519)",
-     "anat": null,
-     "line": 207
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the hosts you have saved, without hashing surprises",
-     "code": "ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $3, $4}' | sort | uniq -c",
-     "out": "",
-     "anat": null,
-     "line": 211
-    }
-   ],
-   "gotchas": [
-    "Without `-f`, `ssh-keygen` offers `~/.ssh/id_ed25519` and asks before overwriting. Never accept an overwrite blindly: the old private key is gone for good and every server that trusted it stops accepting you.",
-    "`-R` removes the key, not the problem. Verify why the host key changed first, otherwise you have just disabled the man-in-the-middle check."
-   ],
-   "notes": [],
-   "line": 183
-  },
-  {
-   "t": "cmd",
-   "name": "ssh-agent",
-   "cat": "net-remote",
-   "os": "mac",
-   "sum": "Run a background process that holds decrypted private keys and signs login challenges for ssh.",
-   "syntax": "eval \"$(ssh-agent -s)\"",
-   "how": [
-    {
-     "t": "p",
-     "text": "`ssh-agent` prints shell commands that set `SSH_AUTH_SOCK` and `SSH_AGENT_PID`; `eval` runs them so the current shell and its children know where the agent lives. On macOS the system already starts one per login, so you normally never run it yourself. You load keys with `ssh-add`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Clients ask the agent over the socket to sign data. The agent never hands out the private key. With *agent forwarding* (`ssh -A`) the socket is extended to the remote machine, which lets you hop onward from there. Anyone with root on that machine can then use your agent while you are connected, so prefer `ProxyJump` (below) to `-A`.",
-     "line": 3
-    }
-   ],
-   "tags": [],
-   "see": [
-    "ssh-add",
-    "ssh"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Start an agent in a shell that has none (Linux, or macOS with the system agent disabled)",
-     "code": "eval \"$(ssh-agent -s)\"",
-     "out": "",
-     "anat": null,
-     "line": 226
-    },
-    {
-     "kind": "ex",
-     "desc": "See where the agent socket is",
-     "code": "echo $SSH_AUTH_SOCK",
-     "out": "/private/tmp/com.apple.launchd.k3Rt9bZxQp/Listeners",
-     "anat": null,
-     "line": 228
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count how many keys the agent holds",
-     "code": "ssh-add -l 2>/dev/null | grep -c SHA256",
-     "out": "",
-     "anat": null,
-     "line": 232
-    }
-   ],
-   "gotchas": [
-    "`eval \"$(ssh-agent -s)\"` in every new terminal starts a new agent each time and leaves orphan processes. Check `ssh-add -l` first."
-   ],
-   "notes": [],
-   "line": 218
-  },
-  {
-   "t": "cmd",
-   "name": "ssh-add",
-   "cat": "net-remote",
-   "os": "mac",
-   "sum": "Load private keys into the running agent, list them, or remove them.",
-   "syntax": "ssh-add [-c] [-l] [-L] [-t seconds] [-d | -D] [--apple-use-keychain] [keyfile ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "Without a file name, `ssh-add` loads the default keys from `~/.ssh` (`id_ed25519`, `id_rsa` and so on). It prompts for the passphrase, decrypts the key and hands it to the agent. `-l` lists loaded keys by fingerprint, `-L` prints them as public keys ready to paste into `authorized_keys`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "On macOS `--apple-use-keychain` also saves the passphrase in your login Keychain so a later `AddKeysToAgent` can unlock the key without a prompt.",
-     "line": 3
-    },
-    {
-     "t": "p",
-     "text": "`-D` removes every key, which is the right thing to do before you forward your agent to a host you are not sure about. A key added with `ssh-add -c` asks for confirmation (a GUI prompt) every time it is used, including when a remote host asks through a forwarded agent; that turns an invisible use of your key into one you see.",
-     "line": 5
-    }
-   ],
-   "tags": [],
-   "see": [
-    "ssh-agent",
-    "ssh-keygen"
-   ],
-   "flags": [
-    {
-     "f": "-l",
-     "d": "List fingerprints of the keys in the agent."
-    },
-    {
-     "f": "-L",
-     "d": "List the public keys in the agent."
-    },
-    {
-     "f": "-t SECONDS",
-     "d": "Forget the key automatically after this many seconds."
-    },
-    {
-     "f": "-d FILE",
-     "d": "Remove that one key from the agent."
-    },
-    {
-     "f": "-D",
-     "d": "Remove all keys from the agent."
-    },
-    {
-     "f": "--apple-use-keychain",
-     "d": "macOS: store the passphrase in the Keychain as well."
-    },
-    {
-     "f": "-c",
-     "d": "Ask for confirmation at every use of the key."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Load the lab key and keep the passphrase in the Keychain",
-     "code": "ssh-add --apple-use-keychain ~/.ssh/id_ed25519_lab",
-     "out": "",
-     "anat": null,
-     "line": 252
-    },
-    {
-     "kind": "ex",
-     "desc": "See what the agent holds",
-     "code": "ssh-add -l",
-     "out": "256 SHA256:Zp3mR0nK8uXq1LhVbT7yCw4aEoJd9sGf2NiB6kHxYtA you@example.com (ED25519)",
-     "anat": null,
-     "line": 254
-    },
-    {
-     "kind": "pipe",
-     "desc": "Append every key in the agent to a server's authorized_keys",
-     "code": "ssh-add -L | ssh {{remote}} 'umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys'",
-     "out": "",
-     "anat": null,
-     "line": 258
-    },
-    {
-     "kind": "ex",
-     "desc": "Load a key for one hour only, with confirmation on every use",
-     "code": "ssh-add -t 3600 -c ~/.ssh/id_ed25519",
-     "out": "",
-     "anat": null,
-     "line": 260
-    }
-   ],
-   "gotchas": [
-    "When the agent has no keys, `ssh-add -l` prints \"The agent has no identities.\" and exits with status 1, which a script can use as a test.",
-    "`ssh-add -L | ... authorized_keys` appends duplicates if you run it twice. Check with `ssh {{remote}} 'wc -l ~/.ssh/authorized_keys'`."
-   ],
-   "notes": [],
-   "line": 238
-  },
-  {
-   "t": "cmd",
-   "name": "ssh-copy-id",
-   "cat": "net-remote",
-   "os": "mac",
-   "sum": "Install your public key in a remote account's authorized_keys with correct permissions.",
-   "syntax": "ssh-copy-id [-i public_keyfile] [-p port] [user@]host",
-   "how": [
-    {
-     "t": "p",
-     "text": "`ssh-copy-id` connects with whatever authentication currently works (usually a password), checks which of your keys the server does not already have, creates `~/.ssh` and `authorized_keys` with safe modes if needed and appends the key. It is idempotent: running it twice does not add duplicates.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "ssh-keygen",
-    "ssh"
-   ],
-   "flags": [
-    {
-     "f": "-i FILE",
-     "d": "Public key to install (defaults to the newest `~/.ssh/id*.pub` the agent or disk offers)."
-    },
-    {
-     "f": "-p PORT",
-     "d": "SSH port of the server."
-    },
-    {
-     "f": "-n",
-     "d": "Dry run: show which keys would be added, without adding them."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Install the lab key on the Pi",
-     "code": "ssh-copy-id -i ~/.ssh/id_ed25519_lab.pub {{remote}}",
-     "out": "Number of key(s) added: 1\n\nNow try logging into the machine, with:   \"ssh '{{remote}}'\"\nand check to make sure that only the key(s) you wanted were added.",
-     "anat": null,
-     "line": 274
-    },
-    {
-     "kind": "pipe",
-     "desc": "Install on several servers listed one per line in servers.txt",
-     "code": "while read -r h; do ssh-copy-id -i ~/.ssh/id_ed25519_lab.pub \"$h\"; done < servers.txt",
-     "out": "",
-     "anat": null,
-     "line": 281
-    }
-   ],
-   "gotchas": [
-    "With no `-i`, it may install a key you did not intend. Always name the file."
-   ],
-   "notes": [],
-   "line": 265
+   "t": "p",
+   "text": "Four commands do the daily work. `ssh-keygen` makes and inspects keys and looks hosts up in `known_hosts`. Without `-f` it offers `~/.ssh/id_ed25519`; never accept an overwrite of that file. `-R` removes the key, not the problem: check why the host key changed before you delete the old entry. `ssh-agent` holds unlocked private keys in memory. Anyone with root on a machine that received a forwarded agent can use that agent, so prefer `ProxyJump` to `-A`. `ssh-add` loads a key into that agent, lists what it holds, or removes keys. `ssh-copy-id` appends a public key to a remote `authorized_keys` and sets safe permissions. With no `-i`, `ssh-copy-id` may install a key you did not intend, so always name the file. The cards are in [Keys and the agent](#ssh/ref-agent)."
   },
   {
    "t": "h",
@@ -745,7 +439,7 @@
   },
   {
    "t": "p",
-   "text": "An exit status of **255** always means `ssh` itself failed (cannot connect, authentication failed). Any other number came from the remote command.",
+   "text": "An exit status of **255** usually means `ssh` itself failed (cannot connect, authentication failed). Any other number came from the remote command. A remote command can also end with 255, so 255 alone does not prove that `ssh` failed.",
    "line": 311
   },
   {
@@ -794,7 +488,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`ssh pi htop` or `ssh pi sudo nano /etc/hosts` fail with \"Pseudo-terminal will not be allocated\" or garbled output, because a remote *command* gets no terminal by default. Force one with `-t`: `ssh -t pi htop`. In the other direction, `-T` disables it, which is what you want in scripts that pipe binary data.",
+     "text": "A remote *command* gets no terminal by default, so `ssh pi htop` or `ssh pi sudo nano /etc/hosts` often fails or prints garbled output: `htop` needs a terminal, and `sudo` may refuse without one. The message \"Pseudo-terminal will not be allocated\" appears when a terminal was asked for and the local input is not one, for example `ssh -t` in a pipe. Force a terminal with `-t`: `ssh -t pi htop`. In the other direction, `-T` disables it, which is what you want in scripts that pipe binary data.",
      "line": 1
     }
    ],
@@ -815,7 +509,7 @@
     },
     {
      "t": "p",
-     "text": "The same connection can carry tunnels (`-L`, `-R`, `-D`) next to or instead of a shell. Its exit status is the remote command's status, or 255 for an `ssh` failure.",
+     "text": "The same connection can carry tunnels (`-L`, `-R`, `-D`) next to or instead of a shell. Its exit status is usually the remote command's status. 255 usually means an `ssh` failure, but a remote command can also return 255.",
      "line": 3
     }
    ],
@@ -1245,8 +939,12 @@
   },
   {
    "t": "p",
-   "text": "Servers on a private network are often reachable only via a **bastion** or jump host. `ProxyJump` (or `-J`) opens an SSH connection to the jump host, asks it to open a TCP connection to the target, and runs a *second, end-to-end encrypted* SSH session through that pipe. The jump host sees only ciphertext and never holds your keys, which is why it is safer than [agent forwarding](#ssh/cmd-ssh-agent).",
+   "text": "Servers on a private network are often reachable only via a **bastion** or jump host. `ProxyJump` (or `-J`) opens an SSH connection to the jump host, asks it to open a TCP connection to the target, and runs a *second, end-to-end encrypted* SSH session through that pipe. The jump host sees only ciphertext and never holds your keys, which is why it is safer than agent forwarding.",
    "line": 496
+  },
+  {
+   "t": "p",
+   "text": "**Agent forwarding** (`ssh -A`, or `ForwardAgent` in the config) is a different tool. It lends the first hop the keys already loaded in *your* local agent, so a second hop can ask that agent to sign. The private key stays on your Mac. Anyone who can use your account, or root, on the first hop can then ask your agent to sign while the session is open. Prefer `ProxyJump`. The card is at [ssh-agent](#ssh/cmd-ssh-agent)."
   },
   {
    "t": "callout",
@@ -1327,7 +1025,7 @@
   },
   {
    "t": "p",
-   "text": "`scp source destination`, where a remote path is written `[user@]host:path`. A bare `host:` means the remote home directory.",
+   "text": "`scp source destination`, where a remote path is written `[user@]host:path`. A bare `host:` means the remote home folder. Unix still calls that a directory in paths and messages.",
    "line": 521
   },
   {
@@ -2089,7 +1787,7 @@
   },
   {
    "t": "p",
-   "text": "On a server that logs SSH failures to the journal, this ranks the source IPs of failed password attempts: the `awk` takes the fourth field from the end, which on Debian's format is the address.",
+   "text": "On a server that logs SSH failures to the journal, this ranks the source addresses of failed password attempts. `journalctl` reads that journal. Linux services come later in the book. The `awk` takes the fourth field from the end, which on Debian's format is the address.",
    "line": 821
   },
   {
@@ -2182,7 +1880,7 @@
   },
   {
    "t": "p",
-   "text": "Debian-based systems (Raspberry Pi OS, Ubuntu) read extra files from `/etc/ssh/sshd_config.d/`, and for most `sshd` settings the **first value read wins**, with drop-ins processed in alphabetical order before the main file's later lines. A file named `10-hardening.conf` therefore beats a cloud image's `50-cloud-init.conf` that re-enables passwords.",
+   "text": "Debian-based systems (Raspberry Pi OS, Ubuntu) read extra files from `/etc/ssh/sshd_config.d/`, and for most `sshd` settings the **first value read wins**, with drop-ins processed in alphabetical order before the main file's later lines. A file named `10-hardening.conf` therefore beats a cloud image's `50-cloud-init.conf` that re-enables passwords. `systemctl` is the command that starts, stops and reloads those Linux services.",
    "line": 853
   },
   {
@@ -2261,7 +1959,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Common mistakes and how to read the error",
+   "text": "Common mistakes",
    "id": "mistakes",
    "line": 883
   },
@@ -2409,7 +2107,7 @@
    ],
    "hints": [
     "The remote command goes after the host name, quoted.",
-    "`ssh` exits with the remote command's status; 255 means ssh itself failed."
+    "`ssh` usually exits with the remote command's status. 255 usually means ssh itself failed, but a remote command can also return 255."
    ],
    "solution": "ssh localhost hostname\nssh localhost 'exit 3'; echo $?\nssh localhost false; echo $?\nssh nohost.invalid true; echo $?",
    "why": [
@@ -2612,7 +2310,7 @@
      "answers": [
       "255"
      ],
-     "why": "255 is reserved for failures of `ssh` itself. Statuses from 0 to 254 come from the remote command.",
+     "why": "When the host cannot be reached, `ssh` reports 255. A reachable remote command usually returns its own status, which is often 0 to 254, but a remote command may also return 255.",
      "line": 1023
     },
     {
@@ -2767,6 +2465,345 @@
   {
    "t": "h",
    "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The cards of ssh-keygen, ssh-agent, ssh-add and ssh-copy-id. They are for looking a command up after the lesson."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Keys and the agent",
+   "id": "ref-agent"
+  },
+  {
+   "t": "cmd",
+   "name": "ssh-keygen",
+   "cat": "net-remote",
+   "os": "mac",
+   "sum": "Create, inspect, convert and maintain SSH keys, and manage entries in known_hosts.",
+   "syntax": "ssh-keygen [-t type] [-a rounds] [-C comment] [-f keyfile] | -l -f file | -y -f keyfile | -p -f keyfile | -F host | -R host | -H",
+   "how": [
+    {
+     "t": "p",
+     "text": "With `-t` it generates a key pair: a private key file and a `.pub` file beside it. The private key is stored in OpenSSH's own format, encrypted with a key derived from your passphrase (`-a` raises the number of derivation rounds).",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The other modes are maintenance tools. `-l` prints a key's fingerprint, `-y` recomputes the public key from a private one, `-p` changes the passphrase, and `-F` and `-R` find and remove hosts in `known_hosts`. `-R` keeps a backup as `known_hosts.old`.",
+     "line": 3
+    }
+   ],
+   "tags": [],
+   "see": [
+    "ssh-keyscan",
+    "ssh-agent",
+    "ssh-copy-id",
+    "ssh"
+   ],
+   "flags": [
+    {
+     "f": "-t ed25519",
+     "d": "Key type. `ed25519` is the default recommendation; `rsa -b 4096` only for very old servers."
+    },
+    {
+     "f": "-f FILE",
+     "d": "Output (or input) key file name."
+    },
+    {
+     "f": "-C TEXT",
+     "d": "Comment embedded in the public key."
+    },
+    {
+     "f": "-a N",
+     "d": "Key-derivation rounds protecting the passphrase (higher is slower to attack, slightly slower to unlock)."
+    },
+    {
+     "f": "-l",
+     "d": "Show the fingerprint of the key in `-f FILE`; with a `.pub` file or `known_hosts` it lists every key."
+    },
+    {
+     "f": "-y",
+     "d": "Print the public key for the private key in `-f FILE`."
+    },
+    {
+     "f": "-p",
+     "d": "Change the passphrase of the key in `-f FILE`."
+    },
+    {
+     "f": "-F HOST",
+     "d": "Find HOST in `known_hosts` (works on hashed entries)."
+    },
+    {
+     "f": "-R HOST",
+     "d": "Remove every key for HOST from `known_hosts`."
+    },
+    {
+     "f": "-H",
+     "d": "Hash the host names in `known_hosts`."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Create a lab key with a comment",
+     "code": "ssh-keygen -t ed25519 -C {{email}} -f ~/.ssh/id_ed25519_lab",
+     "out": "",
+     "anat": null,
+     "line": 201
+    },
+    {
+     "kind": "ex",
+     "desc": "Show a key's fingerprint",
+     "code": "ssh-keygen -lf ~/.ssh/id_ed25519_lab.pub",
+     "out": "256 SHA256:Zp3mR0nK8uXq1LhVbT7yCw4aEoJd9sGf2NiB6kHxYtA you@example.com (ED25519)",
+     "anat": null,
+     "line": 203
+    },
+    {
+     "kind": "pipe",
+     "desc": "Fetch a server's host key and print its fingerprint, to compare with the server console",
+     "code": "ssh-keyscan -t ed25519 {{labhost}} 2>/dev/null | ssh-keygen -lf -",
+     "out": "256 SHA256:q8vJt4b0mQeL1x3KpWc2oZr7aY9uHnTfD5sEiG6BkVw 192.168.1.50 (ED25519)",
+     "anat": null,
+     "line": 207
+    },
+    {
+     "kind": "pipe",
+     "desc": "List the hosts you have saved, without hashing surprises",
+     "code": "ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $3, $4}' | sort | uniq -c",
+     "out": "",
+     "anat": null,
+     "line": 211
+    }
+   ],
+   "gotchas": [
+    "Without `-f`, `ssh-keygen` offers `~/.ssh/id_ed25519` and asks before overwriting. Never accept an overwrite blindly: the old private key is gone for good and every server that trusted it stops accepting you.",
+    "`-R` removes the key, not the problem. Verify why the host key changed first, otherwise you have just disabled the man-in-the-middle check."
+   ],
+   "notes": [],
+   "line": 183
+  },
+  {
+   "t": "cmd",
+   "name": "ssh-agent",
+   "cat": "net-remote",
+   "os": "mac",
+   "sum": "Run a background process that holds decrypted private keys and signs login challenges for ssh.",
+   "syntax": "eval \"$(ssh-agent -s)\"",
+   "how": [
+    {
+     "t": "p",
+     "text": "`ssh-agent` prints shell commands that set `SSH_AUTH_SOCK` and `SSH_AGENT_PID`; `eval` runs them so the current shell and its children know where the agent lives. On macOS the system already starts one per login, so you normally never run it yourself. You load keys with `ssh-add`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Clients ask the agent over the socket to sign data. The agent never hands out the private key. With *agent forwarding* (`ssh -A`) the socket is extended to the remote machine, which lets you hop onward from there. Anyone with root on that machine can then use your agent while you are connected, so prefer `ProxyJump` (below) to `-A`.",
+     "line": 3
+    }
+   ],
+   "tags": [],
+   "see": [
+    "ssh-add",
+    "ssh"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Start an agent in a shell that has none (Linux, or macOS with the system agent disabled)",
+     "code": "eval \"$(ssh-agent -s)\"",
+     "out": "",
+     "anat": null,
+     "line": 226
+    },
+    {
+     "kind": "ex",
+     "desc": "See where the agent socket is",
+     "code": "echo $SSH_AUTH_SOCK",
+     "out": "/private/tmp/com.apple.launchd.k3Rt9bZxQp/Listeners",
+     "anat": null,
+     "line": 228
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count how many keys the agent holds",
+     "code": "ssh-add -l 2>/dev/null | grep -c SHA256",
+     "out": "",
+     "anat": null,
+     "line": 232
+    }
+   ],
+   "gotchas": [
+    "`eval \"$(ssh-agent -s)\"` in every new terminal starts a new agent each time and leaves orphan processes. Check `ssh-add -l` first."
+   ],
+   "notes": [],
+   "line": 218
+  },
+  {
+   "t": "cmd",
+   "name": "ssh-add",
+   "cat": "net-remote",
+   "os": "mac",
+   "sum": "Load private keys into the running agent, list them, or remove them.",
+   "syntax": "ssh-add [-c] [-l] [-L] [-t seconds] [-d | -D] [--apple-use-keychain] [keyfile ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Without a file name, `ssh-add` loads the default keys from `~/.ssh` (`id_ed25519`, `id_rsa` and so on). It prompts for the passphrase, decrypts the key and hands it to the agent. `-l` lists loaded keys by fingerprint, `-L` prints them as public keys ready to paste into `authorized_keys`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "On macOS `--apple-use-keychain` also saves the passphrase in your login Keychain so a later `AddKeysToAgent` can unlock the key without a prompt.",
+     "line": 3
+    },
+    {
+     "t": "p",
+     "text": "`-D` removes every key, which is the right thing to do before you forward your agent to a host you are not sure about. A key added with `ssh-add -c` asks for confirmation (a GUI prompt) every time it is used, including when a remote host asks through a forwarded agent; that turns an invisible use of your key into one you see.",
+     "line": 5
+    }
+   ],
+   "tags": [],
+   "see": [
+    "ssh-agent",
+    "ssh-keygen"
+   ],
+   "flags": [
+    {
+     "f": "-l",
+     "d": "List fingerprints of the keys in the agent."
+    },
+    {
+     "f": "-L",
+     "d": "List the public keys in the agent."
+    },
+    {
+     "f": "-t SECONDS",
+     "d": "Forget the key automatically after this many seconds."
+    },
+    {
+     "f": "-d FILE",
+     "d": "Remove that one key from the agent."
+    },
+    {
+     "f": "-D",
+     "d": "Remove all keys from the agent."
+    },
+    {
+     "f": "--apple-use-keychain",
+     "d": "macOS: store the passphrase in the Keychain as well."
+    },
+    {
+     "f": "-c",
+     "d": "Ask for confirmation at every use of the key."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Load the lab key and keep the passphrase in the Keychain",
+     "code": "ssh-add --apple-use-keychain ~/.ssh/id_ed25519_lab",
+     "out": "",
+     "anat": null,
+     "line": 252
+    },
+    {
+     "kind": "ex",
+     "desc": "See what the agent holds",
+     "code": "ssh-add -l",
+     "out": "256 SHA256:Zp3mR0nK8uXq1LhVbT7yCw4aEoJd9sGf2NiB6kHxYtA you@example.com (ED25519)",
+     "anat": null,
+     "line": 254
+    },
+    {
+     "kind": "pipe",
+     "desc": "Append every key in the agent to a server's authorized_keys",
+     "code": "ssh-add -L | ssh {{remote}} 'umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys'",
+     "out": "",
+     "anat": null,
+     "line": 258
+    },
+    {
+     "kind": "ex",
+     "desc": "Load a key for one hour only, with confirmation on every use",
+     "code": "ssh-add -t 3600 -c ~/.ssh/id_ed25519",
+     "out": "",
+     "anat": null,
+     "line": 260
+    }
+   ],
+   "gotchas": [
+    "When the agent has no keys, `ssh-add -l` prints \"The agent has no identities.\" and exits with status 1, which a script can use as a test.",
+    "`ssh-add -L | ... authorized_keys` appends duplicates if you run it twice. Check with `ssh {{remote}} 'wc -l ~/.ssh/authorized_keys'`."
+   ],
+   "notes": [],
+   "line": 238
+  },
+  {
+   "t": "cmd",
+   "name": "ssh-copy-id",
+   "cat": "net-remote",
+   "os": "mac",
+   "sum": "Install your public key in a remote account's authorized_keys with correct permissions.",
+   "syntax": "ssh-copy-id [-i public_keyfile] [-p port] [user@]host",
+   "how": [
+    {
+     "t": "p",
+     "text": "`ssh-copy-id` connects with whatever authentication currently works (usually a password), checks which of your keys the server does not already have, creates `~/.ssh` and `authorized_keys` with safe modes if needed and appends the key. It is idempotent: running it twice does not add duplicates.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "ssh-keygen",
+    "ssh"
+   ],
+   "flags": [
+    {
+     "f": "-i FILE",
+     "d": "Public key to install (defaults to the newest `~/.ssh/id*.pub` the agent or disk offers)."
+    },
+    {
+     "f": "-p PORT",
+     "d": "SSH port of the server."
+    },
+    {
+     "f": "-n",
+     "d": "Dry run: show which keys would be added, without adding them."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Install the lab key on the Pi",
+     "code": "ssh-copy-id -i ~/.ssh/id_ed25519_lab.pub {{remote}}",
+     "out": "Number of key(s) added: 1\n\nNow try logging into the machine, with:   \"ssh '{{remote}}'\"\nand check to make sure that only the key(s) you wanted were added.",
+     "anat": null,
+     "line": 274
+    },
+    {
+     "kind": "pipe",
+     "desc": "Install on several servers listed one per line in servers.txt",
+     "code": "while read -r h; do ssh-copy-id -i ~/.ssh/id_ed25519_lab.pub \"$h\"; done < servers.txt",
+     "out": "",
+     "anat": null,
+     "line": 281
+    }
+   ],
+   "gotchas": [
+    "With no `-i`, it may install a key you did not intend. Always name the file."
+   ],
+   "notes": [],
+   "line": 265
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "See it for real: a handshake, a key and a host fingerprint",
    "id": "real",
    "line": 1044
@@ -2806,7 +2843,7 @@
    "t": "code",
    "lang": "sh",
    "attrs": {},
-   "code": "ssh-keygen -lf ~/.ssh/id_ed25519.pub",
+   "code": "ssh-keygen -lf ~/.ssh/id_ed25519_lab.pub",
    "line": 1044
   },
   {
@@ -2832,7 +2869,7 @@
   },
   {
    "t": "p",
-   "text": "The first two show the fingerprint of your public key and the keys loaded in the agent. `ssh -G` prints the settings that will really apply to a host after every `Host` block in your config. The last prints the server's host key fingerprint: compare it with the one GitHub publishes in its documentation, which is exactly the check you skip when you answer \"yes\" to the first-connection prompt.",
+   "text": "The first two show the fingerprint of your lab public key and the keys loaded in the agent. `ssh -G` prints the settings that will really apply to a host after every `Host` block in your config. The last prints the server's host key fingerprint: compare it with the one GitHub publishes in its documentation, which is exactly the check you skip when you answer \"yes\" to the first-connection prompt.",
    "line": 1044
   },
   {
@@ -2844,7 +2881,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [VPNs and Tunnels](#vpn) takes the tunnel idea from SSH to whole networks: WireGuard, IPsec and OpenVPN, and what each one hides and reveals. Later, [Troubleshooting a network](#troubleshoot) puts every tool from this part to work on one question: where exactly is it broken?",
+   "text": "Next: [VPNs and Tunnels](#vpn) takes the tunnel idea from SSH to whole networks: WireGuard, IPsec and OpenVPN, and what each one hides and reveals. After that, [Switching and Routing](#routing) shows how those packets find a way. Later, [Troubleshooting a network](#troubleshoot) puts every tool from this part to work on one question: where exactly is it broken?",
    "line": 1113
   }
  ],
