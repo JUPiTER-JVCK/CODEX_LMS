@@ -223,7 +223,7 @@ blocks = [
     P('An old result can already be stored when the selection changes. Render a loading view when the stored result belongs to a different site. In a complete component, combine success, pending and failure into one request state and track a request ID if repeated visits to the same site must be distinguished. Decide explicitly whether to show the previous data during refresh.'),
     P('The flag prevents obsolete updates after cleanup. The underlying operation may still consume resources. For a fetch that supports cancellation, an AbortController can also ask it to stop. Test the component with deliberately delayed replies in both orders. A consistently fast development server often hides this bug.'),
     H3('Draw a race between two responses'),
-    P('A user opens East, then immediately opens West. West responds first. Without cleanup, the delayed East result can overwrite the West screen. Read the effect above and locate the exact operation that invalidates the first request.'),
+    P('Here are the same two requests as a timeline for `useDevice`, under [Effects and shared state](#react/effects). Read that hook again and locate the exact operation that invalidates the first request.'),
     ASCII('''
     East    start ─────── abort ───────────── late result
     West                 start ─── commit
@@ -328,7 +328,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('react', 'React and JSX: Components, State & Effects',
-                  'Describe a UI from state and keep browser work at the edges.', 'typescript', 110,
+                  'Describe a UI from state and keep browser work at the edges.', 'typescript', 95,
                   ['Read the JSX transform', 'Model list updates and controlled inputs', 'Use effects with cleanup'],
                   blocks, [('state snapshot', 'the state values seen by one render and the handlers created during it'),
                            ('updater function', 'a function that computes the next state from pending state'),

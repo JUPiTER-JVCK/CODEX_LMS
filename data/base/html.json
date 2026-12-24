@@ -4,7 +4,7 @@
  "sub": "Write documents that browsers, screen readers and servers all understand: the skeleton, the parse tree, semantic elements, links, images, tables and forms that send data",
  "part": "web",
  "num": "",
- "time": 95,
+ "time": 165,
  "level": "basics",
  "goals": [
   "Write a correct document skeleton and say what every line of the head does",

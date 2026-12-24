@@ -67,12 +67,12 @@ blocks = [
     observed.online = false;
     console.log(device.online);
     '''),
-    P('This assignment succeeds because the required shape is present. Both variables refer to the same object, so the log prints false. Extra properties on a fresh object literal assigned directly to `Device` can receive an excess-property diagnostic. Assigning an existing compatible object need not strip any fields.'),
+    P('This assignment succeeds because the required shape is present. Both variables refer to the same object, so the log prints false.'),
     H3('Why a literal can behave differently'),
-    P('Try passing `{ name: "Hall", online: true, rack: 4 }` directly to `label`. In this position a fresh object literal receives an extra check for unexpected properties. The checker has a good opportunity to catch a spelling mistake when the object is written specifically for the call. In contrast, a previously created inventory record can have many legitimate uses beyond this card.'),
+    P('Try passing `{ name: "Hall", online: true, rack: 4 }` directly to `label`. In this position, as when it is assigned directly to a declared type such as `Device`, a fresh object literal receives an extra check for unexpected properties. The checker has a good opportunity to catch a spelling mistake when the object is written specifically for the call. In contrast, a previously created inventory record can have many legitimate uses beyond this card.'),
     P('Remove `online` from the original item and try again. Now even the variable fails the check. Extra information and missing required information create different problems. The function body tells you why. Without a boolean it cannot tell a known offline device from a value that never supplied its status.'),
     H2('Narrow a union', 'narrowing'),
-    P('''A literal tag such as state makes a discriminated union. A switch on the tag tells the checker which fields exist in each case. Assign what remains to never to find a newly added case that the switch forgot.'''),
+    P('''A literal tag such as state makes a discriminated union. A switch on the tag tells the checker which fields exist in each case. Assign what remains to never to find a newly added case that the switch forgot. The type `never` has no possible values, so the assignment type-checks only when no case is left.'''),
     CODE('ts', '''
     type Result =
       | { state: "ready"; devices: string[] }
@@ -209,7 +209,7 @@ blocks = [
         ['`device.online`', 'boolean or undefined', 'The flag was supplied'],
         ['`device.id`', 'string', 'The record already passed the boundary guard'],
     ]),
-    P('Try adding `const devices: Device[] = []; console.log(devices[0].id);` to the local file. Compare the error with the [indexed access option](https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html). Repair it with a missing-item branch. The practice task below then tightens the contract to require a non-empty ID and a reported flag.'),
+    P('Try adding `const devices: Device[] = []; console.log(devices[0].id);` to `adapter.ts`. Compare the error with the [indexed access option](https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html). Repair it with a missing-item branch. The practice task below then tightens the contract to require a non-empty ID and a reported flag.'),
     H2('From a text field to a typed port', 'port'),
     P('An HTML number control exposes a string through `value`. An empty box yields the empty string. Converting that with `Number` produces zero. A different control might accept `1e3` as a number even though your written contract only allows decimal digits. Specify the wire format before converting.'),
     P('This live page runs the JavaScript a browser receives. Try `443`, `00080`, an empty field and `1e3`. Open the JavaScript tab and comment out the first line containing an if statement. Which inputs now pass the range check?'),
@@ -320,7 +320,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('typescript', 'TypeScript: Types, Narrowing & Contracts',
-                  'Describe JavaScript values and check the boundary where real data enters.', 'apis', 95,
+                  'Describe JavaScript values and check the boundary where real data enters.', 'apis', 85,
                   ['Model a discriminated union', 'Preserve types with generics', 'Validate an API payload'],
                   blocks, [('discriminated union', 'alternatives distinguished by a shared field with specific literal values'),
                            ('generic', 'a definition parameterised by types that preserve relationships between inputs and outputs'),

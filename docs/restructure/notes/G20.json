@@ -1,0 +1,91 @@
+{
+ "unit": "G20",
+ "task": "3.3, C39 and C46",
+ "chapters": [
+  "web-intro",
+  "html",
+  "css",
+  "devtools",
+  "dom",
+  "cookies",
+  "typescript",
+  "react"
+ ],
+ "ledger": "docs/restructure/notes/G20.csv (append the rows to ledger.csv)",
+ "follow": [
+  {
+   "file": "data/base/js-basics.json",
+   "old": "In Safari, open Settings > Advanced and tick \\\"Show features for web developers\\\" (older versions call it \\\"Show Develop menu in menu bar\\\") before [[⌥⌘C]] opens the console.",
+   "new": "In Safari, [[⌥⌘C]] opens the console once developer features are on ([Your web toolkit on the Mac](#web-intro/tools)).",
+   "why": "C39: web-intro/tools is the home of switching the developer features on; this box (mac) had a second copy"
+  },
+  {
+   "file": "data/base/cheats.json",
+   "old": "Taught in [DevTools and the console](#devtools).",
+   "new": "Opening the tools: [Your web toolkit on the Mac](#web-intro/tools). The rest is taught in [DevTools and the console](#devtools).",
+   "why": "C39: the shortcuts in the table below are taught in web-intro/tools now"
+  }
+ ],
+ "follow_ledger": [
+  "item,kind,from,to,action,reason",
+  "eae6f3c889da,callout,js-basics/where,js-basics/where,merged,\"C39: same box; how to switch Safari's developer features on is a link to web-intro/tools\"",
+  "6541dea11d43,paragraph,cheats/devtools-cheat,cheats/devtools-cheat,merged,\"C39: names web-intro/tools for opening the tools, devtools for the rest\""
+ ],
+ "placements": "Nothing changes.",
+ "redirects": {},
+ "art": "Nothing changes.",
+ "times": {
+  "web-intro": [
+   60,
+   115
+  ],
+  "html": [
+   95,
+   165
+  ],
+  "css": [
+   145,
+   205
+  ],
+  "devtools": [
+   120,
+   115
+  ],
+  "dom": [
+   130,
+   200
+  ],
+  "cookies": [
+   90,
+   170
+  ],
+  "typescript": [
+   95,
+   85
+  ],
+  "react": [
+   110,
+   95
+  ]
+ },
+ "times_note": "Stated minutes, before and after, from tools/restructure.py time, rounded to 5. The formula on 76383e1 gave web-intro 114, html 166, css 204, devtools 117, dom 202, cookies 171, typescript 85, react 94, so most of the change is the old number. css and dom stay above 180 (BLUEPRINT Q2).",
+ "terms": "devtools no longer lists HttpOnly, SameSite (cookies defines both) and layout thrashing (dom defines it).",
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (hours in welcome, because of the study times)",
+  "python3.12 tools/sync_docs.py, if the study times or goals stand in the generated tables"
+ ],
+ "locked": [],
+ "errata": [
+  {
+   "chapter": "devtools",
+   "place": "storage",
+   "text": "Tip \"Cookies in depth\": the cookie chapter \"starts with a lab that follows one login cookie through your own browser\". The first lab there (ckdance, cookies/idea) is a simulation of three exchanges. The lab in the student's own browser is \"Lab 1\" in cookies/inspect, further down."
+  }
+ ],
+ "questions": [],
+ "phase4": [
+  "html/validate: the table of HTML against XML rules says again what xml explains (sceptic K3). C39 does not list it, so it is unchanged.",
+  "react/effect-race: the drawing now closes the section; the retitles of effect-race and typescript/state-union proposed by sceptic M were not done.",
+  "react: \"hook\" is used in react/effects without a definition (sceptic M, U14b)."
+ ]
+}

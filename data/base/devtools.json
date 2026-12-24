@@ -1,24 +1,24 @@
 {
  "id": "devtools",
  "title": "Browser DevTools",
- "sub": "Open the developer tools in Safari and Chrome, drive any page from the Console, read the Network waterfall, inspect storage, and debug JavaScript with breakpoints instead of guesses",
+ "sub": "Drive any page from the Console, read the Network waterfall, inspect storage, and debug JavaScript with breakpoints instead of guesses",
  "part": "web",
  "num": "",
- "time": 120,
+ "time": 115,
  "level": "core",
  "goals": [
-  "Open Web Inspector in Safari and DevTools in Chrome, and pick the panel that answers your question",
+  "Pick the panel of Web Inspector or DevTools that answers your question",
   "Use the Console API (format specifiers, table, group, count, assert, time) and the console utilities ($0, $$, $x, copy, inspect)",
   "Scrape and change a live page from the Console and turn the result into JSON for Terminal",
   "Read a request in the Network pane, from status and headers to timing phases, and replay it with fetch or curl",
   "Debug a script with line, conditional and DOM breakpoints, stepping, Scope and the call stack",
-  "Inspect and edit localStorage, sessionStorage and cookies, and know what HttpOnly, Secure and SameSite protect"
+  "Inspect and edit localStorage, sessionStorage and cookies, and say which of them the server sees"
  ],
  "file": "34-devtools.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Every browser ships a full development environment, hidden one shortcut away. In this chapter you will open it in Safari and Chrome, learn what each panel is for, and use it the way professionals do: query and scrape a router's status page from the Console, find out which CSS rule paints a button, watch a retry against a flaky API in the Network pane, copy a request as a `curl` command for Terminal, pause a buggy script on the exact line that fails, and edit what a site stores about you. The skill underneath all of it is the same as in [Errors and debugging](#py-errors): stop guessing, observe the program while it runs, and change one thing at a time.",
+   "text": "Every browser ships a full development environment, hidden one shortcut away. In this chapter you will learn what each panel is for and use it the way professionals do: query and scrape a router's status page from the Console, find out which CSS rule paints a button, watch a retry against a flaky API in the Network pane, copy a request as a `curl` command for Terminal, pause a buggy script on the exact line that fails, and edit what a site stores about you. The skill underneath all of it is the same as in [Errors and debugging](#py-errors): stop guessing, observe the program while it runs, and change one thing at a time.",
    "line": 14
   },
   {
@@ -43,64 +43,12 @@
   },
   {
    "t": "p",
-   "text": "**Chrome** has DevTools switched on out of the box. **Safari** hides its Web Inspector until you enable it once: Safari > Settings… (⌘,) > Advanced > tick **Show features for web developers**. A **Develop** menu appears in the menu bar. Versions before Safari 17 call the same checkbox \"Show Develop menu in menu bar\".",
+   "text": "Chrome has DevTools switched on; Safari needs one setting first. That setting and the shortcuts for both browsers are in [Your web toolkit on the Mac](#web-intro/tools).",
    "line": 21
   },
   {
-   "t": "table",
-   "head": [
-    "Action",
-    "Chrome",
-    "Safari (developer features on)"
-   ],
-   "rows": [
-    [
-     "Open the tools on the last-used panel",
-     "[[⌥⌘I]]",
-     "[[⌥⌘I]] (Develop > Show Web Inspector)"
-    ],
-    [
-     "Open straight to the Console",
-     "[[⌥⌘J]]",
-     "[[⌥⌘C]] (Develop > Show JavaScript Console)"
-    ],
-    [
-     "Pick an element by clicking it in the page",
-     "[[⌥⌘C]] from the page, [[⇧⌘C]] inside DevTools",
-     "[[⇧⌘C]] (Develop > Start Element Selection)"
-    ],
-    [
-     "Inspect one element",
-     "right-click > Inspect",
-     "right-click > Inspect Element"
-    ],
-    [
-     "View the page source",
-     "[[⌥⌘U]]",
-     "[[⌥⌘U]]"
-    ],
-    [
-     "Responsive / device mode",
-     "[[⇧⌘M]] with DevTools focused",
-     "[[⌃⌘R]] (Develop > Enter Responsive Design Mode)"
-    ],
-    [
-     "Hard reload, bypassing the cache",
-     "[[⇧⌘R]]",
-     "[[⌥⌘R]] (View > Reload Page From Origin)"
-    ],
-    [
-     "Search every command and setting",
-     "[[⇧⌘P]] (Command Menu)",
-     "(use the menus)"
-    ]
-   ],
-   "title": "",
-   "line": 23
-  },
-  {
    "t": "p",
-   "text": "The Safari shortcuts are the ones Apple and WebKit document for current Safari (27); the menu items name the same commands if you prefer the mouse. The tools dock to the bottom or side of the window or float in their own window (Chrome: the ⋮ menu > Dock side; Safari: the buttons at the top left of the inspector). Docked to the right suits wide screens; undocked suits a second display.",
+   "text": "The tools dock to the bottom or side of the window or float in their own window (Chrome: the ⋮ menu > Dock side; Safari: the buttons at the top left of the inspector). Docked to the right suits wide screens; undocked suits a second display.",
    "line": 35
   },
   {
@@ -1932,47 +1880,8 @@
   },
   {
    "t": "p",
-   "text": "Cookies are the only store the server sees, because the browser attaches them to requests in the `Cookie` header. Their attributes are security controls, shown as columns in the cookie table:",
+   "text": "Cookies are the only store the server sees, because the browser attaches them to requests in the `Cookie` header. Their attributes are security controls, shown as columns in the cookie table.",
    "line": 813
-  },
-  {
-   "t": "table",
-   "head": [
-    "Attribute",
-    "Effect"
-   ],
-   "rows": [
-    [
-     "`HttpOnly`",
-     "JavaScript cannot read or write it (`document.cookie` does not show it); only HTTP requests carry it. Session cookies should have it, so an XSS bug cannot steal them"
-    ],
-    [
-     "`Secure`",
-     "sent only over HTTPS (localhost is treated as secure for development)"
-    ],
-    [
-     "`SameSite=Strict`",
-     "never sent on requests that come from another site"
-    ],
-    [
-     "`SameSite=Lax`",
-     "sent on top-level navigations from other sites (clicking a link) but not on their embedded requests or form POSTs; Chrome's default when the attribute is missing"
-    ],
-    [
-     "`SameSite=None`",
-     "sent everywhere, which requires `Secure`; used for deliberate third-party embeds"
-    ],
-    [
-     "`Domain`, `Path`",
-     "which hosts and paths receive it"
-    ],
-    [
-     "`Expires` / `Max-Age`",
-     "when it dies; without either it is a session cookie"
-    ]
-   ],
-   "title": "",
-   "line": 815
   },
   {
    "t": "code",
@@ -2024,7 +1933,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The cookie columns you see here (Domain, Path, Expires, HttpOnly, Secure, SameSite) are explained in [Cookies, Tracking and Privacy](#cookies), which starts with a lab that follows one login cookie through your own browser.",
+     "text": "The cookie columns you see here (Domain, Path, Expires, HttpOnly, Secure, SameSite) are explained in [Cookies, Tracking and Privacy](#cookies), which starts with a lab that follows one login cookie through your own browser. The short form is in [HTTP and TLS](#http/cookies).",
      "line": 1
     }
    ],
@@ -2132,15 +2041,8 @@
   },
   {
    "t": "p",
-   "text": "The classic self-inflicted slowdown is **layout thrashing**: reading a layout value (`offsetWidth`, `getBoundingClientRect()`, `getComputedStyle`) right after writing a style forces the browser to recompute layout immediately, and doing that in a loop recomputes it on every iteration:",
+   "text": "The classic self-inflicted slowdown is **layout thrashing**: reading a layout value right after writing a style, in a loop, forces the browser to compute layout again on every pass. [The DOM](#dom/perf), the next chapter, explains it and lets you measure the difference.",
    "line": 878
-  },
-  {
-   "t": "code",
-   "lang": "js",
-   "attrs": {},
-   "code": "// slow: write, then read in the next iteration: one forced layout per card\nfor (const card of cards) {\n  card.style.width = card.parentElement.offsetWidth / 3 + 'px';\n}\n\n// fast: read once, then write in a batch: one layout for the whole loop\nconst width = grid.offsetWidth / 3;\nfor (const card of cards) card.style.width = width + 'px';",
-   "line": 880
   },
   {
    "t": "p",
@@ -2696,21 +2598,6 @@
    "term": "long task",
    "def": "Any main-thread task longer than 50 ms, during which the page cannot respond to input",
    "line": 1183
-  },
-  {
-   "term": "layout thrashing",
-   "def": "Repeatedly forcing synchronous layout by reading layout values right after writing styles",
-   "line": 1184
-  },
-  {
-   "term": "HttpOnly",
-   "def": "A cookie attribute that hides the cookie from JavaScript while still sending it with requests",
-   "line": 1185
-  },
-  {
-   "term": "SameSite",
-   "def": "A cookie attribute (Strict, Lax, None) that controls whether the cookie is sent on requests from other sites",
-   "line": 1186
   }
  ]
 }

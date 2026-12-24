@@ -1,0 +1,24 @@
+item,kind,from,to,action,reason
+aee627e5c428,paragraph,web-intro/tools,web-intro/tools,merged,"Same paragraph, now the home: it adds the shortcut of the settings and the version before which the box has another name, both from devtools/open"
+d1bc1eac29c5,table,web-intro/tools,web-intro/tools,merged,"C39: one table of shortcuts, with every row of the table of devtools/open"
+3bb06251f42e,paragraph,web-intro/tools,web-intro/tools,merged,"Same paragraph, with the sentence of devtools/open on the Safari shortcuts"
+afb4785eb902,paragraph,devtools,devtools,merged,"C39: same opening without the promise to open the tools, which web-intro/tools keeps"
+3c17be791ea5,paragraph,devtools/open,web-intro/tools,merged,"C39: the setting that switches Safari's tools on is explained there; two sentences and a link stay"
+b4c45563679a,table,devtools/open,web-intro/tools,merged,C39: every row stands in the table there
+0a54dafba3a8,paragraph,devtools/open,devtools/open,merged,"C39: docking stays; the sentence on the Safari shortcuts stands in web-intro/tools"
+cmd-get-computed-style getComputedStyle(),card,css/debug-css,css/debug-css,changed,The link on layout thrashing leads to its home dom/perf
+1354867c3b62,paragraph,devtools/storage,devtools/storage,merged,"C39: same paragraph, no longer leading in to a table"
+e06f0fba42a2,table,devtools/storage,cookies/anatomy,merged,"C39: each attribute is explained there, with SameSite in the table of cookies/sites; the localhost exception of Secure is in the card curl -c"
+c9b799d49769,callout,devtools/storage,devtools/storage,merged,"Same tip, with a second link to the short form in http/cookies"
+0e0ba6ee6b5a,paragraph,devtools/performance,dom/perf,merged,"C39: layout thrashing is explained there; two sentences and a link stay"
+6985d9edeaba,code,devtools/performance,dom/perf,merged,C39: the playground there runs the same slow loop and the same repair
+dfc7813a0239,paragraph,dom/events,dom/events,merged,"C39: the bug and its message stay; the repair is one sentence with a link to html/scripts"
+7eceef07f95d,table,dom/events,html/scripts,merged,C39: the table of when each kind of script runs is there
+7f6a886003db,anatomy,cookies/anatomy,cookies/anatomy,merged,"Same drawing; the line on HttpOnly now also says that JavaScript cannot overwrite the cookie, as the removed table of devtools/storage did"
+6a72416ff988,paragraph,cookies/inspect,cookies/inspect,merged,"C39: opening the tools in Safari and Chrome is a link; Firefox is said here"
+00c19172e330,table,cookies/inspect,cookies/inspect,merged,"C39: same table without the column on opening the inspector, which stands in web-intro/tools"
+98d2dd9a3c5b,paragraph,typescript/contracts,typescript/assignability,merged,C46: the two sentences on fresh object literals are explained right below; the rest is unchanged
+e8f6129ec213,paragraph,typescript/assignability,typescript/assignability,merged,"Same paragraph, with the case of a literal assigned directly to a declared type"
+9e67d6c2ca00,paragraph,typescript/narrowing,typescript/narrowing,merged,"C46: same paragraph, with what the type never is, said in state-union only until now"
+adc290760666,paragraph,typescript/boundaries,typescript/missing-values,merged,C46: same paragraph; the local file is now named adapter.ts
+d9ef3728d0b0,paragraph,react/effects,react/effect-race,merged,C46: effect-race tells the story of East and West right above; the drawing and the task stay

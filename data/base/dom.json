@@ -4,7 +4,7 @@
  "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
  "part": "web",
  "num": "",
- "time": 130,
+ "time": 200,
  "level": "intermediate",
  "goals": [
   "Walk the node tree and pick elements with getElementById, querySelector(All), closest and matches",
@@ -28,7 +28,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Every `webplay` below has a DevTools drawer: watch the tree change in **Elements**, poke at the page in **Console**. On any real page: Chrome ⌥⌘J (Console) or ⌥⌘C (inspect an element); Safari ⌥⌘C once developer features are switched on (see [Browser DevTools](#devtools)).",
+     "text": "Every `webplay` below has a DevTools drawer: watch the tree change in **Elements**, poke at the page in **Console**. On any real page: Chrome ⌥⌘J (Console) or ⌥⌘C (inspect an element); Safari ⌥⌘C once developer features are switched on (see [Your web toolkit on the Mac](#web-intro/tools)).",
      "line": 1
     }
    ],
@@ -2041,40 +2041,8 @@
   },
   {
    "t": "p",
-   "text": "The most common DOM bug of all is a script that runs before the elements it needs exist. A classic `<script src=\"app.js\">` in `<head>` runs as soon as the parser reaches it, **before** `<body>` is parsed, so `document.querySelector('#status')` returns `null` and the next line throws `TypeError: Cannot set properties of null`. The fixes, best first:",
+   "text": "The most common DOM bug of all is a script that runs before the elements it needs exist. A classic `<script src=\"app.js\">` in `<head>` runs as soon as the parser reaches it, **before** `<body>` is parsed, so `document.querySelector('#status')` returns `null` and the next line throws `TypeError: Cannot set properties of null`. The fix is to run the script after parsing: put `defer` or `type=\"module\"` on the tag. [HTML](#html/scripts) has the table of when each kind of script runs.",
    "line": 961
-  },
-  {
-   "t": "table",
-   "head": [
-    "Script tag",
-    "Runs when",
-    "Order"
-   ],
-   "rows": [
-    [
-     "`<script type=\"module\" src=\"app.js\">`",
-     "after parsing (modules are deferred by default)",
-     "in document order"
-    ],
-    [
-     "`<script defer src=\"app.js\">`",
-     "after parsing, before `DOMContentLoaded`",
-     "in document order"
-    ],
-    [
-     "`<script src=\"app.js\">` at the end of `<body>`",
-     "when the parser reaches it (elements above exist)",
-     "in document order"
-    ],
-    [
-     "`<script async src=\"app.js\">`",
-     "as soon as it downloads, maybe before parsing ends",
-     "**any** order: only for independent scripts such as analytics"
-    ]
-   ],
-   "title": "",
-   "line": 963
   },
   {
    "t": "p",
