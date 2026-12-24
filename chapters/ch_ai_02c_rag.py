@@ -16,6 +16,40 @@ blocks = [
                                                                                                         with sources
     '''),
     P('Each arrow can lose the answer. Work through them from the left, because no later step can bring back what an earlier one dropped.'),
+    H2('Find a passage before answering', 'retrieval'),
+    P('Suppose a club changes the closing time for its kite workshop every winter. Training a model again for each timetable edit would be expensive and difficult to audit. Instead, store each paragraph with a stable ID, retrieve a few likely matches and include their text in the question. This arrangement is called retrieval-augmented generation, or RAG.'),
+    ASCII('''
+    question → search index → ranked passages
+        │                           │
+        └─────────→ prompt ←────────┘
+                      ↓
+               answer + source ID
+                      ↓
+                verify the quote
+    '''),
+    P('Start with a search you can inspect. Count distinct words shared with the question and return both the score and the original line. Guess which result will rank first. Then change the question to `winter kite workshop` and inspect the tie.'),
+    RUN('''
+    rows = {
+        "A": "summer kite workshop closes at 18",
+        "B": "winter kite workshop closes at 16",
+        "C": "winter kite workshop opens at 10",
+    }
+    query = set("winter kite workshop closes".split())
+    ranked = []
+    for key, line in rows.items():
+        score = len(query & set(line.split()))
+        ranked.append((score, key))
+    for score, key in sorted(ranked, reverse=True):
+        print(key, score, rows[key])
+    ''', 'B 4 winter kite workshop closes at 16\nC 3 winter kite workshop opens at 10\nA 3 summer kite workshop closes at 18'),
+    P('On a tie, the code orders by descending ID. That tie-breaker is repeatable and carries no evidence about relevance. Try “When does the cold season session finish?” The meaning is close but word overlap is poor. An embedding search can recover related wording by comparing vectors as in [Data Mining](#datamining/text). It can also confuse opening and closing times.'),
+    TABLE(['Observation', 'Inspect first', 'One controlled experiment'], [
+        ['The winter row never reaches the prompt', 'Index version, chunk boundaries and top results', 'Search for the exact row ID'],
+        ['The right row is present but the answer says 18', 'How the model selected a season', 'Supply just the winter row and ask again'],
+        ['The answer says 16 but cites A', 'Whether the citation supports the fact', 'Compare the quoted words with the cited line'],
+        ['No row mentions Sundays', 'What the assistant does without evidence', 'Ask a Sunday question and expect a request for more information'],
+    ]),
+    P('Keep separate scores for finding the right paragraph, answering correctly given that paragraph and attaching a supporting citation. Improving the model might have little effect on an index that still contains last winter’s timetable. The [original retrieval-augmented generation paper](https://arxiv.org/abs/2005.11401) describes a learned retriever and generator. This small example isolates the retrieval step.'),
     H2('Cut without cutting the answer', 'chunks'),
     P('Documents are cut into pieces for two reasons: a piece about one thing is easier to find than a file about forty, and you pay for everything you paste. Cut too finely and an answer falls into two pieces, neither of which makes sense.'),
     WIDGET('chunker'),
@@ -86,6 +120,21 @@ blocks = [
         ['It quotes last year’s rule', 'documents', 'nobody removed the old PDF'],
     ]),
     P('The last row is the most common in practice and has nothing to do with AI. Somebody has to own the documents.'),
+    EX('ai-foundations-ex-cite', 'Verify a verbatim citation', 'py',
+       'Given a source dictionary mapping IDs to text, return True only if the ID exists and the supplied quote contains a non-whitespace character and occurs verbatim in that source. Comparison is case-sensitive.',
+       '''
+       def supports(rows, key, quote):
+           return key in rows and bool(quote.strip()) and quote in rows[key]
+       ''',
+       starter='def supports(rows, key, quote):\n    return key in rows',
+       why='A quote can be present yet support a different claim. This first check catches missing sources and invented quotations.',
+       check='''
+       rows = {"A":"summer closes at 18", "B":"winter closes at 16"}
+       assert supports(rows,"B","at 16") is True
+       for key, text in [("A","at 16"),("B"," "),("B","Winter"),("C","winter"),("A","")]:
+           assert supports(rows,key,text) is False
+       ''',
+       hints=['`quote.strip()` is empty if the quote consists only of spaces.', '`quote in rows[key]` looks for the literal text. Check first that the ID exists.']),
     H2('Measure the search on its own', 'evaluate'),
     P('Write down thirty real questions and, for each, the piece that answers it. Include some that cannot be answered. Two numbers then tell you most of what you need. **Recall at k**: for how many questions is the right piece among the first k? **Mean reciprocal rank**: how far up is it? Both need no language model, cost nothing, and run in a second after every change.'),
     EX('airag-ex-metrics', 'Recall and reciprocal rank', 'py',

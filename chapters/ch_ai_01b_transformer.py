@@ -80,6 +80,56 @@ blocks = [
     '''),
     P('`keys[:t + 1]` is the **causal mask**: no peeking at the future. A model has several such heads in every layer, each with its own idea of what to look for. In the small model above, look for a head that always reads the previous token and one that likes the start of the sentence. Nobody programmed either of them.'),
     CALLOUT('warn', 'Attention is not an explanation', 'It is tempting to read the coloured grid as the model’s reasons. It shows where one head read from in one step. Information may have moved there earlier, and a strongly watched token may contribute nothing. To find out whether something mattered, remove it and see if the answer changes.'),
+    P('Consider “A blue kite flies”. Suppose we want the representation of `kite` to carry information about its colour. A transformer starts with an **embedding**, a row of numbers looked up by token ID. Position information helps distinguish “kite lifts child” from “child lifts kite”. Each layer then gives tokens a way to combine information.'),
+    ASCII('''
+    token IDs → embedding rows + position information
+                         ↓
+                masked self-attention  ← earlier positions
+                         ↓
+                  feed-forward network
+                         ↓
+                  repeat more layers
+                         ↓
+             last row → vocabulary scores
+    '''),
+    P('In one attention head, learned projections of each row produce a **query**, **key** and **value**. A query describes what this position is looking for. Keys are compared with the query. Values carry the information that will be mixed. In scaled dot-product attention the comparison is a sum of pairwise products divided by the square root of the key width.'),
+    ANAT('Read one row of attention', [
+        ('QKᵀ', 'Compare the query with every key using a dot product.'),
+        ('÷ √d', 'Scale the result for a head with key width d.'),
+        ('mask', 'Exclude future positions in a causal decoder.'),
+        ('softmax', 'Turn the allowed scores into positive shares summing to one.'),
+        ('× V', 'Multiply each value by its share and add the results.'),
+    ]),
+    P('The following head uses a single number for each value. Start on `kite`. Its allowed scores are 0, 2 and 1. Give `blue` a larger score and predict whether the mixed value will move towards 10 or towards 4. Now select `A`. Why can the first row never spread its attention across the rest of the sentence?'),
+    WIDGET('aiattention'),
+    P('The triangle is the **causal mask**. During training the full passage is available to the computer. Without the mask the model could peek at its answer. During generation the next word has yet to be chosen. The mask gives the training calculation the same constraint.'),
+    H3('Reproduce the highlighted row'),
+    RUN('''
+    from math import exp
+
+    scores = [0, 2, 1]
+    values = [0, 10, 4]
+    weights = [exp(s - max(scores)) for s in scores]
+    shares = [w / sum(weights) for w in weights]
+    print([round(x, 3) for x in shares])
+    print(round(sum(p * v for p, v in zip(shares, values)), 2))
+    ''', '[0.09, 0.665, 0.245]\n7.63'),
+    P('Subtracting the same maximum from every score divides each exponential by the same number. The ratio survives and large positive exponents disappear. Try `[1000, 1002, 1001]`. Next set all scores equal. Each value now gets a third of the weight.'),
+    P('A real layer combines several heads, mixes their outputs and applies further learned transformations to each position. Residual connections add a path for the previous representation and normalisation controls scale. A bright cell describes one mixing operation. It cannot by itself explain a complete model decision.'),
+
+    H2('How the same token acquires two meanings', 'contextual-meaning'),
+    P('Read “The child wound the string around the reel” and “The parser read the string from the file”. Stop as soon as you see “string” in each. Which earlier words let you predict what sort of thing is coming next? How far would you have to look back if the previous word were all you could see?'),
+    P('Suppose the spelling and preceding space give exactly the same token in both cases. The lookup returns the same starting row. A contextual representation has to retain enough of that original information to identify the word while picking up clues from its neighbours. We can model one small part of this with two coordinates. Let the first carry evidence for a physical material and the second for program text.'),
+    RUN('''
+    base = [1, 1]
+    for clue in ([4, 0], [0, 4]):
+        mixed = [x + 0.75 * y for x, y in zip(base, clue)]
+        print(mixed)
+    ''', '[4.0, 1.0]\n[1.0, 4.0]'),
+    P('Here a head sends three quarters of its attention to a useful clue and the rest to a position whose value is zero. Adding its contribution to the starting row is a small example of a **residual connection**. Set the fraction to zero. Both sentences now give the same result, yet the information we started with survives. If we had simply replaced the row with the contribution, both results would be zero.'),
+    H3('Why stack layers?'),
+    P('In “The child picked up a reel. It held a length of string”, one position can first gather information connecting “it” to the reel. Another layer can use the enriched representation of “it” when working on “held”. Within one ordinary attention layer the positions read the rows entering that layer. A position cannot read a neighbour’s freshly computed output until a later stage.'),
+    P('This also explains a limitation of reading a single coloured attention grid. The row receiving little weight may have passed its information to a different position earlier. Conversely, a position with a large share might contribute a value close to zero. To investigate a proposed explanation, compare outputs after changing a single clue in an otherwise identical sentence. Repeat with several phrasings before generalising.'),
     H2('Where am I?', 'position'),
     P('Attention sees a set, not a sequence. Without further help “dog bites man” and “man bites dog” contain the same tokens with the same connections.'),
     RUN('''
@@ -183,6 +233,7 @@ blocks = [
     2.7% ' client'
     '''),
     P('To build one from an empty file, follow Andrej Karpathy’s [nanoGPT](https://github.com/karpathy/nanoGPT) or the script that trained the model in this page, [train_bitgpt.py](https://github.com/JUPiTER-JVCK/CODEX_LMS/blob/main/tools/models/train_bitgpt.py), which is about 200 lines including the tokenizer.'),
+    P('Read section 3.2 of Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Match the four boxes of scaled dot-product attention to the calculation above. The original translation model also has an encoder. Our example follows a masked decoder head. [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) puts implementation beside the equations.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
     P('The model you opened continues a text, and that is all it does. Next: [Training and Fine-Tuning](#ai-train) shows how such a model becomes an assistant that answers. After it, [Running Models](#ai-inference): what does it take to make this fast and cheap?'),
 ]

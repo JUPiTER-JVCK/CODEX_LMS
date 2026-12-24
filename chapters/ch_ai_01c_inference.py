@@ -71,6 +71,28 @@ blocks = [
         print(f"{bits} bits: error {error(bits, 4096):6.1%} with one scale for all, {error(bits, 32):6.1%} with a scale for every 32")
     '''),
     P('With one scale per 32 weights the outlier harms only its neighbours. The price is the extra scales, which is why “4-bit” files take about 4.5 bits per weight. As a rule of thumb, 8 bits are hard to tell from the original, 4 bits are a good bargain, and below 3 bits a smaller model with more bits is usually the better choice. Test it on your own questions, and include rare names, numbers and long contexts. That is where rounding shows first.'),
+    H2('Check an open-weight file', 'gguf'),
+    P('GGUF packages model tensors and typed key-value metadata. Its header has a magic number, format version, tensor count and metadata count. The metadata can describe architecture and tokenisation. Tensor information records shape, type and offset. Validate lengths and offsets before you read arbitrary data. See [File Formats](#formats) for the same binary-reading habits.'),
+    P('Quantisation encodes weights with fewer bits per parameter. The raw estimate is parameters × bits ÷ 8; block scales, tensor alignment, metadata and non-quantised tensors add overhead. During inference leave space for the runtime and the key/value cache, which grows with context length, layer count and model layout. A model can fit on disk and still exceed available RAM or VRAM.'),
+    WIDGET('aigguf'),
+    H3('Account for the first token and the thousandth'),
+    P('During **prefill** the model processes the prompt and builds stored keys and values. During **decode**, a new query can reuse those entries instead of recomputing every earlier key and value. Each generated position adds to the cache. Long prompts can make the wait for the first token noticeable, even when the subsequent text arrives quickly.'),
+    RUN('''
+    layers, heads, width = 32, 8, 128
+    per_token = 2 * layers * heads * width * 2
+    for length in (2048, 4096, 8192):
+        print(length, per_token * length // 2**20, "MiB")
+    ''', '2048 256 MiB\n4096 512 MiB\n8192 1024 MiB'),
+    P('The first factor of two counts keys and values. The last counts bytes per stored number. Set the memory lab to 7 billion parameters at 4 bits and a 4,096-token context. Raw weights need 3.5 billion bytes, about 3.26 GiB. Add 0.50 GiB for this cache. Compare that subtotal with two simultaneous independent sequences sharing weights. Which quantity doubles?'),
+    H3('Where precision goes'),
+    P('A tiny quantiser stores a signed integer and a scale. With a step of 0.25, the number 0.68 rounds to code 3. Reconstruct it as `3 × 0.25 = 0.75`. Large steps make small values indistinguishable. Small steps can force large values to the end of a limited range.'),
+    RUN('''
+    for step in (0.25, 0.1):
+        for w in (0.03, 0.68, 1.6):
+            code = max(-8, min(7, round(w / step)))
+            print(step, w, code, round(code * step, 2))
+    ''', '0.25 0.03 0 0.0\n0.25 0.68 3 0.75\n0.25 1.6 6 1.5\n0.1 0.03 0 0.0\n0.1 0.68 7 0.7\n0.1 1.6 7 0.7'),
+    P('With the finer step, 0.68 is closer but 1.6 clips to 0.7. Real formats can assign different scales to blocks, reserve higher precision for selected tensors and pack codes into bytes. Evaluate quality on your own prompts alongside throughput and peak memory.'),
     H2('Guess ahead and check', 'speculative'),
     P('Reading is fast and writing is slow. So let a small, quick model write a guess for the next few tokens, and let the large one **read** the guess, all at once. Wherever it agrees, those tokens are finished. At the first disagreement its own token is used, and the guessing starts again from there.'),
     LAB('specdecode', 'Mark some guesses as wrong and count the tokens gained per pass. A bad guesser costs little. A good one doubles or triples the speed. The text is the same in both cases.'),
@@ -114,15 +136,49 @@ blocks = [
     LAB('systolic', 'Step the clock and follow one number on its way through the grid. Count how often it is used after having been loaded once.'),
     P('Read data sheets with this in mind. For running models, look at memory size first, memory bandwidth second, and the advertised number of operations third. For training and for long prompts the order is reversed.'),
     H2('Practice', 'practice'),
+    EX('ai-foundations-ex-gguf', 'Read a little-endian GGUF header', 'py',
+       'Read the 24-byte prefix of a little-endian version 3 file. Return version, tensor count and metadata count. Reject a short header, wrong magic or other version.',
+       '''
+       import struct
+
+       def header(data):
+           if len(data) < 24:
+               raise ValueError("short header")
+           magic, version, tensors, metadata = struct.unpack_from("<4sIQQ", data)
+           if magic != b"GGUF" or version != 3:
+               raise ValueError("unsupported header")
+           return version, tensors, metadata
+
+       print(header(struct.pack("<4sIQQ", b"GGUF", 3, 12, 2)))
+       ''',
+       starter='def header(data):\n    return 3, 0, 0',
+       check='''
+       import struct
+       assert header(struct.pack("<4sIQQ", b"GGUF", 3, 17, 4)) == (3, 17, 4)
+       for bad in (b"GGUF", struct.pack("<4sIQQ", b"ABCD", 3, 1, 1), struct.pack("<4sIQQ", b"GGUF", 2, 1, 1)):
+           try:
+               header(bad)
+           except ValueError:
+               continue
+           raise AssertionError("accepted invalid prefix")
+       ''',
+       hints=['The format is `"<4sIQQ"`: four letters, one number of 32 bits, two of 64 bits, the smallest byte first.', 'Check the length before you unpack, otherwise `struct` raises its own error.'],
+       why='Three checks before the first number is believed. The counts are used right afterwards to reserve memory, and a damaged or malicious file could ask for a billion entries.'),
     CHECK('aiinf-check', 'Check your understanding',
           Q('A machine moves 100 GB per second and the model is 5 GB. How many tokens per second can one chat reach at most?', [('20', True), ('100', False), ('500', False)], 'Every token needs all 5 GB: 100 / 5 = 20.'),
           Q('Your prompt starts with the current time in seconds. What does the prompt cache save?', [('Nothing', True), ('Everything after the time', False)], 'The first difference ends the shared prefix.'),
           Q('Why does speculative decoding not change the text?', [('The large model checks every token and overrules wrong guesses', True), ('The small model is just as good', False)], 'Only tokens the large model would have chosen are kept.'),
-          Q('Which grows with the number of simultaneous chats?', [('The key-value cache', True), ('The weights', False)], 'The weights are shared. Each chat needs its own notes.')),
+          Q('Which grows with the number of simultaneous chats?', [('The key-value cache', True), ('The weights', False)], 'The weights are shared. Each chat needs its own notes.'),
+          Q('What does GGUF contain?', [('Metadata and tensors', True), ('A complete training corpus', False)], 'The weights and metadata support inference.'),
+          Q('Why can runtime memory exceed the weight file size?', [('The runtime and KV cache need memory', True), ('File size equals peak RAM', False)], 'The KV cache grows with the context.')),
     PROJECT('aiinf-project', 'Measure your own machine', 'basics', 45, ['measurement', 'local models', 'estimation'],
             H3('Predict'), P('Look up the memory bandwidth of your Mac (System Information names the chip, Apple’s specification page the bandwidth). Use the lab to predict the speed limit for a 4-billion-weight model in 4 bits.'),
             H3('Measure'), P('Run the model with the command below, once with a short prompt and once with a page of text pasted in. Note the prompt evaluation rate and the evaluation rate.'),
             H3('Explain'), P('Compute measured speed divided by limit. Between 50% and 90% is normal. Repeat with the model in 8 bits, and check whether the speed changes by the ratio of the file sizes.')),
+    PROJECT('ai-foundations-project', 'Choose a model for a local budget', 'core', 45, ['tokenisation', 'quantisation', 'licences'],
+            H3('Set a limit'), P('Choose a machine’s RAM and VRAM limits, a context target and an output reserve. Calculate input capacity.'),
+            H3('Compare formats'), P('Compare two quantisation choices, estimate weights and KV cache, then inspect the actual file sizes and licences.'),
+            H3('Record a measurement'), P('Run a short local prompt on a model already installed. Compare peak memory and answer length with the estimate.')),
     H2('See it for real: Ollama on your Mac', 'real'),
     SH('''
     brew install ollama
@@ -131,6 +187,8 @@ blocks = [
     ollama ps                            # loaded models, their size, and whether they run on the GPU
     '''),
     P('`--verbose` prints two rates at the end: “prompt eval rate” for reading and “eval rate” for writing. Model names change every few months. The [library](https://ollama.com/library) lists what is available, and the tags of each model name the number of weights and bits. For a server with many users look at vLLM, whose authors describe the paged cache in [their paper](https://arxiv.org/abs/2309.06180).'),
+    SH('ollama list\nllama-cli --help'),
+    P('Use llama.cpp, Ollama or LM Studio on your own machine. Model families use different prompt templates and terms. The [Claude Help Center](https://support.claude.com/en) describes model access and usage limits. The [Claude model configuration docs](https://code.claude.com/docs/en/model-config) describe model selection for Claude Code.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
     P('The language models so far wrote one token after another. Pictures are made in another way. Next: [Images from Noise: Diffusion and Vision](#ai-images) starts with nothing but noise and removes it step by step. After it, [AI APIs](#ai-apis) talks to models that run on somebody else’s machine.'),
 ]
