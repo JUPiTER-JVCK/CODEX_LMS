@@ -19,7 +19,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "So far your programs have been functions acting on lists and dicts. That works until the same facts travel together everywhere: an IP address, a name, a set of scan results, the rules for what counts as valid. A **class** bundles that data with the functions that understand it, and Python's special method names let your objects plug into `for` loops, `len()`, `in`, `sorted()` and `with` like the built-in types do. This chapter teaches classes from the ground up, then the idioms that make Python code short: dataclasses, enums, generators, decorators and context managers. You will model hosts, ports, subnets and an inventory, which become the core of `netkit`.",
+   "text": "The package in [Modules and Packages](#py-modules) keeps the subnet maths in functions and the printing in another file. That works until the same facts travel together everywhere: an IP address, a name, a set of scan results, the rules for what counts as valid. A **class** bundles that data with the functions that understand it, and Python's special method names let your objects plug into `for` loops, `len()`, `in`, `sorted()` and `with` like the built-in types do. This chapter teaches classes from the ground up, then the idioms that make Python code short: dataclasses, enums, generators, decorators and context managers. You will model hosts, ports, subnets and an inventory, which become the core of `netkit`.",
    "line": 15
   },
   {
@@ -90,7 +90,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "**`Host(...)` makes the object, then calls `__init__`.** `__init__` is not the constructor itself but the initializer: the new empty object already exists and arrives as `self`.",
+     "text": "**`Host(...)` makes the object, then calls `__init__`.** `__init__` is not the constructor itself but the initialiser: the new empty object already exists and arrives as `self`.",
      "children": []
     },
     {
@@ -139,6 +139,11 @@
    "out": "[22]\n[]"
   },
   {
+   "t": "p",
+   "text": "`class` starts a class, `__init__` receives the new object as `self` and stores its attributes, and every instance is a separate object of that class. The cards are in [Classes](#py-oop/ref-classes).",
+   "line": 1
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Methods: instance, class and static",
@@ -163,7 +168,7 @@
      "instance method",
      "plain `def f(self, ...)`",
      "the instance (`self`)",
-     "behavior that reads or changes one object"
+     "behaviour that reads or changes one object"
     ],
     [
      "class method",
@@ -308,7 +313,7 @@
   },
   {
    "t": "p",
-   "text": "The stored value lives in `_mtu` (leading underscore: \"internal\"), and the public name `mtu` is the property. `1500.0` passed the range check, which shows that a validator should also care about type if that matters to you. The read-only property raises `AttributeError` on assignment because it has no setter.",
+   "text": "The **MTU** is the largest packet a network interface sends in one piece; 1500 bytes is the usual value on Ethernet. The stored value lives in `_mtu` (leading underscore: \"internal\"), and the public name `mtu` is the property. `1500.0` passed the range check, which shows that a validator should also care about type if that matters to you. The read-only property raises `AttributeError` on assignment because it has no setter.",
    "line": 355
   },
   {
@@ -493,6 +498,11 @@
    "line": 470
   },
   {
+   "t": "p",
+   "text": "The table names each dunder method. The `Subnet` program uses most of them. Three more have a short program in the cards: `__enter__` and `__exit__` for `with`, `__call__` so an object can be called like a function, and `__slots__` so an instance stores only named attributes. The cards are in [Dunder methods](#py-oop/ref-dunders).",
+   "line": 1
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Dataclasses",
@@ -574,7 +584,7 @@
   },
   {
    "t": "p",
-   "text": "**When to use what?** A dataclass is the default for \"a record with named fields\". Use `NamedTuple` or `collections.namedtuple` when you want something tuple-like and immutable that unpacks, a plain class when behavior dominates and the state is private, a dict only for data of unknown shape (JSON you have not parsed yet).",
+   "text": "**When to use what?** A dataclass is the default for \"a record with named fields\". Use `NamedTuple` or `collections.namedtuple` when you want something tuple-like and immutable that unpacks, a plain class when behaviour dominates and the state is private, a dict only for data of unknown shape (JSON you have not parsed yet).",
    "line": 990
   },
   {
@@ -679,7 +689,7 @@
   },
   {
    "t": "p",
-   "text": "**Inheritance** creates a new class that starts with everything a parent class has, then adds or replaces behavior. **Polymorphism** means code that calls the same method on different objects and gets behavior that fits each one.",
+   "text": "**Inheritance** creates a new class that starts with everything a parent class has, then adds or replaces behaviour. **Polymorphism** means code that calls the same method on different objects and gets behaviour that fits each one.",
    "line": 1056
   },
   {
@@ -759,7 +769,7 @@
      "has-a, a collaborator"
     ],
     [
-     "Swap behavior at run time",
+     "Swap behaviour at run time",
      "hard (the class is fixed)",
      "easy (pass another object)"
     ],
@@ -771,7 +781,7 @@
     [
      "Prefer when",
      "you extend a stable base class, or define an interface with `ABC`",
-     "you combine behaviors or need testability"
+     "you combine behaviours or need testability"
     ]
    ],
    "title": "",
@@ -787,7 +797,7 @@
    "how": [
     {
      "t": "p",
-     "text": "Inside a method, `super()` finds the class after the current one in `type(self).__mro__` and returns an object whose attribute lookups start there, bound to `self`. The most common use is `super().__init__(...)` so the parent initializes its attributes, and `super().method()` to extend rather than replace behavior. With multiple inheritance each class calls `super()` once and the MRO ensures every parent runs once.",
+     "text": "Inside a method, `super()` finds the class after the current one in `type(self).__mro__` and returns an object whose attribute lookups start there, bound to `self`. The most common use is `super().__init__(...)` so the parent initialises its attributes, and `super().method()` to extend rather than replace behaviour. With multiple inheritance each class calls `super()` once and the MRO ensures every parent runs once.",
      "line": 1
     }
    ],
@@ -879,7 +889,7 @@
   },
   {
    "t": "p",
-   "text": "A fixed set of named values (a port state, a protocol, a log level) should be an **enum**, not loose strings. A typo such as `\"opne\"` is silently a different string; `PortState.OPNE` is an immediate `AttributeError`.",
+   "text": "A fixed set of named values (a port state, a protocol, a log level) should be an **enum**, not loose strings. A typo such as `\"opne\"` is silently a different string; `PortState.OPNE` is an immediate `AttributeError`. **Filtered** means the port gave no answer at all, neither open nor closed. **ICMP** is the protocol `ping` uses; [Ports](#ports) and the networking chapters explain both later.",
    "line": 1231
   },
   {
@@ -1079,7 +1089,7 @@
   },
   {
    "t": "p",
-   "text": "Functions are objects: you can store them in variables, pass them as arguments and return them from other functions. A **decorator** is a function that takes a function and returns a replacement, usually a wrapper that adds behavior before and after. The `@name` line above a `def` is shorthand for `f = name(f)`.",
+   "text": "Functions are objects: you can store them in variables, pass them as arguments and return them from other functions. A **decorator** is a function that takes a function and returns a replacement, usually a wrapper that adds behaviour before and after. The `@name` line above a `def` is shorthand for `f = name(f)`.",
    "line": 1443
   },
   {
@@ -1193,7 +1203,7 @@
   },
   {
    "t": "p",
-   "text": "`with` guarantees cleanup, and you can write your own cleanup logic in two ways. The class form uses `__enter__` and `__exit__` (shown in the dunder section). The function form uses a generator and `contextlib.contextmanager`: code before `yield` is the setup, the yielded value is what `as` receives, and code after `yield` is the cleanup, put in `finally` so it also runs on errors.",
+   "text": "`with` guarantees cleanup, and you can write your own cleanup logic in two ways. The class form uses `__enter__` and `__exit__` (the dunder section names them, and [Dunder methods](#py-oop/ref-dunders) has a program). The function form uses a generator and `contextlib.contextmanager`: code before `yield` is the setup, the yielded value is what `as` receives, and code after `yield` is the cleanup, put in `finally` so it also runs on errors.",
    "line": 1559
   },
   {
@@ -1672,7 +1682,7 @@
     "Finish one of two sentences: “A … **is** a …” or “A … **has** a …”.",
     "If you might want to swap a part later, or in a test, it should be passed in and not inherited."
    ],
-   "solution": "1. Inheritance from a `Device` base class: both are devices and share most behavior. 2. Composition: pass the probe object to the scanner; the relationship is \"uses\", and you can swap probes. 3. Composition: an inventory has hosts, it is not a kind of host (or of list). 4. Inheritance is reasonable (a subclass overriding `add` and calling `super().add`), though composition (wrapping an inventory) is safer if `Inventory` is likely to change.",
+   "solution": "1. Inheritance from a `Device` base class: both are devices and share most behaviour. 2. Composition: pass the probe object to the scanner; the relationship is \"uses\", and you can swap probes. 3. Composition: an inventory has hosts, it is not a kind of host (or of list). 4. Inheritance is reasonable (a subclass overriding `add` and calling `super().add`), though composition (wrapping an inventory) is safer if `Inventory` is likely to change.",
    "why": [
     {
      "t": "p",
@@ -1850,7 +1860,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The capstone merges your shell and Python tools into `netkit`. Everything it reports (a scan, a ping run, a DNS lookup) is about the same few things: hosts, ports, scan results, subnets. This module defines them once, with validation at the boundary and a small, consistent API, so later chapters add behavior instead of re-inventing data structures.",
+     "text": "The capstone merges your shell and Python tools into `netkit`. Everything it reports (a scan, a ping run, a DNS lookup) is about the same few things: hosts, ports, scan results, subnets. This module defines them once, with validation at the boundary and a small, consistent API, so later chapters add behaviour instead of re-inventing data structures.",
      "line": 2037
     },
     {
@@ -2086,7 +2096,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`Name(...)` first calls `Name.__new__` (almost always the inherited one, which allocates an empty object), then `__init__` with that object as `self` and your arguments. It must return `None`. Put validation here and raise `ValueError` for bad input so that an invalid object can never exist. If a subclass defines `__init__`, it should call `super().__init__(...)` to initialize the parent's part.",
+     "text": "`Name(...)` first calls `Name.__new__` (almost always the inherited one, which allocates an empty object), then `__init__` with that object as `self` and your arguments. It must return `None`. Put validation here and raise `ValueError` for bad input so that an invalid object can never exist. If a subclass defines `__init__`, it should call `super().__init__(...)` to initialise the parent's part.",
      "line": 1
     }
    ],
@@ -2129,7 +2139,7 @@
    "name": "object",
    "cat": "py-builtin",
    "os": "py",
-   "sum": "The base class of every class; supplies default behavior for ==, repr, hash and more.",
+   "sum": "The base class of every class; supplies default behaviour for ==, repr, hash and more.",
    "syntax": "class Name(object) is the same as class Name",
    "how": [
     {

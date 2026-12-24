@@ -18,7 +18,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "A script that lives in one file stops scaling at a few hundred lines, and a tool that only you can run from one folder is not much of a tool. This chapter covers the machinery that fixes both: modules and packages for structure, virtual environments for dependencies, `argparse` for the command line, and `pip install -e .` for turning a folder into a command on your `PATH`. You will finish by turning the subnet calculator from [Python Control Flow](#py-flow) into a package with subcommands and tests.",
+   "text": "The tested parser in [Errors, Debugging & Testing](#py-errors) is still one file, run from one folder. A script that lives in one file stops scaling at a few hundred lines, and a tool that only you can run from one folder is not much of a tool. This chapter covers the machinery that fixes both: modules and packages for structure, virtual environments for dependencies, `argparse` for the command line, and `pip install -e .` for turning a folder into a command on your `PATH`. You will finish by turning the subnet calculator from [Python Control Flow](#py-flow) into a package with subcommands and tests.",
    "line": 14
   },
   {
@@ -28,7 +28,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Create `~/lab/modules/` and open it in PyCharm (File, Open). Most code below is meant to be typed into files there. The runnable blocks build their files in a temporary directory that disappears when they end, so they are safe to edit and run again.",
+     "text": "Create `~/lab/modules/` and open it in PyCharm (File, Open). Most code below is meant to be typed into files there. The runnable blocks build their files in a temporary folder that disappears when they end, so they are safe to edit and run again.",
      "line": 1
     }
    ],
@@ -177,6 +177,11 @@
     }
    ],
    "line": 89
+  },
+  {
+   "t": "p",
+   "text": "`import name` loads a module, `from module import name` binds one name from it, and `sys.path` is the list of folders Python searches. The cards are in [Import](#py-modules/ref-where-python-looks-sys-path).",
+   "line": 1
   },
   {
    "t": "h",
@@ -937,6 +942,11 @@
    "line": 856
   },
   {
+   "t": "p",
+   "text": "A function that contains `yield` is a **generator**: each call to it produces the next value and remembers where it stopped, instead of building the whole list first. [Iterators and generators](#py-oop/generators) explain `yield`. Here `lines` yields one line at a time, so a large file never has to fit in memory.",
+   "line": 1
+  },
+  {
    "t": "code",
    "lang": "file",
    "attrs": {
@@ -953,6 +963,11 @@
    },
    "code": "$ printf 'a\\nb\\n' | python3 tool.py -vv\nDEBUG line 1: 'a'\nDEBUG line 2: 'b'\n2\n$ python3 tool.py missing.txt; echo \"status $?\"\ntool: missing.txt: no such file\nstatus 2\n$ seq 1 100000 | python3 tool.py | head -1\n100000",
    "line": 914
+  },
+  {
+   "t": "p",
+   "text": "`add_argument` declares one argument, `add_subparsers` adds subcommands, and `sys.argv` is the raw list of words the shell passed in. The cards are in [argparse and the exit status](#py-modules/ref-exit-codes-sys-exit-and-the-pipeline-contract).",
+   "line": 1
   },
   {
    "t": "h",
@@ -1245,6 +1260,11 @@
    ],
    "title": "",
    "line": 481
+  },
+  {
+   "t": "p",
+   "text": "The block uses an **enum**, a fixed set of named values, and a decorator, `@functools.lru_cache`, which wraps a function so a repeated call can reuse the earlier result. [Enums](#py-oop/enums) and [decorators](#py-oop/decorators) explain both in the next chapter. The table also names `dataclasses`, records with named fields, explained in [dataclasses](#py-oop/dataclasses).",
+   "line": 1
   },
   {
    "t": "code",
@@ -1544,7 +1564,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "JetBrains reorganizes settings pages and the New Project dialog from release to release (it has offered Virtualenv, uv, Conda and Poetry as interpreter types). The concepts stay: one interpreter per project, a Sources Root, and Run configurations with Parameters. Search Settings with the box at its top if a page is not where this text says.",
+     "text": "JetBrains reorganises settings pages and the New Project dialog from release to release (it has offered Virtualenv, uv, Conda and Poetry as interpreter types). The concepts stay: one interpreter per project, a Sources Root, and Run configurations with Parameters. Search Settings with the box at its top if a page is not where this text says.",
      "line": 1
     }
    ],
@@ -1954,7 +1974,7 @@
     },
     {
      "t": "p",
-     "text": "`src/ipcalc/core.py` contains the logic. `parse_network` converts every failure of the library into one `ValueError` that names the input; `usable_range` captures the one subtlety (IPv4 networks of /30 and shorter lose their first and last addresses, /31 and /32 do not).",
+     "text": "`src/ipcalc/core.py` contains the logic. `parse_network` converts every failure of the library into one `ValueError` that names the input; `usable_range` captures the one subtlety (IPv4 networks of /30 and shorter lose their first and last addresses, /31 and /32 do not). `ipaddress.ip_interface` accepts an address with a prefix, such as `192.168.1.23/26`, and remembers both the address and the network; [Addressing and subnetting](#addressing) explains the maths later. `collapse_addresses` in the standard library merges neighbouring networks into the shortest list that covers the same addresses; `summarize` uses it.",
      "line": 1297
     },
     {
@@ -2068,6 +2088,11 @@
      },
      "code": "import pytest\n\nfrom ipcalc import contains, describe, split, summarize\n\n\ndef test_describe_slash26():\n    info = describe(\"192.168.1.23/26\")\n    assert info[\"network\"] == \"192.168.1.0\"\n    assert info[\"broadcast\"] == \"192.168.1.63\"\n    assert info[\"usable\"] == 62\n\n\n@pytest.mark.parametrize(\"text, usable\", [(\"10.0.0.0/31\", 2), (\"10.0.0.7/32\", 1), (\"10.0.0.0/30\", 2)])\ndef test_small_networks(text, usable):\n    assert describe(text)[\"usable\"] == usable\n\n\ndef test_split():\n    assert split(\"192.168.1.0/24\", 26)[-1] == \"192.168.1.192/26\"\n\n\ndef test_split_rejects_shorter_prefix():\n    with pytest.raises(ValueError, match=\"shorter\"):\n        split(\"192.168.1.0/24\", 16)\n\n\ndef test_contains():\n    assert contains(\"10.0.0.0/8\", \"10.200.3.4\")\n    assert not contains(\"10.0.0.0/8\", \"11.0.0.1\")\n\n\ndef test_summarize_merges_neighbours():\n    assert summarize([\"192.168.0.0/24\", \"192.168.1.0/24\"]) == [\"192.168.0.0/23\"]\n\n\ndef test_bad_input_names_the_text():\n    with pytest.raises(ValueError, match=\"192.168.1.256\"):\n        describe(\"192.168.1.256/24\")",
      "line": 1665
+    },
+    {
+     "t": "p",
+     "text": "`capsys` is a pytest fixture: pytest passes it into any test that names it, and `capsys.readouterr()` returns what the test printed to stdout and stderr, so the test can check the table without a terminal.",
+     "line": 1
     },
     {
      "t": "code",
@@ -2212,7 +2237,7 @@
     }
    ],
    "gotchas": [
-    "Circular imports (a imports b, b imports a) fail with \"cannot import name ... partially initialized module\". Move the shared code to a third module, or import inside the function that needs it."
+    "Circular imports (a imports b, b imports a) fail with \"cannot import name ... partially initialised module\". Move the shared code to a third module, or import inside the function that needs it."
    ],
    "notes": [],
    "line": 115,
@@ -2414,7 +2439,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [Classes and objects](#py-oop) shows how to model hosts, ports and networks as types with behavior, so the tools you have built can share one clear object model.",
+   "text": "Next: [Classes and objects](#py-oop) shows how to model hosts, ports and networks as types with behaviour, so the tools you have built can share one clear object model.",
    "line": 1751
   }
  ],

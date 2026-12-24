@@ -18,7 +18,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Until now your Python programs lived inside themselves: the data was a string or a list in the source. Real tools read files, accept data from other programs and leave results where the next program can pick them up. This chapter connects Python to the outside world with the same model you learned in [Streams, redirection and pipes](#pipes): a program reads one stream, writes another, and reports problems separately. You will learn files, paths, CSV, JSON, dates and regular expressions, then turn `loganalyzer.py` into a command you can drop into a pipeline.",
+   "text": "[Python Data Structures](#py-data) ended with `loganalyzer.py`, which counted records from a sample string inside the program. A tool on your Mac has to open a real file, or read the same lines from a pipe, and leave a report that the next command can use. This chapter connects Python to that outside world with the model from [Streams, redirection and pipes](#pipes): a program reads one stream, writes another, and reports problems separately. You will learn files, paths, CSV, JSON, dates and regular expressions, then turn `loganalyzer.py` into a command you can drop into a pipeline.",
    "line": 14
   },
   {
@@ -28,7 +28,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The Python in this page runs in your browser, which has no access to your real files. Examples therefore use `io.StringIO`, an in-memory object that behaves exactly like an open file, and temporary directories that vanish when the block ends. The code is identical to what you write for real files; only the source of the data differs. Snippets that need your real machine are marked `python` or `file` and are meant for PyCharm and Terminal.",
+     "text": "The Python in this page runs in your browser, which has no access to your real files. Examples therefore use `io.StringIO`, an in-memory object that behaves exactly like an open file, and temporary folders that vanish when the block ends. The code is identical to what you write for real files; only the source of the data differs. Snippets that need your real machine are marked `python` or `file` and are meant for PyCharm and Terminal.",
      "line": 1
     }
    ],
@@ -244,6 +244,11 @@
    "line": 135
   },
   {
+   "t": "p",
+   "text": "The five ways to read and move inside a file are `read`, `readline`, `write`, `seek` and `io.StringIO`. Their cards, with the position rules and the pipe example, are in [Reading files](#py-files/ref-reading).",
+   "line": 1
+  },
+  {
    "t": "h",
    "level": 3,
    "text": "Writing",
@@ -279,7 +284,7 @@
   },
   {
    "t": "p",
-   "text": "A computer stores bytes; a `str` holds characters. An **encoding** is the rule that maps one to the other. **UTF-8** is the standard: ASCII characters take one byte, others take two to four. Mixing the two is the source of the classic `UnicodeDecodeError`.",
+   "text": "[Python basics](#py-basics/bytes) explained bytes, `str`, encodings and UTF-8. A file adds three things the earlier chapter did not need: the wrong codec, the `errors=` choices when a file is not clean UTF-8, and line endings. Mixing the two is the source of the classic `UnicodeDecodeError`.",
    "line": 281
   },
   {
@@ -292,7 +297,12 @@
   },
   {
    "t": "p",
-   "text": "`errors=\"replace\"` substitutes a placeholder for undecodable bytes, `errors=\"ignore\"` drops them, and `errors=\"backslashreplace\"` shows them as escapes. For a log from the wild, `open(path, encoding=\"utf-8\", errors=\"replace\")` keeps one bad byte from killing the whole run. Use binary mode (`\"rb\"`) when the file is not text at all, such as an image, a pcap, or a `struct`-packed header ([Computers](#computers)).",
+   "line": 1,
+   "text": "The program uses `try` and `except`, which [Errors and debugging](#py-errors) explains in full. For now: the indented lines under `try` run, and if they raise the named exception, Python jumps to the `except` block instead of stopping the program. `UnicodeDecodeError` is the exception raised when bytes do not fit the encoding you named."
+  },
+  {
+   "t": "p",
+   "text": "`errors=\"replace\"` substitutes a placeholder for undecodable bytes, `errors=\"ignore\"` drops them, and `errors=\"backslashreplace\"` shows them as escapes. For a log from the wild, `open(path, encoding=\"utf-8\", errors=\"replace\")` keeps one bad byte from killing the whole run. Use binary mode (`\"rb\"`) when the file is not text at all, such as an image. Binary files have no encoding to choose.",
    "line": 305
   },
   {
@@ -418,6 +428,11 @@
    "line": 462
   },
   {
+   "t": "p",
+   "text": "`Path` joins and splits a path, `read_text` and `write_text` handle a small file in one call, `glob` and `rglob` find names, and `mkdir` creates folders. The cards are in [Paths](#py-files/ref-paths).",
+   "line": 1
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "CSV",
@@ -483,6 +498,11 @@
    "line": 592
   },
   {
+   "t": "p",
+   "text": "`csv.reader` and `csv.DictReader` read rows, and `csv.writer` and `csv.DictWriter` write them, quoting any field that needs it. Open the file with `newline=\"\"`. The cards are in [CSV](#py-files/ref-csv).",
+   "line": 1
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "JSON",
@@ -491,7 +511,7 @@
   },
   {
    "t": "p",
-   "text": "**JSON** is the lingua franca of APIs and config files, and it maps directly onto lists, dicts, strings, numbers, booleans and `None`.",
+   "text": "[Python data structures](#py-data/json-shaped) showed JSON as lists and dicts. **JSON** is the text format of APIs and config files, and it maps directly onto lists, dicts, strings, numbers, booleans and `None`.",
    "line": 596
   },
   {
@@ -506,6 +526,11 @@
    "t": "p",
    "text": "Two details bite. JSON has no tuples or sets, so `dumps` turns a tuple into a list and refuses a set unless you pass `default=`. And JSON object keys are always strings, so `{1: \"a\"}` round-trips as `{\"1\": \"a\"}`.",
    "line": 709
+  },
+  {
+   "t": "p",
+   "text": "`json.loads` and `json.dumps` convert between text and Python objects; `json.load` and `json.dump` do the same with an open file. The cards are in [JSON](#py-files/ref-json).",
+   "line": 1
   },
   {
    "t": "h",
@@ -564,6 +589,11 @@
    "line": 809
   },
   {
+   "t": "p",
+   "text": "`strptime` reads a timestamp, `strftime` writes one, and a `timedelta` is the span between two of them. The cards are in [Dates and times](#py-files/ref-datetime).",
+   "line": 1
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Regular expressions with re",
@@ -572,7 +602,7 @@
   },
   {
    "t": "p",
-   "text": "A **regular expression** (regex) describes a pattern of text. You met the idea in `grep` and `sed` ([Text processing](#text)). Python's `re` module uses the Perl-style dialect (the one `grep -P` would give you, but not macOS's `grep`), which supports lazy quantifiers, named groups and lookahead. Start every pattern with the letter `r` (a **raw string**) so Python does not interpret backslashes before the regex engine sees them.",
+   "text": "A **regular expression** (regex) describes a pattern of text. You met the pieces in `grep` and `sed` ([Text processing](#text/regex)): the dot, the classes, the anchors and the greedy quantifiers. Python's `re` module uses the Perl-style dialect (the one `grep -P` would give you, but not macOS's `grep`). The rows that are new here are the lazy quantifiers, the named groups `(?P<name>...)` and the lookaheads. Start every pattern with the letter `r` (a **raw string**) so Python does not interpret backslashes before the regex engine sees them.",
    "line": 813
   },
   {
@@ -810,6 +840,11 @@
    "line": 1126
   },
   {
+   "t": "p",
+   "text": "The functions used above are `search`, `match`, `fullmatch`, `findall`, `finditer`, `sub`, `split` and `compile`. Each returns a match, a list or a new string, and `search` returns `None` when nothing matches. The cards are in [Regular expression functions](#py-files/ref-substitution-and-splitting).",
+   "line": 1
+  },
+  {
    "t": "h",
    "level": 3,
    "text": "Common regex mistakes",
@@ -879,7 +914,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "A good citizen in the shell",
+   "text": "Reading stdin, writing stdout: a good citizen in the shell",
    "id": "citizen",
    "line": 1159
   },
@@ -1060,7 +1095,7 @@
   },
   {
    "t": "p",
-   "text": "Python can also drive the commands from the earlier chapters. `subprocess.run` starts a program, waits, and hands back its output and exit status. This needs a real machine, so these are `python` blocks for PyCharm.",
+   "text": "Python can also start the commands you already run by hand. The program below uses `ping` and `ps`, which you have run, and `dig`, which you have seen by name; [DNS](#dns) explains `dig` later. `subprocess.run` starts a program, waits, and hands back its output and exit status. This needs a real machine, so these are `python` blocks for PyCharm.",
    "line": 1255
   },
   {
@@ -1379,7 +1414,8 @@
    ],
    "hints": [
     "First find everything that looks like an address: four groups of one to three digits.",
-    "Then let `ipaddress.IPv4Address` decide. It raises `ValueError` for 999."
+    "Then let `ipaddress.IPv4Address` decide. It raises `ValueError` for 999.",
+    "A call that may fail can sit in `try`, with `except ValueError:` for the addresses that `ipaddress.IPv4Address` rejects. The solution uses that pair; [Errors and debugging](#py-errors) explains it."
    ],
    "solution": "import re, ipaddress\n\ndef extract_ips(text):\n    found = []\n    for cand in re.findall(r\"\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b\", text):\n        try:\n            ipaddress.IPv4Address(cand)\n        except ValueError:\n            continue\n        if cand not in found:\n            found.append(cand)\n    return found",
    "why": [
@@ -1417,7 +1453,7 @@
    "why": [
     {
      "t": "p",
-     "text": "Iterating `sys.stdin` gives lines lazily, `split()[8]` is `awk '{print $9}'` (fields are 0-based in Python), and `Counter` plus `sorted` replaces `sort | uniq -c`. The program uses no filename, so it works on a pipe or a redirected file.",
+     "text": "Iterating `sys.stdin` gives lines lazily, `split()[8]` is `awk '{print $9}'` (fields are 0-based in Python), and `Counter` plus `sorted` replaces `sort | uniq -c`. The program uses no file name, so it works on a pipe or a redirected file.",
      "line": 1
     }
    ],
@@ -2020,7 +2056,7 @@
     }
    ],
    "gotchas": [
-    "A function that takes a file object (not a filename) works with real files and StringIO alike. Design your parsers that way."
+    "A function that takes a file object (not a file name) works with real files and StringIO alike. Design your parsers that way."
    ],
    "notes": [],
    "line": 220
