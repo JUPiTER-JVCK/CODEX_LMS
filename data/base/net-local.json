@@ -17,7 +17,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Before you probe the internet, learn what your own Mac already knows about its network. macOS keeps that knowledge in several places that use different vocabulary: the kernel knows *interfaces* and *routes*, the system configuration database knows *services* and *resolvers*, and the Wi-Fi stack knows *radios*. In this chapter you will read each of those views with read-only commands, learn which command answers which question, and finish by building `netinfo.zsh`, a one-screen report, and the first version of `lan-inventory`, a CSV of every device your Mac has recently talked to.",
+   "text": "[Addressing & Subnetting](#addressing) did the arithmetic of addresses, masks and prefixes. Before you probe the internet, learn what your own Mac already knows about its network, including the mask and prefix that belong to it. macOS keeps that knowledge in several places that use different vocabulary: the kernel knows *interfaces* and *routes*, the system configuration database knows *services* and *resolvers*, and the Wi-Fi stack knows *radios*. In this chapter you will read each of those views with read-only commands, learn which command answers which question, and finish by building `netinfo.zsh`, a one-screen report, and the first version of `lan-inventory`, a CSV of every device your Mac has recently talked to.",
    "line": 13
   },
   {
@@ -27,7 +27,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Every command in this chapter only displays information, except the few marked `WARN`. Run them on your own Mac as you read. The `term sim` blocks run against the practice lab's canned network (`192.168.1.0/24`, your Mac is `192.168.1.23`), so their output is fixed; the `term sample` blocks show typical output from a real Mac, and yours will differ in addresses, interface numbers and extra lines.",
+     "text": "Every command in this chapter only displays information, except the few that carry a warning. Run them on your own Mac as you read. The practice terminal uses a fixed lab network (`192.168.1.0/24`, your Mac is `192.168.1.23`), so its output does not change. Sample output from a real Mac will differ in addresses, interface numbers and extra lines.",
      "line": 1
     }
    ],
@@ -36,7 +36,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Four names for the same thing",
+   "text": "Port, device, service: four names for one connection",
    "id": "names",
    "line": 18
   },
@@ -280,7 +280,7 @@
     ],
     [
      "`inet6 2001:db8:...`",
-     "A global address. `autoconf` means it was built from a router advertisement (SLAAC); `temporary` marks a short-lived privacy address; `deprecated` means it still works for existing connections but will not be chosen for new ones."
+     "A global address. `autoconf` means it was built from a router advertisement (SLAAC, stateless address autoconfiguration: the host forms the address from the prefix the router announces); `temporary` marks a short-lived privacy address; `deprecated` means it still works for existing connections but will not be chosen for new ones."
     ],
     [
      "`nd6 options`",
@@ -312,8 +312,8 @@
   },
   {
    "t": "p",
-   "text": "A modern Mac lists a dozen interfaces. Most are not your connection to the internet.",
-   "line": 133
+   "text": "A modern Mac lists a dozen interfaces. Most are not your connection to the internet. A **VPN** (virtual private network) is a tunnel that carries packets inside another connection, often encrypted. It usually appears as a `utun` interface. iCloud Private Relay, Tailscale and WireGuard are products that also create `utun` interfaces. [VPNs and Tunnels](#vpn) explains a VPN later.",
+   "line": 120
   },
   {
    "t": "table",
@@ -838,6 +838,10 @@
      "Interface-scoped route"
     ],
     [
+     "`i`",
+     "The route holds a reference to the interface"
+    ],
+    [
      "`b`",
      "Broadcast"
     ],
@@ -852,6 +856,10 @@
     [
      "`R`",
      "Reject: packets to this destination are refused with an error"
+    ],
+    [
+     "`r`",
+     "The host is a default router"
     ],
     [
      "`B`",
@@ -872,7 +880,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "More than one service can be connected at once (Wi-Fi and Ethernet, or a VPN). macOS picks the **primary** service by service order, and sets the default route through it. `networksetup -listnetworkserviceorder` shows the order, and `scutil --nwi` (\"network wide information\") shows which interface is currently primary for IPv4 and IPv6. When a full-tunnel VPN connects, it replaces the default route so that all traffic goes through the tunnel; split-tunnel VPNs add specific routes instead.",
+     "text": "More than one service can be connected at once (Wi-Fi and Ethernet, or a VPN). macOS picks the **primary** service by service order, and sets the default route through it. `networksetup -listnetworkserviceorder` shows the order, and `scutil --nwi` (\"network wide information\") shows which interface is currently primary for IPv4 and IPv6. When a full-tunnel VPN connects (one that sends every packet through the tunnel), it replaces the default route; a split-tunnel VPN adds specific routes instead, so some destinations use the tunnel and others do not.",
      "line": 1
     }
    ],
@@ -1041,7 +1049,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`netstat` is four tools sharing one name; the flags pick which. `-r` prints the routing table (`-n` keeps it numeric), with an IPv4 section (`Internet:`) and an IPv6 section (`Internet6:`). `-i` prints a per-interface table of packets, errors and collisions since boot. `-s` prints per-protocol statistics (TCP retransmissions, ICMP counts, IP fragments). `-a` prints sockets, covered in [Ports and services](#ports).",
+     "text": "`netstat` is four tools sharing one name; the flags pick which. `-r` prints the routing table (`-n` keeps it numeric), with an IPv4 section (`Internet:`) and an IPv6 section (`Internet6:`). `-i` prints a per-interface table of packets, errors and collisions since boot. `-s` prints per-protocol statistics (TCP retransmissions, ICMP counts, IP fragments). `-a` prints sockets, covered in [Ports and Sockets](#ports).",
      "line": 1
     },
     {
@@ -1309,6 +1317,11 @@
    "line": 460
   },
   {
+   "t": "p",
+   "text": "Resolver `#1` is the one DHCP named. Resolver `#2`, with `mdns`, is multicast DNS: names ending in `.local` are asked of the local network, not of the DNS server. A per-domain resolver is a separate entry that answers only for one domain. [DNS](#dns) explains both.",
+   "line": 462
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Neighbours: the ARP and NDP caches",
@@ -1432,7 +1445,7 @@
     },
     {
      "kind": "pipe",
-     "desc": "Count the neighbors your Mac currently knows",
+     "desc": "Count the neighbours your Mac currently knows",
      "code": "arp -an | grep -vc incomplete",
      "out": "",
      "anat": [
@@ -1572,7 +1585,7 @@
   },
   {
    "t": "p",
-   "text": "Three more tools complete the picture. They are descriptive rather than diagnostic, but you will meet their output often.",
+   "text": "Three more tools complete the picture. They are descriptive rather than diagnostic, but you will meet their output often. `system_profiler SPNetworkDataType` prints the Mac's network inventory: every service, its addresses, DNS and proxy settings, and the Wi-Fi radio. `wdutil` shows Wi-Fi diagnostics such as signal, noise, rate and channel. `nettop` shows live network use for each program. The cards stand in [Command reference](#net-local/ref-hardware).",
    "line": 537
   },
   {
@@ -1763,7 +1776,7 @@
      "children": []
     },
     {
-     "text": "**Treating `169.254.x.x` as an address.** It means DHCP failed and the Mac assigned itself a link-local address. See [Troubleshooting](#troubleshoot).",
+     "text": "**Treating `169.254.x.x` as an address.** It means DHCP failed and the Mac assigned itself a link-local address. See [Troubleshooting a Network](#troubleshoot).",
      "children": []
     },
     {
@@ -2296,7 +2309,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "You will build two small tools. `netinfo.zsh` prints a clean table of your own network facts. `lan-inventory.zsh` turns the ARP cache into a CSV file. Both grow in later chapters: [Reachability and path](#net-reach) adds timing, [Scanning with Nmap](#nmap/ports-pr-lan-inventory-your-network-as-a-csv) adds scanning.",
+     "text": "You will build two small tools. `netinfo.zsh` prints a clean table of your own network facts. `lan-inventory.zsh` turns the ARP cache into a CSV file. Both grow in later chapters: [Reachability, Latency & Path](#net-reach) adds timing, [Scanning with Nmap](#nmap/ports-pr-lan-inventory-your-network-as-a-csv) adds scanning.",
      "line": 857
     },
     {
@@ -2808,7 +2821,7 @@
   },
   {
    "t": "p",
-   "text": "You know what your Mac looks like from the inside. Continue to [Reachability and path](#net-reach), where you send packets out and measure how long they take and where they travel.",
+   "text": "You know what your Mac looks like from the inside. Continue to [Reachability, Latency & Path](#net-reach), where you send packets out and measure how long they take and where they travel.",
    "line": 956
   }
  ],

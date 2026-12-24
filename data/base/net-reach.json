@@ -171,7 +171,7 @@
      "children": []
     },
     {
-     "text": "**stddev** is the standard deviation of the RTTs, which you can read as a rough **jitter**. Linux calls the same field `mdev`.",
+     "text": "**stddev** is the standard deviation of the RTTs: how far the times spread from the average. You can read it as a rough **jitter**. Linux calls the same field `mdev`.",
      "children": []
     }
    ],
@@ -179,7 +179,7 @@
   },
   {
    "t": "p",
-   "text": "When there is no answer, macOS prints `Request timeout for icmp_seq 5` and the probe counts as lost. Hosts can drop ICMP on purpose; firewalls and cloud hosts often do. A ping that fails does not prove the host is down. Confirm with a TCP test such as `nc -z -w 3 host 443` or `curl -sI host`, covered in [Ports and services](#ports).",
+   "text": "When there is no answer, macOS prints `Request timeout for icmp_seq 5` and the probe counts as lost. Hosts can drop ICMP on purpose; firewalls and cloud hosts often do. A ping that fails does not prove the host is down. Confirm with a TCP test such as `nc -z -w 3 host 443` (`nc` opens a connection to a port) or `curl -sI host`, covered in [Ports and Sockets](#ports).",
    "line": 74
   },
   {
@@ -388,7 +388,7 @@
   },
   {
    "t": "p",
-   "text": "These four words are often mixed up. They are independent, and a connection can be good at one and poor at another.",
+   "text": "[How Networks Work](#networks/performance) named these four words. They are often mixed up. They are independent, and a connection can be good at one and poor at another.",
    "line": 145
   },
   {
@@ -582,7 +582,7 @@
   },
   {
    "t": "p",
-   "text": "A side effect is useful: every host that answered is now in your ARP cache, so `arp -an` immediately after the sweep lists devices that did not answer ping but did answer ARP (many phones and printers block ICMP and still answer ARP). That is the idea behind `lan-inventory`, which you started in [See your own network](#net-local).",
+   "text": "A side effect is useful: every host that answered is now in your ARP cache, so `arp -an` immediately after the sweep lists devices that did not answer ping but did answer ARP (many phones and printers block ICMP and still answer ARP). That is the idea behind `lan-inventory`, which you started in [See Your Own Network](#net-local).",
    "line": 225
   },
   {
@@ -607,7 +607,7 @@
   },
   {
    "t": "p",
-   "text": "Every IP packet has a **TTL** (time to live) field. Each router decrements it by one and drops the packet when it reaches zero, sending back an ICMP *time exceeded* message from its own address. The design protects against routing loops. `traceroute` turns the safety mechanism into a map by sending probes with TTL 1, 2, 3 and so on, and collecting the replies.",
+   "text": "Each IP packet carries a TTL, the hop counter [How Networks Work](#networks/time-to-live) introduced. `traceroute` turns that counter into a map by sending probes with TTL 1, 2, 3 and so on, and collecting the replies.",
    "line": 232
   },
   {
@@ -658,7 +658,7 @@
      "children": []
     },
     {
-     "text": "**Hop 6 jumps from 11 ms to 96 ms and stays high through the destination.** A *persistent* jump marks a long link (a transatlantic hop, a congested peering point). A spike at one hop that disappears at the next means that router was slow to *answer* ICMP, not slow to *forward*.",
+     "text": "**Hop 6 jumps from 11 ms to 96 ms and stays high through the destination.** A *persistent* jump marks a long link (a transatlantic hop, a congested peering point (where two networks exchange traffic)). A spike at one hop that disappears at the next means that router was slow to *answer* ICMP, not slow to *forward*.",
      "children": []
     },
     {
@@ -863,7 +863,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`mtr` opens raw sockets, so it must run as root: `sudo mtr ...`. Homebrew installs it into `/opt/homebrew/sbin`, which `brew shellenv` adds to your `PATH` (see [Setup](#setup)). If `sudo mtr` says command not found, `sudo` is using a restricted path; run it with the full path, `sudo /opt/homebrew/sbin/mtr ...`.",
+     "text": "`mtr` opens raw sockets (sockets that send packets the program builds itself, which an ordinary program may not do), so it must run as root: `sudo mtr ...`. Homebrew installs it into `/opt/homebrew/sbin`, which `brew shellenv` adds to your `PATH` (see [Setup](#setup)). If `sudo mtr` says command not found, `sudo` is using a restricted path; run it with the full path, `sudo /opt/homebrew/sbin/mtr ...`.",
      "line": 1
     }
    ],
@@ -1046,7 +1046,7 @@
   },
   {
    "t": "p",
-   "text": "Every link has a **maximum transmission unit (MTU)**, the largest IP packet it carries. Ethernet and normal Wi-Fi carry 1500 bytes, and a LAN set up for jumbo frames up to 9000. VPNs, PPPoE (a common DSL encapsulation) and tunnels add headers and therefore have smaller MTUs (1492, 1420, 1380 are common). If a packet is larger than a link's MTU, a router either **fragments** it into pieces or, if the packet has the **Don't Fragment (DF)** bit set, drops it and sends back ICMP type 3 code 4 (*fragmentation needed*) with the MTU it could take. TCP sets DF on its segments and relies on those ICMP messages to learn the **path MTU**. Firewalls that drop all ICMP break that mechanism, and large transfers then stall while small ones work: the \"MTU black hole\".",
+   "text": "Every link has a **maximum transmission unit (MTU)**, the largest IP packet it carries. Ethernet and normal Wi-Fi carry 1500 bytes, and a LAN set up for jumbo frames up to 9000. VPNs ([See Your Own Network](#net-local) named the tunnel), PPPoE (a common DSL encapsulation) and other tunnels add headers and therefore have smaller MTUs (1492, 1420, 1380 are common). If a packet is larger than a link's MTU, a router either **fragments** it into pieces or, if the packet has the **Don't Fragment (DF)** bit set, drops it and sends back ICMP type 3 code 4 (*fragmentation needed*) with the MTU it could take. TCP sets DF on its segments and relies on those ICMP messages to learn the **path MTU**. Firewalls that drop all ICMP break that mechanism, and large transfers then stall while small ones work: the \"MTU black hole\".",
    "line": 400
   },
   {
@@ -1528,7 +1528,7 @@
    "why": [
     {
      "t": "p",
-     "text": "Persistent increases that carry through to the destination reflect real delay on the path. A spike at a single hop that disappears afterwards is router control-plane delay. Silence is not loss unless it continues to the end.",
+     "text": "Persistent increases that carry through to the destination reflect real delay on the path. A spike at a single hop that disappears afterwards is router control-plane delay: the router was slow to answer, not slow to forward. Silence is not loss unless it continues to the end.",
      "line": 1
     }
    ],
