@@ -4,7 +4,7 @@
  "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
  "part": "code",
  "num": "",
- "time": 140,
+ "time": 142,
  "level": "core",
  "goals": [
   "Explain what import does, where Python looks for modules, and fix ModuleNotFoundError and shadowing",
@@ -14,11 +14,23 @@
   "Write command-line tools with argparse: arguments, types, choices, flags, subcommands, exit codes",
   "Turn a subnet calculator into an installable package with its own command and tests"
  ],
+ "needs": [
+  "py-start",
+  "py-flow",
+  "py-errors"
+ ],
+ "summary": [
+  "A module is one Python file. A package is a folder of modules. `import` looks in `sys.modules`, then along `sys.path`.",
+  "A virtual environment keeps one project's packages apart from the rest of the Mac. Homebrew's Python refuses a global `pip install` under PEP 668.",
+  "`argparse` turns the words of a command line into named values, options and subcommands, and writes the help and the errors.",
+  "`pip install -e .` reads `pyproject.toml` and puts a command on the environment's `PATH`, so the package can be run from any folder.",
+  "The standard library is the first place to look before installing anything: it is already there, documented and stable."
+ ],
  "file": "26-py-modules.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "A script that lives in one file stops scaling at a few hundred lines, and a tool that only you can run from one folder is not much of a tool. This chapter covers the machinery that fixes both: modules and packages for structure, virtual environments for dependencies, `argparse` for the command line, and `pip install -e .` for turning a folder into a command on your `PATH`. You will finish by turning the subnet calculator from [Python Control Flow](#py-flow) into a package with subcommands and tests.",
+   "text": "The tested parser in [Errors, Debugging & Testing](#py-errors) is still one file, run from one folder. A script that lives in one file stops scaling at a few hundred lines, and a tool that only you can run from one folder is not much of a tool. This chapter covers the machinery that fixes both: modules and packages for structure, virtual environments for dependencies, `argparse` for the command line, and `pip install -e .` for turning a folder into a command on your `PATH`. You will finish by turning the subnet calculator from [Python Control Flow](#py-flow) into a package with subcommands and tests.",
    "line": 14
   },
   {
@@ -28,7 +40,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Create `~/lab/modules/` and open it in PyCharm (File, Open). Most code below is meant to be typed into files there. The runnable blocks build their files in a temporary directory that disappears when they end, so they are safe to edit and run again.",
+     "text": "Create `~/lab/modules/` and open it in PyCharm (File, Open). Most code below is meant to be typed into files there. The runnable blocks build their files in a temporary folder that disappears when they end, so they are safe to edit and run again.",
      "line": 1
     }
    ],
@@ -179,147 +191,9 @@
    "line": 89
   },
   {
-   "t": "cmd",
-   "name": "import (Python)",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Load a module (once) and bind its name in the current namespace.",
-   "syntax": "import module [as alias]    |    import package.sub [as alias]",
-   "how": [
-    {
-     "t": "p",
-     "text": "The statement follows the five steps above: check `sys.modules`, find, create, execute, bind. `import a.b` imports `a`, then `a.b`, and binds only the name `a`; use `import a.b as ab` to bind the submodule directly. `as` renames only in your namespace and does not change `module.__name__`. Names inside the module are reached with a dot: `module.name`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "modules",
-    "namespace"
-   ],
-   "see": [
-    "from ... import",
-    "sys.path"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Import, rename and inspect",
-     "code": "import math as m\nimport os.path\nprint(m.sqrt(49), m.__name__)\nprint(os.path.basename(\"/etc/hosts\"))",
-     "out": "7.0 math\nhosts",
-     "anat": null,
-     "line": 101
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print where a module comes from, for any module on the machine",
-     "code": "python3 -c 'import sys, json; print(json.__file__)' | sed 's#/[^/]*$##'",
-     "out": "",
-     "anat": null,
-     "line": 109
-    }
-   ],
-   "gotchas": [
-    "`import x` never re-reads the file. After editing a module in the REPL you need `importlib.reload(x)` or a fresh interpreter."
-   ],
-   "notes": [],
-   "line": 92,
-   "id": "py-import"
-  },
-  {
-   "t": "cmd",
-   "name": "from ... import",
-   "cat": "py-lang",
-   "os": "py",
-   "sum": "Import selected names from a module directly into the current namespace.",
-   "syntax": "from module import name [as alias], name2 ...    |    from . import sibling    |    from .mod import name",
-   "how": [
-    {
-     "t": "p",
-     "text": "Runs the same import machinery, then copies the chosen **names** into your namespace. The copy is a binding to the same object, so a function imported this way is the module's function, but a later reassignment of the module's variable is not seen by your name. Leading dots make a **relative import**: `.` is the current package, `..` its parent. Relative imports only work inside a package that was started with `-m` or imported by something else. `from module import *` imports every public name (or those listed in the module's `__all__`). It hides where names come from and can overwrite your own; use it only in the REPL.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "modules",
-    "namespace"
-   ],
-   "see": [
-    "import (Python)",
-    "sys.path"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Import names, not the module",
-     "code": "from math import sqrt, pi as PI\nfrom collections import Counter\nprint(sqrt(16), round(PI, 4), Counter(\"aab\").most_common(1))",
-     "out": "4.0 3.1416 [('a', 2)]",
-     "anat": null,
-     "line": 125
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count lines by their first field using a name imported from collections",
-     "code": "printf 'a 1\\nb 2\\na 3\\n' | python3 -c 'import sys; from collections import Counter; print(Counter(l.split()[0] for l in sys.stdin))'",
-     "out": "",
-     "anat": null,
-     "line": 131
-    }
-   ],
-   "gotchas": [
-    "Circular imports (a imports b, b imports a) fail with \"cannot import name ... partially initialized module\". Move the shared code to a third module, or import inside the function that needs it."
-   ],
-   "notes": [],
-   "line": 115,
-   "id": "py-from-import"
-  },
-  {
-   "t": "cmd",
-   "name": "sys.path",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "The list of directories Python searches when you import a module.",
-   "syntax": "sys.path -> list[str]",
-   "how": [
-    {
-     "t": "p",
-     "text": "Built at start-up from the script's directory, `PYTHONPATH`, the standard library locations and `site-packages`. It is a normal list: `sys.path.insert(0, folder)` takes effect immediately for later imports. Inside a virtual environment its `site-packages` is the environment's own. Prefer installing your project (`pip install -e .`) over editing `sys.path` in code.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "modules",
-    "imports"
-   ],
-   "see": [
-    "import (Python)",
-    "python3"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "The first entries decide who wins",
-     "code": "import sys\nprint(type(sys.path).__name__, len(sys.path) >= 3)\nsys.path.insert(0, \"/tmp/mycode\")\nprint(sys.path[0])",
-     "out": "list True\n/tmp/mycode",
-     "anat": null,
-     "line": 145
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the site-packages folders as seen by this interpreter, one per line",
-     "code": "python3 -c 'import sys; print(*[p for p in sys.path if \"site-packages\" in p], sep=\"\\n\")'",
-     "out": "",
-     "anat": null,
-     "line": 153
-    }
-   ],
-   "gotchas": [
-    "Setting `PYTHONPATH` in `~/.zshrc` affects every Python you run, including tools Homebrew installed. Set it per command instead: `PYTHONPATH=src python3 -m pytest`."
-   ],
-   "notes": [],
-   "line": 137
+   "t": "p",
+   "text": "`import name` loads a module, `from module import name` binds one name from it, and `sys.path` is the list of folders Python searches. The cards are in [Import](#py-modules/ref-where-python-looks-sys-path).",
+   "line": 1
   },
   {
    "t": "h",
@@ -444,12 +318,12 @@
    "attrs": {
     "sample": true
    },
-   "code": "$ cd ~/lab/modules && python3 -m venv .venv\n$ ls .venv\nbin  include  lib  pyvenv.cfg\n$ cat .venv/pyvenv.cfg\nhome = /opt/homebrew/opt/python@3.15/bin\ninclude-system-site-packages = false\nversion = 3.15.2\nexecutable = /opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15\ncommand = /opt/homebrew/opt/python@3.15/bin/python3.15 -m venv /Users/you/lab/modules/.venv\n$ ls -l .venv/bin/python3\nlrwxr-xr-x  1 you  staff  44 Oct  8 09:12 .venv/bin/python3 -> /opt/homebrew/opt/python@3.15/bin/python3.15",
+   "code": "$ cd ~/lab/modules && python3 -m venv .venv\n$ ls .venv\nbin  include  lib  pyvenv.cfg\n$ cat .venv/pyvenv.cfg\nhome = /opt/homebrew/opt/python@3.15/bin\ninclude-system-site-packages = false\nversion = 3.15.2\nexecutable = /opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15\ncommand = /opt/homebrew/opt/python@3.15/bin/python3.15 -m venv /Users/you/lab/modules/.venv\n$ ls -l .venv/bin/python3*\nlrwxr-xr-x  1 you  staff  10 Oct  8 09:12 .venv/bin/python3 -> python3.15\nlrwxr-xr-x  1 you  staff  44 Oct  8 09:12 .venv/bin/python3.15 -> /opt/homebrew/opt/python@3.15/bin/python3.15",
    "line": 248
   },
   {
    "t": "p",
-   "text": "The environment is small: `bin/python3` is a symlink to the real interpreter, and `lib/python3.15/site-packages` starts empty. When that interpreter starts, it finds `pyvenv.cfg` next to its own `bin` folder, notices it is inside an environment, and puts that environment's `site-packages` into `sys.path` in place of the global one.",
+   "text": "The environment is small: `bin/python3` is a symlink to `bin/python3.15` in the same folder, and `bin/python3.15` is a symlink to the real interpreter. `lib/python3.15/site-packages` starts empty. When that interpreter starts, it finds `pyvenv.cfg` next to its own `bin` folder, notices it is inside an environment, and puts that environment's `site-packages` into `sys.path` in place of the global one.",
    "line": 262
   },
   {
@@ -529,7 +403,7 @@
   },
   {
    "t": "p",
-   "text": "The Python Package Index (PyPI) hosts third-party packages. `pip` downloads the newest version that fits your Python and the version rules you give it, installs its dependencies, and records metadata so it can list and remove them later. These are the packages this book uses:",
+   "text": "The Python Package Index (PyPI) hosts third-party packages. `pip` downloads the newest version that fits your Python and the version rules you give it, installs its dependencies, and records metadata so it can list and remove them later. This book installs or names these packages. Two of them are only named here: `typer` appears only in this table, and `dnspython` is named once more, in [Python for Networking](#py-net):",
    "line": 295
   },
   {
@@ -548,7 +422,7 @@
     [
      "`rich`",
      "`rich`",
-     "colored tables, progress bars, tracebacks in the terminal"
+     "coloured tables, progress bars, tracebacks in the terminal"
     ],
     [
      "`typer`",
@@ -795,484 +669,6 @@
   {
    "t": "h",
    "level": 2,
-   "text": "A tour of the standard library",
-   "id": "stdlib",
-   "line": 392
-  },
-  {
-   "t": "p",
-   "text": "Python's standard library is a decision you make before you install anything: if the standard library solves a problem, use it, because it is already there, documented and stable. The tables below group the modules by job. The blocks between them run real examples. Skim the tables, run every block, and come back to the table when you need a tool.",
-   "line": 394
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Text and data formats",
-   "id": "text-and-data-formats",
-   "line": 396
-  },
-  {
-   "t": "table",
-   "head": [
-    "Module",
-    "Use it for",
-    "Typical call"
-   ],
-   "rows": [
-    [
-     "`re`",
-     "patterns in text",
-     "`re.search(r\"\\d+\", s)`"
-    ],
-    [
-     "`json`",
-     "JSON text to and from dicts and lists",
-     "`json.loads(s)`, `json.dumps(d, indent=2)`"
-    ],
-    [
-     "`csv`",
-     "comma-separated rows",
-     "`csv.DictReader(fh)`"
-    ],
-    [
-     "`textwrap`",
-     "wrap, indent, dedent text blocks",
-     "`textwrap.fill(s, 60)`"
-    ],
-    [
-     "`string`",
-     "character-class constants, `Template`",
-     "`string.hexdigits`"
-    ],
-    [
-     "`base64`",
-     "binary to text and back",
-     "`base64.b64encode(b\"hi\")`"
-    ],
-    [
-     "`struct`",
-     "pack and unpack binary fields (network headers)",
-     "`struct.unpack(\"!HH\", data)`"
-    ],
-    [
-     "`tomllib`",
-     "read TOML config files (3.11+)",
-     "`tomllib.loads(s)`"
-    ],
-    [
-     "`xml.etree.ElementTree`",
-     "read and build XML",
-     "`ET.fromstring(s)`"
-    ],
-    [
-     "`email`",
-     "parse and build mail messages and MIME",
-     "`email.message_from_string(s)`"
-    ]
-   ],
-   "title": "",
-   "line": 398
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "import re, json, csv, io, textwrap, string, base64, struct\n\nline = '192.0.2.7 - - [08/Oct/2026:09:14:08 +0000] \"GET /admin HTTP/1.1\" 404 512'\nprint(re.search(r'\"(\\w+) (\\S+) [^\"]*\" (\\d{3})', line).groups())\nprint(json.dumps({\"host\": \"web\", \"ports\": [80, 443]}, sort_keys=True))\nrows = list(csv.DictReader(io.StringIO(\"name,ip\\nweb,192.0.2.10\\ndb,192.0.2.20\\n\")))\nprint(rows[1][\"ip\"])\nprint(textwrap.fill(\"The quick brown fox jumps over the lazy dog. \" * 2, width=34))\nprint(string.hexdigits)\nprint(base64.b64encode(b\"user:secret\").decode())\nheader = struct.pack(\"!BBH\", 4, 0, 20)          # version/ihl, tos, total length, big-endian\nprint(header.hex(), struct.unpack(\"!BBH\", header))",
-   "line": 412,
-   "out": "('GET', '/admin', '404')\n{\"host\": \"web\", \"ports\": [80, 443]}\n192.0.2.20\nThe quick brown fox jumps over the\nlazy dog. The quick brown fox\njumps over the lazy dog.\n0123456789abcdefABCDEF\ndXNlcjpzZWNyZXQ=\n04000014 (4, 0, 20)"
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Numbers, randomness and statistics",
-   "id": "numbers-randomness-and-statistics",
-   "line": 438
-  },
-  {
-   "t": "table",
-   "head": [
-    "Module",
-    "Use it for",
-    "Typical call"
-   ],
-   "rows": [
-    [
-     "`math`",
-     "functions on floats and integers",
-     "`math.gcd(48, 36)`, `math.log2(x)`"
-    ],
-    [
-     "`random`",
-     "simulation, shuffling, sampling (not for secrets)",
-     "`random.choice(hosts)`"
-    ],
-    [
-     "`statistics`",
-     "mean, median, standard deviation",
-     "`statistics.median(rtts)`"
-    ],
-    [
-     "`decimal`, `fractions`",
-     "exact decimal and rational arithmetic",
-     "`Decimal(\"0.1\") + Decimal(\"0.2\")`"
-    ],
-    [
-     "`secrets`",
-     "unpredictable tokens and passwords",
-     "`secrets.token_hex(16)`"
-    ],
-    [
-     "`hashlib`",
-     "SHA-256, MD5 and other digests",
-     "`hashlib.sha256(data).hexdigest()`"
-    ],
-    [
-     "`hmac`",
-     "keyed message authentication",
-     "`hmac.new(key, msg, \"sha256\")`"
-    ],
-    [
-     "`uuid`",
-     "unique identifiers",
-     "`uuid.uuid4()`, `uuid.uuid5(ns, name)`"
-    ]
-   ],
-   "title": "",
-   "line": 440
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "import math, random, statistics, decimal, secrets, hashlib, hmac, uuid\n\nprint(math.gcd(48, 36), math.ceil(math.log2(300)), math.isclose(0.1 + 0.2, 0.3))\nrng = random.Random(7)                           # seeded: same numbers every run\nprint([rng.randint(1, 6) for _ in range(5)])\nrtts = [11.8, 12.3, 11.2, 15.0, 12.4]\nprint(statistics.median(rtts), round(statistics.mean(rtts), 3), round(statistics.stdev(rtts), 3))\nprint(decimal.Decimal(\"0.1\") + decimal.Decimal(\"0.2\"))\nprint(len(secrets.token_hex(16)))\nprint(hashlib.sha256(b\"abc\").hexdigest()[:16])\nprint(hmac.new(b\"key\", b\"message\", \"sha256\").hexdigest()[:16])\nprint(uuid.uuid5(uuid.NAMESPACE_DNS, \"example.com\"))",
-   "line": 452,
-   "out": "12 9 True\n[3, 2, 4, 6, 1]\n12.3 12.54 1.455\n0.3\n32\nba7816bf8f01cfea\n6e9ef29b75fffc5b\ncfbff0d1-9375-5685-968c-48ce8b15ae17"
-  },
-  {
-   "t": "p",
-   "text": "`random` is a predictable generator: fine for shuffling a test list, unsafe for tokens. `secrets` reads the operating system's cryptographic source. Hashes like SHA-256 are one-way fingerprints; never store passwords with a bare `hashlib` call (use `hashlib.scrypt` or a dedicated library).",
-   "line": 477
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Containers, iteration and functions",
-   "id": "containers-iteration-and-functions",
-   "line": 479
-  },
-  {
-   "t": "table",
-   "head": [
-    "Module",
-    "Use it for",
-    "Typical call"
-   ],
-   "rows": [
-    [
-     "`collections`",
-     "`Counter`, `defaultdict`, `deque`, `namedtuple`",
-     "`Counter(ips).most_common(3)`"
-    ],
-    [
-     "`itertools`",
-     "building blocks for loops",
-     "`itertools.islice(it, 5)`"
-    ],
-    [
-     "`functools`",
-     "caching, partial application, reduce",
-     "`@functools.lru_cache`"
-    ],
-    [
-     "`operator`",
-     "operators as functions, for `key=`",
-     "`operator.itemgetter(1)`"
-    ],
-    [
-     "`heapq`",
-     "smallest or largest N, priority queues",
-     "`heapq.nsmallest(3, xs)`"
-    ],
-    [
-     "`bisect`",
-     "binary search in sorted lists",
-     "`bisect.bisect_right(bounds, x)`"
-    ],
-    [
-     "`enum`",
-     "named constants",
-     "`class Proto(enum.Enum): TCP = 6`"
-    ],
-    [
-     "`dataclasses`",
-     "classes that are mostly data",
-     "`@dataclass class Host: ip: str`"
-    ],
-    [
-     "`typing`, `abc`",
-     "type hints, abstract base classes",
-     "`list[int]`, `Protocol`"
-    ],
-    [
-     "`contextlib`",
-     "context-manager helpers",
-     "`contextlib.suppress(KeyError)`"
-    ]
-   ],
-   "title": "",
-   "line": 481
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "import heapq, bisect, functools, operator, enum\n\npings = [(\"web\", 11.8), (\"db\", 25.1), (\"dns\", 3.2), (\"nas\", 7.7)]\nprint(heapq.nsmallest(2, pings, key=operator.itemgetter(1)))\n\nbounds = [1024, 49152]\nnames = [\"well-known\", \"registered\", \"dynamic\"]\nprint([names[bisect.bisect_right(bounds, p)] for p in (22, 8080, 51000)])\n\n@functools.lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(60), fib.cache_info().hits)\nprint(functools.partial(int, base=2)(\"1010\"))\n\nclass Proto(enum.IntEnum):\n    ICMP = 1\n    TCP = 6\n    UDP = 17\n\nprint(Proto(6).name, Proto.UDP.value, Proto[\"ICMP\"] < Proto.TCP)",
-   "line": 495,
-   "out": "[('dns', 3.2), ('nas', 7.7)]\n['well-known', 'registered', 'dynamic']\n1548008755920 58\n10\nTCP 17 True"
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Files, archives and storage",
-   "id": "files-archives-and-storage",
-   "line": 527
-  },
-  {
-   "t": "table",
-   "head": [
-    "Module",
-    "Use it for",
-    "Typical call"
-   ],
-   "rows": [
-    [
-     "`pathlib`",
-     "paths as objects",
-     "`Path(\"~/lab\").expanduser() / \"a.log\"`"
-    ],
-    [
-     "`os`, `shutil`",
-     "environment, processes ids, copy and move trees",
-     "`os.environ[\"HOME\"]`, `shutil.copytree(a, b)`"
-    ],
-    [
-     "`glob`",
-     "shell-style file matching",
-     "`glob.glob(\"*.log\")`"
-    ],
-    [
-     "`tempfile`",
-     "temporary files and directories that clean up",
-     "`tempfile.TemporaryDirectory()`"
-    ],
-    [
-     "`zipfile`, `tarfile`, `gzip`",
-     "archives and compression",
-     "`gzip.compress(b)`"
-    ],
-    [
-     "`sqlite3`",
-     "a SQL database in one file or in memory",
-     "`sqlite3.connect(\"hosts.db\")`"
-    ],
-    [
-     "`fileinput`, `io`",
-     "read many files or stdin; in-memory files",
-     "`io.StringIO(\"text\")`"
-    ]
-   ],
-   "title": "",
-   "line": 529
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "import tempfile, pathlib, zipfile, gzip, shutil\n\nwith tempfile.TemporaryDirectory() as d:\n    root = pathlib.Path(d)\n    (root / \"a.log\").write_text(\"one\\ntwo\\n\")\n    (root / \"b.log\").write_text(\"three\\n\")\n    print(sorted(p.name for p in root.glob(\"*.log\")))\n    with zipfile.ZipFile(root / \"logs.zip\", \"w\") as z:\n        for p in sorted(root.glob(\"*.log\")):\n            z.write(p, p.name)\n    with zipfile.ZipFile(root / \"logs.zip\") as z:\n        print(z.namelist())\n    print(gzip.decompress(gzip.compress(b\"hello \" * 3)))\n    shutil.copy(root / \"a.log\", root / \"copy.log\")\n    print(len(list(root.iterdir())), \"files after the copy\")",
-   "line": 540,
-   "out": "['a.log', 'b.log']\n['a.log', 'b.log']\nb'hello hello hello '\n4 files after the copy"
-  },
-  {
-   "t": "p",
-   "text": "The in-browser Python has no `sqlite3` module, so run this one in PyCharm. It prints `('web', 443)` then `('db', 5432)`:",
-   "line": 564
-  },
-  {
-   "t": "code",
-   "lang": "python",
-   "attrs": {},
-   "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE hosts (name TEXT, ip TEXT, port INTEGER)\")\ndb.executemany(\"INSERT INTO hosts VALUES (?, ?, ?)\",\n               [(\"web\", \"192.0.2.10\", 443), (\"db\", \"192.0.2.20\", 5432), (\"ssh\", \"192.0.2.30\", 22)])\nfor row in db.execute(\"SELECT name, port FROM hosts WHERE port > ? ORDER BY port\", (100,)):\n    print(row)",
-   "line": 566
-  },
-  {
-   "t": "p",
-   "text": "Always pass SQL values as `?` parameters, never by formatting them into the query string; string-built SQL is how injection happens.",
-   "line": 576
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Time",
-   "id": "time",
-   "line": 578
-  },
-  {
-   "t": "table",
-   "head": [
-    "Module",
-    "Use it for",
-    "Typical call"
-   ],
-   "rows": [
-    [
-     "`datetime`",
-     "dates, times, differences",
-     "`datetime.fromisoformat(s)`, `timedelta(minutes=5)`"
-    ],
-    [
-     "`time`",
-     "sleeping, timestamps, timers",
-     "`time.sleep(1)`, `time.perf_counter()`"
-    ],
-    [
-     "`zoneinfo`",
-     "named time zones (3.9+)",
-     "`ZoneInfo(\"Europe/Berlin\")`"
-    ],
-    [
-     "`timeit`",
-     "micro-benchmarks",
-     "`timeit.timeit(\"sum(range(100))\", number=1000)`"
-    ]
-   ],
-   "title": "",
-   "line": 580
-  },
-  {
-   "t": "code",
-   "lang": "run",
-   "attrs": {},
-   "code": "from datetime import datetime, timedelta, timezone\nimport time\n\nt = datetime(2026, 10, 8, 9, 30, tzinfo=timezone.utc)\nprint(t.isoformat(), (t + timedelta(hours=36)).strftime(\"%a %d %b %H:%M\"))\nprint(datetime.fromisoformat(\"2026-10-08T09:30:00+00:00\") == t)\nprint(time.strftime(\"%Y-%m-%d %H:%M:%S\", time.gmtime(0)))",
-   "line": 588,
-   "out": "2026-10-08T09:30:00+00:00 Fri 09 Oct 21:30\nTrue\n1970-01-01 00:00:00"
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "The parts that touch the machine",
-   "id": "the-parts-that-touch-the-machine",
-   "line": 603
-  },
-  {
-   "t": "p",
-   "text": "These modules need real processes, sockets or an event loop, so they are shown here as code to copy into PyCharm. [Python: networking](#py-net) uses most of them.",
-   "line": 605
-  },
-  {
-   "t": "table",
-   "head": [
-    "Module",
-    "Use it for",
-    "Typical call"
-   ],
-   "rows": [
-    [
-     "`sys`",
-     "arguments, streams, exit, `sys.path`",
-     "`sys.argv`, `sys.stderr`, `sys.exit(2)`"
-    ],
-    [
-     "`subprocess`",
-     "run other programs",
-     "`subprocess.run([\"ping\", \"-c\", \"1\", host], capture_output=True, text=True)`"
-    ],
-    [
-     "`socket`",
-     "TCP, UDP and name resolution",
-     "`socket.create_connection((host, 22), timeout=2)`"
-    ],
-    [
-     "`ssl`",
-     "TLS around a socket",
-     "`ssl.create_default_context().wrap_socket(s, server_hostname=host)`"
-    ],
-    [
-     "`select`, `selectors`",
-     "wait on many sockets at once",
-     "`selectors.DefaultSelector()`"
-    ],
-    [
-     "`threading`, `queue`",
-     "threads and a thread-safe queue",
-     "`threading.Thread(target=f).start()`"
-    ],
-    [
-     "`concurrent.futures`",
-     "thread and process pools",
-     "`ThreadPoolExecutor(max_workers=50)`"
-    ],
-    [
-     "`asyncio`",
-     "cooperative concurrency with `async`/`await`",
-     "`asyncio.run(main())`"
-    ],
-    [
-     "`urllib.request`, `http.client`",
-     "HTTP without third-party code",
-     "`urllib.request.urlopen(url, timeout=5)`"
-    ],
-    [
-     "`http.server`",
-     "a throwaway web server",
-     "`python3 -m http.server 8000`"
-    ],
-    [
-     "`ipaddress`",
-     "IP addresses and networks",
-     "`ipaddress.ip_network(\"10.0.0.0/8\")`"
-    ],
-    [
-     "`logging`, `argparse`",
-     "diagnostics and command lines",
-     "both in this and the previous chapter"
-    ],
-    [
-     "`unittest`, `pdb`",
-     "tests and debugger",
-     "`python3 -m unittest`, `breakpoint()`"
-    ]
-   ],
-   "title": "",
-   "line": 607
-  },
-  {
-   "t": "code",
-   "lang": "python",
-   "attrs": {},
-   "code": "import socket\nfrom concurrent.futures import ThreadPoolExecutor\n\ndef is_open(port, host=\"127.0.0.1\"):\n    try:\n        with socket.create_connection((host, port), timeout=0.5):\n            return True\n    except OSError:\n        return False\n\nwith ThreadPoolExecutor(max_workers=20) as pool:\n    results = dict(zip(range(1, 1025), pool.map(is_open, range(1, 1025))))\nprint([p for p, up in results.items() if up])",
-   "line": 624
-  },
-  {
-   "t": "p",
-   "text": "That block checks which of your own Mac's ports below 1024 accept connections, using 20 threads at once. Run it only against machines you own or have permission to test.",
-   "line": 640
-  },
-  {
-   "t": "callout",
-   "kind": "tip",
-   "title": "Use a relational database",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "[SQL](#sql) builds on the standard library’s SQLite driver and shows how to bind parameters.",
-     "line": 1
-    }
-   ],
-   "line": 640
-  },
-  {
-   "t": "h",
-   "level": 2,
    "text": "argparse in depth",
    "id": "argparse",
    "line": 642
@@ -1492,7 +888,7 @@
   },
   {
    "t": "p",
-   "text": "Tools such as `git commit`, `brew install` and `networksetup -listallhardwareports` are built from **subcommands**: the first word chooses a mode with its own arguments. `add_subparsers` creates the mechanism; `set_defaults(func=...)` attaches the function to run so the dispatcher stays three lines long.",
+   "text": "Tools such as `git commit` and `brew install` are built from **subcommands**: the first word chooses a mode with its own arguments. `add_subparsers` creates the mechanism; `set_defaults(func=...)` attaches the function to run so the dispatcher stays three lines long.",
    "line": 810
   },
   {
@@ -1558,6 +954,11 @@
    "line": 856
   },
   {
+   "t": "p",
+   "text": "A function that contains `yield` is a **generator**: each call to it produces the next value and remembers where it stopped, instead of building the whole list first. [Iterators and generators](#py-oop/generators) explain `yield`. Here `lines` yields one line at a time, so a large file never has to fit in memory.",
+   "line": 1
+  },
+  {
    "t": "code",
    "lang": "file",
    "attrs": {
@@ -1576,144 +977,9 @@
    "line": 914
   },
   {
-   "t": "cmd",
-   "name": "argparse.add_argument()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Declare one positional argument, option or flag on a parser.",
-   "syntax": "parser.add_argument(name_or_flags..., type=, default=, choices=, nargs=, action=, required=, metavar=, dest=, help=)",
-   "how": [
-    {
-     "t": "p",
-     "text": "A name without a dash is a positional; names with dashes are optional. The parser stores the converted value as an attribute of the result named after the first long option (`--dry-run` becomes `dry_run`) or the positional name. `type` is called on each text value, so any callable that returns a value or raises works. `action` decides what to do with the value: store it (default), set a flag, count, append, or print version and exit.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "cli",
-    "arguments"
-   ],
-   "see": [
-    "argparse.ArgumentParser",
-    "sys.argv",
-    "sys.exit()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Four kinds of argument in one parser",
-     "code": "import argparse\np = argparse.ArgumentParser(prog=\"demo\")\np.add_argument(\"target\")\np.add_argument(\"-n\", \"--count\", type=int, default=4)\np.add_argument(\"-d\", \"--dry-run\", action=\"store_true\")\np.add_argument(\"--tag\", action=\"append\", default=[])\nprint(p.parse_args([\"web\", \"-n\", \"2\", \"--dry-run\", \"--tag\", \"a\", \"--tag\", \"b\"]))",
-     "out": "Namespace(target='web', count=2, dry_run=True, tag=['a', 'b'])",
-     "anat": null,
-     "line": 934
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show a tool's own help text in a pager-less pipeline, to extract its options",
-     "code": "python3 tool.py --help | grep -E '^ +-'",
-     "out": "",
-     "anat": null,
-     "line": 944
-    }
-   ],
-   "gotchas": [
-    "`default=[]` with `action=\"append\"` is safe in argparse (it copies the list), but `default=[]` in a function signature is not. Do not confuse the two."
-   ],
-   "notes": [],
-   "line": 926
-  },
-  {
-   "t": "cmd",
-   "name": "argparse.add_subparsers()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Create git-style subcommands, each with its own arguments.",
-   "syntax": "sub = parser.add_subparsers(dest=\"command\", required=True); child = sub.add_parser(\"name\", help=\"...\")",
-   "how": [
-    {
-     "t": "p",
-     "text": "`add_subparsers` returns an object whose `add_parser` creates a child `ArgumentParser` for one subcommand. The child accepts its own arguments, produces its own `--help`, and its name is stored in the attribute named by `dest`. Call `child.set_defaults(func=function)` and dispatch with `args.func(args)`. `required=True` makes a bare `tool` command an error and not a silent no-op.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "cli",
-    "subcommands"
-   ],
-   "see": [
-    "argparse.add_argument()",
-    "argparse.ArgumentParser"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Dispatch by name",
-     "code": "import argparse\np = argparse.ArgumentParser(prog=\"tool\")\nsub = p.add_subparsers(dest=\"command\", required=True)\nsub.add_parser(\"start\").set_defaults(func=lambda a: \"starting\")\nsub.add_parser(\"stop\").set_defaults(func=lambda a: \"stopping\")\nargs = p.parse_args([\"stop\"])\nprint(args.command, args.func(args))",
-     "out": "stop stopping",
-     "anat": null,
-     "line": 958
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the subcommands a tool advertises",
-     "code": "python3 -m ipcalc --help | sed -n '/COMMAND$/,/^$/p'",
-     "out": "",
-     "anat": null,
-     "line": 968
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 950
-  },
-  {
-   "t": "cmd",
-   "name": "sys.argv",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "The list of command-line words the program was started with.",
-   "syntax": "sys.argv -> list[str]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`sys.argv[0]` is the script name and the rest are the arguments exactly as the shell passed them, after quoting, globbing and variable expansion. Everything is text. `argparse` reads `sys.argv[1:]` by default, so use `sys.argv` directly only for tiny scripts. Inside `python3 -c` and the REPL `argv[0]` is `'-c'` or `''`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "cli",
-    "arguments"
-   ],
-   "see": [
-    "argparse.ArgumentParser",
-    "sys.exit()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Simulate an argument list",
-     "code": "import sys\nsys.argv = [\"scan.py\", \"192.0.2.1\", \"-p\", \"22\"]\nprint(sys.argv[0], sys.argv[1:], len(sys.argv))",
-     "out": "scan.py ['192.0.2.1', '-p', '22'] 4",
-     "anat": null,
-     "line": 981
-    },
-    {
-     "kind": "pipe",
-     "desc": "See exactly what zsh passes to a program after glob expansion",
-     "code": "python3 -c 'import sys; print(sys.argv[1:])' ~/lab/data/*.txt",
-     "out": "",
-     "anat": null,
-     "line": 987
-    }
-   ],
-   "gotchas": [
-    "zsh expands `*.txt` before Python starts, so the program sees file names and not the pattern. A pattern with no match is an error in zsh unless quoted."
-   ],
-   "notes": [],
-   "line": 973
+   "t": "p",
+   "text": "`add_argument` declares one argument, `add_subparsers` adds subcommands, and `sys.argv` is the raw list of words the shell passed in. The cards are in [argparse and the exit status](#py-modules/ref-exit-codes-sys-exit-and-the-pipeline-contract).",
+   "line": 1
   },
   {
    "t": "h",
@@ -1780,6 +1046,489 @@
   {
    "t": "h",
    "level": 2,
+   "text": "A tour of the standard library",
+   "id": "stdlib",
+   "line": 392
+  },
+  {
+   "t": "p",
+   "text": "Python's standard library is a decision you make before you install anything: if the standard library solves a problem, use it, because it is already there, documented and stable. The tables below group the modules by job. The blocks between them run real examples. Skim the tables, run every block, and come back to the table when you need a tool.",
+   "line": 394
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Text and data formats",
+   "id": "text-and-data-formats",
+   "line": 396
+  },
+  {
+   "t": "table",
+   "head": [
+    "Module",
+    "Use it for",
+    "Typical call"
+   ],
+   "rows": [
+    [
+     "`re`",
+     "patterns in text",
+     "`re.search(r\"\\d+\", s)`"
+    ],
+    [
+     "`json`",
+     "JSON text to and from dicts and lists",
+     "`json.loads(s)`, `json.dumps(d, indent=2)`"
+    ],
+    [
+     "`csv`",
+     "comma-separated rows",
+     "`csv.DictReader(fh)`"
+    ],
+    [
+     "`textwrap`",
+     "wrap, indent, dedent text blocks",
+     "`textwrap.fill(s, 60)`"
+    ],
+    [
+     "`string`",
+     "character-class constants, `Template`",
+     "`string.hexdigits`"
+    ],
+    [
+     "`base64`",
+     "binary to text and back",
+     "`base64.b64encode(b\"hi\")`"
+    ],
+    [
+     "`struct`",
+     "pack and unpack binary fields (network headers)",
+     "`struct.unpack(\"!HH\", data)`"
+    ],
+    [
+     "`tomllib`",
+     "read TOML config files (3.11+)",
+     "`tomllib.loads(s)`"
+    ],
+    [
+     "`xml.etree.ElementTree`",
+     "read and build XML",
+     "`ET.fromstring(s)`"
+    ],
+    [
+     "`email`",
+     "parse and build mail messages and MIME",
+     "`email.message_from_string(s)`"
+    ]
+   ],
+   "title": "",
+   "line": 398
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import re, json, csv, io, textwrap, string, base64, struct\n\nline = '192.0.2.7 - - [08/Oct/2026:09:14:08 +0000] \"GET /admin HTTP/1.1\" 404 512'\nprint(re.search(r'\"(\\w+) (\\S+) [^\"]*\" (\\d{3})', line).groups())\nprint(json.dumps({\"host\": \"web\", \"ports\": [80, 443]}, sort_keys=True))\nrows = list(csv.DictReader(io.StringIO(\"name,ip\\nweb,192.0.2.10\\ndb,192.0.2.20\\n\")))\nprint(rows[1][\"ip\"])\nprint(textwrap.fill(\"The quick brown fox jumps over the lazy dog. \" * 2, width=34))\nprint(string.hexdigits)\nprint(base64.b64encode(b\"user:secret\").decode())\nheader = struct.pack(\"!BBH\", 0x45, 0, 20)       # version 4 and IHL 5 in one byte, tos, total length\nprint(header.hex(), struct.unpack(\"!BBH\", header))",
+   "line": 412,
+   "out": "('GET', '/admin', '404')\n{\"host\": \"web\", \"ports\": [80, 443]}\n192.0.2.20\nThe quick brown fox jumps over the\nlazy dog. The quick brown fox\njumps over the lazy dog.\n0123456789abcdefABCDEF\ndXNlcjpzZWNyZXQ=\n45000014 (69, 0, 20)"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Numbers, randomness and statistics",
+   "id": "numbers-randomness-and-statistics",
+   "line": 438
+  },
+  {
+   "t": "table",
+   "head": [
+    "Module",
+    "Use it for",
+    "Typical call"
+   ],
+   "rows": [
+    [
+     "`math`",
+     "functions on floats and integers",
+     "`math.gcd(48, 36)`, `math.log2(x)`"
+    ],
+    [
+     "`random`",
+     "simulation, shuffling, sampling (not for secrets)",
+     "`random.choice(hosts)`"
+    ],
+    [
+     "`statistics`",
+     "mean, median, standard deviation",
+     "`statistics.median(rtts)`"
+    ],
+    [
+     "`decimal`, `fractions`",
+     "exact decimal and rational arithmetic",
+     "`Decimal(\"0.1\") + Decimal(\"0.2\")`"
+    ],
+    [
+     "`secrets`",
+     "unpredictable tokens and passwords",
+     "`secrets.token_hex(16)`"
+    ],
+    [
+     "`hashlib`",
+     "SHA-256, MD5 and other digests",
+     "`hashlib.sha256(data).hexdigest()`"
+    ],
+    [
+     "`hmac`",
+     "keyed message authentication",
+     "`hmac.new(key, msg, \"sha256\")`"
+    ],
+    [
+     "`uuid`",
+     "unique identifiers",
+     "`uuid.uuid4()`, `uuid.uuid5(ns, name)`"
+    ]
+   ],
+   "title": "",
+   "line": 440
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import math, random, statistics, decimal, secrets, hashlib, hmac, uuid\n\nprint(math.gcd(48, 36), math.ceil(math.log2(300)), math.isclose(0.1 + 0.2, 0.3))\nrng = random.Random(7)                           # seeded: same numbers every run\nprint([rng.randint(1, 6) for _ in range(5)])\nrtts = [11.8, 12.3, 11.2, 15.0, 12.4]\nprint(statistics.median(rtts), round(statistics.mean(rtts), 3), round(statistics.stdev(rtts), 3))\nprint(decimal.Decimal(\"0.1\") + decimal.Decimal(\"0.2\"))\nprint(len(secrets.token_hex(16)))\nprint(hashlib.sha256(b\"abc\").hexdigest()[:16])\nprint(hmac.new(b\"key\", b\"message\", \"sha256\").hexdigest()[:16])\nprint(uuid.uuid5(uuid.NAMESPACE_DNS, \"example.com\"))",
+   "line": 452,
+   "out": "12 9 True\n[3, 2, 4, 6, 1]\n12.3 12.54 1.455\n0.3\n32\nba7816bf8f01cfea\n6e9ef29b75fffc5b\ncfbff0d1-9375-5685-968c-48ce8b15ae17"
+  },
+  {
+   "t": "p",
+   "text": "`random` is a predictable generator: fine for shuffling a test list, unsafe for tokens. `secrets` reads the operating system's cryptographic source. Hashes like SHA-256 are one-way fingerprints; never store passwords with a bare `hashlib` call (use `hashlib.scrypt` or a dedicated library).",
+   "line": 477
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Containers, iteration and functions",
+   "id": "containers-iteration-and-functions",
+   "line": 479
+  },
+  {
+   "t": "table",
+   "head": [
+    "Module",
+    "Use it for",
+    "Typical call"
+   ],
+   "rows": [
+    [
+     "`collections`",
+     "`Counter`, `defaultdict`, `deque`, `namedtuple`",
+     "`Counter(ips).most_common(3)`"
+    ],
+    [
+     "`itertools`",
+     "building blocks for loops",
+     "`itertools.islice(it, 5)`"
+    ],
+    [
+     "`functools`",
+     "caching, partial application, reduce",
+     "`@functools.lru_cache`"
+    ],
+    [
+     "`operator`",
+     "operators as functions, for `key=`",
+     "`operator.itemgetter(1)`"
+    ],
+    [
+     "`heapq`",
+     "smallest or largest N, priority queues",
+     "`heapq.nsmallest(3, xs)`"
+    ],
+    [
+     "`bisect`",
+     "binary search in sorted lists",
+     "`bisect.bisect_right(bounds, x)`"
+    ],
+    [
+     "`enum`",
+     "named constants",
+     "`class Proto(enum.Enum): TCP = 6`"
+    ],
+    [
+     "`dataclasses`",
+     "classes that are mostly data",
+     "`@dataclass class Host: ip: str`"
+    ],
+    [
+     "`typing`, `abc`",
+     "type hints, abstract base classes",
+     "`list[int]`, `Protocol`"
+    ],
+    [
+     "`contextlib`",
+     "context-manager helpers",
+     "`contextlib.suppress(KeyError)`"
+    ]
+   ],
+   "title": "",
+   "line": 481
+  },
+  {
+   "t": "p",
+   "text": "The block uses an **enum**, a fixed set of named values, and a decorator, `@functools.lru_cache`, which wraps a function so a repeated call can reuse the earlier result. [Enums](#py-oop/enums) and [decorators](#py-oop/decorators) explain both in the next chapter. The table also names `dataclasses`, records with named fields, explained in [dataclasses](#py-oop/dataclasses).",
+   "line": 1
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import heapq, bisect, functools, operator, enum\n\npings = [(\"web\", 11.8), (\"db\", 25.1), (\"dns\", 3.2), (\"nas\", 7.7)]\nprint(heapq.nsmallest(2, pings, key=operator.itemgetter(1)))\n\nbounds = [1024, 49152]\nnames = [\"well-known\", \"registered\", \"dynamic\"]\nprint([names[bisect.bisect_right(bounds, p)] for p in (22, 8080, 51000)])\n\n@functools.lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(60), fib.cache_info().hits)\nprint(functools.partial(int, base=2)(\"1010\"))\n\nclass Proto(enum.IntEnum):\n    ICMP = 1\n    TCP = 6\n    UDP = 17\n\nprint(Proto(6).name, Proto.UDP.value, Proto[\"ICMP\"] < Proto.TCP)",
+   "line": 495,
+   "out": "[('dns', 3.2), ('nas', 7.7)]\n['well-known', 'registered', 'dynamic']\n1548008755920 58\n10\nTCP 17 True"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Files, archives and storage",
+   "id": "files-archives-and-storage",
+   "line": 527
+  },
+  {
+   "t": "table",
+   "head": [
+    "Module",
+    "Use it for",
+    "Typical call"
+   ],
+   "rows": [
+    [
+     "`pathlib`",
+     "paths as objects",
+     "`Path(\"~/lab\").expanduser() / \"a.log\"`"
+    ],
+    [
+     "`os`, `shutil`",
+     "environment, processes ids, copy and move trees",
+     "`os.environ[\"HOME\"]`, `shutil.copytree(a, b)`"
+    ],
+    [
+     "`glob`",
+     "shell-style file matching",
+     "`glob.glob(\"*.log\")`"
+    ],
+    [
+     "`tempfile`",
+     "temporary files and folders that clean up",
+     "`tempfile.TemporaryDirectory()`"
+    ],
+    [
+     "`zipfile`, `tarfile`, `gzip`",
+     "archives and compression",
+     "`gzip.compress(b)`"
+    ],
+    [
+     "`sqlite3`",
+     "a SQL database in one file or in memory",
+     "`sqlite3.connect(\"hosts.db\")`"
+    ],
+    [
+     "`fileinput`, `io`",
+     "read many files or stdin; in-memory files",
+     "`io.StringIO(\"text\")`"
+    ]
+   ],
+   "title": "",
+   "line": 529
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import tempfile, pathlib, zipfile, gzip, shutil\n\nwith tempfile.TemporaryDirectory() as d:\n    root = pathlib.Path(d)\n    (root / \"a.log\").write_text(\"one\\ntwo\\n\")\n    (root / \"b.log\").write_text(\"three\\n\")\n    print(sorted(p.name for p in root.glob(\"*.log\")))\n    with zipfile.ZipFile(root / \"logs.zip\", \"w\") as z:\n        for p in sorted(root.glob(\"*.log\")):\n            z.write(p, p.name)\n    with zipfile.ZipFile(root / \"logs.zip\") as z:\n        print(z.namelist())\n    print(gzip.decompress(gzip.compress(b\"hello \" * 3)))\n    shutil.copy(root / \"a.log\", root / \"copy.log\")\n    print(len(list(root.iterdir())), \"files after the copy\")",
+   "line": 540,
+   "out": "['a.log', 'b.log']\n['a.log', 'b.log']\nb'hello hello hello '\n4 files after the copy"
+  },
+  {
+   "t": "p",
+   "text": "The in-browser Python has no `sqlite3` module, so run this one in PyCharm. It prints `('web', 443)` then `('db', 5432)`:",
+   "line": 564
+  },
+  {
+   "t": "code",
+   "lang": "python",
+   "attrs": {},
+   "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE hosts (name TEXT, ip TEXT, port INTEGER)\")\ndb.executemany(\"INSERT INTO hosts VALUES (?, ?, ?)\",\n               [(\"web\", \"192.0.2.10\", 443), (\"db\", \"192.0.2.20\", 5432), (\"ssh\", \"192.0.2.30\", 22)])\nfor row in db.execute(\"SELECT name, port FROM hosts WHERE port > ? ORDER BY port\", (100,)):\n    print(row)",
+   "line": 566
+  },
+  {
+   "t": "p",
+   "text": "Always pass SQL values as `?` parameters, never by formatting them into the query string; string-built SQL is how injection happens.",
+   "line": 576
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Time",
+   "id": "time",
+   "line": 578
+  },
+  {
+   "t": "table",
+   "head": [
+    "Module",
+    "Use it for",
+    "Typical call"
+   ],
+   "rows": [
+    [
+     "`datetime`",
+     "dates, times, differences",
+     "`datetime.fromisoformat(s)`, `timedelta(minutes=5)`"
+    ],
+    [
+     "`time`",
+     "sleeping, timestamps, timers",
+     "`time.sleep(1)`, `time.perf_counter()`"
+    ],
+    [
+     "`zoneinfo`",
+     "named time zones (3.9+)",
+     "`ZoneInfo(\"Europe/Berlin\")`"
+    ],
+    [
+     "`timeit`",
+     "micro-benchmarks",
+     "`timeit.timeit(\"sum(range(100))\", number=1000)`"
+    ]
+   ],
+   "title": "",
+   "line": 580
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "from datetime import datetime, timedelta, timezone\nimport time\n\nt = datetime(2026, 10, 8, 9, 30, tzinfo=timezone.utc)\nprint(t.isoformat(), (t + timedelta(hours=36)).strftime(\"%a %d %b %H:%M\"))\nprint(datetime.fromisoformat(\"2026-10-08T09:30:00+00:00\") == t)\nprint(time.strftime(\"%Y-%m-%d %H:%M:%S\", time.gmtime(0)))",
+   "line": 588,
+   "out": "2026-10-08T09:30:00+00:00 Fri 09 Oct 21:30\nTrue\n1970-01-01 00:00:00"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "The parts that touch the machine",
+   "id": "the-parts-that-touch-the-machine",
+   "line": 603
+  },
+  {
+   "t": "p",
+   "text": "These modules need real processes, sockets or an event loop, so they are shown here as code to copy into PyCharm. [Python: networking](#py-net) uses most of them.",
+   "line": 605
+  },
+  {
+   "t": "table",
+   "head": [
+    "Module",
+    "Use it for",
+    "Typical call"
+   ],
+   "rows": [
+    [
+     "`sys`",
+     "arguments, streams, exit, `sys.path`",
+     "`sys.argv`, `sys.stderr`, `sys.exit(2)`"
+    ],
+    [
+     "`subprocess`",
+     "run other programs",
+     "`subprocess.run([\"ping\", \"-c\", \"1\", host], capture_output=True, text=True)`"
+    ],
+    [
+     "`socket`",
+     "TCP, UDP and name resolution",
+     "`socket.create_connection((host, 22), timeout=2)`"
+    ],
+    [
+     "`ssl`",
+     "TLS around a socket",
+     "`ssl.create_default_context().wrap_socket(s, server_hostname=host)`"
+    ],
+    [
+     "`select`, `selectors`",
+     "wait on many sockets at once",
+     "`selectors.DefaultSelector()`"
+    ],
+    [
+     "`threading`, `queue`",
+     "threads and a thread-safe queue",
+     "`threading.Thread(target=f).start()`"
+    ],
+    [
+     "`concurrent.futures`",
+     "thread and process pools",
+     "`ThreadPoolExecutor(max_workers=50)`"
+    ],
+    [
+     "`asyncio`",
+     "cooperative concurrency with `async`/`await`",
+     "`asyncio.run(main())`"
+    ],
+    [
+     "`urllib.request`, `http.client`",
+     "HTTP without third-party code",
+     "`urllib.request.urlopen(url, timeout=5)`"
+    ],
+    [
+     "`http.server`",
+     "a throwaway web server",
+     "`python3 -m http.server 8000`"
+    ],
+    [
+     "`ipaddress`",
+     "IP addresses and networks",
+     "`ipaddress.ip_network(\"10.0.0.0/8\")`"
+    ],
+    [
+     "`logging`, `argparse`",
+     "diagnostics and command lines",
+     "both in this and the previous chapter"
+    ],
+    [
+     "`unittest`, `pdb`",
+     "tests and debugger",
+     "`python3 -m unittest`, `breakpoint()`"
+    ]
+   ],
+   "title": "",
+   "line": 607
+  },
+  {
+   "t": "code",
+   "lang": "python",
+   "attrs": {},
+   "code": "import socket\nfrom concurrent.futures import ThreadPoolExecutor\n\ndef is_open(port, host=\"127.0.0.1\"):\n    try:\n        with socket.create_connection((host, port), timeout=0.5):\n            return True\n    except OSError:\n        return False\n\nwith ThreadPoolExecutor(max_workers=20) as pool:\n    results = dict(zip(range(1, 1025), pool.map(is_open, range(1, 1025))))\nprint([p for p, up in results.items() if up])",
+   "line": 624
+  },
+  {
+   "t": "p",
+   "text": "That block checks which of your own Mac's ports below 1024 accept connections, using 20 threads at once. Run it only against machines you own or have permission to test.",
+   "line": 640
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "title": "Use a relational database",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "[SQL](#sql) builds on the standard library’s SQLite driver and shows how to bind parameters.",
+     "line": 1
+    }
+   ],
+   "line": 640
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "Python projects in PyCharm",
    "id": "pycharm",
    "line": 1025
@@ -1827,7 +1576,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "JetBrains reorganizes settings pages and the New Project dialog from release to release (it has offered Virtualenv, uv, Conda and Poetry as interpreter types). The concepts stay: one interpreter per project, a Sources Root, and Run configurations with Parameters. Search Settings with the box at its top if a page is not where this text says.",
+     "text": "JetBrains reorganises settings pages and the New Project dialog from release to release (it has offered Virtualenv, uv, Conda and Poetry as interpreter types). The concepts stay: one interpreter per project, a Sources Root, and Run configurations with Parameters. Search Settings with the box at its top if a page is not where this text says.",
      "line": 1
     }
    ],
@@ -2211,7 +1960,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "[Python Control Flow](#py-flow) ended with a subnet calculator in a single file that does the maths itself. Here you rebuild it as a package on top of the `ipaddress` module. [Addressing & Subnetting](#addressing) explains the maths later and checks that module against it. The split follows one rule: `core.py` holds pure functions that never print and never parse arguments, so they are easy to test and reuse in `netkit`; `cli.py` does the arguments and the printing. The menu becomes subcommands, and two abilities are new: `split` and `summarize`.",
+     "text": "[Python Control Flow](#py-flow) ended with a subnet calculator in a single file that does the maths itself. Here you rebuild it as a package on top of the `ipaddress` module. [Addressing & Subnetting](#addressing) explains the maths later and checks that module against it. The split follows one rule: `core.py` holds pure functions that never print and never parse arguments, so they are easy to test. The `netkit` capstone writes its own `subnet.py` and does not import this package; `cli.py` does the arguments and the printing. The menu becomes subcommands, and two abilities are new: `split` and `summarize`.",
      "line": 1283
     },
     {
@@ -2237,7 +1986,7 @@
     },
     {
      "t": "p",
-     "text": "`src/ipcalc/core.py` contains the logic. `parse_network` converts every failure of the library into one `ValueError` that names the input; `usable_range` captures the one subtlety (IPv4 networks of /30 and shorter lose their first and last addresses, /31 and /32 do not).",
+     "text": "`src/ipcalc/core.py` contains the logic. `parse_network` converts every failure of the library into one `ValueError` that names the input; `usable_range` captures the one subtlety (IPv4 networks of /30 and shorter lose their first and last addresses, /31 and /32 do not). `ipaddress.ip_interface` accepts an address with a prefix, such as `192.168.1.23/26`, and remembers both the address and the network; [Addressing and subnetting](#addressing) explains the maths later. `collapse_addresses` in the standard library merges neighbouring networks into the shortest list that covers the same addresses; `summarize` uses it.",
      "line": 1297
     },
     {
@@ -2353,6 +2102,11 @@
      "line": 1665
     },
     {
+     "t": "p",
+     "text": "`capsys` is a pytest fixture: pytest passes it into any test that names it, and `capsys.readouterr()` returns what the test printed to stdout and stderr, so the test can check the table without a terminal.",
+     "line": 1
+    },
+    {
      "t": "code",
      "lang": "file",
      "attrs": {
@@ -2392,8 +2146,319 @@
    "line": 1277
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference",
+   "line": 1
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Import",
+   "id": "ref-where-python-looks-sys-path",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "import (Python)",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Load a module (once) and bind its name in the current namespace.",
+   "syntax": "import module [as alias]    |    import package.sub [as alias]",
+   "how": [
+    {
+     "t": "p",
+     "text": "The statement follows the five steps above: check `sys.modules`, find, create, execute, bind. `import a.b` imports `a`, then `a.b`, and binds only the name `a`; use `import a.b as ab` to bind the submodule directly. `as` renames only in your namespace and does not change `module.__name__`. Names inside the module are reached with a dot: `module.name`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "modules",
+    "namespace"
+   ],
+   "see": [
+    "from ... import",
+    "sys.path"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Import, rename and inspect",
+     "code": "import math as m\nimport os.path\nprint(m.sqrt(49), m.__name__)\nprint(os.path.basename(\"/etc/hosts\"))",
+     "out": "7.0 math\nhosts",
+     "anat": null,
+     "line": 101
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print where a module comes from, for any module on the machine",
+     "code": "python3 -c 'import sys, json; print(json.__file__)' | sed 's#/[^/]*$##'",
+     "out": "",
+     "anat": null,
+     "line": 109
+    }
+   ],
+   "gotchas": [
+    "`import x` never re-reads the file. After editing a module in the REPL you need `importlib.reload(x)` or a fresh interpreter."
+   ],
+   "notes": [],
+   "line": 92,
+   "id": "py-import"
+  },
+  {
+   "t": "cmd",
+   "name": "from ... import",
+   "cat": "py-lang",
+   "os": "py",
+   "sum": "Import selected names from a module directly into the current namespace.",
+   "syntax": "from module import name [as alias], name2 ...    |    from . import sibling    |    from .mod import name",
+   "how": [
+    {
+     "t": "p",
+     "text": "Runs the same import machinery, then copies the chosen **names** into your namespace. The copy is a binding to the same object, so a function imported this way is the module's function, but a later reassignment of the module's variable is not seen by your name. Leading dots make a **relative import**: `.` is the current package, `..` its parent. Relative imports only work inside a package that was started with `-m` or imported by something else. `from module import *` imports every public name (or those listed in the module's `__all__`). It hides where names come from and can overwrite your own; use it only in the REPL.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "modules",
+    "namespace"
+   ],
+   "see": [
+    "import (Python)",
+    "sys.path"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Import names, not the module",
+     "code": "from math import sqrt, pi as PI\nfrom collections import Counter\nprint(sqrt(16), round(PI, 4), Counter(\"aab\").most_common(1))",
+     "out": "4.0 3.1416 [('a', 2)]",
+     "anat": null,
+     "line": 125
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count lines by their first field using a name imported from collections",
+     "code": "printf 'a 1\\nb 2\\na 3\\n' | python3 -c 'import sys; from collections import Counter; print(Counter(l.split()[0] for l in sys.stdin))'",
+     "out": "",
+     "anat": null,
+     "line": 131
+    }
+   ],
+   "gotchas": [
+    "Circular imports (a imports b, b imports a) fail with \"cannot import name ... partially initialized module\". Move the shared code to a third module, or import inside the function that needs it."
+   ],
+   "notes": [],
+   "line": 115,
+   "id": "py-from-import"
+  },
+  {
+   "t": "cmd",
+   "name": "sys.path",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "The list of directories Python searches when you import a module.",
+   "syntax": "sys.path -> list[str]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Built at start-up from the script's directory, `PYTHONPATH`, the standard library locations and `site-packages`. It is a normal list: `sys.path.insert(0, folder)` takes effect immediately for later imports. Inside a virtual environment its `site-packages` is the environment's own. Prefer installing your project (`pip install -e .`) over editing `sys.path` in code.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "modules",
+    "imports"
+   ],
+   "see": [
+    "import (Python)",
+    "python3"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "The first entries decide who wins",
+     "code": "import sys\nprint(type(sys.path).__name__, len(sys.path) >= 3)\nsys.path.insert(0, \"/tmp/mycode\")\nprint(sys.path[0])",
+     "out": "list True\n/tmp/mycode",
+     "anat": null,
+     "line": 145
+    },
+    {
+     "kind": "pipe",
+     "desc": "List the site-packages folders as seen by this interpreter, one per line",
+     "code": "python3 -c 'import sys; print(*[p for p in sys.path if \"site-packages\" in p], sep=\"\\n\")'",
+     "out": "",
+     "anat": null,
+     "line": 153
+    }
+   ],
+   "gotchas": [
+    "Setting `PYTHONPATH` in `~/.zshrc` affects every Python you run, including tools Homebrew installed. Set it per command instead: `PYTHONPATH=src python3 -m pytest`."
+   ],
+   "notes": [],
+   "line": 137
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "argparse and the exit status",
+   "id": "ref-exit-codes-sys-exit-and-the-pipeline-contract",
+   "line": 1
+  },
+  {
+   "t": "cmd",
+   "name": "argparse.add_argument()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Declare one positional argument, option or flag on a parser.",
+   "syntax": "parser.add_argument(name_or_flags..., type=, default=, choices=, nargs=, action=, required=, metavar=, dest=, help=)",
+   "how": [
+    {
+     "t": "p",
+     "text": "A name without a dash is a positional; names with dashes are optional. The parser stores the converted value as an attribute of the result named after the first long option (`--dry-run` becomes `dry_run`) or the positional name. `type` is called on each text value, so any callable that returns a value or raises works. `action` decides what to do with the value: store it (default), set a flag, count, append, or print version and exit.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "cli",
+    "arguments"
+   ],
+   "see": [
+    "argparse.ArgumentParser",
+    "sys.argv",
+    "sys.exit()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Four kinds of argument in one parser",
+     "code": "import argparse\np = argparse.ArgumentParser(prog=\"demo\")\np.add_argument(\"target\")\np.add_argument(\"-n\", \"--count\", type=int, default=4)\np.add_argument(\"-d\", \"--dry-run\", action=\"store_true\")\np.add_argument(\"--tag\", action=\"append\", default=[])\nprint(p.parse_args([\"web\", \"-n\", \"2\", \"--dry-run\", \"--tag\", \"a\", \"--tag\", \"b\"]))",
+     "out": "Namespace(target='web', count=2, dry_run=True, tag=['a', 'b'])",
+     "anat": null,
+     "line": 934
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show a tool's own help text in a pager-less pipeline, to extract its options",
+     "code": "python3 tool.py --help | grep -E '^ +-'",
+     "out": "",
+     "anat": null,
+     "line": 944
+    }
+   ],
+   "gotchas": [
+    "`default=[]` with `action=\"append\"` is safe in argparse (it copies the list), but `default=[]` in a function signature is not. Do not confuse the two."
+   ],
+   "notes": [],
+   "line": 926
+  },
+  {
+   "t": "cmd",
+   "name": "argparse.add_subparsers()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Create git-style subcommands, each with its own arguments.",
+   "syntax": "sub = parser.add_subparsers(dest=\"command\", required=True); child = sub.add_parser(\"name\", help=\"...\")",
+   "how": [
+    {
+     "t": "p",
+     "text": "`add_subparsers` returns an object whose `add_parser` creates a child `ArgumentParser` for one subcommand. The child accepts its own arguments, produces its own `--help`, and its name is stored in the attribute named by `dest`. Call `child.set_defaults(func=function)` and dispatch with `args.func(args)`. `required=True` makes a bare `tool` command an error and not a silent no-op.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "cli",
+    "subcommands"
+   ],
+   "see": [
+    "argparse.add_argument()",
+    "argparse.ArgumentParser"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Dispatch by name",
+     "code": "import argparse\np = argparse.ArgumentParser(prog=\"tool\")\nsub = p.add_subparsers(dest=\"command\", required=True)\nsub.add_parser(\"start\").set_defaults(func=lambda a: \"starting\")\nsub.add_parser(\"stop\").set_defaults(func=lambda a: \"stopping\")\nargs = p.parse_args([\"stop\"])\nprint(args.command, args.func(args))",
+     "out": "stop stopping",
+     "anat": null,
+     "line": 958
+    },
+    {
+     "kind": "pipe",
+     "desc": "List the subcommands a tool advertises",
+     "code": "python3 -m ipcalc --help | sed -n '/COMMAND$/,/^$/p'",
+     "out": "",
+     "anat": null,
+     "line": 968
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 950
+  },
+  {
+   "t": "cmd",
+   "name": "sys.argv",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "The list of command-line words the program was started with.",
+   "syntax": "sys.argv -> list[str]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`sys.argv[0]` is the script name and the rest are the arguments exactly as the shell passed them, after quoting, globbing and variable expansion. Everything is text. `argparse` reads `sys.argv[1:]` by default, so use `sys.argv` directly only for tiny scripts. Inside `python3 -c` and the REPL `argv[0]` is `'-c'` or `''`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "cli",
+    "arguments"
+   ],
+   "see": [
+    "argparse.ArgumentParser",
+    "sys.exit()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Simulate an argument list",
+     "code": "import sys\nsys.argv = [\"scan.py\", \"192.0.2.1\", \"-p\", \"22\"]\nprint(sys.argv[0], sys.argv[1:], len(sys.argv))",
+     "out": "scan.py ['192.0.2.1', '-p', '22'] 4",
+     "anat": null,
+     "line": 981
+    },
+    {
+     "kind": "pipe",
+     "desc": "See exactly what zsh passes to a program after glob expansion",
+     "code": "python3 -c 'import sys; print(sys.argv[1:])' ~/lab/data/*.txt",
+     "out": "",
+     "anat": null,
+     "line": 987
+    }
+   ],
+   "gotchas": [
+    "zsh expands `*.txt` before Python starts, so the program sees file names and not the pattern. A pattern with no match is an error in zsh unless quoted."
+   ],
+   "notes": [],
+   "line": 973
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "glossary-and-next-steps",
+   "line": 1
+  },
+  {
    "t": "p",
-   "text": "Next: [Classes and objects](#py-oop) shows how to model hosts, ports and networks as types with behavior, so the tools you have built can share one clear object model.",
+   "text": "Next: [Classes and objects](#py-oop) shows how to model hosts, ports and networks as types with behaviour.",
    "line": 1751
   }
  ],
