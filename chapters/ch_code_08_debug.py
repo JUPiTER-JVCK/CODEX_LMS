@@ -63,20 +63,27 @@ blocks = [
     H2('Reading an error message', 'read'),
     P('''The stepper marked the line in red and showed you one sentence about it. That sentence is the end of a longer **error message**.
     The whole message looks like noise at first, and it is the most useful clue you will ever get. It has a fixed structure, and
-    once you know where to look it takes a few seconds to read. Here is the runtime error from above as Python prints it:'''),
+    once you know where to look it takes a few seconds to read. Here is the runtime error from above as Python prints
+    it, except that the path of the file is cut down to its name:'''),
     TEXT('''
          Traceback (most recent call last):
            File "bit.py", line 3, in <module>
              print("Left:", enrgy)
-         NameError: name 'enrgy' is not defined
+                            ^^^^^
+         NameError: name 'enrgy' is not defined. Did you mean: 'energy'?
          '''),
     ANAT('Anatomy of a Python error', [('Traceback (most recent call last):', 'the header: below is the trail of calls that led here, the most recent last'),
                                        ('File "bit.py", line 3', 'which file and which line: **start looking here**'),
                                        ('in <module>', 'the line stands in the main part of the program; if it stood inside a function, the name of the function would be here'),
                                        ('print("Left:", enrgy)', 'the line itself, copied from your code'),
+                                       ('^^^^^', 'the part of the line that Python could not deal with'),
                                        ('NameError', 'the **kind** of error'),
-                                       ("name 'enrgy' is not defined", 'the explanation, in words')]),
-    P('''**Read from the bottom up.** The last line tells you *what* went wrong. The line above it tells you *where*. JavaScript prints the same information in a different order:'''),
+                                       ("name 'enrgy' is not defined", 'the explanation, in words'),
+                                       ("Did you mean: 'energy'?", 'a guess at what you wanted, when Python knows a similar name')]),
+    P('''**Read from the bottom up.** The last line tells you *what* went wrong. The lines above it tell you *where*: the file, the line
+    number and the code itself, with `^^^^^` under the spot. When you run Python on this page the message is shorter. The file is called
+    `<your code>`, and the copy of the line and the `^^^^^` are missing, so use the line number to find the place in your code.'''),
+    P('''JavaScript prints the same information in a different order:'''),
     TEXT('''
          ReferenceError: enrgy is not defined
              at bit.js:3:23
@@ -252,7 +259,7 @@ blocks = [
             'Logic bugs give no message, which is why they are hardest: the program is doing what you said, not what you meant.'),
           Q('Which line of a Python error message should you read first?',
             [('The last one, which says what went wrong', True), ('The first one, which says Traceback', False), ('The middle one', False), ('None of them: error messages are not useful', False)],
-            'Read from the bottom: the last line is the kind and explanation, the line above it is where. That is almost always enough.'),
+            'Read from the bottom: the last line is the kind and explanation, the lines above it are where. That is almost always enough.'),
           Q('A loop meant to run 5 times runs 4. What is the most likely cause?',
             [('An off-by-one error in the boundary', True), ('Loops can only run 4 times', False), ('A missing semicolon', False), ('Memory is full', False)],
             'Check whether the range or condition includes the last value: `range(1, 5)` stops at 4, and `i < 5` stops before 5.'),
