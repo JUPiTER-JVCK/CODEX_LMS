@@ -20,7 +20,12 @@
  "blocks": [
   {
    "t": "p",
-   "text": "You type text, press Return, and something happens. Between those two moments the shell does a surprising amount of work: it splits your line into words, rewrites parts of it (aliases, variables, wildcards), decides what each command name means, starts a process and wires up its input and output. Almost every confusing shell moment, such as a wildcard that did not match, a space that split a file name, or a command that is not the one you expected, is a misunderstanding of that sequence. In this chapter you will learn the sequence precisely, then tune zsh until it works for you.",
+   "text": "[How Computers Work](#computers) ended at the shell, the program that reads what you type. This chapter follows one line through it. You type text, press Return, and something happens. Between those two moments the shell does a surprising amount of work: it splits your line into words, rewrites parts of it (aliases, variables, wildcards), decides what each command name means, starts a process and wires up its input and output.",
+   "line": 14
+  },
+  {
+   "t": "p",
+   "text": "Almost every confusing shell moment, such as a wildcard that did not match, a space that split a file name, or a command that is not the one you expected, is a misunderstanding of that sequence. In this chapter you will learn the sequence precisely, then tune zsh until it works for you.",
    "line": 14
   },
   {
@@ -30,7 +35,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Open Terminal. Everything in `term` blocks is safe to run. Commands that touch `~/lab` assume you built the lab with the Lab Kit in [Setting up your lab](#setup). Reading the output on your own machine is worth more than the output printed here.",
+     "text": "Open Terminal. Every command in the Terminal transcripts is safe to run. Commands that touch `~/lab` assume you built the lab with the Lab Kit in [Setting up your lab](#setup). Reading the output on your own machine is worth more than the output printed here.",
      "line": 1
     }
    ],
@@ -56,7 +61,7 @@
      "children": []
     },
     {
-     "text": "The **prompt** is text the shell prints to say \"ready\". The default on macOS looks like `learner@MacBook-Pro ~ %`. A `%` ends a zsh prompt for a normal user and `#` appears for root. Only the shell decides what it says, and you can change it (below).",
+     "text": "The **prompt** is text the shell prints to say \"ready\". The default on macOS looks like `learner@MacBook-Pro ~ %`. A `%` ends a zsh prompt for a normal user and `#` appears for root. Only the shell decides what it says, and you can change it, as [Prompt customisation](#zsh-basics/prompt) shows.",
      "children": []
     }
    ],
@@ -79,7 +84,7 @@
   },
   {
    "t": "p",
-   "text": "`$0` is the name of the running shell, `$SHELL` is your login shell as recorded in the system, and `$PATH` is the list of directories searched for programs. On a real Mac, `echo $ZSH_VERSION` prints the exact zsh version (5.9 on current macOS releases).",
+   "text": "`$0` is the name of the running shell, `$SHELL` is your login shell as recorded in the system, and `$PATH` is the list of folders searched for programs. On a real Mac, `echo $ZSH_VERSION` prints the exact zsh version (5.9 on current macOS releases).",
    "line": 42
   },
   {
@@ -193,7 +198,7 @@
      "children": []
     },
     {
-     "text": "**Files in `$PATH`**: the shell searches each directory in order, left to right, and runs the first executable with that name.",
+     "text": "**Files in `$PATH`**: the shell searches each folder in order, left to right, and runs the first executable with that name.",
      "children": []
     }
    ],
@@ -258,7 +263,17 @@
   },
   {
    "t": "p",
-   "text": "`cd` is a builtin because it must change the directory of the shell process itself; a child program could never do that.",
+   "text": "`cd` is a builtin because it must change the current folder of the shell process itself; a child program could never do that.",
+   "line": 93
+  },
+  {
+   "t": "p",
+   "text": "Several builtins answer the question \"what is this name?\". `type` says in a sentence what the shell would use, and `type -a` lists every match, the one that runs first. `which` prints the path of a program, and for an alias or a function its definition. `whence` is the builtin behind both, and `whence -w` prints only the kind of word, such as `builtin` or `command`. In a script use `command -v`: it works in bash too, and its exit status says whether the name was found. (`which` in a script run by bash or `sh` is a different program with different output.)",
+   "line": 93
+  },
+  {
+   "t": "p",
+   "text": "Two more builtins skip part of the search. `command ls` ignores any alias or function called `ls`, and `builtin cd` runs the shell's own `cd` even when a function of that name hides it. The cards of all five are in [Finding out what a name means](#zsh-basics/ref-resolve).",
    "line": 93
   },
   {
@@ -301,6 +316,10 @@
    "line": 215
   },
   {
+   "t": "p",
+   "text": "If you do not know the name of a command, `apropos checksum` (the same as `man -k checksum`) searches the one-line descriptions of all manual pages for a word. bash has a `help` command for its builtins; zsh does not, and typing `help` gives `command not found`. What zsh has is `run-help`. By default it only opens the manual page, and its card shows how to make it open the right part of the zsh manual for a builtin. The cards of `apropos`, `whatis` and `run-help` are in [Getting help](#zsh-basics/ref-help)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Printing text: echo, print and printf",
@@ -311,6 +330,18 @@
    "t": "p",
    "text": "Three commands print text, and they differ in exactly the ways that bite scripts.",
    "line": 286
+  },
+  {
+   "t": "p",
+   "text": "`echo` joins its arguments with single spaces and adds a newline. The shell expands variables and wildcards first, so `echo` also shows you what any other command would receive. In zsh it interprets backslash escapes as well: `echo \"a\\tb\"` prints a tab, where bash prints the backslash and the `t`. `echo -n` leaves out the newline, but not in every shell, and a text that begins with `-` can be mistaken for an option."
+  },
+  {
+   "t": "p",
+   "text": "`print` is zsh's own, richer command. `print -l` prints one argument per line, which is the quick way to look at a list. `print -r --` prints a text exactly as it is, backslashes and leading `-` included. `print -P` expands prompt escapes such as `%~`, which is how you test a prompt. bash has no `print`."
+  },
+  {
+   "t": "p",
+   "text": "`printf` fills a format string with its arguments and uses it again while arguments remain, so `printf '%s\\n' a b c` prints three lines. It adds no newline unless the format contains one, and it behaves the same in every shell, which makes it the right tool for scripts that must also run in bash or `sh`. Always give it a format: `printf \"$var\"` breaks on a `%` in the text, `printf '%s\\n' \"$var\"` does not. The cards are in [Printing text](#zsh-basics/ref-output)."
   },
   {
    "t": "h",
@@ -413,19 +444,19 @@
      "children": []
     },
     {
-     "text": "**Process substitution**: `<( )`, `>( )`.",
+     "text": "**Process substitution**: `<( )`, `>( )`, which pass the output or the input of a command to another program as if it were a file.",
      "children": []
     },
     {
-     "text": "**Parameter expansion**: `$var`, `${var:-x}`.",
+     "text": "**Parameter expansion**: `$var`, `${var:-x}`, the value of a variable.",
      "children": []
     },
     {
-     "text": "**Command substitution**: `$( )`.",
+     "text": "**Command substitution**: `$( )`, the output of a command.",
      "children": []
     },
     {
-     "text": "**Arithmetic expansion**: `$(( ))`.",
+     "text": "**Arithmetic expansion**: `$(( ))`, the result of a calculation.",
      "children": []
     },
     {
@@ -449,7 +480,12 @@
   },
   {
    "t": "p",
-   "text": "Two consequences: because brace expansion comes after parameter expansion, `{$a..$b}` works as a range in zsh (it does not in bash), and what you quoted stays literal through every stage, so quotes protect their content from all of them. One zsh difference from bash: a `*` that arrives from a variable is **not** globbed, even unquoted (`x='*.txt'; echo $x` prints `*.txt`), unless you ask with `${~x}` or `setopt GLOB_SUBST`.",
+   "text": "Two consequences: because brace expansion comes after parameter expansion, `{$a..$b}` works as a range in zsh (it does not in bash), and what you quoted stays literal through every stage, so quotes protect their content from all of them.",
+   "line": 397
+  },
+  {
+   "t": "p",
+   "text": "One zsh difference from bash: a `*` that arrives from a variable is **not** globbed, even unquoted (`x='*.txt'; echo $x` prints `*.txt`), unless you ask with `${~x}` or `setopt GLOB_SUBST`.",
    "line": 397
   },
   {
@@ -461,7 +497,7 @@
   },
   {
    "t": "p",
-   "text": "`~` becomes your home directory, `~+` the current directory, `~-` the previous directory and `~name` the home of user `name`. Braces generate lists **before** any file lookup, whether or not the files exist, so they are the quick way to create or name many things at once:",
+   "text": "`~` becomes your home folder, `~+` the current folder, `~-` the previous folder and `~name` the home of user `name`. Braces generate lists **before** any file lookup, whether or not the files exist, so they are the quick way to create or name many things at once:",
    "line": 401
   },
   {
@@ -516,7 +552,7 @@
     ],
     [
      "`**/`",
-     "any number of directories deep (recursive)",
+     "any number of folders deep (recursive)",
      "`**/*.log`"
     ],
     [
@@ -540,7 +576,12 @@
   },
   {
    "t": "p",
-   "text": "The last command fails with `zsh: no matches found: *.zzz`. This is a **difference from bash**: in bash an unmatched glob stays as literal text, but zsh treats a pattern that matches nothing as an **error** and does not run the command (the `NOMATCH` option). That protects you from `rm *.tmp` acting on a literal `*.tmp`, but it will surprise you in scripts and when a command expects to receive the pattern, as with `find . -name *.log`. Quote it (`'*.log'`), or tell zsh that no match is fine.",
+   "text": "The last command fails with `zsh: no matches found: *.zzz`. This is a **difference from bash**: in bash an unmatched glob stays as literal text, but zsh treats a pattern that matches nothing as an **error** and does not run the command (the `NOMATCH` option).",
+   "line": 431
+  },
+  {
+   "t": "p",
+   "text": "That protects you from `rm *.tmp` acting on a literal `*.tmp`, but it will surprise you in scripts and when a command expects to receive the pattern, as with `find . -name *.log`. Quote it (`'*.log'`), or tell zsh that no match is fine.",
    "line": 431
   },
   {
@@ -607,7 +648,7 @@
     ],
     [
      "`(/)`",
-     "directories only",
+     "folders only",
      "`print -l *(/)`"
     ],
     [
@@ -682,7 +723,7 @@
     },
     {
      "tok": "**/",
-     "exp": "descend through every subdirectory"
+     "exp": "descend through every subfolder"
     },
     {
      "tok": "*.log",
@@ -733,7 +774,7 @@
   },
   {
    "t": "p",
-   "text": "You assign with `name=value`, with **no spaces around `=`**, and read with `$name`. A variable you want child programs to see must be exported (see the `export` card below). Parameter expansion has modifiers for defaults and trimming that you will use constantly; the full set is covered in [Scripting](#scripting).",
+   "text": "You assign with `name=value`, with **no spaces around `=`**, and read with `$name`. A variable you want child programs to see must be exported (see [Environment variables](#zsh-basics/env)). Parameter expansion has modifiers for defaults and trimming that you will use constantly; the full set is covered in [Scripting](#scripting).",
    "line": 505
   },
   {
@@ -814,7 +855,7 @@
   },
   {
    "t": "p",
-   "text": "zsh also has **`$path`**, an array tied to `$PATH`: `path=(~/bin $path)` puts a directory first on the search path. And `$PWD`, `$OLDPWD`, `$?` (last exit status), `$$` (this shell's PID) and `$0` are set by the shell itself.",
+   "text": "zsh also has **`$path`**, an array tied to `$PATH`: `path=(~/bin $path)` puts a folder first on the search path. And `$PWD`, `$OLDPWD`, `$?` (last exit status), `$$` (this shell's PID) and `$0` are set by the shell itself.",
    "line": 534
   },
   {
@@ -921,7 +962,7 @@
     },
     {
      "tok": "mkdir -p -- \"$1\"",
-     "exp": "create the directory named by the first argument, with parents; -- guards against names starting with -"
+     "exp": "create the folder named by the first argument, with parents; -- guards against names starting with -"
     },
     {
      "tok": "&&",
@@ -949,6 +990,10 @@
    "t": "p",
    "text": "`which mkcd` or `type mkcd` shows it afterwards. Reload your configuration with `source ~/.zshrc` after editing it.",
    "line": 577
+  },
+  {
+   "t": "p",
+   "text": "zsh also comes with functions of its own, stored as files. `autoload` marks such a function so that zsh reads its file the first time you call it, which keeps start-up fast. [Tab completion](#zsh-basics/completion) is loaded this way."
   },
   {
    "t": "cmd",
@@ -1173,7 +1218,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "**The `history` and `fc` builtins**, below, to list or edit.",
+     "text": "**The `history` and `fc` builtins** list earlier commands, and `fc` can also open one in your editor and run it when you save and quit. Their cards follow.",
      "children": []
     }
    ],
@@ -1372,7 +1417,12 @@
   },
   {
    "t": "p",
-   "text": "You need a terminal text editor for config files such as `~/.zshrc`, and later for `git commit` messages and quick fixes on other machines over SSH. **nano** is the gentle one. **vim** is on every machine you will ever SSH into, so learn the escape route even if you never love it. (You will write most code in PyCharm; see [PyCharm in practice](#py-start/pycharm).)",
+   "text": "You need a terminal text editor for configuration files such as `~/.zshrc`, and later for `git commit` messages and quick fixes on other machines over SSH. (You will write most code in PyCharm; see [PyCharm in practice](#py-start/pycharm).)",
+   "line": 854
+  },
+  {
+   "t": "p",
+   "text": "**nano** is the gentle one. You type straight into the file, and the two lines at the bottom list the commands, where `^` means the Control key: [[Ctrl+O]] and then Return saves the file, and [[Ctrl+X]] leaves.",
    "line": 854
   },
   {
@@ -1440,7 +1490,7 @@
     },
     {
      "kind": "pipe",
-     "desc": "Edit every file that mentions a hostname (nano opens them one after another)",
+     "desc": "Edit every file that mentions a host name (nano opens them one after another)",
      "code": "grep -l 'example.com' *.zsh | xargs nano",
      "out": "",
      "anat": null,
@@ -1452,6 +1502,10 @@
    ],
    "notes": [],
    "line": 856
+  },
+  {
+   "t": "p",
+   "text": "**vim** is on every machine you will ever SSH into, so learn the escape route even if you never love it. It starts in **normal mode**, where keys are commands and not text. Press `i` to type text and Esc to return to normal mode. From there `:wq` and Return saves and quits, and `:q!` and Return quits without saving."
   },
   {
    "t": "cmd",
@@ -1701,6 +1755,10 @@
    "line": 736
   },
   {
+   "t": "p",
+   "text": "`export NAME=value` sets a variable and exports it in one step. When you export `PATH`, keep the old value in it, as in `export PATH=\"$HOME/bin:$PATH\"`; without `$PATH` at the end you lose every other folder. To look at the environment, `printenv NAME` prints one variable, and `printenv` alone prints them all. If the variable is not set, `printenv NAME` prints nothing and its exit status is 1. `env` can also run one command with a changed environment: `env LANG=C date` changes one variable, and `env -i` starts from an empty environment. The cards are in [Environment variables](#zsh-basics/ref-env)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Startup files",
@@ -1775,6 +1833,14 @@
    "line": 800
   },
   {
+   "t": "p",
+   "text": "After you edit `~/.zshrc`, `source ~/.zshrc` runs it in the shell you are in, so its aliases, functions and options take effect without a new tab. Check the file first with `zsh -n ~/.zshrc`. A syntax error stops the rest of the file from loading, and `-n` finds it without running anything."
+  },
+  {
+   "t": "p",
+   "text": "`zsh` alone starts a new shell inside the one you are in, and `exit` leaves it again. `zsh -c 'command'` runs one command string and ends. `zsh -f` starts a shell without your startup files: if a problem disappears there, a line in one of them is the cause. `clear` empties the screen; it deletes neither your history nor any file. The cards are in [Shells and startup files](#zsh-basics/ref-startup)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Tab completion",
@@ -1795,13 +1861,18 @@
   },
   {
    "t": "p",
-   "text": "`zstyle` configures completion by *context*. The first line after `compinit` makes repeated [[Tab]] presses open a selectable menu; the second makes lower-case input match upper-case names. After `brew install` of a tool, completion scripts are installed to `$(brew --prefix)/share/zsh/site-functions`; add it to `fpath` before `compinit`: `fpath=($(brew --prefix)/share/zsh/site-functions $fpath)`.",
+   "text": "The first line loads `compinit` and runs it. `zstyle` configures completion by *context*: the first of the two `zstyle` lines makes repeated [[Tab]] presses open a selectable menu; the second makes lower-case input match upper-case names.",
+   "line": 885
+  },
+  {
+   "t": "p",
+   "text": "After `brew install` of a tool, completion scripts are installed to `$(brew --prefix)/share/zsh/site-functions`; add it to `fpath` before `compinit`: `fpath=($(brew --prefix)/share/zsh/site-functions $fpath)`.",
    "line": 885
   },
   {
    "t": "h",
    "level": 2,
-   "text": "Prompt customization",
+   "text": "Prompt customisation",
    "id": "prompt",
    "line": 887
   },
@@ -1827,11 +1898,11 @@
     ],
     [
      "`%~`",
-     "current directory, with your home as `~`"
+     "current folder, with your home as `~`"
     ],
     [
      "`%1~`",
-     "only the last component of the directory"
+     "only the last part of that path"
     ],
     [
      "`%#`",
@@ -1847,7 +1918,7 @@
     ],
     [
      "`%F{blue}` ... `%f`",
-     "start and stop a foreground color (names or numbers 0-255)"
+     "start and stop a foreground colour (names or numbers 0-255)"
     ],
     [
      "`%B` ... `%b`",
@@ -1863,7 +1934,7 @@
   },
   {
    "t": "anatomy",
-   "title": "A prompt with a status-colored symbol",
+   "title": "A prompt with a status-coloured symbol",
    "tokens": [
     {
      "tok": "PROMPT='",
@@ -1871,11 +1942,11 @@
     },
     {
      "tok": "%F{green}%n@%m%f",
-     "exp": "green user@host, then reset color"
+     "exp": "green user@host, then reset colour"
     },
     {
      "tok": "%F{blue}%~%f",
-     "exp": "blue current directory"
+     "exp": "blue current folder"
     },
     {
      "tok": "%(?.%F{green}.%F{red})",
@@ -1883,7 +1954,7 @@
     },
     {
      "tok": "%#%f",
-     "exp": "the % or # symbol, then reset the color"
+     "exp": "the % or # symbol, then reset the colour"
     },
     {
      "tok": "' '",
@@ -2471,7 +2542,7 @@
     },
     {
      "t": "p",
-     "text": "`CLICOLOR=1` turns on colors in macOS `ls` for every call, so you do not need an alias for `ls -G`.",
+     "text": "`CLICOLOR=1` turns on colours in macOS `ls` for every call, so you do not need an alias for `ls -G`.",
      "line": 1131
     },
     {
@@ -2563,7 +2634,7 @@
    "how": [
     {
      "t": "p",
-     "text": "In zsh, `type` is the builtin `whence -v`. It applies the lookup order from the previous section and reports the first match. `-a` reports **every** match in order, which is how you discover that Homebrew's program shadows the system one. It is read-only and safe to run on anything.",
+     "text": "In zsh, `type` is the builtin `whence -v`. It applies the lookup order from [How zsh finds a command](#zsh-basics/resolve) and reports the first match. `-a` reports **every** match in order, which is how you discover that Homebrew's program shadows the system one. It is read-only and safe to run on anything.",
      "line": 1
     }
    ],
@@ -3135,7 +3206,7 @@
     },
     {
      "f": "-P",
-     "d": "Perform prompt expansion (`%~`, `%n`, colors)."
+     "d": "Perform prompt expansion (`%~`, `%n`, colours)."
     }
    ],
    "examples": [
@@ -3723,7 +3794,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [Files, folders and permissions](#files) shows you where everything lives on a Mac and how to create, find, move, compress and protect it.",
+   "text": "You can now say what zsh does to a line such as `wc -l *.txt` before the program sees any of it. Next: [Files, Folders & Permissions](#files) shows you where everything lives on a Mac and how to create, find, move, compress and protect it.",
    "line": 1182
   }
  ],
