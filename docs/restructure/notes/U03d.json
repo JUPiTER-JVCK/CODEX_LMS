@@ -55,7 +55,7 @@
   "code-capstone/project, missing links": "The same chapters, now with the section: #code-dicts/count, #code-dicts/nested, #py-errors/raise",
   "code-capstone/practice, missing links and \"after\"": "The closing paragraph moved to the last section",
   "code-capstone/practice, missing \"twice\"": "E057",
-  "length": "No section lost more than 10% of its words, except practice in code-capstone by its closing paragraph, which stands under next"
+  "length": "No section lost more than 10% of its words (counted against the base, 38f610a). practice in code-capstone is 5% shorter, because its closing paragraph stands under next now"
  },
  "not_run": [
   "npm test and test/links.py: left to the lead for the whole book",
