@@ -973,7 +973,7 @@
   },
   {
    "t": "p",
-   "text": "You are about to paste about 300 lines into your shell, so know what they are. Open **Read it before you run it** above to see the whole script. It is built from three ingredients: `mkdir -p` to create the folders, a function around everything, which the last line removes again so that no helper stays behind in your shell, and one block like this per file:",
+   "text": "You are about to paste about 500 lines into your shell, so know what they are. Open **Read it before you run it** above to see the whole script. It is built from three ingredients: `mkdir -p` to create the folders, a function around everything, which the last line removes again so that no helper stays behind in your shell, and one block like this per file:",
    "line": 450
   },
   {
