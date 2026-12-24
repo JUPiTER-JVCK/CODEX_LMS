@@ -165,7 +165,7 @@
   },
   {
    "t": "p",
-   "text": "**`pgrep`** finds process IDs by name. `pgrep -x name` wants the name to match exactly, and `pgrep -fl pattern` searches the full command line and prints it next to the PID. `pgrep` never matches itself, but in a script `pgrep -f` can list the shell that runs it, because the pattern stands in the command line of that shell. `ps aux | grep name` does, because the `grep` is a process too and its command line contains the name. Writing the pattern as `'[n]ame'` avoids that."
+   "text": "**`pgrep`** finds process IDs by name. `pgrep -x name` wants the name to match exactly, and `pgrep -fl pattern` searches the full command line and prints it next to the PID. `pgrep` never matches itself. `ps aux | grep name` does, because the `grep` is a process too and its command line contains the name. Writing the pattern as `'[n]ame'` avoids that."
   },
   {
    "t": "p",
@@ -1144,7 +1144,7 @@
   },
   {
    "t": "p",
-   "text": "Why `BEGINSWITH` and not `==`? On a Mac `launchd` waits for SSH connections and starts the server for each one. Since OpenSSH 9.8 that server consists of several programs, and many of its messages come from one called `sshd-session`. The beginning of the name catches them all. Where you know the full name, `process == \"loginwindow\"` is the exact form."
+   "text": "Why `BEGINSWITH` and not `==`? On a Mac `launchd` waits for SSH connections and starts the server for each one. Since OpenSSH 9.8 that server is split into two programs, and some of its messages come from the second, `sshd-session`. The beginning of the name catches both. Where you know the full name, `process == \"loginwindow\"` is the exact form."
   },
   {
    "t": "cmd",
