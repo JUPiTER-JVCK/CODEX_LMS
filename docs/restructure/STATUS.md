@@ -30,7 +30,7 @@ Questions of Phase 4, wave 1 (details in `errata.md` and `locked-changes.md`):
 - `github-project` has a zsh test and a workflow of its own now (E400).
 - One look at a Mac: ⌘D in Terminal (E369), the two cards on `pgrep` (E408, E409).
 - Gotti approved the wording of the checkpoint option in `code-funcs` (E348).
-- `text` takes 130 minutes by the formula, not 75.
+- `text` stays one chapter of 130 minutes, as Gotti decided on 24 December 2026.
 - The practice terminal (`src/sim.js`) gets the order of redirections wrong. The text of `pipes` says so; the code is in `later.md`.
 
 For the next waves:
