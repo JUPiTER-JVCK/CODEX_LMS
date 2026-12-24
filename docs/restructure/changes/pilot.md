@@ -44,3 +44,13 @@
 2. **Cards.** A card left its section unless the text there teaches it. Six stayed in `files`: `cat`, `stat`, `find`, `mdfind`, `mdls`, `xattr`.
 3. **Study times.** The formula counts `code-hello` as 75 minutes, not 40.
 4. **Not changed:** E045 (the locked box in `files/perms`) and E048 (`zcat` on a Mac, not tried).
+
+## Corrected in `files` after Gate 4
+
+Gotti allowed these two corrections on 24 December 2026. They came with wave 1.
+
+| Section | Old | New | Why |
+| --- | --- | --- | --- |
+| find, transcript | `-size +1k` lists two files; the largest are 17397 total, `access.log`, `scan.txt`, `ping.log` | Also `sec/auth.txt`, `sec/dns.txt`, `sec/zone.txt`; 32470 total, `access.log`, `sec/auth.txt`, `sec/dns.txt` | E370, run in zsh 5.9 and in the simulator |
+| recipes, transcript | `find . -type f \| wc -l` prints 14 | 21 | E370 |
+| project, stretch goals | `ls -t lab-*.tgz \| tail -n +6 \| xargs rm -f` | `ls -t lab-<->-<->-<->.tgz \| tail -n +6 \| xargs rm -f`, with a sentence on `<->` and "Delete nothing until Step 4 has printed `restore matches`, because a broken archive would count as one of the five." | E403, run in zsh 5.9 |

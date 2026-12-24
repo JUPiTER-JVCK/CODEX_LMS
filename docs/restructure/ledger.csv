@@ -1066,3 +1066,5 @@ merge conflict,term,github,github,changed,"Git with a capital"
 data structure,term,thinking,thinking,changed,British spelling
 c25747da35a9,lab,setup,setup,merged,"Same picture; the caption says ""practise"", and the picture names the 80 minutes of the chapter (Phase 4)"
 759a15d6900d,table,welcome/needs,welcome/needs,merged,"Same table; the hours follow the study times of Phase 4 (tools/add_v3_updates.py)"
+d74861cbcf9d,code,files/find,files/find,merged,"Same transcript; E370: the lab has the folder sec, so two of the listings show its files"
+b2598924dbcb,code,files/recipes,files/recipes,merged,"Same transcript; E370: 21 files with the folder sec, not 14"

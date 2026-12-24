@@ -26,7 +26,7 @@ For Phase 4: rename `node` to "Node.js Fundamentals". Say how to install Docker 
 Questions of Phase 4, wave 1 (details in `errata.md` and `locked-changes.md`):
 
 - Two locked boxes wait for an answer in `locked-changes.md`: "Comments and pasted text" in `welcome` (E034) and a link title in `setup`.
-- `files` is approved and was not touched. Three listings lack the folder `sec` (E370), and a stretch goal can delete archives of another folder (E403).
+- `files`: Gotti let E370 and E403 be corrected after Gate 4. Two smaller errors in its project are open (E410, E411).
 - The workflow of `github-project` cannot turn green, because Node comes in part 8 (E400).
 - One look at a Mac: ⌘D in Terminal (E369), the two cards on `pgrep` (E408, E409).
 - The wording of one checkpoint option in `code-funcs` (E348).
@@ -36,7 +36,7 @@ Questions of Phase 4, wave 1 (details in `errata.md` and `locked-changes.md`):
 For the next waves:
 
 - The old branch `claude/phase4-wave1` is ported as far as it still applied. Nothing more is to be taken from it.
-- New errata start at E410.
+- New errata start at E412.
 - A Bit chapter ends with "Where this goes next", an older chapter with "Key terms and what comes next". Cards that left the text stand in a section with the ID `reference`, in groups `ref-SECTION`.
 - After the merge of the units the lead runs `tools/add_v3_updates.py` before the build: it writes the hours in `welcome`, and they need a ledger row.
 
