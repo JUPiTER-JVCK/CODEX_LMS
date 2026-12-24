@@ -130,5 +130,5 @@ CHAPTER = chapter('pr-ca', 'B10: Two Services That Trust Nobody',
                            ('certificate signing request', 'a public key with the wish to have it certified'),
                            ('enrolment', 'the first time a service receives an identity'),
                            ('SPIFFE ID', 'a name for a service in the form of a URI'),
-                           ('zero trust', 'checking every call, wherever it comes from')],
+                           ],
                   level='advanced', part='proj', file='43p-1-10-ca.gm', section=SECTION)

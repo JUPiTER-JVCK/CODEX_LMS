@@ -187,7 +187,7 @@ blocks = [
 CHAPTER = chapter('codes', 'Codes: Shorter, Safer, Repairable',
                   'Compression, checksums and error correction, from Huffman’s tree to the QR code under your thumb.', 'formats', 119,
                   ['Estimate how far a text can be compressed', 'Build a Huffman code and unpack an LZ77 stream', 'Choose between a check digit, a CRC and a MAC', 'Explain how a damaged QR code can still be read'],
-                  blocks, [('entropy', 'the average information per symbol, a lower limit for lossless compression'),
+                  blocks, [('entropy (information)', "the average information per symbol, a lower limit for lossless compression; for a file's bytes it runs from 0 to 8 bits per byte and is high for compressed, encrypted and random data"),
                            ('lossless compression', 'compression that returns exactly the original'),
                            ('lossy compression', 'compression that drops details a person is unlikely to notice'),
                            ('Huffman code', 'a code with short words for frequent symbols, none of which begins another'),

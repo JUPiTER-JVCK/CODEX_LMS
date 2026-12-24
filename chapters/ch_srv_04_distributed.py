@@ -210,7 +210,7 @@ blocks = [
 CHAPTER = chapter('distributed', 'Distributed Systems: Agreeing Without a Clock',
                   'Order, copies, majorities and gossip: dependable results from machines that fail.', 'terraform', 130,
                   ['Make repeated messages harmless', 'Order events without a common clock', 'Choose N, R and W and explain CAP', 'Explain how Raft elects a leader and commits an entry'],
-                  blocks, [('idempotent', 'having the same effect whether done once or several times'),
+                  blocks, [
                            ('Lamport clock', 'a counter that respects cause and effect between machines'),
                            ('vector clock', 'one counter per machine, which also shows when two events were independent'),
                            ('quorum', 'the number of nodes that have to agree'),
@@ -218,5 +218,6 @@ CHAPTER = chapter('distributed', 'Distributed Systems: Agreeing Without a Clock'
                            ('consensus', 'several machines agreeing on one value or one order despite failures'),
                            ('split brain', 'two parts of a system that both consider themselves the leader'),
                            ('consistent hashing', 'distributing keys so that few of them move when a machine is added'),
-                           ('CRDT', 'a data type whose copies can be merged without conflicts')],
+                           ('CRDT', 'a data type whose copies can be merged without conflicts'),
+    ('saga', 'a chain of local transactions, each with an action that undoes it'),],
                   part='srv', file='40a5-distributed.gm')

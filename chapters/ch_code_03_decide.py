@@ -312,7 +312,7 @@ terms = [
     ('else', 'the branch that runs when the if condition is false'),
     ('elif / else if', 'an extra question, asked only when the earlier ones were false'),
     ('branch', 'one of the paths a program can take at a decision'),
-    ('block', 'the group of instructions that belongs to an if, else or loop'),
+    ('block', 'the group of instructions that belongs to an if, else or loop; in Python, the indented lines under a line ending in a colon'),
     ('and / or / not', 'words (&&, || and ! in JavaScript) that combine or reverse yes/no answers'),
     ('sensor', 'a command that asks about the situation and answers true or false, such as front_is_clear()'),
 ]

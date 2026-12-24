@@ -1445,19 +1445,9 @@
    "line": 461
   },
   {
-   "term": "shell",
-   "def": "A program that reads the lines you type, expands them, and starts other programs; macOS uses zsh by default",
-   "line": 462
-  },
-  {
    "term": "zsh",
    "def": "The Z shell, the default interactive shell on macOS since Catalina",
    "line": 463
-  },
-  {
-   "term": "prompt",
-   "def": "The text the shell prints to show it is ready for a command, ending in `%` for a normal user",
-   "line": 464
   },
   {
    "term": "command",
@@ -1483,11 +1473,6 @@
    "term": "placeholder",
    "def": "A yellow chip in the book that stands for a value you choose, such as a host name",
    "line": 469
-  },
-  {
-   "term": "exit status",
-   "def": "The number a finished program returns to the shell: zero for success, non-zero for failure",
-   "line": 470
   },
   {
    "term": "read-only command",

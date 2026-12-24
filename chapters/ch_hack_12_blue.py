@@ -209,9 +209,7 @@ terms = [
     ('CVSS', 'the Common Vulnerability Scoring System: an industry-standard, multi-factor severity score'),
     ('severity rubric', 'a simpler, two-factor (impact x likelihood) stand-in for full CVSS scoring, good enough for most reports'),
     ('executive summary', 'the plain-language, risk-focused opening section of a report, written for a non-technical reader'),
-    ('finding', 'one reported issue: what it is, the evidence for it, why it matters, and the specific fix'),
     ('remediation', 'the specific, actionable change that resolves a finding'),
-    ('capstone', 'a final project that applies a course\'s skills together, rather than one at a time'),
 ]
 
 CHAPTER = chapter('hack-blue', 'Defence and Reporting',

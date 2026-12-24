@@ -418,13 +418,6 @@ blocks = [
 ]
 
 terms = [
-    ('capture filter', 'a BPF expression, as used by tcpdump, that decides which packets are saved while capturing'),
-    ('display filter', 'a Wireshark expression over dissected fields that decides which saved packets are shown'),
-    ('BPF', 'Berkeley Packet Filter: the kernel mechanism and filter language capture filters compile to'),
-    ('dissector', 'the Wireshark code that decodes one protocol and names its fields'),
-    ('promiscuous mode', 'a network card setting that passes up every frame it sees, not only frames addressed to it'),
-    ('monitor mode', 'a Wi-Fi card setting that receives all 802.11 frames on a channel without joining a network'),
-    ('SNI', 'Server Name Indication: the site name a TLS client sends in clear text in its Client Hello'),
     ('tcp.stream', 'the index Wireshark gives each TCP conversation, used to filter or follow one connection'),
 ]
 

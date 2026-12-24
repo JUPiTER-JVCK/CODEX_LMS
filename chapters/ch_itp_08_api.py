@@ -151,7 +151,6 @@ terms = [
     ('Unix domain socket', 'a local socket that is a file: only processes on the same machine with permission on the file can connect'),
     ('newline-delimited JSON', 'one JSON object per line, so a stream can be cut into messages at each newline'),
     ('API token', 'a secret sent with each request to prove the client may use the API'),
-    ('constant-time comparison', 'comparing secrets in a way whose duration does not reveal how many characters matched'),
     ('event stream', 'messages a server sends without being asked, after the client subscribes'),
     ('smoke test', 'a quick check that the most important path works at all'),
     ('BatchMode', 'an ssh option that never prompts: if a password or a host key decision is needed, it fails instead'),

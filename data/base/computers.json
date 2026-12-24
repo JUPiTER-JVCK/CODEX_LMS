@@ -1758,7 +1758,7 @@
   },
   {
    "term": "file descriptor",
-   "def": "A small integer naming an open file, device, pipe or socket within a process",
+   "def": "A small integer naming an open file, device, pipe or socket within a process; 0, 1 and 2 are stdin, stdout and stderr",
    "line": 1034
   },
   {

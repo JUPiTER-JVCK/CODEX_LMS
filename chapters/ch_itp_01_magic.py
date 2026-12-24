@@ -121,13 +121,9 @@ blocks = [
 ]
 
 terms = [
-    ('magic number', 'a fixed sequence of bytes at a known offset (usually the start) that identifies a file format'),
-    ('polyglot', 'a file that is valid in two formats at once, such as a PNG with a ZIP appended'),
     ('carving', 'finding and extracting files by their signatures inside a larger file or disk image, ignoring file names'),
-    ('entropy', 'how evenly a file uses the 256 byte values, from 0 to 8 bits per byte; high for compressed, encrypted and random data'),
     ('Hilbert curve', 'a path through a square that keeps points close along the path close in the square; used to draw a file as a picture'),
     ('CRC-32', 'a 32-bit checksum that detects accidental changes; PNG and ZIP store one per chunk or entry'),
-    ('chunk', 'one length–type–data–CRC record in a PNG file'),
     ('byte-order mark', 'U+FEFF at the start of a text file, showing its encoding and byte order (FF FE for UTF-16 little-endian)'),
     ('.DS_Store', 'a hidden file Finder keeps in each folder it has shown, holding view settings and per-file records by name'),
 ]

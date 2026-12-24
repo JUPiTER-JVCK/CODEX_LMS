@@ -430,7 +430,6 @@ terms = [
     ('DNS tunnelling', 'carrying data inside DNS queries and answers to a name server the attacker controls'),
     ('cache poisoning', 'getting a resolver to store a forged answer, which it then serves to every client'),
     ('Kaminsky attack', 'a 2008 technique that raced forged answers for names that cannot be cached; defeated by source-port randomisation'),
-    ('DNSSEC', 'digital signatures on DNS records, validated by the resolver, that prove the data is genuine'),
     ('DoH / DoT', 'DNS over HTTPS and DNS over TLS: encryption between a client and its resolver'),
     ('SPF', 'a TXT record listing the servers allowed to send mail for a domain'),
     ('DKIM', 'a signature on each message that receivers verify with a public key in DNS'),

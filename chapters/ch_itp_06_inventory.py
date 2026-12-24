@@ -122,9 +122,6 @@ blocks = [
 ]
 
 terms = [
-    ('listening socket', 'an address and port on which a program waits for connections'),
-    ('bind address', 'the local address a socket listens on; it decides which networks can connect'),
-    ('loopback', 'the addresses 127.0.0.0/8 and ::1, which never leave the machine'),
     ('all interfaces', 'binding to 0.0.0.0 or [::] (shown as *), so every address of the machine accepts connections'),
     ('port publishing', 'mapping a host port to a container port; Docker binds it to all host addresses unless told otherwise'),
     ('UPnP', 'a protocol that lets devices ask a home router to open ports, often enabled by default'),

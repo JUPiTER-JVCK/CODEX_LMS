@@ -2407,11 +2407,6 @@
    "line": 2490
   },
   {
-   "term": "closure",
-   "def": "A function together with the scope it was created in, which keeps those variables alive after the outer function returns",
-   "line": 2491
-  },
-  {
    "term": "this",
    "def": "An implicit parameter whose value is decided by how a function is called (method call, plain call, new, call/apply/bind)",
    "line": 2492
@@ -2432,23 +2427,13 @@
    "line": 2495
   },
   {
-   "term": "iterator",
-   "def": "An object with a next() method returning { value, done }",
-   "line": 2496
-  },
-  {
-   "term": "generator",
-   "def": "A function declared with function* whose body runs lazily, pausing at each yield",
-   "line": 2497
-  },
-  {
    "term": "ES module",
    "def": "A JavaScript file with its own scope that shares values through import and export; standard in browsers and Node",
    "line": 2498
   },
   {
    "term": "CommonJS",
-   "def": "Node's original module system, using require() and module.exports",
+   "def": "Node's original module system, using require() and module.exports, loaded synchronously",
    "line": 2499
   }
  ]

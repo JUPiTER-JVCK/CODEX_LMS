@@ -1529,11 +1529,6 @@
    "line": 2142
   },
   {
-   "term": "event delegation",
-   "def": "One listener on a parent element that handles events from children, including ones added later",
-   "line": 2143
-  },
-  {
    "term": "RSS",
    "def": "An XML format for feeds of dated items that reader apps subscribe to",
    "line": 2144
@@ -1542,11 +1537,6 @@
    "term": "HttpError",
    "def": "An error class carrying an HTTP status (and optional field messages) so one handler can answer every failure consistently",
    "line": 2145
-  },
-  {
-   "term": "bind address",
-   "def": "The local IP a server listens on: `127.0.0.1` for this machine only, `0.0.0.0` for every interface",
-   "line": 2146
   }
  ],
  "section": "Capstones and next steps"

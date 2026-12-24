@@ -737,7 +737,7 @@ blocks = [
 ]
 
 terms = [
-    ('cookie', 'a small piece of text a site asks the browser to keep and send back with later requests to that site'),
+    ('cookie', 'a small piece of text a site asks the browser to keep and send back with later requests to that site; the basis of web sessions'),
     ('cookie jar', 'the browser’s store of cookies; curl keeps one in a text file with -c and -b'),
     ('Set-Cookie', 'the response header a server uses to create or update a cookie'),
     ('Cookie header', 'the request header that carries the name=value pairs of every matching cookie; it never includes the attributes'),
@@ -746,7 +746,6 @@ terms = [
     ('first-party cookie', 'a cookie from the site shown in the address bar'),
     ('third-party cookie', 'a cookie from another site embedded in the page, such as an ad or a widget'),
     ('site', 'for cookies, the registrable domain: one label plus the public suffix, such as shop.example or shop.co.uk'),
-    ('origin', 'scheme, host and port together; stricter than a site'),
     ('registrable domain', 'the part of a host a person or company can register, below a public suffix such as com or co.uk'),
     ('public suffix', 'a domain under which many unrelated parties register names, such as com, co.uk or github.io; cookies cannot be set for one'),
     ('Domain attribute', 'makes a cookie available to a host and all its subdomains; without it, only the exact host'),
@@ -757,8 +756,6 @@ terms = [
     ('Partitioned (CHIPS)', 'a cookie attribute that gives an embedded third-party cookie a separate jar for each top-level site'),
     ('__Host- prefix', 'a cookie name prefix the browser enforces: Secure, Path=/ and no Domain, so only that exact host can set it'),
     ('session ID', 'a random key, kept in a cookie, that points at a login session stored on the server'),
-    ('XSS', 'cross-site scripting: attacker-controlled script that runs in your page'),
-    ('CSRF', 'cross-site request forgery: a request from another site that rides on your logged-in cookie'),
     ('tracking pixel', 'a tiny image or script request whose job is to report that a page or email was opened'),
     ('fingerprinting', 'recognising a browser from its technical details (screen, fonts, rendering) with nothing stored'),
     ('Total Cookie Protection', 'Firefox’s separate cookie jar for each site, so third-party cookies cannot join visits across sites'),

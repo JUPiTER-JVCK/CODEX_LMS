@@ -2425,7 +2425,7 @@
   },
   {
    "term": "PEP 668",
-   "def": "The standard that lets an OS package manager mark a Python as externally managed, which makes pip refuse global installs",
+   "def": "The standard that lets an OS package manager mark a Python as externally managed, which makes pip refuse global installs; use a virtual environment instead",
    "line": 1742
   },
   {
@@ -2439,7 +2439,7 @@
    "line": 1744
   },
   {
-   "term": "namespace",
+   "term": "namespace (Python)",
    "def": "A mapping of names to objects; every module, function and class has its own",
    "line": 1745
   },
@@ -2447,11 +2447,6 @@
    "term": "relative import",
    "def": "An import written with leading dots that is resolved against the current package",
    "line": 1746
-  },
-  {
-   "term": "PyPI",
-   "def": "The Python Package Index, the public repository pip downloads from",
-   "line": 1747
   },
   {
    "term": "subcommand",

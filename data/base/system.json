@@ -3580,13 +3580,8 @@
   },
   {
    "term": "launchd",
-   "def": "The macOS service manager and process number 1",
+   "def": "The macOS service manager and process number 1; it starts and schedules jobs from property-list files",
    "line": 1261
-  },
-  {
-   "term": "SIP",
-   "def": "System Integrity Protection: keeps system files read-only even for root",
-   "line": 1262
   },
   {
    "term": "TCC",

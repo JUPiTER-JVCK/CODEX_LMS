@@ -1673,19 +1673,9 @@
    "line": 693
   },
   {
-   "term": "login shell",
-   "def": "A shell started as the first shell of a session; it reads ~/.zprofile at startup",
-   "line": 694
-  },
-  {
-   "term": "PATH",
+   "term": "PATH (environment variable)",
    "def": "The list of folders, separated by colons, that the shell searches for a command",
    "line": 695
-  },
-  {
-   "term": "virtual environment",
-   "def": "A project-private folder holding its own Python interpreter and installed packages",
-   "line": 696
   },
   {
    "term": "PyCharm",
@@ -1701,11 +1691,6 @@
    "term": "here-document",
    "def": "Shell syntax (<<MARK) that feeds the following lines to a command as input",
    "line": 699
-  },
-  {
-   "term": "PEP 668",
-   "def": "The Python rule that stops pip from changing a system-managed Python; use a virtual environment",
-   "line": 700
   },
   {
    "term": "working directory",

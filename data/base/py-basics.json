@@ -4079,11 +4079,6 @@
    "line": 1800
   },
   {
-   "term": "float",
-   "def": "A 64-bit binary floating-point number (IEEE 754)",
-   "line": 1801
-  },
-  {
    "term": "truthiness",
    "def": "The rule that decides whether a value counts as True or False in a condition",
    "line": 1802
@@ -4092,11 +4087,6 @@
    "term": "slice",
    "def": "A piece of a sequence selected with start:stop:step, such as s[1:4]",
    "line": 1803
-  },
-  {
-   "term": "f-string",
-   "def": "A string literal prefixed with f whose {} fields are replaced by expression values",
-   "line": 1804
   },
   {
    "term": "encoding",

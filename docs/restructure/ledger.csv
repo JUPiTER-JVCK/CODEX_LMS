@@ -845,3 +845,45 @@ d9ffeb7f081e,paragraph,ai-foundations/predict,ai-foundations/predict,merged,"N5:
 193b5f86ee53,paragraph,thinking/git,github/git,merged,"E333: the same sentence, and it now says to put your own name (24 December 2026)"
 aiinf-project,project,ai-inference/practice,ai-inference/practice,changed,"E362: the prediction uses the memory lab, which has the 4-billion setting, and says how to get from size to speed (24 December 2026)"
 1f713767f11a,paragraph,pr-ca/renew,pr-ca/renew,merged,"E334: the same explanation; the certificate goes into a new context (24 December 2026)"
+login shell,term,setup,zsh-basics,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+pep 668,term,setup,py-modules,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+file descriptor,term,computers,computers,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+entropy,term,codes,codes,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+encapsulation,term,networks,networks,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+port,term,networks,ports,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+socket,term,networks,ports,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+nat,term,networks,networks,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+wildcard mask,term,addressing,addressing,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+alias,term,zsh-basics,zsh-basics,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+glob qualifier,term,zsh-basics,zsh-basics,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+associative array,term,text,text,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+launchd,term,scripting,system,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+float,term,code-vars,code-vars,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+template literal,term,code-vars,code-vars,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+block,term,code-decide,code-decide,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+off-by-one error,term,code-loops,code-loops,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+scope,term,code-funcs,code-funcs,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+attribute,term,code-objects,code-objects,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+utun,term,net-local,net-local,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+idempotent,term,http,http,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+cookie,term,http,cookies,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+sni,term,http,tls,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+0-rtt,term,webproto,webproto,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+pcap,term,capture,capture,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+baseline,term,nmap,css,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+bastion,term,ssh,ssh,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+link-local address,term,troubleshoot,troubleshoot,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+link type,term,wltest,rfdev-wifimon,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+repl,term,py-start,py-start,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+closure,term,py-flow,py-flow,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+hash table,term,py-data,structures,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+context manager,term,py-files,py-files,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+breakpoint,term,py-errors,py-errors,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+generator,term,py-oop,py-oop,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+origin,term,web-intro,web-intro,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+commonjs,term,js-deeper,js-deeper,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+loopback,term,httpclient,hack-rules,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+robots.txt,term,httpclient,hack-osint,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+mcp,term,ai-agents,ai-mcp,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+persistence,term,defend,defend,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
+dhcp snooping,term,hack-spoof,hack-spoof,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added

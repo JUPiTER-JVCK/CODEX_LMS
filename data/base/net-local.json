@@ -2789,7 +2789,7 @@
   },
   {
    "term": "utun",
-   "def": "A user-space tunnel interface used by VPNs and system features",
+   "def": "A user-space tunnel interface, such as utun4, used by VPNs and system features",
    "line": 961
   },
   {

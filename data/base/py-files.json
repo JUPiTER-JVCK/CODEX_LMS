@@ -3064,23 +3064,13 @@
  ],
  "terms": [
   {
-   "term": "file descriptor",
-   "def": "A small integer the kernel uses to identify an open file; 0, 1 and 2 are stdin, stdout and stderr",
-   "line": 1940
-  },
-  {
    "term": "buffer",
    "def": "Memory that batches reads and writes so the program makes fewer system calls",
    "line": 1941
   },
   {
-   "term": "encoding",
-   "def": "The rule that converts characters to bytes and back; UTF-8 is the standard",
-   "line": 1942
-  },
-  {
    "term": "context manager",
-   "def": "An object used with with that sets something up and always cleans up afterwards",
+   "def": "An object with __enter__ and __exit__ that a with statement uses to set something up and always clean up afterwards",
    "line": 1943
   },
   {
@@ -3094,44 +3084,14 @@
    "line": 1945
   },
   {
-   "term": "JSON",
-   "def": "A text format for nested data built from objects, arrays, strings, numbers, booleans and null",
-   "line": 1946
-  },
-  {
    "term": "aware datetime",
    "def": "A datetime that carries its UTC offset, so it can be compared across time zones",
    "line": 1947
   },
   {
-   "term": "regex",
-   "def": "A pattern language for matching text, used by grep, sed, awk and Python's re module",
-   "line": 1948
-  },
-  {
    "term": "raw string",
    "def": "A string prefixed with r in which backslashes are kept literally; the right form for regex patterns",
    "line": 1949
-  },
-  {
-   "term": "greedy",
-   "def": "A quantifier that matches as much text as possible before giving back",
-   "line": 1950
-  },
-  {
-   "term": "capture group",
-   "def": "Parentheses in a regex that remember the text they matched",
-   "line": 1951
-  },
-  {
-   "term": "shebang",
-   "def": "The first line #! naming the interpreter that should run a script",
-   "line": 1952
-  },
-  {
-   "term": "exit status",
-   "def": "The number a program returns to the shell: 0 for success, non-zero for failure",
-   "line": 1953
   },
   {
    "term": "SIGPIPE",

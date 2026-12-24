@@ -2025,7 +2025,7 @@
  "terms": [
   {
    "term": "REPL",
-   "def": "Read-evaluate-print loop: the interactive Python prompt where each statement runs as soon as you press Enter",
+   "def": "Read-evaluate-print loop: an interactive prompt that runs each statement as soon as you press Enter, as in Python, `node` without arguments or the browser Console",
    "line": 879
   },
   {
@@ -2049,11 +2049,6 @@
    "line": 883
   },
   {
-   "term": "shebang",
-   "def": "The `#!` first line of a script that names the interpreter the kernel should launch",
-   "line": 884
-  },
-  {
    "term": "PEP",
    "def": "Python Enhancement Proposal: a numbered design document, such as PEP 8 (style) and PEP 668 (externally managed environments)",
    "line": 885
@@ -2062,11 +2057,6 @@
    "term": "docstring",
    "def": "A string literal as the first statement of a module or function, shown by `help()`",
    "line": 886
-  },
-  {
-   "term": "traceback",
-   "def": "The report Python prints for an uncaught exception, listing the calls that led to it, with the error on the last line",
-   "line": 887
   },
   {
    "term": "PYTHONPATH",

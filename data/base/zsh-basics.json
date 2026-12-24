@@ -3779,7 +3779,7 @@
   },
   {
    "term": "prompt",
-   "def": "The text the shell prints to show it is ready for a command",
+   "def": "The text the shell prints to show it is ready for a command, ending in `%` for a normal user",
    "line": 1163
   },
   {
@@ -3799,7 +3799,7 @@
   },
   {
    "term": "glob qualifier",
-   "def": "A zsh suffix in parentheses that filters glob results by file type, age or size",
+   "def": "A zsh suffix in parentheses that filters glob results by file type, age or size, and can order them",
    "line": 1167
   },
   {
@@ -3809,7 +3809,7 @@
   },
   {
    "term": "login shell",
-   "def": "A shell started as part of logging in; Terminal.app starts one for each tab",
+   "def": "A shell started as part of logging in; Terminal.app starts one for each tab, and it reads ~/.zprofile at startup",
    "line": 1169
   },
   {

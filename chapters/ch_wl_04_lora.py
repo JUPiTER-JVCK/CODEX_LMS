@@ -223,7 +223,7 @@ blocks = [
 
 terms = [
     ('LPWAN', 'low-power wide-area network: long range, low data rate, years on a battery'),
-    ('LoRa', 'a radio modulation (chirp spread spectrum) with no security of its own'),
+    ('LoRa (radio)', 'a radio modulation (chirp spread spectrum) with no security of its own'),
     ('LoRaWAN', 'the network protocol over LoRa: addressing, joining, AES encryption and integrity'),
     ('spreading factor', 'SF7 to SF12: higher means longer range and a much slower, longer frame'),
     ('duty cycle', 'the share of time a device is allowed to transmit; it limits how much a device can send'),
@@ -232,7 +232,7 @@ terms = [
     ('NwkSKey / AppSKey', 'session keys: the first protects integrity (the MIC), the second the application payload'),
     ('DevNonce / JoinNonce', 'fresh numbers from the device and the server that make each join\'s keys different'),
     ('FCnt', 'the frame counter; part of the MIC input and of the replay check'),
-    ('MIC', 'the 4-byte AES-CMAC tag on each LoRaWAN frame'),
+    ('MIC (LoRaWAN)', 'the 4-byte AES-CMAC tag on each LoRaWAN frame'),
     ('LoRaTap', 'the capture header that records radio metadata for a LoRa frame; Wireshark link type 270'),
 ]
 

@@ -474,7 +474,7 @@ terms = [
     ('hash', 'a one-way function giving a fixed-size digest; any change to the input changes the digest'),
     ('digest', 'the fixed-size output of a hash function'),
     ('preimage', 'an input that hashes to a given digest; finding one should take about 2 to the power n work'),
-    ('collision', 'two different inputs with the same digest; finding one takes only about 2 to the power n/2 work (the birthday bound)'),
+    ('collision (cryptography)', 'two different inputs with the same digest; finding one takes only about 2 to the power n/2 work (the birthday bound)'),
     ('length extension', 'an attack on Merkle–Damgård hashes: from H(secret + m) an attacker can compute H(secret + m + padding + more) without the secret'),
     ('salt', 'random bytes stored with a password hash so equal passwords hash differently'),
     ('pepper', 'a secret value, shared by all users and kept outside the database, mixed into password hashes'),
@@ -485,7 +485,7 @@ terms = [
     ('HMAC', 'a standard way to build a MAC from a hash function such as SHA-256'),
     ('constant-time comparison', 'comparing two secrets in a time that does not depend on where they first differ (hmac.compare_digest)'),
     ('avalanche effect', 'changing one input bit flips about half of the output bits'),
-    ('k-anonymity', 'checking a value against a list by sending only a short prefix of its hash, so the service never learns it'),
+    ('k-anonymity (password lookup)', 'checking a value against a list by sending only a short prefix of its hash, so the service never learns it'),
 ]
 
 CHAPTER = chapter('crypto-hashing', 'Hashing and MACs',

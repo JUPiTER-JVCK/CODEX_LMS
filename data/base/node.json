@@ -2566,27 +2566,12 @@
    "line": 2658
   },
   {
-   "term": "REPL",
-   "def": "Read-eval-print loop: the interactive prompt you get by running `node` without arguments",
-   "line": 2659
-  },
-  {
-   "term": "CommonJS",
-   "def": "Node's original module system: `require()` and `module.exports`, loaded synchronously",
-   "line": 2660
-  },
-  {
-   "term": "ES module",
-   "def": "The standard JavaScript module system (`import`/`export`), the default for new Node code with `\"type\": \"module\"`",
-   "line": 2661
-  },
-  {
    "term": "EventEmitter",
    "def": "A Node object that calls registered listener functions synchronously when it emits a named event",
    "line": 2662
   },
   {
-   "term": "stream",
+   "term": "stream (Node.js)",
    "def": "An object that moves data in chunks (Readable, Writable, Transform) with back-pressure, so memory stays bounded",
    "line": 2663
   },

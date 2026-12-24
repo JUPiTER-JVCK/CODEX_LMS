@@ -1889,7 +1889,7 @@
  "terms": [
   {
    "term": "link-local address",
-   "def": "A self-assigned 169.254.x.x IPv4 address a host uses when DHCP fails; it only works on the local segment",
+   "def": "A self-assigned address that works on one network segment only: 169.254.x.x in IPv4, which a host uses when DHCP fails, and fe80::/10 in IPv6",
    "line": 1007
   },
   {
@@ -1903,34 +1903,14 @@
    "line": 1009
   },
   {
-   "term": "split DNS",
-   "def": "Sending queries for some domains to one resolver and everything else to another, as VPNs often do",
-   "line": 1010
-  },
-  {
-   "term": "path MTU",
-   "def": "The largest packet that crosses an entire path without fragmentation",
-   "line": 1011
-  },
-  {
    "term": "MTU black hole",
    "def": "A path that silently drops packets larger than some size, so small traffic works and large transfers stall",
    "line": 1012
   },
   {
-   "term": "Happy Eyeballs",
-   "def": "A client technique that tries IPv6 and IPv4 almost together and uses whichever connects first",
-   "line": 1013
-  },
-  {
    "term": "PAC file",
    "def": "A proxy auto-config script a browser downloads to decide which proxy, if any, each URL uses",
    "line": 1014
-  },
-  {
-   "term": "RSSI",
-   "def": "Received signal strength indicator, in dBm; closer to 0 is stronger",
-   "line": 1015
   },
   {
    "term": "signal-to-noise ratio",

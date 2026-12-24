@@ -242,13 +242,11 @@ blocks = [
 ]
 
 terms = [
-    ('bug', 'a flaw in a program that makes it do something other than what was intended'),
     ('debugging', 'finding and fixing bugs'),
     ('syntax error', 'a mistake in the shape of the code, so the language cannot read it'),
     ('runtime error', 'an error that happens while the program is running, usually stopping it'),
     ('logic bug', 'the program runs but gives the wrong answer; no error message'),
     ('traceback', 'the report Python prints when a program crashes, showing the trail of calls and the error'),
-    ('off-by-one error', 'a bug where something happens one time too many or too few, usually at a boundary'),
     ('assert', 'a check that stops the program with an error if a statement is false'),
     ('test', 'a small program that checks that a function gives the right answers'),
     ('reproduce', 'to make a bug happen reliably so you can study and fix it'),

@@ -101,6 +101,5 @@ CHAPTER = chapter('pr-siem', 'B11: A Detective’s Desk',
                   blocks, [('network sensor', 'a program that turns packets into a log of conversations'),
                            ('beaconing', 'regular calls of malicious software to its operator'),
                            ('DNS tunnel', 'data hidden in the names of DNS questions'),
-                           ('false positive', 'an alarm for something harmless'),
                            ('detection as code', 'keeping rules as tested files under version control')],
                   part='proj', file='43p-1-11-siem.gm', section=SECTION)

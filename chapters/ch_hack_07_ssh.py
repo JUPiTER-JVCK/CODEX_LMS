@@ -323,11 +323,6 @@ blocks = [
 
 terms = [
     ('trust on first use (TOFU)', 'accepting a server\'s key the first time it is seen, with no outside authority to check it against'),
-    ('host key', 'the key pair that identifies an SSH server; checked against known_hosts on every connection'),
-    ('known_hosts', 'the file that records which host key was seen for each server, so a later change is noticed'),
-    ('brute force', 'trying many passwords against one account'),
-    ('password spraying', 'trying one or a few passwords across many accounts, to stay under lockout thresholds'),
-    ('ssh-agent', 'a background process that holds decrypted private keys in memory for the length of a session'),
     ('agent forwarding', 'letting a later SSH hop use the keys in your local agent, without copying the private key'),
     ('SSH certificate', 'a short-lived credential signed by a trusted authority key, used instead of a long-lived key in authorized_keys'),
     ('local forward (-L)', 'a tunnel that makes something reachable from the server available on the client'),

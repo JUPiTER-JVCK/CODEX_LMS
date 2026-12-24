@@ -2868,7 +2868,7 @@
    "line": 1105
   },
   {
-   "term": "fingerprint",
+   "term": "fingerprint (SSH key)",
    "def": "Short SHA-256 hash of a public key, used to compare keys without reading all of it",
    "line": 1106
   },
@@ -2884,7 +2884,7 @@
   },
   {
    "term": "bastion",
-   "def": "A hardened server that is the single entry point to a private network",
+   "def": "A hardened server that is the single entry point to a private network; also called a jump host",
    "line": 1109
   },
   {

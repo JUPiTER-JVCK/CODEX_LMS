@@ -1968,11 +1968,6 @@
    "line": 946
   },
   {
-   "term": "DOM",
-   "def": "Document Object Model: the live tree of objects the browser builds from HTML, which scripts read and change",
-   "line": 947
-  },
-  {
    "term": "URL",
    "def": "A string that names a resource and how to reach it: scheme, host, port, path, query and fragment",
    "line": 948
@@ -1984,7 +1979,7 @@
   },
   {
    "term": "origin",
-   "def": "The combination of scheme, host and port; the unit of trust in the browser",
+   "def": "The combination of scheme, host and port; the unit of trust in the browser, stricter than a site",
    "line": 950
   },
   {
@@ -2021,11 +2016,6 @@
    "term": "client-side rendering",
    "def": "Sending a minimal page and building the content in the browser with JavaScript and an API",
    "line": 957
-  },
-  {
-   "term": "API",
-   "def": "Here, a set of URLs that return data (usually JSON) for programs rather than pages for people",
-   "line": 958
   }
  ]
 }

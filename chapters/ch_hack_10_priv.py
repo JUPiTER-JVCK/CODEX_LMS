@@ -400,12 +400,10 @@ terms = [
     ('PATH hijacking', 'placing a malicious program earlier in a search path than the real one a privileged process calls by name'),
     ('post-exploitation', 'everything done with access once it is obtained: data of interest, lateral movement, persistence, cleanup'),
     ('lateral movement', 'using access to one machine, or a credential found on it, to reach others'),
-    ('persistence', 'making access survive a reboot, a password change or a logout'),
     ('IAM (identity and access management)', 'a cloud provider\'s system of users, roles and policies that decide who may do what to which resource'),
     ('privileged container', 'a container run with nearly all of the host kernel\'s capabilities, removing most of the isolation containers normally provide'),
     ('image digest', 'a cryptographic hash identifying an exact container image, unlike a mutable tag such as latest'),
     ('RBAC (role-based access control)', 'in Kubernetes, the rules governing which users and service accounts may act on which cluster resources'),
-    ('baseline', 'a saved, known-good snapshot of a configuration, used to spot what has changed'),
 ]
 
 CHAPTER = chapter('hack-priv', 'Privilege Escalation',

@@ -185,10 +185,7 @@ blocks = [
 
 terms = [
     ('web scraping', 'collecting data from web pages with a program'),
-    ('robots.txt', 'a file at the root of a site that asks automated clients to avoid some paths and to slow down'),
-    ('sitemap', 'an XML list of the pages a site wants found'),
     ('CSS selector', 'a pattern that matches elements by tag, class, id, attribute and position'),
-    ('XPath', 'a path language for selecting nodes in an XML or HTML tree'),
     ('JSON-LD', 'structured data in a script tag, usually schema.org types, meant for machines'),
     ('crawl bounds', 'the page, depth, delay and origin limits a crawler keeps to'),
 ]

@@ -1610,12 +1610,12 @@
  "terms": [
   {
    "term": "socket",
-   "def": "An endpoint for network communication; the kernel gives a program a file descriptor for it",
+   "def": "An endpoint for network communication: an IP address, a port and a protocol; the kernel gives a program a file descriptor for it",
    "line": 959
   },
   {
    "term": "port",
-   "def": "A 16-bit number that routes arriving data to the right socket on a host",
+   "def": "A 16-bit number that identifies a program on a host at the transport layer and routes arriving data to the right socket",
    "line": 960
   },
   {
@@ -1652,11 +1652,6 @@
    "term": "banner",
    "def": "The first text a service sends when you connect, often its name and version",
    "line": 967
-  },
-  {
-   "term": "filtered",
-   "def": "An nmap port state meaning probes get no answer, usually because a firewall drops them",
-   "line": 970
   },
   {
    "term": "netcat",

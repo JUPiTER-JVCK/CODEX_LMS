@@ -3427,7 +3427,7 @@
    "line": 1175
   },
   {
-   "term": "greedy",
+   "term": "greedy (regex)",
    "def": "A quantifier that matches as much text as possible before giving back",
    "line": 1176
   },
@@ -3443,7 +3443,7 @@
   },
   {
    "term": "associative array",
-   "def": "A map from string keys to values, created on first use in awk",
+   "def": "A map from string keys to values: created on first use in awk, declared with `typeset -A` in zsh",
    "line": 1179
   },
   {

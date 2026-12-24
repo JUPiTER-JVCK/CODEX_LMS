@@ -131,8 +131,6 @@ terms = [
     ('Punycode', 'the ASCII encoding of an internationalised domain name label, written with the prefix xn--'),
     ('homograph attack', 'a look-alike domain that uses letters from another alphabet that look like Latin ones'),
     ('Base64URL', 'Base64 with - and _ instead of + and /, and usually no padding; used in URLs and JWTs'),
-    ('XOR', 'exclusive or; applying one byte to every byte of a message is a trivial, reversible disguise'),
-    ('JWT', 'JSON Web Token: a header, claims and a signature, each Base64URL, joined by dots'),
     ('indicator of compromise', 'a fact that identifies an attack, such as a domain, an address or a file hash'),
     ('defanging', 'writing an indicator so it cannot be clicked: hxxps and [.] instead of https and .'),
 ]

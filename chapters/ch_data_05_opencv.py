@@ -236,7 +236,7 @@ CHAPTER = chapter('opencv', 'Computer Vision with OpenCV',
                   blocks, [('structuring element', 'the footprint of neighbours examined by a morphological operation'),
                            ('opening', 'erosion followed by dilation with the chosen structuring element'),
                            ('bounding box', 'a rectangle enclosing the points or pixels of interest'),
-                           ('kernel', 'a matrix of weights applied to a neighbourhood'),
+                           ('kernel (image filter)', 'a matrix of weights applied to a neighbourhood'),
                            ('morphology', 'shape changes produced by operations such as erosion and dilation'),
                            ('contour', 'a series of points on a region boundary')],
                   part='data', file='28.05-opencv.gm')

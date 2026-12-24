@@ -2545,19 +2545,9 @@
    "line": 1172
   },
   {
-   "term": "REPL",
-   "def": "Read-eval-print loop: an interactive prompt that evaluates each input and prints the result, like the Console or Python's >>>",
-   "line": 1173
-  },
-  {
    "term": "console utilities",
    "def": "Helpers such as $0, $$(), $x() and copy() that exist only in the DevTools Console, not in page scripts",
    "line": 1174
-  },
-  {
-   "term": "breakpoint",
-   "def": "A marker that pauses execution when a line, condition, DOM change, request or event is reached",
-   "line": 1175
   },
   {
    "term": "logpoint",
@@ -2565,12 +2555,7 @@
    "line": 1176
   },
   {
-   "term": "call stack",
-   "def": "The chain of active function calls that led to the current line, innermost first",
-   "line": 1177
-  },
-  {
-   "term": "scope",
+   "term": "scope (DevTools)",
    "def": "The variables visible at a point in the code: local, closure, script and global",
    "line": 1178
   },
@@ -2580,14 +2565,9 @@
    "line": 1179
   },
   {
-   "term": "waterfall",
+   "term": "waterfall (page loading)",
    "def": "The Network panel's timeline showing when each request started and how long each phase took",
    "line": 1180
-  },
-  {
-   "term": "TTFB",
-   "def": "Time to first byte: the wait between sending a request and receiving the first byte of the response",
-   "line": 1181
   },
   {
    "term": "HAR",

@@ -176,6 +176,6 @@ CHAPTER = chapter('ai-security', 'Attacking and Defending AI Systems',
                            ('red team', 'people who attack a system on behalf of its owner'),
                            ('taint tracking', 'remembering which values came from an untrusted source'),
                            ('excessive agency', 'more tools, rights or freedom than a task needs'),
-                           ('canary', 'a unique marker whose appearance proves that data leaked'),
+                           ('canary (data leak)', 'a unique marker whose appearance proves that data leaked'),
                            ('safetensors', 'a file format for model weights that cannot run code')],
                   part='ai', file='40b-05-security.gm')

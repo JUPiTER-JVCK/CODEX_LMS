@@ -2868,29 +2868,9 @@
  ],
  "terms": [
   {
-   "term": "class",
-   "def": "A blueprint that defines the attributes and methods of a type",
-   "line": 2469
-  },
-  {
-   "term": "instance",
-   "def": "One object created from a class",
-   "line": 2470
-  },
-  {
    "term": "self",
    "def": "The first parameter of an instance method; the object the method was called on",
    "line": 2471
-  },
-  {
-   "term": "attribute",
-   "def": "A name attached to an object or class, accessed with a dot",
-   "line": 2472
-  },
-  {
-   "term": "method",
-   "def": "A function defined in a class that receives the instance (or class) as its first argument",
-   "line": 2473
   },
   {
    "term": "dunder method",
@@ -2898,7 +2878,7 @@
    "line": 2474
   },
   {
-   "term": "property",
+   "term": "property (Python)",
    "def": "An attribute whose reads and writes run methods, used for validation and computed values",
    "line": 2475
   },
@@ -2928,24 +2908,14 @@
    "line": 2480
   },
   {
-   "term": "iterator",
-   "def": "An object that returns one item per next() call and raises StopIteration at the end",
-   "line": 2481
-  },
-  {
    "term": "generator",
-   "def": "An iterator written as a function with yield, which pauses and resumes between values",
+   "def": "An iterator written as a function with yield (function* in JavaScript), which pauses and resumes between values",
    "line": 2482
   },
   {
    "term": "decorator",
    "def": "A function that takes a function and returns a replacement, applied with the @ syntax",
    "line": 2483
-  },
-  {
-   "term": "context manager",
-   "def": "An object with __enter__ and __exit__ that a with statement uses for setup and guaranteed cleanup",
-   "line": 2484
   },
   {
    "term": "type hint",

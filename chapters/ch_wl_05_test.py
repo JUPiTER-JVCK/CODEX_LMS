@@ -236,13 +236,10 @@ Finding 2. Title: replayed command accepted. Evidence: capture of the original t
 ]
 
 terms = [
-    ('link type', 'the number in a capture file header that says what the first bytes of each packet are (for example 127 for Radiotap)'),
-    ('display filter', 'a Wireshark expression that selects which packets are shown'),
     ('post-dissector', 'a Wireshark Lua plug-in that runs after the normal dissectors and may add fields to any packet'),
     ('monitor mode', 'a Wi-Fi adapter mode that delivers every frame heard on a channel, not only frames for the adapter'),
     ('sniffer', 'a receiver that records a radio protocol into a capture file'),
     ('text2pcap', 'a Wireshark tool that builds a capture file from a hex dump'),
-    ('scope', 'the written list of what may be tested, where and when'),
     ('finding', 'one reported problem, with evidence, impact, severity, fix and retest'),
     ('severity', 'how much harm a weakness could do in its actual use'),
     ('coordinated disclosure', 'telling the maker about a flaw and agreeing a time before publishing it'),

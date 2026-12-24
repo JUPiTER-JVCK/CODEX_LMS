@@ -1784,11 +1784,6 @@
    "line": 585
   },
   {
-   "term": "file descriptor",
-   "def": "The small integer a process uses to refer to one of its open streams: 0 for stdin, 1 for stdout, 2 for stderr",
-   "line": 586
-  },
-  {
    "term": "stdin",
    "def": "Standard input, file descriptor 0: where a program reads its data from, the keyboard unless redirected",
    "line": 587

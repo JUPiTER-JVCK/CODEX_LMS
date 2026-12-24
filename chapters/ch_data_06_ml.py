@@ -218,7 +218,7 @@ blocks = [
 CHAPTER = chapter('ml', 'Machine Learning Fundamentals',
                   'Train a small model and evaluate it on data it did not see.', 'opencv', 80,
                   ['Prevent split and preprocessing leakage', 'Compare models and learning rates', 'Explain classification metrics and generalisation'],
-                  blocks, [('baseline', 'a simple reference prediction used to judge whether a model adds value'),
+                  blocks, [('baseline (model)', 'a simple reference prediction used to judge whether a model adds value'),
                            ('decision threshold', 'the score boundary at which a prediction changes class'),
                            ('data leakage', 'letting training or feature creation use information unavailable at prediction time'),
                            ('learning rate', 'the size of each optimisation step'),

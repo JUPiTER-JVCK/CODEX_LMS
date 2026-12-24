@@ -3556,12 +3556,7 @@
    "line": 2089
   },
   {
-   "term": "attribute",
-   "def": "A name/value string pair written in the markup, read with getAttribute",
-   "line": 2090
-  },
-  {
-   "term": "property",
+   "term": "property (DOM)",
    "def": "A field on the JavaScript element object; some reflect attributes, others (value, checked) hold live state",
    "line": 2091
   },

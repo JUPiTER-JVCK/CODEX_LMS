@@ -124,8 +124,7 @@ terms = [
     ('Subject Alternative Name', 'the extension listing the names and addresses a certificate is valid for'),
     ('DER', 'Distinguished Encoding Rules: the exact binary encoding of ASN.1 used for certificates'),
     ('PEM', 'DER bytes in Base64 between -----BEGIN and -----END lines'),
-    ('fingerprint', 'a hash (usually SHA-256) of a certificate’s DER bytes, used to identify it'),
-    ('certificate pinning', 'trusting one specific certificate or key by its hash, instead of any certificate a CA vouches for'),
+    ('fingerprint (certificate)', 'a hash (usually SHA-256) of a certificate’s DER bytes, used to identify it'),
     ('AKI / SKI', 'Authority and Subject Key Identifier: extensions that name the key that signed a certificate and the key it holds'),
 ]
 

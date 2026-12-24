@@ -132,7 +132,6 @@ CHAPTER = chapter('pr-search', 'B04: A Search Engine for Your Notes',
                   ['Build an inverted index', 'Rank with BM25', 'Measure the quality of a search', 'Offer it as a small web page'],
                   blocks, [('inverted index', 'a register that lists for every word the texts containing it'),
                            ('stemming', 'cutting off endings so that forms of a word match'),
-                           ('BM25', 'a formula that weighs rarity, frequency and length'),
                            ('mean reciprocal rank', 'the average of 1 divided by the place of the right answer'),
                            ('snippet', 'the passage shown with a hit')],
                   part='proj', file='43p-1-04-search.gm', section=SECTION)

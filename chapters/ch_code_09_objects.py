@@ -276,7 +276,7 @@ terms = [
     ('method', 'a function that belongs to a class and works on one object'),
     ('constructor', 'the set-up routine that runs when an object is built: __init__ in Python, constructor in JavaScript'),
     ('self / this', 'inside a method, the object the method is being used on'),
-    ('encapsulation', 'keeping data and the code that uses it together, so the rules live in one place'),
+    ('encapsulation (objects)', 'keeping data and the code that uses it together, so the rules live in one place'),
 ]
 
 CHAPTER = chapter('code-objects', 'Objects and Classes',

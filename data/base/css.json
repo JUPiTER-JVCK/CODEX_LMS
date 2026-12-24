@@ -3608,7 +3608,7 @@
    "line": 0
   },
   {
-   "term": "Baseline",
+   "term": "baseline (CSS)",
    "def": "The common list of web features that work in all current browsers: newly available, and after thirty months widely available",
    "line": 0
   }

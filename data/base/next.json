@@ -1726,11 +1726,6 @@
  ],
  "terms": [
   {
-   "term": "threat model",
-   "def": "A structured description of what you protect, who might attack it and how",
-   "line": 380
-  },
-  {
    "term": "wargame",
    "def": "A hosted set of security puzzles designed to be attacked legally",
    "line": 381
@@ -1741,29 +1736,9 @@
    "line": 382
   },
   {
-   "term": "VLAN",
-   "def": "A virtual LAN: a switch feature that splits one physical network into separate broadcast domains",
-   "line": 383
-  },
-  {
-   "term": "systemd",
-   "def": "The service manager on most Linux systems, the counterpart of launchd",
-   "line": 384
-  },
-  {
-   "term": "PEP",
-   "def": "Python Enhancement Proposal: a design document describing a change or convention in Python",
-   "line": 385
-  },
-  {
    "term": "RFC",
    "def": "Request for Comments: the numbered documents that specify Internet protocols",
    "line": 386
-  },
-  {
-   "term": "BPF",
-   "def": "Berkeley Packet Filter: the kernel mechanism and expression syntax for selecting packets",
-   "line": 387
   },
   {
    "term": "lab notebook",

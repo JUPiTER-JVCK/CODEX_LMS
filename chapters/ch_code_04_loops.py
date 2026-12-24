@@ -291,7 +291,7 @@ terms = [
     ('nested loop', 'a loop inside another loop'),
     ('infinite loop', 'a loop that never ends because its condition never becomes false'),
     ('break', 'ends a loop immediately'),
-    ('off-by-one error', 'a bug where a loop runs one time too many or too few'),
+    ('off-by-one error', 'a bug where a loop runs one time too many or too few, usually at a boundary'),
 ]
 
 CHAPTER = chapter('code-loops', 'Loops',

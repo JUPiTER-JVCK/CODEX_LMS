@@ -126,10 +126,7 @@ blocks = [
 ]
 
 terms = [
-    ('pcap', 'the classic capture file format: a 24-byte header and one record per captured frame'),
     ('pcapng', 'the newer capture format made of typed blocks, with room for comments and several interfaces'),
-    ('link type', 'the number in a capture header that says what each frame starts with (1 = Ethernet)'),
-    ('round-trip time', 'the time for a packet to reach a host and the answer to come back'),
     ('MSS', 'maximum segment size: the largest TCP payload a host will accept in one segment, announced in the SYN'),
     ('checksum offload', 'the network card computing checksums, so a capture on the sending host shows them unfinished'),
     ('DNS name compression', 'replacing a repeated name in a DNS message with a two-byte pointer to its first appearance'),

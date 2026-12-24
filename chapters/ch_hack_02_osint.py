@@ -393,15 +393,12 @@ terms = [
     ('WHOIS', 'a plain-text protocol (TCP 43) that returns the registered holder of a domain or address block'),
     ('RDAP', 'the Registration Data Access Protocol: the JSON-over-HTTPS successor to WHOIS'),
     ('ASN', 'autonomous system number: the identifier of a network that announces address blocks on the Internet'),
-    ('Certificate Transparency', 'public, append-only logs to which certificate authorities must write every certificate they issue'),
     ('crt.sh', 'a free search site for Certificate Transparency logs, with a JSON output'),
     ('Google dork', 'a search query using operators such as site:, filetype: and inurl: to find exposed content'),
     ('Shodan / Censys', 'search engines that continuously scan the Internet and record the banners and certificates they find'),
-    ('robots.txt', 'a file that asks crawlers to skip paths; also a list of what the owner would rather not be found'),
+    ('robots.txt', 'a public file in which a site asks crawlers to avoid certain paths: a request, not access control (RFC 9309); also a list of what the owner would rather not be found'),
     ('security.txt', 'a file at /.well-known/security.txt (RFC 9116) that tells researchers how to report a flaw'),
-    ('entropy', 'a measure of randomness; high-entropy strings in code are likely to be keys or tokens'),
-    ('metadata', 'data about a file stored inside it: author, software, time and sometimes location'),
-    ('EXIF', 'the tag format cameras use to store settings, time and GPS position inside a photo'),
+    ('metadata (files)', 'data about a file stored inside it: author, software, time and sometimes location'),
     ('footprint', 'everything an outsider can learn about an organisation from public sources'),
 ]
 

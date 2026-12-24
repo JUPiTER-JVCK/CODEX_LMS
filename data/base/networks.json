@@ -1458,13 +1458,13 @@
  ],
  "terms": [
   {
-   "term": "layer",
+   "term": "layer (network)",
    "def": "One level of the network stack that provides a service to the level above and uses the one below",
    "line": 910
   },
   {
-   "term": "encapsulation",
-   "def": "Wrapping data in a header (and trailer) at each layer on the way down",
+   "term": "encapsulation (networking)",
+   "def": "Wrapping data in a header (and trailer) at each layer on the way down; a tunnel puts a whole packet inside another as its payload",
    "line": 911
   },
   {
@@ -1523,16 +1523,6 @@
    "line": 921
   },
   {
-   "term": "port",
-   "def": "A 16-bit number that identifies a program on a host at the transport layer",
-   "line": 922
-  },
-  {
-   "term": "socket",
-   "def": "One end of a connection: an IP address plus a port (plus a protocol)",
-   "line": 923
-  },
-  {
    "term": "three-way handshake",
    "def": "The SYN, SYN-ACK, ACK exchange that opens a TCP connection",
    "line": 924
@@ -1554,27 +1544,12 @@
   },
   {
    "term": "NAT",
-   "def": "Network address translation: rewriting private source addresses to a shared public one",
+   "def": "Network address translation: rewriting private source addresses to a shared public one at the router and tracking the mapping",
    "line": 928
-  },
-  {
-   "term": "TLS",
-   "def": "Transport Layer Security: encryption and server authentication on top of TCP",
-   "line": 929
   },
   {
    "term": "key pair",
    "def": "A private key that its owner keeps secret and a public key that everyone may have; the public one can check what the private one has signed"
-  },
-  {
-   "term": "certificate",
-   "def": "A signed document that binds a public key to a name; the server's proof of identity",
-   "line": 1126
-  },
-  {
-   "term": "CA",
-   "def": "Certificate authority: an organization whose signature on certificates your OS trusts",
-   "line": 1127
   },
   {
    "term": "RTT",

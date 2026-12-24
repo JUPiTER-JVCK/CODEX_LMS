@@ -2561,7 +2561,7 @@
    "line": 1577
   },
   {
-   "term": "namespace",
+   "term": "namespace (XML)",
    "def": "A URI that qualifies element and attribute names so vocabularies can be mixed without collisions",
    "line": 1578
   },

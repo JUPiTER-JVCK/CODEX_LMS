@@ -406,12 +406,10 @@ blocks += [
 
 terms = [
     ('MITRE ATT&CK', 'a public catalogue of real attacker tactics and techniques, used as a shared defensive vocabulary'),
-    ('persistence', 'how an attacker makes their access survive reboots and logouts, such as a launch agent or cron job'),
+    ('persistence', 'how an attacker makes their access survive reboots, logouts and password changes, such as with a launch agent or cron job'),
     ('Gatekeeper', 'the macOS check that apps are signed and notarized before they first run'),
-    ('notarization', 'Apple scanning a developer\'s software and issuing a ticket that Gatekeeper checks'),
-    ('SIP', 'System Integrity Protection: prevents even root from modifying protected parts of macOS'),
     ('FileVault', 'macOS full-disk encryption of the startup volume'),
-    ('baseline', 'a known-good snapshot of a system\'s state, compared against later to spot changes'),
+    ('baseline (security)', 'a known-good snapshot of a system or network, such as a saved scan, compared against later to spot changes'),
     ('fail2ban', 'a service that bans addresses after repeated failures found in logs'),
     ('incident response', 'the routine for handling a security event: prepare, detect, contain, eradicate, recover, learn'),
 ]

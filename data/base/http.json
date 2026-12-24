@@ -2821,11 +2821,6 @@
    "line": 1116
   },
   {
-   "term": "TLS",
-   "def": "Transport Layer Security: the protocol that encrypts a connection and authenticates the server",
-   "line": 1117
-  },
-  {
    "term": "request line",
    "def": "The first line of an HTTP request: method, target and version",
    "line": 1118
@@ -2836,34 +2831,19 @@
    "line": 1119
   },
   {
-   "term": "header",
+   "term": "header (HTTP)",
    "def": "A Name: value line that carries metadata about a request, a response or a body",
    "line": 1120
   },
   {
    "term": "idempotent",
-   "def": "A method whose repeated use has the same effect as using it once (GET, PUT, DELETE)",
+   "def": "A method or operation whose repeated use has the same effect as using it once (in HTTP: GET, PUT, DELETE)",
    "line": 1121
   },
   {
    "term": "redirect",
    "def": "A 3xx response whose Location header points the client at another URL",
    "line": 1122
-  },
-  {
-   "term": "cookie",
-   "def": "A small value the server asks the client to store and send back; the basis of web sessions",
-   "line": 1123
-  },
-  {
-   "term": "SNI",
-   "def": "Server Name Indication: the TLS extension that sends the wanted hostname so a server can pick its certificate",
-   "line": 1124
-  },
-  {
-   "term": "ALPN",
-   "def": "Application-Layer Protocol Negotiation: the TLS extension that agrees whether to speak HTTP/1.1 or h2",
-   "line": 1125
   },
   {
    "term": "time to first byte",

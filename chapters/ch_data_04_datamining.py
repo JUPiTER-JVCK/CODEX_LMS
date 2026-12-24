@@ -241,5 +241,6 @@ CHAPTER = chapter('datamining', 'Data Mining and Pattern Discovery',
                            ('TF-IDF', 'a weight combining term frequency in a document with rarity across documents'),
                            ('inertia', 'sum of squared distances from points to their assigned centroid'),
                            ('lift', 'rule confidence divided by the overall occurrence rate of its consequent'),
-                           ('cosine similarity', 'normalised dot product between two vectors')],
+                           ('cosine similarity', 'normalised dot product between two vectors'),
+    ('k-means', 'grouping by repeatedly assigning points to the nearest centre and moving the centres'),],
                   part='data', file='28.04-datamining.gm')

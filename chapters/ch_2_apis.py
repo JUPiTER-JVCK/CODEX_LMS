@@ -564,8 +564,7 @@ blocks += [
 terms = [
     ('API', 'application programming interface: the contract for how one program asks another for something'),
     ('REST', 'an API style that models resources at URLs and uses HTTP methods as verbs'),
-    ('endpoint', 'one URL plus method that an API exposes, such as GET /devices'),
-    ('idempotent', 'safe to repeat: doing it twice leaves the same state as doing it once'),
+    ('endpoint (API)', 'one URL plus method that an API exposes, such as GET /devices'),
     ('bearer token', 'a credential that grants access to whoever presents it in the Authorization header'),
     ('JWT', 'JSON Web Token: base64url header, claims and signature joined by dots'),
     ('OAuth 2.0', 'a protocol for letting an app act on a user\'s behalf without seeing their password'),

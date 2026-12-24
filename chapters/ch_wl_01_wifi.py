@@ -412,7 +412,7 @@ terms = [
     ('OWE', 'Opportunistic Wireless Encryption: unauthenticated Diffie-Hellman for open networks (Wi-Fi Enhanced Open)'),
     ('802.1X / EAP', 'port-based authentication with a RADIUS server; EAP carries the login method (EAP-TLS, PEAP, ...)'),
     ('evil twin', 'a rogue access point imitating a real network\'s name to capture clients or credentials'),
-    ('sequence number', 'a 12-bit counter in each 802.11 frame, increased by the transmitter'),
+    ('sequence number (802.11)', 'a 12-bit counter in each 802.11 frame, increased by the transmitter'),
     ('Radiotap', 'the capture-only header added before an 802.11 frame with channel, signal strength and rate'),
 ]
 
