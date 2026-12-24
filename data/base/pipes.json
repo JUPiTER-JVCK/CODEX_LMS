@@ -326,7 +326,7 @@
      "children": []
     },
     {
-     "text": "**The buffer applies back-pressure.** If the consumer is slow, the producer blocks when the buffer is full. A pipeline never uses more memory than one buffer per join, however large the data.",
+     "text": "**The buffer applies back-pressure.** If the consumer is slow, the producer blocks when the buffer is full. The pipes themselves never hold more than one buffer per join, however large the data. A program in the pipeline can still need more memory: `sort` must read all of its input before it prints the first line.",
      "children": []
     },
     {
