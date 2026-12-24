@@ -219,7 +219,7 @@ blocks = [
             H3('Resume safely'), P('Reload the checkpoint. Recheck permissions before a pending operation and verify the completed step is not repeated.')),
     H2('See it for real: inspect an agent setup', 'real'),
     P('Read [Claude Code memory](https://code.claude.com/docs/en/memory), [hooks](https://code.claude.com/docs/en/hooks), [MCP](https://code.claude.com/docs/en/mcp) and [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills). The [Claude Help Center](https://support.claude.com/en) links usage guidance, examples and troubleshooting.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [MCP](#ai-mcp), one plug for every tool. Then [AI Systems](#ai-systems) builds bounded runtimes around all of it.'),
 ]
 CHAPTER = chapter('ai-agents', 'AI Agents: Loops, Tools, Memory and Policy',

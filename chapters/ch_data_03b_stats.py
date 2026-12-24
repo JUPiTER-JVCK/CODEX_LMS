@@ -152,7 +152,7 @@ blocks = [
     print(stats.binomtest(63, 100).proportion_ci(method="wilson"))
     '''),
     P('For planning, `statsmodels.stats.power` tells you how many trials you need before you start. [Seeing Theory](https://seeing-theory.brown.edu/) has more pictures of the ideas in this chapter.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Data Mining](#datamining) looks for patterns nobody asked about, which is where false alarms are most dangerous. The comparison of two versions returns in [Evaluating AI](#ai-evals).'),
 ]
 

@@ -314,7 +314,7 @@ ls -R ~/lab/engagement''',
     P("Anything that is not your own network or lab range is out of scope until someone with the authority says in writing that it is in."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [OSINT and Passive Reconnaissance](#hack-osint) starts at the very beginning of a test, learning everything you can about a target without sending it a single packet, and shows how much of that is already public. For the defender\'s version of the same story,
     every chapter here ends with what the defender can see and do, and [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) hold the rest of it.'''),
 ]

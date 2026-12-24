@@ -209,7 +209,7 @@ blocks = [
     0.0164  notes/part3.md: Signing in with a second factor. Everybody uses a passkey. If your handset is broken, the
     '''),
     P('It is the ranking you saw in the lab. On a Mac, the Python that ships with Homebrew can load SQLite extensions. The one from python.org may not. The [sqlite-vec documentation](https://alexgarcia.xyz/sqlite-vec/python.html) says what to do then.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [AI Agents](#ai-agents), which decide for themselves when to search.'),
 ]
 

@@ -196,7 +196,7 @@ blocks = [
     inspect view                                       # read every answer in the browser
     '''),
     P('The first command runs with a stand-in that always gives the same silly answer, so the accuracy must be 0. Test your test this way before you spend money on it. The [Inspect documentation](https://inspect.aisi.org.uk/) has many ready-made evaluations. Anthropic’s article on [evaluations for agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) is a good second read. Compare what it calls a task and a trial with the way this book uses the words.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Attacking and Defending AI](#ai-security). So far your users meant well.'),
 ]
 

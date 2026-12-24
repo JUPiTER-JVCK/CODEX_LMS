@@ -261,6 +261,7 @@ def build():
     book = assemble()
     parts = json.loads(rd('data/parts.json'))
     new = [None] * book.pop('new')
+    book['openers'] = json.loads(rd('data/part_openers.json'))
     book['redirects'] = checked_redirects(json.loads(rd('data/redirects.json')), book)
     css = font_css() + rd('src/style.css')
     for p in sorted(glob.glob(os.path.join(ROOT, 'src/*.add.css'))):

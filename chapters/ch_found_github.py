@@ -287,7 +287,7 @@ blocks = [
     ], examples=[('sh', 'Inspect a pull request and its checks', 'gh pr diff 12\ngh pr checks 12')]),
     P('''A semantic tag names a source revision. A release adds notes and downloadable artifacts to a tag. GitHub Pages serves documentation from a configured source or Actions deployment. Dependabot proposes dependency updates; secret scanning helps detect exposed credentials, which should be revoked even if the commit is later rewritten.'''),
     P('[Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) describes the event filters, job permissions and matrix settings.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Your changes now pass a review and automatic checks before they are merged. What you need next is more programs worth reviewing. Next: [Getting Started with Python](#py-start) sets up the interpreter, the editor and a clean environment for each project. Later, [Terraform](#terraform) applies the same review pattern to infrastructure plans, and the project [Ship It](#pr-ship) builds a complete release with Actions.'),
 ]
 

@@ -203,7 +203,7 @@ sudo bputil -d | grep 'Security Mode' | tee ~/lab/engagement/recon/startup-secur
     P("FileVault and System Integrity Protection settings, what is plugged in right now and when the Mac sleeps. A Mac that is asleep rather than off with FileVault on is a different risk from one that is fully powered off."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [SSH, Attack, Pivot, Defend](#hack-ssh) goes from the machine you can touch back to the one you reach over the network. What makes an account resistant to being taken over, regardless of how it is reached, you know from [Authentication](#sec-identity).'''),
 ]
 

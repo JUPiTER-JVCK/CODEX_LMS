@@ -40,6 +40,9 @@ export interface LayoutCtx {
   partTitle?: string;
   /** The second part that lists the chapter, if any. */
   alsoTitle?: string;
+  /** The chapters to read first, and the opening of the part above its first chapter (aidsOf() in book.ts). */
+  needs?: { id: string; title: string }[];
+  opener?: { title: string; text: string };
 }
 
 export interface Doc {
@@ -478,6 +481,11 @@ export function layoutChapter(c: Chapter, ctx: LayoutCtx): Doc {
   const done = ids.filter((i) => ctx.isDone(i)).length;
   const meta = flowLabels([c.num >= 0 ? `CHAPTER ${String(c.num).padStart(2, "0")}` : "TOOLS", ctx.partTitle?.toUpperCase() ?? "", ctx.alsoTitle ? `ALSO IN ${ctx.alsoTitle.toUpperCase()}` : "", c.time ? `${c.time} MIN` : "", c.level?.toUpperCase() ?? ""].filter(Boolean), w, w >= 60 ? "  ·  " : " · ");
   B.push({ spans: [] });
+  if (ctx.opener) {
+    B.push({ spans: [txt(ctx.opener.title.toUpperCase(), { fg: "dim", b: true })] });
+    for (const l of wrapSpans([txt(ctx.opener.text, { fg: "mute" })], Math.min(w, PROSE_W))) B.push({ spans: l });
+    B.gap();
+  }
   for (const m of meta) B.push({ spans: [txt(m, { fg: "dim", b: true })] });
   for (const l of wrapSpans([txt(c.title, { fg: "fg", b: true })], w)) B.push({ spans: l });
   for (const l of wrapSpans([txt(c.sub || "", { fg: "mute" })], Math.min(w, PROSE_W))) B.push({ spans: l });
@@ -488,7 +496,23 @@ export function layoutChapter(c: Chapter, ctx: LayoutCtx): Doc {
     B.push({ spans: [txt("In this chapter", { fg: "dim", b: true })] });
     for (const g of c.goals) wrapSpans(inline(g, ctx.vars, { fg: "fg" }), Math.min(w, PROSE_W) - 2).forEach((l, j) => B.push({ spans: [txt(j === 0 ? "› " : "  ", { fg: "accent" }), ...l] }));
   }
-  c.blocks.forEach((b, i) => block(b, w, ctx, B, c.id + ":" + i));
+  if (ctx.needs?.length) {
+    B.gap();
+    B.push({ spans: [txt("Before this chapter", { fg: "dim", b: true })] });
+    for (const n of ctx.needs) B.push({ spans: [txt("› ", { fg: "accent" }), { ...txt(ellipsize(n.title, w - 2), { fg: "accent" }), act: "go:" + n.id }] });
+  }
+  // "In short" stands before the practice, or before the last heading where a chapter has no practice heading
+  const heads = c.blocks.flatMap((b, i) => (b.t === "h" && b.level === 2 ? [i] : []));
+  const practice = heads.find((i) => /^Practice/.test(c.blocks[i].text));
+  const shortAt = practice ?? heads[heads.length - 1] ?? c.blocks.length;
+  const inShort = () => {
+    if (!c.summary?.length) return;
+    B.gap();
+    B.push({ spans: [txt("In short", { fg: "fg", b: true })] });
+    for (const s of c.summary) wrapSpans(inline(s, ctx.vars, { fg: "fg" }), Math.min(w, PROSE_W) - 2).forEach((l, j) => B.push({ spans: [txt(j === 0 ? "› " : "  ", { fg: "accent" }), ...l] }));
+  };
+  c.blocks.forEach((b, i) => { if (i === shortAt) inShort(); block(b, w, ctx, B, c.id + ":" + i); });
+  if (shortAt === c.blocks.length) inShort();
   if (c.terms.length) {
     B.gap();
     B.mark("terms");

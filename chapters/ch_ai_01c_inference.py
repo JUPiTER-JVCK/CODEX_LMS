@@ -191,7 +191,7 @@ blocks = [
     '''),
     P('`--verbose` prints two rates at the end: “prompt eval rate” for reading and “eval rate” for writing. Model names change every few months. The [library](https://ollama.com/library) lists what is available, and the tags of each model name the number of weights and bits. For a server with many users look at vLLM, whose authors describe the paged cache in [their paper](https://arxiv.org/abs/2309.06180).'),
     P('Ollama, llama.cpp and LM Studio all run models on your own machine. Model families use different prompt templates and terms. The [GGUF layout](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md) shows where a file keeps its counts and tensor descriptors.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The language models so far wrote one token after another. Pictures are made in another way. Next: [Images from Noise: Diffusion and Vision](#ai-images) starts with nothing but noise and removes it step by step. After it, [AI APIs](#ai-apis) talks to models that run on somebody else’s machine.'),
 ]
 

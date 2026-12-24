@@ -5,6 +5,8 @@ export interface Term { term: string; def: string }
 export interface Chapter {
   id: string; title: string; sub: string; part: string; num: number; time: number; level: string;
   goals: string[]; blocks: Block[]; terms: Term[]; file: string; section?: string;
+  /** Up to three earlier chapters ("Before this chapter"), and the sentences of "In short". */
+  needs?: string[]; summary?: string[];
   /** A second part that lists the chapter too. Its home stays `part`: numbers, counts and previous/next follow that. */
   also?: { part: string; group: string };
 }
@@ -16,6 +18,8 @@ export interface Book {
   vars: Record<string, VarDef>;
   groups: { id: string; label: string }[];
   missions: any[];
+  /** The opening text of each part (data/part_openers.json). */
+  openers: Record<string, string>;
   /** Old places and where their content stands now (data/redirects.json), both written "chapter" or "chapter/section". */
   redirects: Record<string, string>;
 }
@@ -82,8 +86,17 @@ export function parseBook(source: string): Book {
   return {
     chapters, byId: new Map(chapters.map((c) => [c.id, c])),
     parts: parts.map(([id, title]) => ({ id, title })), vars, groups: raw.vars?.groups || [], missions: raw.missions || [],
-    redirects: raw.redirects || {},
+    redirects: raw.redirects || {}, openers: raw.openers || {},
   };
+}
+
+/** What a chapter's page shows besides its own blocks: the chapters before it, and the opening of its part if it is the first there. */
+export function aidsOf(book: Book, c: Chapter): { needs: { id: string; title: string }[]; opener?: { title: string; text: string } } {
+  const needs = (c.needs || []).flatMap((id) => { const x = book.byId.get(id); return x ? [{ id, title: x.title }] : []; });
+  const text = book.openers[c.part];
+  const first = book.chapters.find((x) => x.part === c.part)?.id === c.id;
+  const title = book.parts.find((p) => p.id === c.part)?.title || "";
+  return { needs, opener: first && text ? { title, text } : undefined };
 }
 
 /** Where a route ("chapter" or "chapter#anchor") leads today: the whole address is looked up first, then its chapter, keeping the anchor. */

@@ -82,7 +82,7 @@ blocks = [
           Q('Why does everything go through a single function `take`?', [('So that every byte is recorded and nothing can be forgotten', True), ('Because it is faster', False)], 'And a test can check it.'),
           Q('An image viewer shows `secret.png` without complaint. Why?', [('It stops reading at the last chunk', True), ('It has checked the archive', False)], 'What comes after is not its concern. That is what makes hiding places.'),
           Q('What do you gain by separating reading and drawing?', [('A new format needs no new drawing code', True), ('Smaller files', False)], 'And another output, such as text or HTML, needs no new parser.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('All originals are at [corkami/pics](https://github.com/corkami/pics), under the licence CC BY 4.0. Next project: [Chat from Scratch](#pr-chat).'),
 ]
 

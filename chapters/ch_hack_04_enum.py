@@ -280,7 +280,7 @@ grep "^$top " access.log | awk '{print $7}' | sort | uniq -c | sort -rn''',
     P("Compare the inside view (`lsof`) with the outside view (`nmap`), grab a banner from each service and note what each one reveals about itself. Skip any command whose service you do not run."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: the table above named doors this course has not opened yet. [Physical and Local Access](#hack-physical) covers the one that has nothing to do with the network. The login itself you know from [Authentication](#sec-identity). After that, the course returns to the network vector in depth,
     starting with [SSH, Attack, Pivot and Defend](#hack-ssh).'''),
 ]

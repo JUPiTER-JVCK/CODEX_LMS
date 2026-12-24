@@ -143,7 +143,7 @@ blocks = [
     SH('iterminalctl ping && iterminalctl app.info'),
 
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''For HTTP APIs, which this is not, see [Web APIs](#apis); for scripts in general, [Shell Scripting in zsh](#scripting). Next: [P09: Get the data out of the page](#itp-extract) uses the browser and Extract to collect data politely.'''),
 ]
 

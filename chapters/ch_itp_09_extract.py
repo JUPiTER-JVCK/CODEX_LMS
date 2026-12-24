@@ -179,7 +179,7 @@ blocks = [
     SH("curl -s http://127.0.0.1:8000/catalogue/page-1.html | grep -o 'title=\"[^\"]*\"'"),
     P('''When the lab works, repeat the project on **books.toscrape.com**, a public site built for scraping practice, with the same bounds and the same report. Its pages use the same class names as the lab shop (`product_pod`, `price_color`), so your selectors carry over, and its answer is yours to check.'''),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''For HTTP itself, see [Web APIs](#apis); for the Web Studio’s other views, [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore). Next: [P10: Something is wrong on this machine](#itp-triage) is an incident to work through from start to finish.'''),
 ]
 

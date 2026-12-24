@@ -97,7 +97,7 @@ blocks = [
     cat dns.log | zeek-cut query | sort | uniq -c | sort -rn | head
     '''),
     P('On a Mac, `log show --last 1h --predicate \'process == "sshd-session" OR process == "loginwindow"\'` shows logins. The rules of the [Sigma project](https://github.com/SigmaHQ/sigma) are worth reading even if you never run them. Each is a short lesson on what an attack looks like from the inside. [MITRE ATT&CK](https://attack.mitre.org/) lists for every technique how it can be noticed.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Defending Your Mac and Servers](#defend) puts all of this to work on your own machines.'),
 ]
 

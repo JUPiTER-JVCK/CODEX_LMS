@@ -373,7 +373,7 @@ blocks += [
     H3("A signed installer"),
     SH("pkgutil --check-signature ~/Downloads/some-installer.pkg"),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say what a signature proves (integrity, authenticity, non-repudiation) and what it does not (confidentiality, freshness, whose key); compare RSA-PSS, ECDSA, Ed25519 and the post-quantum schemes; explain how a repeated ECDSA nonce reveals a private key; find the signatures that protect a Mac; and avoid algorithm confusion and signing the wrong thing."),
     P("Next: [Digital Certificates and PKI](#crypto-pki) takes on the question this chapter ends with, trusting the key: how a certificate binds a public key to a name, how a chain leads to a root you already trust, and what happens when that system fails. You build a small certificate authority of your own there."),
 ]

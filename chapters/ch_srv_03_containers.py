@@ -229,7 +229,7 @@ blocks = [
     SH("docker stop web"),
     P("The `web` container answers on a port of your Mac, appears in `docker ps` and can be entered and inspected; `--rm` removes it when stopped."),
     P('The tool [dive](https://github.com/wagoodman/dive) shows which file came with which layer. The official [Kubernetes tutorial](https://kubernetes.io/docs/tutorials/kubernetes-basics/) runs in the browser. And Kelsey Hightower’s [Kubernetes the Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way) builds a cluster piece by piece. After that no part of it is magic any more.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('A cluster needs machines underneath, and few people own a room full of them. Next: [Cloud Computing](#cloud) rents them by the minute, with a network and permissions around them. After it, [Terraform and OpenTofu](#terraform) describes those machines in the same way as a cluster describes its containers.'),
 ]
 

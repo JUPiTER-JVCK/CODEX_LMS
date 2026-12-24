@@ -315,7 +315,7 @@ blocks = [
     P('Save `adapter.ts` and `tsconfig.json` together in an empty local directory. Install the checker and runner with `npm install --save-dev typescript tsx`. Run the commands below from that directory. A clean check is silent. The runner prints `r1 false`.'),
     SH('npx tsc --noEmit\nnpx tsx adapter.ts'),
     P('Node 22.18 and later enable type stripping by default for erasable syntax. The runtime does not type-check the program. Since version 7 the checker `tsc` is a native program that gets through large projects many times faster. The language and these commands have stayed the same. Read the [Node TypeScript notes](https://nodejs.org/api/typescript.html) and the [TypeScript narrowing handbook](https://www.typescriptlang.org/docs/handbook/2/narrowing.html).'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [React and JSX](#react), where every component has typed props.'),
 ]
 

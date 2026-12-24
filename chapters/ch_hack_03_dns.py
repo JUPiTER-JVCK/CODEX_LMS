@@ -414,7 +414,7 @@ awk '{print length($4), $4}' sec/dns.txt | sort -rn | head -1''',
     P("Name servers, text records (mail policy and verification tokens) and reverse DNS. Run a zone transfer only against a zone you run: `dig AXFR yourzone.test @your-server`."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [Active Reconnaissance](#hack-enum) stops being passive: it connects to the services you have discovered and asks each one what it is. For how spoofed DNS answers are really delivered, jump ahead to [Spoofing and Man-in-the-Middle](#hack-spoof).'''),
 ]
 

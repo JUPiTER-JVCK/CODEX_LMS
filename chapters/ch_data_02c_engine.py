@@ -197,7 +197,7 @@ blocks = [
            ('`Seq Scan` with a filter that throws away almost everything', 'A missing index, or one of the four mistakes above.'),
            ('`Buffers: read=` much larger than `hit=`', 'The data is not in memory. The second run will look better than the first, so measure both.')),
     P('Read [Use The Index, Luke](https://use-the-index-luke.com/) for the best free explanation of indexes, and SQLite’s own [description of its query planner](https://sqlite.org/optoverview.html).'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Transactions](#db-tx). So far one person used the database at a time.'),
 ]
 

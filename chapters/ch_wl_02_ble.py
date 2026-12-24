@@ -488,7 +488,7 @@ Not known: whether it was “lock” or “unlock”, which characteristic was w
 
     CALLOUT('tip', 'With a real sniffer', '[BLE and 802.15.4 with an nRF52840 Dongle](#rfdev-nrf) covers the boards, the firmware and the limits of a sniffer with one radio.'),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can now calculate how long a BLE packet occupies the air, read an advertisement and a `CONNECT_IND`, follow the hops, the sequence bits and the ATT messages of a connection, follow a pairing exchange and its confirm values, explain how the link is encrypted and how replay and tampering are caught, choose and judge a pairing method, and name the classes of Bluetooth weaknesses and what each teaches. Next: [Zigbee, Thread and Matter](#lowpower).'''),
 ]
 

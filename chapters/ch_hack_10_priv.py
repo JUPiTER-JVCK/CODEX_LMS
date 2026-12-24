@@ -386,7 +386,7 @@ crontab -l 2>&1 | tee ~/lab/engagement/recon/crontab.txt''',
     P("Search your own repository's whole history for a word. A secret deleted from a file still sits in earlier commits."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next, and last: [Defence and Reporting](#hack-blue) turns everything this course has covered around one more time, toward detection and response, and asks you to write the one document that makes a test worth having done: the report.'''),
 ]
 

@@ -229,7 +229,7 @@ blocks = [
     scaled = StandardScaler().fit_transform(points)
     print(KMeans(n_clusters=2, n_init=10, random_state=7).fit_predict(scaled))
     '''),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Streams and Sketches](#data-stream) finds patterns in data that is too large to keep. Later, [Machine Learning](#ml) turns numeric features into predictions. Return to [Data Science](#datascience) for sampling.'),
 ]
 

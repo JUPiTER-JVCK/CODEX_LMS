@@ -161,7 +161,7 @@ blocks = [
     }' | jq -r .message.content
     '''),
     P('The large providers document the same idea as [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) (Claude) and [structured outputs](https://platform.openai.com/docs/guides/structured-outputs) (OpenAI). Their guides on prompting change with every model generation, so read the one for the model you use.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Retrieval](#ai-rag) finds the right documents to put into the context.'),
 ]
 

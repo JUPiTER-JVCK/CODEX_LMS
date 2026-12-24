@@ -62,7 +62,7 @@ blocks = [
           Q('What do you build first?', [('A poor version that works from one end to the other', True), ('The most difficult part, to perfection', False)], 'Then you always have something that runs, and you see what is really missing.'),
           Q('In the middle of the project you have a wonderful new idea. What now?', [('Onto the list, and continue with the sentence from the beginning', True), ('Build it in at once', False)], 'Most unfinished projects died of good ideas.'),
           Q('Which part of a README do readers trust most?', [('What it cannot do', True), ('The list of features', False)], 'It shows that somebody tried it out.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Choose one, now, and write its sentence on a piece of paper. If you cannot decide, take the first, [A Backup You Have Tested](#pr-backup): it is the one you will be most grateful for.'),
 ]
 

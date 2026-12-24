@@ -134,7 +134,7 @@ blocks = [
     UL('**One look**: let the script write a small HTML page with the age and size of every copy.',
        '**Databases** must not be copied while they are writing. Add `sqlite3 app.db ".backup copy.db"` before the run.',
        '**A family service**: every computer in the house saves to one machine, and that one sends you a mail if somebody is missing.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The [documentation of restic](https://restic.readthedocs.io/) is short and good. BorgBackup is the other well-known program of this kind. Next project: [A Game in the Browser](#pr-game).'),
 ]
 

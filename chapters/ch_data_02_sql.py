@@ -307,7 +307,7 @@ blocks = [
     H2('See it for real: SQLite and PostgreSQL', 'real'),
     SH('sqlite3 catalogue.db < schema.sql\nsqlite3 catalogue.db < readings.sql\npsql -d catalogue -f readings.sql'),
     P('Use SQLite’s sqlite3 driver or PostgreSQL drivers such as Psycopg for Python and node-postgres for Node. Parameter placeholder syntax is driver-specific. [SQLite query plans](https://sqlite.org/eqp.html) explains its output.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [SQL for Analysis](#sql-analytics) asks harder questions with the same language: running totals, gaps in time, the best three per group. After it, two chapters open the database itself. If you would rather go on with Python, continue with [exploratory analysis](#datascience).'),
 ]
 

@@ -110,7 +110,7 @@ blocks = [
           Q('Why does Prometheus fetch the figures instead of having them sent?', [('So it also notices when a source no longer answers', True), ('Because sending is not encrypted', False)], '`up == 0` comes for free.'),
           Q('An alarm rings every night at three and is over at five past. What do you do?', [('Find out what happens at three, and lengthen `for` or change the rule', True), ('Get used to it', False)], 'Whoever gets used to alarms overlooks the real one.'),
           Q('What belongs in every alarm?', [('What the person should do', True), ('All figures of the last hour', False)], 'Otherwise it is a curve.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The [documentation of Prometheus](https://prometheus.io/docs/introduction/overview/) is good, above all the pages on alerting and on naming. Rob Ewaschuk’s short text [My Philosophy on Alerting](https://docs.google.com/document/d/199PqyG3UsyXlwieHaqbGiWVa8eMWi8zzAn0YfcApr8Q/) is what the rules in this chapter come from. Next project: [Two Services That Trust Nobody](#pr-ca).'),
 ]
 

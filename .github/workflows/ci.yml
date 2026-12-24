@@ -65,9 +65,10 @@ jobs:
         run: git diff --exit-code -- dist/index.html dist/toc.json
       - name: The restructure tool finds every kind of loss
         run: python test/restructure.py
-      # the lead raises the number when a phase is finished; docs/restructure/PLAN.md, Task 0.2 lists what each one adds
+      # the lead raises the number as the phases go on; docs/restructure/PLAN.md, Task 0.2 lists what each one adds.
+      # 4 since the pilot of Phase 4: paragraphs may be rewritten; the facts script and a second reader cover them
       - name: Nothing of the old book is lost
-        run: python tools/restructure.py check --phase 3
+        run: python tools/restructure.py check --phase 4
       - name: Every Apex lab has a place
         run: python tools/apex_labs.py --check
       - name: Links, titles, lists, README and wiki match the book
@@ -106,7 +107,7 @@ jobs:
           - studioviz ascii netviz navviz
           - codeviz formatsviz labs
           - cryptoviz itpviz dataviz aiviz devviz theme offline hacklab
-          - hackviz httpclientviz cookieviz links rfviz artviz sqlviz
+          - hackviz httpclientviz cookieviz links rfviz artviz sqlviz reader
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

@@ -119,7 +119,7 @@ blocks = [
           Q('The key of a service is copied. How long can the thief use it?', [('Until the certificate ends, an hour at most', True), ('For ever', False), ('Until the list of revoked certificates is updated', False)], 'And without a valid certificate there is no renewal. If the thief renews in time, `block` helps.'),
           Q('Why does the authority ignore the name in the request?', [('Anybody can write any name into it', True), ('Names are not needed', False)], 'The name comes from the invitation or from the certificate that is still valid.'),
           Q('Both sides have shown valid certificates. What is still missing?', [('The decision whether this one may do this', True), ('A password', False)], 'Valid papers get you into the building and not into every room.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The [documentation of step-ca](https://smallstep.com/docs/step-ca/) and the [SPIFFE overview](https://spiffe.io/docs/latest/spiffe-about/overview/) are good next stops. The standard for certificates, [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280), is worth opening at section 4.2 when a field puzzles you. Next project: [A Detective’s Desk](#pr-siem).'),
 ]
 

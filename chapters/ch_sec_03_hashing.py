@@ -465,7 +465,7 @@ blocks += [
     SH("git hash-object README.md"),
     P("Every file and commit in a repository is named by a hash of its content."),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now state the three properties of a cryptographic hash and size a digest with the birthday bound; say why MD5 and SHA-1 are retired and what a length-extension attack is; verify downloads and manifests with SHA-256; store passwords with a salted, memory-hard hash; and build and verify an HMAC, compare tags in constant time and add replay protection to a signed webhook."),
     P("Next: [Hash Collisions](#crypto-collisions) shows exactly how MD5 and SHA-1 were broken, and how a collision becomes two files with one digest. After it, [Symmetric Encryption](#crypto-symmetric) adds what a hash cannot do, keeping data secret under a shared key: DES to AES to ChaCha20, the modes of operation, and why the default today is authenticated encryption, a cipher and a MAC used together. The same HMAC you built here verified signed webhooks in [Web APIs](#apis)."),
 ]

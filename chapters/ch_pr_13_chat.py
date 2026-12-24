@@ -118,7 +118,7 @@ blocks = [
           Q('What happens to a text that is cut in the middle of the letter ü?', [('It is put together first and decoded afterwards', True), ('The letter is lost', False)], 'That is why `message` returns bytes.'),
           Q('One person has a very slow network. What do the others notice?', [('Nothing, because each has a mailbox and a task of their own', True), ('Everything becomes slower', False)], 'With the simple loop it would be different.'),
           Q('Both your client and your server pass your tests. What is still missing?', [('A test with somebody else’s client', True), ('Nothing', False)], 'You could have misread the standard in the same way twice.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The standard, [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455), is short and has a chapter on every question that came up here. The project [Autobahn](https://github.com/crossbario/autobahn-testsuite) tests servers with more than five hundred cases. Last project: [Ship It](#pr-ship).'),
 ]
 

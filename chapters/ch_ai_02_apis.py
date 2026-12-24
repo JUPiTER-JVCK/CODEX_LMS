@@ -263,7 +263,7 @@ blocks = [
     SH('curl -N http://127.0.0.1:3000/events'),
     P('Use [Building Servers with Node](#node-servers) for the local SSE example. Read the [Claude streaming protocol](https://platform.claude.com/docs/en/build-with-claude/streaming) and the [Claude Help Center](https://support.claude.com/en) for usage and the Console playground.'),
     P('The [HTML standard on event streams](https://html.spec.whatwg.org/multipage/server-sent-events.html) describes empty fields, comments, optional spaces and all three line endings. The exercise uses the LF and CRLF subset with explicit `data:` fields. Compare the parsing rules with the provider’s event vocabulary. Browser `EventSource` normally opens a GET request. A POST endpoint can still return this format to a streaming fetch client.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Prompts, Structured Output and Context](#ai-context), what to put into a request. Then [Retrieval](#ai-rag) finds the right documents for it, and [Agents](#ai-agents) validate and dispatch tool requests.'),
 ]
 CHAPTER = chapter('ai-apis', 'AI APIs: Requests, Streams and Gateways',

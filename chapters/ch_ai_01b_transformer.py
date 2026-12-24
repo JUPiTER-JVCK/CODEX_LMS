@@ -209,7 +209,7 @@ blocks = [
     '''),
     P('To build one from an empty file, follow Andrej Karpathy’s [nanoGPT](https://github.com/karpathy/nanoGPT) or the script that trained the model in this page, [train_bitgpt.py](https://github.com/JUPiTER-JVCK/CODEX_LMS/blob/main/tools/models/train_bitgpt.py), which is about 200 lines including the tokenizer.'),
     P('Read section 3.2 of Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Match the four boxes of scaled dot-product attention to the calculation under [Looking at the others](#ai-transformer/attention). The original translation model also has an encoder. The program and the invented head under [Looking at the others](#ai-transformer/attention) follow a masked decoder head. The lab with “bank” uses no mask. [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) puts implementation beside the equations.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The model you opened continues a text, and that is all it does. Next: [Training and Fine-Tuning](#ai-train) shows how such a model becomes an assistant that answers. After it, [Running Models](#ai-inference): what does it take to make this fast and cheap?'),
 ]
 

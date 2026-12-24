@@ -146,7 +146,7 @@ blocks = [
     FROM 'events.csv';
     '''),
     P('To see a real log with partitions and readers on your Mac, start Redpanda or Kafka in a container and use `rpk` or `kcat`. The [Apache Kafka introduction](https://kafka.apache.org/intro) explains the words, and the [DataSketches documentation](https://datasketches.apache.org/) the mathematics.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('You can store data, question it and count it while it rushes past. So far you are the only one who sees the answers, in a terminal. Next: [How the Web Works](#web-intro) puts them in front of other people. Later, [Machine Learning Fundamentals](#ml) turns examples into predictions.'),
 ]
 

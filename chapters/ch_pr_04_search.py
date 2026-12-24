@@ -123,7 +123,7 @@ blocks = [
           Q('What does an inverted index store?', [('For every word the texts in which it occurs', True), ('For every text its words', False)], 'That is why it is called inverted.'),
           Q('You improve the search for one question. What do you do before you keep the change?', [('Run all twenty questions again', True), ('Try it with another question of the same kind', False)], 'Only the whole set shows what broke.'),
           Q('Why does the question have to go through the same stemming as the text?', [('Otherwise the cut words would not match', True), ('To save time', False)], '`bak` is found only by `bak`.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The standard textbook [Introduction to Information Retrieval](https://nlp.stanford.edu/IR-book/) is free to read online. The [documentation of FTS5](https://www.sqlite.org/fts5.html) describes everything SQLite can do. Next project: [One Question, Real Data](#pr-climate).'),
 ]
 

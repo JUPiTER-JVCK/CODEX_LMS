@@ -119,7 +119,7 @@ blocks = [
           Q('Why is the table written under a different name first?', [('So that a half-finished one is never taken for a finished one', True), ('Because the name is not known yet', False)], 'Renaming is all or nothing.'),
           Q('The filter says “perhaps”, and the key is not there. What does that cost?', [('One unnecessary read', True), ('A wrong answer', False)], 'It errs only in this direction.'),
           Q('When may a tombstone disappear?', [('When no older table can still contain the value', True), ('After one day', False)], 'Otherwise the deleted value returns.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The [description of LevelDB](https://github.com/google/leveldb/blob/main/doc/impl.md) fits on a few pages, and you will recognise everything. In the paper [All File Systems Are Not Created Equal](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai) researchers examined eleven well-known programs with the method of this project and found sixty weaknesses. Next project: [Teach a Page to Read Digits](#pr-digits).'),
 ]
 

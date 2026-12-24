@@ -213,7 +213,7 @@ blocks = [
           Q('Where do the rights to redistribute open weights come from?', [('The licence', True), ('The model name', False)], 'Read the terms of the specific release.')),
     H2('Reading the original work', 'reading'),
     P('Trace a different vocabulary in the [Hugging Face BPE lesson](https://huggingface.co/learn/llm-course/en/chapter6/5). The [Claude context guide](https://platform.claude.com/docs/en/build-with-claude/context-windows) describes what a request can include. The [Claude Help Center](https://support.claude.com/en) describes model access and usage limits. The [Claude model configuration docs](https://code.claude.com/docs/en/model-config) describe model selection for Claude Code.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Inside a Transformer](#ai-transformer) opens the model and lets you watch it work. If you only want to use models, continue with [AI APIs](#ai-apis) for requests, usage and streams.'),
 ]
 CHAPTER = chapter('ai-foundations', 'AI Foundations: Models, Tokens and Weights',

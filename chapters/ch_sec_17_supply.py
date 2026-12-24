@@ -156,7 +156,7 @@ blocks = [
     SH("pip list --outdated | head"),
     SH("npm audit"),
     P("The second needs a project folder with a `package.json`."),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Strange Files](#sec-files), where one download is two things at once.'),
 ]
 

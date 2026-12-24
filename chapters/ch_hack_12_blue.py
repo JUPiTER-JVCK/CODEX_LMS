@@ -193,7 +193,7 @@ blocks = [
     P("Recent logins, every use of `sudo` and every SSH event in the last hour. Decide which lines are normal for you: that baseline is what makes the abnormal visible."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and where to go from here', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''That is the course: scope and law, reconnaissance, DNS, enumeration, SSH, spoofing, web and API attacks, privilege escalation on a machine, in containers and in the cloud, and, in this chapter, turning all of it into detections and a report anyone can act on. Every chapter pointed back to an
     earlier one on purpose: the same handful of ideas (an unauthenticated first answer, a scope checked by prefix instead of exactly, a privilege granted a little too widely, a credential that outlives its usefulness) kept reappearing in new clothing, because that repetition **is** the actual skill,
     more than any single tool\'s flags.'''),

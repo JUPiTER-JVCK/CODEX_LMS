@@ -178,7 +178,7 @@ blocks = [
             H3('Inspect the trace'), P('Compare the trace for a sequential task with one that has two independent workers. Record costs and latency without exporting prompt contents.')),
     H2('See it for real: SDK and telemetry', 'real'),
     P('Read the [Claude Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview), [subagents](https://code.claude.com/docs/en/sub-agents), [monitoring and usage](https://code.claude.com/docs/en/monitoring-usage), the [Claude Help Center](https://support.claude.com/en) and the [A2A specification](https://a2a-protocol.org/latest/specification/). [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) describes the execution patterns. Follow the parent IDs in the [OpenTelemetry trace guide](https://opentelemetry.io/docs/concepts/signals/traces/) to sketch the coordinator and its workers.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Evaluating AI](#ai-evals). Is the system good, and is the new version better? Review [AI APIs](#ai-apis) for the wire and [Agents](#ai-agents) for permission gates.'),
 ]
 CHAPTER = chapter('ai-systems', 'AI Systems: Runtimes, Harnesses and Traces',

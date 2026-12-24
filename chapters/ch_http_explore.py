@@ -616,7 +616,7 @@ blocks = [
     SH("whois example.com | head -20"),
     CALLOUT("try", "Be a polite client", "Send a handful of requests, not a loop. Follow a site's `robots.txt` and rate limits, and use public examples (`example.com`, `iana.org`) or services you run."),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''You can now question a site and an address as well as a service, and check who answers. A file cannot be asked. Next: [P01: What Is Really on This USB Stick?](#itp-magic) gives you a pile of them, and some have the wrong name. [Defending Your Mac and Servers](#defend) turns what you have been looking at from the outside into a checklist for the inside: audit your Mac, harden a server and read the logs that these requests leave behind. To look something up again: [DNS](#dns) and [OSINT and Passive Reconnaissance](#hack-osint) for Host Lookup.'''),
 
 ]

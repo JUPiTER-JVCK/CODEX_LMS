@@ -192,7 +192,7 @@ blocks = [
     python3 -m timeit -s 'd = set(range(100_000))' '99_999 in d'
     '''),
     P('On a current Mac the first takes several hundred microseconds and the second about fifteen nanoseconds. The [table of costs](https://wiki.python.org/moin/TimeComplexity) in the Python wiki lists every operation. If you want to know exactly how Python’s dictionary keeps its order and saves memory, the comments in its [source code](https://github.com/python/cpython/blob/main/Objects/dictobject.c) are a small book. The site [VisuAlgo](https://visualgo.net/) animates many more structures.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Algorithms](#algorithms), what these structures are good for.'),
 ]
 

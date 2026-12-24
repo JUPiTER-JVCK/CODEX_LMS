@@ -700,7 +700,7 @@ blocks = [
     SH("sudo tcpdump -i en0 -n \"udp port 51820\""),
     P("Start a transfer through a WireGuard tunnel on its default port and the capture shows only UDP packets of the same sizes: the content is opaque to anyone on the network."),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [Switching and Routing](#routing) shows how packets find their way through the networks your tunnel crosses. Then [Troubleshooting a Network](#troubleshoot) gives you a method for finding which layer is broken, including MTU and DNS faults, and the [Wireshark chapter](#wireshark) lets you see tunnels from the outside. To go further into scanning
     what your tunnel exposes, see the [Nmap chapter](#nmap).'''),
 ]

@@ -10,6 +10,7 @@ import { itemIds, parseBook, type Chapter } from "../src/book.ts";
 import { App, MIN_COLS, MIN_ROWS } from "../src/app.ts";
 import { dumpChapter } from "../src/cli.ts";
 import { flowLabels, layoutChapter, newUi, PROSE_W } from "../src/blocks.ts";
+import { aidsOf } from "../src/book.ts";
 import { InputParser, type InputEvent } from "../src/input.ts";
 import { A_DIM, A_INV } from "../src/screen.ts";
 import { Store } from "../src/state.ts";
@@ -342,6 +343,28 @@ test("a lab the terminal cannot run still shows what it holds: the query and its
   assert.match(sql, /Your turn/);
   assert.match(text("sec-access"), /Logging in with another service/);
   assert.match(text("tcp"), /⚙ Lab {2}[A-Z]/);
+});
+
+test("the reading aids: what comes before, the chapter in short before the practice, the opening of its part", () => {
+  const c = book.chapters.find((x) => x.id === "files")!;
+  const lines = layoutChapter({ ...c, summary: ["First point of the summary.", "Second point of the summary."] }, {
+    width: 100, vars: (k) => k, ui: newUi(), isDone: () => false, labRows: () => undefined, partTitle: "",
+    needs: [{ id: "zsh-basics", title: "zsh Fundamentals" }], opener: { title: "Computers and the Command Line", text: "What actually happens when you press Return?" },
+  }).lines;
+  const rows = lines.map((l) => l.spans.map((s) => s.t).join(""));
+  const at = (re: RegExp) => rows.findIndex((r) => re.test(r));
+  assert.ok(at(/What actually happens/) >= 0 && at(/What actually happens/) < at(/Files, Folders/), "the opening stands above the title");
+  assert.ok(at(/Before this chapter/) > at(/Files, Folders/));
+  assert.ok(lines.some((l) => l.spans.some((s) => s.act === "go:zsh-basics" && /zsh Fundamentals/.test(s.t))), "the earlier chapter is a link");
+  assert.ok(at(/In short/) >= 0 && at(/Second point of the summary/) > at(/In short/));
+  const practice = rows.findIndex((r) => /^\W*Practice/.test(r));
+  assert.ok(practice < 0 || at(/Second point of the summary/) < practice, "before the practice");
+});
+
+test("the page carries the opening of every part, and the reader knows which chapter shows it", () => {
+  assert.equal(Object.keys(book.openers).length, book.parts.length);
+  assert.ok(aidsOf(book, book.byId.get("computers")!).opener);
+  assert.equal(aidsOf(book, book.byId.get("files")!).opener, undefined);
 });
 
 // ---------- chapters listed in a second part ----------

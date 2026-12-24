@@ -487,7 +487,7 @@ blocks = [
 ]
 
 blocks += [
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain a blockchain as hash-linked blocks, a Merkle tree, a consensus rule and signed transactions; build and verify a hash chain and compute Merkle roots and proofs; describe keys, addresses and wallets; name the main blockchain attacks and failures; and decide when a blockchain, or just a signed hash-chained log, is the right tool."),
     P("You have now followed cryptography from plaintext and ciphers through hashes, encryption, signatures and certificates to a system built from all of them. Where blockchains lost money, the cryptography mostly held. Keys, code and people did not. Next: [Threat Modelling: Think Before You Build](#sec-threat) is a way to find such weak places before others do. Then [Network Security Fundamentals](#netsec) applies the tools of this part to a network."),
 ]

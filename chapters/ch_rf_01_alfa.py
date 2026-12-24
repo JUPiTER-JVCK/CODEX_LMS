@@ -403,7 +403,7 @@ On 5.15 the USB layer sees the device, so lsusb works, but the mt7921u driver on
           Q('The adapter disappears for a second whenever it transmits hard. What do you try first?', [('Another country setting', False), ('A port or powered hub that can supply enough current', True), ('A longer antenna', False)], 'Alfa gives a 2.7 W maximum. A USB 2.0 port needs to supply only 2.5 W.'),
           Q('A channel is marked no-IR. What may you do on it?', [('Nothing at all', False), ('Listen, but not transmit first', True), ('Transmit at half power', False)], 'No initiating radiation: wait until an access point has been heard.')),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can now say which chip you have, how fast it can really go, where it may listen and which modes it declares. Two boxes in the diagram are still closed: the firmware inside the chip and the driver that feeds it. [Firmware, Drivers and the Kernel](#rfdev-stack) opens both.'''),
 ]
 

@@ -162,7 +162,7 @@ blocks = [
     '''),
     P('The `curl` that comes with macOS may not know `--http3`. The one from Homebrew does. In the browser’s Network pane, right-click the column heads and switch on **Protocol**. In Wireshark, QUIC appears with its own name, and [with the session keys](#wireshark) you can read inside.'),
     P('The standards are short enough to read in parts: [RFC 9113](https://www.rfc-editor.org/rfc/rfc9113) for HTTP/2, [RFC 9000](https://www.rfc-editor.org/rfc/rfc9000) for QUIC. The free book [HTTP/3 explained](https://http3-explained.haxx.se/) is by the author of curl.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Packet Capture with tcpdump](#capture), to see all of this on your own wire.'),
 ]
 

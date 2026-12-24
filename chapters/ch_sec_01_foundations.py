@@ -452,7 +452,7 @@ blocks = [
 ]
 
 blocks += [
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say which security goal a tool serves and tell encoding, hashing, MACs, encryption, signatures and key derivation apart; use plaintext, ciphertext and clear text precisely; compare key length, key space and security strength across symmetric, RSA and elliptic-curve keys; measure entropy and tell a TRNG, a PRNG and a CSPRNG apart; and weigh the overhead of cryptography and the level (disk, file, field, transit) at which to apply it."),
     P("Next: [Classical Ciphers](#crypto-classical) puts these ideas to work on the oldest ciphers: you break Caesar, substitution and Vigenère ciphers by counting letters, then meet XOR, the operation under every modern cipher. The tools that follow are [Hashing and MACs](#crypto-hashing), then modern [Symmetric Encryption](#crypto-symmetric)."),
 ]

@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseBook, redirected, type Book } from "./book.ts";
+import { aidsOf, parseBook, redirected, type Book } from "./book.ts";
 import { layoutChapter, newUi, type Doc } from "./blocks.ts";
 import { spansText } from "./text.ts";
 import { runInteractive } from "./run.ts";
@@ -83,6 +83,7 @@ export function dumpChapter(book: Book, id: string, width: number, open?: string
       next: book.chapters[i + 1] && { id: book.chapters[i + 1].id, title: book.chapters[i + 1].title },
       partTitle: book.parts.find((p) => p.id === c.part)?.title,
       alsoTitle: book.parts.find((p) => p.id === c.also?.part)?.title,
+      ...aidsOf(book, c),
     });
     out.push(docToText(doc));
   }

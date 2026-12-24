@@ -221,7 +221,7 @@ for name in spoofed_identities(ARP_TABLE):
     P("The second prints the MAC your Mac believes belongs to your router. Note it, check it against the label or admin page of the router, and look again if the network ever behaves oddly: it should not change."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [Web and API Attacks](#hack-web). Spoofing is about the network layers underneath a connection; the next chapter moves up to the application itself, where most real incidents actually happen today, and where a single input field can matter as much as an entire network segment.'''),
 ]
 
