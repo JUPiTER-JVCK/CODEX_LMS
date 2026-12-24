@@ -9,8 +9,8 @@ blocks = [
         ['Reinforcement', 'Rewards from actions taken in an environment'],
     ]),
     H2('Models, features and splits', 'splits'),
-    P('''Features are measured inputs and labels or targets are the outcomes. Parameters are learned values such as regression coefficients. Hyperparameters shape training, such as the neighbour count or learning rate. Use training data to fit, validation data to choose settings and a held-out test set to estimate performance. Split by time or by device when future data or another device is the real generalisation test.'''),
-    P('Hold out later days to test the next shift. To test a new fleet, hold out entire machines. Remove training windows whose labels reach into the evaluation period. The right split depends on what will be new when the model is used.'),
+    P('''Features are measured inputs and labels or targets are the outcomes. Parameters are learned values such as regression coefficients. Hyperparameters shape training, such as the neighbour count or learning rate. Use training data to fit, validation data to choose settings and a held-out test set to estimate performance.'''),
+    P('The right split depends on what will be new when the model is used. For future data, such as the next shift, hold out later days. For another device or a new fleet, hold out entire machines.'),
     H3('Fit a baseline you can beat'),
     RUN('''
     from statistics import mean
@@ -25,9 +25,9 @@ blocks = [
     ''', 'constant 4\nMAE 4\nMSE 17'),
     P('The training mean minimises squared error among constant predictors on the training rows. Mean absolute error stays in the target’s units. Squaring gives extra influence to large errors. Try predicting the last training value instead. It wins on this small test set because the series trends upward. To use this discovery to choose a method, treat these rows as validation and reserve another final test.'),
     H2('Rebuild the world as it looked at noon', 'point-in-time'),
-    P('At noon a maintenance engineer must choose which machines to inspect before the evening shift. You receive a spreadsheet exported a month later. Each row contains a machine ID, vibration, temperature, repair code and a flag saying whether a failure occurred by six. One of the most predictive columns is the repair code. Why might a model that uses it be impossible to deploy?'),
+    P('At noon a maintenance engineer must choose which machines to inspect before the evening shift: which are likely to fail by 18:00? You receive a year of maintenance logs as a spreadsheet, exported a month later. Each row contains a machine ID, vibration, temperature, repair code and a flag saying whether a failure occurred by six that evening. One of the most predictive columns is the repair code. Why might a model that uses it be impossible to deploy?'),
     H3('Draw the prediction deadline'),
-    P('At noon a technician wants a list of machines likely to fail by 18:00. You have a year of maintenance logs. Draw a vertical line at noon before choosing columns. A repair invoice is a wonderful clue to yesterday’s failure and a terrible input for tomorrow’s prediction.'),
+    P('Draw a vertical line at noon before choosing columns. A repair invoice is a wonderful clue to yesterday’s failure and a terrible input for tomorrow’s prediction.'),
     ASCII('''
     08:00          11:55    12:00              18:00
     temperature    noise      │   fault?          │
@@ -41,6 +41,7 @@ blocks = [
         ['Serial number', 'Yes', 'May let a model memorise machines that occur in both sets'],
         ['Repair code', 'Usually later', 'Often assigned only after the outcome'],
     ]),
+    P('The hours to the right of the line are the label window. Remove training windows whose labels reach into the evaluation period.'),
     P('Write two times above every measurement. The first is when the event happened. The second is when its value became available to the person making a decision. A sensor recorded at 11:58 might sit in a buffer until 12:03. A repair code may be entered at 17:00 and attached retrospectively to the morning record. A historical export often places all these values on the same line.'),
     TABLE(['Field', 'Recorded event', 'Available to predictor', 'Use at noon?'], [
         ['Vibration', '11:50', '11:51', 'Yes'],
@@ -53,9 +54,9 @@ blocks = [
     P('Reconstruct features by starting with the decision time and looking backwards through observations available then. Use a fixed trailing interval and record how many readings contributed. A mean of four from one measurement conveys a different level of evidence from a mean of four from sixty measurements.'),
     P('Finally examine the last day of the export. If recording stopped at two, a machine with no observed failure has four hours of unknown outcome. Labelling it healthy until six would invent a result. Exclude incomplete observation windows for this simple classifier and track how many were lost. A model built for partially observed lifetimes needs a different treatment.'),
     H2('Follow a mistake back to a weight', 'gradient-intuition'),
-    P('A tiny model predicts minutes of downtime from a vibration reading. Its rule is `prediction = weight × reading + offset`. Begin with weight 2 and offset 1. A reading of 3 produces a prediction of 7. The measured downtime was 10. We need the next prediction to be larger. Which number should move, and by how much?'),
+    P('A tiny model predicts minutes of downtime from a vibration reading. Its rule is `prediction = weight × reading + offset`. The offset is also called the intercept. Begin with weight 2 and offset 1. A reading of 3 produces a prediction of 7. The measured downtime was 10. We need the next prediction to be larger. Which number should move, and by how much?'),
     P('Raise the offset by one tenth. The prediction rises by one tenth. Restore it and raise the weight by one tenth. The prediction rises by three tenths because the reading multiplies the weight. This is the first half of a gradient calculation. We are measuring how sensitive the prediction is to each adjustable number.'),
-    P('Now measure mistakes with half the squared difference between prediction and target. Around 7, increasing the prediction a little decreases the loss at a rate of about three units of loss per unit of prediction. Multiply by the sensitivity to each parameter. The slope for the offset is −3 and the slope for the weight is −9. A negative slope means an increase here leads downhill.'),
+    P('Now measure mistakes with a **loss**, here half the squared difference between prediction and target. Around 7, increasing the prediction a little decreases the loss at a rate of about three units of loss per unit of prediction. Multiply by the sensitivity to each parameter. The slope for the offset is −3 and the slope for the weight is −9. Together these slopes are the **gradient**. A negative slope means an increase here leads downhill.'),
     RUN('''
     w, b, x, target = 2, 1, 3, 10
     error = w*x + b - target
@@ -66,9 +67,9 @@ blocks = [
         print(rate, round(y, 2), round((y-target)**2 / 2, 3))
     ''', '0.01 7.3 3.645\n0.1 10.0 0.0\n0.3 16.0 18.0'),
     P('The initial loss was 4.5. The largest step moved in the right direction and still ended much worse. The slope told us about the ground near our starting point. It did not say how far to walk. Try a reading of 30. Changing the scale of an input changes how strongly a weight update affects the prediction.'),
-    P('With several machines the updates can disagree. A step that brings one prediction closer may push another away. Averaging gradients across a batch follows the local slope of the average loss. A perfect fit to one example tells us very little about performance on the next machine.'),
+    P('With several machines the updates can disagree. A step that brings one prediction closer may push another away. Averaging gradients across a batch, a group of examples used for one step, follows the local slope of the average loss. A perfect fit to one example tells us very little about performance on the next machine.'),
     H2('Fit a line and a classifier', 'fit'),
-    P('''Linear regression describes a numeric target with a weighted sum of features plus an intercept. Mean squared error averages squared residuals. Gradient descent takes steps opposite the gradient of a loss. A very small learning rate converges slowly; a very large one may overshoot or diverge. Logistic regression applies a sigmoid to a score and typically trains using binary cross-entropy.'''),
+    P('''Linear regression describes a numeric target with a weighted sum of features plus an intercept. Mean squared error averages squared residuals, this time without the half, so each slope carries a factor of 2. Gradient descent takes step after step, each opposite the gradient of the loss. A very small learning rate converges slowly; a very large one may overshoot or diverge. Logistic regression applies a sigmoid to a score and typically trains using binary cross-entropy; [Linear Models from Scratch](#ml-linear/logistic) explains both.'''),
     ANAT('One update for a line', [
         ('ŷ = wx + b', 'Use the current slope w and intercept b to predict a number.'),
         ('e = ŷ − y', 'A negative error here means the prediction was too small.'),
@@ -134,7 +135,7 @@ blocks = [
     P('Once inspections begin, observed outcomes change. A high-risk machine that was repaired in time may appear as a successful shift in the next report. Keep track of interventions. Otherwise a well-targeted maintenance programme can make its own warning system look unreliable.'),
     H2('Generalisation, regularisation and networks', 'generalisation'),
     P('''Bias reflects errors caused by model assumptions that are too restrictive; variance describes how sensitive the fitted model is to the sample. Overfitting keeps training loss low while validation performance deteriorates. L1 penalises absolute weights and can make coefficients zero. L2 penalises squared weights and tends to shrink them. In k-fold cross-validation, each fold is held out once while fitting all preprocessing on the remaining folds.'''),
-    P('''A perceptron combines features and thresholds the resulting score. A neural layer combines many weighted values followed by activation functions. Stacking nonlinear layers lets the model represent more complex patterns. Backpropagation applies the chain rule to find how loss changes with each weight. [AI Foundations](#ai-foundations) comes to language models and model sizes later.'''),
+    P('A neural network stacks layers of weighted sums with a nonlinear step between them, so it can [draw boundaries that no straight line can](#ml-neural/hidden-layers). Backpropagation applies the chain rule to find the gradient in such a network: how the loss changes with each weight in every layer.'),
     H2('Practice', 'practice'),
     EX('ml-ex-cost', 'Compare thresholds in minutes', 'py',
        'Given (score, actual) pairs with labels 0 and 1, predict positive at or above the cutoff. Charge fp minutes for an unnecessary alarm and fn minutes for a missed positive. Return total cost.',
@@ -215,12 +216,12 @@ blocks = [
 ]
 
 CHAPTER = chapter('ml', 'Machine Learning Fundamentals',
-                  'Train a small model and evaluate it on data it did not see.', 'opencv', 115,
+                  'Train a small model and evaluate it on data it did not see.', 'opencv', 80,
                   ['Prevent split and preprocessing leakage', 'Compare models and learning rates', 'Explain classification metrics and generalisation'],
                   blocks, [('baseline', 'a simple reference prediction used to judge whether a model adds value'),
                            ('decision threshold', 'the score boundary at which a prediction changes class'),
-                           ('ReLU', 'an activation returning the larger of zero and its input'),
                            ('data leakage', 'letting training or feature creation use information unavailable at prediction time'),
                            ('learning rate', 'the size of each optimisation step'),
-                           ('regularisation', 'a constraint or penalty that discourages an overly flexible fit')],
+                           ('regularisation', 'a constraint or penalty that discourages an overly flexible fit'),
+                           ('overfitting', 'learning the training examples themselves instead of the rule behind them')],
                   part='data', file='28.06-ml.gm')
