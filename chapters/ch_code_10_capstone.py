@@ -181,16 +181,6 @@ blocks = [
         ['Objects', '(not in the shell)', '[Classes and Idiomatic Python](#py-oop)', '[The DOM](#dom): every element is an object'],
     ], 'The same ideas, in the shell and later in the book'),
 
-    H2('Where to go next', 'next'),
-    P('''You can now read and write small programs in two languages, and you know the ideas well enough to learn a third in a weekend. Where next depends on what you are after.'''),
-    TABLE(['If you want to', 'Go to', 'Why'], [
-        ['carry on through the book in order', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts, algorithms and data structures: the work around the code'],
-        ['go deeper in Python', '[Getting Started with Python](#py-start)', 'a full tour of the language, with the exercises that tell you whether you really have it'],
-        ['build things for the browser', '[How the Web Works](#web-intro)', 'HTML and CSS give the JavaScript something to control'],
-        ['understand what is behind a website', '[Server Basics](#servers) and [APIs](#apis)', 'servers are programs; APIs are functions called over a network'],
-    ], 'A map for your next step'),
-    P('''Keep a habit that costs nothing: when you meet a new idea in the rest of the book, say which of Bit's chapters it is a version of. Most of the time the answer is "loops, with a different word".'''),
-
     H2('Practice', 'practice'),
     EX('code-10-ex-fizzbuzz', 'FizzBuzz', 'py',
        'Print the numbers from 1 to 15, one per line, but print `Fizz` instead of a number that is a multiple of 3, `Buzz` for a multiple of 5, and `FizzBuzz` for a multiple of both. It is the most famous programming exercise there is, because it needs a loop, decisions, a remainder and the right order of questions.',
@@ -230,6 +220,16 @@ blocks = [
           Q('Which statement about Python and JavaScript, from Bit’s chapters, is true?',
             [('The ideas (boxes, decisions, loops, functions, collections, objects) are the same; the spelling differs', True), ('They have nothing in common', False), ('Only Python has loops', False), ('Only JavaScript can have functions', False)],
             'You wrote every example twice with the same structure. Learning a second language is mostly learning new spelling for ideas you already have.')),
+
+    H2('Where to go next', 'next'),
+    P('''You can now read and write small programs in two languages, and you know the ideas well enough to learn a third in a weekend. Where next depends on what you are after.'''),
+    TABLE(['If you want to', 'Go to', 'Why'], [
+        ['carry on through the book in order', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts, algorithms and data structures: the work around the code'],
+        ['go deeper in Python', '[Getting Started with Python](#py-start)', 'a full tour of the language, with the exercises that tell you whether you really have it'],
+        ['build things for the browser', '[How the Web Works](#web-intro)', 'HTML and CSS give the JavaScript something to control'],
+        ['understand what is behind a website', '[Server Basics](#servers) and [APIs](#apis)', 'servers are programs; APIs are functions called over a network'],
+    ], 'A map for your next step'),
+    P('''Keep a habit that costs nothing: when you meet a new idea in the rest of the book, say which of Bit's chapters it is a version of. Most of the time the answer is "loops, with a different word".'''),
     P('In this chapter the plan was given to you. In your own programs you have to find it first, and later you want to know what you changed and why. Next: [Thinking Like a Programmer](#thinking) shows how to break a task apart, and [Git and GitHub](#github) after it keeps the history.'),
 ]
 
