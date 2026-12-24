@@ -501,3 +501,5 @@ The rows above keep the address they were found at. This is where they stand now
 ## Fixed in Phase 4, pilot
 
 - **E046, E047:** corrected in `files`.
+- **E057:** corrected in `code-hello/two`. The sentence in `code-capstone/practice` stands until that chapter is edited.
+- **E058, E059:** corrected in `code-vars` (the names tried with Python and Node).
