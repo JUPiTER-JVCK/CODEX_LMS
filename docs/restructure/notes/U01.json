@@ -121,11 +121,11 @@
   "welcome/errors": "#pipes/control instead of 'the next chapters'; * explains the word wildcard.",
   "welcome/rules": "rm /etc/hosts, two, rm, /etc/hosts.equiv, not, only: E036. *.log, $SHELL: examples for wildcard and variable.",
   "welcome/practice": "The hint on pipes (run: prints 3) and the hint that names > and >>.",
-  "setup (opening)": "#welcome, two: the opening starts from the end of welcome.",
+  "setup (opening)": "#welcome, two: the opening starts from the end of welcome. 75 and 80 minutes: the study time of the finished chapter.",
   "setup/brew": "All flags come from two additions: what PATH is, and the paragraph that teaches brew install before its card. Everything in it stands in the card.",
   "setup/shelf": "#files: E037. The others explain && and || in the loop.",
   "setup/lab": "sec and 500: see errata_new. before: read the kit before pasting. zsh: command not found: #, first, not: the error that the pasted kit prints first (R4).",
-  "setup/myvalues": "awk was counted among the four commands of the probe; it is the fifth.",
+  "setup/myvalues": "awk was counted among the four commands of the probe; it is the fifth. four: the link names the four commands that net-local explains (R8).",
   "setup/tour": "sec in the listings: see errata_new.",
   "shorter_sections": "No section lost 10% of its words."
  },
