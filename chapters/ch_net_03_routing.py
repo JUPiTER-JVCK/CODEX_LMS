@@ -85,7 +85,7 @@ blocks = [
     for to, (distance, first) in table("home").items():
         print(f"{to:6} distance {distance}  via {first}")
     '''),
-    P('That is Dijkstra’s method from 1959, the same one that finds the way in a map application. The router keeps only the last column. Which way the packet takes after the next router is the next router’s business.'),
+    P('That is [Dijkstra’s method](#algorithms/graphs) from 1959, the same one that finds the way in a map application. The router keeps only the last column. Which way the packet takes after the next router is the next router’s business.'),
     H2('Between organisations: BGP', 'bgp'),
     P('The internet consists of around 80,000 **autonomous systems**: providers, universities, cloud companies, each with a number. Among them, nobody wants to publish a map, and “short” is not what counts, but “who pays whom”. So they use another protocol, **BGP**. A network announces: “I can reach these addresses, and this is the chain of networks it goes through.”'),
     LAB('bgp', 'Step down the ladder of rules. Then raise the local preference of a bad route and see it win before its length is even looked at.'),
@@ -163,7 +163,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('routing', 'Switching and Routing: How Packets Find the Way',
-                  'From spanning tree in the cupboard to BGP between continents, with everything that breaks in between.', 'vpn', 120,
+                  'From spanning tree in the cupboard to BGP between continents, with everything that breaks in between.', 'vpn', 115,
                   ['Explain why loops kill a network and how VLANs separate it', 'Look up a route by longest prefix', 'Compare OSPF and BGP', 'Explain a route hijack and how RPKI limits it'],
                   blocks, [('spanning tree', 'the loop-free selection of links that switches agree on'),
                            ('VLAN', 'a separate network on shared switches, marked by a number in the frame'),

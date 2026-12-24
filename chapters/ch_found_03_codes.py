@@ -101,7 +101,7 @@ blocks = [
     H2('Leaving out what nobody will miss', 'lossy'),
     P('Everything so far returns exactly what went in. For pictures, sound and video that is not necessary. You may drop what an eye or ear does not notice, and that brings another factor of ten.'),
     LAB('jpeg', 'Pull the quality down slowly. Find the point at which the numbers have mostly become zero and the picture still looks right, and then the point at which you see blocks.'),
-    P('JPEG describes each block of 8 by 8 pixels as a mixture of 64 patterns, from flat to finely chequered. It stores the coarse ones exactly and the fine ones roughly. What it rounds to zero is gone. Every time you save a JPEG again you round again, so keep the original.'),
+    P('JPEG describes each block of 8 by 8 pixels as a mixture of patterns and rounds their weights, and what it rounds to zero is gone. Every save rounds again, so keep the original; [File Formats](#formats/jpeg) shows the steps.'),
     LAB('interframe', 'Move the camera and see how little has to be stored: “this block, but four pixels further left”. Then let a new object appear.'),
     P('That is why a video call of a person sitting still needs little data, why it breaks into blocks when somebody throws confetti, and why jumping to an arbitrary place in a film takes a moment. The player has to go back to the last complete picture.'),
     H2('Noticing damage', 'checks'),
@@ -185,7 +185,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('codes', 'Codes: Shorter, Safer, Repairable',
-                  'Compression, checksums and error correction, from Huffman’s tree to the QR code under your thumb.', 'formats', 105,
+                  'Compression, checksums and error correction, from Huffman’s tree to the QR code under your thumb.', 'formats', 119,
                   ['Estimate how far a text can be compressed', 'Build a Huffman code and unpack an LZ77 stream', 'Choose between a check digit, a CRC and a MAC', 'Explain how a damaged QR code can still be read'],
                   blocks, [('entropy', 'the average information per symbol, a lower limit for lossless compression'),
                            ('lossless compression', 'compression that returns exactly the original'),
