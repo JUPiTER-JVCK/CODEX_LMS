@@ -1,0 +1,83 @@
+{
+ "unit": "U03d",
+ "chapters": [
+  "code-debug",
+  "code-capstone"
+ ],
+ "base": "38f610a",
+ "ledger": "docs/restructure/notes/U03d.csv (append the rows to ledger.csv)",
+ "errata": {
+  "E032": "Fixed in code-capstone/project. setup was searched and never mentions Node; the steps stand in node/install, and the link goes there.",
+  "E057": "Fixed in code-capstone: the explanation in the checkpoint, and the same claim in next (\"small programs in two languages\"). code-hello says \"pick one and ignore the other\". The half in code-hello was fixed in the pilot, so E057 is done.",
+  "E065": "Fixed in code-debug/read. bit.py run with Python 3.12.3 and 3.13.18: same message, with ^^^^^ and \"Did you mean: 'energy'?\". In the page (Pyodide, Python 3.13.2) the file is <your code>, and the line of code and the carets are missing; the text says so. The explanation of one checkpoint question follows.",
+  "E066": "Fixed in code-debug/read. Node 22.24: bit.js:3:22.",
+  "E067": "Fixed in code-debug/tests. Counted in the sources: all 322 py and 59 js exercises have a check, none of the 157 terminal and 78 think exercises has one, 72 terminal exercises have a command under \"Check your work in the terminal\". The button is called \"Check my answer\" (src/engine.js, exerciseHTML), not \"Check\".",
+  "E068": "Fixed in code-debug/tests and code-capstone/project (step 3). Run with Node 22.24 and in the page with + for *: two reports of a failure, then \"all tests passed\". The reference program with a wrong count: \"Assertion failed\", then \"report checked\". The programs are unchanged; the text says what follows from it."
+ },
+ "errata_new": [
+  {
+   "place": "code-capstone/job, table, row on loops",
+   "text": "\"walk until the wall; repeat for each parcel\": none of the three runs does that. Runs 1 and 2 stop on on_parcel() and on_dock(), run 3 counts.",
+   "status": "fixed",
+   "how": "Read in the reference solutions, mission texts and hints; confirmed by the second reader (walking to the wall would also solve run 1, but the text never asks for it)."
+  },
+  {
+   "place": "code-capstone/job, table, row on boxes",
+   "text": "\"keeping the number of trips, the energy, a count\": no solution, reference program or project step keeps the energy in a variable.",
+   "status": "fixed",
+   "how": "Read in the chapter; confirmed by the second reader."
+  },
+  {
+   "place": "code-capstone/project, step 3",
+   "text": "The step asks for a test that an empty list gives an empty dictionary, also with console.assert. In JavaScript summary([]) === {} is false for a correct function, and nothing in the chapter said so.",
+   "status": "fixed",
+   "how": "Run with Node 22.24. The step now says why and compares JSON.stringify of both sides, with the keys in the same order."
+  },
+  {
+   "place": "code-debug, caption of the opening picture (data/placements.json, art)",
+   "text": "\"Everything went well until line 4.\" True of the picture (a KeyError), but the first error in the text is a NameError in line 3.",
+   "status": "not fixed",
+   "how": "The file is the lead's."
+  }
+ ],
+ "locked": [],
+ "later": [
+  [
+   "The opening picture of code-debug could use the enrgy example of the text.",
+   "audit U03"
+  ],
+  [
+   "code-debug and code-capstone have no \"See it for real\". An idea for code-debug: read a real error message from a program of the reader's own.",
+   "shape in STYLE.md"
+  ]
+ ],
+ "placements": "Nothing changes.",
+ "redirects": {},
+ "terms": "Nothing changes.",
+ "outcache": "The two chapters have no run or jsrun block, so blocks.py --update has nothing to write for them.",
+ "facts": {
+  "code-debug/read, missing NameError line and at bit.js:3:23": "E065 and E066: replaced by the message as it is printed today",
+  "code-debug/kinds, new number and \"only\"": "\"only two of them come with a message\": the table below says so",
+  "code-debug/read, new codes and numbers": "E065 and E066, and the explanation of <module> that the audit asked for (tried: in a function the name of the function stands there)",
+  "code-debug/offbyone, loop, tests, new numbers": "They point back to the stepper (4 instead of 5), to step 4 of the list, and to the 10 the call should give",
+  "code-debug/tests, new \"only\" and \"not\"": "E068",
+  "code-capstone/run1, new codes": "The sensors and commands that were only in the hint are explained; read in src/ws-code-d-grid.js",
+  "code-capstone/run2, new number and \"only\"": "\"For ten parcels you would change only the number\", that is, the number in range(); \"one\" thing more is the turn_around() of the hint",
+  "code-capstone/run3, new \"only\" and \"not\"": "One map, and which lines the limit of 20 leaves out; read in src/ws-code-d-grid.js (maxLines)",
+  "code-capstone/project, missing links": "The same chapters, now with the section: #code-dicts/count, #code-dicts/nested, #py-errors/raise",
+  "code-capstone/practice, missing links and \"after\"": "The closing paragraph moved to the last section",
+  "code-capstone/practice, missing \"twice\"": "E057",
+  "length": "No section lost more than 10% of its words (counted against the base, 38f610a). practice in code-capstone is 5% shorter, because its closing paragraph stands under next now",
+  "code-capstone/job, table": "The two corrected rows",
+  "code-capstone/project, step 3, new code": "summary([]) === {} and JSON.stringify: the new erratum",
+  "code-debug/read, new \"only\" and code": "What the page shows for JavaScript, tried in the page"
+ },
+ "not_run": [
+  "npm test and test/links.py: left to the lead for the whole book",
+  "The error messages were not tried on a Mac or in Safari and Firefox"
+ ],
+ "questions": [
+  "Answered by the lead: the time of code-capstone stays at the formula's 60 minutes, and the heading \"Where this goes next\" is right."
+ ],
+ "second_reader": "R1 to R12 are answered at the end of docs/restructure/changes/U03d.md. R8 is kept, all others are fixed."
+}
