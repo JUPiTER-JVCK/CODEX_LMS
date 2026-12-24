@@ -103,7 +103,7 @@ blocks = [
         print(east, west, elapsed(east, west))
     ''', '500 800 1100\n100 800 1100\n500 400 800'),
     P('Saving 400 milliseconds at East makes no difference to this visitor. Saving the same amount at West improves the result by only 300 milliseconds because East now finishes last. Engineering time is better spent after drawing the dependencies than after sorting a list of individual durations.'),
-    P('A drawing shows the slack. In a shorter job a coordinator spends 40 ms preparing a request. Two independent workers take 80 and 140 ms. A final step needs both results and takes 20 ms. Both worker lines start at 40. The faster worker can finish 60 ms later than expected before it delays the final step.'),
+    P('A drawing shows the slack, the time by which one worker can be late without delaying the result. In a shorter job a coordinator spends 40 ms preparing a request. Two independent workers take 80 and 140 ms. A final step needs both results and takes 20 ms. Draw a horizontal line for each worker, starting at 40. The faster worker can finish 60 ms later than expected before it delays the final step.'),
     ASCII('''
     work         each block = 10 ms
     prepare      ████                  0–40 ms
@@ -111,7 +111,7 @@ blocks = [
     West             ██████████████   40–180 ms
     combine                        ██ 180–200 ms
     '''),
-    P('This is an ideal schedule. Queueing, connection setup and rate limits can eat into the time that running in parallel saves. Reducing elapsed time leaves the number of model tokens unchanged if each worker still receives and produces the same text.'),
+    P('One after the other, the same four steps would take 280 ms instead of 200. This is an ideal schedule. Queueing, connection setup and rate limits can eat into the time that running in parallel saves. Reducing elapsed time leaves the number of model tokens unchanged if each worker still receives and produces the same text.'),
     H3('When more workers make the answer later'),
     P('Suppose each independent site has a nine in ten chance of replying within one second. To finish a report requiring both sites in that time, both must succeed. The chance is 0.9 × 0.9, or 81 per cent, ignoring overhead. Ten such sites give about 35 per cent. Adding workers can increase the chance of waiting for at least one slow result.'),
     P('Shared queues or a common service interruption break the independence assumption. Measure whole requests as well as individual tools. If the product allows partial reports, name the missing sites and show when each observation was taken. A faster answer that quietly treats an absent site as zero has changed the question.'),
@@ -182,7 +182,7 @@ blocks = [
     P('Next: [Evaluating AI](#ai-evals). Is the system good, and is the new version better? Review [AI APIs](#ai-apis) for the wire and [Agents](#ai-agents) for permission gates.'),
 ]
 CHAPTER = chapter('ai-systems', 'AI Systems: Runtimes, Harnesses and Traces',
-                  'Coordinate agents while preserving limits, authority and evidence.', 'ai-agents', 58,
+                  'Coordinate agents while preserving limits, authority and evidence.', 'ai-agents', 59,
                   ['Build a bounded SDK loop', 'Compare orchestration and protocols', 'Read a redacted trace'],
                   blocks, [('critical path', 'the longest chain of dependent work that sets the earliest possible finish'),
                            ('evaluation fixture', 'a repeatable task with specified initial conditions and evidence'),

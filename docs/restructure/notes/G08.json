@@ -17,8 +17,8 @@
   },
   {
    "file": "docs/wiki/AI-Engineering-and-Agents.md",
-   "old": "In `#ai-systems`, grade the same recorded trials",
-   "new": "In `#ai-evals`, grade the same recorded trials",
+   "old": "In `#ai-systems`, grade the same recorded trials under two passing rules. Use the trace to distinguish an incomplete lookup from an incorrect count.",
+   "new": "In `#ai-evals`, grade the same recorded trials under two passing rules. Then use the grader experiment to distinguish an incomplete lookup from an incorrect count.",
    "why": "The lab aieval and the grader moved to ai-evals"
   }
  ],
@@ -40,7 +40,13 @@
  "questions": [
   "ai-systems is now titled \"AI Systems: Runtimes, Harnesses and Traces\" and its goal reads \"Read a redacted trace\" (U17, C13). Keep the old title if you want no title changes in Phase 3."
  ],
- "phase4": [],
+ "phase4": [
+  {
+   "chapter": "ai-evals",
+   "place": "pitfalls",
+   "text": "Second reader, m11: an old sentence of this list, left as it was. The lead's message did not quote it. Likely place to look: the bullet \"The grader was wrong\", now that ai-evals/grader is a section of this chapter."
+  }
+ ],
  "generated": [
   "python3.12 tools/sync_docs.py: title of ai-systems in docs/wiki/Curriculum-and-Book-Map.md; lab table in docs/wiki/Learn-to-Code-and-Interactive-Labs.md (aieval and codetry move from #ai-systems to #ai-evals)",
   "python3.12 tools/add_v3_updates.py: hours in welcome, because four study times changed"
@@ -60,11 +66,11 @@
   ],
   "ai-systems": [
    120,
-   58
+   59
   ],
   "ai-evals": [
    95,
-   63
+   64
   ]
  },
  "pr55": []

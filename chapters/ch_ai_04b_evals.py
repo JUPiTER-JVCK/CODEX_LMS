@@ -33,7 +33,8 @@ blocks = [
     P('With thirty cases the two ranges overlap almost completely. You have learned nothing yet. The lab shows the same with many repetitions. Set the real difference to 7 points and look how often a test with 40 trials notices.'),
     WIDGET('statsim', mode='ab', title='How many cases do you need?', about='A is your old prompt, B the new one. Find the number of trials at which a real improvement of 5 points is noticed eight times out of ten.', base=0.8, lift=0.07, n=40),
     H3('Compare case by case'),
-    P('There is a way to get more out of the same cases. Both versions answered the **same** questions, so put the two results for each question side by side. Take a larger set, from the inventory assistant of [AI Systems](#ai-systems/replay), which counts spare monitors at two sites, East and West. The old version passes 80 out of 100 classroom enquiries and a candidate passes 84. Would you ship it? The totals hide how much moved.'),
+    P('There is a way to get more out of the same thirty cases. Both versions answered the **same** questions, so put the two results for each question side by side and look at those where they differ. Going from 25 to 27 can mean, for example, that three cases got better and one got worse.'),
+    P('A larger set shows how much two totals can hide. Take the inventory assistant of [AI Systems](#ai-systems/replay), which counts spare monitors at two sites, East and West. The old version passes 80 out of 100 classroom enquiries and a candidate passes 84. Would you ship it? Before you judge by the totals, look at each enquiry: a task can move in either direction.'),
     TABLE(['Old result', 'Candidate result', 'Tasks'], [
         ['Pass', 'Pass', '72'],
         ['Pass', 'Fail', '8'],
@@ -41,7 +42,7 @@ blocks = [
         ['Fail', 'Fail', '8'],
     ]),
     P('Read down the first column to recover the old eighty. Read down the second for the new eighty-four. Twelve fixes and eight regressions produce a gain of four. A different candidate could fix four cases without losing any. Both would have the same headline result and very different review lists.'),
-    P('Only the questions on which the two versions differ can tell them apart. If the change did nothing, a difference is as likely to go one way as the other, like a coin.'),
+    P('If the change did nothing, a difference is as likely to go one way as the other, like a coin.'),
     RUN('''
     from math import comb
 
@@ -57,11 +58,8 @@ blocks = [
     ''', 'new wins 3, old wins 1:  0.62\nnew wins 9, old wins 1:  0.021\nnew wins 40, old wins 31: 0.34\nnew wins 12, old wins 8:  0.50'),
     P('Nine against one is convincing. Forty against thirty-one is not, although forty sounds like a lot. Twelve against eight, from the table above, is not either: a fair coin splits at least that unevenly half of the time. And whatever the test says, read the cases that got worse. One of them may be the one that matters.'),
     P('Start with the eight regressions. Suppose seven involve a missing West response. The candidate has learned to provide a confident total from East alone. The twelve improvements might all be better spelling of building names. Counting these outcomes equally expresses a value judgement. Decide which failures block release before seeing which version benefits.'),
-    H3('What belongs in the next evaluation?'),
-    P('Keep a small permanent set of cases representing each confirmed failure mechanism. Vary the site, quantities and wording so that the candidate cannot pass simply by returning a familiar number. Include a case where zero is a real observation and another where a timed-out lookup produced no observation at all. They should lead to different reports.'),
-    P('When the underlying service varies, run repeated trials for both versions under comparable conditions. A pattern that vanishes on the second run deserves a different investigation from a failure reproduced on every replay. Keep fresh examples aside to estimate performance after development. As soon as the team reads a case and tunes the assistant around it, the case has begun teaching the team, even if no model weights changed.'),
     H2('Ask more than once', 'repeat'),
-    P('The same question can get a right answer today and a wrong one tomorrow. Run every case several times, for example three. Then you can ask different questions: how often is it right on average, does it get there at least once, and is it right **every time**? A task with the outcomes pass, fail, pass looks promising if someone can inspect the alternatives and choose a good one. For something that runs unattended, only the last question counts.'),
+    P('The same question can get a right answer today and a wrong one tomorrow. Run every case several times, for example three. Then you can ask different questions: how often is it right on average, does it get there at least once, and is it right **every time**? A task with the outcomes pass, fail, pass looks promising if someone can inspect the alternatives and choose a good one. It looks risky if a scheduled job must succeed unattended every time. For something that runs unattended, only the last question counts.'),
     P('The lab holds recorded trials of four tasks of the inventory assistant. Change just the passing rule in this panel.'),
     WIDGET('aieval'),
     P('For the first three columns, Count, Resume and Decline each succeed at least once. Only Count succeeds every time. Each task contributes one vote. The table describes these specific trials. With a small, hand-selected suite, its pass rate is a regression signal and a poor estimate of production traffic.'),
@@ -70,8 +68,11 @@ blocks = [
     for p in [0.99, 0.95, 0.90, 0.80]:
         print(f"right {p:.0%} of the time: all of 10 runs right {p ** 10:4.0%}, at least one of 3 right {1 - (1 - p) ** 3:.1%}")
     '''),
+    P('The more runs, the less often all of them are right and the more often at least one is. At 80%, three runs are all right only about half the time, while at least one of three is right 99% of the time. Five runs are all right only a third of the time, and at least one of five almost always. These numbers assume independent runs with the same chance of success. A broken catalogue that every run reads can make them fail together. Keep the traces of the runs that failed.'),
     P('An agent with ten steps, each 95% reliable, finishes without a mistake six times out of ten. That is why checking and correcting along the way is worth more than a slightly better model.'),
-    P('The more runs, the less often all of them are right and the more often at least one is: at 80%, all of five runs are right only a third of the time, and at least one of five almost always. These numbers assume independent runs with the same chance of success. A broken catalogue that every run reads can make them fail together. Keep the traces of the runs that failed.'),
+    H3('What belongs in the next evaluation?'),
+    P('Keep a small permanent set of cases representing each confirmed failure mechanism. Vary the site, quantities and wording so that the candidate cannot pass simply by returning a familiar number. Include a case where zero is a real observation and another where a timed-out lookup produced no observation at all. They should lead to different reports.'),
+    P('When the underlying service varies, run repeated trials for both versions under comparable conditions. A pattern that vanishes on the second run deserves a different investigation from a failure reproduced on every replay. Keep fresh examples aside to estimate performance after development. As soon as the team reads a case and tunes the assistant around it, the case has begun teaching the team, even if no model weights changed.'),
     H2('A model as judge', 'judge'),
     P('For free text you can let another model grade. It is fast and never tired, and it has habits: it likes long answers, it likes the first of two, it likes text that sounds like its own. Treat it as a new employee. Before you trust it, let it grade fifty answers that you have graded yourself, and compare.'),
     RUN('''
@@ -194,13 +195,13 @@ blocks = [
     inspect eval times.py --model ollama/qwen3:4b      # a local model
     inspect view                                       # read every answer in the browser
     '''),
-    P('The first command runs with a stand-in that always gives the same silly answer, so the accuracy must be 0. Test your test this way before you spend money on it. The [Inspect documentation](https://inspect.aisi.org.uk/) has many ready-made evaluations. Anthropic’s article on [evaluations for agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) is a good second read.'),
+    P('The first command runs with a stand-in that always gives the same silly answer, so the accuracy must be 0. Test your test this way before you spend money on it. The [Inspect documentation](https://inspect.aisi.org.uk/) has many ready-made evaluations. Anthropic’s article on [evaluations for agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) is a good second read. Compare what it calls a task and a trial with the way this book uses the words.'),
     H2('Glossary and next steps', 'glossary-and-next-steps'),
     P('Next: [Attacking and Defending AI](#ai-security). So far your users meant well.'),
 ]
 
 CHAPTER = chapter('ai-evals', 'Evaluating AI: Is It Good, Is It Better?',
-                  'Turn “looks better” into a number, and know how far to trust that number.', 'ai-systems', 63,
+                  'Turn “looks better” into a number, and know how far to trust that number.', 'ai-systems', 64,
                   ['Write a criterion two people apply alike', 'Compare two versions with an interval and a paired test', 'Calibrate a model used as judge', 'Catch a grader that passes a wrong answer', 'Report reliability and cost per solved task'],
                   blocks, [('evaluation', 'a repeatable test of a system on a fixed set of cases'),
                            ('held-out set', 'cases that are not used while tuning'),

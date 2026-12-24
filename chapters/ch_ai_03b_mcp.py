@@ -58,7 +58,7 @@ blocks = [
     ]),
     P('Notice what is missing. The server never talks to the model. It answers questions from a client, and the application decides what of the answer the model gets to see. This is also where safety lives: in the application, not in the protocol.'),
     H2('Three messages', 'messages'),
-    P('Messages are JSON-RPC 2.0: a request has a method, parameters and a number, and the answer carries the same number. A local server exchanges them over standard input and output, called stdio, and a remote one over Streamable HTTP. Step through a complete exchange.'),
+    P('Messages are JSON-RPC 2.0: a request has a method, parameters and a number, and the answer carries the same number. A local server usually exchanges them over standard input and output, called stdio, and a remote one over Streamable HTTP. Step through a complete exchange.'),
     SEQ('A question about latency', [('Model', 'proposes'), ('Application', 'with an MCP client'), ('Server', 'owns the database')], [
         (1, 2, 'req', 'tools/list', 'The application asks what the server can do. Every request states the protocol version and the client’s abilities in a field called `_meta`. There is no login and no session to set up first.'),
         (2, 1, 'data', 'latency(device, day), …', 'Names, descriptions and a JSON Schema for the arguments, together with a hint how long the list may be cached.'),
@@ -204,7 +204,7 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
     P('For servers reached over HTTP the protocol uses OAuth: the client gets a token that is valid for this one server, and the server must refuse tokens made for another. Do not write that part yourself.'),
     H2('Practice', 'practice'),
     EX('ai-agents-ex-rpc', 'Dispatch a read-only JSON-RPC request', 'py',
-       'For tools/list, show the enabled fixture operations. For tools/call, accept only count with an items list. Return JSON-RPC errors -32601 for an unknown method or operation and -32602 for invalid arguments. The fixture leaves out the protocol version that a real request carries.',
+       'For tools/list, show the enabled fixture operations. For tools/call, accept only count with an items list. Return JSON-RPC errors -32601 for an unknown method or operation and -32602 for invalid arguments. The fixture leaves out the `_meta` field of a real request, with its protocol version and the client’s abilities.',
        '''
        def dispatch(request):
            result = {"jsonrpc":"2.0", "id":request.get("id")}
