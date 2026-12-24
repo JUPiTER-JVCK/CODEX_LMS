@@ -57,7 +57,7 @@ blocks = [
        assert e <= total(t) < e + len(t)
        ''',
        why='The two rarest characters are joined first, so they end up deepest in the tree and get the longest codes. No code is the beginning of another, because characters sit only at the ends of branches. That is why no separators are needed.'),
-    P('Huffman has one weakness. A symbol costs at least one whole bit, even if it is almost certain and therefore worth a tenth of one. **Arithmetic coding** gives the entire message a single number instead. Its successors, called ANS, sit in Zstandard, in modern video, and in the [compressed models](#ai-inference) of AI Engineering.'),
+    P('Huffman has one weakness. A symbol costs at least one whole bit, even if it is almost certain and therefore worth a tenth of one. **Arithmetic coding** gives the entire message a single number instead. Its successors, called ANS, sit in Zstandard, in Apple’s LZFSE and in JPEG XL.'),
     LAB('arith', 'Encode a text in which one letter is very common and compare the length with Huffman’s and with the entropy.'),
     H2('LZ77: replace repeats with references', 'lz'),
     P('The second idea is as old as lazy writing. If a passage has occurred before, do not repeat it. Write “go back 12 characters and copy 7”.'),
