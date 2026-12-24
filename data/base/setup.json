@@ -972,7 +972,7 @@
   },
   {
    "t": "p",
-   "text": "Rule 1 holds here as well, so read the next subsection before you paste. Then click **Copy the Lab Kit**, switch to Terminal, paste, and press [[Return]]. It prints `Lab ready:` when it is done. Your files go in your home folder, not on the Desktop or in Documents, because those folders may sync to iCloud and macOS asks for permission before Terminal touches them.",
+   "text": "Rule 1 holds here as well, so read the next subsection before you paste. Then click **Copy the Lab Kit**, switch to Terminal, paste, and press [[Return]]. The first thing you see is `zsh: command not found: #`, because the script begins with a comment line, which zsh does not recognise in an interactive session; the rest works all the same. It prints `Lab ready:` when it is done. Your files go in your home folder, not on the Desktop or in Documents, because those folders may sync to iCloud and macOS asks for permission before Terminal touches them.",
    "line": 446
   },
   {
