@@ -37,7 +37,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Two programs and a conversation",
+   "text": "Browsers and web servers: two programs and a conversation",
    "id": "roles",
    "line": 19
   },
@@ -1531,68 +1531,6 @@
   {
    "t": "h",
    "level": 2,
-   "text": "See it for real: a page, request by request",
-   "id": "real",
-   "line": 762
-  },
-  {
-   "t": "p",
-   "text": "A page is many requests. See them for yourself, in the browser and on the command line.",
-   "line": 762
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "In the browser",
-   "id": "in-the-browser",
-   "line": 762
-  },
-  {
-   "t": "p",
-   "text": "Open any page, press [[Cmd]]+[[Option]]+[[I]] (Chrome, Edge and Firefox; in Safari enable **Develop** in Settings first), open the **Network** tab and reload. Each row is one request: the first is the HTML, and everything after is what that HTML asked for. Click a row to see its request and response headers, and right-click it for **Copy as cURL** to replay it in Terminal.",
-   "line": 762
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Without a browser",
-   "id": "without-a-browser",
-   "line": 762
-  },
-  {
-   "t": "code",
-   "lang": "sh",
-   "attrs": {},
-   "code": "curl -s https://example.com | head -20",
-   "line": 762
-  },
-  {
-   "t": "code",
-   "lang": "sh",
-   "attrs": {},
-   "code": "curl -sIL http://github.com | grep -iE \"^(HTTP|location)\"",
-   "line": 762
-  },
-  {
-   "t": "p",
-   "text": "The first prints the HTML a browser receives. The second follows the redirect chain from plain HTTP to HTTPS and shows each `Location`.",
-   "line": 762
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "The source",
-   "id": "the-source",
-   "line": 762
-  },
-  {
-   "t": "p",
-   "text": "In a browser, press [[Cmd]]+[[Option]]+[[U]] (Chrome) to see the HTML exactly as the server sent it, before any script changed it.",
-   "line": 762
-  },
-  {
-   "t": "h",
-   "level": 2,
    "text": "Common mistakes",
    "id": "mistakes",
    "line": 769
@@ -1949,6 +1887,74 @@
     }
    ],
    "line": 905
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "See it for real: a page, request by request",
+   "id": "real",
+   "line": 762
+  },
+  {
+   "t": "p",
+   "text": "A page is many requests. See them for yourself, in the browser and on the command line.",
+   "line": 762
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "In the browser",
+   "id": "in-the-browser",
+   "line": 762
+  },
+  {
+   "t": "p",
+   "text": "Open any page, press [[Cmd]]+[[Option]]+[[I]] (Chrome, Edge and Firefox; in Safari enable **Develop** in Settings first), open the **Network** tab and reload. Each row is one request: the first is the HTML, and everything after is what that HTML asked for. Click a row to see its request and response headers, and right-click it for **Copy as cURL** to replay it in Terminal.",
+   "line": 762
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Without a browser",
+   "id": "without-a-browser",
+   "line": 762
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "curl -s https://example.com | head -20",
+   "line": 762
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "curl -sIL http://github.com | grep -iE \"^(HTTP|location)\"",
+   "line": 762
+  },
+  {
+   "t": "p",
+   "text": "The first prints the HTML a browser receives. The second follows the redirect chain from plain HTTP to HTTPS and shows each `Location`.",
+   "line": 762
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "The source",
+   "id": "the-source",
+   "line": 762
+  },
+  {
+   "t": "p",
+   "text": "In a browser, press [[Cmd]]+[[Option]]+[[U]] (Chrome) to see the HTML exactly as the server sent it, before any script changed it.",
+   "line": 762
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next"
   },
   {
    "t": "p",
