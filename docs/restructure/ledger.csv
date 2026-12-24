@@ -986,7 +986,7 @@ welcome-ex-dry-run-with-echo,exercise,welcome/practice,welcome/practice,changed,
 welcome-ex-find-a-flag-in-a-man-page,exercise,welcome/practice,welcome/practice,changed,"""option"" for ""flag"" in title, task and reason (Phase 4, one word for one thing)"
 welcome-ex-which-of-these-cannot-hurt,exercise,welcome/practice,welcome/practice,changed,"The hint says what redirection operators are: no chapter has explained them yet"
 welcome-ch-welcome-checkpoint,checkpoint,welcome/practice,welcome/practice,changed,"""folder"" for ""directory"" in one explanation"
-170b3537b831,table,setup/terminal,setup/terminal,merged,"Same table; the link names the chapter System, Processes & macOS Tools"
+170b3537b831,table,setup/terminal,setup/terminal,merged,"Same table; the link names the chapter System, Processes & macOS Tools; E369: new words for Command-D"
 5dd89eb308b8,table,setup/shelf,setup/shelf,merged,"Same table; E037: no chapter uses bat; the links have the chapters' names"
 88c417a7918c,code,setup/lab,setup/lab,merged,"Same drawing with the folder sec, which the Lab Kit creates as well"
 a3d25a46b06c,code,setup/lab,setup/lab,merged,"Same transcript with the folder sec, which the Lab Kit creates as well"
@@ -1070,3 +1070,4 @@ d74861cbcf9d,code,files/find,files/find,merged,"Same transcript; E370: the lab h
 b2598924dbcb,code,files/recipes,files/recipes,merged,"Same transcript; E370: 21 files with the folder sec, not 14"
 e4fd66fe4741,code,files/practice,files/practice,merged,"Same commands without head -20; E410: it cut off the last of the 21 files"
 272c8a4d6460,code,files/practice,files/practice,merged,"Same commands; E411: diff leaves out .DS_Store, as the archive does"
+cmd-pgrep pgrep,card,system/look,system/look,changed,"E408 and E409: the example asks for the Finder, and the warning about -f is correct for macOS and Linux"

@@ -2300,8 +2300,8 @@
     },
     {
      "kind": "ex",
-     "desc": "Is the SSH daemon running?",
-     "code": "pgrep -x sshd > /dev/null && echo \"sshd is running\" || echo \"sshd is not running\"",
+     "desc": "Is the Finder running?",
+     "code": "pgrep -x Finder > /dev/null && echo \"Finder is running\" || echo \"Finder is not running\"",
      "out": "",
      "anat": null,
      "line": 197
@@ -2324,7 +2324,7 @@
     }
    ],
    "gotchas": [
-    "`pgrep -f` matches the shell that is running your command, because the pattern appears in its command line. If a script pipes `pgrep -f name` and gets one extra PID, that is the cause. Anchor the pattern (`pgrep -f '^sleep 600'`) or use `-x` with the name."
+    "`pgrep -f` searches whole command lines, so it also finds processes that only mention the word, such as an editor with that file open. Check with `pgrep -fl` first, then anchor the pattern (`pgrep -f '^sleep 600'`) or use `-x` with the name. On macOS `pgrep` leaves out the shell that runs it and that shell's parents; on Linux that shell can show up as one extra PID."
    ],
    "notes": [],
    "line": 177

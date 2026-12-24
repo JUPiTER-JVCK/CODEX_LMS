@@ -145,7 +145,7 @@
     [
      "[[⌘D]]",
      "Split the pane",
-     "Two shells side by side"
+     "Two views of one shell: scroll in one, type in the other"
     ],
     [
      "[[⌘K]]",
