@@ -1074,7 +1074,7 @@
       }
      ],
      "answers": [],
-     "why": "The shell performs the redirection first, truncating `data.txt` to zero bytes. `sort` then reads an empty file.",
+     "why": "The shell performs the redirection first, truncating `data.txt` to zero bytes. `sort` then reads an empty file. With the zsh option `NO_CLOBBER` on, zsh refuses the command with `file exists: data.txt` instead, and the file keeps its lines.",
      "line": 498
     },
     {
