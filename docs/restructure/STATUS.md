@@ -26,7 +26,7 @@ For Phase 4: rename `node` to "Node.js Fundamentals". Say how to install Docker 
 Questions of Phase 4, wave 1 (details in `errata.md` and `locked-changes.md`):
 
 - Two locked boxes wait for an answer in `locked-changes.md`: "Comments and pasted text" in `welcome` (E034) and a link title in `setup`.
-- `files`: Gotti let E370 and E403 be corrected after Gate 4. Two smaller errors in its project are open (E410, E411).
+- `files`: Gotti let E370, E403, E410 and E411 be corrected after Gate 4. Nothing else in the chapter changed.
 - The workflow of `github-project` cannot turn green, because Node comes in part 8 (E400).
 - One look at a Mac: ⌘D in Terminal (E369), the two cards on `pgrep` (E408, E409).
 - The wording of one checkpoint option in `code-funcs` (E348).

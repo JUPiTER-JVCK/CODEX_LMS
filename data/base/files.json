@@ -1648,7 +1648,7 @@
      "t": "code",
      "lang": "sh",
      "attrs": {},
-     "code": "cd ~/lab\nfind . -type f ! -name '.DS_Store' | sort | head -20\ndu -sh .",
+     "code": "cd ~/lab\nfind . -type f ! -name '.DS_Store' | sort\ndu -sh .",
      "line": 1367
     },
     {
@@ -1700,7 +1700,7 @@
      "t": "code",
      "lang": "sh",
      "attrs": {},
-     "code": "shasum -c lab-$stamp.tgz.sha256\nrm -rf /tmp/lab-restore && mkdir -p /tmp/lab-restore\ntar -xzf lab-$stamp.tgz -C /tmp/lab-restore\ndiff -r --exclude backups ~/lab /tmp/lab-restore && echo \"restore matches\"",
+     "code": "shasum -c lab-$stamp.tgz.sha256\nrm -rf /tmp/lab-restore && mkdir -p /tmp/lab-restore\ntar -xzf lab-$stamp.tgz -C /tmp/lab-restore\ndiff -r --exclude backups --exclude .DS_Store ~/lab /tmp/lab-restore && echo \"restore matches\"",
      "line": 1397
     },
     {

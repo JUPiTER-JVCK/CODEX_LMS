@@ -518,8 +518,8 @@ The exercise, command or project step fails, or it cannot reach the result that 
 | E407 | `system`, project `sysinfo.zsh` | "using only tools from this chapter": `df`, `route` and `ipconfig` come from others. A stretch goal sent the reader to `py-start` for plotting, which it does not teach. | Fixed 24 December 2026. |
 | E408 | `system`, card `pgrep` | "Is the SSH daemon running?" with `pgrep -x sshd`. `launchd` waits for the connections, so the answer is no while nobody is connected, although Remote Login is on. Not tried on a Mac. | |
 | E409 | `system`, card `pgrep`, gotcha | "`pgrep -f` matches the shell that is running your command". Apple's `pgrep` leaves out all its ancestors unless `-a` is given (adv_cmds, `pkill.c`). True on Linux for `zsh -c`. Not tried on a Mac. | |
-| E410 | `files`, project, step 1 | `find . -type f ! -name '.DS_Store' \| sort \| head -20` is meant to show what goes into the archive. The lab has 21 files since it got the folder `sec`, so the last one is cut off. Run in zsh 5.9. Minor. | |
-| E411 | `files`, project, step 4 | The archive leaves out `.DS_Store`, but `diff -r --exclude backups` does not. If Finder has put such a file into the lab, `diff` reports it and "restore matches" never appears, although the archive is good. Run on Linux with a `.DS_Store` made by hand. `--exclude .DS_Store` would cure it. | |
+| E410 | `files`, project, step 1 | `find . -type f ! -name '.DS_Store' \| sort \| head -20` is meant to show what goes into the archive. The lab has 21 files since it got the folder `sec`, so the last one is cut off. Run in zsh 5.9. Minor. | Fixed 24 December 2026, on Gotti's word: the step shows the whole list. |
+| E411 | `files`, project, step 4 | The archive leaves out `.DS_Store`, but `diff -r --exclude backups` does not. If Finder has put such a file into the lab, `diff` reports it and "restore matches" never appears, although the archive is good. Run on Linux with a `.DS_Store` made by hand. `--exclude .DS_Store` would cure it. | Fixed 24 December 2026, on Gotti's word. The project was run from step 1 to step 4 with a `.DS_Store` in the lab. |
 
 ## Moved or gone in the merges of wave 1
 
@@ -564,4 +564,4 @@ The rows above keep the address they were found at. This is where they stand now
 - **E060:** corrected in `code-loops/bit`. The locked box says what Gotti approved on 24 December 2026.
 - **All others:** the column "Answer" of each row says what was done. Fixed: E002, E003, E028, E032, E035 to E037, E039 to E041, E044, E049 to E057, E061 to E070, E072 to E074, E336, E340 to E347, and E348 with a wording that Gotti has not seen. E269 is fixed in `system` only.
 - **New in this wave:** E366 to E411. PR 55 used the numbers E340 to E348, which stand above now.
-- **Open for Gotti:** E034 and one link title (both in `locked-changes.md`), E369, E371, E377, E378, E385, E396, E399, E400, E408 to E411.
+- **Open for Gotti:** E034 and one link title (both in `locked-changes.md`), E369, E371, E377, E378, E385, E396, E399, E400, E408, E409.
