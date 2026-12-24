@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('The last chapter showed that the shape of the data decides how quickly a program can look something up. Many remaining questions are not about one container. They are about a method: in which order, along which route, which selection. The parcel van has fourteen stops. A build system must compile forty modules, each after the ones it needs. A chess program has a minute to think. Behind these lie the same few ideas, found between 1930 and 1980 and used billions of times a day since. This chapter shows eight of them. The important thing is not to learn them by heart. It is to **recognise** them, when one of them turns up in your own work in disguise.'),
+    P('The last chapter showed that the shape of the data decides how quickly a program can look something up. Many remaining questions are not about one container. They are about a method: in which order, along which route, which selection. The parcel van has fourteen stops. A build system must compile forty modules, each after the ones it needs. A chess program has a minute to think. Behind these lie the same few ideas, found between 1926 and 1980 and used billions of times a day since. This chapter shows eight of them. The important thing is not to learn them by heart. It is to **recognise** them, when one of them turns up in your own work in disguise.'),
     H2('Half of all problems are graphs', 'graphs'),
     P('A **graph** is things and connections between them. Towns and roads. Modules and imports. People and friendships. Accounts and transfers. Pages and links. As soon as you can say what the dots are and what the lines are, somebody has already solved your problem.'),
     H3('First things first: topological order'),
