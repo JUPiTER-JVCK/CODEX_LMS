@@ -261,12 +261,12 @@ blocks = [
             H3('Join and summarise'), P('Join each reading to a site lookup table by ID. Group the counts by site and record which rows were missing or rejected.'),
             H3('Check the export'), P('Read your output again with DictReader. Compare the totals and rejected rows with a hand calculation and test a spreadsheet-targeted text field.')),
     H2('See it for real: tools and formats', 'real'),
-    P('Use cut or awk for a simple delimiter where quoting is excluded. Use Miller (mlr), csvkit or DuckDB for quoted CSV. DuckDB is a program that queries files as tables; [SQL for Analysis](#sql-analytics) uses it. JSONL handles nested records, SQLite supplies keys and transactions, and Parquet is a file format that stores tables column by column, which [Inside a Database](#db-engine) explains. Choose based on the next operation.'),
+    P('Use cut or awk for a simple delimiter where quoting is excluded. Use Miller (mlr), csvkit or DuckDB for quoted CSV. DuckDB is a program that queries files as tables; [SQL for Analysis](#sql-analytics) uses it. JSONL handles nested records, SQLite supplies keys and transactions, and Parquet targets column-oriented analytics: it is a file format that stores tables column by column, which [Inside a Database](#db-engine) explains. Choose based on the next operation.'),
     SH('mlr --csv stats1 -a sum -f count -g site readings.csv\ncsvstat readings.csv'),
     P('[RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) documents the record and field grammar.'),
     P('In the [Python csv reference](https://docs.python.org/3/library/csv.html) compare `DictReader.restkey` and `restval` with the width check. Try both with a short row and an extra field. Check the footnote on `newline=""` before porting the import between operating systems.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('A table that has been parsed, given a schema and accounted for can leave this chapter. Continue to [SQL](#sql) to keep related tables in one database, with keys and constraints instead of a lookup by name alone.'),
+    P('Return to [Python and the network](#py-net) for sources of text data. A table that has been parsed, given a schema and accounted for can leave this chapter. Continue to [SQL](#sql) to keep related tables in one database, with keys and constraints instead of a lookup by name alone.'),
 ]
 
 CHAPTER = chapter('csv', 'Working with CSV and Tabular Data',

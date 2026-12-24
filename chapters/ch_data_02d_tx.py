@@ -109,7 +109,7 @@ blocks = [
     H2('Two-phase commit: one transaction, two databases', 'distributed'),
     P('The payment lives in one database and the booking in another. `COMMIT` in one says nothing about the other. The classical answer is **two-phase commit**: a coordinator first asks everybody “could you?”, and only if all say yes does it say “do it”.'),
     LAB('twopc', 'Let everybody vote yes, then crash the coordinator before the decision. The participants have promised and cannot go back. They hold their locks and wait.'),
-    P('That waiting is why many systems avoid it and use a **saga**: they split the work into local transactions and give each a compensating one, so that if the booking fails, the payment is refunded. Between the steps the world is visibly half done. [Sagas](#distributed/saga) is the home of that pattern.'),
+    P('That waiting is why many systems avoid it and use a **saga**: they split the work into local transactions and give each a compensating one, so that if the booking fails, the payment is refunded. Between the steps the world is visibly half done, so the design has to say what a customer sees in that moment. [Sagas](#distributed/saga) is the home of that pattern.'),
     H2('Practice', 'practice'),
     CHECK('dbtx-check', 'Check your understanding',
           Q('The server said “committed” and lost power a millisecond later. Where is the change after the restart?', [('Recovered from the write-ahead log', True), ('Gone, unless the pages were written', False)], 'The commit record was on disk before the answer was sent. Recovery repeats the change from the log.'),

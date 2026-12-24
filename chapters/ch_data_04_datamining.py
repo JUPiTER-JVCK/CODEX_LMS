@@ -23,7 +23,7 @@ blocks = [
                      for name, (km, mins) in trips.items()}
         print(distances, min(distances, key=distances.get))
     ''', "{'A': 4.0, 'B': 1.0} B\n{'A': 4.0, 'B': 1000.0} A"),
-    P('Converting kilometres to metres flips the ranking. No trip moved. One remedy is to express each difference in units of a meaningful tolerance, such as 500 metres and two minutes. Another is to subtract the mean of the data you learn from and divide by that same standard deviation. Handle constant features before dividing.'),
+    P('Converting kilometres to metres flips the ranking. No trip moved. One remedy is to express each difference in units of a meaningful tolerance, such as 500 metres and two minutes. Another is to subtract the training mean and divide by the training standard deviation: the mean and the spread of the data you learn from. Handle constant features before dividing.'),
     ANAT('Build a squared distance', [
         ('x − centre', 'Preserve the sign to distinguish high from low.'),
         ('÷ spread', 'Measure the departure in typical units of variation.'),
@@ -220,7 +220,7 @@ blocks = [
             H3('Check stability'), P('Try two scales and two starting centroids. Record inertia and what changes. Compare a basket rule to its baseline and test it on a reserved batch.'),
             H3('Share only what is needed'), P('Report group counts and uncertainty. Remove identifiers and check whether small group combinations could re-identify participants. See [Cookies and Privacy](#cookies).')),
     H2('See it for real: reduced features', 'real'),
-    P('''Use a library implementation for large datasets and compare its parameters with this lab. PCA, principal component analysis, turns the axes until the first points along the greatest spread. [PCA](#ml-unsup/pca) is the home of that method. It can compress correlated numeric features, but a direction of high variance may have little value for your question. Fit transformation parameters on the data you learn from only.'''),
+    P('''Use a library implementation for large datasets and compare its parameters with this lab. PCA, principal component analysis, projects data onto orthogonal directions of greatest variance. [PCA](#ml-unsup/pca) is the home of that method. It can compress correlated numeric features, but a direction of high variance may have little value for your question. Fit transformation parameters on the training data only, the data you learn from.'''),
     FILE('cluster.py', '''
     from sklearn.cluster import KMeans
     from sklearn.preprocessing import StandardScaler

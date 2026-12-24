@@ -61,7 +61,7 @@ blocks = [
     '''),
     P('This is a **permutation test**. It works for medians, for the largest value, for anything you can compute. Its cousin, the bootstrap, resamples the data to get an interval and is explained in [Data Science](#datascience).'),
     TABLE(['A small p-value does not say', 'Because'], [
-        ['the difference is large', 'With a million visitors, 0.1 points can be “significant” and worthless.'],
+        ['the difference is large', 'With a million visitors, 0.01 points can be “significant” and worthless.'],
         ['the result is true with 95% probability', 'It says how odd the data are if there is no effect. How likely an effect was in the first place is another matter.'],
         ['the change caused it', 'Only random assignment supports that. Comparing this week with last week does not.'],
         ['the other nineteen ideas failed honestly', 'Test twenty useless ideas and one will look good. Report how many you tried.'],
