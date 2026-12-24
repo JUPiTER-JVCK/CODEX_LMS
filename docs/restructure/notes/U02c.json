@@ -20,8 +20,10 @@
   "E031": "gone: the card left text in Phase 3"
  },
  "errata_new": [
-  "`pipes`, card `op-redirect-append` (`>>`), 'creating it if needed': true with zsh's default options. With NO_CLOBBER, which the project of zsh-basics turns on, zsh 5.9 refuses `date >> new.txt` with 'no such file or directory: new.txt'; `>>|` creates the file. The macOS box of pipes/redirection says so now; the card is unchanged.",
-  "`text`, card `sort`: 'it is the one stage in a pipeline that cannot stream'. Not the only one: `wc`, `tail` and an awk program with only an END block also wait for all input (`(echo a; sleep 1; echo b) | wc -l` prints after one second). Not repeated in the text; the card is unchanged."
+  "`pipes`, card `op-redirect-append` (`>>`), 'creating it if needed': true with zsh's default options only. zsh 5.9 with NO_CLOBBER refuses `date >> new.txt` with 'no such file or directory: new.txt'; `>>|` creates the file. Fixed: a sentence on the card, and in the zsh notes box.",
+  "`text`, card `sort`: 'it is the one stage in a pipeline that cannot stream'. `wc`, `tail` and an awk program with only an END block wait too: `(echo a; sleep 1; echo b) | wc -l` prints after one second. Fixed on the card.",
+  "`text`, card `sort`, gotcha: '`sort -n` on `10.0.0.5` reads only the leading `10`'. It reads a decimal number, 10.0. POSIX sort, -n: 'zero or more digits with an optional radix character'; sort(1) of macOS: 'including decimal point'. GNU sort: `printf '10.5.0.1\\n10.2.0.1\\n' | sort -n -s` puts 10.2.0.1 first. Fixed on the card.",
+  "`pipes/sim`, 'It supports the commands in this chapter', and `text/sim`, 'runs the same text tools': not true of `src/sim.js` (run under Node 22). Fixed: both say what it knows and what it does not."
  ],
  "locked": [],
  "later": [
@@ -40,6 +42,14 @@
   [
    "The lab's `access.log` and `ips.txt` have no address in common. So `grep -F -f ips.txt access.log | wc -l` prints 0, \"IPs that are in both files\" prints nothing, and the exercise \"IPs in the log but not in the inventory\" returns every client.",
    "Phase 4 wave 1, U02c, run on the lab files"
+  ],
+  [
+   "**The practice terminal teaches the wrong order of redirections.** In `src/sim.js`, `> file 2>&1` leaves the errors on the screen and `2>&1 > file` puts them in the file: the opposite of zsh and of `pipes/order-matters`. `sort data.txt > data.txt` does not empty the file, and `> a > b` writes to `a` only.",
+   "Phase 4 wave 1, U02c, run under Node 22"
+  ],
+  [
+   "Missing in `src/sim.js`: here-documents, `>|`, `find -print0`, `$pipestatus`, and any effect of `setopt pipefail` and `NO_CLOBBER`; the commands `join`, `fold`, `fmt`, `jq`, `xxd`, `base64`, `rg`, `fzf`. Wrong: `nl -ba` prints nothing, `uniq -f 1` takes `1` for a file, `grep --include` is refused, `paste - - -` prints each line three times. When one is mended, the paragraphs in `pipes/sim` and `text/sim` have to follow.",
+   "Phase 4 wave 1, U02c, second reader"
   ]
  ],
  "placements": [],
@@ -75,7 +85,7 @@
   "pipes/handover": "missing 'three': the sentence now starts with Three. New code: what xargs, $( ), <( ) and tee do",
   "pipes/control": "new 'only', 'after', 'never', 'before': one paragraph on && and || before their card",
   "pipes/practice": "missing 'three' and 'before': E341 and E049. New: E344, E345 and the line with ${1:?}",
-  "pipes/sim, text/sim": "43% and 37% shorter: only the closing link went to 'Key terms and what comes next'; both read again",
+  "pipes/sim, text/sim": "the closing links went to 'Key terms and what comes next'; the paragraphs now say what the practice terminal knows and what it does not",
   "text/model": "missing 'not': E053",
   "text/order, shape, tools": "missing code stands on the moved cards; new code says what each command does",
   "text/grep, sed, awk, regex, recipes": "new code: options and syntax of the transcripts are explained; nothing is missing",
@@ -91,9 +101,10 @@
  "not_run": [
   "No Mac: BSD cut, tr, sed -i, column and the message under ~/Library were not tried; the first two rest on the macOS manual pages",
   "The awk examples ran with mawk, not with the awk of macOS",
-  "The new shell examples were not tried in the practice terminal on the page"
+  "The new shell examples were tried in src/sim.js under Node 22, not in the terminal on the page"
  ],
  "questions": [
   "text goes from 75 to 130 minutes, pipes from 65 to 70. Both are the formula's figures. Phase 3 of text already came to about 123; the 75 was too low."
- ]
+ ],
+ "second_reader": "R1 to R17 are answered in the table at the end of changes/U02c.md"
 }
