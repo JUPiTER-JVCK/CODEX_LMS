@@ -287,7 +287,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
     P("Your user and groups, the people with accounts, who is an administrator, what you may run with `sudo` and the recent logins."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The system knows who you are now. Next: [Authorisation and Sessions](#sec-access) asks what you may do.'),
 ]
 

@@ -177,7 +177,7 @@ blocks = [
     SH("grep 'Failed password' auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn"),
     SH('sh teardown.sh && command -v sudo'),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''The next project takes the same question to a website: [P11: Who changed this website, and what?](#itp-site). For the attacker’s side of the SSH half, see [SSH, Attack, Pivot, Defend](#hack-ssh); for hardening the machine afterwards, [Defending Your Mac and Servers](#defend); for a bigger build that puts several of these skills together, the [capstone](#capstone).'''),
 ]
 

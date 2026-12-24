@@ -111,7 +111,7 @@ blocks = [
     SH('echo | openssl s_client -connect wrong.host.badssl.com:443 -servername wrong.host.badssl.com -verify_hostname wrong.host.badssl.com 2>/dev/null | grep "Verify return"'),
     P('''If you have no network, the six lab cases are the same failures. If the public site changes (they do renew their certificates), trust your lab results.'''),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [P03: What happened on the wire?](#itp-pcap) goes one layer down, to the packets a connection is made of. For the theory behind this project, read [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls).'''),
 ]
 

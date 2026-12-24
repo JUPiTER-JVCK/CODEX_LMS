@@ -122,7 +122,7 @@ blocks = [
           Q('The range of the trend goes from −0.1 to +0.4. What do you write?', [('The data are compatible with no change and with a clear warming', True), ('It got warmer by 0.15 degrees', False), ('It did not get warmer', False)], '“Not proven” is not the same as “proven that not”.'),
           Q('Why does a year without January not count?', [('It would look warmer than it was', True), ('Because the file would be too small', False)], 'In the northern hemisphere. In Adelaide it would look colder.'),
           Q('Somebody shows a graph from 1998 to 2012 and says that warming has stopped. What do you ask first?', [('What it looks like with other years at the ends', True), ('Which program drew it', False)], '1998 was an exceptionally warm year, a favourite starting point.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The data are described in the [documentation of GHCN-Daily](https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily). The idea of the stripes is at [showyourstripes.info](https://showyourstripes.info/), with every country in the world. Next project: [A Database That Survives the Plug](#pr-kv).'),
 ]
 

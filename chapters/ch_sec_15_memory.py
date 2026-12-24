@@ -128,7 +128,7 @@ blocks = [
     ./name AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA        # stops with "stack-buffer-overflow" and the line number
     '''),
     P('Repair it with `snprintf(name, sizeof name, "%s", argv[1])` and run it again. Then see which protections a finished program has: `otool -hv /bin/ls` lists the flag `PIE`, which means that its addresses are random. On Linux the script [checksec](https://github.com/slimm609/checksec) prints a table. The classic text from 1996, *Smashing the Stack for Fun and Profit*, is still worth reading once you know the later rounds.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Sandboxes](#sec-sandbox).'),
 ]
 

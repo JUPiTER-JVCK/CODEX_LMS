@@ -137,7 +137,7 @@ blocks = [
     sqlite> COMMIT;
     '''),
     P('Set `PRAGMA busy_timeout = 5000;` and the second window waits for up to five seconds instead of failing at once. Set `PRAGMA journal_mode = WAL;` and readers no longer wait for the writer. For most small applications these two lines are the whole configuration. The PostgreSQL manual’s chapter on [transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html) shows every anomaly with an example you can repeat in two `psql` windows.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Data Science](#datascience). The tables are safe and fast. What do they say?'),
 ]
 

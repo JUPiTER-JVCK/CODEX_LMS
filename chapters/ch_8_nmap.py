@@ -710,7 +710,7 @@ grep -c "^22/tcp" scan.txt''',
     P('''The simulator has a canned LAN and the saved `scan.txt`. Its `nmap` answers for the lab hosts, so you can practise the pipelines from this chapter on real-looking data: list live hosts, count open ports and reshape the output with `awk`. Start with
     `nmap -sn 192.168.1.0/24` and `nmap 192.168.1.60`.'''),
     WIDGET('sim', cwd='~/lab', chapter='nmap'),
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [Remote Access with SSH](#ssh) logs in to the service that nmap finds on almost every server. For the web servers it finds, [Web Studio](#httpclient) asks the questions at the HTTP level: what they return and which certificate they present, and [Site Explorer](#httpclient-explore) asks which paths they publish. [Defending Your Mac and Servers](#defend) turns what you found into hardening, and the [Cisco IOS Cheat Sheet](#cisco) shows the router and switch side of filtering and ACLs. To go deeper, read the Nmap Network Scanning book and the NSE documentation at nmap.org, and compare nmap\'s results
     with a second tool (for example `masscan` for speed, or `rustscan`) on a network you own.'''),
 ]

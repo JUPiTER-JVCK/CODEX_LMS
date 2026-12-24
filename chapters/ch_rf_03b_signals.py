@@ -398,7 +398,7 @@ Not tested: whether the door accepts a repeated message. No transmission was mad
           Q('Bytes look random, but the standard says that they are whitened. Are they encrypted?', [('Yes', False), ('No: the sequence is public', True)], 'Whitening has no secret.'),
           Q('Two recordings of your remote differ in 32 bits and share a 28-bit ID. What does that suggest?', [('A rolling code: a counter mixed with a key', True), ('A fixed code', False), ('Interference', False)], 'Something changes at every press while the identity stays.')),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You decoded a device without documentation, and you know how much to trust the result. [RF Decoding and Spectrum Measurements](#sdr-decode) applies the same four jobs to signals that *do* have a published standard: FM radio, aircraft and known sensors.'''),
 ]
 

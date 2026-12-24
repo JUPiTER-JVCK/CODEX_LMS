@@ -158,7 +158,7 @@ blocks = [
     curl -s 'https://stat.ripe.net/data/routing-status/data.json?resource=1.1.1.0/24' | jq '.data | {origins, visibility}'
     '''),
     P('[RIPEstat](https://stat.ripe.net/) shows for any address who announces it, since when, and what it looked like in the past. [bgp.tools](https://bgp.tools/) does the same more compactly. At [isbgpsafeyet.com](https://isbgpsafeyet.com/) you can test whether your provider throws away invalid routes. The story of the Pakistan incident, minute by minute, is told by [RIPE](https://www.ripe.net/publications/news/youtube-hijacking-a-ripe-ncc-ris-case-study/).'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Troubleshooting a Network](#troubleshoot).'),
 ]
 

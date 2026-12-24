@@ -373,7 +373,7 @@ exiftool -gps:all /tmp/share.jpg; echo "exit: $?"''',
     P("Photos can carry the camera, time and GPS position. Check your own before you post them."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [DNS Through an Attacker\'s Eyes](#hack-dns) takes the names you have just collected and asks the name servers about them, which is the point where reconnaissance stops being passive. For the foundations of the protocol see [DNS](#dns); for what certificates are
     and who signs them see [Digital Certificates and PKI](#crypto-pki/transparency).'''),
 ]

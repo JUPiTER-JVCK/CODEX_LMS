@@ -95,7 +95,7 @@ blocks = [
     picture.save("kite.png")
     '''),
     P('Change the seed and nothing else, then the number of steps and nothing else. Two excellent explanations: Lilian Weng’s [What are Diffusion Models?](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/) for the mathematics, and the original [DDPM paper](https://arxiv.org/abs/2006.11239).'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('You now know what happens inside the large models. Most programs only send them a request, and the model runs on somebody else’s machine. Next: [AI APIs: Requests, Streams and Gateways](#ai-apis) is about that request: what it contains, what it costs and what can go wrong.'),
 ]
 

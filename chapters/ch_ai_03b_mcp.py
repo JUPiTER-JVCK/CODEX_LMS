@@ -247,7 +247,7 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
     mcp dev netserver.py          # opens the MCP Inspector: list the tools, fill in arguments, read the raw messages
     '''),
     P('The [specification](https://modelcontextprotocol.io/specification/latest) is readable, and its page on tools is short. The Python package has a [tutorial](https://py.sdk.modelcontextprotocol.io/get-started/) and a list of [what changed in version 2](https://py.sdk.modelcontextprotocol.io/whats-new/).'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [AI Systems](#ai-systems) puts loops, tools and tests together.'),
 ]
 

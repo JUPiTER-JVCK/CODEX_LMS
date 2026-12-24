@@ -85,7 +85,7 @@ blocks = [
           Q('What does a DNS server for the home not see?', [('Which page of a site you open', True), ('Which sites you open', False)], 'It hears only the name.'),
           Q('A program on your phone still shows advertising. What could be the reason?', [('It comes from the same name as the content, or the program asks a server of its own', True), ('The TTL is too long', False)], 'A list of names can only separate what has different names.'),
           Q('Why is a failed question upstream not remembered?', [('One short fault would otherwise become a long one', True), ('Because it has no TTL', False)], 'There is a test for exactly that.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The finished products are [Pi-hole](https://pi-hole.net/) and [AdGuard Home](https://adguard.com/en/adguard-home/overview.html). [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035) describes the message in section 4, and [RFC 8484](https://www.rfc-editor.org/rfc/rfc8484) DNS over HTTPS. Next project: [A Search Engine for Your Notes](#pr-search).'),
 ]
 

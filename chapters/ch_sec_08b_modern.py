@@ -209,7 +209,7 @@ blocks = [
     same secret on both sides: True
     '''),
     P('Your browser can tell you as well: [pq.cloudflareresearch.com](https://pq.cloudflareresearch.com/) says whether this connection uses post-quantum key agreement. The standard itself is [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final).'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('In this chapter the people who share a secret know each other. What if nobody does, and nobody is in charge? Next: [Blockchain](#blockchain) lets strangers agree on one history with hashes and signatures, and shows what that costs. Later, [Network Security Fundamentals](#netsec) applies the tools of this part to a network: which protection lives at which layer, how firewalls decide, why we segment and what zero trust changes.'),
 ]
 

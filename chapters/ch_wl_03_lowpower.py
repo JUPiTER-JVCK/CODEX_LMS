@@ -439,7 +439,7 @@ A photo of the sticker matters most when the code on it is *all* an attacker nee
 
     CALLOUT('tip', 'With a real sniffer', 'An 802.15.4 sniffer hears one channel at a time. [BLE and 802.15.4 with an nRF52840 Dongle](#rfdev-nrf) explains how to choose it, and what an empty capture does not prove.'),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can now follow a message from the chips on the air up to a command, say on which layer your evidence stands, follow a Zigbee join and a Thread or Matter exchange at the byte level, derive and check the keys, show that tampering and counter changes break the MIC, explain why replay needs a counter and not a cipher, and compare how three protocols get a secret to a new device. Zigbee and Thread are made for the distances inside a house. Next: [LoRa and LoRaWAN](#lora) sends a few bytes over kilometres and pays for the distance with time.'''),
 ]
 

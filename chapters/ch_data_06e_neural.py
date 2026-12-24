@@ -229,7 +229,7 @@ blocks = [
     epoch 3: 97.1% of 10,000 test digits
     '''),
     P('`loss.backward()` is the `Value.backward()` from above. Everything else you have now built yourself once. To go further, read [Neural Networks and Deep Learning](https://neuralnetworksanddeeplearning.com/), a free book that spends its whole length on this one data set.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Your network looks at one picture of a fixed size and names it. A sentence has no fixed size, and the meaning of a word depends on the others. Next: [AI Foundations: Models, Tokens and Weights](#ai-foundations) turns to networks that read text. [Inside a Transformer](#ai-transformer/contextual-meaning) shows how a word takes its meaning from the others.'),
 ]
 

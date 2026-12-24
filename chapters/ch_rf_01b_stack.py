@@ -360,7 +360,7 @@ The driver is part of the kernel, so its version is the kernel’s version. But 
           Q('You edit one byte of `regulatory.db`. What happens?', [('You may use more power', False), ('The kernel rejects the file, because the signature no longer matches', True), ('Nothing: the file is only documentation', False)], 'The kernel checks the signature before using the table.'),
           Q('The SDR reports `usb_claim_interface error -6`. Best explanation?', [('Another driver already holds the device', True), ('The antenna is missing', False), ('The firmware is too old', False)], 'The kernel’s TV driver matched first.')),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can now point to the layer that failed and prove it. The adapter is running, the interface exists, and it claims to support monitor mode. [Capture, Monitor Mode and Injection](#rfdev-wifimon) finds out whether that is true.'''),
 ]
 

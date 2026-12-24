@@ -100,7 +100,7 @@ blocks = [
     SH('lipo -info /usr/bin/python3'),
     SH('otool -l /Applications/Safari.app/Contents/MacOS/Safari | grep -A2 LC_RPATH'),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [P05: What does this phishing kit hide?](#itp-decode) peels a different kind of hidden content: text wrapped in layers of encoding. [File Formats](#formats) has more on executable headers, and [Privilege Escalation](#hack-priv) on what an attacker does with a writable path.'''),
 ]
 

@@ -120,7 +120,7 @@ blocks = [
     strace -c -f curl -s https://example.com -o /dev/null
     '''),
     P('Count the different names in the last column. That list, plus a safety margin, is a seccomp profile. The [Docker documentation](https://docs.docker.com/engine/security/seccomp/) shows the one that containers get by default, and `man systemd.exec` explains every line of the file above.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [The Software Supply Chain](#sec-supply). What if the program was malicious before you installed it?'),
 ]
 

@@ -398,7 +398,7 @@ blocks += [
     SH("ls ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons"),
     P("Anything in the launch folders that you did not install, or cannot explain, deserves a closer look."),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now describe an attack in ATT&CK stages and name a control for each; check FileVault, SIP, Gatekeeper, the firewall and code signatures from Terminal; audit a Mac for persistence, listening services and administrators and detect changes against a baseline; harden and watch an internet-facing Linux server; and triage log lines and follow an incident-response routine without destroying evidence."),
     P('''The [Field Projects](#itp-intro), a part of their own later in the book, put this chapter to work: thirteen short investigations, each answering one real question from start to report, such as [what is listening on my machines](#itp-inventory) and [something is wrong on this machine](#itp-triage).'''),
     P("So far you have guarded what goes in and out through a socket. Radio goes through the wall. Next: [Radio from the Ground Up](#rf-physics) opens Wireless and Radio: the waves themselves, Wi-Fi and the low-power networks, receivers with their firmware and drivers, and what their evidence can prove. If radio is not your subject, go on to [Rules, Law and Your Lab](#hack-rules). For the attacker's view of what you just hardened, the Ethical Hacking course attacks the same controls from the other side, and its last chapter, [Defence and Reporting](#hack-blue), turns detection into a report."),

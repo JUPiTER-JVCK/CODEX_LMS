@@ -463,7 +463,7 @@ blocks = [
           Q('Your Zigbee capture is empty. What have you shown?', [('No network exists', False), ('Nothing was heard on that channel during that time', True), ('The network is encrypted', False)], 'Encrypted frames would still be visible as frames.'),
           Q('What can a passive recording of LE Secure Connections pairing give you?', [('The long-term key', False), ('The public exchange, not the key', True), ('The PIN of the phone', False)], 'The shared key is calculated on each device and is never sent.')),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You know how a program gets into the chip, what it can ask the radio to do, and why a sniffer sometimes loses its prey. What the sniffer *delivers* you have read in [Bluetooth and Bluetooth Low Energy](#ble) and [Zigbee, Thread and Matter](#lowpower), from the chips on the air up to the door lock’s command. A tool and a capture do not make a test yet. Next: [Testing Wireless Security](#wltest) adds the plan, the permission and the report.'''),
 ]
 

@@ -27,7 +27,7 @@ blocks = [
           Q('In a ZIP archive the names of the files occur twice. Where?', [('In front of each file and in the directory at the end', True), ('In the first and in the second half of each name', False)], 'And if the two disagree, two programs see two different archives.'),
           Q('Which of these formats begins with a length and not with a signature?', [('MP4', True), ('PNG', False), ('GIF', False)], 'Its first four bytes are the size of the first box. The letters `ftyp` follow.'),
           Q('What do ELF, PE and Mach-O have in common?', [('A header with a table that says which parts are loaded where', True), ('The same signature', False)], 'Compare the three posters next to each other.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Back to the [Contents](#contents), or on to the [Cheat Sheets](#cheats).'),
 ]
 

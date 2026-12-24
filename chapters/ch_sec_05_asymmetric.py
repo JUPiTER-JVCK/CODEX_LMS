@@ -479,7 +479,7 @@ blocks += [
     SH("ssh-add -l"),
     P("Only ever display `.pub` files."),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain public and private keys and the three jobs they do (encrypting, signing and agreeing on a key); generate and use a toy RSA key by hand and say why textbook RSA needs padding; run a Diffie-Hellman exchange and show how a man in the middle defeats it; do scalar multiplication on an elliptic curve and compare P-256, X25519, Ed25519 and secp256k1; and describe hybrid encryption."),
     P("Next: [Digital Signatures](#crypto-signatures) uses the same key pairs in the other direction: the private key signs and anyone with the public key can check it. Diffie-Hellman's weakness, not knowing whose key you are talking to, is the problem that signatures and then [certificates](#crypto-pki) address."),
 ]

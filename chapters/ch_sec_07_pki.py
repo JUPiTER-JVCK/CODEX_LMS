@@ -452,7 +452,7 @@ blocks = [
 ]
 
 blocks += [
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now read an X.509 certificate field by field; follow and validate a chain from a leaf to a trusted root; build a certificate authority and serve HTTPS with a certificate it issued; compare CRL, OCSP, stapling and short-lived certificates and explain Certificate Transparency and CAA; and protect keys with hardware, escrow and a managed lifecycle."),
     P('''To debug real chains, see [P02: Why Does This HTTPS Connection Fail?](#itp-cert). It builds six servers from one lab CA, each failing in a different way, and you diagnose each one from what the client reports.'''),
     P("A certificate tells you whose key you hold. It does not encrypt anything yet. Next: [TLS: Encryption in Transit](#tls) is where certificates do their daily work, whenever your browser meets a server for the first time. Later, [Blockchain](#blockchain) gives a different answer to the trust question: instead of an authority vouching for a key, many parties agree on a shared history that none of them can quietly rewrite."),

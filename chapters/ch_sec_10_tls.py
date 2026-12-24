@@ -247,7 +247,7 @@ blocks += [
     H3("Seeing inside your own traffic"),
     P("With a key log (`SSLKEYLOGFILE`), Wireshark can decrypt a capture of your own traffic. [Case 5 in Wireshark](#wireshark/tls) shows how to make the file and where to set it. Only do this with your own traffic, and delete the key file afterwards: it can decrypt every session it records."),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say what TLS provides and what it does not; follow a TLS 1.3 handshake and say what an observer can see at each step; decode a cipher suite and tell a good one from a weak one; explain forward secrecy, session tickets, 0-RTT, SNI, ECH, HSTS and mutual TLS; and inspect a server with openssl and Nmap and diagnose the common handshake errors."),
     P("Next: [IPsec in Depth](#ipsec) protects traffic at the IP layer for every application at once instead of one connection at a time: the ESP packet, security associations, the IKEv2 key exchange and a strongSwan tunnel you configure and check. The [VPNs and Tunnels](#vpn) chapter compares IPsec with WireGuard and OpenVPN."),
 ]

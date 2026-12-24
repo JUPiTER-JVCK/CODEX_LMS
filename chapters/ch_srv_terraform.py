@@ -287,7 +287,7 @@ blocks = [
         'terraform <command>', ['Use terraform init in a fresh root module. Use OpenTofu with tofu for compatible configurations.'],
         examples=[('sh', 'Validate and read a local plan', 'terraform init\nterraform fmt -check\nterraform validate\nterraform plan')]),
     P('[Terraform dependency arguments](https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on) describes when an explicit dependency is appropriate.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Distributed Systems](#distributed) asks what happens when the machines you just described have to agree. Review [IAM](#cloud/iam) and [VPCs](#cloud/vpc) for the underlying permissions and network boundaries. Apply [GitHub workflow rules](#github/actions) to review and delivery.'),
 ]
 

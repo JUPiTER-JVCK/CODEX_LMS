@@ -108,7 +108,7 @@ blocks = [
             [('Because the app might be removed', False), ('So the skill carries over to any machine and any tool', True), ('Because the commands are faster', False), ('Because the app cannot do every step', False)],
             'The ideas are the point. A feature saves time; knowing what it does saves you when it is not there.')),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''You have the loop. Before the first case, learn one instrument well. Next: [Web Studio: Requests](#httpclient) and [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore) show requests, certificates, sites and names in one window. Then start with [P01: What is really on this USB stick?](#itp-magic). It needs nothing but the project files and teaches the habit every later project depends on: believe the bytes, not the name.'''),
 ]
 

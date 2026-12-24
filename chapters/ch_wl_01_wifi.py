@@ -392,7 +392,7 @@ tshark -r wifi-wpa2.pcap -Y 'wlan.fc.type_subtype == 0x000c' -T fields -e frame.
 
     CALLOUT('tip', 'With a real adapter', '[Know Your Wi-Fi Adapter](#rfdev-alfa) and [Wi-Fi Capture as Measurement](#rfdev-wifimon) show how to check what an adapter, its driver and your country setting allow before you trust an empty capture.'),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can now read an 802.11 frame header and Frame Control, follow a join from beacon to encrypted data, derive the WPA2 keys from a passphrase and verify a handshake MIC, explain what CCMP uses to encrypt each frame and what stops replays, say what WPA3, PMF, OWE and 802.1X change, and spot a forged deauthentication from the sequence numbers. Your capture came from a file. To make one yourself you need an adapter, and to know what it can hear. Next: [Know Your Wi-Fi Adapter: Alfa AWUS036AXML](#rfdev-alfa) takes one apart. Later, [Bluetooth and Bluetooth Low Energy](#ble) takes the questions of this chapter, who may connect and how do we get keys, to a radio designed for small devices.'''),
 ]
 
