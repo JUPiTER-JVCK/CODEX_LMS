@@ -1,0 +1,68 @@
+{
+ "unit": "U03d",
+ "chapters": [
+  "code-debug",
+  "code-capstone"
+ ],
+ "base": "38f610a",
+ "ledger": "docs/restructure/notes/U03d.csv (append the rows to ledger.csv)",
+ "errata": {
+  "E032": "Fixed in code-capstone/project. setup was searched and never mentions Node; the steps stand in node/install, and the link goes there.",
+  "E057": "Fixed in code-capstone: the explanation in the checkpoint, and the same claim in next (\"small programs in two languages\"). code-hello says \"pick one and ignore the other\". The half in code-hello was fixed in the pilot, so E057 is done.",
+  "E065": "Fixed in code-debug/read. bit.py run with Python 3.12.3 and 3.13.18: same message, with ^^^^^ and \"Did you mean: 'energy'?\". In the page (Pyodide, Python 3.13.2) the file is <your code>, and the line of code and the carets are missing; the text says so. The explanation of one checkpoint question follows.",
+  "E066": "Fixed in code-debug/read. Node 22.24: bit.js:3:22.",
+  "E067": "Fixed in code-debug/tests. Counted in the sources: all 322 py and 59 js exercises have a check, none of the 157 terminal and 78 think exercises has one, 72 terminal exercises have a command under \"Check your work in the terminal\". The button is called \"Check my answer\" (src/engine.js, exerciseHTML), not \"Check\".",
+  "E068": "Fixed in code-debug/tests and code-capstone/project (step 3). Run with Node 22.24 and in the page with + for *: two reports of a failure, then \"all tests passed\". The reference program with a wrong count: \"Assertion failed\", then \"report checked\". The programs are unchanged; the text says what follows from it."
+ },
+ "errata_new": [
+  {
+   "place": "code-capstone/job, table",
+   "text": "The row on loops says \"walk until the wall; repeat for each parcel\". None of the three runs walks until the wall: runs 1 and 2 stop on on_parcel() and on_dock(), run 3 counts. Read in the reference solutions. Suggested: \"walk until Bit is on the parcel; repeat for each parcel\"."
+  },
+  {
+   "place": "code-capstone/job, table",
+   "text": "The row on boxes says \"keeping the number of trips, the energy, a count\". No run and no step of the project keeps the energy in a variable. Read in the reference solutions. Minor."
+  },
+  {
+   "place": "code-debug, caption of the opening picture (data/placements.json, art)",
+   "text": "\"Everything went well until line 4. The message names the line, the kind of error and the word that was wrong.\" True of the picture (a KeyError), but the first error in the text is a NameError in line 3. Noted in the audit U03 already; the file is the lead's."
+  }
+ ],
+ "locked": [],
+ "later": [
+  [
+   "The opening picture of code-debug could use the enrgy example of the text.",
+   "audit U03"
+  ],
+  [
+   "code-debug and code-capstone have no \"See it for real\". An idea for code-debug: read a real error message from a program of the reader's own.",
+   "shape in STYLE.md"
+  ]
+ ],
+ "placements": "Nothing changes.",
+ "redirects": {},
+ "terms": "Nothing changes.",
+ "outcache": "The two chapters have no run or jsrun block, so blocks.py --update has nothing to write for them.",
+ "facts": {
+  "code-debug/read, missing NameError line and at bit.js:3:23": "E065 and E066: replaced by the message as it is printed today",
+  "code-debug/kinds, new number and \"only\"": "\"only two of them come with a message\": the table below says so",
+  "code-debug/read, new codes and numbers": "E065 and E066, and the explanation of <module> that the audit asked for (tried: in a function the name of the function stands there)",
+  "code-debug/offbyone, loop, tests, new numbers": "They point back to the stepper (4 instead of 5), to step 4 of the list, and to the 10 the call should give",
+  "code-debug/tests, new \"only\" and \"not\"": "E068",
+  "code-capstone/run1, new codes": "The sensors and commands that were only in the hint are explained; read in src/ws-code-d-grid.js",
+  "code-capstone/run2, new number and \"only\"": "\"For ten parcels you would change only the number\", that is, the number in range()",
+  "code-capstone/run3, new \"only\" and \"not\"": "One map, and which lines the limit of 20 leaves out; read in src/ws-code-d-grid.js (maxLines)",
+  "code-capstone/project, missing links": "The same chapters, now with the section: #code-dicts/count, #code-dicts/nested, #py-errors/raise",
+  "code-capstone/practice, missing links and \"after\"": "The closing paragraph moved to the last section",
+  "code-capstone/practice, missing \"twice\"": "E057",
+  "length": "No section lost more than 10% of its words, except practice in code-capstone by its closing paragraph, which stands under next"
+ },
+ "not_run": [
+  "npm test and test/links.py: left to the lead for the whole book",
+  "The error messages were not tried on a Mac or in Safari and Firefox"
+ ],
+ "questions": [
+  "Study time of code-capstone: the formula gives 60 minutes (it was 70). It leaves projects out, and the project in the chapter states 60 minutes of its own. The reader sees both numbers, but the head of the chapter looks short.",
+  "The heading of the last section of code-capstone was \"Where to go next\" and is \"Where this goes next\" now, as in the other Bit chapters. Its ID is still next."
+ ]
+}
