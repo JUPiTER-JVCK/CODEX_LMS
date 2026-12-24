@@ -1,9 +1,9 @@
 from lib import *
 
-# Web development part, after the APIs chapter.
+# Web Studio: Requests. The other half of the pane is in ch_http_explore.py.
 # Source: iTERMiNAL Web Studio (https://github.com/JUPiTER-JVCK/iTERMiNAL, v7.3.3 at 108f351): checked against the
 # chapter and the labs. The rules the labs apply are in src/ws-9-httpclient-engine.js (window.__hc) and are checked by test/httpclientviz.py.
-# Widgets (src/ws-9-httpclient.js): hcpolicy, hcresolve, hcheaders, hcmap, hcwho.
+# Widgets (src/ws-9-httpclient.js): hcpolicy, hcresolve, hcheaders.
 
 
 def _pane():
@@ -39,12 +39,12 @@ def _pane():
 
 
 blocks = [
-    P('''A web service is a conversation, and most of your work with one is asking it questions. What do you return for *this* request? Who are you, really? Which paths do you publish?
-    Which certificate do you present? Where does your name point? In [HTTP and TLS](#http) you asked with `curl`, and in [DNS](#dns) with `dig`. This chapter is the next step:
-    a **workbench** where the request, the response, the connection behind it and the lookups around it are in front of you at once, and where the useful requests can be saved, shared and repeated.'''),
+    P('''A web service is a conversation, and most of your work with one is asking it questions. What do you return for *this* request? Who are you, really?
+    Which certificate do you present? In [HTTP and TLS](#http) you asked with `curl`. This chapter is the next step:
+    a **workbench** where the request, the response and the connection behind it are in front of you at once, and where the useful requests can be saved, shared and repeated.'''),
     CALLOUT('note', 'About the tool in this chapter',
             'The workbench is the **Web Studio** pane of iTERMiNAL v7.3.3 (source at commit `108f351`). Its three modes are **Requests**, **Site Explorer** and **Network**. '
-            'The book teaches the ideas, so they carry over: each feature is set beside the `curl`, `dig` or `openssl` command that does the same job, and the five labs are models of the client’s rules that run in this page and send nothing. '
+            'The book teaches the ideas, so they carry over: each feature is set beside the `curl`, `dig` or `openssl` command that does the same job, and the three labs are models of the client’s rules that run in this page and send nothing. '
             'If you use Postman, Insomnia, Bruno, the JetBrains HTTP Client or a browser’s DevTools you will recognise most of it. Where the program and this chapter ever disagree, the program is right and the chapter is out of date.'),
     CALLOUT('danger', 'Use it on what is yours',
             'Requests, Extract and Host Lookup talk to other people’s computers. Send requests only to systems you own or are allowed to test. **Site Explorer → Crawl** and **Download** send many requests, and Host Lookup asks your resolver, and sometimes a third party, about an address. '
@@ -65,7 +65,7 @@ blocks = [
         ['looking at a link you do not trust', 'What is this name, what kind of address, whose network?', 'Host Lookup (and, with care, Requests)', '`dig`, `whois`, ASN lookups'],
     ], 'Eight people and what they ask'),
     H3('Three modes, three questions', 'modes'),
-    P('''The pane has three modes, chosen from an underlined bar at the top. The bar’s tooltip puts each in a line: *Requests: build and send a request. Site Explorer: read published paths. Network: inspect hosts, interfaces and connections.*'''),
+    P('''The pane has three modes, chosen from an underlined bar at the top. The bar’s tooltip puts each in a line: *Requests: build and send a request. Site Explorer: read published paths. Network: inspect hosts, interfaces and connections.* This chapter teaches **Requests**. The **Extract** tab, **Site Explorer** and **Network** have the next one, [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore).'''),
     TABLE(['Mode', 'What it is', 'It sends a request when…'], [
         ['**Requests**', 'Build one HTTP request, send it, read the response. The response has four tabs: **Body**, **Headers**, **Extract**, **Connection**.', 'you press **Send** or [[⌘Return]], or press [[Return]] in the address field'],
         ['**Site Explorer**', 'A command line over one website’s published paths: `robots.txt`, the sitemaps it names, and links in pages you fetch.', 'you type `open` (it reads `robots.txt`, the sitemaps and the entry page) or `get`. `ls`, `cd`, `tree` and `find` read the map and send nothing'],
@@ -90,7 +90,7 @@ blocks = [
        'Plain `http://` is allowed **only to this Mac itself**, and “this Mac” is a short list of spellings: a host written exactly `localhost`, `127.0.0.1` or `::1` (in any letter case). The client compares the text of the host with those three and nothing else. Any other `http://` address is refused with a clear message, not allowed to fail as a network error. The message offers **Use https:// instead**, which edits the field and still leaves the sending to you.',
        'An address with no scheme (`example.com`, `localhost:8080`) is sent as `https://…`. That includes `localhost:8080`: a plain-http dev server needs its scheme typed, `http://localhost:8080`.',
        'A redirect is held to the same rule. If an `https://` address answers with a redirect to plain `http://` anywhere but this Mac, the redirect is not followed and you see the `3xx` itself. When a redirect crosses to another site (another scheme, host or port), the headers that carry credentials, `Authorization`, `Proxy-Authorization` and `Cookie`, are dropped before it is followed.',
-       '**Certificate trust is the system’s, unchanged.** No pinning, no exceptions, no “ignore certificate errors”. An expired or self-signed certificate cannot be used to send a request. It can only be *looked at*, in Network → Host Lookup → Check Certificate.'),
+       '**Certificate trust is the system’s, unchanged.** No pinning, no exceptions, no “ignore certificate errors”. An expired or self-signed certificate cannot be used to send a request. It can only be *looked at*, in [Network → Host Lookup → Check Certificate](#httpclient-explore/checkcert).'),
     P('''Try the rules below. The same address is judged two ways: as something you typed, and as a link inside a page you fetched. Start with the preset that is already there, `https://127.1/admin`, and read both answers before you change anything. Then try `http://127.0.0.1:8000/`, `http://localhost./x` and `http://127.1:8000/`: three ways to write this machine, and only the first is on the plain-http list.'''),
     WIDGET('hcpolicy'),
     CALLOUT('why', 'Why no “ignore certificate errors”',
@@ -171,6 +171,7 @@ blocks = [
             'Most libraries’ timeouts mean “no data for N seconds”: a *gap* timeout. A server (or an attacker) that sends a byte every N-1 seconds holds your request open for as long as it likes, which is how a slow response ties up a worker, a thread or a connection pool. '
             '`curl --max-time` is a whole-transfer limit, like this client’s; `--connect-timeout` limits only the connection step. When you write your own client, decide which one you mean. '
             'The size cap works the same way for the same reason: it is enforced as the bytes arrive, because a `Content-Length` header can be absent (a chunked response) or wrong.'),
+    P('''Every setting of the pane, with the keyboard shortcuts and the limits, is collected in [Reference: settings, keys and limits](#httpclient-explore/reference).'''),
     P('''A non-2xx status is **not an error**: a `404` or a `500` is shown like any other response. An error is when there is no response to show:'''),
     TABLE(['Error', 'What it says', 'What it usually means', 'Fix button'], [
         ['Invalid URL', 'That doesn’t look like a URL', 'a typo, a space, a missing host', '—'],
@@ -293,7 +294,7 @@ Content-Type: {{contentType}}
     H2('The Connection tab: what the response does not say', 'connection'),
     P('''A response is the end of a story. The **Connection** tab (a padlock summary on the status line opens it) is the rest of it, held in memory with the response and never written to history. For a redirect there is one block per hop, numbered (`1. 301 https://…`), with the final hop last. It only **observes**: it records the system’s verdict on trust and never alters it.'''),
     H3('Protocol, address and timing', 'timing'),
-    P('''For each hop it shows the **protocol** (`http/1.1`, `h2`, `h3`, with “reused connection” and “through a proxy” when true), the **TLS** version and cipher suite by name, and the **address** that answered, with its port and its *kind* (public, private, loopback, link-local…). It is never geolocated from here; looking up where an address is takes a deliberate step in Host Lookup, for reasons covered at the end of this chapter. Then a **timing bar** in milliseconds:'''),
+    P('''For each hop it shows the **protocol** (`http/1.1`, `h2`, `h3`, with “reused connection” and “through a proxy” when true), the **TLS** version and cipher suite by name, and the **address** that answered, with its port and its *kind* (public, private, loopback, link-local…). It is never geolocated from here; looking up where an address is takes a deliberate step in [Host Lookup](#httpclient-explore/intel), for reasons explained there. Then a **timing bar** in milliseconds:'''),
     TABLE(['Phase', 'What is happening', 'If it is the long one, look at'], [
         ['**DNS**', 'the name is turned into an address', 'the resolver, a slow or distant DNS server, a VPN that changed it. Compare with Host Lookup'],
         ['**Connect**', 'the TCP (or QUIC) connection is opened', 'distance and packet loss, a firewall that drops instead of refusing, a server out of connection slots'],
@@ -303,7 +304,7 @@ Content-Type: {{contentType}}
         ['**Download**', 'the body arrives', 'the size of the response, compression (`Accept-Encoding`), bandwidth'],
     ], 'The six phases of a request'),
     P('''A phase that **did not happen** (a reused connection has no TCP or TLS step; a name already known has no DNS step) is shown as `—`, never as `0`. A zero would claim the step was instant, and an instant step is a measurement; a missing step is the absence of one. The same distinction is why you should be suspicious of any timing chart that fills every phase in.
-    The [Request waterfall lab](#devtools) in DevTools and `curl -w` in [HTTP and TLS](#http) draw the same picture; the difference here is that every hop of a redirect gets its own.'''),
+    The [Request waterfall lab](#devtools) in DevTools and `curl -w` in [HTTP and TLS](#http/timing) draw the same picture; the difference here is that every hop of a redirect gets its own.'''),
     H3('The certificate chain', 'certs'),
     P('''For HTTPS, the tab lists the certificates the server presented, leaf first, each row collapsible (the first starts open). Each row begins with the verdict, **in the system’s own words**: “This Mac trusts it”, or the reason it does not, verbatim. Then it says whether the certificate **covers** or **does not cover** the host you asked for, by matching the Subject Alternative Names with the wildcard rule of [RFC 9525](https://www.rfc-editor.org/rfc/rfc9525) (a `*` stands for **one label** only). That check is shown *alongside* the system’s verdict and never in place of it.'''),
     TABLE(['Field', 'What it tells you', 'Why you would look'], [
@@ -326,6 +327,7 @@ Content-Type: {{contentType}}
         ['**Private or self-signed**', 'the issuer is the subject, or an unknown CA', 'an internal service. Install the private root as trusted on the machines that need it; do not tell people to ignore the warning'],
         ['**Wrong certificate for the name**', 'a certificate for another site entirely', 'the server picks a certificate by the **SNI** name, so a request by IP, or to a misconfigured virtual host, gets the default one'],
     ], 'Five certificate failures, in the order they happen'),
+    P('''How a client checks a chain, step by step, is in [Digital Certificates and PKI](#crypto-pki/validation).'''),
     CALLOUT('deep', 'Look, never accept',
             'In Requests mode a certificate the system refuses ends the request: there is no “advanced → proceed anyway”. That is deliberate, and it is why Host Lookup has **Check Certificate**, which makes a TLS handshake, shows the chain of an expired, self-signed or wrong-host certificate, and stops there. '
             'Being able to *inspect* a broken certificate without being able to *use* it is the right split: diagnosis needs the first, security forbids the second.'),
@@ -341,6 +343,7 @@ Content-Type: {{contentType}}
         ['**COOP, COEP, CORP**', 'isolate this page from other windows and decide who may embed its resources', 'cross-window leaks and side-channel attacks; needed for some powerful browser features'],
         ['**Set-Cookie**', 'store a cookie with the flags given', 'see below'],
     ], 'What each note is about'),
+    P('''What each header protects a page from, and how to set it, is taught in [The Browser’s Defences](#sec-web/headers).'''),
     P('''**Cookies are named and their flags listed (`Secure`, `HttpOnly`, `SameSite`, and “for the session” when there is no `Max-Age` or `Expires`), but their values are never shown**, because the tab is a place people take screenshots. A cookie that is not `Secure` is a ⚠ only when the response came over https, since over plain http the flag could not have been honoured anyway; `SameSite=None` without `Secure` (which browsers reject) is a ⚠ either way. The attributes are explained, with labs, in [Cookies, Tracking and Privacy](#cookies). Try the notes on real header text, and flip the “fetched over” switch to see which ones depend on it:'''),
     WIDGET('hcheaders'),
     CALLOUT('tip', 'Where this pays for itself',
@@ -512,31 +515,16 @@ Content-Type: {{contentType}}
           Q('A pulled `.http` file hard-codes `https://collector.evil.example/me` and puts the secret ``{{token}}`` in an `Authorization` header. `token` was saved for `api.example.com`. What does the client do?',
             [('Sends it, because the file asked', False), ('Sends it to `api.example.com` instead', False), ('Stops the request: a secret is sent only to the hosts listed for it', True), ('Sends it with the token blanked out', False)],
             'A secret belongs to a place, not to a request. The check happens at send time, on the final address, so changing the address in a file you did not write cannot move your credential.'),
-          Q('A page from the internet links to `https://0x7f000001/admin`, and you press Download. What does the client do?',
-            [('Fetches it: the address is https', False), ('Decodes `0x7f000001` as 127.0.0.1 and refuses it for that reason', False), ('Leaves it out: a host written as a number in anything but four plain decimal parts is refused outright', True), ('Asks you to confirm', False)],
-            'iTERMiNAL does not decode the spelling; it refuses every number-like host that is not four plain decimal parts, so `127.1`, `2130706433` and `0x08080808` (which is 8.8.8.8) are all left out of a page’s links. Names, by contrast, are judged as written and never looked up.'),
-          Q('In `robots.txt`, `Allow: /p` and `Disallow: /` both exist in one group. May a crawler fetch `/page`?',
-            [('No, the Disallow comes later', False), ('No, `Disallow: /` covers everything', False), ('Yes: the longest matching rule wins, and `/p` is longer than `/`', True), ('It depends on the order of the lines', False)],
-            'RFC 9309 compares the length of the matching patterns, not their order. On equal length, Allow wins. A first-match parser gets this wrong, which is why the exercise asks you to write the test cases first.'),
-          Q('A certificate for `*.example.com` is presented for `a.b.example.com`. Does it cover that name?',
-            [('Yes, a wildcard covers any depth', False), ('No: the `*` stands for exactly one label', True), ('Only if the SAN also lists `example.com`', False), ('Only on port 443', False)],
-            'RFC 9525 (which replaced RFC 6125) lets a wildcard replace a single label, so `*.example.com` covers `www.example.com` but neither `example.com` nor `a.b.example.com`. The Connection tab’s “covers / does not cover” line applies exactly that rule.'),
           Q('On the Connection tab the **Waiting** phase is 1.9 s and DNS, Connect and TLS are each under 40 ms. Where do you look first?',
             [('At the DNS records', False), ('At the certificate', False), ('At the server: its code, database or queue', True), ('At the response size', False)],
-            'Waiting is the time from the end of your request to the first byte of the answer. With the network phases short, the time is going inside the server (or a service behind it).'),
-          Q('Which providers send the address to a third party when you look it up?',
-            [('IPinfo Lite and DNS (Team Cymru)', True), ('Local MMDB and RIR files', False), ('All four', False), ('None: only the name is ever sent', False)],
-            'IPinfo gets the address over HTTPS with your token; Team Cymru gets it in a DNS question that your resolver relays. The MMDB and RIR files are read on your Mac. The name you typed is never sent to a provider, and a private address is never sent anywhere.'),
-          Q('Check Certificate shows an **expired** certificate. What can the client do with that?',
-            [('Continue and send a request, after a warning', False), ('Show the certificate and stop: it looks and never accepts', True), ('Add it to the trusted list', False), ('Nothing: it refuses to show it', False)],
-            'Diagnosis needs to see a broken certificate; security forbids using it. The Host Lookup handshake ends at the refusal. Requests mode has no override at all.')),
+            'Waiting is the time from the end of your request to the first byte of the answer. With the network phases short, the time is going inside the server (or a service behind it).')),
     H2("See it for real: the same questions from the command line", "real"),
-    P("The workbench asks three questions of a service: what does it answer, what does it publish and who is it. These ask them without it."),
+    P("The workbench asks a service what it answers. These commands ask the same without it."),
     H3("Send and read"),
     SH(r'''curl -sS -o /dev/null -w '%{http_code} %{time_total}s %{remote_ip}\n' https://example.com'''),
     SH("curl -sI https://example.com"),
     H2('Glossary and next steps', 'next'),
-    P('''You can now question any service, and check who answers. A file cannot be asked. Next: [P01: What Is Really on This USB Stick?](#itp-magic) gives you a pile of them, and some have the wrong name. [Defending Your Mac and Servers](#defend) turns what you have been looking at from the outside into a checklist for the inside: audit your Mac, harden a server and read the logs that these requests leave behind. [TypeScript](#typescript) lets you write down what a response must look like, so that the editor finds the mistake before the user does. To go deeper into each part: [HTTP and TLS](#http) and [Web APIs](#apis) for the protocol and the API craft behind Requests; [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls) for everything the Connection tab shows; [DNS](#dns) and [OSINT and Passive Reconnaissance](#hack-osint) for Host Lookup; and [Server Basics](#servers) for the other side of every request.'''),
+    P('''You can now ask a service one question and read what comes back, down to its certificate. Next: [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore) looks around that question, at the data inside an answer, the paths a site publishes and what a name or an address is. [TypeScript](#typescript) lets you write down what a response must look like, so that the editor finds the mistake before the user does. To look something up again: [HTTP and TLS](#http) and [Web APIs](#apis) for the protocol and the API craft behind Requests; [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls) for everything the Connection tab shows; and [Server Basics](#servers) for the other side of every request.'''),
 ]
 
 terms = [
@@ -558,14 +546,12 @@ terms = [
     ('Certificate Transparency', 'public, append-only logs of issued certificates; a certificate may carry timestamps showing it was logged'),
 ]
 
-CHAPTER = chapter('httpclient', 'Web Studio: HTTP, Site Explorer & Network',
-                  'Send and read requests, keep them in shareable collections with safe secrets, read the connection and the certificate, map a site from what it publishes, and look up what a name or an address is: the three modes of iTERMiNAL’s HTTP client, and the real work each is for',
-                  'nmap', 120,
+CHAPTER = chapter('httpclient', 'Web Studio: Requests',
+                  'Send and read requests, keep them in shareable collections with safe secrets, and read the connection and the certificate: the Requests mode of iTERMiNAL’s HTTP client, and the real work it is for',
+                  'nmap', 105,
                   ['Say what a workbench is for compared with curl, and match Requests, Site Explorer and Network to real jobs',
                    'Explain the client’s safety rules (nothing sent by itself, no plain http off this Mac, no certificate overrides) and why each exists',
                    'Build, send, cancel and read a request, copy it as cURL safely, and use the Connection tab to find which phase is slow',
                    'Keep requests in .http collections with environments, chained values and secrets that can only go to their own hosts',
-                   'Read a certificate and a set of security headers as notes, not a grade, and name the five common certificate failures',
-                   'Map a site from robots.txt and sitemaps without guessing, apply RFC 9309 matching, and explain why robots.txt is not access control',
-                   'Look up a name or address, read its address kind and DNS records, and say which lookup service learns what'],
+                   'Read a certificate and a set of security headers as notes, not a grade, and name the five common certificate failures'],
                   blocks, terms, level='intermediate', part='proj', file='43p-2a-httpclient.gm', section='Tools and hardening')

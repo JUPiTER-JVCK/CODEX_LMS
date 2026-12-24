@@ -1,0 +1,14 @@
+item,kind,from,to,action,reason
+d1d3b854fe83,paragraph,httpclient,httpclient,merged,"S2: same opening; the questions on published paths, names and dig are asked by the opening of httpclient-explore"
+5969edb7f149,callout,httpclient,httpclient,merged,"S2: same box; it counts three labs, because hcmap and hcwho are in httpclient-explore"
+564aa064108e,paragraph,httpclient/why,httpclient/modes,merged,"S2: same paragraph, which now says which modes this chapter teaches and links the next one"
+74b6585ea028,list,httpclient/rules,httpclient/policy,merged,S2: same list with a link to Check Certificate in httpclient-explore
+e5694947e70c,paragraph,httpclient/connection,httpclient/timing,merged,"S2: same paragraph; ""the end of this chapter"" is a link to Host Lookup, and curl -w links http/timing"
+da91984e0145,list,httpclient/extract,httpclient-explore/download,merged,"S2: same list; the lab it names is in the other chapter now, so it is linked"
+61604ef8ac4a,callout,httpclient/extract,httpclient-explore/ask,merged,"S2: same box with a link to the home of prompt injection"
+6860bdb38ba5,paragraph,httpclient/lookup,httpclient-explore/kinds,merged,S2: same paragraph with a link to addressing/special
+22c428ac0101,paragraph,httpclient/lookup,httpclient-explore/records,merged,S2: same paragraph with a link to dns/records
+cc769b2b278b,list,httpclient/lookup,httpclient-explore/checkcert,merged,S2: same list with a link to the Connection tab in httpclient
+5bc6cb9d1e31,paragraph,httpclient/real,httpclient/real,merged,"S2: the sentence on the three questions is divided between the two chapters"
+hc-ch-checkpoint,checkpoint,httpclient/practice,httpclient/practice,changed,"S2: the questions on a page's number-like host, robots.txt, providers and an expired certificate went to hc-ch-explore word for word"
+hc-pr-audit,project,httpclient/practice,httpclient-explore/practice,changed,"S2: step 4 links the lab that is in httpclient now, step 7 links the report form of itp-intro"
