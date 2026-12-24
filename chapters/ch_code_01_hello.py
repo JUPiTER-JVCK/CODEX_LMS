@@ -2,9 +2,9 @@ from lib import *
 
 blocks = [
     P('''You have already given the Mac instructions from the shell, and a shell script is a small program. Variables, `if`, `for`
-    and functions all appeared in [Shell Scripting](#scripting), so some of what follows will feel familiar. Here the book starts
-    on programming itself, and you do not need to have written a program before. Each of those ideas gets a chapter of its own,
-    taken slowly, in two languages that work far beyond the command line.'''),
+    and functions all appeared in [Shell Scripting](#scripting), so some of what follows will feel familiar. Here each of those
+    ideas gets a chapter of its own, taken slowly, in two languages that work far beyond the command line. You do not need to
+    have written a program before.'''),
 
     P('''Your guide is one small robot, **Bit**, who lives on a grid in a town called Gridtown and does *exactly* what your program
     says: nothing more, nothing less. Over ten chapters Bit learns to remember things, make decisions, repeat itself, reuse its
@@ -35,7 +35,7 @@ blocks = [
     who had to spell everything out.'''),
 
     H2('Gridtown: what Bit can do', 'bit'),
-    P('''Bit is a delivery robot, and that list of exact instructions is all it ever gets. It lives in a grid of squares and it can do a
+    P('''Bit is a delivery robot, and all it ever gets from you is a list of exact instructions. It lives in a grid of squares and it can do a
     handful of things: roll forward one square, turn on the spot, pick something up and put it down, and answer a few questions
     about where it is. Every move costs one unit of **energy**,
     and a battery on the floor gives five back. Bit has no idea what you want. It only does the next instruction you gave it.
@@ -49,7 +49,7 @@ blocks = [
         ['The blue robot', 'Bit', 'Faces the way its little nose points'],
     ], 'The things in Bit’s world'),
 
-    H2('`print` and `console.log`: your first program', 'first'),
+    H2('print and console.log: your first program', 'first'),
     P('''Before Bit moves, make the computer say something. It is the traditional first program in every new language. In Python the
     instruction is `print`, and in JavaScript it is `console.log`. The words in quotation marks are a piece of **text** (programmers call it a *string*, a string of
     characters). Press **Run**. Then change the words and run it again.'''),
@@ -246,8 +246,8 @@ blocks = [
 
     H2('Where this goes next', 'next'),
     P('''Ten chapters are Bit's. After this one come boxes with labels, then decisions (`if`), repeats (loops), reusable skills
-    (functions), lists, look-up tables, finding and fixing bugs, and building your own objects. The last is a project that uses
-    all of it. Further on, the [Python chapters](#py-start) go much deeper into the language, and the
+    (functions), lists, look-up tables, finding and fixing bugs, and building your own objects. The last chapter is a project that
+    uses all of it. Further on, the [Python chapters](#py-start) go much deeper into the language, and the
     [JavaScript chapters](#js-basics) take you into the browser.'''),
     P('''Bit needs a memory first. Next: [Variables and Values](#code-vars).'''),
 ]

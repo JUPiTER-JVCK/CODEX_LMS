@@ -44,7 +44,9 @@ Project, Field Project and Reference chapters keep their own shape, with the sam
 
 - Move a run of three or more cards into "Command reference".
 - A card stays in the text only if the paragraph before it teaches that command.
-- A card that is the only explanation of its command stays where it is.
+- A section never loses its explanation. Where the moved cards were the only one, the section gets a sentence that says what each command does, with a link to its group in the reference. In `py-data`, where a card explains more than a sentence can, the card stays.
+- "Command reference" has the ID `reference`, and a third-level heading for each group, with the ID `ref-SECTION`.
+- A card that pointed at its old place ("the anatomy below") gets a link.
 - Card IDs stay, so a link such as `#files/cmd-ls` still works.
 
 ## Order of work
@@ -63,7 +65,8 @@ Proposed, for Gotti to change at Gate 4.
 
 | Write | Not | Note |
 | --- | --- | --- |
-| folder | directory | in prose; "directory" where a command, an error message or a standard name says it |
+| folder | directory | in prose and tables; say once that Unix calls it a directory; "directory" stays in command cards and where a command, an error message or a standard name says it |
+| type | kind | for values in a program |
 | file name, host name, user name | filename, hostname, username | the command `hostname`, field names and code stay |
 | command line (noun), command-line (before a noun) | commandline | |
 | option | flag, switch | "flag" is introduced once as the other word |

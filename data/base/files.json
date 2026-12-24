@@ -19,18 +19,18 @@
   "zsh-basics"
  ],
  "summary": [
-  "A Mac has one tree of folders that starts at `/`. A path is absolute when it starts with `/`, and otherwise relative to the folder you are in.",
-  "`pwd`, `cd` and `ls` show where you are and what is there. `cp`, `mv` and `rm` change the tree, and `rm` has no undo.",
+  "A Mac has one tree of folders that starts at `/`. A path that starts with `/` is absolute, one that starts with `~` begins in your home folder, and any other begins in the folder you are in.",
+  "`pwd` says where you are, `cd` moves you and `ls` shows what is there. `cp`, `mv` and `rm` change the tree, and `rm` has no undo.",
   "`find` searches the files as they are now, and `mdfind` searches the Spotlight index.",
-  "`tar` and `zip` pack files, and a checksum proves that two copies are identical.",
+  "`tar` and `zip` pack files, and matching checksums show that two copies are identical.",
   "Every file has an owner, a group and nine permission bits, often written as three digits, and only the first class that matches you counts.",
-  "`Permission denied` is about the bits and the owner. `Operation not permitted` usually means a stronger lock: SIP, a file flag or a privacy setting."
+  "`Permission denied` is about the bits, the owner or an ACL. `Operation not permitted` usually means a stronger lock: SIP, a file flag or a privacy setting."
  ],
  "file": "07-files.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "[zsh](#zsh-basics) showed how the shell reads a line. This chapter is about what most of those lines act on. Everything on a Unix system is reachable as a path in one tree, and almost every command in this book takes a path or produces one, so a wrong idea about paths or permissions comes back to bite you in every later chapter. You will learn the layout of the macOS tree, how paths work, the commands that create, move, inspect, find, pack and protect files, and the permission model that decides who may read, write or run each one. At the end come the extra locks that macOS adds on top of classic Unix, which explain the errors that ordinary permissions cannot.",
+   "text": "[zsh Fundamentals](#zsh-basics) showed how the shell reads a line. This chapter is about what most of those lines act on. Everything on a Unix system is reachable as a path in one tree, and almost every command in this book takes a path or produces one, so a wrong idea about paths or permissions comes back to bite you later. You will learn the layout of the macOS tree, how paths work, the commands that create, move, inspect, find, pack and protect files, and the permission model that decides who may read, write or run each one. Under permissions you also meet the extra locks that macOS adds on top of classic Unix, which explain the errors that ordinary permissions cannot.",
    "line": 14
   },
   {
@@ -223,7 +223,7 @@
   },
   {
    "t": "p",
-   "text": "`basename`, `dirname` and `realpath` take paths apart and normalise them. `basename` keeps the last part of a path and `dirname` everything before it:",
+   "text": "`basename`, `dirname` and `realpath` take paths apart and normalise them. `basename` keeps the last part of a path `dirname` everything before it, and `realpath` writes a path out in full, with every link resolved:",
    "line": 82
   },
   {
@@ -243,7 +243,7 @@
   },
   {
    "t": "p",
-   "text": "Moving around takes three commands: `pwd` says where you are, `cd` goes somewhere else and `ls` shows what is there. Their cards, with those of the commands that change files, are in [Moving around and changing files](#files/ref-paths)."
+   "text": "Moving around takes three commands: `pwd` says where you are, `cd` takes you somewhere else and `ls` shows what is there. Some options of `ls` come up again and again: `-l` gives the long form, `-a` includes hidden files, `-h` writes sizes as K, M or G, `-t` sorts by time (newest first), `-S` sorts by size (largest first) and `-d` lists a folder itself instead of its contents. The cards of the three, with those of the commands that change files, are in [Moving around and changing files](#files/ref-paths)."
   },
   {
    "t": "code",
@@ -297,7 +297,7 @@
   },
   {
    "t": "p",
-   "text": "Changing the tree takes seven more. `mkdir` makes a folder and `rmdir` removes an empty one. `touch` makes an empty file, or updates the time stamp of one that exists. `cp` copies, `mv` moves or renames, and `rm` removes. `ln` makes a link: either a second name for the same file (a hard link) or a small file that points to a path (a symbolic link). Of all of them, `rm` is the one that needs the warning below."
+   "text": "Changing the tree takes seven more. `mkdir` makes a folder and `rmdir` removes an empty one. `touch` makes an empty file, or updates the time stamp of one that exists. `cp` copies (`cp -R` for a folder) and `mv` moves or renames; both replace an existing file without a word unless you add `-i`, which asks first. `rm` removes, and `rm -r` removes a folder with everything in it. `ln -s TARGET NAME` makes a symbolic link, a small file that points to a path; without `-s`, `ln` makes a hard link, a second name for the same file. Of all of these, `rm` deserves the box below."
   },
   {
    "t": "callout",
@@ -392,6 +392,10 @@
    "line": 327
   },
   {
+   "t": "p",
+   "text": "`head` and `tail` print the first and the last lines of a file; `tail -n +9` starts at line 9 instead. `less` shows a long file one screen at a time, and **q** leaves it; `more` is its older relative. Their cards are in [Reading files](#files/ref-view)."
+  },
+  {
    "t": "code",
    "lang": "term",
    "attrs": {
@@ -400,10 +404,6 @@
    },
    "code": "$ cd ~/lab\n$ cat -n notes.txt | head -3\n     1\tLab notebook\n     2\t============\n     3\tTODO: replace the old router password\n$ head -n 2 hosts.txt\nexample.com\npython.org\n$ tail -n 2 hosts.txt\nopenbsd.org\niana.org\n$ tail -n +9 hosts.txt\nopenbsd.org\niana.org",
    "line": 349
-  },
-  {
-   "t": "p",
-   "text": "`head` and `tail` print the first and the last lines of a file. `less` shows a long file one screen at a time, and `more` is its older relative. Their cards are in [Reading files](#files/ref-view)."
   },
   {
    "t": "p",
@@ -495,12 +495,12 @@
   },
   {
    "t": "p",
-   "text": "`du` says how much space a file or folder uses, `df` how much is free on each disk, and `tree` draws a folder with everything inside it. Their cards are in [Size and space](#files/ref-space)."
+   "text": "`du` says how much space a file or folder uses, and `df` how much is free on each disk. `tree` draws a folder with what is inside it; it does not come with macOS (`brew install tree`) and, like `ls`, leaves out hidden files unless you add `-a`. Their cards are in [Size and space](#files/ref-space)."
   },
   {
    "t": "h",
    "level": 2,
-   "text": "Finding files: globs, `find` and `mdfind`",
+   "text": "Finding files: globs, find and mdfind",
    "id": "find",
    "line": 543
   },
@@ -828,7 +828,7 @@
   },
   {
    "t": "p",
-   "text": "A few small tools connect the command line to the rest of the Mac. `open` opens a file, a folder or a web address the way a double-click would. `pbcopy` puts what it reads on the clipboard and `pbpaste` prints the clipboard. `realpath`, the third of the path tools above, turns a path into its full form with every link resolved. Their cards, with those of `basename` and `dirname`, are in [Opening, clipboard and path pieces](#files/ref-helpers)."
+   "text": "A few small tools connect the command line to the rest of the Mac. `open` opens a file, a folder or a web address the way a double-click would. `pbcopy` puts what it reads on the clipboard and `pbpaste` prints the clipboard. Their cards, with those of `basename`, `dirname` and `realpath`, are in [Opening, clipboard and path pieces](#files/ref-helpers)."
   },
   {
    "t": "h",
@@ -844,7 +844,7 @@
   },
   {
    "t": "p",
-   "text": "`tar` and `zip` pack and unpack archives, `gzip` compresses one file, and `shasum` and `md5` make checksums. `ditto` copies a folder, or zips it, and keeps the extra information that macOS stores with files. Their cards are in [Archives and checksums](#files/ref-archives)."
+   "text": "`tar -czf name.tgz folder` packs a folder into a compressed archive, `tar -tzf name.tgz` lists what is in it and `tar -xzf name.tgz` unpacks it; `-C` names the folder to work in. List before you unpack. `zip -r` makes a .zip file and `unzip` unpacks one. `gzip` compresses a single file and removes the original. `shasum -a 256 file` prints a checksum, and `shasum -c` checks files against a saved list; `md5` makes an older kind that still catches accidents but not tampering. `ditto` copies a folder, or zips it, and keeps the extra information that macOS stores with files. Their cards are in [Archives and checksums](#files/ref-archives)."
   },
   {
    "t": "h",
@@ -1057,7 +1057,7 @@
   },
   {
    "t": "p",
-   "text": "Permissions always refer to somebody. `id`, `whoami` and `groups` say who you are. `chmod` changes the permission bits, `chown` the owner and `chgrp` the group. `umask` decides which bits a new file does not get. `sudo` runs one command as root, the administrator account that the bits do not stop. Their cards are in [Owners and permissions](#files/ref-owners)."
+   "text": "Permissions always refer to somebody. `id`, `whoami` and `groups` say who you are. `chmod` changes the permission bits, `chown` the owner and `chgrp` the group. `umask` decides which bits a new file does not get. `sudo` runs one command as root, the account that the permission bits do not stop. It does not cover a redirection: in `sudo echo x > file` your own shell opens the file before `sudo` starts, so write `echo x | sudo tee -a file`. Their cards are in [Owners and permissions](#files/ref-owners)."
   },
   {
    "t": "callout",
@@ -1727,7 +1727,7 @@
   },
   {
    "t": "p",
-   "text": "The cards of this chapter, in the order of its sections. They are for looking a command up, not for reading in one go."
+   "text": "Most of this chapter's cards, in the order of its sections; the others stand where the text uses them. They are for looking a command up, not for reading in one go."
   },
   {
    "t": "h",
@@ -2131,7 +2131,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`cp source dest` writes a new file with the same contents; the copy gets a new timestamp, and the permissions of the original less those your `umask` removes, unless you ask to preserve them. Copying a directory requires `-R` (recursive). When the destination is an existing directory, the source is copied into it. On macOS `-a` is archive mode (recursive, preserve permissions, times and symlinks), `-c` makes an instant copy-on-write clone on APFS, and `-n` refuses to overwrite.",
+     "text": "`cp source dest` writes a new file with the same contents; a new copy gets a new timestamp and the permissions of the original, less those your `umask` removes, unless you ask to preserve them. A file that was already there keeps its own permissions. Copying a directory requires `-R` (recursive). When the destination is an existing directory, the source is copied into it. On macOS `-a` is archive mode (recursive, preserve permissions, times and symlinks), `-c` makes an instant copy-on-write clone on APFS, and `-n` refuses to overwrite.",
      "line": 1
     }
    ],
