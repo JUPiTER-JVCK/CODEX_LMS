@@ -18,7 +18,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Everything on a Unix system is reachable as a path in one tree, and almost every command you will run in this book takes a path or produces one. In this chapter you will learn the layout of the macOS tree, how paths work, the commands that create, move, inspect, find, pack and protect files, and the permission model that decides who may read, write or run each one. You will also meet the extra layers macOS adds on top of classic Unix: extended attributes, quarantine, ACLs, System Integrity Protection and privacy permissions.",
+   "text": "[zsh](#zsh-basics) showed how the shell reads a line. This chapter is about what most of those lines act on. Everything on a Unix system is reachable as a path in one tree, and almost every command in this book takes a path or produces one, so a wrong idea about paths or permissions comes back to bite you in every later chapter. You will learn the layout of the macOS tree, how paths work, the commands that create, move, inspect, find, pack and protect files, and the permission model that decides who may read, write or run each one. At the end come the extra locks that macOS adds on top of classic Unix, which explain the errors that ordinary permissions cannot.",
    "line": 14
   },
   {
@@ -43,7 +43,7 @@
   },
   {
    "t": "p",
-   "text": "macOS has one tree rooted at `/`. Its layout is a mix of classic Unix directories, Apple's own, and Homebrew's. These are the ones you will touch:",
+   "text": "macOS has one tree of folders, and it starts at `/`, the root. (Unix calls a folder a **directory**, and many commands and error messages use that word.) Its layout is a mix of classic Unix directories, Apple's own, and Homebrew's. These are the ones you will touch:",
    "line": 21
   },
   {
@@ -56,7 +56,7 @@
   {
    "t": "table",
    "head": [
-    "Directory",
+    "Folder",
     "What it holds",
     "Notes"
    ],
@@ -211,7 +211,7 @@
   },
   {
    "t": "p",
-   "text": "Three small tools take paths apart and normalize them:",
+   "text": "`basename`, `dirname` and `realpath` take paths apart and normalise them. `basename` keeps the last part of a path and `dirname` everything before it:",
    "line": 82
   },
   {
@@ -228,6 +228,10 @@
    "t": "p",
    "text": "zsh also has **history-style modifiers on variables**: with `f=~/lab/data/../access.log`, `${f:A}` gives the absolute, symlink-resolved path (`/Users/learner/lab/access.log`), `${f:t}` the tail (file name), `${f:h}` the head (directory), `${f:r}` the name without its extension, and `${f:e}` the extension only.",
    "line": 90
+  },
+  {
+   "t": "p",
+   "text": "Moving around takes three commands: `pwd` says where you are, `cd` goes somewhere else and `ls` shows what is there. Their cards, with those of the commands that change files, are in [Moving around and changing files](#files/ref-paths)."
   },
   {
    "t": "code",
@@ -278,6 +282,10 @@
     }
    ],
    "line": 170
+  },
+  {
+   "t": "p",
+   "text": "Changing the tree takes seven more. `mkdir` makes a folder and `rmdir` removes an empty one. `touch` makes an empty file, or updates the time stamp of one that exists. `cp` copies, `mv` moves or renames, and `rm` removes. `ln` makes a link: either a second name for the same file (a hard link) or a small file that points to a path (a symbolic link). Of all of them, `rm` is the one that needs the warning below."
   },
   {
    "t": "callout",
@@ -383,6 +391,10 @@
   },
   {
    "t": "p",
+   "text": "`head` and `tail` print the first and the last lines of a file. `less` shows a long file one screen at a time, and `more` is its older relative. Their cards are in [Reading files](#files/ref-view)."
+  },
+  {
+   "t": "p",
    "text": "`file` names the kind of data a file holds by reading its content, not its name; [the card for `file`](#computers/cmd-file-cmd) is in How Computers Work.",
    "line": 434
   },
@@ -470,9 +482,13 @@
    "line": 482
   },
   {
+   "t": "p",
+   "text": "`du` says how much space a file or folder uses, `df` how much is free on each disk, and `tree` draws a folder with everything inside it. Their cards are in [Size and space](#files/ref-space)."
+  },
+  {
    "t": "h",
    "level": 2,
-   "text": "Finding things",
+   "text": "Finding files: globs, `find` and `mdfind`",
    "id": "find",
    "line": 543
   },
@@ -794,9 +810,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Opening, clipboard and path pieces",
+   "text": "Opening files, the clipboard and path pieces",
    "id": "helpers",
    "line": 642
+  },
+  {
+   "t": "p",
+   "text": "A few small tools connect the command line to the rest of the Mac. `open` opens a file, a folder or a web address the way a double-click would. `pbcopy` puts what it reads on the clipboard and `pbpaste` prints the clipboard. `realpath`, the third of the path tools above, turns a path into its full form with every link resolved. Their cards, with those of `basename` and `dirname`, are in [Opening, clipboard and path pieces](#files/ref-helpers)."
   },
   {
    "t": "h",
@@ -811,6 +831,10 @@
    "line": 746
   },
   {
+   "t": "p",
+   "text": "`tar` and `zip` pack and unpack archives, `gzip` compresses one file, and `shasum` and `md5` make checksums. `ditto` copies a folder, or zips it, and keeps the extra information that macOS stores with files. Their cards are in [Archives and checksums](#files/ref-archives)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Permissions in depth",
@@ -819,7 +843,7 @@
   },
   {
    "t": "p",
-   "text": "Every file and directory has an **owner**, a **group** and a set of **permission bits**. When a process tries to open a file, the kernel picks **one** class: if the process runs as the owner, the owner bits apply; otherwise, if it is in the file's group, the group bits; otherwise the \"others\" bits. Only the first matching class counts, so an owner with `---` cannot read their own file even if the group could.",
+   "text": "Every file and folder has an **owner**, a **group** and a set of **permission bits**. When a process tries to open a file, the kernel picks **one** class: if the process runs as the owner, the owner bits apply; otherwise, if it is in the file's group, the group bits; otherwise the \"others\" bits. Only the first matching class counts, so an owner with `---` cannot read their own file even if the group could.",
    "line": 888
   },
   {
@@ -827,7 +851,7 @@
    "head": [
     "Bit",
     "On a **file**",
-    "On a **directory**"
+    "On a **folder**"
    ],
    "rows": [
     [
@@ -851,17 +875,17 @@
   },
   {
    "t": "p",
-   "text": "The directory column explains puzzles. A directory with `r` but not `x` lets you see names but not open anything. A directory with `x` but not `r` lets you open a file whose name you already know but not list it. **Deleting a file needs write permission on its directory, not on the file.**",
+   "text": "The column for folders explains some puzzles. A folder with `r` but not `x` lets you see names but not open anything. A folder with `x` but not `r` lets you open a file whose name you already know but not list it. **Deleting a file needs write permission on its folder, not on the file.**",
    "line": 897
   },
   {
    "t": "p",
-   "text": "Three classes times three bits gives nine bits. Writing each class as one octal digit (r=4, w=2, x=1, added together) gives the usual short form:",
+   "text": "Three classes times three bits gives nine bits. Writing each class as one octal digit (r=4, w=2, x=1, added together) gives the short form that `chmod` takes.",
    "line": 899
   },
   {
    "t": "p",
-   "text": "Read one line of `ls -l` from left to right, then turn its permission string into the octal digits `chmod` takes:",
+   "text": "To get those digits, read one line of `ls -l` from left to right and turn its permission string into numbers:",
    "line": 899
   },
   {
@@ -892,12 +916,12 @@
     [
      "`755`",
      "`rwxr-xr-x`",
-     "program or directory everyone may use but only the owner edits"
+     "program or folder everyone may use but only the owner edits"
     ],
     [
      "`700`",
      "`rwx------`",
-     "private directory, such as `~/.ssh`"
+     "private folder, such as `~/.ssh`"
     ],
     [
      "`664`",
@@ -907,7 +931,7 @@
     [
      "`775`",
      "`rwxrwxr-x`",
-     "group-writable directory"
+     "group-writable folder"
     ],
     [
      "`444`",
@@ -982,13 +1006,13 @@
     [
      "setgid",
      "`2000`",
-     "runs as the group; on a directory, new files inherit the directory's group",
+     "runs as the group; on a folder, new files inherit the folder's group",
      "shared project folders"
     ],
     [
      "sticky",
      "`1000`",
-     "in a directory, only a file's owner (or root) can delete or rename it",
+     "in a folder, only a file's owner (or root) can delete or rename it",
      "`drwxrwxrwt` on `/private/tmp`"
     ]
    ],
@@ -1018,6 +1042,10 @@
    "text": "Owners, groups and who you are",
    "id": "owners-groups-and-who-you-are",
    "line": 936
+  },
+  {
+   "t": "p",
+   "text": "Permissions always refer to somebody. `id`, `whoami` and `groups` say who you are. `chmod` changes the permission bits, `chown` the owner and `chgrp` the group. `umask` decides which bits a new file does not get. `sudo` runs one command as root, the administrator account that the bits do not stop. Their cards are in [Owners and permissions](#files/ref-owners)."
   },
   {
    "t": "callout",
@@ -1165,7 +1193,7 @@
   },
   {
    "t": "p",
-   "text": "Everything in this chapter produces text or paths that feed the pipelines from [Streams, Redirection & Pipes](#pipes):",
+   "text": "Everything in this chapter produces text or paths, and a pipeline passes them from one command into the next. [Streams, Redirection & Pipes](#pipes) explains how; read these recipes now as a preview:",
    "line": 1134
   },
   {
@@ -1260,11 +1288,11 @@
      "children": []
     },
     {
-     "text": "**Forgetting the directory's `x` bit.** A file with perfect permissions is unreachable inside a directory without `x`.",
+     "text": "**Forgetting the folder's `x` bit.** A file with perfect permissions is unreachable inside a folder without `x`.",
      "children": []
     },
     {
-     "text": "**Extracting a tarball blindly.** List with `tar -tzf` first; some archives have no top-level folder and spill into the current directory.",
+     "text": "**Extracting a tarball blindly.** List with `tar -tzf` first; some archives have no top-level folder and spill into the current folder.",
      "children": []
     },
     {
@@ -1686,6 +1714,10 @@
    "id": "reference"
   },
   {
+   "t": "p",
+   "text": "The cards of this chapter, in the order of its sections. They are for looking a command up, not for reading in one go."
+  },
+  {
    "t": "h",
    "level": 3,
    "text": "Moving around and changing files",
@@ -1814,7 +1846,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`ls` reads a directory and prints names, sorted alphabetically unless you say otherwise. With a file argument it lists just that file, and with `-d` it lists a directory itself instead of its contents. `-l` switches to long format with permissions, owner, size and date (read it with the anatomy below). On macOS this is BSD `ls`: `-G` colors output (or set `CLICOLOR=1`), there is no `--sort`, `-h` prints human sizes, `-O` shows file flags such as `hidden` or `restricted`, `-@` lists extended attributes, and `-e` shows ACLs.",
+     "text": "`ls` reads a directory and prints names, sorted alphabetically unless you say otherwise. With a file argument it lists just that file, and with `-d` it lists a directory itself instead of its contents. `-l` switches to long format with permissions, owner, size and date (read it with the anatomy in [Paths](#files/paths)). On macOS this is BSD `ls`: `-G` colours output (or set `CLICOLOR=1`), there is no `--sort`, `-h` prints human sizes, `-O` shows file flags such as `hidden` or `restricted`, `-@` lists extended attributes, and `-e` shows ACLs.",
      "line": 1
     }
    ],
@@ -1862,7 +1894,7 @@
     },
     {
      "f": "-G",
-     "d": "Colorize output."
+     "d": "Colour the output."
     }
    ],
    "examples": [
@@ -2376,7 +2408,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`less` shows one screenful at a time and does not load the whole file, so it opens huge logs instantly. It is the pager behind `man` and `git log`. Keys: **Space** or **f** forward a page, **b** back, **j**/**k** or the arrows by line, **g** top, **G** bottom, **/text** search forward (**n** next, **N** previous), **?text** search backward, **&pattern** show only matching lines, **q** quit. `-S` stops long lines wrapping (scroll sideways with the arrow keys), `-N` numbers lines, `-R` passes ANSI colors, and `+F` starts in follow mode like `tail -f` (press [[Ctrl+C]] to stop following, `F` to resume).",
+     "text": "`less` shows one screenful at a time and does not load the whole file, so it opens huge logs instantly. It is the pager behind `man` and `git log`. Keys: **Space** or **f** forward a page, **b** back, **j**/**k** or the arrows by line, **g** top, **G** bottom, **/text** search forward (**n** next, **N** previous), **?text** search backward, **&pattern** show only matching lines, **q** quit. `-S` stops long lines wrapping (scroll sideways with the arrow keys), `-N` numbers lines, `-R` passes ANSI colours, and `+F` starts in follow mode like `tail -f` (press [[Ctrl+C]] to stop following, `F` to resume).",
      "line": 1
     }
    ],
@@ -2400,7 +2432,7 @@
     },
     {
      "f": "-R",
-     "d": "Pass colors through (use with `ls -G` or colored `grep` output)."
+     "d": "Pass colours through (use with `ls -G` or coloured `grep` output)."
     },
     {
      "f": "+F",
@@ -4066,7 +4098,7 @@
   },
   {
    "t": "p",
-   "text": "The simulated terminal below has the lab files and supports the commands used in the `term sim` examples: `ls`, `find`, `cp`, `mv`, `rm`, `mkdir`, `touch`, `chmod`, `du` and the pipeline tools. Try the missions, and feel free to break things; reloading the page resets the lab. Next: [Streams, Redirection & Pipes](#pipes), where the output of one command becomes the input of another.",
+   "text": "The simulated terminal below has the lab files and knows these commands: `ls`, `find`, `cp`, `mv`, `rm`, `mkdir`, `touch`, `chmod`, `du` and the pipeline tools. Try the missions, and feel free to break things; reloading the page resets the lab.",
    "line": 1429
   },
   {
@@ -4143,7 +4175,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [Streams, redirection and pipes](#pipes) shows how commands read and write text and how to chain them, and the [Text-processing toolkit](#text) (grep, sed, awk and friends) builds on that to reshape the text all these commands produce.",
+   "text": "Next: [Streams, Redirection & Pipes](#pipes) shows how commands read and write text and how to chain them, so that the output of one becomes the input of another. [The Text-Processing Toolkit](#text) (grep, sed, awk and friends) then builds on that to reshape the text all these commands produce.",
    "line": 1425
   }
  ],
