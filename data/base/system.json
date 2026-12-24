@@ -161,7 +161,7 @@
   },
   {
    "t": "p",
-   "text": "**`ps`** prints a snapshot of the running processes. With no options it shows only those of your current terminal. `ps aux` shows every process of every user with its share of CPU and memory. `-A` also selects all processes, `-p PID` asks about one, and `-o` picks the columns you want. `-r` sorts by current CPU use and `-m` by memory; there is no `--sort` as on Linux. `-c` shortens the command to the name of the program."
+   "text": "**`ps`** prints a snapshot of the running processes. With no options it shows your own processes that belong to a terminal, from all your terminal windows. `ps aux` shows every process of every user with its share of CPU and memory. `-A` also selects all processes, `-p PID` asks about one, and `-o` picks the columns you want. `-r` sorts by current CPU use and `-m` by memory; there is no `--sort` as on Linux. `-c` shortens the command to the name of the program."
   },
   {
    "t": "p",
@@ -1939,7 +1939,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`ps` reads the kernel's process table once and prints it. With no options it shows only the processes on your current terminal. `ps aux` (BSD style, no dash) shows every process of every user with CPU and memory percentages, and `ps -A` or `ps -e` lists all processes with the default columns. `-o` picks exactly the columns you want, which is how you make the output easy to parse.",
+     "text": "`ps` reads the kernel's process table once and prints it. With no options it shows your own processes that belong to a terminal, from all your terminal windows. `ps aux` (BSD style, no dash) shows every process of every user with CPU and memory percentages, and `ps -A` or `ps -e` lists all processes with the default columns. `-o` picks exactly the columns you want, which is how you make the output easy to parse.",
      "line": 1
     },
     {
