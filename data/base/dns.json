@@ -17,7 +17,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Almost every connection starts with a question: what address belongs to this name? The Domain Name System answers it, and when it fails, everything looks broken even though the network is fine. Many outages that get described as \"the internet is down\" are DNS failures: `ping 1.1.1.1` works, `ping example.com` does not. In this chapter you will learn how a lookup travels, which tool sees which part of the macOS resolver, how to read a `dig` answer line by line, and how to build `dnscheck`, a small tool that tells you what the world sees for a domain.",
+   "text": "A connection starts with an address, and people type names. Almost every connection therefore starts with a question: what address belongs to this name? The Domain Name System answers it, and when it fails, everything looks broken even though the network is fine. Many outages that get described as \"the internet is down\" are DNS failures: `ping 1.1.1.1` works, `ping example.com` does not. In this chapter you will learn how a lookup travels, which tool sees which part of the macOS resolver, how to read a `dig` answer line by line, and how to build `dnscheck`, a small tool that tells you what the world sees for a domain.",
    "line": 13
   },
   {
@@ -101,7 +101,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Which tool sees which part",
+   "text": "The macOS resolver: which tool sees which part",
    "id": "macos",
    "line": 51
   },
@@ -240,7 +240,7 @@
     ],
     [
      "`TXT`",
-     "Free text: SPF, DKIM, DMARC, domain verification",
+     "Free text: SPF, DKIM and DMARC, records that say who may send mail for a domain, and domain verification",
      "`\"v=spf1 -all\"`"
     ],
     [
@@ -723,6 +723,10 @@
   },
   {
    "t": "p",
+   "text": "`nslookup` asks a DNS server and prints a short labelled answer; with no arguments it starts an interactive prompt. `host` prints answers as short English sentences. `whois` looks up registration data for a domain or an address block; that is a different protocol from DNS. `dscacheutil` asks the macOS system resolver, so it honours `/etc/hosts`. `dns-sd` browses Bonjour services on the local link. The cards are in [The other DNS tools](#dns/ref-tools)."
+  },
+  {
+   "t": "p",
    "text": "`nslookup`, `host` and `whois` ship with macOS and are simpler than `dig`. Like `dig`, `nslookup` and `host` talk to DNS servers directly. The two native macOS tools, `dscacheutil` and `dns-sd`, go through the system's own machinery.",
    "line": 281
   },
@@ -1079,7 +1083,7 @@
   },
   {
    "t": "p",
-   "text": "**Compare three public resolvers.** If your router's answer is different from all three, your router is rewriting DNS. If one resolver differs, suspect that resolver, a stale cache, or a CDN that gives different answers by location.",
+   "text": "**Compare three public resolvers.** If your router's answer is different from all three, your router is rewriting DNS. If one resolver differs, suspect that resolver, a stale cache, or a **CDN**, a content delivery network that answers from a nearby site, giving different answers by location.",
    "line": 527
   },
   {

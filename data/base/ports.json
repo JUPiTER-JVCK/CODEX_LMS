@@ -16,7 +16,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "An IP address gets a packet to the right machine; a **port** gets it to the right program on that machine. Every service you run, every server you reach and every tool in this book that talks over a network is a story about ports. In this chapter you will list what is listening on your Mac, open and close ports yourself with `nc`, and learn the TCP states that `netstat` prints. Scanning a whole network comes later, in [Scanning with Nmap](#nmap).",
+   "text": "An IP address gets a packet to the right machine; a **port** gets it to the right program on that machine. [Reachability, Latency & Path](#net-reach) asked whether a machine answers. This chapter asks whether a program on that machine does. Every service you run, every server you reach and every tool in this book that talks over a network is a story about ports. In this chapter you will list what is listening on your Mac, open and close ports yourself with `nc`, and learn the TCP states that `netstat` prints. Scanning a whole network comes later, in [Scanning with Nmap](#nmap).",
    "line": 14
   },
   {
@@ -28,7 +28,7 @@
   },
   {
    "t": "p",
-   "text": "A **socket** is the endpoint a program uses to send and receive over the network. When a program asks the kernel for a socket, it chooses a protocol (TCP or UDP) and the kernel hands back a file descriptor, one more thing that is \"a file\" in Unix. A **port** is a 16-bit number (0 to 65535) that the kernel uses to route arriving data to the right socket.",
+   "text": "A **socket** is the endpoint a program uses to send and receive over the network. When a program asks the **kernel**, the core of the operating system, for a socket, it chooses a protocol (TCP or UDP) and the kernel hands back a **file descriptor**, a number that stands for an open file or socket, one more thing that is \"a file\" in Unix. A **port** is a 16-bit number (0 to 65535) that the kernel uses to route arriving data to the right socket.",
    "line": 21
   },
   {
@@ -52,7 +52,7 @@
   },
   {
    "t": "p",
-   "text": "IANA divides the 65536 ports into three ranges:",
+   "text": "**IANA**, the body that assigns protocol numbers, divides the 65536 ports into three ranges:",
    "line": 38
   },
   {
@@ -96,7 +96,7 @@
   },
   {
    "t": "p",
-   "text": "The **bind address** decides who can reach a server. It is the most important setting in any server's configuration and the reason [HTTP and TLS](#http) starts its test server with `--bind 127.0.0.1`.",
+   "text": "The **bind address** decides who can reach a server. It is the most important setting in any server's configuration. You used `--bind 127.0.0.1` in the exercise [Break each layer on purpose](#networks/networks-ex-break-each-layer-on-purpose), so that only this Mac could reach the test server.",
    "line": 51
   },
   {
@@ -190,7 +190,7 @@
     [
      "`SYN_RCVD`",
      "SYN arrived, SYN+ACK sent",
-     "many of these can mean a SYN flood or a slow client"
+     "many of these can mean a **SYN flood**, a flood of opening packets that never finish the handshake, or a slow client"
     ],
     [
      "`ESTABLISHED`",
@@ -233,7 +233,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "A host with nothing listening on a port replies to a SYN with a RST (\"connection refused\") immediately. A host behind a firewall that drops the packet sends nothing, and the client waits for a timeout. Those two behaviors, a fast refusal versus silence, are exactly what scanners use to tell **closed** from **filtered** ports, and what you see as the difference between `Connection refused` and `Operation timed out` in `nc`.",
+     "text": "A host with nothing listening on a port replies to a SYN with a RST (\"connection refused\") immediately. A host behind a firewall that drops the packet sends nothing, and the client waits for a time-out. Those two behaviours, a fast refusal versus silence, are exactly what scanners use to tell **closed** from **filtered** ports, and what you see as the difference between `Connection refused` and `Operation timed out` in `nc`.",
      "line": 1
     }
    ],
@@ -242,13 +242,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "UDP in one section",
+   "text": "UDP: datagrams without a handshake",
    "id": "udp",
    "line": 102
   },
   {
    "t": "p",
-   "text": "**UDP** has no connection, no handshake and no states. A program sends a datagram to an address and port and hopes. If nothing listens, the kernel typically answers with an ICMP \"port unreachable\", and that is the only feedback. Because UDP is fast and light, it carries DNS (53), DHCP (67/68), NTP time (123), mDNS/Bonjour (5353), many games, VoIP and QUIC (443, used by HTTP/3). In `netstat -an` a UDP socket has no state column; in `lsof` it appears as `UDP *:5353`.",
+   "text": "**UDP** has no connection, no handshake and no states. A program sends a **datagram**, one self-contained packet, to an address and port and hopes. If nothing listens, the kernel typically answers with an **ICMP** message, an internet control message, saying \"port unreachable\", and that is the only feedback. Because UDP is fast and light, it carries DNS (53), DHCP (67/68), NTP time (123), mDNS/Bonjour (5353), many games, VoIP and QUIC (443, used by HTTP/3). In `netstat -an` a UDP socket has no state column; in `lsof` it appears as `UDP *:5353`.",
    "line": 104
   },
   {
@@ -265,7 +265,7 @@
   },
   {
    "t": "p",
-   "text": "You will recognize the following from every network you work on. The table below is searchable; each row includes a ready-made `nc -zv` test.",
+   "text": "You will recognise the following from every network you work on. The table below is searchable; each row includes a ready-made `nc -zv` test.",
    "line": 110
   },
   {
@@ -638,7 +638,7 @@
   },
   {
    "t": "p",
-   "text": "Many programs you did not start are listening too. List them and decide which you recognize:",
+   "text": "Many programs you did not start are listening too. List them and decide which you recognise:",
    "line": 246
   },
   {
@@ -951,9 +951,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Other tools for the toolbox",
+   "text": "Other tools: telnet, socat, iperf3 and the Mac's firewall",
    "id": "others",
    "line": 543
+  },
+  {
+   "t": "p",
+   "text": "`telnet` opens a TCP connection and lets you type, which is useful when a guide or a device expects it; macOS needs Homebrew for it. `socat` connects any two data endpoints, such as a TCP port and your terminal. `iperf3` measures how much data two machines can push through a path. The cards are in [Other tools](#ports/ref-others)."
   },
   {
    "t": "h",

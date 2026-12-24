@@ -2,7 +2,7 @@ from more import *
 
 blocks = [
     P('HTTP/1.1 is a polite conversation: one question, one answer, next question. A page of today asks a hundred. This chapter follows the three attempts to make that fast. Each solves the main problem of its predecessor and thereby uncovers the next one. At the end stands a protocol that no longer uses TCP at all. On the way you meet two relatives that solve a different problem: WebSocket, for talking in both directions, and gRPC, for programs that talk to programs.'),
-    H2('The queue at the counter', 'http1'),
+    H2('HTTP/1.1 and head-of-line blocking: the queue at the counter', 'http1'),
     P('On one HTTP/1.1 connection, the second answer cannot start before the first has ended. If the first is a large picture, a tiny style sheet waits behind it. That is **head-of-line blocking**, and everybody who has stood behind a person with a full trolley knows it. Browsers helped themselves by opening six connections per site, and web developers by packing many files into one. Both were crutches.'),
     H2('HTTP/2: cut everything into slices', 'http2'),
     P('**HTTP/2** (2015) keeps the questions and answers as you know them from [HTTP and TLS](#http), and changes the packaging. Every message is cut into **frames**, each frame carries the number of its **stream**, and frames of different streams can be mixed on one connection.'),
@@ -42,7 +42,7 @@ blocks = [
     LAB('h2flow', 'Use up the credit of the connection with one stream. Another stream still has credit of its own and may not send.'),
     P('Servers and proxies that forget to refill the shared credit produce the strangest failures: everything works, and after exactly 65,535 bytes it stops.'),
     H2('What HTTP/2 could not fix', 'hol'),
-    P('All streams sit on **one** TCP connection, and TCP guarantees order. If one packet is lost, TCP holds back everything behind it, although it belongs to other streams that are complete. The queue at the counter is gone. The queue at the entrance has remained. On a poor mobile connection HTTP/2 can be slower than the six old connections.'),
+    P('All streams sit on **one** TCP connection, and TCP guarantees order ([Retransmission and SACK](#tcp/loss) showed how it keeps that order). If one packet is lost, TCP holds back everything behind it, although it belongs to other streams that are complete. The queue at the counter is gone. The queue at the entrance has remained. On a poor mobile connection HTTP/2 can be slower than the six old connections.'),
     P('TCP cannot be repaired for that. It lives in the kernels of billions of devices, and countless boxes in between check its header and drop what they do not know. So the new protocol was built on UDP, which everybody lets through and nobody understands, and almost everything in it was encrypted, so that no box in between can ever get used to it again.'),
     H2('QUIC', 'quic'),
     P('**QUIC** contains what TCP does (numbering, repeating, limiting) and what TLS does, in one protocol. The streams are part of it. A loss stops only the stream it hits.'),
@@ -62,8 +62,9 @@ blocks = [
     P('This is why the [idempotency](#http/methods) of a request matters even here. Good servers accept only harmless requests early and answer all others with `425 Too Early`.'),
     H3('The headers get small'),
     LAB('http3', 'Send the same headers twice and count the bytes. The second time only a few numbers remain.'),
+    P('That shrinking is **QPACK**, the header compression of HTTP/3: after the first request, a repeated header can be sent as a short number that both sides already know.'),
     P('How does a browser learn that a server speaks HTTP/3? It asks by TCP first, and the server mentions it in a header: `alt-svc: h3=":443"`. Or it is in the DNS already, in an `HTTPS` record. If UDP is blocked somewhere, the browser quietly returns to HTTP/2.'),
-    H2('When the server has something to say', 'websocket'),
+    H2('WebSocket and server-sent events: when the server has something to say', 'websocket'),
     P('In HTTP the client always begins. For a chat, a game or live prices, the server would like to. A **WebSocket** starts as an ordinary request and then changes its nature: from then on both sides may send at any time.'),
     LAB('websocket', 'Let the lab compute the answer to the challenge. Then build a frame and find the mask.'),
     EX('webp-ex-accept', 'Shake hands', 'py',
@@ -81,8 +82,7 @@ blocks = [
        hints=['Use the raw 20 bytes of the hash, not the hexadecimal text.', '`i % 4` selects the byte of the mask.'],
        starter='import base64, hashlib\n\ndef accept(key):\n    return key\n\ndef unmask(mask, data):\n    return data',
        check='assert accept("dGhlIHNhbXBsZSBub25jZQ==") == "s3pPLMBiTxaQ9kYGzzhZRbK+xOo="\nassert unmask(bytes.fromhex("37fa213d"), bytes.fromhex("7f9f4d5158")) == b"Hello"\nassert unmask(b"\\0\\0\\0\\0", b"abc") == b"abc"',
-       why='The answer proves that the server knows the protocol and did not merely repeat what it received. The mask is no encryption. It prevents a hostile page from sending bytes that an old proxy in between would take for an HTTP request.'),
-    P('Neither is encryption. The first only proves that the server understood what it was asked. The mask prevents a page from forcing bytes of its choice onto the wire, which once confused old proxies. The protection comes from `wss://`, that is, TLS.'),
+       why='The answer proves that the server knows the protocol and did not merely repeat what it received. The mask is no encryption. It prevents a hostile page from sending bytes that an old proxy in between would take for an HTTP request. The protection of the bytes themselves comes from `wss://`, that is, TLS.'),
     P('If only the server talks, there is something simpler: **server-sent events**. That is one HTTP answer that never ends, with a line per message. The browser reconnects by itself. Language models send their answers this way, see [AI APIs](#ai-apis).'),
     RUN('''
     def events(stream):
@@ -106,7 +106,7 @@ blocks = [
     P('JSON over HTTP is readable and generous with space. When services call each other thousands of times a second, many teams use **gRPC**. The interface is described in a file, code for both sides is generated from it, the data travel as Protocol Buffers, and HTTP/2 carries them.'),
     LAB('grpc', 'Fill in a request and see it become a few bytes. Look for the status: it comes at the very end, after the data.'),
     H3('Reading Protocol Buffers without the description'),
-    P('A message is a list of fields. Each starts with one number that contains two: the lowest three bits say how the value is stored, the rest is the number of the field. Names are not transmitted. They are in the interface file, which both sides have. You can take a message apart even without it.'),
+    P('A message is a list of fields. Each starts with one number that contains two: the lowest three bits say how the value is stored, the rest is the number of the field. Names are not transmitted. They are in the interface file, which both sides have. You can take a message apart even without it. The numbers themselves are **varints**, the variable-length integers of [Codes](#codes/framing).'),
     RUN('''
     def varint(data, at):
         value = shift = 0
@@ -138,14 +138,14 @@ blocks = [
     '''),
     P('The same message in JSON would be about three times as long. The price: without the interface file nobody knows what field 2 means.'),
     POSTER('protobuf', 'A small message taken apart: tag, length, value, and a message inside a message.'),
-    P('Errors in gRPC arrive with HTTP status 200, and the real result is in the trailer `grpc-status`. Monitoring that looks only at HTTP status codes sees no errors at all.'),
+    P('Errors in gRPC arrive with HTTP status 200, and the real result is in the **trailer** `grpc-status`, a header that comes after the body. Monitoring that looks only at HTTP status codes sees no errors at all.'),
     H2('Which one do I take?', 'choose'),
     TABLE(['You need', 'Take'], [
         ['pages, files, ordinary APIs', 'HTTP, and leave the version to the server and the client'],
         ['news from the server to the page', 'server-sent events'],
         ['both directions, many small messages', 'WebSocket'],
         ['services among themselves, a strict interface', 'gRPC'],
-        ['sound and pictures with the least delay', 'WebRTC, which goes directly between the devices'],
+        ['sound and pictures with the least delay', 'WebRTC, a browser protocol for live sound and pictures that goes directly between the devices'],
     ]),
     H2('Practice', 'practice'),
     CHECK('webp-check', 'Check your understanding',

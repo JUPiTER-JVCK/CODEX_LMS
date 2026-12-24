@@ -12,13 +12,13 @@
   "Follow a redirect chain and explain 301, 302, 303, 307 and 308 by what they do to the method",
   "Split one request's time into DNS, TCP, TLS, server wait and download with curl -w",
   "Read a certificate with openssl and check how many days it has left",
-  "Practice against a web server you run yourself, then against the public internet"
+  "Practise against a web server you run yourself, then against the public internet"
  ],
  "file": "15-http.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Almost every service you will touch speaks HTTP: web pages, JSON APIs, package registries, your router's admin page, the dashboard of your homelab. HTTP is a plain-text conversation on top of TCP, which makes it the easiest protocol to learn by typing it. In this chapter you will build a small web server of your own, talk to it with `curl` until every header makes sense, measure where the time goes in a request, and look inside the TLS certificates that turn `http` into `https`. You finish by writing `site-check`, a script that audits a list of sites.",
+   "text": "DNS has found the address. Almost every service you will touch speaks HTTP: web pages, JSON APIs, package registries, your router's admin page, the dashboard of your homelab. HTTP is a plain-text conversation on top of TCP, which makes it the easiest protocol to learn by typing it. In this chapter you will build a small web server of your own, talk to it with `curl` until every header makes sense, measure where the time goes in a request, and look inside the TLS certificates that turn `http` into `https`. You finish by writing `site-check`, a script that audits a list of sites.",
    "line": 14
   },
   {
@@ -28,7 +28,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Practice against **your own machine first**. A server on `127.0.0.1` cannot be rate limited, cannot ban you and never changes its answers while you learn. After that, `example.com` (reserved for documentation) and `api.github.com` (public, light use) are fine. Do not run load or `-P` parallel loops against sites you do not own, and never send other people's credentials anywhere.",
+     "text": "Practise against **your own machine first**. A server on `127.0.0.1` cannot be rate limited, cannot ban you and never changes its answers while you learn. After that, `example.com` (reserved for documentation) and `api.github.com` (public, light use) are fine. Do not run load or `-P` parallel loops against sites you do not own, and never send other people's credentials anywhere.",
      "line": 1
     }
    ],
@@ -119,7 +119,7 @@
   },
   {
    "t": "p",
-   "text": "**HTTP/2 and HTTP/3.** HTTP/2 (RFC 9113) keeps the same methods, headers and status codes but sends them as compressed binary frames, and multiplexes many requests over one TCP connection. HTTP/3 (RFC 9114) does the same over QUIC, which runs on UDP port 443 and folds TLS 1.3 into its own handshake. For your purposes the meaning of a request does not change, only how it travels. `curl -v` and `curl -w '%{http_version}'` tell you which one you got.",
+   "text": "**HTTP/2 and HTTP/3** keep the same methods, headers and status codes and change only how the messages travel. [HTTP/2, QUIC and HTTP/3](#webproto) is the home of that packaging. `curl -v` and `curl -w '%{http_version}'` tell you which version you got.",
    "line": 53
   },
   {
@@ -695,7 +695,7 @@
     ],
     [
      "`OPTIONS`",
-     "ask what is allowed (CORS preflight)",
+     "ask what is allowed (a CORS preflight, the browser asking whether a page from another site may call this one)",
      "yes",
      "yes",
      "no"
@@ -755,7 +755,7 @@
   },
   {
    "t": "p",
-   "text": "Two pairs are confused constantly. **401** means \"I do not know who you are\" (missing or bad credentials) and **403** means \"I know who you are and the answer is no\". **502** and **504** come from a proxy or load balancer in front of the real application: 502 means the upstream sent garbage or refused the connection, 504 means it took too long.",
+   "text": "Two pairs are confused constantly. **401** means \"I do not know who you are\" (missing or bad credentials) and **403** means \"I know who you are and the answer is no\". **502** and **504** come from a **reverse proxy** or **load balancer**, a server that stands in front of the real application and passes requests to it: 502 means the **upstream**, that application, sent garbage or refused the connection, 504 means it took too long.",
    "line": 338
   },
   {
@@ -781,7 +781,7 @@
   },
   {
    "t": "p",
-   "text": "Headers carry metadata in both directions. You do not need to memorize hundreds, only the ones that explain real behavior.",
+   "text": "Headers carry metadata in both directions. You do not need to memorise hundreds, only the ones that explain real behaviour.",
    "line": 352
   },
   {
@@ -815,7 +815,7 @@
     [
      "`Authorization`",
      "request",
-     "credentials: `Basic base64(user:pass)` or `Bearer TOKEN`"
+     "credentials: `Basic base64(user:pass)` or a **bearer token**, a secret string that stands for a logged-in client"
     ],
     [
      "`Cookie`",
@@ -1467,7 +1467,7 @@
   },
   {
    "t": "p",
-   "text": "The **SNI** (Server Name Indication) extension sends the hostname in clear text so the server can pick the right certificate when many sites share one IP. **ALPN** negotiates the application protocol in the same message, which is how `h2` (HTTP/2) is agreed. The key shares are an ephemeral Diffie-Hellman exchange: both sides combine them into the same secret key without ever sending it. Because the key is ephemeral, recording the traffic and stealing the server's key later does not decrypt it (**forward secrecy**). Everything after the handshake is encrypted and integrity-protected with a fast symmetric cipher.",
+   "text": "The **SNI** (Server Name Indication) extension sends the host name in clear text so the server can pick the right certificate when many sites share one IP. **ALPN** negotiates the application protocol in the same message, which is how `h2` (HTTP/2) is agreed. The **key shares** are public values of an ephemeral Diffie-Hellman exchange: both sides combine them into the same **shared secret** without ever sending that secret. Because the key is ephemeral, recording the traffic and stealing the server's key later does not decrypt it (**forward secrecy**). Everything after the handshake is encrypted and integrity-protected with a fast symmetric cipher.",
    "line": 624
   },
   {
@@ -1483,7 +1483,7 @@
   },
   {
    "t": "p",
-   "text": "A **certificate** binds a public key to one or more names, and a **certificate authority** (CA) signs it. A client accepts it only when four checks pass: the chain, the host name, the dates (`notBefore` and `notAfter`) and the proof that the server holds the private key. [TLS in one page](#networks/tls-in-one-page) explains them. The host name must stand in the **Subject Alternative Name** list of the certificate. The old `CN` field is not used for this.",
+   "text": "A **certificate** binds a public key to one or more names, and a **certificate authority** (CA) signs it. A client accepts it only when four checks pass: the chain, the host name, the dates (`notBefore` and `notAfter`) and the proof that the server holds the **private key**, the secret half of the key pair: it makes a **signature**, a value only that key can produce, which the client checks with the public key in the certificate. [TLS in one page](#networks/tls-in-one-page) explains them. The host name must stand in the **Subject Alternative Name** list of the certificate. The old `CN` field is not used for this.",
    "line": 628
   },
   {
@@ -1920,7 +1920,7 @@
   },
   {
    "t": "p",
-   "text": "Because HTTP is text, a generic TCP tool can be a web client. `nc` (netcat) opens a socket and moves bytes; you supply the request. `printf` writes the exact bytes including the CRLF line endings, and `Connection: close` asks the server to hang up after replying so `nc` exits.",
+   "text": "Because HTTP is text, a generic TCP tool can be a web client. `nc` (netcat) opens a socket and moves bytes; you used it in [Ports and Sockets](#ports/nc), and here you supply the request. `printf` writes the exact bytes including the CRLF line endings, and `Connection: close` asks the server to hang up after replying so `nc` exits.",
    "line": 772
   },
   {
@@ -1969,7 +1969,7 @@
   },
   {
    "t": "p",
-   "text": "The ending matters: the final `\\r\\n` of `\\r\\n\\r\\n` at the end of the request is the blank line that finishes the headers. Leave it out and the server waits for more. [Ports and Sockets](#ports) covers `nc` in depth.",
+   "text": "The ending matters: the final `\\r\\n` of `\\r\\n\\r\\n` at the end of the request is the blank line that finishes the headers. Leave it out and the server waits for more.",
    "line": 796
   },
   {
