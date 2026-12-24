@@ -296,7 +296,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "When you paste several lines into zsh, a trailing comment such as `ls  # list files` fails with `ls: #: No such file or directory` (and the same for `list` and `files`), because zsh does not treat `#` as a comment character in an *interactive* session unless you ask it to (`setopt INTERACTIVE_COMMENTS`), so the words are passed to `ls` as arguments. A line that *starts* with `#` gives `zsh: command not found: #`. The copyable blocks in this book avoid trailing comments for that reason. Script files, which you create with the `file` blocks, can contain comments freely.",
+     "text": "When you paste several lines into zsh, a trailing comment such as `ls  # list files` fails with `ls: #: No such file or directory` (and the same for `list` and `files`), because zsh does not treat `#` as a comment character in an *interactive* session unless you ask it to (`setopt INTERACTIVE_COMMENTS`), so the words are passed to `ls` as arguments. A line that *starts* with `#` gives `zsh: command not found: #`. Some copyable blocks in this book have such a comment at the end of a line. Run `setopt INTERACTIVE_COMMENTS` once in the window before you paste them, or leave the comment out. Script files, which you create with the `file` blocks, can contain comments freely.",
      "line": 1
     }
    ],

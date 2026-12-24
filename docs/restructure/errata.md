@@ -55,7 +55,7 @@ The exercise, command or project step fails, or it cannot reach the result that 
 
 | No. | Chapter and section | What looks wrong | Answer |
 | --- | --- | --- | --- |
-| E034 | `welcome/legend`, gotcha "Comments and pasted text" | "The copyable blocks in this book avoid trailing comments for that reason." 106 lines in copyable `sh` blocks have one, 47 of them in `fixes`. In `py-start/venv` for example: `python3 -m pip freeze > requirements.txt # exact versions of everything installed`. The Copy button does not remove them. Counted in the sources. The box is locked, so either the blocks change or Gotti approves another sentence. | |
+| E034 | `welcome/legend`, gotcha "Comments and pasted text" | "The copyable blocks in this book avoid trailing comments for that reason." 106 lines in copyable `sh` blocks have one, 47 of them in `fixes`. In `py-start/venv` for example: `python3 -m pip freeze > requirements.txt # exact versions of everything installed`. The Copy button does not remove them. Counted in the sources. The box is locked, so either the blocks change or Gotti approves another sentence. | Fixed 24 December 2026. The locked box says what Gotti approved; the comments stay in the blocks. |
 | E035 | `welcome/legend` | "Checkpoint \| Four to eight questions with explanations". 13 checkpoints have three questions, 4 have nine. Counted. | Fixed 24 December 2026. |
 | E036 | `welcome/rules` | `echo rm /etc/ho*` prints `rm /etc/hosts`, "a single argument". The output is from the simulator. A real Mac also has `/etc/hosts.equiv`, so two names would appear. From memory, not looked up. | Fixed 24 December 2026. |
 | E037 | `setup/shelf` | "`bat` \| `cat` with syntax highlighting \| [Files and permissions](#files)". `files` never uses `bat`. Outside `setup` it appears only in `system` (the same install line) and in `itp-binary`. Searched in the sources. | Fixed 24 December 2026. |
@@ -564,4 +564,4 @@ The rows above keep the address they were found at. This is where they stand now
 - **E060:** corrected in `code-loops/bit`. The locked box says what Gotti approved on 24 December 2026.
 - **All others:** the column "Answer" of each row says what was done. Fixed: E002, E003, E028, E032, E035 to E037, E039 to E041, E044, E049 to E057, E061 to E070, E072 to E074, E336, E340 to E347, and E348 with a wording that Gotti has not seen. E269 is fixed in `system` only.
 - **New in this wave:** E366 to E411. PR 55 used the numbers E340 to E348, which stand above now.
-- **Open for Gotti:** E034 and one link title (both in `locked-changes.md`), E369, E371, E377, E378, E385, E396, E399, E400, E408, E409.
+- **Open for Gotti:** one link title in `setup` (in `locked-changes.md`), E369, E371, E377, E378, E385, E396, E399, E400, E408, E409.
