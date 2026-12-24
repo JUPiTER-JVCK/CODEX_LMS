@@ -2444,7 +2444,7 @@
     }
    ],
    "gotchas": [
-    "`sort -n` on `10.0.0.5` reads only the leading `10`. Sorting addresses needs the four-key form above.",
+    "`sort -n` on `10.0.0.5` reads only the leading `10.0`, as a decimal number. Sorting addresses needs the four-key form above.",
     "`sort file > file` empties the file first. Use `sort -o file file`."
    ],
    "notes": [],
