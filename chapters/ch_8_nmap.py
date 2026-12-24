@@ -365,7 +365,7 @@ blocks = [
     UL('**Everything `filtered`, host is up:** a default-deny firewall that drops silently. Good, and slow to scan.',
        '**Everything `closed`:** no firewall in the path; every port answers with a reset. The host is fully visible, only no service is running.',
        '**Some `open`, the rest `filtered`:** a firewall that allows specific services. Check that every allowed port is meant to be.',
-       '**`unfiltered` in an ACK scan (`-sA`):** your packets reach the host, so no firewall blocks ACKs there. A stateful firewall instead shows `filtered`.'),
+       '**`unfiltered` in an ACK scan (`-sA`):** your packets reach the host, so no firewall blocks ACKs there. A stateful firewall, one that remembers which connections it has already allowed, instead shows `filtered`.'),
     P('''Nmap also has options that change how packets look: fragmenting them, setting the source port, adding decoy sources, sending bad checksums, slowing the scan. They exist so that you can **test whether your own firewall and detection do their job**, and
     knowing what each does tells you what to expect from a defender\'s view. None of them makes an unauthorised scan acceptable, and modern firewalls and intrusion detection systems recognise all of them.'''),
     TABLE(['Option', 'What it does', 'What it tests on your own network'], [
@@ -378,7 +378,7 @@ blocks = [
         ['`--spoof-mac`', 'uses a different MAC on a local scan', 'MAC-based controls, such as port security or a MAC allow list'],
     ], 'Options for testing your firewall'),
 
-    H2('Seeing a scan from the other side', 'defender'),
+    H2('Detecting a scan: the view from the other side', 'defender'),
     P('''A scan leaves traces in three places: the logs of the services it touched, the firewall\'s logs and a packet capture. Knowing the traces helps you detect scans, and it tells you what *your own* scans look like to anyone watching.'''),
     P('''**Service logs.** A connect scan or `-sV` opens real connections, so programs see them. A scan of SSH leaves lines such as `Did not receive identification string from 192.168.1.23 port 56310` in the SSH log, and a scan of a web server leaves requests for `/` or no request at all,
     only connections that opened and closed. A banner grab that never speaks looks the same.'''),
@@ -410,15 +410,22 @@ blocks = [
         sudo nmap -sn -n -oA inventory-$(date +%F) 192.168.1.0/24
         grep -h "Status: Up" inventory-*.gnmap | awk '{print $2}' | sort -u
     '''),
-    P('''**A weekly baseline with a diff.** Save this as `~/scans/baseline.sh`, make it executable with `chmod +x`, and schedule it with `cron` or a launchd agent. It scans, compares with the last run and leaves a file only when something changed:'''),
+    P('''**A weekly baseline with a diff.** Save this as `~/scans/baseline.sh`, make it executable with `chmod +x`, and schedule it with `cron` or a launchd agent. It scans, compares with the last run and keeps a file only when `ndiff` exits with status 1:'''),
     FILE('baseline.sh', '''
         #!/bin/zsh
         cd ~/scans || exit 1
         stamp=$(date +%Y%m%d-%H%M)
         nmap -n --open -oX "$stamp.xml" 192.168.1.0/24 > /dev/null
         if [ -f latest.xml ]; then
-            ndiff latest.xml "$stamp.xml" > "$stamp.diff" || echo "changes found: see $stamp.diff"
-            [ -s "$stamp.diff" ] || rm -f "$stamp.diff"
+            ndiff latest.xml "$stamp.xml" > "$stamp.diff"
+            rc=$?
+            if [ "$rc" -eq 0 ]; then
+                rm -f "$stamp.diff"
+            elif [ "$rc" -eq 1 ]; then
+                echo "changes found: see $stamp.diff"
+            else
+                echo "ndiff failed with status $rc" >&2
+            fi
         fi
         ln -sf "$stamp.xml" latest.xml
     '''),
@@ -428,6 +435,9 @@ blocks = [
        '**A fragile device:** `nmap -T2 --max-rate 50 --max-retries 1 -p 1-1024 192.168.1.70`',
        '**Debug a strange result:** `sudo nmap -Pn -n -p 22 --packet-trace --reason HOST`, then repeat it with Wireshark running',
        '**Check from outside:** scan your home IP from a machine on another network (a phone hotspot is enough for one port) to see what the Internet sees, and compare with the LAN view'),
+    *BLOCKS('nmap-pipes'),
+
+    H2('Common mistakes', 'mistakes'),
     P('''**Mistakes that waste an afternoon:**'''),
     UL('**Scanning only the default ports** and calling the host "clean": a service on port 2222 or 8888 is invisible.',
        '**Reading `filtered` as closed or safe.** It means "I could not tell": the service may still run behind the firewall.',
@@ -438,8 +448,6 @@ blocks = [
        '**Forgetting `-n`:** nmap stops to look up names.',
        '**Comparing scans made with different options,** then wondering why the network "changed".',
        '**Never writing down scope.** The one scan that goes wrong will be the one you cannot justify.'),
-
-    *BLOCKS('nmap-pipes'),
 
     H2('Practice', 'practice'),
     EX('nmap-ex-pick-the-scan', 'Pick the scan', 'think',
@@ -686,11 +694,15 @@ grep -c "^22/tcp" scan.txt''',
             H3('7. Stretch goals'),
             UL('Add a dashboard that shows the exposure map for your own network, one row per host.', 'Scan your public address from a different network and compare the Internet\'s view with the LAN\'s.',
                'Write a small detector for your own capture files that flags a source touching more than 20 destination ports in two seconds (see [the Wireshark chapter](#wireshark)).')),
+    H2('Try it in the practice terminal', 'sim'),
+    P('''The simulator has a canned LAN and the saved `scan.txt`. Its `nmap` answers for the lab hosts, so you can practise the pipelines from this chapter on real-looking data: list live hosts, count open ports and reshape the output with `awk`. Start with
+    `nmap -sn 192.168.1.0/24` and `nmap 192.168.1.60`.'''),
+    WIDGET('sim', cwd='~/lab', chapter='nmap'),
     H2('See it for real: scan your own network', 'real'),
-    P('''Everything above can be run for real. Scan only your own network, or `scanme.nmap.org` (the Nmap project invites light scans there, read its page first). Never scan an office, a school, a neighbour or an address you do not control. Your network range is your address with the last number replaced by `0/24`; `ipconfig getifaddr en0` prints the address.'''),
+    P('''The steps in this section can be run for real. Scan only your own network, or `scanme.nmap.org` (the Nmap project invites light scans there, read its page first). Never scan an office, a school, a neighbour or an address you do not control. Your network range is your address with the last number replaced by `0/24`; `ipconfig getifaddr en0` prints the address.'''),
     H3('1. Find what is alive'),
-    SH('nmap -sn 192.168.1.0/24'),
-    P('''Host discovery only, no ports. On your own network it uses ARP, which a host firewall cannot block. How many hosts are up, and is there one you do not recognise?'''),
+    SH('sudo nmap -sn 192.168.1.0/24'),
+    P('''Host discovery only, no ports. As root on your own network it uses ARP, which a host firewall cannot block. Without `sudo` it opens TCP connections to ports 80 and 443 instead. How many hosts are up, and is there one you do not recognise?'''),
     H3('2. Scan one host'),
     P('Start with your own Mac.'),
     *BLOCKS('nmap-self-scan'),
@@ -706,10 +718,6 @@ grep -c "^22/tcp" scan.txt''',
     P('''`ndiff` lists hosts and ports that appeared or disappeared: how a defender notices a new device or a newly opened port.'''),
     CALLOUT('try', 'If it does not work', '''`command not found`: run `brew install nmap` and open a new Terminal tab. Every port `filtered`: the host blocks probes, so add `-Pn` and expect a slow scan. "requires root privileges": use `sudo`, or keep the default connect scan. Your router's log may show the scan; that is the defender's view from this chapter.'''),
 
-    H2('Try it in the practice terminal', 'sim'),
-    P('''The simulator has a canned LAN and the saved `scan.txt`. Its `nmap` answers for the lab hosts, so you can practise the pipelines from this chapter on real-looking data: list live hosts, count open ports and reshape the output with `awk`. Start with
-    `nmap -sn 192.168.1.0/24` and `nmap 192.168.1.60`.'''),
-    WIDGET('sim', cwd='~/lab', chapter='nmap'),
     H2('Key terms and what comes next', 'next'),
     P('''Next: [Remote Access with SSH](#ssh) logs in to the service that nmap finds on almost every server. For the web servers it finds, [Web Studio](#httpclient) asks the questions at the HTTP level: what they return and which certificate they present, and [Site Explorer](#httpclient-explore) asks which paths they publish. [Defending Your Mac and Servers](#defend) turns what you found into hardening, and the [Cisco IOS Cheat Sheet](#cisco) shows the router and switch side of filtering and ACLs. To go deeper, read the Nmap Network Scanning book and the NSE documentation at nmap.org, and compare nmap\'s results
     with a second tool (for example `masscan` for speed, or `rustscan`) on a network you own.'''),
@@ -744,4 +752,12 @@ CHAPTER = chapter('nmap', 'Scanning with Nmap',
                    'Keep results in every format, parse them with awk or Python, and diff two scans to find change',
                    'Recognise a scan in a capture and in logs, and say what it tells the defender',
                    'Build lan-inventory, a script that turns your LAN into a CSV of hosts and services'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-2-nmap.gm', section='Tools and hardening')
+                  blocks, terms, level='intermediate', part='proj', file='43p-2-nmap.gm', section='Tools and hardening',
+                  needs=['ports', 'wireshark', 'addressing'],
+                  summary=[
+                      'Scan only networks you own or have written permission to test. Write down the scope first.',
+                      'nmap first decides which hosts are alive, then classifies each port as open, closed, filtered or one of the uncertain states.',
+                      'Without root it uses a connect scan. With sudo it can send SYN, UDP and ARP probes.',
+                      'Keep XML results and compare them with ndiff, using the exit status: 0 means the hosts and ports match.',
+                      'A scan is visible in service logs, firewall logs and a capture. The same traces tell you what your own scans look like.',
+                  ])

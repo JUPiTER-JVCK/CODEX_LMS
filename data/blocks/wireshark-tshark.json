@@ -4,7 +4,7 @@
   "name": "tshark",
   "cat": "net-capture",
   "os": "brew:wireshark",
-  "sum": "Wireshark's command-line packet analyzer: capture, decode, filter and print chosen fields, ready for pipes.",
+  "sum": "Wireshark's command-line packet analyser: capture, decode, filter and print chosen fields, ready for pipes.",
   "syntax": "tshark [-i iface] [-f 'capture filter'] [-r file] [-Y 'display filter'] [-T fields -e field ...] [-c N] [-w file] [-q -z stat]",
   "how": [
    {
