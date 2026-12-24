@@ -481,274 +481,6 @@
    "line": 281
   },
   {
-   "t": "cmd",
-   "name": "xxd",
-   "cat": "view",
-   "os": "mac",
-   "sum": "Make a hex dump of a file or of standard input, or turn a hex dump back into bytes.",
-   "syntax": "xxd [-b] [-c cols] [-g bytes] [-l len] [-s offset] [-p] [-r] [-u] [file]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`xxd` reads bytes and prints them in rows: an offset, the bytes in hexadecimal grouped in pairs, and on the right the same bytes as ASCII, with `.` standing for anything unprintable. Because it shows ASCII beside the hex, you can find text inside binary data at a glance.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Plain mode (`-p`) prints only hex with no offsets or ASCII, and `-r` reverses a dump back into raw bytes, so `xxd -p` and `xxd -r -p` convert in both directions. This is a convenient way to type binary data on the command line.",
-     "line": 3
-    },
-    {
-     "t": "p",
-     "text": "It answers \"what bytes are really in this file?\", for example when invisible characters such as carriage returns or a byte-order mark break a script.",
-     "line": 5
-    }
-   ],
-   "tags": [
-    "hex",
-    "binary"
-   ],
-   "see": [
-    "od",
-    "hexdump",
-    "strings"
-   ],
-   "flags": [
-    {
-     "f": "-p",
-     "d": "Plain hex with no offsets or ASCII column (also called a postscript dump)."
-    },
-    {
-     "f": "-r",
-     "d": "Reverse: read a hex dump and write the bytes. With `-p` the input is plain hex."
-    },
-    {
-     "f": "-l N",
-     "d": "Stop after N bytes."
-    },
-    {
-     "f": "-s N",
-     "d": "Start at byte offset N (negative values count from the end)."
-    },
-    {
-     "f": "-c N",
-     "d": "Show N bytes per row (default 16)."
-    },
-    {
-     "f": "-g N",
-     "d": "Group N bytes between spaces (default 2; `-g 1` puts a space between every byte)."
-    },
-    {
-     "f": "-b",
-     "d": "Show bits (binary digits) instead of hex."
-    },
-    {
-     "f": "-u",
-     "d": "Use upper-case hex digits."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Dump a short string",
-     "code": "printf 'Hello' | xxd",
-     "out": "00000000: 4865 6c6c 6f                             Hello",
-     "anat": null,
-     "line": 300
-    },
-    {
-     "kind": "ex",
-     "desc": "See the newline that echo adds",
-     "code": "echo Hello | xxd",
-     "out": "00000000: 4865 6c6c 6f0a                           Hello.",
-     "anat": null,
-     "line": 304
-    },
-    {
-     "kind": "pipe",
-     "desc": "Turn hex back into text",
-     "code": "echo 48656c6c6f | xxd -r -p",
-     "out": "",
-     "anat": null,
-     "line": 308
-    },
-    {
-     "kind": "pipe",
-     "desc": "Look at the first 32 bytes of a file one byte per group",
-     "code": "head -c 32 {{file}} | xxd -g 1",
-     "out": "",
-     "anat": null,
-     "line": 310
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show the bits of one character",
-     "code": "printf 'A' | xxd -b",
-     "out": "",
-     "anat": null,
-     "line": 312
-    }
-   ],
-   "gotchas": [
-    "`echo` appends a newline (`0a`), so `echo Hello | xxd` shows six bytes. Use `printf 'Hello'` or `echo -n` for exactly five."
-   ],
-   "notes": [],
-   "line": 283
-  },
-  {
-   "t": "cmd",
-   "name": "od",
-   "cat": "view",
-   "os": "mac",
-   "sum": "Dump a file in octal, hexadecimal, decimal or character form.",
-   "syntax": "od [-A base] [-t type] [-c] [-j skip] [-N count] [-v] [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`od` (\"octal dump\") is the oldest dump tool and the most flexible. `-t` chooses how each unit is shown: `x1` is hex bytes, `u1` is unsigned decimal bytes, `o1` is octal bytes, and `-c` shows characters with C-style escapes such as `\\n`. `-A` chooses how offsets are shown (`x` for hex, `d` for decimal, `n` for none), and `-An` is what makes `od` ideal for feeding plain numbers to other tools.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "octal",
-    "dump"
-   ],
-   "see": [
-    "xxd",
-    "hexdump"
-   ],
-   "flags": [
-    {
-     "f": "-A x",
-     "d": "Print offsets in hex (`d` decimal, `o` octal, `n` none)."
-    },
-    {
-     "f": "-t x1",
-     "d": "Show each byte as 2-digit hex (`u1` unsigned decimal, `o1` octal)."
-    },
-    {
-     "f": "-c",
-     "d": "Show each byte as a character or escape (`\\n`, `\\0`)."
-    },
-    {
-     "f": "-N n",
-     "d": "Read only n bytes."
-    },
-    {
-     "f": "-j n",
-     "d": "Skip n bytes first."
-    },
-    {
-     "f": "-v",
-     "d": "Do not collapse repeated rows into `*`."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Hex bytes with a hex offset column",
-     "code": "printf 'Hello\\n' | od -A x -t x1",
-     "out": "0000000    48  65  6c  6c  6f  0a\n0000006",
-     "anat": null,
-     "line": 331
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print a string's byte values as plain decimal numbers",
-     "code": "printf 'ABC' | od -An -tu1",
-     "out": "",
-     "anat": null,
-     "line": 336
-    },
-    {
-     "kind": "pipe",
-     "desc": "Sum the byte values of a string",
-     "code": "printf 'ABC' | od -An -tu1 | tr -s ' ' '\\n' | awk '{s += $1} END {print s}'",
-     "out": "",
-     "anat": null,
-     "line": 338
-    }
-   ],
-   "gotchas": [
-    "Without `-v`, `od` replaces identical consecutive rows with a lone `*`. That is easy to miss when counting bytes.",
-    "GNU `od` (Linux) accepts a `z` suffix for an ASCII column; the BSD `od` on macOS does not. Use `xxd` or `hexdump -C` for a combined view."
-   ],
-   "notes": [],
-   "line": 318
-  },
-  {
-   "t": "cmd",
-   "name": "hexdump",
-   "cat": "view",
-   "os": "mac",
-   "sum": "Print a file in hexadecimal with `-C`, the canonical hex plus ASCII layout.",
-   "syntax": "hexdump [-C] [-n length] [-s offset] [-v] [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "The BSD `hexdump` shipped with macOS prints 16 bytes per row. Without options it uses an old 16-bit word format that is hard to read on little-endian machines, so almost everyone uses `-C`, which shows an offset, two groups of eight bytes and an ASCII column between bars. The final line is the total length in hex.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "hex",
-    "canonical"
-   ],
-   "see": [
-    "xxd",
-    "od"
-   ],
-   "flags": [
-    {
-     "f": "-C",
-     "d": "Canonical format: offset, hex bytes, ASCII."
-    },
-    {
-     "f": "-n N",
-     "d": "Dump only N bytes."
-    },
-    {
-     "f": "-s N",
-     "d": "Skip N bytes from the start."
-    },
-    {
-     "f": "-v",
-     "d": "Show repeated rows instead of collapsing them with `*`."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Canonical dump of a short string",
-     "code": "printf 'Hello\\n' | hexdump -C",
-     "out": "00000000  48 65 6c 6c 6f 0a                                 |Hello.|\n00000006",
-     "anat": null,
-     "line": 356
-    },
-    {
-     "kind": "pipe",
-     "desc": "Dump just the first 16 bytes of the log",
-     "code": "head -c 16 {{logfile}} | hexdump -C",
-     "out": "",
-     "anat": null,
-     "line": 361
-    },
-    {
-     "kind": "pipe",
-     "desc": "Read how many bytes a command produced, in hex, from the last line",
-     "code": "ls -l | hexdump -C | tail -1",
-     "out": "",
-     "anat": null,
-     "line": 363
-    }
-   ],
-   "gotchas": [
-    "The default format without `-C` prints 16-bit little-endian words, so the bytes of `Hello` appear as `6548 6c6c 006f`. Use `-C` to see them in file order."
-   ],
-   "notes": [],
-   "line": 345
-  },
-  {
    "t": "anatomy",
    "title": "Base notation inside zsh arithmetic",
    "tokens": [
@@ -774,309 +506,6 @@
     }
    ],
    "line": 369
-  },
-  {
-   "t": "cmd",
-   "name": "printf (numbers)",
-   "cat": "shell",
-   "os": "mac",
-   "sum": "Print formatted text, which makes it the dependable tool for converting numbers between bases.",
-   "syntax": "printf format [argument ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`printf` fills conversion specifications in its format string with its arguments. For numbers, `%d` prints decimal, `%x` and `%X` print hex (lower and upper case), `%o` prints octal, and a width such as `%08d` pads with zeros. Arguments that start with `0x` are read as hex, so `printf '%d\\n' 0xff` prints 255. A leading `0` means octal in bash and in `/usr/bin/printf`, but zsh's builtin `printf` reads `010` as decimal 10 unless the `OCTAL_ZEROES` option is set. Unlike `echo`, it adds no newline and interprets backslash escapes in the format the same way everywhere, including `\\x41` for a byte.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "zsh also does base conversion inside arithmetic: `$(( 16#ff ))` reads hex, `$(( 2#101 ))` reads binary, and `$(( [##16] 255 ))` prints in hex.",
-     "line": 3
-    }
-   ],
-   "tags": [],
-   "see": [
-    "bc",
-    "xxd"
-   ],
-   "flags": [
-    {
-     "f": "%d",
-     "d": "Signed decimal integer."
-    },
-    {
-     "f": "%x, %X",
-     "d": "Hex, lower or upper case."
-    },
-    {
-     "f": "%o",
-     "d": "Octal."
-    },
-    {
-     "f": "%08.3f",
-     "d": "A float with width 8, 3 decimals, zero padded."
-    },
-    {
-     "f": "%s",
-     "d": "A string."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Decimal to hex and hex to decimal",
-     "code": "printf '%x\\n' 255\nprintf '%d\\n' 0xff",
-     "out": "ff\n255",
-     "anat": null,
-     "line": 391
-    },
-    {
-     "kind": "ex",
-     "desc": "Write the bytes of Hello using hex escapes",
-     "code": "printf '\\x48\\x65\\x6c\\x6c\\x6f\\n'",
-     "out": "",
-     "anat": null,
-     "line": 397
-    },
-    {
-     "kind": "pipe",
-     "desc": "Convert a list of decimal octets to hex",
-     "code": "echo 192 168 1 23 | xargs printf '%02x '",
-     "out": "",
-     "anat": null,
-     "line": 399
-    },
-    {
-     "kind": "pipe",
-     "desc": "Turn a binary number into decimal and back in zsh",
-     "code": "echo $(( 2#11001010 )) $(( [##2] 202 ))",
-     "out": "",
-     "anat": null,
-     "line": 401
-    }
-   ],
-   "gotchas": [
-    "`printf '%d' 0xff` works only because the shell's `printf` understands the prefix. Python's `int(\"0xff\")` raises `ValueError`; pass a base: `int(\"0xff\", 16)`, or `int(\"0xff\", 0)` to honour the prefix."
-   ],
-   "notes": [],
-   "line": 377,
-   "id": "printf-numbers"
-  },
-  {
-   "t": "cmd",
-   "name": "bc",
-   "cat": "text",
-   "os": "mac",
-   "sum": "An arbitrary-precision calculator that reads expressions from stdin and converts between bases.",
-   "syntax": "bc [-l] [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`bc` evaluates expressions line by line. `ibase` sets the base used for input and `obase` the base used for output, which makes it a quick converter: set `obase=2`, type a decimal number, and read the binary. `scale=N` sets the number of decimal places for division, because `bc` does integer division by default. `-l` loads a math library and sets `scale` to 20.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "printf",
-    "xxd"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Decimal to binary",
-     "code": "echo 'obase=2; 202' | bc",
-     "out": "11001010",
-     "anat": null,
-     "line": 413
-    },
-    {
-     "kind": "ex",
-     "desc": "Hex to decimal (use upper-case digits)",
-     "code": "echo 'ibase=16; CA' | bc",
-     "out": "202",
-     "anat": null,
-     "line": 417
-    },
-    {
-     "kind": "pipe",
-     "desc": "Divide with three decimal places",
-     "code": "echo 'scale=3; 10/3' | bc",
-     "out": "",
-     "anat": null,
-     "line": 421
-    },
-    {
-     "kind": "pipe",
-     "desc": "Convert every number from a file to binary",
-     "code": "awk '{print \"obase=2;\" $1}' {{file}} | bc",
-     "out": "",
-     "anat": null,
-     "line": 423
-    }
-   ],
-   "gotchas": [
-    "Set `obase` before `ibase`. After `ibase=16`, the digits `10` mean sixteen, so `ibase=16; obase=10` sets the output base to 16 and does nothing visible.",
-    "Hex digits must be upper case in `bc`; `ibase=16; ca` is read as variables, not as a number."
-   ],
-   "notes": [],
-   "line": 407
-  },
-  {
-   "t": "cmd",
-   "name": "strings",
-   "cat": "view",
-   "os": "mac",
-   "sum": "Print the runs of printable characters found inside a binary file.",
-   "syntax": "strings [-a] [-n number] [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`strings` scans a file for sequences of at least four printable ASCII characters (the default minimum) and prints each on its own line. It is a quick way to find text hidden in a binary: error messages, URLs, host names, version numbers. Because it only reads, it is safe to point at anything.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "file",
-    "xxd"
-   ],
-   "flags": [
-    {
-     "f": "-n N",
-     "d": "Minimum length of a string to print (default 4)."
-    },
-    {
-     "f": "-a",
-     "d": "Scan the whole file instead of only the data sections of an executable."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Extract the text from a small binary blob",
-     "code": "printf 'ID\\0\\0\\0config=prod\\0\\377\\376host=db1\\0' > blob.bin\nstrings blob.bin",
-     "out": "config=prod\nhost=db1",
-     "anat": null,
-     "line": 438
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show only the values after the equals sign",
-     "code": "strings blob.bin | cut -d= -f2",
-     "out": "",
-     "anat": null,
-     "line": 444
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find which URLs are baked into a program",
-     "code": "strings -a {{path}} | grep -E 'https?://' | sort -u",
-     "out": "",
-     "anat": null,
-     "line": 446
-    }
-   ],
-   "gotchas": [
-    "A shorter minimum (`-n 2`) finds more, and much more noise."
-   ],
-   "notes": [],
-   "line": 430
-  },
-  {
-   "t": "cmd",
-   "name": "file",
-   "cat": "files",
-   "os": "mac",
-   "sum": "Identify what kind of data a file contains by examining its contents, not its name.",
-   "syntax": "file [-b] [-I] [-L] [--mime-type] file ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "`file` compares the start of a file against a database of signatures called magic numbers (for example `#!` at the start of a script, or the Mach-O header at the start of a macOS program) and falls back to examining whether the bytes look like text. A file named `photo.jpg` that holds a script is reported as a script. The extension is only a hint to humans and to Finder.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`-b` leaves the file name out of the output, and `-I` prints the MIME type with the encoding (`text/plain; charset=us-ascii`).",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "inspect"
-   ],
-   "see": [
-    "strings",
-    "xxd",
-    "stat"
-   ],
-   "flags": [
-    {
-     "f": "-b",
-     "d": "Brief: omit the file name from the output."
-    },
-    {
-     "f": "-L",
-     "d": "Follow symbolic links."
-    },
-    {
-     "f": "--mime-type",
-     "d": "Print only the MIME type, such as `text/plain`."
-    },
-    {
-     "f": "-I",
-     "d": "Print MIME type and encoding."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Identify a lab file",
-     "code": "file ~/lab/README.txt",
-     "out": "/Users/you/lab/README.txt: ASCII text",
-     "anat": null,
-     "line": 462
-    },
-    {
-     "kind": "ex",
-     "desc": "Identify a program",
-     "code": "file /bin/ls",
-     "out": "/bin/ls: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64e:Mach-O 64-bit executable arm64e]",
-     "anat": null,
-     "line": 466
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count files by type in a folder",
-     "code": "file -b ~/lab/* | sort | uniq -c | sort -rn",
-     "out": "",
-     "anat": null,
-     "line": 470
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show the MIME type of every file in the lab",
-     "code": "file --mime-type ~/lab/*.txt ~/lab/*.log | awk -F': ' '{print $2}' | sort | uniq -c",
-     "out": "",
-     "anat": null,
-     "line": 472
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find the compiled (Mach-O) programs in /usr/bin",
-     "code": "file /usr/bin/* | grep 'Mach-O' | head -3",
-     "out": "",
-     "anat": null,
-     "line": 474
-    }
-   ],
-   "gotchas": [
-    "Output wording differs between `file` versions, so match loosely (`grep -i text`) instead of comparing whole strings."
-   ],
-   "notes": [],
-   "line": 452,
-   "id": "file-cmd"
   },
   {
    "t": "callout",
@@ -1625,6 +1054,593 @@
     }
    ],
    "line": 984
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "All of this chapter's cards. They are for looking a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Looking at bytes",
+   "id": "ref-tools"
+  },
+  {
+   "t": "cmd",
+   "name": "xxd",
+   "cat": "view",
+   "os": "mac",
+   "sum": "Make a hex dump of a file or of standard input, or turn a hex dump back into bytes.",
+   "syntax": "xxd [-b] [-c cols] [-g bytes] [-l len] [-s offset] [-p] [-r] [-u] [file]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`xxd` reads bytes and prints them in rows: an offset, the bytes in hexadecimal grouped in pairs, and on the right the same bytes as ASCII, with `.` standing for anything unprintable. Because it shows ASCII beside the hex, you can find text inside binary data at a glance.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Plain mode (`-p`) prints only hex with no offsets or ASCII, and `-r` reverses a dump back into raw bytes, so `xxd -p` and `xxd -r -p` convert in both directions. This is a convenient way to type binary data on the command line.",
+     "line": 3
+    },
+    {
+     "t": "p",
+     "text": "It answers \"what bytes are really in this file?\", for example when invisible characters such as carriage returns or a byte-order mark break a script.",
+     "line": 5
+    }
+   ],
+   "tags": [
+    "hex",
+    "binary"
+   ],
+   "see": [
+    "od",
+    "hexdump",
+    "strings"
+   ],
+   "flags": [
+    {
+     "f": "-p",
+     "d": "Plain hex with no offsets or ASCII column (also called a postscript dump)."
+    },
+    {
+     "f": "-r",
+     "d": "Reverse: read a hex dump and write the bytes. With `-p` the input is plain hex."
+    },
+    {
+     "f": "-l N",
+     "d": "Stop after N bytes."
+    },
+    {
+     "f": "-s N",
+     "d": "Start at byte offset N (negative values count from the end)."
+    },
+    {
+     "f": "-c N",
+     "d": "Show N bytes per row (default 16)."
+    },
+    {
+     "f": "-g N",
+     "d": "Group N bytes between spaces (default 2; `-g 1` puts a space between every byte)."
+    },
+    {
+     "f": "-b",
+     "d": "Show bits (binary digits) instead of hex."
+    },
+    {
+     "f": "-u",
+     "d": "Use upper-case hex digits."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Dump a short string",
+     "code": "printf 'Hello' | xxd",
+     "out": "00000000: 4865 6c6c 6f                             Hello",
+     "anat": null,
+     "line": 300
+    },
+    {
+     "kind": "ex",
+     "desc": "See the newline that echo adds",
+     "code": "echo Hello | xxd",
+     "out": "00000000: 4865 6c6c 6f0a                           Hello.",
+     "anat": null,
+     "line": 304
+    },
+    {
+     "kind": "pipe",
+     "desc": "Turn hex back into text",
+     "code": "echo 48656c6c6f | xxd -r -p",
+     "out": "",
+     "anat": null,
+     "line": 308
+    },
+    {
+     "kind": "pipe",
+     "desc": "Look at the first 32 bytes of a file one byte per group",
+     "code": "head -c 32 {{file}} | xxd -g 1",
+     "out": "",
+     "anat": null,
+     "line": 310
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show the bits of one character",
+     "code": "printf 'A' | xxd -b",
+     "out": "",
+     "anat": null,
+     "line": 312
+    }
+   ],
+   "gotchas": [
+    "`echo` appends a newline (`0a`), so `echo Hello | xxd` shows six bytes. Use `printf 'Hello'` or `echo -n` for exactly five."
+   ],
+   "notes": [],
+   "line": 283
+  },
+  {
+   "t": "cmd",
+   "name": "od",
+   "cat": "view",
+   "os": "mac",
+   "sum": "Dump a file in octal, hexadecimal, decimal or character form.",
+   "syntax": "od [-A base] [-t type] [-c] [-j skip] [-N count] [-v] [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`od` (\"octal dump\") is the oldest dump tool and the most flexible. `-t` chooses how each unit is shown: `x1` is hex bytes, `u1` is unsigned decimal bytes, `o1` is octal bytes, and `-c` shows characters with C-style escapes such as `\\n`. `-A` chooses how offsets are shown (`x` for hex, `d` for decimal, `n` for none), and `-An` is what makes `od` ideal for feeding plain numbers to other tools.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "octal",
+    "dump"
+   ],
+   "see": [
+    "xxd",
+    "hexdump"
+   ],
+   "flags": [
+    {
+     "f": "-A x",
+     "d": "Print offsets in hex (`d` decimal, `o` octal, `n` none)."
+    },
+    {
+     "f": "-t x1",
+     "d": "Show each byte as 2-digit hex (`u1` unsigned decimal, `o1` octal)."
+    },
+    {
+     "f": "-c",
+     "d": "Show each byte as a character or escape (`\\n`, `\\0`)."
+    },
+    {
+     "f": "-N n",
+     "d": "Read only n bytes."
+    },
+    {
+     "f": "-j n",
+     "d": "Skip n bytes first."
+    },
+    {
+     "f": "-v",
+     "d": "Do not collapse repeated rows into `*`."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Hex bytes with a hex offset column",
+     "code": "printf 'Hello\\n' | od -A x -t x1",
+     "out": "0000000    48  65  6c  6c  6f  0a\n0000006",
+     "anat": null,
+     "line": 331
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print a string's byte values as plain decimal numbers",
+     "code": "printf 'ABC' | od -An -tu1",
+     "out": "",
+     "anat": null,
+     "line": 336
+    },
+    {
+     "kind": "pipe",
+     "desc": "Sum the byte values of a string",
+     "code": "printf 'ABC' | od -An -tu1 | tr -s ' ' '\\n' | awk '{s += $1} END {print s}'",
+     "out": "",
+     "anat": null,
+     "line": 338
+    }
+   ],
+   "gotchas": [
+    "Without `-v`, `od` replaces identical consecutive rows with a lone `*`. That is easy to miss when counting bytes.",
+    "GNU `od` (Linux) accepts a `z` suffix for an ASCII column; the BSD `od` on macOS does not. Use `xxd` or `hexdump -C` for a combined view."
+   ],
+   "notes": [],
+   "line": 318
+  },
+  {
+   "t": "cmd",
+   "name": "hexdump",
+   "cat": "view",
+   "os": "mac",
+   "sum": "Print a file in hexadecimal with `-C`, the canonical hex plus ASCII layout.",
+   "syntax": "hexdump [-C] [-n length] [-s offset] [-v] [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "The BSD `hexdump` shipped with macOS prints 16 bytes per row. Without options it uses an old 16-bit word format that is hard to read on little-endian machines, so almost everyone uses `-C`, which shows an offset, two groups of eight bytes and an ASCII column between bars. The final line is the total length in hex.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "hex",
+    "canonical"
+   ],
+   "see": [
+    "xxd",
+    "od"
+   ],
+   "flags": [
+    {
+     "f": "-C",
+     "d": "Canonical format: offset, hex bytes, ASCII."
+    },
+    {
+     "f": "-n N",
+     "d": "Dump only N bytes."
+    },
+    {
+     "f": "-s N",
+     "d": "Skip N bytes from the start."
+    },
+    {
+     "f": "-v",
+     "d": "Show repeated rows instead of collapsing them with `*`."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Canonical dump of a short string",
+     "code": "printf 'Hello\\n' | hexdump -C",
+     "out": "00000000  48 65 6c 6c 6f 0a                                 |Hello.|\n00000006",
+     "anat": null,
+     "line": 356
+    },
+    {
+     "kind": "pipe",
+     "desc": "Dump just the first 16 bytes of the log",
+     "code": "head -c 16 {{logfile}} | hexdump -C",
+     "out": "",
+     "anat": null,
+     "line": 361
+    },
+    {
+     "kind": "pipe",
+     "desc": "Read how many bytes a command produced, in hex, from the last line",
+     "code": "ls -l | hexdump -C | tail -1",
+     "out": "",
+     "anat": null,
+     "line": 363
+    }
+   ],
+   "gotchas": [
+    "The default format without `-C` prints 16-bit little-endian words, so the bytes of `Hello` appear as `6548 6c6c 006f`. Use `-C` to see them in file order."
+   ],
+   "notes": [],
+   "line": 345
+  },
+  {
+   "t": "cmd",
+   "name": "printf (numbers)",
+   "cat": "shell",
+   "os": "mac",
+   "sum": "Print formatted text, which makes it the dependable tool for converting numbers between bases.",
+   "syntax": "printf format [argument ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`printf` fills conversion specifications in its format string with its arguments. For numbers, `%d` prints decimal, `%x` and `%X` print hex (lower and upper case), `%o` prints octal, and a width such as `%08d` pads with zeros. Arguments that start with `0x` are read as hex, so `printf '%d\\n' 0xff` prints 255. A leading `0` means octal in bash and in `/usr/bin/printf`, but zsh's builtin `printf` reads `010` as decimal 10 unless the `OCTAL_ZEROES` option is set. Unlike `echo`, it adds no newline and interprets backslash escapes in the format the same way everywhere, including `\\x41` for a byte.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "zsh also does base conversion inside arithmetic: `$(( 16#ff ))` reads hex, `$(( 2#101 ))` reads binary, and `$(( [##16] 255 ))` prints in hex.",
+     "line": 3
+    }
+   ],
+   "tags": [],
+   "see": [
+    "bc",
+    "xxd"
+   ],
+   "flags": [
+    {
+     "f": "%d",
+     "d": "Signed decimal integer."
+    },
+    {
+     "f": "%x, %X",
+     "d": "Hex, lower or upper case."
+    },
+    {
+     "f": "%o",
+     "d": "Octal."
+    },
+    {
+     "f": "%08.3f",
+     "d": "A float with width 8, 3 decimals, zero padded."
+    },
+    {
+     "f": "%s",
+     "d": "A string."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Decimal to hex and hex to decimal",
+     "code": "printf '%x\\n' 255\nprintf '%d\\n' 0xff",
+     "out": "ff\n255",
+     "anat": null,
+     "line": 391
+    },
+    {
+     "kind": "ex",
+     "desc": "Write the bytes of Hello using hex escapes",
+     "code": "printf '\\x48\\x65\\x6c\\x6c\\x6f\\n'",
+     "out": "",
+     "anat": null,
+     "line": 397
+    },
+    {
+     "kind": "pipe",
+     "desc": "Convert a list of decimal octets to hex",
+     "code": "echo 192 168 1 23 | xargs printf '%02x '",
+     "out": "",
+     "anat": null,
+     "line": 399
+    },
+    {
+     "kind": "pipe",
+     "desc": "Turn a binary number into decimal and back in zsh",
+     "code": "echo $(( 2#11001010 )) $(( [##2] 202 ))",
+     "out": "",
+     "anat": null,
+     "line": 401
+    }
+   ],
+   "gotchas": [
+    "`printf '%d' 0xff` works only because the shell's `printf` understands the prefix. Python's `int(\"0xff\")` raises `ValueError`; pass a base: `int(\"0xff\", 16)`, or `int(\"0xff\", 0)` to honour the prefix."
+   ],
+   "notes": [],
+   "line": 377,
+   "id": "printf-numbers"
+  },
+  {
+   "t": "cmd",
+   "name": "bc",
+   "cat": "text",
+   "os": "mac",
+   "sum": "An arbitrary-precision calculator that reads expressions from stdin and converts between bases.",
+   "syntax": "bc [-l] [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`bc` evaluates expressions line by line. `ibase` sets the base used for input and `obase` the base used for output, which makes it a quick converter: set `obase=2`, type a decimal number, and read the binary. `scale=N` sets the number of decimal places for division, because `bc` does integer division by default. `-l` loads a math library and sets `scale` to 20.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "printf",
+    "xxd"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Decimal to binary",
+     "code": "echo 'obase=2; 202' | bc",
+     "out": "11001010",
+     "anat": null,
+     "line": 413
+    },
+    {
+     "kind": "ex",
+     "desc": "Hex to decimal (use upper-case digits)",
+     "code": "echo 'ibase=16; CA' | bc",
+     "out": "202",
+     "anat": null,
+     "line": 417
+    },
+    {
+     "kind": "pipe",
+     "desc": "Divide with three decimal places",
+     "code": "echo 'scale=3; 10/3' | bc",
+     "out": "",
+     "anat": null,
+     "line": 421
+    },
+    {
+     "kind": "pipe",
+     "desc": "Convert every number from a file to binary",
+     "code": "awk '{print \"obase=2;\" $1}' {{file}} | bc",
+     "out": "",
+     "anat": null,
+     "line": 423
+    }
+   ],
+   "gotchas": [
+    "Set `obase` before `ibase`. After `ibase=16`, the digits `10` mean sixteen, so `ibase=16; obase=10` sets the output base to 16 and does nothing visible.",
+    "Hex digits must be upper case in `bc`; `ibase=16; ca` is read as variables, not as a number."
+   ],
+   "notes": [],
+   "line": 407
+  },
+  {
+   "t": "cmd",
+   "name": "strings",
+   "cat": "view",
+   "os": "mac",
+   "sum": "Print the runs of printable characters found inside a binary file.",
+   "syntax": "strings [-a] [-n number] [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`strings` scans a file for sequences of at least four printable ASCII characters (the default minimum) and prints each on its own line. It is a quick way to find text hidden in a binary: error messages, URLs, host names, version numbers. Because it only reads, it is safe to point at anything.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "file",
+    "xxd"
+   ],
+   "flags": [
+    {
+     "f": "-n N",
+     "d": "Minimum length of a string to print (default 4)."
+    },
+    {
+     "f": "-a",
+     "d": "Scan the whole file instead of only the data sections of an executable."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Extract the text from a small binary blob",
+     "code": "printf 'ID\\0\\0\\0config=prod\\0\\377\\376host=db1\\0' > blob.bin\nstrings blob.bin",
+     "out": "config=prod\nhost=db1",
+     "anat": null,
+     "line": 438
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show only the values after the equals sign",
+     "code": "strings blob.bin | cut -d= -f2",
+     "out": "",
+     "anat": null,
+     "line": 444
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find which URLs are baked into a program",
+     "code": "strings -a {{path}} | grep -E 'https?://' | sort -u",
+     "out": "",
+     "anat": null,
+     "line": 446
+    }
+   ],
+   "gotchas": [
+    "A shorter minimum (`-n 2`) finds more, and much more noise."
+   ],
+   "notes": [],
+   "line": 430
+  },
+  {
+   "t": "cmd",
+   "name": "file",
+   "cat": "files",
+   "os": "mac",
+   "sum": "Identify what kind of data a file contains by examining its contents, not its name.",
+   "syntax": "file [-b] [-I] [-L] [--mime-type] file ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "`file` compares the start of a file against a database of signatures called magic numbers (for example `#!` at the start of a script, or the Mach-O header at the start of a macOS program) and falls back to examining whether the bytes look like text. A file named `photo.jpg` that holds a script is reported as a script. The extension is only a hint to humans and to Finder.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`-b` leaves the file name out of the output, and `-I` prints the MIME type with the encoding (`text/plain; charset=us-ascii`).",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "inspect"
+   ],
+   "see": [
+    "strings",
+    "xxd",
+    "stat"
+   ],
+   "flags": [
+    {
+     "f": "-b",
+     "d": "Brief: omit the file name from the output."
+    },
+    {
+     "f": "-L",
+     "d": "Follow symbolic links."
+    },
+    {
+     "f": "--mime-type",
+     "d": "Print only the MIME type, such as `text/plain`."
+    },
+    {
+     "f": "-I",
+     "d": "Print MIME type and encoding."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Identify a lab file",
+     "code": "file ~/lab/README.txt",
+     "out": "/Users/you/lab/README.txt: ASCII text",
+     "anat": null,
+     "line": 462
+    },
+    {
+     "kind": "ex",
+     "desc": "Identify a program",
+     "code": "file /bin/ls",
+     "out": "/bin/ls: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64e:Mach-O 64-bit executable arm64e]",
+     "anat": null,
+     "line": 466
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count files by type in a folder",
+     "code": "file -b ~/lab/* | sort | uniq -c | sort -rn",
+     "out": "",
+     "anat": null,
+     "line": 470
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show the MIME type of every file in the lab",
+     "code": "file --mime-type ~/lab/*.txt ~/lab/*.log | awk -F': ' '{print $2}' | sort | uniq -c",
+     "out": "",
+     "anat": null,
+     "line": 472
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find the compiled (Mach-O) programs in /usr/bin",
+     "code": "file /usr/bin/* | grep 'Mach-O' | head -3",
+     "out": "",
+     "anat": null,
+     "line": 474
+    }
+   ],
+   "gotchas": [
+    "Output wording differs between `file` versions, so match loosely (`grep -i text`) instead of comparing whole strings."
+   ],
+   "notes": [],
+   "line": 452,
+   "id": "file-cmd"
   },
   {
    "t": "h",
