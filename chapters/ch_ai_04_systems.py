@@ -91,7 +91,18 @@ blocks = [
     H2('Coordinate specialised workers', 'orchestration'),
     P('Sub-agents can have isolated context windows, specialised prompts and scoped tool allowlists. A parent can send a small task to a cheaper model and receive just its findings. Run sequential chains when one result is input to the next. A router selects a specialist, an evaluator-optimizer loop evaluates and revises a result, and a supervisor can fan out independent work then fan results in. Cap concurrency and cost and define what to do with a partial failure.'),
     WIDGET('aiorch'),
-    H3('Find the critical path'),
+    CALLOUT('tip', 'Put a price on waiting', 'Suppose West times out in one run out of ten. Decide whether you can return East alone with a warning. An equipment reservation needs a stronger guarantee than a draft inventory report. Specify this rule before measuring success.'),
+    H2('Find the slow path through a team', 'critical-path'),
+    P('A coordinator spends 200 milliseconds deciding what to ask. East takes 500 milliseconds to respond and West takes 800. Combining both results costs another 100. Add the four numbers and you get 1,600 milliseconds of work. A visitor with a stopwatch may see only 1,100. Have we left something out?'),
+    P('The two lookups can start at the same instant. Put a pencil at 200 on a time line and draw the East bar out to 700. Start the West bar at the same point and finish it at 1,000. The coordinator has both answers at 1,000 and finishes at 1,100. The chain that determines the finishing time is the **critical path**. Here it runs through West.'),
+    RUN('''
+    def elapsed(east, west):
+        return 200 + max(east, west) + 100
+
+    for east, west in [(500, 800), (100, 800), (500, 400)]:
+        print(east, west, elapsed(east, west))
+    ''', '500 800 1100\n100 800 1100\n500 400 800'),
+    P('Saving 400 milliseconds at East makes no difference to this visitor. Saving the same amount at West improves the result by only 300 milliseconds because East now finishes last. Engineering time is better spent after drawing the dependencies than after sorting a list of individual durations.'),
     P('A coordinator spends 40 ms preparing a request. Two independent workers take 80 and 140 ms. A final step needs both results and takes 20 ms. Draw a horizontal line for each worker starting at 40. The faster worker can finish 60 ms later than expected before it delays the final step.'),
     ASCII('''
     work         each block = 10 ms
@@ -108,18 +119,6 @@ blocks = [
         print(serial, parallel, serial - parallel)
     ''', '280 200 80\n320 200 120\n380 240 140'),
     P('The last column is time saved in this ideal schedule. The slowest branch determines the wait. Queueing, connection setup and rate limits can eat into that saving. Reducing elapsed time leaves the number of model tokens unchanged if each worker still receives and produces the same text.'),
-    CALLOUT('tip', 'Put a price on waiting', 'Suppose West times out in one run out of ten. Decide whether you can return East alone with a warning. An equipment reservation needs a stronger guarantee than a draft inventory report. Specify this rule before measuring success.'),
-    H2('Find the slow path through a team', 'critical-path'),
-    P('A coordinator spends 200 milliseconds deciding what to ask. East takes 500 milliseconds to respond and West takes 800. Combining both results costs another 100. Add the four numbers and you get 1,600 milliseconds of work. A visitor with a stopwatch may see only 1,100. Have we left something out?'),
-    P('The two lookups can start at the same instant. Put a pencil at 200 on a time line and draw the East bar out to 700. Start the West bar at the same point and finish it at 1,000. The coordinator has both answers at 1,000 and finishes at 1,100. The chain that determines the finishing time is the **critical path**. Here it runs through West.'),
-    RUN('''
-    def elapsed(east, west):
-        return 200 + max(east, west) + 100
-
-    for east, west in [(500, 800), (100, 800), (500, 400)]:
-        print(east, west, elapsed(east, west))
-    ''', '500 800 1100\n100 800 1100\n500 400 800'),
-    P('Saving 400 milliseconds at East makes no difference to this visitor. Saving the same amount at West improves the result by only 300 milliseconds because East now finishes last. Engineering time is better spent after drawing the dependencies than after sorting a list of individual durations.'),
     H3('When more workers make the answer later'),
     P('Suppose each independent site has a nine in ten chance of replying within one second. To finish a report requiring both sites in that time, both must succeed. The chance is 0.9 × 0.9, or 81 per cent, ignoring overhead. Ten such sites give about 35 per cent. Adding workers can increase the chance of waiting for at least one slow result.'),
     P('Shared queues or a common service interruption break the independence assumption. Measure whole requests as well as individual tools. If the product allows partial reports, name the missing sites and show when each observation was taken. A faster answer that quietly treats an absent site as zero has changed the question.'),
@@ -148,71 +147,7 @@ blocks = [
     P('Shade the intervals occupied by either child on one strip of paper. Their combined coverage runs continuously from 1,100 to 2,400 milliseconds. That leaves 200 milliseconds of the inventory span outside both children. Subtracting both full child durations would have given a nonsensical negative value. Counting the overlap once fixes the arithmetic.'),
     P('The two uncovered gaps tell us where to ask questions. The first might include preparing arguments and the second combining results. They could also include waiting in a queue or work that nobody instrumented. The trace establishes when the gaps occurred. Finding the cause may require another measurement.'),
     P('Finally imagine collecting these spans on machines with clocks that disagree by half a second. A child might appear to begin before its parent. Keep local elapsed durations and the relationships between operations, and account for clock synchronisation before drawing fine-grained conclusions from timestamps on different hosts.'),
-    H2('Grade reliability separately from possibility', 'trials'),
-    P('Run three trials per task. A task with outcomes pass, fail, pass looks promising if someone can inspect alternatives and choose a good one. It looks risky if a scheduled job must succeed unattended every time. Change just the passing rule in this panel.'),
-    WIDGET('aieval'),
-    P('For the first three columns, Count, Resume and Decline each succeed at least once. Only Count succeeds every time. Each task contributes one vote. The table describes these specific trials. With a small, hand-selected suite, its pass rate is a regression signal and a poor estimate of production traffic.'),
-    H3('What if the trials were independent?'),
-    RUN('''
-    p = 0.8
-    for k in (1, 3, 5):
-        any_pass = 1 - (1 - p) ** k
-        all_pass = p ** k
-        print(k, round(any_pass, 4), round(all_pass, 4))
-    ''', '1 0.8 0.8\n3 0.992 0.512\n5 0.9997 0.3277'),
-    P('These probabilities assume independent trials with the same chance of success. A broken catalogue shared by all five workers can make them fail together. Keep new tasks apart from examples used to tune prompts, preserve failing traces, and review a sample of both passes and failures by hand.'),
-    P('Compare the task and trial vocabulary in [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) with the execution patterns in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). Follow the parent IDs in the [OpenTelemetry trace guide](https://opentelemetry.io/docs/concepts/signals/traces/) to sketch the coordinator and its workers.'),
-    H2('Debug a grader that rewards the wrong answer', 'grader'),
-    P('A fixture expects a count of seven. A quick substring test passes “There are 17 monitors” and “There are seven monitors” can fail it. Instead, ask the adapter for a structured observation and compare the value with the reference data. Run this check in both languages and change one result at a time.'),
-    TRY('Catch a lucky guess',
-        '''
-        east = 5
-        west = 2
-        reported = 7
-        sources = ["East"]
-        if reported == east + west and "East" in sources and "West" in sources:
-            print("verified")
-        else:
-            print("inspect")
-        ''',
-        '''
-        const east = 5;
-        const west = 2;
-        const reported = 7;
-        const sources = ["East"];
-        if (reported === east + west && sources.includes("East") && sources.includes("West")) {
-            console.log("verified");
-        } else {
-            console.log("inspect");
-        }
-        '''),
-    P('Add West to the source list. The check accepts the answer, yet a model could have invented both names. In a stronger test take the evidence list from successful tool spans recorded by the host. Separate result accuracy, policy compliance and cost. One weighted score can hide a failure on the most important dimension.'),
-    CALLOUT('tip', 'Calibrate the grader', 'Keep one known good run and at least two intentionally flawed ones. Try a right count with a missing lookup and a wrong count with both lookups. If either passes, improve the grader before comparing releases.'),
-    H2('Compare two releases on the same questions', 'paired-review'),
-    P('The old assistant passes 80 out of 100 classroom enquiries. A candidate passes 84. Would you ship it? Before looking at the totals, put the two results for each enquiry side by side. A task can move in either direction. The totals hide how much movement occurred.'),
-    TABLE(['Old result', 'Candidate result', 'Tasks'], [
-        ['Pass', 'Pass', '72'],
-        ['Pass', 'Fail', '8'],
-        ['Fail', 'Pass', '12'],
-        ['Fail', 'Fail', '8'],
-    ]),
-    P('Read down the first column to recover the old eighty. Read down the second for the new eighty-four. Twelve fixes and eight regressions produce a gain of four. A different candidate could fix four cases without losing any. Both would have the same headline result and very different review lists.'),
-    P('Start with the eight regressions. Suppose seven involve a missing West response. The candidate has learned to provide a confident total from East alone. The twelve improvements might all be better spelling of building names. Counting these outcomes equally expresses a value judgement. Decide which failures block release before seeing which version benefits.'),
-    H3('What belongs in the next evaluation?'),
-    P('Keep a small permanent set of cases representing each confirmed failure mechanism. Vary the site, quantities and wording so that the candidate cannot pass simply by returning a familiar number. Include a case where zero is a real observation and another where a timed-out lookup produced no observation at all. They should lead to different reports.'),
-    P('When the underlying service varies, run repeated trials for both versions under comparable conditions. A pattern that vanishes on the second run deserves a different investigation from a failure reproduced on every replay. Keep fresh examples aside to estimate performance after development. As soon as the team reads a case and tunes the assistant around it, the case has begun teaching the team, even if no model weights changed.'),
     H2('Practice', 'practice'),
-    EX('ai-systems-ex-grade', 'Count tasks that passed reliably', 'py',
-       'Given a list of lists of boolean results, return (tasks passing at least once, tasks passing every trial). Leave tasks with no trials out of both counts.',
-       '''
-       def grade(tasks):
-           tried = [row for row in tasks if row]
-           return sum(any(row) for row in tried), sum(all(row) for row in tried)
-       ''',
-       starter='def grade(tasks):\n    return 0, 0',
-       hints=['Try all([]) in Python. What happens to an untested task?', 'Remove the empty lists first. Then `sum(any(row) for row in tried)` counts.'],
-       check='assert grade([[True,False],[True,True],[],[False]]) == (2,1)\nassert grade([[],[]]) == (0,0)\nassert grade([[True],[True]]) == (2,2)',
-       why='`all([])` is true, so a task that never ran would count as perfectly reliable. The gap between the two numbers is what you would feel in daily use: it works, but not always.'),
     EX('ai-systems-ex-span', 'Measure elapsed time across overlapping spans', 'py',
        'Given (start, end) times in milliseconds on a common clock, return the time from earliest start to latest finish, including idle gaps. Return zero for an empty list.',
        '''
