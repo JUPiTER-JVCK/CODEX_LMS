@@ -320,7 +320,7 @@ terms = [
 
 CHAPTER = chapter('code-funcs', 'Functions',
                   'Naming a group of instructions: defining and calling, parameters, return values, scope and the call stack, and why good programs are built from small named pieces',
-                  'code-loops', 100,
+                  'code-loops', 95,
                   ['Define a function and call it by name',
                    'Give a function inputs (parameters) and get an answer out (return)',
                    'Tell printing a value apart from returning it',
