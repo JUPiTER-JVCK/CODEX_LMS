@@ -4,20 +4,32 @@
  "sub": "Find the broken layer in five minutes, fix it, and build netdoctor.zsh to do the walking for you",
  "part": "net",
  "num": "",
- "time": 90,
+ "time": 95,
  "level": "core",
  "goals": [
   "Walk the stack bottom-up (link, address, gateway, internet, DNS, transport, application) with one command per layer",
-  "Recognize the common failure signatures from their exact output",
+  "Recognise the common failure signatures from their exact output",
   "Apply the right fix and know which fixes need sudo and which are risky",
   "Split a slow request into DNS, TCP, TLS and server time with curl -w",
   "Extend netcheck.zsh into netdoctor.zsh, which stops at the first broken layer and suggests a fix"
+ ],
+ "needs": [
+  "scripting",
+  "dns",
+  "http"
+ ],
+ "summary": [
+  "Test the stack from the bottom up: link, address, gateway, internet, DNS, transport, then the application. The first test that fails is the layer to fix.",
+  "A lease in `169.254.0.0/16` means DHCP did not answer. `dig` that works while a name fails for `ping` or `curl` is a system-resolver problem, because those tools do not use `dig`'s direct query.",
+  "`Connection refused` is a live host with nothing on that port. A time-out is silence: a drop, or a host that does not answer.",
+  "`curl -w` prints cumulative times. The largest step between neighbours is the slow phase.",
+  "`netdoctor.zsh` walks the same order, stops at the first broken layer, and prints a suggested fix."
  ],
  "file": "19-troubleshoot.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "\"The internet is down\" is not a diagnosis. It is a symptom that could come from a dead Wi-Fi radio, a missed DHCP lease, a wrong gateway, a resolver that never answers, a firewall eating port 443, a certificate that expired yesterday or a server that is merely slow. Every tool you have met in this part examines one of those layers. This chapter turns them into a method: test the layers in a fixed order, stop at the first one that fails, and fix only that. You will finish by extending `netcheck.zsh` into `netdoctor.zsh`, a script that does the walk and prints a suggested fix.",
+   "text": "[Switching and Routing](#routing) showed how a packet finds its way. When it does not arrive, \"The internet is down\" is not a diagnosis. It is a symptom that could come from a dead Wi-Fi radio, a missed DHCP lease, a wrong gateway, a resolver that never answers, a firewall eating port 443, a certificate that expired yesterday or a server that is merely slow. Every tool you have met in this part examines one of those layers. This chapter turns them into a method: test the layers in a fixed order, stop at the first one that fails, and fix only that. You will finish by extending `netcheck.zsh` into `netdoctor.zsh`, a script that does the walk and prints a suggested fix.",
    "line": 13
   },
   {
@@ -27,7 +39,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Have a Terminal open and keep your Wi-Fi switch within reach. Several exercises below break something small and reversible on purpose (a DNS server entry, the Wi-Fi radio), because you only trust a diagnostic once you have watched it catch a known fault. Everything that changes system state carries a `WARN` and a way back.",
+     "text": "Have a Terminal open and keep your Wi-Fi switch within reach. Several exercises below break something small and reversible on purpose (a DNS server entry, the Wi-Fi radio), because you only trust a diagnostic once you have watched it catch a known fault. The commands that need `sudo`, and the ones that can cut the connection, are marked. Turning the Wi-Fi radio off is undone by turning it on again.",
      "line": 1
     }
    ],
@@ -36,7 +48,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "The layered method",
+   "text": "Layered method: test from the bottom up",
    "id": "method",
    "line": 18
   },
@@ -62,7 +74,7 @@
      "children": []
     },
     {
-     "text": "**Divide and conquer.** Test the middle (can you ping `1.1.1.1`?) and move up or down depending on the answer. Fastest for experienced people, and it is what the `trouble` flowchart below does.",
+     "text": "**Divide and conquer.** Test the middle (can you ping `1.1.1.1`?) and move up or down depending on the answer. Fastest for experienced people. The `trouble` flowchart below starts from the symptom, and when nothing works it tests from the bottom of the stack upward.",
      "children": []
     }
    ],
@@ -119,7 +131,7 @@
   },
   {
    "t": "p",
-   "text": "Run each command on a healthy network first. Knowing what *good* looks like is worth more than memorizing the failures, because anything that deviates from it is suspect.",
+   "text": "Run each command on a healthy network first. Knowing what *good* looks like is worth more than memorising the failures, because anything that deviates from it is suspect.",
    "line": 49
   },
   {
@@ -174,7 +186,7 @@
   },
   {
    "t": "p",
-   "text": "The first is a lease from your router's DHCP server. The second, in `169.254.0.0/16`, is a **link-local** address macOS invented for itself after DHCP got no answer (see [Addressing](#addressing)). It proves the link works and DHCP does not. An empty reply means the interface has no IPv4 address at all.",
+   "text": "The first is a lease from your router's DHCP server. The second, in `169.254.0.0/16`, is a **link-local** address macOS invented for itself after DHCP got no answer (see [Addressing & Subnetting](#addressing)). It proves the link works and DHCP does not. An empty reply means the interface has no IPv4 address at all.",
    "line": 76
   },
   {
@@ -253,7 +265,7 @@
   },
   {
    "t": "p",
-   "text": "If the gateway answers and `1.1.1.1` does not, the fault is beyond your router: the modem, the ISP, or an upstream outage. Check the router's status page and try `traceroute -n 1.1.1.1` to see where the replies stop ([Reachability](#net-reach)). Some networks block ICMP while allowing web traffic, so a failed ping with a working `curl http://1.1.1.1` is not an outage.",
+   "text": "If the gateway answers and `1.1.1.1` does not, the fault is beyond your router: the modem, the ISP, or an upstream outage. Check the router's status page and try `traceroute -n 1.1.1.1` to see where the replies stop ([Reachability, Latency & Path](#net-reach)). Some networks block ICMP while allowing web traffic, so a failed ping with a working `curl http://1.1.1.1` is not an outage.",
    "line": 124
   },
   {
@@ -350,7 +362,7 @@
   },
   {
    "t": "p",
-   "text": "A successful TCP handshake proves the path and the listener. `Connection refused` comes back instantly: the host answered with a reset, so nothing is listening on that port. `Operation timed out` means packets vanished: a firewall silently dropping them, or a dead host. Telling \"refused\" from \"timed out\" is one of the most useful distinctions in the whole subject; [Ports](#ports) explains why.",
+   "text": "A successful TCP handshake proves the path and the listener. `Connection refused` comes back instantly: the host answered with a reset, so nothing is listening on that port. `Operation timed out` means packets vanished: a firewall silently dropping them, or a dead host. Telling \"refused\" from \"timed out\" is one of the most useful distinctions in the whole subject; [Ports and Sockets](#ports) explains why.",
    "line": 162
   },
   {
@@ -371,7 +383,7 @@
   },
   {
    "t": "p",
-   "text": "curl's exit status and message name the layer: `(6)` could not resolve, `(7)` could not connect, `(28)` timed out, `(35)` or `(60)` TLS handshake or certificate problem, and any HTTP status is a server answer (a 5xx is the server's problem, not yours). The full table is in [HTTP and the web](#http).",
+   "text": "curl's exit status and message name the layer: `(6)` could not resolve, `(7)` could not connect, `(28)` timed out, `(35)` or `(60)` TLS handshake or certificate problem, and any HTTP status is a server answer (a 5xx is the server's problem, not yours). [HTTP and TLS](#http) names exit status `0`, `22`, `28`, `35` and `60` in several places. It has no single table of curl's exit statuses, and it does not list `6` or `7`.",
    "line": 173
   },
   {
@@ -433,7 +445,7 @@
   },
   {
    "t": "p",
-   "text": "Seven commands, one per layer, about ten seconds on a healthy network and about forty on a broken one because each failure waits for its timeout. When a test hangs, [[Ctrl+C]] it: a hang is an answer too.",
+   "text": "Seven commands, one per layer, about ten seconds on a healthy network and about forty on a broken one because each failure waits for its time-out. When a test hangs, [[Ctrl+C]] it: a hang is an answer too.",
    "line": 209
   },
   {
@@ -481,7 +493,7 @@
   },
   {
    "t": "p",
-   "text": "`ipconfig getifaddr en0` prints `169.254.87.201`. DHCP got no reply: the router's DHCP server is off, its lease pool is full, or the link drops frames. Fix: renew the lease (see [Common Mac Errors and Fixes](#fixes)), then look at the router. `ipconfig getpacket en0` shows the last DHCP reply when there was one.",
+   "text": "`ipconfig getifaddr en0` prints `169.254.87.201`. DHCP got no reply: the router's DHCP server is off, its lease pool is full, or the link drops frames. Fix: renew the lease (see [Fixes, from gentle to drastic](#troubleshoot/fixes)), then look at the router. `ipconfig getpacket en0` shows the last DHCP reply when there was one.",
    "line": 224
   },
   {
@@ -595,7 +607,7 @@
   },
   {
    "t": "p",
-   "text": "Small things work (ping, DNS, the start of a page) but large transfers hang: sites load their text and stall on images, SSH connects and freezes when output scrolls. A tunnel or PPPoE link has a smaller MTU than 1500, and a device in the path drops oversized packets without telling you. Probe with the Don't Fragment bit and shrink the payload until it passes:",
+   "text": "Small things work (ping, DNS, the start of a page) but large transfers hang: sites load their text and stall on images, SSH connects and freezes when output scrolls. A tunnel or PPPoE link has a smaller MTU than 1500. A device further along the path that drops the oversized packet and sends nothing back is an MTU black hole: the ping times out. The run below printed `ping: sendto: Message too long`. [MTU: how big can a packet be](#net-reach/mtu) says that error is local: the packet exceeds this machine's own interface MTU. A silent drop further along the path gives a time-out or an ICMP error instead. Probe with the Don't Fragment bit and shrink the payload until it passes:",
    "line": 286
   },
   {
@@ -609,7 +621,7 @@
   },
   {
    "t": "p",
-   "text": "The largest payload that passes plus 28 bytes of headers (20 IP + 8 ICMP) is the path MTU: here 1452 + 28 = 1480. The usual fix lives in the router or tunnel (MSS clamping), not on the Mac. [MTU: how big can a packet be](#net-reach/mtu) explains the mechanism and searches for the size with a loop.",
+   "text": "The largest payload that passes plus 28 bytes of headers (20 IP + 8 ICMP) is the path MTU: here 1452 + 28 = 1480. The usual fix lives in the router or tunnel, not on the Mac: MSS clamping lowers the TCP segment size so packets fit the smaller MTU. [MTU: how big can a packet be](#net-reach/mtu) explains the mechanism and searches for the size with a loop.",
    "line": 297
   },
   {
@@ -633,7 +645,7 @@
   },
   {
    "t": "p",
-   "text": "If `-4` is fast and `-6` fails or crawls, IPv6 is the culprit. Browsers hide some of the delay with a technique called Happy Eyeballs (try both and use the winner), but not all programs do. Test with IPv6 off for one service (`networksetup -setv6off Wi-Fi`, undo with `-setv6automatic`) and fix it at the router.",
+   "text": "If `-4` is fast and `-6` fails or crawls, IPv6 is the culprit. Browsers hide some of the delay with a technique called Happy Eyeballs: the browser tries IPv6 and IPv4 and uses the one that answers first, but not all programs do. Test with IPv6 off for one service (`networksetup -setv6off Wi-Fi`, undo with `-setv6automatic`) and fix it at the router.",
    "line": 308
   },
   {
@@ -665,7 +677,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Slow, not broken: localizing delay with curl",
+   "text": "Slow requests: localising delay with curl",
    "id": "timing",
    "line": 327
   },
@@ -689,13 +701,13 @@
   },
   {
    "t": "p",
-   "text": "The third request lost five seconds in the very first column, before TCP started. That is a DNS timeout followed by a fallback to a second resolver. No amount of looking at the web server would have found it.",
+   "text": "The third request lost five seconds in the very first column, before TCP started. That is a DNS time-out followed by a fallback to a second resolver. No amount of looking at the web server would have found it.",
    "line": 372
   },
   {
    "t": "h",
    "level": 2,
-   "text": "Fixes, from gentle to drastic",
+   "text": "Fixes: from gentle to drastic",
    "id": "fixes",
    "line": 374
   },
@@ -968,7 +980,7 @@
     },
     {
      "t": "p",
-     "text": "When the failure comes from your own interface, ping prints `Message too long` at once. When a router in the path drops the packet silently, you get timeouts, which is the black-hole case.",
+     "text": "When the failure comes from your own interface, ping prints `Message too long` at once. When a router in the path drops the packet silently, you get time-outs, which is the black-hole case.",
      "line": 3
     }
    ],
@@ -1005,221 +1017,6 @@
    "notes": [],
    "line": 525,
    "id": "ping-mtu"
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Project: netdoctor.zsh",
-   "id": "netdoctor",
-   "line": 544
-  },
-  {
-   "t": "project",
-   "id": "troubleshoot-pr-netdoctor-zsh-a-diagnosis-that-stops-at-the-broken-layer",
-   "title": "netdoctor.zsh, a diagnosis that stops at the broken layer",
-   "level": "core",
-   "time": 45,
-   "skills": [
-    "function design",
-    "exit codes",
-    "bottom-up testing",
-    "curl -w",
-    "parsing command output"
-   ],
-   "blocks": [
-    {
-     "t": "p",
-     "text": "`netcheck.zsh` ([Scripting](#scripting)) reports six results and keeps going. `netdoctor.zsh` is smarter about order: it tests bottom-up, stops climbing when a layer fails (the layers above would only fail for the same reason), distinguishes warnings from failures, and ends with a short list of suggested fixes. The exit status is the number of failures, so it still works in cron and launchd.",
-     "line": 552
-    },
-    {
-     "t": "code",
-     "lang": "ascii",
-     "attrs": {},
-     "code": "   link ─▶ address ─▶ gateway ─▶ internet ─▶ DNS ─▶ portal ─▶ TCP ─▶ HTTPS ─▶ extras\n     │        │          │           │                                          │\n     └────────┴──────────┴───────────┘                                          └─ MTU, IPv6, proxy\n        a FAIL here stops the climb:                                               (warnings only)\n        higher tests would only repeat the failure",
-     "line": 554
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 1: Skeleton, helpers and the fix list",
-     "id": "step-1-skeleton-helpers-and-the-fix-list",
-     "line": 562
-    },
-    {
-     "t": "p",
-     "text": "Create `~/bin/netdoctor.zsh`. The helpers `ok`, `warn` and `bad` print a coloured line; `bad` also stores a suggested fix so the summary can list them.",
-     "line": 564
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "#!/bin/zsh\n# netdoctor.zsh - test the network bottom-up, stop at the first broken layer, suggest a fix\n# Usage: netdoctor.zsh [-d domain] [-u url] [-h]\nsetopt PIPE_FAIL NO_UNSET\nzmodload zsh/datetime\n\ndomain=example.com url=https://example.com\nfails=0 warns=0\niface= myip= gw=\ntypeset -a fixes\nprog=${0:t}\n\nusage() { print -u2 \"usage: $prog [-d domain] [-u url]\"; exit ${1:-2} }\n\nwhile getopts \":d:u:h\" opt; do\n  case $opt in\n    d) domain=$OPTARG ;;\n    u) url=$OPTARG ;;\n    h) usage 0 ;;\n    *) usage ;;\n  esac\ndone\nshift $(( OPTIND - 1 ))\n\nif [[ -t 1 ]]; then\n  c_ok=$'\\e[32m' c_warn=$'\\e[33m' c_bad=$'\\e[31m' c_off=$'\\e[0m'\nelse\n  c_ok= c_warn= c_bad= c_off=\nfi\n\nok()   { printf '%s[ OK ]%s %-20s %s\\n' \"$c_ok\" \"$c_off\" \"$1\" \"$2\" }\nwarn() { printf '%s[WARN]%s %-20s %s\\n' \"$c_warn\" \"$c_off\" \"$1\" \"$2\"; (( ++warns )); [[ -n ${3:-} ]] && fixes+=(\"$3\"); return 0 }\nbad()  { printf '%s[FAIL]%s %-20s %s\\n' \"$c_bad\" \"$c_off\" \"$1\" \"$2\"; (( ++fails )); [[ -n ${3:-} ]] && fixes+=(\"$3\"); return 0 }",
-     "line": 566
-    },
-    {
-     "t": "p",
-     "text": "The `${3:-}` form supplies an empty string when no third argument was passed. Without it, `NO_UNSET` would abort the script on the first `ok` call that omits the fix.",
-     "line": 602
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 2: The lower layers",
-     "id": "step-2-the-lower-layers",
-     "line": 604
-    },
-    {
-     "t": "p",
-     "text": "Each check returns 0 to continue and 1 to stop the climb. Warnings return 0 because the layer is usable.",
-     "line": 606
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "check_link() {\n  iface=$(route -n get default 2>/dev/null | awk '/interface:/ {print $2}')\n  if [[ -z $iface ]]; then\n    bad \"default route\" \"none\" \"Join a network, or cycle Wi-Fi: networksetup -setairportpower en0 off; networksetup -setairportpower en0 on\"\n    return 1\n  fi\n  local st\n  st=$(ifconfig $iface 2>/dev/null | awk '/status:/ {print $2}')\n  if [[ $st == inactive ]]; then\n    bad \"link $iface\" \"inactive\" \"Check the cable or rejoin Wi-Fi\"\n    return 1\n  fi\n  ok \"link $iface\" \"${st:-up}\"\n}\n\ncheck_address() {\n  myip=$(ipconfig getifaddr $iface 2>/dev/null)\n  if [[ -z $myip ]]; then\n    bad \"address\" \"$iface has no IPv4 address\" \"sudo ipconfig set $iface DHCP\"\n    return 1\n  elif [[ $myip == 169.254.* ]]; then\n    bad \"address\" \"$myip (link-local, DHCP failed)\" \"sudo ipconfig set $iface DHCP, then check the router's DHCP server\"\n    return 1\n  fi\n  ok \"address\" \"$myip\"\n}\n\ncheck_gateway() {\n  gw=$(route -n get default 2>/dev/null | awk '/gateway:/ {print $2}')\n  [[ -n $gw ]] || { ok \"gateway\" \"none (point-to-point link)\"; return 0 }\n  local out loss avg\n  out=$(ping -c 4 -t 6 $gw 2>/dev/null)\n  loss=$(print -r -- \"$out\" | awk '/packet loss/ {print $7}')\n  avg=$(print -r -- \"$out\" | awk -F/ '/round-trip/ {printf \"%.1f\", $5}')\n  loss=${loss%\\%}\n  if [[ -z $loss || $loss == 100.0 ]]; then\n    bad \"gateway $gw\" \"no reply\" \"Wrong network or router down: power-cycle the router, then run: arp -an | grep $gw\"\n    return 1\n  elif (( loss > 0 )); then\n    warn \"gateway $gw\" \"${loss}% loss, ${avg} ms\" \"Weak or noisy link: move closer, try 5 GHz, run: networkQuality\"\n  else\n    ok \"gateway $gw\" \"${avg} ms\"\n  fi\n}\n\ncheck_internet() {\n  local out loss avg\n  out=$(ping -c 3 -t 5 1.1.1.1 2>/dev/null)\n  loss=$(print -r -- \"$out\" | awk '/packet loss/ {print $7}')\n  avg=$(print -r -- \"$out\" | awk -F/ '/round-trip/ {printf \"%.1f\", $5}')\n  if [[ -z $loss || ${loss%\\%} == 100.0 ]]; then\n    bad \"internet 1.1.1.1\" \"no reply\" \"Gateway works but nothing beyond it: check the modem and ISP, then: traceroute -n 1.1.1.1\"\n    return 1\n  fi\n  ok \"internet 1.1.1.1\" \"${avg} ms\"\n}",
-     "line": 608
-    },
-    {
-     "t": "p",
-     "text": "The `loss` field comes from the macOS statistics line `3 packets transmitted, 3 packets received, 0.0% packet loss`, whose seventh whitespace-separated word is `0.0%`. When ping cannot even send, there is no statistics line, `loss` is empty, and the empty test catches it.",
-     "line": 667
-    },
-    {
-     "t": "callout",
-     "kind": "gotcha",
-     "title": "Quote what you feed to awk",
-     "blocks": [
-      {
-       "t": "p",
-       "text": "`print -r -- \"$out\"` keeps the multi-line ping output intact. zsh does not word-split an unquoted `$out` by default, but bash and sh do: there `echo $out` joins the words into one long line, so the `/packet loss/` pattern would still match but field numbers would shift. Quoting is correct in every shell.",
-       "line": 1
-      }
-     ],
-     "line": 669
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 3: Name resolution, portal, transport and application",
-     "id": "step-3-name-resolution-portal-transport-and-application",
-     "line": 672
-    },
-    {
-     "t": "p",
-     "text": "This is the half that separates the failure types. The DNS check asks twice, once through the system resolver and once straight to `1.1.1.1`, because the *combination* of answers is the diagnosis.",
-     "line": 674
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "check_dns() {\n  local sys direct\n  sys=$(dscacheutil -q host -a name $domain 2>/dev/null | awk '/^ip_address:/ {print $2; exit}')\n  direct=$(dig +short +time=2 +tries=1 @1.1.1.1 $domain A 2>/dev/null | grep -E '^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$' | head -1)\n  if [[ -n $sys ]]; then\n    ok \"DNS $domain\" \"$sys\"\n  elif [[ -n $direct ]]; then\n    bad \"DNS $domain\" \"system resolver fails, 1.1.1.1 answers ($direct)\" \"Your DNS server is dead: networksetup -getdnsservers Wi-Fi ; flush with: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder\"\n    return 1\n  else\n    bad \"DNS $domain\" \"no answer from any resolver\" \"UDP/53 may be blocked: try another network, or ask whether $domain exists\"\n    return 1\n  fi\n}\n\ncheck_portal() {\n  local body\n  body=$(curl -s -m 5 http://captive.apple.com/hotspot-detect.html 2>/dev/null)\n  if [[ $body == *Success* ]]; then\n    ok \"captive portal\" \"none\"\n  else\n    warn \"captive portal\" \"probe page altered or empty\" \"Open http://neverssl.com in a browser and log in to the network's portal\"\n  fi\n}\n\ncheck_tcp() {\n  local port=443 h=${${url#*://}%%[/:]*}\n  if nc -z -w 5 $h $port 2>/dev/null; then\n    ok \"tcp $h:$port\" \"open\"\n  else\n    bad \"tcp $h:$port\" \"cannot connect\" \"Firewall or host down: test another site; if only this one fails, the fault is on its side\"\n    return 1\n  fi\n}\n\ncheck_https() {\n  local out rc code dns con tls ttfb tot\n  out=$(curl -sS -o /dev/null -m 8 -w '%{http_code} %{time_namelookup} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total}' $url 2>/dev/null)\n  rc=$?\n  case $rc in\n    0) ;;\n    6)  bad \"HTTP $url\" \"curl 6: could not resolve host\" \"See the DNS result above\"; return 1 ;;\n    7)  bad \"HTTP $url\" \"curl 7: connection failed\" \"Port closed or blocked\"; return 1 ;;\n    28) bad \"HTTP $url\" \"curl 28: timed out\" \"Server or path too slow: run the curl -w timing loop\"; return 1 ;;\n    35|60) bad \"HTTP $url\" \"curl $rc: TLS problem\" \"Check the clock with date, then: openssl s_client -connect ${${url#*://}%%/*}:443 -servername ${${url#*://}%%/*} </dev/null\"; return 1 ;;\n    *)  bad \"HTTP $url\" \"curl exit $rc\" \"Run: curl -v $url\"; return 1 ;;\n  esac\n  set -- ${=out}\n  code=$1 dns=$2 con=$3 tls=$4 ttfb=$5 tot=$6\n  (( tls > 0 )) || tls=$con\n  local d t s w\n  d=$(( dns * 1000 )) t=$(( (con - dns) * 1000 )) s=$(( (tls - con) * 1000 )) w=$(( (ttfb - tls) * 1000 ))\n  if [[ $code == [23]* ]]; then\n    ok \"HTTP $url\" \"$code in $(printf '%.0f' $(( tot * 1000 ))) ms (dns $(printf '%.0f' $d), tcp $(printf '%.0f' $t), tls $(printf '%.0f' $s), wait $(printf '%.0f' $w))\"\n  else\n    warn \"HTTP $url\" \"status $code\" \"The server answered with an error: it is the service, not your network\"\n  fi\n}",
-     "line": 676
-    },
-    {
-     "t": "p",
-     "text": "`${${url#*://}%%[/:]*}` strips the scheme (`https://`), then everything from the first `/` or `:` onward, leaving the bare host. `set -- ${=out}` splits the curl output on whitespace (the `=` forces word splitting in zsh) into `$1`...`$6`.",
-     "line": 737
-    },
-    {
-     "t": "h",
-     "level": 3,
-     "text": "Step 4: Extras, summary and the run order",
-     "id": "step-4-extras-summary-and-the-run-order",
-     "line": 739
-    },
-    {
-     "t": "p",
-     "text": "The extras are warnings only: they point at problems that cause *slowness*, not outages.",
-     "line": 741
-    },
-    {
-     "t": "code",
-     "lang": "sh",
-     "attrs": {},
-     "code": "check_extras() {\n  # path MTU: full-size DF packet\n  if ! ping -c 1 -t 3 -D -s 1472 1.1.1.1 >/dev/null 2>&1; then\n    warn \"path MTU\" \"1500-byte packets do not pass\" \"Find the limit with ping -D -s; fix MSS or MTU on the router or tunnel\"\n  fi\n  # IPv6: only test when a global address exists\n  if ifconfig $iface 2>/dev/null | grep -Eq 'inet6 [23]'; then\n    if ! curl -6 -s -o /dev/null -m 5 $url 2>/dev/null; then\n      warn \"IPv6\" \"global address but curl -6 fails\" \"Disable IPv6 for the service or fix it on the router: networksetup -setv6off Wi-Fi\"\n    fi\n  fi\n  # system proxy\n  if scutil --proxy 2>/dev/null | grep -Eq '(HTTP|HTTPS|ProxyAutoConfig)Enable : 1'; then\n    warn \"proxy\" \"a system proxy is enabled\" \"Browsers use it, curl does not: scutil --proxy\"\n  fi\n}\n\ncheck_link && check_address && check_gateway && check_internet &&\n  check_dns && { check_portal; check_tcp && check_https && check_extras }\n\nprint\nif (( fails )); then\n  print \"Diagnosis: $fails failure(s), $warns warning(s). Start with the first FAIL above.\"\nelif (( warns )); then\n  print \"Working, with $warns warning(s).\"\nelse\n  print \"All layers healthy.\"\nfi\nif (( ${#fixes} )); then\n  print \"Suggested next steps:\"\n  for f in $fixes; do print \"  - $f\"; done\nfi\nexit $(( fails > 255 ? 255 : fails ))",
-     "line": 743
-    },
-    {
-     "t": "p",
-     "text": "The chain `a && b && c && ...` is the whole stop-at-first-failure logic: each `check_*` returns non-zero after printing its FAIL, and `&&` skips everything after it. The braces group the last four checks so `check_portal` runs but cannot stop the climb.",
-     "line": 779
-    },
-    {
-     "t": "anatomy",
-     "title": "Stop-at-first-failure chaining",
-     "tokens": [
-      {
-       "tok": "check_link",
-       "exp": "layer 1-2: returns 1 after printing a FAIL"
-      },
-      {
-       "tok": "&&",
-       "exp": "run the next test only if the previous returned 0"
-      },
-      {
-       "tok": "check_address",
-       "exp": "needs a link to mean anything"
-      },
-      {
-       "tok": "&&",
-       "exp": "same rule, one layer up"
-      },
-      {
-       "tok": "check_gateway",
-       "exp": "needs an address"
-      },
-      {
-       "tok": "&&",
-       "exp": "the climb stops at the first test that returns non-zero"
-      },
-      {
-       "tok": "check_dns",
-       "exp": "never runs if a lower layer failed"
-      }
-     ],
-     "line": 781
-    },
-    {
-     "t": "code",
-     "lang": "term",
-     "attrs": {
-      "sample": true
-     },
-     "code": "$ netdoctor.zsh\n[ OK ] link en0             active\n[ OK ] address              192.168.1.23\n[ OK ] gateway 192.168.1.1  2.8 ms\n[ OK ] internet 1.1.1.1     12.0 ms\n[FAIL] DNS example.com      system resolver fails, 1.1.1.1 answers (93.184.216.34)\n\nDiagnosis: 1 failure(s), 0 warning(s). Start with the first FAIL above.\nSuggested next steps:\n  - Your DNS server is dead: networksetup -getdnsservers Wi-Fi ; flush with: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder\n$ echo $?\n1",
-     "line": 791
-    },
-    {
-     "t": "callout",
-     "kind": "try",
-     "title": "Break it on purpose",
-     "blocks": [
-      {
-       "t": "p",
-       "text": "Run `netdoctor.zsh` on a healthy network and confirm it ends with `All layers healthy.` Then reproduce each fault in turn: turn Wi-Fi off (link or route fails first), run it with `-d does-not-exist.invalid` (DNS fails, lower layers stay green), run it with `-u https://expired.badssl.com` (TLS failure with curl exit 60). Each fault should stop the walk at a different layer. If one does not, your script has a bug worth finding.",
-       "line": 1
-      }
-     ],
-     "line": 806
-    },
-    {
-     "t": "callout",
-     "kind": "tip",
-     "title": "Stretch goals",
-     "blocks": [
-      {
-       "t": "p",
-       "text": "Add a `-v` flag that prints the raw command output behind each check. Add a check that your DNS servers from `scutil --dns` respond. Append a timestamped one-line summary to `~/netdoctor.log` on every run and schedule it with launchd (see [Scripting](#scripting)), so you have evidence the next time the network misbehaves \"sometimes\".",
-       "line": 1
-      }
-     ],
-     "line": 809
-    }
-   ],
-   "line": 546
   },
   {
    "t": "h",
@@ -1293,7 +1090,7 @@
   },
   {
    "t": "p",
-   "text": "The gateway is fast, TCP and TLS are fast, and the whole delay sits in the first column on the second run: five seconds of DNS. The first resolver timed out (the usual per-server timeout) and the second answered. The layer is **name resolution**, and the cause is a dead resolver in the list. `networksetup -getdnsservers Wi-Fi` shows the list; remove the dead entry.",
+   "text": "The gateway is fast, TCP and TLS are fast, and the whole delay sits in the first column on the second run: five seconds of DNS. The first resolver timed out (the usual per-server time-out) and the second answered. The layer is **name resolution**, and the cause is a dead resolver in the list. `networksetup -getdnsservers Wi-Fi` shows the list; remove the dead entry.",
    "line": 854
   },
   {
@@ -1337,7 +1134,7 @@
    "hints": [
     "For each one ask which test splits the stack in half."
    ],
-   "solution": "1. Both devices reach the internet, so test from the Mac on the same Wi-Fi: `curl -sv` that site. A DNS answer that differs from the phone's, or a connection that stalls, points at DNS or the path. Compare `dig +short site` with `dig +short @1.1.1.1 site`.\n2. The IP layer is healthy; the fault is name resolution. Run `dig +short @1.1.1.1 dns.google` and `scutil --dns` to find which resolver fails.\n3. Port 443 answered with a reset: the host is up and nothing listens there (or a firewall actively rejects). Port 8443 gave no answer: packets are being dropped, a firewall policy or a dead service on a host that silently ignores closed ports. Refused is a fast \"no\", timeout is silence.",
+   "solution": "1. Both devices reach the internet, so test from the Mac on the same Wi-Fi: `curl -sv` that site. A DNS answer that differs from the phone's, or a connection that stalls, points at DNS or the path. Compare `dig +short site` with `dig +short @1.1.1.1 site`.\n2. The IP layer is healthy; the fault is name resolution. Run `dig +short @1.1.1.1 dns.google` and `scutil --dns` to find which resolver fails.\n3. Port 443 answered with a reset: the host is up and nothing listens there (or a firewall actively rejects). Port 8443 gave no answer: packets are being dropped, a firewall policy or a dead service on a host that silently ignores closed ports. Refused is a fast \"no\", time-out is silence.",
    "why": [
     {
      "t": "p",
@@ -1552,7 +1349,7 @@
       }
      ],
      "answers": [],
-     "why": "A refusal is a TCP reset sent by a live host. A silent drop produces a timeout instead.",
+     "why": "A refusal is a TCP reset sent by a live host. A silent drop produces a time-out instead.",
      "line": 968
     },
     {
@@ -1616,6 +1413,252 @@
     }
    ],
    "line": 954
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Project: netdoctor.zsh",
+   "id": "netdoctor",
+   "line": 544
+  },
+  {
+   "t": "project",
+   "id": "troubleshoot-pr-netdoctor-zsh-a-diagnosis-that-stops-at-the-broken-layer",
+   "title": "netdoctor.zsh, a diagnosis that stops at the broken layer",
+   "level": "core",
+   "time": 45,
+   "skills": [
+    "function design",
+    "exit codes",
+    "bottom-up testing",
+    "curl -w",
+    "parsing command output"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "`netcheck.zsh` ([Shell Scripting in zsh](#scripting)) reports six results and keeps going. `netdoctor.zsh` is smarter about order: it tests bottom-up, stops climbing when a layer fails (the layers above would only fail for the same reason), distinguishes warnings from failures, and ends with a short list of suggested fixes. The exit status is the number of failures, so it still works in cron and launchd.",
+     "line": 552
+    },
+    {
+     "t": "code",
+     "lang": "ascii",
+     "attrs": {},
+     "code": "   link ─▶ address ─▶ gateway ─▶ internet ─▶ DNS ─▶ portal ─▶ TCP ─▶ HTTPS ─▶ extras\n     │        │          │           │                                          │\n     └────────┴──────────┴───────────┘                                          └─ MTU, IPv6, proxy\n        a FAIL here stops the climb:                                               (warnings only)\n        higher tests would only repeat the failure",
+     "line": 554
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 1: Skeleton, helpers and the fix list",
+     "id": "step-1-skeleton-helpers-and-the-fix-list",
+     "line": 562
+    },
+    {
+     "t": "p",
+     "text": "Create `~/bin/netdoctor.zsh`. The helpers `ok`, `warn` and `bad` print a coloured line; `bad` also stores a suggested fix so the summary can list them.",
+     "line": 564
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "#!/bin/zsh\n# netdoctor.zsh - test the network bottom-up, stop at the first broken layer, suggest a fix\n# Usage: netdoctor.zsh [-d domain] [-u url] [-h]\nsetopt PIPE_FAIL NO_UNSET\nzmodload zsh/datetime\n\ndomain=example.com url=https://example.com\nfails=0 warns=0\niface= myip= gw=\ntypeset -a fixes\nprog=${0:t}\n\nusage() { print -u2 \"usage: $prog [-d domain] [-u url]\"; exit ${1:-2} }\n\nwhile getopts \":d:u:h\" opt; do\n  case $opt in\n    d) domain=$OPTARG ;;\n    u) url=$OPTARG ;;\n    h) usage 0 ;;\n    *) usage ;;\n  esac\ndone\nshift $(( OPTIND - 1 ))\n\nif [[ -t 1 ]]; then\n  c_ok=$'\\e[32m' c_warn=$'\\e[33m' c_bad=$'\\e[31m' c_off=$'\\e[0m'\nelse\n  c_ok= c_warn= c_bad= c_off=\nfi\n\nok()   { printf '%s[ OK ]%s %-20s %s\\n' \"$c_ok\" \"$c_off\" \"$1\" \"$2\" }\nwarn() { printf '%s[WARN]%s %-20s %s\\n' \"$c_warn\" \"$c_off\" \"$1\" \"$2\"; (( ++warns )); [[ -n ${3:-} ]] && fixes+=(\"$3\"); return 0 }\nbad()  { printf '%s[FAIL]%s %-20s %s\\n' \"$c_bad\" \"$c_off\" \"$1\" \"$2\"; (( ++fails )); [[ -n ${3:-} ]] && fixes+=(\"$3\"); return 0 }",
+     "line": 566
+    },
+    {
+     "t": "p",
+     "text": "The `${3:-}` form supplies an empty string when no third argument was passed. Without it, `NO_UNSET` would abort the script on the first `ok` call that omits the fix.",
+     "line": 602
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 2: The lower layers",
+     "id": "step-2-the-lower-layers",
+     "line": 604
+    },
+    {
+     "t": "p",
+     "text": "Each check returns 0 to continue and 1 to stop the climb. Warnings return 0 because the layer is usable.",
+     "line": 606
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "check_link() {\n  iface=$(route -n get default 2>/dev/null | awk '/interface:/ {print $2}')\n  if [[ -z $iface ]]; then\n    bad \"default route\" \"none\" \"Join a network, or cycle Wi-Fi: networksetup -setairportpower en0 off; networksetup -setairportpower en0 on\"\n    return 1\n  fi\n  local st\n  st=$(ifconfig $iface 2>/dev/null | awk '/status:/ {print $2}')\n  if [[ $st == inactive ]]; then\n    bad \"link $iface\" \"inactive\" \"Check the cable or rejoin Wi-Fi\"\n    return 1\n  fi\n  ok \"link $iface\" \"${st:-up}\"\n}\n\ncheck_address() {\n  myip=$(ipconfig getifaddr $iface 2>/dev/null)\n  if [[ -z $myip ]]; then\n    bad \"address\" \"$iface has no IPv4 address\" \"sudo ipconfig set $iface DHCP\"\n    return 1\n  elif [[ $myip == 169.254.* ]]; then\n    bad \"address\" \"$myip (link-local, DHCP failed)\" \"sudo ipconfig set $iface DHCP, then check the router's DHCP server\"\n    return 1\n  fi\n  ok \"address\" \"$myip\"\n}\n\ncheck_gateway() {\n  gw=$(route -n get default 2>/dev/null | awk '/gateway:/ {print $2}')\n  [[ -n $gw ]] || { ok \"gateway\" \"none (point-to-point link)\"; return 0 }\n  local out loss avg\n  out=$(ping -c 4 -t 6 $gw 2>/dev/null)\n  loss=$(print -r -- \"$out\" | awk '/packet loss/ {print $7}')\n  avg=$(print -r -- \"$out\" | awk -F/ '/round-trip/ {printf \"%.1f\", $5}')\n  loss=${loss%\\%}\n  if [[ -z $loss || $loss == 100.0 ]]; then\n    bad \"gateway $gw\" \"no reply\" \"Wrong network or router down: power-cycle the router, then run: arp -an | grep $gw\"\n    return 1\n  elif (( loss > 0 )); then\n    warn \"gateway $gw\" \"${loss}% loss, ${avg} ms\" \"Weak or noisy link: move closer, try 5 GHz, run: networkQuality\"\n  else\n    ok \"gateway $gw\" \"${avg} ms\"\n  fi\n}\n\ncheck_internet() {\n  local out loss avg\n  out=$(ping -c 3 -t 5 1.1.1.1 2>/dev/null)\n  loss=$(print -r -- \"$out\" | awk '/packet loss/ {print $7}')\n  avg=$(print -r -- \"$out\" | awk -F/ '/round-trip/ {printf \"%.1f\", $5}')\n  if [[ -z $loss || ${loss%\\%} == 100.0 ]]; then\n    bad \"internet 1.1.1.1\" \"no reply\" \"Gateway works but nothing beyond it: check the modem and ISP, then: traceroute -n 1.1.1.1\"\n    return 1\n  fi\n  ok \"internet 1.1.1.1\" \"${avg} ms\"\n}",
+     "line": 608
+    },
+    {
+     "t": "p",
+     "text": "The `loss` field comes from the macOS statistics line `3 packets transmitted, 3 packets received, 0.0% packet loss`, whose seventh whitespace-separated word is `0.0%`. When ping cannot even send, there is no statistics line, `loss` is empty, and the empty test catches it.",
+     "line": 667
+    },
+    {
+     "t": "callout",
+     "kind": "gotcha",
+     "title": "Quote what you feed to awk",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "`print -r -- \"$out\"` keeps the multi-line ping output intact. zsh does not word-split an unquoted `$out` by default, but bash and sh do: there `echo $out` joins the words into one long line, so the `/packet loss/` pattern would still match but field numbers would shift. Quoting is correct in every shell.",
+       "line": 1
+      }
+     ],
+     "line": 669
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 3: Name resolution, portal, transport and application",
+     "id": "step-3-name-resolution-portal-transport-and-application",
+     "line": 672
+    },
+    {
+     "t": "p",
+     "text": "This is the half that separates the failure types. The DNS check asks twice, once through the system resolver and once straight to `1.1.1.1`, because the *combination* of answers is the diagnosis.",
+     "line": 674
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "check_dns() {\n  local sys direct\n  sys=$(dscacheutil -q host -a name $domain 2>/dev/null | awk '/^ip_address:/ {print $2; exit}')\n  direct=$(dig +short +time=2 +tries=1 @1.1.1.1 $domain A 2>/dev/null | grep -E '^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$' | head -1)\n  if [[ -n $sys ]]; then\n    ok \"DNS $domain\" \"$sys\"\n  elif [[ -n $direct ]]; then\n    bad \"DNS $domain\" \"system resolver fails, 1.1.1.1 answers ($direct)\" \"Your DNS server is dead: networksetup -getdnsservers Wi-Fi ; flush with: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder\"\n    return 1\n  else\n    bad \"DNS $domain\" \"no answer from any resolver\" \"UDP/53 may be blocked: try another network, or ask whether $domain exists\"\n    return 1\n  fi\n}\n\ncheck_portal() {\n  local body\n  body=$(curl -s -m 5 http://captive.apple.com/hotspot-detect.html 2>/dev/null)\n  if [[ $body == *Success* ]]; then\n    ok \"captive portal\" \"none\"\n  else\n    warn \"captive portal\" \"probe page altered or empty\" \"Open http://neverssl.com in a browser and log in to the network's portal\"\n  fi\n}\n\ncheck_tcp() {\n  local port=443 h=${${url#*://}%%[/:]*}\n  if nc -z -w 5 $h $port 2>/dev/null; then\n    ok \"tcp $h:$port\" \"open\"\n  else\n    bad \"tcp $h:$port\" \"cannot connect\" \"Firewall or host down: test another site; if only this one fails, the fault is on its side\"\n    return 1\n  fi\n}\n\ncheck_https() {\n  local out rc code dns con tls ttfb tot\n  out=$(curl -sS -o /dev/null -m 8 -w '%{http_code} %{time_namelookup} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total}' $url 2>/dev/null)\n  rc=$?\n  case $rc in\n    0) ;;\n    6)  bad \"HTTP $url\" \"curl 6: could not resolve host\" \"See the DNS result above\"; return 1 ;;\n    7)  bad \"HTTP $url\" \"curl 7: connection failed\" \"Port closed or blocked\"; return 1 ;;\n    28) bad \"HTTP $url\" \"curl 28: timed out\" \"Server or path too slow: run the curl -w timing loop\"; return 1 ;;\n    35|60) bad \"HTTP $url\" \"curl $rc: TLS problem\" \"Check the clock with date, then: openssl s_client -connect ${${url#*://}%%/*}:443 -servername ${${url#*://}%%/*} </dev/null\"; return 1 ;;\n    *)  bad \"HTTP $url\" \"curl exit $rc\" \"Run: curl -v $url\"; return 1 ;;\n  esac\n  set -- ${=out}\n  code=$1 dns=$2 con=$3 tls=$4 ttfb=$5 tot=$6\n  (( tls > 0 )) || tls=$con\n  local d t s w\n  d=$(( dns * 1000 )) t=$(( (con - dns) * 1000 )) s=$(( (tls - con) * 1000 )) w=$(( (ttfb - tls) * 1000 ))\n  if [[ $code == [23]* ]]; then\n    ok \"HTTP $url\" \"$code in $(printf '%.0f' $(( tot * 1000 ))) ms (dns $(printf '%.0f' $d), tcp $(printf '%.0f' $t), tls $(printf '%.0f' $s), wait $(printf '%.0f' $w))\"\n  else\n    warn \"HTTP $url\" \"status $code\" \"The server answered with an error: it is the service, not your network\"\n  fi\n}",
+     "line": 676
+    },
+    {
+     "t": "p",
+     "text": "`${${url#*://}%%[/:]*}` strips the scheme (`https://`), then everything from the first `/` or `:` onward, leaving the bare host. `set -- ${=out}` splits the curl output on whitespace (the `=` forces word splitting in zsh) into `$1`...`$6`.",
+     "line": 737
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Step 4: Extras, summary and the run order",
+     "id": "step-4-extras-summary-and-the-run-order",
+     "line": 739
+    },
+    {
+     "t": "p",
+     "text": "The extras are warnings only: they point at problems that cause *slowness*, not outages.",
+     "line": 741
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "check_extras() {\n  # path MTU: full-size DF packet\n  if ! ping -c 1 -t 3 -D -s 1472 1.1.1.1 >/dev/null 2>&1; then\n    warn \"path MTU\" \"1500-byte packets do not pass\" \"Find the limit with ping -D -s; fix MSS or MTU on the router or tunnel\"\n  fi\n  # IPv6: only test when a global address exists\n  if ifconfig $iface 2>/dev/null | grep -Eq 'inet6 [23]'; then\n    if ! curl -6 -s -o /dev/null -m 5 $url 2>/dev/null; then\n      warn \"IPv6\" \"global address but curl -6 fails\" \"Disable IPv6 for the service or fix it on the router: networksetup -setv6off Wi-Fi\"\n    fi\n  fi\n  # system proxy\n  if scutil --proxy 2>/dev/null | grep -Eq '(HTTP|HTTPS|ProxyAutoConfig)Enable : 1'; then\n    warn \"proxy\" \"a system proxy is enabled\" \"Browsers use it, curl does not: scutil --proxy\"\n  fi\n}\n\ncheck_link && check_address && check_gateway && check_internet &&\n  check_dns && { check_portal; check_tcp && check_https && check_extras }\n\nprint\nif (( fails )); then\n  print \"Diagnosis: $fails failure(s), $warns warning(s). Start with the first FAIL above.\"\nelif (( warns )); then\n  print \"Working, with $warns warning(s).\"\nelse\n  print \"All layers healthy.\"\nfi\nif (( ${#fixes} )); then\n  print \"Suggested next steps:\"\n  for f in $fixes; do print \"  - $f\"; done\nfi\nexit $(( fails > 255 ? 255 : fails ))",
+     "line": 743
+    },
+    {
+     "t": "p",
+     "text": "The chain `a && b && c && ...` is the whole stop-at-first-failure logic: each `check_*` returns non-zero after printing its FAIL, and `&&` skips everything after it. The braces group the last four checks so `check_portal` runs but cannot stop the climb.",
+     "line": 779
+    },
+    {
+     "t": "anatomy",
+     "title": "Stop-at-first-failure chaining",
+     "tokens": [
+      {
+       "tok": "check_link",
+       "exp": "layer 1-2: returns 1 after printing a FAIL"
+      },
+      {
+       "tok": "&&",
+       "exp": "run the next test only if the previous returned 0"
+      },
+      {
+       "tok": "check_address",
+       "exp": "needs a link to mean anything"
+      },
+      {
+       "tok": "&&",
+       "exp": "same rule, one layer up"
+      },
+      {
+       "tok": "check_gateway",
+       "exp": "needs an address"
+      },
+      {
+       "tok": "&&",
+       "exp": "the climb stops at the first test that returns non-zero"
+      },
+      {
+       "tok": "check_dns",
+       "exp": "never runs if a lower layer failed"
+      }
+     ],
+     "line": 781
+    },
+    {
+     "t": "code",
+     "lang": "term",
+     "attrs": {
+      "sample": true
+     },
+     "code": "$ netdoctor.zsh\n[ OK ] link en0             active\n[ OK ] address              192.168.1.23\n[ OK ] gateway 192.168.1.1  2.8 ms\n[ OK ] internet 1.1.1.1     12.0 ms\n[FAIL] DNS example.com      system resolver fails, 1.1.1.1 answers (93.184.216.34)\n\nDiagnosis: 1 failure(s), 0 warning(s). Start with the first FAIL above.\nSuggested next steps:\n  - Your DNS server is dead: networksetup -getdnsservers Wi-Fi ; flush with: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder\n$ echo $?\n1",
+     "line": 791
+    },
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Break it on purpose",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Run `netdoctor.zsh` on a healthy network and confirm it ends with `All layers healthy.` Then reproduce each fault in turn: turn Wi-Fi off (link or route fails first), run it with `-d does-not-exist.invalid` (DNS fails, lower layers stay green), run it with `-u https://expired.badssl.com` (TLS failure with curl exit 60). Each fault should stop the walk at a different layer. If one does not, your script has a bug worth finding.",
+       "line": 1
+      }
+     ],
+     "line": 806
+    },
+    {
+     "t": "callout",
+     "kind": "tip",
+     "title": "Stretch goals",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Add a `-v` flag that prints the raw command output behind each check. Add a check that your DNS servers from `scutil --dns` respond. Append a timestamped one-line summary to `~/netdoctor.log` on every run and schedule it with launchd (see [Shell Scripting in zsh](#scripting)), so you have evidence the next time the network misbehaves \"sometimes\".",
+       "line": 1
+      }
+     ],
+     "line": 809
+    }
+   ],
+   "line": 546
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Try it in the practice terminal",
+   "id": "sim",
+   "line": 993
+  },
+  {
+   "t": "p",
+   "text": "The simulator has canned output for the lab LAN `192.168.1.0/24`, so you can rehearse the first layers without touching your real network. Read the routing table, check the gateway and look up a name.",
+   "line": 995
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ route -n get default\n   route to: default\ndestination: default\n       mask: default\n    gateway: 192.168.1.1\n  interface: en0\n      flags: <UP,GATEWAY,DONE,STATIC,PRCLONING,GLOBAL>\n recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire\n       0         0         0         0         0         0      1500         0 \n$ ping -c 3 192.168.1.1\nPING 192.168.1.1 (192.168.1.1): 56 data bytes\n64 bytes from 192.168.1.1: icmp_seq=0 ttl=64 time=2.100 ms\n64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=2.470 ms\n64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=1.890 ms\n\n--- 192.168.1.1 ping statistics ---\n3 packets transmitted, 3 packets received, 0.0% packet loss\nround-trip min/avg/max/stddev = 1.890/2.153/2.470/0.240 ms\n$ dig +short example.com\n93.184.216.34",
+   "line": 997
+  },
+  {
+   "t": "widget",
+   "name": "sim",
+   "args": {
+    "cwd": "~/lab",
+    "chapter": "troubleshoot"
+   },
+   "line": 1003
   },
   {
    "t": "h",
@@ -1687,37 +1730,6 @@
    "t": "p",
    "text": "`networkQuality` (macOS 12 or later) measures throughput, responsiveness and queueing under load, the real cause of many \"slow internet\" complaints.",
    "line": 954
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Try it in the practice terminal",
-   "id": "sim",
-   "line": 993
-  },
-  {
-   "t": "p",
-   "text": "The simulator has canned output for the lab LAN `192.168.1.0/24`, so you can rehearse the first layers without touching your real network. Read the routing table, check the gateway and look up a name.",
-   "line": 995
-  },
-  {
-   "t": "code",
-   "lang": "term",
-   "attrs": {
-    "sim": true,
-    "filled": true
-   },
-   "code": "$ route -n get default\n   route to: default\ndestination: default\n       mask: default\n    gateway: 192.168.1.1\n  interface: en0\n      flags: <UP,GATEWAY,DONE,STATIC,PRCLONING,GLOBAL>\n recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire\n       0         0         0         0         0         0      1500         0 \n$ ping -c 3 192.168.1.1\nPING 192.168.1.1 (192.168.1.1): 56 data bytes\n64 bytes from 192.168.1.1: icmp_seq=0 ttl=64 time=2.100 ms\n64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=2.470 ms\n64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=1.890 ms\n\n--- 192.168.1.1 ping statistics ---\n3 packets transmitted, 3 packets received, 0.0% packet loss\nround-trip min/avg/max/stddev = 1.890/2.153/2.470/0.240 ms\n$ dig +short example.com\n93.184.216.34",
-   "line": 997
-  },
-  {
-   "t": "widget",
-   "name": "sim",
-   "args": {
-    "cwd": "~/lab",
-    "chapter": "troubleshoot"
-   },
-   "line": 1003
   },
   {
    "t": "h",
