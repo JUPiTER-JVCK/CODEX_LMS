@@ -48,7 +48,7 @@ blocks = [
     H2('Types: numbers, text, true and false', 'kinds'),
     P('''Those three boxes held three different sorts of thing. Every value has a **type**, the kind of thing it is, and the type
     decides what you can do with it. You can multiply two numbers but not two sentences. You can turn a piece of text into capitals
-    but not a number. These are the four types you will use constantly:'''),
+    but not a number. These are the types you will use constantly:'''),
     TABLE(['Type', 'What it holds', 'Python', 'JavaScript', 'Picture in Memory'], [
         ['Whole number', 'counting things: 0, 7, -3', '`7`', '`7`', 'a number tile'],
         ['Decimal number', 'measuring things: 2.5', '`2.5`', '`2.5`', 'a number tile'],
@@ -198,7 +198,7 @@ blocks = [
     UL('Use letters, digits and underscores; no spaces; do not start with a digit (`2fast` is an error).',
        'Names are **case sensitive**: `energy`, `Energy` and `ENERGY` are three different boxes. This is a classic source of bugs.',
        'Python programmers write `snake_case` (words joined by underscores, `max_energy`); JavaScript programmers write `camelCase` (`maxEnergy`). The language does not force it; everyone expects it.',
-       'Avoid words the language already uses (`print`, `class`, `for`, `if`), because shadowing them causes confusing errors.'),
+       'Do not use a word the language already uses. `class`, `for` and `if` are refused outright. `print` in Python and `console` in JavaScript are accepted, which is worse: the name now means your box, so the next `print(...)` or `console.log(...)` fails.'),
     TABLE(['Poor', 'Better', 'Why'], [
         ['`x`', '`energy`', 'says what it holds'],
         ['`e2`', '`energy_after_trip`', 'says which energy, and when'],
