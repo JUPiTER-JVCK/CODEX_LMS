@@ -11,12 +11,6 @@
   },
   {
    "file": "docs/wiki/AI-Engineering-and-Agents.md",
-   "old": "A2A, observability, telemetry, evaluation |",
-   "new": "A2A, observability, telemetry, test replay |",
-   "why": "Evaluation moved from AI Systems to Evaluating AI"
-  },
-  {
-   "file": "docs/wiki/AI-Engineering-and-Agents.md",
    "old": "Held-out set, interval, paired comparison, judge, contamination, cost",
    "new": "Held-out set, interval, paired comparison, repeated trials, judge, grader, contamination, cost",
    "why": "Repeated trials and the grader stand in Evaluating AI now"
