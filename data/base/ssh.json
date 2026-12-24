@@ -4,8 +4,13 @@
  "sub": "Log in, copy files and tunnel traffic to another machine over an encrypted channel, with keys instead of passwords",
  "part": "net",
  "num": "",
- "time": 90,
+ "time": 95,
  "level": "core",
+ "needs": [
+  "networks",
+  "scripting",
+  "ports"
+ ],
  "goals": [
   "Explain how SSH authenticates the server and the user, and what known_hosts protects you from",
   "Create an ed25519 key pair, install the public key on a server and use ssh-agent and the macOS Keychain",
@@ -14,11 +19,19 @@
   "Build local, remote and dynamic tunnels and say which one a situation needs",
   "Harden an SSH server so only your key gets in, without locking yourself out"
  ],
+ "summary": [
+  "SSH encrypts one connection and authenticates the server by its host key, which `known_hosts` remembers after the first visit.",
+  "A key pair replaces the password: the private key stays on your Mac, and `ssh-agent` holds it unlocked so you type the passphrase rarely.",
+  "`~/.ssh/config` turns long commands into aliases, including a jump through a bastion with `ProxyJump`.",
+  "`scp`, `sftp` and `rsync` copy files over the same login. A trailing slash on an `rsync` source copies the contents, and `--delete` needs a dry run first.",
+  "A port forward carries another TCP service through SSH: `-L` listens on your Mac, `-R` on the server, and `-D` is a SOCKS proxy.",
+  "Harden a server only after the key works in a second session: passwords off, root login off, and `AllowUsers` set."
+ ],
  "file": "18-ssh.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Every machine you will run for years, a Raspberry Pi, a homelab server, a VPS, a router, is managed through one protocol: SSH, the Secure Shell. In this chapter you will log in to a remote machine, run single commands on it from a pipeline, move files in both directions, reach services that are not exposed to the network, and lock the whole thing down. The Mac in front of you already has the client; with one setting it can also be the server, so you can practice with nothing but `localhost`.",
+   "text": "Nmap finds the service that listens on almost every server. That service is SSH, the Secure Shell. Every machine you will run for years, a Raspberry Pi, a homelab server, a VPS, a router, is managed through it. In this chapter you will log in to a remote machine, run single commands on it from a pipeline, move files in both directions, reach services that are not exposed to the network, and lock the whole thing down. The Mac in front of you already has the client; with one setting it can also be the server, so you can practise with nothing but `localhost`.",
    "line": 14
   },
   {
@@ -55,7 +68,7 @@
   },
   {
    "t": "p",
-   "text": "**Layer 1, transport.** Both sides announce their software version and lists of algorithms they support, then agree on a key exchange. Both ends contribute secret values and derive the same session keys without ever sending them (a Diffie-Hellman style exchange; since OpenSSH 10 the default is `mlkem768x25519-sha256`, which adds a post-quantum method to the elliptic curve `curve25519-sha256` that was the standard before). The server proves who it is by **signing** the exchange with its **host key**, a key pair as in the [TLS primer](#networks/tls-in-one-page). From that point every byte is encrypted and integrity-checked, typically with `chacha20-poly1305` or AES-GCM.",
+   "text": "**Layer 1, transport.** Both sides announce their software version and lists of algorithms they support, then agree on a key exchange. Both ends contribute secret values and derive the same session keys without ever sending them. That is a Diffie-Hellman style exchange: each side keeps a secret and sends a public value, and both compute the same shared secret. From OpenSSH 9.0 the default was already a post-quantum hybrid, `sntrup761x25519-sha512@openssh.com`. Since OpenSSH 10 the default is `mlkem768x25519-sha256`, which pairs a post-quantum method with the elliptic-curve exchange `curve25519-sha256`. An elliptic curve here is a public-key method with short keys. A post-quantum method is one meant to stay hard even for a future quantum computer. The server proves who it is by **signing** the exchange with its **host key**. Signing, as the [TLS primer](#networks/tls-in-one-page) explains, makes a value only the private key can produce, and anyone can check it with the public key. From that point every byte is encrypted and integrity-checked, typically with `chacha20-poly1305` or AES-GCM. Those are authenticated ciphers: they hide the bytes and detect any change.",
    "line": 40
   },
   {
@@ -65,7 +78,7 @@
   },
   {
    "t": "p",
-   "text": "**Layer 3, connection.** One encrypted TCP connection carries many independent **channels**: an interactive shell, a single remote command, a file transfer, and any number of port forwards. That multiplexing is why tunnels and `ControlMaster` (below) are cheap.",
+   "text": "**Layer 3, connection.** One encrypted TCP connection carries many independent **channels**: an interactive shell, a single remote command, a file transfer, and any number of port forwards. Multiplexing means sharing one connection among those channels, which is why tunnels and `ControlMaster` (below) are cheap.",
    "line": 44
   },
   {
@@ -96,7 +109,7 @@
   },
   {
    "t": "p",
-   "text": "Each `known_hosts` line is `host keytype base64-key`, one per host and key type. Hostnames may appear hashed (`|1|salt|hash`) so a stolen file does not list your servers; see `ssh-keygen -F` below to look up a host regardless.",
+   "text": "Each `known_hosts` line is `host keytype base64-key`, one per host and key type. Host names may appear hashed (`|1|salt|hash`) so a stolen file does not list your servers; see `ssh-keygen -F` in the command reference to look up a host regardless.",
    "line": 62
   },
   {
@@ -175,7 +188,7 @@
   },
   {
    "t": "p",
-   "text": "A password can be guessed, phished or typed into a keylogger, and a server that allows passwords is attacked all day by bots. A **key pair** replaces it with mathematics:",
+   "text": "A password can be guessed, phished or typed into a keylogger, and a server that allows passwords is attacked all day by bots. A **key pair**, two keys that belong together as in the [TLS primer](#networks/tls-in-one-page), replaces the password with mathematics:",
    "line": 95
   },
   {
@@ -362,11 +375,15 @@
     },
     {
      "t": "p",
-     "text": "`UseKeychain` is an Apple extension. If you also use a Homebrew OpenSSH, which does not know it, add `IgnoreUnknown UseKeychain` above it so the config does not error out. Before macOS 12 the flag was spelled `-K`; that spelling is deprecated, so use the long form.",
+     "text": "`UseKeychain` is an Apple extension. If you also use a Homebrew OpenSSH, which does not know it, add `IgnoreUnknown UseKeychain` above it so the config does not error out. Before macOS 12 the option was spelled `-K`; that spelling is deprecated, so use the long form.",
      "line": 9
     }
    ],
    "line": 172
+  },
+  {
+   "t": "p",
+   "text": "Four commands do the daily work. `ssh-keygen` makes and inspects keys and looks hosts up in `known_hosts`. `ssh-agent` holds unlocked private keys in memory. `ssh-add` loads a key into that agent, lists what it holds, or removes keys. `ssh-copy-id` appends a public key to a remote `authorized_keys` and sets safe permissions. The cards are in [Keys and the agent](#ssh/ref-agent)."
   },
   {
    "t": "h",
@@ -422,7 +439,7 @@
   },
   {
    "t": "p",
-   "text": "An exit status of **255** always means `ssh` itself failed (cannot connect, authentication failed). Any other number came from the remote command.",
+   "text": "An exit status of **255** usually means `ssh` itself failed (cannot connect, authentication failed). Any other number came from the remote command. A remote command can also end with 255, so 255 alone does not prove that `ssh` failed.",
    "line": 311
   },
   {
@@ -471,7 +488,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`ssh pi htop` or `ssh pi sudo nano /etc/hosts` fail with \"Pseudo-terminal will not be allocated\" or garbled output, because a remote *command* gets no terminal by default. Force one with `-t`: `ssh -t pi htop`. In the other direction, `-T` disables it, which is what you want in scripts that pipe binary data.",
+     "text": "A remote *command* gets no terminal by default, so `ssh pi htop` or `ssh pi sudo nano /etc/hosts` often fails or prints garbled output: `htop` needs a terminal, and `sudo` may refuse without one. The message \"Pseudo-terminal will not be allocated\" appears when a terminal was asked for and the local input is not one, for example `ssh -t` in a pipe. Force a terminal with `-t`: `ssh -t pi htop`. In the other direction, `-T` disables it, which is what you want in scripts that pipe binary data.",
      "line": 1
     }
    ],
@@ -922,8 +939,12 @@
   },
   {
    "t": "p",
-   "text": "Servers on a private network are often reachable only via a **bastion** or jump host. `ProxyJump` (or `-J`) opens an SSH connection to the jump host, asks it to open a TCP connection to the target, and runs a *second, end-to-end encrypted* SSH session through that pipe. The jump host sees only ciphertext and never holds your keys, which is why it is safer than [agent forwarding](#ssh/cmd-ssh-agent).",
+   "text": "Servers on a private network are often reachable only via a **bastion** or jump host. `ProxyJump` (or `-J`) opens an SSH connection to the jump host, asks it to open a TCP connection to the target, and runs a *second, end-to-end encrypted* SSH session through that pipe. The jump host sees only ciphertext and never holds your keys.",
    "line": 496
+  },
+  {
+   "t": "p",
+   "text": "**Agent forwarding** (`ssh -A`, or `ForwardAgent` in the config) is a different tool. It lends the first hop the keys already loaded in *your* local agent, so a second hop can ask that agent to sign. The private key stays on your Mac. Anyone who can use your account, or root, on the first hop can then ask your agent to sign while the session is open. Prefer `ProxyJump`. The card is at [ssh-agent](#ssh/cmd-ssh-agent)."
   },
   {
    "t": "callout",
@@ -1004,7 +1025,7 @@
   },
   {
    "t": "p",
-   "text": "`scp source destination`, where a remote path is written `[user@]host:path`. A bare `host:` means the remote home directory.",
+   "text": "`scp source destination`, where a remote path is written `[user@]host:path`. A bare `host:` means the remote home folder. Unix still calls that a directory in paths and messages.",
    "line": 521
   },
   {
@@ -1766,7 +1787,7 @@
   },
   {
    "t": "p",
-   "text": "On a server that logs SSH failures to the journal, this ranks the source IPs of failed password attempts: the `awk` takes the fourth field from the end, which on Debian's format is the address.",
+   "text": "On a server that logs SSH failures to the journal, this ranks the source addresses of failed password attempts. `journalctl` reads that journal. Linux services come later in the book. The `awk` takes the fourth field from the end, which on Debian's format is the address.",
    "line": 821
   },
   {
@@ -1859,7 +1880,7 @@
   },
   {
    "t": "p",
-   "text": "Debian-based systems (Raspberry Pi OS, Ubuntu) read extra files from `/etc/ssh/sshd_config.d/`, and for most `sshd` settings the **first value read wins**, with drop-ins processed in alphabetical order before the main file's later lines. A file named `10-hardening.conf` therefore beats a cloud image's `50-cloud-init.conf` that re-enables passwords.",
+   "text": "Debian-based systems (Raspberry Pi OS, Ubuntu) read extra files from `/etc/ssh/sshd_config.d/`, and for most `sshd` settings the **first value read wins**, with drop-ins processed in alphabetical order before the main file's later lines. A file named `10-hardening.conf` therefore beats a cloud image's `50-cloud-init.conf` that re-enables passwords. `systemctl` is the command that starts, stops and reloads those Linux services.",
    "line": 853
   },
   {
@@ -2289,7 +2310,7 @@
      "answers": [
       "255"
      ],
-     "why": "255 is reserved for failures of `ssh` itself. Statuses from 0 to 254 come from the remote command.",
+     "why": "When the host cannot be reached, `ssh` reports 255. A reachable remote command usually returns its own status, which is often 0 to 254, but a remote command may also return 255.",
      "line": 1023
     },
     {
@@ -2449,7 +2470,7 @@
   },
   {
    "t": "p",
-   "text": "The cards of ssh-keygen, ssh-agent, ssh-add and ssh-copy-id. They are for looking a command up, not for reading in one go."
+   "text": "The cards of ssh-keygen, ssh-agent, ssh-add and ssh-copy-id. They are for looking a command up after the lesson."
   },
   {
    "t": "h",
@@ -2822,7 +2843,7 @@
    "t": "code",
    "lang": "sh",
    "attrs": {},
-   "code": "ssh-keygen -lf ~/.ssh/id_ed25519.pub",
+   "code": "ssh-keygen -lf ~/.ssh/id_ed25519_lab.pub",
    "line": 1044
   },
   {
@@ -2848,7 +2869,7 @@
   },
   {
    "t": "p",
-   "text": "The first two show the fingerprint of your public key and the keys loaded in the agent. `ssh -G` prints the settings that will really apply to a host after every `Host` block in your config. The last prints the server's host key fingerprint: compare it with the one GitHub publishes in its documentation, which is exactly the check you skip when you answer \"yes\" to the first-connection prompt.",
+   "text": "The first two show the fingerprint of your lab public key and the keys loaded in the agent. `ssh -G` prints the settings that will really apply to a host after every `Host` block in your config. The last prints the server's host key fingerprint: compare it with the one GitHub publishes in its documentation, which is exactly the check you skip when you answer \"yes\" to the first-connection prompt.",
    "line": 1044
   },
   {
@@ -2860,7 +2881,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [VPNs and Tunnels](#vpn) takes the tunnel idea from SSH to whole networks: WireGuard, IPsec and OpenVPN, and what each one hides and reveals. Later, [Troubleshooting a network](#troubleshoot) puts every tool from this part to work on one question: where exactly is it broken?",
+   "text": "Next: [VPNs and Tunnels](#vpn) takes the tunnel idea from SSH to whole networks: WireGuard, IPsec and OpenVPN, and what each one hides and reveals. After that, [Switching and Routing](#routing) shows how those packets find a way.",
    "line": 1113
   }
  ],
