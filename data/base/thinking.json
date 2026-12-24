@@ -47,7 +47,7 @@
   },
   {
    "t": "p",
-   "text": "You write a program as **source code**, and a compiler or an interpreter turns it into something the CPU can run, as [How Computers Work](#computers/programs) showed. The part you control is the source text: its logic is the same whichever route it takes.",
+   "text": "You write a program as **source code**. A compiler translates it into machine code, or an interpreter reads it and carries it out, as [How Computers Work](#computers/programs) showed. The part you control is the source text: its logic is the same whichever route it takes.",
    "line": 23
   },
   {
