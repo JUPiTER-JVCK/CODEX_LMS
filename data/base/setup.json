@@ -950,7 +950,7 @@
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  ~/lab\n  ├── README.txt              what is here\n  ├── access.log              120 web-server log lines (combined format)\n  ├── ips.txt                 23 IP addresses, with duplicates\n  ├── hosts.txt               10 domain names\n  ├── users.csv               name,role,ip,port with a header row\n  ├── ping.log                a saved macOS ping run, one lost probe\n  ├── scan.txt                a saved nmap scan of five LAN hosts\n  ├── notes.txt               free text with TODO and ERROR lines\n  └── data/\n      ├── alpha.txt  beta.txt  gamma.log  delta.log  report-2026-09.csv\n      └── archive/old.log",
+   "code": "  ~/lab\n  ├── README.txt              what is here\n  ├── access.log              120 web-server log lines (combined format)\n  ├── ips.txt                 23 IP addresses, with duplicates\n  ├── hosts.txt               10 domain names\n  ├── users.csv               name,role,ip,port with a header row\n  ├── ping.log                a saved macOS ping run, one lost probe\n  ├── scan.txt                a saved nmap scan of five LAN hosts\n  ├── notes.txt               free text with TODO and ERROR lines\n  ├── sec/                    lists and logs for the Ethical Hacking chapters\n  └── data/\n      ├── alpha.txt  beta.txt  gamma.log  delta.log  report-2026-09.csv\n      └── archive/old.log",
    "line": 429
   },
   {
@@ -1019,7 +1019,7 @@
    "attrs": {
     "sample": "1"
    },
-   "code": "$ cd ~/lab\n$ ls\nREADME.txt  access.log  data  hosts.txt  ips.txt  notes.txt  ping.log  scan.txt  users.csv\n$ wc -l access.log\n     120 access.log",
+   "code": "$ cd ~/lab\n$ ls\nREADME.txt  access.log  data  hosts.txt  ips.txt  notes.txt  ping.log  scan.txt  sec  users.csv\n$ wc -l access.log\n     120 access.log",
    "line": 464
   },
   {
@@ -1090,7 +1090,7 @@
     "sim": "1",
     "filled": true
    },
-   "code": "$ cd ~\n$ pwd\n/Users/learner\n$ cd ~/lab\n$ ls\nREADME.txt  data        ips.txt     ping.log    users.csv\naccess.log  hosts.txt   notes.txt   scan.txt\n$ ls -la\ntotal 88\ndrwxr-xr-x  3 learner  staff     64 Sep 14 10:22 .\ndrwxr-xr-x  3 learner  staff     64 Oct  8 09:41 ..\n-rw-r--r--  1 learner  staff    608 Sep 14 10:22 README.txt\n-rw-r--r--  1 learner  staff  13163 Sep 14 10:22 access.log\ndrwxr-xr-x  3 learner  staff     64 Sep 14 10:22 data\n-rw-r--r--  1 learner  staff    118 Sep 14 10:22 hosts.txt\n-rw-r--r--  1 learner  staff    239 Sep 14 10:22 ips.txt\n-rw-r--r--  1 learner  staff    593 Sep 14 10:22 notes.txt\n-rw-r--r--  1 learner  staff    798 Sep 14 10:22 ping.log\n-rw-r--r--  1 learner  staff   1153 Sep 14 10:22 scan.txt\n-rw-r--r--  1 learner  staff    270 Sep 14 10:22 users.csv",
+   "code": "$ cd ~\n$ pwd\n/Users/learner\n$ cd ~/lab\n$ ls\nREADME.txt  data        ips.txt     ping.log    sec\naccess.log  hosts.txt   notes.txt   scan.txt    users.csv\n$ ls -la\ntotal 88\ndrwxr-xr-x  4 learner  staff     64 Sep 14 10:22 .\ndrwxr-xr-x  3 learner  staff     64 Oct  8 09:41 ..\n-rw-r--r--  1 learner  staff    608 Sep 14 10:22 README.txt\n-rw-r--r--  1 learner  staff  13163 Sep 14 10:22 access.log\ndrwxr-xr-x  3 learner  staff     64 Sep 14 10:22 data\n-rw-r--r--  1 learner  staff    118 Sep 14 10:22 hosts.txt\n-rw-r--r--  1 learner  staff    239 Sep 14 10:22 ips.txt\n-rw-r--r--  1 learner  staff    593 Sep 14 10:22 notes.txt\n-rw-r--r--  1 learner  staff    798 Sep 14 10:22 ping.log\n-rw-r--r--  1 learner  staff   1153 Sep 14 10:22 scan.txt\ndrwxr-xr-x  2 learner  staff     64 Sep 14 10:22 sec\n-rw-r--r--  1 learner  staff    270 Sep 14 10:22 users.csv",
    "line": 487
   },
   {
