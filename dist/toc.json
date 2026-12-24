@@ -668,7 +668,7 @@
     },
     {
      "id": "find",
-     "text": "Finding files: globs, `find` and `mdfind`",
+     "text": "Finding files: globs, find and mdfind",
      "level": 2
     },
     {
@@ -1936,7 +1936,7 @@
     },
     {
      "id": "first",
-     "text": "`print` and `console.log`: your first program",
+     "text": "print and console.log: your first program",
      "level": 2
     },
     {
@@ -1982,7 +1982,7 @@
    "id": "code-vars",
    "num": 10,
    "title": "Variables and Values",
-   "sub": "Giving a program a memory: variables, the kinds of value, arithmetic, joining text and choosing good names",
+   "sub": "Giving a program a memory: variables, the types of value, arithmetic, joining text and choosing good names",
    "part": "code",
    "section": "First programs",
    "time": 90,
