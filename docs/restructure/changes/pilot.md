@@ -9,7 +9,7 @@
 | opening | (none) | "a wrong idea about paths or permissions comes back to bite you later" | The opening says why the chapter matters |
 | layout, drawing | `usr/bin, sbin` "(ls, grep, ping ...)"; `bin, sbin` "(sh, zsh, cp, mv ...)" | "(grep, awk, ssh ...)"; "(ls, cp, mv, sh, zsh, ping ...)" | E047 |
 | paths, table | `/usr/bin/ls` | `/bin/ls` | E047 |
-| reference, card `cp` | "the copy gets the new timestamp and your default permissions unless you ask to preserve them" | "a new copy gets a new timestamp and the permissions of the original, less those your `umask` removes [...] A file that was already there keeps its own permissions." | E046 |
+| reference, card `cp` | "the copy gets the new timestamp and your default permissions unless you ask to preserve them" | "a new copy gets a new timestamp and the permissions of the original, less those your `umask` removes [...] A file that was already there keeps its own permissions, unless you use `-p`." | E046 |
 | paths, view, space, helpers, archives, owners | (the cards stood here) | A paragraph in each says what the commands do, with the options that the practice needs, and links to their group | 37 cards moved to the new "Command reference" |
 | sim | "supports the commands used in the `term sim` examples: ..." | "knows these commands: ..." | `term sim` is a name from the source, not one the reader sees |
 | sim, practice | Two closing paragraphs with "Next:" | One, under "Key terms and what comes next" | One closing |
