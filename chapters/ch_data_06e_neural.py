@@ -12,7 +12,55 @@ blocks = [
         ['Spiral with 1 layer of 8, then 2 layers of 8', 'Which one learns the arms, and how many weights does each have?'],
         ['Ring with learning rate 3', 'What does the loss curve do?'],
     ]),
-    P('The second row is the key to everything. A sum of sums is just another sum. Without the bend, a network of a hundred layers is exactly as clever as one neuron. The bend is called the **activation function**. A popular one, ReLU, is nothing but “replace negative numbers by zero”.'),
+    P('The second row is the key to everything. A sum of sums is just another sum. Without the bend, a network of a hundred layers is exactly as clever as one neuron. The bend is called the **activation function**. A popular one, the rectified linear unit or ReLU, is nothing but “replace negative numbers by zero”.'),
+    H2('What a hidden layer adds to a straight line', 'hidden-layers'),
+    P('A small machine operates safely between two and eight degrees. A sensor value below two should trigger an alert. A value above eight should also trigger one. A technician plots readings of zero, five and ten on a line. The desired answers are alert, quiet, alert. Can a single weighted sum followed by one threshold draw that pattern?'),
+    P('If the weight is positive the score rises with temperature. Once the score passes the threshold it stays above it. A negative weight reverses the direction. A zero weight ignores temperature entirely. None can switch on at both ends and off in the middle. Training longer cannot give a straight line another bend.'),
+    P('Build two small detectors instead. One reports how far the reading falls below two, with a floor of zero. The other reports how far it rises above eight, also with a floor of zero. Each applies a linear expression followed by ReLU. Add the results and inspect the score.'),
+    RUN('''
+    def relu(x):
+        return max(0, x)
+
+    for t in [0, 2, 5, 8, 10]:
+        cold = relu(2 - t)
+        hot = relu(t - 8)
+        print(t, cold, hot, cold + hot)
+    ''', '0 2 0 2\n2 0 0 0\n5 0 0 0\n8 0 0 0\n10 0 2 2'),
+    P('The two intermediate values form a tiny hidden layer. The output is positive precisely outside the safe interval. Remove the two ReLU operations on paper. Adding `2 - t` to `t - 8` gives minus six for every input. That is the sum of sums again: without the bend the temperature cancels out of the score, and no further straight-line step can bring it back.'),
+    P('Here we supplied the weights and offsets because the operating limits were already known. A direct rule would be easy to maintain for this machine. Learning becomes useful when examples reveal complicated boundaries that we cannot state in advance. Even then, whether a network can express a useful rule and whether its training data actually teach that rule are separate questions.'),
+    H3('Wire a network that can separate opposites'),
+    P('Two door sensors should agree. Raise an alarm when exactly one is active. Plot the four possible inputs as corners of a square. The two alarms occupy opposite corners. Try drawing a single straight line with both alarms on one side and both quiet points on the other.'),
+    ASCII('''
+    second
+      1    alarm     quiet
+      0    quiet     alarm
+           0         1      first
+    '''),
+    P('One linear threshold cannot do this. Build two hidden features instead. The first asks whether the first input exceeds the second. The other asks the reverse. ReLU, `max(0, x)`, keeps only the positive evidence of each.'),
+    STEP('Two hidden units implement exclusive OR',
+         '''
+         for a in [0, 1]:
+             for b in [0, 1]:
+                 left = max(0, a - b)
+                 right = max(0, b - a)
+                 alarm = left + right
+                 print(a, b, alarm)
+         ''',
+         '''
+         for (const a of [0, 1]) {
+             for (const b of [0, 1]) {
+                 const left = Math.max(0, a - b);
+                 const right = Math.max(0, b - a);
+                 const alarm = left + right;
+                 console.log(a, b, alarm);
+             }
+         }
+         ''',
+         {3: 'The first unit uses weights +1 and −1.',
+          4: 'The second flips those weights.',
+          5: 'The output uses weights +1 and +1 on the two hidden values.',
+          'end': 'For both matching pairs the two hidden units are silent.'}),
+    P('Without the two max operations, adding the differences always gives zero. We chose the weights by hand. A training algorithm would start with different weights and use labelled examples to reduce a loss.'),
     H2('How it learns: who is to blame?', 'backprop'),
     P('The network gave a wrong answer. It has thousands of weights. Which ones should change, and in which direction? You could nudge each weight a little and see whether the loss falls, but that needs one full calculation per weight. **Backpropagation** finds the answer for all weights in a single backward pass, by passing the blame from the output to the input.'),
     LAB('backprop', 'Follow one training example forwards, then follow the blame backwards. Press train and watch the loss.'),
@@ -186,9 +234,10 @@ blocks = [
 ]
 
 CHAPTER = chapter('ml-neural', 'Neural Networks from Scratch',
-                  'Train a network live, write backpropagation yourself, and draw digits for one that runs in this page.', 'ml-unsup', 110,
+                  'Train a network live, write backpropagation yourself, and draw digits for one that runs in this page.', 'ml-unsup', 70,
                   ['Explain what a hidden layer and an activation add', 'Write a tiny automatic differentiation engine', 'Train a network in plain Python', 'Say what convolution shares and why it matters'],
                   blocks, [('activation function', 'the bend between layers without which depth is useless'),
+                           ('ReLU', 'an activation returning the larger of zero and its input'),
                            ('backpropagation', 'computing the slope of the loss for all weights in one backward pass'),
                            ('epoch', 'one pass over the training data'),
                            ('mini-batch', 'the small group of examples used for one step'),
