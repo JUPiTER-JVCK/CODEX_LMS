@@ -229,7 +229,7 @@ blocks = [
                   #######
                   ''']),
     CALLOUT('gotcha', 'Common mistakes with loops', '''Off by one: `range(3)` gives 3 values *starting at 0*, so it ends at 2. A `while` loop whose block never changes the thing it asks about, so it never ends. Changing a loop's own counter inside the block when you did not mean to.
-    Putting a line inside the block that should be after the loop (check the indentation, or the braces). Forgetting that the loop's variable still exists after the loop ends, holding the last value it had.'''),
+    Putting a line inside the block that should be after the loop (check the indentation, or the braces). In Python, forgetting that the loop's variable still exists after the loop ends, holding the last value it had (a JavaScript counter made with `let` is gone).'''),
 
     H2('Practice', 'practice'),
     EX('code-4-ex-countdown', 'Countdown', 'py',

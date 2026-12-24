@@ -91,7 +91,7 @@ The exercise, command or project step fails, or it cannot reach the result that 
 | E057 | `code-hello/two` | "You have now written the same ideas twice", and `code-capstone/practice`: "You wrote every example twice with the same structure". The opening box tells beginners "pick one and ignore the other". | |
 | E058 | `code-vars/names` | "Avoid words the language already uses (`print`, `class`, `for`, `if`), because shadowing them causes confusing errors." Only `print` can be shadowed. `class`, `for` and `if` as names are syntax errors. Run with Python. | |
 | E059 | `code-vars/kinds` | "The four kinds you will use constantly:" stands above a table with five rows. The fifth is "Nothing". | |
-| E060 | `code-loops/bit`, box "Common mistakes with loops" (locked) | "Forgetting that the loop's variable still exists after the loop ends, holding the last value it had." True in Python. In the JavaScript of this book (`let` in the header) it is gone: "lap is not defined". Run with Node. | |
+| E060 | `code-loops/bit`, box "Common mistakes with loops" (locked) | "Forgetting that the loop's variable still exists after the loop ends, holding the last value it had." True in Python. In the JavaScript of this book (`let` in the header) it is gone: "lap is not defined". Run with Node. | Fixed 24 December 2026. |
 | E061 | `code-loops/next`, belongs to U03 | "(`enumerate`, `zip`, comprehensions) looks odd, look at [Python Control Flow](#py-flow)". Comprehensions are explained in `py-data`. | |
 | E062 | `code-funcs/practice`, checkpoint | a function without `return`, `x = f() + 1`: "It fails, because the function gives back nothing (None / undefined) to add 1 to". True in Python. JavaScript does not fail, it stores `NaN`. Run with Node: `NaN`, no error. | |
 | E063 | `code-funcs/params` | arguments "are copied into those boxes for the length of the call". `code-lists/alias` says the opposite for lists ("a function that changes its list parameter changes the caller's list too"), and `code-objects/problem` builds on that ("The function receives the same dictionary"). True for numbers and text only. | |
@@ -503,3 +503,7 @@ The rows above keep the address they were found at. This is where they stand now
 - **E046, E047:** corrected in `files`.
 - **E057:** corrected in `code-hello/two`. The sentence in `code-capstone/practice` stands until that chapter is edited.
 - **E058, E059:** corrected in `code-vars` (the names tried with Python and Node).
+
+## Fixed in Phase 4, wave 1
+
+- **E060:** corrected in `code-loops/bit`. The locked box says what Gotti approved on 24 December 2026.
