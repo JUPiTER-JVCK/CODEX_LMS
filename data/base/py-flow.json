@@ -4,7 +4,7 @@
  "sub": "Make programs choose, repeat and reuse code, and package it as a command-line script",
  "part": "code",
  "num": "",
- "time": 70,
+ "time": 174,
  "level": "core",
  "goals": [
   "Write if/elif/else, conditional expressions and match statements",
@@ -12,6 +12,18 @@
   "Define functions with defaults, keyword-only parameters, *args and **kwargs, and return several values",
   "Predict variable scope with LEGB and avoid the mutable-default trap",
   "Structure a script with main(), __name__ and sys.argv"
+ ],
+ "needs": [
+  "py-basics",
+  "code-funcs",
+  "pipes"
+ ],
+ "summary": [
+  "`if`, `elif` and `else` run the first branch whose condition is true. `match` compares one value with a series of patterns and can take a list apart.",
+  "`for` repeats once per item, and `while` repeats while a condition holds. `break` leaves the loop, and `continue` skips to the next pass.",
+  "A function takes parameters and returns a value. A default that is a list is created once, so use `None` and build a new list inside.",
+  "Python looks up a name in the local scope, then any enclosing function, then the module, then the built-ins. A closure is an inner function that still sees the names of the call that created it.",
+  "A script that can also be imported guards its start with `if __name__ == \"__main__\":`. `main` returns the exit status, and messages about failure go to stderr."
  ],
  "file": "22-py-flow.gm",
  "blocks": [

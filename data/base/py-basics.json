@@ -4,7 +4,7 @@
  "sub": "Values, types, strings, bytes and the operators that connect them, with reference cards for the built-in functions and string methods used here",
  "part": "code",
  "num": "",
- "time": 159,
+ "time": 161,
  "level": "core",
  "goals": [
   "Choose the right numeric type and predict the result of //, %, ** and rounding",
@@ -12,6 +12,18 @@
   "Convert between str and bytes and explain what an encoding does",
   "Use comparison, logical, bitwise, membership and identity operators and know their precedence",
   "Apply an IP mask with bitwise operators and convert values safely between types"
+ ],
+ "needs": [
+  "py-start",
+  "computers",
+  "code-vars"
+ ],
+ "summary": [
+  "Python keeps whole numbers, decimals, `True` and `False`, `None`, text and bytes apart, and it does not convert between text and numbers on its own.",
+  "A slice `s[start:stop]` starts at `start` and stops before `stop`. An f-string puts values into text, and the format spec after the colon sets width, alignment and digits.",
+  "Text is `str` and raw data is `bytes`. An encoding, usually UTF-8, is the rule that turns one into the other.",
+  "Bitwise operators work on the bits of an integer. A mask keeps some bits and clears others, which is how an address and a prefix give a network address.",
+  "A variable is a name attached to an object. Assignment copies the name, not the object, so two names can share one list."
  ],
  "file": "21-py-basics.gm",
  "blocks": [

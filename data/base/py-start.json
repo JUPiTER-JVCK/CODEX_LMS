@@ -13,6 +13,18 @@
   "Create a PyCharm project, pick its interpreter and use Run, the Terminal and the Python Console",
   "Read input with input(), print results and build a small stdin-driven units tool"
  ],
+ "needs": [
+  "setup",
+  "zsh-basics",
+  "pipes"
+ ],
+ "summary": [
+  "Your Mac can have several Pythons. `which -a python3` shows the search order, and the first one is the one that runs. Leave Apple's `/usr/bin/python3` alone.",
+  "The REPL runs one statement at a time. A file runs with `python3 file.py`, a string with `-c`, and a module with `-m`.",
+  "A virtual environment gives one project its own packages. Create it with `python3 -m venv .venv`, and install with `python3 -m pip` so the package lands in that interpreter.",
+  "PyCharm runs the project with the interpreter shown in the corner of the window. If a script works in PyCharm and fails in Terminal, the two are using different Pythons.",
+  "`print` writes text, and `input()` always returns text, even when the line is digits. Convert it before you do arithmetic."
+ ],
  "file": "20-py-start.gm",
  "blocks": [
   {

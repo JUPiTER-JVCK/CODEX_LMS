@@ -4,7 +4,7 @@
  "sub": "Store, group, count and sort data with the right container, then summarise a web log in a few lines",
  "part": "code",
  "num": "",
- "time": 154,
+ "time": 155,
  "level": "core",
  "goals": [
   "Choose between list, tuple, dict, set and frozenset by asking about order, mutability and lookup",
@@ -13,6 +13,18 @@
   "Sort by one or several keys with sorted(), key= and a stable sort",
   "Count, group and rank data with Counter, defaultdict, deque and namedtuple",
   "Build the core of loganalyzer.py: parse log lines into records and summarise them"
+ ],
+ "needs": [
+  "py-flow",
+  "code-lists",
+  "code-dicts"
+ ],
+ "summary": [
+  "Choose a container by asking whether order matters, whether the data changes, and how you will look items up. A list keeps order, a dict looks up by key, and a set keeps unique items.",
+  "Assignment never copies a list. `copy()` copies one level, and `copy.deepcopy` copies nested lists too.",
+  "A comprehension builds a list, dict or set from a loop. A generator expression produces items one at a time and can be consumed once.",
+  "`sorted` returns a new list. `key=` names the value to compare, and a stable sort keeps the order of items whose keys are equal.",
+  "`Counter` counts, `defaultdict` creates a missing value on first use, and `deque` adds and removes at both ends. The project turns log lines into records and summarises them."
  ],
  "file": "23-py-data.gm",
  "blocks": [
