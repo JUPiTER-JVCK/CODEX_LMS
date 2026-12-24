@@ -1371,7 +1371,7 @@
     {
      "kind": "ex",
      "desc": "Remove a temp file on exit or interrupt",
-     "code": "tmp=$(mktemp); trap 'rm -f \"$tmp\"' EXIT INT TERM",
+     "code": "tmp=$(mktemp); trap 'rm -f \"$tmp\"' EXIT; trap 'exit 130' INT TERM",
      "out": "",
      "anat": null,
      "line": 777
