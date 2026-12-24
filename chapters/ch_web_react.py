@@ -199,15 +199,6 @@ blocks = [
       return { record, error };
     }
     ''', literal=True),
-    H3('Draw a race between two responses'),
-    P('A user opens East, then immediately opens West. West responds first. Without cleanup, the delayed East result can overwrite the West screen. Read the effect above and locate the exact operation that invalidates the first request.'),
-    ASCII('''
-    East    start ─────── abort ───────────── late result
-    West                 start ─── commit
-    screen  loading      loading   West
-    '''),
-    P('An abort signal can stop a fetch. It may arrive after some work has already completed. Check the signal before publishing results from additional asynchronous processing. Associate the displayed record with the selected ID so a previous success cannot masquerade as the new selection during a transition.'),
-    P('Read the queue diagrams in [Queueing a Series of State Updates](https://react.dev/learn/queueing-a-series-of-state-updates). Then use [Preserving and Resetting State](https://react.dev/learn/preserving-and-resetting-state) to explain why an editor might deliberately use a new key when the recipient changes.'),
     H2('When the slower search wins the race', 'effect-race'),
     P('A search box requests devices after the selected site changes. At time zero the visitor chooses East. A hundred milliseconds later they choose West. West replies after another hundred milliseconds. East takes a full second. A handler that always displays the last reply leaves the West heading above East’s devices.'),
     TABLE(['Elapsed time', 'Event', 'What the visitor wants'], [
@@ -231,6 +222,15 @@ blocks = [
     H3('What happens while the next reply is pending?'),
     P('An old result can already be stored when the selection changes. Render a loading view when the stored result belongs to a different site. In a complete component, combine success, pending and failure into one request state and track a request ID if repeated visits to the same site must be distinguished. Decide explicitly whether to show the previous data during refresh.'),
     P('The flag prevents obsolete updates after cleanup. The underlying operation may still consume resources. For a fetch that supports cancellation, an AbortController can also ask it to stop. Test the component with deliberately delayed replies in both orders. A consistently fast development server often hides this bug.'),
+    H3('Draw a race between two responses'),
+    P('A user opens East, then immediately opens West. West responds first. Without cleanup, the delayed East result can overwrite the West screen. Read the effect above and locate the exact operation that invalidates the first request.'),
+    ASCII('''
+    East    start ─────── abort ───────────── late result
+    West                 start ─── commit
+    screen  loading      loading   West
+    '''),
+    P('An abort signal can stop a fetch. It may arrive after some work has already completed. Check the signal before publishing results from additional asynchronous processing. Associate the displayed record with the selected ID so a previous success cannot masquerade as the new selection during a transition.'),
+    P('Read the queue diagrams in [Queueing a Series of State Updates](https://react.dev/learn/queueing-a-series-of-state-updates). Then use [Preserving and Resetting State](https://react.dev/learn/preserving-and-resetting-state) to explain why an editor might deliberately use a new key when the recipient changes.'),
     H2('Practice', 'practice'),
     JSRUN('''
     function h(tag, props, ...children) {
