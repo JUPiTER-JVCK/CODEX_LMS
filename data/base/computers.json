@@ -4,7 +4,7 @@
  "sub": "Bits, bytes, text encodings, processes, system calls and the terminal",
  "part": "found",
  "num": "",
- "time": 75,
+ "time": 80,
  "level": "basics",
  "goals": [
   "Convert numbers between binary, decimal and hexadecimal by hand",
@@ -12,6 +12,18 @@
   "Describe what the kernel, a process, a system call and a file descriptor are",
   "Tell a terminal from a shell and a compiled program from a script",
   "Say what a process inherits from its parent and what its exit status means"
+ ],
+ "needs": [
+  "welcome",
+  "setup"
+ ],
+ "summary": [
+  "A bit is a 0 or a 1, a byte is eight bits, and two hexadecimal digits write one byte exactly.",
+  "The same byte can be a number, a character or part of an instruction; only the program that reads it decides. UTF-8 writes a character in one to four bytes and leaves ASCII text as it was.",
+  "Two's complement stores negative numbers in the same bits, and network protocols send the most significant byte of a number first.",
+  "The kernel stands between programs and hardware. A process is a running program that asks the kernel for files and network connections through system calls.",
+  "An open file, device, pipe or socket is a small number to a process, its file descriptor; 0, 1 and 2 are standard input, output and error.",
+  "The Terminal app is only a window, the TTY passes bytes between it and the shell, and the shell starts the programs you name."
  ],
  "file": "02-computers.gm",
  "blocks": [

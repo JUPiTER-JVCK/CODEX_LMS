@@ -4,7 +4,7 @@
  "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
  "part": "zsh",
  "num": "",
- "time": 91,
+ "time": 95,
  "level": "core",
  "goals": [
   "Take a command line apart into command, options and arguments, and say which part the shell handles",
@@ -15,6 +15,18 @@
   "Edit and recall command lines with emacs keys, history expansion and search",
   "Build a ~/.zshrc with options, history, prompt, completion, aliases and a function",
   "Edit a file with nano and get out of vim alive"
+ ],
+ "needs": [
+  "setup",
+  "computers"
+ ],
+ "summary": [
+  "zsh splits a line into words, expands them in a fixed order and only then runs the command, so your quotes decide what the program gets to see.",
+  "A command name can be an alias, a reserved word, a function, a builtin or a file in `PATH`. zsh takes the first match in that order, and `type -a` shows them all.",
+  "Unlike bash, zsh does not split unquoted variables, counts arrays from 1 and treats a pattern without a match as an error.",
+  "Glob qualifiers in parentheses select files by type, age and size.",
+  "Programs see only the variables you export, and a child process cannot change its parent's.",
+  "In a new Terminal tab zsh reads `~/.zprofile`, where `PATH` belongs, and then `~/.zshrc`, where options, history, prompt, aliases and completion belong."
  ],
  "file": "06-zsh-basics.gm",
  "blocks": [
