@@ -1,0 +1,357 @@
+{
+ "unit": "G18",
+ "task": "3.3, S1, S4, S6, C40 and C41",
+ "ledger": "docs/restructure/notes/G18.csv (append the rows to ledger.csv; 11 of them belong to the follow edits)",
+ "follow": [
+  {
+   "file": "chapters/ch_code_10_capstone.py",
+   "old": "[JSON in JavaScript](#js-basics/json)",
+   "new": "[JSON in JavaScript](#js-data/json)",
+   "why": "S4: the json section moved to js-data"
+  },
+  {
+   "file": "chapters/ch_code_10_capstone.py",
+   "old": "'[JavaScript in Depth](#js-deeper), JSON in [APIs](#apis)'",
+   "new": "'[JavaScript Data](#js-data), JSON in [APIs](#apis)'",
+   "why": "S4: arrays and objects are taught in js-data"
+  },
+  {
+   "file": "chapters/ch_code_05_funcs.py",
+   "old": "[JavaScript in Depth](#js-deeper) (arrow functions, closures, `async`)",
+   "new": "[JavaScript in Depth](#js-deeper) (arrow functions, closures) and [Asynchronous JavaScript](#js-async) (`async`)",
+   "why": "S6: async moved to js-async"
+  },
+  {
+   "file": "chapters/ch_code_06_lists.py",
+   "old": "[JavaScript in Depth](#js-deeper): `map`, `filter`, `reduce`",
+   "new": "[JavaScript Data](#js-data): `map`, `filter`, `reduce`",
+   "why": "S4: the array methods are in js-data"
+  },
+  {
+   "file": "chapters/ch_code_07_dicts.py",
+   "old": "[JavaScript in Depth](#js-deeper), and for JSON in the wild",
+   "new": "[JavaScript Data](#js-data), and for JSON in the wild",
+   "why": "S4: the tools for lists and dictionaries are in js-data"
+  },
+  {
+   "file": "chapters/ch_code_09_objects.py",
+   "old": "[JavaScript in Depth](#js-deeper) (prototypes, modules, async)",
+   "new": "[JavaScript in Depth](#js-deeper) (prototypes, modules) and [Asynchronous JavaScript](#js-async) (async)",
+   "why": "S6: async moved to js-async"
+  },
+  {
+   "file": "chapters/ch_pr_02_game.py",
+   "old": "[JavaScript Fundamentals](#js-basics), [The DOM](#dom)",
+   "new": "[JavaScript Fundamentals](#js-basics), [JavaScript Data](#js-data), [The DOM](#dom)",
+   "why": "S4: the game uses arrays and objects, which are in js-data now"
+  },
+  {
+   "file": "chapters/ch_ai_02_apis.py",
+   "old": "Use [Node.js](#node) for the local SSE example.",
+   "new": "Use [Building Servers with Node](#node-servers) for the local SSE example.",
+   "why": "S1: server-sent events moved to node-servers"
+  },
+  {
+   "file": "data/base/web-intro.json",
+   "old": "Node.js (chapter [Node.js](#node))",
+   "new": "Node.js (chapter [Building Servers with Node](#node-servers))",
+   "why": "S1: servers moved to node-servers"
+  },
+  {
+   "file": "data/base/web-intro.json",
+   "old": "is all the server you need until [Node.js](#node).",
+   "new": "is all the server you need until [Building Servers with Node](#node-servers).",
+   "why": "S1: servers moved to node-servers"
+  },
+  {
+   "file": "data/base/xml.json",
+   "old": "**Next:** [Node.js](#node) moves JavaScript to the server: files, streams, an HTTP server from scratch and npm, so the pages you built in these chapters can talk to an API you wrote yourself.",
+   "new": "**Next:** [Node.js](#node) takes JavaScript out of the browser: files, streams and npm. [Building Servers with Node](#node-servers) then builds an HTTP server, so the pages you built in these chapters can talk to an API you wrote yourself.",
+   "why": "S1: the server is a chapter of its own"
+  },
+  {
+   "file": "data/base/css.json",
+   "old": "from values and types to arrays, objects and JSON.",
+   "new": "from values and types to functions. Arrays, objects and JSON follow in [JavaScript Data](#js-data).",
+   "why": "S4: the next chapter ends at functions"
+  },
+  {
+   "file": "data/base/web-capstone.json",
+   "old": "The API follows [HTTP and TLS](#http) and [Node.js](#node).",
+   "new": "The API follows [HTTP and TLS](#http), [Node.js](#node) and [Building Servers with Node](#node-servers).",
+   "why": "S1: servers moved to node-servers"
+  },
+  {
+   "file": "data/base/web-capstone.json",
+   "old": "[Node.js](#node/express) built the same features",
+   "new": "[Building Servers with Node](#node-servers/express) built the same features",
+   "why": "S1: the express section moved"
+  },
+  {
+   "file": "data/base/web-capstone.json",
+   "old": "the same trap as the default `sort()` from [JavaScript fundamentals](#js-basics).",
+   "new": "the same trap as the default `sort()` from [JavaScript Data](#js-data/sorting-needs-a-comparator).",
+   "why": "S4: sorting is in js-data"
+  },
+  {
+   "file": "data/base/devtools.json",
+   "old": "[JavaScript in Depth](#js-deeper) builds a reusable `retry()` helper.",
+   "new": "[Asynchronous JavaScript](#js-async) builds a reusable `retry()` helper.",
+   "why": "S6: retrying moved to js-async"
+  },
+  {
+   "file": "data/base/dom.json",
+   "old": "(see [the event loop](#js-deeper) for the queueing rules)",
+   "new": "(see [the event loop](#js-async/event-loop) for the queueing rules)",
+   "why": "S6: the event loop moved"
+  },
+  {
+   "file": "data/base/dom.json",
+   "old": "Details of `fetch`, `res.ok` and `AbortController` are in [JavaScript in Depth](#js-deeper).",
+   "new": "Details of `fetch`, `res.ok` and `AbortController` are in [Asynchronous JavaScript](#js-async/fetch).",
+   "why": "S6: fetch moved"
+  },
+  {
+   "file": "data/base/next.json",
+   "old": "[JavaScript](#js-basics), [in depth](#js-deeper)",
+   "new": "[JavaScript](#js-basics), [data](#js-data), [in depth](#js-deeper), [asynchronous](#js-async)",
+   "why": "S4, S6: the row names fetch and async, which have their own chapter"
+  },
+  {
+   "file": "data/base/next.json",
+   "old": "\"[Node.js](#node)\"",
+   "new": "\"[Building Servers with Node](#node-servers)\"",
+   "why": "S1: the row is about serving an API"
+  },
+  {
+   "file": "data/base/cheats.json",
+   "old": "Taught in [JavaScript fundamentals](#js-basics) and [JavaScript in depth](#js-deeper).",
+   "new": "Taught in [JavaScript fundamentals](#js-basics), [JavaScript Data](#js-data), [JavaScript in depth](#js-deeper) and [Asynchronous JavaScript](#js-async).",
+   "why": "S4, S6: the cheat sheet covers all four chapters"
+  },
+  {
+   "file": "data/base/cheats.json",
+   "old": "Taught in [Node.js](#node).",
+   "new": "Taught in [Node.js](#node) and [Building Servers with Node](#node-servers).",
+   "why": "S1: the cheat sheet covers both"
+  },
+  {
+   "file": "apple/Tests/CodexCoreTests/CodexCoreTests.swift",
+   "old": "XCTAssertEqual(toc.chapters.count, 186)",
+   "new": "XCTAssertEqual(toc.chapters.count, 189)",
+   "why": "G18 adds three chapters (js-data, js-async, node-servers) to the 186 of d00abbd; add what the other wave-2 groups add or remove"
+  },
+  {
+   "file": "src/ws-9-art-h.js",
+   "old": "  SC['js-deeper'] = function () {",
+   "new": "  SC['js-data'] = function () {\n    var o = '';\n    function cell(x, y, s, cls, tc) { return box(x, y, 118, 22, cls, 5) + text(x + 59, y + 15.5, s, tc + ' mid', 'style=\"font-size:12px\"'); }\n    ['router', 'macbook', 'pi', 'nas', 'printer', 'homeassistant'].forEach(function (s, i) { var hot = i === 2 || i === 5; o += cell(24, 34 + i * 25, s, hot ? 'a' : 'mu', hot ? 'tp' : 'tx'); });\n    [[222, ['pi', 'homeassistant'], 'a', 0.3], [420, [\"'pi'\", \"'homeassistant'\"], 'b', 0.8], [618, [\"'homeassistant'\", \"'pi'\"], 'b', 1.3]].forEach(function (c) { c[1].forEach(function (s, i) { o += group(cell(c[0], 72 + i * 30, s, c[2], 'tp'), 'pop', delay(c[3] + i * 0.2)); }); });\n    [['filter', 146], ['map', 344], ['toSorted', 542]].forEach(function (a) { o += arrow(a[1], 98, a[1] + 72, 98, 'sa w2') + text(a[1] + 36, 88, a[0], 'tb mid'); });\n    return o + text(83, 22, 'six devices', 'tx mid') + text(281, 22, 'the servers', 'tx mid') + text(479, 22, 'their names', 'tx mid') + text(677, 22, 'in order', 'tx mid');\n  };\n\n  SC['js-deeper'] = function () {\n    var o = box(28, 40, 220, 124, 'smu w1 dash', 10) + text(138, 30, 'counter() has returned', 'tx mid') + text(48, 76, 'let count = 0', 'tx') + text(48, 104, 'return () => ++count', 'tx') + text(48, 144, 'the call is over', 'tx');\n    o += arrow(256, 102, 298, 102, 'sa w2');\n    o += box(308, 40, 196, 124, 'a', 12) + text(406, 66, 'next()', 'tp mid', 'style=\"font-size:16px\"') + box(328, 80, 156, 68, 'panel', 9) + text(406, 108, 'count = 3', 'tb mid', 'style=\"font-size:15px\"') + text(406, 133, 'kept alive', 'tx mid') + text(406, 30, 'the function it gave back', 'tx mid');\n    [1, 2, 3].forEach(function (v, i) { var y = 48 + i * 38; o += path('M510 102C530 102 530 ' + (y + 13) + ' 552 ' + (y + 13), 'sb w2 flow') + group(box(558, y, 46, 26, 'b', 13) + text(581, y + 18, String(v), 'tp mid'), 'pop', delay(0.3 + i * 0.4)); });\n    return o + text(581, 30, 'calls', 'tx mid') + box(636, 56, 100, 92, 'smu w1 dash', 8) + text(686, 82, 'outside', 'tx mid') + text(686, 108, 'count?', 'tb mid') + cross(686, 128, 7);\n  };\n\n  SC['node-servers'] = function () {\n    var o = text(72, 62, 'request', 'tb mid') + text(72, 82, 'GET /api', 'tx mid') + arrow(112, 70, 142, 70, 'sa w2');\n    ['log', 'cors', 'json', 'route'].forEach(function (s, i) { var x = 148 + i * 120; o += box(x, 46, 92, 48, i === 3 ? 'b' : 'a', 9) + text(x + 46, 75, s, 'tp mid') + (i < 3 ? arrow(x + 96, 70, x + 116, 70, 'sa w2') : ''); });\n    o += arrow(604, 70, 630, 70, 'smu w2') + box(636, 46, 100, 48, 'mu', 9) + text(686, 67, 'error', 'tx mid') + text(686, 84, 'handler', 'tx mid');\n    o += path('M554 100V150H76V100', 'sok w2 flow') + path(poly([[76, 94], [70, 106], [82, 106]], true), 'ok') + text(440, 172, '200 and JSON', 'tb mid');\n    return o + path('M314 100V150', 'sok w2 flow') + text(324, 128, '204 to OPTIONS', 'tx') + text(194, 30, 'each station calls next()', 'tx');\n  };\n\n  SC['js-async'] = function () {",
+   "why": "S1, S4, S6: the picture of the two queues goes with the event loop to js-async; js-data, js-deeper and node-servers get new scenes (captions under placements)"
+  }
+ ],
+ "follow_note": "Each \"old\" occurs exactly once in the file on d00abbd. The entry for src/ws-9-art-h.js renames the scene SC['js-deeper'] to SC['js-async'] and puts three new scenes before it; it needs the captions under \"placements\". The chapter count in apple/Tests has to be added up with the other groups.",
+ "placements": [
+  "move: add js-data {\"part\": \"web\", \"file\": \"0665\", \"section\": \"\"}, js-async {\"part\": \"web\", \"file\": \"0675\", \"section\": \"\"}, node-servers {\"part\": \"web\", \"file\": \"0725\", \"section\": \"\"}",
+  "sections \"JavaScript and the browser\": js-data after js-basics, js-async after js-deeper",
+  "sections \"Data and services\": node-servers after node",
+  "add: rename the key \"js-deeper\" to \"js-async\" (the event loop puzzle goes with the section event-loop)",
+  "add: delete apis \"limits\" (the retry lab is now written in chapters/ch_srv_05_reliability.py, directly after the circuit breaker paragraph)",
+  "art \"js-async\": the caption that \"js-deeper\" has on d00abbd, unchanged",
+  "art \"js-data\": \"Each step takes a list and hands a new one on. What goes in stays as it was.\"",
+  "art \"js-deeper\": \"A function takes the variables of its birthplace with it. Nothing outside can reach them.\"",
+  "art \"node-servers\": \"A request walks down the line. Each station passes it on or answers it.\""
+ ],
+ "redirects": {
+  "js-basics/arrays": "js-data/arrays",
+  "js-basics/callbacks-find-filter-map-reduce": "js-data/callbacks-find-filter-map-reduce",
+  "js-basics/sorting-needs-a-comparator": "js-data/sorting-needs-a-comparator",
+  "js-basics/flattening-building-and-destructuring-arrays": "js-data/flattening-building-and-destructuring-arrays",
+  "js-basics/cmd-array-prototype-push": "js-data/cmd-array-prototype-push",
+  "js-basics/cmd-array-prototype-splice": "js-data/cmd-array-prototype-splice",
+  "js-basics/cmd-array-prototype-slice": "js-data/cmd-array-prototype-slice",
+  "js-basics/cmd-array-prototype-includes": "js-data/cmd-array-prototype-includes",
+  "js-basics/cmd-array-prototype-find": "js-data/cmd-array-prototype-find",
+  "js-basics/cmd-array-prototype-filter": "js-data/cmd-array-prototype-filter",
+  "js-basics/cmd-array-prototype-map": "js-data/cmd-array-prototype-map",
+  "js-basics/cmd-array-prototype-reduce": "js-data/cmd-array-prototype-reduce",
+  "js-basics/cmd-array-prototype-sort": "js-data/cmd-array-prototype-sort",
+  "js-basics/cmd-array-prototype-tosorted": "js-data/cmd-array-prototype-tosorted",
+  "js-basics/cmd-array-prototype-join": "js-data/cmd-array-prototype-join",
+  "js-basics/cmd-array-prototype-flat": "js-data/cmd-array-prototype-flat",
+  "js-basics/cmd-array-prototype-some": "js-data/cmd-array-prototype-some",
+  "js-basics/cmd-array-from": "js-data/cmd-array-from",
+  "js-basics/keys-are-strings-and-their-order-has-a-rule": "js-data/keys-are-strings-and-their-order-has-a-rule",
+  "js-basics/entries-fromentries-and-destructuring": "js-data/entries-fromentries-and-destructuring",
+  "js-basics/js-destructuring": "js-data/js-destructuring",
+  "js-basics/cmd-js-destructuring": "js-data/cmd-js-destructuring",
+  "js-basics/cmd-object-keys": "js-data/cmd-object-keys",
+  "js-basics/cmd-object-entries": "js-data/cmd-object-entries",
+  "js-basics/cmd-object-fromentries": "js-data/cmd-object-fromentries",
+  "js-basics/json": "js-data/json",
+  "js-basics/cmd-json-stringify": "js-data/cmd-json-stringify",
+  "js-basics/cmd-json-parse": "js-data/cmd-json-parse",
+  "js-basics/dates": "js-data/dates",
+  "js-basics/cmd-new-date": "js-data/cmd-new-date",
+  "js-basics/python": "js-data/python",
+  "js-basics/js-basics-ex-parse-a-csv-string-into-objects": "js-data/js-basics-ex-parse-a-csv-string-into-objects",
+  "js-basics/js-basics-ex-group-devices-by-type-with-reduce": "js-data/js-basics-ex-group-devices-by-type-with-reduce",
+  "js-basics/js-basics-ex-break-it-on-purpose-two-silent-bugs": "js-data/js-basics-ex-break-it-on-purpose-two-silent-bugs",
+  "js-basics/js-basics-ex-format-a-port-table-with-padstart": "js-data/js-basics-ex-format-a-port-table-with-padstart",
+  "js-deeper/event-loop": "js-async/event-loop",
+  "js-deeper/cmd-settimeout": "js-async/cmd-settimeout",
+  "js-deeper/cmd-setinterval": "js-async/cmd-setinterval",
+  "js-deeper/cmd-queuemicrotask": "js-async/cmd-queuemicrotask",
+  "js-deeper/lab-eventloop": "js-async/lab-eventloop",
+  "js-deeper/promises": "js-async/promises",
+  "js-deeper/chaining": "js-async/chaining",
+  "js-deeper/running-promises-together": "js-async/running-promises-together",
+  "js-deeper/cmd-promise": "js-async/cmd-promise",
+  "js-deeper/cmd-promise-prototype-then": "js-async/cmd-promise-prototype-then",
+  "js-deeper/cmd-promise-all": "js-async/cmd-promise-all",
+  "js-deeper/cmd-promise-allsettled": "js-async/cmd-promise-allsettled",
+  "js-deeper/cmd-promise-race": "js-async/cmd-promise-race",
+  "js-deeper/cmd-promise-any": "js-async/cmd-promise-any",
+  "js-deeper/async": "js-async/async",
+  "js-deeper/sequential-or-parallel": "js-async/sequential-or-parallel",
+  "js-deeper/js-async-function": "js-async/js-async-function",
+  "js-deeper/cmd-js-async-function": "js-async/cmd-js-async-function",
+  "js-deeper/cmd-await": "js-async/cmd-await",
+  "js-deeper/fetch": "js-async/fetch",
+  "js-deeper/sending-data-and-headers": "js-async/sending-data-and-headers",
+  "js-deeper/timeouts-and-cancellation": "js-async/timeouts-and-cancellation",
+  "js-deeper/retrying": "js-async/retrying",
+  "js-deeper/cmd-fetch": "js-async/cmd-fetch",
+  "js-deeper/cmd-response-prototype-json": "js-async/cmd-response-prototype-json",
+  "js-deeper/cmd-abortcontroller": "js-async/cmd-abortcontroller",
+  "js-deeper/js-deeper-ex-fetch-in-parallel-with-promise-all": "js-async/js-deeper-ex-fetch-in-parallel-with-promise-all",
+  "js-deeper/js-deeper-ex-retry-fn-attempts-against-api-flaky": "js-async/js-deeper-ex-retry-fn-attempts-against-api-flaky",
+  "js-deeper/js-deeper-ex-predict-the-order": "js-async/js-deeper-ex-predict-the-order",
+  "node/http-server": "node-servers/http-server",
+  "node/the-server": "node-servers/the-server",
+  "node/cmd-http-createserver": "node-servers/cmd-http-createserver",
+  "node/cmd-response-writehead": "node-servers/cmd-response-writehead",
+  "node/cmd-server-listen": "node-servers/cmd-server-listen",
+  "node/scripts-and-watch-mode": "node-servers/scripts-and-watch-mode",
+  "node/cmd-npm-run": "node-servers/cmd-npm-run",
+  "node/cmd-node-watch": "node-servers/cmd-node-watch",
+  "node/express": "node-servers/express",
+  "node/the-same-server-in-express": "node-servers/the-same-server-in-express",
+  "node/cmd-express": "node-servers/cmd-express",
+  "node/cmd-app-use": "node-servers/cmd-app-use",
+  "node/cmd-app-get": "node-servers/cmd-app-get",
+  "node/cmd-express-json": "node-servers/cmd-express-json",
+  "node/cmd-express-static": "node-servers/cmd-express-static",
+  "node/express-error-handler": "node-servers/express-error-handler",
+  "node/cmd-express-error-handler": "node-servers/cmd-express-error-handler",
+  "node/env": "node-servers/env",
+  "node/cmd-node-env-file": "node-servers/cmd-node-env-file",
+  "node/cors": "node-servers/cors",
+  "node/cmd-access-control-allow-origin": "node-servers/cmd-access-control-allow-origin",
+  "node/debug": "node-servers/debug",
+  "node/cmd-node-inspect": "node-servers/cmd-node-inspect",
+  "node/testing": "node-servers/testing",
+  "node/cmd-node-test": "node-servers/cmd-node-test",
+  "node/node-assert": "node-servers/node-assert",
+  "node/cmd-node-assert": "node-servers/cmd-node-assert",
+  "node/node-fetch": "node-servers/node-fetch",
+  "node/cmd-node-fetch": "node-servers/cmd-node-fetch",
+  "node/node-modern-runtime": "node-servers/node-modern-runtime",
+  "node/node-event-wire": "node-servers/node-event-wire",
+  "node/node-sqlite-fixture": "node-servers/node-sqlite-fixture",
+  "node/node-timer-delay": "node-servers/node-timer-delay",
+  "node/node-slow-reader": "node-servers/node-slow-reader",
+  "node/node-request-lifetime": "node-servers/node-request-lifetime",
+  "node/node-ex-a-devices-api-on-node-http": "node-servers/node-ex-a-devices-api-on-node-http",
+  "node/node-ex-port-it-to-express": "node-servers/node-ex-port-it-to-express",
+  "node/node-ex-break-it-forget-express-json": "node-servers/node-ex-break-it-forget-express-json",
+  "node/node-ex-test-the-devices-api-with-node-test": "node-servers/node-ex-test-the-devices-api-with-node-test",
+  "apis/lab-retry": "reliability/lab-retry",
+  "js-basics/objects": "js-data/objects"
+ },
+ "terms": [
+  "event loop, microtask, task, promise and AbortController go from js-deeper to js-async",
+  "destructuring goes from js-basics to js-data",
+  "middleware and .env file go from node to node-servers",
+  "preflight is dropped here: web-intro defines it (ledger row)"
+ ],
+ "times": {
+  "js-basics": "120 -> 100",
+  "js-data": "new: 90",
+  "js-deeper": "150 -> 135",
+  "js-async": "new: 105",
+  "node": "130 -> 100",
+  "node-servers": "new: 120",
+  "apis": "120 -> 110",
+  "reliability": "105 -> 110"
+ },
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (hours in welcome)",
+  "python3.12 tools/sync_docs.py (README and docs/wiki: three more chapters); tools/audit_phase9.py fails until this has run"
+ ],
+ "locked": [],
+ "errata": [
+  {
+   "chapter": "js-async",
+   "place": "fetch",
+   "text": "E153 moved here from js-deeper/fetch, unchanged. The new two sentences in apis/fetch do not repeat it."
+  },
+  {
+   "chapter": "js-async",
+   "place": "opening picture",
+   "text": "E154 moved here: the scene on the two queues is now SC['js-async']."
+  },
+  {
+   "chapter": "node-servers",
+   "place": "node-modern-runtime, node-sqlite-fixture",
+   "text": "E164 and E165 moved here from node, unchanged."
+  },
+  {
+   "chapter": "node-servers",
+   "place": "http-server",
+   "text": "E021 names devices-http.js \"from node-servers\"; that is now the chapter id as well."
+  },
+  {
+   "chapter": "apis",
+   "place": "auth, webhooks, project step 3",
+   "text": "E013, E166 and E168 stand as they were. E167 (api_client.py) is in apis/fetch below the shortened opening and is untouched."
+  },
+  {
+   "chapter": "reliability",
+   "place": "real",
+   "text": "E004 is untouched."
+  },
+  {
+   "chapter": "js-basics",
+   "place": "syntax, strings",
+   "text": "E150 and E151 are untouched."
+  },
+  {
+   "chapter": "js-deeper",
+   "place": "this",
+   "text": "E152 is untouched."
+  },
+  {
+   "chapter": "node-servers",
+   "place": "cors (removed text)",
+   "text": "Not in errata.md: the old paragraph said that \"requests that could change data\" get a preflight. A plain form POST does not. The paragraph went with C40 and web-intro/origins has the right conditions, so nothing is left to fix."
+  }
+ ],
+ "questions": [
+  "PLAN S1 calls the first half Node.js Fundamentals. I kept the title \"Node.js\" (retitles are Phase 4). Rename it then?",
+  "pr-game asks for js-data now. It also uses ES modules (js-deeper), which it did not list before either. Add it?"
+ ],
+ "phase4": [
+  "node: retitle to Node.js Fundamentals.",
+  "node-servers: \"as in the capstone\" and \"as the capstone's server.js does\" do not say which capstone; link web-capstone.",
+  "js-basics: the tip \"If JavaScript is your first language\" reads as if Bit's chapters were just behind the reader."
+ ],
+ "for_other_groups": [
+  {
+   "group": "whoever edits web-intro",
+   "text": "node-servers/cors now relies on web-intro/origins for the same-origin policy and the preflight, and on its definition of the term. js-deeper/modules links web-intro/why-file-pages-are-limited."
+  },
+  {
+   "group": "whoever edits os-internals",
+   "text": "js-async/event-loop links os-internals/io."
+  }
+ ]
+}
