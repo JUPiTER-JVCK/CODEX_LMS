@@ -426,7 +426,7 @@
   },
   {
    "t": "p",
-   "text": "You will almost never write a sort yourself. What you decide is the **key**, the part of each item to sort by, and it helps to know what happens to items with equal keys. `sorted()` is **stable**: equal items keep their original order. The shell's `sort` is not stable by default (it breaks ties by comparing whole lines) until you add `-s`, which is what makes `sort -k2 | sort -s -k1` style tricks work.",
+   "text": "You will almost never write a sort yourself. What you decide is the **key**, the part of each item to sort by, and it helps to know what happens to items with equal keys. `sorted()` is **stable**: equal items keep their original order. The shell's `sort` is not stable by default (it breaks ties by comparing whole lines) until you add `-s`, which is what makes `sort -k2 | sort -s -k1,1` style tricks work: the second `sort` orders the lines by the first field, and lines with the same first field keep the order the first `sort` gave them. Write `-k1,1`, from field 1 to field 1, because `-k1` alone means from field 1 to the end of the line.",
    "line": 258
   },
   {
