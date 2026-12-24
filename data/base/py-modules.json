@@ -9,7 +9,7 @@
  "goals": [
   "Explain what import does, where Python looks for modules, and fix ModuleNotFoundError and shadowing",
   "Build a package with __init__.py, relative imports and a __main__.py",
-  "Explain what a virtual environment contains, install packages on macOS under PEP 668, and pin them in requirements.txt or pyproject.toml",
+  "Create a virtual environment, install packages on macOS under PEP 668, and pin them in requirements.txt or pyproject.toml",
   "Use the standard library confidently by knowing which module solves which problem",
   "Write command-line tools with argparse: arguments, types, choices, flags, subcommands, exit codes",
   "Turn a subnet calculator into an installable package with its own command and tests"
@@ -435,7 +435,7 @@
   },
   {
    "t": "p",
-   "text": "[Python: getting started](#py-start/venv) shows why each project gets its own environment, what activation does and how to rebuild one from `requirements.txt`. This is what the command creates:",
+   "text": "[Python: getting started](#py-start/venv) shows why each project gets its own environment, what activation does and how to rebuild one from `requirements.txt`. This is what `python3 -m venv .venv` creates:",
    "line": 244
   },
   {

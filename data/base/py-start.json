@@ -493,7 +493,7 @@
   },
   {
    "t": "p",
-   "text": "A good habit: because `.venv` can be rebuilt in seconds from `requirements.txt`, you can delete it any time something feels broken (`rm -rf .venv`, create it again, reinstall). Add `.venv/` to `.gitignore` so it never enters version control, and commit `requirements.txt` instead (the git workflow is in the first half of [Git and GitHub](#github)).",
+   "text": "A good habit: recreate an environment, do not repair it. Because `.venv` can be rebuilt in seconds from `requirements.txt`, delete it whenever something feels broken (`rm -rf .venv`, create it again, reinstall). Add `.venv/` to `.gitignore` so it never enters version control, and commit `requirements.txt` instead (the git workflow is in the first half of [Git and GitHub](#github)).",
    "line": 237
   },
   {
@@ -823,7 +823,7 @@
      "children": []
     },
     {
-     "text": "Set **Location** to a folder, for example `~/projects/hello-py`. The project is named after the folder. If you made that one in [Setup](#setup/pycharm), open it with **File | Open** instead.",
+     "text": "Set **Location** to a folder, for example `~/projects/hello-py`. The project is named after the folder. If you already made it in [Setup](#setup/pycharm), open it with **File | Open** and skip the rest of this list.",
      "children": []
     },
     {

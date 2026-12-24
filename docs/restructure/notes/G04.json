@@ -52,7 +52,8 @@
  "phase4": [
   "welcome/copy-buttons: the transcript with 'cd ~/lab' comes before the folder exists (U01: 'after setup, or in a practice terminal').",
   "setup/brew: PATH is used before a sentence says what it is (U01).",
-  "py-start/run-and-debug: the lead-in and the first row of the shortcut table both name the green triangle."
+  "py-start/run-and-debug: the lead-in and the first row of the shortcut table both name the green triangle.",
+  "py-start/practice, setup-ex-one-python-file-two-ways: its hello.py has other content than the hello.py of py-start/running; consider another file name (second reader m5)."
  ],
  "times": {
   "welcome": [
@@ -79,5 +80,8 @@
  "generated": [
   "python3.12 tools/add_v3_updates.py (hours in welcome: about 240 becomes 245 on this branch)",
   "python3.12 tools/sync_docs.py (docs/wiki/Learn-to-Code-and-Interactive-Labs.md: myvalues no longer under #welcome); tools/audit_phase9.py passes again after it"
+ ],
+ "ledger_changes": [
+  "Row d2bf31866292 (py-start/venv), already in ledger.csv: the reason becomes \"Same paragraph; the git link leads to github/git (G01), and 'Recreate, do not repair' from py-modules/venv opens it (G04)\"."
  ]
 }

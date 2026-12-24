@@ -946,7 +946,7 @@
   },
   {
    "t": "p",
-   "text": "A Mac offers several Pythons, and mixing them up is the most common beginner snag. Use Homebrew's for this book and leave Apple's `/usr/bin/python3` alone; [Getting started with Python](#py-start/which) compares all the sources.",
+   "text": "A Mac offers several Pythons, and mixing them up is the most common beginner snag. Use Homebrew's for this book (one from python.org is fine too) and leave Apple's `/usr/bin/python3` alone; [Getting started with Python](#py-start/which) compares all the sources.",
    "line": 327
   },
   {
@@ -1006,7 +1006,7 @@
   },
   {
    "t": "p",
-   "text": "To check the installation, start PyCharm, choose **New Project**, set **Location** to a new folder such as `~/projects/hello-py`, keep the default **Project venv** as interpreter and create the project with its sample `main.py`. Run `main.py` with the green triangle next to the code: the output ends with `Process finished with exit code 0`. [Getting started with Python](#py-start/pycharm) explains the window, the interpreter and the tool windows.",
+   "text": "To check the installation, start PyCharm, choose **New Project**, set **Location** to a new folder outside `~/lab`, such as `~/projects/hello-py`, keep the default **Project venv** as interpreter, tick **Create a main.py welcome script** and create the project. Option labels differ slightly between PyCharm versions. Run `main.py` with the green triangle next to the code: the output ends with `Process finished with exit code 0`. [Getting started with Python](#py-start/pycharm) explains the window, the interpreter and the tool windows.",
    "line": 385
   },
   {
