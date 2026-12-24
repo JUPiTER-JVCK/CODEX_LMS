@@ -643,7 +643,7 @@
    "title": "Files, Folders & Permissions",
    "sub": "Navigate the macOS filesystem, move and find things, archive and verify them, and control who can touch what",
    "part": "zsh",
-   "time": 73,
+   "time": 75,
    "level": "core",
    "sections": [
     {
@@ -668,12 +668,12 @@
     },
     {
      "id": "find",
-     "text": "Finding things",
+     "text": "Finding files: globs, `find` and `mdfind`",
      "level": 2
     },
     {
      "id": "helpers",
-     "text": "Opening, clipboard and path pieces",
+     "text": "Opening files, the clipboard and path pieces",
      "level": 2
     },
     {
@@ -702,17 +702,63 @@
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real: permissions, attributes and a checksum",
+     "id": "reference",
+     "text": "Command reference",
      "level": 2
     },
     {
      "id": "sim",
      "text": "Try it in the practice terminal",
      "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: permissions, attributes and a checksum",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
+     "level": 2
     }
    ],
    "cards": [
+    {
+     "id": "cmd-cat",
+     "name": "cat",
+     "sum": "Print files to standard output, or concatenate several into one stream.",
+     "cat": "view"
+    },
+    {
+     "id": "cmd-stat",
+     "name": "stat",
+     "sum": "Print every piece of metadata the filesystem stores about a file.",
+     "cat": "view"
+    },
+    {
+     "id": "cmd-find",
+     "name": "find",
+     "sum": "Walk directory trees and select files by name, type, size, age, permissions and more, optionally running a command on each.",
+     "cat": "files"
+    },
+    {
+     "id": "cmd-mdfind",
+     "name": "mdfind",
+     "sum": "Search the Spotlight index from the command line, by name, content or metadata.",
+     "cat": "files"
+    },
+    {
+     "id": "cmd-mdls",
+     "name": "mdls",
+     "sum": "List the Spotlight metadata attributes of a file.",
+     "cat": "files"
+    },
+    {
+     "id": "cmd-xattr",
+     "name": "xattr",
+     "sum": "List, read and delete extended attributes, including the Gatekeeper quarantine flag.",
+     "cat": "perm"
+    },
     {
      "id": "cmd-pwd",
      "name": "pwd",
@@ -774,12 +820,6 @@
      "cat": "files"
     },
     {
-     "id": "cmd-cat",
-     "name": "cat",
-     "sum": "Print files to standard output, or concatenate several into one stream.",
-     "cat": "view"
-    },
-    {
      "id": "cmd-less",
      "name": "less",
      "sum": "Page through a file or a command's output, with search and backward scrolling.",
@@ -804,12 +844,6 @@
      "cat": "view"
     },
     {
-     "id": "cmd-stat",
-     "name": "stat",
-     "sum": "Print every piece of metadata the filesystem stores about a file.",
-     "cat": "view"
-    },
-    {
      "id": "cmd-du",
      "name": "du",
      "sum": "Report how much disk space files and directories use.",
@@ -825,24 +859,6 @@
      "id": "cmd-tree",
      "name": "tree",
      "sum": "Draw a directory as an indented tree.",
-     "cat": "files"
-    },
-    {
-     "id": "cmd-find",
-     "name": "find",
-     "sum": "Walk directory trees and select files by name, type, size, age, permissions and more, optionally running a command on each.",
-     "cat": "files"
-    },
-    {
-     "id": "cmd-mdfind",
-     "name": "mdfind",
-     "sum": "Search the Spotlight index from the command line, by name, content or metadata.",
-     "cat": "files"
-    },
-    {
-     "id": "cmd-mdls",
-     "name": "mdls",
-     "sum": "List the Spotlight metadata attributes of a file.",
      "cat": "files"
     },
     {
@@ -963,12 +979,6 @@
      "id": "cmd-sudo",
      "name": "sudo",
      "sum": "Run one command as another user, normally root, after authenticating.",
-     "cat": "perm"
-    },
-    {
-     "id": "cmd-xattr",
-     "name": "xattr",
-     "sum": "List, read and delete extended attributes, including the Gatekeeper quarantine flag.",
      "cat": "perm"
     }
    ],
@@ -1911,7 +1921,7 @@
    "sub": "What code is for, how to read it, and how to make a robot do exactly what you say, in Python and in JavaScript",
    "part": "code",
    "section": "First programs",
-   "time": 40,
+   "time": 75,
    "level": "basics",
    "sections": [
     {
@@ -1921,12 +1931,12 @@
     },
     {
      "id": "bit",
-     "text": "Meet Bit",
+     "text": "Gridtown: what Bit can do",
      "level": 2
     },
     {
      "id": "first",
-     "text": "Your first program",
+     "text": "`print` and `console.log`: your first program",
      "level": 2
     },
     {
@@ -1985,17 +1995,17 @@
     },
     {
      "id": "box",
-     "text": "A box with a label",
+     "text": "Assignment: a box with a label",
      "level": 2
     },
     {
      "id": "kinds",
-     "text": "Kinds of values",
+     "text": "Types: numbers, text, true and false",
      "level": 2
     },
     {
      "id": "use",
-     "text": "Using the boxes",
+     "text": "Arithmetic and f-strings: using the boxes",
      "level": 2
     },
     {
