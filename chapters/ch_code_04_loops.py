@@ -283,7 +283,7 @@ blocks = [
     CHECK('code-4-ch-checkpoint', 'Loops checkpoint',
           Q('How many values does `range(4)` produce, and what are they?',
             [('Four: 0, 1, 2, 3', True), ('Four: 1, 2, 3, 4', False), ('Five: 0, 1, 2, 3, 4', False), ('Three: 1, 2, 3', False)],
-            'Counting starts at zero and stops *before* the number you give. `range(n)` always produces n values.'),
+            'Counting starts at zero and stops *before* the number you give. For a whole number n of 0 or more, `range(n)` produces n values.'),
           Q('When should you choose `while` over `for`?',
             [('When you repeat until something happens and do not know how many rounds that takes', True), ('Whenever you want the program to run faster', False), ('When you have more than ten rounds', False), ('Never: `for` can always do it better', False)],
             '`for` suits a known count or a collection; `while` suits "keep going until". Bit walking until the wall is in front of it is the classic `while`.'),
