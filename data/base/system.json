@@ -1144,7 +1144,7 @@
   },
   {
    "t": "p",
-   "text": "Why `BEGINSWITH` and not `==`? The SSH server consists of several programs: `sshd` waits for connections, and since OpenSSH 9.8 `sshd-session` looks after each one and writes many of the messages. The beginning of the name catches both. Where you know the full name, `process == \"loginwindow\"` is the exact form."
+   "text": "Why `BEGINSWITH` and not `==`? On a Mac `launchd` waits for SSH connections and starts the server for each one. Since OpenSSH 9.8 that server consists of several programs, and many of its messages come from one called `sshd-session`. The beginning of the name catches them all. Where you know the full name, `process == \"loginwindow\"` is the exact form."
   },
   {
    "t": "cmd",
