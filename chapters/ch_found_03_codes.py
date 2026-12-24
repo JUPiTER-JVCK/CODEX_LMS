@@ -197,4 +197,9 @@ CHAPTER = chapter('codes', 'Codes: Shorter, Safer, Repairable',
                            ('error-correcting code', 'a code with enough redundancy to repair damage'),
                            ('Reed–Solomon', 'an error-correcting code that restores lost symbols from any sufficient number of others'),
                            ('varint', 'a number stored in as many bytes as it needs, with a mark that says whether more follow')],
-                  part='found', file='02b-codes.gm')
+                  part='found', file='02b-codes.gm',
+                  needs=['structures', 'formats', 'py-basics'],
+                  summary=['Entropy is the average surprise per symbol, and no lossless code can go below it. Huffman coding gives frequent symbols short codes, none of which begins another.',
+                           'LZ77 replaces a repeated passage with a distance and a length. DEFLATE does that first and then Huffman coding.',
+                           'A check digit and a CRC notice accidental damage. A CRC is not a seal: anybody can recompute it. A MAC needs a key.',
+                           'Hamming codes repair one flipped bit. Reed–Solomon restores lost symbols from any sufficient number of others, which is how a scratched QR code can still be read.'])

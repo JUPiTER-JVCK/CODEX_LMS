@@ -197,7 +197,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('structures', 'Data Structures: Shape Decides Speed',
-                  'Build a dictionary, a heap and a tree, and see why two characters can save three hours.', 'py-oop', 105,
+                  'Build a dictionary, a heap and a tree, and see why two characters can save three hours.', 'py-oop', 87,
                   ['Explain why a dictionary finds in one step', 'Choose the right container for a task', 'Use a heap, a trie and union-find', 'Say what stable and adaptive sorting mean'],
                   blocks, [('hash table', "a structure that computes from the key where the value lies; Python's dict and set are built on it"),
                            ('collision (hash table)', 'two keys whose hash leads to the same place'),
@@ -206,4 +206,10 @@ CHAPTER = chapter('structures', 'Data Structures: Shape Decides Speed',
                            ('heap', 'a structure that always gives the smallest element quickly'),
                            ('union-find', 'a structure that joins groups and answers whether two elements belong together'),
                            ('amortised cost', 'the average cost per operation when a few expensive ones are spread over many cheap ones')],
-                  part='code', file='27a-structures.gm')
+                  part='code', file='27a-structures.gm',
+                  needs=['thinking', 'py-data', 'py-oop'],
+                  summary=['A hash table computes from the key where the value lies, so a lookup does not scan the whole collection. When the table is about two thirds full it grows, and the amortised cost of an insertion stays constant.',
+                           'A search tree keeps keys in order, so questions about ranges stay cheap. A balanced tree rearranges itself so that no branch becomes a list.',
+                           'A heap always gives the smallest item quickly. Union-find joins groups and answers whether two elements belong together.',
+                           'A stable sort keeps equal elements in their old order, so you can sort by several keys one after another. No comparison sort beats about n log n steps.',
+                           'Choose the container by the operation you need: a dictionary or a set for lookup by key, a heap for the smallest, a trie for lookup by beginning.'])

@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('The last chapter built a processor and the long road to its memory. Many programs now share that one machine. Your server has eight processor cores and four hundred running programs. Each program believes that it has the processor and the whole memory to itself. The operating system maintains this illusion, thousands of times a second, and it does so well that you notice it only when something goes wrong: a program that hangs, a machine that crawls although “nothing is running”, a mysterious kill at three in the morning. This chapter shows how the illusion is made, so that you understand such nights.'),
+    P('Hardware, the chapter before this one, is still being written. Inside the Machine built a processor and the long road to its memory. Many programs now share that one machine. Your server has eight processor cores and four hundred running programs. Each program believes that it has the processor and the whole memory to itself. The operating system maintains this illusion, thousands of times a second, and it does so well that you notice it only when something goes wrong: a program that hangs, a machine that crawls although “nothing is running”, a mysterious kill at three in the morning. This chapter shows how the illusion is made, so that you understand such nights.'),
     P('What a process and a system call are, you know from [How Computers Work](#computers) and [System, Processes & macOS Tools](#system).'),
     H2('Scheduling: who gets the processor?', 'scheduling'),
     P('A clock interrupts the processor a few hundred times a second, and the kernel asks itself: go on, or somebody else’s turn? There is no answer that is best for everybody. Finish the short jobs first, and the average wait is minimal, but a long job may never get its turn. Give each a slice in rotation, and everybody feels served, but everything finishes later.'),
@@ -184,7 +184,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('os-internals', 'Inside the Operating System',
-                  'How one machine pretends to be hundreds, and how to read the signs when the illusion cracks.', 'servers', 115,
+                  'How one machine pretends to be hundreds, and how to read the signs when the illusion cracks.', 'servers', 112,
                   ['Explain how a scheduler shares the processor', 'Avoid deadlocks', 'Translate a virtual address and explain a page fault', 'Read load, memory and I/O figures correctly'],
                   blocks, [('scheduler', 'the part of the kernel that decides which process runs next'),
                            ('deadlock', 'two or more parties waiting for each other for ever'),
@@ -193,4 +193,9 @@ CHAPTER = chapter('os-internals', 'Inside the Operating System',
                            ('copy-on-write', 'sharing memory until somebody changes it'),
                            ('OOM killer', 'the mechanism that ends a process when Linux runs out of memory'),
                            ('event loop (server)', 'one thread that serves many connections by handling whichever is ready')],
-                  part='srv', file='39a-os.gm')
+                  part='srv', file='39a-os.gm',
+                  needs=['machine', 'system', 'computers'],
+                  summary=['A scheduler shares the processor. Round robin gives each job a slice; Linux keeps an account of how much each process has had.',
+                           'A lock lets one thread change shared data. Threads that take two locks in different orders can deadlock; the cure is one order for everybody.',
+                           'Each process sees virtual addresses. The hardware translates them with a table of pages. A page that is not present causes a page fault, which the kernel can often satisfy without the program noticing.',
+                           'A folder is a table of names. The inode is the file. One thread can serve many connections by handling whichever is ready.'])

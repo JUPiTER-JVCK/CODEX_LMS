@@ -222,4 +222,9 @@ CHAPTER = chapter('machine', 'Inside the Machine: From One Switch to a Program',
                            ('pipeline (processor)', 'working on several instructions at once, each in a different stage'),
                            ('interrupt', 'a signal with which a device asks for the processor’s attention'),
                            ('DMA', 'a device copying data to memory without the processor’s help')],
-                  part='found', file='020-machine.gm')
+                  part='found', file='020-machine.gm',
+                  needs=['computers', 'py-basics', 'py-data'],
+                  summary=['A transistor is a switch. NAND gates built from transistors are enough for every other logic gate, and eight full adders add bytes.',
+                           'A flip-flop stores one bit and changes only when the clock ticks. A processor fetches, decodes, executes and writes back, then moves the program counter on.',
+                           'Main memory is far slower than the processor. A cache keeps recently used lines next to the core, so a program that walks through neighbouring data waits less.',
+                           'A pipeline works on several instructions at once, and the processor guesses which way a branch will go. An SSD writes pages and erases whole blocks, and each block wears out.'])

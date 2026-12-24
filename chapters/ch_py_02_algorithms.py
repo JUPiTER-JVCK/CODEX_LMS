@@ -254,4 +254,9 @@ CHAPTER = chapter('algorithms', 'Algorithms: Eight Ideas That Keep Coming Back',
                            ('edit distance', 'the least number of changes that turn one text into another'),
                            ('minimax', 'choosing the move that is best if the opponent also plays best'),
                            ('NP-hard', 'belonging to a large family of problems for which nobody knows a fast exact method')],
-                  part='code', file='27b-algorithms.gm')
+                  part='code', file='27b-algorithms.gm',
+                  needs=['structures', 'thinking', 'py-flow'],
+                  summary=['A graph is things and the connections between them. Once you can name the dots and the lines, a known method often already solves the question.',
+                           'A topological order does every task after the ones it needs. Breadth-first search finds a shortest way when every step costs the same; Dijkstra’s method always continues from the place with the smallest total distance so far, which a heap hands you.',
+                           'A greedy choice takes what looks best now. When that fails, dynamic programming solves each small problem once and builds the answer from the results.',
+                           'Minimax chooses the move that is still good when the opponent plays best. For an NP-hard problem, take a good solution and improve it.'])

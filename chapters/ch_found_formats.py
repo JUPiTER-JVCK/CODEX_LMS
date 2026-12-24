@@ -513,7 +513,7 @@ terms = [
 
 CHAPTER = chapter('formats', 'File Formats',
                   'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once',
-                  'computers', 145,
+                  'computers', 146,
                   ['Explain a file as a grid or list of numbers plus an agreement, and recognise mojibake and its cause',
                    'Identify a file by its signature and explain why the name and extension do not decide its type',
                    'Walk a chunked (type-length-value) format such as PNG by hand and in Python, and say why ZIP and PDF are read from the end',
@@ -522,4 +522,10 @@ CHAPTER = chapter('formats', 'File Formats',
                    'Find the metadata in a photo (Exif tags, GPS, thumbnail) and in other formats, and remove it before sharing',
                    'Recognise the file formats macOS is made of and look inside each with the right tool',
                    'Build and explain a polyglot'],
-                  blocks, terms, level='intermediate', part='found', file='02a-formats.gm')
+                  blocks, terms, level='intermediate', part='found', file='02a-formats.gm',
+                  needs=['computers', 'py-basics', 'py-modules'],
+                  summary=['A file is a numbered row of bytes. A format is the agreement that says what those bytes mean, and a reader that follows it.',
+                           'A text file does not name its character set. The wrong table turns UTF-8 café into mojibake.',
+                           'Readers look at the signature, not the file name. Most binary formats then use type, length and value, so a reader can skip a piece it does not know.',
+                           'ZIP and PDF are read from the end. JPEG throws data away when it shrinks the colour and when it rounds after dividing the DCT weights.',
+                           'One file can be a PNG, a PDF and a ZIP at once, because those readers start in different places and skip what they do not understand.'])
