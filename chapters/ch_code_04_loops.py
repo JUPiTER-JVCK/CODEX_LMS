@@ -276,9 +276,10 @@ blocks = [
 
     H2('Where this goes next', 'next'),
     P('''Loops will show up in everything from here. They are how you go through the lines of a file, the packets in a capture and the devices on a network, and the
-    [Shell Scripting](#scripting) chapter already has `for` and `while` loops that read much like these. In the [next chapter](#code-funcs),
-    Bit learns to *name* a sequence of instructions, so a lap around the ring becomes a single word. Before long you will be reading a loop and a decision together: that is where most
+    [Shell Scripting](#scripting) chapter already has `for` and `while` loops that read much like these.'''),
+    P('''Before long you will be reading a loop and a decision together: that is where most
     real programs live. If a particular loop in the Python chapters (`enumerate`, `zip`, comprehensions) looks odd, look at [Python Control Flow](#py-flow), which takes everything here further.'''),
+    P('''In the [next chapter](#code-funcs), Bit learns to *name* a sequence of instructions, so a lap around the ring becomes a single word.'''),
 ]
 
 terms = [

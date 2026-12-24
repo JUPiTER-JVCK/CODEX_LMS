@@ -283,9 +283,10 @@ blocks = [
             'Boxes made inside a function are local to that call. That is why two functions can safely use the same name.')),
 
     H2('Where this goes next', 'next'),
-    P('''You can now write a program that remembers, decides, repeats and has its own named skills. What it still cannot do is deal with **many** things at once. Bit's route, a list of parcels, the
-    devices on a network. That is the [next chapter](#code-lists). Functions already appeared in the shell ([Shell Scripting](#scripting) uses `name() { ... }`) and get a much fuller treatment in
+    P('''Functions already appeared in the shell ([Shell Scripting](#scripting) uses `name() { ... }`) and get a much fuller treatment in
     [Python Control Flow](#py-flow) (default arguments, `*args`, keyword arguments) and in [JavaScript in Depth](#js-deeper) (arrow functions, closures) and [Asynchronous JavaScript](#js-async) (`async`).'''),
+    P('''You can now write a program that remembers, decides, repeats and has its own named skills. What it still cannot do is deal with **many** things at once. Bit's route, a list of parcels, the
+    devices on a network. That is the [next chapter](#code-lists).'''),
 ]
 
 terms = [
