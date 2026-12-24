@@ -159,6 +159,9 @@ blocks = [
           4: 'Have we seen this kind before? Is the key already in the dictionary?',
           5: 'Yes, so add one to its count.', 7: 'No, so this is the first of its kind: start it at 1.',
           8: 'Three results were `ok`.'}),
+    P('''One thing to know if you count in JavaScript: every object comes with a few built-in names, such as `constructor`, and `in` says
+    yes to those as well. The results in this log are safe. When the keys can be any word, as in a text, ask
+    `Object.hasOwn(counts, entry)` instead of `entry in counts`: it looks only at the entries of the object itself.'''),
     CALLOUT('why', 'This is how data analysis starts', '''Counting by category is the first step of nearly every question about data: how many
     web requests returned each status code, which words appear most in a text, how many packets each device sent.''',
     '''You can already do exactly this in the shell with `sort | uniq -c` ([The Text-Processing Toolkit](#text)), and you will do it
@@ -343,7 +346,7 @@ terms = [
     ('KeyError', 'the Python error for asking a dictionary for a key it does not have'),
     ('default value', 'a value used when a key is missing'),
     ('JSON', 'JavaScript Object Notation: a text format for lists, dictionaries, numbers, text and true/false that programs use to exchange data'),
-    ('set', 'a collection of unique values with no order'),
+    ('set', 'a collection of values with no duplicates and no positions'),
     ('nested data', 'data inside data, such as a list of dictionaries'),
 ]
 
