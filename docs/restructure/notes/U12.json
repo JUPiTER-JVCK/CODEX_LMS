@@ -1,0 +1,84 @@
+{
+ "unit": "U12",
+ "chapters": [
+  "web-intro",
+  "html",
+  "css"
+ ],
+ "base": "e0e9e31a13f6a0900646ecae23fc3173f3d0e87e",
+ "times": {
+  "web-intro": {
+   "formula": 115,
+   "rounded": 115,
+   "stated": 115
+  },
+  "html": {
+   "formula": 167,
+   "rounded": 165,
+   "stated": 165
+  },
+  "css": {
+   "formula": 205,
+   "rounded": 205,
+   "stated": 205
+  }
+ },
+ "css_split": {
+  "decision": "Leave css whole. Blueprint Q2 and sceptic L7. Do not split in this unit.",
+  "formula": 205,
+  "proposal": "If Gotti later wants a cut, cut before display. Sceptic L7 estimated about 95 and 110 minutes. The cut is not clean: the checkpoint divides five to one; the locked box in cascade promises the reduced-motion reset at the end of this chapter, and reset needs motion and media queries, so the box would become false; debug-css covers both halves (does the rule win, and the flex or grid badge). Of the 205 minutes, 77 are the seven exercises.",
+  "keeps_if_cut": "attach, selectors, cascade, units, box, and the practice that belongs to them",
+  "new_if_cut": "display, flexbox, grid, position, responsive, custom-props, motion, newer, debug-css, reset"
+ },
+ "errata": {
+  "E143": "open. pageload says TTFB is the interval up to the first byte and that four round trips pass before it, so DNS, TCP and TLS count. The practice solution says a TTFB of about 1.53 s shows as one long Waiting for server response segment, and that segment is only the 1.5 s wait. devtools defines TTFB as the wait between sending a request and receiving the first byte. Which meaning wins is a decision. Not edited.",
+  "E144": "open. src/engine.js, lab pageload: Ask a resolver for the address of lab.local ... Answer: 192.168.1.50. The origins table compares http://lab.local/ with http://192.168.1.10/ and says a different host string, even if DNS points there. The table does not claim that 192.168.1.10 is the address of lab.local. The lab lives in lead-only src/engine.js. Not edited.",
+  "E145": "fixed. HTML Standard, dialog closedby: any means Close requests or clicks outside close the dialog. For a modal dialog the missing value default is Close Request, so a click outside does not close it. The playground dialog has closedby=\"any\". The table row and the try step now say that a click outside closes a modal dialog only with closedby=\"any\". The dialog card already said so. Dates in the table were not rechecked.",
+  "E146": "fixed. HTML-AAM maps article to the article role and h1-h6 to the heading role. WAI-ARIA 1.2: An article is not a navigational landmark. The column Landmark role it gives also listed article and heading. The column is now Role it gives. The glossary already named landmarks as banner, navigation, main and contentinfo.",
+  "E147": "open. The chapter table says :is(#clients, .grid) td is (1, 0, 1), which is right. The lab Specificity lives in lead-only src/engine.js and counts every argument of :is(), :not() and :has(). li:not(.a, .b) is wrong in the same way. The unit editor cannot change engine.js. Not edited.",
+  "E148": "fixed. MDN Using media queries: a style sheet with a media query attached to its link tag will still download even if the query returns false; its contents will not apply unless the query becomes true. The chapter sentence is about one mobile-first stylesheet whose @media rules sit in that same file, so every device downloads the same file and narrow devices only apply the least. The sentence now says that.",
+  "E149": "fixed. The drawing says width 200px, padding 20px, border 4px, border box 200 + 2x20 + 2x4 = 248px. The jsrun output is a offsetWidth 248 clientWidth 240 css width 200px. The old sentence said a 200 px card with 20 px padding is 248 px and omitted the border. Padding alone is 240 px. The sentence now names the drawing and the 4 px border."
+ },
+ "locked": [],
+ "later": [
+  [
+   "html/validate: the HTML and XML table still stands here. The audit asked to trim it to xml. Phase 4 moves nothing between chapters, and G20 did not list this table.",
+   "Audit U12, consolidation row HTML against XML"
+  ],
+  [
+   "web-intro/practice-server: the practice-server table is needed in later chapters. A reference card or a link in every playground would save the way back.",
+   "Audit U12"
+  ],
+  [
+   "html: an exercise for srcset and sizes. They are explained, but no exercise uses them.",
+   "Audit U12"
+  ],
+  [
+   "css/cascade: @layer gets two sentences and no example. The order of layers turns around for !important, and the text does not say so.",
+   "Audit U12"
+  ],
+  [
+   "C7: http is still titled HTTP and TLS, so the links in web-intro still use that title. Retitle the links when the lead retitles http.",
+   "Audit U12, C7"
+  ]
+ ],
+ "placements": [],
+ "redirects": [],
+ "terms": [
+  "top layer: the definition now says that z-index is the CSS stacking order. No glossary term was added, moved or dropped."
+ ],
+ "follow": [
+  "web-intro level is core (Q8). Study times: web-intro formula 115 stated 115; html formula 167 stated 165; css formula 205 stated 205. README and contents tables are generated by the lead.",
+  "Cards moved to Command reference: html form, input, label under ref-forms; css attribute selectors, nth-child, is/where/not, has, before/after under ref-selectors. Card IDs are unchanged.",
+  "css stays whole above 180 minutes. The split proposal is in css_split."
+ ],
+ "facts": {},
+ "questions": [
+  "E143: should TTFB include DNS, TCP and TLS, or only the wait after the request is sent?",
+  "E147: the specificity lab in src/engine.js still disagrees with the table. The lead has to change the engine."
+ ],
+ "not_run": [
+  "The browser-support dates in html/interactive and css/newer were not rechecked against web-features.",
+  "A long-lived server on port 8785 had its listen socket closed by the environment. blocks.py ran against an in-process server on 8785 in the same command, and that server was stopped when the command ended."
+ ]
+}

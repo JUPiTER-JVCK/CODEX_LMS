@@ -15,11 +15,23 @@
   "Use id, class and data-* attributes for their separate jobs and apply the core accessibility rules",
   "Choose between classic, defer, async and module scripts"
  ],
+ "needs": [
+  "web-intro",
+  "http",
+  "code-objects"
+ ],
+ "summary": [
+  "A document starts with a doctype, a language, a charset and a viewport. The parser builds a tree and repairs bad markup, so Elements is the tree that counts, not the source alone.",
+  "Semantic elements give landmarks and headings that screen readers jump between. `article` and heading are roles, not landmarks.",
+  "A form sends only named, enabled controls. GET puts the data in the URL; passwords go in a POST over HTTPS.",
+  "Built-in validation is for the user. The server checks every value again.",
+  "Native `dialog`, `popover` and `details` give keyboard and focus behaviour that a home-made window usually forgets. A click outside a modal dialog closes it only with `closedby=\"any\"`."
+ ],
  "file": "30-html.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "HTML is the part of a page that carries meaning: this is a heading, this is a list of devices, this is a field for an IP address, this button sends the form. Browsers render it, screen readers speak it, search engines index it, Safari's Reader view reformats it, and servers receive what its forms send. In this chapter you will write the skeleton of a document and learn what each line does, watch the parser turn markup into a tree and repair your mistakes, mark up a router status page with semantic elements, build an accessible device table, and build a device-registration form whose every byte you can trace to the request the browser sends.",
+   "text": "You have just served a two-page site in [How the Web Works](#web-intro). HTML is the part of that page that carries meaning: this is a heading, this is a list of devices, this is a field for an IP address, this button sends the form. Browsers render it, screen readers speak it, search engines index it, Safari's Reader view reformats it, and servers receive what its forms send. In this chapter you will write the skeleton of a document and learn what each line does, watch the parser turn markup into a tree and repair your mistakes, mark up a router status page with semantic elements, build an accessible device table, and build a device-registration form whose every byte you can trace to the request the browser sends.",
    "line": 14
   },
   {
@@ -362,7 +374,7 @@
   },
   {
    "t": "p",
-   "text": "`<!-- like this -->` is a comment. It is not displayed, but it is sent to everyone who loads the page, so never leave credentials, internal hostnames or \"TODO: fix auth\" notes in one.",
+   "text": "`<!-- like this -->` is a comment. It is not displayed, but it is sent to everyone who loads the page, so never leave credentials, internal host names or \"TODO: fix auth\" notes in one.",
    "line": 155
   },
   {
@@ -523,7 +535,7 @@
   },
   {
    "t": "p",
-   "text": "Drills: type `$$('b').length` (one `<b>` in the source, two in the DOM, the second wrapping everything after the first paragraph); `$$('p').length` and then `$$('p').filter((p) => !p.textContent.trim()).length` (the empty paragraph); `$('table').children[0].tagName` (`TBODY`, which you never wrote). Then click the paragraphs in Elements and watch which part of the preview lights up.",
+   "text": "Drills: type `$$('b').length` (one `<b>` in the source, two in the DOM, the second wrapping everything after the first paragraph); `$$('p').length` and then `$$('p').filter((p) => !p.textContent.trim()).length` (the empty paragraph); `$('table').children[0].tagName` (`TBODY`, which you never wrote). `$` finds the first match, `$$` finds every match, `$0` is the element you last selected in Elements, and `copy()` puts a value on the clipboard; [Browser DevTools](#devtools/utilities) lists them. Then click the paragraphs in Elements and watch which part of the preview lights up.",
    "line": 249
   },
   {
@@ -556,7 +568,7 @@
    "head": [
     "Element",
     "Meaning",
-    "Landmark role it gives"
+    "Role it gives"
    ],
    "rows": [
     [
@@ -582,7 +594,7 @@
     [
      "`<section>`",
      "a thematic group of content, normally with a heading",
-     "`region` (only when it has a name, for example via `aria-labelledby`)"
+     "`region` (only when it has a name, for example via `aria-labelledby`, which takes the accessible name from another element)"
     ],
     [
      "`<aside>`",
@@ -727,7 +739,7 @@
     ],
     [
      "`devices.html`, `../index.html`",
-     "relative to the current page's directory"
+     "relative to the current page's folder"
     ],
     [
      "`#clients`",
@@ -971,7 +983,7 @@
   },
   {
    "t": "p",
-   "text": "Console drills: `$$('tbody tr').length`; `$$('tbody th').map((th) => th.textContent)` for the names; `$$('tbody tr').map((tr) => [...tr.cells].map((c) => c.textContent))` to turn the whole table into an array of arrays, and wrap that in `copy(...)` to put it on your clipboard as JSON. [CSS](#css) styles this same table properly.",
+   "text": "Console drills: `$$('tbody tr').length`; `$$('tbody th').map((th) => th.textContent)` for the names; `$$('tbody tr').map((tr) => [...tr.cells].map((c) => c.textContent))` to turn the whole table into an array of arrays, and wrap that in `copy(...)` to put it on your clipboard as JSON (`copy` is a Console helper from [Browser DevTools](#devtools/utilities)). [CSS](#css) styles this same table properly.",
    "line": 475
   },
   {
@@ -1348,7 +1360,7 @@
   },
   {
    "t": "p",
-   "text": "Work through these and watch the **Network** pane after each submit:",
+   "text": "The cards of `<form>`, `<input>` and `<label>` stand in the [Command reference](#html/ref-forms). Work through these and watch the **Network** pane after each submit:",
    "line": 700
   },
   {
@@ -1481,6 +1493,11 @@
    "line": 0
   },
   {
+   "t": "p",
+   "text": "`z-index` is the CSS stacking order: a larger number paints a box above a smaller one ([CSS](#css/z-index-and-stacking-contexts)). Modal dialogs and popovers ignore that order and sit in the top layer.",
+   "line": 0
+  },
+  {
    "t": "table",
    "head": [
     "Element",
@@ -1498,7 +1515,7 @@
     [
      "`<dialog>`",
      "a window inside the page. As a **modal** dialog it blocks everything behind it until it is answered",
-     "a button with `command=\"show-modal\"`, or `showModal()` in a script; closes with [[Esc]] or a form with `method=\"dialog\"`",
+     "a button with `command=\"show-modal\"`, or `showModal()` in a script; closes with [[Esc]] or a form with `method=\"dialog\"`. A click outside closes a modal dialog only when it has `closedby=\"any\"`",
      "March 2022 (`command`: December 2025)"
     ],
     [
@@ -1535,7 +1552,7 @@
      "children": []
     },
     {
-     "text": "Close it in three ways: with a button, with [[Esc]], and with a click on the dark area. Compare what the Console says each time. The `value` of the button becomes the dialog’s `returnValue`.",
+     "text": "Close it in three ways: with a button, with [[Esc]], and with a click on the dark area. The third way works because this dialog has `closedby=\"any\"`: without that attribute a modal dialog ignores a click outside it. Compare what the Console says each time. The `value` of the button becomes the dialog’s `returnValue`.",
      "children": []
     },
     {
@@ -1776,7 +1793,7 @@
      "children": []
     },
     {
-     "text": "**Use ARIA sparingly.** The first rule of ARIA is not to use it when a native element does the job, and wrong ARIA is worse than none, because it makes the accessibility tree lie. The attributes worth knowing now: `aria-label` (a name when there is no visible text), `aria-labelledby` (name from another element), `aria-current=\"page\"` (the current link in a nav), `aria-expanded` (on a button that shows and hides a panel), `aria-live=\"polite\"` (announce changes to a status line) and `aria-hidden=\"true\"` (hide a decorative icon).",
+     "text": "**Use ARIA sparingly.** ARIA (Accessible Rich Internet Applications) is the set of attributes that fill gaps in the accessibility tree. The first rule of ARIA is not to use it when a native element does the job, and wrong ARIA is worse than none, because it makes the accessibility tree lie. The attributes worth knowing now: `aria-label` (a name when there is no visible text), `aria-labelledby` (name from another element), `aria-current=\"page\"` (the current link in a nav), `aria-expanded` (on a button that shows and hides a panel), `aria-live=\"polite\"` (announce changes to a status line) and `aria-hidden=\"true\"` (hide a decorative icon).",
      "children": []
     },
     {
@@ -1847,7 +1864,7 @@
     [
      "`<script src defer>`",
      "in parallel",
-     "after parsing, before `DOMContentLoaded`",
+     "after parsing, before `DOMContentLoaded` (the event fired when the document has been parsed)",
      "document order",
      "no"
     ],
@@ -1890,7 +1907,7 @@
   },
   {
    "t": "p",
-   "text": "Module scripts also run in strict mode, have their own scope instead of creating globals, can use `import` and `export`, and are fetched with CORS, which is why they fail from `file://` ([How the Web Works](#web-intro/origins)). [JavaScript in Depth](#js-deeper) covers modules in detail.",
+   "text": "Module scripts also run in strict mode (a stricter reading of JavaScript, explained in [JavaScript Fundamentals](#js-basics/syntax)), have their own scope instead of creating globals, can use `import` and `export`, and are fetched with CORS, which is why they fail from `file://` ([How the Web Works](#web-intro/origins)). [JavaScript in Depth](#js-deeper) covers modules in detail.",
    "line": 919
   },
   {
@@ -1918,7 +1935,7 @@
    "how": [
     {
      "t": "p",
-     "text": "When the parser meets a classic `<script>` it stops, fetches the file if there is a `src`, runs it, and only then continues, because the script could change the document being parsed. `defer` lets parsing continue and queues the script to run, in document order, after parsing finishes and before `DOMContentLoaded`. `async` also downloads in parallel but runs the script the moment it arrives, interrupting the parser briefly, in no guaranteed order. `type=\"module\"` behaves like `defer` by default, and adds strict mode, module scope, `import`/`export` and a CORS fetch.",
+     "text": "When the parser meets a classic `<script>` it stops, fetches the file if there is a `src`, runs it, and only then continues, because the script could change the document being parsed. `defer` lets parsing continue and queues the script to run, in document order, after parsing finishes and before `DOMContentLoaded`, the event the browser fires when the document has been parsed. `async` also downloads in parallel but runs the script the moment it arrives, interrupting the parser briefly, in no guaranteed order. `type=\"module\"` behaves like `defer` by default, and adds **strict mode** (a stricter reading of JavaScript, explained in [JavaScript Fundamentals](#js-basics/syntax)), module scope, `import`/`export` and a CORS fetch.",
      "line": 1
     },
     {
@@ -2788,7 +2805,7 @@
   },
   {
    "term": "top layer",
-   "def": "The layer above the whole page where the browser puts modal dialogs and popovers, whatever their z-index",
+   "def": "The layer above the whole page where the browser puts modal dialogs and popovers, whatever their z-index (the CSS stacking order)",
    "line": 0
   }
  ]

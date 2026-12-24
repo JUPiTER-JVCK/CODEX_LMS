@@ -5,7 +5,7 @@
  "part": "web",
  "num": "",
  "time": 115,
- "level": "basics",
+ "level": "core",
  "goals": [
   "Name the parts of a browser and say which part handles the network, HTML, CSS and JavaScript",
   "Take a URL apart, resolve a relative link and build a query string with new URL() and URLSearchParams",
@@ -14,11 +14,23 @@
   "Write a two-page site in Terminal, serve it with python3 -m http.server and inspect it with Safari or Chrome DevTools",
   "Watch requests to the practice server in a Network pane and read their status and headers"
  ],
+ "needs": [
+  "http",
+  "code-objects",
+  "dns"
+ ],
+ "summary": [
+  "A browser is several engines: the network stack fetches, the HTML parser builds the DOM, the CSS engine builds the CSSOM, the JavaScript engine runs scripts, and the rendering pipeline lays out and paints.",
+  "A URL names the scheme, host, port, path, query and fragment. Relative links resolve against the document's base URL, and `URLSearchParams` builds a query string without breaking on spaces or `&`.",
+  "The browser adds its own headers, follows redirects and renders error pages. `fetch()` resolves for every HTTP status and rejects only when no response arrived.",
+  "An origin is scheme, host and port. The same-origin policy lets a script read only its own origin; CORS is how a server allows another origin to read a response.",
+  "Serve every project over HTTP. `file://` pages have no proper origin, so `fetch()` and module scripts fail."
+ ],
  "file": "29-web-intro.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "You already know the web from the wire: in [HTTP and TLS](#http) you typed requests with `curl` and read every header that came back. This part of the book moves to the other end of the connection, the **browser**, and then back to the server, where you will write your own in JavaScript. In this chapter you will learn what a browser is made of, how it turns a URL into pixels, how HTML, CSS, JavaScript and server code divide the work, and why the browser refuses some requests that `curl` happily makes. You finish with a two-page site that you write in Terminal, serve from your Mac and inspect with the same DevTools that professionals use.",
+   "text": "So far the data had no page in front of them: [Streams and Sketches](#data-stream) kept counters, and the database chapters kept tables. You already know the web from the wire: in [HTTP and TLS](#http) you typed requests with `curl` and read every header that came back. This part of the book moves to the other end of the connection, the **browser**, and then back to the server, where you will write your own in JavaScript. In this chapter you will learn what a browser is made of, how it turns a URL into pixels, how HTML, CSS, JavaScript and server code divide the work, and why the browser refuses some requests that `curl` happily makes. You finish with a two-page site that you write in Terminal, serve from your Mac and inspect with the same DevTools that professionals use.",
    "line": 14
   },
   {
@@ -28,7 +40,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Every grey box marked **JavaScript** below is editable and runs in your browser when you press Run. The larger playgrounds have HTML, CSS and JS tabs, a live preview and a DevTools drawer with **Console**, **Elements**, **Network** and **Storage** panes. They talk to a practice server called `lab.local` that lives inside this page, so nothing leaves your machine. Change things, break things, press Run again.",
+     "text": "Every grey box marked **JavaScript** below is editable and runs in your browser when you press Run. You already know variables, functions, loops, arrays and objects from the Bit chapters, and `await` from [Python for networking](#py-net/async). A form such as `(d) => d.name` is a short function: it takes `d` and returns `d.name` ([JavaScript Fundamentals](#js-basics/functions) writes that form out). `fetch()` asks for a URL and returns a **promise**, an object that finishes later; `await` waits for it ([Asynchronous JavaScript](#js-async/fetch)). The larger playgrounds have HTML, CSS and JS tabs, a live preview and a DevTools drawer with **Console**, **Elements**, **Network** and **Storage** panes. They talk to a practice server called `lab.local` that lives inside this page, so nothing leaves your machine. Change things, break things, press Run again.",
      "line": 1
     }
    ],
@@ -69,7 +81,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "The **network stack** resolves names, opens TCP and TLS connections, speaks HTTP/1.1, HTTP/2 or HTTP/3, keeps the HTTP cache and the cookie jar, and enforces the security rules you will meet at the end of this chapter.",
+     "text": "The **network stack** resolves names, opens TCP and TLS connections, speaks HTTP/1.1, HTTP/2 or HTTP/3, keeps the HTTP cache and the cookie jar, and enforces the security rules in [Origins and the same-origin policy](#web-intro/origins).",
      "children": []
     },
     {
@@ -81,7 +93,7 @@
      "children": []
     },
     {
-     "text": "The **JavaScript engine** runs scripts. Scripts reach the page through the DOM, the network through `fetch()`, and storage through APIs such as `localStorage`.",
+     "text": "The **JavaScript engine** runs scripts. Scripts reach the page through the DOM, the network through `fetch()` (a script's way of sending an HTTP request), and storage through APIs such as `localStorage`.",
      "children": []
     },
     {
@@ -211,7 +223,7 @@
   },
   {
    "t": "p",
-   "text": "`host` is hostname plus port, and **origin** is scheme, host and port together. The origin is the browser's unit of trust; keep it in mind for the section on the same-origin policy.",
+   "text": "`host` is the host name plus the port, and **origin** is scheme, host and port together. The origin is the browser's unit of trust; keep it in mind for the section on the same-origin policy.",
    "line": 95
   },
   {
@@ -223,7 +235,7 @@
   },
   {
    "t": "p",
-   "text": "The parser cleans up what you give it: the scheme and hostname become lower case, a default port disappears, `.` and `..` path segments are resolved, and characters that are not allowed in a URL are percent-encoded. A string that cannot be a URL makes the constructor throw a `TypeError`; `URL.canParse()` asks the same question without an exception.",
+   "text": "The parser cleans up what you give it: the scheme and host name become lower case, a default port disappears, `.` and `..` path segments are resolved, and characters that are not allowed in a URL are percent-encoded. A string that cannot be a URL makes the constructor throw a `TypeError`; `URL.canParse()` asks the same question without an exception.",
    "line": 99
   },
   {
@@ -261,7 +273,7 @@
   },
   {
    "t": "p",
-   "text": "Read the rules off the output. A plain name replaces everything after the **last slash** of the base path. `..` climbs one directory. A leading `/` starts at the root of the same origin. `?` keeps the path and replaces the query; `#` keeps path and query. A leading `//` keeps only the scheme, and a full URL ignores the base entirely.",
+   "text": "Read the rules off the output. A plain name replaces everything after the **last slash** of the base path. `..` climbs one folder (Unix still calls a folder a directory). A leading `/` starts at the root of the same origin. `?` keeps the path and replaces the query; `#` keeps path and query. A leading `//` keeps only the scheme, and a full URL ignores the base entirely.",
    "line": 134
   },
   {
@@ -827,7 +839,7 @@
   },
   {
    "t": "p",
-   "text": "Things to try: change the `h1` colour in the CSS tab; press the button and open the **Network** pane to see the `/api/status` request; in the **Console** input type `document.title = 'Lab'` and then `$('h1').textContent = 'Hello, LAN'`; in **Elements**, click the `button` node and read its box model.",
+   "text": "Things to try: change the `h1` colour in the CSS tab; press the button and open the **Network** pane to see the `/api/status` request; in the **Console** input type `document.title = 'Lab'` and then `$('h1').textContent = 'Hello, LAN'` (`$` is a Console helper that finds the first matching element, explained with the other helpers in [Browser DevTools](#devtools/utilities)); in **Elements**, click the `button` node and read its box model (the content, padding, border and margin of the box, explained in [CSS](#css/box)).",
    "line": 434
   },
   {
@@ -1164,7 +1176,7 @@
   },
   {
    "t": "p",
-   "text": "`python3 -m http.server` is all the server you need until [Building Servers with Node](#node-servers). Its card is below. The one thing it does not do is **live reload**: refreshing the browser for you when a file changes. Live-reload tools watch your folder and push a \"reload\" message to the page over a WebSocket. Common options are VS Code's *Live Server* extension and the npm package `browser-sync` (`npx browser-sync start --server --files '*.html, *.css, *.js'`, which needs Node). Pressing [[⌘R]] after each save works just as well while you learn.",
+   "text": "`python3 -m http.server` is all the server you need until [Building Servers with Node](#node-servers). Its card is below: `python3 -m http.server` serves the folder, and `open -a` opens a URL in a named browser. The one thing it does not do is **live reload**: refreshing the browser for you when a file changes. Live-reload tools watch your folder and push a \"reload\" message to the page over a WebSocket. Common options are VS Code's *Live Server* extension and the npm package `browser-sync` (`npx browser-sync start --server --files '*.html, *.css, *.js'`, which needs Node). Pressing [[⌘R]] after each save works just as well while you learn.",
    "line": 583
   },
   {
@@ -1177,7 +1189,7 @@
    "how": [
     {
      "t": "p",
-     "text": "The module maps each request path onto the folder: `/` and any directory URL return that directory's `index.html` if it exists, otherwise a generated file listing. Each file is sent with a `Content-Type` guessed from its extension (`.html` is `text/html`, `.css` is `text/css`, `.js` a JavaScript type, `.json` is `application/json`, `.svg` is `image/svg+xml`) and a `Last-Modified` header, so browsers can revalidate cached copies and get `304 Not Modified`. A directory URL without its trailing slash gets a `301` to the slashed form, which keeps relative links inside it correct.",
+     "text": "The module maps each request path onto the folder: `/` and any folder URL return that folder's `index.html` if it exists, otherwise a generated file listing. Each file is sent with a `Content-Type` guessed from its extension (`.html` is `text/html`, `.css` is `text/css`, `.js` a JavaScript type, `.json` is `application/json`, `.svg` is `image/svg+xml`) and a `Last-Modified` header, so browsers can revalidate cached copies and get `304 Not Modified`. A folder URL without its trailing slash gets a `301` to the slashed form, which keeps relative links inside it correct.",
      "line": 1
     },
     {
@@ -1725,7 +1737,7 @@
    "why": [
     {
      "t": "p",
-     "text": "Network problems multiply by the number of round trips; server problems add once per slow request. That is why fixes differ: fewer requests, caching, HTTP/2 or a CDN for the first case; profiling, caching or a faster query on the server for the second.",
+     "text": "Network problems multiply by the number of round trips; server problems add once per slow request. That is why fixes differ: fewer requests, caching, HTTP/2 or a **CDN** (a content delivery network that answers from a nearby site) for the first case; profiling, caching or a faster query on the server for the second.",
      "line": 1
     }
    ],
@@ -1909,7 +1921,7 @@
   },
   {
    "t": "p",
-   "text": "Open any page, press [[Cmd]]+[[Option]]+[[I]] (Chrome, Edge and Firefox; in Safari enable **Develop** in Settings first), open the **Network** tab and reload. Each row is one request: the first is the HTML, and everything after is what that HTML asked for. Click a row to see its request and response headers, and right-click it for **Copy as cURL** to replay it in Terminal.",
+   "text": "Open any page, press [[⌥⌘I]] (Chrome, Edge and Firefox; in Safari enable **Develop** in Settings first), open the **Network** tab and reload. Each row is one request: the first is the HTML, and everything after is what that HTML asked for. Click a row to see its request and response headers, and right-click it for **Copy as cURL** to replay it in Terminal.",
    "line": 762
   },
   {
@@ -1947,7 +1959,7 @@
   },
   {
    "t": "p",
-   "text": "In a browser, press [[Cmd]]+[[Option]]+[[U]] (Chrome) to see the HTML exactly as the server sent it, before any script changed it.",
+   "text": "In a browser, press [[⌥⌘U]] to see the HTML exactly as the server sent it, before any script changed it.",
    "line": 762
   },
   {

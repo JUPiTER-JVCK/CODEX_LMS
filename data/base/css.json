@@ -15,11 +15,22 @@
   "Use nesting, light-dark(), subgrid, view transitions and anchor positioning, and find out which browsers support a feature",
   "Find out why an element looks the way it does with the Elements pane and getComputedStyle()"
  ],
+ "needs": [
+  "html",
+  "web-intro"
+ ],
+ "summary": [
+  "CSS reaches the page as a stylesheet the browser must parse before it paints. A rule is a selector plus declarations.",
+  "The cascade picks one winner per property: origin and importance, then layers, then specificity, then order. `:where()` adds no specificity.",
+  "By default `width` sizes only the content. Padding and border sit outside it, so a 200 px card with 20 px padding and a 4 px border is 248 px wide.",
+  "Flexbox lays out one axis; grid lays out rows and columns. A media query changes which rules apply; every device still downloads the same stylesheet.",
+  "Custom properties inherit and are read with `var()`. When a page looks wrong, ask whether the rule matched, won, and applies in this layout."
+ ],
  "file": "31-css.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "In this chapter you will style the home-lab pages from [HTML](#html): a device table, status badges driven by `data-state` attributes, a navigation bar, a card grid and a responsive dashboard with a dark theme. CSS reads like a list of settings, but the browser runs it as an engine with three stages. **Matching** finds every rule whose selector fits an element. The **cascade** picks one winning value per property per element. **Layout** turns those values into boxes with positions and sizes. When a page looks wrong, one of those three stages did something you did not predict, and every technique in this chapter is about predicting them.",
+   "text": "[HTML](#html) left you with pages whose markup means something. In this chapter you will style those home-lab pages: a device table, status badges driven by `data-state` attributes, a navigation bar, a card grid and a responsive dashboard with a dark theme. CSS reads like a list of settings, but the browser runs it as an engine with three stages. **Matching** finds every rule whose selector fits an element. The **cascade** picks one winning value per property per element. **Layout** turns those values into boxes with positions and sizes. When a page looks wrong, one of those three stages did something you did not predict, and every technique in this chapter is about predicting them.",
    "line": 14
   },
   {
@@ -29,7 +40,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Every playground below has a DevTools drawer. Click an element in **Elements** to see its box model and computed values, then type `getComputedStyle($0).color` in **Console**. Change a value in the CSS tab and watch the preview update. Predict first, then look.",
+     "text": "Every playground below has a DevTools drawer. Click an element in **Elements** to see its box model and computed values, then type `getComputedStyle($0).color` in **Console** (`$0` is the element you last selected in Elements; `$` and `$$` find matches, as [Browser DevTools](#devtools/utilities) explains). Change a value in the CSS tab and watch the preview update. Predict first, then look.",
      "line": 1
     }
    ],
@@ -220,7 +231,7 @@
      "children": []
     },
     {
-     "text": "In **Console**, run `$('tr.offline').classList.remove('offline')`. The row turns normal because the rule no longer matches. Press Run to restore it.",
+     "text": "In **Console**, run `$('tr.offline').classList.remove('offline')` (`$` is a Console helper that finds the first match; [Browser DevTools](#devtools/utilities) explains it). The row turns normal because the rule no longer matches. Press Run to restore it.",
      "children": []
     },
     {
@@ -436,7 +447,7 @@
      "children": []
     },
     {
-     "text": "`:where(...)` matches exactly like `:is()` but adds **zero specificity**, which makes it perfect for defaults that anything can override.",
+     "text": "`:where(...)` matches exactly like `:is()` but adds **zero specificity** (the weight of a selector, explained in the next section), which makes it perfect for defaults that anything can override.",
      "children": []
     },
     {
@@ -495,7 +506,7 @@
   },
   {
    "t": "p",
-   "text": "`.server + li` found two elements: the `li` after `pi` (nas) and the one after `homeassistant` (printer). Edit the list and add your own selectors: `li:nth-child(-n+2)`, `[data-state^=\"d\"]`, `li:has(+ .server)`.",
+   "text": "`.server + li` found two elements: the `li` after `pi` (nas) and the one after `homeassistant` (printer). Edit the list and add your own selectors: `li:nth-child(-n+2)`, `[data-state^=\"d\"]`, `li:has(+ .server)`. The cards of attribute selectors, `:nth-child()`, `:is()` `:where()` `:not()`, `:has()` and `::before` `::after` stand in the [Command reference](#css/ref-selectors): an attribute selector matches by presence or value, `:nth-child()` by position, `:is()` and `:where()` by a list, `:has()` by what an element contains, and `::before` and `::after` generate a box.",
    "line": 229
   },
   {
@@ -1014,7 +1025,7 @@
   },
   {
    "t": "p",
-   "text": "By default (`box-sizing: content-box`) `width` and `height` size only the content; padding and border are added outside. A 200 px wide card with 20 px padding is 248 px on screen, and three \"33.33%\" columns with padding overflow their row. `box-sizing: border-box` makes `width` mean the border box, so padding eats into the content instead. Nearly every modern stylesheet starts with `*, *::before, *::after { box-sizing: border-box; }`.",
+   "text": "By default (`box-sizing: content-box`) `width` and `height` size only the content; padding and border are added outside. The drawing above uses a 200 px card with 20 px padding and a 4 px border, so it is 248 px on screen; padding alone would make 240 px. Three \"33.33%\" columns with padding overflow their row. `box-sizing: border-box` makes `width` mean the border box, so padding eats into the content instead. Nearly every modern stylesheet starts with `*, *::before, *::after { box-sizing: border-box; }`.",
    "line": 633
   },
   {
@@ -2062,7 +2073,7 @@
   },
   {
    "t": "p",
-   "text": "Write **mobile first**: base styles describe the narrow, single-column layout, and `min-width` (or `width >=`) queries add columns as space appears. The base CSS stays simple, and narrow devices download and apply the least. Pick breakpoints where *your content* breaks (the point where a line of cards gets cramped), not at the widths of particular phones.",
+   "text": "Write **mobile first**: base styles describe the narrow, single-column layout, and `min-width` (or `width >=`) queries add columns as space appears. The base CSS stays simple, and narrow devices apply the least: every device still downloads the same stylesheet, because rules inside `@media` are part of that file. Pick breakpoints where *your content* breaks (the point where a line of cards gets cramped), not at the widths of particular phones.",
    "line": 1219
   },
   {
@@ -2240,7 +2251,7 @@
   },
   {
    "t": "p",
-   "text": "Click the button, then open **Storage**: the choice is saved in `localStorage` (this practice page keeps it in memory only). In **Elements**, select `html` and watch the `data-theme` attribute change. Switch your Mac between Light and Dark in System Settings > Appearance with no `data-theme` set (press Run first) and the page follows. `color-scheme: dark` also tells the browser to draw form controls and scrollbars in their dark versions.",
+   "text": "Click the button, then open **Storage**: the choice is saved in `localStorage`, the browser store that keeps a name and a value for a site after the tab closes ([The DOM](#dom/storage); this practice page keeps it in memory only). In **Elements**, select `html` and watch the `data-theme` attribute change. Switch your Mac between Light and Dark in System Settings > Appearance with no `data-theme` set (press Run first) and the page follows. `color-scheme: dark` also tells the browser to draw form controls and scrollbars in their dark versions.",
    "line": 1343
   },
   {
@@ -2591,7 +2602,7 @@
   },
   {
    "t": "p",
-   "text": "How do you find out what you may use? Browser makers and the W3C publish a common answer called **Baseline**: *newly available* means that every current browser has a feature, *widely available* that this has been so for thirty months. MDN shows it at the top of each page. For everything else there is `@supports (grid-template-rows: subgrid) { … }`: the rules inside apply only where the browser understands the condition. The browser drops what it does not know, as you saw at the beginning of the chapter, so a new line that only makes a page nicer does no harm in an old browser.",
+   "text": "How do you find out what you may use? Browser makers and the W3C publish a common answer called **Baseline**: *newly available* means that every current browser has a feature, *widely available* that this has been so for thirty months. MDN, the Mozilla Developer Network documentation, shows it at the top of each page. For everything else there is `@supports (grid-template-rows: subgrid) { … }`: the rules inside apply only where the browser understands the condition. The browser drops what it does not know, as you saw at the beginning of the chapter, so a new line that only makes a page nicer does no harm in an old browser.",
    "line": 0
   },
   {
