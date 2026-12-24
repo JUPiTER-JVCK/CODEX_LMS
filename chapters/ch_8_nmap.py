@@ -365,7 +365,7 @@ blocks = [
     UL('**Everything `filtered`, host is up:** a default-deny firewall that drops silently. Good, and slow to scan.',
        '**Everything `closed`:** no firewall in the path; every port answers with a reset. The host is fully visible, only no service is running.',
        '**Some `open`, the rest `filtered`:** a firewall that allows specific services. Check that every allowed port is meant to be.',
-       '**`unfiltered` in an ACK scan (`-sA`):** your packets reach the host, so no firewall blocks ACKs there. A stateful firewall instead shows `filtered`.'),
+       '**`unfiltered` in an ACK scan (`-sA`):** your packets reach the host, so no firewall blocks ACKs there. A stateful firewall, one that remembers which connections it has already allowed, instead shows `filtered`.'),
     P('''Nmap also has options that change how packets look: fragmenting them, setting the source port, adding decoy sources, sending bad checksums, slowing the scan. They exist so that you can **test whether your own firewall and detection do their job**, and
     knowing what each does tells you what to expect from a defender\'s view. None of them makes an unauthorised scan acceptable, and modern firewalls and intrusion detection systems recognise all of them.'''),
     TABLE(['Option', 'What it does', 'What it tests on your own network'], [
@@ -410,15 +410,23 @@ blocks = [
         sudo nmap -sn -n -oA inventory-$(date +%F) 192.168.1.0/24
         grep -h "Status: Up" inventory-*.gnmap | awk '{print $2}' | sort -u
     '''),
-    P('''**A weekly baseline with a diff.** Save this as `~/scans/baseline.sh`, make it executable with `chmod +x`, and schedule it with `cron` or a launchd agent. It scans, compares with the last run and leaves a file only when something changed:'''),
+    P('''**A weekly baseline with a diff.** Save this as `~/scans/baseline.sh`, make it executable with `chmod +x`, and schedule it with `cron` or a launchd agent. It scans, compares with the last run and keeps a file only when `ndiff` exits with status 1:'''),
     FILE('baseline.sh', '''
         #!/bin/zsh
         cd ~/scans || exit 1
         stamp=$(date +%Y%m%d-%H%M)
         nmap -n --open -oX "$stamp.xml" 192.168.1.0/24 > /dev/null
         if [ -f latest.xml ]; then
-            ndiff latest.xml "$stamp.xml" > "$stamp.diff" || echo "changes found: see $stamp.diff"
-            [ -s "$stamp.diff" ] || rm -f "$stamp.diff"
+            ndiff latest.xml "$stamp.xml" > "$stamp.diff"
+            rc=$?
+            if [ "$rc" -eq 0 ]; then
+                rm -f "$stamp.diff"
+            elif [ "$rc" -eq 1 ]; then
+                echo "changes found: see $stamp.diff"
+            else
+                echo "ndiff failed with status $rc" >&2
+                exit "$rc"
+            fi
         fi
         ln -sf "$stamp.xml" latest.xml
     '''),
@@ -694,8 +702,8 @@ grep -c "^22/tcp" scan.txt''',
     H2('See it for real: scan your own network', 'real'),
     P('''Everything above can be run for real. Scan only your own network, or `scanme.nmap.org` (the Nmap project invites light scans there, read its page first). Never scan an office, a school, a neighbour or an address you do not control. Your network range is your address with the last number replaced by `0/24`; `ipconfig getifaddr en0` prints the address.'''),
     H3('1. Find what is alive'),
-    SH('nmap -sn 192.168.1.0/24'),
-    P('''Host discovery only, no ports. On your own network it uses ARP, which a host firewall cannot block. How many hosts are up, and is there one you do not recognise?'''),
+    SH('sudo nmap -sn 192.168.1.0/24'),
+    P('''Host discovery only, no ports. As root on your own network it uses ARP, which a host firewall cannot block. Without `sudo` it opens TCP connections to ports 80 and 443 instead. How many hosts are up, and is there one you do not recognise?'''),
     H3('2. Scan one host'),
     P('Start with your own Mac.'),
     *BLOCKS('nmap-self-scan'),
@@ -745,4 +753,12 @@ CHAPTER = chapter('nmap', 'Scanning with Nmap',
                    'Keep results in every format, parse them with awk or Python, and diff two scans to find change',
                    'Recognise a scan in a capture and in logs, and say what it tells the defender',
                    'Build lan-inventory, a script that turns your LAN into a CSV of hosts and services'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-2-nmap.gm', section='Tools and hardening')
+                  blocks, terms, level='intermediate', part='proj', file='43p-2-nmap.gm', section='Tools and hardening',
+                  needs=['ports', 'wireshark', 'addressing'],
+                  summary=[
+                      'Scan only networks you own or have written permission to test. Write down the scope first.',
+                      'nmap first decides which hosts are alive, then classifies each port as open, closed, filtered or one of the uncertain states.',
+                      'Without root it uses a connect scan. With sudo it can send SYN, UDP and ARP probes.',
+                      'Keep XML results and compare them with ndiff, using the exit status: 0 means the hosts and ports match.',
+                      'A scan is visible in service logs, firewall logs and a capture. The same traces tell you what your own scans look like.',
+                  ])

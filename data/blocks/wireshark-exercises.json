@@ -16,7 +16,7 @@
    "A ClientHello is `tls.handshake.type == 1`, and the field is `tls.handshake.extensions_server_name`.",
    "Use `-T fields -e` and pipe to `sort | uniq -c | sort -rn`."
   ],
-  "solution": "sudo tshark -i en0 -f 'tcp port 443' -c 200 -w tls.pcap\nsudo chown $USER tls.pcap\ntshark -r tls.pcap -Y 'tls.handshake.type == 1' -T fields -e tls.handshake.extensions_server_name | sort | uniq -c | sort -rn",
+  "solution": "tshark -i en0 -f 'tcp port 443' -c 200 -w tls.pcap\ntshark -r tls.pcap -Y 'tls.handshake.type == 1' -T fields -e tls.handshake.extensions_server_name | sort | uniq -c | sort -rn",
   "why": [
    {
     "t": "p",

@@ -10,15 +10,27 @@
   "Capture and read your own traffic with tcpdump, including the handshake, DNS and ARP",
   "Write BPF capture filters for the traffic you ask about most",
   "Decode a tcpdump line field by field: timestamp, endpoints, flags, sequence numbers, window, length",
-  "Save a capture to a .pcap file and analyze it later with tcpdump, without root",
+  "Save a capture to a .pcap file and analyse it later with tcpdump, without root",
   "Turn live or saved packets into counts and lists with grep and awk",
   "Annotate a packet trace and explain what each packet is doing"
+ ],
+ "needs": [
+  "networks",
+  "ports",
+  "http"
+ ],
+ "summary": [
+  "A packet capture copies frames from an interface. It shows what crossed the wire, including a SYN that never got an answer.",
+  "`tcpdump` needs `sudo` on a Mac unless a helper such as ChmodBPF has opened the BPF devices. Loopback is the safe place to start.",
+  "A BPF capture filter runs in the kernel and decides what is recorded. Quote it, because zsh treats brackets and `&` as special.",
+  "Save to a pcap file and read it later without root. `-n` stops reverse DNS from polluting the capture.",
+  "The next chapter opens the same files in Wireshark, with a second filter language."
  ],
  "file": "17-capture.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Every tool so far reported what a program saw: `curl` told you the status code, `ping` told you the round trip, `nc` told you whether a port answered. A packet capture shows what actually crossed the wire, byte for byte, including the parts no tool summarizes: the SYN that never got an answer, the DNS query that fired twice, the retransmission that explains why a page took four seconds. When a network problem resists every higher-level tool, a capture settles the argument. In this chapter you will capture the traffic of your own Mac, read it, save it, and filter it down to exactly the packets that matter.",
+   "text": "[HTTP/2, QUIC and HTTP/3](#webproto) ended with the protocols themselves. A packet capture shows what actually crossed the wire, byte for byte, including the parts no higher-level tool summarises: the SYN that never got an answer, the DNS query that fired twice, the retransmission that explains why a page took four seconds. When a network problem resists every higher-level tool, a capture settles the argument. In this chapter you will capture the traffic of your own Mac, read it, save it, and filter it down to exactly the packets that matter.",
    "line": 14
   },
   {
@@ -340,7 +352,7 @@
   },
   {
    "t": "p",
-   "text": "You generate every packet, so nothing private is involved. Use two tabs. In tab one start the practice server from [HTTP and TLS](#http):",
+   "text": "You generate every packet, so nothing private is involved. Use three tabs. In tab one start the practice server from [HTTP and TLS](#http):",
    "line": 123
   },
   {
@@ -957,7 +969,7 @@
   },
   {
    "t": "p",
-   "text": "The request is sent to the **broadcast** MAC `ff:ff:ff:ff:ff:ff`, so every device hears \"who has 192.168.1.50?\". Only the owner replies, directly to your MAC (`f0:18:98:3a:6d:21`), with its own. Your Mac stores the pair in its ARP table for a few minutes, which is what `arp -an` shows.",
+   "text": "The request is sent to the **broadcast** MAC `ff:ff:ff:ff:ff:ff`, so every device hears \"who has 192.168.1.50?\". Only the owner replies, directly to your MAC (`f0:18:98:3a:6d:21`), with its own. Your Mac stores the pair in its ARP table for up to 20 minutes, which is what `arp -an` shows.",
    "line": 382
   },
   {
@@ -976,13 +988,13 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Saving captures and analyzing them later",
+   "text": "Saving captures and analysing them later",
    "id": "files",
    "line": 387
   },
   {
    "t": "p",
-   "text": "Reading live packets is hard because they scroll. Capture to a file, then analyze it as many times as you like, with `sudo` only for the capture. This is also how you take a capture on one machine (a Pi) and study it on another.",
+   "text": "Reading live packets is hard because they scroll. Capture to a file, then analyse it as many times as you like, with `sudo` only for the capture. This is also how you take a capture on one machine (a Pi) and study it on another.",
    "line": 389
   },
   {
@@ -994,7 +1006,7 @@
   },
   {
    "t": "p",
-   "text": "Excluding your own SSH session (`not port 22`) matters when you capture on a machine you are logged into over SSH: otherwise your terminal output travels over the connection you are capturing, which produces more packets, which are printed... until the capture is all noise.",
+   "text": "Excluding your own SSH session (`not port 22`) matters when you capture on a machine you are logged into over SSH, a remote login taught in [Remote Access with SSH](#ssh): otherwise your terminal output travels over the connection you are capturing, which produces more packets, which are printed... until the capture is all noise.",
    "line": 398
   },
   {
@@ -1009,7 +1021,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "[P03: What Is Actually on the Wire?](#itp-pcap) takes a small capture apart without Wireshark: the pcap header, each frame’s Ethernet, IP and TCP or UDP fields, the checksums, and a DNS answer, with a lab that lights up the bytes behind every field.",
+     "text": "[P03: What Happened on the Wire?](#itp-pcap) takes a small capture apart without Wireshark: the pcap header, each frame’s Ethernet, IP and TCP or UDP fields, the checksums, and a DNS answer, with a lab that lights up the bytes behind every field.",
      "line": 1
     }
    ],
@@ -1252,7 +1264,7 @@
   {
    "t": "exercise",
    "id": "capture-ex-save-then-analyze-without-root",
-   "title": "Save, then analyze without root",
+   "title": "Save, then analyse without root",
    "type": "terminal",
    "lang": "sh",
    "task": [

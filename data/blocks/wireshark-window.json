@@ -15,7 +15,7 @@
   "t": "ul",
   "items": [
    {
-    "text": "**Packet list** (top): one row per packet with number, time, source, destination, protocol and a summary. Colors mark protocol types and problems; black with red text marks retransmissions.",
+    "text": "**Packet list** (top): one row per packet with number, time, source, destination, protocol and a summary. Colours mark protocol types and problems; black with red text marks retransmissions.",
     "children": []
    },
    {
@@ -43,7 +43,7 @@
   "t": "ul",
   "items": [
    {
-    "text": "**Follow a stream:** right-click a TCP packet, Follow, TCP Stream. Wireshark reassembles the whole conversation and shows the text of both directions in two colors. This is the quickest way to read an HTTP exchange or a banner.",
+    "text": "**Follow a stream:** right-click a TCP packet, Follow, TCP Stream. Wireshark reassembles the whole conversation and shows the text of both directions in two colours. This is the quickest way to read an HTTP exchange or a banner.",
     "children": []
    },
    {

@@ -222,8 +222,8 @@ blocks = [
     '''),
     P('''Two lessons. **Basic authentication is not encryption**: the header is base64 of `user:password`, and Wireshark decodes it for you
     (`http.authbasic`). And a **session cookie** is as good as a password until it expires: anyone who copies `session=7f3a…` from this capture
-    can paste it into a browser and be logged in as `learner`. That is why HTTPS everywhere, cookies marked `Secure` and `HttpOnly`, and
-    short session lifetimes matter.'''),
+    can paste it into a browser and be logged in as `learner`. That is why HTTPS everywhere, cookies marked `Secure` (sent only over HTTPS) and
+    `HttpOnly` (hidden from page scripts), and short session lifetimes matter. [Cookies](#cookies) treats those attributes in full.'''),
     TERM('''
     $ tshark -r lab-login.pcap -q -z follow,tcp,ascii,0 | head -30
 
@@ -262,7 +262,7 @@ blocks = [
     P('''A scan is someone asking every door whether it is open. In the **Port scan** tab, one host sends SYNs to 18 ports on the NAS in
     under ten milliseconds. Closed ports answer `RST, ACK`. Open ports answer `SYN, ACK`, and the scanner immediately answers *that*
     with `RST` instead of completing the handshake. That is a **half-open** or **SYN scan**, nmap's default when it runs as root: it learns which
-    ports are open without ever finishing a connection the application would log.'''),
+    ports are open without ever finishing a connection the application would log. [Scanning with Nmap](#nmap/scans) explains the scan types themselves.'''),
     TERM('''
     $ tshark -r lab-scan.pcap -Y "tcp.flags.syn == 1 && tcp.flags.ack == 1" -T fields -e ip.src -e tcp.srcport
     192.168.1.60	22
@@ -448,9 +448,10 @@ blocks = [
     203.0.113.10	app.lab.example	h2,http/1.1
     '''),
     P('''To read inside **your own** TLS sessions, make the client write its session secrets to a **key log file**, then give that file to
-    Wireshark. Browsers, curl built with OpenSSL, and Python all honour the `SSLKEYLOGFILE` environment variable. This works for TLS 1.3 and
-    for forward-secret ciphers, because it logs the per-session secrets rather than any long-term key. Using the HTTPS server and CA from
-    [Digital Certificates and PKI](#crypto-pki):'''),
+    Wireshark. Firefox, Chrome, curl built with OpenSSL, and Python honour the `SSLKEYLOGFILE` environment variable. Safari does not: its TLS library does not write that file. This works for TLS 1.3 and
+    for forward-secret ciphers, because it logs the per-session secrets rather than any long-term key. The run below is a recording: you build
+    this HTTPS server and its CA in [Digital Certificates and PKI](#crypto-pki). Until then, the Firefox command at the end of the section is the
+    walk-through you can do on your own Mac:'''),
     FILE('fetch.py', '''
     import ssl, urllib.request
 
@@ -862,8 +863,9 @@ Packet 5 (an ALARM from the freezer at -4.1 C) gets the warning. Packet 7, whose
     PROJECT('wireshark-pr-netwatch', 'netwatch: alerts from your own packets', 'intermediate', 60,
             ['dumpcap', 'tshark fields', 'Python', 'detection logic'],
             P('''Build `netwatch.py`, a small network monitor for your home lab. It reads a capture (or a ring buffer of them) with `tshark`,
-            runs the detections from this chapter and prints one line per alert. Run it against the five lab captures first: each should
-            produce exactly the alerts its story implies, and the browsing capture none.'''),
+            runs the detections from this chapter and prints one line per alert. Run it against the five lab captures first: the login, scan
+            and ARP captures should each produce the alerts their stories imply, the DNS capture should alert on the names that `suspicious()`
+            finds, and the browsing capture none.'''),
             H3('1. Get the data'),
             P('''Call `tshark -r FILE -T fields -E separator=/t` with `subprocess.run` and the fields you need: `frame.time_relative`, `eth.src`,
             `arp.opcode`, `arp.src.proto_ipv4`, `arp.src.hw_mac`, `ip.src`, `ip.dst`, `tcp.dstport`, `tcp.flags.syn`, `tcp.flags.ack`, `dns.qry.name`,
@@ -871,7 +873,7 @@ Packet 5 (an ALARM from the freezer at -4.1 C) gets the warning. Packet 7, whose
             H3('2. Four detections'),
             UL('**ARP**: an IP address seen with a different MAC than before. Alert with both MACs and the frame time.',
                '**Scan**: your `scanners()` function from this chapter, with a time window of two seconds.',
-               '**DNS**: your `suspicious()` function, plus more than three suspicious names under the same parent domain.',
+               '**DNS**: your `suspicious()` function, plus more than three names under the same parent domain. In the lab DNS capture, four names share `t.cdn-sync.net`; `suspicious()` finds two of them, because `2-hnug643uhuytalrsgaxd` has 18% digits and `3-qlrv` is shorter than 16 characters.',
                '**Clear text**: any HTTP POST or `Authorization` header on a port other than 443.'),
             H3('3. Output'),
             P('One line per alert, tab separated: time, severity, detection, details. Exit with status 1 if anything was found, so a shell script or cron job can react.'),
@@ -902,7 +904,7 @@ terms = [
     ('ProtoField', 'a typed, named value a dissector declares, such as labp.seq; its name is what display filters and tshark -e use'),
     ('heuristic dissector', 'a dissector that inspects the bytes of any packet on a transport and claims it if it looks right, whatever the port'),
     ('expert information', 'Wireshark\'s list of anomalies it noticed while dissecting, by severity'),
-    ('tshark', "Wireshark's command-line analyzer, able to print chosen fields for use in pipes"),
+    ('tshark', "Wireshark's command-line analyser, able to print chosen fields for use in pipes"),
 ]
 
 CHAPTER = chapter('wireshark', 'Wireshark Packet Analysis',
@@ -915,4 +917,12 @@ CHAPTER = chapter('wireshark', 'Wireshark Packet Analysis',
                    'Decrypt your own TLS traffic with a key log, and explain what remains visible when you cannot',
                    'Write a Lua dissector that turns an unknown UDP protocol into named, filterable fields, and make it safe against packets that lie',
                    'Turn a capture into counts and lists with tshark fields and pipes'],
-                  blocks, terms, part='proj', file='43p-1-wireshark.gm', section='Tools and hardening')
+                  blocks, terms, part='proj', file='43p-1-wireshark.gm', section='Tools and hardening',
+                  needs=['capture', 'http', 'py-data'],
+                  summary=[
+                      'Wireshark and tshark read a capture. A display filter decides what is shown; a BPF capture filter decides what is saved.',
+                      'Follow TCP Stream, Conversations, Protocol Hierarchy and Expert Information show the shape of a capture before you read packets one by one.',
+                      'Clear-text logins, SYN scans, unsolicited ARP replies and long DNS names are visible in packet metadata.',
+                      'TLS hides the payload. The ClientHello still shows the server name, and a key log from Firefox, Chrome, OpenSSL curl or Python lets you read your own sessions.',
+                      'A Lua dissector turns an unknown protocol into named fields. It must distrust the lengths the packet claims.',
+                  ])
