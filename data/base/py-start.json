@@ -712,7 +712,7 @@
   },
   {
    "t": "p",
-   "text": "The Bit chapters already printed values, stored them in names and did arithmetic. What is new on your Mac is the detail those chapters left out: `print` can choose the separator and the line ending, `//` and `divmod` split a division into a whole part and a remainder, and `input()` reads a line from standard input.",
+   "text": "The Bit chapters already printed values, stored them in names and did arithmetic. What is new on your Mac is the detail those chapters left out: `print` can choose the separator and the line ending, `//` and `divmod` split a division into a whole part and a remainder, and `input` reads a line from standard input.",
    "line": 371
   },
   {

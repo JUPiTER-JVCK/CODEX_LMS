@@ -4,7 +4,7 @@
  "sub": "Make programs choose, repeat and reuse code, and package it as a command-line script",
  "part": "code",
  "num": "",
- "time": 174,
+ "time": 175,
  "level": "core",
  "goals": [
   "Write if/elif/else, conditional expressions and match statements",
@@ -29,7 +29,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "A program that runs every line once, top to bottom, is just a calculator. Programs become useful when they can choose (**decisions**), repeat (**loops**) and name a piece of logic so it can be reused (**functions**). This chapter builds all three on top of the types from [Python basics](#py-basics), then wraps the result as a proper script. The exercises are the point: you will write a prime sieve, a Collatz counter, an IPv4 validator, a port-range expander and a Caesar cipher, each auto-checked in the page.",
+   "text": "[Python basics](#py-basics) took numbers, text and operators apart. Those values still sit in a program that runs every line once, top to bottom, like a calculator. Programs become useful when they can choose (**decisions**), repeat (**loops**) and name a piece of logic so it can be reused (**functions**). This chapter builds all three on top of the types from that chapter, then wraps the result as a proper script. The exercises are the point: you will write a prime sieve, a Collatz counter, an IPv4 validator, a port-range expander and a Caesar cipher, each auto-checked in the page.",
    "line": 13
   },
   {

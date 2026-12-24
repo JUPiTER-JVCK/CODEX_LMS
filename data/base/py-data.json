@@ -282,6 +282,11 @@
    "line": 136
   },
   {
+   "t": "p",
+   "text": "The methods are in [Lists in depth](#py-data/ref-lists). `append` adds one item at the end, `extend` adds every item of another iterable, `insert` puts an item before an index, `remove` deletes the first equal item, and `pop` removes and returns an item, the last one by default. `clear` empties the list, `index` gives the position of the first equal item, `count` counts equal items, `sort` and `reverse` change the order in place, and `copy` returns a shallow copy.",
+   "line": 134
+  },
+  {
    "t": "code",
    "lang": "run",
    "attrs": {},
@@ -409,6 +414,11 @@
    "line": 464
   },
   {
+   "t": "p",
+   "text": "The methods are in [Dictionaries](#py-data/ref-dicts). `get` returns a default when the key is missing, `setdefault` inserts that default first, `update` merges another mapping, `pop` removes a key and returns its value, and `popitem` removes the last inserted pair. `keys`, `values` and `items` are live views, `copy` is a shallow copy, `fromkeys` builds a dict whose keys share one starting value, and `clear` removes every key.",
+   "line": 462
+  },
+  {
    "t": "code",
    "lang": "run",
    "attrs": {},
@@ -498,6 +508,11 @@
    "line": 768
   },
   {
+   "t": "p",
+   "text": "The methods are in [Sets](#py-data/ref-sets). `add` puts one element in, `remove` deletes an element and raises an error if it is missing, and `discard` deletes it only when it is present. `union`, `intersection`, `difference` and `symmetric_difference` return new sets. `issubset`, `issuperset` and `isdisjoint` answer yes or no. `update` adds every element of other iterables, `pop` removes an arbitrary element, `clear` empties the set, and `copy` returns a shallow copy.",
+   "line": 766
+  },
+  {
    "t": "code",
    "lang": "run",
    "attrs": {},
@@ -526,7 +541,7 @@
   },
   {
    "t": "p",
-   "text": "The type names double as constructors that convert between containers. A conversion is how you change the properties of your data on purpose: `set()` to drop duplicates, `tuple()` to freeze a record, `list()` to materialize a lazy value, `dict(zip(...))` to pair two lists.",
+   "text": "The type names double as constructors that convert between containers. A conversion is how you change the properties of your data on purpose: `set()` to drop duplicates, `tuple()` to freeze a record, `list()` to materialise a lazy value, `dict(zip(...))` to pair two lists. `list()` builds a list from any iterable, `tuple()` a tuple, `dict()` a dict from pairs or another mapping, `set()` a set, and `frozenset()` an immutable set that can be a dict key. `slice()` builds a reusable slice object. The cards are in [Constructors and conversions](#py-data/ref-constructors).",
    "line": 1072
   },
   {
@@ -693,7 +708,7 @@
   },
   {
    "t": "p",
-   "text": "`collections` adds specialized containers to the built-ins. Four of them come up in almost every data script.",
+   "text": "`collections` adds specialised containers to the built-ins. Four of them come up in almost every data script.",
    "line": 1305
   },
   {

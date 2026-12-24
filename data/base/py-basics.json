@@ -4,7 +4,7 @@
  "sub": "Values, types, strings, bytes and the operators that connect them, with reference cards for the built-in functions and string methods used here",
  "part": "code",
  "num": "",
- "time": 161,
+ "time": 160,
  "level": "core",
  "goals": [
   "Choose the right numeric type and predict the result of //, %, ** and rounding",
