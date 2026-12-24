@@ -77,7 +77,7 @@
    "new code nc: the command explained at first use",
    "new links to networks/performance and networks/time-to-live",
    "new not: raw socket and control-plane delay explained in the same sentence",
-   "TTL paragraph shortened to a link; the numbers of the old explanation stay in networks/time-to-live"
+   "TTL paragraph keeps the decrement, the drop at zero, ICMP time exceeded and the routing loop, with the link to networks/time-to-live"
   ]
  },
  "questions": [

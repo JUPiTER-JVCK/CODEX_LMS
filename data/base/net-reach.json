@@ -619,7 +619,7 @@
   },
   {
    "t": "p",
-   "text": "Each IP packet carries a TTL, the hop counter [How Networks Work](#networks/time-to-live) introduced. `traceroute` turns that counter into a map by sending probes with TTL 1, 2, 3 and so on, and collecting the replies.",
+   "text": "Each IP packet carries a TTL, the hop counter. Each router decrements it by one and drops the packet when it reaches zero, sending an ICMP time exceeded message from its own address. The drop stops a packet from circling forever in a routing loop. [How Networks Work](#networks/time-to-live) introduced the counter. `traceroute` turns it into a map by sending probes with TTL 1, 2, 3 and so on, and collecting the replies.",
    "line": 232
   },
   {
