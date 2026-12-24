@@ -624,274 +624,6 @@
    "line": 192
   },
   {
-   "t": "cmd",
-   "name": "sort",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Sort lines of text, by whole line or by a chosen field, as text or as numbers.",
-   "syntax": "sort [-n] [-h] [-r] [-u] [-f] [-s] [-t sep] [-k start[,end][opts]] [-o file] [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`sort` reads all of its input, orders the lines and writes them out. Because it must see every line before it can print the first, it is the one stage in a pipeline that cannot stream. Large inputs spill to temporary files automatically.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "The default comparison is text, in the current locale. Numbers need `-n`, otherwise `10` sorts before `9`. `-k` picks the sort key: `-k2,2` means \"from field 2 to the end of field 2\", and the `,2` matters, because `-k2` alone means \"from field 2 to the end of the line\". Give each key its own options when mixing types: `-k1,1 -k2,2nr`.",
-     "line": 3
-    },
-    {
-     "t": "p",
-     "text": "With `-t` you name the field separator; without it, fields are separated by runs of blanks. `-u` drops duplicates according to the key, keeping the first of each group. `-s` makes the sort **stable**, so lines with equal keys keep their input order.",
-     "line": 5
-    }
-   ],
-   "tags": [
-    "order",
-    "numeric",
-    "key"
-   ],
-   "see": [
-    "uniq",
-    "awk"
-   ],
-   "flags": [
-    {
-     "f": "-n",
-     "d": "Compare numerically (leading blanks and a sign are understood)."
-    },
-    {
-     "f": "-h",
-     "d": "Compare human-readable sizes such as `2K 1M 3G`."
-    },
-    {
-     "f": "-r",
-     "d": "Reverse the order."
-    },
-    {
-     "f": "-u",
-     "d": "Output only the first of each run of equal keys."
-    },
-    {
-     "f": "-k a,b",
-     "d": "Sort by the key from field a to field b; append `n`, `r` or `f` to a key for per-key options."
-    },
-    {
-     "f": "-t c",
-     "d": "Use the character c as the field separator."
-    },
-    {
-     "f": "-f",
-     "d": "Fold lower case to upper case when comparing (case-insensitive)."
-    },
-    {
-     "f": "-s",
-     "d": "Stable sort: keep the original order of equal lines."
-    },
-    {
-     "f": "-o file",
-     "d": "Write to a file. Safe even if the file is also the input."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Rank users by port, highest first",
-     "code": "sort -t, -k4,4nr users.csv",
-     "out": "",
-     "anat": null,
-     "line": 221
-    },
-    {
-     "kind": "ex",
-     "desc": "Sort IP addresses correctly, octet by octet",
-     "code": "sort -t. -k1,1n -k2,2n -k3,3n -k4,4n -u ips.txt",
-     "out": "1.1.1.1\n8.8.4.4\n8.8.8.8\n10.0.0.5\n10.0.0.7\n10.0.0.12\n10.0.0.99\n10.0.0.200\n172.16.0.9\n192.168.1.1\n192.168.1.23\n192.168.1.50\n192.168.1.60",
-     "anat": null,
-     "line": 223
-    },
-    {
-     "kind": "pipe",
-     "desc": "Largest items in a folder first",
-     "code": "du -sk * | sort -rn | head -5",
-     "out": "",
-     "anat": null,
-     "line": 239
-    },
-    {
-     "kind": "pipe",
-     "desc": "Sort by one field, then count it",
-     "code": "tail -n +2 users.csv | cut -d, -f2 | sort | uniq -c | sort -rn",
-     "out": "",
-     "anat": null,
-     "line": 241
-    }
-   ],
-   "gotchas": [
-    "`sort -n` on `10.0.0.5` reads only the leading `10`. Sorting addresses needs the four-key form above.",
-    "`sort file > file` empties the file first. Use `sort -o file file`."
-   ],
-   "notes": [],
-   "line": 200
-  },
-  {
-   "t": "cmd",
-   "name": "uniq",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Collapse runs of identical adjacent lines, optionally counting them.",
-   "syntax": "uniq [-c] [-d] [-u] [-i] [-f fields] [-s chars] [input [output]]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`uniq` compares each line with the one before it. Equal neighbours collapse into one, so unsorted input keeps its duplicates. Put `sort` in front, or use `sort -u` when you do not need counts.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "The counting form `uniq -c` prefixes each surviving line with the length of its run, right-aligned in a fixed-width column. `sort | uniq -c | sort -rn` is the standard way to build a frequency table. `-d` prints one copy of each line that was repeated, `-u` prints only lines that were never repeated.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "dedupe",
-    "count"
-   ],
-   "see": [
-    "sort",
-    "awk"
-   ],
-   "flags": [
-    {
-     "f": "-c",
-     "d": "Prefix each line with the number of times it occurred."
-    },
-    {
-     "f": "-d",
-     "d": "Print only lines that occur more than once (one copy each)."
-    },
-    {
-     "f": "-u",
-     "d": "Print only lines that occur exactly once."
-    },
-    {
-     "f": "-i",
-     "d": "Compare ignoring case."
-    },
-    {
-     "f": "-f n",
-     "d": "Skip the first n whitespace-separated fields when comparing."
-    },
-    {
-     "f": "-s n",
-     "d": "Skip the first n characters when comparing."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Which IPs appear more than once?",
-     "code": "sort ips.txt | uniq -d",
-     "out": "",
-     "anat": null,
-     "line": 264
-    },
-    {
-     "kind": "ex",
-     "desc": "Frequency table of IPs",
-     "code": "sort ips.txt | uniq -c | sort -rn | head -3",
-     "out": "   4 10.0.0.5\n   3 192.168.1.50\n   3 10.0.0.12",
-     "anat": null,
-     "line": 266
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count lines per status code while ignoring the IP in field 1",
-     "code": "awk '{print $1, $9}' access.log | sort -k2 | uniq -f 1 -c",
-     "out": "",
-     "anat": null,
-     "line": 272
-    }
-   ],
-   "gotchas": [
-    "The count column is padded with spaces. Strip it with `awk '{print $1}'` or `sed 's/^ *//'` before using it in a comparison."
-   ],
-   "notes": [],
-   "line": 248
-  },
-  {
-   "t": "cmd",
-   "name": "wc",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Count lines, words, characters and bytes.",
-   "syntax": "wc [-l] [-w] [-c] [-m] [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`wc` makes one pass over its input and reports counts. With no flags it prints lines, words and bytes. `-l` counts newline characters, so a final line with no trailing newline is not counted. `-c` counts bytes and `-m` counts characters; they differ for UTF-8 text such as `é`, which is two bytes but one character.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "count"
-   ],
-   "see": [
-    "sort",
-    "uniq"
-   ],
-   "flags": [
-    {
-     "f": "-l",
-     "d": "Number of lines."
-    },
-    {
-     "f": "-w",
-     "d": "Number of words (runs of non-blank characters)."
-    },
-    {
-     "f": "-c",
-     "d": "Number of bytes."
-    },
-    {
-     "f": "-m",
-     "d": "Number of characters in the current locale."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "How many lines in each file?",
-     "code": "wc -l access.log ips.txt hosts.txt",
-     "out": "",
-     "anat": null,
-     "line": 290
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count distinct clients",
-     "code": "awk '{print $1}' access.log | sort -u | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 292
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print just the number, with no padding for use in a comparison",
-     "code": "n=$(wc -l < access.log | tr -d ' '); echo $n",
-     "out": "",
-     "anat": null,
-     "line": 294
-    }
-   ],
-   "gotchas": [
-    "`wc -l file` prints the name, `wc -l < file` does not. macOS pads the number with spaces either way."
-   ],
-   "notes": [],
-   "line": 278
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Shaping lines: cut, tr, paste, join, comm, diff",
@@ -902,684 +634,6 @@
    "t": "p",
    "text": "These tools each do one small job. They matter because they are fast, predictable and available on every Unix machine you will ever log into, including the ones that have no `awk` scripts or Python installed.",
    "line": 302
-  },
-  {
-   "t": "cmd",
-   "name": "cut",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Keep selected fields or character positions from every line.",
-   "syntax": "cut -d delim -f list [file ...]      cut -c list [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`cut` is a column selector. With `-f` it splits each line at a **single-character** delimiter (`-d`, default tab) and prints the chosen fields; with `-c` it prints chosen character positions. Lists are comma separated and may contain ranges: `-f1,3`, `-f2-`, `-c1-8`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`cut` never collapses repeated delimiters. In text aligned with several spaces, each space is a delimiter and you get empty fields. Use `awk` for that kind of data. Lines without the delimiter are printed whole unless you add `-s`.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "fields",
-    "columns"
-   ],
-   "see": [
-    "awk",
-    "paste",
-    "tr"
-   ],
-   "flags": [
-    {
-     "f": "-d c",
-     "d": "Field delimiter, one character. Default is tab."
-    },
-    {
-     "f": "-f list",
-     "d": "Fields to keep, such as `1,3` or `2-`."
-    },
-    {
-     "f": "-c list",
-     "d": "Character positions to keep."
-    },
-    {
-     "f": "-s",
-     "d": "With `-f`, skip lines that contain no delimiter."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Names and ports from the CSV",
-     "code": "cut -d, -f1,4 users.csv",
-     "out": "",
-     "anat": null,
-     "line": 318
-    },
-    {
-     "kind": "ex",
-     "desc": "Only the date part of each log timestamp",
-     "code": "cut -c2-12 <(cut -d' ' -f4 access.log) | head -2",
-     "out": "",
-     "anat": null,
-     "line": 320
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the distinct roles",
-     "code": "cut -d, -f2 users.csv | tail -n +2 | sort -u",
-     "out": "",
-     "anat": null,
-     "line": 322
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pull usernames out of /etc/passwd",
-     "code": "cut -d: -f1 /etc/passwd | grep -v '^_' | head",
-     "out": "",
-     "anat": null,
-     "line": 324
-    }
-   ],
-   "gotchas": [
-    "`cut -d' ' -f2` on `a   b` (three spaces) returns an empty string. `awk '{print $2}'` returns `b`."
-   ],
-   "notes": [],
-   "line": 304
-  },
-  {
-   "t": "cmd",
-   "name": "tr",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Translate, squeeze or delete individual characters read from stdin.",
-   "syntax": "tr [-c] [-d] [-s] set1 [set2]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`tr` works on characters, not lines or patterns, and **only reads stdin**, so you always write `tr ... < file` or `cmd | tr ...`. With two sets it replaces each character of `set1` by the character in the same position of `set2`. With `-d` it deletes characters in `set1`. With `-s` it squeezes runs of a repeated character from `set1` into one.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Sets accept ranges (`a-z`), classes (`[:upper:]`, `[:space:]`, `[:digit:]`) and escapes such as `\\n`, `\\t` and `\\r`.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "characters",
-    "translate"
-   ],
-   "see": [
-    "sed",
-    "cut"
-   ],
-   "flags": [
-    {
-     "f": "-d",
-     "d": "Delete characters in set1."
-    },
-    {
-     "f": "-s",
-     "d": "Squeeze repeated characters in set1 into a single one."
-    },
-    {
-     "f": "-c",
-     "d": "Use the complement of set1 (everything except those characters)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Upper-case a file",
-     "code": "tr '[:lower:]' '[:upper:]' < hosts.txt",
-     "out": "",
-     "anat": null,
-     "line": 343
-    },
-    {
-     "kind": "ex",
-     "desc": "Remove Windows carriage returns",
-     "code": "tr -d '\\r' < {{file}} > {{outfile}}",
-     "out": "",
-     "anat": null,
-     "line": 345
-    },
-    {
-     "kind": "pipe",
-     "desc": "Turn a comma-separated list into one item per line",
-     "code": "echo \"22,80,443\" | tr ',' '\\n'",
-     "out": "",
-     "anat": null,
-     "line": 347
-    },
-    {
-     "kind": "pipe",
-     "desc": "Collapse runs of spaces so that cut works on aligned text",
-     "code": "tr -s ' ' < ping.log | cut -d' ' -f4 | head -3",
-     "out": "",
-     "anat": null,
-     "line": 349
-    }
-   ],
-   "gotchas": [
-    "`tr abc xyz` maps characters, it never replaces the word `abc`. For words use `sed`."
-   ],
-   "notes": [],
-   "line": 330
-  },
-  {
-   "t": "cmd",
-   "name": "paste",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Merge lines of files side by side, or join all lines of one file into one row.",
-   "syntax": "paste [-d delims] [-s] file ...",
-   "how": [
-    {
-     "t": "p",
-     "text": "`paste` glues corresponding lines of its inputs together with a tab (or `-d`). With `-s` it works down one file instead, turning its lines into a single row. The name `-` stands for stdin and may be repeated: `paste - - -` groups every three input lines into one row.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "merge",
-    "columns"
-   ],
-   "see": [
-    "join",
-    "cut"
-   ],
-   "flags": [
-    {
-     "f": "-d list",
-     "d": "Use these delimiter characters instead of tab, cycling through them."
-    },
-    {
-     "f": "-s",
-     "d": "Serial mode: paste the lines of each file into one row."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Pair each user name with their IP",
-     "code": "paste -d, <(cut -d, -f1 users.csv) <(cut -d, -f3 users.csv)",
-     "out": "",
-     "anat": null,
-     "line": 365
-    },
-    {
-     "kind": "pipe",
-     "desc": "Join all IPs into one comma-separated line",
-     "code": "paste -sd, ips.txt",
-     "out": "",
-     "anat": null,
-     "line": 367
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print a stream three items per row",
-     "code": "seq 1 9 | paste - - -",
-     "out": "",
-     "anat": null,
-     "line": 369
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 355
-  },
-  {
-   "t": "cmd",
-   "name": "join",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Combine two sorted files by matching a key field, like a database join.",
-   "syntax": "join [-t sep] [-1 field] [-2 field] [-a 1|2] [-v 1|2] [-o list] file1 file2",
-   "how": [
-    {
-     "t": "p",
-     "text": "`join` reads two files that are **both sorted on the join field** and prints one output line for each pair of lines with equal keys: the key first, then the remaining fields of file1, then of file2. If either file is not sorted on that field with the same collating rules, `join` silently drops matches, so sort first (and use `LC_ALL=C` on both sorts if in doubt).",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`-a 1` also prints unmatched lines of file1 (a left join), and `-v 1` prints only the unmatched ones, which finds records with no partner.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "merge",
-    "key"
-   ],
-   "see": [
-    "paste",
-    "comm",
-    "awk"
-   ],
-   "flags": [
-    {
-     "f": "-t c",
-     "d": "Field separator for input and output (default is blanks)."
-    },
-    {
-     "f": "-1 n",
-     "d": "Join on field n of file 1."
-    },
-    {
-     "f": "-2 n",
-     "d": "Join on field n of file 2."
-    },
-    {
-     "f": "-a n",
-     "d": "Also print unpairable lines from file n."
-    },
-    {
-     "f": "-v n",
-     "d": "Print only unpairable lines from file n."
-    },
-    {
-     "f": "-o list",
-     "d": "Choose output fields, such as `1.1,1.2,2.2`."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Attach an access level to every user, given a role table",
-     "code": "printf 'admin,full\\ndev,shell\\nguest,none\\nops,logs\\n' > levels.csv\ntail -n +2 users.csv | sort -t, -k2,2 | join -t, -1 2 -2 1 - levels.csv | head -4",
-     "out": "admin,alice,10.0.0.5,22,full\nadmin,grace,192.168.1.1,443,full\ndev,bob,10.0.0.12,8080,shell\ndev,carol,192.168.1.50,22,shell",
-     "anat": null,
-     "line": 390
-    },
-    {
-     "kind": "pipe",
-     "desc": "Users whose role has no entry in a table that lacks the ops role",
-     "code": "tail -n +2 users.csv | sort -t, -k2,2 | join -t, -1 2 -2 1 -v 1 - <(grep -v '^ops' levels.csv)",
-     "out": "ops,dave,192.168.1.60,445\nops,heidi,10.0.0.7,5432",
-     "anat": null,
-     "line": 398
-    }
-   ],
-   "gotchas": [
-    "Unsorted input gives incomplete output without any warning. Sort both files on the join field first."
-   ],
-   "notes": [],
-   "line": 374
-  },
-  {
-   "t": "cmd",
-   "name": "comm",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Compare two sorted files and show lines unique to each and lines common to both.",
-   "syntax": "comm [-1] [-2] [-3] file1 file2",
-   "how": [
-    {
-     "t": "p",
-     "text": "`comm` prints three columns: lines only in file1, lines only in file2, and lines in both. Each flag **suppresses** a column, so `comm -12` shows only the common lines (set intersection), `comm -23` only those unique to file1 (set difference), and `comm -3` everything that differs. Both inputs must be sorted.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "compare",
-    "sets"
-   ],
-   "see": [
-    "diff",
-    "join",
-    "sort"
-   ],
-   "flags": [
-    {
-     "f": "-1",
-     "d": "Suppress column 1 (lines only in file1)."
-    },
-    {
-     "f": "-2",
-     "d": "Suppress column 2 (lines only in file2)."
-    },
-    {
-     "f": "-3",
-     "d": "Suppress column 3 (lines in both)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "IPs seen in the log but missing from your inventory",
-     "code": "comm -23 <(awk '{print $1}' access.log | sort -u) <(sort -u ips.txt)",
-     "out": "",
-     "anat": null,
-     "line": 418
-    },
-    {
-     "kind": "pipe",
-     "desc": "IPs that are in both files",
-     "code": "comm -12 <(sort -u ips.txt) <(awk '{print $1}' access.log | sort -u)",
-     "out": "",
-     "anat": null,
-     "line": 420
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 407
-  },
-  {
-   "t": "cmd",
-   "name": "diff",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Show the line-by-line differences between two files or directories.",
-   "syntax": "diff [-u] [-r] [-q] [-y] [-i] [-w] old new",
-   "how": [
-    {
-     "t": "p",
-     "text": "`diff` finds a shortest set of line insertions and deletions that turns `old` into `new`. The default output uses `3c3` style hunks; `-u` produces the **unified** format you see in `git diff`, with three lines of context, `-` for removed lines and `+` for added lines. The exit status is 0 when the files are identical, 1 when they differ, 2 on trouble, so `diff -q a b > /dev/null` works as a test.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "compare",
-    "patch"
-   ],
-   "see": [
-    "comm",
-    "cmp"
-   ],
-   "flags": [
-    {
-     "f": "-u",
-     "d": "Unified format with context."
-    },
-    {
-     "f": "-r",
-     "d": "Recurse into directories."
-    },
-    {
-     "f": "-q",
-     "d": "Only report whether files differ."
-    },
-    {
-     "f": "-y",
-     "d": "Side-by-side output."
-    },
-    {
-     "f": "-i",
-     "d": "Ignore case differences."
-    },
-    {
-     "f": "-w",
-     "d": "Ignore all white space."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "What changed between two versions of a list",
-     "code": "diff -u hosts.txt hosts-new.txt",
-     "out": "--- hosts.txt\t2026-10-07 09:00:00\n+++ hosts-new.txt\t2026-10-07 09:05:00\n@@ -1,10 +1,9 @@\n example.com\n python.org\n-github.com\n+gitlab.com\n wikipedia.org",
-     "anat": null,
-     "line": 439
-    },
-    {
-     "kind": "pipe",
-     "desc": "Compare the sorted contents of two commands without temp files",
-     "code": "diff <(sort ips.txt | uniq) <(awk '{print $1}' access.log | sort -u)",
-     "out": "",
-     "anat": null,
-     "line": 450
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 425
-  },
-  {
-   "t": "cmd",
-   "name": "column",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Align text into neat columns.",
-   "syntax": "column [-t] [-s sep] [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "With `-t`, `column` measures each field and pads the rows into an aligned table. The input separator is whitespace unless you set `-s`. It is a display tool: use it as the last stage of a pipeline to make results readable, not to produce data for another program.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "format",
-    "table"
-   ],
-   "see": [
-    "awk",
-    "printf"
-   ],
-   "flags": [
-    {
-     "f": "-t",
-     "d": "Determine the number of columns from the input and build a table."
-    },
-    {
-     "f": "-s sep",
-     "d": "Characters that separate input fields (use with `-t`)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Show the CSV as a table",
-     "code": "column -s, -t users.csv",
-     "out": "name   role   ip            port\nalice  admin  10.0.0.5      22\nbob    dev    10.0.0.12     8080\ncarol  dev    192.168.1.50  22",
-     "anat": null,
-     "line": 465
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pretty-print a frequency table",
-     "code": "awk '{print $9}' access.log | sort | uniq -c | sort -rn | column -t",
-     "out": "",
-     "anat": null,
-     "line": 472
-    }
-   ],
-   "gotchas": [
-    "Output is padded with spaces, so do not feed it to `cut -d,` or to another parser."
-   ],
-   "notes": [],
-   "line": 455
-  },
-  {
-   "t": "cmd",
-   "name": "rev",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Reverse the characters of each line.",
-   "syntax": "rev [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`rev` writes every line backwards. Its main use in pipelines is to get \"the last field\" when fields have a variable count: reverse, cut the first field, reverse again.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "reverse"
-   ],
-   "see": [
-    "cut",
-    "awk"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Last dot-separated component of a name",
-     "code": "echo \"backup.2026.tar.gz\" | rev | cut -d. -f1 | rev",
-     "out": "",
-     "anat": null,
-     "line": 486
-    },
-    {
-     "kind": "pipe",
-     "desc": "Top-level domains in a list, counted",
-     "code": "rev hosts.txt | cut -d. -f1 | rev | sort | uniq -c | sort -rn",
-     "out": "",
-     "anat": null,
-     "line": 488
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 478
-  },
-  {
-   "t": "cmd",
-   "name": "nl",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Number the lines of a file.",
-   "syntax": "nl [-b a|t] [-w width] [-s sep] [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`nl` prefixes each line with a line number. By default it numbers only non-empty lines (`-b t`); `-b a` numbers all lines. It is handy for referring to a line when you discuss output with someone, or for feeding numbers to `sed -n 'Np'`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "numbering"
-   ],
-   "see": [
-    "cat",
-    "sed"
-   ],
-   "flags": [
-    {
-     "f": "-b a",
-     "d": "Number all lines, including blank ones."
-    },
-    {
-     "f": "-w n",
-     "d": "Width of the number column."
-    },
-    {
-     "f": "-s str",
-     "d": "String placed between number and text."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Number notes with a colon separator",
-     "code": "nl -ba -s': ' notes.txt | head -4",
-     "out": "",
-     "anat": null,
-     "line": 504
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show line 7 of a command's output",
-     "code": "ps aux | nl | sed -n '7p'",
-     "out": "",
-     "anat": null,
-     "line": 506
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 493
-  },
-  {
-   "t": "cmd",
-   "name": "fold",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Wrap long lines at a fixed width.",
-   "syntax": "fold [-s] [-w width] [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`fold` breaks lines that exceed the width (default 80 columns), even in the middle of a word. With `-s` it breaks at the last space instead. It works on lines one by one and never joins anything.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "wrap"
-   ],
-   "see": [
-    "fmt"
-   ],
-   "flags": [
-    {
-     "f": "-w n",
-     "d": "Maximum line width."
-    },
-    {
-     "f": "-s",
-     "d": "Break at spaces where possible."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Wrap at 30 columns on word boundaries",
-     "code": "fold -s -w 30 notes.txt",
-     "out": "",
-     "anat": null,
-     "line": 521
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 511
-  },
-  {
-   "t": "cmd",
-   "name": "fmt",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Reflow paragraphs to a target width.",
-   "syntax": "fmt [-w width] [file ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "Unlike `fold`, `fmt` treats a block of text as a paragraph: it joins lines and then breaks them again so that every line is close to the goal width. Blank lines separate paragraphs. Use it for text, never for code or tables.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "wrap",
-    "paragraph"
-   ],
-   "see": [
-    "fold"
-   ],
-   "flags": [
-    {
-     "f": "-w n",
-     "d": "Target line width (the default is 65)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Reflow three lines of notes into 30-column text",
-     "code": "sed -n 4,6p notes.txt | fmt -w 30",
-     "out": "",
-     "anat": null,
-     "line": 535
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 526
   },
   {
    "t": "h",
@@ -2414,178 +1468,6 @@
    "line": 816
   },
   {
-   "t": "cmd",
-   "name": "base64",
-   "cat": "text",
-   "os": "mac",
-   "sum": "Encode bytes as printable text, or decode them.",
-   "syntax": "base64 [-d] [-i input] [-o output]",
-   "how": [
-    {
-     "t": "p",
-     "text": "Base64 represents arbitrary bytes with 64 printable characters so they survive text channels such as HTTP headers and JSON. It is an encoding, not encryption: anyone can reverse it. Basic auth in HTTP is the username and password joined by a colon, then base64 encoded.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "encoding"
-   ],
-   "see": [
-    "xxd",
-    "curl"
-   ],
-   "flags": [
-    {
-     "f": "-d",
-     "d": "Decode. Older macOS releases spelled this `-D`; recent ones accept both."
-    },
-    {
-     "f": "-i file",
-     "d": "Read from a file instead of stdin."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Encode a string without a trailing newline",
-     "code": "printf 'user:pass' | base64",
-     "out": "dXNlcjpwYXNz",
-     "anat": null,
-     "line": 849
-    },
-    {
-     "kind": "pipe",
-     "desc": "Decode and read it",
-     "code": "echo 'dXNlcjpwYXNz' | base64 -d",
-     "out": "",
-     "anat": null,
-     "line": 853
-    }
-   ],
-   "gotchas": [
-    "`echo 'text' | base64` encodes the newline `echo` adds. Use `printf` or `echo -n` for exact input."
-   ],
-   "notes": [],
-   "line": 838,
-   "id": "base64-text"
-  },
-  {
-   "t": "cmd",
-   "name": "rg",
-   "cat": "text",
-   "os": "brew:ripgrep",
-   "sum": "ripgrep: a fast recursive search that respects .gitignore and prints readable results.",
-   "syntax": "rg [-i] [-n] [-l] [-c] [-g glob] [-t type] pattern [path ...]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`rg` searches a directory tree recursively by default, skips hidden files and anything your `.gitignore` excludes, and uses Rust regex syntax, which includes `\\d`, lazy quantifiers and Unicode classes but no lookaround (the `-P` flag enables PCRE2 lookaround when your build includes it). It is the practical answer to \"find this string somewhere in my project\".",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "search",
-    "fast"
-   ],
-   "see": [
-    "grep",
-    "fzf"
-   ],
-   "flags": [
-    {
-     "f": "-i",
-     "d": "Ignore case."
-    },
-    {
-     "f": "-l",
-     "d": "List only the files that match."
-    },
-    {
-     "f": "-g glob",
-     "d": "Include or exclude paths by glob, such as `-g '*.py'`."
-    },
-    {
-     "f": "-t type",
-     "d": "Limit to a file type, such as `-t py`."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Find every TODO in a project",
-     "code": "rg -n 'TODO' ~/lab",
-     "out": "",
-     "anat": null,
-     "line": 871
-    },
-    {
-     "kind": "pipe",
-     "desc": "Files mentioning a host, counted",
-     "code": "rg -l 'pi.lan' ~/lab | wc -l",
-     "out": "",
-     "anat": null,
-     "line": 873
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 859
-  },
-  {
-   "t": "cmd",
-   "name": "fzf",
-   "cat": "text",
-   "os": "brew:fzf",
-   "sum": "An interactive fuzzy filter: pipe any list in, type to narrow it, press Enter to emit the choice.",
-   "syntax": "some-list | fzf [--multi] [--preview cmd]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`fzf` reads lines from stdin, shows them in a searchable list, and writes the selected line to stdout when you press Enter. That makes it a human-in-the-loop stage for a pipeline. After `brew install fzf`, run `$(brew --prefix)/opt/fzf/install` to enable the `⌃R` history search and `⌃T` file picker in zsh.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "interactive",
-    "filter"
-   ],
-   "see": [
-    "rg",
-    "grep"
-   ],
-   "flags": [
-    {
-     "f": "--multi",
-     "d": "Select several lines with Tab."
-    },
-    {
-     "f": "--preview cmd",
-     "d": "Show command output for the highlighted line; `{}` stands for it."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Pick a file and open it in an editor",
-     "code": "nano \"$(find ~/lab -type f | fzf)\"",
-     "out": "",
-     "anat": null,
-     "line": 888
-    },
-    {
-     "kind": "pipe",
-     "desc": "Choose a host from your list, then ping it",
-     "code": "ping -c 2 \"$(cat hosts.txt | fzf)\"",
-     "out": "",
-     "anat": null,
-     "line": 890
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 878
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Recipes: answering real questions",
@@ -3318,6 +2200,1148 @@
   {
    "t": "h",
    "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Ordering and counting",
+   "id": "ref-order"
+  },
+  {
+   "t": "cmd",
+   "name": "sort",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Sort lines of text, by whole line or by a chosen field, as text or as numbers.",
+   "syntax": "sort [-n] [-h] [-r] [-u] [-f] [-s] [-t sep] [-k start[,end][opts]] [-o file] [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`sort` reads all of its input, orders the lines and writes them out. Because it must see every line before it can print the first, it is the one stage in a pipeline that cannot stream. Large inputs spill to temporary files automatically.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The default comparison is text, in the current locale. Numbers need `-n`, otherwise `10` sorts before `9`. `-k` picks the sort key: `-k2,2` means \"from field 2 to the end of field 2\", and the `,2` matters, because `-k2` alone means \"from field 2 to the end of the line\". Give each key its own options when mixing types: `-k1,1 -k2,2nr`.",
+     "line": 3
+    },
+    {
+     "t": "p",
+     "text": "With `-t` you name the field separator; without it, fields are separated by runs of blanks. `-u` drops duplicates according to the key, keeping the first of each group. `-s` makes the sort **stable**, so lines with equal keys keep their input order.",
+     "line": 5
+    }
+   ],
+   "tags": [
+    "order",
+    "numeric",
+    "key"
+   ],
+   "see": [
+    "uniq",
+    "awk"
+   ],
+   "flags": [
+    {
+     "f": "-n",
+     "d": "Compare numerically (leading blanks and a sign are understood)."
+    },
+    {
+     "f": "-h",
+     "d": "Compare human-readable sizes such as `2K 1M 3G`."
+    },
+    {
+     "f": "-r",
+     "d": "Reverse the order."
+    },
+    {
+     "f": "-u",
+     "d": "Output only the first of each run of equal keys."
+    },
+    {
+     "f": "-k a,b",
+     "d": "Sort by the key from field a to field b; append `n`, `r` or `f` to a key for per-key options."
+    },
+    {
+     "f": "-t c",
+     "d": "Use the character c as the field separator."
+    },
+    {
+     "f": "-f",
+     "d": "Fold lower case to upper case when comparing (case-insensitive)."
+    },
+    {
+     "f": "-s",
+     "d": "Stable sort: keep the original order of equal lines."
+    },
+    {
+     "f": "-o file",
+     "d": "Write to a file. Safe even if the file is also the input."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Rank users by port, highest first",
+     "code": "sort -t, -k4,4nr users.csv",
+     "out": "",
+     "anat": null,
+     "line": 221
+    },
+    {
+     "kind": "ex",
+     "desc": "Sort IP addresses correctly, octet by octet",
+     "code": "sort -t. -k1,1n -k2,2n -k3,3n -k4,4n -u ips.txt",
+     "out": "1.1.1.1\n8.8.4.4\n8.8.8.8\n10.0.0.5\n10.0.0.7\n10.0.0.12\n10.0.0.99\n10.0.0.200\n172.16.0.9\n192.168.1.1\n192.168.1.23\n192.168.1.50\n192.168.1.60",
+     "anat": null,
+     "line": 223
+    },
+    {
+     "kind": "pipe",
+     "desc": "Largest items in a folder first",
+     "code": "du -sk * | sort -rn | head -5",
+     "out": "",
+     "anat": null,
+     "line": 239
+    },
+    {
+     "kind": "pipe",
+     "desc": "Sort by one field, then count it",
+     "code": "tail -n +2 users.csv | cut -d, -f2 | sort | uniq -c | sort -rn",
+     "out": "",
+     "anat": null,
+     "line": 241
+    }
+   ],
+   "gotchas": [
+    "`sort -n` on `10.0.0.5` reads only the leading `10`. Sorting addresses needs the four-key form above.",
+    "`sort file > file` empties the file first. Use `sort -o file file`."
+   ],
+   "notes": [],
+   "line": 200
+  },
+  {
+   "t": "cmd",
+   "name": "uniq",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Collapse runs of identical adjacent lines, optionally counting them.",
+   "syntax": "uniq [-c] [-d] [-u] [-i] [-f fields] [-s chars] [input [output]]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`uniq` compares each line with the one before it. Equal neighbours collapse into one, so unsorted input keeps its duplicates. Put `sort` in front, or use `sort -u` when you do not need counts.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The counting form `uniq -c` prefixes each surviving line with the length of its run, right-aligned in a fixed-width column. `sort | uniq -c | sort -rn` is the standard way to build a frequency table. `-d` prints one copy of each line that was repeated, `-u` prints only lines that were never repeated.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "dedupe",
+    "count"
+   ],
+   "see": [
+    "sort",
+    "awk"
+   ],
+   "flags": [
+    {
+     "f": "-c",
+     "d": "Prefix each line with the number of times it occurred."
+    },
+    {
+     "f": "-d",
+     "d": "Print only lines that occur more than once (one copy each)."
+    },
+    {
+     "f": "-u",
+     "d": "Print only lines that occur exactly once."
+    },
+    {
+     "f": "-i",
+     "d": "Compare ignoring case."
+    },
+    {
+     "f": "-f n",
+     "d": "Skip the first n whitespace-separated fields when comparing."
+    },
+    {
+     "f": "-s n",
+     "d": "Skip the first n characters when comparing."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Which IPs appear more than once?",
+     "code": "sort ips.txt | uniq -d",
+     "out": "",
+     "anat": null,
+     "line": 264
+    },
+    {
+     "kind": "ex",
+     "desc": "Frequency table of IPs",
+     "code": "sort ips.txt | uniq -c | sort -rn | head -3",
+     "out": "   4 10.0.0.5\n   3 192.168.1.50\n   3 10.0.0.12",
+     "anat": null,
+     "line": 266
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count lines per status code while ignoring the IP in field 1",
+     "code": "awk '{print $1, $9}' access.log | sort -k2 | uniq -f 1 -c",
+     "out": "",
+     "anat": null,
+     "line": 272
+    }
+   ],
+   "gotchas": [
+    "The count column is padded with spaces. Strip it with `awk '{print $1}'` or `sed 's/^ *//'` before using it in a comparison."
+   ],
+   "notes": [],
+   "line": 248
+  },
+  {
+   "t": "cmd",
+   "name": "wc",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Count lines, words, characters and bytes.",
+   "syntax": "wc [-l] [-w] [-c] [-m] [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`wc` makes one pass over its input and reports counts. With no flags it prints lines, words and bytes. `-l` counts newline characters, so a final line with no trailing newline is not counted. `-c` counts bytes and `-m` counts characters; they differ for UTF-8 text such as `é`, which is two bytes but one character.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "count"
+   ],
+   "see": [
+    "sort",
+    "uniq"
+   ],
+   "flags": [
+    {
+     "f": "-l",
+     "d": "Number of lines."
+    },
+    {
+     "f": "-w",
+     "d": "Number of words (runs of non-blank characters)."
+    },
+    {
+     "f": "-c",
+     "d": "Number of bytes."
+    },
+    {
+     "f": "-m",
+     "d": "Number of characters in the current locale."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "How many lines in each file?",
+     "code": "wc -l access.log ips.txt hosts.txt",
+     "out": "",
+     "anat": null,
+     "line": 290
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count distinct clients",
+     "code": "awk '{print $1}' access.log | sort -u | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 292
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print just the number, with no padding for use in a comparison",
+     "code": "n=$(wc -l < access.log | tr -d ' '); echo $n",
+     "out": "",
+     "anat": null,
+     "line": 294
+    }
+   ],
+   "gotchas": [
+    "`wc -l file` prints the name, `wc -l < file` does not. macOS pads the number with spaces either way."
+   ],
+   "notes": [],
+   "line": 278
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Shaping and comparing lines",
+   "id": "ref-shape"
+  },
+  {
+   "t": "cmd",
+   "name": "cut",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Keep selected fields or character positions from every line.",
+   "syntax": "cut -d delim -f list [file ...]      cut -c list [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`cut` is a column selector. With `-f` it splits each line at a **single-character** delimiter (`-d`, default tab) and prints the chosen fields; with `-c` it prints chosen character positions. Lists are comma separated and may contain ranges: `-f1,3`, `-f2-`, `-c1-8`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`cut` never collapses repeated delimiters. In text aligned with several spaces, each space is a delimiter and you get empty fields. Use `awk` for that kind of data. Lines without the delimiter are printed whole unless you add `-s`.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "fields",
+    "columns"
+   ],
+   "see": [
+    "awk",
+    "paste",
+    "tr"
+   ],
+   "flags": [
+    {
+     "f": "-d c",
+     "d": "Field delimiter, one character. Default is tab."
+    },
+    {
+     "f": "-f list",
+     "d": "Fields to keep, such as `1,3` or `2-`."
+    },
+    {
+     "f": "-c list",
+     "d": "Character positions to keep."
+    },
+    {
+     "f": "-s",
+     "d": "With `-f`, skip lines that contain no delimiter."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Names and ports from the CSV",
+     "code": "cut -d, -f1,4 users.csv",
+     "out": "",
+     "anat": null,
+     "line": 318
+    },
+    {
+     "kind": "ex",
+     "desc": "Only the date part of each log timestamp",
+     "code": "cut -c2-12 <(cut -d' ' -f4 access.log) | head -2",
+     "out": "",
+     "anat": null,
+     "line": 320
+    },
+    {
+     "kind": "pipe",
+     "desc": "List the distinct roles",
+     "code": "cut -d, -f2 users.csv | tail -n +2 | sort -u",
+     "out": "",
+     "anat": null,
+     "line": 322
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pull usernames out of /etc/passwd",
+     "code": "cut -d: -f1 /etc/passwd | grep -v '^_' | head",
+     "out": "",
+     "anat": null,
+     "line": 324
+    }
+   ],
+   "gotchas": [
+    "`cut -d' ' -f2` on `a   b` (three spaces) returns an empty string. `awk '{print $2}'` returns `b`."
+   ],
+   "notes": [],
+   "line": 304
+  },
+  {
+   "t": "cmd",
+   "name": "tr",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Translate, squeeze or delete individual characters read from stdin.",
+   "syntax": "tr [-c] [-d] [-s] set1 [set2]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`tr` works on characters, not lines or patterns, and **only reads stdin**, so you always write `tr ... < file` or `cmd | tr ...`. With two sets it replaces each character of `set1` by the character in the same position of `set2`. With `-d` it deletes characters in `set1`. With `-s` it squeezes runs of a repeated character from `set1` into one.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Sets accept ranges (`a-z`), classes (`[:upper:]`, `[:space:]`, `[:digit:]`) and escapes such as `\\n`, `\\t` and `\\r`.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "characters",
+    "translate"
+   ],
+   "see": [
+    "sed",
+    "cut"
+   ],
+   "flags": [
+    {
+     "f": "-d",
+     "d": "Delete characters in set1."
+    },
+    {
+     "f": "-s",
+     "d": "Squeeze repeated characters in set1 into a single one."
+    },
+    {
+     "f": "-c",
+     "d": "Use the complement of set1 (everything except those characters)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Upper-case a file",
+     "code": "tr '[:lower:]' '[:upper:]' < hosts.txt",
+     "out": "",
+     "anat": null,
+     "line": 343
+    },
+    {
+     "kind": "ex",
+     "desc": "Remove Windows carriage returns",
+     "code": "tr -d '\\r' < {{file}} > {{outfile}}",
+     "out": "",
+     "anat": null,
+     "line": 345
+    },
+    {
+     "kind": "pipe",
+     "desc": "Turn a comma-separated list into one item per line",
+     "code": "echo \"22,80,443\" | tr ',' '\\n'",
+     "out": "",
+     "anat": null,
+     "line": 347
+    },
+    {
+     "kind": "pipe",
+     "desc": "Collapse runs of spaces so that cut works on aligned text",
+     "code": "tr -s ' ' < ping.log | cut -d' ' -f4 | head -3",
+     "out": "",
+     "anat": null,
+     "line": 349
+    }
+   ],
+   "gotchas": [
+    "`tr abc xyz` maps characters, it never replaces the word `abc`. For words use `sed`."
+   ],
+   "notes": [],
+   "line": 330
+  },
+  {
+   "t": "cmd",
+   "name": "paste",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Merge lines of files side by side, or join all lines of one file into one row.",
+   "syntax": "paste [-d delims] [-s] file ...",
+   "how": [
+    {
+     "t": "p",
+     "text": "`paste` glues corresponding lines of its inputs together with a tab (or `-d`). With `-s` it works down one file instead, turning its lines into a single row. The name `-` stands for stdin and may be repeated: `paste - - -` groups every three input lines into one row.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "merge",
+    "columns"
+   ],
+   "see": [
+    "join",
+    "cut"
+   ],
+   "flags": [
+    {
+     "f": "-d list",
+     "d": "Use these delimiter characters instead of tab, cycling through them."
+    },
+    {
+     "f": "-s",
+     "d": "Serial mode: paste the lines of each file into one row."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Pair each user name with their IP",
+     "code": "paste -d, <(cut -d, -f1 users.csv) <(cut -d, -f3 users.csv)",
+     "out": "",
+     "anat": null,
+     "line": 365
+    },
+    {
+     "kind": "pipe",
+     "desc": "Join all IPs into one comma-separated line",
+     "code": "paste -sd, ips.txt",
+     "out": "",
+     "anat": null,
+     "line": 367
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print a stream three items per row",
+     "code": "seq 1 9 | paste - - -",
+     "out": "",
+     "anat": null,
+     "line": 369
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 355
+  },
+  {
+   "t": "cmd",
+   "name": "join",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Combine two sorted files by matching a key field, like a database join.",
+   "syntax": "join [-t sep] [-1 field] [-2 field] [-a 1|2] [-v 1|2] [-o list] file1 file2",
+   "how": [
+    {
+     "t": "p",
+     "text": "`join` reads two files that are **both sorted on the join field** and prints one output line for each pair of lines with equal keys: the key first, then the remaining fields of file1, then of file2. If either file is not sorted on that field with the same collating rules, `join` silently drops matches, so sort first (and use `LC_ALL=C` on both sorts if in doubt).",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`-a 1` also prints unmatched lines of file1 (a left join), and `-v 1` prints only the unmatched ones, which finds records with no partner.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "merge",
+    "key"
+   ],
+   "see": [
+    "paste",
+    "comm",
+    "awk"
+   ],
+   "flags": [
+    {
+     "f": "-t c",
+     "d": "Field separator for input and output (default is blanks)."
+    },
+    {
+     "f": "-1 n",
+     "d": "Join on field n of file 1."
+    },
+    {
+     "f": "-2 n",
+     "d": "Join on field n of file 2."
+    },
+    {
+     "f": "-a n",
+     "d": "Also print unpairable lines from file n."
+    },
+    {
+     "f": "-v n",
+     "d": "Print only unpairable lines from file n."
+    },
+    {
+     "f": "-o list",
+     "d": "Choose output fields, such as `1.1,1.2,2.2`."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Attach an access level to every user, given a role table",
+     "code": "printf 'admin,full\\ndev,shell\\nguest,none\\nops,logs\\n' > levels.csv\ntail -n +2 users.csv | sort -t, -k2,2 | join -t, -1 2 -2 1 - levels.csv | head -4",
+     "out": "admin,alice,10.0.0.5,22,full\nadmin,grace,192.168.1.1,443,full\ndev,bob,10.0.0.12,8080,shell\ndev,carol,192.168.1.50,22,shell",
+     "anat": null,
+     "line": 390
+    },
+    {
+     "kind": "pipe",
+     "desc": "Users whose role has no entry in a table that lacks the ops role",
+     "code": "tail -n +2 users.csv | sort -t, -k2,2 | join -t, -1 2 -2 1 -v 1 - <(grep -v '^ops' levels.csv)",
+     "out": "ops,dave,192.168.1.60,445\nops,heidi,10.0.0.7,5432",
+     "anat": null,
+     "line": 398
+    }
+   ],
+   "gotchas": [
+    "Unsorted input gives incomplete output without any warning. Sort both files on the join field first."
+   ],
+   "notes": [],
+   "line": 374
+  },
+  {
+   "t": "cmd",
+   "name": "comm",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Compare two sorted files and show lines unique to each and lines common to both.",
+   "syntax": "comm [-1] [-2] [-3] file1 file2",
+   "how": [
+    {
+     "t": "p",
+     "text": "`comm` prints three columns: lines only in file1, lines only in file2, and lines in both. Each flag **suppresses** a column, so `comm -12` shows only the common lines (set intersection), `comm -23` only those unique to file1 (set difference), and `comm -3` everything that differs. Both inputs must be sorted.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "compare",
+    "sets"
+   ],
+   "see": [
+    "diff",
+    "join",
+    "sort"
+   ],
+   "flags": [
+    {
+     "f": "-1",
+     "d": "Suppress column 1 (lines only in file1)."
+    },
+    {
+     "f": "-2",
+     "d": "Suppress column 2 (lines only in file2)."
+    },
+    {
+     "f": "-3",
+     "d": "Suppress column 3 (lines in both)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "IPs seen in the log but missing from your inventory",
+     "code": "comm -23 <(awk '{print $1}' access.log | sort -u) <(sort -u ips.txt)",
+     "out": "",
+     "anat": null,
+     "line": 418
+    },
+    {
+     "kind": "pipe",
+     "desc": "IPs that are in both files",
+     "code": "comm -12 <(sort -u ips.txt) <(awk '{print $1}' access.log | sort -u)",
+     "out": "",
+     "anat": null,
+     "line": 420
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 407
+  },
+  {
+   "t": "cmd",
+   "name": "diff",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Show the line-by-line differences between two files or directories.",
+   "syntax": "diff [-u] [-r] [-q] [-y] [-i] [-w] old new",
+   "how": [
+    {
+     "t": "p",
+     "text": "`diff` finds a shortest set of line insertions and deletions that turns `old` into `new`. The default output uses `3c3` style hunks; `-u` produces the **unified** format you see in `git diff`, with three lines of context, `-` for removed lines and `+` for added lines. The exit status is 0 when the files are identical, 1 when they differ, 2 on trouble, so `diff -q a b > /dev/null` works as a test.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "compare",
+    "patch"
+   ],
+   "see": [
+    "comm",
+    "cmp"
+   ],
+   "flags": [
+    {
+     "f": "-u",
+     "d": "Unified format with context."
+    },
+    {
+     "f": "-r",
+     "d": "Recurse into directories."
+    },
+    {
+     "f": "-q",
+     "d": "Only report whether files differ."
+    },
+    {
+     "f": "-y",
+     "d": "Side-by-side output."
+    },
+    {
+     "f": "-i",
+     "d": "Ignore case differences."
+    },
+    {
+     "f": "-w",
+     "d": "Ignore all white space."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "What changed between two versions of a list",
+     "code": "diff -u hosts.txt hosts-new.txt",
+     "out": "--- hosts.txt\t2026-10-07 09:00:00\n+++ hosts-new.txt\t2026-10-07 09:05:00\n@@ -1,10 +1,9 @@\n example.com\n python.org\n-github.com\n+gitlab.com\n wikipedia.org",
+     "anat": null,
+     "line": 439
+    },
+    {
+     "kind": "pipe",
+     "desc": "Compare the sorted contents of two commands without temp files",
+     "code": "diff <(sort ips.txt | uniq) <(awk '{print $1}' access.log | sort -u)",
+     "out": "",
+     "anat": null,
+     "line": 450
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 425
+  },
+  {
+   "t": "cmd",
+   "name": "column",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Align text into neat columns.",
+   "syntax": "column [-t] [-s sep] [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "With `-t`, `column` measures each field and pads the rows into an aligned table. The input separator is whitespace unless you set `-s`. It is a display tool: use it as the last stage of a pipeline to make results readable, not to produce data for another program.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "format",
+    "table"
+   ],
+   "see": [
+    "awk",
+    "printf"
+   ],
+   "flags": [
+    {
+     "f": "-t",
+     "d": "Determine the number of columns from the input and build a table."
+    },
+    {
+     "f": "-s sep",
+     "d": "Characters that separate input fields (use with `-t`)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Show the CSV as a table",
+     "code": "column -s, -t users.csv",
+     "out": "name   role   ip            port\nalice  admin  10.0.0.5      22\nbob    dev    10.0.0.12     8080\ncarol  dev    192.168.1.50  22",
+     "anat": null,
+     "line": 465
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pretty-print a frequency table",
+     "code": "awk '{print $9}' access.log | sort | uniq -c | sort -rn | column -t",
+     "out": "",
+     "anat": null,
+     "line": 472
+    }
+   ],
+   "gotchas": [
+    "Output is padded with spaces, so do not feed it to `cut -d,` or to another parser."
+   ],
+   "notes": [],
+   "line": 455
+  },
+  {
+   "t": "cmd",
+   "name": "rev",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Reverse the characters of each line.",
+   "syntax": "rev [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`rev` writes every line backwards. Its main use in pipelines is to get \"the last field\" when fields have a variable count: reverse, cut the first field, reverse again.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "reverse"
+   ],
+   "see": [
+    "cut",
+    "awk"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Last dot-separated component of a name",
+     "code": "echo \"backup.2026.tar.gz\" | rev | cut -d. -f1 | rev",
+     "out": "",
+     "anat": null,
+     "line": 486
+    },
+    {
+     "kind": "pipe",
+     "desc": "Top-level domains in a list, counted",
+     "code": "rev hosts.txt | cut -d. -f1 | rev | sort | uniq -c | sort -rn",
+     "out": "",
+     "anat": null,
+     "line": 488
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 478
+  },
+  {
+   "t": "cmd",
+   "name": "nl",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Number the lines of a file.",
+   "syntax": "nl [-b a|t] [-w width] [-s sep] [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`nl` prefixes each line with a line number. By default it numbers only non-empty lines (`-b t`); `-b a` numbers all lines. It is handy for referring to a line when you discuss output with someone, or for feeding numbers to `sed -n 'Np'`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "numbering"
+   ],
+   "see": [
+    "cat",
+    "sed"
+   ],
+   "flags": [
+    {
+     "f": "-b a",
+     "d": "Number all lines, including blank ones."
+    },
+    {
+     "f": "-w n",
+     "d": "Width of the number column."
+    },
+    {
+     "f": "-s str",
+     "d": "String placed between number and text."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Number notes with a colon separator",
+     "code": "nl -ba -s': ' notes.txt | head -4",
+     "out": "",
+     "anat": null,
+     "line": 504
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show line 7 of a command's output",
+     "code": "ps aux | nl | sed -n '7p'",
+     "out": "",
+     "anat": null,
+     "line": 506
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 493
+  },
+  {
+   "t": "cmd",
+   "name": "fold",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Wrap long lines at a fixed width.",
+   "syntax": "fold [-s] [-w width] [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`fold` breaks lines that exceed the width (default 80 columns), even in the middle of a word. With `-s` it breaks at the last space instead. It works on lines one by one and never joins anything.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "wrap"
+   ],
+   "see": [
+    "fmt"
+   ],
+   "flags": [
+    {
+     "f": "-w n",
+     "d": "Maximum line width."
+    },
+    {
+     "f": "-s",
+     "d": "Break at spaces where possible."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Wrap at 30 columns on word boundaries",
+     "code": "fold -s -w 30 notes.txt",
+     "out": "",
+     "anat": null,
+     "line": 521
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 511
+  },
+  {
+   "t": "cmd",
+   "name": "fmt",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Reflow paragraphs to a target width.",
+   "syntax": "fmt [-w width] [file ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Unlike `fold`, `fmt` treats a block of text as a paragraph: it joins lines and then breaks them again so that every line is close to the goal width. Blank lines separate paragraphs. Use it for text, never for code or tables.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "wrap",
+    "paragraph"
+   ],
+   "see": [
+    "fold"
+   ],
+   "flags": [
+    {
+     "f": "-w n",
+     "d": "Target line width (the default is 65)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Reflow three lines of notes into 30-column text",
+     "code": "sed -n 4,6p notes.txt | fmt -w 30",
+     "out": "",
+     "anat": null,
+     "line": 535
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 526
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Encoding and searching",
+   "id": "ref-tools"
+  },
+  {
+   "t": "cmd",
+   "name": "base64",
+   "cat": "text",
+   "os": "mac",
+   "sum": "Encode bytes as printable text, or decode them.",
+   "syntax": "base64 [-d] [-i input] [-o output]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Base64 represents arbitrary bytes with 64 printable characters so they survive text channels such as HTTP headers and JSON. It is an encoding, not encryption: anyone can reverse it. Basic auth in HTTP is the username and password joined by a colon, then base64 encoded.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "encoding"
+   ],
+   "see": [
+    "xxd",
+    "curl"
+   ],
+   "flags": [
+    {
+     "f": "-d",
+     "d": "Decode. Older macOS releases spelled this `-D`; recent ones accept both."
+    },
+    {
+     "f": "-i file",
+     "d": "Read from a file instead of stdin."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Encode a string without a trailing newline",
+     "code": "printf 'user:pass' | base64",
+     "out": "dXNlcjpwYXNz",
+     "anat": null,
+     "line": 849
+    },
+    {
+     "kind": "pipe",
+     "desc": "Decode and read it",
+     "code": "echo 'dXNlcjpwYXNz' | base64 -d",
+     "out": "",
+     "anat": null,
+     "line": 853
+    }
+   ],
+   "gotchas": [
+    "`echo 'text' | base64` encodes the newline `echo` adds. Use `printf` or `echo -n` for exact input."
+   ],
+   "notes": [],
+   "line": 838,
+   "id": "base64-text"
+  },
+  {
+   "t": "cmd",
+   "name": "rg",
+   "cat": "text",
+   "os": "brew:ripgrep",
+   "sum": "ripgrep: a fast recursive search that respects .gitignore and prints readable results.",
+   "syntax": "rg [-i] [-n] [-l] [-c] [-g glob] [-t type] pattern [path ...]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`rg` searches a directory tree recursively by default, skips hidden files and anything your `.gitignore` excludes, and uses Rust regex syntax, which includes `\\d`, lazy quantifiers and Unicode classes but no lookaround (the `-P` flag enables PCRE2 lookaround when your build includes it). It is the practical answer to \"find this string somewhere in my project\".",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "search",
+    "fast"
+   ],
+   "see": [
+    "grep",
+    "fzf"
+   ],
+   "flags": [
+    {
+     "f": "-i",
+     "d": "Ignore case."
+    },
+    {
+     "f": "-l",
+     "d": "List only the files that match."
+    },
+    {
+     "f": "-g glob",
+     "d": "Include or exclude paths by glob, such as `-g '*.py'`."
+    },
+    {
+     "f": "-t type",
+     "d": "Limit to a file type, such as `-t py`."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Find every TODO in a project",
+     "code": "rg -n 'TODO' ~/lab",
+     "out": "",
+     "anat": null,
+     "line": 871
+    },
+    {
+     "kind": "pipe",
+     "desc": "Files mentioning a host, counted",
+     "code": "rg -l 'pi.lan' ~/lab | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 873
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 859
+  },
+  {
+   "t": "cmd",
+   "name": "fzf",
+   "cat": "text",
+   "os": "brew:fzf",
+   "sum": "An interactive fuzzy filter: pipe any list in, type to narrow it, press Enter to emit the choice.",
+   "syntax": "some-list | fzf [--multi] [--preview cmd]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`fzf` reads lines from stdin, shows them in a searchable list, and writes the selected line to stdout when you press Enter. That makes it a human-in-the-loop stage for a pipeline. After `brew install fzf`, run `$(brew --prefix)/opt/fzf/install` to enable the `⌃R` history search and `⌃T` file picker in zsh.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "interactive",
+    "filter"
+   ],
+   "see": [
+    "rg",
+    "grep"
+   ],
+   "flags": [
+    {
+     "f": "--multi",
+     "d": "Select several lines with Tab."
+    },
+    {
+     "f": "--preview cmd",
+     "d": "Show command output for the highlighted line; `{}` stands for it."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Pick a file and open it in an editor",
+     "code": "nano \"$(find ~/lab -type f | fzf)\"",
+     "out": "",
+     "anat": null,
+     "line": 888
+    },
+    {
+     "kind": "pipe",
+     "desc": "Choose a host from your list, then ping it",
+     "code": "ping -c 2 \"$(cat hosts.txt | fzf)\"",
+     "out": "",
+     "anat": null,
+     "line": 890
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 878
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "Try it in the practice terminal",
    "id": "sim",
    "line": 1184
@@ -3335,6 +3359,12 @@
     "chapter": "text"
    },
    "line": 1188
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next"
   },
   {
    "t": "p",
