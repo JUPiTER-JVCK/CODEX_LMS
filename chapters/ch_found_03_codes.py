@@ -161,7 +161,7 @@ blocks = [
     P('The last kind of code answers a small question that every protocol has to answer. If numbers have different lengths, how does the reader know where one ends?'),
     LAB('varint', 'Type 127, then 128. Then a negative number, and look at what zigzag does for it.'),
     LAB('cobs', 'Send data full of zeros and still use zero as the end mark. The cost is one byte per 254.'),
-    P('You will see varints in [Protocol Buffers](#webproto/grpc), in databases, in WebAssembly and in QUIC. The [Wireshark](#wireshark) chapter shows how to spot them in a capture.'),
+    P('You will see varints in [Protocol Buffers](#webproto/grpc), in databases, in WebAssembly and in QUIC.'),
     POSTER('png', 'Nearly everything from this chapter in one small file: chunks with a length in front, DEFLATE inside, a CRC behind each. Find the three.'),
     H2('Practice', 'practice'),
     CHECK('codes-check', 'Check your understanding',
