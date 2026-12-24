@@ -83,11 +83,14 @@ blocks = [
     P('''**Read from the bottom up.** The last line tells you *what* went wrong. The lines above it tell you *where*: the file, the line
     number and the code itself, with `^^^^^` under the spot. When you run Python on this page the message is shorter. The file is called
     `<your code>`, and the copy of the line and the `^^^^^` are missing, so use the line number to find the place in your code.'''),
-    P('''JavaScript prints the same information in a different order:'''),
+    P('''JavaScript gives the same information in a different order. Shortened to the two lines that matter:'''),
     TEXT('''
          ReferenceError: enrgy is not defined
-             at bit.js:3:23
+             at bit.js:3:22
          '''),
+    P('''Here the explanation comes first and the place after it. The two numbers behind the file name are the line and the character in
+    the line where the unknown name starts: line 3, character 22.'''),
+    P('''In both languages the first word names the kind of error. A few of them come back again and again:'''),
     TABLE(['Python', 'JavaScript', 'Usually means'], [
         ['`NameError`', '`ReferenceError`', 'a typo, or a name used before it was created'],
         ['`TypeError`', '`TypeError`', 'a value of the wrong type: adding text to a number (Python), calling something that is not a function'],
