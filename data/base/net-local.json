@@ -1576,243 +1576,6 @@
    "line": 537
   },
   {
-   "t": "cmd",
-   "name": "system_profiler SPNetworkDataType",
-   "cat": "net-info",
-   "os": "mac",
-   "sum": "Print the Mac's network inventory: every service, its addresses, DNS and proxy settings, and Wi-Fi radio state.",
-   "syntax": "system_profiler SPNetworkDataType | SPAirPortDataType | SPEthernetDataType [-json] [-detailLevel mini|basic|full]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`system_profiler` is the engine behind \"About This Mac > System Report\". Each data type is a report about one subsystem. `SPNetworkDataType` lists the network services; `SPAirPortDataType` describes the Wi-Fi card (supported standards, current network, channel, signal, nearby networks); `SPEthernetDataType` covers wired adapters. `-json` makes the output machine-readable, which pairs with `jq`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "The reports can take several seconds because they query hardware. Redirect them to a file when you want to run several parsers over one capture.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "inventory",
-    "wifi",
-    "json"
-   ],
-   "see": [
-    "wdutil",
-    "networksetup",
-    "jq"
-   ],
-   "flags": [
-    {
-     "f": "-json",
-     "d": "Output JSON (also `-xml`)."
-    },
-    {
-     "f": "-detailLevel mini",
-     "d": "Terse; `full` adds everything."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Wi-Fi details: current channel, PHY mode, signal and noise",
-     "code": "system_profiler SPAirPortDataType",
-     "out": "",
-     "anat": null,
-     "line": 552
-    },
-    {
-     "kind": "ex",
-     "desc": "Network services as JSON",
-     "code": "system_profiler SPNetworkDataType -json",
-     "out": "",
-     "anat": null,
-     "line": 554
-    },
-    {
-     "kind": "pipe",
-     "desc": "Signal strength and noise of the current Wi-Fi connection",
-     "code": "system_profiler SPAirPortDataType | awk '/Current Network Information:/ {f=1} f && /Signal \\/ Noise|Channel|PHY Mode|Transmit Rate/ {print; if (++n==4) exit}'",
-     "out": "",
-     "anat": null,
-     "line": 556
-    },
-    {
-     "kind": "pipe",
-     "desc": "Service names from the JSON report",
-     "code": "system_profiler SPNetworkDataType -json | jq -r '.SPNetworkDataType[]._name'",
-     "out": "",
-     "anat": null,
-     "line": 558
-    }
-   ],
-   "gotchas": [
-    "The text layout and field names change between macOS releases, so scripts that grep it need to be re-checked after upgrades. JSON key names are more stable than text positions.",
-    "Nearby-network lists and SSIDs can be partly hidden unless Terminal has Location Services permission."
-   ],
-   "notes": [],
-   "line": 539,
-   "id": "system-profiler-network"
-  },
-  {
-   "t": "cmd",
-   "name": "wdutil",
-   "cat": "net-info",
-   "os": "mac",
-   "sum": "Show Wi-Fi diagnostics: signal, noise, rate, channel, security and AWDL state.",
-   "syntax": "sudo wdutil info | sudo wdutil diagnose [-q] [-f dir] | sudo wdutil log",
-   "how": [
-    {
-     "t": "p",
-     "text": "`wdutil` is Apple's command-line Wireless Diagnostics tool. It replaced the `airport` utility, which Apple retired in macOS 14.4. `sudo wdutil info` prints a summary with sections for networking, Wi-Fi, Bluetooth and AWDL. The Wi-Fi section is the part to read: **RSSI** (signal strength in dBm, closer to 0 is stronger: -50 is excellent, -70 is fair, -80 is poor), **Noise** (background level, about -90 is healthy), their difference the **SNR**, the transmit rate, the PHY mode (`11ac`, `11ax`), the channel with its width and the security mode.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`diagnose` runs a long collection and writes an archive you can inspect or send to support. It needs `sudo`, and some identifying fields (SSID, BSSID, MAC) are shown as `<redacted>`.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "wifi",
-    "sudo",
-    "rssi"
-   ],
-   "see": [
-    "system_profiler SPNetworkDataType",
-    "networksetup"
-   ],
-   "flags": [
-    {
-     "f": "info",
-     "d": "One-screen summary of network, Wi-Fi, Bluetooth and AWDL."
-    },
-    {
-     "f": "diagnose",
-     "d": "Collect a full diagnostic bundle (slow; `-q` skips the prompts)."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Wi-Fi health",
-     "code": "sudo wdutil info",
-     "out": "WIFI\n    Interface Name       : en0\n    Power                : On [On]\n    Op Mode              : STA\n    SSID                 : <redacted>\n    RSSI                 : -58 dBm\n    CCA                  : 12 %\n    Noise                : -93 dBm\n    Tx Rate              : 573.5 Mbps\n    Security             : WPA2 Personal\n    PHY Mode             : 11ax\n    Channel              : 5g36/40",
-     "anat": null,
-     "line": 577
-    },
-    {
-     "kind": "pipe",
-     "desc": "SNR in dB from RSSI and noise",
-     "code": "sudo wdutil info | awk '/RSSI/ {r=$3} /Noise/ {n=$3} END {print r-n, \"dB SNR\"}'",
-     "out": "",
-     "anat": null,
-     "line": 592
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pull out just the radio numbers",
-     "code": "sudo wdutil info | grep -E 'RSSI|Noise|Tx Rate|Channel'",
-     "out": "",
-     "anat": null,
-     "line": 594
-    }
-   ],
-   "gotchas": [
-    "Fields vary with hardware and OS version. Treat the layout as something to eyeball, not a stable API."
-   ],
-   "notes": [],
-   "line": 565
-  },
-  {
-   "t": "cmd",
-   "name": "nettop",
-   "cat": "net-info",
-   "os": "mac",
-   "sum": "Live per-process network usage: bytes in and out for each program and connection.",
-   "syntax": "nettop [-n] [-P] [-m tcp|udp|route] [-l samples] [-L samples] [-x]",
-   "how": [
-    {
-     "t": "p",
-     "text": "`nettop` is `top` for the network. It groups traffic by process and, expanded, by connection, and shows bytes in, bytes out and retransmits updating live. It answers the question \"which program is using my bandwidth right now?\", which `ifconfig` and `netstat` cannot. The interactive display needs a real terminal and uses keys to expand and collapse processes; the logging modes (`-l`, `-L`) print samples as text so you can pipe them.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Press `q` to leave the interactive display.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "traffic",
-    "per-process",
-    "sudo"
-   ],
-   "see": [
-    "netstat",
-    "lsof"
-   ],
-   "flags": [
-    {
-     "f": "-P",
-     "d": "Summarise per process instead of listing every connection."
-    },
-    {
-     "f": "-m tcp",
-     "d": "Only TCP (also `udp`, `route`)."
-    },
-    {
-     "f": "-L n",
-     "d": "Logging mode in CSV form, n samples, then exit."
-    },
-    {
-     "f": "-l n",
-     "d": "Logging mode in plain columns, n samples."
-    },
-    {
-     "f": "-x",
-     "d": "Show raw numbers (bytes) instead of human-readable units."
-    },
-    {
-     "f": "-n",
-     "d": "Do not resolve addresses to names."
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "One sample of total bytes per process",
-     "code": "nettop -P -L 1",
-     "out": "",
-     "anat": null,
-     "line": 611
-    },
-    {
-     "kind": "pipe",
-     "desc": "Top 5 processes by bytes received in one sample",
-     "code": "nettop -P -L 1 -x | awk -F, 'NR>1 && $2!=\"\" {print $5, $2}' | sort -rn | head -5",
-     "out": "",
-     "anat": null,
-     "line": 613
-    },
-    {
-     "kind": "ex",
-     "desc": "Interactive view of TCP only, numeric",
-     "code": "nettop -m tcp -n",
-     "out": "",
-     "anat": null,
-     "line": 615
-    }
-   ],
-   "gotchas": [
-    "Column positions in the logging output differ between releases. Run it once, look at the header line, and adjust the `awk` field numbers to match."
-   ],
-   "notes": [],
-   "line": 598
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Pipelines over network output",
@@ -2655,6 +2418,280 @@
   {
    "t": "h",
    "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "Most of this chapter's cards, in the order of its sections; the others stand where the text uses them. They are for looking a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Wi-Fi, hardware and live traffic",
+   "id": "ref-hardware"
+  },
+  {
+   "t": "cmd",
+   "name": "system_profiler SPNetworkDataType",
+   "cat": "net-info",
+   "os": "mac",
+   "sum": "Print the Mac's network inventory: every service, its addresses, DNS and proxy settings, and Wi-Fi radio state.",
+   "syntax": "system_profiler SPNetworkDataType | SPAirPortDataType | SPEthernetDataType [-json] [-detailLevel mini|basic|full]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`system_profiler` is the engine behind \"About This Mac > System Report\". Each data type is a report about one subsystem. `SPNetworkDataType` lists the network services; `SPAirPortDataType` describes the Wi-Fi card (supported standards, current network, channel, signal, nearby networks); `SPEthernetDataType` covers wired adapters. `-json` makes the output machine-readable, which pairs with `jq`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The reports can take several seconds because they query hardware. Redirect them to a file when you want to run several parsers over one capture.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "inventory",
+    "wifi",
+    "json"
+   ],
+   "see": [
+    "wdutil",
+    "networksetup",
+    "jq"
+   ],
+   "flags": [
+    {
+     "f": "-json",
+     "d": "Output JSON (also `-xml`)."
+    },
+    {
+     "f": "-detailLevel mini",
+     "d": "Terse; `full` adds everything."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Wi-Fi details: current channel, PHY mode, signal and noise",
+     "code": "system_profiler SPAirPortDataType",
+     "out": "",
+     "anat": null,
+     "line": 552
+    },
+    {
+     "kind": "ex",
+     "desc": "Network services as JSON",
+     "code": "system_profiler SPNetworkDataType -json",
+     "out": "",
+     "anat": null,
+     "line": 554
+    },
+    {
+     "kind": "pipe",
+     "desc": "Signal strength and noise of the current Wi-Fi connection",
+     "code": "system_profiler SPAirPortDataType | awk '/Current Network Information:/ {f=1} f && /Signal \\/ Noise|Channel|PHY Mode|Transmit Rate/ {print; if (++n==4) exit}'",
+     "out": "",
+     "anat": null,
+     "line": 556
+    },
+    {
+     "kind": "pipe",
+     "desc": "Service names from the JSON report",
+     "code": "system_profiler SPNetworkDataType -json | jq -r '.SPNetworkDataType[]._name'",
+     "out": "",
+     "anat": null,
+     "line": 558
+    }
+   ],
+   "gotchas": [
+    "The text layout and field names change between macOS releases, so scripts that grep it need to be re-checked after upgrades. JSON key names are more stable than text positions.",
+    "Nearby-network lists and SSIDs can be partly hidden unless Terminal has Location Services permission."
+   ],
+   "notes": [],
+   "line": 539,
+   "id": "system-profiler-network"
+  },
+  {
+   "t": "cmd",
+   "name": "wdutil",
+   "cat": "net-info",
+   "os": "mac",
+   "sum": "Show Wi-Fi diagnostics: signal, noise, rate, channel, security and AWDL state.",
+   "syntax": "sudo wdutil info | sudo wdutil diagnose [-q] [-f dir] | sudo wdutil log",
+   "how": [
+    {
+     "t": "p",
+     "text": "`wdutil` is Apple's command-line Wireless Diagnostics tool. It replaced the `airport` utility, which Apple retired in macOS 14.4. `sudo wdutil info` prints a summary with sections for networking, Wi-Fi, Bluetooth and AWDL. The Wi-Fi section is the part to read: **RSSI** (signal strength in dBm, closer to 0 is stronger: -50 is excellent, -70 is fair, -80 is poor), **Noise** (background level, about -90 is healthy), their difference the **SNR**, the transmit rate, the PHY mode (`11ac`, `11ax`), the channel with its width and the security mode.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`diagnose` runs a long collection and writes an archive you can inspect or send to support. It needs `sudo`, and some identifying fields (SSID, BSSID, MAC) are shown as `<redacted>`.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "wifi",
+    "sudo",
+    "rssi"
+   ],
+   "see": [
+    "system_profiler SPNetworkDataType",
+    "networksetup"
+   ],
+   "flags": [
+    {
+     "f": "info",
+     "d": "One-screen summary of network, Wi-Fi, Bluetooth and AWDL."
+    },
+    {
+     "f": "diagnose",
+     "d": "Collect a full diagnostic bundle (slow; `-q` skips the prompts)."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Wi-Fi health",
+     "code": "sudo wdutil info",
+     "out": "WIFI\n    Interface Name       : en0\n    Power                : On [On]\n    Op Mode              : STA\n    SSID                 : <redacted>\n    RSSI                 : -58 dBm\n    CCA                  : 12 %\n    Noise                : -93 dBm\n    Tx Rate              : 573.5 Mbps\n    Security             : WPA2 Personal\n    PHY Mode             : 11ax\n    Channel              : 5g36/40",
+     "anat": null,
+     "line": 577
+    },
+    {
+     "kind": "pipe",
+     "desc": "SNR in dB from RSSI and noise",
+     "code": "sudo wdutil info | awk '/RSSI/ {r=$3} /Noise/ {n=$3} END {print r-n, \"dB SNR\"}'",
+     "out": "",
+     "anat": null,
+     "line": 592
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pull out just the radio numbers",
+     "code": "sudo wdutil info | grep -E 'RSSI|Noise|Tx Rate|Channel'",
+     "out": "",
+     "anat": null,
+     "line": 594
+    }
+   ],
+   "gotchas": [
+    "Fields vary with hardware and OS version. Treat the layout as something to eyeball, not a stable API."
+   ],
+   "notes": [],
+   "line": 565
+  },
+  {
+   "t": "cmd",
+   "name": "nettop",
+   "cat": "net-info",
+   "os": "mac",
+   "sum": "Live per-process network usage: bytes in and out for each program and connection.",
+   "syntax": "nettop [-n] [-P] [-m tcp|udp|route] [-l samples] [-L samples] [-x]",
+   "how": [
+    {
+     "t": "p",
+     "text": "`nettop` is `top` for the network. It groups traffic by process and, expanded, by connection, and shows bytes in, bytes out and retransmits updating live. It answers the question \"which program is using my bandwidth right now?\", which `ifconfig` and `netstat` cannot. The interactive display needs a real terminal and uses keys to expand and collapse processes; the logging modes (`-l`, `-L`) print samples as text so you can pipe them.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Press `q` to leave the interactive display.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "traffic",
+    "per-process",
+    "sudo"
+   ],
+   "see": [
+    "netstat",
+    "lsof"
+   ],
+   "flags": [
+    {
+     "f": "-P",
+     "d": "Summarise per process instead of listing every connection."
+    },
+    {
+     "f": "-m tcp",
+     "d": "Only TCP (also `udp`, `route`)."
+    },
+    {
+     "f": "-L n",
+     "d": "Logging mode in CSV form, n samples, then exit."
+    },
+    {
+     "f": "-l n",
+     "d": "Logging mode in plain columns, n samples."
+    },
+    {
+     "f": "-x",
+     "d": "Show raw numbers (bytes) instead of human-readable units."
+    },
+    {
+     "f": "-n",
+     "d": "Do not resolve addresses to names."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "One sample of total bytes per process",
+     "code": "nettop -P -L 1",
+     "out": "",
+     "anat": null,
+     "line": 611
+    },
+    {
+     "kind": "pipe",
+     "desc": "Top 5 processes by bytes received in one sample",
+     "code": "nettop -P -L 1 -x | awk -F, 'NR>1 && $2!=\"\" {print $5, $2}' | sort -rn | head -5",
+     "out": "",
+     "anat": null,
+     "line": 613
+    },
+    {
+     "kind": "ex",
+     "desc": "Interactive view of TCP only, numeric",
+     "code": "nettop -m tcp -n",
+     "out": "",
+     "anat": null,
+     "line": 615
+    }
+   ],
+   "gotchas": [
+    "Column positions in the logging output differ between releases. Run it once, look at the header line, and adjust the `awk` field numbers to match."
+   ],
+   "notes": [],
+   "line": 598
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Try it in the practice terminal",
+   "id": "sim",
+   "line": 948
+  },
+  {
+   "t": "p",
+   "text": "The practice terminal knows the lab network: your Mac is `192.168.1.23`, the router is `192.168.1.1`, and the Pi, NAS, printer and Home Assistant box answer in the ARP cache. It supports `ifconfig`, `ipconfig`, `route`, `netstat`, `arp`, `scutil` and `networksetup` with canned output, which is enough to rehearse every pipeline in this chapter.",
+   "line": 950
+  },
+  {
+   "t": "widget",
+   "name": "sim",
+   "args": {
+    "cwd": "~/lab",
+    "chapter": "net-local"
+   },
+   "line": 952
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "See it for real: your own network",
    "id": "real",
    "line": 851
@@ -2765,28 +2802,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Try it in the practice terminal",
-   "id": "sim",
-   "line": 948
-  },
-  {
-   "t": "p",
-   "text": "The practice terminal knows the lab network: your Mac is `192.168.1.23`, the router is `192.168.1.1`, and the Pi, NAS, printer and Home Assistant box answer in the ARP cache. It supports `ifconfig`, `ipconfig`, `route`, `netstat`, `arp`, `scutil` and `networksetup` with canned output, which is enough to rehearse every pipeline in this chapter.",
-   "line": 950
-  },
-  {
-   "t": "widget",
-   "name": "sim",
-   "args": {
-    "cwd": "~/lab",
-    "chapter": "net-local"
-   },
-   "line": 952
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Next",
+   "text": "Key terms and what comes next",
    "id": "next",
    "line": 954
   },

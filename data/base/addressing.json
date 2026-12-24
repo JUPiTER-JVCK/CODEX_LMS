@@ -1066,185 +1066,6 @@
    "line": 677
   },
   {
-   "t": "cmd",
-   "name": "ipaddress.ip_network()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Build an IPv4 or IPv6 network object from a CIDR string.",
-   "syntax": "ipaddress.ip_network(address, strict=True) -> IPv4Network | IPv6Network",
-   "how": [
-    {
-     "t": "p",
-     "text": "The constructor parses the text, detects IPv4 or IPv6, splits address and prefix and stores them as integers. Because networks are integers internally, `in`, `overlaps()`, sorting and `subnets()` are cheap arithmetic rather than string handling. A mask can be given as a prefix (`/26`) or dotted (`/255.255.255.192`).",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "py-ip-interface",
-    "py-ip-address"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Normalize a network that was written with a host address",
-     "code": "import ipaddress\nn = ipaddress.ip_network(\"172.16.45.200/20\", strict=False)\nprint(n, n.netmask, n.num_addresses)",
-     "out": "172.16.32.0/20 255.255.240.0 4096",
-     "anat": null,
-     "line": 687
-    }
-   ],
-   "gotchas": [
-    "`strict=True` raises `ValueError: ... has host bits set` for `192.168.1.23/24`. Use `ip_interface()` when you want to keep the host address and also get its network."
-   ],
-   "notes": [],
-   "line": 679,
-   "id": "py-ip-network"
-  },
-  {
-   "t": "cmd",
-   "name": "ipaddress.ip_address()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Build an IPv4 or IPv6 address object that supports comparison, arithmetic and category tests.",
-   "syntax": "ipaddress.ip_address(address) -> IPv4Address | IPv6Address",
-   "how": [
-    {
-     "t": "p",
-     "text": "An address object wraps a single integer. That is why you can compare and sort addresses numerically, add an integer to move along the address space, and convert with `int()` and back. Properties such as `is_private`, `is_loopback`, `is_link_local` and `is_multicast` test the address against the reserved blocks from this chapter.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "py-ip-network"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Compare, add and test addresses",
-     "code": "import ipaddress\na = ipaddress.ip_address(\"192.168.1.23\")\nprint(a + 5, a.is_private, a in ipaddress.ip_network(\"192.168.1.0/24\"))",
-     "out": "192.168.1.28 True True",
-     "anat": null,
-     "line": 705
-    }
-   ],
-   "gotchas": [],
-   "notes": [
-    "Adding an integer moves along the address space; subtracting two addresses gives an integer distance."
-   ],
-   "line": 697,
-   "id": "py-ip-address"
-  },
-  {
-   "t": "cmd",
-   "name": "ipaddress.ip_interface()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Hold a host address together with its network, the way `ifconfig` shows it.",
-   "syntax": "ipaddress.ip_interface(address_with_prefix) -> IPv4Interface | IPv6Interface",
-   "how": [
-    {
-     "t": "p",
-     "text": "An interface object keeps what a network configuration really holds: *this host* address plus *its* network. `.ip` gives the host, `.network` the containing network with host bits cleared, and `.netmask` the mask. This mirrors one `inet` line of `ifconfig`.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "py-ip-network"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Split an address-with-prefix into its parts",
-     "code": "import ipaddress\ni = ipaddress.ip_interface(\"192.168.1.23/26\")\nprint(i.ip, i.network, i.netmask)",
-     "out": "192.168.1.23 192.168.1.0/26 255.255.255.192",
-     "anat": null,
-     "line": 723
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 715,
-   "id": "py-ip-interface"
-  },
-  {
-   "t": "cmd",
-   "name": "net.subnets()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Yield the smaller networks that make up a network, by prefix difference or new prefix length.",
-   "syntax": "net.subnets(prefixlen_diff=1, new_prefix=None) -> iterator of networks",
-   "how": [
-    {
-     "t": "p",
-     "text": "Splitting a network is arithmetic on the prefix length: a `/24` with `new_prefix=26` becomes four consecutive /26 blocks, each starting at a multiple of 64 in the last octet. The method yields them lazily in address order, so splitting a /8 into /24s does not build a huge list unless you ask for one.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "py-collapse"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Cut a /24 into four /26 blocks",
-     "code": "import ipaddress\nprint([str(n) for n in ipaddress.ip_network(\"10.0.0.0/24\").subnets(new_prefix=26)])",
-     "out": "['10.0.0.0/26', '10.0.0.64/26', '10.0.0.128/26', '10.0.0.192/26']",
-     "anat": null,
-     "line": 740
-    }
-   ],
-   "gotchas": [],
-   "notes": [
-    "Only one of `prefixlen_diff` and `new_prefix` may be given. `net.supernet()` is the inverse and returns the enclosing network one bit shorter."
-   ],
-   "line": 732,
-   "id": "py-net-subnets"
-  },
-  {
-   "t": "cmd",
-   "name": "ipaddress.collapse_addresses()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Merge a list of networks into the smallest equivalent list, joining adjacent ones.",
-   "syntax": "ipaddress.collapse_addresses(networks) -> iterator of networks",
-   "how": [
-    {
-     "t": "p",
-     "text": "The function sorts the networks, drops any that are contained in another, and repeatedly merges pairs of sibling blocks that together form a block one bit shorter. This is route summarization: it succeeds only for contiguous, correctly aligned blocks, which is why `192.168.1.0/24` and `192.168.2.0/24` stay separate.",
-     "line": 1
-    }
-   ],
-   "tags": [],
-   "see": [
-    "py-net-subnets"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Summarize contiguous and non-contiguous blocks",
-     "code": "import ipaddress as ip\nnets = [ip.ip_network(n) for n in (\"10.0.0.0/24\", \"10.0.1.0/24\", \"10.0.3.0/24\")]\nprint([str(n) for n in ip.collapse_addresses(nets)])",
-     "out": "['10.0.0.0/23', '10.0.3.0/24']",
-     "anat": null,
-     "line": 757
-    }
-   ],
-   "gotchas": [],
-   "notes": [
-    "Networks must all be the same IP version. The result is sorted."
-   ],
-   "line": 749,
-   "id": "py-collapse"
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Common mistakes",
@@ -1801,6 +1622,207 @@
     }
    ],
    "line": 1008
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "Most of this chapter's cards, in the order of its sections; the others stand where the text uses them. They are for looking a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Python's ipaddress module",
+   "id": "ref-ipaddress"
+  },
+  {
+   "t": "cmd",
+   "name": "ipaddress.ip_network()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Build an IPv4 or IPv6 network object from a CIDR string.",
+   "syntax": "ipaddress.ip_network(address, strict=True) -> IPv4Network | IPv6Network",
+   "how": [
+    {
+     "t": "p",
+     "text": "The constructor parses the text, detects IPv4 or IPv6, splits address and prefix and stores them as integers. Because networks are integers internally, `in`, `overlaps()`, sorting and `subnets()` are cheap arithmetic rather than string handling. A mask can be given as a prefix (`/26`) or dotted (`/255.255.255.192`).",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "py-ip-interface",
+    "py-ip-address"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Normalize a network that was written with a host address",
+     "code": "import ipaddress\nn = ipaddress.ip_network(\"172.16.45.200/20\", strict=False)\nprint(n, n.netmask, n.num_addresses)",
+     "out": "172.16.32.0/20 255.255.240.0 4096",
+     "anat": null,
+     "line": 687
+    }
+   ],
+   "gotchas": [
+    "`strict=True` raises `ValueError: ... has host bits set` for `192.168.1.23/24`. Use `ip_interface()` when you want to keep the host address and also get its network."
+   ],
+   "notes": [],
+   "line": 679,
+   "id": "py-ip-network"
+  },
+  {
+   "t": "cmd",
+   "name": "ipaddress.ip_address()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Build an IPv4 or IPv6 address object that supports comparison, arithmetic and category tests.",
+   "syntax": "ipaddress.ip_address(address) -> IPv4Address | IPv6Address",
+   "how": [
+    {
+     "t": "p",
+     "text": "An address object wraps a single integer. That is why you can compare and sort addresses numerically, add an integer to move along the address space, and convert with `int()` and back. Properties such as `is_private`, `is_loopback`, `is_link_local` and `is_multicast` test the address against the reserved blocks from this chapter.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "py-ip-network"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Compare, add and test addresses",
+     "code": "import ipaddress\na = ipaddress.ip_address(\"192.168.1.23\")\nprint(a + 5, a.is_private, a in ipaddress.ip_network(\"192.168.1.0/24\"))",
+     "out": "192.168.1.28 True True",
+     "anat": null,
+     "line": 705
+    }
+   ],
+   "gotchas": [],
+   "notes": [
+    "Adding an integer moves along the address space; subtracting two addresses gives an integer distance."
+   ],
+   "line": 697,
+   "id": "py-ip-address"
+  },
+  {
+   "t": "cmd",
+   "name": "ipaddress.ip_interface()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Hold a host address together with its network, the way `ifconfig` shows it.",
+   "syntax": "ipaddress.ip_interface(address_with_prefix) -> IPv4Interface | IPv6Interface",
+   "how": [
+    {
+     "t": "p",
+     "text": "An interface object keeps what a network configuration really holds: *this host* address plus *its* network. `.ip` gives the host, `.network` the containing network with host bits cleared, and `.netmask` the mask. This mirrors one `inet` line of `ifconfig`.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "py-ip-network"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Split an address-with-prefix into its parts",
+     "code": "import ipaddress\ni = ipaddress.ip_interface(\"192.168.1.23/26\")\nprint(i.ip, i.network, i.netmask)",
+     "out": "192.168.1.23 192.168.1.0/26 255.255.255.192",
+     "anat": null,
+     "line": 723
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 715,
+   "id": "py-ip-interface"
+  },
+  {
+   "t": "cmd",
+   "name": "net.subnets()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Yield the smaller networks that make up a network, by prefix difference or new prefix length.",
+   "syntax": "net.subnets(prefixlen_diff=1, new_prefix=None) -> iterator of networks",
+   "how": [
+    {
+     "t": "p",
+     "text": "Splitting a network is arithmetic on the prefix length: a `/24` with `new_prefix=26` becomes four consecutive /26 blocks, each starting at a multiple of 64 in the last octet. The method yields them lazily in address order, so splitting a /8 into /24s does not build a huge list unless you ask for one.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "py-collapse"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Cut a /24 into four /26 blocks",
+     "code": "import ipaddress\nprint([str(n) for n in ipaddress.ip_network(\"10.0.0.0/24\").subnets(new_prefix=26)])",
+     "out": "['10.0.0.0/26', '10.0.0.64/26', '10.0.0.128/26', '10.0.0.192/26']",
+     "anat": null,
+     "line": 740
+    }
+   ],
+   "gotchas": [],
+   "notes": [
+    "Only one of `prefixlen_diff` and `new_prefix` may be given. `net.supernet()` is the inverse and returns the enclosing network one bit shorter."
+   ],
+   "line": 732,
+   "id": "py-net-subnets"
+  },
+  {
+   "t": "cmd",
+   "name": "ipaddress.collapse_addresses()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Merge a list of networks into the smallest equivalent list, joining adjacent ones.",
+   "syntax": "ipaddress.collapse_addresses(networks) -> iterator of networks",
+   "how": [
+    {
+     "t": "p",
+     "text": "The function sorts the networks, drops any that are contained in another, and repeatedly merges pairs of sibling blocks that together form a block one bit shorter. This is route summarization: it succeeds only for contiguous, correctly aligned blocks, which is why `192.168.1.0/24` and `192.168.2.0/24` stay separate.",
+     "line": 1
+    }
+   ],
+   "tags": [],
+   "see": [
+    "py-net-subnets"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Summarize contiguous and non-contiguous blocks",
+     "code": "import ipaddress as ip\nnets = [ip.ip_network(n) for n in (\"10.0.0.0/24\", \"10.0.1.0/24\", \"10.0.3.0/24\")]\nprint([str(n) for n in ip.collapse_addresses(nets)])",
+     "out": "['10.0.0.0/23', '10.0.3.0/24']",
+     "anat": null,
+     "line": 757
+    }
+   ],
+   "gotchas": [],
+   "notes": [
+    "Networks must all be the same IP version. The result is sorted."
+   ],
+   "line": 749,
+   "id": "py-collapse"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next"
   },
   {
    "t": "p",

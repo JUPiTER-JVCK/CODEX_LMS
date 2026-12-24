@@ -1839,6 +1839,27 @@
   {
    "t": "h",
    "level": 2,
+   "text": "Try it in the practice terminal",
+   "id": "sim",
+   "line": 731
+  },
+  {
+   "t": "p",
+   "text": "The practice terminal can run `ping` and `traceroute` against the lab network and `awk` over `ping.log`, so every statistics pipeline in this chapter works there. Try ranking the lab router, the Pi and the NAS by their ping averages.",
+   "line": 733
+  },
+  {
+   "t": "widget",
+   "name": "sim",
+   "args": {
+    "cwd": "~/lab",
+    "chapter": "net-reach"
+   },
+   "line": 735
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "See it for real: reach, latency and path",
    "id": "real",
    "line": 646
@@ -1941,28 +1962,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Try it in the practice terminal",
-   "id": "sim",
-   "line": 731
-  },
-  {
-   "t": "p",
-   "text": "The practice terminal can run `ping` and `traceroute` against the lab network and `awk` over `ping.log`, so every statistics pipeline in this chapter works there. Try ranking the lab router, the Pi and the NAS by their ping averages.",
-   "line": 733
-  },
-  {
-   "t": "widget",
-   "name": "sim",
-   "args": {
-    "cwd": "~/lab",
-    "chapter": "net-reach"
-   },
-   "line": 735
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Next",
+   "text": "Key terms and what comes next",
    "id": "next",
    "line": 737
   },
