@@ -1,0 +1,7 @@
+item,kind,from,to,action,reason
+d08056d08cb0,paragraph,ssh/config,ssh/config,merged,"C26: same paragraph, ""agent forwarding"" now links the card ssh-agent in ssh/agent, which explains it"
+8ec2ec71b501,paragraph,hack-ssh/keys,hack-ssh/keys,merged,"C26: same paragraph with a link to the card ssh-agent; nothing moves for agent forwarding (sceptic F8)"
+46228e26b86e,table,hack-ssh/pivot,ssh/tunnels,merged,"C26: -L, -R and -D are explained in ssh/tunnels, -J in ssh/config; the *:RPORT of its -R row (E011) is not carried over"
+c852a65650a7,code,hack-ssh/pivot,ssh/tunnels,merged,"C26: ssh/tunnels draws the forwards, and the lab hkpivot below shows the same two commands (9000 to db.internal:5432, 8080 to 3000) in the page and the Mac app, not in the terminal reader; ""anyone who reaches bastion:8080"" (E011) and the psql example line are not carried over"
+566bd9b4103c,paragraph,hack-ssh/pivot,hack-ssh/pivot,merged,"C26: the two pictures it compared are gone, so it links their home; it names what -L, -R and -D each make reachable; ""from anyone who can reach the server"" (the claim of E011) is left out, -R now says by default only from the server itself"
+02d1dcd4e0ed,paragraph,itp-tunnels/kinds,itp-tunnels/kinds,merged,"C26: same paragraph with a link to ssh/tunnels; the table stays (sceptic F8)"
