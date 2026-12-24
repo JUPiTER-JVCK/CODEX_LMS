@@ -2185,7 +2185,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "`netcheck.zsh` answers \"is my network healthy?\" in two seconds. It checks, in order: the default route and interface, your IP address, the gateway, a DNS lookup, an internet host, and an HTTP request. Each check prints a coloured `OK` or `FAIL` line, and the script's **exit status is the number of failures**, so other scripts and launchd can use it.",
+     "text": "`netcheck.zsh` answers \"is my network healthy?\" in a few seconds; its two `ping` checks alone take about three, because `ping` waits a second between packets. It checks, in order: the default route and interface, your IP address, the gateway, a DNS lookup, an internet host, and an HTTP request. Each check prints a coloured `OK` or `FAIL` line, and the script's **exit status is the number of failures**, so other scripts and launchd can use it.",
      "line": 1002
     },
     {
