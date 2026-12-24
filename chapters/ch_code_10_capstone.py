@@ -72,9 +72,9 @@ blocks = [
     the same way at any size. Before the first line, **decide what the pieces are**. Then build and test the pieces one by one. Then
     put them together. The table shows the plan for this shift and where each idea from Bit’s chapters earns its keep.'''),
     TABLE(['Idea', 'Chapter', 'Where it is used in the shift'], [
-        ['Boxes (variables)', '[Variables and Values](#code-vars)', 'keeping the number of trips, the energy, a count'],
+        ['Boxes (variables)', '[Variables and Values](#code-vars)', 'counting the trips (`trip`), the number of squares to walk (`n`), the finished `report`'],
         ['Decisions', '[Decisions](#code-decide)', 'is there a parcel here? am I on the dock?'],
-        ['Loops', '[Loops](#code-loops)', 'walk until the wall; repeat for each parcel'],
+        ['Loops', '[Loops](#code-loops)', 'walk until Bit is on the parcel; repeat for each parcel'],
         ['Functions', '[Functions](#code-funcs)', '`turn_around()`, `walk(n)`: skills with names'],
         ['Lists', '[Lists](#code-lists)', 'the list of parcels, the list of results'],
         ['Dictionaries', '[Dictionaries](#code-dicts)', 'counting deliveries by status for the report'],
