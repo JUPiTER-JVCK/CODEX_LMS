@@ -3,7 +3,7 @@ from more import *
 blocks = [
     P('Nobody has labelled your customers, your log files or your holiday photos. There is no right answer to learn from. There is still structure: some things are alike, some directions matter more than others, some points belong to nothing. This chapter finds such structure in four different ways, and spends as much time on how each of them can fool you.'),
     H2('Three centres looking for their points', 'kmeans'),
-    P('Choose three points as centres. Give every data point to the nearest centre. Move each centre to the middle of its points. Repeat until nothing moves. That is **k-means**, and it is the first thing everybody tries, because it is fast and usually good enough.'),
+    P('[Data Mining](#datamining/initial-centres) showed **k-means** with two centres. With three it runs the same way: choose three points as centres, give every data point to the nearest one, move each centre to the middle of its points, and repeat until nothing moves. It is the first thing everybody tries, because it is fast and usually good enough.'),
     LAB('kmeans', 'Run it on round groups and count the rounds. Then switch to the rings. The method stops, satisfied, with a result that is plainly wrong.'),
     P('It has three habits to know about. It finds round groups of similar size, whether or not there are any. It needs to be told how many. And its result depends on where the centres start, so libraries run it several times and keep the best. For the number of groups, look at how fast the total distance falls as you add centres, and stop where adding another barely helps.'),
     RUN('''
@@ -154,7 +154,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ml-unsup', 'Clusters, Components and Links',
-                  'Find structure in data without labels, and learn how to doubt what you find.', 'ml-trees', 95,
+                  'Find structure in data without labels, and learn how to doubt what you find.', 'ml-trees', 75,
                   ['Choose between k-means, DBSCAN and a mixture', 'Reduce many columns to a few', 'Rank the nodes of a network', 'Test whether a cluster is real'],
                   blocks, [('k-means', 'grouping by repeatedly assigning points to the nearest centre and moving the centres'),
                            ('DBSCAN', 'grouping by density, with a category for noise'),

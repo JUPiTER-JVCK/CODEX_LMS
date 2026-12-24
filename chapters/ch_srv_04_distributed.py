@@ -161,9 +161,9 @@ blocks = [
     '''),
     P('Shared documents and notes that synchronise without a central server work like this, for example with the library Automerge.'),
     H2('One step back', 'saga'),
-    P('Booking a trip: flight at one company, hotel at another, payment at a third. No common database, no common transaction. If the hotel says no, the flight has to be cancelled. For every step you write down its undoing in advance.'),
+    P('Booking a trip: flight at one company, hotel at another, payment at a third. No common database, no common transaction. So each step is a local transaction of its own, and for every step you write down its undoing in advance. If the hotel says no, the flight has to be cancelled. Had the money been taken first, it would have to be refunded. Such a chain of steps and their undoings is a **saga**.'),
     LAB('saga', 'Let the third step fail and watch the way back.'),
-    P('In contrast to a [database transaction](#db-tx), others can see the intermediate states. For a while there is a flight without a hotel. That has to be acceptable, and for some steps there is no undo at all. An e-mail remains sent. So such steps come last.'),
+    P('In contrast to a [database transaction](#db-tx), others can see the intermediate states. For a while there is a flight without a hotel. That has to be acceptable, and the design has to say what a customer sees in that moment. For some steps there is no undo at all. An e-mail remains sent. So such steps come last.'),
     H2('Eight mistakes in thinking', 'fallacies'),
     P('Engineers at Sun Microsystems collected them in the 1990s. Every beginner believes them, and every system that relies on one fails sooner or later.'),
     TABLE(['You think', 'In truth'], [
@@ -208,7 +208,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('distributed', 'Distributed Systems: Agreeing Without a Clock',
-                  'Order, copies, majorities and gossip: dependable results from machines that fail.', 'terraform', 125,
+                  'Order, copies, majorities and gossip: dependable results from machines that fail.', 'terraform', 130,
                   ['Make repeated messages harmless', 'Order events without a common clock', 'Choose N, R and W and explain CAP', 'Explain how Raft elects a leader and commits an entry'],
                   blocks, [('idempotent', 'having the same effect whether done once or several times'),
                            ('Lamport clock', 'a counter that respects cause and effect between machines'),

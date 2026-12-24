@@ -68,7 +68,7 @@ blocks = [
     ''', title='The same report, right', about='`WITH` names a result so the next step can read it. One row more than before appears. Which device was missing from the wrong report, and why?'),
     CALLOUT('tip', 'A ten-second check', 'After every join, compare `count(*)` with the count of the table you started from. If you started with 12 devices and have 19 rows, you must be able to say why.'),
     H2('Look sideways with windows', 'windows'),
-    P('`GROUP BY` folds rows together. A **window function** leaves every row in place and lets it look at others: the one before it, all of its group, the last seven. The part in `OVER (…)` says which rows are visible. `PARTITION BY` splits them into groups, `ORDER BY` puts them in order, and an optional frame such as `ROWS 6 PRECEDING` narrows the view.'),
+    P('`GROUP BY` folds rows together. A **window function** leaves every row in place and lets it look at others: the one before it, all of its group, the last seven. You met `OVER`, `PARTITION BY`, `ORDER BY` and the optional frame in [SQL and Relational Databases](#sql/windows); here the frame also appears in its short form, where `ROWS 6 PRECEDING` means `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`.'),
     SQL('''
     WITH daily AS (
       SELECT date(taken_at) AS day, avg(latency_ms) AS ms
@@ -259,7 +259,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sql-analytics', 'SQL for Analysis: Joins, Windows and Time',
-                  'Answer a real complaint with SQL that runs in this page, then with DuckDB on your own files.', 'sql', 120,
+                  'Answer a real complaint with SQL that runs in this page, then with DuckDB on your own files.', 'sql', 90,
                   ['Name the grain of a table and join without counting twice', 'Compare rows with window functions', 'Find gaps, walk hierarchies and compute percentiles', 'Query CSV and Parquet files with DuckDB'],
                   blocks, [('grain', 'what one row of a table or result stands for'),
                            ('fan-out', 'the multiplication of rows when two “many” tables are joined through the same “one”'),
