@@ -1,0 +1,5 @@
+c5d4fcbc88ba,table,py-start/running,py-start/running,merged,"Same table; the row for python3 -m says the module is loaded and run as a script. What a module is, and sys.path, stands in the paragraph before the table."
+py-start-ex-find-out-which-python-you-are-running,exercise,py-start/practice,py-start/practice,changed,"E075: the verify line accepts 3.10 and later, not 3.9. Same task and solution."
+e9f1c3d962d9,code,py-basics/convert,py-basics/convert,merged,"E077: the port check uses isdecimal(), because isdigit() accepts ² and int() then raises ValueError."
+5221382844cd,code,py-flow/practice,py-flow/practice,merged,"E077: parse_cidr requires bits.isascii() and bits.isdigit(), so parse_cidr of a prefix ² returns None."
+28efb1e34871,code,py-flow/practice,py-flow/practice,merged,"E077: the second copy of the same program, same change."
