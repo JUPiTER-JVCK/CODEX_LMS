@@ -78,7 +78,7 @@
   ]
  },
  "facts": {
-  "missing, 'now in reference'": "cards that moved, whole, except the corrected example of `>` and the -s of `tr`",
+  "missing, 'now in reference'": "cards that moved. Those with a changed word (>, >>, <, sort, wc, cut, comm, tr, base64, rg) are not recognised as moved, so their facts are listed one by one; each of them stands in reference",
   "pipes/redirection": "'before' (3 to 2): two of them stand on the moved card. New code: the prose that says what the moved cards do, and the NO_CLOBBER sentences, tried in zsh 5.9",
   "pipes/pipes": "new 'must' and 'before': E050. New numbers: the classes of status codes, which the audit asked for",
   "pipes/toolbox": "new code: grep -c, awk '{print $7}' and sort -rn from the transcript are explained",
@@ -87,7 +87,7 @@
   "pipes/practice": "missing 'three' and 'before': E341 and E049. New: E344, E345 and the line with ${1:?}",
   "pipes/sim, text/sim": "the closing links went to 'Key terms and what comes next'; the paragraphs now say what the practice terminal knows and what it does not",
   "text/model": "missing 'not': E053",
-  "text/order, shape, tools": "missing code stands on the moved cards; new code says what each command does",
+  "text/order, shape, tools": "order is 44% and shape 29% shorter because of these cards; both read again, nothing else left. New code says what each command does",
   "text/grep, sed, awk, regex, recipes": "new code: options and syntax of the transcripts are explained; nothing is missing",
   "text/mistakes": "E052",
   "text/practice": "new times and head -4: E051"
