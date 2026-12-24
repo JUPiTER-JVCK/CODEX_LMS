@@ -4,7 +4,7 @@
  "sub": "Read, send and time web requests by hand with curl, and inspect the certificates behind https",
  "part": "net",
  "num": "",
- "time": 110,
+ "time": 111,
  "level": "core",
  "goals": [
   "Read an HTTP request and response line by line and name the job of each header you meet",
@@ -12,13 +12,25 @@
   "Follow a redirect chain and explain 301, 302, 303, 307 and 308 by what they do to the method",
   "Split one request's time into DNS, TCP, TLS, server wait and download with curl -w",
   "Read a certificate with openssl and check how many days it has left",
-  "Practice against a web server you run yourself, then against the public internet"
+  "Practise against a web server you run yourself, then against the public internet"
+ ],
+ "needs": [
+  "networks",
+  "dns",
+  "ports"
+ ],
+ "summary": [
+  "HTTP is a text request and a text response on a TCP connection: a method and a path, headers, a blank line, and sometimes a body.",
+  "`curl` sends that request. Without `-f` a 404 still exits 0. `-L` follows redirects, and `-w` splits the time into DNS, TCP, TLS, server wait and download.",
+  "301, 302, 303, 307 and 308 differ in whether the client may change the method and whether the move is permanent.",
+  "TLS encrypts the connection. The client checks the certificate chain, the host name, the dates, and that the server holds the private key.",
+  "Practise first against a server on this Mac. `site-check` then records the status, the time and the certificate expiry of each URL."
  ],
  "file": "15-http.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Almost every service you will touch speaks HTTP: web pages, JSON APIs, package registries, your router's admin page, the dashboard of your homelab. HTTP is a plain-text conversation on top of TCP, which makes it the easiest protocol to learn by typing it. In this chapter you will build a small web server of your own, talk to it with `curl` until every header makes sense, measure where the time goes in a request, and look inside the TLS certificates that turn `http` into `https`. You finish by writing `site-check`, a script that audits a list of sites.",
+   "text": "DNS has found the address. Almost every service you will touch speaks HTTP: web pages, JSON APIs, package registries, your router's admin page, the dashboard of your homelab. HTTP is a plain-text conversation on top of TCP, which makes it the easiest protocol to learn by typing it. In this chapter you will build a small web server of your own, talk to it with `curl` until every header makes sense, measure where the time goes in a request, and look inside the TLS certificates that turn `http` into `https`. You finish by writing `site-check`, a script that audits a list of sites.",
    "line": 14
   },
   {
@@ -28,7 +40,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Practice against **your own machine first**. A server on `127.0.0.1` cannot be rate limited, cannot ban you and never changes its answers while you learn. After that, `example.com` (reserved for documentation) and `api.github.com` (public, light use) are fine. Do not run load or `-P` parallel loops against sites you do not own, and never send other people's credentials anywhere.",
+     "text": "Practise against **your own machine first**. A server on `127.0.0.1` cannot be rate limited, cannot ban you and never changes its answers while you learn. After that, `example.com` (reserved for documentation) and `api.github.com` (public, light use) are fine. Do not run load or `-P` parallel loops against sites you do not own, and never send other people's credentials anywhere.",
      "line": 1
     }
    ],
@@ -119,7 +131,7 @@
   },
   {
    "t": "p",
-   "text": "**HTTP/2 and HTTP/3.** HTTP/2 (RFC 9113) keeps the same methods, headers and status codes but sends them as compressed binary frames, and multiplexes many requests over one TCP connection. HTTP/3 (RFC 9114) does the same over QUIC, which runs on UDP port 443 and folds TLS 1.3 into its own handshake. For your purposes the meaning of a request does not change, only how it travels. `curl -v` and `curl -w '%{http_version}'` tell you which one you got.",
+   "text": "**HTTP/2 (RFC 9113)** keeps the same methods, headers and status codes, sends them as compressed binary frames, and multiplexes many requests over one TCP connection. **HTTP/3 (RFC 9114)** does the same over QUIC on UDP port 443 and folds TLS 1.3 into its own handshake; the meaning of a request does not change, only how it travels, and [HTTP/2, QUIC and HTTP/3](#webproto) is the home of that packaging. `curl -v` and `curl -w '%{http_version}'` tell you which version you got.",
    "line": 53
   },
   {
@@ -300,7 +312,7 @@
   },
   {
    "t": "p",
-   "text": "For tests that need more than static files, create `echo.py` in `~/lab`. It is a 50-line server that reports back exactly what it received, and it can also produce redirects, status codes, cookies and delays on demand. Run it in its own tab with `python3 echo.py`.",
+   "text": "For tests that need more than static files, create `echo.py` in `~/lab`. It is a 56-line server that reports back exactly what it received, and it can also produce redirects, status codes, cookies and delays on demand. Run it in its own tab with `python3 echo.py`.",
    "line": 123
   },
   {
@@ -309,7 +321,7 @@
    "attrs": {
     "name": "echo.py"
    },
-   "code": "#!/usr/bin/env python3\n\"\"\"A tiny practice server on 127.0.0.1:8001.\n\n/            echo the request back as JSON\n/status/N    reply with status code N\n/old         301 redirect to /new, which 302-redirects to /\n/login       set a session cookie\n/delay/N     wait N seconds, then reply\n\"\"\"\nimport json\nimport time\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\n\nclass Echo(BaseHTTPRequestHandler):\n    def reply(self, code, data, extra=()):\n        self.send_response(code)\n        self.send_header(\"Content-Type\", \"application/json\")\n        self.send_header(\"Content-Length\", str(len(data)))\n        for name, value in extra:\n            self.send_header(name, value)\n        self.end_headers()\n        self.wfile.write(data)\n\n    def handle_any(self):\n        length = int(self.headers.get(\"Content-Length\", 0))\n        body = self.rfile.read(length).decode(\"utf-8\", \"replace\")\n        path = self.path.split(\"?\")[0]\n        if path == \"/old\":\n            return self.reply(301, b\"\", [(\"Location\", \"/new\")])\n        if path == \"/new\":\n            return self.reply(302, b\"\", [(\"Location\", \"/\")])\n        if path.startswith(\"/status/\"):\n            code = int(path.rsplit(\"/\", 1)[1])\n            return self.reply(code, json.dumps({\"status\": code}).encode())\n        if path.startswith(\"/delay/\"):\n            time.sleep(float(path.rsplit(\"/\", 1)[1]))\n        extra = []\n        if path == \"/login\":\n            extra.append((\"Set-Cookie\", \"session=abc123; Path=/; HttpOnly\"))\n        seen = {\n            \"method\": self.command,\n            \"path\": self.path,\n            \"headers\": dict(self.headers),\n            \"body\": body,\n        }\n        self.reply(200, json.dumps(seen, indent=2).encode(), extra)\n\n    do_GET = do_POST = do_PUT = do_DELETE = do_PATCH = handle_any\n    do_HEAD = handle_any\n\n\nif __name__ == \"__main__\":\n    print(\"echo server on http://127.0.0.1:8001 (Ctrl+C to stop)\")\n    HTTPServer((\"127.0.0.1\", 8001), Echo).serve_forever()",
+   "code": "#!/usr/bin/env python3\n\"\"\"A tiny practice server on 127.0.0.1:8001.\n\n/            echo the request back as JSON\n/status/N    reply with status code N\n/old         301 redirect to /new, which 302-redirects to /\n/login       set a session cookie\n/delay/N     wait N seconds, then reply\n\"\"\"\nimport json\nimport time\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\n\nclass Echo(BaseHTTPRequestHandler):\n    def reply(self, code, data, extra=()):\n        self.send_response(code)\n        self.send_header(\"Content-Type\", \"application/json\")\n        self.send_header(\"Content-Length\", str(len(data)))\n        for name, value in extra:\n            self.send_header(name, value)\n        self.end_headers()\n        if self.command != \"HEAD\":\n            self.wfile.write(data)\n\n    def handle_any(self):\n        length = int(self.headers.get(\"Content-Length\", 0))\n        body = self.rfile.read(length).decode(\"utf-8\", \"replace\")\n        path = self.path.split(\"?\")[0]\n        if path == \"/old\":\n            return self.reply(301, b\"\", [(\"Location\", \"/new\")])\n        if path == \"/new\":\n            return self.reply(302, b\"\", [(\"Location\", \"/\")])\n        if path.startswith(\"/status/\"):\n            code = int(path.rsplit(\"/\", 1)[1])\n            return self.reply(code, json.dumps({\"status\": code}).encode())\n        if path.startswith(\"/delay/\"):\n            time.sleep(float(path.rsplit(\"/\", 1)[1]))\n        extra = []\n        if path == \"/login\":\n            extra.append((\"Set-Cookie\", \"session=abc123; Path=/; HttpOnly\"))\n        seen = {\n            \"method\": self.command,\n            \"path\": self.path,\n            \"headers\": dict(self.headers),\n            \"body\": body,\n        }\n        self.reply(200, json.dumps(seen, indent=2).encode(), extra)\n\n    do_GET = do_POST = do_PUT = do_DELETE = do_PATCH = handle_any\n    do_HEAD = handle_any\n\n\nif __name__ == \"__main__\":\n    print(\"echo server on http://127.0.0.1:8001 (Ctrl+C to stop)\")\n    HTTPServer((\"127.0.0.1\", 8001), Echo).serve_forever()",
    "line": 125
   },
   {
@@ -426,7 +438,7 @@
     },
     {
      "f": "-m, --max-time S",
-     "d": "Abort the whole transfer after S seconds."
+     "d": "Abort the whole transfer after S seconds. Exit status 28 means that time-out was reached."
     },
     {
      "f": "--retry N",
@@ -695,7 +707,7 @@
     ],
     [
      "`OPTIONS`",
-     "ask what is allowed (CORS preflight)",
+     "ask what is allowed (a CORS preflight, the browser asking whether a page from another site may call this one)",
      "yes",
      "yes",
      "no"
@@ -755,7 +767,7 @@
   },
   {
    "t": "p",
-   "text": "Two pairs are confused constantly. **401** means \"I do not know who you are\" (missing or bad credentials) and **403** means \"I know who you are and the answer is no\". **502** and **504** come from a proxy or load balancer in front of the real application: 502 means the upstream sent garbage or refused the connection, 504 means it took too long.",
+   "text": "Two pairs are confused constantly. **401** means \"I do not know who you are\" (missing or bad credentials) and **403** means \"I know who you are and the answer is no\". **502** and **504** come from a **reverse proxy** or **load balancer**, a server that stands in front of the real application and passes requests to it: 502 means the **upstream**, that application, sent garbage or refused the connection, 504 means it took too long.",
    "line": 338
   },
   {
@@ -781,7 +793,7 @@
   },
   {
    "t": "p",
-   "text": "Headers carry metadata in both directions. You do not need to memorize hundreds, only the ones that explain real behavior.",
+   "text": "Headers carry metadata in both directions. You do not need to memorise hundreds, only the ones that explain real behaviour.",
    "line": 352
   },
   {
@@ -815,7 +827,7 @@
     [
      "`Authorization`",
      "request",
-     "credentials: `Basic base64(user:pass)` or `Bearer TOKEN`"
+     "credentials: `Basic base64(user:pass)` or `Bearer TOKEN`, a **bearer token**: a secret string that stands for a logged-in client"
     ],
     [
      "`Cookie`",
@@ -1467,7 +1479,7 @@
   },
   {
    "t": "p",
-   "text": "The **SNI** (Server Name Indication) extension sends the hostname in clear text so the server can pick the right certificate when many sites share one IP. **ALPN** negotiates the application protocol in the same message, which is how `h2` (HTTP/2) is agreed. The key shares are an ephemeral Diffie-Hellman exchange: both sides combine them into the same secret key without ever sending it. Because the key is ephemeral, recording the traffic and stealing the server's key later does not decrypt it (**forward secrecy**). Everything after the handshake is encrypted and integrity-protected with a fast symmetric cipher.",
+   "text": "The **SNI** (Server Name Indication) extension sends the host name in clear text so the server can pick the right certificate when many sites share one IP. **ALPN** negotiates the application protocol in the same message, which is how `h2` (HTTP/2) is agreed. The **key shares** are public values of an ephemeral Diffie-Hellman exchange: both sides combine them into the same **shared secret** without ever sending that secret. Because the key is ephemeral, recording the traffic and stealing the server's key later does not decrypt it (**forward secrecy**). Everything after the handshake is encrypted and integrity-protected with a fast symmetric cipher.",
    "line": 624
   },
   {
@@ -1483,7 +1495,7 @@
   },
   {
    "t": "p",
-   "text": "A **certificate** binds a public key to one or more names, and a **certificate authority** (CA) signs it. A client accepts it only when four checks pass: the chain, the host name, the dates (`notBefore` and `notAfter`) and the proof that the server holds the private key. [TLS in one page](#networks/tls-in-one-page) explains them. The host name must stand in the **Subject Alternative Name** list of the certificate. The old `CN` field is not used for this.",
+   "text": "A **certificate** binds a public key to one or more names, and a **certificate authority** (CA) signs it. A client accepts it only when four checks pass: the chain, the host name, the dates (`notBefore` and `notAfter`) and the proof that the server holds the **private key**, the secret half of the key pair: it makes a **signature**, a value only that key can produce, which the client checks with the public key in the certificate. [TLS in one page](#networks/tls-in-one-page) explains them. The host name must stand in the **Subject Alternative Name** list of the certificate. The old `CN` field is not used for this.",
    "line": 628
   },
   {
@@ -1920,7 +1932,7 @@
   },
   {
    "t": "p",
-   "text": "Because HTTP is text, a generic TCP tool can be a web client. `nc` (netcat) opens a socket and moves bytes; you supply the request. `printf` writes the exact bytes including the CRLF line endings, and `Connection: close` asks the server to hang up after replying so `nc` exits.",
+   "text": "Because HTTP is text, a generic TCP tool can be a web client. `nc` (netcat) opens a socket and moves bytes; you used it in [Ports and Sockets](#ports/nc), and here you supply the request. `printf` writes the exact bytes including the CRLF line endings, and `Connection: close` asks the server to hang up after replying so `nc` exits.",
    "line": 772
   },
   {
@@ -1969,7 +1981,7 @@
   },
   {
    "t": "p",
-   "text": "The ending matters: the final `\\r\\n` of `\\r\\n\\r\\n` at the end of the request is the blank line that finishes the headers. Leave it out and the server waits for more. [Ports and Sockets](#ports) covers `nc` in depth.",
+   "text": "The ending matters: the final `\\r\\n` of `\\r\\n\\r\\n` at the end of the request is the blank line that finishes the headers. Leave it out and the server waits for more. You send that request with `nc`.",
    "line": 796
   },
   {
@@ -2373,7 +2385,7 @@
    "hints": [
     "The first one fails in zsh before curl starts. Which characters did zsh expand or treat specially?",
     "For the second, curl cannot guess JSON; you must say so with a header.",
-    "Look up exit code 28 in the `curl` card."
+    "The last command uses `--max-time 1`. The `curl` card says exit status 28 means that time-out was reached."
    ],
    "solution": "curl 'http://127.0.0.1:8001/status/404?x=1&y=2'\ncurl -s -H 'Content-Type: application/json' -d '{\"a\":1}' http://127.0.0.1:8001/api | jq -r '.headers[\"Content-Type\"]'\ncurl -sf --max-time 1 http://127.0.0.1:8001/delay/5; echo $?",
    "why": [
@@ -2652,7 +2664,7 @@
      "attrs": {
       "sample": true
      },
-     "code": "$ ./site-check.zsh urls.txt\nURL                                CODE     TIME  CERT-EXPIRES\nhttp://127.0.0.1:8000/             200   0.004s  -\nhttp://127.0.0.1:8001/status/503   503   0.003s  -  BAD STATUS\nhttps://example.com                200   0.143s  Mar  1 23:59:59 2027 GMT\nhttps://api.github.com             200   0.188s  Jun 27 23:59:59 2027 GMT",
+     "code": "$ ./site-check.zsh urls.txt\nURL                                CODE     TIME  CERT-EXPIRES\nhttp://127.0.0.1:8000/             200   0.004s  -\nhttp://127.0.0.1:8001/status/503   503   0.003s  -  BAD STATUS\nhttps://example.com                200   0.143s  Mar  1 23:59:59 2027 GMT\nhttps://api.github.com             200   0.188s  Jan 25 23:59:59 2027 GMT",
      "line": 1094
     },
     {
@@ -2669,6 +2681,27 @@
     }
    ],
    "line": 1020
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Try it in the practice terminal",
+   "id": "sim",
+   "line": 1107
+  },
+  {
+   "t": "p",
+   "text": "The simulator below knows a small web world: `example.com`, the lab LAN and your lab files. It cannot run a server, but it answers `curl -I`, plain fetches and `head`/`grep` pipelines, so you can rehearse the shape of the pipelines in this chapter. Options such as `-w` and `-o` need your real Terminal, so repeat them there.",
+   "line": 1109
+  },
+  {
+   "t": "widget",
+   "name": "sim",
+   "args": {
+    "cwd": "~/lab",
+    "chapter": "http"
+   },
+   "line": 1111
   },
   {
    "t": "h",
@@ -2774,27 +2807,6 @@
    "t": "p",
    "text": "The name you asked for is visible in the Client Hello, in clear text, even though everything after the handshake is encrypted. In TLS 1.3 the certificate itself is encrypted too, so you will not find it in the capture; that is why the `openssl s_client` command above is how you see it. [TLS: Encryption in Transit](#tls) shows the whole handshake. Delete the file when you are done: `rm ~/tls-real.pcap`.",
    "line": 1020
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Try it in the practice terminal",
-   "id": "sim",
-   "line": 1107
-  },
-  {
-   "t": "p",
-   "text": "The simulator below knows a small web world: `example.com`, the lab LAN and your lab files. It cannot run a server, but it answers `curl -I`, plain fetches and `head`/`grep` pipelines, so you can rehearse the shape of the pipelines in this chapter. Options such as `-w` and `-o` need your real Terminal, so repeat them there.",
-   "line": 1109
-  },
-  {
-   "t": "widget",
-   "name": "sim",
-   "args": {
-    "cwd": "~/lab",
-    "chapter": "http"
-   },
-   "line": 1111
   },
   {
    "t": "h",
