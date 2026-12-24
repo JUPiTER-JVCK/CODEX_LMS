@@ -1857,8 +1857,12 @@
   },
   {
    "t": "p",
-   "text": "The terminal below is a **simulation** that runs entirely in this page, with the same files as your `~/lab`. It supports the commands in this chapter, so you can experiment without risk. Missions check your *output*, not your exact command, so any correct pipeline passes.",
+   "text": "The terminal below is a **simulation** that runs entirely in this page, with the same files as your `~/lab`, so you can experiment without risk. It knows pipes, `>`, `>>`, `<`, `2>`, `&>`, `|&`, `<<<`, `$( )`, `<( )`, `xargs`, `tee`, `$?`, `&&` and `||`. Missions check your *output*, not your exact command, so any correct pipeline passes.",
    "line": 582
+  },
+  {
+   "t": "p",
+   "text": "Some things from this chapter need your own Terminal. The simulation does not know here-documents (`<<`), `>|`, `find -print0` or `$pipestatus`, and `setopt` has no effect in it, so `pipefail` and `NO_CLOBBER` do nothing. It also does not follow the order of redirections: there, `> file 2>&1` leaves the errors on the screen, `2>&1 > file` puts them in the file, and `sort data.txt > data.txt` does not empty the file. Try these three in Terminal, in a scratch folder."
   },
   {
    "t": "widget",
