@@ -5,7 +5,7 @@
   "setup"
  ],
  "base": "38f610a",
- "ledger": "docs/restructure/notes/U01.csv, 14 rows. With them check --phase 4 says that nothing is missing.",
+ "ledger": "docs/restructure/notes/U01.csv, 15 rows. With them check --phase 4 says that nothing is missing.",
  "follow": [
   {
    "file": "src/ws-9-art-e.js",
@@ -59,6 +59,12 @@
    "place": "terminal, table of shortcuts, Cmd+D",
    "status": "not fixed",
    "text": "'Split the pane | Two shells side by side'. In Apple's Terminal both panes show the same shell; the split lets you scroll back in one while typing in the other. A web search gave an O'Reilly book and an answer on Apple Discussions that say so, but neither page could be opened, and Apple's list of shortcuts only says 'Split window into two panes'. Needs one look at a Mac."
+  },
+  {
+   "chapter": "setup",
+   "place": "lab, after the Lab Kit",
+   "status": "fixed in the text; the cause is in src/engine.js",
+   "text": "'It prints `Lab ready:` when it is done' left out that an error comes first. The script begins with a comment line, and an interactive zsh answers 'zsh: command not found: #'. Found by the second reader. Proven: pasted into an interactive zsh 5.9 through a pseudo-terminal, with and without bracketed paste; the kit then works and all 21 files are there. Apple's /etc/zshrc (apple-oss-distributions/zsh) does not set INTERACTIVE_COMMENTS."
   }
  ],
  "locked": [
@@ -70,6 +76,14 @@
    "new": "Some copyable blocks in this book have such a comment at the end of a line. Run `setopt INTERACTIVE_COMMENTS` once in the window before you paste them, or leave the comment out.",
    "why": "105 lines in copyable sh blocks have a trailing comment. Tried in an interactive zsh 5.9: 'echo a # b' prints 'a # b' before the option is set and 'a' after it.",
    "other_way": "Take the comments out of the 105 lines, or let the Copy button leave them out; then the old sentence is true."
+  },
+  {
+   "box": "2c8742d1a029",
+   "chapter": "setup/brew",
+   "title": "One arrow, not two",
+   "old": "Redirection is explained in [Streams, redirection and pipes](#pipes).",
+   "new": "Redirection is explained in [Streams, Redirection & Pipes](#pipes).",
+   "why": "R6: only the title inside the link, which rule 10 allows. Not done, because check --phase 4 reports the box as changed: normal() in tools/restructure.py lets a link title change only where the old one is exactly the title of a chapter, and this one never was. It needs a line in locked-changes.md with Gotti's yes, or a change in the tool."
   }
  ],
  "later": [
@@ -92,6 +106,10 @@
   [
    "setup/lab: the box 'Do not create ~/lab yourself' stands in setup/pycharm and would do its work better directly before the Lab Kit.",
    "audit U01"
+  ],
+  [
+   "labScript() in src/engine.js: leave out the first line of the Lab Kit, a comment, or move it into the function, so that pasting it prints no error. Then the sentence on `zsh: command not found: #` in setup/lab goes too.",
+   "second reader of U01, R4"
   ]
  ],
  "placements": [],
@@ -106,7 +124,7 @@
   "setup (opening)": "#welcome, two: the opening starts from the end of welcome.",
   "setup/brew": "All flags come from two additions: what PATH is, and the paragraph that teaches brew install before its card. Everything in it stands in the card.",
   "setup/shelf": "#files: E037. The others explain && and || in the loop.",
-  "setup/lab": "sec and 500: see errata_new. before: read the kit before pasting.",
+  "setup/lab": "sec and 500: see errata_new. before: read the kit before pasting. zsh: command not found: #, first, not: the error that the pasted kit prints first (R4).",
   "setup/myvalues": "awk was counted among the four commands of the probe; it is the fifth.",
   "setup/tour": "sec in the listings: see errata_new.",
   "shorter_sections": "No section lost 10% of its words."
@@ -120,5 +138,6 @@
  "questions": [
   "E034: which way, new words for the box or no comments in the blocks?",
   "setup/terminal, Cmd+D: can Gotti look at it on his Mac?"
- ]
+ ],
+ "second_reader": "All findings of U01 are answered at the end of docs/restructure/changes/U01.md. R5 and R10 belong to the lead."
 }

@@ -12,3 +12,4 @@ welcome-ch-welcome-checkpoint,checkpoint,welcome/practice,welcome/practice,chang
 a3d25a46b06c,code,setup/lab,setup/lab,merged,"Same transcript with the folder sec, which the Lab Kit creates as well"
 36cea75e91a7,code,setup/tour,setup/tour,merged,"Same transcript with the folder sec, which the Lab Kit creates as well; output of the simulator"
 setup-ch-setup-checkpoint,checkpoint,setup/practice,setup/practice,changed,"""option"" for ""flag"" in one question (Phase 4, one word for one thing)"
+setup-ex-run-the-lab-kit-and-count-the-log,exercise,setup/practice,setup/practice,changed,"The link in the reason has the chapter's name, Streams, Redirection & Pipes"

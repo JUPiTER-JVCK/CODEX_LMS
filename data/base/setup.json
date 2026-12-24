@@ -560,7 +560,7 @@
   },
   {
    "t": "p",
-   "text": "From here on, one command does most of the work. `brew install NAME` downloads a tool, with everything it depends on, and puts its command on your `PATH`. `brew install --cask NAME` does the same for an application and moves it into `/Applications`. Add `--dry-run` to see what would happen without installing anything, and never put `sudo` in front."
+   "text": "From here on, one command does most of the work. `brew install NAME` downloads a tool, with everything it depends on, and puts its command on your `PATH`. `brew install --cask NAME` downloads an application and moves it into `/Applications`. Add `--dry-run` to see what would happen without installing anything, and never put `sudo` in front."
   },
   {
    "t": "cmd",
@@ -869,7 +869,7 @@
   },
   {
    "t": "p",
-   "text": "A Mac offers several Pythons, and mixing them up is the most common beginner snag. Use Homebrew's for this book (one from python.org is fine too) and leave Apple's `/usr/bin/python3` alone; [Getting started with Python](#py-start/which) compares all the sources.",
+   "text": "A Mac offers several Pythons, and mixing them up is the most common beginner snag. Use Homebrew's for this book (one from python.org is fine too) and leave Apple's `/usr/bin/python3` alone; [Getting Started with Python](#py-start/which) compares all the sources.",
    "line": 327
   },
   {
@@ -900,7 +900,7 @@
   },
   {
    "t": "p",
-   "text": "Homebrew's Python is marked as externally managed (PEP 668), so a bare `pip install` refuses to touch it, which protects Homebrew's own tools that depend on that Python. Packages go into a **virtual environment** instead, a private folder with its own Python and packages: PyCharm creates one per project, and [Getting started with Python](#py-start/venv) shows the error and how to make one by hand.",
+   "text": "Homebrew's Python is marked as externally managed (PEP 668), so a bare `pip install` refuses to touch it, which protects Homebrew's own tools that depend on that Python. Packages go into a **virtual environment** instead, a private folder with its own Python and packages: PyCharm creates one per project, and [Getting Started with Python](#py-start/venv) shows the error and how to make one by hand.",
    "line": 357
   },
   {
@@ -929,7 +929,7 @@
   },
   {
    "t": "p",
-   "text": "To check the installation, start PyCharm, choose **New Project**, set **Location** to a new folder outside `~/lab`, such as `~/projects/hello-py`, keep the default **Project venv** as interpreter, tick **Create a main.py welcome script** and create the project. Option labels differ slightly between PyCharm versions. Run `main.py` with the green triangle next to the code: the output ends with `Process finished with exit code 0`. [Getting started with Python](#py-start/pycharm) explains the window, the interpreter and the tool windows.",
+   "text": "To check the installation, start PyCharm, choose **New Project**, set **Location** to a new folder outside `~/lab`, such as `~/projects/hello-py`, keep the default **Project venv** as interpreter, tick **Create a main.py welcome script** and create the project. Option labels differ slightly between PyCharm versions. Run `main.py` with the green triangle next to the code: the output ends with `Process finished with exit code 0`. [Getting Started with Python](#py-start/pycharm) explains the window, the interpreter and the tool windows.",
    "line": 385
   },
   {
@@ -1066,7 +1066,7 @@
   },
   {
    "t": "p",
-   "text": "The probe uses four small read-only commands, and `awk` to pick single values out of their output. [See Your Own Network](#net-local) explains them in detail. In short: `ipconfig getifaddr en0` prints your IPv4 address, `route -n get default` describes the route your traffic takes to leave the network, `awk` picks the gateway and interface lines out of it, `scutil --dns` shows your DNS server, and `ifconfig en0` shows the hardware (MAC) address.",
+   "text": "The probe uses four small read-only commands, and `awk` to pick single values out of their output. [See Your Own Network](#net-local) explains the four commands in detail. In short: `ipconfig getifaddr en0` prints your IPv4 address, `route -n get default` describes the route your traffic takes to leave the network, `awk` picks the gateway and interface lines out of it, `scutil --dns` shows your DNS server, and `ifconfig en0` shows the hardware (MAC) address.",
    "line": 478
   },
   {
@@ -1116,7 +1116,7 @@
      "children": []
     },
     {
-     "text": "`cd` takes you to another folder. `cd ..` goes up one level and `cd -` returns to where you just were.",
+     "text": "`cd` (change directory) takes you to another folder. `cd ..` goes up one level and `cd -` returns to where you just were.",
      "children": []
     }
    ],
@@ -1312,7 +1312,7 @@
    "why": [
     {
      "t": "p",
-     "text": "`wc -l < file` makes the shell open the file and feed it to `wc`, so `wc` never learns the name. On macOS `wc` pads its number with spaces; the arithmetic test in `verify` ignores them. The second command pipes a listing into a counter, the pattern that [Streams, redirection and pipes](#pipes) builds on.",
+     "text": "`wc -l < file` makes the shell open the file and feed it to `wc`, so `wc` never learns the name. On macOS `wc` pads its number with spaces; the arithmetic test in `verify` ignores them. The second command pipes a listing into a counter, the pattern that [Streams, Redirection & Pipes](#pipes) builds on.",
      "line": 1
     }
    ],

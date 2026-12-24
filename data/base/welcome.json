@@ -286,7 +286,7 @@
   },
   {
    "t": "p",
-   "text": "You type `cd ~/lab` and `head -3 users.csv`. The `$` stands for your shell prompt and is never part of the command. The folder `~/lab` is not on your Mac yet: [Setting Up Your Lab](#setup/lab) creates it, so for now only read the example. Its output was produced by the simulator that powers the practice terminal, so it matches what the lab files give you on your own Mac. Blocks labelled *sample output* come from a real machine of the kind you use, but the addresses and numbers will differ from yours.",
+   "text": "In a transcript like this one you would type `cd ~/lab` and `head -3 users.csv`. The `$` stands for your shell prompt and is never part of the command. The folder `~/lab` is not on your Mac yet: [Setting Up Your Lab](#setup/lab) creates it, so for now only read the example. Its output was produced by the simulator that powers the practice terminal, so it matches what the lab files give you on your own Mac. Blocks labelled *sample output* come from a real machine of the kind you use, but the addresses and numbers will differ from yours.",
    "line": 92
   },
   {
@@ -710,7 +710,7 @@
   },
   {
    "t": "p",
-   "text": "An error message tells you what went wrong. The manual tells you what would have been right: every standard command ships with a manual page. It is the authoritative description of what the command does on *your* system, which matters on macOS because its tools come from BSD, one branch of the Unix family, and differ from the GNU versions, the ones on most Linux systems, that most online examples assume. Open a page with `man`:",
+   "text": "An error message tells you what went wrong. The manual tells you what would have been right: every standard command ships with a manual page. It is the authoritative description of what the command does on *your* system, which matters on macOS because its tools come from BSD and differ from the GNU versions that most online examples assume. BSD is one branch of the Unix family; the GNU versions are the ones on most Linux systems. Open a page with `man`:",
    "line": 206
   },
   {
