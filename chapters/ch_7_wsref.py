@@ -37,7 +37,7 @@ blocks = [
     filters differ, the syntax of both, and the filters you will reach for most, grouped by protocol. The pictures are there to be looked at
     first: the window, the journey of a packet through the two kinds of filter, the layers that give fields their names, and the TCP
     conversation most filters are about. Everything was checked against real `tshark`, and the last section corrects the mistakes that
-    circulate on popular cheat sheets. The full explanations, the packet lab and the case files are in [Packet Capture](#capture) and
+    circulate on popular cheat sheets. The full explanations, the packet lab and the case files are in [Packet Capture with tcpdump](#capture) and
     [Wireshark Packet Analysis](#wireshark).'''),
     WIDGET('wsart', kind='hero'),
     CALLOUT('danger', 'Your traffic, your network, your permission', '''Capture only on devices and networks you own or administer, or where you have written permission. A capture holds everything the

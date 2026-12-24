@@ -1140,7 +1140,7 @@
   },
   {
    "t": "p",
-   "text": "Apple ships a speed test, `networkQuality` (macOS 12 and later). It measures **capacity** (upload and download throughput) and a newer metric, **responsiveness**: how many round trips per minute the connection can complete *while it is saturated*. A line can have high capacity and low responsiveness if its buffers fill under load (bufferbloat), which is what makes a video call stutter when someone starts a download.",
+   "text": "Apple ships a speed test, `networkQuality` (macOS 12 and later). It measures **capacity** (upload and download throughput) and a newer metric, **responsiveness**: how many round trips per minute the connection can complete *while it is saturated*. A line can have high capacity and low responsiveness if its buffers fill under load ([bufferbloat](#tcp/congestion)), which is what makes a video call stutter when someone starts a download.",
    "line": 455
   },
   {
@@ -1968,7 +1968,7 @@
   },
   {
    "t": "p",
-   "text": "You can tell whether a host is reachable and how the path behaves. A host that answers a ping may still offer nothing you can use. Next: [Ports and Scanning](#ports) finds out which programs on it are listening. Soon after, [DNS](#dns) turns names into addresses and shows why \"the internet is down\" is so often a DNS problem.",
+   "text": "You can tell whether a host is reachable and how the path behaves. A host that answers a ping may still offer nothing you can use. Next: [Ports and Sockets](#ports) finds out which programs on it are listening. Soon after, [DNS](#dns) turns names into addresses and shows why \"the internet is down\" is so often a DNS problem.",
    "line": 739
   }
  ],
@@ -2012,11 +2012,6 @@
    "term": "Don't Fragment",
    "def": "An IP header bit telling routers to drop the packet rather than split it",
    "line": 748
-  },
-  {
-   "term": "bufferbloat",
-   "def": "Excess latency under load caused by oversized queues in network equipment",
-   "line": 749
   },
   {
    "term": "responsiveness",

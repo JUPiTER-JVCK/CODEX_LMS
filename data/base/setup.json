@@ -816,7 +816,7 @@
     [
      "`nmap`",
      "Discover hosts and open ports",
-     "[Ports and scanning](#ports)"
+     "[Scanning with Nmap](#nmap)"
     ],
     [
      "`mtr`",
@@ -826,7 +826,7 @@
     [
      "`iperf3`",
      "Measure throughput between two machines",
-     "[Ports and scanning](#ports)"
+     "[Ports and Sockets](#ports)"
     ],
     [
      "`httpie`",
@@ -866,7 +866,7 @@
     [
      "`wireshark-app`",
      "Packet capture with `tshark`",
-     "[Packet capture](#capture)"
+     "[Wireshark](#wireshark)"
     ]
    ],
    "title": "",

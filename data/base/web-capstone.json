@@ -23,7 +23,7 @@
   },
   {
    "t": "p",
-   "text": "Every part comes from an earlier chapter. The port check is the TCP connect test from [Python for networking](#py-net) and [the netkit capstone](#capstone), with the same safety rule. The API follows [HTTP and TLS](#http) and [Node.js](#node). The XML follows [XML and friends](#xml). The page uses [HTML](#html), [CSS](#css), [the DOM](#dom) and [DevTools](#devtools). Plan three hours, commit after each step, and run the tests whenever they exist.",
+   "text": "Every part comes from an earlier chapter. The port check is the TCP connect test from [Python for networking](#py-net) and [the netkit capstone](#capstone), with the same safety rule. The API follows [HTTP and TLS](#http), [Node.js](#node) and [Building Servers with Node](#node-servers). The XML follows [XML and friends](#xml). The page uses [HTML](#html), [CSS](#css), [the DOM](#dom) and [DevTools](#devtools). Plan three hours, commit after each step, and run the tests whenever they exist.",
    "line": 16
   },
   {
@@ -179,7 +179,7 @@
   },
   {
    "t": "p",
-   "text": "The API needs routing with parameters, JSON bodies with a size limit, static files with correct types and traversal protection, and one error funnel. Express provides all four, well tested, so the code you write is about devices. The cost is a dependency tree of about 65 packages to keep updated with `npm audit`. [Node.js](#node/express) built the same features by hand on `node:http`, and Step 11 does it again for this API, reusing every module except `app.js`, and passes the identical test suite. Read it after the Express version: the difference is exactly what the framework does.",
+   "text": "The API needs routing with parameters, JSON bodies with a size limit, static files with correct types and traversal protection, and one error funnel. Express provides all four, well tested, so the code you write is about devices. The cost is a dependency tree of about 65 packages to keep updated with `npm audit`. [Building Servers with Node](#node-servers/express) built the same features by hand on `node:http`, and Step 11 does it again for this API, reusing every module except `app.js`, and passes the identical test suite. Read it after the Express version: the difference is exactly what the framework does.",
    "line": 188
   },
   {
@@ -227,7 +227,7 @@
   },
   {
    "t": "p",
-   "text": "`check.js` opens a TCP connection, which is a (very small) port scan. The rules from [Ports and sockets](#ports) apply: probe only machines you own or may test. The validator accepts only private, loopback and link-local addresses (10/8, 172.16/12, 192.168/16, 127/8, 169.254/16), and `checkDevice` checks again before every connection, in case someone edits `devices.json` by hand. The checker connects and immediately closes: no data is sent, nothing is retried in a loop, and the sweep runs at most every 30 seconds.",
+   "text": "`check.js` opens a TCP connection, which is a (very small) port scan. The rules from [Scanning with Nmap](#nmap/ethics) apply: probe only machines you own or may test. The validator accepts only private, loopback and link-local addresses (10/8, 172.16/12, 192.168/16, 127/8, 169.254/16), and `checkDevice` checks again before every connection, in case someone edits `devices.json` by hand. The checker connects and immediately closes: no data is sent, nothing is retried in a loop, and the sweep runs at most every 30 seconds.",
    "line": 204
   },
   {
@@ -1254,7 +1254,7 @@
    "why": [
     {
      "t": "p",
-     "text": "String order puts `192.168.1.50` before `192.168.1.9`, the same trap as the default `sort()` from [JavaScript fundamentals](#js-basics). Writing the test first proves the test can fail, which a test written after the code never shows you.",
+     "text": "String order puts `192.168.1.50` before `192.168.1.9`, the same trap as the default `sort()` from [JavaScript Data](#js-data/sorting-needs-a-comparator). Writing the test first proves the test can fail, which a test written after the code never shows you.",
      "line": 1
     }
    ],

@@ -1969,7 +1969,7 @@
   },
   {
    "t": "p",
-   "text": "The ending matters: the final `\\r\\n` of `\\r\\n\\r\\n` at the end of the request is the blank line that finishes the headers. Leave it out and the server waits for more. [Ports and Scanning](#ports) covers `nc` in depth.",
+   "text": "The ending matters: the final `\\r\\n` of `\\r\\n\\r\\n` at the end of the request is the blank line that finishes the headers. Leave it out and the server waits for more. [Ports and Sockets](#ports) covers `nc` in depth.",
    "line": 796
   },
   {

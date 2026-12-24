@@ -10,7 +10,7 @@ blocks = [
     P('You can start here on the page. The database below contains the real logs of that day.'),
     TABLE(['You need', 'Details'], [
         ['Time', 'an evening for the hunt, a second one for the desk'],
-        ['Chapters', '[Detection](#sec-detect), [SQL for Analysis](#sql-analytics), [Packet Capture](#capture)'],
+        ['Chapters', '[Detection](#sec-detect), [SQL for Analysis](#sql-analytics), [Packet Capture with tcpdump](#capture)'],
         ['Tools', '`pip install duckdb`; for your own recordings Zeek and Suricata'],
         ['You practise', 'getting an overview, forming a suspicion, turning it into a rule, testing the rule'],
     ]),

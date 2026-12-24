@@ -6,7 +6,7 @@ blocks = [
     P('The editors above contain the real files. Change something and press **Run**. Set `THRUST` to 900, or let a large rock break into five. If you spoil it, press **Reset**.'),
     TABLE(['You need', 'Details'], [
         ['Time', 'about two evenings'],
-        ['Chapters', '[JavaScript Fundamentals](#js-basics), [The DOM](#dom); helpful: [Objects and Classes](#code-objects)'],
+        ['Chapters', '[JavaScript Fundamentals](#js-basics), [JavaScript Data](#js-data), [The DOM](#dom); helpful: [Objects and Classes](#code-objects)'],
         ['Tools', 'a browser, an editor, Node.js for the tests'],
         ['You practise', 'vectors, the game loop, separating rules from drawing, testing'],
     ]),

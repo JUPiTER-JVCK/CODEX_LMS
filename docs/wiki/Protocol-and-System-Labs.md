@@ -188,11 +188,10 @@ They run offline like everything else in the book. The source is in [packages/ap
 
 | Lab | Chapter |
 | --- | --- |
-| The JavaScript event loop: tasks, microtasks and await | `#js-deeper` |
+| The JavaScript event loop: tasks, microtasks and await | `#js-async` |
 | Service Worker caching strategies | `#dom` |
 | HTTP cookies & sessions | `#cookies` |
 | Idempotency keys | `#apis` |
-| Retry & circuit breaker | `#apis` |
 
 ## Servers and Cloud
 
@@ -227,6 +226,7 @@ They run offline like everything else in the book. The source is in [packages/ap
 | Load shedding & backpressure | `#reliability` |
 | Rate limiting (token bucket) | `#reliability` |
 | Bulkhead isolation | `#reliability` |
+| Retry & circuit breaker | `#reliability` |
 | Request coalescing (singleflight) | `#reliability` |
 | CDN & caching | `#reliability` |
 | Distributed tracing | `#reliability` |

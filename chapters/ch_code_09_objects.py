@@ -265,7 +265,7 @@ blocks = [
 
     H2('Where this goes next', 'next'),
     P('''That completes the toolbox: boxes, decisions, loops, functions, lists, dictionaries, debugging and objects. Every program you will write from here is a combination of these. The [next chapter](#code-capstone) is a project that uses all of them at
-    once. Classes go much further in [Classes and Idiomatic Python](#py-oop) (inheritance, special methods, dataclasses) and in [JavaScript in Depth](#js-deeper) (prototypes, modules, async).'''),
+    once. Classes go much further in [Classes and Idiomatic Python](#py-oop) (inheritance, special methods, dataclasses) and in [JavaScript in Depth](#js-deeper) (prototypes, modules) and [Asynchronous JavaScript](#js-async) (async).'''),
 ]
 
 terms = [

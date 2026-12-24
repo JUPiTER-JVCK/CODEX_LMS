@@ -293,7 +293,7 @@ blocks = [
     H2('Where this goes next', 'next'),
     P('''You now have the main tools: boxes, decisions, loops, functions, lists and dictionaries. Next comes something every programmer meets daily and no course can avoid: things go wrong. The [next chapter](#code-debug) is about reading error messages,
     finding bugs methodically and writing code that is harder to get wrong. After that, [one chapter on objects](#code-objects) shows how to build your own kinds of thing, and then the capstone puts everything together. For the full set of tools,
-    see [Python Data Structures](#py-data) and [JavaScript in Depth](#js-deeper), and for JSON in the wild, the [APIs chapter](#apis) and [XML and Friends](#xml).'''),
+    see [Python Data Structures](#py-data) and [JavaScript Data](#js-data), and for JSON in the wild, the [APIs chapter](#apis) and [XML and Friends](#xml).'''),
 ]
 
 terms = [

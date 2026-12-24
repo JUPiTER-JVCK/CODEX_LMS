@@ -147,7 +147,7 @@
      "children": []
     },
     {
-     "text": "**Dynamic**: run code for the request, usually to read a database or call other services, and generate the response. Node.js (chapter [Node.js](#node)), Python frameworks such as Flask, Django and FastAPI, PHP and Go programs do this.",
+     "text": "**Dynamic**: run code for the request, usually to read a database or call other services, and generate the response. Node.js (chapter [Building Servers with Node](#node-servers)), Python frameworks such as Flask, Django and FastAPI, PHP and Go programs do this.",
      "children": []
     }
    ],
@@ -1154,7 +1154,7 @@
   },
   {
    "t": "p",
-   "text": "`python3 -m http.server` is all the server you need until [Node.js](#node). Its card is below. The one thing it does not do is **live reload**: refreshing the browser for you when a file changes. Live-reload tools watch your folder and push a \"reload\" message to the page over a WebSocket. Common options are VS Code's *Live Server* extension and the npm package `browser-sync` (`npx browser-sync start --server --files '*.html, *.css, *.js'`, which needs Node). Pressing [[⌘R]] after each save works just as well while you learn.",
+   "text": "`python3 -m http.server` is all the server you need until [Building Servers with Node](#node-servers). Its card is below. The one thing it does not do is **live reload**: refreshing the browser for you when a file changes. Live-reload tools watch your folder and push a \"reload\" message to the page over a WebSocket. Common options are VS Code's *Live Server* extension and the npm package `browser-sync` (`npx browser-sync start --server --files '*.html, *.css, *.js'`, which needs Node). Pressing [[⌘R]] after each save works just as well while you learn.",
    "line": 583
   },
   {

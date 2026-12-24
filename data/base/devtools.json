@@ -2474,7 +2474,7 @@
    "why": [
     {
      "t": "p",
-     "text": "`fetch` resolves for a `503`, so the retry decision is yours: check `res.ok` (status 200 to 299). Groups make each attempt's lines visibly belong together in the Console, and the `finally` block guarantees `groupEnd` runs even when you `return` from inside the `try`. A production retry would also wait between attempts, honouring the `Retry-After` header, and would only retry methods that are safe to repeat; [JavaScript in Depth](#js-deeper) builds a reusable `retry()` helper.",
+     "text": "`fetch` resolves for a `503`, so the retry decision is yours: check `res.ok` (status 200 to 299). Groups make each attempt's lines visibly belong together in the Console, and the `finally` block guarantees `groupEnd` runs even when you `return` from inside the `try`. A production retry would also wait between attempts, honouring the `Retry-After` header, and would only retry methods that are safe to repeat; [Asynchronous JavaScript](#js-async) builds a reusable `retry()` helper.",
      "line": 1
     }
    ],

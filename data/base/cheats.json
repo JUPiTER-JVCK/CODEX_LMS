@@ -1009,7 +1009,7 @@
   },
   {
    "t": "p",
-   "text": "Taught in [See your own network](#net-local), [Reachability and path](#net-reach), [DNS](#dns), [HTTP](#http), [Ports](#ports) and [Packet capture](#capture). Everything here is macOS. `en0` is usually Wi-Fi on a laptop; confirm with `networksetup -listallhardwareports`. Only test machines and networks you own or have permission to test.",
+   "text": "Taught in [See your own network](#net-local), [Reachability and path](#net-reach), [DNS](#dns), [HTTP](#http), [Ports](#ports), [Nmap](#nmap), [Packet capture](#capture) and [Wireshark](#wireshark). Everything here is macOS. `en0` is usually Wi-Fi on a laptop; confirm with `networksetup -listallhardwareports`. Only test machines and networks you own or have permission to test.",
    "line": 294
   },
   {
@@ -2874,7 +2874,7 @@
   },
   {
    "t": "p",
-   "text": "Taught in [Python: modules and packages](#py-modules). Homebrew Python refuses global installs (PEP 668), so work inside a virtual environment. See [Common Mac Errors and Fixes](#fixes).",
+   "text": "Taught in [Python: getting started](#py-start/venv) and [Python: modules and packages](#py-modules/pip). Homebrew Python refuses global installs (PEP 668), so work inside a virtual environment. See [Common Mac Errors and Fixes](#fixes).",
    "line": 777
   },
   {
@@ -3098,7 +3098,7 @@
   },
   {
    "t": "p",
-   "text": "Taught in [JavaScript fundamentals](#js-basics) and [JavaScript in depth](#js-deeper).",
+   "text": "Taught in [JavaScript fundamentals](#js-basics), [JavaScript Data](#js-data), [JavaScript in depth](#js-deeper) and [Asynchronous JavaScript](#js-async).",
    "line": 835
   },
   {
@@ -3446,7 +3446,7 @@
   },
   {
    "t": "p",
-   "text": "Taught in [Node.js](#node).",
+   "text": "Taught in [Node.js](#node) and [Building Servers with Node](#node-servers).",
    "line": 934
   },
   {

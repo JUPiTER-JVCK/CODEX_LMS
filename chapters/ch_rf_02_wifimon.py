@@ -289,7 +289,7 @@ blocks = [
     print("snapshot length:", limit)
     print("link type:", link, "(802.11 with Radiotap)" if link == 127 else "")
     ''' % CAP24),
-    P('''The **snapshot length** is worth a glance too. If somebody captured with a small limit to save space, every longer packet was cut, and the missing part cannot be recovered. [Capture and Traffic Analysis](#capture/files) covers files in general.'''),
+    P('''The **snapshot length** is worth a glance too. If somebody captured with a small limit to save space, every longer packet was cut, and the missing part cannot be recovered. [Packet Capture with tcpdump](#capture/files) covers files in general.'''),
     H3('Capture filters for 802.11', 'capfilters'),
     P('''Two filter languages are in use, and they are easy to confuse. A **capture filter** (BPF) runs in the kernel before the file is written, and what it rejects is gone. A **display filter** runs in Wireshark on a finished file and loses nothing.'''),
     TABLE(['You want', 'Capture filter (tcpdump, dumpcap)', 'Display filter (Wireshark, tshark)'], [

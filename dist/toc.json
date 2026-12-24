@@ -81,7 +81,7 @@
    "title": "Welcome",
    "sub": "The loop, the page legend, the map, and the habits that make everything else easier",
    "part": "start",
-   "time": 10,
+   "time": 75,
    "level": "basics",
    "sections": [
     {
@@ -154,7 +154,7 @@
    "title": "Setting Up Your Lab",
    "sub": "Terminal, zsh, Homebrew, Python, PyCharm and the ~/lab practice folder",
    "part": "start",
-   "time": 40,
+   "time": 75,
    "level": "basics",
    "sections": [
     {
@@ -251,7 +251,6 @@
    "items": [
     "setup-ex-verify-the-toolchain",
     "setup-ex-run-the-lab-kit-and-count-the-log",
-    "setup-ex-one-python-file-two-ways",
     "setup-ex-break-path-on-purpose-then-fix-it",
     "setup-ex-which-python3-wins",
     "setup-ch-setup-checkpoint"
@@ -2017,7 +2016,7 @@
    "sub": "Giving a program a memory: variables, the kinds of value, arithmetic, joining text and choosing good names",
    "part": "code",
    "section": "First programs",
-   "time": 45,
+   "time": 90,
    "level": "basics",
    "sections": [
     {
@@ -2890,7 +2889,7 @@
    "sub": "Install, run, isolate and debug your first Python programs in Terminal and PyCharm",
    "part": "code",
    "section": "Python",
-   "time": 50,
+   "time": 100,
    "level": "basics",
    "sections": [
     {
@@ -3003,6 +3002,7 @@
    "items": [
     "py-start-ex-find-out-which-python-you-are-running",
     "py-start-ex-venv-round-trip",
+    "setup-ex-one-python-file-two-ways",
     "py-start-ex-break-it-read-it-fix-it",
     "py-start-ex-temperature-function",
     "py-start-ex-sum-and-product-from-stdin",
@@ -4637,7 +4637,7 @@
    "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
    "part": "code",
    "section": "Python",
-   "time": 65,
+   "time": 140,
    "level": "core",
    "sections": [
     {
@@ -6009,11 +6009,11 @@
   {
    "id": "ports",
    "num": 40,
-   "title": "Ports and Scanning",
-   "sub": "See which programs listen on your Mac, test ports with nc, and map your own LAN with nmap, ethically",
+   "title": "Ports and Sockets",
+   "sub": "See which programs listen on your Mac, read TCP states, and test and use ports with nc",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 75,
+   "time": 70,
    "level": "core",
    "sections": [
     {
@@ -6047,28 +6047,8 @@
      "level": 2
     },
     {
-     "id": "ethics",
-     "text": "Scanning: rules first",
-     "level": 2
-    },
-    {
-     "id": "nmap",
-     "text": "nmap: the network mapper",
-     "level": 2
-    },
-    {
      "id": "others",
      "text": "Other tools for the toolbox",
-     "level": 2
-    },
-    {
-     "id": "footprint",
-     "text": "What a scan looks like from the target",
-     "level": 2
-    },
-    {
-     "id": "recipes",
-     "text": "Pipe recipes",
      "level": 2
     },
     {
@@ -6123,12 +6103,6 @@
      "cat": "net-port"
     },
     {
-     "id": "cmd-nmap",
-     "name": "nmap",
-     "sum": "Discover live hosts, scan their ports and optionally identify services, on networks you are authorized to test.",
-     "cat": "net-port"
-    },
-    {
      "id": "cmd-telnet",
      "name": "telnet",
      "sum": "A plain-text TCP client, used today to talk to a port by hand and read a banner; not for logins.",
@@ -6150,16 +6124,10 @@
    "items": [
     "ports-ex-who-owns-port-8000",
     "ports-ex-send-a-file-with-nc",
-    "ports-ex-parse-the-saved-scan",
     "ports-ex-refused-or-filtered",
     "ports-ex-break-it-on-purpose-then-fix-it",
-    "ports-ex-map-your-own-lan",
     "ports-ex-read-the-states",
-    "ports-ch-ports-and-scanning-checkpoint",
-    "ports-pr-lan-inventory-your-network-as-a-csv#0",
-    "ports-pr-lan-inventory-your-network-as-a-csv#1",
-    "ports-pr-lan-inventory-your-network-as-a-csv#2",
-    "ports-pr-lan-inventory-your-network-as-a-csv#3"
+    "ports-ch-ports-and-scanning-checkpoint"
    ]
   },
   {
@@ -6608,11 +6576,11 @@
   {
    "id": "capture",
    "num": 45,
-   "title": "Packet Capture",
-   "sub": "Record your own traffic with tcpdump and Wireshark, read it line by line, and filter it down to the packets you care about",
+   "title": "Packet Capture with tcpdump",
+   "sub": "Record your own traffic with tcpdump, read it line by line, and filter it down to the packets you care about",
    "part": "net",
    "section": "Seeing traffic",
-   "time": 65,
+   "time": 90,
    "level": "intermediate",
    "sections": [
     {
@@ -6646,11 +6614,6 @@
      "level": 2
     },
     {
-     "id": "wireshark",
-     "text": "Wireshark and tshark",
-     "level": 2
-    },
-    {
      "id": "metadata",
      "text": "Which process sent that packet?",
      "level": 2
@@ -6668,11 +6631,6 @@
     {
      "id": "practice",
      "text": "Practice",
-     "level": 2
-    },
-    {
-     "id": "real",
-     "text": "See it for real: one capture, three ways to read it",
      "level": 2
     },
     {
@@ -6698,24 +6656,6 @@
      "name": "tcpdump filters",
      "sum": "A cookbook of BPF capture filters for the questions you ask most often.",
      "cat": "net-capture"
-    },
-    {
-     "id": "cmd-tshark",
-     "name": "tshark",
-     "sum": "Wireshark's command-line packet analyzer: capture, decode, filter and print chosen fields, ready for pipes.",
-     "cat": "net-capture"
-    },
-    {
-     "id": "cmd-capinfos",
-     "name": "capinfos",
-     "sum": "Print a summary of a capture file: packet count, duration, size and data rate.",
-     "cat": "net-capture"
-    },
-    {
-     "id": "cmd-editcap",
-     "name": "editcap",
-     "sum": "Copy a capture file while cutting it: split into pieces, keep a packet range or a time window.",
-     "cat": "net-capture"
     }
    ],
    "items": [
@@ -6724,7 +6664,6 @@
     "capture-ex-which-names-did-i-look-up",
     "capture-ex-annotate-a-trace",
     "capture-ex-break-it-on-purpose-then-fix-it",
-    "capture-ex-from-pcap-to-a-ranked-list-with-tshark",
     "capture-ch-packet-capture-checkpoint",
     "capture-pr-trace-url-capture-one-request-end-to-end#0",
     "capture-pr-trace-url-capture-one-request-end-to-end#1",
@@ -6739,7 +6678,7 @@
    "sub": "Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector",
    "part": "net",
    "section": "Seeing traffic",
-   "time": 170,
+   "time": 145,
    "level": "intermediate",
    "sections": [
     {
@@ -6793,6 +6732,16 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: one capture, three ways to read it",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Glossary and next steps",
      "level": 2
@@ -6804,6 +6753,24 @@
      "name": "dumpcap",
      "sum": "Wireshark's capture engine: write packets to disk efficiently, with ring buffers for long captures.",
      "cat": "sec-pcap"
+    },
+    {
+     "id": "cmd-tshark",
+     "name": "tshark",
+     "sum": "Wireshark's command-line packet analyzer: capture, decode, filter and print chosen fields, ready for pipes.",
+     "cat": "net-capture"
+    },
+    {
+     "id": "cmd-capinfos",
+     "name": "capinfos",
+     "sum": "Print a summary of a capture file: packet count, duration, size and data rate.",
+     "cat": "net-capture"
+    },
+    {
+     "id": "cmd-editcap",
+     "name": "editcap",
+     "sum": "Copy a capture file while cutting it: split into pieces, keep a packet range or a time window.",
+     "cat": "net-capture"
     },
     {
      "id": "cmd-tshark-t-fields",
@@ -6835,6 +6802,7 @@
     "wireshark-ex-score-dns-names",
     "wireshark-ex-write-the-filters",
     "wireshark-ex-capture-your-own-dns",
+    "capture-ex-from-pcap-to-a-ranked-list-with-tshark",
     "wireshark-ex-lua-freezer-warning",
     "wireshark-ch-wireshark-checkpoint",
     "wireshark-pr-netwatch#0",
@@ -6851,9 +6819,14 @@
    "sub": "How scans work and what each reply means, host discovery, service and OS detection, NSE scripts, saving and comparing results, and how a scan looks to the defender",
    "part": "net",
    "section": "Seeing traffic",
-   "time": 100,
+   "time": 160,
    "level": "intermediate",
    "sections": [
+    {
+     "id": "ethics",
+     "text": "Scanning: rules first",
+     "level": 2
+    },
     {
      "id": "phases",
      "text": "What nmap does, in order",
@@ -6932,6 +6905,12 @@
    ],
    "cards": [
     {
+     "id": "cmd-nmap",
+     "name": "nmap",
+     "sum": "Discover live hosts, scan their ports and optionally identify services, on networks you are authorized to test.",
+     "cat": "net-port"
+    },
+    {
      "id": "cmd-nmap-sn",
      "name": "nmap -sn",
      "sum": "Find the live hosts on a network without scanning their ports (a \"ping scan\").",
@@ -6982,7 +6961,13 @@
     "nmap-ex-scan-size",
     "nmap-ex-diff-scans",
     "nmap-ex-who-has-445",
+    "ports-ex-parse-the-saved-scan",
+    "ports-ex-map-your-own-lan",
     "nmap-ch-nmap-checkpoint",
+    "ports-pr-lan-inventory-your-network-as-a-csv#0",
+    "ports-pr-lan-inventory-your-network-as-a-csv#1",
+    "ports-pr-lan-inventory-your-network-as-a-csv#2",
+    "ports-pr-lan-inventory-your-network-as-a-csv#3",
     "nmap-pr-exposure-report#0",
     "nmap-pr-exposure-report#1",
     "nmap-pr-exposure-report#2",
@@ -6999,7 +6984,7 @@
    "sub": "Log in, copy files and tunnel traffic to another machine over an encrypted channel, with keys instead of passwords",
    "part": "net",
    "section": "Connecting networks",
-   "time": 60,
+   "time": 90,
    "level": "core",
    "sections": [
     {
@@ -8958,10 +8943,10 @@
    "id": "js-basics",
    "num": 65,
    "title": "JavaScript Fundamentals",
-   "sub": "Values, types, operators, strings, arrays, objects and JSON, with the traps that catch Python programmers",
+   "sub": "Values, types, operators, strings, numbers, control flow and functions, with the traps that catch Python programmers",
    "part": "web",
    "section": "JavaScript and the browser",
-   "time": 120,
+   "time": 100,
    "level": "core",
    "sections": [
     {
@@ -9012,31 +8997,6 @@
     {
      "id": "functions",
      "text": "Functions",
-     "level": 2
-    },
-    {
-     "id": "arrays",
-     "text": "Arrays",
-     "level": 2
-    },
-    {
-     "id": "objects",
-     "text": "Objects",
-     "level": 2
-    },
-    {
-     "id": "json",
-     "text": "JSON",
-     "level": 2
-    },
-    {
-     "id": "dates",
-     "text": "Dates and Intl, briefly",
-     "level": 2
-    },
-    {
-     "id": "python",
-     "text": "Python and JavaScript side by side",
      "level": 2
     },
     {
@@ -9206,7 +9166,61 @@
      "name": "=> (arrow function)",
      "sum": "A compact function expression; with an expression body, its value is returned implicitly.",
      "cat": "web-js"
+    }
+   ],
+   "items": [
+    "js-basics-ex-node-in-your-terminal",
+    "js-basics-ex-predict-the-coercions",
+    "js-basics-ch-javascript-fundamentals-checkpoint"
+   ]
+  },
+  {
+   "id": "js-data",
+   "num": 66,
+   "title": "JavaScript Data: Arrays, Objects and JSON",
+   "sub": "Arrays and objects with their methods, JSON, dates, and JavaScript beside Python",
+   "part": "web",
+   "section": "JavaScript and the browser",
+   "time": 90,
+   "level": "core",
+   "sections": [
+    {
+     "id": "arrays",
+     "text": "Arrays",
+     "level": 2
     },
+    {
+     "id": "objects",
+     "text": "Objects",
+     "level": 2
+    },
+    {
+     "id": "json",
+     "text": "JSON",
+     "level": 2
+    },
+    {
+     "id": "dates",
+     "text": "Dates and Intl, briefly",
+     "level": 2
+    },
+    {
+     "id": "python",
+     "text": "Python and JavaScript side by side",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    }
+   ],
+   "cards": [
     {
      "id": "cmd-array-prototype-push",
      "name": "Array.prototype.push()",
@@ -9335,23 +9349,21 @@
     }
    ],
    "items": [
-    "js-basics-ex-node-in-your-terminal",
     "js-basics-ex-parse-a-csv-string-into-objects",
     "js-basics-ex-group-devices-by-type-with-reduce",
     "js-basics-ex-break-it-on-purpose-two-silent-bugs",
     "js-basics-ex-format-a-port-table-with-padstart",
-    "js-basics-ex-predict-the-coercions",
-    "js-basics-ch-javascript-fundamentals-checkpoint"
+    "js-data-ch-javascript-data-checkpoint"
    ]
   },
   {
    "id": "js-deeper",
-   "num": 66,
+   "num": 67,
    "title": "JavaScript in Depth",
-   "sub": "Closures, this, prototypes and classes, iterators, errors, modules, the event loop, promises, fetch and regular expressions",
+   "sub": "Closures, this, prototypes and classes, iterators, errors, modules and regular expressions",
    "part": "web",
    "section": "JavaScript and the browser",
-   "time": 150,
+   "time": 135,
    "level": "intermediate",
    "sections": [
     {
@@ -9392,26 +9404,6 @@
     {
      "id": "modules",
      "text": "Modules",
-     "level": 2
-    },
-    {
-     "id": "event-loop",
-     "text": "The event loop",
-     "level": 2
-    },
-    {
-     "id": "promises",
-     "text": "Promises",
-     "level": 2
-    },
-    {
-     "id": "async",
-     "text": "async and await",
-     "level": 2
-    },
-    {
-     "id": "fetch",
-     "text": "fetch in depth",
      "level": 2
     },
     {
@@ -9551,6 +9543,92 @@
      "cat": "web-js"
     },
     {
+     "id": "cmd-regexp",
+     "name": "RegExp",
+     "sum": "A regular expression object, written as a /pattern/flags literal or built with new RegExp(string, flags).",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-regexp-prototype-test",
+     "name": "RegExp.prototype.test()",
+     "sum": "Return true if the pattern matches somewhere in the string.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-string-prototype-match",
+     "name": "String.prototype.match()",
+     "sum": "Match a string against a regex: the first match with its groups, or every matched string with the g flag.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-string-prototype-matchall",
+     "name": "String.prototype.matchAll()",
+     "sum": "Return an iterator of every match object, with groups, for a global regex.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-js-replace-regexp",
+     "name": "String.prototype.replace() with a RegExp",
+     "sum": "Replace regex matches using a template with $1 and $<name>, or a function that computes each replacement.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-structuredclone",
+     "name": "structuredClone()",
+     "sum": "Make a deep copy of a value, preserving dates, Maps, Sets and circular references.",
+     "cat": "web-api"
+    }
+   ],
+   "items": [
+    "js-deeper-ex-a-class-with-private-fields-and-a-static-factory",
+    "js-deeper-ex-break-it-on-purpose-the-lost-this",
+    "js-deeper-ex-modules-over-http-and-why-file-fails",
+    "js-deeper-ch-javascript-in-depth-checkpoint"
+   ]
+  },
+  {
+   "id": "js-async",
+   "num": 68,
+   "title": "Asynchronous JavaScript: Promises and fetch",
+   "sub": "The event loop, promises, async and await, and fetch with status checks, timeouts and retries",
+   "part": "web",
+   "section": "JavaScript and the browser",
+   "time": 105,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "event-loop",
+     "text": "The event loop",
+     "level": 2
+    },
+    {
+     "id": "promises",
+     "text": "Promises",
+     "level": 2
+    },
+    {
+     "id": "async",
+     "text": "async and await",
+     "level": 2
+    },
+    {
+     "id": "fetch",
+     "text": "fetch in depth",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
      "id": "cmd-settimeout",
      "name": "setTimeout()",
      "sum": "Run a function once, as a task, after at least the given delay; clearTimeout cancels it.",
@@ -9633,57 +9711,18 @@
      "name": "AbortController",
      "sum": "Create a signal that can cancel fetch requests (and other abortable operations) on demand.",
      "cat": "web-api"
-    },
-    {
-     "id": "cmd-regexp",
-     "name": "RegExp",
-     "sum": "A regular expression object, written as a /pattern/flags literal or built with new RegExp(string, flags).",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-regexp-prototype-test",
-     "name": "RegExp.prototype.test()",
-     "sum": "Return true if the pattern matches somewhere in the string.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-string-prototype-match",
-     "name": "String.prototype.match()",
-     "sum": "Match a string against a regex: the first match with its groups, or every matched string with the g flag.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-string-prototype-matchall",
-     "name": "String.prototype.matchAll()",
-     "sum": "Return an iterator of every match object, with groups, for a global regex.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-js-replace-regexp",
-     "name": "String.prototype.replace() with a RegExp",
-     "sum": "Replace regex matches using a template with $1 and $<name>, or a function that computes each replacement.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-structuredclone",
-     "name": "structuredClone()",
-     "sum": "Make a deep copy of a value, preserving dates, Maps, Sets and circular references.",
-     "cat": "web-api"
     }
    ],
    "items": [
     "js-deeper-ex-fetch-in-parallel-with-promise-all",
     "js-deeper-ex-retry-fn-attempts-against-api-flaky",
     "js-deeper-ex-predict-the-order",
-    "js-deeper-ex-a-class-with-private-fields-and-a-static-factory",
-    "js-deeper-ex-break-it-on-purpose-the-lost-this",
-    "js-deeper-ex-modules-over-http-and-why-file-fails",
-    "js-deeper-ch-javascript-in-depth-checkpoint"
+    "js-async-ch-asynchronous-javascript-checkpoint"
    ]
   },
   {
    "id": "devtools",
-   "num": 67,
+   "num": 69,
    "title": "Browser DevTools",
    "sub": "Open the developer tools in Safari and Chrome, drive any page from the Console, read the Network waterfall, inspect storage, and debug JavaScript with breakpoints instead of guesses",
    "part": "web",
@@ -9887,7 +9926,7 @@
   },
   {
    "id": "dom",
-   "num": 68,
+   "num": 70,
    "title": "The DOM",
    "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
    "part": "web",
@@ -10156,7 +10195,7 @@
   },
   {
    "id": "cookies",
-   "num": 69,
+   "num": 71,
    "title": "Cookies, Tracking and Privacy",
    "sub": "What cookies are and how browsers and servers use them, who is reading them, and how tracking, profiling and prediction are built on top",
    "part": "web",
@@ -10269,7 +10308,7 @@
   },
   {
    "id": "xml",
-   "num": 70,
+   "num": 72,
    "title": "XML and Friends",
    "sub": "Read, query, build, validate and transform XML in the browser and in Terminal, and know when XML is the right format",
    "part": "web",
@@ -10439,12 +10478,12 @@
   },
   {
    "id": "node",
-   "num": 71,
+   "num": 73,
    "title": "Node.js",
-   "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files and processes, a web server from scratch, npm, Express and tests",
+   "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files, processes and npm packages",
    "part": "web",
    "section": "Data and services",
-   "time": 130,
+   "time": 100,
    "level": "intermediate",
    "sections": [
     {
@@ -10483,43 +10522,8 @@
      "level": 2
     },
     {
-     "id": "http-server",
-     "text": "A web server from scratch with node:http",
-     "level": 2
-    },
-    {
      "id": "npm",
      "text": "npm: packages, package.json and scripts",
-     "level": 2
-    },
-    {
-     "id": "express",
-     "text": "Express: routing and middleware",
-     "level": 2
-    },
-    {
-     "id": "env",
-     "text": "Configuration: environment variables and .env",
-     "level": 2
-    },
-    {
-     "id": "cors",
-     "text": "CORS from the server's side",
-     "level": 2
-    },
-    {
-     "id": "debug",
-     "text": "Debugging Node",
-     "level": 2
-    },
-    {
-     "id": "testing",
-     "text": "Testing with node:test, and fetch in Node",
-     "level": 2
-    },
-    {
-     "id": "node-modern-runtime",
-     "text": "TypeScript, databases and event streams",
      "level": 2
     },
     {
@@ -10672,24 +10676,6 @@
      "cat": "web-node"
     },
     {
-     "id": "cmd-http-createserver",
-     "name": "http.createServer()",
-     "sum": "Create an HTTP server that calls your handler with a request and a response object for every request.",
-     "cat": "web-node"
-    },
-    {
-     "id": "cmd-response-writehead",
-     "name": "response.writeHead()",
-     "sum": "Send the status line and headers of an HTTP response in one call.",
-     "cat": "web-node"
-    },
-    {
-     "id": "cmd-server-listen",
-     "name": "server.listen()",
-     "sum": "Bind a server to a port and address and start accepting connections.",
-     "cat": "web-node"
-    },
-    {
      "id": "cmd-npm-init",
      "name": "npm init",
      "sum": "Create a package.json for a new project (-y accepts every default).",
@@ -10726,15 +10712,102 @@
      "cat": "web-npm"
     },
     {
-     "id": "cmd-npm-run",
-     "name": "npm run",
-     "sum": "Run a named script from package.json with node_modules/.bin on PATH.",
-     "cat": "web-npm"
-    },
-    {
      "id": "cmd-npx",
      "name": "npx",
      "sum": "Run a command from a package: the project's local copy if installed, otherwise a temporary download.",
+     "cat": "web-npm"
+    }
+   ],
+   "items": [
+    "node-ex-the-core-of-a-top-talkers-tool",
+    "node-ex-top-js-in-a-zsh-pipeline",
+    "node-ch-node-js-checkpoint"
+   ]
+  },
+  {
+   "id": "node-servers",
+   "num": 74,
+   "title": "Building Servers with Node",
+   "sub": "A web server from scratch, then Express, configuration, CORS, debugging, tests and event streams",
+   "part": "web",
+   "section": "Data and services",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "http-server",
+     "text": "A web server from scratch with node:http",
+     "level": 2
+    },
+    {
+     "id": "express",
+     "text": "Express: routing and middleware",
+     "level": 2
+    },
+    {
+     "id": "env",
+     "text": "Configuration: environment variables and .env",
+     "level": 2
+    },
+    {
+     "id": "cors",
+     "text": "CORS from the server's side",
+     "level": 2
+    },
+    {
+     "id": "debug",
+     "text": "Debugging Node",
+     "level": 2
+    },
+    {
+     "id": "testing",
+     "text": "Testing with node:test, and fetch in Node",
+     "level": 2
+    },
+    {
+     "id": "node-modern-runtime",
+     "text": "TypeScript, databases and event streams",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Glossary and next steps",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-http-createserver",
+     "name": "http.createServer()",
+     "sum": "Create an HTTP server that calls your handler with a request and a response object for every request.",
+     "cat": "web-node"
+    },
+    {
+     "id": "cmd-response-writehead",
+     "name": "response.writeHead()",
+     "sum": "Send the status line and headers of an HTTP response in one call.",
+     "cat": "web-node"
+    },
+    {
+     "id": "cmd-server-listen",
+     "name": "server.listen()",
+     "sum": "Bind a server to a port and address and start accepting connections.",
+     "cat": "web-node"
+    },
+    {
+     "id": "cmd-npm-run",
+     "name": "npm run",
+     "sum": "Run a named script from package.json with node_modules/.bin on PATH.",
      "cat": "web-npm"
     },
     {
@@ -10817,23 +10890,21 @@
     }
    ],
    "items": [
-    "node-ex-the-core-of-a-top-talkers-tool",
-    "node-ex-top-js-in-a-zsh-pipeline",
     "node-ex-a-devices-api-on-node-http",
     "node-ex-port-it-to-express",
     "node-ex-break-it-forget-express-json",
     "node-ex-test-the-devices-api-with-node-test",
-    "node-ch-node-js-checkpoint"
+    "node-servers-ch-building-servers-checkpoint"
    ]
   },
   {
    "id": "apis",
-   "num": 72,
+   "num": 75,
    "title": "Web APIs",
    "sub": "Call REST APIs from curl, JavaScript and Python, read every status and header, authenticate safely, page, retry and rate-limit, and verify webhooks",
    "part": "web",
    "section": "Data and services",
-   "time": 120,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
@@ -10902,7 +10973,7 @@
   },
   {
    "id": "typescript",
-   "num": 73,
+   "num": 76,
    "title": "TypeScript: Types, Narrowing & Contracts",
    "sub": "Describe JavaScript values and check the boundary where real data enters.",
    "part": "web",
@@ -10984,7 +11055,7 @@
   },
   {
    "id": "react",
-   "num": 74,
+   "num": 77,
    "title": "React and JSX: Components, State & Effects",
    "sub": "Describe a UI from state and keep browser work at the edges.",
    "part": "web",
@@ -11061,12 +11132,12 @@
   },
   {
    "id": "servers",
-   "num": 75,
+   "num": 78,
    "title": "Server Basics",
    "sub": "Run servers on your Mac, look inside the request loop, keep services alive with launchd and systemd, read logs, and route requests with nginx",
    "part": "srv",
    "section": "Running services",
-   "time": 110,
+   "time": 100,
    "level": "intermediate",
    "sections": [
     {
@@ -11172,17 +11243,22 @@
   },
   {
    "id": "containers",
-   "num": 76,
+   "num": 79,
    "title": "Containers and Kubernetes from the Inside",
-   "sub": "Build a container by hand, stack images, set limits, and let a cluster look after the rest.",
+   "sub": "Build a container by hand, then with Docker. Stack images, set limits, and let a cluster look after the rest.",
    "part": "srv",
    "section": "Running services",
-   "time": 120,
+   "time": 100,
    "level": "intermediate",
    "sections": [
     {
      "id": "byhand",
      "text": "A container by hand",
+     "level": 2
+    },
+    {
+     "id": "containers",
+     "text": "Docker: your first container",
      "level": 2
     },
     {
@@ -11227,7 +11303,7 @@
     },
     {
      "id": "real",
-     "text": "See it for real: look into an image",
+     "text": "See it for real: look into a container and an image",
      "level": 2
     },
     {
@@ -11236,7 +11312,14 @@
      "level": 2
     }
    ],
-   "cards": [],
+   "cards": [
+    {
+     "id": "cmd-docker",
+     "name": "docker",
+     "sum": "Build container images and run, inspect, log and stop containers.",
+     "cat": "srv-ctr"
+    }
+   ],
    "items": [
     "cont-ex-sched",
     "cont-check",
@@ -11247,12 +11330,12 @@
   },
   {
    "id": "cloud",
-   "num": 77,
+   "num": 80,
    "title": "Cloud Computing",
    "sub": "Choose between VMs, containers and functions, plan a VPC, lock down access with IAM, describe it all as code and keep the bill under control",
    "part": "srv",
    "section": "Running services",
-   "time": 130,
+   "time": 65,
    "level": "intermediate",
    "sections": [
     {
@@ -11302,7 +11385,7 @@
     },
     {
      "id": "real",
-     "text": "See it for real: a container on your own machine",
+     "text": "See it for real: the cloud from your terminal",
      "level": 2
     },
     {
@@ -11312,12 +11395,6 @@
     }
    ],
    "cards": [
-    {
-     "id": "cmd-docker",
-     "name": "docker",
-     "sum": "Build container images and run, inspect, log and stop containers.",
-     "cat": "srv-ctr"
-    },
     {
      "id": "cmd-aws",
      "name": "aws",
@@ -11338,12 +11415,12 @@
   },
   {
    "id": "terraform",
-   "num": 78,
+   "num": 81,
    "title": "Terraform and OpenTofu: Infrastructure as Code",
    "sub": "Model desired infrastructure, inspect the graph and read plans before applying.",
    "part": "srv",
    "section": "Running services",
-   "time": 110,
+   "time": 90,
    "level": "intermediate",
    "sections": [
     {
@@ -11427,7 +11504,7 @@
   },
   {
    "id": "distributed",
-   "num": 79,
+   "num": 82,
    "title": "Distributed Systems: Agreeing Without a Clock",
    "sub": "Order, copies, majorities and gossip: dependable results from machines that fail.",
    "part": "srv",
@@ -11509,12 +11586,12 @@
   },
   {
    "id": "reliability",
-   "num": 80,
+   "num": 83,
    "title": "Reliability: Keep Small Problems Small",
    "sub": "Error budgets, percentiles, overload, retries, traces and planned accidents.",
    "part": "srv",
    "section": "Systems at scale",
-   "time": 105,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
@@ -11591,7 +11668,7 @@
   },
   {
    "id": "ml",
-   "num": 81,
+   "num": 84,
    "title": "Machine Learning Fundamentals",
    "sub": "Train a small model and evaluate it on data it did not see.",
    "part": "mlearn",
@@ -11667,7 +11744,7 @@
   },
   {
    "id": "ml-linear",
-   "num": 82,
+   "num": 85,
    "title": "Linear Models from Scratch",
    "sub": "One idea, a weighted sum, from the first artificial neuron to the last layer of a language model.",
    "part": "mlearn",
@@ -11728,7 +11805,7 @@
   },
   {
    "id": "ml-trees",
-   "num": 83,
+   "num": 86,
    "title": "Trees, Forests and Boosting",
    "sub": "Learn a list of questions from examples, then let hundreds of such lists vote.",
    "part": "mlearn",
@@ -11790,7 +11867,7 @@
   },
   {
    "id": "ml-unsup",
-   "num": 84,
+   "num": 87,
    "title": "Clusters, Components and Links",
    "sub": "Find structure in data without labels, and learn how to doubt what you find.",
    "part": "mlearn",
@@ -11852,7 +11929,7 @@
   },
   {
    "id": "opencv",
-   "num": 85,
+   "num": 88,
    "title": "Computer Vision with OpenCV",
    "sub": "Follow an image from pixel values through masks and features.",
    "part": "mlearn",
@@ -11933,7 +12010,7 @@
   },
   {
    "id": "ml-neural",
-   "num": 86,
+   "num": 89,
    "title": "Neural Networks from Scratch",
    "sub": "Train a network live, write backpropagation yourself, and draw digits for one that runs in this page.",
    "part": "mlearn",
@@ -11993,7 +12070,7 @@
   },
   {
    "id": "ai-foundations",
-   "num": 87,
+   "num": 90,
    "title": "AI Foundations: Models, Tokens and Weights",
    "sub": "Train a tiny predictor, trace attention, sample the next token and size a local model.",
    "part": "ai",
@@ -12081,7 +12158,7 @@
   },
   {
    "id": "ai-transformer",
-   "num": 88,
+   "num": 91,
    "title": "Inside a Transformer",
    "sub": "Open a working language model in this page: tokens, attention, layers, and how it learned.",
    "part": "ai",
@@ -12154,7 +12231,7 @@
   },
   {
    "id": "ai-train",
-   "num": 89,
+   "num": 92,
    "title": "Training and Fine-Tuning",
    "sub": "From raw text to an assistant, and a real fine-tuning run that fits on a laptop.",
    "part": "ai",
@@ -12229,7 +12306,7 @@
   },
   {
    "id": "ai-inference",
-   "num": 90,
+   "num": 93,
    "title": "Running Models: Memory, Speed and Cost",
    "sub": "Predict whether a model fits and how fast it can be, then measure it on your own machine.",
    "part": "ai",
@@ -12299,7 +12376,7 @@
   },
   {
    "id": "ai-images",
-   "num": 91,
+   "num": 94,
    "title": "Images from Noise: Diffusion and Vision",
    "sub": "Watch a diffusion model work in a world of two-pixel pictures, then scale the idea up.",
    "part": "ai",
@@ -12361,7 +12438,7 @@
   },
   {
    "id": "ai-apis",
-   "num": 92,
+   "num": 95,
    "title": "AI APIs: Requests, Streams and Gateways",
    "sub": "Put a controlled application boundary around model requests.",
    "part": "ai",
@@ -12433,7 +12510,7 @@
   },
   {
    "id": "ai-context",
-   "num": 93,
+   "num": 96,
    "title": "Prompts, Structured Output and Context",
    "sub": "Give a model what a new colleague would need, get output a program can use, and test it.",
    "part": "ai",
@@ -12499,7 +12576,7 @@
   },
   {
    "id": "ai-rag",
-   "num": 94,
+   "num": 97,
    "title": "Retrieval: Answer from Your Own Documents",
    "sub": "Find the passage that answers the question, prove that you found it, and know when there is none.",
    "part": "ai",
@@ -12575,7 +12652,7 @@
   },
   {
    "id": "ai-agents",
-   "num": 95,
+   "num": 98,
    "title": "AI Agents: Loops, Tools, Memory and Policy",
    "sub": "Run an agent loop with explicit capabilities and stopping rules.",
    "part": "ai",
@@ -12657,7 +12734,7 @@
   },
   {
    "id": "ai-mcp",
-   "num": 96,
+   "num": 99,
    "title": "MCP: Give a Model Your Tools",
    "sub": "Write a tool server by hand, then with the official package, and design tools a model can use.",
    "part": "ai",
@@ -12722,7 +12799,7 @@
   },
   {
    "id": "ai-systems",
-   "num": 97,
+   "num": 100,
    "title": "AI Systems: Runtimes, Harnesses and Evaluation",
    "sub": "Coordinate agents while preserving limits, authority and evidence.",
    "part": "ai",
@@ -12814,7 +12891,7 @@
   },
   {
    "id": "ai-evals",
-   "num": 98,
+   "num": 101,
    "title": "Evaluating AI: Is It Good, Is It Better?",
    "sub": "Turn “looks better” into a number, and know how far to trust that number.",
    "part": "ai",
@@ -12889,7 +12966,7 @@
   },
   {
    "id": "ai-security",
-   "num": 99,
+   "num": 102,
    "title": "Attacking and Defending AI Systems",
    "sub": "Fool an assistant with one mail, then build it so that being fooled does no harm.",
    "part": "ai",
@@ -12964,7 +13041,7 @@
   },
   {
    "id": "crypto",
-   "num": 100,
+   "num": 103,
    "title": "Cryptography Foundations",
    "sub": "What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable \"random\" numbers break everything, and what cryptography costs",
    "part": "cry",
@@ -13024,7 +13101,7 @@
   },
   {
    "id": "crypto-classical",
-   "num": 101,
+   "num": 104,
    "title": "Classical Ciphers",
    "sub": "Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication",
    "part": "cry",
@@ -13087,7 +13164,7 @@
   },
   {
    "id": "crypto-hashing",
-   "num": 102,
+   "num": 105,
    "title": "Hashing and MACs",
    "sub": "What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder",
    "part": "cry",
@@ -13148,7 +13225,7 @@
   },
   {
    "id": "crypto-collisions",
-   "num": 103,
+   "num": 106,
    "title": "Hash Collisions",
    "sub": "What \"MD5 and SHA-1 are broken\" means in bytes: verify a real collision, watch two hash states converge, and turn one changed byte into two PNGs or PDFs that show different things with one MD5",
    "part": "cry",
@@ -13205,7 +13282,7 @@
   },
   {
    "id": "crypto-symmetric",
-   "num": 104,
+   "num": 107,
    "title": "Symmetric Encryption",
    "sub": "DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs",
    "part": "cry",
@@ -13269,7 +13346,7 @@
   },
   {
    "id": "crypto-asymmetric",
-   "num": 105,
+   "num": 108,
    "title": "Asymmetric Cryptography",
    "sub": "Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves and hybrid encryption",
    "part": "cry",
@@ -13340,7 +13417,7 @@
   },
   {
    "id": "crypto-signatures",
-   "num": 106,
+   "num": 109,
    "title": "Digital Signatures",
    "sub": "What a signature proves and does not prove, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks private keys, signatures on a Mac, and the pitfalls of trusting the wrong key",
    "part": "cry",
@@ -13406,7 +13483,7 @@
   },
   {
    "id": "crypto-pki",
-   "num": 107,
+   "num": 110,
    "title": "Digital Certificates and PKI",
    "sub": "Binding keys to names: the anatomy of an X.509 certificate, chains of trust, trust stores, issuing and revoking certificates, how the system has failed and how it is guarded, key storage in hardware, and a private CA of your own",
    "part": "cry",
@@ -13507,7 +13584,7 @@
   },
   {
    "id": "tls",
-   "num": 108,
+   "num": 111,
    "title": "TLS: Encryption in Transit",
    "sub": "The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac",
    "part": "cry",
@@ -13575,7 +13652,7 @@
   },
   {
    "id": "ipsec",
-   "num": 109,
+   "num": 112,
    "title": "IPsec in Depth",
    "sub": "Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, configuration on strongSwan and Cisco, and troubleshooting",
    "part": "cry",
@@ -13660,7 +13737,7 @@
   },
   {
    "id": "sec-privacy",
-   "num": 110,
+   "num": 113,
    "title": "Private Messages and Hidden Paths",
    "sub": "From the ratchet in your messenger to Tor and mix networks: hiding what is said, and that it was said.",
    "part": "cry",
@@ -13727,7 +13804,7 @@
   },
   {
    "id": "crypto-modern",
-   "num": 111,
+   "num": 114,
    "title": "Modern Cryptography: Post-Quantum, Shares and Proofs",
    "sub": "Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.",
    "part": "cry",
@@ -13804,7 +13881,7 @@
   },
   {
    "id": "blockchain",
-   "num": 112,
+   "num": 115,
    "title": "Blockchain",
    "sub": "Build a hash chain, a Merkle tree and a miner; see how keys, addresses and signed transactions work; and learn how blockchains fail and when they are the right tool",
    "part": "cry",
@@ -13878,7 +13955,7 @@
   },
   {
    "id": "sec-threat",
-   "num": 113,
+   "num": 116,
    "title": "Threat Modelling: Think Before You Build",
    "sub": "Draw a system, walk round it with six nasty questions, and decide what to fix first.",
    "part": "sec",
@@ -13948,7 +14025,7 @@
   },
   {
    "id": "netsec",
-   "num": 114,
+   "num": 117,
    "title": "Network Security Fundamentals",
    "sub": "Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes",
    "part": "sec",
@@ -14016,7 +14093,7 @@
   },
   {
    "id": "sec-identity",
-   "num": 115,
+   "num": 118,
    "title": "Authentication: Passwords, Passkeys and Tickets",
    "sub": "Prove who you are without handing over a secret, and keep the way back in as strong as the front door.",
    "part": "sec",
@@ -14094,7 +14171,7 @@
   },
   {
    "id": "sec-access",
-   "num": 116,
+   "num": 119,
    "title": "Authorisation and Sessions",
    "sub": "Check what somebody may do every single time, and hand out access that you can take back.",
    "part": "sec",
@@ -14151,7 +14228,7 @@
   },
   {
    "id": "sec-web",
-   "num": 117,
+   "num": 120,
    "title": "The Browser’s Defences",
    "sub": "Headers, attributes and habits that make the classic web attacks fail, each tried out in a lab.",
    "part": "sec",
@@ -14244,7 +14321,7 @@
   },
   {
    "id": "sec-memory",
-   "num": 118,
+   "num": 121,
    "title": "Memory Safety: Thirty-Eight Years of One Bug",
    "sub": "Play every round of the arms race between overflows and defences, down to the processor.",
    "part": "sec",
@@ -14321,7 +14398,7 @@
   },
   {
    "id": "sec-sandbox",
-   "num": 119,
+   "num": 122,
    "title": "Sandboxes: Make a Break-In Boring",
    "sub": "Take away everything a program does not need, so that taking it over is worth little.",
    "part": "sec",
@@ -14396,7 +14473,7 @@
   },
   {
    "id": "sec-supply",
-   "num": 120,
+   "num": 123,
    "title": "The Software Supply Chain",
    "sub": "Most of your program was written by strangers. Take in less, check it, and prove what you ship.",
    "part": "sec",
@@ -14471,7 +14548,7 @@
   },
   {
    "id": "sec-files",
-   "num": 121,
+   "num": 124,
    "title": "Strange Files: Polyglots, Mocks and Bombs",
    "sub": "Build a file that is two files, let real parsers open it, and design a check it cannot pass.",
    "part": "sec",
@@ -14551,7 +14628,7 @@
   },
   {
    "id": "sec-detect",
-   "num": 122,
+   "num": 125,
    "title": "Detection: Notice in Time",
    "sub": "Write rules that find three hidden attackers in an ordinary day without crying wolf.",
    "part": "sec",
@@ -14626,7 +14703,7 @@
   },
   {
    "id": "defend",
-   "num": 123,
+   "num": 126,
    "title": "Defending Your Mac and Servers",
    "sub": "Read an attack stage by stage, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
    "part": "sec",
@@ -14733,7 +14810,7 @@
   },
   {
    "id": "rf-physics",
-   "num": 124,
+   "num": 127,
    "title": "Radio from the Ground Up: Waves, Decibels and Link Budgets",
    "sub": "Work out whether a signal should be there: wavelength, dBm, antennas, path loss, noise, interference and the ways bits ride on a wave",
    "part": "rf",
@@ -14818,7 +14895,7 @@
   },
   {
    "id": "sdr-basics",
-   "num": 125,
+   "num": 128,
    "title": "SDR Fundamentals: RTL-SDR V3 and IQ Samples",
    "sub": "Turn raw receiver bytes into complex samples, find a tone, choose a sample rate, and recognise an alias",
    "part": "rf",
@@ -14936,7 +15013,7 @@
   },
   {
    "id": "sdr-signals",
-   "num": 126,
+   "num": 129,
    "title": "Signals and Line Codes: From Samples to Bits",
    "sub": "Demodulate OOK and FSK, find the timing, undo PWM, PPM and Manchester, and work out the frame format and checksum of an unknown sensor",
    "part": "rf",
@@ -15018,7 +15095,7 @@
   },
   {
    "id": "sdr-decode",
-   "num": 127,
+   "num": 130,
    "title": "RF Decoding and Spectrum Measurements",
    "sub": "Follow FM stereo, decode and check aircraft positions, clean sensor data, measure drift against receiver error, and report what the evidence supports",
    "part": "rf",
@@ -15114,7 +15191,7 @@
   },
   {
    "id": "wifi",
-   "num": 128,
+   "num": 131,
    "title": "Wi-Fi: 802.11 and Its Security",
    "sub": "Frames and Frame Control, joining a network, the WPA2 four-way handshake and CCMP, WPA3 (SAE, PMF, OWE), 802.1X, and a real capture to open in Wireshark and a hex viewer",
    "part": "rf",
@@ -15193,7 +15270,7 @@
   },
   {
    "id": "rfdev-alfa",
-   "num": 129,
+   "num": 132,
    "title": "Know Your Wi-Fi Adapter: Alfa AWUS036AXML",
    "sub": "Take a Wi-Fi 6E adapter apart: radio, link rates, channels, USB identity and declared modes, and tell a claim from a proven capability",
    "part": "rf",
@@ -15321,7 +15398,7 @@
   },
   {
    "id": "rfdev-stack",
-   "num": 130,
+   "num": 133,
    "title": "Firmware, Drivers and the Kernel: From USB Plug to Packet",
    "sub": "Follow a radio device through driver matching, firmware loading, mac80211, nl80211 and the programs on top, and find the first step that failed",
    "part": "rf",
@@ -15425,7 +15502,7 @@
   },
   {
    "id": "rfdev-wifimon",
-   "num": 131,
+   "num": 134,
    "title": "Capture, Monitor Mode and Injection: Capabilities and Limits",
    "sub": "Read a beacon capture as an instrument reading, test what an adapter really does on your kernel, and write claims that survive review",
    "part": "rf",
@@ -15534,7 +15611,7 @@
   },
   {
    "id": "ble",
-   "num": 132,
+   "num": 135,
    "title": "Bluetooth and Bluetooth Low Energy",
    "sub": "The BLE radio and stack, advertising, connections and hopping, GATT and ATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer",
    "part": "rf",
@@ -15624,7 +15701,7 @@
   },
   {
    "id": "lowpower",
-   "num": 133,
+   "num": 136,
    "title": "Zigbee, Thread and Matter",
    "sub": "The 802.15.4 radio and its mesh protocols, and Matter: frames, joining, keys, AES-CCM message protection and replay defence, with three captures to open in Wireshark and a script that decrypts, tampers and detects replay",
    "part": "rf",
@@ -15699,7 +15776,7 @@
   },
   {
    "id": "lora",
-   "num": 134,
+   "num": 137,
    "title": "LoRa and LoRaWAN",
    "sub": "Long-range low-power radio: what LoRa and LoRaWAN each provide, the join and its derived keys, MIC and payload encryption, frame counters and replay, with a capture to open in Wireshark and a script that verifies it",
    "part": "rf",
@@ -15767,7 +15844,7 @@
   },
   {
    "id": "rfdev-nrf",
-   "num": 135,
+   "num": 138,
    "title": "Firmware on the nRF52840 Dongle: Flash, Boot and Sniff",
    "sub": "See how a radio chip boots, read a firmware image, follow an update over USB, and use the dongle as a Bluetooth or 802.15.4 sniffer",
    "part": "rf",
@@ -15872,7 +15949,7 @@
   },
   {
    "id": "wltest",
-   "num": 136,
+   "num": 139,
    "title": "Testing Wireless Security",
    "sub": "A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up and judge findings",
    "part": "rf",
@@ -15945,7 +16022,7 @@
   },
   {
    "id": "rf-capstone",
-   "num": 137,
+   "num": 140,
    "title": "RF Capstone: Scope, Evidence and a Wireless Report",
    "sub": "Combine three instruments, keep to the asset list, separate findings from guesses, and write a report that can be repeated",
    "part": "rf",
@@ -16027,7 +16104,7 @@
   },
   {
    "id": "hack-rules",
-   "num": 138,
+   "num": 141,
    "title": "Rules, Law and Your Lab",
    "sub": "Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac",
    "part": "hack",
@@ -16092,7 +16169,7 @@
   },
   {
    "id": "hack-osint",
-   "num": 139,
+   "num": 142,
    "title": "OSINT and Passive Reconnaissance",
    "sub": "Registry and routing data, certificate transparency, search engines and scanners, leaked secrets and metadata, and what a stranger already knows about you",
    "part": "hack",
@@ -16169,7 +16246,7 @@
   },
   {
    "id": "hack-dns",
-   "num": 140,
+   "num": 143,
    "title": "DNS Through an Attacker's Eyes",
    "sub": "What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email",
    "part": "hack",
@@ -16257,7 +16334,7 @@
   },
   {
    "id": "hack-enum",
-   "num": 141,
+   "num": 144,
    "title": "Active Reconnaissance",
    "sub": "Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender's logs",
    "part": "hack",
@@ -16333,7 +16410,7 @@
   },
   {
    "id": "hack-physical",
-   "num": 142,
+   "num": 145,
    "title": "Physical and Local Access",
    "sub": "Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process",
    "part": "hack",
@@ -16392,11 +16469,11 @@
   },
   {
    "id": "hack-ssh",
-   "num": 143,
+   "num": 146,
    "title": "SSH, Attack, Pivot, Defend",
    "sub": "Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist",
    "part": "hack",
-   "time": 100,
+   "time": 90,
    "level": "intermediate",
    "sections": [
     {
@@ -16461,7 +16538,7 @@
   },
   {
    "id": "hack-spoof",
-   "num": 144,
+   "num": 147,
    "title": "Spoofing and Man-in-the-Middle",
    "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
    "part": "hack",
@@ -16512,11 +16589,11 @@
   },
   {
    "id": "hack-web",
-   "num": 145,
+   "num": 148,
    "title": "Web and API Attacks",
-   "sub": "SQL injection as text, not magic, a recap of XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
+   "sub": "SQL injection as text, not magic, a short return to XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
    "part": "hack",
-   "time": 110,
+   "time": 120,
    "level": "intermediate",
    "sections": [
     {
@@ -16578,7 +16655,7 @@
   },
   {
    "id": "hack-priv",
-   "num": 146,
+   "num": 149,
    "title": "Privilege Escalation",
    "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, risky container flags, over-broad cloud IAM policies, and local credential hunting, lateral movement and persistence on your own scope",
    "part": "hack",
@@ -16660,7 +16737,7 @@
   },
   {
    "id": "hack-blue",
-   "num": 147,
+   "num": 150,
    "title": "Defence and Reporting",
    "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
    "part": "hack",
@@ -16712,7 +16789,7 @@
   },
   {
    "id": "itp-intro",
-   "num": 148,
+   "num": 151,
    "title": "Field Projects: How They Work",
    "sub": "Thirteen real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report",
    "part": "field",
@@ -16757,7 +16834,7 @@
   },
   {
    "id": "httpclient",
-   "num": 149,
+   "num": 152,
    "title": "Web Studio: HTTP, Site Explorer & Network",
    "sub": "Send and read requests, keep them in shareable collections with safe secrets, read the connection and the certificate, map a site from what it publishes, and look up what a name or an address is: the three modes of iTERMiNAL’s HTTP client, and the real work each is for",
    "part": "field",
@@ -16853,7 +16930,7 @@
   },
   {
    "id": "itp-magic",
-   "num": 150,
+   "num": 153,
    "title": "P01: What Is Really on This USB Stick?",
    "sub": "Identify files by their bytes, not their names; find a file hidden inside another; read a file’s shape as a picture; repair a damaged PNG from its own CRC; and read the names a folder remembers after the files are gone",
    "part": "field",
@@ -16917,7 +16994,7 @@
   },
   {
    "id": "itp-cert",
-   "num": 151,
+   "num": 154,
    "title": "P02: Why Does This HTTPS Connection Fail?",
    "sub": "Build a private CA, serve one good and five broken certificates on localhost, read them as DER, and say exactly which check fails, why two tools word it differently, and what the fix on the server is; without ever turning a check off",
    "part": "field",
@@ -16974,7 +17051,7 @@
   },
   {
    "id": "itp-pcap",
-   "num": 152,
+   "num": 155,
    "title": "P03: What Happened on the Wire?",
    "sub": "Read a short capture field by field and byte by byte: the pcap and pcapng containers, Ethernet, IPv4, UDP, DNS and TCP, the timing of each phase, and the IPv4 checksum worked by hand",
    "part": "field",
@@ -17027,7 +17104,7 @@
   },
   {
    "id": "itp-binary",
-   "num": 153,
+   "num": 156,
    "title": "P04: What Will This Program Load and Do?",
    "sub": "Read ELF, Mach-O and PE files without running them: what each will load, which sections are code and which are data, where something is packed, what an ad-hoc signature proves, and what mangled names reveal; then find what a tampered copy changes",
    "part": "field",
@@ -17080,7 +17157,7 @@
   },
   {
    "id": "itp-decode",
-   "num": 154,
+   "num": 157,
    "title": "P05: What Does This Phishing Kit Hide?",
    "sub": "Read a phishing email as a mail server, its link as a browser, and its attachment as its author hoped nobody would: authentication results, a user-info and Punycode trick, four layers of encoding, a single-byte XOR, and a JWT signed with the kit’s own secret",
    "part": "field",
@@ -17137,7 +17214,7 @@
   },
   {
    "id": "itp-inventory",
-   "num": 155,
+   "num": 158,
    "title": "P06: What Is Listening, and Who Can Reach It?",
    "sub": "List every listening port on your own Mac, containers and lab hosts, read its bind address as a reach, compare what is with what should be, and fix the gaps; with an optional Proxmox layer",
    "part": "field",
@@ -17190,7 +17267,7 @@
   },
   {
    "id": "itp-tunnels",
-   "num": 156,
+   "num": 159,
    "title": "P07: How Do I Reach the Machine I Cannot Reach?",
    "sub": "Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg",
    "part": "field",
@@ -17253,7 +17330,7 @@
   },
   {
    "id": "itp-api",
-   "num": 157,
+   "num": 160,
    "title": "P08: Make the Terminal Do the Boring Part",
    "sub": "Drive iTERMiNAL from a dependency-free Python client over its local socket API, record its events, write a browser smoke test, and account for every lock that keeps the API safe",
    "part": "field",
@@ -17311,7 +17388,7 @@
   },
   {
    "id": "itp-extract",
-   "num": 158,
+   "num": 161,
    "title": "P09: Get the Data Out of the Page",
    "sub": "Extract a catalogue from a lab bookshop on your own Mac: read robots.txt and the sitemap, select fields with CSS and XPath, prefer structured data, crawl within stated bounds, and deliver a checked table",
    "part": "field",
@@ -17364,7 +17441,7 @@
   },
   {
    "id": "itp-triage",
-   "num": 159,
+   "num": 162,
    "title": "P10: Something Is Wrong on This Machine",
    "sub": "Work a two-part incident from start to finish: a password spray that succeeded, read from a synthetic sshd log, and a PATH hijack rebuilt safely in your own lab account; preserve, scope, contain, recover and report",
    "part": "field",
@@ -17422,7 +17499,7 @@
   },
   {
    "id": "itp-site",
-   "num": 160,
+   "num": 163,
    "title": "P11: Who Changed This Website, and What?",
    "sub": "A shop that works perfectly and steals cards: compare it with its release, find the time zone nobody remembers, and count exactly who has to be told",
    "part": "field",
@@ -17481,7 +17558,7 @@
   },
   {
    "id": "itp-phone",
-   "num": 161,
+   "num": 164,
    "title": "P12: What Does This Phone Still Remember?",
    "sub": "A message database from a drowned phone: the last evening that hides in a second file, times from three calendars, and a deleted message that is still there",
    "part": "field",
@@ -17534,7 +17611,7 @@
   },
   {
    "id": "itp-slow",
-   "num": 162,
+   "num": 165,
    "title": "P13: Why Is This Page So Slow?",
    "sub": "Six pages with the same symptom and six different illnesses: split each request into its phases, measure often enough, and find the treatment that fits",
    "part": "field",
@@ -17591,7 +17668,7 @@
   },
   {
    "id": "pr-map",
-   "num": 163,
+   "num": 166,
    "title": "Projects: Find Yours",
    "sub": "Every project in the book in one place, fourteen large ones, and how to bring one to the end.",
    "part": "proj",
@@ -17637,7 +17714,7 @@
   },
   {
    "id": "pr-backup",
-   "num": 164,
+   "num": 167,
    "title": "B01: A Backup You Have Tested",
    "sub": "Encrypted copies in two places, every day by themselves, with a restore test that proves they work.",
    "part": "proj",
@@ -17719,7 +17796,7 @@
   },
   {
    "id": "pr-game",
-   "num": 165,
+   "num": 168,
    "title": "B02: A Game in the Browser",
    "sub": "Three hundred lines, no library: a ship, drifting rocks, sound from nothing, and tests that play by themselves.",
    "part": "proj",
@@ -17812,7 +17889,7 @@
   },
   {
    "id": "pr-dns",
-   "num": 166,
+   "num": 169,
    "title": "B03: A DNS Server That Says No",
    "sub": "Block advertising for the whole home, name your own devices and encrypt the rest, in two hundred lines.",
    "part": "proj",
@@ -17890,7 +17967,7 @@
   },
   {
    "id": "pr-search",
-   "num": 167,
+   "num": 170,
    "title": "B04: A Search Engine for Your Notes",
    "sub": "An index, a formula from 1994, and twenty questions that tell you whether it is any good.",
    "part": "proj",
@@ -17972,7 +18049,7 @@
   },
   {
    "id": "pr-climate",
-   "num": 168,
+   "num": 171,
    "title": "B05: One Question, Real Data",
    "sub": "Two hundred years of thermometer readings, one honest number, and a picture that needs no words.",
    "part": "proj",
@@ -18049,7 +18126,7 @@
   },
   {
    "id": "pr-kv",
-   "num": 169,
+   "num": 172,
    "title": "B06: A Database That Survives the Plug",
    "sub": "Log, tables, tombstones and merging: a small store that is tested with 121 power cuts.",
    "part": "proj",
@@ -18131,7 +18208,7 @@
   },
   {
    "id": "pr-digits",
-   "num": 170,
+   "num": 173,
    "title": "B07: Teach a Page to Read Digits",
    "sub": "Train a small network, pack it into one byte per number, and let it read what a finger draws.",
    "part": "proj",
@@ -18199,7 +18276,7 @@
   },
   {
    "id": "pr-agent",
-   "num": 171,
+   "num": 174,
    "title": "B08: An Assistant on a Leash",
    "sub": "A helper on your own computer that reads freely, asks before it changes anything, and cannot be talked into sending your data away.",
    "part": "proj",
@@ -18271,7 +18348,7 @@
   },
   {
    "id": "pr-watch",
-   "num": 172,
+   "num": 175,
    "title": "B09: Watch Your Own Systems",
    "sub": "Prometheus, Grafana, an exporter of your own, and alarms that are tested before they wake anybody.",
    "part": "proj",
@@ -18344,7 +18421,7 @@
   },
   {
    "id": "pr-ca",
-   "num": 173,
+   "num": 176,
    "title": "B10: Two Services That Trust Nobody",
    "sub": "Your own certificate authority, papers on both sides, and certificates that renew themselves every hour.",
    "part": "proj",
@@ -18417,7 +18494,7 @@
   },
   {
    "id": "pr-siem",
-   "num": 174,
+   "num": 177,
    "title": "B11: A Detective’s Desk",
    "sub": "Eight hours of traffic, three intruders: find them with SQL, then build the desk that finds the next ones.",
    "part": "proj",
@@ -18493,7 +18570,7 @@
   },
   {
    "id": "pr-poster",
-   "num": 175,
+   "num": 178,
    "title": "B12: Draw a File",
    "sub": "A program that turns any PNG, GIF, WAV, ZIP or ELF file into a poster, and finds what stands behind its end.",
    "part": "proj",
@@ -18560,7 +18637,7 @@
   },
   {
    "id": "pr-chat",
-   "num": 176,
+   "num": 179,
    "title": "B13: Chat from Scratch",
    "sub": "A chat for your home, with a WebSocket server written by hand and tested by a client that breaks the rules.",
    "part": "proj",
@@ -18633,7 +18710,7 @@
   },
   {
    "id": "pr-ship",
-   "num": 177,
+   "num": 180,
    "title": "B14: Ship It",
    "sub": "Build, check, open in a browser, publish: an assembly line that puts your projects on the internet and lets nothing broken through.",
    "part": "proj",
@@ -18706,7 +18783,7 @@
   },
   {
    "id": "capstone",
-   "num": 178,
+   "num": 181,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -18802,7 +18879,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 179,
+   "num": 182,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -18884,7 +18961,7 @@
   },
   {
    "id": "next",
-   "num": 180,
+   "num": 183,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -18971,7 +19048,7 @@
   },
   {
    "id": "cheats",
-   "num": 181,
+   "num": 184,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables: shell, networking, HTTP, Python, git, the web, SQL, containers, certificates, regular expressions and AI",
    "part": "ref",
@@ -19104,7 +19181,7 @@
   },
   {
    "id": "cisco",
-   "num": 182,
+   "num": 185,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -19624,7 +19701,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 183,
+   "num": 186,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -19701,7 +19778,7 @@
   },
   {
    "id": "posters",
-   "num": 184,
+   "num": 187,
    "title": "Poster Gallery: File Formats",
    "sub": "126 file formats, drawn byte by byte by Ange Albertini.",
    "part": "ref",
@@ -19731,7 +19808,7 @@
   },
   {
    "id": "fixes",
-   "num": 185,
+   "num": 188,
    "title": "Common Mac Errors and Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",
@@ -19944,6 +20021,142 @@
   "hack-identity/next": "sec-identity/glossary-and-next-steps",
   "hack-modern/oauth": "sec-access/redirect-uri",
   "hack-modern/supply": "sec-supply/less",
-  "hack-modern/packages": "sec-supply/packages"
+  "hack-modern/packages": "sec-supply/packages",
+  "cloud/containers": "containers/containers",
+  "cloud/cmd-docker": "containers/cmd-docker",
+  "setup/your-first-project": "py-start/create-a-project",
+  "setup/why-pip-install-fails-globally": "py-start/venv",
+  "setup/setup-ex-one-python-file-two-ways": "py-start/setup-ex-one-python-file-two-ways",
+  "ports/ethics": "nmap/ethics",
+  "ports/nmap": "nmap/phases",
+  "ports/two-questions-two-phases": "nmap/two-questions-two-phases",
+  "ports/connect-scan-versus-syn-scan": "nmap/connect-scan-versus-syn-scan",
+  "ports/cmd-nmap": "nmap/cmd-nmap",
+  "ports/reading-a-scan": "nmap/reading-a-scan",
+  "ports/a-short-list-of-safe-nse-scripts": "nmap/nse",
+  "ports/output-formats": "nmap/output",
+  "ports/footprint": "nmap/defender",
+  "ports/recipes": "nmap/pipe-recipes",
+  "ports/diff-two-scans": "nmap/diff-two-scans",
+  "ports/ports-ex-parse-the-saved-scan": "nmap/ports-ex-parse-the-saved-scan",
+  "ports/ports-ex-map-your-own-lan": "nmap/ports-ex-map-your-own-lan",
+  "ports/ports-pr-lan-inventory-your-network-as-a-csv": "nmap/ports-pr-lan-inventory-your-network-as-a-csv",
+  "ports/step-1-wake-the-arp-table": "nmap/step-1-wake-the-arp-table",
+  "ports/step-2-extract-live-hosts": "nmap/step-2-extract-live-hosts",
+  "ports/step-3-the-script": "nmap/step-3-the-script",
+  "ports/step-4-use-the-csv": "nmap/step-4-use-the-csv",
+  "capture/wireshark": "wireshark/setup",
+  "capture/a-tour-of-the-wireshark-window": "wireshark/a-tour-of-the-wireshark-window",
+  "capture/two-filter-languages": "wireshark/two-filter-languages",
+  "capture/cmd-tshark": "wireshark/cmd-tshark",
+  "capture/cmd-capinfos": "wireshark/cmd-capinfos",
+  "capture/cmd-editcap": "wireshark/cmd-editcap",
+  "capture/capture-ex-from-pcap-to-a-ranked-list-with-tshark": "wireshark/capture-ex-from-pcap-to-a-ranked-list-with-tshark",
+  "capture/real": "wireshark/real",
+  "js-basics/arrays": "js-data/arrays",
+  "js-basics/callbacks-find-filter-map-reduce": "js-data/callbacks-find-filter-map-reduce",
+  "js-basics/sorting-needs-a-comparator": "js-data/sorting-needs-a-comparator",
+  "js-basics/flattening-building-and-destructuring-arrays": "js-data/flattening-building-and-destructuring-arrays",
+  "js-basics/cmd-array-prototype-push": "js-data/cmd-array-prototype-push",
+  "js-basics/cmd-array-prototype-splice": "js-data/cmd-array-prototype-splice",
+  "js-basics/cmd-array-prototype-slice": "js-data/cmd-array-prototype-slice",
+  "js-basics/cmd-array-prototype-includes": "js-data/cmd-array-prototype-includes",
+  "js-basics/cmd-array-prototype-find": "js-data/cmd-array-prototype-find",
+  "js-basics/cmd-array-prototype-filter": "js-data/cmd-array-prototype-filter",
+  "js-basics/cmd-array-prototype-map": "js-data/cmd-array-prototype-map",
+  "js-basics/cmd-array-prototype-reduce": "js-data/cmd-array-prototype-reduce",
+  "js-basics/cmd-array-prototype-sort": "js-data/cmd-array-prototype-sort",
+  "js-basics/cmd-array-prototype-tosorted": "js-data/cmd-array-prototype-tosorted",
+  "js-basics/cmd-array-prototype-join": "js-data/cmd-array-prototype-join",
+  "js-basics/cmd-array-prototype-flat": "js-data/cmd-array-prototype-flat",
+  "js-basics/cmd-array-prototype-some": "js-data/cmd-array-prototype-some",
+  "js-basics/cmd-array-from": "js-data/cmd-array-from",
+  "js-basics/keys-are-strings-and-their-order-has-a-rule": "js-data/keys-are-strings-and-their-order-has-a-rule",
+  "js-basics/entries-fromentries-and-destructuring": "js-data/entries-fromentries-and-destructuring",
+  "js-basics/js-destructuring": "js-data/js-destructuring",
+  "js-basics/cmd-js-destructuring": "js-data/cmd-js-destructuring",
+  "js-basics/cmd-object-keys": "js-data/cmd-object-keys",
+  "js-basics/cmd-object-entries": "js-data/cmd-object-entries",
+  "js-basics/cmd-object-fromentries": "js-data/cmd-object-fromentries",
+  "js-basics/json": "js-data/json",
+  "js-basics/cmd-json-stringify": "js-data/cmd-json-stringify",
+  "js-basics/cmd-json-parse": "js-data/cmd-json-parse",
+  "js-basics/dates": "js-data/dates",
+  "js-basics/cmd-new-date": "js-data/cmd-new-date",
+  "js-basics/python": "js-data/python",
+  "js-basics/js-basics-ex-parse-a-csv-string-into-objects": "js-data/js-basics-ex-parse-a-csv-string-into-objects",
+  "js-basics/js-basics-ex-group-devices-by-type-with-reduce": "js-data/js-basics-ex-group-devices-by-type-with-reduce",
+  "js-basics/js-basics-ex-break-it-on-purpose-two-silent-bugs": "js-data/js-basics-ex-break-it-on-purpose-two-silent-bugs",
+  "js-basics/js-basics-ex-format-a-port-table-with-padstart": "js-data/js-basics-ex-format-a-port-table-with-padstart",
+  "js-deeper/event-loop": "js-async/event-loop",
+  "js-deeper/cmd-settimeout": "js-async/cmd-settimeout",
+  "js-deeper/cmd-setinterval": "js-async/cmd-setinterval",
+  "js-deeper/cmd-queuemicrotask": "js-async/cmd-queuemicrotask",
+  "js-deeper/lab-eventloop": "js-async/lab-eventloop",
+  "js-deeper/promises": "js-async/promises",
+  "js-deeper/chaining": "js-async/chaining",
+  "js-deeper/running-promises-together": "js-async/running-promises-together",
+  "js-deeper/cmd-promise": "js-async/cmd-promise",
+  "js-deeper/cmd-promise-prototype-then": "js-async/cmd-promise-prototype-then",
+  "js-deeper/cmd-promise-all": "js-async/cmd-promise-all",
+  "js-deeper/cmd-promise-allsettled": "js-async/cmd-promise-allsettled",
+  "js-deeper/cmd-promise-race": "js-async/cmd-promise-race",
+  "js-deeper/cmd-promise-any": "js-async/cmd-promise-any",
+  "js-deeper/async": "js-async/async",
+  "js-deeper/sequential-or-parallel": "js-async/sequential-or-parallel",
+  "js-deeper/js-async-function": "js-async/js-async-function",
+  "js-deeper/cmd-js-async-function": "js-async/cmd-js-async-function",
+  "js-deeper/cmd-await": "js-async/cmd-await",
+  "js-deeper/fetch": "js-async/fetch",
+  "js-deeper/sending-data-and-headers": "js-async/sending-data-and-headers",
+  "js-deeper/timeouts-and-cancellation": "js-async/timeouts-and-cancellation",
+  "js-deeper/retrying": "js-async/retrying",
+  "js-deeper/cmd-fetch": "js-async/cmd-fetch",
+  "js-deeper/cmd-response-prototype-json": "js-async/cmd-response-prototype-json",
+  "js-deeper/cmd-abortcontroller": "js-async/cmd-abortcontroller",
+  "js-deeper/js-deeper-ex-fetch-in-parallel-with-promise-all": "js-async/js-deeper-ex-fetch-in-parallel-with-promise-all",
+  "js-deeper/js-deeper-ex-retry-fn-attempts-against-api-flaky": "js-async/js-deeper-ex-retry-fn-attempts-against-api-flaky",
+  "js-deeper/js-deeper-ex-predict-the-order": "js-async/js-deeper-ex-predict-the-order",
+  "node/http-server": "node-servers/http-server",
+  "node/the-server": "node-servers/the-server",
+  "node/cmd-http-createserver": "node-servers/cmd-http-createserver",
+  "node/cmd-response-writehead": "node-servers/cmd-response-writehead",
+  "node/cmd-server-listen": "node-servers/cmd-server-listen",
+  "node/scripts-and-watch-mode": "node-servers/scripts-and-watch-mode",
+  "node/cmd-npm-run": "node-servers/cmd-npm-run",
+  "node/cmd-node-watch": "node-servers/cmd-node-watch",
+  "node/express": "node-servers/express",
+  "node/the-same-server-in-express": "node-servers/the-same-server-in-express",
+  "node/cmd-express": "node-servers/cmd-express",
+  "node/cmd-app-use": "node-servers/cmd-app-use",
+  "node/cmd-app-get": "node-servers/cmd-app-get",
+  "node/cmd-express-json": "node-servers/cmd-express-json",
+  "node/cmd-express-static": "node-servers/cmd-express-static",
+  "node/express-error-handler": "node-servers/express-error-handler",
+  "node/cmd-express-error-handler": "node-servers/cmd-express-error-handler",
+  "node/env": "node-servers/env",
+  "node/cmd-node-env-file": "node-servers/cmd-node-env-file",
+  "node/cors": "node-servers/cors",
+  "node/cmd-access-control-allow-origin": "node-servers/cmd-access-control-allow-origin",
+  "node/debug": "node-servers/debug",
+  "node/cmd-node-inspect": "node-servers/cmd-node-inspect",
+  "node/testing": "node-servers/testing",
+  "node/cmd-node-test": "node-servers/cmd-node-test",
+  "node/node-assert": "node-servers/node-assert",
+  "node/cmd-node-assert": "node-servers/cmd-node-assert",
+  "node/node-fetch": "node-servers/node-fetch",
+  "node/cmd-node-fetch": "node-servers/cmd-node-fetch",
+  "node/node-modern-runtime": "node-servers/node-modern-runtime",
+  "node/node-event-wire": "node-servers/node-event-wire",
+  "node/node-sqlite-fixture": "node-servers/node-sqlite-fixture",
+  "node/node-timer-delay": "node-servers/node-timer-delay",
+  "node/node-slow-reader": "node-servers/node-slow-reader",
+  "node/node-request-lifetime": "node-servers/node-request-lifetime",
+  "node/node-ex-a-devices-api-on-node-http": "node-servers/node-ex-a-devices-api-on-node-http",
+  "node/node-ex-port-it-to-express": "node-servers/node-ex-port-it-to-express",
+  "node/node-ex-break-it-forget-express-json": "node-servers/node-ex-break-it-forget-express-json",
+  "node/node-ex-test-the-devices-api-with-node-test": "node-servers/node-ex-test-the-devices-api-with-node-test",
+  "apis/lab-retry": "reliability/lab-retry",
+  "js-basics/objects": "js-data/objects"
  }
 }

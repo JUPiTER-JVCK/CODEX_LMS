@@ -2,7 +2,7 @@
 
 CODEX_LMS is an offline, hands-on course in computing, from the shell and your first program to networking, security, data, and AI engineering. Read it in a browser, work through it in a terminal, or use the native Apple app.
 
-**18 parts** · **186 chapters** · **907 command cards**
+**18 parts** · **189 chapters** · **907 command cards**
 
 [Download the latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest) · [Newest builds](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
@@ -37,17 +37,17 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Hardware and Operating Systems | 033–035 | 3 | From one switch to a processor, and the operating system on top of it |
 | Networking | 036–052 | 17 | Addresses, ports, TCP, DNS, HTTP, QUIC, packet capture, Wireshark, Nmap, SSH, VPNs, routing, troubleshooting, and Python for networking |
 | Databases and Data Analysis | 053–061 | 9 | CSV, SQL on a real engine in the page, the inside of a database, statistics, data mining, and streams |
-| Web Development | 062–074 | 13 | HTML, CSS, JavaScript, browser tools, cookies, XML, Node.js, web APIs, TypeScript, and React |
-| Servers and Cloud | 075–080 | 6 | Servers, containers and Kubernetes, cloud, Terraform, distributed systems, and reliability |
-| Machine Learning | 081–086 | 6 | Models from scratch: linear models, trees, clusters, OpenCV, and neural networks |
-| AI Engineering | 087–099 | 13 | Transformers, training, inference, images, APIs, context, retrieval, agents, MCP, evaluation, attack and defence |
-| Cryptography | 100–112 | 13 | Ciphers, hashes, signatures, certificates, TLS, IPsec, private messages, post-quantum cryptography, and blockchain |
-| Defensive Security | 113–123 | 11 | Threat modelling, network protection, identity, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
-| Wireless and Radio | 124–137 | 14 | Radio physics, software-defined radio, Wi-Fi and its adapters, Bluetooth, Zigbee, Thread, LoRa, testing, and evidence-based reports |
-| Ethical Hacking | 138–147 | 10 | Authorized lab work, detection, mitigation, and reporting |
-| Field Projects (iTERMiNAL) | 148–162 | 15 | Web Studio and thirteen projects for the terminal, with practice files |
-| Build Projects and Capstones | 163–180 | 18 | Fourteen build projects with tested code, and two capstones |
-| Reference | 181–185 | 5 | Cheat sheets from the shell to SQL, servers, certificates, and AI; references for Cisco IOS and Wireshark; a gallery of file-format posters; and troubleshooting |
+| Web Development | 062–077 | 16 | HTML, CSS, JavaScript, browser tools, cookies, XML, Node.js, web APIs, TypeScript, and React |
+| Servers and Cloud | 078–083 | 6 | Servers, containers and Kubernetes, cloud, Terraform, distributed systems, and reliability |
+| Machine Learning | 084–089 | 6 | Models from scratch: linear models, trees, clusters, OpenCV, and neural networks |
+| AI Engineering | 090–102 | 13 | Transformers, training, inference, images, APIs, context, retrieval, agents, MCP, evaluation, attack and defence |
+| Cryptography | 103–115 | 13 | Ciphers, hashes, signatures, certificates, TLS, IPsec, private messages, post-quantum cryptography, and blockchain |
+| Defensive Security | 116–126 | 11 | Threat modelling, network protection, identity, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
+| Wireless and Radio | 127–140 | 14 | Radio physics, software-defined radio, Wi-Fi and its adapters, Bluetooth, Zigbee, Thread, LoRa, testing, and evidence-based reports |
+| Ethical Hacking | 141–150 | 10 | Authorized lab work, detection, mitigation, and reporting |
+| Field Projects (iTERMiNAL) | 151–165 | 15 | Web Studio and thirteen projects for the terminal, with practice files |
+| Build Projects and Capstones | 166–183 | 18 | Fourteen build projects with tested code, and two capstones |
+| Reference | 184–188 | 5 | Cheat sheets from the shell to SQL, servers, certificates, and AI; references for Cisco IOS and Wireshark; a gallery of file-format posters; and troubleshooting |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 

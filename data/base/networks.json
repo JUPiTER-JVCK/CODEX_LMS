@@ -608,7 +608,7 @@
   },
   {
    "t": "p",
-   "text": "Sequence numbers count bytes, and every ACK says \"I have received everything before this byte.\" If an ACK does not arrive in time, the sender retransmits. That mechanism, plus a **window** that limits how much unacknowledged data may be in flight, gives TCP its reliability and its adaptive speed. [Ports and scanning](#ports) lists the connection states you will see in `netstat`.",
+   "text": "Sequence numbers count bytes, and every ACK says \"I have received everything before this byte.\" If an ACK does not arrive in time, the sender retransmits. That mechanism, plus a **window** that limits how much unacknowledged data may be in flight, gives TCP its reliability and its adaptive speed. [Ports and Sockets](#ports) lists the connection states you will see in `netstat`.",
    "line": 351
   },
   {
@@ -1122,7 +1122,7 @@
      "Transport",
      "Which ports are open, listening or connected?",
      "`lsof -i`, `netstat -an`, `nc`, `nmap`",
-     "[Ports and scanning](#ports)"
+     "[Ports and Sockets](#ports), [Scanning with Nmap](#nmap)"
     ],
     [
      "Application (DNS)",
@@ -1146,7 +1146,7 @@
      "Every layer",
      "What is really on the wire?",
      "`tcpdump`, `tshark`, Wireshark",
-     "[Packet capture](#capture)"
+     "[Packet capture](#capture), [Wireshark](#wireshark)"
     ],
     [
      "All of it",

@@ -44,7 +44,32 @@
     return o + box(590, 54, 44, 26, 'b', 13) + text(646, 72, 'text', 'tb') + box(590, 100, 44, 26, 'a', 5) + text(646, 118, 'number', 'tb') + line(556, 24, 556, 166, 'smu w1');
   };
 
+  SC['js-data'] = function () {
+    var o = '';
+    function cell(x, y, s, cls, tc) { return box(x, y, 118, 22, cls, 5) + text(x + 59, y + 15.5, s, tc + ' mid', 'style="font-size:12px"'); }
+    ['router', 'macbook', 'pi', 'nas', 'printer', 'homeassistant'].forEach(function (s, i) { var hot = i === 2 || i === 5; o += cell(24, 34 + i * 25, s, hot ? 'a' : 'mu', hot ? 'tp' : 'tx'); });
+    [[222, ['pi', 'homeassistant'], 'a', 0.3], [420, ["'pi'", "'homeassistant'"], 'b', 0.8], [618, ["'homeassistant'", "'pi'"], 'b', 1.3]].forEach(function (c) { c[1].forEach(function (s, i) { o += group(cell(c[0], 72 + i * 30, s, c[2], 'tp'), 'pop', delay(c[3] + i * 0.2)); }); });
+    [['filter', 146], ['map', 344], ['toSorted', 542]].forEach(function (a) { o += arrow(a[1], 98, a[1] + 72, 98, 'sa w2') + text(a[1] + 36, 88, a[0], 'tb mid'); });
+    return o + text(83, 22, 'six devices', 'tx mid') + text(281, 22, 'the servers', 'tx mid') + text(479, 22, 'their names', 'tx mid') + text(677, 22, 'in order', 'tx mid');
+  };
+
   SC['js-deeper'] = function () {
+    var o = box(28, 40, 220, 124, 'smu w1 dash', 10) + text(138, 30, 'counter() has returned', 'tx mid') + text(48, 76, 'let count = 0', 'tx') + text(48, 104, 'return () => ++count', 'tx') + text(48, 144, 'the call is over', 'tx');
+    o += arrow(256, 102, 298, 102, 'sa w2');
+    o += box(308, 40, 196, 124, 'a', 12) + text(406, 66, 'next()', 'tp mid', 'style="font-size:16px"') + box(328, 80, 156, 68, 'panel', 9) + text(406, 108, 'count = 3', 'tb mid', 'style="font-size:15px"') + text(406, 133, 'kept alive', 'tx mid') + text(406, 30, 'the function it gave back', 'tx mid');
+    [1, 2, 3].forEach(function (v, i) { var y = 48 + i * 38; o += path('M510 102C530 102 530 ' + (y + 13) + ' 552 ' + (y + 13), 'sb w2 flow') + group(box(558, y, 46, 26, 'b', 13) + text(581, y + 18, String(v), 'tp mid'), 'pop', delay(0.3 + i * 0.4)); });
+    return o + text(581, 30, 'calls', 'tx mid') + box(636, 56, 100, 92, 'smu w1 dash', 8) + text(686, 82, 'outside', 'tx mid') + text(686, 108, 'count?', 'tb mid') + cross(686, 128, 7);
+  };
+
+  SC['node-servers'] = function () {
+    var o = text(72, 62, 'request', 'tb mid') + text(72, 82, 'GET /api', 'tx mid') + arrow(112, 70, 142, 70, 'sa w2');
+    ['log', 'cors', 'json', 'route'].forEach(function (s, i) { var x = 148 + i * 120; o += box(x, 46, 92, 48, i === 3 ? 'b' : 'a', 9) + text(x + 46, 75, s, 'tp mid') + (i < 3 ? arrow(x + 96, 70, x + 116, 70, 'sa w2') : ''); });
+    o += arrow(604, 70, 630, 70, 'smu w2') + box(636, 46, 100, 48, 'mu', 9) + text(686, 67, 'error', 'tx mid') + text(686, 84, 'handler', 'tx mid');
+    o += path('M554 100V150H76V100', 'sok w2 flow') + path(poly([[76, 94], [70, 106], [82, 106]], true), 'ok') + text(440, 172, '200 and JSON', 'tb mid');
+    return o + path('M314 100V150', 'sok w2 flow') + text(324, 128, '204 to OPTIONS', 'tx') + text(194, 30, 'each station calls next()', 'tx');
+  };
+
+  SC['js-async'] = function () {
     var o = '';
     ['network', 'clock', 'mouse'].forEach(function (s, i) { var y = 22 + i * 54; o += box(28, y, 96, 36, 'mu', 8) + text(76, y + 23, s, 'tb mid') + path('M128 ' + (y + 18) + 'C170 ' + (y + 18) + ' 170 ' + (i ? 138 : 52) + ' 206 ' + (i ? 138 : 52), 'smu w2 flow'); });
     [['promises', 'a', 52, 'first'], ['tasks', 'b', 138, 'then']].forEach(function (q) { o += box(212, q[2] - 24, 196, 48, 'panel', 9) + box(212, q[2] - 24, 196, 48, 's' + q[1] + ' w2', 9) + map(3, function (i) { return box(336 - i * 58, q[2] - 13, 52, 26, q[1], 5, 'opacity="' + n(1 - i * 0.25) + '"'); }) + text(222, q[2] - 32, q[0], 'tb') + path('M412 ' + q[2] + 'C450 ' + q[2] + ' 450 95 476 95', 's' + q[1] + ' w3 flow') + text(458, q[2] > 95 ? 158 : 42, q[3], 'tx mid'); });

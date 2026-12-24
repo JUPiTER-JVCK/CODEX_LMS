@@ -166,7 +166,7 @@ blocks = [
             H3('6. Stretch goals'),
             UL('Add a third status, `"damaged"`, and check that nothing else needs to change.',
                'Make `deliver` refuse a status it does not know, with a clear error (look at how `raise` works in [Python’s error handling](#py-errors), or `throw` in JavaScript).',
-               'Save the list to a JSON file and read it back (see the [JSON examples](#code-dicts) and [Python on files](#py-files) and [JSON in JavaScript](#js-basics/json)).',
+               'Save the list to a JSON file and read it back (see the [JSON examples](#code-dicts) and [Python on files](#py-files) and [JSON in JavaScript](#js-data/json)).',
                'Write a function that returns the label of the *first* late delivery, or nothing if there are none.')),
 
     H2('What you can read now', 'read'),
@@ -176,7 +176,7 @@ blocks = [
         ['Decisions', '`if [[ ... ]]` in [Shell Scripting](#scripting)', '[Python Control Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
         ['Loops', '`for` and `while` in [Shell Scripting](#scripting)', '[Python Control Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
         ['Functions', 'shell functions in [Shell Scripting](#scripting)', '[Python Control Flow](#py-flow)', '[JavaScript in Depth](#js-deeper)'],
-        ['Lists and dictionaries', 'arrays and associative arrays in [Shell Scripting](#scripting)', '[Python Data Structures](#py-data)', '[JavaScript in Depth](#js-deeper), JSON in [APIs](#apis)'],
+        ['Lists and dictionaries', 'arrays and associative arrays in [Shell Scripting](#scripting)', '[Python Data Structures](#py-data)', '[JavaScript Data](#js-data), JSON in [APIs](#apis)'],
         ['Debugging', '`set -x` and exit codes in [Shell Scripting](#scripting)', '[Errors, Debugging and Testing](#py-errors)', '[DevTools](#devtools)'],
         ['Objects', '(not in the shell)', '[Classes and Idiomatic Python](#py-oop)', '[The DOM](#dom): every element is an object'],
     ], 'The same ideas, in the shell and later in the book'),

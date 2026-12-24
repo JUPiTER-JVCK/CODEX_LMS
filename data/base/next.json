@@ -103,12 +103,12 @@
     [
      "Find ports and services",
      "`lsof -i`, `nc -z`, `nmap` on your own LAN",
-     "[Ports](#ports)"
+     "[Ports](#ports), [Nmap](#nmap)"
     ],
     [
      "Capture and read packets",
      "`tcpdump` filters, Wireshark follow stream",
-     "[Capture](#capture)"
+     "[Capture](#capture), [Wireshark](#wireshark)"
     ],
     [
      "Work on remote machines",
@@ -168,7 +168,7 @@
     [
      "Write modern JavaScript",
      "closures, classes, modules, `async`/`await` with `fetch`",
-     "[JavaScript](#js-basics), [in depth](#js-deeper)"
+     "[JavaScript](#js-basics), [data](#js-data), [in depth](#js-deeper), [asynchronous](#js-async)"
     ],
     [
      "Debug in the browser",
@@ -193,7 +193,7 @@
     [
      "Serve and test an API",
      "Node.js `http`/Express, `node --test`",
-     "[Node.js](#node)"
+     "[Building Servers with Node](#node-servers)"
     ],
     [
      "Describe your data with types and build a page from components",
@@ -352,7 +352,7 @@
      "children": []
     },
     {
-     "text": "**The web attack classes**: injection, broken authentication, cross-site scripting, request forgery. [Web and API Attacks](#hack-web) walks through them against your own lab; the OWASP Top 10 lists them all with examples.",
+     "text": "**The web attack classes**: injection, broken authentication, cross-site scripting, request forgery. [The Browser’s Defences](#sec-web) covers scripting and forged requests, and [Web and API Attacks](#hack-web) walks through injection and broken access control against your own lab; the OWASP Top 10 lists them all with examples.",
      "children": []
     },
     {
@@ -1036,7 +1036,7 @@
     [
      "[Wireshark sample captures](https://wiki.wireshark.org/SampleCaptures)",
      "Public `.pcap` files for many protocols",
-     "Capture reading, [Capture](#capture)"
+     "Capture reading, [Wireshark](#wireshark)"
     ],
     [
      "Cisco Packet Tracer",
