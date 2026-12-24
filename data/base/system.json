@@ -172,7 +172,7 @@
    "attrs": {
     "sample": true
    },
-   "code": "$ ps -Ao pid,ppid,%cpu,%mem,etime,comm -r | head -4\n  PID  PPID  %CPU %MEM     ELAPSED COMM\n  412     1  18.2  1.4    03:12:44 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 5120   612   3.1  0.8       12:03 /Applications/Utilities/Terminal.app/Contents/MacOS/Terminal\n    1     0   0.0  0.1 12-04:55:14 /sbin/launchd\n$ lsof -nP -iTCP -sTCP:LISTEN | awk 'NR > 1 {print $1, $2, $9}'\nrapportd 612 *:49152\nPython 51234 *:8000\nControlCe 701 *:7000",
+   "code": "$ ps -Ao pid,ppid,%cpu,%mem,etime,comm -r | head -4\n  PID  PPID  %CPU %MEM     ELAPSED COMM\n  412     1  18.2  1.4    03:12:44 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n  612     1   3.1  0.8       12:03 /Applications/Utilities/Terminal.app/Contents/MacOS/Terminal\n    1     0   0.0  0.1 12-04:55:14 /sbin/launchd\n$ lsof -nP -iTCP -sTCP:LISTEN | awk 'NR > 1 {print $1, $2, $9}'\nrapportd 598 *:49152\nPython 51234 *:8000\nControlCe 701 *:7000",
    "line": 66
   },
   {
