@@ -2427,7 +2427,7 @@
      "attrs": {
       "name": "backup.zsh"
      },
-     "code": "#!/bin/zsh\n# backup.zsh - tar a folder into a dated archive and keep only the newest N\n# Usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]\nsetopt ERR_EXIT NO_UNSET PIPE_FAIL\n\nsrc=${1:?usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]}\ndest=${2:-$HOME/backups}\nkeep=${3:-5}\n\n[[ -d $src ]] || { print -u2 \"backup: $src is not a directory\"; exit 1 }\n[[ $keep == <-> && $keep -ge 1 ]] || { print -u2 \"backup: KEEP must be a positive integer\"; exit 1 }\nmkdir -p $dest\n\nname=${src:A:t}                                  # absolute path, then last component\nstamp=$(date +%Y%m%d-%H%M%S)\narchive=$dest/$name-$stamp.tgz\n\ntrap 'rm -f $archive; print -u2 \"backup: interrupted, removed partial archive\"; exit 130' INT\ntrap 'rm -f $archive; print -u2 \"backup: terminated, removed archive\"; exit 143' TERM\ntar -czf $archive -C ${src:A:h} $name\ntrap - INT TERM\nprint \"created $archive ($(du -h $archive | awk '{print $1}'))\"\n\n# rotation: list this folder's archives newest first, delete everything after the first $keep\nold=($dest/$name-<->-<->.tgz(N.om[$((keep + 1)),-1]))\nif (( $#old )); then\n  rm -- $old\n  print \"removed ${#old} old archive(s)\"\nfi",
+     "code": "#!/bin/zsh\n# backup.zsh - tar a folder into a dated archive and keep only the newest N\n# Usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]\nsetopt ERR_EXIT NO_UNSET PIPE_FAIL\n\nsrc=${1:?usage: backup.zsh SOURCE_DIR [DEST_DIR] [KEEP]}\ndest=${2:-$HOME/backups}\nkeep=${3:-5}\n\n[[ -d $src ]] || { print -u2 \"backup: $src is not a directory\"; exit 1 }\n[[ $keep == <-> && $keep -ge 1 ]] || { print -u2 \"backup: KEEP must be a positive integer\"; exit 1 }\nmkdir -p $dest\n\nname=${src:A:t}                                  # absolute path, then last component\nstamp=$(date +%Y%m%d-%H%M%S)\narchive=$dest/$name-$stamp.tgz\npart=$archive.part                               # the name while tar is still writing\n\ntrap 'rm -f $part' EXIT                          # an unfinished archive never stays\ntrap 'print -u2 \"backup: interrupted\"; exit 130' INT\ntrap 'print -u2 \"backup: terminated\"; exit 143' TERM\ntrap 'exit 129' HUP\ntar -czf $part -C ${src:A:h} $name\nmv $part $archive\ntrap - INT TERM HUP\nprint \"created $archive ($(du -h $archive | awk '{print $1}'))\"\n\n# rotation: list this folder's archives newest first, delete everything after the first $keep\nold=($dest/$name-<->-<->.tgz(N.om[$((keep + 1)),-1]))\nif (( $#old )); then\n  rm -- $old\n  print \"removed ${#old} old archive(s)\"\nfi",
      "line": 1195
     },
     {
@@ -2437,15 +2437,23 @@
     },
     {
      "t": "p",
-     "text": "The two `trap` lines look after a backup that is stopped half-way. Ctrl-C reaches `tar` as well as the script, because both run in the foreground. `tar` stops, the trap on `INT` removes the half-written archive, and `exit 130` ends the script (128 plus 2, the number of the signal)."
+     "text": "While `tar` is working, the archive has a temporary name that ends in `.part`. Only when `tar` has succeeded does `mv` give it its final name, so a file that ends in `.tgz` is always a finished archive. The rotation depends on that. It counts the `.tgz` files, and an unfinished one among them would push out a good one."
     },
     {
      "t": "p",
-     "text": "`kill PID` sends `TERM` to the script alone. zsh waits until `tar` has finished before it runs the trap, so by then the new archive is complete. The script removes it all the same, because you told it to stop, and ends with 143 (128 plus 15)."
+     "text": "The trap on `EXIT` removes the `.part` file when the script ends. If `tar` fails, because the disk is full or a file cannot be read, `ERR_EXIT` ends the script, the trap clears up and your older archives stay as they are. After a good run there is nothing left for it to remove. Only `KILL` or a power cut can leave a `.part` file behind; the rotation does not count it, and you can delete it."
     },
     {
      "t": "p",
-     "text": "The `exit` matters. Without it the script would carry on after the trap, report an archive that no longer exists and go on to the rotation, which deletes older, good ones. `trap - INT TERM` restores the default handling once `tar` has finished."
+     "text": "The other three traps turn signals into an ordinary exit, so that the `EXIT` trap runs. Ctrl-C reaches `tar` as well as the script, because both run in the foreground: `tar` stops, and the script ends with 130 (128 plus 2, the number of the signal). `HUP`, which arrives when you close the window, gives 129."
+    },
+    {
+     "t": "p",
+     "text": "`kill PID` sends `TERM` to the script alone. zsh waits until `tar` has finished before it runs the trap. The script then removes the new archive all the same, because you told it to stop, and ends with 143 (128 plus 15)."
+    },
+    {
+     "t": "p",
+     "text": "Each of these traps has to call `exit`. Without it, zsh would run the trap and then go on with the script. `trap - INT TERM HUP` restores the default handling once the archive is safe."
     },
     {
      "t": "h",
