@@ -2,13 +2,13 @@
  {
   "t": "h",
   "level": 2,
-  "text": "Version control with git",
+  "text": "Version control with Git",
   "id": "git",
   "line": 432
  },
  {
   "t": "p",
-  "text": "**Version control** records the history of your files so you can compare, undo and branch. **Git** is the universal tool, and it is already on your Mac with the Xcode command line tools (check with `git --version`). It turns a folder into a **repository**: your files plus a hidden `.git` directory holding every saved version.",
+  "text": "**Version control** records the history of your files so you can compare, undo and branch. **Git** is the universal tool, and it is already on your Mac with the Xcode command line tools (check with `git --version`). It turns a folder into a **repository**: your files plus a hidden `.git` folder holding every saved version.",
   "line": 434
  },
  {
@@ -20,12 +20,12 @@
   "t": "code",
   "lang": "ascii",
   "attrs": {},
-  "code": "  ⟪c:working tree⟫               ⟪y:staging area (index)⟫           ⟪g:repository (history)⟫\n  the files you edit            what the next commit will contain    commits, forever\n\n       │   git add file ───────────▶ │                                    │\n       │                             │   git commit ────────────────────▶ │\n       │ ◀──────────────── git restore --staged                           │\n       │ ◀───────────────────────────────────────── git restore file      │",
+  "code": "  ⟪c:working tree⟫               ⟪y:staging area (index)⟫           ⟪g:repository (history)⟫\n  the files you edit            what the next commit will contain    commits, forever\n\n       │   git add file ───────────▶ │                                    │\n       │                             │   git commit ────────────────────▶ │\n       │                             │ ◀──────────── git restore --staged │\n       │ ◀──────── git restore file  │                                    │",
   "line": 438
  },
  {
   "t": "p",
-  "text": "Tell git who you are once, with your own name in place of `Your Name`. These values go into every commit you make:",
+  "text": "Tell Git who you are once, with your own name in place of `Your Name`. These values go into every commit you make:",
   "line": 456
  },
  {
@@ -48,6 +48,43 @@
   "line": 1
  },
  {
+  "t": "p",
+  "text": "`git init -b main` turns the folder you are in into a repository, and `-b main` names its first branch. Never run it in your home folder, because Git would then watch every file you own.",
+  "line": 1
+ },
+ {
+  "t": "p",
+  "text": "`git status` says which files have changed, which changes are staged and which files Git does not track yet. It only reads, so run it as often as you like. `git status -s` is the short form, with one line for each file and two columns in front of the name. The left column is about the staging area and the right one about the working tree. `M` means modified, `A` added, `??` untracked and `UU` in conflict.",
+  "line": 1
+ },
+ {
+  "t": "p",
+  "text": "`git add file` stages the file as it is at that moment. If you edit it again, the new edits are not staged until you add it once more. `git add -p` goes through the changes piece by piece (Git calls each piece a **hunk**) and asks which ones to stage. `git add .` stages everything below the current folder, including files you did not mean to commit, so run `git status` first.",
+  "line": 1
+ },
+ {
+  "t": "p",
+  "text": "`git diff` shows the lines that you have changed but not staged. `git diff --staged` shows what the next commit will contain. A line that starts with `-` was removed, and a line that starts with `+` was added. Read the second one before every commit: it is the best way to catch what you did not mean to keep.",
+  "line": 1
+ },
+ {
+  "t": "p",
+  "text": "Here one script has changed and one file is new. Watch the `M` move from the right column to the left when the change is staged:",
+  "line": 1
+ },
+ {
+  "t": "code",
+  "lang": "term",
+  "attrs": {},
+  "code": "$ git status -s\n M check.zsh\n?? notes.txt\n$ git add check.zsh\n$ git status -s\nM  check.zsh\n?? notes.txt\n$ git diff --staged\ndiff --git a/check.zsh b/check.zsh\nindex 6d0240d..351f97f 100644\n--- a/check.zsh\n+++ b/check.zsh\n@@ -1,7 +1,7 @@\n #!/bin/zsh\n # check.zsh: report whether a host answers ping\n host=${1:-example.com}\n-if ping -c 1 -t 2 \"$host\" > /dev/null 2>&1; then\n+if ping -c 3 -t 2 \"$host\" > /dev/null 2>&1; then\n   echo \"$host is up\"\n else\n   echo \"$host is down\"\n$ git commit -m \"Send three probes\"\n[main b1b7d21] Send three probes\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+  "line": 1
+ },
+ {
+  "t": "p",
+  "text": "`git commit -m \"message\"` records what is staged. With `-a` it first stages every change to files that Git already tracks, so a new file still needs `git add`. Without `-m`, Git opens an editor for the message, and that is vim if you have not chosen another one ([the section on editors](#zsh-basics/editors) says how to leave it). `git config --global core.editor nano` makes it `nano`. Write the first line as an instruction of up to about 50 characters, such as \"Add retry loop\".",
+  "line": 1
+ },
+ {
   "t": "anatomy",
   "title": "A typical commit",
   "tokens": [
@@ -61,7 +98,7 @@
    },
    {
     "tok": "-a",
-    "exp": "stage every change to files git already tracks"
+    "exp": "stage every change to files Git already tracks"
    },
    {
     "tok": "-m",
@@ -75,492 +112,41 @@
   "line": 464
  },
  {
-  "t": "cmd",
-  "name": "git init",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Turn the current folder into a git repository.",
-  "syntax": "git init [-b branch] [directory]",
-  "how": [
-   {
-    "t": "p",
-    "text": "`git init` creates a `.git` directory in the current folder (or in `directory`) holding the object database, branch pointers and configuration. It does not record any files yet; the folder is an empty repository until you add and commit. `-b main` names the first branch, which avoids the old default of `master` if you have not set `init.defaultBranch`.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "repository"
-  ],
-  "see": [
-   "git clone",
-   "git status"
-  ],
-  "flags": [
-   {
-    "f": "-b NAME",
-    "d": "Name the initial branch."
-   },
-   {
-    "f": "--bare",
-    "d": "Create a repository with no working tree, used as a shared remote."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Start a repository for a script",
-    "code": "mkdir -p ~/lab/hello-repo && cd ~/lab/hello-repo && git init -b main",
-    "out": "Initialized empty Git repository in /Users/learner/lab/hello-repo/.git/",
-    "anat": null,
-    "line": 499
-   },
-   {
-    "kind": "pipe",
-    "desc": "Find every git repository under your lab folder",
-    "code": "find ~/lab -name .git -type d | xargs -n 1 dirname",
-    "out": "",
-    "anat": null,
-    "line": 503
-   }
-  ],
-  "gotchas": [
-   "Never run `git init` in your home folder. Git would watch every file you own. If it happens, delete the stray `~/.git` directory."
-  ],
-  "notes": [],
-  "line": 489
+  "t": "p",
+  "text": "Every commit gets an ID, a hash of 40 characters, and the first seven are usually enough to name it. `git commit --amend` replaces the last commit with a new one, to correct its message or add a file you forgot. Do not amend a commit that you have already pushed. If Git answers `Author identity unknown`, the two `user` lines from [the start of this chapter](#github/git) are missing.",
+  "line": 1
  },
  {
-  "t": "cmd",
-  "name": "git status",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Show which files are modified, staged, untracked or in conflict.",
-  "syntax": "git status [-s] [-b]",
-  "how": [
-   {
-    "t": "p",
-    "text": "`git status` compares three things: the working tree, the staging area and the last commit. It lists changes staged for commit, changes not yet staged, and untracked files, and it suggests the command to move each. Run it constantly: it is read-only and tells you exactly where you are. `-s` prints a compact two-column form where the left letter is the staged state and the right letter the working-tree state (`M` modified, `A` added, `??` untracked, `UU` conflict).",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "read-only"
-  ],
-  "see": [
-   "git add",
-   "git diff"
-  ],
-  "flags": [
-   {
-    "f": "-s",
-    "d": "Short, one line per file."
-   },
-   {
-    "f": "-b",
-    "d": "Include the branch name in short output."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Short status",
-    "code": "git status -s",
-    "out": " M check.zsh\n?? notes.txt",
-    "anat": null,
-    "line": 519
-   },
-   {
-    "kind": "pipe",
-    "desc": "List only the names of modified files",
-    "code": "git status -s | awk '$1 == \"M\" || $1 == \"MM\" {print $2}'",
-    "out": "",
-    "anat": null,
-    "line": 524
-   },
-   {
-    "kind": "pipe",
-    "desc": "Count untracked files",
-    "code": "git status -s | grep -c '^??'",
-    "out": "",
-    "anat": null,
-    "line": 526
-   }
-  ],
-  "gotchas": [
-   "A file that git already tracks stays tracked after you add it to `.gitignore`. Stop tracking it with `git rm --cached file`."
-  ],
-  "notes": [],
-  "line": 509
+  "t": "p",
+  "text": "`git log` lists the commits, beginning at `HEAD` and going back. Press **q** to leave the list. `--oneline` prints one line for each commit, `-n 5` only the last five, and a path after `--` only the commits that touched that file.",
+  "line": 1
  },
  {
-  "t": "cmd",
-  "name": "git add",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Stage changes so that the next commit includes them.",
-  "syntax": "git add [-p] [-A] path...",
-  "how": [
-   {
-    "t": "p",
-    "text": "Git commits exactly what is in the staging area, so `git add` selects which changes go into the next snapshot. That lets you make one logical commit out of a messy working tree. `git add file` stages the file's current contents; if you edit the file again afterwards, the new edits are not staged. `-p` walks you through each changed hunk and asks yes or no.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "staging"
-  ],
-  "see": [
-   "git commit",
-   "git restore"
-  ],
-  "flags": [
-   {
-    "f": "-p",
-    "d": "Interactively choose which hunks to stage."
-   },
-   {
-    "f": "-A",
-    "d": "Stage all changes, including deletions, everywhere in the repository."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Stage one file",
-    "code": "git add {{file}}",
-    "out": "",
-    "anat": null,
-    "line": 542
-   },
-   {
-    "kind": "ex",
-    "desc": "Stage everything that is not ignored",
-    "code": "git add -A",
-    "out": "",
-    "anat": null,
-    "line": 544
-   },
-   {
-    "kind": "pipe",
-    "desc": "Stage every modified tracked file, but not new ones",
-    "code": "git status -s | awk '$1 == \"M\" {print $2}' | xargs git add",
-    "out": "",
-    "anat": null,
-    "line": 546
-   }
-  ],
-  "gotchas": [
-   "`git add .` stages everything below the current directory, including files you did not mean to commit. Run `git status` first, and put secrets and build output in `.gitignore`."
-  ],
-  "notes": [],
-  "line": 532
+  "t": "p",
+  "text": "Two commands take back what you have not committed. `git restore --staged file` undoes `git add`: it takes the change out of the staging area and leaves your edits in the file. `git restore file` replaces the file with the staged version, which is the version of the last commit if you have staged nothing. Your edits are then gone for good, because Git never had a copy of them, so run `git diff` first. `git restore --source=HEAD~1 file` brings a file back as it was one commit ago.",
+  "line": 1
  },
  {
-  "t": "cmd",
-  "name": "git diff",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Show exactly which lines changed between two states.",
-  "syntax": "git diff [--staged] [commit] [-- path]",
-  "how": [
-   {
-    "t": "p",
-    "text": "With no arguments `git diff` compares the working tree to the staging area: what you changed but have not yet staged. `--staged` compares the staging area to the last commit: what the next commit will contain. Lines starting with `-` are removed, `+` are added, and `@@` lines give the position. Read the diff before every commit; it is the best way to catch stray debug prints.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "read-only"
-  ],
-  "see": [
-   "git status",
-   "git log"
-  ],
-  "flags": [
-   {
-    "f": "--staged",
-    "d": "Compare staged changes to the last commit."
-   },
-   {
-    "f": "--name-only",
-    "d": "Print only the names of changed files."
-   },
-   {
-    "f": "--stat",
-    "d": "Summarize changes per file."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Review what you are about to commit",
-    "code": "git diff --staged",
-    "out": "-if ping -c 1 -t 2 \"$host\" > /dev/null 2>&1; then\n+if ping -c 3 -t 2 \"$host\" > /dev/null 2>&1; then",
-    "anat": null,
-    "line": 611
-   },
-   {
-    "kind": "pipe",
-    "desc": "Count lines in every changed file",
-    "code": "git diff --name-only | xargs wc -l",
-    "out": "",
-    "anat": null,
-    "line": 616
-   }
-  ],
-  "gotchas": [],
-  "notes": [],
-  "line": 600
- },
- {
-  "t": "cmd",
-  "name": "git commit",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Record the staged changes as a new commit with a message.",
-  "syntax": "git commit [-a] [-m message] [--amend]",
-  "how": [
-   {
-    "t": "p",
-    "text": "A commit stores a snapshot of the staging area, plus your name, the time, the message and the parent commit. Each commit is identified by a 40-character hash (the first 7 usually suffice). Without `-m`, git opens your editor for the message: configure it with `git config --global core.editor nano` if you do not want vim. Write the first line as an instruction under about 50 characters (\"Add retry loop\"); it is what `git log --oneline` shows.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "history"
-  ],
-  "see": [
-   "git add",
-   "git log"
-  ],
-  "flags": [
-   {
-    "f": "-m MSG",
-    "d": "Use this message instead of opening the editor."
-   },
-   {
-    "f": "-a",
-    "d": "Automatically stage changes to files git already tracks."
-   },
-   {
-    "f": "--amend",
-    "d": "Replace the last commit with a new one (fix the message or add a forgotten file). Do not amend commits you have already pushed."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Commit with a message",
-    "code": "git commit -m \"{{msg}}\"",
-    "out": "[main 3d1f717] Add check.zsh\n 1 file changed, 8 insertions(+)\n create mode 100644 check.zsh",
-    "anat": null,
-    "line": 563
-   },
-   {
-    "kind": "pipe",
-    "desc": "Commit all tracked changes with a dated message",
-    "code": "git commit -am \"backup $(date +%F)\"",
-    "out": "",
-    "anat": null,
-    "line": 569
-   }
-  ],
-  "gotchas": [
-   "If git says `Author identity unknown`, you skipped `git config --global user.name` and `user.email`."
-  ],
-  "notes": [],
-  "line": 552
- },
- {
-  "t": "cmd",
-  "name": "git log",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Show the commit history.",
-  "syntax": "git log [--oneline] [--graph] [--decorate] [--all] [-n N] [--stat] [-- path]",
-  "how": [
-   {
-    "t": "p",
-    "text": "`git log` walks backwards from `HEAD` along parent pointers and prints each commit. The default output is long, so you will usually add `--oneline` (hash and subject). `--graph --decorate --all` draws the branch structure with branch names, which is the best way to see what a merge did. Adding a path after `--` restricts the history to commits that touched that file. Output goes through a pager: press `q` to leave it.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "history",
-   "read-only"
-  ],
-  "see": [
-   "git diff",
-   "git branch"
-  ],
-  "flags": [
-   {
-    "f": "--oneline",
-    "d": "One line per commit."
-   },
-   {
-    "f": "--graph",
-    "d": "Draw the commit graph in ASCII."
-   },
-   {
-    "f": "--all",
-    "d": "Include all branches, not just the current one."
-   },
-   {
-    "f": "-n N",
-    "d": "Show only the last N commits."
-   },
-   {
-    "f": "--stat",
-    "d": "Show which files each commit changed."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "A compact picture of history",
-    "code": "git log --oneline --graph --decorate --all",
-    "out": "* c3e74a3 (HEAD -> main, feature/retries) Send three probes\n* 3d1f717 Add check.zsh",
-    "anat": null,
-    "line": 588
-   },
-   {
-    "kind": "pipe",
-    "desc": "How many commits are there?",
-    "code": "git log --oneline | wc -l",
-    "out": "",
-    "anat": null,
-    "line": 593
-   },
-   {
-    "kind": "pipe",
-    "desc": "Which files change most often?",
-    "code": "git log --name-only --pretty=format: | sort | uniq -c | sort -rn | head",
-    "out": "",
-    "anat": null,
-    "line": 595
-   }
-  ],
-  "gotchas": [],
-  "notes": [],
-  "line": 575
- },
- {
-  "t": "cmd",
-  "name": "git restore",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Discard working-tree changes or unstage files.",
-  "syntax": "git restore [--staged] [--source=commit] path...",
-  "how": [
-   {
-    "t": "p",
-    "text": "`git restore file` overwrites the file in your working tree with the version in the staging area (or `HEAD`), discarding your edits permanently. `git restore --staged file` removes it from the staging area while leaving your edits in the file. `--source=HEAD~1 file` recovers the file as it was one commit ago.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "undo"
-  ],
-  "see": [
-   "git stash",
-   "git status"
-  ],
-  "flags": [
-   {
-    "f": "--staged",
-    "d": "Unstage: undo a `git add`."
-   },
-   {
-    "f": "--source=REV",
-    "d": "Take the file from the given commit."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Undo an accidental `git add`",
-    "code": "git restore --staged {{file}}",
-    "out": "",
-    "anat": null,
-    "line": 790
-   },
-   {
-    "kind": "ex",
-    "desc": "Throw away your edits to a file",
-    "code": "git restore {{file}}",
-    "out": "",
-    "anat": null,
-    "line": 792
-   }
-  ],
-  "gotchas": [
-   "Restoring working-tree changes cannot be undone: the edits were never committed, so git has no copy. Run `git diff` first if you are not sure."
-  ],
-  "notes": [],
-  "line": 780
+  "t": "p",
+  "text": "The cards of all these commands are in [Commits, undoing and ignoring](#github/ref-commits).",
+  "line": 1
  },
  {
   "t": "h",
   "level": 3,
-  "text": ".gitignore",
+  "text": ".gitignore: files Git should leave alone",
   "id": "gitignore",
   "line": 798
  },
  {
-  "t": "cmd",
-  "name": ".gitignore",
-  "cat": "git",
-  "os": "mac",
-  "sum": "A file listing patterns of files git should not track.",
-  "syntax": ".gitignore (one pattern per line)",
-  "how": [
-   {
-    "t": "p",
-    "text": "Put a file named `.gitignore` at the top of the repository. Each line is a glob pattern: `*.log` ignores every log, `build/` ignores a directory, `!keep.log` makes an exception, and `#` starts a comment. Ignored files do not show in `git status` and are skipped by `git add`. Commit the `.gitignore` itself so everyone shares it. macOS adds `.DS_Store` files to every folder you open in Finder, so almost every Mac repository ignores them.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "config"
-  ],
-  "see": [
-   "git status",
-   "git add"
-  ],
-  "flags": [],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Ignore logs, macOS clutter and a virtual environment",
-    "code": "printf '*.log\\n.DS_Store\\n.venv/\\n__pycache__/\\n' >> .gitignore",
-    "out": "",
-    "anat": null,
-    "line": 809
-   },
-   {
-    "kind": "pipe",
-    "desc": "See which files are being ignored right now",
-    "code": "git status -s --ignored | grep '^!!'",
-    "out": "",
-    "anat": null,
-    "line": 811
-   }
-  ],
-  "gotchas": [
-   "Never commit passwords, API keys or private keys, even in a private repository. Once pushed they are in the history for good; rotate the secret."
-  ],
-  "notes": [],
-  "line": 800,
-  "id": "gitignore-file"
+  "t": "p",
+  "text": "Logs, build output and passwords do not belong in the history. List such files in a file called `.gitignore` at the top of the repository, with one glob pattern on each line. `*.log` ignores every log, `build/` ignores a folder, `!keep.log` makes an exception, and `#` starts a comment. `git status` does not show ignored files and `git add` skips them. macOS adds a `.DS_Store` file to every folder you open in Finder, so almost every Mac repository ignores those. Commit the `.gitignore` itself, so that everyone shares it.",
+  "line": 1
+ },
+ {
+  "t": "p",
+  "text": "A file that Git already tracks stays tracked after you list it. `git rm --cached file` stops the tracking and leaves the file on your disk. Never commit passwords, API keys or private keys, even in a private repository. Once pushed they are in the history for good, and you have to **rotate** the secret, which means replacing it with a new one. [The card](#github/gitignore-file) has two examples.",
+  "line": 1
  },
  {
   "t": "h",
@@ -594,228 +180,29 @@
   "line": 450
  },
  {
-  "t": "cmd",
-  "name": "git branch",
-  "cat": "git",
-  "os": "mac",
-  "sum": "List, create or delete branches.",
-  "syntax": "git branch [-a] [-vv] [-d name] [name]",
-  "how": [
-   {
-    "t": "p",
-    "text": "A branch is a pointer to a commit, so `git branch name` costs almost nothing. With no arguments it lists local branches and marks the current one with `*`. `-vv` also shows the last commit and the upstream branch it tracks. `-d` deletes a branch that is already merged; `-D` forces deletion. Deleting a branch deletes only the label, and the commits remain reachable by hash for a while.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "branches"
-  ],
-  "see": [
-   "git switch",
-   "git merge"
-  ],
-  "flags": [
-   {
-    "f": "-a",
-    "d": "List local and remote-tracking branches."
-   },
-   {
-    "f": "-vv",
-    "d": "Show last commit and upstream for each branch."
-   },
-   {
-    "f": "-d NAME",
-    "d": "Delete a merged branch."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "List branches with details",
-    "code": "git branch -vv",
-    "out": "  feature/retries c3e74a3 Send three probes\n* main            469c041 [origin/main] Add notes",
-    "anat": null,
-    "line": 632
-   },
-   {
-    "kind": "pipe",
-    "desc": "Delete all merged branches except main",
-    "code": "git branch --merged | grep -v '^\\*' | grep -v main | xargs -n 1 git branch -d",
-    "out": "",
-    "anat": null,
-    "line": 637
-   }
-  ],
-  "gotchas": [],
-  "notes": [],
-  "line": 621
+  "t": "p",
+  "text": "`git switch -c NAME` creates a branch at the commit where you are and moves to it. `git switch NAME` moves to a branch that exists, and `git switch -` goes back to the one before. Each move rewrites your working tree to match the last commit of that branch. If that would overwrite edits you have not committed, Git refuses. Older tutorials use `git checkout` for the same purpose, and it still works.",
+  "line": 1
  },
  {
-  "t": "cmd",
-  "name": "git switch",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Move to another branch, or create and move to a new one.",
-  "syntax": "git switch [-c] branch",
-  "how": [
-   {
-    "t": "p",
-    "text": "`git switch` changes `HEAD` to another branch and rewrites your working tree to match that branch's last commit. `-c` creates the branch from where you are and switches in one step. Git refuses to switch if you have uncommitted changes that would be overwritten; commit them, or park them with `git stash`. `git switch -` returns to the previous branch. (`git checkout` still works for the same purpose and is what older tutorials show.)",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "branches"
-  ],
-  "see": [
-   "git branch",
-   "git merge"
-  ],
-  "flags": [
-   {
-    "f": "-c NAME",
-    "d": "Create the branch and switch to it."
-   },
-   {
-    "f": "-",
-    "d": "Switch back to the previously checked-out branch."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Start a feature branch",
-    "code": "git switch -c {{branch}}",
-    "out": "Switched to a new branch 'feature/retries'",
-    "anat": null,
-    "line": 652
-   },
-   {
-    "kind": "pipe",
-    "desc": "Switch to the most recently committed branch",
-    "code": "git for-each-ref --sort=-committerdate --format='%(refname:short)' refs/heads | head -1 | xargs git switch",
-    "out": "",
-    "anat": null,
-    "line": 656
-   }
-  ],
-  "gotchas": [],
-  "notes": [],
-  "line": 642
+  "t": "p",
+  "text": "`git branch` lists your branches and marks the current one with `*`. With `-vv` it also shows the last commit of each and the remote branch it follows. `git branch -d NAME` deletes a branch that is already merged. That removes only the label. `-D` deletes a branch that is not merged, too. Its commits then have no name any more, and you can reach them only by their hash, for a while.",
+  "line": 1
  },
  {
-  "t": "cmd",
-  "name": "git stash",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Put uncommitted changes on a shelf so you can switch tasks, then bring them back.",
-  "syntax": "git stash [push -m message] | list | pop | apply | drop",
-  "how": [
-   {
-    "t": "p",
-    "text": "`git stash push` saves your modified tracked files into a stack and restores a clean working tree. You can then switch branches or pull, and later `git stash pop` re-applies the most recent stash and removes it from the stack (`apply` keeps it). `git stash list` shows what is shelved. Untracked files are not stashed unless you add `-u`.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "undo"
-  ],
-  "see": [
-   "git switch",
-   "git restore"
-  ],
-  "flags": [
-   {
-    "f": "push -m MSG",
-    "d": "Stash with a descriptive message."
-   },
-   {
-    "f": "-u",
-    "d": "Include untracked files."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Shelve work in progress and restore it",
-    "code": "git stash push -m \"half-done retry loop\"\ngit stash list\ngit stash pop",
-    "out": "stash@{0}: On main: half-done retry loop",
-    "anat": null,
-    "line": 767
-   },
-   {
-    "kind": "pipe",
-    "desc": "Delete every stash",
-    "code": "git stash list | wc -l\ngit stash clear",
-    "out": "",
-    "anat": null,
-    "line": 773
-   }
-  ],
-  "gotchas": [
-   "If `pop` hits a conflict, git keeps the stash so you do not lose it. Resolve, then `git stash drop`."
-  ],
-  "notes": [],
-  "line": 757
+  "t": "p",
+  "text": "Sometimes you have to switch before your edits are ready for a commit. `git stash push -m \"message\"` puts them on a shelf and cleans the working tree. `git stash list` shows what is on the shelf, and `git stash pop` brings the newest entry back. Files that Git does not track yet stay where they are unless you add `-u`.",
+  "line": 1
  },
  {
-  "t": "cmd",
-  "name": "git merge",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Bring the commits of another branch into the current one.",
-  "syntax": "git merge [--no-ff] [--abort] branch",
-  "how": [
-   {
-    "t": "p",
-    "text": "`git merge branch` finds the common ancestor of the two branches and combines the changes made on each side. If the current branch has not moved since the other branch split off, git simply moves the pointer forward (a **fast-forward**). Otherwise it creates a **merge commit** with two parents. If both sides changed the same lines, git stops with a **conflict** and marks the file for you to resolve by hand (see below).",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "branches"
-  ],
-  "see": [
-   "git branch",
-   "git diff"
-  ],
-  "flags": [
-   {
-    "f": "--no-ff",
-    "d": "Always create a merge commit, even when a fast-forward is possible."
-   },
-   {
-    "f": "--abort",
-    "d": "Cancel an in-progress merge and return to the pre-merge state."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Merge a feature back into main",
-    "code": "git switch main && git merge {{branch}}",
-    "out": "Updating 3d1f717..c3e74a3\nFast-forward\n check.zsh | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)",
-    "anat": null,
-    "line": 671
-   },
-   {
-    "kind": "pipe",
-    "desc": "Show which files a merge would touch before doing it",
-    "code": "git diff --name-only main...{{branch}}",
-    "out": "",
-    "anat": null,
-    "line": 678
-   }
-  ],
-  "gotchas": [
-   "A conflict is not an error in git. It is git asking you to decide. `git merge --abort` always gets you back to safety."
-  ],
-  "notes": [],
-  "line": 661
+  "t": "p",
+  "text": "`git merge NAME` brings the commits of another branch into the one you are on, so first switch to the branch that should receive them. If that branch has not moved since the other one split off, Git only moves its label forward, which is called a **fast-forward**. Otherwise it creates a **merge commit**, a commit with two parents. `--no-ff` asks for a merge commit in both cases. If both sides changed the same lines, Git stops with a **conflict**. That is not an error: Git is asking you to decide.",
+  "line": 1
+ },
+ {
+  "t": "p",
+  "text": "To see what a merge did, let `git log` draw the history:",
+  "line": 1
  },
  {
   "t": "anatomy",
@@ -849,6 +236,11 @@
   "line": 480
  },
  {
+  "t": "p",
+  "text": "The cards of these commands are in [Branches and merging](#github/ref-branches).",
+  "line": 1
+ },
+ {
   "t": "h",
   "level": 3,
   "text": "Resolving a merge conflict",
@@ -857,7 +249,7 @@
  },
  {
   "t": "p",
-  "text": "When two branches change the same line, git cannot decide, so it writes both versions into the file between markers and stops. Everything above `=======` is your branch (`HEAD`), everything below is the incoming branch. This holds for `git merge`. During a rebase the sides are swapped: `HEAD` is the branch you rebase onto, and your own commit is below.",
+  "text": "When two branches change the same line, Git cannot decide, so it writes both versions into the file between markers and stops. Everything above `=======` is your branch (`HEAD`), everything below is the incoming branch. This holds for `git merge`. A **rebase**, which replays your commits on top of another branch, swaps the sides: `HEAD` is the branch you rebase onto, and your own commit is below.",
   "line": 819
  },
  {
@@ -884,7 +276,7 @@
     "children": []
    },
    {
-    "text": "`git add check.zsh` to mark it resolved, then `git commit` (git pre-fills the merge message).",
+    "text": "`git add check.zsh` to mark it resolved, then `git commit` (Git pre-fills the merge message).",
     "children": []
    },
    {
@@ -912,105 +304,19 @@
   "line": 1
  },
  {
-  "t": "cmd",
-  "name": "git clone",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Copy an entire repository, history included, from a remote or a local path.",
-  "syntax": "git clone url [directory]",
-  "how": [
-   {
-    "t": "p",
-    "text": "`git clone` creates a new folder, copies every commit and branch from the source, checks out the default branch and records the source as the remote named `origin`. The URL can be `https://...`, `git@host:user/repo.git` (SSH, see [Remote access with SSH](#ssh)) or a plain path on disk, which makes it easy to practice offline.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "remote"
-  ],
-  "see": [
-   "git remote",
-   "git pull"
-  ],
-  "flags": [],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Clone a project from a remote",
-    "code": "git clone {{url}} {{dir}}",
-    "out": "",
-    "anat": null,
-    "line": 692
-   },
-   {
-    "kind": "pipe",
-    "desc": "Clone every repository listed in a file",
-    "code": "xargs -n 1 git clone < repos.txt",
-    "out": "",
-    "anat": null,
-    "line": 694
-   }
-  ],
-  "gotchas": [
-   "Cloning over HTTPS to a private repository needs a token or credential helper; macOS stores credentials in the Keychain through `git-credential-osxkeychain`."
-  ],
-  "notes": [],
-  "line": 684
+  "t": "p",
+  "text": "`git clone URL` copies a whole repository, history included, into a new folder and records where it came from as the remote `origin`. `git clone URL FOLDER` lets you name the folder. The URL can begin with `https://`, it can have the form `git@host:user/repo.git` for SSH (see [Remote Access with SSH](#ssh)), or it can be a path on your own disk, which lets you practise offline. A private repository over HTTPS also needs a **token**, a long random password for a program, or a credential helper that supplies one. The helper on macOS is `git-credential-osxkeychain`, and it keeps the credentials in the Keychain.",
+  "line": 1
  },
  {
-  "t": "cmd",
-  "name": "git remote",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Manage the named remote repositories your repository talks to.",
-  "syntax": "git remote [-v] [add name url]",
-  "how": [
-   {
-    "t": "p",
-    "text": "A **remote** is a short name for another copy of the repository. The conventional name for the main one is `origin`. `git remote -v` lists the names with their fetch and push URLs. `git remote add origin URL` registers one. Nothing is transferred until you push, pull or fetch.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "remote"
-  ],
-  "see": [
-   "git push",
-   "git pull",
-   "git clone"
-  ],
-  "flags": [],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "List remotes",
-    "code": "git remote -v",
-    "out": "origin\t../remote.git (fetch)\norigin\t../remote.git (push)",
-    "anat": null,
-    "line": 708
-   },
-   {
-    "kind": "ex",
-    "desc": "Add a remote",
-    "code": "git remote add origin {{url}}",
-    "out": "",
-    "anat": null,
-    "line": 713
-   },
-   {
-    "kind": "pipe",
-    "desc": "Print just the push URL of origin",
-    "code": "git remote -v | awk '$1 == \"origin\" && $3 == \"(push)\" {print $2}'",
-    "out": "",
-    "anat": null,
-    "line": 715
-   }
-  ],
-  "gotchas": [],
-  "notes": [],
-  "line": 700
+  "t": "p",
+  "text": "`git remote -v` lists the remotes of a repository and `git remote add NAME URL` adds one. Neither transfers anything. A folder on your disk that serves as a remote is made with `git init --bare`, which leaves out the working tree, because nobody edits files there.",
+  "line": 1
+ },
+ {
+  "t": "p",
+  "text": "`git push` sends your commits to the remote. The first push of a branch names the place:",
+  "line": 1
  },
  {
   "t": "anatomy",
@@ -1040,88 +346,24 @@
   "line": 472
  },
  {
-  "t": "cmd",
-  "name": "git push",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Upload your commits to a remote branch.",
-  "syntax": "git push [-u] [remote] [branch]",
-  "how": [
-   {
-    "t": "p",
-    "text": "`git push` sends the commits the remote does not have and moves the remote branch pointer. The first time, `git push -u origin main` also records `origin/main` as the **upstream** of your `main`, so later a bare `git push` and `git pull` know where to go. The remote refuses a push that would discard commits it already has (a non-fast-forward); pull and merge first.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "remote"
-  ],
-  "see": [
-   "git pull",
-   "git remote"
-  ],
-  "flags": [
-   {
-    "f": "-u",
-    "d": "Set the upstream branch for future pushes and pulls."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "First push of main",
-    "code": "git push -u origin main",
-    "out": "To ../remote.git\n * [new branch]      main -> main\nbranch 'main' set up to track 'origin/main'.",
-    "anat": null,
-    "line": 729
-   }
-  ],
-  "gotchas": [],
-  "notes": [],
-  "line": 720
+  "t": "p",
+  "text": "The **upstream** of your `main` is the branch of the remote that it follows, here `origin/main`. Once it is recorded, a plain `git push` or `git pull` knows where to go. The remote refuses a push if the same branch there has commits that yours does not contain, because the push would discard them. Bring them into your branch first, with `git pull`, or with `git fetch` and then `git merge origin/main`. Then push again. New commits on other branches of the remote do not matter.",
+  "line": 1
  },
  {
-  "t": "cmd",
-  "name": "git pull",
-  "cat": "git",
-  "os": "mac",
-  "sum": "Fetch new commits from the remote and merge them into the current branch.",
-  "syntax": "git pull [--rebase] [remote] [branch]",
-  "how": [
-   {
-    "t": "p",
-    "text": "`git pull` is `git fetch` (download the new commits and update `origin/main`) followed by a merge into your current branch. When your branch has not diverged, it is a fast-forward. With `--rebase` git replays your local commits on top of the fetched ones instead of creating a merge commit, giving a straight history. `git fetch` alone is safe: it updates `origin/*` and leaves your files alone.",
-    "line": 1
-   }
-  ],
-  "tags": [
-   "git",
-   "remote"
-  ],
-  "see": [
-   "git push",
-   "git merge"
-  ],
-  "flags": [
-   {
-    "f": "--rebase",
-    "d": "Replay local commits on top of the remote ones instead of merging."
-   }
-  ],
-  "examples": [
-   {
-    "kind": "ex",
-    "desc": "Update from the remote",
-    "code": "git pull",
-    "out": "Updating c3e74a3..469c041\nFast-forward\n NOTES.md | 1 +\n 1 file changed, 1 insertion(+)",
-    "anat": null,
-    "line": 747
-   }
-  ],
-  "gotchas": [],
-  "notes": [],
-  "line": 738
+  "t": "p",
+  "text": "`git fetch` downloads the new commits and moves `origin/main`, your own record of where the remote stands. It leaves your files alone. `git pull` is `git fetch` followed by a merge into your current branch. If only the remote has new commits, that merge is a fast-forward.",
+  "line": 1
+ },
+ {
+  "t": "p",
+  "text": "If both sides have new commits, you have to say how to combine them. `git pull --no-rebase` makes a merge commit. `git pull --rebase` replays your commits on top of the fetched ones, which gives a straight history. A plain `git pull` stops in this case and asks you to choose, unless your configuration already says which you prefer.",
+  "line": 1
+ },
+ {
+  "t": "p",
+  "text": "The cards of these commands are in [Remotes](#github/ref-remotes).",
+  "line": 1
  },
  {
   "t": "p",
