@@ -119,692 +119,6 @@
    "line": 54
   },
   {
-   "t": "cmd",
-   "name": "socket.socket()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Create a socket object for a chosen address family and type.",
-   "syntax": "socket.socket(family=AF_INET, type=SOCK_STREAM, proto=0) -> socket",
-   "how": [
-    {
-     "t": "p",
-     "text": "The call wraps the `socket(2)` system call and returns an object that owns a file descriptor. Use it as a context manager (`with socket.socket() as s:`) so the descriptor is closed even when an exception happens. The defaults give a TCP socket over IPv4.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`SOCK_DGRAM` selects UDP. For IPv6 use `AF_INET6`; for a dual-stack client prefer `socket.create_connection()`, which tries every address a name resolves to.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "sockets",
-    "tcp",
-    "udp"
-   ],
-   "see": [
-    "socket.bind()",
-    "socket.create_connection()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Open and close a TCP socket, and inspect it",
-     "code": "python3 -c 'import socket; s = socket.socket(); print(s.family, s.type, s.fileno()); s.close()'",
-     "out": "",
-     "anat": null,
-     "line": 68
-    },
-    {
-     "kind": "pipe",
-     "desc": "List the socket type constants Python knows, sorted",
-     "code": "python3 -c 'import socket; print(*[n for n in dir(socket) if n.startswith(\"SOCK_\")], sep=\"\\n\")' | sort",
-     "out": "",
-     "anat": null,
-     "line": 70
-    }
-   ],
-   "gotchas": [
-    "A socket you forget to close keeps its descriptor and, for a listener, its port. Always use `with`."
-   ],
-   "notes": [],
-   "line": 57,
-   "id": "py-socket-socket"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.bind()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Attach a local address and port to a socket so clients can reach it.",
-   "syntax": "sock.bind((host, port))",
-   "how": [
-    {
-     "t": "p",
-     "text": "The argument is one tuple for IPv4: the address and the port. `\"127.0.0.1\"` accepts connections only from this machine. `\"\"` or `\"0.0.0.0\"` accepts them on every interface, which exposes the service to your whole LAN. Port 0 asks the kernel to pick a free port, and `sock.getsockname()` tells you which one.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Ports below 1024 are privileged on many systems; macOS lets ordinary users bind low ports on all interfaces since Mojave, but do not rely on it elsewhere. Use ports above 1024 for experiments.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "sockets",
-    "server"
-   ],
-   "see": [
-    "socket.listen()",
-    "socket.setsockopt()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Let the kernel choose a free port",
-     "code": "python3 -c 'import socket; s = socket.socket(); s.bind((\"127.0.0.1\", 0)); print(s.getsockname())'",
-     "out": "",
-     "anat": null,
-     "line": 87
-    },
-    {
-     "kind": "pipe",
-     "desc": "Ask for three free ports and sort them",
-     "code": "for i in 1 2 3; do python3 -c 'import socket; s=socket.socket(); s.bind((\"127.0.0.1\", 0)); print(s.getsockname()[1])'; done | sort -n",
-     "out": "",
-     "anat": null,
-     "line": 89
-    }
-   ],
-   "gotchas": [
-    "`OSError: [Errno 48] Address already in use` (Linux: 98) means another socket holds the port, or a recent connection lingers in TIME_WAIT. Check with `lsof -nP -iTCP:9000`, and set `SO_REUSEADDR` (below) for the TIME_WAIT case."
-   ],
-   "notes": [],
-   "line": 76,
-   "id": "py-socket-bind"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.listen()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Mark a bound socket as passive so the kernel accepts connections for it.",
-   "syntax": "sock.listen(backlog=None)",
-   "how": [
-    {
-     "t": "p",
-     "text": "After `listen()` the socket is in the LISTEN state and the kernel completes TCP handshakes on its behalf. Finished connections wait in a queue until your code calls `accept()`. `backlog` caps that queue; the default is a sensible system value, so you rarely pass it.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sockets",
-    "server"
-   ],
-   "see": [
-    "socket.accept()",
-    "lsof -i"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "See the LISTEN state from another Terminal tab",
-     "code": "python3 -c 'import socket,time; s=socket.socket(); s.bind((\"127.0.0.1\",9100)); s.listen(); time.sleep(30)' &\nlsof -nP -iTCP:9100 -sTCP:LISTEN",
-     "out": "",
-     "anat": null,
-     "line": 104
-    },
-    {
-     "kind": "pipe",
-     "desc": "Kill the background listener by port",
-     "code": "kill $(lsof -tiTCP:9100 -sTCP:LISTEN)",
-     "out": "",
-     "anat": null,
-     "line": 107
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 95,
-   "id": "py-socket-listen"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.accept()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Wait for a client and return a new connected socket plus the client's address.",
-   "syntax": "conn, addr = sock.accept()",
-   "how": [
-    {
-     "t": "p",
-     "text": "`accept()` blocks until a completed handshake is in the queue, then returns a new socket bound to that one conversation and the peer's `(ip, port)`. The listening socket stays open. A server loop is `while True: conn, addr = srv.accept()`, followed by handling the client inline (one at a time) or in a thread (many at once).",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sockets",
-    "server"
-   ],
-   "see": [
-    "socket.listen()",
-    "threading.Thread"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Accept one connection, then stop",
-     "code": "python3 -c 'import socket; s=socket.socket(); s.bind((\"127.0.0.1\",9101)); s.listen(); c,a=s.accept(); print(\"from\",a)'",
-     "out": "",
-     "anat": null,
-     "line": 121
-    },
-    {
-     "kind": "pipe",
-     "desc": "Connect to it from another tab with nc",
-     "code": "echo hi | nc 127.0.0.1 9101",
-     "out": "",
-     "anat": null,
-     "line": 123
-    }
-   ],
-   "gotchas": [
-    "A blocked `accept()` ignores everything else your program wants to do. Use threads, `settimeout()` or `selectors` when the server must also watch for shutdown."
-   ],
-   "notes": [],
-   "line": 112,
-   "id": "py-socket-accept"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.connect()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Open a TCP connection to a remote address.",
-   "syntax": "sock.connect((host, port))",
-   "how": [
-    {
-     "t": "p",
-     "text": "The kernel sends a SYN, waits for SYN-ACK and completes the handshake. `connect` blocks until that finishes, fails with `ConnectionRefusedError` (an RST came back: nothing listens there), or hits the socket's timeout (no answer at all, often a firewall dropping packets). Those two failures look different on the wire and in code, and the difference is the basis of port scanning.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sockets",
-    "client"
-   ],
-   "see": [
-    "socket.create_connection()",
-    "socket.connect_ex()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Connect to a local listener",
-     "code": "python3 -c 'import socket; s=socket.socket(); s.settimeout(2); s.connect((\"127.0.0.1\", 9000)); print(\"connected\")'",
-     "out": "",
-     "anat": null,
-     "line": 138
-    },
-    {
-     "kind": "pipe",
-     "desc": "Keep only the last line of the traceback when nothing listens",
-     "code": "python3 -c 'import socket; s=socket.socket(); s.settimeout(2); s.connect((\"127.0.0.1\", 9000))' 2>&1 | tail -n 1",
-     "out": "",
-     "anat": null,
-     "line": 140
-    }
-   ],
-   "gotchas": [
-    "`connect((\"example.com\", 80))` resolves the name for you but only tries the first IPv4 address. Prefer `socket.create_connection()`."
-   ],
-   "notes": [],
-   "line": 129,
-   "id": "py-socket-connect"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.create_connection()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Resolve a name and connect to the first address that works, IPv4 or IPv6.",
-   "syntax": "socket.create_connection((host, port), timeout=None, source_address=None) -> socket",
-   "how": [
-    {
-     "t": "p",
-     "text": "The function calls `getaddrinfo()` and tries each result in order until one connects, so a host with both AAAA and A records works even when one family is broken. The `timeout` applies to the connect and stays set on the returned socket for later `recv()` calls.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sockets",
-    "client"
-   ],
-   "see": [
-    "socket.getaddrinfo()",
-    "socket.settimeout()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Connect with a 3 second timeout and print the peer",
-     "code": "python3 -c 'import socket; s = socket.create_connection((\"example.com\", 80), timeout=3); print(s.getpeername()); s.close()'",
-     "out": "",
-     "anat": null,
-     "line": 155
-    },
-    {
-     "kind": "pipe",
-     "desc": "Take the target from stdin and show both ends of the connection (start python3 -m http.server 8000 --bind 127.0.0.1 first)",
-     "code": "printf '127.0.0.1 8000\\n' | python3 -c 'import socket,sys; h,p=sys.stdin.read().split(); s=socket.create_connection((h,int(p)),timeout=3); print(s.getsockname(),\"->\",s.getpeername())'",
-     "out": "",
-     "anat": null,
-     "line": 157
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 146,
-   "id": "py-socket-create-connection"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.sendall()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Send all of a bytes object, retrying until the kernel has taken every byte.",
-   "syntax": "sock.sendall(data: bytes) -> None",
-   "how": [
-    {
-     "t": "p",
-     "text": "`send()` may accept fewer bytes than you offered (it returns how many it took). `sendall()` loops until everything is queued or an error occurs, so it is the right default for TCP. It queues data in the kernel's send buffer: it returning does not mean the peer has read the data.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Sockets carry **bytes**. Encode text first: `\"hello\".encode()` gives UTF-8 bytes, and `b\"hello\"` is a literal.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "sockets",
-    "bytes"
-   ],
-   "see": [
-    "socket.recv()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Send a message (the peer must be listening)",
-     "code": "python3 -c 'import socket; s=socket.create_connection((\"127.0.0.1\", 9000)); s.sendall(\"hello\\n\".encode()); s.close()'",
-     "out": "",
-     "anat": null,
-     "line": 173
-    },
-    {
-     "kind": "pipe",
-     "desc": "Send whatever arrives on stdin (listen first with nc -l 127.0.0.1 9000)",
-     "code": "printf 'hello\\n' | python3 -c 'import socket,sys; s=socket.create_connection((\"127.0.0.1\",9000)); s.sendall(sys.stdin.buffer.read()); s.close()'",
-     "out": "",
-     "anat": null,
-     "line": 175
-    }
-   ],
-   "gotchas": [
-    "`s.sendall(\"text\")` raises `TypeError: a bytes-like object is required`. Encode first."
-   ],
-   "notes": [],
-   "line": 162,
-   "id": "py-socket-sendall"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.recv()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Read up to a maximum number of bytes from a socket.",
-   "syntax": "sock.recv(bufsize) -> bytes",
-   "how": [
-    {
-     "t": "p",
-     "text": "`recv(4096)` blocks until at least one byte is available, then returns between 1 and 4096 bytes. It never promises a whole message. An **empty bytes object `b\"\"` means the peer closed its sending side**; it is not an error and it is how every read loop ends.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "If a timeout is set and nothing arrives in time, `recv` raises `TimeoutError` (`socket.timeout` is an alias of it).",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "sockets",
-    "bytes"
-   ],
-   "see": [
-    "socket.sendall()",
-    "socket.settimeout()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Read everything until the peer closes",
-     "code": "python3 -c 'import socket; s=socket.create_connection((\"127.0.0.1\", 8000)); s.sendall(b\"HEAD / HTTP/1.0\\r\\n\\r\\n\"); b=b\"\"\nwhile c:=s.recv(4096): b+=c\nprint(b.decode()[:60])'",
-     "out": "",
-     "anat": null,
-     "line": 192
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count the bytes of a whole response (start python3 -m http.server 8000 --bind 127.0.0.1 first)",
-     "code": "python3 -c 'import socket,sys; s=socket.create_connection((\"127.0.0.1\",8000)); s.sendall(b\"GET / HTTP/1.0\\r\\n\\r\\n\"); [sys.stdout.buffer.write(c) for c in iter(lambda: s.recv(4096), b\"\")]' | wc -c",
-     "out": "",
-     "anat": null,
-     "line": 196
-    }
-   ],
-   "gotchas": [
-    "Treating one `recv()` as one message works on loopback with tiny messages and fails on real networks. See the framing section."
-   ],
-   "notes": [],
-   "line": 181,
-   "id": "py-socket-recv"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.settimeout()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Set how long blocking socket calls may wait.",
-   "syntax": "sock.settimeout(seconds | None)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`None` (the default) blocks forever. A number makes `connect`, `accept`, `recv` and `send` raise `TimeoutError` after that many seconds. `0.0` puts the socket in non-blocking mode, where calls that cannot finish at once raise `BlockingIOError`. A scanner needs a short timeout (0.3 to 1 second on a LAN) or one filtered port stalls a worker for minutes.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sockets",
-    "timeout"
-   ],
-   "see": [
-    "socket.connect_ex()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "A connect that gives up after half a second",
-     "code": "python3 -c 'import socket; s=socket.socket(); s.settimeout(0.5)\nprint(s.connect_ex((\"192.168.1.250\", 80)))'",
-     "out": "",
-     "anat": null,
-     "line": 211
-    },
-    {
-     "kind": "pipe",
-     "desc": "Show only the exception a silent peer produces",
-     "code": "python3 -c 'import socket; l=socket.socket(); l.bind((\"127.0.0.1\",0)); l.listen(); s=socket.create_connection(l.getsockname()); s.settimeout(0.5); s.recv(10)' 2>&1 | tail -n 1",
-     "out": "",
-     "anat": null,
-     "line": 214
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 202,
-   "id": "py-socket-settimeout"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.connect_ex()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Like connect(), but return an error number instead of raising an exception.",
-   "syntax": "sock.connect_ex((host, port)) -> int",
-   "how": [
-    {
-     "t": "p",
-     "text": "Returns `0` on success and a non-zero `errno` otherwise: `ECONNREFUSED` (61 on macOS, 111 on Linux) when a closed port answered with RST, and a timeout or `EHOSTUNREACH` code when nothing answered or the network said no route. That makes it a compact open-port test with no `try`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sockets",
-    "scanning"
-   ],
-   "see": [
-    "socket.connect()",
-    "nc"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Test one port",
-     "code": "python3 -c 'import socket; s=socket.socket(); s.settimeout(1); print(\"open\" if s.connect_ex((\"127.0.0.1\", 8000)) == 0 else \"closed\")'",
-     "out": "",
-     "anat": null,
-     "line": 228
-    },
-    {
-     "kind": "pipe",
-     "desc": "Sweep a few loopback ports from seq and keep the open ones",
-     "code": "seq 8000 8003 | python3 -c 'import socket,sys; [print(p, \"open\" if socket.socket().connect_ex((\"127.0.0.1\", int(p))) == 0 else \"closed\") for p in sys.stdin.read().split()]' | grep open",
-     "out": "",
-     "anat": null,
-     "line": 230
-    }
-   ],
-   "gotchas": [
-    "Pass an IP address. If you pass a name that fails to resolve it still raises `socket.gaierror`."
-   ],
-   "notes": [],
-   "line": 219,
-   "id": "py-socket-connect-ex"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.sendto() recvfrom()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Send and receive single UDP datagrams, each tagged with an address.",
-   "syntax": "sock.sendto(data, (host, port));  data, addr = sock.recvfrom(bufsize)",
-   "how": [
-    {
-     "t": "p",
-     "text": "A UDP socket has no connection. `sendto` addresses each datagram separately, and `recvfrom` returns one whole datagram together with the sender's `(ip, port)`. Datagram boundaries are preserved (unlike TCP), but delivery, order and even arrival are not guaranteed. If nobody listens, `sendto` still succeeds; you learn about the problem only by timing out.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sockets",
-    "udp"
-   ],
-   "see": [
-    "nc",
-    "socket.settimeout()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Send a datagram to a port where nothing listens, and wait",
-     "code": "python3 -c 'import socket; s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.settimeout(1); s.sendto(b\"hi\", (\"127.0.0.1\", 9999)); print(s.recvfrom(100))'",
-     "out": "",
-     "anat": null,
-     "line": 245
-    },
-    {
-     "kind": "pipe",
-     "desc": "Send stdin as a datagram to your own loopback receiver and read it back",
-     "code": "printf 'ping' | python3 -c 'import socket,sys; r=socket.socket(socket.AF_INET, socket.SOCK_DGRAM); r.bind((\"127.0.0.1\",0)); s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.sendto(sys.stdin.buffer.read(), r.getsockname()); print(r.recvfrom(100))'",
-     "out": "",
-     "anat": null,
-     "line": 247
-    }
-   ],
-   "gotchas": [
-    "A socket you have not `connect()`ed never reports ICMP port unreachable, so a missing listener looks like a timeout. If you call `connect()` on the UDP socket first (which only sets a default peer), the error does surface as `ConnectionRefusedError` on the next `send` or `recv`."
-   ],
-   "notes": [],
-   "line": 236,
-   "id": "py-socket-udp"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.getaddrinfo()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Resolve a host name and port into ready-to-use socket addresses, IPv4 and IPv6.",
-   "syntax": "socket.getaddrinfo(host, port, family=0, type=0, proto=0, flags=0) -> list",
-   "how": [
-    {
-     "t": "p",
-     "text": "This is the portable name resolver, the one browsers and `curl` use through the C library. It consults `/etc/hosts`, the macOS resolver and DNS in the order the system defines, and returns one 5-tuple per usable address: `(family, type, proto, canonname, sockaddr)`. Pass `family=socket.AF_INET` to keep only IPv4. `sockaddr` is `(ip, port)` for IPv4 and a 4-tuple for IPv6.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "The older `socket.gethostbyname(name)` returns a single IPv4 string and `socket.gethostname()` returns your own machine's name. Prefer `getaddrinfo`.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "dns",
-    "sockets"
-   ],
-   "see": [
-    "dig",
-    "dscacheutil"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "List the addresses for a name",
-     "code": "python3 -c 'import socket; print(sorted({i[4][0] for i in socket.getaddrinfo(\"example.com\", 443, proto=socket.IPPROTO_TCP)}))'",
-     "out": "",
-     "anat": null,
-     "line": 264
-    },
-    {
-     "kind": "pipe",
-     "desc": "Resolve every name in hosts.txt",
-     "code": "python3 -c 'import socket,sys\nfor n in sys.stdin.read().split():\n    print(n, socket.getaddrinfo(n, None, socket.AF_INET)[0][4][0])' < ~/lab/hosts.txt",
-     "out": "",
-     "anat": null,
-     "line": 266
-    }
-   ],
-   "gotchas": [
-    "Failures raise `socket.gaierror`; its `.strerror` is the message. This is not `dig`: it follows system policy, so `/etc/hosts` entries and per-domain VPN resolvers apply."
-   ],
-   "notes": [],
-   "line": 253,
-   "id": "py-socket-getaddrinfo"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.setsockopt()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Change a socket option at the socket or protocol level.",
-   "syntax": "sock.setsockopt(level, option, value)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The one every server needs is `SO_REUSEADDR`. After a server stops, its closed connections sit in TIME_WAIT for up to a couple of minutes, and without the option `bind` on the same port fails with \"Address already in use\". With the option, `bind` succeeds as long as no socket is actually listening. It does not let two live listeners share a port.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sockets",
-    "options"
-   ],
-   "see": [
-    "socket.bind()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Set the option before bind() so a restarted server can reuse its port",
-     "code": "python3 -c 'import socket; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind((\"127.0.0.1\", 9000)); print(\"bound\")'",
-     "out": "",
-     "anat": null,
-     "line": 283
-    },
-    {
-     "kind": "pipe",
-     "desc": "Look for lingering connections that cause the error",
-     "code": "netstat -an -p tcp | grep -c TIME_WAIT",
-     "out": "",
-     "anat": null,
-     "line": 285
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 274,
-   "id": "py-socket-setsockopt"
-  },
-  {
-   "t": "cmd",
-   "name": "socket.makefile()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Wrap a socket in a file object so you can read it line by line.",
-   "syntax": "sock.makefile(mode=\"r\", encoding=None, newline=None) -> file",
-   "how": [
-    {
-     "t": "p",
-     "text": "The wrapper adds buffering and decoding, so `for line in f:` yields one complete newline-terminated line at a time even when the bytes arrive in odd pieces. This is the easiest fix for line-oriented protocols (chat, SMTP, redis-like command sets).",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "sockets",
-    "text"
-   ],
-   "see": [
-    "socket.recv()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Read a server's lines (start `python3 -m http.server 8000 --bind 127.0.0.1` first)",
-     "code": "python3 -c 'import socket; s=socket.create_connection((\"127.0.0.1\", 8000)); s.sendall(b\"GET / HTTP/1.0\\r\\n\\r\\n\"); print(s.makefile(\"r\", encoding=\"utf-8\").readline().rstrip())'",
-     "out": "HTTP/1.0 200 OK",
-     "anat": null,
-     "line": 299
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print every response line, then keep only the Content headers",
-     "code": "python3 -c 'import socket; s=socket.create_connection((\"127.0.0.1\", 8000)); s.sendall(b\"GET / HTTP/1.0\\r\\n\\r\\n\"); [print(l.rstrip()) for l in s.makefile(\"r\", encoding=\"utf-8\")]' | grep -i content-",
-     "out": "",
-     "anat": null,
-     "line": 303
-    }
-   ],
-   "gotchas": [
-    "Write and flush explicitly if you use a `\"w\"` file; mixing `makefile` reads with direct `recv()` on the same socket loses buffered data."
-   ],
-   "notes": [],
-   "line": 290,
-   "id": "py-socket-makefile"
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "A TCP echo server and client",
@@ -1442,145 +756,6 @@
    "code": "from urllib.parse import urlsplit, parse_qs, urlencode, quote\n\nu = urlsplit(\"https://user@example.com:8443/api/v1/hosts?name=web+01&tag=a&tag=b#top\")\nprint(u.scheme, u.hostname, u.port, u.path, u.query, u.fragment)\nprint(parse_qs(u.query))\nprint(urlencode({\"q\": \"port scan\", \"n\": 5}))\nprint(quote(\"/lab/my file.txt\"))",
    "line": 871,
    "out": "https example.com 8443 /api/v1/hosts name=web+01&tag=a&tag=b top\n{'name': ['web 01'], 'tag': ['a', 'b']}\nq=port+scan&n=5\n/lab/my%20file.txt"
-  },
-  {
-   "t": "cmd",
-   "name": "urllib.parse.urlsplit()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Split a URL into scheme, host, port, path, query and fragment.",
-   "syntax": "urlsplit(url) -> SplitResult;  parse_qs(query) -> dict;  urlencode(dict) -> str;  quote(text) -> str",
-   "how": [
-    {
-     "t": "p",
-     "text": "`urlsplit` returns a named tuple whose `.hostname` and `.port` are already extracted (`port` is `None` when absent). `parse_qs` decodes a query string into lists, because a key can repeat. `urlencode` and `quote` percent-encode values, so building URLs with them avoids broken requests from spaces or `&` inside values. Never splice user text into a URL by hand.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "url",
-    "http"
-   ],
-   "see": [
-    "urllib.request.urlopen()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Take a URL apart",
-     "code": "from urllib.parse import urlsplit\nu = urlsplit(\"http://192.168.1.10:8080/status?verbose=1\")\nprint(u.hostname, u.port, u.path, u.query)",
-     "out": "192.168.1.10 8080 /status verbose=1",
-     "anat": null,
-     "line": 896
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pull the host and port out of a list of URLs on stdin",
-     "code": "printf 'http://a.example:8080/x?y=1\\nhttps://b.example/\\n' | python3 -c 'import sys; from urllib.parse import urlsplit; [print(urlsplit(l).hostname, urlsplit(l).port) for l in sys.stdin.read().split()]'",
-     "out": "",
-     "anat": null,
-     "line": 902
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 887,
-   "id": "py-urlsplit"
-  },
-  {
-   "t": "cmd",
-   "name": "urllib.request.urlopen()",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Open a URL and return a file-like response object.",
-   "syntax": "urllib.request.urlopen(url_or_request, data=None, timeout=...) -> HTTPResponse",
-   "how": [
-    {
-     "t": "p",
-     "text": "The response has `.status`, `.headers`, `.read()` and works as a context manager. Status codes of 400 and above raise `urllib.error.HTTPError`, which is also a response object (it has `.code` and a readable body). Network failures raise `urllib.error.URLError`. Always pass `timeout=`, because the default is to wait forever. Pass a `urllib.request.Request(url, headers={...}, method=\"POST\", data=b\"...\")` for headers or other methods.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "http",
-    "client"
-   ],
-   "see": [
-    "http.client.HTTPConnection",
-    "curl"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Fetch a status code from your own server",
-     "code": "python3 -c 'import urllib.request as u; r = u.urlopen(\"http://127.0.0.1:8000/\", timeout=3); print(r.status, r.headers[\"Content-Type\"])'",
-     "out": "",
-     "anat": null,
-     "line": 916
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count the links in a page from your own server",
-     "code": "python3 -c 'import urllib.request as u; print(u.urlopen(\"http://127.0.0.1:8000/\", timeout=3).read().decode())' | grep -c href",
-     "out": "",
-     "anat": null,
-     "line": 918
-    }
-   ],
-   "gotchas": [
-    "python.org builds of Python on macOS may fail HTTPS with `CERTIFICATE_VERIFY_FAILED` until you run the bundled `Install Certificates.command`; see [Environment fixes](#fixes)."
-   ],
-   "notes": [],
-   "line": 907,
-   "id": "py-urlopen"
-  },
-  {
-   "t": "cmd",
-   "name": "http.client.HTTPConnection",
-   "cat": "py-mod",
-   "os": "py",
-   "sum": "Send HTTP requests over a connection you control, one step at a time.",
-   "syntax": "conn = http.client.HTTPConnection(host, port, timeout=...);  conn.request(method, path, body=None, headers={});  resp = conn.getresponse()",
-   "how": [
-    {
-     "t": "p",
-     "text": "`HTTPSConnection` is the TLS variant. You get the status, reason, headers (`resp.getheader(...)`) and body (`resp.read()`) separately, and you can reuse one connection for several requests. Read the whole body before the next request on the same connection. This is the module `urllib` is built on; use it when you need exact control, for example to time the phases of a request.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "http",
-    "client"
-   ],
-   "see": [
-    "urllib.request.urlopen()",
-    "curl -I"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Request the status line and one header",
-     "code": "python3 -c 'import http.client as h; c = h.HTTPConnection(\"127.0.0.1\", 8000, timeout=3); c.request(\"HEAD\", \"/\"); r = c.getresponse(); print(r.status, r.reason, r.getheader(\"Server\"))'",
-     "out": "",
-     "anat": null,
-     "line": 933
-    },
-    {
-     "kind": "pipe",
-     "desc": "Sort the response headers",
-     "code": "python3 -c 'import http.client as h; c=h.HTTPConnection(\"127.0.0.1\",8000,timeout=3); c.request(\"HEAD\",\"/\"); print(*c.getresponse().getheaders(), sep=\"\\n\")' | sort",
-     "out": "",
-     "anat": null,
-     "line": 935
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 924,
-   "id": "py-http-client"
   },
   {
    "t": "p",
@@ -2558,6 +1733,853 @@
     }
    ],
    "line": 1454
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The cards of the socket calls, from What a socket is, and of urllib.parse.urlsplit(), urllib.request.urlopen() and http.client.HTTPConnection, from urllib, http.client and a tiny API. They are for looking a call up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Sockets",
+   "id": "ref-socket"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.socket()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Create a socket object for a chosen address family and type.",
+   "syntax": "socket.socket(family=AF_INET, type=SOCK_STREAM, proto=0) -> socket",
+   "how": [
+    {
+     "t": "p",
+     "text": "The call wraps the `socket(2)` system call and returns an object that owns a file descriptor. Use it as a context manager (`with socket.socket() as s:`) so the descriptor is closed even when an exception happens. The defaults give a TCP socket over IPv4.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`SOCK_DGRAM` selects UDP. For IPv6 use `AF_INET6`; for a dual-stack client prefer `socket.create_connection()`, which tries every address a name resolves to.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "sockets",
+    "tcp",
+    "udp"
+   ],
+   "see": [
+    "socket.bind()",
+    "socket.create_connection()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Open and close a TCP socket, and inspect it",
+     "code": "python3 -c 'import socket; s = socket.socket(); print(s.family, s.type, s.fileno()); s.close()'",
+     "out": "",
+     "anat": null,
+     "line": 68
+    },
+    {
+     "kind": "pipe",
+     "desc": "List the socket type constants Python knows, sorted",
+     "code": "python3 -c 'import socket; print(*[n for n in dir(socket) if n.startswith(\"SOCK_\")], sep=\"\\n\")' | sort",
+     "out": "",
+     "anat": null,
+     "line": 70
+    }
+   ],
+   "gotchas": [
+    "A socket you forget to close keeps its descriptor and, for a listener, its port. Always use `with`."
+   ],
+   "notes": [],
+   "line": 57,
+   "id": "py-socket-socket"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.bind()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Attach a local address and port to a socket so clients can reach it.",
+   "syntax": "sock.bind((host, port))",
+   "how": [
+    {
+     "t": "p",
+     "text": "The argument is one tuple for IPv4: the address and the port. `\"127.0.0.1\"` accepts connections only from this machine. `\"\"` or `\"0.0.0.0\"` accepts them on every interface, which exposes the service to your whole LAN. Port 0 asks the kernel to pick a free port, and `sock.getsockname()` tells you which one.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Ports below 1024 are privileged on many systems; macOS lets ordinary users bind low ports on all interfaces since Mojave, but do not rely on it elsewhere. Use ports above 1024 for experiments.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "sockets",
+    "server"
+   ],
+   "see": [
+    "socket.listen()",
+    "socket.setsockopt()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Let the kernel choose a free port",
+     "code": "python3 -c 'import socket; s = socket.socket(); s.bind((\"127.0.0.1\", 0)); print(s.getsockname())'",
+     "out": "",
+     "anat": null,
+     "line": 87
+    },
+    {
+     "kind": "pipe",
+     "desc": "Ask for three free ports and sort them",
+     "code": "for i in 1 2 3; do python3 -c 'import socket; s=socket.socket(); s.bind((\"127.0.0.1\", 0)); print(s.getsockname()[1])'; done | sort -n",
+     "out": "",
+     "anat": null,
+     "line": 89
+    }
+   ],
+   "gotchas": [
+    "`OSError: [Errno 48] Address already in use` (Linux: 98) means another socket holds the port, or a recent connection lingers in TIME_WAIT. Check with `lsof -nP -iTCP:9000`, and set `SO_REUSEADDR` (below) for the TIME_WAIT case."
+   ],
+   "notes": [],
+   "line": 76,
+   "id": "py-socket-bind"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.listen()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Mark a bound socket as passive so the kernel accepts connections for it.",
+   "syntax": "sock.listen(backlog=None)",
+   "how": [
+    {
+     "t": "p",
+     "text": "After `listen()` the socket is in the LISTEN state and the kernel completes TCP handshakes on its behalf. Finished connections wait in a queue until your code calls `accept()`. `backlog` caps that queue; the default is a sensible system value, so you rarely pass it.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sockets",
+    "server"
+   ],
+   "see": [
+    "socket.accept()",
+    "lsof -i"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "See the LISTEN state from another Terminal tab",
+     "code": "python3 -c 'import socket,time; s=socket.socket(); s.bind((\"127.0.0.1\",9100)); s.listen(); time.sleep(30)' &\nlsof -nP -iTCP:9100 -sTCP:LISTEN",
+     "out": "",
+     "anat": null,
+     "line": 104
+    },
+    {
+     "kind": "pipe",
+     "desc": "Kill the background listener by port",
+     "code": "kill $(lsof -tiTCP:9100 -sTCP:LISTEN)",
+     "out": "",
+     "anat": null,
+     "line": 107
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 95,
+   "id": "py-socket-listen"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.accept()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Wait for a client and return a new connected socket plus the client's address.",
+   "syntax": "conn, addr = sock.accept()",
+   "how": [
+    {
+     "t": "p",
+     "text": "`accept()` blocks until a completed handshake is in the queue, then returns a new socket bound to that one conversation and the peer's `(ip, port)`. The listening socket stays open. A server loop is `while True: conn, addr = srv.accept()`, followed by handling the client inline (one at a time) or in a thread (many at once).",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sockets",
+    "server"
+   ],
+   "see": [
+    "socket.listen()",
+    "threading.Thread"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Accept one connection, then stop",
+     "code": "python3 -c 'import socket; s=socket.socket(); s.bind((\"127.0.0.1\",9101)); s.listen(); c,a=s.accept(); print(\"from\",a)'",
+     "out": "",
+     "anat": null,
+     "line": 121
+    },
+    {
+     "kind": "pipe",
+     "desc": "Connect to it from another tab with nc",
+     "code": "echo hi | nc 127.0.0.1 9101",
+     "out": "",
+     "anat": null,
+     "line": 123
+    }
+   ],
+   "gotchas": [
+    "A blocked `accept()` ignores everything else your program wants to do. Use threads, `settimeout()` or `selectors` when the server must also watch for shutdown."
+   ],
+   "notes": [],
+   "line": 112,
+   "id": "py-socket-accept"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.connect()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Open a TCP connection to a remote address.",
+   "syntax": "sock.connect((host, port))",
+   "how": [
+    {
+     "t": "p",
+     "text": "The kernel sends a SYN, waits for SYN-ACK and completes the handshake. `connect` blocks until that finishes, fails with `ConnectionRefusedError` (an RST came back: nothing listens there), or hits the socket's timeout (no answer at all, often a firewall dropping packets). Those two failures look different on the wire and in code, and the difference is the basis of port scanning.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sockets",
+    "client"
+   ],
+   "see": [
+    "socket.create_connection()",
+    "socket.connect_ex()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Connect to a local listener",
+     "code": "python3 -c 'import socket; s=socket.socket(); s.settimeout(2); s.connect((\"127.0.0.1\", 9000)); print(\"connected\")'",
+     "out": "",
+     "anat": null,
+     "line": 138
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep only the last line of the traceback when nothing listens",
+     "code": "python3 -c 'import socket; s=socket.socket(); s.settimeout(2); s.connect((\"127.0.0.1\", 9000))' 2>&1 | tail -n 1",
+     "out": "",
+     "anat": null,
+     "line": 140
+    }
+   ],
+   "gotchas": [
+    "`connect((\"example.com\", 80))` resolves the name for you but only tries the first IPv4 address. Prefer `socket.create_connection()`."
+   ],
+   "notes": [],
+   "line": 129,
+   "id": "py-socket-connect"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.create_connection()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Resolve a name and connect to the first address that works, IPv4 or IPv6.",
+   "syntax": "socket.create_connection((host, port), timeout=None, source_address=None) -> socket",
+   "how": [
+    {
+     "t": "p",
+     "text": "The function calls `getaddrinfo()` and tries each result in order until one connects, so a host with both AAAA and A records works even when one family is broken. The `timeout` applies to the connect and stays set on the returned socket for later `recv()` calls.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sockets",
+    "client"
+   ],
+   "see": [
+    "socket.getaddrinfo()",
+    "socket.settimeout()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Connect with a 3 second timeout and print the peer",
+     "code": "python3 -c 'import socket; s = socket.create_connection((\"example.com\", 80), timeout=3); print(s.getpeername()); s.close()'",
+     "out": "",
+     "anat": null,
+     "line": 155
+    },
+    {
+     "kind": "pipe",
+     "desc": "Take the target from stdin and show both ends of the connection (start python3 -m http.server 8000 --bind 127.0.0.1 first)",
+     "code": "printf '127.0.0.1 8000\\n' | python3 -c 'import socket,sys; h,p=sys.stdin.read().split(); s=socket.create_connection((h,int(p)),timeout=3); print(s.getsockname(),\"->\",s.getpeername())'",
+     "out": "",
+     "anat": null,
+     "line": 157
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 146,
+   "id": "py-socket-create-connection"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.sendall()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Send all of a bytes object, retrying until the kernel has taken every byte.",
+   "syntax": "sock.sendall(data: bytes) -> None",
+   "how": [
+    {
+     "t": "p",
+     "text": "`send()` may accept fewer bytes than you offered (it returns how many it took). `sendall()` loops until everything is queued or an error occurs, so it is the right default for TCP. It queues data in the kernel's send buffer: it returning does not mean the peer has read the data.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Sockets carry **bytes**. Encode text first: `\"hello\".encode()` gives UTF-8 bytes, and `b\"hello\"` is a literal.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "sockets",
+    "bytes"
+   ],
+   "see": [
+    "socket.recv()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Send a message (the peer must be listening)",
+     "code": "python3 -c 'import socket; s=socket.create_connection((\"127.0.0.1\", 9000)); s.sendall(\"hello\\n\".encode()); s.close()'",
+     "out": "",
+     "anat": null,
+     "line": 173
+    },
+    {
+     "kind": "pipe",
+     "desc": "Send whatever arrives on stdin (listen first with nc -l 127.0.0.1 9000)",
+     "code": "printf 'hello\\n' | python3 -c 'import socket,sys; s=socket.create_connection((\"127.0.0.1\",9000)); s.sendall(sys.stdin.buffer.read()); s.close()'",
+     "out": "",
+     "anat": null,
+     "line": 175
+    }
+   ],
+   "gotchas": [
+    "`s.sendall(\"text\")` raises `TypeError: a bytes-like object is required`. Encode first."
+   ],
+   "notes": [],
+   "line": 162,
+   "id": "py-socket-sendall"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.recv()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Read up to a maximum number of bytes from a socket.",
+   "syntax": "sock.recv(bufsize) -> bytes",
+   "how": [
+    {
+     "t": "p",
+     "text": "`recv(4096)` blocks until at least one byte is available, then returns between 1 and 4096 bytes. It never promises a whole message. An **empty bytes object `b\"\"` means the peer closed its sending side**; it is not an error and it is how every read loop ends.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "If a timeout is set and nothing arrives in time, `recv` raises `TimeoutError` (`socket.timeout` is an alias of it).",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "sockets",
+    "bytes"
+   ],
+   "see": [
+    "socket.sendall()",
+    "socket.settimeout()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Read everything until the peer closes",
+     "code": "python3 -c 'import socket; s=socket.create_connection((\"127.0.0.1\", 8000)); s.sendall(b\"HEAD / HTTP/1.0\\r\\n\\r\\n\"); b=b\"\"\nwhile c:=s.recv(4096): b+=c\nprint(b.decode()[:60])'",
+     "out": "",
+     "anat": null,
+     "line": 192
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count the bytes of a whole response (start python3 -m http.server 8000 --bind 127.0.0.1 first)",
+     "code": "python3 -c 'import socket,sys; s=socket.create_connection((\"127.0.0.1\",8000)); s.sendall(b\"GET / HTTP/1.0\\r\\n\\r\\n\"); [sys.stdout.buffer.write(c) for c in iter(lambda: s.recv(4096), b\"\")]' | wc -c",
+     "out": "",
+     "anat": null,
+     "line": 196
+    }
+   ],
+   "gotchas": [
+    "Treating one `recv()` as one message works on loopback with tiny messages and fails on real networks. See the framing section."
+   ],
+   "notes": [],
+   "line": 181,
+   "id": "py-socket-recv"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.settimeout()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Set how long blocking socket calls may wait.",
+   "syntax": "sock.settimeout(seconds | None)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`None` (the default) blocks forever. A number makes `connect`, `accept`, `recv` and `send` raise `TimeoutError` after that many seconds. `0.0` puts the socket in non-blocking mode, where calls that cannot finish at once raise `BlockingIOError`. A scanner needs a short timeout (0.3 to 1 second on a LAN) or one filtered port stalls a worker for minutes.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sockets",
+    "timeout"
+   ],
+   "see": [
+    "socket.connect_ex()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "A connect that gives up after half a second",
+     "code": "python3 -c 'import socket; s=socket.socket(); s.settimeout(0.5)\nprint(s.connect_ex((\"192.168.1.250\", 80)))'",
+     "out": "",
+     "anat": null,
+     "line": 211
+    },
+    {
+     "kind": "pipe",
+     "desc": "Show only the exception a silent peer produces",
+     "code": "python3 -c 'import socket; l=socket.socket(); l.bind((\"127.0.0.1\",0)); l.listen(); s=socket.create_connection(l.getsockname()); s.settimeout(0.5); s.recv(10)' 2>&1 | tail -n 1",
+     "out": "",
+     "anat": null,
+     "line": 214
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 202,
+   "id": "py-socket-settimeout"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.connect_ex()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Like connect(), but return an error number instead of raising an exception.",
+   "syntax": "sock.connect_ex((host, port)) -> int",
+   "how": [
+    {
+     "t": "p",
+     "text": "Returns `0` on success and a non-zero `errno` otherwise: `ECONNREFUSED` (61 on macOS, 111 on Linux) when a closed port answered with RST, and a timeout or `EHOSTUNREACH` code when nothing answered or the network said no route. That makes it a compact open-port test with no `try`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sockets",
+    "scanning"
+   ],
+   "see": [
+    "socket.connect()",
+    "nc"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Test one port",
+     "code": "python3 -c 'import socket; s=socket.socket(); s.settimeout(1); print(\"open\" if s.connect_ex((\"127.0.0.1\", 8000)) == 0 else \"closed\")'",
+     "out": "",
+     "anat": null,
+     "line": 228
+    },
+    {
+     "kind": "pipe",
+     "desc": "Sweep a few loopback ports from seq and keep the open ones",
+     "code": "seq 8000 8003 | python3 -c 'import socket,sys; [print(p, \"open\" if socket.socket().connect_ex((\"127.0.0.1\", int(p))) == 0 else \"closed\") for p in sys.stdin.read().split()]' | grep open",
+     "out": "",
+     "anat": null,
+     "line": 230
+    }
+   ],
+   "gotchas": [
+    "Pass an IP address. If you pass a name that fails to resolve it still raises `socket.gaierror`."
+   ],
+   "notes": [],
+   "line": 219,
+   "id": "py-socket-connect-ex"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.sendto() recvfrom()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Send and receive single UDP datagrams, each tagged with an address.",
+   "syntax": "sock.sendto(data, (host, port));  data, addr = sock.recvfrom(bufsize)",
+   "how": [
+    {
+     "t": "p",
+     "text": "A UDP socket has no connection. `sendto` addresses each datagram separately, and `recvfrom` returns one whole datagram together with the sender's `(ip, port)`. Datagram boundaries are preserved (unlike TCP), but delivery, order and even arrival are not guaranteed. If nobody listens, `sendto` still succeeds; you learn about the problem only by timing out.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sockets",
+    "udp"
+   ],
+   "see": [
+    "nc",
+    "socket.settimeout()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Send a datagram to a port where nothing listens, and wait",
+     "code": "python3 -c 'import socket; s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.settimeout(1); s.sendto(b\"hi\", (\"127.0.0.1\", 9999)); print(s.recvfrom(100))'",
+     "out": "",
+     "anat": null,
+     "line": 245
+    },
+    {
+     "kind": "pipe",
+     "desc": "Send stdin as a datagram to your own loopback receiver and read it back",
+     "code": "printf 'ping' | python3 -c 'import socket,sys; r=socket.socket(socket.AF_INET, socket.SOCK_DGRAM); r.bind((\"127.0.0.1\",0)); s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.sendto(sys.stdin.buffer.read(), r.getsockname()); print(r.recvfrom(100))'",
+     "out": "",
+     "anat": null,
+     "line": 247
+    }
+   ],
+   "gotchas": [
+    "A socket you have not `connect()`ed never reports ICMP port unreachable, so a missing listener looks like a timeout. If you call `connect()` on the UDP socket first (which only sets a default peer), the error does surface as `ConnectionRefusedError` on the next `send` or `recv`."
+   ],
+   "notes": [],
+   "line": 236,
+   "id": "py-socket-udp"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.getaddrinfo()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Resolve a host name and port into ready-to-use socket addresses, IPv4 and IPv6.",
+   "syntax": "socket.getaddrinfo(host, port, family=0, type=0, proto=0, flags=0) -> list",
+   "how": [
+    {
+     "t": "p",
+     "text": "This is the portable name resolver, the one browsers and `curl` use through the C library. It consults `/etc/hosts`, the macOS resolver and DNS in the order the system defines, and returns one 5-tuple per usable address: `(family, type, proto, canonname, sockaddr)`. Pass `family=socket.AF_INET` to keep only IPv4. `sockaddr` is `(ip, port)` for IPv4 and a 4-tuple for IPv6.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The older `socket.gethostbyname(name)` returns a single IPv4 string and `socket.gethostname()` returns your own machine's name. Prefer `getaddrinfo`.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "dns",
+    "sockets"
+   ],
+   "see": [
+    "dig",
+    "dscacheutil"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "List the addresses for a name",
+     "code": "python3 -c 'import socket; print(sorted({i[4][0] for i in socket.getaddrinfo(\"example.com\", 443, proto=socket.IPPROTO_TCP)}))'",
+     "out": "",
+     "anat": null,
+     "line": 264
+    },
+    {
+     "kind": "pipe",
+     "desc": "Resolve every name in hosts.txt",
+     "code": "python3 -c 'import socket,sys\nfor n in sys.stdin.read().split():\n    print(n, socket.getaddrinfo(n, None, socket.AF_INET)[0][4][0])' < ~/lab/hosts.txt",
+     "out": "",
+     "anat": null,
+     "line": 266
+    }
+   ],
+   "gotchas": [
+    "Failures raise `socket.gaierror`; its `.strerror` is the message. This is not `dig`: it follows system policy, so `/etc/hosts` entries and per-domain VPN resolvers apply."
+   ],
+   "notes": [],
+   "line": 253,
+   "id": "py-socket-getaddrinfo"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.setsockopt()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Change a socket option at the socket or protocol level.",
+   "syntax": "sock.setsockopt(level, option, value)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The one every server needs is `SO_REUSEADDR`. After a server stops, its closed connections sit in TIME_WAIT for up to a couple of minutes, and without the option `bind` on the same port fails with \"Address already in use\". With the option, `bind` succeeds as long as no socket is actually listening. It does not let two live listeners share a port.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sockets",
+    "options"
+   ],
+   "see": [
+    "socket.bind()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Set the option before bind() so a restarted server can reuse its port",
+     "code": "python3 -c 'import socket; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind((\"127.0.0.1\", 9000)); print(\"bound\")'",
+     "out": "",
+     "anat": null,
+     "line": 283
+    },
+    {
+     "kind": "pipe",
+     "desc": "Look for lingering connections that cause the error",
+     "code": "netstat -an -p tcp | grep -c TIME_WAIT",
+     "out": "",
+     "anat": null,
+     "line": 285
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 274,
+   "id": "py-socket-setsockopt"
+  },
+  {
+   "t": "cmd",
+   "name": "socket.makefile()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Wrap a socket in a file object so you can read it line by line.",
+   "syntax": "sock.makefile(mode=\"r\", encoding=None, newline=None) -> file",
+   "how": [
+    {
+     "t": "p",
+     "text": "The wrapper adds buffering and decoding, so `for line in f:` yields one complete newline-terminated line at a time even when the bytes arrive in odd pieces. This is the easiest fix for line-oriented protocols (chat, SMTP, redis-like command sets).",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "sockets",
+    "text"
+   ],
+   "see": [
+    "socket.recv()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Read a server's lines (start `python3 -m http.server 8000 --bind 127.0.0.1` first)",
+     "code": "python3 -c 'import socket; s=socket.create_connection((\"127.0.0.1\", 8000)); s.sendall(b\"GET / HTTP/1.0\\r\\n\\r\\n\"); print(s.makefile(\"r\", encoding=\"utf-8\").readline().rstrip())'",
+     "out": "HTTP/1.0 200 OK",
+     "anat": null,
+     "line": 299
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print every response line, then keep only the Content headers",
+     "code": "python3 -c 'import socket; s=socket.create_connection((\"127.0.0.1\", 8000)); s.sendall(b\"GET / HTTP/1.0\\r\\n\\r\\n\"); [print(l.rstrip()) for l in s.makefile(\"r\", encoding=\"utf-8\")]' | grep -i content-",
+     "out": "",
+     "anat": null,
+     "line": 303
+    }
+   ],
+   "gotchas": [
+    "Write and flush explicitly if you use a `\"w\"` file; mixing `makefile` reads with direct `recv()` on the same socket loses buffered data."
+   ],
+   "notes": [],
+   "line": 290,
+   "id": "py-socket-makefile"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "urllib, http.client and a tiny API",
+   "id": "ref-urllib-http-client-and-a-tiny-api"
+  },
+  {
+   "t": "cmd",
+   "name": "urllib.parse.urlsplit()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Split a URL into scheme, host, port, path, query and fragment.",
+   "syntax": "urlsplit(url) -> SplitResult;  parse_qs(query) -> dict;  urlencode(dict) -> str;  quote(text) -> str",
+   "how": [
+    {
+     "t": "p",
+     "text": "`urlsplit` returns a named tuple whose `.hostname` and `.port` are already extracted (`port` is `None` when absent). `parse_qs` decodes a query string into lists, because a key can repeat. `urlencode` and `quote` percent-encode values, so building URLs with them avoids broken requests from spaces or `&` inside values. Never splice user text into a URL by hand.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "url",
+    "http"
+   ],
+   "see": [
+    "urllib.request.urlopen()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Take a URL apart",
+     "code": "from urllib.parse import urlsplit\nu = urlsplit(\"http://192.168.1.10:8080/status?verbose=1\")\nprint(u.hostname, u.port, u.path, u.query)",
+     "out": "192.168.1.10 8080 /status verbose=1",
+     "anat": null,
+     "line": 896
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pull the host and port out of a list of URLs on stdin",
+     "code": "printf 'http://a.example:8080/x?y=1\\nhttps://b.example/\\n' | python3 -c 'import sys; from urllib.parse import urlsplit; [print(urlsplit(l).hostname, urlsplit(l).port) for l in sys.stdin.read().split()]'",
+     "out": "",
+     "anat": null,
+     "line": 902
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 887,
+   "id": "py-urlsplit"
+  },
+  {
+   "t": "cmd",
+   "name": "urllib.request.urlopen()",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Open a URL and return a file-like response object.",
+   "syntax": "urllib.request.urlopen(url_or_request, data=None, timeout=...) -> HTTPResponse",
+   "how": [
+    {
+     "t": "p",
+     "text": "The response has `.status`, `.headers`, `.read()` and works as a context manager. Status codes of 400 and above raise `urllib.error.HTTPError`, which is also a response object (it has `.code` and a readable body). Network failures raise `urllib.error.URLError`. Always pass `timeout=`, because the default is to wait forever. Pass a `urllib.request.Request(url, headers={...}, method=\"POST\", data=b\"...\")` for headers or other methods.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "http",
+    "client"
+   ],
+   "see": [
+    "http.client.HTTPConnection",
+    "curl"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Fetch a status code from your own server",
+     "code": "python3 -c 'import urllib.request as u; r = u.urlopen(\"http://127.0.0.1:8000/\", timeout=3); print(r.status, r.headers[\"Content-Type\"])'",
+     "out": "",
+     "anat": null,
+     "line": 916
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count the links in a page from your own server",
+     "code": "python3 -c 'import urllib.request as u; print(u.urlopen(\"http://127.0.0.1:8000/\", timeout=3).read().decode())' | grep -c href",
+     "out": "",
+     "anat": null,
+     "line": 918
+    }
+   ],
+   "gotchas": [
+    "python.org builds of Python on macOS may fail HTTPS with `CERTIFICATE_VERIFY_FAILED` until you run the bundled `Install Certificates.command`; see [Environment fixes](#fixes)."
+   ],
+   "notes": [],
+   "line": 907,
+   "id": "py-urlopen"
+  },
+  {
+   "t": "cmd",
+   "name": "http.client.HTTPConnection",
+   "cat": "py-mod",
+   "os": "py",
+   "sum": "Send HTTP requests over a connection you control, one step at a time.",
+   "syntax": "conn = http.client.HTTPConnection(host, port, timeout=...);  conn.request(method, path, body=None, headers={});  resp = conn.getresponse()",
+   "how": [
+    {
+     "t": "p",
+     "text": "`HTTPSConnection` is the TLS variant. You get the status, reason, headers (`resp.getheader(...)`) and body (`resp.read()`) separately, and you can reuse one connection for several requests. Read the whole body before the next request on the same connection. This is the module `urllib` is built on; use it when you need exact control, for example to time the phases of a request.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "http",
+    "client"
+   ],
+   "see": [
+    "urllib.request.urlopen()",
+    "curl -I"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Request the status line and one header",
+     "code": "python3 -c 'import http.client as h; c = h.HTTPConnection(\"127.0.0.1\", 8000, timeout=3); c.request(\"HEAD\", \"/\"); r = c.getresponse(); print(r.status, r.reason, r.getheader(\"Server\"))'",
+     "out": "",
+     "anat": null,
+     "line": 933
+    },
+    {
+     "kind": "pipe",
+     "desc": "Sort the response headers",
+     "code": "python3 -c 'import http.client as h; c=h.HTTPConnection(\"127.0.0.1\",8000,timeout=3); c.request(\"HEAD\",\"/\"); print(*c.getresponse().getheaders(), sep=\"\\n\")' | sort",
+     "out": "",
+     "anat": null,
+     "line": 935
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 924,
+   "id": "py-http-client"
   },
   {
    "t": "h",
