@@ -152,9 +152,6 @@ blocks = [
 
 terms = [
     ('ProxyJump', 'an SSH option that reaches a host through another by relaying a second SSH session through the first'),
-    ('local forward', 'ssh -L: a listener on your machine whose connections are opened from the SSH server'),
-    ('remote forward', 'ssh -R: a listener on the SSH server whose connections are opened from your machine'),
-    ('dynamic forward', 'ssh -D: a SOCKS proxy on your machine whose connections go out from the SSH server'),
     ('GatewayPorts', 'the sshd setting that decides whether remote forwards may listen on addresses other than loopback'),
     ('RFB', 'the remote framebuffer protocol that VNC speaks; unencrypted unless carried inside something else'),
 ]

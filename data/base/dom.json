@@ -3561,8 +3561,8 @@
    "line": 2091
   },
   {
-   "term": "XSS",
-   "def": "Cross-site scripting: attacker-controlled data parsed as markup or code inside your page's origin",
+   "term": "cross-site scripting (XSS)",
+   "def": "attacker-controlled data parsed as markup or code inside your page's origin, so that it runs in another user's browser; reflected, stored or DOM-based",
    "line": 2092
   },
   {

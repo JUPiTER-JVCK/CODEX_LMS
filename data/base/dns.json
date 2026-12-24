@@ -2225,8 +2225,8 @@
    "line": 820
   },
   {
-   "term": "mDNS",
-   "def": "Multicast DNS: resolving .local names by asking the local link instead of a server",
+   "term": "mDNS (Bonjour)",
+   "def": "Multicast DNS: resolving .local names, and announcing devices and their services, on the local link instead of through a server",
    "line": 821
   },
   {
@@ -2235,8 +2235,8 @@
    "line": 822
   },
   {
-   "term": "DoH",
-   "def": "DNS over HTTPS: DNS queries carried inside encrypted HTTPS connections",
+   "term": "DoH (DNS over HTTPS)",
+   "def": "DNS queries carried inside encrypted HTTPS connections; DoT does the same over TLS. Both encrypt the path between a client and its resolver",
    "line": 823
   },
   {

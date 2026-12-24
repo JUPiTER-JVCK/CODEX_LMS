@@ -126,8 +126,7 @@ blocks = [
 CHAPTER = chapter('pr-ca', 'B10: Two Services That Trust Nobody',
                   'Your own certificate authority, papers on both sides, and certificates that renew themselves every hour.', 'pr-watch', 180,
                   ['Issue certificates for services', 'Demand a certificate from both sides of a connection', 'Renew keys without interruption', 'Test what must be refused'],
-                  blocks, [('mutual TLS', 'TLS in which both sides show a certificate'),
-                           ('certificate signing request', 'a public key with the wish to have it certified'),
+                  blocks, [
                            ('enrolment', 'the first time a service receives an identity'),
                            ('SPIFFE ID', 'a name for a service in the form of a URI'),
                            ],

@@ -3400,7 +3400,7 @@
   },
   {
    "term": "stable sort",
-   "def": "A sort that keeps lines with equal keys in their original order",
+   "def": "A sort that keeps items, such as lines, with equal keys in their original order",
    "line": 1182
   }
  ]

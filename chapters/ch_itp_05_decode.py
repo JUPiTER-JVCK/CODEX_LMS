@@ -127,7 +127,6 @@ blocks = [
 
 terms = [
     ('phishing', 'a message that imitates someone trusted to get the reader to act: click, sign in, pay, open'),
-    ('SPF / DKIM / DMARC', 'the three checks that say whether a mail server may send for a domain, whether the message was signed, and what to do when the From domain fails'),
     ('Punycode', 'the ASCII encoding of an internationalised domain name label, written with the prefix xn--'),
     ('homograph attack', 'a look-alike domain that uses letters from another alphabet that look like Latin ones'),
     ('Base64URL', 'Base64 with - and _ instead of + and /, and usually no padding; used in URLs and JWTs'),

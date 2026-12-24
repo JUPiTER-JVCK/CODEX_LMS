@@ -109,6 +109,5 @@ CHAPTER = chapter('sec-privacy', 'Private Messages and Hidden Paths',
                            ('safety number', 'a fingerprint of both keys that two people compare to exclude a man in the middle'),
                            ('metadata (messages)', 'data about a message: who, to whom, when, how long'),
                            ('onion routing', 'sending data through several relays, each of which removes one layer'),
-                           ('encrypted ClientHello', 'hiding the name of the server in the TLS handshake'),
                            ('k-anonymity (data release)', 'the property that every combination of values is shared by at least k people')],
                   part='sec', file='42.11-privacy.gm')

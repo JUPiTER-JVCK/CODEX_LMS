@@ -2846,8 +2846,8 @@
    "line": 1122
   },
   {
-   "term": "time to first byte",
-   "def": "The delay until the first response byte arrives, curl's time_starttransfer",
+   "term": "time to first byte (TTFB)",
+   "def": "The time from starting a request until the first byte of the response arrives, curl's time_starttransfer",
    "line": 1128
   }
  ]

@@ -717,7 +717,6 @@ terms = [
     ('AllowedIPs', 'WireGuard setting that is both the routing table and the access list for one peer'),
     ('handshake', 'the message exchange that authenticates two ends and produces the session keys'),
     ('PersistentKeepalive', 'a WireGuard setting that sends a small packet at a fixed interval so a NAT keeps the mapping open'),
-    ('IKE', 'Internet Key Exchange: the IPsec protocol that authenticates the peers and agrees on keys'),
     ('OpenVPN', 'a TLS-based VPN with a control channel for the handshake and a separate encrypted data channel'),
     ('MSS clamping', 'lowering the TCP maximum segment size so that segments fit through a tunnel'),
     ('PMTU black hole', 'a path where large packets vanish because the ICMP message that would tell the sender to shrink them is blocked'),

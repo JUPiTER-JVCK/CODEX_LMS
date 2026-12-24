@@ -116,7 +116,6 @@ blocks = [
 ]
 
 terms = [
-    ('certificate authority', 'an issuer whose certificates clients trust to vouch for other certificates'),
     ('root certificate', 'a self-signed CA certificate in a client’s trust store: the end of every path'),
     ('intermediate certificate', 'a CA certificate signed by a root (or another intermediate) that signs server certificates; the server must send it'),
     ('leaf certificate', 'the server’s own certificate, at the bottom of the chain'),

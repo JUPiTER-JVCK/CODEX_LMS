@@ -314,6 +314,22 @@
      "out": "  PID  PPID COMM\n  612   611 -zsh",
      "anat": null,
      "line": 123
+    },
+    {
+     "kind": "pipe",
+     "desc": "The five most common program names running right now",
+     "code": "ps -A -o comm= | sort | uniq -c | sort -rn | head -5",
+     "out": "",
+     "anat": null,
+     "line": 125
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check that process 1 is launchd",
+     "code": "ps -p 1 -o comm= | grep -c launchd",
+     "out": "",
+     "anat": null,
+     "line": 127
     }
    ],
    "gotchas": [
@@ -3634,8 +3650,8 @@
    "line": 1264
   },
   {
-   "term": "plist",
-   "def": "Property list: the XML or binary format macOS uses for settings and launchd jobs",
+   "term": "property list (plist)",
+   "def": "Apple's format for settings, metadata and launchd jobs, stored as XML, binary or JSON",
    "line": 1265
   },
   {

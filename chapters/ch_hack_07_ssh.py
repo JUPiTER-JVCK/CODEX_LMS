@@ -316,10 +316,9 @@ terms = [
     ('trust on first use (TOFU)', 'accepting a server\'s key the first time it is seen, with no outside authority to check it against'),
     ('agent forwarding', 'letting a later SSH hop use the keys in your local agent, without copying the private key'),
     ('SSH certificate', 'a short-lived credential signed by a trusted authority key, used instead of a long-lived key in authorized_keys'),
-    ('local forward (-L)', 'a tunnel that makes something reachable from the server available on the client'),
-    ('remote forward (-R)', 'a tunnel that makes something on the client available from the server'),
-    ('dynamic forward (-D)', 'a SOCKS proxy over SSH that routes arbitrary connections through the server'),
-    ('jump host / bastion', 'a single, hardened, monitored host that SSH access to other hosts is routed through'),
+    ('local forward (-L)', 'ssh -L: a listener on your machine whose connections are opened from the SSH server, which makes something reachable from the server available on the client'),
+    ('remote forward (-R)', 'ssh -R: a listener on the SSH server whose connections are opened from your machine, which makes something on the client available from the server'),
+    ('dynamic forward (-D)', 'ssh -D: a SOCKS proxy on your machine whose connections go out from the SSH server, to any destination'),
     ('pivoting', 'using access to one machine to reach others that were not directly exposed'),
 ]
 

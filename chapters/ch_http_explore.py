@@ -626,11 +626,9 @@ terms = [
     ('crawl delay', 'the pause a polite crawler leaves between requests to one site'),
     ('orphan page', 'a page that is declared (in a sitemap) but not linked from any other page'),
     ('CSV injection', 'putting a spreadsheet formula in an exported cell, so that opening the file runs it'),
-    ('carrier-grade NAT', 'a provider sharing one public IPv4 address among many customers; uses the 100.64.0.0/10 range'),
     ('PTR record', 'a reverse-DNS record that maps an address to a name; set by the network’s owner'),
     ('RIR', 'regional internet registry: ARIN, RIPE NCC, APNIC, LACNIC or AFRINIC, which delegate address blocks'),
     ('MMDB', 'MaxMind DB: a compact file format for IP-to-location and IP-to-network databases that can be read locally'),
-    ('Encrypted Client Hello', 'a TLS feature that encrypts the server name in the handshake; advertised in an HTTPS DNS record'),
 ]
 
 CHAPTER = chapter('httpclient-explore', 'Web Studio: Extract, Site Explorer and Host Lookup',

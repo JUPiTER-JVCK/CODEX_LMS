@@ -821,6 +821,22 @@
      "out": "",
      "anat": null,
      "line": 306
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print a variable and a command's output in one line",
+     "code": "echo \"Today is $(date +%A) and I am $USER\"",
+     "out": "",
+     "anat": null,
+     "line": 308
+    },
+    {
+     "kind": "pipe",
+     "desc": "Create a small file from a pipeline, then count its lines",
+     "code": "echo \"host=example.com\" | tee {{outfile}} | wc -l",
+     "out": "",
+     "anat": null,
+     "line": 310
     }
    ],
    "gotchas": [

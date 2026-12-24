@@ -198,7 +198,7 @@ blocks = [
 CHAPTER = chapter('ai-inference', 'Running Models: Memory, Speed and Cost',
                   'Predict whether a model fits and how fast it can be, then measure it on your own machine.', 'ai-transformer', 75,
                   ['Estimate memory and speed from two numbers', 'Order a prompt so that it can be cached', 'Explain quantisation and speculative decoding', 'Measure reading and writing speed', 'Read and size a GGUF file'],
-                  blocks, [('time to first token', 'how long a model reads before it starts to write'),
+                  blocks, [('time to first token', 'elapsed time until a request produces its first output token; for the model itself, how long it reads before it starts to write'),
                            ('prefill and decode', 'the two phases of a request: reading the whole prompt side by side, then writing token after token'),
                            ('key-value cache', 'the stored keys and values of all tokens read so far'),
                            ('prompt caching', 'reusing the work done for an identical beginning of a prompt'),

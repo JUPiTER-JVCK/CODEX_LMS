@@ -226,8 +226,7 @@ for name in spoofed_identities(ARP_TABLE):
 ]
 
 terms = [
-    ('man-in-the-middle (MITM)', 'intercepting, and optionally altering, traffic between two parties who believe they are talking directly'),
-    ('ARP spoofing / ARP poisoning', 'sending a forged ARP reply so that a device updates its cache with the wrong hardware address'),
+    ('ARP spoofing (ARP poisoning)', 'sending a forged ARP reply so that a device updates its cache with the wrong hardware address, and traffic for an IP address goes to the attacker'),
     ('gratuitous ARP', 'an ARP reply sent without a matching request; most systems accept it anyway'),
     ('CAM table', 'a switch\'s table mapping MAC addresses to ports; its limited size is what MAC flooding tries to exhaust'),
     ('MAC flooding', 'overwhelming a switch\'s address table so that it falls back to broadcasting traffic to every port'),

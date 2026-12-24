@@ -2848,8 +2848,8 @@
    "line": 967
   },
   {
-   "term": "SNR",
-   "def": "Signal-to-noise ratio: signal strength minus noise level, in dB",
+   "term": "signal-to-noise ratio (SNR)",
+   "def": "Signal strength minus noise level, in dB; a bigger gap means a cleaner link",
    "line": 968
   },
   {

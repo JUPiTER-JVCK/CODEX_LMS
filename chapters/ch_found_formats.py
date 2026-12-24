@@ -482,7 +482,7 @@ blocks += [
 
 terms = [
     ('file format', 'an agreement about what each byte of a file means, followed by every program that reads or writes it'),
-    ('magic number', 'a fixed byte sequence, usually at the start of a file, that identifies its format; also called a signature'),
+    ('magic number (file signature)', 'a fixed byte sequence, usually at the start of a file, that identifies its format; also called a signature'),
     ('character set', 'a table that maps byte values to characters; also called an encoding or code page'),
     ('mojibake', 'garbled text from decoding bytes with the wrong character set, such as cafÃ© for café'),
     ('EBCDIC', 'IBM\'s mainframe character set, unrelated to ASCII, still used in banking and airline systems'),

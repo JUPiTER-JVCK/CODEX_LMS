@@ -1552,18 +1552,13 @@
    "def": "A private key that its owner keeps secret and a public key that everyone may have; the public one can check what the private one has signed"
   },
   {
-   "term": "RTT",
-   "def": "Round-trip time: how long a packet takes to go to a host and for the reply to return",
-   "line": 930
-  },
-  {
    "term": "jitter",
    "def": "Variation in latency between packets",
    "line": 931
   },
   {
-   "term": "SSID",
-   "def": "The name of a Wi-Fi network; the BSSID is the access point's radio address",
+   "term": "SSID / BSSID",
+   "def": "The name of a Wi-Fi network; the BSSID is the access point radio's own address",
    "line": 932
   }
  ]

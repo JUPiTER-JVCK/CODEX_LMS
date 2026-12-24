@@ -258,7 +258,7 @@ terms = [
     ('handshake (TLS)', 'the exchange at the start of a TLS connection that agrees keys and authenticates the server'),
     ('session ticket', 'an encrypted blob a TLS server gives a client so it can resume a session without a full handshake'),
     ('SNI', 'Server Name Indication: the host name a TLS client asks for, so that the server can pick its certificate; it is sent in clear in the ClientHello, where observers can read it'),
-    ('ECH', 'Encrypted Client Hello: encrypting the SNI and other ClientHello fields'),
+    ('Encrypted Client Hello (ECH)', 'a TLS feature that encrypts the server name (SNI) and other ClientHello fields; a site advertises it in an HTTPS DNS record'),
     ('ALPN', 'Application-Layer Protocol Negotiation: choosing h2, http/1.1 or h3 inside the TLS handshake'),
     ('HSTS', 'HTTP Strict Transport Security: a header telling browsers to use only HTTPS for a site'),
     ('certificate pinning', 'accepting only specific certificates or keys for a service, to defeat a rogue CA'),

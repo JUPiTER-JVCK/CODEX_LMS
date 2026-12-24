@@ -2419,8 +2419,8 @@
    "line": 1740
   },
   {
-   "term": "virtual environment",
-   "def": "A folder with its own interpreter link and site-packages, so a project's dependencies stay separate",
+   "term": "virtual environment (venv)",
+   "def": "A folder with its own link to a base interpreter and its own site-packages, so a project's dependencies stay separate",
    "line": 1741
   },
   {

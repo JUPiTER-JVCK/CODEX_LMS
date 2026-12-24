@@ -491,7 +491,7 @@ terms = [
     ('modulus', 'the number n = p·q that is part of an RSA public key; its size in bits is the key size'),
     ('OAEP', 'optimal asymmetric encryption padding: the randomised padding that makes RSA encryption safe'),
     ('Diffie-Hellman', 'a key exchange in which two parties derive the same secret from public values, with no secret sent'),
-    ('man in the middle', 'an attacker who relays and alters a connection, running separate exchanges with each side'),
+    ('man in the middle (MITM)', 'an attacker who relays, reads and may alter a connection, running separate exchanges with each side, while both believe they are talking directly'),
     ('DHE / ECDHE', 'Diffie-Hellman (or its elliptic-curve form) with a fresh ephemeral key pair for each session'),
     ('forward secrecy', 'stealing a long-term key later does not expose sessions recorded earlier, because each session used an ephemeral key'),
     ('elliptic curve', 'a curve y² = x³ + ax + b over a finite field whose points form a group; the basis of ECDH, ECDSA and EdDSA'),

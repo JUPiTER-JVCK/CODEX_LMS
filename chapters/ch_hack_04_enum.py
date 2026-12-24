@@ -295,7 +295,6 @@ terms = [
     ('null session', 'an anonymous connection to a Windows or Samba service, with no user name or password'),
     ('community string', 'the shared "password" of SNMP versions 1 and 2c, sent in clear text'),
     ('SNMP', 'Simple Network Management Protocol: reads (and sometimes sets) the configuration of network devices'),
-    ('mDNS / Bonjour', 'multicast DNS: devices announce their names and services on the local network'),
     ('false positive', 'something flagged that is not a real finding'),
     ('playbook', 'a standard list of first steps for each kind of service'),
 ]

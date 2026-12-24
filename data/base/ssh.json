@@ -2901,7 +2901,7 @@
   },
   {
    "term": "bastion",
-   "def": "A hardened server that is the single entry point to a private network; also called a jump host",
+   "def": "A hardened, monitored server that is the single entry point to a private network, through which SSH connections to the other hosts are routed",
    "line": 1109
   },
   {

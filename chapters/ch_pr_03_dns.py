@@ -95,6 +95,5 @@ CHAPTER = chapter('pr-dns', 'B03: A DNS Server That Says No',
                   blocks, [
                            ('upstream (DNS)', 'the server that is asked when one’s own does not know the answer'),
                            ('TTL (DNS)', 'the number of seconds for which an answer may be kept'),
-                           ('DNS over HTTPS', 'DNS questions as the content of encrypted web requests'),
                            ('truncated', 'the mark on an answer that did not fit, so that the asker repeats the question over TCP')],
                   part='proj', file='43p-1-03-dns.gm', section=SECTION)

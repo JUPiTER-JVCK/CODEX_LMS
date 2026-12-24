@@ -244,7 +244,6 @@ CHAPTER = chapter('sec-access', 'Authorisation and Sessions',
                    'Recognise session fixation as distinct from CSRF and XSS, and test whether an application rotates its session identifier at login'],
                   blocks, [
                            ('authorisation', 'deciding what somebody may do'),
-                           ('OAuth 2', 'a protocol for giving an application limited, revocable access'),
                            ('ReBAC', 'permissions derived from relations between people and things'),
                            ('redirect URI', 'the address an identity provider sends a user back to after authentication; must be validated exactly, not by prefix'),
                            ('consent phishing', 'tricking a user into legitimately granting a malicious third-party app access, via a real login flow'),

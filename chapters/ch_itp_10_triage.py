@@ -182,8 +182,6 @@ blocks = [
 ]
 
 terms = [
-    ('password spray', 'trying a few common passwords against many accounts, to stay under lockout limits'),
-    ('PATH hijack', 'placing a program with a familiar name in a folder that comes earlier on PATH than the real one'),
     ('shim', 'a small program that stands in front of another, usually passing the call on'),
     ('containment', 'stopping an incident from getting worse before the cause is removed'),
     ('redaction', 'masking secrets in text before it is stored or sent'),

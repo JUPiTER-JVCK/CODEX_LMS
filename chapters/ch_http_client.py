@@ -539,7 +539,6 @@ terms = [
     ('variable (Web Studio)', 'a name in double braces that is filled in at send time; a name with no value stops the request'),
     ('request chaining', 'using a value from an earlier response in a later request, such as a login token'),
     ('secret variable', 'a variable whose value is kept in the Keychain and sent only to the hosts listed for it'),
-    ('CSP', 'Content-Security-Policy: a header that lists where a page may load scripts, frames and other content from'),
     ('clickjacking', 'framing a page invisibly under another page’s button; stopped by X-Frame-Options or frame-ancestors'),
 ]
 

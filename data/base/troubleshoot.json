@@ -1734,11 +1734,6 @@
  ],
  "terms": [
   {
-   "term": "link-local address",
-   "def": "A self-assigned address that works on one network segment only: 169.254.x.x in IPv4, which a host uses when DHCP fails, and fe80::/10 in IPv6",
-   "line": 1007
-  },
-  {
    "term": "default route",
    "def": "The routing entry used when no more specific route matches; its gateway is the way out of the local network",
    "line": 1008
@@ -1757,11 +1752,6 @@
    "term": "PAC file",
    "def": "A proxy auto-config script a browser downloads to decide which proxy, if any, each URL uses",
    "line": 1014
-  },
-  {
-   "term": "signal-to-noise ratio",
-   "def": "Signal strength minus noise floor in dB; a bigger gap means a cleaner Wi-Fi link",
-   "line": 1016
   },
   {
    "term": "time_appconnect",

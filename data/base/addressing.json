@@ -1860,13 +1860,13 @@
    "line": 1207
   },
   {
-   "term": "CGNAT",
-   "def": "Carrier-grade NAT: an ISP-level NAT using 100.64.0.0/10, so customers share public addresses",
+   "term": "carrier-grade NAT (CGNAT)",
+   "def": "NAT run by a provider, using 100.64.0.0/10, so that many customers share one public IPv4 address",
    "line": 1209
   },
   {
-   "term": "link-local",
-   "def": "An address valid only on one network segment: 169.254.0.0/16 for IPv4, fe80::/10 for IPv6",
+   "term": "link-local address",
+   "def": "An address valid only on one network segment: 169.254.0.0/16 for IPv4, from which a host picks one itself when DHCP fails, and fe80::/10 for IPv6",
    "line": 1210
   },
   {

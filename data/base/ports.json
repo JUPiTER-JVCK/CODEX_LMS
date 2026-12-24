@@ -1564,7 +1564,7 @@
  "terms": [
   {
    "term": "socket",
-   "def": "An endpoint for network communication: an IP address, a port and a protocol; the kernel gives a program a file descriptor for it",
+   "def": "An endpoint for communication that a program uses through a file descriptor; on a network it is named by an IP address, a port and a protocol",
    "line": 959
   },
   {

@@ -915,3 +915,56 @@ mcp,term,ai-agents,ai-mcp,changed,Task 3.5: each meaning of the term has one def
 persistence,term,defend,defend,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
 dhcp snooping,term,hack-spoof,hack-spoof,changed,Task 3.5: each meaning of the term has one definition; the one that stays says what the dropped ones added
 9f63e88b765b,paragraph,httpclient/rules,httpclient/rules,merged,"Same paragraph, with the plain-http list added; it stood only in the glossary entry loopback"
+venv,term,py-start,py-modules,merged,"Task 3.5: the same term as virtual environment (venv), which names it"
+ttfb,term,web-intro,http,merged,"Task 3.5: the same term as time to first byte (TTFB), which names it"
+password spray,term,itp-triage,sec-detect,merged,"Task 3.5: the same term as password spraying, which names it"
+rtt,term,networks,net-reach,merged,"Task 3.5: the same term as round-trip time (RTT), which names it"
+jump host / bastion,term,hack-ssh,ssh,merged,"Task 3.5: the same term as bastion, which names it"
+man-in-the-middle,term,hack-spoof,crypto-asymmetric,merged,"Task 3.5: the same term as man in the middle (MITM), which names it"
+encrypted clienthello,term,sec-privacy,tls,merged,"Task 3.5: the same term as Encrypted Client Hello (ECH), which names it"
+doh / dot,term,hack-dns,dns,merged,"Task 3.5: the same term as DoH (DNS over HTTPS), which names it"
+dns over https,term,pr-dns,dns,merged,"Task 3.5: the same term as DoH (DNS over HTTPS), which names it"
+path hijack,term,itp-triage,hack-priv,merged,"Task 3.5: the same term as PATH hijacking, which names it"
+oauth 2,term,sec-access,apis,merged,"Task 3.5: the same term as OAuth 2.0, which names it"
+csp,term,httpclient,sec-web,merged,"Task 3.5: the same term as Content Security Policy (CSP), which names it"
+ike,term,vpn,system,merged,"Task 3.5: the same term as property list (plist), which names it"
+mdns / bonjour,term,hack-enum,dns,merged,"Task 3.5: the same term as mDNS (Bonjour), which names it"
+802.1x / eap,term,wifi,netsec,merged,"Task 3.5: the same term as 802.1X, which names it"
+spf / dkim / dmarc,term,itp-decode,networks,merged,"Task 3.5: the same term as SSID / BSSID, which names it"
+link-local,term,addressing,addressing,merged,Task 3.5: the entry is called link-local address now
+xss,term,dom,dom,merged,Task 3.5: the entry is called cross-site scripting (XSS) now
+ca,term,crypto-pki,crypto-pki,merged,Task 3.5: the entry is called certificate authority (CA) now
+ech,term,tls,tls,merged,Task 3.5: the entry is called Encrypted Client Hello (ECH) now
+arp spoofing / arp poisoning,term,hack-spoof,hack-spoof,merged,Task 3.5: the entry is called ARP spoofing (ARP poisoning) now
+cgnat,term,addressing,addressing,merged,Task 3.5: the entry is called carrier-grade NAT (CGNAT) now
+snr,term,net-local,net-local,merged,Task 3.5: the entry is called signal-to-noise ratio (SNR) now
+csr,term,crypto-pki,crypto-pki,merged,Task 3.5: the entry is called certificate signing request (CSR) now
+plist,term,system,system,merged,Task 3.5: the entry is called property list (plist) now
+ssid,term,networks,networks,merged,Task 3.5: the entry is called SSID / BSSID now
+virtual environment,term,setup,py-modules,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+stable sort,term,text,text,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+method,term,code-objects,code-objects,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+mdns,term,dns,dns,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+doh,term,dns,dns,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+time to first byte,term,http,http,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+arp spoofing,term,wireshark,hack-spoof,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+signal-to-noise ratio,term,troubleshoot,net-local,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+ssid / bssid,term,wifi,networks,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+property list,term,xml,system,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+oauth 2.0,term,apis,apis,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+carrier-grade nat,term,httpclient,addressing,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+encrypted client hello,term,httpclient,tls,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+iam,term,cloud,cloud,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+time to first token,term,ai-inference,ai-inference,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+man in the middle,term,crypto-asymmetric,crypto-asymmetric,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+802.1x,term,netsec,netsec,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+content security policy,term,sec-web,sec-web,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+capability,term,sec-sandbox,sec-sandbox,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+password spraying,term,sec-detect,sec-detect,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+local forward,term,hack-ssh,hack-ssh,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+remote forward,term,hack-ssh,hack-ssh,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+dynamic forward,term,hack-ssh,hack-ssh,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+cross-site scripting,term,hack-web,dom,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+path hijacking,term,hack-priv,hack-priv,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+certificate signing request,term,pr-ca,crypto-pki,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"
+certificate authority,term,itp-cert,crypto-pki,changed,"Task 3.5: one definition for the term, with what a second entry for the same thing added"

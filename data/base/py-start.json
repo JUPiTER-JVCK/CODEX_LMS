@@ -2034,11 +2034,6 @@
    "line": 880
   },
   {
-   "term": "venv",
-   "def": "A virtual environment: a folder holding a private set of installed packages and a link to a base interpreter",
-   "line": 881
-  },
-  {
    "term": "PyPI",
    "def": "The Python Package Index, the public repository that `pip` installs from",
    "line": 882

@@ -2591,11 +2591,6 @@
    "line": 1583
   },
   {
-   "term": "property list",
-   "def": "Apple's plist format for settings and metadata, stored as XML, binary or JSON",
-   "line": 1584
-  },
-  {
    "term": "XXE",
    "def": "XML External Entity attack: a parser that resolves external entities leaks files or makes requests",
    "line": 1585
