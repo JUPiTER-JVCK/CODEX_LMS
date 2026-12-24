@@ -1,0 +1,6 @@
+7e00e6de25d3,lab,structures/trees,structures/trees,changed,"Phase 4: routing comes later, so the trie lab says that routers will use the same structure, not that the reader already used it"
+16b5ee8d7599,lab,structures/sorting,structures/sorting,changed,"Phase 4: the lab now says what quicksort does, because the text names it and never describes it"
+algo-project,project,algorithms/practice,algorithms/practice,changed,"Phase 4: the Show step says what an SVG picture and a GeoJSON file are; the H3 steps and their order are the same"
+c3757097d114,table,codes/repair,codes/repair,changed,"Phase 4: the last row says that HMAC is a MAC built from a hash; the other rows are the same"
+95af447c8959,lab,machine/adding,machine/adding,changed,"Phase 4: the ALU lab says that the processor sets the Z flag when the result is zero"
+osin-project,project,os-internals/practice,os-internals/practice,changed,"Phase 4: the first step says that O_DIRECT is a flag that asks the kernel to skip its cache; the H3 steps and their order are the same"
