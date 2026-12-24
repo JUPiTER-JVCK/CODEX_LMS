@@ -59,7 +59,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Networking | `#troubleshoot` | `art`, `trouble`, `sim` |
 | Networking | `#py-net` | `art` |
 | Databases and Data Analysis | `#csv` | `art`, `csvtrace`, `csvparse`, `codestep` |
-| Databases and Data Analysis | `#sql` | `art`, `sqlplay`, `sqljoin`, `sqlframe`, `sqlbench`, `codestep` |
+| Databases and Data Analysis | `#sql` | `art`, `sqlplay`, `sqljoin`, `codestep`, `sqlframe`, `sqlbench` |
 | Databases and Data Analysis | `#sql-analytics` | `art`, `sqlplay` |
 | Databases and Data Analysis | `#db-engine` | `art`, `apex`, `sqlplay` |
 | Databases and Data Analysis | `#db-tx` | `art`, `sqlplay`, `apex` |
