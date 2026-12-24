@@ -4,7 +4,7 @@
  "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
  "part": "code",
  "num": "",
- "time": 140,
+ "time": 142,
  "level": "core",
  "goals": [
   "Explain what import does, where Python looks for modules, and fix ModuleNotFoundError and shadowing",
@@ -13,6 +13,18 @@
   "Use the standard library confidently by knowing which module solves which problem",
   "Write command-line tools with argparse: arguments, types, choices, flags, subcommands, exit codes",
   "Turn a subnet calculator into an installable package with its own command and tests"
+ ],
+ "needs": [
+  "py-start",
+  "py-flow",
+  "py-errors"
+ ],
+ "summary": [
+  "A module is one Python file. A package is a folder of modules. `import` looks in `sys.modules`, then along `sys.path`.",
+  "A virtual environment keeps one project's packages apart from the rest of the Mac. Homebrew's Python refuses a global `pip install` under PEP 668.",
+  "`argparse` turns the words of a command line into named values, options and subcommands, and writes the help and the errors.",
+  "`pip install -e .` reads `pyproject.toml` and puts a command on the environment's `PATH`, so the package can be run from any folder.",
+  "The standard library is the first place to look before installing anything: it is already there, documented and stable."
  ],
  "file": "26-py-modules.gm",
  "blocks": [

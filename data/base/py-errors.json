@@ -14,6 +14,17 @@
   "Debug in PyCharm with breakpoints, conditions, stepping, watches and Evaluate Expression",
   "Write unittest and pytest tests and drive a function with a test-first loop"
  ],
+ "needs": [
+  "code-debug",
+  "py-flow",
+  "py-files"
+ ],
+ "summary": [
+  "Read a traceback from the bottom. The last line names the exception, and the frame above it is usually the one that holds the bug.",
+  "try runs the risky lines and except handles a named failure. raise reports a failure on purpose, and a subclass of Exception can carry the values the caller needs.",
+  "When the check and the operation can disagree, try the operation and handle the failure. A damaged line should name itself and the parse should continue.",
+  "logging records what happened, and breakpoint() opens pdb so you can list the code, step into a call and print a value. A test states the result a function must give, including the input that must fail."
+ ],
  "file": "25-py-errors.gm",
  "blocks": [
   {
@@ -1189,7 +1200,7 @@
   },
   {
    "t": "p",
-   "text": "This session is Python 3.12: the debugger stops on the line after `breakpoint()`, here `print(average([]))`. Python 3.15 stops on the `breakpoint()` line itself; there `n` moves to `print(average([]))`, and the rest of the sequence is the same. This Mac has no Python 3.13. The sequence shows the loop in action: `l` lists code, `s` steps *into* the call, `n` runs one line, `p values` prints the argument, `w` shows the stack and `c` continues to the crash.",
+   "text": "This session is Python 3.12: the debugger stops on the line after `breakpoint()`, here `print(average([]))`. From Python 3.13 the debugger stops on the `breakpoint()` line itself; there `n` moves to `print(average([]))`, and the rest of the sequence is the same. The sequence shows the loop in action: `l` lists code, `s` steps *into* the call, `n` runs one line, `p values` prints the argument, `w` shows the stack and `c` continues to the crash.",
    "line": 971
   },
   {

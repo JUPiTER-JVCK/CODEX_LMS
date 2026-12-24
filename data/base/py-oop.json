@@ -4,7 +4,7 @@
  "sub": "Model hosts, ports and networks as types, then use dunder methods, dataclasses, generators, decorators and context managers",
  "part": "code",
  "num": "",
- "time": 70,
+ "time": 169,
  "level": "intermediate",
  "goals": [
   "Write classes with attributes, methods, properties, class methods and static methods",
@@ -14,6 +14,19 @@
   "Write decorators and context managers, with and without arguments",
   "Read and write basic type hints, including Optional values and Protocols",
   "Assemble netmodel.py, an object model of hosts, ports, subnets and an inventory"
+ ],
+ "needs": [
+  "code-objects",
+  "py-data",
+  "py-errors"
+ ],
+ "summary": [
+  "A class bundles data with the methods that understand it. Each instance has its own attributes; a mutable value on the class itself is shared.",
+  "Dunder methods let your objects work with `len()`, `for`, `in`, `sorted()` and `with`, the same syntax the built-in types use.",
+  "A dataclass writes the boilerplate of a record. An enum is a fixed set of named values. Inheritance shares behaviour; composition holds another object and uses it.",
+  "A generator yields one value at a time and remembers where it stopped. A decorator wraps a function. A context manager sets something up and always cleans it up.",
+  "Type hints describe the types a function expects. Editors and checkers read them; Python itself does not enforce them.",
+  "`netmodel.py` models hosts, ports, subnets and an inventory. The next chapters, on data structures, show why that shape decides how fast a program is."
  ],
  "file": "27-py-oop.gm",
  "blocks": [
@@ -313,7 +326,7 @@
   },
   {
    "t": "p",
-   "text": "The **MTU** is the largest packet a network interface sends in one piece; 1500 bytes is the usual value on Ethernet. The stored value lives in `_mtu` (leading underscore: \"internal\"), and the public name `mtu` is the property. `1500.0` passed the range check, which shows that a validator should also care about type if that matters to you. The read-only property raises `AttributeError` on assignment because it has no setter.",
+   "text": "The **MTU** is the largest packet a network interface sends in one piece; 1500 bytes is the usual value on Ethernet. The 20 and 20 in `max_payload` are the usual sizes of an IPv4 header and a TCP header. The stored value lives in `_mtu` (leading underscore: \"internal\"), and the public name `mtu` is the property. `1500.0` passed the range check, which shows that a validator should also care about type if that matters to you. The read-only property raises `AttributeError` on assignment because it has no setter.",
    "line": 355
   },
   {
@@ -1514,7 +1527,7 @@
    "task": [
     {
      "t": "p",
-     "text": "Write `class Subnet` taking a CIDR string such as `\"192.168.1.0/24\"` (host bits allowed). It needs: `__contains__(address)` accepting an address string, returning `False` instead of raising for text that is not an IPv4 address; `__len__` returning the number of usable hosts (`pow(2, 32 - prefix) - 2`, but a /31 has 2 and a /32 has 1); `__iter__` yielding host addresses as strings; and `__repr__` like `Subnet('192.168.1.0/24')`.",
+     "text": "Write `class Subnet` taking a CIDR string, an address and a prefix length such as `\"192.168.1.0/24\"` (host bits allowed). It needs: `__contains__(address)` accepting an address string, returning `False` instead of raising for text that is not an IPv4 address; `__len__` returning the number of usable hosts (`pow(2, 32 - prefix) - 2`, but a /31 has 2 and a /32 has 1); `__iter__` yielding host addresses as strings; and `__repr__` like `Subnet('192.168.1.0/24')`.",
      "line": 1
     }
    ],

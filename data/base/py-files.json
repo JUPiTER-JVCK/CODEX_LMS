@@ -4,7 +4,7 @@
  "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
  "part": "code",
  "num": "",
- "time": 75,
+ "time": 144,
  "level": "core",
  "goals": [
   "Open, read, write and close files safely with with, in text and binary mode",
@@ -13,6 +13,18 @@
   "Write regular expressions with groups, named groups, flags and lazy quantifiers, and apply them with re",
   "Write a Python tool that reads stdin, writes stdout, reports errors on stderr and sets an exit status",
   "Finish loganalyzer.py as a stdin-to-stdout command-line tool"
+ ],
+ "needs": [
+  "pipes",
+  "text",
+  "py-data"
+ ],
+ "summary": [
+  "A tool that belongs in a pipeline reads a named file or stdin, writes its report on stdout, and puts problems on stderr with an exit status.",
+  "pathlib joins and inspects a path. Text is read with an encoding you name; bytes that do not fit that encoding raise UnicodeDecodeError, and joining bytes to text raises TypeError.",
+  "csv and json turn tables and records into Python values, and datetime parses the timestamp a log line actually contains.",
+  "A regular expression names the pieces of a line, and the re functions return those pieces, split on them, or replace them.",
+  "loganalyzer.py puts the pieces together: a file or stdin in, a text report or JSON out, and a damaged line counted rather than fatal."
  ],
  "file": "24-py-files.gm",
  "blocks": [
@@ -943,7 +955,7 @@
      "children": []
     },
     {
-     "text": "**Start with a shebang** and be executable, so it runs like any other command.",
+     "text": "**Start with a shebang**, the first line `#!` that names the interpreter ([Scripting](#scripting)), and be executable, so it runs like any other command.",
      "children": []
     }
    ],
