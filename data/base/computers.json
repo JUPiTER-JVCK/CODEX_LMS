@@ -333,7 +333,7 @@
   },
   {
    "t": "p",
-   "text": "ASCII has no `é`, `€` or `漢`. **Unicode** assigns a **code point** (written `U+20AC`) to over a million characters.",
+   "text": "ASCII has no `é`, `€` or `漢`. **Unicode** gives each character a number, its **code point**, written like `U+20AC`. It has room for 1,114,112 code points, from U+0000 to U+10FFFF.",
    "line": 150
   },
   {
