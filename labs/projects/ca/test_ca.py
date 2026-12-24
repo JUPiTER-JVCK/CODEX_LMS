@@ -84,8 +84,10 @@ class Trust(unittest.TestCase):
         with self.assertRaisesRegex(OSError, "CERTIFICATE_VERIFY_FAILED"):
             self.ask(context)                                        # the forger does not believe the stock ...
         context.newest.load_verify_locations(self.a.folder / "root.pem")
-        with self.assertRaisesRegex(OSError, "(?i)unknown.ca"):
+        with self.assertRaises(OSError) as refused:
             self.ask(context)                                        # ... and the stock does not believe the forger
+        # an alert or a closed connection, but never our own distrust of the stock
+        self.assertNotIn("CERTIFICATE_VERIFY_FAILED", str(refused.exception))
 
     def test_an_invitation_works_once_and_not_for_ever(self):
         word = self.a.invite("shop")
