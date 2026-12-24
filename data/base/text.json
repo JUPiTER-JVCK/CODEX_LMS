@@ -2348,7 +2348,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`sort` reads all of its input, orders the lines and writes them out. Because it must see every line before it can print the first, it is the one stage in a pipeline that cannot stream. Large inputs spill to temporary files automatically.",
+     "text": "`sort` reads all of its input, orders the lines and writes them out. Because it must see every line before it can print the first, it cannot stream: the next stage of the pipeline gets nothing until the input has ended. Large inputs spill to temporary files automatically.",
      "line": 1
     },
     {
