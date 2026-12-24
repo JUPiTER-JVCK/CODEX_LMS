@@ -459,7 +459,7 @@ The exercise, command or project step fails, or it cannot reach the result that 
 | E345 | `pipes/practice`, exercise `pipes-ex-silence-the-noise` | The task hides every "Permission denied"; under `~/Library` macOS mostly says "Operation not permitted". `2> /dev/null` hides both, so the solution stands; only the task's wording is narrow. | Fixed 24 December 2026: the task speaks of every error message. Not tried on a Mac. |
 | E346 | `scripting`, netcheck sample output | `DNS example.com 93.184.216.34`: example.com has had other addresses since 2024 or 2025. Sample output only. From memory. | Answered 24 December 2026 by a sentence after the sample, which stays: the book uses the old address in all its samples. |
 | E347 | `code-loops/bit` | "Each mission has several maps, and each has a different length." Mission `code-4-lap` has one map. Read in the chapter. | Fixed 24 December 2026. |
-| E348 | `code-funcs/practice`, checkpoint, third question | The option "It prints total" is marked wrong, but the function prints `total` before the addition fails, in Python 3.12 and Node 22. Changing which answer is right needs a ledger row. | Fixed 24 December 2026 without a change of the right answer: the option now says "It prints total, and the program carries on without an error". Gotti has not seen the wording yet. |
+| E348 | `code-funcs/practice`, checkpoint, third question | The option "It prints total" is marked wrong, but the function prints `total` before the addition fails, in Python 3.12 and Node 22. Changing which answer is right needs a ledger row. | Fixed 24 December 2026 without a change of the right answer: the option now says "It prints total, and the program carries on without an error". Gotti approved the wording on 24 December 2026. |
 | E349 | `nmap/phases`, card `nmap` | The anatomy of `sudo nmap -sn {{subnet}}` hangs on the example `nmap -F scanme.nmap.org`. | |
 | E350 | `net-reach/mtr` | It says `nping`, `hping3` and `arping` are "used in Ports and services". That chapter uses none of them. | |
 | E351 | `wireshark/real` | It uses `neverssl.com` as a practice site. Rule 8 allows only `badssl.com` and `toscrape.com`, each with a local fallback. | |
@@ -562,6 +562,6 @@ The rows above keep the address they were found at. This is where they stand now
 ## Fixed in Phase 4, wave 1
 
 - **E060:** corrected in `code-loops/bit`. The locked box says what Gotti approved on 24 December 2026.
-- **All others:** the column "Answer" of each row says what was done. Fixed: E002, E003, E028, E032, E035 to E037, E039 to E041, E044, E049 to E057, E061 to E070, E072 to E074, E336, E340 to E347, and E348 with a wording that Gotti has not seen. E269 is fixed in `system` only.
+- **All others:** the column "Answer" of each row says what was done. Fixed: E002, E003, E028, E032, E035 to E037, E039 to E041, E044, E049 to E057, E061 to E070, E072 to E074, E336, E340 to E348. E269 is fixed in `system` only.
 - **New in this wave:** E366 to E411. PR 55 used the numbers E340 to E348, which stand above now.
 - **Open for Gotti:** E369, E371, E377, E378, E385, E396, E399, E408, E409.
