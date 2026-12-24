@@ -557,7 +557,7 @@
     ],
     [
      "`{a,b}`",
-     "not a glob but brace expansion, applied first",
+     "not a glob but brace expansion, applied before globbing",
      "`*.{txt,log}`"
     ]
    ],
@@ -2176,7 +2176,7 @@
     }
    ],
    "hints": [
-    "zsh does not split unquoted variables. Braces expand before anything else."
+    "zsh does not split unquoted variables. Braces expand into separate words, combined from left to right."
    ],
    "solution": "[a b]\na1 a2 b1 b2\n$HOME 5\nx z 3\n/Users/yourname/lab",
    "why": [
