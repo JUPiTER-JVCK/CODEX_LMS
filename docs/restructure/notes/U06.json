@@ -9,89 +9,93 @@
   "os-internals"
  ],
  "base": "963f5445a6a4ac903c5d9202464af6c0b4ba7725",
- "hardware": "left empty, as D7 asks. chapters/ch_found_04_hardware.py is unchanged.",
- "ledger": "docs/restructure/notes/U06.csv, 6 rows. Paragraphs of Phase 4 are exempt from the ledger; facts and the second reader take those.",
+ "hardware": "Left empty on purpose (D7). chapters/ch_found_04_hardware.py was not edited, filled, merged or removed.",
  "errata": {
-  "E092": "fixed. Wikipedia, Borůvka's algorithm: first published in 1926 by Otakar Borůvka. The opening now says 1926 to 1980. The audit's note on minimax (1928) was from memory and was not used.",
-  "E093": "fixed. The chapter's own checkpoint already said that shrinking the colour planes to 4:2:0 also discards data. The JPEG paragraph now says that two of the six moves can throw data away: shrinking the colour, and rounding after the division.",
-  "E095": "fixed. Searched chapters/ch_5_wireshark.py: the word varint does not occur. The sentence that sent the reader there is gone. Protocol Buffers, databases, WebAssembly and QUIC stay.",
-  "E096": "gone in C31. The sentence 'stores the coarse ones exactly' was left out rather than moved. errata.md already records that.",
-  "E097": "fixed. Wikipedia, Asymmetric numeral systems: ANS is used in Zstandard, Apple LZFSE and JPEG XL. Searched chapters/ch_ai_01c_inference.py: it never mentions ANS; it makes models smaller by rounding the weights. The video claim is gone.",
-  "E098": "fixed. Recalculated with the program in codes/lz, Python 3.12: the packed log is 3,970 bytes and a second zlib pass makes 3,538. The text now says that, and that a second pass is not a method you can count on.",
-  "E099": "fixed. Read in chapters/ch_srv_03_containers.py: a container is isolated with namespaces and limited with cgroups. The closing sentence now says that containers use the parts of this chapter and add namespaces and cgroups.",
-  "E332": "fixed. data/new/ch_itp_01_magic.json titles the chapter 'P01: What Is Really on This USB Stick?'. The link uses that title. The sentence is kept, because the project box is added by the lead in placements.json."
+  "E092": "fixed. Wikipedia, Borůvka's algorithm: first published in 1926. The opening now says 1926 to 1980.",
+  "E093": "fixed. The chapter's own checkpoint and the text after the JPEG lab already said that 4:2:0 discards colour numbers. The six-moves sentence now names both lossy steps.",
+  "E094": "already fixed before this unit.",
+  "E095": "fixed. The word varint does not occur in wireshark (searched chapters/ch_5_wireshark.py and data/base). The false Wireshark sentence is gone; Protocol Buffers stays.",
+  "E096": "gone in the wave 3 merge. The sentence 'stores the coarse ones exactly and the fine ones roughly' is not in codes/lossy.",
+  "E097": "fixed. Wikipedia, Asymmetric numeral systems: Zstandard, Apple LZFSE, JPEG XL. Wikipedia, CABAC: H.264 and HEVC use arithmetic coding. Searched ai-inference: no ANS; it rounds weights.",
+  "E098": "fixed. Reran the chapter sample with Python 3.12: log 50,400 to zlib 3,970, then 3,970 to 3,538 (11% smaller). The text now says why a second pass can still shrink, and still says to compress before encrypting.",
+  "E099": "fixed. Read containers: byhand is built on namespaces, and the same chapter adds cgroups. os-internals mentions neither. The closing sentence no longer says containers consist of nothing but this chapter.",
+  "E332": "fixed. itp-magic is titled 'P01: What Is Really on This USB Stick?'. The link in formats now uses that title."
  },
  "errata_new": [],
  "locked": [],
  "later": [
   [
-   "algorithms: an opening picture that shows something from the chapter, for example a shortest path. Today's picture shows merge sort.",
+   "algorithms: the opening picture still shows merge sort, which this chapter does not teach. A shortest-path picture would belong here. data/placements.json is lead-only.",
    "Audit U06"
   ],
   [
-   "os-internals/practice: a version of the project that works on the Mac, or a pointer to where the student gets a Linux machine.",
+   "os-internals/practice: the project says 'Run each on a Linux machine'. The student has not been given a Linux machine yet.",
    "Audit U06"
   ],
   [
-   "algorithms/graphs holds four subjects (order, shortest paths, spanning trees, flow) under one main heading. The planned chapter Graph Algorithms would be their place.",
+   "algorithms/graphs holds order, shortest paths, spanning trees and flow under one heading. The planned chapter Graph Algorithms would be their place.",
+   "Audit U06"
+  ],
+  [
+   "B04 pr-search after algorithms: the project itself says the page needs The DOM, which is part 8. The box should say so. data/placements.json is lead-only.",
    "Audit U06"
   ]
  ],
  "placements": [
-  "P01 itp-magic, B12 pr-poster after formats, and B04 pr-search after algorithms: the boxes live in data/placements.json, which only the lead changes. B04 should say that the web page at the end needs The DOM."
+  "algorithms opening picture caption still names merge sort.",
+  "pr-search box after algorithms should name The DOM for the page at the end."
  ],
  "redirects": [],
  "terms": [
-  "No term was added, moved or dropped. Amortised cost is now named in structures/hash, where the idea was already explained."
+  "No glossary term was added, moved or dropped. structures now uses the name amortised cost in hash, where the idea was already explained."
  ],
  "follow": [
-  "formats is labelled intermediate, and the study times changed: structures 87, algorithms 90, formats 146, codes 119, machine 132, os-internals 112. README, wiki and Welcome tables are generated by the lead.",
-  "Heading titles changed; IDs stayed. Links that use a heading title as their text may need consistency.py --fix.",
-  "C18, C31 and C32 were already done in Phase 3. This unit did not move anything between chapters."
+  "Heading titles changed; IDs stayed. Links by ID still work. Link text in other chapters that quotes an old heading title is Phase 5.",
+  "Study times: structures 87 (was 105), formats 146 (was 145), os-internals 112 (was 115). algorithms 90, codes 119, machine 132 unchanged. README, wiki and Welcome tables are generated by the lead.",
+  "formats level is intermediate."
  ],
  "facts": {
   "structures": [
-   "no missing or new number, command or limiting word"
+   "no missing numbers, commands or limiting words"
   ],
   "algorithms": [
-   "opening, 1930 missing and 1926 new: E092",
-   "opening, new 'not': the sentence that leads on from structures",
-   "graphs, new 'two' and 'after': BFS visits places two steps away; a topological order puts everything after what it needs",
-   "greedy, 'not' moved to the opening because the heading no longer says 'when it does not'"
+   "1930 missing, 1926 new: E092",
+   "new 'not' in the opening: 'Many remaining questions are not about one container'",
+   "greedy heading lost 'not'; the paragraph still says 'For the following problem it does not'",
+   "graphs: new 'two' in the BFS sentence (two steps away); new 'after' in the topological-order sentence"
   ],
   "formats": [
-   "charsets, new Content-Type: the header is explained where it first appears",
-   "chunks, new CRC-32, 32-bit, four bytes and 'after': the checksum is explained where it first appears; codes comes next",
-   "jpeg, 'only' missing, new Two and 'after': E093"
+   "jpeg missing 'only': E093",
+   "new Content-Type, HTTP header, CRC-32, 32-bit, four bytes, big-endian: explained where they first appear",
+   "new Two in jpeg: two of the six moves can throw data away"
   ],
   "codes": [
-   "opening, new 'not': the sentence that leads on from formats",
-   "huffman, link #ai-inference missing: E097",
-   "lz, 'twice' and 'never' missing, new 3,970, 3,538 bytes, LZ77 and 'not': E098 and the new heading",
-   "checks, new CRC-32 and 32-bit: the form the reader already met in formats",
-   "framing, link #wireshark missing: E095"
+   "huffman missing link #ai-inference: E097",
+   "lz missing 'twice' and 'never': E098, the packed log still shrank",
+   "framing missing link #wireshark: E095",
+   "new 3,970 and 3,538: the rerun of the sample",
+   "new LZ77 in the heading, ID lz kept"
   ],
   "machine": [
-   "no missing or new number, command or limiting word"
+   "no missing numbers, commands or limiting words"
   ],
   "os-internals": [
-   "opening, new 'before': hardware, the empty chapter before this one, is still being written"
+   "new 'before' in the opening: hardware stands before this chapter and is still being written",
+   "io heading keeps the number Ten"
   ]
  },
- "times": {
-  "structures": 87,
-  "algorithms": 90,
-  "formats": 146,
-  "codes": 119,
-  "machine": 132,
-  "os-internals": 112
- },
  "not_run": [
-  "tools/sync_docs.py and a committed dist: the lead builds",
-  "Wikipedia was read for E092 and E097; the LZFSE and JPEG XL papers themselves were not opened"
+  "No command of these chapters was run on a Mac except the Python samples named above.",
+  "tools/sync_docs.py: the lead builds the generated tables.",
+  "changes/U06.md was not written, as the lead asked."
  ],
  "questions": [
-  "machine now links to hardware, as this unit was asked. Audit U06 said that as long as hardware is empty the link should go past it to os-internals. Which should the book keep until Gotti writes hardware?",
-  "formats still names computers as its 'after' chapter, and machine still names computers. placements.json sets the reading order; should those after-fields follow algorithms and codes?"
- ]
+  "Should the algorithms opening picture change now, or wait for placements?",
+  "os-internals project still asks for a Linux machine."
+ ],
+ "checks": {
+  "facts": "phase3 HEAD for each of the six chapters",
+  "blocks": "CODEX_PORT=8773 python3.12 test/blocks.py for structures, algorithms, formats, codes, machine, os-internals: problems 0",
+  "build": "python3.12 tools/build.py: 190 chapters"
+ }
 }
