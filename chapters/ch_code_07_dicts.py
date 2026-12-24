@@ -36,7 +36,7 @@ blocks = [
          {1: 'One dictionary with two entries. Each row on the card is a key (the label) and the value it points to.',
           2: 'Look up the key `"B"`: the answer is {where}. No counting positions.', 3: 'Show it.',
           4: 'How many entries? Python `len(address)`; JavaScript counts the keys with `Object.keys(address).length`.'}),
-    P('''The table shows the everyday operations in both languages, and the next sections take them one at a time. JavaScript has a second
+    P('''The table shows the everyday operations in both languages. JavaScript has a second
     way to look something up, `d.A`. It works only when the key is a plain name that you write out yourself: `d.label` looks
     for a key called `"label"`, not for the key that is stored in the box `label`. The programs in this chapter use square brackets, which work in both
     cases.'''),
@@ -358,9 +358,9 @@ CHAPTER = chapter('code-dicts', 'Dictionaries',
                    'Loop through a dictionary and count things with one',
                    'Combine lists and dictionaries into nested data, and recognise JSON',
                    'Choose between a list, a dictionary and a set'],
-                  blocks, terms, level='basics', part='code', file='11.07-code-dicts.gm', needs=['code-loops', 'code-lists'],
+                  blocks, terms, level='basics', part='code', file='11.07-code-dicts.gm', needs=['code-loops', 'code-funcs', 'code-lists'],
                   summary=['A dictionary keeps values under keys, so you look things up by name instead of by position.',
-                           'Assigning to a key adds an entry or replaces its value. Asking for a missing key is a KeyError in Python and `undefined` in JavaScript, so check first or give a default.',
+                           'Assigning to a key adds an entry or replaces its value. Asking for a missing key is a KeyError in Python and `undefined` in JavaScript. If a missing key is a normal case, check first or give a default.',
                            'A loop over a dictionary visits its keys. `.items()` and `Object.entries()` give each key together with its value.',
                            'Counting how many there are of each kind is the classic job of a dictionary.',
                            'Lists and dictionaries can hold each other, and JSON writes such data down as text.',

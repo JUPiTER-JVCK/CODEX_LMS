@@ -78,7 +78,7 @@ blocks = [
     error. Python has no `const`, so the question does not arise.'''),
 
     H2('Looping over a list: every item in turn', 'each'),
-    P('''Reading items one index at a time does not get you through a thousand parcels. To visit each item in turn, use a loop that
+    P('''Writing one line for each index does not get you through a thousand parcels. To visit each item in turn, use a loop that
     goes through the list directly: Python's `for item in list` and JavaScript's `for (const item of list)`. You do not need an index
     at all.'''),
     P('''In the stepper the box `w` receives each weight in order, and `total` is the **accumulator** from [Loops](#code-loops): a box
@@ -152,8 +152,9 @@ blocks = [
           4: 'Is {w} above 5?', 5: 'Yes, so it joins the new list. Watch the new list grow.', 6: 'Two items passed the test.'}),
 
     H2('Aliases and copies: two names, one list', 'alias'),
-    P('''Here is the surprise that catches nearly everyone. In Python, `b = a` never makes a copy: it gives a second name to the value
-    that `a` already has. With numbers and text you do not notice, because they cannot be changed in place. After `a = a + 1` there is a
+    P('''Here is the surprise that catches nearly everyone: if `a` holds a list, then after `b = a` a change made through `b` shows up in
+    `a` too. To see why, look at numbers first. In Python, `b = a` never makes a copy: it gives a second name to the value that `a`
+    already has. With numbers and text you do not notice, because they cannot be changed in place. After `a = a + 1` there is a
     new number in `a`, and `b` still has the old one. JavaScript gives the same result.'''),
     P('''A **list** can be changed in place, and then it matters. After `b = a`, `b` does not get a copy in either language: it gets
     **the same list**. The two names are two labels on one shelf. Change the list through either name and both see it. The stepper marks

@@ -2,7 +2,7 @@ from lib import *
 
 blocks = [
     P('''[Debugging](#code-debug) finds mistakes after you have made them. It is better still to arrange a program so that some mistakes are
-    hard to make, and this chapter is about one way to do that. Bit has friends now: Pip and Dot. Each robot has a name, an amount of
+    harder to make, and this chapter is about one way to do that. Bit has friends now: Pip and Dot. Each robot has a name, an amount of
     energy and things it can do: move, charge, speak. You can already describe a robot as a dictionary and write functions that take it
     as an argument, and that works. But as a program grows, the data and the functions that belong with it drift apart, and nothing
     stops you handing a function the wrong sort of thing.'''),
@@ -44,7 +44,7 @@ blocks = [
          console.log(pip["energy"]);
          ''',
          {1: 'Two robots, each a dictionary.', 2: 'The second one.', 4: 'A separate function that changes a robot.', 7: 'Call it with Pip.',
-          5: 'The function receives the **same dictionary** (notice "same object as pip"), so changing it changes Pip. Fine, but `charge(5)` or `charge("hello")` would be accepted too. Python then stops with an error inside `charge`, far from the real mistake; JavaScript, as it runs here, changes nothing and says nothing.',
+          5: 'The function receives the **same dictionary** (notice "same object as pip"), so changing it changes Pip. Fine, but `charge(5)` or `charge("hello")` would be accepted too. Python then stops with an error inside `charge`, not at the call where the mistake is; JavaScript, as it runs here, changes nothing and says nothing.',
           8: 'It works. But the data and the code that works on it are two separate things the programmer has to keep matching.'}),
 
     H2('Classes and objects: a blueprint and the things built from it', 'class'),
@@ -325,5 +325,5 @@ CHAPTER = chapter('code-objects', 'Objects and Classes',
                   summary=['A class is a blueprint for a kind of thing. An object is one thing built from it, with its own data.',
                            'The set-up routine, `__init__` in Python and `constructor` in JavaScript, runs automatically when an object is built and stores its attributes.',
                            'A method is a function inside a class. In `pip.charge(5)`, `self` or `this` means `pip`.',
-                           'All objects of a class share the blueprint and none of the data: moving one robot costs no other robot energy.',
+                           'All objects of a class share the blueprint, and each has its own attributes: moving one robot costs no other robot energy.',
                            'A dictionary is enough for plain labelled data. A class is better when the data comes with behaviour, or with rules that belong in one place.'])

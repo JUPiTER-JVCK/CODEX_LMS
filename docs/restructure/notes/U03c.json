@@ -6,21 +6,12 @@
   "code-objects"
  ],
  "base": "38f610a",
- "ledger": "No rows, so U03c.csv is empty: `restructure.py check --phase 4` reports nothing missing or changed. No example, table, exercise, mission, checkpoint, term or locked box was changed. Both gotcha boxes (code-lists/shelf, code-dicts/change) stand word for word in their old places; code-objects has none.",
+ "ledger": "Four rows in U03c.csv: two steppers whose sentence for one line was corrected, the explanation of code-9-ex-counter, and the term set. No task, solution, check, right answer, table or locked box was changed. Both gotcha boxes (code-lists/shelf, code-dicts/change) stand word for word in their old places; code-objects has none.",
  "errata": {
   "E064": "fixed in code-lists/alias, in its own commit. Python 3.12: after `a = 5; b = a`, `a is b` is True, the same for text and lists; after `a = a + 1`, `print(a, b)` prints 6 5. Node 22: `let a = 5; let b = a; a = a + 1` also gives 6 5. The text says 'never makes a copy' of Python only, and of JavaScript only what can be seen.",
   "E063": "not fixed here: the sentence is in code-funcs/params (another unit). The two places it cites in this unit (box 'Why lists are shared', stepper in code-objects/problem) are right and unchanged.",
   "E340-E348": "none of them names a chapter of this unit in the old notes of U03c."
  },
- "errata_new": [
-  "code-objects/practice, code-9-ex-counter, 'why': 'A plain variable at the top of the class would be shared by all counters.' With `count = 0` at the top of the class and `self.count += 1` in the method, the counters stay separate, because += stores a new attribute on the object. Python 3.12 prints 2 1, and the check of the exercise would pass. True only for values changed in place, such as a list (`items = []` with `append`: both show it). Proposal: '... at the top of the class is shared by all counters until one of them stores its own, and a list there would really be shared.'",
-  "code-objects/problem, stepper line 5: '`charge(5)` or `charge(\"hello\")` would be accepted too, and fail somewhere confusing.' True in Python (TypeError inside charge). In JavaScript nothing fails: Node 22, sloppy mode, runs both without any error and changes nothing.",
-  "code-objects/why, box: 'a piece of text, a list and a dictionary are all objects'. Right for Python. In JavaScript a piece of text is a primitive value (Node 22: typeof \"hi\" is 'string', \"hi\" instanceof Object is false), although it takes a dot like an object.",
-  "code-objects/why, box: 'the code that changes a robot's energy sits next to the energy, so the rest of the program cannot get it wrong'. In both languages any line outside the class can still write pip.energy = -5. 'is less likely to get it wrong' would be true. Tried with Python 3.12 and Node 22: both accept it. In the same box, 'The libraries you will use for files, networks and dates are all made of classes' is also too strong: many, such as os or json, are mostly functions.",
-  "code-lists/nested, stepper line 4: 'You can combine the last three steps as `rows[1][2]`.' It combines two steps, lines 2 and 3; line 1 makes the list and line 4 prints.",
-  "code-dicts/lookup table and /count: `\"A\" in d` on a JavaScript object is also true for names that every object inherits. Node 22: `\"constructor\" in {}` is true, and the counting loop of the chapter, given the word \"constructor\", stores the text 'function Object() { [native code] }1'. Harmless with the data of the chapter, wrong when counting words of a text, which the box after it suggests. `Object.hasOwn(d, \"A\")` or a Map avoids it.",
-  "code-dicts, term 'set': 'a collection of unique values with no order'. The text of the section says that JavaScript shows them in the order in which they were added (Node 22: 3, 1, 2). 'no positions' would fit both."
- ],
  "locked": [],
  "later": [
   [
@@ -44,7 +35,8 @@
  "redirects": {},
  "terms": "none changed; the versions of Phase 3 stand",
  "for_the_lead": [
-  "consistency.py M11: the new study times change the number of hours in the Welcome chapter (245 to 250 with this unit alone). tools/add_v3_updates.py writes it."
+  "consistency.py M11: the new study times change the number of hours in the Welcome chapter (245 to 250 with this unit alone). tools/add_v3_updates.py writes it.",
+  "errata.md: E064 is fixed in the text and still open in the table (R10). The seven entries under errata_new are fixed and need numbers."
  ],
  "facts": {
   "compared with": "38f610a: the tag or branch phase3 does not exist in this clone. The last commit there that touched the three chapters is 28ec187 (Task 3.5, Phase 3), so 38f610a holds their Phase 3 text.",
@@ -54,7 +46,7 @@
   "code-lists/filter": "push is the JavaScript word for append, already in the table; 'two' counts the two programs before.",
   "code-lists/alias": "E064. 'Two' is the old heading, now 'two names, one list'; 'two labels on one shelf' is still there.",
   "code-lists/next": "Link to js-data narrowed to js-data/arrays, which holds 'Callbacks: find, filter, map, reduce'.",
-  "code-dicts/lookup": "Explains the form d.A of the table and why the chapter does not use it. Node 22, d = {A: 1, label: 2}, label = \"A\": d.label 2, d[label] 1.",
+  "code-dicts/lookup": "Explains the form d.A of the table and why the chapter does not use it. Node 22, d = {A: 1, label: 2}, label = \"A\": d.label 2, d[label] 1. After the second reader the sentence 'the next sections take them one at a time' is gone.",
   "code-dicts/change": "Explains get and ?? of the table and of the lab. Python 3.12 and Node 22 print 3 and 0; null ?? 0 is 0.",
   "code-dicts/loop": "Asked for by the audit: for ... in and for ... of, and the two names in the head of the loop. Node 22: Object.entries gives an array of pairs.",
   "code-dicts/nested": "Asked for by the audit: what import json does.",
@@ -62,14 +54,44 @@
   "code-dicts/choose": "New sentences before the table; the three questions are those of the hint of code-7-ex-choose.",
   "code-objects (opening), problem, methods, many, choose": "New first sentences that start from the section before. The added not, only, two, before and after stand in them.",
   "code-objects/class": "Asked for by the audit: __init__ and constructor run by themselves, self.name = name stores an attribute, a dot reads it. Until now only the stepper said so, and the terminal reader has no stepper.",
-  "code-objects/next": "Phase 3 had turned '(prototypes, modules, async)' into a claim that classes go further in Asynchronous JavaScript. That chapter now stands in a sentence of its own."
+  "code-objects/next": "Phase 3 had turned '(prototypes, modules, async)' into a claim that classes go further in Asynchronous JavaScript. That chapter now stands in a sentence of its own.",
+  "code-dicts/count": "New paragraph on `in` for JavaScript objects (errata_new, sixth entry).",
+  "code-objects/why": "'cannot' and 'all' are gone on purpose (errata_new, third and fourth entry)."
  },
  "not_run": [
   "npm test and the tests of the terminal reader and the Apple app (the lead runs them after the merge)",
   "tools/consistency.py is clean except M11, see for_the_lead"
  ],
- "questions": [
-  "code-dicts: 'Choosing a collection' moved from behind the missions to before them. It compares list, dictionary and set, so it now follows Sets, and the missions close the teaching as in code-objects. One [shape] commit, easy to undo.",
-  "The proposals under errata_new are tried but not applied; the first one (code-9-ex-counter) teaches something untrue and is worth fixing in this wave."
- ]
+ "questions": [],
+ "errata_new": [
+  {
+   "found": "code-objects/practice, code-9-ex-counter, 'why': 'A plain variable at the top of the class would be shared by all counters.' With `count = 0` at the top of the class and `self.count += 1` in the method, the counters stay separate, because += stores a new attribute on the object. Python 3.12 prints 2 1, and the check of the exercise would pass. True only for values changed in place, such as a list (`items = []` with `append`: both show it). Proposal: '... at the top of the class is shared by all counters until one of them stores its own, and a list there would really be shared.'",
+   "answer": "fixed in code-objects/practice: a list at the top of the class is shared, the number with += is not mentioned any more"
+  },
+  {
+   "found": "code-objects/problem, stepper line 5: '`charge(5)` or `charge(\"hello\")` would be accepted too, and fail somewhere confusing.' True in Python (TypeError inside charge). In JavaScript nothing fails: Node 22, sloppy mode, runs both without any error and changes nothing.",
+   "answer": "fixed in the stepper of code-objects/problem: Python stops inside charge; 'JavaScript, as it runs here, changes nothing and says nothing'. The page runs programs in a plain script (frameDoc in src/engine.js), so in sloppy mode; in strict mode or a module it is a TypeError"
+  },
+  {
+   "found": "code-objects/why, box: 'a piece of text, a list and a dictionary are all objects'. Right for Python. In JavaScript a piece of text is a primitive value (Node 22: typeof \"hi\" is 'string', \"hi\" instanceof Object is false), although it takes a dot like an object.",
+   "answer": "fixed in code-objects/why: 'a list and a dictionary are objects, and a piece of text can be used like one'"
+  },
+  {
+   "found": "code-objects/why, box: 'the code that changes a robot's energy sits next to the energy, so the rest of the program cannot get it wrong'. In both languages any line outside the class can still write pip.energy = -5. 'is less likely to get it wrong' would be true. Tried with Python 3.12 and Node 22: both accept it. In the same box, 'The libraries you will use for files, networks and dates are all made of classes' is also too strong: many, such as os or json, are mostly functions.",
+   "answer": "fixed in code-objects/why: 'is less likely to get it wrong' and 'Many of the tools you will use for files, networks and dates are classes'. The second reader counted public names in Python: os 191 functions and 9 classes, shutil 22 and 4; datetime and pathlib are all classes"
+  },
+  {
+   "found": "code-lists/nested, stepper line 4: 'You can combine the last three steps as `rows[1][2]`.' It combines two steps, lines 2 and 3; line 1 makes the list and line 4 prints.",
+   "answer": "fixed in the stepper of code-lists/nested: 'the two look-ups, lines 2 and 3'"
+  },
+  {
+   "found": "code-dicts/lookup table and /count: `\"A\" in d` on a JavaScript object is also true for names that every object inherits. Node 22: `\"constructor\" in {}` is true, and the counting loop of the chapter, given the word \"constructor\", stores the text 'function Object() { [native code] }1'. Harmless with the data of the chapter, wrong when counting words of a text, which the box after it suggests. `Object.hasOwn(d, \"A\")` or a Map avoids it.",
+   "answer": "fixed in code-dicts/count by a paragraph on built-in names and Object.hasOwn(counts, entry). The programs are unchanged, because their data is safe. Node 22: the counting loop with hasOwn gives constructor: 2 for two such words"
+  },
+  {
+   "found": "code-dicts, term 'set': 'a collection of unique values with no order'. The text of the section says that JavaScript shows them in the order in which they were added (Node 22: 3, 1, 2). 'no positions' would fit both.",
+   "answer": "fixed: the term says 'no duplicates and no positions'"
+  }
+ ],
+ "second_reader": "R1 to R9 answered in docs/restructure/changes/U03c.md. Not followed: R5."
 }
