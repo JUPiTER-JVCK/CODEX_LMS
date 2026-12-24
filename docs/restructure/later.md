@@ -32,6 +32,6 @@ New ideas during the content freeze (D14), and sections that still seem misplace
 | code-debug and code-capstone have no "See it for real". An idea for code-debug: read a real error message from a program of the reader's own. | Phase 4 wave 1, U03d, shape in STYLE.md |
 | `thinking` has no "See it for real" section. A candidate: time `sort`, `uniq` and a set on a large log on the student's own Mac. | Phase 4 wave 1, U04, chapter shape |
 | `thinking/structures`: a small lab for breadth-first search. Text and program are all there is. | Phase 4 wave 1, Audit U04 |
-| `github/actions`: an example workflow that runs a shell script or a Python test instead of `npm ci`. Node comes in part 8, so the project `github-project` asks for a workflow that the student cannot fill with a project of their own yet; with `check.zsh` from hello-repo they could. | Phase 4 wave 1, Audit U04 |
+| `github/actions`: the example workflow is for a Node project, and Node comes in part 8. The project `github-project` has a zsh workflow of its own now (E400); the section could show that one first. | Phase 4 wave 1, U04 |
 | `github`: an opening picture for both halves. Today's caption covers only the pull request. | Phase 4 wave 1, Audit U04 |
 | Lab `ghactions` shows Node 22 and 24 with the jobs lint, test and package, the workflow above it Node 24 and 26 with one job `check`. The text says now that the lab follows a different workflow; giving both the same jobs would be better. | Phase 4 wave 1, Audit U04 |

@@ -26,6 +26,33 @@ jobs:
 """
 WORKFLOW = WORKFLOW.replace('{{MATRIX}}', '$' + '{{ matrix.node }}')
 
+# the project github-project: a check that needs neither Node nor a network
+SHELL_TEST = '''#!/bin/zsh
+# test.zsh: check.zsh has no syntax errors and names the host it asked
+zsh -n check.zsh || exit 1
+
+answer=$(./check.zsh localhost)
+if [[ $answer != "localhost is "* ]]; then
+  print -u2 "test failed, check.zsh said: $answer"
+  exit 1
+fi
+print "all tests passed"
+'''
+SHELL_WORKFLOW = '''name: Check the script
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y zsh
+      - run: ./test.zsh
+'''
+
 blocks = [
     P('A plan tells you where a program is going. It does not bring back the version that worked yesterday. In [zsh Fundamentals](#zsh-basics) you copied `~/.zshrc` to `~/.zshrc.bak` before you changed it, so that you could go back. One copy is enough for one change. A project changes every day, often in several places at once, and copies of files soon stop telling you what changed and why. Git keeps every version you save together with a message, so you can try things freely and go back. GitHub puts the same history where other people can see a change, discuss it line by line and check it before it joins the rest.'),
     P('The first half of this chapter needs only your Mac: you record commits, work on branches, resolve a merge conflict and exchange commits with a remote. The second half takes the same history to GitHub, with pull requests, reviews and automatic checks.'),
@@ -289,8 +316,12 @@ blocks = [
           Q('What happens to the individual commits when squashing?', [('They are replayed individually', False), ('Their combined changes become one commit', True)], 'The destination history receives the combined patch.')),
     *BLOCKS('github-hello-repo'),
     PROJECT('github-project', 'Open and review a checked change', 'core', 45, ['Git', 'GitHub Actions', 'review'],
-            H3('Make the initial change'), P('Create a topic branch in your own repository. Add a small test and the workflow from [GitHub Actions](#github/actions). Open a draft pull request and read the diff against main. To open one, push the branch and run `gh pr create --draft`. On the website, click “Compare & pull request”, select “Create Draft Pull Request” in the drop-down and then click “Draft Pull Request”.'),
-            H3('Read both outcomes'), P('Run an intentionally failing assertion on the branch, inspect its job log, then fix it. Record the two run IDs and the exact change that made the check pass.'),
+            H3('Make the initial change'), P('Use `hello-repo` from the project above. If it is not on GitHub yet, [put it there first](#github/own-repository). Look at `git status -s` first: it should print nothing. If something is left over, commit it on `main` and push, or discard it, so that it does not slip into the pull request. Then create a topic branch, `git switch -c add-check`, and add a small test. It starts `check.zsh` and looks at what it prints. Whether `localhost` answers does not matter, so the test gives the same result on every machine:'),
+            FILE('test.zsh', SHELL_TEST, literal=True),
+            P('Make it executable with `chmod +x test.zsh` and run it once on your Mac. Then create the folder for the workflow, `mkdir -p .github/workflows`, and in it a workflow that does the same for every pull request into `main`. The one in [GitHub Actions](#github/actions) is for a Node project; yours needs only zsh, which is not on the list of programs of GitHub’s Ubuntu runner, so the first command installs it:'),
+            FILE('.github/workflows/check.yml', SHELL_WORKFLOW, literal=True),
+            P('A step fails when its command ends with an exit status other than 0, and that is why the test ends with `exit 1` when something is wrong. Commit both files; `git add test.zsh .github/workflows/check.yml` stages them. Open a draft pull request and read the diff against main. To open one, push the branch with `git push -u origin add-check` and run `gh pr create --draft`. On the website, click “Compare & pull request”, select “Create Draft Pull Request” in the drop-down and then click “Draft Pull Request”.'),
+            H3('Read both outcomes'), P('Make the test fail on purpose: change `localhost is ` in `test.zsh` to `localhost was `, commit and push. `gh run list` shows the runs with their IDs, and `gh run view ID --log-failed` prints the log of the step that failed. Find the line that the test printed. Then change the word back, commit and push again. Record the ID of the failed run and of the one that passed after it, and the exact change that made the check pass.'),
             H3('Practise review'), P('Ask a collaborator for a review or do a written self-review. Record which rules the repository enforces and which merge method fits the change.')),
     H2('Command reference', 'reference'),
     P('The Git cards of this chapter, in the order of its sections. They are for looking a command up, not for reading in one go.'),
