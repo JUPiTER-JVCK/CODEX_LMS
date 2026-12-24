@@ -1,7 +1,7 @@
 from lib import *
 
 blocks = [
-    P("A CSV row describes one record. Commas mark field boundaries until a field is quoted, in which case the same comma belongs to the value. Let a parser decide where a row ends before you infer what kinds of values its fields hold."),
+    P("A CSV row describes one record. Commas mark field boundaries until a field is quoted, in which case the same comma belongs to the value. Let a parser decide where a row ends before you infer what kinds of values its fields hold. [Python and the network](#py-net) treated bytes as messages on a wire; here the same bytes are a table that a later program will join, group and trust."),
     CALLOUT('tip', 'Keep parsing and cleaning distinct', 'A parser can correctly read an empty string. Your schema decides whether it means no value, zero, or a deliberate blank.'),
     TABLE(['Feature', 'Example', 'What to preserve'], [
         ['Quoted field', '"Hall, East"', 'The comma in the name'],
@@ -11,7 +11,7 @@ blocks = [
     ]),
     H2('Text encoding: before the first comma there are bytes', 'text-decoding'),
     P('A station sends a file named `entrances.csv`. The first hall is called Café Nord. On one computer the name looks right. On another the last letter of Café looks like two strange characters. Both computers find the same number of fields. Why did a check on the column count miss the problem?'),
-    P('A disk stores numbers between 0 and 255. A text encoding describes how sequences of those bytes represent characters. In UTF-8 the first three letters of Café each take one byte. The last takes two, C3 and A9 in hexadecimal. A reader using a different convention can assign a separate character to each of those bytes. The comma that follows is a single byte common to both conventions, so the damaged name can sit inside a perfectly well formed record.'),
+    P('A disk stores numbers between 0 and 255. A text encoding describes how sequences of those bytes represent characters. [Text is a choice of character set](#formats/charsets) showed how the same byte can mean different letters. In UTF-8 the first three letters of Café each take one byte. The last takes two, C3 and A9 in hexadecimal. A reader using a different convention can assign a separate character to each of those bytes. The comma that follows is a single byte common to both conventions, so the damaged name can sit inside a perfectly well formed record.'),
     RUN('''
     raw = bytes.fromhex("43 61 66 c3 a9 2c 37")
     print(raw.decode("utf-8"))
@@ -23,7 +23,7 @@ blocks = [
     P('Some exporters put three bytes, EF BB BF, at the beginning of a UTF-8 file. This signature is called a byte order mark. A plain UTF-8 decoder can leave it as an invisible character at the start of the first heading. A lookup for `station` then fails even though the heading looks correct. Inspect `repr` of the first field. Python’s `utf-8-sig` codec consumes an initial signature if present.'),
     P('Ask the sender which encoding the export uses. Silently dropping undecodable bytes can turn two different names into the same name. Retain the incoming file so a corrected interpretation can be applied to the same evidence later.'),
     H2('Quotes and delimiters: read rows with a grammar', 'grammar'),
-    P('RFC 4180 describes comma-separated records, CRLF records and doubled quotes inside quoted fields. A CSV parser can accept LF as well. TSV and semicolon-separated exports use different delimiters; choose the dialect before parsing. Preserve embedded newlines by opening files with newline="" and passing the file directly to csv.DictReader.'),
+    P('RFC 4180 describes comma-separated records, CRLF records and doubled quotes inside quoted fields. A CSV parser can accept LF as well. TSV and semicolon-separated exports use different delimiters; choose the dialect, the set of those choices, before parsing. Preserve embedded newlines by opening files with newline="" and passing the file directly to csv.DictReader.'),
     H3('Why did three columns turn into four?'),
     P('Imagine a counter in a station. Each night it exports a station code, a hall name and a passenger count. A new station opens in “Hall, East”. The next morning the totals job reports a fourth column. Before fixing the file, reproduce the failure on one line.'),
     RUN('''
@@ -164,10 +164,10 @@ blocks = [
     totals = Counter()
     with open("readings.csv", encoding="utf-8-sig", newline="") as source:
         for row in csv.DictReader(source):
-            totals[row["station"]] += int(row["entries"])
+            totals[row["site"]] += int(row["count"])
     print(totals)
     '''),
-    P('This local example assumes a previously validated file with a station and a non-empty integer count in each record. Notice the absence of a list around the reader. With a hundred stations, the counter needs roughly a hundred running entries however many intervals the file contains. A single very large quoted field can still require substantial memory, and a new station identifier on every line would make the counter itself grow.'),
+    P('This local example assumes a previously validated file named `readings.csv` with a site and a non-empty integer count in each record. The file saved in the previous section still contains `West,NA`, so `int()` would stop on that row; set missing counts aside first, or use a copy that keeps only validated rows. Notice the absence of a list around the reader. With a hundred sites, the counter needs roughly a hundred running entries however many intervals the file contains. A single very large quoted field can still require substantial memory, and a new site identifier on every line would make the counter itself grow.'),
     P('Try adding a quoted comment column that spans two lines. Compare the number of lines in a text editor with the number of iterations of the loop. If an import fails late, record both the logical record number and the parser’s physical line position. Someone opening the file in an editor will appreciate knowing which one to search for.'),
     H2('Prove an export can be read back', 'roundtrip'),
     P('A good round-trip test includes the characters you are most likely to mishandle. Use the same dialect on both sides and compare the parsed fields. Two writers can choose different quoting styles while preserving every value.'),
@@ -261,16 +261,16 @@ blocks = [
             H3('Join and summarise'), P('Join each reading to a site lookup table by ID. Group the counts by site and record which rows were missing or rejected.'),
             H3('Check the export'), P('Read your output again with DictReader. Compare the totals and rejected rows with a hand calculation and test a spreadsheet-targeted text field.')),
     H2('See it for real: tools and formats', 'real'),
-    P('Use cut or awk for a simple delimiter where quoting is excluded. Use Miller (mlr), csvkit or DuckDB for quoted CSV. JSONL handles nested records, SQLite supplies keys and transactions, and Parquet targets column-oriented analytics. Choose based on the next operation.'),
+    P('Use cut or awk for a simple delimiter where quoting is excluded. Use Miller (mlr), csvkit or DuckDB for quoted CSV. DuckDB is a program that queries files as tables; [SQL for Analysis](#sql-analytics) uses it. JSONL handles nested records, SQLite supplies keys and transactions, and Parquet is a file format that stores tables column by column, which [Inside a Database](#db-engine) explains. Choose based on the next operation.'),
     SH('mlr --csv stats1 -a sum -f count -g site readings.csv\ncsvstat readings.csv'),
     P('[RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) documents the record and field grammar.'),
     P('In the [Python csv reference](https://docs.python.org/3/library/csv.html) compare `DictReader.restkey` and `restval` with the width check. Try both with a short row and an extra field. Check the footnote on `newline=""` before porting the import between operating systems.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Return to [Python and the network](#py-net) for sources of text data. Continue to [SQL](#sql) to keep related tables in one database.'),
+    P('Continue to [SQL](#sql) to keep related tables in one database.'),
 ]
 
 CHAPTER = chapter('csv', 'Working with CSV and Tabular Data',
-                  'Read quoted records, validate a schema and summarise a table.', 'py-net', 85,
+                  'Read quoted records, validate a schema and summarise a table.', 'py-net', 80,
                   ['Parse quoted records', 'Distinguish empty and missing values', 'Stream an aggregate and export it'],
                   blocks, [('logical record', 'a row recovered by parsing, possibly spanning several physical lines'),
                            ('round trip', 'writing a value and reading it back to check what survived'),
@@ -278,4 +278,12 @@ CHAPTER = chapter('csv', 'Working with CSV and Tabular Data',
                            ('dialect', 'CSV choices such as delimiter, quotation and record ending'),
                            ('BOM', 'an optional byte marker at the start of some text exports'),
                            ('lookup join', 'matching a record to related data by key')],
-                  part='data', file='28.01-csv.gm', level='core')
+                  part='data', file='28.01-csv.gm', level='core',
+                  needs=['py-files', 'py-data', 'formats'],
+                  summary=[
+                      'A CSV record is what a parser recovers, not what an editor shows as a line: a quoted field may hold a comma or a newline.',
+                      'Bytes come first. A wrong character set or a byte order mark can change a name while the column count stays right.',
+                      'The schema decides what a field means: a leading zero, a measured zero, or a missing value.',
+                      'Count accepted, missing, rejected and repeated records so that every incoming row has one disposition.',
+                      'A streaming reader keeps a running total without holding every row, and a round trip shows what an export preserved.',
+                  ])

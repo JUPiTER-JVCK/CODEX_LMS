@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P("A device belongs to a site. Give each site a key and store that key with the device. SQL can join the records when you need the site name, while constraints protect that relationship when data changes."),
+    P("A device belongs to a site. Give each site a key and store that key with the device. SQL, the language of a relational database, can join the records when you need the site name, while constraints protect that relationship when data changes. [CSV](#csv) imported one table and accounted for every row; here several tables keep related facts, and a write that would break a rule is refused."),
     CALLOUT('note', 'Build a small schema first', 'A device ID identifies one row. A site name can change without changing any device IDs or foreign keys.'),
     TABLE(['Concept', 'Question it answers', 'Example'], [
         ['Primary key', 'Which single row is this?', 'devices.id'],
@@ -30,7 +30,7 @@ blocks = [
                              └─ 12      1      Switch      12
      2  West                    13   NULL      Spare     NULL
     '''),
-    P('Reproduce this fixture locally. In an empty directory save `schema.sql` from above, open `sqlite3 :memory:` and paste these lines at its prompt. The dot commands belong to the SQLite shell. The in-memory database disappears when you quit.'),
+    P('Reproduce this fixture locally. In an empty folder (Unix calls it a directory) save `schema.sql` from above, open `sqlite3 :memory:` and paste these lines at its prompt. The dot commands belong to the SQLite shell. The in-memory database disappears when you quit.'),
     TEXT('''
     .headers on
     .mode column
@@ -77,12 +77,12 @@ blocks = [
       GROUP BY site_id
       HAVING COUNT(*) >= 2
     )
-    SELECT s.name, a.devices, RANK() OVER (ORDER BY a.devices DESC) AS capacity_rank
+    SELECT s.name, a.devices, RANK() OVER (ORDER BY a.devices DESC) AS device_rank
     FROM active_sites a
     JOIN sites s ON s.id = a.site_id
-    ORDER BY capacity_rank, s.name;
+    ORDER BY device_rank, s.name;
     '''),
-    P('''A derived table or subquery supplies rows to another query. A CTE names a result inside one statement. Window functions such as ROW_NUMBER, RANK and SUM(...) OVER (...) calculate across related rows while keeping each row in the result. Use an explicit window order and tie-break if row order matters. [Keep the rows and add a running total](#sql/windows), further down, takes `OVER (…)` apart.'''),
+    P('''A derived table or subquery supplies rows to another query. A CTE, a common table expression, names a result inside one statement. Window functions such as ROW_NUMBER, RANK and SUM(...) OVER (...) calculate across related rows while keeping each row in the result. The query above ranks sites by the number of devices; `RANK()` is explained below. Use an explicit window order and tie-break if row order matters. [Window functions: keep the rows and add a running total](#sql/windows), further down, takes `OVER (…)` apart.'''),
     H3('Find the site with no routers'),
     P('Return a count for every site, including sites with no matching device. Start at `sites` so the left-hand side contains every site you promised to report. Use the local fixture above.'),
     CODE('sql', '''
@@ -183,7 +183,7 @@ blocks = [
     FROM readings ORDER BY site, day;
     ''', title='Move the frame', db='campus', about='Replace `1 PRECEDING` by `UNBOUNDED PRECEDING`, then remove `PARTITION BY site`. Predict each result before you press Run.'),
     H2('Read the query plan', 'plans'),
-    P('''An index usually stores ordered keys in a B-tree. A seek can avoid inspecting most rows when only a few match, while a full scan can be cheaper when most rows match. An index increases write and storage costs. Compare EXPLAIN QUERY PLAN in SQLite with and without the index and note SEARCH and SCAN. PostgreSQL has its own EXPLAIN output.'''),
+    P('''An index usually stores ordered keys in a B-tree, a tree of pages explained in [Inside a Database](#db-engine/btree). A seek can avoid inspecting most rows when only a few match, while a full scan can be cheaper when most rows match. An index increases write and storage costs. Compare EXPLAIN QUERY PLAN in SQLite with and without the index and note SEARCH and SCAN. PostgreSQL has its own EXPLAIN output.'''),
     WIDGET('sqlbench'),
     H3('Why would a database ignore my index?'),
     P('Suppose the East site has three devices out of a million. Walking a tree of site keys and fetching three matching entries sounds promising. If East owns almost every device, the cost of looking up each row separately may exceed a single pass through the table. A scan on a tiny table is perfectly reasonable.'),
@@ -195,7 +195,7 @@ blocks = [
     EXPLAIN QUERY PLAN
     SELECT kind FROM devices WHERE site_id = 1;
     '''),
-    P('In the local fixture, look for `COVERING INDEX` in the second plan. Both the key being searched and the field being returned are present in the index. Add `capacity` to the result columns. Which value would now require another lookup? The offline query lab above counts steps in a simplified model. Run these statements at the SQLite prompt to see your engine’s actual choice.'),
+    P('In the local fixture, look for `COVERING INDEX` in the second plan: the index already holds every column the query needs, so the engine need not visit the table. [An index that contains the answer](#db-engine/plans) explains that. The offline query lab above counts steps in a simplified model. Run these statements at the SQLite prompt to see your engine’s actual choice.'),
     P('Which column of a two-column index comes first also decides which filters it can serve. [Why the order of columns in an index matters](#db-engine/index-order), two chapters on, works through it.'),
     H2('Transactions and parameters: write changes safely', 'transactions'),
     P('''INSERT adds rows, UPDATE changes matching rows and DELETE removes them. Preview the WHERE filter before using it in a write. A transaction groups related writes so they succeed or roll back together. ACID means atomicity, consistency with constraints, isolation from competing work and durability after commit. Engines expose different isolation levels.'''),
@@ -218,7 +218,7 @@ blocks = [
     '''),
     P('The first check should report one changed row. Inside this transaction the spare belongs to West. After rollback its unassigned flag is 1. The extra condition in the update prevents this move from overwriting an assignment that has already happened. A real application should inspect the affected count before committing.'),
     P('A condition of the same kind stops two people from getting the last seat. [Transactions, Locks and Recovery](#db-tx/patterns) shows that, and two other ways to do it.'),
-    P('Follow the null-extension rule in [SQLite SELECT](https://sqlite.org/lang_select.html) and compare the examples for `ROWS` and `RANGE` in [Window Functions](https://sqlite.org/windowfunctions.html). Predict which rows become peers if you order only by the site name.'),
+    P('Follow the null-extension rule in [SQLite SELECT](https://sqlite.org/lang_select.html) and compare the examples for `ROWS` and `RANGE` in [Window Functions](https://sqlite.org/windowfunctions.html). Peers are rows that the window’s `ORDER BY` cannot tell apart. Predict which rows become peers if you order only by the site name.'),
     H2('Practice', 'practice'),
     SQL('SELECT * FROM inspections;', title='Six questions about the campus', db='campus',
         about='The tables are those of the chapter, with the inspections in a table of their own. Any query that returns the same rows counts as correct. Column names do not matter.', tasks=[
@@ -320,4 +320,13 @@ CHAPTER = chapter('sql', 'SQL and Relational Databases',
                            ('foreign key', 'a constraint that references a key in another row'),
                            ('window function', 'a calculation over related rows that retains each row'),
                            ],
-                  part='data', file='28.02-sql.gm')
+                  part='data', file='28.02-sql.gm', level='core',
+                  needs=['csv', 'py-modules', 'py-data'],
+                  summary=[
+                      'A primary key names one row. A foreign key stores that name so that a site and its devices stay related.',
+                      'Normal forms keep each fact in one place, so a change of name or address is written once.',
+                      'A left join keeps every row of the preserved side. A condition on the optional side belongs in ON if unmatched rows must survive.',
+                      'COUNT(*) counts rows and COUNT(column) skips nulls. SUM of no known values is NULL, not zero.',
+                      'A window function keeps every row and adds a value from its neighbours. A query plan shows whether the engine scans or seeks.',
+                      'Bound parameters carry values apart from the SQL text. A transaction makes related writes succeed or roll back together.',
+                  ])

@@ -1,11 +1,11 @@
 from more import *
 
 blocks = [
-    P('A web shop writes 200,000 log lines a second. Its owner asks four simple questions. How many different people visited today? Which pages are most popular? What is the slowest one percent of requests? Has this address been seen before? On a file you would sort and count. Here the data never stop, and nobody can keep it all. This chapter is about answering such questions in one pass with a few kilobytes of memory, and about what you give up for it: a little accuracy, by an amount you choose.'),
+    P('A web shop writes 200,000 log lines a second. Its owner asks four simple questions. How many different people visited today? Which pages are most popular? What is the slowest one percent of requests? Has this address been seen before? On a file you would sort and count. Here the data never stop, and nobody can keep it all. [Data Mining](#datamining) searched a log that still fitted in memory; this chapter answers such questions in one pass with a few kilobytes of memory, and says what you give up for it: a little accuracy, by an amount you choose.'),
     H2('Events, not tables', 'events'),
     P('A **stream** is a table that never ends. You see each row once, in the order in which it arrives, and you keep only a small summary. Programs that do this read from a **log**: a file to which writers append and from which every reader reads at its own pace, remembering its own position.'),
-    LAB('kafkalog', 'Send records with the same key and see that they stay in order. Add a fourth reader to three partitions. Then crash a reader after it has read and before it has said so.'),
-    P('The crash shows a rule that shapes all such systems. After a failure you either risk losing a record or risk handling it twice. Most choose twice, called **at least once**, and make the handling harmless when repeated: “set the balance to 40” may be repeated, “subtract 10” may not.'),
+    LAB('kafkalog', 'Send records with the same key and see that they stay in order. A partition is one ordered slice of the log. Add a fourth reader to three partitions. Then crash a reader after it has read and before it has said so.'),
+    P('The crash shows a rule that shapes all such systems. After a failure you either risk losing a record or risk handling it twice. Most choose twice, called **at least once**, and make the handling **idempotent**: repeating it has the same effect as doing it once. [HTTP methods](#http/methods) used that word for a request. “Set the balance to 40” may be repeated, “subtract 10” may not.'),
     H2('Event time and watermarks: it happened then and arrived now', 'time'),
     P('Phones go through tunnels. An event from 10:03 may arrive at 10:09. If you count events per five minutes by arrival, your chart shows network trouble as customer behaviour. Count by the time of the event, and a new problem appears: when is the window from 10:00 to 10:05 complete?'),
     LAB('watermark', 'Step through the arrivals and look for the late one. Increase the allowed lateness until it is counted, and see how much longer every result now takes.'),
@@ -145,13 +145,13 @@ blocks = [
            approx_quantile(bytes, 0.99) AS p99_estimate
     FROM 'events.csv';
     '''),
-    P('To see a real log with partitions and readers on your Mac, start Redpanda or Kafka in a container and use `rpk` or `kcat`. The [Apache Kafka introduction](https://kafka.apache.org/intro) explains the words, and the [DataSketches documentation](https://datasketches.apache.org/) the mathematics.'),
+    P('To see a real log with partitions and readers on your Mac, start Redpanda or Kafka in a container, an isolated Linux environment that [Containers](#containers) builds, and use `rpk` or `kcat`. The [Apache Kafka introduction](https://kafka.apache.org/intro) explains the words, and the [DataSketches documentation](https://datasketches.apache.org/) the mathematics.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('You can store data, question it and count it while it rushes past. So far you are the only one who sees the answers, in a terminal. Next: [How the Web Works](#web-intro) puts them in front of other people. Later, [Machine Learning Fundamentals](#ml) turns examples into predictions.'),
+    P('You can store data, question it and count it while it rushes past. So far you are the only one who sees the answers, in a terminal. Next: [How the Web Works](#web-intro) puts them in front of other people.'),
 ]
 
 CHAPTER = chapter('data-stream', 'Streams and Sketches: Too Much to Keep',
-                  'Answer questions about endless data in one pass, with a few kilobytes and a known error.', 'datamining', 100,
+                  'Answer questions about endless data in one pass, with a few kilobytes and a known error.', 'datamining', 95,
                   ['Tell event time from arrival time', 'Choose a sketch for a question and name its error', 'Merge summaries from several machines', 'Publish statistics without exposing people'],
                   blocks, [('stream (data)', 'data that arrive without end and are seen once'),
                            ('watermark', 'a stream processor’s statement that nothing older is expected'),
@@ -161,4 +161,12 @@ CHAPTER = chapter('data-stream', 'Streams and Sketches: Too Much to Keep',
                            ('reservoir sampling', 'keeping a fair sample of a stream of unknown length'),
                            ('at-least-once', 'a delivery promise under which an event may be handled twice but not lost'),
                            ('differential privacy', 'adding noise so that no answer reveals whether one person is in the data')],
-                  part='data', file='28.041-stream.gm')
+                  part='data', file='28.041-stream.gm',
+                  needs=['structures', 'datascience', 'py-modules'],
+                  summary=[
+                      'A stream is a table that never ends. After a crash you either lose a record or handle it twice; make the handling idempotent.',
+                      'Count by event time, not arrival time. A watermark is a guess that nothing older will still arrive.',
+                      'A Bloom filter can say “certainly not” or “probably”. HyperLogLog estimates how many different items were seen, and two sketches can be merged.',
+                      'A Count-Min sketch may overestimate a count and never underestimates it. Percentiles from several machines cannot be averaged; merge the sketches.',
+                      'Differential privacy adds noise so that no published number reveals whether one person was in the data. Each answer spends some of the budget.',
+                  ])
