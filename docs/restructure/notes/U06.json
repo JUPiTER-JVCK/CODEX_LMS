@@ -87,8 +87,9 @@
  "not_run": [
   "No command of these chapters was run on a Mac except the Python samples named above.",
   "tools/sync_docs.py: the lead builds the generated tables.",
-  "changes/U06.md was not written, as the lead asked."
+  "changes/U06.md was written after the second reading."
  ],
+ "second_reader": "Compared 963f544 with HEAD d4ea947. Answers R1 to R52 are at the end of docs/restructure/changes/U06.md. The only LOST item, R36, is the Wireshark sentence about varints (E095). The removal stays. Locked boxes and hardware were not changed.",
  "questions": [
   "Should the algorithms opening picture change now, or wait for placements?",
   "os-internals project still asks for a Linux machine."
