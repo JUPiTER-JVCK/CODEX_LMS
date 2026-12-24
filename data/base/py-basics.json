@@ -932,14 +932,14 @@
   },
   {
    "t": "p",
-   "text": "`input()` gives text, so the standard pattern converts straight away and decides what to do when the text is not a number. You will see the full `try`/`except` form in [Errors](#py-errors); the check below needs only a string method:",
+   "text": "`input()` gives text, so the standard pattern converts straight away and decides what to do when the text is not a number. You will see the full `try`/`except` form in [Errors](#py-errors); the check below needs only a string method. `isdigit()` is not that method: `\"²\".isdigit()` is true and `int(\"²\")` raises `ValueError`. `isdecimal()` accepts the characters that `int()` accepts as digits and rejects `²`.",
    "line": 473
   },
   {
    "t": "code",
    "lang": "run",
    "attrs": {},
-   "code": "raw = input(\"port: \").strip()\nif raw.isdigit() and 1 <= int(raw) <= 65535:\n    print(\"valid port\", int(raw))\nelse:\n    print(\"not a valid port:\", repr(raw))",
+   "code": "raw = input(\"port: \").strip()\nif raw.isdecimal() and 1 <= int(raw) <= 65535:\n    print(\"valid port\", int(raw))\nelse:\n    print(\"not a valid port:\", repr(raw))",
    "line": 475,
    "stdin": " 8443",
    "out": "port: valid port 8443"
