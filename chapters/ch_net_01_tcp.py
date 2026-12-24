@@ -10,7 +10,7 @@ blocks = [
     H2('Retransmission and SACK: did it arrive?', 'loss'),
     P('The simplest rule would be: if a packet is missing, send it again **and everything after it**. That is easy for the receiver, which can throw away whatever comes out of order. It is a waste if only one packet of a hundred is missing.'),
     LAB('arq', 'Drop the same packet in both columns and count how many packets each method sends again.'),
-    P('Real TCP keeps what arrives early and tells the sender about the holes. This is a **selective acknowledgement**, and every system you use supports it.'),
+    P('Real TCP keeps what arrives early and tells the sender about the holes. This is a **selective acknowledgement**, called **SACK**, and every system you use supports it.'),
     LAB('sack', 'Drop two packets that are not neighbours. Read the SACK blocks and work out, before the lab tells you, what the sender will repeat.'),
     EX('tcp-ex-sack', 'Report what you have', 'py',
        'The receiver has a list of segments `(start, end)`, which means bytes from `start` up to but not including `end`. They may overlap and be in any order. Everything before `first` has been delivered. Write `report(first, segments)`, which returns `(ack, blocks)`: `ack` is the number of the first missing byte, and `blocks` is the sorted list of merged pieces beyond it.',
@@ -136,7 +136,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('tcp', 'TCP: Reliable on an Unreliable Network',
-                  'Sequence numbers, timeouts, windows and queues: how a billion bytes arrive intact and share the line.', 'ports', 100,
+                  'Sequence numbers, timeouts, windows and queues: how a billion bytes arrive intact and share the line.', 'ports', 95,
                   ['Explain how TCP finds and repairs losses', 'Calculate what limits the speed of a connection', 'Recognise bufferbloat and the Nagle stall', 'Read cwnd, rtt and rto on a live system'],
                   blocks, [('sequence number', 'the number TCP gives to each byte of a conversation'),
                            ('selective acknowledgement', 'an answer that lists what arrived beyond a gap'),
@@ -146,4 +146,12 @@ CHAPTER = chapter('tcp', 'TCP: Reliable on an Unreliable Network',
                            ('congestion window', 'how much the sender allows itself, according to what the network seems to bear'),
                            ('bufferbloat', 'long delays caused by queues that are too large'),
                            ('Happy Eyeballs', 'trying IPv6 and shortly after IPv4, and using whichever answers first')],
-                  part='net', file='16a-tcp.gm')
+                  part='net', file='16a-tcp.gm',
+                  needs=['networks', 'ports', 'py-flow'],
+                  summary=[
+                      'TCP numbers every byte. An acknowledgement names the next byte the receiver still needs, so loss, duplicates and disorder can be repaired.',
+                      'A missing packet is sent again. SACK tells the sender which later bytes already arrived, so it need not repeat them.',
+                      'The retransmission timeout follows the measured round trip. Waiting too little repeats packets that are only late.',
+                      'The receive window and the congestion window both limit how much may be in flight. Bufferbloat is delay from queues that are too large.',
+                      'Nagle and a delayed ACK can wait for each other. Happy Eyeballs tries IPv6 and, a moment later, IPv4, and keeps the first answer.',
+                  ])

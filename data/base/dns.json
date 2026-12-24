@@ -4,7 +4,7 @@
  "sub": "Resolve names with dig, nslookup, host and the macOS resolver, read every record type, and spot DNS problems fast",
  "part": "net",
  "num": "",
- "time": 60,
+ "time": 102,
  "level": "core",
  "goals": [
   "Explain the path of a lookup from the stub resolver to an authoritative server",
@@ -12,6 +12,18 @@
   "Query a specific resolver or an authoritative server directly and compare answers",
   "Predict which macOS tools honour /etc/hosts, search domains and per-domain resolvers",
   "Build dnscheck, a script that reports A, MX, NS and TXT records and compares public resolvers"
+ ],
+ "needs": [
+  "networks",
+  "net-local",
+  "scripting"
+ ],
+ "summary": [
+  "A lookup starts in the stub resolver, goes to a recursive resolver, and ends at an authoritative server for the zone.",
+  "`dig` shows the question, the flags, the status and each record with its TTL. A name that fails while an address works is often DNS, not the network.",
+  "On a Mac, `dig` asks a DNS server directly, while `dscacheutil` and applications use the system resolver, which also reads `/etc/hosts`.",
+  "`/etc/hosts` wins before DNS. Flushing the cache helps only when a stored answer is stale; it does not repair a resolver that is down.",
+  "`dnscheck` reports the records of a domain and compares public resolvers."
  ],
  "file": "14-dns.gm",
  "blocks": [

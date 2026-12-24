@@ -167,7 +167,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('webproto', 'HTTP/2, QUIC and HTTP/3',
-                  'Why the web left TCP, step by step, with WebSocket and gRPC along the way.', 'tcp', 85,
+                  'Why the web left TCP, step by step, with WebSocket and gRPC along the way.', 'http', 76,
                   ['Explain head-of-line blocking on both levels', 'Read HTTP/2 frames', 'Say what QUIC changes and what early data risks', 'Choose between HTTP, events, WebSocket and gRPC'],
                   blocks, [('head-of-line blocking', 'waiting because something in front of you is not finished'),
                            ('stream (web protocols)', 'one of several independent conversations on a connection'),
@@ -177,4 +177,12 @@ CHAPTER = chapter('webproto', 'HTTP/2, QUIC and HTTP/3',
                            ('WebSocket', 'a connection that starts as HTTP and then lets both sides send at any time'),
                            ('server-sent events', 'an endless HTTP answer that carries one message after another'),
                            ('gRPC', 'remote calls with a generated interface, Protocol Buffers and HTTP/2')],
-                  part='net', file='16b-webproto.gm')
+                  part='net', file='16b-webproto.gm',
+                  needs=['tcp', 'http', 'codes'],
+                  summary=[
+                      'HTTP/1.1 sends one request after another on a connection. A slow answer holds up everything behind it.',
+                      'HTTP/2 puts many streams on one TCP connection. TCP still delivers bytes in order, so one lost packet can stall every stream.',
+                      'QUIC runs on UDP and keeps streams independent. HTTP/3 uses QUIC, and TLS 1.3 is part of its handshake.',
+                      'A WebSocket starts as HTTP and then lets both sides send. Server-sent events are one long HTTP answer from the server.',
+                      'gRPC calls a generated method. The HTTP status is often 200, and the real result is in a trailer after the body.',
+                  ])

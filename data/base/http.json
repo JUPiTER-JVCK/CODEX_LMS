@@ -4,7 +4,7 @@
  "sub": "Read, send and time web requests by hand with curl, and inspect the certificates behind https",
  "part": "net",
  "num": "",
- "time": 110,
+ "time": 111,
  "level": "core",
  "goals": [
   "Read an HTTP request and response line by line and name the job of each header you meet",
@@ -13,6 +13,18 @@
   "Split one request's time into DNS, TCP, TLS, server wait and download with curl -w",
   "Read a certificate with openssl and check how many days it has left",
   "Practise against a web server you run yourself, then against the public internet"
+ ],
+ "needs": [
+  "networks",
+  "dns",
+  "ports"
+ ],
+ "summary": [
+  "HTTP is a text request and a text response on a TCP connection: a method and a path, headers, a blank line, and sometimes a body.",
+  "`curl` sends that request. Without `-f` a 404 still exits 0. `-L` follows redirects, and `-w` splits the time into DNS, TCP, TLS, server wait and download.",
+  "301, 302, 303, 307 and 308 differ in whether the client may change the method and whether the move is permanent.",
+  "TLS encrypts the connection. The client checks the certificate chain, the host name, the dates, and that the server holds the private key.",
+  "Practise first against a server on this Mac. `site-check` then records the status, the time and the certificate expiry of each URL."
  ],
  "file": "15-http.gm",
  "blocks": [

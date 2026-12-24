@@ -4,13 +4,25 @@
  "sub": "See which programs listen on your Mac, read TCP states, and test and use ports with nc",
  "part": "net",
  "num": "",
- "time": 70,
+ "time": 69,
  "level": "core",
  "goals": [
   "Explain sockets, ports and the five-part tuple that identifies a connection",
   "Read TCP states in netstat output and say what CLOSE_WAIT or TIME_WAIT piles mean",
   "Find which process owns a port with lsof, and free the port safely",
   "Test, listen on and transfer data over a port with nc"
+ ],
+ "needs": [
+  "networks",
+  "system",
+  "text"
+ ],
+ "summary": [
+  "A port is the number that finds one program behind an address. A socket is the kernel object a program uses to send and receive, and a TCP connection is named by the 5-tuple of addresses, ports and protocol.",
+  "The bind address decides who can reach a listener. `127.0.0.1` stays on this Mac; all interfaces can be reached from the network.",
+  "`lsof -nP -i` names the process that holds a port, and `netstat` shows the TCP state. A pile of `TIME_WAIT` is the side that closed first, waiting.",
+  "`nc` can test a port, listen on one, or copy bytes. The range test on the card is for machines you own.",
+  "UDP sends datagrams and does not wait for a handshake. A closed UDP port often answers with ICMP."
  ],
  "file": "16-ports.gm",
  "blocks": [
