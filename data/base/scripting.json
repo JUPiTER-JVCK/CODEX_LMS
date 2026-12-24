@@ -1555,7 +1555,7 @@
   },
   {
    "t": "p",
-   "text": "Cron runs commands with an almost empty environment: `PATH` is just `/usr/bin:/bin`, there is no `.zshrc`, and the working directory is your home folder. Use absolute paths and redirect output to a file.",
+   "text": "Cron runs commands with an almost empty environment: `PATH` is just `/usr/bin:/bin`, there is no `.zshrc`, and the working directory is your home folder. Use absolute paths and redirect output to a file. A script that uses tools from other folders has to extend `PATH` itself: `ping` and `route` are in `/sbin` and `ipconfig` is in `/usr/sbin`, so `netcheck.zsh` adds both.",
    "line": 851
   },
   {
@@ -2262,7 +2262,7 @@
      "t": "code",
      "lang": "sh",
      "attrs": {},
-     "code": "#!/bin/zsh\n# netcheck.zsh - one-screen network health report for macOS\n# Usage: netcheck.zsh [-q] [-n] [-d domain] [-u url]\nsetopt PIPE_FAIL NO_UNSET\nzmodload zsh/datetime               # gives $EPOCHREALTIME (seconds, with decimals)\n\ndomain=example.com\nurl=https://example.com\nquiet=0 color=1 fails=0\niface= myip= gw=\nprog=${0:t}                         # script name, captured before any function runs\n\nusage() {\n  print -u2 \"usage: $prog [-q] [-n] [-d domain] [-u url]\"\n  exit ${1:-2}\n}\n\nwhile getopts \":qnd:u:h\" opt; do\n  case $opt in\n    q) quiet=1 ;;\n    n) color=0 ;;\n    d) domain=$OPTARG ;;\n    u) url=$OPTARG ;;\n    h) usage 0 ;;\n    *) usage ;;\n  esac\ndone\nshift $(( OPTIND - 1 ))\n\nif [[ -t 1 && $color -eq 1 ]]; then\n  c_ok=$'\\e[32m' c_bad=$'\\e[31m' c_off=$'\\e[0m'\nelse\n  c_ok= c_bad= c_off=\nfi\n\npass() { (( quiet )) || printf '%s[ OK ]%s %-24s %s\\n' \"$c_ok\" \"$c_off\" \"$1\" \"$2\" }\nfail() { printf '%s[FAIL]%s %-24s %s\\n' \"$c_bad\" \"$c_off\" \"$1\" \"$2\"; (( ++fails )) }",
+     "code": "#!/bin/zsh\n# netcheck.zsh - one-screen network health report for macOS\n# Usage: netcheck.zsh [-q] [-n] [-d domain] [-u url]\nsetopt PIPE_FAIL NO_UNSET\nPATH=$PATH:/usr/sbin:/sbin          # cron leaves out the folders of ping, route and ipconfig\nzmodload zsh/datetime               # gives $EPOCHREALTIME (seconds, with decimals)\n\ndomain=example.com\nurl=https://example.com\nquiet=0 color=1 fails=0\niface= myip= gw=\nprog=${0:t}                         # script name, captured before any function runs\n\nusage() {\n  print -u2 \"usage: $prog [-q] [-n] [-d domain] [-u url]\"\n  exit ${1:-2}\n}\n\nwhile getopts \":qnd:u:h\" opt; do\n  case $opt in\n    q) quiet=1 ;;\n    n) color=0 ;;\n    d) domain=$OPTARG ;;\n    u) url=$OPTARG ;;\n    h) usage 0 ;;\n    *) usage ;;\n  esac\ndone\nshift $(( OPTIND - 1 ))\n\nif [[ -t 1 && $color -eq 1 ]]; then\n  c_ok=$'\\e[32m' c_bad=$'\\e[31m' c_off=$'\\e[0m'\nelse\n  c_ok= c_bad= c_off=\nfi\n\npass() { (( quiet )) || printf '%s[ OK ]%s %-24s %s\\n' \"$c_ok\" \"$c_off\" \"$1\" \"$2\" }\nfail() { printf '%s[FAIL]%s %-24s %s\\n' \"$c_bad\" \"$c_off\" \"$1\" \"$2\"; (( ++fails )) }",
      "line": 1017
     },
     {
