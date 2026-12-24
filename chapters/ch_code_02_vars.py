@@ -56,6 +56,8 @@ blocks = [
         ['True/False (boolean)', 'a yes/no answer', '`True`, `False`', '`true`, `false`', 'a switch'],
         ['Nothing', '"no value yet"', '`None`', '`null`', 'an italic grey word'],
     ], 'The basic types of value'),
+    P('''Python counts whole numbers and decimal numbers as two types, `int` and `float`. JavaScript has one type, `number`, for
+    both.'''),
     STEP('Boxes of every kind',
          '''
          parcels = 3
@@ -166,7 +168,7 @@ blocks = [
     languages, `+` on two pieces of text means "stick them together".'''),
 
     H2('Changing a box', 'change'),
-    P('''So far every box has kept the value it started with. The word *variable* means that the contents can **vary**. Put a new value in a box and the old one is gone. The common pattern
+    P('''Until now, every box in this chapter has kept the value it started with. The word *variable* means that the contents can **vary**. Put a new value in a box and the old one is gone. The common pattern
     is to compute the new value *from* the old one: `energy = energy - 1`. This is not a claim that a number equals itself minus
     one. It says: look in the box, subtract one, put the answer back in the same box. The shorter `energy -= 1` does the same and
     works in both languages. Step through Bit's morning and watch the one box change.'''),
@@ -308,7 +310,7 @@ terms = [
 ]
 
 CHAPTER = chapter('code-vars', 'Variables and Values',
-                  'Giving a program a memory: variables, the kinds of value, arithmetic, joining text and choosing good names',
+                  'Giving a program a memory: variables, the types of value, arithmetic, joining text and choosing good names',
                   'code-hello', 90,
                   ['Store a value in a named box and change it later',
                    'Tell numbers, text and true/false apart, and say why the type matters',
