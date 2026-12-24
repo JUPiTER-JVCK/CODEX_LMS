@@ -295,7 +295,9 @@ blocks = [
     H2('Where this goes next', 'next'),
     P('''Loops will show up in everything from here. They are how you go through the lines of a file, the packets in a capture and the devices on a network, and the
     [Shell Scripting](#scripting) chapter already has `for` and `while` loops that read much like these.'''),
-    P('''Mission 3 put a decision inside a loop, and that combination is where most real programs live. If a particular loop in the Python chapters (`enumerate`, `zip`, comprehensions) looks odd, look at [Python Control Flow](#py-flow), which takes everything here further.'''),
+    P('''Mission 3 put a decision inside a loop, and that combination is where most real programs live.
+    [Python Control Flow](#py-flow) takes everything here further. If a particular loop in the Python chapters looks odd, that
+    chapter explains `enumerate` and `zip`, and [Python Data Structures](#py-data/comprehensions) explains comprehensions.'''),
     P('''In Mission 2 a lap of the ring took a handful of lines. In the [next chapter](#code-funcs), Bit learns to *name* a sequence
     of instructions, so a lap around the ring becomes a single word.'''),
 ]
