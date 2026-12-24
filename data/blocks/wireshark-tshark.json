@@ -190,7 +190,7 @@
   "blocks": [
    {
     "t": "p",
-    "text": "Capture a browser or `curl https://example.com` and run the SNI pipe above. The server name travels in the clear in the TLS ClientHello so the server knows which certificate to present ([HTTP and TLS](#http)). Everything after the handshake is encrypted, but the name, the size and the timing remain visible to anyone on the path. That is the real limit of \"HTTPS hides what you do\".",
+    "text": "Capture a browser or `curl https://example.com` and run the SNI pipe above. The server name travels in the clear in the TLS ClientHello (unless the site uses Encrypted Client Hello) so the server knows which certificate to present ([HTTP and TLS](#http)). Everything after the handshake is encrypted, but the name, the size and the timing remain visible to anyone on the path. That is the real limit of \"HTTPS hides what you do\".",
     "line": 1
    }
   ],

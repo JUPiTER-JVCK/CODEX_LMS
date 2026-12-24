@@ -1,7 +1,7 @@
 [
  {
   "t": "p",
-  "text": "Scan one of your own machines and look at it from the other side, to learn what a scan leaves behind. Start `python3 -m http.server 8000 --bind 127.0.0.1`, then run `nmap -sV -p 8000 127.0.0.1` from another tab and read the server's log: you will see requests that you never made, which are nmap's version-detection probes.",
+  "text": "Scan one of your own machines and look at it from the other side, to learn what a scan leaves behind. Start `python3 -m http.server 8000 --bind 127.0.0.1`, then run `nmap -sV -p 8000 127.0.0.1` from another tab and read the server's log: you will see requests that you never made, which are nmap's version-detection probes. A capture shows the same thing at packet level ([Packet Capture with tcpdump](#capture)).",
   "line": 623
  }
 ]

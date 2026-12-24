@@ -57,7 +57,7 @@
  },
  {
   "t": "p",
-  "text": "The best use of nmap for a home network is a baseline. Save a scan today, scan again next month, and let `diff` list what changed. Sort first so that order differences do not count:",
+  "text": "The best use of nmap for a home network is a baseline. Save a scan today, scan again next month, and let `diff` list what changed. Sort first so that order differences do not count. Without `ndiff`, `sort` and `comm` do the same:",
   "line": 655
  },
  {

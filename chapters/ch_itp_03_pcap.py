@@ -23,7 +23,7 @@ blocks = [
     ]),
 
     H2('A capture is a file with records', 'files'),
-    P('A classic **pcap** file is a 24-byte header, then one record per frame with a 16-byte record header of its own. The header starts with the magic number `A1 B2 C3 D4`, written in the byte order of the machine that wrote the file, so it says how to read every number that follows; **pcapng**, Wireshark’s default since 2012, is a list of typed blocks instead and carries exactly the same frames here ([What is inside a .pcap file](#wireshark/pcap-format) compares the two).'),
+    P('A classic **pcap** file is a 24-byte header, then one record per frame with a 16-byte record header of its own. The 24-byte file header starts with the magic number `A1 B2 C3 D4`, written in the byte order of the machine that wrote the file, so it says how to read every number in the file header and the record headers; **pcapng**, Wireshark’s default since 2012, is a list of typed blocks instead and carries exactly the same frames here ([What is inside a .pcap file](#wireshark/pcap-format) compares the two).'),
     SH('xxd -l 24 handshake.pcap ; xxd -l 24 handshake-be.pcap'),
     P('''Compare the two dumps: the same values with their bytes reversed, except the 2-byte version numbers and the 4-byte fields, which reverse in their own widths. Reading a capture by hand starts with that first word.'''),
     P("#HEX opens both kinds and lets you look at everything, but it refuses to save a changed capture. Work on a copy all the same, and keep the original with its hash."),

@@ -27,7 +27,7 @@ def X(code):
 
 
 blocks = [
-    P('''In [Ports and Sockets](#ports) you listed what listens on your own Mac and tried single ports with `nc`. `nmap` asks which ports are open on a whole network at once. The [Wireshark chapter](#wireshark) showed what a scan looks like in a capture.
+    P('''In [Ports and Sockets](#ports) you listed what listens on your own Mac and tried single ports with `nc`. `nmap` asks which ports are open on a whole network at once. Here you survey your own network the way an administrator or an attacker would, to understand what your devices expose. The [Wireshark chapter](#wireshark) showed what a scan looks like in a capture.
     This chapter puts the two sides together. You will learn what nmap sends and why, how to read every kind of answer, how to choose scans that are accurate and polite, how to keep and compare results,
     and how a defender sees the same scan, because you cannot read your own results well until you know what each probe looks like from the other end.'''),
     CALLOUT('danger', 'Authorization comes first',
@@ -246,8 +246,8 @@ blocks = [
     Every script belongs to one or more **categories**, and the category is the single most useful thing to read before running it. Click through the categories below: the bars are the real script counts in Nmap 7.94, and the colour is how careful you must be.'''),
     WIDGET('nmnse'),
     TABLE(['Script', 'Categories', 'What it tells you'], [
-        ['`http-title`', 'default, discovery, safe', 'the page title of every web server: finds admin panels and forgotten services'],
-        ['`ssl-cert`', 'default, discovery, safe', 'subject, issuer and expiry of a TLS certificate'],
+        ['`http-title`', 'default, discovery, safe', 'the page title of every web server: finds admin panels and forgotten services: `nmap -p 80,8080 --script http-title {{labhost}}`'],
+        ['`ssl-cert`', 'default, discovery, safe', 'subject, issuer and expiry of a TLS certificate: `nmap -p 443 --script ssl-cert {{labhost}}`'],
         ['`ssh-hostkey`', 'default, discovery, safe', 'the host key fingerprints, to compare with a known value: `nmap -p 22 --script ssh-hostkey {{labhost}}`'],
         ['`banner`', 'discovery, safe', 'the first bytes a service sends: `nmap -p 21,22,25 --script banner {{labhost}}`'],
         ['`broadcast-dhcp-discover`', 'broadcast, safe', 'which DHCP server answers: `sudo nmap --script broadcast-dhcp-discover`'],
@@ -299,7 +299,7 @@ blocks = [
     TEXT('''
         # Nmap 7.95 scan initiated Mon Nov 23 09:51:08 2026 as: nmap -oG - 192.168.1.50
         Host: 192.168.1.50 (pi.lan)	Status: Up
-        Host: 192.168.1.50 (pi.lan)	Ports: 22/open/tcp//ssh///, 80/open/tcp//http///, 8080/open/tcp//http-proxy///
+        Host: 192.168.1.50 (pi.lan)	Ports: 22/open/tcp//ssh///, 80/open/tcp//http///, 8080/open/tcp//http-proxy///	Ignored State: closed (997)
     '''),
     *BLOCKS('nmap-output'),
     P('''XML is the format for programs, and Python can read it with the standard library. Run this: the sample is a trimmed `-oX` file for two of the lab hosts. Each `<host>` has an `<address>`, optional `<hostnames>` and a `<ports>` list, and each `<port>` has a `<state>` and
@@ -340,7 +340,7 @@ blocks = [
         see=['nmap', 'diff', 'comm'], tags=['scan', 'audit']),
 
     H2('Reading a result like an auditor', 'audit'),
-    P('''An audit is not a list of open ports. It is a list of **questions**: What is this? Who put it there? Does it need to be reachable from here? Is it encrypted and patched? An open port with an answer is an inventory item; an open port without one is a finding. Why is the printer listening on 9100 to the whole LAN? Why does the NAS expose a web admin on 5000? Which of these should be reachable only from a laptop, or turned off?
+    P('''An audit is not a list of open ports. It is a list of **questions**: What is this? Who put it there? Does it need to be reachable from here? Is it encrypted and patched? An open port with an answer is an inventory item; an open port without one is a finding. On your own network, every unexpected row is a question: why is the printer listening on 9100 to the whole LAN? Why does the NAS expose a web admin on 5000? Which of these should be reachable only from a laptop, or turned off?
     Below is the lab network from the practice terminal as an exposure map. Switch the colouring to risk, and click a cell.'''),
     WIDGET('nmmatrix'),
     TABLE(['Port', 'Service', 'Why it deserves a question'], [
@@ -381,9 +381,9 @@ blocks = [
     H2('Seeing a scan from the other side', 'defender'),
     P('''A scan leaves traces in three places: the logs of the services it touched, the firewall\'s logs and a packet capture. Knowing the traces helps you detect scans, and it tells you what *your own* scans look like to anyone watching.'''),
     P('''**Service logs.** A connect scan or `-sV` opens real connections, so programs see them. A scan of SSH leaves lines such as `Did not receive identification string from 192.168.1.23 port 56310` in the SSH log, and a scan of a web server leaves requests for `/` or no request at all,
-    only connections that opened and closed.'''),
+    only connections that opened and closed. A banner grab that never speaks looks the same.'''),
     *BLOCKS('nmap-footprint'),
-    P('''**Packet capture.** In Wireshark or `tshark` (see [Wireshark, Case 2](#wireshark)), a scan stands out by its shape: **one source, many destination ports, in a few milliseconds, mostly SYNs and resets**. `nmap` visits the ports in random order by default, and other scanners may go in numeric order. After the SYNs of a SYN scan, no final ACK follows. A probe to a port where nothing runs is rare in normal traffic. Each scan type also has its own signature:'''),
+    P('''**Packet capture.** In Wireshark or `tshark` (see [Wireshark, Case 2](#wireshark)), a scan stands out by its shape: **one source, many destination ports, in a few milliseconds, mostly SYNs and resets**. Any scanner gets noticed the same way. `nmap` visits the ports in random order by default, and other scanners often go in numeric order. After the SYNs of a SYN scan, no final ACK follows. A probe to a port where nothing runs is rare in normal traffic. Each scan type also has its own signature:'''),
     TABLE(['Scan', 'What is in the capture', 'Display filter'], [
         ['SYN or connect', 'many SYNs from one address to many ports; RST/ACK from closed ports', '`tcp.flags.syn == 1 && tcp.flags.ack == 0`'],
         ['nmap\'s own SYN probes', 'window 1024 and an MSS option: a habit that can be changed, so use it as a hint, not proof', '`tcp.flags.syn == 1 && tcp.window_size_value == 1024`'],
@@ -430,11 +430,12 @@ blocks = [
        '**Check from outside:** scan your home IP from a machine on another network (a phone hotspot is enough for one port) to see what the Internet sees, and compare with the LAN view'),
     P('''**Mistakes that waste an afternoon:**'''),
     UL('**Scanning only the default ports** and calling the host "clean": a service on port 2222 or 8888 is invisible.',
-       '**Trusting `filtered`** as if it meant closed: it means "I could not tell".',
+       '**Reading `filtered` as closed or safe.** It means "I could not tell": the service may still run behind the firewall.',
        '**Trusting `open|filtered`** as a finding: it means "I could not tell" in the other direction.',
        '**Reading a banner as truth.** The version may be hidden, faked or backported.',
        '**Reading `closed` as "no service".** The service may use another port, or listen only on loopback.',
        '**Running a scan as a user and expecting SYN, ARP, UDP or OS detection:** they need `sudo`.',
+       '**Forgetting `-n`:** nmap stops to look up names.',
        '**Comparing scans made with different options,** then wondering why the network "changed".',
        '**Never writing down scope.** The one scan that goes wrong will be the one you cannot justify.'),
 
@@ -717,7 +718,7 @@ grep -c "^22/tcp" scan.txt''',
 terms = [
     ('nmap', 'Network Mapper: a free scanner that finds hosts, open ports, services, operating systems and (with scripts) weaknesses'),
     ('host discovery', 'the first nmap phase, which decides which targets are alive before any port is probed'),
-    ('port scan', 'sending probes to many ports on a host and classifying each reply'),
+    ('port scan', 'sending probes to many ports on a host and classifying each reply; legal only with authorization'),
     ('SYN scan', 'a scan that sends SYN packets and never finishes the handshake (-sS); fast and the default for root'),
     ('connect scan', 'a scan that uses the operating system\'s connect() call and completes the handshake (-sT)'),
     ('open', 'a port state: a program accepted the probe'),

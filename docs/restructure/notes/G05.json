@@ -192,9 +192,19 @@
   "capture/capture-ex-from-pcap-to-a-ranked-list-with-tshark": "wireshark/capture-ex-from-pcap-to-a-ranked-list-with-tshark",
   "capture/real": "wireshark/real"
  },
- "locked": [],
+ "locked": [
+  {
+   "box": "danger \"Authorization comes first\" and warn \"Scan only what you own\"",
+   "chapter": "nmap",
+   "old": "two adjacent boxes that say the same",
+   "new": "no change made; merging them needs Gotti (D13)",
+   "why": "the warn box came from ports and now stands directly under the box of nmap"
+  }
+ ],
  "errata": [
-  "nmap/phases, card cmd-nmap (was in ports): the anatomy of `sudo nmap -sn {{subnet}}` hangs on the example `nmap -F scanme.nmap.org`. Moved unchanged."
+  "nmap/phases, card cmd-nmap (was in ports): the anatomy of `sudo nmap -sn {{subnet}}` hangs on the example `nmap -F scanme.nmap.org`. Moved unchanged.",
+  "net-reach/mtr (not from this unit): it says `nping`, `hping3` and `arping` are \"used in [Ports and services](#ports)\". ports used none of them before and does not now.",
+  "wireshark/real (was capture/real, moved unchanged): it uses neverssl.com as a practice site; rule 8 allows only badssl.com and toscrape.com, each with a local fallback."
  ],
  "errata_touched": [
   "E108 is settled by the move: the pointer in the ethics list is now a link to nmap/defender, where the logs are.",
@@ -212,7 +222,11 @@
   "itp-pcap/next: \"To go further with captures, Wireshark Packet Analysis covers ...\" points back at a chapter the student has read.",
   "ports/others: retitle as U08 proposes (the firewall hides under \"Other tools for the toolbox\").",
   "Terms defined twice, as before the merge: banner and filtered (ports, nmap), capture filter and SNI (capture, wireshark).",
-  "Stated times of tcp (100, formula 95), tls (110, formula 66) and itp-pcap (75, formula 42, a project) were left: these chapters changed by a few sentences."
+  "Stated times of tcp (100, formula 95), tls (110, formula 66) and itp-pcap (75, formula 42, a project) were left: these chapters changed by a few sentences.",
+  "nmap connect-scan-versus-syn-scan repeats the -sT and -sS rows of \"Scan types at a glance\": trim.",
+  "The live-host list is told three times in nmap: card `nmap`, card `nmap -sn`, and \"An inventory you can trust\".",
+  "Exercises ports-ex-parse-the-saved-scan and nmap-ex-who-has-445 drill the same parse of scan.txt; IDs stay.",
+  "wireshark cards `tshark` and `tshark -T fields` both teach -T fields and CSV output."
  ],
  "generated": [
   "python3.12 tools/add_v3_updates.py (map and hours in welcome, new titles and study times)",

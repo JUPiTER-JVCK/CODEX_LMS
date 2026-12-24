@@ -114,7 +114,7 @@ blocks = [
           Q('Your video call stutters whenever a photo backup runs. Speed tests are excellent. What is the likely cause?', [('A bloated buffer in the router', True), ('Too little bandwidth', False), ('DNS', False)], 'Look at the delay under load.'),
           Q('Why does TCP halve its speed after a loss, but increase it only slowly?', [('Because this combination leads to a fair share and lets queues drain', True), ('Because increasing takes computing time', False)], 'You saw the difference between two senders melt away.')),
     PROJECT('tcp-project', 'Read a real transfer', 'intermediate', 60, ['TCP', 'Wireshark', 'measurement'],
-            P('This project uses Wireshark. Come back to it after [Wireshark](#wireshark).'),
+            P('This project uses [Wireshark](#wireshark). Come back to it after installing it.'),
             H3('Record'), P('Start a capture with the filter `tcp port 443`, download a file of about 50 MB with `curl -o /dev/null`, and stop.'),
             H3('Look at the shape'), P('In Wireshark choose Statistics, TCP Stream Graphs, Time Sequence (tcptrace). The slope is the speed. Find the start with its doubling, and any step or gap.'),
             H3('Explain it'), P('Read round trip, window scale and maximum segment size from the handshake. Calculate the bandwidth–delay product. Was the transfer limited by the window, by losses or by the line? Write three sentences and support each with a packet number.')),

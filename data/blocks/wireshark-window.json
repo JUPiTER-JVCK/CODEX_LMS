@@ -15,7 +15,7 @@
   "t": "ul",
   "items": [
    {
-    "text": "**Packet list** (top): one row per packet with number, time, source, destination, protocol and a summary. Colors mark protocol types and problems.",
+    "text": "**Packet list** (top): one row per packet with number, time, source, destination, protocol and a summary. Colors mark protocol types and problems; black with red text marks retransmissions.",
     "children": []
    },
    {

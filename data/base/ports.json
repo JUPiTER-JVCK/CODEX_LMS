@@ -223,7 +223,7 @@
   },
   {
    "t": "p",
-   "text": "**TIME_WAIT** exists so that stray delayed packets from the old connection cannot be mistaken for a new one that reuses the same 5-tuple, and in case the last answer of the closing side was lost. The side that closes first holds the entry for a short multiple of the maximum segment lifetime, which macOS exposes as `sysctl net.inet.tcp.msl` (15000 ms by default). That is half a minute on a Mac and a minute on Linux. Thousands of TIME_WAIT lines after a burst of short requests are normal and are not an attack. They come from a program that opens a new connection for every request instead of reusing one. A busy proxy, a program that passes requests on for others, can run out of ports that way. Thousands of **CLOSE_WAIT** lines are not normal: the kernel is waiting for your program to finish closing, and the number grows until it runs out of file descriptors.",
+   "text": "**TIME_WAIT** exists so that stray delayed packets from the old connection cannot be mistaken for a new one that reuses the same 5-tuple, and in case the last answer of the closing side was lost. The side that closes first holds the entry for a short multiple of the maximum segment lifetime, which macOS exposes as `sysctl net.inet.tcp.msl` (15000 ms by default). On a Mac the wait is twice that, half a minute; on Linux it is a minute. Thousands of TIME_WAIT lines after a burst of short requests are normal and are not an attack. They come from a program that opens a new connection for every request instead of reusing one. A busy proxy, a program that passes requests on for others, can run out of ports that way. Thousands of **CLOSE_WAIT** lines are not normal: the kernel is waiting for your program to finish closing, and the number grows until it runs out of file descriptors.",
    "line": 97
   },
   {
@@ -1570,7 +1570,7 @@
   },
   {
    "t": "p",
-   "text": "Compare the answer with the `lsof` list. A port that appears in one and not the other is worth explaining. Test only your own machine, your own network or `scanme.nmap.org`.",
+   "text": "Compare the answer with the `lsof` list. If `nc` says port 22 is open, the `lsof` list should show what listens there. A port that appears in one and not the other is worth explaining. Test only your own machine, your own network or `scanme.nmap.org`.",
    "line": 838
   },
   {

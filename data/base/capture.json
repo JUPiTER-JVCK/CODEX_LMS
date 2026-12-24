@@ -999,7 +999,7 @@
   },
   {
    "t": "p",
-   "text": "The file is in pcap format. Wireshark opens it by double-click, `tcpdump -r` and `tshark -r` read it, and `capinfos trace.pcap` (installed with [Wireshark](#wireshark/pcap-format)) summarises it: packet count, duration, data rate. `editcap -c 1000 trace.pcap part.pcap` splits a big file into pieces of 1000 packets, and `mergecap` joins files.",
+   "text": "The file is in pcap format. Wireshark opens it by double-click, `tcpdump -r` and `tshark -r` (Wireshark's command-line twin) read it, and [`capinfos`](#wireshark/pcap-format) `trace.pcap` (installed with [Wireshark](#wireshark/setup)) summarises it: packet count, duration, data rate. `editcap -c 1000 trace.pcap part.pcap` splits a big file into pieces of 1000 packets, and `mergecap` joins files.",
    "line": 400
   },
   {
