@@ -1,0 +1,6 @@
+dns-pr-dnscheck,project,dns/practice,dns/practice,changed,"E111: netdoctor.zsh does not call dnscheck.zsh; troubleshoot.json never names dnscheck"
+cmd-curl curl,card,http/curl,http/curl,changed,"E114: the card now says exit status 28 means the --max-time time-out was reached; Apple curl 8.7.1 man page and a local --max-time 1 run"
+http-ex-break-it-on-purpose-then-fix-it,exercise,http/practice,http/practice,changed,"E114: the hint no longer says the curl card lists exit code 28 until the card did; it now points at the card's new sentence"
+http-pr-site-check-a-one-command-website-audit,project,http/practice,http/practice,changed,"E115: the sample api.github.com expiry is Jan 25 23:59:59 2027 GMT, the notAfter read with openssl on 24 Dec 2026"
+tcp-project,project,tcp/practice,tcp/practice,changed,"The first line says to come back after Wireshark; the project stays in tcp"
+webp-ex-accept,exercise,webproto/websocket,webproto/websocket,changed,"The solution explanation now says the bytes are protected by wss, that is TLS, after the repeated paragraph was removed"
