@@ -1123,11 +1123,15 @@
      "exp": "one line per entry"
     },
     {
-     "tok": "--predicate 'process == \"sshd\"'",
-     "exp": "keep entries whose process is sshd; quote it so the shell leaves the double quotes alone"
+     "tok": "--predicate 'process BEGINSWITH \"sshd\"'",
+     "exp": "keep entries whose process name begins with sshd; quote it so the shell leaves the double quotes alone"
     }
    ],
    "line": 861
+  },
+  {
+   "t": "p",
+   "text": "Why `BEGINSWITH` and not `==`? The SSH server consists of several programs: `sshd` waits for connections, and since OpenSSH 9.8 `sshd-session` looks after each one and writes many of the messages. The beginning of the name catches both. Where you know the full name, `process == \"loginwindow\"` is the exact form."
   },
   {
    "t": "cmd",
@@ -1139,7 +1143,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`log show --last 10m` prints the last ten minutes of **default-level** entries; `--info` and `--debug` add the more verbose levels. `--predicate` filters: `'process == \"sshd\"'`, `'subsystem == \"com.apple.network\"'`, `'eventMessage CONTAINS \"error\"'`; combine with `and` and `or`. `--style compact` shortens each line. `log stream` does the same live and runs until [[Ctrl+C]]. Without `sudo` you see only your own user's records; many system messages need `sudo`.",
+     "text": "`log show --last 10m` prints the last ten minutes of **default-level** entries; `--info` and `--debug` add the more verbose levels. `--predicate` filters: `'process BEGINSWITH \"sshd\"'`, `'subsystem == \"com.apple.network\"'`, `'eventMessage CONTAINS \"error\"'`; combine with `and` and `or`. `--style compact` shortens each line. `log stream` does the same live and runs until [[Ctrl+C]]. Without `sudo` you see only your own user's records; many system messages need `sudo`.",
      "line": 1
     }
    ],
@@ -1178,7 +1182,7 @@
     {
      "kind": "ex",
      "desc": "Recent sshd activity",
-     "code": "log show --last 30m --style compact --predicate 'process == \"sshd\"'",
+     "code": "log show --last 30m --style compact --predicate 'process BEGINSWITH \"sshd\"'",
      "out": "",
      "anat": null,
      "line": 882
