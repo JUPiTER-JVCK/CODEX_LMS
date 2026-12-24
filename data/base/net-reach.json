@@ -4,7 +4,7 @@
  "sub": "Measure whether a host answers, how long it takes, where the packets travel and how big they can be",
  "part": "net",
  "num": "",
- "time": 110,
+ "time": 112,
  "level": "core",
  "goals": [
   "Read ping output and statistics and explain every number in them",
@@ -12,6 +12,18 @@
   "Compute average, jitter, loss and 95th percentile of round-trip times with awk",
   "Find the path MTU to a host with ping and the Don't Fragment bit",
   "Build latency-log, a script that records round-trip times to CSV and summarises them"
+ ],
+ "needs": [
+  "networks",
+  "net-local",
+  "text"
+ ],
+ "summary": [
+  "ping sends an ICMP echo and measures the round-trip time. A failed ping does not prove the host is down, because a host may ignore ICMP.",
+  "Latency, jitter, loss and bandwidth are independent. An average hides spikes, so a report also gives the 95th percentile, which needs the times sorted.",
+  "traceroute uses the TTL to show each router on the path. A silent hop is not a fault if later hops answer.",
+  "mtr repeats that measurement so loss and delay can be seen over time. The path MTU is the largest packet that fits without fragmentation.",
+  "A host that answers a ping may still offer no service. The next chapter asks which programs are listening."
  ],
  "file": "13-net-reach.gm",
  "blocks": [

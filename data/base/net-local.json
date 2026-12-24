@@ -4,7 +4,7 @@
  "sub": "Read every field macOS tells you about interfaces, addresses, routes, neighbours and DNS, and pipe it into variables",
  "part": "net",
  "num": "",
- "time": 100,
+ "time": 101,
  "level": "core",
  "goals": [
   "Read an ifconfig block field by field and say what each line means",
@@ -12,6 +12,18 @@
   "Extract your IP, MAC, gateway, DNS servers and prefix length into shell variables",
   "Recognise utun, awdl, bridge and link-local entries without panicking",
   "List the neighbours on your LAN from the ARP cache and turn them into a CSV"
+ ],
+ "needs": [
+  "networks",
+  "addressing",
+  "text"
+ ],
+ "summary": [
+  "One Wi-Fi connection has four names: a hardware port, a device such as en0, a network service and a location.",
+  "ifconfig shows the interfaces. The inet line holds the address and the mask, and a utun interface usually means a tunnel or a VPN.",
+  "The routing table says where a packet leaves. The longest matching prefix wins, and the default route is used when nothing more specific matches.",
+  "The ARP cache lists neighbours the Mac has talked to recently. Pipelines turn the printed reports into single values a script can use.",
+  "netinfo.zsh prints those values, and lan-inventory writes the neighbours to a CSV file."
  ],
  "file": "12-net-local.gm",
  "blocks": [

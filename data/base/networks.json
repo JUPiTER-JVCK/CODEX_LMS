@@ -4,7 +4,7 @@
  "sub": "Layers, encapsulation, Ethernet, IP, TCP, DHCP, ARP, DNS, NAT, HTTP and TLS, and how they work together in one web request",
  "part": "found",
  "num": "",
- "time": 145,
+ "time": 146,
  "level": "basics",
  "goals": [
   "Name the layers of the TCP/IP and OSI models and the unit of data at each one",
@@ -13,6 +13,18 @@
   "Walk through a web request from URL to page and name the tool that observes each step",
   "Say what a certificate proves, and which four checks a client makes before it trusts a server",
   "Read the output of curl -v and name the layer behind each line"
+ ],
+ "needs": [
+  "os-internals",
+  "computers",
+  "pipes"
+ ],
+ "summary": [
+  "A network moves bytes between programs on different machines, and the work is split into layers: link, Internet, transport and application.",
+  "Encapsulation wraps the data at each layer. A frame carries MAC addresses for the next hop, and a packet carries IP addresses for the final destination.",
+  "DHCP leases an address, ARP finds the MAC of the next hop, DNS turns a name into an address, and NAT lets a home network share one public address.",
+  "TCP opens with a three-way handshake. TLS then checks the server's certificate before HTTP travels encrypted.",
+  "Latency, bandwidth, jitter and loss are different measures. The life of one web request uses all of these steps in order."
  ],
  "file": "03-networks.gm",
  "blocks": [

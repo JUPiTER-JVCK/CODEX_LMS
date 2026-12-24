@@ -4,7 +4,7 @@
  "sub": "Read any IP address, mask or routing-table line and do the subnet maths in your head and in Python",
  "part": "found",
  "num": "",
- "time": 140,
+ "time": 143,
  "level": "core",
  "goals": [
   "Convert between dotted decimal, binary, hex and prefix-length forms of an address and a mask",
@@ -13,6 +13,18 @@
   "Predict which routing-table entry wins using longest-prefix match",
   "Read IPv6 addresses, and the netmask that macOS prints in hex",
   "Build ipcalc.py, a subnet calculator in pure maths and with the ipaddress module"
+ ],
+ "needs": [
+  "networks",
+  "computers",
+  "py-modules"
+ ],
+ "summary": [
+  "An IPv4 address is 32 bits. The mask, written as a prefix length, says which bits name the network and which name the host.",
+  "The network address is the address AND the mask. The broadcast address sets every host bit, and the usable hosts lie between them, except on a /31 and a /32.",
+  "The magic-number method finds the network, the broadcast and the usable range on paper. VLSM splits a block into pieces of different sizes, and summarisation joins aligned neighbours into one route.",
+  "When several routes match, the longest prefix wins. IPv6 uses the same idea with 128 bits, and a normal LAN is a /64.",
+  "Python's ipaddress module checks the same arithmetic. The next chapter reads the real addresses and masks from the Mac."
  ],
  "file": "04-addressing.gm",
  "blocks": [
