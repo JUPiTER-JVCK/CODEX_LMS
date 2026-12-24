@@ -72,7 +72,7 @@ blocks = [
     print("the 3 largest of a million:", heapq.nlargest(3, (i * 7919 % 1_000_003 for i in range(1_000_000))))
     '''),
     P('The second number, a running one, decides between equal urgencies, so that nobody waits for ever. The last line keeps only three numbers in memory, not a million.'),
-    H2('Same group or not?', 'unionfind'),
+    H2('Union-find: same group or not?', 'unionfind'),
     P('Two computers are connected if there is some path between them. Cables are added one at a time. Are A and Q connected now? The structure for this question is astonishingly short. Everybody points to somebody, and following the pointers leads to a representative. Two elements belong together if they have the same one.'),
     LAB('unionfind', 'Join pairs and watch the trees grow flat. Then ask about two elements far apart.'),
     RUN('''

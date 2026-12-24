@@ -283,14 +283,6 @@ blocks = [
     P('''Download it and try it in Terminal: `file polyglot.png` says PNG, `unzip -l polyglot.png` lists `hello.txt`, and `open -a Preview polyglot.png` shows the image, while the same bytes renamed `polyglot.pdf` open as a page. A **polymock** (the widget in the magic section) only *looks* like many types to signature checks; a polyglot actually *works* as each.
     Albertini's [corkami/pocs](https://github.com/corkami/pocs) holds far stranger ones, valid in four or five formats at once, including files that are both a program and a document.'''),
     P('''Where a filter, a scanner or a server takes such a file for one thing and the program that opens it reads another, the check has been fooled. [Strange Files](#sec-files) builds polyglots and shows a check that holds, and [Hash Collisions](#crypto-collisions) combines the trick with a broken hash function.'''),
-
-    H2('See it for real', 'real'),
-    P('''Every tool here is on a Mac already. Look at the first bytes of a few files you own, and see what `file` thinks of them:'''),
-    SH("xxd -l 16 ~/Desktop/*.png | head"),
-    SH("file ~/Downloads/* | head -20"),
-    SH("unzip -l ~/Downloads/*.docx 2>/dev/null | head"),
-    SH("tail -c 200 some.pdf"),
-    P('''A `.docx` is a ZIP of XML files, so `unzip -l` lists its parts. The end of a PDF shows `startxref` and `%%EOF`. Try `xxd` on a `.jpg`: the first bytes are `ffd8 ffe0` or `ffd8 ffe1` (an `APP1` segment, which holds the camera's EXIF data, often including where the photo was taken).'''),
 ]
 
 blocks += [
@@ -473,6 +465,14 @@ blocks += [
           Q('An MP4 recording stopped when the phone\'s battery died. Why will it not play, although most of its bytes are there?', [('MP4 is encrypted', False), ('The `moov` box, the index of where each frame is, was going to be written at the end', True), ('The last frame is a key frame', False), ('MP4 needs a trailer like ZIP', False)],
             '`mdat` is just frames back to back; only `moov` says where each starts and how long it is. Recovery tools rebuild `moov` from a healthy file made by the same device.')),
 
+    H2('See it for real', 'real'),
+    P('''Every tool here is on a Mac already. Look at the first bytes of a few files you own, and see what `file` thinks of them:'''),
+    SH("xxd -l 16 ~/Desktop/*.png | head"),
+    SH("file ~/Downloads/* | head -20"),
+    SH("unzip -l ~/Downloads/*.docx 2>/dev/null | head"),
+    SH("tail -c 200 some.pdf"),
+    P('''A `.docx` is a ZIP of XML files, so `unzip -l` lists its parts. The end of a PDF shows `startxref` and `%%EOF`. Try `xxd` on a `.jpg`: the first bytes are `ffd8 ffe0` or `ffd8 ffe1` (an `APP1` segment, which holds the camera's EXIF data, often including where the photo was taken).'''),
+
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, explain what a JPEG encoder throws away and where a photo keeps its location, and build and explain a polyglot.'''),
     P('''To identify files for real, see [P01: What Is This File, Really?](#itp-magic). It sorts a USB stick’s worth of misnamed, truncated and disguised files by their bytes, and repairs one of them on a copy.'''),
@@ -522,4 +522,4 @@ CHAPTER = chapter('formats', 'File Formats',
                    'Find the metadata in a photo (Exif tags, GPS, thumbnail) and in other formats, and remove it before sharing',
                    'Recognise the file formats macOS is made of and look inside each with the right tool',
                    'Build and explain a polyglot'],
-                  blocks, terms, level='basics', part='found', file='02a-formats.gm')
+                  blocks, terms, level='intermediate', part='found', file='02a-formats.gm')
