@@ -123,7 +123,7 @@ blocks = [
     ln notes.txt same.txt && ls -li *.txt    # two names, one file, link count 2
     sudo lsof +L1                            # files that are open and no longer have a name
     '''),
-    H2('Event loops: ten thousand connections, one thread', 'io'),
+    H2('Event loops: Ten thousand connections, one thread', 'io'),
     P('A server is mostly waiting: for a slow phone, a database, a disk. One thread per connection wastes memory on waiting. One thread for all needs a way to ask: “which of these has something for me?” The old calls had to look at every single one each time.'),
     LAB('epoll', 'Raise the number of connections from 100 to 10,000 while only a few are active.'),
     P('`epoll` on Linux and `kqueue` on the Mac let the kernel keep the list of those that are ready. Nginx (a web server), Node.js (a runtime that runs JavaScript outside the browser) and Python’s `asyncio` are built on it. The newest interface goes one step further. Program and kernel share two rings in memory: orders in one, results in the other.'),
