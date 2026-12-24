@@ -1,94 +1,79 @@
 {
  "unit": "U05b",
- "chapters": [
-  "py-files",
-  "py-errors",
-  "py-modules",
-  "py-oop"
- ],
+ "chapters": ["py-files", "py-errors", "py-modules", "py-oop"],
  "base": "963f5445a6a4ac903c5d9202464af6c0b4ba7725",
- "ledger": "docs/restructure/notes/U05b.csv (append the rows to ledger.csv)",
  "errata": {
-  "E080": "fixed in py-files/encodings. Python 3.12.16: b\"abc\"+\"def\" raises TypeError: can't concat str to bytes; b\"\\xff\".decode(\"ascii\") raises UnicodeDecodeError. The paragraph now says joining bytes to text raises TypeError, and UnicodeDecodeError is the wrong encoding.",
-  "E081": "fixed in py-errors/netparse and py-modules/ipcalc. Looked up in the text: latency-log is the zsh script of net-reach; capstone writes its own parse_ping and subnet.py. Neither imports netparse.py or the ipcalc package. The sentences say so.",
-  "E082": "fixed in py-errors/loop. Python 3.12.16 stops on the line after breakpoint(); the sequence n, s, n, p values then raises NameError for values. Python 3.15.0 stops on the breakpoint() line; n moves to the next line. Python 3.13 is not installed here. The transcript is the 3.12 session, and the paragraph says where 3.13 and later differ.",
-  "E083": "fixed in py-modules/pip. A search of data/base finds typer only in this chapter, and dnspython here and in one sentence of py-net. The paragraph names both.",
-  "E084": "fixed in py-modules/stdlib. struct.pack(\"!BBH\", 0x45, 0, 20) gives 45000014 and (69, 0, 20). Version 4 and IHL 5 share the first byte.",
-  "E085": "fixed in py-modules/argparse. networksetup -help on this Mac lists dash options such as -listallhardwareports, not a subcommand word. The sentence keeps git commit and brew install.",
-  "E086": "fixed in py-modules/venv. A venv made with python3.12 on this Mac: python3 -> python3.12, and python3.12 -> /opt/homebrew/opt/python@3.12/bin/python3.12. The listing shows the same shape for 3.15.",
-  "E087": "fixed in py-oop. A search of capstone and py-net finds no netmodel, Inventory or to_json. capstone defines its own ScanResult in models and its own parse_ping. The opening, the goal, the project title, the tip How this connects and the closing no longer promise that shared model. The closing leads to structures and algorithms.",
-  "E088": "fixed in py-oop/dunders and netmodel. ipaddress: a /31 has 2 hosts. max(num_addresses-2, 1) gives 1. The teaching Subnet and the netmodel Subnet use prefixlen < 31, which returns 2.",
-  "E089": "fixed in py-oop/dunders and netmodel. The teaching Subnet and the netmodel __eq__ and __lt__ return NotImplemented when the other object is not a Subnet, which is what the paragraph asks for.",
-  "E090": "fixed in py-oop/generators. The diagram now ends .most_common(2), matching the program and head -2.",
-  "E091": "fixed in py-oop/practice. The REPL step says to put the old __len__ back before the verify command, which expects 254."
+  "E080": "fixed. Python 3.12.16: `b\"abc\" + \"def\"` raises TypeError: can't concat str to bytes. Decoding bytes that do not fit the codec raises UnicodeDecodeError (`b\"\\xff\".decode(\"utf-8\")`).",
+  "E081": "fixed. Read in the text: `latency-log` in net-reach is a zsh script that reads ping numbers with awk. capstone writes its own `parse_ping` and `subnet.py`, and does not import netparse or ipcalc.",
+  "E082": "fixed for the Pythons on this Mac. Python 3.12.16 stops at `print(average([]))`. The old sequence `l, n, s, n, p values` then fails: `n` raises ZeroDivisionError. Python 3.15.0 stops at `-> breakpoint()` and the printed sequence matches. No Python 3.13 is installed, so the text does not claim what 3.13 does. The session shown is the 3.12 one, with the sequence `l, s, n, p values, w, c`, which was run.",
+  "E083": "fixed. Search of data/base: `typer` stands only in py-modules. `dnspython` stands there and in one sentence of py-net. requests, rich, pytest and scapy are installed or used elsewhere.",
+  "E084": "fixed. RFC 791: Version and IHL are the two halves of the first byte. Version 4 and IHL 5 make 0x45. `struct.pack(\"!BBH\", 0x45, 0, 20)` prints `45000014` and unpacks as `(69, 0, 20)`. The old pack wrote `04000014`.",
+  "E085": "fixed. `networksetup -help` on this Mac lists `-listallhardwareports` as an option with a leading dash, not as a subcommand. The sentence now names only `git commit` and `brew install`.",
+  "E086": "fixed on this Mac. A venv made with Homebrew Python 3.15.0 and one made with 3.12.16 both show `.venv/bin/python3 -> python3.15` or `python3.12`, and only the second link points outside (`python3.15 -> /opt/homebrew/opt/python@3.15/bin/python3.15`). The sample still says 3.15.2; the installed 3.15 is 3.15.0. That version string was not the claim and was left.",
+  "E087": "fixed. Read capstone and py-net: neither imports netmodel, Inventory or to_json. py-net has no ScanResult. capstone models.py defines a different ScanResult. The goal, the opening, the project title, the project introduction, the tip and the closing no longer promise that reuse. The closing now leads only to structures and algorithms.",
+  "E088": "fixed. The lesson Subnet iterates `network.hosts()`. For 192.0.2.0/31 that is 2 addresses, while `max(num_addresses - 2, 1)` is 1. The exercise already says a /31 has 2. The lesson class and the printed /29 output were run again: the /29 still prints 6.",
+  "E089": "fixed. Python docs, datamodel: a rich comparison returns NotImplemented when it does not implement the operation, and the interpreter then tries the other side. Run on 3.12.16: `__eq__` that returns False is not followed by the other object's `__eq__`; returning NotImplemented is. The lesson Subnet and both copies of netmodel now return NotImplemented. The /29 program was run and its output is unchanged.",
+  "E090": "fixed. The diagram said `.most_common(3)` beside `head -2`. The program uses `most_common(2)` and prints two clients. The diagram now says 2.",
+  "E091": "fixed. The verify command prints `len(Subnet(\"192.168.1.0/24\"))`, which is 254 only while `__len__` is unchanged. The task now says to put the old method back before that command."
  },
- "errata_new": [],
+ "errata_open": [
+  "E082: Python 3.13 was not run. This Mac has 3.12.16 and 3.15.0.",
+  "E086: the sample pyvenv.cfg still says 3.15.2. The symlink claim is fixed. The version string is a sample, not checked as a fact about this Mac.",
+  "E104, E275 and E318 name these chapters but belong to addressing, hack-priv and capstone. Not edited."
+ ],
  "locked": [
-  "py-files/encodings, gotcha newline translation: the box still says the csv cards are \"below\". Those cards now stand in the Command reference. The words stay, because the box is locked. Proposal for Gotti: \"as shown in the cards of the Command reference\"."
+  {
+   "chapter": "py-files",
+   "place": "encodings, gotcha",
+   "old": "For the `csv` module open files with `newline=\"\"` so it can manage endings itself, as shown in the cards below.",
+   "new": "For the `csv` module open files with `newline=\"\"` so it can manage endings itself, as shown in the command reference.",
+   "why": "The csv cards moved to the command reference. The box is unchanged."
+  }
  ],
  "later": [
-  [
-   "C30: the locked box \"Changing five things at once\" is not in thinking, code-debug or py-errors. Phase 4 moves nothing between chapters.",
-   "Audit U05b"
-  ],
-  [
-   "py-modules/venv still explains a virtual environment in full beside py-start/venv. C3 left the PEP 668 box in both places. Whether the second box can go is for locked-changes.",
-   "Audit U05b, C3"
-  ],
-  [
-   "capstone could import netmodel.py, netparse.py and the ipcalc package, instead of writing all three again.",
-   "Audit U05b, Later"
-  ],
-  [
-   "Exercises whose solution stands in the text: two in py-modules, one in py-oop.",
-   "Audit U05b, Later"
-  ]
- ],
- "placements": [],
- "redirects": [],
- "terms": [
-  "No glossary term was added, moved or dropped. Prose uses folder and British spelling; command cards and code stay as they are."
+  "py-files has no Common mistakes and no See it for real. Neither was invented.",
+  "py-errors, py-modules and py-oop have no Key terms heading. The engine prints the terms under the last H2, which is now Command reference. The closing paragraph stands after that.",
+  "The caption of py-oop shows a generator chain and fits generators, not the chapter as a whole. Audit U05b.",
+  "py-modules/stdlib moved from before argparse to after install, so the tour follows the environment it uses. Nothing left the chapter."
  ],
  "follow": [
-  "Study times are the formula from tools/restructure.py time: py-files 144, py-errors 175, py-modules 142, py-oop 169. All four stay between 45 and 180. py-errors is under 180, so no split is proposed. README, wiki and Welcome tables are generated by the lead.",
-  "Both PEP 668 boxes stay: py-start/venv and py-modules/venv."
+  "addressing, exercise addressing-ex-read-your-own-network (E104): it runs Homebrew ipcalc. If the student's ipcalc from py-modules comes first on PATH, that command fails.",
+  "capstone and py-net could import netmodel, netparse and ipcalc. Until they do, those chapters should not say that they reuse these files.",
+  "hack-priv links [the shell chapters](#py-modules) for command shadowing (E275). py-modules is the wrong target.",
+  "capstone/review points at py-modules for ruff (E318). py-modules does not mention ruff; py-start does.",
+  "Study times are now 144, 175, 142 and 169. Generated tables and the README are the lead's."
  ],
  "facts": {
   "py-files": [
-   "cards moved to reference; open is 11% shorter because those cards left the section. The patterns, the writing program and a sentence that names read, readline, write, seek and io.StringIO stay.",
-   "missing struct, computers, four, one byte in encodings: the repeated encoding lesson shrank to a link to py-basics/bytes, as the audit asked. The pcap header is gone with that trim.",
-   "new try/except in encodings and practice: the audit asked for two sentences before UnicodeDecodeError and before the exercise Real IPs only.",
-   "new dig, ping, ps in subprocess: the program uses them, and dns comes later.",
-   "new #! and the link to scripting: shebang is explained where it first appears."
+   "Cards moved to the reference: the missing codes and numbers in open, paths, csv, json, datetime and regex stand there. open lost 11% of its words because the five cards moved; the section was read again and still says what read, readline, write and seek do.",
+   "encodings lost struct, pcap, the link to computers, one byte, two and four: the audit asked to replace the pcap header by an image. Binary mode is still taught.",
+   "The link #text became #text/regex.",
+   "New words and links are the explanations of try, TypeError, the moved cards, ping, ps and dig, and the hint of Real IPs only."
   ],
   "py-errors": [
-   "loop, missing and new pdb lines: E082, the 3.12 session.",
-   "new links to py-oop/inheritance and py-oop/decorators: raise and testing use those ideas before py-oop.",
-   "netparse, new awk, parse_ping and not: E081.",
-   "new := explanation: the audit said the operator had only a row in py-basics."
+   "The pdb lines that disappeared are the old 3.15 transcript. E082 replaced them with the 3.12 session that was run.",
+   "New codes and links are the explanations of try, inheritance, the decorator, the walrus, RTT, and the moved cards.",
+   "netparse gained awk and parse_ping because E081 says what latency-log and the capstone actually do."
   ],
   "py-modules": [
-   "import is 26% shorter because the cards moved. The five import steps, the sys.path table and the shadowing gotcha stay, with a link to the reference.",
-   "venv listing: E086. struct line: E084. networksetup: E085. pip paragraph: E083.",
-   "ipcalc points at py-flow; addressing comes later; netkit writes its own subnet.py."
+   "import lost 26% of its words because the cards moved. The section was read again: the five steps, sys.path and shadowing are still there, and one sentence names import, from and sys.path.",
+   "The venv listing and the struct line changed for E086 and E084.",
+   "networksetup left argparse for E085.",
+   "stdlib moved after install. The section id stayed."
   ],
   "py-oop": [
-   "classes is 36% shorter because the cards moved. The Host programs, the mutable-attribute gotcha and a link to the reference stay.",
-   "dunders: E088 and E089. generators: E090. practice: E091 and the CIDR half-sentence. netmodel: E087.",
-   "properties: MTU, and the usual sizes of an IPv4 header and a TCP header.",
-   "structures and algorithms stay in the closing paragraph. facts reports them missing from netmodel because that paragraph now sits after the Command reference, which is the shape."
+   "classes lost 36% of its words because fifteen-odd cards moved to the reference. The section was read again: identity, type, value, __init__, self and attribute lookup are still explained.",
+   "netkit, ScanResult, Host and the py-net promise left the opening, the project and the closing for E087.",
+   "The Subnet methods and the diagram changed for E088, E089 and E090. The /29 output was run and did not change.",
+   "254 is new in the REPL exercise because E091 names the number the verify command expects."
   ]
  },
- "not_run": [
-  "Python 3.13 is not on this Mac. The 3.13 stop of pdb is the claim of E082; 3.15 was tried and stops on the breakpoint line.",
-  "npm test and test/links.py: left to the lead for the whole book."
- ],
  "questions": [
-  "The locked newline box still says \"cards below\". The proposal is in locked.",
-  "Stated times are the raw formula (144, 175, 142, 169), which is what restructure.py time prints for a chapter. Rounding to fives would be 145, 175, 140, 170."
+  "Plain `python3.12 -m http.server 8772` hung in socket.getfqdn on this Mac, and the listen socket never answered. The tests ran against the same server with getfqdn short-circuited. Should the lead's note say that?",
+  "py-oop needs code-objects, py-modules and py-errors. The audit also named py-data. Three is the limit, and the opening follows py-modules."
  ],
- "checks": {
-  "blocks": "CODEX_PORT=8772 python3.12 test/blocks.py py-files py-errors py-modules py-oop: problems 0",
-  "locked": "danger, warn and gotcha boxes match 963f544 word for word, line fields aside"
- }
+ "not_run": [
+  "Python 3.13 is not installed.",
+  "data/outcache.json was not changed. blocks.py was run without --update, and every stored output matched."
+ ]
 }
