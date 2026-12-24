@@ -997,12 +997,12 @@
    "t": "code",
    "lang": "term",
    "attrs": {},
-   "code": "$ echo rm /etc/ho*\nrm /etc/hosts",
+   "code": "$ echo rm /etc/ho*\nrm /etc/hosts /etc/hosts.equiv",
    "line": 290
   },
   {
    "t": "p",
-   "text": "That `echo` ran nothing. It showed you that the shell turned the pattern `/etc/ho*` into a single argument, `/etc/hosts`, before `rm` was ever involved.",
+   "text": "`rm` did not run here; `echo` only printed the line. It showed you that the shell turned the pattern `/etc/ho*` into two arguments, `/etc/hosts` and `/etc/hosts.equiv`, before `rm` was ever involved. You typed one word, and `rm` would have received two files.",
    "line": 295
   },
   {
