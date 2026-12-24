@@ -10,9 +10,9 @@
 ## Open
 
 - `github` does not say how a project gets onto GitHub (account, sign-in, creating the repository), but its second project needs that. New text, waiting for Gotti.
-- One warning box in `wifi` waits for Gotti's answer in `docs/restructure/locked-changes.md`. It still points at "the last chapter of this section".
-- From wave 1, waiting for Gotti: two equal boxes in `hack-priv/real` and two permission boxes in a row in `lowpower` (`locked-changes.md`); the titles "Authentication: Passwords, Passkeys and Tickets" and "Authorisation and Sessions" for the two halves of `sec-identity`; "medium" as the severity of the unlocked lock in `wltest`; whether `wltest` (55 minutes) stays a chapter of its own.
-- From wave 2, waiting for Gotti: two boxes in a row in `nmap` that say the same (`locked-changes.md`); whether `welcome` shows 75 minutes (formula) or 10; whether `node` is renamed "Node.js Fundamentals" (Phase 4).
+- Gotti approved the locked-box requests of waves 1 and 2 on 24 December 2026: the `wifi` link, one copy each in `hack-priv/real` and `nmap` deleted. Both permission boxes in `lowpower` stay. New requests are asked first.
+- From wave 1, waiting for Gotti: the titles "Authentication: Passwords, Passkeys and Tickets" and "Authorisation and Sessions" for the two halves of `sec-identity`; "medium" as the severity of the unlocked lock in `wltest`; whether `wltest` (55 minutes) stays a chapter of its own.
+- From wave 2, waiting for Gotti: whether `welcome` shows 75 minutes (formula) or 10; whether `node` is renamed "Node.js Fundamentals" (Phase 4).
 - `websites-before.txt` does not exist yet. It needs a normal computer and the old book: `git switch backup/pre-restructure`, then `python3.12 tools/chapters.py && python3.12 test/links.py --static --outside`. The output belongs in `docs/restructure/websites-before.txt` on `restructure/v2`.
 
 ## Where Phase 2 differs from the text of the plan
