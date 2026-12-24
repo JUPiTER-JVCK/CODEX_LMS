@@ -1018,7 +1018,7 @@
    ],
    "starter": "",
    "check": "",
-   "verify": "python3 -c 'import sys; print(\"OK\" if sys.version_info >= (3, 9) else \"old\")'",
+   "verify": "python3 -c 'import sys; print(\"OK\" if sys.version_info >= (3, 10) else \"old\")'",
    "stdin": "",
    "page": "",
    "line": 629
