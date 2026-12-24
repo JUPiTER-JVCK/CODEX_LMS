@@ -1,17 +1,24 @@
 from lib import *
 
 blocks = [
-    P('''Every programmer, from a first-week beginner to the person who wrote the language, spends a large part of their time looking at code that does not do what they expected. The word *bug* for a
-    flaw is older than computers, and finding and fixing bugs is called **debugging**. It is not a sign of failure. It is the job. The good news is that debugging is a skill with a method, and
-    Bit's world (where a mistake makes a robot roll into a wall) is a gentle place to learn it.'''),
+    P('''Boxes, decisions, loops, functions, lists and dictionaries: your programs now have enough parts for things to go wrong in
+    interesting ways. You are in good company. Every programmer, from a first-week beginner to the person who wrote the language,
+    spends a large part of their time looking at code that does not do what they expected.'''),
+    P('''A flaw in a program is called a **bug**, a word that is older than computers, and finding and fixing bugs is called **debugging**.
+    It is not a sign of failure. It is the job. The good news is that debugging is a skill with a method, and Bit's world (where a
+    mistake makes a robot roll into a wall) is a gentle place to learn it.'''),
 
-    H2('Why it is never "the computer is wrong"', 'why'),
-    P('''The computer follows your instructions exactly. If the result is wrong, then either the instructions did not say what you meant, or you were wrong about what the instructions *do*. Either way the fault is
-    in your understanding, which is encouraging, because that is the part you can fix. The detective work is finding the first place where what the program is really doing differs from what you thought.'''),
+    H2('Debugging: why it is never "the computer is wrong"', 'why'),
+    P('''The method starts from one idea: the computer follows your instructions exactly. If the result is wrong, then either the
+    instructions did not say what you meant, or you were wrong about what the instructions *do*. Either way the fault is in your
+    understanding, which is encouraging, because that is the part you can fix. The detective work is finding the first place where
+    what the program is really doing differs from what you thought.'''),
     CALLOUT('why', 'Why learn debugging early', '''Experienced programmers are not people who write code without mistakes. They are the people who find mistakes quickly. A method (reproduce it, shrink it, guess, test, fix) turns hours of
     staring into minutes. And because a program that is hard to debug is a program that is hard to change, the habits in this chapter also make you write simpler code in the first place.'''),
 
-    H2('Three kinds of problem', 'kinds'),
+    H2('Three kinds of problem: syntax errors, runtime errors and logic bugs', 'kinds'),
+    P('''How hard that place is to find depends on the kind of problem you have. There are three, and only two of them come with a
+    message:'''),
     TABLE(['Kind', 'What happens', 'Example', 'How you find out'], [
         ['**Syntax error**', 'the program will not even start', 'a missing bracket, quotation mark or colon', 'the language refuses and points at (or just after) the spot'],
         ['**Runtime error**', 'it starts, then crashes at one line', 'using a name that does not exist, a list index past the end', 'an error message with a line number'],
@@ -33,7 +40,8 @@ blocks = [
           3: ['This line uses a name, `enrgy`, with a letter missing. There is no box called that.', '**The program stops here.** The error message says what could not be found. Lines after this one never run.']},
          error_js='ReferenceError: enrgy is not defined',
          allow_error=True),
-    P('''A logic bug is the opposite: the program runs perfectly and the answer is wrong. There is no red line. Run this one and watch what happens to `n`. The program is meant to add the numbers 1 to 5.'''),
+    P('''A logic bug is the opposite: the program runs perfectly and the answer is wrong. There is no red line. The next program is
+    meant to add the numbers 1 to 5. Step through it and watch what happens to `n`.'''),
     STEP('A logic bug: no error, wrong answer',
          '''
          total = 0
@@ -53,8 +61,9 @@ blocks = [
           3: 'Add `n` to the total: now {total}.', 4: 'The program prints 10. The right answer is 15. The computer did exactly what it was told; the instructions were one number short.'}),
 
     H2('Reading an error message', 'read'),
-    P('''An error message looks like noise at first, and it is the most useful clue you will ever get. It has a fixed structure, and once you know where to look it takes a few seconds to read. Here is the
-    runtime error from above as Python prints it:'''),
+    P('''The stepper marked the line in red and showed you one sentence about it. That sentence is the end of a longer **error message**.
+    The whole message looks like noise at first, and it is the most useful clue you will ever get. It has a fixed structure, and
+    once you know where to look it takes a few seconds to read. Here is the runtime error from above as Python prints it:'''),
     TEXT('''
          Traceback (most recent call last):
            File "bit.py", line 3, in <module>
@@ -63,6 +72,7 @@ blocks = [
          '''),
     ANAT('Anatomy of a Python error', [('Traceback (most recent call last):', 'the header: below is the trail of calls that led here, the most recent last'),
                                        ('File "bit.py", line 3', 'which file and which line: **start looking here**'),
+                                       ('in <module>', 'the line stands in the main part of the program; if it stood inside a function, the name of the function would be here'),
                                        ('print("Left:", enrgy)', 'the line itself, copied from your code'),
                                        ('NameError', 'the **kind** of error'),
                                        ("name 'enrgy' is not defined", 'the explanation, in words')]),
@@ -73,19 +83,25 @@ blocks = [
          '''),
     TABLE(['Python', 'JavaScript', 'Usually means'], [
         ['`NameError`', '`ReferenceError`', 'a typo, or a name used before it was created'],
-        ['`TypeError`', '`TypeError`', 'a value of the wrong kind: adding text to a number (Python), calling something that is not a function'],
+        ['`TypeError`', '`TypeError`', 'a value of the wrong type: adding text to a number (Python), calling something that is not a function'],
         ['`IndexError`', '(gives `undefined`)', 'asking a list for a position past its end'],
         ['`KeyError`', '(gives `undefined`)', 'asking a dictionary for a key that is not there'],
         ['`ZeroDivisionError`', '(gives `Infinity`)', 'dividing by zero'],
         ['`SyntaxError`', '`SyntaxError`', 'a typo in the shape of the code: a missing bracket, quote or colon'],
         ['`IndentationError`', '(none)', 'Python only: lines indented the wrong amount'],
     ], 'The errors you will meet most'),
+    P('''Look at the brackets in the JavaScript column. In those cases JavaScript reports no error at all: it carries on, with the value
+    shown if there is one. What stops a Python program with a message can be a logic bug in JavaScript.'''),
     CALLOUT('tip', 'Copy the message exactly', '''When you ask anyone for help, including a search engine, paste the **last line of the error** (the kind and the explanation) and the **line it points at**. "It doesn't work" cannot be answered; `NameError: name 'enrgy' is not defined` takes five seconds. Often, writing it
     down is enough to see the problem yourself.'''),
 
     H2('The off-by-one error', 'offbyone'),
-    P('''The logic bug above is the most famous bug in programming, and you will probably write it this week. A fence with five sections needs six posts. A list of five items has indexes 0 to 4. `range(5)` gives 0 to 4, so
-    `range(1, 5)` gives only four numbers and stops at 4. Whether to use `<` or `<=`, and whether a count starts at 0 or 1, are *boundary* questions, and boundaries are where bugs live.'''),
+    P('''No message helps with a logic bug, so it pays to know the usual suspect. The bug in the second stepper, where the loop stopped
+    at 4 instead of 5, is an **off-by-one error**: a count that goes one step too far or stops one step too soon. It is the most
+    famous bug in programming, and you will probably write it this week.'''),
+    P('''It is easy to write, because the number you need is often one more or one less than the number in front of you. A fence with five sections needs six posts. A list of five items has
+    indexes 0 to 4. `range(5)` gives 0 to 4, so `range(1, 5)` gives only four numbers and stops at 4. Whether to use `<` or `<=`, and
+    whether a count starts at 0 or 1, are *boundary* questions, and boundaries are where bugs live.'''),
     TABLE(['You want', 'Python', 'JavaScript'], [
         ['the numbers 0, 1, 2, 3, 4', '`range(5)`', '`for (let i = 0; i < 5; i++)`'],
         ['the numbers 1, 2, 3, 4, 5', '`range(1, 6)`', '`for (let i = 1; i <= 5; i++)`'],
@@ -105,17 +121,20 @@ blocks = [
         }
         console.log("Sum of 1 to 5:", total);
         '''),
-    P('''Change it so it prints 15. Then check the **edges** on purpose: what does it print for 1 to 1, and for 1 to 0? A good habit: test the smallest case, the biggest case and the empty case.'''),
+    P('''Change it so it prints 15. Then check the **edges** on purpose: what does it print for 1 to 1, and for 1 to 0? It is a good
+    habit to test the smallest case, the biggest case and the empty case.'''),
 
     H2('The debugging loop', 'loop'),
-    P('''When a program is wrong and you cannot see why, do not stare. Run through the same short loop each time:'''),
+    P('''That time you knew where to look. When a program is wrong and you cannot see why, do not stare. Run through the same short
+    loop each time:'''),
     OL('**Reproduce it.** Make it go wrong the same way every time. If you cannot make it fail on demand, you cannot know whether you fixed it.',
        '**Shrink it.** Cut away everything that is not needed to show the problem until a few lines are left. Often the bug becomes obvious while you do this.',
        '**Guess, out loud.** Say what you think is wrong: "I think `total` is not being reset". A specific guess can be tested; "something is broken" cannot.',
        '**Look, do not assume.** Print the values (`print("total is", total)`) or step through the program and check the boxes at the point where you think it goes wrong. The first place the box differs from what you expected is where the bug is, or just before it.',
        '**Fix one thing, then run it again.** Change one thing at a time, so you know which change worked, and re-run your reproduction to prove it is gone.'),
-    P('''This is the stepper's whole purpose. It is a "print everything, at every step" machine. Here is a bug: this function should give the energy a trip costs when each square costs `rate` energy. The call
-    expects 10. Step through and look at what it hands back.'''),
+    P('''Step 4 is the stepper's whole purpose: it is a "print everything, at every step" machine.'''),
+    P('''Here is a bug to use it on. This function should give the energy a trip costs when each square costs `rate` energy, so the call
+    should give 10. Step through and look at what it hands back.'''),
     STEP('Bug hunt: what does it hand back?',
          '''
          def cost(distance, rate):
@@ -139,8 +158,11 @@ blocks = [
     The two are different exactly where the bug is.'''),
 
     H2('Tests: make the computer check', 'tests'),
-    P('''Checking by eye is slow, and you forget to do it. A **test** is a tiny program that checks your function for you: give it an input, say what the answer *should* be, and complain if it is not.
-    The simplest test is `assert`: it does nothing when the statement is true and stops with an error when it is false. JavaScript's equivalent in the browser is `console.assert`, which reports a failure without stopping.'''),
+    P('''You found that bug by comparing the answer with the 10 you expected. Checking by eye like this is slow, and you forget to do
+    it. A **test** is a tiny program that checks your function for you: give it an input, say what the answer *should* be, and
+    complain if it is not.'''),
+    P('''The simplest test is `assert`: it does nothing when the statement is true and stops with an error when it is false. JavaScript's
+    equivalent in the browser is `console.assert`, which reports a failure without stopping.'''),
     TRY('Two tests and a function',
         '''
         def cost(distance, rate):
@@ -165,7 +187,9 @@ blocks = [
     It is also a lovely way to think: if you cannot say what the right answer should be, you are not ready to write the function yet.'''),
 
     H2('Bit hunts bugs', 'bit'),
-    P('''These programs are all broken. Your job is *not* to write a program from scratch: it is to read it, work out what it really does (the stepper in your head), find the first place it differs from what the mission needs, and change as little as possible.'''),
+    P('''Now use the method on the grid. These programs are all broken. Your job is *not* to write a program from scratch. Read it, work
+    out what it really does (be the stepper in your head), find the first place it differs from what the mission needs, and change
+    as little as possible.'''),
     BITGRID('code-8-wrong-turn', 'Bug 1: the wrong turn',
             'Bit should follow the corridor round the corner to the goal pad, but it crashes. Predict where Bit ends up before you run it, then fix the one word that is wrong.',
             '''
@@ -237,8 +261,10 @@ blocks = [
             'Reproduce and shrink. A bug you can trigger on demand in five lines is nearly solved.')),
 
     H2('Where this goes next', 'next'),
-    P('''Debugging is the one skill you will use in every language for the rest of your career. The Python chapters have [a whole one on it](#py-errors) (tracebacks, exceptions, `try`/`except`, `pytest`), and [Browser DevTools](#devtools)
-    gives you the browser's debugger for JavaScript, which is the stepper you have been using, only for real programs. The [next chapter](#code-objects) is the last of the big ideas: building your own kinds of thing.'''),
+    P('''Debugging is the one skill you will use in every language for the rest of your career. The Python chapters have
+    [a whole one on it](#py-errors) (tracebacks, exceptions, `try`/`except`, `pytest`). [Browser DevTools](#devtools) gives you the
+    browser's debugger for JavaScript, which is the stepper you have been using, only for real programs.'''),
+    P('''The last of the big ideas is still to come: building your own kinds of thing. Next: [Objects and Classes](#code-objects).'''),
 ]
 
 terms = [
