@@ -323,7 +323,7 @@
   },
   {
    "t": "p",
-   "text": "The environment is small: `bin/python3` is a symlink to the real interpreter, and `lib/python3.15/site-packages` starts empty. When that interpreter starts, it finds `pyvenv.cfg` next to its own `bin` folder, notices it is inside an environment, and puts that environment's `site-packages` into `sys.path` in place of the global one.",
+   "text": "The environment is small: `bin/python3` is a symlink to `bin/python3.15` in the same folder, and `bin/python3.15` is a symlink to the real interpreter. `lib/python3.15/site-packages` starts empty. When that interpreter starts, it finds `pyvenv.cfg` next to its own `bin` folder, notices it is inside an environment, and puts that environment's `site-packages` into `sys.path` in place of the global one.",
    "line": 262
   },
   {
@@ -2249,7 +2249,7 @@
     }
    ],
    "gotchas": [
-    "Circular imports (a imports b, b imports a) fail with \"cannot import name ... partially initialised module\". Move the shared code to a third module, or import inside the function that needs it."
+    "Circular imports (a imports b, b imports a) fail with \"cannot import name ... partially initialized module\". Move the shared code to a third module, or import inside the function that needs it."
    ],
    "notes": [],
    "line": 115,

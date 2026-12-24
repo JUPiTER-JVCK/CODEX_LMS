@@ -46,7 +46,7 @@
  "facts": {
   "py-files": [
    "Cards moved to the reference: the missing codes and numbers in open, paths, csv, json, datetime and regex stand there. open lost 11% of its words because the five cards moved; the section was read again and still says what read, readline, write and seek do.",
-   "encodings lost struct, pcap, the link to computers, one byte, two and four: the audit asked to replace the pcap header by an image. Binary mode is still taught.",
+   "encodings lost struct, pcap and the link to computers: those were examples, and the image remains. The UTF-8 lengths, one byte and two to four, are stated again by a link to py-basics/bytes, which already says them.",
    "The link #text became #text/regex.",
    "New words and links are the explanations of try, TypeError, the moved cards, ping, ps and dig, and the hint of Real IPs only."
   ],
@@ -57,7 +57,7 @@
   ],
   "py-modules": [
    "import lost 26% of its words because the cards moved. The section was read again: the five steps, sys.path and shadowing are still there, and one sentence names import, from and sys.path.",
-   "The venv listing and the struct line changed for E086 and E084.",
+   "The venv listing changed for E086, and the sentence under it now says python3 links to python3.15 in the same folder. The struct line changed for E084.",
    "networksetup left argparse for E085.",
    "stdlib moved after install. The section id stayed."
   ],

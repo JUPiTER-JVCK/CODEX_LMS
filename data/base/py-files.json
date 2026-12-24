@@ -296,7 +296,7 @@
   },
   {
    "t": "p",
-   "text": "[Python basics](#py-basics/bytes) explained bytes, `str`, encodings and UTF-8. A file adds three things the earlier chapter did not need: the wrong codec, the `errors=` choices when a file is not clean UTF-8, and line endings. Joining bytes to text raises `TypeError`. `UnicodeDecodeError` is what you get when the bytes do not fit the encoding you named.",
+   "text": "[Python basics](#py-basics/bytes) explained bytes, `str`, encodings and UTF-8. That chapter also says the lengths: in UTF-8 an ASCII character takes one byte, and other characters take two to four. A file adds three things the earlier chapter did not need: the wrong codec, the `errors=` choices when a file is not clean UTF-8, and line endings. Joining bytes to text raises `TypeError`. `UnicodeDecodeError` is what you get when the bytes do not fit the encoding you named.",
    "line": 281
   },
   {
