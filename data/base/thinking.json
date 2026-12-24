@@ -595,7 +595,7 @@
   },
   {
    "t": "p",
-   "text": "The next program touches four of them: a dictionary as an ARP table, a set to remove duplicates, a queue to search a graph level by level, and a tree built from nested dictionaries. The search is called **breadth-first search**, and it finds the path with the fewest hops. `deque` comes from Python's own library and serves as the queue: `popleft()` takes out the item that has waited longest.",
+   "text": "The next program touches five of them: a dictionary as an ARP table, a set to remove duplicates, a queue to search a graph level by level, and a tree built from nested dictionaries. The search is called **breadth-first search**, and it finds the path with the fewest hops. `deque` comes from Python's own library and serves as the queue: `popleft()` takes out the item that has waited longest.",
    "line": 320
   },
   {
