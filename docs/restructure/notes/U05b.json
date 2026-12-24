@@ -32,7 +32,7 @@
  ],
  "later": [
   "py-files has no Common mistakes and no See it for real. Neither was invented.",
-  "py-errors, py-modules and py-oop have no Key terms heading. The engine prints the terms under the last H2, which is now Command reference. The closing paragraph stands after that.",
+  "py-errors, py-modules and py-oop now have the heading Key terms and what comes next, id glossary-and-next-steps, immediately before the closing Next paragraph and after Command reference. The closing sentences were not rewritten. py-oop still leads to structures and algorithms.",
   "The caption of py-oop shows a generator chain and fits generators, not the chapter as a whole. Audit U05b.",
   "py-modules/stdlib moved from before argparse to after install, so the tour follows the environment it uses. Nothing left the chapter."
  ],

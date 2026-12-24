@@ -2931,6 +2931,13 @@
    "line": 1428
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "glossary-and-next-steps",
+   "line": 1
+  },
+  {
    "t": "p",
    "text": "Next: [Modules, packages and the command line](#py-modules) takes your scripts and turns them into importable modules, isolated environments and real command-line tools with `argparse`.",
    "line": 1841

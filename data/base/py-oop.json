@@ -2905,6 +2905,13 @@
    "id": "py-slots"
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "glossary-and-next-steps",
+   "line": 1
+  },
+  {
    "t": "p",
    "text": "Next: [Data Structures](#structures) and [Algorithms](#algorithms) show why the shape of your data decides how fast your program is.",
    "line": 2487

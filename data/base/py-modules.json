@@ -2450,6 +2450,13 @@
    "line": 973
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "glossary-and-next-steps",
+   "line": 1
+  },
+  {
    "t": "p",
    "text": "Next: [Classes and objects](#py-oop) shows how to model hosts, ports and networks as types with behaviour.",
    "line": 1751
