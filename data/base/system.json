@@ -4,8 +4,21 @@
  "sub": "See what your Mac is running, stop it safely, and query hardware, disks, logs and settings from the shell",
  "part": "zsh",
  "num": "",
- "time": 67,
+ "time": 80,
  "level": "core",
+ "needs": [
+  "computers",
+  "pipes",
+  "scripting"
+ ],
+ "summary": [
+  "Every process was started by another one, and the line of parents always ends at `launchd`, process 1.",
+  "`ps` shows a snapshot, `top` a live view, `pgrep` finds process IDs by name, and `lsof` says which process holds a file or a port.",
+  "`kill` sends a signal. Start with `TERM`, which lets a program clean up; `KILL` is the last resort. Check with `pgrep -fl` before you signal by name.",
+  "The shell tracks what you start as jobs: `&` puts a command in the background, and `fg`, `bg` and `jobs` manage it.",
+  "`launchctl` inspects services, `sw_vers`, `sysctl` and `system_profiler` describe the Mac, `defaults` holds settings, and `log show` reads the log if you give it a time and a filter.",
+  "Commands such as `diskutil`, `defaults` and `softwareupdate` have a form that only reads. Use it first, and practise disk work on an image."
+ ],
  "goals": [
   "Read the process tree, the state of a process and the output of ps, top and lsof",
   "Stop, pause and restart processes with signals, and manage background jobs in zsh",

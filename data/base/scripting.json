@@ -4,8 +4,21 @@
  "sub": "Variables, tests, loops, functions and options: turn one-liners into tools, and build netcheck.zsh",
  "part": "zsh",
  "num": "",
- "time": 75,
+ "time": 105,
  "level": "core",
+ "needs": [
+  "zsh-basics",
+  "pipes",
+  "text"
+ ],
+ "summary": [
+  "A script is a file of commands whose shebang names the program that runs it. Start it as `./name` after `chmod +x`, or put it in a folder on your `PATH`.",
+  "zsh arrays start at 1, an unquoted empty variable disappears, and parameter expansion trims, replaces and splits strings without starting another program.",
+  "`if`, `while` and `until` act on the exit status of a command. `case` compares a word with patterns, and `for` walks through a list.",
+  "A function reports success or failure with `return` and hands data back on standard output.",
+  "`getopts` and `zparseopts` read options. `setopt ERR_EXIT NO_UNSET PIPE_FAIL` stops a script at the first failure, and a `trap` on `EXIT` cleans up. A trap on a signal has to call `exit`, or the script goes on.",
+  "cron and launchd run scripts on a schedule. Both start them with little around them, so use absolute paths."
+ ],
  "goals": [
   "Write an executable zsh script with a shebang, arguments, an exit status and a place on your PATH",
   "Use variables, arrays, associative arrays and parameter expansion correctly under zsh's rules",
