@@ -2,8 +2,8 @@
  "unit": "G19",
  "task": "3.3 G19: S2 (httpclient is split; httpclient keeps Requests, the new chapter httpclient-explore has Extract, Site Explorer, Host Lookup, the workflows and the reference)",
  "times": {
-  "httpclient": "120 -> 105 (the formula says 105)",
-  "httpclient-explore": "new, 110 (the formula says 108)"
+  "httpclient": "120 -> 105 (the formula says 107)",
+  "httpclient-explore": "new, 110 (the formula says 109)"
  },
  "follow": [
   {
@@ -15,7 +15,7 @@
   {
    "file": "chapters/ch_8_nmap.py",
    "old": "asks the questions at the HTTP level: what they return, which certificate they present and which paths they publish.",
-   "new": "asks what they return and which certificate they present, and [Site Explorer](#httpclient-explore) asks which paths they publish.",
+   "new": "asks the questions at the HTTP level: what they return and which certificate they present, and [Site Explorer](#httpclient-explore) asks which paths they publish.",
    "why": "S2: published paths are in httpclient-explore"
   },
   {
@@ -163,13 +163,6 @@
  },
  "locked": [
   {
-   "box": "danger: Use it on what is yours",
-   "chapter": "httpclient-explore",
-   "old": "(no box: it stands only in the opening of httpclient)",
-   "new": "Requests, Extract and Host Lookup talk to other people’s computers. Send requests only to systems you own or are allowed to test. **Site Explorer → Crawl** and **Download** send many requests, and Host Lookup asks your resolver, and sometimes a third party, about an address. The rules in [Rules, Law and Your Lab](#hack-rules) apply here exactly as they do to nmap. Every example in this chapter uses a made-up site, `localhost`, or a site name that exists to be used as an example.",
-   "why": "Blueprint section 6 wants the same words in both halves: Crawl, Download and Host Lookup are in the second one. Not added. The opening of httpclient-explore has one plain sentence that points to the box."
-  },
-  {
    "box": "gotcha: What it cannot see: pages that draw themselves",
    "chapter": "httpclient-explore",
    "old": "The usual way round is the one this chapter is built for:",
@@ -188,7 +181,6 @@
   "E331 (hc-ex-fill and hc-ex-jsonpath, httpclient)"
  ],
  "questions": [
-  "May the danger box of httpclient be copied word for word into the opening of httpclient-explore (see locked)?",
   "PR 55: none of the files in \"follow\" or my chapters is in its file list, so there is no \"pr55\" key. Its new docs/restructure/phase3.json maps the progress keys and routes of this chapter to httpclient; hc-ex-address, hc-ex-robots, hc-ex-csv, hc-ex-incident, hc-ex-passive, hc-ex-robots-misuse and hc-pr-audit are now in httpclient-explore.",
   "apple/Tests/CodexCoreTests/CodexCoreTests.swift: the chapter count 189 -> 190 in \"follow\" is for this group alone. Add it up with the other groups of the wave. Swift tests were not run."
  ],
@@ -196,8 +188,7 @@
   "httpclient-explore has no opening picture.",
   "httpclient-explore/explore: the box \"robots.txt is a request, not a lock\" gives away the answer of hc-ex-robots-misuse (U24a).",
   "httpclient has the term idempotent, which its text does not use.",
-  "consistency M12 lists glossary terms of httpclient-explore whose words the text never uses (link-local address, crawl delay, orphan page, PTR record). The old chapter had the same.",
-  "The note box of httpclient says each feature is set beside a curl, dig or openssl command; the dig and openssl commands are now mostly in httpclient-explore."
+  "consistency M12 lists glossary terms of httpclient-explore whose words the text never uses (link-local address, crawl delay, orphan page, PTR record). The old chapter had the same."
  ],
  "generated": [
   "python3.12 tools/add_v3_updates.py (map and hours in welcome: one more chapter, new titles and times); consistency M11 and M16 fail until then",

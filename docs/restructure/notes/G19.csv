@@ -12,3 +12,5 @@ cc769b2b278b,list,httpclient/lookup,httpclient-explore/checkcert,merged,S2: same
 5bc6cb9d1e31,paragraph,httpclient/real,httpclient/real,merged,"S2: the sentence on the three questions is divided between the two chapters"
 hc-ch-checkpoint,checkpoint,httpclient/practice,httpclient/practice,changed,"S2: the questions on a page's number-like host, robots.txt, providers and an expired certificate went to hc-ch-explore word for word"
 hc-pr-audit,project,httpclient/practice,httpclient-explore/practice,changed,"S2: step 4 links the lab that is in httpclient now, step 7 links the report form of itp-intro"
+2f1a86837525,callout,httpclient/request,httpclient/request,merged,S2: same box with a link to Host Lookup in httpclient-explore
+8d9e883d2c1c,table,httpclient/lookup,httpclient-explore/kinds,merged,S2: same table; DNS rebinding links to its place in httpclient

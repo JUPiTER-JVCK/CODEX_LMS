@@ -15,8 +15,11 @@ page links  (L)    ─┘       ↑
 '''
 
 blocks = [
-    P('''[Web Studio: Requests](#httpclient) asked a service one question at a time. This chapter is about what lies around that question: the data inside the answer, the paths a site publishes, and where a name points and whose network that is. In [DNS](#dns) you asked about names with `dig`. The pane is the same Web Studio of iTERMiNAL v7.3.3, and the two labs here are models that run in this page and send nothing.'''),
-    P('''**Extract** is a tab of every response, and **Site Explorer** and **Network** are the other two modes of the pane. Two rules you already know carry all of it. [Nothing happens by itself](#httpclient/nothing): whatever reaches out is something you ask for by name. And an address you type is not judged like [an address that a fetched page names](#httpclient/policy). The warning that opens that chapter holds here too: **Crawl** and **Download** send many requests.'''),
+    P('''[Web Studio: Requests](#httpclient) asked a service one question at a time. This chapter is about what lies around that question: the data inside the answer, the paths a site publishes, and where a name points and whose network that is. In [DNS](#dns) you asked about names with `dig`. The pane is the same Web Studio of iTERMiNAL v7.3.3, and the two labs here are models that run in this page and send nothing. Where the program and this chapter ever disagree, the program is right and the chapter is out of date.'''),
+    P('''**Extract** is a tab of every response, and **Site Explorer** and **Network** are the other two modes of the pane. Two rules you already know matter most here. [Nothing happens by itself](#httpclient/nothing): whatever reaches out is something you ask for by name. And an address you type is not judged like [an address that a fetched page names](#httpclient/policy).'''),
+    CALLOUT('danger', 'Use it on what is yours',
+            'Requests, Extract and Host Lookup talk to other people’s computers. Send requests only to systems you own or are allowed to test. **Site Explorer → Crawl** and **Download** send many requests, and Host Lookup asks your resolver, and sometimes a third party, about an address. '
+            'The rules in [Rules, Law and Your Lab](#hack-rules) apply here exactly as they do to nmap. Every example in this chapter uses a made-up site, `localhost`, or a site name that exists to be used as an example.'),
 
     H2('Extract: ask a response questions', 'extract'),
     P('''Most of the time the thing you want is not the whole response; it is the three links, the one table, the list of prices. The **Extract** tab turns the response in hand into lists and tables. Opening it requests nothing: it works on what you already have. Anything that reaches out is something you ask for by name.'''),
@@ -155,11 +158,11 @@ blocks = [
     ], 'Network destinations'),
     P("The Connection tab can pass the peer address to **Open in IP Calculator**."),
     H3('Address kinds', 'kinds'),
-    P('''The first thing to know about an address is not whose it is but **where it is**: on the internet, or only on some network. The kind is worked out from the address itself, so it needs no network at all. The ranges are taught in [Addressing & Subnetting](#addressing/special).'''),
+    P('''The first thing to know about an address is not whose it is but **where it is**: on the internet, or only on some network. The kind is worked out from the address itself, so it needs no network at all. The IPv4 ranges are taught in [Addressing & Subnetting](#addressing/special), the IPv6 ones under [IPv6](#addressing/ipv6).'''),
     TABLE(['Kind', 'Ranges', 'Why you care'], [
         ['**Unspecified (any address)**', '`0.0.0.0`, `::`', 'a server bound here listens on *every* interface. As a destination it usually means “this host”'],
         ['**Loopback — this machine**', '`127.0.0.0/8`, `::1`', 'traffic that never leaves the machine; the only place plain `http://` is sent, when the host is written `localhost`, `127.0.0.1` or `::1`'],
-        ['**Private network**', '`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7`', 'addresses that mean something only inside one network. A *public* name that resolves to one of these is either an internal service or a warning sign (see DNS rebinding)'],
+        ['**Private network**', '`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7`', 'addresses that mean something only inside one network. A *public* name that resolves to one of these is either an internal service or a warning sign (see [DNS rebinding](#httpclient/policy))'],
         ['**Link-local**', '`169.254.0.0/16`, `fe80::/10`', 'self-assigned when DHCP fails, so seeing one on your own Mac means the network did not give you an address. It is also where cloud servers keep their metadata service (`169.254.169.254`)'],
         ['**Shared address space (carrier-grade NAT)**', '`100.64.0.0/10`', 'your provider is sharing one public address among many customers, so inbound connections and port forwarding will not work from outside. Some VPN and mesh tools use this range for their own addresses too'],
         ['**Multicast**', '`224.0.0.0/4`, `ff00::/8`', 'one-to-many delivery, such as local service discovery'],
@@ -171,7 +174,7 @@ blocks = [
             'For example, an IPv4-mapped loopback address is loopback and stays out of public-IP intelligence. Local-use NAT64 and the documentation, benchmarking and future-use ranges are reserved. URL authorisation applies independently.'),
     P('''The **Name** line is the address’s **reverse DNS (PTR)** name, or “No name found for it”. A footnote says the important thing: *the owner of the network sets it*; it need not match the name you typed. That is useful in two directions. A hosting provider’s generated name (`ec2-….compute.amazonaws.com` is typical) tells you whose machine it is. And a mail server whose reverse name does not point back at it is a reason a receiving server may reject its mail.'''),
     H3('DNS records', 'records'),
-    P('''For a name, Host Lookup asks for eleven record types **in parallel**, each with a **five-second** limit, through the system’s own resolver (so the answer follows system DNS, VPNs and caches). A type with no answer is simply absent; a definite “no such record” answer returns at once. Each record is a selectable row, up to 64 per type. What each type holds is taught in [DNS](#dns/records).'''),
+    P('''For a name, Host Lookup asks for eleven record types **in parallel**, each with a **five-second** limit, through the system’s own resolver (so the answer follows system DNS, VPNs and caches). A type with no answer is simply absent; a definite “no such record” answer returns at once. Each record is a selectable row, up to 64 per type. What most of these types hold is taught in [DNS](#dns/records).'''),
     TABLE(['Type', 'Answers', 'A real use'], [
         ['**A**, **AAAA**', 'the IPv4 and IPv6 addresses of the name', 'where does it point now? is there IPv6 at all?'],
         ['**CNAME**', 'the name is an alias for another name', 'which CDN or SaaS stands behind it (`….cloudfront.net`, `….github.io`). A CNAME to a service you no longer use is the start of a subdomain takeover ([DNS Through an Attacker’s Eyes](#hack-dns))'],
@@ -639,8 +642,8 @@ terms = [
 CHAPTER = chapter('httpclient-explore', 'Web Studio: Extract, Site Explorer and Host Lookup',
                   'Pull lists and tables out of a response, map a site from what it publishes, and look up what a name or an address is: the rest of iTERMiNAL’s HTTP client',
                   'httpclient', 110,
-                  ['Turn a response into lists, tables and query results with Extract, and export or download what a stranger wrote without letting it run',
+                  ['Turn a response into lists, tables and query results with Extract, and say what protects you when you export or download what a stranger wrote',
                    'Map a site from robots.txt and sitemaps without guessing, apply RFC 9309 matching, and explain why robots.txt is not access control',
                    'Look up a name or address, read its address kind and DNS records, and say which lookup service learns what',
-                   'Work through a slow API, a site review and a suspicious link, the least visible step first'],
+                   'Work through a slow API and a site review from start to finish, and check a suspicious link with the least visible step first'],
                   blocks, terms, level='intermediate', part='proj', file='43p-2b-httpclient-explore.gm', section='Tools and hardening')

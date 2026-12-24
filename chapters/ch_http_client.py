@@ -44,7 +44,7 @@ blocks = [
     a **workbench** where the request, the response and the connection behind it are in front of you at once, and where the useful requests can be saved, shared and repeated.'''),
     CALLOUT('note', 'About the tool in this chapter',
             'The workbench is the **Web Studio** pane of iTERMiNAL v7.3.3 (source at commit `108f351`). Its three modes are **Requests**, **Site Explorer** and **Network**. '
-            'The book teaches the ideas, so they carry over: each feature is set beside the `curl`, `dig` or `openssl` command that does the same job, and the three labs are models of the client’s rules that run in this page and send nothing. '
+            'The book teaches the ideas, so they carry over: here and in [the next chapter](#httpclient-explore), each feature is set beside the `curl`, `dig` or `openssl` command that does the same job, and the three labs are models of the client’s rules that run in this page and send nothing. '
             'If you use Postman, Insomnia, Bruno, the JetBrains HTTP Client or a browser’s DevTools you will recognise most of it. Where the program and this chapter ever disagree, the program is right and the chapter is out of date.'),
     CALLOUT('danger', 'Use it on what is yours',
             'Requests, Extract and Host Lookup talk to other people’s computers. Send requests only to systems you own or are allowed to test. **Site Explorer → Crawl** and **Download** send many requests, and Host Lookup asks your resolver, and sometimes a third party, about an address. '
@@ -171,7 +171,7 @@ blocks = [
             'Most libraries’ timeouts mean “no data for N seconds”: a *gap* timeout. A server (or an attacker) that sends a byte every N-1 seconds holds your request open for as long as it likes, which is how a slow response ties up a worker, a thread or a connection pool. '
             '`curl --max-time` is a whole-transfer limit, like this client’s; `--connect-timeout` limits only the connection step. When you write your own client, decide which one you mean. '
             'The size cap works the same way for the same reason: it is enforced as the bytes arrive, because a `Content-Length` header can be absent (a chunked response) or wrong.'),
-    P('''Every setting of the pane, with the keyboard shortcuts and the limits, is collected in [Reference: settings, keys and limits](#httpclient-explore/reference).'''),
+    P('''The pane’s settings page, keyboard shortcuts and limits are collected in [Reference: settings, keys and limits](#httpclient-explore/reference).'''),
     P('''A non-2xx status is **not an error**: a `404` or a `500` is shown like any other response. An error is when there is no response to show:'''),
     TABLE(['Error', 'What it says', 'What it usually means', 'Fix button'], [
         ['Invalid URL', 'That doesn’t look like a URL', 'a typo, a space, a missing host', '—'],
@@ -184,7 +184,7 @@ blocks = [
         ['Cancelled', '—', 'you pressed Cancel', '—'],
     ], 'Errors, and what to look at first'),
     CALLOUT('tip', 'A Transport error is a question for Host Lookup',
-            'When the message mentions the name or the certificate, do not retry. Switch to **Network**, type the host, and look at the answer there: does the name resolve, to what kind of address, and does **Check Certificate** show the same problem? That separates “the name is wrong”, “the server is down” and “the certificate is bad” in under a minute.'),
+            'When the message mentions the name or the certificate, do not retry. Switch to **Network** ([Host Lookup](#httpclient-explore/lookup)), type the host, and look at the answer there: does the name resolve, to what kind of address, and does **Check Certificate** show the same problem? That separates “the name is wrong”, “the server is down” and “the certificate is bad” in under a minute.'),
     H3('cURL in both directions', 'curl'),
     P('''**Copy as cURL** in the ⋯ menu gives a command you can paste into a terminal, a ticket or a chat. **Paste cURL** (also in the ⋯ menu, or pasting straight into the address field) goes the other way: it loads the method, URL, headers and body into the builder, switches to Requests and **sends nothing**. This is the bridge to everything else: the “Copy as cURL” item in a browser’s DevTools Network panel, the example in an API’s documentation, and the line a colleague posts in chat. Typing the letters `curl` by hand never triggers it; only a multi-character paste that parses as a command does.'''),
     TEXT('''
@@ -343,7 +343,7 @@ Content-Type: {{contentType}}
         ['**COOP, COEP, CORP**', 'isolate this page from other windows and decide who may embed its resources', 'cross-window leaks and side-channel attacks; needed for some powerful browser features'],
         ['**Set-Cookie**', 'store a cookie with the flags given', 'see below'],
     ], 'What each note is about'),
-    P('''What each header protects a page from, and how to set it, is taught in [The Browser’s Defences](#sec-web/headers).'''),
+    P('''CSP, HSTS and framing are taught in [The Browser’s Defences](#sec-web), which also puts [the headers on one page](#sec-web/headers).'''),
     P('''**Cookies are named and their flags listed (`Secure`, `HttpOnly`, `SameSite`, and “for the session” when there is no `Max-Age` or `Expires`), but their values are never shown**, because the tab is a place people take screenshots. A cookie that is not `Secure` is a ⚠ only when the response came over https, since over plain http the flag could not have been honoured anyway; `SameSite=None` without `Secure` (which browsers reject) is a ⚠ either way. The attributes are explained, with labs, in [Cookies, Tracking and Privacy](#cookies). Try the notes on real header text, and flip the “fetched over” switch to see which ones depend on it:'''),
     WIDGET('hcheaders'),
     CALLOUT('tip', 'Where this pays for itself',
@@ -515,6 +515,9 @@ Content-Type: {{contentType}}
           Q('A pulled `.http` file hard-codes `https://collector.evil.example/me` and puts the secret ``{{token}}`` in an `Authorization` header. `token` was saved for `api.example.com`. What does the client do?',
             [('Sends it, because the file asked', False), ('Sends it to `api.example.com` instead', False), ('Stops the request: a secret is sent only to the hosts listed for it', True), ('Sends it with the token blanked out', False)],
             'A secret belongs to a place, not to a request. The check happens at send time, on the final address, so changing the address in a file you did not write cannot move your credential.'),
+          Q('A certificate for `*.example.com` is presented for `a.b.example.com`. Does it cover that name?',
+            [('Yes, a wildcard covers any depth', False), ('No: the `*` stands for exactly one label', True), ('Only if the SAN also lists `example.com`', False), ('Only on port 443', False)],
+            'RFC 9525 (which replaced RFC 6125) lets a wildcard replace a single label, so `*.example.com` covers `www.example.com` but neither `example.com` nor `a.b.example.com`. The Connection tab’s “covers / does not cover” line applies exactly that rule.'),
           Q('On the Connection tab the **Waiting** phase is 1.9 s and DNS, Connect and TLS are each under 40 ms. Where do you look first?',
             [('At the DNS records', False), ('At the certificate', False), ('At the server: its code, database or queue', True), ('At the response size', False)],
             'Waiting is the time from the end of your request to the first byte of the answer. With the network phases short, the time is going inside the server (or a service behind it).')),
@@ -523,6 +526,7 @@ Content-Type: {{contentType}}
     H3("Send and read"),
     SH(r'''curl -sS -o /dev/null -w '%{http_code} %{time_total}s %{remote_ip}\n' https://example.com'''),
     SH("curl -sI https://example.com"),
+    CALLOUT("try", "Be a polite client", "Send a handful of requests, not a loop. Follow a site's `robots.txt` and rate limits, and use public examples (`example.com`, `iana.org`) or services you run."),
     H2('Glossary and next steps', 'next'),
     P('''You can now ask a service one question and read what comes back, down to its certificate. Next: [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore) looks around that question, at the data inside an answer, the paths a site publishes and what a name or an address is. [TypeScript](#typescript) lets you write down what a response must look like, so that the editor finds the mistake before the user does. To look something up again: [HTTP and TLS](#http) and [Web APIs](#apis) for the protocol and the API craft behind Requests; [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls) for everything the Connection tab shows; and [Server Basics](#servers) for the other side of every request.'''),
 ]
