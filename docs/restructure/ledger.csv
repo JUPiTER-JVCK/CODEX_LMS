@@ -927,10 +927,10 @@ dns over https,term,pr-dns,dns,merged,"Task 3.5: the same term as DoH (DNS over 
 path hijack,term,itp-triage,hack-priv,merged,"Task 3.5: the same term as PATH hijacking, which names it"
 oauth 2,term,sec-access,apis,merged,"Task 3.5: the same term as OAuth 2.0, which names it"
 csp,term,httpclient,sec-web,merged,"Task 3.5: the same term as Content Security Policy (CSP), which names it"
-ike,term,vpn,system,merged,"Task 3.5: the same term as property list (plist), which names it"
+ike,term,vpn,ipsec,merged,"Task 3.5: the same term as IKE / IKEv2, which names it"
 mdns / bonjour,term,hack-enum,dns,merged,"Task 3.5: the same term as mDNS (Bonjour), which names it"
 802.1x / eap,term,wifi,netsec,merged,"Task 3.5: the same term as 802.1X, which names it"
-spf / dkim / dmarc,term,itp-decode,networks,merged,"Task 3.5: the same term as SSID / BSSID, which names it"
+spf / dkim / dmarc,term,itp-decode,hack-dns,merged,"Task 3.5: SPF, DKIM and DMARC have an entry each in hack-dns"
 link-local,term,addressing,addressing,merged,Task 3.5: the entry is called link-local address now
 xss,term,dom,dom,merged,Task 3.5: the entry is called cross-site scripting (XSS) now
 ca,term,crypto-pki,crypto-pki,merged,Task 3.5: the entry is called certificate authority (CA) now
