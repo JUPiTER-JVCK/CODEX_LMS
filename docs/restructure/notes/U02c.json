@@ -1,0 +1,99 @@
+{
+ "unit": "U02c",
+ "chapters": [
+  "pipes",
+  "text"
+ ],
+ "base": "38f610a",
+ "ledger": "docs/restructure/notes/U02c.csv (append the rows to ledger.csv; the checkpoint of pipes already has one row, from C2)",
+ "errata": {
+  "E049": "fixed. POSIX 2024, Shell Command Language 2.9.2: the pipeline assigns stdin and stdout 'before any redirection specified by redirection operators that are part of the command'. zsh 5.9: `ls nope 2>&1 | wc -l` prints 1, with `2> /dev/null` it prints 0",
+  "E050": "fixed. `(printf 'b\\n'; sleep 1; printf 'a\\n') | sort` prints nothing until all input has arrived",
+  "E051": "fixed: the title says minute now, as the task, the solution and the hints do. The solution run on the lab's access.log with `head -4`: 09:44, 09:40, 09:32 and 09:21 have 4 requests each, so the explanation names the tie. ID, task and solution are the same",
+  "E052": "fixed. zsh 5.9: `echo 'a b' | awk \"{print $1}\"` prints `a b`, with single quotes `a`",
+  "E053": "fixed. The box is of kind mac, not locked. GNU cut 9.4: `cut -d'::'` fails with 'the delimiter must be a single character'; cut(1) of macOS: 'Use delim as the field delimiter character'",
+  "E341": "fixed in the words. Read in the chapter: triage.zsh holds two of the three commands and nothing uses xargs. The commands and the script are the same; the introduction, step 4 and the stretch goals say so now, and xargs left the skills",
+  "E342": "fixed in the card. zsh 5.9: NULLCMD is cat, and `> f` without a command wrote what stood on stdin into f; `: > f` empties it. bash accepts the bare form",
+  "E343": "fixed in the card. tr(1) of macOS: 'Squeeze multiple occurrences of the characters listed in the last operand (either string1 or string2)'. GNU tr: `echo 'aabb  c' | tr -s 'a' 'b'` prints `b  c`",
+  "E344": "fixed in the explanation; question and right answer are the same. zsh 5.9 with NO_CLOBBER: 'file exists: data.txt', status 1, the file keeps its 4 bytes",
+  "E345": "fixed in the wording of the task and its hint; the solution is the same. Source: Apple Developer Forums 103859, '10.14beta: find, chmod, rsync and more get Operation not permitted', and files/extra-macos-layers. Not tried on a Mac",
+  "E031": "gone: the card left text in Phase 3"
+ },
+ "errata_new": [
+  "`pipes`, card `op-redirect-append` (`>>`), 'creating it if needed': true with zsh's default options. With NO_CLOBBER, which the project of zsh-basics turns on, zsh 5.9 refuses `date >> new.txt` with 'no such file or directory: new.txt'; `>>|` creates the file. The macOS box of pipes/redirection says so now; the card is unchanged.",
+  "`text`, card `sort`: 'it is the one stage in a pipeline that cannot stream'. Not the only one: `wc`, `tail` and an awk program with only an END block also wait for all input (`(echo a; sleep 1; echo b) | wc -l` prints after one second). Not repeated in the text; the card is unchanged."
+ ],
+ "locked": [],
+ "later": [
+  [
+   "`pipes` and `text` have no \"See it for real\" section.",
+   "Phase 4 wave 1, U02c"
+  ],
+  [
+   "`text/shape` covers eleven tools, but its heading names six.",
+   "Phase 4 wave 1, U02c"
+  ],
+  [
+   "`scripting`: an exercise that turns `triage.zsh` from `pipes` into a tool with options, as `pipes` promises.",
+   "Phase 4 wave 1, U02c"
+  ],
+  [
+   "The lab's `access.log` and `ips.txt` have no address in common. So `grep -F -f ips.txt access.log | wc -l` prints 0, \"IPs that are in both files\" prints nothing, and the exercise \"IPs in the log but not in the inventory\" returns every client.",
+   "Phase 4 wave 1, U02c, run on the lab files"
+  ]
+ ],
+ "placements": [],
+ "redirects": {},
+ "terms": [],
+ "glossary": "Bold in the text and without an entry: here-document, here-string, status code (home: http), quantifier, locale, PCRE, JSON (home: code-dicts). No entry added.",
+ "headings": {
+  "pipes": [
+   "order-matters",
+   "toolbox",
+   "the-five-stage-recipe",
+   "why-the-leading-spaces",
+   "handover",
+   "control"
+  ],
+  "text": [
+   "the-pieces",
+   "greedy-and-lazy",
+   "the-three-flavours-you-will-meet",
+   "one-liner-idioms",
+   "csv-math"
+  ],
+  "new": [
+   "pipes: reference, ref-redirection, ref-handover, next",
+   "text: reference, ref-order, ref-shape, ref-tools, next"
+  ]
+ },
+ "facts": {
+  "missing, 'now in reference'": "cards that moved, whole, except the corrected example of `>` and the -s of `tr`",
+  "pipes/redirection": "'before' (3 to 2): two of them stand on the moved card. New code: the prose that says what the moved cards do, and the NO_CLOBBER sentences, tried in zsh 5.9",
+  "pipes/pipes": "new 'must' and 'before': E050. New numbers: the classes of status codes, which the audit asked for",
+  "pipes/toolbox": "new code: grep -c, awk '{print $7}' and sort -rn from the transcript are explained",
+  "pipes/handover": "missing 'three': the sentence now starts with Three. New code: what xargs, $( ), <( ) and tee do",
+  "pipes/control": "new 'only', 'after', 'never', 'before': one paragraph on && and || before their card",
+  "pipes/practice": "missing 'three' and 'before': E341 and E049. New: E344, E345 and the line with ${1:?}",
+  "pipes/sim, text/sim": "43% and 37% shorter: only the closing link went to 'Key terms and what comes next'; both read again",
+  "text/model": "missing 'not': E053",
+  "text/order, shape, tools": "missing code stands on the moved cards; new code says what each command does",
+  "text/grep, sed, awk, regex, recipes": "new code: options and syntax of the transcripts are explained; nothing is missing",
+  "text/mistakes": "E052",
+  "text/practice": "new times and head -4: E051"
+ },
+ "kept_cards": "grep, sed, awk, awk-functions, jq, echo $? and && || stay in the text, because the paragraph before each teaches it (the pilot kept find and cat for the same reason). The old branch had moved them. && || moved up to that paragraph, from the end of 'The status of a pipeline'. The here-document card came from `control` and stands with the redirections in ref-redirection.",
+ "dropped_from_old_branch": [
+  "The section 'Common mistakes' in pipes: ruling of the lead; every item stands in the body",
+  "The bare `> file` and NULLCMD paragraph: the text teaches `: > file`",
+  "Long repetitions of the grep, sed and awk cards, which now stay beside the text"
+ ],
+ "not_run": [
+  "No Mac: BSD cut, tr, sed -i, column and the message under ~/Library were not tried; the first two rest on the macOS manual pages",
+  "The awk examples ran with mawk, not with the awk of macOS",
+  "The new shell examples were not tried in the practice terminal on the page"
+ ],
+ "questions": [
+  "text goes from 75 to 130 minutes, pipes from 65 to 70. Both are the formula's figures. Phase 3 of text already came to about 123; the 75 was too low."
+ ]
+}
