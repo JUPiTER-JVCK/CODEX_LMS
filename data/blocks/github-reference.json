@@ -874,11 +874,11 @@
   "cat": "git",
   "os": "mac",
   "sum": "Fetch new commits from the remote and merge them into the current branch.",
-  "syntax": "git pull [--rebase] [remote] [branch]",
+  "syntax": "git pull [--rebase | --no-rebase] [remote] [branch]",
   "how": [
    {
     "t": "p",
-    "text": "`git pull` is `git fetch` (download the new commits and update `origin/main`) followed by a merge into your current branch. When your branch has not diverged, it is a fast-forward. With `--rebase` git replays your local commits on top of the fetched ones instead of creating a merge commit, giving a straight history. `git fetch` alone is safe: it updates `origin/*` and leaves your files alone.",
+    "text": "`git pull` is `git fetch` (download the new commits and update `origin/main`) followed by a merge into your current branch. When your branch has not diverged, it is a fast-forward. When both sides have new commits, git stops and asks you to choose, unless your configuration already does: `--no-rebase` merges. With `--rebase` git replays your local commits on top of the fetched ones instead of creating a merge commit, giving a straight history. `git fetch` alone is safe: it updates `origin/*` and leaves your files alone.",
     "line": 1
    }
   ],
@@ -894,6 +894,10 @@
    {
     "f": "--rebase",
     "d": "Replay local commits on top of the remote ones instead of merging."
+   },
+   {
+    "f": "--no-rebase",
+    "d": "Merge, also when both sides have new commits."
    }
   ],
   "examples": [
