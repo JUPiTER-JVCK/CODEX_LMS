@@ -124,7 +124,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "macOS ships the BSD versions of these programs. Most options in this chapter work on Linux too, but a few differ: `sed -i` needs an empty suffix argument (`sed -i '' ...`), `grep -P` does not exist, `cut` cannot split on a multi-character delimiter, and `awk` is the minimalist \"one true awk\", which lacks GNU extras such as `gensub`, `asort` and `strftime`. Everything below is written for the macOS versions. If you install GNU tools with Homebrew they appear with a `g` prefix (`gsed`, `gawk`, `ggrep`) so that they never shadow the system ones.",
+     "text": "macOS ships the BSD versions of these programs. Most options in this chapter work on Linux too, but a few differ: `sed -i` needs an empty suffix argument (`sed -i '' ...`), `grep -P` does not exist, and `awk` is the minimalist \"one true awk\", which lacks GNU extras such as `gensub`, `asort` and `strftime`. `cut` accepts only a single character as its delimiter on both systems. Everything below is written for the macOS versions. If you install GNU tools with Homebrew they appear with a `g` prefix (`gsed`, `gawk`, `ggrep`) so that they never shadow the system ones.",
      "line": 1
     }
    ],
