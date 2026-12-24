@@ -1,0 +1,124 @@
+{
+ "unit": "U01",
+ "chapters": [
+  "welcome",
+  "setup"
+ ],
+ "base": "38f610a",
+ "ledger": "docs/restructure/notes/U01.csv, 14 rows. With them check --phase 4 says that nothing is missing.",
+ "follow": [
+  {
+   "file": "src/ws-9-art-e.js",
+   "old": "'in this order, in about 75 minutes'",
+   "new": "'in this order, in about 80 minutes'",
+   "why": "The opening picture of setup names the study time, which is 80 minutes now."
+  }
+ ],
+ "errata": {
+  "E034": "not fixed, the box is locked. Counted again: 105 lines in copyable sh blocks have a trailing comment, 47 of them in fixes. Words proposed under locked.",
+  "E035": "fixed. Counted in the 190 checkpoints of the built sources: 1 has two questions, 186 have three to eight, 2 have nine, 1 has ten.",
+  "E036": "fixed. Source: github.com/apple-oss-distributions/files, private/etc/Makefile, line 31, installs an empty /etc/hosts.equiv beside hosts. The transcript did not come from the simulator as the row says: the simulator has neither file and answers 'no matches found'.",
+  "E037": "fixed. Searched in the sources: bat stands only in setup, in the same install line in system, and in one sentence of itp-binary about iTERMiNAL.",
+  "E039": "fixed. The Lab Kit of the built page was run in zsh 5.9 with a home folder of its own: options and variables are the same before and after, the function is gone, pwd prints ~/lab.",
+  "E045": "followed: the table in welcome/errors says 'Usually a macOS protection' now, as files does since Gate 4.",
+  "E038": "not in these chapters any more (py-start/practice)."
+ },
+ "errata_new": [
+  {
+   "chapter": "setup",
+   "place": "lab and tour",
+   "status": "fixed",
+   "text": "The Lab Kit and the simulator also create the folder sec with seven files. The drawing of ~/lab and three listings did not show it. Proven: kit run in zsh, listings taken from the simulator."
+  },
+  {
+   "chapter": "setup",
+   "place": "lab/what-the-kit-actually-does",
+   "status": "fixed",
+   "text": "'about 300 lines': the script has 517, and the box above the text prints that number."
+  },
+  {
+   "chapter": "files",
+   "place": "recipes and find",
+   "status": "not fixed, approved pilot chapter",
+   "text": "Because of the folder sec: 'find . -type f | wc -l' gives 21, not 14; 'find . -type f -size +1k' also lists sec/auth.txt, sec/dns.txt and sec/zone.txt; 'find . -type f -exec wc -c {} + | sort -rn | head -4' gives 32470 total, access.log, sec/auth.txt, sec/dns.txt. Run in the simulator."
+  },
+  {
+   "chapter": "zsh-basics",
+   "place": "the globs transcript, print -l *(/)",
+   "status": "not fixed, belongs to U02",
+   "text": "Prints data and sec, not data alone. The kit creates both folders."
+  },
+  {
+   "chapter": "data/book.json",
+   "place": "fixture README.txt of the lab",
+   "status": "not fixed, shared file",
+   "text": "The list in ~/lab/README.txt, which setup/tour prints, does not name the folder sec."
+  },
+  {
+   "chapter": "setup",
+   "place": "terminal, table of shortcuts, Cmd+D",
+   "status": "not fixed",
+   "text": "'Split the pane | Two shells side by side'. In Apple's Terminal both panes show the same shell; the split lets you scroll back in one while typing in the other. A web search gave an O'Reilly book and an answer on Apple Discussions that say so, but neither page could be opened, and Apple's list of shortcuts only says 'Split window into two panes'. Needs one look at a Mac."
+  }
+ ],
+ "locked": [
+  {
+   "errata": "E034",
+   "chapter": "welcome/legend",
+   "title": "Comments and pasted text",
+   "old": "The copyable blocks in this book avoid trailing comments for that reason.",
+   "new": "Some copyable blocks in this book have such a comment at the end of a line. Run `setopt INTERACTIVE_COMMENTS` once in the window before you paste them, or leave the comment out.",
+   "why": "105 lines in copyable sh blocks have a trailing comment. Tried in an interactive zsh 5.9: 'echo a # b' prints 'a # b' before the option is set and 'a' after it.",
+   "other_way": "Take the comments out of the 105 lines, or let the Copy button leave them out; then the old sentence is true."
+  }
+ ],
+ "later": [
+  [
+   "welcome has no section 'See it for real'. As an orientation chapter it may not need one.",
+   "U01"
+  ],
+  [
+   "setup has no section 'See it for real'. The whole chapter happens on the reader's Mac.",
+   "U01"
+  ],
+  [
+   "welcome/map: the tip 'Short on time?' could give two or three short paths by aim. The one path leaves out zsh-basics, which explains wildcards and quoting.",
+   "audit U01"
+  ],
+  [
+   "welcome/legend explains sixteen kinds of elements in one table before the reader has seen most of them. Fewer rows, with the rest where each kind first appears, would shorten the way to setup.",
+   "audit U01"
+  ],
+  [
+   "setup/lab: the box 'Do not create ~/lab yourself' stands in setup/pycharm and would do its work better directly before the Lab Kit.",
+   "audit U01"
+  ]
+ ],
+ "placements": [],
+ "redirects": {},
+ "terms": [],
+ "facts": {
+  "welcome/legend": "Four, three: E035. #setup/lab, ~/lab, not, only: the transcript uses a folder that setup creates; the second not is in the old sentence on sockets, which has an explanation in brackets now.",
+  "welcome/map": "#setup, #code-hello, ten: the short path names its chapters and says what it leaves out.",
+  "welcome/errors": "#pipes/control instead of 'the next chapters'; * explains the word wildcard.",
+  "welcome/rules": "rm /etc/hosts, two, rm, /etc/hosts.equiv, not, only: E036. *.log, $SHELL: examples for wildcard and variable.",
+  "welcome/practice": "The hint on pipes (run: prints 3) and the hint that names > and >>.",
+  "setup (opening)": "#welcome, two: the opening starts from the end of welcome.",
+  "setup/brew": "All flags come from two additions: what PATH is, and the paragraph that teaches brew install before its card. Everything in it stands in the card.",
+  "setup/shelf": "#files: E037. The others explain && and || in the loop.",
+  "setup/lab": "sec and 500: see errata_new. before: read the kit before pasting.",
+  "setup/myvalues": "awk was counted among the four commands of the probe; it is the fifth.",
+  "setup/tour": "sec in the listings: see errata_new.",
+  "shorter_sections": "No section lost 10% of its words."
+ },
+ "not_run": [
+  "Nothing was run on a Mac: no macOS here. The Terminal menus, the PyCharm steps, xcode-select and Homebrew itself were not tried; their text is unchanged.",
+  "python3.12 tools/add_v3_updates.py (the lead's: the hours in welcome/needs)",
+  "npm test",
+  "test/links.py in the browser"
+ ],
+ "questions": [
+  "E034: which way, new words for the box or no comments in the blocks?",
+  "setup/terminal, Cmd+D: can Gotti look at it on his Mac?"
+ ]
+}
