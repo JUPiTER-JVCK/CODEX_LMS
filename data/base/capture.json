@@ -30,7 +30,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "[HTTP/2, QUIC and HTTP/3](#webproto) ended with the protocols themselves. A packet capture shows what actually crossed the wire, byte for byte, including the parts no higher-level tool summarises: the SYN that never got an answer, the DNS query that fired twice, the retransmission that explains why a page took four seconds. When a network problem resists every higher-level tool, a capture settles the argument. In this chapter you will capture the traffic of your own Mac, read it, save it, and filter it down to exactly the packets that matter.",
+   "text": "[HTTP/2, QUIC and HTTP/3](#webproto) ended with the protocols themselves. Every tool so far reported what a program saw: `curl` told you the status code, `ping` told you the round trip, `nc` told you whether a port answered. A packet capture shows what actually crossed the wire, byte for byte, including the parts no higher-level tool summarises: the SYN that never got an answer, the DNS query that fired twice, the retransmission that explains why a page took four seconds. When a network problem resists every higher-level tool, a capture settles the argument. In this chapter you will capture the traffic of your own Mac, read it, save it, and filter it down to exactly the packets that matter.",
    "line": 14
   },
   {

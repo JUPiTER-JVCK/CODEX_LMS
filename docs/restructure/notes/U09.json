@@ -56,30 +56,35 @@
  ],
  "facts": {
   "capture": [
-   "opening now links #webproto, the chapter before capture",
-   "first: two became three, E118",
-   "arp: few minutes became 20 minutes, E119",
-   "files: SSH explained with a link to #ssh; P03 title corrected",
-   "practice: analyse is British spelling; the exercise id stays capture-ex-save-then-analyze-without-root",
-   "needs and summary are new chapter fields"
+   "opening: curl, ping and nc stay. The nmap port-state sentence was already false after C5; the opening now follows webproto.",
+   "opening: new link #webproto, and HTTP/2 and HTTP/3, because that is the chapter that ends just before capture.",
+   "first: missing two, new three. E118: the same section said Use two tabs and then In tab three.",
+   "arp: new 20 minutes. E119: sysctl net.link.ether.inet.max_age is 1200 seconds.",
+   "files: new link #ssh. The half-sentence names the later chapter; the SSH session is still excluded.",
+   "goals: analyse is British spelling. The exercise id stays capture-ex-save-then-analyze-without-root.",
+   "needs and summary are new chapter fields. Limiting words in the locked warn boxes are unchanged."
   ],
   "wireshark": [
-   "case-scan: new link #nmap/scans",
-   "case-cleartext: Secure and HttpOnly explained, link #cookies",
-   "tls: Safari, Firefox and Chrome are E121; the HTTPS server is labelled a recording until crypto-pki",
-   "practice: sudo tshark gone, E120; netwatch DNS rule is E030",
-   "colours and analyser are British spelling",
-   "needs and summary are new chapter fields"
+   "case-cleartext: new link #cookies. Secure and HttpOnly are named and pointed at the chapter that treats them.",
+   "case-cleartext: new only, from the added sentence on those two attributes.",
+   "case-scan: new link #nmap/scans, the home of the SYN scan.",
+   "tls: new not. E121: Safari does not write SSLKEYLOGFILE.",
+   "practice: missing file tls.pcap was one of three names, the chown line removed for E120. The solution still writes and reads tls.pcap, and now lists it with ls -l.",
+   "practice: missing sudo tshark and chown, E120. ChmodBPF is the reason capture works without root.",
+   "practice: new suspicious(), names, 18%, 16 and two/four from E030. The DNS names in test/pcaps/exfil.pcap were counted.",
+   "setup and window: colours and analyser are British spelling. Card id cmd-tshark stays.",
+   "needs and summary are new chapter fields."
   ],
   "nmap": [
-   "defender heading retitled; id stays defender",
-   "mistakes is the old list from recipes",
-   "sim moved before real",
-   "recipes: baseline.sh uses ndiff exit status, E029; new commands rc and the numbers 0 and 1",
-   "real: sudo nmap -sn and ports 80 and 443, E122",
-   "cmd-nmap anatomy moved onto sudo nmap -sn {{subnet}}, E349",
-   "firewalls: stateful explained in the same sentence",
-   "needs and summary are new chapter fields"
+   "recipes: the mistakes list moved to mistakes, so the section facts moved with it.",
+   "recipes: old ndiff latest.xml \"$stamp.xml\" and the [ -s \"$stamp.diff\" ] lines are gone. E029: ndiff of two scans with the same ports exited 0 and still wrote a 202-byte file, so [ -s ] never deleted it.",
+   "recipes: new commands rc, ndiff, and the numbers 0 and 1. zsh cannot assign to status, so the script uses rc. The file is kept only when ndiff exits 1.",
+   "real: missing nmap -sn 192.168.1.0/24. E122: unprivileged Unix nmap discovers hosts by connecting to 80 and 443; ARP needs privilege. The step is now sudo nmap -sn.",
+   "real: new 80 and 443, the unprivileged probes named in the sentence after the command.",
+   "phases: cmd-nmap anatomy moved onto sudo nmap -sn {{subnet}}, E349. The tokens are unchanged.",
+   "mistakes: the section is new. Its list is the old list from recipes; the limiting words only, never and not moved with it.",
+   "firewalls: stateful is explained in the same sentence.",
+   "needs and summary are new chapter fields."
   ]
  },
  "questions": [
