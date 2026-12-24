@@ -96,13 +96,13 @@ blocks = [
     '''),
     CALLOUT('note', 'Three dots depend on the command', 'For `git diff` the three-dot form compares a merge base with the second tip. For `git log` it selects commits reachable from either tip but outside their common history. If your base lives in the original project, substitute `upstream/main`.'),
     H3('Put a project of your own on GitHub', 'own-repository'),
-    P('Create an account at github.com and turn on two-factor authentication. Then install GitHub’s command-line tool and sign in. `gh auth login` asks how Git should connect (HTTPS or SSH) and finishes in your browser.'),
+    P('Create an account at github.com and turn on two-factor authentication. Then install GitHub’s command-line tool and sign in. `gh auth login` asks a few questions: choose GitHub.com, then HTTPS or SSH for how Git should connect, say yes if it offers to let Git use this sign-in, and pick the web browser to finish.'),
     SH('''
     brew install gh
     gh auth login
     gh auth status
     '''),
-    P('Now go to a project folder that already has at least one commit, and create the repository from it. `--private` keeps it to you, `--source=.` takes the folder you are in, and `--push` sends your commits. Replace `journal` with a name of your own.'),
+    P('Now go to a project folder that already has at least one commit, and create the repository from it. `git remote -v` must not list `origin` yet. In `~/lab/hello-repo` it does, and points at the folder on your disk, so rename that one first with `git remote rename origin local`. `--private` keeps the new repository to you, `--source=.` takes the folder you are in, and `--push` sends the commits of the branch you are on. Replace `journal` with a name of your own.'),
     SH('''
     gh repo create journal --private --source=. --remote=origin --push
     git remote -v

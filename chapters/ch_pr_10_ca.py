@@ -67,7 +67,7 @@ blocks = [
             print(f"life {name:7} outage {outage:3} min: {'nobody notices' if ok else 'services stop'}")
     '''),
     P('With one hour the authority may be out of order for no longer than about a third of that time. If your authority is a small computer under the desk, a life of one day is the better choice. The number is a decision between two dangers, and now you can calculate it.'),
-    P('The new certificate comes into force without a restart. The program loads it into the same TLS context, new connections use it, and those that are open are not disturbed. The key is replaced each time as well, and it never leaves the folder of the service.'),
+    P('The new certificate comes into force without a restart. The program loads it into a new TLS context, new connections use that one, and those that are open are not disturbed. A context that is in use is never loaded again, because a handshake in another thread could meet it half loaded. The key is replaced each time as well, and it never leaves the folder of the service.'),
     H2('Test the refusals', 'tests'),
     P('That the shop gets its apples is quickly tested. What matters is everything that must **not** work.'),
     TERM('''

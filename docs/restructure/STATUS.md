@@ -12,7 +12,7 @@
 On 24 December 2026 Gotti asked for the best option for quality on every open decision. What was decided, and done in the pull request of wave 3:
 
 - `github` now says how a project gets onto GitHub (`github/own-repository`).
-- `welcome` shows ten minutes again. It is an orientation chapter, which rule 6 exempts.
+- `welcome` keeps the 75 minutes of the formula. Ten would not be true: it has six exercises and a checkpoint.
 - The lab `aigguf` is back in `ai-inference`, beside `llmfit`, so that nothing of it is lost. It has a 4-billion setting now (E362).
 - E094, E333 and E334 are fixed.
 - The new errata of wave 2 are numbered E349 to E355, because PR 55 uses E340 to E348. New errors of wave 3 start at E360.
@@ -23,6 +23,7 @@ For Phase 4: rename `node` to "Node.js Fundamentals". Say how to install Docker 
 
 Still open:
 
+- `tools/restructure.py check` does not notice a checkpoint question lost from a chapter that is split, so compare the questions by their text.
 - `websites-before.txt` does not exist yet. It needs a normal computer and the old book: `git switch backup/pre-restructure`, then `python3.12 tools/chapters.py && python3.12 test/links.py --static --outside`. The output belongs in `docs/restructure/websites-before.txt` on `restructure/v2`.
 
 ## Where Phase 2 differs from the text of the plan

@@ -712,7 +712,7 @@ ae5459b3d976,paragraph,ai-foundations/contextual-meaning,ai-transformer/why-stac
 142c23e5c6de,paragraph,ai-foundations/retrieval,ai-rag/evaluate,merged,"C12: the three separate scores went to evaluate, the link to the paper to pipeline"
 d8ee98b0137b,paragraph,ai-foundations/gguf,ai-inference/gguf,merged,C12: quantisation is explained in quantise and the multiplication in fit; the overhead and what needs memory beside the weights stay
 a59fde49ff3f,paragraph,ai-foundations/gguf,ai-inference/phases,merged,"C12: prefill and decode are explained in phases, the reuse of keys and values in cache"
-25f18c1ca619,paragraph,ai-foundations/gguf,ai-inference/account-for-the-first-token-and-the-thousandth,merged,"C12: the same numbers and the same question, without the lab aigguf"
+25f18c1ca619,paragraph,ai-foundations/gguf,ai-inference/account-for-the-first-token-and-the-thousandth,merged,"C12: the same numbers and the same question, with the lab aigguf"
 919da841f808,paragraph,ai-foundations/gguf,ai-inference/where-precision-goes,merged,C12: same paragraph with one sentence that ties it to quantise
 6836e90f4882,paragraph,ai-foundations/gguf,ai-inference/where-precision-goes,merged,C12: a scale for every block is said in quantise; the rest stays
 ai-foundations-check,checkpoint,ai-foundations/practice,ai-foundations/practice,changed,C12: the questions on GGUF and on runtime memory went to aiinf-check
@@ -841,3 +841,7 @@ d9ffeb7f081e,paragraph,ai-foundations/predict,ai-foundations/predict,merged,"N5:
 1b3281df9e70,code,thinking/git,github/git,merged,"E333: the same commands with ""Your Name"" for the placeholder, which showed a file name (24 December 2026)"
 044b3883a87e,code,hack-web/uploads,hack-web/uploads,merged,E094: the same drawing; its last line says one parser and no longer a decision from the bytes (24 December 2026)
 43c07f0a68a4,lab,pr-ca,pr-ca,merged,"E334: the same project files; identity.py loads each TLS context once (24 December 2026)"
+59d2db94a12b,paragraph,welcome,welcome,merged,"Same opening; ""ten minutes that save hours later"" has lost the number, which the study time no longer matches"
+193b5f86ee53,paragraph,thinking/git,github/git,merged,"E333: the same sentence, and it now says to put your own name (24 December 2026)"
+aiinf-project,project,ai-inference/practice,ai-inference/practice,changed,"E362: the prediction uses the memory lab, which has the 4-billion setting, and says how to get from size to speed (24 December 2026)"
+1f713767f11a,paragraph,pr-ca/renew,pr-ca/renew,merged,"E334: the same explanation; the certificate goes into a new context (24 December 2026)"

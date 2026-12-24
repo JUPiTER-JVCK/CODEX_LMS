@@ -83,8 +83,8 @@ class Trust(unittest.TestCase):
         context = forged.client_context()
         with self.assertRaisesRegex(OSError, "CERTIFICATE_VERIFY_FAILED"):
             self.ask(context)                                        # the forger does not believe the stock ...
-        context.load_verify_locations(self.a.folder / "root.pem")
-        with self.assertRaises(OSError):
+        context.newest.load_verify_locations(self.a.folder / "root.pem")
+        with self.assertRaisesRegex(OSError, "(?i)unknown.ca"):
             self.ask(context)                                        # ... and the stock does not believe the forger
 
     def test_an_invitation_works_once_and_not_for_ever(self):

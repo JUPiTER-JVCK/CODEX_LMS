@@ -58,8 +58,9 @@ blocks = [
     for length in (2048, 4096, 8192):
         print(length, per_token * length // 2**20, "MiB")
     ''', '2048 256 MiB\n4096 512 MiB\n8192 1024 MiB'),
+    P('The first factor of two counts keys and values. The last counts bytes per stored number.'),
     WIDGET('aigguf'),
-    P('The first factor of two counts keys and values. The last counts bytes per stored number. In the lab above, set 7 billion weights, 4 bits and 4,096 tokens of context, and enter the memory your machine has free. The raw weights need 3.5 billion bytes, about 3.26 GiB, and this cache adds 0.50 GiB. Let two independent chats share the weights. Which of the two numbers doubles?'),
+    P('In the lab above, set 7 billion weights, 4 bits and 4,096 tokens of context, and enter the memory your machine has free. The raw weights need 3.5 billion bytes, about 3.26 GiB, and this cache adds 0.50 GiB. Let two independent chats share the weights. Which of the two numbers doubles?'),
     H2('Fewer bits', 'quantise'),
     P('Weights are trained with 16 bits. Rounded to 4 bits they take a quarter of the space and, by the rule from the beginning, can be read four times as fast. What does the rounding cost? Each small group of weights gets its own scale, and each weight is stored as one of sixteen steps on it.'),
     LAB('quantize', 'Go from 8 bits to 4 and then to 2, and watch the arrows from each weight to its nearest step grow. Then add the outlier: one large weight stretches the scale, and all the small ones collapse to zero.'),
@@ -172,7 +173,7 @@ blocks = [
           Q('What does GGUF contain?', [('Metadata and tensors', True), ('A complete training corpus', False)], 'The weights and metadata support inference.'),
           Q('Why can runtime memory exceed the weight file size?', [('The runtime and KV cache need memory', True), ('File size equals peak RAM', False)], 'The KV cache grows with the context.')),
     PROJECT('aiinf-project', 'Measure your own machine', 'basics', 45, ['measurement', 'local models', 'estimation'],
-            H3('Predict'), P('Look up the memory bandwidth of your Mac (System Information names the chip, Apple’s specification page the bandwidth). Use the lab to predict the speed limit for a 4-billion-weight model in 4 bits.'),
+            H3('Predict'), P('Look up the memory bandwidth of your Mac (System Information names the chip, Apple’s specification page the bandwidth). In the memory lab under the cache calculation, set 4 billion weights and 4 bits, and divide your bandwidth by the size of the weights to predict the speed limit: 1.86 GiB is 2 billion bytes, so 100 GB/s allows 50 tokens per second.'),
             H3('Measure'), P('Run the model with the command below, once with a short prompt and once with a page of text pasted in. Note the prompt evaluation rate and the evaluation rate.'),
             H3('Explain'), P('Compute measured speed divided by limit. Between 50% and 90% is normal. Repeat with the model in 8 bits, and check whether the speed changes by the ratio of the file sizes.')),
     PROJECT('ai-foundations-project', 'Choose a model for a local budget', 'core', 45, ['tokenisation', 'quantisation', 'licences'],

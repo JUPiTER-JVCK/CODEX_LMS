@@ -25,7 +25,7 @@
  },
  {
   "t": "p",
-  "text": "Tell git who you are once. These values go into every commit you make:",
+  "text": "Tell git who you are once, with your own name in place of `Your Name`. These values go into every commit you make:",
   "line": 456
  },
  {

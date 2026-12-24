@@ -135,6 +135,12 @@ def pair(lab, _):
     output(lab, '2 outstanding')
 
 
+def gguf(lab, _):
+    lab.get_by_label('Parameters, billions').select_option('13')
+    lab.get_by_label('Bits per weight').select_option('16')
+    output(lab, 'Exceeds the stated memory budget', '24.21 GiB')
+
+
 def trials(lab, _):
     output(lab, '3/4 tasks pass')
     lab.get_by_label('Passing rule').select_option('Every trial')
@@ -147,7 +153,7 @@ if __name__ == '__main__':
     run([('ai-foundations','aipredict',predict),
          ('ai-transformer','aiattention',attention), ('ai-foundations','aisample',sample),
          ('ai-apis','aibytes',stream_bytes), ('ai-agents','aipair',pair), ('ai-evals','aieval',trials),
-         ('ai-foundations','aitokens',tokens),
+         ('ai-foundations','aitokens',tokens), ('ai-inference','aigguf',gguf),
          ('ai-apis','aissee',sse), ('ai-apis','aigateway',gateway),
          ('ai-agents','ailoop',loop), ('ai-agents','aihookmcp',hooks),
          ('ai-systems','aiorch',orchestrate), ('ai-systems','aiharness',harness)], parity)

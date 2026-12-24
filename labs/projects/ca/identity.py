@@ -71,9 +71,8 @@ class Identity:
 
     def server_context(self):
         """For answering: nobody gets in without a certificate from our authority."""
-        def make(kind=ssl.SSLContext):
-            c = kind(ssl.PROTOCOL_TLS_SERVER)
-            c.load_verify_locations(cafile=self.root)
+        def make():
+            c = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH, cafile=self.root)
             c.verify_mode = ssl.CERT_REQUIRED
             return self.ready(c)
         outer = make()
@@ -104,3 +103,6 @@ class Newest(ssl.SSLContext):
 
     def wrap_socket(self, sock, *args, **kwargs):
         return self.newest.wrap_socket(sock, *args, **kwargs)
+
+    def wrap_bio(self, *args, **kwargs):
+        return self.newest.wrap_bio(*args, **kwargs)
