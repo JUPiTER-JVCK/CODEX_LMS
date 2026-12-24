@@ -130,7 +130,7 @@ blocks = [
     tm.process()                       # python3 shop.py --dfd | dot -Tpng -o shop.png
     '''),
     P('The [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/) fits on one page. The [OWASP cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) has a compact procedure.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Your drawing shows where data crosses from one place to another. Next: [Network Security Fundamentals](#netsec) puts the first controls on those lines. After it, [Identity](#sec-identity) is the answer to the first letter.'),
 ]
 

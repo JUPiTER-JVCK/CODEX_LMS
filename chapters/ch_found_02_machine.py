@@ -206,7 +206,7 @@ blocks = [
     clang -O2 -c add.c && objdump -d add.o
     '''),
     P('On an Apple chip you will find two instructions, `add w0, w1, w0` and `ret`. If you want to build a whole computer from NAND gates up to its operating system, the free course [Nand to Tetris](https://www.nand2tetris.org/) is the best there is. The visual [6502 simulator](http://www.visual6502.org/) shows a real processor from 1975 at work, every transistor of it.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('You have built a computer out of switches, but only as an idea. Next: [Hardware](#hardware) turns to the physical parts, the ones you can hold in your hand.'),
 ]
 

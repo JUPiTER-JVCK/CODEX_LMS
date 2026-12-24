@@ -384,7 +384,7 @@ So look for something the budget left out: the sensor’s antenna is probably fa
           Q('You lower the gain by 10 dB and a mystery signal drops by 30 dB. What was it?', [('A weak but real station', False), ('Probably a product of overload in the receiver', True), ('An encrypted signal', False)], 'A real signal follows the gain. Intermodulation falls faster.'),
           Q('Your sniffer hears laptop A and never laptop B. What does that show about B?', [('It is switched off', False), ('Only that the sniffer did not hear it from there', True), ('It uses another password', False)], 'A capture is the view from one position.')),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can now estimate whether a signal *should* be there, which turns “I hear nothing” from a mystery into a question with a number in it. To answer it you need an instrument that shows the wave itself. Next: [SDR Fundamentals: RTL-SDR V3 and IQ Samples](#sdr-basics) turns a cheap television receiver into one.'''),
 ]
 

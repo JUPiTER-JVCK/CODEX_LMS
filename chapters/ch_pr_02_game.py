@@ -95,7 +95,7 @@ blocks = [
           Q('Why does the game advance in fixed portions of 1/60 s?', [('So that it behaves the same on every screen', True), ('Because browsers cannot do otherwise', False)], 'Drawing may happen at any rate. The rules must not notice.'),
           Q('Why are the random numbers in the tests not random?', [('So that a failure can be repeated', True), ('Because random numbers are slow', False)], 'A test that fails only sometimes is nearly worthless.'),
           Q('What is gained by collecting events in a list?', [('The rules stay free of sound and pictures and can be tested', True), ('It saves memory', False)], 'And you can add effects without touching the rules.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The best free book on what comes next is [Game Programming Patterns](https://gameprogrammingpatterns.com/) by Robert Nystrom. The documentation of the [Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) lists every command. Next project: [A DNS Server That Says No](#pr-dns).'),
 ]
 

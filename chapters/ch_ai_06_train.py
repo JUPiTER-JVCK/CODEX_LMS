@@ -188,7 +188,7 @@ blocks = [
             H3('Compare honestly'), P('Write the rule as a Python function with a regular expression, and as a prompt with three examples for a larger model. Make one table: right answers, time per answer, hours of work. Which one would you put into production?')),
     H2('See it for real: keep reading', 'real'),
     P('The versions used here were trl 1.20, peft 0.22 and transformers 5.27. On Apple silicon, [MLX LM](https://github.com/ml-explore/mlx-lm) does the same faster, with `mlx_lm.lora --train`. The [LoRA paper](https://arxiv.org/abs/2106.09685) is short and readable, and so is the one on [DPO](https://arxiv.org/abs/2305.18290).'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('You have a model that does what you want. Does it fit on your computer, and how fast does it answer? Next: [Running Models: Memory, Speed and Cost](#ai-inference) lets you predict both before you download anything.'),
 ]
 

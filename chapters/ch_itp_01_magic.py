@@ -116,7 +116,7 @@ blocks = [
     SH("python3 -c \"import zlib,struct;d=open('scan.png','rb').read();print(hex(struct.unpack('>I',d[29:33])[0]),hex(zlib.crc32(d[12:29])))\""),
     SH('iconv -f UTF-16 -t UTF-8 README'),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [P02: Why does this HTTPS connection fail?](#itp-cert) reads another kind of file with structure, a certificate, and asks why a client refuses it. For the formats themselves, [File Formats](#formats) goes deeper into PNG, ZIP and the rest.'''),
 ]
 

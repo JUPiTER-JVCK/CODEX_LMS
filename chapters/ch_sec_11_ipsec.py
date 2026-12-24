@@ -434,7 +434,7 @@ blocks += [
     SH("isakmp || esp"),
     P("Open the capture, put that in the filter bar and select an ESP packet: the payload is encrypted, so the size and timing are all that is visible."),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say what ESP, AH and IKE each do; draw transport-mode and tunnel-mode packets and calculate ESP overhead and the inner MTU; walk through the IKEv2 exchange; explain the anti-replay window, NAT traversal and why a tunnel can be up and still carry nothing; and configure, read and troubleshoot a strongSwan tunnel with safe algorithms."),
     P("You now have the tools of protection in transit, from ciphers and certificates to TLS and IPsec. They hide what is said. Somebody on the path still sees who talks to whom, and when. Next: [Private Messages and Hidden Paths](#sec-privacy) hides that as well. Later, Defensive Security turns to the systems at the two ends, and [Threat Modelling](#sec-threat) asks what is worth protecting before you build. The Ethical Hacking part then turns around and asks how protections like these are attacked, with permission and in a lab of your own. Several of its chapters point back here: [OSINT](#hack-osint) reads Certificate Transparency logs, and [Spoofing and Man-in-the-Middle](#hack-spoof) checks what TLS does and does not hide from someone on the path."),
 ]

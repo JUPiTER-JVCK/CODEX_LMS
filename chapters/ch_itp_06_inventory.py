@@ -117,7 +117,7 @@ blocks = [
     SH('/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate'),
     SH('dns-sd -B _ssh._tcp local.   # Ctrl-C to stop'),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [P07: How do I reach the machine I cannot reach?](#itp-tunnels) is the other side of this project: getting to a service on purpose, through one well-guarded door. For scanning from the outside, see [Scanning with Nmap](#nmap); for the checklist this inventory feeds, [Defending Your Mac and Servers](#defend).'''),
 ]
 

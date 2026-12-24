@@ -121,7 +121,7 @@ blocks = [
     SH("python3 -c \"print('xn--pyroll-example-vtl'.encode().decode('idna'))\""),
     SH("echo 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9' | base64 -d; echo"),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [P06: What is listening, and who can reach it?](#itp-inventory) turns from what arrives to what you expose. For more on mail authentication see [Spoofing](#hack-spoof); for the encodings, [Cryptography Foundations](#crypto).'''),
 ]
 

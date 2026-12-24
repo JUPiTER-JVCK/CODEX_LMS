@@ -146,7 +146,7 @@ blocks = [
     SH('./lab.sh logs bastion     # “Accepted publickey for lab … ED25519 SHA256:…” for every hop'),
     SH('./lab.sh down'),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''For SSH from the ground up, see [Remote Access with SSH](#ssh); for VPNs and other tunnels, [VPNs and Tunnels](#vpn); for what an attacker does with a foothold on a bastion, [SSH, Attack, Pivot, Defend](#hack-ssh). Next: [P08: Make the terminal do the boring part](#itp-api) drives iTERMiNAL itself from a script.'''),
 ]
 

@@ -213,7 +213,7 @@ blocks = [
     print(clean.groupby("site")["milliseconds"].agg(["count", "median", "std"]))
     '''),
     P('''Pandas and Polars provide column-oriented filtering and grouping. NumPy provides numeric arrays and vectorised operations. The browser runs the equivalent small calculation with statistics and ordinary rows. In Jupyter, run the notebook from a fresh kernel in order and pin the environment. Export a script for unattended processing.'''),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Probability and Statistics](#stats) shows how far you can trust a number that comes from a sample. Then [Data Mining](#datamining) looks for patterns. Review [CSV](#csv) and [SQL](#sql) for data preparation.'),
 ]
 

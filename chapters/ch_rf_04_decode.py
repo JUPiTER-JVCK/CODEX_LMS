@@ -433,7 +433,7 @@ blocks = [
           Q('A frame format mixes the aircraft address into the check value. What can a receiver say about one such frame alone?', [('It is intact', False), ('Very little: any random pattern gives some address', True), ('It is encrypted', False)], 'The address must be confirmed by another frame.'),
           Q('Five peaks move by 8 kHz. Why does a constant receiver error not explain it?', [('It would move all five equally', True), ('Receivers have no error', False), ('8 kHz is too small to see', False)], 'A constant offset cancels when you subtract.')),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You have turned samples into fields and fields into cautious claims. From here on a chip does the receiving and hands you finished frames. Next: [Wi-Fi: 802.11 and Its Security](#wifi) begins with the network you use every day, and asks who may join it and what protects the data in the air.'''),
 ]
 

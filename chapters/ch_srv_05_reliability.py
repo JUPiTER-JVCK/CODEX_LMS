@@ -157,7 +157,7 @@ blocks = [
     hey -z 10s -c 50 http://127.0.0.1:8000/                  # 10 seconds with 50 clients at a time
     '''),
     P('Look at the histogram and at the line for 99%, not at the average. Only test systems that belong to you: a load test against somebody else’s server is an attack. Google’s [Site Reliability Engineering](https://sre.google/books/) books are free to read. The chapters on overload and on alerting are the best that has been written about them. AWS explains [timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) from experience.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('In this chapter you chose every limit and every alarm yourself. Next: [Machine Learning Fundamentals](#ml) lets a program find its rule in examples, and then asks how far you can trust it.'),
 ]
 

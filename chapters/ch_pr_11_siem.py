@@ -91,7 +91,7 @@ blocks = [
           Q('Why does the rule for scans count different doors and not attempts?', [('Because the monitoring makes many attempts on few doors', True), ('Because attempts are not recorded', False)], 'You saw both next to each other.'),
           Q('You exclude port 123 from the rule for regular callers. What is the price?', [('An attacker who uses this port is not noticed', True), ('None', False)], 'So write down the exception, and check from time to time who uses it.'),
           Q('A rule has raised no alarm for six months. What does that mean?', [('Nothing, as long as you do not test it', True), ('The network is safe', False)], 'Perhaps the logs have not arrived since April.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The [documentation of Zeek](https://docs.zeek.org/) explains every column, above all `conn_state` and `history`. Recordings of real infections for practice are collected at [malware-traffic-analysis.net](https://www.malware-traffic-analysis.net/), with exercises and solutions. Next project: [Draw a File](#pr-poster).'),
 ]
 

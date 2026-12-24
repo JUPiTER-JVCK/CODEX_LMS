@@ -110,7 +110,7 @@ blocks = [
           Q('At home the page works, on GitHub Pages the style sheet is missing. What do you suspect?', [('A link that begins with `/`', True), ('GitHub does not support style sheets', False)], 'The page is in a subfolder there.'),
           Q('Why does only one job get the right to publish?', [('So that a compromised building block in the other job cannot do any harm', True), ('Because it is faster', False)], 'As few rights as possible, for as short a time as possible.'),
           Q('Why is the checked folder uploaded instead of building again for publishing?', [('Otherwise something other than what was checked might be published', True), ('To save electricity', False)], 'Between two builds something can change.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('GitHub describes publishing with your own workflow [here](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), and the [documentation of Playwright](https://playwright.dev/python/docs/intro) shows what else a test in the browser can do. That was the last build project. What is left is to join the tools of several chapters into one. Next: [Capstone: netkit](#capstone) makes a single command of them, tested and ready to install.'),
 ]
 

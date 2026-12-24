@@ -398,7 +398,7 @@ grep -iE 'content-security-policy|x-frame-options|strict-transport-security' /tm
     P("Each line is one defence: HSTS (stay on HTTPS), CSP (which scripts may run), `X-Frame-Options` (clickjacking), `nosniff` and the cookie flags. Try a few sites and notice which are missing. In the browser, the **Network** and **Console** tabs show CSP violations as they happen."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [Privilege Escalation](#hack-priv). Every attack so far answered "how do I get access"; the next chapter answers the question that follows it: once you have some access, what can you reach from there, and what should never have been reachable in the first place.'''),
 ]
 

@@ -203,7 +203,7 @@ blocks = [
     '''),
     P('(A few columns of the table are left out.) Two seconds without a leader, one election, and nothing that was confirmed is lost. That is the whole promise of consensus in three lines.'),
     P('The [Raft page](https://raft.github.io/) has a simulation and the paper, which was written with the declared aim of being understandable. [Jepsen](https://jepsen.io/analyses) pulls the plug on well-known databases and reports what they promised and what they kept. The standard book is *Designing Data-Intensive Applications* by Martin Kleppmann and Chris Riccomini.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Reliability](#reliability), how to keep all of this running.'),
 ]
 

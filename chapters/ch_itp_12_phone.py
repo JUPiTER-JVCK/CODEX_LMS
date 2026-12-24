@@ -174,7 +174,7 @@ blocks = [
     '''),
     P('''Apple seconds since 2001, with fractions. In Chrome the file is called `History`, and `last_visit_time` counts microseconds from 1601. Delete the folder afterwards.'''),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''The [description of the file format](https://www.sqlite.org/fileformat2.html) is one of the best specifications there are, and the lab above is written from it. For real cases there are free tools such as [iLEAPP and ALEAPP](https://github.com/abrignoni/iLEAPP), which know hundreds of app databases. Next: [P13: Why is this page so slow?](#itp-slow).'''),
 ]
 

@@ -92,7 +92,7 @@ blocks = [
           Q('The network is right in 97% of the test pictures and hopeless with your drawings. What do you check first?', [('Whether your drawings are prepared like the training pictures', True), ('Whether more neurons help', False)], 'Look at the small picture.'),
           Q('Why are the answers of the page compared with those of the Python version and not with the right digits?', [('Because every difference shows a mistake in the transfer', True), ('Because the right digits are unknown', False)], 'The wrong answers must match as well.'),
           Q('What does augmentation tell the network?', [('Which differences are unimportant', True), ('Which digits are frequent', False)], 'A shifted seven is still a seven.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Yann LeCun, Corinna Cortes and Christopher Burges published MNIST in 1998. The [documentation of scikit-learn](https://scikit-learn.org/stable/modules/neural_networks_supervised.html) describes the training program used here. If you want to put larger models into a page, look at [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) or [Transformers.js](https://huggingface.co/docs/transformers.js/index). Next project: [An Assistant on a Leash](#pr-agent).'),
 ]
 

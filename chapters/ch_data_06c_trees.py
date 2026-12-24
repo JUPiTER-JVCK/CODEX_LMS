@@ -178,7 +178,7 @@ blocks = [
     boosting  96.8%  (from 91.2% to 98.2% across ten parts)
     '''),
     P('On this table the plain linear model wins. Always include the simple one in the comparison. The spread across the ten parts is larger than the differences between the better models, so a single split would have told you a story about luck. The [user guide on ensembles](https://scikit-learn.org/stable/modules/ensemble.html) explains every setting.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Clusters and Components](#ml-unsup). What if there are no labels at all?'),
 ]
 

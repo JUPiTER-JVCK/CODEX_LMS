@@ -157,7 +157,7 @@ blocks = [
      -0.96  perimeter error
     '''),
     P('Negative weights speak for a malignant tumour here, because the data set codes benign as 1. Always check which way round the labels are. And be careful with the second line: many of the thirty measurements overlap, so their weights share the work and partly cancel. One weight on its own means little when its neighbours say nearly the same thing. The scikit-learn guide to [linear models](https://scikit-learn.org/stable/modules/linear_model.html) covers the many variants.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Trees and Forests](#ml-trees).'),
 ]
 

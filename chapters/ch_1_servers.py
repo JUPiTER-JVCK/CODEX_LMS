@@ -669,7 +669,7 @@ blocks += [
     SH("ps aux | grep \"[h]ttp.server\""),
     P("The first is the conversation, the second names the process that owns the port, and the third shows the same process in the process list. Press [[Ctrl]]+[[C]] in the first tab to stop it, then run `curl` again to see the connection refused."),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say what makes a process a server and choose the right bind address; write and test a JSON API with the standard library; keep a service running with a LaunchAgent on macOS or a systemd unit on Linux and read its logs; secure a fresh Linux server in its first fifteen minutes; and name the failing layer from the symptom a client sees and predict which nginx location answers a request."),
     P("One server runs one service well. A second one may need other versions of the same libraries, and a second machine needs all of it again. Next: [Containers and Kubernetes from the Inside](#containers) packs a service together with everything it needs. Then [Cloud Computing](#cloud) rents the same kind of machine by the hour, then adds what a single server never had: a virtual network to place machines in, IAM to say who may touch them, and infrastructure as code to describe it all. To see what the traffic to a server looks like on the wire, capture it with [Wireshark](#wireshark), and [Defending Your Mac and Servers](#defend) goes deeper on hardening and reading logs."),
 ]

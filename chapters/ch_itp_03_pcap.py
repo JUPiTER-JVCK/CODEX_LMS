@@ -121,7 +121,7 @@ blocks = [
     SH('tshark -r mine.pcap'),
     P('''On loopback (`lo0`) the link type is BSD loopback, not Ethernet: the first four bytes of each frame are the address family. #HEX → Structure reads that too.'''),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [P04: What will this program load and do?](#itp-binary) reads another structured file, an executable, without running it. To go further with captures, [Wireshark Packet Analysis](#wireshark) covers filters, streams and statistics.'''),
 ]
 

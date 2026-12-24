@@ -260,7 +260,7 @@ blocks += [
           Q('What does `sha1collisiondetection` (used by Git) do?', [('Replaces SHA-1 with SHA-256', False), ('Computes SHA-1 and flags inputs whose blocks match a known collision attack, from one file', True), ('Compares every pair of files', False), ('Encrypts the repository', False)],
             'Counter-cryptanalysis spots the near-collision blocks the attacks need, so a forged object is rejected without needing its twin.')),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can now verify a collision, explain why a collision survives any common suffix, tell identical-prefix from chosen-prefix attacks and their costs, explain how one differing byte makes two files show different content, build colliding PNGs from a reusable prefix, and say where collisions are dangerous and how to detect them.'''),
     P('''Next: [Symmetric Encryption](#crypto-symmetric), which ends with a cousin of this chapter: an AES-GCM ciphertext that decrypts, and authenticates, under two different keys. For far more on collisions, read [corkami/collisions](https://github.com/corkami/collisions) and its workshop, and Marc Stevens' [HashClash](https://github.com/cr-marcstevens/hashclash) to compute your own.'''),
 ]

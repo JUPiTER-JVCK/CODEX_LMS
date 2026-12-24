@@ -239,7 +239,7 @@ blocks = [
     print("circles:", list(nx.simple_cycles(g))[:5])
     '''),
     P('Point it at a Python project of yours: it finds circular imports. The [tutorial of networkx](https://networkx.org/documentation/stable/tutorial.html) shows the rest. For practice in small bites, [Advent of Code](https://adventofcode.com/) publishes a set of puzzles every December, and nearly every one is something from this chapter in disguise. Red Blob Games explains [A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html) better than any textbook.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('You can now choose how data is arranged while a program runs. When the program ends, only a file remains, and somebody else has to make sense of its bytes. Next: [File Formats](#formats) shows how a program knows what they mean.'),
 ]
 

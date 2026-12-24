@@ -112,7 +112,7 @@ blocks = [
           Q('The rules say that the model must not follow instructions in notes. Is that enough?', [('No, it is a request and not a barrier', True), ('Yes, if it is written clearly enough', False)], 'You have seen the counter-example.'),
           Q('Which three things together are dangerous?', [('Private data, text by strangers, and a way out', True), ('A small model, many tools, and a long prompt', False)], 'Remove one of them, and the attack has no target.'),
           Q('Why is the model replaced by prepared answers in the tests?', [('So that the worst behaviour can be tested quickly and reliably', True), ('Because the model is too expensive', False)], 'The usefulness is measured separately.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Simon Willison coined the term [lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) for the three things, and collects cases in which it went wrong. The interface of Ollama for tools is [documented here](https://docs.ollama.com/capabilities/tool-calling). Next project: [Watch Your Own Systems](#pr-watch).'),
 ]
 

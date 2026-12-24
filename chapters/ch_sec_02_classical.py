@@ -489,7 +489,7 @@ blocks = [
 ]
 
 blocks += [
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain substitution and transposition, confusion and diffusion; break Caesar, general substitution and Vigenère ciphers with frequency analysis and the index of coincidence; use XOR correctly and break single-byte and repeating-key XOR; explain why reusing a one-time pad is fatal; and say why encryption without authentication can be tampered with."),
     P("Next: [Hashing and MACs](#crypto-hashing) answers a different question: not how to hide a message but how to prove it has not changed. It covers what a hash promises and how it fails, why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder. The malleability you saw here is the reason authenticated encryption exists, and it returns in [Symmetric Encryption](#crypto-symmetric)."),
 ]

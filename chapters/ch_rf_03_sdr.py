@@ -500,7 +500,7 @@ blocks = [
           Q('What does a window function buy you in a spectrum?', [('More samples each second', False), ('Less smear from strong signals, so weak neighbours become visible', True), ('A higher tuning range', False)], 'The price is a slightly wider peak.'),
           Q('When may you switch the bias tee on?', [('Whenever the signal is weak', False), ('With a compatible powered amplifier connected', True), ('Before you connect any antenna', False)], 'It supplies direct current, and many antennas short it.')),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can turn bytes into samples and samples into a spectrum. The next chapter, [Signals and Line Codes](#sdr-signals), turns samples into bits: how a sender writes ones and zeros on a wave, and how you read them back from a recording of an unknown device.'''),
 ]
 

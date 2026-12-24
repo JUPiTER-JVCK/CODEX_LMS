@@ -254,7 +254,7 @@ blocks = [
     └───────────┴─────────────────────┴─────────────────────┴────────────┘
     '''),
     P('The CSV was 90 KB and the Parquet file 10 KB, with the same rows. The next chapter explains why storing columns together does that. Other shortcuts worth knowing: `GROUP BY ALL`, `PIVOT … ON kind USING sum(price)`, and `FROM \'*.csv\'` for a whole folder. The [DuckDB SQL introduction](https://duckdb.org/docs/current/sql/introduction) takes about an hour.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Inside a Database](#db-engine) opens the engine and shows why one of these queries takes a millisecond and another a minute.'),
 ]
 

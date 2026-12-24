@@ -323,7 +323,7 @@ blocks = [
     }
     ''', literal=True),
     P('Use Vite for the development server and production bundle. Inspect hooks and render updates in React DevTools. Read [Learning React](https://react.dev/learn) and the [useEffect reference](https://react.dev/reference/react/useEffect).'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Server Basics](#servers), the machine your components talk to. Return to [The DOM](#dom) to compare the imperative operations, and use [TypeScript](#typescript) to model component inputs and response validation.'),
 ]
 

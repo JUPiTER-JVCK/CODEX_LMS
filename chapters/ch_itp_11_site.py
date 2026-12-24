@@ -160,7 +160,7 @@ blocks = [
     ( cd /srv/www && shasum -a 256 -c --quiet /root/release.sha256 && diff <(cut -c67- /root/release.sha256 | sort) <(find . -type f | sed 's|^\\./||' | sort) ) || echo "the website was changed"
     '''),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''The attack in this project has a name, *Magecart*, after a group that stole cards in this way from thousands of shops from 2015 on, among them British Airways in 2018. Next: [P12: What does this phone still remember?](#itp-phone).'''),
 ]
 

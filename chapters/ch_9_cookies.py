@@ -730,7 +730,7 @@ blocks = [
     H3("Who else is in the page?"),
     P("On a news site, open the **Network** tab, filter by **Third-party requests** and count the other domains that set or read cookies."),
 
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''Next: [XML and Friends](#xml) takes the tree-and-selector skills from the DOM to feeds, device inventories, SVG and property lists. Further ahead, the [Capstone: a LAN Dashboard](#web-capstone) uses an `HttpOnly`, `SameSite=Strict` session cookie, which you can now design and audit, and [Defending Your Mac and Servers](#defend) shows how to find sessions and logins in server logs.
     To see cookies cross a network, capture your own browser’s traffic with the [Wireshark chapter](#wireshark): on plain HTTP you will see `Cookie` headers in the clear, which is the best argument for `Secure` you will find.
     To go deeper into how browsers and the web fit together, read the [DOM](#dom) chapter for cross-site scripting and the [APIs](#apis) chapter for tokens as an alternative to cookies.'''),

@@ -265,7 +265,7 @@ blocks = [
     SH('mlr --csv stats1 -a sum -f count -g site readings.csv\ncsvstat readings.csv'),
     P('[RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) documents the record and field grammar.'),
     P('In the [Python csv reference](https://docs.python.org/3/library/csv.html) compare `DictReader.restkey` and `restval` with the width check. Try both with a short row and an extra field. Check the footnote on `newline=""` before porting the import between operating systems.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Return to [Python and the network](#py-net) for sources of text data. Continue to [SQL](#sql) to keep related tables in one database.'),
 ]
 

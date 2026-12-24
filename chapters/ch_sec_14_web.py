@@ -154,7 +154,7 @@ blocks = [
     curl -sI https://example.com | grep -iE 'content-security|strict-transport|x-content|referrer|permissions|cross-origin|set-cookie'
     '''),
     P('Run it on your own site. Then enter the address at the [HTTP Observatory](https://developer.mozilla.org/en-US/observatory), which explains every missing point. [web.dev](https://web.dev/articles/strict-csp) shows how to introduce a strict policy step by step.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Memory Safety](#sec-memory), one floor below the browser.'),
 ]
 

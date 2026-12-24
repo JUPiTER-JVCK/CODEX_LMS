@@ -527,7 +527,7 @@ Content-Type: {{contentType}}
     SH(r'''curl -sS -o /dev/null -w '%{http_code} %{time_total}s %{remote_ip}\n' https://example.com'''),
     SH("curl -sI https://example.com"),
     CALLOUT("try", "Be a polite client", "Send a handful of requests, not a loop. Follow a site's `robots.txt` and rate limits, and use public examples (`example.com`, `iana.org`) or services you run."),
-    H2('Glossary and next steps', 'next'),
+    H2('Key terms and what comes next', 'next'),
     P('''You can now ask a service one question and read what comes back, down to its certificate. Next: [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore) looks around that question, at the data inside an answer, the paths a site publishes and what a name or an address is. [TypeScript](#typescript) lets you write down what a response must look like, so that the editor finds the mistake before the user does. To look something up again: [HTTP and TLS](#http) and [Web APIs](#apis) for the protocol and the API craft behind Requests; [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls) for everything the Connection tab shows; and [Server Basics](#servers) for the other side of every request.'''),
 ]
 
