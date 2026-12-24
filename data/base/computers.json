@@ -736,7 +736,7 @@
     [
      "`kill`",
      "Send a signal to a process",
-     "press [[⌃C]]"
+     "run `kill` or `killall`"
     ],
     [
      "`mmap`",
