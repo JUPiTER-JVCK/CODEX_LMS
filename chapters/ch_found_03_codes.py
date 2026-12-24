@@ -96,7 +96,7 @@ blocks = [
     for name, data in samples.items():
         print(f"{name:22} {len(data):>7,}  zlib {len(zlib.compress(data, 9)):>6,}  bzip2 {len(bz2.compress(data)):>6,}")
     '''),
-    P('Random data do not get smaller, and packed data look random. So never compress twice, and always compress **before** encrypting, because encrypted data look random too. One caution: if an attacker can mix their own text into a secret and see how long the packed and encrypted result is, the length gives the secret away, letter by letter. That attack on the web was called CRIME, and it is why TLS, the encryption of a web connection, no longer compresses.'),
+    P('Random data do not get smaller, and packed data look nearly random. The packed log above still shrinks from 3,970 to 3,538 bytes on a second pass, because a zlib stream still has a header, a checksum and some leftover structure. A second pass is not a method you can count on, and encrypted data look random, so compress **before** encrypting. One caution: if an attacker can mix their own text into a secret and see how long the packed and encrypted result is, the length gives the secret away, letter by letter. That attack on the web was called CRIME, and it is why TLS, the encryption of a web connection, no longer compresses.'),
     LAB('bwt', 'A trick that looks like magic: sort all rotations of a text, keep only the last column, and still get the original back. The letters now stand in groups.'),
     H2('Lossy compression: leaving out what nobody will miss', 'lossy'),
     P('Everything so far returns exactly what went in. For pictures, sound and video that is not necessary. You may drop what an eye or ear does not notice, and that brings another factor of ten.'),
