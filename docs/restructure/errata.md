@@ -625,10 +625,11 @@ Gotti answered the open rows of PR 74. The book changes are in that pull request
 ## Answers for wave 4, 24 December 2026
 
 - **xml:** stays one chapter of 190 minutes.
-- **dom:** stays one chapter. The stated time is 200 minutes. The formula on this text is 204.38 and rounds to 205.
+- **dom:** stays one chapter. On 25 December 2026 the stated time was put back to 205 minutes. The formula on this text is 204.38 and rounds to 205.
 - **cookies/real:** the live `github.com` lookup stays. `github.com` is recorded with the other single read-only lookups allowed as an exception to rule 8.
 - **servers/real:** `--bind 127.0.0.1`, and the transcript is the real output. E414.
 - **apis project:** left as it was. Server Basics, where `api_server.py` is written, has one sentence linking back to that project.
 - **React:** the three sentences stay.
 - **Locked box** `ff70dd6b5ada`, "Inside a container, 127.0.0.1 is the container": yes. The box now says to add `import os` at the top of the file before the two lines change. Nothing else in the box changed. The old and new text are in `locked-changes.md`.
+- **containers:** on 25 December 2026 one sentence outside the locked box says the startup line still shows `127.0.0.1` even when `HOST=0.0.0.0`, and that `docker ps` and `curl` show what really works.
 - **containers:** the `useradd` warning about uid 10001 is expected. `docker stop labapi` takes about 10 seconds, because `api_server.py` does not handle the stop signal yet.

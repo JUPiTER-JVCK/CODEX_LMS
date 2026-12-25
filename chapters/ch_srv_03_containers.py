@@ -69,6 +69,7 @@ blocks = [
     published ports to the container's network interface, so the server must bind to `0.0.0.0`. Add `import os` at the top of the file, then change the two lines in `__main__` to read
     `os.environ.get("HOST", "127.0.0.1")` and `int(os.environ.get("PORT", 8080))`. This is the most common "works locally, not in Docker"
     problem.'''),
+    P("The server's startup line still shows `127.0.0.1` even when `HOST=0.0.0.0`, and `docker ps` and `curl` show what really works."),
     CMD('docker', 'srv-ctr', 'docker', 'Build container images and run, inspect, log and stop containers.',
         'docker build -t NAME:TAG DIR        docker run [OPTIONS] IMAGE [CMD]        docker ps | logs | exec | stop | rm',
         ['`docker` is a client for a daemon that builds images and runs containers. `build` reads a `Dockerfile` and produces an image, caching each instruction as a layer so unchanged steps are instant next time (order instructions from least to most frequently changing). `run` creates a container from an image; `exec` runs another command inside a running one.',

@@ -13,7 +13,7 @@ Each one has a recommendation. "As recommended" is a complete answer.
 | # | Question | Recommendation |
 | --- | --- | --- |
 | Q1 | **One more split?** `js-deeper` takes 240 minutes, the longest chapter in the book. Its second half becomes `js-async`, "Asynchronous JavaScript: Promises and fetch". The book then has 190 chapters. | Yes. Exercises and questions divide evenly. |
-| Q2 | **Three chapters stay above 180 minutes:** `css` (205), `dom` (200), `xml` (190). A cut would tear their exercises or a warning box apart. | Leave them whole, as exceptions to rule 6. |
+| Q2 | **Three chapters stay above 180 minutes:** `css` (205), `dom` (205), `xml` (190). A cut would tear their exercises or a warning box apart. | Leave them whole, as exceptions to rule 6. |
 | Q3 | **Six chapters stay below 45 minutes:** `ai-train`, `ai-context`, `ai-security`, `ai-images`, `sec-threat`, `sec-files` (32 to 42). Five of them have a project of 60 to 120 minutes on top. | Leave them, as exceptions. No neighbour shares their subject. |
 | Q4 | **`sec-identity` and `sec-access` (S3):** the plan says they must be two because of their length. By the formula one chapter would take about 170 minutes, so the split is a choice. | Split. "Who are you" and "what may you do" are two subjects. |
 | Q5 | **New titles for sections.** The reviewers propose 369, because the title hides the topic, for example "One step back" for the saga pattern. | Yes, in Phase 4. The lead strikes out what is only a matter of taste. The friendly half stays after a colon. |

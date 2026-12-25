@@ -11,7 +11,7 @@
 - **Done:** Task 4.4, wave 3 (U09, U10a, U10b, U11, U12: 22 chapters). Gotti merged PR 72 into `restructure/v2` at `c0ab3a4` on 24 December 2026. `css` stays one chapter of 205 minutes. A split is proposed and was not done.
 - **Done:** the three follow-ups from the wave 2 answers. Gotti merged PR 73 into `restructure/v2` at `8181d72`.
 - **Done:** the clean-up before wave 4. Gotti merged PR 74 into `restructure/v2` at `ec8d8f4` on 24 December 2026.
-- **Now:** Task 4.4, wave 4 (U13a, U13b, U14a, U14b, U15, U16: 25 chapters), for one draft pull request into `restructure/v2`. `node` is titled Node.js Fundamentals. `containers` says how to install Docker and builds `hello:1`. A Linux runner built `hello:1`. Mac Docker setup is still untested. `xml` stays one chapter of 190 minutes. `dom` stays one chapter, and Gotti set its stated time to 200 minutes. The formula on `dom` is 204.38 and rounds to 205.
+- **Now:** Task 4.4, wave 4 (U13a, U13b, U14a, U14b, U15, U16: 25 chapters), for one draft pull request into `restructure/v2`. `node` is titled Node.js Fundamentals. `containers` says how to install Docker and builds `hello:1`. A Linux runner built `hello:1`. Mac Docker setup is still untested. `xml` stays one chapter of 190 minutes. `dom` stays one chapter, and its stated time is 205 minutes, matching the formula.
 - **Next:** wave 5, after Gotti merges the wave 4 pull request. Do not start it before that.
 
 ## Wave 2 answers, 24 December 2026

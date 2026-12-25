@@ -70,7 +70,7 @@ New ideas during the content freeze (D14), and sections that still seem misplace
 | xml stays one chapter of 190 minutes. Gotti chose that on 24 December 2026. | Phase 4 wave 4, U14a |
 | xml/mac still fetches developer.apple.com/news/rss/news.rss, which is not a practice site of rule 8 and has no local fallback. | Phase 4 wave 4, Audit U14a |
 | node/practice has two exercises and none on modules, files or npm. | Phase 4 wave 4, Audit U14a |
-| dom stays one chapter. Gotti chose that on 24 December 2026 and set the stated time to 200 minutes. The formula on this text is 204.38 and rounds to 205. | Phase 4 wave 4, U13b |
+| dom stays one chapter. Gotti chose that on 24 December 2026. On 25 December 2026 the stated time was put back to 205 minutes, matching the formula. | Phase 4 wave 4, U13b |
 | cloud: the aws card is marked brew:awscli, but no chapter writes the install command. | Phase 4 wave 4, Audit U15 |
 | containers/practice: kind is named, but the book does not say how to install it. | Phase 4 wave 4, Audit U15 |
 | ml-linear has one exercise and no project. | Phase 4 wave 4, Audit U16 |

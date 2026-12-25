@@ -10101,7 +10101,7 @@
    "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
    "part": "web",
    "section": "JavaScript and the browser",
-   "time": 200,
+   "time": 205,
    "level": "intermediate",
    "sections": [
     {
