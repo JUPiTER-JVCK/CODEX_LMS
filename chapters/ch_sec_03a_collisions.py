@@ -98,7 +98,7 @@ blocks = [
     ], 'Collision attacks you can run, or that someone has run'),
     P('''The trend is the lesson. MD5 went from "theoretical weakness" (1996) to "collisions in seconds" (2009). SHA-1 was deprecated in 2011, publicly collided in 2017, and fell to chosen-prefix attacks in 2020. Attacks only get cheaper, because computing does.'''),
 
-    H2('From noise to two meaningful files', 'exploit'),
+    H2('Exploiting a collision: from noise to two meaningful files', 'exploit'),
     P('''A collision is two blocks of noise. To make it *useful*, the noise has to sit somewhere a file format ignores, and the one byte that differs has to change what the reader does. With UniColl the trick is to put the difference in a **length field**:'''),
     ASCII('''
       ┌──────────────┬───────────────────────────┬────────────────┬───────────┬───────────┐
@@ -133,6 +133,48 @@ blocks = [
 ]
 
 blocks += [
+
+    H2('Where collisions have been used', 'history'),
+    TABLE(['Year', 'What happened', 'Collision'], [
+        ['2004', 'Wang, Feng, Lai and Yu publish the first MD5 collision', 'identical prefix'],
+        ['2008', 'A rogue certificate authority: researchers (Stevens, Sotirov, Appelbaum, Lenstra and others) used 200 PlayStation 3s to forge an intermediate CA certificate (a certificate that a root authority has authorised to issue further certificates) that a real CA had, in effect, signed with MD5', 'chosen prefix (MD5)'],
+        ['2012', '**Flame**, state-sponsored malware, spread by posing as Windows Update, signed with a code-signing certificate forged from a Microsoft licensing certificate that still used MD5, by a previously unknown chosen-prefix variant', 'chosen prefix (MD5)'],
+        ['2017', '**SHAttered**: two PDFs with one SHA-1; the WebKit project\'s Subversion repository broke when someone committed them as a test', 'identical prefix (SHA-1)'],
+        ['2020', '**SHA-1 is a Shambles**: two PGP keys with different user IDs whose certifications share a SHA-1, enough to impersonate someone in the web of trust (GnuPG\'s model, in which users sign each other\'s keys instead of relying on a certificate authority); GnuPG then stopped trusting SHA-1 identity signatures made after early 2019', 'chosen prefix (SHA-1)'],
+    ], 'Collisions in the real world'),
+    P('''Several of these collisions were turned into forged **signatures**; Wang’s first collision and the SHAttered PDFs were demonstrations, and the repository case was a hash clash in version control. A signature signs a hash ([Digital Signatures](#crypto-signatures)), so if two documents share a hash, a signature on one is a valid signature on the other. The innocent document is shown to the signer; the malicious one is used afterwards. That is why collision resistance matters for certificates ([Digital Certificates and PKI](#crypto-pki)), code signing and version control, and much less for, say, a checksum on a download page whose *publisher* you trust.'''),
+    TABLE(['Use of the hash', 'Does an MD5 or SHA-1 collision hurt?', 'Why'], [
+        ['Signing documents, certificates, code', '**yes, directly**', 'the attacker prepares both documents, so a chosen-prefix collision gives a valid signature on the bad one'],
+        ['Version control (Git, Subversion)', '**yes**', 'two different files with one ID can be swapped, or confuse deduplication'],
+        ['Deduplication, caches, "is this file known malware?"', '**yes**', 'a harmless file and a malicious one get the same ID'],
+        ['Checking a download against the publisher\'s digest', 'not by collision alone', 'needs a *second preimage* for a file the attacker did not make, which is still infeasible for MD5, unless the attacker made the original'],
+        ['Password storage, HMAC', 'not by collision', 'HMAC-MD5 is not broken by collisions, but use HMAC-SHA-256 anyway; MD5 is far too fast for passwords'],
+    ], 'When a collision matters'),
+
+    H2('Detecting collisions, and what to use instead', 'detect'),
+    P('''Collision attacks leave fingerprints: the near-collision blocks follow the attack's difference path, and the internal states pass through improbable values. Marc Stevens' **counter-cryptanalysis** turns this into a check: `detectcoll` (and its SHA-1 sibling, `sha1collisiondetection`) hashes a file and reports whether any block looks like half of a known attack, *from one file alone*.
+    After SHAttered, **Git** switched to that library (SHA-1DC), so a repository rejects objects built with the attack, while it migrates to SHA-256 (`git init --object-format=sha256`).'''),
+    TERM('''
+    $ md5 md5-1.pdf md5-2.pdf
+    MD5 (md5-1.pdf) = 150df5a6596a8c06a879c4b84e331c8a
+    MD5 (md5-2.pdf) = 150df5a6596a8c06a879c4b84e331c8a
+    $ shasum -a 1 md5-1.pdf md5-2.pdf
+    9df23472eeb8f5f03265874c103b6e39bbb3157a  md5-1.pdf
+    1570243bbacbf08ecbe660281ec517de4cad9e40  md5-2.pdf
+    $ shasum -a 256 md5-1.pdf md5-2.pdf
+    e224b26dceb63934420aa98c0d83d8a6d87ced1e74941b2da9dfeebc5649994a  md5-1.pdf
+    2a65e95aa17d9cbf7494e7b364818dac9a1d3934d58d0940051edbad861fff63  md5-2.pdf
+    '''),
+    P('''Those are the two PDFs from the widget above (the files are in [corkami/collisions](https://github.com/corkami/collisions/tree/master/examples/free)). A different hash separates them at once. `detectcoll`, built with [HashClash](https://github.com/cr-marcstevens/hashclash), goes further: given only `md5-1.pdf`, it reports that a block is part of a collision attack. The practical rules are short:'''),
+    UL('**Never use MD5 or SHA-1 where an attacker could prepare the input**: signatures, certificates, commit IDs, deduplication. Use SHA-256, SHA-3 or BLAKE2/3.',
+       'Where you must handle legacy MD5 or SHA-1 (old archives, Git repositories), use a collision-detecting implementation.',
+       '**Do not trust a hash to tell you what a file *shows***: two files with one hash can show different content, as the widgets proved, and one file can be read as several formats.',
+       'For evidence and forensics, record **SHA-256** (and keep MD5 only for matching legacy databases).'),
+]
+
+blocks += [
+
+    H2('Practice', 'practice'),
     EX('coll-ex-own-pngs', 'Collide two PNGs of your own', 'py',
        '''`P1` and `P2` are the two 192-byte UniColl prefixes (same MD5). `png_body(w, h, grey)` returns the chunks `IHDR`, `IDAT`, `IEND` of a small grey image. Write `collide(a, b)` that returns `(file1, file2)` such that both have the **same MD5**, a reader that walks the chunks (and skips lowercase ones) reaches image `a`'s `IHDR` in file 1 and image `b`'s in file 2.
        Use the layout from the diagram: after the prefix, the CRC of file 1's `cOLL` chunk, then a `sKIP` chunk whose data is padding up to offset `0x1C4` followed by `b`, then `a`. Print both MD5s and the image size each file shows.''',
@@ -208,46 +250,6 @@ blocks += [
        assert shown(y) == (2, 9), "File 2 should show image b, but a chunk walk reaches " + repr(shown(y))
        assert hashlib.sha256(x).digest() != hashlib.sha256(y).digest()
        '''),
-
-    H2('Where collisions have been used', 'history'),
-    TABLE(['Year', 'What happened', 'Collision'], [
-        ['2004', 'Wang, Feng, Lai and Yu publish the first MD5 collision', 'identical prefix'],
-        ['2008', 'A rogue certificate authority: researchers (Stevens, Sotirov, Appelbaum, Lenstra and others) used 200 PlayStation 3s to forge an intermediate CA certificate that a real CA had, in effect, signed with MD5', 'chosen prefix (MD5)'],
-        ['2012', '**Flame**, state-sponsored malware, spread by posing as Windows Update, signed with a code-signing certificate forged from a Microsoft licensing certificate that still used MD5, by a previously unknown chosen-prefix variant', 'chosen prefix (MD5)'],
-        ['2017', '**SHAttered**: two PDFs with one SHA-1; the WebKit project\'s Subversion repository broke when someone committed them as a test', 'identical prefix (SHA-1)'],
-        ['2020', '**SHA-1 is a Shambles**: two PGP keys with different user IDs whose certifications share a SHA-1, enough to impersonate someone in the web of trust; GnuPG then stopped trusting SHA-1 identity signatures made after early 2019', 'chosen prefix (SHA-1)'],
-    ], 'Collisions in the real world'),
-    P('''Several of these collisions were turned into forged **signatures**; Wang’s first collision and the SHAttered PDFs were demonstrations, and the repository case was a hash clash in version control. A signature signs a hash ([Digital Signatures](#crypto-signatures)), so if two documents share a hash, a signature on one is a valid signature on the other. The innocent document is shown to the signer; the malicious one is used afterwards. That is why collision resistance matters for certificates ([Digital Certificates and PKI](#crypto-pki)), code signing and version control, and much less for, say, a checksum on a download page whose *publisher* you trust.'''),
-    TABLE(['Use of the hash', 'Does an MD5 or SHA-1 collision hurt?', 'Why'], [
-        ['Signing documents, certificates, code', '**yes, directly**', 'the attacker prepares both documents, so a chosen-prefix collision gives a valid signature on the bad one'],
-        ['Version control (Git, Subversion)', '**yes**', 'two different files with one ID can be swapped, or confuse deduplication'],
-        ['Deduplication, caches, "is this file known malware?"', '**yes**', 'a harmless file and a malicious one get the same ID'],
-        ['Checking a download against the publisher\'s digest', 'not by collision alone', 'needs a *second preimage* for a file the attacker did not make, which is still infeasible for MD5, unless the attacker made the original'],
-        ['Password storage, HMAC', 'not by collision', 'HMAC-MD5 is not broken by collisions, but use HMAC-SHA-256 anyway; MD5 is far too fast for passwords'],
-    ], 'When a collision matters'),
-
-    H2('Detecting collisions, and what to use instead', 'detect'),
-    P('''Collision attacks leave fingerprints: the near-collision blocks follow the attack's difference path, and the internal states pass through improbable values. Marc Stevens' **counter-cryptanalysis** turns this into a check: `detectcoll` (and its SHA-1 sibling, `sha1collisiondetection`) hashes a file and reports whether any block looks like half of a known attack, *from one file alone*.
-    After SHAttered, **Git** switched to that library (SHA-1DC), so a repository rejects objects built with the attack, while it migrates to SHA-256 (`git init --object-format=sha256`).'''),
-    TERM('''
-    $ md5 md5-1.pdf md5-2.pdf
-    MD5 (md5-1.pdf) = 150df5a6596a8c06a879c4b84e331c8a
-    MD5 (md5-2.pdf) = 150df5a6596a8c06a879c4b84e331c8a
-    $ shasum -a 1 md5-1.pdf md5-2.pdf
-    9df23472eeb8f5f03265874c103b6e39bbb3157a  md5-1.pdf
-    1570243bbacbf08ecbe660281ec517de4cad9e40  md5-2.pdf
-    $ shasum -a 256 md5-1.pdf md5-2.pdf
-    e224b26dceb63934420aa98c0d83d8a6d87ced1e74941b2da9dfeebc5649994a  md5-1.pdf
-    2a65e95aa17d9cbf7494e7b364818dac9a1d3934d58d0940051edbad861fff63  md5-2.pdf
-    '''),
-    P('''Those are the two PDFs from the widget above (the files are in [corkami/collisions](https://github.com/corkami/collisions/tree/master/examples/free)). A different hash separates them at once. `detectcoll`, built with [HashClash](https://github.com/cr-marcstevens/hashclash), goes further: given only `md5-1.pdf`, it reports that a block is part of a collision attack. The practical rules are short:'''),
-    UL('**Never use MD5 or SHA-1 where an attacker could prepare the input**: signatures, certificates, commit IDs, deduplication. Use SHA-256, SHA-3 or BLAKE2/3.',
-       'Where you must handle legacy MD5 or SHA-1 (old archives, Git repositories), use a collision-detecting implementation.',
-       '**Do not trust a hash to tell you what a file *shows***: two files with one hash can show different content, as the widgets proved, and one file can be read as several formats.',
-       'For evidence and forensics, record **SHA-256** (and keep MD5 only for matching legacy databases).'),
-]
-
-blocks += [
     CHECK('coll-checkpoint', 'Hash collisions checkpoint',
           Q('`md5(A) == md5(B)` for two different 128-byte inputs. What about `md5(A + C)` and `md5(B + C)`?', [('They differ: the suffix breaks the collision', False), ('They are equal for any suffix C', True), ('Equal only if C is a multiple of 64 bytes', False), ('It depends on C', False)],
             'Merkle–Damgård hashes carry only the state between blocks. Once the states are equal and the lengths match, identical blocks keep them equal.'),
@@ -259,10 +261,10 @@ blocks += [
             'A signature covers a hash. If the attacker prepares two inputs with one hash, a signature on the harmless one is valid on the malicious one: the 2008 rogue CA and Flame.'),
           Q('What does `sha1collisiondetection` (used by Git) do?', [('Replaces SHA-1 with SHA-256', False), ('Computes SHA-1 and flags inputs whose blocks match a known collision attack, from one file', True), ('Compares every pair of files', False), ('Encrypts the repository', False)],
             'Counter-cryptanalysis spots the near-collision blocks the attacks need, so a forged object is rejected without needing its twin.')),
-
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can now verify a collision, explain why a collision survives any common suffix, tell identical-prefix from chosen-prefix attacks and their costs, explain how one differing byte makes two files show different content, build colliding PNGs from a reusable prefix, and say where collisions are dangerous and how to detect them.'''),
-    P('''Next: [Symmetric Encryption](#crypto-symmetric), which ends with a cousin of this chapter: an AES-GCM ciphertext that decrypts, and authenticates, under two different keys. For far more on collisions, read [corkami/collisions](https://github.com/corkami/collisions) and its workshop, and Marc Stevens' [HashClash](https://github.com/cr-marcstevens/hashclash) to compute your own.'''),
+    P('''For far more on collisions, read [corkami/collisions](https://github.com/corkami/collisions) and its workshop, and Marc Stevens' [HashClash](https://github.com/cr-marcstevens/hashclash) to compute your own.'''),
+    P('''Next: [Symmetric Encryption](#crypto-symmetric), which ends with a cousin of this chapter: an AES-GCM ciphertext that decrypts, and authenticates, under two different keys.'''),
 ]
 
 terms = [
@@ -283,9 +285,16 @@ terms = [
 
 CHAPTER = chapter('crypto-collisions', 'Hash Collisions',
                   'What "MD5 and SHA-1 are broken" means in bytes: verify a real collision, watch two hash states converge, and turn one changed byte into two PNGs or PDFs that show different things with one MD5',
-                  'crypto-hashing', 75,
+                  'crypto-hashing', 50,
                   ['Verify an MD5 collision and explain, with the chaining value, why it survives any common suffix',
                    'Tell identical-prefix from chosen-prefix collisions, and know what each attack costs and lets you control',
                    'Explain how a one-byte difference in a length field makes two files show different content, and build such a pair from a reusable prefix',
                    'Say where collisions are dangerous (signatures, certificates, version control) and how they are detected and avoided'],
-                  blocks, terms, level='advanced', part='sec', file='41.03a-collisions.gm')
+                  blocks, terms, level='advanced', part='sec', file='41.03a-collisions.gm',
+                  needs=['crypto-hashing', 'formats', 'py-files'],
+                  summary=[
+                      'An MD5 collision is two different inputs with one digest. Once the internal states meet, any common suffix keeps the collision.',
+                      'Identical-prefix attacks need matching starts. Chosen-prefix attacks start from different content and pull the states back together, at a higher cost.',
+                      'A one-byte change in a length field can make two files show different pictures or pages with the same MD5. The colliding blocks can be reused.',
+                      'Collisions hurt signatures, certificates and version control. Detect the attack footprint, and use SHA-256 or SHA-3 where an attacker can choose the input.',
+                  ])
