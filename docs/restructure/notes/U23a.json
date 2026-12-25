@@ -1,0 +1,150 @@
+{
+ "unit": "U23a",
+ "chapters": [
+  "hack-rules",
+  "hack-osint",
+  "hack-dns",
+  "hack-enum",
+  "hack-physical"
+ ],
+ "base": "a943c128cd3899ca6efe0d5cf4902d090a769c3a",
+ "times": {
+  "hack-rules": {"formula": 80.68, "rounded": 80, "stated": 80},
+  "hack-osint": {"formula": 98.39, "rounded": 100, "stated": 100},
+  "hack-dns": {"formula": 127.45, "rounded": 125, "stated": 125},
+  "hack-enum": {"formula": 65.58, "rounded": 65, "stated": 65},
+  "hack-physical": {"formula": 60.33, "rounded": 60, "stated": 60}
+ },
+ "errata": {
+  "E012": "already fixed. leaks and the exiftool card still say exiftool -all= can remove metadata from a photo, that a PDF keeps the old metadata, and that DOCX or XLSX metadata has to be edited inside the archive. Not undone.",
+  "E016": "already fixed. The starter of hack-dns-ex-tunnel still has the full log, including the seven tunnel queries and the repeated telemetry name.",
+  "E017": "already fixed. The rendered hints of hack-enum-ex-plan and hack-enum-ex-banners still show one backslash.",
+  "E254": "already fixed. The lab transcript still starts with script -q and ends with exit, with no Script done line.",
+  "E255": "already fixed. hack-rules, hack-osint and hack-dns still say a DNS query goes to a resolver, so it is not purely passive.",
+  "E256": "already fixed. The metadata paragraph still says a spreadsheet can still hold a hidden sheet, and that a deleted sheet is removed when the file is saved.",
+  "E257": "already fixed. The leaks commands still use gitleaks git --verbose and note that detect is the old name.",
+  "E258": "already fixed. The OSINT chapter still says fetching a page, robots.txt or response headers is a request to the target.",
+  "E259": "already fixed. takeover still says dig +short prints only the answer, so an empty result is not the word NXDOMAIN.",
+  "E260": "already fixed. The sample zone still has mail.lab.test as an A record, 192.0.2.20.",
+  "E261": "already fixed. The tunnel paragraph still says iodine's published measurements start around 131 kilobits per second downstream.",
+  "E262": "already fixed. The doors project step still says the access log is a file under logs/, and to read that file rather than docker logs.",
+  "E263": "already fixed. The USB paragraph still says a keyboard can type once the accessory is allowed to connect on a Mac laptop with Apple silicon.",
+  "E264": "already fixed. The boot table still says a firmware password does not stop taking an unencrypted drive out and reading it elsewhere."
+ },
+ "errata_new": [],
+ "locked": [
+  "hack-physical/boot, danger box The social-engineering half of physical access. The place changed: the box now stands at the end of boot, after the locked move of the exercises to Practice. The words are unchanged.",
+  "Proposed word change, waiting for Gotti. Old: [OSINT](#hack-osint) covered building a convincing pretext from public information. New: [OSINT and Passive Reconnaissance](#hack-osint/people) shows how a phishing list is built from public information. The word pretext does not occur in hack-osint. people explains how phishing lists are built. The box was not edited.",
+  "The five Your own systems only boxes are unchanged.",
+  "The other locked boxes in this unit are unchanged: Permission is the whole difference; Organisations, not individuals; Prove it without causing harm; This part touches the target."
+ ],
+ "later": [
+  [
+   "hack-identity was absorbed by C15. These five chapters no longer name it. Not edited further.",
+   "Audit U23a; C15"
+  ],
+  [
+   "Rule 8 allows only badssl.com and toscrape.com as practice sites. hack-rules/lab still names hosted ranges, and a stretch goal still logs in to bandit.labs.overthewire.org. No exercise depends on them.",
+   "Audit U23a, Later"
+  ],
+  [
+   "hack-physical/usb: the exercise for keyboard class still needs nothing from the lab files. A real USB log of a Mac would make it more useful.",
+   "Audit U23a, Later"
+  ],
+  [
+   "hack-dns/poison: the text still ends with 2008. Attacks through side channels that find the random port would show that the race is not over. Not added: Phase 4 does not add a new topic.",
+   "Audit U23a, Later"
+  ],
+  [
+   "src/ws-9-hack-f-spoof.js still has the comment Ethical Hacking, chapter 7. That file belongs to U23b. Not edited here.",
+   "Audit U23a, C15; unit boundary"
+  ],
+  [
+   "P05 itp-decode stands after hack-dns/next in data/placements.json. The box is a lead file. mail now points at itp-decode/headers by name.",
+   "Audit U23a, Project boxes"
+  ],
+  [
+   "hack-ssh still opens from Remote Access with SSH, not from Physical and Local Access. That chapter is U23b.",
+   "Audit U23a, links in other units"
+  ],
+  [
+   "No chapter in this unit has a run of three command cards, so no Command reference was added.",
+   "STYLE.md"
+  ],
+  [
+   "No chapter had a Common mistakes section, and none was invented. No See it for real section was invented.",
+   "STYLE.md"
+  ]
+ ],
+ "placements": [
+  "hack-rules after is rf-capstone, so the build inserts the chapter after the wireless capstone. The field lives in the chapter source.",
+  "The P05 project box after hack-dns is in data/placements.json. Lead file, not edited."
+ ],
+ "redirects": [],
+ "terms": [
+  "No glossary term was moved or dropped in this unit. LDAP, SMB signing and network-level authentication are explained at first use in hack-enum/plan and are not new glossary entries."
+ ],
+ "follow": [
+  "after fields: hack-rules rf-capstone; the others already matched the book order.",
+  "hack-rules level is core, as the blueprint says.",
+  "Study times, nearest five: hack-rules 80, hack-osint 100, hack-dns 125, hack-enum 65, hack-physical 60. Formula values were 80.68, 98.39, 127.45, 65.58, 60.33.",
+  "Practice headings added in all five chapters. Item IDs stay.",
+  "Headings retitled, IDs kept: hack-rules/scope, maps, mindset; hack-dns/enum, mail.",
+  "README and contents tables are generated by the lead.",
+  "The second reader of Task 4.4 did not run. This unit editor does not approve its own text."
+ ],
+ "facts": {
+  "hack-rules": [
+   "opening: new link #rf-capstone",
+   "scope: missing link #hack-web; new links #sec-web/redirect and #sec-access/redirect-uri; new only, the redirect URI matched only by its start",
+   "maps: new link #defend/threats; new two, the two other maps",
+   "lab: missing Script done is E254, already in the unit start",
+   "maps: the not of not purely passive is E255, already in the unit start",
+   "mindset: exercises, checkpoint and project moved to practice",
+   "practice is new"
+  ],
+  "hack-osint": [
+   "opening: new link #hack-rules; new not, a lab that cannot hurt anyone",
+   "opening, search, leaks, next: robots.txt, curl -I, gitleaks git, exiftool -all= and not purely passive are E012, E255, E257 and E258, already in the unit start",
+   "ct: new link #crypto-pki/transparency",
+   "leaks: new link #codes/entropy",
+   "people: exercises, checkpoint and project moved to practice; 401 to 132 words",
+   "practice is new"
+  ],
+  "hack-dns": [
+   "opening: new link #hack-osint",
+   "records: new link #sec-identity/kerberos; the not of not purely passive is E255, already in the unit start",
+   "axfr: mail.lab.test CNAME to A is E260, already in the unit start",
+   "enum: wildcard exercise moved to practice",
+   "takeover: dig +short and NXDOMAIN are E259, already in the unit start; zone-audit exercise moved to practice",
+   "tunnel: 131 and hundred bytes are E261, already in the unit start; tunnel exercise moved to practice",
+   "poison: new links #hack-web and #dns/macos; new not, lab.test is not signed, already in the sentence",
+   "mail: missing link #hack-blue; new links #itp-decode and, in practice, #sec-detect; new P05; terminal exercise, checkpoint and project moved to practice; 472 to 347 words",
+   "practice is new"
+  ],
+  "hack-enum": [
+   "opening: new link #hack-dns",
+   "plan: new namingContexts; new before, network-level authentication asks for credentials before a full desktop session; plan exercise moved to practice",
+   "banners: exercise moved to practice; the one-backslash hints are E017, already in the unit start",
+   "http: weblog exercise moved to practice",
+   "doors: checkpoint and project moved to practice; docker logs juice is E262, already in the unit start",
+   "practice is new"
+  ],
+  "hack-physical": [
+   "opening: the before of Apple silicon approval is E263, already in the unit start",
+   "usb: usb-log exercise moved to practice; new links #rfdev-stack and #hack-enum; new not, hack-rules does not read a USB log",
+   "boot: posture and audit exercises, checkpoint and project moved to practice; 1087 to 449 words against the unit start",
+   "practice is new"
+  ]
+ },
+ "questions": [
+  "Should the hack-physical/boot danger box name hack-osint/people instead of saying OSINT covered building a convincing pretext? The proposed words are in locked."
+ ],
+ "not_run": [
+  "The second reader of Task 4.4 did not run.",
+  "test/blocks.py ran for the five chapters. Every solution passed, every starter failed, and the page reported no problems.",
+  "test/links.py and npm test were not run.",
+  "The browser reader was not opened beyond blocks.py.",
+  "The labs in src/ws-9-hack-*.js were not run. Those files cannot be committed on a unit branch."
+ ]
+}
