@@ -456,7 +456,7 @@ blocks = [
     import ssl, urllib.request
 
     ctx = ssl.create_default_context(cafile="ca.crt")      # the lab CA from the chapter on certificates
-    with urllib.request.urlopen("https://localhost:8443/site/", context=ctx) as r:
+    with urllib.request.urlopen("https://localhost:8443/", context=ctx) as r:
         print(r.status, r.read().decode().strip())
     print("keylog:", ctx.keylog_filename)                   # set from SSLKEYLOGFILE
     '''),
@@ -464,7 +464,7 @@ blocks = [
     $ dumpcap -i lo0 -f "tcp port 8443" -w tls.pcapng -q &
     $ SSLKEYLOGFILE=$PWD/keys.log python3 fetch.py
     200 hello over TLS
-    keylog: /Users/learner/lab/ca/keys.log
+    keylog: /Users/lume/lab/ca/keys.log
     $ kill %1
     $ cut -d' ' -f1 keys.log | sort | uniq -c
        1 #
@@ -474,20 +474,19 @@ blocks = [
        1 SERVER_HANDSHAKE_TRAFFIC_SECRET
        1 SERVER_TRAFFIC_SECRET_0
     $ tshark -r tls.pcapng | sed -n 4,9p
-        4 0.000410090    127.0.0.1 → 127.0.0.1    TLSv1 1582 Client Hello (SNI=localhost)
-        5 0.000428353    127.0.0.1 → 127.0.0.1    TCP 66 8443 → 35876 [ACK] Seq=1 Ack=1517 Win=83968 Len=0 TSval=1069661502 TSecr=3309246594
-        6 0.000995320    127.0.0.1 → 127.0.0.1    TLSv1.3 1993 Server Hello, Change Cipher Spec, Application Data, Application Data, Application Data, Application Data
-        7 0.001023119    127.0.0.1 → 127.0.0.1    TCP 66 35876 → 8443 [ACK] Seq=1517 Ack=1928 Win=90112 Len=0 TSval=3309246595 TSecr=1069661503
-        8 0.001696957    127.0.0.1 → 127.0.0.1    TLSv1.3 146 Change Cipher Spec, Application Data
-        9 0.001773476    127.0.0.1 → 127.0.0.1    TLSv1.3 211 Application Data
+        4   0.000093 0.000028    127.0.0.1 → 127.0.0.1    TCP 68 8443 → 63648 [SYN, ACK] Seq=0 Ack=1 Win=65535 Len=0 MSS=16344 WS=64 TSval=3216646041 TSecr=1258541522 SACK_PERM
+        5   0.000100 0.000007    127.0.0.1 → 127.0.0.1    TCP 56 63648 → 8443 [ACK] Seq=1 Ack=1 Win=408320 Len=0 TSval=1258541522 TSecr=3216646041
+        6   0.000112 0.000012    127.0.0.1 → 127.0.0.1    TCP 56 [TCP Window Update] 8443 → 63648 [ACK] Seq=1 Ack=1 Win=408320 Len=0 TSval=3216646041 TSecr=1258541522
+        7   0.000290 0.000178    127.0.0.1 → 127.0.0.1    TLSv1.2 1572 Client Hello (SNI=localhost)
+        8   0.000305 0.000015    127.0.0.1 → 127.0.0.1    TCP 56 8443 → 63648 [ACK] Seq=1 Ack=1517 Win=406848 Len=0 TSval=3216646041 TSecr=1258541522
+        9   0.000610 0.000305    127.0.0.1 → 127.0.0.1    TLSv1.3 1982 Server Hello, Change Cipher Spec, Application Data, Application Data, Application Data, Application Data
     $ tshark -r tls.pcapng -o tls.keylog_file:keys.log -Y http
-        9 0.001773476    127.0.0.1 → 127.0.0.1    HTTP 211 GET /site/ HTTP/1.1
-       11 0.003710594    127.0.0.1 → 127.0.0.1    HTTP 566 HTTP/1.0 200 OK  (text/html)
+       13   0.001164     127.0.0.1 → 127.0.0.1    HTTP 196 GET / HTTP/1.1 
+       21   0.002659 0.001495    127.0.0.1 → 127.0.0.1    HTTP 93 HTTP/1.0 200 OK  (text/html)
     '''),
-    P('''In the Wireshark app, set the same file under **Wireshark, Settings (Preferences in older versions), Protocols, TLS, (Pre)-Master-Secret log filename**. Frame 9
-    that was "Application Data" becomes a readable `GET /site/`. For a browser, start it from Terminal with the variable set, for example
-    `SSLKEYLOGFILE=~/lab/keys.log /Applications/Firefox.app/Contents/MacOS/firefox`. The transcript above was recorded on Linux, where the
-    loopback interface is `lo`; on a Mac it is `lo0`.'''),
+    P('''In the Wireshark app, set the same file under **Wireshark, Settings (Preferences in older versions), Protocols, TLS, (Pre)-Master-Secret log filename**. Frame 13
+    that was "Application Data" becomes a readable `GET /`. For a browser, start it from Terminal with the variable set, for example
+    `SSLKEYLOGFILE=~/lab/keys.log /Applications/Firefox.app/Contents/MacOS/firefox`. The transcript above was recorded on 24 December 2026 on this Mac. tshark here prints two time columns.'''),
     CALLOUT('danger', 'A key log file is a skeleton key', '''Anyone with `keys.log` and your capture can read every logged session: passwords, cookies, messages. Never leave `SSLKEYLOGFILE` set in
     your shell profile, delete the key log after the lab, and never accept a key log or "debugging build" from someone else. Malware has used
     this exact variable to steal sessions.'''),

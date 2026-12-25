@@ -50,9 +50,9 @@
     { n: 1, c: 'k-b', icon: 'shield', title: 'DHCP snooping and the trusted port', code:
       'Switch# configure terminal\nSwitch(config)# ip dhcp snooping\nSwitch(config)# ip dhcp snooping vlan 10\nSwitch(config)# no ip dhcp snooping information option\nSwitch(config)# interface GigabitEthernet0/1\nSwitch(config-if)# ip dhcp snooping trust\nSwitch(config-if)# exit\nSwitch(config)# interface range GigabitEthernet0/2 - 23\nSwitch(config-if-range)# ip dhcp snooping limit rate 15\nSwitch(config-if-range)# end',
       note: ['Snooping drops DHCP offers that arrive on untrusted ports, so a rogue DHCP server on a desk port cannot hand out a fake gateway.', 'Trust only the port that leads to the real DHCP server (and uplinks toward it).'] },
-    { n: 2, c: 'k-g', icon: 'relay', title: 'DHCP relay (server in another subnet)', code:
+    { n: 2, c: 'k-g', icon: 'relay', title: 'DHCP server on the same subnet', code:
       'Switch# configure terminal\nSwitch(config)# interface vlan 10\nSwitch(config-if)# ip address 10.0.0.2 255.255.255.0\nSwitch(config-if)# ip helper-address 10.0.0.10\nSwitch(config-if)# no shutdown\nSwitch(config-if)# end',
-      note: ['ip helper-address turns the client\'s broadcast DHCP Discover into a unicast to the server, so one DHCP server can serve many VLANs.'] },
+      note: ['The interface is 10.0.0.2/24 and the server is 10.0.0.10, so they share a subnet and nothing has to be relayed. ip helper-address is for a server in another subnet, as on the card for VLAN 30.'] },
     { n: 3, c: 'k-o', icon: 'globe', title: 'DNS for clients (handed out by DHCP)', code:
       'Router(config)# ip dhcp excluded-address 10.0.0.1 10.0.0.20\nRouter(config)# ip dhcp pool VLAN10\nRouter(dhcp-config)# network 10.0.0.0 255.255.255.0\nRouter(dhcp-config)# default-router 10.0.0.1\nRouter(dhcp-config)# dns-server 10.0.0.20\nRouter(dhcp-config)# domain-name networkdna.local\nRouter(dhcp-config)# lease 7\n!\nRouter(config)# ip name-server 10.0.0.20\nRouter(config)# ip domain lookup',
       note: ['Clients learn the DNS server from option 6 of the DHCP offer. ip name-server is for the device itself (so ping www.example.com works from the CLI).'] },

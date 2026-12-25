@@ -46,7 +46,7 @@ blocks = [
        '**Transport mode** adds less overhead and is used between two servers that both run IPsec, or paired with another tunnel (L2TP/IPsec used it). Many "VPN" setups on a router are really **route-based**: an IPsec tunnel carries a virtual tunnel interface (VTI), and ordinary routing decides what goes in.'),
 
     H2('ESP, byte by byte', 'esp'),
-    P('''An ESP packet is a short header, the protected payload, a trailer and an integrity tag. Only the first two fields are in clear; they let the receiver find the right keys and check the packet is new:'''),
+    P('''An ESP packet is a short header, the protected payload, a trailer and an integrity tag. The SPI and sequence number are in the clear, and the IV is sent in the clear as well; the payload and trailer are encrypted. The first two fields let the receiver find the right keys and check the packet is new:'''),
     TABLE(['Field', 'Size', 'Purpose'], [
         ['**SPI** (security parameters index)', '4 bytes', 'a number the receiver chose that names the SA: which keys and algorithms to use. Together with the destination address and protocol it identifies the SA'],
         ['**Sequence number**', '4 bytes (or 8 with ESN)', 'a counter that increases for every packet, for anti-replay; the receiver tracks a sliding window'],
@@ -120,12 +120,12 @@ blocks = [
     TERM('''
     $ sudo ip xfrm state
     src 192.0.2.1 dst 198.51.100.1
-        proto esp spi 0xc4f7a8e1 reqid 1 mode tunnel
+        proto esp spi 0x0b3e9d52 reqid 1 mode tunnel
         replay-window 32 flag af-unspec
         aead rfc4106(gcm(aes)) 0x7a1f…(truncated) 128
         anti-replay context: seq 0x0, oseq 0x2a1, bitmap 0x00000000
     src 198.51.100.1 dst 192.0.2.1
-        proto esp spi 0x0b3e9d52 reqid 1 mode tunnel
+        proto esp spi 0xc4f7a8e1 reqid 1 mode tunnel
         replay-window 32 flag af-unspec
         aead rfc4106(gcm(aes)) 0x41c8…(truncated) 128
         anti-replay context: seq 0x2a0, oseq 0x0, bitmap 0xffffffff

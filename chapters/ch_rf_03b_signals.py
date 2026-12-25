@@ -141,7 +141,7 @@ blocks = [
       ⟪b:PPM⟫, by distance ██      ██  ██      ██      ██  ██
                        ⟪d:every pulse is equal; the gap after it is the bit⟫
 
-      ⟪b:Manchester⟫           ████████    ████    ████████
+      ⟪b:Manchester⟫               ████████        ████    ████████    
                        ⟪d:a change in the middle of every bit; its direction is the bit⟫
     '''),
     WIDGET('rflinecode'),

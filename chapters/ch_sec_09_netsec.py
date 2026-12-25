@@ -80,7 +80,7 @@ blocks = [
     allowed = (reply["src"], 443, reply["dst"], reply["dport"]) in state
     print(f"{'reply back, STATEFUL':34} {reply['src']:>12} -> {reply['dst']:<12} tcp/{reply['dport']:<5} {'allow' if allowed else 'deny':5} (found in the state table)")
     '''),
-    P('''Real rule sets are written in the firewall's own language. These are the same ideas on a Mac (the `pf` packet filter, the same engine as OpenBSD) and on Linux (`nftables`). Treat them as teaching samples: load a new `pf` ruleset on your main Mac only after `sudo pfctl -nf file` parses it, and preferably test in a virtual machine, because a mistake can cut you off or interfere with Apple's own rules.'''),
+    P('''Real rule sets are written in the firewall's own language. On a Mac that language is `pf`, the same engine as OpenBSD. `pf` evaluates rules from first to last, and the last matching rule decides, unless a rule says `quick`. The sample below starts with `block in all`, and the later `pass` rules are the ones that allow SSH and the web ports. Linux `nftables` uses the first match, like the exercise above. Treat them as teaching samples: load a new `pf` ruleset on your main Mac only after `sudo pfctl -nf file` parses it, and preferably test in a virtual machine, because a mistake can cut you off or interfere with Apple's own rules.'''),
     FILE('pf.conf (sample)', '''
     # Default: drop everything arriving, allow everything leaving, and remember connections
     set skip on lo0
@@ -147,7 +147,7 @@ blocks = [
        print(decide(RULES, {"src": "10.0.1.7", "dst": "10.0.0.5", "proto": "tcp", "dport": 22}))
        ''',
        hints=['Loop with `enumerate(rules, 1)` and return as soon as every field of a rule matches.', '`ipaddress.ip_address(a) in ipaddress.ip_network(cidr)` tests CIDR membership; treat `"any"` and `None` as wildcards.'],
-       why='''Order is the whole game. Swap rules 2 and 3 and the admin subnet can no longer reach SSH, because the broad deny matches first. Real firewalls add more fields (interface, flags, state), but the algorithm is exactly this loop, and the same shape sits behind security groups, ACLs and `iptables` chains.''',
+       why='''Order is the whole game. Swap rules 2 and 3 and the admin subnet can no longer reach SSH, because the broad deny matches first. Real firewalls add more fields (interface, flags, state), but the algorithm is exactly this loop, and the same shape sits behind ACLs and `iptables` chains. A security group has only allow rules, and their order does not matter.''',
        starter='''
        import ipaddress
 
@@ -217,9 +217,9 @@ blocks = [
        internet ──▶ [ firewall ] ──▶ ⟪r:[ IPS ]⟫ ──▶ [ core switch ] ──▶ servers
                                       ⟪d:can drop a packet: a false positive blocks real traffic⟫
     '''),
-    P('''A signature is a short rule. This Suricata rule raises an alert when a single source makes five SSH connection attempts to your network in a minute. It is the network version of the `fail2ban` and log-triage exercises that you will do in [Defending Your Mac and Servers](#defend):'''),
+    P('''A signature is a short rule. This Suricata rule raises an alert when a single source sends five TCP SYN packets to port 22 in a minute. A SYN is the first packet of a connection attempt. `flow:established` would count later packets of a login instead, and one ordinary login sends more than five. It is the network version of the `fail2ban` and log-triage exercises that you will do in [Defending Your Mac and Servers](#defend):'''),
     FILE('local.rules (Suricata)', '''
-    alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH brute force: 5 attempts in 60 seconds"; flow:to_server,established; \\
+    alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH brute force: 5 attempts in 60 seconds"; flow:to_server; flags:S,12; \\
         threshold:type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000001; rev:1;)
     '''),
     P('''Two honest limitations. First, **encryption blinds a network IDS**: since almost everything is TLS now, the payload is invisible, which is why detection moves towards metadata, endpoints and DNS. Second, **an alert is only useful if someone reads it**: tune out the noise, and send the rest to a place with an owner. The packet cases in [the Wireshark chapter](#wireshark) and [Detection: Notice in Time](#sec-detect), later in this part, show what to look for. [The detection and reporting chapter of the Ethical Hacking course](#hack-blue) does the same for the attacks of that course, and shows how to write it up.'''),

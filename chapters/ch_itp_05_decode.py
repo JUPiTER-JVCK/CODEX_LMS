@@ -27,7 +27,7 @@ blocks = [
     H2('Read the envelope first', 'headers'),
     P('''The headers your mail server added are the most trustworthy part of the message, because the sender did not write them. Read them bottom to top (each server adds its lines on top), and find the receiving server’s verdict:'''),
     SH("grep -iE '^(received|authentication-results|from|reply-to|return-path):' -A1 invoice.eml"),
-    UL('**`spf=fail`**: the server that delivered it (`203.0.113.45`) is not one the sending domain lists as allowed.',
+    UL('**`spf=fail`**: `203.0.113.45` is not allowed to send for the MAIL FROM domain `example-payroll.test` (`smtp.mailfrom`).',
        '**`dkim=none`** and **`dmarc=fail`**: no signature, and the domain in **From** did not authenticate.',
        '**Reply-To** is a different domain from **From**. Replies go to the attacker, whatever the From line says.',
        'The **Subject** is MIME-encoded (`=?UTF-8?B?…?=`): Base64 of UTF-8, normal for any subject with a dash or an accent.'),
@@ -122,7 +122,7 @@ blocks = [
     SH("echo 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9' | base64 -d; echo"),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [P06: What is listening, and who can reach it?](#itp-inventory) turns from what arrives to what you expose. For more on mail authentication see [Spoofing](#hack-spoof); for the encodings, [Cryptography Foundations](#crypto).'''),
+    P('''Next: [P06: What is listening, and who can reach it?](#itp-inventory) turns from what arrives to what you expose. For more on mail authentication see [DNS mail](#hack-dns/mail); for the encodings, [Cryptography Foundations](#crypto).'''),
 ]
 
 terms = [

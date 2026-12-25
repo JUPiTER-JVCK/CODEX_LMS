@@ -80,7 +80,7 @@ blocks = [
           Q('At very high noise the best guess is a blur. Why?', [('Many originals are possible, and their average is a blur', True), ('The network is too small', False)], 'With less noise fewer originals remain possible.'),
           Q('You raise the guidance and all results begin to look alike. Why?', [('Guidance pushes towards what is most typical for the prompt', True), ('The random numbers ran out', False)], 'You trade variety for obedience.'),
           Q('A model misreads a serial number in a 12-megapixel photo. What do you try first?', [('Crop to the label', True), ('Ask it to try harder', False)], 'The photo was shrunk before the model saw it.')),
-    H2('See it for real: one hundred steps on your own machine', 'real'),
+    H2('See it for real: a few steps on your own machine', 'real'),
     P('The library `diffusers` runs open image models. On a Mac with Apple silicon use `mps`. The first run downloads several gigabytes, so read the licence and the size on the model’s page first.'),
     FILE('paint.py', '''
     # python3 -m pip install diffusers transformers accelerate torch

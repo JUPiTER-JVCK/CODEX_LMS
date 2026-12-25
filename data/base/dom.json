@@ -166,7 +166,7 @@
   },
   {
    "t": "p",
-   "text": "Two globals start every DOM script. `window` is the **global object** of the page: `setTimeout`, `fetch`, `localStorage`, `location`, `history`, `innerWidth` and every global variable live on it, so `window.fetch === fetch`. `document` is the root of the tree (`window.document`), with `document.documentElement` (`<html>`), `document.head` and `document.body` as shortcuts.",
+   "text": "Two globals start every DOM script. `window` is the **global object** of the page: `setTimeout`, `fetch`, `localStorage`, `location`, `history`, `innerWidth` and variables declared with `var` live on it, so `window.fetch === fetch`. A top-level `let`, `const` or `class` is a global binding and is not a property of `window`. `document` is the root of the tree (`window.document`), with `document.documentElement` (`<html>`), `document.head` and `document.body` as shortcuts.",
    "line": 101
   },
   {
@@ -1914,7 +1914,7 @@
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "            ⟪c:1. CAPTURE⟫ (down)                         ⟪m:3. BUBBLE⟫ (up)\n   window ─────────────┐                          ┌──────────── window\n   document ───────────┤                          ├──────────── document\n   <body> ─────────────┤                          ├──────────── <body>\n   <section#panel> ────┤                          ├──── <section#panel>   ◀ stopPropagation() here\n   <div.card> ─────────┤                          ├──────── <div.card>       stops the rest\n                       ▼                          │\n                 ⟪y:2. TARGET⟫  <button#save>  ───────┘ \n                  listeners on the target run in registration order",
+   "code": "            ⟪c:1. CAPTURE⟫ (down)                         ⟪m:3. BUBBLE⟫ (up)\n   window ─────────────┐                          ┌──────────── window\n   document ───────────┤                          ├──────────── document\n   <body> ─────────────┤                          ├──────────── <body>\n   <section#panel> ────┤                          ├──── <section#panel>   ◀ stopPropagation() here\n   <div.card> ─────────┤                          ├──────── <div.card>       stops the rest\n                       ▼                          │\n                 ⟪y:2. TARGET⟫  <button#save>  ───────┘ \n                  On the target, capture listeners run first, then the other listeners, and each group runs in registration order",
    "line": 892
   },
   {
@@ -2075,7 +2075,7 @@
    "how": [
     {
      "t": "p",
-     "text": "Adds `listener` to the target's list for `type`. When an event of that type is dispatched and its path passes through the target in the matching phase (bubble by default, capture with `capture: true`), the browser calls the listener with the event object; `this` inside a `function` listener is `e.currentTarget` (arrow functions keep the outer `this`). Several listeners can share a type and run in registration order. Adding the very same function twice for the same type and phase is ignored.",
+     "text": "Adds `listener` to the target's list for `type`. When an event of that type is dispatched and its path passes through the target in the matching phase (bubble by default, capture with `capture: true`), the browser calls the listener with the event object; `this` inside a `function` listener is `e.currentTarget` (arrow functions keep the outer `this`). Several listeners can share a type. On the target, capture listeners run first, then the other listeners, and each group runs in registration order. Adding the very same function twice for the same type and phase is ignored.",
      "line": 1
     },
     {

@@ -46,7 +46,7 @@ blocks = [
     ]),
 
     H2('Do not open it!', 'careful'),
-    P('''The first impulse is `sqlite3 messages.db`. That would be a mistake that cannot be undone. Next to the database lies `messages.db-wal`. In it are the newest changes, which the app had not yet merged. SQLite merges them itself as soon as somebody opens the database, and then **deletes** the second file. Try it with a copy of the copy:'''),
+    P('''The first impulse is `sqlite3 messages.db`. That would be a mistake that cannot be undone. Next to the database lies `messages.db-wal`. In it are the newest changes, which the app had not yet merged. SQLite merges them itself as soon as somebody opens the database. On this Mac, opening the copy with sqlite3 merged the log, and `messages.db-wal` was still there afterward. Try it with a copy of the copy:'''),
     TERM(f'''
     $ mkdir try && cp messages.db messages.db-wal try/
     $ ls try
@@ -54,9 +54,9 @@ blocks = [
     $ sqlite3 try/messages.db 'SELECT count(*) FROM message'
     {N + 4}
     $ ls try
-    messages.db
+    messages.db      messages.db-shm  messages.db-wal
     '''),
-    P(f'''One harmless question, and one of two pieces of evidence has vanished. If you had done that with the original, nobody could ever check again what was in the database before and what came from the log.'''),
+    P(f'''One harmless question, and the database has changed: the log was merged, and `messages.db-wal` was still there afterward. If you had done that with the original, nobody could ever check again what was in the database before and what came from the log.'''),
     P('''So: fingerprints, copies, and then read with two words that SQLite takes seriously. `-readonly` forbids changes. `immutable=1` says “pretend that nobody will ever change this file”, and then the log is not touched, but **not read** either.'''),
     TERM(f'''
     $ shasum -a 256 messages.db*
@@ -158,7 +158,7 @@ blocks = [
        else:
            raise AssertionError("that was a ZIP archive")
        ''',
-       why='Six numbers, and you know how large the file has to be, whether something was deleted, and whether a second file is missing.'),
+       why='Four values, and you know how large the file has to be, whether something was deleted, and whether a second file is missing.'),
 
     CHECK('itp-phone-check', 'Check your understanding',
           Q('You get only `messages.db` from a phone, without a file ending in `-wal`. What may be missing?', [('The newest entries', True), ('The oldest entries', False), ('Nothing', False)], 'The header even says that a log belongs to it.'),

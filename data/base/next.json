@@ -884,7 +884,7 @@
      "children": []
     },
     {
-     "text": "`tldr`, a community collection of short, practical examples: `brew install tldr`, then `tldr tar`. Use it to remember, not to learn; follow up in the man page.",
+     "text": "`tldr`, a community collection of short, practical examples: `brew install tlrc`, then `tldr tar`. Use it to remember, not to learn; follow up in the man page.",
      "children": []
     },
     {
@@ -929,7 +929,7 @@
     [
      "ARP",
      "826",
-     "Two pages"
+     "Ten pages in the text at rfc-editor.org"
     ],
     [
      "Private address space",
@@ -1480,14 +1480,14 @@
    "task": [
     {
      "t": "p",
-     "text": "Create `~/lab/review.txt` with ten lines, each a command or snippet from this book that you want to be able to produce from memory. Write a zsh function `quiz` that prints one random line using `sort -R | head -1`, then prompts you to type it, and prints the line after you press Return.",
+     "text": "Create `~/lab/review.txt` with ten lines, each a command or snippet from this book that you want to be able to produce from memory, with a comment after `#`. Write a zsh function `quiz` that picks one random line with `sort -R | head -1`, prints the comment, prompts you to type the command, and prints the whole line after you press Return.",
      "line": 1
     }
    ],
    "hints": [
     "`read -r` waits for input; `sort -R` shuffles lines on macOS."
    ],
-   "solution": "quiz() {\n  local line\n  line=$(sort -R ~/lab/review.txt | head -1)\n  print -r -- \"Type from memory, then press Return to reveal:\"\n  read -r\n  print -r -- \"$line\"\n}",
+   "solution": "quiz() {\n  local line comment\n  line=$(sort -R ~/lab/review.txt | head -1)\n  comment=${line#*# }\n  print -r -- \"$comment\"\n  print -r -- \"Type the command from memory, then press Return to reveal:\"\n  read -r\n  print -r -- \"$line\"\n}",
    "why": [
     {
      "t": "p",

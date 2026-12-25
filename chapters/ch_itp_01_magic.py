@@ -30,7 +30,7 @@ blocks = [
     P('''An extension is part of the **name**, and anyone can rename a file. What a program actually needs is in the first bytes: almost every format starts with a fixed **signature** (a “magic number”) so a reader can check it has the right kind of file before it tries to parse it.
     PNG starts `89 50 4E 47 0D 0A 1A 0A`, PDF starts `%PDF-`, ZIP starts `PK` and two more bytes, SQLite starts with the sixteen bytes `SQLite format 3` and a zero. `file` and #HEX → Structure both read these, and both ignore the name.'''),
     WIDGET('itpmagic', project=PJ, names=['invoice.jpg', 'notes.txt', 'backup.tar', 'contacts.db.bak', 'voice-memo.m4a', 'IMG_0412', 'README', 'holiday.png', 'scan.png', 'vault.bin', '.DS_Store']),
-    P('''Three of the files say nothing about themselves in their names (`IMG_0412`, `README`, `vault.bin`); the rest claim to be something they are not. Notice the **near misses** too: `voice-memo.m4a` is a WAV, and a WebP starts with the same four bytes, `RIFF`. A signature can share a prefix with another; read all of it.'''),
+    P('''Five names disagree with the bytes, and `vault.bin` already carries a matching extension. Notice the **near misses** too: `voice-memo.m4a` is a WAV, and a WebP starts with the same four bytes, `RIFF`. A signature can share a prefix with another; read all of it.'''),
     CALLOUT('gotcha', 'A signature is evidence, not proof',
             'It says what a reader will *try* to do with the file, nothing about whether the rest is well formed or harmless. A PDF with the right first bytes can still carry JavaScript (#HEX → Structure lists “N things worth a look” for a PDF, such as **Runs JavaScript** or **Acts when it is opened**). And a missing signature does not mean “safe”: plain text has none.'),
     P('''`backup.tar` is a gzip stream, not a tar. Gzip’s header can keep the file’s original name and time, so it tells you more than its own name does: `gzip -lN backup.tar` shows it was `accounts.csv`. `README` is text, but UTF-16 with a byte-order mark (`FF FE`), so `cat` shows letters separated by gaps; `iconv -f UTF-16 -t UTF-8 README` reads it.'''),
@@ -86,7 +86,7 @@ blocks = [
        why='Reading the bytes yourself is the habit. `file` is a very good guesser, and it is still a guesser.'),
     EX('itp-magic-ex2', 'Where does the PNG end?', 'terminal',
        'Find the offset just after the `IEND` chunk of `holiday.png` from the shell. (`IEND` is followed by its 4-byte CRC.)',
-       "grep -obUaP 'IEND' holiday.png   # prints OFFSET:IEND; the PNG ends at OFFSET + 4 + 4\n# or: python3 -c \"d=open('holiday.png','rb').read(); print(d.index(b'IEND')+8)\"",
+       "grep -obUa 'IEND' holiday.png   # prints OFFSET:IEND; the PNG ends at the printed offset plus 8\n# or: python3 -c \"d=open('holiday.png','rb').read(); print(d.index(b'IEND')+8)\"",
        hints=['The chunk is length (4), type (4), data (0 for IEND), CRC (4). The type is where grep finds it.'],
        why='The answer, ' + str(HOL['png_end']) + ', is where the ZIP starts. Two tools agreeing on an offset is good evidence.'),
 

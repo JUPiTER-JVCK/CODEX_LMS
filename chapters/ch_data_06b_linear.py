@@ -83,7 +83,7 @@ blocks = [
     P('If one input is a temperature around 300 and another a fraction below 1, the valley is a long, narrow gorge. Steps that are safe across it are far too short along it. Subtract the mean and divide by the standard deviation, computed on the training data only, and the valley becomes round.'),
     RUN('''
     def steps_needed(scale):
-        # minimise (x*scale - 3)^2 + (y - 1)^2 with the largest step that is still stable
+        # minimise (x*scale - 3)^2 + (y - 1)^2; use a step that is safely below the stability limit: rate = 0.9 / max(scale ** 2, 1)
         x = y = 0.0
         rate = 0.9 / max(scale ** 2, 1)
         for step in range(1, 1_000_000):

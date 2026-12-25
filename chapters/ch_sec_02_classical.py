@@ -78,7 +78,7 @@ blocks = [
     key letter: with key `CIPHER`, the first letter is shifted by 2 (C), the second by 8 (I), the third by 15 (P), and after six letters the key repeats. The same plaintext letter now becomes *different* ciphertext letters depending on its position, so a single letter-frequency table no longer applies.'''),
     P('''A worked example. The key `CIPHER` is written under the message and repeated; each plaintext letter is moved forward by the key letter beneath it:'''),
     ASCII('''
-      ⟪b:plaintext⟫    T  H  E  S  E  C  U  R  I  T  Y        ⟪d:each letter is shifted by the key letter above it⟫
+      ⟪b:plaintext⟫    T  H  E  S  E  C  U  R  I  T  Y        ⟪d:each letter is shifted by the key letter beneath it⟫
       ⟪y:key⟫          C  I  P  H  E  R  C  I  P  H  E        ⟪d:C=2, I=8, P=15, H=7, E=4, R=17: the key repeats⟫
       ⟪g:ciphertext⟫   V  P  T  Z  I  T  W  Z  X  A  C
 

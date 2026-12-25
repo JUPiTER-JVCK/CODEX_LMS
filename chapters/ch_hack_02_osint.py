@@ -126,7 +126,7 @@ for name in sorted(hosts):
     these patterns within minutes, so a leaked cloud key is usually abused before its owner notices. Attackers search code hosts for your company name and domain, and defenders run the same scanners on their own repositories before pushing.'''),
     SH('''
         brew install gitleaks trufflehog
-        gitleaks detect --source . --verbose                 # scan a repository, including its history
+        gitleaks git --verbose                               # scan a repository, including its history. detect is the old name
         trufflehog git file://. --only-verified              # also tests whether a found key still works
         git log -p -S'AKIA' -- .                             # search history yourself: who added a string, and when
         '''),
@@ -145,16 +145,17 @@ for name in sorted(hosts):
         '''),
     WIDGET('hkentropy'),
     P('''Entropy alone raises false alarms (a long identifier or a hash is also "random") and patterns alone miss custom keys, which is why real tools combine both and why **verifying** a finding (does the key still work?) matters. Try it in the exercise below.'''),
-    P('''**Metadata** is the other accidental leak. A photograph from a phone carries the device model and, unless the setting is off, **GPS coordinates**; an Office document or PDF carries the author, the software, sometimes the folder path and the printer; a spreadsheet remembers deleted sheets.
-    `exiftool` reads all of it, and `exiftool -all=` strips it.'''),
+    P('''**Metadata** is the other accidental leak. A photograph from a phone carries the device model and, unless the setting is off, **GPS coordinates**; an Office document or PDF carries the author, the software, sometimes the folder path and the printer; a spreadsheet can still hold a hidden sheet; a deleted sheet is removed when the file is saved.
+    `exiftool` reads all of it. `exiftool -all=` can remove metadata from a photo; a PDF keeps the old metadata, so export the PDF afresh, and DOCX or XLSX metadata has to be edited inside the archive because ExifTool only reads those files.'''),
     WIDGET('hkexif'),
     P('''Where do those tags live? Inside the JPEG, before the picture: a small TIFF structure in the `APP1` segment, with the GPS position in its own directory and, often, a thumbnail made before any crop. Here is one photo taken apart; [File Formats](#formats) explains the structure byte by byte.'''),
     WIDGET('exifmap', b64=samples.jpegs()['photo'], title='One photo, taken apart', sub='A phone-style JPEG: the Exif tags a stranger can read, the thumbnail that still shows what was cropped out, and what is left after stripping. Click any tag to see its bytes.'),
-    CMD('exiftool', 'sec-audit', 'brew:exiftool', 'Read and remove metadata in photos, PDFs and Office documents.',
+    CMD('exiftool', 'sec-audit', 'brew:exiftool', 'Read metadata in photos, PDFs and Office documents, and remove it from a photo.',
         'exiftool [options] FILE...',
         ['`exiftool` prints every tag it can find. For a photo that usually includes the camera, the time and, if location services were on, the position. For documents it shows the author, the application and the creation and modification dates.',
-         'Use it before you publish a file (to see what you are giving away), and on files you collect during a test (to learn user names and software versions). On a Mac, `mdls FILE` shows what Spotlight indexed, including `kMDItemLatitude` and `kMDItemLongitude`.'],
-        flags=[('-gps:all', 'only the GPS tags'), ('-a -G1 -s', 'every tag with its group and short names'), ('-all= FILE', 'remove all metadata (writes a backup `FILE_original` unless `-overwrite_original`)'), ('-csv DIR', 'one row per file, for a whole folder')],
+         'Use it before you publish a file (to see what you are giving away), and on files you collect during a test (to learn user names and software versions). On a Mac, `mdls FILE` shows what Spotlight indexed, including `kMDItemLatitude` and `kMDItemLongitude`.',
+         '`exiftool -all=` can remove metadata from a photo; a PDF keeps the old metadata, so export the PDF afresh, and DOCX or XLSX metadata has to be edited inside the archive because ExifTool only reads those files.'],
+        flags=[('-gps:all', 'only the GPS tags'), ('-a -G1 -s', 'every tag with its group and short names'), ('-all= FILE', 'remove metadata from a photo (writes a backup `FILE_original` unless `-overwrite_original`)'), ('-csv DIR', 'one row per file, for a whole folder')],
         examples=[('ex', 'Where was this photo taken?', 'exiftool -gps:all photo.jpg', '''
             GPS Latitude                    : 51 deg 30' 26.00" N
             GPS Longitude                   : 0 deg 7' 39.00" W
@@ -360,7 +361,7 @@ exiftool -gps:all /tmp/share.jpg; echo "exit: $?"''',
             H3('4. Leaks'),
             P('''Search a code host for your domain and organisation name, run `gitleaks` on your own repositories, and run `exiftool -r` over the documents on your website. Record everything, even if it turns out to be harmless.'''),
             H3('5. Reduce and re-check'),
-            P('''Choose the three cheapest fixes (for example publish `security.txt`, remove metadata from three PDFs, set up an alert for new certificates), do them, and repeat the relevant search to show the change. Write one paragraph on what you decided *not* to hide, and why.''')),
+            P('''Choose the three cheapest fixes (for example publish `security.txt`, export three PDFs afresh so the old metadata is gone, set up an alert for new certificates), do them, and repeat the relevant search to show the change. Write one paragraph on what you decided *not* to hide, and why.''')),
     H2("See it for real: passive recon on a public domain", "real"),
     P("Everything here asks public databases, not the target. Practise on `example.com`, `iana.org`, or a domain you own."),
     SH("whois example.com | head -30"),

@@ -55,7 +55,7 @@ blocks = [
     LAB('trafficcorr', 'You recorded somebody’s pattern at the entrance. Find it among the streams at the exit. Then switch on constant dummy traffic and try again.'),
     LAB('mixnet', 'The answer for people who can wait: collect messages, shuffle, send. Choose how long to wait and see how many people you hide among.'),
     TABLE(['System', 'Delay', 'Holds against', 'Does not hold against'], [
-        ['VPN', 'none', 'the café, your provider', 'the VPN company, which now sees everything'],
+        ['VPN', 'none', 'the café, your provider', 'The VPN company sees what your internet provider saw before: who you connect to, not the contents of a TLS session.'],
         ['Tor', 'about a second', 'any single relay, the site', 'somebody who sees both ends'],
         ['Mix network', 'minutes', 'even that', 'impatience'],
     ]),

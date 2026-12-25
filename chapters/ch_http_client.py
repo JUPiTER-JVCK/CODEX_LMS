@@ -67,7 +67,7 @@ blocks = [
     H3('Three modes, three questions', 'modes'),
     P('''The pane has three modes, chosen from an underlined bar at the top. The bar’s tooltip puts each in a line: *Requests: build and send a request. Site Explorer: read published paths. Network: inspect hosts, interfaces and connections.* This chapter teaches **Requests**. The **Extract** tab, **Site Explorer** and **Network** have the next one, [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore).'''),
     TABLE(['Mode', 'What it is', 'It sends a request when…'], [
-        ['**Requests**', 'Build one HTTP request, send it, read the response. The response has four tabs: **Body**, **Headers**, **Extract**, **Connection**.', 'you press **Send** or [[⌘Return]], or press [[Return]] in the address field'],
+        ['**Requests**', 'Build one HTTP request, send it, read the response. The response has four tabs: **Body**, **Headers**, **Extract**, **Connection**.', 'you press **Send** or [[⌘Return]], press [[Return]] in the address field, or press **Map**'],
         ['**Site Explorer**', 'A command line over one website’s published paths: `robots.txt`, the sitemaps it names, and links in pages you fetch.', 'you type `open` (it reads `robots.txt`, the sitemaps and the entry page) or `get`. `ls`, `cd`, `tree` and `find` read the map and send nothing'],
         ['**Network**', 'What a name or an IP address is: its addresses, the name behind each address, what kind of address it is, its DNS records, a TLS certificate probe and, if you choose, who runs the network and which country.', 'you press **Look Up** (your own resolver answers) or **Check Certificate** (a TLS handshake, no HTTP). A network or country lookup happens only if you chose a provider'],
     ]),
@@ -75,12 +75,12 @@ blocks = [
     ASCII(_pane()),
     CALLOUT('why', 'Why the three are in one pane',
             'The questions follow each other. A request fails, so you look up the name; the name looks right, so you check the certificate; the certificate is fine, so you map what the site publishes to see whether you are on the right path at all. '
-            'Doing that in four tools means retyping the address four times and losing the thread. In one pane, the **Map** button next to the address sends the address to Site Explorer, and the Site Explorer console’s `req` command sends a path back to Requests. Neither sends anything by itself.'),
+            'Doing that in four tools means retyping the address four times and losing the thread. In one pane, the **Map** button next to the address sends the address to Site Explorer, and the Site Explorer console’s `req` command sends a path back to Requests. The Map button runs `open`, and `open` fetches the site’s robots.txt, sitemaps, and entry files.'),
 
     H2('The rules the client keeps', 'rules'),
     P('''Every network tool has a personality, and this one’s is **cautious by default**. The rules are few, and each one answers a way real people get hurt by a tool that was too eager. State them first, and the rest of the chapter makes sense.'''),
     H3('1. Nothing happens by itself', 'nothing'),
-    P('''A request is sent only when you press **Send** or [[⌘Return]], press [[Return]] in the address field, press [[Return]] on a Site Explorer Console command, or choose **Fetch** on an Extract row. Not as you type a URL, and not when you load something.
+    P('''A request is sent only when you press **Send** or [[⌘Return]], press [[Return]] in the address field, press **Map**, press [[Return]] on a Site Explorer Console command, choose **Fetch** on an Extract row, or open a Browser Visit. **Map** runs `open`, which fetches the site’s robots.txt, sitemaps and entry files. Opening a Browser Visit sends a GET. Not as you type a URL, and not when you load something.
     Loading a request from history, a collection, a pasted `curl` command, an Extract row (**Load as Request**) or a Console `req` fills in the builder and **sends nothing**. Extract reads only the response already in hand; everything that reaches out (**Fetch**, **Download**, **Image Previews**, **Site Explorer → Crawl**, **AI Extraction…**) is something you ask for by name, and each shows what it will do first.'''),
     CALLOUT('why', 'Why it matters in the real world',
             'A tool that sends as you type will, sooner or later, send a half-typed `DELETE` to a production URL, or send the first four letters of a hostname to a stranger. Address bars that look up or prefetch as you type are a well-known source of both accidents and leaks. '
@@ -425,7 +425,7 @@ Content-Type: {{contentType}}
            print("stopped:", e)
        ''',
        hints=['`re.sub` accepts a function: it is called with the match and returns the replacement. Raising an exception inside it stops the whole substitution.', 'Test `name in source`, not the value’s truth: an empty string is a value, and only a name that is in neither dictionary stops the request.', '`"api.example.com.evil.example"` must not pass: compare the whole host with `in`, not with `startswith`.'],
-       why='''The refusal is the feature. A template engine that silently substitutes an empty string, or leaves ``{{token}}`` in place, sends a malformed request that *looks* fine, and you spend an hour on a `401` that is really a typo. Stopping with the name in the message turns it into a ten-second fix. '
+       why='''The refusal is the feature. A template engine that silently substitutes an empty string, or leaves ``{{token}}`` in place, sends a malformed request that *looks* fine, and you spend an hour on a `401` that is really a typo. Stopping with the name in the message turns it into a ten-second fix.
        The host check is the same idea turned on security: a credential belongs to a place, not to a request. (A secret that was never saved is left out of `env` altogether, so it reaches `fill` as a missing name, which is why “empty” and “missing” are different things.) Notice the order too. Environment beats file, so a value in a shared file cannot override the environment you chose, which is how you stay in control of where “prod” points.''',
        starter='''
        import re
@@ -483,7 +483,7 @@ Content-Type: {{contentType}}
        console.log(getPath(answer, "$.data.items[1].id"));
        ''',
        hints=['One regular expression with three alternatives, used with `match` and the `g` flag, gives you the steps in order.', 'Decide the key from the first characters of the step: `.` for a name, `[\'` for a quoted name, otherwise a number.', 'Check `cur === null || typeof cur !== "object"` before each step so a missing level gives `undefined` and not an error.'],
-       why='''This is the smallest useful JSONPath, and it is enough to show why chaining is safe or not. The path is *data in the file*, but it only reads; it never runs. Compare a design that lets the file contain a script to compute the token: now the file is a program, and every pulled branch is a place for someone to run code on your Mac. '
+       why='''This is the smallest useful JSONPath, and it is enough to show why chaining is safe or not. The path is *data in the file*, but it only reads; it never runs. Compare a design that lets the file contain a script to compute the token: now the file is a program, and every pulled branch is a place for someone to run code on your Mac.
        Returning `undefined` for a missing step, and having the caller turn that into “the request stops and says why”, is the other half: the failure is loud, early and specific.''',
        starter='''
        function getPath(obj, path) {

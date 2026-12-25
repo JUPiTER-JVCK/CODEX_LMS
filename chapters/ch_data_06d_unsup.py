@@ -5,7 +5,7 @@ blocks = [
     H2('Three centres looking for their points', 'kmeans'),
     P('[Data Mining](#datamining/initial-centres) showed **k-means** with two centres. With three it runs the same way: choose three points as centres, give every data point to the nearest one, move each centre to the middle of its points, and repeat until nothing moves. It is the first thing everybody tries, because it is fast and usually good enough.'),
     LAB('kmeans', 'Run it on round groups and count the rounds. Then switch to the rings. The method stops, satisfied, with a result that is plainly wrong.'),
-    P('It has three habits to know about. It finds round groups of similar size, whether or not there are any. It needs to be told how many. And its result depends on where the centres start, so libraries run it several times and keep the best. For the number of groups, look at how fast the total distance falls as you add centres, and stop where adding another barely helps.'),
+    P('It has three habits to know about. It finds round groups of similar size, whether or not there are any. It needs to be told how many. And its result depends on where the centres start, so libraries run it several times and keep the best. For the number of groups, look at how fast the total squared distance falls as you add centres, and stop where adding another barely helps.'),
     RUN('''
     import random
     random.seed(2)
@@ -123,7 +123,7 @@ blocks = [
     H2('Practice', 'practice'),
     CHECK('mlunsup-check', 'Check your understanding',
           Q('Two groups form concentric rings. Which method separates them?', [('DBSCAN', True), ('k-means', False)], 'k-means divides space with straight borders between centres, and the rings share a centre.'),
-          Q('You add a cluster and the total distance falls. Does that show that the extra cluster is real?', [('No, it always falls', True), ('Yes', False)], 'With one centre per point the distance is zero. Look for the bend, not for the minimum.'),
+          Q('You add a cluster and the total squared distance falls. Does that show that the extra cluster is real?', [('No, it always falls', True), ('Yes', False)], 'With one centre per point the squared distance is zero. Look for the bend, not for the minimum.'),
           Q('Why are columns usually scaled before PCA?', [('Otherwise the column with the largest numbers dominates', True), ('PCA works only with numbers below 1', False)], 'Spread depends on the unit: metres or millimetres.'),
           Q('What does DBSCAN do with a point that has no neighbours?', [('Calls it noise', True), ('Gives it to the nearest cluster', False)], 'This makes it useful for finding anomalies.')),
     H2('See it for real: digits without labels', 'real'),

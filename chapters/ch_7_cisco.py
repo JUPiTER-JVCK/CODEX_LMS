@@ -893,8 +893,7 @@ blocks = [
             Gateway of last resort is 203.0.113.1 to network 0.0.0.0
 
             S*    0.0.0.0/0 [1/0] via 203.0.113.1
-                  192.168.50.0/24 is subnetted, 1 subnets
-            S        192.168.50.0 [1/0] via 10.0.12.2''')],
+            S        192.168.50.0/24 [1/0] via 10.0.12.2''')],
         see=['show ip route', 'router ospf'], tags=['routing'])
     ,
     CMD('show ip route', 'ios-show', 'ios-rt', 'The routing table: what the router will do with each destination.',

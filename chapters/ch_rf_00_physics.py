@@ -180,7 +180,7 @@ blocks = [
         for snr in (0, 10, 20, 30, 40):
             print(f"{mhz} MHz at {snr:2} dB SNR: {capacity_mbps(mhz, snr):7.1f} Mb/s for each stream")
     '''),
-    P('''Four times the bandwidth gives four times the capacity at the *same* SNR, but it also collects four times the noise, 6 dB, so at the edge of coverage a wide channel can be slower than a narrow one. That is why access points fall back to 20 MHz, and why “80 MHz” on the box is not automatically better.'''),
+    P('''Four times the bandwidth collects four times the noise, so the SNR falls by 6 dB; Shannon’s capacity does not fall, but a real wide channel can still fail at the edge because its slowest rate needs a minimum SNR. That is why access points fall back to 20 MHz, and why “80 MHz” on the box is not automatically better.'''),
 
     H2('Too strong is also a problem', 'overload'),
     P('''Weak signals are half the story. A receiver also has a largest signal it can handle. Above it, the amplifiers bend the waveform, and a bent waveform contains frequencies that were never transmitted. The spectrum fills with copies and mixtures of the real signals, called **intermodulation**. Everything looks alive, and most of it is false.

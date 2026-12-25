@@ -211,7 +211,7 @@ blocks = [
     ]),
     P('Try adding `const devices: Device[] = []; console.log(devices[0].id);` to `adapter.ts`. Compare the error with the [indexed access option](https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html). Repair it with a missing-item branch. The practice task below then tightens the contract to require a non-empty ID and a reported flag.'),
     H2('From a text field to a typed port', 'port'),
-    P('An HTML number control exposes a string through `value`. An empty box yields the empty string. Converting that with `Number` produces zero. A different control might accept `1e3` as a number even though your written contract only allows decimal digits. Specify the wire format before converting.'),
+    P('An HTML number control accepts `1e3`, because `1e3` is a valid floating-point number; this page uses a text field, so the parser still has to decide which strings it allows. An empty box yields the empty string. Converting that with `Number` produces zero. Specify the wire format before converting.'),
     P('This live page runs the JavaScript a browser receives. Try `443`, `00080`, an empty field and `1e3`. Open the JavaScript tab and comment out the first line containing an if statement. Which inputs now pass the range check?'),
     CODE('webplay', r'''
     <label>Service port <input id="port" value="443" inputmode="numeric"></label>
@@ -308,7 +308,7 @@ blocks = [
           Q('Why constrain a generic with extends?', [('To make a runtime copy', False), ('To require operations the function uses', True)], 'The type parameter retains the caller’s more specific type.'),
           Q('What does noUncheckedIndexedAccess reveal?', [('An indexed lookup may be absent', True), ('Whether an HTTP endpoint is reachable', False)], 'A collection can lack the requested key or index.')),
     PROJECT('typescript-project', 'Write a checked API adapter', 'intermediate', 60, ['TypeScript', 'fetch', 'validation'],
-            H3('Define the boundary'), P('Model a device record from [Web APIs](#apis). Keep response data as unknown until the adapter validates it.'),
+            H3('Define the boundary'), P('Model a device record from [Web APIs](#apis). Fetch it from a local URL, for example `http://127.0.0.1:3000/api/devices` once a local devices API returns that record. Keep response data as unknown until the adapter validates it.'),
             H3('Handle both outcomes'), P('Return a discriminated result for a valid response or a failure. Write tests for an absent field, a wrong field type and an unsuccessful status.'),
             H3('Verify'), P('Run tsc --noEmit and your tests. Add one more result case and confirm the exhaustive switch asks you to handle it.')),
     H2('See it for real: check and run', 'real'),

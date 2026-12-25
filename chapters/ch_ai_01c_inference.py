@@ -1,9 +1,9 @@
 from more import *
 
 blocks = [
-    P('A model with eight billion weights sits on your disk. You ask it a question, and the first word takes two seconds. The rest streams out at twenty words a second. A colleague with a graphics card gets a hundred. A company serves ten thousand people from the same model at once. Where do these numbers come from? Almost all of them follow from one fact: to write one token, a model reads every one of its weights from memory once.'),
+    P('A model with eight billion weights sits on your disk. You ask it a question, and the first word takes two seconds. The rest streams out at twenty words a second. A colleague with a graphics card gets a hundred. A company serves ten thousand people from the same model at once. Where do these numbers come from? Almost all of them follow from one fact: to write one token, a dense model reads every weight once; a mixture-of-experts model reads only the experts chosen for that token.'),
     H2('Will it fit, and how fast can it go?', 'fit'),
-    P('The size of the weights is a multiplication: number of weights times bits per weight. The speed limit is a division: memory bandwidth by that size. No clever software can beat the second number for a single conversation, because the bytes have to travel.'),
+    P('The size of the weights is a multiplication: number of weights times bits per weight. The speed limit is a division: memory bandwidth by that size. For one conversation, reading every weight once per token sets the speed unless a smaller model guesses ahead and the large model checks several tokens in one read.'),
     WIDGET('llmfit'),
     TABLE(['Set the lab to', 'And answer'], [
         ['8 billion, 16-bit, laptop with 16 GB', 'Why does it not fit, although 16 GB are installed?'],
@@ -166,7 +166,7 @@ blocks = [
        hints=['The format is `"<4sIQQ"`: four letters, one number of 32 bits, two of 64 bits, the smallest byte first.', 'Check the length before you unpack, otherwise `struct` raises its own error.'],
        why='Three checks before the first number is believed. The counts are used right afterwards to reserve memory, and a damaged or malicious file could ask for a billion entries.'),
     CHECK('aiinf-check', 'Check your understanding',
-          Q('A machine moves 100 GB per second and the model is 5 GB. How many tokens per second can one chat reach at most?', [('20', True), ('100', False), ('500', False)], 'Every token needs all 5 GB: 100 / 5 = 20.'),
+          Q('A machine moves 100 GB per second and the model is 5 GB. How many tokens per second can one chat reach at most, without speculative decoding?', [('20', True), ('100', False), ('500', False)], 'Without speculative decoding, every token needs all 5 GB: 100 / 5 = 20.'),
           Q('Your prompt starts with the current time in seconds. What does the prompt cache save?', [('Nothing', True), ('Everything after the time', False)], 'The first difference ends the shared prefix.'),
           Q('Why does speculative decoding not change the text?', [('The large model checks every token and overrules wrong guesses', True), ('The small model is just as good', False)], 'Only tokens the large model would have chosen are kept.'),
           Q('Which grows with the number of simultaneous chats?', [('The key-value cache', True), ('The weights', False)], 'The weights are shared. Each chat needs its own notes.'),

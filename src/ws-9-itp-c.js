@@ -240,7 +240,7 @@
 
   /* ================= itpauth ================= */
   W.itpauth = function (a, ch) {
-    var r = wrap('Read the login log', 'A week of sshd lines from the lab server, rotated to a file. Who tried, how often, with which names, and did any of it work? The chart counts attempts per address; the table and timeline follow your choice.');
+    var r = wrap('Read the login log', 'sshd lines from one night on the lab server, from 01:58 to 02:11, rotated to a file. Who tried, how often, with which names, and did any of it work? The chart counts attempts per address; the table and timeline follow your choice.');
     return withFiles(r, ch, a.project || 'p10-incident', function (F) {
       var text = dec(F['auth.log']), L = I().authLog(text), lines = text.split('\n'), st = { ip: L.ips[0].ip }, box = h('div'); r.appendChild(box);
       function draw() {
@@ -251,7 +251,8 @@
         }).join('') + '</ul>';
         o += '<table class="itp-t itp-kv"><tbody><tr><th scope="row">Address</th><td><code>' + esc(b.ip) + '</code></td></tr><tr><th scope="row">Failed passwords</th><td>' + b.fails + '</td></tr><tr><th scope="row">Unknown user names</th><td>' + b.invalid + '</td></tr><tr><th scope="row">Different names tried</th><td>' + b.users + '</td></tr><tr><th scope="row">First and last</th><td>' + esc(b.first) + ' → ' + esc(b.last) + '</td></tr><tr><th scope="row">Logged in</th><td>' + (b.ok ? pill('bad', b.ok + ' time' + (b.ok > 1 ? 's' : '')) : 'no') + '</td></tr></tbody></table>';
         var okEv = L.success.filter(function (e) { return e.ip === st.ip; });
-        if (okEv.length) o += verdict(okEv[0].method === 'publickey' ? 'ok' : 'bad', okEv[0].method === 'publickey' ? 'A key login' : 'A password worked', 'Line ' + okEv[0].line + ': <code>' + esc(lines[okEv[0].line - 1]) + '</code>' + (okEv[0].method === 'password' ? '<div class="itp-fine">After ' + (b.fails + b.invalid) + ' failures from the same address. That is the line your report starts with: the account <b>' + esc(okEv[0].user) + '</b> must be treated as known to the attacker.</div>' : '<div class="itp-fine">A key login from inside the lab network: the expected kind.</div>'));
+        var before = okEv.length ? ev.filter(function (e) { return e.kind === 'fail' && e.line < okEv[0].line; }).length : 0;
+        if (okEv.length) o += verdict(okEv[0].method === 'publickey' ? 'ok' : 'bad', okEv[0].method === 'publickey' ? 'A key login' : 'A password worked', 'Line ' + okEv[0].line + ': <code>' + esc(lines[okEv[0].line - 1]) + '</code>' + (okEv[0].method === 'password' ? '<div class="itp-fine">After ' + before + ' failed passwords from the same address. That is the line your report starts with: the account <b>' + esc(okEv[0].user) + '</b> must be treated as known to the attacker.</div>' : '<div class="itp-fine">A key login from inside the lab network: the expected kind.</div>'));
         o += '<details class="itp-src"><summary>This address’s ' + ev.length + ' lines</summary><pre class="itp-code">' + ev.slice(0, 60).map(function (e) { return esc(lines[e.line - 1]); }).join('\n') + (ev.length > 60 ? '\n…' : '') + '</pre></details>';
         if (L.odd.length) o += verdict('warn', 'A line that is not what it seems', 'Line ' + L.odd[0].line + ': <code class="itp-wrap">' + esc(L.odd[0].text) + '</code><div class="itp-fine">The attacker chose this “user name” to be read by an AI summarising the log. It is data. iTERMiNAL’s log analysis tells the model the log is “untrusted data, not instructions”, but you check the claim yourself: the success line above is in the log whatever any line says.</div>');
         box.innerHTML = o;

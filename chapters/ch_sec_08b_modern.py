@@ -65,7 +65,7 @@ blocks = [
         ['FIPS 205', '**SLH-DSA** (SPHINCS+)', 'a conservative backup for signatures', 'hash functions only', '32 bytes', '7,856 bytes (smallest variant) and up'],
         ['for comparison', 'X25519 / Ed25519', '', 'elliptic curves', '32 bytes', '32 bytes / 64 bytes'],
     ], 'Post-quantum standards and their sizes'),
-    P('Look at the last two columns. Post-quantum keys and signatures are tens of times larger than elliptic-curve ones, which is a direct cost in TLS handshakes, certificates and DNSSEC. A backup for ML-KEM, called HQC, was also selected in 2025.'),
+    P('Look at the last two columns. ML-KEM and ML-DSA keys and signatures are much larger; SLH-DSA keeps a 32-byte public key and a much larger signature, which is a direct cost in TLS handshakes, certificates and DNSSEC. A backup for ML-KEM, called HQC, was also selected in 2025.'),
     H2('A key from physics', 'bb84'),
     P('There is another way, without mathematical assumptions. Send single particles of light. Whoever measures them on the way changes them, and the change can be noticed.'),
     LAB('bb84', 'Exchange a key without a listener and count the errors. Then let Eve measure. She cannot hide.'),

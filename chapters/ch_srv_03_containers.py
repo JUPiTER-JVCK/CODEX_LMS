@@ -23,7 +23,7 @@ blocks = [
     '''),
     P('The shell is process 1 and sees only itself. The host has not been renamed. Outside, the same shell is an ordinary process with a five-digit number. Add another root directory and a limit on memory, and you have what Docker does, minus the comfort.'),
     LAB('container', 'Switch the namespaces off one by one and see what becomes visible. Then set the memory limit too low.'),
-    P('On a Mac there is no Linux kernel. Docker Desktop, OrbStack, Colima and Apple’s own `container` therefore start a small Linux virtual machine in the background, and your containers live in there. That is why a “container” on a Mac has a memory setting for the whole machine and why access to your Mac’s files is slower than on Linux.'),
+    P('On a Mac there is no Linux kernel. Docker Desktop, OrbStack and Colima start one Linux VM for all containers, so their memory setting is for that whole machine; Apple’s `container` starts a lightweight VM for each container, with its own memory limit. Access to your Mac’s files is slower than on Linux.'),
     H2('Docker: your first container', 'containers'),
     P('''A container image is a stack of read-only filesystem layers plus metadata (which command to run, which port it listens on). A
     container is a running process from that image, isolated with namespaces, as above, and limited with **cgroups**, the kernel's limits on what a group of processes may use ([Limits](#containers/limits)).
@@ -153,7 +153,7 @@ blocks = [
     H3('Where does it go?'),
     LAB('kubesched', 'Raise the request until the pod stays Pending. That is not a bug: it says that no machine has room.'),
     EX('cont-ex-sched', 'Be the scheduler', 'py',
-       'Write `place(nodes, pods)`. `nodes` is a dictionary from name to free `(cpu, memory)`, `pods` a list of `(name, cpu, memory, labels)`, in which `labels` is the set of properties a node must have. `props` maps node names to their properties. For each pod in order choose, among the nodes with enough room and all required properties, the one that has the most free CPU **after** placing it (the first by name if equal), and reduce its room. Return a dictionary from pod to node, or to `"Pending"`.',
+       'Write `place(nodes, props, pods)`. `nodes` maps each name to free `(cpu, memory)`, `props` maps each node name to its properties, and `pods` is the list to place, each item `(name, cpu, memory, labels)`, in which `labels` is the set of properties a node must have. For each pod in order choose, among the nodes with enough room and all required properties, the one that has the most free CPU **after** placing it (the first by name if equal), and reduce its room. Return a dictionary from pod to node, or to `"Pending"`.',
        '''
        def place(nodes, props, pods):
            free, result = dict(nodes), {}
@@ -216,7 +216,7 @@ blocks = [
     H2('See it for real: look into a container and an image', 'real'),
     P("With Docker installed you can look at a container from the inside and the outside, which is most of what cloud computing builds on."),
     P("If the Compose example still runs, stop it first with `docker compose down`, because it holds port 8080."),
-    SH("docker run --rm -d --name web -p 8080:80 nginx"),
+    SH("docker run --rm -d --name web -p 127.0.0.1:8080:80 nginx"),
     SH("curl -sI http://localhost:8080 | head -3"),
     SH("docker ps"),
     SH("docker exec web nginx -v"),
@@ -228,7 +228,7 @@ blocks = [
     '''),
     SH("docker stop web"),
     P("The `web` container answers on a port of your Mac, appears in `docker ps` and can be entered and inspected; `--rm` removes it when stopped."),
-    P('The tool [dive](https://github.com/wagoodman/dive) shows which file came with which layer. The official [Kubernetes tutorial](https://kubernetes.io/docs/tutorials/kubernetes-basics/) runs in the browser. And Kelsey Hightower’s [Kubernetes the Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way) builds a cluster piece by piece. After that no part of it is magic any more.'),
+    P('The tool [dive](https://github.com/wagoodman/dive) shows which file came with which layer. The official [Kubernetes tutorial](https://kubernetes.io/docs/tutorials/kubernetes-basics/) walks through a cluster you start yourself, beginning with Minikube. And Kelsey Hightower’s [Kubernetes the Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way) builds a cluster piece by piece. After that no part of it is magic any more.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('A cluster needs machines underneath, and few people own a room full of them. Next: [Cloud Computing](#cloud) rents them by the minute, with a network and permissions around them. After it, [Terraform and OpenTofu](#terraform) describes those machines in the same way as a cluster describes its containers.'),
 ]

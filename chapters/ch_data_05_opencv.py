@@ -55,7 +55,7 @@ blocks = [
     CALLOUT('tip', 'Try a shadow', 'Subtract 90 from each label pixel in the second row. A threshold that worked in uniform light now loses that row. Inspect the distribution in each part of the image before deciding between local thresholding and improving the lighting.'),
     H2('Slide a small kernel', 'kernel'),
     P('''Place a kernel over a neighbourhood. Multiply the corresponding cells and add. A box blur averages its neighbours. A Gaussian blur gives closer pixels more weight. A sharpening kernel emphasises local differences. Many image libraries implement the sliding step as cross-correlation without flipping the kernel; convolution in the strict mathematical sense flips it. State how you handle edges of the image.'''),
-    P('''Sobel X and Y estimate horizontal and vertical changes. A gradient magnitude can be thresholded to mark strong changes. Canny smooths, estimates gradients, thins the responses and uses two thresholds to keep weaker edges connected to stronger ones.'''),
+    P('''Sobel X and Y estimate horizontal and vertical changes. A gradient magnitude can be thresholded to mark strong changes. The Canny method smooths first, but `cv2.Canny` does not: call `cv2.GaussianBlur` before it, or noise comes out as edges. Canny estimates gradients, thins the responses and uses two thresholds to keep weaker edges connected to stronger ones.'''),
     WIDGET('cvkernel'),
     RUN('''
     pixels = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
@@ -227,7 +227,7 @@ blocks = [
     '''),
     P('Use opencv-python for a local graphical preview or opencv-python-headless for a noninteractive pipeline. On macOS, grant the calling terminal app camera access only for the camera example. For offline batch processing, open files and write results without imshow.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('In this chapter you chose the masks and the features by hand. Next: [Neural Networks from Scratch](#ml-neural) learns them from examples. Return to [File Formats](#formats) for image bytes and [Machine Learning](#ml) for using image-derived features in a model. The project [Teach a Page to Read Digits](#pr-digits) uses both.'),
+    P('In this chapter you chose the masks and the features by hand. Next: [Neural Networks from Scratch](#ml-neural) learns them from examples. Return to [File Formats](#formats) for image bytes and [Machine Learning](#ml) for using image-derived features in a model. The project [Teach a Page to Read Digits](#pr-digits) uses a network from Neural Networks from Scratch and a page from The DOM.'),
 ]
 
 CHAPTER = chapter('opencv', 'Computer Vision with OpenCV',

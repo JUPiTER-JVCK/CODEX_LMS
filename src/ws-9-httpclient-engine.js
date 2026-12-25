@@ -641,7 +641,7 @@
   function looksLikeAddress(w) { w = w.toLowerCase(); return w.indexOf('://') >= 0 || w === 'localhost' || w.indexOf('localhost:') === 0 || (w.indexOf('.') >= 0 && w.charAt(0) !== '.' && w.charAt(0) !== '/'); }
 
   // site: { host, files: {'/robots.txt': text, '/sitemap.xml': xml}, gz: ['/archive.xml.gz'], pages: {'/': {status, type, ms, headers, body: [lines], links: []}} }
-  // opts: { links: true }   (Settings → HTTP Client → Add links from pages I fetch to the map)
+  // opts: { links: true }   (Settings → Web Studio → Add links from pages I fetch to the map)
   function makeExplorer(site, opts) {
     opts = opts || { links: true };
     var origin = 'https://' + site.host, tree = null, cwd = [], opened = false, entry = '/', log = [], S = 1, A = 2, D = 4, L = 8;

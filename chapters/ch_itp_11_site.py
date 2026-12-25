@@ -91,8 +91,8 @@ blocks = [
        lines = [("deploy", "2026-03-14T02:10:02Z backup started"),
                 ("ftp", "2026-03-14 02:12:31 STOR /js/cart.js"),
                 ("ftp", "2026-03-14 02:13:02 STOR /img/.cache.php"),
-                ("web", "2026-03-14T02:10:48+01:00 GET /img/.cache.php 404"),
-                ("web", "2026-03-14T02:15:10+01:00 GET /img/.cache.php 200")]
+                ("web", "2026-03-14T02:09:48+01:00 GET /img/.cache.php 404"),
+                ("web", "2026-03-14T02:14:10+01:00 GET /img/.cache.php 200")]
 
        events = []
        for name, line in lines:
@@ -113,15 +113,15 @@ blocks = [
        lines = [("deploy", "2026-03-14T02:10:02Z backup started"),
                 ("ftp", "2026-03-14 02:12:31 STOR /js/cart.js"),
                 ("ftp", "2026-03-14 02:13:02 STOR /img/.cache.php"),
-                ("web", "2026-03-14T02:10:48+01:00 GET /img/.cache.php 404"),
-                ("web", "2026-03-14T02:15:10+01:00 GET /img/.cache.php 200")]
+                ("web", "2026-03-14T02:09:48+01:00 GET /img/.cache.php 404"),
+                ("web", "2026-03-14T02:14:10+01:00 GET /img/.cache.php 200")]
 
        # sorts the text and not the time
        for name, line in sorted(lines, key=lambda x: x[1]):
            print(line[11:19], name, line[20:])
        ''',
        check='''
-       want = ["01:10:48 web", "01:12:31 ftp", "01:13:02 ftp", "01:15:10 web", "02:10:02 deploy"]
+       want = ["01:09:48 web", "01:12:31 ftp", "01:13:02 ftp", "01:14:10 web", "02:10:02 deploy"]
        got = [" ".join(l.split()[:2]) for l in out.strip().splitlines()]
        assert got == want, got
        ''',

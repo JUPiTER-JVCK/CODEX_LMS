@@ -23,7 +23,7 @@ blocks = [
     print("in a script: ", json.dumps(name).replace("<", "\\\\u003c"))
     '''),
     P('Three places, three different encodings. That is why “clean the input” is the wrong idea. The same name is harmless in a database, dangerous in a page and dangerous in another way in a script. Encode at the **output**, for the place where the text is going. At the input, check only what you can state clearly: a quantity is a number from 1 to 99.'),
-    P('When glued text lands in a web page and runs as script in another user’s browser, that is **cross-site scripting** (XSS). [The DOM](#dom/xss) shows how it happens. There are three kinds. *Reflected* XSS answers at once, in the response to one request. *Stored* XSS keeps the payload (a comment, a profile field, a support ticket), so it runs in **every** visitor’s browser, an administrator’s included. *DOM-based* XSS never touches the server at all, because the vulnerable code is JavaScript that writes `location.hash` or similar straight into the page.'),
+    P('When glued text lands in a web page and runs as script in another user’s browser, that is **cross-site scripting** (XSS). [The DOM](#dom/xss) shows how it happens. There are three kinds. *Reflected* XSS answers at once, in the response to one request. *Stored* XSS keeps the payload (a comment, a profile field, a support ticket), so it runs in **every** visitor’s browser, an administrator’s included. *DOM-based* XSS happens when page script writes attacker-controlled data, such as `location.hash` or `location.search`, into the page; a fragment is not sent to the server, and a query string is.'),
     H2('If a script gets in anyway: CSP', 'csp'),
     P('Somebody will forget to escape one field. A **Content Security Policy** is a header that tells the browser which scripts the page may run. An injected script is not on the list.'),
     LAB('csp', 'Start with no policy and watch the injected script run. Then allow only your own files. Then see what `unsafe-inline` gives back to the attacker.'),
@@ -33,7 +33,7 @@ blocks = [
       object-src 'none'; base-uri 'none'; frame-ancestors 'none';
       report-to csp
     '''),
-    P('The **nonce** is a fresh random value in every response, repeated on the script tags you wrote yourself. A policy that lists `unsafe-inline` or a large public CDN protects against little. Introduce it with `Content-Security-Policy-Report-Only`, read the reports for a week, then make it real.'),
+    P('The **nonce** is a fresh random value in every response, repeated on the script tags you wrote yourself. A policy that lists `unsafe-inline` or a large public CDN protects against little. Send `Reporting-Endpoints: csp="https://example.com/csp-reports"` with the policy, then read the reports for a week. Introduce it with `Content-Security-Policy-Report-Only`, then make it real.'),
     P('A second directive guards the other end. With `require-trusted-types-for \'script\'` the browser refuses ordinary strings wherever text can turn into code: `innerHTML`, `eval`, the address of a script. It accepts only values that went through a **policy** you wrote. So there is one place to check instead of a hundred, and a forgotten `innerHTML` fails on your own desk. Every browser has had this since February 2026.'),
     CODE('js', '''
     // header:  Content-Security-Policy: require-trusted-types-for 'script'; trusted-types clean
@@ -48,8 +48,8 @@ blocks = [
     CALLOUT('gotcha', 'CORS is not protection for your server', 'It loosens a rule of the browser. Programs without a browser ignore it, and simple requests reach your server regardless. A server that copies any `Origin` into `Access-Control-Allow-Origin` and allows credentials has switched the wall off.'),
     H2('Requests you did not mean to send: CSRF', 'csrf'),
     P('The browser adds your cookies to a request according to where it goes, not where it comes from. So a page about cat pictures can submit a hidden form to your bank, and your bank sees a request with your valid session. This is **cross-site request forgery** (CSRF).'),
-    LAB('csrf', 'Run the forged transfer. Then try SameSite=Lax and see which kind of request still carries the cookie. Then add a token the other page cannot know.'),
-    P('Modern browsers treat cookies without a `SameSite` attribute as `Lax`, which stops the classic form. State it yourself anyway, never change anything in answer to a GET request, and check the `Origin` or `Sec-Fetch-Site` header on everything that changes data.'),
+    LAB('csrf', 'Run the forged transfer. With Lax, this forged POST carries no cookie; a top-level link from another site would still carry it, which is why a GET must not change data. Then add a token the other page cannot know.'),
+    P('Chrome treats a cookie with no `SameSite` attribute as `Lax`; Firefox and Safari do not, so set `SameSite` yourself. That stops the classic form. State it yourself anyway, never change anything in answer to a GET request, and check the `Origin` or `Sec-Fetch-Site` header on everything that changes data.'),
     P('The token in the lab is an **anti-CSRF token**: a secret value that your server puts into its own pages and expects back with every request that changes something. A foreign page may be able to make the browser send your cookie, but unless your CORS headers allow it, it cannot read your pages, so it does not know the value.'),
     P('A script that runs **inside** the real page can read them. It reads the page’s own anti-CSRF token and attaches it to a forged request itself, so [cross-site scripting](#sec-web/injection) defeats most CSRF defences outright. That is the strongest practical reason why escaping output is foundational and not optional.'),
     H2('Pages inside pages', 'framing'),
@@ -104,7 +104,7 @@ blocks = [
        ''',
        why='A link to your own login page that leads somewhere else afterwards is ideal for phishing, because the address in front looks right. Describing what is allowed is short. A list of everything that is forbidden would never be complete.'),
     H2('Data that reach too deep', 'deep'),
-    P('Three weaknesses in how servers digest what they are sent. All have the same root: a general-purpose parser that does more than you wanted.'),
+    P('Two weaknesses follow: a parser that can be told to read a file, and JSON that can change a shared object. Both have the same root: a general-purpose parser that does more than you wanted.'),
     LAB('xxe', 'Upload an XML document that asks the parser to read a file. Turn off document types, and every variant stops at once.'),
     LAB('protopollute', 'Send JSON with a key that is not data but a door into JavaScript’s shared parent object. Then look at a brand-new, empty object.'),
     P('For XML use a parser that ignores document types. In Python that is `defusedxml`. For JavaScript, never merge foreign JSON into objects recursively, create lookup tables with `Object.create(null)` or `Map`, and validate the shape of the input first.'),

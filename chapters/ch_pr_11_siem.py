@@ -11,7 +11,7 @@ blocks = [
     TABLE(['You need', 'Details'], [
         ['Time', 'an evening for the hunt, a second one for the desk'],
         ['Chapters', '[Detection](#sec-detect), [SQL for Analysis](#sql-analytics), [Packet Capture with tcpdump](#capture)'],
-        ['Tools', '`pip install duckdb`; for your own recordings Zeek and Suricata'],
+        ['Tools', '`python3 -m pip install duckdb`; for your own recordings Zeek and Suricata'],
         ['You practise', 'getting an overview, forming a suspicion, turning it into a rule, testing the rule'],
     ]),
     KIT('siem', 'The recording, the logs, the rules and the tests. The file truth.json contains the solution.', 'Detective’s desk'),

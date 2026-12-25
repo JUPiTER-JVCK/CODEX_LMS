@@ -37,7 +37,7 @@ blocks = [
     '''),
     P('The eight-digit numbers are the test values printed in RFC 6238. Two weaknesses follow from the construction. The server has to store the secret, so whoever steals its database can make codes. And the code works for whoever types it first. A false login page simply asks for it and passes it on within the thirty seconds.'),
     H2('Passkeys: nothing to hand over', 'passkeys'),
-    P('A **passkey** is a pair of keys made for one website. The private one never leaves your device. To log in, the site sends a random number, and your device signs it, together with **the address of the page it is really on**. The site checks the signature with the public key.'),
+    P('A **passkey** is a pair of keys made for one website. The private key is created on your device and is not sent to the website; a synced passkey is copied, encrypted, to your other devices, while one on a hardware key stays on that key. To log in, the site sends a random number, and your device signs it, together with **the address of the page it is really on**. The site checks the signature with the public key.'),
     LAB('webauthn', 'Register, log in, then try the same on the copied site. The person is fooled. The browser is not, because the address is part of what is signed.'),
     P('There is nothing you could type into the wrong page, and nothing worth stealing from the server’s database. This is why passkeys are called phishing-resistant. The weak spot moves to recovery: a site that lets you in with an e-mail after “I lost my device” is as strong as that mailbox. The site [webauthn.guide](https://webauthn.guide/) explains passkeys with a live demonstration.'),
 
@@ -48,7 +48,7 @@ blocks = [
         ['SMS one-time code', 'yes', 'no: the code goes to whoever controls the number', 'no: a victim can be tricked into relaying it', 'n/a'],
         ['App-based TOTP code', 'yes', 'yes: not tied to a phone number', 'no: a proxying phishing site relays the code within its short validity window', 'n/a'],
         ['Push notification ("approve this login?")', 'yes', 'yes', 'partly: a basic "tap to approve" can be approved by habit', 'no, unless it requires matching a number shown on the login screen'],
-        ['FIDO2 / WebAuthn hardware key or passkey', 'yes', 'yes', 'yes: the cryptographic challenge is bound to the real site\'s exact origin', 'yes'],
+        ['FIDO2 / WebAuthn hardware key or passkey', 'yes', 'yes', 'yes: a passkey is bound to an RP ID, which may be the site\'s registrable domain rather than only the exact origin host', 'yes'],
     ], 'What each common factor actually resists'),
     WIDGET('hkmfa'),
     P('''The last row is the passkey from the section above. WebAuthn and FIDO2 are the names of the standards behind it, and a hardware key works the same way. The credential is bound to the real site, so a convincing look-alike domain simply cannot produce a valid signature, no matter how good the phishing
@@ -124,7 +124,7 @@ def entropy(s):
 
 for name, token in TOKENS.items():
     bits = entropy(token) * len(token)
-    print(f"{name:14} {len(token):3} chars, ~{bits:5.1f} bits total   {token}")
+    print(f"{name:14} {len(token):3} chars, ~{bits:5.1f} bits from the characters in the string   {token}")
 '''),
     P('''`sequential-id` is the instructive one: its **per-character** entropy is low because digits repeat the same small alphabet, but the more important flaw does not show up in the entropy number at all. A six-digit counter is not merely short; it is **predictable**, because the next token
     issued is one more than the last. Entropy measures randomness within a fixed alphabet and length; it says nothing about whether the generation process itself is random, which is exactly why a security review reads the code that produces a token, and treats a raw entropy number as one input to
@@ -154,7 +154,7 @@ for name, token in TOKENS.items():
 print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
 ''',
        hints=['Reuse the entropy function from the program above, unchanged.', '`zip(nums, nums[1:])` pairs each token with the one issued right after it.'],
-       why='''`modern-reset` passes on both length and entropy; `legacy-reset` fails on both; `sequential-id` could pass a naive entropy-only check (digits still vary) and still be the worst token of the three, which is the entire reason the second function exists: a counter is predictable in a way
+       why='''`modern-reset` passes on both length and entropy; `legacy-reset` fails on both. The printed bits describe the characters in the string. A sequential id can still be easy to guess and fails the 3.5 check. `sequential-id` is the worst token of the three, which is the entire reason the second function exists: a counter is predictable in a way
        entropy alone cannot see, because entropy only looks at one token at a time, never at the relationship between tokens issued in sequence.''',
        starter=RESET_TOKENS.strip() + '''
 
@@ -258,7 +258,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
             [('TOTP codes are always six digits', False), ('A phishing proxy can relay a human-read code to the real site within its short validity window, because the code itself is not bound to the real site', True), ('TOTP requires a phone number', False), ('TOTP codes never expire', False)],
             'SIM swapping targets the phone number a code is sent to, which TOTP has no dependency on. Real-time phishing targets the fact that a human reads and retypes the code anywhere, which TOTP does nothing to prevent.'),
           Q('What single property makes FIDO2/WebAuthn resist phishing where SMS, TOTP and basic push do not?',
-            [('It uses a longer code', False), ('The cryptographic proof is bound to the exact origin of the real site, so a look-alike domain cannot produce a valid signature', True), ('It requires a fingerprint', False), ('It is newer technology', False)],
+            [('It uses a longer code', False), ('A passkey is bound to an RP ID, which may be the site\'s registrable domain rather than only the exact origin host, so a look-alike domain cannot produce a valid signature', True), ('It requires a fingerprint', False), ('It is newer technology', False)],
             'Binding the credential to the real site removes the human judgement call entirely. On a copied page the device usually does not even offer the key.'),
           Q('A six-digit password-reset token increments by one with every request. What does measuring its entropy miss?',
             [('Nothing; entropy alone fully assesses it', False), ('Entropy measures randomness within a fixed alphabet and length; it says nothing about whether consecutive tokens are related, which a sequential counter clearly is', True), ('Entropy only applies to passwords', False), ('Six digits is always adequate', False)],
@@ -300,9 +300,9 @@ CHAPTER = chapter('sec-identity', 'Authentication: Passwords, Passkeys and Ticke
                    'Follow a login through Kerberos'],
                   blocks, [('authentication', 'establishing who somebody is'),
                            ('TOTP', 'one-time codes computed from a shared secret and the time'),
-                           ('passkey', 'a key pair for one website, whose private half stays on your device'),
+                           ('passkey', 'a key pair for one website; the private key is created on your device and is not sent to the website, a synced passkey is copied encrypted to your other devices, and one on a hardware key stays on that key'),
                            ('multi-factor authentication (MFA)', 'requiring more than one kind of proof of identity to authenticate'),
-                           ('phishing-resistant MFA', 'a factor, such as FIDO2/WebAuthn, whose proof is cryptographically bound to the real site\'s exact origin'),
+                           ('phishing-resistant MFA', 'a factor, such as FIDO2/WebAuthn, whose proof is bound to an RP ID, which may be the site\'s registrable domain rather than only the exact origin host'),
                            ('SIM swap', 'transferring a victim\'s phone number to an attacker-controlled SIM, defeating SMS-based codes'),
                            ('MFA fatigue / prompt bombing', 'sending repeated push-approval prompts until one is approved out of habit or irritation'),
                            ('number matching', 'requiring a code shown on the real login screen to be entered in the approval prompt, defeating prompt bombing'),

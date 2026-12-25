@@ -5,8 +5,7 @@ import corkami
 # The AES-GCM section (nonce-reuse demo, the `age` tip) and the encryption checkpoint (same id) moved here from the old single crypto chapter.
 
 blocks = [
-    P('''**Symmetric** encryption uses one secret key to lock and the same key to unlock. It is the workhorse of cryptography: it protects your disk, your Wi-Fi, every HTTPS download and almost every byte a VPN carries, because it is fast, needs no special hardware to be fast
-    and keeps ciphertext the same size as the plaintext. Its one real difficulty is getting the same key to both ends without anyone else seeing it, which is what the next chapter, on asymmetric cryptography, solves. This chapter covers the algorithms (DES to AES to ChaCha20), the difference between
+    P('''**Symmetric** encryption uses one secret key to lock and the same key to unlock. It is the workhorse of cryptography: it protects your disk, your Wi-Fi, every HTTPS download and almost every byte a VPN carries, because symmetric encryption is fast when the processor has AES instructions. AES-GCM also adds a nonce and a tag, so the ciphertext is longer than the plaintext. Its one real difficulty is getting the same key to both ends without anyone else seeing it, which is what the next chapter, on asymmetric cryptography, solves. This chapter covers the algorithms (DES to AES to ChaCha20), the difference between
     block and stream ciphers, how AES works inside, why the **mode of operation** matters as much as the cipher, authenticated encryption, where keys come from, and what encryption costs.'''),
 
     H2('The symmetric algorithms', 'algorithms'),
@@ -361,7 +360,7 @@ blocks = [
     CALLOUT('tip', 'Encrypting files on your Mac', '''For a file you want to keep private, use a tool whose defaults are already right. `age` (`brew install age`) encrypts with a
     password (`age -p -o notes.txt.age notes.txt`) or to someone's public key, using modern authenticated encryption. Avoid
     `openssl enc`: its CBC modes have no authentication tag, so a changed file decrypts to garbage instead of being rejected, and its options
-    make weak choices easy. For whole disks, FileVault already does this with AES-XTS on every Mac.'''),
+    make weak choices easy. FileVault encrypts the whole disk with AES-XTS, which hides the data and does not authenticate it; check `fdesetup status`, because FileVault can be off.'''),
     P('''**ChaCha20-Poly1305** (RFC 8439) gives the same guarantees with a different engine: a stream cipher for the encryption and a one-time authenticator for the tag. It has no AES hardware dependency, so it is constant-time and fast on phones, routers and microcontrollers, which is why TLS 1.3, WireGuard and SSH all offer it. With Python's `cryptography`
     package, both AEADs have the same shape. Note that the header is **authenticated but not encrypted**: change it, and decryption fails:'''),
     FILE('aead.py', '''
@@ -484,7 +483,7 @@ blocks = [
             'The keystream depends only on key and nonce, so it cancels out. Never reuse a nonce with the same key.'),
           Q('Why is ECB mode never acceptable for real data?', [('It is too slow', False), ('Equal plaintext blocks produce equal ciphertext blocks, so patterns in the data show through', True), ('It needs a 256-bit key', False), ('It cannot encrypt more than one block', False)],
             'ECB encrypts every block independently with the same key. The structure of the plaintext (an image outline, repeated fields) is visible in the ciphertext.'),
-          Q('Why was 3DES deprecated even though its effective key strength is about 112 bits?', [('Its key is too long', False), ('Its 64-bit block lets repeated blocks appear after about 32 GB of data under one key (Sweet32), and it is slow', True), ('It was never standardised', False), ('It has no hardware support', False)],
+          Q('Why was 3DES deprecated even though its effective key strength is about 112 bits?', [('Its key is too long', False), ('Its 64-bit block lets repeats start after about 2^32 blocks, which is 32 GiB, about 34.4 GB, under one key (Sweet32), and it is slow', True), ('It was never standardised', False), ('It has no hardware support', False)],
             'A 64-bit block means a birthday collision after about 2³² blocks, which a long-lived TLS or VPN connection can reach. AES has a 128-bit block.'),
           Q('Which statement about a padding oracle is correct?', [('It affects AES-GCM', False), ('It lets an attacker decrypt CBC ciphertext by observing whether padding is valid, without the key', True), ('It needs the attacker to know the key size', False), ('It is fixed by using a longer key', False)],
             'A padding oracle abuses CBC with PKCS#7 padding when the server reveals whether the padding was valid. Authenticated encryption, or a MAC checked before decryption, removes it.'),
@@ -514,7 +513,7 @@ terms = [
     ('associated data', 'data that is authenticated but not encrypted, such as a packet header'),
     ('HKDF', 'HMAC-based key derivation function: turns one secret into several independent keys'),
     ('envelope encryption', 'protecting data keys by wrapping them with a master key held in hardware or a KMS'),
-    ('Sweet32', 'an attack that exploits the 64-bit blocks of 3DES and Blowfish after about 32 GB under one key'),
+    ('Sweet32', 'an attack that exploits the 64-bit blocks of 3DES and Blowfish after about 2^32 blocks, which is 32 GiB, about 34.4 GB, under one key'),
 ]
 
 CHAPTER = chapter('crypto-symmetric', 'Symmetric Encryption',

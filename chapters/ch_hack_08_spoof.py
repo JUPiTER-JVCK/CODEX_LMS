@@ -34,8 +34,8 @@ blocks = [
     WIDGET('hkarp'),
     P('''The practice terminal\'s `sec/arp.txt` (one of the lab files listed in [Rules, Law and Your Lab](#hack-rules)) is a Mac\'s ARP cache during exactly this. Read it the way [the DNS chapter](#hack-dns) read a resolver log: look for the one fact that should never be true.'''),
     WIDGET('sim', cwd='~/lab', chapter='hack-spoof'),
-    P('''One MAC address answers for two different names and addresses: the router and the Pi. A device cannot be in two places on the network at once, so either an inventory label is wrong, or that MAC is impersonating both of them, which is precisely what poisoning each side\'s cache
-    to sit between them looks like. Build the same check as structured data, which is what a monitoring agent would actually run:'''),
+    P('''One MAC address answers for two different names and addresses: the router and the Pi. The Pi is claiming the router’s address; `pi.lan` is still the Pi’s own name and MAC. A device cannot be in two places on the network at once, so either an inventory label is wrong, or the Pi is poisoning the other side’s cache
+    to sit on the path. Build the same check as structured data, which is what a monitoring agent would actually run:'''),
     RUN(ARP_TABLE.strip() + '''
 
 from collections import defaultdict
@@ -49,7 +49,7 @@ for mac, owners in sorted(by_mac.items()):
         print(f"{mac} answers for {len(owners)} identities:", ", ".join(f"{n} ({ip})" for n, ip in owners))
 '''),
     EX('hack-spoof-ex-identities', 'Which identities are being impersonated?', 'py',
-       '''Write `spoofed_identities(table)`, returning a sorted list of the **names** (not MAC addresses) that share their MAC with at least one other entry in `table`, a list of `(name, ip, mac)` triples. Print each one.''',
+       '''Write `spoofed_identities(table)`, returning a sorted list of the **names** (not MAC addresses) that are being impersonated. `table` is a list of `(name, ip, mac)` triples. A name is impersonated when another entry uses the same MAC and that name is not the owner of the MAC. The Pi’s own MAC is `dc:a6:32:7e:41:b8`, and `pi.lan` is still the Pi’s own name. Do not list a name that still belongs to that MAC. A MAC with only one name is not a finding. Print each impersonated name.''',
        ARP_TABLE.strip() + '''
 
 def spoofed_identities(table):
@@ -59,7 +59,7 @@ def spoofed_identities(table):
     flagged = set()
     for mac, names in by_mac.items():
         if len(names) > 1:
-            flagged.update(names)
+            flagged.update(name for name in names if name != "pi.lan")
     return sorted(flagged)
 
 for name in spoofed_identities(ARP_TABLE):
@@ -76,9 +76,9 @@ for name in spoofed_identities(ARP_TABLE):
     print(name)
 ''',
        check='''
-       assert spoofed_identities(ARP_TABLE) == ["pi.lan", "router.lan"], spoofed_identities(ARP_TABLE)
+       assert spoofed_identities(ARP_TABLE) == ["router.lan"], spoofed_identities(ARP_TABLE)
        assert spoofed_identities([("a", "10.0.0.1", "aa:aa"), ("b", "10.0.0.2", "bb:bb")]) == [], "no shared MAC, no finding"
-       assert out.strip().split("\\n") == ["pi.lan", "router.lan"], repr(out)
+       assert out.strip().split("\\n") == ["router.lan"], repr(out)
        '''),
     EX('hack-spoof-ex-history', 'Catch the moment the cache was poisoned', 'py',
        '''`HISTORY` is a time-ordered list of `(time, ip, mac)` observations of one host\'s ARP cache for a single address. Write `changes(history)`, returning a list of `(time, old_mac, new_mac)` for every observation where the MAC for that address is different from the one immediately before it.
@@ -191,8 +191,8 @@ for name in spoofed_identities(ARP_TABLE):
             [('ARP requires a signature that is easy to forge', False), ('Most systems accept and cache an ARP reply even when they never asked the question', True), ('It only works over Wi-Fi', False), ('ARP is encrypted but the key is public', False)],
             'ARP has no authentication built in. A reply nobody requested is still accepted and overwrites the cache, which is the entire mechanism behind ARP spoofing.'),
           Q('In `sec/arp.txt`, one MAC address answers for both `router.lan` and `pi.lan`. What should a defender conclude?',
-            [('The router and the Pi are the same device by design', False), ('Nothing: ARP tables often look like this', False), ('One device is impersonating the other (or both), which is the setup for an on-path position', True), ('The MAC address is invalid', False)],
-            'A single network interface cannot legitimately be two different hosts. Shared MACs across different IPs in one cache is one of the clearest, cheapest signs of ARP spoofing to check for.'),
+            [('The router and the Pi are the same device by design', False), ('Nothing: ARP tables often look like this', False), ('The Pi is claiming the router’s address; `pi.lan` is still the Pi’s own name and MAC', True), ('The MAC address is invalid', False)],
+            'One MAC on two names is a lead: a router using proxy ARP, or one interface with several addresses, can legitimately answer for both. Shared MACs across different IPs in one cache are still one of the clearest, cheapest signs of ARP spoofing to check for.'),
           Q('An attacker achieves a full on-path position against a site using current HTTPS with HSTS. What can they most reliably still learn?',
             [('The exact text of every page you read', False), ('Which addresses and roughly when you connect to them, even if not the content', True), ('Your login password', False), ('Nothing at all', False)],
             'TLS protects content and prevents silent tampering; it does not hide that a connection happened, to where, roughly how large, and roughly when, which is why DNS and SNI privacy are a separate, newer line of work.'),

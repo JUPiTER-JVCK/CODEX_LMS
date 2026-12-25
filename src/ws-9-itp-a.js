@@ -130,16 +130,16 @@
 
   /* ================= itpmap ================= */
   var PROJ = [
-    ['itp-magic', 'P01', 'What is really on this USB stick?', 'Ten files whose names lie, one damaged PNG and a Finder file that remembers deleted names.'],
+    ['itp-magic', 'P01', 'What is really on this USB stick?', 'Eleven files. Five names disagree with the bytes, one PNG is damaged, and a Finder file remembers deleted names.'],
     ['itp-cert', 'P02', 'Why does this HTTPS connection fail?', 'A private CA, a good certificate and five broken ones, served on localhost.'],
     ['itp-pcap', 'P03', 'What happened on the wire, byte by byte?', 'One DNS lookup and one HTTP request, as a capture you read field by field.'],
     ['itp-binary', 'P04', 'What will this program load and do?', 'The same tiny program built for Linux, macOS and Windows, and a copy that has been tampered with.'],
     ['itp-decode', 'P05', 'What does this phishing kit hide?', 'An email, a link and an attachment whose secret is wrapped in four layers.'],
     ['itp-inventory', 'P06', 'What is listening, and who can reach it?', 'Your own Mac and lab containers: every open port, its bind address and its reach.'],
-    ['itp-tunnels', 'P07', 'How do I reach the machine I cannot reach?', 'A bastion, an internal web server and a VNC desktop, joined by SSH.'],
-    ['itp-api', 'P08', 'How do I script the terminal safely?', 'The local API: one JSON line in, one out, a token and a list of limits.'],
-    ['itp-extract', 'P09', 'How do I collect data from a site politely?', 'A 12-book shop on localhost: selectors, a crawl with bounds, and robots.txt.'],
-    ['itp-triage', 'P10', 'Was this Mac tampered with, and did anyone get in?', 'A planted PATH shim, a login log with an intruder in it, and an AI asked to help.'],
+    ['itp-tunnels', 'P07', 'How Do I Reach the Machine I Cannot Reach?', 'A bastion, an internal web server and a VNC desktop, joined by SSH.'],
+    ['itp-api', 'P08', 'Make the Terminal Do the Boring Part', 'The local API: one JSON line in, one out, a token and a list of limits.'],
+    ['itp-extract', 'P09', 'Get the Data Out of the Page', 'A 12-book shop on localhost: selectors, a crawl with bounds, and robots.txt.'],
+    ['itp-triage', 'P10', 'Something Is Wrong on This Machine', 'A planted PATH shim, a login log with an intruder in it, and an AI asked to help.'],
     ['itp-site', 'P11', 'Who changed this website, and what?', 'A bookshop that works perfectly and steals cards: a release, a copy of what is live, and three logs in different time zones.'],
     ['itp-phone', 'P12', 'What does this phone still remember?', 'A message database with its log, times from three calendars, and one message deleted by mistake.'],
     ['itp-slow', 'P13', 'Why is this page so slow?', 'Six pages with the same symptom and six different illnesses, served on localhost.']

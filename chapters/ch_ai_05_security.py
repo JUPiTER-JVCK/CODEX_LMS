@@ -136,7 +136,7 @@ blocks = [
     print(len(data), "bytes, looks like any other file")
     pickle.loads(data)
     '''),
-    P('Prefer `safetensors` or GGUF, which contain numbers and a description and nothing that runs. Download from the publisher, compare the checksum, and pin the exact revision. A model can also behave normally until it sees a certain phrase. You cannot find that by looking at the weights, so choose publishers the way you choose suppliers.'),
+    P('Prefer `safetensors`. A GGUF file holds numbers and metadata, but a chat template in that metadata can be executed by the loader, so treat the template as code. Download from the publisher, compare the checksum, and pin the exact revision. A model can also behave normally until it sees a certain phrase. You cannot find that by looking at the weights, so choose publishers the way you choose suppliers.'),
     P('Search indexes can be poisoned too. If anybody can add a page to your wiki, anybody can write the passage that your assistant quotes tomorrow. Ask who may write to each source, and show the reader where an answer comes from.'),
     H2('Test it like an attacker', 'redteam'),
     P('A **red team** plays the attacker before a real one does. For a small assistant, one person with an afternoon is a red team.'),

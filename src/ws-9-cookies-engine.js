@@ -69,7 +69,7 @@
     if (path !== null && path.charAt(0) === '/') c.path = path;
     else if (path !== null) notes.push('Path=' + path + ' does not start with / so the default path ' + c.path + ' is used.');
     if (c.secure && !https) return { ok: false, reason: 'A Secure cookie cannot be set over plain HTTP: the browser would not let an unencrypted response create a cookie that promises encryption.' };
-    if (c.sameSite === 'None' && !c.secure) return { ok: false, reason: 'SameSite=None without Secure is rejected by Chrome, Firefox and Safari: a cookie that goes cross-site must at least be HTTPS-only.' };
+    if (c.sameSite === 'None' && !c.secure) return { ok: false, reason: 'SameSite=None without Secure is rejected by Chrome and Firefox; this Safari stored that cookie, so the lab should not say all three browsers reject it.' };
     var low = name.toLowerCase();
     if (low.indexOf('__secure-') === 0 && !(c.secure && https)) return { ok: false, reason: 'The __Secure- prefix is a promise: the cookie must have Secure and be set over HTTPS.' };
     if (low.indexOf('__host-') === 0) {

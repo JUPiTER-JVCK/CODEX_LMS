@@ -306,7 +306,7 @@ blocks = [
     Negotiated TLS1.3 group: X25519MLKEM768
     '''),
     UL('**`Negotiated TLS1.3 group: X25519MLKEM768`** is the key exchange, made for this connection only: steal the server key next year and you still cannot decrypt today\'s recording. That property is **forward secrecy**, and TLS 1.3 always has it. The group is the hybrid from [Asymmetric Cryptography](#crypto-asymmetric/pqc), an elliptic curve and a post-quantum lattice together. OpenSSL has chosen it by itself since version 3.5; older versions print `Server Temp Key: X25519`.',
-       '**`Signature type: ecdsa_secp256r1_sha256`** is the server proving it holds the private key of the certificate, the CertificateVerify step in the widget.',
+       '**`Signature type: ecdsa_secp256r1_sha256`** is the server proving it holds the private key of the certificate. That signature is the CertificateVerify step of the handshake; the chain widget on this page checks the certificate, and the handshake itself is in the TLS chapter.',
        '**Exit code 60** is curl\'s "certificate problem" code. Scripts should treat it as fatal, never retry with `-k`.',
        'A last line `unexpected eof while reading` is harmless here. Python\'s small server hangs up without the closing message that TLS asks for.'),
     CALLOUT('danger', 'Keep the CA key off everything that matters', '''Anyone with `ca.key` can mint a certificate for any name. If you add `ca.crt` to your Mac's System keychain as trusted (Keychain

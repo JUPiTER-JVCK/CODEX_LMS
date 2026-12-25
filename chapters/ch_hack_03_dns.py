@@ -11,7 +11,7 @@ dev.lab.test.        300  IN A     192.0.2.41
 jenkins.lab.test.    300  IN A     192.0.2.43
 db1.lab.test.        300  IN A     10.0.0.5
 old-shop.lab.test.   300  IN CNAME shops.saasco.test.
-mail.lab.test.       300  IN CNAME mx1.lab.test.
+mail.lab.test.       300  IN A     192.0.2.20
 mx1.lab.test.        300  IN A     192.0.2.20
 """
 '''
@@ -168,7 +168,7 @@ for name, rtype, data in parse(ZONE):
     P('''Look again at the two aliases in the zone: `old-shop` points at `shops.saasco.test` and `portal` at `lab-portal.cloudapp.test`. Each is a promise: "this name is run by that provider". Suppose the company cancels the shop service but forgets the DNS record.
     The record now points at **a resource that nobody owns**. If the provider lets anyone register that resource name, an attacker signs up, and `old-shop.lab.test` is now theirs to fill with anything, **under the company\'s own domain**, with its cookies, its reputation and sometimes a valid certificate.
     This is a **subdomain takeover**. Nothing was hacked: a record outlived the thing it described.'''),
-    P('''You test for it with two questions. Does the alias target still exist (`dig +short A target`: an `NXDOMAIN` means it does not), and does the provider show its "nothing here" page when you fetch it (each service has a fingerprint; the community project *can-i-take-over-xyz* tracks them)?
+    P('''You test for it with two questions. Does the alias target still exist (`dig +short` prints only the answer, so an empty result is not the word NXDOMAIN; read the status line of a normal `dig` to see NXDOMAIN), and does the provider show its "nothing here" page when you fetch it (each service has a fingerprint; the community project *can-i-take-over-xyz* tracks them)?
     The defence is process: **remove the DNS record before you cancel the service**, keep an inventory of records that point outside your zone, and re-check it on a schedule.'''),
     WIDGET('hkzone'),
     CALLOUT('danger', 'Prove it without causing harm',
@@ -229,7 +229,7 @@ for f in audit(ZONE):
     H2('Tunnelling and exfiltration through DNS', 'tunnel'),
     P('''A name server run by an attacker answers questions about the attacker\'s own domain. If malware inside your network asks a question about `<data>.t.evil.test`, your ordinary resolver forwards it, politely, to the attacker\'s name server, which reads `<data>` and replies with the next instruction.
     No direct connection to the attacker ever appears, and the firewall that blocked everything else lets it pass. A label can be up to 63 characters and a full name up to 253, and because DNS ignores case the data is encoded in a case-free alphabet such as base32.
-    Tools such as `iodine` and `dnscat2` build whole tunnels this way; the capacity is small (hundreds of bytes per second) but enough for commands, keys and slow theft.'''),
+    Tools such as `iodine` and `dnscat2` build whole tunnels this way. iodine’s published measurements start around 131 kilobits per second downstream, far above a few hundred bytes per second, and that is enough for commands, keys and slow theft.'''),
     RUN('''
         import base64
 

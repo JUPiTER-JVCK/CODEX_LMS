@@ -131,7 +131,7 @@ def report(station):
     lines = [
         f"{name}: {len(points)} complete years between {points[0][0]} and {points[-1][0]}.",
         f"Normal ({BASE[0]} to {BASE[1]}) is {normal:.1f} °C. The last ten complete years were {sum(t for _, t in points[-10:]) / 10 - normal:+.1f} °C from that.",
-        f"Over the last 50 years: {now:+.2f} °C per decade, with 95% certainty between {low:+.2f} and {high:+.2f}.",
+        f"Over the last 50 years: {now:+.2f} °C per decade; the middle 95% of the resampled slopes lie between {low:+.2f} and {high:+.2f}.",
         f"Of the ten warmest years, {sum(y >= 2000 for y, _ in warmest)} were after 1999. The warmest was {warmest[0][0]} with {warmest[0][1]:.1f} °C.",
         "Fastest change: " + ", ".join(f"{s} {v:+.2f}" for s, v in seasons) + " °C per decade.",
     ]

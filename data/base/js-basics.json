@@ -39,7 +39,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Each `jsrun` block is editable and has a Run button. It runs as an ES module in a sandboxed frame, and the output is formatted exactly the way Node.js prints it, so what you see here is what `node` prints in Terminal. Predict the output before you press Run, then change one thing and run it again.",
+     "text": "Each `jsrun` block is editable and has a Run button. It runs as an ES module in a sandboxed frame, except the one box marked as a classic script, and the output is formatted exactly the way Node.js prints it, so what you see here is what `node` prints in Terminal. Predict the output before you press Run, then change one thing and run it again.",
      "line": 1
     }
    ],
@@ -331,7 +331,7 @@
   },
   {
    "t": "p",
-   "text": "JavaScript has two dialects. **Strict mode** turns several silent mistakes into errors: assigning to an undeclared variable throws a `ReferenceError`, writing to a read-only property throws a `TypeError`, `this` in a plain function call is `undefined`, and a few legacy features (`with`, octal literals like `010`) are forbidden. ES modules and class bodies are always strict, and so is every jsrun box in this book. Old-style **classic scripts** are sloppy unless they start with `'use strict';`. This box runs as a classic script:",
+   "text": "JavaScript has two dialects. **Strict mode** turns several silent mistakes into errors: assigning to an undeclared variable throws a `ReferenceError`, writing to a read-only property throws a `TypeError`, `this` in a plain function call is `undefined`, and a few legacy features (`with`, octal literals like `010`) are forbidden. ES modules and class bodies are always strict, and so is every jsrun box except the one marked as a classic script below. Old-style **classic scripts** are sloppy unless they start with `'use strict';`. This box runs as a classic script:",
    "line": 179
   },
   {
@@ -1629,7 +1629,7 @@
   },
   {
    "t": "p",
-   "text": "A realistic job: take apart a web-server log line (the combined format of `~/lab/access.log`) and normalise a MAC address copied from a router page.",
+   "text": "A realistic job: take apart a web-server log line (the example below is common log format and ends with the status and the size; `~/lab/access.log` is combined format) and normalise a MAC address copied from a router page.",
    "line": 895
   },
   {

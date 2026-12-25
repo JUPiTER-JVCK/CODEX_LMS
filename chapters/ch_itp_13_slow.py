@@ -42,10 +42,10 @@ blocks = [
         ['Name', 'the DNS question', 'the DNS server; the second time it should be gone'],
         ['Connect', 'one round trip', 'the distance, the Wi-Fi'],
         ['TLS', 'one or two round trips', 'the distance, old versions of TLS'],
-        ['**Waiting**', 'the server thinks', 'the program and its database'],
+        ['**Waiting**', 'the round trip to the server, then the work of the server', 'the distance, the program and its database'],
         ['**Loading**', 'the bytes arrive', 'the size and the line'],
     ]),
-    P('''The first three depend on the way, the fourth on the server, the fifth on the amount. That is why the first measurement already excludes most suspects. `curl` measures all of them. The numbers are counted from the start, so the length of a phase is the difference between two of them:'''),
+    P('''The first three depend on the way, Waiting depends on the distance and on the server, and Loading depends on the amount. That is why the first measurement already excludes most suspects. `curl` measures all of them. The numbers are counted from the start, so the length of a phase is the difference between two of them:'''),
     SH('''
     curl -so /dev/null https://example.com -w 'name    %{time_namelookup}\\nconnect %{time_connect}\\ntls     %{time_appconnect}\\nfirst   %{time_starttransfer}\\ntotal   %{time_total}\\nbytes   %{size_download}\\n'
     '''),

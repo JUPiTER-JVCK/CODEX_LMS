@@ -283,7 +283,7 @@ blocks = [
         notes=['Receive only.'], see=['rtl_test', 'rtl_433'], tags=['sdr', 'rtl-sdr', 'spectrum', 'rf']),
 
     H2('Levels are not distances', 'levels'),
-    P('''Beginners love to turn signal strength into metres. The formula from [the link budget](#rf-physics/budget) can be reversed, and the result is almost always wrong indoors. A person walking past changes the level by 10 dB, and at 433 MHz that is a factor of three in distance. Use levels for *comparison*: the same receiver, gain, antenna and place, before and after one change.
+    P('''Beginners love to turn signal strength into metres. The formula from [the link budget](#rf-physics/budget) can be reversed, and the result is almost always wrong indoors. A person walking past can change the level by 10 dB, and in free space that is a factor of about three in distance, at any frequency. Use levels for *comparison*: the same receiver, gain, antenna and place, before and after one change.
     What you can do is find a direction. With a directional antenna, or simply by holding the receiver close to your body and turning around, a signal has a clear minimum when you stand in its way. Walk, compare, repeat. That works for finding your own lost sensor, and it needs no formula.'''),
     TABLE(['Number', 'Unit', 'Can you compare it with other receivers?'], [
         ['Level in `rtl_power`', 'dB relative to the converter’s full scale', 'no'],

@@ -26,6 +26,8 @@ def handle(line):
     elif request["method"] == "tools/list":
         result = {"tools": [{"name": n, **{k: t[k] for k in ("description", "inputSchema")}} for n, t in sorted(TOOLS.items())], "ttlMs": 60000, "cacheScope": "public"}
     elif request["method"] == "tools/call":
+        if params.get("name") not in TOOLS:
+            return {**answer, "error": {"code": -32602, "message": "Unknown tool: " + str(params.get("name"))}}
         try:
             text, failed = str(TOOLS[params["name"]]["run"](**params["arguments"])), False
         except Exception as problem:

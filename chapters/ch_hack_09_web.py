@@ -31,7 +31,7 @@ blocks = [
             print("safe:   ", parameterised(name))
             print()
         '''),
-    P('''Read the first naive line for `alice' OR '1'='1`: the quote the attacker supplied closes the string early, and `OR '1'='1'` is now **query logic**, not data, which is always true, so the `WHERE` clause matches every row regardless of the name. The third input goes further and appends a
+    P('''Read the first naive line for `alice' OR '1'='1`: the quote the attacker supplied closes the string early, and `OR '1'='1'` is now **query logic**, not data. `AND` binds before `OR`, so the query is `name = 'alice' OR ('1'='1' AND active = 1)`. An inactive `alice` row is returned as well, and `AND active = 1` does not keep the result to active rows. The third input goes further and appends a
     second statement entirely. The parameterised version sends the text `SELECT * FROM users WHERE name = ? AND active = 1` to the database **once**, as fixed structure, with the value bound afterwards; the database never re-parses the value as part of the query, so there is no quote to close and
     no clause to inject, whatever the string contains. [SQL](#sql/transactions) shows how a program binds its values, and [Web Security](#sec-web/injection) has the same rule for HTML, the shell and addresses.'''),
     WIDGET('hksqli'),
@@ -81,7 +81,7 @@ blocks = [
     H2('Cross-site scripting and forged requests: a quick recap from the other side', 'xss-csrf'),
     P('Go back to cross-site scripting (XSS), [in the page](#dom/xss) and [in its three kinds](#sec-web/injection), and to what [`HttpOnly`](#cookies/guard) and a [Content Security Policy](#sec-web/csp) stop, with the attacker’s question: *where does this application print something a user typed, without escaping it first?* One such place also beats most [defences against forged requests](#sec-web/csrf), because a script inside the real page can read the page’s own token: a site with perfect CSRF tokens and one reflected XSS bug has, for an attacker’s purposes, no CSRF protection at all.'),
     CALLOUT('deep', 'Protocol lens: a token proves possession, not intent',
-            'An anti-CSRF token, a JWT and a session cookie all answer the same question a slightly different way: *does this request carry proof that the user meant to send it?* The trust questions from [Rules, Law and Your Lab](#hack-rules) and [the SSH chapter](#hack-ssh) reappear here in miniature: a token is only as good as how it was issued, '
+            'An anti-CSRF token and a JWT answer a related question: *does this request carry proof that the user meant to send it?* The session cookie shows that the browser sent a logged-in request; it does not show that the user meant to send it. The trust questions from [Rules, Law and Your Lab](#hack-rules) and [the SSH chapter](#hack-ssh) reappear here in miniature: a token is only as good as how it was issued, '
             'how long it lives, and who else can read it. The `jwt` lab in the [APIs chapter](#apis) is worth revisiting now: notice that editing the payload breaks the signature, and ask yourself what would happen if the server never checked the `alg` field in the header at all, or accepted a signature made '
             'with a key an attacker could also obtain, which is exactly the handful of real-world JWT library bugs that this family of attack has exploited.'),
 
@@ -169,8 +169,7 @@ blocks = [
            print(f"{is_safe_target(host, resolve)!s:5} {host}")
        ''',
        hints=['`ipaddress` gives you `is_loopback`, `is_private` and `is_link_local` directly; you do not need to list the ranges by hand.', 'A name that will not resolve at all is not safe either: treat `None` as a rejection, not as "nothing to check".'],
-       why='''Notice that `is_private` already covers the metadata address’s neighbourhood in spirit, but `169.254.0.0/16` is specifically **link-local**, a separate property in the `ipaddress` module from `is_private` (RFC 1918). A validator that checks only one of the two would let the single most
-       damaging SSRF target of the last decade straight through, which is why this exercise asks for both explicitly rather than trusting one flag to mean "every bad range".''',
+       why='''In Python, `is_private` is true for 169.254.169.254 and for 127.0.0.1; a validator that must also refuse 100.64.0.0/10, multicast, and IPv4-mapped IPv6 addresses needs those checks as well. This exercise still asks for loopback, private and link-local explicitly rather than trusting one flag to mean "every bad range".''',
        starter='''
        import ipaddress
 
@@ -254,14 +253,14 @@ blocks = [
     P('''Manual testing tools belong here by name, because enumeration alone does not find these bugs: an **intercepting proxy** (Burp Suite, OWASP ZAP, or `mitmproxy` on the command line) sits between your own browser and your own lab target so you can see and replay every request with small,
     deliberate changes, which is how an IDOR, a mass-assignment field or a rate-limit gap is actually confirmed rather than guessed at. Point one at the Juice Shop container from [Rules, Law and Your Lab](#hack-rules) and nothing else.'''),
     TERM('''
-        $ curl -s http://127.0.0.1:3000/rest/products/1 | python3 -m json.tool | head -8
+        $ curl -s http://127.0.0.1:3000/api/Products/1 | python3 -m json.tool | head -8
         {
             "status": "success",
             "data": {
                 "id": 1,
                 "name": "Apple Juice (1000ml)",
                 "price": 1.99,
-        $ for id in 1 2 3 4 5; do curl -s -o /dev/null -w "%{http_code} " http://127.0.0.1:3000/rest/products/$id; done; echo
+        $ for id in 1 2 3 4 5; do curl -s -o /dev/null -w "%{http_code} " http://127.0.0.1:3000/api/Products/$id; done; echo
         200 200 200 200 200
         '''),
     P('''That loop is a one-line, read-only version of the IDOR check: sequential IDs that all answer `200` on a **product** catalogue are expected (it is meant to be public); the same loop against `/rest/user/<id>` or an order endpoint, returning other people\'s data without you having logged in
@@ -373,9 +372,9 @@ grep -iE 'content-security-policy|x-frame-options|strict-transport-security' /tm
           Q('Changing `/orders/1043` to `/orders/1044` in a logged-in session returns a different customer\'s order. What is this called, and what is missing?',
             [('SSRF; a missing network control', False), ('IDOR/BOLA; a missing server-side object-level authorisation check', True), ('CSRF; a missing token', False), ('Mass assignment; a missing allow-list', False)],
             'The server checked that the user was logged in, but not that the logged-in user owns the specific resource being requested. That per-object check is what IDOR/BOLA testing looks for.'),
-          Q('Why must an SSRF validator check `is_link_local` separately from `is_private`?',
-            [('They mean the same thing in every library', False), ('169.254.0.0/16, including the cloud metadata address, is link-local but not an RFC 1918 private range', True), ('Link-local addresses cannot be reached by servers', False), ('is_private already includes 127.0.0.1', False)],
-            'RFC 1918 (private) and link-local are different ranges. A validator that checks only one leaves exactly the address responsible for some of the most damaging real SSRF incidents unblocked.'),
+          Q('In Python, what does `is_private` cover when you validate an SSRF target?',
+            [('They mean the same thing in every library', False), ('It is true for 169.254.169.254 and for 127.0.0.1; 100.64.0.0/10, multicast and IPv4-mapped IPv6 addresses still need their own checks', True), ('It is true only for RFC 1918 ranges, so link-local must be checked separately', False), ('is_private is false for 127.0.0.1', False)],
+            'In Python, `is_private` is true for 169.254.169.254 and for 127.0.0.1; a validator that must also refuse 100.64.0.0/10, multicast, and IPv4-mapped IPv6 addresses needs those checks as well.'),
           Q('An endpoint accepts a JSON body and applies every field it contains to a user record. What is the risk, and the fix?',
             [('None, as long as the user is authenticated', False), ('Mass assignment; restrict updates to an explicit allow-list of fields, enforced on the server', True), ('SQL injection; escape the JSON', False), ('CSRF; add a token', False),],
             'Blindly applying a request body lets a client set fields it was never meant to touch, such as a role or admin flag. The server must decide which fields are updatable, not infer it from what the client happened to send.')),

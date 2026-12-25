@@ -166,7 +166,6 @@ blocks = [
         $ script -q ~/lab/engagement/evidence/session-$(date +%F).txt
         $ nmap -sV -p 3000 127.0.0.1 | tee ~/lab/engagement/recon/nmap-juice.txt
         $ exit
-        Script done, output file is /Users/you/lab/engagement/evidence/session-2026-10-07.txt
         '''),
     P('''When you share anything, remove secrets, real addresses and real names first. A report is itself sensitive: it is a map of the weaknesses in somebody\'s systems.'''),
 

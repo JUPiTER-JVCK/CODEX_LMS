@@ -172,7 +172,7 @@ blocks = [
     ], 'How a joiner gets the network key'),
     P('''After joining, the trust center can issue a **unique, per-device link key** (a "trust-center link key") and can change the network key by sending the new key, a **key sequence number**, and a switch command. Devices that miss the update drop off the network until they rejoin, which is why many networks never rotate it in practice.'''),
     H3('Replay, counters and the receiver'),
-    P('''The receiver keeps, for every neighbour, the **highest frame counter** it has accepted. A frame with a lower or equal counter is dropped: that is the entire defence against replay. Packet 7 of the capture repeats packet 5 byte for byte 20 seconds later. Nothing in the cipher can notice: the MIC is valid, because it *is* the original. Only the counter says "I have seen this". The script at the end of the chapter prints this.'''),
+    P('''The receiver keeps, for every neighbour, the **highest frame counter** it has accepted. A frame with a lower or equal counter is dropped: that is the entire defence against replay. Packet 7 of the capture repeats packet 5 byte for byte. The replay arrives 22 seconds after the original frame. Nothing in the cipher can notice: the MIC is valid, because it *is* the original. Only the counter says "I have seen this". The script at the end of the chapter prints this.'''),
     P('''So counters must **never go backwards**, and they must survive a loss of power. Three things can go wrong. A **sender** whose firmware starts again from zero after a battery change is ignored by its neighbours until the count passes the old value, or worse, the neighbours\' firmware has been made tolerant to avoid the complaint. Either is worth testing in your own lab, and visible in a capture without any key. A **receiver** that loses its counters at a power cycle, or gets old ones back with a firmware reset, can be [replayed](#sdr-signals/security) against for a long time. And a device that does not check the counter at all accepts any recording.'''),
 
     H2('Thread', 'thread'),
@@ -186,7 +186,7 @@ blocks = [
         ['Hop limit', '1', '0', 'two bits are enough for 1, 64 and 255'],
         ['Source address', '16', '0', 'link-local addresses are built from the MAC address'],
         ['Destination address', '16', '0 or 1', 'the same; common multicast addresses fit into one byte'],
-        ['UDP header', '8', '7', 'the length goes; the checksum stays'],
+        ['UDP header', '8', '7, or 4', 'the length goes; the checksum stays. When both ports are 61616 through 61631 and the checksum stays, the compressed UDP header is 4 bytes'],
     ], 'What 6LoWPAN leaves out in the best case'),
     RUN('''
     def compress(hop_limit, src_from_mac, dst_from_mac, dst_multicast_byte, sport, dport, checksum):

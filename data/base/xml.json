@@ -2061,7 +2061,7 @@
   },
   {
    "t": "p",
-   "text": "**Billion laughs (entity expansion).** Internal entities can refer to each other. Ten references to an entity that holds ten references, nine levels deep, expand three bytes into about 3 GB:",
+   "text": "**Billion laughs (entity expansion).** Internal entities can refer to each other. Ten references at each of nine levels expand three bytes into about 3 GB; the listing that stops at lol9 expands to about 300 MB:",
    "line": 1278
   },
   {
