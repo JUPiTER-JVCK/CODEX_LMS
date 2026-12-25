@@ -4,8 +4,8 @@
  "sub": "One-page lookup tables: shell, networking, HTTP, Python, git, the web, SQL, containers, certificates, regular expressions and AI",
  "part": "ref",
  "num": "",
- "time": 30,
- "level": "basics",
+ "time": 100,
+ "level": "core",
  "goals": [
   "Look up a shell, zsh or networking command by task in under a minute",
   "Read a subnet, port, status code or permission value straight from a table",
@@ -13,6 +13,18 @@
   "Copy a ready-made pipeline from the quick-recipes section and adapt it",
   "Find a JavaScript, DOM, DevTools, Node.js, XPath or CSS idiom in seconds",
   "Find a query, a container or certificate command, a pattern or the right quality measure by what you want to do"
+ ],
+ "needs": [
+  "files",
+  "text",
+  "py-start"
+ ],
+ "summary": [
+  "This chapter is for lookup, not for reading front to back. Each section is one page of tables and short code blocks, ordered by the job you reach for.",
+  "Nothing here is explained from scratch. When a row is unfamiliar, the link at the top of the section goes to the chapter that teaches it.",
+  "The Command Atlas has the full card of a command.",
+  "The recipes can be run on the lab files as they are.",
+  "If a command misbehaves, go to Common Mac Errors and Fixes."
  ],
  "file": "90-cheats.gm",
  "blocks": [
@@ -939,7 +951,7 @@
   },
   {
    "t": "p",
-   "text": "Start `less -S` to stop long lines wrapping; `less -R` passes color codes.",
+   "text": "Taught in [zsh Fundamentals](#zsh-basics/editors). Start `less -S` to stop long lines wrapping; `less -R` passes colour codes.",
    "line": 274
   },
   {
@@ -948,6 +960,11 @@
    "text": "vim survival",
    "id": "vim-survival",
    "line": 276
+  },
+  {
+   "t": "p",
+   "text": "Taught in [zsh Fundamentals](#zsh-basics/editors).",
+   "line": 277
   },
   {
    "t": "table",
@@ -1009,7 +1026,7 @@
   },
   {
    "t": "p",
-   "text": "Taught in [See your own network](#net-local), [Reachability and path](#net-reach), [DNS](#dns), [HTTP](#http), [Ports](#ports), [Nmap](#nmap), [Packet capture](#capture) and [Wireshark](#wireshark). Everything here is macOS. `en0` is usually Wi-Fi on a laptop; confirm with `networksetup -listallhardwareports`. Only test machines and networks you own or have permission to test.",
+   "text": "Taught in [See your own network](#net-local), [Reachability and path](#net-reach), [DNS](#dns), [HTTP](#http), [Ports](#ports), [Scanning with Nmap](#nmap), [Packet Capture with tcpdump](#capture), [Wireshark Packet Analysis](#wireshark), [Remote Access with SSH](#ssh) and [TLS: Encryption in Transit](#tls). Everything here is macOS. `en0` is usually Wi-Fi on a laptop; confirm with `networksetup -listallhardwareports`. Only test machines and networks you own or have permission to test.",
    "line": 294
   },
   {
@@ -3869,7 +3886,7 @@
     },
     {
      "t": "p",
-     "text": "In a program, values from outside go in as parameters (`WHERE name = ?`), never glued into the text. [SQL injection](#hack-web) is what happens otherwise.",
+     "text": "In a program, values from outside go in as parameters (`WHERE name = ?`), never glued into the text. [SQL injection](#hack-web/sqli) is what happens otherwise.",
      "line": 1
     }
    ],
@@ -4128,7 +4145,7 @@
   },
   {
    "t": "p",
-   "text": "Taught in [Hashing and MACs](#crypto-hashing), [Digital Certificates and PKI](#crypto-pki), [TLS](#tls) and [SSH](#ssh). The `openssl` that comes with macOS is LibreSSL, which lacks some newer options. If one is unknown, use OpenSSL 3 from Homebrew (`brew install openssl@3`).",
+   "text": "Taught in [Hashing and MACs](#crypto-hashing), [Symmetric Encryption](#crypto-symmetric), [Asymmetric Cryptography](#crypto-asymmetric), [Digital Certificates and PKI](#crypto-pki), [TLS: Encryption in Transit](#tls) and [Remote Access with SSH](#ssh). The `openssl` that comes with macOS is LibreSSL, which lacks some newer options. If one is unknown, use OpenSSL 3 from Homebrew (`brew install openssl@3`).",
    "line": 34
   },
   {
@@ -4398,7 +4415,7 @@
   },
   {
    "t": "p",
-   "text": "Taught in [Data Science](#datascience), [Machine Learning](#ml), [Probability and Statistics](#stats), [Running Models](#ai-inference) and [Evaluating AI](#ai-evals).",
+   "text": "Taught in [Data Science](#datascience), [Machine Learning](#ml), [Probability and Statistics](#stats), [AI Foundations: Models, Tokens and Weights](#ai-foundations), [Prompts, Structured Output and Context](#ai-context), [Running Models](#ai-inference), [Evaluating AI](#ai-evals) and [Attacking and Defending AI Systems](#ai-security/trifecta).",
    "line": 50
   },
   {
