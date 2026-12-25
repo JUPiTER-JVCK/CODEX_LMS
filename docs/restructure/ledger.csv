@@ -1293,7 +1293,7 @@ c4a9142b5e3f,lab,ai-mcp/messages,ai-mcp/messages,merged,"Same lab; JSON Schema i
 779e698c457c,table,ai-security/output,ai-security/output,merged,Same table; a content security policy is named as a later header explained in Web Security
 6864efbd712a,table,crypto-collisions/history,crypto-collisions/history,merged,Same table; an intermediate CA and the web of trust are explained in the cells
 104638a1a6f0,table,crypto-signatures/real-world,crypto-signatures/real-world,merged,Same table; a transparency log is a public append-only record of issued signatures or certificates
-58a1da621f73,table,crypto-pki/hardware,crypto-pki/hardware,merged,"Same table; measured boot, attestation, passkeys and FIDO2 are explained in the cells"
+58a1da621f73,table,crypto-pki/hardware,crypto-pki/hardware,merged,"Same table; measured boot, attestation, passkeys and FIDO2 are explained in the cells. A synced passkey is copied, encrypted, to the person's other devices"
 662397339c33,table,tls/suites,tls/suites,merged,"Same table; export-grade suites are suites with deliberately small keys, left in for old export rules"
 0c441241dbe4,table,tls/beyond,tls/beyond,merged,Same table; SAE and 802.1X are explained in the Wi-Fi row
 78580d1ac2d3,table,ipsec/auth,ipsec/auth,merged,Same table; a RADIUS server is a service that checks a user's login
@@ -1312,3 +1312,5 @@ crypto-ex-constraints,exercise,crypto/overhead,crypto/practice,changed,"HSM, KMS
 blockchain-ex-right-tool,exercise,blockchain/fit,blockchain/practice,changed,British spelling of artefact; the task and the solution are the same
 netsec-ex-match-controls,exercise,netsec/matrix,netsec/practice,changed,Device posture and MFA are explained in the solution; the incidents and the controls are the same
 canonicalization,term,crypto-signatures,crypto-signatures,merged,"British spelling: the glossary entry is now canonicalisation, with the same definition"
+62c3e11cf499,table,crypto-pki/trust,crypto-pki/trust,merged,"Same table; the blockchain row says an older Bitcoin address is a hash of the key, and a Taproot address contains the public key"
+64b9e6cecdd6,table,blockchain/what,blockchain/what,merged,"Same table; addresses name the Taproot exception, and consensus follows the valid chain with the most accumulated work, or a finalised chain"

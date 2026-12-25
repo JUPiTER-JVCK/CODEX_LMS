@@ -16,7 +16,7 @@ blocks = [
         ['**Direct trust**', 'you verified it yourself, once, and remember it', 'no: one by one', 'SSH `known_hosts` (trust on first use, then alarm on change), pinned keys in an app, a VPN peer\'s key in WireGuard'],
         ['**Web of trust**', 'people you trust vouch for other people\'s keys by signing them', 'poorly: hard to explain and to revoke', 'PGP and GnuPG'],
         ['**Hierarchical PKI**', 'a **certificate authority** you already trust signs a statement "this key belongs to this name"', '**yes**', 'TLS and HTTPS, code signing, S/MIME email, 802.1X, IPsec and VPNs, Apple and Microsoft platform trust'],
-        ['**No identity at all**', 'the key *is* the identity; there is no name to bind (the address is a hash of the key)', 'n/a', 'blockchain accounts (see [the blockchain chapter](#blockchain))'],
+        ['**No identity at all**', 'the key *is* the identity; there is no name to bind (an older Bitcoin address is a hash of the key; a Taproot address contains the public key)', 'n/a', 'blockchain accounts (see [the blockchain chapter](#blockchain))'],
     ], 'Four ways to trust a key'),
     P('''The hierarchical model has one great strength and one great weakness. The strength is that you only have to trust a **few dozen root authorities** (shipped inside your operating system and browser) in order to verify an unlimited number of sites you have never seen. The weakness is the same fact turned around: any one of those authorities can vouch for *any* name, so one compromised or careless CA can undermine everybody. Much of the engineering in this chapter is about containing that risk.'''),
 
@@ -309,7 +309,7 @@ blocks = [
     P('''A certificate is only as trustworthy as the secrecy of its private key, so the strongest protection is to make the key **impossible to copy**: keep it inside a device that performs signatures but never reveals it. The key never appears in memory the operating system or an attacker can read; if the computer is stolen or breached, the attacker can *use* the key while they have access but cannot take it away.'''),
     TABLE(['Device', 'What it is', 'What it protects', 'Where you meet it'], [
         ['**TPM** (trusted platform module)', 'a small secure chip (or firmware) on a PC motherboard', 'disk-encryption keys, boot measurements, device certificates', 'BitLocker, Windows Hello, measured boot (a record of what started), attestation (a signed report of those measurements)'],
-        ['**Secure Enclave**', 'a separate secure processor on Apple SoCs, with its own memory and a hardware random generator', 'Touch ID and Face ID data, FileVault keys, keys you create with `kSecAttrTokenIDSecureEnclave`', 'iPhone, Mac with Apple silicon, passkeys (a login key that stays on the device)'],
+        ['**Secure Enclave**', 'a separate secure processor on Apple SoCs, with its own memory and a hardware random generator', 'Touch ID and Face ID data, FileVault keys, keys you create with `kSecAttrTokenIDSecureEnclave`', 'iPhone, Mac with Apple silicon, passkeys (a login key pair; a synced passkey is copied, encrypted, to the person\'s other devices)'],
         ['**HSM** (hardware security module)', 'a tamper-resistant appliance or cloud service (FIPS 140-3 certified) that holds and uses keys', 'a CA\'s root and issuing keys, payment keys, code-signing keys', 'CAs, banks, AWS CloudHSM, a cloud **KMS** backed by HSMs'],
         ['**Smart card / security key**', 'a card or USB token (YubiKey) with a small secure element', 'a person\'s login, SSH or signing key; FIDO2 (the standard behind passkeys and security keys) and passkeys', 'PIV smart cards, `ssh-keygen -t ed25519-sk`'],
     ], 'Hardware that guards keys'),
@@ -459,7 +459,7 @@ blocks += [
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now read an X.509 certificate field by field; follow and validate a chain from a leaf to a trusted root; build a certificate authority and serve HTTPS with a certificate it issued; compare CRL, OCSP, stapling and short-lived certificates and explain Certificate Transparency and CAA; and protect keys with hardware, escrow and a managed lifecycle."),
     P('''To debug real chains, see [P02: Why Does This HTTPS Connection Fail?](#itp-cert). It builds six servers from one lab CA, each failing in a different way, and you diagnose each one from what the client reports.'''),
-    P("A certificate tells you whose key you hold. It does not encrypt anything yet. Next: [TLS: Encryption in Transit](#tls) follows the conversation in which that certificate is shown, whenever your browser meets a server for the first time."),
+    P("A certificate tells you whose key you hold. It does not encrypt anything yet. Next: [TLS: Encryption in Transit](#tls) follows the conversation in which that certificate is shown, whenever your browser meets a server for the first time. Later, [Blockchain](#blockchain) gives a different answer to the trust question: instead of an authority vouching for a key, many parties agree on a shared history that none of them can quietly rewrite."),
 ]
 
 terms = [

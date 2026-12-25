@@ -280,7 +280,7 @@ CHAPTER = chapter('tls', 'TLS: Encryption in Transit',
                   blocks, terms, part='sec', file='42.02-tls.gm',
                   needs=['crypto-pki', 'crypto-symmetric', 'crypto-asymmetric'],
                   summary=[
-                      'TLS gives a connection confidentiality, integrity and authentication of the certificate. It does not hide who you are talking to unless ECH is used.',
+                      'TLS gives a connection confidentiality, integrity and authentication of the certificate. It does not hide who you are talking to: IP addresses stay visible, and so does the server name unless ECH is used.',
                       'TLS 1.3 takes one round trip, encrypts most of the handshake, and uses only AEAD ciphers. Renegotiation, a second handshake on an open connection, is gone.',
                       'Forward secrecy comes from a fresh Diffie-Hellman pair for every session. A stolen long-term key does not open recorded TLS 1.3 sessions.',
                       'A TLS 1.3 cipher suite names the cipher and the hash. ECDHE and AEAD are the ones to keep; export-grade suites had deliberately small keys.',

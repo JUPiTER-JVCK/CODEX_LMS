@@ -31,11 +31,11 @@ softwareupdate --list 2>&1 | grep -E '^\s*\*|No new software' || true
 '''
 
 blocks = [
-    P('''[Detection: Notice in Time](#sec-detect) ended by putting all of this to work on your own machines. This chapter is about those
-    machines: making your Mac and your Linux servers hard to attack, knowing what "normal" looks like on them, and noticing quickly
-    when something changes. You will learn to read an attack stage by stage, check every built-in macOS protection from Terminal,
-    write an audit script you can run any time, harden and watch a Linux server, triage log lines like an analyst, and follow a calm
-    incident-response routine when something does go wrong.'''),
+    P('''[Detection: Notice in Time](#sec-detect) ended by putting all of this to work on your own machines. Packet analysis tells you what happened on the wire. This chapter is about the machines at either end: making your Mac and
+    your Linux servers hard to attack, knowing what "normal" looks like on them, and noticing quickly when something changes. You will
+    learn to read an attack stage by stage, check every built-in macOS protection from Terminal, write an audit script you can run
+    any time, harden and watch a Linux server, triage log lines like an analyst, and follow a calm incident-response routine when
+    something does go wrong.'''),
 
     H2('The stages of an attack: MITRE ATT&CK', 'threats'),
     P('Which control is worth the effort depends on what you protect and from whom, as [Threat Modelling](#sec-threat/questions) explains. Full-disk encryption beats the laptop thief; it does nothing against a phished password.'),

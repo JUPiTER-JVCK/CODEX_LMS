@@ -12,7 +12,7 @@
 - **Done:** the three follow-ups from the wave 2 answers. Gotti merged PR 73 into `restructure/v2` at `8181d72`.
 - **Done:** the clean-up before wave 4. Gotti merged PR 74 into `restructure/v2` at `ec8d8f4` on 24 December 2026.
 - **Done:** Task 4.4, wave 4 (U13a, U13b, U14a, U14b, U15, U16: 25 chapters). Gotti merged PR 75 into `restructure/v2` at `e6280e1` on 25 December 2026. `node` is titled Node.js Fundamentals. `containers` says how to install Docker and builds `hello:1`. A Linux runner built `hello:1`. Mac Docker setup is still untested. `xml` stays one chapter of 190 minutes. `dom` stays one chapter, and its stated time is 205 minutes, matching the formula.
-- **Now:** Task 4.4, wave 5 (U17, U18, U19, U20: 37 chapters), for one draft pull request into `restructure/v2`. The title of `sec-privacy` is unchanged. Welcome says about 255 hours of reading and practice, and another 70 for the projects.
+- **Now:** Task 4.4, wave 5 (U17, U18, U19, U20: 37 chapters), for one draft pull request into `restructure/v2`. Gotti decided on 25 December 2026 that `sec-privacy` keeps the title Private Messages and Hidden Paths. Welcome says about 255 hours of reading and practice, and another 70 for the projects.
 - **Next:** wave 6, after Gotti merges the wave 5 pull request. Do not start it before that.
 
 ## Wave 2 answers, 24 December 2026
@@ -81,7 +81,7 @@ For the next waves:
 - The old branch `claude/phase4-wave1` is ported as far as it still applied. Nothing more is to be taken from it.
 - New errata start at E414. E413 is the `db-tx` glossary entry for a database snapshot, left open in wave 3. E412 was answered on 24 December 2026.
 - Carried items of wave 4 are merged: `node` is titled Node.js Fundamentals, and `containers` says how to install Docker and builds `hello:1`. A Linux runner built `hello:1`. Mac Docker setup is still untested.
-- Wave 5 leaves the title of `sec-privacy` as Private Messages and Hidden Paths until Gotti decides. The audit recommendation is Encrypted Messengers and Tor: Private Messages and Hidden Paths.
+- Gotti decided on 25 December 2026 that `sec-privacy` keeps the title Private Messages and Hidden Paths. The audit had recommended Encrypted Messengers and Tor: Private Messages and Hidden Paths.
 - Wave 2 questions were answered by Gotti on 24 December 2026. The merge of PR 70 did not answer them. The three follow-ups are recorded above. PR 72, PR 73 and PR 74 are merged.
 - A Bit chapter ends with "Where this goes next", an older chapter with "Key terms and what comes next". Cards that left the text stand in a section with the ID `reference`, in groups `ref-SECTION`.
 - After the merge of the units the lead runs `tools/add_v3_updates.py` before the build: it writes the hours in `welcome`, and they need a ledger row.

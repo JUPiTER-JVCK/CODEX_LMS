@@ -176,7 +176,7 @@
   "Should the B08 box say that the project model is another 3.3 GB download?"
  ],
  "not_run": [
-  "The second reader of Task 4.4 was not run.",
+  "The second reader of Task 4.4 compared this unit with Phase 3 and reported NO FAIL.",
   "test/blocks.py was not run: no example output changed.",
   "test/links.py, npm test and the browser tests were not run.",
   "E185 was not re-run: sentence-transformers is not installed.",

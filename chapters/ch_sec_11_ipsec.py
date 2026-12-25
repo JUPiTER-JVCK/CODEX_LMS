@@ -434,10 +434,10 @@ blocks += [
     P("If you have an IPsec or IKEv2 VPN, you can watch the two halves of this chapter: the negotiation, then the encrypted payload."),
     SH("scutil --nc list"),
     SH("sudo tcpdump -i en0 -n \"udp port 500 or udp port 4500 or esp\""),
-    P("Connect the VPN while the capture runs. The first packets are IKE on UDP 500 (or 4500 if NAT was detected) and what follows is ESP: only the SPI and sequence number are readable."),
+    P("Connect the VPN while the capture runs. The first packets are IKE on UDP 500 (or 4500 if NAT was detected) and what follows is ESP: the SPI, the sequence number and the IV are readable, and the payload is not."),
     P("Read the file in Wireshark with the display filter:"),
     SH("isakmp || esp"),
-    P("Open the capture, put that in the filter bar and select an ESP packet: the payload is encrypted, so the size and timing are all that is visible."),
+    P("Open the capture, put that in the filter bar and select an ESP packet: the payload is encrypted. The SPI, the sequence number and the IV are readable, and the size and timing stay visible."),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say what ESP, AH and IKE each do; draw transport-mode and tunnel-mode packets and calculate ESP overhead and the inner MTU; walk through the IKEv2 exchange; explain the anti-replay window, NAT traversal and why a tunnel can be up and still carry nothing; and configure, read and troubleshoot a strongSwan tunnel with safe algorithms."),

@@ -15,8 +15,8 @@ blocks = [
         ['**Merkle tree**', 'hashing, applied pairwise', 'one 32-byte root commits to thousands of transactions, and a short proof shows one is included'],
         ['**Proof of work or stake**', 'hashing (work), or a deposit (stake)', 'makes adding a block expensive, so rewriting history costs more than it is worth'],
         ['**Transactions**', 'digital signatures (ECDSA or Ed25519)', 'only the owner of a key can spend what that key controls'],
-        ['**Addresses and wallets**', 'key pairs and hashes of public keys', 'an identity that needs no registration, and a key you can lose'],
-        ['**Peer-to-peer gossip, consensus**', 'networking and a deterministic rule', 'everyone converges on the same longest (or finalised) valid chain'],
+        ['**Addresses and wallets**', 'key pairs; an older Bitcoin address is a hash of the public key, and a Taproot address contains the public key', 'an identity that needs no registration, and a key you can lose'],
+        ['**Peer-to-peer gossip, consensus**', 'networking and a deterministic rule', 'everyone converges on the same valid chain: for proof of work, the one with the most accumulated work, or a finalised chain'],
     ], 'What a blockchain is built from'),
 
     H2('Blocks linked by hashes', 'chain'),
@@ -151,7 +151,7 @@ blocks = [
     ], 'Ways to agree on the next block'),
 
     H2('Keys, addresses and wallets', 'keys'),
-    P('''On a public blockchain there is no account to open and no name to register. An identity **is** a key pair: a random 256-bit number is the **private key**; multiplying it by the curve's base point (**secp256k1**, the curve from [the asymmetric chapter](#crypto-asymmetric)) gives the **public key**; and the **address** that people send money to is, for older Bitcoin addresses, a *hash* of the public key (Bitcoin: RIPEMD-160 of SHA-256, then Base58Check or Bech32; Ethereum: the last 20 bytes of the Keccak-256 hash). Hashing the key shortens the address and adds a layer of protection: the public key is revealed only when the coins are spent. A Taproot address contains the public key itself. A **wallet** is just software that stores the private keys and signs transactions. The coins are never "in" the wallet; they are records on the chain that only your key can spend.'''),
+    P('''On a public blockchain there is no account to open and no name to register. An identity **is** a key pair: a random 256-bit number is the **private key**; multiplying it by the curve's base point (**secp256k1**, the curve from [the asymmetric chapter](#crypto-asymmetric)) gives the **public key**; and the **address** that people send money to is, for older Bitcoin addresses, a *hash* of the public key (Bitcoin: RIPEMD-160 of SHA-256, then Base58Check or Bech32; Ethereum: the last 20 bytes of the Keccak-256 hash). For those older addresses, hashing the key shortens the address and adds a layer of protection: the public key is revealed only when the coins are spent. A Taproot address contains the public key itself. A **wallet** is just software that stores the private keys and signs transactions. The coins are never "in" the wallet; they are records on the chain that only your key can spend.'''),
     RUN('''
     import hashlib
 
@@ -212,7 +212,7 @@ blocks = [
        '**Custodial** services (an exchange) hold the keys for you: easier, but you now trust them, and exchange failures (Mt. Gox, 2014) have lost customers\' funds. "Not your keys, not your coins" is the slogan for the trade-off.'),
 
     H2('Transactions: signed, checked and ordered', 'tx'),
-    P('''A transaction says *"move this much from this address to that one"* and is **signed with the sender's private key**. Every node checks the same four things before it accepts one: the signature is valid for the sender's public key; the public key hashes to the sender's address; the sender has enough balance; and the transaction has not been seen before (a **nonce** or a sequence number, or in Bitcoin the rule that each output can be spent only once). Bitcoin tracks unspent outputs (the **UTXO** model); Ethereum tracks account balances. This is the same logic in a few lines, with real Ed25519 signatures in your browser:'''),
+    P('''A transaction says *"move this much from this address to that one"* and is **signed with the sender's private key**. Every node checks the same four things before it accepts one: the signature is valid for the sender's public key; for an older Bitcoin address, the public key hashes to the sender's address, and a Taproot spend shows the public key itself; the sender has enough balance; and the transaction has not been seen before (a **nonce** or a sequence number, or in Bitcoin the rule that each output can be spent only once). Bitcoin tracks unspent outputs (the **UTXO** model); Ethereum tracks account balances. This is the same logic in a few lines, with real Ed25519 signatures in your browser:'''),
     JSRUN('''
     const enc = new TextEncoder();
     const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');

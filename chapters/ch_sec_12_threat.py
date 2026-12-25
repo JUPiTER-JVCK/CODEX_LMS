@@ -132,7 +132,7 @@ blocks = [
     '''),
     P('The [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/) fits on one page. The [OWASP cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) has a compact procedure.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Your drawing shows where data crosses from one place to another. Next: [Network Security Fundamentals](#netsec) puts the first controls on those lines.'),
+    P('Your drawing shows where data crosses from one place to another. Next: [Network Security Fundamentals](#netsec) puts the first controls on those lines. [Identity](#sec-identity) is the answer to the first letter.'),
 ]
 
 CHAPTER = chapter('sec-threat', 'Threat Modelling: Think Before You Build',
