@@ -8,7 +8,8 @@ from itp import *
 PJ = 'p03-pcap'
 
 blocks = [
-    P('''“The shop page is slow, but only sometimes.” Before anyone argues about whose fault it is, someone has to look at what actually crossed the wire. This project gives you a short capture of one page load: a DNS lookup, a TCP handshake, one HTTP request and its reply, and the close. Twelve frames, about a kilobyte.
+    P('''[P02](#itp-cert) named the check that failed on a certificate. One layer down are the packets that connection is made of.
+    “The shop page is slow, but only sometimes.” Before anyone argues about whose fault it is, someone has to look at what actually crossed the wire. This project gives you a short capture of one page load: a DNS lookup, a TCP handshake, one HTTP request and its reply, and the close. Twelve frames, about a kilobyte.
     You will read it the slow way, field by field and byte by byte, until a capture is no longer a wall of hex but a conversation you can follow, time, and argue from.'''),
     about('#HEX → Structure on a .pcap or .pcapng (Ethernet, ARP, IPv4, IPv6, TCP with options, UDP, ICMP)', 'the Inspector for multi-byte fields in either byte order', 'Bytes → Hashes & Checksums'),
     danger('Capture only traffic on networks you own or have written permission to capture. On a shared network a capture records other people’s traffic, and in many places that is illegal without consent. This project’s capture is made by the book: every address in it is reserved for documentation (`192.0.2.80`) or belongs to the lab (`10.78.0.0/16`), and `shop.example` cannot exist.'),
@@ -22,13 +23,13 @@ blocks = [
         ['Check checksums', 'not done by #HEX: work them out (this chapter’s lab)', '`tshark -o ip.check_checksum:TRUE`'],
     ]),
 
-    H2('A capture is a file with records', 'files'),
+    H2('The pcap format: a file with records', 'files'),
     P('A classic **pcap** file is a 24-byte header, then one record per frame with a 16-byte record header of its own. The 24-byte file header starts with the magic number `A1 B2 C3 D4`, written in the byte order of the machine that wrote the file, so it says how to read every number in the file header and the record headers; **pcapng**, Wireshark’s default since 2012, is a list of typed blocks instead and carries exactly the same frames here ([What is inside a .pcap file](#wireshark/pcap-format) compares the two).'),
     SH('xxd -l 24 handshake.pcap ; xxd -l 24 handshake-be.pcap'),
     P('''Compare the two dumps: the same values with their bytes reversed, except the 2-byte version numbers and the 4-byte fields, which reverse in their own widths. Reading a capture by hand starts with that first word.'''),
     P("#HEX opens both kinds and lets you look at everything, but it refuses to save a changed capture. Work on a copy all the same, and keep the original with its hash."),
 
-    H2('Twelve frames, one conversation', 'read'),
+    H2('DNS, handshake, HTTP: Twelve frames, one conversation', 'read'),
     WIDGET('itppcap', project=PJ),
     P('''Follow it as a story, using the Time column (seconds since the first frame):'''),
     OL('**DNS.** Your Mac (`10.78.0.23`) asks the resolver (`10.78.0.1`) for `shop.example` over UDP port 53, and gets `192.0.2.80` back 12.4 ms later. The name in a DNS packet is a list of length-prefixed labels (`04 shop 07 example 00`), and the answer refers back to it with a two-byte **pointer** (`C0 0C`: offset 12 in the DNS message).',
@@ -44,6 +45,7 @@ blocks = [
     WIDGET('itpcsum', project=PJ),
     CALLOUT('note', 'Neither #HEX nor Wireshark checks it by default',
             'iTERMiNAL’s packet dissector shows the checksum field but does not validate it. Wireshark turned IP, TCP and UDP checksum validation off by default because offloading made so many good packets look bad. When you need it, `tshark -o ip.check_checksum:TRUE -o tcp.check_checksum:TRUE` turns it on.'),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-pcap-pr', 'What happened on the wire?', 'intermediate', 75, ['pcap', 'Ethernet', 'IPv4', 'TCP', 'DNS', 'timing'],
             H3('1. Question and scope'),
@@ -114,6 +116,7 @@ blocks = [
             [('An error code', False), ('A pointer to the name at offset 12 of the DNS message', True), ('The TTL', False), ('A compressed IP address', False)],
             'The top two bits set (C0) mark a pointer; the remaining 14 bits are the offset, which is where the question’s name starts.')),
 
+
     H2('See it for real: capture your own', 'real'),
     P('''On your own Mac and your own network, capture one request to a site you run (or to `localhost`), then read it with the same eyes.'''),
     SH("sudo tcpdump -i lo0 -w mine.pcap 'tcp port 8000'   # in one window; Ctrl-C when done"),
@@ -122,8 +125,7 @@ blocks = [
     P('''On loopback (`lo0`) the link type is BSD loopback, not Ethernet: the first four bytes of each frame are the address family. #HEX → Structure reads that too.'''),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [P04: What will this program load and do?](#itp-binary) reads another structured file, an executable, without running it. To go further with captures, [Wireshark Packet Analysis](#wireshark) covers filters, streams and statistics.'''),
-]
+    P('''Next: [P04: What will this program load and do?](#itp-binary) reads another structured file, an executable, without running it. To look captures up again, [Wireshark Packet Analysis](#wireshark) covers filters, streams and statistics.'''),]
 
 terms = [
     ('pcapng', 'the newer capture format made of typed blocks, with room for comments and several interfaces'),
@@ -139,4 +141,11 @@ CHAPTER = chapter('itp-pcap', 'P03: What Happened on the Wire?',
                    'Find every field of a DNS query and a TCP segment in the raw bytes of a frame',
                    'Time DNS, the handshake round trip and the server’s reply from a capture, and say whether delay is network or server',
                    'Compute an IPv4 header checksum and explain checksum offload'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-03-pcap.gm', section=SECTION)
+                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-03-pcap.gm', section=SECTION,
+                  needs=['wireshark', 'tcp', 'dns'],
+                  summary=[
+                      'A classic pcap file is a 24-byte header, then one record per frame. The magic number’s byte order tells you how to read every later number.',
+                      'Twelve frames hold one page load: DNS, the TCP handshake, one request and its reply, and the close.',
+                      'The handshake round trip is the best estimate of network delay. If the first byte of the reply takes much longer than that round trip, the wait was inside the server.',
+                      'A capture of outgoing packets often shows unfinished checksums, because the network card fills them in after the capture point.',
+                  ])

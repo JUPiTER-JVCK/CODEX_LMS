@@ -8,7 +8,8 @@ from itp import *
 PJ = 'p05-phish'
 
 blocks = [
-    P('''Finance forwards an email: “Is this real? It says our payroll invoice is overdue.” It has a link, an HTML attachment, and the sender’s name is right. Your job is to say, with evidence, whether it is a phish, what it was trying to do, and what the defenders should block. That means reading the message the way a mail server does, the link the way a browser does, and the attachment the way its author hoped nobody would.
+    P('''[P04](#itp-binary) read a program without running it. This project peels a different kind of hidden content.
+    Finance forwards an email: “Is this real? It says our payroll invoice is overdue.” It has a link, an HTML attachment, and the sender’s name is right. Your job is to say, with evidence, whether it is a phish, what it was trying to do, and what the defenders should block. That means reading the message the way a mail server does, the link the way a browser does, and the attachment the way its author hoped nobody would.
     The kit hides its settings under four layers of encoding. Peeling them is the core skill here, and it is mostly pattern recognition: every encoding has a look.'''),
     about('the Bytes panel: Universal Converter, Base64, Base32 / 58 / 85, URL Encoding, URL Anatomy, Punycode (IDN), JWT Decoder, XOR & Ciphers', '#HEX → Structure for a gzip stream'),
     danger('**Never click, fetch or detonate.** Open the email and the attachment as **text** only: not in Mail, not in a browser, not in Quick Look. Do not visit any address in them, even to “just check”: a visit tells the sender the address is live and who you are.',
@@ -24,22 +25,22 @@ blocks = [
         ['Read a JWT', 'Bytes → JWT Decoder (verifies HS256/384/512 with a key you give)', '`cut -d. -f2 | base64 -d`'],
     ]),
 
-    H2('Read the envelope first', 'headers'),
-    P('''The headers your mail server added are the most trustworthy part of the message, because the sender did not write them. Read them bottom to top (each server adds its lines on top), and find the receiving server’s verdict:'''),
+    H2('Mail headers: read the envelope first', 'headers'),
+    P('''The headers your mail server added are the most trustworthy part of the message, because the sender did not write them. SPF, DKIM and DMARC are explained in [DNS Through an Attacker’s Eyes](#hack-dns/mail). Read the headers bottom to top (each server adds its lines on top), and find the receiving server’s verdict:'''),
     SH("grep -iE '^(received|authentication-results|from|reply-to|return-path):' -A1 invoice.eml"),
     UL('**`spf=fail`**: `203.0.113.45` is not allowed to send for the MAIL FROM domain `example-payroll.test` (`smtp.mailfrom`).',
        '**`dkim=none`** and **`dmarc=fail`**: no signature, and the domain in **From** did not authenticate.',
        '**Reply-To** is a different domain from **From**. Replies go to the attacker, whatever the From line says.',
        'The **Subject** is MIME-encoded (`=?UTF-8?B?…?=`): Base64 of UTF-8, normal for any subject with a dash or an accent.'),
 
-    H2('Read the link right to left', 'url'),
+    H2('Links and Punycode: read the link right to left', 'url'),
     P('''The link looks like it goes to `accounts.example.com`. It does not. In a URL, everything between `//` and an `@` is a **user name**, and the host is what comes after. Browsers still accept that form, so it remains a favourite trick. Then the host itself is written in **Punycode** (`xn--…`), the ASCII form of a name with non-ASCII letters, and decoded it imitates a payroll name with one Cyrillic letter in it.'''),
     WIDGET('itpurl', project=PJ),
     CALLOUT('gotcha', 'When iTERMiNAL warns, and when it does not',
             'URL Anatomy writes the look-alike note (“A label mixes alphabets…”) only for a host already written as `xn--…` whose decoded label mixes scripts. A host typed in Unicode gets a different note: that it will be sent as Punycode, with the ASCII form. Read both: the first tells you what a host really is, the second what will really be looked up.'),
 
-    H2('Peel the attachment', 'layers'),
-    P('''The attachment is an HTML page whose script holds one long string and a number. Kits hide their settings like this so a scanner looking for URLs finds none. Each layer has a tell:'''),
+    H2('Base64, gzip and XOR: peel the attachment', 'layers'),
+    P('''The attachment is an HTML page whose script holds one long string and a number. Kits hide their settings like this so a scanner looking for URLs finds none. XOR itself is in [Classical Ciphers](#crypto-classical/xor); scoring all 256 keys is the work here. Each layer has a tell:'''),
     TABLE(['If it looks like…', 'It is probably…', 'Because'], [
         ['letters, digits, `+` `/`, length a multiple of 4, maybe `=` at the end', 'Base64', 'that is the whole alphabet; `-` `_` instead of `+` `/` is Base64URL'],
         ['starts `H4sI`', 'Base64 of gzip', '`1F 8B 08` in Base64 is `H4sI`'],
@@ -54,10 +55,11 @@ blocks = [
     CALLOUT('note', 'The Universal Converter guesses, but not everything',
             'It recognises Base64, hex, URL encoding and others on sight, but it never guesses Base58, Ascii85 or octal: those you choose yourself in the Base32 / 58 / 85 tool. Guessing them would be wrong too often, because their alphabets overlap ordinary text.'),
 
-    H2('The token in the link', 'jwt'),
-    P('''The link carries a `session=` value that starts `eyJ`: a **JSON Web Token**. Its first two parts are Base64URL JSON that anyone can read; the third is a signature that only the holder of the key could make. The kit’s settings contained a `jwt_secret`. Does it sign this token?'''),
+    H2('JSON Web Tokens: the token in the link', 'jwt'),
+    P('''The link carries a `session=` value that starts `eyJ`: a **JSON Web Token**. Its first two parts are Base64URL JSON that anyone can read; the third is a signature that only the holder of the key could make. Tokens of this kind stand in [Web APIs](#apis/auth) and in [Authorisation and Sessions](#sec-access/oauth). The kit’s settings contained a `jwt_secret`. Does it sign this token?'''),
     WIDGET('itpjwt', project=PJ),
     P('''It does, which tells you the link and the attachment are one campaign, built by one kit. In a real case the token’s claims (who it targets, when it was made) go into your timeline, and the secret goes to whoever runs the real service it imitates, in case it was stolen from them.'''),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-decode-pr', 'What does this phishing kit hide?', 'intermediate', 90, ['email headers', 'URL parsing', 'IDN', 'encodings', 'XOR', 'JWT', 'indicators'],
             H3('1. Question and scope'),
@@ -116,14 +118,14 @@ blocks = [
             [('As a clickable link, so colleagues can check it', False), ('Defanged: hxxps://collect[.]evil[.]test/p', True), ('Base64-encoded', False), ('Left out, to be safe', False)],
             'Defanged indicators can be copied and searched but not clicked by accident.')),
 
+
     H2('See it for real: decoding from the shell', 'real'),
     SH("grep -o 'var d = \"[^\"]*' invoice-2026-0412.html | cut -d'\"' -f2 | base64 -d | gunzip | python3 -c \"import sys;print(bytes(b^0x5a for b in sys.stdin.buffer.read()).decode())\""),
     SH("python3 -c \"print('xn--pyroll-example-vtl'.encode().decode('idna'))\""),
     SH("echo 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9' | base64 -d; echo"),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [P06: What is listening, and who can reach it?](#itp-inventory) turns from what arrives to what you expose. For more on mail authentication see [DNS mail](#hack-dns/mail); for the encodings, [Cryptography Foundations](#crypto).'''),
-]
+    P('''Next: [P06: What is listening, and who can reach it?](#itp-inventory) turns from what arrives to what you expose. To look mail authentication up again, see [DNS mail](#hack-dns/mail); for the encodings, [Cryptography Foundations](#crypto).'''),]
 
 terms = [
     ('phishing', 'a message that imitates someone trusted to get the reader to act: click, sign in, pay, open'),
@@ -143,4 +145,12 @@ CHAPTER = chapter('itp-decode', 'P05: What Does This Phishing Kit Hide?',
                    'Break a single-byte XOR by scoring all 256 keys',
                    'Decode a JWT, convert its times, and verify its signature with a key',
                    'Report indicators defanged, with what to block and whom to warn'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-05-decode.gm', section=SECTION)
+                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-05-decode.gm', section=SECTION,
+                  needs=['hack-dns', 'crypto-classical', 'apis'],
+                  summary=[
+                      'The headers a mail server added are the most trustworthy part of the message. SPF reports the MAIL FROM domain, DKIM reports a signature domain, and DMARC reports whether the From domain authenticated by SPF or DKIM alignment.',
+                      'In a URL the host is what comes after an @. Punycode is the ASCII form of a name with non-ASCII letters.',
+                      'Each encoding has a look. Encoding is not encryption: anything a program can undo without a secret, so can you.',
+                      'A JSON Web Token can be read by anyone. Only checking the signature with the key proves who made it.',
+                      'Indicators go into the report defanged, so nobody can click them by accident.',
+                  ])
