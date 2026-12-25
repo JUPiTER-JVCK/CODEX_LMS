@@ -26,7 +26,7 @@ blocks = [
     ]),
 
     H2('Bind addresses: bound to what?', 'bind'),
-    P('''A program that listens does so on an **address** and a port. The address decides who can connect, before any firewall or password is involved. [Ports and Sockets](#ports/sockets) has the same three cases under [Where a server listens](#ports/where-a-server-listens). The spellings `lsof` prints, including `[::]:8000`, are the ones this project reads:'''),
+    P('''A program that listens does so on an **address** and a port. The address decides who can connect, before any firewall or password is involved. [Ports and Sockets](#ports/sockets) has the same three cases under [Where a server listens](#ports/where-a-server-listens). That chapter shows a listener on `::` as `*:8000` on a `tcp6` line, and the glossary of this project says the same. The table below lists the three cases this project reads:'''),
     TABLE(['Bound to', 'lsof shows', 'Who can connect'], [
         ['the loopback address', '`127.0.0.1:5432`, `[::1]:5432`', 'only programs on this machine'],
         ['all addresses', '`*:8000`, `0.0.0.0:8000`, `[::]:8000`', 'anything that can reach any of the machine’s addresses: every network it is on'],

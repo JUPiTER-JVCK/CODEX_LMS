@@ -46,7 +46,7 @@ blocks = [
         ['[P07 How Do I Reach the Machine I Cannot Reach?](#itp-tunnels)', 'intermediate', '90 min', 'Docker (the `itp-lab` compose project)', '[Remote Access with SSH](#ssh)'],
         ['[P08 Make the Terminal Do the Boring Part](#itp-api)', 'advanced', '120 min', 'iTERMiNAL, Python 3', '[Web APIs](#apis)'],
         ['[P09 Get the Data Out of the Page](#itp-extract)', 'intermediate', '90 min', 'the project files, Python 3', '[XML and Friends](#xml)'],
-        ['[P10 Something Is Wrong on This Machine](#itp-triage)', 'intermediate', '120 min', 'the project files, your own lab account; Ollama optional', '[Privilege Escalation](#hack-priv)'],
+        ['[P10 Something Is Wrong on This Machine](#itp-triage)', 'intermediate', '120 min', 'the project files, your own lab account; Ollama optional', '[Privilege Escalation: Machines, Containers and Cloud](#hack-priv)'],
         ['[P11 Who changed this website, and what?](#itp-site)', 'intermediate', '120 min', 'the project files', '[Defending Your Mac and Servers](#defend)'],
         ['[P12 What does this phone still remember?](#itp-phone)', 'intermediate', '120 min', 'the project files, `sqlite3` (part of macOS)', '[Transactions, Locks and Recovery](#db-tx)'],
         ['[P13 Why is this page so slow?](#itp-slow)', 'core', '90 min', 'the project files, Python 3, `curl`', '[Reliability: Keep Small Problems Small](#reliability)'],

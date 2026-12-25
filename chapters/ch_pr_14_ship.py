@@ -1,7 +1,7 @@
 from buildkit import *
 
 blocks = [
-    P('[B13: Chat from Scratch](#pr-chat) left a server that only the people in the house can reach. Your game is in the same place: it runs on your computer, and so far you are its only player. This project puts a finished page on the internet, together with the other projects you have built, under an address that you can send to anybody. Nothing broken ever gets there: with every change a machine builds the page, looks for mistakes, opens it in a real browser, and publishes it only if everything is right. If you came from the project box in [Server Basics](#servers), later build projects still lie ahead; this line publishes whatever you have finished.'),
+    P('[B13: Chat from Scratch](#pr-chat) left a server that listens on this computer until it is started with `--listen 0.0.0.0`, and that chapter warns that the chat has no passwords. Your game is in the same place: it runs on your computer, and so far you are its only player. This project puts a finished page on the internet, together with the other projects you have built, under an address that you can send to anybody. Nothing broken ever gets there: with every change a machine builds the page, looks for mistakes, opens it in a real browser, and publishes it only if everything is right. If you came from the project box in [Server Basics](#servers), later build projects still lie ahead; this line publishes whatever you have finished.'),
     TERM('''
     $ python3 build.py && python3 check.py site
     built site
@@ -123,7 +123,7 @@ CHAPTER = chapter('pr-ship', 'B14: Ship It',
                   level='intermediate', part='proj', file='43p-1-14-ship.gm', section=SECTION,
                   needs=['github', 'html', 'pr-game'],
                   summary=[
-                      'A published site is a clean copy of what visitors need. The build writes that copy from a list of projects, and leaves tests, notes and files that begin with a dot behind.',
+                      'A published site is a clean copy of what visitors need. The build writes that copy from a list of projects, and leaves out `__pycache__`, files whose names begin with a dot, and the names in `leave_out`.',
                       'A check that reads the pages as text finds a link that leads nowhere, a link that begins with `/`, a missing language or title, a missing `alt` or button text, a heavy file and anything that looks like a secret key.',
                       'A smoke test opens the front page and the pages it links to in a real browser without a window, and listens for an error, a missing file or a page that sticks out at the side.',
                       'GitHub Actions runs that line on a push to `main` and on every pull request. A push to another branch does not run it. Only the publish job may write Pages, and only from `main` after a green check.',

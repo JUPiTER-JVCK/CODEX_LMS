@@ -177,7 +177,7 @@ blocks = [
         ['`dns.txt`', 'a simplified resolver query log: time, client, type, name', '[DNS](#hack-dns) (the tunnel)'],
         ['`auth.txt`', 'sshd and sudo messages from a web server, one morning: a brute force, a spray and a break-in', '[SSH](#hack-ssh)'],
         ['`arp.txt`', 'the Mac\'s ARP table during a bad afternoon', '[Spoofing](#hack-spoof)'],
-        ['`suid-baseline.txt`, `suid.txt`', 'the set-user-ID programs on a server when it was built, and today', '[Privilege Escalation](#hack-priv)'],
+        ['`suid-baseline.txt`, `suid.txt`', 'the set-user-ID programs on a server when it was built, and today', '[Privilege Escalation: Machines, Containers and Cloud](#hack-priv)'],
     ], 'The lab\'s evidence files, and where each is used'),
     SH('''
         ls ~/lab/sec

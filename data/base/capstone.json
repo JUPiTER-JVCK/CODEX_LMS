@@ -20,7 +20,7 @@
   "py-files"
  ],
  "summary": [
-  "`netkit` is one command with five subcommands. Each module returns data, and only `cli.py` prints, reads `sys.argv` and exits.",
+  "`netkit` is one command with five subcommands. Each module returns data. `cli.py` prints, reads `sys.argv` and returns the exit status, and `__main__.py` passes that status to `sys.exit`.",
   "The command contract fixes stdout, stderr, the three formats, quiet mode and the exit statuses 0, 1 and 2, so the tool can sit in a pipeline.",
   "The `src/` layout and an editable install make the tests import the installed package. Rows of dicts are the common currency of table, CSV and JSON.",
   "Tests cover pure functions with saved text, one real loopback socket, and the CLI through `cli.main` and `capsys`.",

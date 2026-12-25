@@ -400,7 +400,7 @@ grep -iE 'content-security-policy|x-frame-options|strict-transport-security' /tm
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [Privilege Escalation](#hack-priv). Every attack so far answered "how do I get access"; the next chapter answers the question that follows it: once you have some access, what can you reach from there, and what should never have been reachable in the first place.'''),
+    P('''Next: [Privilege Escalation: Machines, Containers and Cloud](#hack-priv). Every attack so far answered "how do I get access"; the next chapter answers the question that follows it: once you have some access, what can you reach from there, and what should never have been reachable in the first place.'''),
 ]
 
 terms = [

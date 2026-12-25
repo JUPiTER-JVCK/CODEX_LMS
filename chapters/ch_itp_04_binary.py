@@ -104,7 +104,7 @@ blocks = [
     SH('otool -l /Applications/Safari.app/Contents/MacOS/Safari | grep -A2 LC_RPATH'),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [P05: What does this phishing kit hide?](#itp-decode) peels a different kind of hidden content: text wrapped in layers of encoding. To look the headers up again, see [File Formats](#formats); for what an attacker does with a writable path, [Privilege Escalation](#hack-priv).'''),]
+    P('''Next: [P05: What does this phishing kit hide?](#itp-decode) peels a different kind of hidden content: text wrapped in layers of encoding. To look the headers up again, see [File Formats](#formats); for what an attacker does with a writable path, [Privilege Escalation: Machines, Containers and Cloud](#hack-priv).'''),]
 
 terms = [
     ('static analysis', 'examining a program’s file without running it'),

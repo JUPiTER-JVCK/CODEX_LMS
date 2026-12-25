@@ -21,7 +21,7 @@
   "Nine tracks begin where the book ends. One of them is enough to start, and each track names a first project.",
   "A weekly routine of review, building and reading beats a schedule that depends on motivation.",
   "Primary sources are man pages, PEPs and RFCs. A home lab and the listed platforms are where new skills are practised.",
-  "Offensive practice stays on systems built for it, or on machines you own, inside a written scope."
+  "Offensive practice stays on systems built for it, on virtual machines you built, and on machines you own. A written scope that names hosts, dates and allowed actions is what separates a penetration test from an intrusion."
  ],
  "file": "46-next.gm",
  "blocks": [

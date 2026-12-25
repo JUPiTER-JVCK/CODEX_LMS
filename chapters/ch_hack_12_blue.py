@@ -4,7 +4,7 @@ from lib import *
 # reporting practice, and the course capstone.
 
 blocks = [
-    P('''[Privilege Escalation](#hack-priv) asked what you can reach once you are on a machine. This last chapter of the part asks how you would notice, and how you write it down so someone can act. Every chapter in this course has ended the same way: here is the attack, and here is what it leaves for the defender to see. First, a single table that turns the headline exercises of this part into a detection inventory, because scattered
+    P('''[Privilege Escalation: Machines, Containers and Cloud](#hack-priv) asked what you can reach once you are on a machine. This last chapter of the part asks how you would notice, and how you write it down so someone can act. Every chapter in this course has ended the same way: here is the attack, and here is what it leaves for the defender to see. First, a single table that turns the headline exercises of this part into a detection inventory, because scattered
     knowledge is not the same as a plan. Then the complete test report: [Wireless Security Testing](#wltest/report) taught you to write one finding, and [the RF capstone](#rf-capstone/sample) showed a whole report; here you write one for a whole engagement, since a finding nobody can act on changes nothing. Finally, a capstone that asks you to run a small version of the whole course, end to end, on your own lab, and report on it.'''),
 
     WIDGET('hkhero', ch='blue'),
@@ -16,8 +16,8 @@ blocks = [
         ['Brute-force vs. spray classifier; success-after-failure rule', '[SSH](#hack-ssh)', 'T1110, Brute Force', 'credential guessing against any login service, not only SSH'],
         ['ARP snapshot and history change detector', '[Spoofing](#hack-spoof)', 'T1557, Adversary-in-the-Middle', 'a device claiming an identity that was not previously its own'],
         ['SQLi-pattern detector; IDOR/BOLA mismatch finder', '[Web and API](#hack-web)', 'T1190, Exploit Public-Facing Application', 'web requests that try to change structure or reach another user\'s data'],
-        ['SUID/SGID baseline diff; PATH hijack-point finder', '[Privilege Escalation](#hack-priv)', 'T1548 / T1574, Abuse Elevation Control Mechanism / Hijack Execution Flow', 'new privileged binaries, or a search order an attacker could exploit'],
-        ['IAM wildcard-grant audit; container config audit', '[Privilege Escalation](#hack-priv/iam)', 'T1078.004 / T1611, Valid Accounts: Cloud Accounts / Escape to Host', 'an over-broad cloud identity, a container built to escape'],
+        ['SUID/SGID baseline diff; PATH hijack-point finder', '[Privilege Escalation: Machines, Containers and Cloud](#hack-priv)', 'T1548 / T1574, Abuse Elevation Control Mechanism / Hijack Execution Flow', 'new privileged binaries, or a search order an attacker could exploit'],
+        ['IAM wildcard-grant audit; container config audit', '[Privilege Escalation: Machines, Containers and Cloud](#hack-priv/iam)', 'T1078.004 / T1611, Valid Accounts: Cloud Accounts / Escape to Host', 'an over-broad cloud identity, a container built to escape'],
         ['Strict redirect-URI check', '[Authorisation and Sessions](#sec-access/redirect-uri)', 'T1528, Steal Application Access Token', 'a token delivered to the wrong place'],
     ], 'This course\'s detections, as an inventory'),
     P('''Read the third column as a question, not a label: *does something in my own environment actually generate the log, metric or event this detector needs?* A detection you cannot run is a line in a slide deck, not a control. Every row above was built from data the course gave you directly
@@ -179,7 +179,7 @@ blocks = [
             P('''Collect what [OSINT](#hack-osint), [DNS](#hack-dns) and [Active Reconnaissance](#hack-enum) taught you to collect, even against a lab target: certificate names if any exist, open ports and services, directories and endpoints. Save every command's output.'''),
             H3('3. Pick two attack classes and follow them through'),
             P('''Choose two different chapters' techniques (for example: a web/API weakness from [Web and API Attacks](#hack-web), and either an access-control audit from [SSH](#hack-ssh) or [privilege escalation](#hack-priv) on a VM, or a cloud/container misconfiguration you deliberately introduced, of the
-            kind [Privilege Escalation](#hack-priv/containers) audits). For each, show the finding, your evidence, and what an attacker could actually do with it, not just that a flag was technically true.'''),
+            kind [Privilege Escalation: Machines, Containers and Cloud](#hack-priv/containers) audits). For each, show the finding, your evidence, and what an attacker could actually do with it, not just that a flag was technically true.'''),
             H3('4. Detect your own attack'),
             P('''For at least one of your two findings, build or reuse a detector from this course (the SQLi pattern check, the IDOR finder, the IAM auditor, or one of your own) and show it firing on the evidence you just produced. This is the loop the whole course has been building towards: '''
               '''attack, then prove the defender could have noticed.'''),
