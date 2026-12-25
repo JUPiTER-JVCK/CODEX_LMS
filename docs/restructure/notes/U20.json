@@ -1,0 +1,182 @@
+{
+ "unit": "U20",
+ "chapters": [
+  "sec-threat",
+  "netsec",
+  "sec-identity",
+  "sec-access",
+  "sec-web",
+  "sec-memory",
+  "sec-sandbox",
+  "sec-supply",
+  "sec-files",
+  "sec-detect",
+  "defend"
+ ],
+ "base": "e6280e142dcc00574872bb61b53b0db50ba32d78",
+ "times": {
+  "sec-threat": {"formula": 33.52, "rounded": 35, "stated": 35},
+  "netsec": {"formula": 73.80, "rounded": 75, "stated": 75},
+  "sec-identity": {"formula": 95.39, "rounded": 95, "stated": 95},
+  "sec-access": {"formula": 74.65, "rounded": 75, "stated": 75},
+  "sec-web": {"formula": 107.20, "rounded": 105, "stated": 105},
+  "sec-memory": {"formula": 81.99, "rounded": 80, "stated": 80},
+  "sec-sandbox": {"formula": 43.57, "rounded": 45, "stated": 45},
+  "sec-supply": {"formula": 48.60, "rounded": 50, "stated": 50},
+  "sec-files": {"formula": 38.05, "rounded": 40, "stated": 40},
+  "sec-detect": {"formula": 50.73, "rounded": 50, "stated": 50},
+  "defend": {"formula": 60.88, "rounded": 60, "stated": 60}
+ },
+ "errata": {
+  "E005": "already fixed. netsec still says pf evaluates from first to last and the last matching rule decides, unless a rule says quick. Not undone.",
+  "E215": "already fixed. The firewall why still says a security group has only allow rules, and their order does not matter.",
+  "E216": "already fixed. The Suricata rule still uses flow:to_server; flags:S,12;.",
+  "E217": "already fixed. The matrix still has rows for DNS amplification and hash length extension.",
+  "E218": "already fixed. The passkey paragraph still says a synced passkey is copied, encrypted, to the person's other devices.",
+  "E219": "already fixed. CSRF still says Chrome treats a cookie with no SameSite as Lax; Firefox and Safari do not.",
+  "E220": "already fixed. The CSRF lab still says with Lax this forged POST carries no cookie.",
+  "E221": "already fixed. deep still says two weaknesses follow.",
+  "E222": "already fixed. CSP still tells the reader to send Reporting-Endpoints with the policy.",
+  "E223": "already fixed. The memory table still follows the six rounds.",
+  "E224": "already fixed. The supply-chain paragraph still says the risk has been its own category since 2013.",
+  "E225": "already fixed. The SBOM example still records fixed 2.15.0.",
+  "E226": "already fixed. The detection command still reads ~/lab/trace.pcap.",
+  "E227": "already fixed. The jail.local comment still says Ubuntu Server normally writes /var/log/auth.log as well.",
+  "E265": "already fixed. The MFA exercise still treats push versus real-time phishing as False.",
+  "E266": "already fixed. The token program still prints bits from the characters in the string.",
+  "E267": "already fixed. The MFA table still says a passkey is bound to an RP ID.",
+  "E352": "already fixed. DOM-based XSS still names location.hash and location.search."
+ },
+ "errata_new": [],
+ "locked": [],
+ "later": [
+  [
+   "Audit U20 asked to move oauth, authorisation, sessions and real from sec-identity to sec-access, to move the iptables lab from sec-detect to netsec, and to trim defend/threats. Phase 4 moves nothing between chapters. Phase 3 had already done C15, C16, C17, C18, C27, C28, C29 and S3.",
+   "Audit U20, consolidation map; user rule for Phase 4"
+  ],
+  [
+   "sec-web and sec-memory are the only chapters of the unit without a project.",
+   "Audit U20, Later"
+  ],
+  [
+   "sec-web/complexity never says what to do about a slow pattern except to limit the input. One sentence on patterns without nested repetition exists only in the lab.",
+   "Audit U20, Later"
+  ],
+  [
+   "sec-identity/ssh: U10 would like its lab in ssh/how. After S3 the section has only this lab, so moving it would end the section.",
+   "Audit U20, Later"
+  ],
+  [
+   "A version of the systemd project in sec-sandbox for a reader without a Linux machine.",
+   "Audit U20, Later"
+  ],
+  [
+   "P11 itp-site after defend, not after sec-files. Project boxes are lead work.",
+   "Audit U20, Project boxes"
+  ],
+  [
+   "No chapter in this unit had a Common mistakes section, and none was invented. sec-threat has none.",
+   "STYLE.md"
+  ],
+  [
+   "No See it for real section was invented.",
+   "STYLE.md"
+  ]
+ ],
+ "placements": [],
+ "redirects": [],
+ "terms": [
+  "cross-site scripting (XSS) added to the glossary of sec-web, as the audit asked after C17.",
+  "No glossary term was moved or dropped in this unit."
+ ],
+ "follow": [
+  "after fields: sec-threat blockchain, netsec sec-threat, sec-identity netsec, sec-detect sec-files, defend sec-detect. The others already matched the book order. The build succeeded; no cycle.",
+  "sec-threat level is core, as the blueprint says.",
+  "Study times, nearest five: sec-threat 35, netsec 75, sec-identity 95, sec-access 75, sec-web 105, sec-memory 80, sec-sandbox 45, sec-supply 50, sec-files 40, sec-detect 50, defend 60. Formula values were 33.52, 73.80, 95.39, 74.65, 107.20, 81.99, 43.57, 48.60, 38.05, 50.73, 60.88. sec-threat and sec-files stay under 45, as Gotti decided.",
+  "Practice headings added in netsec and defend. Item IDs stay.",
+  "Cards moved to Command reference: defend socketfilterfw, fdesetup, spctl, codesign under ref-macos; fail2ban-client, last, lynis under ref-linux. Card IDs stay.",
+  "README and contents tables are generated by the lead.",
+  "The second reader of Task 4.4 was not run in this unit."
+ ],
+ "facts": {
+  "sec-threat": [
+   "opening: new link #blockchain and not",
+   "stride: Six became six in the retitled heading; new link #sec-identity/passkeys",
+   "risk: new link #sec-identity/passkeys",
+   "glossary-and-next-steps: missing #sec-identity and after; the close now leads to netsec"
+  ],
+  "netsec": [
+   "opening: missing Two; new link #sec-threat",
+   "model: new half and not, the SYN cookies and uRPF sentences",
+   "firewalls: exercise moved to practice; pf facts are E005, already fixed",
+   "ids: Suricata rule is E216, already fixed; new link #sec-detect/correlation",
+   "matrix: checkpoint moved to practice; new rows are E217, already fixed",
+   "glossary-and-next-steps: missing later-chapter links; the close now leads to sec-identity",
+   "practice is new; security-group only and not are E215, already fixed"
+  ],
+  "sec-identity": [
+   "opening: new link #netsec and not",
+   "passkeys and glossary: E218, already fixed",
+   "mfa: E265 and E267, already fixed; new RP ID clause",
+   "recovery: E266, already fixed",
+   "ssh: new link #ssh/known-hosts",
+   "practice: new link #hack-rules"
+  ],
+  "sec-access": [
+   "opening: new link #sec-identity",
+   "practice: callback URL in the checkpoint answer was already in the unit start"
+  ],
+  "sec-web": [
+   "opening: new link #sec-access",
+   "injection, csp, csrf, deep: E352, E222, E219, E220 and E221, already fixed",
+   "deep: new link #xml/security",
+   "glossary: new XSS term"
+  ],
+  "sec-memory": [
+   "opening: new link #sec-web",
+   "cfi: new 6 is E223, already fixed",
+   "real: new strcpy and not",
+   "glossary-and-next-steps: new not"
+  ],
+  "sec-sandbox": [
+   "opening: new link #sec-memory and not",
+   "systemd: new never, the socket sentence"
+  ],
+  "sec-supply": [
+   "opening: new link #sec-sandbox and before",
+   "chain: 2013 and 2021 are E224, already fixed",
+   "less: new @acme, 1 and two",
+   "sbom: 2.15.0 is E225, already fixed"
+  ],
+  "sec-files": [
+   "opening: missing not; new link #sec-supply, two and only",
+   "differential: Two became two in the retitled heading",
+   "practice: new install command"
+  ],
+  "sec-detect": [
+   "opening: new link #sec-files and one day",
+   "ids: named-pipe explanation",
+   "cost: new link #ml and two",
+   "real: trace.pcap is E226, already fixed"
+  ],
+  "defend": [
+   "opening: new link #sec-detect",
+   "threats: missing before, the old heading",
+   "macos and linux: cards moved to reference; moving a card changes where the command stands, not the command itself",
+   "linux: jail comment is E227, already fixed",
+   "triage and ir: practice items moved to practice",
+   "practice and reference are new"
+  ]
+ },
+ "questions": [
+  "Should sec-web/complexity say in the text what to do about a slow pattern, besides limiting the input?",
+  "Should the systemd project in sec-sandbox have a path for a reader without a Linux machine?"
+ ],
+ "not_run": [
+  "The second reader of Task 4.4 was not run.",
+  "test/blocks.py was not run: no example output changed.",
+  "The browser reader was not opened.",
+  "Items the audit marks from memory were not looked up again: the Suricata login claim, and the defend jail.local comment. Both already have a fixed line in errata.md.",
+  "pf rule order, passkey sync, SameSite defaults, Reporting-Endpoints, OWASP Top 10 history and the log4j fix version were not looked up again. Each already has a fixed line in errata.md."
+ ]
+}
