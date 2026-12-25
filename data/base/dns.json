@@ -4,7 +4,7 @@
  "sub": "Resolve names with dig, nslookup, host and the macOS resolver, read every record type, and spot DNS problems fast",
  "part": "net",
  "num": "",
- "time": 102,
+ "time": 100,
  "level": "core",
  "goals": [
   "Explain the path of a lookup from the stub resolver to an authoritative server",

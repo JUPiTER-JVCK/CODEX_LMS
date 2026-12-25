@@ -185,7 +185,7 @@ blocks = [
             H3('6. Stretch goals'),
             UL('Add a third status, `"damaged"`, and check that nothing else needs to change.',
                'Make `deliver` refuse a status it does not know, with a clear error (look at how `raise` works in [Python’s error handling](#py-errors/raise), or `throw` in JavaScript).',
-               'Save the list to a JSON file and read it back (see the [JSON examples](#code-dicts/nested) and [Python on files](#py-files) and [JSON in JavaScript](#js-data/json)).',
+               'Save the list to a JSON file and read it back (see the [JSON examples](#code-dicts/nested) and [Files and Regular Expressions](#py-files) and [JSON in JavaScript](#js-data/json)).',
                'Write a function that returns the label of the *first* late delivery, or nothing if there are none.')),
 
     H2('What you can read now: the same ideas in the rest of the book', 'read'),

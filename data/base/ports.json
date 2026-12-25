@@ -4,7 +4,7 @@
  "sub": "See which programs listen on your Mac, read TCP states, and test and use ports with nc",
  "part": "net",
  "num": "",
- "time": 69,
+ "time": 70,
  "level": "core",
  "goals": [
   "Explain sockets, ports and the five-part tuple that identifies a connection",
@@ -165,7 +165,7 @@
   },
   {
    "t": "p",
-   "text": "TCP is a connection with a lifecycle, and the kernel records which stage each connection is in. You met the three-way handshake in [Network basics](#networks); here it is as states, because `netstat` prints exactly these words.",
+   "text": "TCP is a connection with a lifecycle, and the kernel records which stage each connection is in. You met the three-way handshake in [How Networks Work](#networks); here it is as states, because `netstat` prints exactly these words.",
    "line": 66
   },
   {
@@ -359,7 +359,7 @@
     },
     {
      "f": "-r",
-     "d": "Routing table (see [Your Local Network](#net-local/routing))."
+     "d": "Routing table (see [See Your Own Network](#net-local/routing))."
     },
     {
      "f": "-W",

