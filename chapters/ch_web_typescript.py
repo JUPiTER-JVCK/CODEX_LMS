@@ -1,7 +1,7 @@
 from lib import *
 
 blocks = [
-    P("A JavaScript function can be called with an object of any shape. TypeScript checks how the program uses those shapes before it runs. The generated JavaScript still needs a runtime check at boundaries such as an HTTP response or a local JSON file."),
+    P("[Web APIs](#apis) filled every answer with objects of a certain shape. A JavaScript function can be called with an object of any shape. TypeScript checks how the program uses those shapes before it runs. The generated JavaScript still needs a runtime check at boundaries such as an HTTP response or a local JSON file."),
     CALLOUT('note', 'Types disappear at runtime', 'An annotation records what the checker knows. Use a parser or a guard to establish facts about values that arrive from outside the program.'),
     TABLE(['Shape', 'Example', 'Use it for'], [
         ['Primitive', 'string, number, boolean', 'One value'],
@@ -9,8 +9,8 @@ blocks = [
         ['Object', '{ id: string; online?: boolean }', 'Named fields with optional presence'],
         ['Union and intersection', 'Ready | Failed, Device & Tagged', 'One of several alternatives, or both contracts together'],
     ]),
-    H2('Describe a contract', 'contracts'),
-    P('''An interface names an object contract and can be extended. A type alias can also name tuples, unions and mapped types. An optional property can be absent. A readonly property prevents reassignment through that view; an object can still change through another mutable reference.'''),
+    H2('Interfaces and type aliases: describe a contract', 'contracts'),
+    P('''An **interface** names an object contract and can be extended. A **type alias** can also name tuples, unions and mapped types. A **mapped type** builds a new object type by walking the keys of another. An optional property can be absent. A readonly property prevents reassignment through that view; an object can still change through another mutable reference.'''),
     CODE('ts', '''
     interface Device {
       readonly id: string;
@@ -21,6 +21,7 @@ blocks = [
     const choices = ["online", "offline"] as const;
     const labels = { online: "Ready", offline: "Away" } satisfies Record<typeof choices[number], string>;
     '''),
+    P('''`as const` on `choices` makes TypeScript treat `"online"` and `"offline"` as those two literal strings, not as `string`. `typeof choices[number]` is then `"online" | "offline"`. `Record<K, V>` is an object type whose keys are `K` and whose values are `V`. `satisfies` checks that `labels` matches that record type, and still keeps the narrower type of the object you wrote.'''),
     H3('Read a type error from the inside out'),
     P('A dashboard labels a switch as online even though the API sent `"false"`. Compare a string containing five letters with the boolean value. Both look plausible in a log. Which branch does JavaScript take?'),
     JSRUN('''
@@ -45,7 +46,7 @@ blocks = [
         ('string', 'The supplied value contains text where a boolean was expected. Fix the producer or parse the value.'),
     ]),
     P('Change the string to `false`. Then remove the property altogether. The first edit displays “down” and the second “unmeasured”. Optional means the field may be missing. Turn on `exactOptionalPropertyTypes` to distinguish omission from explicitly writing `undefined` when the declared value type excludes it.'),
-    H2('What exactly has the compiler promised?', 'assignability'),
+    H2('Structural typing: what exactly has the compiler promised?', 'assignability'),
     P('A device card displays a name and an online indicator. The inventory service returns thirty fields for each device. Should the card’s author have to describe all thirty? Consider what happens when a future version of the service stops reporting the purchase order. A display that never used that field should be able to keep working.'),
     P('In TypeScript an object type describes the properties a caller can rely on. Think of a value moving through a doorway. To call the following function, the value needs a string name and a boolean status. The function can use either property without asking again. The manufacturer, serial number and date of purchase play no part in the calculation.'),
     CODE('ts', '''
@@ -72,7 +73,7 @@ blocks = [
     P('Try passing `{ name: "Hall", online: true, rack: 4 }` directly to `label`. In this position, as when it is assigned directly to a declared type such as `Device`, a fresh object literal receives an extra check for unexpected properties. The checker has a good opportunity to catch a spelling mistake when the object is written specifically for the call. In contrast, a previously created inventory record can have many legitimate uses beyond this card.'),
     P('Remove `online` from `item`, in the program with `label`, and try again. Now even the variable fails the check. Extra information and missing required information create different problems. The function body tells you why. Without a boolean it cannot tell a known offline device from a value that never supplied its status.'),
     H2('Narrow a union', 'narrowing'),
-    P('''A literal tag such as state makes a discriminated union. A switch on the tag tells the checker which fields exist in each case. Assign what remains to never to find a newly added case that the switch forgot. The type `never` has no possible values, so the assignment type-checks only when no case is left.'''),
+    P('''A literal tag such as `state` makes a **discriminated union**: several object types that share one field whose value says which alternative this is. A switch on the tag tells the checker which fields exist in each case. Assign what remains to never to find a newly added case that the switch forgot. The type `never` has no possible values, so the assignment type-checks only when no case is left.'''),
     CODE('ts', '''
     type Result =
       | { state: "ready"; devices: string[] }
@@ -97,7 +98,7 @@ blocks = [
     case "retrying": return "Attempt " + result.attempt;
     '''),
     P('Check **Handle retrying** and trace the remaining possibilities. A default branch that always returned “unknown” would have hidden this new case. Exhaustiveness is especially useful when a protocol gains a state and several screens must change together.'),
-    H2('Making impossible screens difficult to describe', 'state-union'),
+    H2('State as a union: making impossible screens difficult to describe', 'state-union'),
     P('A device panel can be waiting for a reply, showing a device or explaining a failure. Begin with three independently editable properties. A boolean says whether the panel is loading. A device and an error message can each be present or absent. How many combinations have we given the caller?'),
     P('There are two choices for each property, so there are eight combinations if we consider only presence. Some are easy to draw. A spinner alone makes sense. A device alone makes sense. Now draw a screen with the spinner, a device and an error all at once. Is that a stale device after a refresh failure, or did somebody forget to clear two properties?'),
     CODE('ts', '''
@@ -116,12 +117,12 @@ blocks = [
       return unhandled;
     }
     '''),
-    P('The shared property `tag` tells the checker which properties travel together. Inside the ready case, every remaining possibility has a device. The return leaves the function, removing that possibility from the code below. After the third return there should be no possible panel left. The type `never` expresses that empty set.'),
+    P('The shared property `tag` tells the checker which properties travel together. Inside the ready case, every remaining possibility has a device. The return leaves the function, removing that possibility from the code below. After the third return there should be no possible panel left. [Narrow a union](#typescript/narrowing) uses the type `never` for that empty set.'),
     H3('A new requirement becomes a useful error'),
-    P('Add a fourth member with tag `refreshing` and an old device. Before editing the function, predict where the checker will complain. The previously unreachable assignment can now receive a refreshing panel. That is a useful reminder to decide what a person should see during refresh.'),
+    P('The same check with `never` is in [Narrow a union](#typescript/narrowing): add a fourth member and the assignment fails until the new case is handled. Here, add a member with tag `refreshing` and an old device. Before editing the function, predict where the checker will complain. That is a useful reminder to decide what a person should see during refresh.'),
     P('A union cannot settle that design decision for you. It gives you a precise place to record the outcome and a way to locate other code that relied on the old list being complete. If the interface really can show stale data alongside a warning, give that state a name and make both pieces required there.'),
     H2('Generic functions preserve relationships', 'generics'),
-    P('''A generic function describes how the argument and return types relate. extends limits what operations the function may assume. Partial makes fields optional, Pick keeps named fields, Omit removes named fields, Record maps keys to a value type and ReturnType extracts the return type of a function.'''),
+    P('''A **generic** function describes how the argument and return types relate. `extends` limits what operations the function may assume. `Partial` makes fields optional, `Pick` keeps named fields, `Omit` removes named fields, `Record` maps keys to a value type and `ReturnType` extracts the return type of a function.'''),
     CODE('ts', '''
     function findById<T extends { id: string }>(items: T[], id: string): T | undefined {
       return items.find(item => item.id === id);
@@ -144,7 +145,7 @@ blocks = [
       console.log(id, match?.ports ?? "missing");
     }
     ''', 'r2 0\nr3 missing'),
-    H2('Trace a type through a function call', 'generic-inference'),
+    H2('keyof and indexed types: trace a type through a function call', 'generic-inference'),
     P('Imagine a dashboard that lets a visitor choose which device property to display. Selecting `name` should produce a string. Selecting `online` should produce a boolean. We could declare a result of `string | boolean` for both calls. That would cover every possible value while forgetting something the caller already knows when it names a particular field.'),
     CODE('ts', '''
     function readField<T, K extends keyof T>(row: T, key: K): T[K] {
@@ -156,12 +157,12 @@ blocks = [
     const available = readField(sensor, "online");
     const total = readField(sensor, "count");
     '''),
-    P('Read the first call by substitution. The checker learns `T` from the sensor object. The expression `keyof T` describes the three permitted property names. The literal argument narrows `K` to one of them, `"name"`. The result expression `T[K]` asks for the type stored at that key. In this call it resolves to string. Repeat the substitution for the other calls and you get boolean and number.'),
+    P('Read the first call by substitution. The checker learns `T` from the sensor object. The expression `keyof T` describes the three permitted property names: `keyof` is the union of an object type\'s keys. The literal argument narrows `K` to one of them, `"name"`. The result expression `T[K]` is an **indexed type**: it asks for the type stored at that key. In this call it resolves to string. Repeat the substitution for the other calls and you get boolean and number.'),
     P('Remove the constraint on K on paper. What permission would the function body now be assuming? A caller could pass a key unrelated to the row. The checker could no longer justify indexing T with it. The constraint is useful inside the function as well as at its call sites.'),
     P('A visitor’s choice read from a form starts as an arbitrary string. Check it against the supported property names first. If the result is still a choice between name and online, the returned value is correspondingly a choice between string and boolean. The function preserves the information available at the call. It cannot infer which option the visitor will choose tomorrow.'),
     P('Finally try a misspelt key and read the compiler’s suggestion. Compare that with misspelling a heading inside data read from a file. Static checking can inspect the literal in our source immediately. The file needs its own examination when it arrives.'),
     H2('Validate what crosses the boundary', 'boundaries'),
-    P('''unknown makes you check before reading a field. any disables those checks. Fetch can return a non-success response or a JSON value of the wrong shape. Check the status, assign the parsed JSON to unknown and validate it. Use strict and noUncheckedIndexedAccess so missing values appear in the type checker. Set moduleResolution to the tool that actually loads the imports.'''),
+    P('''`unknown` makes you check before reading a field. `any` disables those checks. `fetch` can return a non-success response or a JSON value of the wrong shape. Check the status, assign the parsed JSON to `unknown` and validate it. Use `strict` and `noUncheckedIndexedAccess` so missing values appear in the type checker. Set `moduleResolution` to the tool that actually loads the imports.'''),
     FILE('tsconfig.json', '''
     {
       "compilerOptions": {
@@ -176,7 +177,7 @@ blocks = [
     H3('Test the boundary with hostile shapes'),
     P('This inspector follows the optional `online` contract at the start of the chapter. Try null, an array, a numeric ID, a missing flag and an explicit false. Then delete a closing brace. At which point is the value rejected before a field check even runs?'),
     WIDGET('tsboundary'),
-    P('Here is the corresponding guard for JSON values. Once the object test passes, `in` can establish field presence. A user-written type predicate is a promise to the compiler. A predicate that always returns true can type-check while giving its callers unsafe information. Test rejected cases too.'),
+    P('Here is the corresponding guard for JSON values. `typeof null` is `"object"`, so the guard excludes `null` first. `Array.isArray` recognises an array, which is also an object. Once the object test passes, `in` can establish field presence. A user-written **type predicate** (`value is Device`) is a promise to the compiler. A predicate that always returns true can type-check while giving its callers unsafe information. Test rejected cases too.'),
     FILE('adapter.ts', '''
     interface Device { readonly id: string; online?: boolean }
 
@@ -189,7 +190,7 @@ blocks = [
     const value: unknown = JSON.parse('{"id":"r1","online":false}');
     if (isDevice(value)) console.log(value.id, value.online ?? "unknown");
     '''),
-    H2('When a lookup has no answer', 'missing-values'),
+    H2('Missing values: when a lookup has no answer', 'missing-values'),
     P('A rack of devices is numbered from zero. A visitor types position 7. The application holds an array of three names. What comes back from `names[7]`? At runtime JavaScript produces `undefined` for that missing element. Many learners are surprised to find that an ordinary TypeScript array lookup can nevertheless be treated as returning a string.'),
     P('An array type tells the checker what kind of elements it contains. A general numeric index might arrive from a text box at runtime. The usual array type carries no proof that this particular position exists. Enable `noUncheckedIndexedAccess` alongside strict checking to make this uncertainty visible on ordinary indexed reads. This option needs separate attention even in a strict project.'),
     CODE('ts', '''
@@ -199,7 +200,7 @@ blocks = [
       return found === "" ? "Unnamed device" : found.toUpperCase();
     }
     '''),
-    P('The local variable holds the result we actually inspected. After the early return, the remaining path has a string. The second test treats a present but empty name as its own condition. A single truthiness test would merge those two cases. A non-null assertion after the lookup would remove the warning while leaving the failed method call possible.'),
+    P('The local variable holds the result we actually inspected. After the early return, the remaining path has a string. The second test treats a present but empty name as its own condition. A single truthiness test would merge those two cases. A **non-null assertion** after the lookup, `names[index]!`, would remove the warning while leaving the failed method call possible. The `!` tells the checker to treat the value as present.'),
     H3('Which facts belong in the type?'),
     P('A fixed coordinate pair offers a useful comparison. Declare it as a tuple `[number, number]` and the checker knows positions zero and one exist in a value satisfying that contract. A literal index of two can be rejected immediately. A list of devices can grow while the application runs, so a fixed tuple would misdescribe it.'),
     P('For an experiment, check the same function with and without the compiler option after temporarily removing the early return. Then put the return back and try a negative index, the first element, an empty string and an index equal to the array length. The last example illustrates why a length of three gives a highest ordinary index of two.'),
@@ -312,11 +313,11 @@ blocks = [
             H3('Handle both outcomes'), P('Return a discriminated result for a valid response or a failure. Write tests for an absent field, a wrong field type and an unsuccessful status.'),
             H3('Verify'), P('Run tsc --noEmit and your tests. Add one more result case and confirm the exhaustive switch asks you to handle it.')),
     H2('See it for real: check and run', 'real'),
-    P('Save `adapter.ts` and `tsconfig.json` together in an empty local directory. Install the checker and runner with `npm install --save-dev typescript tsx`. Run the commands below from that directory. A clean check is silent. The runner prints `r1 false`.'),
-    SH('npx tsc --noEmit\nnpx tsx adapter.ts'),
+    P('Save `adapter.ts` and `tsconfig.json` together in an empty local folder. Install the checker and runner with `npm install --save-dev typescript tsx`. Run the commands below from that folder. A clean check is silent. [Building Servers with Node](#node-servers) showed that Node runs a TypeScript file itself: `node adapter.ts` prints `r1 false`. `npx tsx adapter.ts` prints the same.'),
+    SH('npx tsc --noEmit\nnode adapter.ts\nnpx tsx adapter.ts'),
     P('Node 22.18 and later enable type stripping by default for erasable syntax. The runtime does not type-check the program. Since version 7 the checker `tsc` is a native program that gets through large projects many times faster. The language and these commands have stayed the same. Read the [Node TypeScript notes](https://nodejs.org/api/typescript.html) and the [TypeScript narrowing handbook](https://www.typescriptlang.org/docs/handbook/2/narrowing.html).'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Next: [React and JSX](#react), where every component has typed props.'),
+    P('Next: [React and JSX](#react), where every component has typed props. Those files are TSX, the TypeScript form of JSX.'),
 ]
 
 CHAPTER = chapter('typescript', 'TypeScript: Types, Narrowing & Contracts',
@@ -328,4 +329,12 @@ CHAPTER = chapter('typescript', 'TypeScript: Types, Narrowing & Contracts',
                            ('narrowing', 'using a test to reduce the possible types of a value'),
                            ('type erasure', 'removing type syntax before execution'),
                            ('type guard', 'a condition that proves a more specific type')],
-                  part='web', file='38a-typescript.gm')
+                  part='web', file='38a-typescript.gm',
+                  needs=['js-deeper', 'apis', 'node'],
+                  summary=[
+                      'An interface or a type alias writes down the shape a caller may rely on. TypeScript compares shapes, not names.',
+                      'A discriminated union plus a switch on the tag lets the checker see which fields exist. Assigning what remains to `never` fails when a new case is forgotten.',
+                      'A generic keeps the relationship between argument and result. `keyof` and an indexed type `T[K]` trace a property through a call.',
+                      'Types disappear at runtime. Values from `fetch` or a file stay `unknown` until a guard checks them.',
+                      '`noUncheckedIndexedAccess` makes a missing array lookup visible. A non-null assertion `!` hides that warning without making the lookup safe.',
+                  ])
