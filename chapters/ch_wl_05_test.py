@@ -128,7 +128,7 @@ blocks = [
     ''', sample=False),
     P('''Edit a byte in `packet5.txt` (say the frame counter `e8` to `e9`), run `text2pcap` again and feed the result to `mesh_check.py` from [the Zigbee chapter](#lowpower): the MIC fails, for exactly the reason you saw there.'''),
 
-    H2('A Wireshark module: marking replays', 'lua'),
+    H2('Lua in Wireshark: marking replays', 'lua'),
     P('''Wireshark can run **Lua** scripts. A **post-dissector** runs after every normal dissector on every packet, so it can look at the fields the other dissectors found and add its own. The script below does for any capture what the checker scripts did for the lab files: it keeps the highest counter seen from each sender, and for every packet where the counter *does not go up* it adds a **Wireless replay lab** section, an expert-info warning and a note in the Info column. It reads the counters of **Zigbee**, **Thread MLE**, **LoRaWAN** and **Matter** (and registers Matter on UDP 5540 for you).'''),
     FILE('replay_lab.lua', open(os.path.join(LAB, 'replay_lab.lua')).read()),
     P('''To use it, run `tshark -X lua_script:replay_lab.lua -r file.pcap`, or copy the file into Wireshark\'s personal plug-ins folder (*Help, About Wireshark, Folders*) and it loads at start-up. (Lua is switched off if Wireshark runs as `root`, a safety measure.) The post-dissector adds the field `replaylab.replay`, so you can filter on it, and the sender, counter and highest earlier counter are fields too. Here is it on the three captures that contain a replay, and on the Matter capture, which contains none:'''),
@@ -144,7 +144,7 @@ blocks = [
     P('''Three limits to keep in mind, because they are also limits of real detection. **It sees what is in the capture**: a replay heard before the original, or on a channel you did not listen to, looks fresh. **A counter that goes down is not always an attack**: devices that reboot and reset their counter produce the same signal, which is itself a finding (see the ABP exercise in [the LoRa chapter](#lora)). **It does not check the MIC**: it says "this packet repeats a counter", while the checker scripts say "this packet is authentic". You need both to say "a genuine message was replayed".
     Wi-Fi and Bluetooth LE have no entry in the script. The CCMP header is not encrypted, so the packet number can be read from the capture before any key is applied, and a version of the script could read it. BLE: the counter is not on the air. That is a good extension exercise.'''),
 
-    H2('Writing it up', 'report'),
+    H2('Writing a finding: evidence, impact, severity, fix', 'report'),
     P('''A finding is useful only if the person who fixes it can reproduce it and knows how bad it is. One finding has these parts:'''),
     TABLE(['Part', 'What goes in it', 'Example (from this part)'], [
         ['Title', 'what is wrong, in one line', 'Door lock accepts unauthenticated pairing'],
@@ -174,6 +174,7 @@ blocks = [
        'Read the specifications these chapters drew on (Wi-Fi Alliance and IEEE 802.11i, the Bluetooth Core Specification Vol. 3 Part H, the Zigbee, Thread, Matter and LoRaWAN specifications). They are long and precise, and every lab value in these chapters can be traced to one.',
        'Join the communities that publish careful research and coordinated disclosure on these protocols; report what you find to the maker before you publish it.'),
 
+    H2('Practice', 'practice'),
     EX('wltest-ex-pcap', 'Write a capture file', 'py',
        '''A classic `.pcap` file is a 24-byte header followed, for each packet, by a 16-byte record header and the packet bytes. Write `make_pcap(frames, linktype)` that returns the bytes of such a file: header fields little-endian: magic `0xa1b2c3d4`, version 2.4, time zone 0, accuracy 0, snap length 65535, link type; each record: timestamp seconds (use the packet\'s index), microseconds 0, captured length, original length. Test it with the 48 bytes of Zigbee packet 5 as one frame, link type 195, and print the file length.''',
        '''
@@ -247,7 +248,7 @@ terms = [
 
 CHAPTER = chapter('wltest', 'Testing Wireless Security',
                   'A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up and judge findings',
-                  'lora', 55,
+                  'rfdev-nrf', 55,
                   ['Plan a wireless assessment: scope, inventory, capture, analysis, verification and report',
                    'Check the same four properties (join, keys, protection, replay) in any protocol',
                    'Find faults and threats one layer at a time',

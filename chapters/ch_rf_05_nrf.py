@@ -88,7 +88,7 @@ blocks = [
     '''),
     P('''Look at the frequencies: 2402 MHz is written as 2, and 2425 MHz as 25. Everything that makes the dongle a “BLE sniffer” or a “Zigbee sniffer” starts with a handful of numbers like these. The hardware is indifferent.'''),
 
-    H2('Where the program lives', 'flash'),
+    H2('The flash map: where the program lives', 'flash'),
     P('''Flash memory is one long row of bytes with addresses, and different programs own different parts of it. This is the map that Zephyr uses for dongles with the factory bootloader [DS]:'''),
     ASCII('''
       ⟪d:address⟫
@@ -156,7 +156,7 @@ blocks = [
     P('''The records of type 4 extend the address, because four hex digits reach only 64 KB. The checksum is a simple sum. It finds a damaged line and nothing else, as you know from [the table of check values](#sdr-signals/checksum).'''),
     P('''So a `.hex` file can be inspected before it goes anywhere near a device: which addresses does it touch? If it contains data at `0xE0000`, it wants to replace your bootloader, and you should know why before you allow that.'''),
 
-    H2('From power to your program', 'boot'),
+    H2('The boot process: from power to your program', 'boot'),
     ASCII('''
       ⟪y:power⟫ ──▶ ⟪r:MBR⟫ ──▶ ⟪r:bootloader⟫ ──▶ ⟪b:SW1 held?⟫ ── yes ──▶ wait for an update on USB
                                          │
@@ -171,27 +171,10 @@ blocks = [
     P('''The bootloader always runs first, for a moment. This has a comforting consequence: **a bad application cannot lock you out**. Whatever nonsense you flash into the green area, the button brings the bootloader back. Only overwriting the red areas is serious. Then you need a debug probe on the small pads of the board.
     It also explains why the dongle seems to be two different USB devices. The bootloader has its own USB identity (`1915:521f` in Nordic’s tools [DS]) and your program has another. The computer sees one device leave and a different one arrive.'''),
 
-    H2('Put firmware on it', 'dfu'),
+    H2('Firmware updates (DFU): put a program on it', 'dfu'),
     P('''**DFU** means device firmware update. Hold **SW1** while you plug the dongle in, and the small factory bootloader runs instead of your program. It accepts a package over USB. Keep these three stages apart:'''),
     OL('**Get** a firmware image, or build one for the correct board.', '**Package** it: the image, a hardware version and a description the bootloader can check.', '**Send** it over USB while the bootloader is running. Then replug **without** the button.'),
-    CMD('west build', 'net-rf', 'Zephyr or nRF Connect SDK', 'Build a Zephyr program for one exact board.', 'west build -b BOARD SAMPLE',
-        ['Run it in a Zephyr workspace with the SDK installed. The board target decides which pins the lights and the button use.', '**Platform.** macOS, Linux and Windows.'],
-        flags=[('-b BOARD', 'the board target'), ('-p', 'start from a clean build')],
-        examples=[('ex', 'The first program: blink the blue light', 'west build -p -b raytac_mdbt50q_cx_40_dongle/nrf52840 zephyr/samples/basic/blinky')],
-        gotchas=['A build for `nrf52840dongle` may run, but it drives lights this board does not have.', 'Leave the bootloader setting alone. A program linked over the bootloader needs a hardware programmer to repair.'],
-        notes=['Blinky does not use the radio. Samples that advertise or connect transmit: use your own devices only.'], see=['nrfutil pkg generate'], tags=['nrf52840', 'zephyr', 'firmware', 'rf']),
-    CMD('nrfutil pkg generate', 'net-rf', 'Nordic nRF Util', 'Pack a firmware image for the Open USB DFU bootloader.', 'nrfutil nrf5sdk-tools pkg generate --hw-version 52 --sd-req=0x00 --application FILE.hex --application-version 1 FILE.zip',
-        ['`--hw-version 52` names the chip family. `--sd-req=0x00` says that no Nordic SoftDevice is needed. Install the subcommand once with `nrfutil install nrf5sdk-tools`.', '**Platform.** macOS, Linux and Windows.'],
-        flags=[('--application FILE', 'the image to pack'), ('--application-version N', 'a number you choose')],
-        examples=[('ex', 'Pack a Zephyr build', 'nrfutil nrf5sdk-tools pkg generate --hw-version 52 --sd-req=0x00 --application build/zephyr/zephyr.hex --application-version 1 app.zip')],
-        gotchas=['Very old `nrfutil` versions use other command names. Check `nrfutil --version` before following a guide.'],
-        notes=['It only writes a file.'], see=['west build', 'nrfutil dfu usb-serial'], tags=['nrf52840', 'firmware', 'dfu', 'rf']),
-    CMD('nrfutil dfu usb-serial', 'net-rf', 'Nordic nRF Util', 'Send a firmware package to a dongle that is in bootloader mode.', 'nrfutil nrf5sdk-tools dfu usb-serial -pkg FILE.zip -p PORT',
-        ['First hold SW1 while plugging the dongle in. Afterwards replug it without the button and check its USB name.', '**Platform.** The port is `/dev/ttyACM0` or similar on Linux, `/dev/tty.usbmodem…` on macOS and `COM3` or similar on Windows.'],
-        flags=[('-pkg FILE', 'the package'), ('-p PORT', 'the serial port')],
-        examples=[('danger', 'Replace the program on your own dongle', 'nrfutil nrf5sdk-tools dfu usb-serial -pkg app.zip -p /dev/ttyACM0')],
-        gotchas=['This overwrites the current program. Keep a copy of the package you want to return to.', 'Two boards connected? Unplug one, so that the port cannot be the wrong one.', 'On Linux, permission denied usually means that your user is not in the group that owns the port.'],
-        notes=['Your own device only, with firmware from its publisher: check the published hash.'], see=['nrfutil pkg generate', 'nrfutil ble-sniffer'], tags=['nrf52840', 'firmware', 'dfu', 'rf']),
+    P('''Build with `west build` for one exact board. Pack the image with `nrfutil pkg generate`. Send the package with `nrfutil dfu usb-serial` while the bootloader is running. The cards are in the [command reference](#rfdev-nrf/ref-dfu).'''),
 
     H3('What the bootloader checks', 'package'),
     P('''Open the package that `nrfutil` made, and you find a normal zip file with three parts: the image, a short description called the **init packet**, and a list of contents. The init packet is what the bootloader reads first:'''),
@@ -257,13 +240,9 @@ blocks = [
         ['Your own Zephyr program', 'advertise, connect and transmit', 'be called passive'],
     ], 'One dongle, three instruments'),
     P('''Nordic lists its own dongle, not the Raytac one, for the 802.15.4 sniffer. The chip, button and USB connection match, so the same firmware is likely to run, but this course has not tested it: **[LD]**. Raytac’s own guide does use Nordic’s dongle build of the Bluetooth sniffer [DS].'''),
-    CMD('nrfutil ble-sniffer', 'net-rf', 'Nordic nRF Util', 'Install and set up Nordic’s Bluetooth LE sniffer support for Wireshark.', 'nrfutil install ble-sniffer',
-        ['The part that connects the dongle to Wireshark is called an **extcap**. After installing, read `nrfutil ble-sniffer --help` for the setup step of your version, then restart Wireshark and refresh the interfaces.', '**Platform.** macOS, Linux and Windows. The dongle also needs the sniffer firmware.'],
-        examples=[('ex', 'Install, then read the setup options', 'nrfutil install ble-sniffer\nnrfutil ble-sniffer --help')],
-        gotchas=['No interface in Wireshark? The dongle may still be in bootloader mode, or the versions of firmware and extcap may differ [CR].'],
-        notes=['**Authorisation.** Passive, but other people’s devices will appear. Select your own device by address and capture only that one.'], see=['nrfutil dfu usb-serial', 'tshark'], tags=['nrf52840', 'ble', 'sniffer', 'wireshark', 'rf']),
+    P('''Install Nordic’s Bluetooth LE sniffer support for Wireshark with `nrfutil ble-sniffer`. The card is in the [command reference](#rfdev-nrf/ref-sniffer).'''),
 
-    H2('From the air into Wireshark', 'extcap'),
+    H2('Extcap: from the air into Wireshark', 'extcap'),
     P('''The dongle is not a network interface, and Wireshark knows nothing about serial ports. Between them stands the **extcap** program. When Wireshark starts, it runs every program in its extcap folder and asks a few questions on the command line:'''),
     TEXT('''
     <extcap program> --extcap-interfaces                 which devices do you have?
@@ -325,7 +304,7 @@ blocks = [
         {'q': 'What is the PAN ID?', 'ok': ['0x1a2b', '1a2b'], 'hint': 'It is in the MAC header of the first packets.'}]),
     P('''Seeing Zigbee frames is not the same as reading them. The network layer is encrypted. In [Zigbee, Thread and Matter](#lowpower) you decrypt this capture with a lab key that is printed on the page. On your own network you supply your own key. The sniffer does not find it for you.'''),
 
-    H2('Before you blame the device', 'failures'),
+    H2('Troubleshooting: before you blame the device', 'failures'),
     TABLE(['Symptom', 'Likely cause', 'Next step'], [
         ['No lights after flashing', 'firmware for a board with other lights', 'read the USB name, not the light'],
         ['No sniffer in Wireshark', 'still in bootloader mode, or the extcap is missing', 'replug without SW1; check both versions [CR]'],
@@ -463,13 +442,41 @@ blocks = [
           Q('Your Zigbee capture is empty. What have you shown?', [('No network exists', False), ('Nothing was heard on that channel during that time', True), ('The network is encrypted', False)], 'Encrypted frames would still be visible as frames.'),
           Q('What can a passive recording of LE Secure Connections pairing give you?', [('The long-term key', False), ('The public exchange, not the key', True), ('The PIN of the phone', False)], 'The shared key is calculated on each device and is never sent.')),
 
+    H2('Command reference', 'reference'),
+    P('The cards of this chapter, in the order of its sections. They are for looking a command up, not for reading in one go.'),
+    H3('Firmware updates', 'ref-dfu'),
+    CMD('west build', 'net-rf', 'Zephyr or nRF Connect SDK', 'Build a Zephyr program for one exact board.', 'west build -b BOARD SAMPLE',
+        ['Run it in a Zephyr workspace with the SDK installed. The board target decides which pins the lights and the button use.', '**Platform.** macOS, Linux and Windows.'],
+        flags=[('-b BOARD', 'the board target'), ('-p', 'start from a clean build')],
+        examples=[('ex', 'The first program: blink the blue light', 'west build -p -b raytac_mdbt50q_cx_40_dongle/nrf52840 zephyr/samples/basic/blinky')],
+        gotchas=['A build for `nrf52840dongle` may run, but it drives lights this board does not have.', 'Leave the bootloader setting alone. A program linked over the bootloader needs a hardware programmer to repair.'],
+        notes=['Blinky does not use the radio. Samples that advertise or connect transmit: use your own devices only.'], see=['nrfutil pkg generate'], tags=['nrf52840', 'zephyr', 'firmware', 'rf']),
+    CMD('nrfutil pkg generate', 'net-rf', 'Nordic nRF Util', 'Pack a firmware image for the Open USB DFU bootloader.', 'nrfutil nrf5sdk-tools pkg generate --hw-version 52 --sd-req=0x00 --application FILE.hex --application-version 1 FILE.zip',
+        ['`--hw-version 52` names the chip family. `--sd-req=0x00` says that no Nordic SoftDevice is needed. Install the subcommand once with `nrfutil install nrf5sdk-tools`.', '**Platform.** macOS, Linux and Windows.'],
+        flags=[('--application FILE', 'the image to pack'), ('--application-version N', 'a number you choose')],
+        examples=[('ex', 'Pack a Zephyr build', 'nrfutil nrf5sdk-tools pkg generate --hw-version 52 --sd-req=0x00 --application build/zephyr/zephyr.hex --application-version 1 app.zip')],
+        gotchas=['Very old `nrfutil` versions use other command names. Check `nrfutil --version` before following a guide.'],
+        notes=['It only writes a file.'], see=['west build', 'nrfutil dfu usb-serial'], tags=['nrf52840', 'firmware', 'dfu', 'rf']),
+    CMD('nrfutil dfu usb-serial', 'net-rf', 'Nordic nRF Util', 'Send a firmware package to a dongle that is in bootloader mode.', 'nrfutil nrf5sdk-tools dfu usb-serial -pkg FILE.zip -p PORT',
+        ['First hold SW1 while plugging the dongle in. Afterwards replug it without the button and check its USB name.', '**Platform.** The port is `/dev/ttyACM0` or similar on Linux, `/dev/tty.usbmodem…` on macOS and `COM3` or similar on Windows.'],
+        flags=[('-pkg FILE', 'the package'), ('-p PORT', 'the serial port')],
+        examples=[('danger', 'Replace the program on your own dongle', 'nrfutil nrf5sdk-tools dfu usb-serial -pkg app.zip -p /dev/ttyACM0')],
+        gotchas=['This overwrites the current program. Keep a copy of the package you want to return to.', 'Two boards connected? Unplug one, so that the port cannot be the wrong one.', 'On Linux, permission denied usually means that your user is not in the group that owns the port.'],
+        notes=['Your own device only, with firmware from its publisher: check the published hash.'], see=['nrfutil pkg generate', 'nrfutil ble-sniffer'], tags=['nrf52840', 'firmware', 'dfu', 'rf']),
+    H3('The Bluetooth sniffer', 'ref-sniffer'),
+    CMD('nrfutil ble-sniffer', 'net-rf', 'Nordic nRF Util', 'Install and set up Nordic’s Bluetooth LE sniffer support for Wireshark.', 'nrfutil install ble-sniffer',
+        ['The part that connects the dongle to Wireshark is called an **extcap**. After installing, read `nrfutil ble-sniffer --help` for the setup step of your version, then restart Wireshark and refresh the interfaces.', '**Platform.** macOS, Linux and Windows. The dongle also needs the sniffer firmware.'],
+        examples=[('ex', 'Install, then read the setup options', 'nrfutil install ble-sniffer\nnrfutil ble-sniffer --help')],
+        gotchas=['No interface in Wireshark? The dongle may still be in bootloader mode, or the versions of firmware and extcap may differ [CR].'],
+        notes=['**Authorisation.** Passive, but other people’s devices will appear. Select your own device by address and capture only that one.'], see=['nrfutil dfu usb-serial', 'tshark'], tags=['nrf52840', 'ble', 'sniffer', 'wireshark', 'rf']),
+
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You know how a program gets into the chip, what it can ask the radio to do, and why a sniffer sometimes loses its prey. What the sniffer *delivers* you have read in [Bluetooth and Bluetooth Low Energy](#ble) and [Zigbee, Thread and Matter](#lowpower), from the chips on the air up to the door lock’s command. A tool and a capture do not make a test yet. Next: [Testing Wireless Security](#wltest) adds the plan, the permission and the report.'''),
 ]
 
 CHAPTER = chapter('rfdev-nrf', 'Firmware on the nRF52840 Dongle: Flash, Boot and Sniff',
                   'See how a radio chip boots, read a firmware image, follow an update over USB, and use the dongle as a Bluetooth or 802.15.4 sniffer',
-                  'sdr-decode', 120,
+                  'lora', 120,
                   ['Tell a chip from a board, and predict which lights respond', 'Draw the flash map, and check an image before flashing it', 'Explain the build, package and update steps, and what a bootloader should verify', 'State what each sniffer firmware can and cannot do', 'Judge from pairing packets what a passive listener could read', 'Explain an empty 802.15.4 capture'],
                   blocks, [('SoC', 'system on a chip: processor, memory and radio in one component'), ('board target', 'the name that tells a build system which board’s pins to use'), ('DFU', 'device firmware update'), ('bootloader', 'a small program that starts first and can replace the main program'),
                            ('MBR (nRF52)', 'the first 4 KB of flash, which pass control to the bootloader'), ('reset vector', 'the address of the first instruction of a program'), ('Intel HEX', 'a text format for firmware images that includes addresses'), ('init packet', 'the description of an update that the bootloader checks first'), ('SLIP', 'a way to mark the end of messages on a serial line'),

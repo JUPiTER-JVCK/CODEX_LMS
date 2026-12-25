@@ -103,7 +103,7 @@ blocks = [
     And even a correct order does not show a cause. “After” is an observation. “Because” needs a repetition: do it ten times, and sometimes do *not* press the button.'''),
     CALLOUT('try', 'Merge captures', 'With files of the same link type, `mergecap -w all.pcapng a.pcap b.pcap` sorts by time stamp, and `editcap -t -2.4 in.pcap out.pcap` shifts one file by an offset first. pcapng can also hold *different* link types in one file, so Wi-Fi and BLE packets can stand in one list. Keep the originals.'),
 
-    H2('What does “not seen” mean?', 'absence'),
+    H2('Negative results: what does “not seen” mean?', 'absence'),
     P('''Absence is the hardest finding. You listened and heard nothing. How strong is that? There is a rule of thumb for it. If something was looked for *n* times under the same conditions and never seen, its true frequency is probably, at 95 per cent confidence, below about **3 divided by n**:'''),
     RUN('''
     for n in (5, 20, 100, 1000):
@@ -368,13 +368,15 @@ The sentence about the neighbour is removed. It is outside the permission, wheth
 
     H2('Sources and next steps', 'sources'),
     P('''The hardware statements come from Alfa’s product pages, the RTL-SDR Blog V3 datasheet, Nordic’s sniffer guides, the published source code of Linux, librtlsdr and Nordic’s update tool, the Zephyr board pages, Raytac’s user manual, and public driver discussions, all read in December 2026. Datasheets change and drivers change faster, so check before you quote a number.'''),
+
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''To go deeper into the protocols, return to [Wi-Fi](#wifi), [Bluetooth and BLE](#ble) and [Zigbee, Thread and Matter](#lowpower). To design protection tests, use [Testing Wireless Security](#wltest).
     Next in the book is Ethical Hacking. It starts with [Rules, Law and Your Lab](#hack-rules), where the scope and permission you practised here become formal rules of engagement.'''),
 ]
 
 CHAPTER = chapter('rf-capstone', 'RF Capstone: Scope, Evidence and a Wireless Report',
                   'Combine three instruments, keep to the asset list, separate findings from guesses, and write a report that can be repeated',
-                  'rfdev-nrf', 105,
+                  'wltest', 105,
                   ['Choose an instrument by its blind spot', 'Filter evidence by an authorised asset list', 'Correct offset and drift, and order events only where the accuracy allows it', 'Say how strong a negative result is', 'Reject claims that are out of scope or larger than the evidence', 'Write findings with citations, confidence and limits', 'Name the kinds of law that apply to radio work'],
                   blocks, [('asset list', 'the devices and networks you are authorised to observe'), ('evidence citation', 'a pointer to the exact file and field that support a statement'), ('confidence', 'how strongly the evidence supports a claim'), ('blind spot', 'what an instrument cannot observe'), ('clock offset', 'a constant difference between two clocks'), ('clock drift', 'a difference between two clocks that grows with time'), ('data minimisation', 'collecting and keeping only what the question needs')],
                   part='rf', file='92f-rf-capstone.gm')
