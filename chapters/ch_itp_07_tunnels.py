@@ -161,7 +161,7 @@ terms = [
 CHAPTER = chapter('itp-tunnels', 'P07: How Do I Reach the Machine I Cannot Reach?',
                   'Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg',
                   'itp-inventory', 90,
-                  ['Say for -L, -R and -D where the listener is and who can reach it',
+                  ['Say for -L, -R and -D where the listener is, who can reach it, and where the connection is opened',
                    'Reach a host through a bastion with ProxyJump, and explain why agent forwarding is the wrong tool',
                    'Keep every forward on 127.0.0.1 and prove it with lsof',
                    'Carry VNC inside SSH, and say what VNC alone exposes',

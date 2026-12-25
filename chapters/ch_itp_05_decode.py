@@ -148,7 +148,7 @@ CHAPTER = chapter('itp-decode', 'P05: What Does This Phishing Kit Hide?',
                   blocks, terms, level='intermediate', part='proj', file='43p-4-itp-05-decode.gm', section=SECTION,
                   needs=['hack-dns', 'crypto-classical', 'apis'],
                   summary=[
-                      'The headers a mail server added are the most trustworthy part of the message. SPF, DKIM and DMARC report whether the claimed domain authenticated.',
+                      'The headers a mail server added are the most trustworthy part of the message. SPF reports the MAIL FROM domain, DKIM reports a signature domain, and DMARC reports whether the From domain authenticated by SPF or DKIM alignment.',
                       'In a URL the host is what comes after an @. Punycode is the ASCII form of a name with non-ASCII letters.',
                       'Each encoding has a look. Encoding is not encryption: anything a program can undo without a secret, so can you.',
                       'A JSON Web Token can be read by anyone. Only checking the signature with the key proves who made it.',

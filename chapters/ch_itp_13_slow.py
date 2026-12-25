@@ -51,7 +51,7 @@ blocks = [
     curl -so /dev/null https://example.com -w 'name    %{time_namelookup}\\nconnect %{time_connect}\\ntls     %{time_appconnect}\\nfirst   %{time_starttransfer}\\ntotal   %{time_total}\\nbytes   %{size_download}\\n'
     '''),
 
-    H2('Measure four slow pages: the ward', 'ward'),
+    H2('Measure the healthy page and three slow ones: the ward', 'ward'),
     SH('''
     cd ~/lab/itp/p13-slow
     python3 slow.py &                                            # http://127.0.0.1:8076/
