@@ -28,7 +28,9 @@
   "next/practice, solution of the first exercise, names limactl start for a VM. limactl stands nowhere else in the book; hack-rules uses colima. Not corrected: no source or test in this unit proved which command the student has.",
   "next track 2 names LVM and does not say what it is. Not corrected: the audit lists it as not yet explained, not as a false fact."
  ],
- "locked": [],
+ "locked": [
+  "The danger box next/tracks, Authorization comes first, was changed from Practice to Practise during the edit. The second reader caught it. The old word is restored. The locked boxes of all four chapters match the unit start. No locked-change proposal."
+ ],
  "later": [
   [
    "next/inventory has no row for machine, os-internals, codes, github or sec-threat. No row was added.",
@@ -79,7 +81,7 @@
   "pr-ship": [
    "opening: missing #web-intro. The Chapters row now names html and pr-game, as the audit asked. New links #pr-chat, #servers, #html and #pr-game, and B13 and B02, look back and name what the project needs. The new only is that the chat server is reachable only inside the house",
    "build: new digits, build.py, B07 and not say what to do when B07 is unfinished. The new only is E026, already in the step: GitHub Free publishes Pages only from a public repository",
-   "yours: new link #sec-web, the later home of Content-Security-Policy",
+   "yours: new links #sec-web and #servers. sec-web is the home of Content-Security-Policy. The sentence says that chapter is still ahead only for a reader from the Server Basics box",
    "glossary-and-next-steps: new link #servers, for the reader who came from that box",
    "E316 and E317 were already fixed before this unit and are not in the facts diff against phase3 as missing claims of this edit"
   ],
@@ -92,7 +94,7 @@
   "web-capstone": [
    "opening: new link #capstone and five, the look back to netkit",
    "project: missing three and new two are E319, already fixed before this unit",
-   "glossary-and-next-steps: new links #apis and #typescript, and 6, are the way back from the apis box. Track 6 of next applies those types"
+   "glossary-and-next-steps: new links #apis and #typescript, and 6, are the way back from the apis box. Track 6 of Where to Go From Here applies those types"
   ],
   "next": [
    "opening: new link #web-capstone",
@@ -109,7 +111,16 @@
   "Should next/needs stay web-capstone, or be empty? The audit says the chapter needs nothing in particular."
  ],
  "not_run": [
-  "The second reader of Task 4.4 was started and had not returned when these notes were written.",
   "No external lookup was added. badssl.com and toscrape.com were not fetched."
+ ],
+ "second_reader": [
+  "Point 1: the danger box said Practise. Restored to Practice.",
+  "Point 2: pr-ship/yours said sec-web comes later. At the end of the book it does not. The sentence now links the home, and says the chapter is still ahead only for a reader from the Server Basics box.",
+  "Point 3: the dashboard close said track 6 of that chapter. Track 6 lives in next. The close now says so.",
+  "Point 4: the capstone close dropped the pointer to next. web-capstone comes next. next still maps what to learn, two chapters later.",
+  "Point 5: next needs stays web-capstone. The audit says nothing in particular; the chapter before it is the linear need. Left as a question for the lead.",
+  "Point 6: next stays 30 minutes. Orientation keeps the stated time. Left as a question for the lead.",
+  "Point 7: the kit still expects B02 and B07, and now says to remove digits if B07 is unfinished.",
+  "Point 8: inventory rows follow the first home chapter. A row that names two chapters stays together."
  ]
 }
