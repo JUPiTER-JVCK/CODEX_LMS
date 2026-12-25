@@ -520,7 +520,7 @@ terms = [
 
 CHAPTER = chapter('crypto-symmetric', 'Symmetric Encryption',
                   'DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs',
-                  'crypto-collisions', 115,
+                  'crypto-collisions', 150,
                   ['Compare DES, 3DES, AES and ChaCha20 by key size, block size and status, and say which to use',
                    'Describe an AES round (SubBytes, ShiftRows, MixColumns, AddRoundKey) and run a verified AES-128 in Python',
                    'Choose a mode of operation, recognise ECB and a padding oracle, and say why an AEAD is the default',

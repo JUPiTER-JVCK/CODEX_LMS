@@ -514,7 +514,7 @@ terms = [
 
 CHAPTER = chapter('crypto-classical', 'Classical Ciphers',
                   'Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication',
-                  'crypto', 110,
+                  'crypto', 115,
                   ['Explain substitution and transposition, and say what confusion and diffusion mean',
                    'Break a Caesar, a general substitution and a Vigenère cipher with frequency analysis and the index of coincidence',
                    'Use XOR correctly: its properties, the XOR cipher, and how to break a single-byte or repeating-key XOR',

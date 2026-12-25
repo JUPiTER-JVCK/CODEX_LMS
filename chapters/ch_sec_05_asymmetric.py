@@ -500,7 +500,7 @@ terms = [
 
 CHAPTER = chapter('crypto-asymmetric', 'Asymmetric Cryptography',
                   'Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves and hybrid encryption',
-                  'crypto-symmetric', 120,
+                  'crypto-symmetric', 140,
                   ['Explain public and private keys, and the three things they are used for: encrypting, signing and agreeing on a key',
                    'Generate and use an RSA key by hand, and say why textbook RSA needs padding and why random primes matter',
                    'Run a Diffie-Hellman exchange, show how a man in the middle defeats it, and explain forward secrecy',

@@ -492,7 +492,7 @@ terms = [
 
 CHAPTER = chapter('crypto-hashing', 'Hashing and MACs',
                   'What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder',
-                  'crypto-classical', 100,
+                  'crypto-classical', 120,
                   ['State the three properties of a cryptographic hash, and use the birthday bound to size a digest',
                    'Say why MD5 and SHA-1 are retired, what a length-extension attack is and why HMAC avoids it',
                    'Verify downloads and manifests with SHA-256, and store passwords with a salted, memory-hard hash with sensible parameters',
