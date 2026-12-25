@@ -20,10 +20,10 @@
   "py-start"
  ],
  "summary": [
-  "This chapter is for lookup, not for reading front to back. Each section is one page of tables and short code blocks, ordered by the job you reach for.",
-  "Nothing here is explained from scratch. When a row is unfamiliar, the link at the top of the section goes to the chapter that teaches it.",
+  "This chapter is for lookup, not for reading front to back. Lookup sections are tables and short code blocks, ordered by the job you reach for.",
+  "Nothing here is explained from scratch. When a row in a lookup section is unfamiliar, the Taught-in line at the top of that section goes to the chapter that teaches it.",
   "The Command Atlas has the full card of a command.",
-  "The recipes can be run on the lab files as they are.",
+  "The first recipes can be run on the lab files as they are. The recipes under More that need your own machine use macOS network commands.",
   "If a command misbehaves, go to Common Mac Errors and Fixes."
  ],
  "file": "90-cheats.gm",
@@ -951,7 +951,7 @@
   },
   {
    "t": "p",
-   "text": "Taught in [zsh Fundamentals](#zsh-basics/editors). Start `less -S` to stop long lines wrapping; `less -R` passes colour codes.",
+   "text": "Taught in [Files, Folders & Permissions](#files/view). Start `less -S` to stop long lines wrapping; `less -R` passes colour codes.",
    "line": 274
   },
   {

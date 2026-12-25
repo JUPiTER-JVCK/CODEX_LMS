@@ -437,5 +437,5 @@ CHAPTER = chapter('wireshark-ref', 'Wireshark Cheat Sheet',
                       'A capture filter decides which packets are saved. A packet it drops is gone for good. A display filter only hides saved packets.',
                       'Mixing the two languages is the most common beginner mistake. Capture filters use the BPF syntax of `tcpdump`; display filters can ask about any field Wireshark understands.',
                       'Fields such as `ip.addr` hold two values, and a test on a field the packet does not have is false.',
-                      'The last section corrects filters that circulate on popular cheat sheets and do not work.',
+                      'The section Fixing popular cheat-sheet mistakes corrects filters that circulate on popular cheat sheets and do not work.',
                   ])

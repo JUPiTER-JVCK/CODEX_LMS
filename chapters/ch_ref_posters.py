@@ -35,7 +35,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('posters', 'Poster Gallery: File Formats',
-                  f'{len(INDEX)} file formats, drawn byte by byte by Ange Albertini.', 'wireshark-ref', 30,
+                  f'{len(INDEX)} file formats, drawn byte by byte by Ange Albertini.', 'wireshark-ref', 5,
                   ['Recognise the building plan of a file', 'Compare formats of the same kind', 'Find places where something could hide'],
                   blocks, [
                            ('header (file)', 'the first part of a file, which describes the rest'),

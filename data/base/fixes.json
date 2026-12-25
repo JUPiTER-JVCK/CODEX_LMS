@@ -17,7 +17,7 @@
   "ssh"
  ],
  "summary": [
-  "Every entry has the symptom as the terminal prints it, the cause, and the fix as commands you can copy.",
+  "Every entry has the symptom as it appears, whether a terminal, a dialog or a banner shows it, the cause, and the fix as commands you can copy.",
   "Search the page for a fragment of your message.",
   "Read the message first: it usually names the file, the command or the option at fault.",
   "The sections run from shell basics to Python, networking and SSH, and end with a checkpoint.",
