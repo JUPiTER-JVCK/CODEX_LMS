@@ -1131,5 +1131,5 @@ cmd-scutil scutil,card,net-local/routing,net-local/routing,changed,"Browsers may
 cmd-curl curl,card,http/curl,http/curl,changed,"The card has a small table of exit statuses 0, 6, 7, 22, 28, 35 and 60 (E127)"
 cmd-openssl-x509 openssl x509,card,http/tls,http/tls,changed,"The format sentence shows the notAfter date recorded on 24 December 2026 (E412)"
 http-pr-site-check-a-one-command-website-audit,project,http/practice,http/practice,changed,"The sample was re-recorded on 24 December 2026; certificate dates will differ (E412)"
-troubleshoot-ch-troubleshooting-checkpoint,checkpoint,troubleshoot/practice,troubleshoot/practice,changed,"E130: curl and Safari share the macOS resolver; a system proxy or PAC file can break only Safari. The right option no longer names per-domain resolvers"
+troubleshoot-ch-troubleshooting-checkpoint,checkpoint,troubleshoot/practice,troubleshoot/practice,changed,"E130: curl and Safari share the macOS resolver; a system proxy or PAC file can break Safari while curl still works. The right option no longer names per-domain resolvers"
 f9d6236ca8da,lab,algorithms,algorithms,merged,"The opening picture now shows breadth-first search, which the chapter teaches. The old caption showed merge sort"
