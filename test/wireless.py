@@ -142,7 +142,27 @@ for n in CH:
     spec = importlib.util.spec_from_file_location(n, os.path.join(ROOT, 'chapters', n + '.py'))
     mods[n] = importlib.util.module_from_spec(spec); spec.loader.exec_module(mods[n])
 
+def tshark_filter(cap, flt, extra):
+    r = subprocess.run(PREFIX + ['env', 'HOME=' + tmp, 'tshark', '-r', os.path.join(LAB, cap + '.pcap')] + OPTS.get(cap, []) + extra + ['-Y', flt, '-T', 'fields', '-e', 'frame.number'],
+                       capture_output=True, text=True)
+    return r.returncode, [int(x) for x in r.stdout.split()]
+
+THREAD_FILTERS = ('wpan.aux_sec.frame_counter == 5000', 'mle.aux_sec.frame_counter == 5000')
+seen_thread = False
 for cap, flt, want, extra in mods['ch_wl_05_test'].FILTERS:
+    if cap == 'thread-mle' and flt in THREAD_FILTERS:
+        if seen_thread: continue
+        seen_thread = True
+        matched = []
+        for candidate in THREAD_FILTERS:
+            code, got = tshark_filter(cap, candidate, extra)
+            if code == 0 and got == want:
+                matched.append(candidate)
+            elif code == 0 and got:
+                fail('display filter %r on %s matches %s, the chapter says %s' % (candidate, cap, got, want))
+        if not matched:
+            fail('neither Thread counter filter matches %s on %s' % (want, cap))
+        continue
     got = [int(x) for x in tshark(OPTS.get(cap, []) + extra + ['-Y', flt, '-T', 'fields', '-e', 'frame.number'], os.path.join(LAB, cap + '.pcap')).split()]
     if got != want: fail('display filter %r on %s matches %s, the chapter says %s' % (flt, cap, got, want))
 

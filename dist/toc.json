@@ -7858,7 +7858,7 @@
    "id": "csv",
    "num": 53,
    "title": "Working with CSV and Tabular Data",
-   "sub": "Read quoted records, validate a schema and summarise a table.",
+   "sub": "Read quoted records, validate a schema, the decisions about what each field means, and summarise a table.",
    "part": "data",
    "section": "Tables and databases",
    "time": 85,
@@ -16248,7 +16248,7 @@
     "part": "hack",
     "group": "Wireless"
    },
-   "time": 55,
+   "time": 60,
    "level": "intermediate",
    "sections": [
     {

@@ -15,6 +15,7 @@ FILTERS = [
     ('zigbee-join', 'zbee.sec.counter', [5, 6, 7], []),
     ('zigbee-join', 'zbee.sec.counter <= 1000', [5, 7], []),
     ('thread-mle', 'wpan.aux_sec.frame_counter == 5000', [1, 3], []),
+    ('thread-mle', 'mle.aux_sec.frame_counter == 5000', [1, 3], []),
     ('matter-pase', 'matter.message.session_id == 0', [1, 2, 3, 4, 5, 6], ['-d', 'udp.port==5540,matter']),
     ('matter-pase', 'matter.message.session_id != 0', [7, 8], ['-d', 'udp.port==5540,matter']),
     ('lorawan-join', 'lorawan.mhdr.ftype == 0', [1], []),
@@ -85,6 +86,7 @@ blocks = [
     CALLOUT('tip', 'Get to know the receivers', 'You have already met the three receivers of this part: a [software-defined radio](#sdr-basics), a [Wi-Fi adapter](#rfdev-alfa) in [monitor mode](#rfdev-wifimon), and an [nRF52840 dongle](#rfdev-nrf). The [capstone](#rf-capstone) uses all three in one report. The exercises run without the hardware.'),
 
     H2('Reading a capture in Wireshark', 'wireshark'),
+    P('''The tshark output printed in this chapter was produced with tshark 4.2. A current install is Wireshark 5.0. On 5.0 a one-packet list can space the columns differently. tshark 4.2 names the Thread MLE frame counter `wpan.aux_sec.frame_counter`. tshark 5.0 names that counter `mle.aux_sec.frame_counter`. Use the name your tshark accepts. The other name matches no packet, or tshark 4.2 rejects it as unknown. The packet numbers are the same.'''),
     P('''Every capture file starts with a **link type** that tells Wireshark what the first byte of each packet is. Pick the wrong one and nothing makes sense, so it is the first thing to check (*Statistics, Capture File Properties*). The six lab files use the types below; the workbench in each chapter reads the same bytes and shows the same field boundaries:'''),
     TABLE(['Capture', 'Link type', 'First layer in each packet', 'Open it and look for'], [
         ['wifi-wpa2', '127 (Radiotap + 802.11)', 'Radiotap header, then the 802.11 frame', 'beacon, EAPOL 1 to 4, then "Protected" data'],
@@ -103,7 +105,7 @@ blocks = [
         ['ble-pairing', '`btsmp.opcode == 0x03`', 'the pairing confirm values', nums('ble-pairing', 'btsmp.opcode == 0x03')],
         ['ble-pairing', '`btle.control_opcode == 0x03`', 'the encryption request', nums('ble-pairing', 'btle.control_opcode == 0x03')],
         ['zigbee-join', '`zbee.sec.counter <= 1000`', 'secured frames with a low frame counter', nums('zigbee-join', 'zbee.sec.counter <= 1000')],
-        ['thread-mle', '`wpan.aux_sec.frame_counter == 5000`', 'messages with one particular MLE counter', nums('thread-mle', 'wpan.aux_sec.frame_counter == 5000')],
+        ['thread-mle', '`wpan.aux_sec.frame_counter == 5000` on tshark 4.2, or `mle.aux_sec.frame_counter == 5000` on tshark 5.0', 'messages with one particular MLE counter', nums('thread-mle', 'wpan.aux_sec.frame_counter == 5000')],
         ['matter-pase', '`matter.message.session_id == 0`', 'messages of the unsecured session (needs Decode As, port 5540)', nums('matter-pase', 'matter.message.session_id == 0')],
         ['lorawan-join', '`lorawan.fhdr.fcnt <= 1`', 'frames with a low counter', nums('lorawan-join', 'lorawan.fhdr.fcnt <= 1')],
     ], 'Display filters that work on the lab files'),
@@ -248,7 +250,7 @@ terms = [
 
 CHAPTER = chapter('wltest', 'Testing Wireless Security',
                   'A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up and judge findings',
-                  'rfdev-nrf', 55,
+                  'rfdev-nrf', 60,
                   ['Plan a wireless assessment: scope, inventory, capture, analysis, verification and report',
                    'Check the same four properties (join, keys, protection, replay) in any protocol',
                    'Find faults and threats one layer at a time',

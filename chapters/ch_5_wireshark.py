@@ -19,8 +19,9 @@ blocks = [
     P('''**ChmodBPF** is a small launch daemon that lets
     members of the `access_bpf` group open the packet-capture devices `/dev/bpf*`. That is what lets you capture without running Wireshark
     as root, which matters: Wireshark's protocol dissectors parse untrusted bytes from the network, and you do not want that code running
-    with full privileges. Since the end of 2026 the current series is Wireshark 5.0; the output below was produced with 4.2, and the formats are the
-    same.'''),
+    with full privileges. Since the end of 2026 the current series is Wireshark 5.0. The output below was produced with 4.2. On 5.0 the packet list
+    can add a second time, the gap from the packet before, and the spacing can differ. A detailed view can start with `Frame 5: Packet`. The packet
+    numbers are the same.'''),
     TERM('''
     $ dscl . -read /Groups/access_bpf GroupMembership
     GroupMembership: learner
