@@ -1,7 +1,7 @@
 from buildkit import *
 
 blocks = [
-    P('Your game runs on your computer. So far you are its only player. In this last project you put it on the internet, together with everything else you have built, under an address that you can send to anybody. And you see to it that nothing broken ever gets there: with every change a machine builds the page, looks for mistakes, opens it in a real browser, and publishes it only if everything is right.'),
+    P('[B13: Chat from Scratch](#pr-chat) left a server that only the people in the house can reach. Your game is in the same place: it runs on your computer, and so far you are its only player. This project puts a finished page on the internet, together with the other projects you have built, under an address that you can send to anybody. Nothing broken ever gets there: with every change a machine builds the page, looks for mistakes, opens it in a real browser, and publishes it only if everything is right. If you came from the project box in [Server Basics](#servers), later build projects still lie ahead; this line publishes whatever you have finished.'),
     TERM('''
     $ python3 build.py && python3 check.py site
     built site
@@ -12,11 +12,11 @@ blocks = [
     P('One letter exchanged, and nobody would have noticed until the first visitor did.'),
     TABLE(['You need', 'Details'], [
         ['Time', 'an afternoon'],
-        ['Chapters', '[Git and GitHub](#github), [How the Web Works](#web-intro); at least one finished project'],
+        ['Chapters', '[Git and GitHub](#github), [HTML](#html), and [B02: Drift](#pr-game); at least one finished project'],
         ['Tools', 'git, a GitHub account, Python; Playwright for the test in the browser'],
         ['You practise', 'building, checking and publishing automatically, with as few rights as possible'],
     ]),
-    KIT('ship', 'The whole assembly line. It expects the projects B02 and B07 next to it. Change projects.json for your own.', 'Assembly line'),
+    KIT('ship', 'The whole assembly line. The sample projects.json expects the folders of B02 and B07 next to it. If B07 is not finished, take the digits entry out, or build.py stops. Change projects.json for your own.', 'Assembly line'),
     H2('An assembly line', 'line'),
     ASCII('''
       you push ──▶ test the tools ──▶ build ──▶ check ──▶ open in a browser ──▶ publish
@@ -93,7 +93,7 @@ blocks = [
     CALLOUT('tip', 'Pin the building blocks', 'Entries such as `actions/checkout@v7` point to a mark that its owner can move. Whoever wants to be certain replaces it by the full hash of the commit, and lets Dependabot propose updates. The reason is told in [The Software Supply Chain](#sec-supply).'),
     H2('Build it', 'build'),
     PROJECT('prship-project', 'Your page in the world', 'intermediate', 120, ['git', 'GitHub Actions', 'testing', 'web'],
-            H3('A folder with everything'), P('Create a public repository named `projects`; GitHub Free publishes Pages only from a public repository. Put in the assembly line and at least one project. Enter your address in `projects.json`.'),
+            H3('A folder with everything'), P('Create a public repository named `projects`; GitHub Free publishes Pages only from a public repository. Put in the assembly line and at least one project. Enter your address in `projects.json`. If you have not finished B07, remove the `digits` entry: `build.py` copies every folder named there, and stops if one is missing.'),
             H3('By hand'), P('Run `build.py`, `check.py` and `smoke.py`. Repair what they find. They will find something.'),
             H3('Break it'), P('Mistype a link. Remove an `alt`. Throw an error in a script. Does each station find what it should?'),
             H3('Up it goes'), P('Push, switch on Pages, and watch the run in the Actions tab. Open the address on your phone.'),
@@ -103,7 +103,7 @@ blocks = [
     H2('Make it yours', 'yours'),
     UL('**Your own name**: a domain costs about ten euros a year. Enter it under Settings, Pages. For www, set a CNAME; for the bare domain, set an ALIAS, ANAME, or A record, as in [DNS](#dns).',
        '**New every month**: `on: schedule` runs the line at fixed times. Then the page from [B05](#pr-climate) draws itself anew.',
-       '**A strict policy**: add a `<meta http-equiv="Content-Security-Policy" …>` to your pages, and let `check.py` demand it.',
+       '**A strict policy**: add a `<meta http-equiv="Content-Security-Policy" …>` to your pages, and let `check.py` demand it. [The Browser’s Defences](#sec-web) explains Content-Security-Policy later in the book.',
        '**See the difference**: let `smoke.py` take a picture of every page and compare it with the last one.'),
     H2('Practice', 'practice'),
     CHECK('prship-check', 'Check your understanding',
@@ -111,7 +111,7 @@ blocks = [
           Q('Why does only one job get the right to publish?', [('So that a compromised building block in the other job cannot do any harm', True), ('Because it is faster', False)], 'As few rights as possible, for as short a time as possible.'),
           Q('Why is the checked folder uploaded instead of building again for publishing?', [('Otherwise something other than what was checked might be published', True), ('To save electricity', False)], 'Between two builds something can change.')),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('GitHub describes publishing with your own workflow [here](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), and the [documentation of Playwright](https://playwright.dev/python/docs/intro) shows what else a test in the browser can do. That was the last build project. What is left is to join the tools of several chapters into one. Next: [Capstone: netkit](#capstone) makes a single command of them, tested and ready to install.'),
+    P('GitHub describes publishing with your own workflow [here](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), and the [documentation of Playwright](https://playwright.dev/python/docs/intro) shows what else a test in the browser can do. That was the last build project of this part. What is left is to join the tools of several chapters into one. Next: [Capstone: netkit](#capstone) makes a single command of them, tested and ready to install. If you arrived from the project box in [Server Basics](#servers), the capstone is a different kind of build, and the later build projects of this part are still open.'),
 ]
 
 CHAPTER = chapter('pr-ship', 'B14: Ship It',
@@ -120,4 +120,12 @@ CHAPTER = chapter('pr-ship', 'B14: Ship It',
                   blocks, [('build', 'producing the files that are published from the files you work on'),
                            ('artifact', 'a packed result that is passed from one job to the next'),
                            ('continuous deployment', 'publishing every checked change automatically')],
-                  level='intermediate', part='proj', file='43p-1-14-ship.gm', section=SECTION)
+                  level='intermediate', part='proj', file='43p-1-14-ship.gm', section=SECTION,
+                  needs=['github', 'html', 'pr-game'],
+                  summary=[
+                      'A published site is a clean copy of what visitors need. The build writes that copy from a list of projects, and leaves tests, notes and files that begin with a dot behind.',
+                      'A check that reads the pages as text finds a link that leads nowhere, a link that begins with `/`, a missing language or title, a missing `alt` or button text, a heavy file and anything that looks like a secret key.',
+                      'A smoke test opens the front page and the pages it links to in a real browser without a window, and listens for an error, a missing file or a page that sticks out at the side.',
+                      'GitHub Actions runs that line on every push and every pull request. Only the publish job may write Pages, and only from `main` after a green check.',
+                      'What was checked is packed and published unchanged. The checked folder is not built a second time.',
+                  ])

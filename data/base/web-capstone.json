@@ -14,11 +14,23 @@
   "Test the API with node --test against a real server on a random port, and find a planted bug with DevTools",
   "Run the app safely on your Mac and, deliberately, on your LAN"
  ],
+ "needs": [
+  "apis",
+  "node-servers",
+  "dom"
+ ],
+ "summary": [
+  "`lan-dashboard` is a Node server and a plain JavaScript page. Modules return data; only the edges do input and output.",
+  "The store keeps devices in a JSON file written atomically: a temporary file is renamed over the old one, so a reader never sees half a document.",
+  "The checker opens a TCP connection on your LAN only, and the page polls a small status answer that carries a version number.",
+  "The server validates every device and returns one message per field. The page shows those messages; it does not decide the rules.",
+  "The API tests start the app on port 0 with a throwaway data file. A planted bug is found by comparing the page with the Network pane."
+ ],
  "file": "45-web-capstone.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "You will build `lan-dashboard`, a small web application that watches the devices on your home network. A Node server keeps the device list in `data/devices.json`, checks every 30 seconds whether each device answers on its TCP port, records changes as events, and offers them as JSON, an XML export and an RSS feed. The browser side is one HTML page, one stylesheet and three ES modules, with no framework and no build step: a grid of status cards, filters with a debounced search, a form that shows the server's validation messages next to the right field, live polling with a visible \"last updated\" time, and a banner when the server is unreachable.",
+   "text": "[Capstone: netkit](#capstone) joined five tools into one command. This chapter does the same for a page and a server that are both yours. You will build `lan-dashboard`, a small web application that watches the devices on your home network. A Node server keeps the device list in `data/devices.json`, checks every 30 seconds whether each device answers on its TCP port, records changes as events, and offers them as JSON, an XML export and an RSS feed. The browser side is one HTML page, one stylesheet and three ES modules, with no framework and no build step: a grid of status cards, filters with a debounced search, a form that shows the server's validation messages next to the right field, live polling with a visible \"last updated\" time, and a banner when the server is unreachable.",
    "line": 14
   },
   {
@@ -553,7 +565,7 @@
     },
     {
      "t": "p",
-     "text": "`check.js` is the Node version of `connect_ex` from [Python for networking](#py-net): open a TCP connection, wait for the handshake, close at once. The three outcomes map to three states you will see in the dashboard: the handshake completes (`up`), the host answers with a reset because nothing listens (`down`, `ECONNREFUSED`, typically within milliseconds), or nothing answers before the timeout (`down`, `ETIMEDOUT`, after 1.5 s), which usually means the host is off, firewalled or not at that address.",
+     "text": "`check.js` is the Node version of `connect_ex` from [Python for networking](#py-net): open a TCP connection, wait for the handshake, close at once. The three outcomes map to three states you will see in the dashboard: the handshake completes (`up`), the host answers with a reset because nothing listens (`down`, `ECONNREFUSED`, typically within milliseconds), or nothing answers before the time-out (`down`, `ETIMEDOUT`, after 1.5 s), which usually means the host is off, firewalled or not at that address.",
      "line": 581
     },
     {
@@ -607,7 +619,7 @@
       }
      ],
      "gotchas": [
-      "Without `destroy()` after a timeout, the socket keeps trying in the background and holds a file descriptor until the operating system gives up, which takes over a minute on macOS."
+      "Without `destroy()` after a time-out, the socket keeps trying in the background and holds a file descriptor until the operating system gives up, which takes over a minute on macOS."
      ],
      "notes": [],
      "line": 610
@@ -764,7 +776,7 @@
     },
     {
      "t": "p",
-     "text": "Your LAN results will differ: devices that exist answer `up`, addresses with nothing behind them time out after 1.5 s. Meanwhile the server tab logs every request with its status and duration (`POST /api/devices/3/check 200 1501ms` shows the timeout), and `data/devices.json` now holds `\"nextId\": 7`. Subscribe to `http://localhost:3000/feed.rss` in any RSS reader and outages arrive as items.",
+     "text": "Your LAN results will differ: devices that exist answer `up`, addresses with nothing behind them time out after 1.5 s. Meanwhile the server tab logs every request with its status and duration (`POST /api/devices/3/check 200 1501ms` shows the time-out), and `data/devices.json` now holds `\"nextId\": 7`. Subscribe to `http://localhost:3000/feed.rss` in any RSS reader and outages arrive as items.",
      "line": 1020
     },
     {
@@ -781,7 +793,7 @@
     },
     {
      "t": "p",
-     "text": "The API test starts a real TCP listener on a random port (something for the checker to find \"up\"), writes a throwaway `devices.json` into a temporary folder, builds the app with a 300 ms check timeout, listens on port 0 and then behaves like a client. It never sweeps, never touches `data/`, and never binds to 3000, so it runs while your dev server is up. The `freePort` helper opens and closes a listener to obtain a port where nothing listens, which is how the test produces a reliable `ECONNREFUSED`.",
+     "text": "The API test starts a real TCP listener on a random port (something for the checker to find \"up\"), writes a throwaway `devices.json` into a temporary folder, builds the app with a 300 ms check time-out, listens on port 0 and then behaves like a client. It never sweeps, never touches `data/`, and never binds to 3000, so it runs while your dev server is up. The `freePort` helper opens and closes a listener to obtain a port where nothing listens, which is how the test produces a reliable `ECONNREFUSED`.",
      "line": 1026
     },
     {
@@ -851,7 +863,7 @@
     },
     {
      "t": "p",
-     "text": "`api.js` is the only file that calls `fetch`. It sets the JSON header when there is a body, applies a 5-second timeout with `AbortSignal.timeout`, turns a network failure into `ApiError` with status 0, parses JSON only when the response says it is JSON, and throws an `ApiError` carrying the server's `fields` for any non-2xx answer. Callers never inspect `res.ok`.",
+     "text": "`api.js` is the only file that calls `fetch`. It sets the JSON header when there is a body, applies a 5-second time-out with `AbortSignal.timeout`, turns a network failure into `ApiError` with status 0, parses JSON only when the response says it is JSON, and throws an `ApiError` carrying the server's `fields` for any non-2xx answer. Callers never inspect `res.ok`.",
      "line": 1471
     },
     {
@@ -1493,7 +1505,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [Where to go from here](#next) maps what to learn after this book.",
+   "text": "Next: [Where to Go From Here](#next) maps what to learn after this book. If you came from the project box in [Web APIs](#apis), the way back is [TypeScript](#typescript), whose types track 6 of that chapter applies to this dashboard.",
    "line": 2148
   }
  ],
