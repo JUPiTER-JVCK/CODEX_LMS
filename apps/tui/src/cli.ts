@@ -68,9 +68,15 @@ export function docToText(doc: Doc): string {
   return doc.lines.map((l) => spansText(l.spans).replace(/\s+$/, "")).join("\n");
 }
 
+/** `--dump` takes a chapter, or a section address written `chapter/section`. The address is followed through the redirects, and the chapter that holds that section now is printed. */
+export function dumpTarget(book: Book, id: string): string {
+  const route = id.includes("#") || !id.includes("/") ? id : id.replace("/", "#");
+  return redirected(book, route).split("#")[0];
+}
+
 export function dumpChapter(book: Book, id: string, width: number, open?: string): string {
   const out: string[] = [];
-  const ids = id === "all" ? book.chapters.map((c) => c.id) : [redirected(book, id)];
+  const ids = id === "all" ? book.chapters.map((c) => c.id) : [dumpTarget(book, id)];
   for (const cid of ids) {
     const c = book.byId.get(cid);
     if (!c) throw new Error(`no chapter "${cid}" (try --list)`);

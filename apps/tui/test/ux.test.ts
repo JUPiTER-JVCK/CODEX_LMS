@@ -517,5 +517,27 @@ test("an old address opens the place its content has now", () => {
     assert.equal(again.chapterId, "ssh", "a saved last page that is gone");
     assert.equal(store.last, "ssh");
     assert.equal(dumpChapter(book, "old", 80), dumpChapter(book, "ssh", 80), "--dump follows too");
+    assert.equal(dumpChapter(book, "old/part", 80), dumpChapter(book, "dns", 80), "--dump follows an old section address");
+    assert.equal(dumpChapter(book, "dns/moved", 80), dumpChapter(book, "ssh", 80), "--dump follows a section that left its chapter");
+    assert.equal(dumpChapter(book, "dns/practice", 80), dumpChapter(book, "dns", 80), "--dump of a live section prints its chapter");
   } finally { book.redirects = real; }
+});
+
+test("--dump follows a sample of old section addresses in the book", () => {
+  const sections = Object.keys(book.redirects).filter((key) => key.includes("/"));
+  const live = new Set(book.chapters.map((c) => c.id));
+  const retired = sections.filter((key) => !live.has(key.split("/")[0]));
+  const sample = [...new Set([
+    ...retired.filter((_, i) => i % Math.max(1, Math.floor(retired.length / 6)) === 0).slice(0, 6),
+    ...sections.filter((_, i) => i % 40 === 0),
+    sections.find((key) => book.redirects[key] === "sec-access/fixation")!,
+  ])];
+  assert.ok(sample.length >= 8, "the sample has several old section addresses");
+  assert.ok(sample.some((key) => !live.has(key.split("/")[0])), "the sample includes a retired chapter");
+  for (const old of sample) {
+    const dest = book.redirects[old];
+    assert.ok(dest, old + " is a redirect");
+    const chapter = dest.split("/")[0];
+    assert.equal(dumpChapter(book, old, 80), dumpChapter(book, chapter, 80), old + " dumps " + chapter);
+  }
 });
