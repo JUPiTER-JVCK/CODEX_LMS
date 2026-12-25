@@ -1,0 +1,165 @@
+{
+ "unit": "U19",
+ "chapters": [
+  "crypto-pki",
+  "tls",
+  "ipsec",
+  "sec-privacy",
+  "crypto-modern",
+  "blockchain"
+ ],
+ "base": "e6280e142dcc00574872bb61b53b0db50ba32d78",
+ "times": {
+  "crypto-pki": {"formula": 94.50, "rounded": 95, "stated": 95},
+  "tls": {"formula": 67.12, "rounded": 65, "stated": 65},
+  "ipsec": {"formula": 110.73, "rounded": 110, "stated": 110},
+  "sec-privacy": {"formula": 70.23, "rounded": 70, "stated": 70},
+  "crypto-modern": {"formula": 105.09, "rounded": 105, "stated": 105},
+  "blockchain": {"formula": 130.59, "rounded": 130, "stated": 130}
+ },
+ "errata": {
+  "E201": "already fixed before this unit. crypto-pki/calab no longer says the CertificateVerify step is in the widget. This unit now says the next chapter shows that step. The E201 fix was not undone.",
+  "E202": "already fixed. The DROWN row still says recorded sessions could be decrypted and the private key itself was not revealed.",
+  "E203": "already fixed. The CRIME/BREACH row still says BREACH uses HTTP compression, which TLS 1.3 does not remove.",
+  "E204": "already fixed. tls/fs still says a future quantum computer can open recorded TLS 1.3 sessions unless the key exchange is a hybrid group.",
+  "E205": "already fixed. tls/fs still says only 0-RTT data is protected by the ticket alone.",
+  "E206": "already fixed. tls-ex-read-the-error still uses curl (60).",
+  "E207": "already fixed. tls/real still points to wireshark/tls for the key log.",
+  "E208": "already fixed. The Wireshark fetch path is outside this unit.",
+  "E209": "already fixed. ipsec SPIs were not edited here.",
+  "E210": "already fixed. ipsec/esp still says the IV is sent in the clear as well. ipsec/real now says the SPI, the sequence number and the IV are readable, and the payload is not.",
+  "E211": "already fixed. The privacy table still says the VPN company sees what the internet provider saw before.",
+  "E212": "already fixed. crypto-modern/harvest still says IR 8547 is final since October 2026.",
+  "E213": "already fixed. blockchain/keys still says a Taproot address contains the public key itself. The leftover sentences in keys, tx, what and crypto-pki/trust now name that exception.",
+  "E214": "already fixed. The proof-of-work row and the chain project still say the valid chain with the most accumulated work. blockchain/what now says the same.",
+  "E337": "already closed. harvest still says AES-256 and SHA-256 stay safe.",
+  "E338": "already closed. The AES-128 row was not edited.",
+  "E339": "already fixed. lattice still says SLH-DSA keeps a 32-byte public key.",
+  "E185": "not in this unit."
+ },
+ "errata_new": [],
+ "locked": [],
+ "later": [
+  [
+   "Secret sharing: Phase 3 already moved the polynomial and the programs to crypto-modern/sharing. crypto-pki/hardware keeps escrow, the k-of-n sentence, the link and the CA ceremony. Nothing further was moved.",
+   "Audit U19, consolidation map; user rule for Phase 4"
+  ],
+  [
+   "tls/real: Phase 3 already cut the key-log walk-through to two sentences and a link to wireshark/tls. The warning that the key file can decrypt every session it records stays.",
+   "Audit U19, consolidation map"
+  ],
+  [
+   "crypto-pki/real: the audit asked to trim the Keychain Access window and the second ISRG Root X1 command. Phase 4 does not shorten a section. Both stay.",
+   "Audit U19; STYLE.md"
+  ],
+  [
+   "P02 and B10: the project boxes belong after tls. The last paragraph of crypto-pki about P02 stays. Task 2.4 is not this unit.",
+   "Audit U19, Project boxes"
+  ],
+  [
+   "crypto-modern: the chapter caption in data/placements.json still says without a good basis. This unit explained lattice and basis in lattice. The caption itself is a lead file.",
+   "Audit U19, Later"
+  ],
+  [
+   "ipsec: the configuration still needs two Linux gateways, and nothing says where the student gets them.",
+   "Audit U19, Later"
+  ],
+  [
+   "sec-privacy: a second exercise. The ratchet program is printed complete.",
+   "Audit U19, Later"
+  ],
+  [
+   "crypto-pki/certs and blockchain hashchain: the lab texts still say Cryptography section of the app.",
+   "Audit U19, Later"
+  ],
+  [
+   "netsec, opening: Two chapters in Cryptography go deep on the two big protocols, TLS and IPsec. Closing: TLS is the control an IDS runs into, and IPsec does a similar job one layer lower. Both protocols now come before netsec. U20, not edited here.",
+   "Audit U19, links in other units"
+  ],
+  [
+   "sec-files, closing: now leads to Detection, not to Private Messages. The audit sentence is no longer in that close. Not edited here.",
+   "Audit U19, links in other units"
+  ],
+  [
+   "next, two table rows still name Cryptography Foundations to Digital Certificates and PKI, and Network Security Fundamentals, TLS, IPsec as one group.",
+   "Audit U19, links in other units"
+  ],
+  [
+   "k-anonymity: crypto-hashing still uses the same word for a hash-prefix range query. The passage there was not edited.",
+   "Audit U19, consolidation map"
+  ],
+  [
+   "No chapter in this unit has a Command reference. crypto-pki has two cards, openssl req and security.",
+   "STYLE.md"
+  ],
+  [
+   "No chapter had a Common mistakes section, and none was invented. No See it for real section was invented.",
+   "STYLE.md"
+  ],
+  [
+   "blockchain/what now says everyone converges on the same valid chain: for proof of work, the one with the most accumulated work, or a finalised chain. That matches E214.",
+   "Audit U19, suspected errors; user rule"
+  ]
+ ],
+ "placements": [
+  "crypto-modern caption: On paper you can see which point is nearest. In several hundred dimensions, without a good basis, not even a quantum computer is known to find it. Lead file, not edited. lattice now explains lattice and basis."
+ ],
+ "redirects": [],
+ "terms": [
+  "sec-privacy: mix network and post-compromise security added, as the audit asked.",
+  "The title of sec-privacy stays Private Messages and Hidden Paths. Gotti decided that on 25 December 2026.",
+  "ipsec level is advanced."
+ ],
+ "follow": [
+  "after fields: tls crypto-pki, sec-privacy ipsec, crypto-modern sec-privacy, blockchain crypto-modern. crypto-pki stays crypto-signatures. ipsec stays tls. The build succeeded. No cycle.",
+  "Study times, nearest five: crypto-pki 95, tls 65, ipsec 110, sec-privacy 70, crypto-modern 105, blockchain 130. Formula values were 94.50, 67.12, 110.73, 70.23, 105.09, 130.59.",
+  "Practice headings added in crypto-pki, tls, ipsec and blockchain. Item IDs stay. sec-privacy and crypto-modern already had Practice. The k-anonymity exercise stays in less. The Shamir exercise stays in sharing.",
+  "README and contents tables are generated by the lead.",
+  "The second reader of Task 4.4 ran. The first reading reported FAIL. Later readings reported FAIL until the false sentences were corrected. The last reading reported PASS."
+ ],
+ "facts": {
+  "crypto-pki": [
+   "opening: new link #crypto-signatures",
+   "x509: new ossl and openssl in the typing sentence",
+   "practice: items moved from validation and secrets",
+   "glossary-and-next-steps: the close leads to tls; the later Blockchain sentence stays"
+  ],
+  "tls": [
+   "opening: new link #crypto-pki",
+   "fs: new link #crypto-asymmetric/dh; E204 and E205 already in the unit start",
+   "identity: new link #http/tls",
+   "attacks: E202 and E203 already in the unit start",
+   "beyond and practice: items moved; curl 51 to 60 is E206, already in the unit start"
+  ],
+  "ipsec": [
+   "opening: new link #tls",
+   "practice: items moved from esp, ike, replay and safe",
+   "esp: missing only is E210, already in the unit start"
+  ],
+  "sec-privacy": [
+   "opening: new links #tls and #ipsec",
+   "x3dh and ratchet: heading words X3DH and double",
+   "tor: E211 already in the unit start",
+   "glossary: mix network and post-compromise security"
+  ],
+  "crypto-modern": [
+   "opening: new link #sec-privacy",
+   "lattice: basis sentence; E339 already in the unit start",
+   "sharing: Three became three in the retitled heading",
+   "compute: new two in the names of the three methods"
+  ],
+  "blockchain": [
+   "opening: new link #crypto-modern",
+   "pow: new link #distributed/consensus",
+   "fit and practice: items moved; E213 checkpoint answer already in the unit start"
+  ]
+ },
+ "questions": [],
+ "not_run": [
+  "The second reader of Task 4.4 ran. The last reading, after the corrections, reported PASS.",
+  "test/blocks.py was not run: no example output changed.",
+  "test/links.py, npm test and the browser reader were not run.",
+  "The PKI lab, the TLS lab and the IPsec configuration were not run on this Mac."
+ ],
+ "splits": []
+}

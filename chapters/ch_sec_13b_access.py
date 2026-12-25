@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('The login has worked, and the system knows who you are. What may you do now? That is **authorisation**, the question that programs forget most often. This chapter begins with access that you hand to somebody else: OAuth, signed tokens and the address they are sent to. Then it asks whether a record is really yours, and ends with the session that keeps you logged in and with the ways to steal it.'),
+    P('[Authentication](#sec-identity) left the system knowing who you are. What may you do now? That is **authorisation**, the question that programs forget most often. This chapter begins with access that you hand to somebody else: OAuth, signed tokens and the address they are sent to. Then it asks whether a record is really yours, and ends with the session that keeps you logged in and with the ways to steal it.'),
     H2('“Log in with …”: OAuth and OpenID Connect', 'oauth'),
     P('A photo printing site wants your pictures from another service. The bad old way was to give it your password. **OAuth 2** gives it a limited, revocable permission instead. **OpenID Connect** adds a signed statement about who you are, which is what “Log in with …” buttons use. The same flow stands in [Web APIs](#apis/auth) as seen by the application. Here you follow it message by message.'),
     SEQ('Logging in with another service', [('You', 'and your browser'), ('Photo printer', 'the application'), ('Account service', 'knows your password')], [
@@ -137,7 +137,7 @@ blocks = [
     P('''The newest holder of such tokens is not a person. An **AI agent** reads your mail or changes your calendar with whatever rights you gave it, and a text it reads on the way can talk it into something else. [AI Agents](#ai-agents/environment) shows how to limit its tools,
     and [AI Security](#ai-security/trifecta) which combination of rights is the dangerous one.'''),
 
-    H2('And is it yours?', 'authorisation'),
+    H2('Authorisation: and is it yours?', 'authorisation'),
     P('Dana is logged in, really is Dana, and asks for invoice 1043. The program checks the login and returns the invoice, which belongs to somebody else. This is **broken access control**, number one on the OWASP list since 2021. No library prevents it, because only you know whose invoice it is.'),
     TABLE(['Model', 'A rule looks like', 'Good for'], [
         ['Roles (RBAC)', '“support may read orders”', 'most companies, a dozen roles'],
@@ -205,7 +205,7 @@ blocks = [
        assert out.strip().split("\\n") == ["app-a True", "app-b False"], repr(out)
        '''),
 
-    H2('Staying logged in', 'sessions'),
+    H2('Sessions: staying logged in', 'sessions'),
     UL('Give the session a new ID at login and at every other change of rights, as the section above explains.',
        'Put it into a cookie with `HttpOnly`, `Secure` and `SameSite=Lax`, so that scripts and foreign sites cannot use it. See [Cookies](#cookies).',
        'Short-lived tokens limit the damage of theft. Pair them with a refresh token that can be revoked and is replaced at each use.',
@@ -250,4 +250,12 @@ CHAPTER = chapter('sec-access', 'Authorisation and Sessions',
                            ('session fixation', 'planting a known session identifier before a victim authenticates, then reusing it once they log in through it'),
                            ('session rotation', 'issuing a fresh session identifier whenever privilege changes, such as at login'),
                   ],
-                  part='sec', file='42.055-access.gm')
+                  part='sec', file='42.055-access.gm',
+                  needs=['sec-identity', 'apis', 'cookies'],
+                  summary=[
+                      'Authorisation asks what somebody may do, every time. A login that worked does not make every invoice theirs.',
+                      'OAuth gives another service a limited, revocable permission. PKCE keeps a stolen code useless without the verifier, and the redirect URI must match as a whole.',
+                      'A JWT is readable by all and forgeable by none, if the receiver checks the algorithm, the signature, the issuer, the audience and the expiry.',
+                      'Roles, attributes or relations can decide a permission. Put the check in one place, let the default be no, and test every user against every other user’s record.',
+                      'Session fixation plants a known identifier before login. Issue a new session ID at every change of privilege.',
+                  ])

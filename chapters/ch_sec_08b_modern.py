@@ -1,8 +1,8 @@
 from more import *
 
 blocks = [
-    P('Cryptography used to have one job: keep a message secret between two people. The tools of the last decades do things that sound impossible. Split a key so that any three of five directors can use it and no two can. Add up salaries nobody is allowed to see. Convince a doorman that you know the password without saying it. And, less pleasant, prepare for a machine that would open most of the locks from [Asymmetric Cryptography](#crypto-asymmetric). This chapter lets you try each of them with small numbers.'),
-    H2('The machine that does not exist yet', 'quantum'),
+    P('[Private Messages and Hidden Paths](#sec-privacy) ended with recorded messages that a future quantum computer could open. Cryptography used to have one job: keep a message secret between two people. The tools of the last decades do things that sound impossible. Split a key so that any three of five directors can use it and no two can. Add up salaries nobody is allowed to see. Convince a doorman that you know the password without saying it. And, less pleasant, prepare for a machine that would open most of the locks from [Asymmetric Cryptography](#crypto-asymmetric). This chapter lets you try each of them with small numbers.'),
+    H2('Quantum computers: the machine that does not exist yet', 'quantum'),
     P('RSA, Diffie-Hellman and elliptic curves rest on two problems, factoring and discrete logarithms, that take ordinary computers longer than the age of the universe. In 1994 Peter Shor showed that a large, fault-tolerant **quantum computer** could solve both quickly, at any key size. His trick is to turn “which numbers divide N?” into “after how many steps does this sequence repeat?”. Repetition is something waves are good at finding.'),
     LAB('shor', 'Factor 15 by hand: choose a number, find the length of the repetition, and get the factors with a calculation from school. The quantum part only speeds up the middle step.'),
     RUN('''
@@ -22,7 +22,7 @@ blocks = [
         print(f"{n}: powers of {a} repeat after {period} steps -> {factors}")
     '''),
     P('Today’s quantum computers have some hundreds to a few thousand unreliable building blocks. Breaking RSA-2048 is estimated to need around a million, and the estimates have been falling. Nobody knows the year. The trouble starts earlier, though.'),
-    H2('Recorded today, read in 2035', 'harvest'),
+    H2('Harvest now, decrypt later: recorded today, read in 2035', 'harvest'),
     LAB('harvest', 'Enter how long your data must stay secret and how long your organisation takes to change its systems. For medical records and state secrets the answer is often: you are already late.'),
     P('Whoever records encrypted traffic now can open it later. Key **agreement** is therefore urgent, and it is changing quickly: by the end of 2025 more than half of the human web traffic seen by Cloudflare was already protected this way. **Signatures** are less urgent, because nobody can forge a login in the past. NIST’s transition plan ([IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), final since October 2026) deprecates RSA and elliptic-curve public-key algorithms after 2030 and disallows them after 2035. Any system you build with a long life should therefore be able to swap its algorithms without a redesign.'),
     P('Symmetric encryption and hashes lose much less. Grover’s algorithm only halves the strength of a key ([Cryptography Foundations](#crypto/keylength)), so AES-256 and SHA-256 stay safe, and SHA-384 or SHA-512 leave an even wider margin. The table sums it up.'),
@@ -31,8 +31,8 @@ blocks = [
         ['AES-128', 'weakened in theory, no practical attack in sight', 'prefer AES-256 for long secrets'],
         ['AES-256, SHA-256, HMAC', 'fine', 'nothing'],
     ]),
-    H2('Hide a secret in noise', 'lattice'),
-    P('The replacements rest on another problem. Take a table of random numbers, multiply by a secret, and add a small random error to every result. Without the errors, school algebra finds the secret. With them, nobody knows a fast way, not even with a quantum computer. The problem is called **learning with errors**.'),
+    H2('Learning with errors and ML-KEM: hide a secret in noise', 'lattice'),
+    P('A **lattice** is a regular grid of points. A **basis** is a set of directions that generate that grid. With a good basis the nearest point is easy to find; without one, not even a quantum computer is known to find it. The replacements rest on another problem. Take a table of random numbers, multiply by a secret, and add a small random error to every result. Without the errors, school algebra finds the secret. With them, nobody knows a fast way, not even with a quantum computer. The problem is called **learning with errors**.'),
     LAB('pqc', 'Encrypt a bit. It is buried near zero or near the middle of the circle. Raise the noise until the receiver begins to guess wrong.'),
     RUN('''
     import random
@@ -66,11 +66,11 @@ blocks = [
         ['for comparison', 'X25519 / Ed25519', '', 'elliptic curves', '32 bytes', '32 bytes / 64 bytes'],
     ], 'Post-quantum standards and their sizes'),
     P('Look at the last two columns. ML-KEM and ML-DSA keys and signatures are much larger; SLH-DSA keeps a 32-byte public key and a much larger signature, which is a direct cost in TLS handshakes, certificates and DNSSEC. A backup for ML-KEM, called HQC, was also selected in 2025.'),
-    H2('A key from physics', 'bb84'),
+    H2('Quantum key distribution: a key from physics', 'bb84'),
     P('There is another way, without mathematical assumptions. Send single particles of light. Whoever measures them on the way changes them, and the change can be noticed.'),
     LAB('bb84', 'Exchange a key without a listener and count the errors. Then let Eve measure. She cannot hide.'),
     P('It works, in laboratories and on some special lines. It needs dedicated equipment, limited distances, and you still have to know that you are talking to the right person. For nearly all purposes ML-KEM is the practical answer.'),
-    H2('Three of five', 'sharing'),
+    H2('Secret sharing: three of five', 'sharing'),
     P('Who keeps the master key? One person can be ill, bribed or run over. Five copies are five places to steal it from. **Secret sharing** splits a key into five parts so that any three restore it, and two reveal nothing at all. Not “very little”: nothing.'),
     LAB('shamir', 'Collect two shares and look at the curves that would still fit: one for every possible secret. The third share picks one.'),
     P('The lab shows **Shamir’s secret sharing**, the classic way to do it. It splits a secret into *n* shares so that any *k* of them restore it, and any *k − 1* reveal nothing. It hides the secret as the constant term of a random polynomial of degree *k − 1*, and the shares are points on that polynomial. Here the passphrase of a certificate authority’s key is split for five custodians, with *k* = 3. Putting it together again is the exercise below:'),
@@ -117,7 +117,7 @@ blocks = [
        why='With one share too few, every secret is still equally possible, because a matching polynomial exists for each. That is not “hard to calculate” but “impossible to know”, and no future computer changes it.'),
     P('One weakness remains: at the moment of use the key is whole again, on one computer. **Threshold signatures** avoid even that. Each director signs with their part, and the partial signatures are combined. The key never exists in one place.'),
     LAB('threshsig', 'Choose any coalition that is large enough and get a valid signature. Then try with one person too few.'),
-    H2('Prove it without saying it', 'zk'),
+    H2('Zero-knowledge proofs: prove it without saying it', 'zk'),
     P('How do you show that you know a secret without revealing it? Imagine a round cave with a locked door at the back. You go in, left or right, unseen. A friend shouts from which side you should come out. If you can open the door, you always succeed. If not, you are caught half of the time. After twenty rounds your friend is convinced and has learned nothing about the key. That is a **zero-knowledge proof**.'),
     LAB('schnorr', 'Commit, receive the challenge, answer. Then turn the order round, let the liar see the challenge first, and watch the proof become worthless.'),
     RUN('''
@@ -146,8 +146,8 @@ blocks = [
     print("does not know:", convinced(liar), " single rounds passed:", sum(liar() for _ in range(1000)), "of 1000")
     '''),
     P('Your SSH key and every passkey do something closely related: a signature is such a proof in which the challenge is computed from the message. Newer systems prove whole statements, for example “I am over 18, according to a valid passport”, without showing the birthday or the name.'),
-    H2('Calculate with what you cannot see', 'compute'),
-    P('Three people want to know their average salary, and nobody wants to say theirs. A server is to add up votes without learning any of them. A clinic wants to use a cloud without showing it a patient. There are several ways.'),
+    H2('Homomorphic encryption and multi-party computation: calculate with what you cannot see', 'compute'),
+    P('Three people want to know their average salary, and nobody wants to say theirs. A server is to add up votes without learning any of them. A clinic wants to use a cloud without showing it a patient. There are several ways. **Paillier** encryption lets a server add sealed numbers. **Oblivious transfer** lets you take one of two secrets without the sender learning which. A **garbled circuit** is a table of locked boxes of which exactly one opens, so two people can compute a function of two private inputs.'),
     LAB('paillier', 'Multiply two sealed envelopes, and the result contains the **sum** of what was inside. The server that did it knows neither.'),
     LAB('ot', 'The strangest building block: the sender offers two secrets, you take one, and the sender never finds out which.'),
     LAB('garbled', 'Two people compute a function of two private inputs with a table of locked boxes, of which exactly one opens.'),
@@ -174,7 +174,7 @@ blocks = [
     print("average:", round(sum(sums) % M / 3))
     '''),
     P('That is multi-party computation in its simplest form, and you can do it with paper slips. It protects against curious participants. It does not protect against two who compare notes about the third.'),
-    H2('Dice nobody can load', 'vrf'),
+    H2('Verifiable random functions: dice nobody can load', 'vrf'),
     P('A lottery on the internet: how can the organiser prove that the winning number was not chosen by hand? With a **verifiable random function** the number follows from a public input and a secret key. Nobody can predict it, and afterwards anybody can check it.'),
     LAB('vrf', 'Draw, check the proof, then try to announce another number for the same input.'),
     H2('Use it, do not build it', 'advice'),
@@ -214,7 +214,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('crypto-modern', 'Modern Cryptography: Post-Quantum, Shares and Proofs',
-                  'Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.', 'blockchain', 105,
+                  'Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.', 'sec-privacy', 105,
                   ['Explain what a quantum computer breaks, what it does not, and which standards replace the broken methods', 'Hide a bit in noise and find it again', 'Split a secret so that any k of n people can use it', 'Run a zero-knowledge proof and a joint calculation'],
                   blocks, [('post-quantum cryptography', 'methods believed to resist quantum computers and run on ordinary ones'),
                            ('learning with errors', 'finding a secret from equations that are all slightly wrong'),
@@ -226,4 +226,12 @@ CHAPTER = chapter('crypto-modern', 'Modern Cryptography: Post-Quantum, Shares an
                            ('threshold signature', 'a signature made by several key holders without assembling the key'),
                            ('zero-knowledge proof', 'convincing somebody of a statement without revealing why it is true'),
                            ('multi-party computation', 'computing a result together while every input stays private')],
-                  part='sec', file='41.09-modern.gm')
+                  part='sec', file='41.09-modern.gm',
+                  needs=['crypto-asymmetric', 'crypto-signatures', 'crypto-symmetric'],
+                  summary=[
+                      'A large quantum computer would break RSA, Diffie-Hellman and elliptic curves. AES-256 and SHA-256 stay safe, because Grover only halves the strength of a key.',
+                      'A lattice is a regular grid of points. ML-KEM hides a secret in noise on such a grid. Hybrid key exchange uses it together with a classical curve, and both have to be broken.',
+                      'Secret sharing splits a key so that any k of n shares restore it and fewer reveal nothing. A threshold signature never assembles the key in one place.',
+                      'A zero-knowledge proof convinces a listener without revealing why the statement is true.',
+                      'Paillier encryption, oblivious transfer and a garbled circuit let people calculate with values they cannot see. Multi-party computation does the same with shares.',
+                  ])

@@ -1065,7 +1065,7 @@ thinking-ex-plan-before-you-code,exercise,thinking/practice,thinking/practice,ch
 merge conflict,term,github,github,changed,"Git with a capital"
 data structure,term,thinking,thinking,changed,British spelling
 c25747da35a9,lab,setup,setup,merged,"Same picture; the caption says ""practise"", and the picture names the 80 minutes of the chapter (Phase 4)"
-759a15d6900d,table,welcome/needs,welcome/needs,merged,"Same table; the hours follow the study times of Phase 4, and wave 2 changed them from 250 to 255 (tools/add_v3_updates.py)"
+759a15d6900d,table,welcome/needs,welcome/needs,merged,"Same table; the hours follow the study times of Phase 4. Wave 5 changed them from 260 to 255 (tools/add_v3_updates.py)"
 d74861cbcf9d,code,files/find,files/find,merged,"Same transcript; E370: the lab has the folder sec, so two of the listings show its files"
 b2598924dbcb,code,files/recipes,files/recipes,merged,"Same transcript; E370: 21 files with the folder sec, not 14"
 e4fd66fe4741,code,files/practice,files/practice,merged,"Same commands without head -20; E410: it cut off the last of the 21 files"
@@ -1153,7 +1153,7 @@ d0af18d50031,code,ai-mcp/by-hand,ai-mcp/by-hand,merged,tools/call for an unknown
 ba96b24b891c,table,crypto/entropy,crypto/entropy,merged,The TRNG row now distinguishes RDSEED from RDRAND.
 a52cec21f2b1,code,crypto-classical/vigenere,crypto-classical/vigenere,merged,The caption now says the key letter is beneath the plaintext.
 8e72de4f3d4a,code,crypto-asymmetric/ecc,crypto-asymmetric/ecc,merged,The curve run now prints 18 points plus infinity.
-58ba28a015ee,table,blockchain/pow,blockchain/pow,merged,The proof-of-work row now says nodes follow the valid chain with the most accumulated work.
+58ba28a015ee,table,blockchain/pow,blockchain/pow,merged,"The proof-of-work row says nodes follow the valid chain with the most accumulated work. Wave 5: PBFT and Tendermint vote among a known set of validators, and Raft is named as the crash-fault algorithm from Distributed Systems"
 8d4bde5b753e,code,netsec/ids,netsec/ids,merged,"The Suricata rule now matches SYN packets with flags:S,12."
 1faec1040f77,table,tls/attacks,tls/attacks,merged,The attacks table now separates CRIME from BREACH and says DROWN did not reveal the private key.
 ecbc8d0be6ce,code,ipsec/sa,ipsec/sa,merged,The two example SPIs are swapped so each direction matches the text.
@@ -1175,7 +1175,7 @@ cb8c4126fd21,code,hack-osint/leaks,hack-osint/leaks,merged,The scan command is n
 fe76411ae2a5,code,hack-dns/axfr,hack-dns/axfr,merged,mail.lab.test. is now an A record for 192.0.2.20.
 53f47c1f0a18,table,hack-physical/usb,hack-physical/usb,merged,The USB table now includes accessory approval on a Mac laptop with Apple silicon.
 dbcf4a51b105,table,hack-physical/boot,hack-physical/boot,merged,The boot table now says a firmware password does not stop someone reading an unencrypted drive elsewhere.
-0fd120a8a0e7,table,sec-identity/mfa,sec-identity/mfa,merged,The passkey row now says a passkey is bound to an RP ID.
+0fd120a8a0e7,table,sec-identity/mfa,sec-identity/mfa,merged,"The passkey row says a passkey is bound to an RP ID. Wave 5: an RP ID is the site name the credential belongs to"
 6e2767602da4,code,sec-identity/recovery,sec-identity/recovery,merged,The token run now says the printed bits come from the characters in the string.
 5454fe9a0d8a,code,hack-ssh/real,hack-ssh/real,merged,"The log command now uses process BEGINSWITH sshd, which also matches sshd-session. The same command stands in hack-blue/real."
 05576aab0054,code,hack-web/api,hack-web/api,merged,The product requests now use /api/Products/.
@@ -1269,7 +1269,7 @@ phishing-resistant mfa,term,sec-identity,sec-identity,changed,The glossary now s
 1d1cc3668eed,code,capture/real,wireshark/real,merged,"E351: the plain-HTTP request is now curl to http://toscrape.com/, because rule 8 allows that site and a local fallback"
 web-intro-ex-slow-wi-fi-or-slow-server,exercise,web-intro/practice,web-intro/practice,changed,"E143: the solution no longer calls the waiting segment TTFB. TTFB runs from the start of the request until the first byte."
 a837b8f0825b,code,devtools/network,devtools/network,merged,"E143: the waiting phase is no longer labelled TTFB"
-d3cb37bcc8fa,table,netsec/matrix,netsec/matrix,merged,"E217: rows added for DNS amplification and hash length extension"
+d3cb37bcc8fa,table,netsec/matrix,netsec/matrix,merged,"E217: rows added for DNS amplification and hash length extension. Wave 5: later chapters are marked later, and MAC flooding says the switch fills its address table with invented hardware addresses"
 025ef8ce9aa1,table,hack-osint/questions,hack-osint/questions,merged,"E258: the tools cell now says curl -I is a request to the target"
 hack-dns-ex-tunnel,exercise,hack-dns/tunnel,hack-dns/tunnel,changed,"E016: the starter now has the full log, including the seven tunnel queries and the repeated telemetry name"
 hack-identity-ex-mfa,exercise,hack-identity/mfa,sec-identity/mfa,changed,"E265: push does not fully resist real-time phishing, so that pair is False"
@@ -1288,3 +1288,29 @@ e78088168c81,table,react/identity,react/identity,merged,"Same table; unmount is 
 afc504f87483,table,distributed/fallacies,distributed/fallacies,merged,"Same table; British spelling of time-out"
 servers-ex-symptom-to-layer,exercise,servers/journey,servers/journey,changed,"British spelling of time-out, and the solution says the Let's Encrypt files come from a public certificate authority"
 8eb125261df8,code,servers/real,servers/real,merged,"Gotti, 24 December 2026: servers/real now runs python3 -m http.server 8000 --bind 127.0.0.1 (E414)"
+80dad7d8435d,table,ai-train/when,ai-train/when,merged,Same table; the few-shot row says structured output and few-shot examples come later
+c4a9142b5e3f,lab,ai-mcp/messages,ai-mcp/messages,merged,"Same lab; JSON Schema is a description of which JSON values are allowed, and Structured output is its home"
+779e698c457c,table,ai-security/output,ai-security/output,merged,Same table; a content security policy is named as a later header explained in Web Security
+6864efbd712a,table,crypto-collisions/history,crypto-collisions/history,merged,Same table; an intermediate CA and the web of trust are explained in the cells
+104638a1a6f0,table,crypto-signatures/real-world,crypto-signatures/real-world,merged,Same table; a transparency log is a public append-only record of issued signatures or certificates
+58a1da621f73,table,crypto-pki/hardware,crypto-pki/hardware,merged,"Same table; measured boot, attestation, passkeys and FIDO2 are explained in the cells. A synced passkey is copied, encrypted, to the person's other devices"
+662397339c33,table,tls/suites,tls/suites,merged,"Same table; export-grade suites are suites with deliberately small keys, left in for old export rules"
+0c441241dbe4,table,tls/beyond,tls/beyond,merged,Same table; SAE and 802.1X are explained in the Wi-Fi row
+78580d1ac2d3,table,ipsec/auth,ipsec/auth,merged,Same table; a RADIUS server is a service that checks a user's login
+32d8271bfd07,table,blockchain/attacks,blockchain/attacks,merged,Same table; a SIM swap takes over a phone number so a login code arrives at the attacker
+e52e9ed63dfd,table,sec-threat/principles,sec-threat/principles,merged,"Same table; the second factor is a second kind of proof, such as a code from a phone"
+f6c060aadad6,table,netsec/model,netsec/model,merged,"Same table; dynamic ARP inspection, DHCP snooping and SYN cookies are explained in the cells"
+d011dae3898c,table,netsec/model,netsec/model,merged,"Same table; uRPF, port security and DHCP snooping are explained in the cells"
+f01114f5b10c,code,netsec/ids,netsec/ids,merged,Same drawing; SIEM is a system that collects events from many machines
+2e552f1b02c1,lab,sec-memory/rop,sec-memory/rop,merged,Same lab; a shell is a program that reads commands and runs them
+db0147a5fdfb,table,sec-sandbox/need,sec-sandbox/need,merged,Same table; namespaces are the walls a container is made of
+7394fa3946a3,table,sec-sandbox/containers,sec-sandbox/containers,merged,Same table; a fork bomb is a program that starts copies of itself until the machine stops
+a872ad070ca1,table,sec-supply/less,sec-supply/less,merged,"Same table; a scope is a named group of packages, such as @acme"
+056e04165ebb,table,sec-files/wild,sec-files/wild,merged,Same table; a macro is a small program stored in the document
+56ef0064f92a,code,sec-detect/ids,sec-detect/ids,merged,Same drawing; a named pipe is a named channel two programs use to talk
+crypto-ex-constraints,exercise,crypto/overhead,crypto/practice,changed,"HSM, KMS and envelope encryption are explained, with links to Symmetric Encryption and Digital Certificates and PKI; the task is the same"
+blockchain-ex-right-tool,exercise,blockchain/fit,blockchain/practice,changed,British spelling of artefact; the task and the solution are the same
+netsec-ex-match-controls,exercise,netsec/matrix,netsec/practice,changed,Device posture and MFA are explained in the solution; the incidents and the controls are the same
+canonicalization,term,crypto-signatures,crypto-signatures,merged,"British spelling: the glossary entry is now canonicalisation, with the same definition"
+62c3e11cf499,table,crypto-pki/trust,crypto-pki/trust,merged,"Same table; the blockchain row says an older Bitcoin address is a hash of the key, and a Taproot address contains the public key"
+64b9e6cecdd6,table,blockchain/what,blockchain/what,merged,"Same table; addresses name the Taproot exception, and consensus follows the valid chain with the most accumulated work, or a finalised chain"

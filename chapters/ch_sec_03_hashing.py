@@ -4,8 +4,7 @@ from lib import *
 # The hash, password and HMAC sections, and the SHA-256 exercise (same id), moved here from the old single crypto chapter.
 
 blocks = [
-    P('''A **hash function** is the one cryptographic tool that needs no key at all, and it is everywhere: it fingerprints downloads, protects stored passwords, links the blocks of a blockchain, sits inside digital signatures, and gives HMAC, HKDF
-    and TLS their strength. This chapter starts with what a hash must promise and how it can fail (collisions, the birthday bound, length extension), shows why a *fast* hash is the wrong tool for passwords and what to use instead (salts, key stretching, Argon2id), and then adds a key to get a **MAC**,
+    P('''[Classical Ciphers](#crypto-classical) hid a message with a key. A **hash function** is the one cryptographic tool that needs no key at all, and it is everywhere: it fingerprints downloads, protects stored passwords, links the blocks of a blockchain, sits inside digital signatures, and gives HMAC, **HKDF** (a function that turns one secret into several keys) and TLS their strength. This chapter starts with what a hash must promise and how it can fail (collisions, the birthday bound, length extension), shows why a *fast* hash is the wrong tool for passwords and what to use instead (salts, key stretching, Argon2id), and then adds a key to get a **MAC**,
     which proves a message came from someone who holds a secret.'''),
 
     H2('What a hash function must do', 'properties'),
@@ -21,8 +20,8 @@ blocks = [
     128 bits of collision resistance (safe), but a 128-bit hash like MD5 gives at best 64 bits, which is within reach of a determined attacker even if the function had no other flaws.'''),
     P('''Hashing is not encryption: there is no key and no way to run it backwards, so you cannot "decrypt" a hash. You can only **guess** inputs and compare. That distinction drives the password half of this chapter: an attacker with a stolen hash is not decrypting anything, only guessing very fast.'''),
 
-    H2('Hashes: fingerprints for data', 'hashes'),
-    P('''Any change to the input, even a single bit, changes about half of the output bits. This **avalanche effect** is what makes a hash a reliable fingerprint:'''),
+    H2('Hash functions in use: SHA-256, broken hashes and length extension', 'hashes'),
+    P('''The previous section named the avalanche effect: any change to the input, even a single bit, changes about half of the output bits. That is what makes a hash a reliable fingerprint:'''),
     RUN('''
     import hashlib
 
@@ -96,6 +95,7 @@ blocks = [
                 ▲            ▲            ▲
              block 1      block 2      block 3 + padding (which includes the message length)
     '''),
+    P('''The **IV** in that picture is the hash's starting state: a fixed public value, not a secret key.'''),
     P('''Because the digest is the whole internal state, anyone who knows `SHA-256(secret ‖ message)` and the length of the secret can *continue* hashing from that state and compute `SHA-256(secret ‖ message ‖ padding ‖ extra)` **without knowing the secret**. This is a **length-extension attack**,
     and it is why `sha256(key + message)` is **not** a MAC. Two ways around it: use **HMAC**, which nests two hashes so the state is never exposed (below), or use a hash that has no such weakness (SHA-3, BLAKE2, or truncated SHA-512/256). If you ever see a signature scheme written as `hash(secret + data)`,
     treat it as a bug: a number of real web APIs have been forged this way.'''),
@@ -111,6 +111,8 @@ blocks = [
         ['**Certificate fingerprints**', '`openssl x509 -fingerprint -sha256` identifies a certificate', 'collision resistance'],
         ['**Threat intelligence**', 'hashes of known-bad files shared as indicators', 'preimage resistance; also why malware authors recompile to change the hash'],
     ], 'Where hashes show up'),
+    P('''A **Merkle tree** summarises many records by hashing them in pairs, then hashing those hashes, until one root remains. [The blockchain chapter](#blockchain) builds one.'''),
+    P('''`openssl dgst` hashes a file or standard input with a chosen algorithm, and with `-hmac` it computes an HMAC. The card below is the reference.'''),
     CMD('openssl dgst', 'sec-crypto', 'brew:openssl@3', 'Hash a file or standard input with a chosen algorithm, or compute an HMAC.',
         'openssl dgst -sha256 FILE\nopenssl dgst -sha256 -hmac KEY FILE\nopenssl dgst -sha3-256 -binary FILE | xxd -p',
         ['`openssl dgst` computes digests with any algorithm OpenSSL supports. It prints `SHA2-256(file)= hex…`, a slightly different format from `shasum`, so scripts should parse the hex string and not the whole line.',
@@ -198,7 +200,7 @@ blocks = [
         print(f"  {u:6} {h[:16]}…  cracked by the same lookup table: {lookup.get(h, '-')}")
     print("  alice and bob have the same hash:", salted["alice"] == salted["bob"])
     '''),
-    P('''The salted version still falls to an attacker who guesses passwords one user at a time, which is why the second ingredient is **slowness**. A **pepper** is an extra secret, the same for every user, kept *outside* the database (in application configuration, a secret manager or an HSM) and mixed in with an HMAC, so a stolen database alone is not enough to start guessing. It is a useful
+    P('''The salted version still falls to an attacker who guesses passwords one user at a time, which is why the second ingredient is **slowness**. A **pepper** is an extra secret, the same for every user, kept *outside* the database (in application configuration, a secret manager or an **HSM**, a hardware security module) and mixed in with an HMAC, so a stolen database alone is not enough to start guessing. It is a useful
     extra layer, not a replacement for a salt and a slow hash.'''),
     P('''Argon2id, scrypt, bcrypt and PBKDF2 do **key stretching**: they turn a short, guessable password into a hash that costs the attacker real time and (for the memory-hard ones) real memory *per guess*, which wrecks the economics of GPUs and custom chips. Tune the cost so one login takes roughly 100 to 500 ms on your server, and raise it as hardware gets faster.
     Because the parameters are part of the result, store them with it; the standard layout does:'''),
@@ -311,6 +313,10 @@ blocks = [
     P('''A MAC proves the sender knew the key and that the message is intact, but it does **not** prove *which* of two key-holders sent it (both can compute it) and it does not stop **replay**: a valid message is valid every time it is sent again. Replay needs a timestamp or counter *inside* the authenticated data.
     The asymmetric version, where only one party can produce the tag and anyone can check it, is a **digital signature**, covered in [the signatures chapter](#crypto-signatures).'''),
 
+]
+
+blocks += [
+    H2('Practice', 'practice'),
     EX('crypto-ex-sha256-in-the-browser', 'SHA-256 in the browser', 'js',
        '''Write `async function sha256hex(text)` that returns the SHA-256 digest of the UTF-8 bytes of `text` as a lowercase hex string,
        using `crypto.subtle.digest`. Inside an `async` function `main`, print the digest of `hello` and call `main()`.''',
@@ -346,7 +352,6 @@ blocks = [
        assert((await sha256hex('é')).length === 64, 'Hash the UTF-8 bytes and pad every byte to two hex digits.');
        assert(out.includes('2cf24dba5fb0a30e'), 'Print the digest of hello.');
        '''),
-
     EX('crypto-ex-verify-manifest', 'Write shasum -c', 'py',
        '''A release ships a manifest that maps file names to SHA-256 digests. Write `verify(manifest, files)` that returns a dict mapping each name **in the manifest** to `"OK"` (the file's digest matches), `"FAILED"` (it does not) or `"MISSING"` (the file is not in `files`). Then print one `name: STATUS` line per
        entry, sorted by name, like `shasum -c`.''',
@@ -434,7 +439,6 @@ blocks = [
        assert not verify_webhook(S, body, ts + 1, good, now=ts + 100), "The timestamp is part of what is signed"
        assert verify_webhook(S, body, ts, good, now=ts + 1000, tolerance=2000), "tolerance must be a parameter"
        '''),
-
     CHECK('crypto-ch-hashing-checkpoint', 'Hashing and MACs checkpoint',
           Q('Why is a plain `sha256(password)` a poor way to store passwords?', [('SHA-256 is broken', False), ('It is fast, so stolen hashes can be guessed at billions per second, and without a salt equal passwords share a hash', True), ('Its output is too short', False), ('It cannot handle Unicode', False)],
             'SHA-256 is a fine hash, but password storage needs a per-user salt and a deliberately slow, memory-hard function such as Argon2id, scrypt or bcrypt.'),
@@ -448,9 +452,6 @@ blocks = [
             'The parameters and salt travel with the hash, so verification needs nothing else and you can raise the cost for new passwords without breaking old ones.'),
           Q('You verify a webhook signature with `signature == expected`. What is the problem?', [('Nothing', False), ('The comparison can return early, leaking how much of the tag was right (a timing side channel); use a constant-time compare', True), ('`==` is slower than `compare_digest`', False), ('Strings cannot be compared', False)],
             'An early-exit comparison lets an attacker recover a valid tag byte by byte. `hmac.compare_digest` takes the same time wherever the difference is.')),
-]
-
-blocks += [
     H2("See it for real: hash a file and verify a download", "real"),
     P("Hashes are everywhere in real life: download pages, package managers and `git`. Compute them yourself."),
     SH("echo -n hello | shasum -a 256"),
@@ -467,7 +468,8 @@ blocks += [
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now state the three properties of a cryptographic hash and size a digest with the birthday bound; say why MD5 and SHA-1 are retired and what a length-extension attack is; verify downloads and manifests with SHA-256; store passwords with a salted, memory-hard hash; and build and verify an HMAC, compare tags in constant time and add replay protection to a signed webhook."),
-    P("Next: [Hash Collisions](#crypto-collisions) shows exactly how MD5 and SHA-1 were broken, and how a collision becomes two files with one digest. After it, [Symmetric Encryption](#crypto-symmetric) adds what a hash cannot do, keeping data secret under a shared key: DES to AES to ChaCha20, the modes of operation, and why the default today is authenticated encryption, a cipher and a MAC used together. The same HMAC you built here verified signed webhooks in [Web APIs](#apis)."),
+    P("The same HMAC you built here verified signed webhooks in [Web APIs](#apis)."),
+    P("Next: [Hash Collisions](#crypto-collisions) shows exactly how MD5 and SHA-1 were broken, and how a collision becomes two files with one digest. After it, [Symmetric Encryption](#crypto-symmetric) adds what a hash cannot do, keeping data secret under a shared key: DES to AES to ChaCha20, the modes of operation, and why the default today is authenticated encryption, a cipher and a MAC used together."),
 ]
 
 terms = [
@@ -495,4 +497,11 @@ CHAPTER = chapter('crypto-hashing', 'Hashing and MACs',
                    'Say why MD5 and SHA-1 are retired, what a length-extension attack is and why HMAC avoids it',
                    'Verify downloads and manifests with SHA-256, and store passwords with a salted, memory-hard hash with sensible parameters',
                    'Build and verify an HMAC, compare tags in constant time, and add replay protection to a signed webhook'],
-                  blocks, terms, part='sec', file='41.03-hashing.gm')
+                  blocks, terms, part='sec', file='41.03-hashing.gm',
+                  needs=['crypto', 'apis', 'py-modules'],
+                  summary=[
+                      'A hash maps any input to a fixed-size digest. Preimage, second-preimage and collision resistance are the three promises, and collisions cost only about 2 to the power n/2 work.',
+                      'MD5 and SHA-1 are retired because collisions can be found. Length extension lets an attacker continue a Merkle–Damgård hash from a known digest; HMAC avoids that trap.',
+                      'A fast hash is the wrong tool for passwords. Store a salt and a slow, memory-hard hash such as Argon2id.',
+                      'A MAC proves the message came from someone who holds the key and was not changed. Compare tags in constant time, and put a timestamp in the signed data to stop replay.',
+                  ])
