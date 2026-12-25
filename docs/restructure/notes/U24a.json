@@ -89,7 +89,7 @@
    "opening: new link #hack-blue and new number Two, the two Web Studio chapters that now stand first",
    "map: missing 120 and new 90 are E285, already in the unit start. New before is the triage sentence",
    "report: new link #wltest/report",
-   "tool: checkpoint moved to practice. New links #httpclient and #httpclient-explore. Bytes, Containers and Local API cells now match the project chapters. E284 is cited in the second-reader answers",
+   "tool: checkpoint moved to practice. New links #httpclient and #httpclient-explore. New P01, P03 and P04 are the Bytes projects whose chapters name that panel. Missing P07 is the Containers cell: ch_itp_07_tunnels.py never names the Containers panel or Remote ports. P08, P10 and P11 were removed from cells those chapters do not support",
    "practice is new"
   ],
   "httpclient": [
