@@ -5,12 +5,12 @@ R = data('adapter_reports.json')['reports']
 LS = R[0]['lsusb']
 
 blocks = [
-    P('''You plug in a USB Wi-Fi adapter, capture for a minute and see nothing. Is the network silent, is the adapter on the wrong channel, or can this kernel not capture at all? You can only answer if you know your instrument.
-    This chapter takes one Wi-Fi adapter, an **Alfa AWUS036AXML**, apart from the antenna to the USB plug: what the radio does, how it gets its speed, which channels it can use, how the computer recognises it, and which of the claims on its box can be shown to be true. [Radio from the Ground Up](#rf-physics) covered the waves. [Wi-Fi: 802.11 and Its Security](#wifi) explains the protocol. The [next chapter](#rfdev-stack) follows the same adapter into its firmware and the Linux kernel.'''),
+    P('''[Wi-Fi: 802.11 and Its Security](#wifi) showed what the frames say. You plug in a USB Wi-Fi adapter, capture for a minute and see nothing. Is the network silent, is the adapter on the wrong channel, or can this kernel not capture at all? You can only answer if you know your instrument.
+    This chapter takes one Wi-Fi adapter, an **Alfa AWUS036AXML**, apart from the antenna to the USB plug: what the radio does, how it gets its speed, which channels it can use, how the computer recognises it, and which of the claims on its box can be shown to be true. [Radio from the Ground Up](#rf-physics) covered the waves. The previous chapter explains the protocol. The next chapter, [Firmware, Drivers and the Kernel](#rfdev-stack), follows the same adapter into its firmware and the Linux kernel.'''),
     permission(),
     no_hardware('The adapter reports below are written in the shape of real tool output.'),
 
-    H2('How sure is each fact?', 'evidence'),
+    H2('Evidence labels: how sure is each fact?', 'evidence'),
     P('''You know the labels [DS], [VM], [CR] and [LD] from [Radio from the Ground Up](#rf-physics). Here they decide what you may claim about this adapter. The sources were read in December 2026. A [DS] line can go in a report with its source. A [CR] or [LD] line needs your own test first.'''),
     TABLE(['Fact about the AWUS036AXML', 'Evidence'], [
         ['MediaTek MT7921AUN chip; 802.11a/b/g/n/ac/ax, two streams; Bluetooth 5.2', '[DS] Alfa product page'],
@@ -42,9 +42,9 @@ blocks = [
         ['Microcontroller and firmware', 'scanning, power saving, rate choice, talking to the driver', 'wrong or missing firmware; a crash that needs a reset'],
         ['USB', 'move frames and commands to the computer', 'a slow port, a bad cable, too little power'],
     ], 'Seven places where a frame can be lost before your software sees it'),
-    P('''Compare that with the [SDR](#sdr-basics) you have met, where only the first three rows are hardware. Here **five of the seven are out of your reach**. That is the price of a finished product, and it is the reason to be careful with the sentence “the adapter received nothing”.'''),
+    P('''Compare that with the [SDR](#sdr-basics) you have already met, where only the first three rows are hardware. Here **five of the seven are out of your reach**. That is the price of a finished product, and it is the reason to be careful with the sentence “the adapter received nothing”.'''),
 
-    H2('How Wi-Fi 6 gets its speed', 'phy'),
+    H2('OFDM and link rates: how Wi-Fi 6 gets its speed', 'phy'),
     P('''“802.11ax, two streams, 80 MHz” is a formula in disguise. Take it apart, and every speed on the box can be checked.
     Wi-Fi does not send one fast signal. It splits the channel into many narrow **subcarriers** and sends a slow stream on each, at the same time. This is **OFDM**. Slow streams are easy to protect from multipath: each symbol is long, and a short pause, the **guard interval**, lets the echoes die away before the next one. Wi-Fi 6 made the subcarriers four times narrower (78.125 kHz) and the symbols four times longer (12.8 µs) than Wi-Fi 5.'''),
     ASCII('''
@@ -87,7 +87,7 @@ blocks = [
     P('''The three best cases add up to about 2975, which rounds to 3000 rather well. That is our arithmetic, not a statement by Alfa, but it is how such numbers are usually made. A client uses **one band at a time**, so the sum describes no connection that you can have. Then subtract headers, pauses, acknowledgements and the other direction, and real transfers reach perhaps 60 to 70 per cent of the link rate. Alfa’s own remark that 800 to 1200 Mbps is more usual [DS] fits this well.'''),
     CALLOUT('why', 'Why an analyst should care about MCS', 'A sniffer must decode a frame with *its own* antenna at *its own* position. If a laptop and an access point one metre apart talk at MCS 11 and you sit two rooms away, you hear that they talk and fail to decode what they say. Beacons and handshakes are sent at slow, robust rates, so you still see those. **A capture with every beacon and hardly any data is normal**, and it does not mean that nobody is using the network.'),
     H3('Sharing a channel between several clients', 'ofdma'),
-    P('''Older Wi-Fi gave the whole channel to one station at a time, even for a 60-byte message. Wi-Fi 6 can divide one transmission between several stations. This is **OFDMA**, and each piece is a **resource unit** (RU):'''),
+    P('''Older Wi-Fi gave the whole channel to one station at a time, even for a 60-byte message. A **station** here is a client device on the network. Wi-Fi 6 can divide one transmission between several stations. This is **OFDMA**, and each piece is a **resource unit** (RU):'''),
     TABLE(['RU size (subcarriers)', 'Of which carry data', 'Fit in 20 MHz', 'Good for'], [
         ['26', '24', '9', 'sensors, voice, short messages'],
         ['52', '48', '4', 'small web requests'],
@@ -110,7 +110,7 @@ blocks = [
             print(f"band {band}  channel {channel:3} = {centre(band, channel)} MHz")
     '''),
     TABLE(['Band', 'Width per channel here', 'What is special'], [
-        ['2.4 GHz', '20 or 40 MHz [DS]', 'long range; only three channels that do not overlap; shared with Bluetooth, Zigbee and microwave ovens'],
+        ['2.4 GHz', '20 or 40 MHz [DS]', 'long range; only three channels that do not overlap, as [Wi-Fi](#wifi/air) explains; shared with Bluetooth, Zigbee and microwave ovens'],
         ['5 GHz', '20, 40 or 80 MHz [DS]', 'much more room; some channels are shared with radar and need **DFS**: listen first, and leave if radar appears'],
         ['6 GHz', '20, 40 or 80 MHz [DS]', 'the newest and cleanest; WPA3 is mandatory; strict power rules; often switched off by [the country table](#rfdev-alfa/regdomain)'],
     ], 'Three bands with three characters'),
@@ -124,7 +124,7 @@ blocks = [
     CALLOUT('gotcha', '“Long range” adapters hear further than they can speak', 'A better antenna improves both directions. A stronger amplifier improves only one. The access point must also hear *you*, and a phone sends perhaps 15 dBm. When you see somebody else’s access point at −80 dBm, it does not follow that it could hear your adapter. For passive work this does not matter at all: receiving needs no transmit power.'),
 
     H2('From the socket to a network interface', 'stack'),
-    P('''Several pieces of software must cooperate before you see an interface. When something is missing, find the lowest layer that is broken and stop there.'''),
+    P('''Several pieces of software must cooperate before you see an interface. When something is missing, find the lowest layer that is broken and stop there. A **channel context** is how the kernel records which channel a radio is using; [Capture, Monitor Mode and Injection](#rfdev-wifimon/regression) uses that record.'''),
     ASCII('''
       ⟪d:your tools⟫     iw, tcpdump, Wireshark
            │  ⟪d:nl80211⟫
@@ -210,16 +210,16 @@ blocks = [
         ['Computer to device', '1: commands', 'orders to the firmware, and the firmware itself'],
         ['Computer to device', '4 or more: best effort, background, video, voice', 'frames to send, sorted into the four Wi-Fi priority classes'],
     ], 'How mt76 uses USB pipes'),
-    P('''“No guaranteed timing” is the important phrase. A frame that must be answered within 16 millionths of a second cannot wait for a trip over USB to the computer and back. Acknowledgements must therefore be made *inside* the adapter. This is why a mode such as active monitor depends on chip and firmware and cannot simply be added in software.'''),
+    P('''“No guaranteed timing” is the important phrase. A frame that must be answered within 16 millionths of a second cannot wait for a trip over USB to the computer and back. Acknowledgements must therefore be made *inside* the adapter. **Active monitor** is a monitor mode in which the radio also acknowledges frames sent to its own address. That is why such a mode depends on chip and firmware and cannot simply be added in software. [Capture, Monitor Mode and Injection](#rfdev-wifimon/timing) is the home of that timing.'''),
 
-    H2('The port matters', 'port'),
+    H2('USB speed and power: the port matters', 'port'),
     P('''The same plug can hide very different connections, and two numbers decide whether the adapter is comfortable: speed and power.'''),
     TABLE(['Connection', 'Signalling rate', 'Usable, roughly', 'Power at 5 V'], [
         ['USB 2.0 High Speed', '480 Mb/s', 'up to about 350 to 400 Mb/s', '500 mA = 2.5 W'],
         ['USB 3 SuperSpeed', '5 Gb/s', 'up to about 3 Gb/s or more', '900 mA = 4.5 W'],
         ['The adapter needs', '1201 Mb/s at best', '', '**2.7 W maximum** [DS]'],
     ], 'What the port offers and what the adapter wants'),
-    P('''Look at the power column. At full load the adapter may ask for more than a plain USB 2.0 port must supply. An unpowered hub that shares one port between four devices is worse. The symptom is not a polite message. It is a device that vanishes and comes back while transmitting. Check the speed that was really negotiated:'''),
+    P('''Look at the power column. At full load the adapter may ask for more than a plain USB 2.0 port must supply. An unpowered hub that shares one port between four devices is worse. The symptom is not a polite message. It is a device that vanishes and comes back while transmitting. Check the speed that was really negotiated. In the tree below, `If 3` is the interface number:'''),
     SH('''
     lsusb -t                      # look for 480M or 5000M on the adapter's line
     # /:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/4p, 5000M
@@ -227,7 +227,7 @@ blocks = [
     '''),
     CALLOUT('gotcha', 'USB 3 can deafen a 2.4 GHz radio', 'USB 3 signals at 5 Gb/s, and the noise of that signalling is spread around 2.5 GHz, next to the band you are trying to hear. Intel published measurements of this effect. If your 2.4 GHz captures are poor and 5 GHz is fine, move the adapter away from the computer with a good USB extension cable. You may also force it on to a USB 2 cable as an experiment: slower, but quieter.'),
 
-    H2('What the kernel says it can do', 'modes'),
+    H2('Managed, AP, monitor: what the kernel says it can do', 'modes'),
     P('''`iw list` prints the modes the driver offers. **Managed** joins a network, **AP** runs one, and **monitor** receives frames that are not addressed to you. The same adapter gives different answers on different kernels: the community list has monitor from 5.18 and AP from 5.19 [CR].'''),
     WIDGET('rfadapter', reports=R),
     P('''Try *It offers monitor mode* and then *It captures frames in monitor mode* on Linux 6.18. The first is supported by the output. The second is not contradicted, but nothing on the screen shows it either. Most wrong conclusions about adapters come from treating those two as the same claim.'''),
@@ -238,7 +238,7 @@ blocks = [
         gotchas=['A listed mode is a declaration by the driver. It does not prove that frames arrive, or that injection works.'],
         notes=['Read-only. The sample output is shortened and synthetic.'], see=['iw reg get', 'iw set type monitor', 'lsusb'], tags=['wifi', 'monitor', 'alfa', 'rf']),
 
-    H2('The country decides, not the box', 'regdomain'),
+    H2('The regulatory domain: the country decides, not the box', 'regdomain'),
     P('''Radio rules differ by country, so the kernel keeps a **regulatory domain**: a table of allowed channels and power. A channel can be `disabled`, or marked **no-IR** (*no initiating radiation*), which means you may listen but must not transmit until you have heard an access point there. In one user’s report, an adapter that supports 6 GHz still had it disabled under country `DE` [CR].
     So “I found no 6 GHz network” has at least four explanations: the country table, the driver, the antenna’s distance from the access point, or no network. Read the table before you walk around the building. Setting a false country is not a fix: it can make your equipment transmit illegally.'''),
     CMD('iw reg get', 'net-rf', 'Linux', 'Show the regulatory domain in force: allowed frequencies, power and flags.', 'iw reg get',
@@ -404,7 +404,7 @@ On 5.15 the USB layer sees the device, so lsusb works, but the mt7921u driver on
           Q('A channel is marked no-IR. What may you do on it?', [('Nothing at all', False), ('Listen, but not transmit first', True), ('Transmit at half power', False)], 'No initiating radiation: wait until an access point has been heard.')),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('''You can now say which chip you have, how fast it can really go, where it may listen and which modes it declares. Two boxes in the diagram are still closed: the firmware inside the chip and the driver that feeds it. [Firmware, Drivers and the Kernel](#rfdev-stack) opens both.'''),
+    P('''You can now say which chip you have, how fast it can really go, where it may listen and which modes it declares. Two boxes in the diagram are still closed: the firmware inside the chip and the driver that feeds it. Next: [Firmware, Drivers and the Kernel](#rfdev-stack) opens both.'''),
 ]
 
 CHAPTER = chapter('rfdev-alfa', 'Know Your Wi-Fi Adapter: Alfa AWUS036AXML',
@@ -414,4 +414,12 @@ CHAPTER = chapter('rfdev-alfa', 'Know Your Wi-Fi Adapter: Alfa AWUS036AXML',
                   blocks, [('VID:PID', 'the USB vendor and product numbers a device reports'), ('regulatory domain', 'the kernel’s table of channels and power allowed in a country'), ('no-IR', 'a channel flag: listen, but do not transmit until an access point has been heard'),
                            ('nl80211', 'the Linux interface that iw and other tools use to talk to Wi-Fi drivers'), ('mac80211', 'the Linux code that handles 802.11 frames for many Wi-Fi drivers'), ('firmware blob', 'a program file the driver loads into a chip when it starts'), ('OFDM', 'sending many slow streams side by side on narrow subcarriers'), ('MCS', 'modulation and coding scheme: a number that fixes bits per subcarrier and error correction'), ('spatial stream', 'one of several independent signals sent at once from different antennas'), ('resource unit', 'a group of subcarriers given to one station in Wi-Fi 6'),
                            ('primary channel', 'the 20 MHz piece of a wide channel that carries beacons'), ('DFS', 'dynamic frequency selection: leaving a 5 GHz channel when radar is heard'), ('enumeration (USB)', 'the questions a computer asks a new USB device'), ('endpoint (USB)', 'a one-way data pipe in a USB device'), ('composite device', 'one USB device with several interfaces, each with its own driver')],
-                  part='rf', file='92a-rfdev-alfa.gm', level='core')
+                  part='rf', file='92a-rfdev-alfa.gm', level='intermediate',
+                  needs=['rf-physics', 'wifi', 'formats'],
+                  summary=[
+                      'An empty capture can mean a silent network, the wrong channel, or a kernel that cannot capture. You can only tell those apart if you know the adapter.',
+                      'The USB ID names the chip family, not the product on the label. A line in lsusb proves little, because every computer can interview every USB device.',
+                      'The best single link of this adapter is 1201 Mb/s. The 3000 Mbps on the box adds bands that a client cannot use at once.',
+                      'The kernel declares modes and a regulatory domain. A listed mode is a claim. Country rules decide which channels you may use.',
+                      'Evidence labels say how sure a hardware claim is. A declaration still needs your own test.',
+                  ])

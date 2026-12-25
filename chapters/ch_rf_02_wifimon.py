@@ -6,7 +6,7 @@ C = 'wifi-beacons'
 CAP24 = pcap_bytes(C)[:24].hex()
 
 blocks = [
-    P('''“Supports monitor mode and injection” is printed on many adapter boxes. It sounds like a property of the hardware. For the adapter that you [took apart](#rfdev-alfa) the answer has changed from one Linux release to another while the hardware stayed the same.
+    P('''[Firmware, Drivers and the Kernel](#rfdev-stack) left the adapter running, the interface in place, and a claim that it supports monitor mode. “Supports monitor mode and injection” is printed on many adapter boxes. It sounds like a property of the hardware. For the adapter that you [took apart](#rfdev-alfa) the answer has changed from one Linux release to another while the hardware stayed the same.
     In this chapter you read a small capture as an instrument reading, first with tools and then byte by byte. You take apart the Radiotap header and the tags of a beacon, work out how much a hopping receiver must miss, and learn how to test a capability without claiming more than you saw. The frames themselves were introduced in [Wi-Fi: 802.11 and Its Security](#wifi).'''),
     permission('**Injection transmits.** Deauthentication, jamming and injection against networks you do not own can break interception, computer-misuse and interference laws. This course gives no injection steps. Test injection only on your own equipment, in a shielded or isolated room, within your country’s radio rules.'),
     no_hardware('The capture has six beacons and is small enough to read completely.'),
@@ -17,7 +17,7 @@ blocks = [
         ['**Monitor**', 'every frame the radio can decode on its channel', 'nothing, if you only capture'],
         ['**Active monitor**', 'as monitor', 'the radio also acknowledges frames sent to its address'],
     ], 'What each mode means'),
-    P('''**Injection** is separate again: a program hands the kernel a complete 802.11 frame to transmit. Four different questions follow. Is the mode offered? Do frames arrive? Does an injected frame leave? Does the radio acknowledge? One “yes” does not answer the others. This adapter declares active monitor, and the author of `hcxdumptool` warns against trusting that declaration [CR].'''),
+    P('''**Injection** is separate again: a program hands the kernel a complete 802.11 frame to transmit. Four different questions follow. Is the mode offered? Do frames arrive? Does an injected frame leave? Does the radio acknowledge? One “yes” does not answer the others. This adapter declares active monitor, and the author of `hcxdumptool`, a Wi-Fi capture tool, warns against trusting that declaration [CR]. The card for that inventory command comes later in this chapter.'''),
 
     H3('Why acknowledgements cannot wait for you', 'timing'),
     P('''The last row of the table needs explaining, because it is the reason that “monitor” and “active monitor” are two features and not one. When a Wi-Fi station receives a frame addressed to it, it must answer with an acknowledgement after a pause called **SIFS**: 10 µs at 2.4 GHz and 16 µs at 5 and 6 GHz. If the answer is late, the sender assumes a loss and repeats the frame.'''),
@@ -83,7 +83,7 @@ blocks = [
         ['11', 'Antenna', '1', '1', 'which antenna; 0 is the first'],
         ['14', 'RX flags', '2', '2', 'reception problems'],
         ['19', 'MCS', '3', '1', 'rate information for 802.11n'],
-        ['20', 'A-MPDU status', '8', '4', 'this frame was part of an aggregate'],
+        ['20', 'A-MPDU status', '8', '4', 'this frame was part of an aggregate: several frames sent as one transmission'],
         ['21', 'VHT', '12', '2', 'rate information for 802.11ac'],
         ['23', 'HE', '12', '2', 'rate information for 802.11ax'],
         ['31', '(another word follows)', '', '', 'the present flags continue for 32 more bits'],
@@ -173,7 +173,7 @@ blocks = [
     ''', sample=False),
     P('''The first column is the SSID in hex, as some versions of tshark print it, because an SSID is allowed to hold any 32 bytes and not only text. `4c 61 62 4e 65 74 2d 35` is `LabNet-5`. The second column lists the login types: 2 is PSK and 8 is SAE.'''),
 
-    H2('Ignore what is not yours', 'scope'),
+    H2('Scope: ignore what is not yours', 'scope'),
     P('''Packet 4 is `NextDoor`. Your radio could not avoid hearing it. Your report can avoid naming it. Compare every BSSID with a list of authorised assets, and discard the rest before you analyse anything.'''),
     RUN('''
     allowed = {"02:1a:11:00:00:01", "02:1a:11:00:00:02", "02:1a:11:00:00:03"}
@@ -231,7 +231,7 @@ blocks = [
     '''),
     P('''Real stations keep separate counters for the priority classes of data frames, so count beacons, or one class at a time. A capture that states “loss about 4 per cent on the access point’s beacons” is far more useful than one that says nothing.'''),
 
-    H2('Capability belongs to a kernel', 'regression'),
+    H2('The Linux 6.18 regression: capability belongs to a kernel', 'regression'),
     P('''In December 2025 users reported that monitor mode with the `mt7921u` driver failed on Linux 6.18 [CR]. Discussion on the public lists traced capture and injection failures to a change in `mac80211` (commit `0a44dfc07074`, “simplify non-chanctx drivers”). A **channel context** is how mac80211 records which channel a radio is using, and monitor mode lost track of it for drivers such as this one [CR].'''),
     TABLE(['Question', 'What the sources say'], [
         ['When did the change arrive?', 'they disagree: one vulnerability record says Linux 6.9, a driver developer’s issue lists 6.13 and later'],
@@ -267,7 +267,7 @@ blocks = [
         gotchas=['The tool warns that a claimed active monitor mode is not to be trusted.'],
         notes=['**Authorisation.** Listing is read-only. Without `-L` this program can transmit and provoke other devices. That is outside this course: do not run it near networks you do not own.'], see=['iw list'], tags=['wifi', 'monitor', 'rf']),
 
-    H2('The file and its filters', 'files'),
+    H2('Link types and capture filters: the file and its filters', 'files'),
     P('''A capture file does not say “Wi-Fi” in words. Its header contains a number, the **link type**, that tells the reader how to interpret the first byte of every packet. Choosing the wrong one gives a file full of nonsense, and knowing them explains several mysteries:'''),
     TABLE(['Link type', 'Name', 'First bytes of each packet', 'You get it from'], [
         ['1', 'Ethernet', 'destination address', 'a normal interface, Wi-Fi included'],
@@ -318,7 +318,7 @@ blocks = [
                                  ⟪d:context?⟫       ⟪d:descriptor⟫   ⟪d:or delay the frame⟫
     '''),
     P('''Each arrow can fail silently. The write to the socket succeeds as soon as mac80211 has accepted the frame, so a program’s message “sent 100 packets” proves nothing about the air. The only valid test is a **second receiver**, on the same channel, in a shielded or isolated place, that counts what arrived. The regression described above broke the second arrow.
-    Defenders meet the other side of it: forged management frames. The answer is [protected management frames](#wifi/pmf), which make a receiver ignore a deauthentication that does not carry a valid integrity code. That is why the audit above looks at the PMF bits first.'''),
+    Defenders meet the other side of it: forged management frames. The answer is [protected management frames](#wifi/pmf), which make a receiver ignore a deauthentication that does not carry a valid integrity code. That is why the [audit of a beacon](#rfdev-wifimon/tags) above looks at the PMF bits first.'''),
     TABLE(['Legitimate use', 'Why it needs injection', 'Where it belongs'], [
         ['Testing whether your access point ignores forged management frames', 'it must receive one', 'your own equipment, isolated, with written permission'],
         ['Driver development', 'to exercise the transmit path', 'a laboratory, often with cables and attenuators instead of antennas'],
@@ -461,14 +461,22 @@ blocks = [
           Q('Your 6 GHz capture is empty. What do you check first?', [('Whether this computer is allowed and able to listen there', True), ('Whether the access point is broken', False), ('Whether 6 GHz exists', False)], 'Test the instrument before the network.')),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('''You know what a Wi-Fi adapter hears, what it misses and what it only claims. Next: [Bluetooth and Bluetooth Low Energy](#ble) moves to devices with a tiny battery, no screen and no keyboard for a password. A Wi-Fi adapter hides the radio signal below its frames. [SDR Fundamentals](#sdr-basics) shows that level, the samples.'''),
+    P('''You know what a Wi-Fi adapter hears, what it misses and what it only claims. Next: [Bluetooth and Bluetooth Low Energy](#ble) takes the same radio band to another protocol, and the same question of what a listener may conclude. A Wi-Fi adapter gives you frames and hides the radio signal. You saw that lower level, the samples, in [SDR Fundamentals](#sdr-basics).'''),
 ]
 
 CHAPTER = chapter('rfdev-wifimon', 'Capture, Monitor Mode and Injection: Capabilities and Limits',
                   'Read a beacon capture as an instrument reading, test what an adapter really does on your kernel, and write claims that survive review',
-                  'rfdev-stack', 105,
+                  'rfdev-stack', 110,
                   ['Tell managed, monitor and active monitor mode and injection apart', 'Decode a Radiotap header and the tags of a beacon by hand', 'Calculate what a hopping receiver misses, and measure loss from sequence numbers', 'Choose between capture and display filters', 'Explain why capture and injection depend on the kernel', 'Write a capture report with versions, hashes, scope and limits'],
                   blocks, [('active monitor', 'a monitor mode in which the radio also acknowledges frames sent to its address'), ('channel context', 'mac80211’s record of the channel a radio is using; often written chanctx'), 
                            ('injection', 'handing the kernel a complete 802.11 frame to transmit'), ('information element', 'a numbered field with a length in a management frame; also called a tag'),
                            ('SIFS', 'the shortest pause in Wi-Fi, 10 or 16 µs, before an acknowledgement'), ('link type', 'the number in a capture file header that says what each packet begins with (1 for Ethernet, 127 for Radiotap)'), ('snapshot length', 'the largest number of bytes stored for each packet'), ('dwell time', 'how long a hopping receiver stays on one channel'), ('transition mode', 'a network that accepts both WPA2 and WPA3 clients')],
-                  part='rf', file='92b-rfdev-wifimon.gm')
+                  part='rf', file='92b-rfdev-wifimon.gm',
+                  needs=['rfdev-stack', 'wifi', 'capture'],
+                  summary=[
+                      'Managed, monitor, active monitor and injection are four different claims. One yes does not answer the others.',
+                      'Radiotap is the receiver’s own notes: channel, signal and rate. The length field, not a guessed 8 bytes, says where the 802.11 frame starts.',
+                      'The tags of a beacon list the network’s ciphers, login types and management-frame protection. Walking the chain is how you find one element.',
+                      'A hopping receiver misses most single frames. Survey by hopping, then investigate on a fixed channel. Sequence numbers turn a feeling of completeness into a loss figure.',
+                      'Capability belongs to a kernel, a firmware build and a date. A report names those, hashes the file, and leaves out networks that are not yours.',
+                  ])
