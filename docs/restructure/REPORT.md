@@ -51,7 +51,7 @@ The blueprint keeps merges C1 to C46, with C21 rejected. Phase 3 applied them. T
 
 `restructure.py check --phase 6`: nothing is missing. `ledger.csv` has a reason on every line. `errata.md` and `locked-changes.md` have an answer on every line. `git log origin/backup/pre-restructure..origin/main` is empty, so no freeze fix had to be copied.
 
-Phase 5 pull request 80, head `0230a7d`: every CI job that runs on a pull request succeeded. `wiki` and `prerelease` were skipped, because they run on `main`. The merge commit `20d561f` has the same tree as that head. It has no check run of its own. This Phase 6 branch has not been through CI yet at the time of this report.
+Phase 5 pull request 80, head `0230a7d`: every CI job that runs on a pull request succeeded. `wiki` and `prerelease` were skipped, because they run on `main`. The merge commit `20d561f` has the same tree as that head. It has no check run of its own. Pull request 81, head `cb97aae`: every CI job that runs on a pull request succeeded. `wiki` and `prerelease` were skipped, because they run on `main`.
 
 Locally in this phase: `npm test` passed (Apex 2,414, widgets 30, terminal reader 83). `test/links.py` passed. Browser suites, `blocks.py --all`, the Apex shares in the browser, projects, and the Apple app were not rerun locally.
 

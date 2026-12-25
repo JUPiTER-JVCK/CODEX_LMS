@@ -15,7 +15,7 @@
 - **Done:** Task 4.4, wave 5 (U17, U18, U19, U20: 37 chapters). Gotti merged PR 76 into `restructure/v2` at `a943c12` on 25 December 2026. Gotti decided that `sec-privacy` keeps the title Private Messages and Hidden Paths. Welcome says about 255 hours of reading and practice, and another 70 for the projects.
 - **Done:** Task 4.4, waves 6 and 7 (U21 to U26). Gotti merged that pull request into `restructure/v2`.
 - **Done:** Phase 5. Gotti merged pull request 80 into `restructure/v2` at `20d561f` on 25 December 2026.
-- **Now:** Phase 6, one draft pull request into `restructure/v2`. Stop at Gate 5. Do not merge into `main`. Task 6.3 waits for that merge.
+- **Now:** Phase 6, draft pull request 81 into `restructure/v2`. CI on `cb97aae` passed. Stop at Gate 5. Do not merge into `main`. Task 6.3 waits for that merge.
 - **Next:** Gate 5. Gotti approves the merge into `main`. That merge publishes the wiki and a prerelease.
 
 ## Wave 2 answers, 24 December 2026
