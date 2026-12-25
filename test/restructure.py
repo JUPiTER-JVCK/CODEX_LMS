@@ -562,7 +562,7 @@ early = {v['term'] for v in R.concepts(lone, ['dns', 'html', 'pr-one']).values()
 expect(early == {'STRIDE', 'REST', 'page'}, f'an address, a word in code or "Mac" for MAC is no use of a term {sorted(early)}')
 told = R.brief('U06')
 for what, words in (('what the student has read', 'Part 3, Programming'), ('the rows of the plan', 'C18'), ('links that turn round', '#routing/learning'), ('links from other chapters', 'crypto-collisions (later)'),
-                    ('the end of each chapter', 'Its own last paragraph'), ('the opening picture', 'Merge sort'), ('the empty chapter', 'hardware')):
+                    ('the end of each chapter', 'Its own last paragraph'), ('the opening picture', 'Breadth-first'), ('the empty chapter', 'hardware')):
     expect(words in told, f'the brief of a unit names {what}')
 expect(R.plain(chapter(BOOK, 'files')).count('\n') > 200 and len(R.plain(chapter(BOOK, 'files'), cards=True)) > len(R.plain(chapter(BOOK, 'files'))), 'read prints a chapter as text, and the whole cards when asked')
 
