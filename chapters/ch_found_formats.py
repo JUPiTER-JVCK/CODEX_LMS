@@ -85,7 +85,7 @@ blocks = [
     "right": they answer different questions. Try a file of your own too; nothing leaves the page.'''),
     CALLOUT('warn', 'The extension is a hint, the bytes are the truth, and the reader decides',
             '''Three different things are easy to confuse: the **name** (`photo.jpg`, chosen by whoever saved it), the **signature** (what the first bytes claim), and what the **reader** actually does with the bytes. An upload filter that checks the extension, a virus scanner that checks the signature and a browser that renders the content
-            can each reach a different answer about the same file. Attacks live in those gaps; see [Hacking Web Apps](#hack-web) for file uploads.'''),
+            can each reach a different answer about the same file. Attacks live in those gaps; see [Web and API Attacks](#hack-web) for file uploads.'''),
 
     H2('Structure: headers, chunks and length fields', 'chunks'),
     P('''After the signature, almost every binary format is built from one idea: **type, length, value** (TLV). Each piece of the file says what it is and how long it is, followed by that many bytes of content. A reader that meets a type it does not know can simply jump over it, which is how formats grow new features without breaking old readers.
