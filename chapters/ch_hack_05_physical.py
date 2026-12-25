@@ -65,7 +65,7 @@ blocks = [
     P('''And your own Mac? One with Apple silicon has no firmware password. It checks every system before it starts it, and for the rest Apple refers you to FileVault, which [gives the equivalent protection there](https://support.apple.com/en-us/102384). On a current Mac, then, the first row is empty and the third carries the weight.'''),
     WIDGET('hkboot'),
     CALLOUT('danger', 'The social-engineering half of physical access',
-            'None of this needs a technical bypass if an attacker can simply be let in: a tailgated door, a convincing "I\'m here for IT support" and an unattended logged-in desk achieve the same result as every technique above, for free. [OSINT](#hack-osint) covered building a convincing pretext from public '
+            'None of this needs a technical bypass if an attacker can simply be let in: a tailgated door, a convincing "I\'m here for IT support" and an unattended logged-in desk achieve the same result as every technique above, for free. [OSINT and Passive Reconnaissance](#hack-osint/people) shows how a phishing list is built from public '
             'information; the physical defence is procedural, not technical: a visitor and badge policy that is actually enforced, a culture where challenging an unbadged stranger is normal rather than awkward, and the same "lock your screen" habit this chapter opened with.'),
     H2('Practice', 'practice'),
     EX('hack-physical-ex-usb-log', 'Spot the device that typed and vanished', 'py',

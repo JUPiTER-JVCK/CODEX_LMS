@@ -78,7 +78,7 @@ blocks = [
     P('''What Extract never does: guess addresses, run page scripts (so content drawn by script is missing, and the Overview says so), or log in.'''),
 
     H2('Site Explorer: the published surface of a site', 'explore'),
-    P('''The Site Explorer Console is a command line over **one site’s published paths**. Type an address (`example.com`, or `http://localhost:3000`: a local server needs its scheme, because a bare address is read as https) and press [[Return]]. It reads what the site itself declares, builds a map, and lets you walk it with `ls`, `cd` and `tree` as if it were a directory. From Requests mode, the **Map** button (or *Map This Site* in the ⋯ menu) runs `open` on the address in the field. That fetches the site’s robots.txt, sitemaps and entry files. Send still sends exactly one request.'''),
+    P('''The Site Explorer Console is a command line over **one site’s published paths**. Type an address (`example.com`, or `http://localhost:3000`: a local server needs its scheme, because a bare address is read as https) and press [[Return]]. It reads what the site itself declares, builds a map, and lets you walk it with `ls`, `cd` and `tree` as if it were a directory. From Requests mode, the **Map** button (or *Map This Site* in the ⋯ menu) runs `open` on the address in the field. That fetches the site’s robots.txt and the sitemaps that file names. When Settings → Web Studio → Add links from pages I fetch to the map is on, it also fetches the one page that was typed. The default is on. Send still sends exactly one request.'''),
     TEXT('''
         $ example.com
         mapping example.com — reading what the site publishes
@@ -108,7 +108,7 @@ blocks = [
         ['`D`', 'a `robots.txt` **Disallow** line', 'the owner asks crawlers to stay away. It is also a published list of paths'],
         ['`L`', 'found as a **link** in a page you fetched', 'it is reachable by clicking, whether or not anyone declared it'],
     ], 'The four sources, in the order `ls -l` prints them'),
-    P('''The map contains **only** what the site declares or you fetched: every `Allow` and `Disallow` path in `robots.txt` as written (from every group, since the point is what the owner wrote down, not what applies to one crawler), the sitemaps that file names (an index is followed a few levels, a few at a time), and the page you entered. Paths come out of the map as a tree; `ls`, `cd`, `tree` and `find` read the map and **send nothing**.'''),
+    P('''The map contains **only** what the site declares or you fetched: every `Allow` and `Disallow` path in `robots.txt` as written (from every group, since the point is what the owner wrote down, not what applies to one crawler), the sitemaps that file names (an index is followed a few levels, a few at a time), and, when Add links from pages I fetch to the map is on, the page you entered and the links on this site that are in it. Paths come out of the map as a tree; `ls`, `cd`, `tree` and `find` read the map and **send nothing**.'''),
     H3('The commands', 'commands'),
     TABLE(['Command (aliases)', 'Does'], [
         ['`open <address>`', 'map another site. Works before any site is open'],
