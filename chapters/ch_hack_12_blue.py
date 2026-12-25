@@ -23,50 +23,10 @@ blocks = [
     P('''Read the third column as a question, not a label: *does something in my own environment actually generate the log, metric or event this detector needs?* A detection you cannot run is a line in a slide deck, not a control. Every row above was built from data the course gave you directly
     (a saved log, a snapshot, a configuration); a real environment\'s version of the same row needs you to first confirm the underlying visibility exists at all.'''),
     WIDGET('hkcov'),
-    EX('hack-blue-ex-coverage', 'Which techniques have you actually covered?', 'py',
-       '''`DETECTIONS` lists `(technique, has_data_source)` pairs: whether your own environment currently produces the log or event a detection needs. Write `gaps(detections)`, returning the sorted list of techniques where `has_data_source` is `False`. Print each one prefixed with `"GAP: "`.''',
-       '''
-       DETECTIONS = [
-           ("T1110 Brute Force",                    True),
-           ("T1071.004 DNS",                         True),
-           ("T1557 Adversary-in-the-Middle",         False),
-           ("T1190 Exploit Public-Facing Application", True),
-           ("T1548 Abuse Elevation Control Mechanism", False),
-           ("T1611 Escape to Host",                  False),
-       ]
-
-       def gaps(detections):
-           return sorted(name for name, has_source in detections if not has_source)
-
-       for g in gaps(DETECTIONS):
-           print("GAP:", g)
-       ''',
-       hints=['A generator expression inside `sorted(...)` can filter and extract in one line.'],
-       why='''This is deliberately the simplest exercise in the course: the lesson is not the code, it is the habit of listing what you cannot yet detect as plainly as what you can. A short, honest gap list, reviewed on a schedule, is worth more than an impressive-looking dashboard of detections nobody checked still receive data.''',
-       starter='''
-       DETECTIONS = [
-           ("T1110 Brute Force",                    True),
-           ("T1071.004 DNS",                         True),
-           ("T1557 Adversary-in-the-Middle",         False),
-           ("T1190 Exploit Public-Facing Application", True),
-           ("T1548 Abuse Elevation Control Mechanism", False),
-           ("T1611 Escape to Host",                  False),
-       ]
-
-       def gaps(detections):
-           return []
-
-       for g in gaps(DETECTIONS):
-           print("GAP:", g)
-       ''',
-       check='''
-       assert gaps(DETECTIONS) == ["T1548 Abuse Elevation Control Mechanism", "T1557 Adversary-in-the-Middle", "T1611 Escape to Host"], gaps(DETECTIONS)
-       assert out.strip().split("\\n") == ["GAP: T1548 Abuse Elevation Control Mechanism", "GAP: T1557 Adversary-in-the-Middle", "GAP: T1611 Escape to Host"], repr(out)
-       '''),
     P('''When something does go wrong for real, [Defending Your Mac and Servers](#defend/ir) gives the routine: prepare, detect and analyse, contain, eradicate, recover, learn. This course has added the *analyse* half of that phase, chapter by chapter; it has nothing to add to the rest,
     so go back to that section rather than have it repeated here.'''),
 
-    H2('How bad is this, really? A severity rubric', 'severity'),
+    H2('Severity: how bad is this, really?', 'severity'),
     P('''A list of findings with no ranking is not useful: a reader needs to know what to fix **first**. Full CVSS scoring (the industry-standard Common Vulnerability Scoring System) weighs eight or more factors and is worth learning for formal work, but a defensible rubric for most reports needs
     only two honest estimates: **how hard is this to exploit**, and **how bad is it if someone does**.'''),
     TABLE(['Impact \\ Likelihood', 'Low', 'Medium', 'High'], [
@@ -111,6 +71,54 @@ blocks = [
             '''Record a **SHA-256** of every file you keep as evidence (captures, logs, screenshots, disk images) at the moment you collect it, in your notes and in the report's appendix: `shasum -a 256 evidence/* > evidence/SHA256SUMS`. From the parent folder, anyone can later run `shasum -a 256 -c evidence/SHA256SUMS` to show nothing changed. Do not rely on MD5 or SHA-1 alone, even though older forensic tools still print them:
             two different files can share an MD5 or SHA-1 ([Hash Collisions](#crypto-collisions)), and one file can be several formats at once ([File Formats](#formats)), so a digest proves sameness only when the hash is still collision-resistant.'''),
     WIDGET('hkfinding'),
+    CALLOUT('tip', 'Three habits that separate a useful report from a long one',
+            '**Lead with impact, not mechanism**: "an attacker could read every customer order" lands before "the endpoint does not check object ownership", not after. **One finding, one entry**: do not bury three unrelated problems in one paragraph because they happened to be found on the same host. '
+            '**Write the fix you would actually accept**: a vague "improve input validation" tells an engineer nothing to do on Monday morning; the exact header, the exact config line, or the exact code change does.'),
+
+    H2('The capstone: run the whole course once, end to end', 'capstone'),
+    WIDGET('hkmap', cur='hack-blue'),
+
+    H2('Practice', 'practice'),
+    EX('hack-blue-ex-coverage', 'Which techniques have you actually covered?', 'py',
+       '''`DETECTIONS` lists `(technique, has_data_source)` pairs: whether your own environment currently produces the log or event a detection needs. Write `gaps(detections)`, returning the sorted list of techniques where `has_data_source` is `False`. Print each one prefixed with `"GAP: "`.''',
+       '''
+       DETECTIONS = [
+           ("T1110 Brute Force",                    True),
+           ("T1071.004 DNS",                         True),
+           ("T1557 Adversary-in-the-Middle",         False),
+           ("T1190 Exploit Public-Facing Application", True),
+           ("T1548 Abuse Elevation Control Mechanism", False),
+           ("T1611 Escape to Host",                  False),
+       ]
+
+       def gaps(detections):
+           return sorted(name for name, has_source in detections if not has_source)
+
+       for g in gaps(DETECTIONS):
+           print("GAP:", g)
+       ''',
+       hints=['A generator expression inside `sorted(...)` can filter and extract in one line.'],
+       why='''This is deliberately the simplest exercise in the course: the lesson is not the code, it is the habit of listing what you cannot yet detect as plainly as what you can. A short, honest gap list, reviewed on a schedule, is worth more than an impressive-looking dashboard of detections nobody checked still receive data.''',
+       starter='''
+       DETECTIONS = [
+           ("T1110 Brute Force",                    True),
+           ("T1071.004 DNS",                         True),
+           ("T1557 Adversary-in-the-Middle",         False),
+           ("T1190 Exploit Public-Facing Application", True),
+           ("T1548 Abuse Elevation Control Mechanism", False),
+           ("T1611 Escape to Host",                  False),
+       ]
+
+       def gaps(detections):
+           return []
+
+       for g in gaps(DETECTIONS):
+           print("GAP:", g)
+       ''',
+       check='''
+       assert gaps(DETECTIONS) == ["T1548 Abuse Elevation Control Mechanism", "T1557 Adversary-in-the-Middle", "T1611 Escape to Host"], gaps(DETECTIONS)
+       assert out.strip().split("\\n") == ["GAP: T1548 Abuse Elevation Control Mechanism", "GAP: T1557 Adversary-in-the-Middle", "GAP: T1611 Escape to Host"], repr(out)
+       '''),
     EX('hack-blue-ex-report', 'Format and order a findings table', 'py',
        '''`FINDINGS` is a list of dicts with `title`, `severity` (one of `"Critical"`, `"High"`, `"Medium"`, `"Low"`), `evidence`, `impact` and `fix`. Write `format_finding(f)`, returning a single string in the exact form
        `f"### {title} [{severity}]\\nEvidence: {evidence}\\nImpact: {impact}\\nFix: {fix}"`. The impact is why the finding matters to this specific organisation. Write `report(findings)`, returning the formatted findings **joined with a blank line between them**, ordered most severe first (`Critical` > `High` > `Medium` > `Low`); findings of equal severity keep their original relative order.
@@ -160,12 +168,6 @@ blocks = [
        assert out_lines.index("Critical") < out_lines.index("High") < out_lines.index("Low")
        assert out.strip().split("\\n")[0] == "### Public S3 bucket app-uploads-dev [Critical]", repr(out)
        '''),
-    CALLOUT('tip', 'Three habits that separate a useful report from a long one',
-            '**Lead with impact, not mechanism**: "an attacker could read every customer order" lands before "the endpoint does not check object ownership", not after. **One finding, one entry**: do not bury three unrelated problems in one paragraph because they happened to be found on the same host. '
-            '**Write the fix you would actually accept**: a vague "improve input validation" tells an engineer nothing to do on Monday morning; the exact header, the exact config line, or the exact code change does.'),
-
-    H2('The capstone: run the whole course once, end to end', 'capstone'),
-    WIDGET('hkmap', cur='hack-blue'),
     PROJECT('hack-blue-pr-capstone', 'A complete, reported engagement against your own lab', 'advanced', 180,
             ['scoping', 'reconnaissance', 'enumeration', 'at least one exploitation technique', 'detection', 'reporting'],
             P('''This is the course, run once from the beginning, on a scale small enough to finish and a scope narrow enough to be safe: the lab you built in [Rules, Law and Your Lab](#hack-rules) (Juice Shop, and any VM you added since). Produce one deliverable: a written report, in the shape this chapter
@@ -185,7 +187,6 @@ blocks = [
               '''whether they understood what was wrong and why it mattered.'''),
             H3('6. Clean up'),
             P('''Remove anything you added on purpose for step 3 (an over-permissive rule, a test account, a deliberately risky container setting), and note in the report that you did.''')),
-
     H2("See it for real: what your Mac already logs", "real"),
     P("Defence starts with reading logs. These ask macOS what it recorded."),
     SH("last | head"),

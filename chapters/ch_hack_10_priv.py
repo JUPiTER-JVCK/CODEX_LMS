@@ -13,7 +13,7 @@ blocks = [
     P('''Keep two words apart as you work through this chapter. **Horizontal** escalation moves between accounts of similar privilege (from one customer\'s session to another\'s, which is exactly the IDOR pattern from [Web and API Attacks](#hack-web), just inside an operating system instead of an API).
     **Vertical** escalation moves to a more privileged account, almost always root or, on Windows, `SYSTEM` or an administrator. This chapter is mostly about the second kind.'''),
 
-    H2('Enumerate before you escalate', 'enum'),
+    H2('sudo, SUID and capabilities: enumerate before you escalate', 'enum'),
     P('''[Active Reconnaissance](#hack-enum) applied to a network; the same discipline applies to a single machine once you have a shell on it, low-privileged or not. Nearly every real privilege-escalation path is found by **patiently reading configuration that is already readable**,
     not by writing an exploit. The checklist below is read-only: every command just reports what is already true.'''),
     TABLE(['Check', 'Command', 'What you are looking for'], [
@@ -55,6 +55,83 @@ blocks = [
     P('''The practice terminal\'s `sec/suid-baseline.txt` and `sec/suid.txt` (listed with the other lab files in [Rules, Law and Your Lab](#hack-rules)) are exactly this: the SUID inventory of a lab server when it was built, and the same inventory today.'''),
     WIDGET('sim', cwd='~/lab', chapter='hack-priv'),
     WIDGET('hkbaseline'),
+
+    H2('PATH: trusting a name instead of a place', 'path'),
+    P('''[zsh Fundamentals](#zsh-basics/resolve) and [Modules and Packages](#py-modules) already covered `PATH`: when you type a bare command name, the shell searches each directory listed in `PATH`, in order, and runs the **first** match. That is convenient and, when a privileged process does
+    the same search, dangerous: if a root cron job or a SUID program calls `tar`, `python3` or any other command **by name, without a full path**, and if any directory earlier in that process\'s `PATH` is writable by a lower-privileged user, that user can drop their own program with the same name there
+    and have it run as root the next time the job fires.'''),
+    CALLOUT('tip', 'The fix is always the same shape',
+            'Every item in this chapter\'s checklist has the identical fix, said three ways: **grant the narrowest privilege that works** (a sudo rule naming one exact script, not an interpreter; SUID removed from anything that does not strictly need it), **never trust an unqualified name** in a script that runs '
+            'with elevated privilege (write `/usr/bin/tar`, not `tar`, and set `PATH` explicitly at the top of the script rather than inheriting whatever the caller had), and **compare against a baseline on a schedule**, which is the one habit from this chapter that catches a mistake you have not thought of yet.'),
+
+    WIDGET('hkpath'),
+    H2('Windows privilege escalation, briefly', 'windows'),
+    P('''This book, and this course, are Mac-first, but a real engagement often includes Windows hosts, and the same three ideas (narrow privilege, trust a path not a name, compare against a baseline) reappear in Windows-specific clothing.'''),
+    TABLE(['Weakness', 'What goes wrong'], [
+        ['Unquoted service path', 'a service binary path with spaces and no quotes (`C:\\Program Files\\My App\\service.exe`) lets Windows try `C:\\Program.exe` first; dropping a file there, if the directory is writable, runs as the service\'s account'],
+        ['Weak service permissions', 'a low-privileged user can reconfigure a service that runs as `SYSTEM` (change its binary path or arguments) instead of merely starting or stopping it'],
+        ['AlwaysInstallElevated', 'a registry policy that makes every `.msi` install run as `SYSTEM`, regardless of who launched it'],
+        ['Stored or cached credentials', 'the Windows equivalent of a leftover key: saved RDP credentials, a token from a scheduled task configured to "run as" a privileged account'],
+    ], 'Common Windows privilege-escalation shapes'),
+    P('''`winPEAS` and `PowerUp` are the common enumeration scripts for these, read-only in the same sense as the Linux checklist above: they report what is already configured, which an administrator should run on their own infrastructure as readily as a tester would.'''),
+
+    H2('Containers: one misconfigured flag, the whole host', 'containers'),
+    P('''So far this chapter has been about one machine. Most organisations today do not run a rack of servers you could point `nmap` at; they run containers and cloud accounts, stitched together by APIs and automation. The attack surface moved there with them, and so did real breaches: a leaked cloud key, an
+    over-broad permission, [a poisoned dependency](#sec-supply) and [a stolen single sign-on session](#sec-access) now cause more damage, more often, than a classic network exploit.'''),
+    P('''[Sandboxes](#sec-sandbox/containers) lists the flags that make a container **safer**. They also have risky opposites, and those appear constantly in real manifests because
+    they are also the flags that make something "just work" fastest during development.'''),
+    TABLE(['Setting', 'Risky value', 'Why it matters', 'Safer default'], [
+        ['`privileged`', '`true`', 'the container gets nearly all of the host kernel\'s capabilities: a process that escapes the application can often escape the container entirely', '`false`; grant individual capabilities only if genuinely needed'],
+        ['Linux capabilities', '`CAP_SYS_ADMIN`, `CAP_NET_ADMIN` added', 'each one hands back a specific slice of what `privileged` grants wholesale', 'drop all, add back only the one or two actually required'],
+        ['`hostNetwork` / `hostPID`', '`true`', 'the container shares the host\'s network namespace or process table, seeing (and reachable from) far more than its own traffic and processes', '`false`: keep the container in its own namespace'],
+        ['Volume mounts', 'the Docker socket (`/var/run/docker.sock`) or `/` mounted in', 'a container with the Docker socket can create a new, privileged container and effectively control the whole host', 'mount only the specific paths a container needs, never the socket or the root filesystem'],
+        ['Image tag', '`:latest`, or no tag', 'the exact code running is whatever `latest` happened to mean at pull time, which can silently change and cannot be reproduced for an audit', 'pin an exact version or, better, a content digest (`image@sha256:...`)'],
+    ], 'Container configuration: safe default vs. risky value'),
+    WIDGET('hkcontainer'),
+    P('''At the orchestration layer (Kubernetes), the same questions grow a cluster-sized vocabulary: a **pod security standard** restricts the settings above at the cluster level rather than trusting every manifest\'s author to get them right; **RBAC** governs which users and service accounts may
+    read secrets, create pods or exec into a running container; and an exposed, unauthenticated **API server** or **etcd** store is a single misrouted firewall rule away from the keys to everything the cluster runs. Tools such as `kube-bench` automate exactly the kind of checklist this
+    chapter has been building by hand, against your own cluster. kube-hunter is no longer under active development; the README recommends Trivy.'''),
+
+    H2('Cloud IAM: the SUID binary of the cloud', 'iam'),
+    P('''The first half of this chapter was about file permissions that quietly grant more than intended. Cloud **identity and access management (IAM)** is the same idea at the scale of an entire account. [Cloud Computing](#cloud/iam) explains its parts: who (a user, a service, another cloud account) may do
+    which **action** to which **resource**, written down in a **policy**. A policy that grants a wildcard action, a wildcard resource, or both, to anything other than a tightly controlled administrator role is the cloud\'s equivalent of a world-writable SUID binary: convenient when it was written,
+    and a standing invitation the day any credential that holds it leaks.'''),
+    RUN('''
+        POLICIES = [
+            {"sid": "ReadOwnBucket",  "effect": "Allow", "action": "s3:GetObject",     "resource": "arn:aws:s3:::app-uploads/*"},
+            {"sid": "ListAllBuckets", "effect": "Allow", "action": "s3:ListAllMyBuckets", "resource": "*"},
+            {"sid": "AdminEverything","effect": "Allow", "action": "*",                "resource": "*"},
+            {"sid": "DenyDelete",     "effect": "Deny",  "action": "s3:DeleteObject",  "resource": "*"},
+        ]
+
+        def is_overbroad(stmt):
+            return stmt["effect"] == "Allow" and (stmt["action"] == "*" or stmt["resource"] == "*") and stmt["action"] != "s3:ListAllMyBuckets"
+
+        for p in POLICIES:
+            print(p["sid"], "-- overbroad" if is_overbroad(p) else "-- ok")
+        '''),
+    P('''`ListAllBuckets` is a deliberately easy case that the function above still has to special-case out: a wildcard **resource** is normal and harmless for an action like `s3:ListAllMyBuckets` that does not operate on any one bucket, which is exactly why real IAM auditing tools (AWS\'s own IAM Access
+    Analyzer, or the open-source Prowler and ScoutSuite) maintain large tables of which actions are dangerous *in combination with* which scope, rather than a single blanket rule. Build a closer approximation yourself:'''),
+    TABLE(['Cloud mistake', 'Analogue you know already', 'Standard check'], [
+        ['Wildcard IAM policy', 'a general-purpose SUID binary ([the checklist](#hack-priv/enum))', 'AWS IAM Access Analyzer, Prowler, ScoutSuite'],
+        ['Public storage bucket/blob', 'a world-readable share ([SMB enumeration](#hack-enum))', 'provider console\'s own public-access warnings; S3 bucket names are also guessable from a company\'s naming convention, the same [OSINT](#hack-osint) habit that finds subdomains'],
+        ['Long-lived access keys on a laptop or in CI', 'a leaked SSH private key ([OSINT](#hack-osint), [SSH](#hack-ssh))', 'short-lived credentials via [OIDC federation](#sec-supply/pipeline) instead of a stored key; secret scanning on every push'],
+        ['An exposed management API or dashboard with default credentials', 'the enumeration checklist in [Active Reconnaissance](#hack-enum)', 'authenticate every management surface; never expose it to the public Internet at all if a VPN or bastion will do'],
+    ], 'Cloud weaknesses, read as familiar ideas at scale'),
+
+    CALLOUT('deep', 'Protocol lens: delegation is new surface',
+            'Single sign-on, OAuth and federated cloud identity all solve a real problem (one login instead of a hundred passwords) by **delegating trust**: a user authenticates once, and a token stands in for them everywhere they go next. [SSH\'s host keys and certificates](#hack-ssh) asked who proves identity '
+            'and for how long; [Web and API Attacks](#hack-web) showed a token proves possession, not intent. Delegated identity multiplies both questions: a stolen token is not one door, it is every door the token was scoped to, and a validation mistake in the handoff (as [OAuth redirects](#sec-access/redirect-uri) showed) '
+            'is a new, purely administrative way to steal one.'),
+    WIDGET('hkiam'),
+    H2('Post-exploitation, on your own scope', 'post'),
+    P('''Back to the single machine. Access to one account on one machine is rarely the goal of a real engagement; it is a vantage point. What you do with it is governed entirely by your [rules of engagement](#hack-rules): on your own lab, practise all of it; on a real test, only what was agreed, and nothing resembling the
+    "actions on objectives" of [the kill chain](#hack-rules/maps) without the client\'s explicit sign-off.'''),
+    UL('**Local credential hunting** is [OSINT\'s secret-scanning](#hack-osint) technique turned inward: the same patterns and the same entropy check that found a leaked key in a public repository find one in `~/.aws/credentials`, a `.env` file, or shell history on the box you are standing on. [Secrets in history](#hack-priv/secrets-in-history) has the command for a whole repository.',
+       '**Lateral movement** is [SSH pivoting](#hack-ssh) used for its intended, less innocent purpose: a key or password that works on this machine is worth trying on every machine this machine can reach, which is exactly why reusing one key or password everywhere turns one compromise into many.',
+       '**Persistence** (making access survive a reboot or a password change) is covered from the defender\'s side in [Defending Your Mac and Servers](#defend/audit): a cron job, a `launchd` agent, an added SSH key in `authorized_keys`. Finding and removing exactly these is also the defender\'s job during cleanup after a real test.',
+       '**Cleanup** matters even in an authorised test: remove any account, key or scheduled task you added, and tell the client what you removed, in the report, so nothing you left behind is mistaken for a real intrusion later.'),
+    H2('Practice', 'practice'),
     EX('hack-priv-ex-suid-diff', 'The same question, as a set operation', 'py',
        '''`BASELINE` and `NOW` are the two SUID lists as Python sets. Print every path that is in `NOW` but not `BASELINE`, one per line, sorted.''',
        '''
@@ -80,11 +157,6 @@ blocks = [
        check='''
        assert out.strip().split("\\n") == ["/usr/bin/find", "/usr/local/bin/backup-tool"], repr(out)
        '''),
-
-    H2('PATH: trusting a name instead of a place', 'path'),
-    P('''[zsh Fundamentals](#zsh-basics/resolve) and [Modules and Packages](#py-modules) already covered `PATH`: when you type a bare command name, the shell searches each directory listed in `PATH`, in order, and runs the **first** match. That is convenient and, when a privileged process does
-    the same search, dangerous: if a root cron job or a SUID program calls `tar`, `python3` or any other command **by name, without a full path**, and if any directory earlier in that process\'s `PATH` is writable by a lower-privileged user, that user can drop their own program with the same name there
-    and have it run as root the next time the job fires.'''),
     EX('hack-priv-ex-path', 'Is this PATH exploitable?', 'py',
        '''`ENTRIES` lists a process\'s PATH directories, in search order, each paired with whether an ordinary user can write to it. Write `hijack_point(entries, real_dir)`, returning the **first** writable directory that comes **before** `real_dir` in the list, or `None` if there is not one. Print the result
        for the example, and say in a comment what command placed in that directory would achieve.''',
@@ -130,34 +202,6 @@ blocks = [
        assert hijack_point([("/a", True)], "/a") is None, "the real directory is reached first, so there is nothing to hijack before it"
        assert out.strip() == "/opt/tools/bin", repr(out)
        '''),
-    CALLOUT('tip', 'The fix is always the same shape',
-            'Every item in this chapter\'s checklist has the identical fix, said three ways: **grant the narrowest privilege that works** (a sudo rule naming one exact script, not an interpreter; SUID removed from anything that does not strictly need it), **never trust an unqualified name** in a script that runs '
-            'with elevated privilege (write `/usr/bin/tar`, not `tar`, and set `PATH` explicitly at the top of the script rather than inheriting whatever the caller had), and **compare against a baseline on a schedule**, which is the one habit from this chapter that catches a mistake you have not thought of yet.'),
-
-    WIDGET('hkpath'),
-    H2('Windows, briefly', 'windows'),
-    P('''This book, and this course, are Mac-first, but a real engagement often includes Windows hosts, and the same three ideas (narrow privilege, trust a path not a name, compare against a baseline) reappear in Windows-specific clothing.'''),
-    TABLE(['Weakness', 'What goes wrong'], [
-        ['Unquoted service path', 'a service binary path with spaces and no quotes (`C:\\Program Files\\My App\\service.exe`) lets Windows try `C:\\Program.exe` first; dropping a file there, if the directory is writable, runs as the service\'s account'],
-        ['Weak service permissions', 'a low-privileged user can reconfigure a service that runs as `SYSTEM` (change its binary path or arguments) instead of merely starting or stopping it'],
-        ['AlwaysInstallElevated', 'a registry policy that makes every `.msi` install run as `SYSTEM`, regardless of who launched it'],
-        ['Stored or cached credentials', 'the Windows equivalent of a leftover key: saved RDP credentials, a token from a scheduled task configured to "run as" a privileged account'],
-    ], 'Common Windows privilege-escalation shapes'),
-    P('''`winPEAS` and `PowerUp` are the common enumeration scripts for these, read-only in the same sense as the Linux checklist above: they report what is already configured, which an administrator should run on their own infrastructure as readily as a tester would.'''),
-
-    H2('Containers: one misconfigured flag, the whole host', 'containers'),
-    P('''So far this chapter has been about one machine. Most organisations today do not run a rack of servers you could point `nmap` at; they run containers and cloud accounts, stitched together by APIs and automation. The attack surface moved there with them, and so did real breaches: a leaked cloud key, an
-    over-broad permission, [a poisoned dependency](#sec-supply) and [a stolen single sign-on session](#sec-access) now cause more damage, more often, than a classic network exploit.'''),
-    P('''[Sandboxes](#sec-sandbox/containers) lists the flags that make a container **safer**. They also have risky opposites, and those appear constantly in real manifests because
-    they are also the flags that make something "just work" fastest during development.'''),
-    TABLE(['Setting', 'Risky value', 'Why it matters', 'Safer default'], [
-        ['`privileged`', '`true`', 'the container gets nearly all of the host kernel\'s capabilities: a process that escapes the application can often escape the container entirely', '`false`; grant individual capabilities only if genuinely needed'],
-        ['Linux capabilities', '`CAP_SYS_ADMIN`, `CAP_NET_ADMIN` added', 'each one hands back a specific slice of what `privileged` grants wholesale', 'drop all, add back only the one or two actually required'],
-        ['`hostNetwork` / `hostPID`', '`true`', 'the container shares the host\'s network namespace or process table, seeing (and reachable from) far more than its own traffic and processes', '`false`: keep the container in its own namespace'],
-        ['Volume mounts', 'the Docker socket (`/var/run/docker.sock`) or `/` mounted in', 'a container with the Docker socket can create a new, privileged container and effectively control the whole host', 'mount only the specific paths a container needs, never the socket or the root filesystem'],
-        ['Image tag', '`:latest`, or no tag', 'the exact code running is whatever `latest` happened to mean at pull time, which can silently change and cannot be reproduced for an audit', 'pin an exact version or, better, a content digest (`image@sha256:...`)'],
-    ], 'Container configuration: safe default vs. risky value'),
-    WIDGET('hkcontainer'),
     EX('hack-modern-ex-container', 'Audit a set of container specs', 'py',
        '''`SPECS` is a list of dicts with `name`, `privileged` (bool), `capabilities` (list of strings), `host_network` (bool), `volumes` (list of host-path strings) and `image` (a string, possibly ending `:latest` or with no tag at all, i.e. no colon). Write `findings(spec)` returning a list of short
        strings for one spec, using these rules: `"privileged"` if `privileged` is true; `"capability: X"` for each capability in `{"SYS_ADMIN", "NET_ADMIN"}` that appears; `"host network"` if `host_network` is true; `"docker socket mounted"` if `/var/run/docker.sock` is among `volumes`; `"unpinned image"`
@@ -219,30 +263,6 @@ blocks = [
            "metrics: capability: NET_ADMIN, host network, unpinned image",
        ], repr(out)
        '''),
-    P('''At the orchestration layer (Kubernetes), the same questions grow a cluster-sized vocabulary: a **pod security standard** restricts the settings above at the cluster level rather than trusting every manifest\'s author to get them right; **RBAC** governs which users and service accounts may
-    read secrets, create pods or exec into a running container; and an exposed, unauthenticated **API server** or **etcd** store is a single misrouted firewall rule away from the keys to everything the cluster runs. Tools such as `kube-bench` automate exactly the kind of checklist this
-    chapter has been building by hand, against your own cluster. kube-hunter is no longer under active development; the README recommends Trivy.'''),
-
-    H2('Cloud IAM: the SUID binary of the cloud', 'iam'),
-    P('''The first half of this chapter was about file permissions that quietly grant more than intended. Cloud **identity and access management (IAM)** is the same idea at the scale of an entire account. [Cloud Computing](#cloud/iam) explains its parts: who (a user, a service, another cloud account) may do
-    which **action** to which **resource**, written down in a **policy**. A policy that grants a wildcard action, a wildcard resource, or both, to anything other than a tightly controlled administrator role is the cloud\'s equivalent of a world-writable SUID binary: convenient when it was written,
-    and a standing invitation the day any credential that holds it leaks.'''),
-    RUN('''
-        POLICIES = [
-            {"sid": "ReadOwnBucket",  "effect": "Allow", "action": "s3:GetObject",     "resource": "arn:aws:s3:::app-uploads/*"},
-            {"sid": "ListAllBuckets", "effect": "Allow", "action": "s3:ListAllMyBuckets", "resource": "*"},
-            {"sid": "AdminEverything","effect": "Allow", "action": "*",                "resource": "*"},
-            {"sid": "DenyDelete",     "effect": "Deny",  "action": "s3:DeleteObject",  "resource": "*"},
-        ]
-
-        def is_overbroad(stmt):
-            return stmt["effect"] == "Allow" and (stmt["action"] == "*" or stmt["resource"] == "*") and stmt["action"] != "s3:ListAllMyBuckets"
-
-        for p in POLICIES:
-            print(p["sid"], "-- overbroad" if is_overbroad(p) else "-- ok")
-        '''),
-    P('''`ListAllBuckets` is a deliberately easy case that the function above still has to special-case out: a wildcard **resource** is normal and harmless for an action like `s3:ListAllMyBuckets` that does not operate on any one bucket, which is exactly why real IAM auditing tools (AWS\'s own IAM Access
-    Analyzer, or the open-source Prowler and ScoutSuite) maintain large tables of which actions are dangerous *in combination with* which scope, rather than a single blanket rule. Build a closer approximation yourself:'''),
     EX('hack-modern-ex-iam', 'Audit an IAM policy for over-broad grants', 'py',
        '''Write `audit(policy)`, where `policy` is a list of statement dicts with `sid`, `effect`, `action` (a list of action strings) and `resource` (a list of resource strings). Flag a statement when `effect` is `"Allow"` **and** either `action` contains `"*"` **or** `resource` contains `"*"`,
        **unless** every action in the statement is in the harmless set `{"s3:ListAllMyBuckets", "iam:ListUsers", "sts:GetCallerIdentity"}` (read-only, account-wide, never resource-scoped actions). Return the sorted list of flagged `sid`s, and print them.''',
@@ -296,18 +316,6 @@ blocks = [
        assert "DenyProd" not in audit(POLICY), "a Deny statement is not a privilege-escalation risk"
        assert out.strip().split("\\n") == ["FullAdmin", "WideDeploy"], repr(out)
        '''),
-    TABLE(['Cloud mistake', 'Analogue you know already', 'Standard check'], [
-        ['Wildcard IAM policy', 'a general-purpose SUID binary ([the checklist](#hack-priv/enum))', 'AWS IAM Access Analyzer, Prowler, ScoutSuite'],
-        ['Public storage bucket/blob', 'a world-readable share ([SMB enumeration](#hack-enum))', 'provider console\'s own public-access warnings; S3 bucket names are also guessable from a company\'s naming convention, the same [OSINT](#hack-osint) habit that finds subdomains'],
-        ['Long-lived access keys on a laptop or in CI', 'a leaked SSH private key ([OSINT](#hack-osint), [SSH](#hack-ssh))', 'short-lived credentials via [OIDC federation](#sec-supply/pipeline) instead of a stored key; secret scanning on every push'],
-        ['An exposed management API or dashboard with default credentials', 'the enumeration checklist in [Active Reconnaissance](#hack-enum)', 'authenticate every management surface; never expose it to the public Internet at all if a VPN or bastion will do'],
-    ], 'Cloud weaknesses, read as familiar ideas at scale'),
-
-    CALLOUT('deep', 'Protocol lens: delegation is new surface',
-            'Single sign-on, OAuth and federated cloud identity all solve a real problem (one login instead of a hundred passwords) by **delegating trust**: a user authenticates once, and a token stands in for them everywhere they go next. [SSH\'s host keys and certificates](#hack-ssh) asked who proves identity '
-            'and for how long; [Web and API Attacks](#hack-web) showed a token proves possession, not intent. Delegated identity multiplies both questions: a stolen token is not one door, it is every door the token was scoped to, and a validation mistake in the handoff (as [OAuth redirects](#sec-access/redirect-uri) showed) '
-            'is a new, purely administrative way to steal one.'),
-    WIDGET('hkiam'),
     CHECK('hack-modern-checkpoint', 'Container and cloud checkpoint',
           Q('An IAM statement grants two specific EC2 actions, but its resource field is `"*"`. Why is this still a serious finding?',
             [('It is not a finding; only wildcard actions matter', False), ('A wildcard resource lets those actions apply to every instance in the account, which is as broad in effect as granting all EC2 actions', True), ('Resource wildcards are always ignored by cloud providers', False), ('Only Deny statements use resource wildcards', False)],
@@ -318,13 +326,6 @@ blocks = [
           Q('Why does OIDC federation for a CI/CD pipeline reduce risk compared with a stored long-lived cloud access key?',
             [('It makes builds run faster', False), ('The pipeline receives a credential that expires in minutes and is issued fresh per run, instead of a permanent key that is valuable for as long as it remains unnoticed in a secrets store', True), ('It removes the need for any cloud permissions', False), ('It encrypts the build logs', False)],
             'This is the SSH certificate lesson again: a credential that expires quickly bounds how long a leak matters, whereas a long-lived key is a standing risk from the moment it is created until someone notices it leaked.')),
-    H2('Once you are there: post-exploitation, on your own scope', 'post'),
-    P('''Back to the single machine. Access to one account on one machine is rarely the goal of a real engagement; it is a vantage point. What you do with it is governed entirely by your [rules of engagement](#hack-rules): on your own lab, practise all of it; on a real test, only what was agreed, and nothing resembling the
-    "actions on objectives" of [the kill chain](#hack-rules/maps) without the client\'s explicit sign-off.'''),
-    UL('**Local credential hunting** is [OSINT\'s secret-scanning](#hack-osint) technique turned inward: the same patterns and the same entropy check that found a leaked key in a public repository find one in `~/.aws/credentials`, a `.env` file, or shell history on the box you are standing on. [Secrets in history](#hack-priv/secrets-in-history) has the command for a whole repository.',
-       '**Lateral movement** is [SSH pivoting](#hack-ssh) used for its intended, less innocent purpose: a key or password that works on this machine is worth trying on every machine this machine can reach, which is exactly why reusing one key or password everywhere turns one compromise into many.',
-       '**Persistence** (making access survive a reboot or a password change) is covered from the defender\'s side in [Defending Your Mac and Servers](#defend/audit): a cron job, a `launchd` agent, an added SSH key in `authorized_keys`. Finding and removing exactly these is also the defender\'s job during cleanup after a real test.',
-       '**Cleanup** matters even in an authorised test: remove any account, key or scheduled task you added, and tell the client what you removed, in the report, so nothing you left behind is mistaken for a real intrusion later.'),
     EX('hack-priv-ex-enumerate', 'Run the checklist on a machine you own', 'terminal',
        '''On your Mac, or inside a Linux VM in your lab, run three checks from [the checklist](#hack-priv/enum) and save the output: your own `sudo -l`, every SUID binary under `/usr/bin` and `/usr/local/bin`, and your crontab. Note which lines, if any, you would want a second opinion on.''',
        '''sudo -l 2>&1 | tee ~/lab/engagement/recon/sudo-l.txt

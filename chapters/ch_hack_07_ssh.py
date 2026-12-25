@@ -10,7 +10,7 @@ blocks = [
             'Every SSH connection asks two separate trust questions, and they are easy to confuse. "Is this really the server I think it is?" is answered by the **host key**. "Is this really the user it claims to be?" is answered by **authentication** (a password, a key, or both). '
             'Almost every weakness in this chapter is one of those two questions being skipped, cached carelessly, or answered by a check that trusts the network more than it should.'),
 
-    H2('What a scan of port 22 already tells you', 'recon'),
+    H2('SSH reconnaissance: what a scan of port 22 already tells you', 'recon'),
     P('''[Active Reconnaissance](#hack-enum) covered reading the version banner and treating it as a hypothesis, not a fact. SSH offers one further question before any authentication happens: which **algorithms** does the server offer for key exchange,
     host key type, ciphers and MAC? Servers that still offer old ones (`diffie-hellman-group1-sha1`, `arcfour`, 1024-bit Diffie-Hellman groups) are usually also behind on patches generally, so the algorithm list is a quick, non-intrusive signal.'''),
     TERM('''
@@ -92,6 +92,78 @@ blocks = [
     WIDGET('sim', cwd='~/lab', chapter='hack-ssh'),
     WIDGET('hkauthlog'),
     P('''Work out the classification in code, the way a detection rule would:'''),
+    CALLOUT('why', 'Why the account that got in matters more than the shape',
+            'In `sec/auth.txt`, `203.0.113.50` fails against `root` four separate times, then returns and succeeds against **`pi`**, the well-known default account of a Raspberry Pi, after only three tries. The shape (one source, one new account, few tries) looks nothing like the brute force '
+            'that came before it, and a detector keyed only on volume would miss it. The one signal that never fails is simpler: **any** successful login that follows **any** failures from the same source, on an account that was never the one being hammered, deserves a look, because it usually '
+            'means a guessable account was finally tried and worked.'),
+
+    H2('Keys, agent forwarding and SSH certificates', 'keys'),
+    P('''A key pair replaces "something you know" with "something you hold", and it removes the server\'s ability to be guessed against online, since there is no password to try. It does not remove every risk.'''),
+    TABLE(['Weakness', 'What goes wrong', 'Defence'], [
+        ['No passphrase', 'a stolen private key file is usable immediately', 'always set a passphrase, or use `ssh-agent` with a timeout'],
+        ['Weak or old key type', 'short RSA (1024-bit) and DSA keys are within reach of modern computation', 'generate Ed25519 (`ssh-keygen -t ed25519`) or RSA 4096'],
+        ['One key, many hosts', 'a single compromised key gives access everywhere it is trusted', 'a separate key per environment, or SSH certificates (below)'],
+        ['Leaked private key', 'committed to a repository, left in a backup, copied to a laptop that is later stolen', 'the scanning habits in [OSINT](#hack-osint); revoke and rotate the moment one leaks'],
+        ['Unlimited agent forwarding', 'see the next section', 'forward only to hosts you trust, or use `ProxyJump` instead'],
+    ], 'Where key-based authentication still goes wrong'),
+    P('''**Agent forwarding** (`ssh -A`, see [ssh-agent](#ssh/cmd-ssh-agent)) lets a second hop use the keys loaded in *your* local `ssh-agent`, without ever copying the private key to the first hop. That is the feature\'s whole point: you can jump from your laptop through a bastion to an internal server using one key that
+    never leaves your laptop. The risk is who else can ask your agent. Anyone with root, or your own user\'s privileges, on the **first hop** can use your forwarded agent for the few seconds your session is open, to authenticate as you to anything your key opens, including hosts you never
+    intended to reach from there. `ssh-add -l` shows what is currently loaded and forwardable; a server administrator can see that an incoming connection is carrying a forwarded agent in `SSH_AUTH_SOCK`.'''),
+    P('`ssh -A` to a host you do not administer, or one shared with people you do not fully trust, is the one habit in this chapter worth breaking first. `ssh-add -D` removes every key from your agent, which is the right thing to do before you forward it to a host you are not sure about. [The card for `ssh-add`](#ssh/cmd-ssh-add) shows how to have each use of a key confirmed.'),
+    P('''**SSH certificates** solve the "one key, many hosts, no expiry" problem directly: a certificate authority (itself just an SSH key pair, kept offline or in a vault) signs a short-lived certificate for a user or a host. Hosts trust the authority\'s public key once
+    (`TrustedUserCAKeys` in `sshd_config`), and every certificate it signs is accepted without ever touching `authorized_keys` again. Because certificates expire in hours, a leaked one stops mattering on its own; because they are logged at issue time, "who had access when" becomes a
+    database query instead of an audit of scattered key files. This is how large engineering organisations avoid the slow spread of `authorized_keys` entries that nobody remembers granting.'''),
+
+    H2('Pivoting: SSH as a tunnel', 'pivot'),
+    P('''An SSH connection carries more than a shell. **Port forwarding** turns it into a tunnel for other TCP traffic, and the direction of each kind decides what becomes reachable from where. This is a legitimate, everyday administration technique (reaching a database that only
+    listens on a server\'s loopback, demoing a local web server to a colleague) and it is also exactly how an intruder, once established on one machine, reaches machines that were never exposed to begin with. The mechanism does not know the difference; only the authorisation does.'''),
+    P('''[SSH tunnels](#ssh/tunnels) shows how to build the `-L`, `-R` and `-D` forwards, and [jump hosts](#ssh/jump-hosts-reaching-a-machine-behind-another) covers `-J`. From across the table the difference is the direction: a local forward (`-L`)
+    makes something *beyond* the server reachable from you, a remote forward (`-R`) makes something *on you* reachable on the server (by default only from the server itself), and a dynamic forward (`-D`) lets you reach whatever the server can. A remote forward is the shape of a classic "phone home" tunnel:
+    a remote forward makes the foothold open a port on the server, and a connection to that port leads back to a service on the attacker\'s machine, through a connection the attacker made outbound (so it crosses NAT and most firewalls without any inbound rule at all).'''),
+    WIDGET('hkpivot'),
+    P('''**Defending against unwanted tunnels** does not mean disabling forwarding everywhere; it means deciding, per host, who should be able to open one. `sshd_config` has three settings for exactly this: `AllowTcpForwarding no` on hosts that have no business relaying traffic,
+    `GatewayPorts no` (the default) so a remote forward binds to the server\'s loopback only, not every interface, and `PermitOpen` to name the only destinations a forward may reach. None of this is visible from the outside, which is why a forward that should not exist is a configuration
+    review finding, not a scan result.'''),
+
+    H2('Hardening and watching: the defender\'s half', 'defend'),
+    P('''Most of this chapter\'s weaknesses have a one-line fix in `/etc/ssh/sshd_config`, and the Linux server section of [Defending Your Mac and Servers](#defend/linux) covers several of these from the defender\'s side too. Collected here as a checklist:'''),
+    TABLE(['Setting', 'Effect'], [
+        ['`PasswordAuthentication no`', 'removes the online-guessing surface entirely; key or certificate only'],
+        ['`PermitRootLogin no`', 'forces a named account plus `sudo`, so every privileged action is attributable'],
+        ['`MaxAuthTries 3`, `LoginGraceTime 20`', 'shortens how long a connection can be probed before it is dropped'],
+        ['`AllowUsers` / `AllowGroups`', 'only listed accounts may use SSH at all, even with a correct key'],
+        ['`AllowTcpForwarding no`, `GatewayPorts no`', 'no tunnelling through hosts that do not need it'],
+        ['A bastion or jump host, reached only from a VPN or office IP range', 'the service most of the Internet can reach is reduced to one hardened, watched machine'],
+        ['`fail2ban` / `sshguard`', 'temporary bans after repeated failures, which shortens a brute force\'s useful window'],
+        ['Key rotation and short-lived certificates', 'bounds how long a leaked credential matters'],
+    ], 'An sshd_config checklist'),
+    P('''And the log line that is worth an alert on its own, from the earlier callout: a successful login immediately following failed attempts against **other** accounts from the **same** source. Here it is as a rule a monitoring system could run continuously:'''),
+    RUN('''
+        def suspicious_success(events, window_seconds=120):
+            """events: list of (time_seconds, source, account, outcome), time-ordered."""
+            recent_fails = {}            # source -> list of (time, account) that failed
+            findings = []
+            for t, src, acct, outcome in events:
+                recent_fails.setdefault(src, [])
+                recent_fails[src] = [(ft, fa) for ft, fa in recent_fails[src] if t - ft <= window_seconds]
+                if outcome == "ok":
+                    other_account_fails = [fa for _, fa in recent_fails[src] if fa != acct]
+                    if other_account_fails:
+                        findings.append((src, acct, len(other_account_fails)))
+                else:
+                    recent_fails[src].append((t, acct))
+            return findings
+
+        EVENTS = [
+            (0, "203.0.113.50", "root", "fail"), (5, "203.0.113.50", "root", "fail"), (10, "203.0.113.50", "root", "fail"),
+            (620, "203.0.113.50", "pi", "fail"), (624, "203.0.113.50", "pi", "fail"), (629, "203.0.113.50", "pi", "fail"),
+            (633, "203.0.113.50", "pi", "ok"),
+            (900, "192.168.1.23", "alice", "ok"),
+        ]
+        for src, acct, n in suspicious_success(EVENTS, window_seconds=700):
+            print(f"{src}: logged in as {acct} after failing {n} other account(s) nearby")
+        '''),
+    H2('Practice', 'practice'),
     EX('hack-ssh-ex-classify', 'Brute force, spray, or neither?', 'py',
        '''`EVENTS` holds `(source, account, outcome)` triples for one window. Write `classify(events)` returning, per source, one of `"brute-force"` (every attempt is against the **same** account, and there are **5 or more** attempts), `"spray"` (**4 or more distinct accounts**, at most 2 attempts each on average)
        or `"low-volume"` (anything else). Print `SOURCE RESULT`, sorted by source.''',
@@ -146,35 +218,6 @@ blocks = [
        assert r["192.168.1.23"] == "low-volume", r
        assert out.strip().split("\\n") == ["192.168.1.23 low-volume", "198.51.100.77 spray", "203.0.113.50 brute-force"], repr(out)
        '''),
-    CALLOUT('why', 'Why the account that got in matters more than the shape',
-            'In `sec/auth.txt`, `203.0.113.50` fails against `root` four separate times, then returns and succeeds against **`pi`**, the well-known default account of a Raspberry Pi, after only three tries. The shape (one source, one new account, few tries) looks nothing like the brute force '
-            'that came before it, and a detector keyed only on volume would miss it. The one signal that never fails is simpler: **any** successful login that follows **any** failures from the same source, on an account that was never the one being hammered, deserves a look, because it usually '
-            'means a guessable account was finally tried and worked.'),
-
-    H2('Keys: the stronger method, with its own ways to fail', 'keys'),
-    P('''A key pair replaces "something you know" with "something you hold", and it removes the server\'s ability to be guessed against online, since there is no password to try. It does not remove every risk.'''),
-    TABLE(['Weakness', 'What goes wrong', 'Defence'], [
-        ['No passphrase', 'a stolen private key file is usable immediately', 'always set a passphrase, or use `ssh-agent` with a timeout'],
-        ['Weak or old key type', 'short RSA (1024-bit) and DSA keys are within reach of modern computation', 'generate Ed25519 (`ssh-keygen -t ed25519`) or RSA 4096'],
-        ['One key, many hosts', 'a single compromised key gives access everywhere it is trusted', 'a separate key per environment, or SSH certificates (below)'],
-        ['Leaked private key', 'committed to a repository, left in a backup, copied to a laptop that is later stolen', 'the scanning habits in [OSINT](#hack-osint); revoke and rotate the moment one leaks'],
-        ['Unlimited agent forwarding', 'see the next section', 'forward only to hosts you trust, or use `ProxyJump` instead'],
-    ], 'Where key-based authentication still goes wrong'),
-    P('''**Agent forwarding** (`ssh -A`, see [ssh-agent](#ssh/cmd-ssh-agent)) lets a second hop use the keys loaded in *your* local `ssh-agent`, without ever copying the private key to the first hop. That is the feature\'s whole point: you can jump from your laptop through a bastion to an internal server using one key that
-    never leaves your laptop. The risk is who else can ask your agent. Anyone with root, or your own user\'s privileges, on the **first hop** can use your forwarded agent for the few seconds your session is open, to authenticate as you to anything your key opens, including hosts you never
-    intended to reach from there. `ssh-add -l` shows what is currently loaded and forwardable; a server administrator can see that an incoming connection is carrying a forwarded agent in `SSH_AUTH_SOCK`.'''),
-    P('`ssh -A` to a host you do not administer, or one shared with people you do not fully trust, is the one habit in this chapter worth breaking first. `ssh-add -D` removes every key from your agent, which is the right thing to do before you forward it to a host you are not sure about. [The card for `ssh-add`](#ssh/cmd-ssh-add) shows how to have each use of a key confirmed.'),
-    P('''**SSH certificates** solve the "one key, many hosts, no expiry" problem directly: a certificate authority (itself just an SSH key pair, kept offline or in a vault) signs a short-lived certificate for a user or a host. Hosts trust the authority\'s public key once
-    (`TrustedUserCAKeys` in `sshd_config`), and every certificate it signs is accepted without ever touching `authorized_keys` again. Because certificates expire in hours, a leaked one stops mattering on its own; because they are logged at issue time, "who had access when" becomes a
-    database query instead of an audit of scattered key files. This is how large engineering organisations avoid the slow spread of `authorized_keys` entries that nobody remembers granting.'''),
-
-    H2('Pivoting: SSH as a tunnel', 'pivot'),
-    P('''An SSH connection carries more than a shell. **Port forwarding** turns it into a tunnel for other TCP traffic, and the direction of each kind decides what becomes reachable from where. This is a legitimate, everyday administration technique (reaching a database that only
-    listens on a server\'s loopback, demoing a local web server to a colleague) and it is also exactly how an intruder, once established on one machine, reaches machines that were never exposed to begin with. The mechanism does not know the difference; only the authorisation does.'''),
-    P('''[SSH tunnels](#ssh/tunnels) shows how to build the `-L`, `-R` and `-D` forwards, and [jump hosts](#ssh/jump-hosts-reaching-a-machine-behind-another) covers `-J`. From across the table the difference is the direction: a local forward (`-L`)
-    makes something *beyond* the server reachable from you, a remote forward (`-R`) makes something *on you* reachable on the server (by default only from the server itself), and a dynamic forward (`-D`) lets you reach whatever the server can. A remote forward is the shape of a classic "phone home" tunnel:
-    a remote forward makes the foothold open a port on the server, and a connection to that port leads back to a service on the attacker\'s machine, through a connection the attacker made outbound (so it crosses NAT and most firewalls without any inbound rule at all).'''),
-    WIDGET('hkpivot'),
     EX('hack-ssh-ex-forward', 'Which forward reaches what?', 'py',
        '''Write `reachable(forwards)`, where each forward is a dict with `kind` (`"L"` or `"R"`), `listen_port`, `dest_host` and `dest_port`. For an `"L"` forward, return a pair meaning *"a connection to `localhost:listen_port` on the client reaches `dest_host:dest_port` as the server sees it"*,
        as the string `f"client:{listen_port} -> (via server) -> {dest_host}:{dest_port}"`. For an `"R"` forward, reverse the direction: `f"server:{listen_port} -> (via client) -> {dest_host}:{dest_port}"`. Print one line per forward, in the order given.''',
@@ -214,48 +257,6 @@ blocks = [
        assert reachable(FORWARDS) == ["client:9000 -> (via server) -> db.internal:5432", "server:8080 -> (via client) -> 127.0.0.1:3000"], reachable(FORWARDS)
        assert out.strip().split("\\n") == ["client:9000 -> (via server) -> db.internal:5432", "server:8080 -> (via client) -> 127.0.0.1:3000"], repr(out)
        '''),
-    P('''**Defending against unwanted tunnels** does not mean disabling forwarding everywhere; it means deciding, per host, who should be able to open one. `sshd_config` has three settings for exactly this: `AllowTcpForwarding no` on hosts that have no business relaying traffic,
-    `GatewayPorts no` (the default) so a remote forward binds to the server\'s loopback only, not every interface, and `PermitOpen` to name the only destinations a forward may reach. None of this is visible from the outside, which is why a forward that should not exist is a configuration
-    review finding, not a scan result.'''),
-
-    H2('Hardening and watching: the defender\'s half', 'defend'),
-    P('''Most of this chapter\'s weaknesses have a one-line fix in `/etc/ssh/sshd_config`, and the Linux server section of [Defending Your Mac and Servers](#defend/linux) covers several of these from the defender\'s side too. Collected here as a checklist:'''),
-    TABLE(['Setting', 'Effect'], [
-        ['`PasswordAuthentication no`', 'removes the online-guessing surface entirely; key or certificate only'],
-        ['`PermitRootLogin no`', 'forces a named account plus `sudo`, so every privileged action is attributable'],
-        ['`MaxAuthTries 3`, `LoginGraceTime 20`', 'shortens how long a connection can be probed before it is dropped'],
-        ['`AllowUsers` / `AllowGroups`', 'only listed accounts may use SSH at all, even with a correct key'],
-        ['`AllowTcpForwarding no`, `GatewayPorts no`', 'no tunnelling through hosts that do not need it'],
-        ['A bastion or jump host, reached only from a VPN or office IP range', 'the service most of the Internet can reach is reduced to one hardened, watched machine'],
-        ['`fail2ban` / `sshguard`', 'temporary bans after repeated failures, which shortens a brute force\'s useful window'],
-        ['Key rotation and short-lived certificates', 'bounds how long a leaked credential matters'],
-    ], 'An sshd_config checklist'),
-    P('''And the log line that is worth an alert on its own, from the earlier callout: a successful login immediately following failed attempts against **other** accounts from the **same** source. Here it is as a rule a monitoring system could run continuously:'''),
-    RUN('''
-        def suspicious_success(events, window_seconds=120):
-            """events: list of (time_seconds, source, account, outcome), time-ordered."""
-            recent_fails = {}            # source -> list of (time, account) that failed
-            findings = []
-            for t, src, acct, outcome in events:
-                recent_fails.setdefault(src, [])
-                recent_fails[src] = [(ft, fa) for ft, fa in recent_fails[src] if t - ft <= window_seconds]
-                if outcome == "ok":
-                    other_account_fails = [fa for _, fa in recent_fails[src] if fa != acct]
-                    if other_account_fails:
-                        findings.append((src, acct, len(other_account_fails)))
-                else:
-                    recent_fails[src].append((t, acct))
-            return findings
-
-        EVENTS = [
-            (0, "203.0.113.50", "root", "fail"), (5, "203.0.113.50", "root", "fail"), (10, "203.0.113.50", "root", "fail"),
-            (620, "203.0.113.50", "pi", "fail"), (624, "203.0.113.50", "pi", "fail"), (629, "203.0.113.50", "pi", "fail"),
-            (633, "203.0.113.50", "pi", "ok"),
-            (900, "192.168.1.23", "alice", "ok"),
-        ]
-        for src, acct, n in suspicious_success(EVENTS, window_seconds=700):
-            print(f"{src}: logged in as {acct} after failing {n} other account(s) nearby")
-        '''),
     EX('hack-ssh-ex-config', 'Write the hardened sshd_config lines', 'terminal',
        '''On your Mac (or inside a Linux VM in your lab) find the active `sshd_config` and print the current value of four settings: `PasswordAuthentication`, `PermitRootLogin`, `MaxAuthTries` and `AllowTcpForwarding`. Then write what you would change each one to, as comments, without
        editing the real file.''',
