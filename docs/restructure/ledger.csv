@@ -1355,3 +1355,4 @@ a9ee9e4a4e47,table,wireshark-ref/capture-syntax,wireshark-ref/capture-syntax,mer
 47c01d286da6,table,next/inventory,next/inventory,merged,"Same skills; filesystem is file system, and the HTTP row names HTTP and TLS and TLS."
 aefe30934da7,table,next/certs,next/certs,merged,"Same table; the Python row names the Python section, from Getting Started with Python."
 2aeeaa7da037,table,httpclient/explore,httpclient-explore/explore,merged,"The get row now says a missing path fetches the current directory, and links are added only when Add links from pages I fetch to the map is on."
+fc1a216d9dd8,table,csv,csv,merged,"The BOM row now names the byte order mark, and says utf-8-sig drops that mark when it is present."

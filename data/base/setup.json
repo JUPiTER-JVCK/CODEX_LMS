@@ -560,7 +560,7 @@
   },
   {
    "t": "p",
-   "text": "From here on, one command does most of the work. `brew install NAME` downloads a tool, with everything it depends on, and puts its command on your `PATH`. `brew install --cask NAME` downloads an application and moves it into `/Applications`. Add `--dry-run` to see what would happen without installing anything, and never put `sudo` in front."
+   "text": "From here on, one command does most of the work. `brew install NAME` downloads a tool, with everything it depends on, and puts its command on your `PATH`. `brew install --cask NAME` downloads an application and moves it into `/Applications`. Add `--dry-run` to see what would happen without installing anything, and never put `sudo` in front. The card also shows `command -v jq > /dev/null || brew install jq`. `command -v` prints where a command would run from and fails if it does not exist, so the install runs only when `jq` is missing."
   },
   {
    "t": "cmd",
@@ -643,20 +643,20 @@
      "out": "",
      "anat": [
       {
+       "tok": "command -v",
+       "exp": "prints where a command would run from, and fails if the command does not exist"
+      },
+      {
+       "tok": "||",
+       "exp": "runs what follows only after the command on the left fails"
+      },
+      {
        "tok": "brew",
        "exp": "the Homebrew command"
       },
       {
        "tok": "install",
        "exp": "the sub-command: fetch and install"
-      },
-      {
-       "tok": "--cask",
-       "exp": "the names that follow are applications, not command-line tools"
-      },
-      {
-       "tok": "wireshark-app",
-       "exp": "the cask (package) name"
       }
      ],
      "line": 257

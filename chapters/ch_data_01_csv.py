@@ -2,12 +2,12 @@ from lib import *
 
 blocks = [
     P("A CSV row describes one record. Commas mark field boundaries until a field is quoted, in which case the same comma belongs to the value. Let a parser decide where a row ends before you infer what kinds of values its fields hold. [Python and the network](#py-net) treated bytes as messages on a wire; here the same bytes are a table that a later program will join, group and trust."),
-    CALLOUT('tip', 'Keep parsing and cleaning distinct', 'A parser can correctly read an empty string. Your schema decides whether it means no value, zero, or a deliberate blank.'),
+    CALLOUT('tip', 'Keep parsing and cleaning distinct', 'A parser can correctly read an empty string. Your schema, the decisions about what each field means, decides whether it means no value, zero, or a deliberate blank.'),
     TABLE(['Feature', 'Example', 'What to preserve'], [
         ['Quoted field', '"Hall, East"', 'The comma in the name'],
         ['Doubled quote', '"Unit ""A"""', 'The quote character'],
         ['Quoted newline', 'A note over two lines', 'One record containing both lines'],
-        ['UTF-8 BOM', 'Bytes EF BB BF before the header', 'Decode with utf-8-sig when a BOM may be present'],
+        ['UTF-8 BOM, a byte order mark', 'Bytes EF BB BF before the header', 'Decode with utf-8-sig, which drops that mark when it is present'],
     ]),
     H2('Text encoding: before the first comma there are bytes', 'text-decoding'),
     P('A station sends a file named `entrances.csv`. The first hall is called Café Nord. On one computer the name looks right. On another the last letter of Café looks like two strange characters. Both computers find the same number of fields. Why did a check on the column count miss the problem?'),
@@ -270,7 +270,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('csv', 'Working with CSV and Tabular Data',
-                  'Read quoted records, validate a schema and summarise a table.', 'py-net', 85,
+                  'Read quoted records, validate a schema, the decisions about what each field means, and summarise a table.', 'py-net', 85,
                   ['Parse quoted records', 'Distinguish empty and missing values', 'Stream an aggregate and export it'],
                   blocks, [('logical record', 'a row recovered by parsing, possibly spanning several physical lines'),
                            ('round trip', 'writing a value and reading it back to check what survived'),
