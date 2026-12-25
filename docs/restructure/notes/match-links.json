@@ -1,0 +1,95 @@
+{
+  "agent": "match-links",
+  "branch": "cursor/match-links-5c51",
+  "base": "679c2a95a1481e33e82fee4e3abae36520cc7d40",
+  "redirects": [],
+  "ledger": [],
+  "errata": [],
+  "locked": [],
+  "repairs": [
+    {
+      "file": "labs/rf/README.md",
+      "old": "These files belong to the part **RF & Wireless Instruments** (`#rf-physics` to `#rf-capstone`).",
+      "new": "These files belong to the part **Wireless and Radio** (`#rf-physics` to `#rf-capstone`).",
+      "why": "data/parts.json names the part Wireless and Radio. The chapter hashes still exist."
+    },
+    {
+      "file": "chapters/ch_7_cisco.py",
+      "old": "https://www.cisco.com/c/en/us/about/trust-center/resilient-infrastructure/insecure-feature-restrictions-on-ios-xe.html",
+      "new": "https://www.cisco.com/site/us/en/about/trust-center/insecure-feature-restrictions-on-ios-xe.html",
+      "why": "The old Cisco address still answers, then the browser lands on the new address. Heading: Insecure Feature Restrictions on IOS XE."
+    }
+  ],
+  "for_documents": [
+    {
+      "file": "data/base/next.json",
+      "where": "practice table, picoCTF row",
+      "old": "[picoCTF](https://picoctf.org/)",
+      "new": "[CyLab Security Academy](https://learn.cylabacademy.org/)",
+      "proposed_sentence_cell": "A beginner-friendly capture-the-flag with a permanent practice gym",
+      "why": "Safari: can't find the server picoctf.org. DNS SERVFAIL for picoctf.org, www.picoctf.org and play.picoctf.org. Safari opened https://learn.cylabacademy.org/get-started. Banner: play.picoctf.org is now CyLab Security Academy. Same challenges, same community. The documents agent owns next. This file was not edited."
+    }
+  ],
+  "readme_wiki": {
+    "wrong_addresses": [],
+    "note": "README.md and docs/wiki/ chapter routes checked against the live book and redirects. None led nowhere. No old or new address to hand to the documents agent."
+  },
+  "websites": {
+    "curl_failures_same_as_websites_before": [
+      "https://bgp.tools/",
+      "https://netflixtechblog.com/linux-performance-analysis-in-60-000-milliseconds-accc10403c55",
+      "https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html",
+      "https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html",
+      "https://nlp.stanford.edu/IR-book/",
+      "https://picoctf.org/",
+      "https://www.cisco.com/c/en/us/about/trust-center/resilient-infrastructure/insecure-feature-restrictions-on-ios-xe.html"
+    ],
+    "opened_and_matched": [
+      {
+        "url": "https://bgp.tools/",
+        "curl": "403",
+        "browser": "Safari and Chromium. Heading: Browse the Internet ecosystem."
+      },
+      {
+        "url": "https://netflixtechblog.com/linux-performance-analysis-in-60-000-milliseconds-accc10403c55",
+        "curl": "403",
+        "browser": "Safari. Title: Linux Performance Analysis in 60,000 Milliseconds. Chromium stayed on a Cloudflare check."
+      },
+      {
+        "url": "https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html",
+        "curl": "403",
+        "browser": "Safari landed on OpenCV 4.13.0 Morphological Transformations. The 4.x address is still the living alias."
+      },
+      {
+        "url": "https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html",
+        "curl": "403",
+        "browser": "Safari landed on OpenCV 4.13.0 Smoothing Images. Chromium stayed on a Cloudflare check."
+      },
+      {
+        "url": "https://www.cisco.com/c/en/us/about/trust-center/resilient-infrastructure/insecure-feature-restrictions-on-ios-xe.html",
+        "curl": "403",
+        "browser": "Safari ended at https://www.cisco.com/site/us/en/about/trust-center/insecure-feature-restrictions-on-ios-xe.html. Heading: Insecure Feature Restrictions on IOS XE. Link in cisco updated."
+      }
+    ],
+    "left_open": [
+      {
+        "url": "https://nlp.stanford.edu/IR-book/",
+        "in": "pr-search",
+        "curl": "000",
+        "browser": "Chromium: ERR_CONNECTION_CLOSED. Safari tab stayed Untitled and blank. Name resolved to 171.64.67.140. curl and the local proxy returned 502.",
+        "why_not_dead": "websites-before.txt did not call this dead. A public index still returns the companion page for Introduction to Information Retrieval, with the HTML and PDF editions. No equal replacement was written into the chapter, because the original address is still the published home of that book."
+      }
+    ],
+    "moved": [
+      {
+        "url": "https://picoctf.org/",
+        "in": "next",
+        "curl": "000",
+        "browser": "Safari: Safari Can't Find the Server. Can't open the page https://picoctf.org because Safari can't find the server picoctf.org. Chromium: ERR_NAME_NOT_RESOLVED. nslookup SERVFAIL on the local resolver, 8.8.8.8 and 1.1.1.1.",
+        "equal_source": "https://learn.cylabacademy.org/",
+        "why": "The practice gym moved. next is owned by the documents agent, so the proposed replacement is under for_documents. No ledger row: the sentence can keep its meaning with the new address."
+      }
+    ],
+    "called_dead": []
+  }
+}
