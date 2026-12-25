@@ -73,7 +73,7 @@
  ],
  "follow": [
   "after fields: rfdev-nrf lora, wltest rfdev-nrf, rf-capstone wltest. The build succeeded; no cycle. Book order is lora, rfdev-nrf, wltest, rf-capstone, hack-rules.",
-  "Study times, nearest five: rfdev-nrf 125 (formula 125.03), wltest 55 (formula 55.11), rf-capstone 105 (formula 104.06). The capstone project still states 120 minutes.",
+  "Study times, nearest five: rfdev-nrf 125 (formula 125.03), wltest 55 (formula 55.11), rf-capstone 105 (formula 104.08). The capstone project still states 120 minutes.",
   "Practice heading added in wltest. Item IDs stay.",
   "Cards moved to Command reference: rfdev-nrf west build, nrfutil pkg generate, nrfutil dfu usb-serial under ref-dfu; nrfutil ble-sniffer under ref-sniffer. Card IDs and card words stay.",
   "rf-capstone now ends with Key terms and what comes next, ID glossary-and-next-steps. The sources heading is Sources, ID sources. The closing still leads to hack-rules.",
@@ -101,7 +101,8 @@
   "rf-capstone": [
    "opening: new links #wltest and #wltest/severity, and new four, are the chapter that comes before and the four questions.",
    "plan: PMF and the RSN element are explained in the tables.",
-   "timeline, absence, evidence, sample: missing and new commands and numbers against phase3 are E252, E253, E250 and E251, already fixed before this unit. The sample count sentences were false at unit start and were corrected after the second reader: four examined became five, both Wi-Fi networks became LabNet and LabNet-5, and four of six became five of six. F1 to F4 and assets.json were already in the chapter.",
+   "timeline, absence, evidence: missing and new commands and numbers against phase3 are E252, E253 and E250, already fixed before this unit.",
+   "sample: missing and new F4 and 6 GHz lines against phase3 are E251, already fixed. After the second reader, missing four and new five, and the missing Both Wi-Fi networks line, are the corrected count sentences. Six authorised assets stay. F1 names LabNet and LabNet-5. Five assets were examined. The same four and Five change against the unit start.",
    "sources: the closing paragraph moved to glossary-and-next-steps. The sources paragraph stays. The heading is Sources.",
    "glossary-and-next-steps is new. The close still leads to hack-rules."
   ]
