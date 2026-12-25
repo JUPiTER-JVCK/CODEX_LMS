@@ -12,7 +12,7 @@ blocks = [
     P('One letter exchanged, and nobody would have noticed until the first visitor did.'),
     TABLE(['You need', 'Details'], [
         ['Time', 'an afternoon'],
-        ['Chapters', '[Git and GitHub](#github), [HTML](#html), and [B02: Drift](#pr-game); at least one finished project'],
+        ['Chapters', '[Git and GitHub](#github), [HTML](#html), and [B02: A Game in the Browser](#pr-game); at least one finished project'],
         ['Tools', 'git, a GitHub account, Python; Playwright for the test in the browser'],
         ['You practise', 'building, checking and publishing automatically, with as few rights as possible'],
     ]),
@@ -126,6 +126,6 @@ CHAPTER = chapter('pr-ship', 'B14: Ship It',
                       'A published site is a clean copy of what visitors need. The build writes that copy from a list of projects, and leaves tests, notes and files that begin with a dot behind.',
                       'A check that reads the pages as text finds a link that leads nowhere, a link that begins with `/`, a missing language or title, a missing `alt` or button text, a heavy file and anything that looks like a secret key.',
                       'A smoke test opens the front page and the pages it links to in a real browser without a window, and listens for an error, a missing file or a page that sticks out at the side.',
-                      'GitHub Actions runs that line on every push and every pull request. Only the publish job may write Pages, and only from `main` after a green check.',
+                      'GitHub Actions runs that line on a push to `main` and on every pull request. A push to another branch does not run it. Only the publish job may write Pages, and only from `main` after a green check.',
                       'What was checked is packed and published unchanged. The checked folder is not built a second time.',
                   ])

@@ -619,7 +619,7 @@
       }
      ],
      "gotchas": [
-      "Without `destroy()` after a time-out, the socket keeps trying in the background and holds a file descriptor until the operating system gives up, which takes over a minute on macOS."
+      "Without `destroy()` after a timeout, the socket keeps trying in the background and holds a file descriptor until the operating system gives up, which takes over a minute on macOS."
      ],
      "notes": [],
      "line": 610
