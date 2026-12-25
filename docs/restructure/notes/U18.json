@@ -1,0 +1,153 @@
+{
+  "unit": "U18",
+  "chapters": [
+    "crypto",
+    "crypto-classical",
+    "crypto-hashing",
+    "crypto-collisions",
+    "crypto-symmetric",
+    "crypto-asymmetric",
+    "crypto-signatures"
+  ],
+  "base": "e6280e142dcc00574872bb61b53b0db50ba32d78",
+  "times": {
+    "crypto": {"formula": 98.65, "rounded": 100, "stated": 100},
+    "crypto-classical": {"formula": 111.73, "rounded": 110, "stated": 110},
+    "crypto-hashing": {"formula": 98.82, "rounded": 100, "stated": 100},
+    "crypto-collisions": {"formula": 51.60, "rounded": 50, "stated": 50},
+    "crypto-symmetric": {"formula": 113.37, "rounded": 115, "stated": 115},
+    "crypto-asymmetric": {"formula": 117.75, "rounded": 120, "stated": 120},
+    "crypto-signatures": {"formula": 76.40, "rounded": 75, "stated": 75}
+  },
+  "errata": {
+    "E190": "already fixed. crypto/rng now names RDSEED as the hardware source and RDRAND as the generator it seeds. Not edited here.",
+    "E191": "already fixed. The foundations table, the Sweet32 glossary and the symmetric checkpoint now say 32 GiB, about 34.4 GB. Not undone.",
+    "E192": "already fixed. The Vigenere diagram now says the key letter beneath it. Not edited here.",
+    "E193": "already fixed. The collision why now says bytes 0x1C0 to 0x1C3 are zero padding. Not edited here.",
+    "E194": "already fixed. The collisions history paragraph now says several of the collisions were turned into forged signatures. Not edited here.",
+    "E195": "already fixed. The FileVault tip now says AES-XTS hides the data and does not authenticate it. Not edited here.",
+    "E196": "already fixed. The symmetric opening now says encryption is fast when the processor has AES instructions, and that AES-GCM makes the ciphertext longer. Not undone.",
+    "E197": "already fixed. The curve program now prints 18 points plus infinity. Not edited here.",
+    "E198": "already fixed. PKCS#1 v1.5 encryption padding is random, but its format is rigid. Not edited here.",
+    "E199": "already fixed. The browser example now says deriveKey turns the ECDH secret straight into an AES key, and that a real protocol runs HKDF first. Not edited here.",
+    "E200": "already fixed. The signatures paragraph now says Safari prints TeamIdentifier=not set and no timestamp. Not edited here."
+  },
+  "errata_new": [],
+  "locked": [
+    "crypto-asymmetric: the danger box Randomness is part of the key moved from rsa-padding to Practice, immediately before crypto-ex-shared-prime, so that exercise below stays true. The box text is unchanged.",
+    "crypto/keylength: the quantum box is kind deep, not locked. Its link already points at crypto-modern/lattice. The box text was not changed.",
+    "No other locked box in this unit changed place, link or text."
+  ],
+  "later": [
+    [
+      "Audit U18 asked to trim crypto-hashing/hashes and crypto-hashing/passwords. STYLE says do not shorten a section to hit a length. C46 had already merged the two status tables. The first paragraph of hashes now recalls the avalanche effect and still leads into the program. The password tables stay.",
+      "Audit U18 hashes and passwords; STYLE.md"
+    ],
+    [
+      "C14: post-quantum cryptography. Home crypto-modern. Two sentences stay in crypto-asymmetric/pqc. Phase 3 already did this. Not undone.",
+      "BLUEPRINT C14; Phase 3 G09"
+    ],
+    [
+      "C44: the envelope encryption lab. Phase 3 already placed it. placements.json was not edited. If the lab is still under crypto-asymmetric/hybrid, that is a lead change.",
+      "BLUEPRINT C44; user rule: do not edit placements"
+    ],
+    [
+      "C46: small hashing trims. Phase 3 already merged the status tables. Not undone.",
+      "BLUEPRINT C46"
+    ],
+    [
+      "Audit C7: crypto-collisions/history, crypto-signatures/real-world and its exercise use certificate authority, intermediate and chain before crypto-pki. This unit added a half-sentence on intermediate CA. The primer in networks/web is outside this unit.",
+      "Audit U18, consolidation map C7"
+    ],
+    [
+      "crypto-signatures: an opening picture that shows a signature. The present drawing fits crypto-asymmetric/ecc better. A new drawing was not made.",
+      "Audit U18, Later"
+    ],
+    [
+      "crypto-symmetric: a See it for real section. The fdesetup and hdiutil lines in mac could become it. None was invented.",
+      "Audit U18, Later; STYLE.md"
+    ],
+    [
+      "crypto: a small exercise on the table of the six tools, as a bridge from networking and web. No exercise was invented.",
+      "Audit U18, Later"
+    ],
+    [
+      "No chapter in this unit has a Command reference. None has a run of three command cards.",
+      "STYLE.md"
+    ],
+    [
+      "No chapter had a Common mistakes section, and none was invented.",
+      "STYLE.md"
+    ]
+  ],
+  "placements": [
+    "data/placements.json, add/crypto-hashing/hashes, lab hashint: the about text still says the digest is the hash's final state, which matters in the next section. Better: which is what a length-extension attack continues from. Lead only; not edited here.",
+    "The envelope encryption lab placement is a lead file. This unit did not edit placements.json."
+  ],
+  "redirects": [],
+  "terms": [
+    "crypto-signatures glossary: canonicalization became canonicalisation, to match the prose.",
+    "crypto-symmetric glossary: initialization vector became initialisation vector.",
+    "tokenization stays as the industry name in crypto.",
+    "notarization stays as Apple's name.",
+    "No glossary term was added, moved or dropped, except the two spelling changes above."
+  ],
+  "follow": [
+    "after fields: crypto ai-security, crypto-symmetric crypto-collisions. The others already matched the book order. python3.12 tools/chapters.py && python3.12 tools/build.py succeeded; no cycle.",
+    "crypto level is now core. crypto-collisions stays advanced.",
+    "Study times, nearest five: crypto 100, crypto-classical 110, crypto-hashing 100, crypto-collisions 50, crypto-symmetric 115, crypto-asymmetric 120, crypto-signatures 75. Formula values were 98.65, 111.73, 98.82, 51.60, 113.37, 117.75, 76.40.",
+    "needs: crypto codes, computers, py-modules; classical crypto, computers, py-data; hashing crypto, apis, py-modules; collisions crypto-hashing, formats, py-files; symmetric crypto, crypto-classical, crypto-hashing; asymmetric crypto-symmetric, crypto, crypto-hashing; signatures crypto-asymmetric, crypto-hashing, apis.",
+    "README and contents tables are generated by the lead.",
+    "The second reader of Task 4.4 was not run in this unit."
+  ],
+  "facts": {
+    "crypto": [
+      "opening: new links #ai-security, #http, #ssh, #apis and #crypto-symmetric",
+      "keylength: 32 GB became 32 GiB. E191, already fixed",
+      "entropy: LCG exercise now in Practice; new link #codes/entropy; RDSEED is E190",
+      "overhead: constraints exercise now in Practice",
+      "close: missing later-chapter links; next is Classical Ciphers"
+    ],
+    "crypto-classical": [
+      "opening: new link #crypto",
+      "vigenere: beneath it is E192, already fixed",
+      "xor: new link to py-basics; flip exercise now in Practice",
+      "practice: new age install and encrypt commands"
+    ],
+    "crypto-hashing": [
+      "opening: new link #crypto-classical",
+      "uses: new openssl dgst sentence before the card",
+      "practice: the section is new"
+    ],
+    "crypto-collisions": [
+      "build: exercise now in Practice; CRC wording is E193, already fixed",
+      "history: intermediate CA and web of trust explained in the table"
+    ],
+    "crypto-symmetric": [
+      "opening: new link #crypto-collisions",
+      "aead: FileVault sentence is E195, already fixed",
+      "mac: checkpoint now in Practice; 32 GB became 32 GiB, E191"
+    ],
+    "crypto-asymmetric": [
+      "opening: new link #crypto-symmetric",
+      "ecc: 18 points is E197, already fixed",
+      "hybrid: deriveKey sentence is E199, already fixed",
+      "tools: ossl defined; transcript unchanged",
+      "danger box moved to Practice; text unchanged"
+    ],
+    "crypto-signatures": [
+      "opening: new link #crypto-asymmetric",
+      "real-world: TeamIdentifier=not set is E200, already fixed",
+      "glossary: canonicalisation",
+      "exercises: the Practice heading, because practice is taken"
+    ]
+  },
+  "questions": [
+    "Should crypto-hashing/hashes and passwords still be trimmed, against STYLE's rule not to shorten?",
+    "Should the placements lab hashint text be updated by the lead?"
+  ],
+  "not_run": [
+    "The second reader of Task 4.4 was not run.",
+    "test/blocks.py was not run: no example output changed in this unit. E197 had already updated the stored curve output before this unit."
+  ]
+}
