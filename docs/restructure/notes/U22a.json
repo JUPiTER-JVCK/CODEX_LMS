@@ -73,7 +73,7 @@
    "ble-phy: new 4-byte, the MIC at first use",
    "connect: new 37 and before, the channel map and the supervision timeout",
    "sc: new link #crypto-symmetric/modes",
-   "check: practice items, answers and limiting words moved to practice; 70% fewer words because the exercises left. pairing vs phase3: E010 already fixed before this unit",
+   "check: practice items, answers and limiting words moved to practice; 70% fewer words because the exercises left. pairing and the checkpoint vs phase3: E010 already fixed before this unit, including the missing answer and the missing c1",
    "practice is new"
   ],
   "lowpower": [
