@@ -202,6 +202,776 @@
    "line": 1613
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Objects",
+   "id": "objects",
+   "line": 1900
+  },
+  {
+   "t": "p",
+   "text": "An object is a collection of **properties**: string (or symbol) keys with values. Quotes around keys are optional when the key is a valid identifier and required otherwise (`'content-type'`). Read properties with a dot when the key is a fixed identifier, and with brackets when it contains other characters or is held in a variable.",
+   "line": 1902
+  },
+  {
+   "t": "p",
+   "text": "Object literals have three shorthands: `{ host, port }` means `{ host: host, port: port }`, `describe() { ... }` defines a method, and `[expr]: value` computes the key. A missing property reads as `undefined`, never a `KeyError`. To test whether a key exists, `'ip' in obj` also sees inherited keys, while `Object.hasOwn(obj, 'ip')` checks only the object's own properties. `delete obj.key` removes a property.",
+   "line": 1904
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "const host = 'pi';\nconst port = 22;\nconst field = 'last-seen';\nconst d = {\n  host,\n  port,\n  [field]: '2026-10-05',\n  'content-type': 'ssh',\n  describe() {\n    return `${this.host}:${this.port}`;\n  },\n};\nconsole.log(d);\nconsole.log(d.host, d['last-seen'], d[field], d.describe(), d.mac);\nconsole.log('port' in d, 'toString' in d, Object.hasOwn(d, 'toString'));\ndelete d['content-type'];\nconsole.log(Object.keys(d));",
+   "line": 1906,
+   "out": "{\n  host: 'pi',\n  port: 22,\n  'last-seen': '2026-10-05',\n  'content-type': 'ssh',\n  describe: [Function: describe]\n}\npi 2026-10-05 2026-10-05 pi:22 undefined\ntrue true false\n[ 'host', 'port', 'last-seen', 'describe' ]"
+  },
+  {
+   "t": "p",
+   "text": "`'toString' in d` is true because every plain object inherits `toString` from `Object.prototype` (the prototype chain is the subject of [JavaScript in Depth](#js-deeper/prototypes)). Inside `describe`, `this` is the object the method was called on.",
+   "line": 1938
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Keys are strings, and their order has a rule",
+   "id": "keys-are-strings-and-their-order-has-a-rule",
+   "line": 1940
+  },
+  {
+   "t": "p",
+   "text": "Property keys are always strings or symbols. A number used as a key is converted to a string, so `obj[1]` and `obj['1']` are the same property, and an object used as a key becomes the string `'[object Object]'`. Key order follows a fixed rule: **integer-like keys first, in ascending numeric order**, then the other string keys in insertion order, then symbols. Ports and status codes used as keys therefore come out sorted, whatever order you inserted them in. When you need arbitrary key types or strict insertion order, use a `Map` ([JavaScript in Depth](#js-deeper/map-set)).",
+   "line": 1942
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "const openPorts = {};\nopenPorts[8080] = 'http-alt';\nopenPorts.ssh = 22;\nopenPorts[22] = 'ssh';\nopenPorts[443] = 'https';\nconsole.log(Object.keys(openPorts));\nconst m = { 1: 'one' };\nconsole.log(m[1] === m['1'], Object.keys({ [{}]: 'x' }));\nconsole.log({ a: 1 } === { a: 1 }, JSON.stringify({ a: 1 }) === JSON.stringify({ a: 1 }));",
+   "line": 1944,
+   "out": "[ '22', '443', '8080', 'ssh' ]\ntrue [ '[object Object]' ]\nfalse true"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "entries, fromEntries and destructuring",
+   "id": "entries-fromentries-and-destructuring",
+   "line": 1961
+  },
+  {
+   "t": "p",
+   "text": "`Object.keys`, `Object.values` and `Object.entries` turn an object into arrays, so every array method becomes available; `Object.fromEntries` turns `[key, value]` pairs back into an object. **Object destructuring** pulls properties into variables by name, with renaming, defaults, nesting and a rest pattern.",
+   "line": 1963
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "const latency = { router: 1.2, pi: 3.8, nas: 48.5, printer: 12.1 };\nconst slow = Object.entries(latency)\n  .filter(([, ms]) => ms > 10)\n  .map(([host, ms]) => [host, `${ms} ms`]);\nconsole.log(slow, Object.fromEntries(slow));\nconsole.log(Object.values(latency).reduce((a, b) => a + b, 0).toFixed(1));\n\nconst device = { name: 'pi', ip: '192.168.1.50', mac: 'dc:a6:32:4f:10:50', net: { vlan: 10, gw: '192.168.1.1' } };\nconst { name: hostName, ip, port = 22, net: { gw }, ...others } = device;\nconsole.log(hostName, ip, port, gw, others);\nconst merged = { ...device, ip: '192.168.1.51' };\nmerged.net.vlan = 20;\nconsole.log(device.net.vlan, merged.ip, device.ip);",
+   "line": 1965,
+   "out": "[ [ 'nas', '48.5 ms' ], [ 'printer', '12.1 ms' ] ] { nas: '48.5 ms', printer: '12.1 ms' }\n65.6\npi 192.168.1.50 22 192.168.1.1 { mac: 'dc:a6:32:4f:10:50' }\n20 192.168.1.51 192.168.1.50"
+  },
+  {
+   "t": "p",
+   "text": "The `[, ms]` pattern skips the first element of each pair. The final line is the shallow-copy trap: `merged` got its own `ip`, but `merged.net` and `device.net` are one object, so changing the VLAN through one name changed it for both. `structuredClone(device)` makes a true deep copy.",
+   "line": 1987
+  },
+  {
+   "t": "anatomy",
+   "title": "Destructure an object",
+   "tokens": [
+    {
+     "tok": "const {",
+     "exp": "start an object pattern: take properties out by name"
+    },
+    {
+     "tok": "name: hostName,",
+     "exp": "read name, store it in a variable called hostName"
+    },
+    {
+     "tok": "port = 22,",
+     "exp": "read port; use 22 when it is missing or undefined"
+    },
+    {
+     "tok": "net: { gw },",
+     "exp": "go one level deeper and take gw out of net"
+    },
+    {
+     "tok": "...others",
+     "exp": "every remaining own property, collected into a new object"
+    },
+    {
+     "tok": "} = device;",
+     "exp": "the object being taken apart"
+    }
+   ],
+   "line": 1989
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "JSON",
+   "id": "json",
+   "line": 2079
+  },
+  {
+   "t": "p",
+   "text": "**JSON** (JavaScript Object Notation, RFC 8259) is the text format of nearly every web API. Its syntax was taken from JavaScript literals but is stricter: keys and strings need double quotes, trailing commas and comments are forbidden, and the only values are objects, arrays, strings, numbers, `true`, `false` and `null`. There is no `undefined`, no function, no `NaN` or `Infinity`, no BigInt and no date type (dates travel as ISO 8601 strings by convention).",
+   "line": 2081
+  },
+  {
+   "t": "p",
+   "text": "`JSON.stringify(value, replacer, space)` turns a value into JSON text, and `JSON.parse(text, reviver)` turns text back into values. Everything JSON cannot represent is dropped or converted silently, which is worth seeing once:",
+   "line": 2083
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "const status = {\n  host: 'lab.local',\n  checked: new Date('2026-10-05T10:00:00Z'),\n  load: [0.42, NaN, Infinity],\n  note: undefined,\n  check() {},\n  tags: new Set(['lan']),\n};\nconsole.log(JSON.stringify(status));\nconsole.log(JSON.stringify({ host: 'pi', ports: [22, 8080] }, null, 2));\nconsole.log(JSON.stringify(status, ['host', 'load']));\nconst back = JSON.parse('{\"host\":\"pi\",\"seen\":\"2026-10-05T10:00:00.000Z\",\"ports\":[22,8080]}');\nconsole.log(back.ports[1], typeof back.seen);\nconst revived = JSON.parse(JSON.stringify(status), (key, value) => (key === 'checked' ? new Date(value) : value));\nconsole.log(revived.checked.getUTCHours(), revived.checked instanceof Date);\nfor (const bad of [\"{'host': 'pi'}\", '{\"a\": 1,}']) {\n  try {\n    JSON.parse(bad);\n  } catch (e) {\n    console.log(e.name);\n  }\n}\ntry {\n  JSON.stringify({ bytes: 1n });\n} catch (e) {\n  console.log(e.name);\n}",
+   "line": 2085,
+   "out": "{\"host\":\"lab.local\",\"checked\":\"2026-10-05T10:00:00.000Z\",\"load\":[0.42,null,null],\"tags\":{}}\n{\n  \"host\": \"pi\",\n  \"ports\": [\n    22,\n    8080\n  ]\n}\n{\"host\":\"lab.local\",\"load\":[0.42,null,null]}\n8080 string\n10 true\nSyntaxError\nSyntaxError\nTypeError"
+  },
+  {
+   "t": "p",
+   "text": "Read the first line closely: the date became a string (through its `toJSON` method), `NaN` and `Infinity` became `null`, the `undefined` property and the method vanished, and the Set became an empty object because it has no enumerable properties. Parsing gives the date back as a plain string; a **reviver** function, called for every key and value, can turn it into a `Date` again. Single quotes and trailing commas are syntax errors, and BigInt throws a `TypeError`.",
+   "line": 2131
+  },
+  {
+   "t": "p",
+   "text": "Every `fetch` that sends JSON uses `JSON.stringify` for the body, and `response.json()` is `JSON.parse` applied to the response body; [Asynchronous JavaScript](#js-async/fetch) builds on both.",
+   "line": 2133
+  },
+  {
+   "t": "cmd",
+   "name": "JSON.stringify()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Convert a value to a JSON string, optionally filtering keys and pretty-printing.",
+   "syntax": "JSON.stringify(value, replacer?, space?) -> string | undefined",
+   "how": [
+    {
+     "t": "p",
+     "text": "Objects become `{...}` with their own enumerable string keys, arrays become `[...]`, strings get double quotes and escapes. Properties whose value is `undefined`, a function or a symbol are omitted; in arrays those values become `null`, as do `NaN` and `Infinity`. An object with a `toJSON()` method (such as `Date`) is replaced by that method's result. BigInt values and circular references throw `TypeError`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`replacer` is either an array of keys to keep or a function `(key, value) => newValue` called for every property (return `undefined` to drop it). `space` (a number up to 10, or a string) indents the output for humans.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "json",
+    "serialization"
+   ],
+   "see": [
+    "JSON.parse()",
+    "structuredClone()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Compact, pretty and filtered",
+     "code": "const dev = { name: 'pi', ip: '192.168.1.50', secret: 'hunter2', ports: [22] };\nconsole.log(JSON.stringify(dev));\nconsole.log(JSON.stringify(dev, ['name', 'ports']));\nconsole.log(JSON.stringify(dev, (k, v) => (k === 'secret' ? undefined : v), 1));",
+     "out": "{\"name\":\"pi\",\"ip\":\"192.168.1.50\",\"secret\":\"hunter2\",\"ports\":[22]}\n{\"name\":\"pi\",\"ports\":[22]}\n{\n \"name\": \"pi\",\n \"ip\": \"192.168.1.50\",\n \"ports\": [\n  22\n ]\n}",
+     "anat": [
+      {
+       "tok": "JSON.stringify(",
+       "exp": "serialize the first argument to JSON text"
+      },
+      {
+       "tok": "dev,",
+       "exp": "the value to serialize"
+      },
+      {
+       "tok": "(k, v)",
+       "exp": "(k === 'secret' ? undefined : v), => replacer: called for every key; returning undefined drops the property"
+      },
+      {
+       "tok": "1",
+       "exp": "indent nested lines by one space"
+      },
+      {
+       "tok": ")",
+       "exp": "the result is a string"
+      }
+     ],
+     "line": 2145
+    },
+    {
+     "kind": "pipe",
+     "desc": "Pretty-print JSON from Node with Python's tool, or Python's JSON with Node",
+     "code": "node -e 'console.log(JSON.stringify({ host: \"pi\", ports: [22, 8080] }))' | python3 -m json.tool",
+     "out": "",
+     "anat": null,
+     "line": 2166
+    }
+   ],
+   "gotchas": [
+    "`JSON.stringify(new Map([['a', 1]]))` is `'{}'`. Convert first: `JSON.stringify(Object.fromEntries(map))`."
+   ],
+   "notes": [],
+   "line": 2135
+  },
+  {
+   "t": "cmd",
+   "name": "JSON.parse()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Parse JSON text into JavaScript values, optionally transforming them with a reviver.",
+   "syntax": "JSON.parse(text, reviver?) -> any",
+   "how": [
+    {
+     "t": "p",
+     "text": "The text must be valid JSON; anything else (single quotes, trailing commas, comments, `undefined`) throws a `SyntaxError`, so wrap parsing of untrusted input in `try/catch`. The result is plain objects and arrays: dates stay strings and numbers above 2 to the 53rd lose precision. The optional `reviver(key, value)` replaces each value with its return value, which is where ISO strings become `Date` objects again.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "json",
+    "parsing"
+   ],
+   "see": [
+    "JSON.stringify()",
+    "Response.prototype.json()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Parse, then handle bad input",
+     "code": "const dev = JSON.parse('{\"name\":\"nas\",\"online\":false,\"ports\":[445]}');\nconsole.log(dev.name, dev.online, dev.ports.length);\ntry { JSON.parse('{name: \"nas\"}'); } catch (e) { console.log(e.name); }",
+     "out": "nas false 1\nSyntaxError",
+     "anat": null,
+     "line": 2180
+    },
+    {
+     "kind": "pipe",
+     "desc": "Read a JSON API response in Terminal and print one field per line",
+     "code": "curl -s https://api.github.com/repos/nodejs/node/languages | node -e 'const langs = JSON.parse(require(\"fs\").readFileSync(0, \"utf8\")); console.log(Object.keys(langs).slice(0, 5).join(\"\\n\"))'",
+     "out": "",
+     "anat": null,
+     "line": 2187
+    }
+   ],
+   "gotchas": [
+    "Large integer IDs in JSON (above 9007199254740991) are rounded on parse. APIs such as Twitter's historically sent them as strings for this reason."
+   ],
+   "notes": [],
+   "line": 2172
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Dates and Intl, briefly",
+   "id": "dates",
+   "line": 2193
+  },
+  {
+   "t": "p",
+   "text": "A `Date` holds a single number: milliseconds since 1970-01-01T00:00:00Z, the Unix epoch (Python's `time.time()` counts seconds). Everything else is interpretation. The traps:",
+   "line": 2195
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Months count from 0**: `new Date(2026, 9, 5)` is 5 October. Days of the month count from 1.",
+     "children": []
+    },
+    {
+     "text": "**Parsing depends on the string.** An ISO string ending in `Z` or an offset is unambiguous. A date-only ISO string (`'2026-10-05'`) is read as UTC midnight, but a date-time without an offset (`'2026-10-05T10:00'`) is read as **local** time. Other formats are implementation-defined; do not rely on them.",
+     "children": []
+    },
+    {
+     "text": "`getHours()` and friends use the machine's time zone; `getUTCHours()` and `toISOString()` use UTC. Logs and APIs should use UTC.",
+     "children": []
+    },
+    {
+     "text": "Subtracting two dates gives milliseconds.",
+     "children": []
+    }
+   ],
+   "line": 2197
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "const t = new Date('2026-10-05T10:00:00Z');\nconsole.log(t.getTime(), t.toISOString(), t.getUTCMonth(), t.getUTCDay());\nconst later = new Date(t.getTime() + 90 * 60 * 1000);\nconsole.log(later.toISOString(), (later - t) / 60000, 'minutes');\nconsole.log(new Date(Date.UTC(2026, 9, 5)).toISOString());\nconst ny = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'America/New_York' });\nconsole.log(ny.format(t));\nconst tokyo = new Intl.DateTimeFormat('en-GB', { timeStyle: 'short', timeZone: 'Asia/Tokyo' });\nconsole.log(tokyo.format(t));\nconsole.log(new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(-1, 'day'));",
+   "line": 2202,
+   "out": "1791194400000 2026-10-05T10:00:00.000Z 9 1\n2026-10-05T11:30:00.000Z 90 minutes\n2026-10-05T00:00:00.000Z\nMonday, October 5, 2026\n19:00\nyesterday"
+  },
+  {
+   "t": "p",
+   "text": "`getUTCMonth()` is 9 for October and `getUTCDay()` is 1 for Monday (Sunday is 0). The `Intl` formatters handle time zones and languages correctly, which is far safer than building date strings by hand.",
+   "line": 2223
+  },
+  {
+   "t": "callout",
+   "kind": "note",
+   "title": "Temporal, the successor of Date",
+   "line": 2225,
+   "blocks": [
+    {
+     "t": "p",
+     "text": "`Date` counts months from zero, changes under your hands and knows only two time zones: UTC and the one of the computer. Its successor `Temporal` has separate types for a day, a clock time, an instant and a time in a named zone, and none of them can be changed. Firefox has had it since 2025, Chrome, Edge and Node.js 26 since 2026, and with Safari 27.3 in December 2026 it reached the last large browser.",
+     "line": 0
+    },
+    {
+     "t": "code",
+     "lang": "js",
+     "attrs": {},
+     "code": "const day = Temporal.PlainDate.from('2026-10-05');\nday.month;                                    // 10, October\nday.add({ days: 90 }).toString();             // '2027-01-03'\nday.until('2027-01-01').days;                 // 88\n\nconst call = Temporal.ZonedDateTime.from('2026-10-05T09:12[Europe/Berlin]');\ncall.withTimeZone('America/New_York').toString();\n// '2026-10-05T03:12:00-04:00[America/New_York]'",
+     "line": 0
+    },
+    {
+     "t": "p",
+     "text": "For new code it is the better choice, as soon as you no longer have to support older browsers. Until then `Date` with `Intl` runs everywhere, and `date.toTemporalInstant()` leads from the old world to the new one.",
+     "line": 0
+    }
+   ]
+  },
+  {
+   "t": "cmd",
+   "name": "new Date()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Create a date-time object from now, a timestamp, an ISO string or date parts.",
+   "syntax": "new Date()    new Date(ms)    new Date(isoString)    new Date(year, monthIndex, day, h, m, s)    Date.now()",
+   "how": [
+    {
+     "t": "p",
+     "text": "Internally a `Date` is milliseconds since the Unix epoch in UTC. `new Date()` is now, `Date.now()` returns now as a number. With parts, months are 0-based and the parts are local time; `Date.UTC(...)` takes the same parts as UTC and returns milliseconds. `toISOString()` always prints UTC with a `Z`, and `JSON.stringify` uses it. Dates are mutable (`setUTCHours` changes the object), so copy before changing: `new Date(d)`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "dates",
+    "time"
+   ],
+   "see": [
+    "JSON.stringify()",
+    "Intl.DateTimeFormat"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Parse, compute, print in UTC",
+     "code": "const start = new Date('2026-10-05T09:12:00Z');\nconst end = new Date('2026-10-05T10:00:00Z');\nconsole.log((end - start) / 60000, end.toISOString().slice(0, 10), new Date(0).toISOString());",
+     "out": "48 2026-10-05 1970-01-01T00:00:00.000Z",
+     "anat": null,
+     "line": 2236
+    },
+    {
+     "kind": "pipe",
+     "desc": "Turn epoch seconds from a log into ISO strings",
+     "code": "const iso = [1791190320, 1791194400].map((s) => new Date(s * 1000).toISOString());",
+     "out": "",
+     "anat": null,
+     "line": 2242
+    }
+   ],
+   "gotchas": [
+    "`new Date('2026-10-05T10:00')` (no Z, no offset) is local time, so the same code gives different instants on machines in different zones."
+   ],
+   "notes": [],
+   "line": 2228
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Python and JavaScript side by side",
+   "id": "python",
+   "line": 2248
+  },
+  {
+   "t": "p",
+   "text": "Keep this table open for the first weeks; most early bugs are a Python habit applied to JavaScript.",
+   "line": 2250
+  },
+  {
+   "t": "table",
+   "head": [
+    "Idea",
+    "Python",
+    "JavaScript"
+   ],
+   "rows": [
+    [
+     "list",
+     "`[1, 2]`, `len(xs)`, `xs.append(3)`",
+     "`[1, 2]`, `xs.length`, `xs.push(3)`"
+    ],
+    [
+     "dict",
+     "`{'a': 1}`, `d['a']`, `d.get('a', 0)`",
+     "`{ a: 1 }`, `d.a`, `d.a ?? 0` (or a `Map`)"
+    ],
+    [
+     "missing key",
+     "`KeyError`",
+     "`undefined`"
+    ],
+    [
+     "index past the end",
+     "`IndexError`",
+     "`undefined`"
+    ],
+    [
+     "no value",
+     "`None`",
+     "`null` (set on purpose) and `undefined` (never set)"
+    ],
+    [
+     "string formatting",
+     "`f\"{host}:{port}\"`",
+     "template literal with `${host}:${port}` in backticks"
+    ],
+    [
+     "loop over values",
+     "`for x in xs:`",
+     "`for (const x of xs)`"
+    ],
+    [
+     "index and value",
+     "`for i, x in enumerate(xs):`",
+     "`for (const [i, x] of xs.entries())`"
+    ],
+    [
+     "loop over a dict",
+     "`for k, v in d.items():`",
+     "`for (const [k, v] of Object.entries(d))`"
+    ],
+    [
+     "empty list or dict in `if`",
+     "falsy",
+     "truthy"
+    ],
+    [
+     "floor division",
+     "`7 // 2` gives 3",
+     "`Math.floor(7 / 2)` gives 3"
+    ],
+    [
+     "remainder of negatives",
+     "`-7 % 2` gives 1",
+     "`-7 % 2` gives -1"
+    ],
+    [
+     "rounding halves",
+     "`round(2.5)` gives 2",
+     "`Math.round(2.5)` gives 3"
+    ],
+    [
+     "equality",
+     "`==` compares values",
+     "`===` (never `==`)"
+    ],
+    [
+     "identity",
+     "`is`",
+     "`===` on objects, `Object.is` for NaN"
+    ],
+    [
+     "logic",
+     "`and`, `or`, `not`",
+     "`&&`, `||`, `!`, plus `??`"
+    ],
+    [
+     "list comprehension",
+     "`[d.name for d in ds if d.up]`",
+     "`ds.filter((d) => d.up).map((d) => d.name)`"
+    ],
+    [
+     "lambda",
+     "`lambda x: x * 2`",
+     "`(x) => x * 2`"
+    ],
+    [
+     "slicing",
+     "`s[1:4]`, `s[-2:]`",
+     "`s.slice(1, 4)`, `s.slice(-2)`"
+    ],
+    [
+     "string length",
+     "code points",
+     "UTF-16 code units (`[...s].length` for code points)"
+    ],
+    [
+     "sorting numbers",
+     "`sorted(xs)`",
+     "`xs.toSorted((a, b) => a - b)` (the default is text order)"
+    ],
+    [
+     "JSON",
+     "`json.dumps`, `json.loads`",
+     "`JSON.stringify`, `JSON.parse`"
+    ],
+    [
+     "big integers",
+     "`int` has no limit",
+     "`BigInt` literals with an `n` suffix"
+    ]
+   ],
+   "title": "",
+   "line": 2252
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Common mistakes",
+   "id": "mistakes",
+   "line": 2279
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Sorting numbers with plain `sort()`.** It sorts as text: `[10, 9, 1]` becomes `[1, 10, 9]`. Pass `(a, b) => a - b`.",
+     "children": []
+    },
+    {
+     "text": "**Mutating when you meant to copy.** `sort`, `reverse` and `splice` change the array; spread copies are shallow. Use `toSorted`, `toReversed`, `toSpliced`, `structuredClone`.",
+     "children": []
+    },
+    {
+     "text": "**Month 10 is November.** `new Date(2026, 10, 5)` is 5 November; months are 0-based.",
+     "children": []
+    },
+    {
+     "text": "**Expecting JSON to keep types.** Dates become strings, Maps and Sets become `{}`, `undefined` disappears.",
+     "children": []
+    }
+   ],
+   "line": 2281
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Practice",
+   "id": "practice",
+   "line": 2294
+  },
+  {
+   "t": "p",
+   "text": "The JavaScript exercises run in the page and are checked automatically. They run as classic scripts, so there is no top-level `await`; code that fetches is wrapped in an `async function main()` that is then called.",
+   "line": 2296
+  },
+  {
+   "t": "exercise",
+   "id": "js-basics-ex-parse-a-csv-string-into-objects",
+   "title": "Parse a CSV string into objects",
+   "type": "js",
+   "lang": "javascript",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `parseCsv(text)` that turns CSV text with a header row into an array of objects, one per data row, using the header names as keys. Trim spaces around every field and skip blank lines. Values stay strings. Then print the names of the hosts in `csv`, separated by single spaces: `router macbook pi`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Split the text into lines with `split('\\n')`, trim each line and drop empty ones with `filter`.",
+    "The first line gives the keys: `const keys = lines[0].split(',').map((k) => k.trim())`. For each other line, build pairs with `keys.map((k, i) => [k, fields[i]])` and turn them into an object with `Object.fromEntries`."
+   ],
+   "solution": "const csv = `name,ip,type\nrouter,192.168.1.1,router\nmacbook, 192.168.1.23 ,laptop\n\npi,192.168.1.50,server\n`;\n\nfunction parseCsv(text) {\n  const lines = text.split('\\n').map((l) => l.trim()).filter((l) => l !== '');\n  const keys = lines[0].split(',').map((k) => k.trim());\n  return lines.slice(1).map((line) => {\n    const fields = line.split(',').map((f) => f.trim());\n    return Object.fromEntries(keys.map((k, i) => [k, fields[i]]));\n  });\n}\n\nconsole.log(parseCsv(csv).map((h) => h.name).join(' '));",
+   "why": [
+    {
+     "t": "p",
+     "text": "This is the same split, trim, filter, map pipeline you would write in Python, with `Object.fromEntries` playing the role of `dict(zip(keys, fields))`. Real CSV can contain quoted fields with commas inside; for that, use a library (or Python's `csv` module), because a plain `split(',')` cannot handle it.",
+     "line": 1
+    }
+   ],
+   "starter": "const csv = `name,ip,type\nrouter,192.168.1.1,router\nmacbook, 192.168.1.23 ,laptop\n\npi,192.168.1.50,server\n`;\n\nfunction parseCsv(text) {\n  // your code\n}\n\nconsole.log(parseCsv(csv).map((h) => h.name).join(' '));",
+   "check": "assert(typeof parseCsv === 'function', 'Define a function named parseCsv.');\nconst r = parseCsv('name,ip\\npi, 192.168.1.50 \\n\\nnas,192.168.1.60\\n');\nassert(Array.isArray(r), 'parseCsv should return an array.');\nassert(r.length === 2, 'Skip blank lines: expected 2 rows, got ' + r.length + '.');\nassert(JSON.stringify(r[0]) === JSON.stringify({ name: 'pi', ip: '192.168.1.50' }), 'Use the header row as keys and trim every field. Got ' + JSON.stringify(r[0]));\nassert(out.trim() === 'router macbook pi', 'Print exactly: router macbook pi');",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 2317
+  },
+  {
+   "t": "exercise",
+   "id": "js-basics-ex-group-devices-by-type-with-reduce",
+   "title": "Group devices by type with reduce",
+   "type": "js",
+   "lang": "javascript",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `groupByType(devices)` that returns an object mapping each device type to an array of device **names**, in the order the devices appear. Then fetch `/api/devices` from the practice server and print `JSON.stringify(groupByType(devices))`. The expected output starts with `{\"router\":[\"router\"],\"laptop\":[\"macbook\"],\"server\":[\"pi\",\"homeassistant\"]`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Start the accumulator as `{}`. For each device, make sure `acc[d.type]` is an array (`acc[d.type] ??= []`), then push the name.",
+    "The callback must `return acc` at the end, or the next iteration receives `undefined`."
+   ],
+   "solution": "function groupByType(devices) {\n  return devices.reduce((acc, d) => {\n    acc[d.type] ??= [];\n    acc[d.type].push(d.name);\n    return acc;\n  }, {});\n}\n\nasync function main() {\n  const res = await fetch('/api/devices');\n  const devices = await res.json();\n  console.log(JSON.stringify(groupByType(devices)));\n}\nmain();",
+   "why": [
+    {
+     "t": "p",
+     "text": "`??=` creates the array the first time a type appears, and returning the accumulator threads it through every call. Newer runtimes (Node 21+, Chrome 117+, Safari 17.4+) have this built in: `Object.groupBy(devices, (d) => d.type)` returns arrays of whole devices in an object with no prototype, and `Map.groupBy` returns a Map.",
+     "line": 1
+    }
+   ],
+   "starter": "function groupByType(devices) {\n  // use reduce\n}\n\nasync function main() {\n  const res = await fetch('/api/devices');\n  const devices = await res.json();\n  console.log(JSON.stringify(groupByType(devices)));\n}\nmain();",
+   "check": "assert(typeof groupByType === 'function', 'Define a function named groupByType.');\nconst g = groupByType([{ name: 'a', type: 'x' }, { name: 'b', type: 'y' }, { name: 'c', type: 'x' }]);\nassert(JSON.stringify(g) === '{\"x\":[\"a\",\"c\"],\"y\":[\"b\"]}', 'Group names by type, keeping order. Got ' + JSON.stringify(g));\nassert(out.trim() === '{\"router\":[\"router\"],\"laptop\":[\"macbook\"],\"server\":[\"pi\",\"homeassistant\"],\"storage\":[\"nas\"],\"printer\":[\"printer\"]}', 'Print the JSON of the grouped practice-server devices.');",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 2366
+  },
+  {
+   "t": "exercise",
+   "id": "js-basics-ex-break-it-on-purpose-two-silent-bugs",
+   "title": "Break it on purpose: two silent bugs",
+   "type": "js",
+   "lang": "javascript",
+   "task": [
+    {
+     "t": "p",
+     "text": "This settings validator and port sorter run without errors and give wrong answers. Run it, read the output, then fix both functions:",
+     "line": 1
+    },
+    {
+     "t": "ul",
+     "items": [
+      {
+       "text": "`missing(obj)` must return the keys whose value is an empty string, `null` or `undefined`. A value of `0` is a real value. For the settings below it should print `[]`.",
+       "children": []
+      },
+      {
+       "text": "`sortedPorts(list)` must return a new array sorted numerically ascending, **without changing** the array it was given. It should print `[ 22, 80, 443, 8080 ]`.",
+       "children": []
+      }
+     ],
+     "line": 2
+    }
+   ],
+   "hints": [
+    "Run the starter first. What does `0 == ''` evaluate to? And what does `null == ''`?",
+    "For the sort, two things are wrong: the default order is text order, and `sort` changes the original. `toSorted` with a comparator fixes both."
+   ],
+   "solution": "function missing(obj) {\n  return Object.keys(obj).filter((k) => obj[k] === '' || obj[k] === null || obj[k] === undefined);\n}\n\nfunction sortedPorts(list) {\n  return list.toSorted((a, b) => a - b);\n}\n\nconsole.log(missing({ host: 'pi', retries: 0, timeout: 500 }));\nconsole.log(sortedPorts([8080, 22, 443, 80]));",
+   "why": [
+    {
+     "t": "p",
+     "text": "`0 == ''` is true because the empty string converts to 0, while `null == ''` and `undefined == ''` are false, so the loose test was wrong in both directions. Spelling out the three cases with `===` (or `obj[k] === '' || obj[k] == null`, the one accepted use of `==`) states the rule exactly. The default `sort` compared `'22'`, `'443'`, `'80'`, `'8080'` as text and reordered the caller's array; `toSorted` with `(a, b) => a - b` returns a numeric copy.",
+     "line": 1
+    }
+   ],
+   "starter": "function missing(obj) {\n  return Object.keys(obj).filter((k) => obj[k] == '');\n}\n\nfunction sortedPorts(list) {\n  return list.sort();\n}\n\nconsole.log(missing({ host: 'pi', retries: 0, timeout: 500 }));\nconsole.log(sortedPorts([8080, 22, 443, 80]));",
+   "check": "assert(JSON.stringify(missing({ host: 'pi', retries: 0, timeout: 500 })) === '[]', 'retries: 0 is a real value, not a missing one.');\nassert(JSON.stringify(missing({ host: '', user: null, retries: 3, note: undefined })) === '[\"host\",\"user\",\"note\"]', 'Empty strings, null and undefined all count as missing.');\nconst input = [8080, 22, 443, 80];\nconst result = sortedPorts(input);\nassert(JSON.stringify(result) === '[22,80,443,8080]', 'Sort numerically: expected [22,80,443,8080], got ' + JSON.stringify(result));\nassert(JSON.stringify(input) === '[8080,22,443,80]', 'Do not change the array you were given.');",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 2408
+  },
+  {
+   "t": "exercise",
+   "id": "js-basics-ex-format-a-port-table-with-padstart",
+   "title": "Format a port table with padStart",
+   "type": "js",
+   "lang": "javascript",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `formatTable(rows)` where each row is `{ port, proto, service }`. Return one string with one line per row, sorted by port ascending (do not reorder the input array). Each line is: the port right-aligned in 5 characters, one space, the protocol left-aligned in 4 characters, one space, the service name. Lines are joined with `\\n`, with no trailing newline. Print the table for `rows`. The first line is `   22 tcp  ssh`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`String(r.port).padStart(5)` and `r.proto.padEnd(4)` produce the two fixed-width columns.",
+    "Sort a copy with `rows.toSorted((a, b) => a.port - b.port)`, `map` each row to its line, then `join('\\n')`."
+   ],
+   "solution": "const rows = [\n  { port: 8080, proto: 'tcp', service: 'http-alt' },\n  { port: 22, proto: 'tcp', service: 'ssh' },\n  { port: 53, proto: 'udp', service: 'dns' },\n  { port: 443, proto: 'tcp', service: 'https' },\n];\n\nfunction formatTable(rows) {\n  return rows\n    .toSorted((a, b) => a.port - b.port)\n    .map((r) => `${String(r.port).padStart(5)} ${r.proto.padEnd(4)} ${r.service}`)\n    .join('\\n');\n}\n\nconsole.log(formatTable(rows));",
+   "why": [
+    {
+     "t": "p",
+     "text": "`padStart` and `padEnd` do the job of Python's `:>5` and `:<4` format specs. Building the lines with `map` and joining at the end avoids a trailing newline, and an empty array naturally produces an empty string. `toSorted` keeps the caller's array in its original order.",
+     "line": 1
+    }
+   ],
+   "starter": "const rows = [\n  { port: 8080, proto: 'tcp', service: 'http-alt' },\n  { port: 22, proto: 'tcp', service: 'ssh' },\n  { port: 53, proto: 'udp', service: 'dns' },\n  { port: 443, proto: 'tcp', service: 'https' },\n];\n\nfunction formatTable(rows) {\n  // your code\n}\n\nconsole.log(formatTable(rows));",
+   "check": "assert(typeof formatTable === 'function', 'Define a function named formatTable.');\nconst t = formatTable([{ port: 3000, proto: 'tcp', service: 'dev' }, { port: 7, proto: 'udp', service: 'echo' }]);\nassert(t === '    7 udp  echo\\n 3000 tcp  dev', 'Check the widths (5, then 4) and the order. Got ' + JSON.stringify(t));\nassert(formatTable([]) === '', 'No rows should give an empty string.');\nassert(rows[0].port === 8080, 'Do not reorder the input array; sort a copy.');\nassert(out === '   22 tcp  ssh\\n   53 udp  dns\\n  443 tcp  https\\n 8080 tcp  http-alt\\n', 'Print the formatted table for rows.');",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 2450
+  },
+  {
+   "t": "checkpoint",
+   "id": "js-data-ch-javascript-data-checkpoint",
+   "title": "JavaScript data checkpoint",
+   "questions": [
+    {
+     "q": "What does `[10, 9, 1].sort()` return?",
+     "options": [
+      {
+       "text": "`[1, 9, 10]`",
+       "ok": false
+      },
+      {
+       "text": "`[1, 10, 9]`",
+       "ok": true
+      },
+      {
+       "text": "`[10, 9, 1]`",
+       "ok": false
+      },
+      {
+       "text": "A TypeError, because sort needs a comparator",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Without a comparator, elements are compared as strings, and `'10'` sorts before `'9'`. Use `(a, b) => a - b` for numbers.",
+     "line": 2525
+    },
+    {
+     "q": "What does `JSON.stringify({ a: undefined, b: [undefined, NaN] })` produce?",
+     "options": [
+      {
+       "text": "`{\"a\":undefined,\"b\":[undefined,NaN]}`",
+       "ok": false
+      },
+      {
+       "text": "`{\"a\":null,\"b\":[null,null]}`",
+       "ok": false
+      },
+      {
+       "text": "`{\"b\":[null,null]}`",
+       "ok": true
+      },
+      {
+       "text": "It throws a TypeError",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Properties with `undefined` values are omitted; inside arrays, `undefined` and `NaN` become `null` so positions are kept.",
+     "line": 2543
+    }
+   ],
+   "line": 2518
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Arrays",
+   "id": "ref-arrays"
+  },
+  {
    "t": "cmd",
    "name": "Array.prototype.push()",
    "cat": "web-js",
@@ -879,109 +1649,9 @@
   },
   {
    "t": "h",
-   "level": 2,
+   "level": 3,
    "text": "Objects",
-   "id": "objects",
-   "line": 1900
-  },
-  {
-   "t": "p",
-   "text": "An object is a collection of **properties**: string (or symbol) keys with values. Quotes around keys are optional when the key is a valid identifier and required otherwise (`'content-type'`). Read properties with a dot when the key is a fixed identifier, and with brackets when it contains other characters or is held in a variable.",
-   "line": 1902
-  },
-  {
-   "t": "p",
-   "text": "Object literals have three shorthands: `{ host, port }` means `{ host: host, port: port }`, `describe() { ... }` defines a method, and `[expr]: value` computes the key. A missing property reads as `undefined`, never a `KeyError`. To test whether a key exists, `'ip' in obj` also sees inherited keys, while `Object.hasOwn(obj, 'ip')` checks only the object's own properties. `delete obj.key` removes a property.",
-   "line": 1904
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "const host = 'pi';\nconst port = 22;\nconst field = 'last-seen';\nconst d = {\n  host,\n  port,\n  [field]: '2026-10-05',\n  'content-type': 'ssh',\n  describe() {\n    return `${this.host}:${this.port}`;\n  },\n};\nconsole.log(d);\nconsole.log(d.host, d['last-seen'], d[field], d.describe(), d.mac);\nconsole.log('port' in d, 'toString' in d, Object.hasOwn(d, 'toString'));\ndelete d['content-type'];\nconsole.log(Object.keys(d));",
-   "line": 1906,
-   "out": "{\n  host: 'pi',\n  port: 22,\n  'last-seen': '2026-10-05',\n  'content-type': 'ssh',\n  describe: [Function: describe]\n}\npi 2026-10-05 2026-10-05 pi:22 undefined\ntrue true false\n[ 'host', 'port', 'last-seen', 'describe' ]"
-  },
-  {
-   "t": "p",
-   "text": "`'toString' in d` is true because every plain object inherits `toString` from `Object.prototype` (the prototype chain is the subject of [JavaScript in Depth](#js-deeper/prototypes)). Inside `describe`, `this` is the object the method was called on.",
-   "line": 1938
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Keys are strings, and their order has a rule",
-   "id": "keys-are-strings-and-their-order-has-a-rule",
-   "line": 1940
-  },
-  {
-   "t": "p",
-   "text": "Property keys are always strings or symbols. A number used as a key is converted to a string, so `obj[1]` and `obj['1']` are the same property, and an object used as a key becomes the string `'[object Object]'`. Key order follows a fixed rule: **integer-like keys first, in ascending numeric order**, then the other string keys in insertion order, then symbols. Ports and status codes used as keys therefore come out sorted, whatever order you inserted them in. When you need arbitrary key types or strict insertion order, use a `Map` ([JavaScript in Depth](#js-deeper/map-set)).",
-   "line": 1942
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "const openPorts = {};\nopenPorts[8080] = 'http-alt';\nopenPorts.ssh = 22;\nopenPorts[22] = 'ssh';\nopenPorts[443] = 'https';\nconsole.log(Object.keys(openPorts));\nconst m = { 1: 'one' };\nconsole.log(m[1] === m['1'], Object.keys({ [{}]: 'x' }));\nconsole.log({ a: 1 } === { a: 1 }, JSON.stringify({ a: 1 }) === JSON.stringify({ a: 1 }));",
-   "line": 1944,
-   "out": "[ '22', '443', '8080', 'ssh' ]\ntrue [ '[object Object]' ]\nfalse true"
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "entries, fromEntries and destructuring",
-   "id": "entries-fromentries-and-destructuring",
-   "line": 1961
-  },
-  {
-   "t": "p",
-   "text": "`Object.keys`, `Object.values` and `Object.entries` turn an object into arrays, so every array method becomes available; `Object.fromEntries` turns `[key, value]` pairs back into an object. **Object destructuring** pulls properties into variables by name, with renaming, defaults, nesting and a rest pattern.",
-   "line": 1963
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "const latency = { router: 1.2, pi: 3.8, nas: 48.5, printer: 12.1 };\nconst slow = Object.entries(latency)\n  .filter(([, ms]) => ms > 10)\n  .map(([host, ms]) => [host, `${ms} ms`]);\nconsole.log(slow, Object.fromEntries(slow));\nconsole.log(Object.values(latency).reduce((a, b) => a + b, 0).toFixed(1));\n\nconst device = { name: 'pi', ip: '192.168.1.50', mac: 'dc:a6:32:4f:10:50', net: { vlan: 10, gw: '192.168.1.1' } };\nconst { name: hostName, ip, port = 22, net: { gw }, ...others } = device;\nconsole.log(hostName, ip, port, gw, others);\nconst merged = { ...device, ip: '192.168.1.51' };\nmerged.net.vlan = 20;\nconsole.log(device.net.vlan, merged.ip, device.ip);",
-   "line": 1965,
-   "out": "[ [ 'nas', '48.5 ms' ], [ 'printer', '12.1 ms' ] ] { nas: '48.5 ms', printer: '12.1 ms' }\n65.6\npi 192.168.1.50 22 192.168.1.1 { mac: 'dc:a6:32:4f:10:50' }\n20 192.168.1.51 192.168.1.50"
-  },
-  {
-   "t": "p",
-   "text": "The `[, ms]` pattern skips the first element of each pair. The final line is the shallow-copy trap: `merged` got its own `ip`, but `merged.net` and `device.net` are one object, so changing the VLAN through one name changed it for both. `structuredClone(device)` makes a true deep copy.",
-   "line": 1987
-  },
-  {
-   "t": "anatomy",
-   "title": "Destructure an object",
-   "tokens": [
-    {
-     "tok": "const {",
-     "exp": "start an object pattern: take properties out by name"
-    },
-    {
-     "tok": "name: hostName,",
-     "exp": "read name, store it in a variable called hostName"
-    },
-    {
-     "tok": "port = 22,",
-     "exp": "read port; use 22 when it is missing or undefined"
-    },
-    {
-     "tok": "net: { gw },",
-     "exp": "go one level deeper and take gw out of net"
-    },
-    {
-     "tok": "...others",
-     "exp": "every remaining own property, collected into a new object"
-    },
-    {
-     "tok": "} = device;",
-     "exp": "the object being taken apart"
-    }
-   ],
-   "line": 1989
+   "id": "ref-objects"
   },
   {
    "t": "cmd",
@@ -1168,654 +1838,8 @@
   {
    "t": "h",
    "level": 2,
-   "text": "JSON",
-   "id": "json",
-   "line": 2079
-  },
-  {
-   "t": "p",
-   "text": "**JSON** (JavaScript Object Notation, RFC 8259) is the text format of nearly every web API. Its syntax was taken from JavaScript literals but is stricter: keys and strings need double quotes, trailing commas and comments are forbidden, and the only values are objects, arrays, strings, numbers, `true`, `false` and `null`. There is no `undefined`, no function, no `NaN` or `Infinity`, no BigInt and no date type (dates travel as ISO 8601 strings by convention).",
-   "line": 2081
-  },
-  {
-   "t": "p",
-   "text": "`JSON.stringify(value, replacer, space)` turns a value into JSON text, and `JSON.parse(text, reviver)` turns text back into values. Everything JSON cannot represent is dropped or converted silently, which is worth seeing once:",
-   "line": 2083
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "const status = {\n  host: 'lab.local',\n  checked: new Date('2026-10-05T10:00:00Z'),\n  load: [0.42, NaN, Infinity],\n  note: undefined,\n  check() {},\n  tags: new Set(['lan']),\n};\nconsole.log(JSON.stringify(status));\nconsole.log(JSON.stringify({ host: 'pi', ports: [22, 8080] }, null, 2));\nconsole.log(JSON.stringify(status, ['host', 'load']));\nconst back = JSON.parse('{\"host\":\"pi\",\"seen\":\"2026-10-05T10:00:00.000Z\",\"ports\":[22,8080]}');\nconsole.log(back.ports[1], typeof back.seen);\nconst revived = JSON.parse(JSON.stringify(status), (key, value) => (key === 'checked' ? new Date(value) : value));\nconsole.log(revived.checked.getUTCHours(), revived.checked instanceof Date);\nfor (const bad of [\"{'host': 'pi'}\", '{\"a\": 1,}']) {\n  try {\n    JSON.parse(bad);\n  } catch (e) {\n    console.log(e.name);\n  }\n}\ntry {\n  JSON.stringify({ bytes: 1n });\n} catch (e) {\n  console.log(e.name);\n}",
-   "line": 2085,
-   "out": "{\"host\":\"lab.local\",\"checked\":\"2026-10-05T10:00:00.000Z\",\"load\":[0.42,null,null],\"tags\":{}}\n{\n  \"host\": \"pi\",\n  \"ports\": [\n    22,\n    8080\n  ]\n}\n{\"host\":\"lab.local\",\"load\":[0.42,null,null]}\n8080 string\n10 true\nSyntaxError\nSyntaxError\nTypeError"
-  },
-  {
-   "t": "p",
-   "text": "Read the first line closely: the date became a string (through its `toJSON` method), `NaN` and `Infinity` became `null`, the `undefined` property and the method vanished, and the Set became an empty object because it has no enumerable properties. Parsing gives the date back as a plain string; a **reviver** function, called for every key and value, can turn it into a `Date` again. Single quotes and trailing commas are syntax errors, and BigInt throws a `TypeError`.",
-   "line": 2131
-  },
-  {
-   "t": "p",
-   "text": "Every `fetch` that sends JSON uses `JSON.stringify` for the body, and `response.json()` is `JSON.parse` applied to the response body; [Asynchronous JavaScript](#js-async/fetch) builds on both.",
-   "line": 2133
-  },
-  {
-   "t": "cmd",
-   "name": "JSON.stringify()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Convert a value to a JSON string, optionally filtering keys and pretty-printing.",
-   "syntax": "JSON.stringify(value, replacer?, space?) -> string | undefined",
-   "how": [
-    {
-     "t": "p",
-     "text": "Objects become `{...}` with their own enumerable string keys, arrays become `[...]`, strings get double quotes and escapes. Properties whose value is `undefined`, a function or a symbol are omitted; in arrays those values become `null`, as do `NaN` and `Infinity`. An object with a `toJSON()` method (such as `Date`) is replaced by that method's result. BigInt values and circular references throw `TypeError`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`replacer` is either an array of keys to keep or a function `(key, value) => newValue` called for every property (return `undefined` to drop it). `space` (a number up to 10, or a string) indents the output for humans.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "json",
-    "serialization"
-   ],
-   "see": [
-    "JSON.parse()",
-    "structuredClone()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Compact, pretty and filtered",
-     "code": "const dev = { name: 'pi', ip: '192.168.1.50', secret: 'hunter2', ports: [22] };\nconsole.log(JSON.stringify(dev));\nconsole.log(JSON.stringify(dev, ['name', 'ports']));\nconsole.log(JSON.stringify(dev, (k, v) => (k === 'secret' ? undefined : v), 1));",
-     "out": "{\"name\":\"pi\",\"ip\":\"192.168.1.50\",\"secret\":\"hunter2\",\"ports\":[22]}\n{\"name\":\"pi\",\"ports\":[22]}\n{\n \"name\": \"pi\",\n \"ip\": \"192.168.1.50\",\n \"ports\": [\n  22\n ]\n}",
-     "anat": [
-      {
-       "tok": "JSON.stringify(",
-       "exp": "serialize the first argument to JSON text"
-      },
-      {
-       "tok": "dev,",
-       "exp": "the value to serialize"
-      },
-      {
-       "tok": "(k, v)",
-       "exp": "(k === 'secret' ? undefined : v), => replacer: called for every key; returning undefined drops the property"
-      },
-      {
-       "tok": "1",
-       "exp": "indent nested lines by one space"
-      },
-      {
-       "tok": ")",
-       "exp": "the result is a string"
-      }
-     ],
-     "line": 2145
-    },
-    {
-     "kind": "pipe",
-     "desc": "Pretty-print JSON from Node with Python's tool, or Python's JSON with Node",
-     "code": "node -e 'console.log(JSON.stringify({ host: \"pi\", ports: [22, 8080] }))' | python3 -m json.tool",
-     "out": "",
-     "anat": null,
-     "line": 2166
-    }
-   ],
-   "gotchas": [
-    "`JSON.stringify(new Map([['a', 1]]))` is `'{}'`. Convert first: `JSON.stringify(Object.fromEntries(map))`."
-   ],
-   "notes": [],
-   "line": 2135
-  },
-  {
-   "t": "cmd",
-   "name": "JSON.parse()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Parse JSON text into JavaScript values, optionally transforming them with a reviver.",
-   "syntax": "JSON.parse(text, reviver?) -> any",
-   "how": [
-    {
-     "t": "p",
-     "text": "The text must be valid JSON; anything else (single quotes, trailing commas, comments, `undefined`) throws a `SyntaxError`, so wrap parsing of untrusted input in `try/catch`. The result is plain objects and arrays: dates stay strings and numbers above 2 to the 53rd lose precision. The optional `reviver(key, value)` replaces each value with its return value, which is where ISO strings become `Date` objects again.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "json",
-    "parsing"
-   ],
-   "see": [
-    "JSON.stringify()",
-    "Response.prototype.json()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Parse, then handle bad input",
-     "code": "const dev = JSON.parse('{\"name\":\"nas\",\"online\":false,\"ports\":[445]}');\nconsole.log(dev.name, dev.online, dev.ports.length);\ntry { JSON.parse('{name: \"nas\"}'); } catch (e) { console.log(e.name); }",
-     "out": "nas false 1\nSyntaxError",
-     "anat": null,
-     "line": 2180
-    },
-    {
-     "kind": "pipe",
-     "desc": "Read a JSON API response in Terminal and print one field per line",
-     "code": "curl -s https://api.github.com/repos/nodejs/node/languages | node -e 'const langs = JSON.parse(require(\"fs\").readFileSync(0, \"utf8\")); console.log(Object.keys(langs).slice(0, 5).join(\"\\n\"))'",
-     "out": "",
-     "anat": null,
-     "line": 2187
-    }
-   ],
-   "gotchas": [
-    "Large integer IDs in JSON (above 9007199254740991) are rounded on parse. APIs such as Twitter's historically sent them as strings for this reason."
-   ],
-   "notes": [],
-   "line": 2172
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Dates and Intl, briefly",
-   "id": "dates",
-   "line": 2193
-  },
-  {
-   "t": "p",
-   "text": "A `Date` holds a single number: milliseconds since 1970-01-01T00:00:00Z, the Unix epoch (Python's `time.time()` counts seconds). Everything else is interpretation. The traps:",
-   "line": 2195
-  },
-  {
-   "t": "ul",
-   "items": [
-    {
-     "text": "**Months count from 0**: `new Date(2026, 9, 5)` is 5 October. Days of the month count from 1.",
-     "children": []
-    },
-    {
-     "text": "**Parsing depends on the string.** An ISO string ending in `Z` or an offset is unambiguous. A date-only ISO string (`'2026-10-05'`) is read as UTC midnight, but a date-time without an offset (`'2026-10-05T10:00'`) is read as **local** time. Other formats are implementation-defined; do not rely on them.",
-     "children": []
-    },
-    {
-     "text": "`getHours()` and friends use the machine's time zone; `getUTCHours()` and `toISOString()` use UTC. Logs and APIs should use UTC.",
-     "children": []
-    },
-    {
-     "text": "Subtracting two dates gives milliseconds.",
-     "children": []
-    }
-   ],
-   "line": 2197
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "const t = new Date('2026-10-05T10:00:00Z');\nconsole.log(t.getTime(), t.toISOString(), t.getUTCMonth(), t.getUTCDay());\nconst later = new Date(t.getTime() + 90 * 60 * 1000);\nconsole.log(later.toISOString(), (later - t) / 60000, 'minutes');\nconsole.log(new Date(Date.UTC(2026, 9, 5)).toISOString());\nconst ny = new Intl.DateTimeFormat('en-US', { dateStyle: 'full', timeZone: 'America/New_York' });\nconsole.log(ny.format(t));\nconst tokyo = new Intl.DateTimeFormat('en-GB', { timeStyle: 'short', timeZone: 'Asia/Tokyo' });\nconsole.log(tokyo.format(t));\nconsole.log(new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(-1, 'day'));",
-   "line": 2202,
-   "out": "1791194400000 2026-10-05T10:00:00.000Z 9 1\n2026-10-05T11:30:00.000Z 90 minutes\n2026-10-05T00:00:00.000Z\nMonday, October 5, 2026\n19:00\nyesterday"
-  },
-  {
-   "t": "p",
-   "text": "`getUTCMonth()` is 9 for October and `getUTCDay()` is 1 for Monday (Sunday is 0). The `Intl` formatters handle time zones and languages correctly, which is far safer than building date strings by hand.",
-   "line": 2223
-  },
-  {
-   "t": "callout",
-   "kind": "note",
-   "title": "Temporal, the successor of Date",
-   "line": 2225,
-   "blocks": [
-    {
-     "t": "p",
-     "text": "`Date` counts months from zero, changes under your hands and knows only two time zones: UTC and the one of the computer. Its successor `Temporal` has separate types for a day, a clock time, an instant and a time in a named zone, and none of them can be changed. Firefox has had it since 2025, Chrome, Edge and Node.js 26 since 2026, and with Safari 27.3 in December 2026 it reached the last large browser.",
-     "line": 0
-    },
-    {
-     "t": "code",
-     "lang": "js",
-     "attrs": {},
-     "code": "const day = Temporal.PlainDate.from('2026-10-05');\nday.month;                                    // 10, October\nday.add({ days: 90 }).toString();             // '2027-01-03'\nday.until('2027-01-01').days;                 // 88\n\nconst call = Temporal.ZonedDateTime.from('2026-10-05T09:12[Europe/Berlin]');\ncall.withTimeZone('America/New_York').toString();\n// '2026-10-05T03:12:00-04:00[America/New_York]'",
-     "line": 0
-    },
-    {
-     "t": "p",
-     "text": "For new code it is the better choice, as soon as you no longer have to support older browsers. Until then `Date` with `Intl` runs everywhere, and `date.toTemporalInstant()` leads from the old world to the new one.",
-     "line": 0
-    }
-   ]
-  },
-  {
-   "t": "cmd",
-   "name": "new Date()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Create a date-time object from now, a timestamp, an ISO string or date parts.",
-   "syntax": "new Date()    new Date(ms)    new Date(isoString)    new Date(year, monthIndex, day, h, m, s)    Date.now()",
-   "how": [
-    {
-     "t": "p",
-     "text": "Internally a `Date` is milliseconds since the Unix epoch in UTC. `new Date()` is now, `Date.now()` returns now as a number. With parts, months are 0-based and the parts are local time; `Date.UTC(...)` takes the same parts as UTC and returns milliseconds. `toISOString()` always prints UTC with a `Z`, and `JSON.stringify` uses it. Dates are mutable (`setUTCHours` changes the object), so copy before changing: `new Date(d)`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "dates",
-    "time"
-   ],
-   "see": [
-    "JSON.stringify()",
-    "Intl.DateTimeFormat"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Parse, compute, print in UTC",
-     "code": "const start = new Date('2026-10-05T09:12:00Z');\nconst end = new Date('2026-10-05T10:00:00Z');\nconsole.log((end - start) / 60000, end.toISOString().slice(0, 10), new Date(0).toISOString());",
-     "out": "48 2026-10-05 1970-01-01T00:00:00.000Z",
-     "anat": null,
-     "line": 2236
-    },
-    {
-     "kind": "pipe",
-     "desc": "Turn epoch seconds from a log into ISO strings",
-     "code": "const iso = [1791190320, 1791194400].map((s) => new Date(s * 1000).toISOString());",
-     "out": "",
-     "anat": null,
-     "line": 2242
-    }
-   ],
-   "gotchas": [
-    "`new Date('2026-10-05T10:00')` (no Z, no offset) is local time, so the same code gives different instants on machines in different zones."
-   ],
-   "notes": [],
-   "line": 2228
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Python and JavaScript side by side",
-   "id": "python",
-   "line": 2248
-  },
-  {
-   "t": "p",
-   "text": "Keep this table open for the first weeks; most early bugs are a Python habit applied to JavaScript.",
-   "line": 2250
-  },
-  {
-   "t": "table",
-   "head": [
-    "Idea",
-    "Python",
-    "JavaScript"
-   ],
-   "rows": [
-    [
-     "list",
-     "`[1, 2]`, `len(xs)`, `xs.append(3)`",
-     "`[1, 2]`, `xs.length`, `xs.push(3)`"
-    ],
-    [
-     "dict",
-     "`{'a': 1}`, `d['a']`, `d.get('a', 0)`",
-     "`{ a: 1 }`, `d.a`, `d.a ?? 0` (or a `Map`)"
-    ],
-    [
-     "missing key",
-     "`KeyError`",
-     "`undefined`"
-    ],
-    [
-     "index past the end",
-     "`IndexError`",
-     "`undefined`"
-    ],
-    [
-     "no value",
-     "`None`",
-     "`null` (set on purpose) and `undefined` (never set)"
-    ],
-    [
-     "string formatting",
-     "`f\"{host}:{port}\"`",
-     "template literal with `${host}:${port}` in backticks"
-    ],
-    [
-     "loop over values",
-     "`for x in xs:`",
-     "`for (const x of xs)`"
-    ],
-    [
-     "index and value",
-     "`for i, x in enumerate(xs):`",
-     "`for (const [i, x] of xs.entries())`"
-    ],
-    [
-     "loop over a dict",
-     "`for k, v in d.items():`",
-     "`for (const [k, v] of Object.entries(d))`"
-    ],
-    [
-     "empty list or dict in `if`",
-     "falsy",
-     "truthy"
-    ],
-    [
-     "floor division",
-     "`7 // 2` gives 3",
-     "`Math.floor(7 / 2)` gives 3"
-    ],
-    [
-     "remainder of negatives",
-     "`-7 % 2` gives 1",
-     "`-7 % 2` gives -1"
-    ],
-    [
-     "rounding halves",
-     "`round(2.5)` gives 2",
-     "`Math.round(2.5)` gives 3"
-    ],
-    [
-     "equality",
-     "`==` compares values",
-     "`===` (never `==`)"
-    ],
-    [
-     "identity",
-     "`is`",
-     "`===` on objects, `Object.is` for NaN"
-    ],
-    [
-     "logic",
-     "`and`, `or`, `not`",
-     "`&&`, `||`, `!`, plus `??`"
-    ],
-    [
-     "list comprehension",
-     "`[d.name for d in ds if d.up]`",
-     "`ds.filter((d) => d.up).map((d) => d.name)`"
-    ],
-    [
-     "lambda",
-     "`lambda x: x * 2`",
-     "`(x) => x * 2`"
-    ],
-    [
-     "slicing",
-     "`s[1:4]`, `s[-2:]`",
-     "`s.slice(1, 4)`, `s.slice(-2)`"
-    ],
-    [
-     "string length",
-     "code points",
-     "UTF-16 code units (`[...s].length` for code points)"
-    ],
-    [
-     "sorting numbers",
-     "`sorted(xs)`",
-     "`xs.toSorted((a, b) => a - b)` (the default is text order)"
-    ],
-    [
-     "JSON",
-     "`json.dumps`, `json.loads`",
-     "`JSON.stringify`, `JSON.parse`"
-    ],
-    [
-     "big integers",
-     "`int` has no limit",
-     "`BigInt` literals with an `n` suffix"
-    ]
-   ],
-   "title": "",
-   "line": 2252
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Common mistakes",
-   "id": "mistakes",
-   "line": 2279
-  },
-  {
-   "t": "ul",
-   "items": [
-    {
-     "text": "**Sorting numbers with plain `sort()`.** It sorts as text: `[10, 9, 1]` becomes `[1, 10, 9]`. Pass `(a, b) => a - b`.",
-     "children": []
-    },
-    {
-     "text": "**Mutating when you meant to copy.** `sort`, `reverse` and `splice` change the array; spread copies are shallow. Use `toSorted`, `toReversed`, `toSpliced`, `structuredClone`.",
-     "children": []
-    },
-    {
-     "text": "**Month 10 is November.** `new Date(2026, 10, 5)` is 5 November; months are 0-based.",
-     "children": []
-    },
-    {
-     "text": "**Expecting JSON to keep types.** Dates become strings, Maps and Sets become `{}`, `undefined` disappears.",
-     "children": []
-    }
-   ],
-   "line": 2281
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Practice",
-   "id": "practice",
-   "line": 2294
-  },
-  {
-   "t": "p",
-   "text": "The JavaScript exercises run in the page and are checked automatically. They run as classic scripts, so there is no top-level `await`; code that fetches is wrapped in an `async function main()` that is then called.",
-   "line": 2296
-  },
-  {
-   "t": "exercise",
-   "id": "js-basics-ex-parse-a-csv-string-into-objects",
-   "title": "Parse a CSV string into objects",
-   "type": "js",
-   "lang": "javascript",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `parseCsv(text)` that turns CSV text with a header row into an array of objects, one per data row, using the header names as keys. Trim spaces around every field and skip blank lines. Values stay strings. Then print the names of the hosts in `csv`, separated by single spaces: `router macbook pi`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Split the text into lines with `split('\\n')`, trim each line and drop empty ones with `filter`.",
-    "The first line gives the keys: `const keys = lines[0].split(',').map((k) => k.trim())`. For each other line, build pairs with `keys.map((k, i) => [k, fields[i]])` and turn them into an object with `Object.fromEntries`."
-   ],
-   "solution": "const csv = `name,ip,type\nrouter,192.168.1.1,router\nmacbook, 192.168.1.23 ,laptop\n\npi,192.168.1.50,server\n`;\n\nfunction parseCsv(text) {\n  const lines = text.split('\\n').map((l) => l.trim()).filter((l) => l !== '');\n  const keys = lines[0].split(',').map((k) => k.trim());\n  return lines.slice(1).map((line) => {\n    const fields = line.split(',').map((f) => f.trim());\n    return Object.fromEntries(keys.map((k, i) => [k, fields[i]]));\n  });\n}\n\nconsole.log(parseCsv(csv).map((h) => h.name).join(' '));",
-   "why": [
-    {
-     "t": "p",
-     "text": "This is the same split, trim, filter, map pipeline you would write in Python, with `Object.fromEntries` playing the role of `dict(zip(keys, fields))`. Real CSV can contain quoted fields with commas inside; for that, use a library (or Python's `csv` module), because a plain `split(',')` cannot handle it.",
-     "line": 1
-    }
-   ],
-   "starter": "const csv = `name,ip,type\nrouter,192.168.1.1,router\nmacbook, 192.168.1.23 ,laptop\n\npi,192.168.1.50,server\n`;\n\nfunction parseCsv(text) {\n  // your code\n}\n\nconsole.log(parseCsv(csv).map((h) => h.name).join(' '));",
-   "check": "assert(typeof parseCsv === 'function', 'Define a function named parseCsv.');\nconst r = parseCsv('name,ip\\npi, 192.168.1.50 \\n\\nnas,192.168.1.60\\n');\nassert(Array.isArray(r), 'parseCsv should return an array.');\nassert(r.length === 2, 'Skip blank lines: expected 2 rows, got ' + r.length + '.');\nassert(JSON.stringify(r[0]) === JSON.stringify({ name: 'pi', ip: '192.168.1.50' }), 'Use the header row as keys and trim every field. Got ' + JSON.stringify(r[0]));\nassert(out.trim() === 'router macbook pi', 'Print exactly: router macbook pi');",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 2317
-  },
-  {
-   "t": "exercise",
-   "id": "js-basics-ex-group-devices-by-type-with-reduce",
-   "title": "Group devices by type with reduce",
-   "type": "js",
-   "lang": "javascript",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `groupByType(devices)` that returns an object mapping each device type to an array of device **names**, in the order the devices appear. Then fetch `/api/devices` from the practice server and print `JSON.stringify(groupByType(devices))`. The expected output starts with `{\"router\":[\"router\"],\"laptop\":[\"macbook\"],\"server\":[\"pi\",\"homeassistant\"]`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Start the accumulator as `{}`. For each device, make sure `acc[d.type]` is an array (`acc[d.type] ??= []`), then push the name.",
-    "The callback must `return acc` at the end, or the next iteration receives `undefined`."
-   ],
-   "solution": "function groupByType(devices) {\n  return devices.reduce((acc, d) => {\n    acc[d.type] ??= [];\n    acc[d.type].push(d.name);\n    return acc;\n  }, {});\n}\n\nasync function main() {\n  const res = await fetch('/api/devices');\n  const devices = await res.json();\n  console.log(JSON.stringify(groupByType(devices)));\n}\nmain();",
-   "why": [
-    {
-     "t": "p",
-     "text": "`??=` creates the array the first time a type appears, and returning the accumulator threads it through every call. Newer runtimes (Node 21+, Chrome 117+, Safari 17.4+) have this built in: `Object.groupBy(devices, (d) => d.type)` returns arrays of whole devices in an object with no prototype, and `Map.groupBy` returns a Map.",
-     "line": 1
-    }
-   ],
-   "starter": "function groupByType(devices) {\n  // use reduce\n}\n\nasync function main() {\n  const res = await fetch('/api/devices');\n  const devices = await res.json();\n  console.log(JSON.stringify(groupByType(devices)));\n}\nmain();",
-   "check": "assert(typeof groupByType === 'function', 'Define a function named groupByType.');\nconst g = groupByType([{ name: 'a', type: 'x' }, { name: 'b', type: 'y' }, { name: 'c', type: 'x' }]);\nassert(JSON.stringify(g) === '{\"x\":[\"a\",\"c\"],\"y\":[\"b\"]}', 'Group names by type, keeping order. Got ' + JSON.stringify(g));\nassert(out.trim() === '{\"router\":[\"router\"],\"laptop\":[\"macbook\"],\"server\":[\"pi\",\"homeassistant\"],\"storage\":[\"nas\"],\"printer\":[\"printer\"]}', 'Print the JSON of the grouped practice-server devices.');",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 2366
-  },
-  {
-   "t": "exercise",
-   "id": "js-basics-ex-break-it-on-purpose-two-silent-bugs",
-   "title": "Break it on purpose: two silent bugs",
-   "type": "js",
-   "lang": "javascript",
-   "task": [
-    {
-     "t": "p",
-     "text": "This settings validator and port sorter run without errors and give wrong answers. Run it, read the output, then fix both functions:",
-     "line": 1
-    },
-    {
-     "t": "ul",
-     "items": [
-      {
-       "text": "`missing(obj)` must return the keys whose value is an empty string, `null` or `undefined`. A value of `0` is a real value. For the settings below it should print `[]`.",
-       "children": []
-      },
-      {
-       "text": "`sortedPorts(list)` must return a new array sorted numerically ascending, **without changing** the array it was given. It should print `[ 22, 80, 443, 8080 ]`.",
-       "children": []
-      }
-     ],
-     "line": 2
-    }
-   ],
-   "hints": [
-    "Run the starter first. What does `0 == ''` evaluate to? And what does `null == ''`?",
-    "For the sort, two things are wrong: the default order is text order, and `sort` changes the original. `toSorted` with a comparator fixes both."
-   ],
-   "solution": "function missing(obj) {\n  return Object.keys(obj).filter((k) => obj[k] === '' || obj[k] === null || obj[k] === undefined);\n}\n\nfunction sortedPorts(list) {\n  return list.toSorted((a, b) => a - b);\n}\n\nconsole.log(missing({ host: 'pi', retries: 0, timeout: 500 }));\nconsole.log(sortedPorts([8080, 22, 443, 80]));",
-   "why": [
-    {
-     "t": "p",
-     "text": "`0 == ''` is true because the empty string converts to 0, while `null == ''` and `undefined == ''` are false, so the loose test was wrong in both directions. Spelling out the three cases with `===` (or `obj[k] === '' || obj[k] == null`, the one accepted use of `==`) states the rule exactly. The default `sort` compared `'22'`, `'443'`, `'80'`, `'8080'` as text and reordered the caller's array; `toSorted` with `(a, b) => a - b` returns a numeric copy.",
-     "line": 1
-    }
-   ],
-   "starter": "function missing(obj) {\n  return Object.keys(obj).filter((k) => obj[k] == '');\n}\n\nfunction sortedPorts(list) {\n  return list.sort();\n}\n\nconsole.log(missing({ host: 'pi', retries: 0, timeout: 500 }));\nconsole.log(sortedPorts([8080, 22, 443, 80]));",
-   "check": "assert(JSON.stringify(missing({ host: 'pi', retries: 0, timeout: 500 })) === '[]', 'retries: 0 is a real value, not a missing one.');\nassert(JSON.stringify(missing({ host: '', user: null, retries: 3, note: undefined })) === '[\"host\",\"user\",\"note\"]', 'Empty strings, null and undefined all count as missing.');\nconst input = [8080, 22, 443, 80];\nconst result = sortedPorts(input);\nassert(JSON.stringify(result) === '[22,80,443,8080]', 'Sort numerically: expected [22,80,443,8080], got ' + JSON.stringify(result));\nassert(JSON.stringify(input) === '[8080,22,443,80]', 'Do not change the array you were given.');",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 2408
-  },
-  {
-   "t": "exercise",
-   "id": "js-basics-ex-format-a-port-table-with-padstart",
-   "title": "Format a port table with padStart",
-   "type": "js",
-   "lang": "javascript",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `formatTable(rows)` where each row is `{ port, proto, service }`. Return one string with one line per row, sorted by port ascending (do not reorder the input array). Each line is: the port right-aligned in 5 characters, one space, the protocol left-aligned in 4 characters, one space, the service name. Lines are joined with `\\n`, with no trailing newline. Print the table for `rows`. The first line is `   22 tcp  ssh`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "`String(r.port).padStart(5)` and `r.proto.padEnd(4)` produce the two fixed-width columns.",
-    "Sort a copy with `rows.toSorted((a, b) => a.port - b.port)`, `map` each row to its line, then `join('\\n')`."
-   ],
-   "solution": "const rows = [\n  { port: 8080, proto: 'tcp', service: 'http-alt' },\n  { port: 22, proto: 'tcp', service: 'ssh' },\n  { port: 53, proto: 'udp', service: 'dns' },\n  { port: 443, proto: 'tcp', service: 'https' },\n];\n\nfunction formatTable(rows) {\n  return rows\n    .toSorted((a, b) => a.port - b.port)\n    .map((r) => `${String(r.port).padStart(5)} ${r.proto.padEnd(4)} ${r.service}`)\n    .join('\\n');\n}\n\nconsole.log(formatTable(rows));",
-   "why": [
-    {
-     "t": "p",
-     "text": "`padStart` and `padEnd` do the job of Python's `:>5` and `:<4` format specs. Building the lines with `map` and joining at the end avoids a trailing newline, and an empty array naturally produces an empty string. `toSorted` keeps the caller's array in its original order.",
-     "line": 1
-    }
-   ],
-   "starter": "const rows = [\n  { port: 8080, proto: 'tcp', service: 'http-alt' },\n  { port: 22, proto: 'tcp', service: 'ssh' },\n  { port: 53, proto: 'udp', service: 'dns' },\n  { port: 443, proto: 'tcp', service: 'https' },\n];\n\nfunction formatTable(rows) {\n  // your code\n}\n\nconsole.log(formatTable(rows));",
-   "check": "assert(typeof formatTable === 'function', 'Define a function named formatTable.');\nconst t = formatTable([{ port: 3000, proto: 'tcp', service: 'dev' }, { port: 7, proto: 'udp', service: 'echo' }]);\nassert(t === '    7 udp  echo\\n 3000 tcp  dev', 'Check the widths (5, then 4) and the order. Got ' + JSON.stringify(t));\nassert(formatTable([]) === '', 'No rows should give an empty string.');\nassert(rows[0].port === 8080, 'Do not reorder the input array; sort a copy.');\nassert(out === '   22 tcp  ssh\\n   53 udp  dns\\n  443 tcp  https\\n 8080 tcp  http-alt\\n', 'Print the formatted table for rows.');",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 2450
-  },
-  {
-   "t": "checkpoint",
-   "id": "js-data-ch-javascript-data-checkpoint",
-   "title": "JavaScript data checkpoint",
-   "questions": [
-    {
-     "q": "What does `[10, 9, 1].sort()` return?",
-     "options": [
-      {
-       "text": "`[1, 9, 10]`",
-       "ok": false
-      },
-      {
-       "text": "`[1, 10, 9]`",
-       "ok": true
-      },
-      {
-       "text": "`[10, 9, 1]`",
-       "ok": false
-      },
-      {
-       "text": "A TypeError, because sort needs a comparator",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Without a comparator, elements are compared as strings, and `'10'` sorts before `'9'`. Use `(a, b) => a - b` for numbers.",
-     "line": 2525
-    },
-    {
-     "q": "What does `JSON.stringify({ a: undefined, b: [undefined, NaN] })` produce?",
-     "options": [
-      {
-       "text": "`{\"a\":undefined,\"b\":[undefined,NaN]}`",
-       "ok": false
-      },
-      {
-       "text": "`{\"a\":null,\"b\":[null,null]}`",
-       "ok": false
-      },
-      {
-       "text": "`{\"b\":[null,null]}`",
-       "ok": true
-      },
-      {
-       "text": "It throws a TypeError",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Properties with `undefined` values are omitted; inside arrays, `undefined` and `NaN` become `null` so positions are kept.",
-     "line": 2543
-    }
-   ],
-   "line": 2518
+   "text": "Key terms and what comes next",
+   "id": "next"
   },
   {
    "t": "p",

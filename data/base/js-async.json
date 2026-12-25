@@ -88,143 +88,6 @@
    "out": "poll 1\npoll 2\npoll 3\nstopped"
   },
   {
-   "t": "cmd",
-   "name": "setTimeout()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Run a function once, as a task, after at least the given delay; clearTimeout cancels it.",
-   "syntax": "const id = setTimeout(fn, delayMs = 0, ...args)    clearTimeout(id)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The host starts a timer and, when it expires, queues `fn` as a task; it runs when the call stack is empty and earlier tasks are done, so the delay is a minimum. Extra arguments are passed to `fn`. In browsers the id is a number; in Node it is a `Timeout` object (still accepted by `clearTimeout`). Wrapping it in a promise gives the `sleep` helper JavaScript lacks.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "timers",
-    "async"
-   ],
-   "see": [
-    "setInterval()",
-    "queueMicrotask()",
-    "Promise"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Order of timers and a sleep helper",
-     "code": "const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\nsetTimeout((who) => console.log('timer for', who), 30, 'pi');\nconst t = setTimeout(() => console.log('cancelled, never runs'), 10);\nclearTimeout(t);\nawait sleep(50);\nconsole.log('slept 50 ms');",
-     "out": "timer for pi\nslept 50 ms",
-     "anat": null,
-     "line": 1217
-    },
-    {
-     "kind": "pipe",
-     "desc": "Wait between retries in a loop",
-     "code": "for (const ms of [100, 200, 400]) { if (await tryOnce()) break; await new Promise((r) => setTimeout(r, ms)); }",
-     "out": "",
-     "anat": null,
-     "line": 1227
-    }
-   ],
-   "gotchas": [
-    "`setTimeout(obj.method, 100)` loses `this`. Write `setTimeout(() => obj.method(), 100)`."
-   ],
-   "notes": [],
-   "line": 1209
-  },
-  {
-   "t": "cmd",
-   "name": "setInterval()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Run a function repeatedly every delay milliseconds until clearInterval is called.",
-   "syntax": "const id = setInterval(fn, delayMs, ...args)    clearInterval(id)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Each expiry queues `fn` as a task. If a run takes longer than the interval, calls do not stack up in parallel; they run late. For polling a server, a chain of `setTimeout` calls, each scheduled after the previous request finished, is safer than `setInterval`, which keeps firing even while a slow request is still pending. Always keep the id so you can stop it.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "timers",
-    "polling"
-   ],
-   "see": [
-    "setTimeout()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Poll three times, then stop",
-     "code": "let n = 0;\nconst id = setInterval(() => { n++; console.log('status check', n); if (n === 3) clearInterval(id); }, 50);",
-     "out": "status check 1\nstatus check 2\nstatus check 3",
-     "anat": null,
-     "line": 1241
-    },
-    {
-     "kind": "pipe",
-     "desc": "Poll the practice server's status every 2 seconds (stop with clearInterval(timer))",
-     "code": "const timer = setInterval(() => fetch('/api/status').then((r) => r.json()).then((s) => console.log(`${s.online}/${s.devices} online`)), 2000);",
-     "out": "",
-     "anat": null,
-     "line": 1248
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1233
-  },
-  {
-   "t": "cmd",
-   "name": "queueMicrotask()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Queue a function as a microtask: it runs after the current code, before any timer or other task.",
-   "syntax": "queueMicrotask(fn)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The function joins the same queue that promise callbacks use, so it runs as soon as the current call stack empties and before rendering or the next task. Libraries use it to batch work (\"do this once, after the current burst of changes\"). A microtask that keeps queueing microtasks starves the task queue just as surely as an endless loop.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "event loop",
-    "async"
-   ],
-   "see": [
-    "setTimeout()",
-    "Promise.prototype.then()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Microtask before task",
-     "code": "setTimeout(() => console.log('task'), 0);\nqueueMicrotask(() => console.log('microtask'));\nconsole.log('sync');",
-     "out": "sync\nmicrotask\ntask",
-     "anat": null,
-     "line": 1261
-    },
-    {
-     "kind": "pipe",
-     "desc": "Batch several updates into one render",
-     "code": "let pending = false; function scheduleRender() { if (!pending) { pending = true; queueMicrotask(() => { pending = false; render(); }); } }",
-     "out": "",
-     "anat": null,
-     "line": 1269
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1253
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Promises",
@@ -337,280 +200,6 @@
    "t": "p",
    "text": "`Promise.all` rejects as soon as one input rejects, but it cannot cancel the others: they keep running and their results are thrown away. The race shows the same thing: the slow request still completed 1.2 seconds after the timeout won, which is why real timeouts use `AbortController` (in the fetch section) to actually stop the request.",
    "line": 1389
-  },
-  {
-   "t": "cmd",
-   "name": "Promise",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Create a promise from a function that receives resolve and reject; Promise.resolve and Promise.reject make settled ones.",
-   "syntax": "new Promise((resolve, reject) => { ... })    Promise.resolve(value)    Promise.reject(error)    Promise.withResolvers()",
-   "how": [
-    {
-     "t": "p",
-     "text": "The executor function runs immediately and synchronously. Call `resolve(value)` once the result exists or `reject(error)` on failure; later calls are ignored, and an exception thrown inside the executor rejects the promise. Resolving with another promise makes this one follow it. Wrap callback-style APIs this way; for code that already returns promises, `async` functions are clearer than `new Promise`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "async",
-    "promises"
-   ],
-   "see": [
-    "Promise.prototype.then()",
-    "async function"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Promisify a timer and settle once",
-     "code": "const delay = (ms, v) => new Promise((resolve) => setTimeout(resolve, ms, v));\nconst p = new Promise((resolve, reject) => { resolve('first'); reject(new Error('ignored')); resolve('ignored'); });\nconsole.log(await p, await delay(20, 'later'), await Promise.resolve(42));",
-     "out": "first later 42",
-     "anat": null,
-     "line": 1399
-    },
-    {
-     "kind": "pipe",
-     "desc": "Turn a callback API into a promise, then chain on it",
-     "code": "const ip = await new Promise((res, rej) => resolveHost('pi', (err, v) => (err ? rej(err) : res(v))));",
-     "out": "",
-     "anat": null,
-     "line": 1405
-    }
-   ],
-   "gotchas": [
-    "Creating a promise does not make code run in the background: the executor runs synchronously, on the one thread. Only the host's work (timers, network) happens elsewhere."
-   ],
-   "notes": [],
-   "line": 1391
-  },
-  {
-   "t": "cmd",
-   "name": "Promise.prototype.then()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Register callbacks for fulfilment (and optionally rejection); returns a new promise for chaining. catch and finally are shorthands.",
-   "syntax": "p.then(onFulfilled, onRejected?)    p.catch(onRejected)    p.finally(onSettled)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Callbacks always run as microtasks, after the current code. The returned promise resolves with the callback's return value, follows a returned promise, or rejects with a thrown error, which is what makes linear chains possible. `catch(f)` is `then(undefined, f)`. `finally(f)` runs `f` with no argument on either outcome and passes the original result or error through unchanged.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "async",
-    "promises"
-   ],
-   "see": [
-    "Promise",
-    "async function"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Values, promises and errors flowing through a chain",
-     "code": "Promise.resolve(2)\n  .then((n) => n * 10)\n  .then((n) => { throw new Error(`stop at ${n}`); })\n  .catch((e) => e.message)\n  .then((msg) => console.log('chain result:', msg));",
-     "out": "chain result: stop at 20",
-     "anat": null,
-     "line": 1419
-    },
-    {
-     "kind": "pipe",
-     "desc": "fetch, check, parse, transform in one chain",
-     "code": "fetch('/api/devices').then((r) => r.json()).then((list) => list.filter((d) => !d.online)).then((off) => console.log(off.map((d) => d.name)));",
-     "out": "",
-     "anat": null,
-     "line": 1427
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1411
-  },
-  {
-   "t": "cmd",
-   "name": "Promise.all()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Wait for several promises in parallel; fulfils with all values in order, or rejects with the first error.",
-   "syntax": "Promise.all(iterableOfPromises) -> Promise<values[]>",
-   "how": [
-    {
-     "t": "p",
-     "text": "All inputs are already running when you pass them in (calling `fetch` starts the request), so `Promise.all` only waits. The result array matches input order, not completion order. Non-promise values are passed through. One rejection rejects the whole thing immediately; use `allSettled` when partial results are acceptable.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "async",
-    "concurrency"
-   ],
-   "see": [
-    "Promise.allSettled()",
-    "Promise.race()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Two requests in parallel, destructured",
-     "code": "const [s, d] = await Promise.all([fetch('/api/status').then((r) => r.json()), fetch('/api/devices/3').then((r) => r.json())]);\nconsole.log(s.host, d.name, await Promise.all([1, Promise.resolve(2)]));",
-     "out": "lab.local pi [ 1, 2 ]",
-     "anat": null,
-     "line": 1440
-    },
-    {
-     "kind": "pipe",
-     "desc": "Fetch details for many ids at once",
-     "code": "const names = (await Promise.all([1, 3, 6].map((id) => fetch(`/api/devices/${id}`).then((r) => r.json())))).map((d) => d.name);",
-     "out": "",
-     "anat": null,
-     "line": 1445
-    }
-   ],
-   "gotchas": [
-    "`await` inside a `for` loop runs requests one after another. To run them in parallel, create all the promises first (`ids.map(...)`) and await `Promise.all` once."
-   ],
-   "notes": [],
-   "line": 1432
-  },
-  {
-   "t": "cmd",
-   "name": "Promise.allSettled()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Wait for every promise to settle and report each outcome; never rejects.",
-   "syntax": "Promise.allSettled(iterableOfPromises) -> Promise<{ status, value | reason }[]>",
-   "how": [
-    {
-     "t": "p",
-     "text": "Each result is `{ status: 'fulfilled', value }` or `{ status: 'rejected', reason }`, in input order. Use it for batch operations such as checking many hosts, where one failure should not hide the other answers.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "async",
-    "concurrency"
-   ],
-   "see": [
-    "Promise.all()",
-    "Promise.any()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Mixed outcomes",
-     "code": "const rs = await Promise.allSettled([Promise.resolve('up'), Promise.reject(new Error('down'))]);\nconsole.log(rs.map((r) => r.status), rs[1].reason.message);",
-     "out": "[ 'fulfilled', 'rejected' ] down",
-     "anat": null,
-     "line": 1459
-    },
-    {
-     "kind": "pipe",
-     "desc": "Split results into successes and failures",
-     "code": "const ok = results.filter((r) => r.status === 'fulfilled').map((r) => r.value);",
-     "out": "",
-     "anat": null,
-     "line": 1464
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1451
-  },
-  {
-   "t": "cmd",
-   "name": "Promise.race()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Settle like the first input promise to settle, fulfilled or rejected.",
-   "syntax": "Promise.race(iterableOfPromises) -> Promise",
-   "how": [
-    {
-     "t": "p",
-     "text": "The classic use is a timeout: race the real work against a promise that rejects after N milliseconds. The losers are not cancelled; they run to completion and their results are ignored. `Promise.any` is the variant that ignores rejections and waits for the first success.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "async",
-    "timeouts"
-   ],
-   "see": [
-    "Promise.any()",
-    "AbortController"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A timer race",
-     "code": "const after = (ms, v) => new Promise((r) => setTimeout(r, ms, v));\nconsole.log(await Promise.race([after(50, 'slow'), after(10, 'fast')]));",
-     "out": "fast",
-     "anat": null,
-     "line": 1477
-    },
-    {
-     "kind": "pipe",
-     "desc": "Give any promise a deadline",
-     "code": "const withDeadline = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('deadline')), ms))]);",
-     "out": "",
-     "anat": null,
-     "line": 1482
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1469
-  },
-  {
-   "t": "cmd",
-   "name": "Promise.any()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Fulfil with the first input that fulfils; reject with an AggregateError only if all reject.",
-   "syntax": "Promise.any(iterableOfPromises) -> Promise",
-   "how": [
-    {
-     "t": "p",
-     "text": "Rejections are ignored while at least one input can still succeed. If every input rejects, the result rejects with an `AggregateError` whose `errors` array holds every reason in input order. Use it to take the fastest of several equivalent sources, such as mirrors or redundant DNS resolvers.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "async",
-    "concurrency"
-   ],
-   "see": [
-    "Promise.race()",
-    "Promise.allSettled()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "First success wins",
-     "code": "const fail = (m) => Promise.reject(new Error(m));\nconsole.log(await Promise.any([fail('mirror1 down'), Promise.resolve('mirror2 ok')]));\ntry { await Promise.any([fail('a'), fail('b')]); } catch (e) { console.log(e.name, e.errors.length); }",
-     "out": "mirror2 ok\nAggregateError 2",
-     "anat": null,
-     "line": 1495
-    },
-    {
-     "kind": "pipe",
-     "desc": "The fastest of several resolvers",
-     "code": "const answer = await Promise.any(['https://cors.example/a', 'https://api.example.com/a'].map((u) => fetch(u).then((r) => r.json())));",
-     "out": "",
-     "anat": null,
-     "line": 1502
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1487
   },
   {
    "t": "h",
@@ -938,152 +527,6 @@
    "line": 1793
   },
   {
-   "t": "cmd",
-   "name": "fetch()",
-   "cat": "web-api",
-   "os": "web",
-   "sum": "Send an HTTP request and get a promise for the Response; rejects when no response arrived, and also when a CORS check hides a response that did arrive.",
-   "syntax": "fetch(url, { method, headers, body, signal, credentials, cache, redirect }) -> Promise<Response>",
-   "how": [
-    {
-     "t": "p",
-     "text": "The promise fulfils when the response headers arrive, with `res.status`, `res.ok`, `res.statusText`, `res.headers` and `res.url`; read the body with `await res.json()` (or `text()`, `blob()`, `arrayBuffer()`), once. HTTP error statuses do not reject: check `res.ok`. Requests to another origin are subject to CORS, which the browser enforces when reading the response. Global in browsers and in Node 18+.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "http",
-    "async"
-   ],
-   "see": [
-    "Response.prototype.json()",
-    "AbortController",
-    "async function"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Status, a header and the JSON body",
-     "code": "const res = await fetch('/api/status');\nconst body = await res.json();\nconsole.log(res.status, res.headers.get('server'), body.uptime / 3600 | 0, 'hours up');",
-     "out": "200 lab-mock/1.0 73 hours up",
-     "anat": null,
-     "line": 1803
-    },
-    {
-     "kind": "pipe",
-     "desc": "The classic three-stage chain",
-     "code": "fetch('/api/devices').then((r) => r.json()).then((list) => console.log(list.length, 'devices'));",
-     "out": "",
-     "anat": null,
-     "line": 1809
-    },
-    {
-     "kind": "pipe",
-     "desc": "The same data from Terminal with curl, for comparison",
-     "code": "curl -s https://api.github.com/repos/nodejs/node | node -e 'const r = JSON.parse(require(\"fs\").readFileSync(0, \"utf8\")); console.log(r.full_name, r.stargazers_count)'",
-     "out": "",
-     "anat": null,
-     "line": 1811
-    }
-   ],
-   "gotchas": [
-    "`if (res.status === 200)` misses 201 and 204. Use `res.ok` for \"any success\"."
-   ],
-   "notes": [],
-   "line": 1795
-  },
-  {
-   "t": "cmd",
-   "name": "Response.prototype.json()",
-   "cat": "web-api",
-   "os": "web",
-   "sum": "Read a response body to the end and parse it as JSON.",
-   "syntax": "await response.json()    await response.text()",
-   "how": [
-    {
-     "t": "p",
-     "text": "Returns a promise for the parsed value; invalid JSON rejects with a `SyntaxError`. The body can be consumed only once: a second `json()` or `text()` rejects with a `TypeError`. `res.json()` ignores the `Content-Type` header, so check it (or read `text()` first) when an error page might come back as HTML. A `204 No Content` response has no body to parse.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "http",
-    "json"
-   ],
-   "see": [
-    "fetch()",
-    "JSON.parse()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Parse, then try to read again",
-     "code": "const res = await fetch('/api/devices/1');\nconst dev = await res.json();\nconsole.log(dev.name, res.bodyUsed);\ntry { await res.json(); } catch (e) { console.log(e.name); }",
-     "out": "router true\nTypeError",
-     "anat": null,
-     "line": 1825
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check the type before parsing",
-     "code": "const res = await fetch(url); const data = res.headers.get('content-type')?.includes('json') ? await res.json() : await res.text();",
-     "out": "",
-     "anat": null,
-     "line": 1833
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1817
-  },
-  {
-   "t": "cmd",
-   "name": "AbortController",
-   "cat": "web-api",
-   "os": "web",
-   "sum": "Create a signal that can cancel fetch requests (and other abortable operations) on demand.",
-   "syntax": "const c = new AbortController();  fetch(url, { signal: c.signal });  c.abort();    AbortSignal.timeout(ms)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`controller.signal` is passed to one or more operations; `controller.abort()` cancels them all, and the pending fetch rejects with a `DOMException` named `AbortError`. A controller is single-use. `AbortSignal.timeout(ms)` returns a signal that aborts by itself (rejecting with `TimeoutError`), and `AbortSignal.any(signals)` aborts when any of several signals does. Event listeners accept a `signal` option too, which removes them on abort.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "http",
-    "cancellation"
-   ],
-   "see": [
-    "fetch()",
-    "Promise.race()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Abort a slow request",
-     "code": "const c = new AbortController();\nsetTimeout(() => c.abort(), 100);\ntry { await fetch('/api/slow?ms=2000', { signal: c.signal }); } catch (e) { console.log(e.name, c.signal.aborted); }",
-     "out": "AbortError true",
-     "anat": null,
-     "line": 1846
-    },
-    {
-     "kind": "pipe",
-     "desc": "Cancel the previous search when the user types again",
-     "code": "let current; async function search(q) { current?.abort(); current = new AbortController(); return (await fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: current.signal })).json(); }",
-     "out": "",
-     "anat": null,
-     "line": 1852
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1838
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Common mistakes",
@@ -1303,6 +746,593 @@
     }
    ],
    "line": 2450
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "The event loop",
+   "id": "ref-event-loop"
+  },
+  {
+   "t": "cmd",
+   "name": "setTimeout()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Run a function once, as a task, after at least the given delay; clearTimeout cancels it.",
+   "syntax": "const id = setTimeout(fn, delayMs = 0, ...args)    clearTimeout(id)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The host starts a timer and, when it expires, queues `fn` as a task; it runs when the call stack is empty and earlier tasks are done, so the delay is a minimum. Extra arguments are passed to `fn`. In browsers the id is a number; in Node it is a `Timeout` object (still accepted by `clearTimeout`). Wrapping it in a promise gives the `sleep` helper JavaScript lacks.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "timers",
+    "async"
+   ],
+   "see": [
+    "setInterval()",
+    "queueMicrotask()",
+    "Promise"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Order of timers and a sleep helper",
+     "code": "const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\nsetTimeout((who) => console.log('timer for', who), 30, 'pi');\nconst t = setTimeout(() => console.log('cancelled, never runs'), 10);\nclearTimeout(t);\nawait sleep(50);\nconsole.log('slept 50 ms');",
+     "out": "timer for pi\nslept 50 ms",
+     "anat": null,
+     "line": 1217
+    },
+    {
+     "kind": "pipe",
+     "desc": "Wait between retries in a loop",
+     "code": "for (const ms of [100, 200, 400]) { if (await tryOnce()) break; await new Promise((r) => setTimeout(r, ms)); }",
+     "out": "",
+     "anat": null,
+     "line": 1227
+    }
+   ],
+   "gotchas": [
+    "`setTimeout(obj.method, 100)` loses `this`. Write `setTimeout(() => obj.method(), 100)`."
+   ],
+   "notes": [],
+   "line": 1209
+  },
+  {
+   "t": "cmd",
+   "name": "setInterval()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Run a function repeatedly every delay milliseconds until clearInterval is called.",
+   "syntax": "const id = setInterval(fn, delayMs, ...args)    clearInterval(id)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Each expiry queues `fn` as a task. If a run takes longer than the interval, calls do not stack up in parallel; they run late. For polling a server, a chain of `setTimeout` calls, each scheduled after the previous request finished, is safer than `setInterval`, which keeps firing even while a slow request is still pending. Always keep the id so you can stop it.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "timers",
+    "polling"
+   ],
+   "see": [
+    "setTimeout()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Poll three times, then stop",
+     "code": "let n = 0;\nconst id = setInterval(() => { n++; console.log('status check', n); if (n === 3) clearInterval(id); }, 50);",
+     "out": "status check 1\nstatus check 2\nstatus check 3",
+     "anat": null,
+     "line": 1241
+    },
+    {
+     "kind": "pipe",
+     "desc": "Poll the practice server's status every 2 seconds (stop with clearInterval(timer))",
+     "code": "const timer = setInterval(() => fetch('/api/status').then((r) => r.json()).then((s) => console.log(`${s.online}/${s.devices} online`)), 2000);",
+     "out": "",
+     "anat": null,
+     "line": 1248
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1233
+  },
+  {
+   "t": "cmd",
+   "name": "queueMicrotask()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Queue a function as a microtask: it runs after the current code, before any timer or other task.",
+   "syntax": "queueMicrotask(fn)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The function joins the same queue that promise callbacks use, so it runs as soon as the current call stack empties and before rendering or the next task. Libraries use it to batch work (\"do this once, after the current burst of changes\"). A microtask that keeps queueing microtasks starves the task queue just as surely as an endless loop.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "event loop",
+    "async"
+   ],
+   "see": [
+    "setTimeout()",
+    "Promise.prototype.then()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Microtask before task",
+     "code": "setTimeout(() => console.log('task'), 0);\nqueueMicrotask(() => console.log('microtask'));\nconsole.log('sync');",
+     "out": "sync\nmicrotask\ntask",
+     "anat": null,
+     "line": 1261
+    },
+    {
+     "kind": "pipe",
+     "desc": "Batch several updates into one render",
+     "code": "let pending = false; function scheduleRender() { if (!pending) { pending = true; queueMicrotask(() => { pending = false; render(); }); } }",
+     "out": "",
+     "anat": null,
+     "line": 1269
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1253
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Promises",
+   "id": "ref-promises"
+  },
+  {
+   "t": "cmd",
+   "name": "Promise",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Create a promise from a function that receives resolve and reject; Promise.resolve and Promise.reject make settled ones.",
+   "syntax": "new Promise((resolve, reject) => { ... })    Promise.resolve(value)    Promise.reject(error)    Promise.withResolvers()",
+   "how": [
+    {
+     "t": "p",
+     "text": "The executor function runs immediately and synchronously. Call `resolve(value)` once the result exists or `reject(error)` on failure; later calls are ignored, and an exception thrown inside the executor rejects the promise. Resolving with another promise makes this one follow it. Wrap callback-style APIs this way; for code that already returns promises, `async` functions are clearer than `new Promise`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "async",
+    "promises"
+   ],
+   "see": [
+    "Promise.prototype.then()",
+    "async function"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Promisify a timer and settle once",
+     "code": "const delay = (ms, v) => new Promise((resolve) => setTimeout(resolve, ms, v));\nconst p = new Promise((resolve, reject) => { resolve('first'); reject(new Error('ignored')); resolve('ignored'); });\nconsole.log(await p, await delay(20, 'later'), await Promise.resolve(42));",
+     "out": "first later 42",
+     "anat": null,
+     "line": 1399
+    },
+    {
+     "kind": "pipe",
+     "desc": "Turn a callback API into a promise, then chain on it",
+     "code": "const ip = await new Promise((res, rej) => resolveHost('pi', (err, v) => (err ? rej(err) : res(v))));",
+     "out": "",
+     "anat": null,
+     "line": 1405
+    }
+   ],
+   "gotchas": [
+    "Creating a promise does not make code run in the background: the executor runs synchronously, on the one thread. Only the host's work (timers, network) happens elsewhere."
+   ],
+   "notes": [],
+   "line": 1391
+  },
+  {
+   "t": "cmd",
+   "name": "Promise.prototype.then()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Register callbacks for fulfilment (and optionally rejection); returns a new promise for chaining. catch and finally are shorthands.",
+   "syntax": "p.then(onFulfilled, onRejected?)    p.catch(onRejected)    p.finally(onSettled)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Callbacks always run as microtasks, after the current code. The returned promise resolves with the callback's return value, follows a returned promise, or rejects with a thrown error, which is what makes linear chains possible. `catch(f)` is `then(undefined, f)`. `finally(f)` runs `f` with no argument on either outcome and passes the original result or error through unchanged.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "async",
+    "promises"
+   ],
+   "see": [
+    "Promise",
+    "async function"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Values, promises and errors flowing through a chain",
+     "code": "Promise.resolve(2)\n  .then((n) => n * 10)\n  .then((n) => { throw new Error(`stop at ${n}`); })\n  .catch((e) => e.message)\n  .then((msg) => console.log('chain result:', msg));",
+     "out": "chain result: stop at 20",
+     "anat": null,
+     "line": 1419
+    },
+    {
+     "kind": "pipe",
+     "desc": "fetch, check, parse, transform in one chain",
+     "code": "fetch('/api/devices').then((r) => r.json()).then((list) => list.filter((d) => !d.online)).then((off) => console.log(off.map((d) => d.name)));",
+     "out": "",
+     "anat": null,
+     "line": 1427
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1411
+  },
+  {
+   "t": "cmd",
+   "name": "Promise.all()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Wait for several promises in parallel; fulfils with all values in order, or rejects with the first error.",
+   "syntax": "Promise.all(iterableOfPromises) -> Promise<values[]>",
+   "how": [
+    {
+     "t": "p",
+     "text": "All inputs are already running when you pass them in (calling `fetch` starts the request), so `Promise.all` only waits. The result array matches input order, not completion order. Non-promise values are passed through. One rejection rejects the whole thing immediately; use `allSettled` when partial results are acceptable.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "async",
+    "concurrency"
+   ],
+   "see": [
+    "Promise.allSettled()",
+    "Promise.race()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Two requests in parallel, destructured",
+     "code": "const [s, d] = await Promise.all([fetch('/api/status').then((r) => r.json()), fetch('/api/devices/3').then((r) => r.json())]);\nconsole.log(s.host, d.name, await Promise.all([1, Promise.resolve(2)]));",
+     "out": "lab.local pi [ 1, 2 ]",
+     "anat": null,
+     "line": 1440
+    },
+    {
+     "kind": "pipe",
+     "desc": "Fetch details for many ids at once",
+     "code": "const names = (await Promise.all([1, 3, 6].map((id) => fetch(`/api/devices/${id}`).then((r) => r.json())))).map((d) => d.name);",
+     "out": "",
+     "anat": null,
+     "line": 1445
+    }
+   ],
+   "gotchas": [
+    "`await` inside a `for` loop runs requests one after another. To run them in parallel, create all the promises first (`ids.map(...)`) and await `Promise.all` once."
+   ],
+   "notes": [],
+   "line": 1432
+  },
+  {
+   "t": "cmd",
+   "name": "Promise.allSettled()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Wait for every promise to settle and report each outcome; never rejects.",
+   "syntax": "Promise.allSettled(iterableOfPromises) -> Promise<{ status, value | reason }[]>",
+   "how": [
+    {
+     "t": "p",
+     "text": "Each result is `{ status: 'fulfilled', value }` or `{ status: 'rejected', reason }`, in input order. Use it for batch operations such as checking many hosts, where one failure should not hide the other answers.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "async",
+    "concurrency"
+   ],
+   "see": [
+    "Promise.all()",
+    "Promise.any()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Mixed outcomes",
+     "code": "const rs = await Promise.allSettled([Promise.resolve('up'), Promise.reject(new Error('down'))]);\nconsole.log(rs.map((r) => r.status), rs[1].reason.message);",
+     "out": "[ 'fulfilled', 'rejected' ] down",
+     "anat": null,
+     "line": 1459
+    },
+    {
+     "kind": "pipe",
+     "desc": "Split results into successes and failures",
+     "code": "const ok = results.filter((r) => r.status === 'fulfilled').map((r) => r.value);",
+     "out": "",
+     "anat": null,
+     "line": 1464
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1451
+  },
+  {
+   "t": "cmd",
+   "name": "Promise.race()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Settle like the first input promise to settle, fulfilled or rejected.",
+   "syntax": "Promise.race(iterableOfPromises) -> Promise",
+   "how": [
+    {
+     "t": "p",
+     "text": "The classic use is a timeout: race the real work against a promise that rejects after N milliseconds. The losers are not cancelled; they run to completion and their results are ignored. `Promise.any` is the variant that ignores rejections and waits for the first success.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "async",
+    "timeouts"
+   ],
+   "see": [
+    "Promise.any()",
+    "AbortController"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A timer race",
+     "code": "const after = (ms, v) => new Promise((r) => setTimeout(r, ms, v));\nconsole.log(await Promise.race([after(50, 'slow'), after(10, 'fast')]));",
+     "out": "fast",
+     "anat": null,
+     "line": 1477
+    },
+    {
+     "kind": "pipe",
+     "desc": "Give any promise a deadline",
+     "code": "const withDeadline = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('deadline')), ms))]);",
+     "out": "",
+     "anat": null,
+     "line": 1482
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1469
+  },
+  {
+   "t": "cmd",
+   "name": "Promise.any()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Fulfil with the first input that fulfils; reject with an AggregateError only if all reject.",
+   "syntax": "Promise.any(iterableOfPromises) -> Promise",
+   "how": [
+    {
+     "t": "p",
+     "text": "Rejections are ignored while at least one input can still succeed. If every input rejects, the result rejects with an `AggregateError` whose `errors` array holds every reason in input order. Use it to take the fastest of several equivalent sources, such as mirrors or redundant DNS resolvers.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "async",
+    "concurrency"
+   ],
+   "see": [
+    "Promise.race()",
+    "Promise.allSettled()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "First success wins",
+     "code": "const fail = (m) => Promise.reject(new Error(m));\nconsole.log(await Promise.any([fail('mirror1 down'), Promise.resolve('mirror2 ok')]));\ntry { await Promise.any([fail('a'), fail('b')]); } catch (e) { console.log(e.name, e.errors.length); }",
+     "out": "mirror2 ok\nAggregateError 2",
+     "anat": null,
+     "line": 1495
+    },
+    {
+     "kind": "pipe",
+     "desc": "The fastest of several resolvers",
+     "code": "const answer = await Promise.any(['https://cors.example/a', 'https://api.example.com/a'].map((u) => fetch(u).then((r) => r.json())));",
+     "out": "",
+     "anat": null,
+     "line": 1502
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1487
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "fetch in depth",
+   "id": "ref-fetch"
+  },
+  {
+   "t": "cmd",
+   "name": "fetch()",
+   "cat": "web-api",
+   "os": "web",
+   "sum": "Send an HTTP request and get a promise for the Response; rejects when no response arrived, and also when a CORS check hides a response that did arrive.",
+   "syntax": "fetch(url, { method, headers, body, signal, credentials, cache, redirect }) -> Promise<Response>",
+   "how": [
+    {
+     "t": "p",
+     "text": "The promise fulfils when the response headers arrive, with `res.status`, `res.ok`, `res.statusText`, `res.headers` and `res.url`; read the body with `await res.json()` (or `text()`, `blob()`, `arrayBuffer()`), once. HTTP error statuses do not reject: check `res.ok`. Requests to another origin are subject to CORS, which the browser enforces when reading the response. Global in browsers and in Node 18+.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "http",
+    "async"
+   ],
+   "see": [
+    "Response.prototype.json()",
+    "AbortController",
+    "async function"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Status, a header and the JSON body",
+     "code": "const res = await fetch('/api/status');\nconst body = await res.json();\nconsole.log(res.status, res.headers.get('server'), body.uptime / 3600 | 0, 'hours up');",
+     "out": "200 lab-mock/1.0 73 hours up",
+     "anat": null,
+     "line": 1803
+    },
+    {
+     "kind": "pipe",
+     "desc": "The classic three-stage chain",
+     "code": "fetch('/api/devices').then((r) => r.json()).then((list) => console.log(list.length, 'devices'));",
+     "out": "",
+     "anat": null,
+     "line": 1809
+    },
+    {
+     "kind": "pipe",
+     "desc": "The same data from Terminal with curl, for comparison",
+     "code": "curl -s https://api.github.com/repos/nodejs/node | node -e 'const r = JSON.parse(require(\"fs\").readFileSync(0, \"utf8\")); console.log(r.full_name, r.stargazers_count)'",
+     "out": "",
+     "anat": null,
+     "line": 1811
+    }
+   ],
+   "gotchas": [
+    "`if (res.status === 200)` misses 201 and 204. Use `res.ok` for \"any success\"."
+   ],
+   "notes": [],
+   "line": 1795
+  },
+  {
+   "t": "cmd",
+   "name": "Response.prototype.json()",
+   "cat": "web-api",
+   "os": "web",
+   "sum": "Read a response body to the end and parse it as JSON.",
+   "syntax": "await response.json()    await response.text()",
+   "how": [
+    {
+     "t": "p",
+     "text": "Returns a promise for the parsed value; invalid JSON rejects with a `SyntaxError`. The body can be consumed only once: a second `json()` or `text()` rejects with a `TypeError`. `res.json()` ignores the `Content-Type` header, so check it (or read `text()` first) when an error page might come back as HTML. A `204 No Content` response has no body to parse.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "http",
+    "json"
+   ],
+   "see": [
+    "fetch()",
+    "JSON.parse()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Parse, then try to read again",
+     "code": "const res = await fetch('/api/devices/1');\nconst dev = await res.json();\nconsole.log(dev.name, res.bodyUsed);\ntry { await res.json(); } catch (e) { console.log(e.name); }",
+     "out": "router true\nTypeError",
+     "anat": null,
+     "line": 1825
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check the type before parsing",
+     "code": "const res = await fetch(url); const data = res.headers.get('content-type')?.includes('json') ? await res.json() : await res.text();",
+     "out": "",
+     "anat": null,
+     "line": 1833
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1817
+  },
+  {
+   "t": "cmd",
+   "name": "AbortController",
+   "cat": "web-api",
+   "os": "web",
+   "sum": "Create a signal that can cancel fetch requests (and other abortable operations) on demand.",
+   "syntax": "const c = new AbortController();  fetch(url, { signal: c.signal });  c.abort();    AbortSignal.timeout(ms)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`controller.signal` is passed to one or more operations; `controller.abort()` cancels them all, and the pending fetch rejects with a `DOMException` named `AbortError`. A controller is single-use. `AbortSignal.timeout(ms)` returns a signal that aborts by itself (rejecting with `TimeoutError`), and `AbortSignal.any(signals)` aborts when any of several signals does. Event listeners accept a `signal` option too, which removes them on abort.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "http",
+    "cancellation"
+   ],
+   "see": [
+    "fetch()",
+    "Promise.race()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Abort a slow request",
+     "code": "const c = new AbortController();\nsetTimeout(() => c.abort(), 100);\ntry { await fetch('/api/slow?ms=2000', { signal: c.signal }); } catch (e) { console.log(e.name, c.signal.aborted); }",
+     "out": "AbortError true",
+     "anat": null,
+     "line": 1846
+    },
+    {
+     "kind": "pipe",
+     "desc": "Cancel the previous search when the user types again",
+     "code": "let current; async function search(q) { current?.abort(); current = new AbortController(); return (await fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: current.signal })).json(); }",
+     "out": "",
+     "anat": null,
+     "line": 1852
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1838
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next"
   },
   {
    "t": "p",
