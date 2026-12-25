@@ -105,7 +105,7 @@ CHAPTER = chapter('pr-digits', 'B07: Teach a Page to Read Digits',
                   part='proj', file='43p-1-07-digits.gm', section=SECTION,
                   needs=['ml-neural', 'dom'],
                   summary=[
-                      'MNIST is 70,000 handwritten digits. A network trained on the original pictures fails when a person draws a little crooked or too far to the left.',
+                      'MNIST is 70,000 handwritten digits. A network trained on the original pictures scores 97.4% on the clean examination and 72.0% when the pictures are shifted, slanted and made bolder.',
                       'Augmentation disturbs every picture in each round in a different way, so the network learns which differences do not change the digit.',
                       'Quantisation stores one byte per number, with a single scale to get the values back.',
                       'The page must give the same answers as the training program, including the wrong ones. Otherwise a mistake in the transfer stays hidden.',

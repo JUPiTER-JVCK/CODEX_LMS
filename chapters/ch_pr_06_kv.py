@@ -136,7 +136,7 @@ CHAPTER = chapter('pr-kv', 'B06: A Database That Survives the Plug',
                   summary=[
                       'The store never changes a value in the middle of a file. It only appends. That arrangement is a log-structured merge tree.',
                       'Each record begins with a checksum. If the checksum does not match, the record does not exist, and everything after the first bad line is thrown away.',
-                      'write returning is not enough. Only after fsync are the data on the disk, and on a Mac even that may need F_FULLFSYNC.',
+                      'write returning is not enough. After fsync the data are with the disk, which often has a memory of its own. Only at the end of that chain are they safe, and on a Mac that may need F_FULLFSYNC.',
                       'A tombstone records that a key is gone. The mark may disappear only when no older table can still contain the value.',
                       'The test replaces the three functions that touch the disk and lets the power fail at every contact.',
                   ])

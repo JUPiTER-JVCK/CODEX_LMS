@@ -102,7 +102,7 @@ blocks = [
     '''),
     P('Read the third line aloud. It contains the answer, its uncertainty and its limits. “It is getting warmer” would have been shorter, and nobody could check it.'),
     H2('One picture', 'stripes'),
-    P('The climate scientist Ed Hawkins had an idea in 2018 that has since been knitted, printed on ties and painted on trams: one stripe per year, blue for cold, red for warm, without axis or number. In SVG it is a single line of code per stripe. [XML and Friends](#xml/svg) shows SVG as a picture made of text. The colours run from blue through a pale tone to red. The pale one stands for normal, so the eye sees at once on which side a year lies.'),
+    P('The climate scientist Ed Hawkins had an idea in 2018 that has since been knitted, printed on ties and painted on trams: one stripe per year, blue for cold, red for warm, without axis or number. In SVG it is a single line of code per stripe. [XML and Friends](#xml/svg) shows SVG as XML you can script. The colours run from blue through a pale tone to red. The pale one stands for normal, so the eye sees at once on which side a year lies.'),
     SRC('climate', 'climate.py', 'def colour(x)', "    return f'<svg"),
     P('Each stripe has a `<title>`. If you point at it, the year and the temperature appear, and a screen reader has something to read.'),
     H2('Build it', 'build'),
