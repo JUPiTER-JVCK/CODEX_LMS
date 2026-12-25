@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('Two people use the same model on the same day. One gets a vague essay. The other gets a table that can be pasted into a report. The difference is what they put in. A model knows nothing about you, your company or your purpose. Whatever it should take into account has to be in its **context**, the text it reads before it answers. This chapter treats that text as an engineering product: with a specification, a budget and tests.'),
+    P('[AI APIs](#ai-apis) put a server of your own between the user and a model. What you put into that request still decides the answer. Two people use the same model on the same day. One gets a vague essay. The other gets a table that can be pasted into a report. The difference is what they put in. A model knows nothing about you, your company or your purpose. Whatever it should take into account has to be in its **context**, the text it reads before it answers. This chapter treats that text as an engineering product: with a specification, a budget and tests.'),
     H2('Writing a prompt: a note to a new colleague', 'brief'),
     P('Imagine a very capable person who started this morning. They know the trade and nothing about your project. What would you have to tell them so that they need not come back with questions? That is the prompt.'),
     TABLE(['Leave it out and you get', 'Tell them'], [
@@ -35,7 +35,7 @@ blocks = [
     H2('Few-shot examples: show one, explain the edge', 'examples'),
     P('For a fixed format, two or three examples say more than a page of rules. Choose them with care: a model copies everything they have in common, including what you did not intend. If all your examples are about routers, it will be surprised by a printer. If all end with a joke, so will the next answer. Include the awkward case, the one where a field is empty.'),
     H2('Structured output: answers for programs', 'structured'),
-    P('If a program reads the answer, do not ask politely for JSON. Give the API a **schema**. The provider then restricts the choice of tokens so that the result fits the schema. This is called structured output, and all large providers and local runtimes offer it in some form.'),
+    P('If a program reads the answer, do not ask politely for JSON. Give the API a **schema**. That description is a JSON Schema: a statement of which JSON values are allowed. The provider then restricts the choice of tokens so that the result fits the schema. This is called structured output, and all large providers and local runtimes offer it in some form.'),
     JSON_('''
     {
       "type": "object",
@@ -166,7 +166,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ai-context', 'Prompts, Structured Output and Context',
-                  'Give a model what a new colleague would need, get output a program can use, and test it.', 'ai-apis', 85,
+                  'Give a model what a new colleague would need, get output a program can use, and test it.', 'ai-apis', 45,
                   ['Write a request that needs no follow-up question', 'Get validated output with a schema', 'Order and budget a context', 'Compare prompt versions with a test set'],
                   blocks, [('context', 'everything a model reads before it answers'),
                            ('structured output', 'restricting a model’s output to a given schema'),
@@ -174,4 +174,12 @@ CHAPTER = chapter('ai-context', 'Prompts, Structured Output and Context',
                            ('compaction', 'replacing a long conversation by a summary so that work can continue'),
                            ('context budget', 'a planned limit for each part of the context'),
                            ('regression', 'something that worked before a change and does not work after it')],
-                  part='ai', file='40b-021-context.gm')
+                  part='ai', file='40b-021-context.gm', level='core',
+                  needs=['ai-apis', 'ai-inference', 'ai-foundations'],
+                  summary=[
+                      'A prompt is a note to a new colleague: who reads it, the facts, the shape, what to do when something is missing, and the reason for a rule.',
+                      'Structured output uses a JSON Schema. A schema guarantees the form and never the content.',
+                      'Context is a budget. Put what never changes first, so that it can be cached.',
+                      'Compaction replaces a long conversation by a summary. Prompts belong in version control, with tests that compare versions case by case.',
+                      'Retrieval finds the documents to put into the context.',
+                  ])

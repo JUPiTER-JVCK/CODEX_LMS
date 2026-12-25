@@ -1,8 +1,8 @@
 from lib import *
 
 blocks = [
-    P('A workflow follows steps chosen in advance. An agent can choose its next step based on what a model observes. A loop alternates between model decisions and application actions. The application still owns the tool interfaces, authorisation and stopping rules.'),
-    CALLOUT('note', 'Tool calls are proposals', 'A JSON Schema describes acceptable argument shapes. The host must also check authority, resource limits and whether the requested effect fits the current task.'),
+    P('[Retrieval](#ai-rag) finds passages and can leave the model to decide when to search. An agent goes further: it can choose its next step from what a model observes. A workflow follows steps chosen in advance. A loop alternates between model decisions and application actions. The application still owns the tool interfaces, authorisation and stopping rules.'),
+    CALLOUT('note', 'Tool calls are proposals', 'A JSON Schema, explained in [Structured output](#ai-context/structured), describes acceptable argument shapes. The host must also check authority, resource limits and whether the requested effect fits the current task.'),
     TABLE(['Loop step', 'What the host handles'], [
         ['Perceive', 'Load task state, relevant history and tool results'],
         ['Reason', 'Ask the model for a bounded decision'],
@@ -42,7 +42,7 @@ blocks = [
     P('A model might propose checking a third warehouse. First consider what would change the decision. If class starts at one, West alone may cover the shortfall. If class starts at nine, the van is too late. A single clarification could save several lookups. If the user has already provided the time, the better next step is to recover it from the request.'),
     P('Change the original question to “How many working spares do we own?” The reservations and travel schedule become irrelevant. The same tools are available in both tasks, yet the evidence required for completion has changed. This is why a checklist written for one goal can waste work or give an incomplete answer when reused for another.'),
     H2('Tool calls: dispatch one operation', 'tools'),
-    P('Tool integration starts with names, descriptions and JSON Schema arguments. A model emits tool_use or tool_calls with an ID. Dispatch only a registered operation after validation. Correlate its result by that ID using tool_result or the provider’s equivalent. Branch on stop_reason or finish_reason and enforce a maximum number of turns, a token budget and a deadline outside the model.'),
+    P('Tool integration starts with names, descriptions and JSON Schema arguments. A JSON Schema, explained in [Structured output](#ai-context/structured), describes which JSON values are allowed. A model emits tool_use or tool_calls with an ID. Dispatch only a registered operation after validation. Correlate its result by that ID using tool_result or the provider’s equivalent. Branch on stop_reason or finish_reason and enforce a maximum number of turns, a token budget and a deadline outside the model.'),
     H3('Give the model a small vocabulary'),
     JSON_('''
     {
@@ -123,7 +123,7 @@ blocks = [
         ['Budget exhausted', 'Completed work and a checkpoint for a later attempt'],
     ]),
     H2('Sandbox: control the execution environment', 'environment'),
-    P('A sandbox limits what a child process can read, write and reach. Containers package the runtime but need explicit mounts, working directories, identities and network settings. Give each tool only the necessary capabilities. To reduce the blast radius, use read-only inputs, a task-scoped output directory and separate approval for writes. See [Cloud](#cloud), [Containers](#containers) and, for the rights that are dangerous together, [AI Security](#ai-security/trifecta).'),
+    P('A sandbox limits what a child process can read, write and reach. The later chapter [Sandboxing](#sec-sandbox) is the home of that idea. Containers package the runtime but need explicit mounts, working directories, identities and network settings. Give each tool only the necessary capabilities. To reduce the blast radius, use read-only inputs, a task-scoped output directory and separate approval for writes. See [Cloud](#cloud), [Containers](#containers) and, for the rights that are dangerous together, [AI Security](#ai-security/trifecta).'),
     H2('Consistent reads: how six screens become eight on paper', 'consistent-reads'),
     P('At 09:00 East has four screens and West has two. A van takes two screens from East to West. In this simplified inventory the whole transfer is recorded at one instant, so the combined stock is always six. An agent reads East just before the update and West just afterwards. It reports eight. Every tool returned a truthful answer.'),
     TABLE(['Time', 'East in inventory', 'West in inventory', 'Observation'], [
@@ -223,11 +223,19 @@ blocks = [
     P('Next: [MCP](#ai-mcp), one plug for every tool. Then [AI Systems](#ai-systems) builds bounded runtimes around all of it.'),
 ]
 CHAPTER = chapter('ai-agents', 'AI Agents: Loops, Tools, Memory and Policy',
-                  'Run an agent loop with explicit capabilities and stopping rules.', 'ai-apis', 70,
-                  ['Dispatch validated tool requests', 'Compare skills and MCP', 'Checkpoint without carrying permissions forward'],
+                  'Run an agent loop with explicit capabilities and stopping rules.', 'ai-rag', 70,
+                  ['Dispatch validated tool requests', 'Tell hooks from skills', 'Checkpoint without carrying permissions forward'],
                   blocks, [('tool schema', 'a machine-readable description of the input a tool accepts'),
                            ('dispatch (tool calls)', 'routing a validated and permitted request to its implementation'),
                            ('correlation ID', 'an identifier used to associate a response with its request'),
                            ('hook', 'code triggered at an execution lifecycle event'),
                            ],
-                  part='ai', file='40b-03-ai-agents.gm')
+                  part='ai', file='40b-03-ai-agents.gm',
+                  needs=['ai-context', 'ai-apis', 'db-tx'],
+                  summary=[
+                      'A workflow follows steps chosen in advance. An agent chooses the next step from what the model observes. The application owns authorisation and stopping rules.',
+                      'A tool call is a proposal. Dispatch only a registered operation after validation, and match the result by its ID.',
+                      'Two truthful lookups can still describe different worlds. A snapshot or a named revision keeps the combined count honest.',
+                      'A checkpoint stores evidence, not a sentence in the future tense. Hooks run at lifecycle events. Skills describe steps.',
+                      'MCP gives a model your tools through one plug.',
+                  ])

@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('You changed a sentence in the prompt. You try three questions, the answers look better, and you ship it. On Monday the support team reports that the assistant now apologises in every message and gets dates wrong. Nobody had tried a date. This chapter replaces “looks better” by a number, and then spends some time on how that number can mislead you.'),
+    P('[AI Systems](#ai-systems) recorded what a run did. You changed a sentence in the prompt. You try three questions, the answers look better, and you ship it. On Monday the support team reports that the assistant now apologises in every message and gets dates wrong. Nobody had tried a date. This chapter replaces “looks better” by a number, and then spends some time on how that number can mislead you.'),
     H2('Success criteria: what does good mean?', 'define'),
     P('Before you can measure, you have to say what counts as success, in a way two people would judge alike. “Helpful” is not a criterion. “Names the correct office and its opening hours” is one. If you and a colleague grade ten answers separately and disagree on four, rewrite the criterion before you write any code.'),
     TABLE(['Kind of check', 'Works for', 'Example'], [
@@ -16,7 +16,7 @@ blocks = [
     P('Collect real inputs. Then add what real users will do and you would rather not think about: an empty message, a question in another language, two questions at once, a request that must be refused, a question whose answer is “I don’t know”. Thirty good cases beat three hundred invented ones that all sound like you.'),
     P('Split the cases in two. Tune your prompt on the first part. Look at the second part only before a release. If you use every case for tuning, you will end up with a prompt that is very good at those cases.'),
     H2('Intervals and paired tests: how much is 83%?', 'noise'),
-    P('Your assistant passes 25 of 30 cases. After a change it passes 27. Is it better? The [statistics chapter](#stats) had the tool for this: an interval.'),
+    P('Your assistant passes 25 of 30 cases. After a change it passes 27. Is it better? The [statistics chapter](#stats/intervals) had the tool for this: an interval.'),
     RUN('''
     from math import sqrt
 
@@ -142,7 +142,7 @@ blocks = [
     UL('**The answers leaked.** Public benchmarks are on the web, and the web is training data. A high score on a famous test may be memory. Your own cases, never published, are worth more.',
        '**The test became the goal.** After fifty rounds of tuning on the same thirty cases the score measures your patience. Replace some cases every month with new ones from real use.',
        '**The environment helped.** An agent found last week’s solution in the version history, or changed the test instead of the code. Read complete transcripts of a few runs, successful ones included.',
-       '**The grader was wrong.** When a score looks too good or too bad, suspect the grader first. An exact comparison may reject “00:15 Uhr” or accept an empty answer.',
+       '**The grader was wrong.** When a score looks too good or too bad, suspect the grader first. [Graders](#ai-evals/grader) shows one that a lucky guess can pass. An exact comparison may reject “00:15 Uhr” or accept an empty answer.',
        '**The world moved.** A question about “the current price” had the right answer in spring.'),
     H2('Production monitoring: watch it in real use', 'production'),
     P('Tests before release tell you what you thought of. Real use tells you the rest. Record each request with its version, look at a random sample every week, and make it easy for users to say “this was wrong”. Every such report becomes a new test case. After a year, this collection is the most valuable part of the system. Models can be bought.'),
@@ -201,7 +201,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ai-evals', 'Evaluating AI: Is It Good, Is It Better?',
-                  'Turn “looks better” into a number, and know how far to trust that number.', 'ai-systems', 64,
+                  'Turn “looks better” into a number, and know how far to trust that number.', 'ai-systems', 65,
                   ['Write a criterion two people apply alike', 'Compare two versions with an interval and a paired test', 'Calibrate a model used as judge', 'Catch a grader that passes a wrong answer', 'Report reliability and cost per solved task'],
                   blocks, [('evaluation', 'a repeatable test of a system on a fixed set of cases'),
                            ('held-out set', 'cases that are not used while tuning'),
@@ -209,4 +209,12 @@ CHAPTER = chapter('ai-evals', 'Evaluating AI: Is It Good, Is It Better?',
                            ('Cohen’s kappa', 'agreement between two graders after subtracting agreement by chance'),
                            ('contamination', 'test answers that were part of the training data'),
                            ('pass@k / pass^k', 'the chance that at least one, or that every one, of k runs succeeds')],
-                  part='ai', file='40b-041-evals.gm')
+                  part='ai', file='40b-041-evals.gm',
+                  needs=['stats', 'ai-context', 'ai-systems'],
+                  summary=[
+                      'A criterion must be one that two people apply alike. For agents, judge the result and not the path.',
+                      'An interval says how far a pass rate can wander. Compare the same cases side by side, because two totals can hide fixes and regressions.',
+                      'Repeated trials ask whether a task is right every time. A judge model needs calibration, and Cohen’s kappa subtracts agreement by chance.',
+                      'A grader can pass a lucky guess. Cost is divided by the number of tasks solved, not attempted.',
+                      'Attacking and Defending AI starts from users who do not mean well.',
+                  ])

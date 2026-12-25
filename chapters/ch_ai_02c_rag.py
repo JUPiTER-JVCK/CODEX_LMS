@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('“How long may I keep the rental car?” The answer is in a PDF on a file server. The model has never seen it. Retraining a model each time a PDF changes would be expensive and hard to audit, and you cannot paste ten thousand PDFs into the prompt. So you search first, paste in the three passages that look most promising, and ask the model to answer from them. This is **retrieval-augmented generation**, RAG. The generation half is easy. This chapter is about the other half, because when such a system gives a wrong answer, the search is usually to blame.'),
+    P('[Prompts, Structured Output and Context](#ai-context) treated the context as a budget. The documents that belong in that budget are often not in the prompt yet. “How long may I keep the rental car?” The answer is in a PDF on a file server. The model has never seen it. Retraining a model each time a PDF changes would be expensive and hard to audit, and you cannot paste ten thousand PDFs into the prompt. So you search first, paste in the three passages that look most promising, and ask the model to answer from them. This is **retrieval-augmented generation**, RAG. The generation half is easy. This chapter is about the other half, because when such a system gives a wrong answer, the search is usually to blame.'),
     H2('Retrieval pipeline: the whole pipeline', 'pipeline'),
     ASCII('''
     before anybody asks                        for every question
@@ -214,7 +214,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ai-rag', 'Retrieval: Answer from Your Own Documents',
-                  'Find the passage that answers the question, prove that you found it, and know when there is none.', 'ai-context', 75,
+                  'Find the passage that answers the question, prove that you found it, and know when there is none.', 'ai-context', 80,
                   ['Cut documents without losing answers', 'Combine word matching and embeddings', 'Measure retrieval without a language model', 'Check in code that a quoted source holds the quote', 'Build a hybrid search in one SQLite file'],
                   blocks, [('RAG', 'searching for passages and giving them to a model to answer from'),
                            ('chunk (retrieval)', 'a piece of a document that is indexed and retrieved as a unit'),
@@ -223,4 +223,12 @@ CHAPTER = chapter('ai-rag', 'Retrieval: Answer from Your Own Documents',
                            ('reciprocal rank fusion', 'merging rankings by adding 1/(60 + rank)'),
                            ('reranker', 'a model that scores question and passage together'),
                            ('recall at k', 'the share of questions whose answer is among the first k results')],
-                  part='ai', file='40b-022-rag.gm')
+                  part='ai', file='40b-022-rag.gm',
+                  needs=['ai-context', 'datamining', 'sql'],
+                  summary=[
+                      'Retrieval-augmented generation searches first, then asks the model to answer from the passages that came back.',
+                      'Chunks follow the document. BM25 weighs rare words. Embedding search looks for nearby vectors. Reciprocal rank fusion merges rankings.',
+                      'Approximate nearest-neighbour search walks a graph of vectors. A reranker reads the question and the passage together.',
+                      'Check in code that a quoted source holds the quote. Recall at k and mean reciprocal rank measure the search without a language model.',
+                      'AI Agents decide for themselves when to search.',
+                  ])

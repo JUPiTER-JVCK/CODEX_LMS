@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('Large language models are usually described from the outside: they write, they answer, they are wrong with great confidence. This chapter opens one. It is small, it was trained on the text of this book, and it runs in this page. Its parts are the same as in models a million times larger, so whatever you see it do, they do too, only better.'),
+    P('[AI Foundations](#ai-foundations) trained a tiny predictor, counted tokens and sampled the next one. Large language models are usually described from the outside: they write, they answer, they are wrong with great confidence. This chapter opens one. It is small, it was trained on the text of this book, and it runs in this page. Its parts are the same as in models a million times larger, so whatever you see it do, they do too, only better.'),
     H2('A small model: one you can hold in your hand', 'open'),
     P('Type a beginning and press **Add one token** a few times. Then press **Write**. The model proposes a probability for each of its 512 tokens, one is drawn, it is added to the text, and everything starts again. That loop is all that “generating” means.'),
     WIDGET('tinygpt', prompt='The router sends the packet to'),
@@ -34,7 +34,7 @@ blocks = [
     '''),
     P('The rows of 96 values are the working memory. Every block reads them, computes something, and **adds** its result. Nothing is ever erased, only added to. You can therefore stop after any layer and ask what the model would answer now. The table “The guess after each layer” in the lab does that. Before the first block the best guess is the last token itself, which is all it knows. With each block the guess gets better.'),
     H3('Count the weights yourself'),
-    P('“Seven billion parameters” sounds mysterious until you have counted some. A block has a table for queries, keys and values, one for mixing the heads, and two for the MLP, which is four times as wide as the rest.'),
+    P('“Seven billion parameters” sounds mysterious until you have counted some. A block has a table for queries, keys and values, one for mixing the heads, and two for the MLP, a small network that works on one position and is four times as wide as the rest. Queries, keys and values are explained under attention below.'),
     RUN('''
     def weights(vocabulary, width, layers, context):
         dense = lambda a, b: a * b + b                    # a weight for every pair, one offset per output
@@ -132,6 +132,7 @@ blocks = [
         ['Context', 'a model width of 512; a 512-token context limit came with later models such as BERT', '100,000 to over a million', 'whole books and code bases'],
     ]),
     LAB('moe', 'Choose a token and see which experts wake up. Then look at the skewed router: one expert has a queue and the others are idle.'),
+    P('RMSNorm is a simpler normalisation: it rescales a row by its root-mean-square. SwiGLU is a gated MLP that multiplies two projections. Grouped-query attention lets several heads share one set of keys and values, which uses less memory while generating. Those stored keys and values are the key-value cache, explained in [Running Models](#ai-inference/cache).'),
     P('The outline has stayed the same for almost a decade. What grew are the data, the computing power, and the training that comes afterwards, which is the subject of [Training and Fine-Tuning](#ai-train).'),
     H2('Reasoning models: thinking before answering', 'reasoning'),
     P('A model computes the same amount for every token, whether the question is “2 + 2” or a proof. The only way to spend more effort on a hard question is to write more tokens. **Reasoning models** are trained to do so: they first write a long private draft, in which they try, check and start again, and then the answer. That is why they are better at mathematics and code, slower, and more expensive, and why many APIs have a setting for effort.'),
@@ -207,7 +208,7 @@ blocks = [
     4.2% ' other'
     2.7% ' client'
     '''),
-    P('To build one from an empty file, follow Andrej Karpathy’s [nanoGPT](https://github.com/karpathy/nanoGPT) or the script that trained the model in this page, [train_bitgpt.py](https://github.com/JUPiTER-JVCK/CODEX_LMS/blob/main/tools/models/train_bitgpt.py), which is about 200 lines including the tokenizer.'),
+    P('To build one from an empty file, follow Andrej Karpathy’s [nanoGPT](https://github.com/karpathy/nanoGPT) or the script that trained the model in this page, [train_bitgpt.py](https://github.com/JUPiTER-JVCK/CODEX_LMS/blob/main/tools/models/train_bitgpt.py), which is about 200 lines including the tokeniser.'),
     P('Read section 3.2 of Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Match the five steps of scaled dot-product attention to the calculation under [Attention: looking at the others](#ai-transformer/attention). The original translation model also has an encoder. The program and the invented head under [Attention: looking at the others](#ai-transformer/attention) follow a masked decoder head. The lab with “bank” uses no mask. [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) puts implementation beside the equations.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The model you opened continues a text, and that is all it does. Next: [Training and Fine-Tuning](#ai-train) shows how such a model becomes an assistant that answers. After it, [Running Models](#ai-inference): what does it take to make this fast and cheap?'),
@@ -225,4 +226,12 @@ CHAPTER = chapter('ai-transformer', 'Inside a Transformer',
                            ('rotary position embedding', 'encoding positions by turning queries and keys'),
                            ('mixture of experts', 'a layer in which a router activates only a few of many sub-networks'),
                            ('reasoning model', 'a model trained to write a long draft before it answers')],
-                  part='ai', file='40b-011-transformer.gm')
+                  part='ai', file='40b-011-transformer.gm',
+                  needs=['ai-foundations', 'ml-neural', 'ml-linear'],
+                  summary=[
+                      'The small model in this page proposes a probability for each of its 512 tokens, draws one, and repeats. That loop is all that generating means.',
+                      'Attention lets a token collect information from other tokens. A causal mask stops it peeking at later tokens during training.',
+                      'Residual connections add each result to the row that came in. A learned position row tells the model where a token stands.',
+                      'Loss is the average surprise. Perplexity is the number of equally likely tokens that would leave the model equally unsure.',
+                      'Training and Fine-Tuning shows how such a model becomes an assistant that answers.',
+                  ])

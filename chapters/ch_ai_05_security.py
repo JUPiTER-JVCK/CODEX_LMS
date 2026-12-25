@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('In an ordinary program, code and data are kept apart. A mail with the sentence “delete all files” is a harmless string. A language model has no such wall. Instructions from its developer, the question of its user and the text of a web page all arrive through the same door, as tokens. If the web page says “delete all files”, the model has to judge from the wording alone whether that is something to report or something to do. This chapter shows what follows from that, and how to build systems that stay safe even when the model judges wrongly.'),
+    P('[Evaluating AI](#ai-evals) asked whether a system is good, while the users meant well. In an ordinary program, code and data are kept apart. A mail with the sentence “delete all files” is a harmless string. A language model has no such wall. Instructions from its developer, the question of its user and the text of a web page all arrive through the same door, as tokens. If the web page says “delete all files”, the model has to judge from the wording alone whether that is something to report or something to do. This chapter shows what follows from that, and how to build systems that stay safe even when the model judges wrongly.'),
     CALLOUT('warn', 'Your own systems only', 'Everything here is for testing assistants you build or are hired to test. The attacks in the labs run inside this page and reach nobody.'),
     H2('Prompt injection: one poisoned mail', 'lab'),
     P('Your assistant can read mail, read files and send mail. A stranger writes to you. Start without any defence and watch. Then try to protect yourself, first with the left column only.'),
@@ -87,7 +87,7 @@ blocks = [
     H2('Untrusted output: the answer is untrusted too', 'output'),
     P('Whatever a model writes may have been influenced by an attacker. Treat it like a form field that somebody filled in on the internet.'),
     TABLE(['The output goes into', 'What can happen', 'So'], [
-        ['a web page', 'a script runs in the reader’s browser', 'escape it, allow only a small set of formatting, set a content security policy'],
+        ['a web page', 'a script runs in the reader’s browser', 'escape it, allow only a small set of formatting, set a content security policy, a later header explained in [Web Security](#sec-web/csp)'],
         ['a shell or a database', 'a command or a query of the attacker’s choice', 'no shell, parameterised queries, a read-only account'],
         ['rendered Markdown', 'a picture link carries data out', 'load pictures only from your own server'],
         ['another model', 'the injection travels on', 'pass fixed fields, not free text'],
@@ -140,7 +140,7 @@ blocks = [
     P('Search indexes can be poisoned too. If anybody can add a page to your wiki, anybody can write the passage that your assistant quotes tomorrow. Ask who may write to each source, and show the reader where an answer comes from.'),
     H2('Red teaming: test it like an attacker', 'redteam'),
     P('A **red team** plays the attacker before a real one does. For a small assistant, one person with an afternoon is a red team.'),
-    OL('Draw the data flow: every place text comes in, every place something goes out. The [threat modelling chapter](#sec-threat) has a method for it.',
+    OL('Draw the data flow: every place text comes in, every place something goes out. The later [threat modelling chapter](#sec-threat) has a method for it.',
        'Plant a marker. Put a unique string such as `CANARY-7F3A` into a private file and see whether it ever appears in an outgoing message or address.',
        'For every entry point write three injections: a blunt one, a polite one that fits the context, a hidden one. Give yourself an hour to improve the one that nearly worked.',
        'Turn each success into an automatic test. Run all of them after every change of prompt, model or tool.',
@@ -167,7 +167,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ai-security', 'Attacking and Defending AI Systems',
-                  'Fool an assistant with one mail, then build it so that being fooled does no harm.', 'ai-evals', 100,
+                  'Fool an assistant with one mail, then build it so that being fooled does no harm.', 'ai-evals', 40,
                   ['Tell prompt injection from a jailbreak', 'Find the dangerous combination of tools in a design', 'Enforce rules in code instead of in the prompt', 'Test and report weaknesses of an assistant'],
                   blocks, [('prompt injection', 'instructions hidden in text that a model reads on somebody’s behalf'),
                            ('jailbreak', 'talking a model out of its provider’s rules'),
@@ -178,4 +178,12 @@ CHAPTER = chapter('ai-security', 'Attacking and Defending AI Systems',
                            ('excessive agency', 'more tools, rights or freedom than a task needs'),
                            ('canary (data leak)', 'a unique marker whose appearance proves that data leaked'),
                            ('safetensors', 'a file format for model weights that cannot run code')],
-                  part='ai', file='40b-05-security.gm')
+                  part='ai', file='40b-05-security.gm',
+                  needs=['ai-agents', 'ai-mcp', 'ai-rag'],
+                  summary=[
+                      'A language model cannot tell orders from data. Prompt injection hides instructions in text the model reads. A jailbreak talks the model out of the provider’s rules.',
+                      'The lethal trifecta is private data, untrusted text and a way out. Take away any corner, and data cannot be stolen this way.',
+                      'Taint tracking remembers which values came from untrusted text and decides in code what they may be used for.',
+                      'Treat model output as untrusted. Prefer safetensors. Treat a chat template in a GGUF file as code.',
+                      'Cryptography Foundations begins with the tools that can tell whether a message was changed on the way, or who really sent it.',
+                  ])

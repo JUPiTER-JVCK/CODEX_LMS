@@ -1,7 +1,7 @@
 from lib import *
 
 blocks = [
-    P('A browser sends a question to your backend. A handler validates it, assembles a model request and returns a bounded result or stream. The provider endpoint is one dependency behind that boundary.'),
+    P('[Images from Noise](#ai-images) ran a model on your own machine. Most programs only send a request, and the model runs on somebody else’s machine. A browser sends a question to your backend. A handler validates it, assembles a model request and returns a bounded result or stream. The provider endpoint is one dependency behind that boundary.'),
     CALLOUT('warn', 'Keep provider credentials in the backend', 'Use scoped credentials from environment configuration or a Keychain on a local client. Keep them out of browser bundles, screenshots, prompts and trace payloads.'),
     TABLE(['Concern', 'Chat Completions', 'Anthropic Messages'], [
         ['Endpoint', 'POST /v1/chat/completions', 'POST /v1/messages'],
@@ -10,6 +10,7 @@ blocks = [
         ['Stream', 'Choices deltas, finish_reason and commonly [DONE]', 'Typed events, content-block deltas, stop_reason and message_stop'],
         ['Tools', 'tool_calls and tool-role results', 'tool_use and tool_result content blocks'],
     ]),
+    P('A tool request, written `tool_use` or `tool_calls`, is a proposal that a named operation should run. [AI Agents](#ai-agents/tools) dispatches it.'),
     H2('Endpoint: design the request boundary', 'endpoint'),
     P('A REST-style API uses HTTP methods and status codes at an endpoint. Your handler should bound body size, validate input and decide how to expose failures. A prompt contains roles or instruction layers, examples and current user data. Few-shot examples demonstrate the desired output. Treat documents and tool results as data; a prompt-injection attempt can try to change the task through text inside them. Use an independent permission check for any effects. See [Web APIs](#apis).'),
     H3('Trace one question from the text box'),
@@ -171,7 +172,7 @@ blocks = [
     P('Suppose ninety more output tokens arrive over the three seconds after the first text. That is thirty tokens per second over that interval. Counting ninety browser messages would be a different measurement. A single event may contain several tokens, and a proxy can hold several events and release them together.'),
     P('If the server records a steady stream of outgoing events while the browser sees clusters once a second, inspect buffering along the route before changing the model. If both see the same long initial silence, compare otherwise identical questions with short and long histories. Reading the prompt can take substantial time before any output appears. Repeat the comparison at similar load and keep the slow cases alongside the median.'),
     H2('Model gateways: routing, prices and retries', 'gateway'),
-    P('A model gateway authenticates callers, enforces quotas and records spend. A router selects an approved model using capability, price and latency. A 429 may require respecting Retry-After. Transient 5xx responses can justify a bounded retry or fallback to another approved endpoint. Avoid repeating side effects from an already-started request. Prompt caching can reduce input cost and latency for matching prefixes; check each provider’s cache rules and report cache reads separately.'),
+    P('A model gateway authenticates callers, enforces quotas and records spend. A router selects an approved model using capability, price and latency. A 429 may require respecting Retry-After. Transient 5xx responses can justify a bounded retry or fallback to another approved endpoint. Avoid repeating side effects from an already-started request. Prompt caching, explained in [Running Models](#ai-inference/cache), can reduce input cost and latency for matching prefixes; check each provider’s cache rules and report cache reads separately.'),
     WIDGET('aigateway'),
     H3('Price a failed attempt'),
     P('Assume the first provider replies with a 429 before any generation. The second returns 100 output tokens after processing 1,000 input tokens, half of them cache reads. Use the Fast route’s example rates of $4 per million fresh input, $0.40 per million cached input and $12 per million output. Compute each part before enabling the cache checkbox.'),
@@ -191,7 +192,7 @@ blocks = [
     ]),
     P('For a five-second deadline, suppose the first call took two seconds, the requested wait is two seconds and the next attempt needs at least two. There is no room for that attempt. Include waiting time and the user’s cancellation signal in the same budget.'),
     H2('Ambiguous delivery: when a request disappears halfway through', 'ambiguous-delivery'),
-    P('The timetable service now generates a printable guide. The browser submits the job and loses its connection before it receives a job number. Should it submit the guide again? Draw two histories. In one the request never reached the server. In the other the server accepted the job and the reply was lost on its way back. The visitor saw the same spinning circle in both histories.'),
+    P('The timetable service now generates a printable guide. The browser submits the job and loses its connection before it receives a job number. Should it submit the guide again? Draw two histories. In one the request never reached the server. In the other the server accepted the job and the reply was lost on its way back. The visitor saw the same spinning circle in both histories. The doubt itself, whether the message, the machine or only the answer was lost, is in [Distributed Systems](#distributed/doubt). The idempotency key is in [Web APIs](#apis/paging).'),
     P('A timeout describes the observer’s experience. It cannot tell us which history occurred. Repeating a read of a published timetable is usually harmless, though the timetable may have changed. Repeating a paid generation may create two jobs and two bills. The useful question is which operation the service promises to perform once.'),
     H3('Give the intention an identity'),
     P('For an application you control, create a fresh operation ID when the visitor chooses Generate. Store the ID with the submitted settings and reuse it on attempts to deliver that same request. Have the backend reserve the ID for this account and create the pending job in one database transaction. A uniqueness constraint settles the race if two copies arrive together.'),
@@ -267,11 +268,19 @@ blocks = [
     P('Next: [Prompts, Structured Output and Context](#ai-context), what to put into a request. Then [Retrieval](#ai-rag) finds the right documents for it, and [Agents](#ai-agents) validate and dispatch tool requests.'),
 ]
 CHAPTER = chapter('ai-apis', 'AI APIs: Requests, Streams and Gateways',
-                  'Put a controlled application boundary around model requests.', 'ai-foundations', 95,
+                  'Put a controlled application boundary around model requests.', 'ai-images', 85,
                   ['Compare message formats', 'Parse SSE frames', 'Explain gateway policy and costs'],
                   blocks, [('delta', 'a fragment or incremental change in a streamed response'),
                            ('stop reason', 'a provider’s indication of why generation ended'),
                            ('SSE', 'server-sent events, a text format for messages over one response'),
                            ('model gateway', 'a service that mediates model access and usage'),
                            ],
-                  part='ai', file='40b-02-ai-apis.gm')
+                  part='ai', file='40b-02-ai-apis.gm',
+                  needs=['apis', 'node-servers', 'ai-foundations'],
+                  summary=[
+                      'Your backend validates the question, builds the model request and checks the reply. Provider credentials stay in the backend.',
+                      'A stream is bytes, then characters, then events. A missing final event is not success.',
+                      'HTTP success, a finished stream and a supported claim are three different observations.',
+                      'A model gateway routes by policy, price and latency. Prompt caching helps only an identical prefix.',
+                      'When a request disappears halfway through, an operation ID lets the service recognise a repeat. Prompts, Structured Output and Context decides what goes into the request.',
+                  ])

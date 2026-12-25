@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('A model with eight billion weights sits on your disk. You ask it a question, and the first word takes two seconds. The rest streams out at twenty words a second. A colleague with a graphics card gets a hundred. A company serves ten thousand people from the same model at once. Where do these numbers come from? Almost all of them follow from one fact: to write one token, a dense model reads every weight once; a mixture-of-experts model reads only the experts chosen for that token.'),
+    P('[Training and Fine-Tuning](#ai-train) showed how a model becomes an assistant. Training happens once. Running happens a billion times. A model with eight billion weights sits on your disk. You ask it a question, and the first word takes two seconds. The rest streams out at twenty words a second. A colleague with a graphics card gets a hundred. A company serves ten thousand people from the same model at once. Where do these numbers come from? Almost all of them follow from one fact: to write one token, a dense model reads every weight once; a mixture-of-experts model reads only the experts chosen for that token.'),
     H2('Memory and speed: will it fit, and how fast can it go?', 'fit'),
     P('The size of the weights is a multiplication: number of weights times bits per weight. The speed limit is a division: memory bandwidth by that size. For one conversation, reading every weight once per token sets the speed unless a smaller model guesses ahead and the large model checks several tokens in one read.'),
     WIDGET('llmfit'),
@@ -49,7 +49,7 @@ blocks = [
     calls = 50
     print(f"50 calls without cache {calls * 9800 * full:9,.0f}   with cache {9800 * write + (calls - 1) * 9800 * read:9,.0f}")
     '''),
-    P('Put what never changes first: rules, tool descriptions, documents. Put the date, the user’s name and the question last. Keep lists in a fixed order. This is the cheapest optimisation there is, and one timestamp at the top of a prompt undoes it. The price ratios in the example are typical. Look up those of your provider.'),
+    P('Put what never changes first: rules, tool descriptions, documents. A tool description is the sentence that tells the model when to call a tool; [AI Agents](#ai-agents/tools) designs them. Put the date, the user’s name and the question last. Keep lists in a fixed order. This is the cheapest optimisation there is, and one timestamp at the top of a prompt undoes it. The price ratios in the example are typical. Look up those of your provider.'),
     H3('KV cache size: account for the first token and the thousandth', 'account-for-the-first-token-and-the-thousandth'),
     P('Each generated token adds its own keys and values, so the cache grows from the first token to the thousandth. Take a model with 32 layers, 8 heads that each store keys and values, and keys of width 128.'),
     RUN('''
@@ -196,7 +196,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ai-inference', 'Running Models: Memory, Speed and Cost',
-                  'Predict whether a model fits and how fast it can be, then measure it on your own machine.', 'ai-transformer', 75,
+                  'Predict whether a model fits and how fast it can be, then measure it on your own machine.', 'ai-train', 80,
                   ['Estimate memory and speed from two numbers', 'Order a prompt so that it can be cached', 'Explain quantisation and speculative decoding', 'Measure reading and writing speed', 'Read and size a GGUF file'],
                   blocks, [('time to first token', 'elapsed time until a request produces its first output token; for the model itself, how long it reads before it starts to write'),
                            ('prefill and decode', 'the two phases of a request: reading the whole prompt side by side, then writing token after token'),
@@ -207,4 +207,12 @@ CHAPTER = chapter('ai-inference', 'Running Models: Memory, Speed and Cost',
                            ('speculative decoding', 'letting a small model guess and a large one check several tokens at once'),
                            ('continuous batching', 'filling a free place in a running group after every token'),
                            ('memory bandwidth', 'how many bytes per second can be read from memory')],
-                  part='ai', file='40b-012-inference.gm')
+                  part='ai', file='40b-012-inference.gm',
+                  needs=['ai-transformer', 'machine', 'os-internals'],
+                  summary=[
+                      'The size of the weights is the number of weights times the bits per weight. The speed limit is memory bandwidth divided by that size, unless a smaller model guesses ahead and the large model checks.',
+                      'Prefill reads the prompt side by side. Decode writes one token after another. The key-value cache stores keys and values so later tokens need not recompute them.',
+                      'Prompt caching reuses an identical beginning of a prompt. Quantisation stores weights in fewer bits with a scale per small group.',
+                      'Continuous batching fills a free place in a running group after every token. GGUF holds metadata and tensors.',
+                      'Images from Noise makes pictures by starting from noise and removing it step by step.',
+                  ])

@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('A freshly trained language model is not an assistant. Ask it “What is the capital of France?” and it may continue with “What is the capital of Spain? What is the capital of Italy?”, because on the web such questions come in lists. This chapter follows a model from there to a helpful assistant, and shows the one part of the journey you can do yourself: teaching an existing model a new habit, on a laptop, in four minutes.'),
+    P('[Inside a Transformer](#ai-transformer) opened a small model that continues a text, and that is all it does. A freshly trained language model is not an assistant. Ask it “What is the capital of France?” and it may continue with “What is the capital of Spain? What is the capital of Italy?”, because on the web such questions come in lists. This chapter follows a model from there to a helpful assistant, and shows the one part of the journey you can do yourself: teaching an existing model a new habit, on a laptop, in four minutes.'),
     H2('From pretraining to assistant: four stages', 'stages'),
     TABLE(['Stage', 'Learns from', 'Result', 'Who can afford it'], [
         ['**Pretraining**', 'trillions of tokens of text and code', 'knows language and a great deal about the world, continues any text', 'a few companies and institutes'],
@@ -124,9 +124,10 @@ blocks = [
     '''),
     P('From 0 to 36 of 40, with a file of less than two megabytes. Four are still wrong. For a label on a device that is four too many, and three lines of ordinary code would get all forty right. Keep both thoughts. Fine-tuning works, and it is often the wrong tool.'),
     H2('Prompt, retrieval or fine-tuning? Which tool for which problem', 'when'),
+    P('The first two rows look ahead. Retrieval is built in [Retrieval](#ai-rag). A schema and examples are the subject of [Prompts, Structured Output and Context](#ai-context).'),
     TABLE(['Your problem', 'First try', 'Because'], [
         ['It does not know our facts', '[retrieval](#ai-rag)', 'Facts change. Training them in is slow, unreliable and hard to undo.'],
-        ['It ignores the format', 'a schema, two examples', 'Works today, costs nothing'],
+        ['It ignores the format', 'a schema, two examples', 'Works today, costs nothing. [Structured output](#ai-context/structured) and few-shot examples come later.'],
         ['It needs an exact rule', 'ordinary code', 'A rule you can write down should be written down.'],
         ['The tone is never quite right, in thousands of texts', 'fine-tuning', 'Style is easy to show and hard to describe.'],
         ['It works, but it is too slow or too expensive', 'fine-tune a small model on the outputs of a large one', 'This is called distillation. Check the provider’s terms first.'],
@@ -150,7 +151,7 @@ blocks = [
     P('The third line is the interesting one. Making both answers more likely earns nothing. Only the difference counts. And since people prefer confident, friendly, long answers, a model trained this way may learn to be confident, friendly and long, whether or not it is right. Every way of measuring “good” teaches the model to please the measurement.'),
     H2('Reinforcement learning: learning by doing', 'rl'),
     P('For mathematics, code and tasks with tools there is a better judge than taste: the result. Let the model try a problem many times. Attempts that pass the tests are reinforced, the others weakened. With enough attempts, models discover habits nobody showed them: checking a result, trying another way, starting again. This is how today’s reasoning models came about.'),
-    P('The danger is again the measurement. A model rewarded for passing tests may learn to change the tests. The countermeasures are hidden tests, reading transcripts, and never rewarding what you have not looked at. [Evaluating AI](#ai-evals) comes back to tests that can no longer be trusted.'),
+    P('The danger is again the measurement. A model rewarded for passing tests may learn to change the tests. The countermeasures are hidden tests, reading transcripts, and never rewarding what you have not looked at. Hidden tests are cases the model never sees while it is rewarded. A transcript is the full record of one run. [Evaluating AI](#ai-evals) comes back to tests that can no longer be trusted.'),
     H2('Training data: good data, briefly', 'data'),
     UL('**A few hundred excellent examples beat ten thousand mediocre ones.** The model copies the average, including its mistakes.',
        '**Cover the edges.** Include questions it should refuse, answer with “I don’t know”, or answer with a question.',
@@ -193,7 +194,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ai-train', 'Training and Fine-Tuning',
-                  'From raw text to an assistant, and a real fine-tuning run that fits on a laptop.', 'ai-security', 40,
+                  'From raw text to an assistant, and a real fine-tuning run that fits on a laptop.', 'ai-transformer', 40,
                   ['Name the stages that turn a text predictor into an assistant', 'Fine-tune a small model and measure the result', 'Decide between prompting, retrieval, code and fine-tuning', 'Explain what preference training rewards'],
                   blocks, [('pretraining', 'learning to predict the next token of a very large amount of text'),
                            ('fine-tuning', 'continuing the training of a finished model on your own examples'),
@@ -202,4 +203,12 @@ CHAPTER = chapter('ai-train', 'Training and Fine-Tuning',
                            ('distillation', 'training a small model on the answers of a large one'),
                            ('DPO', 'training on pairs of answers so that the better one becomes relatively more likely'),
                            ('reward hacking', 'scoring well on the measurement without doing the task')],
-                  part='ai', file='40b-06-train.gm')
+                  part='ai', file='40b-06-train.gm',
+                  needs=['ai-transformer', 'ml-neural', 'ml-unsup'],
+                  summary=[
+                      'Pretraining, instruction tuning, preference training and reinforcement learning turn a text predictor into an assistant. What changes is the source of the error.',
+                      'LoRA trains two thin tables next to each large one. The rank is the number of components in that adapter.',
+                      'Fine-tuning is often the wrong tool. Facts that change belong in retrieval. Format belongs in a schema and examples.',
+                      'DPO rewards the preferred answer relative to the other. Hidden tests and transcripts guard reinforcement learning against reward hacking.',
+                      'Running Models predicts whether the finished model fits on your computer and how fast it can answer.',
+                  ])

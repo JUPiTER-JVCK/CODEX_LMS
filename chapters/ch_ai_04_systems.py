@@ -1,7 +1,7 @@
 from lib import *
 
 blocks = [
-    P('An agent runtime moves through provider requests, tool validation, results and stopping conditions. A harness configures that runtime for a task and surrounds it with prompt assembly, tool and skill loading, permissions, a sandbox and evaluations. An SDK gives those pieces stable interfaces so a test can swap in a recorded provider.'),
+    P('[MCP](#ai-mcp) gave a model your tools through one plug. An agent runtime moves through provider requests, tool validation, results and stopping conditions. A harness configures that runtime for a task and surrounds it with prompt assembly, tool and skill loading, permissions, a sandbox and evaluations. A sandbox limits what a child process can read, write and reach. Whether those evaluations say the system is good is the next chapter. An SDK gives those pieces stable interfaces so a test can swap in a recorded provider.'),
     CALLOUT('tip', 'Start with a deterministic trace', 'Use a fake provider and known tool outcomes to check limits, retries and permissions before sending application data to a real model.'),
     TABLE(['Layer', 'Responsibility'], [
         ['Provider adapter', 'Normalise calls, streamed deltas, usage and finish reasons'],
@@ -89,7 +89,7 @@ blocks = [
     P('Give the old and new adapters equivalent recorded conversations in their respective formats. Keep the wording deliberately different. One might say “Looking now” and the other “One moment”. Assert that both produce one proposed East lookup with the same arguments. If the test compares the two sentences it will complain about harmless variation and may still miss the absent operation.'),
     P('Next remove the last part of the second recording. A good adapter should resist treating the remaining sentence as proof of completion when the required end signal is missing. Include a reply containing two valid calls as well. Counting only the first call would pass every example so far. The examples you choose define which promises the next release has to keep.'),
     H2('Orchestration: coordinate specialised workers', 'orchestration'),
-    P('Sub-agents can have isolated context windows, specialised prompts and scoped tool allowlists. A parent can send a small task to a cheaper model and receive just its findings. Run sequential chains when one result is input to the next. A router selects a specialist, an evaluator-optimizer loop evaluates and revises a result, and a supervisor can fan out independent work then fan results in. Cap concurrency and cost and define what to do with a partial failure.'),
+    P('Sub-agents can have isolated context windows, specialised prompts and scoped tool allowlists. A parent can send a small task to a cheaper model and receive just its findings. Run sequential chains when one result is input to the next. A router selects a specialist, an evaluator-optimiser loop evaluates and revises a result, and a supervisor can fan out independent work then fan results in. Cap concurrency and cost and define what to do with a partial failure.'),
     WIDGET('aiorch'),
     CALLOUT('tip', 'Put a price on waiting', 'Suppose West times out in one run out of ten. Decide whether you can return East alone with a warning. An equipment reservation needs a stronger guarantee than a draft inventory report. Specify this rule before measuring success.'),
     H2('Critical path: find the slow path through a team', 'critical-path'),
@@ -182,7 +182,7 @@ blocks = [
     P('Next: [Evaluating AI](#ai-evals). Is the system good, and is the new version better? Review [AI APIs](#ai-apis) for the wire and [Agents](#ai-agents) for permission gates.'),
 ]
 CHAPTER = chapter('ai-systems', 'AI Systems: Runtimes, Harnesses and Traces',
-                  'Coordinate agents while preserving limits, authority and evidence.', 'ai-agents', 59,
+                  'Coordinate agents while preserving limits, authority and evidence.', 'ai-mcp', 60,
                   ['Build a bounded SDK loop', 'Compare orchestration and protocols', 'Read a redacted trace'],
                   blocks, [('critical path', 'the longest chain of dependent work that sets the earliest possible finish'),
                            ('evaluation fixture', 'a repeatable task with specified initial conditions and evidence'),
@@ -190,4 +190,12 @@ CHAPTER = chapter('ai-systems', 'AI Systems: Runtimes, Harnesses and Traces',
                            ('agent runtime', 'the execution loop connecting provider decisions to permitted actions'),
                            ('agent harness', 'the policy, context and evaluation around an agent runtime'),
                            ('span', 'a timed operation inside a trace')],
-                  part='ai', file='40b-04-ai-systems.gm')
+                  part='ai', file='40b-04-ai-systems.gm',
+                  needs=['ai-agents', 'ai-mcp', 'reliability'],
+                  summary=[
+                      'A fixture supplies a task and recorded decisions, so a test can replay the host without a live model.',
+                      'A provider adapter translates one representation into another. The application needs to tell a complete answer from a tool request.',
+                      'Independent workers can run together. The critical path is the longest chain of dependent work that sets the finish time.',
+                      'A trace records related actions in timestamped spans. Adding every duration counts overlapping work and the enclosing request again.',
+                      'Evaluating AI asks whether the system is good, and whether the new version is better.',
+                  ])

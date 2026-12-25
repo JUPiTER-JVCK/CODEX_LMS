@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('Take a photo and add a little random noise. Then a little more. After a while nothing is left but snow. Now suppose somebody could show you, for any snowy picture, which way back leads to a slightly less snowy one. Start from pure snow that was never a photo, follow the directions step by step, and you arrive at a picture nobody has ever taken. That is how **diffusion models** make images, sound and video. This chapter lets you watch it happen in a world small enough to draw.'),
+    P('[Running Models](#ai-inference) left a language model writing one token after another on your own machine. Pictures are made in another way. Take a photo and add a little random noise. Then a little more. After a while nothing is left but snow. Now suppose somebody could show you, for any snowy picture, which way back leads to a slightly less snowy one. Start from pure snow that was never a photo, follow the directions step by step, and you arrive at a picture nobody has ever taken. That is how **diffusion models** make images, sound and video. This chapter lets you watch it happen in a world small enough to draw.'),
     H2('Diffusion in a world of two-pixel pictures', 'plane'),
     P('A photo with a million pixels is a list of a million numbers, or one point in a space with a million dimensions. Nearly all points in that space are snow. The pictures that make sense form thin, strangely shaped regions in it. We cannot draw a million dimensions. So take pictures with two pixels. Every possible picture is then a dot on a plane, and the regions that make sense can be anything we like, for example the letters below.'),
     WIDGET('diffuse'),
@@ -54,7 +54,7 @@ blocks = [
         ['A video must not flicker', 'Treat time as a third direction and denoise all frames together.'],
         ['The text on the sign is wrong', 'Better text encoders, larger models, and training pictures described in detail'],
     ]),
-    P('The same method generates sound, by treating a spectrogram as a picture, and proposes the shapes of molecules. Some current models mix it with the token-by-token approach of language models: a transformer plans the picture as a sequence, and a diffusion part paints it.'),
+    P('The same method generates sound, by treating a spectrogram as a picture, and proposes the shapes of molecules. A spectrogram is a picture of how the frequencies in a sound change over time. The wireless part explains it. Some current models mix it with the token-by-token approach of language models: a transformer plans the picture as a sequence, and a diffusion part paints it.'),
     H2('Vision: models that see', 'vision'),
     P('To let a language model look at a photo, cut the photo into squares of, say, 14 by 14 pixels, and turn each into a vector, just like a token. From then on the picture is a piece of text in a foreign language, and attention does the rest.'),
     RUN('''
@@ -72,7 +72,7 @@ blocks = [
     '''),
     P('The numbers differ between models, and the consequence does not: a large photo is shrunk before the model sees it. Small print disappears. If the serial number on the label matters, crop the picture to the label. And do not rely on a vision model for exact counts or measurements. For those use the methods from [Computer Vision](#opencv).'),
     H2('Content Credentials: real or made?', 'provenance'),
-    P('You can no longer tell by looking, and programs that claim to detect generated pictures are wrong too often to accuse anybody with. What helps is evidence from the other side: proof of where a picture **came from**. The C2PA standard, shown to users as Content Credentials, attaches a signed record to a file: this camera, this time, these edits. It works like the certificates in [PKI](#crypto-pki), and a record is easy to remove. A missing record therefore proves nothing.'),
+    P('You can no longer tell by looking, and programs that claim to detect generated pictures are wrong too often to accuse anybody with. What helps is evidence from the other side: proof of where a picture **came from**. The C2PA standard, shown to users as Content Credentials, attaches a signed record to a file: this camera, this time, these edits. It works like the certificates in [TLS in one page](#networks/tls-in-one-page) and in [PKI](#crypto-pki), and a record is easy to remove. A missing record therefore proves nothing.'),
     CALLOUT('warn', 'Pictures of real people', 'Do not generate or alter pictures of real people in ways they would not agree to. In many countries it is illegal as well. The rule is simple: would you show it to them?'),
     H2('Practice', 'practice'),
     CHECK('aiimg-check', 'Check your understanding',
@@ -100,7 +100,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ai-images', 'Images from Noise: Diffusion and Vision',
-                  'Watch a diffusion model work in a world of two-pixel pictures, then scale the idea up.', 'ai-train', 75,
+                  'Watch a diffusion model work in a world of two-pixel pictures, then scale the idea up.', 'ai-inference', 35,
                   ['Explain generation as repeated denoising', 'Say what steps, seed and guidance do', 'Describe how a language model reads a photo', 'Judge claims about the origin of a picture'],
                   blocks, [('diffusion model', 'a model that generates by removing noise step by step'),
                            ('denoiser', 'a network that guesses the clean picture behind a noisy one'),
@@ -109,4 +109,12 @@ CHAPTER = chapter('ai-images', 'Images from Noise: Diffusion and Vision',
                            ('seed', 'the number that fixes the random starting noise'),
                            ('patch', 'a small square of an image that is treated like a token'),
                            ('Content Credentials', 'a signed record of how a picture was made and edited')],
-                  part='ai', file='40b-07-images.gm')
+                  part='ai', file='40b-07-images.gm',
+                  needs=['ai-transformer', 'opencv', 'ml-neural'],
+                  summary=[
+                      'A diffusion model starts from noise and follows a denoiser back towards a picture, one small step at a time.',
+                      'Guidance exaggerates the difference a prompt makes. A latent is a compressed representation in which the picture is generated.',
+                      'A language model reads a photo as patches treated like tokens. A large photo is shrunk before the model sees it.',
+                      'Content Credentials attach a signed record of where a picture came from. A missing record proves nothing.',
+                      'AI APIs is about the request to a model that runs on somebody else’s machine.',
+                  ])

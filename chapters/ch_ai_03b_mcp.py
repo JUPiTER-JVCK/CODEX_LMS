@@ -39,7 +39,7 @@ def handle(line):
 '''
 
 blocks = [
-    P('You have an assistant that can call functions, and a database it should be allowed to read. You could write the connection into the assistant. Then you want the same database in your editor’s assistant, and in a second one at work, and each needs its own connection. The **Model Context Protocol**, MCP, puts a plug between the two sides. You write one small server for the database, and every program that speaks the protocol can use it.'),
+    P('[AI Agents](#ai-agents) left an assistant that can call functions. You have that assistant, and a database it should be allowed to read. You could write the connection into the assistant. Then you want the same database in your editor’s assistant, and in a second one at work, and each needs its own connection. The **Model Context Protocol**, MCP, puts a plug between the two sides. You write one small server for the database, and every program that speaks the protocol can use it.'),
     P('In this chapter you write such a server twice: once with nothing but the standard library, to see that there is no magic in it, and once with the official package. The descriptions follow the specification of **28 July 2026**, which simplified the protocol a good deal. Tutorials from before that date show a handshake that no longer exists.'),
     H2('Host, client and server: who talks to whom', 'roles'),
     ASCII('''
@@ -63,7 +63,7 @@ blocks = [
     P('Messages are JSON-RPC 2.0: a request has a method, parameters and a number, and the answer carries the same number. A local server usually exchanges them over standard input and output, called stdio, and a remote one over Streamable HTTP. Step through a complete exchange.'),
     SEQ('A question about latency', [('Model', 'proposes'), ('Application', 'with an MCP client'), ('Server', 'owns the database')], [
         (1, 2, 'req', 'tools/list', 'The application asks what the server can do. Every request states the protocol version and the client’s abilities in a field called `_meta`. There is no login and no session to set up first.'),
-        (2, 1, 'data', 'latency(device, day), …', 'Names, descriptions and a JSON Schema for the arguments, together with a hint how long the list may be cached.'),
+        (2, 1, 'data', 'latency(device, day), …', 'Names, descriptions and a JSON Schema for the arguments, a description of which JSON values are allowed, together with a hint how long the list may be cached. [Structured output](#ai-context/structured) is the home of JSON Schema.'),
         (1, 0, 'data', 'question + tool descriptions', 'The application puts the descriptions into the model’s context. From here on they cost tokens in every request.'),
         (0, 1, 'req', 'call latency(“north-rt1”, “2026-03-13”)', 'The model proposes a call. Nothing has happened yet. The application checks it, and may ask the person.'),
         (1, 2, 'req', 'tools/call', 'Now the request goes to the server. It checks the arguments again, because it cannot know who is asking.'),
@@ -203,7 +203,7 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
         ['A confused deputy', 'A shared server uses its own rights for everybody’s requests', 'Check the rights of the person behind the request, not those of the server'],
         ['Two tools with one name', 'A new server offers `send_mail` too, and the model picks the wrong one', 'Prefix names with the server, show the person which one is meant'],
     ]),
-    P('For servers reached over HTTP the protocol uses OAuth: the client gets a token that is valid for this one server, and the server must refuse tokens made for another. Do not write that part yourself.'),
+    P('For servers reached over HTTP the protocol uses OAuth, introduced in [Web APIs](#apis/auth): the client gets a token that is valid for this one server, and the server must refuse tokens made for another. Do not write that part yourself.'),
     H2('Practice', 'practice'),
     EX('ai-agents-ex-rpc', 'Dispatch a read-only JSON-RPC request', 'py',
        'For tools/list, show the enabled fixture operations. For tools/call, accept only count with an items list. Return JSON-RPC error -32601 for an unknown method, -32602 when tools/call names a tool the server does not have, and -32602 for invalid arguments. The fixture leaves out the `_meta` field of a real request, with its protocol version and the client’s abilities.',
@@ -257,7 +257,7 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
 ]
 
 CHAPTER = chapter('ai-mcp', 'MCP: Give a Model Your Tools',
-                  'Write a tool server by hand, then with the official package, and design tools a model can use.', 'ai-agents', 54,
+                  'Write a tool server by hand, then with the official package, and design tools a model can use.', 'ai-agents', 55,
                   ['Explain the roles of host, client and server', 'Write and test an MCP server', 'Design tool names, descriptions and errors for a model', 'List what a malicious server could do'],
                   blocks, [('MCP', 'Model Context Protocol: a host-client-server protocol through which applications offer tools and documents to models'),
                            ('host', 'the application that contains the model connection and the MCP clients'),
@@ -267,4 +267,12 @@ CHAPTER = chapter('ai-mcp', 'MCP: Give a Model Your Tools',
                            ('elicitation', 'a server’s way of asking the person, through the application, for something it needs'),
                            ('tool poisoning', 'hiding instructions for the model in a tool’s description or result'),
                            ('confused deputy', 'a program that uses its own rights on behalf of someone who lacks them')],
-                  part='ai', file='40b-031-mcp.gm')
+                  part='ai', file='40b-031-mcp.gm',
+                  needs=['ai-agents', 'sql-analytics', 'py-oop'],
+                  summary=[
+                      'The host runs one client for each server. The server never talks to the model. The application decides what the model gets to see.',
+                      'Messages are JSON-RPC, matched by an ID. Since 28 July 2026 each request carries its protocol version.',
+                      'A local server reads one JSON message per line from standard input and writes one per line to standard output. Logs go to standard error.',
+                      'A tool description is a prompt. A tool error is for the model. A protocol error is for the program.',
+                      'AI Systems puts loops, tools and tests together.',
+                  ])

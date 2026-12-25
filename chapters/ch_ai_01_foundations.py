@@ -1,7 +1,7 @@
 from lib import *
 
 blocks = [
-    P("A language model reads a sequence of tokens and estimates what token could come next. The application decides which prior text to include, how many tokens to reserve for the answer and where the model runs."),
+    P("[Neural Networks from Scratch](#ml-neural) ended with a network that looks at one picture of a fixed size and names it. A sentence has no fixed size, and the next word depends on the others. A language model reads a sequence of tokens and estimates what token could come next. The application decides which prior text to include, how many tokens to reserve for the answer and where the model runs."),
     CALLOUT('note', 'Measure the actual request', 'The same sentence can consume different numbers of tokens with different model tokenisers. Count with the selected model’s tool before applying a budget.'),
     TABLE(['Term', 'Meaning'], [
         ['LLM', 'Large language model trained to predict tokens in context'],
@@ -98,7 +98,7 @@ blocks = [
         ('evidence', 'Passages or tool results the model can read this turn.'),
         ('reserve', 'Room set aside for generation. This is a budget entry, not literal input text.'),
     ]),
-    P('A chat template serialises roles and boundaries into the model’s expected format. A tool schema can use input capacity even when no tool is ultimately selected. Take an 8,192-token window. Reserve 1,024 for the answer and spend 640 on instructions, 2,200 on history and 328 on the question and framing. That leaves exactly 4,000 for evidence.'),
+    P('A chat template serialises roles and boundaries into the model’s expected format. A tool schema is a machine-readable description of the input a tool accepts; [AI Agents](#ai-agents/tools) designs them. A tool schema can use input capacity even when no tool is ultimately selected. Take an 8,192-token window. Reserve 1,024 for the answer and spend 640 on instructions, 2,200 on history and 328 on the question and framing. That leaves exactly 4,000 for evidence.'),
     RUN('''
     window, reserve = 8192, 1024
     fixed = 640 + 2200 + 328
@@ -217,7 +217,7 @@ blocks = [
     P('Next: [Inside a Transformer](#ai-transformer) opens the model and lets you watch it work. If you only want to use models, continue with [AI APIs](#ai-apis) for requests, usage and streams.'),
 ]
 CHAPTER = chapter('ai-foundations', 'AI Foundations: Models, Tokens and Weights',
-                  'Train a tiny predictor, count tokens and sample the next one.', 'terraform', 70,
+                  'Train a tiny predictor, count tokens and sample the next one.', 'ml-neural', 70,
                   ['Distinguish training from inference', 'Budget the tokens of a request and its evidence', 'Explain why a token becomes a row of numbers', 'Choose the next token from scores'],
                   blocks, [('language model', 'a model that assigns probabilities to sequences of tokens'),
                            ('context window', 'the token capacity available for a model request and its continuation'),
@@ -225,4 +225,12 @@ CHAPTER = chapter('ai-foundations', 'AI Foundations: Models, Tokens and Weights'
                            ('BPE', 'byte-pair encoding, a tokenisation method that merges ranked pairs'),
                            ('embedding', 'a learned row of numbers representing a token before contextual processing'),
                            ('logit', 'an unnormalised score assigned to a possible token')],
-                  part='ai', file='40b-01-ai-foundations.gm')
+                  part='ai', file='40b-01-ai-foundations.gm', level='core',
+                  needs=['ml-linear', 'ml-neural', 'datamining'],
+                  summary=[
+                      'A bigram model tallies adjacent pairs of words. Training writes the tallies. Inference reads them. A longer prompt changes nothing while the last word stays fixed.',
+                      'Byte-pair encoding merges neighbouring pairs. A token ID is only an index in a vocabulary. Retrieval puts searched passages into the request.',
+                      'An embedding is a learned row of numbers for a token. Softmax turns logits into probabilities that add up to one.',
+                      'Temperature, top-k and top-p change which tokens can be drawn. Beam search keeps several prefixes alive, because the most likely first word can lose.',
+                      'Inside a Transformer opens a working model and lets you watch it write.',
+                  ])
