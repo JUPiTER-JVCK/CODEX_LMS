@@ -148,7 +148,7 @@
   ],
   "itp-inventory": [
    "opening: new link #itp-decode and P05",
-   "bind: new links #ports/sockets and #ports/where-a-server-listens. The table stays, S5. lsof and [::]:8000 name the spellings the table already showed",
+   "bind: new links #ports/sockets and #ports/where-a-server-listens. The paragraph says that chapter shows a listener on :: as *:8000. The table stays, S5. The table cell [::]:8000 was already in Phase 3 and is E428",
    "bind: the 127.0.0.1 sentence is E295, not tested",
    "proxmox: project, both exercises and the checkpoint moved to practice. 461 to 177 words, because those items moved. The Proxmox paragraph stays, with the audit glosses",
    "practice is new. Start the compose project only on a network you control was already in the unit start"

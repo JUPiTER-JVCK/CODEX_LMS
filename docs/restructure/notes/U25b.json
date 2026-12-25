@@ -81,7 +81,7 @@
  ],
  "facts": {
   "pr-ship": [
-   "opening: missing #web-intro. The Chapters row now names html and pr-game, as the audit asked, and the link text is B02: A Game in the Browser. New links #pr-chat, #servers, #html and #pr-game, and B13 and B02, look back and name what the project needs. The new only is that the chat server is reachable only inside the house. The summary says the workflow runs on a push to main and on a pull request",
+   "opening: missing #web-intro. The Chapters row now names html and pr-game, as the audit asked, and the link text is B02: A Game in the Browser. New links #pr-chat, #servers, #html and #pr-game, and B13 and B02, look back and name what the project needs. The opening now says the chat server listens on this computer until it is started with --listen 0.0.0.0. The summary says the build leaves out __pycache__, names that begin with a dot, and the names in leave_out. The summary says the workflow runs on a push to main and on a pull request",
    "build: new digits, build.py, B07 and not say what to do when B07 is unfinished. The new only is E026, already in the step: GitHub Free publishes Pages only from a public repository",
    "yours: new links #sec-web and #servers. sec-web is the home of Content-Security-Policy. The sentence says that chapter is still ahead only for a reader from the Server Basics box",
    "glossary-and-next-steps: new link #servers, for the reader who came from that box",
